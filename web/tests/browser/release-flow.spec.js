@@ -1100,12 +1100,93 @@ for(const outcome of ['answers','fails','errors','answered in another tab first'
   expect(sent.filter(body=>body.retry).length).toBe(1);        // the page asks the owed retry once, never in a loop
 });
 
+// A question's first delivery recorded and its reply lost (the eleventh outside review, 2026-12-17): the page followed
+// the run live, its answer very likely wrong, and retried it at once; the retry was kept beside the turn. The reply the
+// page then reads is a second delivery's, refused by the store, which names the turn it keeps with its retry. The page
+// ends on the retry's answer, its mark and its workbook, as a reload draws the turn: never the first answer, never the
+// refusal, and the retry is asked once.
+test('a question whose reply was lost ends on the retry the server kept beside it',async({page})=>{
+  await mockAuth(page);
+  await page.addInitScript(()=>{
+    sessionStorage.setItem('pr_world_tables',JSON.stringify([{name:'orders',data:'order_id,city,amount\n1,Paris,120\n2,Lyon,60'}]));
+    sessionStorage.setItem('pr_world_q','total amount');
+  });
+  const encode=json=>({__pr_wire__:'array/v1',json:JSON.stringify(json)});
+  const book=n=>({analysis_id:'a_'+String(n).repeat(32),revision:1,slug:'total',display_name:'total',action:'create'});
+  const erred={state:'erred',level:'very_likely_wrong',confidence:0.31,reason:'This answer is very likely wrong.'};
+  const retried={state:'retried',level:'likely_correct',confidence:null,reason:'Retried: Gemini 4 Neon wrote this query.',
+    retry:{sql:'SELECT SUM("amount") FROM "orders"',model:'gemini-4-neon'}};
+  const streamed={name:'streamed_total',label:'result',op:'group_agg',columns:encode(['total']),rows:encode([[2]]),
+    sql:'SELECT COUNT(city) FROM orders',is_output:true};
+  await page.route('https://www.gstatic.com/firebasejs/**/firebase-database.js',route=>route.fulfill({contentType:'text/javascript',body:`
+    export function getDatabase(){return {}}
+    export function ref(_db,path){return {path}}
+    const call=path=>path.includes('/run1-call/');
+    export function onValue(r,cb){
+      const p=r.path, v=call(p)?(p.endsWith('/check')?${JSON.stringify(erred)}:p.endsWith('/analysis')?${JSON.stringify(book(4))}:null)
+        :p.endsWith('/reply')?'Your total is 2.':p.endsWith('/status')?'done':null;
+      const t=v!=null&&setTimeout(()=>cb({key:p.split('/').pop(),val:()=>v}),call(p)?30:p.endsWith('/status')?300:250);
+      return ()=>clearTimeout(t);
+    }
+    export function onChildAdded(r,cb){
+      const v=r.path.endsWith('/calls')?{jobId:'run1-call',question:'total amount'}:
+        call(r.path)&&r.path.endsWith('/views')?${JSON.stringify(streamed)}:null;
+      const t=v&&setTimeout(()=>cb({key:'0',val:()=>v}),call(r.path)?30:10);
+      return ()=>clearTimeout(t);
+    }
+    export function off(){}
+  `}));
+  const sent=[]; let kept, held=null; const retryKept=new Promise(resolve=>{kept=resolve;});
+  await page.route('**/api/conversation/turns?id=*',route=>held?route.fulfill({json:{
+    conversation_id:new URL(route.request().url()).searchParams.get('id'),turns:[held]}}):route.fallback());   // the store's turn
+  await page.route('**/chat',async route=>{
+    const body=route.request().postDataJSON(); sent.push(body);
+    const response=await route.fetch(), json=await response.json();
+    if(body.retry){
+      json.reply='180'; json.traces[0].engine.check=retried;
+      await route.fulfill({response,json}); kept(json.traces[0].engine.analysis); return;
+    }
+    const analysis=await retryKept;                              // the first delivery's reply never came; the second's comes now
+    const refusal='This request ID belongs to a different input. Start a new request.';
+    json.reply=refusal;
+    json.traces=[{jobId:'run2-call',question:body.message,engine:{status:'error',error:refusal}}];
+    json.history=(body.history||[]).concat([{role:'user',content:body.message},{role:'assistant',content:refusal}]);
+    held={key:body.turnKey,seq:1,question:body.message,status:'answered',reply:'Your total is 2.',analysis:book(4),check:erred,
+      retry:{reply:'180',analysis,check:retried,calls:[{jobId:'test',question:body.message}]}};
+    json.kept={outcome:'conflict',retry:null,turn:held};
+    await route.fulfill({response,json});
+  });
+  const answered=page.waitForResponse(response=>new URL(response.url()).pathname==='/chat'&&!response.request().postDataJSON().retry);
+  await page.goto('/reason');
+  await answered;
+  await page.waitForTimeout(300);                                // the reply has been read
+  const ended=async target=>{
+    const turn=target.locator('.turn-pair').last();
+    const own=()=>turn.locator('.turn-answer').evaluate(e=>Array.from(e.childNodes)   // the answer, beside its mark
+      .filter(n=>!(n.classList&&n.classList.contains('turn-check'))).map(n=>n.textContent).join('').trim());
+    await expect.poll(own).toBe('180');
+    await expect(turn.locator('.turn-check')).toHaveClass(/check-likely_correct/);
+    await expect(turn.locator('.turn-check')).not.toHaveClass(/check-retrying/);
+    await expect(target.locator('#rail')).not.toContainText('different input');
+    await expect(target.locator('.wb.result tbody')).toContainText('180');
+    expect(await target.evaluate(()=>HISTORY.at(-1))).toEqual({role:'assistant',content:'180'});
+  };
+  await ended(page);
+  expect(sent.filter(body=>body.retry).length).toBe(1);
+  await page.reload();
+  await ended(page);
+  expect(sent.filter(body=>body.retry).length).toBe(1);        // the reload asks nothing again
+});
+
 // The Chrome gate of 417f2d07 (2026-12-17): Chrome delivered a question's request twice. The page followed the first
 // run live (its call, its sheet, its mark) and drew the second run's reply, the engine's refusal of its jobId, while the
 // server kept the first run's answer. The reply names the turn the server keeps, and the page ends on it: its answer,
 // its mark, the transcript the next question is asked with and its workbook (the one streamed, or the stored one when
 // the stream drew another). A reply of another run that the server kept replaces the streamed run's sheets.
-for(const outcome of ['refused beside the streamed run','refused beside another workbook','kept over the streamed run'])
+// A kept failure whose retry answered is that answer, as a reload draws it (the eleventh outside review, 2026-12-17: the
+// page refused the failed first attempt before reading its retry and drew the delayed delivery's own error).
+for(const outcome of ['refused beside the streamed run','refused beside another workbook','kept over the streamed run',
+  'a kept failure its retry answered'])
 test('a question delivered twice ends on the turn the server keeps: '+outcome,async({page})=>{
   await mockAuth(page);
   await page.addInitScript(()=>{
@@ -1156,6 +1237,9 @@ test('a question delivered twice ends on the turn the server keeps: '+outcome,as
       json.traces=[{jobId:'run2-call',question:body.message,engine:{status:'error',error:refusal}}];
       json.kept={outcome:'conflict',retry:null,turn:{key:body.turnKey,seq:1,question:body.message,status:'answered',
         reply:'Your total is 180.',analysis:outcome==='refused beside another workbook'?book(5):book(4),check:sure,retry:null}};
+      if(outcome==='a kept failure its retry answered')
+        Object.assign(json.kept.turn,{status:'failed',reply:'Network error',analysis:null,check:null,
+          retry:{reply:'Your total is 876.',analysis:book(5),check:{state:'retried',level:'likely_correct'},calls:[]}});
     }
     json.history=(body.history||[]).concat([{role:'user',content:body.message},{role:'assistant',content:json.reply}]);
     await route.fulfill({response,json});
@@ -1170,11 +1254,12 @@ test('a question delivered twice ends on the turn the server keeps: '+outcome,as
     await expect(turn.locator('.turn-check')).toHaveClass(/check-likely_correct/);
     await expect.poll(sheets).toEqual([['run2-call',[[190]]]]);
   }else{
+    const retried=outcome==='a kept failure its retry answered', shown=retried?'Your total is 876.':'Your total is 180.';
     await page.waitForTimeout(300);                              // the reply has been read
-    await expect(turn.locator('.turn-answer')).toContainText('Your total is 180.');
-    await expect(turn.locator('.turn-check')).toHaveClass(/check-very_likely_correct/);
+    await expect(turn.locator('.turn-answer')).toContainText(shown);
+    await expect(turn.locator('.turn-check')).toHaveClass(retried?/check-likely_correct/:/check-very_likely_correct/);
     await expect(page.locator('#rail')).not.toContainText('different input');
-    expect(await page.evaluate(()=>HISTORY.at(-1))).toEqual({role:'assistant',content:'Your total is 180.'});
+    expect(await page.evaluate(()=>HISTORY.at(-1))).toEqual({role:'assistant',content:shown});
     if(outcome==='refused beside the streamed run'){
       expect(opened).toEqual([]);
       expect(await sheets()).toEqual([['run1-call',[[180]]]]);

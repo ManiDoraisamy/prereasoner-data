@@ -340,6 +340,23 @@ assert.strictEqual(R.keptAnswer({reply: refusedRun, kept: {outcome: 'conflict', 
 const firstRetried = Object.assign({}, firstRun, {retry: {reply: 'United States: 880.00', analysis: {analysis_id: 'a_4ffc',
   revision: 2}, check: {state: 'retried', level: 'likely_correct'}, calls: []}});
 assert.strictEqual(R.keptAnswer({kept: {outcome: 'conflict', turn: firstRetried}}, askedAgain).reply, 'United States: 880.00');
+// The eleventh outside review (2026-12-17): the store keeps a failed first attempt beside the retry that answered it,
+// and a delayed delivery's reply named that turn; the page refused the failed attempt before reading its retry, and drew
+// the delivery's own error where a reload draws the retry's 880. The kept turn is read as a reload reads it first.
+const recovered = Object.assign({}, firstRetried, {status: 'failed', reply: 'Network error', analysis: null, check: null});
+const refusedWith = turn => ({reply: 'United States: 881.00', kept: {outcome: 'conflict', turn}});
+assert.deepStrictEqual(R.keptAnswer(refusedWith(recovered), askedAgain), R.keptTurn(recovered));
+assert.strictEqual(R.keptAnswer(refusedWith(recovered), askedAgain).reply, 'United States: 880.00');
+assert.strictEqual(R.keptAnswer(refusedWith(recovered), askedAgain).status, 'answered');
+assert.strictEqual(R.keptAnswer(refusedWith(Object.assign({}, recovered, {reply: ''})), askedAgain).reply,
+  'United States: 880.00', 'a failure kept with no words is answered by its retry all the same');
+assert.strictEqual(R.keptAnswer(refusedWith(recovered), 'Different question'), null);
+assert.strictEqual(R.keptAnswer(refusedWith(Object.assign({}, recovered, {retry: {reply: 'timed out',
+  check: {state: 'erred'}}})), askedAgain), null, 'a failure whose retry failed is the reply\'s own failure');
+assert.strictEqual(R.keptAnswer(refusedWith(Object.assign({}, recovered, {retry: {reply: 5,
+  check: {state: 'retried'}}})), askedAgain), null, 'a retry with no words in its reply is no answer');
+assert.strictEqual(R.keptAnswer(refusedWith(Object.assign({}, recovered, {retry: null})), askedAgain), null,
+  'a kept failure with no retry is the reply\'s own failure');
 assert.strictEqual(R.keptAnswer({reply: 'x', kept: {outcome: 'kept'}}, askedAgain), null, "a turn the server kept is the reply's");
 assert.strictEqual(R.keptAnswer({reply: 'x', kept: {outcome: 'conflict', retry: newer, turn: null}}, askedAgain), null,
   "a retry's conflict is keptRetry's");

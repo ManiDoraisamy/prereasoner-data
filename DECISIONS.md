@@ -9259,6 +9259,11 @@ each is fixed with a test that fails on the old code for the observed reason:
   never holds two runs' sheets. A snapshot saved before this, holding a refused run's words (R7F's customer-orders),
   stays as saved: from its reply alone it cannot be told from a newer answer whose write failed, an answer in another
   analysis or the same words spaced otherwise, and no new one is made.
+- *A kept failure its retry answered* (the eleventh outside review, 2026-12-17): `keptAnswer` returned nothing for a
+  kept turn whose first attempt failed before it read the turn's retry, so the page drew the late delivery's own error
+  where a reload drew the retry's answer. It reads the retry first (`keptTurn`). The browser spec also holds the same
+  page after a lost acknowledgement: its first delivery recorded, its reply lost, its retry kept, and a second delivery
+  refused naming the turn and its retry; the page ends on the retry's answer, mark and workbook, as a reload does.
 
 The Decisions API's 404 resends (24 sends of a call's own beside its attempts, for the early-access id that answered
 404 on up to half its calls) are removed with the early-access id: the public id answers, and a 404 is a failure like

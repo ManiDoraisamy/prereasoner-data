@@ -553,15 +553,16 @@
   // answer in its place). ``question``: the question asked; a turn the server keeps for another question under the
   // key is not this one's (no client asks two questions under one key, but the key alone does not say so): the
   // store keeps the question as the server read it, trimmed (engine/request_validation.py validate_question), and
-  // calls any other string another question. Null otherwise, and for a kept failure: the reply's own failure is as good.
+  // calls any other string another question. The kept turn is read as a reload reads it before it is judged: a failed
+  // first attempt whose retry answered is that answer (the eleventh outside review, 2026-12-17: the failed attempt was
+  // refused before its retry was read, and the page drew a delayed delivery's error where a reload draws the retry's
+  // answer). Null otherwise, and for a failure no retry answered: the reply's own failure is as good.
   function keptAnswer(body, question) {
     var kept = body && typeof body === 'object' ? body.kept : null;
     var turn = kept && kept.outcome === 'conflict' ? kept.turn : null;
-    if (!turn || typeof turn !== 'object' || turn.status === 'failed' || typeof turn.reply !== 'string' || !turn.reply ||
-        !sameQuestion(turn.question, question)) {
-      return null;
-    }
-    return keptTurn(turn);
+    if (!turn || typeof turn !== 'object' || !sameQuestion(turn.question, question)) return null;
+    var shown = keptTurn(turn);
+    return shown.status === 'failed' || typeof shown.reply !== 'string' || !shown.reply ? null : shown;
   }
 
   // Whether the kept turn's question is the one asked, as the store compares them: the asked question trimmed, as
