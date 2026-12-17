@@ -1297,7 +1297,7 @@ async function startTurn(){
   // 'done' will finish the turn; only fail here if there's no stream to fall back on.
   httpPromise.then(j=>{ if(RUN!==myRun||REVISED)return;       // a body later than the retry's answer has nothing to add
     if(j&&j.conversation_id) setConversation(j.conversation_id);
-    const shared=window.PrereasonerTurnRenderer, kept=j&&shared&&shared.keptAnswer?shared.keptAnswer(j):null;
+    const shared=window.PrereasonerTurnRenderer, kept=j&&shared&&shared.keptAnswer?shared.keptAnswer(j,question):null;
     if(kept){ keptAnswerTurn(j,kept); return; }               // the server keeps another answer under this turn's key
     if(j&&Array.isArray(j.history)){ HISTORY=revisedTranscript(j.history); HTTPHIST=true; }
     // A request that failed without the chat service's own error is left to the live trace only while the trace

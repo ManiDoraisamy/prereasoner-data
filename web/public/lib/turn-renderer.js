@@ -550,14 +550,25 @@
   // chat's ``kept``: {outcome: 'conflict', turn}, engine/conversations.py TurnStore.record): the request was delivered
   // twice, and the second run's answer was refused beside the first's (the Chrome gate of 417f2d07, 2026-12-17). It
   // is the turn on every reload, so the client that asked shows it now, as a reload draws it (keptTurn: its retry's
-  // answer in its place). Null otherwise, and for a kept failure: the reply's own failure is as good.
-  function keptAnswer(body) {
+  // answer in its place). ``question``: the question asked; a turn the server keeps for another question under the
+  // key is not this one's (no client asks two questions under one key, but the key alone does not say so): the
+  // store keeps the question as the server read it, trimmed (engine/request_validation.py validate_question), and
+  // calls any other string another question. Null otherwise, and for a kept failure: the reply's own failure is as good.
+  function keptAnswer(body, question) {
     var kept = body && typeof body === 'object' ? body.kept : null;
     var turn = kept && kept.outcome === 'conflict' ? kept.turn : null;
-    if (!turn || typeof turn !== 'object' || turn.status === 'failed' || typeof turn.reply !== 'string' || !turn.reply) {
+    if (!turn || typeof turn !== 'object' || turn.status === 'failed' || typeof turn.reply !== 'string' || !turn.reply ||
+        !sameQuestion(turn.question, question)) {
       return null;
     }
     return keptTurn(turn);
+  }
+
+  // Whether the kept turn's question is the one asked, as the store compares them: the asked question trimmed, as
+  // the server reads it; an empty one is no question.
+  function sameQuestion(kept, asked) {
+    var question = String(asked || '').trim();
+    return !!question && String(kept || '') === question;
   }
 
   // Whether a question's reply is another run's than the one its page followed live: its engine calls name none of
@@ -661,18 +672,13 @@
       // revision of the snapshot's analysis, where the snapshot does not show its retry's outcome (its answer, its
       // mark, the workbook it opened, the same words included), and where the server's answer opened a workbook the
       // snapshot's turn names none of. The snapshot stays where it holds a later revision than the server's, or a
-      // retry its page drew that the server has not kept yet (with its workbook or none). An answered turn whose
-      // reply the snapshot holds otherwise, on the same revision or an earlier one, is the server's: a page drew the
-      // refused second run of a request delivered twice, its snapshot keeping that run's reply (the 409's words) beside
-      // the first run's workbook and mark (the Chrome gate of 417f2d07, 2026-12-17).
+      // retry its page drew that the server has not kept yet (with its workbook or none).
       var local = mineTurn && analysisOf(mineTurn), remote = view.analysis;
       var later = function (a, b) { return !!(a && b && a.analysis_id === b.analysis_id && a.revision > b.revision); };
       var mark = (mineTurn && mineTurn.check) || {}, keptMark = view.check || {};
       var differs = !!mineTurn && !later(local, remote) && (
         (!!(mineTurn.failed || mineTurn.error) && view.status !== 'failed') || later(remote, local) ||
         (books && !local && !!remote && view.status === 'answered' && mark.state !== 'retried') ||
-        (view.status === 'answered' && mark.state !== 'retried' &&
-          String(replyOf(mineTurn) || '').trim() !== String(view.reply || '').trim()) ||
         (!!turn.retry && (String(replyOf(mineTurn) || '') !== view.reply || !same(local, remote) ||
           ['state', 'level', 'note', 'reason'].some(function (name) { return mark[name] !== keptMark[name]; }))));
       if (!mineTurn || differs) behind = true;

@@ -1057,6 +1057,11 @@ def _turn_rows(cur, conversation_id) -> list[dict]:
             for row in reversed(cur.fetchall())]
 
 
+def _same_revision(a, b) -> bool:
+    """Whether two workbook descriptors name one revision of one analysis."""
+    return bool(a and b and a.get("analysis_id") == b.get("analysis_id") and int(a.get("revision") or 0) == int(b.get("revision") or 0))
+
+
 def _later_revision(proposed, saved) -> bool:
     """Only compare revisions of the same workbook under the same logical turn key."""
     return bool(proposed and saved and proposed.get("analysis_id") == saved.get("analysis_id")
@@ -1080,8 +1085,10 @@ class TurnStore:
         gives it}) and the kept answer stays: a failed second attempt delivered after the answer replaced it and cleared
         its retry (the outside review of 238f100d, 2026-12-16). The refusal names the kept turn so the client that sent
         the refused one draws the turn the server keeps: a request delivered twice drew the second run's reply while the
-        first's was kept (the Chrome gate of 417f2d07, 2026-12-17). An analysis the conversation holds no answered revision of is not named: a turn never points at a
-        workbook that was not saved."""
+        first's was kept (the Chrome gate of 417f2d07, 2026-12-17). The refused write's workbook revision, which no turn
+        keeps, is withdrawn (_withdraw): a follow-up revises the kept turn's workbook, and the conversation lists no
+        analysis only the refused run made. An analysis the conversation holds no answered revision of is not named: a
+        turn never points at a workbook that was not saved."""
         if not _ID_RE.fullmatch(conversation_id or ""):
             raise NotOwned("bad conversation id")
         conn = _pg()
@@ -1122,6 +1129,8 @@ class TurnStore:
                 repaired = row[2] == "failed" and status != "failed" and not succeeded
                 if row[1] != question or not (repaired or
                         (status == "answered" and _later_revision(analysis, effective))):
+                    if analysis is not None and not _same_revision(analysis, row[4]) and not _same_revision(analysis, effective):
+                        self._withdraw(cur, conversation_id, analysis)
                     conn.commit()
                     return {"key": key, "seq": int(row[0]), "recorded": False, "conflict": True,
                             "turn": {"key": key, "seq": int(row[0]), "question": row[1] or "", "status": row[2],
@@ -1155,6 +1164,36 @@ class TurnStore:
             raise
         finally:
             conn.close()
+
+    @staticmethod
+    def _withdraw(cur, conversation_id, analysis):
+        """The workbook revision of a turn write the store refused, which no turn keeps: it becomes failed, as a failed
+        revision is (fail_analysis), and its analysis's latest revision is the last one still complete; an analysis left
+        with no revision but failed ones is removed. A request delivered twice ran twice (orchestrator.py engine_job_id):
+        the refused run's revision stayed the analysis's latest, so a follow-up revised the workbook no turn shows, and
+        two runs that each created an analysis left the refused one listed beside the kept one as "<slug>_2" (the review
+        of 583a6911, 2026-12-17). A revision a kept turn or retry of the conversation names is never withdrawn (a turn
+        names its own run's revision, orchestrator.py settled_turn), and a revision begun on top of the refused one keeps
+        the analysis as it is."""
+        analysis_id, revision = analysis["analysis_id"], int(analysis["revision"])
+        cur.execute('SELECT 1 FROM "chat"."conversation_turn" WHERE conversation_id = %s AND ('
+                    "(analysis->>'analysis_id' = %s AND (analysis->>'revision')::int = %s) OR "
+                    "(retry->'analysis'->>'analysis_id' = %s AND (retry->'analysis'->>'revision')::int = %s)) LIMIT 1",
+                    (conversation_id, analysis_id, revision, analysis_id, revision))
+        if cur.fetchone() is not None:
+            return
+        cur.execute('UPDATE "chat"."analysis_revision" SET status = %s '
+                    'WHERE analysis_id = %s AND revision = %s AND status = %s', ("failed", analysis_id, revision, "complete"))
+        cur.execute('SELECT revision, question FROM "chat"."analysis_revision" '
+                    'WHERE analysis_id = %s AND status = %s ORDER BY revision DESC LIMIT 1', (analysis_id, "complete"))
+        last = cur.fetchone()
+        if last is None:
+            cur.execute('DELETE FROM "chat"."analysis" a WHERE a.analysis_id = %s AND a.conversation_id = %s '
+                        'AND NOT EXISTS (SELECT 1 FROM "chat"."analysis_revision" ar '
+                        'WHERE ar.analysis_id = a.analysis_id AND ar.status <> %s)', (analysis_id, conversation_id, "failed"))
+        else:
+            cur.execute('UPDATE "chat"."analysis" SET latest_revision = %s, latest_question = %s, updated_at = now() '
+                        'WHERE analysis_id = %s AND latest_revision = %s', (int(last[0]), last[1], analysis_id, revision))
 
     @staticmethod
     def _revision_order(cur, conversation_id, analysis):

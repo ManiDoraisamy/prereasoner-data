@@ -9201,11 +9201,13 @@ each is fixed with a test that fails on the old code for the observed reason:
   and was completed after another answered on the synced sheet does not replace it, in either order of saving.
 - *The turn kept is the turn drawn.* A refused turn write names the turn the store keeps; the chat's reply carries it
   (``kept.turn``), and the web page, the Excel pane and the Sheets sidebar end the turn on it (turn-renderer.js
-  keptAnswer), as every reload does. The same gate's page drew the second run's reply, the refusal of its jobId,
-  over the first run's kept answer, and its snapshot kept the refusal's words beside the first run's workbook and mark:
-  a reload now draws the server's answered turn wherever the snapshot holds another reply on the same revision or an
-  earlier one, and keeps the snapshot only where it is ahead or shows a retry. A reply of another run than the one the
-  page followed live replaces the streamed run's sheets (anotherRun), so a turn never holds two runs' sheets.
+  keptAnswer, for the question asked as the store compares it: a turn of another question under the key is not it), as
+  every reload does. The refused run's workbook revision, which no turn keeps, is withdrawn (TurnStore.record): a
+  follow-up revises the kept turn's workbook, and the conversation lists no analysis only the refused run made. A
+  reply of another run than the one the page followed live replaces the streamed run's sheets (anotherRun), so a turn
+  never holds two runs' sheets. A snapshot saved before this, holding a refused run's words (R7F's customer-orders),
+  stays as saved: from its reply alone it cannot be told from a newer answer whose write failed, an answer in another
+  analysis or the same words spaced otherwise, and no new one is made.
 
 The Decisions API's 404 resends (24 sends of a call's own beside its attempts, for the early-access id that answered
 404 on up to half its calls) are removed with the early-access id: the public id answers, and a 404 is a failure like

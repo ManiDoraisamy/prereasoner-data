@@ -747,7 +747,7 @@
             // The server keeps another answer under this turn's key (a request delivered twice, its second run
             // refused): the turn is the kept answer, as every reload shows it (turn-renderer.js keptAnswer). Its steps
             // are not this reply's, and the live ones mix both runs: none are drawn.
-            var kept = R.keptAnswer ? R.keptAnswer(response) : null;
+            var kept = R.keptAnswer ? R.keptAnswer(response, question) : null;
             if (kept) {
               turn = {question: question, reply: kept.reply, asks: [], analysis: kept.analysis || null, steps: [],
                 conversationId: state.conversationId, check: kept.check || null};

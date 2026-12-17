@@ -1229,26 +1229,36 @@ def test_a_retry_is_kept_beside_the_turn_it_retried_and_every_reader_sees_the_ke
 
 
 def test_a_late_completion_cannot_replace_the_kept_answer_or_its_newer_retry():
-    """The row lock serializes writes, but their delivery order is not the answer's revision order."""
+    """The row lock serializes writes, but their delivery order is not the answer's revision order. A refused write
+    changes no turn; the workbook revision it names, which no turn keeps, is withdrawn (TurnStore._withdraw)."""
     answer = {"question": "total by tier", "status": "answered", "reply": "Gold: 940.75 USD",
               "analysis": _ANALYSIS, "check": _CHECK}
     newest = {"reply": "Gold: 960 USD", "analysis": {**_ANALYSIS, "revision": 4},
               "check": {"state": "retried", "level": "likely_correct"}}
     base = (4, answer["question"], "answered", answer["reply"], _ANALYSIS, _CHECK, 150, newest)
     errors = []
-    for case, late in [
-        ("prior revision", {**answer, "analysis": {**_ANALYSIS, "revision": 1}, "reply": "Gold: 700 USD"}),
-        ("conflicting replay", {**answer, "reply": "Gold: 800 USD"}),
-        ("completion behind retry", {**answer, "analysis": {**_ANALYSIS, "revision": 3}}),
-        ("late failure", {**answer, "status": "failed", "analysis": None, "reply": "deadline"}),
-        ("different question", {**answer, "question": "another ask", "analysis": {**_ANALYSIS, "revision": 9}})
+    for case, late, withdrawn in [
+        ("prior revision", {**answer, "analysis": {**_ANALYSIS, "revision": 1}, "reply": "Gold: 700 USD"}, 1),
+        ("conflicting replay", {**answer, "reply": "Gold: 800 USD"}, None),
+        ("completion behind retry", {**answer, "analysis": {**_ANALYSIS, "revision": 3}}, 3),
+        ("late failure", {**answer, "status": "failed", "analysis": None, "reply": "deadline"}, None),
+        ("different question", {**answer, "question": "another ask", "analysis": {**_ANALYSIS, "revision": 9}}, 9)
     ]:
         cursor = _Scripted(_turn_rules(row=base))
         with patch.object(conversations, "_pg", return_value=_Connection(cursor)), \
                 patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000):
             result = conversations.TURNS.record("user", _CID, _KEY, late)
-        if result.get("recorded") or cursor.writes():
+        failed = [params for text, params in cursor.writes() if text.startswith('UPDATE "chat"."analysis_revision" SET status')]
+        if (result.get("recorded") or [text for text, _ in cursor.writes() if "conversation_turn" in text]
+                or failed != ([] if withdrawn is None else [("failed", _ANALYSIS["analysis_id"], withdrawn, "complete")])):
             errors.append(case)
+    # A refused write naming a revision a kept turn or retry names withdraws nothing.
+    cursor = _Scripted([('FROM "chat"."conversation_turn" WHERE conversation_id = %s AND (', (1,), []), *_turn_rules(row=base)])
+    with patch.object(conversations, "_pg", return_value=_Connection(cursor)), \
+            patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000):
+        assert not conversations.TURNS.record("user", _CID, _KEY, {**answer, "analysis": {**_ANALYSIS, "revision": 1},
+                                                                  "reply": "Gold: 700 USD"})["recorded"]
+    assert cursor.writes() == [], cursor.writes()
     retry_row = (4, answer["question"], answer["reply"], _ANALYSIS, _CHECK, 150, newest)
     for case, late in [
         ("same retry twice", newest),
@@ -1403,19 +1413,46 @@ def test_a_refused_turn_names_the_turn_kept():
     shown = {"key": _KEY, "seq": 12, "question": question, "status": "answered", "reply": answer, "analysis": first,
              "check": mark, "retry": None}
     limit = patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000)
-    for case, late in [
+    second = {**first, "analysis_id": "a_" + "5" * 32}
+    withdrawn = ('UPDATE "chat"."analysis_revision" SET status = %s WHERE analysis_id = %s AND revision = %s AND status = %s',
+                 ("failed", second["analysis_id"], 1, "complete"))
+    removed = ('DELETE FROM "chat"."analysis" a WHERE a.analysis_id = %s AND a.conversation_id = %s AND NOT EXISTS '
+               '(SELECT 1 FROM "chat"."analysis_revision" ar WHERE ar.analysis_id = a.analysis_id AND ar.status <> %s)',
+               (second["analysis_id"], _CID, "failed"))
+    for case, late, writes, deleted in [
         ("the refused run's failure", {"question": question, "status": "failed", "reply":
                                        "This request ID belongs to a different input. Start a new request.",
-                                       "analysis": None, "check": None}),
+                                       "analysis": None, "check": None}, [], []),
+        # Each run created an analysis: the refused run's, which no turn keeps, is withdrawn and, with no other
+        # revision, removed, so the conversation lists the kept one alone (the review of 583a6911, check A).
         ("the second run's answer in another analysis", {"question": question, "status": "answered",
                                                          "reply": "United States: 876 USD", "check": mark,
-                                                         "analysis": {**first, "analysis_id": "a_" + "5" * 32}}),
+                                                         "analysis": second}, [withdrawn], [removed]),
+        ("the kept revision written again with another mark", {"question": question, "status": "answered",
+                                                               "reply": answer, "analysis": first,
+                                                               "check": {**mark, "level": "likely_correct"}}, [], []),
     ]:
         cursor = _Scripted(_turn_rules(row=row))
         with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
             result = conversations.TURNS.record("user", _CID, _KEY, late)
         assert result == {"key": _KEY, "seq": 12, "recorded": False, "conflict": True, "turn": shown}, (case, result)
-        assert cursor.writes() == [], case
+        assert cursor.writes() == writes, (case, cursor.writes())
+        assert [(text, params) for text, params in cursor.statements if text.startswith("DELETE")] == deleted, case
+    # The refused run's is an earlier revision of the kept turn's analysis (the later one was kept first): it is
+    # failed, and the analysis's latest revision, the kept one's, stays (its guard names the withdrawn revision).
+    kept_later = (12, question, "answered", answer, {**first, "revision": 2}, mark, 140, None)
+    cursor = _Scripted([("ORDER BY revision DESC LIMIT 1", (2, question), []), *_turn_rules(row=kept_later)])
+    with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
+        result = conversations.TURNS.record("user", _CID, _KEY, {"question": question, "status": "answered",
+                                                                  "reply": "United States: 876 USD", "check": mark,
+                                                                  "analysis": first})
+    assert result["conflict"] and result["turn"]["analysis"] == {**first, "revision": 2}, result
+    assert cursor.writes() == [
+        ('UPDATE "chat"."analysis_revision" SET status = %s WHERE analysis_id = %s AND revision = %s AND status = %s',
+         ("failed", first["analysis_id"], 1, "complete")),
+        ('UPDATE "chat"."analysis" SET latest_revision = %s, latest_question = %s, updated_at = now() '
+         'WHERE analysis_id = %s AND latest_revision = %s', (2, question, first["analysis_id"], 1))], cursor.writes()
+    assert not [text for text, _ in cursor.statements if text.startswith("DELETE")]
     cursor = _Scripted(_turn_rules(row=row))
     with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
         result = conversations.TURNS.record("user", _CID, _KEY, {"question": question, "status": "answered",

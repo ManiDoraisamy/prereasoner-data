@@ -79,6 +79,6 @@ assert.match(pane, /if \(asking && history\.length && history\[history\.length -
 assert.doesNotMatch(pane, /api\('\/chat', \{[^}]*tables/);
 // A question whose turn the server keeps another answer of (a request delivered twice: the Chrome gate of 417f2d07,
 // 2026-12-17) settles as the kept answer, as every reload shows it (turn-renderer.js keptAnswer).
-assert.match(pane, /const kept = renderer\.keptAnswer && renderer\.keptAnswer\(response\);\n\s*state\.turns\[state\.turns\.length - 1\] = kept\n\s*\? \{question, reply: kept\.reply, reasoning: \[\], conversationId: state\.conversationId, key: turnKey, check: kept\.check\}/);
+assert.match(pane, /const kept = renderer\.keptAnswer && renderer\.keptAnswer\(response, question\);\n\s*state\.turns\[state\.turns\.length - 1\] = kept\n\s*\? \{question, reply: kept\.reply, reasoning: \[\], conversationId: state\.conversationId, key: turnKey, check: kept\.check\}/);
 assert.match(pane, /state\.history\.push\(\{role: 'assistant', content: kept \? kept\.reply : \(response\.reply \|\| ''\)\}\);/);
 console.log('Excel and shared conversation UI: 32 checks passed');

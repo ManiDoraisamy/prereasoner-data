@@ -363,7 +363,7 @@ async function ask(question) {
     state.conversationId = response.conversation_id || state.conversationId;
     // The server keeps another answer under this turn's key (a request delivered twice, its second run refused): the
     // turn is the kept answer, as every reload shows it (turn-renderer.js keptAnswer).
-    const kept = renderer.keptAnswer && renderer.keptAnswer(response);
+    const kept = renderer.keptAnswer && renderer.keptAnswer(response, question);
     state.turns[state.turns.length - 1] = kept
       ? {question, reply: kept.reply, reasoning: [], conversationId: state.conversationId, key: turnKey, check: kept.check}
       : {
