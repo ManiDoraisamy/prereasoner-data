@@ -637,21 +637,37 @@ def stated_probability(program, catalog) -> float:
     returns rests on the loading's group question, no sum showing it (2026-12-16: a near-even reading moved
     "Statewide" out of a total with nothing shown and no effect on the mark). The product of that reading's probability
     over the tables it reads (CatalogTable.stated_probability); 1.0 for a program reading every line its conditions
-    keep (Agg summaries, a condition naming a stated or printed line) and on a table stating none."""
+    keep (Agg summaries, a condition naming a stated or printed line) and on a table stating none. A calculation or a
+    check whose two sides leave out lines holding one value rests on its reading once (the eleventh outside review,
+    2026-12-17: "the total less the largest" read 0.9 twice, 0.81, and lost a choice it won at 0.9): each table's
+    left-out lines are joined first, and each value they hold is read once."""
+    left_out: dict[str, int] = {}
+    _left_out_lines(program, catalog, left_out)
+    probability = 1.0
+    for table_id in sorted(left_out):
+        probability *= catalog.table(table_id).stated_probability(left_out[table_id])
+    return probability
+
+
+def _left_out_lines(program, catalog, left_out: dict[str, int]) -> None:
+    """The stated lines each figure of a program keeps by its conditions and reads without (stated_probability), joined
+    per table into ``left_out``."""
     if isinstance(program, Stated):
-        return stated_probability(program.figure, catalog)
-    if isinstance(program, Calc):
-        return stated_probability(program.left, catalog) * stated_probability(program.right, catalog)
-    if isinstance(program, Check):
-        return stated_probability(program.left, catalog) * (stated_probability(program.right, catalog) if program.right is not None else 1.0)
+        _left_out_lines(program.figure, catalog, left_out)
+        return
+    if isinstance(program, (Calc, Check)):
+        _left_out_lines(program.left, catalog, left_out)
+        if program.right is not None:
+            _left_out_lines(program.right, catalog, left_out)
+        return
     table = catalog.table(program.table)
     if not table.stated_mask or (isinstance(program, Agg) and program.summaries) or addresses_printed(program.where):
-        return 1.0
+        return
     index = index_of(table)
     kept = table.stated_mask
     for condition in program.where:
         kept &= index.mask(condition)
         if not kept:
-            return 1.0
-    return table.stated_probability(kept)
+            return
+    left_out[program.table] = left_out.get(program.table, 0) | kept
 

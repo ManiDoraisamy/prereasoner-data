@@ -380,6 +380,51 @@ def test_a_count_and_an_average_read_a_long_tables_summary_lines_as_well_as_with
     assert _one(_answer(flat_pa, RequestTables(plain_catalog))) == 17 and read_as(flat_pa, plain_catalog) == 'the number of lines on "Health" where Prevention Agenda is "yes"'
 
 
+def test_one_group_reading_two_figures_rest_on_counts_once():
+    """The eleventh outside review (2026-12-17) on 92fa151a: a figure that leaves a long table's summary lines out rests
+    on the loading's group reading of the values they hold (stated_probability), and a calculation or a check whose two
+    sides both leave the same lines out rests on that one reading, not on it twice: "the total less the largest", both
+    without the Statewide lines, read 0.9 x 0.9 = 0.81, and a choice between it at 0.54 and another answer at 0.46 picked
+    the other (0.54 x 0.81 = 0.437 < 0.46, where 0.54 x 0.9 = 0.486 > 0.46). Each table's kept lines are joined before
+    the reading is read, so a value counts once; values read apart, on one table or on two, still multiply."""
+    from dataclasses import replace
+    from engine.program.closed import choose_answer
+    health = [["Year", "County", "Indicator", "Size"]]
+    for year in (2021, 2022):
+        for county, size in (("Albany", 100), ("Bronx", 200), ("Erie", 300), ("Statewide", 600), ("Upstate", 400)):
+            health += [[year, county, indicator, size + year % 7] for indicator in ("Smoking", "Obesity", "Asthma")]
+    dairy = [["Year", "Period", "Data_item", "Value"]]
+    for year in (2018, 2019, 2020):
+        dairy += [[year, period, "feed value", value] for period, value in (("Q1", 11.5), ("Q2", 12.5), ("Q3", 13.0), ("Q4", 9.0))]
+        dairy += [[year, "Annual", "feed value", 12.25]]
+    book = workbook_from_json({"name": "book", "tabs": [{"name": "Health", "rows": health}, {"name": "Dairy", "rows": dairy}]})
+    catalog = Catalog.from_model(compile_workbook(book, groups={"Health": {2: {"Statewide": 0.9}}, "Dairy": {2: {"Annual": 0.8}}}))
+    records, quarters = catalog.tables
+    assert records.stated_mask and quarters.stated_mask, (records.stated_mask, quarters.stated_mask)
+    size = Col(records.id, 3)
+    total, peak = Agg(SUM, size, records.id), Agg(MAX, size, records.id)
+    assert stated_probability(total, catalog) == 0.9 and stated_probability(peak, catalog) == 0.9
+    # positive: both sides of a calculation, of a check, and a side keeping only some of the same lines rest on one reading
+    assert stated_probability(Calc(total, MINUS, peak), catalog) == 0.9
+    assert stated_probability(Check(VERSUS, total, op=GT, right=peak), catalog) == 0.9
+    in_2021 = Agg(SUM, size, records.id, (Equals(Col(records.id, 0), 2021),))
+    assert stated_probability(Calc(total, MINUS, in_2021), catalog) == 0.9
+    # the choice it fed: 0.54 x 0.9 outweighs 0.46; read twice (0.81) it did not
+    weight = stated_probability(Calc(total, MINUS, peak), catalog)
+    assert choose_answer({"r00": 0.54, "r01": 0.46}, ("a", "b"), rests_on=(weight, 1.0)).pick == 0
+    # contrastive: a side that reads the summary lines rests on nothing; the other side's reading is the whole
+    assert stated_probability(Calc(total, MINUS, replace(peak, summaries=True)), catalog) == 0.9
+    # negative: readings of different values stay apart, across tables (0.9 x 0.8) and within one table
+    assert stated_probability(Calc(total, MINUS, Agg(COUNT, None, quarters.id)), catalog) == 0.9 * 0.8
+    two = Catalog.from_model(compile_workbook(book, groups={"Health": {2: {"Statewide": 0.9, "Upstate": 0.7}}}))
+    both = two.tables[0]
+    assert both.stated_probability(both.stated_mask) == 0.9 * 0.7
+    whole = Agg(SUM, Col(both.id, 3), both.id)
+    upstate_only = Agg(SUM, Col(both.id, 3), both.id, (Equals(Col(both.id, 1), "upstate"),))
+    assert stated_probability(Calc(whole, MINUS, upstate_only), two) == 0.9 * 0.7
+    assert stated_probability(Calc(upstate_only, MINUS, upstate_only), two) == stated_probability(upstate_only, two)
+
+
 def test_a_stated_summary_is_named_by_its_value_never_by_its_label():
     """Fresh dev FD-0351 (2026-12-16, A9): "did the observed all-cause mortality in Alabama exceed the upper bound ... week
     ending May 13, 2017" was read on the line labelled "2017-05-13 united states predicted (weighted) all causes" once the
@@ -4071,6 +4116,7 @@ def test_a_contains_coordinate_is_read_by_one_parser():
 
 
 TESTS = [
+    test_one_group_reading_two_figures_rest_on_counts_once,
     test_a_question_reads_its_conditions_once_not_at_each_of_its_frames,
     test_a_contains_coordinate_is_read_by_one_parser,
     test_a_backbones_tokenizer_takes_one_call_at_a_time,

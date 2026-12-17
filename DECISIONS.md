@@ -5,6 +5,19 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A judgment both sides of a figure read counts once (2026-12-17)
+
+**Decision.** A program's stated probability (`engine/program/index.py` `stated_probability`: how sure the reading
+is that the stated lines its conditions leave out are not its rows) joins each table's left-out lines over the whole
+program, both sides of a calculation or a check included, and reads each table's once
+(`CatalogTable.stated_probability`).
+
+**Why.** The two sides were multiplied, so one group judgment read by both sides counted twice: "the total less the
+largest" read 0.9 twice, 0.81, and lost a choice it wins at 0.9 (the eleventh outside review, 2026-12-17; a miss of
+92fa151a). On the dev sets 3 of 60,033 candidates' probabilities rise and no answer moves (messy 106 of 120, WTQ 231
+of 300, DataBench 262 of 300, fresh dev 505 of 622, the recorded replay at exact parity); none of the demo set's 4,395
+candidates changes.
+
 ## The dev replay grades the engine's own pick (2026-12-17)
 
 **Decision.** The dev replay saves, with each record, the listed candidate the engine's selection served (`pick`: the
