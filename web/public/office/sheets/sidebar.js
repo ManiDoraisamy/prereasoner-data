@@ -594,7 +594,11 @@
 
         // Straight to the API with the sidebar's sign-in: through google.script.run and Apps Script, 9 MB took 45 s
         // on its way to an engine that stored it in 1.3 s (2026-10-30). A sidebar whose sign-in failed (a browser
-        // that blocks the frame's storage) has no token, and the script uploads for it.
+        // that blocks the frame's storage) has no token, and the script uploads for it (Code.js fetchJson_ measures
+        // that body). The body is measured as it is posted, in UTF-8 bytes as the service measures it (upload-limits.js
+        // requestBytes, the engine's MAX_REQUEST_BYTES), and refused here, in words, before it is sent: a sheet's CSV
+        // can double once escaped (the eleventh outside review, 2026-12-17: 16.0 MB of CSV holding backslashes went
+        // out as 32.0 MB, refused by the service after the upload).
         async function uploadSheet(conversationId, question, tables) {
           var token = null;
           if (state.signedIn && window.__prereasonerLive && window.__prereasonerLive.idToken) {
@@ -604,11 +608,17 @@
             return callServer('syncPrereasonerConversation',
               {conversationId: conversationId, question: question, tables: tables});
           }
+          var payload = JSON.stringify({id: conversationId || '', question: question, tables: tables.map(function (table) {
+            return {name: table.name, data: table.data, source: table.source};
+          })});
+          var limit = window.UPLOAD_LIMITS && window.UPLOAD_LIMITS.requestBytes;
+          if (limit && new TextEncoder().encode(payload).length > limit) {
+            throw new Error('The spreadsheet is larger than one upload holds (' + limit / 1048576 +
+              ' MB); remove a tab or some of its rows.');
+          }
           var response = await fetch(SYNC_URL, {method: 'POST',
             headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + token},
-            body: JSON.stringify({id: conversationId || '', question: question, tables: tables.map(function (table) {
-              return {name: table.name, data: table.data, source: table.source};
-            })})});
+            body: payload});
           var body = await response.json().catch(function () { return {}; });
           if (!response.ok) throw new Error(body.error || 'Prereasoner could not sync this spreadsheet.');
           return {changed: !!body.changed, conversationId: body.conversation_id || conversationId,

@@ -509,7 +509,9 @@ check(source.includes("addItem('Ask a question', 'showSidebar')") && source.incl
 
 // The hosted sidebar itself, with its importer, on stubs of the page, against a script: google.script.run has exactly
 // the functions `script` has, as it has only those a published version defines.
-function sidebarOn(script) {
+// `direct`: a signed-in sidebar (a token from its sign-in), which posts the sheet itself to the sync endpoint through
+// `direct.fetch`, measured against `direct.requestBytes` when given (the page's own limit otherwise).
+function sidebarOn(script, direct) {
   const elements = {};
   const element = id => elements[id] || (elements[id] = {id, innerHTML: '', textContent: '', value: '', hidden: false,
     disabled: false, dataset: {}, listeners: {}, addEventListener(type, listener) { this.listeners[type] = listener; },
@@ -522,12 +524,16 @@ function sidebarOn(script) {
       [name, arg => { setTimeout(() => { try { ok(JSON.parse(JSON.stringify(script[name](arg) ?? null))); } catch (error) { fail(error); } }, 0); }]))})}}},
     PrereasonerShell: {reasonBase: 'https://chat.prereasoner.com/reason/'},
     PrereasonerSuggestions: {create: () => ({update() {}, setActive() {}}), merge: () => null},
-    __prereasonerLive: {signIn: async () => 'sheet-user'}};
+    __prereasonerLive: direct ? {signIn: async () => 'sheet-user', idToken: async () => 'firebase-id-token'} : {signIn: async () => 'sheet-user'}};
+  if (direct) page.fetch = direct.fetch;
   page.window = page.self = page.globalThis = page;
   vm.createContext(page);
   const publicFile = file => fs.readFileSync(path.join(root, '../web/public', file), 'utf8');
   for (const file of ['vendor/xlsx-0.20.3.full.min.js', 'lib/upload-limits.js', 'lib/number-format.js', 'lib/workbook-import.js',
-    'lib/turn-renderer.js', 'office/sheets/sidebar.js']) vm.runInContext(publicFile(file), page);
+    'lib/turn-renderer.js', 'office/sheets/sidebar.js']) {
+    vm.runInContext(publicFile(file), page);
+    if (file === 'lib/upload-limits.js' && direct && direct.requestBytes) page.UPLOAD_LIMITS = {...page.UPLOAD_LIMITS, requestBytes: direct.requestBytes};
+  }
   const until = async (condition, what) => {
     for (let waited = 0; !condition(); waited += 5) {
       assert(waited < 30000, 'the sidebar never showed ' + what + '; it shows: ' + elements.thread.innerHTML);
@@ -589,6 +595,53 @@ const scriptOf = addon => Object.fromEntries(Object.keys(addon)
   opened.ask('total amount');
   await opened.until(() => opened.thread().includes('Done.'), 'the answer');
   check(!opened.thread().includes('Not read'), 'told once');
+
+  // The signed-in sidebar posts the sheet itself (sidebar.js uploadSheet), the ordinary path: it measures the body it
+  // posts, in UTF-8 bytes, against the service's limit before sending it, as the script does for a sidebar whose
+  // sign-in failed (the 2026-12-17 review: a968c978 measured only the script's path). Escape-heavy and multibyte cells
+  // make the body's bytes differ from its characters and from the sheet's CSV.
+  const SYNCED = {conversation_id: 'c_0123456789abcdef0123456789abcdef', changed: true, source_hash: 'b'.repeat(64)};
+  const posting = () => {
+    const posts = [];
+    return {posts, fetch: async (url, init) => {
+      assert(String(url).endsWith('/api/conversation/sync'), 'the signed-in sidebar fetches only the sync: ' + url);
+      posts.push(init.body);
+      return {ok: true, json: async () => SYNCED};
+    }};
+  };
+  const special = [['id', 'note'], [1, 'C:\\path\\to\\file "quoted" é ü ✓ 漢字'], [2, '\\'.repeat(40) + '"'.repeat(20)]];
+  const signedIn = (rows, requestBytes) => {
+    const net = posting();
+    const tab = sheet(80, 'Special', rows);
+    const script = scriptOf(load(book([tab], tab), {
+      'https://identitytoolkit.googleapis.com/': [200, {idToken: 'firebase-id-token'}],
+      'https://chat.prereasoner.com/api/spreadsheet/conversation/restore': [200, {conversation_id: '', state: null, source_changed: false}],
+      'https://chat.prereasoner.com/api/spreadsheet/conversation/state': [200, {}]
+    }));
+    return {net, page: sidebarOn(script, {fetch: net.fetch, requestBytes})};
+  };
+  const control = signedIn(special);
+  await control.page.until(() => control.net.posts.length === 1, 'the signed-in upload');
+  const sent = Buffer.byteLength(control.net.posts[0], 'utf8');
+  check(sent > control.net.posts[0].length, `the body's bytes exceed its characters (${sent} > ${control.net.posts[0].length})`);
+  for (const [limit, posts] of [[sent - 1, false], [sent, true], [sent + 1, true]]) {
+    const one = signedIn(special, limit);
+    if (posts) {
+      await one.page.until(() => one.net.posts.length === 1, 'the upload at ' + limit + ' bytes');
+      equal(one.net.posts[0], control.net.posts[0], 'the body measured is the body posted, at ' + limit + ' bytes');
+    } else {
+      one.page.ask('total amount');
+      await one.page.until(() => one.page.thread().includes('larger than one upload holds'), 'the refusal at ' + limit + ' bytes');
+      equal(one.net.posts.length, 0, 'a body one byte past the limit is never posted');
+    }
+  }
+  // 16 MB of CSV holding backslashes is 32 MB once escaped: past the page's own 30 MiB, refused before it is sent (500
+  // cells of 32,000 backslashes, under Sheets' 32,767 characters a cell).
+  const escaped = [['id', 'path']].concat(Array.from({length: 500}, (_, i) => [i, '\\'.repeat(32000)]));
+  const big = signedIn(escaped);
+  big.page.ask('total amount');
+  await big.page.until(() => big.page.thread().includes('larger than one upload holds (30 MB)'), 'the 16 MB escaped sheet refused');
+  equal(big.net.posts.length, 0, 'the escaped 16 MB sheet is never posted');
 
   console.log('Sheets add-on: ' + checks + ' checks passed');
 })().catch(error => { console.error(error); process.exit(1); });
