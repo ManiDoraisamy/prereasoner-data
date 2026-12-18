@@ -623,26 +623,28 @@ def _day(value):
         return None
 
 
+# The months as the fresh sets' keys and sheets write them, named here: strptime's %B and %b follow the process's
+# locale, and under a German one the grader refused "March" and "Oct-23" (the review of 2026-12-18)
+_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december")
+
+
+def _month_of(word) -> int | None:
+    """A month's English name, written out or in its first three letters, in any case ("March", "mar"): its number;
+    None for any other text."""
+    text = str(word).strip().casefold()
+    return next((number for number, name in enumerate(_MONTHS, 1) if text in (name, name[:3])), None)
+
+
 def _month_headed(answer) -> str | None:
-    """A month as a sheet heads its column, "Sep-23" (the month's short name, then the year's last two digits): that
-    month as YYYY-MM. Read as a written date the same text is the 23rd of September of the current year."""
-    import datetime as dt
-    try:
-        month = dt.datetime.strptime(str(answer).strip(), "%b-%y")
-    except ValueError:
+    """A month as a sheet heads its column, "Sep-23" (the month's short name, then the year's last two digits, 69 to 99
+    the 1900s and 00 to 68 the 2000s, as strptime's %y reads them): that month as YYYY-MM. Read as a written date the
+    same text is the 23rd of September of the current year."""
+    held = re.fullmatch(r"([A-Za-z]{3})-(\d{2})", str(answer).strip())
+    month = _month_of(held.group(1)) if held else None
+    if month is None:
         return None
-    return f"{month.year:04d}-{month.month:02d}"
-
-
-def _month_alone(answer) -> int | None:
-    """A month named alone, written out or short ("March", "Mar"): its number; None for any other text."""
-    import datetime as dt
-    for form in ("%B", "%b"):
-        try:
-            return dt.datetime.strptime(str(answer).strip(), form).month
-        except ValueError:
-            continue
-    return None
+    year = int(held.group(2))
+    return f"{year + (1900 if year >= 69 else 2000):04d}-{month:02d}"
 
 
 def _year_fixed(question) -> str | None:
@@ -678,7 +680,7 @@ def _dates_agree(answer, gold, question=None) -> bool:
     if re.fullmatch(r"\d{4}-\d{2}", gold):
         if _month_headed(answer) == gold:
             return True
-        month = _month_alone(answer)
+        month = _month_of(answer)
         if month is not None:
             return month == int(gold[5:]) and _year_fixed(question) == gold[:4]
         day = _day(answer)
