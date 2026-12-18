@@ -634,10 +634,34 @@ def _month_headed(answer) -> str | None:
     return f"{month.year:04d}-{month.month:02d}"
 
 
-def _dates_agree(answer, gold) -> bool:
+def _month_alone(answer) -> int | None:
+    """A month named alone, written out or short ("March", "Mar"): its number; None for any other text."""
+    import datetime as dt
+    for form in ("%B", "%b"):
+        try:
+            return dt.datetime.strptime(str(answer).strip(), form).month
+        except ValueError:
+            continue
+    return None
+
+
+def _year_fixed(question) -> str | None:
+    """The one year a question names ("In which month of 2026 ..."): None where it names none, two or more, or a span
+    ("2025-26", "2025 to 2026" names two)."""
+    if not question:
+        return None
+    text = str(question)
+    if re.search(r"(?<!\d)[12]\d{3}\s*[-\u2013/]\s*\d{2,4}(?!\d)", text):
+        return None
+    years = set(re.findall(r"(?<![\d.,])([12]\d{3})(?![\d.,]\d|\d)", text))
+    return years.pop() if len(years) == 1 else None
+
+
+def _dates_agree(answer, gold, question=None) -> bool:
     """At the gold's precision: a gold year takes any day of that year, the year itself, or a text whose only number is
-    that year ("FY 2023"; not "2023-24", not "Q4 2023"); a gold month any day of it, or the month as a sheet heads a
-    column ("Sep-23")."""
+    that year ("FY 2023"; not "2023-24", not "Q4 2023"); a gold month any day of it, the month as a sheet heads a
+    column ("Sep-23"), or the month named alone ("March") where the question fixes the gold's year (_year_fixed), and
+    nowhere else."""
     common = _common()
     gold = common.norm_date(gold)
     plain = common.norm_date(answer)
@@ -654,6 +678,9 @@ def _dates_agree(answer, gold) -> bool:
     if re.fullmatch(r"\d{4}-\d{2}", gold):
         if _month_headed(answer) == gold:
             return True
+        month = _month_alone(answer)
+        if month is not None:
+            return month == int(gold[5:]) and _year_fixed(question) == gold[:4]
         day = _day(answer)
         return day is not None and day[:7] == gold
     want, day = _day(gold), _day(answer)
@@ -688,9 +715,9 @@ def fresh_answer(rows, answer_type: str):
     return None if first in (None, "") else first
 
 
-def fresh_agree(answer_type: str, answer, gold) -> bool:
+def fresh_agree(answer_type: str, answer, gold, question=None) -> bool:
     """The frozen set's rules: numbers within 1e-4 relative, lists order-free, yes/no and text through the set's own
-    normalizers, a date at the gold's precision."""
+    normalizers, a date at the gold's precision (a month named alone in the year the question fixes, _dates_agree)."""
     common = _common()
     if answer is None or gold is None:
         return False
@@ -702,7 +729,7 @@ def fresh_agree(answer_type: str, answer, gold) -> bool:
         said = common.norm_yes_no(answer)
         return said in ("yes", "no") and said == common.norm_yes_no(gold)
     if answer_type == "date":
-        return _dates_agree(answer, gold)
+        return _dates_agree(answer, gold, question)
     a, b = common.to_number(answer), common.to_number(gold)     # a name: a year or a code written as a number reads as that number
     if a is not None and b is not None:
         return _numbers_agree(a, b)
@@ -776,10 +803,10 @@ def fresh_dev() -> list[Item]:
                 continue
             answer_type, gold = row["answer_type"], row["gold"]
             others = accepted.get(row["id"]) or []
-            also = (lambda rows, t=answer_type, others=others: any(fresh_agree(t, fresh_answer(list(rows), t), other) for other in others)) if others else None
+            also = (lambda rows, t=answer_type, others=others, q=row["question"]: any(fresh_agree(t, fresh_answer(list(rows), t), other, q) for other in others)) if others else None
             items.append(Item(f"fd/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
                               _fresh_loader(row["workbook_file"]),
-                              lambda rows, t=answer_type, g=gold: fresh_agree(t, fresh_answer(list(rows), t), g), also, [],
+                              lambda rows, t=answer_type, g=gold, q=row["question"]: fresh_agree(t, fresh_answer(list(rows), t), g, q), also, [],
                               program=row["program"], answer=str(gold)))
     return items
 
@@ -801,7 +828,7 @@ def fresh_frozen() -> list[Item]:
             answer_type, gold = row["answer_type"], row["gold"]
             items.append(Item(f"ff/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
                               _fresh_loader(row["workbook_file"], FRESH_FROZEN),
-                              lambda rows, t=answer_type, g=gold: fresh_agree(t, fresh_answer(list(rows), t), g), None, []))
+                              lambda rows, t=answer_type, g=gold, q=row["question"]: fresh_agree(t, fresh_answer(list(rows), t), g, q), None, []))
     return items
 
 
@@ -817,7 +844,7 @@ def fresh_judge() -> list[Item]:
             answer_type, gold = row["answer_type"], row["gold"]
             items.append(Item(f"fj/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
                               _fresh_loader(row["workbook_file"], FRESH_JUDGE),
-                              lambda rows, t=answer_type, g=gold: fresh_agree(t, fresh_answer(list(rows), t), g), None, []))
+                              lambda rows, t=answer_type, g=gold, q=row["question"]: fresh_agree(t, fresh_answer(list(rows), t), g, q), None, []))
     return items
 
 
@@ -841,7 +868,7 @@ def fresh_unread() -> list[Item]:
             answer_type, gold = row["answer_type"], row["gold"]
             items.append(Item(f"fn/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
                               _fresh_loader(row["workbook_file"], FRESH_UNREAD),
-                              lambda rows, t=answer_type, g=gold: fresh_agree(t, fresh_answer(list(rows), t), g), None, []))
+                              lambda rows, t=answer_type, g=gold, q=row["question"]: fresh_agree(t, fresh_answer(list(rows), t), g, q), None, []))
     return items
 
 
@@ -862,10 +889,10 @@ def fresh_unseen() -> list[Item]:
             if row["id"] not in scored:
                 continue
             answer_type, gold, written = row["answer_type"], row["gold"], row.get("gold_as_written")
-            also = (lambda rows, t=answer_type, w=written: fresh_agree(t, fresh_answer(list(rows), t), w)) if written not in (None, "") else None
+            also = (lambda rows, t=answer_type, w=written, q=row["question"]: fresh_agree(t, fresh_answer(list(rows), t), w, q)) if written not in (None, "") else None
             items.append(Item(f"fu/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
                               _fresh_loader(row["workbook_file"], FRESH_UNSEEN),
-                              lambda rows, t=answer_type, g=gold: fresh_agree(t, fresh_answer(list(rows), t), g), also, []))
+                              lambda rows, t=answer_type, g=gold, q=row["question"]: fresh_agree(t, fresh_answer(list(rows), t), g, q), also, []))
     return items
 
 
