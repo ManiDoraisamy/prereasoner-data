@@ -330,6 +330,23 @@ def test_a_groups_subtotal_is_printed_wherever_it_stands():
     assert not _tab(rows).tables[0].printed
 
 
+def test_a_groups_subtotal_within_its_rounding_is_weighed_after_the_screen():
+    """A group's lines are screened together before they are weighed one by one (line_facts._could_tie): the screen must
+    keep every line sums_to ties, a subtotal of published hundredths a few hundredths off its group's sum included. P's
+    six lines add up to 131.31 and 15.21; its printed line says 131.34 and 15.24, inside the rounding of six cells and
+    its own (3.5 hundredths), so it is P's subtotal. A screen allowing only a fixed gap dropped it."""
+    def rows_of(new, back):
+        return [["State", "Platform", "New", "Back"], ["a", "P", 10.11, 1.01], ["b", "Q", 20, 2], ["c", "P", 30.22, 3.02],
+                ["d", "Q", 40, 4], ["e", "P", 50.33, 5.03], ["f", "Q", 60, 6], ["g", "P", 7.44, 1.04], ["h", "P", 12.55, 2.05],
+                ["i", "P", 20.66, 3.06], ["j", "Q", 25, 3], ["Sum", "P", new, back]]
+    table = _tab(rows_of(131.34, 15.24)).tables[0]
+    assert [line.row for line in table.printed] == [12]
+    assert table.printed[0].role == SUBTOTAL and names.S_GROUP_TIE in table.printed[0].signals
+    # contrastive: four hundredths off on each figure is past the rounding, and the line stays a record
+    table = _tab(rows_of(131.35, 15.25)).tables[0]
+    assert not table.printed and 12 in [line.row for line in table.lines]
+
+
 def test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed():
     """A state portal's long table prints each year, region and sex's "Total" age group beside the age groups it adds
     up (regress/sets/fresh_dev, the opioid deaths of 2026-11-30: "the average deaths per age group" and "the top two age
@@ -2370,7 +2387,7 @@ TESTS = [
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
     test_continuation_lines_take_no_label, test_a_family_says_how_much_its_members_repeat_each_other, test_a_date_from_the_clock_is_no_as_of, test_an_unchanged_sheet_keeps_its_hash_and_its_model,
-    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total, test_a_years_summary_line_adds_some_figures_and_averages_the_others, test_a_total_whose_figures_copy_other_cells_ties_its_blocks, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_value_read_as_standing_for_its_columns_others_is_printed_where_no_sum_shows_it, test_a_tab_compiled_again_for_its_groups_reads_its_lines_once, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
+    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total, test_a_years_summary_line_adds_some_figures_and_averages_the_others, test_a_total_whose_figures_copy_other_cells_ties_its_blocks, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_groups_subtotal_within_its_rounding_is_weighed_after_the_screen, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_value_read_as_standing_for_its_columns_others_is_printed_where_no_sum_shows_it, test_a_tab_compiled_again_for_its_groups_reads_its_lines_once, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
     test_sparse_label_column_fills_down_and_traces_to_its_source, test_stacked_tables_split, test_repeated_header_continues_its_table, test_side_by_side_blocks_split, test_spacer_columns_do_not_split_one_table,
     test_repeated_blocks_merge_into_one_family, test_months_across_are_an_axis, test_sequence_and_group_axes, test_stray_cells_are_set_apart_by_kind, test_a_number_with_a_bracketed_aside_reads_as_its_number, test_a_column_of_one_unit_reads_as_numbers, test_hidden_lines_and_columns_are_kept_and_flagged,
     test_label_value_notes, test_tab_family_merges_with_the_tab_name_as_a_column, test_direct_markers_name_the_header, test_style_alone_never_moves_the_first_header, test_a_line_of_withheld_values_is_no_header, test_a_first_record_shaped_like_the_next_is_no_second_header_line, test_a_lone_year_after_a_gap_opens_a_section, test_a_month_under_its_headings_year_is_that_years_month, test_a_column_of_dates_written_in_digits_is_dates,

@@ -6,6 +6,8 @@ from collections import Counter
 from dataclasses import dataclass
 from functools import lru_cache
 
+import numpy as np
+
 from engine.sheet.grid import Grid
 from engine.sheet.names import F_CURRENCY, FX_AGG_COLUMN, FX_AGG_ROW, FX_COLUMN_ARITH, FX_LINK, FX_LINK_COLUMN, V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT
 from engine.sheet.values import parse_number, year_number
@@ -97,6 +99,7 @@ NEAR_TIE_MOST = 0.9     # ...and on at least this share of its figures: a total'
 SUMMARY_SUMS = 2        # a line whose figures are each its block's sum or its block's mean, at least this many of them sums: the block's summary
 LONG_TIE_CELLS = 8      # one figure that is to the cent the sum of this many nonzero cells or more...
 LONG_TIE_SIZE = 10_000  # ...and at least this large is a total by itself: the line's other figures may be means or rates, which add up to nothing
+SCREEN_SLACK = 1e-7     # _could_tie's allowance for a column summed in another order: this share of its cells' absolute sum
 
 
 def _block_ties(grid: Grid) -> dict[int, int]:
@@ -370,7 +373,11 @@ def _group_ties(grid: Grid, taken: dict[int, int]) -> dict[int, int]:
     the same text in one of its text columns, summing at least BLOCK_TIE_CELLS nonzero cells: a printed subtotal of a
     group, by its arithmetic and whatever its words, wherever it stands (a platform's line under the states of both
     platforms). At least OVER_TIE_FIGURES and half of its figures must tie, through one text column. Lines that tie a
-    block (taken) are no part of a group's sum and need no group."""
+    block (taken) are no part of a group's sum and need no group.
+
+    A group's lines are screened together first (_could_tie): only a group holding a line that could tie is summed
+    line by line, and only such lines are weighed. Summing and weighing every line of every group was 61% of a
+    workbook's first compile, every make and class of 7,000 cars (EPA's automotive trends, 2026-12-18)."""
     shapes = grid.shapes or {}
     numbers: dict[int, dict[int, float]] = {}
     written_as: dict[int, dict[int, int]] = {}     # a line's nonzero figures' places and its count of figures, read once
@@ -381,10 +388,19 @@ def _group_ties(grid: Grid, taken: dict[int, int]) -> dict[int, int]:
         for c, cell in grid.rows[r].items():
             if cell.kind == V_TEXT:
                 groups.setdefault((c, str(cell.value)), []).append(r)
+    columns = {c: at for at, c in enumerate(sorted({c for own in numbers.values() for c in own}))}
+    line_at = {r: at for at, r in enumerate(numbers)}
+    figures = np.zeros((len(line_at), len(columns)))     # every line's figures as numbers holds them, 0 where it has none
+    for r, own in numbers.items():
+        for c, v in own.items():
+            figures[line_at[r], columns[c]] = v
     ties: dict[int, int] = {}
     for key in sorted(groups, key=lambda key: (key[0], key[1])):
         rows = [r for r in groups[key] if r not in taken]
         if len(rows) <= BLOCK_TIE_CELLS:
+            continue
+        could = _could_tie(figures[[line_at[r] for r in rows]])
+        if not could.any():
             continue
         total: dict[int, float] = {}
         nonzero: dict[int, int] = {}
@@ -398,16 +414,31 @@ def _group_ties(grid: Grid, taken: dict[int, int]) -> dict[int, int]:
                 if v:
                     nonzero[c] = nonzero.get(c, 0) + 1
                     written[c] = max(written.get(c, 0), held[c])
-        for r in rows:
+        for r, maybe in zip(rows, could):
+            if not maybe:
+                continue
             own = numbers[r]
-            figures = counts.get(r)
-            if figures is None:
-                figures = counts[r] = sum(1 for cell in grid.rows[r].values() if cell.kind == V_NUMBER)
+            figured = counts.get(r)
+            if figured is None:
+                figured = counts[r] = sum(1 for cell in grid.rows[r].values() if cell.kind == V_NUMBER)
             hits = sum(1 for c, v in own.items() if v and nonzero.get(c, 0) - 1 >= BLOCK_TIE_CELLS
                        and sums_to(total[c] - v, v, nonzero[c] - 1, unit_of(written[c])))
-            if hits >= OVER_TIE_FIGURES and hits * 2 >= figures and hits > ties.get(r, 0):
+            if hits >= OVER_TIE_FIGURES and hits * 2 >= figured and hits > ties.get(r, 0):
                 ties[r] = hits
     return ties
+
+
+def _could_tie(figures: np.ndarray) -> np.ndarray:
+    """For each line of a group (a row of ``figures``, 0 where the line has no figure), whether OVER_TIE_FIGURES of its
+    nonzero figures could each equal the sum of their column over the group's other lines, as _group_ties weighs them:
+    true for every line that ties, false only where sums_to must fail. sums_to misses a sum by less than 0.005, or by at
+    most DECIMAL_SHARE (or ROUNDED_SHARE) of the figure and 1e-9 of its unit (at most 1); the screen allows all of that,
+    and SCREEN_SLACK of the column's absolute sum for summing it in another order than the line-by-line sum."""
+    held = figures != 0
+    others = held.sum(axis=0) - 1
+    gap = np.abs((figures.sum(axis=0) - figures) - figures)
+    allowed = max(DECIMAL_SHARE, ROUNDED_SHARE) * np.abs(figures) + 0.006 + SCREEN_SLACK * np.abs(figures).sum(axis=0)
+    return (held & (others >= BLOCK_TIE_CELLS) & (gap <= allowed)).sum(axis=1) >= OVER_TIE_FIGURES
 
 
 PLACES_MOST = 6     # a figure of more decimal places than this was computed, not written: it ties only to the cent
