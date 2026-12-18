@@ -97,6 +97,39 @@ def _present(rel: str) -> bool:
     return (DATA_DIR / rel).is_file()
 
 
+HUB = "https://huggingface.co"
+
+
+def published_digests(repository: str, revision: str, names) -> dict[str, str]:
+    """The SHA-256 of each named file as the weight repository holds it at ``revision``, from the Hub's record of that
+    revision: a file kept in Git LFS carries its SHA-256, and one kept in git itself is fetched and hashed. A name the
+    revision does not hold is left out. The manifest's hashes say what a fetch must find, never what the repository
+    holds: 1f4021e5 named new word vectors' hashes at a revision that held the old ones, so training/kb_tables/promote.py
+    publish found nothing to upload, and the release build failed fetching them (CI on 04577d90, 2026-12-18). Read with
+    HF_TOKEN when one is set (a private replacement repository), anonymously otherwise."""
+    import hashlib
+
+    import httpx
+    wanted = sorted(set(names))
+    token = os.environ.get("HF_TOKEN") or None
+    headers = {"Authorization": f"Bearer {token}"} if token else {}
+    held: dict[str, str] = {}
+    with httpx.Client(timeout=60, follow_redirects=True, headers=headers) as client:
+        response = client.post(f"{HUB}/api/models/{repository}/paths-info/{revision}", data={"paths": wanted})
+        response.raise_for_status()
+        for entry in response.json():
+            name = entry.get("path")
+            if name not in wanted or entry.get("type") != "file":
+                continue
+            oid = (entry.get("lfs") or {}).get("oid")
+            if not oid:
+                body = client.get(f"{HUB}/{repository}/resolve/{revision}/{name}")
+                body.raise_for_status()
+                oid = hashlib.sha256(body.content).hexdigest()
+            held[name] = oid
+    return held
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Provision the gitignored model weights into engine/data/.")
     ap.add_argument("--repo", default=DEFAULT_REPO, help="Hugging Face repo id holding the weights")

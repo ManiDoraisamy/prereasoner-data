@@ -227,6 +227,45 @@ def test_the_word_vectors_are_promoted_alone_under_the_installed_head():
                 "the installed head joins tables the vectors do not hold: country"], promote.gate(promote.INSTALLED, folder)
 
 
+def test_publish_uploads_what_the_pinned_revision_does_not_hold():
+    """1f4021e5 wrote the new word vectors' hashes into the manifest at a revision that held the old ones. publish
+    compared the candidate with the manifest's hashes, found every file the same, uploaded nothing and returned that
+    revision; the release build then failed fetching them (CI on 04577d90, 2026-12-18). publish compares with what the
+    repository holds at the revision (engine/fetch_weights.py published_digests): it uploads every file the revision
+    does not hold, on top of the revision, and nothing when the revision holds them all."""
+    import types
+    from unittest.mock import patch
+
+    from engine.artifact_provenance import sha256_file
+    from training.kb_tables import promote
+    revision = "6" * 40
+    commits = []
+
+    class Api:
+        def __init__(self, token=None):
+            pass
+
+        def create_commit(self, **kwargs):
+            commits.append(kwargs)
+            return types.SimpleNamespace(oid="7" * 40)
+
+    hub = types.SimpleNamespace(HfApi=Api, CommitOperationAdd=lambda path_in_repo, path_or_fileobj: path_in_repo)
+    with tempfile.TemporaryDirectory() as installed, tempfile.TemporaryDirectory() as candidate:
+        folder = _data(Path(candidate))
+        names = sorted(promote._sources(promote.INSTALLED, folder))
+        local = {name: sha256_file(folder / name) for name in names}
+        (Path(installed) / "weights_manifest.json").write_text(json.dumps(
+            {"repository": "prereasoner/prereasoner-weights", "revision": revision, "files": local}), encoding="utf-8")
+        for held, uploaded in (({name: "0" * 64 for name in names}, names), (dict(local), [])):
+            commits.clear()
+            with patch.object(promote, "RUNTIME_DIR", Path(installed)), patch.dict(sys.modules, {"huggingface_hub": hub}), \
+                    patch("engine.fetch_weights.published_digests", lambda repository, at, files: dict(held)):
+                published = promote.publish(promote.INSTALLED, folder)
+            assert [sorted(c["operations"]) for c in commits] == ([uploaded] if uploaded else []), commits
+            assert published == ("7" * 40 if uploaded else revision), published
+            assert all(c["parent_commit"] == revision for c in commits), commits
+
+
 def test_the_words_export_is_audited_before_the_vectors_are_built():
     """The vectors serve what the words hold. On 2026-12-03 the words held 25,676 cities named by their own item id
     ('Q22905' for Bradford), nearly every hospital's word twice, and names in no Latin script under the empty key;
@@ -1320,6 +1359,7 @@ TESTS = [
     test_a_cell_reaches_its_nearest_word_by_meaning,
     test_a_cell_in_no_latin_script_is_no_other_names_spelling,
     test_the_word_vectors_are_promoted_alone_under_the_installed_head,
+    test_publish_uploads_what_the_pinned_revision_does_not_hold,
     test_the_words_export_is_audited_before_the_vectors_are_built,
     test_a_floor_is_its_tables_own,
     test_a_cells_nearest_word_is_computed_once,

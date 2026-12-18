@@ -98,13 +98,19 @@ def _sources(head_dir: Path, words_dir: Path) -> dict[str, Path]:
 
 
 def publish(head_dir: Path, words_dir: Path) -> str:
-    """One commit to the manifest's repository of the files that differ from those its revision pins (a commit on
-    top of that revision, so the new one holds every file); its revision."""
+    """One commit to the manifest's repository of the files that differ from those its revision holds (a commit on
+    top of that revision, so the new one holds every file); its revision. What the revision holds is read from the
+    repository (engine/fetch_weights.py published_digests), not from the manifest's hashes: 1f4021e5 had written the new
+    vectors' hashes into the manifest at the old revision, every file matched them, nothing was uploaded, and the
+    release build failed fetching them (CI on 04577d90, 2026-12-18)."""
     from huggingface_hub import CommitOperationAdd, HfApi
+
+    from engine.fetch_weights import published_digests
     manifest = json.loads((RUNTIME_DIR / "weights_manifest.json").read_text(encoding="utf-8"))
-    sources = {name: path for name, path in _sources(head_dir, words_dir).items()
-               if sha256_file(path) != manifest["files"].get(name)}
-    if not sources:                              # every file already at the manifest's revision
+    candidate = _sources(head_dir, words_dir)
+    held = published_digests(manifest["repository"], manifest["revision"], candidate)
+    sources = {name: path for name, path in candidate.items() if sha256_file(path) != held.get(name)}
+    if not sources:                              # the revision already holds every file
         return manifest["revision"]
     commit = HfApi(token=os.environ.get("HF_TOKEN")).create_commit(
         repo_id=manifest["repository"], repo_type="model", parent_commit=manifest["revision"],

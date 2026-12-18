@@ -293,6 +293,34 @@ def test_public_weight_bundle_is_manifested_and_documented():
     assert "historical training run" in card
 
 
+def test_published_digests_reads_the_revisions_record():
+    """published_digests reads the SHA-256 the Hub records for a file in Git LFS, hashes a file kept in git itself, and
+    leaves out a file the revision does not hold, all at the revision it is asked about."""
+    import httpx
+
+    from engine import fetch_weights
+    revision = "6" * 40
+    seen = []
+
+    def answer(request):
+        seen.append((request.method, request.url.path))
+        if request.method == "POST":
+            assert request.url.path == f"/api/models/prereasoner/prereasoner-weights/paths-info/{revision}"
+            assert sorted(unquote(part.split("=", 1)[1]) for part in request.content.decode().split("&")) == [
+                "a.npy", "b.json", "c.npy"]
+            return httpx.Response(200, json=[
+                {"type": "file", "path": "a.npy", "oid": "1" * 40, "lfs": {"oid": "a" * 64}},
+                {"type": "file", "path": "b.json", "oid": "2" * 40}])
+        assert request.url.path == f"/prereasoner/prereasoner-weights/resolve/{revision}/b.json"
+        return httpx.Response(200, content=b'{"b": 1}')
+
+    real = httpx.Client
+    with patch.object(httpx, "Client", lambda **kwargs: real(transport=httpx.MockTransport(answer), **kwargs)):
+        held = fetch_weights.published_digests("prereasoner/prereasoner-weights", revision, ["c.npy", "b.json", "a.npy"])
+    assert held == {"a.npy": "a" * 64, "b.json": hashlib.sha256(b'{"b": 1}').hexdigest()}, held
+    assert [method for method, _ in seen] == ["POST", "GET"], seen
+
+
 def test_fresh_weight_fetch_stages_committed_artifacts():
     from engine.artifact_provenance import sha256_file, validate_weight_bundle
     from engine.fetch_weights import _stage_committed_artifacts
@@ -1954,6 +1982,7 @@ TESTS = [
     test_spider_results_fingerprint_every_source_file_a_run_executes,
     test_spider_results_fingerprint_the_databases_they_read_and_the_model_bundle,
     test_public_weight_bundle_is_manifested_and_documented,
+    test_published_digests_reads_the_revisions_record,
     test_fresh_weight_fetch_stages_committed_artifacts,
     test_weight_fetch_paths_follow_manifest_and_reject_path_escape,
     test_cached_weight_fetch_does_not_silently_ignore_source_override,
