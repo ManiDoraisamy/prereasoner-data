@@ -175,7 +175,10 @@ class Conversion:
             rates = " UNION ALL ".join(f"SELECT {qlit(code)} AS code, {qlit(rate)} AS rate" for code, rate in self.sheet)
             return f"LEFT JOIN ({rates}) AS x{r} ON x{r}.code = {self._row_code()}"
         day = f"u.{qident(day_column(self.date))}" if self.date is not None else qlit(self.as_of)
-        return (f'LEFT JOIN (SELECT "currency_code" AS code, CAST("date" AS TEXT) AS day, MIN({qident(self.rate_column)}) AS rate FROM knowledgebase."exchange_rate" '
+        # a row per currency and calendar day, the day's rate the last one published (db/sync/build_exchange_rate.py
+        # carries it over weekends, holidays and the hours before the day's publication), its publication day updated_at
+        return (f'LEFT JOIN (SELECT "currency_code" AS code, CAST("date" AS TEXT) AS day, MIN({qident(self.rate_column)}) AS rate, '
+                f'MIN(CAST("updated_at" AS TEXT)) AS published FROM knowledgebase."exchange_rate" '
                 f'GROUP BY "currency_code", "date") AS x{r} ON x{r}.code = {self._row_code()} AND x{r}.day = {day}')
 
     @property
@@ -192,9 +195,11 @@ class Conversion:
         return (self.position,) + tuple(position for position in (self.currency, self.date) if position is not None)
 
     def factors(self, r: int) -> tuple[str, str]:
-        """The rate each line's amount is read at and the day of that rate, from the join ``joins`` reads: the trail's
-        exchange-rate sheet shows them beside each line (``Rates``). A rate the sheet states has no day."""
-        return f"x{r}.rate", "NULL" if self.sheet else f"x{r}.day"
+        """The rate each line's amount is read at and the day the European Central Bank published it, from the join
+        ``joins`` reads: the trail's exchange-rate sheet shows them beside each line (``Rates``). The line's own day names
+        which rate it reads; a rate carried to that day from an earlier publication shows the earlier day, as the sheets'
+        contract asks (the rate and its publication date). A rate the sheet states has no day."""
+        return f"x{r}.rate", "NULL" if self.sheet else f"x{r}.published"
 
     def header(self, name: str) -> str:
         return name
@@ -208,7 +213,7 @@ class Rates:
     """What a converted column was read at, line by line (Catalog.conversions): the money column's position, the target
     currency, whether the sheet states the rates (else they are the European Central Bank's, from the knowledgebase),
     and each line's rate, as the decimal text the conversion multiplied by (the knowledgebase holds a rate as canonical
-    decimal text), and the rate's day (ISO), None where no rate reached the line or the line is no record. The converted
+    decimal text), and the day the rate was published (ISO), None where no rate reached the line or the line is no record. The converted
     column is the amount times this rate; the trail shows both (docs/SHEETS_AS_REASONING.md step 5: each input value
     beside the exact factor used, the rate and its publication date)."""
     amount: int

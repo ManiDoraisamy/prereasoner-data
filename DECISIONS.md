@@ -378,8 +378,11 @@ withdrawn and the path follows the grammar (rule 8).
   The outside review broke a right trail nine ways and the contract let each pass; it now also requires an answer
   with a Result to show its sheets (a retried answer excepted), every sheet to read an upload or an earlier sheet,
   each column the knowledgebase supplies to appear first on its lookup and each converted amount on its
-  calculation, and each rate's day to be one the European Central Bank published
-  (`tests/test_connected.py` `test_the_sheet_contract_rejects_a_trail_broken_each_way`). Those rules read the views
+  calculation, and each rate's day to be one the European Central Bank published, within its series and never a
+  Saturday or a Sunday (`tests/test_connected.py` `test_the_sheet_contract_rejects_a_trail_broken_each_way`). The trail
+  shows the rate's publication day, the knowledgebase row's `updated_at`, not the calendar day the line looked the rate
+  up on, which carries the last publication over weekends, holidays and the hours before the day's (Found 3,
+  2026-12-17: the 17th's lines dated the 16th's rates the 17th; formesign-contracts dated Sundays). Those rules read the views
   the trail emits, and a trail of the total alone, its input re-pointed at the upload, broke none of them: the
   sheets a decided reading owes are declared from its program and the request's links (`engine/program/lowering.py`
   `owed`: a lookup for a column the links reach, rates and calculated sheets for a converted amount, a combined sheet

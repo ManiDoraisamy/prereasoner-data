@@ -29,6 +29,8 @@ CUSTOMERS = {"name": "customers", "columns": ["Customer", "Tier"],
              "rows": [["Ann", "Gold"], ["Bob", "Silver"], ["Cy", "Gold"], ["Di", "Bronze"], ["Ed", "Gold"]]}
 BRIDGE = mapping_name("orders", "City", "city", "qid")     # the City column's mapping into the knowledgebase
 AS_OF = "2026-11-18"
+PUBLISHED = "2026-11-16"          # the day the yen's AS_OF rate was published: the knowledgebase carries it forward
+SUNDAY = "2026-11-15"             # a day the knowledgebase holds a rate on (Friday the 13th's) that the ECB published none on
 PLACE = PlaceLink("orders", "City", 1, "city", BRIDGE, True, 5, 4)
 KEY = KeyLink("orders", "Customer", 0, "customers", "Customer", 0)
 MONEY = MoneyLink("orders", 3, None, (2,), ("rate_to_gbp", "rate_to_usd"), AS_OF)
@@ -53,9 +55,14 @@ def _knowledgebase(database, tokyo=13_960_000):
                   [("Q142", "France", "Q46", "EUR", 68_000_000), ("Q17", "Japan", "Q48", "JPY", 124_000_000)])
     c.execute('CREATE TABLE knowledgebase."_labels" ("qid" TEXT, "label" TEXT)')
     c.executemany('INSERT INTO knowledgebase."_labels" VALUES (?, ?)', [("Q46", "Europe"), ("Q48", "Asia")])
-    c.execute('CREATE TABLE knowledgebase."exchange_rate" ("currency_code" TEXT, "date" TEXT, "rate_to_usd" REAL, "rate_to_gbp" REAL)')
-    c.executemany('INSERT INTO knowledgebase."exchange_rate" VALUES (?, ?, ?, ?)',
-                  [("EUR", AS_OF, 1.1, 0.85), ("JPY", AS_OF, 0.0067, 0.0052), ("EUR", "2026-11-17", 1.0, 0.8)])
+    # one row per currency and day, its publication day in updated_at (db/sync/build_exchange_rate.py): the yen's as-of
+    # rate is the 16th's carried forward, as over a weekend, a holiday or a day read before the ECB publishes; the yen
+    # holds no row on the 17th, which test_a_date_columns_rates_are_loaded_for_the_days_its_cells_are_read_as reads
+    c.execute('CREATE TABLE knowledgebase."exchange_rate" ("currency_code" TEXT, "date" TEXT, "rate_to_usd" REAL, "rate_to_gbp" REAL, '
+              '"updated_at" TEXT)')
+    c.executemany('INSERT INTO knowledgebase."exchange_rate" VALUES (?, ?, ?, ?, ?)',
+                  [("EUR", AS_OF, 1.1, 0.85, AS_OF), ("JPY", AS_OF, 0.0067, 0.0052, PUBLISHED), ("EUR", "2026-11-17", 1.0, 0.8, "2026-11-17"),
+                   ("JPY", PUBLISHED, 0.0067, 0.0052, PUBLISHED), ("EUR", SUNDAY, 1.1, 0.85, "2026-11-13")])
     c.commit()
 
 
@@ -925,7 +932,9 @@ def test_a_decided_readings_trail_is_the_sheets_a_person_builds() -> None:
     headers, rows = _sheet(rates)
     # the rate is the European Central Bank's, no column of the orders: its chip is the sheet it was looked up on
     assert headers[-2:] == [("exchange rates", f"Amount{ARROW}USD rate"), ("exchange rates", f"Amount{ARROW}USD rate date")], headers
-    assert rows[2][-2:] == ["0.0067", AS_OF] and rows[4][-2:] == ["1.1", AS_OF], rows       # Tokyo in JPY; Atlantis's EUR
+    # each rate beside the day the European Central Bank published it, not the day it was looked up on (Found 3,
+    # 2026-12-17: production's trail dated a rate the 17th that the ECB published on the 16th)
+    assert rows[2][-2:] == ["0.0067", PUBLISHED] and rows[4][-2:] == ["1.1", AS_OF], rows       # Tokyo in JPY; Atlantis's EUR
     assert kept["label"] == f"where City{ARROW}country = 'France'", kept["label"]
     headers, rows = _sheet(calculated)
     assert headers[-1] == ("orders", f"Amount{ARROW}USD"), headers
@@ -1237,7 +1246,7 @@ def test_each_condition_a_reading_states_is_a_filtered_sheet_or_kept_whole() -> 
 def test_the_sheet_contract_rejects_a_trail_broken_each_way() -> None:
     """The outside review of U1 (2026-12-15) broke a right trail nine ways and tests/test_datasets.py sheet_contract
     let each pass: a step left out (the lookup, the rates, the calculation), the total alone, no sheet, a sheet naming
-    no input, a rate dated 1900, an empty Result, an output sheet with a row the Result lacks. The Accuracy review
+    no input, a rate dated 1900 or on a Sunday, an empty Result, an output sheet with a row the Result lacks. The Accuracy review
     (2026-12-15) broke it thirteen more ways the contract let pass, every one a sheet that is not its step recomputed
     from the sheet it reads: no record of the run, a filter keeping a Japan line or dropping a French one, a lookup
     dropping a line or reading Lyon's country as Japan, a rate of 1.2 with its product, a total of 999, Ann renamed,
@@ -1339,6 +1348,9 @@ def test_the_sheet_contract_rejects_a_trail_broken_each_way() -> None:
                 "no sheet": lambda response: response.update(views=[]),
                 "no input named": lambda response: response["views"][0].update(inputs=[]),
                 "a rate dated 1900": lambda response: response["views"][-2]["rows"][0].__setitem__(-2, "1900-01-01"),
+                # on every sheet alike, and the knowledgebase holds Ann's 1.1 on that Sunday too, carried from Friday: only
+                # the day tells it, the ECB publishing none on a Sunday (Found 3: formesign-contracts' trail showed Sundays)
+                "a rate dated a Sunday": each("rates", "filtered", "calculated")(ann(6, SUNDAY)),
                 "an empty Result": lambda response: response["result"].update(rows=[]),
                 "a row the Result lacks": lambda response: response["views"][-1]["rows"].append(["8888"]),
                 # the Accuracy review's thirteen
@@ -1361,7 +1373,7 @@ def test_the_sheet_contract_rejects_a_trail_broken_each_way() -> None:
                                                                       each("calculated")(ann(7, 220)), total(275)),
                 "the label says Japan": lambda response: by(response, "filtered").update(label=f"where City{ARROW}country = 'Japan'"),
                 "the calculated sheet gains a line": lambda response: by(response, "calculated")["rows"].append(
-                    ["Cy", "Tokyo", "Japan", "2000", "JPY", "0.0067", AS_OF, "13.4"]),
+                    ["Cy", "Tokyo", "Japan", "2000", "JPY", "0.0067", PUBLISHED, "13.4"]),
                 "the rate badged as the upload's": badged_as_upload}
         passed = [way for way, change in ways.items() if not broken(change)]
         assert not passed, f"the contract let a broken trail pass: {passed}"

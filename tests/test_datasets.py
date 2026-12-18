@@ -1261,8 +1261,11 @@ def sheet_contract(response, tables, truth=None, *, evidence=None) -> list[str]:
             if head not in seen and op != step:
                 broken.append(f"{name}: {head!r} first appears on a {op} sheet, not on the {step} that supplies it")
             days = [row[at] for row in view.get("rows") or [] if row[at] not in (None, "")]
+            # the day each rate was published: within the ECB's series and never a Saturday or a Sunday, on which it
+            # publishes none (Found 3, 2026-12-17: the trail showed the day a rate was looked up, a Sunday on formesign-contracts)
             if p.get("source") == "European Central Bank" and str(head).endswith(" rate date") and \
-                    any(not (_ECB_FIRST <= str(day)[:10] <= date.today().isoformat()) for day in days):
+                    any(not (_ECB_FIRST <= str(day)[:10] <= date.today().isoformat())
+                        or date.fromisoformat(str(day)[:10]).weekday() >= 5 for day in days):
                 broken.append(f"{name}: {head!r} holds a day the European Central Bank published no rate on")
         # an upload's own column may be called "value" (formesign-contracts): only a header no upload holds is the plan's
         planned = sorted({head for chip, head in headers if (_PLAN_NAME.fullmatch(str(head)) or _PLAN_TOKEN.search(str(head)))
