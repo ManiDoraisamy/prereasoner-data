@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import threading
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
@@ -487,6 +488,87 @@ def test_source_sync_keeps_the_answer_but_marks_changed_data_stale():
                for statement, _ in cursor.statements)
     assert not any('state =' in statement for statement, _ in cursor.statements)
     assert connection.commits == 1 and connection.rollbacks == 0 and connection.closed
+
+
+def test_a_sync_edited_from_sheets_the_store_no_longer_holds_stores_nothing():
+    """The lost update the e97ce2b5 gate found (2026-12-18): tab B held an older copy, edited another cell and
+    recalculated; its sync sent the whole copy and the store took it, putting back the cell tab A had synced, with no word
+    to either tab. A sync now names the snapshot its sheets were edited from (``base``): one the store has moved from
+    stores nothing and answers with the stored hash. Its own base, or the very sheets the store holds, are stored as
+    before, and a client naming no base (the sidebar, the Excel pane, an API key's chat: the sheets are the source)
+    stores as before."""
+    cid = "c_" + "7" * 32
+    sheets = [{"name": "orders", "data": "id,amount\n1,15\n"}]
+    mine = conversations.source_snapshot_hash(conversations._store_tables(sheets))
+    stored, older = "b" * 64, "a" * 64
+    limit = patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000)
+
+    def synced(store_hash, base):
+        store = _StaleStore(1, source_hash=store_hash)
+        connection = _Connection(store)
+        with patch.object(conversations, "_pg", return_value=connection), limit:
+            try:
+                return conversations.sync_conversation_source("user", cid, sheets, base=base), store, connection
+            except conversations.SourceChanged as exc:
+                return exc, store, connection
+
+    refused, store, connection = synced(stored, older)
+    assert isinstance(refused, conversations.SourceChanged) and refused.source_hash == stored, refused
+    assert not any(text.startswith("UPDATE") for text, _ in store.statements), store.statements
+    assert connection.commits == 0 and connection.rollbacks == 1 and connection.closed
+    for case, store_hash, base, changed in [
+        ("edited from the stored sheets", stored, stored, True),
+        ("the stored sheets are these", mine, older, False),
+        ("no base named", stored, None, True),
+    ]:
+        result, store, connection = synced(store_hash, base)
+        assert isinstance(result, dict) and result["changed"] is changed and result["source_hash"] == mine, (case, result)
+        assert connection.commits == 1, case
+
+
+def test_the_sync_endpoint_answers_409_with_the_stored_hash_when_the_base_moved():
+    """POST /api/conversation/sync carries the store's refusal to the page as the question endpoints do (409 and the
+    stored hash), and refuses a base that is not a snapshot hash or names no conversation (400)."""
+    import urllib.error
+    import urllib.request
+    from http.server import ThreadingHTTPServer
+
+    from engine import server
+
+    cid = "c_" + "8" * 32
+    stored = "b" * 64
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.H)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    host, port = httpd.server_address[:2]
+
+    def post(**body):
+        request = urllib.request.Request(
+            f"http://{host}:{port}/api/conversation/sync",
+            data=json.dumps({"tables": [{"name": "orders", "data": "id,amount\n1,15\n"}], **body}).encode(),
+            method="POST", headers={"Authorization": "Bearer sub-a", "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                return response.status, json.loads(response.read())
+        except urllib.error.HTTPError as error:
+            return error.code, json.loads(error.read())
+
+    try:
+        with (
+            patch.object(server, "_verify_principal", lambda token: (token, token)),
+            patch.object(server, "MODEL", None),
+            patch.object(conversations, "_pg", lambda: _Connection(_StaleStore(1, source_hash=stored))),
+            patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000),
+        ):
+            moved = post(id=cid, base_hash="a" * 64)
+            kept = post(id=cid, base_hash=stored)
+            bad = post(id=cid, base_hash="not a hash")
+            lone = post(base_hash=stored)
+    finally:
+        httpd.shutdown()
+    assert moved == (409, {"error": "the conversation's sheets changed; upload them again", "source_hash": stored}), moved
+    assert kept[0] == 200 and kept[1]["changed"] is True, kept
+    assert bad[0] == 400 and "base_hash" in bad[1]["error"], bad
+    assert lone[0] == 400 and "base_hash" in lone[1]["error"], lone
 
 
 def test_an_unchanged_source_is_not_stored_again():
@@ -1776,6 +1858,8 @@ TESTS = [
     test_new_conversation_quota_counts_only_unexpired_conversations,
     test_conversation_limit_error_tells_user_how_to_recover,
     test_source_sync_keeps_the_answer_but_marks_changed_data_stale,
+    test_a_sync_edited_from_sheets_the_store_no_longer_holds_stores_nothing,
+    test_the_sync_endpoint_answers_409_with_the_stored_hash_when_the_base_moved,
     test_an_unchanged_source_is_not_stored_again,
     test_a_question_names_its_stored_sheets_by_hash,
     test_the_first_upload_starts_a_conversation,

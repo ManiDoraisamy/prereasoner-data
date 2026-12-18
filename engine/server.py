@@ -101,6 +101,7 @@ from engine.request_validation import (
     MAX_REQUEST_BYTES,
     RequestValidationError,
     upload_limit_error,
+    validate_base_hash,
     validate_reason_request,
     validate_tables,
     validate_import_metadata,
@@ -546,7 +547,10 @@ class H(BaseHTTPRequestHandler):
                 key = req.get("conversation_key")
                 if key is not None and not is_api_principal(sub):
                     raise RequestValidationError("a conversation key names an API key's chat")
-                synced = sync_conversation_source(sub, req.get("id", ""), tables, question[:2000], key=key)
+                # The page names the stored sheets its copy was edited from: a store moved since answers 409 with its
+                # hash, and the page merges its edit into those sheets (workbook-conversations.js syncSheets).
+                synced = sync_conversation_source(sub, req.get("id", ""), tables, question[:2000], key=key,
+                                                  base=validate_base_hash(req))
                 self._send(200, json_dumps(synced))
                 if MODEL is not None:
                     # The first question finds its tables prepared (engine/prepared.py), and their rows parsed
@@ -558,6 +562,8 @@ class H(BaseHTTPRequestHandler):
                 self._send(exc.status_code, json_dumps({"error": str(exc)}))
             except NotOwned:
                 self._send(404, json_dumps({"error": "conversation not found"}))
+            except SourceChanged as exc:
+                self._send(409, json_dumps({"error": str(exc), "source_hash": exc.source_hash}))
             except QuotaExceeded as exc:
                 self._send(413, json_dumps({"error": str(exc)}))
             except ValueError as exc:

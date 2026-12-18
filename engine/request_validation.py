@@ -366,6 +366,19 @@ def validate_source_hash(req: dict) -> str | None:
     return value
 
 
+def validate_base_hash(req: dict) -> str | None:
+    """The stored snapshot a sync's sheets were edited from (64 hex), with the id of the conversation that stores it
+    (engine/conversations.py sync_conversation_source ``base``)."""
+    value = req.get("base_hash")
+    if value in (None, ""):
+        return None
+    if not isinstance(value, str) or not _SOURCE_HASH_RE.fullmatch(value):
+        raise RequestValidationError("base_hash is invalid")
+    if not req.get("id"):
+        raise RequestValidationError("base_hash needs the id of the conversation that stores it")
+    return value
+
+
 def validate_active_sheet(req: dict) -> str | None:
     """The name of the tab the person has open, from a client that has tabs: the own-data path's records name it
     (engine/prepared.py RequestDatabase.active_sheet)."""

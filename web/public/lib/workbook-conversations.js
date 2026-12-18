@@ -57,9 +57,14 @@ async function settleUploadRecord(){
   try{sessionStorage.setItem(SS.UPLOADED,JSON.stringify(last));}catch(_){}
 }
 // The one upload of the sheets to a conversation (a new one when cid is empty); the engine prepares them as it
-// answers, so the home page sends them when they are picked and the first question finds them prepared.
+// answers, so the home page sends them when they are picked and the first question finds them prepared. The upload names
+// the stored sheets the page's copy came from (its upload record: the copy it opened, adopted or last sent), and a store
+// another tab, device or the sidebar has synced since refuses it, 409 with the stored hash (`movedTo`): a tab holding an
+// older copy sent it whole over the newer one, and the other tab's cells went back without a word (the e97ce2b5 gate,
+// 2026-12-18). uploadedSource then merges the person's edit into the stored sheets (workbook.js mergeMovedSheets).
 async function syncSheets(token,cid,question,fingerprint){
-  const body=JSON.stringify({id:cid||'',question:question||'',tables:SHEETS});
+  const last=uploadRecord(),base=cid&&last&&last.cid===cid&&last.sourceHash?last.sourceHash:'';
+  const body=JSON.stringify(Object.assign({id:cid||'',question:question||'',tables:SHEETS},base?{base_hash:base}:{}));
   // one request's body (upload-limits.js requestBytes, the engine's MAX_REQUEST_BYTES): refused here, in words,
   // before the engine refuses the whole body
   const limit=globalThis.UPLOAD_LIMITS&&globalThis.UPLOAD_LIMITS.requestBytes;
@@ -69,6 +74,8 @@ async function syncSheets(token,cid,question,fingerprint){
     headers:{'content-type':'application/json','Authorization':'Bearer '+token},
     body});
   const j=await r.json().catch(()=>({}));
+  if(r.status===409&&j.source_hash)throw Object.assign(new Error('The sheets changed again in another tab, on another '
+    +'device or in the sidebar while yours were sent. Ask again to send yours with their changes.'),{movedTo:j.source_hash});
   if(!r.ok||!j.conversation_id||!j.source_hash)throw new Error(j.error||('the sheets could not be uploaded (HTTP '+r.status+')'));
   try{sessionStorage.setItem(SS.UPLOADED,JSON.stringify({cid:j.conversation_id,sourceHash:j.source_hash,fingerprint}));}catch(_){}
   return {conversation_id:j.conversation_id,source_hash:j.source_hash,stale:j.stale};
@@ -77,7 +84,16 @@ async function uploadedSource(token,question,force){
   const fingerprint=await sheetsFingerprint(),cid=convId(),last=uploadRecord();
   if(!force&&last&&last.cid===cid&&last.sourceHash&&last.fingerprint===fingerprint)
     return {conversation_id:cid,source_hash:last.sourceHash};
-  const source=await syncSheets(token,cid,question,fingerprint);
+  let source;
+  try{ source=await syncSheets(token,cid,question,fingerprint); }
+  catch(e){
+    if(!e||!e.movedTo||typeof mergeMovedSheets!=='function')throw e;
+    // The store moved since the page's copy: the person's edit is merged into the stored sheets and sent on their hash,
+    // asked once more only (a second refusal ends the turn with its own words). A merge that would put the person's
+    // cells over the other copy's changes ends the turn instead, saying so (`held`), and Recalculate sends them.
+    await mergeMovedSheets(token,cid);
+    source=await syncSheets(token,cid,question,await sheetsFingerprint());
+  }
   setConversation(source.conversation_id);
   storeSaysStale(source.conversation_id,source.stale);      // the sync says at once what a reload would
   return {conversation_id:source.conversation_id,source_hash:source.source_hash};
@@ -88,21 +104,48 @@ async function uploadedSource(token,question,force){
 // its own, shown in place of its input sheets, and its upload record names them; without (the page holds the person's
 // edit, which stays theirs to send) only the hash is read. Draws the store's word on the answer either way.
 async function storeSource(token,{adopt=true}={}){
-  const cid=convId();
+  const cid=convId(),j=await storedSheets(token,cid);
+  if(adopt)await takeStoredSheets(cid,j);
+  storeSaysStale(cid,!!j.stale);
+  return {conversation_id:cid,source_hash:j.source_hash};
+}
+// The sheets conversation `cid` stores, as GET /api/conversation gives them: {source_hash, tables, stale, ...}.
+async function storedSheets(token,cid){
   const r=await fetch(API_BASE+'/api/conversation?id='+encodeURIComponent(cid),{headers:{Authorization:'Bearer '+token}});
   const j=r.ok?await r.json().catch(()=>null):null;
   if(!j||j.conversation_id!==cid||!j.source_hash||!Array.isArray(j.tables))
     throw new Error('the conversation’s sheets could not be read (HTTP '+r.status+')');
   if(convId()!==cid)throw new Error('another conversation is open');
-  if(adopt){
-    SHEETS.splice(0,SHEETS.length,...j.tables);
-    if(typeof adoptStoredInputs==='function')adoptStoredInputs();
-    const fingerprint=await sheetsFingerprint();
-    try{sessionStorage.setItem(SS.UPLOADED,JSON.stringify({cid,sourceHash:j.source_hash,fingerprint}));}catch(_){}
-    await SHEET_HANDOFF.put(SS.TABLES,SHEETS,{current:()=>convId()===cid}).catch(()=>{});
+  return j;
+}
+// The page takes stored sheets `j` as its own: shown in place of its input sheets, the copy its upload record names.
+async function takeStoredSheets(cid,j){
+  SHEETS.splice(0,SHEETS.length,...j.tables);
+  if(typeof adoptStoredInputs==='function')adoptStoredInputs();
+  const fingerprint=await sheetsFingerprint();
+  try{sessionStorage.setItem(SS.UPLOADED,JSON.stringify({cid,sourceHash:j.source_hash,fingerprint}));}catch(_){}
+  await SHEET_HANDOFF.put(SS.TABLES,SHEETS,{current:()=>convId()===cid}).catch(()=>{});
+}
+// One sheet's three copies, each {cols, rows} as parseCSV reads them: `base`, the copy the person edited; `mine`, the
+// person's copy now; `theirs`, the store's now. Every cell the person changed goes on theirs, every other cell stays
+// theirs, and rows the person added follow theirs' rows. `changed` lists the cells only the other copy changed (the page
+// says what came from it), `both` the cells both changed (the person's kept: the page then shows them before sending),
+// `added` the rows the other copy added. Null when the columns differ on any side or either side removed rows: no cell
+// is then the same cell in all three.
+function mergeSheet(base,mine,theirs){
+  const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]),n=base.rows.length;
+  if(!same(base.cols,mine.cols)||!same(base.cols,theirs.cols)||mine.rows.length<n||theirs.rows.length<n)return null;
+  const at=(rows,r,c)=>rows[r]&&rows[r][c]!=null?String(rows[r][c]):'';
+  const rows=theirs.rows.map(row=>row.slice()),changed=[],both=[];
+  for(let r=0;r<n;r++)for(let c=0;c<base.cols.length;c++){
+    const b=at(base.rows,r,c),m=at(mine.rows,r,c),t=at(theirs.rows,r,c);
+    if(m===b){ if(t!==b)changed.push({r,c,from:b,to:t}); continue; }
+    if(t!==b&&t!==m)both.push({r,c,theirs:t,mine:m});
+    while(rows[r].length<c)rows[r].push('');
+    rows[r][c]=m;
   }
-  storeSaysStale(cid,!!j.stale);
-  return {conversation_id:cid,source_hash:j.source_hash};
+  for(let r=n;r<mine.rows.length;r++)rows.push(mine.rows[r].slice());
+  return {cols:theirs.cols.slice(),rows,changed,both,added:theirs.rows.length-n};
 }
 // The store's word on whether conversation `cid`'s shown answer is stale (a save's, a sync's or an open's `stale`:
 // engine/conversations.py _answer_stale), kept in the page's own conversation's record: a word about another

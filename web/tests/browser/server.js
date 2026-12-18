@@ -179,7 +179,7 @@ const server=http.createServer(async(req,res)=>{
       if(order.filterFromStore)state.filterFromStore=true;
       if(order.moveEveryAsk)state.moveEveryAsk=true;
       if(order.syncBeforeAsk)state.syncBeforeAsk=order.syncBeforeAsk.tables; }
-    return send(res,200,{deleted:state.deleted,requestCount:state.requestCount,syncCount:state.syncCount,...(state.savedTurns?{savedTurns:state.savedTurns}:{}),
+    return send(res,200,{deleted:state.deleted,requestCount:state.requestCount,syncCount:state.syncCount,...(state.syncRefused?{syncRefused:state.syncRefused}:{}),...(state.savedTurns?{savedTurns:state.savedTurns}:{}),
       kept:state.kept||[],chatKeys:state.chatKeys||[],storeReads:state.storeReads||0,reads:state.reads||[],
       source:state.source?{hash:state.source.hash,version:state.source.version,tables:state.source.tables||null}:null});
   }
@@ -188,6 +188,11 @@ const server=http.createServer(async(req,res)=>{
     if(req.headers.authorization!=='Bearer local-dev')return send(res,401,{error:'sign in required'});
     if(body.id&&body.id!==conversation)return send(res,404,{error:'conversation not found'});
     const hash=sourceHash(body.tables),changed=!state.source||state.source.hash!==hash;
+    // As engine/conversations.py sync_conversation_source does: sheets edited from a snapshot the conversation no longer
+    // stores (`base_hash`), when they are not the stored ones, store nothing and answer 409 with the stored hash.
+    if(body.base_hash&&state.source&&state.source.hash!==body.base_hash&&state.source.hash!==hash){
+      state.syncRefused=(state.syncRefused||0)+1;
+      return send(res,409,{error:"the conversation's sheets changed; upload them again",source_hash:state.source.hash}); }
     state.syncCount+=1;
     state.source={hash,version:(state.source?state.source.version:0)+(changed?1:0),tables:body.tables};
     return send(res,200,{conversation_id:conversation,changed,source_hash:hash,dataset_version:state.source.version});

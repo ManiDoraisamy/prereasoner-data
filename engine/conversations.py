@@ -73,7 +73,8 @@ class QuotaExceeded(ValueError):
 
 class SourceChanged(Exception):
     """A question named a source snapshot the conversation no longer holds: the client uploads its sheets
-    again (``sync_conversation_source``) and asks with the hash that returns."""
+    again (``sync_conversation_source``) and asks with the hash that returns. A sync whose sheets were edited from a
+    snapshot the conversation no longer holds is refused the same way (its ``base``)."""
 
     def __init__(self, source_hash):
         super().__init__("the conversation's sheets changed; upload them again")
@@ -266,7 +267,7 @@ def resolve_conversation(user_id, conversation_id, initial_prompt, sheets, *, mi
         conn.close()
 
 
-def sync_conversation_source(user_id, conversation_id, sheets, initial_prompt="", *, key=None):
+def sync_conversation_source(user_id, conversation_id, sheets, initial_prompt="", *, key=None, base=None):
     """Store the sheets a conversation's questions run on, without running a question: the one upload.
 
     Every client uploads here when its sheets change, then asks by ``conversation_id`` and the returned
@@ -278,6 +279,14 @@ def sync_conversation_source(user_id, conversation_id, sheets, initial_prompt=""
 
     ``key`` names the conversation by an API key's chat instead (keyed_conversation_id): the first upload of the
     chat starts it under that id, every later one is that conversation's.
+
+    ``base`` names the stored snapshot the client's sheets were edited from (the web page's copy:
+    web/public/lib/workbook-conversations.js syncSheets). When the conversation stores another snapshot by then,
+    neither ``base`` nor these sheets, the sync stores nothing and raises SourceChanged with the stored hash: another
+    tab, device or the sidebar synced since, and these sheets, sent whole, would put back the cells that sync changed
+    without a word to either (the lost update the e97ce2b5 gate found, 2026-12-18). The page merges its edit into the
+    stored sheets and sends again on their hash. A client whose sheets are the source itself (the Sheets sidebar, the
+    Excel pane, an API key's chat) names no base.
     """
     stored_tables = _store_tables(sheets)
     if not stored_tables:
@@ -313,6 +322,8 @@ def sync_conversation_source(user_id, conversation_id, sheets, initial_prompt=""
             row = cur.fetchone()
             if not row:
                 raise NotOwned("conversation not found")
+            if base is not None and row[1] and row[1] not in (base, source_hash):
+                raise SourceChanged(row[1])
             _check_storage(cur, user_id, previous=int(row[0] or 0), replacement=source_bytes)
             changed = bool(row[1] and row[1] != source_hash)
             if changed:

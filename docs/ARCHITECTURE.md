@@ -291,7 +291,13 @@ replay. The legacy Wikidata schema migration is still pending.
    the turn's catalog read, `/api/analyses` with the hash, refuses a snapshot the chat holds from its own cache), and
    the client acts on the stored copy. The web page asks again, once, on the store's sheets, which it then shows
    (`workbook-conversations.js` `storeSource`), unless the turn carries the person's own edit, which it uploads; the
-   add-ons read the live sheet and upload it. A page reloaded in the tab that held the chat reads the store's hash
+   add-ons read the live sheet and upload it. The web page's upload names the stored snapshot its copy came from
+   (`base_hash`), and a store another tab, device or the sidebar has synced since stores nothing and answers 409 with
+   its hash (`engine/conversations.py` `sync_conversation_source`): the page merges the person's edited cells into the
+   stored sheets, names what came from the other copy and sends the merge, or, where both changed a cell or the other
+   copy changed a sheet's columns or rows, draws the person's cells over the stored sheets, says what they would replace
+   and sends them on Recalculate (`workbook.js` `mergeMovedSheets`). The add-ons name no base: their sheet is the
+   source. A page reloaded in the tab that held the chat reads the store's hash
    with its turns and opens the stored sheets when another tab, device or the sidebar synced newer ones, and an input
    edit not yet recalculated is kept for its account and conversation across a reload (`workbook.js`
    `restoreInputEdits`).

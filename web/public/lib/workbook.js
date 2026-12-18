@@ -43,6 +43,7 @@ let BOOK=[],ACTIVE=null,AUTO=true;
 let CHAT=[],question=getQ();
 let J=null,VIEWS=[],RESOLVES=[],SETTLED=false,DONE=false,UNSUB=null,doneTimer=null,STATUS='Analyzing input…',FAILMSG=null,RUN=0;
 let FAILHOME=false;                              // the failure leaves nothing to retry here: its box offers a new chat, not Retry
+let FAILRECALC=false;                            // the failure holds the person's sheets to send: its box offers Recalculate
 let SEEN=new Set(),SEEN_R=new Set();
 let CONV=null,CONVPENDING=false,CONVPROP=null;   // conversational fallback: a clarify / non-data question answered IN the rail (no redirect)
 let PRESENT=false;                               // present mode: a REAL answer, phrased humanly -> Gemini presents it in words, derivation stays in the panel
@@ -596,8 +597,10 @@ function toggleCot(){ COTOPEN=!COTOPEN; renderRail();
 }
 function turnHtml(){                                          // the CURRENT (live) turn's assistant block
   let notice=ANALYSIS_ERROR?'<div class=analysiserror>'+esc(ANALYSIS_ERROR)+'</div>':'';
+  if(SHEETS_NOTE) notice+='<div class=sheetsnote>'+esc(SHEETS_NOTE)+'</div>';
   if(FAILMSG) return notice+'<div class=failbox>'+esc(FAILMSG)+'<br>'+(FAILHOME
     ?'<button class=retry onclick=newConversation()>New chat</button>'
+    :FAILRECALC?'<button class=retry onclick=recalc()>Recalculate</button>'
     :'<button class=retry onclick=location.reload()>Retry</button>')+'</div>';
   return notice+turnHtmlBody();
 }
@@ -716,6 +719,7 @@ function archiveTurn(){                                       // freeze the turn
   else if(CONV) h=archivedTurnHtml({analysis:TURN_ANALYSIS,asks:archivedAsks,check:CHECK,reply:CONV,retrying:RETRYING},CHAT.length);
   else{ const rs=resultSummary(); const n=BOOK.filter(s=>s.cls==='deriv').length;
     h='<div class=statusline>&#10003; '+esc(rs?(rs.k==='result'?rs.v:rs.k+': '+rs.v):('answered in '+n+' step'+(n===1?'':'s')))+'</div>'; }
+  if(SHEETS_NOTE&&!FAILMSG) h='<div class=sheetsnote>'+esc(SHEETS_NOTE)+'</div>'+h;
   // A failed turn keeps the words its page showed, as the server keeps it (orchestrator/server.py _failed_turn).
   CHAT.push({q:question, html:h, reply:FAILMSG?String(FAILMSG):reply, failed:!!FAILMSG, analysis:TURN_ANALYSIS?Object.assign({},TURN_ANALYSIS):null,
              check:CHECK, asks:archivedAsks, key:TURN_KEY, retrying:!FAILMSG&&!!CONV&&RETRYING});   // a retry still out finds the turn by its key
@@ -864,7 +868,7 @@ function renderSourceStatus(){
 function markSourceAnswerCurrent(){const info=sourceStatusInfo();info.stale=false;writeSourceInfo(info);EDITED=false;RECALCULATING=false;SOURCE_RECALC_ERROR=false;}
 function paint(){ renderTabs(); renderSheet(); renderRail(); renderSourceStatus(); }
 const SHEETS_KEPT_CHANGING='The sheets changed again while this was asked (in another tab, on another device or in the sidebar). Ask again to answer on the latest sheets.';
-function fail(m,options){ FAILMSG=String(m||'something went wrong'); FAILHOME=!!(options&&options.home); STATUS='failed';if(RECALCULATING){RECALCULATING=false;SOURCE_RECALC_ERROR=true;}paint(); }
+function fail(m,options){ FAILMSG=String(m||'something went wrong'); FAILHOME=!!(options&&options.home); FAILRECALC=!!(options&&options.recalc); STATUS='failed';if(RECALCULATING){RECALCULATING=false;SOURCE_RECALC_ERROR=true;}paint(); }
 
 /* ---------------- the run (streaming + fallbacks) ---------------- */
 const ENDPOINT=API_BASE+WB.endpoint;
@@ -883,7 +887,7 @@ function adoptStoredInputs(){
   BOOK=inputs.concat(others);
   TABNAMES.splice(0,TABNAMES.length,...SHEETS.map((s,i)=>slug(s.name,i)));
   if(!BOOK.some(s=>s.id===ACTIVE)) ACTIVE=BOOK.length?BOOK[0].id:null;
-  EDITED=false; stampBaseline(); dropInputEdits(); paint();
+  EDITED=false; stampBaseline(); dropInputEdits(); EDIT_BASE=null; paint();
 }
 /* ---- editable sheets: a proper TWO-MODE spreadsheet (Excel / Google Sheets model). A cell is either
    SELECTED (navigate mode — arrows move; Shift+arrows/drag/Shift+click extend a multi-cell range;
@@ -1139,10 +1143,75 @@ function wireGrid(){                                          // one delegated s
   sc.addEventListener('focusout', ev=>{ if(INEDIT){ const to=ev.relatedTarget; if(!to||!to.classList||!to.classList.contains('wbc')) commitEdit(); } });
 }
 function csvCell(v){ v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+// The copy the sheets a turn sends were edited from: each sheet's name and CSV as SHEETS held them before the person's
+// edit went in, the copy the upload record names. Read when the store refuses a sync as moved since (mergeMovedSheets),
+// and kept until the turn's question is taken on the sheets it sent (sentEditBase) or the page takes the store's
+// (adoptStoredInputs): a client that names no base (the sidebar, or a page from before base_hash) can sync an older copy
+// between the turn's upload and its question, and the edit's own base then says which cells were the person's, where
+// the upload's would have dropped them for the other copy's.
+let EDIT_BASE=null;
+function sentEditBase(){ EDIT_BASE=null; }
+let SHEETS_NOTE=null;                                        // what the live turn's sheets took from another copy, shown above it
 function syncInputsToSheets(){                                // serialize edited input sheets back to SHEETS (+ persist) before a run
+  const cid=convId();
+  if(!EDIT_BASE||EDIT_BASE.cid!==cid) EDIT_BASE={cid, sheets:SHEETS.map(s=>({name:s.name,data:s.data}))};
   BOOK.filter(s=>s.cls==='input').forEach(s=>{ if(s.si!=null&&SHEETS[s.si]) SHEETS[s.si].data=inputCsv(s); });
   SHEET_HANDOFF.put(SS.TABLES, SHEETS).catch(()=>{});
   dropInputEdits();                                          // the edit is in the sheets the turn sends now
+}
+// The person's edit merged into the sheets the store holds now, when another tab, device or the sidebar stored other
+// sheets since the page's copy (the sync's 409: workbook-conversations.js syncSheets). Each cell the person changed goes
+// on the stored sheets and every other cell stays theirs (mergeSheet), so neither copy's changes are lost: the page draws
+// the result, names what came from the other copy above the answer (SHEETS_NOTE), and the turn sends it on the stored
+// sheets' hash. A cell both copies changed, or an edited sheet whose columns or rows the other copy changed, holds: the
+// page draws the person's cells over the stored sheets, names what they would replace and ends the turn (an error marked
+// `held`), and Recalculate sends them. An edited sheet the stored copy no longer has holds the page's whole copy, which
+// Recalculate sends in place of the stored one. A tab holding an older copy sent it whole, and the other tab's cells went
+// back without a word to either (the e97ce2b5 gate, 2026-12-18).
+const NOTE_CELLS=6;                                          // the cells a note names; the rest are counted
+async function mergeMovedSheets(token,cid){
+  const stored=await storedSheets(token,cid), base=EDIT_BASE&&EDIT_BASE.cid===cid?EDIT_BASE.sheets:null;
+  if(!base){ await takeStoredSheets(cid,stored); return; }   // no edit of the person's in the copy sent: the store's stands
+  const mine=SHEETS.map(s=>({name:s.name,data:s.data}));
+  const one=(list,name)=>{ const hits=list.filter(s=>s.name===name); return hits.length===1?hits[0]:null; };
+  const at=(rows,r,c)=>rows[r]&&rows[r][c]!=null?String(rows[r][c]):'';
+  const there=[], held=[], edits=[], gone=[];
+  const cell=(name,cols,r,c)=>name+', '+(cols[c]||'column '+(c+1))+', row '+(r+1);
+  for(const m of mine){
+    const b=one(base,m.name), t=one(stored.tables,m.name);
+    if(b&&b.data===m.data){                                   // not edited here: the stored sheet stands, its changes named
+      if(!t||t.data===b.data) continue;
+      const seen=mergeSheet(parseCSV(b.data),parseCSV(b.data),parseCSV(t.data));
+      if(!seen){ there.push(m.name+': other columns or rows'); continue; }
+      seen.changed.forEach(d=>there.push(cell(m.name,seen.cols,d.r,d.c)+': '+(d.from||'(empty)')+' → '+(d.to||'(empty)')));
+      if(seen.added>0) there.push(m.name+': '+seen.added+' row'+(seen.added===1?'':'s')+' added');
+      continue; }
+    if(!t){ gone.push(m.name); continue; }
+    const merged=b?mergeSheet(parseCSV(b.data),parseCSV(m.data),parseCSV(t.data)):null;
+    edits.push({name:m.name, mine:m, merged});
+    if(!merged){ held.push(m.name+': other columns or rows there'); continue; }
+    merged.changed.forEach(d=>there.push(cell(m.name,merged.cols,d.r,d.c)+': '+(d.from||'(empty)')+' → '+(d.to||'(empty)')));
+    if(merged.added>0) there.push(m.name+': '+merged.added+' row'+(merged.added===1?'':'s')+' added');
+    merged.both.forEach(d=>held.push(cell(m.name,merged.cols,d.r,d.c)+': '+(d.theirs||'(empty)')+' there, '+(d.mine||'(empty)')+' here'));
+  }
+  stored.tables.forEach(t=>{ if(!one(mine,t.name)) there.push(t.name+': a sheet added'); });
+  const listed=items=>items.slice(0,NOTE_CELLS).join('; ')+(items.length>NOTE_CELLS?'; and '+(items.length-NOTE_CELLS)+' more':'');
+  const asHeld=note=>Object.assign(new Error(note),{held:true});
+  if(gone.length){                                            // the page keeps its whole copy, sent in place of the stored one
+    try{sessionStorage.setItem(SS.UPLOADED,JSON.stringify({cid,sourceHash:stored.source_hash,fingerprint:''}));}catch(_){}
+    storeSaysStale(cid,true);
+    throw asHeld('Not sent: another tab, device or the sidebar stored other sheets since your copy, without '+gone.join(', ')
+      +'. Your sheets are kept here; Recalculate sends them in place of theirs.');
+  }
+  await takeStoredSheets(cid,stored);                         // the stored sheets drawn: the baseline the person's cells now differ from
+  edits.forEach(e=>{ const sh=BOOK.find(s=>s.cls==='input'&&s.si!=null&&SHEETS[s.si]&&SHEETS[s.si].name===e.name);
+    if(!sh) return; const p=e.merged||parseCSV(e.mine.data); sh.cols=p.cols; sh.rows=p.rows; });
+  refreshDirty(); paint();                                    // the person's cells, kept across a reload (keepInputEdits)
+  if(held.length) throw asHeld('Not sent: another tab, device or the sidebar changed what you edited since your copy. '
+    +listed(held)+'. Your values are kept here; Recalculate sends them in place of theirs.');
+  syncInputsToSheets(); EDITED=false; stampBaseline();
+  if(there.length) SHEETS_NOTE='Sent with what another tab, device or the sidebar changed since your copy: '+listed(there)+'.';
+  paint();
 }
 // The sheets a page holds are the store's until the person edits them there: a turn that carries the person's own edit
 // sends it, and one that does not asks on the store's sheets when they were replaced since (startTurn's 409).
@@ -1330,7 +1399,7 @@ async function startTurn(){
     return ending?{error:ending}:null; }catch(_){ return null; } };
   let source;
   try{ source=await uploadedSource(token,question); }
-  catch(e){ if(RUN===myRun) fail((e&&e.message)||'the sheets could not be uploaded'); return; }
+  catch(e){ if(RUN===myRun) fail((e&&e.message)||'the sheets could not be uploaded',{recalc:!!(e&&e.held)}); return; }
   // (1) LIVE: subscribe to the turn node -> render each announced engine call's trace as it streams. This is
   // the PRIMARY completion path: the Firebase Hosting proxy times out at ~60s but the engine cold start +
   // Gemini loop can exceed that, so the answer often lands on RTDB after the HTTP call has already given up.
@@ -1361,12 +1430,13 @@ async function startTurn(){
       body:JSON.stringify(Object.assign({message:question, history:HISTORY, turnId:a.id, turnKey},
         source, executionRequestFields(ONESHOT_USE)))}); }catch(_){}
     if(r&&r.status===409) retire(a);                          // refused: its trace's error is not the turn's
+    else if(r&&r.ok) sentEditBase();                          // the question was taken on the sheets the turn sent
     a.pending=false;
     return {a,r}; };
   const ENDED={};                                             // the turn already ended with its own word
   const httpPromise=send().then(async sent=>{ if(sent.r&&sent.r.status===409){
         try{ source=ownEdit?await uploadedSource(token,question,true):await storeSource(token); }
-        catch(e){ if(RUN===myRun) fail((e&&e.message)||'the sheets could not be read'); return ENDED; }
+        catch(e){ if(RUN===myRun) fail((e&&e.message)||'the sheets could not be read',{recalc:!!(e&&e.held)}); return ENDED; }
         if(RUN!==myRun) return null;
         sent=await send();
         // asked once more only: sheets that moved again meanwhile end the turn, and the page holds the store's copy
@@ -1543,7 +1613,7 @@ async function startRun(){
   const parseBody=async r=>{ try{ if(!r)return null; const txt=await r.text(); return (r.ok&&txt.trim().charAt(0)==='{')?JSON.parse(txt):null; }catch(_){ return null; } };
   let source;
   try{ source=await uploadedSource(token,question); }
-  catch(e){ if(RUN===myRun) fail((e&&e.message)||'the sheets could not be uploaded'); return; }
+  catch(e){ if(RUN===myRun) fail((e&&e.message)||'the sheets could not be uploaded',{recalc:!!(e&&e.held)}); return; }
   // One body for the job and every re-send of it: the engine answers a repeated jobId only for the same
   // input, and a re-send rebuilt after the stream had named the new conversation was refused 409 (2026-10-04).
   // The body names the conversation's stored sheets. A 409 that names a source hash means they were replaced
@@ -1554,14 +1624,17 @@ async function startRun(){
                                  body:requestBody});
   let resent=false;
   const ask=async()=>{ const r=await send();
+    if(r.ok) sentEditBase();                                  // the question was taken on the sheets the run sent
     if(r.status!==409||resent)return r;
     const refused=await r.clone().json().catch(()=>null);
     if(!refused||!('source_hash' in refused))return r;
     resent=true;
-    source=ownEdit?await uploadedSource(token,question,true):await storeSource(token);
+    try{ source=ownEdit?await uploadedSource(token,question,true):await storeSource(token); }
+    catch(e){ if(RUN===myRun) fail((e&&e.message)||'the sheets could not be read',{recalc:!!(e&&e.held)}); return null; }
     requestBody=JSON.stringify(Object.assign({question:question,jobId:jobId}, source, executionRequestFields(ONESHOT_USE)));
     const again=await send();
     if(again.status===409){ if(RUN===myRun) fail(SHEETS_KEPT_CHANGING); return null; }   // asked once more only
+    if(again.ok) sentEditBase();
     return again; };
   const httpPromise=ask().then(parseBody).catch(()=>null);
   // Persist the server-authoritative conversation_id — GUARDED to this turn (RUN===myRun) so a slow
@@ -1631,7 +1704,7 @@ function resetRun(){
   EXEC_BY_KEY=new Map();
   CALLS=[]; SEEN_CALL=new Set(); REPLY=null; HTTPHIST=false; CHECK=null;  // orchestrated turn state (HISTORY persists across turns)
   RETRYING=false; REVISED=false; OWED=false; TURN_KEY=newTurnKey();   // a new live turn: a retry still out belongs to the archived one
-  TURN_ANALYSIS=null; ANALYSIS_ERROR=null;
+  TURN_ANALYSIS=null; ANALYSIS_ERROR=null; SHEETS_NOTE=null; FAILRECALC=false;
   callSubs.forEach(u=>{try{u();}catch(_){}}); callSubs=[];
   SEEN=new Set(); SEEN_R=new Set(); AUTO=true;
   STATUS='Analyzing input…'; if(!BOOK.some(s=>s.id===ACTIVE)) ACTIVE=BOOK.length?BOOK[0].id:null;

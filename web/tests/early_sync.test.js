@@ -16,7 +16,7 @@ const between = (text, start, end) => {
   return text.slice(from, to);
 };
 const source = [
-  between(conversations, 'async function sheetsFingerprint', 'function uploadRecord'),
+  between(conversations, 'async function sheetsFingerprint', '// A reopened conversation'),
   between(conversations, 'async function syncSheets', 'async function uploadedSource'),
   between(html, 'let EARLY_SYNC=null;', '$(\'file\').addEventListener'),
 ].join('\n');
