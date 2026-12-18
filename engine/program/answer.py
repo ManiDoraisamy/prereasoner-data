@@ -121,8 +121,14 @@ def prepare(workbook: WorkbookPayload) -> Prepared:
             typed = typed_dates(catalog)
         scales, groups = scaled.result(), grouped.result()
     if typed or groups:
-        with span("program_compile"):
-            catalog = Catalog.from_model(compile_workbook(workbook, typed, before=model, groups=groups, roles=roles))
+        # its own span, apart from the first compile's: the [timing] line tells the first compile from the one again,
+        # and counts the tabs compiled again and what made them (the texts typed as dates, the key columns grouped)
+        with span("program_compile_again"):
+            again = compile_workbook(workbook, typed, before=model, groups=groups, roles=roles)
+            catalog = Catalog.from_model(again)
+        count("program_compile_again_tabs", sum(1 for tab, first in zip(again.tabs, model.tabs) if tab is not first))
+        count("dates_typed", len(typed))
+        count("group_columns", sum(len(columns) for columns in groups.values()))
     return prepare_catalog(catalog, typed, scales=scales, groups=groups)
 
 

@@ -982,6 +982,35 @@ def test_a_workbook_is_prepared_once_while_requests_wait_for_it():
     assert not prepared._PREPARING
 
 
+def test_a_workbook_prepared_again_in_one_process_is_counted_on_its_timing_line():
+    """B1 (the Accuracy review, 2026-12-17): TripAdvisor's first question counted two compiles (program_compile_n = 2), and
+    whether the same content was being prepared twice could not be read from the [timing] line. A content this process
+    prepared before, its result since let go from the cache, counts prepare_workbook_again; its first preparation and
+    another content's count nothing."""
+    import engine.program.answer as answer
+    from engine import request_timing
+    from engine.tables import normalize_tables
+
+    tables = normalize_tables([{"name": "orders", "columns": ["Order", "Amount"], "rows": [["a", "1"], ["b", "2"]]}])
+    other = normalize_tables([{"name": "orders", "columns": ["Order", "Amount"], "rows": [["c", "3"]]}])
+
+    def counted(tables):
+        token = request_timing.begin("test-prepared-again")
+        try:
+            prepared.prepared_workbook(tables)
+            return request_timing._CTX.get().counters.get("prepare_workbook_again", 0)
+        finally:
+            request_timing.end(token)
+
+    with patch.object(answer, "prepare", lambda workbook: object()), patch.dict(prepared._WORKBOOKS, clear=True), \
+            patch.dict(getattr(prepared, "_PREPARED_KEYS", {}), clear=True):
+        assert counted(tables) == 0, "its first preparation"
+        assert counted(tables) == 0, "read from the cache: no preparation"
+        prepared._WORKBOOKS.clear()                                       # the cache let it go
+        assert counted(tables) == 1, "the same content prepared again"
+        assert counted(other) == 0, "another content's first preparation"
+
+
 def test_an_upload_keeps_its_vectors_beside_its_tables_preparation():
     """The 2 MB childcare file's sync kept its workbook's vectors (14.4 s, 11 s of it the compile) and only then
     prepared its table (44.7 s): its question, asked 30 s after the file's pick, waited 28 s for the rest (release
@@ -1294,6 +1323,7 @@ TESTS = [
     test_a_question_starts_its_tables_preparations_beside_its_first_steps,
     test_a_background_preparation_prints_its_own_timing_line,
     test_a_workbook_is_prepared_once_while_requests_wait_for_it,
+    test_a_workbook_prepared_again_in_one_process_is_counted_on_its_timing_line,
     test_a_decimal_result_compares_with_an_untyped_number,
     test_every_value_is_held_exactly_as_the_planner_types_it,
     test_large_identifier_and_scientific_decimal_use_exact_storage,

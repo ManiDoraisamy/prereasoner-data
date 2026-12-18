@@ -1389,8 +1389,9 @@ def test_text_dates_are_typed_when_the_workbook_loads() -> None:
 def test_dates_typed_on_one_tab_compile_that_tab_alone_again() -> None:
     """Once the workbook's text dates are typed, only a tab holding a typed text is compiled again (compile_workbook's
     before, grid.reads_typed): every other tab's model is the first compile's own object, and the workbook's model is
-    the one a whole second compile gives. prepare compiles the dated tab twice and the other once, in its two
-    program_compile spans."""
+    the one a whole second compile gives. prepare compiles the dated tab twice and the other once: the first compile in
+    its program_compile span, the second in program_compile_again, its [timing] line counting the one tab compiled again
+    and the three texts typed (B1, 2026-12-17: production's two compiles of TripAdvisor were one count, n=2)."""
     import engine.sheet as sheet
     from engine import request_timing
     months = {"Mar": "o03", "Jun": "o06"}
@@ -1420,11 +1421,15 @@ def test_dates_typed_on_one_tab_compile_that_tab_alone_again() -> None:
     try:
         _use_fake_reader()
         prepared = _with_transport(FakeTransport(rule), lambda: prepare(workbook))
-        compiles = request_timing._CTX.get().counters.get("program_compile_n")
+        counters = dict(request_timing._CTX.get().counters)
     finally:
         request_timing.end(token)
         sheet.compile_tab = held
-    assert compiled == ["Orders", "Stock", "Orders"] and compiles == 2, (compiled, compiles)
+    compiles = {name: counters.get(name) for name in ("program_compile_n", "program_compile_again_n", "program_compile_again_tabs",
+                                                       "dates_typed", "group_columns")}
+    assert compiled == ["Orders", "Stock", "Orders"] and compiles == {
+        "program_compile_n": 1, "program_compile_again_n": 1, "program_compile_again_tabs": 1, "dates_typed": 3,
+        "group_columns": 0}, (compiled, compiles)
     assert prepared.typed == typed and all(prepared.catalog.tables[0].days[0])
 
 

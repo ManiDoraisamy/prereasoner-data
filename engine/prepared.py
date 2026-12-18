@@ -1185,6 +1185,8 @@ def prepared_workbook(tables, conversation=None):
                 if prepared is None:
                     from engine.llm import unanswered
                     before = unanswered()
+                    if _prepared_before(key):         # this content prepared again in this process: the cache let it go
+                        request_timing.count("prepare_workbook_again")
                     with request_timing.span("prepare_workbook"):
                         prepared = prepare(workbook_from_json({"name": "", "tabs": tabs}))
                     if conversation and unanswered() == before:
@@ -1195,6 +1197,21 @@ def prepared_workbook(tables, conversation=None):
         with _WORKBOOKS_LOCK:
             _PREPARING.pop(key).set()
     return key, prepared
+
+
+_PREPARED_KEYS: OrderedDict = OrderedDict()   # the identities of the workbooks this process prepared, the latest last
+PREPARED_KEYS_HELD = 4096
+
+
+def _prepared_before(key: str) -> bool:
+    """Whether this process prepared the workbook ``key`` before (its result since let go, or failed), noting it now."""
+    with _WORKBOOKS_LOCK:
+        seen = key in _PREPARED_KEYS
+        _PREPARED_KEYS[key] = None
+        _PREPARED_KEYS.move_to_end(key)
+        while len(_PREPARED_KEYS) > PREPARED_KEYS_HELD:
+            _PREPARED_KEYS.popitem(last=False)
+    return seen
 
 
 def workbook_record_key(identity) -> str:
