@@ -347,6 +347,69 @@ def test_a_groups_subtotal_within_its_rounding_is_weighed_after_the_screen():
     assert not table.printed and 12 in [line.row for line in table.lines]
 
 
+def test_a_groups_subtotal_tying_by_the_cent_is_weighed_after_the_screen():
+    """The screen's cent (line_facts._could_tie): a group's subtotal of small shares ties its group by the cent alone,
+    0.10 over cells summing to 0.104 and 0.096, where two percent of the figure and the cells' rounding (two and a half
+    thousandths) are both under the gap. A screen without the cent dropped it (the Accuracy review's damage D1 of
+    2026-12-18, which no test saw). Contrastive: 0.11 and 0.09 are past the cent, and no line is printed."""
+    def rows_of(new, back):
+        return [["State", "Platform", "New", "Back"], ["a", "P", 0.026, 0.024], ["b", "Q", 2, 3], ["c", "P", 0.027, 0.023],
+                ["d", "Q", 4, 5], ["e", "P", 0.025, 0.025], ["f", "Q", 6, 7], ["g", "P", 0.026, 0.024], ["h", "Q", 8, 9],
+                ["Sum", "P", new, back]]
+    table = _tab(rows_of(0.10, 0.10)).tables[0]
+    assert [(line.row, line.role) for line in table.printed] == [(10, SUBTOTAL)], [(line.row, line.role) for line in table.printed]
+    assert names.S_GROUP_TIE in table.printed[0].signals
+    assert not _tab(rows_of(0.11, 0.09)).tables[0].printed
+
+
+def test_a_total_printed_at_both_ends_of_a_later_block_is_its_twin():
+    """_ties_one_way reads a block's first line once a block, for its twin, the same total printed under the block
+    (line_facts, ``first``): it must be the block's own first line. Block A's five lines fill it before A's subtotal
+    closes the block; B's total stands over and under B's three lines; a foot total under them all starts the upward
+    reading's block, so only the downward reading can find B's twin. A first line kept from A left B's lower total a
+    line, to be added and counted with B's regions (found by opt1's differential check of 2026-12-18)."""
+    rows = [["Region", "Sales", "Units"], ["a", 10, 1], ["b", 20, 2], ["c", 30, 3], ["d", 40, 4], ["e", 50, 5], ["A total", 150, 15],
+            ["B total", 240, 24], ["f", 70, 7], ["g", 80, 8], ["h", 90, 9], ["B total", 240, 24], ["Total", 390, 39]]
+    table = _tab(rows).tables[0]
+    assert [line.row for line in table.printed] == [7, 8, 12], [(line.row, line.role) for line in table.printed]
+    assert 12 not in [line.row for line in table.lines]
+
+
+def test_a_block_total_at_the_edge_of_each_rule_is_weighed_after_the_reach():
+    """_ties_one_way weighs no figure further from its column's running sum than a tie rule allows (line_facts._REACH):
+    the reach must keep every tie, at each rule's edge. Small shares within half a cent of their sum tie by the cent
+    (0.046 under 0.05, past five percent of it); a total over withheld cells four percent short of the figures shown
+    ties as one (short_by_withheld, past DECIMAL_SHARE). Contrastive: 0.06 is past the cent, and the foot is a line."""
+    def shares(total):
+        return [["Item", "Share A", "Share B"], ["a", 0.01, 0.01], ["b", 0.011, 0.012], ["c", 0.012, 0.011], ["d", 0.013, 0.013],
+                ["Sum", total, total]]
+    table = _tab(shares(0.05)).tables[0]
+    assert [(line.row, line.role) for line in table.printed] == [(6, TOTAL)], [(line.row, line.role) for line in table.printed]
+    table = _tab(shares(0.06)).tables[0]
+    assert not table.printed and 6 in [line.row for line in table.lines]
+    rows = [["Origin country", "Purchases", "Price"], ["Australia", 6712, 36.88], ["Austria", "W", "W"], ["Canada", 6908, 35.09],
+            ["Kazakhstan", 16557, 34.16], ["Namibia", 3214, 36.01], ["Niger", 1773, 39.08]]
+    shown = sum(row[1] for row in rows[1:] if isinstance(row[1], int))
+    table = _tab([*rows, ["Total Foreign", round(shown * 1.04), 35.2]]).tables[0]
+    assert [line.label for line in table.printed] == ["Total Foreign"], [line.label for line in table.printed]
+
+
+def test_a_leader_is_found_over_a_texts_tail_as_over_the_whole_text():
+    """grid._leader_at searches only a text's tail, the spaces and leader marks it ends in and the character before
+    them, for the leader a printed table's labels end in ("California.........."): the whole text's search, which tried
+    every character of a long review, finds the same leader in every text, or none. Every text of up to five
+    characters drawn from a letter, the marks and four kinds of space, and labels as sheets write them."""
+    import itertools
+    from engine.sheet.grid import _LEADER, _without_leader
+    alphabet = ["a", " ", ".", "…", "‥", "·", " ", "\t"]
+    texts = ["California..........", "Total . . . . .", "Net sales ……", "Region··· ", "and so on...", "....", "a....b",
+             "Revenue　. . . .", "…‥", "x … . ·", "Price $.....", "Q4 .... ...."]
+    texts += ["".join(chars) for size in range(1, 6) for chars in itertools.product(alphabet, repeat=size)]
+    for text in texts:
+        text = text.rstrip()
+        assert _without_leader(text) == _LEADER.sub("", text), repr(text)
+
+
 def test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed():
     """A state portal's long table prints each year, region and sex's "Total" age group beside the age groups it adds
     up (regress/sets/fresh_dev, the opioid deaths of 2026-11-30: "the average deaths per age group" and "the top two age
@@ -2387,7 +2450,7 @@ TESTS = [
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
     test_continuation_lines_take_no_label, test_a_family_says_how_much_its_members_repeat_each_other, test_a_date_from_the_clock_is_no_as_of, test_an_unchanged_sheet_keeps_its_hash_and_its_model,
-    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total, test_a_years_summary_line_adds_some_figures_and_averages_the_others, test_a_total_whose_figures_copy_other_cells_ties_its_blocks, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_groups_subtotal_within_its_rounding_is_weighed_after_the_screen, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_value_read_as_standing_for_its_columns_others_is_printed_where_no_sum_shows_it, test_a_tab_compiled_again_for_its_groups_reads_its_lines_once, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
+    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total, test_a_years_summary_line_adds_some_figures_and_averages_the_others, test_a_total_whose_figures_copy_other_cells_ties_its_blocks, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_groups_subtotal_within_its_rounding_is_weighed_after_the_screen, test_a_groups_subtotal_tying_by_the_cent_is_weighed_after_the_screen, test_a_total_printed_at_both_ends_of_a_later_block_is_its_twin, test_a_block_total_at_the_edge_of_each_rule_is_weighed_after_the_reach, test_a_leader_is_found_over_a_texts_tail_as_over_the_whole_text, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_value_read_as_standing_for_its_columns_others_is_printed_where_no_sum_shows_it, test_a_tab_compiled_again_for_its_groups_reads_its_lines_once, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
     test_sparse_label_column_fills_down_and_traces_to_its_source, test_stacked_tables_split, test_repeated_header_continues_its_table, test_side_by_side_blocks_split, test_spacer_columns_do_not_split_one_table,
     test_repeated_blocks_merge_into_one_family, test_months_across_are_an_axis, test_sequence_and_group_axes, test_stray_cells_are_set_apart_by_kind, test_a_number_with_a_bracketed_aside_reads_as_its_number, test_a_column_of_one_unit_reads_as_numbers, test_hidden_lines_and_columns_are_kept_and_flagged,
     test_label_value_notes, test_tab_family_merges_with_the_tab_name_as_a_column, test_direct_markers_name_the_header, test_style_alone_never_moves_the_first_header, test_a_line_of_withheld_values_is_no_header, test_a_first_record_shaped_like_the_next_is_no_second_header_line, test_a_lone_year_after_a_gap_opens_a_section, test_a_month_under_its_headings_year_is_that_years_month, test_a_column_of_dates_written_in_digits_is_dates,

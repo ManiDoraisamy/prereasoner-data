@@ -52,6 +52,13 @@ class _Below:
         self.kinds: dict[int, list[int]] = {}
         self.texts: dict[int, list[int]] = {}
         self.values: dict[int, Counter] = {}
+        self.digits: dict[str, bool] = {}     # whether a text holds a digit, read once a tab: a review of hundreds of characters joins, leaves and is read
+
+    def has_digit(self, text: str) -> bool:
+        held = self.digits.get(text)
+        if held is None:
+            held = self.digits[text] = text.translate(_DIGIT) != text
+        return held
 
     def move(self, row: int, step: int) -> None:
         """Line row joins the lines under (step 1) or leaves them (step -1)."""
@@ -68,7 +75,7 @@ class _Below:
                     self.values[c] = Counter()
                 texts[0] += step
                 texts[1] += step * len(text)
-                texts[2] += step * (text.translate(_DIGIT) != text)
+                texts[2] += step * self.has_digit(text)
                 values = self.values[c]
                 values[cell.value] += step
                 if not values[cell.value]:
@@ -97,7 +104,7 @@ class _Below:
                     if texts is not None and texts[0]:
                         own_length += len(str(cell.value))
                         under_length += texts[1] / texts[0]
-                        digits_under += texts[2] * 2 >= texts[0] and str(cell.value).translate(_DIGIT) == str(cell.value)
+                        digits_under += texts[2] * 2 >= texts[0] and not self.has_digit(str(cell.value))
                 if cell.value in self.values.get(c, ()):
                     repeats += 1
         size = max(1, len(line))
@@ -118,13 +125,13 @@ def _shared(here: dict, there: dict) -> tuple[int, int]:
     return shared, alike
 
 
-def _text_shape(grid: Grid, row: int) -> dict[str, float]:
+def _text_shape(grid: Grid, row: int, below: _Below) -> dict[str, float]:
     """How the line's text reads: no word of any domain, only case, digits, length and repeats."""
     texts = [str(cell.value) for cell in grid.rows[row].values() if cell.kind == V_TEXT]
     if not texts:
         return {"caps_share": 0.0, "digits_share": 0.0, "mean_words": 0.0, "distinct_share": 1.0}
     caps = sum(1 for t in texts if t.isupper())
-    digits = sum(1 for t in texts if t.translate(_DIGIT) != t)
+    digits = sum(1 for t in texts if below.has_digit(t))
     return {"caps_share": caps / len(texts), "digits_share": digits / len(texts), "mean_words": sum(len(t.split()) for t in texts) / len(texts), "distinct_share": len(set(texts)) / len(texts)}
 
 
@@ -175,7 +182,7 @@ def line_features(facts: dict[int, LineFacts], grid: Grid) -> dict[int, dict[str
             "prev_same_columns": prev_columns, "prev_same_kinds": prev_kinds, "gap_after_figures": float(f.gap_above and before is not None and before.real_figures > 0),
             "rule_above": float(r - 1 in grid.rule_lines), "rule_below": float(r + 1 in grid.rule_lines), "blank_rows_above": min(blank_above, 8), "next_text_share": next_text,
             "next_denser": after.filled / f.filled if after else 0.0, "columns_used": min(width, 64), "filled_against_common": f.filled / usual,
-            **below.against(r), **_text_shape(grid, r),
+            **below.against(r), **_text_shape(grid, r, below),
         }
         if after is not None:
             below.move(after.row, -1)

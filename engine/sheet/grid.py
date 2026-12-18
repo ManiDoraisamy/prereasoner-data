@@ -27,6 +27,26 @@ def clean(text: str) -> str:
     return " ".join(text.split())
 
 
+def _leader_at(text: str) -> int | None:
+    """Where _LEADER finds a leader in a text with no trailing space, or None. A leader is spaces and leader marks to the
+    text's end, so it is searched for over that tail alone (and the character before it, which the leader must follow):
+    a search over the whole text tried every one of a review's hundreds of characters, over half a second of the grid
+    of 20,000 reviews (TripAdvisor's, 2026-12-18)."""
+    if text[-1:] not in _LEADER_ENDS:
+        return None
+    start = len(text)
+    while start and (text[start - 1] in _LEADER_ENDS or text[start - 1].isspace()):
+        start -= 1
+    found = _LEADER.search(text, max(start - 1, 0))
+    return None if found is None else found.start()
+
+
+def _without_leader(text: str) -> str:
+    """A text with no trailing space, without the leader it ends in (_leader_at), if any."""
+    at = _leader_at(text)
+    return text if at is None else text[:at]
+
+
 @lru_cache(maxsize=131072)
 def _read_text(text: str, typed: str | None = None) -> tuple:
     """(kind, value, period, format kind) of a text cell. typed: the day or month (ISO text) the workbook's loading read
@@ -76,7 +96,7 @@ def reads_typed(tab: TabPayload, typed: Mapping[str, str]) -> bool:
         for raw in values:
             if raw is None or raw == "" or isinstance(raw, (bool, int, float)):
                 continue
-            if clean(str(raw)) in typed or isinstance(raw, str) and (text := raw.rstrip())[-1:] in _LEADER_ENDS and clean(_LEADER.sub("", text)) in typed:
+            if clean(str(raw)) in typed or isinstance(raw, str) and (text := raw.rstrip())[-1:] in _LEADER_ENDS and clean(_without_leader(text)) in typed:
                 return True
     return False
 
@@ -95,11 +115,11 @@ class Grid:
                 if cell.kind == V_TEXT and isinstance(cell.raw, str):
                     columns.setdefault(c, []).append(cell)
         for cells in columns.values():
-            led = [cell for cell in cells if (text := cell.raw.rstrip())[-1:] in _LEADER_ENDS and _LEADER.search(text)]
+            led = [cell for cell in cells if _leader_at(cell.raw.rstrip()) is not None]
             if len(led) < _LEADERS_FEWEST or len(led) * 2 < len(cells):
                 continue
             for cell in led:
-                read = read_cell(cell.row, cell.col, _LEADER.sub("", cell.raw.rstrip()), None, self.tab.date1904, typed)
+                read = read_cell(cell.row, cell.col, _without_leader(cell.raw.rstrip()), None, self.tab.date1904, typed)
                 if read is not None:
                     cell.raw, cell.kind, cell.value, cell.period, cell.format_kind = read.raw, read.kind, read.value, read.period, read.format_kind
 

@@ -100,6 +100,12 @@ SUMMARY_SUMS = 2        # a line whose figures are each its block's sum or its b
 LONG_TIE_CELLS = 8      # one figure that is to the cent the sum of this many nonzero cells or more...
 LONG_TIE_SIZE = 10_000  # ...and at least this large is a total by itself: the line's other figures may be means or rates, which add up to nothing
 SCREEN_SLACK = 1e-7     # _could_tie's allowance for a column summed in another order: this share of its cells' absolute sum
+# The furthest a figure lies from its column's running sum and still ties it: sums_to's widest gap is DECIMAL_SHARE (or
+# ROUNDED_SHARE) of the figure, or half a cent; short_by_withheld's NEAR_TIE_SHARE. _ties_one_way weighs no figure
+# further: down a long table a running sum soon passes every figure, and every figure of every line was weighed.
+_REACH = max(DECIMAL_SHARE, ROUNDED_SHARE, NEAR_TIE_SHARE)
+_REACH_CENTS = 0.006
+_NO_CELLS: frozenset[int] = frozenset()
 
 
 def _block_ties(grid: Grid) -> dict[int, int]:
@@ -537,16 +543,19 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
     whole_signed: set[int] = set()
     closed = False     # a subtotal has closed a block since the last total
     shapes = grid.shapes or {}
+    first: tuple[int, dict[int, float]] | None = None     # the block's first line and its figures, read once a block (the twin)
     for r in order:
         if r in taken:
             continue
         numbers = {c: cell.value for c, cell in grid.rows[r].items() if cell.kind == V_NUMBER}
         # a cell its own formula computes other than as its column's sum (a running balance, a line's arithmetic) is no
         # block's total, whatever it equals; a formula sum is read as one by the formula rules
-        running_cells = {c for c in numbers if not _as_written(shapes, r, c)}
+        running_cells = {c for c in numbers if not _as_written(shapes, r, c)} if shapes else _NO_CELLS
+        # a figure further from its column's running sum than either rule allows (_REACH) is not weighed
         tied = [c for c, v in numbers.items() if v and c not in running_cells and counted.get(c, 0) >= 2
-                and (sums_to(running.get(c, 0.0), v, counted[c], unit_of(max(written.get(c, 0), places(v))))
-                     or short_by_withheld(running.get(c, 0.0), v, 0 if c in signed else withheld.get(c, 0)))]
+                and abs(running[c] - v) <= _REACH * abs(v) + _REACH_CENTS
+                and (sums_to(running[c], v, counted[c], unit_of(max(written.get(c, 0), places(v))))
+                     or short_by_withheld(running[c], v, 0 if c in signed else withheld.get(c, 0)))]
         hits = sum(1 for c in tied if counted[c] >= BLOCK_TIE_CELLS)
         if hits < fewest and len(tied) >= PAIR_TIE_FIGURES and len(tied) == sum(1 for c, v in numbers.items() if v and c not in running_cells):
             hits = len(tied)     # the sum of two lines on every one of many figures at once is no chance
@@ -574,7 +583,11 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
                 local, local_counted, local_written, local_block, under_heading = {}, {}, {}, [], False
                 continue
         # the block's first line printed again at its end: each ties the lines between them
-        twin = {c: cell.value for c, cell in grid.rows[block[0]].items() if cell.kind == V_NUMBER} if len(block) > BLOCK_TIE_CELLS else None
+        twin = None
+        if len(block) > BLOCK_TIE_CELLS:
+            if first is None or first[0] != block[0]:
+                first = (block[0], {c: cell.value for c, cell in grid.rows[block[0]].items() if cell.kind == V_NUMBER})
+            twin = first[1]
         if twin and twin == numbers:
             hits = sum(1 for c, v in numbers.items() if v and c not in running_cells and counted.get(c, 0) - 1 >= BLOCK_TIE_CELLS
                        and sums_to(running.get(c, 0.0) - v, v, counted[c] - 1, unit_of(max(written.get(c, 0), places(v)))))
@@ -614,8 +627,9 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
             if v:
                 counted[c] = counted.get(c, 0) + 1
                 whole_counted[c] = whole_counted.get(c, 0) + 1
-                written[c] = max(written.get(c, 0), places(v))
-                whole_written[c] = max(whole_written.get(c, 0), places(v))
+                shown = places(v)
+                written[c] = max(written.get(c, 0), shown)
+                whole_written[c] = max(whole_written.get(c, 0), shown)
     return ties
 
 
