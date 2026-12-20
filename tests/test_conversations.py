@@ -161,7 +161,7 @@ class _StaleStore:
             self.one = ("total amount", [], self.state, self.source_hash, self.version)
         elif 'SELECT analysis, retry' in text and 'FROM "chat"."conversation_turn"' in text:
             assert "ORDER BY seq DESC LIMIT 1" in text, text
-            held = [turn for turn in self.turns if "status = %s" not in text or turn.get("status") == params[-1]]
+            held = [turn for turn in self.turns if _shown_by(text, params, turn)]
             last = held[-1] if held else None
             self.one = None if last is None else (
                 (last["analysis"], last.get("retry"), last.get("dataset_version")) if "dataset_version" in text
@@ -184,6 +184,16 @@ class _StaleStore:
 
     def fetchall(self):
         return self.rows
+
+
+def _shown_by(text, params, turn) -> bool:
+    """Whether a kept turn passes the last-answered query's condition as Postgres reads it: its status, or (where the
+    query asks) its kept retry's check state (``retry #>> '{check,state}'``)."""
+    if "status = %s" not in text:
+        return True
+    if "retry #>> '{check,state}' = %s" in text:
+        return turn.get("status") == params[1] or ((turn.get("retry") or {}).get("check") or {}).get("state") == params[2]
+    return turn.get("status") == params[-1]
 
 
 _A, _B = "a_" + "1" * 32, "a_" + "2" * 32
@@ -243,6 +253,17 @@ _STALE_CASES = [
      {(_A, 1): (1, _DONE, 1)}, True),
     ("the last turn failed, the answer before it current", 1, [_turn(_revision(_A, 1)), _turn(None, status="failed")],
      {(_A, 1): (1, _DONE, 1)}, False),
+    # a failed first attempt whose kept retry answered is answered on every client (turn-renderer.js keptTurn), and
+    # its retry's answer is the one shown (section 25, K7): the store read the answer before it
+    ("a failed first attempt whose retry answered on the stored sheets", 2,
+     [_turn(_revision(_A, 1)), _turn(None, _retried(_revision(_B, 1)), status="failed")],
+     {(_A, 1): (1, _DONE, 1), (_B, 1): (2, _DONE, 2)}, False),
+    ("a failed first attempt whose retry answered on older sheets", 3,
+     [_turn(_revision(_A, 1)), _turn(None, _retried(_revision(_B, 1)), status="failed")],
+     {(_A, 1): (3, _DONE, 1), (_B, 1): (2, _DONE, 2)}, True),
+    ("a failed first attempt whose retry did not answer leaves the answer before it in view", 2,
+     [_turn(_revision(_A, 1)), _turn(None, {"reply": "", "check": {"state": "erred"}}, status="failed")],
+     {(_A, 1): (2, _DONE, 1)}, False),
     ("the shown revision withdrawn by a refused delivery", 2, [_turn(_revision(_A, 2))],
      {(_A, 1): (1, _DONE, 1), (_A, 2): (1, "failed", 2)}, False),
     # the turn's dataset op moved the version before its run began (engine/server.py applies the ops first)
@@ -324,6 +345,10 @@ def test_the_catalog_names_the_analysis_the_last_answer_showed():
          [_turn(_revision(total[0], 1)), _turn(None, status="failed")], total[0]),
         ("a later turn that asked back moves nothing", [count, total],
          [_turn(_revision(total[0], 1)), _turn(None, status="clarified")], total[0]),
+        ("a later failed first attempt whose retry answered shows the retry's analysis", [count, total],
+         [_turn(_revision(total[0], 1)), _turn(None, _retried(_revision(count[0], 1)), status="failed")], count[0]),
+        ("a later failed first attempt whose retry did not answer moves nothing", [count, total],
+         [_turn(_revision(total[0], 1)), _turn(None, {"reply": "", "check": {"state": "erred"}}, status="failed")], total[0]),
         ("a kept retry that answered with its own revision", [count, total],
          [_turn(_revision(total[0], 1), _retried(_revision(total[0], 2)))], total[0]),
         ("a kept retry saying the sheet cannot answer leaves its turn's analysis", [count, total],

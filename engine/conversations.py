@@ -1073,19 +1073,25 @@ def _turn_rows(cur, conversation_id) -> list[dict]:
             for row in reversed(cur.fetchall())]
 
 
+_RETRIED = "retried"     # a kept retry's check state when it answered (engine/tables.py retried_check)
+
+
 def _retry_answered(retry) -> bool:
     """Whether a kept retry answered (its check says retried, engine/tables.py retried_check): its answer then takes
     its turn's place in view, on every client and every reload (web/public/lib/turn-renderer.js revisedTurn)."""
-    return isinstance(retry, dict) and (retry.get("check") or {}).get("state") == "retried"
+    return isinstance(retry, dict) and (retry.get("check") or {}).get("state") == _RETRIED
 
 
 def _last_answered_turn(cur, conversation_id):
-    """The conversation's last kept turn that answered (TurnStore, the highest seq with status answered): its workbook
-    descriptor, kept retry and the version of the sheets it read, or None where no turn answered (none yet, or a
-    conversation made before the turn store, 2026-12-16). A turn that answered nothing (failed, asked back, a chat
-    reply) leaves the answer before it in view."""
+    """The conversation's last kept turn that answered (TurnStore, the highest seq with status answered, or whose kept
+    retry answered: _retry_answered): its workbook descriptor, kept retry and the version of the sheets it read, or
+    None where no turn answered (none yet, or a conversation made before the turn store, 2026-12-16). A turn that
+    answered nothing (failed, asked back, a chat reply) leaves the answer before it in view. A failed first attempt
+    whose retry answered is answered, as every client draws it (web/public/lib/turn-renderer.js keptTurn) and as the
+    store keeps it (TurnStore.record): the answer before it was read as the one shown (section 25, K7)."""
     cur.execute('SELECT analysis, retry, dataset_version FROM "chat"."conversation_turn" WHERE conversation_id = %s '
-                'AND status = %s ORDER BY seq DESC LIMIT 1', (conversation_id, "answered"))
+                "AND (status = %s OR retry #>> '{check,state}' = %s) ORDER BY seq DESC LIMIT 1",
+                (conversation_id, "answered", _RETRIED))
     turn = cur.fetchone()
     return None if turn is None else (turn[0] or None, turn[1] or {}, turn[2])
 
