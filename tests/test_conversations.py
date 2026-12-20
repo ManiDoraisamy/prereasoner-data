@@ -712,13 +712,28 @@ def test_a_gzip_sheets_upload_is_stored_as_its_plain_twin_and_one_past_its_bound
             except urllib.error.HTTPError as error:
                 corrupt = error.code
             other = post("/api/reason", {"question": "q", **sheets}, True)
+            # Reject an unsigned compressed request before expanding its body.
+            expanded_for = []
+            real_read = server.read_json_object
+            with patch.object(server, "read_json_object", lambda *a, **k: expanded_for.append(k.get("encoding")) or real_read(*a, **k)):
+                request = urllib.request.Request(
+                    f"http://{host}:{port}/api/conversation/sync", data=gzip.compress(json.dumps(sheets).encode()), method="POST",
+                    headers={"Content-Type": "application/json", "Content-Encoding": "gzip"})
+                try:
+                    urllib.request.urlopen(request, timeout=20)
+                    unsigned = 200
+                except urllib.error.HTTPError as error:
+                    unsigned = error.code
+                signed = post("/api/conversation/sync", sheets, True)
     finally:
         httpd.shutdown()
+    assert unsigned == 401 and expanded_for == ["gzip"], (unsigned, expanded_for)
+    assert signed == plain, "a signed compressed body is read as before"
     assert plain == packed and plain[0] == 200 and plain[1]["changed"] is True, (plain, packed)
     assert expanded == (413, {"error": "payload too large"}), expanded
     assert cells == (413, {"error": "The uploaded workbook has too many cells; maximum is 3"}), cells
     assert corrupt == 400 and other == (415, {"error": "unsupported content encoding"}), (corrupt, other)
-    assert len(reached) == 2, "nothing refused reached the store"
+    assert len(reached) == 3, "nothing refused reached the store"
 
 
 def test_an_unchanged_source_is_not_stored_again():

@@ -299,6 +299,8 @@ def test_a_cell_holding_no_digit_holds_no_figure_and_every_column_of_the_name_is
 TESTS =[value for name, value in globals().copy().items() if name.startswith('test_') and callable(value)]
 
 if __name__ == '__main__':
+    # Exercise the sheet compiler offline. No key or label represents a group in these fixtures.
+    from tests.test_answer import FakeTransport, _with_transport
     for test in TESTS:
-        test()
+        _with_transport(FakeTransport(lambda *_: {}), test)
         print('PASS', test.__name__)

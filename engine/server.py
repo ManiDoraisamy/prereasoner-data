@@ -556,17 +556,28 @@ class H(BaseHTTPRequestHandler):
             self._send(500, json_dumps({"error": "internal server error"}))
 
     def _post_conv_sync(self):
-        """POST /api/conversation/sync updates source data but deliberately does not run analysis. An API key's chat
-        names its conversation by ``conversation_key`` (engine/conversations.py keyed_conversation_id) instead of an
-        id: the chat completions a router resends whole carry no id of ours. The body may come gzip-compressed
-        (web/public/lib/upload-limits.js syncBody), and the sheets' CSV is read once: a workbook past the cells or
-        columns is refused (413) before any row is built or anything stored, and the reading is the one the
-        background preparation's rows are built from (_sheet_readings)."""
+        """Sync source data without running analysis.
+
+        Routers can identify a conversation by conversation_key instead of an ID. Compressed
+        uploads require a bearer token before decompression. Plain requests may also carry an
+        idToken in the body. Validate the workbook limits before persistence, then reuse the
+        parsed CSV records for background preparation.
+        """
         try:
+            signed = None
+            try:
+                packed = body_encoding(self.headers, gzip=True) == "gzip"
+            except JSONBodyError:
+                packed = False                  # _read_json refuses the encoding
+            if packed:
+                signed = _verify_principal(_bearer(self.headers, None))
+                if not signed[0]:
+                    self._send(401, json_dumps({"error": "sign in required"}))
+                    return
             req = self._read_json(sync=True)
             if req is None:
                 return
-            sub, _uid = _verify_principal(_bearer(self.headers, req))
+            sub, _uid = signed or _verify_principal(_bearer(self.headers, req))
             if not sub:
                 self._send(401, json_dumps({"error": "sign in required"})); return
             try:
