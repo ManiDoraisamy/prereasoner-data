@@ -326,51 +326,6 @@ def test_a_teacher_answers_each_closed_question_with_its_option_and_is_replayed(
             public.taught_send, public.WORK, public.PUBLIC = held_send, held_work, held_public
 
 
-def test_the_own_sets_stage_map_takes_each_miss_at_its_first_losing_stage():
-    """taught_stages: a right pick (dev.pick_right), whatever its mark, is right: one marked very likely wrong was read
-    as a miss (the 2026-12-15 review, fresh dev 525 / 27 / 70 for 526 / 26 / 70); a listed right answer the pick is not
-    is the choice; an unbuilt question the taught reading builds is the reading; one it does not build is staged by
-    what the teacher says the reading call's options lack (sheet, shortlist, builder, decoder), never by another call's
-    say; a question with no taught record is unmeasured. The mark is its own column, never the grade."""
-    def listed(*right, p=None, pick=0):
-        return {"listed_right": list(right), "listed_answer": [f"a{at}" for at in range(len(right))],
-                "choose_p": p or {f"r{at:02d}": 1.0 / (at + 2) for at in range(len(right))}, "pick": pick if right else None}
-    reference = {
-        "fd/A": {"label": "right", "level": "likely_wrong", **listed(True)},
-        "fd/B": {"label": "wrong", "level": "likely_correct", **listed(False, True)},
-        "fd/C": {"label": "asked", **listed(False)},
-        "fd/D": {"label": "flagged_wrong", **listed(False)},
-        "fd/E": {"label": "wrong", **listed()},
-        "fd/F": {"label": "asked", **listed(False)},
-        # the erred answer shown, marked very likely wrong: its label says asked, its pick is right
-        "fd/G": {"label": "asked", "level": "very_likely_wrong", **listed(True, False)},
-        # the engine's own pick, saved by the replay, is graded: never one rebuilt from the probabilities, which leave
-        # out what each candidate rests on (r00's 0.4 is the likeliest single listing; the engine served r01)
-        "fd/H": {"label": "wrong", "level": "likely_correct", "listed_right": [False, True, True], "listed_answer": ["x", "y", "z"],
-                 "choose_p": {"r00": 0.4, "r01": 0.3, "r02": 0.3}, "pick": 1},
-        "fd/I": {"label": "right", "error": "boom", **listed(True)},
-    }
-    reading = lambda lacking: {"questions": ["aggregate", "form", "measure"], "lacking": lacking, "note": lacking}
-    taught = {
-        "fd/C": {"engine": True, "listed_right": [True], "taught": [reading("nothing")]},
-        "fd/D": {"engine": False, "listed_right": [False], "taught": [{"questions": ["c000"], "lacking": "sheet", "note": ""}, reading("offered")]},
-        "fd/E": {"engine": False, "listed_right": [False], "taught": [reading("nothing")]},
-    }
-    import regress.run_dev_decisions as dev
-    held_reference, held_records, held_work = dev.reference, public.records, public.WORK
-    with tempfile.TemporaryDirectory() as folder:
-        dev.reference, public.WORK = (lambda name: reference), Path(folder)
-        public.records = lambda run, name, system: taught
-        try:
-            counts = public.taught_stages("freshdev", "taught-run")
-            staged = {row["id"]: row["stage"] for row in map(json.loads, (Path(folder) / "taught-run" / "freshdev" / "stages.jsonl").read_text(encoding="utf-8").splitlines())}
-        finally:
-            dev.reference, public.records, public.WORK = held_reference, held_records, held_work
-    assert staged == {"fd/A": "right", "fd/B": "choice", "fd/C": "reading", "fd/D": "shortlist", "fd/E": "decoder", "fd/F": "unmeasured",
-                      "fd/G": "right", "fd/H": "right", "fd/I": "unmeasured"}, staged
-    assert counts["right"] == 3 and counts["unmeasured"] == 2 and sum(counts.values()) == 9
-
-
 def test_a_record_file_that_differs_from_its_manifest_is_never_judged():
     """The gate read records without checking them against the set (the 2026-12-15 review: 6 of 8 fixtures kept that
     should not be): the reader kept a question's last row, so an error row before it vanished; compare intersected the
@@ -491,7 +446,7 @@ TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_two_pro
          test_keeping_changed_engine_files_needs_their_gate_record, test_churn_is_not_kept,
          test_what_production_serves_is_reported, test_the_hash_covers_the_data_files_the_engine_loads,
          test_a_run_is_stamped_as_it_begins_and_refused_if_the_engine_changes, test_a_model_alone_reads_each_question_on_its_own_payload,
-         test_a_teacher_answers_each_closed_question_with_its_option_and_is_replayed, test_the_own_sets_stage_map_takes_each_miss_at_its_first_losing_stage,
+         test_a_teacher_answers_each_closed_question_with_its_option_and_is_replayed,
          test_a_record_file_that_differs_from_its_manifest_is_never_judged]
 
 

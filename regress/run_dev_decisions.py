@@ -90,6 +90,8 @@ import csv
 import functools
 import hashlib
 import io
+import re
+import shutil
 import subprocess
 import tempfile
 
@@ -432,6 +434,538 @@ def label_of(kind: str, right: bool) -> str:
     return ("flagged_" if kind == WARNED else "") + ("right" if right else "wrong")
 
 
+# ------------------------------------------------------------------------------------------ the stage map (section 25, K5)
+# Each question at the first stage that loses it, in serving order (--stages). One map for every runner: run_public.py
+# labels its engine runs and the wtq-train oracle with these names, and no other vocabulary is kept.
+#   right             the first answer is right (on fresh dev, its program is the gold's on the edit pair, or untold)
+#   ambiguous gold    the first answer is not the key's, and every frontier system measured on the question alone
+#                     (DOUBT_RUN) computes the engine's answer, not the key's: the key is in doubt
+#   reading           no candidate is right at depth DEEP, and the taught reading (a teacher shown the gold program
+#                     answers the closed questions) builds one, or says the compiled sheet or the shortlist lacks it
+#   language          ... the taught reading says the reading call offers no option for the operation
+#   builder           ... the taught reading says its options hold it and no candidate built from them computes it
+#   pruned            a right program decoded and never run: in the served 50 past the lines-read budget, or deeper
+#   executed wrong    the first answer's own program, recalculated as its emitted formula by LibreOffice, is right
+#   listed not picked a listed answer is right (on fresh dev, a program the edit pair does not tell from the gold's)
+#   wrong program     the first answer's number is right and its program is not the gold's (fresh dev's edit pair)
+#   retry lost        the first answer is right and the owed retry served a wrong one (the default stage only)
+#   not built         no candidate is right at depth DEEP and nothing recorded classes it
+#   unmeasured        the replay missed or failed, or the evidence could not be read
+STAGES = ("right", "ambiguous gold", "reading", "language", "builder", "pruned", "executed wrong", "listed not picked",
+          "wrong program", "retry lost", "not built", "unmeasured")
+DEEP = 500                         # the depth a reading is decoded to when no listed answer is right
+DOUBT_RUN = "2026-11-29-alone"     # the frontier systems alone on the dev sets (regress/sets/public/records)
+DOUBT_SETS = {"freshdev": "freshdev", "messy": "messy", "wtq": "wtq-dev", "databench": "databench-dev"}
+DOUBT_SYSTEMS = ("neon", "opus")
+TAUGHT_LACKING = {"sheet": ("reading", "sheet"), "offered": ("reading", "shortlist"), "operation": ("language", "operation"),
+                  "nothing": ("builder", "nothing")}
+SOFFICE = "PREREASONER_SOFFICE"    # the LibreOffice executable, where it is not on PATH as soffice
+RECALC_TAB = "_recalc"
+SAME, DIFFERS, UNMOVED = "same", "differs", "unmoved"
+
+
+def first_stage(first_right: bool | None, listed_right, *, identity: dict | None = None, deep: dict | None = None,
+                recalc: dict | None = None, doubt: bool = False, unbuilt: tuple[str, str] | None = None) -> tuple[str, str]:
+    """(stage, detail) of one question's first answer, from what the run measured (STAGES, in serving order).
+    first_right: the first answer graded by its key (None: unmeasured); listed_right: each listed answer's grade;
+    identity: the edit pair's verdicts ({"pick": verdict, "listed": {rank: verdict}}, fresh dev); deep: deep_search's
+    record; recalc: recalculated's record for the first answer; doubt: the frontier's evidence (frontier_doubt);
+    unbuilt: the taught reading's class of an unbuilt question (taught_class)."""
+    identity = identity or {}
+    if first_right is None:
+        return "unmeasured", "the replay missed or failed"
+    if first_right:
+        verdict = identity.get("pick")
+        if verdict == DIFFERS:
+            return "wrong program", "its answer and the gold program's part on the edit pair"
+        return "right", verdict or ""
+    if doubt:
+        return "ambiguous gold", "every frontier system computes the engine's answer"
+    if recalc and recalc.get("right"):
+        return "executed wrong", "its formula recalculated is right"
+    listed = identity.get("listed") or {}
+    right_at = [at for at, flag in enumerate(listed_right or ()) if flag]
+    kept = [at for at in right_at if listed.get(str(at)) != DIFFERS]
+    if kept:
+        return "listed not picked", f"rank {kept[0] + 1}"
+    if deep and deep.get("found"):
+        return "pruned", f"{deep['found']} rank {deep['rank']}"
+    if deep is None or not deep.get("searched"):
+        return "unmeasured", "no deep decode" + (" (listed answers right by number only)" if right_at else "")
+    if unbuilt is not None:
+        return unbuilt
+    return "not built", f"absent at {deep.get('depth')}" + (", listed answers right by number only" if right_at else "")
+
+
+def default_stage(first: tuple[str, str], first_right: bool | None, final_right: bool | None) -> tuple[str, str]:
+    """The stage of what the person holds by default: the first answer's, or, where the mark owed a retry
+    (final_right: the served answer after it), the retry's: right where it answered right, retry lost where it
+    replaced a right first answer."""
+    if final_right is None or first_right is None:
+        return first
+    if first_right and not final_right:
+        return "retry lost", ""
+    if final_right and not first_right:
+        return "right", "the retry's answer"
+    return first
+
+
+def transitions(pairs) -> dict:
+    """A retry's transitions over (first answer right, answer held after it right) pairs: won, lost, right kept, wrong
+    kept. Owed retries (the mark very likely wrong) and offered ones (a click on a likely-wrong answer) are counted
+    apart by their callers, never summed."""
+    counts = {"won": 0, "lost": 0, "right kept": 0, "wrong kept": 0}
+    for first, final in pairs:
+        counts["won" if final and not first else "lost" if first and not final else "right kept" if first else "wrong kept"] += 1
+    return counts
+
+
+def retried_right(first_right: bool, outcome: str) -> bool:
+    """What the person holds after a retry (retry_row's outcome): its answer where it answered, the first answer where
+    no query ran; the sheet said not to answer it is not right."""
+    return outcome == "right" or (outcome == "failed" and first_right)
+
+
+def stage_matrix(rows: list[dict], theirs: dict, field: str = "stage") -> dict:
+    """Paired: each question both runs staged, as "their stage -> this run's" with its count, and the paired wins and
+    losses of the first answer (gate)."""
+    matrix = collections.Counter()
+    for row in rows:
+        other = theirs.get(row["id"])
+        if other is not None and row.get(field) and other.get(field):
+            matrix[f"{other[field]} -> {row[field]}"] += 1
+    counts = gate(rows, theirs)
+    return {"transitions": dict(sorted(matrix.items())), "wins": counts["wins"], "losses": counts["losses"]}
+
+
+def stage_counts(rows: list[dict], items) -> dict:
+    """A set's stages, first and default, with each stage's counts by the question's form."""
+    form = {item.id: item.form for item in items}
+    out = {}
+    for field in ("stage", "default_stage"):
+        by = collections.Counter(row[field] for row in rows if row.get(field))
+        forms = collections.defaultdict(collections.Counter)
+        for row in rows:
+            if row.get(field):
+                forms[row[field]][form.get(row["id"], "")] += 1
+        out[field] = {stage: {"n": by[stage], "forms": dict(forms[stage].most_common())} for stage in STAGES if by[stage]}
+    return out
+
+
+class Observed:
+    """The served path's own decode and run list for the question in hand, seen from the evaluator. While it holds,
+    Decoder.decode and engine.program.answer's verify pass every result through unchanged; it keeps the answer's decode
+    (the last decode at answer.DECODE_K before the run list: the reading, its weights and the 50 programs) and the run
+    list with the tables it ran on. No served module holds a hook for it."""
+
+    def __init__(self):
+        self.clear()
+
+    def clear(self) -> None:
+        self.last = self.answer = None
+        self.verified, self.tables, self.expected = (), None, None
+
+    def __enter__(self):
+        from engine.program import answer as answer_module
+        from engine.program.decoder import Decoder
+        self._decoder, self._module = Decoder, answer_module
+        real_decode, real_verify = Decoder.decode, answer_module.verify
+        self._real = (real_decode, real_verify)
+        held = self
+
+        def decode(decoder, reading, **options):
+            decoded = real_decode(decoder, reading, **options)
+            if options.get("k", answer_module.DECODE_K) == answer_module.DECODE_K:
+                held.last = (decoder, reading, options, decoded.programs)
+            return decoded
+
+        def verify(programs, tables, expected=None, **options):
+            verified = real_verify(programs, tables, expected, **options)
+            held.answer, held.verified, held.tables, held.expected = held.last, verified, tables, expected
+            return verified
+
+        Decoder.decode, answer_module.verify = decode, verify
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self._decoder.decode, self._module.verify = self._real
+
+
+def presented(verified, catalog) -> tuple:
+    """A run candidate's answer as the person is shown it (engine/program/execute.py answered)."""
+    from engine.program.execute import answered
+    if verified.result is None or not verified.result.rows:
+        return ()
+    return answered(verified.scored.program, verified.result.rows, catalog)
+
+
+def deep_search(observed: Observed, right) -> dict:
+    """Where a right program stands that the run list does not hold: one the served 50 decoded and the lines-read budget
+    never ran ("budget"), else the first in the same reading decoded DEEP deep, in the decoder's own order, each program
+    by identity and those of the 50 passed over ("deeper"). right(verified) judges a run candidate."""
+    from engine.program.verifier import verify_one
+    if observed.answer is None or observed.tables is None:
+        return {"searched": False}
+    decoder, reading, options, served = observed.answer
+    began = time.perf_counter()
+    for at in range(len(observed.verified), len(served)):
+        if right(verify_one(served[at], observed.tables, observed.expected)):
+            return {"searched": True, "found": "budget", "rank": at + 1, "depth": len(served), "seconds": round(time.perf_counter() - began, 1)}
+    deeper = decoder.decode(reading, **{**options, "k": DEEP}).programs
+    in_served = {scored.program for scored in served}
+    for at, scored in enumerate(deeper):
+        if scored.program not in in_served and right(verify_one(scored, observed.tables, observed.expected)):
+            return {"searched": True, "found": "deeper", "rank": at + 1, "depth": len(deeper), "seconds": round(time.perf_counter() - began, 1)}
+    return {"searched": True, "found": None, "depth": len(deeper), "seconds": round(time.perf_counter() - began, 1)}
+
+
+@functools.lru_cache(maxsize=1)
+def _fresh_keys() -> dict:
+    """{fd/<id>: (answer type, key)} of fresh dev's questions."""
+    out = {}
+    with open(eval_sets.FRESH_DEV / "questions.jsonl", encoding="utf-8") as source:
+        for line in source:
+            row = json.loads(line)
+            out[f"fd/{row['id']}"] = (row["answer_type"], row["gold"])
+    return out
+
+
+def fresh_file(item) -> Path:
+    """A fresh dev question's workbook file."""
+    return eval_sets.FRESH_DEV / "workbooks" / Path(item.book).name
+
+
+@functools.lru_cache(maxsize=1)
+def _gold_runner():
+    """Fresh dev's sandboxed program runner (regress/sets/fresh_dev/scripts/common.py run_program): the gold's own."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("fresh_dev_common", eval_sets.FRESH_DEV / "scripts" / "common.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.run_program
+
+
+def _column_index(letters: str) -> int:
+    index = 0
+    for letter in letters:
+        index = index * 26 + ord(letter) - 64
+    return index - 1
+
+
+_ADDRESS = re.compile(r"^([A-Z]+)(\d+)$")
+_CELL = re.compile(r'<((?:\w+:)?c) r="([A-Z]+\d+)"([^>]*?)(?:/>|>(.*?)</\1>)', re.S)
+_VALUE = re.compile(r"<((?:\w+:)?v)>([^<]*)</\1>")
+_PLAIN = re.compile(r"-?\d+(?:\.\d+)?")
+
+
+def moved_by(tab: str, column: str) -> float:
+    """The relative amount an edit pair moves a column's figures by: one part in 100 to two in 100, from the tab and the
+    column's letters. A column moves as one, its printed totals with their parts, so every sum the sheet prints still
+    holds and the sheet reads as it did (moving each cell apart turned printed totals into data lines); two columns
+    move apart, so a figure of another column, or a sum across columns, never moves as the asked one does."""
+    digest = hashlib.sha256(f"{tab}!{column}".encode("utf-8")).digest()
+    return 0.01 + int.from_bytes(digest[:4], "big") / 2 ** 32 / 100
+
+
+def column_letters(address: str) -> str:
+    return address.rstrip("0123456789")
+
+
+def edited_figures(catalog) -> dict[tuple[str, str], float]:
+    """{(tab, address): figure} of every figure the catalog reads on any line, printed totals with their parts, a
+    column it reads as dates aside."""
+    from engine.program.semantics import cell_number
+    out = {}
+    for table in catalog.tables:
+        for line in table.lines:
+            for position, cell in line.cells.items():
+                if position < 0 or cell is None or not getattr(cell, "address", None) or table.is_date_column(position):
+                    continue
+                number = cell_number(cell)
+                if isinstance(number, (int, float)) and not isinstance(number, bool) and math.isfinite(number) and number != 0:
+                    out[(line.tab, cell.address)] = float(number)
+    return out
+
+
+def edit_xlsx(source: Path, target: Path, edits: dict[tuple[str, str], float]) -> int:
+    """A copy of an .xlsx with each (tab, address) cell that holds a number set to its edit: a plain number, or a
+    formula's cached value (its formula kept; a sum of its own column's cells moves with them); a text, a formula
+    giving a text and an empty cell are their own, as is every other byte of the file. Returns the cells changed."""
+    import zipfile
+    from xml.etree import ElementTree
+    with zipfile.ZipFile(source) as book:
+        names = book.namelist()
+        workbook = ElementTree.fromstring(book.read("xl/workbook.xml"))
+        relations = ElementTree.fromstring(book.read("xl/_rels/workbook.xml.rels"))
+        targets = {rel.get("Id"): rel.get("Target") for rel in relations}
+        sheets = {}
+        for sheet in workbook.iter():
+            if sheet.tag.endswith("}sheet"):
+                rid = next(value for key, value in sheet.attrib.items() if key.endswith("}id"))
+                path = targets[rid].lstrip("/")
+                sheets[path if path.startswith("xl/") else "xl/" + path] = sheet.get("name")
+        changed = 0
+        with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as out:
+            for name in names:
+                data = book.read(name)
+                tab = sheets.get(name)
+                wanted = {address: value for (where, address), value in edits.items() if where == tab} if tab is not None else {}
+                if wanted:
+                    def put(match, wanted=wanted):
+                        nonlocal changed
+                        tag, address, attributes, inner = match.groups()
+                        if address not in wanted or inner is None:
+                            return match.group(0)
+                        kind = re.search(r'\st="([^"]*)"', attributes)
+                        if kind is not None and kind.group(1) != "n":
+                            return match.group(0)
+                        value = _VALUE.search(inner)
+                        if value is None:
+                            return match.group(0)
+                        changed += 1
+                        written = repr(float(wanted[address]))
+                        return match.group(0).replace(value.group(0), f"<{value.group(1)}>{written}</{value.group(1)}>", 1)
+                    data = _CELL.sub(put, data.decode("utf-8")).encode("utf-8")
+                out.writestr(book.getinfo(name), data)
+    return changed
+
+
+def edit_csv(source: Path, target: Path, edits: dict[tuple[str, str], float]) -> int:
+    """A copy of a .csv with each addressed cell written as a plain number (digits, a sign, one point) set to its edit
+    (the tab is the file's one); every other cell's text is its own. Returns the cells changed."""
+    where = {}
+    for (_tab, address), value in edits.items():
+        found = _ADDRESS.match(address)
+        if found:
+            where[(int(found.group(2)) - 1, _column_index(found.group(1)))] = value
+    for encoding in ("utf-8-sig", "cp1252"):
+        try:
+            with open(source, encoding=encoding, newline="") as held:
+                rows = [list(row) for row in csv.reader(held)]
+            break
+        except UnicodeDecodeError:
+            continue
+    changed = 0
+    for (r, c), value in where.items():
+        if r < len(rows) and c < len(rows[r]) and _PLAIN.fullmatch(rows[r][c].strip()):
+            rows[r][c] = repr(float(value))
+            changed += 1
+    with open(target, "w", encoding="utf-8", newline="") as out:
+        csv.writer(out).writerows(rows)
+    return changed
+
+
+def _shape(catalog) -> tuple:
+    return tuple((table.id, table.tab, len(table.lines), tuple(table.is_data), tuple((column.name, column.kind) for column in table.columns))
+                 for table in catalog.tables)
+
+
+class EditPair:
+    """Program identity on fresh dev (section 25, K5): the question's workbook with every figure its catalog reads moved
+    by its column's own amount (moved_by), the gold program (the set's pandas) run on the edited file and each
+    checked program run on the edited file as the engine compiles it. A program is the gold's where both answers agree
+    there; neither moving tells nothing (unmoved); an edited file the engine compiles to other tables is no pair."""
+
+    def __init__(self, item, catalog):
+        self.item, self.catalog = item, catalog
+        self.answer_type, self.key = _fresh_keys()[item.id]
+        self._built: dict | None = None
+
+    def _build(self) -> dict:
+        if self._built is not None:
+            return self._built
+        from engine.program.store import RequestTables
+        source = fresh_file(self.item)
+        folder = Path(tempfile.mkdtemp(prefix="editpair-"))
+        try:
+            target = folder / "workbooks" / source.name
+            target.parent.mkdir(parents=True)
+            edits = {(tab, address): value * (1 + moved_by(tab, column_letters(address))) for (tab, address), value in edited_figures(self.catalog).items()}
+            changed = (edit_xlsx if source.suffix.lower() == ".xlsx" else edit_csv)(source, target, edits)
+            built = {"changed": changed}
+            if not changed:
+                built["error"] = "no figure to edit"
+            else:
+                edited = eval_sets._fresh_loader(self.item.book, folder)()
+                if _shape(edited) != _shape(self.catalog):
+                    built["error"] = "the edited file compiles to other tables"
+                else:
+                    ok, value, error = _gold_runner()(self.item.program, source.name, source=str(target))
+                    if not ok:
+                        built["error"] = f"the gold program failed on the edit: {error}"
+                    else:
+                        built.update(tables=RequestTables(edited), gold=value,
+                                     gold_moved=not eval_sets.fresh_agree(self.answer_type, value, self.key, self.item.question))
+        finally:
+            shutil.rmtree(folder, ignore_errors=True)
+        self._built = built
+        return built
+
+    def verdict(self, program, rows) -> str:
+        """SAME, DIFFERS or UNMOVED for one program whose answer on the workbook is ``rows``; else what kept it from a pair."""
+        from engine.program.execute import answered, run
+        built = self._build()
+        if "error" in built:
+            return built["error"]
+        try:
+            result = run(program, built["tables"])
+            after = answered(program, result.rows, built["tables"].catalog) if result.rows else ()
+        except Exception as error:     # the program on the edited tables: recorded, never raised
+            return f"the program failed on the edit: {type(error).__name__}"
+        agrees = bool(after) and eval_sets.fresh_agree(self.answer_type, eval_sets.fresh_answer(list(after), self.answer_type), built["gold"], self.item.question)
+        moved = answer_key(tuple(after)) != answer_key(tuple(rows)) or built["gold_moved"]
+        return (SAME if moved else UNMOVED) if agrees else DIFFERS
+
+
+def soffice() -> str | None:
+    """The LibreOffice executable (PREREASONER_SOFFICE, else soffice on PATH), or None."""
+    return os.environ.get(SOFFICE) or shutil.which("soffice") or shutil.which("soffice.com")
+
+
+def recalculated(item, program, tables, rows, office=None) -> dict:
+    """The emitted formula (engine/program/output.py formula) of a fresh dev answer, put on a new tab of its workbook
+    and recalculated by LibreOffice: its value, whether it is the engine's answer (agrees) and the key's (right).
+    status: recalculated, no formula (the answer has none to paste), not a figure (an answer of names or yes or no),
+    absent (no LibreOffice on this machine) or failed. office: the command that converts (soffice() by default)."""
+    import openpyxl
+    from engine.program.output import formula
+    answer_type, key = _fresh_keys()[item.id]
+    text = formula(program, tables)
+    if "NA()" in text:
+        return {"status": "no formula"}
+    if answer_type != "number":
+        return {"status": "not a figure", "formula": text[:300]}
+    office = office or soffice()
+    if office is None:
+        return {"status": "absent", "formula": text[:300]}
+    source = fresh_file(item)
+    with tempfile.TemporaryDirectory(prefix="recalc-") as folder:
+        book_path, out = Path(folder) / "recalc.xlsx", Path(folder) / "out"
+        if source.suffix.lower() == ".xlsx":
+            book = openpyxl.load_workbook(source)
+        else:     # a csv is the one tab the catalog names, its plain numbers as numbers (as eval_sets.fresh_workbook reads it)
+            book = openpyxl.Workbook()
+            sheet = book.active
+            sheet.title = tables.catalog.tables[0].tab
+            with open(source, encoding="utf-8-sig", errors="replace", newline="") as held:
+                for row in csv.reader(held):
+                    sheet.append([float(cell) if _PLAIN.fullmatch(cell.strip()) else cell for cell in row])
+        book.create_sheet(RECALC_TAB)["A1"] = text
+        book.save(book_path)
+        try:
+            command = [office] if isinstance(office, str) else list(office)
+            subprocess.run([*command, "--headless", "--norestore", "--convert-to", "xlsx", "--outdir", str(out), str(book_path)],
+                           check=True, capture_output=True, timeout=600)
+            value = openpyxl.load_workbook(out / book_path.name, data_only=True)[RECALC_TAB]["A1"].value
+        except Exception as error:     # a failed recalculation is recorded, never raised
+            return {"status": "failed", "formula": text[:300], "error": f"{type(error).__name__}: {str(error)[:160]}"}
+    found = eval_sets.fresh_answer([(value,)], answer_type) if value is not None else None
+    return {"status": "recalculated", "formula": text[:300], "value": value,
+            "agrees": found is not None and eval_sets.fresh_agree(answer_type, found, eval_sets.fresh_answer(list(rows), answer_type), item.question),
+            "right": found is not None and eval_sets.fresh_agree(answer_type, found, key, item.question)}
+
+
+def _first_cells(rows) -> list[str]:
+    def norm(cell):
+        try:
+            return repr(round(float(str(cell).replace(",", "")), 6))
+        except ValueError:
+            return " ".join(str(cell).split()).lower()
+    return sorted(norm(row[0]) for row in list(rows)[:3] if row)
+
+
+@functools.lru_cache(maxsize=8)
+def frontier_answers(name: str) -> dict[str, list]:
+    """{question id: [(system, right, its first rows)]} of the frontier systems alone on dev set ``name`` (DOUBT_RUN)."""
+    out = collections.defaultdict(list)
+    folder = eval_sets.SETS / "public" / "records" / DOUBT_RUN / DOUBT_SETS.get(name, name)
+    for system in DOUBT_SYSTEMS:
+        path = folder / f"{system}.jsonl.gz"
+        if path.exists():
+            with gzip.open(path, "rt", encoding="utf-8") as held:
+                for line in held:
+                    row = json.loads(line)
+                    if not row.get("error"):
+                        out[row["id"]].append((system, bool(row.get("right")), row.get("answer") or []))
+    return dict(out)
+
+
+def frontier_doubt(name: str, question_id: str, rows) -> bool:
+    """The key in doubt: every frontier system measured alone on the question (each of DOUBT_SYSTEMS that holds a
+    record) is graded wrong and computes the engine's answer (the first cells of the first three rows)."""
+    theirs = frontier_answers(name).get(question_id) or []
+    ours = _first_cells(rows)
+    return bool(theirs) and bool(ours) and all(not right and _first_cells(answer) == ours for _system, right, answer in theirs)
+
+
+@functools.lru_cache(maxsize=8)
+def taught_records(run: str, name: str) -> dict:
+    path = eval_sets.SETS / "public" / "records" / run / name / "taught.jsonl.gz"
+    if not path.exists():
+        return {}
+    with gzip.open(path, "rt", encoding="utf-8") as held:
+        return {row["id"]: row for row in map(json.loads, held)}
+
+
+def taught_class(run: str | None, name: str, question_id: str) -> tuple[str, str] | None:
+    """An unbuilt question's stage from the taught run (run_public.py --system taught: the engine's closed questions
+    answered by a teacher shown the gold program): reading where the taught reading builds a right answer, else what
+    the teacher says the reading call's options lack (TAUGHT_LACKING); None without a taught record."""
+    theirs = taught_records(run, name).get(question_id) if run else None
+    if theirs is None or theirs.get("kind") == "error":
+        return None
+    if theirs.get("engine"):
+        return "reading", "taught answer right"
+    if any(theirs.get("listed_right") or []):
+        return "reading", "taught reading lists a right answer"
+    said = next((said for said in theirs.get("taught") or () if "form" in said["questions"]), None)
+    return TAUGHT_LACKING[said["lacking"] if said else "nothing"]
+
+
+def staged(item, name: str, selection, row: dict, observed: Observed, taught: str | None) -> None:
+    """--stages: the evidence for one question's stage, measured beside its replay, and its stages (first and default),
+    written into its row. Nothing here is a reference field: the replay's parity is untouched."""
+    first_right = None if row.get("miss") is not None or row.get("error") is not None or selection is None else pick_right(row)
+    evidence: dict = {}
+    pair = EditPair(item, selection.catalog) if item.id.startswith("fd/") and item.program and selection is not None and selection.catalog is not None else None
+
+    def right_program(program, rows) -> bool:
+        if not graded(item, rows):
+            return False
+        return pair is None or pair.verdict(program, rows) != DIFFERS
+
+    if first_right is not None and selection is not None:
+        pick = row["pick"]
+        if pair is not None:
+            identity: dict = {}
+            if first_right:
+                identity["pick"] = pair.verdict(selection.programs[pick], selection.answer(pick))
+            else:
+                identity["listed"] = {str(at): pair.verdict(selection.programs[at], selection.answer(at))
+                                      for at, flag in enumerate(row.get("listed_right") or ()) if flag}
+            evidence["identity"] = identity
+        if not first_right:
+            rows = selection.answer(pick) if pick is not None else ()
+            evidence["doubt"] = frontier_doubt(name, item.id, rows) if rows else False
+            if pair is not None and pick is not None and observed.tables is not None:
+                evidence["recalc"] = recalculated(item, selection.programs[pick], observed.tables, rows)
+            kept = [at for at, flag in enumerate(row.get("listed_right") or ()) if flag and (evidence.get("identity") or {}).get("listed", {}).get(str(at)) != DIFFERS]
+            if not kept:
+                catalog = observed.tables.catalog if observed.tables is not None else selection.catalog
+
+                def right_run(one) -> bool:
+                    shown = presented(one, catalog)
+                    return bool(shown) and right_program(one.scored.program, shown)
+                evidence["deep"] = deep_search(observed, right_run)
+    stage = first_stage(first_right, row.get("listed_right"), identity=evidence.get("identity"), deep=evidence.get("deep"),
+                        recalc=evidence.get("recalc"), doubt=bool(evidence.get("doubt")),
+                        unbuilt=taught_class(taught, name, item.id) if (evidence.get("deep") or {}).get("searched") and not evidence["deep"].get("found") else None)
+    final = retried_right(bool(first_right), row["retry"]["outcome"]) if row.get("retry") and first_right is not None else None
+    row["stage"], row["stage_detail"] = stage
+    row["default_stage"], row["default_detail"] = default_stage(stage, first_right, final)
+    row["evidence"] = evidence
+
+
 def reference(name: str, folder: Path = REFERENCE) -> dict:
     """Each question's reference: its record in the set's last kept measurement."""
     with gzip.open(folder / f"{name}.jsonl.gz", "rt", encoding="utf-8") as source:
@@ -582,7 +1116,7 @@ def served_row(item, name: str, first: dict, final: dict) -> dict:
 
 def served_summary(rows: list[dict], held: dict) -> dict:
     """A served run's counts: what the person gets and how many are right, before the retry (the engine's own answer)
-    and after it, and with the Retry of every likely-wrong answer clicked too (clicked_right: the click's answer where
+    and after it, the retry's transitions owed and offered apart (transitions), and with the Retry of every likely-wrong answer clicked too (clicked_right: the click's answer where
     one was made, the served one elsewhere); by route and by mark; by the key alone, without the answers a review accepts beside it; the answers
     that say yes or no apart from the rest (the word alone does not show the reading was the question's: seven of
     fourteen right ones were not, reviewed 2026-11-28); and, against the reference's always-answering pick on the same
@@ -601,6 +1135,9 @@ def served_summary(rows: list[dict], held: dict) -> dict:
               "level": tally("level", "first_right"), "retried": tally("retried", "final_right"),
               "by_key_alone": {"first_right": sum(bool(row.get("first_by_key", row["first_right"])) for row in rows), "final_right": sum(bool(row.get("final_by_key", row["final_right"])) for row in rows)},
               "yes_no": tally("yes_no", "final_right"),
+              # the retry's transitions, owed (the mark very likely wrong) and offered (a likely-wrong answer's Retry, clicked) apart
+              "retry_owed": transitions((row["first_right"], row["final_right"]) for row in rows if row.get("retried")),
+              "retry_offered": transitions((row["first_right"], bool(row["clicked_right"])) for row in rows if row.get("clicked") is not None),
               "reference_pick": 0, "lost": {}, "gained": 0, "lost_ids": [], "gained_ids": []}
     for row in rows:
         theirs = held.get(row["id"])
@@ -987,6 +1524,10 @@ def main() -> int:
     parser.add_argument("--demo-maps", type=Path, nargs="?", const=DEMO_MAPS, help="the demo set on the request databases built for it on 2026-11-18 (default regress/sets/demo_maps)")
     parser.add_argument("--retry", action="store_true", help="retry each erred question as serving does; the retry model's answers are kept in regress/sets/retry_calls")
     parser.add_argument("--served", action="store_true", help="each question through the served entry and the retry its mark owes (a new measurement, not parity; needs a live Postgres)")
+    parser.add_argument("--stages", action="store_true", help="each question's first losing stage, first and default (STAGES), with its evidence: the edit pair "
+                                                               "and the recalculated formula on fresh dev, the deep decode where no listed answer is right; the replay's parity is untouched")
+    parser.add_argument("--taught", help="with --stages: the taught run (regress/run_public.py --system taught) whose readings class an unbuilt question")
+    parser.add_argument("--stages-against", metavar="TAG", help="with --stages: the paired stages and wins and losses against an earlier --stages run's records")
     args = parser.parse_args()
     names = args.sets.split(",")
     if any(name not in SETS for name in names):
@@ -1007,6 +1548,10 @@ def main() -> int:
         raise SystemExit("--upload and --unstyled are no parity runs: their records are no reference")
     if args.upload and args.unstyled:
         raise SystemExit("--upload sends no sheet to leave the styles out of: take one of --upload and --unstyled")
+    if (args.taught or args.stages_against) and not args.stages:
+        raise SystemExit("--taught and --stages-against read a --stages run")
+    if args.stages and (args.served or "demo" in names):
+        raise SystemExit("--stages measures the dev sets' replay (no --served, no demo)")
     vectors = eval_sets.use_vector_source(args.threads, live=args.record or args.served)     # as the Decisions replay: none live unless recording
     out = ROOT / "regress" / "results" / "dev_decisions" / args.tag
     out.mkdir(parents=True, exist_ok=True)
@@ -1027,6 +1572,10 @@ def main() -> int:
     planner = TableQuery()
     totals, keeps, refused = {}, [], []
     demo = DemoRequests(args.demo_maps) if "demo" in names else None
+    observed = Observed()
+    if args.stages:
+        stack_observed = contextlib.ExitStack()
+        stack_observed.enter_context(observed)
     for name in names:
         items = chosen(demo_items(args.limit) if name == "demo" else items_of(name, args.limit), args.ids)
         held = reference(name)
@@ -1058,6 +1607,8 @@ def main() -> int:
                 replay.used = []
                 clock = time.perf_counter()
                 row = {"id": item.id, "set": name, "miss": None, "error": None}
+                selection = None
+                observed.clear()
                 try:
                     if name == "demo":
                         selection = demo.select(item)
@@ -1084,6 +1635,11 @@ def main() -> int:
                     row.update(kind=ERRED, label="asked", error=f"{type(error).__name__}: {str(error)[:160]}", listed_answer=[], choose_p=None, pick=None, listed_right=[])
                 row["calls"] = sorted(replay.used)     # the calls beside the reading call finish in any order
                 row["seconds"] = round(time.perf_counter() - clock, 3)
+                if args.stages:
+                    try:
+                        staged(item, name, selection, row, observed, args.taught)
+                    except ReplayMiss as miss:     # a retry body or a reading the store lacks: the stage is unmeasured
+                        row.update(stage="unmeasured", stage_detail=f"miss {miss}", default_stage="unmeasured", default_detail="")
                 compare(row, held, name)
                 differs = row["differs"]
                 tally(counts, row)
@@ -1102,6 +1658,14 @@ def main() -> int:
         counts["gate"] = gate(measured, held)
         if query_replay is not None:
             counts["retry_tokens_sent"] = list(query_replay.tokens)
+            counts["retry_owed"] = transitions((pick_right(row), retried_right(pick_right(row), row["retry"]["outcome"]))
+                                               for row in measured if row.get("retry") and row.get("miss") is None and row.get("error") is None)
+        if args.stages:
+            counts["stages"] = stage_counts(measured, items)
+            if args.stages_against:
+                earlier = out.parent / args.stages_against / f"{name}.jsonl"
+                theirs = {row["id"]: row for row in map(json.loads, filter(str.strip, earlier.read_text(encoding="utf-8").splitlines()))}
+                counts["stage_pairs"] = {field: stage_matrix(measured, theirs, field) for field in ("stage", "default_stage")}
         totals[name] = counts
         print(json.dumps({"set": name, **counts}), flush=True)
         if args.keep and (counts["misses"] or counts["errors"] or not counts["whole"]):     # the sets after it are still measured; this one is run again
@@ -1110,6 +1674,8 @@ def main() -> int:
             refused.append(name)
         elif args.keep:
             keeps.append((name, measured, REFERENCE, KEPT, args.kept_on))
+    if args.stages:
+        stack_observed.close()
     if args.keep:
         keep_generation(keeps, refused)
     (out / f"summary_{'_'.join(names)}.json").write_bytes((json.dumps(totals, indent=1) + "\n").encode("utf-8"))

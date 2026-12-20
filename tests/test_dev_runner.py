@@ -16,6 +16,7 @@ import contextlib
 import io
 import json
 import sys
+import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, mock_open, patch
@@ -234,6 +235,251 @@ def test_the_replay_grades_the_engines_own_pick() -> None:
     print("  PASS  the replay grades the engine's own pick, whatever the saved probabilities say")
 
 
+# ------------------------------------------------------------------------------------------ the stage map (section 25, K5)
+def test_each_question_takes_its_first_losing_stage() -> None:
+    """K5: each question at the first stage that loses it, in serving order, from what the run measured, and the stage
+    of what the person holds by default. A right pick is right whatever its mark, and a wrong program by the edit pair;
+    a listed right answer the pick is not is listed not picked unless the edit pair tells it from the gold; an unbuilt
+    question is pruned where the deep decode finds a right program, else classed by the taught reading (the form
+    question's own say, never another call's), else not built; without a deep decode it is unmeasured. These cases
+    staged the own sets in run_public.py taught_stages before (moved here: one map)."""
+    from regress import run_dev_decisions as dev
+
+    searched = {"searched": True, "found": None, "depth": 500}
+    assert dev.first_stage(True, [True]) == ("right", "")
+    assert dev.first_stage(True, [True], identity={"pick": dev.SAME}) == ("right", dev.SAME)
+    assert dev.first_stage(True, [True], identity={"pick": dev.DIFFERS})[0] == "wrong program"
+    assert dev.first_stage(None, [])[0] == "unmeasured"
+    assert dev.first_stage(False, [False, True])[0] == "listed not picked"
+    assert dev.first_stage(False, [False, True], identity={"listed": {"1": dev.DIFFERS}}, deep=searched)[0] == "not built"
+    assert dev.first_stage(False, [False, True], identity={"listed": {"1": dev.UNMOVED}}) == ("listed not picked", "rank 2")
+    assert dev.first_stage(False, [False], doubt=True)[0] == "ambiguous gold"
+    assert dev.first_stage(False, [False], recalc={"status": "recalculated", "right": True})[0] == "executed wrong"
+    assert dev.first_stage(False, [False], deep={"searched": True, "found": "budget", "rank": 61})[0] == "pruned"
+    assert dev.first_stage(False, [False], deep={"searched": True, "found": "deeper", "rank": 212}) == ("pruned", "deeper rank 212")
+    assert dev.first_stage(False, [False])[0] == "unmeasured"
+    assert dev.first_stage(False, [False], deep=searched) == ("not built", "absent at 500")
+    assert dev.first_stage(False, [False], deep=searched, unbuilt=("language", "operation")) == ("language", "operation")
+
+    reading = lambda lacking: {"questions": ["aggregate", "form", "measure"], "lacking": lacking, "note": lacking}
+    taught = {"fd/C": {"engine": True, "listed_right": [True], "taught": [reading("nothing")]},
+              "fd/D": {"engine": False, "listed_right": [False], "taught": [{"questions": ["c000"], "lacking": "sheet", "note": ""}, reading("offered")]},
+              "fd/E": {"engine": False, "listed_right": [False], "taught": [reading("nothing")]},
+              "fd/L": {"engine": False, "listed_right": [False], "taught": [reading("operation")]},
+              "fd/X": {"kind": "error"}}
+    with patch.object(dev, "taught_records", lambda run, name: taught):
+        classes = {key: dev.taught_class("taught-run", "freshdev", key) for key in ("fd/C", "fd/D", "fd/E", "fd/L", "fd/X", "fd/F")}
+        assert dev.taught_class(None, "freshdev", "fd/C") is None
+    assert classes == {"fd/C": ("reading", "taught answer right"), "fd/D": ("reading", "shortlist"), "fd/E": ("builder", "nothing"),
+                       "fd/L": ("language", "operation"), "fd/X": None, "fd/F": None}, classes
+
+    right, wrong = ("right", ""), ("not built", "absent at 500")
+    assert dev.default_stage(right, True, False) == ("retry lost", "")
+    assert dev.default_stage(wrong, False, True) == ("right", "the retry's answer")
+    assert dev.default_stage(wrong, False, False) == wrong and dev.default_stage(right, True, None) == right
+    assert dev.retried_right(True, "failed") and not dev.retried_right(True, "unanswerable") and dev.retried_right(False, "right")
+    print("  PASS  each question takes its first losing stage, first and default")
+
+
+def test_the_observer_passes_the_served_path_through_and_keeps_the_answers_decode() -> None:
+    """K5 measures no served module from inside: the observer wraps Decoder.decode and answer.verify while it holds,
+    returns their results unchanged, keeps the answer's decode (the last at answer.DECODE_K before the run list, a
+    deeper decode beside it passed over) and restores both on leaving. deep_search then finds a right program the
+    budget never ran first, else the first deeper one not among the served 50, else none at its depth."""
+    from engine.program import answer as answer_module
+    from engine.program.decoder import Decoder
+    from regress import run_dev_decisions as dev
+
+    decoded = SimpleNamespace(programs=(SimpleNamespace(program="a"), SimpleNamespace(program="b")))
+    with patch.object(Decoder, "decode", lambda self, reading, **options: decoded), \
+            patch.object(answer_module, "verify", lambda programs, tables, expected=None, **options: ("ran a",)):
+        stub = Decoder.decode
+        with dev.Observed() as seen:
+            assert Decoder.decode("decoder", "reading", k=answer_module.DECODE_K, weights="w") is decoded
+            assert Decoder.decode("decoder", "another", k=150) is decoded
+            assert answer_module.verify(decoded.programs, "tables", "expected", top=50) == ("ran a",)
+        assert Decoder.decode is stub, "the observer left its wrapper in place"
+    assert seen.answer[:3] == ("decoder", "reading", {"k": answer_module.DECODE_K, "weights": "w"}), seen.answer
+    assert (seen.verified, seen.tables, seen.expected) == (("ran a",), "tables", "expected")
+
+    deeper = SimpleNamespace(programs=[SimpleNamespace(program=name) for name in ("a", "c", "b", "d")])
+    seen.answer = (SimpleNamespace(decode=lambda reading, **options: deeper), "reading", {"k": 50}, decoded.programs)
+    with patch("engine.program.verifier.verify_one", lambda scored, tables, expected: scored.program):
+        assert dev.deep_search(seen, lambda program: program == "b")["found"] == "budget"
+        found = dev.deep_search(seen, lambda program: program == "d")
+        assert (found["found"], found["rank"], found["depth"]) == ("deeper", 4, 4), found
+        assert dev.deep_search(seen, lambda program: program == "z")["found"] is None
+    seen.clear()
+    assert dev.deep_search(seen, lambda program: True) == {"searched": False}
+    print("  PASS  the observer passes the served path through and keeps the answer's decode")
+
+
+def _minimal_xlsx(path: Path, cells: str) -> None:
+    import zipfile
+    with zipfile.ZipFile(path, "w") as book:
+        book.writestr("[Content_Types].xml", '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"/>')
+        book.writestr("xl/workbook.xml", '<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+                      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'
+                      '<sheet name="Data" sheetId="1" r:id="rId1"/></sheets></workbook>')
+        book.writestr("xl/_rels/workbook.xml.rels", '<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                      '<Relationship Id="rId1" Type="worksheet" Target="worksheets/sheet1.xml"/></Relationships>')
+        book.writestr("xl/worksheets/sheet1.xml", '<?xml version="1.0"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+                      f'<sheetData><row r="2">{cells}</row></sheetData></worksheet>')
+
+
+def test_an_edit_moves_plain_figures_only() -> None:
+    """The edit pair's edits change a cell only where it holds a number: in an .xlsx a formula keeps its formula and its
+    cached value moves (a printed total moves with its column), a text (shared string), a formula giving a text and an
+    empty cell are their own, and a cell of another tab is never touched; in a .csv a figure written with a separator, a percent or a sign of currency is its own text. Each column
+    moves by its own amount, between one and two parts in a hundred, its cells together, so the sums the sheet prints
+    still hold."""
+    import re
+    import zipfile
+    from regress import run_dev_decisions as dev
+
+    with tempfile.TemporaryDirectory() as folder:
+        source, target = Path(folder) / "in.xlsx", Path(folder) / "out.xlsx"
+        _minimal_xlsx(source, '<c r="A2" t="s"><v>0</v></c><c r="B2"><v>10</v></c><c r="C2" t="n"><v>20</v></c>'
+                              '<c r="D2"><f>B2+C2</f><v>30</v></c><c r="E2" s="1"/><c r="F2" t="str"><f>A2</f><v>x</v></c>')
+        edits = {("Data", address): 99.5 for address in ("A2", "B2", "C2", "D2", "E2", "F2")} | {("Other", "B2"): 7.0}
+        assert dev.edit_xlsx(source, target, edits) == 3
+        sheet = zipfile.ZipFile(target).read("xl/worksheets/sheet1.xml").decode("utf-8")
+        cells = dict(re.findall(r'<c r="([A-Z]+\d+)"[^>]*?(?:/>|>(.*?)</c>)', sheet))
+        assert cells == {"A2": "<v>0</v>", "B2": "<v>99.5</v>", "C2": "<v>99.5</v>", "D2": "<f>B2+C2</f><v>99.5</v>", "E2": "",
+                         "F2": "<f>A2</f><v>x</v>"}, cells
+        plain, written = Path(folder) / "in.csv", Path(folder) / "out.csv"
+        plain.write_text('Name,Count,Share,Money\nA,12,"1,234",5%\nB,-3.5,$4,7\n', encoding="utf-8")
+        edits = {("in", address): 1.25 for address in ("B2", "C2", "D2", "B3", "C3", "D3", "A2")}
+        assert dev.edit_csv(plain, written, edits) == 3
+        assert written.read_text(encoding="utf-8").splitlines() == ["Name,Count,Share,Money", 'A,1.25,"1,234",5%', "B,1.25,$4,1.25"]
+    amounts = {dev.moved_by("Data", dev.column_letters(f"{letters}{row}")) for letters in ("A", "B", "Z", "AA", "AB") for row in (2, 3, 40)}
+    assert len(amounts) == 5 and all(0.01 <= amount < 0.02 for amount in amounts), amounts
+    print("  PASS  an edit moves plain figures only, each column by its own amount")
+
+
+def _sales_catalog(folder: Path):
+    from regress import eval_sets
+    (folder / "workbooks").mkdir()
+    (folder / "workbooks" / "sales.csv").write_text("Region,Sales,Cost\nEast,10,25\nWest,30,15\nNorth,20,20\n", encoding="utf-8")
+    return eval_sets._fresh_loader("workbooks/sales.csv", folder)()
+
+
+def _gold(program: str, name: str, source: str | None = None):
+    """A stand-in for fresh dev's sandboxed runner: the gold program "sum:<column>" or "count" over the csv given."""
+    import csv
+    with open(source, encoding="utf-8", newline="") as held:
+        rows = list(csv.DictReader(held))
+    if program == "count":
+        return True, float(len(rows)), None
+    return True, sum(float(row[program.split(":", 1)[1]]) for row in rows), None
+
+
+def test_an_edit_pair_tells_a_right_number_from_a_wrong_program() -> None:
+    """Program identity, not the answer's number, decides a right program on fresh dev (K5): the total of Sales and the
+    total of Cost are both 60 on the sheet, and only the first is the gold program's; on the edited file the gold's
+    total moves with the Sales cells, so the Cost total differs and the Sales total is the same. A count moves with no
+    figure: unmoved, which tells nothing. The stage map then reads a right number from the Cost total as a wrong program."""
+    from engine.program.execute import answered, run
+    from engine.program.language import Agg, Col
+    from engine.program.names import COUNT, SUM
+    from engine.program.store import RequestTables
+    from regress import run_dev_decisions as dev
+
+    with tempfile.TemporaryDirectory() as folder:
+        catalog = _sales_catalog(Path(folder))
+        table = catalog.tables[0]
+        position = {column.name: column.position for column in table.columns}
+        sales, cost = (Agg(SUM, Col(table.id, position[name]), table.id) for name in ("Sales", "Cost"))
+        count = Agg(COUNT, None, table.id)
+        tables = RequestTables(catalog)
+        rows = {program: answered(program, run(program, tables).rows, catalog) for program in (sales, cost, count)}
+        assert {program: float(found[0][0]) for program, found in rows.items()} == {sales: 60.0, cost: 60.0, count: 3.0}, rows
+        keys = {"fd/T1": ("number", 60.0), "fd/T2": ("number", 3.0)}
+        with patch.object(dev, "fresh_file", lambda item: Path(folder) / item.book), patch.object(dev, "_fresh_keys", lambda: keys), \
+                patch.object(dev, "_gold_runner", lambda: _gold):
+            pair = dev.EditPair(SimpleNamespace(id="fd/T1", book="workbooks/sales.csv", program="sum:Sales", question="total sales"), catalog)
+            verdicts = {name: pair.verdict(program, rows[program]) for name, program in (("sales", sales), ("cost", cost))}
+            counted = dev.EditPair(SimpleNamespace(id="fd/T2", book="workbooks/sales.csv", program="count", question="how many regions"), catalog)
+            verdicts["count"] = counted.verdict(count, rows[count])
+    assert verdicts == {"sales": dev.SAME, "cost": dev.DIFFERS, "count": dev.UNMOVED}, verdicts
+    assert dev.first_stage(True, [True], identity={"pick": verdicts["cost"]})[0] == "wrong program"
+    print("  PASS  an edit pair tells a right number from a wrong program")
+
+
+FAKE_OFFICE = r'''
+import sys, openpyxl
+from pathlib import Path
+out, book = Path(sys.argv[sys.argv.index("--outdir") + 1]), Path(sys.argv[-1])
+out.mkdir(parents=True, exist_ok=True)
+held = openpyxl.load_workbook(book)
+held["_recalc"]["A1"] = float(Path(book.parent / "value.txt").read_text()) if (book.parent / "value.txt").exists() else 60.0
+held.save(out / book.name)
+'''
+
+
+def test_the_emitted_formula_is_recalculated_and_read_back() -> None:
+    """The recalculation audit (K5): an answer's emitted formula goes on a new tab of its workbook, LibreOffice
+    recalculates it, and its value is read back against the engine's answer and the key; an answer with no formula to
+    paste, an answer that is no figure, and a machine without LibreOffice are said as such, never guessed. Here a stand-in
+    for LibreOffice writes the value back: the converter's own run is measured where LibreOffice is installed."""
+    try:
+        import openpyxl  # noqa: F401
+    except ImportError:
+        print("  SKIP  test_the_emitted_formula_is_recalculated_and_read_back: openpyxl absent")
+        return
+    import tempfile as files
+    from engine.program.execute import answered, run
+    from engine.program.language import Agg, Col
+    from engine.program.names import SUM
+    from engine.program.store import RequestTables
+    from regress import run_dev_decisions as dev
+
+    with files.TemporaryDirectory() as folder:
+        catalog = _sales_catalog(Path(folder))
+        table = catalog.tables[0]
+        sales = Agg(SUM, Col(table.id, next(column.position for column in table.columns if column.name == "Sales")), table.id)
+        tables = RequestTables(catalog)
+        rows = answered(sales, run(sales, tables).rows, catalog)
+        office = Path(folder) / "office.py"
+        office.write_text(FAKE_OFFICE, encoding="utf-8")
+        item = SimpleNamespace(id="fd/T1", book="workbooks/sales.csv", question="total sales")
+        with patch.object(dev, "fresh_file", lambda item: Path(folder) / item.book), patch.object(dev, "_fresh_keys", lambda: {"fd/T1": ("number", 60.0)}):
+            found = dev.recalculated(item, sales, tables, rows, office=[sys.executable, str(office)])
+            with patch.object(dev, "soffice", lambda: None):
+                absent = dev.recalculated(item, sales, tables, rows)
+        with patch.object(dev, "_fresh_keys", lambda: {"fd/T1": ("name", "x")}):
+            named = dev.recalculated(item, sales, tables, rows)
+    assert found["status"] == "recalculated" and found["agrees"] and found["right"] and found["formula"].startswith("="), found
+    assert absent["status"] == "absent" and named["status"] == "not a figure", (absent, named)
+    print("  PASS  the emitted formula is recalculated and read back")
+
+
+def test_a_retry_is_counted_owed_and_offered_apart() -> None:
+    """The retry's transitions (K5, R6): won, lost, right kept, wrong kept, over the retries the mark owed and over the
+    Retries a likely-wrong answer offered and the person clicked, counted apart in the served summary, never summed; the
+    public runner's records stage their default by the owed retry (a right first answer it replaced wrong: retry lost)."""
+    from regress import run_dev_decisions as dev
+    from regress import run_public as public
+
+    assert dev.transitions([(False, True), (True, False), (True, True), (False, False), (False, True)]) == \
+        {"won": 2, "lost": 1, "right kept": 1, "wrong kept": 1}
+    row = lambda **fields: {"id": fields.pop("id"), "first": "answer", "route": "decisions", "level": None, "yes_no": False, "final": "answer",
+                            "first_by_key": None, "final_by_key": None, **fields}
+    rows = [row(id="a", first_right=False, final_right=True, retried=True),
+            row(id="b", first_right=True, final_right=False, retried=True),
+            row(id="c", first_right=False, final_right=False, retried=False, clicked="answer", clicked_right=True),
+            row(id="d", first_right=True, final_right=True, retried=False, clicked="answer", clicked_right=False),
+            row(id="e", first_right=True, final_right=True, retried=False)]
+    counts = dev.served_summary(rows, {})
+    assert counts["retry_owed"] == {"won": 1, "lost": 1, "right kept": 0, "wrong kept": 0}, counts["retry_owed"]
+    assert counts["retry_offered"] == {"won": 1, "lost": 1, "right kept": 0, "wrong kept": 0}, counts["retry_offered"]
+    lost = {"kind": "erred", "engine": True, "listed_right": [True], "retry": {"outcome": "wrong"}}
+    kept = {"kind": "erred", "engine": False, "listed_right": [False], "retry": {"outcome": "right"}, "deep": {"searched": True, "found": None, "depth": 500}}
+    assert public.row_stage(lost) == ("right", "retry lost") and public.row_stage(kept) == ("not built", "right")
+    assert public.row_stage({"kind": "error", "listed_right": []}) == ("unmeasured", "unmeasured")
+    print("  PASS  a retry is counted owed and offered apart")
+
+
 TESTS = [
     test_keep_refuses_a_selection_of_the_set,
     test_a_set_of_no_question_is_no_reference,
@@ -243,6 +489,12 @@ TESTS = [
     test_a_resume_refuses_a_label_it_never_writes,
     test_a_runs_references_are_one_generation,
     test_the_replay_grades_the_engines_own_pick,
+    test_each_question_takes_its_first_losing_stage,
+    test_the_observer_passes_the_served_path_through_and_keeps_the_answers_decode,
+    test_an_edit_moves_plain_figures_only,
+    test_an_edit_pair_tells_a_right_number_from_a_wrong_program,
+    test_the_emitted_formula_is_recalculated_and_read_back,
+    test_a_retry_is_counted_owed_and_offered_apart,
 ]
 
 

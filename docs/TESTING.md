@@ -356,6 +356,18 @@ python -m regress.run_dev_decisions --sets demo --demo-maps --tag parity_demo
 A kept change re-measures them with `--record --keep` (new Decisions bodies are sent and kept), then
 `python -m regress.eval_sets pack`, and commits the references and calls with the change.
 
+`--stages` (with `--taught RUN`, the taught readings that class an unbuilt question) takes each question at the first
+stage that loses it, its first answer and the answer it holds by default (`regress/run_dev_decisions.py` `STAGES`:
+right, ambiguous gold, reading, language, builder, pruned, executed wrong, listed not picked, wrong program, retry
+lost, not built, unmeasured), with its evidence in the record: on fresh dev the edit pair (the workbook with each
+column's figures moved by its own amount, the gold program and the engine's program run on it: program identity, not
+the answer's number, decides a right program) and the emitted formula recalculated by LibreOffice (`soffice` on PATH
+or `PREREASONER_SOFFICE`; said absent where it is not installed); where no listed answer is right, the reading decoded
+500 deep. The replay's parity is untouched; `--stages-against TAG` gives the paired stage transitions and wins and
+losses. `regress/run_public.py --deep` records the same deep decode on the engine's runs, and its `--summary` counts
+the stages and the served retry's transitions, owed and offered apart, in totals. It is the one stage map: the
+wtq-train map (`--stages RUN`) names its stages the same way.
+
 The public benchmark (`regress/run_public.py`) runs the engine alone, the engine as served (an erred answer retried),
 Gemini 4 Neon, Claude Opus 5.5 and Claude Fable 5.2 on DataBench test and the committed WikiTableQuestions test
 samples, and the engine on the training find set read for diagnosis; `--compare`, `--summary` and `--census` read the

@@ -733,7 +733,9 @@ def _stage_fields(selection, shown, listed_right) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------------------- runs
-def run_engine(system: str, items, limits, sql, sink, done, ledger: Ledger, batch: str, threads: int) -> None:
+def run_engine(system: str, items, limits, sql, sink, done, ledger: Ledger, batch: str, threads: int, deep: bool = False) -> None:
+    """The engine (or the engine as served, prereasoner, or taught) on each question. deep: each question no listed
+    answer gets right is decoded deep (regress/run_dev_decisions.py deep_search), its record the stage map's evidence."""
     import regress.run_dev_decisions as dev
     from engine.prepared import scratch_database
     from engine.program.answer import ERRED
@@ -747,7 +749,8 @@ def run_engine(system: str, items, limits, sql, sink, done, ledger: Ledger, batc
     planner = TableQuery()
     book, tables, request = None, None, contextlib.ExitStack()
     started, count = time.time(), 0
-    with request:
+    observed = dev.Observed()
+    with request, (observed if deep else contextlib.nullcontext()):
         for item in items:
             if item.id in done or ledger.stopped:
                 continue
@@ -767,6 +770,7 @@ def run_engine(system: str, items, limits, sql, sink, done, ledger: Ledger, batc
                         book = item.book
                     if teacher is not None:
                         teacher.begin(item)
+                    observed.clear()
                     selection = planner.select_query(item.question, tables)
                     shown = selection.selected if selection.selected is not None else selection.erred
                     rows = selection.answer(shown) if shown is not None else ()
@@ -776,6 +780,9 @@ def run_engine(system: str, items, limits, sql, sink, done, ledger: Ledger, batc
                                listed=len(selection.rows), listed_right=[bool(dev.graded(item, selection.answer(at))) for at in range(len(selection.rows))],
                                read_as=selection.pool[shown].evidence[0] if shown is not None else "")
                     row.update(_stage_fields(selection, shown, row["listed_right"]))
+                    if deep and not right and not any(row["listed_right"]):
+                        catalog = observed.tables.catalog if observed.tables is not None else selection.catalog
+                        row["deep"] = dev.deep_search(observed, lambda one, item=item, catalog=catalog: bool(dev.graded(item, dev.presented(one, catalog))))
                     if teacher is not None:
                         row["taught"] = teacher.notes()
                     if system == "prereasoner" and kind == ERRED:
@@ -1014,6 +1021,8 @@ def compare(run_a: str, run_b: str, name: str, system: str) -> dict:
     wins = sum(verdict(b[i], system) and not verdict(a[i], system) for i in ids)
     losses = sum(verdict(a[i], system) and not verdict(b[i], system) for i in ids)
     out.update(wins=wins, losses=losses, sign_test_p=round(sign_test(wins, losses), 4))
+    if system in ("engine", "prereasoner"):     # paired: each question's first stage in a, then in b
+        out["stage transitions"] = dict(sorted(collections.Counter(f"{row_stage(a[i])[0]} -> {row_stage(b[i])[0]}" for i in ids).items()))
     return out
 
 
@@ -1246,8 +1255,25 @@ def check_gate(path: Path | None, root: Path = eval_sets.REPO, kept: str | None 
     return now
 
 
+def dev_transitions(pairs) -> dict:
+    import regress.run_dev_decisions as dev
+    return dev.transitions(pairs)
+
+
+def row_stage(row: dict) -> tuple[str, str]:
+    """An engine record's stages, first and default (regress/run_dev_decisions.py STAGES), from what it holds: its first
+    answer, its listed answers' grades, its deep decode (--deep) and the retry its mark owed."""
+    import regress.run_dev_decisions as dev
+    first_right = None if row.get("kind") in ("error", "refused") else bool(row.get("engine"))
+    first = dev.first_stage(first_right, row.get("listed_right"), deep=row.get("deep"))
+    final = dev.retried_right(bool(first_right), row["retry"]["outcome"]) if row.get("retry") and first_right is not None else None
+    return first[0], dev.default_stage(first, first_right, final)[0]
+
+
 def summary(run: str) -> dict:
-    """Per set: each system's right with its Wilson interval, over all questions and within the upload limit."""
+    """Per set: each system's right with its Wilson interval, over all questions and within the upload limit; the
+    engine's stages, first and default (row_stage), and the served retry's transitions, owed and offered apart, in
+    totals."""
     out = {}
     for folder in sorted({path.parent.name for base in (WORK / run, PUBLIC / "records" / run) if base.exists() for path in base.glob("*/*.jsonl*")}):
         verdicts, refused = {}, set()
@@ -1264,6 +1290,16 @@ def summary(run: str) -> dict:
             continue
         common = set.intersection(*(set(v) for v in verdicts.values()))
         block = {"questions": len(common)}
+        for system in ("engine", "prereasoner"):
+            try:
+                held = records(run, folder, system)
+            except SystemExit:
+                continue
+            block.setdefault("stages", {})[system] = {field: dict(collections.Counter(row_stage(row)[0 if field == "first" else 1] for key, row in held.items() if key in common))
+                                                      for field in ("first", "default")}
+            if system == "prereasoner":
+                block["retry_owed"] = dev_transitions((bool(row.get("engine")), bool(row["served"])) for key, row in held.items() if key in common and "retry" in row)
+                block["retry_offered"] = dev_transitions((bool(row.get("engine")), bool(row["clicked"])) for key, row in held.items() if key in common and "click" in row)
         for scope, ids in (("all", common), ("within the upload limit", common - refused)):
             if ids and (scope == "all" or refused):
                 block[scope] = {system: {"right": sum(v[i] for i in ids), "of": len(ids), "percent": round(100 * sum(v[i] for i in ids) / len(ids), 1),
@@ -1509,73 +1545,11 @@ def oracle(run: str, boost: float, limit: int | None, set_name: str = "wtq-train
     print(f"{run}: {len(items)} unbuilt training questions, {mapped} with SQUALL columns mapped; with SQUALL's reading raised by {boost}: {dict(outcome)}")
 
 
-STAGES = ("right", "choice", "table", "reading", "cell part", "operation", "teacher wrong", "unmeasured")
-# The stages of one of our own dev sets (taught_stages), in serving order: where the sheet is read wrong, where the
-# stock reading's shortlist offers the API no option the computation needs, where the API's reading loses what the
-# options hold, where no candidate built from the options computes it, where a listed right answer is not chosen.
-OWN_STAGES = ("right", "sheet", "shortlist", "reading", "builder", "decoder", "choice", "unmeasured")
-TAUGHT_STAGE = {"sheet": "sheet", "offered": "shortlist", "operation": "builder", "nothing": "decoder"}
-
-
-def taught_stages(set_name: str, taught_run: str) -> dict:
-    """The stage map of one of our own dev sets (OWN_SETS): each question of the dev replay's committed reference at
-    the first stage that loses it. right (the engine's own first answer is right, dev.pick_right, whatever its mark:
-    a right pick marked very likely wrong was read as a miss); choice (a listed answer was right, the pick another);
-    and of the unbuilt, read again by the taught run (--system taught: the engine's closed questions answered by a
-    teacher shown the gold program): reading (the taught reading builds a right answer: what the served reading lost),
-    else what the teacher says the reading call's options lack: sheet (the compiled sheet misses or misreads what the
-    program reads), shortlist (the sheet holds it, no option names it), builder (the operation has no option), decoder
-    (the options hold it, no candidate built from them computes it); unmeasured (no record, or the replay failed).
-    Writes regress/results/public/<taught_run>/<set>/stages.jsonl and returns the counts by stage."""
-    import regress.run_dev_decisions as dev
-    served = dev.reference(set_name)
-    taught = records(taught_run, set_name, TAUGHT)
-    out, counts, within, marks = [], collections.Counter(), collections.defaultdict(collections.Counter), collections.Counter()
-    for key, row in sorted(served.items()):
-        label, built = row.get("label"), any(row.get("listed_right") or [])
-        detail, note = "", ""
-        failed = bool(row.get("miss") or row.get("error"))
-        right = not failed and dev.pick_right(row)
-        warned = row.get("level") in ("likely_wrong", "very_likely_wrong")     # the mark, its own column: never the grade
-        if failed:
-            stage = "unmeasured"
-        elif right:
-            stage = "right"
-            marks["right, marked likely or very likely wrong" if warned else "right"] += 1
-        elif built:
-            stage = "choice"
-        elif key not in taught or taught[key].get("kind") == "error":
-            stage, detail = "unmeasured", "no taught record" if key not in taught else "taught replay failed"
-        else:
-            theirs = taught[key]
-            reading = next((said for said in theirs.get("taught") or () if "form" in said["questions"]), None)
-            if theirs.get("engine"):
-                stage, detail = "reading", "taught answer right"
-            elif any(theirs.get("listed_right") or []):
-                stage, detail = "reading", "taught reading lists a right answer, its choice another"
-            else:
-                lacking = reading["lacking"] if reading else "nothing"
-                stage, detail = TAUGHT_STAGE[lacking], lacking
-            note = reading["note"] if reading else ""
-        if not failed and not right and not warned and row.get("level") is not None:
-            marks["wrong, marked likely or very likely correct"] += 1
-        counts[stage] += 1
-        within[stage][detail or "-"] += 1
-        out.append({"id": key, "stage": stage, "detail": detail, "label": label, "level": row.get("level"), "note": note})
-    target = WORK / taught_run / set_name / "stages.jsonl"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with open(target, "w", encoding="utf-8", newline="\n") as sink:
-        for row in out:
-            sink.write(json.dumps(row, ensure_ascii=False) + "\n")
-    total = sum(counts.values())
-    print(f"{set_name} (the dev replay's reference; unbuilt read by {taught_run}): {total} questions")
-    for stage in OWN_STAGES:
-        if counts[stage]:
-            print(f"  {stage:11} {counts[stage]:5} ({100 * counts[stage] / total:.1f}%)")
-            for detail, n in within[stage].most_common(6 if stage != "right" else 0):
-                print(f"      {n:5}  {detail}")
-    print("  marks: " + ", ".join(f"{name} {n}" for name, n in sorted(marks.items())))
-    return {stage: counts[stage] for stage in OWN_STAGES}
+# The wtq-train run's stages, named as the one stage map names them (regress/run_dev_decisions.py STAGES), its own
+# evidence each stage's detail: the compiled table against the csv SQUALL reads (reading, "sheet: ..."), SQUALL's reading
+# (--oracle RUN; reading), a cell's part the compiled table holds as text (reading, "sheet: cell part"), the rest of
+# the unbuilt (not built: language or builder, by its SQUALL families), the teacher wrong too (ambiguous gold).
+WTQ_STAGE = {"choice": "listed not picked", "table": "reading", "cell part": "reading", "operation": "not built", "teacher wrong": "ambiguous gold"}
 
 
 def _choice_difference(shown: list[str], right: list[str]) -> str:
@@ -1601,7 +1575,8 @@ def _wtq_shape(book: str) -> tuple[int, int]:
 
 
 def stages(run: str, set_name: str = "wtq-train", teacher: str | None = None) -> dict:
-    """The stage map of a wtq-train run (owner's plan, 2026-11-25): each question at the first stage that loses it.
+    """The stage map of a wtq-train run (owner's plan, 2026-11-25): each question at the first stage that loses it,
+    named as the one stage map names them (WTQ_STAGE: its own evidence is each stage's detail).
     right; choice (a listed answer was right, another was picked); and of the unbuilt: table (the compiled table's data
     lines or columns differ from the csv SQUALL reads: a line or column gained or lost), reading (SQUALL's reading
     builds it: --oracle RUN first), cell part (SQUALL reads a part of a cell, c4_number, c2_year, and the compiled
@@ -1638,6 +1613,7 @@ def stages(run: str, set_name: str = "wtq-train", teacher: str | None = None) ->
                 continue
             out.add(part)
         return out
+    import regress.run_dev_decisions as dev
     out, counts, within = [], collections.Counter(), collections.defaultdict(collections.Counter)
     for key, row in sorted(rows.items()):
         sql = written.get(key) or row.get("squall") or ""
@@ -1679,6 +1655,13 @@ def stages(run: str, set_name: str = "wtq-train", teacher: str | None = None) ->
                 stage = "operation"
         if not detail and stage not in ("right", "unmeasured"):
             detail = ", ".join(families(sql))
+        if stage in ("table", "cell part"):
+            detail = f"sheet: {stage}" + (f": {detail}" if detail else "")
+        elif stage == "reading":
+            detail = "SQUALL's reading builds it"
+        elif stage == "operation":
+            detail = f"language or builder: {detail}"
+        stage = WTQ_STAGE.get(stage, stage)
         counts[stage] += 1
         within[stage][detail or "-"] += 1
         out.append({"id": key, "stage": stage, "detail": detail, "question": row["question"], "squall": sql,
@@ -1688,12 +1671,12 @@ def stages(run: str, set_name: str = "wtq-train", teacher: str | None = None) ->
             sink.write(json.dumps(row, ensure_ascii=False) + "\n")
     total = sum(counts.values())
     print(f"{run}: {total} training questions")
-    for stage in STAGES:
+    for stage in dev.STAGES:
         if counts[stage]:
-            print(f"  {stage:12} {counts[stage]:5} ({100 * counts[stage] / total:.1f}%)")
+            print(f"  {stage:17} {counts[stage]:5} ({100 * counts[stage] / total:.1f}%)")
             for detail, n in within[stage].most_common(12 if stage != "right" else 0):
                 print(f"      {n:5}  {detail[:110]}")
-    return {stage: counts[stage] for stage in STAGES}
+    return {stage: counts[stage] for stage in dev.STAGES if counts[stage]}
 
 
 def keep(run: str) -> None:
@@ -1735,11 +1718,12 @@ def main() -> int:
     parser.add_argument("--show")
     parser.add_argument("--keep", help="pack a run's records into regress/sets/public/records")
     parser.add_argument("--oracle", help="wtq-train: how many of a run's unbuilt questions SQUALL's reading builds")
-    parser.add_argument("--stages", help="wtq-train, or a test sample with --teacher: each question of a run at the first stage that loses it (after --oracle RUN); "
-                                         "freshdev or messy: the dev replay's reference staged by this taught run (--system taught)")
+    parser.add_argument("--stages", help="wtq-train, or a test sample with --teacher: each question of a run at the first stage that loses it (after --oracle RUN), "
+                                         "named as regress/run_dev_decisions.py STAGES names them")
     parser.add_argument("--teacher", help="with --oracle or --stages on a test sample: the run whose neon records hold the written queries")
     parser.add_argument("--merge", nargs="+", metavar="RUN", help="with --run and --set: the shards' records of a set gathered into one run")
     parser.add_argument("--boost", type=float, default=4.0)
+    parser.add_argument("--deep", action="store_true", help="the engine's runs: each question no listed answer gets right decoded deep, the stage map's evidence (pruned or not built)")
     args = parser.parse_args()
     if args.new_sample:
         record = new_sample(args.new_sample, args.size or 1000, args.seed)
@@ -1765,9 +1749,8 @@ def main() -> int:
         return 0
     if args.stages:
         if args.set in OWN_SETS:
-            taught_stages(args.set, args.stages)
-        else:
-            stages(args.stages, args.set or "wtq-train", args.teacher)
+            parser.error("our own dev sets are staged by the dev replay: python -m regress.run_dev_decisions --stages --taught RUN")
+        stages(args.stages, args.set or "wtq-train", args.teacher)
         return 0
     if args.merge:
         target = WORK / args.run / args.set / f"{args.system}.jsonl"
@@ -1829,7 +1812,7 @@ def main() -> int:
         stamp_run(target.parent)     # the engine this run reads with, before its first question
     with open(target, "a", encoding="utf-8", newline="\n") as sink:
         if args.system in ("engine", "prereasoner", TAUGHT):
-            run_engine(args.system, items, limits, sql, sink, done, ledger, batch, args.threads)
+            run_engine(args.system, items, limits, sql, sink, done, ledger, batch, args.threads, deep=args.deep)
         elif args.system in READERS:
             run_reader(args.system, items, sink, done, ledger, batch, args.threads, rows=args.set in READ_ROWS_SETS)
         else:

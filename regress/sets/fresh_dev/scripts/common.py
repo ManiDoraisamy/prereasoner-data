@@ -73,15 +73,16 @@ def static_check(program):
     return f"forbidden: {m.group(0)}" if m else None
 
 
-def run_program(program, workbook_file):
-    """Run a program in a fresh temp directory holding a copy of the workbook. Returns (ok, value, error)."""
+def run_program(program, workbook_file, source=None):
+    """Run a program in a fresh temp directory holding a copy of the workbook (``source``, a path, in place of the set's
+    own file: the edit pair's edited copy, regress/run_dev_decisions.py EditPair). Returns (ok, value, error)."""
     bad = static_check(program)
     if bad:
         return False, None, "static: " + bad
     os.makedirs(TMP, exist_ok=True)
     d = tempfile.mkdtemp(dir=TMP)
     try:
-        shutil.copyfile(os.path.join(ROOT, "workbooks", workbook_file), os.path.join(d, workbook_file))
+        shutil.copyfile(source or os.path.join(ROOT, "workbooks", workbook_file), os.path.join(d, os.path.basename(workbook_file)))
         script = os.path.join(d, "_run.py")
         with open(script, "w", encoding="utf-8", newline="\n") as f:
             f.write(RUNNER.format(site=USER_SITE, program=program))
