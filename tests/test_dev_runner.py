@@ -406,6 +406,54 @@ def test_an_edit_pair_tells_a_right_number_from_a_wrong_program() -> None:
     print("  PASS  an edit pair tells a right number from a wrong program")
 
 
+def test_an_edit_pair_tells_two_lines_of_one_column_apart() -> None:
+    """The Accuracy review's case outside K5's own (2026-12-20, opt2logs/probes/an-review/pair_outside.py): the column
+    edit moves a column as one, so the Sales of North and the Sales of South, 20 each, agreed on it and a first answer
+    from South's line was read right where the gold program reads North's. The line edit moves each two neighbouring
+    data lines of a column apart, one up and one down, so every printed sum holds (the printed All regions line is
+    left as it is and still sums its lines), and the two lines part there: North's the gold's, South's another program."""
+    import csv as reader
+    from engine.program.execute import answered, run
+    from engine.program.language import Agg, Col, Equals
+    from engine.program.names import SUM
+    from engine.program.store import RequestTables
+    from regress import eval_sets
+    from regress import run_dev_decisions as dev
+
+    def gold(program, name, source=None):
+        with open(source, encoding="utf-8", newline="") as held:
+            rows = list(reader.DictReader(held))
+        region = program.split(":", 1)[1]
+        return True, sum(float(row["Sales"]) for row in rows if row["Region"] == region), None
+
+    with tempfile.TemporaryDirectory() as folder:
+        folder = Path(folder)
+        (folder / "workbooks").mkdir()
+        (folder / "workbooks" / "sales.csv").write_text("Region,Sales,Cost\nEast,10,25\nWest,30,15\nNorth,20,20\nSouth,20,31\n"
+                                                         "All regions,80,91\nCentral,45,12\n", encoding="utf-8")
+        catalog = eval_sets._fresh_loader("workbooks/sales.csv", folder)()
+        table = catalog.tables[0]
+        assert table.is_data == [True, True, True, True, False, True], table.is_data
+        moved = dev.moved_apart(catalog)
+        assert set(moved) == {(table.tab, address) for address in ("B2", "B3", "B4", "B5", "C2", "C3", "C4", "C5")}, sorted(moved)
+        for column in "BC":     # each pair sums as before, so the printed line, left alone, still sums its lines
+            assert abs(sum(moved[(table.tab, f"{column}{row}")] for row in (2, 3, 4, 5)) - {"B": 80, "C": 91}[column]) < 1e-9
+            assert all(moved[(table.tab, f"{column}{row}")] != moved[(table.tab, f"{column}{row + 1}")] for row in (2, 4))
+        at = {column.name: column.position for column in table.columns}
+        north, south = (Agg(SUM, Col(table.id, at["Sales"]), table.id, (Equals(Col(table.id, at["Region"]), region),)) for region in ("North", "South"))
+        tables = RequestTables(catalog)
+        rows = {program: answered(program, run(program, tables).rows, catalog) for program in (north, south)}
+        assert float(rows[north][0][0]) == float(rows[south][0][0]) == 20.0
+        with patch.object(dev, "fresh_file", lambda item: folder / item.book), patch.object(dev, "_fresh_keys", lambda: {"fd/T1": ("number", 20.0)}), \
+                patch.object(dev, "_gold_runner", lambda: gold):
+            pair = dev.EditPair(SimpleNamespace(id="fd/T1", book="workbooks/sales.csv", program="sales:North", question="sales of North"), catalog)
+            verdicts = {"north": pair.verdict(north, rows[north]), "south": pair.verdict(south, rows[south])}
+            assert pair.edits() == {"columns": "read", "lines": "read"}, pair.edits()
+    assert verdicts == {"north": dev.SAME, "south": dev.DIFFERS}, verdicts
+    assert dev.first_stage(True, [True], identity={"pick": verdicts["south"]})[0] == "wrong program"
+    print("  PASS  an edit pair tells two lines of one column apart")
+
+
 FAKE_OFFICE = r'''
 import sys, openpyxl
 from pathlib import Path
@@ -493,6 +541,7 @@ TESTS = [
     test_the_observer_passes_the_served_path_through_and_keeps_the_answers_decode,
     test_an_edit_moves_plain_figures_only,
     test_an_edit_pair_tells_a_right_number_from_a_wrong_program,
+    test_an_edit_pair_tells_two_lines_of_one_column_apart,
     test_the_emitted_formula_is_recalculated_and_read_back,
     test_a_retry_is_counted_owed_and_offered_apart,
 ]

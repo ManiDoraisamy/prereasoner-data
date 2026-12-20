@@ -687,6 +687,46 @@ def edited_figures(catalog) -> dict[tuple[str, str], float]:
     return out
 
 
+def moved_apart(catalog) -> dict[tuple[str, str], float]:
+    """The line edit of an edit pair: inside each column, each two data lines next to each other (no printed line, blank
+    row or other tab between them) moved apart by one amount, the first up and the second down, so every sum the sheet
+    prints over a run of its lines holds as before. The column edit (moved_by) moves a column as one, so two programs
+    keeping different lines of one column that give the same number agreed there (the Accuracy review of K5,
+    2026-12-20: North 20 and South 20, verdict same). The amount is one part in 100 to two in 100 of the smaller of the
+    two figures, from the tab, the column's letters and the first line's row, so no figure changes its sign. A line
+    with no figure in the column ends a run; a run's last line of an odd count stays. {(tab, address): figure}."""
+    from engine.program.semantics import cell_number
+
+    def figure(line, position):
+        cell = line.cells.get(position)
+        if cell is None or not getattr(cell, "address", None):
+            return None
+        number = cell_number(cell)
+        return float(number) if isinstance(number, (int, float)) and not isinstance(number, bool) and math.isfinite(number) and number != 0 else None
+
+    out = {}
+    for table in catalog.tables:
+        for position in range(len(table.table.columns)):
+            if table.is_date_column(position):
+                continue
+            held = None     # (line, figure): the first line of a pair, waiting for the line under it
+            for line, data in zip(table.lines, table.is_data):
+                number = figure(line, position) if data else None
+                if number is None:
+                    held = None
+                elif held is not None and held[0].tab == line.tab and held[0].row + 1 == line.row:
+                    first, value = held
+                    address = first.cells[position].address
+                    digest = hashlib.sha256(f"{first.tab}!{column_letters(address)}!{first.row}".encode("utf-8")).digest()
+                    amount = (0.01 + int.from_bytes(digest[:4], "big") / 2 ** 32 / 100) * min(abs(value), abs(number))
+                    out[(first.tab, address)] = value + amount
+                    out[(line.tab, line.cells[position].address)] = number - amount
+                    held = None
+                else:
+                    held = (line, number)
+    return out
+
+
 def edit_xlsx(source: Path, target: Path, edits: dict[tuple[str, str], float]) -> int:
     """A copy of an .xlsx with each (tab, address) cell that holds a number set to its edit: a plain number, or a
     formula's cached value (its formula kept; a sum of its own column's cells moves with them); a text, a formula
@@ -760,61 +800,77 @@ def _shape(catalog) -> tuple:
                  for table in catalog.tables)
 
 
+EDITS = ("columns", "lines")     # the edit pair's two edited files, in order
+
+
 class EditPair:
-    """Program identity on fresh dev (section 25, K5): the question's workbook with every figure its catalog reads moved
-    by its column's own amount (moved_by), the gold program (the set's pandas) run on the edited file and each
-    checked program run on the edited file as the engine compiles it. A program is the gold's where both answers agree
-    there; neither moving tells nothing (unmoved); an edited file the engine compiles to other tables is no pair."""
+    """Program identity on fresh dev (section 25, K5): the question's workbook edited twice, the gold program (the set's
+    pandas) run on each edited file and each checked program run on each as the engine compiles it. The column edit
+    moves every figure its catalog reads by its column's own amount (moved_by): a figure of another column, or a sum
+    across columns, moves apart from the asked one. The line edit moves each two neighbouring data lines of a column
+    apart, every printed sum holding (moved_apart): another line of the asked column moves apart from the asked one.
+    A program is the gold's where both answers agree on every edited file the engine reads as it reads the workbook;
+    they differ on one, it is not; neither moving on any tells nothing (unmoved). An edited file the engine compiles to
+    other tables is no pair; where both are, the verdict says why."""
 
     def __init__(self, item, catalog):
         self.item, self.catalog = item, catalog
         self.answer_type, self.key = _fresh_keys()[item.id]
         self._built: dict | None = None
 
-    def _build(self) -> dict:
-        if self._built is not None:
-            return self._built
+    def _edit(self, name: str) -> dict:
         from engine.program.store import RequestTables
         source = fresh_file(self.item)
         folder = Path(tempfile.mkdtemp(prefix="editpair-"))
         try:
             target = folder / "workbooks" / source.name
             target.parent.mkdir(parents=True)
-            edits = {(tab, address): value * (1 + moved_by(tab, column_letters(address))) for (tab, address), value in edited_figures(self.catalog).items()}
-            changed = (edit_xlsx if source.suffix.lower() == ".xlsx" else edit_csv)(source, target, edits)
-            built = {"changed": changed}
-            if not changed:
-                built["error"] = "no figure to edit"
+            if name == "columns":
+                edits = {(tab, address): value * (1 + moved_by(tab, column_letters(address))) for (tab, address), value in edited_figures(self.catalog).items()}
             else:
-                edited = eval_sets._fresh_loader(self.item.book, folder)()
-                if _shape(edited) != _shape(self.catalog):
-                    built["error"] = "the edited file compiles to other tables"
-                else:
-                    ok, value, error = _gold_runner()(self.item.program, source.name, source=str(target))
-                    if not ok:
-                        built["error"] = f"the gold program failed on the edit: {error}"
-                    else:
-                        built.update(tables=RequestTables(edited), gold=value,
-                                     gold_moved=not eval_sets.fresh_agree(self.answer_type, value, self.key, self.item.question))
+                edits = moved_apart(self.catalog)
+            changed = (edit_xlsx if source.suffix.lower() == ".xlsx" else edit_csv)(source, target, edits) if edits else 0
+            if not changed:
+                return {"error": "no figure to edit"}
+            edited = eval_sets._fresh_loader(self.item.book, folder)()
+            if _shape(edited) != _shape(self.catalog):
+                return {"error": "the edited file compiles to other tables"}
+            ok, value, error = _gold_runner()(self.item.program, source.name, source=str(target))
+            if not ok:
+                return {"error": f"the gold program failed on the edit: {error}"}
+            return {"changed": changed, "tables": RequestTables(edited), "gold": value,
+                    "gold_moved": not eval_sets.fresh_agree(self.answer_type, value, self.key, self.item.question)}
         finally:
             shutil.rmtree(folder, ignore_errors=True)
-        self._built = built
-        return built
+
+    def _build(self) -> dict:
+        if self._built is None:
+            self._built = {name: self._edit(name) for name in EDITS}
+        return self._built
+
+    def edits(self) -> dict[str, str]:
+        """Each edit's use: "read" where its file reads as the workbook does, else why it is no pair."""
+        return {name: built.get("error", "read") for name, built in self._build().items()}
 
     def verdict(self, program, rows) -> str:
         """SAME, DIFFERS or UNMOVED for one program whose answer on the workbook is ``rows``; else what kept it from a pair."""
         from engine.program.execute import answered, run
-        built = self._build()
-        if "error" in built:
-            return built["error"]
-        try:
-            result = run(program, built["tables"])
-            after = answered(program, result.rows, built["tables"].catalog) if result.rows else ()
-        except Exception as error:     # the program on the edited tables: recorded, never raised
-            return f"the program failed on the edit: {type(error).__name__}"
-        agrees = bool(after) and eval_sets.fresh_agree(self.answer_type, eval_sets.fresh_answer(list(after), self.answer_type), built["gold"], self.item.question)
-        moved = answer_key(tuple(after)) != answer_key(tuple(rows)) or built["gold_moved"]
-        return (SAME if moved else UNMOVED) if agrees else DIFFERS
+        found = []
+        for built in self._build().values():
+            if "error" in built:
+                continue
+            try:
+                result = run(program, built["tables"])
+                after = answered(program, result.rows, built["tables"].catalog) if result.rows else ()
+            except Exception as error:     # the program on the edited tables: recorded, never raised
+                return f"the program failed on the edit: {type(error).__name__}"
+            agrees = bool(after) and eval_sets.fresh_agree(self.answer_type, eval_sets.fresh_answer(list(after), self.answer_type), built["gold"], self.item.question)
+            if not agrees:
+                return DIFFERS
+            found.append(answer_key(tuple(after)) != answer_key(tuple(rows)) or built["gold_moved"])
+        if not found:
+            return next(iter(self._build().values()))["error"]
+        return SAME if any(found) else UNMOVED
 
 
 def soffice() -> str | None:
@@ -944,6 +1000,7 @@ def staged(item, name: str, selection, row: dict, observed: Observed, taught: st
                 identity["listed"] = {str(at): pair.verdict(selection.programs[at], selection.answer(at))
                                       for at, flag in enumerate(row.get("listed_right") or ()) if flag}
             evidence["identity"] = identity
+            evidence["edits"] = pair.edits()
         if not first_right:
             rows = selection.answer(pick) if pick is not None else ()
             evidence["doubt"] = frontier_doubt(name, item.id, rows) if rows else False
