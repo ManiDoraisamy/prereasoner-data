@@ -932,22 +932,32 @@ function refreshDirty(){ const inputs=BOOK.filter(s=>s.cls==='input'); if(!input
 // another, and at once when the page is left (pagehide): a reload just after an edit, or just after its undo, found the
 // record before it. A write the tab's storage refuses drops the record, so a reload never draws an older edit, and a
 // sheet is written whole or not at all (SHEET_HANDOFF.put).
-let editKeepTimer=null, editKeepOwed=false, editWrite=Promise.resolve();
+// The record an edit is written under is named when the edit is made (editOwner): opening another chat from the drawer
+// names that chat this tab's conversation before the page leaves (workbook-conversations.js loadConversation), and the
+// write owed until then went under the other chat's name, its sheet of the same name opening with this chat's edit
+// drawn over it, or, owed for an undo, dropped the other chat's own kept edit (section 25, K7). A write owed from
+// before every record of the tab went (New chat, sign-out: shared.js INPUT_EDITS_DROPPED), or of another account, is
+// refused.
+let editKeepTimer=null, editKeepOwed=null, editWrite=Promise.resolve();
 function inputCsv(s){ return [s.cols.map(csvCell).join(',')].concat((s.rows||[]).map(r=>r.map(csvCell).join(','))).join('\n'); }
-function keepInputEdits(){ clearTimeout(editKeepTimer); editKeepOwed=true;
+function editOwner(){ const of=editsOf(convId()); return of?{of,dropped:INPUT_EDITS_DROPPED}:null; }
+function keepInputEdits(){ clearTimeout(editKeepTimer); editKeepOwed=editKeepOwed||editOwner();
   editKeepTimer=setTimeout(()=>(window.requestIdleCallback||(work=>setTimeout(work,0)))(()=>{ if(editKeepOwed){ settleDirty(); storeInputEdits(); } },{timeout:1000}),300); }
 if(typeof window.addEventListener==='function')window.addEventListener('pagehide',()=>{ if(editKeepOwed){ settleDirty(); storeInputEdits(); } });
 function editsOf(cid){ return window.__uid&&cid?window.__uid+' '+cid:''; }
 function storeInputEdits(){
-  editKeepOwed=false;
-  const cid=convId(), of=editsOf(cid); if(!of)return;
+  const owner=editKeepOwed||editOwner(); editKeepOwed=null;
+  if(!owner)return;
+  const of=owner.of, cid=of.slice(of.indexOf(' ')+1);
+  const mine=()=>owner.dropped===INPUT_EDITS_DROPPED&&!!window.__uid&&of.startsWith(window.__uid+' ');
   const sending=()=>!!UNSENT&&UNSENT.cid===cid;                // the edit is on its way to the store: its record stays
-  if(!EDITED){ if(!sending())dropInputEdits(); return; }
+  if(!mine())return;
+  if(!EDITED){ if(!sending()){ clearTimeout(editKeepTimer); forgetInputEdits(of); } return; }
   const edited=BOOK.filter(s=>s.cls==='input'&&s._edited&&s.si!=null&&SHEETS[s.si]).map(s=>({si:s.si,name:SHEETS[s.si].name,data:inputCsv(s)}));
-  editWrite=editWrite.then(()=>SHEET_HANDOFF.put(inputEditsName(of),edited,{current:()=>(EDITED||sending())&&editsOf(convId())===of}))
+  editWrite=editWrite.then(()=>SHEET_HANDOFF.put(inputEditsName(of),edited,{current:()=>(EDITED||sending())&&mine()}))
     .catch(()=>forgetInputEdits(of));
 }
-function dropInputEdits(){ clearTimeout(editKeepTimer); editKeepOwed=false; const of=editsOf(convId()); if(of)forgetInputEdits(of); }
+function dropInputEdits(){ clearTimeout(editKeepTimer); editKeepOwed=null; const of=editsOf(convId()); if(of)forgetInputEdits(of); }
 function heldInputEdits(cid){
   try{ const of=editsOf(cid), name=of&&inputEditsName(of);
     return !!of&&(!!sessionStorage.getItem(name)||SHEET_HANDOFF.waiting(name)||sessionStorage.getItem(SS.EDITS_OF)===of); }

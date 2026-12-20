@@ -1606,6 +1606,42 @@ test('an edit held beside another copy\'s cell is still there after a reload',as
   await expect.poll(()=>firstAmount(page)).toBe('5');
   expect(await page.evaluate(()=>EDITED)).toBe(true);
 });
+// An edit's record is its own conversation's, whenever it is written. Opening another chat from the drawer names that
+// chat this tab's conversation before the page leaves (workbook-conversations.js loadConversation), and the edit's
+// write, owed until the page left, was made then under the other chat's name: its sheet of the same name opened with
+// this chat's edit drawn over it, and an undo owed then dropped the other chat's own kept edit (section 25, K7).
+for(const journey of ['edit','undo'])test('an edit\'s record owed when another chat opens is its own chat\'s: '+journey,async({page})=>{
+  await mockAuth(page);
+  await storedConversations(page);
+  const first=()=>page.evaluate(()=>String((BOOK.find(s=>s.cls==='input').rows[0]||[])[0]));
+  if(journey==='undo'){
+    await page.goto('/reason/'+CHANGED);
+    await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+    await editSource(page,'33');
+    await editKept(page);
+  }
+  await page.goto('/reason/'+OPENED);
+  await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+  await expect.poll(first).toBe('10');
+  await editSource(page,'55');
+  if(journey==='undo'){
+    await editKept(page);
+    await page.keyboard.press('Control+z');
+    await expect.poll(first).toBe('10');
+  }
+  await page.evaluate(id=>{ openConversation(id); },CHANGED);     // at once, before the owed write
+  await expect(page).toHaveURL(new RegExp('/reason/'+CHANGED));
+  await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+  await page.waitForTimeout(500);
+  expect(await first()).toBe(journey==='edit'?'12':'33');
+  expect(await page.evaluate(()=>EDITED)).toBe(journey==='undo');
+  expect(await editRecords(page)).toEqual(journey==='edit'?['pr_input_edits local-dev '+OPENED]:['pr_input_edits local-dev '+CHANGED]);
+  if(journey==='edit'){
+    await page.goBack();
+    await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+    await expect.poll(first).toBe('55');
+  }
+});
 test('the one record a page from before kept is drawn in its own conversation after another opens',async({page})=>{
   await mockAuth(page);
   await storedConversations(page);

@@ -141,8 +141,11 @@ const SHEET_HANDOFF = (() => {
 // The person's input edits not yet recalculated (workbook.js storeInputEdits), one record for each account's conversation
 // in this tab, named "<SS.EDITS> <uid> <conversation id>". `of` ("<uid> <conversation id>") drops that conversation's
 // record; with none, every record of the tab goes (New chat, sign-out), the one a page from before 2026-12-20 kept too.
+// How many times every record of the tab went: a write owed from before is refused (workbook.js storeInputEdits).
+let INPUT_EDITS_DROPPED = 0;
 function inputEditsName(of){ return SS.EDITS + ' ' + of; }
 function forgetInputEdits(of){
+  if (!of) INPUT_EDITS_DROPPED++;
   const names = new Set(of ? [inputEditsName(of)] : [SS.EDITS]);
   try {
     if (!of) {
