@@ -26,6 +26,7 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 from engine.artifact_provenance import (
     load_weights_manifest,
     resolve_artifact_path,
+    sha256_file,
     validate_weight_bundle,
 )
 
@@ -93,10 +94,6 @@ def _stage_committed_artifacts(
         shutil.copyfile(source_path, destination)
 
 
-def _present(rel: str) -> bool:
-    return (DATA_DIR / rel).is_file()
-
-
 HUB = "https://huggingface.co"
 
 
@@ -104,8 +101,7 @@ def published_digests(repository: str, revision: str, names) -> dict[str, str]:
     """The SHA-256 of each named file as the weight repository holds it at ``revision``, from the Hub's record of that
     revision: a file kept in Git LFS carries its SHA-256, and one kept in git itself is fetched and hashed. A name the
     revision does not hold is left out. The manifest's hashes say what a fetch must find, never what the repository
-    holds: 1f4021e5 named new word vectors' hashes at a revision that held the old ones, so training/kb_tables/promote.py
-    publish found nothing to upload, and the release build failed fetching them (CI on 04577d90, 2026-12-18). Read with
+    holds. A manifest can describe the intended files while its revision still contains an older bundle. Read with
     HF_TOKEN when one is set (a private replacement repository), anonymously otherwise."""
     import hashlib
 
@@ -144,12 +140,6 @@ def main() -> int:
               "    PREREASONER_WEIGHTS_REPO=<owner>/<repo> python -m engine.fetch_weights", file=sys.stderr)
         return 2
 
-    try:
-        from huggingface_hub import hf_hub_download
-    except ImportError:
-        print("huggingface_hub is required: pip install huggingface_hub", file=sys.stderr)
-        return 2
-
     if _MANIFEST is None:
         print("weights_manifest.json is required for an atomic verified download", file=sys.stderr)
         return 2
@@ -179,6 +169,12 @@ def main() -> int:
             print(f"weights ready in {DATA_DIR}: manifest verified ({fingerprint[:12]})")
             return 0
 
+    try:
+        from huggingface_hub import hf_hub_download
+    except ImportError:
+        print("For downloads install the dependencies in deploy/gcp/requirements.txt.", file=sys.stderr)
+        return 2
+
     with tempfile.TemporaryDirectory(prefix=".weights-", dir=DATA_DIR) as temporary:
         staging = Path(temporary)
         _stage_committed_artifacts(DATA_DIR, staging, _MANIFEST)
@@ -195,6 +191,15 @@ def main() -> int:
                 # optional environment variable as absent unless it contains an actual token.
                 token=os.environ.get("HF_TOKEN") or None,
             )
+            # Reject a mismatched small file before downloading the much larger vector matrix.
+            # The final validation also covers the tracked files and the staged copies.
+            expected = _MANIFEST["files"][rel]
+            actual = sha256_file(Path(path))
+            if actual != expected:
+                print(f"{args.repo}@{args.revision} has a different {rel} "
+                      f"(expected {expected[:12]}, got {actual[:12]}). "
+                      "No files installed. See engine/data/README.md.", file=sys.stderr)
+                return 2
             shutil.copyfile(path, dest)
         fingerprint = validate_weight_bundle(staging, _MANIFEST)
         for rel in downloads:

@@ -8,10 +8,10 @@ types name for it (typed_head.json's tables) where kb_words holds that table) an
 reads them where they are installed, engine/data). Every type's weights, bias and threshold must be there, every type
 the order names must be one of the head's, and every table with words must have a floor. weights_manifest.json pins
 the files at the published revision of the weight repository, which must already hold them byte for byte
-(``publish``: one commit of the four files to the repository named in the manifest, with a token that may write it).
+(``publish``: one commit of the changed files to the repository named in the manifest, with a token that may write it).
 
-The vectors move alone, after the knowledgebase's words change, with ``installed`` for HEAD_DIR: the head stays the
-installed one, untouched, and every table it joins must still have words.
+The vectors move alone, after the knowledgebase's words change, with ``installed`` for HEAD_DIR: the default bundle has
+only vectors. If the manifest includes a typed head, every table it joins must still have words.
 
 usage: python -m training.kb_tables.promote HEAD_DIR KB_WORDS_PARENT_DIR --revision COMMIT
        python -m training.kb_tables.promote HEAD_DIR KB_WORDS_PARENT_DIR --publish     (prints the new revision)
@@ -28,7 +28,7 @@ from pathlib import Path
 
 import numpy as np
 
-from engine.artifact_provenance import json_artifact_bytes, sha256_file, validate_weight_bundle
+from engine.artifact_provenance import json_artifact_bytes, load_weights_manifest, sha256_file, validate_weight_bundle
 from engine.config import DATA_DIR as RUNTIME_DIR
 from engine.type_order import LIKELY
 
@@ -67,7 +67,18 @@ def words_problems(words_dir: Path) -> list[str]:
 
 
 def gate(head_dir: Path, words_dir: Path) -> list[str]:
-    if head_dir == INSTALLED:                        # the vectors alone: the installed head must find its tables
+    if head_dir == INSTALLED:
+        manifest = load_weights_manifest(RUNTIME_DIR)
+        if manifest is None:
+            return ["missing weights_manifest.json"]
+        weights = "kb_table_head.npz" in manifest["files"]
+        metadata = COMMITTED in manifest.get("committed_artifacts", {})
+        if weights != metadata:
+            return ["the manifest must declare both typed head files or neither"]
+        if not weights:
+            return words_problems(words_dir)
+        if not (RUNTIME_DIR / COMMITTED).is_file():
+            return [f"the installed head requires {COMMITTED}"]
         words = json.loads((words_dir / "kb_words" / "words.json").read_text(encoding="utf-8"))
         joined = json.loads((RUNTIME_DIR / COMMITTED).read_text(encoding="utf-8"))["tables"]
         gone = sorted({table for table in joined.values() if table not in words["tables"]})
@@ -100,9 +111,8 @@ def _sources(head_dir: Path, words_dir: Path) -> dict[str, Path]:
 def publish(head_dir: Path, words_dir: Path) -> str:
     """One commit to the manifest's repository of the files that differ from those its revision holds (a commit on
     top of that revision, so the new one holds every file); its revision. What the revision holds is read from the
-    repository (engine/fetch_weights.py published_digests), not from the manifest's hashes: 1f4021e5 had written the new
-    vectors' hashes into the manifest at the old revision, every file matched them, nothing was uploaded, and the
-    release build failed fetching them (CI on 04577d90, 2026-12-18)."""
+    repository by engine.fetch_weights.published_digests. Comparing against the manifest alone could skip an
+    upload when the desired hashes have been recorded before the corresponding files were published."""
     from huggingface_hub import CommitOperationAdd, HfApi
 
     from engine.fetch_weights import published_digests
@@ -161,8 +171,7 @@ def promote(head_dir: Path, words_dir: Path, revision: str) -> None:
     manifest["revision"] = revision
     manifest_path.write_bytes(json_artifact_bytes(manifest, indent=2))
     validate_weight_bundle(RUNTIME_DIR, manifest)
-    head = "the installed head" if head_dir == INSTALLED else f"the typed column head {digests['kb_table_head.npz'][:12]}"
-    print(f"promoted {head} and the word vectors {digests['kb_words/vectors.npy'][:12]} at {revision}", flush=True)
+    print(f"promoted {', '.join(sources)} at {revision}", flush=True)
 
 
 def main() -> int:

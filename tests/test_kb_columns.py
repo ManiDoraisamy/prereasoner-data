@@ -212,6 +212,9 @@ def test_the_word_vectors_are_promoted_alone_under_the_installed_head():
     from training.kb_tables import promote
     with tempfile.TemporaryDirectory() as installed, tempfile.TemporaryDirectory() as candidate:
         _data(Path(installed))
+        (Path(installed) / "weights_manifest.json").write_text(json.dumps({
+            "version": 1, "files": {"kb_table_head.npz": "a" * 64},
+            "committed_artifacts": {"kb_table_head.json": {}}}), encoding="utf-8")
         folder = _data(Path(candidate))
         with patch.object(promote, "RUNTIME_DIR", Path(installed)):
             assert promote.gate(promote.INSTALLED, folder) == []
@@ -225,6 +228,34 @@ def test_the_word_vectors_are_promoted_alone_under_the_installed_head():
             assert promote.gate(promote.INSTALLED, folder) == [
                 "'city' has no floor (training.kb_tables.calibrate)",
                 "the installed head joins tables the vectors do not hold: country"], promote.gate(promote.INSTALLED, folder)
+
+
+def test_vector_only_bundle_validates_words_without_a_typed_head():
+    from unittest.mock import patch
+
+    from training.kb_tables import promote
+    with tempfile.TemporaryDirectory() as installed, tempfile.TemporaryDirectory() as candidate:
+        folder = _data(Path(candidate))
+        path = Path(installed) / "weights_manifest.json"
+        files = {name: "a" * 64 for name in promote._sources(promote.INSTALLED, folder)}
+        manifest = {"version": 1, "files": files}
+        with patch.object(promote, "RUNTIME_DIR", Path(installed)):
+            assert promote.gate(promote.INSTALLED, folder) == ["missing weights_manifest.json"]
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            assert promote.gate(promote.INSTALLED, folder) == []
+            words_path = folder / "kb_words" / "words.json"
+            words = json.loads(words_path.read_text(encoding="utf-8"))
+            del words["floors"]["city"]
+            words_path.write_text(json.dumps(words), encoding="utf-8")
+            assert promote.gate(promote.INSTALLED, folder) == ["'city' has no floor (training.kb_tables.calibrate)"]
+
+            files["kb_table_head.npz"] = "b" * 64
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            assert promote.gate(promote.INSTALLED, folder) == [
+                "the manifest must declare both typed head files or neither"]
+            manifest["committed_artifacts"] = {"kb_table_head.json": {}}
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            assert promote.gate(promote.INSTALLED, folder) == ["the installed head requires kb_table_head.json"]
 
 
 def test_publish_uploads_what_the_pinned_revision_does_not_hold():
@@ -1359,6 +1390,7 @@ TESTS = [
     test_a_cell_reaches_its_nearest_word_by_meaning,
     test_a_cell_in_no_latin_script_is_no_other_names_spelling,
     test_the_word_vectors_are_promoted_alone_under_the_installed_head,
+    test_vector_only_bundle_validates_words_without_a_typed_head,
     test_publish_uploads_what_the_pinned_revision_does_not_hold,
     test_the_words_export_is_audited_before_the_vectors_are_built,
     test_a_floor_is_its_tables_own,

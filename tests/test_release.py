@@ -433,6 +433,42 @@ def test_cached_weight_fetch_does_not_silently_ignore_source_override():
             assert main() == 2
 
 
+def test_fetch_checks_the_local_bundle_before_import_and_stops_at_a_bad_download():
+    from engine.artifact_provenance import sha256_file
+    from engine.fetch_weights import main
+
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        small, large = root / "scale.npy", root / "vectors.npy"
+        small.write_bytes(b"scale")
+        large.write_bytes(b"vectors")
+        manifest = {
+            "version": 1, "repository": "example/weights", "revision": "a" * 40,
+            "files": {p.name: sha256_file(p) for p in (small, large)},
+        }
+        (root / "weights_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        args = ["fetch_weights", "--repo", manifest["repository"], "--revision", manifest["revision"]]
+        with (
+            patch("engine.fetch_weights._MANIFEST", manifest),
+            patch("engine.fetch_weights.DATA_DIR", root),
+            patch("sys.argv", args),
+            patch.dict(sys.modules, {"huggingface_hub": None}),
+        ):
+            assert main() == 0  # An existing verified bundle needs no download client.
+            downloads = []
+
+            def fetch(**kwargs):
+                downloads.append(kwargs["filename"])
+                return str(large)  # Simulate the remote returning different bytes for the first file.
+
+            sys.modules["huggingface_hub"] = SimpleNamespace(hf_hub_download=fetch)
+            args.append("--force")
+            assert main() == 2
+            assert downloads == ["scale.npy"]
+            assert small.read_bytes() == b"scale" and large.read_bytes() == b"vectors"
+            assert not list(root.glob(".weights-*"))
+
+
 def test_supported_model_stack_is_security_baseline():
     # Option 1 (the default) serves without a model of its own: no torch, transformers, peft or spaCy. Option 2's
     # stack (requirements-bge-m3.txt) is the one training and the source sync share.
@@ -1986,6 +2022,7 @@ TESTS = [
     test_fresh_weight_fetch_stages_committed_artifacts,
     test_weight_fetch_paths_follow_manifest_and_reject_path_escape,
     test_cached_weight_fetch_does_not_silently_ignore_source_override,
+    test_fetch_checks_the_local_bundle_before_import_and_stops_at_a_bad_download,
     test_supported_model_stack_is_security_baseline,
     test_privacy_is_a_published_route_not_a_request_dialog,
     test_gemini_is_always_on_in_the_deployment,
