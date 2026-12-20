@@ -9,6 +9,53 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The launch commit as served, and the reading series after it not kept (2026-12-20)
+
+Three commits read through the served entry on the same day's knowledgebase, Option 1 (Gemini Embedding 2), each
+workbook as the Sheets sidebar sends it, every question of every set, no infrastructure error: the previous
+comparison's ec37c9c0, the launch commit's engine 9c7ad641 (the 23 commits after 04577d90: the edit protection, one sum
+under every interpreter, exact number wording, one upload-limit definition and the gzip sheets upload, the stage map,
+the shorthand follow-up, the conversation fixes, a rate line above its amounts, a foot total printed at both ends) and
+32fcca7f (the reading series after it: one score, one role per written number, canonical forms listed once, a
+population never counted twice). Each cell is first answer right / right as served (the first answer, or the retry an
+answer marked very likely wrong owes) / right with every offered Retry clicked; the last line is first answers wrong
+and served unmarked.
+
+| Set | Questions | ec37c9c0 | 9c7ad641 | 32fcca7f |
+|---|---:|---:|---:|---:|
+| DataBench test | 522 | 359 / 376 / 392 | 359 / 376 / 392 | 359 / 375 / 392 |
+| HiTab test | 500 | 419 / 423 / 410 | 420 / 424 / 411 | 423 / 425 / 412 |
+| WikiTableQuestions test | 1,000 | 794 / 830 / 844 | 795 / 831 / 844 | 796 / 832 / 839 |
+| Judge half (fresh, never read per question) | 296 | 219 / 239 / 253 | 221 / 241 / 256 | 217 / 232 / 249 |
+| All four | 2,318 | 1,791 / 1,868 / 1,899 | 1,795 / 1,872 / 1,903 | 1,795 / 1,864 / 1,892 |
+| Wrong and unmarked | | 203 | 201 | 214 |
+
+DataBench's 522 hold 72 questions on two files past the upload limits (079_Coffee, 068_WorldBank_Awards), refused at
+every commit and counted wrong.
+
+9c7ad641 is launched: 4 more answers served right than ec37c9c0 (1,872 of 2,318, 80.8%) and 2 fewer wrong and
+unmarked, no set lower. No accuracy gain is claimed for it: the differences are inside what one read moves.
+
+The reading series is not kept. On the development questions it had 8 more served right (1,222 to 1,230 of
+1,342), and on the questions it was not written from it serves 8 fewer right and leaves 13 more wrong
+answers unmarked. The loss is on the judge half and it is the mark's: with one score ordering the list, the choice
+gives "none of these" less weight where the list holds no right answer, so fewer answers are marked very likely
+wrong (30 to 23 on the judge half) and the retry that would have answered them is not owed (retries right 23 to 16).
+On the development questions the same eight wrong answers went from marked to unmarked (fresh dev FD-0374, FD-0379,
+FD-0424, FD-0427, FD-0475, FD-0527, FD-0589 and messy 7); the right answer is listed for none of six of them at
+either commit. A change to how the list is ordered has to be read with the mark on questions it was not written from
+before it is kept.
+
+The dev replay's committed reference (`regress/sets/dev_decisions/reference`) is still the one kept on 2026-12-17: the
+keep gate has not been read on the launch commit, so a replay of it reports the answers the 23 commits move as
+mismatches (1,166 right first of 1,342 against the reference's 1,163). The recorded calls it needs are committed
+(`regress/sets/calls/2026-12-20-section25-messy_wtq_databench_freshdev.jsonl.gz` and its retries).
+
+Records: `regress/sets/public/records/{cmp2-o1-ec37,k-9c7ad641-o1,r3-32fcca7f-o1}/<set>/prereasoner.jsonl.gz` (each
+run's stamp: clean tree, engine hashes dc6f5ff9, 9ad3e1ad, a848cd49) and the judge half's reports, totals only,
+`regress/sets/frozen_reads/{2026-12-18-cmp2-o1-judge,2026-12-20-k-9c7ad641-o1-judge,2026-12-20-r3-32fcca7f-o1-judge}.json`.
+The public test sets are read in totals only. The calls of these served reads are not yet packed into the repository.
+
 ## What reading a long table's summary values costs a loading, and its second compile cut: no answer changes (2026-12-17; private until Google launches Decision 2)
 
 The summary values (the entry below) are read by closed Decisions questions at the workbook's loading, and a tab that

@@ -1,0 +1,160 @@
+{
+ "calls_batch": "2026-12-20-r3-32fcca7f-o1-judge-freshjudge-7884",
+ "commit": "32fcca7f9e90e2da0e5bf99102d477b667231222",
+ "date": "2026-12-20",
+ "dirty": false,
+ "engine_hash": "a848cd49328f74dbe58d84c3ae2dd699136f845d10acca95daeae86ff4bb013d",
+ "errors": 0,
+ "missing": 0,
+ "outside": 0,
+ "questions": 296,
+ "repeated": 0,
+ "retry_tokens_sent": [
+  1750,
+  525
+ ],
+ "seconds": 1693.9,
+ "set": "fresh_judge",
+ "tag": "r3-32fcca7f-o1-judge",
+ "totals": {
+  "clicked_right": 249,
+  "domain": {
+   "health": {
+    "n": 68,
+    "right": 57
+   },
+   "other": {
+    "n": 228,
+    "right": 175
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 290,
+    "right": 232
+   },
+   "asked": {
+    "n": 5,
+    "right": 0
+   },
+   "error": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "final_right": 232,
+  "first": {
+   "answer": {
+    "n": 293,
+    "right": 217
+   },
+   "asked": {
+    "n": 1,
+    "right": 0
+   },
+   "error": {
+    "n": 2,
+    "right": 0
+   }
+  },
+  "first_right": 217,
+  "form": {
+   "average": {
+    "n": 54,
+    "right": 44
+   },
+   "comparison": {
+    "n": 28,
+    "right": 22
+   },
+   "date_period": {
+    "n": 13,
+    "right": 12
+   },
+   "filtered_count": {
+    "n": 49,
+    "right": 36
+   },
+   "filtered_sum": {
+    "n": 90,
+    "right": 67
+   },
+   "group_by": {
+    "n": 6,
+    "right": 6
+   },
+   "lookup": {
+    "n": 1,
+    "right": 1
+   },
+   "top_n": {
+    "n": 32,
+    "right": 26
+   },
+   "yes_no": {
+    "n": 23,
+    "right": 18
+   }
+  },
+  "level": {
+   "None": {
+    "n": 1,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 138,
+    "right": 109
+   },
+   "likely_wrong": {
+    "n": 32,
+    "right": 5
+   },
+   "very_likely_correct": {
+    "n": 102,
+    "right": 102
+   },
+   "very_likely_wrong": {
+    "n": 23,
+    "right": 1
+   }
+  },
+  "n": 296,
+  "retried": {
+   "False": {
+    "n": 273,
+    "right": 216
+   },
+   "True": {
+    "n": 23,
+    "right": 16
+   }
+  },
+  "retry_offered": {
+   "lost": 0,
+   "right kept": 5,
+   "won": 17,
+   "wrong kept": 9
+  },
+  "retry_owed": {
+   "lost": 0,
+   "right kept": 1,
+   "won": 15,
+   "wrong kept": 7
+  },
+  "route": {
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 295,
+    "right": 217
+   },
+   "engine - clarify (the named measure is not numeric)": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "why": {
+   "no rows": 2
+  }
+ },
+ "upload": "sidebar",
+ "whole": true
+}
