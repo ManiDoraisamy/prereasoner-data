@@ -608,7 +608,7 @@ function turnHtml(){                                          // the CURRENT (li
 // for the live turn; ``retrying``, its retry is out. The direct path asks no model, so it offers no Retry.
 function checkMark(check,index,retrying){
   const shared=window.PrereasonerTurnRenderer;
-  return shared&&shared.renderCheck?shared.renderCheck(check,ORCH?'onclick="retryTurn('+(index==null?'':index)+')"':null,!!retrying):'';
+  return shared&&shared.renderCheck?shared.renderCheck(check,ORCH?'onclick="retryTurn('+(index==null?'':index)+')"':null,!!retrying,analysisHeading):'';
 }
 // An archived turn's markup, from what it keeps: written when the turn is archived, when its retry comes back, and
 // when a saved chat opens (``saved``: a saved turn shows its analysis on either path).
@@ -628,7 +628,8 @@ async function retryTurn(index){
   const held=index==null?null:CHAT[index];
   if(held?(held.retrying||held.failed||!held.q||!held.reply):(!SETTLED||FAILMSG||RETRYING||!CONV))return;
   const key=held?(held.key=held.key||newTurnKey()):TURN_KEY, cid=convId();
-  const q=held?held.q:question, was=held?{reply:held.reply,check:held.check}:{reply:CONV,check:CHECK};
+  const q=held?held.q:question, was=held?{reply:held.reply,check:held.check,analysis:held.analysis}
+    :{reply:CONV,check:CHECK,analysis:TURN_ANALYSIS};
   if(held){ held.retrying=true; held.html=archivedTurnHtml(held,index); } else RETRYING=true;
   renderRail();
   let retried=null;

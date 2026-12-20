@@ -393,4 +393,26 @@ merged = R.mergedTurns(saved, [], web);
 assert.strictEqual(merged.behind, false);
 assert.deepStrictEqual(merged.turns.map(turn => turn.saved), saved);
 
+// A retried turn keeps its first answer tied to the workbook that answer opened (section 25, K7): a retry of the same
+// analysis writes a later revision, the turn then opening the retry's, and "First answer" named no workbook, so the
+// first answer's own sheets were reachable from nowhere in the turn, live or on reload. Its revision is kept beside it,
+// and a client that opens analyses draws it there.
+const firstBook = {analysis_id: 'a_' + '1'.repeat(32), revision: 1, slug: 'total'};
+const secondBook = Object.assign({}, firstBook, {revision: 2});
+const live = R.revisedTurn({reply: turn.reply, check: erred, analysis: firstBook}, {reply: '876.50', check: retriedCheck});
+assert.deepStrictEqual(live.check.first, {reply: '42', reason: erred.reason, analysis: firstBook});
+const reloaded = R.keptTurn(kept(1, k1, 'total amount', turn.reply, {analysis: firstBook, check: erred,
+  retry: {reply: '876.50', check: retriedCheck, analysis: secondBook}}));
+assert.deepStrictEqual(reloaded.analysis, secondBook, "the turn opens the retry's workbook");
+assert.deepStrictEqual(reloaded.check.first, live.check.first, 'a reload keeps the first answer as the live turn drew it');
+const named = book => '<a data-book="' + book.analysis_id + '@' + book.revision + '">sheets</a>';
+assert.match(R.renderCheck(reloaded.check, null, false, named),
+  new RegExp('First answer: 42 This answer is very likely wrong\\.[^<]*</p><p class="checkfirstbook"><a data-book="' +
+    firstBook.analysis_id + '@1">'));
+assert.ok(!/data-book/.test(R.renderCheck(reloaded.check)), 'a client that opens no analyses draws the first answer alone');
+// contrastive: a first answer that opened no workbook names none, and a second retry keeps the first answer's
+assert.deepStrictEqual(R.revisedTurn(turn, {reply: '876.50', check: retriedCheck}).check.first, {reply: '42', reason: erred.reason});
+const second = R.revisedTurn({reply: live.reply, check: live.check, analysis: secondBook}, {reply: '900', check: retriedCheck});
+assert.deepStrictEqual(second.check.first, live.check.first);
+
 console.log('turn check: ok');

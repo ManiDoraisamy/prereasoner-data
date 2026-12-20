@@ -515,10 +515,12 @@
     return status >= 400 && typeof error === 'string' && error ? error : null;
   }
 
-  // A turn after its retry came back. ``turn``: {reply, check} as shown. ``retried``: the chat's answer to the same
-  // question asked with retry:true ({reply, check}), or null when it did not come back. Only a reply whose check says
-  // the retry ran (state retried) takes the turn's place: its answer, keeping what the engine's first answer was
-  // (``check.first``), or its word that the sheet cannot answer the question (``answerable`` false), with no mark.
+  // A turn after its retry came back. ``turn``: {reply, check, analysis} as shown (``analysis``: the workbook its answer
+  // opened, where it opened one). ``retried``: the chat's answer to the same question asked with retry:true ({reply,
+  // check}), or null when it did not come back. Only a reply whose check says the retry ran (state retried) takes the
+  // turn's place: its answer, keeping what the engine's first answer was (``check.first``: its first line, its reason,
+  // and the workbook it opened, whose revision a retry of the same analysis leaves behind a later one: section 25,
+  // K7), or its word that the sheet cannot answer the question (``answerable`` false), with no mark.
   // Anything else leaves the turn as it was, with a note of why (``check.note``): a retry whose query failed or
   // found no value, and a reply that carries no check at all. That last one is the chat's sentence for a failed
   // engine call, which until 2026-11-28 took the answer's place and its mark.
@@ -526,8 +528,9 @@
     var was = (turn && turn.check) || {}, now = retried && retried.check;
     if (retried && retried.reply && now && now.state === 'retried') {
       if (now.answerable === false) return {replaced: true, reply: retried.reply, check: null};
-      return {replaced: true, reply: retried.reply, check: Object.assign({}, now, {
-        first: was.first || {reply: firstLine(turn.reply), reason: String(was.reason || '')}})};
+      var first = was.first || {reply: firstLine(turn.reply), reason: String(was.reason || '')};
+      if (!was.first && turn.analysis) first.analysis = turn.analysis;
+      return {replaced: true, reply: retried.reply, check: Object.assign({}, now, {first: first})};
     }
     var why = (now && now.state === 'erred' && now.reason) || 'The retry did not finish.';
     return {replaced: false, reply: turn.reply,
@@ -600,7 +603,7 @@
     var shown = {key: kept.key, question: String(kept.question || ''), status: kept.status || 'answered',
       reply: String(kept.reply || ''), check: kept.check || null, analysis: kept.analysis || null, calls: null};
     if (kept.retry && typeof kept.retry === 'object') {
-      var now = revisedTurn({reply: shown.reply, check: shown.check}, kept.retry);
+      var now = revisedTurn({reply: shown.reply, check: shown.check, analysis: shown.analysis}, kept.retry);
       shown.reply = now.reply;
       shown.check = now.check;
       if (now.replaced) {
@@ -706,14 +709,17 @@
 
   // ``retryAttrs``: the attributes the Retry button carries (a client's own handler); none, no button. ``retrying``:
   // the turn's retry is running, so its icon loads and offers no Retry.
-  function renderCheck(check, retryAttrs, retrying) {
+  // ``heading``: a client that opens analyses draws a workbook's link with it (workbook.js analysisHeading): the first
+  // answer's, under "First answer". The others give none.
+  function renderCheck(check, retryAttrs, retrying, heading) {
     var level = checkLevel(check), mark = CHECK_MARKS[level];
     if (!mark) return '';
     var retry = check.retry || {}, first = check.first || null;
     var label = retrying ? mark.label + '. Retrying' : mark.label;
     var sql = retry.sql ? '<pre class="checksql">' + escapeHtml(retry.sql) + '</pre>' : '';
     var before = first && first.reply ? '<p class="checkfirst">First answer: ' + escapeHtml(first.reply) +
-      (first.reason ? ' ' + escapeHtml(first.reason) : '') + '</p>' : '';
+      (first.reason ? ' ' + escapeHtml(first.reason) : '') + '</p>' +
+      (first.analysis && heading ? '<p class="checkfirstbook">' + heading(first.analysis) + '</p>' : '') : '';
     var offered = !retrying && retryAttrs != null &&
       (level === 'likely_wrong' || level === 'very_likely_wrong' || check.state === 'retried');
     var button = offered ? '<button type="button" class="checkretry" ' + retryAttrs + '>Retry</button>' : '';
