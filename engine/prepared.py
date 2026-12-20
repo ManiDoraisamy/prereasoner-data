@@ -49,6 +49,7 @@ import time
 import uuid
 import zlib
 from collections import OrderedDict
+from concurrent.futures import Future
 from contextlib import contextmanager, nullcontext
 from contextvars import ContextVar
 from dataclasses import dataclass, field
@@ -123,6 +124,9 @@ def arm_deadline(connection) -> None:
 # Prepared workbooks (``prepared_workbook``) are kept until they hold these many cells: a prepared workbook holds its
 # catalog, the decoder's indexes and the stock reading's targets, several times the cells' own size.
 WORKBOOK_CACHE_CELLS = 2_000_000
+# Cold builds hold the raw workbook and its column indexes at once. Equal uploads
+# already share a future. Bound the peak for different oversized workbooks as well.
+_LARGE_BUILD = threading.BoundedSemaphore(1)
 # A served request's prepared workbook is kept in chat.prepared_table too, so a question on another instance reads it
 # rather than compiling the workbook again: the browser's sync and the chat's question reach the engine by different
 # routes that no affinity cookie joins, and the 12,165-row childcare file's first question compiled and prepared it on
@@ -645,8 +649,9 @@ class RequestDatabase:
         self.connection = connect()
         self._base = base
         self.active_sheet = active_sheet
+        self._workbook = None                # last plain workbook used by this request, even after LRU eviction
         self._program = None                 # (workbook identity, the own-data path's tables on this database)
-        self._answers = {}                   # (workbook identity, question) -> the own-data path's answer
+        self._answers = {}                   # (workbook identity, question, active tab) -> the own-data path's answer
         self._linker = None                  # the world layer's builder of the request's links (link_with)
         self._links = {}                     # workbook identity -> the request's links
         self._connected = {}                 # (workbook identity, currency) -> (identity, preparation) connected
@@ -828,14 +833,25 @@ class RequestDatabase:
             self._connected[slot] = compute()
         return self._connected[slot]
 
+    def prior_answer(self, key, question):
+        """Read only an already completed interpretation of these exact inputs.
+        A retry never asks for another reading, waits for one, or picks a nearby turn."""
+        slot = (key, question, self.active_sheet)
+        if slot in self._answers:
+            return self._answers[slot]
+        if self.served:
+            with _READINGS_LOCK:
+                return _READINGS.get(slot)
+        return None
+
     def answered(self, key, question, compute):
         """``compute()``, the own-data path's answer to ``question`` over the workbook ``key``, once per request: the
         compose probe, the delegate and the world path's checks that ask one question share one set of Decisions
         calls. A served request's is kept by the process (``kept_reading``) under the workbook's identity, the question
         and the tab in view."""
-        slot = (key, question)
+        slot = (key, question, self.active_sheet)
         if slot not in self._answers:
-            self._answers[slot] = (kept_reading((key, question, self.active_sheet), compute) if self.served
+            self._answers[slot] = (kept_reading(slot, compute) if self.served
                                    else compute())
         return self._answers[slot]
 
@@ -994,6 +1010,7 @@ class RequestDatabase:
         return rows
 
     def close(self):
+        self._workbook = None
         self.connection.close()
 
 
@@ -1114,9 +1131,16 @@ def kept_reading(slot, compute):
             running.set()
 
 
+@dataclass
+class _WorkbookAttempt:
+    """Only its waiters retain a failed attempt. They follow the same retry, even if it already finished."""
+    outcome: Future = field(default_factory=Future)
+    retry: _WorkbookAttempt | None = None
+
+
 _WORKBOOKS: OrderedDict = OrderedDict()      # workbook identity -> (its preparation, its cells), oldest use first
 _WORKBOOKS_LOCK = threading.Lock()
-_PREPARING: dict[str, threading.Event] = {}     # workbook identity -> set when its preparation in progress ends
+_PREPARING: dict[str, _WorkbookAttempt] = {}     # identity -> in-flight preparation
 _GRID_KEYS: OrderedDict = OrderedDict()     # ids of a request's grids -> (those grids, identity, cells)
 _GRID_KEYS_LOCK = threading.Lock()
 GRID_KEYS_KEPT = 64
@@ -1135,10 +1159,12 @@ def workbook_key(tabs):
     key = hashlib.sha256(json.dumps(tabs, default=str, ensure_ascii=False,
                                     separators=(",", ":")).encode("utf-8")).hexdigest()
     cells = sum(len(row) for tab in tabs for row in tab.get("rows") or ())
-    with _GRID_KEYS_LOCK:
-        _GRID_KEYS[ids] = (tabs, key, cells)
-        while len(_GRID_KEYS) > GRID_KEYS_KEPT:
-            _GRID_KEYS.popitem(last=False)
+    # Entries retain the grids themselves. A count limit alone pinned up to 64 large uploads.
+    if cells <= WORKBOOK_CACHE_CELLS:
+        with _GRID_KEYS_LOCK:
+            _GRID_KEYS[ids] = (tabs, key, cells)
+            while len(_GRID_KEYS) > GRID_KEYS_KEPT or sum(entry[2] for entry in _GRID_KEYS.values()) > WORKBOOK_CACHE_CELLS:
+                _GRID_KEYS.popitem(last=False)
     return key, cells
 
 
@@ -1147,34 +1173,58 @@ def prepared_workbook(tables, conversation=None):
     the tables' order, each the table's grid (engine/tables.py table_grid). Prepared once per content
     (engine/program/answer.py prepare) and kept, least recently used first out, while ``WORKBOOK_CACHE_CELLS`` hold.
     One preparation of a workbook runs at a time: a request that finds it in progress (a synced sheet's background
-    preparation, prepare_sheets) waits and reads it, and prepares it itself only when it was not kept (it failed, or
-    the workbook is past the cache). Raises LLMUnavailable when the preparation's Decisions call fails.
+    preparation, prepare_sheets) reads its result even when too large for the cache. Only a failed preparation
+    leaves the waiter to try again. A request keeps its last workbook through its own operations. Raises
+    LLMUnavailable when the preparation's Decisions call fails.
 
     In a conversation (``conversation``, else a served request's: engine/deterministic/context.py) a workbook of
     WORKBOOK_STORED_CELLS cells or more is also kept in chat.prepared_table (``WORKBOOK_FORMAT``): another instance reads
     it there, or waits for the one computing it (``claim``) and reads it then, instead of preparing it again."""
+    tabs = tuple(table["grid"] for table in tables)
+    database = current_database()
+    held = database._workbook if database is not None else None
+    if held is not None:
+        previous, pair = held
+        if len(previous) == len(tabs) and all(a is b for a, b in zip(previous, tabs)):
+            return pair
+    key, cells = workbook_key(tabs)
+    pair = key, _prepare_content(key, cells, tabs, conversation)
+    if database is not None:
+        database._workbook = tabs, pair
+    return pair
+
+
+def _prepare_content(key, cells, tabs, conversation):
+    """Read or prepare one content identity, sharing a successful result directly with concurrent waiters."""
     from engine.program.answer import prepare
     from engine.sheet import workbook_from_json
-    tabs = [table["grid"] for table in tables]
-    key, cells = workbook_key(tabs)
     if cells < WORKBOOK_STORED_CELLS:
         conversation = None
     elif conversation is None:
         from engine.deterministic.context import current_analysis_context
         context = current_analysis_context()
         conversation = context.conversation_id if context is not None else None
+    failed = None
     while True:
         with _WORKBOOKS_LOCK:
             held = _WORKBOOKS.get(key)
             if held is not None:
                 _WORKBOOKS.move_to_end(key)
-                return key, held[0]
-            in_progress = _PREPARING.get(key)
-            if in_progress is None:
-                _PREPARING[key] = threading.Event()
+                return held[0]
+            attempt = (failed.retry if failed else None) or _PREPARING.get(key)
+            leader = attempt is None
+            if leader:
+                attempt = _PREPARING[key] = _WorkbookAttempt()
+            if failed is not None:
+                failed.retry = attempt
+            if leader:
                 break
-        with request_timing.span("prepare_workbook_wait"):     # one preparation per workbook at a time: read its result
-            in_progress.wait()
+        with request_timing.span("prepare_workbook_wait"):
+            result = attempt.outcome.result()
+            if result is not None:
+                return result
+            failed = attempt
+    completed = None
     try:
         record, version = workbook_record_key(key), workbook_version()
         prepared = _stored_workbook(conversation, record, version)
@@ -1187,16 +1237,19 @@ def prepared_workbook(tables, conversation=None):
                     before = unanswered()
                     if _prepared_before(key):         # this content prepared again in this process: the cache let it go
                         request_timing.count("prepare_workbook_again")
-                    with request_timing.span("prepare_workbook"):
+                    from contextlib import nullcontext
+                    guard = _LARGE_BUILD if cells > WORKBOOK_CACHE_CELLS else nullcontext()
+                    with guard, request_timing.span("prepare_workbook"):
                         prepared = prepare(workbook_from_json({"name": "", "tabs": tabs}))
                     if conversation and unanswered() == before:
                         ready = prepared
                         held.then(lambda: _store_workbook(conversation, record, version, ready))
         _keep_workbook(key, prepared, cells)
+        completed = prepared
+        return prepared
     finally:
         with _WORKBOOKS_LOCK:
-            _PREPARING.pop(key).set()
-    return key, prepared
+            _PREPARING.pop(key).outcome.set_result(completed)
 
 
 _PREPARED_KEYS: OrderedDict = OrderedDict()   # the identities of the workbooks this process prepared, the latest last

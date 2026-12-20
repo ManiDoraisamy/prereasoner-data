@@ -257,6 +257,31 @@ test('an upload larger than the browser session store is the one analyzed, not t
     Boolean(sessionStorage.getItem('pr_world_tables:idb'))])).toEqual([['big'],null,true]);
 });
 
+test('the analysis page syncs a compressed edit with the same source and question',async({page})=>{
+  await mockAuth(page);
+  let request;
+  await page.route('**/api/conversation/sync',async route=>{
+    request=route.request();
+    await route.fulfill({json:{conversation_id:'c_0123456789abcdef0123456789abcdef',source_hash:'a'.repeat(64),changed:true}});
+  });
+  await page.goto('/');
+  await expect(page.locator('#chips .nm')).toHaveText(['orders']);
+  await page.getByRole('button',{name:'Ask',exact:true}).click();
+  await page.waitForFunction(()=>typeof syncSheets==='function' && typeof SHEETS!=='undefined' && !!document.querySelector('.convmsg'));
+  const sent=await page.evaluate(async()=>{
+    globalThis.UPLOAD_LIMITS={...globalThis.UPLOAD_LIMITS,requestBytes:1024};
+    const data='id,note\n1,'+'ü'.repeat(4096);
+    SHEETS.splice(0,SHEETS.length,{name:'edited',data});
+    await syncSheets('token','','edited totals','edited');
+    return data;
+  });
+  expect(request.headers()['content-encoding']).toBe('gzip');
+  const bytes=request.postDataBuffer();
+  expect(bytes.length).toBeLessThanOrEqual(1024);
+  expect(JSON.parse(require('node:zlib').gunzipSync(bytes).toString())).toMatchObject({
+    question:'edited totals',tables:[{name:'edited',data:sent}]});
+});
+
 const firebaseApp='export function initializeApp(){return {}}';
 const firebaseAuth=`
   const currentUser={displayName:'Test User',email:'test@example.com'};
@@ -1478,9 +1503,13 @@ for(const leaving of ['New chat','Sign out','storage full'])test('an edit kept f
   await page.goto('/reason/'+OPENED);
   await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
   const kept=()=>page.evaluate(()=>sessionStorage.getItem('pr_input_edits_of'));
-  const held=()=>page.evaluate(()=>sessionStorage.getItem('pr_input_edits')||sessionStorage.getItem('pr_input_edits:idb'));
+  const held=()=>page.evaluate(id=>{
+    const key='pr_input_edits:local-dev '+id;
+    return sessionStorage.getItem(key)||sessionStorage.getItem(key+':idb');
+  },OPENED);
   await editSource(page,'55');
   await expect.poll(kept).toBe('local-dev '+OPENED);
+  expect(await held()).toBeTruthy();
   if(leaving==='storage full'){
     // past the tab's storage the edit stays on the page and the record goes: a reload never draws an older edit
     await page.evaluate(()=>{ SHEET_HANDOFF.put=async()=>{ const e=new Error('quota'); e.name='QuotaExceededError'; throw e; }; });
@@ -1617,6 +1646,9 @@ for(const outcome of ['answers','fails','errors','answered in another tab first'
     await expect(turn.locator('.turn-answer')).toContainText('180');
     await expect(turn.locator('.turn-check')).toHaveClass(/check-likely_correct/);
     await expect(page.locator('.wb.result tbody')).toContainText('180');
+    await turn.locator('.turn-check summary').click();
+    await expect(turn.locator('.checkfirst')).toContainText('First answer: 2');
+    await expect(turn.locator('.turn-check .analysislink')).toBeVisible();
   }else if(outcome==='answered in another tab first'){
     await expect(turn.locator('.turn-answer')).toContainText('190');
     await expect(turn.locator('.turn-answer')).not.toContainText('180');
@@ -2085,4 +2117,109 @@ test('durable history restores 122 replies twice from the server with no snapsho
     expect(history).toEqual(turns.flatMap(t=>[t.question,t.reply]));
     expect(posts).toEqual([]);
   }
+});
+
+for(const journey of ['immediate','after-save','switch','undo-fast'])test('input draft '+journey,async({page})=>{
+  await mockAuth(page);
+  await storedConversations(page);
+  await page.goto('/reason/'+OPENED);
+  const loaded=async()=>expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+  await loaded();
+  const amount=()=>page.evaluate(()=>String((BOOK.find(s=>s.cls==='input').rows[0]||[])[0]));
+  const original=await amount();
+  await editSource(page,'55');
+  expect(await amount()).toBe('55');
+  if(journey!=='immediate')await editKept(page);
+  if(journey==='undo-fast'){
+    await page.keyboard.press('Control+z');
+    await expect.poll(amount).toBe(original);
+  }
+  const persisted=await page.evaluate(()=>!!sessionStorage.getItem('pr_input_edits_of'));
+  if(journey==='switch'){
+    await page.goto('/reason/'+CHANGED);await loaded();
+    await expect.poll(amount).toBe('12');
+    await page.goBack();
+  } else await page.reload();
+  await loaded();
+  await page.waitForTimeout(500);
+  const result={journey,original,persisted,after:await amount(),dirty:await page.evaluate(()=>EDITED)};
+  expect(result.after).toBe(journey==='undo-fast'?original:'55');
+});
+for(const timing of ['before-upload','between-upload-and-ask'])test('independent edits '+timing,async({page})=>{
+  await mockAuth(page,'1');
+  const {uploads,statuses}=await askedOnce(page);
+  await editedAmount(page,'5'); await editKept(page);
+  const tierAfterSync=timing==='between-upload-and-ask'?otherTier(uploads[0].tables.map(t=>t.name==='orders'?{...t,data:t.data.replace(',GBP,118\n',',GBP,5\n')}:t)):otherTier(uploads[0].tables);
+  const discount=state=>state.source.tables.find(t=>t.name==='tier').data.includes('Bronze,3,0,7,')?7:5;
+  expect(discount({source:{tables:tierAfterSync}})).toBe(7);
+  const data=timing==='before-upload'?{replaceSource:{tables:tierAfterSync},stale:true}:{syncBeforeAsk:{tables:tierAfterSync}};
+  await page.request.post('/__state',{data});
+  if(timing==='before-upload')expect(discount(await storeNow(page))).toBe(7);
+  await page.locator('#chatq').fill('only Paris');
+  await page.getByRole('button',{name:'Send'}).click();
+  await expect(page.locator('.turn-answer').last()).toContainText('The Paris total is 120.');
+  const after=await storeNow(page);
+  const result={timing,statuses,posted:uploads.length,localAmountKept:storedOrders(after).includes(',GBP,5\n'),otherTabBefore:7,after:discount(after)};
+  expect(result.localAmountKept).toBe(true);
+  expect(result.after).toBe(7);
+  expect(await bronzeDiscount(page)).toBe('7');
+  expect(await firstAmount(page)).toBe('5');
+});
+test('failed upload keeps local edit',async({page})=>{
+  await mockAuth(page,'1');
+  await askedOnce(page);
+  await editedAmount(page,'5'); await editKept(page);
+  let failed=0;
+  await page.route('**/api/conversation/sync',route=>{failed++;return route.fulfill({status:503,json:{error:'test outage'}})});
+  await page.locator('#syncstate').click();
+  await expect.poll(()=>failed).toBeGreaterThan(0);
+  await page.waitForTimeout(500);
+  const before=await firstAmount(page),draft=await page.evaluate(()=>!!sessionStorage.getItem(SS.EDITS_OF));
+  await page.unroute('**/api/conversation/sync');
+  await page.reload();
+  await expect.poll(()=>page.evaluate(()=>BOOK.some(s=>s.cls==='input'&&s.name==='orders'))).toBe(true);
+  await page.waitForTimeout(550);
+  const result={journey:'failed-upload',failed,before,draft,after:await firstAmount(page),dirty:await page.evaluate(()=>EDITED)};
+  expect(result.before).toBe('5');
+  expect(result.draft).toBe(true);
+  expect(result.after).toBe('5');
+  expect(result.dirty).toBe(true);
+  await page.locator('#syncstate').click();
+  await expect.poll(async()=>storedOrders(await storeNow(page))).toContain(',GBP,5\n');
+  await expect.poll(()=>page.evaluate(()=>sessionStorage.getItem(SS.EDITS_OF))).toBe(null);
+});
+
+test('declining a conflicting overwrite keeps the other writer and the local draft',async({page})=>{
+  await mockAuth(page,'1');
+  const {uploads}=await askedOnce(page);
+  await editedAmount(page,'5');
+  await page.request.post('/__state',{data:{syncBeforeAsk:{tables:elsewhere(uploads[0].tables)}}});
+  await page.locator('#chatq').fill('only Paris');
+  await page.locator('#chatsend').click();
+  await expect(page.locator('.failbox')).toContainText('218 there, 5 here');
+  await expect(page.locator('.failbox')).toContainText('Recalculate');
+  await expect.poll(()=>page.evaluate(()=>EDITED&&!!FAILMSG)).toBe(true);
+  expect(storedOrders(await storeNow(page))).toContain(',GBP,218\n');
+  expect(await firstAmount(page)).toBe('5');
+  await page.reload();
+  await expect.poll(()=>firstAmount(page)).toBe('5');
+  expect(await page.evaluate(()=>EDITED)).toBe(true);
+});
+
+test('an edit already in this tab before the upgrade keeps its owner across a chat switch',async({page})=>{
+  await mockAuth(page);
+  await storedConversations(page);
+  await page.addInitScript(id=>{
+    if(sessionStorage.getItem('seeded'))return;
+    sessionStorage.setItem('seeded','1');
+    sessionStorage.setItem('pr_input_edits_of','local-dev '+id);
+    sessionStorage.setItem('pr_input_edits',JSON.stringify([{si:0,name:'payments',data:'amount\n4242'}]));
+  },OPENED);
+  for(const [id,value] of [[CHANGED,'12'],[OPENED,'4242']]){
+    await page.goto('/reason/'+id);
+    await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+    await expect.poll(()=>page.evaluate(()=>String(BOOK.find(s=>s.cls==='input').rows[0][0])),
+                      {timeout:3000}).toBe(value);
+  }
+  expect(await page.evaluate(()=>sessionStorage.getItem('pr_input_edits'))).toBeNull();
 });

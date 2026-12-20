@@ -16,11 +16,11 @@ from typing import Callable, Mapping, Sequence
 
 from engine.program.catalog import Catalog, CatalogTable
 from engine.program.index import Atom, TableIndex, index_of
-from engine.program.semantics import fold
-from engine.program.language import (SUMMED_IN, Absent, Between, Words, Across, Agg, Taken, addresses_printed, shows_its_choice, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, answer_type_of, is_sound, measure_columns, measure_coordinates, peers_name, period_from_name, shown_together, Stated, STATED_POWERS)
-from engine.program.names import (BETWEEN, CELL_AGGREGATES, FIRST, LAST, ORDER_ENDS, LONGEST_RUN, LOWEST, RUN, SERIES_AGGREGATES, SLOT_ORDER, A_COUNT, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, ANY, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, EVERY, EVERY_COLUMN, GT, IS, LT, NEIGHBOURS, NO, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, AGG, AVG, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, MAX, MIN, MINUS, NE, NUMBER_AGGREGATES, OVER, PLUS, RANK, ROW_OPS, SHOW, SLOT_AGGREGATE,
+from engine.program.semantics import fold, header_numbers, number_text
+from engine.program.language import (SUMMED_IN, Absent, Between, Words, Across, ComparedCells, Agg, Taken, addresses_printed, shows_its_choice, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, answer_type_of, is_sound, measure_columns, measure_coordinates, peers_name, period_from_name, shown_together, Stated, STATED_POWERS)
+from engine.program.names import (GE, LE, BETWEEN, CELL_AGGREGATES, FIRST, LAST, ORDER_ENDS, LONGEST_RUN, LOWEST, RUN, SERIES_AGGREGATES, SLOT_ORDER, A_COUNT, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, ANY, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, EVERY, EVERY_COLUMN, GT, IS, LT, NEIGHBOURS, NO, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, AGG, AVG, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, MAX, MIN, MINUS, NE, NUMBER_AGGREGATES, OVER, PLUS, RANK, ROW_OPS, SHOW, SLOT_AGGREGATE,
                                   SLOT_ANSWER_TYPE, SLOT_BLANK, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_COMPARISON, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_DIRECTION, SLOT_ENTITY, SLOT_FILTER, SLOT_FORM, SLOT_KEY, SLOT_LINE, SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION,
-                                  SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, SUM, TIMES, BREAKDOWN_GRAINS, GRAIN_CALENDAR_MONTH, GRAIN_YEAR, PERCENT_OP, contains_parts, coordinate, slot_of, SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED, MANY_NAMED, SLOT_TIE)
+                                  SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, SLOT_GRAIN, STATED_BY_SIZE, SUM, TIMES, BREAKDOWN_GRAINS, GRAIN_CALENDAR_MONTH, GRAIN_YEAR, PERCENT_OP, contains_parts, coordinate, slot_of, SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED, MANY_NAMED, PAIR_NAMED, SLOT_TIE)
 from engine.program.scoring import DEFAULT_WEIGHTS, Reading, ScoredProgram, Weights, score_program
 from engine.sheet.names import P_RANGE, PRINTED_ROLES
 
@@ -311,6 +311,9 @@ class _Frame:
     base: float
     slots: tuple
     build: Callable[[tuple], Program | None]
+    partition: tuple[str, ...] = ()  # evidence for a total bound by its section and exact interval
+    incomplete: tuple[InSection, Compare] | None = None  # an equivalent-looking predicate with a different extent
+    complete: bool = False   # independently bound by the question's explicit roles
 
 
 @dataclass(frozen=True, slots=True)
@@ -320,6 +323,8 @@ class Decoded:
     candidates: int
     frames: int
     pops: int
+    enumerated: tuple[Program, ...] = ()
+    supported: tuple[tuple[Program, str], ...] = ()
 
 
 class Decoder:
@@ -337,18 +342,24 @@ class Decoder:
 
     def decode(self, reading: Reading, *, k: int = 50, weights: Weights = DEFAULT_WEIGHTS) -> Decoded:
         """The top k programs, best first, each scored and its contributions named."""
-        programs, candidates, frames, pops = self.enumerate(reading, k=k, weights=weights)
-        scored = [score_program(program, reading, self.catalog, weights) for program in programs]
+        bound: dict[Program, tuple[str, ...]] = {}
+        supported = []
+        programs, candidates, frames, pops = self.enumerate(reading, k=k, weights=weights, bound=bound,
+                                                          supported=supported)
+        scored = [score_program(program, reading, self.catalog, weights, evidence=bound.get(program)) for program in programs]
         order = sorted(range(len(scored)), key=lambda at: (round(-scored[at].score, _ROUND), len(scored[at].contributions), at))
-        return Decoded(_one_of_each_twin(tuple(scored[at] for at in order)), candidates, frames, pops)
+        return Decoded(_one_of_each_twin(tuple(scored[at] for at in order)), candidates, frames, pops, tuple(programs), tuple(supported))
 
-    def enumerate(self, reading: Reading, *, k: int = 50, weights: Weights = DEFAULT_WEIGHTS) -> tuple[list[Program], int, int, int]:
+    def enumerate(self, reading: Reading, *, k: int = 50, weights: Weights = DEFAULT_WEIGHTS,
+                  bound: dict[Program, tuple[str, ...]] | None = None, supported=None) -> tuple[list[Program], int, int, int]:
         """The search alone: programs in the order the frames give them, the size of the kept space, the frames, the tuples popped."""
         search = _Search(self, reading, weights)
         frames: list[_Frame] = []
         for table in search.linked_tables():
             frames.extend(search.table_frames(table))
         frames.extend(search.cross_table_frames())
+        if supported is not None:
+            supported.extend(search.supported)
         # a figure the question asks stated in a unit or rounded: each frame again, its one-number programs stated so,
         # scored by the coordinates that ask it; only where the order call's questions read one
         plain = list(frames)
@@ -362,12 +373,13 @@ class Decoder:
         # groups breaks its ties by it (_tie_broken); only where the order call's question reads one
         tie = search.tie_order()
         if tie is not None:
-            frames = [_Frame(frame.base, frame.slots, lambda options, b=frame.build, t=tie: _tie_broken(b(options), t)) for frame in frames]
+            frames = [replace(frame, build=lambda options, b=frame.build, t=tie: _tie_broken(b(options), t)) for frame in frames]
         # a fall asked by its size: where the reading holds it above zero (the order call's question, closed.SIZE_QUESTION),
         # every program of one number states it by its size, in place of the figure as written (_by_its_size)
         if search.s(coordinate(SLOT_SIZE, STATED_BY_SIZE)) > 0:
-            frames = [_Frame(frame.base, frame.slots, lambda options, b=frame.build: _by_its_size(b(options), self.indexes)) for frame in frames]
-        return _best(frames, k, self.policy, lambda program: _without_held_places(program, self.indexes))
+            frames = [replace(frame, build=lambda options, b=frame.build: _by_its_size(b(options), self.indexes)) for frame in frames]
+        return _best(frames, k, self.policy, lambda program: _without_held_places(program, self.indexes), bound,
+                     search.resolve_addition)
 
 
 def _without_held_places(program: Program, indexes: Mapping[str, TableIndex]) -> Program:
@@ -387,6 +399,10 @@ def _without_held_places(program: Program, indexes: Mapping[str, TableIndex]) ->
             return replace(program, left=_without_held_places(program.left, indexes), right=_without_held_places(program.right, indexes))
         if isinstance(program, Check):
             return replace(program, left=_without_held_places(program.left, indexes), right=None if program.right is None else _without_held_places(program.right, indexes))
+        # For a distinct ranking, min and max of the grouping value are the same value.
+        # This is only the equality key. _best retains the higher scoring original.
+        if isinstance(program, Rank) and program.distinct_values and program.function == MIN:
+            program = replace(program, function=MAX)
         where = program.where
         if len(where) < 2 or not any(isinstance(condition, (InSection, OnLine)) for condition in where):
             return program
@@ -460,7 +476,9 @@ def _bound(frame: _Frame, indices: tuple[int, ...]) -> float | None:
     return total
 
 
-def _best(frames: list[_Frame], k: int, policy: Policy, reading_of: Callable[[Program], Program] | None = None) -> tuple[list[Program], int, int, int]:
+def _best(frames: list[_Frame], k: int, policy: Policy, reading_of: Callable[[Program], Program] | None = None,
+          bindings: dict[Program, tuple[str, ...]] | None = None,
+          resolve_addition: Callable | None = None) -> tuple[list[Program], int, int, int]:
     """The k best programs of the frames, best first. ``reading_of`` gives the one reading two programs may both state
     (_without_held_places): only the first of them is listed."""
     heap: list[tuple[float, int, tuple[int, ...]]] = []
@@ -478,6 +496,29 @@ def _best(frames: list[_Frame], k: int, policy: Policy, reading_of: Callable[[Pr
     visited: set[tuple[int, tuple[int, ...]]] = set()
     seen: set[Program] = set()
     out: list[Program] = []
+    # A unique, fully bound partition needs no product search. Reserve one of the k verification slots
+    # before partial combinations can displace it. The ordinary scoring, verifier and choice still apply.
+    incomplete = None
+    total = None
+    bound_totals = [frame for frame in frames if frame.partition]
+    if k > 0 and len(bound_totals) == 1:
+        total = bound_totals[0].build(())
+        if total is not None and is_sound(total):
+            seen.add(total)
+            if reading_of is not None:
+                seen.add(reading_of(total))
+            if bindings is not None:
+                bindings[total] = bound_totals[0].partition
+            incomplete = bound_totals[0].incomplete
+            out.append(total)
+    completed = [frame for frame in frames if frame.complete]
+    if len(completed) == 1 and len(out) < k:
+        intended = completed[0].build(())
+        if intended is not None and intended not in seen and is_sound(intended):
+            shown = reading_of(intended) if reading_of else intended
+            if shown not in seen:
+                out.append(intended)
+                seen.update((intended, shown))
     pops = 0
     while heap and len(out) < k and pops < policy.max_pops:
         negative, at, indices = heapq.heappop(heap)
@@ -500,6 +541,18 @@ def _best(frames: list[_Frame], k: int, policy: Policy, reading_of: Callable[[Pr
         if program is None or program in seen or not is_sound(program):
             continue
         seen.add(program)
+        if resolve_addition and isinstance(program, (Stated, Calc)):
+            resolved = resolve_addition(program, total, incomplete)
+            if resolved != program:
+                if resolved in seen or not is_sound(resolved):
+                    continue
+                program = resolved
+                seen.add(program)
+        if incomplete and isinstance(program, (Show, Agg, Breakdown, Rank)):
+            # An ordinary numeric comparison silently drops text bins like "4 to 9".
+            # Only reject precisely the proven short read in the very same section.
+            if len(program.where) == 2 and all(condition in program.where for condition in incomplete):
+                continue
         if reading_of is not None:
             reading = reading_of(program)
             if reading != program and reading in seen:
@@ -525,6 +578,7 @@ class _Search:
 
     def __init__(self, decoder: Decoder, reading: Reading, weights: Weights):
         self.decoder = decoder
+        self.supported = []
         self.reading = reading
         self.weights = weights
         self.policy = decoder.policy
@@ -591,7 +645,7 @@ class _Search:
         return out
 
     def one_of_atoms(self, table: CatalogTable, index: TableIndex) -> list[Atom]:
-        """"Germany or France", "1994 or 2009": a column whose values the reading scores positively, two or more of them,
+        """"Germany or France", "1994 or 2009": a column’s likeliest values, two or more of them,
         kept as one condition; each pair of its three likeliest values, and, where it holds three or more, all of them
         together, up to NAMED_VALUES_MOST ("the Senate's salaries across Collin, Dallas and Denton counties", "coal,
         petroleum liquids, petroleum coke and natural gas": the reading's set question reads up to NAMED_VALUES_MOST values
@@ -613,7 +667,11 @@ class _Search:
         stated: dict[int, list[str | float]] = {}
         known: dict[tuple[int, bool], set] = {}      # (column, whether numbers) -> the values stated so far, as they are compared
         many = self.s(coordinate(SLOT_NAMED, MANY_NAMED)) > 0
-        for name in sorted(self.positive(SLOT_VALUE), key=lambda name: (round(-self.s(name), _ROUND), name)):
+        # A weak member is eligible only with its named partner.
+        grounded: dict[int, list[str | float]] = {}
+        alternatives = [name for name in self.by_slot.get(SLOT_VALUE, ())
+                        if self.s(name) > 0 or self.s(coordinate(SLOT_NAMED, PAIR_NAMED, name)) > 0]
+        for name in sorted(alternatives, key=lambda name: (round(-self.s(name), _ROUND), name)):
             body = name.split(":", 1)[1]
             if not body.startswith(prefix):
                 continue
@@ -629,19 +687,26 @@ class _Search:
             seen = known.setdefault((position, isinstance(held, float)), set())
             if compared not in seen:
                 seen.add(compared)
-                stated.setdefault(position, []).append(held)
+                if self.s(coordinate(SLOT_NAMED, PAIR_NAMED, name)) > 0:
+                    grounded.setdefault(position, []).append(held)
+                if self.s(name) > 0:
+                    stated.setdefault(position, []).append(held)
         out = []
-        for position, values in sorted(stated.items()):
+        for position in sorted(stated.keys() | grounded.keys()):
+            values = stated.get(position, [])
             for kind in (str, float):
                 named = [value for value in values if isinstance(value, kind)]
                 top = named[:3]
-                for i in range(len(top)):
-                    for j in range(i + 1, len(top)):
-                        pair = tuple(sorted((top[i], top[j]), key=fold if kind is str else None))
-                        numbers = [_number_or_none(str(value)) for value in pair]
-                        if None not in numbers and tuple(sorted(numbers)) in ranges:
-                            continue
-                        out.append(index.atom_of(OneOf(Col(table.id, position), pair), position))
+                pairs = [(value, other) for i, value in enumerate(top) for other in top[i + 1:]]
+                explicit = [value for value in grounded.get(position, ()) if isinstance(value, kind)]
+                if len(explicit) == 2 and not all(value in top for value in explicit):
+                    pairs.append(tuple(explicit))
+                for members in pairs:
+                    pair = tuple(sorted(members, key=fold if kind is str else None))
+                    numbers = [_number_or_none(str(value)) for value in pair]
+                    if None not in numbers and tuple(sorted(numbers)) in ranges:
+                        continue
+                    out.append(index.atom_of(OneOf(Col(table.id, position), pair), position))
                 # not a column of dates or of figures: "April through June" is a period and "under 46:58" a comparison,
                 # each read by its own condition; their values named one by one are examples, NAMED_VALUES_MOST at most
                 # and only where the reading's count of the values the question names is three or more (named:many):
@@ -649,6 +714,490 @@ class _Search:
                 if len(named) >= 3 and many and position not in index.date_columns and position not in index.number_columns:
                     out.append(index.atom_of(OneOf(Col(table.id, position), tuple(sorted(named[:NAMED_VALUES_MOST], key=fold if kind is str else None))), position))
         return out
+
+    def resolve_addition(self, program, partition, incomplete=None):
+        """One requested population should contribute each source row once.
+        Require a whole-bin proof or a supported union. Never rewrite deliberate
+        repeated arithmetic, different measures, ratios, differences or weights."""
+        figure = program.figure if isinstance(program, Stated) else program
+        if not isinstance(figure, Calc) or figure.op != PLUS or not isinstance(figure.left, Agg):
+            return program
+        a, b = figure.left, figure.right
+        if not isinstance(b, Agg) or a == b or a.table != b.table:
+            return program
+        index = self.decoder.indexes[a.table]
+        masks = index.additive_scopes(figure)
+        if masks is None:
+            return program
+        left, right = masks
+        if not (left & right):
+            return program
+        union = left | right
+        intent = self.reading.intent
+        if intent.role(SLOT_FORM) == CALC and intent.role(SLOT_CALC_OP) == PLUS:
+            return program
+        resolved = None
+        same_measure = (partition is not None and partition.table == a.table
+                        and partition.measure == a.measure and partition.function == a.function)
+        if left == right:
+            # Two distinct predicates can read the same truncated interval. Only
+            # repair the precise short comparison certified by the partition,
+            # paired with a label set carrying bins absent from this section.
+            if (not same_measure or not incomplete or SLOT_CALC_OP not in intent.excluded
+                    or intent.role(SLOT_FORM) not in (SHOW, AGG)):
+                return program
+            complete = index.population(partition)
+            if not complete or (union & complete) != union or union == complete:
+                return program
+            section, values = partition.where
+            for simple, listed in ((a, b), (b, a)):
+                if len(simple.where) != 2 or set(simple.where) != set(incomplete):
+                    continue
+                if len(listed.where) != 2 or section not in listed.where:
+                    continue
+                other = next((c for c in listed.where if isinstance(c, OneOf)), None)
+                if (other is not None and other.column == values.column and not other.numbers
+                        and any(not (index.mask(Equals(other.column, v)) & index.mask(section) & index.table.data_mask)
+                                for v in other.values)):
+                    return replace(program, figure=partition) if isinstance(program, Stated) else partition
+            return program
+        if same_measure and index.population(partition) == union:
+            # All three readings must refer to the same section. Matching numbers
+            # or equal cardinalities alone cannot certify the interval.
+            section, values = partition.where
+            if all(section in operand.where and len(operand.where) == 2 and
+                   any(isinstance(c, (OneOf, Equals, Compare, Between)) and c.column == values.column
+                       for c in operand.where) for operand in (a, b)):
+                resolved = partition
+        if resolved is None and intent.role(SLOT_FORM) == AGG and intent.role(SLOT_AGGREGATE) == a.function:
+            from engine.program.language import condition_coordinates
+            common = tuple(c for c in a.where if c in b.where)
+            rest = [tuple(c for c in operand.where if c not in common) for operand in (a, b)]
+            if not all(len(terms) == 1 and isinstance(terms[0], (Equals, OneOf)) for terms in rest):
+                return program
+            x, y = (terms[0] for terms in rest)
+            if x.column != y.column or x.stated or y.stated:
+                return program
+            values = [v for c in (x, y) for v in (c.values if isinstance(c, OneOf) else (c.value,))]
+            if len({isinstance(v, str) for v in values}) != 1:
+                return program
+            members = tuple(sorted({fold(v) if isinstance(v, str) else v for v in values}))
+            if not 2 <= len(members) <= NAMED_VALUES_MOST:
+                return program
+            named = OneOf(x.column, members)
+            required = {n for n in intent.members(SLOT_VALUE) if n.startswith(f"{SLOT_VALUE}:{x.column.name}=")}
+            if set(condition_coordinates(named)[1:]) != required:
+                return program
+            required_values = set(intent.members(SLOT_VALUE))
+            if not required_values.issubset({term for c in (*common, named) for term in condition_coordinates(c)}):
+                return program
+            merged = replace(a, where=(*common, index.atom_of(named, x.column.position).condition))
+            if index.population(merged) == union:
+                resolved = merged
+        if resolved is None:
+            return program
+        return replace(program, figure=resolved) if isinstance(program, Stated) else resolved
+
+    def _anchor(self, table, index, column, value):
+        """One exact text label on this source, including a family column that
+        maps back to exactly one physical member column."""
+        candidates = []
+        for p in range(len(table.table.columns)):
+            col = table.col(p)
+            if col.name != column and (column, col.name) not in self.reading.aliases:
+                continue
+            if self.s(coordinate(SLOT_VALUE, col.name, value)) <= 0:
+                continue
+            atom = index.stated(Equals(col, value))
+            if index.mask(atom) & (table.all_mask if atom.stated else table.data_mask):
+                candidates.append(atom)
+        return candidates[0] if len(candidates) == 1 else None
+
+    def _code_scope(self, table, index):
+        """A short category mentioned across sheets and supported by longer
+        descriptive text on a subset of its rows. Never expand a substring
+        spanning multiple codes, a unique identifier, or an arbitrary initial."""
+        candidates = set()
+        exact = self.positive(SLOT_VALUE)
+        for name in exact:
+            key, _, value = name.partition(":")[2].partition("=")
+            if not key.startswith(table.id + ".") or not (2 <= len(value) <= 4 and value.isalpha()):
+                continue
+            col = next((table.col(p) for p in range(len(table.table.columns)) if table.col(p).name == key), None)
+            if col is None or any(n != name and n.startswith(f"{SLOT_VALUE}:{key}=") for n in exact):
+                continue
+            matches = index.mask(Equals(col, value)) & table.data_mask
+            if matches.bit_count() < 2 or matches == table.data_mask:
+                continue
+            # A second physical source with the same field must independently
+            # support this exact code. A family alias is not another witness.
+            from engine.program.catalog import KIND_TABLE
+            label = fold(table.columns[col.position].name)
+            if not label or not any(
+                other.kind == KIND_TABLE and other.tab != table.tab
+                and any(fold(c.name) == label and coordinate(SLOT_VALUE, other.col(c.position).name, value) in exact
+                        for c in other.table.columns)
+                for other in self.decoder.catalog.tables):
+                continue
+            for term in self.positive(SLOT_CONTAINS):
+                field, text, anchor = contains_parts(term)
+                if len(text) <= len(value) or not fold(text).startswith(value):
+                    continue
+                for p in range(len(table.table.columns)):
+                    if p == col.position or table.col(p).name != field:
+                        continue
+                    subset = index.mask(Contains(table.col(p), text, anchor)) & table.data_mask
+                    if subset and subset != matches and (subset & matches) == subset:
+                        candidates.add(Equals(col, value))
+        return next(iter(candidates)) if len(candidates) == 1 else None
+
+    def _physical_binding(self, table, index, complete):
+        """Resolve constraints that require workbook evidence in addition to the
+        slot winners. Each proof supplies one whole executable program or none."""
+        intent = self.reading.intent
+        role = intent.role
+        if role(SLOT_TABLE) != table.id or table.adds_twice:
+            return None
+        form, function = role(SLOT_FORM), role(SLOT_AGGREGATE)
+        if (isinstance(complete, Rank) and complete.function == SUM and complete.entity == ENTITY_GROUP
+                and complete.grain is None and isinstance(complete.measure, Col)
+                and isinstance(complete.key, Col) and len(complete.where) == 1
+                and isinstance(complete.where[0], Equals) and complete.count > 1):
+            # Probe the entire printed slice, including peer subtotals. Only
+            # carry that scope to execution if the same slice reconciles.
+            level = replace(complete.where[0], stated=True)
+            total = index.covering_group(complete.key, complete.measure, (level,))
+            if total and not self.nth_ways() and not self.tie_order():
+                return replace(complete, where=(level, NotEquals(complete.key, total))), "group_total"
+        if form == CHECK and role(SLOT_QUANTIFIER) == ANY and self.reading.base_threshold is not None:
+            # Convert one explicit magnitude exactly once against a numeric unit
+            # printed on the measured column. A year heading alone is not a unit.
+            import re
+            from decimal import Decimal
+            comparison = role(SLOT_COMPARISON)
+            expected = MAX if comparison in (GT, GE) else MIN if comparison in (LT, LE) else None
+            section = role(SLOT_SECTION)
+            measure = role(SLOT_MEASURE) or role(SLOT_SHOWN)
+            if not expected or function != expected or not section or not section.startswith(table.id + "="):
+                return None
+            band = InSection(table.id, section.partition("=")[2])
+            for p in index.number_columns:
+                col = table.col(p)
+                if col.name != measure or band.text not in index.bands:
+                    continue
+                header = table.columns[p].name
+                # A cross-tab value can refer to this measure or section only
+                # when the source explicitly names it. Never silently omit a
+                # second entity, and do not rescale rates with a denominator.
+                names = [name.partition("=")[2] for name in intent.members(SLOT_VALUE)]
+                if any(value != band.text and fold(value) not in fold(header) for value in names):
+                    continue
+                if "%" in header or "/" in header or re.search(r"\bper\b", header, re.I):
+                    continue
+                units = re.findall(r"(?<![\d.,])1(?:,000){1,4}(?![\d,])", header)
+                if len(units) != 1 or (index.mask(band) & table.data_mask).bit_count() < 2:
+                    continue
+                size = int(units[0].replace(",", ""))
+                threshold = float(Decimal(str(self.reading.base_threshold)) / Decimal(size))
+                return Check(VERSUS, Agg(expected, col, table.id, (band,)), op=comparison,
+                             number=threshold), "scaled_comparison"
+        if form != AGG or role(SLOT_SECTION) or role(SLOT_LINE) or role(SLOT_COMPARISON):
+            return None
+        window = dict(self.reading.windows).get(table.id)
+        if window and function in (*CELL_AGGREGATES, SUM) and len(intent.members(SLOT_VALUE)) == 1:
+            owner, _, value = role(SLOT_VALUE).partition("=")
+            anchor = self._anchor(table, index, owner, value)
+            if (anchor and anchor.column.position not in window and all(p in index.number_columns for p in window)
+                    and (not role(SLOT_MEASURE) or role(SLOT_MEASURE) in {table.col(p).name for p in window})):
+                where = (anchor,)
+                if _kept_lines(index, table, where) == 1:
+                    return Agg(function, Across(tuple(table.col(p) for p in window)), table.id, where,
+                               cells=function != SUM), "period_window"
+        if (not intent.members(SLOT_VALUE) and not window and not role(SLOT_PERIOD) and function in (SUM, AVG)
+                and SLOT_FILTER in intent.excluded and role(SLOT_MEASURE)):
+            col = next((table.col(p) for p in index.number_columns if table.col(p).name == role(SLOT_MEASURE)), None)
+            if col:
+                code = self._code_scope(table, index)
+                if code and code.column != col:
+                    return Agg(function, col, table.id, (code,)), "category_key"
+        return None
+
+    def bound_program(self, table, index, placed):
+        """Compose a complete interpretation before independent slots compete for space.
+        Require a single binding for each named role and never resolve ambiguity by column order.
+        The same AST, scorer, verifier and chooser still decide whether it answers the question.
+        """
+        from engine.program.language import condition_coordinates
+        intent = self.reading.intent
+        role = intent.role
+        single = len(self.decoder.catalog.tables) == 1 and role(SLOT_TABLE) is None and SLOT_TABLE not in intent.excluded
+        if not intent.bindings or not (single or role(SLOT_TABLE) == table.id):
+            return None
+        columns = {col.name: col for col in (table.col(i) for i in range(len(table.columns)))}
+        form, function = role(SLOT_FORM), role(SLOT_AGGREGATE)
+        measure, shown, key = (columns.get(role(slot)) for slot in (SLOT_MEASURE, SLOT_SHOWN, SLOT_KEY))
+        wanted = {name for name, _ in intent.bindings if slot_of(name) in (
+            SLOT_VALUE, SLOT_SECTION, SLOT_PERIOD, SLOT_LINE, SLOT_COMPARISON)}
+        # Calendar dates and number spans can come from the deterministic reader instead of an
+        # offered option. Bind only the unique stated period or a uniquely supported threshold.
+        periods = intent.members(SLOT_PERIOD) or self.positive(SLOT_PERIOD)
+        date_atoms = []
+        if len(periods) == 1:
+            date_atoms = [o.payload.condition for o in placed if isinstance(o.payload.condition, (InPeriod, InYears))
+                          and periods[0] in condition_coordinates(o.payload.condition)]
+            year = periods[0].split(":", 1)[1]
+            if date_atoms:
+                wanted.add(periods[0])
+            elif len(year) == 4 and year.isdigit() and len(index.year_columns) == 1:
+                position = next(iter(index.year_columns))
+                year_value = coordinate(SLOT_VALUE, table.col(position).name, year)
+                if any(isinstance(o.payload.condition, Equals) and year_value in condition_coordinates(o.payload.condition)
+                       for o in placed):
+                    wanted.discard(periods[0])
+                    wanted.add(year_value)
+                else:
+                    return None
+        pair = None
+        if form == CALC and role(SLOT_CALC_OP) in (MINUS, OVER, PLUS):
+            # Two explicitly named siblings. Keep all other predicates common to both sides.
+            # The side of a noncommutative operation must have independent support.
+            grouped = {}
+            for option in placed:
+                atom = option.payload
+                condition = atom.condition
+                if isinstance(condition, Equals) and not condition.stated:
+                    name = condition_coordinates(condition)[1]
+                    if (name in intent.members(SLOT_VALUE) and len(intent.members(SLOT_VALUE)) > 1
+                            or self.s(coordinate(SLOT_NAMED, PAIR_NAMED, name)) > 0):
+                        grouped.setdefault(condition.column, {})[name] = atom
+            siblings = [group for group in grouped.values() if len(group) == 2]
+            if len(siblings) == 1:
+                group = siblings[0]
+                left = [name for name in group if self.s(coordinate(SLOT_CALC_LEFT, name)) > 0]
+                if len(left) == 1 or role(SLOT_CALC_OP) == PLUS:
+                    first = left[0] if len(left) == 1 else min(group)
+                    pair = (group[first], group[next(name for name in group if name != first)])
+                    wanted.difference_update(group)
+                else:
+                    return None
+        grain = role(SLOT_GRAIN)
+        if grain and (not key or key.position not in index.date_columns or form not in (BREAKDOWN, RANK)):
+            return None
+        if (not wanted and not pair and not grain) or form not in (AGG, SHOW, RANK, BREAKDOWN, CALC):
+            return None
+        # A joint interpretation means disjunction within a column and conjunction
+        # across columns. Never keep a proper subset when binding the complete frame.
+        members = {}
+        for term in sorted(wanted):
+            if slot_of(term) == SLOT_VALUE:
+                members.setdefault(term.partition(":")[2].partition("=")[0], []).append(term)
+        atoms = []
+        for owner, names in members.items():
+            if len(names) < 2:
+                continue
+            column = columns.get(owner)
+            if (column is None or len(names) > NAMED_VALUES_MOST or column.position in index.date_columns
+                    or role(SLOT_COMPARISON) is not None):
+                return None
+            values = {}
+            for option in placed:
+                condition = option.payload.condition
+                if isinstance(condition, Equals) and condition.column == column:
+                    term = condition_coordinates(condition)[1]
+                    if term in names:
+                        values[term] = condition.value
+            if len(values) != len(names) or len({isinstance(value, str) for value in values.values()}) != 1:
+                return None
+            order = fold if all(isinstance(value, str) for value in values.values()) else None
+            distinct = tuple(sorted(values.values(), key=order))
+            if len(distinct) == 2 and distinct in self.stated_ranges():
+                return None
+            atoms.append(index.atom_of(OneOf(column, distinct), column.position))
+            wanted.difference_update(names)
+        for term in sorted(wanted):
+            if any(term in condition_coordinates(atom.condition) for atom in atoms):
+                continue
+            choices = {}
+            for option in placed:
+                atom = option.payload
+                condition = atom.condition
+                names = condition_coordinates(condition)
+                if term not in names:
+                    continue
+                if isinstance(condition, OneOf):
+                    # An individual value is not independent evidence for a union.
+                    continue
+                if isinstance(condition, (InYears, InPeriod)) and role(SLOT_FILTER) and (
+                        condition.column.name != role(SLOT_FILTER) and len(date_atoms) > 1):
+                    continue
+                if isinstance(condition, Compare):
+                    if role(SLOT_FILTER) and condition.column.name != role(SLOT_FILTER):
+                        continue
+                    number = coordinate(SLOT_NUMBER, number_text(condition.number))
+                    if self.s(number) <= 0 or (intent.members(SLOT_NUMBER) and number not in intent.members(SLOT_NUMBER)):
+                        continue
+                if isinstance(condition, (InYears, InPeriod, Compare)) and not (table.data_mask & index.mask(condition)):
+                    continue
+                choices[condition] = atom
+            if len(choices) != 1:
+                return None
+            atoms.append(next(iter(choices.values())))
+        scopes = [[*atoms, side] for side in pair] if pair else [atoms]
+        if not all(_occurring(index, table, scope, any_line=form == SHOW) for scope in scopes):
+            return None
+        where = tuple(atom.condition for atom in atoms)
+        used = {name for scope in scopes for atom in scope for name in condition_coordinates(atom.condition)}
+        if form == SHOW and shown is None and role(SLOT_ANSWER_TYPE) == A_PERCENT:
+            from engine.sheet.names import F_PERCENT
+            options = [table.col(i) for i, column in enumerate(table.columns) if column.format_kind == F_PERCENT]
+            if len(options) == 1 and _kept_lines(index, table, where) == 1:
+                shown = options[0]
+        if role(SLOT_FILTER) and coordinate(SLOT_FILTER, role(SLOT_FILTER)) not in used:
+            return None
+        if function == COUNT:
+            measure = None
+        if function == COUNT_DISTINCT and measure is None and shown is not None and (key is None or key == shown):
+            measure = shown
+        numeric = measure is not None and measure.position in index.number_columns
+        valid = function == COUNT or (function == COUNT_DISTINCT and measure is not None) or (
+            function in NUMBER_AGGREGATES and numeric)
+        if pair:
+            if not valid or function == COUNT_DISTINCT:
+                return None
+            left, right = (Agg(function, measure, table.id, (*where, side.condition)) for side in pair)
+            program = Calc(left, role(SLOT_CALC_OP), right)
+        elif form == SHOW and shown is not None:
+            listing = role(SLOT_ANSWER_TYPE) == A_LIST
+            if not listing:
+                mask = table.all_mask
+                for condition in where:
+                    mask &= index.mask(condition)
+                if mask.bit_count() != 1:
+                    return None
+            program = Show(table.id, (shown,), where, listing=listing)
+        elif form == AGG and valid:
+            program = Agg(function, measure, table.id, where)
+        elif form == BREAKDOWN and valid and key is not None and function != COUNT_DISTINCT:
+            if grain is not None and grain not in BREAKDOWN_GRAINS:
+                return None
+            program = _figure_of_groups(table, index, Breakdown(function, measure, table.id, (key,), where, grain=grain))
+            if program is None:
+                return None
+        elif form == RANK and role(SLOT_DIRECTION) in DIRECTIONS:
+            # A threshold, year or between endpoint cannot simultaneously specify top N.
+            ranks = [(n, name) for n, name in self.rank_counts() if name not in used
+                     and coordinate(SLOT_PERIOD, n) not in periods]
+            if len(ranks) != 1 and not (grain and not ranks):
+                return None
+            count = ranks[0][0] if ranks else 1
+            if role(SLOT_ENTITY) == ENTITY_LINE and shown is not None and numeric and not grain:
+                program = Rank(ENTITY_LINE, table.id, role(SLOT_DIRECTION), where, measure, (shown,), count=count)
+            elif (role(SLOT_ENTITY) == ENTITY_GROUP and key and numeric and count > 1 and not grain
+                  and function is None and SLOT_AGGREGATE not in intent.excluded
+                  and self.positive(SLOT_AGGREGATE) == [coordinate(SLOT_AGGREGATE, SUM)]
+                  and len(where) == 1 and isinstance(where[0], Equals)):
+                # One physical value per key makes SUM identical to the value.
+                # A weak operation vote is safe only after proving this grain.
+                proposed = Rank(ENTITY_GROUP, table.id, role(SLOT_DIRECTION), where, measure, key=key,
+                                function=SUM, count=count)
+                if not is_sound(proposed) or not self._physical_binding(table, index, proposed):
+                    return None
+                program = proposed
+            elif role(SLOT_ENTITY) == ENTITY_GROUP and key and valid and function != COUNT_DISTINCT:
+                program = Rank(ENTITY_GROUP, table.id, role(SLOT_DIRECTION), where, measure, key=key,
+                               function=function, count=count, grain=grain)
+            else:
+                return None
+        elif form == CALC and role(SLOT_CALC_OP) == OVER and valid and function in (COUNT, SUM):
+            # A share compares the filtered population to its parent, holding all other
+            # conditions fixed. Do not invent a denominator for a multi-valued contrast.
+            member = [c for c in where if isinstance(c, Equals) and role(SLOT_VALUE) is not None
+                      and coordinate(SLOT_VALUE, role(SLOT_VALUE)) in condition_coordinates(c)]
+            if len(member) != 1 or member[0].stated or role(SLOT_ANSWER_TYPE) != A_PERCENT:
+                return None
+            program = Calc(Agg(function, measure, table.id, where), OVER,
+                           Agg(function, measure, table.id, tuple(c for c in where if c != member[0])))
+        else:
+            return None
+        return program if is_sound(program) else None
+
+    def partition_total(self, table: CatalogTable, index: TableIndex) -> _Frame | None:
+        """One direct sum when a threshold partitions a named section into whole bins. Bind the section,
+        measure and interval together before pruning. Arbitrary pairs of labels would lose the interior."""
+        intent = self.reading.intent
+        section_names = self.positive(SLOT_SECTION)
+        # A positive score only beats a uniform alternative. A majority binding
+        # can settle that competition, but never move a section between tables.
+        if intent.members(SLOT_SECTION):
+            if intent.role(SLOT_TABLE) not in (None, table.id):
+                return None
+            section_names = [name for name in section_names if name in intent.members(SLOT_SECTION)]
+        if len(section_names) != 1 or not section_names[0].startswith(f"{SLOT_SECTION}:{table.id}="):
+            return None
+        section_name = section_names[0]
+        section = InSection(table.id, section_name.split("=", 1)[1])
+        if section.text not in index.bands or self.positive(SLOT_AGGREGATE) != [coordinate(SLOT_AGGREGATE, SUM)]:
+            return None
+        ops = self.positive(SLOT_COMPARISON)
+        operations = self.positive(SLOT_CALC_OP)
+        if (len(ops) != 1 or self.positive(SLOT_ORDER)
+                or any(op != coordinate(SLOT_CALC_OP, PLUS) for op in operations)
+                or self.reading.intent.role(SLOT_FORM) in (RANK, BREAKDOWN, CHECK)):
+            return None
+        op = ops[0].split(":", 1)[1]
+        if op not in (GE, GT, LE, LT) or self.type_score(A_NUMBER) <= 0:
+            return None
+        measures = [p for p in index.number_columns if self.s(coordinate(SLOT_MEASURE, table.col(p).name)) > 0]
+        required = self.reading.intent.role(SLOT_MEASURE)
+        if required:
+            measures = [p for p in measures if table.col(p).name == required]
+        if len(measures) != 1:
+            return None
+        amount = table.col(measures[0])
+        # Filter candidates can include the measure or a secondary label. Only a
+        # complete, contiguous, nonoverlapping partition establishes the population.
+        partitions = []
+        for column in table.columns:
+            key = table.col(column.position)
+            if key == amount or self.s(coordinate(SLOT_FILTER, key.name)) <= 0:
+                continue
+            bins = index.partition(key.position, section)
+            if bins:
+                partitions.append((key, bins))
+        if len(partitions) != 1:
+            return None
+        key, bins = partitions[0]
+        numbers = self.positive(SLOT_NUMBER)
+        if not numbers:
+            # A year boundary may arrive as a period alone. Do not treat it as a quantity on another scale.
+            if not all(1000 <= edge <= 10000 for b in bins for edge in b[:2] if edge is not None):
+                return None
+            numbers = [name for name in self.positive(SLOT_PERIOD) if name.split(":", 1)[1].isdigit()]
+        matches = []
+        for name in numbers:
+            n = float(name.split(":", 1)[1])
+            if not n.is_integer():
+                continue
+            cut = int(n) + (op in (GT, LE))
+            for at in range(1, len(bins)):
+                if bins[at][0] == cut:
+                    selected = bins[at:] if op in (GE, GT) else bins[:at]
+                    if len(selected) >= 2:
+                        matches.append((name, selected))
+        if len(matches) != 1:
+            return None
+        name, selected = matches[0]
+        values = OneOf(key, tuple(sorted(b[2] for b in selected)))
+        program = Agg(SUM, amount, table.id, (section, values))
+        evidence = (coordinate(SLOT_TABLE, table.id), coordinate(SLOT_AGGREGATE, SUM),
+                    coordinate(SLOT_FILTER, key.name), coordinate(SLOT_MEASURE, amount.name),
+                    section_name, ops[0], name, coordinate(SLOT_ANSWER_TYPE, A_NUMBER))
+        score = sum(self.s(term) for term in evidence)
+        simple = Compare(key, op, float(name.split(":", 1)[1]))
+        scope = index.mask(section) & table.data_mask
+        differs = (index.mask(simple) ^ index.mask(values)) & scope
+        return _Frame(score, (), lambda _: program, partition=evidence,
+                      incomplete=(section, simple) if differs else None)
 
     def run_atoms(self, table: CatalogTable, index: TableIndex) -> list[Atom]:
         """"30 and older", "500 or more employees", "built before 1970", "aged 30 to 39": lines kept by a run of a
@@ -1165,6 +1714,16 @@ class _Search:
         table_score = self.s(coordinate(SLOT_TABLE, table.id))
         all_positions = [column.position for column in table.columns]
         s = self.s
+        # A top-N frame spends the number in its head. If the reader says there is no comparison,
+        # do not spend it again on a fallback threshold ("three states" became "amount != 3").
+        # Other thresholds, explicit comparisons and cell-value matches keep their own evidence.
+        counts = self.rank_counts()
+        at_count = {}
+        for n, _ in counts:
+            at_count[n] = atoms
+            if self.reading.no_comparison:
+                at_count[n] = [option for option in atoms if not (
+                    isinstance(option.payload.condition, Compare) and option.payload.condition.number == n)]
         # show one line
         form = s(coordinate(SLOT_FORM, SHOW)) + table_score
         shown = self.shown_options(table, all_positions + ([SECTION] if any(table.section_texts) else []))
@@ -1208,6 +1767,17 @@ class _Search:
         agg = s(coordinate(SLOT_FORM, AGG)) + table_score
         measures = self.measure_options(table, index)
         unit = Col(table.id, index.currency_column) if index.currency_column is not None else None
+        complete = self.bound_program(table, index, placed) if unit is None else None
+        physical = self._physical_binding(table, index, complete) if unit is None else None
+        if physical and is_sound(physical[0]):
+            complete = physical[0]
+            self.supported.append(physical)
+        if complete is not None:
+            score = score_program(complete, self.reading, self.decoder.catalog, self.weights)
+            frames.append(_Frame(score.score, (), lambda _: complete, complete=True))
+        partition = self.partition_total(table, index) if unit is None else None
+        if partition is not None:
+            frames.append(partition)
         # a total or an average over a choice of named values is one figure over all of them ("the US and Jamaica
         # combined"; "the average annual percent change across beef and veal, pork and other meats", fresh dev FD-0552,
         # which only a total listed: 28.2 for 9.4); a lowest or a highest of a choice stays a rank's question
@@ -1220,6 +1790,31 @@ class _Search:
         # a tenth of their sum; Agg.cells): only where the reading holds that figure, over each peer set it offers, and
         # not where the lines name their currency, whose figures are given per currency
         cell_sets = [_Option(option.score, Across(tuple(Col(table.id, position) for position in option.payload))) for option in self.across_options(table, index)] if unit is None else []
+        # A count on a horizontal axis asks how many cells pass a comparison. Require positive
+        # evidence for the entire peer set, one operator and a row anchor outside those columns.
+        if (cell_sets and self.s(coordinate(SLOT_AGGREGATE, COUNT)) > 0 and self.type_score(A_COUNT) > 0
+                and len(self.positive(SLOT_COMPARISON)) == 1):
+            comparison = self.positive(SLOT_COMPARISON)[0]
+            op = comparison.split(":", 1)[1]
+            for option in cell_sets if op in (GT, GE, LT, LE) else ():
+                if option.score <= 0:
+                    continue
+                columns = option.payload.columns
+                positions = {c.position for c in columns}
+                headers = {n for c in table.columns if c.position in positions for n in header_numbers(c)}
+                selectors = [atom for atom in atoms if atom.score > 0
+                             and isinstance(atom.payload.condition, (Equals, Contains, OnLine, InSection))
+                             and getattr(atom.payload.condition, "column", None) not in columns]
+                base = agg + self.s(coordinate(SLOT_AGGREGATE, COUNT)) + self.type_score(A_COUNT)
+                for name in self.positive(SLOT_NUMBER):
+                    value = float(name.split(":", 1)[1])
+                    if value in headers:
+                        continue
+                    test = ComparedCells(columns, op, value)
+                    score = base + self.s(comparison) + self.s(name) + option.score
+                    frames += self.condition_frames(score, (), lambda _, where, m=test: _count_peers(
+                        table, index, m, where), table, index, selectors,
+                        min_conditions=1, max_policy=2)
         for function in CELL_AGGREGATES if cell_sets else ():
             read = s(coordinate(SLOT_AGGREGATE, function))
             if read > 0:
@@ -1238,15 +1833,15 @@ class _Search:
         # a rank's, below); not where the lines name their currency, whose figures are given per currency
         for end in ORDER_ENDS if unit is None and s(coordinate(SLOT_FORM, AGG)) > 0 else ():
             placed_at = s(coordinate(SLOT_ORDER, end))
-            for n, stated in self.rank_counts() if placed_at > 0 else ():
+            for n, stated in counts if placed_at > 0 else ():
                 taken = Taken(end, n)
                 for function in NUMBER_AGGREGATES:
                     read = s(coordinate(SLOT_AGGREGATE, function))
                     if read > 0:
                         base = agg + read + self.type_score(A_NUMBER) + placed_at + s(stated)
-                        frames += self.condition_frames(base, (measures,), lambda options, where, f=function, t=taken: _taken(f, options[0], table.id, where, t), table, index, atoms, max_policy=2)
+                        frames += self.condition_frames(base, (measures,), lambda options, where, f=function, t=taken: _taken(f, options[0], table.id, where, t), table, index, at_count[n], max_policy=2)
                 if s(coordinate(SLOT_AGGREGATE, COUNT)) > 0:
-                    frames += self.condition_frames(count + placed_at + s(stated), (), lambda options, where, t=taken: _taken(COUNT, None, table.id, where, t), table, index, atoms, min_conditions=1, max_policy=2)
+                    frames += self.condition_frames(count + placed_at + s(stated), (), lambda options, where, t=taken: _taken(COUNT, None, table.id, where, t), table, index, at_count[n], min_conditions=1, max_policy=2)
         # "the US and Jamaica combined", "members from Lawton and Oklahoma City": a total or a count over a choice of named
         # values is one figure over both; an average, a lowest or a highest of a choice is a rank's question
         frames += self.condition_frames(count, (), lambda options, where: Agg(COUNT, None, table.id, where), table, index, placed, choices=True)
@@ -1257,10 +1852,16 @@ class _Search:
         distinct = agg + s(coordinate(SLOT_AGGREGATE, COUNT_DISTINCT)) + self.type_score(A_COUNT)
         keys = self.column_options(table, all_positions, SLOT_MEASURE)
         frames += self.condition_frames(distinct, (keys,), lambda options, where: Agg(COUNT_DISTINCT, options[0], table.id, where), table, index, placed, max_policy=2)
+
+        def spellings(options, where):
+            if index.has_spellings(options[0].position, where):
+                return Agg(COUNT_DISTINCT, options[0], table.id, where, spellings=True)
+            return None
+
+        frames += self.condition_frames(distinct, (keys,), spellings, table, index, placed, max_policy=2)
         # rank
         rank = s(coordinate(SLOT_FORM, RANK)) + table_score
         rank_measures = self.measure_options(table, index, dates=True)
-        counts = self.rank_counts()
         group_keys = self.column_options(table, all_positions + ([SECTION] if any(table.section_texts) else []), SLOT_KEY, typed=True)
         for direction in DIRECTIONS:
             turn = rank + s(coordinate(SLOT_DIRECTION, direction))
@@ -1283,21 +1884,22 @@ class _Search:
             # name), and was answered unwarned wrong where the day's groups had erred.
             dated_keys = [option for option in group_keys if option.payload.position in index.date_columns]
             for grain in (GRAIN_YEAR, GRAIN_CALENDAR_MONTH) if dated_keys else ():
-                frames += self.condition_frames(counted, (dated_keys,), lambda options, where, d=direction, g=grain: Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, grain=g), table, index, atoms, rank=True, max_policy=2)
-                summed_by = group + s(coordinate(SLOT_AGGREGATE, SUM))
+                support = s(coordinate(SLOT_GRAIN, grain))
+                frames += self.condition_frames(counted + support, (dated_keys,), lambda options, where, d=direction, g=grain: Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, grain=g), table, index, atoms, rank=True, max_policy=2)
+                summed_by = group + s(coordinate(SLOT_AGGREGATE, SUM)) + support
                 frames += self.condition_frames(summed_by, (dated_keys, measures), lambda options, where, d=direction, g=grain: Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=SUM, grain=g), table, index, atoms, rank=True, max_policy=2)
             for n, stated in counts:     # "the 5 oldest", "the 2 most common": exactly that many, scored by the stated number
                 many = s(stated)
-                frames += self.condition_frames(line + many, (shown, rank_measures), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_LINE, table.id, d, where, options[1], options[0], count=n)), table, index, atoms, rank=True)
+                frames += self.condition_frames(line + many, (shown, rank_measures), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_LINE, table.id, d, where, options[1], options[0], count=n)), table, index, at_count[n], rank=True)
                 worded = [option for option in rank_measures if isinstance(option.payload, Words)]
                 if worded:     # "the word counts of the 3 longest posts": the figures themselves, which no column shows
-                    frames += self.condition_frames(line + many + self.type_score(A_NUMBER), (worded,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_LINE, table.id, d, where, options[0], (), count=n)), table, index, atoms, rank=True)
-                frames += self.condition_frames(counted + many, (group_keys,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, count=n)), table, index, atoms, rank=True, max_policy=2)
+                    frames += self.condition_frames(line + many + self.type_score(A_NUMBER), (worded,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_LINE, table.id, d, where, options[0], (), count=n)), table, index, at_count[n], rank=True)
+                frames += self.condition_frames(counted + many, (group_keys,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, count=n)), table, index, at_count[n], rank=True, max_policy=2)
                 summed = group + s(coordinate(SLOT_AGGREGATE, SUM)) + many
-                frames += self.condition_frames(summed, (group_keys, measures), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=SUM, count=n)), table, index, atoms, rank=True, max_policy=2)
+                frames += self.condition_frames(summed, (group_keys, measures), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=SUM, count=n)), table, index, at_count[n], rank=True, max_policy=2)
                 for function in (AVG, MIN, MAX):     # "the bottom 2 branches by average rating"
                     figured = group + s(coordinate(SLOT_AGGREGATE, function)) + many
-                    frames += self.condition_frames(figured, (group_keys, plain), lambda options, where, d=direction, n=n, f=function: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=f, count=n)), table, index, atoms, rank=True, max_policy=2)
+                    frames += self.condition_frames(figured, (group_keys, plain), lambda options, where, d=direction, n=n, f=function: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=f, count=n)), table, index, at_count[n], rank=True, max_policy=2)
             peer_sets = self.peer_options(table, index)
             end = FIRST if direction == LOWEST else LAST
             if s(coordinate(SLOT_ORDER, end)) > 0:     # the first or last lines as listed: only where the order question reads it
@@ -1309,7 +1911,7 @@ class _Search:
                 place = [_Option(0.0, LineOrder(table.id))]
                 frames += self.condition_frames(max(ranked, form) + placed_at, (shown, place), lambda options, where, d=direction: Rank(ENTITY_LINE, table.id, d, where, options[1], options[0]), table, index, atoms, rank=True, max_policy=2)
                 for n, stated in counts:
-                    frames += self.condition_frames(max(ranked, listed) + placed_at + s(stated), (shown, place), lambda options, where, d=direction, n=n: Rank(ENTITY_LINE, table.id, d, where, options[1], options[0], count=n), table, index, atoms, rank=True, max_policy=2)
+                    frames += self.condition_frames(max(ranked, listed) + placed_at + s(stated), (shown, place), lambda options, where, d=direction, n=n: Rank(ENTITY_LINE, table.id, d, where, options[1], options[0], count=n), table, index, at_count[n], rank=True, max_policy=2)
             peer = turn + s(coordinate(SLOT_ENTITY, ENTITY_PEER))
             if peer_sets:     # each set at its own answer type: columns called by a period answer with a date (Catalog.peers_kind)
                 typed_sets = [_Option(option.score + self.type_score(self.decoder.catalog.peers_kind(table.id, option.payload)), option.payload) for option in peer_sets]
@@ -1318,7 +1920,7 @@ class _Search:
                 for n, stated in counts:     # "which three states", the states a column each: exactly that many of more peers
                     wider = [option for option in typed_sets if len(option.payload) > n]
                     if wider:
-                        frames += self.condition_frames(peer + s(stated), (wider,), lambda options, where, d=direction, n=n: Rank(ENTITY_PEER, table.id, d, where, peers=options[0], count=n), table, index, atoms, rank=True, max_policy=1)
+                        frames += self.condition_frames(peer + s(stated), (wider,), lambda options, where, d=direction, n=n: Rank(ENTITY_PEER, table.id, d, where, peers=options[0], count=n), table, index, at_count[n], rank=True, max_policy=1)
             if index.peer_marks:
                 marks = [_Option(s(coordinate(SLOT_VALUE, table.id, mark)) + s(coordinate(SLOT_PEERS, table.id, peers_name(index.mark_columns(mark)))), mark) for mark in index.peer_marks]
                 marks = sorted(marks, key=lambda option: round(-option.score, _ROUND))
@@ -1353,11 +1955,12 @@ class _Search:
         # groups, under the same scores
         dated = [option for option in grouped if option.payload.position in index.date_columns]
         for grain in BREAKDOWN_GRAINS if dated else ():
+            support = s(coordinate(SLOT_GRAIN, grain))
             for function in NUMBER_AGGREGATES:
-                base = each + s(coordinate(SLOT_AGGREGATE, function)) + self.type_score(A_NUMBER)
+                base = each + support + s(coordinate(SLOT_AGGREGATE, function)) + self.type_score(A_NUMBER)
                 figures = measures if function == SUM else plain
                 frames += self.condition_frames(base, (dated, figures), lambda options, where, f=function, g=grain: _per_unit(Breakdown(f, options[1], table.id, (options[0],), where, grain=g), unit, index), table, index, atoms, max_policy=2)
-            frames += self.condition_frames(counted, (dated,), lambda options, where, g=grain: Breakdown(COUNT, None, table.id, (options[0],), where, grain=g), table, index, atoms, max_policy=2)
+            frames += self.condition_frames(counted + support, (dated,), lambda options, where, g=grain: Breakdown(COUNT, None, table.id, (options[0],), where, grain=g), table, index, atoms, max_policy=2)
         return frames
 
     def check_frames(self, table: CatalogTable, index: TableIndex, atoms: list[_Option], measures: list[_Option], plain: list[_Option]) -> list[_Frame]:
@@ -1691,6 +2294,17 @@ def _versus_aggregate(table_id, options, where, function, op, said=None):
         return Check(VERSUS, Agg(function, a, table_id, where), op=op, right=Agg(function, b, table_id, where), said=said)
     except ValueError:        # two measures sharing a column, over the same lines: one figure twice
         return None
+
+
+def _count_peers(table, index, measure, where):
+    # Counting a set of columns counts each exactly once. Several overlapping section rows
+    # would instead count a rectangle, even when it happened to yield the same answer.
+    mask = table.all_mask if addresses_printed(where) else table.data_mask
+    for condition in where:
+        mask &= index.mask(condition)
+    if mask.bit_count() != 1:
+        return None
+    return Agg(COUNT, measure, table.id, where, cells=True)
 
 
 def _line_rank(table, index, direction, where, measure, shown):

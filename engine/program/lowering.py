@@ -11,7 +11,7 @@ from dataclasses import fields, is_dataclass, replace
 from engine.deterministic import AnalysisPlan, lower_calculation, lower_select_query
 from engine.deterministic.lower import rows_view, shared_entries
 from engine.program.catalog import Catalog
-from engine.program.language import (Absent, Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_labels, addresses_printed, columns_of)
+from engine.program.language import (Absent, Between, LineOrder, Words, Across, ComparedCells, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_labels, addresses_printed, columns_of)
 from engine.program.names import AFTER, ANY, FIRST, DEVIATION, IS, MEDIAN, SAME, ANYWHERE, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, EQ, EVERY, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, NO, OVER, PLUS, STARTS, SUM, TIMES, TIE_DOWN, TIE_UP
 from engine.program.semantics import fold as fold_text
 from engine.program.store import (LABEL, LABEL_LENGTH, LINE, LOOKUP, ONE_ROW, PEER_FOLD, PEER_NAME, PEER_NUMBER, POSITION, RATES, ROLE, SECTION_FOLD, SECTION_PATH, SECTION_TEXT,
@@ -244,7 +244,8 @@ def _agg_query(program: Agg, catalog: Catalog) -> SelectQuery:
     if program.function == COUNT:
         value = Aggregate("COUNT", Star())
     elif program.function == COUNT_DISTINCT:
-        value = Aggregate("COUNT", _fold(program.measure), distinct=True)
+        key = _shown(program.measure) if program.spellings else _fold(program.measure)
+        value = Aggregate("COUNT", key, distinct=True)
     else:
         value = Aggregate(_FUNCTIONS[program.function], _measure(program.measure))
         if isinstance(program.measure, (RowArithmetic, PercentOf, Size, Across, Words)):
@@ -298,6 +299,12 @@ def _rank_query(program: Rank, catalog: Catalog) -> SelectQuery:
         if program.tie is not None:
             return SelectQuery((tied, *select), sql_table(table), where=where, order_by=broken, limit=1)
         return SelectQuery((tied, *select), sql_table(table), where=where, order_by=(OrderTerm(value, order),), limit=1, with_ties=True)
+    if program.distinct_values:
+        # Group on the typed value. Two representations of 5 occupy one rank.
+        value = _number(program.key)
+        where = _where(None if printed else _data_lines(table), *map(_condition, program.where), _present(program.measure))
+        return SelectQuery((SelectItem(value, VALUE),), sql_table(table), where=where, distinct=True,
+                           order_by=(OrderTerm(value, order),), limit=program.count, offset=program.nth - 1)
     if program.entity == ENTITY_GROUP:     # a date key may group by its year-month, year or month of any year (grain)
         key = DatePart(program.grain, _day(program.key)) if program.grain is not None else _fold(program.key)
         if program.function == COUNT:
@@ -341,7 +348,12 @@ def _cells_query(program: Agg, printed: bool) -> SelectQuery:
     numbers = ColumnRef(peers, PEER_NUMBER, SQLType.REAL)
     terms, joins = _peer_cells(program.table, [column.position for column in program.measure.columns], program.where, printed)
     terms.append(_is_null(numbers, negated=True))
-    return SelectQuery((SelectItem(Aggregate(_FUNCTIONS[program.function], numbers), VALUE),), peers, joins=joins, where=_where(*terms))
+    if isinstance(program.measure, ComparedCells):
+        terms.append(Comparison(numbers, program.measure.op, Literal(float(program.measure.number))))
+        result = Aggregate("COUNT", numbers)
+    else:
+        result = Aggregate(_FUNCTIONS[program.function], numbers)
+    return SelectQuery((SelectItem(result, VALUE),), peers, joins=joins, where=_where(*terms))
 
 
 def _peer_query(program: Rank, printed: bool, order: str) -> SelectQuery:

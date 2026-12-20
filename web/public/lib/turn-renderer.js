@@ -467,11 +467,6 @@
     return list;
   }
 
-  function firstLine(text) {
-    var line = String(text || '').split('\n').filter(function (part) { return part.trim(); })[0] || '';
-    return line.length > 160 ? line.slice(0, 157) + '...' : line;
-  }
-
   // Whether a failed chat request ends its turn: a body naming the chat service's own error does, at any status
   // (orchestrator/server.py answers every failure so, and once a turn's live trace exists it ends the trace with the
   // same error: its JSON 503 before the trace exists, its 504 at its own time limit). Any other failure (no response,
@@ -526,8 +521,11 @@
     var was = (turn && turn.check) || {}, now = retried && retried.check;
     if (retried && retried.reply && now && now.state === 'retried') {
       if (now.answerable === false) return {replaced: true, reply: retried.reply, check: null};
-      return {replaced: true, reply: retried.reply, check: Object.assign({}, now, {
-        first: was.first || {reply: firstLine(turn.reply), reason: String(was.reason || '')}})};
+      // Preserve the entire original answer, including unmatched rows and
+      // units below the headline, and its own immutable analysis revision.
+      var first = was.first || {reply: String(turn.reply || ''), reason: String(was.reason || '')};
+      if (!was.first && turn.analysis) first.analysis = turn.analysis;
+      return {replaced: true, reply: retried.reply, check: Object.assign({}, now, {first: first})};
     }
     var why = (now && now.state === 'erred' && now.reason) || 'The retry did not finish.';
     return {replaced: false, reply: turn.reply,
@@ -600,7 +598,7 @@
     var shown = {key: kept.key, question: String(kept.question || ''), status: kept.status || 'answered',
       reply: String(kept.reply || ''), check: kept.check || null, analysis: kept.analysis || null, calls: null};
     if (kept.retry && typeof kept.retry === 'object') {
-      var now = revisedTurn({reply: shown.reply, check: shown.check}, kept.retry);
+      var now = revisedTurn(shown, kept.retry);
       shown.reply = now.reply;
       shown.check = now.check;
       if (now.replaced) {
@@ -706,14 +704,15 @@
 
   // ``retryAttrs``: the attributes the Retry button carries (a client's own handler); none, no button. ``retrying``:
   // the turn's retry is running, so its icon loads and offers no Retry.
-  function renderCheck(check, retryAttrs, retrying) {
+  function renderCheck(check, retryAttrs, retrying, heading) {
     var level = checkLevel(check), mark = CHECK_MARKS[level];
     if (!mark) return '';
     var retry = check.retry || {}, first = check.first || null;
     var label = retrying ? mark.label + '. Retrying' : mark.label;
     var sql = retry.sql ? '<pre class="checksql">' + escapeHtml(retry.sql) + '</pre>' : '';
-    var before = first && first.reply ? '<p class="checkfirst">First answer: ' + escapeHtml(first.reply) +
-      (first.reason ? ' ' + escapeHtml(first.reason) : '') + '</p>' : '';
+    var before = first && first.reply ? '<p class="checkfirst">First answer: ' + escapeHtml(first.reply).replace(/\n/g, '<br>') +
+      (first.reason ? ' ' + escapeHtml(first.reason) : '') + '</p>' +
+      (first.analysis && heading ? heading(first.analysis) : '') : '';
     var offered = !retrying && retryAttrs != null &&
       (level === 'likely_wrong' || level === 'very_likely_wrong' || check.state === 'retried');
     var button = offered ? '<button type="button" class="checkretry" ' + retryAttrs + '>Retry</button>' : '';

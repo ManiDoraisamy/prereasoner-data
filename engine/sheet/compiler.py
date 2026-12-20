@@ -6,6 +6,7 @@ recorded as an axis, stray cells set apart by kind, context from the title lines
 """
 from __future__ import annotations
 
+import math
 import re
 from collections import Counter
 from collections.abc import Mapping
@@ -15,7 +16,7 @@ import numpy as np
 
 from engine.sheet.formulas import column_letter
 from engine.sheet.grid import Grid, clean
-from engine.sheet.line_facts import block_spans, places, sums_to, unit_of
+from engine.sheet.line_facts import block_spans, places, sums_to, tie_sum, unit_of
 from engine.sheet.line_roles import read_roles, repeats_line, spanned_columns
 from engine.sheet.model import Axis, Cell, Column, Context, Line, Note, Stray, TabModel, Table
 from engine.sheet.names import (AXIS_FLAG, AXIS_GROUP, AXIS_PERIOD, AXIS_SEQUENCE, BAND, BLANK, DATE, DERIVED, F_CURRENCY, F_DATE, F_GENERAL, F_NUMBER, F_PERCENT, FX_AGG_COLUMN, FX_AGG_ROW, FX_ROW_ARITH, FX_VOLATILE, HEADER, KEY, LABEL, MEASURE, MIXED, NOTE,
@@ -1461,6 +1462,30 @@ def _key_totals_by(lines: list[Line], adds: np.ndarray, codes: dict[int, tuple[n
     return taken, named, said - taken
 
 
+def _rate_heading(records: list[Line], printed: list[Line]) -> bool:
+    """A unit row above additive amounts. Require distinct percent columns,
+    an explicit label and an independent footer tying the details without it."""
+    if len(records) < 4 or not printed or printed[-1].row <= records[-1].row:
+        return False
+    first = records[0]
+    if not first.label or first.hidden:
+        return False
+    rates = [i for i, cell in first.cells.items() if cell.kind == V_NUMBER]
+    if len(rates) < 2 or any(first.cells[i].format_kind != F_PERCENT for i in rates):
+        return False
+    ties = 0
+    for i in rates:
+        foot = printed[-1].cells.get(i)
+        if not foot or foot.kind != V_NUMBER or foot.format_kind == F_PERCENT or not foot.value:
+            continue
+        detail = [line.cells[i] for line in records[1:] if i in line.cells and line.cells[i].kind == V_NUMBER]
+        if len(detail) < 2 or any(cell.format_kind == F_PERCENT for cell in detail):
+            continue
+        if math.isclose(tie_sum(cell.value for cell in detail), foot.value, rel_tol=1e-12, abs_tol=1e-8):
+            ties += 1
+    return ties >= 2
+
+
 def _stray_key_lines(columns: list[Column], records: list[Line]) -> set[int]:
     """Lines whose key cell is text where the key column otherwise holds dates, beside figures: statistics printed under the data, whatever their word. The first filled column is the key."""
     for column in columns:
@@ -1750,10 +1775,13 @@ def key_values(table: Table) -> dict[int, list[str]]:
     """{sheet column: its distinct values, in line order} of the table's columns a value of which may stand for several
     of the others (_key_totals' stated): a key or label column of a table holding numbers whose cells on the records
     are all text, of more than _KEY_TOTAL_MEMBERS values, one of them on _KEY_TOTAL_LINES lines or more and at most
-    half of them. The workbook's loading asks which of each column's values do (engine/program/closed.py
-    group_records)."""
+    half of them. A label that appears once may also introduce a line of rates above additive amounts if
+    two independent printed totals support excluding it. The same group question decides in both cases
+    (engine/program/closed.py group_records)."""
     if not any(column.kind == V_NUMBER for column in table.columns):
         return {}
+    rates = bool(table.header_rows and table.lines and table.lines[0].row == table.header_rows[-1] + 1
+                 and _rate_heading(table.lines, table.printed))
     out: dict[int, list[str]] = {}
     for column in table.columns:
         if column.col < 0 or column.role not in (KEY, LABEL):
@@ -1764,7 +1792,7 @@ def key_values(table: Table) -> dict[int, list[str]]:
         counts: dict[str, int] = {}
         for cell in cells:
             counts[cell.value] = counts.get(cell.value, 0) + 1
-        if len(counts) > _KEY_TOTAL_MEMBERS and any(_KEY_TOTAL_LINES <= count <= len(table.lines) / 2 for count in counts.values()):
+        if len(counts) > _KEY_TOTAL_MEMBERS and (rates or any(_KEY_TOTAL_LINES <= count <= len(table.lines) / 2 for count in counts.values())):
             out[column.col] = list(counts)
     return out
 

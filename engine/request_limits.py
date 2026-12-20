@@ -6,7 +6,9 @@ or billing control.  Global quotas belong at the edge or in an authenticated gat
 """
 from __future__ import annotations
 
+import gzip
 import json
+import zlib
 import re
 import threading
 import time
@@ -40,13 +42,65 @@ def parse_content_length(value: str | None, max_bytes: int) -> int:
     return length
 
 
-def read_json_object(stream, content_length: str | None, max_bytes: int) -> dict:
+def workbook_body(payload: dict) -> tuple[bytes, dict]:
+    """The exact UTF-8 envelope for a workbook sync. Compress only when plain JSON cannot fit."""
+    from engine.request_validation import MAX_REQUEST_BYTES, MAX_WORKBOOK_BYTES
+
+    raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    if len(raw) <= MAX_REQUEST_BYTES:
+        return raw, {}
+    if len(raw) > MAX_WORKBOOK_BYTES:
+        raise JSONBodyError("expanded workbook too large", 413)
+    packed = gzip.compress(raw, compresslevel=6, mtime=0)
+    if len(packed) > MAX_REQUEST_BYTES:
+        raise JSONBodyError("compressed workbook too large", 413)
+    return packed, {"Content-Encoding": "gzip"}
+
+
+def workbook_encoding(headers, *, sync: bool) -> str:
+    """Reject unsupported or stacked encodings before reading a body or forwarding bytes."""
+    values = headers.get_all("Content-Encoding", []) if hasattr(headers, "get_all") else [
+        headers.get("Content-Encoding", "")]
+    encoding = ",".join(values).strip().lower()
+    if encoding in ("", "identity"):
+        return ""
+    if sync and encoding == "gzip":
+        return encoding
+    raise JSONBodyError("unsupported content encoding", 415)
+
+
+def read_json_object(stream, content_length: str | None, max_bytes: int, *,
+                     gzip_limit: int | None = None) -> dict:
     """Read one bounded JSON object, rejecting malformed JSON and top-level arrays."""
     length = parse_content_length(content_length, max_bytes)
-    raw = stream.read(length) if length else b"{}"
+    if gzip_limit is not None and (not length or gzip_limit <= 0):
+        raise JSONBodyError("missing compressed workbook")
+    if gzip_limit is None:
+        raw = stream.read(length) if length else b"{}"
+        if length and len(raw) != length:
+            raise JSONBodyError("incomplete request body")
+    else:
+        decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
+        raw = bytearray()
+        remaining = length
+        while remaining:
+            chunk = stream.read(min(remaining, 64 * 1024))
+            if not chunk:
+                raise JSONBodyError("incomplete request body")
+            remaining -= len(chunk)
+            try:
+                raw.extend(decoder.decompress(chunk, gzip_limit - len(raw) + 1))
+            except zlib.error as exc:
+                raise JSONBodyError("invalid gzip workbook") from exc
+            if len(raw) > gzip_limit or decoder.unconsumed_tail:
+                raise JSONBodyError("expanded workbook too large", 413)
+            if decoder.unused_data or (decoder.eof and remaining):
+                raise JSONBodyError("expected one complete gzip workbook")
+        if not decoder.eof:
+            raise JSONBodyError("expected one complete gzip workbook")
     try:
         value = json.loads(raw)
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+    except (ValueError, RecursionError) as exc:
         raise JSONBodyError("invalid JSON payload") from exc
     if not isinstance(value, dict):
         raise JSONBodyError("request must be a JSON object")

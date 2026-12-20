@@ -29,15 +29,12 @@ MAX_TABLES = 8
 MAX_UPLOAD_COLUMNS = 1_000
 # A workbook's cells and a request's characters are its limits: a tab may hold as many rows, and a table as many
 # characters, as they allow (the owner's decision, 2026-12-16; DECISIONS.md "The cell limit governs a tab's rows").
-MAX_UPLOAD_CELLS = 1_000_000
+MAX_UPLOAD_CELLS = 5_000_000
 MAX_TABLE_DISPLAY_NAME_CHARS = 128
-# One request's body, the engine's and the chat's alike (Cloud Run takes 32 MiB). It bounds what one upload carries: a
-# request's tables are at most its body, each character at least one byte, so their characters are bounded by it and
-# by nothing smaller (20,000,000 until 2026-12-17 refused DataBench's TripAdvisor, 22,984,378 characters, in a body
-# of about 23.5 MB). A body that escaping or a wide script takes past it is refused whole (request_limits, 413); the
-# web page measures the body it sends against the same number first (web/public/lib/upload-limits.js requestBytes).
+# Every HTTP request is bounded on the wire. Only authenticated workbook sync accepts gzip.
 MAX_REQUEST_BYTES = 30 * 1024 * 1024
-MAX_TABLE_TOTAL_CHARS = MAX_REQUEST_BYTES
+MAX_WORKBOOK_BYTES = 128 * 1024 * 1024
+MAX_TABLE_TOTAL_CHARS = MAX_WORKBOOK_BYTES
 # The title lines an import record carries from over a sheet's header (web/public/lib/workbook-import.js): the nearest
 # lines, the cells a line holds, the characters a cell keeps. web/public/lib/upload-limits.js holds the same
 # (tests/test_request_limits.py pins it).

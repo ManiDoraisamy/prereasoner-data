@@ -1075,7 +1075,7 @@ def _retry_answered(retry) -> bool:
 
 def _answer_stale(cur, conversation_id, dataset_version) -> bool:
     """Whether the answer the conversation shows read an older version of its sheets than the one it stores. The
-    answer shown is its last kept turn that answered (TurnStore, the highest seq with status answered): its kept
+    answer shown is its last kept turn that answered (TurnStore, the highest seq with an answered attempt or a successful retry): its kept
     retry's where the retry answered, else the turn's own. A turn that answered nothing (failed, asked back, a chat
     reply) leaves the answer before it in view: a refusal kept as a turn after another tab's sync said "in sync" over
     an answer read on the older sheets (Chrome, 2026-12-17 20:50Z). The answer carries the version of the sheets it read
@@ -1093,7 +1093,8 @@ def _answer_stale(cur, conversation_id, dataset_version) -> bool:
     conversations, and 75 of the gate account's 86 conversations held another conversation's hash, each offering
     "Answer is stale. Recalculate" (the eleventh outside review, 2026-12-17)."""
     cur.execute('SELECT analysis, retry, dataset_version FROM "chat"."conversation_turn" WHERE conversation_id = %s '
-                'AND status = %s ORDER BY seq DESC LIMIT 1', (conversation_id, "answered"))
+                'AND (status = %s OR retry #>> %s = %s) ORDER BY seq DESC LIMIT 1',
+                (conversation_id, "answered", "{check,state}", "retried"))
     turn = cur.fetchone()
     if turn is None:
         cur.execute('SELECT ar.dataset_version FROM "chat"."analysis_revision" ar '

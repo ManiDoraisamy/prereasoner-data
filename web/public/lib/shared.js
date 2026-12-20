@@ -141,9 +141,22 @@ const SHEET_HANDOFF = (() => {
 // The person's input edits not yet recalculated (workbook.js storeInputEdits) belong to one account's conversation in
 // this tab: New chat, sign-out and a write the tab's storage refuses drop them, and no other account or conversation
 // is drawn them.
-function forgetInputEdits(){
-  try { sessionStorage.removeItem(SS.EDITS_OF); } catch (_) {}
-  return SHEET_HANDOFF.clear(SS.EDITS).catch(() => {});
+let inputEditGeneration=0;
+const draftName=of=>SS.EDITS+':'+of;
+function forgetInputEdits(of){
+  const names=[];
+  try{
+    if(of==null||sessionStorage.getItem(SS.EDITS_OF)===of){
+      ++inputEditGeneration;
+      sessionStorage.removeItem(SS.EDITS_OF);
+      names.push(SS.EDITS);
+    }
+    if(of)names.push(draftName(of));
+    else if(of==null)for(const key of Object.keys(sessionStorage)){
+      if(key.startsWith(SS.EDITS+':'))names.push(key.replace(/:idb$/,''));
+    }
+  }catch(_){}
+  return Promise.all(names.map(name=>SHEET_HANDOFF.clear(name).catch(()=>{})));
 }
 
 // HTML-escape for TEXT NODES (& < >). NOT safe inside an attribute value — use escAttr there.

@@ -8,13 +8,17 @@ from __future__ import annotations
 
 import math
 import re
-from dataclasses import dataclass
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, replace
+
+from engine.named.names import NONE
 
 from engine.program.execute import Result, run
 from engine.program.index import index_of
 from engine.program.language import Agg, Breakdown, Calc, Check, Col, Contains, Equals, InPeriod, InYears, InSection, OnLine, Program, Rank, Stated, Show, addresses_printed, answer_type_of, conditions_of, measure_columns
 from engine.program.names import (A_CODE, A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, COUNT, COUNT_DISTINCT, ENTITY_LINE, EV_ADDS_TWICE, EV_BARE_ZERO, EV_EMPTY, EV_FAILED, EV_FILTER_DID_NOTHING, EV_FRACTION_FOR_COUNT, EV_MANY_ROWS, EV_PRINTED_TIE, EV_RAN, EV_REPEATED_LINES, EV_ROW_COUNT_FOR_AMOUNT, EV_ROW_DUMP, EV_SHAPE_AGREES,
                                   EV_TOO_LARGE_FOR_SHARE, EV_TYPE_AGREES, EV_WRONG_KIND, SUM, coarse_type)
+from engine.program.names import AGG, SLOT_AGGREGATE, SLOT_ANSWER_TYPE, SLOT_FORM, SLOT_KEY, SLOT_MEASURE, SLOT_SHOWN
 from engine.program.scoring import ScoredProgram
 from engine.program.semantics import fold
 from engine.program.store import RequestTables
@@ -78,6 +82,346 @@ def significant_digits(value: float) -> int:
 
 def is_exact(a: float, b: float) -> bool:
     return abs(a - b) <= max(TIE_RELATIVE * abs(b), TIE_ABSOLUTE)
+
+
+@dataclass(frozen=True, slots=True)
+class CountConflict:
+    """A competing count over exactly the same rows, and one margin against the listed operand."""
+    alternative: int
+    margin: float
+    reason: str = "count"
+
+
+@dataclass(frozen=True, slots=True)
+class Alignment:
+    """What an executed program satisfies, leaves out or adds to the supported interpretation."""
+    supported: tuple[str, ...]
+    missing: tuple[str, ...]
+    unsupported: tuple[str, ...]
+    overlapping: bool
+    # Comparable additive populations only. Counts are diagnostic, the comparison uses row identities.
+    population: tuple[int, int, int] | None = None
+
+    def record(self):
+        return dict(supported=self.supported, missing=self.missing, unsupported=self.unsupported,
+                    overlapping=self.overlapping, population=self.population)
+
+
+def align_programs(programs, verified, reading, catalog):
+    from engine.program.language import coordinates, condition_coordinates
+    from engine.program.names import slot_of, SLOT_COMPARISON, SLOT_FILTER, SLOT_VALUE, SLOT_PERIOD
+    from engine.program.names import SLOT_CALC_OP, PLUS, CALC, coordinate
+    intent = reading.intent
+    explicit_sum = intent.role(SLOT_FORM) == CALC and intent.role(SLOT_CALC_OP) == PLUS
+    requirements = tuple(name for name, _ in intent.bindings)
+    result = []
+    for program, check in zip(programs, verified, strict=True):
+        names = set(coordinates(program, catalog.column_kind))
+        names.update(term.coordinate for term in check.scored.contributions)
+        extra = set()
+        figure = program.figure if isinstance(program, Stated) else program
+        population = None
+        overlapping = check.held(EV_ADDS_TWICE)
+        if isinstance(figure, Calc) and figure.op == PLUS and isinstance(figure.left, Agg):
+            scopes = index_of(catalog.table(figure.left.table)).additive_scopes(figure)
+            if scopes:
+                left, right = scopes
+                shared = (left & right).bit_count()
+                population = (left.bit_count(), right.bit_count(), shared)
+                overlapping |= bool(shared and left != right and not explicit_sum)
+        for condition in conditions_of(program):
+            if (isinstance(condition, Equals) and isinstance(condition.value, (int, float))
+                    and 1000 <= condition.value <= 2999 and float(condition.value).is_integer()
+                    and index_of(catalog.table(condition.column.table)).year_columns == (condition.column.position,)):
+                names.add(coordinate(SLOT_PERIOD, str(int(condition.value))))
+            for term in condition_coordinates(condition):
+                slot = slot_of(term)
+                if slot in (SLOT_COMPARISON, SLOT_FILTER, SLOT_VALUE, SLOT_PERIOD) and (
+                        slot in intent.excluded and reading.score(term) <= 0):
+                    extra.add(term)
+        result.append(Alignment(tuple(name for name in requirements if name in names),
+                                tuple(name for name in requirements if name not in names),
+                                tuple(sorted(extra)), overlapping, population))
+    return tuple(result)
+
+
+def bound_population(program, alignment):
+    """The first calculation can supply reliable source requirements to a retry.
+    A row count reads its predicate columns and needs no measure. A displayed
+    measure already satisfied by that same column adds no new requirement."""
+    from engine.program.language import OneOf, condition_coordinates
+    from engine.program.names import coordinate
+    if (not isinstance(program, Agg) or not program.where or program.taken
+            or program.summaries or program.magnitude or program.cells
+            or alignment.unsupported or alignment.overlapping):
+        return False
+    required = {coordinate(SLOT_FORM, AGG), coordinate(SLOT_AGGREGATE, program.function)}
+    redundant = set()
+    if isinstance(program.measure, Col):
+        required.add(coordinate(SLOT_MEASURE, program.measure.name))
+        redundant.add(coordinate(SLOT_SHOWN, program.measure.name))
+    elif program.function != COUNT or program.measure is not None:
+        return False
+    if set(alignment.missing) - redundant:
+        return False
+    for atom in program.where:
+        if not isinstance(atom, (Equals, OneOf)) or atom.stated:
+            return False
+        # The column alone is insufficient. Every member must be grounded.
+        required.update(condition_coordinates(atom))
+    return required.issubset(alignment.supported)
+
+
+def verified_binding(programs, alignments, supported):
+    """Use a physical constraint only when its one complete witness ran and
+    survived verification. The chooser still sees the competing alternatives."""
+    if len(supported) != 1:
+        return None
+    target, reason = supported[0]
+    matches = [i for i, program in enumerate(programs) if program == target]
+    if len(matches) != 1 or alignments[matches[0]].overlapping:
+        return None
+    return matches[0], reason
+
+
+def scoped_order(question, programs, alignments):
+    """Offer the bound aggregate before its unfiltered twin. Never discard either.
+    Require all the independent roles, a literal text value and a single unambiguous
+    inclusion. Do not privilege a member of a comparison or a summary line."""
+    from engine.program.language import condition_coordinates
+    from engine.program.names import SLOT_FILTER, SLOT_VALUE, slot_of
+    order = list(range(len(programs)))
+    if not programs or not isinstance(programs[0], Agg) or programs[0].where:
+        return order
+    first = programs[0]
+    if first.summaries or first.taken or first.cells or not isinstance(first.measure, Col):
+        return order
+    lack = set(alignments[0].missing)
+    if {slot_of(name) for name in lack} != {SLOT_FILTER, SLOT_VALUE}:
+        return order
+    if not {SLOT_FORM, SLOT_MEASURE, SLOT_AGGREGATE}.issubset({slot_of(n) for n in alignments[0].supported}):
+        return order
+    matches = []
+    question = fold(question)
+    def named(value):
+        return isinstance(value, str) and fold(value) and re.search(r"(?<!\w)" + re.escape(fold(value)) + r"(?!\w)", question)
+
+    for j, candidate in enumerate(programs):
+        if not isinstance(candidate, Agg) or len(candidate.where) != 1 or replace(candidate, where=()) != first:
+            continue
+        check = alignments[j]
+        condition = candidate.where[0]
+        if check.missing or check.unsupported or check.overlapping or not isinstance(condition, Equals):
+            continue
+        if condition.stated or not isinstance(condition.value, str) or set(condition_coordinates(condition)) != lack:
+            continue
+        if named(condition.value):
+            # Two explicit peers make the singular interpretation unsafe to prioritize.
+            from engine.program.language import OneOf
+            for other in programs:
+                for atom in conditions_of(other):
+                    if isinstance(atom, (Equals, OneOf)) and atom.column == condition.column:
+                        values = atom.values if isinstance(atom, OneOf) else (atom.value,)
+                        if any(named(v) and fold(v) != fold(condition.value) for v in values):
+                            return order
+            matches.append(j)
+    if len(matches) == 1:
+        order.insert(0, order.pop(matches[0]))
+    return order
+
+
+def semantic_conflicts(programs, answers, alignments, reading, existing, *, representative=None):
+    """Discount a disputed reading only when an executed witness resolves every required change.
+    No hard exclusions for uncertain interpretations. The chooser applies at most one margin
+    per candidate, subject to its existing rival-mass and unrelated-winner safeguards."""
+    from engine.program.names import SLOT_DIRECTION, SLOT_CALC_OP, SLOT_GRAIN
+    from engine.program.language import Compare, OneOf, condition_coordinates
+    from engine.program.names import SLOT_LINE, SLOT_SECTION, SLOT_PERIOD, SLOT_VALUE, SLOT_COMPARISON, slot_of
+    bindings = dict(reading.intent.bindings)
+    conflicts = dict(existing)
+    if not bindings:
+        return conflicts
+    # For single typed edits keep nested arithmetic sides, grouping,
+    # filtering and occurrence order fixed when checking a disputed operation or column.
+    def alternatives(program):
+        if isinstance(program, (Breakdown, Rank)):
+            yield SLOT_GRAIN, "grain"
+        if isinstance(program, Breakdown) and len(program.keys) == 1 and not program.grain:
+            yield SLOT_KEY, "keys"
+        if isinstance(program, Rank) and program.entity != ENTITY_LINE and program.key is not None:
+            yield SLOT_KEY, "key"
+        if isinstance(program, (Agg, Breakdown)):
+            if program.function not in (COUNT, COUNT_DISTINCT) and isinstance(program.measure, Col):
+                yield SLOT_MEASURE, "measure"
+                yield SLOT_AGGREGATE, "function"
+        if isinstance(program, Rank):
+            yield SLOT_DIRECTION, "direction"
+            if isinstance(program.measure, Col) and not program.distinct_values:
+                yield SLOT_MEASURE, "measure"
+        if isinstance(program, Show) and len(program.shown) == 1 and not program.step:
+            yield SLOT_SHOWN, "shown"
+        if isinstance(program, Calc):
+            yield SLOT_CALC_OP, "op"
+
+    def scope_change(program, other, gained):
+        # A filter can independently satisfy several slots. Require exactly one
+        # predicate edit, keep the same scope elsewhere and apply only its weakest margin.
+        if not isinstance(program, (Agg, Rank, Show, Breakdown)) or not gained:
+            return None
+        try:
+            if replace(program, where=other.where) != other:
+                return None
+        except ValueError:
+            return None
+        added = set(other.where) - set(program.where)
+        removed = set(program.where) - set(other.where)
+        if len(added) > 1 and not removed:
+            # Several missing conditions can be resolved together when they are
+            # independent, all are required, and no existing predicate is lost.
+            # Do not infer extra filters from an operator or a column alone.
+            if not all(isinstance(c, (Equals, InYears, InPeriod)) and not getattr(c, "stated", False)
+                       for c in added) or len({c.column for c in added}) != len(added):
+                return None
+            terms = {term for c in added for term in condition_coordinates(c)}
+            members = {term for term in terms if slot_of(term) in (SLOT_VALUE, SLOT_PERIOD)}
+            if len(members) != len(added) or not members <= gained or not gained <= terms or not members <= bindings.keys():
+                return None
+            return min(members, key=lambda term: (bindings[term], term))
+        if len(added) != 1 or len(removed) > 1:
+            return None
+        condition = next(iter(added))
+        if not gained.issubset(condition_coordinates(condition)):
+            return None
+        if removed:
+            old = next(iter(removed))
+            if type(old) is not type(condition) or getattr(old, "column", None) != getattr(condition, "column", None):
+                return None
+            if isinstance(condition, Compare) and condition.number != old.number:
+                return None
+        if isinstance(condition, Compare) and not removed:
+            # The operator alone is insufficient evidence for a new threshold.
+            return None
+        evidence = [name for name in gained if slot_of(name) in
+                    (SLOT_VALUE, SLOT_PERIOD, SLOT_LINE, SLOT_SECTION, SLOT_COMPARISON)]
+        if isinstance(condition, OneOf):
+            # One selected set must account for every member, not only the new one.
+            if any(slot_of(t) == SLOT_VALUE and t not in bindings for t in condition_coordinates(condition)):
+                return None
+        if evidence and isinstance(condition, (Equals, OneOf, InPeriod, InYears, OnLine, InSection, Compare)):
+            return min(evidence, key=lambda term: (bindings[term], term))
+        return None
+
+    for i, program in enumerate(programs):
+        here = alignments[i]
+        if i in existing or not here.missing or (representative is not None and i != representative):
+            continue
+        required = {slot_of(name): name for name in here.missing}
+        edits = [(required[slot], field) for slot, field in alternatives(program) if slot in required]
+        scope = any(slot in required for slot in (SLOT_VALUE, SLOT_PERIOD, SLOT_LINE, SLOT_SECTION, SLOT_COMPARISON))
+        if not edits and not scope:
+            continue
+        witnesses = []
+        for j, other in enumerate(programs):
+            if type(other) is not type(program) or (answers[i] == answers[j] and i != representative):
+                continue
+            there = alignments[j]
+            if there.overlapping or there.unsupported or there.missing or not set(here.supported).issubset(there.supported):
+                continue
+            gained = set(here.missing) - set(there.missing)
+            if (isinstance(program, Agg) and not program.where and isinstance(other, Agg)
+                    and not (program.cells or program.summaries or program.taken or program.magnitude)
+                    and program.function != other.function and program.measure == other.measure
+                    and program.function not in (COUNT, COUNT_DISTINCT) and other.function not in (COUNT, COUNT_DISTINCT)
+                    and isinstance(other.measure, Col) and len(other.where) >= 1
+                    and not (other.taken or other.cells or other.summaries or other.magnitude)
+                    and SLOT_AGGREGATE in required and SLOT_MEASURE in {slot_of(x) for x in here.supported}):
+                # A supported operation and a complete population can be absent
+                # together. Preserve measure, table and every other modifier.
+                op = required[SLOT_AGGREGATE]
+                term = scope_change(replace(program, function=other.function), other, gained - {op})
+                if term and op in gained:
+                    witnesses.append((j, min((op, term), key=lambda t: (bindings[t], t))))
+            if scope:
+                term = scope_change(program, other, gained)
+                if term:
+                    witnesses.append((j, term))
+            for term, field in edits:
+                if term not in there.supported or gained != {term}:
+                    continue
+                if getattr(other, field) == getattr(program, field):
+                    continue
+                try:
+                    if replace(program, **{field: getattr(other, field)}) != other:
+                        continue
+                except ValueError:
+                    continue
+                witnesses.append((j, term))
+        if witnesses and len({(answers[j], term) for j, term in witnesses}) == 1:
+            j, term = witnesses[0]
+            if answers[i] != answers[j] or (i == representative and len(witnesses) == 1):
+                conflicts[i] = CountConflict(j, bindings[term], slot_of(term))
+    return conflicts
+
+
+def count_conflicts(programs: Sequence[Program], answers: Sequence[str], options: Mapping[str, Mapping[str, str]],
+                    fields: Mapping[str, Mapping[str, float]]) -> dict[int, CountConflict]:
+    """The reading asks for rows, or for distinct values of one column. Check only plain counts with a concrete
+    rival in the offer. Keep filters, table and summary treatment fixed. None on a numeric measure question is
+    common for a text attribute, so compare named columns only when the shown field independently names it too."""
+    distinct = [(i, p) for i, p in enumerate(programs) if isinstance(p, Agg) and p.function == COUNT_DISTINCT
+                and isinstance(p.measure, Col) and not p.spellings and not p.magnitude]
+    if not distinct:
+        return {}
+
+    def stated(slot: str) -> dict[str, float]:
+        return {name.split(":", 1)[1]: fields[slot][option] for option, name in options.get(slot, {}).items()
+                if option in fields.get(slot, {})}
+
+    if stated(SLOT_FORM).get(AGG, 0) <= 0.5 or stated(SLOT_ANSWER_TYPE).get(A_COUNT, 0) <= 0.5:
+        return {}
+    aggregate = stated(SLOT_AGGREGATE)
+    measure = stated(SLOT_MEASURE)
+    shown = stated(SLOT_SHOWN)
+    rows = aggregate.get(COUNT, 0) > 0.5
+    if rows:
+        # A named entity could require collapsing repeated rows, even without a distinct aggregate reading.
+        keys = stated(SLOT_KEY)
+        if not keys or not all(fields.get(slot, {}).get(NONE, 0) > 0.5 for slot in (SLOT_MEASURE, SLOT_SHOWN, SLOT_KEY)):
+            return {}
+        # Require a witness for the row grain. The strongest named key must have one distinct, nonblank
+        # value per kept row. A repeated customer on an order sheet is not interchangeable with an order.
+        target = max(keys, key=keys.get)
+        if keys[target] <= sum(keys.values()) / 2:
+            return {}
+    elif aggregate.get(COUNT_DISTINCT, 0) <= 0.5 or not measure or not shown:
+        return {}
+    else:
+        target = max(measure, key=measure.get)
+        if measure[target] <= sum(measure.values()) / 2 or target not in shown or any(
+                p >= shown[target] for name, p in shown.items() if name != target):
+            return {}
+
+    positions = {p: i for i, p in enumerate(programs) if isinstance(p, Agg)}
+    operands = {p.measure.name: p.measure for _, p in distinct}
+    conflicts = {}
+    for i, program in distinct:
+        if target not in operands or operands[target].table != program.table:
+            continue
+        by_column = replace(program, measure=operands[target])
+        if rows:
+            other = replace(program, function=COUNT, measure=None)
+            if by_column not in positions or other not in positions or answers[positions[by_column]] != answers[positions[other]]:
+                continue
+            margin = aggregate[COUNT] - aggregate.get(COUNT_DISTINCT, 0)
+        else:
+            if program.measure.name not in measure:
+                continue
+            other = by_column
+            margin = measure[target] - measure[program.measure.name]
+        j = positions.get(other)
+        if j is not None and answers[i] != answers[j] and margin > 0:
+            conflicts[i] = CountConflict(j, margin)
+    return conflicts
 
 
 def shape_evidence(rows: tuple[tuple, ...], program: Program, expected: str | None) -> list[Evidence]:
@@ -274,4 +618,4 @@ def verify(programs, tables: RequestTables, expected: str | None = None, *, top:
     return tuple(out)
 
 
-__all__ = ["Evidence", "LINES_READ", "MIN_RUN", "Verified", "adds_across_members", "is_exact", "printed_tie_evidence", "shape_evidence", "significant_digits", "verify", "verify_one"]
+__all__ = ["Alignment", "align_programs", "scoped_order", "semantic_conflicts", "CountConflict", "count_conflicts", "Evidence", "LINES_READ", "MIN_RUN", "Verified", "adds_across_members", "is_exact", "printed_tie_evidence", "shape_evidence", "significant_digits", "verify", "verify_one"]

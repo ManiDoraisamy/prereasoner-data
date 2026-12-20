@@ -56,10 +56,21 @@ const retriedCheck = {state: 'retried', level: 'likely_correct', confidence: nul
 const revised = R.revisedTurn(turn, {reply: '876.50', check: retriedCheck});
 assert.strictEqual(revised.replaced, true);
 assert.strictEqual(revised.reply, '876.50');
-assert.deepStrictEqual(revised.check.first, {reply: '42', reason: erred.reason});
+assert.deepStrictEqual(revised.check.first, {reply: turn.reply, reason: erred.reason});
 const shown = R.renderCheck(revised.check, 'data-retry="0"');
 assert.match(shown, /check-likely_correct/);
-assert.match(shown, /First answer: 42 This answer is very likely wrong\./);
+assert.match(shown, /First answer: 42/);
+assert.match(shown, /This answer is very likely wrong\./);
+assert.match(shown, /3 rows could not be matched\./);
+const firstBook = {analysis_id: 'a_' + '1'.repeat(32), revision: 1, slug: 'total'};
+const long = 'X'.repeat(200) + '\n<em>mixed units</em>';
+const reopened = R.keptTurn({reply: long, analysis: firstBook, check: erred,
+    retry: {reply: 'new', check: retriedCheck, analysis: {...firstBook, revision: 2}}});
+assert.strictEqual(reopened.check.first.reply, long);
+assert.deepStrictEqual(reopened.check.first.analysis, firstBook);
+assert.strictEqual(reopened.analysis.revision, 2);
+assert.match(R.renderCheck(reopened.check), /&lt;em&gt;mixed units&lt;\/em&gt;/);
+assert.doesNotMatch(R.renderCheck(reopened.check), /<em>mixed units/);
 assert.match(shown, /SELECT SUM\(&quot;Amount&quot;\) FROM &quot;orders&quot;/);
 assert.match(shown, /checkretry/, 'a retried answer can be retried again');
 assert.ok(!R.owesRetry(revised.check));
@@ -108,7 +119,7 @@ assert.deepStrictEqual(again.check.retry, retriedCheck.retry);
 assert.strictEqual(again.check.reason, retriedCheck.reason);
 assert.strictEqual(again.check.note, 'The retry did not finish.');
 const twice = R.revisedTurn({reply: revised.reply, check: revised.check}, {reply: '900', check: retriedCheck});
-assert.deepStrictEqual(twice.check.first, {reply: '42', reason: erred.reason});
+assert.deepStrictEqual(twice.check.first, {reply: turn.reply, reason: erred.reason});
 
 // The transcript the assistant reads: the retry is asked with what came before the turn, and its answer replaces the
 // turn's there.

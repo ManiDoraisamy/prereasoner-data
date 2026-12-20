@@ -230,11 +230,16 @@ async def call_conversation_sync(tables: list[dict], *, conversation_key: str, q
     nothing again (changed false); its questions then name them by ``source_hash`` and carry no rows, as the web
     clients' do. Raises EngineStatusError on a refusal, StoredSourceError(413) past the key's storage."""
     base = (base_url or _engine_base_url()).rstrip("/")
-    body = {"tables": tables, "conversation_key": conversation_key, "question": question[:2000]}
+    from engine.request_limits import JSONBodyError, workbook_body
+    try:
+        body, encoding = workbook_body({"tables": tables, "conversation_key": conversation_key,
+                                        "question": question[:2000]})
+    except JSONBodyError as exc:
+        raise EngineStatusError(exc.status_code, str(exc)) from exc
     try:
         async with _http(client, timeout) as http:
-            r = await _send(http, "POST", f"{base}/api/conversation/sync", json=body,
-                            headers=_headers(token, request_id), timeout=timeout or DEFAULT_TIMEOUT)
+            r = await _send(http, "POST", f"{base}/api/conversation/sync", content=body,
+                            headers={**_headers(token, request_id), **encoding}, timeout=timeout or DEFAULT_TIMEOUT)
     except httpx.HTTPError as e:
         raise EngineStatusError(503, f"could not reach the Prereasoner engine at {base}: {e}") from e
     if r.status_code in (400, 413):

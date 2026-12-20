@@ -26,24 +26,25 @@ from __future__ import annotations
 import contextvars
 import json
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from contextlib import contextmanager
+from dataclasses import dataclass, field, replace
 
 from engine.llm import decide
 from engine.named.chooser import PRIOR, score_candidates
 from engine.named.units import Target
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
-from engine.program.closed import (ANSWERED, ERRED, WARNED, answer_key, choice_record, choose_answer, convert_choice, convert_record, group_records, group_values,
-                                   fused_reading, holds_record, order_record, reading_record, said_record, scale_record, table_scales, tie_record,
+from engine.program.closed import (ANSWERED, CHOOSE_K, ERRED, WARNED, answer_key, choice_record, choose_answer, convert_choice, convert_record, group_records, group_values,
+                                   fused_reading, grouping_fields, holds_record, order_record, reading_record, said_record, scale_record, table_scales, tie_record,
                                    value_set_question)
 from engine.program.dates import typed_dates
 from engine.program.decoder import Decoder
 from engine.program.index import stated_probability
 from engine.program.language import Program, coordinates
-from engine.program.output import in_header_words, read_as
+from engine.program.output import choice_words, in_header_words, read_as
 from engine.program.scoring import DEFAULT_WEIGHTS
 from engine.program.stock import stock_reader, workbook_targets
 from engine.program.store import RequestTables
-from engine.program.verifier import verify
+from engine.program.verifier import align_programs, bound_population, count_conflicts, scoped_order, semantic_conflicts, verified_binding, verify
 from engine.request_timing import count, span
 from engine.sheet import compile_workbook
 from engine.sheet.names import TAB_NAME
@@ -81,9 +82,9 @@ class Answer:
     probability that it is right (engine/program/mark.py), which sets its kind.
 
     For serving, evaluation and display: listed_* hold every candidate that returned rows, in decoder order (the choice's
-    r00, r01, ...): its program, read-as line, rows and its answer's identity (closed.answer_key); pick is the likeliest
-    answer's first listing (None when nothing ran) and runner_up the next answer's; probabilities is the choice's answer
-    (None when nothing ran); tokens are the input tokens the calls billed."""
+    r00, r01, ...): its program, read-as line, rows and its answer's identity (closed.answer_key); pick is the supported
+    listing when physically constrained, otherwise the strongest for the winning answer (None when nothing ran). scores holds each listing's final answer mass, while
+    probabilities keeps the raw choice. traces records applied adjustments by listing. tokens counts billed input tokens."""
     kind: str
     program: Program | None
     rows: tuple[tuple, ...]
@@ -101,6 +102,23 @@ class Answer:
     alike: bool = False
     sure: bool = False
     mark: float | None = None
+    scores: tuple[float, ...] = ()
+    traces: dict[int, dict] = field(default_factory=dict)
+
+
+_observed_pool = contextvars.ContextVar("observed_pool", default=None)
+
+
+@contextmanager
+def observe_pool():
+    """Expose the actual verified listings to a diagnostic caller even if the choice call fails.
+    Local to one question. The observer never supplies an answer or changes what the chooser sees."""
+    pool = {}
+    token = _observed_pool.set(pool)
+    try:
+        yield pool
+    finally:
+        _observed_pool.reset(token)
 
 
 def prepare(workbook: WorkbookPayload) -> Prepared:
@@ -120,13 +138,26 @@ def prepare(workbook: WorkbookPayload) -> Prepared:
         with span("decisions_dates"):
             typed = typed_dates(catalog)
         scales, groups = scaled.result(), grouped.result()
+    if typed and not groups:
+        from engine.sheet.grid import reads_typed
+        # A proposed date may not occur on any sheet. Avoid rebuilding the catalog
+        # or dropping the only reusable model for an unchanged single-tab workbook.
+        if not any(reads_typed(tab, typed) for tab in workbook.tabs):
+            return prepare_catalog(catalog, typed, scales=scales, groups=groups)
     if typed or groups:
         # its own span, apart from the first compile's: the [timing] line tells the first compile from the one again,
         # and counts the tabs compiled again and what made them (the texts typed as dates, the key columns grouped)
+        # No reader needs the first catalog after the three calls join. A one-tab
+        # workbook has no other tab to reuse, so release its model as well.
+        del catalog
+        if len(model.tabs) == 1:
+            model = None
         with span("program_compile_again"):
             again = compile_workbook(workbook, typed, before=model, groups=groups, roles=roles)
+            rebuilt = 1 if model is None else sum(1 for tab, first in zip(again.tabs, model.tabs) if tab is not first)
+            del model
             catalog = Catalog.from_model(again)
-        count("program_compile_again_tabs", sum(1 for tab, first in zip(again.tabs, model.tabs) if tab is not first))
+        count("program_compile_again_tabs", rebuilt)
         count("dates_typed", len(typed))
         count("group_columns", sum(len(columns) for columns in groups.values()))
     return prepare_catalog(catalog, typed, scales=scales, groups=groups)
@@ -229,7 +260,7 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
         record = reading_record(question, named, catalog, in_view)
     said_state, said_questions, said_words = said_record(question)
     order_state, order_questions = order_record(question)
-    tie_state, tie_questions = tie_record(question)
+    tie_state, tie_questions = tie_record(question, record, catalog)
     holds_state, holds_questions, held_texts = holds_record(question, named.reading.scores)
     with span("decisions_read"), ThreadPoolExecutor(max_workers=4) as beside:
         # the said, order, tie and holds calls read the question alone, so they run beside the reading call and the value-set call
@@ -246,25 +277,81 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
         holds = holds_call.result() if holds_call is not None else None
     tokens = reading.tokens + (sets.tokens if sets else 0) + (said.tokens if said else 0) + order.tokens + tie.tokens + (holds.tokens if holds else 0)
     with span("program_pool"):
-        fused = fused_reading(named, record, reading.fields, set_names, sets.fields["value_set"] if sets else None,
+        record, fields = grouping_fields(record, reading.fields, tie.fields)
+        fused = fused_reading(named, record, fields, set_names, sets.fields["value_set"] if sets else None,
                               said_words, said.fields if said else None, prepared.linked, {**order.fields, **tie.fields}, catalog,
                               set(prepared.scales.values()), held_texts, holds.fields["holds"] if holds else None)
         decoded = prepared.decoder.decode(fused.reading, k=DECODE_K, weights=DEFAULT_WEIGHTS)
         verified = verify(decoded.programs, tables, fused.expected, top=DECODE_K)
         listed = [candidate for candidate in score_candidates(verified, fused, catalog, PRIOR) if candidate.rows]
-        lines = tuple(read_as(candidate.verified.scored.program, catalog) for candidate in listed)
+        programs = tuple(candidate.verified.scored.program for candidate in listed)
+        alignment = align_programs(programs, [candidate.verified for candidate in listed], fused.reading, catalog)
+        binding = verified_binding(programs[:CHOOSE_K], alignment, decoded.supported)
+        order = scoped_order(question, programs[:CHOOSE_K], alignment)
+        if binding:
+            order.insert(0, order.pop(order.index(binding[0])))
+        if order and order[0]:
+            order.extend(range(len(order), len(listed)))
+            listed = [listed[j] for j in order]
+            programs = tuple(programs[j] for j in order)
+            alignment = tuple(alignment[j] for j in order)
+        lines = tuple(read_as(program, catalog) for program in programs)
         answers = tuple(answer_key(candidate.rows) for candidate in listed)
+        observed = _observed_pool.get()
+        if observed is not None:
+            observed.update(catalog=catalog, programs=programs, rows=tuple(c.rows for c in listed),
+                            decoded=len(decoded.programs), verified=len(verified),
+                            search=decoded, checks=verified, fields=fields, options=record.options, alignment=alignment,
+                            interpreted=fused.reading.scores, expected=fused.expected, offer_order=order,
+                            bindings=fused.reading.intent.bindings, exclusions=fused.reading.intent.excluded,
+                            source_constraint=binding[1] if binding else None)
     probabilities = None
     if listed:
         with span("decisions_choose"):
-            state, questions = choice_record(catalog, question, [(line, candidate.rows) for line, candidate in zip(lines, listed)], in_view,
-                                             [candidate.verified.scored.program for candidate in listed])
+            choices = [(choice_words(program, catalog), candidate.rows)
+                       for program, candidate in zip(programs, listed, strict=True)]
+            state, questions = choice_record(catalog, question, choices, in_view, programs)
             choice = decide(state, questions)
         probabilities, tokens = choice.fields["reading"], tokens + choice.tokens
     worded = tuple(in_header_words(candidate.verified.scored.program, catalog) for candidate in listed)
     # a reading that leaves out lines the sheet states as summaries rests on the group question's reading of them
     rests_on = tuple(stated_probability(candidate.verified.scored.program, catalog) for candidate in listed)
-    decision = choose_answer(probabilities, answers, worded, reading.fields, rests_on)
+    conflicts = count_conflicts(programs[:CHOOSE_K], answers, record.options, reading.fields)
+    conflicts = semantic_conflicts(programs[:CHOOSE_K], answers, alignment, fused.reading, conflicts)
+    # A complete, independently witnessed interval, scale or population has
+    # a unique physical interpretation. Keep raw mass and mark disagreement.
+    decision = choose_answer(probabilities, answers, worded, reading.fields, rests_on, conflicts,
+                             required_pick=0 if binding else None)
+    # Retain the source of each adjustment on the query record. It contains only indices and weights.
+    traces = {i: {"summary_support": p} for i, p in enumerate(rests_on) if p != 1}
+    # Identical answers can arise from different calculations. Prefer the one
+    # supported by every binding only when a single role edit repairs the winner.
+    # This never moves answer mass, changes the mark, or overrides a count check.
+    at = decision.pick
+    if binding and at == 0:
+        traces.setdefault(at, {}).update(source_constraint=binding[1])
+    elif at is not None and bound_population(programs[at], alignment[at]):
+        traces.setdefault(at, {}).update(source_constraint="bound_population")
+    if not binding and at is not None and at not in conflicts and alignment[at].missing and answers[:CHOOSE_K].count(answers[at]) > 1:
+        repair = semantic_conflicts(programs[:CHOOSE_K], answers, alignment, fused.reading, {},
+                                    representative=at).get(at)
+        if repair and answers[repair.alternative] == answers[at] and repair.alternative not in conflicts:
+            other = repair.alternative
+            if (rests_on[other] >= rests_on[at] and probabilities.get(f"r{other:02d}", 0) > 0
+                    and listed[at].rows == listed[other].rows):
+                traces.setdefault(other, {}).update(replaced_reading=at, supported_role=repair.reason)
+                decision = replace(decision, pick=other)
+    for i, conflict in decision.adjustments:
+        traces.setdefault(i, {}).update({conflict.reason + "_alternative": conflict.alternative,
+                                         conflict.reason + "_margin": conflict.margin})
+    if observed is not None:
+        from engine.program.closed import answer_masses
+        raw, first = answer_masses(probabilities, answers)
+        raw_leader = min(raw, key=lambda a: (-raw[a], first[a]), default=None)
+        observed.update(raw_group=first.get(raw_leader),
+                        group_changed=decision.pick is not None and answers[decision.pick] != raw_leader,
+                        pick=decision.pick, weighted=decision.scores, adjustments=traces,
+                        choice=probabilities, mark=decision.mark, runner_up=decision.runner_up)
     chosen = listed[decision.pick] if decision.pick is not None else None
     uncertain: tuple[str, ...] = ()
     if decision.kind == WARNED and decision.runner_up is not None:
@@ -273,8 +360,8 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
     return Answer(decision.kind, chosen.verified.scored.program if chosen else None, chosen.rows if chosen else (),
                   lines[decision.pick] if chosen else "", decision.mass, uncertain, lines,
                   tuple(candidate.rows for candidate in listed), answers, probabilities, tokens,
-                  tuple(candidate.verified.scored.program for candidate in listed), decision.pick, decision.runner_up,
-                  decision.alike is not None, decision.sure, decision.mark)
+                  programs, decision.pick, decision.runner_up,
+                  decision.alike is not None, decision.sure, decision.mark, decision.scores, traces)
 
 
-__all__ = ["ANSWERED", "DECODE_K", "ERRED", "WARNED", "Answer", "Prepared", "answer", "convert_target", "prepare", "prepare_catalog"]
+__all__ = ["ANSWERED", "DECODE_K", "ERRED", "WARNED", "Answer", "Prepared", "answer", "convert_target", "observe_pool", "prepare", "prepare_catalog"]

@@ -608,7 +608,7 @@ function turnHtml(){                                          // the CURRENT (li
 // for the live turn; ``retrying``, its retry is out. The direct path asks no model, so it offers no Retry.
 function checkMark(check,index,retrying){
   const shared=window.PrereasonerTurnRenderer;
-  return shared&&shared.renderCheck?shared.renderCheck(check,ORCH?'onclick="retryTurn('+(index==null?'':index)+')"':null,!!retrying):'';
+  return shared&&shared.renderCheck?shared.renderCheck(check,ORCH?'onclick="retryTurn('+(index==null?'':index)+')"':null,!!retrying,analysisHeading):'';
 }
 // An archived turn's markup, from what it keeps: written when the turn is archived, when its retry comes back, and
 // when a saved chat opens (``saved``: a saved turn shows its analysis on either path).
@@ -628,7 +628,8 @@ async function retryTurn(index){
   const held=index==null?null:CHAT[index];
   if(held?(held.retrying||held.failed||!held.q||!held.reply):(!SETTLED||FAILMSG||RETRYING||!CONV))return;
   const key=held?(held.key=held.key||newTurnKey()):TURN_KEY, cid=convId();
-  const q=held?held.q:question, was=held?{reply:held.reply,check:held.check}:{reply:CONV,check:CHECK};
+  const q=held?held.q:question, was=held?{reply:held.reply,check:held.check,analysis:held.analysis}:
+    {reply:CONV,check:CHECK,analysis:TURN_ANALYSIS};
   if(held){ held.retrying=true; held.html=archivedTurnHtml(held,index); } else RETRYING=true;
   renderRail();
   let retried=null;
@@ -868,7 +869,7 @@ function renderSourceStatus(){
 function markSourceAnswerCurrent(){const info=sourceStatusInfo();info.stale=false;writeSourceInfo(info);EDITED=false;RECALCULATING=false;SOURCE_RECALC_ERROR=false;}
 function paint(){ renderTabs(); renderSheet(); renderRail(); renderSourceStatus(); }
 const SHEETS_KEPT_CHANGING='The sheets changed again while this was asked (in another tab, on another device or in the sidebar). Ask again to answer on the latest sheets.';
-function fail(m,options){ FAILMSG=String(m||'something went wrong'); FAILHOME=!!(options&&options.home); FAILRECALC=!!(options&&options.recalc); STATUS='failed';if(RECALCULATING){RECALCULATING=false;SOURCE_RECALC_ERROR=true;}paint(); }
+function fail(m,options){ unsentInputs(); FAILMSG=String(m||'something went wrong'); FAILHOME=!!(options&&options.home); FAILRECALC=!!(options&&options.recalc); STATUS='failed';if(RECALCULATING){RECALCULATING=false;SOURCE_RECALC_ERROR=true;}paint(); }
 
 /* ---------------- the run (streaming + fallbacks) ---------------- */
 const ENDPOINT=API_BASE+WB.endpoint;
@@ -918,44 +919,103 @@ function settleDirty(){ const inputs=BOOK.filter(s=>s.cls==='input'); if(!inputs
   const was=EDITED; EDITED=inputs.some(s=>s._edited); if(EDITED!==was) renderSourceStatus(); return true; }
 function refreshDirty(){ const inputs=BOOK.filter(s=>s.cls==='input'); if(!inputs.length||!inputs.every(s=>s._base!=null))return false;
   inputs.forEach(s=>{ s._edited=null; }); settleDirty(); renderSourceStatus(); keepInputEdits(); return true; }
-// An input edit not yet recalculated is the person's, and outlives a reload of the page: the edited sheets are kept for
-// this conversation (SHEET_HANDOFF under SS.EDITS, beside the sheets the conversation stores under SS.TABLES), and a
-// reload draws them over the stored ones with "Answer is stale. Recalculate" (restoreInputEdits). A reload drew the
-// stored sheets and the edit was gone, with no word of it (the review, 2026-12-17). Undone to the stored values, the
-// record goes; a turn that sends the edit takes it into the stored sheets (syncInputsToSheets). The record names its
-// account and conversation (SS.EDITS_OF): another account's or conversation's edit never shows, and New chat and sign-out
-// drop it (shared.js forgetInputEdits). Only the edited sheets are written, after the edit is drawn, in idle time and one
-// write after another; a write the tab's storage refuses drops the record, so a reload never draws an older edit, and
-// a sheet is written whole or not at all (SHEET_HANDOFF.put).
-let editKeepTimer=null, editWrite=Promise.resolve();
+// An edit belongs to one account and conversation in this tab. The journal stores
+// old and new values so a single edit to a large sheet fits in session storage.
+let editKeepTimer=null, editGeneration=0, pendingAccount=0;
 function inputCsv(s){ return [s.cols.map(csvCell).join(',')].concat((s.rows||[]).map(r=>r.map(csvCell).join(','))).join('\n'); }
-function keepInputEdits(){ clearTimeout(editKeepTimer);
-  editKeepTimer=setTimeout(()=>(window.requestIdleCallback||(work=>setTimeout(work,0)))(()=>{ settleDirty(); storeInputEdits(); },{timeout:1000}),300); }
 function editsOf(cid){ return window.__uid&&cid?window.__uid+' '+cid:''; }
-function storeInputEdits(){
-  const cid=convId(), of=editsOf(cid); if(!of)return;
-  if(!EDITED){ dropInputEdits(); return; }
-  const edited=BOOK.filter(s=>s.cls==='input'&&s._edited&&s.si!=null&&SHEETS[s.si]).map(s=>({si:s.si,name:SHEETS[s.si].name,data:inputCsv(s)}));
-  editWrite=editWrite.then(()=>SHEET_HANDOFF.put(SS.EDITS,edited,{current:()=>EDITED&&editsOf(convId())===of,fields:{[SS.EDITS_OF]:of}}))
-    .catch(()=>forgetInputEdits());
+function draftEntry(sh){
+  const [cols,rows]=JSON.parse(sh._base), entry={si:sh.si,name:SHEETS[sh.si].name};
+  if(JSON.stringify(sh.cols)===JSON.stringify(cols)&&sh.rows.length===rows.length){
+    const changes=[];
+    for(let i=0;i<rows.length;i++){
+      if(rows[i].length!==sh.rows[i].length)return {...entry,data:inputCsv(sh)};
+      for(let j=0;j<rows[i].length;j++)if(rows[i][j]!==sh.rows[i][j]){
+        changes.push([i,j,rows[i][j],sh.rows[i][j]]);
+        if(changes.length>5000)return {...entry,data:inputCsv(sh)};
+      }
+    }
+    return {...entry,changes,cols};
+  }
+  return {...entry,data:inputCsv(sh)};
 }
-function dropInputEdits(){ clearTimeout(editKeepTimer); forgetInputEdits(); }
-function heldInputEdits(cid){ try{ const of=editsOf(cid); return !!of&&sessionStorage.getItem(SS.EDITS_OF)===of; }catch(_){ return false; } }
+function keepInputEdits(){
+  clearTimeout(editKeepTimer);
+  const gen=++editGeneration, account=inputEditGeneration, of=editsOf(convId());
+  pendingAccount=account;
+  editKeepTimer=setTimeout(()=>{
+    if(gen===editGeneration&&account===inputEditGeneration&&of===editsOf(convId()))storeInputEdits();
+  },100);
+}
+window.addEventListener('pagehide',()=>{ if(editKeepTimer!=null&&pendingAccount===inputEditGeneration)storeInputEdits(); });
+function editedInputs(){return BOOK.filter(s=>s.cls==='input'&&s._edited&&s.si!=null&&SHEETS[s.si]);}
+function storeInputEdits(){
+  clearTimeout(editKeepTimer); editKeepTimer=null;
+  const of=editsOf(convId()), gen=editGeneration, account=inputEditGeneration;
+  if(!of||!settleDirty())return;
+  if(!EDITED){dropInputEdits();return;}
+  const current=()=>editsOf(convId())===of&&gen===editGeneration&&account===inputEditGeneration&&
+    (EDITED||!!(EDIT_BASE&&EDIT_BASE.pending&&EDIT_BASE.generation===gen));
+  const entries=editedInputs().map(draftEntry);
+  SHEET_HANDOFF.put(draftName(of),entries,{current,fields:{[SS.EDITS_OF]:of}})
+    .catch(()=>{if(current())dropInputEdits();});
+}
+function dropInputEdits(){
+  clearTimeout(editKeepTimer); editKeepTimer=null; ++editGeneration;
+  forgetInputEdits(editsOf(convId()));
+}
+function heldInputEdits(cid){
+  const of=editsOf(cid);
+  try{return !!of&&!!(sessionStorage.getItem(draftName(of))||SHEET_HANDOFF.waiting(draftName(of))||
+    sessionStorage.getItem(SS.EDITS_OF)===of);}catch(_){return false;}
+}
 async function restoreInputEdits(){
-  const cid=convId();
-  if(!heldInputEdits(cid)){ dropInputEdits(); return; }
-  const kept=await SHEET_HANDOFF.get(SS.EDITS).catch(()=>null);
-  if(!Array.isArray(kept)||convId()!==cid)return;
-  kept.forEach(k=>{ const si=keptSheet(k), sh=si<0?null:BOOK.find(s=>s.cls==='input'&&s.si===si);
-    if(!sh||typeof k.data!=='string')return;
-    const p=parseCSV(k.data); sh.cols=p.cols; sh.rows=p.rows; });
+  const cid=convId(), of=editsOf(cid);
+  if(!of)return;
+  const previous=sessionStorage.getItem(SS.EDITS_OF);
+  // Move an existing tab's one unscoped draft once, including any
+  // IndexedDB pointer. Only its original owner may acquire it.
+  if(previous&&previous.startsWith(window.__uid+' ')){
+    const name=draftName(previous);
+    if(!sessionStorage.getItem(name)&&!SHEET_HANDOFF.waiting(name)){
+      const saved=await SHEET_HANDOFF.get(SS.EDITS).catch(()=>null);
+      if(saved&&sessionStorage.getItem(SS.EDITS_OF)===previous){
+        const current=()=>sessionStorage.getItem(SS.EDITS_OF)===previous&&editsOf(convId())===of;
+        if(!await SHEET_HANDOFF.put(name,saved,{current}).catch(()=>false))return;
+        await SHEET_HANDOFF.clear(SS.EDITS).catch(()=>{});
+      }
+    }
+  }
+  if(previous&&previous!==of){
+    if(!previous.startsWith(window.__uid+' '))await forgetInputEdits();
+    else sessionStorage.removeItem(SS.EDITS_OF);
+  }
+  if(!heldInputEdits(cid))return;
+  const kept=await SHEET_HANDOFF.get(draftName(of)).catch(()=>null);
+  if(!Array.isArray(kept)||editsOf(convId())!==of)return;
+  const edits=[];
+  for(const k of kept){
+    const si=keptSheet(k), sh=si<0?null:BOOK.find(s=>s.cls==='input'&&s.si===si);
+    if(!sh){fail(EDIT_CONFLICT);return;}
+    if(typeof k.data==='string')edits.push([sh,parseCSV(k.data)]);
+    else if(Array.isArray(k.changes)){
+      if(JSON.stringify(k.cols)!==JSON.stringify(sh.cols)||k.changes.some(([i,j,old,value])=>
+        !sh.rows[i]||![String(old),String(value)].includes(String(sh.rows[i][j])))){
+        fail('The sheet changed. Your saved edit is still in this tab.');return;
+      }
+      edits.push([sh,k.changes]);
+    }
+  }
+  for(const [sh,edit] of edits){
+    if(Array.isArray(edit))for(const [i,j,,value] of edit)sh.rows[i][j]=value;
+    else {sh.cols=edit.cols;sh.rows=edit.rows;}
+  }
   refreshDirty(); paint();
 }
 // The sheet a kept edit was made on is the one of its name: the conversation's sheets can come back in another order
 // (the sidebar sends the tab in view first, and reopening the chat from the drawer draws the store's copy), and an
 // edit is never drawn on another sheet. The edit of a sheet moved since was dropped, and the person's edit with it.
 function keptSheet(k){
-  if(SHEETS[k.si]&&SHEETS[k.si].name===k.name)return k.si;
   const named=SHEETS.map((s,i)=>s.name===k.name?i:-1).filter(i=>i>=0);
   return named.length===1?named[0]:-1;
 }
@@ -1152,12 +1212,33 @@ function csvCell(v){ v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.repla
 let EDIT_BASE=null;
 function sentEditBase(){ EDIT_BASE=null; }
 let SHEETS_NOTE=null;                                        // what the live turn's sheets took from another copy, shown above it
-function syncInputsToSheets(){                                // serialize edited input sheets back to SHEETS (+ persist) before a run
+function syncInputsToSheets(){
+  if(!EDITED)return;
+  // Serialize only the changed inputs. Retain the acknowledged snapshot
+  // and its edit journal until the store accepts this exact upload.
+  storeInputEdits();
   const cid=convId();
-  if(!EDIT_BASE||EDIT_BASE.cid!==cid) EDIT_BASE={cid, sheets:SHEETS.map(s=>({name:s.name,data:s.data}))};
-  BOOK.filter(s=>s.cls==='input').forEach(s=>{ if(s.si!=null&&SHEETS[s.si]) SHEETS[s.si].data=inputCsv(s); });
-  SHEET_HANDOFF.put(SS.TABLES, SHEETS).catch(()=>{});
-  dropInputEdits();                                          // the edit is in the sheets the turn sends now
+  EDIT_BASE={cid,sheets:SHEETS.slice(),generation:editGeneration,account:inputEditGeneration,pending:true};
+  for(const sh of editedInputs())SHEETS[sh.si]={...SHEETS[sh.si],data:inputCsv(sh)};
+}
+async function acceptedInputs(cid){
+  const edit=EDIT_BASE;
+  if(!edit||!edit.pending||edit.cid!==cid)return;
+  edit.pending=false;
+  const current=()=>convId()===cid&&inputEditGeneration===edit.account&&EDIT_BASE===edit;
+  await SHEET_HANDOFF.put(SS.TABLES,SHEETS,{current}).catch(()=>{});
+  if(current()&&edit.generation===editGeneration)dropInputEdits();
+}
+function unsentInputs(){
+  const edit=EDIT_BASE;
+  if(!edit||!edit.pending||edit.cid!==convId()||edit.account!==inputEditGeneration)return;
+  EDIT_BASE=null;
+  SHEETS.splice(0,SHEETS.length,...edit.sheets);
+  for(const sh of BOOK)if(sh.cls==='input'&&SHEETS[sh.si]){
+    const before=parseCSV(SHEETS[sh.si].data);
+    sh._base=inputSig(before);
+  }
+  refreshDirty();
 }
 // The person's edit merged into the sheets the store holds now, when another tab, device or the sidebar stored other
 // sheets since the page's copy (the sync's 409: workbook-conversations.js syncSheets). Each cell the person changed goes
@@ -1187,7 +1268,8 @@ async function mergeMovedSheets(token,cid){
       if(seen.added>0) there.push(m.name+': '+seen.added+' row'+(seen.added===1?'':'s')+' added');
       continue; }
     if(!t){ gone.push(m.name); continue; }
-    const merged=b?mergeSheet(parseCSV(b.data),parseCSV(m.data),parseCSV(t.data)):null;
+    const sameImport=b&&JSON.stringify(b.import||null)===JSON.stringify(t.import||null);
+    const merged=sameImport?mergeSheet(parseCSV(b.data),parseCSV(m.data),parseCSV(t.data)):null;
     edits.push({name:m.name, mine:m, merged});
     if(!merged){ held.push(m.name+': other columns or rows there'); continue; }
     merged.changed.forEach(d=>there.push(cell(m.name,merged.cols,d.r,d.c)+': '+(d.from||'(empty)')+' → '+(d.to||'(empty)')));

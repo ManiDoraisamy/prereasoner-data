@@ -2543,8 +2543,7 @@ def test_one_question_is_answered_once_per_request():
 
 def test_the_tab_in_view_is_the_requests_active_sheet():
     """On a workbook of several tabs both records name the tab the client has in view (engine/program/closed.py
-    sheet_state), as the request carries it (engine/prepared.py RequestDatabase.active_sheet); without one, the first
-    data table's tab."""
+    sheet_state). The absence of a client focus must stay absent in the model inputs."""
     from engine.prepared import scratch_database
     from engine.tables import csv_table
     from tests.test_answer import FakeTransport, _use_fake_reader, _with_transport
@@ -2559,10 +2558,15 @@ def test_the_tab_in_view_is_the_requests_active_sheet():
         with scratch_database() as database:
             database.active_sheet = active
             _with_transport(transport, lambda: planner.select_query("total amount for East", norm))
-        return {json.loads(body["input"][len("STATE:\n"):]).get("tab in view") for body in transport.bodies if "reading" in body["questions"]}
+        states = [json.loads(body["input"][len("STATE:\n"):]) for body in transport.bodies
+                  if "reading" in body["questions"] or "form" in body["questions"]]
+        assert len(states) == 2
+        return {state.get("tab in view") for state in states}
 
     assert in_view("returns") == {"returns"}
-    assert in_view(None) == {"orders"}
+    assert in_view("orders") == {"orders"}
+    assert in_view(None) == {None}
+    assert in_view("unknown") == {None}
 
 
 def test_a_sidebar_read_names_its_tab_in_view_to_the_engine():
@@ -2639,7 +2643,43 @@ def test_an_uploaded_sheets_grid_keeps_its_structure():
     assert table["grid"] is shared
 
 
+def test_retry_preserves_original_only_on_verified_source_omission():
+    from unittest.mock import patch
+    from engine.llm import WrittenQuery
+    from engine.retry import retry, SourceRequirements, KEEP_FIRST
+    planner = _hermetic_planner()
+    tables = [{"name": "Orders", "columns": ["Group", "Amount"], "rows": [["East", 12], ["West", 40]]}]
+    needs = SourceRequirements(0, frozenset({0, 1}), ((12,),))
+    def ask(sql, evidence=needs):
+        with patch("engine.retry.write_query", return_value=WrittenQuery(True, sql, "recorded")) as write:
+            result = retry("amount for East", tables, planner.guard, requirements=evidence)
+        assert write.call_count == 1
+        return result
+    dropped = 'SELECT SUM("Amount") FROM "Orders"'
+    assert ask(dropped).error == KEEP_FIRST
+    assert ask(dropped, None).rows == ((52,),)
+    counted = SourceRequirements(0, frozenset({0}), ((1,),))
+    assert ask('SELECT COUNT(*) FROM "Orders"', counted).error == KEEP_FIRST
+    assert ask('SELECT 2', counted).rows == ((2,),)
+    printed = SourceRequirements(0, frozenset({1}), ((47,),), missing_printed_rows=True)
+    assert ask(dropped, printed).error == KEEP_FIRST
+    assert ask(dropped, SourceRequirements(0, frozenset({0, 1}), (("52.0",),))).rows == ((52,),)
+    from engine.prepared import scratch_database
+    with scratch_database() as db:
+        db.active_sheet = "Orders"
+        db.answered("v1", "amount", lambda: "first")
+        assert db.prior_answer("v1", "amount") == "first"
+        assert db.prior_answer("v2", "amount") is None
+        db.active_sheet = "Returns"
+        assert db.prior_answer("v1", "amount") is None
+    assert ask('SELECT "Amount" FROM "Orders" WHERE "Group" = \'West\'').rows == ((40,),)
+    assert ask('SELECT q."Amount" FROM "Orders" AS q WHERE q."Group" = \'East\'').rows == ((12,),)
+    assert ask('SELECT MIN("Amount") FROM "Orders"').rows == ((12,),)
+    assert ask('SELECT MAX("Amount") FROM "Orders" WHERE 1=0').empty
+
+
 TESTS = [
+    test_retry_preserves_original_only_on_verified_source_omission,
     test_without_a_key_head_the_decisions_api_decides_every_key,
     test_key_meaning_is_read_on_bge_m3s_scale,
     test_a_longest_run_renders_alone_and_counts_unbroken_runs,

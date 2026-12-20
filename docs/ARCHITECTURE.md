@@ -299,8 +299,10 @@ replay. The legacy Wikidata schema migration is still pending.
    and sends them on Recalculate (`workbook.js` `mergeMovedSheets`). The add-ons name no base: their sheet is the
    source. A page reloaded in the tab that held the chat reads the store's hash
    with its turns and opens the stored sheets when another tab, device or the sidebar synced newer ones, and an input
-   edit not yet recalculated is kept for its account and conversation across a reload (`workbook.js`
-   `restoreInputEdits`).
+   unsent edit is kept by account and conversation across reloads and chat switches in this tab
+   (`workbook.js` `restoreInputEdits`). The page keeps the draft until its upload succeeds. If both copies
+   changed existing rows of a multi-row sheet, automatic merging requires a unique, unchanged column
+   that identifies each original row at its original position.
    `engine.server` verifies the Firebase principal and ownership on every call and
    parses each stored snapshot once per instance (an inline upload in the request is stored the same way). A request
    repeated with
@@ -389,6 +391,87 @@ renderer (`engine/answer_presentation.py`) formats only those numbers and writes
 as a year or an ID, as it is. Provenance explains the computation that ran. It does not certify that the selected query was the
 correct interpretation of the question.
 
+## Workbook preparation and answer verification
+
+The decoder can reserve a complete calculation from workbook evidence. A contiguous fiscal window must include all years, match one typed axis and have a unique row anchor. An explicitly scaled comparison uses the unit printed on the measured column. A ranked group is excluded as the whole only when it shares the selected summary label and two independent integer measures reconcile. Compact category matches can use votes across distinct source tabs and descriptive text on a proper subset of the category. A numeric result never establishes any of these relationships. The verifier requires one executed witness and keeps the original choice probabilities and independent rival mass. The trace names the constraint. Two missing predicates can be checked together only when their different columns have independent value bindings.
+
+The retry path checks already available first-answer evidence for the same workbook, question and active tab. It uses the executed SQLite read set to detect a changed result from the same physical table that omits a required column or lacks required printed peers. A fully bound row count needs only its predicate columns. For a union every named member must be supported. Such a retry leaves the original visible with an explanation. The evidence check adds no call, wait or repair. A cold instance without a prior reading has no such proof. Different or split sources and ambiguous or unverified first interpretations retain ordinary retry treatment. Empty retry results preserve the first answer in the evaluation path as on the client.
+
+The reading binds one joint choice of filter values. Within a column its members form a union, across columns they form an intersection. The decoder keeps the full set together and drops the proposed frame if any binding is ambiguous or missing. A time grouping is separate from a period filter. Date grouping travels with the existing question-only tie call to keep the measure and filter questions stable. Workbook order supplies no active tab. A valid client focus remains authoritative as a hint among equivalent layouts. A file without focus uses the first data tab to break ties among otherwise equivalent sources. Combining tabs requires evidence from the question.
+
+For sums and row counts on the same table and measure, the index computes source-row masks. The decoder may combine overlapping terms when an independently supported population equals their union. It also recognizes a truncated interval repeated by two different predicates if a complete section partition proves the boundary, one predicate names bins outside that section and the reading excludes arithmetic. A majority section binding can resolve weaker alternatives only on its own table. Magnitudes, explicit arithmetic, distinct counts, ratios, differences and printed totals are excluded. The verifier records comparable population sizes and intersection size. A change to a disputed role needs a fully supported executed alternative, and a discount cannot promote an unrelated answer. An unresolved semantic discount is removed before computing the mark. Count evidence retains its separate eligibility checks. For identical result rows a unique fully supported single edit can replace the displayed program without moving probability. The trace records both indices.
+
+CSV ingestion builds typed planner rows and the physical grid together for ordinary tables. The grid retains blank lines and source text. Import metadata is validated against planner columns before titles and indentation are added to the existing grid. Offset and header-only inputs retain independent physical parsing.
+
+The existing conversation sync endpoint accepts ordinary JSON up to 30 MiB. Clients measure the
+serialized UTF-8 envelope, including escapes and metadata. Above that size, clients with gzip
+support can send one gzip member. Compressed bytes still fit in 30 MiB and decoded JSON fits
+in 128 MiB. Other requests keep their existing limits. The engine reads compressed input in
+bounded chunks, rejects truncated, concatenated and trailing data, then applies the same table
+and five-million-cell checks. JSON decoding and the final sheet grid still need memory
+proportional to the expanded request.
+
+CSV records stream into typed row arrays and the physical grid retains blank lines and source
+coordinates. The catalog reads one column in bounded slices. Equal normalized strings share
+storage within a column while the original cell spelling remains available for explanations.
+Workbook content and the engine version identify reusable preparations. Concurrent readers
+of the same preparation share its outcome. Distinct oversized builds serialize within each
+process. Oversized results do not displace the bounded warm cache. Reuse across processes
+requires a conversation and a preparation that fits the existing compressed record limit.
+
+The reading and the decoder share a QuestionIntent. It records majority-supported role
+bindings and margins over the next option. An omitted table question resolves only when the
+workbook has one table. The decoder can bind a complete typed calculation before pruning
+independent combinations. It checks row membership, period bounds, grouping and numeric
+operands together. A contrast needs two named siblings, the same surrounding conditions
+and independent ordering evidence for subtraction or division. An interval total uses
+whole bins within one section. These candidates occupy the existing verification budget.
+
+The verifier records supported, missing and unsupported constraints and overlapping totals.
+A fully bound aggregate naming a single literal member can precede its unfiltered twin in
+the offer. Both remain available. Conflicts among losing interpretations leave the leading
+answer unchanged. A competing calculation must explain a specific discrepancy while preserving the other
+bindings. The existing chooser can apply one margin per listing. A discount cannot promote
+an unrelated answer or create confidence by deleting rival mass. The query trace keeps the
+alternative and margin. SQL, Python, the cited cells, the workbook formula and the explanation
+use the selected typed program. Choice wording has its own rendering mode. The versioned
+semantic representation preserves operand order and canonicalizes only conjunctions.
+A proven group total uses the entire printed slice for both reconciliation and execution.
+When each key has a single figure and two measures independently reconcile, the only
+positive aggregate vote may support summing that singleton. The spreadsheet formula
+filters the same printed level and returns the ranked keys alongside their figures.
+If a required answer ties or trails its strongest rival, its confidence stays below the
+unwarned threshold even when the fitted model assigns high confidence to the raw leader.
+
+## Measuring correctness
+
+Development reports separate confidence reliability from answer accuracy. The Brier score and ten equal-width calibration bins cover measured first picks with marks. Unmeasured requests and unmarked outcomes are shown separately. Coverage uses measured requests. Precision uses unwarned answers. Production picks remain authoritative. The observed raw answer group is for attribution only.
+
+Development edits may name an exact source sheet. An ambiguous name or stale original cell fails the audit. The report separates typed successes from missing independent workbook evidence. A development calculation contract can specify an original sheet index for focus, explicit null for no focus, and a tab permutation. Flat sources support a row permutation or reversal applied to both the grid and planner rows. Every case has a fresh request database. An unchanged value alone does not establish that the selected calculation or the emitted workbook is correct. Native workbook recalculation requires separate evidence.
+
+The development runner records the reading, enumeration, ranked contributions, execution
+evidence, alignment, choice probabilities, applied adjustments and the actual pick. It keeps
+a missing choice separate from an incorrect one. Development contracts supplied through
+`regress.run_dev_decisions --contracts FILE` map full development IDs to a typed `program`,
+optional required `bindings`, excluded subpatterns and `variants`. Each variant supplies a name,
+expected rows and optionally a paraphrase, sheet permutation, edited source cells, a renamed
+column or a distractor. Specify a different program if a permutation changes table identities.
+Coordinates are zero-based. Edits require the original cell and a physical grid row for
+non-flat sheets. Replays use recorded calls unless explicitly recording an authorized run.
+Contracts never enter serving or update the reference.
+
+A reviewed answer must also follow the intended program under the edits. Verification runs
+both deterministic emitters within the existing row bound. Independent workbook evidence
+requires the identical formula, source and input digests and recalculated rows. Missing
+evidence remains unmeasured. Equal results alone do not prove equal calculations.
+
+`python -m regress.run_public --accuracy BASE CANDIDATE --judge BASE_TAG CANDIDATE_TAG`
+reads completed served reports for the three public test samples and the sidebar judge.
+It counts paired first, default and optional outcomes, once per question, and checks the
+90 percent default target independently for each set. Each side requires one stamped engine.
+`--versus` accepts completed comparison systems under the candidate tags. The report makes
+no model calls. The separate development keep gate continues to use its original populations.
+
 ## Own-Data SQL Planner
 
 The own-data path is the Decisions path (2026-11-20; it replaced the trained readers, `DECISIONS.md`). The one
@@ -433,8 +516,12 @@ Only the retry (step 8 below) runs a query a model wrote.
 2. `prepared_workbook` compiles it, types its text dates (one Decisions call) and, beside them, asks the unit of
    magnitude each table writes its figures in from its title and headers (one Decisions call: `closed.scale_record`;
    "Fiscal Years 2020 to 2024 ($000)" counts thousands), warms the decoder and lists each table's targets, once per
-   content, kept in the process (`WORKBOOK_CACHE_CELLS`); in a served request the stock
-   reading's vectors its conversation keeps for its tables are held before the reading (`hold_sheet_vectors`).
+   content. The prepared workbook cache and the grid identity cache each have a cell budget
+   (`WORKBOOK_CACHE_CELLS`). A request database keeps its latest plain workbook even when the process cache
+   cannot retain it. Waiters share a completed preparation directly. If preparation fails, the waiting requests
+   share the retry. The catalog reads each cell's normalized text once and shares equal strings within a column,
+   preserving the original spelling, number and source address. A served request loads the conversation's saved
+   vectors before the reading (`hold_sheet_vectors`).
 3. In a served request the world layer's links connect it (`engine/program/connected.py`). `KnowledgeReasoner._serve`
    registers `link_request` on the request's database; the own-data path's first read of the workbook builds the
    request's links once (`request_links`): each routed place column's mapping (production's own pairing), each column
@@ -471,19 +558,53 @@ Only the retry (step 8 below) runs a query a model wrote.
    between two ends the question states, "from 2020 through 2024" or "family sizes 1 through 4", on the first ordered
    set of number columns whose headers hold both ends, `closed.stated_ends`, `_stated_runs`). A peer set the reading names is also shown whole on the line the conditions keep
    (`Show.across`: "the percentages of those aged 55 to 64, 65 to 74 and 75 and over, respectively"), where columns
-   shown one by one combine three at most. The fused reading feeds the
-   decoder's 50 most probable
-   programs, each run by the verifier on the request's store tables. Lines taken by where they stand answer with
+   shown one by one combine three at most.
+
+   When a wide workbook fills a column offer, absence from that offer can penalize a valid program. The reader
+   can remove that penalty for an omitted field supported by the workbook and the other answers. Examples include
+   the column of the strongest named value and the only complete, unique text label on a table where a list
+   ranking names the same numeric column for display and order. When all the strongest numeric headers were
+   omitted, two or more matching words covering a majority of each header can restore those columns. For a tie
+   on the same words, a single nonnegative integer column has priority if it dominates every row and exactly
+   sums two peers on every complete data row, with a majority of rows complete and at least three distinct
+   positive pairs. Missing components stay missing. The original options and probabilities stay intact.
+   When the synthetic member column in a merged family has no heading, the explanation calls it the source
+   tab or source block. Equality conditions show the sheet's percent spelling only when it is unique and parses
+   to the exact operand. Text formulas preserve literal wildcard characters and distinguish prefix from suffix.
+   A day identified in a calendar date is unavailable as a separate quantity unless stated again. When a majority
+   of the comparison reading says no comparison, a rank or a calculation over the first or last N rows cannot
+   reuse N as a fallback comparison against the same number.
+
+   The fused reading also uses two kinds of evidence for alternatives. A strong reading of exactly two named values
+   can admit a pair of separate, literal mentions from one column. A weak member is eligible only with its partner.
+   A set of named sibling labels can include a printed subtotal at their own level. Each label must be
+   unique in that column, share the same tab and section, and any subtotal must have children identified
+   by the compiler. Its printed value is read once. Generated runs of bins do not use this rule.
+   When all data rows of another tab match distinct printed totals under the same headings, types and units,
+   `Catalog.summary_tabs` lets the reader share table and column evidence with that tab. Individual lines, sections
+   and literal values stay on their original tab. The choice sees which tab each calculation uses.
+
+   The decoder lists up to 50 programs for verification on the request's store tables. A column ranked by its own
+   minimum or maximum can supply the top or bottom distinct numbers, or the number at a given position. The two
+   ways to express that ordering use one slot. Ordinary distinct counts still use folded text. When the retained
+   rows contain different printed spellings of a single folded value, `Agg.spellings` also offers a count of the
+   printed values, explicitly marked case-sensitive. Both use the same predicates and skip blank cells.
+   Lines taken by where they stand answer with
    their cells (a rank by `LineOrder`) or, where the question states how many and the reading holds a figure, with
    a total, an average, a lowest, a highest or a count of them (`Agg.taken`, "the average age of the first three").
 5. The programs that returned rows are listed. One Decisions call weighs them (each its read-as line and a preview
-   of its answer, and "none of these"); per answer, a candidate's probability is summed over the candidates returning
-   the same answer, and the likeliest answer is served. Its mark is one of four levels (owner, 2026-11-27: "show only
+   of its answer, and "none of these"). The selector weights each listing by the summary decisions it uses.
+   For a count, it also checks whether a rival counts the same rows with a better supported operand. Moving to a
+   row count requires a distinct key count equal to the row count. Changing the distinct column requires agreement
+   between the measure and display readings. A conflict discounts the listing once by the reading margin and
+   cannot promote an unrelated answer. `ScoredQuery.named_trace` records the affected listing's summary support
+   or competing index and margin. The selector sums the resulting weights by answer. Its scores also supply the
+   reported ranking. The raw chooser probabilities remain available separately. Its mark is one of four levels (owner, 2026-11-27: "show only
    icons for: Very likely correct, likely Correct, likely Wrong, Very likely Wrong") of one fitted formula's
    probability that it is right (`engine/program/mark.py`, `engine/data/mark.json`, fitted by `training/marks/` on
    the dev references' recorded calls): a logistic over how firmly the reading call held each slot (its likeliest
    option's and none's probability) and over the choice's own (its likeliest reading, the next, none, its spread, the
-   answer's summed probability and the next answer's). Its three cuts give very likely correct from `sure`, likely
+   answer's summed weight and the strongest rival's weight before the count adjustment). Its three cuts give very likely correct from `sure`, likely
    correct from `flag`, likely wrong below it (or when another answer's reading reads word for word like it), and very
    likely wrong (`ERRED`) below `erred`; they hold the counts of each mark the choice's probability alone gave, so the
    formula moves which answers carry a mark, not how many. It is never asked back for (owner, 2026-11-21). No other model is asked about the answer: the mark is known the moment the answer
@@ -518,9 +639,10 @@ Only the retry (step 8 below) runs a query a model wrote.
    itself (`web/public/lib/turn-renderer.js` `owesRetry`; `retryTurn` in the web page, the Sheets sidebar and the
    Excel pane): the turn's question asked again with `retry: true` and the transcript before the turn, while the
    turn's icon loads. When it comes back, the retry's answer takes the turn's place in view and in the transcript
-   the assistant reads, and its mark keeps what the first answer was (`revisedTurn`); its word that the sheet cannot
-   answer the question takes the turn's place; anything else leaves the turn, with a note of why: a retry that did
-   not answer, and a reply with no check at all (the chat's sentence for a failed engine call). The
+   the assistant reads. Its mark keeps the full first answer and its explanation (`revisedTurn`).
+   When available, the web page links to the first answer's saved workbook revision. If the retry
+   explicitly reports that the sheet cannot answer the question, that message replaces the answer.
+   A failed retry or a reply without a check leaves the original answer visible with an explanation. The
    person's Retry on a likely-wrong or retried answer runs the same way, in place. A caller that returns one answer
    and cannot revise it retries first: the MCP tool (`mcp_server/engine_client.py` `settled_query`) and the live
    suites (`KnowledgeReasoner.settled`).
@@ -795,7 +917,10 @@ conversation-global freshness flag, because two valid workbooks may select diffe
 
 The orchestrator sees a compact, engine-owned catalog and proposes one action: `create` for a distinct result,
 `modify` for a refinement of an existing result, or `inspect` to reopen it. It cannot assign IDs, claim another
-conversation's analysis, or overwrite a revision. A `modify` may carry the stored name less some of its words: a
+conversation's analysis, or overwrite a revision. A short filter follow-up can reuse a full calculation
+when the last question identifies one current analysis and the user repeats its filter or names a
+different member uniquely bound to the same table and column (`orchestrator._continued_filter`).
+A `modify` may carry the stored name less some of its words: a
 follow-up drops the filter words its question no longer asks about (`orchestrator._without_dropped_filters`), and the
 engine renames the analysis in place, keeping its id, links and revision history (`conversations._renamed_analysis`). The browser link includes both analysis id and revision, so a
 historical turn always restores the workbook that produced that answer. Shared input and private-reference tabs
@@ -809,7 +934,8 @@ analysis revision it answered with (only one the conversation holds complete), i
 conversation's sheets its answer read (chat migration 15, `dataset_version`: the engine's response carries the version
 `begin_analysis` read, also when the workbook could not be saved); a retry's outcome is kept beside the answer it
 retried (only one naming a workbook the conversation holds complete, or none), with the version it read. Whether the
-answer shown is stale is decided on the last turn that answered (`conversations._answer_stale`). A client's
+answer shown is stale is decided on the last turn that answered (`conversations._answer_stale`).
+A successful retry supplies that version even if its parent failed. A client's
 snapshot (`conversation.state`, a sheet session's sidebar state) keeps how it drew each turn; every client opens a chat
 with the server's turns merged into its snapshot (`turn-renderer.js mergedTurns`), in the server's order, a turn its
 retry answered as answered, and a snapshot that lacks a kept turn, holds them in another order or lacks a turn's

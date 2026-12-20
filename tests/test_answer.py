@@ -204,8 +204,59 @@ def test_a_reading_that_leaves_out_stated_summaries_carries_the_group_questions_
     assert sure == choose_answer(probabilities, ["a", "b"]) and sure.pick == 0 and abs(sure.mass - 0.6) < 1e-12
     near_even = choose_answer(probabilities, ["a", "b"], (), None, (0.55, 1.0))
     assert near_even.pick == 1 and abs(near_even.mass - 0.35) < 1e-12 and near_even.runner_up == 0, near_even
+    assert near_even.scores == (0.6 * 0.55, 0.35)
+    assert probabilities["r00"] == 0.6  # retain raw choice evidence
+    shared = choose_answer(probabilities, ["a", "a", "b"], (), None, (0.55, 1.0))
+    assert shared.pick == 1 and shared.scores == (shared.mass, shared.mass, 0.0)
+    assert choose_answer(None, ["a"]).scores == (0.0,)
     firm = choose_answer(probabilities, ["a", "b"], (), None, (0.9, 1.0))
     assert firm.pick == 0 and abs(firm.mass - 0.54) < 1e-12 and firm.mark < sure.mark, (firm.mass, firm.mark, sure.mark)
+
+
+def test_conflicting_count_operands_require_a_matching_scope_and_reading() -> None:
+    from dataclasses import replace
+    from engine.program.language import Agg, Col, Equals
+    from engine.program.names import COUNT, COUNT_DISTINCT
+    from engine.program.verifier import count_conflicts
+
+    _marks_on_mass()
+    options = {"aggregate": {"a": "aggregate:count", "b": "aggregate:countd"}, "form": {"a": "form:agg"},
+               "answer_type": {"a": "answer_type:count"}, "measure": {"a": "measure:t2.4", "b": "measure:t2.5"},
+               "shown": {"b": "shown:t2.4", "a": "shown:t2.5"}}
+    fields = {"aggregate": {"a": .05, "b": .95}, "form": {"a": .98}, "answer_type": {"a": .91},
+              "measure": {"a": .36, "b": .06, NONE: .58}, "shown": {"b": .37, "a": .23, NONE: .40}}
+    scope = (Equals(Col("t2", 0), "east"),)
+    places = Agg(COUNT_DISTINCT, Col("t2", 4), "t2", scope)
+    names = replace(places, measure=Col("t2", 5))
+    rows = Agg(COUNT, None, "t2", scope)
+    answers = ("3", "100")
+    raw = {"r00": .46, "r01": .49, NONE: .05}
+    conflicts = count_conflicts([places, names], answers, options, fields)
+    assert set(conflicts) == {1} and conflicts[1].alternative == 0
+    chosen = choose_answer(raw, answers, conflicts=conflicts)
+    assert chosen.pick == 0 and chosen.mass == .46 and math.isclose(chosen.scores[1], .49 * .70)
+    assert choose_answer(raw, answers).pick == 1
+    unrelated = choose_answer({"r00": .04, "r01": .51, "r02": .45}, (*answers, "4"), conflicts=conflicts)
+    assert unrelated.pick == 1 and unrelated.scores == (.04, .51, .45) and not unrelated.adjustments
+    assert chosen.adjustments == ((1, conflicts[1]),)
+    assert choose_answer({"r01": .49}, answers, conflicts=conflicts).scores[1] == .49
+    assert not count_conflicts([places, names], ("3", "3"), options, fields)
+    assert not count_conflicts([places, names], answers, options, dict(fields, shown={"a": .6, "b": .4}))
+    assert not count_conflicts([places, names], answers, options, dict(fields, measure={"a": .3, "b": .3}))
+    for other in (replace(places, where=()), replace(places, spellings=True)):
+        assert not count_conflicts([other, names], answers, options, fields)
+
+    options["key"] = {"x": "key:t2.4", "y": "key:t2.5"}
+    counting = dict(fields, aggregate={"a": .90, "b": .10}, measure={NONE: .83}, shown={NONE: .75},
+                    key={NONE: .79, "x": .18, "y": .03})
+    counts, results = [rows, names, places], ("100", "80", "100")
+    conflicts = count_conflicts(counts, results, options, counting)
+    assert choose_answer({"r00": .28, "r01": .66, "r02": .01}, results, conflicts=conflicts).pick == 0
+    assert not count_conflicts([replace(rows, summaries=True), names, places], results, options, counting)
+    assert not count_conflicts(counts, ("100", "80", "99"), options, counting)
+    assert not count_conflicts([rows, names], answers, options, counting)
+    for changes in (dict(form={"a": .2}), dict(key={NONE: .2}), dict(aggregate={"a": .45, "b": .55}), dict(shown={})):
+        assert not count_conflicts(counts, results, options, dict(counting, **changes))
 
 
 def test_ties_go_to_the_earlier_listing() -> None:
@@ -260,19 +311,24 @@ def test_sheet_state_describes_every_column_with_three_examples() -> None:
 def test_sheet_state_names_a_family_table_by_all_its_tabs() -> None:
     other = {"name": "Second", "rows": [ROWS[0], *[[row[0], row[1], row[2] + 1, row[3], row[4]] for row in ROWS[1:]]]}
     catalog = _catalog(name="First", more=(other,))
-    families = [entry for entry in sheet_state(catalog, "q")["workbook"] if "merges tabs" in entry]
+    state = sheet_state(catalog, "q")
+    assert state["default tab"] == "First" and "tab in view" not in state
+    focused = sheet_state(catalog, "q", "Second")
+    assert focused["tab in view"] == "Second" and "default tab" not in focused
+    families = [entry for entry in state["workbook"] if "merges tabs" in entry]
     assert families and families[0]["tab"] == "First + Second" and families[0]["merges tabs"] == ["First", "Second"]
 
 
 def test_a_workbook_of_several_tabs_names_the_tab_in_view() -> None:
-    """Data tables on two tabs: the description names the tab in view, the client's active sheet when it is one of them,
-    else the first data table's tab, and the convention; both records carry it. One tab: the description is unchanged."""
+    """Only client-supplied focus is evidence. File order is not a statement of intent."""
     staff = {"name": "Staff", "rows": [["Name", "Team", "Hours"], ["Ana", "Blue", 12.0], ["Bo", "Red", 7.0], ["Cy", "Blue", 9.0]]}
     catalog = _catalog(more=(staff,))
     state = sheet_state(catalog, "q")
-    assert list(state) == ["question", "workbook", "tab in view", "convention"] and state["tab in view"] == "Orders"
-    assert state["convention"] == TAB_IN_VIEW_CONVENTION and state["workbook"] == sheet_state(_catalog(), "q")["workbook"] + state["workbook"][1:]
-    assert sheet_state(catalog, "q", "Staff")["tab in view"] == "Staff" and sheet_state(catalog, "q", "Chart 1")["tab in view"] == "Orders"
+    assert "tab in view" not in state and "default tab" not in state and "No tab is selected" in state["convention"]
+    assert sheet_state(catalog, "q", "Chart 1") == state
+    for name in ("Orders", "Staff"):
+        focused = sheet_state(catalog, "q", name)
+        assert focused["tab in view"] == name and focused["convention"] == TAB_IN_VIEW_CONVENTION
     assert "tab in view" not in sheet_state(_catalog(), "q", "Orders")
     named = _stock_reading("hours of the blue team", catalog)
     assert reading_record("hours of the blue team", named, catalog, "Staff").state["tab in view"] == "Staff"
@@ -302,6 +358,18 @@ def test_written_day_questions_need_a_year_and_a_day_number() -> None:
     record = reading_record("orders before March 10, 2024", named, catalog)
     assert "written_day" in record.questions and "date_relation" in record.questions
     assert record.days["d000"] == "2024-01-10" and len(record.days) == 12
+    from dataclasses import replace
+    day = coordinate(SLOT_NUMBER, 10)
+    other = coordinate(SLOT_NUMBER, 3)
+    scores = {day: 1.0, other: 2.0}
+    fields = {"written_day": {"d002": .98, NONE: .02}, "date_relation": {"on": .94, NONE: .06}}
+    composed = composed_period_scores(scores, record, fields)
+    assert day not in composed and composed[other] == 2.0 and coordinate(SLOT_PERIOD, "2024-03-10") in composed
+    repeated = replace(record, state={"question": "top 10 on March 10, 2024"})
+    assert day in composed_period_scores(scores, repeated, fields)
+    words = replace(record, state={"question": "top ten on March 10, 2024"})
+    assert day in composed_period_scores(scores, words, dict(fields, stated_number={"o10": .95, NONE: .05}))
+    assert day in composed_period_scores(scores, record, dict(fields, written_day={"d002": .42, NONE: .58}))
 
 
 def test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins() -> None:
@@ -694,6 +762,21 @@ def test_the_order_call_reads_an_order_stated_for_ties():
     assert _tie_broken(rank, "down").tie == "down" and _tie_broken(None, "down") is None
 
 
+def test_only_a_complete_unambiguous_run_of_fiscal_headers_binds():
+    from types import SimpleNamespace
+    from engine.program.closed import _fiscal_range
+    def run(question, labels):
+        table = SimpleNamespace(columns=[SimpleNamespace(position=i, path=(name,)) for i, name in enumerate(labels)])
+        return _fiscal_range(question, table, SimpleNamespace(peer_sets=[tuple(range(len(labels)))]))
+    labels = ["1998/99", "1999/00", "2000/01", "2001/02", "2002/03"]
+    asked = "1999/00 through 2001/02"
+    assert run(asked, labels) == run(asked, labels[::-1]) == (1, 2, 3)
+    assert not run(asked, labels[:2] + labels[3:])
+    assert not run(asked, labels + ["2001/02"])
+    assert not run("1999/10 to 2001/02", labels)
+    assert not run("1999-01-02 through 2001-02-03", labels)
+
+
 def test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another() -> None:
     """HiTab's dev find sample, 2026-12-04: "by what percentage did the number of data entry clerks decline between
     1996 and 2016" on a table that writes the change as -59 was answered -59 (ten such questions, none right; the
@@ -773,8 +856,27 @@ def test_the_count_question_says_when_three_or_more_values_are_named() -> None:
     channel") read none and was kept to three channels. FD-0314 ("across Collin, Dallas and Denton counties") reads
     three, FD-0211 (five fuel categories) four or more."""
     from engine.program.closed import named_count_scores
-    from engine.program.names import MANY_NAMED, SLOT_NAMED
+    from engine.program.names import MANY_NAMED, PAIR_NAMED, SLOT_NAMED
     many = coordinate(SLOT_NAMED, MANY_NAMED)
+    values = {"value:t0.3=ar": -4.1, "value:t0.3=tx": -1.7, "value:t0.3=or": -8.0}
+    pair = coordinate(SLOT_NAMED, PAIR_NAMED, "value:t0.3=ar")
+    counts = {"value_count": {"kb": .7, NONE: .3}}
+    assert named_count_scores(values, counts, "AR versus TX")[pair] > 0
+    assert named_count_scores(values, counts, "AR or TX")[pair] > 0
+    # A third, individually strong alternative must not form a pair with either weak member.
+    from engine.program.decoder import Decoder, _Search
+    from engine.program.scoring import Reading, DEFAULT_WEIGHTS
+    catalog = _catalog([["State", "Sales"], ["AR", 5], ["TX", 7], ["CA", 9]])
+    decoder = Decoder(catalog)
+    evidence = named_count_scores({"value:t0.0=ar": -4, "value:t0.0=tx": -1, "value:t0.0=ca": 4}, counts, "AR versus TX")
+    atoms = _Search(decoder, Reading(evidence), DEFAULT_WEIGHTS).one_of_atoms(catalog.tables[0], decoder.indexes["t0"])
+    assert [a.condition.values for a in atoms] == [("ar", "tx")], atoms
+    for question in ("TX versus Paris", "AR OR TX", "which two states?", "TX", "ar or tx"):
+        assert named_count_scores(values, counts, question) == values
+    overlap = {"value:t0.1=new york": -2, "value:t0.1=york": -1}
+    assert named_count_scores(overlap, counts, "New York") == overlap
+    for counts in ({"kb": .4, "kc": .3, "kd": .3}, {"kb": .5, NONE: .5}, {"ka": .7, "kb": .3}):
+        assert pair not in named_count_scores(values, {"value_count": counts}, "TX vs AR")
     assert named_count_scores({}, {"value_count": {"kc": 0.431, "kd": 0.270, NONE: 0.113, "kb": 0.112, "ka": 0.074}})[many] > 0
     assert named_count_scores({}, {"value_count": {"kd": 0.485, NONE: 0.227, "kc": 0.118, "kb": 0.098, "ka": 0.072}})[many] > 0
     for counts in ({"kb": 0.483, "kc": 0.175, NONE: 0.120, "kd": 0.111, "ka": 0.110}, {NONE: 0.954, "kd": 0.028, "ka": 0.011}, {"ka": 0.709, NONE: 0.201}):
@@ -842,6 +944,75 @@ def test_an_option_names_its_column_past_the_columns_state_lists() -> None:
     last = f"{table.id}.{len(table.columns) - 1}"
     described = [text for slot in ("measure", "filter") for option, text in record.questions[slot]["criteria"].items() if record.options[slot].get(option) == f"{slot}:{last}"]
     assert described and all(text == f"column {last}: Air Carrier Fatalities" for text in described), described
+
+
+def test_a_truncated_measure_offer_cannot_reject_an_unseen_header():
+    from dataclasses import replace
+    from unittest.mock import patch
+    from engine.program.closed import _unoffered_filter, _unoffered_measures
+    question = "Which three stores have the most active accounts?"
+    rows = [["Store", "Total active accounts", "Inactive accounts", "Active accounts last year"],
+            ["A", 3, 5, 1], ["B", 8, 4, 9], ["C", 1, 2, 7], ["D", 9, 3, 5]]
+    catalog = _catalog(rows)
+    named = _stock_reading(question, catalog)
+    record = reading_record(question, named, catalog)
+    measure = coordinate("measure", "t0.1")
+    other = coordinate("measure", "t0.2")
+    record = replace(record, options={"measure": {"a": other}})
+    fields = {"measure": {"a": .05, NONE: .95}}
+    assert _unoffered_measures(record, fields, catalog) == ()
+    with patch("engine.program.closed.OPTIONS_MOST", 1):
+        assert _unoffered_measures(record, fields, catalog) == (measure,)
+        reading = fused_reading(named, record, fields, catalog=catalog).reading
+        assert reading.score(measure) == 0 and reading.score(other) < 0
+        assert _unoffered_measures(record, {"measure": {"a": .8, NONE: .2}}, catalog) == ()
+        assert _unoffered_measures(replace(record, options={"measure": {"a": measure}}), fields, catalog) == ()
+        assert _unoffered_measures(replace(record, state={"question": "rank by accounts"}), fields, catalog) == ()
+        rows[0][3] = "Active accounts yesterday"
+        assert set(_unoffered_measures(record, fields, _catalog(rows))) == {measure, "measure:t0.3"}
+
+    # All three headings overlap the same words. Use the sheet's own exact addition as evidence.
+    mixed = [["Store", "East active accounts", "West active accounts", "All active accounts"],
+             ["A", 3, 5, 8], ["B", 8, 4, 12], ["C", 1, 2, 3], ["D", None, None, 18]]
+    with patch("engine.program.closed.OPTIONS_MOST", 1):
+        unrelated = replace(record, options={"measure": {"a": "measure:t1.0"}})
+        assert _unoffered_measures(unrelated, fields, _catalog(mixed)) == ("measure:t0.3",)
+        swapped = [[r[0], r[3], r[2], r[1]] for r in mixed]
+        assert _unoffered_measures(unrelated, fields, _catalog(swapped)) == ("measure:t0.1",)
+        mixed[3][3] += 1
+        assert len(_unoffered_measures(unrelated, fields, _catalog(mixed))) == 3
+
+    options = {"filter": {"a": "filter:t0.0"}, "value": {"x": "value:t0.3=2023", "y": "value:t0.0=west"}}
+    cut = replace(record, options=options)
+    with patch("engine.program.closed.OPTIONS_MOST", 1):
+        assert _unoffered_filter(cut, {"value": {"x": .55, "y": .4, NONE: .05}}) == "filter:t0.3"
+        assert _unoffered_filter(cut, {"value": {"y": .55, "x": .4, NONE: .05}}) is None
+        assert _unoffered_filter(cut, {"value": {"x": .45, "y": .45, NONE: .1}}) is None
+        assert _unoffered_filter(cut, {"value": {"x": .35, "y": .2, NONE: .45}}) is None
+
+
+def test_a_rank_can_offer_the_unseen_label_of_a_numeric_measure():
+    from dataclasses import replace
+    from unittest.mock import patch
+    from engine.program.closed import _unoffered_label
+    question = "Which three stores have the most active accounts?"
+    rows = [["Store", "Accounts", "District"], ["A", 3, "East"], ["B", 8, "West"], ["C", 1, "East"], ["D", 9, "West"]]
+    catalog = _catalog(rows)
+    named = _stock_reading(question, catalog)
+    record = reading_record(question, named, catalog)
+    fields = {slot: {"a": .9, NONE: .1} for slot in ("shown", "measure", "form", "answer_type")}
+    options = {slot: {"a": name} for slot, name in (("shown", "shown:t0.1"), ("measure", "measure:t0.1"),
+                                                   ("form", "form:rank"), ("answer_type", "answer_type:list"))}
+    record = replace(record, options=options)
+    assert _unoffered_label(record, fields, catalog) is None
+    with patch("engine.program.closed.OPTIONS_MOST", 1):
+        assert _unoffered_label(record, fields, catalog) == "shown:t0.0"
+        assert _unoffered_label(record, dict(fields, shown={NONE: .9, "a": .1}), catalog) is None
+        assert _unoffered_label(record, dict(fields, answer_type={}), catalog) is None
+        assert _unoffered_label(replace(record, options=dict(options, shown={"a": "shown:t0.1", "b": "shown:t0.0"})),
+                                fields, catalog) is None
+        duplicated = [rows[0], *[[name, amount, "id-" + name] for name, amount, _ in rows[1:]]]
+        assert _unoffered_label(record, fields, _catalog(duplicated)) is None
 
 
 def test_a_family_and_the_tabs_it_merges_hold_one_column() -> None:
@@ -1049,6 +1220,9 @@ def test_fused_reading_reads_the_api_against_the_uniform_share_and_values_agains
     transport = FakeTransport(_reading_rule)
     fields = _with_transport(transport, lambda: llm.decide(record.state, record.questions)).fields
     fused = fused_reading(named, record, fields)
+    assert fused_reading(named, record, dict(fields, comparison={NONE: .96, "o00": .04})).reading.no_comparison
+    assert not fused_reading(named, record, dict(fields, comparison={NONE: .08, "o00": .92})).reading.no_comparison
+    assert not fused_reading(named, record, {k: v for k, v in fields.items() if k != "comparison"}).reading.no_comparison
     form = fields["form"]
     agg = record.options["form"][_option(record.questions["form"], "agg")]
     assert abs(fused.reading.scores[agg] - W * (math.log(form[_option(record.questions["form"], "agg")]) - math.log(1 / len(form)))) < 1e-9
@@ -1118,6 +1292,19 @@ def test_the_reading_and_the_choice_read_a_small_workbook_whole() -> None:
     examples only and is asked as before."""
     from engine.program.closed import CHOICE_INSTRUCTION, CHOICE_INSTRUCTION_WHOLE, WHOLE_CELLS, whole_tables
     small = Catalog.from_model(compile_workbook(workbook_from_json({"name": "b", "tabs": [{"name": "Games", "rows": [["Game", "Score", "Note"], ["A", "3-1", None], ["B", "7-0", "away"]]}]})))
+    from engine.program.language import Col, Rank
+    from engine.program.names import ENTITY_GROUP, ENTITY_LINE, HIGHEST, MAX
+    from engine.program.closed import _rank_multiplicity
+    score = Col("t0", 1)
+    line = Rank(ENTITY_LINE, "t0", HIGHEST, (), score, (score,), count=2)
+    group = Rank(ENTITY_GROUP, "t0", HIGHEST, (), score, key=score, function=MAX, count=2)
+    repeated, different = ("rows", [(7,), (7,)]), ("values", [(7,), (4,)])
+    assert "repeated" in _rank_multiplicity([line, group], [repeated, different])
+    assert not _rank_multiplicity([line, group], [different, different])
+    assert not _rank_multiplicity([line], [repeated])
+    from dataclasses import replace
+    assert not _rank_multiplicity([replace(line, count=3), group], [repeated, different])
+    assert not _rank_multiplicity([replace(line, shown=(Col("t0", 0),)), group], [repeated, different])
     state, questions = choice_record(small, "which game had the greatest score difference", [("r", [("B",)])])
     assert state["lines"] == {small.tables[0].id: [["A", "3-1", ""], ["B", "7-0", "away"]]} and "lines" not in sheet_state(small, "q"), "a blank cell reads empty"
     assert questions["reading"]["instructions"] == CHOICE_INSTRUCTION_WHOLE != CHOICE_INSTRUCTION
@@ -1266,14 +1453,17 @@ def test_answer_reads_decodes_and_chooses_through_its_calls() -> None:
     transport = FakeTransport(rule)
     said = _with_transport(transport, lambda: answer(question, prepared, RequestTables(prepared.catalog)))
     names = [list(body["questions"]) for body in transport.bodies]
-    assert names[-1] == ["reading"] and ["said_above", "said_below"] in names and ["answer_places", "answer_unit", "figure_ratio", "figure_sign", "figure_size", "line_order", "line_run", "number_magnitude", "number_range", "rank_place", "series_figure"] in names and ["tie_rule"] in names and any("value" in called for called in names), names
+    assert names[-1] == ["reading"] and ["said_above", "said_below"] in names and ["answer_places", "answer_unit", "figure_ratio", "figure_sign", "figure_size", "line_order", "line_run", "number_magnitude", "number_range", "rank_place", "series_figure"] in names and ["date_group", "tie_rule"] in names and any("value" in called for called in names), names
+    assert sum("date_group" in called for called in names) == 1
     assert len(names) in (5, 6), names
     assert said.listed_rows and said.probabilities is not None and len(said.probabilities) == min(len(said.listed_rows), CHOOSE_K) + 1
     assert said.listed_answers == tuple(answer_key(rows) for rows in said.listed_rows)
     expected = choose_answer(said.probabilities, said.listed_answers)
+    assert said.scores == expected.scores and said.scores[said.pick] == said.mass
     assert said.kind == expected.kind and said.rows == said.listed_rows[expected.pick] and said.read_as == said.listed_read_as[expected.pick]
     assert said.tokens == 7 * len(transport.bodies)
-    assert ((240.5,),) in said.listed_rows, "the sum of Amount for East is listed"
+    assert said.rows == ((240.5,),), "the filtered total must win the first-position fixture"
+    assert ((430.5,),) in said.listed_rows, "keep the unfiltered option available"
     assert len(said.listed_programs) == len(said.listed_rows) and said.pick == expected.pick and said.runner_up == expected.runner_up
     assert said.program is said.listed_programs[said.pick]
 
@@ -1317,7 +1507,7 @@ def test_an_answer_carries_one_of_four_marks_from_the_engine_alone() -> None:
 
     transport = FakeTransport(rule)
     given = _with_transport(transport, lambda: answer("total amount for East", prepared, RequestTables(prepared.catalog)))
-    assert (given.kind, given.sure) == (ANSWERED, True) and given.rows and given.read_as
+    assert (given.kind, given.sure) == (ANSWERED, True) and given.rows == ((240.5,),) and given.read_as
     assert list(transport.bodies[-1]["questions"]) == ["reading"], "the choice is the path's last call"
     assert not hasattr(given, "awaited") and not hasattr(llm, "JUDGE_TRANSPORT") and not hasattr(llm, "judge"), \
         "no other model is asked about an answer"
@@ -1958,7 +2148,236 @@ def test_a_texts_vector_is_computed_at_one_shape_whatever_is_read_beside_it() ->
     assert [bucket_of(n, 32) for n in (1, 8, 9, 16, 17, 40)] == [8, 8, 16, 16, 32, 32]
 
 
+def test_summary_tab_requires_complete_matching_printed_rows():
+    from engine.program.closed import summary_tab_scores
+    from engine.sheet.names import SUBTOTAL
+
+    header = ["Unit", "Sales", "Cost"]
+    north, east, west = ["North", 10, 7], ["East", 15, 9], ["West", 16, 11]
+    detail = [header, ["Ada", 3, 2], ["Bob", 7, 5], north, ["Dee", 6, 6], ["Evie", 9, 3], east,
+              ["Ted", 7, 4], ["Leo", 9, 7], west]
+    evidence = {"table:t0": 3, "measure:t0.1": 4, "filter:t0.2": 1, "key:t0.0": 2, "shown:t0.0": 1,
+                "measure:t1.1": -5, "line:t0=ada": 5, "value:t0.0=ada": 3, "section:t0=east": 5}
+
+    def share(rows, printed=True):
+        catalog = _catalog(detail, more=[dict(name="Units", rows=rows)])
+        # Supply the line classification separately from the evidence being tested.
+        if printed:
+            for i in (2, 5, 8):
+                catalog.tables[0].lines[i].role = SUBTOTAL
+        return summary_tab_scores(evidence, catalog)
+
+    rows = [header, east, north, west]
+    result = share(rows)
+    assert result == {**evidence, "table:t1": 3, "measure:t1.1": 4, "filter:t1.2": 1, "key:t1.0": 2, "shown:t1.0": 1}
+    assert evidence["measure:t1.1"] == -5
+    assert share([header, north, east, ["West", 16, 12]]) == evidence
+    assert share([header, north, east, east]) == evidence
+    assert share([["Unit", "Tax", "Cost"], north, east, west]) == evidence
+    assert share(rows, printed=False) == evidence
+
+
+def test_prepare_releases_the_first_catalog_before_recompiling():
+    """A date reading can require two compiles, but never two live catalogs."""
+    import weakref
+    from unittest.mock import patch
+    rows = [["Period", "Sales"], ["Jan. 2024", 7], ["Feb. 2024", 9], ["Mar. 2024", 14]]
+    for more in ((), ({"name": "Other", "rows": [["Item", "Amount"], ["Oil", 8], ["Ink", 5]]},)):
+        calls = []
+        first = []
+
+        def dates(catalog):
+            first.append(weakref.ref(catalog))
+            return {"Jan. 2024": "2024-01", "Feb. 2024": "2024-02", "Mar. 2024": "2024-03"}
+
+        def compile_once(*args, **kwargs):
+            if calls:
+                assert first[0]() is None, "the initial catalog is still retained"
+                assert (kwargs.get("before") is None) == (not more)
+            result = compile_workbook(*args, **kwargs)
+            if calls and more:
+                assert result.tabs[1] is kwargs["before"].tabs[1]
+            calls.append(len(result.tabs))
+            return result
+
+        with patch("engine.program.answer.compile_workbook", compile_once), patch("engine.program.answer.typed_dates", dates):
+            prepared = _with_transport(FakeTransport(lambda *a: {}), lambda: prepare(_workbook(rows, more=more)))
+        assert calls == [1 + len(more)] * 2
+        assert prepared.catalog.tables[0].numbers[1] == [7, 9, 14]
+
+
+def test_witness_requires_one_supported_semantic_change():
+    from dataclasses import replace
+    from engine.program.language import Agg, Col, Equals
+    from engine.program.names import AVG, SUM
+    from engine.program.scoring import QuestionIntent, Reading
+    from engine.program.verifier import Alignment, semantic_conflicts
+
+    options = {"aggregate": {"a": "aggregate:avg", "s": "aggregate:sum"},
+               "value": {"n": "value:t0.0=north", "s": "value:t0.0=south"}}
+    fields = {"aggregate": {"a": .9, "s": .1}, "value": {"n": .8, "s": .2}}
+    intent = QuestionIntent.from_fields(options, fields)
+    assert intent.role("aggregate") == AVG and intent.role("value") == "t0.0=north"
+    assert QuestionIntent.from_fields(options, {"value": {"n": .5, "s": .5}}).bindings == ()
+    reading = Reading({}, intent=intent)
+    value = "value:t0.0=north"
+    avg = "aggregate:avg"
+    right = Agg(AVG, Col("t0", 1), "t0", (Equals(Col("t0", 0), "north"),))
+    matching = Alignment((avg, value), (), (), False)
+    def compare(other, supported, missing, witness=matching, answers=("x", "y")):
+        return semantic_conflicts((other, right), answers,
+                                  (Alignment(supported, missing, (), False), witness), reading, {})
+    assert compare(replace(right, function=SUM), (value,), (avg,))[0].reason == "aggregate"
+    assert compare(replace(right, where=()), (avg,), (value,))[0].reason == "value"
+    assert not compare(replace(right, where=(), function=SUM), (), (avg, value))
+    assert not compare(replace(right, where=()), (avg,), (value,), replace(matching, overlapping=True))
+    assert not compare(replace(right, where=()), (avg,), (value,), replace(matching, unsupported=("x",)))
+    assert not compare(replace(right, where=()), (avg,), (value,), answers=("x", "x"))
+    no_scope = replace(right, where=())
+    lacking = Alignment((avg,), (value,), (), False)
+    repair = semantic_conflicts((no_scope, right), ("x", "x"), (lacking, matching), reading, {}, representative=0)
+    assert repair[0].alternative == 1
+    assert not semantic_conflicts((no_scope, right, right), ("x", "x", "x"),
+                                  (lacking, matching, matching), reading, {}, representative=0)
+    assert not compare(no_scope, (avg,), (value,), replace(matching, missing=("key:t0.3",)))
+    from engine.program.verifier import scoped_order
+    complete = ("form:agg", avg, "measure:t0.1")
+    missing = (value, "filter:t0.0")
+    support = (Alignment(complete, missing, (), False), Alignment(complete + missing, (), (), False))
+    pair = (replace(right, where=()), right)
+    assert scoped_order("Average for North", pair, support) == [1, 0]
+    assert scoped_order("Average for Northeast", pair, support) == [0, 1]
+    south = replace(right, where=(Equals(Col("t0", 0), "south"),))
+    assert scoped_order("Average for North and South", pair + (south,), support + (matching,)) == [0, 1, 2]
+    assert scoped_order("Average for North", pair, (support[0], replace(support[1], overlapping=True))) == [0, 1]
+    assert scoped_order("Average for North", pair + (right,), support + (support[1],)) == [0, 1, 2]
+
+
+def test_semantic_corrections_require_a_winning_witness_and_preserve_probability():
+    from engine.program.verifier import CountConflict
+    # A conflict can change the winning answer. It cannot alone manufacture
+    # an ERRED mark when the choice still favors the original.
+    witness = {0: CountConflict(1, .6, "value")}
+    for p in (.8, .97):
+        votes = {"r00": p, "r01": 1-p}
+        pair = ("total", "subtotal")
+        assert choose_answer(votes, pair, conflicts=witness) == choose_answer(votes, pair)
+    votes = {"r00": .51, "r01": .45, "r02": .04}
+    choice = choose_answer(votes, ("all", "north", "all"), conflicts=witness)
+    assert choice.pick == 1 and choice.mass == .45 and votes["r00"] == .51
+    rotated = choose_answer({"r00": .45, "r01": .04, "r02": .51}, ("north", "all", "all"),
+                            conflicts={2: CountConflict(0, .6, "value")})
+    assert rotated.pick == 0 and rotated.mass == choice.mass and rotated.kind == choice.kind
+    outsider = {"r00": .45, "r01": .19, "r02": .36}
+    assert choose_answer(outsider, ("a", "b", "c"), conflicts=witness) == choose_answer(outsider, ("a", "b", "c"))
+
+
+def test_date_grouping_does_not_change_table_or_filter_questions():
+    from engine.program.closed import grouping_fields, tie_record
+    from engine.program.names import SLOT_GRAIN, SLOT_KEY, GRAIN_YEAR, coordinate
+    from dataclasses import replace
+    from tests.test_program import _trades
+    catalog, tab, _, col = _trades()
+    question = "Which year had the largest total volume?"
+    record = reading_record(question, _stock_reading(question, catalog), catalog)
+    assert SLOT_GRAIN not in record.questions
+    record = replace(record, options={SLOT_KEY: {"a": coordinate(SLOT_KEY, col(2).name)}})
+    assert SLOT_GRAIN in tie_record(question, record, catalog)[1]
+    fields = {SLOT_KEY: {"a": .9}}
+    merged, values = grouping_fields(record, fields, {SLOT_GRAIN: {"o00": .95}})
+    assert merged.options[SLOT_GRAIN]["o00"] == coordinate(SLOT_GRAIN, GRAIN_YEAR)
+    assert values[SLOT_KEY] == fields[SLOT_KEY] and SLOT_GRAIN not in fields
+    other = replace(record, options={SLOT_KEY: {"a": coordinate(SLOT_KEY, col(0).name)}})
+    assert tie_record(question, other, catalog) == tie_record(question)
+
+
+def test_a_joint_answer_binds_the_entire_set_once():
+    from types import SimpleNamespace
+    from engine.program.closed import _question_intent, _set_key
+    from engine.program.names import SLOT_VALUE
+    record = SimpleNamespace(options={}, numbers={}, years={}, periods={})
+    names = ["value:t0.0=east", "value:t0.1=paid"]
+    joint = {_set_key(0): .1, _set_key(1): .15, _set_key(2): .75}
+    intent = _question_intent(record, {}, names, joint, ())
+    assert intent.members(SLOT_VALUE) == tuple(names) and intent.role(SLOT_VALUE) is None
+    assert all(abs(margin - .60) < 1e-10 for _, margin in intent.bindings)
+    assert not _question_intent(record, {}, names, joint, {("t0.1", "t0.0")}).bindings
+    assert not _question_intent(record, {}, names, {_set_key(2): .5}, ()).bindings
+
+
+def test_complete_witness_preserves_the_original_confidence_inputs():
+    from engine.program.language import Agg, Equals, Col
+    from engine.program.verifier import Alignment, verified_binding, semantic_conflicts
+    from engine.program.scoring import QuestionIntent, Reading
+    from engine.program.names import SUM, AVG
+    a, b, m = (Col("t0", j) for j in range(3))
+    full = Agg(SUM, m, "t0", (Equals(a, "north"), Equals(b, "blue")))
+    loose = Agg(AVG, m, "t0")
+    terms = ("form:agg", "aggregate:sum", "measure:t0.2", "value:t0.0=north", "value:t0.1=blue")
+    intent = QuestionIntent(tuple((name, .8) for name in terms))
+    reading = Reading({}, intent=intent)
+    alignment = (Alignment((terms[0], terms[2]), (terms[1], *terms[3:]), (), False), Alignment(terms, (), (), False))
+    options = (loose, full)
+    conflicts = semantic_conflicts(options, ("11", "25"), alignment, reading, {})
+    assert conflicts[0].alternative == 1
+    assert not semantic_conflicts(options, ("11", "25"), alignment, Reading({}, intent=QuestionIntent(intent.bindings[:-1])), {})
+    assert verified_binding(options, alignment, [(full, "window")]) == (1, "window")
+    assert not verified_binding(options, alignment, [(full, "window"), (loose, "other")])
+    votes = {"r00": .92, "r01": .08}
+    raw = choose_answer(votes, ("11", "25"))
+    held = choose_answer(votes, ("11", "25"), required_pick=1)
+    assert held.pick == 1 and held.runner_up == 0 and held.mass == .08
+    assert held.scores == raw.scores and held.mark < raw.mark and not held.sure
+    assert held.kind == WARNED
+
+
+def test_bound_population_requires_every_member_and_all_other_roles():
+    from engine.program.language import Agg, Equals, OneOf, Col
+    from engine.program.names import COUNT, SUM
+    from engine.program.verifier import Alignment, bound_population
+    key, measure = Col("t0", 0), Col("t0", 1)
+    count = Agg(COUNT, None, "t0", (Equals(key, "north"),))
+    terms = ("form:agg", "aggregate:count", "filter:t0.0", "value:t0.0=north")
+    assert bound_population(count, Alignment(terms, (), (), False))
+    assert not bound_population(count, Alignment(terms[:-1], (), (), False))
+    assert not bound_population(count, Alignment(terms, ("measure:t0.1",), (), False))
+    assert not bound_population(count, Alignment(terms, (), (), True))
+    union = Agg(SUM, measure, "t0", (OneOf(key, ("north", "south")),))
+    terms = ("form:agg", "aggregate:sum", "measure:t0.1", "filter:t0.0", "value:t0.0=north", "value:t0.0=south")
+    assert bound_population(union, Alignment(terms, ("shown:t0.1",), (), False))
+    assert not bound_population(union, Alignment(terms[:-1], (), (), False))
+    assert not bound_population(union, Alignment(terms, ("shown:t0.0",), (), False))
+
+
+def test_a_code_needs_repeated_source_support_and_exclusive_text():
+    from engine.program.decoder import _Search
+    from engine.program.scoring import Reading, QuestionIntent, DEFAULT_WEIGHTS
+    def resolve(other, repeat=True):
+        rows = [["Organization", "District", "Units"], ["Colorado North", "CO", 5],
+                ["Valley", "CO", 6], [other, "TX", 9], ["Central", "NV", 12]]
+        catalog = _catalog(name="Current", rows=rows, more=({"name": "Earlier", "rows": rows},))
+        decoder = Decoder(catalog)
+        table = catalog.tables[0]
+        scores = {"value:t0.1=co": 2., "contains:t0.0=colorado": .6}
+        if repeat:
+            scores["value:t1.1=co"] = 1.
+        search = _Search(decoder, Reading(scores, intent=QuestionIntent()), DEFAULT_WEIGHTS)
+        return search._code_scope(table, decoder.indexes[table.id])
+    assert resolve("Coastal").value == "co"
+    assert resolve("Colorado South") is None
+    assert resolve("Coastal", False) is None
+
+
 TESTS = [
+    test_complete_witness_preserves_the_original_confidence_inputs,
+    test_a_code_needs_repeated_source_support_and_exclusive_text,
+    test_bound_population_requires_every_member_and_all_other_roles,
+    test_semantic_corrections_require_a_winning_witness_and_preserve_probability,
+    test_a_joint_answer_binds_the_entire_set_once,
+    test_date_grouping_does_not_change_table_or_filter_questions,
+    test_witness_requires_one_supported_semantic_change,
+    test_prepare_releases_the_first_catalog_before_recompiling,
+    test_summary_tab_requires_complete_matching_printed_rows,
     test_a_reading_that_leaves_out_stated_summaries_carries_the_group_questions_probability,
     test_a_questions_texts_never_wait_behind_a_background_encoding_on_the_endpoint,
     test_every_embedding_call_sees_the_requests_deadline, test_every_embedding_call_waits_for_its_lanes_bound,
@@ -1968,11 +2387,11 @@ TESTS = [
     test_a_workbook_too_large_to_show_whole_is_shown_in_the_columns_its_readings_read,
     test_a_sources_similarity_is_read_on_bge_m3s_scale,
     test_a_warmed_reader_owns_its_weights_and_reads_the_same,
-    test_a_candidates_probability_is_summed_over_the_same_answer, test_the_answer_is_served_by_the_reading_the_choice_preferred, test_an_answer_worded_like_another_is_warned_never_asked_back, test_ties_go_to_the_earlier_listing, test_the_marks_cuts_err_warn_and_answer,
+    test_a_candidates_probability_is_summed_over_the_same_answer, test_the_answer_is_served_by_the_reading_the_choice_preferred, test_an_answer_worded_like_another_is_warned_never_asked_back, test_conflicting_count_operands_require_a_matching_scope_and_reading, test_ties_go_to_the_earlier_listing, test_the_marks_cuts_err_warn_and_answer,
     test_the_mark_not_the_choices_none_decides_an_answer_is_very_likely_wrong, test_nothing_listed_errs, test_answer_key_tells_rows_apart, test_the_hitab_grader_reads_the_gold_list_at_its_decimals, test_every_fresh_set_is_read_as_a_client_sends_its_workbooks,
     test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
-    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_fresh_grader_reads_a_month_alone_in_the_year_the_question_fixes, test_the_fresh_grader_names_months_in_english_wherever_it_runs, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_columns_value_that_stands_for_its_others_is_read_once_at_the_workbooks_loading, test_every_column_is_asked_its_groups_and_one_request_once, test_a_stated_summary_leaves_the_reading_request_of_a_question_naming_another_value_as_it_was, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_the_order_call_reads_an_order_stated_for_ties, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
+    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_fresh_grader_reads_a_month_alone_in_the_year_the_question_fixes, test_the_fresh_grader_names_months_in_english_wherever_it_runs, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_columns_value_that_stands_for_its_others_is_read_once_at_the_workbooks_loading, test_every_column_is_asked_its_groups_and_one_request_once, test_a_stated_summary_leaves_the_reading_request_of_a_question_naming_another_value_as_it_was, test_a_figure_asked_by_its_sign_compares_with_zero, test_only_a_complete_unambiguous_run_of_fiscal_headers_binds, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_the_order_call_reads_an_order_stated_for_ties, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_truncated_measure_offer_cannot_reject_an_unseen_header, test_a_rank_can_offer_the_unseen_label_of_a_numeric_measure, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_a_question_naming_five_values_reads_them_as_one_set, test_choice_record_lists_each_candidate_with_its_answer_and_none,
     test_the_request_body_is_sorted_and_hashable, test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
     test_said_words_join_the_reading_only_above_none, test_a_contained_word_reads_the_apis_term_for_it, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_engine_alone,

@@ -95,10 +95,10 @@ from engine.request_limits import (
     RequestLease,
     SlidingWindowLimiter,
     allowed_origin,
-    read_json_object,
+    read_json_object, workbook_encoding,
 )
 from engine.request_validation import (
-    MAX_REQUEST_BYTES,
+    MAX_REQUEST_BYTES, MAX_WORKBOOK_BYTES,
     RequestValidationError,
     upload_limit_error,
     validate_base_hash,
@@ -108,7 +108,7 @@ from engine.request_validation import (
     validate_turn_record,
 )
 from engine.sheet_sessions import clear_sheet_session, restore_sheet_session, save_sheet_session
-from engine.tables import csv_table, normalize_tables, table_grid, table_name
+from engine.tables import csv_table, decorate_grid, normalize_tables, table_name
 from engine.trace import drain_request, emitter, request_stream, stream_final
 
 # Questions run in parallel on these shared objects: each request's own state is request-local
@@ -210,7 +210,7 @@ def sheet_table(sheet):
     if imported is not None:
         table["import"] = imported
         if imported.get("titles") or imported.get("indentLevels"):
-            table["grid"] = table_grid(sheet["name"], sheet["data"], imported=imported)
+            table["grid"] = decorate_grid(table["grid"], imported)
     return table
 
 
@@ -238,12 +238,14 @@ def _parsed_tables(sheets, snapshot=None):
     if cached is None:
         parsed = tuple(sheet_table(sheet) for sheet in usable)
         cells = sum(len(table["rows"]) * max(1, len(table["columns"])) for table in parsed)
+        if cells > _PARSED_TABLES_MAX_CELLS:
+            # Owned by this request only. No cached mutable rows to protect with a second copy.
+            return list(parsed)
         cached = (parsed, cells)
-        if cells <= _PARSED_TABLES_MAX_CELLS:
-            with _PARSED_TABLES_LOCK:
-                _PARSED_TABLES[key] = cached
-                while sum(entry[1] for entry in _PARSED_TABLES.values()) > _PARSED_TABLES_MAX_CELLS:
-                    _PARSED_TABLES.popitem(last=False)
+        with _PARSED_TABLES_LOCK:
+            _PARSED_TABLES[key] = cached
+            while sum(entry[1] for entry in _PARSED_TABLES.values()) > _PARSED_TABLES_MAX_CELLS:
+                _PARSED_TABLES.popitem(last=False)
     return [{"name": table["name"], "columns": list(table["columns"]),
              "rows": [list(row) for row in table["rows"]], "grid": table["grid"],
              **({"import": deepcopy(table["import"])} if "import" in table else {})} for table in cached[0]]
@@ -279,7 +281,7 @@ class H(BaseHTTPRequestHandler):
             self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Vary", "Origin")
         self.send_header("Access-Control-Allow-Methods", "POST, GET, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, Content-Encoding")
 
     def _send(self, code, body, ctype="application/json", retry_after=None):
         self._status = code                              # every exit path, so the timing line reports the outcome
@@ -533,14 +535,27 @@ class H(BaseHTTPRequestHandler):
         names its conversation by ``conversation_key`` (engine/conversations.py keyed_conversation_id) instead of an
         id: the chat completions a router resends whole carry no id of ours."""
         try:
-            req = self._read_json()
-            if req is None:
-                return
-            sub, _uid = _verify_principal(_bearer(self.headers, req))
+            try:
+                compressed = workbook_encoding(self.headers, sync=True)
+                if compressed:
+                    sub, _uid = _verify_principal(_bearer(self.headers, None))
+                    if not sub:
+                        self._send(401, json_dumps({"error": "sign in required"})); return
+                    req = read_json_object(self.rfile, self.headers.get("Content-Length"), MAX_BODY,
+                                           gzip_limit=MAX_WORKBOOK_BYTES)
+                else:
+                    req = self._read_json()
+                    if req is None:
+                        return
+                    sub, _uid = _verify_principal(_bearer(self.headers, req))
+            except JSONBodyError as exc:
+                self._send(exc.status_code, json_dumps({"error": str(exc)})); return
             if not sub:
                 self._send(401, json_dumps({"error": "sign in required"})); return
             try:
+                from engine.tables import check_sheet_sizes
                 tables = validate_tables(req.get("tables"))
+                check_sheet_sizes(tables)
                 question = req.get("question") or ""
                 if not isinstance(question, str):
                     raise RequestValidationError("question must be text")

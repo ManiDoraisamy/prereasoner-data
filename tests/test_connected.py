@@ -2317,7 +2317,7 @@ def _census():
     that reads one, on an events table whose Notes are prose (catalog.PROSE_WORDS) and a desks table of two bands, each
     over its lines and a subtotal, as the decoder offers each."""
     from engine.program import names as N
-    from engine.program.language import (Absent, Across, Agg, Between, Breakdown, Calc, Check, Col, Compare, CompareColumns, CompareLine,
+    from engine.program.language import (Absent, Across, Agg, Between, Breakdown, Calc, Check, Col, Compare, ComparedCells, CompareColumns, CompareLine,
                                          Contains, DateOf, Equals, InPeriod, InSection, InYears, IsBlank, IsNumber, LineOrder, NotEquals,
                                          OneOf, OnLine, PercentOf, PeriodSpan, Rank, RowArithmetic, Show, Size, Stated, Taken, Words)
     from engine.sheet.names import P_MONTH, P_YEAR
@@ -2399,6 +2399,7 @@ def _census():
         ("sum of size", Agg(N.SUM, Size(RowArithmetic(bonus, "-", score)), "t0")),
         ("average across score and bonus", Agg(N.AVG, Across((score, bonus)), "t0")),
         ("average across cells", Agg(N.AVG, Across((score, bonus)), "t0", cells=True)),
+        ("count cells above five", Agg(N.COUNT, ComparedCells((score, bonus), N.GT, 5), "t0", cells=True)),
         ("sum of first three", Agg(N.SUM, score, "t0", taken=Taken(N.FIRST, 3))),
         ("count of last three above 5", Agg(N.COUNT, None, "t0", (Compare(score, N.GT, 5),), taken=Taken(N.LAST, 3))),
         ("top line by score", Rank(N.ENTITY_LINE, "t0", measure=score, shown=(name,))),

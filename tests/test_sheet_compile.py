@@ -9,7 +9,7 @@ from engine.sheet import compile_tab, compile_workbook, line_roles, names
 from engine.sheet.compiler import key_values
 from engine.sheet.formulas import classify
 from engine.sheet.grid import Grid
-from engine.sheet.line_facts import line_facts
+from engine.sheet.line_facts import line_facts, tie_sum
 from engine.sheet.line_model import FEATURES, SECOND_FEATURES, contributions, final_scores, header_score, line_features, load_model, second_features
 from engine.sheet.names import (AXIS_GROUP, AXIS_PERIOD, AXIS_SEQUENCE, BAND, COLUMN_ROLES, DATE, F_CURRENCY, F_DATE, F_GENERAL, F_PERCENT, FX_AGG_COLUMN, FX_AGG_ROW, FX_LINK_COLUMN, FX_ROW_ARITH, HEADER, KEY, LABEL, LINE_ROLES,
                                 MEASURE, NOTE, P_MONTH, P_YEAR, PEER, ROW_TOTAL, S_AUTOFILTER_TOP, S_FORMULA_TOTAL, S_FROZEN_LAST, S_SPANNED_KEY, SECTION_LABEL, SHEET_CHART, STRAY_ERROR,
@@ -371,8 +371,38 @@ def test_a_total_printed_at_both_ends_of_a_later_block_is_its_twin():
     rows = [["Region", "Sales", "Units"], ["a", 10, 1], ["b", 20, 2], ["c", 30, 3], ["d", 40, 4], ["e", 50, 5], ["A total", 150, 15],
             ["B total", 240, 24], ["f", 70, 7], ["g", 80, 8], ["h", 90, 9], ["B total", 240, 24], ["Total", 390, 39]]
     table = _tab(rows).tables[0]
-    assert [line.row for line in table.printed] == [7, 8, 12], [(line.row, line.role) for line in table.printed]
-    assert 12 not in [line.row for line in table.lines]
+    assert [line.row for line in table.printed] == [7, 8, 12, 13], [(line.row, line.role) for line in table.printed]
+    assert sum(line.cells[1].value for line in table.lines) == 390
+    rows[-1][1:] = [420, 42]
+    assert 13 in [line.row for line in _tab(rows).tables[0].lines]
+
+
+def test_published_total_at_the_inclusive_boundary():
+    import math
+    assert math.isnan(tie_sum([1e308, 1e308]))
+    assert math.isnan(tie_sum([math.inf, -math.inf]))
+    for value, expected in ((1.049, True), (1.05, True), (1.051, False)):
+        rows = [["Area", "Volume", "Cost", "Units"]]
+        rows.extend([str(chr(65 + i)), value, 2 * value, 4 * value] for i in range(10))
+        rows.append(["All", 10, 20, 40])
+        assert (12 in [line.row for line in _tab(rows).tables[0].printed]) == expected
+
+
+def test_a_percent_heading_over_amounts_is_not_a_detail():
+    rows = [["District", "Pool", "Fund"], ["Rate", .02, .04], ["a", 220, 310], ["b", 450, 902],
+            ["c", 530, 806], ["d", 680, 505], ["All", 1880, 2523]]
+    rate = {"f": "#,##0", "x": [[1, "0.0%"]]}
+    fmt = [{"f": "General"}, rate, rate]
+    table = _tab(rows, columnFormats=fmt).tables[0]
+    assert key_values(table) == {1: ["Rate", "a", "b", "c", "d"]}, key_values(table)
+    payload = tab_from_json({"name": "Districts", "rows": rows, "columnFormats": fmt})
+    resolved = compile_tab(payload, None, {1: {"Rate"}}).tables[0]
+    assert [line.row for line in resolved.lines] == [3, 4, 5, 6]
+    rate_line, = [line for line in resolved.printed if line.row == 2]
+    assert names.S_KEY_STATED in rate_line.signals and rate_line.cells[1].value == .02
+    for formats in ([], [{"f": "General"}, rate, {"f": "#,##0"}]):
+        assert not key_values(_tab(rows, columnFormats=formats).tables[0])
+    assert not key_values(_tab(rows[:-1], columnFormats=fmt).tables[0])
 
 
 def test_the_line_models_digit_reading_is_each_texts_own():
@@ -2462,6 +2492,7 @@ TESTS = [
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
     test_continuation_lines_take_no_label, test_a_family_says_how_much_its_members_repeat_each_other, test_a_date_from_the_clock_is_no_as_of, test_an_unchanged_sheet_keeps_its_hash_and_its_model,
+    test_a_percent_heading_over_amounts_is_not_a_detail, test_published_total_at_the_inclusive_boundary,
     test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total, test_a_years_summary_line_adds_some_figures_and_averages_the_others, test_a_total_whose_figures_copy_other_cells_ties_its_blocks, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_groups_subtotal_within_its_rounding_is_weighed_after_the_screen, test_a_groups_subtotal_tying_by_the_cent_is_weighed_after_the_screen, test_a_total_printed_at_both_ends_of_a_later_block_is_its_twin, test_the_line_models_digit_reading_is_each_texts_own, test_a_block_total_at_the_edge_of_each_rule_is_weighed_after_the_reach, test_a_leader_is_found_over_a_texts_tail_as_over_the_whole_text, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_value_read_as_standing_for_its_columns_others_is_printed_where_no_sum_shows_it, test_a_tab_compiled_again_for_its_groups_reads_its_lines_once, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
     test_sparse_label_column_fills_down_and_traces_to_its_source, test_stacked_tables_split, test_repeated_header_continues_its_table, test_side_by_side_blocks_split, test_spacer_columns_do_not_split_one_table,
     test_repeated_blocks_merge_into_one_family, test_months_across_are_an_axis, test_sequence_and_group_axes, test_stray_cells_are_set_apart_by_kind, test_a_number_with_a_bracketed_aside_reads_as_its_number, test_a_column_of_one_unit_reads_as_numbers, test_hidden_lines_and_columns_are_kept_and_flagged,

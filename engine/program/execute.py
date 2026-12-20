@@ -103,7 +103,7 @@ def _displayed(program: Program, rows, tables: RequestTables) -> tuple[tuple, ..
         return tuple(tuple(words.get(cell, cell) for words, cell in zip(spellings, row)) for row in rows)
     if isinstance(program, Show) and program.listing:
         keyed = program.shown[0]
-    elif isinstance(program, Rank) and program.entity == ENTITY_GROUP and program.grain is None:     # a month or year is its own text
+    elif isinstance(program, Rank) and program.entity == ENTITY_GROUP and program.grain is None and not program.distinct_values:     # a month or year is its own text
         keyed = program.key
     if keyed is None:
         return tuple(tuple(row) for row in rows)
@@ -177,6 +177,8 @@ def answered(program: Program, rows, catalog) -> tuple[tuple, ...]:
     sources: tuple = ()
     if isinstance(program, Show) and not program.every and not program.magnitude:     # a size is a number, in no cell's writing
         sources = program.shown
+    elif isinstance(program, Rank) and program.distinct_values:
+        sources = (program.key,)
     elif isinstance(program, Rank) and program.entity == ENTITY_LINE:
         sources = program.shown + ((program.measure,) if isinstance(program.measure, Col) else ())
     elif isinstance(program, Agg) and program.function in (MIN, MAX) and isinstance(program.measure, Col):

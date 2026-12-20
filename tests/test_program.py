@@ -13,9 +13,9 @@ from engine.program.index import Atom, TableIndex, stated_probability
 from engine.program.language import conditions_of, measure_columns
 from engine.program.language import (Absent, Across, Agg, Between, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Contains, DateOf, Equals, InPeriod, InSection, InYears, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, PeriodSpan, Rank, RowArithmetic, SECTION, Show, Size, Words, answer_type_of, coordinates, form_of, tables_of, is_sound, period_from_name, shown_together)
 from engine.program.lowering import plan_schema, to_query
-from engine.program.names import (A_COUNT, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, BEFORE, BREAKDOWN, SAME, CHECK, EQ, EVERY, IS, LT, NE, NO, VERSUS, ANSWER_TYPES, AVG, CALC, COMPARISONS, COUNT, COUNT_DISTINCT, ENDS, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, LONGEST_RUN, EV_ADDS_TWICE, EV_BARE_ZERO, EV_EMPTY, EV_FAILED, EV_FILTER_DID_NOTHING, EV_FRACTION_FOR_COUNT, EV_MANY_ROWS, EV_PRINTED_TIE, EV_RAN,
+from engine.program.names import (A_COUNT, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, ANYWHERE, BEFORE, BREAKDOWN, SAME, CHECK, EQ, EVERY, IS, LT, NE, NO, VERSUS, ANSWER_TYPES, AVG, CALC, COMPARISONS, COUNT, COUNT_DISTINCT, ENDS, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, LONGEST_RUN, EV_ADDS_TWICE, EV_BARE_ZERO, EV_EMPTY, EV_FAILED, EV_FILTER_DID_NOTHING, EV_FRACTION_FOR_COUNT, EV_MANY_ROWS, EV_PRINTED_TIE, EV_RAN,
                                   EV_REPEATED_LINES, EV_ROW_COUNT_FOR_AMOUNT, EV_SHAPE_AGREES, EV_TOO_LARGE_FOR_SHARE, EV_TYPE_AGREES, EV_WRONG_KIND, EVIDENCE, FORMS, GE, GT, HIGHEST, LOWEST, MAX, MIN, MINUS, OVER, PLUS, SEMANTICS, SLOT_AGGREGATE, SLOT_FORM, SLOTS, STARTS, SUM, TIMES, coarse_type, coordinate, slot_of, GRAIN_CALENDAR_MONTH, GRAIN_MONTH, GRAIN_YEAR)
-from engine.program.output import cells_used, compress, explain, formula, read_as
+from engine.program.output import answer_columns, cells_used, compress, explain, formula, read_as
 from engine.program.scoring import Reading, Weights, score_program
 from engine.program.semantics import (SEMANTIC_COUNTS, cell_day, exact_wins, fold, share_forms, stated_number)
 from engine.program.store import RequestTables
@@ -172,6 +172,25 @@ def test_partial_value_match():
     assert _one(_answer(Agg(COUNT, None, table.id, (Contains(col(0), "tran", STARTS),)), tables)) == 2.0
     assert _one(_answer(Agg(COUNT, None, table.id, (Contains(col(0), "colorado", ENDS),)), tables)) == 1.0
     assert _one(_answer(Agg(COUNT, None, table.id, (Contains(col(0), "colorado", STARTS),)), tables)) == 0.0
+    # Anchors and wildcard characters are literal in both the SQL and the workbook a user can audit.
+    literal = 'a*?"~'
+    values = [[literal + "x", 1], ["x" + literal, 2], [literal, 3], ["abc", 4]]
+    _, grid, formulas = _setup([["Code", "Amount"], *values])
+    key, amount = Col(grid.id, 0), Col(grid.id, 1)
+    escaped = 'a~*~?""~~'
+    for mode, pattern, function, count in ((STARTS, escaped + "*", "LEFT", 2),
+                                           (ENDS, "*" + escaped, "RIGHT", 2),
+                                           (ANYWHERE, "*" + escaped + "*", "SEARCH", 3)):
+        where = (Contains(key, literal, mode),)
+        total = Agg(COUNT, None, grid.id, where)
+        assert _one(_answer(total, formulas)) == count
+        assert f'"{pattern}"' in formula(total, formulas), formula(total, formulas)
+        listed = Show(grid.id, (key, amount), where, listing=True)
+        array = formula(listed, formulas)
+        assert len(_answer(listed, formulas)) == count
+        assert function + "(" in array and (escaped if mode == ANYWHERE else 'a*?""~') in array, array
+    equal = Agg(COUNT, None, grid.id, (Equals(key, literal),))
+    assert _one(_answer(equal, formulas)) == 1 and f'"{escaped}"' in formula(equal, formulas)
     assert exact_wins("TRANSCO", {"transco", "transcolorado"}) and not exact_wins("trans", {"transco", "transcolorado"})
     decoder = Decoder(catalog)
     words = read_question("What volume does Transco have?", catalog, decoder).scores
@@ -250,6 +269,61 @@ def test_case_and_spacing_do_not_count():
     assert _one(_answer(Agg(COUNT_DISTINCT, col(0), table.id), tables)) == 4.0
     top = _answer(Rank(ENTITY_GROUP, table.id, HIGHEST, (), None, key=col(0), function=COUNT), tables)
     assert top[0][0] == "EES" and float(top[0][1]) == 2.0                                              # keyed by the fold, shown in the sheet's spelling
+
+
+def test_distinct_printed_spellings():
+    from dataclasses import replace
+    catalog, table, tables, col = _trades()
+    ordinary = Agg(COUNT_DISTINCT, col(0), table.id)
+    exact = replace(ordinary, spellings=True)
+    assert _one(_answer(exact, tables)) == 5
+    assert "case-sensitive" in read_as(exact, catalog)
+    assert "UNICODE(" in formula(exact, tables) and "UNICODE(" not in formula(ordinary, tables)
+    assert cells_used(ordinary, tables, ()) == cells_used(exact, tables, ())
+
+    def listed(program):
+        reading = Reading({name: 1.0 for name in coordinates(program, catalog.column_kind)})
+        return [item.program for item in Decoder(catalog).decode(reading, k=50).programs]
+
+    both = listed(ordinary)
+    assert both.index(ordinary) < both.index(exact)
+    west = replace(ordinary, where=(Equals(col(1), "west"),))
+    assert west in listed(west) and replace(west, spellings=True) not in listed(west)
+    assert not any(isinstance(p, Agg) and p.spellings and p.measure == col(1) for p in both)
+    try:
+        Agg(COUNT, None, table.id, spellings=True)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("only a distinct count can count spellings")
+    for changed, expected in (("X   Y", 1), ("x y", 2), ("X\u00a0Y", 2), ("", 1)):
+        _, sheet, values = _setup([["Code", "Amount"], ["X Y", 2], [changed, 3], [None, 4], ["X Y", 5]])
+        count = Agg(COUNT_DISTINCT, Col(sheet.id, 0), sheet.id)
+        assert _one(_answer(count, values)) == 1
+        assert _one(_answer(replace(count, spellings=True), values)) == expected
+
+
+def test_numeric_conditions_state_the_exact_cut_used_by_the_formula():
+    catalog, table, tables = _setup([["Item", "Quantity"], ["A", 30308046], ["B", 30308047], ["C", 30308048]])
+    column = Col(table.id, 1)
+    for cut, expected in ((30308047, 1), (30308048, 2)):
+        for condition, count in ((Compare(column, LT, cut), expected), (Equals(column, float(cut)), 1)):
+            program = Agg(COUNT, None, table.id, (condition,))
+            assert _one(_answer(program, tables)) == count
+            assert str(cut) in formula(program, tables), formula(program, tables)
+            assert str(cut) in read_as(program, catalog), read_as(program, catalog)
+    for cut in (0.12345678, -23456789, 1000000):
+        program = Agg(COUNT, None, table.id, (Compare(column, LT, cut),))
+        assert str(cut) in read_as(program, catalog)
+        assert str(cut) in formula(program, tables)
+
+
+    for extra, expected in (("70.7%", "70.7%"), ("70.70%", str(70.7 / 100))):
+        catalog, table, tables = _setup([["Item", "Rate"], ["A", "70.7%"], ["B", extra], ["C", "74.4%"]])
+        program = Agg(COUNT, None, table.id, (Equals(Col(table.id, 1), 70.7 / 100),))
+        assert _one(_answer(program, tables)) == 2
+        assert f'is "{expected}"' in read_as(program, catalog), read_as(program, catalog)
+        assert str(70.7 / 100) in formula(program, tables)
 
 
 def test_periods():
@@ -1159,6 +1233,7 @@ def test_a_rank_keeps_as_many_as_the_question_states():
     shows, a top-N may show the column it ranks, the read-as says how many, and a count is refused where it means nothing."""
     catalog, table, tables = _setup(AGES)
     name, region, age = (Col(table.id, at) for at in range(3))
+    from dataclasses import replace
     top3 = Rank(ENTITY_LINE, table.id, HIGHEST, (), age, (name,), count=3)
     rows = _answer(top3, tables)
     assert [row[0] for row in rows] == ["b", "c", "e"] and [float(row[-1]) for row in rows] == [50.0, 50.0, 40.0], rows
@@ -1169,6 +1244,42 @@ def test_a_rank_keeps_as_many_as_the_question_states():
     assert [row[0] for row in _answer(Rank(ENTITY_GROUP, table.id, HIGHEST, (), age, key=region, function=SUM, count=2), tables)] == ["x", "y"]
     names = coordinates(top3, catalog.column_kind)
     assert any(slot_of(n) == "number" for n in names) and coordinate("answer_type", A_NAME) in names, names     # several names: the type of what it shows
+    assert formula(Rank(ENTITY_GROUP, table.id, HIGHEST, (), None, key=region, function=COUNT, count=2),
+                   tables).startswith("=LET(")
+    comparison = Rank(ENTITY_GROUP, table.id, HIGHEST, (OneOf(region, ("x", "z")),),
+                      age, key=region, function=MAX)
+    expression = formula(comparison, tables)
+    assert 'GROUPBY(' in expression and '="x"' in expression and '="z"' in expression, expression
+    assert 'FILTER(keys,scores=MAX(scores))' in expression, expression
+    assert _answer(comparison, tables)[0][0] == "x"
+    assert 'TAKE(SORTBY(keys,scores,-1,keys,1),2)' in formula(replace(comparison, count=2), tables)
+    assert len(_answer(Rank(ENTITY_LINE, table.id, HIGHEST, (), age, (age,), count=2), tables)) == 2
+    # Distinct ranks keep each numeric value once, including at a tied boundary.
+    for direction, function, expected in ((HIGHEST, MAX, [50, 40]), (LOWEST, MIN, [20, 30])):
+        distinct = Rank(ENTITY_GROUP, table.id, direction, (), age, key=age, function=function, count=2)
+        assert is_sound(distinct)
+        # Both self-extrema imply the same distinct ordering. The stronger reading gets the one slot.
+        other = replace(distinct, function=MIN if function == MAX else MAX)
+        for stronger, weaker in ((distinct, other), (other, distinct)):
+            names = {name: 2.0 for name in coordinates(stronger, catalog.column_kind)}
+            for name in coordinates(weaker, catalog.column_kind):
+                names.setdefault(name, 1.0)
+            choices = [p.program for p in Decoder(catalog).decode(Reading(names), k=50).programs]
+            assert stronger in choices and weaker not in choices, (stronger, choices[:3])
+        assert _answer(distinct, tables) == tuple((n,) for n in expected), _answer(distinct, tables)
+        assert answer_columns(distinct, catalog) == ("Age",)
+        assert f"2 {direction} distinct" in read_as(distinct, catalog), read_as(distinct, catalog)
+        assert formula(distinct, tables).startswith("=TAKE(SORT(UNIQUE(FILTER(")
+        ordinal = replace(distinct, count=1, nth=2)
+        assert _answer(ordinal, tables) == ((expected[1],),)
+        assert formula(ordinal, tables).startswith("=INDEX(SORT(UNIQUE(FILTER(")
+        assert len(cells_used(distinct, tables, _answer(distinct, tables))) > 0
+        group = replace(distinct, key=region)
+        assert f"{direction} {direction}" not in read_as(group, catalog)
+        assert ("maximum" if function == MAX else "minimum") in read_as(group, catalog)
+        assert not is_sound(replace(distinct, by_size=True))
+        assert not is_sound(Rank(ENTITY_GROUP, table.id, direction, (Equals(age, 20.0),), age,
+                                 key=age, function=function, count=2))
     ages = Rank(ENTITY_LINE, table.id, HIGHEST, (), age, (age,), count=2)
     assert is_sound(ages) and [float(row[0]) for row in _answer(ages, tables)] == [50.0, 50.0]                 # "the 2 highest ages" shows its own measure
     assert not is_sound(Rank(ENTITY_LINE, table.id, HIGHEST, (), age, (age,)))
@@ -1194,6 +1305,24 @@ def test_the_decoder_proposes_how_many_a_question_states():
     assert decoded.programs and decoded.programs[0].program == gold, decoded.programs[:3]
     plain = Reading({name: 1.0 for name in coordinates(gold, catalog.column_kind) if slot_of(name) != "number"})
     assert all(getattr(p.program, "count", 1) == 1 for p in Decoder(catalog).decode(plain, k=50).programs)
+    # "The top three" alone does not say "score above three". A separate threshold can still filter the rank.
+    from dataclasses import replace
+    from engine.program.names import GT
+    scores = _catalog([["Player", "Score"], *[[f"team {i}", i] for i in range(1, 13)]])
+    team, score = Col(scores.tables[0].id, 0), Col(scores.tables[0].id, 1)
+    top = Rank(ENTITY_LINE, team.table, HIGHEST, (), score, (team,), count=3)
+    for cutoff in (3, 5):
+        threshold = replace(top, where=(Compare(score, GT, cutoff),))
+        terms = {name: 1.0 for name in coordinates(threshold, scores.column_kind)}
+        assert threshold in [item.program for item in Decoder(scores).decode(Reading(terms), k=50).programs]
+        # With no comparison in the question, only the number the rank used up is unavailable.
+        offered = [item.program for item in Decoder(scores).decode(Reading(terms, no_comparison=True), k=50).programs]
+        assert (threshold in offered) == (cutoff != 3)
+        if cutoff == 3:
+            assert top in offered
+            assert not any(isinstance(p, Rank) and p.count == 3 and any(
+                isinstance(c, Compare) and c.number == 3 for c in p.where) for p in offered)
+
     # "the bottom 2 branches by average rating" (DataBench dev): a top-N of groups by an average, a lowest or a highest
     # too, not only by a count or a sum
     bottom = Rank(ENTITY_GROUP, table.id, LOWEST, (), Col(table.id, 2), key=Col(table.id, 1), function=AVG, count=2)
@@ -1509,6 +1638,36 @@ def test_a_rank_among_a_choice_is_named_by_the_choices_column():
     assert abs(figure.score - sum(reading.score(name) for name in coordinates(other, catalog.column_kind))) < 1e-9 and coordinate("shown", benefits.name) in coordinates(other, catalog.column_kind), "another column shown is still offered, and scored by the shown slot"
 
 
+def test_named_peers_read_the_printed_member_without_its_children():
+    """The compiler found two children under East. A question naming East uses the printed figure
+    (which can differ from rounded component cells), never both levels or an unrelated repeated label."""
+    from engine.sheet.names import SUBTOTAL
+
+    rows = [["Area", "Amount"], ["West", 21.0], ["South", 16.0], ["East", 40.2], ["Lake", 19.7], ["Bay", 20.4]]
+    catalog = _catalog(rows)
+    table = catalog.tables[0]
+    east = table.lines[2]
+    east.role, east.label = SUBTOTAL, "East"
+    if east in table.table.lines:
+        table.table.lines.remove(east)
+        table.table.printed.append(east)
+    for child in table.lines[3:]:
+        child.section, child.summed = ("East",), 1
+    key, amount = table.col(0), table.col(1)
+    index = TableIndex(table)
+    peers = OneOf(key, ("east", "south", "west"))
+    named = index.atom_of(peers, 0).condition
+    assert named.stated and not index.stated(peers).stated
+    assert not index.atom_of(OneOf(key, ("east", "lake")), 0).condition.stated
+    tables = RequestTables(catalog)
+    total = Agg(SUM, amount, table.id, (named,))
+    assert abs(_one(_answer(total, tables)) - 77.2) < 1e-9
+    assert len(cells_used(total, tables, ())) == 3
+    assert abs(_one(_answer(Agg(SUM, amount, table.id), tables)) - 77.1) < 1e-9
+    east.scope = (2, 3)
+    assert not index.atom_of(peers, 0).condition.stated
+
+
 def test_a_choice_among_named_values():
     """"Which of x or z has more lines": OneOf keeps the lines whose cell is one of the named values, the same in the
     index, the catalog, the typed SQL and the dual emitter; it names each value, reads as 'is "x" or "z"', refuses a
@@ -1537,6 +1696,15 @@ def test_a_choice_among_named_values():
     # "the US and Jamaica combined" (WikiTableQuestions dev): a total or a count over the choice is one figure over both
     summed = Reading({**{n: 1.0 for n in coordinates(Agg(SUM, age, table.id, (Equals(region, "x"),)), catalog.column_kind)}, coordinate("value", region.name, "z"): 1.0})
     both = Agg(SUM, age, table.id, (either,))
+    # Two options can each score below zero when competing in one closed choice.
+    weak = {n: 1.0 for n in coordinates(both, catalog.column_kind)}
+    weak[coordinate("value", region.name, "x")] = -0.02
+    weak[coordinate("value", region.name, "z")] = -0.03
+    assert both not in [p.program for p in Decoder(catalog).decode(Reading(weak), k=50).programs]
+    from engine.program.names import PAIR_NAMED, SLOT_NAMED
+    for value in ("x", "z"):
+        weak[coordinate(SLOT_NAMED, PAIR_NAMED, coordinate("value", region.name, value))] = 1.0
+    assert both in [p.program for p in Decoder(catalog).decode(Reading(weak), k=50).programs]
     assert both in [p.program for p in Decoder(catalog).decode(summed, k=50).programs]
     assert _one(_answer(both, tables)) == _one(_answer(Agg(SUM, age, table.id, (Equals(region, "x"),)), tables)) + _one(_answer(Agg(SUM, age, table.id, (Equals(region, "z"),)), tables))
     # "the average annual percent change across beef and veal, pork and other meats" (fresh dev FD-0552): one average
@@ -1563,6 +1731,75 @@ def test_a_choice_among_named_values():
 
 
 BINS = [["Age", "Rate"], ["15-19", 10.0], ["20-24", 50.0], ["25-29", 90.0], ["30-34", 100.0], ["35-39", 60.0], ["40-44", 20.0], ["45+", 3.0]]
+
+
+def test_a_section_threshold_keeps_every_complete_bin_once():
+    from engine.program.semantics import integer_bin
+    from engine.program.decoder import _Search
+    from engine.program.scoring import DEFAULT_WEIGHTS
+
+    assert integer_bin("Before 1990") == (None, 1990)
+    assert integer_bin("1990 to 1999") == (1990, 2000)
+    assert integer_bin("$5 million < $10 million") == (5000000, 10000000)
+    assert integer_bin("10 or more") == (10, None)
+    for value in ("group 5", "4 to 2", "2.5+", "10 to 30 million", "3,4"):
+        assert integer_bin(value) is None
+
+    def build(labels, threshold=2):
+        rows = [["Group", "Area"]] + [[label, amount] for label, amount in labels]
+        catalog = _catalog(rows)
+        table = catalog.tables[0]
+        for line in table.lines:
+            line.section = ("Levels",)
+        decoder = Decoder(catalog)
+        reading = Reading({"table:t0": 2, "section:t0=levels": 6, "filter:t0.0": 4, "measure:t0.1": 4,
+                           "aggregate:sum": 2, "comparison:>=": 3, "answer_type:number": 4, "form:show": 9,
+                           f"number:{threshold}": 4})
+        search = _Search(decoder, reading, DEFAULT_WEIGHTS)
+        return table, catalog, decoder, reading, search.partition_total(table, decoder.indexes[table.id])
+
+    rows = [("1", 50), ("2", 7), ("3", 15), ("4 to 9", 5), ("10 or more", 3)]
+    for order in (rows, list(reversed(rows))):
+        table, catalog, decoder, reading, frame = build(order)
+        assert frame is not None
+        program = frame.build(())
+        assert program in decoder.enumerate(reading, k=1)[0]
+        scored, = decoder.decode(reading, k=1).programs
+        assert scored.program == program and abs(scored.score - frame.base) < 1e-8
+        assert [c.coordinate for c in scored.contributions] == list(frame.partition)
+        assert not any(c.slot == "value" for c in scored.contributions)
+        assert _one(_answer(program, RequestTables(catalog))) == 30
+        assert frame.incomplete is not None
+        section, compare = frame.incomplete
+        incomplete = Show(table.id, (table.col(1),), (compare, section))
+        assert incomplete not in decoder.enumerate(reading, k=50)[0]
+        from engine.program.decoder import _best, _Frame, Policy
+        direct = _Frame(1000, (), lambda _: incomplete)
+        assert _best([direct], 2, Policy())[0] == [incomplete]
+        assert _best([direct, frame], 2, Policy())[0] == [program]
+        from engine.program.scoring import QuestionIntent
+        from engine.program.names import SLOT_CALC_OP
+        from dataclasses import replace
+        scores = {**reading.scores, "section:t0=other": .2, "section:t1=levels": .5}
+        def partition(terms):
+            intent = QuestionIntent(tuple((term, .8) for term in terms), (SLOT_CALC_OP,))
+            search = _Search(decoder, Reading(scores, intent=intent), DEFAULT_WEIGHTS)
+            return search, search.partition_total(table, decoder.indexes[table.id])
+        assert partition([])[1] is None
+        assert partition(["section:t1=levels"])[1] is None
+        assert partition(["section:t0=levels", "table:t1"])[1] is None
+        search, resolved = partition(["section:t0=levels", "table:t0", "form:show"])
+        assert resolved.build(()) == program
+        short = replace(program, where=(section, compare))
+        foreign = replace(program, where=(section, OneOf(table.col(0), ("2", "3", "4", "5 or more"))))
+        alias = Calc(short, PLUS, foreign)
+        assert search.resolve_addition(alias, program, resolved.incomplete) == program
+        assert search.resolve_addition(alias, program, None) == alias
+        assert search.resolve_addition(Calc(short, PLUS, short), program, resolved.incomplete) != program
+        assert search.resolve_addition(Calc(short, PLUS, program), program, resolved.incomplete) == program
+    assert build(rows, 5)[-1] is None  # partial bin
+    for bad in (rows + [("2", 7)], rows[:2] + rows[3:], rows[:3] + [("3 to 9", 7)], rows[:3]):
+        assert build(bad)[-1] is None
 
 
 def test_a_run_of_bins_from_a_named_value():
@@ -1679,6 +1916,14 @@ def test_an_answer_prints_the_cell_as_the_sheet_wrote_it():
             ["Paul Jones\n(Paul Frederick)", "c\td", 5.0, "2020-03-01"], ["Cy", "c d", 1.0, "2020-04-01"]]
     catalog, table, tables = _setup(rows)
     author, team, likes, joined = (Col(table.id, at) for at in range(4))
+    from engine.program.semantics import cell_text, cell_fold, cell_written
+    for position in range(4):
+        cells = [line.cells.get(position) for line in table.lines]
+        assert table.texts[position] == [cell_text(c) for c in cells]
+        assert table.written[position] == [cell_written(c) for c in cells]
+        assert table.folds[position] == [cell_fold(c) for c in cells]
+    assert table.texts[1][0] is table.texts[1][1]
+    assert table.folds[1][2] is table.folds[1][3]
     assert _answer(Rank(ENTITY_LINE, table.id, HIGHEST, (), likes, (author,)), tables) == (("DrJaus " + nbsp + "X", 9.0),)
     assert _answer(Show(table.id, (author,), (Equals(author, "drjaus x"),)), tables) == (("DrJaus " + nbsp + "X",),)     # found by its fold
     assert _answer(Show(table.id, (author,), (), listing=True), tables)[0] == ("DrJaus " + nbsp + "X",)
@@ -1689,7 +1934,6 @@ def test_an_answer_prints_the_cell_as_the_sheet_wrote_it():
     # contrastive: a cell written plainly prints as before, and a date prints its day, not its text
     assert _answer(Rank(ENTITY_LINE, table.id, LOWEST, (), likes, (author, joined)), tables) == (("Cy", "2020-04-01", 1.0),)
     # negative: only spacing sets the written text apart; any other difference prints the cleaned reading
-    from engine.program.semantics import cell_written
     from engine.sheet.model import Cell
     assert cell_written(Cell(1, 1, "x" + nbsp + "  y\n", "text", "x y")) == "x" + nbsp + " y"
     assert cell_written(Cell(1, 1, "1,234", "number", 1234.0)) == "1234" and cell_written(None) is None
@@ -3507,6 +3751,20 @@ def test_a_figure_of_peer_columns_cell_by_cell():
     t = table.id
     months = Across((Col(t, 1), Col(t, 2), Col(t, 3)))
     a, b = (Equals(Col(t, 0), "a"),), (Equals(Col(t, 0), "b"),)
+    from engine.program.language import ComparedCells
+    counted = Agg(COUNT, ComparedCells(months.columns, ">=", 7), t, a, cells=True)
+    assert _one(_answer(counted, tables)) == 2
+    assert _one(_answer(Agg(COUNT, ComparedCells(months.columns, ">", 7), t, a, cells=True), tables)) == 1
+    assert _one(_answer(Agg(COUNT, ComparedCells(months.columns, "<", 8), t, b, cells=True), tables)) == 1
+    assert _one(_answer(Agg(COUNT, ComparedCells(months.columns, "<=", 0), t, b, cells=True), tables)) == 0
+    assert "cells at least 7 in Jan, Feb and Mar" in read_as(counted, tables.catalog)
+    assert "ISNUMBER(" in formula(counted, tables) and ">=7" in formula(counted, tables)
+    assert len(cells_used(counted, tables, ())) == 3
+    votes = {name: 4.0 for name in coordinates(counted, tables.catalog.column_kind)}
+    decoder = Decoder(tables.catalog)
+    assert counted in decoder.enumerate(Reading(votes), k=50)[0]
+    votes.pop(coordinate("peers", t, "1,2,3"))
+    assert counted not in decoder.enumerate(Reading(votes), k=50)[0]
     assert _one(_answer(Agg(AVG, months, t, a, cells=True), tables)) == 6.0
     assert _one(_answer(Agg(AVG, months, t, a), tables)) == 18.0, "line by line, one line's average is its sum"
     assert _one(_answer(Agg(AVG, months, t, b, cells=True), tables)) == 7.5, "a blank cell is no number, not a zero"
@@ -3751,6 +4009,11 @@ def test_a_family_of_tabs_reads_as_all_its_tabs():
         return {"name": tab, "rows": [["Deal", "Desk", "Volume"]] + [[f"{tab}{at}", "w" if at % 2 else "e", float(base + at)] for at in range(6)]}
     catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [book("Jan", 10), book("Feb", 40)]})))
     family = next(table for table in catalog.tables if table.kind == "family")
+    from engine.program.output import header
+
+    source = Col(family.id, 0)
+    assert header(catalog, source) == "source tab"
+    assert 'source tab is "Jan"' in read_as(Agg(COUNT, None, family.id, (Equals(source, "jan"),)), catalog)
     words = read_as(Agg(SUM, Col(family.id, 3), family.id), catalog)
     assert 'on "Jan" and "Feb" together' in words, words
     plain = next(table for table in catalog.tables if table.kind != "family" and table.lines)
@@ -4115,7 +4378,198 @@ def test_a_contains_coordinate_is_read_by_one_parser():
     assert contains_parts("value:t0.3=ees") is None and contains_parts("contains") is None
 
 
+def test_bound_scope_and_composition_keep_the_same_population():
+    from engine.program.decoder import Decoder, _Search, _Option
+    from engine.program.language import Agg, Calc, Equals, semantic_program
+    from engine.program.names import (CALC, SUM, MINUS, SLOT_FORM, SLOT_AGGREGATE, SLOT_MEASURE,
+                                      SLOT_VALUE, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_NAMED, PAIR_NAMED, coordinate)
+    from engine.program.scoring import Reading, QuestionIntent, DEFAULT_WEIGHTS
+    from engine.program.output import cells_used
+
+    for rename, extra, delta, expected in (("Units", False, 0, 7), ("Litres", True, 6, 13)):
+        grid = [["Region", "Class", rename], ["North", "A", 10 + delta], ["North", "B", 3],
+                ["South", "A", 100], ["South", "B", 80], ["Total", "", 193 + delta]]
+        if extra:
+            for n, row in enumerate(grid):
+                row.append("Annual total" if not n else 9000 + n)
+        catalog, tab, store = _setup(grid)
+        decoder = Decoder(catalog)
+        index = decoder.indexes[tab.id]
+        area, kind, measure = [tab.col(i) for i in range(3)]
+        common = Equals(area, "north")
+        a, b = Equals(kind, "a"), Equals(kind, "b")
+        options = [_Option(1, index.atom_of(c, c.column.position)) for c in (common, a, b)]
+        terms = [coordinate(SLOT_FORM, CALC), coordinate(SLOT_CALC_OP, MINUS), coordinate(SLOT_AGGREGATE, SUM),
+                 coordinate(SLOT_MEASURE, measure.name), coordinate(SLOT_VALUE, area.name, "north")]
+        intent = QuestionIntent(tuple((term, .8) for term in terms))
+        scores = dict.fromkeys(terms, 1.)
+        for value in ("a", "b"):
+            scores[coordinate(SLOT_NAMED, PAIR_NAMED, coordinate(SLOT_VALUE, kind.name, value))] = 1.
+        def bound():
+            return _Search(decoder, Reading(scores, intent=intent), DEFAULT_WEIGHTS).bound_program(tab, index, options)
+        assert bound() is None    # no side can be inferred from column order
+        scores[coordinate(SLOT_CALC_LEFT, coordinate(SLOT_VALUE, kind.name, "a"))] = 1.
+        program = bound()
+        assert program == Calc(Agg(SUM, measure, tab.id, (common, a)), MINUS,
+                               Agg(SUM, measure, tab.id, (common, b)))
+        rows = _answer(program, store)
+        assert _one(rows) == expected
+        assert semantic_program(program.left) == semantic_program(Agg(SUM, measure, tab.id, (a, common)))
+        assert semantic_program(program) != semantic_program(Calc(program.right, MINUS, program.left))
+        assert not any(address.endswith(("C4", "C5", "C6")) for address in cells_used(program, store, rows))
+
+
+def test_choice_language_is_independent_of_group_display():
+    from engine.program.output import choice_words, read_as
+    from engine.program.language import Rank
+    from engine.program.names import ENTITY_GROUP, MAX
+    catalog, tab, _, col = _trades()
+    rank = Rank(ENTITY_GROUP, tab.id, measure=col(3), key=col(1), function=MAX)
+    assert "highest maximum" in choice_words(rank, catalog)
+    assert "maximum individual" in read_as(rank, catalog)
+    assert "highest maximum" not in read_as(rank, catalog)
+    assert "Volume" in read_as(rank, catalog) and "Book" in read_as(rank, catalog)
+
+
+def test_complete_members_preserve_shared_filters_and_add_each_source_once():
+    from dataclasses import replace
+    from engine.program.decoder import Decoder, _Option, _Search
+    from engine.program.language import Agg, Calc, Equals, OneOf
+    from engine.program.names import AGG, PLUS, MINUS, SUM, SLOT_VALUE
+    from engine.program.scoring import Reading, QuestionIntent, DEFAULT_WEIGHTS
+    grid = [["Region", "Class", "Litres"], ["East", "A", 3], ["East", "B", 5],
+            ["East", "C", 7], ["West", "B", 100], ["West", "A", 4]]
+    catalog, tab, store = _setup(grid)
+    decoder = Decoder(catalog)
+    index = decoder.indexes[tab.id]
+    area, kind, measure = [tab.col(i) for i in range(3)]
+    east = Equals(area, "east")
+    options = [_Option(1., index.atom_of(c, c.column.position))
+               for c in (east, *(Equals(kind, v) for v in ("a", "b", "c")))]
+    terms = [f"form:{AGG}", f"aggregate:{SUM}", f"measure:{measure.name}"]
+    names = [f"value:{area.name}=east", *(f"value:{kind.name}={v}" for v in "abc")]
+    intent = QuestionIntent(tuple((term, .8) for term in terms)).bind(SLOT_VALUE, names, .75)
+    search = _Search(decoder, Reading(dict.fromkeys(terms + names, 2.), intent=intent), DEFAULT_WEIGHTS)
+    whole = search.bound_program(tab, index, options)
+    assert whole and set(whole.where) == {east, OneOf(kind, ("a", "b", "c"))}
+    assert _one(_answer(whole, store)) == 15
+    assert search.bound_program(tab, index, options[:-1]) is None
+    left, right = (Agg(SUM, measure, tab.id, (east, OneOf(kind, members)))
+                   for members in (("a", "b"), ("b", "c")))
+    double = Calc(left, PLUS, right)
+    a, b = index.additive_scopes(double)
+    assert (a.bit_count(), b.bit_count(), (a & b).bit_count()) == (2, 2, 1)
+    corrected = search.resolve_addition(double, None)
+    assert isinstance(corrected, Agg) and _one(_answer(corrected, store)) == 15
+    assert _one(_answer(double, store)) == 20
+    for keep in (replace(double, op=MINUS), replace(double, right=left),
+                 replace(double, magnitude=True), replace(double, right=replace(right, where=(Equals(area, "west"),)))):
+        assert search.resolve_addition(keep, None) == keep
+
+
+def test_date_group_is_a_role_separate_from_time_filter():
+    from engine.program.decoder import Decoder, _Search
+    from engine.program.language import Breakdown, coordinates
+    from engine.program.names import BREAKDOWN, GRAIN_MONTH, SLOT_GRAIN, SUM, coordinate
+    from engine.program.scoring import Reading, QuestionIntent, DEFAULT_WEIGHTS
+    catalog, tab, store, col = _trades()
+    decoder = Decoder(catalog)
+    terms = [f"form:{BREAKDOWN}", f"aggregate:{SUM}", f"measure:{col(3).name}",
+             f"key:{col(2).name}", coordinate(SLOT_GRAIN, GRAIN_MONTH)]
+    intent = QuestionIntent(tuple((term, .8) for term in terms))
+    search = _Search(decoder, Reading(dict.fromkeys(terms, 2.), intent=intent), DEFAULT_WEIGHTS)
+    program = search.bound_program(tab, decoder.indexes[tab.id], [])
+    assert isinstance(program, Breakdown) and program.grain == GRAIN_MONTH and not program.where
+    assert terms[-1] in coordinates(program)
+    assert len(_answer(program, store)) >= 2
+
+
+def test_whole_group_requires_independent_additive_evidence():
+    from engine.program.decoder import _Search
+    from engine.program.scoring import QuestionIntent, DEFAULT_WEIGHTS
+    def build(amounts, counts, label="West"):
+        rows = [["Sector", "Band", "Income", "Employees"]]
+        for sector, amount, staff in zip((label, "East", "South", "North"), amounts, counts):
+            rows.append([sector, "Full", amount, staff])
+        rows.extend([["West", "Other", 100, 8], ["North", "Other", 40, 4]])
+        catalog, tab, store = _setup(rows)
+        decoder = Decoder(catalog)
+        index = decoder.indexes[tab.id]
+        where = (Equals(tab.col(1), "full"),)
+        first = Rank(ENTITY_GROUP, tab.id, HIGHEST, where, tab.col(2), key=tab.col(0), function=SUM, count=2)
+        intent = QuestionIntent((("table:t0", .95), ("form:rank", .95)))
+        search = _Search(decoder, Reading({}, intent=intent), DEFAULT_WEIGHTS)
+        return search._physical_binding(tab, index, first), store
+
+    # A coincidental numeric match is not sufficient. A physical total also
+    # requires evidence identifying that key as a summary.
+    proof, store = build([20, 7, 9, 4], [10, 2, 4, 4], "Full")
+    assert proof[1] == "group_total" and proof[0].where[0].stated
+    from engine.retry import source_requirements
+    required = source_requirements(store.catalog, proof[0], _answer(proof[0], store), {"source_constraint": proof[1]})
+    assert required.columns == {0, 1, 2} and not required.missing_printed_rows
+    expression = formula(proof[0], store)
+    assert '="Full"' in expression and '<>"Full"' in expression and "CHOOSE({1,2},keys,scores)" in expression, expression
+    assert "scores,-1,keys,1),2)" in expression
+    assert [row[0].lower() for row in _answer(proof[0], store)] == ["south", "east"]
+    assert build([20, 7, 9, 4], [11, 2, 4, 4], "Full")[0] is None
+    assert build([20, 7, 9, 4], [40, 14, 18, 8], "Full")[0] is None
+    assert build([20, 7, 9, 4], [10, 2, 4, 4])[0] is None
+
+
+def test_window_binding_preserves_interior_year_and_label():
+    from engine.program.decoder import _Search
+    from engine.program.scoring import QuestionIntent, DEFAULT_WEIGHTS
+    from engine.program.closed import _fiscal_range
+    for middle in (4, 34):
+        catalog, tab, store = _setup([["Product", "2016/17", "2017/18", "2018/19", "2019/20"],
+                                     ["Tools", 1, middle, 7, 900], ["Paper", 2, 1, 4, 8], ["Fuel", 2, 12, 14, 18]])
+        decoder = Decoder(catalog)
+        index = decoder.indexes[tab.id]
+        years = _fiscal_range("from 2016/17 through 2018/19", tab, index)
+        assert years == (1, 2, 3)
+        assert not _fiscal_range("from 2016/17 through 2020/21", tab, index)
+        intent = QuestionIntent(tuple((term, .8) for term in
+                                       ("form:agg", "aggregate:avg", "table:t0", "value:f0.1=tools")))
+        scores = {"value:t0.0=tools": 2.}
+        reading = Reading(scores, intent=intent, windows=((tab.id, years),), aliases=frozenset({("f0.1", "t0.0")}))
+        def build(r):
+            return _Search(decoder, r, DEFAULT_WEIGHTS)._physical_binding(tab, index, None)
+        program, why = build(reading)
+        assert why == "period_window" and program.cells
+        assert _one(_answer(program, store)) == (1 + middle + 7) / 3
+        assert build(Reading(scores, intent=intent, windows=reading.windows)) is None
+        assert build(Reading(scores, intent=intent, aliases=reading.aliases)) is None
+
+
+def test_scaled_comparison_uses_header_and_strict_boundary():
+    from engine.program.decoder import _Search
+    from engine.program.scoring import QuestionIntent, DEFAULT_WEIGHTS
+    for header, peak in (("Units 1,000 people", 2000), ("Units 1,000 people", 2001), ("Units", 2001)):
+        catalog, tab, store = _setup([["Time", header], ["First", 1950], ["Second", peak], ["Third", 1999]])
+        for line in tab.lines:
+            line.section = ("2022",)
+        decoder = Decoder(catalog)
+        intent = QuestionIntent(tuple((term, .9) for term in ("form:check", "aggregate:max", "quantifier:any",
+            "comparison:>", "table:t0", "section:t0=2022", "shown:t0.1")))
+        reading = Reading({}, intent=intent, base_threshold=2000000)
+        proof = _Search(decoder, reading, DEFAULT_WEIGHTS)._physical_binding(tab, decoder.indexes[tab.id], None)
+        if header == "Units":
+            assert proof is None
+            continue
+        program, reason = proof
+        assert reason == "scaled_comparison" and program.number == 2000
+        assert _answer(program, store)[0][0] == str(peak > 2000)
+
+
 TESTS = [
+    test_whole_group_requires_independent_additive_evidence,
+    test_window_binding_preserves_interior_year_and_label,
+    test_scaled_comparison_uses_header_and_strict_boundary,
+    test_complete_members_preserve_shared_filters_and_add_each_source_once,
+    test_date_group_is_a_role_separate_from_time_filter,
+    test_bound_scope_and_composition_keep_the_same_population,
+    test_choice_language_is_independent_of_group_display,
     test_one_group_reading_two_figures_rest_on_counts_once,
     test_a_question_reads_its_conditions_once_not_at_each_of_its_frames,
     test_a_contains_coordinate_is_read_by_one_parser,
@@ -4128,8 +4582,8 @@ TESTS = [
     test_the_answer_says_yes_or_no_and_a_cell_as_the_sheet_writes_it,
     test_a_date_key_groups_by_its_month_or_year_to_rank_and_break_down, test_a_date_key_groups_by_its_month_of_any_year_named_as_the_column_writes_it, test_the_most_lines_in_a_row, test_a_measures_spread_is_its_highest_less_its_lowest, test_lines_are_taken_by_where_they_stand, test_lines_taken_by_place_answer_a_question_read_as_a_list, test_a_figure_of_lines_taken_by_place, test_a_median_and_a_standard_deviation, test_a_check_compares_how_many_different_values_with_a_stated_number, test_a_number_between_two_stated_numbers, test_a_range_between_two_values_the_column_holds_scores_as_those_values, test_a_span_of_years_over_a_band_a_year, test_a_text_column_of_figures_reads_each_figure_as_a_number, test_a_figure_a_bound_mark_opens_is_no_value, test_a_score_opening_with_a_mark_gets_the_mark_as_its_own_part, test_two_columns_under_one_header_read_alike_in_its_words, test_every_column_lists_every_line, test_an_exact_number_prints_alike_from_either_emitter, test_a_workbook_reads_its_values_within_a_token_bound, test_a_listing_of_values_no_line_holds, test_a_listing_of_several_columns_gives_their_distinct_combinations, test_tied_lines_print_in_sheet_order, test_a_fused_leaf_shows_its_answer_without_the_tie_order, test_a_table_wider_than_sqlite_holds_is_read, test_a_rank_by_words_prints_the_word_counts, test_an_answer_prints_the_cell_as_the_sheet_wrote_it, test_a_column_of_prose_is_measured_by_its_words, test_several_shown_columns_cost_a_named_coordinate, test_a_stated_number_a_column_holds_reads_as_its_value, test_a_misspelled_word_reads_as_the_sheets_word, test_a_word_only_one_column_holds_says_which, test_several_columns_shown_type_the_same_however_they_stand, test_across_adds_peer_columns_of_a_line, test_the_decoder_reaches_across_when_a_word_asks, test_a_total_does_not_range_over_one_pinned_line_beside_several_lines, test_a_text_other_than, test_answer_types_place_money_quantity, test_decoder_ties_do_not_follow_sheet_order, test_a_family_adding_twice_says_so, test_a_family_of_tabs_reads_as_all_its_tabs, test_axes_are_read_by_their_kind, test_a_question_reads_the_tables_its_links_reach, test_verifier_stops_at_its_budget_of_lines, test_a_condition_search_stops_at_its_budget_of_checks, test_a_value_stands_whole_without_a_pattern_for_each_value,
     test_every_name_is_from_a_closed_list, test_forms_refuse_what_they_cannot_say, test_signs, test_printed_lines_are_read_by_label_and_never_added, test_shortest_label_first_and_unlabelled_printed_lines, test_a_column_filled_only_on_printed_lines_reads_them,
-    test_partial_value_match, test_case_and_spacing_do_not_count, test_periods, test_any_of_a_column_no_line_leaves_blank_is_not_zero, test_a_count_and_an_average_read_a_long_tables_summary_lines_as_well_as_without, test_a_stated_summary_is_named_by_its_value_never_by_its_label, test_a_stated_line_is_stepped_past_taken_and_ranked_as_a_printed_total_is, test_none_of_a_column_no_line_leaves_blank_is_zero, test_blanks, test_ties_keep_every_tied_line, test_units, test_mixed_columns, test_repeated_rows, test_the_lines_directly_under_a_band_are_its_level, test_sections_nested_bands_and_the_section_shown, test_python_masks_agree_with_the_sql,
-    test_calc_shapes, test_the_difference_between_two_figures_is_how_far_apart_they_are, test_rank_across_peer_columns, test_several_peer_columns_ranked, test_a_compared_column_is_named_by_the_period_that_tells_it_apart, test_columns_one_header_cell_tells_apart_are_peers_named_by_it, test_no_figure_is_taken_across_a_pair_only_its_headers_make, test_a_peer_set_the_reading_names_is_shown_side_by_side_on_one_line, test_a_cell_asked_by_its_size_is_shown_without_its_sign, test_a_figure_of_peer_columns_cell_by_cell, test_an_average_of_one_line_says_it_is_that_lines_figure, test_the_decoder_reads_peer_columns_cell_by_cell_where_the_reading_holds_the_figure, test_a_rank_keeps_as_many_as_the_question_states, test_the_decoder_proposes_how_many_a_question_states, test_a_check_says_yes_or_no, test_the_decoder_checks_only_when_the_reading_names_a_check, test_a_rank_across_columns_called_by_a_period_answers_with_a_date, test_a_rank_among_one_line_is_no_rank, test_an_average_for_each_group_needs_a_group_of_two_lines, test_a_rank_of_several_ranges_over_several_lines, test_a_check_sets_the_lines_of_one_value_against_another, test_a_check_the_reading_names_no_way_for_builds_each_way_alike, test_a_check_asks_whether_the_kept_lines_cell_is_a_text, test_a_check_compares_a_share_with_a_stated_number, test_a_check_asks_whether_there_is_any_of_a_figure, test_a_rank_among_a_choice_is_named_by_the_choices_column, test_a_choice_among_named_values, test_a_run_of_bins_from_a_named_value, test_a_choice_among_named_numbers, test_a_check_asks_what_the_top_one_is, test_a_check_asks_whether_the_top_one_is_the_same_or_compares_two_aggregates, test_a_figure_is_stated_in_a_unit_and_rounded, test_a_rank_answers_the_place_asked, test_a_rank_breaks_its_ties_in_the_order_the_question_states, test_a_section_the_other_conditions_hold_is_no_condition, test_a_check_answers_in_the_questions_own_words, test_a_read_takes_the_line_after_or_before_the_kept_one, test_new_ast_nodes_render_and_validate, test_plan_schema_holds_only_what_a_query_reads, test_perfect_readings_give_the_gold_first, test_decoder_is_deterministic_and_order_free, test_the_list_does_not_depend_on_hash_order,
+    test_partial_value_match, test_case_and_spacing_do_not_count, test_distinct_printed_spellings, test_numeric_conditions_state_the_exact_cut_used_by_the_formula, test_periods, test_any_of_a_column_no_line_leaves_blank_is_not_zero, test_a_count_and_an_average_read_a_long_tables_summary_lines_as_well_as_without, test_a_stated_summary_is_named_by_its_value_never_by_its_label, test_a_stated_line_is_stepped_past_taken_and_ranked_as_a_printed_total_is, test_none_of_a_column_no_line_leaves_blank_is_zero, test_blanks, test_ties_keep_every_tied_line, test_units, test_mixed_columns, test_repeated_rows, test_the_lines_directly_under_a_band_are_its_level, test_sections_nested_bands_and_the_section_shown, test_python_masks_agree_with_the_sql,
+    test_calc_shapes, test_the_difference_between_two_figures_is_how_far_apart_they_are, test_rank_across_peer_columns, test_several_peer_columns_ranked, test_a_compared_column_is_named_by_the_period_that_tells_it_apart, test_columns_one_header_cell_tells_apart_are_peers_named_by_it, test_no_figure_is_taken_across_a_pair_only_its_headers_make, test_a_peer_set_the_reading_names_is_shown_side_by_side_on_one_line, test_a_cell_asked_by_its_size_is_shown_without_its_sign, test_a_figure_of_peer_columns_cell_by_cell, test_an_average_of_one_line_says_it_is_that_lines_figure, test_the_decoder_reads_peer_columns_cell_by_cell_where_the_reading_holds_the_figure, test_a_rank_keeps_as_many_as_the_question_states, test_the_decoder_proposes_how_many_a_question_states, test_a_check_says_yes_or_no, test_the_decoder_checks_only_when_the_reading_names_a_check, test_a_rank_across_columns_called_by_a_period_answers_with_a_date, test_a_rank_among_one_line_is_no_rank, test_an_average_for_each_group_needs_a_group_of_two_lines, test_a_rank_of_several_ranges_over_several_lines, test_a_check_sets_the_lines_of_one_value_against_another, test_a_check_the_reading_names_no_way_for_builds_each_way_alike, test_a_check_asks_whether_the_kept_lines_cell_is_a_text, test_a_check_compares_a_share_with_a_stated_number, test_a_check_asks_whether_there_is_any_of_a_figure, test_a_rank_among_a_choice_is_named_by_the_choices_column, test_named_peers_read_the_printed_member_without_its_children, test_a_choice_among_named_values, test_a_section_threshold_keeps_every_complete_bin_once, test_a_run_of_bins_from_a_named_value, test_a_choice_among_named_numbers, test_a_check_asks_what_the_top_one_is, test_a_check_asks_whether_the_top_one_is_the_same_or_compares_two_aggregates, test_a_figure_is_stated_in_a_unit_and_rounded, test_a_rank_answers_the_place_asked, test_a_rank_breaks_its_ties_in_the_order_the_question_states, test_a_section_the_other_conditions_hold_is_no_condition, test_a_check_answers_in_the_questions_own_words, test_a_read_takes_the_line_after_or_before_the_kept_one, test_new_ast_nodes_render_and_validate, test_plan_schema_holds_only_what_a_query_reads, test_perfect_readings_give_the_gold_first, test_decoder_is_deterministic_and_order_free, test_the_list_does_not_depend_on_hash_order,
     test_scores_come_in_as_data_and_nothing_else_moves_the_list, test_contributions_are_named_and_sum_to_the_score, test_intervention_a_named_coordinate_moves_the_score_by_its_weight, test_policy_prunes_values_only_where_it_says, test_conditions_stay_on_distinct_columns,
     test_a_value_of_a_few_valued_number_column_is_named, test_a_number_condition_may_be_an_equality, test_a_breakdown_gives_a_figure_for_each_group, test_amounts_in_several_currencies_are_given_per_currency, test_a_column_stating_its_currency_is_not_split_by_currency, test_a_rate_column_gives_a_percent_share_of_a_measure, test_a_share_of_lines_counts_both_sides, test_a_date_key_breaks_down_by_its_month, test_a_period_of_whole_years_tests_a_column_of_year_numbers, test_a_number_compares_with_the_line_a_value_names, test_lines_listed_before_or_after_the_line_a_value_names, test_a_rank_of_two_conditions_takes_no_line_before_or_after, test_the_decoder_breaks_down_only_when_the_reading_names_a_breakdown, test_times_read_as_numbers_in_the_sheet_and_the_question, test_a_number_compared_with_times_is_offered_in_their_seconds, test_an_ordinal_is_not_a_stated_number, test_zeros_alone_in_a_question_state_no_amount, test_words_alone_read_a_question, test_verifier_shape_and_type_evidence, test_printed_total_ties_only_under_its_exact_conditions, test_verifier_runs_the_top_programs_and_never_raises, test_a_code_python_reads_as_infinite_is_text_to_the_verifier, test_read_as_in_the_sheets_own_words,
     test_cells_are_the_exact_addresses_used, test_formula_a_user_can_check, test_explain_carries_the_named_contributions,

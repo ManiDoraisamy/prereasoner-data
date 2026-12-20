@@ -423,7 +423,7 @@ def _contains_run(words: tuple[str, ...], run: tuple[str, ...]) -> bool:
     return any(words[index:index + len(run)] == run for index in range(len(words) - len(run) + 1))
 
 
-def _named_values(user_message: str, tables: list[dict]) -> list[tuple[tuple[str, ...], str]]:
+def _named_values(user_message: str, tables: list[dict]) -> list[tuple[tuple[str, ...], tuple[int, int, str]]]:
     """The cell values of the uploaded tables that the message names, each with its column.
 
     A value of the user's own data named in a question is a filter: "from Paris", "Intake Consent
@@ -431,21 +431,70 @@ def _named_values(user_message: str, tables: list[dict]) -> list[tuple[tuple[str
     """
     asked = _question_words(user_message)
     vocabulary = set(asked)
-    found: dict[tuple[str, ...], str] = {}
-    for table in tables or ():
+    found: dict[tuple, None] = {}
+    for tab, table in enumerate(tables or ()):
         reader = csv.reader(io.StringIO(str(table.get("data") or "")))
         try:
             header = next(reader)
             for _, row in zip(range(_NAMED_VALUE_ROWS), reader):
-                for column, cell in zip(header, row):
+                for position, (column, cell) in enumerate(zip(header, row)):
                     value = _question_words(cell)
-                    if (value and value not in found and set(value) <= vocabulary
+                    if (value and set(value) <= vocabulary
                             and any(word.isalpha() and len(word) > 2 for word in value)
                             and _contains_run(asked, value)):
-                        found[value] = column
+                        found[value, (tab, position, column)] = None
         except (StopIteration, csv.Error):
             continue
-    return sorted(found.items(), key=lambda item: -len(item[0]))
+    return sorted(found, key=lambda item: -len(item[0]))
+
+
+def _continued_filter(message: str, history: list[dict], catalog: list[dict], tables: list[dict]) -> tuple[dict, str] | None:
+    """Bind a single filter follow-up only with an unambiguous active analysis.
+
+    The last full question must identify exactly one current catalog entry.
+    Reuse its whole calculation, including units. For a different member the
+    two values must be grounded in the same column. Neither a slug nor the
+    model's preferred analysis can establish which question was asked last.
+    """
+    if not catalog or not history:
+        return None
+    match = re.fullmatch(r"\s*(?:(?:what|how)\s+about|and)(?:\s+(?:in|for|from))?\s+([^?!,;]+?)\s*[?!.]*\s*",
+                         message, re.I)
+    if not match:
+        return None
+    value = match[1].strip()
+    words = _question_words(value)
+    if not words or not any(word.isalpha() for word in words):
+        return None
+    prior = next((h.get("content") for h in reversed(history) if h.get("role") == "user"), None)
+    if not isinstance(prior, str) or len(prior) > 240:
+        return None
+    entries = [item for item in catalog if item.get("latest_question") == prior]
+    if len(entries) != 1 or entries[0].get("stale"):
+        return None
+    entry = entries[0]
+    # A repeated prepositional filter is already fully specified, even when
+    # its value was resolved via a linked table rather than an uploaded cell.
+    def occurrences(member):
+        return list(re.finditer(r"\b(?:in|for|from|with|at|on)\s+(" + re.escape(member) + r")(?=\s|$|[?!.])",
+                                prior, re.I))
+
+    if len(occurrences(value)) == 1:
+        question = prior
+    else:
+        mentioned = _named_values(value, tables)
+        if len(mentioned) != 1 or mentioned[0][0] != words:
+            return None
+        previous = _named_values(prior, tables)
+        members = [member for member, column in previous if column == mentioned[0][1]]
+        if len(members) != 1 or sum(member == members[0] for member, _ in previous) != 1:
+            return None
+        hits = occurrences(" ".join(members[0]))
+        if len(hits) != 1:
+            return None
+        start, end = hits[0].span(1)
+        question = prior[:start] + value + prior[end:]
+    return {"action": "modify", "analysis_id": entry["analysis_id"], "slug": entry["slug"]}, question
 
 
 def _named_for_its_result(spec: dict[str, Any], user_message: str = "",
@@ -481,7 +530,7 @@ def _named_for_its_result(spec: dict[str, Any], user_message: str = "",
             and not (index + 1 in stated and word.casefold() in _COMPARISON_NAME_WORDS)]
     if kept and kept != words:
         if named and all(word.casefold() in _GENERIC_NAME_WORDS | _NAME_CONNECTORS for word in kept):
-            column = [word for word in re.split(r"[^A-Za-z0-9]+", named[0][1].casefold()) if word]
+            column = [word for word in re.split(r"[^A-Za-z0-9]+", named[0][1][2].casefold()) if word]
             kept = column + [word for word in kept if word.casefold() not in _NAME_CONNECTORS]
         while len(kept) > 1 and kept[-1].casefold() in _NAME_CONNECTORS | _COMPARISON_NAME_WORDS:
             kept.pop()
@@ -743,6 +792,10 @@ async def _run_turn(user_message: str, tables: list[dict], history: list[dict], 
         forced_analysis, forced_question = _recalculation_target(
             user_message, catalog, analysis_override,
         )
+        if not forced_analysis and not retry:
+            continuation = _continued_filter(user_message, history, catalog, tables)
+            if continuation:
+                forced_analysis, forced_question = continuation
         # The person's question, read by the engine beside the model's first round (engine/server.py start_prefetch):
         # the round's query in the same words finds the reading made, where the two ran one after the other (1.9 s and
         # 2.3 s at the median, 2026-12-01 to 12-07). Only on a conversation that exists: a prefetch records nothing.

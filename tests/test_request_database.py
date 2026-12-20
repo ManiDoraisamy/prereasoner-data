@@ -917,6 +917,89 @@ def test_a_preparations_version_moves_only_with_what_a_preparation_reads():
     assert moved("base_models", "bge-m3", {"files": {"model.safetensors": "bb"}}), "and the stock model"
 
 
+def test_large_workbooks_share_only_in_flight_or_within_the_request():
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    import engine.program.answer as answer
+    from engine.tables import normalize_tables
+
+    tables = normalize_tables([{"name": "orders", "columns": ["Order", "Amount"], "rows": [["a", "1"], ["b", "2"]]}])
+    other = normalize_tables([{"name": "orders", "columns": ["Order", "Amount"], "rows": [["z", "7"]]}])
+    started, waiting = threading.Event(), threading.Event()
+    calls = []
+    span = prepared.request_timing.span
+
+    def track(name, *args, **kwargs):
+        if name == "prepare_workbook_wait":
+            waiting.set()
+        return span(name, *args, **kwargs)
+
+    def prepare(workbook):
+        calls.append(workbook)
+        started.set()
+        assert waiting.wait(5)
+        return object()
+
+    with (patch.object(prepared, "WORKBOOK_CACHE_CELLS", 1), patch.dict(prepared._WORKBOOKS, clear=True),
+          patch.dict(prepared._GRID_KEYS, clear=True), patch.object(answer, "prepare", prepare),
+          patch.object(prepared.request_timing, "span", track)):
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            first = workers.submit(prepared.prepared_workbook, tables)
+            assert started.wait(5)
+            second = workers.submit(prepared.prepared_workbook, tables)
+            assert first.result(10) == second.result(10) and len(calls) == 1
+        assert not prepared._PREPARING and not prepared._WORKBOOKS and not prepared._GRID_KEYS
+        with prepared.scratch_database() as db:
+            again = prepared.prepared_workbook(tables)
+            assert again != first.result()
+            assert prepared.prepared_workbook(list(tables)) == again and len(calls) == 2
+            assert prepared.prepared_workbook(other) != again and len(calls) == 3
+        assert db._workbook is None and not prepared._WORKBOOKS and not prepared._GRID_KEYS
+
+    with patch.object(prepared, "WORKBOOK_CACHE_CELLS", 4), patch.dict(prepared._GRID_KEYS, clear=True):
+        tabs = [{"rows": [[i, i]]} for i in range(3)]
+        for i in (0, 1, 0, 2):
+            prepared.workbook_key([tabs[i]])
+        assert list(prepared._GRID_KEYS) == [(id(tabs[0]),), (id(tabs[2]),)]
+
+
+def test_all_waiters_share_a_fast_retry_even_above_the_cache_limit():
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier, Event
+    import engine.program.answer as answer
+    from engine.tables import normalize_tables
+
+    tables = normalize_tables([{"name": "sales", "columns": ["Item", "Amount"], "rows": [["a", "1"]]}])
+    entered, released, together = Event(), Event(), Barrier(5)
+    span = prepared.request_timing.span
+    calls = []
+
+    def track(name, *args, **kwargs):
+        if name == "prepare_workbook_wait" and not released.is_set():
+            together.wait(5)
+        return span(name, *args, **kwargs)
+
+    def prepare(workbook):
+        calls.append(workbook)
+        if len(calls) == 1:
+            entered.set()
+            together.wait(5)
+            released.set()
+            raise RuntimeError("first request failed")
+        return object()
+
+    with (patch.object(prepared, "WORKBOOK_CACHE_CELLS", 1), patch.dict(prepared._WORKBOOKS, clear=True),
+          patch.object(answer, "prepare", prepare), patch.object(prepared.request_timing, "span", track),
+          ThreadPoolExecutor(max_workers=5) as pool):
+        first = pool.submit(prepared.prepared_workbook, tables)
+        assert entered.wait(5)
+        waiters = [pool.submit(prepared.prepared_workbook, tables) for _ in range(4)]
+        assert str(first.exception(10)) == "first request failed"
+        results = [waiter.result(10) for waiter in waiters]
+        assert len(calls) == 2 and all(r == results[0] for r in results)
+        assert not prepared._PREPARING and not prepared._WORKBOOKS
+
+
 def test_a_workbook_is_prepared_once_while_requests_wait_for_it():
     """A synced 30,000-line sheet's background preparation compiles its workbook (prepare_sheets), and a question that
     arrived meanwhile compiled it again beside it on the same CPUs. One preparation of a workbook runs at a time: a
@@ -1342,6 +1425,8 @@ TESTS = [
     test_a_question_keeps_the_vectors_no_record_keeps_at_this_version,
     test_a_record_another_instance_is_computing_is_waited_for_not_computed_again,
     test_a_question_waits_for_the_vectors_another_instance_keeps,
+    test_all_waiters_share_a_fast_retry_even_above_the_cache_limit,
+    test_large_workbooks_share_only_in_flight_or_within_the_request,
     test_a_prepared_workbook_is_read_by_another_instance_not_prepared_again,
     test_a_preparations_version_moves_only_with_what_a_preparation_reads,
     test_an_upload_keeps_its_vectors_beside_its_tables_preparation,

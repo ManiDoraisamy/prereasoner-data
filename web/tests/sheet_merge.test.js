@@ -60,4 +60,11 @@ assert.strictEqual(merge(base, base.replace('id,amount', 'id,amount,note'), base
 assert.strictEqual(merge(base, 'id,amount\nA-101,120.50\n', base), null);
 assert.strictEqual(merge(base, base, 'id,amount\nA-101,120.50\n'), null);
 
+// The two receipts have the same amount. A sort can move an ID
+// without changing the amount in that position. Never edit by position then.
+const twins = 'id,amount\nx,5\ny,5\n';
+assert.strictEqual(merge(twins, twins.replace('x,5','x,11'), 'id,amount\ny,5\nx,5\n'), null);
+assert.strictEqual(merge(twins, twins.replace('x,5','x,11'), 'id,amount\nz,5\nx,5\ny,5\n'), null);
+assert.strictEqual(merge(twins, twins.replace('x,5','x,11'), 'id,amount\nx,5\nx,7\n'), null);
+
 console.log('sheet merge: passed');

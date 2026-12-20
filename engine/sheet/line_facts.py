@@ -1,6 +1,7 @@
 """Line facts: line_facts(grid) reads each filled line of a tab into named coordinates, in the signal order the evidence gives: values, formulas, style, merges. No word of any language is read here: no domain's vocabulary."""
 from __future__ import annotations
 
+import math
 import re
 from collections import Counter
 from dataclasses import dataclass
@@ -205,7 +206,7 @@ def _over_a_foot(grid: Grid, taken: dict[int, int], spans: dict[int, tuple[int, 
     for c, v in numbers.items():
         cells = [grid.rows[r][c].value for r in heads if c in grid.rows[r] and grid.rows[r][c].kind == V_NUMBER]
         unit = unit_of(max([places(x) for x in cells] + [places(v)]))
-        if v and len(cells) == len(heads) and sums_to(sum(cells), v, len(cells), unit):
+        if v and len(cells) == len(heads) and sums_to(tie_sum(cells), v, len(cells), unit):
             hits += 1
     if hits < OVER_TIE_FIGURES or hits * 2 < len(numbers):
         return {}
@@ -224,7 +225,7 @@ def _no_chance(lines: int, figures: list[float]) -> bool:
     three hours' sums on 239 of its 60,000 lines. A figure that is the sum of the others on its own line (a total
     beside its parts) ties whenever they do and counts for nothing."""
     held = sorted(figures, reverse=True)
-    if len(held) > 2 and abs(held[0] - sum(held[1:])) < 0.005:
+    if len(held) > 2 and abs(held[0] - tie_sum(held[1:])) < 0.005:
         held = held[1:]
     product = 1.0
     for value in held:
@@ -357,7 +358,7 @@ def _near_ties(grid: Grid, ties: dict[int, int], spans: dict[int, tuple[int, int
         near = 0
         for c, v in own.items():
             held = [numbers[o][c] for o in others if numbers[o].get(c)]
-            total = sum(held)
+            total = tie_sum(held)
             if len(held) >= NEAR_TIE_LINES and v > max(held) and abs(total - v) <= NEAR_TIE_SHARE * v:
                 near += 1
         if near >= NEAR_TIE_FIGURES and near >= NEAR_TIE_MOST * len(own):
@@ -488,6 +489,15 @@ def _marks(line: dict, figured: dict[int, int]) -> list[int]:
     return [c for c, cell in line.items() if named is not None and c > named and figured.get(c, 0) and says_no_figure(cell)]
 
 
+def tie_sum(values) -> float:
+    """Stable across Python versions at the inclusive published rounding boundary.
+    A nonrepresentable total supplies no evidence of an arithmetic tie."""
+    try:
+        return math.fsum(values)
+    except (OverflowError, ValueError):
+        return math.nan
+
+
 def sums_to(total: float, value: float, cells: int, unit: float) -> bool:
     """A figure equals a sum of cells: to the cent; or within what rounding each published cell to its unit (``unit``:
     a whole number, a tenth, a hundredth, the unit of the most decimal places the cells and the figure are written
@@ -592,6 +602,12 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
             hits = sum(1 for c, v in numbers.items() if v and c not in running_cells and counted.get(c, 0) - 1 >= BLOCK_TIE_CELLS
                        and sums_to(running.get(c, 0.0) - v, v, counted[c] - 1, unit_of(max(written.get(c, 0), places(v)))))
             if hits >= max(fewest, OVER_TIE_FIGURES) and hits * 2 >= len(numbers):
+                # The opening twin was accumulated as detail. Neither printed copy
+                # contributes to a later total across blocks.
+                for c, v in twin.items():
+                    whole[c] -= v
+                    if v:
+                        whole_counted[c] -= 1
                 ties[r] = ties[block[0]] = hits
                 if spans is not None:
                     spans[r] = spans[block[0]] = (min(block[1:]), max(block[1:]))

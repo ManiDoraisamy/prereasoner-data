@@ -65,14 +65,10 @@ async function settleUploadRecord(){
 async function syncSheets(token,cid,question,fingerprint){
   const last=uploadRecord(),base=cid&&last&&last.cid===cid&&last.sourceHash?last.sourceHash:'';
   const body=JSON.stringify(Object.assign({id:cid||'',question:question||'',tables:SHEETS},base?{base_hash:base}:{}));
-  // one request's body (upload-limits.js requestBytes, the engine's MAX_REQUEST_BYTES): refused here, in words,
-  // before the engine refuses the whole body
-  const limit=globalThis.UPLOAD_LIMITS&&globalThis.UPLOAD_LIMITS.requestBytes;
-  if(limit&&new TextEncoder().encode(body).length>limit)
-    throw new Error('the sheets are larger than one upload holds ('+limit/1048576+' MB); remove a table or some of its rows');
+  const posted=await globalThis.workbookUpload(body);
   const r=await fetch(API_BASE+'/api/conversation/sync',{method:'POST',
-    headers:{'content-type':'application/json','Authorization':'Bearer '+token},
-    body});
+    headers:{'content-type':'application/json','Authorization':'Bearer '+token,...posted.headers},
+    body:posted.body});
   const j=await r.json().catch(()=>({}));
   if(r.status===409&&j.source_hash)throw Object.assign(new Error('The sheets changed again in another tab, on another '
     +'device or in the sidebar while yours were sent. Ask again to send yours with their changes.'),{movedTo:j.source_hash});
@@ -82,8 +78,10 @@ async function syncSheets(token,cid,question,fingerprint){
 }
 async function uploadedSource(token,question,force){
   const fingerprint=await sheetsFingerprint(),cid=convId(),last=uploadRecord();
-  if(!force&&last&&last.cid===cid&&last.sourceHash&&last.fingerprint===fingerprint)
+  if(!force&&last&&last.cid===cid&&last.sourceHash&&last.fingerprint===fingerprint){
+    if(typeof acceptedInputs==='function')await acceptedInputs(cid);
     return {conversation_id:cid,source_hash:last.sourceHash};
+  }
   let source;
   try{ source=await syncSheets(token,cid,question,fingerprint); }
   catch(e){
@@ -94,6 +92,7 @@ async function uploadedSource(token,question,force){
     await mergeMovedSheets(token,cid);
     source=await syncSheets(token,cid,question,await sheetsFingerprint());
   }
+  if(typeof acceptedInputs==='function')await acceptedInputs(cid);
   setConversation(source.conversation_id);
   storeSaysStale(source.conversation_id,source.stale);      // the sync says at once what a reload would
   return {conversation_id:source.conversation_id,source_hash:source.source_hash};
@@ -136,6 +135,21 @@ function mergeSheet(base,mine,theirs){
   const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]),n=base.rows.length;
   if(!same(base.cols,mine.cols)||!same(base.cols,theirs.cols)||mine.rows.length<n||theirs.rows.length<n)return null;
   const at=(rows,r,c)=>rows[r]&&rows[r][c]!=null?String(rows[r][c]):'';
+  // Equal row counts cannot distinguish a sort from a cell edit. When
+  // both sides changed existing rows, require a unique untouched column
+  // that identifies every original row at its original position.
+  const changedRows=copy=>base.rows.some((row,r)=>!same(row,copy.rows[r]));
+  if(n>1&&changedRows(mine)&&changedRows(theirs)&&!base.cols.some((_,c)=>{
+    const seen=new Set();
+    for(let r=0;r<n;r++){
+      const key=at(base.rows,r,c);
+      if(!key||seen.has(key)||at(mine.rows,r,c)!==key||at(theirs.rows,r,c)!==key)return false;
+      seen.add(key);
+    }
+    for(const copy of [mine,theirs])for(let r=n;r<copy.rows.length;r++)
+      if(seen.has(at(copy.rows,r,c)))return false;
+    return true;
+  }))return null;
   const rows=theirs.rows.map(row=>row.slice()),changed=[],both=[];
   for(let r=0;r<n;r++)for(let c=0;c<base.cols.length;c++){
     const b=at(base.rows,r,c),m=at(mine.rows,r,c),t=at(theirs.rows,r,c);
@@ -286,6 +300,7 @@ async function deleteConversationRequest(id){
   const tk=await window.ensureToken();
   const r=await fetch(API_BASE+'/api/conversation/delete',{method:'POST',headers:{'content-type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({id})});
   if(!r.ok)throw new Error('Chat was not deleted (HTTP '+r.status+'). Please retry.');
+  if(window.__uid)await forgetInputEdits(window.__uid+' '+id);
 }
 function setItemPending(it,pending){
   if(!it)return;

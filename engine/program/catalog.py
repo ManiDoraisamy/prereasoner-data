@@ -10,10 +10,11 @@ from functools import cached_property
 
 from engine.program.language import (Between, Col, Compare, CompareColumns, CompareLine, Condition, LineOrder, Contains, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, NotEquals, OnLine, OneOf, SECTION)
 from engine.program.names import ANYWHERE, ENDS, EQ, FIRST, GE, GT, LE, LT, NE, STARTS
-from engine.program.semantics import cell_day, cell_fold, cell_number, cell_text, cell_written, duration_numbers, fold, is_filled
+from engine.program.semantics import cell_day, cell_number, cell_text, cell_written, duration_numbers, fold, is_filled
 from engine.sheet.compiler import SECTION_MARK
 from engine.sheet.model import Cell, Column, Context, Line, SheetModel, Table
-from engine.sheet.names import LABEL, NOTE, PRINTED_ROLES, RECORD, S_KEY_STATED, V_DATE, V_NUMBER, V_PERIOD, V_TEXT
+from engine.sheet.values import parse_number
+from engine.sheet.names import F_PERCENT, LABEL, NOTE, PRINTED_ROLES, RECORD, S_KEY_STATED, V_DATE, V_NUMBER, V_PERIOD, V_TEXT
 
 KIND_TABLE = "table"
 KIND_FAMILY = "family"
@@ -22,6 +23,33 @@ SECTION_NAME = SECTION_MARK      # the band column's shown name: a sign, not a w
 PROSE_WORDS = 5         # a text column of prose: half its cells hold at least this many words
 PROSE_LINES = 5         # ... over at least this many filled text cells
 
+_COLUMN_TEXTS = 4096  # maximum temporary entries per column, even for an identifier column
+
+
+def _column_texts(cells: list[Cell | None], shared=None):
+    """Read each cell once. Share equal normalized strings within this column, never raw spellings or cell addresses."""
+    texts, written, folds = [], [], []
+    if shared is None:
+        shared = {}
+    for cell in cells:
+        text = cell_text(cell)
+        if text is None:
+            texts.append(None)
+            written.append(None)
+            folds.append(None)
+            continue
+        pair = shared.get(text)
+        if pair is None:
+            folded = fold(text)
+            pair = (text, text if text == folded else folded)
+            if len(shared) < _COLUMN_TEXTS:
+                shared[text] = pair
+        text, folded = pair
+        shown = cell_written(cell, text=text)
+        texts.append(text)
+        written.append(text if shown == text else shown)
+        folds.append(folded)
+    return texts, written, folds
 
 
 class CatalogTable:
@@ -58,18 +86,28 @@ class CatalogTable:
             self.texts, self.written, self.folds = list(read.texts), list(read.written), list(read.folds)
             self.numbers, self.days, self.durations = list(read.numbers), list(read.days), set(read.durations)
         for position in range(len(self.texts), len(table.columns)):
-            cells = [line.cells.get(position) for line in self.lines]
-            self.texts.append([cell_text(cell) for cell in cells])
-            self.written.append([cell_written(cell) for cell in cells])
-            self.folds.append([cell_fold(cell) for cell in cells])
-            numbers = [cell_number(cell) for cell in cells]
+            # Process bounded slices of one column. The temporary cell references disappear
+            # after each slice and the normalization dictionary spans all slices of this column.
+            texts, written, folds, numbers, days = [], [], [], [], []
+            shared = {}
+            for start in range(0, len(self.lines), 8192):
+                cells = [line.cells.get(position) for line in self.lines[start:start + 8192]]
+                text, shown, folded = _column_texts(cells, shared)
+                texts.extend(text)
+                written.extend(shown)
+                folds.extend(folded)
+                numbers.extend(cell_number(cell) for cell in cells)
+                days.extend(cell_day(cell) for cell in cells)
+            self.texts.append(texts)
+            self.written.append(written)
+            self.folds.append(folds)
             if table.columns[position].kind != V_NUMBER and not any(number is not None for number in numbers):
                 times = duration_numbers(self.texts[-1])     # "35:00", "2:05:31": times read as numbers too
                 if times is not None:
                     numbers = times
                     self.durations.add(position)
             self.numbers.append(numbers)
-            self.days.append([cell_day(cell) for cell in cells])
+            self.days.append(days)
 
     def __repr__(self) -> str:
         return f"CatalogTable({self.id}, {self.table.tab!r}, {len(self.table.columns)} columns, {len(self.lines)} lines)"
@@ -97,6 +135,11 @@ class CatalogTable:
                 if position in periods or (cell.row, cell.col) in sources:
                     out.add((position, i))
         return frozenset(out)
+
+    @cached_property
+    def member_tabs(self) -> tuple[str, ...]:
+        """Source tabs in workbook order. Repeated blocks on a single tab share one source."""
+        return tuple(dict.fromkeys(line.tab for line in self.lines)) if self.kind == KIND_FAMILY else ()
 
     def column_name(self, position: int) -> str:
         return SECTION_NAME if position == SECTION else self.table.columns[position].name
@@ -244,6 +287,25 @@ class CatalogTable:
             if on_printed and not on_data:
                 out.add(position)
         return frozenset(out)
+
+    def percent_spelling(self, position: int, value: float) -> str | None:
+        """Quote a percentage only if every occurrence has the same spelling and parses to this exact operand."""
+        if position < 0 or self.columns[position].format_kind != F_PERCENT:
+            return None
+        by_column = self.__dict__.setdefault("_percent_spellings", {})
+        if position not in by_column:
+            words: dict[float, str | None] = {}
+            for line, number in zip(self.lines, self.numbers[position]):
+                if number is None:
+                    continue
+                cell = line.cells.get(position)
+                raw = cell.raw.strip() if cell and isinstance(cell.raw, str) else None
+                if words.setdefault(number, raw) != raw:
+                    words[number] = None
+            by_column[position] = words
+        text = by_column[position].get(value)
+        parsed = parse_number(text) if text else None
+        return text if parsed and parsed.percent and parsed.value == value else None
 
     @cached_property
     def spelling(self) -> dict[int, dict[str, str]]:
@@ -451,6 +513,46 @@ class Catalog:
         self.parents: dict[tuple[str, int], tuple[str, int, tuple]] = dict(parents or {})
         self.restated: dict[tuple[str, int, str], tuple[int, int]] = dict(restated or {})
         self.held: dict[tuple[str, int], tuple[int, str, int]] = dict(held or {})
+
+    @cached_property
+    def summary_tabs(self) -> tuple[tuple[str, str], ...]:
+        """A separate tab that restates the detail tab's printed totals as its own data.
+
+        Require every row, including its label and every figure, to have a distinct
+        printed counterpart. Matching headings alone say nothing about row grain.
+        """
+        by_schema = {}
+        for table in self.tables:
+            if table.kind != KIND_TABLE or table.knowledgebase:
+                continue
+            schema = tuple((col.name, col.kind, col.unit) for col in table.table.columns)
+            if any(kind == V_NUMBER for _, kind, _ in schema) and any(kind == V_TEXT for _, kind, _ in schema):
+                by_schema.setdefault(schema, []).append(table)
+
+        def rows(table, data):
+            for i, is_data in enumerate(table.is_data):
+                if is_data == data:
+                    yield tuple((words[i], numbers[i], days[i]) for words, numbers, days in
+                                zip(table.written, table.numbers, table.days))
+
+        pairs = []
+        for same in by_schema.values():
+            if len(same) < 2:
+                continue
+            for source in same:
+                size = len(source.lines) - source.data_mask.bit_count()
+                if size < 2:
+                    continue
+                totals = None
+                for target in same:
+                    if source.table.tab == target.table.tab or not 2 <= target.data_mask.bit_count() <= size:
+                        continue
+                    if totals is None:
+                        totals = set(rows(source, False))
+                    detail = set(rows(target, True))
+                    if len(detail) == target.data_mask.bit_count() and detail <= totals:
+                        pairs.append((source.id, target.id))
+        return tuple(pairs)
 
     def hops(self, table_id: str, position: int) -> tuple[tuple[str, int], ...]:
         """The keys the chain of the column at ``position`` passes, from its own table to its owner's (``owner``):

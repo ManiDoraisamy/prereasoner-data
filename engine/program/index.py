@@ -9,16 +9,17 @@ import bisect
 import re
 from dataclasses import dataclass, replace
 from functools import cached_property
+from itertools import combinations
 
 import numpy as np
 
 from engine.program.catalog import CatalogTable
 from engine.program.language import SECTION, SUMMED_IN, Agg, Between, Calc, Check, Col, Compare, CompareLine, Condition, LineOrder, Contains, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, OnLine, OneOf, PercentOf, RowArithmetic, Size, Stated, addresses_printed, condition_coordinates
-from engine.program.names import ENDS, EQ, GE, GT, LE, LT, MINUS, NE, PLUS, STARTS
-from engine.program.semantics import CURRENCY_CODES, fold
+from engine.program.names import COUNT, SUM, ENDS, EQ, GE, GT, LE, LT, MINUS, NE, PLUS, STARTS
+from engine.program.semantics import CURRENCY_CODES, fold, integer_bin
 from engine.program.spelling import SHORTEST, edits_allowed, near_spellings
 from engine.sheet.values import parse_number
-from engine.sheet.names import AXIS_FLAG, AXIS_TOTALLED, F_DATE, PEER, ROW_TOTAL, V_NUMBER
+from engine.sheet.names import AXIS_FLAG, AXIS_TOTALLED, F_DATE, PEER, ROW_TOTAL, SUBTOTAL, V_NUMBER
 
 # A low-cardinality number column's values are values too, up to this many (design/program_language.txt, section 3).
 NUMBER_VALUES = 30
@@ -87,6 +88,29 @@ class TableIndex:
         self.table = table
         self._masks: dict[Condition, int] = {}
         self._lone_groups: dict[tuple[int, int], bool] = {}
+        self._variants: dict[int, tuple[list[int], ...]] = {}
+
+    def has_spellings(self, position: int, where: tuple[Condition, ...]) -> bool:
+        """Only offer the extra reading when two kept cells compare equal but print differently."""
+        table = self.table
+        written = table.written[position]
+        if position not in self._variants:
+            self._variants[position] = tuple(
+                lines for lines in self.value_lines[position].values()
+                if len(lines) > 1 and any(written[i] != written[lines[0]] for i in lines))
+        variants = self._variants[position]
+        if not variants:
+            return False
+        mask = table.all_mask if addresses_printed(where) or position in table.printed_only_columns else table.data_mask
+        for condition in where:
+            mask &= self.mask(condition)
+        bits = mask.to_bytes(len(written) // 8 + 1, "little")
+        for group in variants:
+            kept = (written[i] for i in group if bits[i >> 3] & (1 << (i & 7)))
+            first = next(kept, None)
+            if any(value != first for value in kept):
+                return True
+        return False
 
     def groups_of_one(self, position: int, mask: int) -> bool:
         """Whether no value of a column, or no section (position SECTION), stands on two of the lines a mask keeps:
@@ -312,7 +336,42 @@ class TableIndex:
         _ = (self.name_counts, self.sheet_words, self.value_lines, self.number_columns, self.text_columns, self.date_columns, self.structural_atoms, self.value_words, self.sorted_words, self.name_words, self.title_words, self.printed_labels, self.bands, self.peer_sets, self.peer_marks, self.table.column_rank, self.day_lines)
 
     def atom_of(self, condition: Condition, group: int) -> Atom:
+        # A named set can select a subtotal by its own label. A generated run of bins (decoder.run_atoms)
+        # does not name its members individually and goes through stated() alone.
+        if isinstance(condition, OneOf) and not condition.numbers and self._names_subtotal(condition):
+            condition = replace(condition, stated=True)
         return self._atom(condition, group)
+
+    def _names_subtotal(self, condition: OneOf) -> bool:
+        """A choice of unique sibling labels can name a printed member beside ordinary records. Require
+        the compiler's evidence of children under that label. Never include a parent alongside its parts."""
+        table = self.table
+        position = condition.column.position
+        if position < 0 or not table.table.printed:
+            return False
+        lines = []
+        printed = []
+        for value in condition.values:
+            name = fold(value)
+            matches = self.value_lines[position].get(name, ())
+            if len(matches) != 1:
+                return False
+            i, = matches
+            line = table.lines[i]
+            if not table.is_data[i]:
+                if line.role != SUBTOTAL or table.label_folds[i] != name or self.printed_labels.get(name) != [i]:
+                    return False
+                printed.append(line)
+            lines.append(line)
+        if not printed or len({(line.tab, line.section) for line in lines}) != 1:
+            return False
+        for parent in printed:
+            if parent.scope and any(parent.scope[0] <= line.row <= parent.scope[1] for line in lines if line is not parent):
+                return False
+            path = (*parent.section, parent.label)
+            if not any(child.tab == parent.tab and child.summed and child.section == path for child in table.lines):
+                return False
+        return True
 
     def _atom(self, condition: Condition, group: int) -> Atom:
         condition = self.stated(condition)
@@ -586,6 +645,153 @@ class TableIndex:
             for level in range(len(column.path)):
                 held.setdefault((len(column.path), level, tuple(fold(cell) for at, cell in enumerate(column.path) if at != level)), []).append(position)
         return tuple(tuple(positions) for positions in held.values() if self.table.header_level(positions) is not None)
+
+    def covering_group(self, key: Col, measure: Col, where) -> str | None:
+        """A unique whole among disjoint ranked members at one grain.
+        Require repeated exact additive identities in independent source columns.
+        A name, a large number, or a duplicate key alone proves nothing."""
+        table = self.table
+        if key.table != table.id or measure.table != table.id or not where or key.position < 0:
+            return None
+        mask = table.all_mask if addresses_printed(where) else table.data_mask
+        for atom in where:
+            mask &= self.mask(atom)
+        if not 4 <= mask.bit_count() <= 4096:
+            return None
+        indices = []
+        while mask:
+            indices.append((mask & -mask).bit_length() - 1)
+            mask &= mask - 1
+        labels = [table.folds[key.position][at] for at in indices]
+        if not all(labels) or len(set(labels)) != len(indices):
+            return None
+
+        def covers(p):
+            values = [table.numbers[p][at] for at in indices]
+            if any(v is None or v < 0 or v >= 2**53 or not float(v).is_integer() for v in values):
+                return None
+            if sum(v > 0 for v in values) < 4:
+                return None
+            peak = max(values)
+            if sum(map(int, values)) != 2 * int(peak):
+                return None
+            return values.index(peak), values
+
+        primary = covers(measure.position)
+        if primary is None:
+            return None
+        first, amounts = primary
+        # The whole must be explicitly identified in the other dimension
+        # too (e.g. a coded summary level). Equal sums do not label a row.
+        if not any(isinstance(c, Equals) and isinstance(c.value, str)
+                   and c.column != key and fold(c.value.rsplit(":", 1)[-1]) == labels[first] for c in where):
+            return None
+        for p in self.number_columns:
+            if p in (key.position, measure.position):
+                continue
+            other = covers(p)
+            if other and other[0] == first and any(int(x) * int(other[1][first]) != int(y) * int(amounts[first])
+                                                   for x, y in zip(amounts, other[1])):
+                return labels[first]
+        return None
+
+    def population(self, aggregate: Agg) -> int | None:
+        """Source rows that contribute to an additive scalar, in this table's row space.
+        Distinct counts, nested summaries, magnitude, window and cross-column measures
+        are different populations. Refuse to infer their footprints from a row count."""
+        if (aggregate.table != self.table.id or aggregate.function not in (SUM, COUNT)
+                or aggregate.magnitude or aggregate.taken is not None or aggregate.cells
+                or aggregate.summaries or addresses_printed(aggregate.where) or self.table.adds_twice):
+            return None
+        mask = self.table.data_mask
+        if aggregate.function == SUM:
+            column = aggregate.measure
+            if not isinstance(column, Col) or column.position < 0 or column.table != aggregate.table:
+                return None
+            mask &= self.mask(IsNumber(column))
+        for condition in aggregate.where:
+            mask &= self.mask(condition)
+        return mask
+
+    def additive_scopes(self, program: Calc) -> tuple[int, int] | None:
+        """Compare like measures at the same grain. A shared row in two different
+        columns or opposite sides of a ratio is not evidence of double-counting."""
+        a, b = program.left, program.right
+        if (program.op != PLUS or program.magnitude or not isinstance(a, Agg) or not isinstance(b, Agg)
+                or a.table != b.table or a.function != b.function or a.measure != b.measure):
+            return None
+        left, right = self.population(a), self.population(b)
+        if not left or not right:
+            return None
+        return left, right
+
+    def partition(self, position: int, section: InSection) -> tuple[tuple[int | None, int | None, str], ...]:
+        """Only a complete set of adjacent, non-overlapping bins in one section can prove a threshold.
+        Leave mixed levels, repeated labels and point observations to the ordinary conditions."""
+        table = self.table
+        mask = self.mask(section) & table.data_mask
+        if not 3 <= mask.bit_count() <= 64:
+            return ()
+        bins = []
+        paths = set()
+        symbols = set()
+        while mask:
+            i = (mask & -mask).bit_length() - 1
+            mask &= mask - 1
+            label = table.folds[position][i]
+            edges = integer_bin(label) if label else None
+            if edges is None:
+                return ()
+            paths.add((table.lines[i].tab, table.lines[i].section))
+            symbols.update(ch for ch in label if ch in "$£€")
+            bins.append((*edges, label))
+        if len(paths) != 1 or len(symbols) > 1:
+            return ()
+        bins.sort(key=lambda b: (b[0] is not None, b[0] or 0))
+        if any(a[1] is None or a[1] != b[0] for a, b in zip(bins, bins[1:])):
+            return ()
+        if all(lo is not None and hi == lo + 1 for lo, hi, _ in bins):
+            return ()
+        return tuple(bins)
+
+    def covering_count(self, positions: tuple[int, ...]) -> int | None:
+        """Among equally named count columns, a unique column covering its siblings and exactly adding two.
+        This resolves an omitted header tie only. No cells are imputed and no column is retyped. Exclude
+        ambiguous, fractional and negative figures. Bound the pair search on wide repetitive schemas."""
+        if not 3 <= len(positions) <= 16:
+            return None
+        numbers = self.table.numbers
+        possible = set(positions)
+        records = 0
+        for row, data in enumerate(self.table.is_data):
+            if not data:
+                continue
+            records += 1
+            figures = {p: numbers[p][row] for p in positions if numbers[p][row] is not None}
+            if not figures or any(v < 0 or v >= 2**53 or not float(v).is_integer() for v in figures.values()):
+                return None
+            largest = max(figures.values())
+            possible.intersection_update(p for p, v in figures.items() if v == largest)
+            if not possible:
+                return None
+        if len(possible) != 1:
+            return None
+        total, = possible
+        for left, right in combinations((p for p in positions if p != total), 2):
+            complete = 0
+            examples = set()
+            for data, whole, a, b in zip(self.table.is_data, numbers[total], numbers[left], numbers[right]):
+                if not data or a is None or b is None:
+                    continue
+                if int(a) + int(b) != whole:
+                    break
+                complete += 1
+                if a and b and len(examples) < 3:
+                    examples.add((a, b))
+            else:
+                if complete * 2 > records and len(examples) >= 3:
+                    return total
+        return None
 
     @cached_property
     def added_sets(self) -> dict[int, tuple[int, ...]]:

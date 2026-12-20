@@ -115,7 +115,80 @@ def workbook_tables(catalog) -> list[dict]:
     return out
 
 
-def retry(question: str, tables: list[dict], guard) -> Retried:
+KEEP_FIRST = "The retry left out source data used in the original calculation. Kept the first answer."
+
+
+@dataclass(frozen=True)
+class SourceRequirements:
+    table: int
+    columns: frozenset[int]
+    original: tuple
+    missing_printed_rows: bool = False
+
+
+def source_requirements(catalog, program, rows, trace):
+    """Compare only an executed, supported first reading of a single physical
+    table. Family, hidden, section and joined fields need no guessing."""
+    from engine.program.catalog import KIND_TABLE
+    from engine.program.language import Agg, Check, Rank, columns_of, tables_of
+    if not (trace or {}).get("source_constraint") or not rows or not isinstance(program, (Agg, Check, Rank)):
+        return None
+    ids = tables_of(program)
+    if len(ids) != 1:
+        return None
+    physical = [t for t in catalog.tables if t.kind == KIND_TABLE]
+    source = next((i for i, t in enumerate(physical) if t.id in ids), None)
+    if source is None or physical[source].knowledgebase:
+        return None
+    columns = frozenset(c.position for c in columns_of(program))
+    if not columns or min(columns) < 0 or max(columns) >= len(physical[source].table.columns):
+        return None
+    missing = False
+    if trace["source_constraint"] == "group_total" and isinstance(program, Rank):
+        # The retry's copy includes data rows only. A reconciled rank can
+        # explicitly need printed peer rows that this copy cannot read.
+        table = physical[source]
+        mask = table.all_mask & ~table.data_mask
+        for atom in program.where:
+            mask &= table.condition_mask(atom)
+        missing = bool(mask)
+    return SourceRequirements(source, columns, tuple(tuple(r) for r in rows), missing)
+
+
+def _omitted_source(requirements, tables, copies, reads, rows):
+    """Only reject a different result reading the same table without required
+    rows or columns. SQLite reports actual bound identifiers even through an alias.
+    Other sources, split tables and constant-only reads are inconclusive."""
+    if not requirements or not rows or len(copies) != len(tables):
+        return False
+    if not any(v is not None and str(v).strip() for r in rows for v in r):
+        return False
+    if any(len(r) == 0 for r in rows) or any(len(r) == 0 for r in requirements.original):
+        return False
+    def same(a, b):
+        if str(a) == str(b):
+            return True
+        if isinstance(a, (int, float)) and not isinstance(a, bool):
+            try:
+                return Decimal(str(a)) == Decimal(str(b))
+            except ArithmeticError:
+                return False
+        return False
+    if len(rows) == len(requirements.original) and all(same(a[0], b[0]) for a, b in zip(rows, requirements.original)):
+        return False
+    table = requirements.table
+    columns = tables[table]["columns"]
+    if len(set(c.casefold() for c in columns)) != len(columns):
+        return False
+    # SQLite reports an empty column name for COUNT(*) without a predicate.
+    # It still read the table. Include such reads on other tables as well.
+    if {t for t, c in reads if t} != {copies[table][0]}:
+        return False
+    used = {c.casefold() for t, c in reads if c and t == copies[table][0]}
+    return requirements.missing_printed_rows or any(columns[p].casefold() not in used for p in requirements.columns)
+
+
+def retry(question: str, tables: list[dict], guard, *, requirements=None) -> Retried:
     """The retry of ``question`` over the request's ``tables`` (normalized: name, columns, rows), on the request's
     database. ``guard`` is the one SQL guard (engine/tables.py TableQuery.guard). Never raises: a failed call is a
     Retried with its error."""
@@ -141,7 +214,20 @@ def retry(question: str, tables: list[dict], guard) -> Retried:
                 error = None if ok else f"guard: {why}"
                 if ok:
                     try:
-                        columns, rows = _run(connection, written.sql)
+                        reads = set()
+                        if requirements:
+                            def observe(action, table, column, db, owner):
+                                if action == sqlite3.SQLITE_READ:
+                                    reads.add((table, column))
+                                return sqlite3.SQLITE_OK
+                            connection.set_authorizer(observe)
+                        try:
+                            columns, rows = _run(connection, written.sql)
+                        finally:
+                            if requirements:
+                                connection.set_authorizer(None)
+                        if _omitted_source(requirements, tables, copies, reads, rows):
+                            return Retried(True, written.sql, written.reason, error=KEEP_FIRST)
                         return Retried(True, written.sql, written.reason, columns, rows)
                     except sqlite3.Error as exc:
                         error = f"{type(exc).__name__}: {exc}"
@@ -327,4 +413,4 @@ def _value(value):
     return value
 
 
-__all__ = ["ANSWER_FIRST", "Retried", "retry", "SYSTEM", "workbook_tables"]
+__all__ = ["KEEP_FIRST", "source_requirements", "ANSWER_FIRST", "Retried", "retry", "SYSTEM", "workbook_tables"]

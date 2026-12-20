@@ -161,7 +161,8 @@ class _StaleStore:
             self.one = ("total amount", [], self.state, self.source_hash, self.version)
         elif 'SELECT analysis, retry' in text and 'FROM "chat"."conversation_turn"' in text:
             assert "ORDER BY seq DESC LIMIT 1" in text, text
-            held = [turn for turn in self.turns if "status = %s" not in text or turn.get("status") == params[-1]]
+            held = [turn for turn in self.turns if "status = %s" not in text or turn.get("status") == params[1]
+                    or ("retry #>>" in text and ((turn.get("retry") or {}).get("check") or {}).get("state") == params[-1])]
             last = held[-1] if held else None
             self.one = None if last is None else (
                 (last["analysis"], last.get("retry"), last.get("dataset_version")) if "dataset_version" in text
@@ -206,6 +207,12 @@ def _retried(analysis, answerable=True, version=None):
 # (case, the conversation's dataset version, its kept turns, its revisions, whether the answer shown is stale)
 _DONE = "complete"
 _STALE_CASES = [
+    ("a failed parent retried on the latest sheet replaces the older answer", 2,
+     [_turn(None, version=1), _turn(None, _retried(None, version=2), status="failed")], {}, False),
+    ("a failed parent retried on old sheets leaves the shown answer stale", 2,
+     [_turn(None, version=2), _turn(None, _retried(None, version=1), status="failed")], {}, True),
+    ("the retry's own workbook after a failed parent determines freshness", 2,
+     [_turn(None, version=2), _turn(None, _retried(_revision(_A, 1)), status="failed")], {(_A, 1): (1, _DONE, 1)}, True),
     ("the shown answer read the sheets the conversation stores", 1, [_turn(_revision(_A, 1))], {(_A, 1): (1, _DONE, 1)}, False),
     # another tab uploaded new sheets after the answer (release review, 2026-10-07)
     ("the sheets changed after the shown answer", 2, [_turn(_revision(_A, 1))], {(_A, 1): (1, _DONE, 1)}, True),
@@ -541,11 +548,17 @@ def test_the_sync_endpoint_answers_409_with_the_stored_hash_when_the_base_moved(
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     host, port = httpd.server_address[:2]
 
-    def post(**body):
+    def post(encoding="", auth=True, **body):
+        import gzip
+        raw = json.dumps({"tables": [{"name": "orders", "data": "id,amount\n1,15\n"}], **body}).encode()
+        headers = {"Content-Type": "application/json"}
+        if auth:
+            headers["Authorization"] = "Bearer sub-a"
+        if encoding:
+            headers["Content-Encoding"] = encoding
+            raw = gzip.compress(raw)
         request = urllib.request.Request(
-            f"http://{host}:{port}/api/conversation/sync",
-            data=json.dumps({"tables": [{"name": "orders", "data": "id,amount\n1,15\n"}], **body}).encode(),
-            method="POST", headers={"Authorization": "Bearer sub-a", "Content-Type": "application/json"})
+            f"http://{host}:{port}/api/conversation/sync", data=raw, method="POST", headers=headers)
         try:
             with urllib.request.urlopen(request, timeout=20) as response:
                 return response.status, json.loads(response.read())
@@ -559,6 +572,10 @@ def test_the_sync_endpoint_answers_409_with_the_stored_hash_when_the_base_moved(
             patch.object(conversations, "_pg", lambda: _Connection(_StaleStore(1, source_hash=stored))),
             patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000),
         ):
+            assert post("gzip", auth=False)[0] == 401
+            assert post("br")[0] == 415
+            assert post("gzip", id=cid, base_hash="a" * 64)[0] == 409
+            assert post("gzip", id=cid, base_hash=stored)[0] == 200
             moved = post(id=cid, base_hash="a" * 64)
             kept = post(id=cid, base_hash=stored)
             bad = post(id=cid, base_hash="not a hash")

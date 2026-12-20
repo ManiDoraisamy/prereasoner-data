@@ -611,14 +611,10 @@
           var payload = JSON.stringify({id: conversationId || '', question: question, tables: tables.map(function (table) {
             return {name: table.name, data: table.data, source: table.source};
           })});
-          var limit = window.UPLOAD_LIMITS && window.UPLOAD_LIMITS.requestBytes;
-          if (limit && new TextEncoder().encode(payload).length > limit) {
-            throw new Error('The spreadsheet is larger than one upload holds (' + limit / 1048576 +
-              ' MB); remove a tab or some of its rows.');
-          }
+          var posted = await window.workbookUpload(payload);
           var response = await fetch(SYNC_URL, {method: 'POST',
-            headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + token},
-            body: payload});
+            headers: Object.assign({'Content-Type': 'application/json', Authorization: 'Bearer ' + token}, posted.headers),
+            body: posted.body});
           var body = await response.json().catch(function () { return {}; });
           if (!response.ok) throw new Error(body.error || 'Prereasoner could not sync this spreadsheet.');
           return {changed: !!body.changed, conversationId: body.conversation_id || conversationId,

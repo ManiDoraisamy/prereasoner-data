@@ -10,11 +10,12 @@ database (engine/prepared.py). ``TableQuery.serve`` runs the chosen one and buil
 """
 from __future__ import annotations
 import csv as _csv
-import io
 import re
 from engine.numeric import parse_decimal, wire_decimal, wire_rows, observed_numeric_affinity, stored_as_numbers, has_integer_padding
 from engine.relations import relate
-from engine.request_validation import MAX_TABLE_TOTAL_CHARS, canonical_table_name
+from engine.request_validation import (
+    MAX_TABLE_TOTAL_CHARS, MAX_UPLOAD_CELLS, MAX_UPLOAD_COLUMNS, RequestValidationError, canonical_table_name,
+)
 from engine.column_names import canonical_columns
 from engine.sheet.payload import INDENT_LEVEL
 
@@ -139,23 +140,92 @@ def _unquote(s):
     return s
 
 
+def _csv_stream(text, *, spaces=False):
+    """Feed the CSV reader physical lines without duplicating a complete unicode buffer.
+    The parser owns record boundaries, including quoted newlines and escaped quotes."""
+    def lines():
+        at = 0
+        for separator in re.finditer(r"\r\n?|\n", text):
+            yield text[at:separator.end()]
+            at = separator.end()
+        if at < len(text):
+            yield text[at:]
+    return _csv.reader(lines(), skipinitialspace=not spaces)
+
+
+def check_sheet_sizes(sheets):
+    """Bound the tabular expansion before storing source or building any row dictionaries.
+
+    Match parse_rows on quoted newlines, trailing empty fields and rows without values. A late
+    wide row widens *all* earlier rows. Only the current CSV record has to be retained.
+    """
+    used = 0
+    for sheet in sheets:
+        width = count = 0
+        try:
+            for index, row in enumerate(_csv_stream(sheet["data"].strip())):
+                last = len(row)
+                while last and not row[last - 1].strip():
+                    last -= 1
+                if not last:
+                    continue
+                width = max(width, last)
+                count += int(index > 0)
+                if width > MAX_UPLOAD_COLUMNS:
+                    raise RequestValidationError(
+                        f"{sheet['name']} has too many columns; maximum is {MAX_UPLOAD_COLUMNS}", 413)
+                if used + width * count > MAX_UPLOAD_CELLS:
+                    raise RequestValidationError(
+                        f"The uploaded workbook has too many cells; maximum is {MAX_UPLOAD_CELLS}", 413)
+        except _csv.Error as exc:
+            raise RequestValidationError("invalid CSV data") from exc
+        used += width * count
+
+
+def _filled_width(row):
+    end = len(row)
+    while end and not row[end - 1].strip():
+        end -= 1
+    return end
+
+
+def _typed_rows(text, physical=None):
+    """Build both representations in one pass when their physical origin agrees.
+    Retain leading blank lines on the grid even if the planner skips them."""
+    text = text or ""
+    if text[:1].isspace():
+        text = text.strip()
+    records = _csv_stream(text)
+    first = next(records, None)
+    if first is None:
+        return [], []
+    if physical is not None:
+        physical.append([sheet_cell(_unquote(v)) for v in first])
+    size = _filled_width(first)
+    data = []
+    for row in records:
+        last = _filled_width(row)
+        if physical is not None or last:
+            clean = [_unquote(value) for value in row]
+            if physical is not None:
+                physical.append([sheet_cell(v) for v in clean])
+            if last:
+                size = max(size, last)
+                data.append([_typed(v) for v in clean])
+    if not data:
+        return [], []
+    names = canonical_columns([_unquote(h) for h in first[:size]] + [None] * (size - len(first)))
+    for row in data:
+        if len(row) < size:
+            row.extend([None] * (size - len(row)))
+        elif len(row) > size:
+            del row[size:]
+    return names, data
+
+
 def parse_rows(text):
-    text = (text or "").strip()
-    g = list(_csv.reader(io.StringIO(text), skipinitialspace=True))
-    if len(g) < 1:
-        return []
-    width = max((index+1 for row in g for index, value in enumerate(row) if value.strip()), default=0)
-    if not width:
-        return []
-    original = g[0][:width]
-    header = canonical_columns([_unquote(h) for h in original] + [None] * (width-len(original)))
-    rows = []
-    for r in g[1:]:
-        if not any((c or "").strip() for c in r):
-            continue
-        rows.append({key: _typed(_unquote(r[index])) if index < len(r) else None
-                     for index, key in enumerate(header)})
-    return rows
+    columns, rows = _typed_rows(text)
+    return [dict(zip(columns, row)) for row in rows]
 
 
 _PLAIN_NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
@@ -185,12 +255,17 @@ def _line_indents(csv_text, cells, imported):
     before a quoted cell) the line's spaces are not read."""
     out = {}
     if csv_text.startswith((" ", "\u00a0")) or any(mark in csv_text for mark in _INDENT_MARKS):
-        spaced = list(_csv.reader(io.StringIO(csv_text)))
-        if len(spaced) == len(cells):
-            for at, (row, kept) in enumerate(zip(spaced, cells)):
-                first = next((value for value in row if value.strip()), None) if len(row) == len(kept) else None
-                if first is not None and first[0] in " \u00a0":
-                    out[at] = len(first) - len(first.lstrip(" \u00a0"))
+        spaced = _csv_stream(csv_text, spaces=True)
+        for at, kept in enumerate(cells):
+            row = next(spaced, None)
+            if row is None:
+                out.clear()
+                break
+            first = next((value for value in row if value.strip()), None) if len(row) == len(kept) else None
+            if first is not None and first[0] in " \u00a0":
+                out[at] = len(first) - len(first.lstrip(" \u00a0"))
+        if next(spaced, None) is not None:
+            out.clear()
     for line, level, run in (imported or {}).get("indentLevels") or ():
         for at in range(line + 1, min(line + 1 + run, len(cells))):      # the record counts the lines under the header line
             out[at] = out.get(at, 0) + INDENT_LEVEL * level
@@ -215,10 +290,28 @@ def table_grid(name, csv_text=None, header=None, rows=None, imported=None):
     (engine/sheet/payload.py), never as a column the reading sees."""
     if csv_text is None:
         return {"name": str(name), "rows": [list(header), *[[sheet_cell(cell) for cell in row] for row in rows]]}
-    cells = list(_csv.reader(io.StringIO(csv_text or ""), skipinitialspace=True))
-    width = max((index + 1 for row in cells for index, value in enumerate(row) if value.strip()), default=0)
-    grid = [[sheet_cell(_unquote(value)) for value in row[:width]] for row in cells]
-    indents = _line_indents(csv_text or "", cells, imported)
+    grid = []
+    size = 0
+    for row in _csv_stream(csv_text or ""):
+        size = max(size, _filled_width(row))
+        grid.append([sheet_cell(_unquote(value)) for value in row])
+    return _finish_grid(name, csv_text, grid, size, imported)
+
+
+def _finish_grid(name, text, grid, size, imported=None):
+    indents = _line_indents(text or "", grid, None)
+    for row in grid:
+        del row[size:]
+    return decorate_grid({"name": str(name), "rows": grid}, imported, indents)
+
+
+def decorate_grid(source, imported, indents=None):
+    """Apply validated header and indentation metadata without reading CSV cells again."""
+    name, grid = source["name"], source["rows"]
+    if indents is None:
+        indents = dict(source.get("rowIndents", ()))
+    for at, level in _line_indents("", grid, imported).items():
+        indents[at] = indents.get(at, 0) + level
     titles = (imported or {}).get("titles") or []
     over = 0
     if titles:
@@ -236,10 +329,13 @@ def table_grid(name, csv_text=None, header=None, rows=None, imported=None):
 
 
 def csv_table(csv_text, name):
-    rows = parse_rows(csv_text)
-    cols = list(rows[0].keys()) if rows else []
-    return {"name": name, "columns": cols, "rows": [[r.get(c) for c in cols] for r in rows],
-            "grid": table_grid(name, csv_text)}
+    # Fall back to the independent grid on header-only or offset sources where
+    # stripping can change the physical width or which record is the header.
+    grid = None if (csv_text or "")[:1].isspace() else []
+    cols, rows = _typed_rows(csv_text, grid)
+    physical = (table_grid(name, csv_text) if grid is None or not rows
+                else _finish_grid(name, csv_text, grid, len(cols)))
+    return {"name": name, "columns": cols, "rows": rows, "grid": physical}
 
 
 def table_from_rows(name, columns, rows):
@@ -329,7 +425,6 @@ class TableQuery:
         (engine/decomposition.py declined_compound). Raises LLMUnavailable when a Decisions call fails."""
         from engine.prepared import hold_sheet_vectors, scratch_database
         from engine.program.answer import ERRED, WARNED, answer
-        from engine.program.closed import answer_masses
         from engine.program.lowering import to_query
         from engine.sql_ast import render_query
         from engine.sql_candidate import ScoredQuery
@@ -340,12 +435,11 @@ class TableQuery:
             hold_sheet_vectors(tables, database)
             store = database.program_tables(key, prepared.catalog)
             said = database.answered(key, question, lambda: answer(question, prepared, store, database.active_sheet))
-        mass, _first = answer_masses(said.probabilities, said.listed_answers)
-        scores = [mass.get(answer_id, 0.0) for answer_id in said.listed_answers]
+        scores = said.scores
         pool = []
-        for program, line, score in zip(said.listed_programs, said.listed_read_as, scores):
+        for program, line, score in zip(said.listed_programs, said.listed_read_as, scores, strict=True):
             query = to_query(program, prepared.catalog)
-            pool.append(ScoredQuery(query, render_query(query), score, (line,)))
+            pool.append(ScoredQuery(query, render_query(query), score, (line,), named_trace=said.traces.get(len(pool))))
         ranking = tuple(sorted(range(len(pool)), key=lambda index: (-scores[index], index)))
         erred = said.kind == ERRED
         return PoolSelection(tuple(pool), ranking, None if erred else said.pick, said.mark,
@@ -436,12 +530,15 @@ class TableQuery:
         the sheet cannot answer the question (the one question back), or the error its query met."""
         from engine.prepared import scratch_database
         from engine.query_contract import Coverage
-        from engine.retry import retry, workbook_tables
+        from engine.retry import KEEP_FIRST, retry, source_requirements, workbook_tables
 
         norm, _fks = self.ingest(tables, explicit_fks=explicit_fks)
         with scratch_database() as database:
-            _key, prepared, _targets = self.workbook(question, norm, database)
-            retried = retry(question, workbook_tables(prepared.catalog), self.guard)
+            key, prepared, _targets = self.workbook(question, norm, database)
+            prior = database.prior_answer(key, question)
+            requirements = (source_requirements(prepared.catalog, prior.program, prior.rows, prior.traces.get(prior.pick))
+                            if prior is not None and prior.pick is not None else None)
+            retried = retry(question, workbook_tables(prepared.catalog), self.guard, requirements=requirements)
         response = {"question": question, "sql": retried.sql or None, "valid": retried.answered, "error": None,
                     "result": None, "read_as": retried.reason or None, "model": retried_model(),
                     "tables": [{"name": table["name"], "columns": table["columns"], "n_rows": len(table["rows"])}
@@ -456,7 +553,7 @@ class TableQuery:
                              "check": {"state": "retried", "level": None, "confidence": None, "answerable": False,
                                        "reason": why, "retry": retried.record()}})
         else:
-            why = RETRY_EMPTY if retried.empty else RETRY_FAILED
+            why = KEEP_FIRST if retried.error == KEEP_FIRST else RETRY_EMPTY if retried.empty else RETRY_FAILED
             response.update(valid=False, error=why, check={"state": "erred", "level": VERY_LIKELY_WRONG, "confidence": None,
                                                            "reason": why, "retry": retried.record()})
         return response

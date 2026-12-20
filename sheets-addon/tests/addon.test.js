@@ -67,7 +67,8 @@ function load(spreadsheet, responses = {}) {
         p(date.getUTCHours()), p(date.getUTCMinutes()), p(date.getUTCSeconds())].join(',');
     }},
     UrlFetchApp: {fetch: (url, options) => {
-      fetches.push({url, options, body: options.payload ? JSON.parse(options.payload) : null});
+      const raw = options.headers?.['Content-Encoding'] === 'gzip' ? require('node:zlib').gunzipSync(options.payload) : options.payload;
+      fetches.push({url, options, body: raw ? JSON.parse(raw) : null});
       const key = Object.keys(responses).find(prefix => url.startsWith(prefix));
       const [status, body] = key ? responses[key] : [200, {}];
       return {getResponseCode: () => status, getContentText: () => JSON.stringify(body)};
@@ -214,21 +215,21 @@ equal(load(book([sheet(10, 'Subscriptions', realCustomerShape)])).readAll().grid
 }
 // One definition of a cell (the eighth outside review, 2026-12-16): a tab's data lines by its columns, its header line
 // not counted, as the engine, the workbook importer and the Excel task pane count them.
-equal(addon.overLimit_(250001, 4), '', '250,000 rows of four under a header fill the cells exactly');
-equal(addon.overLimit_(250002, 4), 'it has more than 1,000,000 cells');
+equal(addon.overLimit_(1250001, 4), '', '1,250,000 rows of four under a header fill the cells exactly');
+equal(addon.overLimit_(1250002, 4), 'it has more than 5,000,000 cells');
 {
   const tab = (name, height) => ({getName: () => name, getLastRow: () => height, getLastColumn: () => 4});
-  equal(addon.withinOneRead_([tab('A', 125001), tab('B', 125001)]).tabs, ['A', 'B']);
-  equal(addon.withinOneRead_([tab('A', 125001), tab('B', 125002)]).leftOut, [{name: 'B', reason: 'one read holds 1,000,000 cells'}]);
+  equal(addon.withinOneRead_([tab('A', 625001), tab('B', 625001)]).tabs, ['A', 'B']);
+  equal(addon.withinOneRead_([tab('A', 625001), tab('B', 625002)]).leftOut, [{name: 'B', reason: 'one read holds 5,000,000 cells'}]);
 }
 assert.throws(() => load(book([blank])).getSidebarContext(), /header row and at least one data row/); checks++;
 
 // A tab past them that really holds that much is left out, by name and with why, and never takes the workbook down: "The
 // active sheet exceeds the current analysis capacity" kept a whole real workbook from opening (2026-11-01).
-const dense = [Array.from({length: 26}, (_, i) => 'c' + i)].concat(Array.from({length: 40000}, () => Array(26).fill(1)));
+const dense = [Array.from({length: 26}, (_, i) => 'c' + i)].concat(Array.from({length: 40000}, () => Array(126).fill(1)));
 const over = addon.GRID_LIMITS.columns + 1;
 const wide = sheet(5, 'Wide', [Array.from({length: over}, (_, i) => 'c' + i), Array.from({length: over}, () => 1)]);
-for (const [tab, reason] of [[wide, 'it has more than 1,000 columns'], [sheet(15, 'Dense', dense), 'it has more than 1,000,000 cells']]) {
+for (const [tab, reason] of [[wide, 'it has more than 1,000 columns'], [sheet(15, 'Dense', dense), 'it has more than 5,000,000 cells']]) {
   const alone = load(book([tab]));
   equal(alone.getSidebarContext().tabs, [tab.getName()], 'the plan does not refuse it, and holds up no token looking at its cells');
   equal(tab.reads, [], 'no cell is read for the plan');
@@ -238,7 +239,7 @@ const scoped = load(book([sheet(11, 'NT', rows(30000)), sheet(12, 'SI', dense), 
 const scopedBook = scoped.readAll();
 equal(scopedBook.scope, 'all');
 equal(scopedBook.grids.map(grid => grid.name), ['NT', 'FF'], 'the other tabs are read');
-equal(scopedBook.leftOut, [{name: 'SI', reason: 'it has more than 1,000,000 cells'}]);
+equal(scopedBook.leftOut, [{name: 'SI', reason: 'it has more than 5,000,000 cells'}]);
 equal(scopedBook.availableTabs, ['NT', 'SI', 'FF']);
 equal(scoped.getWorkbookPlan({scope:'active'}).tabs, ['NT']);
 equal(load(book([sheet(11, 'NT', rows(30000)), sheet(12, 'SI', dense, {hidden: true}),
@@ -248,10 +249,10 @@ equal(load(book([sheet(11, 'NT', rows(30000)), sheet(12, 'SI', dense, {hidden: t
 {
   const huge = {getType: () => 'GRID', getName: () => 'Huge', getIndex: () => 1, isSheetHidden: () => false, getLastRow: () => 3000000,
     getLastColumn: () => 5, getRange: () => ({isBlank: () => false, getValues: () => { throw new Error('read ' + 3000000 * 5 + ' cells'); }})};
-  equal(load(book([huge])).getWorkbookTab({name: 'Huge'}), {name: 'Huge', leftOut: 'it has more than 1,000,000 cells'});
-  const failing = {getType: () => 'GRID', getName: () => 'Failing', getIndex: () => 1, isSheetHidden: () => false, getLastRow: () => 300000,
+  equal(load(book([huge])).getWorkbookTab({name: 'Huge'}), {name: 'Huge', leftOut: 'it has more than 5,000,000 cells'});
+  const failing = {getType: () => 'GRID', getName: () => 'Failing', getIndex: () => 1, isSheetHidden: () => false, getLastRow: () => 1100000,
     getLastColumn: () => 5, getRange: () => ({isBlank: () => false, getValues: () => { throw new Error('Service Spreadsheets failed'); }})};
-  equal(load(book([failing])).getWorkbookTab({name: 'Failing'}), {name: 'Failing', leftOut: 'it has more than 1,000,000 cells'});
+  equal(load(book([failing])).getWorkbookTab({name: 'Failing'}), {name: 'Failing', leftOut: 'it has more than 5,000,000 cells'});
 }
 // One read holds the upload's eight tabs and its million cells, the active tab first; the rest are named, not lost in
 // silence, where the whole read used to fall back to the active tab alone.
@@ -260,10 +261,10 @@ equal(load(book([sheet(11, 'NT', rows(30000)), sheet(12, 'SI', dense, {hidden: t
   const many = load(book(tabs, tabs[9])).getWorkbookPlan({});
   equal(many.tabs, ['T9', 'T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6']);
   equal(many.leftOut, [{name: 'T7', reason: 'one read holds 8 tabs'}, {name: 'T8', reason: 'one read holds 8 tabs'}]);
-  const big = Array.from({length: 40000}, () => Array(15).fill(1));
+  const big = Array.from({length: 40000}, () => Array(65).fill(1));
   const budget = load(book([sheet(53, 'B1', big), sheet(54, 'B2', big), sheet(55, 'Small', rows(100))]));
   equal(budget.getWorkbookPlan({}).tabs, ['B1', 'Small']);
-  equal(budget.getWorkbookPlan({}).leftOut, [{name: 'B2', reason: 'one read holds 1,000,000 cells'}]);
+  equal(budget.getWorkbookPlan({}).leftOut, [{name: 'B2', reason: 'one read holds 5,000,000 cells'}]);
   equal(budget.getWorkbookSchema({}).scope, ['B1', 'Small'], 'suggestions describe what is read');
 }
 
@@ -314,9 +315,9 @@ equal(load(book([sheet(11, 'NT', rows(30000)), sheet(12, 'SI', dense, {hidden: t
   const spaced = sheet(64, 'Spaced', [['a', 'b'], ['', ''], [1, 2]].map(cells => cells.concat(Array(addon.GRID_LIMITS.columns).fill(''), [cells[0] === 'a' ? 'z' : ''])));
   equal(load(book([spaced])).getWorkbookTab({name: 'Spaced'}).rows, [['a', 'b', 'z'], ['', '', ''], [1, 2, '']]);
   // A tab still past them once trimmed is left out, saying which limit it is past.
-  const stillLong = rows(400001).map((cells, r) => cells.concat([''], [r === 0 ? 'stray' : 1]));
+  const stillLong = rows(400001).map((cells, r) => cells.concat(Array(11).fill(1), [r === 0 ? 'stray' : 1]));
   equal(load(book([sheet(65, 'StillLong', stillLong)])).getWorkbookTab({name: 'StillLong'}),
-    {name: 'StillLong', leftOut: 'it has more than 1,000,000 cells'});
+    {name: 'StillLong', leftOut: 'it has more than 5,000,000 cells'});
 }
 
 // Prereasoner calls go server to server with the Firebase identity of the Google account.
@@ -416,6 +417,19 @@ assert.throws(() => escaped.syncPrereasonerConversation({tables: [{name: 'Paths'
 equal(escaped.fetches.filter(call => call.url.endsWith('/api/conversation/sync')).length, 0, 'nothing posted');
 escaped.syncPrereasonerConversation({tables: [{name: 'Paths', data: paths('/')}]});
 equal(escaped.fetches.filter(call => call.url.endsWith('/api/conversation/sync')).length, 1, 'the plain cells are posted');
+equal(addon.WORKBOOK_BYTES, shared.UPLOAD_LIMITS.textBytes, 'the decompressed request ceiling');
+{
+  const packed = load(book([notes]), {'https://identitytoolkit.googleapis.com/': [200, {idToken: 'firebase-id-token'}]});
+  packed.REQUEST_BYTES = 500;
+  packed.Utilities.gzip = blob => ({getBytes: () => require('node:zlib').gzipSync(blob.getBytes())});
+  const data = 'id\\n' + 'é'.repeat(500);
+  packed.syncPrereasonerConversation({tables: [{name: 'Cells', data}]});
+  const call = packed.fetches.find(call => call.url.endsWith('/api/conversation/sync'));
+  equal(call.options.headers['Content-Encoding'], 'gzip');
+  equal(call.body.tables[0].data, data);
+  packed.WORKBOOK_BYTES = 700;
+  assert.throws(() => packed.syncPrereasonerConversation({tables: [{name: 'Cells', data}]}), /larger than one upload/); checks++;
+}
 equal(addon.REQUEST_BYTES, shared.UPLOAD_LIMITS.requestBytes, 'the request ceiling is the upload limits\' own');
 // At the limit itself: cells whose JSON escapes or UTF-8 bytes outnumber their characters, padded to one byte under,
 // at and one over the body the service reads, measured on the body the first of them posted. Counted in characters,
@@ -582,7 +596,7 @@ const scriptOf = addon => Object.fromEntries(Object.keys(addon)
     'https://prereasoner-chat-271377281957.us-central1.run.app/chat': [200, {reply: 'Done.', conversation_id: 'c_0123456789abcdef0123456789abcdef', history: [], traces: []}]
   });
   const opened = sidebarOn(scriptOf(answered));
-  const told = 'Not read: “Dense” (it has more than 1,000,000 cells). The other tabs are read.';
+  const told = 'Not read: “Dense” (it has more than 5,000,000 cells). The other tabs are read.';
   await opened.until(() => opened.thread().includes(told), 'the tab left out');
   check(!opened.thread().includes('sheet-error'), 'one tab left out is no error');
   const uploads = () => answered.fetches.filter(call => call.url.endsWith('/api/conversation/sync'));

@@ -302,8 +302,8 @@ class PoolSelection:
 
     ``pool`` is the own-data path's listed candidates in its decoder's order (engine/program/answer.py): each program
     that returned rows, as its typed AST (engine/program/lowering.py) and SQL, with its read-as line as ``evidence``
-    and as ``score`` the probability the choice gave its answer, summed over the candidates returning that answer
-    (engine/program/closed.py choose_answer). ``ranking`` orders the pool by that score, the first listing first among
+    and as ``score`` the selector's final weight for its answer, summed over the candidates returning that answer
+    (engine/program/closed.py choose_answer). ``named_trace`` holds any summary support and count adjustments. ``ranking`` orders the pool by that score, the first listing first among
     equals. ``selected`` is the decided candidate, answered or, marked likely wrong, ``warned``: ``uncertain`` then
     names the coordinates the runner-up answer (first listed at ``runner_up``) reads differently
     (engine/program/language.coordinates); ``alike`` when that reading reads word for word like the answer's own (in

@@ -17,13 +17,16 @@ var FIREBASE_TOKEN_URL = 'https://identitytoolkit.googleapis.com/v1/accounts:sig
 // The upload's worksheet limits (web/public/lib/upload-limits.js; tests pin this copy to it), checked
 // before any cell is read, plus a cell cap that bounds what one sidebar call reads and sends. A tab's rows have no
 // limit of their own: the cells bound them (2026-12-16).
-var GRID_LIMITS = {sheets: 8, columns: 1000, cells: 1000000};
-// The most one execution reads of a tab past those limits to find out whether what it holds fits them.
-var TRIM_READ_CELLS = 2000000;
+var GRID_LIMITS = {sheets: 8, columns: 1000, cells: 5000000};
+// Keep the sparse-sheet optimization independent of the upload cap. A distant value or a long
+// blank stretch used to be trimmed above a million cells. Sending those blanks can exhaust Apps Script.
+var TRIM_AFTER_CELLS = 1000000;
+var TRIM_READ_CELLS = GRID_LIMITS.cells + GRID_LIMITS.columns;
 var REQUEST_LIMITS = {questionChars: 20000, historyItems: 24, historyChars: 80000};
 // The most one request's body holds, in bytes, as the service measures it (web/public/lib/upload-limits.js
 // requestBytes, the engine's MAX_REQUEST_BYTES; tests pin this copy to it).
 var REQUEST_BYTES = 30 * 1024 * 1024;
+var WORKBOOK_BYTES = 128 * 1024 * 1024;
 // The strings Sheets returns for a cell whose formula failed.
 var SHEETS_ERRORS = /^#(?:NULL!|DIV\/0!|VALUE!|REF!|NAME\?|NUM!|N\/A|ERROR!)$/;
 var DAY_MS = 86400000;
@@ -132,7 +135,9 @@ function getWorkbookTab(request) {
   var sheet = dataTabs_(spreadsheet).filter(function(candidate) { return candidate.getName() === name; })[0];
   if (!sheet) throw new Error('This spreadsheet changed while it was being read. Try again.');
   var timeZone = spreadsheet.getSpreadsheetTimeZone() || 'UTC';
-  return overLimit_(sheet.getLastRow(), sheet.getLastColumn()) ? readTrimmed_(sheet, timeZone) : readTab_(sheet, timeZone);
+  var rows = sheet.getLastRow(), columns = sheet.getLastColumn();
+  return overLimit_(rows, columns) || tabCells_(rows, columns) > TRIM_AFTER_CELLS
+    ? readTrimmed_(sheet, timeZone) : readTab_(sheet, timeZone);
 }
 
 // The sheet's conversation and saved sidebar. The cells are not sent: the sidebar compares the sheet's
@@ -332,10 +337,12 @@ function readTrimmed_(sheet, timeZone) {
   var over = {name: sheet.getName(), leftOut: overLimit_(height, sheet.getLastColumn())};
   try {
     var columns = filledColumns_(sheet, height);
+    if (!columns && !over.leftOut) return readTab_(sheet, timeZone);
     if (!columns) return over;
     var width = columns.reduce(function(sum, run) { return sum + run[1] - run[0] + 1; }, 0);
     return height * width > TRIM_READ_CELLS ? over : readTab_(sheet, timeZone, columns);
   } catch (error) {
+    if (!over.leftOut) throw error;
     return over;
   }
 }
@@ -373,7 +380,8 @@ function readTab_(sheet, timeZone, columns) {
   var values = sideBySide_(ranges.map(function(range) { return range.getValues(); }));
   var kept = null;
   if (columns) {
-    kept = overLimit_(height, values[0].length) ? rowsWorthKeeping_(values) : values.map(function(_, r) { return r; });
+    kept = tabCells_(height, values[0].length) > TRIM_AFTER_CELLS
+      ? rowsWorthKeeping_(values) : values.map(function(_, r) { return r; });
     values = kept.map(function(r) { return values[r]; });
     var still = overLimit_(values.length, values[0].length);
     if (still) return {name: sheet.getName(), leftOut: still};
@@ -556,9 +564,20 @@ function fetchJson_(url, method, payload, failure, answered) {
     options.payload = JSON.stringify(payload);
     // Measured as it is sent, before it is sent: a sheet's CSV can double once escaped (the eleventh outside review,
     // 2026-12-17: 16.0 MB of CSV holding backslashes went out as 32.0 MB). A character is at most three bytes.
-    if (options.payload.length * 3 > REQUEST_BYTES && Utilities.newBlob(options.payload).getBytes().length > REQUEST_BYTES) {
-      throw new Error('The spreadsheet is larger than one upload holds (' + REQUEST_BYTES / 1048576 +
-        ' MB); remove a tab or some of its rows.');
+    if (options.payload.length * 3 > REQUEST_BYTES) {
+      var plain = Utilities.newBlob(options.payload);
+      var bytes = plain.getBytes().length;
+      if (bytes > REQUEST_BYTES) {
+        var packed = bytes <= WORKBOOK_BYTES && url.endsWith('/api/conversation/sync') &&
+          typeof Utilities.gzip === 'function' && Utilities.gzip(plain).getBytes();
+        if (!packed || packed.length > REQUEST_BYTES) {
+          throw new Error('The spreadsheet is larger than one upload holds (' +
+            (bytes > WORKBOOK_BYTES ? WORKBOOK_BYTES : REQUEST_BYTES) / 1048576 +
+            ' MB); remove a tab or some of its rows.');
+        }
+        options.headers['Content-Encoding'] = 'gzip';
+        options.payload = packed;
+      }
     }
   }
   var response;

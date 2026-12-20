@@ -46,10 +46,12 @@ function token() {
 // error says whether it ends its turn (`ends`, renderer.endingFailure): the chat service's own error does; any other
 // failure leaves a chat turn to its live trace while the trace shows it began (turn-bridge.js finishFromTrace).
 async function api(path, body, answered = []) {
-  const posted = requestBody(body);                     // measured as sent, before it is sent
+  const posted = path === '/api/conversation/sync'
+    ? await globalThis.workbookUpload(JSON.stringify(body))
+    : {body: requestBody(body), headers: {}};
   const response = await fetch(path, {
-    method: 'POST', headers: {'Content-Type': 'application/json', Authorization: `Bearer ${await token()}`},
-    body: posted
+    method: 'POST', headers: {'Content-Type': 'application/json', Authorization: `Bearer ${await token()}`, ...posted.headers},
+    body: posted.body
   });
   const data = await response.json().catch(() => null);
   if (answered.includes(response.status)) return {...data, status: response.status};

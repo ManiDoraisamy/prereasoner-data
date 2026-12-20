@@ -165,19 +165,19 @@ const pair = await runWorkbook([sheet('A', 'Visible', rows(6000)), sheet('B', 'V
 assert.equal(JSON.stringify(pair.tables.map(table => table.import.dataRows)), '[6000,6000]');   // tables from the worker's realm
 const long = await runWorkbook([sheet('Long', 'Visible', rows(60000))]);
 assert.equal(long.tables[0].import.dataRows, 60000);
-await assert.rejects(() => runWorkbook([sheet('Longer', 'Visible', [], {rowCount: 500002, columnCount: 2})]),
+await assert.rejects(() => runWorkbook([sheet('Longer', 'Visible', [], {rowCount: 500002, columnCount: 10})]),
   /too large to analyze/);
 // One definition of a cell (the eighth outside review, 2026-12-16): the header line is not counted, as the engine and the
-// importer count a tab's cells, so 250,000 rows of four under it fill the cells exactly and one row more is past them.
-const exact = await runWorkbook([sheet('Exact', 'Visible', [], {rowCount: 250001, columnCount: 4})]).catch(error => error);
+// importer count a tab's cells, so 250,000 rows of twenty under it fill the cells exactly and one row more is past them.
+const exact = await runWorkbook([sheet('Exact', 'Visible', [], {rowCount: 250001, columnCount: 20})]).catch(error => error);
 assert(!/too large to analyze/.test(String(exact)), String(exact));
-await assert.rejects(() => runWorkbook([sheet('Past', 'Visible', [], {rowCount: 250002, columnCount: 4})]),
+await assert.rejects(() => runWorkbook([sheet('Past', 'Visible', [], {rowCount: 250002, columnCount: 20})]),
   /too large to analyze/);
 await assert.rejects(() => runWorkbook([sheet('Wider', 'Visible', [], {rowCount: 2, columnCount: 1001})]),
   /^Error: Sheet "Wider": each worksheet may contain at most 1,000 columns$/);
 const tooManyCells = [['id', ...Array.from({length: 255}, (_, i) => `c${i}`)]]
   .concat(Array.from({length: 4000}, (_, i) => [i + 1, ...Array(255).fill(1)]));
-await assert.rejects(() => runWorkbook([sheet('Wide', 'Visible', tooManyCells)]),
+await assert.rejects(() => runWorkbook([sheet('Wide', 'Visible', tooManyCells, {rowCount: 20000, columnCount: 256})]),
   /too large to analyze/);
 await assert.rejects(() => runWorkbook([sheet('No data', 'Visible', [['header']])]),
   /no visible table/);

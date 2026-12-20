@@ -365,7 +365,7 @@ assert.equal(normalize([['id','amount'],[1,2209131137.42],[2,0.5],['Total',22091
   // whose lines themselves pass the cells keeps the limit's words (the Accuracy review, 2026-12-16).
   const stray=XLSX.utils.aoa_to_sheet([['Name','Value'],...Array.from({length:5000},(_,i)=>['r'+i,i])]);
   XLSX.utils.sheet_add_aoa(stray,[['x']],{origin:'A1048576'});
-  assert.equal(file(stray).error,'Sheet "Counts": it holds a value at row 1,048,576, far below its other lines (the last at row 5,001): '+
+  assert.equal(file(stray,{...UPLOAD_LIMITS,cells:1000000}).error,'Sheet "Counts": it holds a value at row 1,048,576, far below its other lines (the last at row 5,001): '+
     'with the empty rows between, it holds more than 1,000,000 cells; move or delete what stands below row 5,001');
   assert.equal(lines(ledger(1200,null),small).toString(),'Sheet "Counts": each worksheet may contain at most 1,000 cells');
   // Lines that fit with one empty row among them that takes the sheet past the cells: nothing stands far below them, so
@@ -376,7 +376,7 @@ assert.equal(normalize([['id','amount'],[1,2209131137.42],[2,0.5],['Total',22091
   // Two values far below the lines: the first named, and the row the lines end at clears both.
   const twice=XLSX.utils.aoa_to_sheet([['Name','Value'],...Array.from({length:5000},(_,i)=>['r'+i,i])]);
   XLSX.utils.sheet_add_aoa(twice,[['x']],{origin:'A700000'});XLSX.utils.sheet_add_aoa(twice,[['y']],{origin:'A1048576'});
-  assert.equal(file(twice).error,'Sheet "Counts": it holds a value at row 700,000, far below its other lines (the last at row 5,001): '+
+  assert.equal(file(twice,{...UPLOAD_LIMITS,cells:1000000}).error,'Sheet "Counts": it holds a value at row 700,000, far below its other lines (the last at row 5,001): '+
     'with the empty rows between, it holds more than 1,000,000 cells; move or delete what stands below row 5,001');
   // A range that ends at the grid's last row by formatting alone (a styled cell with no value) still opens, read whole.
   const tail=XLSX.utils.aoa_to_sheet([['county','sites'],['Albany',12],['Bronx',7]]);

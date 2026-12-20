@@ -586,7 +586,7 @@ def test_terminal_facts_preserve_signs_and_ignore_every_model_claim():
 
 
 
-def _answered_from_memory_turn(user_message, history, memory_reply, catalog=(), tables=None):
+def _answered_from_memory_turn(user_message, history, memory_reply, catalog=(), tables=None, proposal=None):
     """A turn whose model first answers ``memory_reply`` without the tool, calls the tool when the
     correction arrives, then presents. Returns (result, model_calls, engine_calls); each model call
     records the kwargs of its round."""
@@ -595,7 +595,10 @@ def _answered_from_memory_turn(user_message, history, memory_reply, catalog=(), 
     class Messages:
         def stream(self, **kwargs):
             model_calls.append(dict(kwargs, last=kwargs["messages"][-1]))
-            if kwargs["messages"][-1]["content"] == orchestrator.RECALCULATION_NOTE:
+            if proposal is not None and len(model_calls) == 1:
+                response = SimpleNamespace(stop_reason="tool_use", content=[SimpleNamespace(
+                    type="tool_use", name="prereasoner_query", id="q1", input=proposal)])
+            elif kwargs["messages"][-1]["content"] == orchestrator.RECALCULATION_NOTE:
                 response = SimpleNamespace(stop_reason="tool_use", content=[SimpleNamespace(
                     type="tool_use", name="prereasoner_query", id="q1",
                     input={"question": user_message, "action": "create", "slug": "recalculated"},
@@ -631,6 +634,39 @@ def _answered_from_memory_turn(user_message, history, memory_reply, catalog=(), 
             )
 
     return asyncio.run(run()), model_calls, engine_calls
+
+
+def test_a_short_filter_follows_the_latest_matching_calculation():
+    latest = {"analysis_id": "a_" + "1" * 32, "slug": "net_sales", "revision": 7,
+              "latest_question": "total sales in Seattle in Canadian dollars"}
+    distractor = {"analysis_id": "a_" + "2" * 32, "slug": "visits", "revision": 1,
+                  "latest_question": "how many visits in euros"}
+    history = [{"role": role, "content": text} for q in
+               ["sum sales", "sales by month", "sales by city", "sales in euros", "visits by city",
+                distractor["latest_question"], "total sales in Seattle in CAD", latest["latest_question"]]
+               for role, text in (("user", q), ("assistant", "123"))]
+    tables = [{"name": "receipts", "data": "city,sales\nSeattle,10\nBoston,5\n"}]
+    for place, catalog in (("Seattle", [distractor, latest]), ("Boston", [latest, distractor])):
+        proposed = {"action": "modify", "slug": distractor["slug"], "analysis_id": distractor["analysis_id"],
+                    "question": "how many visits in " + place + " in euros"}
+        _, _, calls = _answered_from_memory_turn("how about " + place + "?", history, "123",
+                                                 catalog=catalog, tables=tables, proposal=proposed)
+        assert len(calls) == 1, calls
+        args, kwargs = calls[0]
+        assert args[0] == latest["latest_question"].replace("Seattle", place), args[0]
+        assert kwargs["analysis"]["analysis_id"] == latest["analysis_id"]
+    for message in ("how many visits in Boston?", "what about sales by year?", "count these instead",
+                    "and the average?", "how about Seattle in euros?"):
+        assert not orchestrator._continued_filter(message, history, catalog, tables)
+    assert not orchestrator._continued_filter("and Boston?", history, [latest, dict(distractor, latest_question=latest["latest_question"])], tables)
+    assert not orchestrator._continued_filter("and Boston?", [], catalog, tables)
+    # A same-named column on another table or a second possible binding
+    # cannot prove which filter to change. Don't let row order decide.
+    for extra in ("city,sales\nBoston,3", "origin,destination\nSeattle,Boston"):
+        for ambiguous in (tables + [{"data": extra}], [{"data": extra}] + tables):
+            assert not orchestrator._continued_filter("and Boston?", history, catalog, ambiguous)
+    assert not orchestrator._continued_filter("and Boston?", history, catalog,
+                                             [{"data": "city,city\nSeattle,Boston\nBoston,Seattle"}])
 
 
 def test_a_recalculation_answered_from_memory_still_reaches_the_engine():
@@ -2308,6 +2344,7 @@ TESTS = [
     test_an_analysis_is_named_for_its_measure_not_its_filter,
     test_recalculation_identity_and_scalar_presentation_are_grounded,
     test_terminal_facts_preserve_signs_and_ignore_every_model_claim,
+    test_a_short_filter_follows_the_latest_matching_calculation,
     test_a_recalculation_answered_from_memory_still_reaches_the_engine,
     test_the_typed_question_is_read_ahead_beside_the_first_model_round,
     test_a_recalculated_analysis_reads_its_own_question_ahead,

@@ -16,7 +16,7 @@ from engine.request_limits import (
 )
 from engine.request_validation import (
     MAX_TABLE_IDENTIFIER_BYTES,
-    MAX_TABLE_TOTAL_CHARS,
+    MAX_TABLE_TOTAL_CHARS, MAX_WORKBOOK_BYTES,
     MAX_UPLOAD_CELLS,
     RequestValidationError,
     canonical_table_name,
@@ -735,13 +735,13 @@ def test_a_tabs_rows_and_a_tables_characters_are_bounded_by_the_workbooks_cells_
     columns = ["date", "east", "west", "total"]
     table = {"name": "bridge", "columns": columns, "rows": [[index, 1, 2, 3] for index in range(122_675)]}
     assert upload_limit_error([table]) is None
-    oversized = {"name": "bridge", "columns": columns, "rows": table["rows"] + [[index, 1, 2, 3] for index in range(127_326)]}
+    oversized = {"name": "bridge", "columns": columns, "rows": range(MAX_UPLOAD_CELLS // 4 + 1)}
     assert len(oversized["rows"]) * len(columns) == MAX_UPLOAD_CELLS + 4
-    assert upload_limit_error([oversized]) == "The uploaded workbook has too many cells; maximum is 1000000"
-    assert len(oversized["rows"]) == 250_001
-    halves = [{"name": name, "columns": columns, "rows": table["rows"]} for name in ("a", "b", "c")]
+    assert upload_limit_error([oversized]) == "The uploaded workbook has too many cells; maximum is 5000000"
+    assert len(oversized["rows"]) == MAX_UPLOAD_CELLS // 4 + 1
+    halves = [{"name": name, "columns": columns, "rows": range(MAX_UPLOAD_CELLS // 8)} for name in ("a", "b", "c")]
     assert upload_limit_error(halves[:2]) is None
-    assert upload_limit_error(halves) == "The uploaded workbook has too many cells; maximum is 1000000"
+    assert upload_limit_error(halves) == "The uploaded workbook has too many cells; maximum is 5000000"
 
     long_text = "note\n" + "x" * 8_000_001
     assert [sent["name"] for sent in validate_tables([{"name": "notes", "data": long_text}])] == ["notes"]
@@ -1649,6 +1649,45 @@ def test_a_labels_indent_reaches_the_sheet_the_compiler_reads():
         raise AssertionError(f"import indent levels accepted: {wrong!r:.120}")
 
 
+def test_bounded_workbook_transport():
+    import gzip
+    import json
+    from engine.request_limits import workbook_body, workbook_encoding
+    from engine.tables import check_sheet_sizes
+
+    def rejected(status, function, *args, **kwargs):
+        try:
+            function(*args, **kwargs)
+        except (JSONBodyError, RequestValidationError) as error:
+            assert error.status_code == status, error
+        else:
+            raise AssertionError("request should have failed")
+
+    payload = {"tables": [{"name": "a", "data": "c1,c2\n" + "é" * 512}]}
+    raw, headers = workbook_body(payload)
+    assert headers == {} and json.loads(raw) == payload
+    with patch("engine.request_validation.MAX_REQUEST_BYTES", 100), \
+         patch("engine.request_validation.MAX_WORKBOOK_BYTES", len(raw)):
+        packed, headers = workbook_body(payload)
+        assert headers == {"Content-Encoding": "gzip"} and gzip.decompress(packed) == raw
+        assert workbook_encoding(headers, sync=True) == "gzip"
+        rejected(415, workbook_encoding, headers, sync=False)
+        rejected(415, workbook_encoding, {"Content-Encoding": "gzip, identity"}, sync=True)
+        rejected(413, workbook_body, dict(payload, extra=1))
+        with patch("engine.request_validation.MAX_REQUEST_BYTES", len(packed) - 1):
+            rejected(413, workbook_body, payload)
+    assert read_json_object(BytesIO(packed), str(len(packed)), 100, gzip_limit=len(raw)) == payload
+    rejected(413, read_json_object, BytesIO(packed), str(len(packed)), 100, gzip_limit=len(raw)-1)
+    for malformed in (b"", packed + packed, packed + b"x", packed[:-1], packed[:-8] + bytes(8), gzip.compress(b"[]")):
+        rejected(400, read_json_object, BytesIO(malformed), str(len(malformed)), 200, gzip_limit=len(raw))
+    rejected(400, read_json_object, BytesIO(packed), str(len(packed)+1), 100, gzip_limit=len(raw))
+    with patch("engine.tables.MAX_UPLOAD_CELLS", 4):
+        first = {"name": "one", "data": 'c1,c2,\n"x\ny",2,\n,,\n1,2'}
+        check_sheet_sizes([first])
+        rejected(413, check_sheet_sizes, [first, {"name": "two", "data": "c\n1"}])
+        rejected(413, check_sheet_sizes, [{"name": "wide", "data": "a\n1\n2,,3"}])
+
+
 def test_the_clients_upload_limits_are_the_engines():
     """web/public/lib/upload-limits.js holds the limits every client applies (the web importer, its worker, the Excel
     task pane): the worksheet's columns and the titles an import record carries are engine.request_validation's. The
@@ -1668,7 +1707,7 @@ def test_the_clients_upload_limits_are_the_engines():
     assert re.search(r"\bsheets:(\d+)", text)[1] == str(MAX_TABLES), text
     assert re.search(r"\bcells:(\d+)", text)[1] == str(MAX_UPLOAD_CELLS), text
     assert re.search(r"\btotalChars:(\d+)", text)[1] == str(MAX_TABLE_TOTAL_CHARS), text
-    assert re.search(r"\brequestBytes:30\*1024\*1024\b", text) and re.search(r"\btextBytes:30\*1024\*1024\b", text), \
+    assert re.search(r"\brequestBytes:30\*1024\*1024\b", text) and re.search(r"\btextBytes:128\*1024\*1024\b", text), \
         "one request's body bounds what the page sends, and a text file, one table, may fill it"
     assert not re.search(r"\b(rows|tableChars):", text), "a tab's rows and a table's characters have no limit of their own"
     assert re.search(r"\bcolumns:(\d+)", text)[1] == str(MAX_UPLOAD_COLUMNS), text
@@ -1678,7 +1717,7 @@ def test_the_clients_upload_limits_are_the_engines():
     page = (Path(__file__).resolve().parents[1] / "web/public/support.html").read_text(encoding="utf-8")
     said = re.findall(r"up to ([\d,]+)\s+columns,\s+([\d,]+)\s+cells\s+and\s+(\d+)\s+MB\s+of\s+text\s+in\s+all", page)
     assert len(said) == 2 and {tuple(int(figure.replace(",", "")) for figure in figures) for figures in said} == {
-        (MAX_UPLOAD_COLUMNS, MAX_UPLOAD_CELLS, MAX_REQUEST_BYTES // (1024 * 1024))}, said
+        (MAX_UPLOAD_COLUMNS, MAX_UPLOAD_CELLS, MAX_WORKBOOK_BYTES // (1024 * 1024))}, said
     addon = (root / "sheets-addon/Code.js").read_text(encoding="utf-8")
     grid = re.search(r"\bvar GRID_LIMITS = \{sheets: (\d+), columns: (\d+), cells: (\d+)\};", addon)
     assert grid and tuple(map(int, grid.groups())) == (MAX_TABLES, MAX_UPLOAD_COLUMNS, MAX_UPLOAD_CELLS), grid
@@ -1686,6 +1725,8 @@ def test_the_clients_upload_limits_are_the_engines():
     assert asked and tuple(map(int, asked.groups())) == (MAX_QUESTION_CHARS, MAX_HISTORY_ITEMS, MAX_HISTORY_CHARS), asked
     body = re.search(r"\bvar REQUEST_BYTES = (\d+) \* (\d+) \* (\d+);", addon)
     assert body and math.prod(map(int, body.groups())) == MAX_REQUEST_BYTES, body
+    expanded = re.search(r"\bvar WORKBOOK_BYTES = (\d+) \* (\d+) \* (\d+);", addon)
+    assert expanded and math.prod(map(int, expanded.groups())) == MAX_WORKBOOK_BYTES
 
 
 def test_a_requests_tables_are_bounded_by_its_body_alone():
@@ -1696,7 +1737,8 @@ def test_a_requests_tables_are_bounded_by_its_body_alone():
     import engine.server as engine_server
     import orchestrator.server as chat_server
     from engine.request_validation import MAX_REQUEST_BYTES
-    assert engine_server.MAX_BODY == chat_server.MAX_BODY == MAX_REQUEST_BYTES == MAX_TABLE_TOTAL_CHARS == 30 * 1024 * 1024
+    assert engine_server.MAX_BODY == chat_server.MAX_BODY == MAX_REQUEST_BYTES == 30 * 1024 * 1024
+    assert MAX_TABLE_TOTAL_CHARS == MAX_WORKBOOK_BYTES == 128 * 1024 * 1024
     reviews = "author,review\n" + "a,\"" + "r" * 22_984_000 + "\"\n"
     assert [sent["name"] for sent in validate_tables([{"name": "tripadvisor", "data": reviews}])] == ["tripadvisor"]
 
@@ -1809,7 +1851,59 @@ def test_a_turn_write_needs_a_matching_acknowledgement():
     asyncio.run(probe())
 
 
+def test_incremental_csv_and_compressed_envelopes_keep_record_boundaries():
+    import gzip
+    import io
+    import json
+    from engine.tables import csv_table
+    from engine.request_limits import read_json_object, JSONBodyError
+    parsed = csv_table('Key,Label,\rA,"one\r\ntwo",\rB,"a ""quote""",7\r', "Sample")
+    assert len(parsed["columns"]) == 3 and len(parsed["rows"]) == 2
+    assert parsed["rows"][0][1] == "one\r\ntwo"
+    assert parsed["grid"]["rows"][2][1:] == ['a "quote"', 7]
+    assert parsed["rows"][1][2] == 7
+    payload = {"sheets": [{"name": "Tab", "data": ",".join(str(i) for i in range(60000))}]}
+    wire = json.dumps(payload).encode()
+    packed = gzip.compress(wire)
+    class Bounded(io.BytesIO):
+        def read(self, size=-1):
+            assert 0 < size <= 65536
+            return super().read(size)
+    def unpack(data, maximum):
+        return read_json_object(Bounded(data), str(len(data)), len(data), gzip_limit=maximum)
+    assert unpack(packed, len(wire)) == payload
+    for data, maximum in ((packed, len(wire) - 1), (packed[:-1], len(wire)),
+                          (packed + packed, 2 * len(wire)), (packed + b"x", len(wire))):
+        try:
+            unpack(data, maximum)
+        except JSONBodyError:
+            continue
+        raise AssertionError("an invalid compressed workbook was accepted")
+
+
+def test_shared_csv_read_preserves_source_grid_and_planner_rows():
+    from unittest.mock import patch
+    from engine import tables
+    for text in ("", "a,b,", "a,b,\r\n1,2,\r\n\r\n3,,4", "\nA,B\nx,1",
+                 'A,B\n"q\nq",02\n  x,25%\n  ,', "  A,B\na,b", "A,B\na,b\n  c,4"):
+        table = tables.csv_table(text, "T")
+        assert table["grid"] == tables.table_grid("T", text)
+        assert (table["columns"], table["rows"]) == tables._typed_rows(text.strip())
+    meta = {"titles": [[1, [["A", "Units"]]]], "columnBindings": [{"column": "A"}],
+            "indentLevels": [[0, 1, 1]]}
+    text = "A,B\nx,2\ny,4\n"
+    with patch.object(tables, "_csv_stream", wraps=tables._csv_stream) as stream:
+        raw = tables.csv_table(text, "T")["grid"]
+        combined = tables.decorate_grid(raw, meta)
+        assert stream.call_count == 1
+    assert combined == tables.table_grid("T", text, imported=meta)
+    assert combined["rowIndents"] == [[2, tables.INDENT_LEVEL]]
+    assert raw["rows"][0] == ["A", "B"] and "rowIndents" not in raw
+
+
 TESTS = [
+    test_shared_csv_read_preserves_source_grid_and_planner_rows,
+    test_incremental_csv_and_compressed_envelopes_keep_record_boundaries,
     test_a_turn_write_needs_a_matching_acknowledgement,
     test_a_prefetch_is_answered_at_once_and_read_in_the_background,
     test_an_answer_leaves_nothing_to_settle,
@@ -1817,6 +1911,7 @@ TESTS = [
     test_a_worksheet_as_wide_as_the_column_limit_is_read_and_one_column_more_is_refused,
     test_physical_columns_obey_excel_bounds_even_without_a_declared_range,
     test_title_lines_over_a_header_reach_the_sheet_the_compiler_reads,
+    test_bounded_workbook_transport,
     test_the_clients_upload_limits_are_the_engines,
     test_a_blank_column_between_two_tables_reaches_the_compiler_as_a_gap,
     test_physical_import_metadata_survives_validation_storage_and_source_identity,

@@ -3,7 +3,7 @@ its probabilities come back into the engine. The API writes no text, no SQL and 
 choice among options this module built from the sheet and the stock reading, and every answer is a probability per option.
 
 Two records, both over the same description of the sheet (``sheet_state``: each table's tab, line count, and per column
-its header, kind and three example cells; on a workbook of several tabs, the tab in view):
+its header, kind and three example cells; on a workbook of several tabs, the tab in view if supplied):
 
   reading record   one question per decoder slot the stock reading scored (form, aggregate, answer type, direction,
                    table, measure, key, shown, filter, value, line, section, quantifier, neighbour, comparison, blank,
@@ -47,15 +47,16 @@ from engine.named.names import CLOSED_HEADS, NONE
 from engine.named.reader import NamedReading
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
 from engine.program.decoder import NAMED_VALUES_MOST, table_reach
-from engine.program.index import WORD, index_of
-from engine.program.language import SECTION, Col, PeriodSpan, Program, columns_of, peers_name, period_from_name, tables_of
-from engine.program.names import (OVER, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
-                                  SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, contains_parts, coordinate, SLOT_TIE, TIE_DOWN, TIE_UP)
-from engine.program.scoring import Reading
-from engine.program.semantics import fold, number_text
+from engine.program.index import WORD, index_of, words_of
+from engine.program.language import SECTION, Col, PeriodSpan, Program, Rank, columns_of, peers_name, period_from_name, tables_of
+from engine.program.names import (SUM, AVG, MIN, MAX, GRAIN_YEAR, GRAIN_MONTH, GRAIN_CALENDAR_MONTH, SLOT_GRAIN, A_LIST, COUNT, RANK, SLOT_FORM, OVER, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, PAIR_NAMED, SLOT_VALUE, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
+                                  SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, SLOT_TABLE, SLOT_KEY, SLOT_FILTER, coarse_type, contains_parts, coordinate, SLOT_TIE, TIE_DOWN, TIE_UP)
+from engine.program.scoring import QuestionIntent, Reading
+from engine.program.semantics import fold, header_numbers, number_text
+from engine.program.verifier import CountConflict
 from engine.program.words import YEARS_FROM
 from engine.sheet.compiler import key_values
-from engine.sheet.names import AXIS_PERIOD, AXIS_SEQUENCE, P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_YEAR, V_NUMBER
+from engine.sheet.names import AXIS_PERIOD, AXIS_SEQUENCE, P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_YEAR, V_NUMBER, V_TEXT
 
 W = 2.0                    # an API probability's weight on the decoder's reading
 CHOOSE_K = 50              # candidates the choice offers
@@ -75,9 +76,8 @@ TAB_IN_VIEW_CONVENTION = ("A question that names no tab, when tables on several 
 def sheet_state(catalog: Catalog, question: str, active_sheet: str | None = None) -> dict:
     """STATE of both records: the question and each table's tab, line count and columns (id, header, kind, three example
     cells). A family table is named by all the tabs it merges, as the engine's read-as names it. A workbook whose data
-    tables sit on two tabs or more also names the tab in view (the client's active sheet when it is one of them, else the
-    tab of the first data table) and the convention production keeps among copies of one layout; a workbook on one tab
-    is described without them. The request carries the tab in view (engine/prepared.py RequestDatabase.active_sheet)."""
+    tables sit on two tabs or more names the active tab only when the client supplies one.
+    Otherwise table titles and measurements distinguish the tabs. A lone tab needs no hint. The request carries the tab in view (engine/prepared.py RequestDatabase.active_sheet)."""
     tables = []
     for table in catalog.tables:
         columns = []
@@ -97,10 +97,38 @@ def sheet_state(catalog: Catalog, question: str, active_sheet: str | None = None
         tables.append(entry)
     state = {"question": question, "workbook": tables}
     data = [table for table in catalog.tables if table.kind in (KIND_TABLE, KIND_FAMILY) and table.lines]
-    tabs = list(dict.fromkeys(line.tab for table in data for line in table.lines))
+    tabs = {table.tab for table in data if table.kind != KIND_FAMILY}
+    tabs.update(line.tab for table in data if table.kind == KIND_FAMILY for line in table.lines)
     if len(tabs) < 2:
         return state
-    return {**state, "tab in view": active_sheet if active_sheet in tabs else data[0].tab, "convention": TAB_IN_VIEW_CONVENTION}
+    if active_sheet in tabs:
+        return {**state, "tab in view": active_sheet, "convention": TAB_IN_VIEW_CONVENTION}
+    for entry, table in zip(tables, catalog.tables, strict=True):
+        title = table.table.name
+        if title and title != table.tab:
+            entry["title"] = title[:TITLE_CHARS]
+    # A workbook may contain several copies of the same layout. Lacking a UI
+    # focus is not a request for the union. Give a default only for a tie among
+    # compatible readings. Unlike active_sheet this is never a claim about the user.
+    layouts = {}
+    repeated = False
+    for table in data:
+        if table.kind == KIND_FAMILY:
+            repeated = True
+            break
+        schema = tuple((c.name, c.kind, c.unit) for c in table.table.columns)
+        if layouts.setdefault(schema, table.tab) != table.tab:
+            repeated = True
+            break
+    if not repeated:
+        return {**state, "convention": "No tab is selected. Use the tab whose title, units and columns answer the "
+                                       "question. Sheet order has no meaning. Distinguish reported measures from "
+                                       "their uncertainty, rates and supporting calculations."}
+    first = next((t.tab for t in data if t.kind == KIND_TABLE), data[0].lines[0].tab)
+    return {**state, "default tab": first,
+            "convention": "No tab is selected. Answer on one tab unless the question asks to combine tabs. "
+                          "Choose the requested measure by title, units and columns. A measurement and its "
+                          "uncertainty are different. When several tabs answer alike, use the default tab."}
 
 
 # ------------------------------------------------------------------------------------------------- the reading record
@@ -586,6 +614,10 @@ def api_scores(scores: Mapping[str, float], record: ReadingRecord, fields: Mappi
         for name in [name for name in out if name.split(":", 1)[0] == slot and name not in terms]:
             out[name] = floor
         out.update(terms)
+        if slot == SLOT_GRAIN:
+            for option, name in mapping.items():
+                probability = probabilities.get(option, 0)
+                out[name] = W * (_log(probability) - _log(1 - probability)) if probability > .5 else 0.
         if slot == SLOT_SHOWN and NONE in probabilities:     # no column named: the listing of every column, against the uniform share
             out[coordinate(SLOT_LISTING, EVERY_COLUMN)] = W * (_log(probabilities[NONE]) - math.log(1.0 / len(probabilities)))
     return out
@@ -666,8 +698,11 @@ def counted_value_scores(scores: Mapping[str, float], record: ReadingRecord, fie
     return out
 
 
-def named_count_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
-    """named:many at W * (log P(three, or four or more) - log of the likeliest of none, one and two) where that is
+def named_count_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]],
+                       question: str = "") -> dict[str, float]:
+    """Keep the signal for exactly two when it beats every competing count,
+    including three or more together. It permits a pair, without scoring it twice.
+    named:many at W * (log P(three, or four or more) - log of the likeliest of none, one and two) where that is
     positive: the count question holds that the question names three or more cell values. Only there does the decoder
     keep every named value of a column as one condition (engine/program/decoder.py one_of_atoms): a third value that
     scores beside a named pair, and values that are examples of what a question means ("networks that do not air
@@ -682,6 +717,43 @@ def named_count_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping
     out = dict(scores)
     if term > 0:
         out[coordinate(SLOT_NAMED, MANY_NAMED)] = round(term, SCORE_DIGITS)
+    else:
+        pair = counts.get(keys[1], 0.0)
+        other = max(many, counts.get(NONE, 0.0), counts.get(keys[0], 0.0))
+        if pair > other:
+            # A count alone cannot identify a pair. Require two disjoint
+            # literal mentions of alternatives from the same column.
+            original = " ".join(question.split())
+            text = fold(original)
+            mentions = {}
+            for name in scores:
+                if not name.startswith(SLOT_VALUE + ":"):
+                    continue
+                column, _, word = name.split(":", 1)[1].partition("=")
+                word = fold(word)
+                if not word or word not in text:
+                    continue
+                match = re.search(r"(?<!\w)" + re.escape(word) + r"(?!\w)", text)
+                if match:
+                    mentions.setdefault(column, {})[word] = (name, match.span())
+            for values in mentions.values():
+                if len(values) > 2:
+                    # All-capital codes can also spell ordinary words. If
+                    # case folding introduces extra matches, use the two
+                    # explicit codes only when they are also the top two.
+                    codes = {word: item for word, item in values.items()
+                             if word.isascii() and len(word) > 1 and word.isalpha()
+                             and original[slice(*item[1])] == word.upper()}
+                    if len(codes) != 2 or min(scores[v[0]] for v in codes.values()) <= max(
+                            scores[v[0]] for word, v in values.items() if word not in codes):
+                        continue
+                    values = codes
+                if len(values) != 2:
+                    continue
+                (a, (lo, hi)), (b, (start, end)) = values.values()
+                if hi <= start or end <= lo:
+                    for member in (a, b):
+                        out[coordinate(SLOT_NAMED, PAIR_NAMED, member)] = 1.0
     return out
 
 
@@ -707,6 +779,28 @@ NAMED_PEERS_SHARE = 1 / 3  # each column of a named set is read at no less than 
 NAMED_PEERS_MASS = 0.5     # and together they hold at least this much of the measure answer
 NAMED_RUN_MASS = 1 / 3     # a run between two named columns of an ordered axis: its columns hold this much of the answer
                            # (a family and its tabs split one column's probability: FD-0438's run held 0.39, its tabs the rest)
+
+
+def _fiscal_range(question: str, table, index) -> tuple[int, ...]:
+    """Two complete fiscal-year labels identify a contiguous sequence of peer columns.
+    A single day, a missing year or duplicate runs cannot establish the range."""
+    from engine.sheet.values import split_year
+
+    periods = [split_year(text) for text in re.findall(r"(?<![\d/–-])\d{4}\s*[/–-]\s*(?:\d{4}|\d{2})(?![\d/–-])", question)]
+    if len(periods) != 2 or None in periods or periods[0] == periods[1]:
+        return ()
+    start, stop = sorted(periods)
+    years = {col.position: split_year(col.path[-1] if col.path else col.name) for col in table.columns}
+    matches = set()
+    for peers in index.peer_sets:
+        labels = [years.get(p) for p in peers]
+        if labels.count(start) == labels.count(stop) == 1:
+            lo, hi = sorted((labels.index(start), labels.index(stop)))
+            run = tuple(peers[lo:hi + 1])
+            expected = list(range(start, stop + 1))
+            if labels[lo:hi + 1] in (expected, expected[::-1]):
+                matches.add(run)
+    return next(iter(matches)) if len(matches) == 1 else ()
 
 
 def peer_set_scores(scores: Mapping[str, float], record: ReadingRecord, fields: Mapping[str, Mapping[str, float]], catalog: Catalog) -> dict[str, float]:
@@ -772,6 +866,12 @@ def peer_set_scores(scores: Mapping[str, float], record: ReadingRecord, fields: 
                     hold(table.id, run, term)
                     for member, members_run in _member_runs(catalog, table, run):
                         hold(member, members_run, term)
+        if scores.get(coordinate(SLOT_AGGREGATE, COUNT), 0.0) > 0:
+            fiscal = _fiscal_range(record.state.get("question", ""), table, index)
+            if fiscal:
+                # The endpoint votes refer to the same comparison on two different headers.
+                ends = [Col(table.id, p).name for p in (fiscal[0], fiscal[-1])]
+                hold(table.id, fiscal, sum(max(0.0, scores.get(coordinate(SLOT_FILTER, name), 0.0)) for name in ends))
         for run, run_ends, stated in _stated_runs(table, index, stated_pairs):
             if all(names.get(position) in scores for position in run_ends):
                 term = max(sum(scores[names[position]] for position in run_ends), stated)
@@ -835,11 +935,6 @@ def stated_ends(scores: Mapping[str, float]) -> dict[tuple[float, float], float]
     return out
 
 
-def _header_numbers(column) -> frozenset[float]:
-    """The whole numbers a column's own header cell holds: "2024" holds 2024, "2016/17" 2016 and 17, "1 Person" 1."""
-    return frozenset(float(digits) for digits in re.findall(r"\d+", column.path[-1] if column.path else column.name))
-
-
 def _stated_runs(table, index, ends: Mapping[tuple[float, float], float]) -> list[tuple[tuple[int, ...], tuple[int, int], float]]:
     """For each pair of stated ends, (run, its two end columns, the pair's term): the run between them on the first
     ordered set of the table's number columns whose headers hold both, its axes of periods or a sequence first and then
@@ -849,7 +944,7 @@ def _stated_runs(table, index, ends: Mapping[tuple[float, float], float]) -> lis
     if not ends:
         return []
     columns = table.table.columns
-    held = {position: _header_numbers(columns[position]) for position in index.number_columns}
+    held = {position: header_numbers(columns[position]) for position in index.number_columns}
     ordered = [tuple(axis.positions) for axis in table.table.axes if axis.kind in (AXIS_PERIOD, AXIS_SEQUENCE)] + list(index.peer_sets)
     out: list[tuple[tuple[int, ...], tuple[int, int], float]] = []
     for (low, high), term in ends.items():
@@ -940,6 +1035,17 @@ def composed_period_scores(scores: Mapping[str, float], record: ReadingRecord, f
                        "from": (start.isoformat(), PERIOD_LAST), "after": ((end + one).isoformat(), PERIOD_LAST)}[relation]
         added[PeriodSpan(P_RANGE, first, last).name] = min(held, t)
     out = dict(scores)
+    # A single day in a confirmed calendar date is not a second quantity. Keep a second
+    # mention in digits or words ("top ten on March 10"), and leave uncertain readings alone.
+    if added and record.days:
+        mentions = [int(token) for token in DAY_NUMBER.findall(record.state.get("question", ""))]
+        written = added_scores({}, record.numbers, fields.get("stated_number"))
+        for option, day in record.days.items():
+            if day_p.get(option, 0) > 0.5:
+                number = int(day[-2:])
+                name = coordinate(SLOT_NUMBER, number)
+                if mentions.count(number) == 1 and name not in written:
+                    out.pop(name, None)
     for name, t in added.items():
         if t > 0 and coordinate(SLOT_PERIOD, name) not in scores:
             out[coordinate(SLOT_PERIOD, name)] = t
@@ -1081,6 +1187,144 @@ def holds_scores(scores: Mapping[str, float], mapping: Mapping[str, str], probab
     return out
 
 
+def _unoffered_label(record: ReadingRecord, fields: Mapping[str, Mapping[str, float]], catalog: Catalog) -> str | None:
+    """A rank can return names or the ranked numbers. When a truncated offer only let the reader name the
+    measure, keep the table's unique text key as a label alternative. Do not invent a key among several."""
+    shown = record.options.get(SLOT_SHOWN, {})
+    if len(shown) < OPTIONS_MOST:
+        return None
+
+    def majority(slot):
+        return next((name.split(":", 1)[1] for key, name in record.options.get(slot, {}).items()
+                     if fields.get(slot, {}).get(key, 0) > 0.5), None)
+
+    if majority(SLOT_FORM) != RANK or majority(SLOT_ANSWER_TYPE) != A_LIST:
+        return None
+    measure = majority(SLOT_MEASURE)
+    if not measure or majority(SLOT_SHOWN) != measure:
+        return None
+    owner = majority(SLOT_TABLE) if len(catalog.tables) > 1 else catalog.tables[0].id
+    if not owner or not measure.startswith(owner + "."):
+        return None
+    table = catalog.table(owner)
+    index = index_of(table)
+    if not any(Col(owner, p).name == measure for p in index.number_columns):
+        return None
+    labels = []
+    for column in table.columns:
+        if column.kind != V_TEXT:
+            continue
+        values = [value for value, data in zip(table.folds[column.position], table.is_data) if data]
+        if values and None not in values and len(set(values)) == len(values):
+            labels.append(coordinate(SLOT_SHOWN, Col(owner, column.position).name))
+    return labels[0] if len(labels) == 1 and labels[0] not in shown.values() else None
+
+
+def _unoffered_measures(record: ReadingRecord, fields: Mapping[str, Mapping[str, float]], catalog: Catalog) -> tuple[str, ...]:
+    """A wide workbook may fill the whole measure offer with columns from other tabs. When the reading rejects
+    that offer, do not treat a clearly named numeric header it never saw as a rejected column. Require two or more
+    words and a majority of the header on the selected table. Keep ties unless one count demonstrably covers the others."""
+    offered = record.options.get(SLOT_MEASURE, {})
+    if len(offered) < OPTIONS_MOST or fields.get(SLOT_MEASURE, {}).get(NONE, 0) <= 0.5:
+        return ()
+    if len(catalog.tables) == 1:
+        table = catalog.tables[0]
+    else:
+        selected = [name for key, name in record.options.get(SLOT_TABLE, {}).items()
+                    if fields.get(SLOT_TABLE, {}).get(key, 0) > 0.5]
+        if len(selected) != 1:
+            return ()
+        table = catalog.table(selected[0].split(":", 1)[1])
+    question = frozenset(words_of(record.state.get("question", "")))
+    index = index_of(table)
+    matches = {}
+    for position in index.number_columns:
+        header = index.name_words[position]
+        hits = len(question & header)
+        if hits >= 2 and hits * 2 > len(header):
+            matches[position] = (hits, -len(header))
+    if not matches:
+        return ()
+    best = max(matches.values())
+    positions = tuple(p for p, strength in matches.items() if strength == best)
+    winners = tuple(coordinate(SLOT_MEASURE, Col(table.id, p).name) for p in positions)
+    if any(name in offered.values() for name in winners):
+        return ()
+    if len({index.name_words[p] & question for p in positions}) == 1:
+        total = index.covering_count(positions)
+        if total is not None:
+            return (coordinate(SLOT_MEASURE, Col(table.id, total).name),)
+    return winners
+
+
+def _unoffered_filter(record: ReadingRecord, fields: Mapping[str, Mapping[str, float]]) -> str | None:
+    """A selected cell value identifies its own filter column. Do not penalize that column merely because
+    it fell outside the filter offer. A rejected or ambiguous value cannot supply the evidence."""
+    offered = record.options.get(SLOT_FILTER, {})
+    values = fields.get(SLOT_VALUE, {})
+    if len(offered) < OPTIONS_MOST or not values:
+        return None
+    best = max(values.values())
+    top = [key for key, p in values.items() if p == best]
+    if len(top) != 1 or best <= 1 / len(values):
+        return None
+    value = record.options.get(SLOT_VALUE, {}).get(top[0])
+    if not value:
+        return None
+    column = value.split(":", 1)[1].partition("=")[0]
+    name = coordinate(SLOT_FILTER, column)
+    return name if name not in offered.values() else None
+
+
+def summary_tab_scores(scores: Mapping[str, float], catalog: Catalog) -> Mapping[str, float]:
+    """The same fields read on a detail tab can refer to its printed figures on a summary tab.
+    Share evidence for the schema only. Values, sections and individual lines stay on their own tab.
+    """
+    if not catalog.summary_tabs:
+        return scores
+    out = dict(scores)
+    for source, target in catalog.summary_tabs:
+        aliases = [(coordinate(SLOT_TABLE, source), coordinate(SLOT_TABLE, target))]
+        for pos in range(len(catalog.table(source).table.columns)):
+            for slot in (SLOT_MEASURE, SLOT_KEY, SLOT_SHOWN, SLOT_FILTER):
+                aliases.append((coordinate(slot, Col(source, pos).name), coordinate(slot, Col(target, pos).name)))
+        for original, alternate in aliases:
+            if original in scores and scores[original] > out.get(alternate, 0.0):
+                out[alternate] = scores[original]
+    return out
+
+
+def _question_intent(record, fields, set_names, set_probabilities, linked):
+    """The most specific closed evidence for each role. Do not treat marginal membership
+    probabilities as proof that an arbitrary combination of values was requested."""
+    from engine.program.names import slot_of
+    intent = QuestionIntent.from_fields(record.options, fields)
+    if set_names and set_probabilities:
+        for i, members in enumerate(_value_sets(len(set_names))):
+            key = _set_key(i)
+            p = set_probabilities.get(key, 0)
+            if p <= .5 or len(members) < 2:
+                continue
+            names = tuple(set_names[j] for j in members)
+            columns = [name.split(":", 1)[1].partition("=")[0] for name in names]
+            if any((a, b) in linked for a in columns for b in columns if a != b):
+                break
+            rival = max((v for k, v in set_probabilities.items() if k != key), default=0.)
+            intent = intent.bind(SLOT_VALUE, names, p - rival)
+            break
+    for field, mapping in (("stated_number", record.numbers), ("stated_period", record.periods),
+                           ("stated_year", record.years)):
+        votes = fields.get(field, {})
+        for key, name in mapping.items():
+            p = votes.get(key, 0)
+            if p <= .5:
+                continue
+            slot = slot_of(name)
+            if slot in (SLOT_NUMBER, SLOT_PERIOD) and not intent.members(slot):
+                intent = intent.bind(slot, (name,), p - max((v for k, v in votes.items() if k != key), default=0.))
+    return intent
+
+
 def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[str, Mapping[str, float]],
                   set_names: Sequence[str] = (), set_probabilities: Mapping[str, float] | None = None,
                   said_words: Mapping[str, str] | None = None, said_fields: Mapping[str, Mapping[str, float]] | None = None,
@@ -1102,19 +1346,39 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
     scores = value_set_scores(scores, set_names, set_probabilities, linked)
     if record.counted:
         scores = counted_value_scores(scores, record, fields)
-        scores = named_count_scores(scores, fields)
+        scores = named_count_scores(scores, fields, record.state.get("question", ""))
     scores = composed_period_scores(scores, record, fields)
     if said_words and said_fields:
         scores = said_scores(scores, said_words, said_fields)
     if held_texts:
         scores = holds_scores(scores, held_texts, held)
+    base_threshold = None
     if order_fields:
         scores = order_scores(scores, order_fields)
+        magnitudes = order_fields.get("number_magnitude") or {}
+        powers = [power for key, power in MAGNITUDES.items() if magnitudes.get(key, 0.) > .5]
+        stated = [name.split(":", 1)[1] for name, value in scores.items()
+                  if name.startswith(SLOT_NUMBER + ":") and value > 0]
+        if len(powers) == len(stated) == 1 and 0 < abs(Decimal(stated[0])) < MAGNITUDE_UNDER:
+            base_threshold = float(Decimal(stated[0]) * Decimal(10) ** powers[0])
         scores = magnitude_scores(scores, order_fields.get("number_magnitude"), scales)
     if catalog is not None:
+        # Remove the negative floor only. This supplies no evidence for arithmetic or a set of measures.
+        for missing in (*_unoffered_measures(record, fields, catalog), _unoffered_label(record, fields, catalog),
+                        _unoffered_filter(record, fields)):
+            if missing is not None:
+                scores[missing] = max(0.0, scores.get(missing, 0.0))
         scores = section_scores(scores, record, fields, catalog)
         scores = peer_set_scores(scores, record, fields, catalog)
-    reading = Reading(scores)
+        scores = summary_tab_scores(scores, catalog)
+    intent = _question_intent(record, fields, set_names, set_probabilities, linked)
+    windows = ()
+    if (catalog is not None and intent.role(SLOT_AGGREGATE) in (AVG, SUM, MIN, MAX)
+            and scores.get(coordinate(SLOT_COMPARISON, BETWEEN), 0) > 0):
+        windows = tuple((t.id, run) for t in catalog.tables if t.id == intent.role(SLOT_TABLE)
+                        and len(run := _fiscal_range(record.state.get("question", ""), t, index_of(t))) >= 3)
+    reading = Reading(scores, no_comparison=fields.get(SLOT_COMPARISON, {}).get(NONE, 0) > 0.5,
+                      intent=intent, windows=windows, base_threshold=base_threshold, aliases=linked)
     read = replace(named.read, closed=api_closed(record, fields, named.read.closed))
     return replace(named, read=read, reading=reading, reach=table_reach(reading))
 
@@ -1365,12 +1629,34 @@ def order_record(question: str) -> tuple[dict, dict]:
                                     "figure_ratio": {"instructions": RATIO_QUESTION, "criteria": {**RATIO_OPTIONS, NONE: "no"}}}
 
 
-def tie_record(question: str) -> tuple[dict, dict]:
+_DATE_OPTIONS = {f"o{i:02d}": coordinate(SLOT_GRAIN, grain)
+                 for i, grain in enumerate((GRAIN_YEAR, GRAIN_MONTH, GRAIN_CALENDAR_MONTH))}
+
+
+def tie_record(question: str, record=None, catalog=None) -> tuple[dict, dict]:
     """The tie call: whether the question states an order for the items its ranking ties ("if there is a tie use
     alphabetical order"), over the question alone. A call of its own beside the order call, so the order call's body,
     and every answer recorded for it, is the same as before it was asked (2026-12-13: asked inside the order call, it
     changed every question's body and the endpoint's answers to the order call's other questions with it)."""
-    return {"question": question}, {"tie_rule": {"instructions": TIE_QUESTION, "criteria": {**TIE_OPTIONS, NONE: "no rule for ties"}}}
+    questions = {"tie_rule": {"instructions": TIE_QUESTION, "criteria": {**TIE_OPTIONS, NONE: "no rule for ties"}}}
+    # Keep the main table, measure and predicate questions byte-for-byte independent
+    # of the grouping prompt. It needs no sheet data and no additional model call.
+    if record is not None and catalog is not None:
+        dates = {table.col(p).name for table in catalog.tables for p in index_of(table).date_columns}
+        if any(name.partition(":")[2] in dates for name in record.options.get(SLOT_KEY, {}).values()):
+            questions[SLOT_GRAIN] = {
+                "instructions": "Do rows form groups by a date? A date used only to filter rows is not a group.",
+                "criteria": {"o00": "one group per year", "o01": "one group per year and month",
+                             "o02": "one group per calendar month combining years", NONE: "no such grouping"}}
+    return {"question": question}, questions
+
+
+def grouping_fields(record, fields, tie_fields):
+    """Attach the separately observed grain to the same interpretation and audit."""
+    if SLOT_GRAIN not in tie_fields:
+        return record, fields
+    return (replace(record, options={**record.options, SLOT_GRAIN: _DATE_OPTIONS}),
+            {**fields, SLOT_GRAIN: tie_fields[SLOT_GRAIN]})
 
 
 def order_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
@@ -1476,6 +1762,29 @@ def preview(rows: Sequence[Sequence]) -> str:
     return text[:PREVIEW_CHARS]
 
 
+def _rank_multiplicity(programs, listed) -> str:
+    """Explain a consequential choice between ranking observations and ranking values.
+    Keep the very same request when the distinction cannot affect the result."""
+    from engine.program.names import ENTITY_LINE
+
+    lines = {}
+    groups = {}
+    for program, (_, rows) in zip(programs[:CHOOSE_K], listed[:CHOOSE_K]):
+        if not isinstance(program, Rank) or not isinstance(program.measure, Col):
+            continue
+        key = (program.measure, program.direction, program.count, program.nth, frozenset(program.where))
+        if program.distinct_values:
+            groups[key] = answer_key(rows)
+        elif (program.entity == ENTITY_LINE and program.shown == (program.measure,)
+              and not program.by_size and not program.tie):
+            lines[key] = answer_key(rows)
+    if any(key in groups and groups[key] != value for key, value in lines.items()):
+        return (" When ranking measurements, keep one result per observation, including repeated values. "
+                "Rank distinct values only if the question asks for different values or ranks identifiers "
+                "of separate entities. Equal measurements on two rows still occupy two places.")
+    return ""
+
+
 def choice_record(catalog: Catalog, question: str, listed: Sequence[tuple[str, Sequence[Sequence]]], active_sheet: str | None = None,
                   programs: Sequence[Program] = ()) -> tuple[dict, dict]:
     """(STATE, questions) of the choice over listed candidates, each (read-as sentence, rows), in decoder order: option
@@ -1484,14 +1793,15 @@ def choice_record(catalog: Catalog, question: str, listed: Sequence[tuple[str, S
     (read_tables)."""
     criteria = {f"r{at:02d}": f"{read_as[:READ_AS_CHARS]} -> answer: {preview(rows)}" for at, (read_as, rows) in enumerate(listed[:CHOOSE_K])}
     criteria[NONE] = CHOICE_NONE
+    multiplicity = _rank_multiplicity(programs, listed)
     state = sheet_state(catalog, question, active_sheet)
     whole = whole_tables(catalog)
     if whole:
-        return {**state, "lines": whole}, {"reading": {"instructions": CHOICE_INSTRUCTION_WHOLE, "criteria": criteria}}
+        return {**state, "lines": whole}, {"reading": {"instructions": CHOICE_INSTRUCTION_WHOLE + multiplicity, "criteria": criteria}}
     read = read_tables(catalog, programs[:CHOOSE_K])
     if read:
-        return {**state, "lines": read}, {"reading": {"instructions": CHOICE_INSTRUCTION_READ, "criteria": criteria}}
-    return state, {"reading": {"instructions": CHOICE_INSTRUCTION, "criteria": criteria}}
+        return {**state, "lines": read}, {"reading": {"instructions": CHOICE_INSTRUCTION_READ + multiplicity, "criteria": criteria}}
+    return state, {"reading": {"instructions": CHOICE_INSTRUCTION + multiplicity, "criteria": criteria}}
 
 
 def _data_tables(catalog: Catalog) -> list:
@@ -1560,6 +1870,8 @@ class AnswerChoice:
     alike: int | None = None
     sure: bool = False
     mark: float | None = None
+    scores: tuple[float, ...] = ()  # final answer mass at every listing, including duplicates
+    adjustments: tuple[tuple[int, CountConflict], ...] = ()  # only conflicts actually applied
 
 
 def answer_masses(probabilities: Mapping[str, float] | None, answers: Sequence[str]) -> tuple[dict[str, float], dict[str, int]]:
@@ -1575,11 +1887,12 @@ def answer_masses(probabilities: Mapping[str, float] | None, answers: Sequence[s
 
 
 def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[str], lines: Sequence[str] = (),
-                  reading: Mapping[str, Mapping[str, float]] | None = None, rests_on: Sequence[float] = ()) -> AnswerChoice:
+                  reading: Mapping[str, Mapping[str, float]] | None = None, rests_on: Sequence[float] = (),
+                  conflicts: Mapping[int, CountConflict] | None = None, *, required_pick: int | None = None) -> AnswerChoice:
     """Per answer, not per candidate: the API spreads its probability over readings that return the same answer (a right
     answer at ranks 0, 5, 9 and 12 read 0.33, 0.28 and 0.13 on three of them), so a candidate's probability is summed over
     the listed candidates whose answer (answers[i], answer_key) is the same (answer_masses). The likeliest answer, ties to
-    the earlier listing, is served in every case, with its mark and at once: nothing here waits for another model. Its
+    the earlier listing, is served unless one verified source constraint requires a particular program. Its
     mark is the fitted formula's probability that it is right (engine/program/mark.py) over the reading call's fields
     (``reading``), the choice's probabilities, its mass and the next answer's: very likely wrong (ERRED) below the cut
     ``erred``, likely wrong (WARNED) below ``flag``, answered otherwise: likely correct, or very likely correct from
@@ -1590,34 +1903,77 @@ def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[s
     which it means; the served reading names its column by the sheet's letter ("Amount [C]"). rests_on: per listed
     candidate, the probability of the sheet's reading it rests on (index.stated_probability: a figure leaving out lines
     the loading's group question read as summaries), 1.0 where none is given; a candidate's probability is the choice's
-    times it, so a near-even reading of the sheet lowers the answer's mass and its mark, and may serve its twin."""
+    times it, so a near-even reading of the sheet lowers the answer's mass and its mark, and may serve its twin. A competing interpretation can discount a conflicting listing by one independently supported reading margin.
+    Keep the original rival mass for the mark so a discount alone cannot make the answer look more certain."""
     from engine.program.mark import mark_features, mark_formula
     probabilities = {key: p * (rests_on[int(key[1:])] if key != NONE and int(key[1:]) < len(rests_on) else 1.0)
                      for key, p in (probabilities or {}).items()}
     none = probabilities.get(NONE, 0.0)
-    mass, first = answer_masses(probabilities, answers)
+    weighted = probabilities
+    applied = []
+    if conflicts:
+        weighted = probabilities.copy()
+        # A disagreement among losing readings should not change an uncontested choice or its mark.
+        # Count operands have their own narrower, population-equivalence checks.
+        raw_mass, raw_first = answer_masses(probabilities, answers)
+        leader = min(raw_mass, key=lambda a: (-raw_mass[a], raw_first[a]), default=None)
+        for i, conflict in conflicts.items():
+            if conflict.reason != "count" and answers[i] != leader:
+                continue
+            key = f"r{i:02d}"
+            if weighted.get(key, 0) > 0 and probabilities.get(f"r{conflict.alternative:02d}", 0) > 0:
+                weighted[key] *= 1 - conflict.margin
+                applied.append((i, conflict))
+    mass, first = answer_masses(weighted, answers)
+    original = raw_mass if applied else mass
+    if applied:
+        # A local disagreement cannot justify promotion of a third, unrelated answer.
+        before = min(original, key=lambda answer: (-original[answer], first[answer]))
+        after = min(mass, key=lambda answer: (-mass[answer], first[answer]))
+        if before != after and not any(answers[i] == before and answers[c.alternative] == after for i, c in applied):
+            weighted, mass = probabilities, original
+            applied.clear()
+        elif before == after and any(c.reason != "count" for _, c in applied):
+            # A disputed reading is not an observed error rate. Without a competing
+            # answer that actually wins, keep the calibrated mark on its original
+            # inputs. Preserve count-only evidence and its unrelated-winner guard.
+            counts = {i: c for i, c in applied if c.reason == "count"}
+            return choose_answer(probabilities, answers, lines, reading, (), counts, required_pick=required_pick)
+    scores = tuple(mass.get(key, 0.0) for key in answers)
     if not mass:
-        return AnswerChoice(ERRED, None, None, None, none)
+        return AnswerChoice(ERRED, None, None, None, none, scores=scores)
     ranked = sorted(mass, key=lambda answer: (-mass[answer], first[answer]))
+    # A verified binding is an eligibility constraint, not extra model votes.
+    # Preserve the raw answer masses and use the strongest competing mass for
+    # the usual confidence calculation, even when it exceeds the chosen mass.
+    if required_pick is not None and f"r{required_pick:02d}" in probabilities:
+        ranked.insert(0, ranked.pop(ranked.index(answers[required_pick])))
+    else:
+        required_pick = None
     best = ranked[0]
     runner_up = first[ranked[1]] if len(ranked) > 1 else None
     offered = [(answer, lines[at]) for at, answer in enumerate(answers[:CHOOSE_K]) if at < len(lines)]
     worded = {line for answer, line in offered if answer == best}
     alike = next((at for at, (answer, line) in enumerate(offered) if answer != best and line in worded), None)
     formula = mark_formula()
-    mark = formula.probability(mark_features(reading, probabilities, mass[best], mass[ranked[1]] if len(ranked) > 1 else 0.0))
+    rival = max((value for answer, value in original.items() if answer != best), default=0.0)
+    mark = formula.probability(mark_features(reading, probabilities, mass[best], rival))
+    # The fitted mark assumes a leading answer. A physical constraint can
+    # select a non-leader, but the disagreement must remain visible.
+    if required_pick is not None and mass[best] <= rival:
+        mark = min(mark, math.nextafter(formula.flag, -math.inf))
     if mark < formula.erred:
         kind = ERRED
     elif alike is not None or mark < formula.flag:
         kind = WARNED
     else:
         kind = ANSWERED
-    served = min((key for key in probabilities if key != NONE and answers[int(key[1:])] == best), key=lambda key: (-probabilities[key], int(key[1:])))
+    served = min((key for key in probabilities if key != NONE and answers[int(key[1:])] == best), key=lambda key: (-weighted[key], int(key[1:])))
     other = alike if alike is not None else runner_up
-    return AnswerChoice(kind, int(served[1:]), other, mass[best], none, alike, kind == ANSWERED and mark >= formula.sure, mark)
+    return AnswerChoice(kind, required_pick if required_pick is not None else int(served[1:]), other, mass[best], none, alike, kind == ANSWERED and mark >= formula.sure, mark, scores, tuple(applied))
 
 
 __all__ = ["ORDER_QUESTION", "order_record", "order_scores", "tie_record", "ANSWERED", "CHOOSE_K", "ERRED", "W", "WARNED",
            "AnswerChoice", "ReadingRecord", "answer_key", "answer_masses",
-           "choice_record", "choose_answer", "convert_choice", "convert_record", "fused_reading", "reading_record", "said_record", "sheet_state",
+           "choice_record", "choose_answer", "grouping_fields", "convert_choice", "convert_record", "fused_reading", "reading_record", "said_record", "sheet_state",
            "value_set_question", "value_set_scores", "scale_record", "table_scales", "group_records", "group_values"]

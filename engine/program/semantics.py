@@ -48,6 +48,38 @@ def fold(value: object) -> str:
     return " ".join(str(value).split()).casefold()
 
 
+_BIN_EDGE = r"(?:[$£€]\s*)?(\d{1,3}(?:,\d{3})+|\d+)(?:\s+(thousand|million|billion))?"
+_BIN_LABEL = re.compile(rf"(?:(before|under|less than)\s+)?{_BIN_EDGE}(?:(?:\s*(to|[-–—<])\s*{_BIN_EDGE})|\s*(or more|and over|or older|\+))?(?:\s*\[\d+\])?")
+_BIN_SCALE = {None: 1, "thousand": 1000, "million": 1000000, "billion": 1000000000}
+
+
+def header_numbers(column) -> frozenset[float]:
+    """The whole numbers a column's own header cell holds: "2024" holds 2024, "2016/17" 2016 and 17, "1 Person" 1."""
+    return frozenset(float(digits) for digits in re.findall(r"\d+", column.path[-1] if column.path else column.name))
+
+
+def integer_bin(label: str) -> tuple[int | None, int | None] | None:
+    """A printed bin of whole numbers as [start, stop). None at an edge means open ended.
+    Intervals in scaled units need an explicit exclusive upper edge to avoid inventing a step."""
+    if len(label) > 160:
+        return None
+    match = _BIN_LABEL.fullmatch(fold(label))
+    if not match:
+        return None
+    before, low, unit, join, high, end_unit, above = match.groups()
+    start = int(low.replace(",", "")) * _BIN_SCALE[unit]
+    if before:
+        return None if join or above else (None, start)
+    if above:
+        return start, None
+    if not join:
+        return (start, start + 1) if unit is None else None
+    if unit != end_unit or (unit and join != "<"):
+        return None
+    stop = int(high.replace(",", "")) * _BIN_SCALE[unit] + (join != "<")
+    return (start, stop) if stop > start else None
+
+
 def number_text(value: float | int | Decimal) -> str:
     """A number as exact text: 36.0 is "36", 0.1 is "0.1"."""
     return canonical_decimal(Decimal(str(value)))
@@ -121,12 +153,13 @@ LAYOUT = " \t\r\n\x0b\x0c\u2028\u2029"      # the sheet's layout inside a cell: 
 _LAYOUT_RUN = re.compile(f"[{LAYOUT}]+")
 
 
-def cell_written(cell: Cell | None) -> str | None:
+def cell_written(cell: Cell | None, *, text: str | None = None) -> str | None:
     """A cell as an answer prints it, one line per cell: a line break inside the cell and a run of plain spaces are
     the sheet's layout and print as one space (none at either end); every other character prints as the sheet wrote
     it, a no-break space included. Where more than spacing sets the cell apart from cell_text, cell_text. Matching and
     lookups read cell_text and its fold, so a question still finds the cell however it is spaced."""
-    text = cell_text(cell)
+    if text is None:
+        text = cell_text(cell)
     raw = None if cell is None else cell.raw
     if text is None or not isinstance(raw, str) or raw == text:
         return text

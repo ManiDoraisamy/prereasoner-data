@@ -34,6 +34,7 @@ function page({ signedIn = true, sample = false } = {}) {
       return { ok: true, status: 200, json: async () => ({ conversation_id: body.id || `c_${String(sent.length).padStart(32, '0')}`, source_hash: `h${sent.length}` }) };
     },
   });
+  vm.runInContext(fs.readFileSync(path.join(pub, 'lib', 'upload-limits.js'), 'utf8'), context);
   vm.runInContext(source + `\nvar SHEETS=[{name:'orders',data:'a,b\\n1,2\\n'}], isSample=${sample};`, context);
   return { context, sent, store, run: code => vm.runInContext(code, context) };
 }
@@ -185,5 +186,14 @@ function page({ signedIn = true, sample = false } = {}) {
       assert.strictEqual(exact.sent.length - before, over > 0 ? 0 : 1, `${kind}, ${over} byte(s) from the limit`);
     }
   }
+  const gzipPage = page();
+  Object.assign(gzipPage.context, {Blob, Response, CompressionStream, UPLOAD_LIMITS: {requestBytes: 120, textBytes: 4096}});
+  const original = JSON.stringify({name:'a',data:'é'.repeat(1500)});
+  const posted = await gzipPage.context.workbookUpload(original);
+  assert.strictEqual(posted.headers['Content-Encoding'], 'gzip');
+  assert.strictEqual(require('node:zlib').gunzipSync(await posted.body.arrayBuffer()).toString(), original);
+  await assert.rejects(gzipPage.context.workbookUpload(original.repeat(2)), /larger than one upload holds/);
+  await assert.rejects(gzipPage.context.workbookUpload(Array.from({length: 300}, (_,i)=>String(i)).join(',')),
+    /larger than one upload holds/);
   console.log('early sync: passed');
 })().catch(error => { console.error(error); process.exit(1); });

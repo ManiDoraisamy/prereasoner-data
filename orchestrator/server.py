@@ -32,7 +32,7 @@ import httpx
 from engine import config, dataset_attestation, llm
 from engine.numeric import json_dumps
 from engine.request_limits import (
-    JSONBodyError, RequestGate, allowed_origin, parse_content_length, read_json_object,
+    JSONBodyError, RequestGate, allowed_origin, parse_content_length, read_json_object, workbook_encoding,
 )
 from mcp_server import engine_client
 from orchestrator import openai_api
@@ -106,7 +106,7 @@ class H(BaseHTTPRequestHandler):
             self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Vary", "Origin")
         self.send_header("Access-Control-Allow-Methods", "POST, GET, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, Content-Encoding")
 
     def _send(self, code, body, ctype="application/json", retry_after=None):
         drain_request()                                  # the turn's queued trace writes, the final reply included, first
@@ -452,10 +452,15 @@ class H(BaseHTTPRequestHandler):
             body = None
             if method == "POST":
                 try:
+                    encoding = workbook_encoding(self.headers, sync=self.path.split("?", 1)[0] == "/api/conversation/sync")
+                    if encoding:
+                        headers["Content-Encoding"] = encoding
                     n = parse_content_length(self.headers.get("Content-Length"), MAX_BODY)
                 except JSONBodyError as exc:
                     self._send(exc.status_code, json_dumps({"error": str(exc)})); return
                 body = self.rfile.read(n) if n else None
+                if n and len(body) != n:
+                    self._send(400, json_dumps({"error": "incomplete request body"})); return
                 headers["content-type"] = self.headers.get("content-type", "application/json")
             r = httpx.request(method, url, content=body, headers=headers, timeout=engine_client.DEFAULT_TIMEOUT)
             self._send(r.status_code, r.content,

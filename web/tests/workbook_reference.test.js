@@ -9,7 +9,10 @@ const referenceSource = fs.readFileSync(
   path.join(__dirname, '..', 'public', 'lib', 'workbook-reference.js'), 'utf8');
 const conversationSource = fs.readFileSync(
   path.join(__dirname, '..', 'public', 'lib', 'workbook-conversations.js'), 'utf8');
-const workbookSource = fs.readFileSync(
+const shared = fs.readFileSync(path.join(__dirname, '..', 'public', 'lib', 'shared.js'), 'utf8');
+const drafts = shared.slice(shared.indexOf('let inputEditGeneration='), shared.indexOf('// HTML-escape for TEXT NODES'));
+assert.ok(drafts.includes('function forgetInputEdits'));
+const workbookSource = drafts + '\n' + fs.readFileSync(
   path.join(__dirname, '..', 'public', 'lib', 'workbook.js'), 'utf8');
 const turnRendererSource = fs.readFileSync(
   path.join(__dirname, '..', 'public', 'lib', 'turn-renderer.js'), 'utf8');
@@ -47,11 +50,11 @@ const context = {
   SS: {TABLES: 'tables', Q: 'question', SOURCE_INFO: 'source_info', UPLOADED: 'uploaded', EDITS: 'edits', EDITS_OF: 'edits_of'},
   // lib/shared.js's handoff, with nothing waiting in IndexedDB (the browser specs cover the large path).
   SHEET_HANDOFF: {waiting: () => false, get: async () => null, put: async () => {}, clear: async () => {}},
-  forgetInputEdits: async () => { storage.delete('edits_of'); },
   API_BASE: '',
   slug: (name, index) => name || ('t' + index),
   parseCSV: () => ({cols: [], rows: []}),
   confirm: () => true,
+  addEventListener() {},
   __finish: finish,
 };
 context.window = context;
@@ -670,6 +673,7 @@ vm.runInContext(turnRendererSource, context, {filename: 'turn-renderer.js'});
   assert.strictEqual(R.stepDescription(projection), 'Kept the columns the answer needs.');
 }
 vm.runInContext(referenceSource, context, {filename: 'workbook-reference.js'});
+vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'public', 'lib', 'upload-limits.js'), 'utf8'), context);
 vm.runInContext(conversationSource, context, {filename: 'workbook-conversations.js'});
 vm.runInContext(workbookSource + checks, context, {filename: 'workbook.js'});
 
@@ -707,7 +711,6 @@ async function linkedPage(answer, extra = {}, scenario = {}) {
       removeItem: key => storage.delete(key)},
     localStorage: {getItem: () => null, setItem() {}},
     SS: {TABLES: 'tables', Q: 'question', SOURCE_INFO: 'source_info', UPLOADED: 'uploaded', EDITS: 'edits', EDITS_OF: 'edits_of'},
-    forgetInputEdits: async () => { storage.delete('edits_of'); },
     SHEET_HANDOFF: {waiting: () => false, get: async () => null, clear: async () => {},
       put: async (key, value, {current,fields}) => {
         if(!current())return false;
@@ -744,6 +747,7 @@ async function linkedPage(answer, extra = {}, scenario = {}) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'public', 'lib', 'result-wire.js'), 'utf8'), page);
   vm.runInContext(turnRendererSource, page, {filename: 'turn-renderer.js'});
   vm.runInContext(referenceSource, page, {filename: 'workbook-reference.js'});
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'public', 'lib', 'upload-limits.js'), 'utf8'), page);
   vm.runInContext(conversationSource, page, {filename: 'workbook-conversations.js'});
   vm.runInContext(workbookSource, page, {filename: 'workbook.js'});
   const start = page.startRun;

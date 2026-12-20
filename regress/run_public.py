@@ -1170,6 +1170,115 @@ def gate_verdict(sets: dict) -> dict:
             "served right": [sum(pair[0] for pair in served), sum(pair[1] for pair in served)], "every set whole": whole, "verdict": verdict}
 
 
+def _outcomes(read, expected, *, judge=False):
+    """Use only the official runners' grades. Never substitute first for an owed retry."""
+    from engine.tables import LIKELY_WRONG
+    from engine.program.answer import ERRED
+    import regress.run_dev_decisions as dev
+
+    if set(read) != expected or not expected:
+        raise SystemExit("incomplete or mismatched evaluation population")
+    result = {}
+    for key, row in read.items():
+        if judge:
+            if dev.unmeasured(row) or row.get("first") not in SERVED_OUTCOMES or row.get("final") not in SERVED_OUTCOMES:
+                raise SystemExit("unmeasured judge outcome")
+            first, default = row.get("first_right"), row.get("final_right")
+            offered = row["first"] == "answer" and row.get("level") == LIKELY_WRONG
+            click = row.get("clicked_right")
+        else:
+            if row.get("kind") not in ENGINE_KINDS - {"error"} or row.get("infra") or row.get("error"):
+                raise SystemExit("unmeasured public outcome")
+            first, default = row.get("engine"), row.get("served")
+            owed = row["kind"] == ERRED
+            if owed != bool(row.get("retry")) or (not owed and first != default):
+                raise SystemExit("inconsistent automatic retry record")
+            offered = not owed and row.get("level") == LIKELY_WRONG
+            click = row.get("clicked")
+            if offered != bool(row.get("click")):
+                raise SystemExit("inconsistent click record")
+        if offered != (click is not None) or any(type(x) is not bool for x in (first, default, click if offered else default)):
+            raise SystemExit("incomplete graded outcomes")
+        result[key] = (first, default, click if offered else default)
+    return result
+
+
+def _transitions(before, after):
+    if not after or before.keys() != after.keys():
+        raise SystemExit("unpaired evaluation")
+    targets = {}
+    for column, mode in enumerate(("first", "default", "optional")):
+        wins = losses = correct = wrong = 0
+        for key in after:
+            a, b = before[key][column], after[key][column]
+            wins += b and not a
+            losses += a and not b
+            correct += a and b
+            wrong += not a and not b
+        needed = (9 * len(after) + 9) // 10
+        targets[mode] = dict(before=correct + losses, after=correct + wins, wins=wins, losses=losses,
+                             both_right=correct, both_wrong=wrong, questions=len(after), required=needed,
+                             gap=max(0, needed - correct - wins))
+    return targets
+
+
+def _frontier_pair(read, actual):
+    """Match the same official population. Ignore no failed or missing calls."""
+    if set(read) != set(actual) or any(row.get("infra") or row.get("outcome") == "failed"
+                                       or type(row.get("right")) is not bool for row in read.values()):
+        raise SystemExit("frontier comparison requires complete graded records")
+    return _transitions({key: (row["right"],) * 3 for key, row in read.items()}, actual)
+
+
+def accuracy_report(base, candidate, judge, versus=()):
+    """Counts only. A complete run of one stamped engine on each side, with the same four populations."""
+    import regress.run_dev_decisions as dev
+    from regress.run_frozen import READS
+    sets = {}
+    stamps = [set(), set()]
+    # The published comparisons use the test samples. The development keep gate uses separate populations.
+    sizes = {"databench-test": 522, "hitab-test": 500, "wtq-test": 1000}
+    for name, size in sizes.items():
+        ids = {item.id for item in items_of(name, None, 0)[0]}
+        if len(ids) != size:
+            raise SystemExit("the test sample changed")
+        pair = []
+        for side, run in enumerate((base, candidate)):
+            stamps[side].add(run_stamp(WORK / run / name))
+            pair.append(_outcomes(records(run, name, "prereasoner"), ids))
+        sets[name] = _transitions(*pair)
+        for system in versus:
+            sets[name].setdefault("vs", {})[system] = _frontier_pair(records(candidate, name, system), pair[1])
+    ids = {item.id for item in eval_sets.fresh_judge()}
+    if len(ids) != 296:
+        raise SystemExit("the judge population changed")
+    pair = []
+    for side, tag in enumerate(judge):
+        path = dev.ROOT / "regress" / "results" / "frozen" / tag / "progress.jsonl"
+        stamp = run_stamp(path.parent)
+        reports = [json.loads(p.read_text(encoding="utf-8")) for p in READS.glob(f"????-??-??-{tag}.json")]
+        if not any(r.get("tag") == tag and r.get("engine_hash") == stamp and r.get("whole")
+                   and r.get("upload") == "sidebar" and r.get("questions") == len(ids) for r in reports):
+            raise SystemExit("no complete sidebar judge report matching this stamp")
+        stamps[side].add(stamp)
+        read = _once([json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()], path)
+        pair.append(_outcomes(read, ids, judge=True))
+    sets["judge half"] = _transitions(*pair)
+    tag = judge[1]
+    for system in versus:
+        match = path.with_name(f"progress-{system}.jsonl")
+        references = [json.loads(p.read_text(encoding="utf-8")) for p in READS.glob(f"????-??-??-{tag}-{system}.json")]
+        if not any(r.get("system") == system and r.get("tag") == tag and r.get("upload") == "sidebar"
+                   and r.get("questions") == len(ids) for r in references):
+            raise SystemExit("missing matching frontier judge report")
+        rows = _once([json.loads(l) for l in match.read_text(encoding="utf-8").splitlines() if l.strip()], match)
+        sets["judge half"].setdefault("vs", {})[system] = _frontier_pair(rows, pair[1])
+    if any(len(side) != 1 or None in side for side in stamps):
+        raise SystemExit("the four runs must share one recorded engine per side")
+    return {"engines": [next(iter(side)) for side in stamps], "sets": sets,
+            "all_defaults_at_90": all(row["default"]["gap"] == 0 for row in sets.values())}
+
+
 def gate(base: str, candidate: str, judge: tuple[str, str]) -> dict:
     """The keep rule's record of a candidate against its base: each GATE set's counts (compare, engine alone) and the
     judge half's (judge_counts), the verdict, the commit and the engine's files measured; written to
@@ -1740,7 +1849,19 @@ def main() -> int:
     parser.add_argument("--teacher", help="with --oracle or --stages on a test sample: the run whose neon records hold the written queries")
     parser.add_argument("--merge", nargs="+", metavar="RUN", help="with --run and --set: the shards' records of a set gathered into one run")
     parser.add_argument("--boost", type=float, default=4.0)
+    parser.add_argument("--accuracy", nargs=2, metavar=("BASE", "CANDIDATE"),
+                        help="report paired first, default and optional outcomes with --judge BASE_TAG CANDIDATE_TAG")
+    parser.add_argument("--versus", nargs="+", choices=FRONTIER,
+                        help="include completed frontier runs under the same candidate and judge tags")
     args = parser.parse_args()
+    if args.versus and not args.accuracy:
+        parser.error("--versus requires --accuracy")
+    if args.accuracy:
+        if not args.judge:
+            parser.error("--accuracy requires --judge with two complete sidebar reads")
+        report = accuracy_report(*args.accuracy, args.judge, args.versus or ())
+        print(json.dumps(report, indent=2))
+        return 0 if report["all_defaults_at_90"] else 1
     if args.new_sample:
         record = new_sample(args.new_sample, args.size or 1000, args.seed)
         print(f"{args.new_sample}: {len(record['ids'])} of {record['from']} questions, seed {record.get('seed')}, leaving out {record['exclude']}")

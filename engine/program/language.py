@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass, fields, is_dataclass
 from typing import TypeAlias
 
-from engine.program.names import (CELL_AGGREGATES, ORDER_ENDS, SUM, A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, BEFORE, BETWEEN, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, GT, LT, EVERY, EVERY_COLUMN, IS, NO, QUANTIFIERS, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_ORDER, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, FIRST, LAST, LOWEST, AGG, AGGREGATES, ANCHORS, ANYWHERE, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, LONGEST_RUN, RUN, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, HIGHEST,
+from engine.program.names import (MAX, MIN, CELL_AGGREGATES, ORDER_ENDS, SUM, A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, BEFORE, BETWEEN, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, GT, LT, EVERY, EVERY_COLUMN, IS, NO, QUANTIFIERS, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_ORDER, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, FIRST, LAST, LOWEST, AGG, AGGREGATES, ANCHORS, ANYWHERE, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, LONGEST_RUN, RUN, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, HIGHEST,
                                   MINUS, NE, NUMBER_AGGREGATES, SERIES_AGGREGATES, OVER, PLUS, RANK, RANK_ENTITIES, ROW_OPS, SHOW, SLOT_AGGREGATE, SLOT_ANSWER_TYPE, SLOT_BLANK, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_COMPARISON, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_DIRECTION, SLOT_ENTITY, SLOT_FILTER, SLOT_FORM, SLOT_KEY, SLOT_LINE,
                                   SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION, SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, GRAINS, BREAKDOWN_GRAINS, PERCENT_OP, coordinate, SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_TIE, TIES)
 from engine.program.semantics import fold, number_text
@@ -88,7 +88,22 @@ class LineOrder:
     table: str
 
 
-Measure: TypeAlias = Col | RowArithmetic | PercentOf | Size | DateOf | Across | Words | LineOrder
+@dataclass(frozen=True, slots=True)
+class ComparedCells:
+    """Compare every filled numeric cell in a peer set with one stated bound, independently."""
+    columns: tuple[Col, ...]
+    op: str
+    number: float
+
+    def __post_init__(self):
+        import math
+        if (len(set(self.columns)) < 2 or len(set(self.columns)) != len(self.columns)
+                or len({column.table for column in self.columns}) != 1
+                or self.op not in (">", ">=", "<", "<=") or not math.isfinite(self.number)):
+            raise ValueError("a cell count needs distinct peer columns and one finite bound")
+
+
+Measure: TypeAlias = Col | RowArithmetic | PercentOf | Size | DateOf | Across | Words | LineOrder | ComparedCells
 
 
 def measure_columns(measure: Measure) -> tuple[Col, ...]:
@@ -98,7 +113,7 @@ def measure_columns(measure: Measure) -> tuple[Col, ...]:
         return ()
     if isinstance(measure, (DateOf, Words)):
         return (measure.column,)
-    if isinstance(measure, Across):
+    if isinstance(measure, (Across, ComparedCells)):
         return measure.columns
     if isinstance(measure, Size):
         return measure_columns(measure.measure)
@@ -124,8 +139,8 @@ class Equals:
 class OneOf:
     """A cell is one of these values ("Germany or France", "1994 or 2009"), each read as Equals reads it: texts case and
     spacing aside, numbers as numbers. Two or more different values of one kind, texts in their folded order and
-    numbers in theirs, so one set of values is one condition. stated: one of the values is a stated summary, as
-    Equals reads one."""
+    numbers in theirs, so one set of values is one condition. stated: one value names a stated summary as
+    Equals reads one, or a printed subtotal explicitly chosen with its siblings (TableIndex.atom_of)."""
     column: Col
     values: tuple[str, ...] | tuple[float, ...]
     stated: bool = False
@@ -505,10 +520,18 @@ class Agg:
     taken: Taken | None = None     # the figure reads lines taken by place (Taken), not every line the conditions keep
     cells: bool = False
     summaries: bool = False
+    spellings: bool = False     # count distinct printed values, preserving case and nonbreaking spaces
 
     def __post_init__(self):
+        if self.spellings and self.function != COUNT_DISTINCT:
+            raise ValueError("only a distinct count can count spellings")
         if self.summaries and (self.function not in SUMMED_IN or self.cells or self.taken is not None or addresses_printed(self.where)):
             raise ValueError("a figure of every line the conditions keep reads the summary lines beside the lines they stand for")
+        if isinstance(self.measure, ComparedCells):
+            if (self.function != COUNT or not self.cells or self.measure.columns[0].table != self.table
+                    or self.magnitude or self.taken is not None):
+                raise ValueError("a cell threshold is only for counting peer cells")
+            return
         if self.cells and (self.function not in CELL_AGGREGATES or not isinstance(self.measure, Across) or self.magnitude or self.taken is not None):
             raise ValueError("cell by cell reads an average, a lowest or a highest of peer columns")
         if self.taken is not None and (self.function not in (*NUMBER_AGGREGATES, COUNT) or self.magnitude or addresses_printed(self.where)
@@ -568,6 +591,13 @@ class Rank:
     grain: str | None = None
     nth: int = 1
     tie: str | None = None
+
+    @property
+    def distinct_values(self) -> bool:
+        """A numeric column ranked by its own extremum has one score per distinct value."""
+        return (self.entity == ENTITY_GROUP and isinstance(self.measure, Col) and self.measure == self.key
+                and self.function in (MIN, MAX) and self.grain is None and not self.by_size
+                and self.tie is None and (self.count > 1 or self.nth > 1))
 
     def __post_init__(self):
         if self.tie is not None and (self.tie not in TIES or self.entity == ENTITY_PEER or self.mark is not None or isinstance(self.measure, LineOrder)
@@ -843,7 +873,9 @@ def is_sound(program: Program, *, in_check: bool = False) -> bool:
         # the place asked below the top has no agg to be: "the second highest rent" shows the rent it ranks
         return not fixed & (measured | set(program.shown)) and (program.count > 1 or program.nth > 1 or not measured & set(program.shown))
     if program.entity == ENTITY_GROUP:
-        return program.key not in measured and program.key not in fixed and not fixed & measured
+        # Ranking a group by its own extremum ranks distinct values. A sum
+        # would instead weight each value by its multiplicity.
+        return (program.distinct_values or program.key not in measured) and program.key not in fixed and not fixed & measured
     return True
 
 
@@ -949,6 +981,9 @@ def _body_coordinates(program: Program) -> list[str]:
     if isinstance(program, Calc):
         return [coordinate(SLOT_CALC_OP, program.op), *([coordinate(SLOT_SIZE, STATED_BY_SIZE)] if program.magnitude else []), *_body_coordinates(program.left), *_body_coordinates(program.right)]
     names.append(coordinate(SLOT_TABLE, program.table))
+    if isinstance(program, (Rank, Breakdown)) and program.grain:
+        from engine.program.names import SLOT_GRAIN
+        names.append(coordinate(SLOT_GRAIN, program.grain))
     if isinstance(program, Show):
         if program.every:     # every column, named as one: no column of it is one the question names
             names.append(coordinate(SLOT_LISTING, EVERY_COLUMN))
@@ -976,6 +1011,9 @@ def _body_coordinates(program: Program) -> list[str]:
             names.append(coordinate(SLOT_AGGREGATE, program.function))
         if program.cells:     # the peers themselves, not their sum on a line: no row operator is read
             names.append(coordinate(SLOT_PEERS, program.table, peers_name(tuple(column.position for column in program.measure.columns))))
+            if isinstance(program.measure, ComparedCells):
+                names.extend((coordinate(SLOT_COMPARISON, program.measure.op),
+                              coordinate(SLOT_NUMBER, number_text(program.measure.number))))
         elif program.measure is not None:
             names.extend(measure_coordinates(program.measure))
         if program.magnitude:
@@ -1017,6 +1055,29 @@ def _body_coordinates(program: Program) -> list[str]:
     for condition in program.where:
         names.extend(condition_coordinates(condition))
     return names
+
+
+def semantic_program(program: Program) -> dict:
+    """Versioned, JSON-compatible typed semantics. Canonicalize conjunctions only.
+    Ranking, projection, operand and column order all remain significant."""
+    import json
+
+    def encode(value):
+        if is_dataclass(value):
+            packed = {"type": type(value).__name__}
+            for member in fields(value):
+                encoded = encode(getattr(value, member.name))
+                if member.name == "where" and isinstance(encoded, list):
+                    encoded.sort(key=lambda item: json.dumps(item, sort_keys=True))
+                packed[member.name] = encoded
+            return packed
+        if isinstance(value, (tuple, list)):
+            return [encode(item) for item in value]
+        if isinstance(value, frozenset):
+            return sorted(map(encode, value), key=repr)
+        return value
+
+    return {"version": 1, "program": encode(program)}
 
 
 def coordinates(program: Program, column_kind=None) -> tuple[str, ...]:
@@ -1075,5 +1136,5 @@ def _type_of_column(column: Col, column_kind) -> str:
     return A_NUMBER if kind == "number" else A_DATE if kind in ("date", "period") else A_NAME
 
 
-__all__ = ["Absent", "Across", "Agg", "SUMMED_IN", "Stated", "STATED_POWERS", "STATED_PLACES_MOST", "Taken", "Between", "Breakdown", "Calc", "Check", "OneOf", "Col", "Compare", "CompareColumns", "CompareLine", "Condition", "Contains", "DateOf", "Equals", "InPeriod", "InYears", "InSection", "IsBlank", "IsNumber", "LineOrder", "Measure", "NotEquals", "OnLine", "PercentOf", "PeriodSpan", "Program", "Rank", "RowArithmetic", "SECTION", "Show", "Size", "Words",
+__all__ = ["semantic_program", "Absent", "Across", "ComparedCells", "Agg", "SUMMED_IN", "Stated", "STATED_POWERS", "STATED_PLACES_MOST", "Taken", "Between", "Breakdown", "Calc", "Check", "OneOf", "Col", "Compare", "CompareColumns", "CompareLine", "Condition", "Contains", "DateOf", "Equals", "InPeriod", "InYears", "InSection", "IsBlank", "IsNumber", "LineOrder", "Measure", "NotEquals", "OnLine", "PercentOf", "PeriodSpan", "Program", "Rank", "RowArithmetic", "SECTION", "Show", "Size", "Words",
            "TOGETHER", "addresses_labels", "addresses_printed", "answer_type_of", "coordinates", "shown_together", "shows_its_choice", "conditions_of", "form_of", "measure_columns", "tables_of", "peers_name"]

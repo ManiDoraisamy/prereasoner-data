@@ -86,6 +86,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import contextlib
+import contextvars
 import csv
 import functools
 import hashlib
@@ -96,7 +97,8 @@ import tempfile
 import engine.llm as llm
 import engine.sheet
 from engine.prepared import scratch_database
-from engine.program.answer import ANSWERED, ERRED, WARNED
+from engine.program.answer import ANSWERED, ERRED, WARNED, observe_pool
+from engine.program.execute import answered
 from engine.program.closed import answer_key
 from engine.tables import LIKELY_WRONG, TableQuery, level_of, normalize_tables
 from regress import eval_sets
@@ -179,12 +181,16 @@ def retry_row(planner, item, selection) -> dict:
     """Serving's retry of an erred question (engine/retry.py over the workbook its selection read, as
     TableQuery.serve retries it), graded: right, wrong, unanswerable (the model says the sheet cannot answer it) or
     failed (no query ran)."""
-    from engine.retry import retry, workbook_tables
+    from engine.retry import KEEP_FIRST, retry, source_requirements, workbook_tables
 
-    retried = retry(item.question, workbook_tables(selection.catalog), planner.guard)
-    outcome = ("right" if graded(item, retried.rows) else "wrong") if retried.answered else (
+    at = selection.selected if selection.selected is not None else selection.erred
+    required = (source_requirements(selection.catalog, selection.programs[at], selection.rows[at],
+                                    selection.pool[at].named_trace) if at is not None else None)
+    retried = retry(item.question, workbook_tables(selection.catalog), planner.guard, requirements=required)
+    outcome = ("right" if graded(item, retried.rows) else "wrong") if retried.answered and not retried.empty else (
         "unanswerable" if not retried.answerable else "failed")
-    return {"outcome": outcome, "sql": retried.sql, "reason": retried.reason, "error": retried.error,
+    return {"outcome": outcome, "source_checked": required is not None, "preserved": retried.error == KEEP_FIRST,
+            "sql": retried.sql, "reason": retried.reason, "error": retried.error,
             "rows": [list(row) for row in retried.rows[:5]]}
 
 
@@ -240,8 +246,7 @@ def in_view(item, upload: str | None) -> str | None:
     as its active sheet and first (uploaded_tables "sidebar"), named as engine/server.py names the sent tables
     (table_name). None for a client that names no tab (the web page's file upload, "file"; the CSV and grid
     uploads), for the workbook read whole, and for a set that records no tab (messy, WikiTableQuestions, DataBench,
-    the demo): the engine then reads the first data table's tab as in view (closed.sheet_state), as it does for that
-    client. A replay never states a tab the product would not (the Accuracy review, 2026-12-17). Before 2026-12-17 a
+    the demo): the engine then receives no active-sheet hint, as it does for that client. A replay never states a tab the product would not (the Accuracy review, 2026-12-17). Before 2026-12-17 a
     served sidebar read named it only by sending that tab first: regress/live_schema.py served opened its request
     database with no active_sheet, and KnowledgeReasoner.serve's nested one kept it."""
     from engine.tables import table_name
@@ -312,8 +317,13 @@ def sent_tables(sheets) -> list[dict]:
     from engine.request_validation import RequestValidationError, upload_limit_error, validate_tables
     from engine.server import sheet_table
     try:
-        sent = validate_tables([{"name": name, "data": text, "import": record} for name, text, record in sheets])
-    except RequestValidationError as error:
+        from engine.request_limits import JSONBodyError, workbook_body
+        from engine.tables import check_sheet_sizes
+        payload = [{"name": name, "data": text, "import": record} for name, text, record in sheets]
+        sent = validate_tables(payload)
+        workbook_body({"id": "", "question": "", "tables": payload})
+        check_sheet_sizes(sent)
+    except (RequestValidationError, JSONBodyError) as error:
         raise UploadRefused(str(error)) from None
     tables = [sheet_table(sheet) for sheet in sent]
     refused = upload_limit_error(tables)
@@ -371,6 +381,290 @@ def selection_row(item, selection) -> dict:
                 choose_p=selection.probabilities, pick=shown, read_as=selection.pool[shown].evidence[0] if shown is not None else "")
 
 
+def _satisfies(value, specification):
+    """Match authored structural requirements, including all operands of a conjunction.
+    Ordered arrays are exact. Object keys not specified by the reviewer are unconstrained."""
+    if isinstance(specification, dict):
+        if not isinstance(value, dict):
+            return False
+        # These predicates compare the folded spelling by definition. Never fold a
+        # column identity, displayed value or case-sensitive distinct operand.
+        from engine.program.semantics import fold
+        def semantic_operand(key, operand):
+            if value.get("type") == "OneOf" and key == "values" and isinstance(operand, list):
+                return [fold(v) if isinstance(v, str) else v for v in operand]
+            if value.get("type") in ("Equals", "NotEquals") and key == "value" and isinstance(operand, str):
+                return fold(operand)
+            return operand
+        return all(key in value and _satisfies(semantic_operand(key, value[key]), semantic_operand(key, expected))
+                   for key, expected in specification.items())
+    if isinstance(specification, list):
+        return isinstance(value, list) and len(specification) == len(value) and all(
+            _satisfies(actual, expected) for actual, expected in zip(value, specification))
+    if isinstance(value, bool) or isinstance(specification, bool):
+        return value is specification
+    return value == specification
+
+
+def _variant_tables(tables, changes):
+    """Apply a declarative, development-only edit to independent source and planner rows.
+    Require explicit physical grid coordinates for a sheet with titles or interior gaps."""
+    from copy import deepcopy
+    from engine.tables import sheet_cell
+    altered = deepcopy(tables)
+    for edit in changes:
+        if "sheet" in edit:
+            matches = [t for t in altered if t.get("grid", {}).get("name", "").strip() == edit["sheet"].strip()]
+            if len(matches) != 1:
+                raise ValueError("the edited source must identify one sheet")
+            table = matches[0]
+        else:
+            table = altered[edit["table"]]
+        # Structured sources can share planner and grid lists. Separate them before editing.
+        table["rows"] = [list(row) for row in table["rows"]]
+        table["columns"] = list(table["columns"])
+        grid = table["grid"]["rows"] = [list(row) for row in table["grid"]["rows"]]
+        if "row_order" in edit:
+            size = len(table["rows"])
+            if (len(grid) != size + 1 or table.get("import")
+                    or any(table["grid"].get(key) for key in ("rowIndents", "merges", "styles", "cells"))):
+                raise ValueError("row permutations require a flat sheet without physical annotations")
+            order = edit["row_order"]
+            if order == "reverse":
+                order = list(reversed(range(size)))
+            if (not isinstance(order, list) or not all(type(at) is int for at in order)
+                    or sorted(order) != list(range(size))):
+                raise ValueError("row order must be a permutation")
+            table["rows"] = [table["rows"][n] for n in order]
+            grid[1:] = [grid[n + 1] for n in order]
+        elif "append" in edit or "append_constant" in edit:
+            values = edit["append"] if "append" in edit else [edit["append_constant"]] * len(table["rows"])
+            if len(values) != len(table["rows"]) or len(grid) != len(values) + 1:
+                raise ValueError("an extra column needs one value per data row on a flat sheet")
+            table["columns"].append(edit["name"])
+            grid[0].append(edit["name"])
+            for index, value in enumerate(values):
+                table["rows"][index].append(value)
+                grid[index + 1].append(sheet_cell(value))
+        elif "rename" in edit:
+            column = edit["column"]
+            table["columns"][column] = edit["rename"]
+            grid[edit.get("header", 0)][column] = edit["rename"]
+        else:
+            row, column = edit["row"], edit["column"]
+            if "grid_row" in edit and "sheet" in edit:
+                # A loader may keep an introductory title or a blank physical row.
+                # A stale address must fail instead of updating an accidental match.
+                if type(edit["grid_row"]) is not int or edit["grid_row"] < 1:
+                    raise ValueError("source row must be a physical data line")
+            if "grid_row" not in edit and len(grid) != len(table["rows"]) + 1:
+                raise ValueError("give the physical row of a non-flat sheet")
+            physical = edit.get("grid_row", row + 1)
+            if grid[physical][column] != edit["before"]:
+                raise ValueError("the declared original cell is stale")
+            if row < 0 or physical < 0 or column < 0 or sheet_cell(table["rows"][row][column]) != edit["before"]:
+                raise ValueError("the declared planner cell is stale")
+            table["rows"][row][column] = edit["after"]
+            grid[physical][column] = sheet_cell(edit["after"])
+    return altered
+
+
+def _same_rows(actual, expected, tolerance):
+    return len(actual) == len(expected) and all(
+        len(left) == len(right) and all((a is None and b is None) or _same(a, b, tolerance)
+                                        for a, b in zip(left, right))
+        for left, right in zip(actual, expected))
+
+
+def _emitted_rows_agree(emitted, picked):
+    """The dual runner writes exact decimals as strings. Compare to the typed SQLite
+    cell only when it is numeric. Allow one representable float step for accumulation."""
+    from decimal import Decimal
+    from engine.numeric import DecimalText
+
+    def same(a, b):
+        if type(b) not in (int, float):
+            return type(a) is type(b) and a == b
+        if isinstance(a, DecimalText):
+            number = a.decimal
+        elif type(a) in (int, float):
+            number = Decimal(str(a))
+        else:
+            return False  # an ordinary string is still a label even when all its characters are digits
+        if not number.is_finite() or (type(b) is float and not math.isfinite(b)):
+            return False
+        if type(b) is int or (b.is_integer() and number == number.to_integral_value()):
+            return number == Decimal(str(b))
+        return abs(number - Decimal(str(b))) <= Decimal.from_float(math.ulp(b))
+
+    return len(emitted) == len(picked) and all(len(left) == len(right) and all(
+        same(a, b) for a, b in zip(left, right)) for left, right in zip(emitted, picked))
+
+
+def _execution_evidence(selection, pick):
+    from engine.program.execute import run_dual
+    from engine.program.language import tables_of
+    from engine.program.output import cells_used, formula, read_as
+    if pick is None:
+        return {"emitters": "no_pick"}
+    program, catalog = selection.programs[pick], selection.catalog
+    expression = formula(program, selection.tables)
+    used = cells_used(program, selection.tables, selection.rows[pick])
+    result = {"formula": expression, "sources": len(used),
+              "source_constraint": (selection.pool[pick].named_trace or {}).get("source_constraint"),
+              "source_digest": hashlib.sha256(json.dumps(used).encode()).hexdigest(),
+              "explanation_consistent": selection.pool[pick].evidence[0] == read_as(program, catalog)}
+    if sum(len(catalog.table(name).lines) for name in tables_of(program)) > 10000:
+        result["emitters"] = "above_verification_limit"
+    else:
+        dual = run_dual(program, selection.tables)
+        result["emitters"] = "agree"
+        result["served_parity"] = "agree" if _emitted_rows_agree(dual.rows, selection.rows[pick]) else "disagree"
+    return result
+
+
+def _workbook_evidence(report, inputs, result, case):
+    source = hashlib.sha256()
+    for chunk in json.JSONEncoder(sort_keys=True, default=str).iterencode([table["grid"] for table in inputs]):
+        source.update(chunk.encode())
+    report["input_digest"] = source.hexdigest()
+    workbook = case.get("workbook")
+    report["workbook"] = "unmeasured"
+    if workbook and report.get("formula") and all(workbook.get(k) == report[k]
+            for k in ("formula", "source_digest", "input_digest")):
+        report["workbook"] = "agree" if _same_rows(result, workbook["rows"], case.get("tolerance", 0)) else "disagree"
+
+
+def variant_runner():
+    """Capture the runner context before it binds a request to the original workbook.
+    Nested scratch_database calls reuse that request, which accepts just one workbook.
+    Restore all other context (including recording limits) for independent variant calls."""
+    from engine.prepared import current_database
+    if current_database() is not None:
+        raise RuntimeError("create the development audit outside the workbook request")
+    context = contextvars.copy_context()
+    return lambda *args: context.copy().run(variant_evidence, *args)
+
+
+def variant_evidence(planner, item, tables, active, contract):
+    """Only the production selection reads a variant. Expected values are independently supplied.
+    A cache miss or unavailable spreadsheet calculation is never counted as a pass."""
+    reports = []
+    for case in contract.get("variants", ()):
+        report = {"case": case["name"]}
+        reports.append(report)
+        try:
+            changed = _variant_tables(tables, case.get("edits", ()))
+            order = case.get("order", list(range(len(changed))))
+            if not all(type(n) is int for n in order) or sorted(order) != list(range(len(changed))):
+                raise ValueError("tab order must be a permutation")
+            inputs = [changed[n] for n in order]
+            with scratch_database() as db, observe_pool() as pool:
+                # Indices refer to the source before permutation, like physical edits.
+                sheet = case.get("active_index")
+                if sheet is not None and (type(sheet) is not int or not 0 <= sheet < len(changed)):
+                    raise ValueError("active_index must refer to an original sheet")
+                db.active_sheet = changed[sheet]["name"] if sheet is not None else (active if "active_index" not in case else None)
+                report["active_sheet"] = db.active_sheet
+                choice = planner.select_query(case.get("question", item.question), inputs)
+                at = choice.selected if choice.selected is not None else choice.erred
+                result = choice.answer(at) if at is not None else ()
+                report.update(calculation_status(pool, {**contract, **case}), **_execution_evidence(choice, at))
+                report["answer_right"] = at is not None and _same_rows(result, case["expected"], case.get("tolerance", 0))
+                # Workbook output must be independently recalculated for this exact formula AND source.
+                _workbook_evidence(report, inputs, result, case)
+        except ReplayMiss:
+            report["stage"] = "choice_unmeasured"
+        except Exception as exc:
+            report.update(stage="error", error=type(exc).__name__, detail=str(exc)[:160])
+    return reports
+
+
+def calculation_status(pool, contract):
+    """The earliest observed loss of a predeclared calculation. An answer match is never its own oracle."""
+    from engine.program.language import semantic_program
+    if not contract:
+        return {"stage": "unreviewed"}
+    if "program" not in contract or not contract["program"].get("type"):
+        raise ValueError("calculation contracts require at least a typed root")
+    if not pool.get("search"):
+        return {"stage": "unmeasured"}
+    def satisfies(program):
+        tree = semantic_program(program)["program"]
+        return _satisfies(tree, contract["program"]) and not any(
+            _satisfies(tree, excluded) for excluded in contract.get("exclude", []))
+    missing = [key for key in contract.get("bindings", ()) if pool["interpreted"].get(key, 0) <= 0]
+    if missing:
+        return {"stage": "interpretation", "missing": missing}
+    if not any(satisfies(scored.program) for scored in pool["search"].programs):
+        if any(satisfies(p) for p in getattr(pool["search"], "enumerated", ())):
+            return {"stage": "canonicalization"}
+        return {"stage": "construction_or_pruning"}
+    found = [i for i, program in enumerate(pool["programs"]) if satisfies(program)]
+    if not found:
+        checked = [c for c in pool.get("checks", ()) if satisfies(c.scored.program)]
+        if not checked:
+            return {"stage": "verification_budget"}
+        if not any(c.result and c.result.rows for c in checked):
+            return {"stage": "execution"}
+        return {"stage": "listing"}
+    if "pick" not in pool:
+        return {"stage": "choice_unmeasured", "intended": found}
+    return {"stage": "selected" if pool["pick"] in found else "selection", "intended": found}
+
+
+def pool_evidence(item, pool: dict) -> dict:
+    """Independent of response availability. Program identities exclude prose and observed answers.
+    Never promote a result match into a pick. The execution owner supplies the same displayed cell values
+    as PoolSelection.answer. The catalog and the source rows stay out of the replay record."""
+    if not pool:
+        return {}
+    ids, hits = [], []
+    for at, (program, rows) in enumerate(zip(pool["programs"], pool["rows"], strict=True)):
+        ids.append(hashlib.sha256(repr(program).encode("utf-8")).hexdigest())
+        if graded(item, answered(program, rows, pool["catalog"])):
+            hits.append(at)
+    evidence = {"decoded": pool["decoded"], "verified": pool["verified"], "program_ids": ids, "matching_indices": hits}
+    if "search" not in pool:
+        return evidence
+    from engine.program.language import semantic_program
+    search = pool["search"]
+    # Typed identity is insensitive to display edits and conjunction order. Keep the existing
+    # literal digest for historical comparisons. No raw cells or workbook grids enter the trace.
+    def digest(value):
+        return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
+                                         separators=(",", ":"), default=str).encode()).hexdigest()
+
+    def identity(program):
+        return digest(semantic_program(program))
+
+    ordered = [identity(p) for p in pool["programs"]]
+    inspected = [{"id": identity(candidate.scored.program), "executed": candidate.result is not None,
+                  "nonempty": bool(candidate.result and candidate.result.rows),
+                  "evidence": [[fact.name, fact.holds] for fact in candidate.evidence]}
+                 for candidate in pool["checks"]]
+    picked = pool.get("pick")
+    evidence["semantic_ids"] = ordered
+    evidence["stages"] = {
+        "reading": {"fields": pool["fields"], "options": pool["options"], "expected": pool["expected"],
+                    "scores": pool["interpreted"], "source_constraint": pool.get("source_constraint"), "bindings": pool.get("bindings"), "excluded": pool.get("exclusions")},
+        "construction": {"frames": search.frames, "space": search.candidates, "popped": search.pops,
+                         "enumerated": [identity(p) for p in search.enumerated],
+                         "ranked": [{"id": identity(item.program), "score": item.score,
+                                     "terms": [term.record() for term in item.contributions]}
+                                    for item in search.programs]},
+        "verification": inspected,
+        "alignment": [entry.record() for entry in pool["alignment"]],
+        "offer_order": pool["offer_order"],
+        "selection": {"available": "pick" in pool, "pick": picked, "runner_up": pool.get("runner_up"),
+                      "raw": pool.get("choice"), "weighted": pool.get("weighted"),
+                      "raw_group": pool.get("raw_group"), "group_changed": pool.get("group_changed"),
+                      "adjustments": pool.get("adjustments"), "mark": pool.get("mark")},
+        "executed": semantic_program(pool["programs"][picked]) if picked is not None else None,
+    }
+    return evidence
+
+
 def items_of(name, limit):
     """A dev set's questions (regress/eval_sets.py), the reference's order."""
     with capturing():
@@ -387,6 +681,46 @@ def chosen(items, ids):
 def graded(item, rows) -> bool:
     result = list(rows)
     return bool(result) and bool(item.grade(result) or (item.alternate is not None and item.alternate(result)))
+
+
+def calibration(rows):
+    """Fixed equal-width bins. Grade the actual first pick, including low-confidence
+    picks. Report exclusions separately. This audit never fits a model or cuts."""
+    import math
+    bins = [{"lower": n / 10, "observations": 0, "right": 0, "sum": 0.} for n in range(10)]
+    missing = unmarked = shown = wrong = 0
+    squared = []
+    for row in rows:
+        if unmeasured(row):
+            missing += 1
+            continue
+        # Legacy resumed records may predate the authoritative pick field.
+        # Never reconstruct it from the choice probabilities.
+        if row.get("pick") is None:
+            unmarked += 1
+            continue
+        right = pick_right(row)
+        if row.get("kind") == ANSWERED:
+            shown += 1
+            wrong += int(not right)
+        p = row.get("mark")
+        if p is None:
+            unmarked += 1
+            continue
+        if type(p) not in (int, float) or not 0 <= p <= 1:
+            raise ValueError("invalid confidence")
+        cell = bins[min(int(p * 10), 9)]
+        cell["observations"] += 1
+        cell["right"] += int(right)
+        cell["sum"] += p
+        squared.append((p - int(right)) ** 2)
+    n = len(squared)
+    return dict(scored=n, unmeasured=missing, unmarked=unmarked, unwarned=shown, unwarned_wrong=wrong,
+                precision=1 - wrong / shown if shown else None,
+                coverage=shown / (n + unmarked) if n + unmarked else None,
+                brier=math.fsum(squared) / n if n else None,
+                ece=math.fsum(abs(b["sum"] - b["right"]) for b in bins) / n if n else None,
+                bins=bins)
 
 
 def pick_right(row: dict) -> bool:
@@ -407,11 +741,27 @@ def gate(rows: list[dict], held: dict) -> dict:
     right (pick_right: its own pick, whatever its mark), its wins and losses, and the unwarned wrong answers, each
     before and after."""
     counts = {"built": 0, "reference_built": 0, "pick": 0, "reference_pick": 0, "wins": 0, "losses": 0, "unwarned_wrong": 0, "reference_unwarned_wrong": 0}
+    counts.update(paired=0, both_right=0, both_wrong=0, unknown=0, no_reference=0, prior_right_unknown=0,
+                  pools_measured=0, pools_matching=0, missing_choice_with_match=0)
     for row in rows:
+        evidence = row.get("pool")
+        if evidence is not None or not unmeasured(row):
+            match = bool(evidence["matching_indices"]) if evidence is not None else any(row.get("listed_right") or [])
+            counts["pools_measured"] += 1
+            counts["pools_matching"] += match
+            counts["missing_choice_with_match"] += match and row.get("miss") is not None and row.get("pick") is None
         theirs = held.get(row["id"])
         if theirs is None:
+            counts["no_reference"] += 1
+            continue
+        if unmeasured(row) or unmeasured(theirs):
+            counts["unknown"] += 1
+            counts["prior_right_unknown"] += not unmeasured(theirs) and pick_right(theirs)
             continue
         mine_pick, their_pick = pick_right(row), pick_right(theirs)
+        counts["paired"] += 1
+        counts["both_right"] += mine_pick and their_pick
+        counts["both_wrong"] += not mine_pick and not their_pick
         counts["built"] += any(row.get("listed_right") or [])
         counts["reference_built"] += any(theirs.get("listed_right") or [])
         counts["pick"] += mine_pick
@@ -420,6 +770,24 @@ def gate(rows: list[dict], held: dict) -> dict:
         counts["losses"] += their_pick and not mine_pick
         counts["unwarned_wrong"] += row.get("label") == "wrong"
         counts["reference_unwarned_wrong"] += theirs.get("label") == "wrong"
+    # Report disappearance and semantic correctness separately from displayed-value agreement.
+    # Older references without typed traces are unmeasured, never treated as equivalent.
+    for row in rows:
+        stage = row.get("calculation", {}).get("stage")
+        if stage:
+            key = "calculation_" + stage
+            counts[key] = counts.get(key, 0) + 1
+        previous = held.get(row["id"])
+        if not previous or unmeasured(previous) or not pick_right(previous):
+            continue
+        old_ids = (previous.get("pool") or {}).get("semantic_ids", [])
+        new_ids = (row.get("pool") or {}).get("semantic_ids")
+        if not old_ids or new_ids is None:
+            continue
+        identity = old_ids[previous["pick"]]
+        counts["correct_programs_compared"] = counts.get("correct_programs_compared", 0) + 1
+        if identity not in new_ids:
+            counts["correct_programs_displaced"] = counts.get("correct_programs_displaced", 0) + 1
     return counts
 
 
@@ -703,6 +1071,8 @@ def tally(counts: dict, row: dict) -> None:
     counts["misses"] += row.get("miss") is not None
     counts["errors"] += row.get("error") is not None
     counts["mismatches"] += bool(row.get("differs")) and row.get("miss") is None
+    if unmeasured(row):
+        return
     counts["labels"][row["label"]] = counts["labels"].get(row["label"], 0) + 1
     if row["label"] == "asked" and row.get("miss") is None and pick_right(row):
         counts["asked_first_right"] = counts.get("asked_first_right", 0) + 1
@@ -971,6 +1341,7 @@ def main() -> int:
     parser.add_argument("--limit", type=int)
     parser.add_argument("--ids", type=lambda text: set(text.split(",")), default=set(),
                         help="only these questions, comma-separated ('FD-0278,FD-0279'): a measurement of them, not parity")
+    parser.add_argument("--contracts", type=Path, help="development-only JSON mapping IDs to reviewed typed calculations and mutations")
     parser.add_argument("--tag", default="parity")
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--resume", action="store_true", help="skip questions already measured, asking every miss and error again "
@@ -987,6 +1358,11 @@ def main() -> int:
     parser.add_argument("--retry", action="store_true", help="retry each erred question as serving does; the retry model's answers are kept in regress/sets/retry_calls")
     parser.add_argument("--served", action="store_true", help="each question through the served entry and the retry its mark owes (a new measurement, not parity; needs a live Postgres)")
     args = parser.parse_args()
+    if args.contracts and (args.keep or args.resume or args.served or "demo" in args.sets.split(",")):
+        parser.error("calculation audits run in a fresh development replay and cannot update a reference")
+    contracts = json.loads(args.contracts.read_text(encoding="utf-8-sig")) if args.contracts else {}
+    if args.contracts and (not isinstance(contracts, dict) or not contracts or not all(contracts.values())):
+        parser.error("supply at least one complete reviewed contract")
     names = args.sets.split(",")
     if any(name not in SETS for name in names):
         raise SystemExit(f"sets are {SETS}")
@@ -1046,6 +1422,7 @@ def main() -> int:
             tally(counts, row)
         started = time.time()
         book, tables = None, None
+        variants = variant_runner() if contracts else None
         request = contextlib.ExitStack()
         with request, open(target, "w", encoding="utf-8", newline="\n") as sink:
             for row in measured:
@@ -1057,6 +1434,7 @@ def main() -> int:
                 replay.used = []
                 clock = time.perf_counter()
                 row = {"id": item.id, "set": name, "miss": None, "error": None}
+                observed = {}
                 try:
                     if name == "demo":
                         selection = demo.select(item)
@@ -1069,7 +1447,8 @@ def main() -> int:
                             database = request.enter_context(scratch_database())
                             book = workbook_key(item, upload_of(name, args))
                         database.active_sheet = in_view(item, upload_of(name, args))     # each question's own tab in view
-                        selection = planner.select_query(item.question, tables)
+                        with observe_pool() as observed:
+                            selection = planner.select_query(item.question, tables)
                     row.update(selection_row(item, selection))
                     if query_replay is not None and row["kind"] == ERRED and name != "demo":
                         row["retry"] = retry_row(planner, item, selection)
@@ -1081,7 +1460,27 @@ def main() -> int:
                     book, tables = None, None
                     request.close()
                     row.update(kind=ERRED, label="asked", error=f"{type(error).__name__}: {str(error)[:160]}", listed_answer=[], choose_p=None, pick=None, listed_right=[])
+                contract = contracts.get(item.id)
+                if contract:
+                    audit = calculation_status(observed, contract)
+                    audit["answer_right"] = None if unmeasured(row) else pick_right(row)
+                    row["calculation"] = audit
+                    if audit["stage"] == "selected" and audit["answer_right"] is False:
+                        audit["stage"] = "output_or_grading"
+                if observed:
+                    row["pool"] = pool_evidence(item, observed)
+                    if not unmeasured(row):
+                        assert row["pool"]["matching_indices"] == [i for i, ok in enumerate(row["listed_right"]) if ok]
+                    observed.clear()
                 row["calls"] = sorted(replay.used)     # the calls beside the reading call finish in any order
+                if contract and not unmeasured(row):
+                    try:
+                        audit.update(_execution_evidence(selection, row["pick"]))
+                        if row["pick"] is not None:
+                            _workbook_evidence(audit, tables, selection.answer(row["pick"]), contract)
+                        audit["variants"] = variants(planner, item, tables, database.active_sheet, contract)
+                    except Exception as exc:
+                        audit.update(stage="error", error=type(exc).__name__, detail=str(exc)[:160])
                 row["seconds"] = round(time.perf_counter() - clock, 3)
                 compare(row, held, name)
                 differs = row["differs"]
@@ -1099,6 +1498,19 @@ def main() -> int:
         read = whole(measured, items)
         counts.update(whole=read["whole"], missing=read["missing"], repeated=read["repeated"], outside=read["outside"])
         counts["gate"] = gate(measured, held)
+        counts["calibration"] = calibration(measured)
+        if contracts:
+            audits = [row["calculation"] for row in measured if "calculation" in row]
+            counts["audited"] = len(audits)
+            cases = [c for a in audits for c in (a, *a.get("variants", ()))]
+            counts["audit_cases"] = len(cases)
+            counts["audit_selected_right"] = sum(c.get("stage") == "selected" and bool(c.get("answer_right"))
+                                                   for c in cases)
+            counts["workbook_unmeasured"] = sum(c.get("workbook") == "unmeasured" for c in cases)
+            counts["audit_failures"] = sum(
+                c.get("stage") != "selected" or not c.get("answer_right") or c.get("emitters") != "agree"
+                or c.get("served_parity") != "agree" or not c.get("explanation_consistent") or c.get("workbook") != "agree"
+                for a in audits for c in (a, *a.get("variants", ())))
         if query_replay is not None:
             counts["retry_tokens_sent"] = list(query_replay.tokens)
         totals[name] = counts
@@ -1116,6 +1528,9 @@ def main() -> int:
         print(f"vectors read live: {vectors.read_live}", flush=True)
     clean = all(counts["misses"] == 0 and counts["mismatches"] == 0 and counts["errors"] == 0 and counts["whole"] for counts in totals.values())
     print("parity" if clean else "NOT at parity", flush=True)
+    if contracts:
+        clean = clean and sum(c.get("audited", 0) for c in totals.values()) == len(contracts)
+        clean = clean and not any(c.get("audit_failures", 0) for c in totals.values())
     return 0 if clean else 1
 
 
