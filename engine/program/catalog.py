@@ -13,7 +13,8 @@ from engine.program.names import ANYWHERE, ENDS, EQ, FIRST, GE, GT, LE, LT, NE, 
 from engine.program.semantics import cell_day, cell_fold, cell_number, cell_text, cell_written, duration_numbers, fold, is_filled
 from engine.sheet.compiler import SECTION_MARK
 from engine.sheet.model import Cell, Column, Context, Line, SheetModel, Table
-from engine.sheet.names import LABEL, NOTE, PRINTED_ROLES, RECORD, S_KEY_STATED, V_DATE, V_NUMBER, V_PERIOD, V_TEXT
+from engine.sheet.names import F_PERCENT, LABEL, NOTE, PRINTED_ROLES, RECORD, S_KEY_STATED, V_DATE, V_NUMBER, V_PERIOD, V_TEXT
+from engine.sheet.values import parse_number
 
 KIND_TABLE = "table"
 KIND_FAMILY = "family"
@@ -97,6 +98,26 @@ class CatalogTable:
                 if position in periods or (cell.row, cell.col) in sources:
                     out.add((position, i))
         return frozenset(out)
+
+    def percent_written(self, position: int, value: float) -> str | None:
+        """How a column of percents writes `value`, where the sheet writes it one way on every line that holds it and
+        that writing reads back as exactly the value ("25%" for 0.25): what a condition on the column shows. None
+        elsewhere, and the number's canonical decimal is shown (semantics.number_text): a writing the sheet rounded
+        ("33%" for 0.3333...) or wrote two ways would show another number than the one compared."""
+        if position < 0 or position >= len(self.columns) or self.columns[position].format_kind != F_PERCENT:
+            return None
+        ways = self.__dict__.setdefault("_percents_written", {})
+        if position not in ways:
+            held: dict[float, str | None] = {}
+            for line, number in zip(self.lines, self.numbers[position]):
+                cell = line.cells.get(position)
+                text = " ".join(cell.raw.split()) if cell is not None and isinstance(cell.raw, str) else None
+                if number is not None:
+                    held[number] = text if held.setdefault(number, text) == text else None
+            ways[position] = held
+        text = ways[position].get(value)
+        read = parse_number(text) if text else None
+        return text if read is not None and read.percent and read.value == value else None
 
     def column_name(self, position: int) -> str:
         return SECTION_NAME if position == SECTION else self.table.columns[position].name

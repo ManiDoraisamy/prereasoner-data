@@ -4115,6 +4115,26 @@ def test_a_contains_coordinate_is_read_by_one_parser():
     assert contains_parts("value:t0.3=ees") is None and contains_parts("contains") is None
 
 
+def test_a_conditions_number_is_one_exact_decimal_and_a_percent_as_the_sheet_writes_it():
+    """A condition's number in the read-as line, which the choice's options carry (closed.py), and in the formula is its
+    one exact decimal: "{:g}" wrote the permit 30,308,047 as 3.0308e+07 and 1,234,567.5 as 1.23457e+06 (2026-12-20).
+    A column of percents shows a value as the sheet writes it only where it writes it one way and that writing reads
+    back as the value: 25% written "25%" and "25.0%" shows the decimal, as does a percent column's plain decimal."""
+    rows = [["Permit", "Prob", "Rate", "Amount"], [30308047, "25%", "0.3333", -2.5], [11, "33.33%", "12.5%", 1234567.5], [12, "25.0%", "50%", 7]]
+    catalog, table, tables = _setup(rows)
+    col = lambda p: Col(table.id, p)
+    said = lambda *where: read_as(Agg(COUNT, None, table.id, where), catalog).split(" where ", 1)[1]
+    assert said(Equals(col(0), 30308047.0)) == 'Permit is "30308047"'
+    assert said(Compare(col(3), GT, 1234567.5)) == "Amount is above 1234567.5"
+    assert said(Between(col(3), -2.5, 30308047.0)) == "Amount is between -2.5 and 30308047"
+    assert said(NotEquals(col(3), -2.5)) == 'Amount is other than "-2.5"'
+    assert said(Equals(col(1), 0.3333)) == 'Prob is "33.33%"'
+    assert said(Equals(col(1), 0.25)) == 'Prob is "0.25"', "written two ways"
+    assert said(Equals(col(2), 0.3333)) == 'Rate is "0.3333"', "a percent column's plain decimal"
+    assert said(OneOf(col(2), (0.125, 0.5))) == 'Rate is "12.5%" or "50%"'
+    assert formula(Agg(COUNT, None, table.id, (Between(col(3), -2.5, 30308047.0),)), tables) == "=COUNTIFS('Sheet1'!D2:D4,\">=-2.5\",'Sheet1'!D2:D4,\"<=30308047\")"
+
+
 TESTS = [
     test_one_group_reading_two_figures_rest_on_counts_once,
     test_a_question_reads_its_conditions_once_not_at_each_of_its_frames,
@@ -4133,6 +4153,7 @@ TESTS = [
     test_scores_come_in_as_data_and_nothing_else_moves_the_list, test_contributions_are_named_and_sum_to_the_score, test_intervention_a_named_coordinate_moves_the_score_by_its_weight, test_policy_prunes_values_only_where_it_says, test_conditions_stay_on_distinct_columns,
     test_a_value_of_a_few_valued_number_column_is_named, test_a_number_condition_may_be_an_equality, test_a_breakdown_gives_a_figure_for_each_group, test_amounts_in_several_currencies_are_given_per_currency, test_a_column_stating_its_currency_is_not_split_by_currency, test_a_rate_column_gives_a_percent_share_of_a_measure, test_a_share_of_lines_counts_both_sides, test_a_date_key_breaks_down_by_its_month, test_a_period_of_whole_years_tests_a_column_of_year_numbers, test_a_number_compares_with_the_line_a_value_names, test_lines_listed_before_or_after_the_line_a_value_names, test_a_rank_of_two_conditions_takes_no_line_before_or_after, test_the_decoder_breaks_down_only_when_the_reading_names_a_breakdown, test_times_read_as_numbers_in_the_sheet_and_the_question, test_a_number_compared_with_times_is_offered_in_their_seconds, test_an_ordinal_is_not_a_stated_number, test_zeros_alone_in_a_question_state_no_amount, test_words_alone_read_a_question, test_verifier_shape_and_type_evidence, test_printed_total_ties_only_under_its_exact_conditions, test_verifier_runs_the_top_programs_and_never_raises, test_a_code_python_reads_as_infinite_is_text_to_the_verifier, test_read_as_in_the_sheets_own_words,
     test_cells_are_the_exact_addresses_used, test_formula_a_user_can_check, test_explain_carries_the_named_contributions,
+    test_a_conditions_number_is_one_exact_decimal_and_a_percent_as_the_sheet_writes_it,
 ]
 
 # These load bge-m3's backbone (Option 2's stack): Option 1's image and the public CI's hermetic environment install no

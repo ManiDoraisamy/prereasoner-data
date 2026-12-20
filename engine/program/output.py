@@ -71,9 +71,11 @@ def _headers(catalog: Catalog, columns) -> tuple[str, ...]:
 
 def _number_words(catalog: Catalog, column: Col, number: float) -> str:
     """A number a condition compares with, as its column writes it: a column of times as a time ("5:00", "1:02:05"),
-    the seconds it counts in; any other as the number."""
+    the seconds it counts in; any other as the number's one exact decimal (number_text), never rounded or in exponent
+    form: "{:g}" wrote 30,308,047 as 3.0308e+07 and 1,234,567.5 as 1.23457e+06, in the read-as line and the options
+    the choice reads (2026-12-20)."""
     if column.position not in catalog.table(column.table).durations or number < 0:
-        return f"{number:g}"
+        return number_text(number)
     hours, rest = divmod(number, 3600)
     minutes, seconds = divmod(rest, 60)
     tail = f"{seconds:05.2f}".rstrip("0").rstrip(".") if seconds % 1 else f"{int(seconds):02d}"
@@ -83,8 +85,10 @@ def _number_words(catalog: Catalog, column: Col, number: float) -> str:
 
 
 def _value_words(catalog: Catalog, column: Col, value: str | float) -> str:
+    """A value a condition names: a number as a column of percents writes it where that writing reads back as the
+    value (CatalogTable.percent_written), else its one exact decimal; a text as the sheet spells it."""
     if isinstance(value, (int, float)):
-        return f"{value:g}"
+        return catalog.table(column.table).percent_written(column.position, value) or number_text(value)
     words = catalog.table(column.table).spelling.get(column.position, {})
     return words.get(fold(value), str(value))
 
