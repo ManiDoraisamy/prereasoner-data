@@ -232,4 +232,16 @@ for (const kind of ['escapes', 'multibyte']) {
     else assert.equal(host.requestBody(sent), JSON.stringify(sent), `${kind}, ${over}`);
   }
 }
-console.log('Excel workbook reader and shared metadata: 36 checks passed');
+// Section 25, K4 (2026-12-20): the workbook's upload goes gzip-compressed (upload-limits.js syncBody), measured
+// expanded against syncBytes before anything is compressed, and compressed against requestBytes; the bytes it posts
+// expand to the JSON it measured.
+{
+  const {gunzipSync} = createRequire(import.meta.url)('node:zlib');
+  const sent = await host.syncRequest(plain);
+  assert.equal(sent.headers['Content-Encoding'], 'gzip');
+  assert(sent.body.byteLength < limit / 100, 'sixteen megabytes of one line repeated travel small');
+  assert.equal(gunzipSync(sent.body).toString('utf8'), JSON.stringify(plain));
+  await assert.rejects(host.syncRequest(doubled), /larger than one upload holds \(30 MB\)/);
+  assert.equal(globalThis.UPLOAD_LIMITS.syncBytes, limit, 'gzip raises no limit before Cloud Run measures it');
+}
+console.log('Excel workbook reader and shared metadata: 41 checks passed');

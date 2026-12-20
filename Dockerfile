@@ -104,6 +104,8 @@ COPY LICENSE THIRD_PARTY.md /licenses/
 # engine/ includes engine/data/* when the weights exist locally; in a fresh clone only
 # the small committed artifacts (the mark's and the scale's JSON, the heads' for bge-m3's bundle, word_*.json) come along.
 COPY engine/ /app/engine/
+# The upload limits' one definition, which engine/request_validation.py reads; the page and the add-ons load it too.
+COPY web/public/lib/upload-limits.js /app/web/public/lib/upload-limits.js
 
 # regress/ = the pre-deploy regression gate (regress.run_regression). Shipped in the image so cloudbuild
 # can run the OFFLINE tier against the real weights right after build (no Postgres needed) — see cloudbuild.yaml.

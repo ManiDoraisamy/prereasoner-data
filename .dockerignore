@@ -33,6 +33,12 @@ docs
 infra
 tests
 training
-web
+# web/ but the upload limits' one definition, which engine/request_validation.py reads at import (both images)
+web/*
+!web/public
+web/public/*
+!web/public/lib
+web/public/lib/*
+!web/public/lib/upload-limits.js
 **/__pycache__
 **/*.pyc

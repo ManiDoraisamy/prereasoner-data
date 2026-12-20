@@ -187,7 +187,8 @@ exact tier follow-up is covered by `tests.test_orchestrator`.
 The candidate upload UI limits CSV/text files to 30 MiB, workbooks to 16 MiB and worksheets to 1,000
 columns. A workbook's 1,000,000 cells and one request's body (30 MiB, `MAX_REQUEST_BYTES`, the tables' characters
 since 2026-12-17) bound a worksheet's rows and a table's characters (no limit of their own since 2026-12-16). These are independent of execution routing and the 500-row display
-preview. `web/public/lib/upload-limits.js` is shared by the reader and worker. A failed upload leaves the
+preview. `web/public/lib/upload-limits.js` is the limits' one definition, read by the reader and worker, the Excel task
+pane, the engine and the chat service, and given by the Sheets sidebar to the add-on's script. A failed upload leaves the
 previous inputs intact but blocks Ask until a successful retry; partial batches are never submitted.
 
 Binary eval fixtures pass through `tests/workbook_fixture.js`, which executes the same worker as Chrome.

@@ -746,11 +746,49 @@ def test_the_chat_image_answers_on_its_own_files():
             shutil.copy2(ROOT / source, Path(folder) / source)
         for package in ("mcp_server", "orchestrator"):
             shutil.copytree(ROOT / package, Path(folder) / package, ignore=shutil.ignore_patterns("__pycache__"))
+        for line in dockerfile.splitlines():                  # the image's other files: the upload limits' definition
+            other = re.fullmatch(r"COPY (web/\S+) /app/(\S+)", line)
+            if other:
+                assert other[1] == other[2], line
+                (Path(folder) / other[1]).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ROOT / other[1], Path(folder) / other[1])
         environment = {name: value for name, value in os.environ.items() if name != "PYTHONPATH"}
         result = subprocess.run([sys.executable, "-c", probe], cwd=folder, env=environment, capture_output=True,
                                 text=True, timeout=300)
     assert result.returncode == 0, f"the chat image's own files fail: {result.stderr[-1500:]}"
     assert result.stdout.strip().splitlines()[-1] == "940.75 USD", result.stdout[-500:]
+
+
+def test_both_images_carry_the_upload_limits_and_no_other_page_file():
+    """Section 25, K4 (2026-12-20): engine/request_validation.py reads the upload limits' one definition,
+    web/public/lib/upload-limits.js, at import, so an image without it does not start. .dockerignore left all of web/
+    out and the chat's build context held none of it: both images' COPY of it would have failed in Cloud Build. The
+    ignore file keeps that one file of web/ and nothing else (read as Docker reads it: the last pattern a path or one of
+    its folders matches decides), and both contexts hold it."""
+    import fnmatch
+
+    from deploy.gcp.build_context import target_allowlist
+    patterns = [line.strip() for line in _text(".dockerignore").splitlines() if line.strip() and not line.startswith("#")]
+
+    def ignored(path):
+        out = False
+        parts = path.split("/")
+        for pattern in patterns:
+            negated, glob = pattern.startswith("!"), pattern.lstrip("!")
+            if any(fnmatch.fnmatchcase("/".join(parts[:end]), glob) for end in range(1, len(parts) + 1)):
+                out = not negated
+        return out
+
+    assert not ignored("web/public/lib/upload-limits.js")
+    for other in ("web/public/index.html", "web/public/lib/workbook.js", "web/public/office/sheets/sidebar.js",
+                  "web/tests/early_sync.test.js", "web/firebase.json", "tests/test_release.py", "training/archive.py"):
+        assert ignored(other), other
+    assert not ignored("engine/request_validation.py") and not ignored("orchestrator/server.py")
+    for target in ("release", "chat"):
+        listed = target_allowlist(target)
+        assert "web/public/lib/upload-limits.js" in listed or "web" in listed, target
+    for image in ("Dockerfile", "Dockerfile.orchestrator"):
+        assert "COPY web/public/lib/upload-limits.js /app/web/public/lib/upload-limits.js" in _text(image).splitlines(), image
 
 
 def test_uninstall_actually_removes_the_billable_deployment():
@@ -1044,6 +1082,7 @@ TESTS = [
     test_the_builds_gates_read_own_data_questions_with_the_engines_key,
     test_chat_image_copy_list_and_build_context_agree,
     test_the_chat_image_answers_on_its_own_files,
+    test_both_images_carry_the_upload_limits_and_no_other_page_file,
     test_community_install_provisions_an_auth_provider_it_can_actually_enable,
     test_uninstall_actually_removes_the_billable_deployment,
     test_seed_restore_builds_the_vector_index_in_memory,

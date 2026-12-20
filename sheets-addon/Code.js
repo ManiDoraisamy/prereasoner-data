@@ -14,16 +14,23 @@ var PREREASONER_API_URL = 'https://chat.prereasoner.com';
 var ADDON_NAME = 'Prereasoner';
 var FIREBASE_API_KEY = 'AIzaSyAC_Kiqj3lqd52ufpqYDAO17G6T7wfBd9Q';
 var FIREBASE_TOKEN_URL = 'https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=' + FIREBASE_API_KEY;
-// The upload's worksheet limits (web/public/lib/upload-limits.js; tests pin this copy to it), checked
-// before any cell is read, plus a cell cap that bounds what one sidebar call reads and sends. A tab's rows have no
-// limit of their own: the cells bound them (2026-12-16).
-var GRID_LIMITS = {sheets: 8, columns: 1000, cells: 1000000};
-// The most one execution reads of a tab past those limits to find out whether what it holds fits them.
-var TRIM_READ_CELLS = 2000000;
-var REQUEST_LIMITS = {questionChars: 20000, historyItems: 24, historyChars: 80000};
-// The most one request's body holds, in bytes, as the service measures it (web/public/lib/upload-limits.js
-// requestBytes, the engine's MAX_REQUEST_BYTES; tests pin this copy to it).
-var REQUEST_BYTES = 30 * 1024 * 1024;
+// The upload limits: their one definition is web/public/lib/upload-limits.js, which this script cannot load, and the
+// sidebar that loads it gives it to each call that reads or sends the sheet (sidebar.js callServer), set here for the
+// call's execution (limits_). A worksheet's limits are checked before any cell is read; the cells also bound what one
+// call reads and sends, and a tab's rows have no limit of their own (2026-12-16). Until 2026-12-20 this script held
+// copies that tests kept equal to the engine's (section 25, K4).
+var LIMITS = null;
+function limits_(request) {
+  var given = request && request.limits;
+  var named = ['sheets', 'columns', 'cells', 'requestBytes', 'syncBytes', 'questionChars', 'historyItems', 'historyChars'];
+  if (!given || named.some(function(key) { return !(typeof given[key] === 'number' && given[key] > 0); })) {
+    throw new Error('This copy of Prereasoner is out of date. Close and reopen the sidebar, and try again later if it still fails.');
+  }
+  LIMITS = given;
+  return LIMITS;
+}
+// The most one execution reads of a tab past those limits to find out whether what it holds fits them: twice the cells.
+function trimReadCells_() { return 2 * LIMITS.cells; }
 // The strings Sheets returns for a cell whose formula failed.
 var SHEETS_ERRORS = /^#(?:NULL!|DIV\/0!|VALUE!|REF!|NAME\?|NUM!|N\/A|ERROR!)$/;
 var DAY_MS = 86400000;
@@ -74,7 +81,8 @@ function listPreviousConversations() {
 // this script uploads a sheet once and asks by its hash (the sidebar deploys before a script version is
 // published, and keeps the older calls for an older script). The cells come tab by tab (getWorkbookTab): read here,
 // in one execution, a six-tab workbook held up the token and the first question for 1:50 (2026-10-30).
-function getSidebarContext() {
+function getSidebarContext(request) {
+  limits_(request);
   var spreadsheet = activeSpreadsheet_();
   var plan = workbookPlan_(spreadsheet);
   return {
@@ -92,6 +100,7 @@ function getSidebarContext() {
 
 // Fast metadata lane; the full cell read and conversation restoration run independently.
 function getWorkbookSchema(request) {
+  limits_(request);
   var spreadsheet = activeSpreadsheet_();
   var active = spreadsheet.getActiveSheet().getName();
   var visible = dataTabs_(spreadsheet);
@@ -99,7 +108,7 @@ function getWorkbookSchema(request) {
   // Visible, populated tabs only (the privacy page's promise): hidden tabs' names and headers went to
   // the suggestion service when the sidebar opened (2026-10-04).
   var schemas = visible.map(function(sheet) {
-    var width = Math.min(sheet.getLastColumn(), GRID_LIMITS.columns);
+    var width = Math.min(sheet.getLastColumn(), LIMITS.columns);
     var headers = width ? sheet.getRange(1, 1, 1, width).getValues()[0] : [];
     var reliable = headers.length && headers.every(function(value) { return typeof value === 'string' && value.trim(); });
     if (reliable && headers.some(function(label) {
@@ -123,10 +132,12 @@ function getPrereasonerSuggestions(schema) {
 // Called before each question, so a changed sheet is noticed: which tabs to read, then each one (the sidebar
 // reads several at once, each in its own execution).
 function getWorkbookPlan(request) {
+  limits_(request);
   return workbookPlan_(activeSpreadsheet_(), request && request.scope);
 }
 
 function getWorkbookTab(request) {
+  limits_(request);
   var spreadsheet = activeSpreadsheet_();
   var name = String((request && request.name) || '');
   var sheet = dataTabs_(spreadsheet).filter(function(candidate) { return candidate.getName() === name; })[0];
@@ -152,6 +163,7 @@ function restorePrereasonerSheetConversation() {
 
 function savePrereasonerSheetConversation(request) {
   request = request || {};
+  limits_(request);
   var conversationId = conversationId_(request.conversationId);
   if (!conversationId) throw new Error('The conversation expired. Start a new conversation and try again.');
   if (!request.state || typeof request.state !== 'object' || Array.isArray(request.state)) {
@@ -173,12 +185,13 @@ function clearPrereasonerSheetConversation() {
 // stored sheet by its hash instead of sending every cell again (2026-10-02).
 function syncPrereasonerConversation(request) {
   request = request || {};
+  limits_(request);
   var conversationId = request.conversationId ? conversationId_(request.conversationId) : '';
   if (request.conversationId && !conversationId) {
     throw new Error('The conversation expired. Start a new conversation and try again.');
   }
   var body = apiRequest_('post', '/api/conversation/sync',
-    {id: conversationId, question: String(request.question || '').slice(0, REQUEST_LIMITS.questionChars),
+    {id: conversationId, question: String(request.question || '').slice(0, LIMITS.questionChars),
      tables: requestTables_(request)},
     'Prereasoner could not sync this spreadsheet.');
   return {changed: !!body.changed, conversationId: body.conversation_id || conversationId,
@@ -187,10 +200,11 @@ function syncPrereasonerConversation(request) {
 
 function askPrereasoner(request) {
   request = request || {};
+  limits_(request);
   var question = String(request.question || '').trim();
   if (!question) throw new Error('Enter a question about this spreadsheet.');
-  if (question.length > REQUEST_LIMITS.questionChars) {
-    throw new Error('Questions must be ' + REQUEST_LIMITS.questionChars + ' characters or fewer.');
+  if (question.length > LIMITS.questionChars) {
+    throw new Error('Questions must be ' + LIMITS.questionChars + ' characters or fewer.');
   }
   var sourceHash = String(request.sourceHash || '');
   if (!/^[0-9a-f]{64}$/.test(sourceHash)) throw new Error('Send the sheet to Prereasoner before asking.');
@@ -243,7 +257,7 @@ function conversationId_(value) {
 // Tables the sidebar made with the upload importer: [{name, data, source}], within the request limits.
 function requestTables_(request) {
   var tables = request && request.tables;
-  if (!Array.isArray(tables) || !tables.length || tables.length > GRID_LIMITS.sheets) {
+  if (!Array.isArray(tables) || !tables.length || tables.length > LIMITS.sheets) {
     throw new Error('The spreadsheet could not be read. Close and reopen Prereasoner.');
   }
   return tables.map(function(table) {
@@ -297,12 +311,12 @@ function withinOneRead_(sheets) {
   var tabs = [], leftOut = [], cells = 0;
   sheets.forEach(function(sheet) {
     var rows = sheet.getLastRow(), columns = sheet.getLastColumn();
-    if (tabs.length >= GRID_LIMITS.sheets) {
-      leftOut.push({name: sheet.getName(), reason: 'one read holds ' + GRID_LIMITS.sheets + ' tabs'});
+    if (tabs.length >= LIMITS.sheets) {
+      leftOut.push({name: sheet.getName(), reason: 'one read holds ' + LIMITS.sheets + ' tabs'});
     } else if (overLimit_(rows, columns)) {
       tabs.push(sheet.getName());
-    } else if (cells + tabCells_(rows, columns) > GRID_LIMITS.cells) {
-      leftOut.push({name: sheet.getName(), reason: 'one read holds ' + grouped_(GRID_LIMITS.cells) + ' cells'});
+    } else if (cells + tabCells_(rows, columns) > LIMITS.cells) {
+      leftOut.push({name: sheet.getName(), reason: 'one read holds ' + grouped_(LIMITS.cells) + ' cells'});
     } else {
       cells += tabCells_(rows, columns);
       tabs.push(sheet.getName());
@@ -313,8 +327,8 @@ function withinOneRead_(sheets) {
 
 // Which worksheet limit a tab of this size is past, in the words the sidebar tells the user; '' when none.
 function overLimit_(rows, columns) {
-  if (columns > GRID_LIMITS.columns) return 'it has more than ' + grouped_(GRID_LIMITS.columns) + ' columns';
-  if (tabCells_(rows, columns) > GRID_LIMITS.cells) return 'it has more than ' + grouped_(GRID_LIMITS.cells) + ' cells';
+  if (columns > LIMITS.columns) return 'it has more than ' + grouped_(LIMITS.columns) + ' columns';
+  if (tabCells_(rows, columns) > LIMITS.cells) return 'it has more than ' + grouped_(LIMITS.cells) + ' cells';
   return '';
 }
 
@@ -334,7 +348,7 @@ function readTrimmed_(sheet, timeZone) {
     var columns = filledColumns_(sheet, height);
     if (!columns) return over;
     var width = columns.reduce(function(sum, run) { return sum + run[1] - run[0] + 1; }, 0);
-    return height * width > TRIM_READ_CELLS ? over : readTab_(sheet, timeZone, columns);
+    return height * width > trimReadCells_() ? over : readTab_(sheet, timeZone, columns);
   } catch (error) {
     return over;
   }
@@ -345,7 +359,7 @@ function readTrimmed_(sheet, timeZone) {
 function filledColumns_(sheet, height) {
   var runs = [], filled = 0;
   function walk(first, last) {
-    if (filled > GRID_LIMITS.columns || sheet.getRange(1, first, height, last - first + 1).isBlank()) return;
+    if (filled > LIMITS.columns || sheet.getRange(1, first, height, last - first + 1).isBlank()) return;
     if (first < last) {
       var middle = Math.floor((first + last) / 2);
       walk(first, middle);
@@ -358,7 +372,7 @@ function filledColumns_(sheet, height) {
     else runs.push([first, first]);
   }
   walk(1, sheet.getLastColumn());
-  return filled > GRID_LIMITS.columns ? null : runs;
+  return filled > LIMITS.columns ? null : runs;
 }
 
 // One tab as a cell grid: values, number formats, failed formulas and merged ranges. `columns`: the runs a tab past the
@@ -555,10 +569,26 @@ function fetchJson_(url, method, payload, failure, answered) {
     options.contentType = 'application/json';
     options.payload = JSON.stringify(payload);
     // Measured as it is sent, before it is sent: a sheet's CSV can double once escaped (the eleventh outside review,
-    // 2026-12-17: 16.0 MB of CSV holding backslashes went out as 32.0 MB). A character is at most three bytes.
-    if (options.payload.length * 3 > REQUEST_BYTES && Utilities.newBlob(options.payload).getBytes().length > REQUEST_BYTES) {
-      throw new Error('The spreadsheet is larger than one upload holds (' + REQUEST_BYTES / 1048576 +
-        ' MB); remove a tab or some of its rows.');
+    // 2026-12-17: 16.0 MB of CSV holding backslashes went out as 32.0 MB). A character is at most three bytes. A call
+    // that sends no sheet carries no limits (getPrereasonerSuggestions), and the service bounds its small body.
+    var sync = /\/api\/conversation\/sync$/.test(url);
+    var most = LIMITS ? (sync ? LIMITS.syncBytes : LIMITS.requestBytes) : 0;
+    var tooLarge = function(limit) {
+      return new Error('The spreadsheet is larger than one upload holds (' + limit / 1048576 + ' MB); remove a tab or some of its rows.');
+    };
+    if (most && options.payload.length * 3 > Math.min(most, LIMITS.requestBytes)) {
+      var plain = Utilities.newBlob(options.payload);
+      var bytes = plain.getBytes().length;
+      if (bytes > most) throw tooLarge(most);
+      // The sheets upload alone may travel gzip-compressed (the engine expands it within syncBytes): here only when its
+      // body is past what one request carries, which it cannot be while syncBytes and requestBytes are equal, since
+      // an Apps Script upload with Content-Encoding is not yet measured on a host.
+      if (bytes > LIMITS.requestBytes) {
+        var packed = Utilities.gzip(plain).getBytes();
+        if (packed.length > LIMITS.requestBytes) throw tooLarge(LIMITS.requestBytes);
+        options.headers['Content-Encoding'] = 'gzip';
+        options.payload = packed;
+      }
     }
   }
   var response;
@@ -616,12 +646,12 @@ function normalizeHistory_(history) {
   if (!Array.isArray(history)) return [];
   var clean = history.filter(function(item) {
     return item && (item.role === 'user' || item.role === 'assistant') && typeof item.content === 'string';
-  }).slice(-REQUEST_LIMITS.historyItems);
+  }).slice(-LIMITS.historyItems);
   var kept = [];
   var chars = 0;
   for (var i = clean.length - 1; i >= 0; i--) {
-    var content = clean[i].content.slice(0, REQUEST_LIMITS.questionChars);
-    if (chars + content.length > REQUEST_LIMITS.historyChars) break;
+    var content = clean[i].content.slice(0, LIMITS.questionChars);
+    if (chars + content.length > LIMITS.historyChars) break;
     kept.unshift({role: clean[i].role, content: content});
     chars += content.length;
   }

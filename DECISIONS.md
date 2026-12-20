@@ -5,6 +5,33 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## Large files: one limit definition, a gzip upload, one CSV reading, one preparation (section 25, K4, 2026-12-20)
+
+The upload limits were held three times: `engine/request_validation.py`, `web/public/lib/upload-limits.js` and the
+Sheets add-on's `sheets-addon/Code.js` (`GRID_LIMITS`, `REQUEST_LIMITS`, `REQUEST_BYTES`), kept equal by tests.
+`upload-limits.js` is now the one definition: the engine and the chat service read the JSON between its marks at import
+(both images copy the file beside `engine/`; an image without it fails its start), the page, its worker and the Excel
+task pane load it, and the Sheets sidebar gives it to each call into the script (`sidebar.js` `callServer`, `Code.js`
+`limits_`), since Apps Script loads no file of the page's. A sidebar opened before the script changed is refused in words
+("close and reopen the sidebar"), so the hosted sidebar is released before the script's version. reason.html and
+knowledge.html, which upload the sheets, loaded no limits until now: their uploads went unmeasured.
+
+A sheets upload (`POST /api/conversation/sync`) alone travels gzip-compressed where the client compresses
+(`syncBody`: the page, the Excel pane and the sidebar; the script only past one body, which it cannot be while the two
+limits are equal). The chat service passes it on as it came; the engine reads it in pieces and expands it no further
+than `MAX_SYNC_BYTES` (413 once past), refuses a second member, a cut or corrupt body (400) and an encoded body on any
+other route (415). Each sheet's CSV is read once (`engine/tables.py` `read_csv`): its cells and columns are counted on that
+reading before any row is built and before anything is stored (`engine/server.py` `_sheet_readings`, 413), and its
+rows, grid and shape come from it; `upload_limit_error`, which counted the built tables, is deleted. A workbook past
+the preparation cache was prepared again by every request that had waited on its preparation, and again within one
+request; the waiters now read the preparation they waited on, and a request holds the one it read
+(`engine/prepared.py` `prepared_workbook`).
+
+The numbers do not move: 1,000,000 cells and 30 MiB a body (`syncBytes` equal to `requestBytes`) until Cloud Run
+measures large files (each cold and warm, two copies at once, two different ones at once inside an instance's 8 GiB,
+time to the first answer inside the clients' deadlines). If two different large preparations do not fit, one large
+preparation runs at a time per instance, by measured bytes, with small requests never queued behind it.
+
 ## A client acts on the store's copy of the sheets unless the person edited there (2026-12-17)
 
 **Decision.** Every copy of a conversation's sheets a client holds is the store's until the person edits it there, and

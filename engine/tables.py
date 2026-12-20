@@ -139,12 +139,43 @@ def _unquote(s):
     return s
 
 
-def parse_rows(text):
-    text = (text or "").strip()
-    g = list(_csv.reader(io.StringIO(text), skipinitialspace=True))
+def read_csv(csv_text):
+    """The one reading of an uploaded sheet's CSV, from which its planner rows (parse_rows), its grid (table_grid) and
+    its shape (csv_shape) are all taken: a sheet's CSV was read two or three times over (section 25, K4, 2026-12-20)."""
+    return list(_csv.reader(io.StringIO(csv_text or ""), skipinitialspace=True))
+
+
+def _row_reading(text, cells):
+    """The CSV as parse_rows reads it: the text stripped of its whitespace at either end. ``cells``, the text's own
+    reading (read_csv), is that reading when the text opens with no whitespace: stripping its end changes only its
+    last field's trailing whitespace, which every reader of a value strips (_unquote), and adds no line that holds a
+    value. A text that opens with whitespace (a blank first line, an indented first cell) is read stripped."""
+    text = text or ""
+    if cells is not None and not text[:1].isspace():
+        return cells
+    return list(_csv.reader(io.StringIO(text.strip()), skipinitialspace=True))
+
+
+def _row_width(g):
+    return max((index+1 for row in g for index, value in enumerate(row) if value.strip()), default=0)
+
+
+def csv_shape(text, cells=None):
+    """(columns, data rows) of the table csv_table builds from a CSV, counted without building a row: what
+    the built table's columns and rows would be (engine/request_validation.py upload_shape_error). A sheet with no
+    data row builds no columns."""
+    g = _row_reading(text, cells)
+    width = _row_width(g) if g else 0
+    rows = sum(1 for r in g[1:] if any((c or "").strip() for c in r)) if width else 0
+    return (width, rows) if rows else (0, 0)
+
+
+def parse_rows(text, cells=None):
+    """A CSV's planner rows, keyed by its canonical header; ``cells``, the CSV's reading (read_csv), when read."""
+    g = _row_reading(text, cells)
     if len(g) < 1:
         return []
-    width = max((index+1 for row in g for index, value in enumerate(row) if value.strip()), default=0)
+    width = _row_width(g)
     if not width:
         return []
     original = g[0][:width]
@@ -197,7 +228,7 @@ def _line_indents(csv_text, cells, imported):
     return out
 
 
-def table_grid(name, csv_text=None, header=None, rows=None, imported=None):
+def table_grid(name, csv_text=None, header=None, rows=None, imported=None, cells=None):
     """The sheet the own-data path reads for one request table (engine/program/answer.py), as the sheet compiler's wire
     form of a tab (engine/sheet/payload.py), named as the table is: {"name", "rows"}. A table's own rows are not it:
     parse_rows drops blank rows and canonicalizes the header, which destroys the structure the compiler reads.
@@ -212,10 +243,11 @@ def table_grid(name, csv_text=None, header=None, rows=None, imported=None):
     ``rows``: a saved reference, an enrichment table, a Spider database table, a host's rows): its header as written and
     its rows, each text cell as ``sheet_cell`` gives it: what ``normalize_tables`` gives a table that carries no grid. A
     unit the conversation states for a column (dataset semantics) rides on the grid as its "units"
-    (engine/sheet/payload.py), never as a column the reading sees."""
+    (engine/sheet/payload.py), never as a column the reading sees. ``cells``: the CSV's reading (read_csv), when read."""
     if csv_text is None:
         return {"name": str(name), "rows": [list(header), *[[sheet_cell(cell) for cell in row] for row in rows]]}
-    cells = list(_csv.reader(io.StringIO(csv_text or ""), skipinitialspace=True))
+    if cells is None:
+        cells = read_csv(csv_text)
     width = max((index + 1 for row in cells for index, value in enumerate(row) if value.strip()), default=0)
     grid = [[sheet_cell(_unquote(value)) for value in row[:width]] for row in cells]
     indents = _line_indents(csv_text or "", cells, imported)
@@ -235,11 +267,14 @@ def table_grid(name, csv_text=None, header=None, rows=None, imported=None):
     return {"name": str(name), "rows": grid, "rowIndents": [[at + over, indent] for at, indent in sorted(indents.items())]}
 
 
-def csv_table(csv_text, name):
-    rows = parse_rows(csv_text)
+def csv_table(csv_text, name, cells=None):
+    """An uploaded sheet's planner table and its grid, from one reading of its CSV (``cells``, read_csv, when read)."""
+    if cells is None:
+        cells = read_csv(csv_text)
+    rows = parse_rows(csv_text, cells)
     cols = list(rows[0].keys()) if rows else []
     return {"name": name, "columns": cols, "rows": [[r.get(c) for c in cols] for r in rows],
-            "grid": table_grid(name, csv_text)}
+            "grid": table_grid(name, csv_text, cells=cells)}
 
 
 def table_from_rows(name, columns, rows):

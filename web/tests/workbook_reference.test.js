@@ -7,8 +7,9 @@ const path = require('path');
 
 const referenceSource = fs.readFileSync(
   path.join(__dirname, '..', 'public', 'lib', 'workbook-reference.js'), 'utf8');
-const conversationSource = fs.readFileSync(
-  path.join(__dirname, '..', 'public', 'lib', 'workbook-conversations.js'), 'utf8');
+// The upload limits load before the page's conversation code (reason.html), whose sync sends through their syncBody.
+const conversationSource = fs.readFileSync(path.join(__dirname, '..', 'public', 'lib', 'upload-limits.js'), 'utf8') + '\n'
+  + fs.readFileSync(path.join(__dirname, '..', 'public', 'lib', 'workbook-conversations.js'), 'utf8');
 const workbookSource = fs.readFileSync(
   path.join(__dirname, '..', 'public', 'lib', 'workbook.js'), 'utf8');
 const turnRendererSource = fs.readFileSync(

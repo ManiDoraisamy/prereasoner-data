@@ -64,14 +64,13 @@ async function settleUploadRecord(){
 // 2026-12-18). uploadedSource then merges the person's edit into the stored sheets (workbook.js mergeMovedSheets).
 async function syncSheets(token,cid,question,fingerprint){
   const last=uploadRecord(),base=cid&&last&&last.cid===cid&&last.sourceHash?last.sourceHash:'';
-  const body=JSON.stringify(Object.assign({id:cid||'',question:question||'',tables:SHEETS},base?{base_hash:base}:{}));
-  // one request's body (upload-limits.js requestBytes, the engine's MAX_REQUEST_BYTES): refused here, in words,
-  // before the engine refuses the whole body
-  const limit=globalThis.UPLOAD_LIMITS&&globalThis.UPLOAD_LIMITS.requestBytes;
-  if(limit&&new TextEncoder().encode(body).length>limit)
-    throw new Error('the sheets are larger than one upload holds ('+limit/1048576+' MB); remove a table or some of its rows');
+  // the body measured as sent (upload-limits.js syncBody: its bytes against syncBytes, gzip-compressed where the browser
+  // compresses, against requestBytes): refused here, in words, before the engine refuses the whole body
+  const {body,headers}=await globalThis.syncBody(
+    JSON.stringify(Object.assign({id:cid||'',question:question||'',tables:SHEETS},base?{base_hash:base}:{})),
+    limit=>new Error('the sheets are larger than one upload holds ('+limit/1048576+' MB); remove a table or some of its rows'));
   const r=await fetch(API_BASE+'/api/conversation/sync',{method:'POST',
-    headers:{'content-type':'application/json','Authorization':'Bearer '+token},
+    headers:Object.assign({'content-type':'application/json','Authorization':'Bearer '+token},headers),
     body});
   const j=await r.json().catch(()=>({}));
   if(r.status===409&&j.source_hash)throw Object.assign(new Error('The sheets changed again in another tab, on another '

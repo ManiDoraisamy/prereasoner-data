@@ -55,9 +55,14 @@
         // The sidebar deploys before a script version is published, so the script may not have a function yet. A failed
         // start-up once sent every question to one it no longer had, and "runner[name] is not a function" was the whole
         // reply on five real workbooks (2026-11-01).
+        // A call that reads or sends the sheet carries the upload limits (upload-limits.js, the one definition), which
+        // the script reads from it: Apps Script loads no file of the page's (sheets-addon/Code.js limits_).
+        var LIMITED = ['getSidebarContext', 'getWorkbookSchema', 'getWorkbookPlan', 'getWorkbookTab',
+          'syncPrereasonerConversation', 'askPrereasoner', 'savePrereasonerSheetConversation'];
         function callServer(name, arg) {
           return new Promise(function (resolve, reject) {
             var runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+            if (LIMITED.indexOf(name) >= 0) arg = Object.assign({}, arg, {limits: window.UPLOAD_LIMITS});
             if (typeof runner[name] !== 'function') {
               reject(new Error('This copy of Prereasoner is out of date. Close and reopen the sidebar, and try again later if it still fails.'));
             } else if (arg === undefined) {
@@ -595,10 +600,10 @@
         // Straight to the API with the sidebar's sign-in: through google.script.run and Apps Script, 9 MB took 45 s
         // on its way to an engine that stored it in 1.3 s (2026-10-30). A sidebar whose sign-in failed (a browser
         // that blocks the frame's storage) has no token, and the script uploads for it (Code.js fetchJson_ measures
-        // that body). The body is measured as it is posted, in UTF-8 bytes as the service measures it (upload-limits.js
-        // requestBytes, the engine's MAX_REQUEST_BYTES), and refused here, in words, before it is sent: a sheet's CSV
-        // can double once escaped (the eleventh outside review, 2026-12-17: 16.0 MB of CSV holding backslashes went
-        // out as 32.0 MB, refused by the service after the upload).
+        // that body). The body is measured as it is posted, in UTF-8 bytes as the service measures it, gzip-compressed
+        // where the browser compresses (upload-limits.js syncBody: syncBytes expanded, requestBytes as sent), and
+        // refused here, in words, before it is sent: a sheet's CSV can double once escaped (the eleventh outside
+        // review, 2026-12-17: 16.0 MB of CSV holding backslashes went out as 32.0 MB, refused by the service after the upload).
         async function uploadSheet(conversationId, question, tables) {
           var token = null;
           if (state.signedIn && window.__prereasonerLive && window.__prereasonerLive.idToken) {
@@ -608,17 +613,15 @@
             return callServer('syncPrereasonerConversation',
               {conversationId: conversationId, question: question, tables: tables});
           }
-          var payload = JSON.stringify({id: conversationId || '', question: question, tables: tables.map(function (table) {
+          var posted = await window.syncBody(JSON.stringify({id: conversationId || '', question: question, tables: tables.map(function (table) {
             return {name: table.name, data: table.data, source: table.source};
-          })});
-          var limit = window.UPLOAD_LIMITS && window.UPLOAD_LIMITS.requestBytes;
-          if (limit && new TextEncoder().encode(payload).length > limit) {
-            throw new Error('The spreadsheet is larger than one upload holds (' + limit / 1048576 +
+          })}), function (limit) {
+            return new Error('The spreadsheet is larger than one upload holds (' + limit / 1048576 +
               ' MB); remove a tab or some of its rows.');
-          }
+          });
           var response = await fetch(SYNC_URL, {method: 'POST',
-            headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + token},
-            body: payload});
+            headers: Object.assign({'Content-Type': 'application/json', Authorization: 'Bearer ' + token}, posted.headers),
+            body: posted.body});
           var body = await response.json().catch(function () { return {}; });
           if (!response.ok) throw new Error(body.error || 'Prereasoner could not sync this spreadsheet.');
           return {changed: !!body.changed, conversationId: body.conversation_id || conversationId,

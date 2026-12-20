@@ -5,6 +5,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const zlib = require('zlib');
 const { webcrypto } = require('crypto');
 
 const pub = path.join(__dirname, '..', 'public');
@@ -28,12 +29,15 @@ function page({ signedIn = true, sample = false } = {}) {
     API_BASE: 'https://engine.test', SS: { UPLOADED: 'pr_uploaded' },
     sessionStorage: { setItem: (k, v) => store.set(k, v), getItem: k => store.get(k) ?? null },
     window: { __uid: signedIn ? 'u1' : null, ensureToken: async () => 'token' },
+    CompressionStream, Blob, Response,
     fetch: async (url, init) => {
-      const body = JSON.parse(init.body);
-      sent.push({ url, body });
+      const gzip = init.headers['Content-Encoding'] === 'gzip';
+      const body = JSON.parse(gzip ? zlib.gunzipSync(init.body).toString('utf8') : init.body);
+      sent.push({ url, body, gzip });
       return { ok: true, status: 200, json: async () => ({ conversation_id: body.id || `c_${String(sent.length).padStart(32, '0')}`, source_hash: `h${sent.length}` }) };
     },
   });
+  vm.runInContext(fs.readFileSync(path.join(pub, 'lib', 'upload-limits.js'), 'utf8'), context);     // as the page loads it first
   vm.runInContext(source + `\nvar SHEETS=[{name:'orders',data:'a,b\\n1,2\\n'}], isSample=${sample};`, context);
   return { context, sent, store, run: code => vm.runInContext(code, context) };
 }
@@ -46,6 +50,7 @@ function page({ signedIn = true, sample = false } = {}) {
   assert.strictEqual(p.sent.length, 1);
   assert.strictEqual(p.sent[0].url, 'https://engine.test/api/conversation/sync');
   assert.strictEqual(p.sent[0].body.id, '');
+  assert.strictEqual(p.sent[0].gzip, true, 'the sheets go gzip-compressed (upload-limits.js syncBody)');
   assert.strictEqual(first.conversation_id, 'c_' + '1'.padStart(32, '0'));
   assert.deepStrictEqual(JSON.parse(p.store.get('pr_uploaded')).cid, first.conversation_id,
     'the reason page finds the upload recorded and does not send the sheets again');
@@ -151,14 +156,16 @@ function page({ signedIn = true, sample = false } = {}) {
   assert.strictEqual((await opened(false, keptTurns)).pr_turns_read, null, 'a read no merge ran is left to the reason page');
   assert.strictEqual((await opened(true, undefined)).pr_turns_read, null, 'a reply without the kept turns is left to the reason page');
 
-  // One request's body bounds an upload (upload-limits.js requestBytes, the engine's MAX_REQUEST_BYTES): a body past it
-  // is refused in words before it is sent, and one inside it is sent (B0, 2026-12-17).
+  // A sheets upload's expanded body is bounded (upload-limits.js syncBytes, the engine's MAX_SYNC_BYTES, equal to one
+  // request's body until Cloud Run measures more): a body past it is refused in words before it is sent, and one inside
+  // it is sent (B0, 2026-12-17).
   const limits = fs.readFileSync(path.join(pub, 'lib', 'upload-limits.js'), 'utf8');
   const shared = {};
   vm.runInNewContext(limits, { globalThis: shared, Object });
   assert.strictEqual(shared.UPLOAD_LIMITS.requestBytes, 30 * 1024 * 1024, 'the body the engine and the chat read');
+  assert.strictEqual(shared.UPLOAD_LIMITS.syncBytes, shared.UPLOAD_LIMITS.requestBytes, 'no limit raised before Cloud Run measures it');
   const bounded = page();
-  bounded.context.UPLOAD_LIMITS = { requestBytes: 120 };
+  bounded.context.UPLOAD_LIMITS = { requestBytes: 120, syncBytes: 120 };
   bounded.run(`SHEETS=[{name:'reviews',data:'r\\n${'x'.repeat(40)}\\n'}]`);
   await bounded.run(`syncSheets('token','','q','f')`);
   assert.strictEqual(bounded.sent.length, 1, 'a body inside the limit is sent');
@@ -172,7 +179,7 @@ function page({ signedIn = true, sample = false } = {}) {
     const special = kind === 'escapes' ? '\\"\n\u0001'.repeat(1 << 20) : 'é€😀'.repeat(1 << 20);
     const exact = page();
     exact.context.UPLOAD_LIMITS = shared.UPLOAD_LIMITS;
-    const limit = shared.UPLOAD_LIMITS.requestBytes, cells = pad => [{name: 'cells', data: 'cell\n' + special + '\n' + 'a'.repeat(pad)}];
+    const limit = shared.UPLOAD_LIMITS.syncBytes, cells = pad => [{name: 'cells', data: 'cell\n' + special + '\n' + 'a'.repeat(pad)}];
     const bytes = tables => Buffer.byteLength(JSON.stringify({id: '', question: 'q', tables}));
     const base = bytes(cells(0));
     for (const over of [-1, 0, 1]) {
@@ -184,6 +191,15 @@ function page({ signedIn = true, sample = false } = {}) {
       else await exact.run(`syncSheets('token','','q','f')`);
       assert.strictEqual(exact.sent.length - before, over > 0 ? 0 : 1, `${kind}, ${over} byte(s) from the limit`);
     }
+  }
+  // Every page that runs the sheets' sync loads the upload limits, whose syncBody it reads when it sends: reason.html and
+  // knowledge.html loaded none until 2026-12-20, so their uploads went unmeasured (section 25, K4).
+  for (const name of fs.readdirSync(pub).filter(file => file.endsWith('.html'))) {
+    const html = fs.readFileSync(path.join(pub, name), 'utf8');
+    const sync = html.search(/<script src="\/?lib\/workbook-conversations\.js/);
+    if (sync < 0) continue;
+    const limits = html.search(/<script src="\/?lib\/upload-limits\.js/);
+    assert(limits >= 0, `${name} loads the upload limits`);
   }
   console.log('early sync: passed');
 })().catch(error => { console.error(error); process.exit(1); });

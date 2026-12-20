@@ -95,12 +95,14 @@ from engine.request_limits import (
     RequestLease,
     SlidingWindowLimiter,
     allowed_origin,
+    body_encoding,
     read_json_object,
 )
 from engine.request_validation import (
     MAX_REQUEST_BYTES,
+    MAX_SYNC_BYTES,
     RequestValidationError,
-    upload_limit_error,
+    upload_shape_error,
     validate_base_hash,
     validate_reason_request,
     validate_tables,
@@ -108,7 +110,7 @@ from engine.request_validation import (
     validate_turn_record,
 )
 from engine.sheet_sessions import clear_sheet_session, restore_sheet_session, save_sheet_session
-from engine.tables import csv_table, normalize_tables, table_grid, table_name
+from engine.tables import csv_shape, csv_table, normalize_tables, read_csv, table_grid, table_name
 from engine.trace import drain_request, emitter, request_stream, stream_final
 
 # Questions run in parallel on these shared objects: each request's own state is request-local
@@ -200,23 +202,44 @@ WORLD_ROUTES = ("/api/reason", "/api/knowledge")
 DIM_ROUTE = "/api/dimension"
 
 
-def sheet_table(sheet):
-    """The planner table of one uploaded sheet ({"name", "data", "import"}): its CSV read (csv_table), its import record
-    validated against what the CSV holds (engine/request_validation.py validate_import_metadata), and its grid holding
-    the record's title lines over the header and its lines' cell indent (engine/tables.py table_grid)."""
-    table = csv_table(sheet["data"], sheet["name"])
+def sheet_table(sheet, cells=None):
+    """The planner table of one uploaded sheet ({"name", "data", "import"}): its CSV read once (``cells``, read_csv, when
+    read; csv_table), its import record validated against what the CSV holds (engine/request_validation.py
+    validate_import_metadata), and its grid holding the record's title lines over the header and its lines' cell
+    indent (engine/tables.py table_grid), from the same reading."""
+    if cells is None:
+        cells = read_csv(sheet["data"])
+    table = csv_table(sheet["data"], sheet["name"], cells)
     imported = validate_import_metadata(sheet.get("import"), row_count=len(table["rows"]),
                                         column_names=table["columns"] if table["columns"] else None)
     if imported is not None:
         table["import"] = imported
         if imported.get("titles") or imported.get("indentLevels"):
-            table["grid"] = table_grid(sheet["name"], sheet["data"], imported=imported)
+            table["grid"] = table_grid(sheet["name"], sheet["data"], imported=imported, cells=cells)
     return table
 
 
-def _parsed_tables(sheets, snapshot=None):
+def _usable_sheets(sheets):
+    return [sheet for sheet in sheets[:MAX_SHEETS] if isinstance(sheet, dict) and (sheet.get("data") or "").strip()]
+
+
+def _sheet_readings(sheets):
+    """Each usable sheet's CSV read once (engine/tables.py read_csv), in the usable sheets' order, and the workbook's
+    columns and cells counted on those readings (csv_shape) before any row is built: RequestValidationError (413)
+    past them (upload_shape_error). _parsed_tables builds the sheets' rows and grids from these readings."""
+    usable = _usable_sheets(sheets)
+    readings = [read_csv(sheet["data"]) for sheet in usable]
+    error = upload_shape_error((sheet["name"], *csv_shape(sheet["data"], cells)) for sheet, cells in zip(usable, readings))
+    if error:
+        raise RequestValidationError(error, 413)
+    return readings
+
+
+def _parsed_tables(sheets, snapshot=None, readings=None):
     """The planner tables of uploaded sheets (csv_table, each with its grid), parsed once per content, as fresh copies:
-    the serving path adds dataset-semantics columns to them and appends reference tables to the list.
+    the serving path adds dataset-semantics columns to them and appends reference tables to the list. Each sheet's CSV
+    is read once (``readings``, _sheet_readings, when the caller read them), and a workbook past its cells or columns is
+    refused (RequestValidationError, 413) before any row is built.
 
     A stored snapshot is also kept under its ``snapshot`` hash, in its stored order, so a question that
     names it is served without reading its rows again. With no ``sheets``, the snapshot's tables if this
@@ -224,8 +247,7 @@ def _parsed_tables(sheets, snapshot=None):
     if sheets is None:
         key = "snapshot:" + snapshot
     else:
-        usable = [sheet for sheet in sheets[:MAX_SHEETS]
-                  if isinstance(sheet, dict) and (sheet.get("data") or "").strip()]
+        usable = _usable_sheets(sheets)
         key = ("snapshot:" + snapshot if snapshot else
                hashlib.sha256(json_dumps([[sheet["name"], sheet["data"], sheet.get("import")] for sheet in usable],
                                          ensure_ascii=False).encode("utf-8")).hexdigest())
@@ -236,7 +258,9 @@ def _parsed_tables(sheets, snapshot=None):
     if cached is None and sheets is None:
         return None
     if cached is None:
-        parsed = tuple(sheet_table(sheet) for sheet in usable)
+        if readings is None:
+            readings = _sheet_readings(sheets)
+        parsed = tuple(sheet_table(sheet, cells) for sheet, cells in zip(usable, readings))
         cells = sum(len(table["rows"]) * max(1, len(table["columns"])) for table in parsed)
         cached = (parsed, cells)
         if cells <= _PARSED_TABLES_MAX_CELLS:
@@ -300,10 +324,13 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(b))); self.end_headers()
         self.wfile.write(b)
 
-    def _read_json(self, max_bytes=MAX_BODY):
-        """Read the shared bounded request shape and send client errors consistently."""
+    def _read_json(self, max_bytes=MAX_BODY, *, sync=False):
+        """Read the shared bounded request shape and send client errors consistently. A sheets upload (``sync``) alone
+        may come gzip-compressed, expanded no further than MAX_SYNC_BYTES; any other route refuses an encoded body."""
         try:
-            return read_json_object(self.rfile, self.headers.get("Content-Length"), max_bytes)
+            encoding = body_encoding(self.headers, gzip=sync)
+            return read_json_object(self.rfile, self.headers.get("Content-Length"), max_bytes, encoding=encoding,
+                                    expanded_bytes=MAX_SYNC_BYTES)
         except JSONBodyError as exc:
             self._send(exc.status_code, json_dumps({"error": str(exc)}))
             return None
@@ -531,9 +558,12 @@ class H(BaseHTTPRequestHandler):
     def _post_conv_sync(self):
         """POST /api/conversation/sync updates source data but deliberately does not run analysis. An API key's chat
         names its conversation by ``conversation_key`` (engine/conversations.py keyed_conversation_id) instead of an
-        id: the chat completions a router resends whole carry no id of ours."""
+        id: the chat completions a router resends whole carry no id of ours. The body may come gzip-compressed
+        (web/public/lib/upload-limits.js syncBody), and the sheets' CSV is read once: a workbook past the cells or
+        columns is refused (413) before any row is built or anything stored, and the reading is the one the
+        background preparation's rows are built from (_sheet_readings)."""
         try:
-            req = self._read_json()
+            req = self._read_json(sync=True)
             if req is None:
                 return
             sub, _uid = _verify_principal(_bearer(self.headers, req))
@@ -541,6 +571,7 @@ class H(BaseHTTPRequestHandler):
                 self._send(401, json_dumps({"error": "sign in required"})); return
             try:
                 tables = validate_tables(req.get("tables"))
+                readings = _sheet_readings(tables)
                 question = req.get("question") or ""
                 if not isinstance(question, str):
                     raise RequestValidationError("question must be text")
@@ -556,7 +587,7 @@ class H(BaseHTTPRequestHandler):
                     # The first question finds its tables prepared (engine/prepared.py), and their rows parsed
                     # under the snapshot it names.
                     from engine.prepared import prepare_sheets_in_background
-                    prepare_sheets_in_background(MODEL.qw, _parsed_tables(tables, synced["source_hash"]),
+                    prepare_sheets_in_background(MODEL.qw, _parsed_tables(tables, synced["source_hash"], readings),
                                                  synced["conversation_id"])
             except RequestValidationError as exc:
                 self._send(exc.status_code, json_dumps({"error": str(exc)}))
@@ -909,12 +940,12 @@ class H(BaseHTTPRequestHandler):
                 if not data.strip():
                     self._send(200, json_dumps({"error": "no CSV (need {tables:[…], question})"})); return
                 source_sheets = [{"name": req["table"], "data": data}]
-                tabs = [csv_table(data, req["table"])]
+                try:
+                    tabs = [csv_table(data, req["table"], _sheet_readings(source_sheets)[0])]
+                except RequestValidationError as exc:
+                    self._send(exc.status_code, json_dumps({"error": str(exc)})); return
             if not tabs:
                 self._send(200, json_dumps({"error": "no CSV rows"})); return
-            limit_error = upload_limit_error(tabs)
-            if limit_error:
-                self._send(413, json_dumps({"error": limit_error})); return
             uploaded_count = len(tabs)
             # A question belongs to a CONVERSATION, not the user. A client-supplied conversation id
             # is honored ONLY after the ownership check (chat.user_conversation); otherwise a new
@@ -1205,10 +1236,12 @@ class H(BaseHTTPRequestHandler):
                 self._send(400, json_dumps({"error": "CSV data must be text"})); return
             if not data.strip():
                 self._send(400, json_dumps({"error": "no CSV (need {data, mode:'analyze'})"})); return
-            tbl = csv_table(data, table_name(req.get("table", "data"), 0))
-            limit_error = upload_limit_error([tbl])
-            if limit_error:
-                self._send(413, json_dumps({"error": limit_error})); return
+            name = table_name(req.get("table", "data"), 0)
+            try:                                             # counted on its CSV before any row is built
+                cells, = _sheet_readings([{"name": name, "data": data}])
+            except RequestValidationError as exc:
+                self._send(exc.status_code, json_dumps({"error": str(exc)})); return
+            tbl = csv_table(data, name, cells)
             res = DIM_MODEL.analyze(tbl)                     # runs beside questions on the shared knowledgebase readers
             self._send(200, json_dumps(res))
         except Exception as e:                               # noqa: BLE001

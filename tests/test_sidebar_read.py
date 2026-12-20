@@ -57,7 +57,7 @@ def test_a_hidden_tab_is_not_read():
 
 def test_a_csv_file_past_the_engines_limits_is_refused_as_the_engine_refuses_it():
     """A client sends a CSV file as its text, which no importer checks, so the engine's own limits are the ones a person
-    meets (engine/server.py: validate_tables, then upload_limit_error once the table is read). The evaluation sent
+    meets (engine/server.py: validate_tables, then _sheet_readings on each CSV before a row is built). The evaluation sent
     that text to the served entry unchecked: fresh dev's Seattle bicycle counter (122,675 rows), New York's maternity
     file (61,725) and the CDC's excess deaths (56,700 rows, 8.5 million characters) were answered, 14 questions a person
     uploading them was refused on (2026-12-10), and since 2026-12-16 is not: a tab's rows and a table's characters are

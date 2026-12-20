@@ -61,12 +61,15 @@ function sidebarGrids(tabs,inView){
     }}};
   vm.createContext(context);
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../sheets-addon/Code.js'),'utf8'),context);
-  const plan=context.getWorkbookPlan({scope:'auto'});
+  // The sidebar gives each call the upload limits it loaded (web/public/office/sheets/sidebar.js callServer).
+  const limits={};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../web/public/lib/upload-limits.js'),'utf8'),limits);
+  const plan=context.getWorkbookPlan({scope:'auto',limits:limits.UPLOAD_LIMITS});
   const grids=[],leftOut=plan.leftOut.slice();
   for(const name of plan.tabs){
     const sheet=sheets.find(candidate=>candidate.getName()===name);
     if(!context.overLimit_(sheet.getLastRow(),sheet.getLastColumn())){grids.push(tabs[sheets.indexOf(sheet)]);continue;}
-    const read=context.getWorkbookTab({name});
+    const read=context.getWorkbookTab({name,limits:limits.UPLOAD_LIMITS});
     if(read.leftOut)leftOut.push({name,reason:read.leftOut});
     else grids.push(read);
   }

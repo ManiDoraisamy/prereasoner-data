@@ -9,12 +9,16 @@ const {sheets: MAX_SHEETS, columns: MAX_COLUMNS, cells: MAX_CELLS, totalChars: M
 // MAX_REQUEST_BYTES): refused here, in words, before it is sent. Each sheet's CSV is measured as it is read, and the
 // body can be twice its CSV once escaped (the eleventh outside review, 2026-12-17: 16.0 MB of CSV holding backslashes
 // went out as 32.0 MB).
+const tooLarge = limit => Object.assign(new Error(`The workbook is larger than one upload holds (${limit / 1048576} MB); remove a table or some of its rows.`), {ends: true});
 export function requestBody(body) {
   const text = JSON.stringify(body);
-  if (new TextEncoder().encode(text).byteLength > MAX_REQUEST_BYTES) {
-    throw Object.assign(new Error(`The workbook is larger than one upload holds (${MAX_REQUEST_BYTES / 1048576} MB); remove a table or some of its rows.`), {ends: true});
-  }
+  if (new TextEncoder().encode(text).byteLength > MAX_REQUEST_BYTES) throw tooLarge(MAX_REQUEST_BYTES);
   return text;
+}
+// The workbook's upload (POST /api/conversation/sync) alone may travel gzip-compressed: {body, headers} for fetch,
+// measured as requestBody measures (upload-limits.js syncBody).
+export function syncRequest(body) {
+  return globalThis.syncBody(JSON.stringify(body), tooLarge);
 }
 const VALUE_CHUNK_ROWS = 200;
 

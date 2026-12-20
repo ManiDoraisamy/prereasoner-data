@@ -32,7 +32,7 @@ import httpx
 from engine import config, dataset_attestation, llm
 from engine.numeric import json_dumps
 from engine.request_limits import (
-    JSONBodyError, RequestGate, allowed_origin, parse_content_length, read_json_object,
+    JSONBodyError, RequestGate, allowed_origin, body_encoding, parse_content_length, read_json_object,
 )
 from mcp_server import engine_client
 from orchestrator import openai_api
@@ -126,6 +126,7 @@ class H(BaseHTTPRequestHandler):
 
     def _read_json(self):
         try:
+            body_encoding(self.headers)                   # an encoded body is the sheets upload's alone (_proxy_api)
             return read_json_object(self.rfile, self.headers.get("Content-Length"), MAX_BODY)
         except JSONBodyError as exc:
             self._send(exc.status_code, json_dumps({"error": str(exc)}))
@@ -192,6 +193,7 @@ class H(BaseHTTPRequestHandler):
             if not uid:
                 self._send(401, json_dumps({"error": "sign in required"})); return
             try:
+                body_encoding(self.headers)
                 body = read_json_object(self.rfile, self.headers.get("Content-Length"), 512 * 1024)
                 schema = validate_schema(body)
             except JSONBodyError as exc:
@@ -359,6 +361,7 @@ class H(BaseHTTPRequestHandler):
             if not llm.available():
                 self._api_error(503, "the model is unavailable; try again shortly", "server_error"); return
             try:
+                body_encoding(self.headers)
                 body = read_json_object(self.rfile, self.headers.get("Content-Length"), MAX_BODY)
             except JSONBodyError as exc:
                 self._api_error(exc.status_code, str(exc)); return
@@ -452,11 +455,16 @@ class H(BaseHTTPRequestHandler):
             body = None
             if method == "POST":
                 try:
+                    # A sheets upload alone may travel gzip-compressed (web/public/lib/upload-limits.js syncBody): its
+                    # bytes pass as they came, bounded as sent, and the engine expands them within its own bound.
+                    encoding = body_encoding(self.headers, gzip=self.path.split("?", 1)[0] == "/api/conversation/sync")
                     n = parse_content_length(self.headers.get("Content-Length"), MAX_BODY)
                 except JSONBodyError as exc:
                     self._send(exc.status_code, json_dumps({"error": str(exc)})); return
                 body = self.rfile.read(n) if n else None
                 headers["content-type"] = self.headers.get("content-type", "application/json")
+                if encoding:
+                    headers["content-encoding"] = encoding
             r = httpx.request(method, url, content=body, headers=headers, timeout=engine_client.DEFAULT_TIMEOUT)
             self._send(r.status_code, r.content,
                        r.headers.get("content-type", "application/json"))

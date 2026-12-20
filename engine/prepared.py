@@ -645,6 +645,7 @@ class RequestDatabase:
         self.connection = connect()
         self._base = base
         self.active_sheet = active_sheet
+        self._workbook = None                # (workbook identity, its preparation): the request's own (prepared_workbook)
         self._program = None                 # (workbook identity, the own-data path's tables on this database)
         self._answers = {}                   # (workbook identity, question) -> the own-data path's answer
         self._linker = None                  # the world layer's builder of the request's links (link_with)
@@ -1116,7 +1117,7 @@ def kept_reading(slot, compute):
 
 _WORKBOOKS: OrderedDict = OrderedDict()      # workbook identity -> (its preparation, its cells), oldest use first
 _WORKBOOKS_LOCK = threading.Lock()
-_PREPARING: dict[str, threading.Event] = {}     # workbook identity -> set when its preparation in progress ends
+_PREPARING: dict[str, "_Preparing"] = {}     # workbook identity -> its preparation in progress
 _GRID_KEYS: OrderedDict = OrderedDict()     # ids of a request's grids -> (those grids, identity, cells)
 _GRID_KEYS_LOCK = threading.Lock()
 GRID_KEYS_KEPT = 64
@@ -1147,16 +1148,39 @@ def prepared_workbook(tables, conversation=None):
     the tables' order, each the table's grid (engine/tables.py table_grid). Prepared once per content
     (engine/program/answer.py prepare) and kept, least recently used first out, while ``WORKBOOK_CACHE_CELLS`` hold.
     One preparation of a workbook runs at a time: a request that finds it in progress (a synced sheet's background
-    preparation, prepare_sheets) waits and reads it, and prepares it itself only when it was not kept (it failed, or
-    the workbook is past the cache). Raises LLMUnavailable when the preparation's Decisions call fails.
+    preparation, prepare_sheets; another copy of the same file asked at once) waits and reads its result, kept or not
+    (a workbook past the cache was prepared again by each waiter: section 25, K4), and prepares it itself only when that
+    preparation failed. A request reads its workbook once: its own later calls are given the same preparation
+    (RequestDatabase holds it). Raises LLMUnavailable when the preparation's Decisions call fails.
 
     In a conversation (``conversation``, else a served request's: engine/deterministic/context.py) a workbook of
     WORKBOOK_STORED_CELLS cells or more is also kept in chat.prepared_table (``WORKBOOK_FORMAT``): another instance reads
     it there, or waits for the one computing it (``claim``) and reads it then, instead of preparing it again."""
-    from engine.program.answer import prepare
-    from engine.sheet import workbook_from_json
     tabs = [table["grid"] for table in tables]
     key, cells = workbook_key(tabs)
+    database = current_database()
+    if database is not None and database._workbook is not None and database._workbook[0] == key:
+        return key, database._workbook[1]
+    prepared = _shared_workbook(key, cells, tabs, conversation)
+    if database is not None:
+        database._workbook = (key, prepared)
+    return key, prepared
+
+
+class _Preparing:
+    """A workbook's preparation in progress: ``done`` is set when it ends, ``prepared`` its result when it succeeded."""
+    __slots__ = ("done", "prepared")
+
+    def __init__(self):
+        self.done = threading.Event()
+        self.prepared = None
+
+
+def _shared_workbook(key, cells, tabs, conversation):
+    """prepared_workbook's preparation of the workbook ``key``: kept, read from its waiters' preparation in progress, read
+    from chat.prepared_table, or prepared here."""
+    from engine.program.answer import prepare
+    from engine.sheet import workbook_from_json
     if cells < WORKBOOK_STORED_CELLS:
         conversation = None
     elif conversation is None:
@@ -1168,13 +1192,15 @@ def prepared_workbook(tables, conversation=None):
             held = _WORKBOOKS.get(key)
             if held is not None:
                 _WORKBOOKS.move_to_end(key)
-                return key, held[0]
+                return held[0]
             in_progress = _PREPARING.get(key)
             if in_progress is None:
-                _PREPARING[key] = threading.Event()
+                mine = _PREPARING[key] = _Preparing()
                 break
         with request_timing.span("prepare_workbook_wait"):     # one preparation per workbook at a time: read its result
-            in_progress.wait()
+            in_progress.done.wait()
+        if in_progress.prepared is not None:
+            return in_progress.prepared
     try:
         record, version = workbook_record_key(key), workbook_version()
         prepared = _stored_workbook(conversation, record, version)
@@ -1193,10 +1219,12 @@ def prepared_workbook(tables, conversation=None):
                         ready = prepared
                         held.then(lambda: _store_workbook(conversation, record, version, ready))
         _keep_workbook(key, prepared, cells)
+        mine.prepared = prepared
     finally:
         with _WORKBOOKS_LOCK:
-            _PREPARING.pop(key).set()
-    return key, prepared
+            _PREPARING.pop(key)
+        mine.done.set()
+    return prepared
 
 
 _PREPARED_KEYS: OrderedDict = OrderedDict()   # the identities of the workbooks this process prepared, the latest last

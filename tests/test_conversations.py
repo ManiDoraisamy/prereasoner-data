@@ -571,6 +571,75 @@ def test_the_sync_endpoint_answers_409_with_the_stored_hash_when_the_base_moved(
     assert lone[0] == 400 and "base_hash" in lone[1]["error"], lone
 
 
+def test_a_gzip_sheets_upload_is_stored_as_its_plain_twin_and_one_past_its_bounds_is_refused_before_the_store():
+    """Section 25, K4 (2026-12-20): POST /api/conversation/sync takes the sheets gzip-compressed (the clients' syncBody)
+    and stores what the plain body stores. A body that expands past MAX_SYNC_BYTES (413), a corrupt one (400), a
+    workbook past its cells counted on its CSV (413) and gzip on another route (415) are refused before the store is
+    reached."""
+    import gzip
+    import urllib.error
+    import urllib.request
+    from http.server import ThreadingHTTPServer
+
+    import engine.request_validation as request_validation
+    from engine import server
+
+    cid = "c_" + "8" * 32
+    stored = "b" * 64
+    reached = []
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.H)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    host, port = httpd.server_address[:2]
+
+    def store():
+        reached.append(1)
+        return _Connection(_StaleStore(1, source_hash=stored))
+
+    def post(path, body, packed):
+        raw = json.dumps(body).encode()
+        request = urllib.request.Request(
+            f"http://{host}:{port}{path}", data=gzip.compress(raw) if packed else raw, method="POST",
+            headers={"Authorization": "Bearer sub-a", "Content-Type": "application/json",
+                     **({"Content-Encoding": "gzip"} if packed else {})})
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                return response.status, json.loads(response.read())
+        except urllib.error.HTTPError as error:
+            return error.code, json.loads(error.read())
+
+    sheets = {"id": cid, "base_hash": stored, "tables": [{"name": "orders", "data": "id,amount\n1,15\n2,20\n"}]}
+    try:
+        with (
+            patch.object(server, "_verify_principal", lambda token: (token, token)),
+            patch.object(server, "MODEL", None),
+            patch.object(conversations, "_pg", store),
+            patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000),
+        ):
+            plain = post("/api/conversation/sync", sheets, False)
+            packed = post("/api/conversation/sync", sheets, True)
+            assert len(reached) == 2
+            with patch.object(server, "MAX_SYNC_BYTES", 60):
+                expanded = post("/api/conversation/sync", sheets, True)
+            with patch.object(request_validation, "MAX_UPLOAD_CELLS", 3):
+                cells = post("/api/conversation/sync", sheets, True)
+            request = urllib.request.Request(
+                f"http://{host}:{port}/api/conversation/sync", data=gzip.compress(b'{"a":1}')[:-3], method="POST",
+                headers={"Authorization": "Bearer sub-a", "Content-Encoding": "gzip"})
+            try:
+                urllib.request.urlopen(request, timeout=20)
+                corrupt = 200
+            except urllib.error.HTTPError as error:
+                corrupt = error.code
+            other = post("/api/reason", {"question": "q", **sheets}, True)
+    finally:
+        httpd.shutdown()
+    assert plain == packed and plain[0] == 200 and plain[1]["changed"] is True, (plain, packed)
+    assert expanded == (413, {"error": "payload too large"}), expanded
+    assert cells == (413, {"error": "The uploaded workbook has too many cells; maximum is 3"}), cells
+    assert corrupt == 400 and other == (415, {"error": "unsupported content encoding"}), (corrupt, other)
+    assert len(reached) == 2, "nothing refused reached the store"
+
+
 def test_an_unchanged_source_is_not_stored_again():
     """Every question rewrote the conversation's whole stored source, even when it was the same sheets
     (2026-10-02). The same snapshot now only extends the conversation's life."""
@@ -1860,6 +1929,7 @@ TESTS = [
     test_source_sync_keeps_the_answer_but_marks_changed_data_stale,
     test_a_sync_edited_from_sheets_the_store_no_longer_holds_stores_nothing,
     test_the_sync_endpoint_answers_409_with_the_stored_hash_when_the_base_moved,
+    test_a_gzip_sheets_upload_is_stored_as_its_plain_twin_and_one_past_its_bounds_is_refused_before_the_store,
     test_an_unchanged_source_is_not_stored_again,
     test_a_question_names_its_stored_sheets_by_hash,
     test_the_first_upload_starts_a_conversation,

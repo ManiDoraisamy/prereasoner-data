@@ -12,13 +12,23 @@ import json
 import re
 from dataclasses import dataclass
 from datetime import date
+from pathlib import Path
 
 from engine.analysis import AnalysisError, validate_analysis_spec
 
-MAX_QUESTION_CHARS = 20_000
-MAX_HISTORY_ITEMS = 24
-MAX_HISTORY_CHARS = 80_000
-MAX_TABLES = 8
+def _upload_limits() -> dict:
+    """The upload limits' one definition (web/public/lib/upload-limits.js, the JSON between its two marks), which the page,
+    the Excel task pane and the Sheets add-on read too: raising a limit is one change there. The engine's and the chat's
+    images carry the file beside engine/ (Dockerfile, Dockerfile.orchestrator)."""
+    text = (Path(__file__).resolve().parents[1] / "web" / "public" / "lib" / "upload-limits.js").read_text(encoding="utf-8")
+    return json.loads(text.split("/*LIMITS*/", 1)[1].split("/*END LIMITS*/", 1)[0])
+
+
+UPLOAD_LIMITS = _upload_limits()
+MAX_QUESTION_CHARS = UPLOAD_LIMITS["questionChars"]
+MAX_HISTORY_ITEMS = UPLOAD_LIMITS["historyItems"]
+MAX_HISTORY_CHARS = UPLOAD_LIMITS["historyChars"]
+MAX_TABLES = UPLOAD_LIMITS["sheets"]
 # Each of a table's columns is a column of every copy the request database holds of it (engine/prepared.py's load, the
 # searched copy with its key, compose's views with the columns they join), and SQLite holds at most 2,000: half that
 # leaves a copy its room (tests/test_request_limits.py pins it). A wide workbook's first question has to land inside
@@ -26,25 +36,28 @@ MAX_TABLES = 8
 # columns ran past it on an instance of 4 vCPU twice (180 s, release efc24592, 2026-12-02; 242 s, release 43ffd4b3,
 # 2026-12-05, 106 of them waiting on the tab's preparation). An instance is 8 vCPU in Cloud Run's second generation
 # since 2026-12-12, which prepares a workbook in 0.7 of the time (DECISIONS.md).
-MAX_UPLOAD_COLUMNS = 1_000
+MAX_UPLOAD_COLUMNS = UPLOAD_LIMITS["columns"]
 # A workbook's cells and a request's characters are its limits: a tab may hold as many rows, and a table as many
 # characters, as they allow (the owner's decision, 2026-12-16; DECISIONS.md "The cell limit governs a tab's rows").
-MAX_UPLOAD_CELLS = 1_000_000
+# Counted on the sheets' CSV as read, before any row is built (upload_shape_error).
+MAX_UPLOAD_CELLS = UPLOAD_LIMITS["cells"]
 MAX_TABLE_DISPLAY_NAME_CHARS = 128
-# One request's body, the engine's and the chat's alike (Cloud Run takes 32 MiB). It bounds what one upload carries: a
-# request's tables are at most its body, each character at least one byte, so their characters are bounded by it and
-# by nothing smaller (20,000,000 until 2026-12-17 refused DataBench's TripAdvisor, 22,984,378 characters, in a body
-# of about 23.5 MB). A body that escaping or a wide script takes past it is refused whole (request_limits, 413); the
-# web page measures the body it sends against the same number first (web/public/lib/upload-limits.js requestBytes).
-MAX_REQUEST_BYTES = 30 * 1024 * 1024
-MAX_TABLE_TOTAL_CHARS = MAX_REQUEST_BYTES
+# One request's body as it travels, the engine's and the chat's alike (Cloud Run takes 32 MiB). A body that escaping or
+# a wide script takes past it is refused whole (request_limits, 413); every client measures the body it sends against
+# the same number first. A sheets upload (POST /api/conversation/sync) alone may travel gzip-compressed, read through a
+# bounded decompression whose expanded bytes stop at MAX_SYNC_BYTES (request_limits.read_json_object). A request's
+# tables are at most its expanded body, each character at least one byte, so their characters are bounded by it and by
+# nothing smaller (20,000,000 until 2026-12-17 refused DataBench's TripAdvisor, 22,984,378 characters, in a body of
+# about 23.5 MB).
+MAX_REQUEST_BYTES = UPLOAD_LIMITS["requestBytes"]
+MAX_SYNC_BYTES = UPLOAD_LIMITS["syncBytes"]
+MAX_TABLE_TOTAL_CHARS = UPLOAD_LIMITS["totalChars"]
 # The title lines an import record carries from over a sheet's header (web/public/lib/workbook-import.js): the nearest
-# lines, the cells a line holds, the characters a cell keeps. web/public/lib/upload-limits.js holds the same
-# (tests/test_request_limits.py pins it).
-MAX_IMPORT_TITLE_LINES = 8
+# lines, the cells a line holds, the characters a cell keeps.
+MAX_IMPORT_TITLE_LINES = UPLOAD_LIMITS["titles"]["lines"]
 MAX_IMPORT_INDENT_LINE = 1_048_576     # a sheet holds no line past this one
-MAX_IMPORT_TITLE_CELLS = 16
-MAX_IMPORT_TITLE_CHARS = 300
+MAX_IMPORT_TITLE_CELLS = UPLOAD_LIMITS["titles"]["cells"]
+MAX_IMPORT_TITLE_CHARS = UPLOAD_LIMITS["titles"]["chars"]
 _SOURCE_HASH_RE = re.compile(r"[0-9a-f]{64}")
 
 # PostgreSQL identifiers are limited to 63 bytes. Runtime bridge tables append
@@ -295,21 +308,18 @@ def validate_tables(value, *, allow_single: bool = False) -> list[dict]:
     return tables
 
 
-def upload_limit_error(tables) -> str | None:
-    """Return a client-facing error when parsed uploaded data exceeds its bounds: a table's columns, the workbook's
-    cells. A tab's rows have no bound of their own: the cells bound them (2026-12-16).
-
-    Counting belongs after CSV/XLSX parsing so quoted newlines and blank rows use
-    the same semantics as the table loader.  The HTTP handlers use this check to
-    reject oversized uploads; they must never silently discard user data.
-    """
+def upload_shape_error(shapes) -> str | None:
+    """A client-facing error when an upload exceeds its bounds, on each table's (name, columns, data rows): a table's
+    columns, the workbook's cells. A tab's rows have no bound of their own: the cells bound them (2026-12-16). An
+    uploaded sheet's shape is counted on its CSV as read, as the table loader counts it (engine/tables.py csv_shape:
+    quoted newlines and blank rows alike), so a sheet past the bounds is refused before any of its rows is built
+    (engine/server.py _sheet_readings; until 2026-12-20 the built tables were counted, upload_limit_error). The HTTP
+    handlers refuse an oversized upload with it; they never silently discard user data."""
     total_cells = 0
-    for table in tables or ():
-        rows = table.get("rows") or ()
-        width = len(table.get('columns') or ())
+    for name, width, rows in shapes:
         if width > MAX_UPLOAD_COLUMNS:
-            return f"{table.get('name', 'uploaded table')} has too many columns; maximum is {MAX_UPLOAD_COLUMNS}"
-        total_cells += len(rows) * width
+            return f"{name} has too many columns; maximum is {MAX_UPLOAD_COLUMNS}"
+        total_cells += rows * width
     if total_cells > MAX_UPLOAD_CELLS:
         return f"The uploaded workbook has too many cells; maximum is {MAX_UPLOAD_CELLS}"
     return None

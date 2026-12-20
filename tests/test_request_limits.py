@@ -20,7 +20,7 @@ from engine.request_validation import (
     MAX_UPLOAD_CELLS,
     RequestValidationError,
     canonical_table_name,
-    upload_limit_error,
+    upload_shape_error,
     validate_tables,
     validate_chat_request,
     validate_reason_request,
@@ -733,15 +733,12 @@ def test_a_tabs_rows_and_a_tables_characters_are_bounded_by_the_workbooks_cells_
     questions the engine answers 13 of right (the owner's decision, 2026-12-16). The cells and the request's characters
     are the limits, refused without truncating."""
     columns = ["date", "east", "west", "total"]
-    table = {"name": "bridge", "columns": columns, "rows": [[index, 1, 2, 3] for index in range(122_675)]}
-    assert upload_limit_error([table]) is None
-    oversized = {"name": "bridge", "columns": columns, "rows": table["rows"] + [[index, 1, 2, 3] for index in range(127_326)]}
-    assert len(oversized["rows"]) * len(columns) == MAX_UPLOAD_CELLS + 4
-    assert upload_limit_error([oversized]) == "The uploaded workbook has too many cells; maximum is 1000000"
-    assert len(oversized["rows"]) == 250_001
-    halves = [{"name": name, "columns": columns, "rows": table["rows"]} for name in ("a", "b", "c")]
-    assert upload_limit_error(halves[:2]) is None
-    assert upload_limit_error(halves) == "The uploaded workbook has too many cells; maximum is 1000000"
+    assert upload_shape_error([("bridge", len(columns), 122_675)]) is None
+    assert 250_001 * len(columns) == MAX_UPLOAD_CELLS + 4
+    assert upload_shape_error([("bridge", len(columns), 250_001)]) == "The uploaded workbook has too many cells; maximum is 1000000"
+    halves = [(name, len(columns), 122_675) for name in ("a", "b", "c")]
+    assert upload_shape_error(halves[:2]) is None
+    assert upload_shape_error(halves) == "The uploaded workbook has too many cells; maximum is 1000000"
 
     long_text = "note\n" + "x" * 8_000_001
     assert [sent["name"] for sent in validate_tables([{"name": "notes", "data": long_text}])] == ["notes"]
@@ -1189,9 +1186,9 @@ def test_a_question_names_its_stored_sheets_and_a_changed_sheet_is_uploaded_agai
         reads.append(tables)
         return stored if tables else None
 
-    def csv_table(data, name):
+    def csv_table(data, name, cells=None):
         parsed.append(name)
-        return original_csv_table(data, name)
+        return original_csv_table(data, name, cells)
 
     class Model:
         def serve(self, tables, question, conversation, as_of, **_kwargs):
@@ -1556,9 +1553,13 @@ def test_a_worksheet_as_wide_as_the_column_limit_is_read_and_one_column_more_is_
     with patch.dict(server._PARSED_TABLES, {}, clear=True):
         table = server._parsed_tables([sheet])[0]
     assert table["columns"] == names
-    assert upload_limit_error([table]) is None
-    wider = dict(table, columns=table["columns"] + ["one more"])
-    assert upload_limit_error([wider]) == f"wide has too many columns; maximum is {MAX_UPLOAD_COLUMNS}"
+    assert upload_shape_error([("wide", len(table["columns"]), len(table["rows"]))]) is None
+    wider = sheet | {"data": "\n".join([",".join(names + ["one more"]), *data.split("\n")[1:]])}
+    try:
+        server._sheet_readings([wider])
+        raise AssertionError("one column more is read")
+    except RequestValidationError as error:
+        assert (str(error), error.status_code) == (f"wide has too many columns; maximum is {MAX_UPLOAD_COLUMNS}", 413)
 
     database = RequestDatabase()
     try:
@@ -1649,43 +1650,230 @@ def test_a_labels_indent_reaches_the_sheet_the_compiler_reads():
         raise AssertionError(f"import indent levels accepted: {wrong!r:.120}")
 
 
-def test_the_clients_upload_limits_are_the_engines():
-    """web/public/lib/upload-limits.js holds the limits every client applies (the web importer, its worker, the Excel
-    task pane): the worksheet's columns and the titles an import record carries are engine.request_validation's. The
-    support page states them to the person: its "20 MB of text" outlived the 30 MiB body that bounds a request's text
-    since 2026-12-17 (the Accuracy review). The Sheets add-on runs on Apps Script, which loads no file of the page's: its
-    copies are held here to the engine's own numbers, as the clients' are (the eleventh outside review, 2026-12-17: no
-    copied limit a test does not hold)."""
-    import math
+def test_every_client_reads_the_one_upload_limits_definition():
+    """web/public/lib/upload-limits.js is the upload limits' one definition (section 25, K4, 2026-12-20): the engine and
+    the chat service read its JSON (engine/request_validation.py), the page, its import worker and the Excel task pane
+    load the file, and the Sheets add-on's script, which loads no file of the page's, is given them by the sidebar on
+    each call that reads or sends the sheet (sheets-addon/tests/addon.test.js). Until then the engine, the file and
+    Code.js each held a copy. The numbers stay 1,000,000 cells and 30 MB until Cloud Run measures large files: gzip
+    shortens a sheets upload and raises no limit. The support page states them to the person (its "20 MB of text"
+    outlived the 30 MiB body since 2026-12-17), and both images carry the file the engine reads at import."""
+    import json
     import re
     from pathlib import Path
 
-    from engine.request_validation import (MAX_HISTORY_CHARS, MAX_HISTORY_ITEMS, MAX_IMPORT_TITLE_CELLS,
-                                           MAX_IMPORT_TITLE_CHARS, MAX_IMPORT_TITLE_LINES, MAX_QUESTION_CHARS,
-                                           MAX_REQUEST_BYTES, MAX_TABLES, MAX_UPLOAD_COLUMNS)
+    import engine.request_validation as limits
     root = Path(__file__).resolve().parents[1]
     text = (root / "web/public/lib/upload-limits.js").read_text(encoding="utf-8")
-    assert re.search(r"\bsheets:(\d+)", text)[1] == str(MAX_TABLES), text
-    assert re.search(r"\bcells:(\d+)", text)[1] == str(MAX_UPLOAD_CELLS), text
-    assert re.search(r"\btotalChars:(\d+)", text)[1] == str(MAX_TABLE_TOTAL_CHARS), text
-    assert re.search(r"\brequestBytes:30\*1024\*1024\b", text) and re.search(r"\btextBytes:30\*1024\*1024\b", text), \
-        "one request's body bounds what the page sends, and a text file, one table, may fill it"
-    assert not re.search(r"\b(rows|tableChars):", text), "a tab's rows and a table's characters have no limit of their own"
-    assert re.search(r"\bcolumns:(\d+)", text)[1] == str(MAX_UPLOAD_COLUMNS), text
-    titles = re.search(r"titles:Object\.freeze\(\{lines:(\d+),cells:(\d+),chars:(\d+)\}\)", text)
-    assert titles is not None and tuple(map(int, titles.groups())) == (
-        MAX_IMPORT_TITLE_LINES, MAX_IMPORT_TITLE_CELLS, MAX_IMPORT_TITLE_CHARS), text
-    page = (Path(__file__).resolve().parents[1] / "web/public/support.html").read_text(encoding="utf-8")
+    held = json.loads(re.search(r"/\*LIMITS\*/(.*?)/\*END LIMITS\*/", text, re.S)[1])
+    assert held == limits.UPLOAD_LIMITS, held
+    assert (limits.MAX_TABLES, limits.MAX_UPLOAD_COLUMNS, limits.MAX_UPLOAD_CELLS, limits.MAX_REQUEST_BYTES,
+            limits.MAX_SYNC_BYTES, limits.MAX_TABLE_TOTAL_CHARS, limits.MAX_QUESTION_CHARS, limits.MAX_HISTORY_ITEMS,
+            limits.MAX_HISTORY_CHARS, limits.MAX_IMPORT_TITLE_LINES, limits.MAX_IMPORT_TITLE_CELLS,
+            limits.MAX_IMPORT_TITLE_CHARS) == (
+        held["sheets"], held["columns"], held["cells"], held["requestBytes"], held["syncBytes"], held["totalChars"],
+        held["questionChars"], held["historyItems"], held["historyChars"], held["titles"]["lines"],
+        held["titles"]["cells"], held["titles"]["chars"])
+    assert (held["sheets"], held["columns"], held["cells"]) == (8, 1_000, 1_000_000), held
+    assert held["requestBytes"] == held["syncBytes"] == held["textBytes"] == held["totalChars"] == 30 * 1024 * 1024, \
+        "no limit is raised before Cloud Run measures large files; a text file, one table, may fill one body"
+    assert not {"rows", "tableChars"} & set(held), "a tab's rows and a table's characters have no limit of their own"
+    page = (root / "web/public/support.html").read_text(encoding="utf-8")
     said = re.findall(r"up to ([\d,]+)\s+columns,\s+([\d,]+)\s+cells\s+and\s+(\d+)\s+MB\s+of\s+text\s+in\s+all", page)
     assert len(said) == 2 and {tuple(int(figure.replace(",", "")) for figure in figures) for figures in said} == {
-        (MAX_UPLOAD_COLUMNS, MAX_UPLOAD_CELLS, MAX_REQUEST_BYTES // (1024 * 1024))}, said
+        (held["columns"], held["cells"], held["requestBytes"] // (1024 * 1024))}, said
     addon = (root / "sheets-addon/Code.js").read_text(encoding="utf-8")
-    grid = re.search(r"\bvar GRID_LIMITS = \{sheets: (\d+), columns: (\d+), cells: (\d+)\};", addon)
-    assert grid and tuple(map(int, grid.groups())) == (MAX_TABLES, MAX_UPLOAD_COLUMNS, MAX_UPLOAD_CELLS), grid
-    asked = re.search(r"\bvar REQUEST_LIMITS = \{questionChars: (\d+), historyItems: (\d+), historyChars: (\d+)\};", addon)
-    assert asked and tuple(map(int, asked.groups())) == (MAX_QUESTION_CHARS, MAX_HISTORY_ITEMS, MAX_HISTORY_CHARS), asked
-    body = re.search(r"\bvar REQUEST_BYTES = (\d+) \* (\d+) \* (\d+);", addon)
-    assert body and math.prod(map(int, body.groups())) == MAX_REQUEST_BYTES, body
+    assert not re.search(r"GRID_LIMITS|REQUEST_LIMITS|REQUEST_BYTES|1000000|30 \* 1024", addon), \
+        "the add-on's script holds no copy of a limit"
+    assert 'src="https://chat.prereasoner.com/lib/upload-limits.js"' in (root / "web/public/office/sheets/sidebar.html").read_text(
+        encoding="utf-8")
+    assert "import '../../lib/upload-limits.js';" in (root / "web/public/office/excel/host.js").read_text(encoding="utf-8")
+    for image in ("Dockerfile", "Dockerfile.orchestrator"):
+        lines = (root / image).read_text(encoding="utf-8").splitlines()
+        copy = [at for at, line in enumerate(lines)
+                if line == "COPY web/public/lib/upload-limits.js /app/web/public/lib/upload-limits.js"]
+        assert len(copy) == 1, image
+        checks = [at for at, line in enumerate(lines) if line.startswith("RUN python -m mcp_server.healthcheck")]
+        assert all(copy[0] < at for at in checks), f"{image} carries the limits before its image is checked"
+
+
+def test_a_gzip_body_expands_in_pieces_within_its_bound_and_only_a_sheets_upload_may_send_one():
+    """Section 25, K4 (2026-12-20): a sheets upload (POST /api/conversation/sync) alone may travel gzip-compressed
+    (web/public/lib/upload-limits.js syncBody). Its body is read in pieces and expanded no further than its bound: a
+    small body that expands past it is refused (413) once it does, never held whole; a second member, a cut or corrupt
+    body, or one followed by other bytes is refused (400); two encodings stacked, one the route does not take, or gzip
+    on any other route, 415. The chat service passes a sheets upload's gzip body on as it came and refuses any other
+    encoded body (orchestrator/server.py _proxy_api)."""
+    import gzip
+    import json
+    import random
+    from email.message import Message
+
+    from engine.request_limits import body_encoding
+
+    def headers(*encodings):
+        message = Message()
+        for encoding in encodings:
+            message["Content-Encoding"] = encoding
+        return message
+
+    assert body_encoding(headers()) == body_encoding(headers("identity")) == ""
+    assert body_encoding(headers("gzip"), gzip=True) == body_encoding(headers("GZip"), gzip=True) == "gzip"
+    assert body_encoding({"content-encoding": "gzip"}, gzip=True) == "gzip"
+    for refused, sync in ((("gzip",), False), (("gzip", "gzip"), True), (("gzip, gzip",), True), (("br",), True),
+                          (("deflate",), True)):
+        try:
+            body_encoding(headers(*refused), gzip=sync)
+            raise AssertionError(refused)
+        except JSONBodyError as exc:
+            assert exc.status_code == 415, refused
+
+    def read(raw, expanded, travel=1 << 20):
+        return read_json_object(BytesIO(raw), str(len(raw)), travel, encoding="gzip", expanded_bytes=expanded)
+
+    rng = random.Random(20261220)
+    for size in (0, 1, 1000, 65_535, 65_536, 300_000):
+        value = {"data": "".join(rng.choice("ab,\n\u00e9\u20ac") for _ in range(size))}
+        plain = json.dumps(value).encode()
+        packed = gzip.compress(plain, compresslevel=rng.choice((1, 6, 9)))
+        assert read(packed, len(plain)) == value, size
+        try:
+            read(packed, len(plain) - 1)
+            raise AssertionError(size)
+        except JSONBodyError as exc:
+            assert exc.status_code == 413, size
+    bomb = gzip.compress(b'{"data":"' + b"x" * 50_000_000 + b'"}')
+    assert len(bomb) < 100_000
+    try:
+        read(bomb, 1_000_000)
+        raise AssertionError("a small body expanding past its bound is read")
+    except JSONBodyError as exc:
+        assert exc.status_code == 413
+    one = gzip.compress(b'{"a":1}')
+    for broken in (one + gzip.compress(b'{"b":2}'), one + b"x", one[:-4], one[:10] + bytes([one[10] ^ 0xFF]) + one[11:],
+                   b"not gzip"):
+        try:
+            read(broken, 1000)
+            raise AssertionError(broken)
+        except JSONBodyError as exc:
+            assert exc.status_code == 400, broken
+    try:
+        read_json_object(BytesIO(one), str(len(one)), 4, encoding="gzip", expanded_bytes=1000)
+        raise AssertionError("the body as it travels is bounded too")
+    except JSONBodyError as exc:
+        assert exc.status_code == 413
+
+    # The chat service: a sheets upload's gzip body goes on to the engine as it came, with its encoding; any other
+    # route's encoded body is refused before anything is sent on.
+    import threading
+    import urllib.error
+    import urllib.request
+    from http.server import ThreadingHTTPServer
+
+    from orchestrator import server
+
+    sent = []
+
+    class Reply:
+        status_code, content, headers = 200, b'{"ok": true}', {"content-type": "application/json"}
+
+    def engine(method, url, content=None, headers=None, timeout=None):
+        sent.append((url, content, dict(headers or {})))
+        return Reply()
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.H)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+
+    def post(path, body, **extra):
+        request = urllib.request.Request(f"http://127.0.0.1:{httpd.server_address[1]}{path}", data=body, method="POST",
+                                         headers={"Authorization": "Bearer t", "Content-Type": "application/json", **extra})
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                return response.status
+        except urllib.error.HTTPError as error:
+            return error.code
+
+    try:
+        with patch.object(server.httpx, "request", engine), patch.object(server.config, "ENGINE_BASE_URL", "http://engine"):
+            assert post("/api/conversation/sync", one, **{"Content-Encoding": "gzip"}) == 200
+            assert post("/api/conversation/sync", b'{"a":1}') == 200
+            assert post("/api/reference", one, **{"Content-Encoding": "gzip"}) == 415
+            assert post("/api/conversation/sync", one, **{"Content-Encoding": "br"}) == 415
+    finally:
+        httpd.shutdown()
+    assert [(url, content, headers.get("content-encoding")) for url, content, headers in sent] == [
+        ("http://engine/api/conversation/sync", one, "gzip"), ("http://engine/api/conversation/sync", b'{"a":1}', None)], sent
+
+
+def test_a_sheets_csv_is_read_once_and_its_cells_counted_before_any_row_is_built():
+    """Section 25, K4 (2026-12-20): an uploaded sheet's CSV was read two or three times over (its rows, its grid, the
+    stripped text again), and its cells were counted on the built rows, so a workbook past the limit was built whole
+    before it was refused. One reading now feeds its rows, its grid and its shape: on any CSV the rows are the ones the
+    stripped reading gives, and the shape is what the built table counts; past the cells or columns, the upload is
+    refused (413) before a row is built, and an upload within them reads each sheet's CSV once."""
+    import random
+
+    import engine.server as engine_server
+    import engine.tables as tables
+    import engine.request_validation as request_validation
+
+    rng = random.Random(25_4)
+    pieces = ["a", "b", "1", "2.5", " ", "  ", ",", ",", "\n", "\n", "\r\n", '"', '"x, y"', "'q'", "\t", "\u00a0",
+              "\u00e9", "-3", "25%", "\n\n"]
+    for case in range(4000):
+        text = "".join(rng.choice(pieces) for _ in range(rng.randint(0, 40)))
+        if rng.random() < 0.3:
+            text = rng.choice([" ", "\n", "\t", "\u00a0", ""]) + text + rng.choice([" ", "\n", "\r\n", "\u00a0", ""])
+        cells = tables.read_csv(text)
+        assert tables.parse_rows(text, cells) == tables.parse_rows(text), (case, text)
+        rows = tables.parse_rows(text)
+        width = len(rows[0]) if rows else 0
+        assert tables.csv_shape(text, cells) == ((width, len(rows)) if rows else (0, 0)), (case, text, width, len(rows))
+        built = tables.csv_table(text, "t")
+        assert tables.csv_table(text, "t", cells) == built, (case, text)
+        with patch.object(request_validation, "MAX_UPLOAD_CELLS", 3), patch.object(request_validation, "MAX_UPLOAD_COLUMNS", 2):
+            assert request_validation.upload_shape_error([("t", len(built["columns"]), len(built["rows"]))]) == \
+                request_validation.upload_shape_error([("t", *tables.csv_shape(text, cells))]), (case, text)
+
+    built = []
+    real_csv_table = tables.csv_table
+
+    def counted_table(*args, **kwargs):
+        built.append(args[1])
+        return real_csv_table(*args, **kwargs)
+
+    readings = []
+    real_reader = tables._csv.reader
+
+    class Csv:
+        field_size_limit = staticmethod(tables._csv.field_size_limit)
+
+        @staticmethod
+        def reader(*args, **kwargs):
+            readings.append(1)
+            return real_reader(*args, **kwargs)
+
+    sheets = [{"name": "orders", "data": "id,amount,region\n1,15,north\n2,20,south\n"},
+              {"name": "notes", "data": "note,day\nkeep,mon\n"}]
+    with patch.object(engine_server, "csv_table", counted_table), patch.object(tables, "_csv", Csv), \
+            patch.dict(engine_server._PARSED_TABLES, clear=True):
+        with patch.object(request_validation, "MAX_UPLOAD_CELLS", 7):
+            try:
+                engine_server._parsed_tables(sheets)
+                raise AssertionError("a workbook past its cells is built")
+            except RequestValidationError as exc:
+                assert exc.status_code == 413 and "too many cells" in str(exc), exc
+        assert not built and len(readings) == 2, (built, readings)
+        with patch.object(request_validation, "MAX_UPLOAD_COLUMNS", 2):
+            try:
+                engine_server._sheet_readings(sheets)
+                raise AssertionError("a sheet past its columns is read on")
+            except RequestValidationError as exc:
+                assert exc.status_code == 413 and "orders has too many columns" in str(exc), exc
+        readings.clear()
+        parsed = engine_server._parsed_tables(sheets)
+        assert [table["name"] for table in parsed] == ["orders", "notes"] and built == ["orders", "notes"]
+        assert len(readings) == 2, f"each sheet's CSV is read once, not {len(readings)} times for two sheets"
 
 
 def test_a_requests_tables_are_bounded_by_its_body_alone():
@@ -1817,7 +2005,9 @@ TESTS = [
     test_a_worksheet_as_wide_as_the_column_limit_is_read_and_one_column_more_is_refused,
     test_physical_columns_obey_excel_bounds_even_without_a_declared_range,
     test_title_lines_over_a_header_reach_the_sheet_the_compiler_reads,
-    test_the_clients_upload_limits_are_the_engines,
+    test_every_client_reads_the_one_upload_limits_definition,
+    test_a_gzip_body_expands_in_pieces_within_its_bound_and_only_a_sheets_upload_may_send_one,
+    test_a_sheets_csv_is_read_once_and_its_cells_counted_before_any_row_is_built,
     test_a_blank_column_between_two_tables_reaches_the_compiler_as_a_gap,
     test_physical_import_metadata_survives_validation_storage_and_source_identity,
     test_parsed_table_cache_binds_source_positions_and_returns_fresh_metadata,

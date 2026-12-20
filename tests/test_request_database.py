@@ -982,6 +982,62 @@ def test_a_workbook_is_prepared_once_while_requests_wait_for_it():
     assert not prepared._PREPARING
 
 
+def test_a_workbook_past_the_cache_is_prepared_once_for_every_request_waiting_on_it_and_once_a_request():
+    """Section 25, K4 (2026-12-20): one preparation of a workbook runs at a time, and a request that found it in progress
+    waited, then looked for it among the kept ones: a workbook past the cache (WORKBOOK_CACHE_CELLS) was not kept, so
+    each waiter prepared it again, one after another (two copies of one large file asked at once prepared it twice).
+    The waiters now read the preparation they waited on, kept or not, and a request that reads its workbook again (a
+    retry, a second pass) is given the one it read. Contrastive: a workbook within the cache is kept and read as before,
+    and another request prepares a workbook past the cache again."""
+    import threading
+    import engine.program.answer as answer
+    from engine.tables import normalize_tables
+
+    tables = normalize_tables([{"name": "orders", "columns": ["Order", "Amount"], "rows": [["a", "1"], ["b", "2"]]}])
+    calls, started, release = [], threading.Event(), threading.Event()
+
+    def slow(workbook):
+        calls.append(workbook)
+        started.set()
+        release.wait(5)
+        return object()
+
+    with patch.object(answer, "prepare", slow), patch.dict(prepared._WORKBOOKS, clear=True), \
+            patch.object(prepared, "WORKBOOK_CACHE_CELLS", 1):
+        results = []
+        first = threading.Thread(target=lambda: results.append(prepared.prepared_workbook(tables)))
+        first.start()
+        assert started.wait(5)
+        waiting = [threading.Thread(target=lambda: results.append(prepared.prepared_workbook(tables))) for _ in range(3)]
+        for thread in waiting:
+            thread.start()
+        time.sleep(0.2)
+        release.set()
+        first.join(5)
+        for thread in waiting:
+            thread.join(5)
+        assert len(calls) == 1 and len(results) == 4 and len({id(result[1]) for result in results}) == 1, (len(calls), results)
+        assert not prepared._WORKBOOKS, "a workbook past the cache is not kept"
+        prepared.prepared_workbook(tables)
+        assert len(calls) == 2, "another request prepares it again"
+
+        database = prepared.RequestDatabase()
+        token = prepared._DATABASE.set(database)
+        try:
+            once = prepared.prepared_workbook(tables)
+            again = prepared.prepared_workbook(tables)
+        finally:
+            prepared._DATABASE.reset(token)
+            database.close()
+        assert len(calls) == 3 and once[1] is again[1], "a request reads its workbook once"
+
+    with patch.object(answer, "prepare", slow), patch.dict(prepared._WORKBOOKS, clear=True):
+        calls.clear()
+        kept = prepared.prepared_workbook(tables)
+        assert prepared.prepared_workbook(tables)[1] is kept[1] and len(calls) == 1, "within the cache it is kept"
+    assert not prepared._PREPARING
+
+
 def test_a_workbook_prepared_again_in_one_process_is_counted_on_its_timing_line():
     """B1 (the Accuracy review, 2026-12-17): TripAdvisor's first question counted two compiles (program_compile_n = 2), and
     whether the same content was being prepared twice could not be read from the [timing] line. A content this process
@@ -1323,6 +1379,7 @@ TESTS = [
     test_a_question_starts_its_tables_preparations_beside_its_first_steps,
     test_a_background_preparation_prints_its_own_timing_line,
     test_a_workbook_is_prepared_once_while_requests_wait_for_it,
+    test_a_workbook_past_the_cache_is_prepared_once_for_every_request_waiting_on_it_and_once_a_request,
     test_a_workbook_prepared_again_in_one_process_is_counted_on_its_timing_line,
     test_a_decimal_result_compares_with_an_untyped_number,
     test_every_value_is_held_exactly_as_the_planner_types_it,

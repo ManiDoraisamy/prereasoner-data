@@ -305,6 +305,14 @@ replay. The legacy Wikidata schema migration is still pending.
    edit not yet recalculated is kept, one record for each account's conversation in the tab, across a reload, another
    conversation's opening and an upload that fails, until the store has taken it (`workbook.js` `restoreInputEdits`,
    `acceptedInputs`).
+   The upload's limits have one definition, `web/public/lib/upload-limits.js`: the engine and the chat service read
+   its JSON (`engine/request_validation.py`), the page and the Excel task pane load it, and the Sheets sidebar gives it
+   to each call into the add-on's script (`sheets-addon/Code.js` `limits_`), which loads no page file. A sheets upload
+   alone travels gzip-compressed where the client compresses (`syncBody`); the chat service passes it on as it came,
+   and the engine expands it in pieces no further than `MAX_SYNC_BYTES` (`engine/request_limits.py`), refusing an
+   encoded body on any other route (415). Each sheet's CSV is read once: its cells and columns are counted on that
+   reading before any row is built (`engine/server.py` `_sheet_readings`, 413 past them), and its rows and grid are
+   built from it (`engine/tables.py` `read_csv`).
    `engine.server` verifies the Firebase principal and ownership on every call and
    parses each stored snapshot once per instance (an inline upload in the request is stored the same way). A request
    repeated with
@@ -437,7 +445,8 @@ Only the retry (step 8 below) runs a query a model wrote.
 2. `prepared_workbook` compiles it, types its text dates (one Decisions call) and, beside them, asks the unit of
    magnitude each table writes its figures in from its title and headers (one Decisions call: `closed.scale_record`;
    "Fiscal Years 2020 to 2024 ($000)" counts thousands), warms the decoder and lists each table's targets, once per
-   content, kept in the process (`WORKBOOK_CACHE_CELLS`); in a served request the stock
+   content, kept in the process (`WORKBOOK_CACHE_CELLS`); requests that find its preparation in progress read its
+   result, kept or not, and a request reads its workbook once (`RequestDatabase` holds it); in a served request the stock
    reading's vectors its conversation keeps for its tables are held before the reading (`hold_sheet_vectors`).
 3. In a served request the world layer's links connect it (`engine/program/connected.py`). `KnowledgeReasoner._serve`
    registers `link_request` on the request's database; the own-data path's first read of the workbook builds the

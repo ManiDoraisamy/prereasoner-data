@@ -52,6 +52,11 @@ function chartTab(id, name) {
   return {getType: () => 'OBJECT', getSheetId: () => id, getName: () => name, getIndex: () => id, isSheetHidden: () => false,
     getLastRow: refuse, getLastColumn: refuse, getRange: refuse};
 }
+// The upload limits' one definition, as the sidebar loads it, and the calls its callServer gives them to.
+const SHARED = {};
+vm.runInNewContext(fs.readFileSync(path.join(root, '../web/public/lib/upload-limits.js'), 'utf8'), SHARED);
+const SIDEBAR_LIMITED = (fs.readFileSync(path.join(root, '../web/public/office/sheets/sidebar.js'), 'utf8')
+  .match(/var LIMITED = \[([^\]]*)\]/)[1].match(/'([A-Za-z]+)'/g) || []).map(name => name.slice(1, -1));
 // Code.js in its own context with Apps Script stubs; `responses` answers UrlFetchApp by URL.
 function load(spreadsheet, responses = {}) {
   const fetches = [];
@@ -76,6 +81,13 @@ function load(spreadsheet, responses = {}) {
   vm.createContext(context);
   vm.runInContext(source, context);
   context.fetches = fetches;
+  // What the sidebar's callServer does: each call that reads or sends the sheet carries the upload limits, their one
+  // definition (web/public/lib/upload-limits.js), which the script cannot load.
+  context.raw = {};
+  for (const name of SIDEBAR_LIMITED) {
+    const call = context.raw[name] = context[name];
+    context[name] = request => call(Object.assign({}, request, {limits: SHARED.UPLOAD_LIMITS}));
+  }
   // What the sidebar does: the plan, then each tab, some of which may come back left out.
   context.readAll = scope => {
     const plan = context.getWorkbookPlan({scope});
@@ -175,11 +187,23 @@ assert(normalizeGrids(shifted.grids)[0].csv.startsWith('Column A,Column B,Column
   equal(dates[2002][0], serial(2024, 2, 10, 3, 30), 'after it');
 }
 
-// Apps Script cannot load web/public/lib/upload-limits.js, so the add-on's copy is pinned to it here.
-const shared = {};
-vm.runInNewContext(fs.readFileSync(path.join(root, '../web/public/lib/upload-limits.js'), 'utf8'), shared);
-for (const key of ['sheets', 'columns', 'cells']) equal(addon.GRID_LIMITS[key], shared.UPLOAD_LIMITS[key], key);
-equal(Object.keys(addon.GRID_LIMITS).sort(), ['cells', 'columns', 'sheets'], 'a tab\'s rows have no limit of their own');
+// Apps Script cannot load web/public/lib/upload-limits.js: the script holds no limit of its own, and reads the ones
+// the sidebar gives each call that reads or sends the sheet. A call without them is refused in words (an open sidebar
+// older than the script), and the limits a call is given are the ones it holds the sheet to.
+const shared = SHARED;
+assert.ok(!/GRID_LIMITS|REQUEST_LIMITS|REQUEST_BYTES|1000000|30 \* 1024/.test(source), 'no copy of a limit in the script');
+for (const name of ['getSidebarContext', 'getWorkbookSchema', 'getWorkbookPlan', 'getWorkbookTab', 'syncPrereasonerConversation',
+  'askPrereasoner', 'savePrereasonerSheetConversation']) {
+  assert.ok(SIDEBAR_LIMITED.includes(name), name + ' is given the limits'); checks++;
+}
+{
+  const bare = load(book([orders, notes]));
+  assert.throws(() => bare.raw.getWorkbookPlan({}), /out of date\. Close and reopen the sidebar/); checks++;
+  equal(bare.raw.getWorkbookPlan({limits: shared.UPLOAD_LIMITS}).tabs, ['Orders', 'Notes'], 'both fit the definition\'s cells');
+  const held = bare.raw.getWorkbookPlan({limits: Object.assign({}, shared.UPLOAD_LIMITS, {cells: 6})});
+  equal(held.tabs, ['Orders'], 'the cells given are the ones a read holds');
+  equal(held.leftOut, [{name: 'Notes', reason: 'one read holds 6 cells'}], 'and the tab past them is left out, said so');
+}
 
 // A chart tab is skipped by everything that walks the tabs: "The action is not supported for OBJECT sheet" kept four real
 // workbooks from opening (2026-11-01), active or not.
@@ -226,7 +250,7 @@ assert.throws(() => load(book([blank])).getSidebarContext(), /header row and at 
 // A tab past them that really holds that much is left out, by name and with why, and never takes the workbook down: "The
 // active sheet exceeds the current analysis capacity" kept a whole real workbook from opening (2026-11-01).
 const dense = [Array.from({length: 26}, (_, i) => 'c' + i)].concat(Array.from({length: 40000}, () => Array(26).fill(1)));
-const over = addon.GRID_LIMITS.columns + 1;
+const over = shared.UPLOAD_LIMITS.columns + 1;
 const wide = sheet(5, 'Wide', [Array.from({length: over}, (_, i) => 'c' + i), Array.from({length: over}, () => 1)]);
 for (const [tab, reason] of [[wide, 'it has more than 1,000 columns'], [sheet(15, 'Dense', dense), 'it has more than 1,000,000 cells']]) {
   const alone = load(book([tab]));
@@ -292,7 +316,7 @@ equal(load(book([sheet(11, 'NT', rows(30000)), sheet(12, 'SI', dense, {hidden: t
 }
 // Formats and merges stay with their cells, and a merge over a dropped column ends at the last kept one.
 {
-  const across = addon.GRID_LIMITS.columns + 144;     // past the columns a tab may have, by where one cell is
+  const across = shared.UPLOAD_LIMITS.columns + 144;     // past the columns a tab may have, by where one cell is
   const row = (first, last) => { const cells = Array(across).fill(''); cells[0] = first; cells[1] = last; cells[across - 1] = last; return cells; };
   const formats = Array.from({length: 3}, () => { const cells = Array(across).fill('General'); cells[1] = 'yyyy-mm-dd'; cells[across - 1] = '0.00'; return cells; });
   const far = sheet(62, 'Far', [row('id', 'placed'), row(1, 45292), row(2, 45293)],
@@ -311,7 +335,7 @@ equal(load(book([sheet(11, 'NT', rows(30000)), sheet(12, 'SI', dense, {hidden: t
   equal([read.rows.length, read.rows[100], read.rows[101], read.rows[102]],
     [103, [100, 1], ['', ''], ['note', 7]]);
   // The columns alone bringing a tab within the limits keep its rows where they are.
-  const spaced = sheet(64, 'Spaced', [['a', 'b'], ['', ''], [1, 2]].map(cells => cells.concat(Array(addon.GRID_LIMITS.columns).fill(''), [cells[0] === 'a' ? 'z' : ''])));
+  const spaced = sheet(64, 'Spaced', [['a', 'b'], ['', ''], [1, 2]].map(cells => cells.concat(Array(shared.UPLOAD_LIMITS.columns).fill(''), [cells[0] === 'a' ? 'z' : ''])));
   equal(load(book([spaced])).getWorkbookTab({name: 'Spaced'}).rows, [['a', 'b', 'z'], ['', '', ''], [1, 2, '']]);
   // A tab still past them once trimmed is left out, saying which limit it is past.
   const stillLong = rows(400001).map((cells, r) => cells.concat([''], [r === 0 ? 'stray' : 1]));
@@ -416,7 +440,6 @@ assert.throws(() => escaped.syncPrereasonerConversation({tables: [{name: 'Paths'
 equal(escaped.fetches.filter(call => call.url.endsWith('/api/conversation/sync')).length, 0, 'nothing posted');
 escaped.syncPrereasonerConversation({tables: [{name: 'Paths', data: paths('/')}]});
 equal(escaped.fetches.filter(call => call.url.endsWith('/api/conversation/sync')).length, 1, 'the plain cells are posted');
-equal(addon.REQUEST_BYTES, shared.UPLOAD_LIMITS.requestBytes, 'the request ceiling is the upload limits\' own');
 // At the limit itself: cells whose JSON escapes or UTF-8 bytes outnumber their characters, padded to one byte under,
 // at and one over the body the service reads, measured on the body the first of them posted. Counted in characters,
 // each is millions under it.
@@ -426,7 +449,7 @@ for (const kind of ['escapes', 'multibyte']) {
   const exact = load(book([notes]), {'https://identitytoolkit.googleapis.com/': [200, {idToken: 'firebase-id-token'}]});
   const posted = () => exact.fetches.filter(call => call.url.endsWith('/api/conversation/sync'));
   exact.syncPrereasonerConversation({tables: cells(0)});
-  const base = Buffer.byteLength(JSON.stringify(posted()[0].body)), limit = addon.REQUEST_BYTES;
+  const base = Buffer.byteLength(JSON.stringify(posted()[0].body)), limit = shared.UPLOAD_LIMITS.requestBytes;
   for (const over of [-1, 0, 1]) {
     const tables = cells(limit + over - base), before = posted().length;
     assert(tables[0].data.length < limit - 4 * 1048576, 'counted in characters, it is far under');

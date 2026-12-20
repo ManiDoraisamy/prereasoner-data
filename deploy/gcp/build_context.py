@@ -35,6 +35,7 @@ SOURCE_ALLOWLIST = (
     "regress",
     "mcp_server",
     "orchestrator",
+    "web/public/lib/upload-limits.js",      # the upload limits' one definition, read by engine/request_validation.py
 )
 SOURCE_SUITE_ALLOWLIST = (
     *SOURCE_ALLOWLIST,
@@ -120,6 +121,7 @@ SOURCE_CHAT_ALLOWLIST = (
     "THIRD_PARTY.md",
     "cloudbuild.orchestrator.yaml",
     *chat_engine_sources(),
+    "web/public/lib/upload-limits.js",      # the upload limits' one definition, read by engine/request_validation.py
     "mcp_server",
     "orchestrator",
     "tests",

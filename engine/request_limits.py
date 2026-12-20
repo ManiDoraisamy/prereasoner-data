@@ -10,6 +10,7 @@ import json
 import re
 import threading
 import time
+import zlib
 from collections import defaultdict, deque
 from dataclasses import dataclass
 from typing import Callable
@@ -40,10 +41,62 @@ def parse_content_length(value: str | None, max_bytes: int) -> int:
     return length
 
 
-def read_json_object(stream, content_length: str | None, max_bytes: int) -> dict:
-    """Read one bounded JSON object, rejecting malformed JSON and top-level arrays."""
+def body_encoding(headers, *, gzip: bool = False) -> str:
+    """The body's Content-Encoding, read before the body: "" for none (or identity), "gzip" where the route takes it
+    (``gzip``: a sheets upload, POST /api/conversation/sync, alone), and a 415 for any other, two stacked included."""
+    if hasattr(headers, "get_all"):                    # http.server's headers: each Content-Encoding line it was sent
+        values = headers.get_all("Content-Encoding") or []
+    else:
+        values = [headers.get("Content-Encoding") or headers.get("content-encoding") or ""]
+    encoding = ",".join(value.strip() for value in values).lower()
+    if encoding in ("", "identity"):
+        return ""
+    if gzip and encoding == "gzip":
+        return "gzip"
+    raise JSONBodyError("unsupported content encoding", 415)
+
+
+_GZIP_READ = 64 * 1024
+
+
+def _gunzipped(stream, length: int, expanded_bytes: int) -> bytes:
+    """One gzip member of ``length`` bytes read from ``stream`` in pieces and expanded no further than
+    ``expanded_bytes``: a body that expands past them is refused (413) as soon as it does, so a small compressed body
+    never makes a large one in memory; a truncated, corrupt or trailing body is refused (400)."""
+    decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
+    out = bytearray()
+    remaining = length
+    while remaining:
+        piece = stream.read(min(remaining, _GZIP_READ))
+        if not piece:
+            raise JSONBodyError("incomplete request body")
+        remaining -= len(piece)
+        while piece:
+            try:
+                out += decoder.decompress(piece, expanded_bytes - len(out) + 1)
+            except zlib.error as exc:
+                raise JSONBodyError("invalid gzip body") from exc
+            if len(out) > expanded_bytes:
+                raise JSONBodyError("payload too large", 413)
+            if decoder.unused_data:
+                raise JSONBodyError("one gzip member expected")
+            piece = decoder.unconsumed_tail
+    if not decoder.eof:
+        raise JSONBodyError("incomplete gzip body")
+    return bytes(out)
+
+
+def read_json_object(stream, content_length: str | None, max_bytes: int, *, encoding: str = "",
+                     expanded_bytes: int | None = None) -> dict:
+    """Read one bounded JSON object, rejecting malformed JSON and top-level arrays. ``max_bytes`` bounds the body as it
+    travels; a gzip body (``encoding``, body_encoding) is expanded no further than ``expanded_bytes``."""
     length = parse_content_length(content_length, max_bytes)
-    raw = stream.read(length) if length else b"{}"
+    if encoding == "gzip":
+        if not length or expanded_bytes is None:
+            raise JSONBodyError("missing gzip body")
+        raw = _gunzipped(stream, length, expanded_bytes)
+    else:
+        raw = stream.read(length) if length else b"{}"
     try:
         value = json.loads(raw)
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
