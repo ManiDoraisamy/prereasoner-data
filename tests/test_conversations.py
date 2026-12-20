@@ -288,6 +288,62 @@ def test_the_answer_shown_is_stale_by_the_store_never_by_a_hash_the_page_sends()
         assert synced["changed"] is False and synced["stale"] is stale and synced["dataset_version"] == version, (case, synced)
 
 
+class _CatalogStore(_StaleStore):
+    """The store as list_analyses reads it: the catalog's rows in its order (updated_at, then id) and the turns kept."""
+
+    def __init__(self, analyses, turns=()):
+        super().__init__(1, turns)
+        self.analyses = list(analyses)
+
+    def execute(self, statement, params=None):
+        if 'SELECT a.analysis_id, a.slug, a.latest_question' in str(statement):
+            self.statements.append((str(statement), params))
+            self.rows = [(analysis_id, slug, slug, 1, False) for analysis_id, slug in self.analyses]
+        elif 'SELECT 1 FROM "chat"."user_conversation"' in str(statement):
+            self.one = (1,)
+        else:
+            super().execute(statement, params)
+
+
+def test_the_catalog_names_the_analysis_the_last_answer_showed():
+    """customer-orders #8, "how about Belgium?" after the total in France, revised the count of orders in 2 of 5 Chrome
+    runs on 2026-12-18 and in 1 of 40 sends of its byte-equal request: the catalog named both analyses by their
+    questions in its order, updated_at, which a sync of changed sheets sets on every analysis at once, so they tie and
+    fall to their ids, and nothing told the model which one the last answer showed (the Accuracy review's ruling,
+    option D). The catalog marks that analysis ``latest`` from the turns kept: the last turn that answered, its kept
+    retry's workbook where the retry answered with one; a turn that answered nothing moves nothing."""
+    cid = "c_" + "e" * 32
+    count, total = ("a_" + "1" * 32, "count_of_orders"), ("a_" + "2" * 32, "total_amount")
+    cases = [
+        ("the last answer showed the analysis listed first", [count, total], [_turn(_revision(total[0], 1)),
+                                                                               _turn(_revision(count[0], 1))],
+         count[0]),
+        ("the last answer showed the analysis listed last", [count, total], [_turn(_revision(count[0], 1)),
+                                                                              _turn(_revision(total[0], 2))], total[0]),
+        ("a later turn that failed moves nothing", [count, total],
+         [_turn(_revision(total[0], 1)), _turn(None, status="failed")], total[0]),
+        ("a later turn that asked back moves nothing", [count, total],
+         [_turn(_revision(total[0], 1)), _turn(None, status="clarified")], total[0]),
+        ("a kept retry that answered with its own revision", [count, total],
+         [_turn(_revision(total[0], 1), _retried(_revision(total[0], 2)))], total[0]),
+        ("a kept retry saying the sheet cannot answer leaves its turn's analysis", [count, total],
+         [_turn(_revision(count[0], 1), _retried(None, answerable=False, version=1))], count[0]),
+        ("an answer whose workbook was not saved names none", [count, total],
+         [_turn(_revision(total[0], 1)), _turn(None, version=1)], None),
+        ("a conversation from before the turn store names none", [count, total], [], None),
+    ]
+    for case, analyses, turns, shown in cases:
+        store = _CatalogStore(analyses, turns)
+        with patch.object(conversations, "_pg", return_value=_Connection(store)):
+            catalog = conversations.list_analyses("user", cid)
+        assert [item["analysis_id"] for item in catalog] == [analysis_id for analysis_id, _ in analyses], case
+        assert [item["analysis_id"] for item in catalog if item["latest"]] == ([shown] if shown else []), (case, catalog)
+        assert all(item["latest"] is (item["analysis_id"] == shown) for item in catalog), (case, catalog)
+    store = _CatalogStore([])
+    with patch.object(conversations, "_pg", return_value=_Connection(store)):
+        assert conversations.list_analyses("user", cid) == []
+
+
 def test_a_real_edit_makes_the_answer_shown_stale_in_the_syncs_own_response():
     """A cell edited and synced: the sync's own response says the answer shown is stale, at once, with no reload
     (get_conversation was the only one to say it); an answer that already read newer sheets than the shown one's is
@@ -1919,6 +1975,7 @@ TESTS = [
     test_conversation_page_uses_a_stable_timestamp_and_id_cursor,
     test_save_state_locks_and_replaces_only_the_previous_state_bytes,
     test_the_answer_shown_is_stale_by_the_store_never_by_a_hash_the_page_sends,
+    test_the_catalog_names_the_analysis_the_last_answer_showed,
     test_a_real_edit_makes_the_answer_shown_stale_in_the_syncs_own_response,
     test_a_late_save_cannot_replace_the_same_pages_newer_turn,
     test_save_state_rejects_an_oversized_snapshot_and_rolls_back,

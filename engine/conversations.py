@@ -680,7 +680,11 @@ def cancel_analysis(user_id, conversation_id, descriptor):
 
 
 def list_analyses(user_id, conversation_id):
-    """Return the compact, authoritative catalog supplied to the orchestrator."""
+    """Return the compact, authoritative catalog supplied to the orchestrator. The analysis the conversation's last
+    answer showed is ``latest`` (_shown_analysis, from the turns kept): the catalog's order cannot say it, a sync of
+    changed sheets setting every analysis's updated_at at once, so they tie and fall to their ids; the chat names it
+    to the model, which a follow-up that changes only a filter modifies (customer-orders' "how about Belgium?" revised
+    the count where the total was shown: 2 of 5 Chrome runs and 1 in 40 sends, 2026-12-18)."""
     if not _ID_RE.fullmatch(conversation_id or ""):
         raise NotOwned("conversation not found")
     conn = _pg()
@@ -700,8 +704,10 @@ def list_analyses(user_id, conversation_id):
                         'WHERE conversation_id = %s AND user_id = %s', (conversation_id, user_id))
             if cur.fetchone() is None:
                 raise NotOwned("conversation not found")
+            return []
+        shown = _shown_analysis(cur, conversation_id)
         return [{"analysis_id": row[0], "slug": row[1], "latest_question": str(row[2])[:240],
-                 "revision": int(row[3]), "stale": bool(row[4])} for row in rows]
+                 "revision": int(row[3]), "stale": bool(row[4]), "latest": row[0] == shown} for row in rows]
     finally:
         conn.close()
 
@@ -1073,6 +1079,29 @@ def _retry_answered(retry) -> bool:
     return isinstance(retry, dict) and (retry.get("check") or {}).get("state") == "retried"
 
 
+def _last_answered_turn(cur, conversation_id):
+    """The conversation's last kept turn that answered (TurnStore, the highest seq with status answered): its workbook
+    descriptor, kept retry and the version of the sheets it read, or None where no turn answered (none yet, or a
+    conversation made before the turn store, 2026-12-16). A turn that answered nothing (failed, asked back, a chat
+    reply) leaves the answer before it in view."""
+    cur.execute('SELECT analysis, retry, dataset_version FROM "chat"."conversation_turn" WHERE conversation_id = %s '
+                'AND status = %s ORDER BY seq DESC LIMIT 1', (conversation_id, "answered"))
+    turn = cur.fetchone()
+    return None if turn is None else (turn[0] or None, turn[1] or {}, turn[2])
+
+
+def _shown_analysis(cur, conversation_id) -> str | None:
+    """The id of the analysis the conversation's last answer showed: its kept retry's workbook where the retry answered
+    with one, else its turn's own; None where no turn answered or the answer saved no workbook."""
+    turn = _last_answered_turn(cur, conversation_id)
+    if turn is None:
+        return None
+    analysis, retry, _read = turn
+    if _retry_answered(retry) and isinstance(retry.get("analysis"), dict):
+        analysis = retry["analysis"]
+    return analysis.get("analysis_id") if isinstance(analysis, dict) else None
+
+
 def _answer_stale(cur, conversation_id, dataset_version) -> bool:
     """Whether the answer the conversation shows read an older version of its sheets than the one it stores. The
     answer shown is its last kept turn that answered (TurnStore, the highest seq with status answered): its kept
@@ -1092,9 +1121,7 @@ def _answer_stale(cur, conversation_id, dataset_version) -> bool:
     carried a hash of the source its answer read in its saved snapshot, taken from a record its tab kept across
     conversations, and 75 of the gate account's 86 conversations held another conversation's hash, each offering
     "Answer is stale. Recalculate" (the eleventh outside review, 2026-12-17)."""
-    cur.execute('SELECT analysis, retry, dataset_version FROM "chat"."conversation_turn" WHERE conversation_id = %s '
-                'AND status = %s ORDER BY seq DESC LIMIT 1', (conversation_id, "answered"))
-    turn = cur.fetchone()
+    turn = _last_answered_turn(cur, conversation_id)
     if turn is None:
         cur.execute('SELECT ar.dataset_version FROM "chat"."analysis_revision" ar '
                     'JOIN "chat"."analysis" a ON a.analysis_id = ar.analysis_id '
@@ -1103,7 +1130,7 @@ def _answer_stale(cur, conversation_id, dataset_version) -> bool:
         row = cur.fetchone()
         read = row[0] if row else None
     else:
-        analysis, retry, read = turn[0] or None, turn[1] or {}, turn[2]
+        analysis, retry, read = turn
         # a retry that answered shows its own answer, where it says what it read (a version, or its workbook)
         if _retry_answered(retry) and (retry.get("dataset_version") is not None or retry.get("analysis")):
             analysis, read = retry.get("analysis"), retry.get("dataset_version")

@@ -140,6 +140,8 @@ clear answer about their data, in plain English.
      ranking asked again with other cutoffs, or ranked by another measure, is also `modify`: after the
      courses instructors never taught among the top 4 by enrolments, the same list among the top 2 by
      fees modifies it. Another aggregate of a column (the highest instead of the average) is a new analysis.
+     A follow-up that changes only a filter of the last answer ("and for Spain?") modifies `latest_analysis`
+     in INTENT CONTEXT, the analysis that answer showed.
      Copy the exact analysis_id and slug from EXISTING ANALYSES. Never invent an ID.
    - `inspect`: the user explicitly asks to reopen or show a prior workbook/revision without recomputing it.
      Copy its exact analysis_id and slug; include revision only when the user names a historical revision.
