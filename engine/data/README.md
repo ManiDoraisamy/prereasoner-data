@@ -5,23 +5,24 @@ Everything the serving engine opens at runtime lives here (override the location
 `*.npz` and `*.previous`, and keeps the retired `qwen_lora/`, `*.gguf` and `sql_proposer/` out of git) and
 must be fetched/produced separately; the small CSV/JSON artifacts are committed.
 
-## Verify the runtime bundle
+## Provision the runtime bundle
 
-This source revision requires the exact files in [weights_manifest.json](weights_manifest.json).
-The [public repository](https://huggingface.co/prereasoner/prereasoner-weights) at
-`6b13f1f25ecdd84bf0058b3a650e7db8eee25a77` contains different bytes for all three word files.
-A public download alone cannot provision this revision. The
-[offline example](../../README.md#start-here) and hermetic suites work without these files.
+```
+python -m engine.fetch_weights
+```
 
-If you already have the matching bundle, place `words.json`, `scale.npy` and `vectors.npy` in
-`engine/data/kb_words/` and verify from the repository root with `python -m engine.fetch_weights`.
-This checks the local bundle before importing a download client. A mismatch must be resolved at
-the source. Keep the hashes and the checks intact.
+This downloads the three files of [weights_manifest.json](weights_manifest.json)'s `files` map
+(`kb_words/words.json`, `scale.npy` and `vectors.npy`, about 470 MB) from the public
+[weight repository](https://huggingface.co/prereasoner/prereasoner-weights) at the revision the
+manifest pins, checks each against its SHA-256 and installs them only when every file matches.
+No account or token is needed. The [offline example](../../README.md#start-here) and the hermetic
+suites run without these files.
 
-For a revision with published files, install `deploy/gcp/requirements.txt` in a separate
-Python 3.11 environment and run the same command. Linux CI installs the hash-locked
-`deploy/gcp/requirements.lock.txt`. Public downloads require no account or token.
-The downloader verifies the staged bundle before installing it.
+The download needs the `huggingface_hub` package. The Linux service lock
+(`deploy/gcp/requirements.lock.txt`, which CI and the deployment install) includes it; in a Windows
+test environment run `python -m pip install huggingface_hub` first. A bundle already in place is
+verified without the package, so the same command checks a copy you placed by hand. Override the
+source with `PREREASONER_WEIGHTS_REPO`; set `HF_TOKEN` only when that repository needs it.
 
 Only authorized maintainers publish through `training.kb_tables.promote`. The `--publish`
 step uploads changed files and prints a revision. The separate `--revision` step verifies

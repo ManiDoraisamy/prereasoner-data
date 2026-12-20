@@ -93,11 +93,12 @@ Use a new shell for the service and activate your virtual environment. The defau
 Gemini Embedding 2 through Vertex AI. The Decisions API and Gemini 4 Neon retries use
 `GOOGLE_API_KEY`. These calls can incur charges. The optional bge-m3 runtime requires its own bundle.
 
-Follow [runtime artifact setup](../engine/data/README.md). The current public revision fails
-the hash check. With a matching local bundle, start PostgreSQL, run
-the one-time seed, and start the engine:
+Fetch the runtime bundle ([runtime artifact setup](../engine/data/README.md)), start PostgreSQL,
+run the one-time seed, and start the engine:
 
 ```powershell
+python -m pip install huggingface_hub
+python -m engine.fetch_weights
 docker compose up -d db
 docker compose --profile seed run --rm seed
 docker compose up --build

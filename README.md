@@ -137,9 +137,9 @@ print(run_dual(total, tables).rows)
 The international flights carry **18** passengers. Changing the first 5 to 9 should give 22.
 Changing the domestic 50 should leave the total unchanged.
 
-**Full service setup.** The current public weights revision lacks the three files with the
-required digests. The public download fails verification. A matching local bundle works.
-See [runtime artifacts](engine/data/README.md) before building the engine.
+**Full service setup.** `python -m engine.fetch_weights` downloads the public runtime bundle
+(about 470 MB, no account or token) and checks every file against the pinned hashes. See
+[runtime artifacts](engine/data/README.md), then [Install On A Local Machine](#install-on-a-local-machine).
 
 The [documentation map](docs/README.md) shows what runs today, what is opt-in, and what is planned.
 The core path for a new contributor:
@@ -272,12 +272,14 @@ $env:RUN_ORCHESTRATOR_TESTS = "0"
 python -m tests.run_all
 ```
 
-For the full service, first follow the [runtime bundle instructions](engine/data/README.md).
-The commands below assume a verified bundle and Docker Compose.
+The full service needs the runtime bundle ([engine/data/README.md](engine/data/README.md)) and
+Docker Compose. Fetch the bundle, then seed the database before asking a question that needs
+world facts:
 
 ```powershell
 Copy-Item .env.example .env
 # Set GOOGLE_CLOUD_PROJECT and GOOGLE_API_KEY in .env. On Windows also set GCLOUD_CONFIG_DIR.
+python -m pip install huggingface_hub
 python -m engine.fetch_weights
 docker compose up -d db
 docker compose --profile seed run --rm seed

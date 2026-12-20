@@ -393,7 +393,7 @@ merged = R.mergedTurns(saved, [], web);
 assert.strictEqual(merged.behind, false);
 assert.deepStrictEqual(merged.turns.map(turn => turn.saved), saved);
 
-// A retried turn keeps its first answer tied to the workbook that answer opened (section 25, K7): a retry of the same
+// A retried turn keeps its first answer tied to the workbook that answer opened: a retry of the same
 // analysis writes a later revision, the turn then opening the retry's, and "First answer" named no workbook, so the
 // first answer's own sheets were reachable from nowhere in the turn, live or on reload. Its revision is kept beside it,
 // and a client that opens analyses draws it there.

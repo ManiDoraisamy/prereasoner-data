@@ -254,7 +254,7 @@ _STALE_CASES = [
     ("the last turn failed, the answer before it current", 1, [_turn(_revision(_A, 1)), _turn(None, status="failed")],
      {(_A, 1): (1, _DONE, 1)}, False),
     # a failed first attempt whose kept retry answered is answered on every client (turn-renderer.js keptTurn), and
-    # its retry's answer is the one shown (section 25, K7): the store read the answer before it
+    # its retry's answer is the one shown: the store read the answer before it
     ("a failed first attempt whose retry answered on the stored sheets", 2,
      [_turn(_revision(_A, 1)), _turn(None, _retried(_revision(_B, 1)), status="failed")],
      {(_A, 1): (1, _DONE, 1), (_B, 1): (2, _DONE, 2)}, False),

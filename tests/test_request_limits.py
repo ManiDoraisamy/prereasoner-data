@@ -1651,7 +1651,7 @@ def test_a_labels_indent_reaches_the_sheet_the_compiler_reads():
 
 
 def test_every_client_reads_the_one_upload_limits_definition():
-    """web/public/lib/upload-limits.js is the upload limits' one definition (section 25, K4, 2026-12-20): the engine and
+    """web/public/lib/upload-limits.js is the upload limits' one definition (2026-12-20): the engine and
     the chat service read its JSON (engine/request_validation.py), the page, its import worker and the Excel task pane
     load the file, and the Sheets add-on's script, which loads no file of the page's, is given them by the sidebar on
     each call that reads or sends the sheet (sheets-addon/tests/addon.test.js). Until then the engine, the file and

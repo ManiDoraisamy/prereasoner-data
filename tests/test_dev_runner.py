@@ -235,7 +235,7 @@ def test_the_replay_grades_the_engines_own_pick() -> None:
     print("  PASS  the replay grades the engine's own pick, whatever the saved probabilities say")
 
 
-# ------------------------------------------------------------------------------------------ the stage map (section 25, K5)
+# ------------------------------------------------------------------------------------------ the stage map
 def test_each_question_takes_its_first_losing_stage() -> None:
     """K5: each question at the first stage that loses it, in serving order, from what the run measured, and the stage
     of what the person holds by default. A right pick is right whatever its mark, and a wrong program by the edit pair;

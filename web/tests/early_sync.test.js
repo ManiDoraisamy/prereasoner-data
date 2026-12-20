@@ -193,7 +193,7 @@ function page({ signedIn = true, sample = false } = {}) {
     }
   }
   // Every page that runs the sheets' sync loads the upload limits, whose syncBody it reads when it sends: reason.html and
-  // knowledge.html loaded none until 2026-12-20, so their uploads went unmeasured (section 25, K4).
+  // knowledge.html loaded none until 2026-12-20, so their uploads went unmeasured.
   for (const name of fs.readdirSync(pub).filter(file => file.endsWith('.html'))) {
     const html = fs.readFileSync(path.join(pub, name), 'utf8');
     const sync = html.search(/<script src="\/?lib\/workbook-conversations\.js/);

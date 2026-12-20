@@ -5,7 +5,7 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
-## Large files: one limit definition, a gzip upload, one CSV reading, one preparation (section 25, K4, 2026-12-20)
+## Large files: one limit definition, a gzip upload, one CSV reading, one preparation (2026-12-20)
 
 The upload limits were held three times: `engine/request_validation.py`, `web/public/lib/upload-limits.js` and the
 Sheets add-on's `sheets-addon/Code.js` (`GRID_LIMITS`, `REQUEST_LIMITS`, `REQUEST_BYTES`), kept equal by tests.
