@@ -50,7 +50,8 @@ Python ran. Record unavailable prerequisites as untested, never as passed.
 Run these before involving models, PostgreSQL, or network services:
 
 ```powershell
-pip install --require-hashes -r requirements-ci-windows.lock.txt
+python -m pip install --upgrade pip
+python -m pip install --require-hashes -r requirements-ci-windows.lock.txt
 python -m pip_audit -r requirements-ci-windows.lock.txt
 python -m deploy.dependency_locks
 python -m bandit -q -r engine db deploy training orchestrator mcp_server -x tests -lll

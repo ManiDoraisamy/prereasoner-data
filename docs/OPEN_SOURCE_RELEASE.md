@@ -15,7 +15,8 @@ passes).
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install --require-hashes -r requirements-ci-windows.lock.txt
+python -m pip install --upgrade pip
+python -m pip install --require-hashes -r requirements-ci-windows.lock.txt
 $env:RUN_ENGINE_TESTS = "0"
 $env:RUN_ORCHESTRATOR_TESTS = "0"
 python -m tests.run_all

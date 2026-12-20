@@ -42,12 +42,14 @@ Copy-Item .env.example .env
 On Linux, use `python3.11 -m venv .venv`, `source .venv/bin/activate` and `cp .env.example .env`
 after cloning and entering the repository. Use `requirements-ci.lock.txt` in the install command below.
 
-Install the hash-locked Windows test environment for deterministic development. GitHub Actions uses
+Install the hash-locked Windows test environment for deterministic development (upgrade pip first: the pip
+that ships with Python 3.11.0 refuses a hash-locked file whose packages name extras). GitHub Actions uses
 the corresponding Linux lock. The matching `.txt` file without `.lock` is the maintained input used
 to regenerate both locks:
 
 ```powershell
-pip install --require-hashes -r requirements-ci-windows.lock.txt
+python -m pip install --upgrade pip
+python -m pip install --require-hashes -r requirements-ci-windows.lock.txt
 npm ci
 ```
 
