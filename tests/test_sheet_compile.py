@@ -15,7 +15,7 @@ from engine.sheet.names import (AXIS_GROUP, AXIS_PERIOD, AXIS_SEQUENCE, BAND, CO
                                 MEASURE, NOTE, P_MONTH, P_YEAR, PEER, ROW_TOTAL, S_AUTOFILTER_TOP, S_FORMULA_TOTAL, S_FROZEN_LAST, S_SPANNED_KEY, SECTION_LABEL, SHEET_CHART, STRAY_ERROR,
                                 STRAY_LABEL, STRAY_NUMBER_WITH_WORD, STRAY_REPEATED_HEADER, SUBTOTAL, TAB_NAME, TITLE, TOTAL, V_NUMBER, V_TEXT)
 from engine.sheet.payload import tab_from_json, workbook_from_json
-from engine.sheet.values import cell_figures, figure_share, figures_of, format_kind, parse_number, parse_period
+from engine.sheet.values import cell_figures, figure_share, figures_of, format_kind, parse_number, parse_period, sum_in_order
 
 
 def _tab(rows, name="Sheet1", **more):
@@ -2448,6 +2448,38 @@ def test_a_texts_share_of_digits_is_counted_without_a_pass_over_each_mark():
     assert fast * 5 < slow, (fast, slow)      # 28 times measured: no pass of Python over each mark
 
 
+def test_figures_add_left_to_right_under_every_interpreter():
+    """Production's Python 3.11 adds a sheet's figures one after another, and from 3.12 builtin sum() compensates a run of
+    floats: the bold shares 1/12, 7/12 and 1/12 of the three lines under a bold header average 0.25 under a compensated
+    sum and just above it added in order, so the header was set apart from its lines under 3.14 and not under 3.11 (two
+    Enron tabs of 5,750 swept, 2026-12-18: Tufco_May01 and Daily Treas By BU Q3). The compiler adds with sum_in_order,
+    and builtins.sum's rounding, here 3.12's whatever interpreter runs the test, never reaches it."""
+    import builtins
+    real = builtins.sum
+
+    def compensated(iterable, start=0):
+        items = list(iterable)
+        if not items or not all(type(x) is float for x in items):
+            return real(items, start)
+        total, carry = float(start), 0.0
+        for x in items:
+            moved = total + x
+            carry += (total - moved) + x if abs(total) >= abs(x) else (x - moved) + total
+            total = moved
+        return total + carry
+
+    assert sum_in_order([1 / 12, 7 / 12, 1 / 12]) == 0.7500000000000001 and compensated([1 / 12, 7 / 12, 1 / 12]) == 0.75
+    tab = tab_from_json({"name": "S", "rows": [["Region", "Q1", "Q2"], ["a", 1, 2], ["b", 3, 4], ["c", 5, 6]],
+                         "rowStyles": [[0, 3, 3, 0, 0], [1, 12, 1, 0, 0], [2, 12, 7, 0, 0], [3, 12, 1, 0, 0]]})
+    builtins.sum = compensated
+    try:
+        facts = line_facts(Grid(tab, None))
+    finally:
+        builtins.sum = real
+    assert facts[1].bold_next is False, "the header is read as production's 3.11 reads it"
+    assert facts[3].bold_next is True
+
+
 TESTS = [
     test_a_texts_share_of_digits_is_counted_without_a_pass_over_each_mark,
     test_number_parser, test_a_minus_that_touches_a_figure_is_its_sign_where_nothing_touches_it_on_the_left, test_period_parser, test_format_kinds, test_formula_shapes, test_clean_table_comes_out_unchanged, test_title_lines_give_context, test_multi_row_header_joins_with_merges, test_a_label_carried_right_stops_where_the_group_above_it_ends,
@@ -2469,7 +2501,7 @@ TESTS = [
     test_a_label_and_value_the_records_hold_in_their_column_is_no_note, test_a_header_set_apart_from_its_units_line_by_blank_lines_is_one_header, test_a_value_spanning_columns_is_a_record_not_a_header, test_short_last_lines_under_their_records_are_records, test_a_chart_tab_and_empty_tabs_do_not_crash,
     test_origin_shifts_addresses, test_compile_is_deterministic, test_every_fact_traces_to_a_cell, test_header_decision_is_a_sum_over_named_features, test_xlsx_reader_builds_the_wire_payload,
     test_a_doubled_mark_is_no_value, test_a_line_that_repeats_one_word_across_the_figures_is_a_record,
-    test_header_lines_one_merged_cell_joins_are_one_header,
+    test_header_lines_one_merged_cell_joins_are_one_header, test_figures_add_left_to_right_under_every_interpreter,
 ]
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ import numpy as np
 
 from engine.sheet.grid import Grid
 from engine.sheet.names import F_CURRENCY, FX_AGG_COLUMN, FX_AGG_ROW, FX_COLUMN_ARITH, FX_LINK, FX_LINK_COLUMN, V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT
-from engine.sheet.values import parse_number, year_number
+from engine.sheet.values import parse_number, sum_in_order, year_number
 
 LABEL_VALUE = re.compile(r"^[^:]{2,40}:(\s|$)")
 _STYLE_WINDOW = 8
@@ -205,7 +205,7 @@ def _over_a_foot(grid: Grid, taken: dict[int, int], spans: dict[int, tuple[int, 
     for c, v in numbers.items():
         cells = [grid.rows[r][c].value for r in heads if c in grid.rows[r] and grid.rows[r][c].kind == V_NUMBER]
         unit = unit_of(max([places(x) for x in cells] + [places(v)]))
-        if v and len(cells) == len(heads) and sums_to(sum(cells), v, len(cells), unit):
+        if v and len(cells) == len(heads) and sums_to(sum_in_order(cells), v, len(cells), unit):
             hits += 1
     if hits < OVER_TIE_FIGURES or hits * 2 < len(numbers):
         return {}
@@ -224,7 +224,7 @@ def _no_chance(lines: int, figures: list[float]) -> bool:
     three hours' sums on 239 of its 60,000 lines. A figure that is the sum of the others on its own line (a total
     beside its parts) ties whenever they do and counts for nothing."""
     held = sorted(figures, reverse=True)
-    if len(held) > 2 and abs(held[0] - sum(held[1:])) < 0.005:
+    if len(held) > 2 and abs(held[0] - sum_in_order(held[1:])) < 0.005:
         held = held[1:]
     product = 1.0
     for value in held:
@@ -357,7 +357,7 @@ def _near_ties(grid: Grid, ties: dict[int, int], spans: dict[int, tuple[int, int
         near = 0
         for c, v in own.items():
             held = [numbers[o][c] for o in others if numbers[o].get(c)]
-            total = sum(held)
+            total = sum_in_order(held)
             if len(held) >= NEAR_TIE_LINES and v > max(held) and abs(total - v) <= NEAR_TIE_SHARE * v:
                 near += 1
         if near >= NEAR_TIE_FIGURES and near >= NEAR_TIE_MOST * len(own):
@@ -784,7 +784,7 @@ def line_facts(grid: Grid) -> dict[int, LineFacts]:
             return False
         at = position[row]
         near = filled[at + 1:at + 1 + _STYLE_WINDOW] if step > 0 else filled[max(0, at - _STYLE_WINDOW):at]
-        return bool(near) and sum(style[x][attr] for x in near) / len(near) <= 0.25
+        return bool(near) and sum_in_order(style[x][attr] for x in near) / len(near) <= 0.25
 
     facts: dict[int, LineFacts] = {}
     for at, r in enumerate(filled):

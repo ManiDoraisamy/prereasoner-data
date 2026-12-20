@@ -22,7 +22,7 @@ from engine.sheet.names import (AXIS_FLAG, AXIS_GROUP, AXIS_PERIOD, AXIS_SEQUENC
                                 P_DAY, P_YEAR, PEER, PERIOD, PRINTED_ROLES, RECORD, ROW_TOTAL, S_DATA_LINE, S_FILLED_DOWN, S_GROUP_TIE, S_KEY_STATED, S_KEY_TIE, S_LEVEL_TIE, S_REPEATED_HEADER, S_RULE_LINE, S_STRAY_KEY, S_TOTAL_OTHER_BLOCK, SECTION_LABEL, SHEET_CHART, SPACER, STRAY_DATE,
                                 STRAY_ERROR, STRAY_LABEL, STRAY_MARKER, STRAY_NOTE, STRAY_NUMBER_WITH_WORD, STRAY_REPEATED_HEADER, SUBTOTAL, TITLE, TOTAL, V_BLANK, V_BOOL, V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT)
 from engine.sheet.payload import INDENT_STEP, TabPayload
-from engine.sheet.values import FIGURE_SHARE, Period, cell_figures, digit_period, figure_share, number_with_word, parse_period, quantity_of, section_year, split_year, year_number
+from engine.sheet.values import FIGURE_SHARE, Period, cell_figures, digit_period, figure_share, number_with_word, parse_period, quantity_of, section_year, split_year, sum_in_order, year_number
 
 _UNIT_IN_NAME = re.compile(r"\(([^()]{1,12})\)\s*$")
 _DATE_IN_TEXT = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b\d{4}-\d{2}-\d{2}\b")     # a date written in digits; a month in words is no date here
@@ -286,7 +286,7 @@ def _closes_table(grid: Grid, totals: _Totals, k: int, since: int, records: list
         # A tie counts only as far as it can't be chance: exact, nonzero, four digits.
         if len(printed) >= 2 and cell.kind == V_NUMBER and abs(cell.value) >= 1000 and totals.may_tie(c, since, k, cell.value):
             cells = [grid.rows[p][c] for p in printed if c in grid.rows[p] and grid.rows[p][c].kind == V_NUMBER]
-            if len(cells) >= 2 and abs(sum(x.value for x in cells) - cell.value) < 0.01:
+            if len(cells) >= 2 and abs(sum_in_order(x.value for x in cells) - cell.value) < 0.01:
                 return True
     return False
 
@@ -316,7 +316,7 @@ def _ties(grid: Grid, r: int, c: int, rows: list[int]) -> bool:
     if cell is None or cell.kind != V_NUMBER or abs(cell.value) < 1000:
         return False
     cells = [grid.rows[p][c] for p in rows if c in grid.rows[p] and grid.rows[p][c].kind == V_NUMBER]
-    return len(cells) >= 2 and abs(sum(x.value for x in cells) - cell.value) < 0.01
+    return len(cells) >= 2 and abs(sum_in_order(x.value for x in cells) - cell.value) < 0.01
 
 
 def _ties_records(grid: Grid, r: int, records: list[int]) -> bool:
@@ -861,7 +861,7 @@ def _ties_to_others(member: Column, others: list[Column], records: list[Line]) -
         if cell is None or cell.kind != V_NUMBER or not cell.value:
             continue
         nonzero += 1
-        total = sum(c.value for o in others if (c := line.cells.get(o.position)) is not None and c.kind == V_NUMBER)
+        total = sum_in_order(c.value for o in others if (c := line.cells.get(o.position)) is not None and c.kind == V_NUMBER)
         tied += abs(total - cell.value) < 0.01
     return nonzero >= 3 and tied >= _AXIS_TIE_SHARE * nonzero
 
@@ -883,9 +883,9 @@ def _adds_up(total: Column, others: list[Column], records: list[Line]) -> list[C
             continue
         nonzero += 1
         held = {o.position: c.value for o in others if (c := line.cells.get(o.position)) is not None and c.kind == V_NUMBER}
-        over = sum(held.values()) - cell.value
+        over = sum_in_order(held.values()) - cell.value
         whole += abs(over) < 0.01
-        mean += len(held) >= _ROW_TOTAL_MEMBERS and abs(sum(held.values()) / len(held) - cell.value) < 0.005
+        mean += len(held) >= _ROW_TOTAL_MEMBERS and abs(sum_in_order(held.values()) / len(held) - cell.value) < 0.005
         for position, value in held.items():
             if value and abs(over - value) < 0.01:
                 without[position] += 1
@@ -1208,7 +1208,7 @@ def _adds_lines(total: Line, lines: list[Line]) -> bool:
         if len(held) < _LEVEL_LINES:
             continue
         unit = unit_of(max(places(figure) for figure in (*held, value)))
-        gap = abs(sum(held) - value)
+        gap = abs(sum_in_order(held) - value)
         hits += gap < 0.005 or gap <= (len(held) + 1) / 2 * unit * (1 + 1e-9)
     return hits > 0 and hits * 2 >= len(own)
 

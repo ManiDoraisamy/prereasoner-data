@@ -14,6 +14,7 @@ from functools import lru_cache
 from engine.sheet.grid import Grid
 from engine.sheet.line_facts import LineFacts
 from engine.sheet.names import V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT
+from engine.sheet.values import sum_in_order
 
 ARTIFACT = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "sheet_line_model.json")
 
@@ -205,7 +206,7 @@ def _step(step: dict, value: float) -> float:
 def header_score(values: dict[str, float], model: dict | None = None) -> float:
     """The additive log-odds that a line is a header on what it shows itself: the base plus one number per named feature."""
     model = model or load_model()
-    return model["base"] + sum(_step(step, values[name]) for name, step in model["steps"].items())
+    return model["base"] + sum_in_order(_step(step, values[name]) for name, step in model["steps"].items())
 
 
 def contributions(values: dict[str, float], model: dict | None = None) -> dict[str, float]:

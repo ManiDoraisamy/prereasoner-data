@@ -37,6 +37,19 @@ class NumberReading:
     currency: str = ""
 
 
+def sum_in_order(values, start=0):
+    """The sum of `values` added one after another, left to right, each addition rounded as it is made: what Python 3.11's
+    sum() returns. From 3.12, sum() compensates a run of floats (Neumaier), so a sheet's figures could add to another
+    last digit under another interpreter: a tie or a total read under the tolerance on one side and not the other (2 of
+    5,750 swept tabs under 3.14 against the container's 3.11, 2026-12-18). Every figure the sheet compiler adds is added
+    here, so the compiler reads alike under every interpreter. Never math.fsum: that is a third rounding, and would move
+    production's 3.11 readings."""
+    total = start
+    for value in values:
+        total = total + value
+    return total
+
+
 def parse_number(text: str) -> NumberReading | None:
     """A cell's text as a number, or None. "1,23" and "12,34,5" are not numbers: thousands must group by three. An en
     dash writes a minus as the minus sign does ("–6", "–0.4%"), except before a bare year, where it opens a span whose
