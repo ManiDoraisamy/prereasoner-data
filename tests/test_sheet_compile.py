@@ -367,12 +367,36 @@ def test_a_total_printed_at_both_ends_of_a_later_block_is_its_twin():
     (line_facts, ``first``): it must be the block's own first line. Block A's five lines fill it before A's subtotal
     closes the block; B's total stands over and under B's three lines; a foot total under them all starts the upward
     reading's block, so only the downward reading can find B's twin. A first line kept from A left B's lower total a
-    line, to be added and counted with B's regions (found by opt1's differential check of 2026-12-18)."""
+    line, to be added and counted with B's regions (found by opt1's differential check of 2026-12-18). The foot adds
+    A's and B's lines once, and is their total (it stayed a line while B's top twin stood in the whole sum beside B's
+    lines: test_a_foot_total_under_a_block_printed_at_both_ends_adds_its_lines_once)."""
     rows = [["Region", "Sales", "Units"], ["a", 10, 1], ["b", 20, 2], ["c", 30, 3], ["d", 40, 4], ["e", 50, 5], ["A total", 150, 15],
             ["B total", 240, 24], ["f", 70, 7], ["g", 80, 8], ["h", 90, 9], ["B total", 240, 24], ["Total", 390, 39]]
     table = _tab(rows).tables[0]
-    assert [line.row for line in table.printed] == [7, 8, 12], [(line.row, line.role) for line in table.printed]
-    assert 12 not in [line.row for line in table.lines]
+    assert [line.row for line in table.printed] == [7, 8, 12, 13], [(line.row, line.role) for line in table.printed]
+    assert 12 not in [line.row for line in table.lines] and 13 not in [line.row for line in table.lines]
+
+
+def test_a_foot_total_under_a_block_printed_at_both_ends_adds_its_lines_once():
+    """A block printed with its total at both ends that opens a table ("West" over and under its regions), another block
+    and its subtotal, and a foot total over them all. The top twin entered the whole sum as a line before the lower
+    twin showed it a total, so the foot's sum held the block's total beside its lines and the foot stayed a line, to
+    be added with the regions it adds up (the Accuracy review's count of 2026-12-18: line_facts._ties_one_way). Found
+    a total, the top twin leaves the whole sum. Contrastive: a foot that is not the whole stays a line, and a block
+    whose two ends differ is no twin."""
+    def sheet(foot, top=("West", 100, 10), bottom=("West", 100, 10)):
+        west = [["a", 20, 2], ["b", 30, 3], ["c", 50, 5]]
+        east = [["d", 70, 7], ["e", 80, 8], ["f", 90, 9]]
+        return [["Region", "Sales", "Units"], list(top), *west, list(bottom), *east, ["East", 240, 24], ["Total", *foot]]
+    table = _tab(sheet((340, 34))).tables[0]
+    assert [(line.row, line.label) for line in table.printed] == [(2, "West"), (6, "West"), (10, "East"), (11, "Total")], [(line.row, line.label) for line in table.printed]
+    assert [line.label for line in table.lines] == ["a", "b", "c", "d", "e", "f"]
+    # contrastive: the sum counting the top twin twice (440, 44) is no foot total, and stays a line as it did
+    table = _tab(sheet((440, 44))).tables[0]
+    assert "Total" in [line.label for line in table.lines] and [line.row for line in table.printed] == [2, 6, 10]
+    # near-identical: the block's two ends differ, so no twin closes it and its top line is a line beside its regions
+    table = _tab(sheet((340, 34), bottom=("West", 101, 10))).tables[0]
+    assert "West" in [line.label for line in table.lines] and 11 not in [line.row for line in table.printed]
 
 
 def test_the_line_models_digit_reading_is_each_texts_own():
@@ -2494,7 +2518,7 @@ TESTS = [
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
     test_continuation_lines_take_no_label, test_a_family_says_how_much_its_members_repeat_each_other, test_a_date_from_the_clock_is_no_as_of, test_an_unchanged_sheet_keeps_its_hash_and_its_model,
-    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total, test_a_years_summary_line_adds_some_figures_and_averages_the_others, test_a_total_whose_figures_copy_other_cells_ties_its_blocks, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_groups_subtotal_within_its_rounding_is_weighed_after_the_screen, test_a_groups_subtotal_tying_by_the_cent_is_weighed_after_the_screen, test_a_total_printed_at_both_ends_of_a_later_block_is_its_twin, test_the_line_models_digit_reading_is_each_texts_own, test_a_block_total_at_the_edge_of_each_rule_is_weighed_after_the_reach, test_a_leader_is_found_over_a_texts_tail_as_over_the_whole_text, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_value_read_as_standing_for_its_columns_others_is_printed_where_no_sum_shows_it, test_a_tab_compiled_again_for_its_groups_reads_its_lines_once, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
+    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total, test_a_years_summary_line_adds_some_figures_and_averages_the_others, test_a_total_whose_figures_copy_other_cells_ties_its_blocks, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_groups_subtotal_within_its_rounding_is_weighed_after_the_screen, test_a_groups_subtotal_tying_by_the_cent_is_weighed_after_the_screen, test_a_total_printed_at_both_ends_of_a_later_block_is_its_twin, test_a_foot_total_under_a_block_printed_at_both_ends_adds_its_lines_once, test_the_line_models_digit_reading_is_each_texts_own, test_a_block_total_at_the_edge_of_each_rule_is_weighed_after_the_reach, test_a_leader_is_found_over_a_texts_tail_as_over_the_whole_text, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_value_read_as_standing_for_its_columns_others_is_printed_where_no_sum_shows_it, test_a_tab_compiled_again_for_its_groups_reads_its_lines_once, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
     test_sparse_label_column_fills_down_and_traces_to_its_source, test_stacked_tables_split, test_repeated_header_continues_its_table, test_side_by_side_blocks_split, test_spacer_columns_do_not_split_one_table,
     test_repeated_blocks_merge_into_one_family, test_months_across_are_an_axis, test_sequence_and_group_axes, test_stray_cells_are_set_apart_by_kind, test_a_number_with_a_bracketed_aside_reads_as_its_number, test_a_column_of_one_unit_reads_as_numbers, test_hidden_lines_and_columns_are_kept_and_flagged,
     test_label_value_notes, test_tab_family_merges_with_the_tab_name_as_a_column, test_direct_markers_name_the_header, test_style_alone_never_moves_the_first_header, test_a_line_of_withheld_values_is_no_header, test_a_first_record_shaped_like_the_next_is_no_second_header_line, test_a_lone_year_after_a_gap_opens_a_section, test_a_month_under_its_headings_year_is_that_years_month, test_a_column_of_dates_written_in_digits_is_dates,

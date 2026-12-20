@@ -595,6 +595,12 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
                 ties[r] = ties[block[0]] = hits
                 if spans is not None:
                     spans[r] = spans[block[0]] = (min(block[1:]), max(block[1:]))
+                # the top twin entered the whole sum as a line before it was found a total: a foot total under it adds
+                # the block's lines once, not its total beside them
+                for c, v in twin.items():
+                    whole[c] = whole.get(c, 0.0) - v
+                    if v:
+                        whole_counted[c] = whole_counted.get(c, 0) - 1
                 running, counted, written, withheld, signed, closed, block = {}, {}, {}, {}, set(), True, []
                 continue
         if closed:
