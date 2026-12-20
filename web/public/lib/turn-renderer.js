@@ -519,8 +519,7 @@
   // opened, where it opened one). ``retried``: the chat's answer to the same question asked with retry:true ({reply,
   // check}), or null when it did not come back. Only a reply whose check says the retry ran (state retried) takes the
   // turn's place: its answer, keeping what the engine's first answer was (``check.first``: its first line, its reason,
-  // and the workbook it opened, whose revision a retry of the same analysis leaves behind a later one: section 25,
-  // K7), or its word that the sheet cannot answer the question (``answerable`` false), with no mark.
+  // and the original workbook revision), or a reply that the sheet cannot answer the question (``answerable`` false), with no mark.
   // Anything else leaves the turn as it was, with a note of why (``check.note``): a retry whose query failed or
   // found no value, and a reply that carries no check at all. That last one is the chat's sentence for a failed
   // engine call, which until 2026-11-28 took the answer's place and its mark.

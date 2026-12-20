@@ -17,8 +17,7 @@ var FIREBASE_TOKEN_URL = 'https://identitytoolkit.googleapis.com/v1/accounts:sig
 // The upload limits: their one definition is web/public/lib/upload-limits.js, which this script cannot load, and the
 // sidebar that loads it gives it to each call that reads or sends the sheet (sidebar.js callServer), set here for the
 // call's execution (limits_). A worksheet's limits are checked before any cell is read; the cells also bound what one
-// call reads and sends, and a tab's rows have no limit of their own (2026-12-16). Until 2026-12-20 this script held
-// copies that tests kept equal to the engine's (section 25, K4).
+// call reads and sends. The sidebar supplies the same limits used by the web client and engine.
 var LIMITS = null;
 function limits_(request) {
   var given = request && request.limits;

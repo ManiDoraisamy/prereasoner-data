@@ -1147,11 +1147,9 @@ def prepared_workbook(tables, conversation=None):
     """(identity, preparation) of the workbook the own-data path reads for a request's tables: one tab per table, in
     the tables' order, each the table's grid (engine/tables.py table_grid). Prepared once per content
     (engine/program/answer.py prepare) and kept, least recently used first out, while ``WORKBOOK_CACHE_CELLS`` hold.
-    One preparation of a workbook runs at a time: a request that finds it in progress (a synced sheet's background
-    preparation, prepare_sheets; another copy of the same file asked at once) waits and reads its result, kept or not
-    (a workbook past the cache was prepared again by each waiter: section 25, K4), and prepares it itself only when that
-    preparation failed. A request reads its workbook once: its own later calls are given the same preparation
-    (RequestDatabase holds it). Raises LLMUnavailable when the preparation's Decisions call fails.
+    Concurrent requests for identical content share one preparation. Waiters use the result even
+    when it exceeds the cache budget. They retry if the preparation failed. RequestDatabase keeps
+    the result for later calls in the same request. Raises LLMUnavailable if a Decisions call fails.
 
     In a conversation (``conversation``, else a served request's: engine/deterministic/context.py) a workbook of
     WORKBOOK_STORED_CELLS cells or more is also kept in chat.prepared_table (``WORKBOOK_FORMAT``): another instance reads

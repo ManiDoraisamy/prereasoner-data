@@ -32,12 +32,15 @@ Use Python 3.11, which is the shared development, CI, and container target. Newe
 interpreters are not a substitute for the 3.11 compatibility gate.
 
 ```powershell
-git clone <repository-url>
+git clone https://github.com/ManiDoraisamy/prereasoner-data.git
 Set-Location prereasoner-data
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 Copy-Item .env.example .env
 ```
+
+On Linux, use `python3.11 -m venv .venv`, `source .venv/bin/activate` and `cp .env.example .env`
+after cloning and entering the repository. Use `requirements-ci.lock.txt` in the install command below.
 
 Install the hash-locked Windows test environment for deterministic development. GitHub Actions uses
 the corresponding Linux lock. The matching `.txt` file without `.lock` is the maintained input used
@@ -53,24 +56,17 @@ by `Dockerfile`; `requirements-bge-m3.lock.txt` (CPU) and `requirements-gpu.lock
 bge-m3 in the process (`ENGINE_LOCK`, `cloudbuild.yaml`). Use the container for the full runtime; do not install a
 Linux lock into a Windows virtual environment.
 
-Runtime artifacts are deliberately not committed. Fetch the manifest-pinned bundle:
-
-```powershell
-python -m engine.fetch_weights
-```
-
-The default [weight repository](https://huggingface.co/prereasoner/prereasoner-weights) is public and
-requires no account or token. The fetch command pins an immutable repository commit and validates every
-file hash before installation. `HF_TOKEN` is only needed for an explicitly configured private replacement.
-The own-data path loads stock bge-m3 (`engine/named/backbone.py`): a local copy named by
-`NAMED_BACKBONE_DIR/bge-m3`, else the hub cache at its pinned revision; the image bakes it, each file checked
-against the hashes `weights_manifest.json` pins under `base_models`. Its closed questions go to the Decisions
-API with the deployment's `GOOGLE_API_KEY`, as does the retry of an answer most likely wrong (Gemini 4 Neon,
-`engine/retry.py`), the one query a model writes.
+For a first run, try the [offline calculation](../README.md#start-here). The source checks
+below run without service credentials, a knowledgebase or model downloads.
 
 ## 3. Run fast tests first
 
+Install the browser once. The environment variable selects recorded responses for direct
+test module invocations. On Linux use `export PREREASONER_HERMETIC=1` instead.
+
 ```powershell
+npx playwright install chromium
+$env:PREREASONER_HERMETIC = "1"
 python -m tests.test_answer
 python -m tests.test_sql_ast
 python -m tests.test_deterministic_emitters
@@ -82,7 +78,7 @@ python -m tests.test_app_migrations
 python -m tests.test_request_limits
 python -m tests.test_conversations
 python -m tests.test_provenance
-node web/tests/workbook_reference.test.js
+npm run test:web
 npm run test:browser
 python -m ruff check engine db deploy training tests orchestrator mcp_server regress spider world_eval --select F,E9
 python -m compileall -q engine db deploy training tests orchestrator mcp_server regress spider world_eval
@@ -93,7 +89,12 @@ live database.
 
 ## 4. Start PostgreSQL and the engine
 
-Provision the runtime weights before building the engine image. Then start PostgreSQL, run
+Use a new shell for the service and activate your virtual environment. The default engine uses
+Gemini Embedding 2 through Vertex AI. The Decisions API and Gemini 4 Neon retries use
+`GOOGLE_API_KEY`. These calls can incur charges. The optional bge-m3 runtime requires its own bundle.
+
+Follow [runtime artifact setup](../engine/data/README.md). The current public revision fails
+the hash check. With a matching local bundle, start PostgreSQL, run
 the one-time seed, and start the engine:
 
 ```powershell

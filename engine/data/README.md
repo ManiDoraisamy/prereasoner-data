@@ -5,23 +5,28 @@ Everything the serving engine opens at runtime lives here (override the location
 `*.npz` and `*.previous`, and keeps the retired `qwen_lora/`, `*.gguf` and `sql_proposer/` out of git) and
 must be fetched/produced separately; the small CSV/JSON artifacts are committed.
 
-**Provision the weights on a fresh clone:**
-```
-python -m engine.fetch_weights
-```
-This downloads every file of `weights_manifest.json`'s `files` map (`kb_words/`, and `kb_table_head.npz` in bge-m3's
-bundle) into this directory (see `engine/fetch_weights.py`). That is the whole runtime bundle: the engine loads no SQL model. The Qwen
-encoder, its LoRA adapter, readout and heads (`qwen_lora/`, `encoder.pt`, `encoder_meta.pt`, `anchor_assignment.npz`,
-`primitives.npz`) went with the world routes on 2026-12-13; they may remain in an old local copy, and nothing reads
-them.
-`weights_manifest.json` pins the source revision and SHA-256 of every runtime weight; both existing and downloaded bundles
-must validate completely before use. The default source repo is the public
-**[`prereasoner/prereasoner-weights`](https://huggingface.co/prereasoner/prereasoner-weights)**;
-no account or token is required. Override it with `PREREASONER_WEIGHTS_REPO`; set `HF_TOKEN` only when
-the replacement repository requires authentication. The typed column head and the word vectors are promoted only
-by `python -m training.kb_tables.promote` (`--publish` uploads exactly the paths of `weights_manifest.json`'s `files`
-map that changed and records the new revision); commit the updated manifest. To retrain from scratch, see
-`docs/TRAINING.md`.
+## Verify the runtime bundle
+
+This source revision requires the exact files in [weights_manifest.json](weights_manifest.json).
+The [public repository](https://huggingface.co/prereasoner/prereasoner-weights) at
+`6b13f1f25ecdd84bf0058b3a650e7db8eee25a77` contains different bytes for all three word files.
+A public download alone cannot provision this revision. The
+[offline example](../../README.md#start-here) and hermetic suites work without these files.
+
+If you already have the matching bundle, place `words.json`, `scale.npy` and `vectors.npy` in
+`engine/data/kb_words/` and verify from the repository root with `python -m engine.fetch_weights`.
+This checks the local bundle before importing a download client. A mismatch must be resolved at
+the source. Keep the hashes and the checks intact.
+
+For a revision with published files, install `deploy/gcp/requirements.txt` in a separate
+Python 3.11 environment and run the same command. Linux CI installs the hash-locked
+`deploy/gcp/requirements.lock.txt`. Public downloads require no account or token.
+The downloader verifies the staged bundle before installing it.
+
+Only authorized maintainers publish through `training.kb_tables.promote`. The `--publish`
+step uploads changed files and prints a revision. The separate `--revision` step verifies
+that revision and updates the manifest. The default Gemini bundle has no typed head.
+For training instructions see [the training guide](../../docs/TRAINING.md).
 
 | File | Size | Purpose | In git? |
 |---|---|---|---|

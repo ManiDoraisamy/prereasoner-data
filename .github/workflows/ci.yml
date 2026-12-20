@@ -70,11 +70,10 @@ jobs:
             echo "checking $f"
             node --check "$f"
           done
-          node web/tests/home_demo.test.js
-          node web/tests/workbook_reference.test.js
-          node web/tests/turn_check.test.js
       - name: Install browser test dependencies
         run: npm ci
+      - name: Test workbook, conversation and add-on behavior
+        run: npm run test:web
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run release browser journey

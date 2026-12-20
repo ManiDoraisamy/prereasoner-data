@@ -1088,7 +1088,7 @@ def _last_answered_turn(cur, conversation_id):
     None where no turn answered (none yet, or a conversation made before the turn store, 2026-12-16). A turn that
     answered nothing (failed, asked back, a chat reply) leaves the answer before it in view. A failed first attempt
     whose retry answered is answered, as every client draws it (web/public/lib/turn-renderer.js keptTurn) and as the
-    store keeps it (TurnStore.record): the answer before it was read as the one shown (section 25, K7)."""
+    store keeps it (TurnStore.record). Otherwise follow-ups would target an earlier answer."""
     cur.execute('SELECT analysis, retry, dataset_version FROM "chat"."conversation_turn" WHERE conversation_id = %s '
                 "AND (status = %s OR retry #>> '{check,state}' = %s) ORDER BY seq DESC LIMIT 1",
                 (conversation_id, "answered", _RETRIED))

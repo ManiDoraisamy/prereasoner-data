@@ -1,8 +1,9 @@
 # regress/sets: the evaluation's own inputs and records
 
-Everything an evaluation of this repository reads, other than public datasets and public model weights, is here, so a
-clone reproduces every measurement the repository reports (`spider/results/RESULTS.md`) without this project's
-machines. Public datasets are fetched from their pinned sources and checked against the digests in `sources.json`:
+This directory holds dataset manifests, references and recorded model decisions.
+See [replay prerequisites](../../docs/TESTING.md#measuring-the-decisions-path) for the separate
+embedding cache, runtime files and dataset requirements. Public sources are checked against
+the digests in `sources.json`.
 
 ```
 python -m regress.eval_sets fetch          # WikiTableQuestions 1.0.2, SQUALL, DataBench, SemTab's Tough Tables into PREREASONER_DATASETS
@@ -40,5 +41,6 @@ Tables is `regress/run_semtab.py`.
 A kept change to the Decisions path re-measures every dev and demo question with
 `python -m regress.run_dev_decisions --record --keep` (three processes, as its docstring says), packs the new calls
 (`python -m regress.eval_sets pack`) and commits the references and calls with the change, so the next replay is at
-parity from a clone. The frozen splits (`fresh_frozen/`, WikiTableQuestions' and DataBench's test splits outside the
+parity when supplied with the same datasets and embedding cache. The frozen splits (`fresh_frozen/`,
+WikiTableQuestions' and DataBench's test splits outside the
 committed samples), `fresh_unseen/` and `fresh_unread/` are read only by the evaluation that names them.

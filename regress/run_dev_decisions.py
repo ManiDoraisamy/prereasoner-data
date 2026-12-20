@@ -1,10 +1,10 @@
-"""The dev replay: the Decisions path through the one own-data selection on the 1,040 dev questions (messy dev, the
+"""The dev replay: the Decisions path through the one own-data selection on the 1,342 dev questions (messy dev, the
 WikiTableQuestions dev sample, DataBench dev and our fresh dev set; regress/eval_sets.py loads them) and the demo gate's
 91 questions, each held to its measured reference. No frozen set is read.
 
 Every question runs through engine/tables.py TableQuery.select_query (no active sheet) on the request tables of its
 workbook, each table's grid the tab its loader built; engine.llm.DECISIONS_TRANSPORT is replaced by a replay of the
-recorded answers (regress/sets/calls, keyed by engine.llm.decision_hash): the API is never called, no key is read, and a
+recorded answers (regress/sets/calls, keyed by engine.llm.decision_hash): offline runs also require cached text vectors (see docs/TESTING.md). A
 body the store does not hold is a miss, its body written to <out>/misses/<hash>.json for a diff. Each question is then
 compared with its set's reference (regress/sets/dev_decisions/reference/<set>.jsonl.gz, the last kept measurement of
 every question): the listed answers (answer hashes, in order), their grades, the choice probabilities, the served
@@ -434,7 +434,7 @@ def label_of(kind: str, right: bool) -> str:
     return ("flagged_" if kind == WARNED else "") + ("right" if right else "wrong")
 
 
-# ------------------------------------------------------------------------------------------ the stage map (section 25, K5)
+# Stage attribution
 # Each question at the first stage that loses it, in serving order (--stages). One map for every runner: run_public.py
 # labels its engine runs and the wtq-train oracle with these names, and no other vocabulary is kept.
 #   right             the first answer is right (on fresh dev, its program is the gold's on the edit pair, or untold)
@@ -804,7 +804,7 @@ EDITS = ("columns", "lines")     # the edit pair's two edited files, in order
 
 
 class EditPair:
-    """Program identity on fresh dev (section 25, K5): the question's workbook edited twice, the gold program (the set's
+    """Program identity on fresh dev: the question's workbook edited twice, the gold program (the set's
     pandas) run on each edited file and each checked program run on each as the engine compiles it. The column edit
     moves every figure its catalog reads by its column's own amount (moved_by): a figure of another column, or a sum
     across columns, moves apart from the asked one. The line edit moves each two neighbouring data lines of a column

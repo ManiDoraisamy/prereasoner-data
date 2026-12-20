@@ -140,8 +140,7 @@ def _unquote(s):
 
 
 def read_csv(csv_text):
-    """The one reading of an uploaded sheet's CSV, from which its planner rows (parse_rows), its grid (table_grid) and
-    its shape (csv_shape) are all taken: a sheet's CSV was read two or three times over (section 25, K4, 2026-12-20)."""
+    """Parse once so planner rows, grid coordinates and upload limits use the same CSV records."""
     return list(_csv.reader(io.StringIO(csv_text or ""), skipinitialspace=True))
 
 

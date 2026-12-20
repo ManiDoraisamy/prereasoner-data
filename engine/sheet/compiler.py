@@ -1747,17 +1747,12 @@ def _same_header(a: str, b: str) -> bool:
 
 
 def key_values(table: Table) -> dict[int, list[str]]:
-    """{sheet column: its distinct values, in line order} of the table's columns a value of which may stand for several
-    of the others (_key_totals' stated): a key or label column of a table holding numbers whose cells on the records
-    are all text, of more than _KEY_TOTAL_MEMBERS values. The workbook's loading asks which of each column's values do
-    (engine/program/closed.py group_records).
+    """List potential group labels by sheet column, in their original order.
 
-    A column whose values each stand once is asked too: a line of rates under the header, labelled by the column's own
-    heading, stands above the additive amounts of the lines it heads (Washington's local tax distributions, "County"
-    above each county's amounts at 0.001), and was counted and averaged with them (fresh dev FD-0458 and FD-0460). Until
-    2026-12-20 a column was asked only where a value stood on _KEY_TOTAL_LINES lines or more; the Accuracy review's
-    count of that condition dropped (2026-12-18, mode i): records change on 16 of the 330 dev workbooks, 2 answers go
-    right and none wrong."""
+    Ask about text keys and labels even when each value occurs once. A rate row can have
+    a unique label and still describe the amounts below it. Treating the rate as an
+    ordinary record would change counts and averages. See closed.group_records.
+    """
     if not any(column.kind == V_NUMBER for column in table.columns):
         return {}
     out: dict[int, list[str]] = {}

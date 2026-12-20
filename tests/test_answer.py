@@ -1580,7 +1580,8 @@ def test_packing_a_batch_again_keeps_what_was_packed() -> None:
 def test_the_dev_replay_runs_from_a_clean_clone() -> None:
     """The dev replay's reference and the Decisions answers it reads are committed (regress/sets): each set's reference
     holds every one of its questions once, a served label each, and the recorded answers hold every call the reference
-    made, so a clone replays the 1,342 dev questions and the 91 demo ones without the API or any file of this machine."""
+    made. This checks Decision coverage for 1,342 dev questions and 91 demo questions. Full replay also requires
+    the source datasets and text vectors."""
     from regress import eval_sets
     from regress.run_dev_decisions import SETS, reference
     sizes = {"messy": 120, "wtq": 300, "databench": 300, "freshdev": 622, "demo": 91}

@@ -47,9 +47,9 @@ What runs today:
 
 | Component | What it is | What it decides |
 |---|---|---|
-| Encoder | `Qwen/Qwen2.5-0.5B` used without its decoder, adapted with a LoRA and a 10-block relational readout trained to fill **90 named coordinates**: 9 column types (`is_num`, `is_time`, `currency`, ...), 71 property names (`addressCountry`, `brand`, `birthDate`, ...), and 10 query intents (`intent_agg_sum`, `intent_filter_gt`, `intent_sort_desc`, ...) | What each column is, and what a composition or world question asks for |
-| Column typing | Each cell's SQL type by parser (`engine/kb_columns.py`); the typed column head on stock bge-m3 names the user-defined type a column holds (one of 54) and the knowledgebase table it may join, no other model asked; a composite column is read as an SQL row type; a surrogate key is a PRIMARY KEY | Which knowledgebase table a column joins: half or more of its distinct cells must also be words of that table |
-| Decisions path (own data) | The sheet compiler reads each uploaded tab; stock bge-m3 and the engine's word reader shortlist what a question may mean; the Decisions API (an external closed-choice model) answers closed questions whose options the engine built, with probabilities only; and one more closed question weighs the programs that ran | Which reading is decoded into programs, and which of four marks an answer carries: very likely correct, likely correct, likely wrong, or very likely wrong (retried) |
+| Text vectors | Gemini Embedding 2 via Vertex AI by default. The separate bge-m3 bundle runs locally. | Which workbook terms resemble the question |
+| Column typing | The parser determines SQL types. The default bundle uses the Decisions API to propose knowledgebase types. The bge-m3 bundle includes a trained column classifier. | Which knowledgebase tables can join a column after the engine checks the values (`engine/kb_columns.py`) |
+| Decisions path (own data) | The compiler reads each sheet. The engine builds closed questions and runs candidate programs. The Decisions API assigns probabilities to the options. | Which reading and result to show. The engine computes the answer's confidence mark. |
 | Retry (own data) | Gemini 4 Neon writes one SQLite query over the workbook, in the background, for an answer the choice holds very likely wrong or one the person retries; guarded, read-only, shown with its SQL | The answer to a question the decoder's programs did not read |
 | Program decoder and typed SQL | A deterministic decoder that builds the most probable programs of the reading, each lowered to a typed syntax tree over one table | The candidate queries themselves |
 | Execution | PostgreSQL, plus a generated Python program that mirrors the SQL for supported shapes | The numbers |
@@ -78,9 +78,8 @@ version pays that cost in three visible ways:
 - **A type needs data.** A user-defined type is a knowledgebase table, so a kind of thing with no public
   data source yet has no type. Facts come from Wikidata, the ECB, GeoNames, IANA, CLDR, CDC, NLM and the
   other releases listed in [docs/SOURCE_DATA.md](docs/SOURCE_DATA.md).
-- **Nouns, not actions.** Types name things. Actions are covered only by fixed query forms (the
-  encoder's ten intents and the program language's aggregates, conditions, groups and ranks), so Prereasoner
-  handles questions over structured data such as CSV and spreadsheet files, and nothing broader.
+- **Supported questions.** The program language represents operations over structured data,
+  including filters, aggregates, groups and ranks. See [the program definitions](engine/program/language.py).
 
 The project is open source so that this vocabulary can grow the way the periodic table did, one
 type at a time. [docs/RESEARCH.md](docs/RESEARCH.md) gives the research position and its
@@ -88,9 +87,9 @@ limits. [docs/MODEL_CARD.md](docs/MODEL_CARD.md) gives the exact models, artifac
 
 ## What Is Deterministic
 
-For fixed input data, configuration, database state, and model files, the same request produces the
-same plan and the same result. Determinism removes sampling variance. It does not remove ambiguous
-wording or missing data. [Accuracy Boundary](#accuracy-boundary) says what is still open.
+With the same inputs, configuration, database snapshot and recorded model responses, the engine
+can replay the same calculation. Live responses can change the interpretation or ranking.
+[Accuracy Boundary](#accuracy-boundary) describes the limits.
 
 The answer is computed by a deterministic program. The supported subset of query shapes compiles one
 immutable plan into both SQL and readable SQLAlchemy/Python, made of named `View` stages and operator
@@ -107,6 +106,40 @@ also drops that word from the workbook's name. Each saved revision restores its 
 sources, and, where the shape is supported, the generated Python and its hashes.
 
 ## Start Here
+
+**Run a calculation without credentials.** Use Python 3.11 in a virtual environment and install
+the [test dependencies](docs/GETTING_STARTED.md#2-install). Paste the following into Python from
+the repository root. This example starts at the typed calculation, so it needs no model or database
+server. The workbook compiler reads the sheet and the engine checks the SQL and Python results.
+
+```python
+from engine.program.catalog import Catalog
+from engine.program.execute import run_dual
+from engine.program.language import Agg, Col, Equals
+from engine.program.names import SUM
+from engine.program.output import formula, read_as
+from engine.program.store import RequestTables
+from engine.sheet import compile_workbook, workbook_from_json
+
+rows = [["Region", "Passengers"], ["Intl", 5], ["Dom", 50], ["Intl", 6],
+        ["Intl", 7], ["Dom", 40]]
+book = workbook_from_json({"name": "Flights", "tabs": [{"name": "Traffic", "rows": rows}]})
+catalog = Catalog.from_model(compile_workbook(book))
+tables = RequestTables(catalog)
+table = catalog.tables[0].id
+international = Equals(Col(table, 0), "intl")
+total = Agg(SUM, Col(table, 1), table, (international,))
+print(read_as(total, catalog))
+print(formula(total, tables))
+print(run_dual(total, tables).rows)
+```
+
+The international flights carry **18** passengers. Changing the first 5 to 9 should give 22.
+Changing the domestic 50 should leave the total unchanged.
+
+**Full service setup.** The current public weights revision lacks the three files with the
+required digests. The public download fails verification. A matching local bundle works.
+See [runtime artifacts](engine/data/README.md) before building the engine.
 
 The [documentation map](docs/README.md) shows what runs today, what is opt-in, and what is planned.
 The core path for a new contributor:
@@ -239,12 +272,12 @@ $env:RUN_ORCHESTRATOR_TESTS = "0"
 python -m tests.run_all
 ```
 
-The full engine needs the model files. Fetch them, then seed the database before asking a question
-that needs world facts:
+For the full service, first follow the [runtime bundle instructions](engine/data/README.md).
+The commands below assume a verified bundle and Docker Compose.
 
 ```powershell
 Copy-Item .env.example .env
-# Edit .env and set: GOOGLE_CLOUD_PROJECT=... and GOOGLE_API_KEY=...
+# Set GOOGLE_CLOUD_PROJECT and GOOGLE_API_KEY in .env. On Windows also set GCLOUD_CONFIG_DIR.
 python -m engine.fetch_weights
 docker compose up -d db
 docker compose --profile seed run --rm seed
@@ -253,11 +286,8 @@ docker compose up --build
 
 Open the local UI at `http://localhost:8090`.
 
-`engine.fetch_weights` downloads the public
-[weight bundle](https://huggingface.co/prereasoner/prereasoner-weights) without a token and checks
-every file against the revision and hashes in `engine/data/weights_manifest.json`. See
-[engine/data/README.md](engine/data/README.md). The image also bakes stock bge-m3 from the hub, each file
-checked against the hashes the same manifest pins under `base_models`.
+The default image uses Gemini Embedding 2. On Windows, set `GCLOUD_CONFIG_DIR` in `.env` to
+the absolute path printed by `Join-Path $env:APPDATA gcloud` in PowerShell before starting Compose.
 
 The guided Google Cloud deployment uses Vertex AI Gemini through its service account, and Terraform
 creates the engine's Gemini Developer API key and keeps it in Secret Manager; it does not ask for a key.
@@ -281,6 +311,7 @@ Invoke-RestMethod http://localhost:8080/api/reason -Method Post `
   -Headers @{Authorization="Bearer dev"} -ContentType application/json -Body $body
 ```
 
+The expected total is **100**. Inspect the returned calculation and source rows.
 For native Python, the Firebase emulator, and database seeding, see
 [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
 
@@ -346,8 +377,9 @@ Every answer the engine decides is a program its decoder built; no model writes 
 back for its own uncertainty. An answer it is unsure of is served with a warning mark, and one it holds most likely
 wrong is retried: Gemini 4 Neon writes one SQLite query over the workbook (`engine/retry.py`), guarded, run
 read-only and shown with its SQL. A click on a mark shows the reason and a Retry. The person is asked only when the
-retry finds the sheet does not hold what the question asks. On the 896 development questions, 757 (84.5%) are
-served right, 66 (7.4%) are wrong without a mark, and 2 are asked back. Recorded results, Spider included, are in
+retry finds the sheet does not hold what the question asks. See the [benchmark counts and
+retry definitions](docs/TESTING.md#reading-the-benchmark-results) for each evaluation set.
+Historical results, including Spider, are in
 [spider/results/RESULTS.md](spider/results/RESULTS.md); the program language reads a table and the columns its
 keys and knowledgebase links reach, so a Spider question that needs a many-to-many join or a set operation is
 answered by the retry or marked.

@@ -335,16 +335,45 @@ python -m engine.server
 
 ## Measuring the Decisions Path
 
-Every input these measurements read is in the repository (`regress/sets/`, its README) or fetched from a pinned
-public source and checked by its digest, so a clone reproduces each recorded number:
+### Reading the benchmark results
 
-```powershell
-python -m engine.fetch_weights
-python -m regress.eval_sets fetch
-```
+The archived Option 1 run at [9c7ad641](https://github.com/ManiDoraisamy/prereasoner-data/commit/9c7ad6419fc28dd91abd6a0d70ba8950ae0ace4e)
+used Gemini Embedding 2. The public run was `k-9c7ad641-o1` and the Fresh run was
+`k-9c7ad641-o1-judge`. Counts include all questions, including the 72 DataBench refusals.
+Neither run reported infrastructure errors. These measurements apply to that commit.
 
-The dev replay holds the 896 dev questions and the 91 demo questions to their committed reference, every Decisions
-answer replayed from `regress/sets/calls` (no API call, no key), three processes as its docstring says:
+| Set | Questions | First correct | Default correct | With optional retries |
+| --- | ---: | ---: | ---: | ---: |
+| DataBench | 522 | 359 | 376 (72.0%) | 392 |
+| HiTab | 500 | 420 | 424 (84.8%) | 411 |
+| WikiTableQuestions | 1,000 | 795 | 831 (83.1%) | 844 |
+| Fresh judge | 296 | 221 | 241 (81.4%) | 256 |
+
+Default includes automatic retries. The last column also takes every offered retry, even
+when it replaces a correct answer. Use the same dataset pins, model configuration and
+knowledgebase snapshot when comparing runs. Keep development scores separate.
+
+For a new measurement, use `python -m regress.run_public --system prereasoner --run NAME --set SET`
+with `databench-test`, `hitab-test` or `wtq-test`. Fresh judge runs through the served entry
+with `python -m regress.run_frozen --set judge --upload sidebar --tag NAME` and a seeded database.
+These commands can incur API charges. Use a unique name and retain the commit and input metadata.
+
+### Replaying development cases
+
+For the public checkout, start with the [offline example](../README.md#start-here) and
+`python -m tests.test_answer` in the hermetic environment described in [Getting started](GETTING_STARTED.md).
+These verify the calculation path and the recorded Decision coverage of each reference.
+
+A full replay needs more inputs. Provision the [runtime bundle](../engine/data/README.md) and
+use `python -m regress.eval_sets fetch` to fetch the public datasets. The Gemini vector cache
+`regress/sets/vectors/gemini-embedding-2-768.sqlite` is separate from the knowledgebase vectors.
+It is excluded from Git. Without a matching cache an offline replay reports missing embeddings.
+The JSONL recordings supply Decision and retry responses only. Never use `--record` for a free check.
+
+The four development sets contain 1,342 questions. Another 91 exercise the demos.
+Use separate processes for the following commands. Each run compares against the last committed
+reference. A changed answer, missing call and infrastructure error have different meanings.
+Only report parity when all three counts are zero.
 
 ```powershell
 python -m regress.run_dev_decisions --sets wtq --tag parity_wtq

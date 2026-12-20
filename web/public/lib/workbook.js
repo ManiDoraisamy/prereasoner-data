@@ -932,12 +932,9 @@ function refreshDirty(){ const inputs=BOOK.filter(s=>s.cls==='input'); if(!input
 // another, and at once when the page is left (pagehide): a reload just after an edit, or just after its undo, found the
 // record before it. A write the tab's storage refuses drops the record, so a reload never draws an older edit, and a
 // sheet is written whole or not at all (SHEET_HANDOFF.put).
-// The record an edit is written under is named when the edit is made (editOwner): opening another chat from the drawer
-// names that chat this tab's conversation before the page leaves (workbook-conversations.js loadConversation), and the
-// write owed until then went under the other chat's name, its sheet of the same name opening with this chat's edit
-// drawn over it, or, owed for an undo, dropped the other chat's own kept edit (section 25, K7). A write owed from
-// before every record of the tab went (New chat, sign-out: shared.js INPUT_EDITS_DROPPED), or of another account, is
-// refused.
+// Capture the conversation when editing. The drawer can switch conversations before a
+// delayed save or undo runs. Reject writes from a previous account or before New chat
+// cleared the tab's records (INPUT_EDITS_DROPPED).
 let editKeepTimer=null, editKeepOwed=null, editWrite=Promise.resolve();
 function inputCsv(s){ return [s.cols.map(csvCell).join(',')].concat((s.rows||[]).map(r=>r.map(csvCell).join(','))).join('\n'); }
 function editOwner(){ const of=editsOf(convId()); return of?{of,dropped:INPUT_EDITS_DROPPED}:null; }
