@@ -51,8 +51,8 @@ assert.deepStrictEqual(merged.rows.slice(3), [['A-105', '20'], ['A-104', '10']])
 assert.strictEqual(merged.added, 1);
 
 // a cell the person filled beyond a short row of the stored copy
-merged = merge('id,amount,note\n1,2,\n', 'id,amount,note\n1,2,late\n', 'id,amount,note\n1,3\n');
-assert.deepStrictEqual(merged.rows, [['1', '3', 'late']]);
+merged = merge('id,amount,note\n1,2,\n', 'id,amount,note\n1,2,late\n', 'id,amount,note\n1,2\n');
+assert.deepStrictEqual(merged.rows, [['1', '2', 'late']]);
 
 // no cell is the same cell in all three: other columns on either side, or rows removed on either side
 assert.deepStrictEqual(merge(base, base, base.replace('id,amount', 'id,total')), { held: 'columns' });
@@ -84,16 +84,27 @@ merged = merge(csv(orders), csv(mineAmount), csv(inplace));
 assert.deepStrictEqual(merged.rows, [['A-101', 'Lyon', '120'], ['A-102', 'Paris', '95'], ['A-103', 'Nice', '55'], ['A-104', 'Lille', '110']]);
 assert.deepStrictEqual(merged.changed, [{ r: 3, c: 2, from: '210', to: '110' }]);
 assert.deepStrictEqual(merged.both, []);
-// with no column naming each row once, another cell of the edited row changed there proves nothing: it holds
+// another cell of the edited row changed there proves nothing, with or without a column naming each row once: it holds
 const statuses = [S, ['A-101', 'Lyon', 'open'], ['A-101', 'Paris', 'open'], ['A-103', 'Nice', 'open']];
 const statusesMine = statuses.map(r => r.slice()); statusesMine[2][2] = 'closed';
 const statusesTheirs = statuses.map(r => r.slice()); statusesTheirs[2][1] = 'Rouen';
 assert.deepStrictEqual(merge(csv(statuses), csv(statusesMine), csv(statusesTheirs)), { held: 'rows' });
-// while a column naming each row once, in place there, proves every row: the other copy's cell of that row merges
 const keyedTheirs = open.map(r => r.slice()); keyedTheirs[2][1] = 'Rouen';
-merged = merge(csv(open), csv(closed), csv(keyedTheirs));
-assert.deepStrictEqual(merged.rows[1], ['A-102', 'Rouen', 'closed']);
-assert.deepStrictEqual(merged.both, []);
+assert.deepStrictEqual(merge(csv(open), csv(closed), csv(keyedTheirs)), { held: 'rows' });
+// a numbering column in place there, the rows beside it sorted (the Accuracy review, 2026-12-20, cases 8 and 9): line 2
+// there is another city, and the person's cell went on it, sent at once; it holds
+const numbered = [['No', 'city', 'status'], ['1', 'Lyon', 'open'], ['2', 'Paris', 'open'], ['3', 'Nice', 'open'], ['4', 'Lille', 'open']];
+const numberedMine = numbered.map(r => r.slice()); numberedMine[2][2] = 'closed';
+const byCity = [numbered[0], ['1', 'Lille', 'open'], ['2', 'Lyon', 'open'], ['3', 'Nice', 'open'], ['4', 'Paris', 'open']];
+assert.deepStrictEqual(merge(csv(numbered), csv(numberedMine), csv(byCity)), { held: 'rows' });
+const amounts = [['No', 'city', 'amount'], ['1', 'Lyon', '120'], ['2', 'Paris', '80'], ['3', 'Nice', '80'], ['4', 'Lille', '210']];
+const amountsMine = amounts.map(r => r.slice()); amountsMine[2][2] = '95';
+const sortedThere = [amounts[0], ['1', 'Lille', '210'], ['2', 'Nice', '80'], ['3', 'Lyon', '120'], ['4', 'Paris', '80']];
+assert.deepStrictEqual(merge(csv(amounts), csv(amountsMine), csv(sortedThere)), { held: 'rows' });
+// and with the numbering in place and nothing moved there, another row's change still merges at once
+const otherRow = numbered.map(r => r.slice()); otherRow[4][2] = 'late';
+merged = merge(csv(numbered), csv(numberedMine), csv(otherRow));
+assert.deepStrictEqual(merged.rows, [['1', 'Lyon', 'open'], ['2', 'Paris', 'closed'], ['3', 'Nice', 'open'], ['4', 'Lille', 'late']]);
 // a one-column sheet, or a row whose other cells are all empty, proves nothing
 assert.deepStrictEqual(merge('n\n1\n1\n', 'n\n2\n1\n', 'n\n1\n1\n3\n'), { held: 'rows' });
 assert.deepStrictEqual(merge('a,b\n,1\n,1\n', 'a,b\n,2\n,1\n', 'a,b\n,1\n,1\n'), { held: 'rows' });

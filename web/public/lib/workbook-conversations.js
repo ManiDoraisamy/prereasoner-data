@@ -134,12 +134,13 @@ async function takeStoredSheets(cid,j){
 // says what came from it), `both` the cells both changed (the person's kept: the page then shows them before sending),
 // `added` the rows the other copy added. {held:'columns'} when the columns differ on any side, {held:'rows'} when either
 // side removed rows or a row the person edited is not proved the same record there.
-// A row is the same record there only where the sheet proves it: a column the person left alone whose cells name every
-// row of the copy once, each still at its place there; or every cell of that row the person left alone the same there,
-// one of them holding a value. Rows added, removed or reordered there, or another cell of an edited row changed there,
-// prove nothing, and a moved row is never looked for by its values: a guess put the person's cell on another record
-// (the Accuracy review, 2026-12-18: an order inserted at the top, a sort or a delete beside an add there, and the
-// person's "closed" landed on another order, sent at once).
+// A row is the same record there only where the sheet proves it: every cell of that row the person left alone the same
+// there, one of them holding a value. Rows added, removed or reordered there, or another cell of an edited row changed
+// there, prove nothing, and a moved row is never looked for by its values: a guess put the person's cell on another
+// record (the Accuracy review, 2026-12-18: an order inserted at the top, a sort or a delete beside an add there, and the
+// person's "closed" landed on another order, sent at once). Nor does a column naming each row once, in place there: a
+// numbering column stays while the rows beside it are sorted (the review, 2026-12-20: "No" 1 to 4 in place and the
+// cities sorted there, and the person's "closed" for Paris went on Lyon's line, sent at once).
 function mergeSheet(base,mine,theirs){
   const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]),n=base.rows.length,w=base.cols.length;
   if(!same(base.cols,mine.cols)||!same(base.cols,theirs.cols))return {held:'columns'};
@@ -147,15 +148,6 @@ function mergeSheet(base,mine,theirs){
   const at=(rows,r,c)=>rows[r]&&rows[r][c]!=null?String(rows[r][c]):'';
   const edited=[];
   for(let r=0;r<n;r++)for(let c=0;c<w;c++)if(at(mine.rows,r,c)!==at(base.rows,r,c)){edited.push(r);break;}
-  const keyed=c=>{                                             // a column naming each row once, untouched, each in place there
-    const seen=new Set();
-    for(let r=0;r<n;r++){
-      const b=at(base.rows,r,c);
-      if(!b||seen.has(b)||at(mine.rows,r,c)!==b||at(theirs.rows,r,c)!==b)return false;
-      seen.add(b);
-    }
-    return true;
-  };
   const inPlace=r=>{                                           // every cell of row r the person left alone the same there
     let held=false;
     for(let c=0;c<w;c++){
@@ -166,7 +158,7 @@ function mergeSheet(base,mine,theirs){
     }
     return held;
   };
-  if(edited.length&&!base.cols.some((_,c)=>keyed(c))&&!edited.every(inPlace))return {held:'rows'};
+  if(!edited.every(inPlace))return {held:'rows'};
   const rows=theirs.rows.map(row=>row.slice()),changed=[],both=[];
   for(let r=0;r<n;r++)for(let c=0;c<w;c++){
     const b=at(base.rows,r,c),m=at(mine.rows,r,c),t=at(theirs.rows,r,c);
