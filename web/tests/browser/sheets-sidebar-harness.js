@@ -71,7 +71,10 @@ async function openSidebar(page, rows, failing = {}, workbookOptions = {}) {
     const hostFetch = window.fetch;
     window.fetch = async (url, init) => {
       if (!String(url).endsWith('/api/conversation/sync')) return hostFetch(url, init);
-      const body = JSON.parse(init.body);
+      // the upload as the engine reads it: gzip-compressed where the browser compresses (upload-limits.js syncBody)
+      const gzip = String((init.headers || {})['Content-Encoding'] || '').toLowerCase() === 'gzip';
+      const body = JSON.parse(gzip ? await new Response(new Blob([init.body]).stream()
+        .pipeThrough(new DecompressionStream('gzip'))).text() : init.body);
       window.__calls.push({name: 'syncPrereasonerConversation', authorization: init.headers.Authorization,
         arg: {conversationId: body.id || null, question: body.question, tables: body.tables}});
       const once = window.__server.workbookOptions.failOnce || {};

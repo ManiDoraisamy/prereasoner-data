@@ -366,7 +366,9 @@ test('an automatically selected active-sheet scope reads the current sheet witho
   await page.locator('#question').fill('total amount');
   await page.locator('#question').press('Enter');
   await expect.poll(async () => (await calls(page, 'getWorkbookPlan')).length).toBe(1);
-  expect((await calls(page,'getWorkbookPlan'))[0].arg).toEqual({scope:'active'});
+  // the call carries the page's one definition of the limits (upload-limits.js), which the script reads (Code.js limits_)
+  const limits = await page.evaluate(() => window.UPLOAD_LIMITS);
+  expect((await calls(page,'getWorkbookPlan'))[0].arg).toEqual({scope:'active', limits});
 });
 
 test('a saved chat that cannot be read is tried again, and never replaced by a new chat', async ({page}) => {
@@ -596,7 +598,8 @@ test('a question asked while the sheet is being sent waits for that upload and s
 test('the script gives the token first, then each tab, and the sheet reads the same', async ({page}) => {
   await openSidebar(page, orders);
   await expect.poll(async () => (await calls(page, 'syncPrereasonerConversation')).length).toBe(1);
-  expect((await calls(page, 'getWorkbookTab')).map(call => call.arg)).toEqual([{name: 'Orders'}]);
+  const limits = await page.evaluate(() => window.UPLOAD_LIMITS);
+  expect((await calls(page, 'getWorkbookTab')).map(call => call.arg)).toEqual([{name: 'Orders', limits}]);
   expect(await page.evaluate(() => window.__signedInWith)).toBe('google-token');
   const [sync] = await calls(page, 'syncPrereasonerConversation');
   expect(sync.arg.tables[0].data).toBe('country,amount\nFrance,840\nFrance,400\nGermany,620');

@@ -1,4 +1,4 @@
-const {test,expect}=require('./fixtures.js');
+const {test,expect,uploadedJSON}=require('./fixtures.js');
 const XLSX=require('../../public/vendor/xlsx-0.20.3.full.min.js');
 const path=require('node:path');
 const fs=require('node:fs');
@@ -236,7 +236,7 @@ test('an upload larger than the browser session store is the one analyzed, not t
   let sent=null,asked=null;
   // Upload once: the sheets go to the conversation, and the question names them.
   await page.route('**/api/conversation/sync',async route=>{
-    sent=route.request().postDataJSON();
+    sent=uploadedJSON(route.request());
     await route.fulfill({json:{conversation_id:'c_0123456789abcdef0123456789abcdef',source_hash:'a'.repeat(64),changed:true}});
   });
   await page.route('**/chat',async route=>{
@@ -748,7 +748,7 @@ test('customer-orders ?load prompt carries its Europe-to-GBP follow-up in the sa
   page.on('request',request=>{
     const pathname=new URL(request.url()).pathname;
     if(pathname==='/chat'&&request.method()==='POST')calls.push(request.postDataJSON());
-    if(pathname==='/api/conversation/sync'&&request.method()==='POST')uploads.push(request.postDataJSON());
+    if(pathname==='/api/conversation/sync'&&request.method()==='POST')uploads.push(uploadedJSON(request));
   });
   await page.goto('/?load=customer-orders');
   await expect(page.locator('#chips .nm')).toHaveText(['orders']);
@@ -808,7 +808,7 @@ test('customer-orders ?load prompt carries its Europe-to-GBP follow-up in the sa
 async function askedOnce(page){
   const uploads=[],statuses=[];
   page.on('request',request=>{
-    if(new URL(request.url()).pathname==='/api/conversation/sync'&&request.method()==='POST')uploads.push(request.postDataJSON());
+    if(new URL(request.url()).pathname==='/api/conversation/sync'&&request.method()==='POST')uploads.push(uploadedJSON(request));
   });
   page.on('response',response=>{
     if(new URL(response.url()).pathname==='/chat')statuses.push(response.status());
@@ -989,7 +989,7 @@ const editRecords=page=>page.evaluate(()=>Object.keys(sessionStorage).filter(k=>
 async function ranOnce(page){
   const uploads=[],statuses=[];
   page.on('request',request=>{
-    if(new URL(request.url()).pathname==='/api/conversation/sync'&&request.method()==='POST')uploads.push(request.postDataJSON());
+    if(new URL(request.url()).pathname==='/api/conversation/sync'&&request.method()==='POST')uploads.push(uploadedJSON(request));
   });
   page.on('response',response=>{
     if(new URL(response.url()).pathname==='/api/reason'&&response.request().method()==='POST')statuses.push(response.status());
@@ -1366,7 +1366,7 @@ async function storedConversations(page){
   const saved=new Map(), payments=[{name:'payments',data:'amount\n10'}];
   page.on('response',async response=>{
     if(new URL(response.url()).pathname!=='/api/conversation/sync'||!response.ok())return;
-    const sent=response.request().postDataJSON(), body=await response.json();
+    const sent=uploadedJSON(response.request()), body=await response.json();
     saved.set(body.conversation_id,{...(saved.get(body.conversation_id)||{}),tables:sent.tables,hash:body.source_hash});
   });
   await page.context().route('**/api/conversation/state',async route=>{

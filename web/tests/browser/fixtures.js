@@ -6,6 +6,7 @@
 // cross-origin requests the pages make and trigger CORS preflights there.
 const {test: base, expect} = require('@playwright/test');
 const {randomUUID} = require('node:crypto');
+const zlib = require('node:zlib');
 const {STATE_COOKIE} = require('./server.js');
 
 const test = base.extend({
@@ -15,4 +16,12 @@ const test = base.extend({
   },
 });
 
-module.exports = {test, expect};
+// A sheets upload's JSON body as the engine reads it: the page sends POST /api/conversation/sync gzip-compressed where the
+// browser compresses (upload-limits.js syncBody), which Playwright's postDataJSON cannot parse.
+function uploadedJSON(request) {
+  const raw = request.postDataBuffer() || Buffer.alloc(0);
+  const gzip = String(request.headers()['content-encoding'] || '').toLowerCase() === 'gzip';
+  return JSON.parse((gzip ? zlib.gunzipSync(raw) : raw).toString('utf8') || '{}');
+}
+
+module.exports = {test, expect, uploadedJSON};

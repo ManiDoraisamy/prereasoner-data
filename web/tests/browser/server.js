@@ -4,6 +4,7 @@ const crypto=require('crypto');
 const http=require('http');
 const fs=require('fs');
 const path=require('path');
+const zlib=require('zlib');
 
 const root=path.resolve(__dirname,'../../public');
 const conversation='c_0123456789abcdef0123456789abcdef';
@@ -63,8 +64,13 @@ function send(res,status,body,type='application/json'){
   const data=Buffer.from(typeof body==='string'?body:JSON.stringify(body));
   res.writeHead(status,{'content-type':type,'content-length':data.length});res.end(data);
 }
-function readJson(req){return new Promise((resolve,reject)=>{let raw='';req.setEncoding('utf8');
-  req.on('data',chunk=>raw+=chunk);req.on('end',()=>{try{resolve(JSON.parse(raw||'{}'));}catch(error){reject(error);}});req.on('error',reject);});}
+// A request's JSON body; the sheets upload (POST /api/conversation/sync) comes gzip-compressed where the browser
+// compresses (upload-limits.js syncBody), and is read as the engine reads it (engine/request_limits.py body_encoding).
+function readJson(req){return new Promise((resolve,reject)=>{const chunks=[];
+  req.on('data',chunk=>chunks.push(chunk));req.on('end',()=>{try{
+    const raw=Buffer.concat(chunks), gzip=String(req.headers['content-encoding']||'').toLowerCase()==='gzip';
+    const text=(gzip?zlib.gunzipSync(raw):raw).toString('utf8');
+    resolve(JSON.parse(text||'{}'));}catch(error){reject(error);}});req.on('error',reject);});}
 function answer(question,analysis){
   const follow=/paris/i.test(question);
   const top=/top selling products/i.test(question);
