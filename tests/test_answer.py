@@ -558,10 +558,10 @@ def test_a_columns_value_that_stands_for_its_others_is_read_once_at_the_workbook
     shown = list(group_records(_catalog(long))[0][0]["values"].values())
     assert all(len(value) <= 60 for value in shown) and len(set(shown)) == 5, shown
     assert any(value.endswith(" both sexes") for value in shown) and any(value.endswith(" men only") for value in shown)
-    # a column of more values than one call lists, one whose values each stand once, and a table of no numbers ask nothing
+    # a column of more values than one call lists, a column of too few values and a table of no numbers ask nothing
     many = [["Code", "Kind", "Rate"]] + [[f"c{at % (GROUP_VALUES_MOST + 1):03d}", "a", 1.5 + at] for at in range(3 * (GROUP_VALUES_MOST + 1))]
     assert group_records(_catalog(many)) == []
-    assert group_records(_catalog([["Place", "Rate"]] + [[f"place {at}", 2.5 + at] for at in range(12)])) == []
+    assert group_records(_catalog([["Place", "Rate"]] + [[f"place {at % 2}", 2.5 + at] for at in range(12)])) == []
     assert group_records(_catalog([["Place", "Kind"]] + [[f"place {at % 4}", f"kind {at % 3}"] for at in range(24)])) == []
 
     def rule(name, question, state):
@@ -582,8 +582,54 @@ def test_a_columns_value_that_stands_for_its_others_is_read_once_at_the_workbook
     assert plain.groups == {} and not plain.catalog.tables[0].table.printed and len(plain.catalog.tables[0].table.lines) == 72
     # a workbook with no such column asks no group call
     none = FakeTransport(lambda *a: {})
-    _with_transport(none, lambda: prepare(_workbook([["Place", "Rate"]] + [[f"place {at}", 2.5 + at] for at in range(12)])))
+    _with_transport(none, lambda: prepare(_workbook([["Year", "Rate"]] + [[2000 + at, 2.5 + at] for at in range(12)])))
     assert not any("values" in json.loads(body["input"][len("STATE:\n"):]) for body in none.bodies)
+
+
+def test_a_line_of_rates_headed_by_its_own_column_is_asked_and_set_apart() -> None:
+    """Fresh dev FD-0458 and FD-0460 (Washington's local tax distributions, tables 16C and 16E): under the header a
+    line labelled by the key column's own heading, "County", holds each tax's rate (0.001), above the counties' amounts,
+    each county once. The group question was asked only of a column one of whose values stood on three lines or more,
+    so the rate line stayed a record: "the number of counties receiving emergency communications distributions" counted
+    it (24 for 23) and the average LIFT distribution averaged it. Every key or label column of text is asked which of
+    its values stand for several of the others (the Accuracy review's mode i, 2026-12-18: 2 answers right, none lost on
+    the 1,342 dev questions); the API holding "County" a group sets its line apart. Contrastive: the API holding every
+    value one of the kinds, and the same column with a county in the rate line's place, compile as before."""
+    from engine.program.closed import group_records
+    counties = ["Adams", "Asotin", "Benton", "Chelan", "Clallam", "Clark", "Cowlitz", "Douglas", "Ferry", "Grant", "Island", "King"]
+
+    def sheet(label):
+        rows = [["Amounts for all Local Taxing Districts in Each County - Fiscal Year 2024", None, None, None],
+                [None, "Zoo & Aquarium", "Em. Communications", "Mental Health"], [label, 0.001, 0.001, 0.001]]
+        for at, county in enumerate(counties):
+            rows.append([county, None if at % 3 else 1000.25 + at, 50000.5 + 731 * at if at % 4 else None, 2000.75 + 17 * at])
+        return rows
+
+    rows = sheet("County")
+    asked = group_records(_catalog(rows))
+    assert [(state["column"], sorted(state["values"].values())) for state, *_ in asked] == [("A", sorted(["County", *counties]))], asked
+
+    def rule(name, question, state):
+        if "values" not in state:
+            return {}
+        return {"group": 0.95} if state["values"][name] == "County" else {"one": 0.95}
+
+    def emergency(prepared):
+        table = prepared.catalog.tables[0].table
+        return sum(1 for line in table.lines if line.cells.get(2) is not None and line.cells[2].value is not None)
+
+    _use_fake_reader()
+    named = _with_transport(FakeTransport(rule), lambda: prepare(_workbook(rows)))
+    table = named.catalog.tables[0].table
+    assert named.groups == {"Orders": {1: {"County": 0.95}}}, named.groups
+    assert [line.cells[0].value for line in table.printed] == ["County"] and len(table.lines) == len(counties)
+    assert emergency(named) == 9, "the counties with an emergency communications amount, the rate line not among them"
+    # contrastive: the API holds no value a group, and the rate line stays a record as before
+    silent = _with_transport(FakeTransport(lambda *a: {}), lambda: prepare(_workbook(rows)))
+    assert silent.groups == {} and not silent.catalog.tables[0].table.printed and emergency(silent) == 10
+    # near-identical: a county in the rate line's place, which the API holds one of the kinds, stays a record
+    near = _with_transport(FakeTransport(rule), lambda: prepare(_workbook(sheet("Kittitas"))))
+    assert near.groups == {} and not near.catalog.tables[0].table.printed and emergency(near) == 10
 
 
 def test_every_column_is_asked_its_groups_and_one_request_once() -> None:
@@ -1416,7 +1462,7 @@ def test_text_dates_are_typed_when_the_workbook_loads() -> None:
     def rule(name, question, state):
         if name.startswith("c"):
             return {"date": 0.95}
-        if name.startswith("s"):     # the scale call prepare asks beside the dates (closed.scale_record)
+        if name.startswith("s") or "values" in state:     # the scale and group calls prepare asks beside the dates
             return {}
         word = question["instructions"].split('"')[1]
         return {months[word]: 0.9} if word in months else {NONE: 0.9}
@@ -1449,7 +1495,7 @@ def test_dates_typed_on_one_tab_compile_that_tab_alone_again() -> None:
     def rule(name, question, state):
         if name.startswith("c"):
             return {"date": 0.95}
-        if name.startswith("s"):
+        if name.startswith("s") or "values" in state:     # the scale and group calls prepare asks beside the dates
             return {}
         word = question["instructions"].split('"')[1]
         return {months[word]: 0.9} if word in months else {NONE: 0.9}
@@ -1972,7 +2018,7 @@ TESTS = [
     test_the_mark_not_the_choices_none_decides_an_answer_is_very_likely_wrong, test_nothing_listed_errs, test_answer_key_tells_rows_apart, test_the_hitab_grader_reads_the_gold_list_at_its_decimals, test_every_fresh_set_is_read_as_a_client_sends_its_workbooks,
     test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
-    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_fresh_grader_reads_a_month_alone_in_the_year_the_question_fixes, test_the_fresh_grader_names_months_in_english_wherever_it_runs, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_columns_value_that_stands_for_its_others_is_read_once_at_the_workbooks_loading, test_every_column_is_asked_its_groups_and_one_request_once, test_a_stated_summary_leaves_the_reading_request_of_a_question_naming_another_value_as_it_was, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_the_order_call_reads_an_order_stated_for_ties, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
+    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_fresh_grader_reads_a_month_alone_in_the_year_the_question_fixes, test_the_fresh_grader_names_months_in_english_wherever_it_runs, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_columns_value_that_stands_for_its_others_is_read_once_at_the_workbooks_loading, test_a_line_of_rates_headed_by_its_own_column_is_asked_and_set_apart, test_every_column_is_asked_its_groups_and_one_request_once, test_a_stated_summary_leaves_the_reading_request_of_a_question_naming_another_value_as_it_was, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_the_order_call_reads_an_order_stated_for_ties, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_a_question_naming_five_values_reads_them_as_one_set, test_choice_record_lists_each_candidate_with_its_answer_and_none,
     test_the_request_body_is_sorted_and_hashable, test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
     test_said_words_join_the_reading_only_above_none, test_a_contained_word_reads_the_apis_term_for_it, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_engine_alone,

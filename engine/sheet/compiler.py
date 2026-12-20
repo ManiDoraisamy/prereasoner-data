@@ -1749,9 +1749,15 @@ def _same_header(a: str, b: str) -> bool:
 def key_values(table: Table) -> dict[int, list[str]]:
     """{sheet column: its distinct values, in line order} of the table's columns a value of which may stand for several
     of the others (_key_totals' stated): a key or label column of a table holding numbers whose cells on the records
-    are all text, of more than _KEY_TOTAL_MEMBERS values, one of them on _KEY_TOTAL_LINES lines or more and at most
-    half of them. The workbook's loading asks which of each column's values do (engine/program/closed.py
-    group_records)."""
+    are all text, of more than _KEY_TOTAL_MEMBERS values. The workbook's loading asks which of each column's values do
+    (engine/program/closed.py group_records).
+
+    A column whose values each stand once is asked too: a line of rates under the header, labelled by the column's own
+    heading, stands above the additive amounts of the lines it heads (Washington's local tax distributions, "County"
+    above each county's amounts at 0.001), and was counted and averaged with them (fresh dev FD-0458 and FD-0460). Until
+    2026-12-20 a column was asked only where a value stood on _KEY_TOTAL_LINES lines or more; the Accuracy review's
+    count of that condition dropped (2026-12-18, mode i): records change on 16 of the 330 dev workbooks, 2 answers go
+    right and none wrong."""
     if not any(column.kind == V_NUMBER for column in table.columns):
         return {}
     out: dict[int, list[str]] = {}
@@ -1764,7 +1770,7 @@ def key_values(table: Table) -> dict[int, list[str]]:
         counts: dict[str, int] = {}
         for cell in cells:
             counts[cell.value] = counts.get(cell.value, 0) + 1
-        if len(counts) > _KEY_TOTAL_MEMBERS and any(_KEY_TOTAL_LINES <= count <= len(table.lines) / 2 for count in counts.values()):
+        if len(counts) > _KEY_TOTAL_MEMBERS:
             out[column.col] = list(counts)
     return out
 
