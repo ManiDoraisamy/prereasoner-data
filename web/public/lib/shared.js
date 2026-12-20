@@ -46,8 +46,8 @@ const SS = {
   ENTRY_ROUTE: 'pr_entry_route',      // landing route New chat returns to
   SOURCE_INFO: 'pr_source_info',      // source hash/kind for the result freshness control
   UPLOADED: 'pr_uploaded',            // {cid, sourceHash, fingerprint} of the sheets the conversation stores
-  EDITS: 'pr_input_edits',            // JSON [{si,name,data}] — the person's input edits not yet recalculated
-  EDITS_OF: 'pr_input_edits_of'       // "<uid> <conversation id>" whose edits those are
+  EDITS: 'pr_input_edits',            // JSON [{si,name,data}] — the person's input edits not yet recalculated, one a conversation (inputEditsName)
+  EDITS_OF: 'pr_input_edits_of'       // "<uid> <conversation id>" of the one record a page from before 2026-12-20 kept under EDITS
 };
 
 // The attached sheets (SS.TABLES, SS.HOME_DRAFT, SS.PENDING_SHEETS) travel between this tab's pages in
@@ -138,12 +138,22 @@ const SHEET_HANDOFF = (() => {
   return {put, get, clear, waiting};
 })();
 
-// The person's input edits not yet recalculated (workbook.js storeInputEdits) belong to one account's conversation in
-// this tab: New chat, sign-out and a write the tab's storage refuses drop them, and no other account or conversation
-// is drawn them.
-function forgetInputEdits(){
-  try { sessionStorage.removeItem(SS.EDITS_OF); } catch (_) {}
-  return SHEET_HANDOFF.clear(SS.EDITS).catch(() => {});
+// The person's input edits not yet recalculated (workbook.js storeInputEdits), one record for each account's conversation
+// in this tab, named "<SS.EDITS> <uid> <conversation id>". `of` ("<uid> <conversation id>") drops that conversation's
+// record; with none, every record of the tab goes (New chat, sign-out), the one a page from before 2026-12-20 kept too.
+function inputEditsName(of){ return SS.EDITS + ' ' + of; }
+function forgetInputEdits(of){
+  const names = new Set(of ? [inputEditsName(of)] : [SS.EDITS]);
+  try {
+    if (!of) {
+      sessionStorage.removeItem(SS.EDITS_OF);
+      for (let i = 0; i < sessionStorage.length; i++) {
+        const name = (sessionStorage.key(i) || '').replace(/:idb$/, '');
+        if (name.startsWith(SS.EDITS + ' ')) names.add(name);
+      }
+    }
+  } catch (_) {}
+  return Promise.all([...names].map(name => SHEET_HANDOFF.clear(name).catch(() => {})));
 }
 
 // HTML-escape for TEXT NODES (& < >). NOT safe inside an attribute value — use escAttr there.

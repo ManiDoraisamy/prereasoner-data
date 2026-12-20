@@ -982,7 +982,9 @@ async function editedAmount(page,value){
   await page.keyboard.press('Enter');
   await expect(page.locator('#syncstate')).toHaveClass(/stale/);
 }
-const editKept=page=>expect.poll(()=>page.evaluate(()=>sessionStorage.getItem(SS.EDITS_OF))).not.toBeNull();
+const editKept=page=>expect.poll(()=>page.evaluate(()=>heldInputEdits(convId()))).toBe(true);
+// The tab's kept-edit records, by name: one a conversation (shared.js inputEditsName).
+const editRecords=page=>page.evaluate(()=>Object.keys(sessionStorage).filter(k=>k.startsWith('pr_input_edits')).sort());
 // The direct path (?chat=0): one run, each POST /api/reason's status recorded.
 async function ranOnce(page){
   const uploads=[],statuses=[];
@@ -1011,7 +1013,7 @@ const runAgain=async(page,statuses,n)=>{
 // the page keeps the person's sheet whole, says so, and Recalculate sends it in place of theirs.
 for(const [what,theirs,says] of [
   ['other columns',tables=>tables.map(t=>t.name==='orders'?{...t,data:t.data.replace('currency,amount','currency,total')}:t),
-   'orders: other columns or rows there'],
+   'orders: other columns there than in your copy'],
   ['no such sheet',tables=>tables.map(t=>t.name==='orders'?{...t,name:'orders 2025'}:t),'without orders'],
 ])test(`an edited sheet the other copy holds with ${what} is kept whole, said, and sent on Recalculate`,async({page})=>{
   await mockAuth(page,'1');
@@ -1032,6 +1034,34 @@ for(const [what,theirs,says] of [
   expect(uploads[uploads.length-1].base_hash).toBe(stored);
   expect(storedOrders(after)).toContain(',GBP,5\n');
   expect(after.source.tables.map(t=>t.name)).toEqual(uploads[0].tables.map(t=>t.name));
+});
+// An order the other copy inserted above the edited one: its first row is another record, and the person's cell would
+// have gone on it (the Accuracy review, 2026-12-18). The page holds without sending again, keeps the person's sheet, says
+// the rows there are not the rows of this copy, and Recalculate sends the person's sheet.
+test('an edit whose rows the other copy moved is held without sending, and Recalculate sends the person\'s sheet',async({page})=>{
+  await mockAuth(page,'1');
+  const {uploads,statuses}=await askedOnce(page);
+  const inserted=uploads[0].tables.map(t=>t.name==='orders'?{...t,data:t.data.replace('\n','\n100,Irene Adler,London,Gold,Violin,GBP,40\n')}:t);
+  await page.request.post('/__state',{data:{replaceSource:{tables:inserted}}});
+  const stored=(await storeNow(page)).source.hash;
+  await editedAmount(page,'5');                               // this tab: order 101's amount 118 -> 5
+  await page.locator('#chatq').fill('only Paris');
+  await page.getByRole('button',{name:'Send'}).click();
+  await expect(page.locator('.failbox')).toContainText('orders: the rows there are not the rows of your copy');
+  await expect(page.locator('.failbox')).toContainText('Recalculate sends them in place of theirs');
+  await page.waitForTimeout(500);
+  let after=await storeNow(page);
+  expect(after.syncRefused).toBe(1);
+  expect(uploads).toHaveLength(2);                            // the edit's upload, refused; nothing sent after the 409
+  expect(after.source.hash).toBe(stored);                     // nothing put on another order
+  expect(statuses).toEqual([200]);
+  expect(await firstAmount(page)).toBe('5');                  // the person's sheet kept here, whole
+  await page.locator('.failbox button',{hasText:'Recalculate'}).click();
+  await expect(page.locator('.turn-answer').last()).toContainText('The Paris total is 120.');
+  after=await storeNow(page);
+  expect(uploads[uploads.length-1].base_hash).toBe(stored);
+  expect(storedOrders(after)).toContain('101,Sherlock Holmes,London,Gold,"Magnifying Glass, Brass",GBP,5\n');
+  expect(storedOrders(after)).not.toContain('Irene Adler');
 });
 // A client that names no base (the sidebar, or a page from before base_hash) syncs an older copy after the turn's upload
 // and before its question: the person's cell and the other copy's are named side by side, and Recalculate sends the
@@ -1428,7 +1458,7 @@ for(const [id,stored] of [[OPENED,'current'],[CHANGED,'stale']])test('a source e
   // store's word stands alone again, also after the next reload.
   await editSource(page,'77');
   await expect(sync).toHaveClass(/stale/);
-  await expect.poll(()=>page.evaluate(id=>sessionStorage.getItem('pr_input_edits_of')==='local-dev '+id,id)).toBe(true);
+  await expect.poll(()=>page.evaluate(id=>heldInputEdits(id),id)).toBe(true);
   await page.reload();
   await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
   const first=()=>page.evaluate(()=>String((BOOK.find(s=>s.cls==='input').rows[0]||[])[0]));
@@ -1439,24 +1469,32 @@ for(const [id,stored] of [[OPENED,'current'],[CHANGED,'stale']])test('a source e
   await editSource(page,stored0);
   await expect.poll(first).toBe(stored0);
   if(stale)await expect(sync).toHaveClass(/stale/); else await expect(sync).not.toHaveClass(/stale/);
-  await expect.poll(()=>page.evaluate(()=>sessionStorage.getItem('pr_input_edits_of'))).toBe(null);
+  await expect.poll(()=>editRecords(page)).toEqual([]);
   await page.reload();
   await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
   expect(await first()).toBe(stored0);
   if(stale)await expect(sync).toHaveClass(/stale/); else await expect(sync).not.toHaveClass(/stale/);
 });
-// Another conversation's edit never shows: the record names the conversation it was made in.
-test('an edit kept for one conversation is not drawn in another',async({page})=>{
+// Another conversation's edit never shows: the record names the conversation it was made in. Nor does opening another
+// conversation drop it: the one record of before went then, and coming back found the edit gone with no word (Codex's
+// case, 2026-12-20).
+test('an edit kept for one conversation is not drawn in another, and is there when it opens again',async({page})=>{
   await mockAuth(page);
   await storedConversations(page);
   await page.goto('/reason/'+OPENED);
   await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
   await editSource(page,'55');
-  await expect.poll(()=>page.evaluate(id=>sessionStorage.getItem('pr_input_edits_of')==='local-dev '+id,OPENED)).toBe(true);
+  await expect.poll(()=>page.evaluate(id=>heldInputEdits(id),OPENED)).toBe(true);
   await page.goto('/reason/'+CHANGED);
   await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
-  expect(await page.evaluate(()=>String((BOOK.find(s=>s.cls==='input').rows[0]||[])[0]))).toBe('12');
-  await expect.poll(()=>page.evaluate(()=>sessionStorage.getItem('pr_input_edits_of'))).toBe(null);
+  const first=()=>page.evaluate(()=>String((BOOK.find(s=>s.cls==='input').rows[0]||[])[0]));
+  await expect.poll(first).toBe('12');
+  expect(await page.evaluate(()=>EDITED)).toBe(false);
+  expect(await editRecords(page)).toEqual(['pr_input_edits local-dev '+OPENED]);
+  await page.goBack();
+  await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+  await expect.poll(first).toBe('55');
+  await expect(page.locator('#syncstate')).toHaveClass(/stale/);
 });
 // Nor another account's: a record left in this tab under another account is not drawn and goes (the review, 2026-12-17).
 test('an edit kept under another account in this tab is never drawn',async({page})=>{
@@ -1477,17 +1515,14 @@ for(const leaving of ['New chat','Sign out','storage full'])test('an edit kept f
   await storedConversations(page);
   await page.goto('/reason/'+OPENED);
   await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
-  const kept=()=>page.evaluate(()=>sessionStorage.getItem('pr_input_edits_of'));
-  const held=()=>page.evaluate(()=>sessionStorage.getItem('pr_input_edits')||sessionStorage.getItem('pr_input_edits:idb'));
   await editSource(page,'55');
-  await expect.poll(kept).toBe('local-dev '+OPENED);
+  await expect.poll(()=>editRecords(page)).toEqual(['pr_input_edits local-dev '+OPENED]);
   if(leaving==='storage full'){
     // past the tab's storage the edit stays on the page and the record goes: a reload never draws an older edit
     await page.evaluate(()=>{ SHEET_HANDOFF.put=async()=>{ const e=new Error('quota'); e.name='QuotaExceededError'; throw e; }; });
     await editSource(page,'66');
     await expect(page.locator('#syncstate')).toHaveClass(/stale/);
-    await expect.poll(kept).toBe(null);
-    expect(await held()).toBe(null);
+    await expect.poll(()=>editRecords(page)).toEqual([]);
     expect(await page.evaluate(()=>String((BOOK.find(s=>s.cls==='input').rows[0]||[])[0]))).toBe('66');
     await page.reload();
     await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
@@ -1498,8 +1533,7 @@ for(const leaving of ['New chat','Sign out','storage full'])test('an edit kept f
   else{ await page.evaluate(()=>{ const menu=document.getElementById('accountmenu'); if(menu)menu.classList.add('open'); });
     await page.locator('#signoutbtn').click({force:true}); }
   await expect(page).not.toHaveURL(/\/reason\//);
-  await expect.poll(kept).toBe(null);
-  expect(await held()).toBe(null);
+  await expect.poll(()=>editRecords(page)).toEqual([]);
 });
 test('an edit kept for a reload goes with the Recalculate that sends it',async({page})=>{
   await mockAuth(page,'1');
@@ -1509,12 +1543,84 @@ test('an edit kept for a reload goes with the Recalculate that sends it',async({
   await page.locator(`#sheetcard td.wbc[data-sid="${sid}"][data-r="0"][data-c="0"]`).click();
   await page.keyboard.type('109');
   await page.keyboard.press('Enter');
-  const kept=()=>page.evaluate(()=>sessionStorage.getItem('pr_input_edits_of'));
-  await expect.poll(kept).toMatch(/^local-dev c_/);
+  await expect.poll(()=>editRecords(page)).toEqual([await page.evaluate(()=>inputEditsName(editsOf(convId())))]);
   await page.locator('#syncstate').click();
   await expect(page.locator('.turn-answer').last()).toContainText('Your total is 180.');
-  await expect.poll(kept).toBe(null);
-  expect(await page.evaluate(()=>SHEET_HANDOFF.get(SS.EDITS))).toBe(null);
+  await expect.poll(()=>editRecords(page)).toEqual([]);
+});
+// Codex's cases (2026-12-20), each lost the person's edit on the released record: a reload at once after an edit, and
+// after its undo (the record was written 300 ms later, in idle time, and the page left first); an upload that failed
+// (the record went when the edit was written into the sheets the turn sent, before the store took them); an edit held
+// beside another copy's cell (a reload drew the store's cell); and the one record a page from before kept, when another
+// conversation opened first.
+for(const journey of ['at once','after its undo'])test('a reload '+journey+' keeps what the person sees',async({page})=>{
+  await mockAuth(page);
+  await storedConversations(page);
+  await page.goto('/reason/'+OPENED);
+  await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+  const first=()=>page.evaluate(()=>String((BOOK.find(s=>s.cls==='input').rows[0]||[])[0]));
+  const stored0=await first();
+  await editSource(page,'55');
+  if(journey==='after its undo'){
+    await editKept(page);
+    await page.keyboard.press('Control+z');
+    await expect.poll(first).toBe(stored0);
+  }
+  await page.reload();
+  await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+  await page.waitForTimeout(500);
+  expect(await first()).toBe(journey==='at once'?'55':stored0);
+  expect(await page.evaluate(()=>EDITED)).toBe(journey==='at once');
+});
+test('an upload that fails keeps the edit, shown as not sent and kept for a reload',async({page})=>{
+  await mockAuth(page,'1');
+  await askedOnce(page);
+  await editedAmount(page,'5'); await editKept(page);
+  let failed=0;
+  await page.route('**/api/conversation/sync',route=>{failed++;return route.fulfill({status:503,json:{error:'test outage'}});});
+  await page.locator('#syncstate').click();
+  await expect.poll(()=>failed).toBeGreaterThan(0);
+  await expect(page.locator('.failbox')).toBeVisible();
+  expect(await firstAmount(page)).toBe('5');
+  expect(await page.evaluate(()=>EDITED)).toBe(true);           // not sent, and said so
+  expect(await page.evaluate(()=>heldInputEdits(convId()))).toBe(true);
+  await page.unroute('**/api/conversation/sync');
+  await page.reload();
+  await expect.poll(()=>firstAmount(page)).toBe('5');
+  expect(await page.evaluate(()=>EDITED)).toBe(true);
+  await page.locator('#syncstate').click();
+  await expect.poll(async()=>storedOrders(await storeNow(page))).toContain(',GBP,5\n');
+  await expect.poll(()=>editRecords(page)).toEqual([]);
+});
+test('an edit held beside another copy\'s cell is still there after a reload',async({page})=>{
+  await mockAuth(page,'1');
+  const {uploads}=await askedOnce(page);
+  await editedAmount(page,'5');
+  await page.request.post('/__state',{data:{syncBeforeAsk:{tables:elsewhere(uploads[0].tables)}}});
+  await page.locator('#chatq').fill('only Paris');
+  await page.locator('#chatsend').click();
+  await expect(page.locator('.failbox')).toContainText('218 there, 5 here');
+  await expect.poll(()=>page.evaluate(()=>EDITED&&!!FAILMSG)).toBe(true);
+  expect(storedOrders(await storeNow(page))).toContain(',GBP,218\n');
+  await page.reload();
+  await expect.poll(()=>firstAmount(page)).toBe('5');
+  expect(await page.evaluate(()=>EDITED)).toBe(true);
+});
+test('the one record a page from before kept is drawn in its own conversation after another opens',async({page})=>{
+  await mockAuth(page);
+  await storedConversations(page);
+  await page.addInitScript(id=>{
+    if(sessionStorage.getItem('seeded'))return;
+    sessionStorage.setItem('seeded','1');
+    sessionStorage.setItem('pr_input_edits_of','local-dev '+id);
+    sessionStorage.setItem('pr_input_edits',JSON.stringify([{si:0,name:'payments',data:'amount\n4242'}]));
+  },OPENED);
+  for(const [id,value] of [[CHANGED,'12'],[OPENED,'4242']]){
+    await page.goto('/reason/'+id);
+    await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+    await expect.poll(()=>page.evaluate(()=>String(BOOK.find(s=>s.cls==='input').rows[0][0])),{timeout:3000}).toBe(value);
+  }
+  expect(await editRecords(page)).toEqual(['pr_input_edits local-dev '+OPENED]);
 });
 
 // Owner, 2026-11-27: "never ever wait for neon to show engine's answer. Always show engine's answer immediately ... and

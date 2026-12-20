@@ -82,8 +82,10 @@ async function syncSheets(token,cid,question,fingerprint){
 }
 async function uploadedSource(token,question,force){
   const fingerprint=await sheetsFingerprint(),cid=convId(),last=uploadRecord();
-  if(!force&&last&&last.cid===cid&&last.sourceHash&&last.fingerprint===fingerprint)
+  if(!force&&last&&last.cid===cid&&last.sourceHash&&last.fingerprint===fingerprint){
+    if(typeof acceptedInputs==='function')acceptedInputs(cid);
     return {conversation_id:cid,source_hash:last.sourceHash};
+  }
   let source;
   try{ source=await syncSheets(token,cid,question,fingerprint); }
   catch(e){
@@ -95,6 +97,7 @@ async function uploadedSource(token,question,force){
     source=await syncSheets(token,cid,question,await sheetsFingerprint());
   }
   setConversation(source.conversation_id);
+  if(typeof acceptedInputs==='function')acceptedInputs(source.conversation_id);   // the store took the page's edit
   storeSaysStale(source.conversation_id,source.stale);      // the sync says at once what a reload would
   return {conversation_id:source.conversation_id,source_hash:source.source_hash};
 }
@@ -130,14 +133,43 @@ async function takeStoredSheets(cid,j){
 // person's copy now; `theirs`, the store's now. Every cell the person changed goes on theirs, every other cell stays
 // theirs, and rows the person added follow theirs' rows. `changed` lists the cells only the other copy changed (the page
 // says what came from it), `both` the cells both changed (the person's kept: the page then shows them before sending),
-// `added` the rows the other copy added. Null when the columns differ on any side or either side removed rows: no cell
-// is then the same cell in all three.
+// `added` the rows the other copy added. {held:'columns'} when the columns differ on any side, {held:'rows'} when either
+// side removed rows or a row the person edited is not proved the same record there.
+// A row is the same record there only where the sheet proves it: a column the person left alone whose cells name every
+// row of the copy once, each still at its place there; or every cell of that row the person left alone the same there,
+// one of them holding a value. Rows added, removed or reordered there, or another cell of an edited row changed there,
+// prove nothing, and a moved row is never looked for by its values: a guess put the person's cell on another record
+// (the Accuracy review, 2026-12-18: an order inserted at the top, a sort or a delete beside an add there, and the
+// person's "closed" landed on another order, sent at once).
 function mergeSheet(base,mine,theirs){
-  const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]),n=base.rows.length;
-  if(!same(base.cols,mine.cols)||!same(base.cols,theirs.cols)||mine.rows.length<n||theirs.rows.length<n)return null;
+  const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]),n=base.rows.length,w=base.cols.length;
+  if(!same(base.cols,mine.cols)||!same(base.cols,theirs.cols))return {held:'columns'};
+  if(mine.rows.length<n||theirs.rows.length<n)return {held:'rows'};
   const at=(rows,r,c)=>rows[r]&&rows[r][c]!=null?String(rows[r][c]):'';
+  const edited=[];
+  for(let r=0;r<n;r++)for(let c=0;c<w;c++)if(at(mine.rows,r,c)!==at(base.rows,r,c)){edited.push(r);break;}
+  const keyed=c=>{                                             // a column naming each row once, untouched, each in place there
+    const seen=new Set();
+    for(let r=0;r<n;r++){
+      const b=at(base.rows,r,c);
+      if(!b||seen.has(b)||at(mine.rows,r,c)!==b||at(theirs.rows,r,c)!==b)return false;
+      seen.add(b);
+    }
+    return true;
+  };
+  const inPlace=r=>{                                           // every cell of row r the person left alone the same there
+    let held=false;
+    for(let c=0;c<w;c++){
+      const b=at(base.rows,r,c);
+      if(at(mine.rows,r,c)!==b)continue;
+      if(at(theirs.rows,r,c)!==b)return false;
+      if(b)held=true;
+    }
+    return held;
+  };
+  if(edited.length&&!base.cols.some((_,c)=>keyed(c))&&!edited.every(inPlace))return {held:'rows'};
   const rows=theirs.rows.map(row=>row.slice()),changed=[],both=[];
-  for(let r=0;r<n;r++)for(let c=0;c<base.cols.length;c++){
+  for(let r=0;r<n;r++)for(let c=0;c<w;c++){
     const b=at(base.rows,r,c),m=at(mine.rows,r,c),t=at(theirs.rows,r,c);
     if(m===b){ if(t!==b)changed.push({r,c,from:b,to:t}); continue; }
     if(t!==b&&t!==m)both.push({r,c,theirs:t,mine:m});

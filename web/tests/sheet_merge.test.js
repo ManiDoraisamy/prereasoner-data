@@ -55,9 +55,47 @@ merged = merge('id,amount,note\n1,2,\n', 'id,amount,note\n1,2,late\n', 'id,amoun
 assert.deepStrictEqual(merged.rows, [['1', '3', 'late']]);
 
 // no cell is the same cell in all three: other columns on either side, or rows removed on either side
-assert.strictEqual(merge(base, base, base.replace('id,amount', 'id,total')), null);
-assert.strictEqual(merge(base, base.replace('id,amount', 'id,amount,note'), base), null);
-assert.strictEqual(merge(base, 'id,amount\nA-101,120.50\n', base), null);
-assert.strictEqual(merge(base, base, 'id,amount\nA-101,120.50\n'), null);
+assert.deepStrictEqual(merge(base, base, base.replace('id,amount', 'id,total')), { held: 'columns' });
+assert.deepStrictEqual(merge(base, base.replace('id,amount', 'id,amount,note'), base), { held: 'columns' });
+assert.deepStrictEqual(merge(base, 'id,amount\nA-101,120.50\n', base), { held: 'rows' });
+assert.deepStrictEqual(merge(base, base, 'id,amount\nA-101,120.50\n'), { held: 'rows' });
+
+// Rows the other copy moved (the Accuracy review's cases, 2026-12-18): row r there is another record, and the person's
+// cell went on it, sent at once. A row the person edited is the same record there only where the sheet proves it.
+const csv = rows => rows.map(r => r.join(',')).join('\n') + '\n';
+const H = ['order', 'city', 'amount'];
+const orders = [H, ['A-101', 'Lyon', '120'], ['A-102', 'Paris', '80'], ['A-103', 'Nice', '55'], ['A-104', 'Lille', '210']];
+const mineAmount = orders.map(r => r.slice()); mineAmount[2][2] = '95';        // the person changes A-102's amount to 95
+const S = ['order', 'city', 'status'];
+const open = [S, ['A-101', 'Lyon', 'open'], ['A-102', 'Paris', 'open'], ['A-103', 'Nice', 'open'], ['A-104', 'Lille', 'open']];
+const closed = open.map(r => r.slice()); closed[2][2] = 'closed';               // the person closes A-102
+const moves = {
+  'a row inserted at the top there': rows => [rows[0], ['A-100', 'Brest', rows[1][2]]].concat(rows.slice(1)),
+  'the rows sorted there': rows => [rows[0], rows[4], rows[1], rows[3], rows[2]],
+  'a row deleted and one added there': rows => [rows[0]].concat(rows.slice(2), [['A-105', 'Metz', rows[1][2]]]),
+};
+for (const [what, move] of Object.entries(moves)) {
+  assert.deepStrictEqual(merge(csv(orders), csv(mineAmount), csv(move(orders))), { held: 'rows' }, '1-3: ' + what);
+  assert.deepStrictEqual(merge(csv(open), csv(closed), csv(move(open))), { held: 'rows' }, '5-7: ' + what);
+}
+// 4, the control: another cell changed in place there merges at once, and is named
+const inplace = orders.map(r => r.slice()); inplace[4][2] = '110';
+merged = merge(csv(orders), csv(mineAmount), csv(inplace));
+assert.deepStrictEqual(merged.rows, [['A-101', 'Lyon', '120'], ['A-102', 'Paris', '95'], ['A-103', 'Nice', '55'], ['A-104', 'Lille', '110']]);
+assert.deepStrictEqual(merged.changed, [{ r: 3, c: 2, from: '210', to: '110' }]);
+assert.deepStrictEqual(merged.both, []);
+// with no column naming each row once, another cell of the edited row changed there proves nothing: it holds
+const statuses = [S, ['A-101', 'Lyon', 'open'], ['A-101', 'Paris', 'open'], ['A-103', 'Nice', 'open']];
+const statusesMine = statuses.map(r => r.slice()); statusesMine[2][2] = 'closed';
+const statusesTheirs = statuses.map(r => r.slice()); statusesTheirs[2][1] = 'Rouen';
+assert.deepStrictEqual(merge(csv(statuses), csv(statusesMine), csv(statusesTheirs)), { held: 'rows' });
+// while a column naming each row once, in place there, proves every row: the other copy's cell of that row merges
+const keyedTheirs = open.map(r => r.slice()); keyedTheirs[2][1] = 'Rouen';
+merged = merge(csv(open), csv(closed), csv(keyedTheirs));
+assert.deepStrictEqual(merged.rows[1], ['A-102', 'Rouen', 'closed']);
+assert.deepStrictEqual(merged.both, []);
+// a one-column sheet, or a row whose other cells are all empty, proves nothing
+assert.deepStrictEqual(merge('n\n1\n1\n', 'n\n2\n1\n', 'n\n1\n1\n3\n'), { held: 'rows' });
+assert.deepStrictEqual(merge('a,b\n,1\n,1\n', 'a,b\n,2\n,1\n', 'a,b\n,1\n,1\n'), { held: 'rows' });
 
 console.log('sheet merge: passed');

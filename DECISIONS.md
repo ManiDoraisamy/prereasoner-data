@@ -9349,3 +9349,24 @@ each is fixed with a test that fails on the old code for the observed reason:
 The Decisions API's 404 resends (24 sends of a call's own beside its attempts, for the early-access id that answered
 404 on up to half its calls) are removed with the early-access id: the public id answers, and a 404 is a failure like
 any other within the call's attempts.
+
+## The person's sheet edits are never lost to another copy or to the page (2026-12-20)
+
+A sync names the stored sheets its copy came from (`base_hash`); a store that has moved refuses it (409), and the page
+merges the person's edited cells into the stored sheets (`mergeSheet`). A row the person edited is the same record there
+only where the sheet proves it: a column the person left alone naming every row once, each at its place there, or every
+cell of the row the person left alone the same there. Otherwise rows were added, removed or reordered there, or another
+cell of the edited row changed, and the page holds: it keeps the person's sheet whole, says the rows there are not the
+rows of this copy, and Recalculate sends it. A moved row is never looked for by its values: on rows matched by place, an
+insert, a sort or a delete beside an add there put the person's "closed" on another order, sent at once (the Accuracy
+review, 2026-12-18).
+
+The kept-edit record (`workbook.js` storeInputEdits) is one record for each account's conversation in the tab, written at
+once when the page is left, and kept until the store has taken the edit (`acceptedInputs`); an upload that fails shows
+the edit as not sent (`unsentInputs`). Each was a case the one record of before lost (Codex's, 2026-12-20): a reload at
+once after an edit or after its undo, a failed upload, an edit held beside another copy's cell, and opening another
+conversation. Codex's edit journal (old and new values for each cell, generation counters) was not taken: the record
+extended in place meets each case. Compatibility shim: `tidyInputEdits` makes the one record a page from before this
+change kept (`SS.EDITS` named by `SS.EDITS_OF`) its conversation's own when that conversation opens. Consumer: browser
+tabs open across the release that hold an unsent edit. Removal condition: every such tab has closed (sessionStorage ends
+with its tab). Removal date: 2027-01-20.

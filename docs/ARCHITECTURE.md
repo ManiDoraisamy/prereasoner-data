@@ -296,11 +296,15 @@ replay. The legacy Wikidata schema migration is still pending.
    its hash (`engine/conversations.py` `sync_conversation_source`): the page merges the person's edited cells into the
    stored sheets, names what came from the other copy and sends the merge, or, where both changed a cell or the other
    copy changed a sheet's columns or rows, draws the person's cells over the stored sheets, says what they would replace
-   and sends them on Recalculate (`workbook.js` `mergeMovedSheets`). The add-ons name no base: their sheet is the
+   and sends them on Recalculate (`workbook.js` `mergeMovedSheets`). A row the person edited is merged only where the
+   sheet proves it the same record there (a column naming every row once, in place, or the row's other cells the same
+   there); rows added, removed or reordered there hold the person's sheet whole (`workbook-conversations.js`
+   `mergeSheet`), and a moved row is never looked for by its values. The add-ons name no base: their sheet is the
    source. A page reloaded in the tab that held the chat reads the store's hash
    with its turns and opens the stored sheets when another tab, device or the sidebar synced newer ones, and an input
-   edit not yet recalculated is kept for its account and conversation across a reload (`workbook.js`
-   `restoreInputEdits`).
+   edit not yet recalculated is kept, one record for each account's conversation in the tab, across a reload, another
+   conversation's opening and an upload that fails, until the store has taken it (`workbook.js` `restoreInputEdits`,
+   `acceptedInputs`).
    `engine.server` verifies the Firebase principal and ownership on every call and
    parses each stored snapshot once per instance (an inline upload in the request is stored the same way). A request
    repeated with
