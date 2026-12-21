@@ -10,7 +10,6 @@ database (engine/prepared.py). ``TableQuery.serve`` runs the chosen one and buil
 """
 from __future__ import annotations
 import csv as _csv
-import io
 import re
 from engine.numeric import parse_decimal, wire_decimal, wire_rows, observed_numeric_affinity, stored_as_numbers, has_integer_padding
 from engine.relations import relate
@@ -139,9 +138,23 @@ def _unquote(s):
     return s
 
 
+def _csv_lines(text):
+    """A CSV text's lines, each with its line end, one at a time, as io.StringIO(text) gives them (a line ends at "\n"
+    alone; "\r" stays in its line): io.StringIO holds the whole text again at four bytes a character, 386 MB for the
+    96 million characters of DataBench test's 068_WorldBank_Awards (2026-12-21)."""
+    start, end = 0, len(text)
+    while start < end:
+        stop = text.find("\n", start)
+        if stop < 0:
+            yield text[start:]
+            return
+        yield text[start:stop + 1]
+        start = stop + 1
+
+
 def read_csv(csv_text):
     """Parse once so planner rows, grid coordinates and upload limits use the same CSV records."""
-    return list(_csv.reader(io.StringIO(csv_text or ""), skipinitialspace=True))
+    return list(_csv.reader(_csv_lines(csv_text or ""), skipinitialspace=True))
 
 
 def _row_reading(text, cells):
@@ -152,7 +165,7 @@ def _row_reading(text, cells):
     text = text or ""
     if cells is not None and not text[:1].isspace():
         return cells
-    return list(_csv.reader(io.StringIO(text.strip()), skipinitialspace=True))
+    return list(_csv.reader(_csv_lines(text.strip()), skipinitialspace=True))
 
 
 def _row_width(g):
@@ -215,12 +228,18 @@ def _line_indents(csv_text, cells, imported):
     before a quoted cell) the line's spaces are not read."""
     out = {}
     if csv_text.startswith((" ", "\u00a0")) or any(mark in csv_text for mark in _INDENT_MARKS):
-        spaced = list(_csv.reader(io.StringIO(csv_text)))
-        if len(spaced) == len(cells):
-            for at, (row, kept) in enumerate(zip(spaced, cells)):
-                first = next((value for value in row if value.strip()), None) if len(row) == len(kept) else None
-                if first is not None and first[0] in " \u00a0":
-                    out[at] = len(first) - len(first.lstrip(" \u00a0"))
+        # the spaced reading a line at a time beside the kept one, never held whole (a second reading of every cell)
+        found, lines = {}, 0
+        for at, row in enumerate(_csv.reader(_csv_lines(csv_text))):
+            lines = at + 1
+            if at >= len(cells):
+                continue          # read to its end all the same: a line the reader refuses is refused as it was
+            kept = cells[at]
+            first = next((value for value in row if value.strip()), None) if len(row) == len(kept) else None
+            if first is not None and first[0] in " \u00a0":
+                found[at] = len(first) - len(first.lstrip(" \u00a0"))
+        if lines == len(cells):
+            out.update(found)
     for line, level, run in (imported or {}).get("indentLevels") or ():
         for at in range(line + 1, min(line + 1 + run, len(cells))):      # the record counts the lines under the header line
             out[at] = out.get(at, 0) + INDENT_LEVEL * level

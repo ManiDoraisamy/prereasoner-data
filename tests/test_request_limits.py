@@ -1805,6 +1805,65 @@ def test_a_gzip_body_expands_in_pieces_within_its_bound_and_only_a_sheets_upload
         ("http://engine/api/conversation/sync", one, "gzip"), ("http://engine/api/conversation/sync", b'{"a":1}', None)], sent
 
 
+def test_a_sheets_csv_is_read_a_line_at_a_time_as_it_was():
+    """An uploaded sheet's CSV was read through io.StringIO, which holds the whole text again at four bytes a character
+    (386 MB for the 96 million characters of DataBench test's 068_WorldBank_Awards), and the grid's indents read every
+    cell a second time, held whole (2026-12-21). Both read the text a line at a time now (_csv_lines):
+    on any CSV the cells, the stripped reading and the line indents are the ones the whole-text reading gave; and
+    neither holds a copy of the text or a second reading of its cells."""
+    import csv
+    import io
+    import random
+    import tracemalloc
+
+    import engine.tables as tables
+
+    def indents_as_they_were(csv_text, cells):
+        out = {}
+        spaced = list(csv.reader(io.StringIO(csv_text)))
+        if len(spaced) == len(cells):
+            for at, (row, kept) in enumerate(zip(spaced, cells)):
+                first = next((value for value in row if value.strip()), None) if len(row) == len(kept) else None
+                if first is not None and first[0] in " \u00a0":
+                    out[at] = len(first) - len(first.lstrip(" \u00a0"))
+        return out
+
+    def outcome(read):      # the cells, or the error the CSV reader raises (a lone carriage return in an unquoted cell)
+        try:
+            return "cells", read()
+        except csv.Error as error:
+            return "error", str(error)
+
+    rng = random.Random(25_21)
+    pieces = ["a", "b", "1", " ", "  ", ",", ", ", "\n", "\n", "\r\n", "\r", '"', '"x, y"', '"p\nq"', " \"z\"", "\t",
+              "\u00a0", "\u00e9", "\u2028", "\n  OECD", ",\u00a0b"]
+    for case in range(4000):
+        text = "".join(rng.choice(pieces) for _ in range(rng.randint(0, 40)))
+        if rng.random() < 0.3:
+            text = rng.choice([" ", "\n", "\t", "\u00a0", ""]) + text + rng.choice([" ", "\n", "\r\n", "\u00a0", ""])
+        read = outcome(lambda: tables.read_csv(text))
+        assert read == outcome(lambda: list(csv.reader(io.StringIO(text), skipinitialspace=True))), (case, text)
+        assert outcome(lambda: tables._row_reading(text, None)) == \
+            outcome(lambda: list(csv.reader(io.StringIO(text.strip()), skipinitialspace=True))), (case, text)
+        if read[0] == "cells":
+            assert outcome(lambda: tables._line_indents(text, read[1], None)) == outcome(lambda: indents_as_they_were(text, read[1])), (case, text)
+    # negative: a line too many or too few on the spaced reading reads no spaces, as before
+    assert tables._line_indents("a\n  b\n", [["a"]], None) == {} and tables._line_indents("a\n  b\n", [["a"], ["b"], ["c"]], None) == {}
+    # the reading holds no copy of the text, and the indents no second reading of the cells
+    text = "".join(f"  label {row}, {row}, x y {row}, \u00e9t\u00e9\n" for row in range(20000))
+    tracemalloc.start()
+    try:
+        cells = tables.read_csv(text)
+        held, peak = tracemalloc.get_traced_memory()
+        tracemalloc.reset_peak()
+        indents = tables._line_indents(text, cells, None)
+        after, indent_peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+    assert peak - held < len(text), (peak - held, len(text))
+    assert indents and indent_peak - after < len(text), (indent_peak - after, len(text))
+
+
 def test_a_sheets_csv_is_read_once_and_its_cells_counted_before_any_row_is_built():
     """Section 25, K4 (2026-12-20): an uploaded sheet's CSV was read two or three times over (its rows, its grid, the
     stripped text again), and its cells were counted on the built rows, so a workbook past the limit was built whole
@@ -2008,6 +2067,7 @@ TESTS = [
     test_every_client_reads_the_one_upload_limits_definition,
     test_a_gzip_body_expands_in_pieces_within_its_bound_and_only_a_sheets_upload_may_send_one,
     test_a_sheets_csv_is_read_once_and_its_cells_counted_before_any_row_is_built,
+    test_a_sheets_csv_is_read_a_line_at_a_time_as_it_was,
     test_a_blank_column_between_two_tables_reaches_the_compiler_as_a_gap,
     test_physical_import_metadata_survives_validation_storage_and_source_identity,
     test_parsed_table_cache_binds_source_positions_and_returns_fresh_metadata,
