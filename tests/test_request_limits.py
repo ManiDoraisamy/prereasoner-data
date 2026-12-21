@@ -1461,6 +1461,39 @@ def test_physical_import_metadata_survives_validation_storage_and_source_identit
     assert "fill_missing_values" not in validate_tables(injected)[0]["import"]
 
 
+def test_a_sheets_rows_are_built_once_and_a_parse_no_one_keeps_is_not_copied():
+    """A sheet's planner rows were built as a dict a row keyed by the header, then copied into lists (csv_table), and
+    the server copied every row of a parse it does not keep (past _PARSED_TABLES_MAX_CELLS) before giving it to the
+    request: 4.8 million cells' rows held twice at once, twice (DataBench test's 068_WorldBank_Awards,
+    2026-12-21). Each row is built once, a list in the header's order, the table as it was; a parse past the cache is
+    the request's own tables. Contrastive: a parse the cache keeps is still given as fresh copies."""
+    import tracemalloc
+
+    from engine import server
+    import engine.tables as tables
+
+    text = "Name,Team,Score,Day\n" + "".join(f"name {row},team {row % 7},{row}.5,2024-01-0{1 + row % 9}\n" for row in range(20000))
+    tracemalloc.start()
+    try:
+        built = tables.csv_table(text, "t")
+        held, peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+    assert built["columns"] == ["Name", "Team", "Score", "Day"] and len(built["rows"]) == 20000
+    assert built["rows"][3] == ["name 3", "team 3", tables._typed("3.5"), "2024-01-04"], built["rows"][3]
+    assert peak - held < held / 2, (peak - held, held)       # the reading's own lists alone: 0.30 of the table, 0.69 with a dict a row
+    sheets = [{"name": "t", "data": text}]
+    with patch.dict(server._PARSED_TABLES, {}, clear=True), patch.object(server, "_PARSED_TABLES_MAX_CELLS", 1000):
+        real_table, made = server.sheet_table, []
+        with patch.object(server, "sheet_table", lambda *args: made.append(real_table(*args)) or made[-1]):
+            given = server._parsed_tables(sheets)
+        assert given[0] is made[0] and given[0]["rows"] is made[0]["rows"] and not server._PARSED_TABLES
+    with patch.dict(server._PARSED_TABLES, {}, clear=True):
+        first, again = server._parsed_tables(sheets), server._parsed_tables(sheets)
+        assert first[0]["rows"] == again[0]["rows"] == built["rows"] and first[0]["rows"] is not again[0]["rows"]
+        assert first[0]["rows"][0] is not again[0]["rows"][0] and len(server._PARSED_TABLES) == 1
+
+
 def test_parsed_table_cache_binds_source_positions_and_returns_fresh_metadata():
     from engine import server
 
@@ -1885,8 +1918,9 @@ def test_a_sheets_csv_is_read_once_and_its_cells_counted_before_any_row_is_built
             text = rng.choice([" ", "\n", "\t", "\u00a0", ""]) + text + rng.choice([" ", "\n", "\r\n", "\u00a0", ""])
         cells = tables.read_csv(text)
         assert tables.parse_rows(text, cells) == tables.parse_rows(text), (case, text)
-        rows = tables.parse_rows(text)
-        width = len(rows[0]) if rows else 0
+        header, rows = tables.parse_rows(text)
+        width = len(header)
+        assert all(len(row) == width for row in rows) and bool(header) == bool(rows), (case, text)
         assert tables.csv_shape(text, cells) == ((width, len(rows)) if rows else (0, 0)), (case, text, width, len(rows))
         built = tables.csv_table(text, "t")
         assert tables.csv_table(text, "t", cells) == built, (case, text)
@@ -2068,6 +2102,7 @@ TESTS = [
     test_a_gzip_body_expands_in_pieces_within_its_bound_and_only_a_sheets_upload_may_send_one,
     test_a_sheets_csv_is_read_once_and_its_cells_counted_before_any_row_is_built,
     test_a_sheets_csv_is_read_a_line_at_a_time_as_it_was,
+    test_a_sheets_rows_are_built_once_and_a_parse_no_one_keeps_is_not_copied,
     test_a_blank_column_between_two_tables_reaches_the_compiler_as_a_gap,
     test_physical_import_metadata_survives_validation_storage_and_source_identity,
     test_parsed_table_cache_binds_source_positions_and_returns_fresh_metadata,

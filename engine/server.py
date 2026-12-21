@@ -237,9 +237,10 @@ def _sheet_readings(sheets):
 
 def _parsed_tables(sheets, snapshot=None, readings=None):
     """The planner tables of uploaded sheets (csv_table, each with its grid), parsed once per content, as fresh copies:
-    the serving path adds dataset-semantics columns to them and appends reference tables to the list. Each sheet's CSV
-    is read once (``readings``, _sheet_readings, when the caller read them), and a workbook past its cells or columns is
-    refused (RequestValidationError, 413) before any row is built.
+    the serving path adds dataset-semantics columns to them and appends reference tables to the list. A workbook past
+    the cache (_PARSED_TABLES_MAX_CELLS) is kept by no one else: its tables are the request's own, not copied. Each
+    sheet's CSV is read once (``readings``, _sheet_readings, when the caller read them), and a workbook past its cells
+    or columns is refused (RequestValidationError, 413) before any row is built.
 
     A stored snapshot is also kept under its ``snapshot`` hash, in its stored order, so a question that
     names it is served without reading its rows again. With no ``sheets``, the snapshot's tables if this
@@ -262,12 +263,15 @@ def _parsed_tables(sheets, snapshot=None, readings=None):
             readings = _sheet_readings(sheets)
         parsed = tuple(sheet_table(sheet, cells) for sheet, cells in zip(usable, readings))
         cells = sum(len(table["rows"]) * max(1, len(table["columns"])) for table in parsed)
+        if cells > _PARSED_TABLES_MAX_CELLS:
+            # kept by no one but this request: its own tables, not copies (each row copied held 4.8 million cells'
+            # rows twice at once, DataBench test's 068_WorldBank_Awards, 2026-12-21)
+            return list(parsed)
         cached = (parsed, cells)
-        if cells <= _PARSED_TABLES_MAX_CELLS:
-            with _PARSED_TABLES_LOCK:
-                _PARSED_TABLES[key] = cached
-                while sum(entry[1] for entry in _PARSED_TABLES.values()) > _PARSED_TABLES_MAX_CELLS:
-                    _PARSED_TABLES.popitem(last=False)
+        with _PARSED_TABLES_LOCK:
+            _PARSED_TABLES[key] = cached
+            while sum(entry[1] for entry in _PARSED_TABLES.values()) > _PARSED_TABLES_MAX_CELLS:
+                _PARSED_TABLES.popitem(last=False)
     return [{"name": table["name"], "columns": list(table["columns"]),
              "rows": [list(row) for row in table["rows"]], "grid": table["grid"],
              **({"import": deepcopy(table["import"])} if "import" in table else {})} for table in cached[0]]

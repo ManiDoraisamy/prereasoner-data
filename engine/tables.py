@@ -183,22 +183,24 @@ def csv_shape(text, cells=None):
 
 
 def parse_rows(text, cells=None):
-    """A CSV's planner rows, keyed by its canonical header; ``cells``, the CSV's reading (read_csv), when read."""
+    """A CSV's planner columns, its canonical header, and its rows, each a list in the header's order: ([], []) when it
+    holds no data row. ``cells``, the CSV's reading (read_csv), when read. A row was a dict keyed by the header, then
+    copied into a list (csv_table): every row held twice while the table was built, a dict of twenty keys a row for
+    the 239,462 rows of DataBench test's 068_WorldBank_Awards (2026-12-21)."""
     g = _row_reading(text, cells)
     if len(g) < 1:
-        return []
+        return [], []
     width = _row_width(g)
     if not width:
-        return []
+        return [], []
     original = g[0][:width]
     header = canonical_columns([_unquote(h) for h in original] + [None] * (width-len(original)))
     rows = []
     for r in g[1:]:
         if not any((c or "").strip() for c in r):
             continue
-        rows.append({key: _typed(_unquote(r[index])) if index < len(r) else None
-                     for index, key in enumerate(header)})
-    return rows
+        rows.append([_typed(_unquote(r[index])) if index < len(r) else None for index in range(width)])
+    return (header, rows) if rows else ([], [])
 
 
 _PLAIN_NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
@@ -296,10 +298,8 @@ def csv_table(csv_text, name, cells=None):
     """An uploaded sheet's planner table and its grid, from one reading of its CSV (``cells``, read_csv, when read)."""
     if cells is None:
         cells = read_csv(csv_text)
-    rows = parse_rows(csv_text, cells)
-    cols = list(rows[0].keys()) if rows else []
-    return {"name": name, "columns": cols, "rows": [[r.get(c) for c in cols] for r in rows],
-            "grid": table_grid(name, csv_text, cells=cells)}
+    cols, rows = parse_rows(csv_text, cells)
+    return {"name": name, "columns": cols, "rows": rows, "grid": table_grid(name, csv_text, cells=cells)}
 
 
 def table_from_rows(name, columns, rows):
