@@ -248,16 +248,12 @@ resolve this source-label ambiguity.
 `engine/data/weights_manifest.json` pins every external runtime file by SHA-256 and binds the
 committed artifacts (`committed_artifacts`). Runtime validation rejects missing or mismatched files.
 
-The public bundle is
-[`prereasoner/prereasoner-weights`](https://huggingface.co/prereasoner/prereasoner-weights) at
-immutable revision `67b224d882544806d9cfdbe0002da55c64270a4a`.
-`python -m engine.fetch_weights` downloads that revision without a token and verifies every digest.
-The manifest lists the typed column head and the knowledgebase's word vectors (`kb_table_head.npz`, `kb_words/`: see docs/ARCHITECTURE.md, World Grounding And
-Composition); the fetcher downloads only those files. That revision also holds the retired own-data readers' files (`readers/`) and the removed Qwen encoder's
-(`qwen_lora/`, `encoder.pt`, `encoder_meta.pt`, `anchor_assignment.npz`, `primitives.npz`), which the
-manifest does not list, the fetcher does not download and no code loads. Stock bge-m3 is pinned
-separately under `base_models` (see [Own-data Decisions path](#own-data-decisions-path)).
-Prereasoner loads no local SQL-writing model; the retry's query is written by an external Gemini model.
+The [manifest](../engine/data/weights_manifest.json) identifies the immutable revision
+of the [public bundle](https://huggingface.co/prereasoner/prereasoner-weights).
+`python -m engine.fetch_weights` verifies the three word files used by the default Gemini
+Embedding 2 configuration. Column typing and key selection use closed Decisions questions.
+Only the optional bge-m3 configuration requires the trained column and key heads.
+See [runtime artifacts](../engine/data/README.md) for the file list and installation steps.
 
 ## Intended Uses
 

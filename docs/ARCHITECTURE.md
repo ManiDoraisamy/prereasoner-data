@@ -21,9 +21,9 @@ question chooses among the programs that run (see [Own-Data SQL Planner](#own-da
 those queries. The one written query is the retry (`engine/retry.py`): an answer the choice holds very likely wrong,
 or one the person retries, is answered by a SQLite query Gemini 4 Neon writes, shown with its SQL. That retry runs in
 the background, after the engine's answer and its mark are on screen.
-No model writes Python or a numeric answer, and model text never reaches a database. AST construction,
-joins, validation, selection, emission, and execution are deterministic for fixed inputs,
-configuration, database state, and model files.
+The engine computes results from the data. A retry runs through the read-only SQLite guard.
+To replay a selection, hold the input, configuration, database snapshot, model files, numerical
+environment and recorded model responses fixed. An option order change creates a distinct request.
 
 Read [GETTING_STARTED.md](GETTING_STARTED.md) first when setting up the repository. Read
 [SQL_AST.md](SQL_AST.md) for planner internals, [SOURCE_DATA.md](SOURCE_DATA.md) for
@@ -234,8 +234,9 @@ Keep these three layers separate:
    together, not mutable values. A model may recognize an exchange-rate relation, but the dated rate
    still comes from a pinned ECB release and must pass temporal and calculation checks.
 
-Which knowledgebase table a column holds is the typed column head's (`engine/kb_columns.py`, World
-Grounding And Composition). See [TRAINING.md](TRAINING.md) and [MODEL_CARD.md](MODEL_CARD.md).
+`engine/kb_columns.py` selects candidate knowledgebase tables. The default configuration uses the
+Decisions API for typing. The bge-m3 configuration includes a trained column classifier. Both
+check candidate joins against column values. See [the model card](MODEL_CARD.md).
 
 ## Domain Semantics And Enrichment
 
@@ -903,12 +904,12 @@ planner implementation modules.
 ## Artifacts And Configuration
 
 `engine/config.py` is the owner for runtime environment variables. `.env.example` documents deployable defaults.
-Runtime model artifacts live under `engine/data/` and are validated by a manifest; they are not source files and are
-not duplicated under versioned names. The bundle holds the typed column head (`kb_table_head.npz`) and the
-knowledgebase's word vectors (`kb_words/`), both written only by `training/kb_tables/promote.py`, and pins stock
-bge-m3's files (`base_models`), which Option 2's image bakes in. It contains no SQL model and no fitted selector. Gemini is an
-external service configured in `engine/config.py`, not a bundle artifact. Training output becomes
-serving input only through the documented promotion process in [TRAINING.md](TRAINING.md).
+The [manifest](../engine/data/weights_manifest.json) determines the files in a checkout.
+The default Gemini Embedding 2 bundle downloads the knowledgebase word vectors, scales
+and vocabulary. Git contains the similarity calibration, confidence formula and sheet line model.
+The default bundle needs neither `key_head.json` nor `kb_table_head.npz`. The separate bge-m3
+bundle supplies the typed column and key heads and pins its backbone under `base_models`.
+See [training and promotion](TRAINING.md).
 
 The default [weight repository](https://huggingface.co/prereasoner/prereasoner-weights) is public. The
 source manifest pins an immutable revision and every runtime-file hash, so a fresh clone can provision and

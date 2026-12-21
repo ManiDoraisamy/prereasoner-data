@@ -15,9 +15,11 @@ holds their records.
 ## Learned Artifacts And Their Data
 
 - The shared encoder: see [Historical Encoder Data](#historical-encoder-data).
-- The typed column head and the knowledgebase's word vectors: `training/kb_tables/`, the one writer of
-  `engine/data/kb_table_head.{npz,json}` and `engine/data/kb_words/` (`training/kb_tables/promote.py`).
-- The key head: `training/keys/`, the one writer of `engine/data/key_head.json` (`training/keys/promote.py`).
+- Knowledgebase word vectors for both configurations come from `training/kb_tables/promote.py`.
+  It also installs the typed column head for bge-m3 only.
+- The bge-m3 configuration uses the key head from `training/keys/promote.py`. The default Gemini
+  Embedding 2 bundle uses closed Decisions questions instead of either head.
+
 - The sheet compiler's line model: `training/sheet/`, the one writer of `engine/data/sheet_line_model.json`
   (`training/sheet/promote.py`).
 

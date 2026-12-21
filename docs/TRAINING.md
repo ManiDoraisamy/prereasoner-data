@@ -1,6 +1,6 @@
 # Training and model promotion
 
-> **Status (2026-11-22).** The trained own-data readers (`engine/readers`, their weights in `engine/data/readers`, their training in `training/readers`) were replaced by the Decisions path (`engine/program`, `DECISIONS.md` 2026-11-20); they remain in git history before that change, and `training/readers/` keeps only the GPU lease loop. The Decisions path trains no question reader: it reads with stock bge-m3 and the engine's word reader, and Gemini's Decisions API (external) makes its closed choices; an answer most likely wrong is retried by one query Gemini 4 Neon writes (`engine/retry.py`). The current own-data path is in [PROMPT_TO_SQL.md](PROMPT_TO_SQL.md) and [ARCHITECTURE.md](ARCHITECTURE.md#own-data-sql-planner); what this document says of the readers is historical.
+> **Status (2026-11-22).** The trained own-data readers (`engine/readers`, their weights in `engine/data/readers`, their training in `training/readers`) were replaced by the Decisions path (`engine/program`, `DECISIONS.md` 2026-11-20); they remain in git history before that change, and `training/readers/` keeps only the GPU lease loop. The Decisions path trains no question reader: it reads with the configured vector source and the engine's word reader, and Gemini's Decisions API (external) makes its closed choices; an answer most likely wrong is retried by one query Gemini 4 Neon writes (`engine/retry.py`). The current own-data path is in [PROMPT_TO_SQL.md](PROMPT_TO_SQL.md) and [ARCHITECTURE.md](ARCHITECTURE.md#own-data-sql-planner); what this document says of the readers is historical.
 
 This page explains which model code runs today, how its data is built, and how one candidate becomes
 the runtime bundle. Option 1 (`engine/config.py` `VECTORS=gemini-embedding-2`, the default) serves no model of ours;
@@ -104,19 +104,19 @@ command for repository training.
 
 ## Runtime Artifacts
 
-| Artifact | Purpose |
-|---|---|
-| `engine/data/kb_table_head.npz`, `kb_table_head.json` | typed column head and its types, thresholds, order and tables (`training/kb_tables`) |
-| `engine/data/kb_words/` | the knowledgebase's word vectors and each table's floor (`training/kb_tables`) |
-| `engine/data/key_head.json` | the key head between a request's tables (`training/keys`) |
-| `engine/data/sheet_line_model.json` | the sheet compiler's header decision (installed only by `training/sheet/promote.py`) |
-| `engine/data/weights_manifest.json` | public weight revision and every runtime SHA-256; under `base_models`, the hashes of the stock bge-m3 files the image bakes from the hub (not trained here) |
+The [runtime manifest](../engine/data/weights_manifest.json) specifies the public revision and
+required digests. Follow the [installation instructions](../engine/data/README.md).
+The default Gemini Embedding 2 configuration uses the Decisions API for column typing and
+key selection. The two trained heads belong to the separate bge-m3 configuration.
 
-The public bundle is `prereasoner/prereasoner-weights` at immutable revision
-`67b224d882544806d9cfdbe0002da55c64270a4a`. `python -m engine.fetch_weights` downloads and verifies
-it without requiring a token. That revision also holds the retired readers' files (`readers/`) and the removed Qwen
-encoder's (`qwen_lora/`, `encoder.pt`, `encoder_meta.pt`, `anchor_assignment.npz`, `primitives.npz`); the manifest
-does not list them and the fetcher does not download them.
+| Artifact | Configuration | Owner |
+|---|---|---|
+| `engine/data/kb_words/` | Both, with vectors matching the configured source | `training/kb_tables` |
+| `engine/data/sheet_line_model.json` | Both | `training/sheet` |
+| `engine/data/mark.json` | Both | `training/marks` |
+| `engine/data/stock_scale.json` | Gemini Embedding 2 | `training/vectors` |
+| `engine/data/kb_table_head.npz`, `kb_table_head.json` | bge-m3 | `training/kb_tables` |
+| `engine/data/key_head.json` | bge-m3 | `training/keys` |
 
 ## Changing The Model
 

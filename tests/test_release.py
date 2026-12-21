@@ -266,10 +266,6 @@ def test_public_weight_bundle_is_manifested_and_documented():
         pinned = manifest["base_models"]["bge-m3"]["files"]
         assert {"config.json", "pytorch_model.bin", "tokenizer.json"} <= set(pinned), pinned
         assert all(re.fullmatch(r"[0-9a-f]{64}", digest) for digest in pinned.values()), pinned
-    from engine.named.backbone import BACKBONES
-    dockerfile = _text("Dockerfile")
-    assert 'BACKBONES["bge-m3"]' in dockerfile and '["base_models"]["bge-m3"]["files"]' in dockerfile
-    assert re.fullmatch(r"[0-9a-f]{40}", BACKBONES["bge-m3"].revision)
     # No SQL-writing model is part of the runtime bundle: the Decisions API answers closed questions over options the
     # engine built, and the decoder builds every program (CLAUDE.md, SQL planner rules).
     assert "sql_proposer/adapter_model.safetensors" not in manifest["files"]
@@ -291,6 +287,14 @@ def test_public_weight_bundle_is_manifested_and_documented():
     card = _text("docs/HUGGING_FACE_MODEL_CARD.md")
     assert "No Hugging Face account or token is required" in card
     assert "historical training run" in card
+
+
+def test_optional_backbone_revision_is_pinned_in_the_image():
+    from engine.named.backbone import BACKBONES
+
+    dockerfile = _text("Dockerfile")
+    assert 'BACKBONES["bge-m3"]' in dockerfile and '["base_models"]["bge-m3"]["files"]' in dockerfile
+    assert re.fullmatch(r"[0-9a-f]{40}", BACKBONES["bge-m3"].revision)
 
 
 def test_published_digests_reads_the_revisions_record():
@@ -2018,6 +2022,7 @@ TESTS = [
     test_spider_results_fingerprint_every_source_file_a_run_executes,
     test_spider_results_fingerprint_the_databases_they_read_and_the_model_bundle,
     test_public_weight_bundle_is_manifested_and_documented,
+    test_optional_backbone_revision_is_pinned_in_the_image,
     test_published_digests_reads_the_revisions_record,
     test_fresh_weight_fetch_stages_committed_artifacts,
     test_weight_fetch_paths_follow_manifest_and_reject_path_escape,
@@ -2081,7 +2086,7 @@ TESTS = [
 
 
 # CI's hermetic job installs no model stack; the engine image does.
-NEEDS_TORCH = {test_a_gpu_deployment_without_a_gpu_refuses_to_serve, test_public_weight_bundle_is_manifested_and_documented}
+NEEDS_TORCH = {test_a_gpu_deployment_without_a_gpu_refuses_to_serve, test_optional_backbone_revision_is_pinned_in_the_image}
 
 
 def main():

@@ -21,8 +21,8 @@ suites run without these files.
 The download needs the `huggingface_hub` package. The Linux service lock
 (`deploy/gcp/requirements.lock.txt`, which CI and the deployment install) includes it; in a Windows
 test environment run `python -m pip install huggingface_hub` first. A bundle already in place is
-verified without the package, so the same command checks a copy you placed by hand. Override the
-source with `PREREASONER_WEIGHTS_REPO`; set `HF_TOKEN` only when that repository needs it.
+verified without the package, so the same command checks a copy you placed by hand. The repository and revision must match the manifest even when supplied as overrides.
+Set `HF_TOKEN` only for a private bundle.
 
 Only authorized maintainers publish through `training.kb_tables.promote`. The `--publish`
 step uploads changed files and prints a revision. The separate `--revision` step verifies

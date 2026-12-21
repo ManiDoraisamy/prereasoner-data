@@ -38,7 +38,7 @@ These are intentionally not source files:
 
 | Artifact | Public status | Reproduction path |
 |---|---|---|
-| Runtime encoder/LoRA weights | Public, immutable bundle | Download anonymously with `python -m engine.fetch_weights`; see `engine/data/README.md` |
+| Knowledgebase word vectors and vocabulary | Public, immutable bundle | Download anonymously with `python -m engine.fetch_weights`; see `engine/data/README.md` |
 | Unified-router training inputs | Not committed | `columns.csv`, `type_table_map.csv`, databases, and warm-start inputs are documented in `training/props/pipeline.md` |
 | Community seed database | Public minimal seed dump (`community-seed-v4.dump`), SHA-256-pinned | Restored by the guided deployment; see `deploy/gcp/README.md` and `deploy/gcp/deploy.sh` |
 | Hosted production database | Not distributed | Build serving data from publisher artifacts with `db/README.md` and `docs/SOURCE_DATA.md` |
