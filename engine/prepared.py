@@ -1123,6 +1123,37 @@ _GRID_KEYS_LOCK = threading.Lock()
 GRID_KEYS_KEPT = 64
 
 
+KEY_ROWS = 512      # rows of a grid written into the workbook's key a piece at a time
+_KEY_JSON = functools.partial(json.dumps, default=str, ensure_ascii=False, separators=(",", ":"))
+
+
+def _workbook_json(tabs):
+    """The text of ``json.dumps(tabs, default=str, ensure_ascii=False, separators=(",", ":"))``, the workbook's key's
+    content, in pieces: each list a tab holds (its rows) written KEY_ROWS items at a time, never the whole workbook as
+    one text. The pieces joined are that text exactly, so a key is the one it was. The whole text and its UTF-8 bytes
+    raised the process's private memory 0.20 GiB at the key of DataBench test's 068_WorldBank_Awards (4.8 million
+    cells; 2026-12-21), and no more than the pieces' at once now."""
+    yield "["
+    for at, tab in enumerate(tabs):
+        if at:
+            yield ","
+        if not isinstance(tab, dict) or not all(isinstance(name, str) for name in tab):
+            yield _KEY_JSON(tab)
+            continue
+        yield "{"
+        for place, (name, value) in enumerate(tab.items()):
+            yield ("," if place else "") + _KEY_JSON(name) + ":"
+            if not isinstance(value, list) or not value:
+                yield _KEY_JSON(value)
+                continue
+            yield "["
+            for start in range(0, len(value), KEY_ROWS):
+                yield ("," if start else "") + _KEY_JSON(value[start:start + KEY_ROWS])[1:-1]
+            yield "]"
+        yield "}"
+    yield "]"
+
+
 def workbook_key(tabs):
     """(identity, cells) of the workbook whose tabs are ``tabs``: the hash of the tabs. An uploaded sheet's grid is one
     object for as long as the process keeps its parse (engine/server.py), so the hash of the same grids is computed
@@ -1133,8 +1164,10 @@ def workbook_key(tabs):
         if held is not None and all(a is b for a, b in zip(held[0], tabs)):
             _GRID_KEYS.move_to_end(ids)
             return held[1], held[2]
-    key = hashlib.sha256(json.dumps(tabs, default=str, ensure_ascii=False,
-                                    separators=(",", ":")).encode("utf-8")).hexdigest()
+    digest = hashlib.sha256()
+    for piece in _workbook_json(tabs):
+        digest.update(piece.encode("utf-8"))
+    key = digest.hexdigest()
     cells = sum(len(row) for tab in tabs for row in tab.get("rows") or ())
     with _GRID_KEYS_LOCK:
         _GRID_KEYS[ids] = (tabs, key, cells)

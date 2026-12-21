@@ -1038,6 +1038,47 @@ def test_a_workbook_past_the_cache_is_prepared_once_for_every_request_waiting_on
     assert not prepared._PREPARING
 
 
+def test_a_workbooks_key_is_hashed_a_piece_at_a_time_as_it_was():
+    """The workbook's key (workbook_key) hashed the whole workbook written as one JSON text and that text's UTF-8 bytes,
+    both held at once: 0.12 GB for the first 60,000 rows of DataBench test's 068_WorldBank_Awards, 0.5 GB for its 4.8
+    million cells (2026-12-21). It is hashed a piece at a time (_workbook_json): the same key for every
+    workbook, its rows across pieces, its texts in any script, numbers, blanks and values JSON writes as text; and no
+    text of the whole workbook is held."""
+    import hashlib
+    import json
+    import tracemalloc
+    from datetime import date
+    from decimal import Decimal
+
+    def whole(tabs):      # the key as it was computed
+        return hashlib.sha256(json.dumps(tabs, default=str, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+    long_rows = [["Région", "Amount", "Day"]] + [[f"név {at} ☃ \"q\"", at * 0.5, date(2024, 1, 1 + at % 28)] for at in range(prepared.KEY_ROWS * 2 + 7)]
+    books = [
+        [{"name": "Sheet1", "rows": long_rows}],
+        [{"rowIndents": [[1, 2], [3, 4]], "name": "a", "rows": [["x", None, float("nan")], [], [Decimal("1.50"), True, -0.0]]},
+         {"name": "b", "rows": []}, {"name": "c", "units": {"2": "USD"}}],
+        [{"name": "d", "rows": [[1]] * prepared.KEY_ROWS}, {"name": "e", "rows": [[2]] * (prepared.KEY_ROWS + 1)}],
+        [],
+    ]
+    for tabs in books:
+        assert prepared.workbook_key(tabs)[0] == whole(tabs), tabs[:1]
+    # contrastive: a cell moved across the pieces' edge is another workbook
+    moved = [{"name": "Sheet1", "rows": long_rows[:prepared.KEY_ROWS] + [long_rows[prepared.KEY_ROWS + 1], long_rows[prepared.KEY_ROWS]] + long_rows[prepared.KEY_ROWS + 2:]}]
+    assert prepared.workbook_key(moved)[0] != prepared.workbook_key(books[0])[0]
+    # negative: no text of the whole workbook is held while its key is hashed
+    big = [{"name": "Big", "rows": [[f"cell {row} {col}" for col in range(8)] for row in range(20000)]}]
+    size = len(json.dumps(big, ensure_ascii=False, separators=(",", ":")))
+    with patch.dict(prepared._GRID_KEYS, clear=True):
+        tracemalloc.start()
+        try:
+            prepared.workbook_key(big)
+            peak = tracemalloc.get_traced_memory()[1]
+        finally:
+            tracemalloc.stop()
+    assert peak < size / 4, (peak, size)
+
+
 def test_a_workbook_prepared_again_in_one_process_is_counted_on_its_timing_line():
     """B1 (the Accuracy review, 2026-12-17): TripAdvisor's first question counted two compiles (program_compile_n = 2), and
     whether the same content was being prepared twice could not be read from the [timing] line. A content this process
@@ -1380,6 +1421,7 @@ TESTS = [
     test_a_background_preparation_prints_its_own_timing_line,
     test_a_workbook_is_prepared_once_while_requests_wait_for_it,
     test_a_workbook_past_the_cache_is_prepared_once_for_every_request_waiting_on_it_and_once_a_request,
+    test_a_workbooks_key_is_hashed_a_piece_at_a_time_as_it_was,
     test_a_workbook_prepared_again_in_one_process_is_counted_on_its_timing_line,
     test_a_decimal_result_compares_with_an_untyped_number,
     test_every_value_is_held_exactly_as_the_planner_types_it,
