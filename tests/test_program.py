@@ -1695,6 +1695,45 @@ def test_an_answer_prints_the_cell_as_the_sheet_wrote_it():
     assert cell_written(Cell(1, 1, "1,234", "number", 1234.0)) == "1234" and cell_written(None) is None
 
 
+def test_an_index_holds_each_line_number_and_each_value_once() -> None:
+    """A table's index lists, per column, the lines holding each value (value_lines), and per word the (column, value)
+    pairs holding it (value_words). Each column's lists held an object of their own for every line number, and every
+    word of a value a pair of its own: 0.17 GiB of a quarter of DataBench test's 068_WorldBank_Awards
+    (2026-12-21). One object a line number serves every column, and one pair a value all its words. The lists are the
+    ones they were; a number column stays out of the word lists (negative)."""
+    from engine.program.words import words_of
+    from engine.sheet.names import V_NUMBER
+
+    rows = [["Name", "Team", "City", "Score"]] + [[f"player {i} smith", f"team {i % 5} blue", f"city {i % 50} north", float(i)]
+                                                  for i in range(600)]
+    catalog, table, _tables = _setup(rows)
+    index = TableIndex(table)
+    expected: dict = {}
+    for position, folds in enumerate(table.folds):
+        expected[position] = {}
+        for i, folded in enumerate(folds):
+            if folded is not None and (position, i) not in table.month_cells:
+                expected[position].setdefault(folded, []).append(i)
+    assert index.value_lines == expected
+    words: dict = {}
+    for position, lines in expected.items():
+        if table.columns[position].kind != V_NUMBER or position in index.quantity_columns or position in index.few_numbers:
+            for folded in lines:
+                for word in set(words_of(folded)):
+                    words.setdefault(word, []).append((position, folded))
+    assert index.value_words == words and not any(position == 3 for held in index.value_words.values() for position, _ in held)
+    numbers: dict = {}
+    for lines in index.value_lines.values():
+        for held in lines.values():
+            for number in held:
+                assert numbers.setdefault(number, number) is number, f"line {number} held twice"
+    assert len(numbers) == 600 and max(numbers) > 256
+    pairs: dict = {}
+    for held in index.value_words.values():
+        for pair in held:
+            assert pairs.setdefault(pair, pair) is pair, f"{pair} held twice"
+
+
 def test_a_cell_read_as_written_is_held_once() -> None:
     """The catalog holds each cell's text, its written form and its fold (CatalogTable.texts, written, folds): where they
     equal the text the sheet holds, they are that text itself, one object, not copies of it. Three new strings a cell
@@ -4175,7 +4214,7 @@ TESTS = [
     test_a_year_beside_a_comma_is_read_and_is_a_value_of_a_long_year_column, test_a_number_beside_a_sentences_comma_is_read,
     test_two_years_joined_by_a_hyphen_are_the_ends_of_a_run_of_years,
     test_the_answer_says_yes_or_no_and_a_cell_as_the_sheet_writes_it,
-    test_a_date_key_groups_by_its_month_or_year_to_rank_and_break_down, test_a_date_key_groups_by_its_month_of_any_year_named_as_the_column_writes_it, test_the_most_lines_in_a_row, test_a_measures_spread_is_its_highest_less_its_lowest, test_lines_are_taken_by_where_they_stand, test_lines_taken_by_place_answer_a_question_read_as_a_list, test_a_figure_of_lines_taken_by_place, test_a_median_and_a_standard_deviation, test_a_check_compares_how_many_different_values_with_a_stated_number, test_a_number_between_two_stated_numbers, test_a_range_between_two_values_the_column_holds_scores_as_those_values, test_a_span_of_years_over_a_band_a_year, test_a_text_column_of_figures_reads_each_figure_as_a_number, test_a_figure_a_bound_mark_opens_is_no_value, test_a_score_opening_with_a_mark_gets_the_mark_as_its_own_part, test_two_columns_under_one_header_read_alike_in_its_words, test_every_column_lists_every_line, test_an_exact_number_prints_alike_from_either_emitter, test_a_workbook_reads_its_values_within_a_token_bound, test_a_listing_of_values_no_line_holds, test_a_listing_of_several_columns_gives_their_distinct_combinations, test_tied_lines_print_in_sheet_order, test_a_fused_leaf_shows_its_answer_without_the_tie_order, test_a_table_wider_than_sqlite_holds_is_read, test_a_rank_by_words_prints_the_word_counts, test_an_answer_prints_the_cell_as_the_sheet_wrote_it, test_a_cell_read_as_written_is_held_once, test_a_column_of_prose_is_measured_by_its_words, test_several_shown_columns_cost_a_named_coordinate, test_a_stated_number_a_column_holds_reads_as_its_value, test_a_misspelled_word_reads_as_the_sheets_word, test_a_word_only_one_column_holds_says_which, test_several_columns_shown_type_the_same_however_they_stand, test_across_adds_peer_columns_of_a_line, test_the_decoder_reaches_across_when_a_word_asks, test_a_total_does_not_range_over_one_pinned_line_beside_several_lines, test_a_text_other_than, test_answer_types_place_money_quantity, test_decoder_ties_do_not_follow_sheet_order, test_a_family_adding_twice_says_so, test_a_family_of_tabs_reads_as_all_its_tabs, test_axes_are_read_by_their_kind, test_a_question_reads_the_tables_its_links_reach, test_verifier_stops_at_its_budget_of_lines, test_a_condition_search_stops_at_its_budget_of_checks, test_a_value_stands_whole_without_a_pattern_for_each_value,
+    test_a_date_key_groups_by_its_month_or_year_to_rank_and_break_down, test_a_date_key_groups_by_its_month_of_any_year_named_as_the_column_writes_it, test_the_most_lines_in_a_row, test_a_measures_spread_is_its_highest_less_its_lowest, test_lines_are_taken_by_where_they_stand, test_lines_taken_by_place_answer_a_question_read_as_a_list, test_a_figure_of_lines_taken_by_place, test_a_median_and_a_standard_deviation, test_a_check_compares_how_many_different_values_with_a_stated_number, test_a_number_between_two_stated_numbers, test_a_range_between_two_values_the_column_holds_scores_as_those_values, test_a_span_of_years_over_a_band_a_year, test_a_text_column_of_figures_reads_each_figure_as_a_number, test_a_figure_a_bound_mark_opens_is_no_value, test_a_score_opening_with_a_mark_gets_the_mark_as_its_own_part, test_two_columns_under_one_header_read_alike_in_its_words, test_every_column_lists_every_line, test_an_exact_number_prints_alike_from_either_emitter, test_a_workbook_reads_its_values_within_a_token_bound, test_a_listing_of_values_no_line_holds, test_a_listing_of_several_columns_gives_their_distinct_combinations, test_tied_lines_print_in_sheet_order, test_a_fused_leaf_shows_its_answer_without_the_tie_order, test_a_table_wider_than_sqlite_holds_is_read, test_a_rank_by_words_prints_the_word_counts, test_an_answer_prints_the_cell_as_the_sheet_wrote_it, test_a_cell_read_as_written_is_held_once, test_an_index_holds_each_line_number_and_each_value_once, test_a_column_of_prose_is_measured_by_its_words, test_several_shown_columns_cost_a_named_coordinate, test_a_stated_number_a_column_holds_reads_as_its_value, test_a_misspelled_word_reads_as_the_sheets_word, test_a_word_only_one_column_holds_says_which, test_several_columns_shown_type_the_same_however_they_stand, test_across_adds_peer_columns_of_a_line, test_the_decoder_reaches_across_when_a_word_asks, test_a_total_does_not_range_over_one_pinned_line_beside_several_lines, test_a_text_other_than, test_answer_types_place_money_quantity, test_decoder_ties_do_not_follow_sheet_order, test_a_family_adding_twice_says_so, test_a_family_of_tabs_reads_as_all_its_tabs, test_axes_are_read_by_their_kind, test_a_question_reads_the_tables_its_links_reach, test_verifier_stops_at_its_budget_of_lines, test_a_condition_search_stops_at_its_budget_of_checks, test_a_value_stands_whole_without_a_pattern_for_each_value,
     test_every_name_is_from_a_closed_list, test_forms_refuse_what_they_cannot_say, test_signs, test_printed_lines_are_read_by_label_and_never_added, test_shortest_label_first_and_unlabelled_printed_lines, test_a_column_filled_only_on_printed_lines_reads_them,
     test_partial_value_match, test_case_and_spacing_do_not_count, test_periods, test_any_of_a_column_no_line_leaves_blank_is_not_zero, test_a_count_and_an_average_read_a_long_tables_summary_lines_as_well_as_without, test_a_stated_summary_is_named_by_its_value_never_by_its_label, test_a_stated_line_is_stepped_past_taken_and_ranked_as_a_printed_total_is, test_none_of_a_column_no_line_leaves_blank_is_zero, test_blanks, test_ties_keep_every_tied_line, test_units, test_mixed_columns, test_repeated_rows, test_the_lines_directly_under_a_band_are_its_level, test_sections_nested_bands_and_the_section_shown, test_python_masks_agree_with_the_sql,
     test_calc_shapes, test_the_difference_between_two_figures_is_how_far_apart_they_are, test_rank_across_peer_columns, test_several_peer_columns_ranked, test_a_compared_column_is_named_by_the_period_that_tells_it_apart, test_columns_one_header_cell_tells_apart_are_peers_named_by_it, test_no_figure_is_taken_across_a_pair_only_its_headers_make, test_a_peer_set_the_reading_names_is_shown_side_by_side_on_one_line, test_a_cell_asked_by_its_size_is_shown_without_its_sign, test_a_figure_of_peer_columns_cell_by_cell, test_an_average_of_one_line_says_it_is_that_lines_figure, test_the_decoder_reads_peer_columns_cell_by_cell_where_the_reading_holds_the_figure, test_a_rank_keeps_as_many_as_the_question_states, test_the_decoder_proposes_how_many_a_question_states, test_a_check_says_yes_or_no, test_the_decoder_checks_only_when_the_reading_names_a_check, test_a_rank_across_columns_called_by_a_period_answers_with_a_date, test_a_rank_among_one_line_is_no_rank, test_an_average_for_each_group_needs_a_group_of_two_lines, test_a_rank_of_several_ranges_over_several_lines, test_a_check_sets_the_lines_of_one_value_against_another, test_a_check_the_reading_names_no_way_for_builds_each_way_alike, test_a_check_asks_whether_the_kept_lines_cell_is_a_text, test_a_check_compares_a_share_with_a_stated_number, test_a_check_asks_whether_there_is_any_of_a_figure, test_a_rank_among_a_choice_is_named_by_the_choices_column, test_a_choice_among_named_values, test_a_run_of_bins_from_a_named_value, test_a_choice_among_named_numbers, test_a_check_asks_what_the_top_one_is, test_a_check_asks_whether_the_top_one_is_the_same_or_compares_two_aggregates, test_a_figure_is_stated_in_a_unit_and_rounded, test_a_rank_answers_the_place_asked, test_a_rank_breaks_its_ties_in_the_order_the_question_states, test_a_section_the_other_conditions_hold_is_no_condition, test_a_check_answers_in_the_questions_own_words, test_a_read_takes_the_line_after_or_before_the_kept_one, test_new_ast_nodes_render_and_validate, test_plan_schema_holds_only_what_a_query_reads, test_perfect_readings_give_the_gold_first, test_decoder_is_deterministic_and_order_free, test_the_list_does_not_depend_on_hash_order,

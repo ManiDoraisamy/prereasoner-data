@@ -108,14 +108,17 @@ class TableIndex:
     @cached_property
     def value_lines(self) -> dict[int, dict[str, list[int]]]:
         """Per column, fold -> the lines holding it. A cell read as a month in its heading's year is no value
-        (CatalogTable.month_cells): the period questions read it."""
+        (CatalogTable.month_cells): the period questions read it. Every column's lists hold the table's one object for
+        each line number: counted per column, they held an object a cell (4.8 million for DataBench test's
+        068_WorldBank_Awards, 2026-12-21)."""
         out: dict[int, dict[str, list[int]]] = {}
         months = self.table.month_cells
+        numbers = list(range(max((len(folds) for folds in self.table.folds), default=0)))
         for position, folds in enumerate(self.table.folds):
             lines: dict[str, list[int]] = {}
             for i, folded in enumerate(folds):
                 if folded is not None and (position, i) not in months:
-                    lines.setdefault(folded, []).append(i)
+                    lines.setdefault(folded, []).append(numbers[i])
             out[position] = lines
         return out
 
@@ -466,14 +469,16 @@ class TableIndex:
 
     @cached_property
     def value_words(self) -> dict[str, list[tuple[int, str]]]:
-        """A word -> the (column, fold) of the text values holding it."""
+        """A word -> the (column, fold) of the text values holding it: one (column, fold) a value, shared by the lists of
+        all its words (a pair a word held one a word of every value)."""
         out: dict[str, list[tuple[int, str]]] = {}
         for position, lines in self.value_lines.items():
             if self.table.columns[position].kind == V_NUMBER and position not in self.quantity_columns and position not in self.few_numbers:
                 continue
             for folded in lines:
+                value = (position, folded)
                 for word in set(words_of(folded)):
-                    out.setdefault(word, []).append((position, folded))
+                    out.setdefault(word, []).append(value)
         return out
 
     @cached_property
