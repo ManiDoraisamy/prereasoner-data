@@ -10,7 +10,7 @@ from functools import cached_property
 
 from engine.program.language import (Between, Col, Compare, CompareColumns, CompareLine, Condition, LineOrder, Contains, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, NotEquals, OnLine, OneOf, SECTION)
 from engine.program.names import ANYWHERE, ENDS, EQ, FIRST, GE, GT, LE, LT, NE, STARTS
-from engine.program.semantics import cell_day, cell_fold, cell_number, cell_text, cell_written, duration_numbers, fold, is_filled
+from engine.program.semantics import cell_day, cell_number, cell_text, cell_written, duration_numbers, fold, is_filled
 from engine.sheet.compiler import SECTION_MARK
 from engine.sheet.model import Cell, Column, Context, Line, SheetModel, Table
 from engine.sheet.names import F_PERCENT, LABEL, NOTE, PRINTED_ROLES, RECORD, S_KEY_STATED, V_DATE, V_NUMBER, V_PERIOD, V_TEXT
@@ -60,9 +60,12 @@ class CatalogTable:
             self.numbers, self.days, self.durations = list(read.numbers), list(read.days), set(read.durations)
         for position in range(len(self.texts), len(table.columns)):
             cells = [line.cells.get(position) for line in self.lines]
-            self.texts.append([cell_text(cell) for cell in cells])
-            self.written.append([cell_written(cell) for cell in cells])
-            self.folds.append([cell_fold(cell) for cell in cells])
+            # each cell read once: its written form and its fold are its text itself where they equal it (semantics.py
+            # _cleaned, fold), so a column holds one text a cell, the sheet's own, rather than three copies of it
+            texts = [cell_text(cell) for cell in cells]
+            self.texts.append(texts)
+            self.written.append([cell_written(cell, text) for cell, text in zip(cells, texts)])
+            self.folds.append([None if text is None else fold(text) for text in texts])
             numbers = [cell_number(cell) for cell in cells]
             if table.columns[position].kind != V_NUMBER and not any(number is not None for number in numbers):
                 times = duration_numbers(self.texts[-1])     # "35:00", "2:05:31": times read as numbers too

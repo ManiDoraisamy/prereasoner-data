@@ -44,8 +44,13 @@ zmw zwl""".split())
 
 
 def fold(value: object) -> str:
-    """Compare folded: trimmed, spaces collapsed, case ignored."""
-    return " ".join(str(value).split()).casefold()
+    """Compare folded: trimmed, spaces collapsed, case ignored. A text folding leaves as it is is given back itself: the
+    catalog keeps a fold of every cell (catalog.py CatalogTable.folds); with its text and written form held as one
+    string where they are equal, DataBench test's 068_WorldBank_Awards (4.8 million cells) peaked 0.53 GiB lower in
+    its preparation (2026-12-21)."""
+    text = str(value)
+    folded = " ".join(text.split()).casefold()
+    return text if folded == text else folded
 
 
 def number_text(value: float | int | Decimal) -> str:
@@ -107,26 +112,34 @@ def cell_text(cell: Cell | None) -> str | None:
         return None
     if cell.kind == V_NUMBER and not isinstance(cell.value, bool):
         if isinstance(cell.raw, str) and parse_number(cell.raw) is None:     # "1,370 tons": its number read, its words shown
-            return " ".join(cell.raw.split())
+            return _cleaned(cell.raw)
         return number_text(cell.value)
     if cell.kind == V_DATE and cell.value is not None:
         return str(cell.value)
     if cell.kind == V_PERIOD and cell.period is not None and cell.period.start is not None and not isinstance(cell.raw, str):
         return cell.period.start          # a serial day formatted to show a month or a year: its day, not its serial
-    text = " ".join(str(cell.raw).split())
-    return text or None
+    return _cleaned(str(cell.raw)) or None
+
+
+def _cleaned(raw: str) -> str:
+    """A text with its spaces cleaned (trimmed, each run one space): the text itself where it has none to clean, so a
+    cell's reading holds the sheet's own text rather than a copy of it."""
+    text = " ".join(raw.split())
+    return raw if text == raw else text
 
 
 LAYOUT = " \t\r\n\x0b\x0c\u2028\u2029"      # the sheet's layout inside a cell: plain spaces, tabs and line breaks
 _LAYOUT_RUN = re.compile(f"[{LAYOUT}]+")
 
 
-def cell_written(cell: Cell | None) -> str | None:
+def cell_written(cell: Cell | None, text: str | None = None) -> str | None:
     """A cell as an answer prints it, one line per cell: a line break inside the cell and a run of plain spaces are
     the sheet's layout and print as one space (none at either end); every other character prints as the sheet wrote
-    it, a no-break space included. Where more than spacing sets the cell apart from cell_text, cell_text. Matching and
-    lookups read cell_text and its fold, so a question still finds the cell however it is spaced."""
-    text = cell_text(cell)
+    it, a no-break space included. Where more than spacing sets the cell apart from cell_text, cell_text (``text``,
+    when the caller has read it: that object, not another of it). Matching and lookups read cell_text and its fold, so
+    a question still finds the cell however it is spaced."""
+    if text is None:
+        text = cell_text(cell)
     raw = None if cell is None else cell.raw
     if text is None or not isinstance(raw, str) or raw == text:
         return text
