@@ -1508,9 +1508,25 @@ def test_dates_typed_on_one_tab_compile_that_tab_alone_again() -> None:
     assert again == compile_workbook(workbook, typed) and again != first
     assert Catalog.from_model(again).tables[0].days[0] == ["2024-03-05", "2024-06-17", "2023-03-30"]
     assert compile_workbook(workbook, {}, before=first).tabs == first.tabs, "nothing typed: every tab as it was"
-    compiled = []
+    given = compile_workbook(workbook)
+    kept = given.tabs[1]
+    assert compile_workbook(workbook, typed, before=given, release=True) == again, "given up, the same model"
+    assert given.tabs == [None, kept] and given.families == [], "the tab compiled again left before; the other kept"
+    first = again = given = kept = None     # held no more: the count below sees prepare's models alone
+    # prepare gives its first model up to the compile again: when a tab is compiled again, no model of it is held
+    # (Coffee's first model, 0.52 GiB, and its catalog, 0.25 GiB, were held through its second compile)
+    import gc
+    from engine.sheet.model import TabModel
+    compiled, held_then = [], []
     held = sheet.compile_tab
-    sheet.compile_tab = lambda tab, typed=None, groups=None, roles=None: compiled.append(tab.name) or held(tab, typed, groups, roles)
+
+    def compile_tab(tab, typed=None, groups=None, roles=None):
+        if tab.name in compiled:
+            gc.collect()
+            held_then.append(sum(1 for o in gc.get_objects() if type(o) is TabModel and o.name == tab.name))
+        compiled.append(tab.name)
+        return held(tab, typed, groups, roles)
+    sheet.compile_tab = compile_tab
     token = request_timing.begin("test-dates-retyped")
     try:
         _use_fake_reader()
@@ -1524,6 +1540,7 @@ def test_dates_typed_on_one_tab_compile_that_tab_alone_again() -> None:
     assert compiled == ["Orders", "Stock", "Orders"] and compiles == {
         "program_compile_n": 1, "program_compile_again_n": 1, "program_compile_again_tabs": 1, "dates_typed": 3,
         "group_columns": 0}, (compiled, compiles)
+    assert held_then == [0], held_then
     assert prepared.typed == typed and all(prepared.catalog.tables[0].days[0])
 
 

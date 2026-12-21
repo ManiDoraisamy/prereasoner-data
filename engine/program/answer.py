@@ -122,11 +122,14 @@ def prepare(workbook: WorkbookPayload) -> Prepared:
         scales, groups = scaled.result(), grouped.result()
     if typed or groups:
         # its own span, apart from the first compile's: the [timing] line tells the first compile from the one again,
-        # and counts the tabs compiled again and what made them (the texts typed as dates, the key columns grouped)
+        # and counts the tabs compiled again and what made them (the texts typed as dates, the key columns grouped). The
+        # first catalog is read no more and the first model is given up to the compile again (compile_workbook's
+        # release), so a tab's first model goes before its second is built.
+        catalog = None
         with span("program_compile_again"):
-            again = compile_workbook(workbook, typed, before=model, groups=groups, roles=roles)
+            again = compile_workbook(workbook, typed, before=model, groups=groups, roles=roles, release=True)
             catalog = Catalog.from_model(again)
-        count("program_compile_again_tabs", sum(1 for tab, first in zip(again.tabs, model.tabs) if tab is not first))
+        count("program_compile_again_tabs", sum(1 for first in model.tabs if first is None))
         count("dates_typed", len(typed))
         count("group_columns", sum(len(columns) for columns in groups.values()))
     return prepare_catalog(catalog, typed, scales=scales, groups=groups)
