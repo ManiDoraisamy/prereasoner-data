@@ -1,0 +1,133 @@
+{
+ "date": "2026-12-21",
+ "base": "2026-12-17-cloud-sheets",
+ "candidate": "2026-12-21-cloud-main",
+ "judge": [
+  "judge-sheets",
+  "judge-main"
+ ],
+ "commit": "bda6ff5a5360001fcfa2cadf3fc33a1dcf45620b",
+ "dirty": false,
+ "engine_hash": "af75b584617f5c8bd85224ba308c40207363ecaa4e308ad931949dc34f5af36b",
+ "hashed": "as its runs began",
+ "base_engine_hash": "d5c1eeea16f03538c4c87a8b4be919dd3614f37617bba5e9725eb480a250b979",
+ "sets": {
+  "wtq-fresh3": {
+   "questions": 1000,
+   "expected": 1000,
+   "right": [
+    799,
+    799
+   ],
+   "wins": 1,
+   "losses": 1,
+   "unmarked wrong": [
+    82,
+    83
+   ],
+   "answered": [
+    1000,
+    1000
+   ],
+   "errors": [
+    0,
+    0
+   ]
+  },
+  "databench-unread": {
+   "questions": 368,
+   "expected": 368,
+   "right": [
+    245,
+    245
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    38,
+    38
+   ],
+   "answered": [
+    308,
+    308
+   ],
+   "errors": [
+    0,
+    0
+   ]
+  },
+  "hitab-judge": {
+   "questions": 296,
+   "expected": 296,
+   "right": [
+    241,
+    241
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    21,
+    21
+   ],
+   "answered": [
+    296,
+    296
+   ],
+   "errors": [
+    0,
+    0
+   ]
+  },
+  "judge half": {
+   "questions": 296,
+   "read": [
+    296,
+    296
+   ],
+   "right": [
+    219,
+    221
+   ],
+   "served right": [
+    239,
+    241
+   ],
+   "wins": 2,
+   "losses": 0,
+   "unmarked wrong": [
+    25,
+    24
+   ],
+   "answered": [
+    292,
+    292
+   ],
+   "errors": [
+    0,
+    0
+   ],
+   "expected": 296
+  }
+ },
+ "wins": 3,
+ "losses": 1,
+ "sign_test_p": 0.625,
+ "unmarked wrong": [
+  166,
+  166
+ ],
+ "answered": [
+  1896,
+  1896
+ ],
+ "unmarked wrong share": [
+  0.0876,
+  0.0876
+ ],
+ "served right": [
+  239,
+  241
+ ],
+ "every set whole": true,
+ "verdict": "kept, no accuracy gain claimed"
+}
