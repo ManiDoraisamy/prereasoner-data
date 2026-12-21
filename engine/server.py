@@ -110,7 +110,7 @@ from engine.request_validation import (
     validate_turn_record,
 )
 from engine.sheet_sessions import clear_sheet_session, restore_sheet_session, save_sheet_session
-from engine.tables import csv_shape, csv_table, normalize_tables, read_csv, table_grid, table_name
+from engine.tables import csv_shape, csv_table, normalize_tables, read_csv, table_name
 from engine.trace import drain_request, emitter, request_stream, stream_final
 
 # Questions run in parallel on these shared objects: each request's own state is request-local
@@ -209,14 +209,8 @@ def sheet_table(sheet, cells=None):
     indent (engine/tables.py table_grid), from the same reading."""
     if cells is None:
         cells = read_csv(sheet["data"])
-    table = csv_table(sheet["data"], sheet["name"], cells)
-    imported = validate_import_metadata(sheet.get("import"), row_count=len(table["rows"]),
-                                        column_names=table["columns"] if table["columns"] else None)
-    if imported is not None:
-        table["import"] = imported
-        if imported.get("titles") or imported.get("indentLevels"):
-            table["grid"] = table_grid(sheet["name"], sheet["data"], imported=imported, cells=cells)
-    return table
+    return csv_table(sheet["data"], sheet["name"], cells, imported=lambda columns, rows: validate_import_metadata(
+        sheet.get("import"), row_count=rows, column_names=columns if columns else None))
 
 
 def _usable_sheets(sheets):

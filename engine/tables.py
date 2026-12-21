@@ -294,12 +294,20 @@ def table_grid(name, csv_text=None, header=None, rows=None, imported=None, cells
                  "rowIndents": [[at + over, indent] for at, indent in sorted(indents.items())]})
 
 
-def csv_table(csv_text, name, cells=None):
-    """An uploaded sheet's planner table and its grid, from one reading of its CSV (``cells``, read_csv, when read)."""
+def csv_table(csv_text, name, cells=None, imported=None):
+    """An uploaded sheet's planner table and its grid, from one reading of its CSV (``cells``, read_csv, when read).
+    ``imported``: (columns, rows) -> the sheet's import record, validated against the table (engine/server.py
+    sheet_table), or None: the table holds it as "import", and its grid is built once, with the record's title lines
+    and cell indents. The grid was built without them and then again with them, two grids of every cell at once (section
+    25, L, 2026-12-21)."""
     if cells is None:
         cells = read_csv(csv_text)
     cols, rows = parse_rows(csv_text, cells)
-    return {"name": name, "columns": cols, "rows": rows, "grid": table_grid(name, csv_text, cells=cells)}
+    record = imported(cols, len(rows)) if imported is not None else None
+    table = {"name": name, "columns": cols, "rows": rows, "grid": table_grid(name, csv_text, imported=record, cells=cells)}
+    if record is not None:
+        table["import"] = record
+    return table
 
 
 def table_from_rows(name, columns, rows):

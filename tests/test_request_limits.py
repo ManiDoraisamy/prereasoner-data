@@ -1186,9 +1186,9 @@ def test_a_question_names_its_stored_sheets_and_a_changed_sheet_is_uploaded_agai
         reads.append(tables)
         return stored if tables else None
 
-    def csv_table(data, name, cells=None):
+    def csv_table(data, name, cells=None, imported=None):
         parsed.append(name)
-        return original_csv_table(data, name, cells)
+        return original_csv_table(data, name, cells, imported)
 
     class Model:
         def serve(self, tables, question, conversation, as_of, **_kwargs):
@@ -1638,6 +1638,44 @@ def test_title_lines_over_a_header_reach_the_sheet_the_compiler_reads():
         except RequestValidationError:
             continue
         raise AssertionError(f"import titles accepted: {wrong!r:.120}")
+
+
+def test_an_imported_sheets_grid_is_built_once():
+    """A sheet whose import record carries title lines or cell indents had its grid built without them and then again
+    with them (engine/server.py sheet_table): two grids of every cell held at once (2026-12-21). The
+    grid is built once, with the record (engine/tables.py csv_table's imported), and is the grid it was; a record
+    holding neither, and no record, give the grid as before. Negative: a record the table refuses is refused."""
+    from engine import server
+    import engine.tables as tables
+    from engine.request_validation import RequestValidationError
+
+    levels = [[0, 1, 1], [1, 2, 1]]
+    sheet = {"name": "Data", "data": "id,amount\n1,2\n3,4", "import": {**_physical_import_metadata(), "indentLevels": levels}}
+    sheet["import"]["sourceRows"] = {"encoding": "ranges", "count": 2, "ranges": [[0, 2, 2]]}
+    plain_record = {key: value for key, value in sheet["import"].items() if key != "indentLevels"}
+    built, real_grid = [], tables.table_grid
+
+    def counted(*args, **kwargs):
+        built.append(args[0])
+        return real_grid(*args, **kwargs)
+
+    for each, record in ((sheet, sheet["import"]), ({**sheet, "import": plain_record}, plain_record), ({"name": "Data", "data": sheet["data"]}, None)):
+        built.clear()
+        with patch.object(tables, "table_grid", counted), patch.object(server, "table_grid", counted, create=True):
+            table = server.sheet_table(each)
+        assert built == ["Data"], built
+        validated = None if record is None else table["import"]
+        assert table["grid"] == real_grid("Data", each["data"], imported=validated), (table["grid"], record)
+        assert (table["columns"], table["rows"]) == (["id", "amount"], [[1, 2], [3, 4]]) and ("import" in table) == (record is not None)
+    assert server.sheet_table(sheet)["grid"]["rowIndents"] == [[1, 3], [2, 6]]
+    assert server.sheet_table({**sheet, "import": plain_record})["grid"] == real_grid("Data", sheet["data"]), "a record of neither is no grid's"
+    wrong = {**sheet, "import": {**sheet["import"], "sourceRows": {"encoding": "ranges", "count": 2, "ranges": [[0, 2, 9]]}}}
+    try:
+        server.sheet_table(wrong)
+    except RequestValidationError:
+        pass
+    else:
+        raise AssertionError("a record the table refuses was taken")
 
 
 def test_a_labels_indent_reaches_the_sheet_the_compiler_reads():
@@ -2103,6 +2141,7 @@ TESTS = [
     test_a_sheets_csv_is_read_once_and_its_cells_counted_before_any_row_is_built,
     test_a_sheets_csv_is_read_a_line_at_a_time_as_it_was,
     test_a_sheets_rows_are_built_once_and_a_parse_no_one_keeps_is_not_copied,
+    test_an_imported_sheets_grid_is_built_once,
     test_a_blank_column_between_two_tables_reaches_the_compiler_as_a_gap,
     test_physical_import_metadata_survives_validation_storage_and_source_identity,
     test_parsed_table_cache_binds_source_positions_and_returns_fresh_metadata,
