@@ -351,14 +351,21 @@ class RequestTruth:
         self.database = database
 
     def rate(self, code, day, target):
+        """The rate the European Central Bank published for ``code`` on ``day``, the day a trail shows beside a rate
+        (engine/program/connected.py Conversion.factors). A request holds a row for each day its lines read
+        (engine/prepared.py load_rates), each with its publication day in updated_at, so a rate carried to a later day
+        is found by the day it was published: the request holds no row dated that day unless a line read it. None
+        where the rows published that day disagree."""
         column = f"rate_to_{target.lower()}"
         try:
-            row = self.database.connection.execute(
-                f'SELECT "{column}" FROM knowledgebase."exchange_rate" WHERE UPPER(TRIM("currency_code")) = ? AND "date" = ?',
-                (str(code).strip().upper(), str(day)[:10])).fetchone()
+            rows = self.database.connection.execute(
+                f'SELECT DISTINCT "{column}" FROM knowledgebase."exchange_rate" WHERE UPPER(TRIM("currency_code")) = ? '
+                'AND SUBSTR(CAST("updated_at" AS TEXT), 1, 10) = ?', (str(code).strip().upper(), str(day)[:10])).fetchall()
         except Exception:      # noqa: BLE001 — no such column or table: the database cannot say
             return UNKNOWN
-        return UNKNOWN if row is None else (None if row[0] is None else Decimal(str(row[0])))
+        if not rows:
+            return UNKNOWN
+        return None if len(rows) > 1 or rows[0][0] is None else Decimal(str(rows[0][0]))
 
     def reached(self, table, column, path, cell):
         if path != ["country"] or cell is None:

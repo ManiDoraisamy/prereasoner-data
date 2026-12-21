@@ -57,12 +57,14 @@ def _knowledgebase(database, tokyo=13_960_000):
     c.executemany('INSERT INTO knowledgebase."_labels" VALUES (?, ?)', [("Q46", "Europe"), ("Q48", "Asia")])
     # one row per currency and day, its publication day in updated_at (db/sync/build_exchange_rate.py): the yen's as-of
     # rate is the 16th's carried forward, as over a weekend, a holiday or a day read before the ECB publishes; the yen
-    # holds no row on the 17th, which test_a_date_columns_rates_are_loaded_for_the_days_its_cells_are_read_as reads
+    # holds no row on the 17th, which test_a_date_columns_rates_are_loaded_for_the_days_its_cells_are_read_as reads,
+    # and none on the 16th itself: a request holds the days its lines read (engine/prepared.py load_rates), so a
+    # carried rate's publication day is a day it holds no row for
     c.execute('CREATE TABLE knowledgebase."exchange_rate" ("currency_code" TEXT, "date" TEXT, "rate_to_usd" REAL, "rate_to_gbp" REAL, '
               '"updated_at" TEXT)')
     c.executemany('INSERT INTO knowledgebase."exchange_rate" VALUES (?, ?, ?, ?, ?)',
                   [("EUR", AS_OF, 1.1, 0.85, AS_OF), ("JPY", AS_OF, 0.0067, 0.0052, PUBLISHED), ("EUR", "2026-11-17", 1.0, 0.8, "2026-11-17"),
-                   ("JPY", PUBLISHED, 0.0067, 0.0052, PUBLISHED), ("EUR", SUNDAY, 1.1, 0.85, "2026-11-13")])
+                   ("EUR", SUNDAY, 1.1, 0.85, "2026-11-13")])
     c.commit()
 
 
