@@ -98,6 +98,37 @@ def test_resume_asks_a_saved_miss_and_error_again_and_totals_every_row() -> None
     print("  PASS  a plain --resume asks a saved miss and error again and totals every row")
 
 
+def test_missing_calls_and_errors_do_not_create_answers_or_losses() -> None:
+    from regress import run_dev_decisions as dev
+
+    good = {"id": "ok", "pick": 0, "listed_right": [True], "label": "right"}
+    wrong = dict(good, listed_right=[False], label="wrong")
+    missing = dict(good, id="absent", label="asked", miss="not recorded", pick=None)
+    failed = dict(good, id="error", label="asked", error="VectorMiss", pick=None)
+    asked = dict(good, id="asked", label="asked", pick=None, listed_right=[])
+    rows = [wrong, missing, failed, asked]
+    reference = {row["id"]: dict(good, id=row["id"]) for row in rows}
+    counts = {"n": 0, "misses": 0, "errors": 0, "mismatches": 0,
+              "labels": {}, "reference_labels": {}, "levels": {}}
+    for row in rows:
+        dev.compare(row, reference, "messy")
+        dev.tally(counts, row)
+    assert (counts["n"], counts["misses"], counts["errors"]) == (4, 1, 1)
+    assert counts["labels"] == {"wrong": 1, "asked": 1}, counts
+    assert counts["reference_labels"] == {"right": 2}
+    assert counts["mismatches"] == 2
+    result = dev.gate(rows, reference)
+    assert (result["paired"], result["losses"], result["wins"]) == (2, 2, 0), result
+    assert result["reference_built"] == 2 and result["unwarned_wrong"] == 1
+    reverse = dev.gate(list(reference.values()), {r["id"]: r for r in rows})
+    assert (reverse["paired"], reverse["losses"], reverse["wins"]) == (2, 0, 2), reverse
+    assert dev.asked_again(rows) == [wrong, asked]
+    pending = dict(missing, label=None)
+    assert dev.known([pending], Path("record")) == [pending]
+    assert dev.asked_again([pending]) == []
+    print("  PASS  incomplete rows are neither labels nor wins or losses")
+
+
 def test_a_replay_without_record_never_calls_the_retry_model() -> None:
     """QueryReplay without --record: a body the store lacks is a miss, never sent and never kept."""
     from regress import run_dev_decisions as dev
@@ -532,6 +563,7 @@ TESTS = [
     test_keep_refuses_a_selection_of_the_set,
     test_a_set_of_no_question_is_no_reference,
     test_resume_asks_a_saved_miss_and_error_again_and_totals_every_row,
+    test_missing_calls_and_errors_do_not_create_answers_or_losses,
     test_a_replay_without_record_never_calls_the_retry_model,
     test_a_resumed_row_is_compared_with_this_runs_reference,
     test_a_resume_refuses_a_label_it_never_writes,

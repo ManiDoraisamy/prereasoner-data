@@ -371,6 +371,20 @@ use `python -m regress.eval_sets fetch` to fetch the public datasets. The Gemini
 It is excluded from Git. Without a matching cache an offline replay reports missing embeddings.
 The JSONL recordings supply Decision and retry responses only. Never use `--record` for a free check.
 
+The full development loaders also use `openpyxl` for Excel workbooks, `pandas` for normalization
+and `pyarrow` for DataBench. Install these in a separate evaluation environment and preserve
+the NumPy version used for the recordings. The lightweight CI locks do not supply these extras.
+
+The replay key is the SHA-256 of the exact request. Even with the same vectors, two environments
+can order nearly tied options differently. A missing hash does not establish that the original
+request was never recorded. Compare the body saved in the run's `misses/` directory and the
+`environment` field before rerunning. Never transfer an answer by option index to a reordered list.
+
+In a plain replay, `n` includes attempts, `measured` excludes missing responses and errors, and
+`gate.paired` counts questions measured in both runs. Only paired questions contribute wins
+and losses. A genuine answer marked very likely wrong still counts as `asked`. A missing call
+has no answer label. An incomplete run fails parity and cannot replace a reference.
+
 The four development sets contain 1,342 questions. Another 91 exercise the demos.
 Use separate processes for the following commands. Each run compares against the last committed
 reference. A changed answer, missing call and infrastructure error have different meanings.

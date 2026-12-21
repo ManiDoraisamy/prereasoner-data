@@ -408,12 +408,14 @@ def pick_right(row: dict) -> bool:
 def gate(rows: list[dict], held: dict) -> dict:
     """A run against its reference on the same questions: built (some listed answer right), the engine's first answer
     right (pick_right: its own pick, whatever its mark), its wins and losses, and the unwarned wrong answers, each
-    before and after."""
-    counts = {"built": 0, "reference_built": 0, "pick": 0, "reference_pick": 0, "wins": 0, "losses": 0, "unwarned_wrong": 0, "reference_unwarned_wrong": 0}
+    before and after. Neither side gets a win when only one run measured the question."""
+    counts = {"paired": 0, "built": 0, "reference_built": 0, "pick": 0, "reference_pick": 0,
+              "wins": 0, "losses": 0, "unwarned_wrong": 0, "reference_unwarned_wrong": 0}
     for row in rows:
         theirs = held.get(row["id"])
-        if theirs is None:
+        if theirs is None or unmeasured(row) or unmeasured(theirs):
             continue
+        counts["paired"] += 1
         mine_pick, their_pick = pick_right(row), pick_right(theirs)
         counts["built"] += any(row.get("listed_right") or [])
         counts["reference_built"] += any(theirs.get("listed_right") or [])
@@ -1243,30 +1245,30 @@ def compare(row: dict, held: dict, name: str) -> None:
     theirs = held.get(row["id"])
     differs = []
     row.pop("reference_label", None)
-    if theirs is None:
+    if unmeasured(row):
+        row["differs"] = []
+        return
+    if theirs is None or unmeasured(theirs):
         differs.append("no reference outcome")
     else:
         reference_label = theirs["label"]
         row["reference_label"] = reference_label
-        if row.get("miss") is None:
-            mine, recorded = row.get("listed_answer") or [], theirs.get("listed_answer") or []
-            if mine != recorded:
-                first = next((i for i, (a, b) in enumerate(zip(mine, recorded)) if a != b), min(len(mine), len(recorded)))
-                differs.append(f"listed answers ({len(mine)} vs {len(recorded)}, first differs at {first})")
-            if row.get("choose_p") != theirs.get("choose_p"):
-                differs.append("choice probabilities")
-            if row.get("pick") != theirs.get("pick"):
-                differs.append(f"pick {row.get('pick')} vs {theirs.get('pick')}")
-            if row.get("mark") != theirs.get("mark"):     # the answer's mark moves where its label does not (2026-12-17)
-                differs.append(f"mark {row.get('mark')} vs {theirs.get('mark')}")
-            if (row.get("listed_right") or []) != (theirs.get("listed_right") or []):
-                differs.append("listed grades")
-            if row["label"] != reference_label:
-                differs.append(f"label {row['label']} vs {reference_label}")
-            if bool(row.get("error")) != bool(theirs.get("error")):
-                differs.append(f"error {row.get('error')} vs {theirs.get('error')}")
-            if name == "demo" and row.get("convert_to") != theirs.get("convert_to"):
-                differs.append(f"currency {row.get('convert_to')} vs {theirs.get('convert_to')}")
+        mine, recorded = row.get("listed_answer") or [], theirs.get("listed_answer") or []
+        if mine != recorded:
+            first = next((i for i, (a, b) in enumerate(zip(mine, recorded)) if a != b), min(len(mine), len(recorded)))
+            differs.append(f"listed answers ({len(mine)} vs {len(recorded)}, first differs at {first})")
+        if row.get("choose_p") != theirs.get("choose_p"):
+            differs.append("choice probabilities")
+        if row.get("pick") != theirs.get("pick"):
+            differs.append(f"pick {row.get('pick')} vs {theirs.get('pick')}")
+        if row.get("mark") != theirs.get("mark"):     # the answer's mark moves where its label does not (2026-12-17)
+            differs.append(f"mark {row.get('mark')} vs {theirs.get('mark')}")
+        if (row.get("listed_right") or []) != (theirs.get("listed_right") or []):
+            differs.append("listed grades")
+        if row["label"] != reference_label:
+            differs.append(f"label {row['label']} vs {reference_label}")
+        if name == "demo" and row.get("convert_to") != theirs.get("convert_to"):
+            differs.append(f"currency {row.get('convert_to')} vs {theirs.get('convert_to')}")
     row["differs"] = differs
 
 
@@ -1283,7 +1285,8 @@ def known(rows: list[dict], target: Path) -> list[dict]:
         served = "first" in row
         if not isinstance(row.get("id"), str) or (
                 served and (row.get("first") not in OUTCOMES or row.get("final") not in OUTCOMES)) or (
-                not served and row.get("label") not in LABELS):
+                not served and row.get("label") not in LABELS
+                and not (unmeasured(row) and row.get("label") is None)):
             what = (row.get("first"), row.get("final")) if served else row.get("label")
             raise SystemExit(f"{target}: {row.get('id')!r} holds {what!r}, which this runner never writes: no record of it is resumed")
     return rows
@@ -1291,15 +1294,17 @@ def known(rows: list[dict], target: Path) -> list[dict]:
 
 def tally(counts: dict, row: dict) -> None:
     """A plain replay's record added to its set's counts: questions, misses, errors, mismatches with the reference,
-    labels (its own and the reference's), the asked answers whose first answer is right (asked_first_right: shown at
+    labels on measured questions only (its own and the reference's), the asked answers whose first answer is right (asked_first_right: shown at
     once before the retry, right by the engine's own pick), each mark's answers and how many are right, the retry's
     outcomes."""
     counts["n"] += 1
     counts["misses"] += row.get("miss") is not None
     counts["errors"] += row.get("error") is not None
-    counts["mismatches"] += bool(row.get("differs")) and row.get("miss") is None
+    if unmeasured(row):
+        return
+    counts["mismatches"] += bool(row.get("differs"))
     counts["labels"][row["label"]] = counts["labels"].get(row["label"], 0) + 1
-    if row["label"] == "asked" and row.get("miss") is None and pick_right(row):
+    if row["label"] == "asked" and pick_right(row):
         counts["asked_first_right"] = counts.get("asked_first_right", 0) + 1
     if row.get("reference_label") is not None:
         counts["reference_labels"][row["reference_label"]] = counts["reference_labels"].get(row["reference_label"], 0) + 1
@@ -1685,11 +1690,12 @@ def main() -> int:
                 except ReplayMiss as miss:
                     book, tables = None, None
                     request.close()
-                    row.update(kind=ERRED, label="asked", miss=str(miss), listed_answer=None, choose_p=None, pick=None, listed_right=None)
-                except Exception as error:     # the measurement recorded a failed question as asked, with its error
+                    row.update(kind=None, label=None, miss=str(miss), listed_answer=None, choose_p=None, pick=None, listed_right=None)
+                except Exception as error:     # Keep the error for diagnostics and resume, without inventing a response.
                     book, tables = None, None
                     request.close()
-                    row.update(kind=ERRED, label="asked", error=f"{type(error).__name__}: {str(error)[:160]}", listed_answer=[], choose_p=None, pick=None, listed_right=[])
+                    row.update(kind=None, label=None, error=f"{type(error).__name__}: {str(error)[:160]}",
+                               listed_answer=None, choose_p=None, pick=None, listed_right=None)
                 row["calls"] = sorted(replay.used)     # the calls beside the reading call finish in any order
                 row["seconds"] = round(time.perf_counter() - clock, 3)
                 if args.stages:
@@ -1713,6 +1719,12 @@ def main() -> int:
         read = whole(measured, items)
         counts.update(whole=read["whole"], missing=read["missing"], repeated=read["repeated"], outside=read["outside"])
         counts["gate"] = gate(measured, held)
+        counts["measured"] = sum(counts["labels"].values())
+        counts["environment"] = {"python": sys.version.split()[0]}
+        for package in ("numpy", "pandas", "openpyxl", "pyarrow"):
+            version = getattr(sys.modules.get(package), "__version__", None)
+            if version:
+                counts["environment"][package] = version
         if query_replay is not None:
             counts["retry_tokens_sent"] = list(query_replay.tokens)
             counts["retry_owed"] = transitions((pick_right(row), retried_right(pick_right(row), row["retry"]["outcome"]))
