@@ -1814,7 +1814,7 @@ def test_live_product_gate_uses_disposable_postgres_and_pinned_public_seed():
 def test_live_database_tests_allocate_production_shaped_schemas():
     from regress.live_schema import live_schema
 
-    with patch.dict("os.environ", {}, clear=True), patch(
+    with patch("os.environ", {}), patch(
         "regress.live_schema.atexit.register"
     ) as register, patch("regress.live_schema._register_lease") as register_lease:
         first = live_schema()
@@ -1825,7 +1825,7 @@ def test_live_database_tests_allocate_production_shaped_schemas():
     assert register.call_count == 2
     assert register_lease.call_args_list == [call(first), call(second)]
 
-    with patch.dict("os.environ", {"AUTH_TEST_SUB": "explicit_test_schema"}, clear=True), patch(
+    with patch("os.environ", {"AUTH_TEST_SUB": "explicit_test_schema"}), patch(
         "regress.live_schema._register_lease"
     ) as register_lease:
         explicit = live_schema()
@@ -1979,16 +1979,17 @@ def test_gpu_training_preserves_the_runner_cuda_torch():
 
 
 def test_cpu_suite_timeouts_are_bounded_and_overridable():
-    import os
-
     from tests.run_all import suite_timeout_seconds
-    with patch.dict(os.environ, {}, clear=True):
+
+    # Clearing and restoring the real process environment on Windows drops empty
+    # values such as GIT_CONFIG_VALUE_0. Later git ls-files calls then fail.
+    with patch("os.environ", {}):
         assert suite_timeout_seconds("tests.test_sql_ast") == 900
         assert suite_timeout_seconds("tests.test_datasets") == 7200
         assert suite_timeout_seconds("tests.test_world") == 7200
-    with patch.dict(os.environ, {"TEST_SUITE_TIMEOUT_SECONDS": "42"}):
+    with patch("os.environ", {"TEST_SUITE_TIMEOUT_SECONDS": "42"}):
         assert suite_timeout_seconds("tests.test_datasets") == 42
-    with patch.dict(os.environ, {"TEST_SUITE_TIMEOUT_SECONDS": "0"}):
+    with patch("os.environ", {"TEST_SUITE_TIMEOUT_SECONDS": "0"}):
         try:
             suite_timeout_seconds("tests.test_datasets")
         except ValueError:
