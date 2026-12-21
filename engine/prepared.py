@@ -47,6 +47,7 @@ import sqlite3
 import threading
 import time
 import uuid
+import weakref
 import zlib
 from collections import OrderedDict
 from contextlib import contextmanager, nullcontext
@@ -1118,7 +1119,7 @@ def kept_reading(slot, compute):
 _WORKBOOKS: OrderedDict = OrderedDict()      # workbook identity -> (its preparation, its cells), oldest use first
 _WORKBOOKS_LOCK = threading.Lock()
 _PREPARING: dict[str, "_Preparing"] = {}     # workbook identity -> its preparation in progress
-_GRID_KEYS: OrderedDict = OrderedDict()     # ids of a request's grids -> (those grids, identity, cells)
+_GRID_KEYS: OrderedDict = OrderedDict()     # ids of a workbook's grids -> (weak references to them, identity, cells)
 _GRID_KEYS_LOCK = threading.Lock()
 GRID_KEYS_KEPT = 64
 
@@ -1155,13 +1156,18 @@ def _workbook_json(tabs):
 
 
 def workbook_key(tabs):
-    """(identity, cells) of the workbook whose tabs are ``tabs``: the hash of the tabs. An uploaded sheet's grid is one
-    object for as long as the process keeps its parse (engine/server.py), so the hash of the same grids is computed
-    once: a question reads its workbook in the compose probe, the delegate and a decomposition's leaves."""
+    """(identity, cells) of the workbook whose tabs are ``tabs``: the hash of the tabs, computed once while the same
+    grids live. A sheet the server's parse cache keeps (engine/server.py) is the same grids for every question on it,
+    and a question reads its workbook in the compose probe, the delegate and a decomposition's leaves. The memo refers
+    to the grids weakly (engine/tables.py Grid) and holds none: it held each grid, so that its id could not be reused,
+    and a workbook the server parses anew for every question (past the parse cache) stayed in memory once a question,
+    up to 64 (DataBench test's 068_WorldBank_Awards, 4.8 million cells, 2026-12-21). A grid that is no Grid is hashed
+    every time."""
+    from engine.tables import Grid
     ids = tuple(id(tab) for tab in tabs)
     with _GRID_KEYS_LOCK:
         held = _GRID_KEYS.get(ids)
-        if held is not None and all(a is b for a, b in zip(held[0], tabs)):
+        if held is not None and all(ref() is tab for ref, tab in zip(held[0], tabs)):
             _GRID_KEYS.move_to_end(ids)
             return held[1], held[2]
     digest = hashlib.sha256()
@@ -1169,10 +1175,11 @@ def workbook_key(tabs):
         digest.update(piece.encode("utf-8"))
     key = digest.hexdigest()
     cells = sum(len(row) for tab in tabs for row in tab.get("rows") or ())
-    with _GRID_KEYS_LOCK:
-        _GRID_KEYS[ids] = (tabs, key, cells)
-        while len(_GRID_KEYS) > GRID_KEYS_KEPT:
-            _GRID_KEYS.popitem(last=False)
+    if all(isinstance(tab, Grid) for tab in tabs):
+        with _GRID_KEYS_LOCK:
+            _GRID_KEYS[ids] = (tuple(weakref.ref(tab) for tab in tabs), key, cells)
+            while len(_GRID_KEYS) > GRID_KEYS_KEPT:
+                _GRID_KEYS.popitem(last=False)
     return key, cells
 
 

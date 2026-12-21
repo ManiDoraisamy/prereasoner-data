@@ -227,6 +227,12 @@ def _line_indents(csv_text, cells, imported):
     return out
 
 
+class Grid(dict):
+    """A sheet's grid as table_grid gives it ({"name", "rows", ...}): a dict the workbook key's memo can refer to
+    without holding it (engine/prepared.py workbook_key)."""
+    __slots__ = ("__weakref__",)
+
+
 def table_grid(name, csv_text=None, header=None, rows=None, imported=None, cells=None):
     """The sheet the own-data path reads for one request table (engine/program/answer.py), as the sheet compiler's wire
     form of a tab (engine/sheet/payload.py), named as the table is: {"name", "rows"}. A table's own rows are not it:
@@ -244,7 +250,7 @@ def table_grid(name, csv_text=None, header=None, rows=None, imported=None, cells
     unit the conversation states for a column (dataset semantics) rides on the grid as its "units"
     (engine/sheet/payload.py), never as a column the reading sees. ``cells``: the CSV's reading (read_csv), when read."""
     if csv_text is None:
-        return {"name": str(name), "rows": [list(header), *[[sheet_cell(cell) for cell in row] for row in rows]]}
+        return Grid({"name": str(name), "rows": [list(header), *[[sheet_cell(cell) for cell in row] for row in rows]]})
     if cells is None:
         cells = read_csv(csv_text)
     width = max((index + 1 for row in cells for index, value in enumerate(row) if value.strip()), default=0)
@@ -262,8 +268,9 @@ def table_grid(name, csv_text=None, header=None, rows=None, imported=None, cells
                 row[place[column]] = sheet_cell(text)
         grid, over = [*lines, *grid], len(lines)
     if not indents:
-        return {"name": str(name), "rows": grid}
-    return {"name": str(name), "rows": grid, "rowIndents": [[at + over, indent] for at, indent in sorted(indents.items())]}
+        return Grid({"name": str(name), "rows": grid})
+    return Grid({"name": str(name), "rows": grid,
+                 "rowIndents": [[at + over, indent] for at, indent in sorted(indents.items())]})
 
 
 def csv_table(csv_text, name, cells=None):

@@ -1079,6 +1079,61 @@ def test_a_workbooks_key_is_hashed_a_piece_at_a_time_as_it_was():
     assert peak < size / 4, (peak, size)
 
 
+def test_a_workbooks_key_is_kept_while_its_grids_live_and_holds_none_of_them():
+    """The key's memo (workbook_key) held every grid it hashed, so that its id could not be reused: a workbook past the
+    server's parse cache is parsed anew for every question, so every question left its grid in memory, up to 64
+    (DataBench test's 068_WorldBank_Awards: 4.8 million cells, 2026-12-21). It refers to the grids weakly: grids the
+    parse cache keeps are hashed once for every request that reads them, and a grid let go is held by no one.
+    Contrastive: a grid that is no Grid is hashed every time; negative: equal grids of another parse are the same
+    workbook, and a memo whose grid is gone is not read for another grid at its id."""
+    import gc
+    import weakref
+    import engine.program.answer as answer
+    from engine.tables import Grid, normalize_tables
+
+    hashed = []
+    real_json = prepared._workbook_json
+
+    def counted(tabs):          # a hash computed (a memo's hit computes none)
+        hashed.append(len(tabs))
+        return real_json(tabs)
+
+    def parse():
+        return normalize_tables([{"name": "orders", "columns": ["Order", "Amount"], "rows": [["a", "1"], ["b", "2"]]}])
+
+    def request(tables):        # one request's reads of its workbook: the compose probe's and the delegate's
+        database = prepared.RequestDatabase()
+        token = prepared._DATABASE.set(database)
+        try:
+            return prepared.prepared_workbook(tables), prepared.prepared_workbook(tables)
+        finally:
+            prepared._DATABASE.reset(token)
+            database.close()
+
+    with patch.object(answer, "prepare", lambda workbook: object()), patch.dict(prepared._WORKBOOKS, clear=True), \
+            patch.object(prepared, "WORKBOOK_CACHE_CELLS", 1), patch.object(prepared, "_workbook_json", counted):
+        tables = parse()
+        grid = tables[0]["grid"]
+        assert isinstance(grid, Grid), type(grid)
+        gone = weakref.ref(grid)
+        first = request(tables)
+        request(tables)                                  # another question on the parse the cache keeps
+        assert hashed == [1], f"the grids the parse cache keeps were hashed {len(hashed)} times over two requests"
+        same = request(parse())                          # another parse of the same sheet: the same workbook
+        assert len(hashed) == 2 and same[0][0] == first[0][0], (hashed, same[0][0], first[0][0])
+        del tables, grid
+        gc.collect()
+        assert gone() is None, "a grid is held after its request"
+        grid = parse()[0]["grid"]
+        plain = [dict(grid)]
+        assert prepared.workbook_key(plain) == prepared.workbook_key(plain) and len(hashed) == 4, \
+            "a grid that is no Grid is hashed every time"
+        other = Grid(name="other", rows=[])
+        prepared._GRID_KEYS[(id(grid),)] = ((weakref.ref(other),), "another grid's key", 0)
+        assert prepared.workbook_key([grid])[0] == first[0][0], "the memo of another grid at this grid's id was read"
+        del prepared._GRID_KEYS[(id(grid),)]
+
+
 def test_a_workbook_prepared_again_in_one_process_is_counted_on_its_timing_line():
     """B1 (the Accuracy review, 2026-12-17): TripAdvisor's first question counted two compiles (program_compile_n = 2), and
     whether the same content was being prepared twice could not be read from the [timing] line. A content this process
@@ -1422,6 +1477,7 @@ TESTS = [
     test_a_workbook_is_prepared_once_while_requests_wait_for_it,
     test_a_workbook_past_the_cache_is_prepared_once_for_every_request_waiting_on_it_and_once_a_request,
     test_a_workbooks_key_is_hashed_a_piece_at_a_time_as_it_was,
+    test_a_workbooks_key_is_kept_while_its_grids_live_and_holds_none_of_them,
     test_a_workbook_prepared_again_in_one_process_is_counted_on_its_timing_line,
     test_a_decimal_result_compares_with_an_untyped_number,
     test_every_value_is_held_exactly_as_the_planner_types_it,
