@@ -92,6 +92,7 @@ import hashlib
 import io
 import re
 import shutil
+import sqlite3
 import subprocess
 import tempfile
 
@@ -118,6 +119,12 @@ SERVED_KEPT = ("id", "set", "route", "level", "confidence", "first", "first_righ
                "yes_no", "first_rows", "final_rows", "read_as", "why", "calls", "clicked", "clicked_right", "clicked_rows")
 SERVED_ROWS, SERVED_CELLS, SERVED_CHARS = 5, 6, 80     # the answer's first rows a served record keeps: enough to re-grade it without a replay
 DEMO_AS_OF = "2026-11-18"
+# SQLite adds SUM, TOTAL and AVG with compensation from 3.43 (production's engine image: Python 3.11.16, SQLite 3.46.1,
+# Cloud Build e7874076 on 2026-12-21; the recordings: SQLite 3.50.4). An older SQLite adds left to right, so a sum the
+# readings list prints other last digits (FD-0054: 99753.95969969996 for 99753.9596997), its request body changes and the
+# recorded answer misses: 188 of the 206 misses on messy, WTQ and fresh dev of a checkout on Python 3.11.0's Windows
+# build (SQLite 3.38.4) on 2026-12-21.
+COMPENSATED_SUM = (3, 43, 0)
 CENT = 0.01                 # run_connected.py: a scalar within one cent, a row's cells to the cent
 
 
@@ -1565,6 +1572,17 @@ class DemoRequests:
                 self.world.end_request()
 
 
+def check_sqlite() -> None:
+    """Refuse a replay on a SQLite that sums otherwise than production's (COMPENSATED_SUM): its bodies would miss the
+    recorded answers, or record ones production never sends, and the counts would not say why."""
+    if sqlite3.sqlite_version_info < COMPENSATED_SUM:
+        need = ".".join(map(str, COMPENSATED_SUM))
+        raise SystemExit(f"this Python's SQLite is {sqlite3.sqlite_version}, which adds SUM, TOTAL and AVG without "
+                         f"compensation; production's (3.46.1) and the recordings' sum from {need} on, so a sum's last "
+                         f"digits, and with them the request bodies, would differ. Replay with a Python whose "
+                         f"sqlite3.sqlite_version is {need} or later.")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--sets", default=",".join(SETS))
@@ -1591,6 +1609,7 @@ def main() -> int:
     parser.add_argument("--taught", help="with --stages: the taught run (regress/run_public.py --system taught) whose readings class an unbuilt question")
     parser.add_argument("--stages-against", metavar="TAG", help="with --stages: the paired stages and wins and losses against an earlier --stages run's records")
     args = parser.parse_args()
+    check_sqlite()
     names = args.sets.split(",")
     if any(name not in SETS for name in names):
         raise SystemExit(f"sets are {SETS}")

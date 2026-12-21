@@ -397,6 +397,22 @@ python -m regress.run_dev_decisions --sets databench --tag parity_fd
 python -m regress.run_dev_decisions --sets demo --demo-maps --tag parity_demo
 ```
 
+A request body depends on how the runtime writes and adds numbers, so a replay matches the recordings only on their
+runtime. They were read with Python 3.14.3 and SQLite 3.50.4, the locks' numpy 1.26.4, and pandas 3.0.3, pyarrow
+24.0.0 and openpyxl 3.1.5. The replay needs those three packages, which the CI locks do not hold:
+
+```powershell
+python -m pip install pandas==3.0.3 pyarrow==24.0.0 openpyxl==3.1.5 numpy==1.26.4
+```
+
+The runner refuses a SQLite older than 3.43. Such a SQLite adds `SUM`, `TOTAL` and `AVG` without compensation, so a
+sum's last digits differ. Production's image runs SQLite 3.46.1. Python 3.11.0's Windows installer bundles 3.38.4.
+Before 3.12, Python's own `sum()` also adds floats without compensation, as production's Python 3.11 does. A replay
+with 3.11's `sum()` misses three fresh dev questions: the readings of FD-0192, FD-0530 and FD-0611 are listed in
+another order than recorded.
+The demo's reference is kept on live links. On its maps, built on 2026-11-18, the demo has no misses but 20 changed
+answers, all on formesign-hospital-transfers: today's knowledgebase links its hospitals differently.
+
 A kept change re-measures them with `--record --keep` (new Decisions bodies are sent and kept), then
 `python -m regress.eval_sets pack`, and commits the references and calls with the change.
 

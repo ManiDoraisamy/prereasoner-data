@@ -412,7 +412,11 @@ def _databench_root() -> Path:
 
 
 def _databench_cell(value):
-    import pandas as pd
+    """A DataBench cell as the loader writes it. A list cell (parquet's lists come as numpy arrays) is written from its
+    plain values (``tolist``), never from its elements' reprs: numpy 2 writes a number in a list as np.int64(270815203)
+    where numpy 1.26.4, the locks' and the recordings', writes 270815203, and every body of the workbook changed (a
+    checkout on numpy 2 missed DataBench's 050_ING, 2026-12-21). Under numpy 1.26.4 the two read alike on all 1,569,667
+    list cells of DataBench's 80 datasets."""
     if value is None or (isinstance(value, float) and math.isnan(value)):
         return None
     if isinstance(value, bool):
@@ -421,12 +425,13 @@ def _databench_cell(value):
         try:
             value = value.item()
         except (ValueError, AttributeError):
-            return str(list(value))
+            return str(value.tolist() if hasattr(value, "tolist") else list(value))
         if isinstance(value, float) and math.isnan(value):
             return None
         return str(value) if isinstance(value, bool) else value
     if isinstance(value, (int, float, str)):
         return value
+    import pandas as pd
     if isinstance(value, pd.Timestamp):
         return None if pd.isna(value) else str(value)
     if isinstance(value, (list, tuple)):

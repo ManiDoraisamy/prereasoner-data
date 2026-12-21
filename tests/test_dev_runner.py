@@ -27,9 +27,10 @@ def _offline(event, args):
         raise RuntimeError("offline test")
 
 
-def _exercise(args, prior=()):
+def _exercise(args, prior=(), sqlite=(3, 46, 1)):
     """main() over two fake questions with every outside effect faked: (exit status, rows of each reference written,
-    printed output)."""
+    printed output). Its SQLite reports ``sqlite``, production's version unless a test asks for another, so the suite
+    does not depend on the host's (Python 3.11.0's Windows build carries 3.38.4, which the runner refuses)."""
     from regress import run_dev_decisions as dev
     from regress import run_public as public
 
@@ -46,6 +47,8 @@ def _exercise(args, prior=()):
         mock(dev.eval_sets, "use_vector_source", return_value=None)
         mock(dev.llm, "DECISIONS_TRANSPORT")
         mock(dev.llm, "QUERY_TRANSPORT")
+        mock(dev.sqlite3, "sqlite_version_info", new=tuple(sqlite))
+        mock(dev.sqlite3, "sqlite_version", new=".".join(map(str, sqlite)))
         mock(public, "check_gate", return_value="permitted")     # an engine revision the gate permits
         writer = mock(dev, "keep_reference")
         mock(Path, "read_text", return_value=saved)
@@ -559,6 +562,60 @@ def test_a_retry_is_counted_owed_and_offered_apart() -> None:
     print("  PASS  a retry is counted owed and offered apart")
 
 
+def test_a_replay_refuses_a_sqlite_that_sums_otherwise_than_production() -> None:
+    """SQLite before 3.43 adds SUM, TOTAL and AVG left to right: a checkout on Python 3.11.0's SQLite 3.38.4 missed 188
+    of 206 messy, WTQ and fresh dev questions on 2026-12-21, the counts saying nothing of why. The replay refuses such a
+    SQLite before it reads a question, naming both versions; on production's 3.46.1 it runs (contrast)."""
+    status, written, output = _exercise([], sqlite=(3, 38, 4))
+    assert isinstance(status, str) and "3.38.4" in status and "3.43.0" in status, f"a replay on SQLite 3.38.4 ran: {status!r}"
+    assert written == [], "nothing is kept"
+    status, written, output = _exercise([], sqlite=(3, 46, 1))
+    assert not (isinstance(status, str) and "SQLite" in status), f"a replay on SQLite 3.46.1 was refused: {status!r}"
+
+
+def test_a_databench_list_cell_is_written_from_its_plain_values() -> None:
+    """A parquet list cell comes as a numpy array. numpy 2 writes a number of it by its repr, np.int64(270815203), where
+    numpy 1.26.4, the locks' and the recordings', writes 270815203: a checkout on numpy 2 missed DataBench's 050_ING on
+    2026-12-21. The loader writes a list cell from its plain values, alike under both."""
+    import numpy as np
+    from regress import eval_sets
+
+    class Typed:            # a number whose repr names its type, as numpy 2's scalars' do
+        def __init__(self, value):
+            self.value = value
+
+        def __repr__(self):
+            return f"np.int64({self.value})"
+
+        def item(self):
+            return self.value
+
+    class Cell:             # a list cell as pyarrow hands it over: item() refuses more than one element
+        def __init__(self, values):
+            self.values = values
+
+        def item(self):
+            raise ValueError("can only convert an array of size 1 to a Python scalar")
+
+        def __iter__(self):
+            return iter([Typed(value) for value in self.values])
+
+        def tolist(self):
+            return list(self.values)
+
+    assert eval_sets._databench_cell(Cell([270815203, 340114249])) == "[270815203, 340114249]", \
+        eval_sets._databench_cell(Cell([270815203, 340114249]))
+    cells = {"[270815203, 340114249]": np.array([270815203, 340114249], dtype="int64"),
+             "[7, 255]": np.array([7, 255], dtype="uint8"),
+             "[0.1, nan, 1e+16, -0.0]": np.array([0.1, float("nan"), 1e16, -0.0]),
+             "['a', None, \"it's\"]": np.array(["a", None, "it's"], dtype=object),
+             "[]": np.array([], dtype="int64")}
+    for text, cell in cells.items():
+        assert eval_sets._databench_cell(cell) == text, (eval_sets._databench_cell(cell), text)
+        assert eval_sets._databench_cell(cell) == str(list(cell)), "as numpy 1.26.4 wrote it"
+    assert eval_sets._databench_cell(np.array([42], dtype="uint32")) == 42, "one element is read as the element (contrast)"
+
+
 TESTS = [
     test_keep_refuses_a_selection_of_the_set,
     test_a_set_of_no_question_is_no_reference,
@@ -576,6 +633,8 @@ TESTS = [
     test_an_edit_pair_tells_two_lines_of_one_column_apart,
     test_the_emitted_formula_is_recalculated_and_read_back,
     test_a_retry_is_counted_owed_and_offered_apart,
+    test_a_replay_refuses_a_sqlite_that_sums_otherwise_than_production,
+    test_a_databench_list_cell_is_written_from_its_plain_values,
 ]
 
 
