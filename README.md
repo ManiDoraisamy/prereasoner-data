@@ -47,8 +47,8 @@ What runs today:
 
 | Component | What it is | What it decides |
 |---|---|---|
-| Text vectors | Gemini Embedding 2 via Vertex AI by default. The separate bge-m3 bundle runs locally. | Which workbook terms resemble the question |
-| Column typing | The parser determines SQL types. The default bundle uses the Decisions API to propose knowledgebase types. The bge-m3 bundle includes a trained column classifier. | Which knowledgebase tables can join a column after the engine checks the values (`engine/kb_columns.py`) |
+| Text vectors | Option 1 (the default): Gemini Embedding 2 via Vertex AI. Option 2: stock bge-m3 in the engine's process. See [Two Options](#two-options). | Which workbook terms resemble the question |
+| Column typing | The parser determines SQL types. Option 1: the Decisions API names each column's knowledgebase type. Option 2: the typed column head names it. | Which knowledgebase tables can join a column after the engine checks the values (`engine/kb_columns.py`) |
 | Decisions path (own data) | The compiler reads each sheet. The engine builds closed questions and runs candidate programs. The Decisions API assigns probabilities to the options. | Which reading and result to show. The engine computes the answer's confidence mark. |
 | Retry (own data) | Gemini 4 Neon writes one SQLite query over the workbook, in the background, for an answer the choice holds very likely wrong or one the person retries; guarded, read-only, shown with its SQL | The answer to a question the decoder's programs did not read |
 | Program decoder and typed SQL | A deterministic decoder that builds the most probable programs of the reading, each lowered to a typed syntax tree over one table | The candidate queries themselves |
@@ -84,6 +84,73 @@ version pays that cost in three visible ways:
 The project is open source so that this vocabulary can grow the way the periodic table did, one
 type at a time. [docs/RESEARCH.md](docs/RESEARCH.md) gives the research position and its
 limits. [docs/MODEL_CARD.md](docs/MODEL_CARD.md) gives the exact models, artifacts, and metrics.
+
+## Two Options
+
+You choose where the engine reads meaning from with one deploy setting, `VECTORS`
+([engine/config.py](engine/config.py)). Everything else is the same in both: the sheet compiler, the
+decoder, the typed SQL, the four marks and the Gemini 4 Neon retry.
+
+| | Option 1 | Option 2 |
+|---|---|---|
+| `VECTORS` | `gemini-embedding-2` (the default) | `bge-m3` |
+| Text vectors | Gemini Embedding 2 on Vertex AI | Stock bge-m3, run by the engine on a CPU or a GPU |
+| A column's type and the keys between tables | The Decisions API names them | Our typed column head and key head name them. The Decisions API is asked only about a column the head leans to but does not name. |
+| Models of our own | None. The image installs no torch. | The typed column head (54 named types) and the key head |
+| Dependency lock | `requirements.lock.txt` | `requirements-bge-m3.lock.txt` (CPU) or `requirements-gpu.lock.txt` (CUDA) |
+| Runtime bundle | `python -m engine.fetch_weights` installs it | Its own bundle: the two heads and the knowledgebase's word vectors on bge-m3, written by `training/kb_tables/promote.py` |
+| Roadmap step | [Interpretable query](#2-interpretable-query-option-1) | [Interpretable data type](#3-interpretable-data-type-option-2) |
+
+Production runs Option 1. The bundle records which vectors it was built on. The engine refuses to
+start when `VECTORS` names other vectors.
+
+## Open Source Roadmap
+
+Each step below makes one more part of the reasoning interpretable. Under each step is its accuracy on
+500 HiTab test questions, asked of real report tables from Statistics Canada and the US National Science
+Foundation.
+
+Every step answers the same question: sales in France in US dollars. Your `orders.csv` has a `city`
+column but no `country` column. Its orders are Paris €840, Strasbourg €400 and Kehl €310. Kehl is a
+German town across the Rhine from Strasbourg. The right answer counts Paris and Strasbourg: €1,240, or
+$1,327.30 at the ECB's rate of €1 = $1.0704.
+
+| Step | Who decides what the columns hold | Who picks the SUM, the filter and the join | HiTab test |
+|---|---|---|---|
+| 1. LLM black box | The LLM, out of sight | The LLM, out of sight | Claude Opus 5.5: 78.0% right |
+| 2. Interpretable query (Option 1) | The Decisions API | The Decisions API, from options the engine lists | 84.2% right |
+| 3. Interpretable data type (Option 2) | Our named dimension model | The Decisions API, from options the engine lists | 84.2% right |
+| 4. Interpretable logic | Our named dimension model | Our named dimension engine | Planned |
+
+### 1. LLM black box
+
+An LLM reads Paris, Strasbourg and Kehl and picks which ones are in France from what it knows. You
+can't see how it counted Kehl or which exchange rate it used, so you have to trust that it knows. Only
+the answer comes out.
+
+### 2. Interpretable query (Option 1)
+
+Prereasoner turns your question into a SQL query you can read. The engine lists the options, such as
+SUM of `amount`, the country France and US dollars. The Decisions API reads your question and your
+columns and gives each option a probability. It writes no text and no SQL. Rules build the query from
+its picks, so the SQL shows you how your English was understood: "Sales" becomes `SUM(amount)`, "in
+France" becomes `country = 'France'` and "in US dollars" multiplies each amount by its USD rate.
+
+### 3. Interpretable data type (Option 2)
+
+In Option 1 the Decisions API still decides what each column holds, so it decides which cities are in
+France. In Option 2 our named dimension model takes that over. The typed column head types the `city`
+column as a place. The engine then looks up each city's country in the Wikidata-derived knowledgebase,
+where Kehl is in Germany. It joins the exchange rate, keeps the orders from France and converts each
+amount to US dollars. Each step is a sheet you can open: enriched, exchange rates, filtered and
+calculated.
+
+### 4. Interpretable logic (planned)
+
+Even with readable data types, the Decisions API still picks the SUM, the filter and the join. Next, our
+named dimension engine picks them too. Data types, joins, filters and functions such as SUM and AVERAGE
+all become named dimensions you can inspect: `city` becomes Country, then France; `amount` becomes USD,
+then SUM. Our own engine replaces the Decisions API completely.
 
 ## What Is Deterministic
 
