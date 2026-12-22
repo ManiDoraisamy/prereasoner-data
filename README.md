@@ -1,91 +1,70 @@
 # Prereasoner
 
-Prereasoner answers questions about your tables, and shows how it got each answer.
+Prereasoner answers questions about your spreadsheets and CSV files. It turns each question into a SQL query you
+can read, runs it on your data and shows you the query, the rows it used and how likely the answer is to be right.
 
-Large language models store what they know in thousands of unnamed dimensions. Nobody can say which
-of them holds "France". Prereasoner works the other way: its data is typed in SQL's own terms. A cell's
-type is an SQL type, a thing a column names is a row of a knowledgebase table (a user-defined type such
-as `city` or `country`), and a key is a PRIMARY or FOREIGN KEY. Facts come from
-[Wikidata](https://www.wikidata.org/) and other publisher releases stored in a database, not from model
-weights. The engine turns a question into a typed SQL query the
-database runs, so each step of an answer can be checked.
+An LLM stores what it knows in thousands of unnamed dimensions. Nobody can say which of them holds "France".
+Prereasoner keeps its knowledge where you can see it: in database tables built from
+[Wikidata](https://www.wikidata.org/), the European Central Bank and other public sources. When a question needs a
+fact your sheet doesn't have, such as a city's country, the query joins that table. You can open the rows it used.
 
 [Website](https://prereasoner.com/) | [Try it](https://chat.prereasoner.com/)
 
-## A Question The Sheet Cannot Answer On Its Own
+## An example
 
-The home-page workbook is an `orders.csv` file with a `city` column and an amount in each order's own
-currency. It has no `country` column. The question is:
+Your `orders.csv` has a `City` column and an `Amount` column in euros. It has no country column. You ask:
 
-> total amount in France in US dollars
+> sales in France in US dollars
 
-Plain SQL cannot filter by country, because the sheet has no country column. An LLM could guess that
-Paris is in France, but it reads that from unnamed dimensions you cannot inspect. Prereasoner does
-it as a join:
+The orders are Paris €840, Strasbourg €400 and Kehl €310. Kehl is a German town across the Rhine from Strasbourg.
+Prereasoner answers in five steps:
 
-1. Each `city` cell is resolved to a Wikidata entity (Paris → `Q90`) by exact lookup, with an
-   embedding search as a fallback. The matches are stored in a bridge table for the conversation.
-2. The bridge joins the `knowledgebase."city"` table on that ID, and the query keeps the rows whose
-   city is in France.
-3. Each amount joins the European Central Bank's published rate for its `(currency, date)` pair.
-4. The database computes `SUM(amount * rate_to_usd)`.
+1. **Read the sheet.** Each tab becomes a table. Each column gets a SQL type, such as `TEXT` for `City` and
+   `NUMERIC` for `Amount`.
+2. **Link the sheet to world data.** The `City` column is typed as a city. Each cell is matched by meaning to a city
+   in the knowledgebase, which knows that Strasbourg is in France and Kehl is in Germany. Each amount gets the
+   European Central Bank's exchange rate for its currency and date.
+3. **Read the question.** The engine lists what the question could mean: which column to add up, which rows to keep
+   and which currency to show. The Decisions API is a Gemini model that can only choose among the options it is
+   given. It returns a probability for each option. Here it picks the SUM of `Amount`, the country France and US
+   dollars.
+4. **Build and run the query.** Rules turn those picks into a typed SQL query. No model writes it. The query runs on
+   a private SQLite database made for this one request.
+5. **Show the work.** You get the answer, $1,327.30 at €1 = $1.0704, with its SQL. Each step is a sheet you can
+   open: enriched, exchange rates, filtered and calculated. Kehl is not in the filtered sheet.
 
-The answer comes with the SQL, the resolved entities, every intermediate table, and the source
-release the rates came from. If a city does not resolve, or a rate is missing for a date, the answer
-says so instead of guessing.
+If a city can't be matched or a rate is missing for a date, the answer says which rows it left out instead of
+guessing.
 
-## Datatypes In SQL's Terms
+**Exchange rates.** Each ECB rate covers the days until the next rate is published. A total or an average converts
+each row before it adds them up. If you upload your own exchange-rate table, it is used instead of the ECB's.
 
-Think of colour in CSS. `rgb(165, 42, 42)` describes brown with three dimensions that everyone has
-agreed to name. Prereasoner names data with the vocabulary SQL already agreed on. A cell's base type is
-an SQL type read by a parser (`INTEGER`, `NUMERIC`, `DATE`, `TIMESTAMP`, `BOOLEAN`, `TEXT`). A
-knowledgebase table such as `city` or `country` is a user-defined type, and Wikidata items are its rows.
-A cell that writes several values together ("Adair County, Kentucky") is a row type, and the keys between
-tables are PRIMARY and FOREIGN KEYs.
+### Every answer comes with a mark
 
-What runs today:
+The answer appears at once with one of four marks: very likely correct, likely correct, likely wrong or very likely
+wrong. The mark comes from the engine's own probability for the reading it chose. Click the mark to see why.
 
-| Component | What it is | What it decides |
-|---|---|---|
-| Text vectors | Option 1: Gemini Embedding 2. Option 2: bge-m3. See the [roadmap](#open-source-roadmap). | Which workbook terms resemble the question |
-| Column typing | The parser finds SQL types. Option 1: the Decisions API types each column. Option 2: our named dimension model types it. | Which knowledgebase tables can join a column after the engine checks the values (`engine/kb_columns.py`) |
-| Decisions path (own data) | The compiler reads each sheet. The engine builds closed questions and runs candidate programs. The Decisions API assigns probabilities to the options. | Which reading and result to show. The engine computes the answer's confidence mark. |
-| Retry (own data) | Gemini 4 Neon writes one SQLite query over the workbook, in the background, for an answer the choice holds very likely wrong or one the person retries; guarded, read-only, shown with its SQL | The answer to a question the decoder's programs did not read |
-| Program decoder and typed SQL | A deterministic decoder that builds the most probable programs of the reading, each lowered to a typed syntax tree over one table | The candidate queries themselves |
-| Execution | PostgreSQL, plus a generated Python program that mirrors the SQL for supported shapes | The numbers |
+An answer marked very likely wrong is retried in the background. Gemini 4 Neon writes one SQLite query over your
+tables. The query runs read-only and is shown to you. Its answer then takes the first answer's place. An answer
+marked likely wrong has a Retry button that does the same. Prereasoner asks you something only when the sheet
+can't answer the question.
 
-The decoder builds every own-data program from the reading, each candidate runs on your tables, and the
-choice weighs the ones that returned rows, per answer; no model writes those queries. The answer shows the
-query and how the question was read. Every answer appears at once with one of four marks, from the engine alone:
-very likely correct, likely correct, likely wrong or very likely wrong, by the choice's own probability of it. A
-click on the mark shows the reason. One marked very likely wrong is retried in the background while the question
-box stays open: Gemini 4 Neon writes one SQLite query over the workbook, and its answer, shown with its SQL, takes
-the first one's place in view.
+The retry is the only place where a model writes SQL.
 
-The optional chat service uses Gemini to make follow-up wording explicit and request engine operations.
-It sends schema metadata, bounded recent user questions and saved analysis questions. It sends no source
-rows, computed answer values or earlier assistant replies. One deterministic renderer presents engine
-results on both chat and direct-query surfaces. Explicit reference-table generation is a separate Gemini action.
+### Data typed in SQL's terms
 
-### The Cost Of Naming
+Think of colour in CSS. `rgb(165, 42, 42)` describes brown with three dimensions that everyone agreed to name.
+Prereasoner names data with the vocabulary SQL already agreed on:
 
-Named dimensions give up some of what a model could represent with unnamed ones. The current
-version pays that cost in three visible ways:
+- A cell's type is a SQL type found by a parser: `INTEGER`, `NUMERIC`, `DATE`, `TIMESTAMP`, `BOOLEAN` or `TEXT`.
+- A kind of thing, such as a city or a country, is a user-defined type. It is a knowledgebase table and the
+  Wikidata items are its rows.
+- A cell that holds several values, such as "Adair County, Kentucky", is a row type.
+- The links between tables are PRIMARY and FOREIGN KEYs.
 
-- **A closed set of types.** A column is one of six SQL types, or holds one of the knowledgebase's
-  entity tables. Much less is named than an LLM represents; a column whose values name a kind of thing
-  the knowledgebase has no table for joins nothing.
-- **A type needs data.** A user-defined type is a knowledgebase table, so a kind of thing with no public
-  data source yet has no type. Facts come from Wikidata, the ECB, GeoNames, IANA, CLDR, CDC, NLM and the
-  other releases listed in [docs/SOURCE_DATA.md](docs/SOURCE_DATA.md).
-- **Supported questions.** The program language represents operations over structured data,
-  including filters, aggregates, groups and ranks. See [the program definitions](engine/program/language.py).
+The project is open source so this vocabulary can grow the way the periodic table did, one type at a time.
 
-The project is open source so that this vocabulary can grow the way the periodic table did, one
-type at a time. [docs/RESEARCH.md](docs/RESEARCH.md) gives the research position and its
-limits. [docs/MODEL_CARD.md](docs/MODEL_CARD.md) gives the exact models, artifacts, and metrics.
-
-## Open Source Roadmap
+## Open source roadmap
 
 Each step below makes one more part of the reasoning interpretable. Under each step is its accuracy on 500 HiTab
 test questions, asked of real report tables from Statistics Canada and the US National Science Foundation.
@@ -107,7 +86,8 @@ Prereasoner turns your question into a SQL query you can read. The Decisions API
 columns, then picks from the options Prereasoner lists, such as SUM of amount, France and US dollars. Rules
 build the query from those picks, so the SQL shows you how your English was understood.
 
-This is Option 1, which runs in production. It is the default: `VECTORS=gemini-embedding-2`.
+This is Option 1. It runs in production and it is the default: `VECTORS=gemini-embedding-2`. Gemini Embedding 2
+supplies the text embeddings, so the engine runs no model of its own and needs no GPU.
 
 ### 3. Interpretable data type (Option 2)
 
@@ -118,8 +98,8 @@ dimension model takes that over. It types your city column as a place and looks 
 Wikidata, where Kehl is in Germany. Then it joins the exchange rate, keeps the orders from France and converts
 each amount to US dollars. Each step is a sheet you can open: enriched, exchange rates, filtered and calculated.
 
-This is Option 2: `VECTORS=bge-m3`. It runs bge-m3 and our model on your own CPU or GPU. Its model files are
-not published yet.
+This is Option 2: `VECTORS=bge-m3`. The engine runs the bge-m3 embedding model and our column-typing model on your
+own CPU or GPU. Their model files are not published yet.
 
 ### 4. Interpretable logic (planned)
 
@@ -127,32 +107,28 @@ Even with readable data types, the Decisions API still picks the SUM, the filter
 dimension engine picks them too. Data types, joins, filters and functions like SUM and AVERAGE all become named
 dimensions you can inspect. Our own engine replaces the Decisions API completely.
 
-## What Is Deterministic
+## What is deterministic
 
-With the same inputs, configuration, database snapshot and recorded model responses, the engine
-can replay the same calculation. Live responses can change the interpretation or ranking.
-[Accuracy Boundary](#accuracy-boundary) describes the limits.
+The same question gives the same answer when everything else is held fixed: the data, the settings, the database
+snapshot, the model files and the recorded model responses. A live call to the Decisions API can return different
+probabilities, so a live run can pick a different reading. [Accuracy and limits](#accuracy-and-limits) says what can
+still go wrong.
 
-The answer is computed by a deterministic program. The supported subset of query shapes compiles one
-immutable plan into both SQL and readable SQLAlchemy/Python, made of named `View` stages and operator
-calls. Small inputs run the Python; larger inputs run the SQL; a verification mode runs both and
-compares every stage. The workbook URL can choose with `?use=sql`, `?use=py`, or `?use=both`. The
-default `auto` policy uses Python up to 10,000 estimated input rows and SQL above that. Shapes outside
-the subset run as SQL; an explicit `py` or `both` request for them returns an error rather than a
-silent fallback. See [the execution contract](docs/DETERMINISTIC_EMITTERS.md).
+The calculation itself is a program, not a model. For the common query shapes, the engine writes the same plan twice:
+as SQL and as readable Python (SQLAlchemy), split into named steps. Inputs up to 10,000 rows run the Python. Larger
+inputs run the SQL. To choose, add `?use=sql`, `?use=py` or `?use=both` to the app's URL. `both` runs the two and
+compares every step. A shape the Python side doesn't support runs as SQL. Asking for `py` or `both` on such a shape
+returns an error instead of quietly running SQL. See [the execution contract](docs/DETERMINISTIC_EMITTERS.md).
 
-A conversation can keep several named analysis workbooks over the same tables. A refinement such as
-"in US dollars" adds a revision to the current workbook; a different question such as "top selling
-products" starts another. A follow-up that drops a filter ("now for Lyon" after "orders in Paris")
-also drops that word from the workbook's name. Each saved revision restores its exact SQL, rows,
-sources, and, where the shape is supported, the generated Python and its hashes.
+A conversation keeps one workbook for each line of analysis. A follow-up such as "in US dollars" adds a revision to
+the current workbook. A new question such as "top selling products" starts another workbook. Each revision keeps its
+SQL, rows, sources and Python (where the shape has Python), so you can reopen it exactly.
 
-## Start Here
+## Start here
 
-**Run a calculation without credentials.** Use Python 3.11 in a virtual environment and install
-the [test dependencies](docs/GETTING_STARTED.md#2-install). Paste the following into Python from
-the repository root. This example starts at the typed calculation, so it needs no model or database
-server. The workbook compiler reads the sheet and the engine checks the SQL and Python results.
+**Run a calculation without credentials.** Use Python 3.11 in a virtual environment and install the
+[test dependencies](docs/GETTING_STARTED.md#2-install). From the repository root, paste this into Python. It starts
+from a calculation that is already typed, so it needs no model and no database server.
 
 ```python
 from engine.program.catalog import Catalog
@@ -176,40 +152,48 @@ print(formula(total, tables))
 print(run_dual(total, tables).rows)
 ```
 
-The international flights carry **18** passengers. Changing the first 5 to 9 should give 22.
-Changing the domestic 50 should leave the total unchanged.
+It prints:
 
-**Full service setup.** `python -m engine.fetch_weights` downloads the public runtime bundle
-(about 470 MB, no account or token) and checks every file against the pinned hashes. See
-[runtime artifacts](engine/data/README.md), then [Install On A Local Machine](#install-on-a-local-machine).
+```text
+the total of Passengers on "Traffic" where Region is "Intl"
+=SUMIFS('Traffic'!B2:B6,'Traffic'!A2:A6,"Intl")
+(('18',),)
+```
 
-The [documentation map](docs/README.md) shows what runs today, what is opt-in, and what is planned.
-The core path for a new contributor:
+The first line is how the question was read. The second is the same calculation as a spreadsheet formula. The third
+is the result: the international flights carry 18 passengers. `run_dual` runs the SQL and the Python and checks
+that they agree. Change the first 5 to 9 and the result is 22. Change the domestic 50 and it stays 18.
 
-1. [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md) - install, run the public-checkout tests, find the code.
-2. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) - follow a request from upload to result.
-3. [docs/PROMPT_TO_SQL.md](docs/PROMPT_TO_SQL.md) - follow one question to its typed query.
-4. [docs/DETERMINISTIC_EMITTERS.md](docs/DETERMINISTIC_EMITTERS.md) - the matching SQL and Python programs.
-5. [docs/TESTING.md](docs/TESTING.md) - choose the right test for a change.
-6. [CONTRIBUTING.md](CONTRIBUTING.md) - change discipline and pull-request evidence.
+**Run the full service.** `python -m engine.fetch_weights` downloads the public runtime files (about 470 MB, no
+account or token) and checks each one against its pinned hash. See [runtime artifacts](engine/data/README.md), then
+[Install on a local machine](#install-on-a-local-machine).
 
-## Deploy To Google Cloud
+The [documentation map](docs/README.md) says what runs today, what is opt-in and what is planned. Read these in
+order:
 
-One click, into your own Google Cloud project. It deploys the engine and chat services to Cloud Run,
-publishes the UI to Firebase Hosting, and loads the world database from a versioned seed.
+1. [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md): install, run the tests and find your way around the code.
+2. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): follow a request from upload to answer.
+3. [docs/PROMPT_TO_SQL.md](docs/PROMPT_TO_SQL.md): follow one question to its query.
+4. [docs/DETERMINISTIC_EMITTERS.md](docs/DETERMINISTIC_EMITTERS.md): how one plan becomes both SQL and Python.
+5. [docs/TESTING.md](docs/TESTING.md): which test to run for a change.
+6. [CONTRIBUTING.md](CONTRIBUTING.md): how to make a change and what a pull request must show.
+
+## Deploy to Google Cloud
+
+One click deploys Prereasoner into your own Google Cloud project: the engine and chat services on Cloud Run, the
+web app on Firebase Hosting and the world database from a versioned seed.
 
 [![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2FManiDoraisamy%2Fprereasoner-data&cloudshell_git_branch=v0.2.23&cloudshell_tutorial=deploy%2Fgcp%2Fcloudshell-tutorial.md&cloudshell_workspace=.&show=terminal)
 
-**Nothing to configure afterwards.** Sign-in is set up for you, chat runs on Vertex AI Gemini
-through the service account, and the deployment creates the engine's Gemini API key in Secret Manager
-itself: no keys to enter, no console steps. You supply a Google login, a project, and a billing account.
+You need a Google login, a project and a billing account. There is nothing to configure afterwards. Sign-in is set
+up for you. Chat uses Gemini on Vertex AI through the service account. The deployment creates the engine's Gemini
+API key itself and keeps it in Secret Manager.
 
-It takes about 30 minutes and costs roughly **$90/month** while it runs, almost all of it Cloud SQL.
+It takes about 30 minutes. It costs about **$90 a month** while it runs, almost all of it for Cloud SQL.
 
-The button installs the last release whose guided install passed its launch test
-([docs/COMMUNITY_LAUNCH_TEST.md](docs/COMMUNITY_LAUNCH_TEST.md)), `v0.2.23`. That release predates the
-design this README describes: its own README at the tag says what it runs. The button moves to the
-current release once that release passes the same test.
+The button installs `v0.2.23`, the last release that passed the [install test](docs/COMMUNITY_LAUNCH_TEST.md). It is
+older than the code this README describes. Its own README, at that tag, says what it runs. The button moves to a
+newer release once that release passes the same test.
 
 To remove it:
 
@@ -217,93 +201,79 @@ To remove it:
 bash deploy/gcp/deploy.sh --project <PROJECT_ID> --destroy
 ```
 
-[Deployment contract](deploy/gcp/README.md) (cost, teardown, how sign-in works) ·
-[Release gate](docs/COMMUNITY_LAUNCH_TEST.md) ·
-[Local dev setup](#install-on-a-local-machine) (contributors; Docker Compose and a Google Cloud project)
+[Deployment details](deploy/gcp/README.md) (cost, removal and sign-in) ·
+[Install test](docs/COMMUNITY_LAUNCH_TEST.md) ·
+[Local setup](#install-on-a-local-machine) (for contributors: Docker Compose and a Google Cloud project)
 
-## How A Request Works
+## How a request moves through the code
 
 ```text
-browser, chat service, or MCP client
+browser, chat service, Sheets add-on or MCP client
         |
-        | tables + question + authenticated conversation
+        | tables + question (+ conversation)
         v
-engine/server.py                 HTTP/auth/request adapter
-        |
-        +--> engine/request_validation.py
-        |                       canonical table names and bounded request shapes
-        |
-        +--> engine/master.py    validates and selects relevant private references
-        |
+engine/server.py        sign-in, request checks and the saved reference tables
+        |               that connect to the request (engine/master.py)
         v
-engine/knowledge.py              one serving entry point
-        |
-        +--> own-data path: the Decisions API answers closed questions over options
-        |       the engine built, the decoder builds programs (typed ASTs), the verifier
-        |       runs them, one choice per answer: served at once with one of four marks;
-        |       one very likely wrong is retried in the background by a written query
-        |       (engine/retry.py, Gemini 4 Neon)
-        |       engine/tables.py (select_query), engine/program/, engine/sheet/,
-        |       engine/sql_ast.py, over the workbook the request's links connect
-        |       (a place's country, a city's population, an amount in another currency:
-        |       engine/knowledge_bridges.py, engine/knowledge_query.py)
+engine/knowledge.py     the one entry point: links the tables to world data
+        |               (engine/knowledge_bridges.py, engine/kb_columns.py)
         v
-supported shared-plan subset: bounded Python/SQL execution and optional parity
-other shapes: SQL execution; explicit Python/verification rejects the fallback
+engine/tables.py        reads each tab (engine/sheet/), lists what the question could
+        |               mean, lets the Decisions API pick (engine/program/, engine/llm.py)
+        |               and builds the typed SQL (engine/sql_ast.py)
+        v
+engine/prepared.py      runs it on the request's private SQLite database
         |
         v
-engine/provenance.py + inspectable trace
+response                answer, SQL, step sheets, sources (engine/provenance.py) and mark
+
+an answer marked very likely wrong: engine/retry.py retries it in the background
 ```
 
-The planner sees uploaded tables and selected reference tables in the same typed format.
-`engine.relations` owns the relationship graph: `discover_fks` infers edges from request data, and
-`relate(..., explicit_fks=...)` validates trusted edges from reference enrichment. Client payloads
-cannot declare trusted edges. Public world joins are separate because they need entity-to-QID
-grounding.
+The keys between your tables are found from the data (`engine/relations.py`). A client can't declare its own keys.
 
-## Data And Isolation
+## Where data is kept
 
-One PostgreSQL database contains:
+PostgreSQL holds what lasts between requests:
 
-| Scope | Schema | Purpose |
-|---|---|---|
-| Curated shared serving projections | `knowledgebase`; `public.settlement` | Resolver index, taxonomy, Wikidata-derived entity and place tables, and the release-labelled ECB daily exchange-rate projection. These are derived runtime schemas, not source owners |
-| Synchronized reference sources | `iana`, `cldr`, `google_libphonenumber`, `geonames`, `ecb`, `ec_tedb`, `nager_date`, `cdc`, `nlm_cde` | Immutable or bounded source snapshots. See `docs/SOURCE_DATA.md` |
-| Conversation | `c_<32hex>` | Uploaded tables and world-resolution bridges for one authorized conversation |
-| Application | `chat` | Conversation ownership, working-table manifests, named analyses, and immutable workbook revisions |
-| User | `m_<md5(sub)>` | Private reference tables such as product-to-category or SKU-to-region |
+| Data | Schema |
+|---|---|
+| The knowledgebase: tables built from Wikidata, ECB exchange rates and other public sources ([docs/SOURCE_DATA.md](docs/SOURCE_DATA.md)) | `knowledgebase` and one schema for each source |
+| Conversations, saved analyses and their revisions | `chat` |
+| Your private reference tables, such as product to category | `m_<hash of your user id>` |
 
-The Google subject is verified server-side, and a conversation id is ownership-checked before it can
-name a schema. A saved reference is never placed blindly on `search_path`: `engine.master.relevant_tables`
-loads only references connected to the request by the foreign-key graph, and copies those bounded
-rows into the planner's table set.
+Each question runs on its own private SQLite database. It holds your tables, the knowledgebase rows they can reach
+and the matches between them. It is built when the request starts and closed when it ends, so one question never
+waits for another.
 
-A reference table's first column is a non-empty, unique key; the other columns are attributes. The
-browser saves changed references before a query, and the query stops if that save fails.
+- Sign-in is checked on the server. A conversation can only be opened by the person who owns it.
+- A saved reference table joins a question only when a key connects it to the request's tables. Its first column
+  must be a unique key with no empty cells.
+- The browser saves changed reference tables before it sends a query. If that save fails, the query stops.
+- Each result column comes with its sources: the columns it was computed from and the release of each public source
+  it used.
+- Each user can keep 1,000 conversations and 1 GiB of saved data. A browser snapshot can be up to 1 MiB and an
+  analysis snapshot up to 32 MiB. A daily job deletes a conversation after 90 days without use.
+- [PRIVACY.md](PRIVACY.md) lists what each Gemini call receives.
 
-Storage is bounded and expires by inactivity: by default 1,000 conversations and 1 GiB of saved
-state per user, 1 MiB per browser snapshot, 32 MiB per analysis snapshot, and 90 days of inactivity. A daily job
-removes expired conversation schemas and traces.
+## Install on a local machine
 
-The browser does not guess provenance from column names. The server returns one
-`column_provenance` record per result column, with its operands and the publisher release IDs used.
+You run the engine, the chat service and PostgreSQL with Docker Compose. Prereasoner always uses Gemini, so you need
+a Google Cloud project:
 
-## Install On A Local Machine
+- Chat and reference generation use Gemini on Vertex AI with your application-default credentials
+  (`gcloud auth application-default login`).
+- The engine's Decisions API calls use a Gemini API key.
 
-The full local installation runs the engine, the chat service, and PostgreSQL through Docker
-Compose. Gemini is always on: chat and reference generation use Vertex AI in a Google Cloud project with
-your application-default credentials (`gcloud auth application-default login`), and the engine's own-data
-closed choices use the Gemini Developer API's Decisions endpoint with an API key. Set
-`GOOGLE_CLOUD_PROJECT` and `GOOGLE_API_KEY` in the local `.env` file. The hermetic tests need neither.
+Put `GOOGLE_CLOUD_PROJECT` and `GOOGLE_API_KEY` in your `.env` file. The offline tests need neither.
 
 Requirements:
 
-- Python 3.11 (the supported local, CI, and container runtime)
-- PostgreSQL 16 with `vector` and `pg_trgm`, or Docker
-- runtime model artifacts in `engine/data/`
+- Python 3.11, the version used locally, in CI and in the container
+- PostgreSQL 16 with `vector` and `pg_trgm` (Docker Compose runs one for you)
+- the runtime files in `engine/data/`
 
-For planner, routing, enrichment, sync-parser, and migration work, the public CI dependencies are
-enough:
+**Tests only.** For work on the planner, enrichment, source sync or migrations, the CI dependencies are enough:
 
 ```powershell
 python -m venv .venv
@@ -315,9 +285,8 @@ $env:RUN_ORCHESTRATOR_TESTS = "0"
 python -m tests.run_all
 ```
 
-The full service needs the runtime bundle ([engine/data/README.md](engine/data/README.md)) and
-Docker Compose. Fetch the bundle, then seed the database before asking a question that needs
-world facts:
+**Full service.** Fetch the runtime files ([engine/data/README.md](engine/data/README.md)), seed the database, then
+start everything:
 
 ```powershell
 Copy-Item .env.example .env
@@ -329,23 +298,11 @@ docker compose --profile seed run --rm seed
 docker compose up --build
 ```
 
-Open the local UI at `http://localhost:8090`.
+Open the app at `http://localhost:8090`. On Windows, before you start Compose, set `GCLOUD_CONFIG_DIR` in `.env` to
+the path that `Join-Path $env:APPDATA gcloud` prints in PowerShell.
 
-The default image uses Gemini Embedding 2. On Windows, set `GCLOUD_CONFIG_DIR` in `.env` to
-the absolute path printed by `Join-Path $env:APPDATA gcloud` in PowerShell before starting Compose.
-
-The guided Google Cloud deployment uses Vertex AI Gemini through its service account, and Terraform
-creates the engine's Gemini Developer API key and keeps it in Secret Manager; it does not ask for a key.
-
-Currency conversion uses the synchronized ECB release through the daily
-`knowledgebase.exchange_rate` projection. Each published rate covers the following calendar days
-until the next one, keeps its true ECB business date, joins each dated row on `(currency, date)`, and
-reports the source release. A total or an average is converted row by row
-(`SUM` or `AVG` of `amount * rate_to_target`). An uploaded rate table takes precedence, as the
-user's own data.
-
-Docker Compose exposes the engine on `http://localhost:8080` with the test-only principal
-`localdev`. Once it is healthy:
+The engine listens on `http://localhost:8080` and accepts a test-only user, `localdev`. Once it is up, ask it a
+question:
 
 ```powershell
 $body = @{
@@ -356,13 +313,12 @@ Invoke-RestMethod http://localhost:8080/api/reason -Method Post `
   -Headers @{Authorization="Bearer dev"} -ContentType application/json -Body $body
 ```
 
-The expected total is **100**. Inspect the returned calculation and source rows.
-For native Python, the Firebase emulator, and database seeding, see
-[docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
+The answer should be **100**. The response also holds the calculation and the source rows. For native Python, the
+Firebase emulator and database seeding, see [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
 
 ## Tests
 
-Fast checks that need neither weights nor Postgres:
+These run without model files or PostgreSQL:
 
 ```powershell
 python -m tests.test_answer
@@ -384,56 +340,65 @@ python -m ruff check engine db deploy training tests orchestrator mcp_server reg
 python -m compileall -q engine db deploy training tests orchestrator mcp_server regress spider world_eval
 ```
 
-The repository-wide runner runs the hermetic suites, then the live suites whose prerequisites are
-present:
+To run everything:
 
 ```powershell
 python -m tests.run_all
 ```
 
-A skipped live suite is reported as a skip, not as a pass. Every demo workbook under
-`web/public/dataset/` ships a `prompt.txt` and an `eval.txt` of follow-up questions with expected
-answers derived from the CSV files; `python -m tests.test_datasets` runs them against a live database.
+It runs the offline suites first, then each live suite whose database or keys are present. A live suite that can't
+run is reported as skipped, not as passed.
 
-## Repository Map
+Each demo workbook in `web/public/dataset/` has a `prompt.txt` and an `eval.txt`: follow-up questions with answers
+worked out from the CSV files. `python -m tests.test_datasets` runs them against a live database.
 
-| Path | Owner |
+## Repository map
+
+| Path | What it holds |
 |---|---|
-| `engine/` | Runtime typing, planning, grounding, execution, auth, conversations, and references |
-| `engine/enrichment/` | Deterministic intent, source policy, request-local reference materialization, and replay manifests |
-| `web/` | Workbook UI, Firebase Hosting configuration, demo datasets, and browser tests |
-| `orchestrator/` | Optional chat service; it presents engine results and does not write numbers |
-| `mcp_server/` | MCP adapter over the same engine API |
-| `sheets-addon/`, `excel-addon/` | Google Sheets and Excel add-ons; they call the hosted chat service |
-| `db/` | PostgreSQL schema, source synchronization, migrations, and grants |
-| `training/` | Model training and calibration (the encoder, the typed column head, the key head, the sheet compiler) and the training-data factory; never imported by serving |
-| `tests/` | Hermetic and live integration suites |
-| `spider/` | Serving-faithful Spider evaluation and recorded results |
-| `docs/` | Architecture, developer guides, testing, research, and training |
+| `engine/` | The engine: reading sheets, linking world data, building and running queries, sign-in, conversations and reference tables |
+| `engine/enrichment/` | Rules for reading public reference sources: which release to use, how to look up keys and what each license allows |
+| `web/` | The web app, its demo datasets and its browser tests |
+| `orchestrator/` | The optional chat service. It calls the engine and never computes numbers itself. |
+| `mcp_server/` | An MCP server over the same engine API |
+| `sheets-addon/`, `excel-addon/` | The Google Sheets and Excel add-ons. They call the hosted chat service. |
+| `db/` | The PostgreSQL schema, its migrations and the jobs that sync public sources |
+| `training/` | Training for our own models, such as the column-typing model (`training/kb_tables/`), the key model (`training/keys/`) and the answer marks (`training/marks/`). Serving never imports it. |
+| `tests/` | Offline and live test suites |
+| `regress/` | Evaluation sets and benchmark runners |
+| `spider/` | Spider benchmark runs through the served path and their recorded results |
+| `docs/` | Architecture, guides, testing, research and training |
 
-## Accuracy Boundary
+## Accuracy and limits
 
-Determinism does not remove ambiguity, misread questions, shapes the readings form cannot hold,
-ranking errors, missing world data, or wrong relationship inference. Accuracy work is split into
-measured stages: routing, table selection, candidate-pool recall, top-1 ranking, refusal, execution,
-and evaluation.
+A deterministic answer can still be wrong. That happens when:
 
-Every answer the engine decides is a program its decoder built; no model writes that SQL. The engine never asks
-back for its own uncertainty. An answer it is unsure of is served with a warning mark, and one it holds most likely
-wrong is retried: Gemini 4 Neon writes one SQLite query over the workbook (`engine/retry.py`), guarded, run
-read-only and shown with its SQL. A click on a mark shows the reason and a Retry. The person is asked only when the
-retry finds the sheet does not hold what the question asks. See the [benchmark counts and
-retry definitions](docs/TESTING.md#reading-the-benchmark-results) for each evaluation set.
-Historical results, including Spider, are in
-[spider/results/RESULTS.md](spider/results/RESULTS.md); the program language reads a table and the columns its
-keys and knowledgebase links reach, so a Spider question that needs a many-to-many join or a set operation is
-answered by the retry or marked.
-`gold_tables` results are an oracle ablation, not a Spider comparison. See
-[docs/SQL_AST.md](docs/SQL_AST.md).
+- the question is ambiguous or the engine reads it wrong;
+- the right query has a shape the engine can't build;
+- the knowledgebase lacks the fact, such as a city it has no row for;
+- a key between your tables is found wrong.
+
+The engine can build these kinds of answers: the values on matching rows; a total, average, minimum, maximum, count,
+median or standard deviation; the top row or group; the difference or ratio of two numbers; a yes or no check; and a
+figure for each group. A question that needs a many-to-many join or a set operation such as `UNION` goes to the
+retry or gets a warning mark. See [the program definitions](engine/program/language.py).
+
+Typing has limits too:
+
+- A column links to world data only when the knowledgebase has a table for what it holds. A column of things it has
+  no table for links to nothing.
+- A type needs public data. A kind of thing with no public source has no table yet. The sources are listed in
+  [docs/SOURCE_DATA.md](docs/SOURCE_DATA.md).
+
+The [benchmark counts and retry definitions](docs/TESTING.md#reading-the-benchmark-results) explain each evaluation
+set. Past results, Spider included, are in [spider/results/RESULTS.md](spider/results/RESULTS.md). Spider results
+labelled `gold_tables` were given the right tables up front, so they can't be compared with other Spider systems
+(see [docs/SQL_AST.md](docs/SQL_AST.md)). [docs/RESEARCH.md](docs/RESEARCH.md) gives the research position and its
+limits. [docs/MODEL_CARD.md](docs/MODEL_CARD.md) lists the exact models, files and metrics.
 
 ## License
 
-[GNU AGPL-3.0-only](LICENSE). You may use, change and share Prereasoner, keeping its copyright and license
-notices. If you share a changed copy, or run one as a service that other people use over a network, you must offer
-them its source code under the same license. Models, knowledge data, and dependencies keep their upstream terms; see
+[GNU AGPL-3.0-only](LICENSE). You may use, change and share Prereasoner if you keep its copyright and license
+notices. If you share a changed copy or run one as a service that other people use over a network, you must offer
+them its source code under the same license. Models, knowledge data and dependencies keep their own licenses; see
 [THIRD_PARTY.md](THIRD_PARTY.md). Citation metadata is in [CITATION.cff](CITATION.cff).
