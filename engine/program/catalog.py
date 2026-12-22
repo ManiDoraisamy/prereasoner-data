@@ -5,6 +5,7 @@ so no second reading of a cell exists. Everything here is computed once per work
 """
 from __future__ import annotations
 
+import ast
 import hashlib
 from functools import cached_property
 
@@ -22,7 +23,22 @@ KIND_NOTES = "notes"
 SECTION_NAME = SECTION_MARK      # the band column's shown name: a sign, not a word a question could hold
 PROSE_WORDS = 5         # a text column of prose: half its cells hold at least this many words
 PROSE_LINES = 5         # ... over at least this many filled text cells
+LIST_SHARE = 0.1        # a column written as lists: at least this share of its filled text cells, and PROSE_LINES of them, are lists
 
+
+
+def list_items(text: str) -> tuple[str, ...] | None:
+    """The items of a cell written as a list of names or numbers ("['Politics', 'Economy']", '["a"]', "[]": none), as
+    Python or JSON writes one, each as its text; None for any other text (an interval "[4-6]" is no list)."""
+    if len(text) < 2 or text[0] != "[" or text[-1] != "]":
+        return None
+    try:
+        value = ast.literal_eval(text)
+    except (ValueError, SyntaxError, TypeError, MemoryError, RecursionError):
+        return None
+    if not isinstance(value, list) or not all(isinstance(item, (str, int, float)) and not isinstance(item, bool) for item in value):
+        return None
+    return tuple(" ".join(str(item).split()) for item in value)
 
 
 class CatalogTable:
@@ -235,21 +251,74 @@ class CatalogTable:
     @cached_property
     def prose_columns(self) -> tuple[int, ...]:
         """Text columns of prose: at least PROSE_LINES filled text cells, half of them PROSE_WORDS words or more (a post,
-        a review, a comment). Their words are a number a question can rank or add ("the longest post")."""
+        a review, a comment), and the columns written as lists (list_columns). Their words, or a list's items, are a
+        number a question can rank or add ("the longest post", "the article with the most keywords")."""
         out = []
+        lists = set(self.list_columns)
         for position, column in enumerate(self.table.columns):
             if column.kind == V_NUMBER:
                 continue
             counts = sorted(len(text.split()) for text, number in zip(self.texts[position], self.numbers[position]) if text is not None and number is None)
-            if len(counts) >= PROSE_LINES and counts[len(counts) // 2] >= PROSE_WORDS:
+            if position in lists or (len(counts) >= PROSE_LINES and counts[len(counts) // 2] >= PROSE_WORDS):
+                out.append(position)
+        return tuple(out)
+
+    @cached_property
+    def list_columns(self) -> tuple[int, ...]:
+        """Text columns written as lists: at least PROSE_LINES of their filled text cells, and LIST_SHARE of them, a list
+        (list_items: "['Politics', 'Economy']", "[]"). A cell's number is its items, not its words: "the highest number
+        of keywords associated with a single article" read the words of NYTimes' keyword lists (DataBench's find set,
+        2026-12-14). A cell written otherwise in such a column is one item: a list of one is exported as its item, so a
+        column of mostly single values holds few written lists ("[]" in 37% of Professionals' General Segments and no
+        other list; two names or more in 18% of Predict's artists)."""
+        out = []
+        for position, column in enumerate(self.table.columns):
+            if column.kind == V_NUMBER:
+                continue
+            cells = [text for text, number in zip(self.texts[position], self.numbers[position]) if text is not None and number is None]
+            lists = sum(list_items(text) is not None for text in cells)
+            if lists >= PROSE_LINES and lists >= LIST_SHARE * len(cells):
                 out.append(position)
         return tuple(out)
 
     @cached_property
     def word_counts(self) -> dict[int, list[float | None]]:
-        """Each prose column's cells as their number of words (texts are stored with spaces cleaned); None for a blank or a figure."""
-        return {position: [None if text is None or number is not None else float(len(text.split())) for text, number in zip(self.texts[position], self.numbers[position])]
+        """Each prose column's cells as their number of words (texts are stored with spaces cleaned), and each list
+        column's as its items; None for a blank or a figure."""
+        lists = set(self.list_columns)
+
+        def count(position: int, i: int, text: str) -> float:
+            return float(len(self.items(position)[i])) if position in lists else float(len(text.split()))
+        return {position: [None if text is None or number is not None else count(position, i, text) for i, (text, number) in enumerate(zip(self.texts[position], self.numbers[position]))]
                 for position in self.prose_columns}
+
+    @cached_property
+    def character_counts(self) -> dict[int, list[float | None]]:
+        """Each prose column's cells, lists aside, as their number of characters (texts are stored with spaces
+        cleaned); None for a blank or a figure."""
+        lists = set(self.list_columns)
+        return {position: [None if text is None or number is not None else float(len(text)) for text, number in zip(self.texts[position], self.numbers[position])]
+                for position in self.prose_columns if position not in lists}
+
+    def characters(self, position: int) -> list[float | None]:
+        return self.character_counts[position]
+
+    def counted(self, position: int, characters: bool) -> list[float | None]:
+        """A Words measure's numbers per line: characters, or words (a list's items)."""
+        return self.characters(position) if characters else self.words(position)
+
+    def items(self, position: int) -> list[tuple[str, ...] | None]:
+        """A list column's cells as their items (list_items), a cell written otherwise one item, its text; None for a
+        blank or a figure. Each item is a value a question can count lines by ("the most mentioned user", Rank.items) or
+        count apart ("how many unique speakers", Agg.items)."""
+        if position not in self._item_cells:
+            self._item_cells[position] = [None if text is None or number is not None else (listed if (listed := list_items(text)) is not None else (text,))
+                                          for text, number in zip(self.texts[position], self.numbers[position])]
+        return self._item_cells[position]
+
+    @cached_property
+    def _item_cells(self) -> dict[int, list[tuple[str, ...] | None]]:
+        return {}
 
     def words(self, position: int) -> list[float | None]:
         return self.word_counts[position]

@@ -13,6 +13,7 @@ harness. Scores are in 0..1.
 """
 from __future__ import annotations
 
+import math
 import re
 
 from engine.program.catalog import Catalog
@@ -22,7 +23,8 @@ from engine.program.language import Col, PeriodSpan, TOGETHER, peers_name
 from engine.program.names import (SLOT_CALC_LEFT, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_FILTER, SLOT_KEY, SLOT_LINE, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD,
                                   SLOT_SECTION, SLOT_SHOWN, SLOT_TABLE, SLOT_VALUE, coordinate)
 from engine.program.scoring import Reading
-from engine.program.semantics import DURATION, duration_seconds, exact_wins, fold, number_text, stated_number
+from engine.program.semantics import DURATION, bands_name, duration_seconds, exact_wins, fold, number_text, stated_number
+from engine.program.names import SLOT_BANDS
 from engine.sheet.names import P_DAY, P_MONTH, P_RANGE, P_YEAR
 from engine.sheet.values import parse_period
 
@@ -110,6 +112,27 @@ def _numbers(low: str, out: dict[str, float]) -> None:
         out[coordinate(SLOT_NUMBER, number_text(value))] = NUMBER_ALONE
         if text.endswith("%"):
             out[coordinate(SLOT_NUMBER, number_text(value * 100))] = NUMBER_ALONE / 2
+
+
+_BAND = re.compile(r"(?<![\w.,/:+-])(\d+(?:\.\d+)?)\s?[-\u2013]\s?(\d+(?:\.\d+)?)(?![\w/:+-]|[.,]\d)")
+_BAND_OPEN = re.compile(r"(?<![\w.,/:+-])(\d+(?:\.\d+)?)\s?\+(?![\w+])")
+BANDS_STATED = 1.0     # ranges the question writes out: as sure as a word of the sheet's it names
+
+
+def _bands(low: str, out: dict[str, float]) -> None:
+    """The ranges a question states for a number's groups: "(0-18, 18-30, 30-50, 50+)", in any order. Two ranges or
+    more, each from a lower number to a higher, each beginning where the one before it ends, and after them an open
+    range that begins where the last ends, if the question writes one. A date's digits and years state none, and one
+    range alone is a condition (a number between two), not groups."""
+    taken = [match.span() for match in (*_DATE_FORMS.finditer(low), *_YEAR.finditer(low), *YEARS_FROM.finditer(low), *_year_runs(low))]
+    free = lambda match: not any(start <= match.start() < end for start, end in taken)     # noqa: E731
+    closed = sorted({(float(match.group(1)), float(match.group(2))) for match in _BAND.finditer(low) if free(match)})
+    if len(closed) < 2 or any(low_end >= high_end for low_end, high_end in closed) or any(before[1] != after[0] for before, after in zip(closed, closed[1:])):
+        return
+    edges = [closed[0][0], *(high_end for _, high_end in closed)]
+    if any(float(match.group(1)) == edges[-1] for match in _BAND_OPEN.finditer(low) if free(match)):
+        edges.append(math.inf)
+    out[coordinate(SLOT_BANDS, bands_name(tuple(edges)))] = BANDS_STATED
 
 
 def _common_values(index: TableIndex) -> frozenset[str]:
@@ -280,6 +303,7 @@ def read_question(question: str, catalog: Catalog, decoder: Decoder) -> Reading:
     out: dict[str, float] = {coordinate(SLOT_SHOWN, TOGETHER, count): -SHOWN_MORE * (count - 1) for count in (2, 3)}
     _periods(low, out)
     _numbers(low, out)
+    _bands(low, out)
     periods = any(name.startswith(f"{SLOT_PERIOD}:") for name in out)
     numbers = any(name.startswith(f"{SLOT_NUMBER}:") for name in out)
     for table in catalog.tables:

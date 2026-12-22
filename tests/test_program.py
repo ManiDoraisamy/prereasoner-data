@@ -1797,6 +1797,254 @@ def test_a_column_of_prose_is_measured_by_its_words():
     assert names_table.prose_columns == ()
 
 
+
+def test_a_column_of_prose_is_measured_by_its_characters():
+    """DataBench's find set, NYTimes/18 ("Enumerate the lengths of the headlines of the top 5 articles with the longest
+    headlines": 96, 96, 95, 95 and 95 characters) and /12: a headline's length is its characters, and no candidate read
+    them (only words were built). A prose column, lists aside, is also a measure by its number of characters, the same
+    in the typed SQL and the dual emitter; it reads as "the number of characters of", has a LEN formula, and the decoder
+    builds it beside the words wherever it builds the words, the words first, for the choice to read which is meant."""
+    rows = [*POSTS, ["gu", "reply", "unbelievably extraordinary circumstances notwithstanding everything", 5.0]]
+    catalog, table, tables = _setup(rows)
+    author, text = Col(table.id, 0), Col(table.id, 2)
+    characters, words = Words(text, characters=True), Words(text)
+    assert set(table.character_counts) == {2}, table.character_counts
+    assert _answer(Agg(MAX, characters, table.id), tables) == ((67.0,),)
+    assert _answer(Agg(MAX, words, table.id), tables) == ((11.0,),), "the same column by its words"
+    assert _answer(Rank(ENTITY_LINE, table.id, HIGHEST, (), characters, (author,)), tables) == (("gu", 67.0),)
+    assert [row[0] for row in _answer(Rank(ENTITY_LINE, table.id, LOWEST, (), characters, (author,), count=2), tables)] == ["bo", "fa"]
+    assert read_as(Agg(MAX, characters, table.id), catalog) == "the highest of the number of characters of Text on \"Sheet1\"", read_as(Agg(MAX, characters, table.id), catalog)
+    written = formula(Agg(MAX, characters, table.id), tables)
+    assert "LEN(" in written and "TRIM(" not in written, written
+    by_words = Rank(ENTITY_LINE, table.id, HIGHEST, (), words, (author,))
+    asked = Reading({name: 1.0 for name in coordinates(by_words, catalog.column_kind)})
+    built = [scored.program for scored in Decoder(catalog).decode(asked, k=50).programs]
+    assert built[0] == by_words and Rank(ENTITY_LINE, table.id, HIGHEST, (), characters, (author,)) in built, built[:4]
+    # negative: a column of lists counts its items and has no characters; a reading that names no prose measure builds neither
+    listed = _setup([["Headline", "Keywords"], *[[f"a headline of six words {at}", f"['k{at}', 'x']"] for at in range(6)]])[1]
+    assert listed.list_columns == (1,) and set(listed.character_counts) == {0}, listed.character_counts
+    likes_read = Reading({name: 1.0 for name in coordinates(Rank(ENTITY_LINE, table.id, HIGHEST, (), Col(table.id, 3), (author,)), catalog.column_kind)})
+    assert not any(isinstance(getattr(scored.program, "measure", None), Words) for scored in Decoder(catalog).decode(likes_read, k=200).programs)
+
+ARTICLES = [["Headline", "Kind", "Keywords"],
+            ["Yellen speaking fees", "News", "['United States Politics and Government', 'Appointments and Executive Changes', 'Conflicts of Interest']"],
+            ["Corrections: Jan. 2", "Correction", "[]"],
+            ["Alabama and Ohio State reach the final", "News", "['Football (College)', 'Alabama, University of', 'Ohio State University', 'College Football Playoff']"],
+            ["Quotation of the day", "Quote", "Coronavirus (2019-nCoV)"],
+            ["Trump presses Georgia", "Op-Ed", "['Elections, Senate', 'Georgia']"],
+            ["Pence lawsuit dismissed", "News", '["Pence, Mike", "Gohmert, Louie"]']]
+
+
+def test_a_column_of_lists_is_measured_by_its_items():
+    """DataBench's find set, NYTimes (2026-12-14): "What is the highest number of keywords associated with a single
+    article?" read "the highest of the number of words of keywords", 77 where the article with the most holds 45, and
+    "the top 5 articles with the most keywords" ranked them by words. A column written as lists ("['a', 'b']", "[]",
+    as Python or JSON writes one) counts each cell's items, a cell written otherwise one item, a comma inside an item
+    none: the same in the typed SQL and the dual emitter; it reads as the number of items, with a formula counting
+    the separators. Contrastive: a prose column still counts words; negative: intervals and footnote marks are no lists."""
+    from engine.program.catalog import list_items
+    catalog, table, tables = _setup(ARTICLES)
+    headline, kind, keywords = (Col(table.id, at) for at in range(3))
+    assert table.list_columns == (2,) and 2 in table.prose_columns, (table.list_columns, table.prose_columns)
+    assert table.words(2) == [3.0, 0.0, 4.0, 1.0, 2.0, 2.0], table.words(2)
+    items = Words(keywords)
+    assert _answer(Agg(MAX, items, table.id), tables) == ((4.0,),)
+    assert _answer(Agg(AVG, items, table.id, (Equals(kind, "News"),)), tables) == ((3.0,),)    # 3, 4 and 2 keywords
+    assert [row[0] for row in _answer(Rank(ENTITY_LINE, table.id, HIGHEST, (), items, (kind,), count=2), tables)] == ["News", "News"]
+    assert read_as(Agg(MAX, items, table.id), catalog) == 'the highest of the number of items of Keywords on "Sheet1"', read_as(Agg(MAX, items, table.id), catalog)
+    shown = formula(Agg(MAX, items, table.id), tables)
+    assert "SUBSTITUTE(" in shown and '"[]"' in shown and "', '" in shown, shown
+    # contrastive: a headline is no list, and its words are still counted where it is prose
+    long_headlines = _setup([["Headline", "Keywords"], *[[f"a headline of six words {at}", f"['k{at}', 'x']"] for at in range(6)]])[1]
+    assert long_headlines.list_columns == (1,) and long_headlines.words(0)[0] == 6.0 and long_headlines.words(1)[0] == 2.0
+    # negative: no list is read in intervals, unquoted words or nested lists, nor in a column mostly of other text
+    assert [list_items(text) for text in ("[4-6]", "[a, b]", "['a', True]", "[[1]]", "[1, 2]", "[]", "['x']")] == [None, None, None, None, ("1", "2"), (), ("x",)]
+    plain = _setup([["Note"], *[[f"[{at}] see the appendix"] for at in range(6)], *[["plain words"] for _ in range(6)]])[1]
+    assert plain.list_columns == (), plain.list_columns
+
+
+MENTIONS = [["Author", "Mentions", "Retweets"],
+            ["Joe", "['Kamala', 'Jill', 'Kamala']", "3"],
+            ["Joe", "['Jill']", "5"],
+            ["Kamala", "[]", "1"],
+            ["Joe", "Barack", "2"],
+            ["Jill", "['Jill', 'Barack']", "4"],
+            ["Joe", "['Kamala']", "6"]]
+
+
+def test_a_list_columns_items_are_ranked_and_counted_apart():
+    """DataBench dev 054_Joe/7, /10, /14 and 062_Trump/14, the find set's Boris/13 and Professionals/15 ("the most
+    mentioned user", "the top 4 mentioned names", "the top 6 programming languages used regularly"), and Ted/4 and
+    Predict/4 ("how many unique speakers"): a list column's whole cells were the groups ("['Kamala', 'Jill']" one
+    value, "[]" the most common), so no reading counted its items. A group rank of a list column may take each item as
+    a group, a line counted as often as it lists the item, and a distinct count may count the items apart: the same in
+    the typed SQL and the dual emitter, read as the items, beside the whole-cell readings the decoder still offers.
+    Contrastive: the whole cells' rank is unchanged; negative: a column of plain names is offered no items reading."""
+    from dataclasses import replace
+    catalog, table, tables = _setup(MENTIONS)
+    author, mentions = Col(table.id, 0), Col(table.id, 1)
+    assert table.list_columns == (1,), table.list_columns
+    assert table.items(1) == [("Kamala", "Jill", "Kamala"), ("Jill",), (), ("Barack",), ("Jill", "Barack"), ("Kamala",)], table.items(1)
+    top = Rank(ENTITY_GROUP, table.id, HIGHEST, (), None, key=mentions, function=COUNT, items=True)
+    assert _answer(top, tables) == (("Jill", 3), ("Kamala", 3)), _answer(top, tables)     # every tied item kept
+    assert _answer(replace(top, count=3), tables) == (("Jill", 3), ("Kamala", 3), ("Barack", 2)), _answer(replace(top, count=3), tables)
+    assert _answer(replace(top, where=(Equals(author, "Joe"),)), tables) == (("Kamala", 3),)
+    assert _answer(replace(top, nth=2, where=(Equals(author, "Joe"),)), tables) == (("Jill", 2),)    # Joe's lines: Kamala 3, Jill 2, Barack 1
+    assert read_as(replace(top, count=3), catalog) == 'the 3 items of Mentions listed most often on "Sheet1"', read_as(replace(top, count=3), catalog)
+    apart = Agg(COUNT_DISTINCT, mentions, table.id, items=True)
+    assert _answer(apart, tables) == ((3,),), _answer(apart, tables)
+    assert _answer(replace(apart, where=(Equals(author, "Joe"),)), tables) == ((3,),)
+    assert read_as(apart, catalog) == 'the number of different items of Mentions on "Sheet1"', read_as(apart, catalog)
+    assert formula(top, tables) == "=NA()" and formula(apart, tables) == "=NA()"
+    # contrastive: the whole cells stay the groups and the values of the rank without items
+    whole = _answer(replace(top, items=False), tables)
+    assert len(whole) == 6 and all(row[1] == 1 for row in whole), whole     # six cells, "[]" one of them, each once
+    assert _answer(replace(apart, items=False), tables) == ((6,),)
+    # the decoder offers both readings of a list column, and none of items for a column of plain names
+    reading = Reading({name: 1.0 for name in coordinates(top, catalog.column_kind)})
+    listed = [scored.program for scored in Decoder(catalog).decode(reading, k=200).programs]
+    assert top in listed and replace(top, items=False) in listed, listed[:10]
+    named = Rank(ENTITY_GROUP, table.id, HIGHEST, (), None, key=author, function=COUNT)
+    plain = [scored.program for scored in Decoder(catalog).decode(Reading({name: 1.0 for name in coordinates(named, catalog.column_kind)}), k=200).programs]
+    assert named in plain and not any(isinstance(program, Rank) and program.items and program.key == author for program in plain)
+    # single values beside empty lists, as a list of one is exported (Professionals' General Segments: "Name the top 3
+    # general segments" is Analysts, Data Scientists, Academics, where the whole cells' top is "[]"); a few "[]" among
+    # names are no list column
+    segments, _, held_segments = _setup([["Segment"], *[["Analysts"]] * 6, *[["Data Scientists"]] * 4, *[["[]"]] * 8, ["['Analysts', 'Academics']"]])[:3]
+    segment = Col(segments.tables[0].id, 0)
+    assert segments.tables[0].list_columns == (0,), segments.tables[0].list_columns
+    ranked = Rank(ENTITY_GROUP, segment.table, HIGHEST, (), None, key=segment, function=COUNT, count=3, items=True)
+    assert _answer(ranked, held_segments) == (("Analysts", 7), ("Data Scientists", 4), ("Academics", 1)), _answer(ranked, held_segments)
+    assert _answer(replace(ranked, items=False, count=1), held_segments)[0][0] == "[]"
+    names = _setup([["Name"], *[[f"name {at}"] for at in range(40)], *[["[]"]] * 3])[1]
+    assert names.list_columns == (), names.list_columns
+    for bad in (lambda: replace(top, function=SUM, measure=Col(table.id, 2)), lambda: replace(top, grain=GRAIN_YEAR), lambda: Agg(COUNT, None, table.id, items=True)):
+        try:
+            bad()
+        except ValueError:
+            continue
+        raise AssertionError("items read a group rank's count or a distinct count alone")
+
+
+def test_the_top_groups_figure_is_the_answer_where_the_question_asks_a_number():
+    """DataBench training 045_Predict/7 "How many songs were released in the year with the most releases?": the group
+    rank answered the year, 2020, its count 489 beside it, and no listed answer gave the count the question asks. A
+    group rank may answer with the top group's own figure, the group beside it: the same query in the typed SQL and the
+    dual emitter, the figure first in the answer and in its columns' names, typed a count (a total: a number), with a
+    read-as and a formula. The decoder offers it beside the group only where the reading holds the answer a count.
+    Contrastive: the rank without it still answers the group. Negative: several groups, or the nth, have no one figure."""
+    from dataclasses import replace
+    from engine.program.execute import answered
+    from engine.program.language import answer_type_of
+    from engine.program.names import A_COUNT, A_NUMBER
+    from engine.program.output import answer_columns
+    catalog, table, tables = _setup(POSTS)
+    kind, likes = Col(table.id, 1), Col(table.id, 3)
+    top = Rank(ENTITY_GROUP, table.id, HIGHEST, (), None, key=kind, function=COUNT, figure=True)
+    rows = _answer(top, tables)
+    assert answered(top, rows, catalog) == ((4, "reply"),), answered(top, rows, catalog)
+    assert answer_columns(top, catalog) == ("number of lines", "Kind"), answer_columns(top, catalog)
+    assert answer_type_of(top, catalog.column_kind) == A_COUNT
+    assert read_as(top, catalog) == 'the number of lines of the Kind with the most lines on "Sheet1"', read_as(top, catalog)
+    assert formula(top, tables).startswith("=MAX(COUNTIFS("), formula(top, tables)
+    total = Rank(ENTITY_GROUP, table.id, HIGHEST, (), likes, key=kind, function=SUM, figure=True)
+    assert answered(total, _answer(total, tables), catalog) == ((13, "original"),), answered(total, _answer(total, tables), catalog)
+    assert answer_type_of(total, catalog.column_kind) == A_NUMBER
+    # tied groups share the figure asked: one figure, the first tied group beside it; and a list column's top item's count
+    tied = Rank(ENTITY_GROUP, table.id, LOWEST, (), None, key=Col(table.id, 0), function=COUNT, figure=True)
+    assert answered(tied, _answer(tied, tables), catalog) == ((1, "ana"),), answered(tied, _answer(tied, tables), catalog)
+    mentions_catalog, mentions_table, mentions_tables = _setup(MENTIONS)
+    often = Rank(ENTITY_GROUP, mentions_table.id, HIGHEST, (), None, key=Col(mentions_table.id, 1), function=COUNT, items=True, figure=True)
+    assert answered(often, _answer(often, mentions_tables), mentions_catalog) == ((3, "Jill"),), answered(often, _answer(often, mentions_tables), mentions_catalog)
+    assert read_as(often, mentions_catalog) == 'how often the item of Mentions listed most often is listed on "Sheet1"', read_as(often, mentions_catalog)
+    assert answer_columns(often, mentions_catalog) == ("times listed", "item of Mentions")
+    assert often in [scored.program for scored in Decoder(mentions_catalog).decode(Reading({name: 1.0 for name in coordinates(often, mentions_catalog.column_kind)}), k=200).programs]
+    # contrastive: the same rank without it answers the group, its figure beside it
+    group = replace(top, figure=False)
+    assert answered(group, _answer(group, tables), catalog) == (("reply", 4),)
+    assert answer_columns(group, catalog) == ("Kind", "number of lines")
+    # the decoder lists both where the reading holds the answer a count, and the group alone where it holds it a name
+    counted = [scored.program for scored in Decoder(catalog).decode(Reading({name: 1.0 for name in coordinates(top, catalog.column_kind)}), k=200).programs]
+    assert top in counted and group in counted, counted[:10]
+    named = [scored.program for scored in Decoder(catalog).decode(Reading({name: 1.0 for name in coordinates(group, catalog.column_kind)}), k=200).programs]
+    assert group in named and not any(isinstance(program, Rank) and program.figure for program in named), named[:10]
+    for bad in (lambda: replace(top, count=3), lambda: replace(top, nth=2), lambda: Rank(ENTITY_LINE, table.id, HIGHEST, (), likes, (kind,), figure=True)):
+        try:
+            bad()
+        except ValueError:
+            continue
+        raise AssertionError("the figure of a ranking is its top group's alone")
+
+
+PASSENGERS = [["Name", "Age", "Fare", "Survived"], ["ann", 4.0, 20.0, "yes"], ["bob", 18.0, 60.0, "no"], ["cal", 22.0, 70.0, "yes"], ["dee", 25.0, 10.0, "yes"],
+        ["eve", 30.0, 120.0, "no"], ["fay", 31.0, 200.0, "yes"], ["gus", 47.0, 30.0, "no"], ["hal", 50.0, 55.0, "yes"], ["ida", 64.0, 80.0, "yes"], ["jon", None, 15.0, "no"]]
+
+
+def test_the_ranges_a_question_states_are_the_groups_of_a_number_column():
+    """DataBench training 002_Titanic/11, /13, /14 ("What's the most common age range among passengers: (0-18, 18-30,
+    30-50, 50+)?", "the 3 fare ranges with the least survivors: (0-50, 50-100, 100-150, 150+)", "the top 4 age ranges
+    ('30-50', '18-30', '0-18', '50+') with the highest number of survivors"): the groups were Age's own values (22 the
+    most common), no listed answer a range, and the ranges' edges were read as how many the rank keeps (18 values).
+    The word reader reads the ranges a question writes out (two or more, each beginning where the one before ends, an
+    open last one), and a group rank's count may take them as the groups of a number key: each line in the range that
+    holds its number, an edge two ranges share the lower one's, a line outside them or blank in none; the same in the
+    typed SQL and the dual emitter, the answer the range as written. Contrastive: the same rank without them groups
+    the column's values, and a question that states none is offered none. Negative: one range, ranges that do not
+    meet, years and dates state no groups."""
+    from dataclasses import replace
+    from math import inf
+    from engine.program.execute import answered
+    from engine.program.language import answer_type_of
+    from engine.program.names import A_NAME
+    from engine.program.output import answer_columns
+    from engine.program.semantics import band_of
+    from engine.program.words import read_question
+    catalog, table, tables = _setup(PASSENGERS)
+    age, fare, survived = Col(table.id, 1), Col(table.id, 2), Col(table.id, 3)
+    ages, fares = (0.0, 18.0, 30.0, 50.0, inf), (0.0, 50.0, 100.0, 150.0, inf)
+    assert [band_of(n, ages) for n in (0, 18, 18.5, 50, 50.1, -1, None)] == ["0-18", "0-18", "18-30", "30-50", "50+", None, None]
+    assert band_of(31, (0.0, 18.0, 30.0)) is None      # past the last range, where none is open
+    top = Rank(ENTITY_GROUP, table.id, HIGHEST, (), None, key=age, function=COUNT, bands=ages)
+    assert _answer(top, tables) == (("18-30", 3), ("30-50", 3)), _answer(top, tables)     # 22, 25, 30 and 31, 47, 50: tied, both kept
+    every = replace(top, count=4)
+    assert _answer(every, tables) == (("18-30", 3), ("30-50", 3), ("0-18", 2), ("50+", 1)), _answer(every, tables)
+    alive = replace(top, direction=LOWEST, count=3, key=fare, bands=fares, where=(Equals(survived, "yes"),))
+    assert _answer(alive, tables) == (("150+", 1), ("0-50", 2), ("50-100", 3)), _answer(alive, tables)     # no survivor paid 100-150
+    assert answered(top, _answer(top, tables), catalog) == (("18-30", 3), ("30-50", 3))
+    assert answer_type_of(top, catalog.column_kind) == A_NAME and answer_columns(top, catalog) == ("range of Age", "number of lines")
+    assert read_as(top, catalog) == 'the range of Age (0-18, 18-30, 30-50, 50+) with the most lines on "Sheet1"', read_as(top, catalog)
+    assert read_as(every, catalog) == 'the 4 ranges of Age (0-18, 18-30, 30-50, 50+) with the most lines on "Sheet1"', read_as(every, catalog)
+    assert formula(top, tables) == "=NA()"
+    used = cells_used(top, tables, _answer(top, tables))
+    assert len(used) == 6, used     # the six ages the two top ranges hold
+    # contrastive: without the ranges the column's own values are the groups
+    assert all(row[1] == 1 for row in _answer(replace(top, bands=()), tables))
+    # the word reader states the ranges, in any order, and the decoder offers them on a number key; the edges count no rank
+    decoder = Decoder(catalog)
+    for question in ("What's the most common age range among passengers: (0-18, 18-30, 30-50, 50+)?", "the top age range ('30-50', '18-30', '0-18', '50+')"):
+        read = read_question(question, catalog, decoder).scores
+        assert read.get("bands:0|18|30|50|+") == 1.0, {name: score for name, score in read.items() if name.startswith("bands:")}
+    assert read_question("which fare range holds the most passengers: 0-50, 50-100 or 100-150?", catalog, decoder).scores.get("bands:0|50|100|150") == 1.0
+    for none in ("how many passengers aged 18-30 survived", "the most common age range: 0-18 or 30-50", "fares in 2019-2021 and 2021-2023", "who sailed on 2020-01-15 or 2020-02-15", "the most common age"):
+        assert not any(name.startswith("bands:") for name in read_question(none, catalog, decoder).scores), none
+    reading = {name: 1.0 for name in coordinates(every, catalog.column_kind)}
+    listed = [scored.program for scored in decoder.decode(Reading({**reading, "number:18": 0.3, "number:30": 0.3}), k=200).programs]     # the edges, as the word reader scores a number
+    assert listed[0] == every, listed[:3]
+    assert top in [scored.program for scored in decoder.decode(Reading({name: 1.0 for name in coordinates(top, catalog.column_kind)}), k=200).programs]
+    assert not any(isinstance(program, Rank) and program.count in (18, 30) for program in listed)      # an edge is no count of a rank
+    assert not any(isinstance(program, Rank) and program.bands and program.key.position != 1 and program.key.position != 2 for program in listed)     # number keys alone
+    plain = replace(top, bands=())
+    unstated = [scored.program for scored in decoder.decode(Reading({name: 1.0 for name in coordinates(plain, catalog.column_kind)}), k=200).programs]
+    assert plain in unstated and not any(isinstance(program, Rank) and program.bands for program in unstated)
+    for bad in (lambda: replace(top, bands=(0.0, 18.0)), lambda: replace(top, bands=(0.0, 30.0, 18.0)), lambda: replace(top, function=SUM, measure=fare),
+                lambda: Rank(ENTITY_LINE, table.id, HIGHEST, (), fare, (age,), bands=ages)):
+        try:
+            bad()
+        except ValueError:
+            continue
+        raise AssertionError("stated ranges are two or more, ascending, the groups of a counted group rank")
+
+
 def test_a_rank_by_words_prints_the_word_counts():
     """DataBench dev 050_ING/17 "what are the word counts of the 3 longest posts?" and /19 (the 6 shortest): the line
     rank by words printed each post with its count after it, and the grader reads each row's first cell; no column holds
@@ -2659,6 +2907,27 @@ def test_the_answer_says_yes_or_no_and_a_cell_as_the_sheet_writes_it():
     assert answered(Show(table, (count,), (Equals(Col(table, 0), "a"),)), (("1370",),), catalog) == (("1370",),),         "a number written plainly keeps its stored value: WikiTableQuestions' grader reads \"18,123\" as no number (nt-9008)"
     verdict = Check(ANY, Agg(COUNT, None, table, (Equals(Col(table, 0), "a"),)))
     assert answered(verdict, (("True",),), catalog) == (("Yes",),) and answered(verdict, (("False",),), catalog) == (("No",),)
+
+
+def test_a_day_written_at_midnight_is_answered_as_the_day():
+    """DataBench's find set, Central/14 and /15 ("the dates of the top 4 highest maximum temperatures"): a column of days
+    exported as timestamps at their first instant ("1936-07-09 00:00:00+00:00") answered each day as that writing,
+    where the day is 1936-07-09. A day written at midnight with no offset is the day itself; contrastive: a day written
+    another way ("4/27/1966") still reads as the sheet writes it; negative: a time of day, or another offset, is kept."""
+    from engine.program.execute import answered
+    rows = [["DATE", "TMAX", "Opened", "Logged"],
+            ["1936-07-09 00:00:00+00:00", "106", "4/27/1966", "2001-03-04 14:30:00"],
+            ["1918-08-07 00:00:00+00:00", "104", "5/2/1970", "2001-03-05 09:15:00"],
+            ["1977-07-21T00:00:00Z", "103", "6/9/1981", "2001-03-06 00:00:00+05:00"]]
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "b", "tabs": [{"name": "Central", "rows": rows}]})))
+    table = catalog.tables[0].id
+    day, opened, logged = Col(table, 0), Col(table, 2), Col(table, 3)
+    assert catalog.tables[0].days[0] == ["1936-07-09", "1918-08-07", "1977-07-21"], catalog.tables[0].days[0]
+    assert answered(Agg(MAX, day, table), (("1936-07-09",),), catalog) == (("1936-07-09",),)
+    assert answered(Agg(MAX, day, table), (("1977-07-21",),), catalog) == (("1977-07-21",),)
+    assert answered(Agg(MIN, opened, table), (("1966-04-27",),), catalog) == (("4/27/1966",),)
+    assert answered(Agg(MIN, logged, table), (("2001-03-04",),), catalog) == (("2001-03-04 14:30:00",),)
+    assert answered(Agg(MAX, logged, table), (("2001-03-06",),), catalog) == (("2001-03-06 00:00:00+05:00",),)
 
 
 def test_lines_listed_before_or_after_the_line_a_value_names():
@@ -4213,7 +4482,7 @@ TESTS = [
     test_the_prior_candidate_order_reads_only_the_served_evidence,
     test_a_year_beside_a_comma_is_read_and_is_a_value_of_a_long_year_column, test_a_number_beside_a_sentences_comma_is_read,
     test_two_years_joined_by_a_hyphen_are_the_ends_of_a_run_of_years,
-    test_the_answer_says_yes_or_no_and_a_cell_as_the_sheet_writes_it,
+    test_the_answer_says_yes_or_no_and_a_cell_as_the_sheet_writes_it, test_a_day_written_at_midnight_is_answered_as_the_day, test_a_column_of_prose_is_measured_by_its_characters, test_a_column_of_lists_is_measured_by_its_items, test_a_list_columns_items_are_ranked_and_counted_apart, test_the_top_groups_figure_is_the_answer_where_the_question_asks_a_number, test_the_ranges_a_question_states_are_the_groups_of_a_number_column,
     test_a_date_key_groups_by_its_month_or_year_to_rank_and_break_down, test_a_date_key_groups_by_its_month_of_any_year_named_as_the_column_writes_it, test_the_most_lines_in_a_row, test_a_measures_spread_is_its_highest_less_its_lowest, test_lines_are_taken_by_where_they_stand, test_lines_taken_by_place_answer_a_question_read_as_a_list, test_a_figure_of_lines_taken_by_place, test_a_median_and_a_standard_deviation, test_a_check_compares_how_many_different_values_with_a_stated_number, test_a_number_between_two_stated_numbers, test_a_range_between_two_values_the_column_holds_scores_as_those_values, test_a_span_of_years_over_a_band_a_year, test_a_text_column_of_figures_reads_each_figure_as_a_number, test_a_figure_a_bound_mark_opens_is_no_value, test_a_score_opening_with_a_mark_gets_the_mark_as_its_own_part, test_two_columns_under_one_header_read_alike_in_its_words, test_every_column_lists_every_line, test_an_exact_number_prints_alike_from_either_emitter, test_a_workbook_reads_its_values_within_a_token_bound, test_a_listing_of_values_no_line_holds, test_a_listing_of_several_columns_gives_their_distinct_combinations, test_tied_lines_print_in_sheet_order, test_a_fused_leaf_shows_its_answer_without_the_tie_order, test_a_table_wider_than_sqlite_holds_is_read, test_a_rank_by_words_prints_the_word_counts, test_an_answer_prints_the_cell_as_the_sheet_wrote_it, test_a_cell_read_as_written_is_held_once, test_an_index_holds_each_line_number_and_each_value_once, test_a_column_of_prose_is_measured_by_its_words, test_several_shown_columns_cost_a_named_coordinate, test_a_stated_number_a_column_holds_reads_as_its_value, test_a_misspelled_word_reads_as_the_sheets_word, test_a_word_only_one_column_holds_says_which, test_several_columns_shown_type_the_same_however_they_stand, test_across_adds_peer_columns_of_a_line, test_the_decoder_reaches_across_when_a_word_asks, test_a_total_does_not_range_over_one_pinned_line_beside_several_lines, test_a_text_other_than, test_answer_types_place_money_quantity, test_decoder_ties_do_not_follow_sheet_order, test_a_family_adding_twice_says_so, test_a_family_of_tabs_reads_as_all_its_tabs, test_axes_are_read_by_their_kind, test_a_question_reads_the_tables_its_links_reach, test_verifier_stops_at_its_budget_of_lines, test_a_condition_search_stops_at_its_budget_of_checks, test_a_value_stands_whole_without_a_pattern_for_each_value,
     test_every_name_is_from_a_closed_list, test_forms_refuse_what_they_cannot_say, test_signs, test_printed_lines_are_read_by_label_and_never_added, test_shortest_label_first_and_unlabelled_printed_lines, test_a_column_filled_only_on_printed_lines_reads_them,
     test_partial_value_match, test_case_and_spacing_do_not_count, test_periods, test_any_of_a_column_no_line_leaves_blank_is_not_zero, test_a_count_and_an_average_read_a_long_tables_summary_lines_as_well_as_without, test_a_stated_summary_is_named_by_its_value_never_by_its_label, test_a_stated_line_is_stepped_past_taken_and_ranked_as_a_printed_total_is, test_none_of_a_column_no_line_leaves_blank_is_zero, test_blanks, test_ties_keep_every_tied_line, test_units, test_mixed_columns, test_repeated_rows, test_the_lines_directly_under_a_band_are_its_level, test_sections_nested_bands_and_the_section_shown, test_python_masks_agree_with_the_sql,

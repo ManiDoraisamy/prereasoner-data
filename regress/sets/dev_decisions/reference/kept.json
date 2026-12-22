@@ -1,22 +1,22 @@
 {
  "databench": {
-  "engine_hash": "af75b584617f5c8bd85224ba308c40207363ecaa4e308ad931949dc34f5af36b",
-  "gate": "regress/sets/gates/2026-12-21-2026-12-21-cloud-main.json"
+  "engine_hash": "f6be26ce0f16126d1076c4b215557b07b7e92a964acbe1fb3f1fd712dd64a6d5",
+  "gate": "regress/sets/gates/2026-12-22-ops-gate-final.json"
  },
  "demo": {
   "engine_hash": "af75b584617f5c8bd85224ba308c40207363ecaa4e308ad931949dc34f5af36b",
   "gate": "regress/sets/gates/2026-12-21-2026-12-21-cloud-main.json"
  },
  "freshdev": {
-  "engine_hash": "af75b584617f5c8bd85224ba308c40207363ecaa4e308ad931949dc34f5af36b",
-  "gate": "regress/sets/gates/2026-12-21-2026-12-21-cloud-main.json"
+  "engine_hash": "f6be26ce0f16126d1076c4b215557b07b7e92a964acbe1fb3f1fd712dd64a6d5",
+  "gate": "regress/sets/gates/2026-12-22-ops-gate-final.json"
  },
  "messy": {
-  "engine_hash": "af75b584617f5c8bd85224ba308c40207363ecaa4e308ad931949dc34f5af36b",
-  "gate": "regress/sets/gates/2026-12-21-2026-12-21-cloud-main.json"
+  "engine_hash": "f6be26ce0f16126d1076c4b215557b07b7e92a964acbe1fb3f1fd712dd64a6d5",
+  "gate": "regress/sets/gates/2026-12-22-ops-gate-final.json"
  },
  "wtq": {
-  "engine_hash": "af75b584617f5c8bd85224ba308c40207363ecaa4e308ad931949dc34f5af36b",
-  "gate": "regress/sets/gates/2026-12-21-2026-12-21-cloud-main.json"
+  "engine_hash": "f6be26ce0f16126d1076c4b215557b07b7e92a964acbe1fb3f1fd712dd64a6d5",
+  "gate": "regress/sets/gates/2026-12-22-ops-gate-final.json"
  }
 }

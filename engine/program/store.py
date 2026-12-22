@@ -17,6 +17,7 @@ import sqlite3
 
 from engine.prepared import connect
 from engine.program.catalog import Catalog, CatalogTable
+from engine.program.semantics import band_of, bands_name
 from engine.sql_ast import column_refs
 
 
@@ -71,6 +72,11 @@ def words_column(position: int) -> str:
     return f"c{position}_w"
 
 
+def characters_column(position: int) -> str:
+    """A prose column's number of characters per line (CatalogTable.character_counts): lists aside, stored only for those columns."""
+    return f"c{position}_c"
+
+
 def peers_table(table_id: str) -> str:
     return f"_{table_id}_peers"
 
@@ -115,6 +121,16 @@ def rate_of(column: str) -> tuple[int, str] | None:
     return (int(match.group(1)), match.group(2)) if match else None
 
 
+def items_table(table_id: str) -> str:
+    """The melted view of a table's list columns: one row an item of a cell (CatalogTable.items)."""
+    return f"_{table_id}_items"
+
+
+def bands_table(table_id: str) -> str:
+    """A table's lines by the stated ranges of its number columns: one row a line in a range (RequestTables.ensure_bands)."""
+    return f"_{table_id}_bands"
+
+
 ONE_ROW = "_one"
 LINE = "_line"
 ROLE = "_role"
@@ -127,6 +143,9 @@ PEER_NAME = "_name"
 PEER_FOLD = "_f"
 PEER_NUMBER = "_n"
 POSITION = "position"     # a peer cell's column, by its place in the table
+ITEM = "_item"
+BANDS = "_bands"     # the stated ranges a row is of, by their edges (semantics.bands_name)
+BAND = "_band"       # the range the line's number is in, as written ("18-30")
 
 
 INTEGER, TEXT, REAL, DATE = "integer", "text", "real", "date"     # what a store column holds; a day is ISO text
@@ -134,17 +153,22 @@ INTEGER, TEXT, REAL, DATE = "integer", "text", "real", "date"     # what a store
 
 LINE_LAYOUT = ((LINE, INTEGER), (ROLE, TEXT), (LABEL, TEXT), (LABEL_LENGTH, INTEGER), (SECTION_FOLD, TEXT), (SECTION_TEXT, TEXT), (SECTION_PATH, TEXT))
 PEERS_LAYOUT = ((LINE, INTEGER), (ROLE, TEXT), (LABEL, TEXT), (SECTION_FOLD, TEXT), (SECTION_PATH, TEXT), (PEER_NAME, TEXT), (PEER_FOLD, TEXT), (PEER_NUMBER, REAL), (POSITION, INTEGER))
-_STORED = re.compile(r"c(\d+)_[tfndw]")
+ITEMS_LAYOUT = ((LINE, INTEGER), ("position", INTEGER), (ITEM, TEXT))
+BANDS_LAYOUT = ((LINE, INTEGER), ("position", INTEGER), (BANDS, TEXT), (BAND, TEXT))
+_STORED = re.compile(r"c(\d+)_[tfndwc]")
 
 
 def position_layout(table: CatalogTable, positions) -> list[tuple[str, str]]:
-    """(name, kind) of the stored columns of ``positions`` (in their order): four each, and a prose column's words."""
-    prose = set(table.prose_columns)
+    """(name, kind) of the stored columns of ``positions`` (in their order): four each, and a prose column's words and,
+    a list aside, its characters."""
+    prose, characters = set(table.prose_columns), set(table.character_counts)
     columns = []
     for position in positions:
         columns.extend(((text_column(position), TEXT), (fold_column(position), TEXT), (number_column(position), REAL), (day_column(position), DATE)))
         if position in prose:
             columns.append((words_column(position), REAL))
+        if position in characters:
+            columns.append((characters_column(position), REAL))
     return columns
 
 
@@ -152,6 +176,7 @@ def _position_cells(table: CatalogTable, positions) -> list[list]:
     """Each line's cells in position_layout's order."""
     prose = set(table.prose_columns)
     words = {position: table.words(position) for position in positions if position in prose}
+    characters = {position: table.characters(position) for position in positions if position in table.character_counts}
     rows = []
     for i in range(len(table.lines)):
         row = []
@@ -159,6 +184,8 @@ def _position_cells(table: CatalogTable, positions) -> list[list]:
             row.extend((table.written[position][i], table.folds[position][i], table.numbers[position][i], table.days[position][i]))
             if position in words:
                 row.append(words[position][i])
+            if position in characters:
+                row.append(characters[position][i])
         rows.append(row)
     return rows
 
@@ -229,6 +256,8 @@ class RequestTables:
         self._held: dict[str, set[int]] = {}      # a loaded table -> the positions it stores
         self._sides: dict[tuple[str, str], set[int]] = {}     # a trail side (table, part) -> the positions it shows
         self._peers_loaded: set[str] = set()
+        self._items_loaded: set[str] = set()
+        self._bands_loaded: set[tuple] = set()
 
     def ensure(self, table_id: str, positions=()) -> None:
         """The SQL table of ``table_id`` loaded, with the stored columns of ``positions``: its lines on first use, a
@@ -325,6 +354,37 @@ class RequestTables:
                 f'INSERT INTO "{name}" VALUES ({",".join("?" * (1 + 2 * len(read)))})',
                 ([i, *(cell for rates in read for cell in (rates.rates[i], rates.days[i]))] for i in range(len(table.lines))))
         self.connection.commit()
+
+    def ensure_items(self, table_id: str) -> None:
+        """A table's lines and the melted view of its list columns' items (items_table): a line, a column's position,
+        an item; a line holds an item as often as its cell lists it."""
+        if table_id in self._items_loaded:
+            return
+        self.ensure(table_id)
+        table: CatalogTable = self.catalog.table(table_id)
+        name = items_table(table_id)
+        definition = ", ".join(f'"{column}" {_STORAGE[kind]}' for column, kind in ITEMS_LAYOUT)
+        self.connection.execute(f'CREATE TABLE "{name}" ({definition})')
+        rows = [(i, position, item) for position in table.list_columns for i, held in enumerate(table.items(position)) if held for item in held]
+        self.connection.executemany(f'INSERT INTO "{name}" VALUES (?,?,?)', rows)
+        self.connection.commit()
+        self._items_loaded.add(table_id)
+
+    def ensure_bands(self, table_id: str, position: int, bands: tuple[float, ...]) -> None:
+        """A table's lines and, in its bands view (bands_table), each line whose number in the column at ``position``
+        is in one of the stated ranges ``bands``: the line, the position, the ranges, the range it is in."""
+        if (table_id, position, bands) in self._bands_loaded:
+            return
+        self.ensure(table_id)
+        table: CatalogTable = self.catalog.table(table_id)
+        name = bands_table(table_id)
+        definition = ", ".join(f'"{column}" {_STORAGE[kind]}' for column, kind in BANDS_LAYOUT)
+        self.connection.execute(f'CREATE TABLE IF NOT EXISTS "{name}" ({definition})')
+        stated = bands_name(bands)
+        rows = [(i, position, stated, band) for i, number in enumerate(table.numbers[position]) if (band := band_of(number, bands)) is not None]
+        self.connection.executemany(f'INSERT INTO "{name}" VALUES (?,?,?,?)', rows)
+        self.connection.commit()
+        self._bands_loaded.add((table_id, position, bands))
 
     def execute(self, sql: str) -> list[tuple]:
         return self.connection.execute(sql).fetchall()

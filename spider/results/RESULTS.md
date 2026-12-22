@@ -9,6 +9,54 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The top group's figure, stated ranges, a list's items and a text's characters: DataBench training's find set 290 -> 297 of 340 answered; never-read DataBench 245 -> 246 of 368, 3 won and 2 lost; kept, no accuracy gain claimed (2026-12-22)
+
+Four forms the Decisions path could not build, found on DataBench training's find set (`python -m regress.run_public
+--set databench-train --system engine --deep`, 400 questions, 60 on workbooks past the upload limit): of the 29
+answered questions no listed answer got right, 12 have keys the data contradicts or ties the key breaks one way, and
+the rest name these forms.
+
+- **The top group's figure** (`Rank.figure`): "How many songs were released in the year with the most releases?" was
+  answered 2020, its count beside it; it is 489. One figure, tied groups sharing it; a list column's top item's count
+  the same way ("how many times has the most mentioned user been mentioned").
+- **The ranges a question states** (`Rank.bands`, the word reader's `bands:` coordinate): "the most common age range
+  (0-18, 18-30, 30-50, 50+)" grouped Age's own values (22); the ranges are now the groups of a number key, an edge two
+  ranges share the lower one's, and their edges count no rank ("the top 4 age ranges" kept 18 values).
+- **A list column's items** (`Rank.items`, `Agg.items`), **a text's characters** (`Words.characters`) and **a day
+  written at midnight answered as the day**: the patch measured on 2026-12-14 and not landed then, ported whole.
+
+Engine alone, base 5b5528fb against the change (no engine file moved between 5b5528fb and the commit):
+
+| Set | Base right | Change right | Won / lost | Unmarked and wrong |
+|---|---:|---:|---|---|
+| DataBench training find set, 340 answered | 290 | 297 | 8 / 1 | 31 -> 29 |
+| databench-unread, 368 (gate) | 245 | 246 | 3 / 2 | 38 -> 38 |
+| hitab-judge, 296 (gate) | 241 | 241 | 0 / 0 | 21 -> 21 |
+| wtq-fresh3, 1,000 (gate) | 798 | 798 | 0 / 0 | 83 -> 83 |
+| Judge half, served, 296 (gate) | 241 (221 first) | 241 (221 first) | 0 / 0 | 24 -> 24 |
+| DataBench dev, 300 | 276 | 275 | 2 / 2 | 9 -> 12 |
+| Fresh dev 622, messy 120, WikiTableQuestions dev 300 | 535, 112, 243 | 535, 112, 243 | 0 / 0 | unchanged |
+
+The find set's right answer is listed for 319 questions where it was for 311. The keep gate's record is
+`regress/sets/gates/2026-12-22-ops-gate-final.json`: kept, no accuracy gain claimed (sign test p = 1.0). This is not an
+accuracy gain on questions no one read.
+
+The losses are the list items' reading against keys that count a list cell whole. DataBench dev, by the grader: Trump/14
+won and Joe/14 right without its warning; Spain/12 lost (the key lists `[]` among the five most common vote
+intentions; the engine lists five parties) and Joe/18 lost (the key counts whole cells). Three more are unmarked and
+wrong: Spain/12; Joe/7, where the key 383 is the number of lines whose list is empty and the engine answers 22, the
+times KamalaHarris is listed; and Joe/10, wrong before with a warning (the key is the author). The find set's one loss,
+NYTimes/12, is a key the full table contradicts (its longest headline, 145 characters, is an Interactive Feature).
+
+Not built: a number inside a text cell ("Occupants: 4"; reading parts of a cell was not kept on 2026-11-27); a group's
+name measured by its length (Food/16, /19). Three find-set questions have their right reading built and ranked 54th to
+85th of the decoded programs (Forbes/4, Roller/12, Billboard/14): the reading's scores, not a missing form.
+
+Tests: `tests/test_program.py` (the top group's figure; the stated ranges; the patch's four). Records: the find and
+gate runs under `regress/sets/public/records/` (`ops-find-base`, `ops-find-final`, `ops-gate-base`, `ops-gate-final`),
+the judge half's two reads in `regress/sets/frozen_reads/2026-12-22-ops-judge-{base,final}.json`, the dev references
+re-recorded, the calls in `regress/sets/calls`.
+
 ## A large linked workbook on Cloud Run, before and after 5b5528fb (2026-12-22)
 
 Production measured on itself, the same day, through chat.prereasoner.com in Chrome (Option 1; engine 4 vCPU, 8 GiB,

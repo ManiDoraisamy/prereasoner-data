@@ -11,7 +11,7 @@ from engine.program.index import index_of
 from engine.program.language import (Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_labels, addresses_printed, answer_type_of, measure_columns)
 from engine.program.names import (CELL_AGGREGATES, A_PERCENT, AFTER, ANY, FIRST, DEVIATION, MEDIAN, SAME, ANYWHERE, EQ, GRAIN_CALENDAR_MONTH, GRAIN_MONTH, GRAIN_YEAR, EVERY, IS, NO, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, OVER, PLUS, STARTS, SUM, TIMES, TIE_UP)
 from engine.program.scoring import ScoredProgram
-from engine.program.semantics import fold, number_text, share_forms
+from engine.program.semantics import band_labels, band_of, fold, number_text, share_forms
 from engine.program.store import RequestTables
 from engine.sheet.formulas import column_letter
 
@@ -146,7 +146,8 @@ def _measure_words(catalog: Catalog, measure: Measure) -> str:
     if isinstance(measure, LineOrder):
         return "where the line stands"
     if isinstance(measure, Words):
-        return f"the number of words of {_name(catalog, measure.column)}"
+        counted = "characters" if measure.characters else "items" if measure.column.position in catalog.table(measure.column.table).list_columns else "words"
+        return f"the number of {counted} of {_name(catalog, measure.column)}"
     if isinstance(measure, DateOf):
         return _name(catalog, measure.column)
     if isinstance(measure, Size):
@@ -279,7 +280,7 @@ def read_as(program: Program, catalog: Catalog) -> str:
         if program.function in (COUNT, LONGEST_RUN):
             head = f"the {_AGG_WORDS[program.function]} {place}"
         elif program.function == COUNT_DISTINCT:
-            head = f"the number of different {_name(catalog, program.measure)} {place}"
+            head = f"the number of different {'items of ' if program.items else ''}{_name(catalog, program.measure)} {place}"
         elif program.cells:     # cell by cell: said apart from the same columns added across each line
             names = [_name(catalog, column) for column in program.measure.columns]
             columns = f"{names[0]} to {names[-1]}" if len(names) > 3 else ", ".join(names[:-1]) + f" and {names[-1]}"
@@ -307,6 +308,13 @@ def read_as(program: Program, catalog: Catalog) -> str:
         shown = ", ".join(_name(catalog, column) for column in program.shown)
         lines = f"the {program.count} lines" if program.count > 1 else "the line"
         return f"{shown} of {lines} with the {way} {_measure_words(catalog, program.measure)} {place}{tail}{_tie_words(program, catalog)}"
+    if program.entity == ENTITY_GROUP and program.items:     # each item of the lists a group, counted as often as listed
+        nth = f"{_ORDINALS[program.nth]} " if program.nth > 1 else ""
+        often = f"{nth}most often" if program.direction == HIGHEST else f"{nth}least often"
+        which = f"the {program.count} items of {_name(catalog, program.key)}" if program.count > 1 else f"the item of {_name(catalog, program.key)}"
+        if program.figure:     # the top item's count the answer
+            return f"how often {which} listed {often} is listed {place}{tail}{_tie_words(program, catalog)}"
+        return f"{which} listed {often} {place}{tail}{_tie_words(program, catalog)}"
     if program.entity == ENTITY_GROUP:
         nth = f"{_ORDINALS[program.nth]} " if program.nth > 1 else ""
         what = f"the {nth}most lines" if program.function == COUNT and program.direction == HIGHEST else f"the {nth}fewest lines" if program.function == COUNT else f"the {way} {_AGG_WORDS[program.function]} of {_measure_words(catalog, program.measure)}"
@@ -314,6 +322,12 @@ def read_as(program: Program, catalog: Catalog) -> str:
             what += " by size"
         keyed = f"{_GRAIN_WORDS[program.grain]} of {_name(catalog, program.key)}" if program.grain is not None else _name(catalog, program.key)
         which = f"the {program.count} values of the {keyed}" if program.count > 1 and program.grain is not None else f"the {program.count} values of {keyed}" if program.count > 1 else f"the {keyed}"
+        if program.bands:      # "the range of Age (0-18, 18-30, 30-50, 50+) with the most lines"
+            ranges = f"{_name(catalog, program.key)} ({', '.join(band_labels(program.bands))})"
+            which = f"the {program.count} ranges of {ranges}" if program.count > 1 else f"the range of {ranges}"
+        if program.figure:     # the top group's figure the answer: "the number of lines of the release_year with the most lines"
+            figure = "the number of lines" if program.function == COUNT else f"the {_AGG_WORDS[program.function]} of {_measure_words(catalog, program.measure)}"
+            return f"{figure} of {which} with {what} {place}{tail}{_tie_words(program, catalog)}"
         return f"{which} with {what} {place}{tail}{_tie_words(program, catalog)}"
     names = [table.columns[position].name for position in program.peers]
     span = f"{names[0]} to {names[-1]}" if len(names) > 3 else ", ".join(names)
@@ -333,10 +347,12 @@ def _tie_words(program: Rank, catalog: Catalog) -> str:
 
 
 def _figure_name(program: Agg | Breakdown | Rank, catalog: Catalog) -> str:
+    if isinstance(program, Rank) and program.items:     # an item's count is how often the lists hold it, not its lines
+        return "times listed"
     if program.function in (COUNT, LONGEST_RUN):
         return _AGG_WORDS[program.function]
     if program.function == COUNT_DISTINCT:
-        return f"{_AGG_WORDS[COUNT_DISTINCT]} {_name(catalog, program.measure)}"
+        return f"{_AGG_WORDS[COUNT_DISTINCT]} {'items of ' if program.items else ''}{_name(catalog, program.measure)}"
     return f"{_AGG_WORDS[program.function]} {_measure_words(catalog, program.measure)}"
 
 
@@ -358,7 +374,8 @@ def answer_columns(program: Program, catalog: Catalog) -> tuple[str, ...]:
         return _headers(catalog, program.shown) + (_measure_words(catalog, program.measure),)
     if program.entity == ENTITY_GROUP:
         key = header(catalog, program.key)
-        return (f"{_GRAIN_WORDS[program.grain]} of {key}" if program.grain is not None else key, _figure_name(program, catalog))
+        keyed = f"{_GRAIN_WORDS[program.grain]} of {key}" if program.grain is not None else f"item of {key}" if program.items else f"range of {key}" if program.bands else key
+        return (_figure_name(program, catalog), keyed) if program.figure else (keyed, _figure_name(program, catalog))     # execute.answered puts a figure first
     return ("column", f'count of "{program.mark}"' if program.mark is not None else "total")
 
 
@@ -502,12 +519,24 @@ def cells_used(program: Program, tables: RequestTables, rows: tuple[tuple, ...])
                 add(i, column.position)
     elif program.entity == ENTITY_LINE:
         columns = measure_columns(program.measure)
-        reads = {column.position: table.words(column.position) if isinstance(program.measure, Words) else table.numbers[column.position] for column in columns}
+        reads = {column.position: table.counted(column.position, program.measure.characters) if isinstance(program.measure, Words) else table.numbers[column.position] for column in columns}
         top = {str(row[-1]) for row in rows}
         for i in kept:
             if any(reads[column.position][i] is not None for column in columns) and _line_is_top(program, table, i, top):
                 for column in (*program.shown, *columns):
                     add(i, column.position)
+    elif program.entity == ENTITY_GROUP and program.items:     # the key cells that list a top item
+        winners = {str(row[0]) for row in rows}
+        held = table.items(program.key.position)
+        for i in kept:
+            if held[i] and winners.intersection(held[i]):
+                add(i, program.key.position)
+    elif program.entity == ENTITY_GROUP and program.bands:     # the key cells whose number a top range holds
+        winners = {str(row[0]) for row in rows}
+        numbers = table.numbers[program.key.position]
+        for i in kept:
+            if band_of(numbers[i], program.bands) in winners:
+                add(i, program.key.position)
     elif program.entity == ENTITY_GROUP:
         winners = {fold(row[0]) for row in rows}
         folds = table.section_folds if program.key.position == SECTION else table.folds[program.key.position]
@@ -546,7 +575,7 @@ def _line_value(measure: Measure, table: CatalogTable, i: int):
     if isinstance(measure, Col):
         return table.numbers[measure.position][i]
     if isinstance(measure, Words):
-        return table.words(measure.column.position)[i]
+        return table.counted(measure.column.position, measure.characters)[i]
     if isinstance(measure, DateOf):
         return table.days[measure.column.position][i]
     if isinstance(measure, Size):
@@ -763,6 +792,8 @@ def _agg_formula(program: Agg, table: CatalogTable, tables: RequestTables) -> st
             return f"=COUNTIFS({','.join(criteria)})"
         cells = compress(cells_used(program, tables, ()))
         return "=COUNTA(" + ",".join(cells) + ")" if cells else "=0"
+    if program.function == COUNT_DISTINCT and program.items:     # a list's items: stated by its read-as and cells
+        return "=NA()"
     if program.function == COUNT_DISTINCT:
         cells = compress(cells_used(Show(program.table, (program.measure,), program.where, listing=True), tables, ()))
         return "=COUNTA(UNIQUE(VSTACK(" + ",".join(cells) + ")))" if cells else "=0"
@@ -794,10 +825,28 @@ def _words_formula(cells: str) -> str:
     return f'(LEN(TRIM({cells}))-LEN(SUBSTITUTE(TRIM({cells})," ",""))+1)'
 
 
+def _items_formula(cells: str, table: CatalogTable, position: int) -> str:
+    """A list cell's number of items as a sheet counts them (CatalogTable.list_columns): none in "[]", one in a cell
+    written otherwise, else its separators plus one, a separator the column's quote, a comma, a space and the quote
+    ("', '" between "['a', 'b']"; ", " between numbers)."""
+    quote = next((text[1] for text in table.texts[position] if text and len(text) > 2 and text[0] == "[" and text[1] in "'\""), "")
+    separator = '"' + f"{quote}, {quote}".replace('"', '""') + '"'
+    trimmed = f"TRIM({cells})"
+    return (f'IF({trimmed}="[]",0,IF(LEFT({trimmed},1)<>"[",1,'
+            f'(LEN({trimmed})-LEN(SUBSTITUTE({trimmed},{separator},"")))/LEN({separator})+1))')
+
+
+def _count_formula(cells: str, table: CatalogTable, position: int, characters: bool = False) -> str:
+    """A counted column's number per cell: its characters, a list's items, or prose's words."""
+    if characters:
+        return f"LEN({cells})"
+    return _items_formula(cells, table, position) if position in table.list_columns else _words_formula(cells)
+
+
 def _line_term(measure: Measure, table: CatalogTable, i: int) -> str | None:
     if isinstance(measure, Words):
         address = _cell_address(table, i, measure.column.position)
-        return None if address is None or table.words(measure.column.position)[i] is None else _words_formula(_with_tab(table, i, address))
+        return None if address is None or table.counted(measure.column.position, measure.characters)[i] is None else _count_formula(_with_tab(table, i, address), table, measure.column.position, measure.characters)
     if isinstance(measure, Col):
         address = _cell_address(table, i, measure.position)
         return None if address is None or table.numbers[measure.position][i] is None else _with_tab(table, i, address)
@@ -825,7 +874,7 @@ def _range_terms(measure: Measure, table: CatalogTable) -> str:
     if isinstance(measure, (Col, DateOf)):
         return _range(table, measure_columns(measure)[0].position)
     if isinstance(measure, Words):
-        return _words_formula(_range(table, measure.column.position))
+        return _count_formula(_range(table, measure.column.position), table, measure.column.position, measure.characters)
     if isinstance(measure, Size):
         return f"ABS({_range_terms(measure.measure, table)})"
     if isinstance(measure, Across):
@@ -871,7 +920,7 @@ def _rank_formula(program: Rank, table: CatalogTable, tables: RequestTables) -> 
             return f"=INDEX({shown},MATCH({way}({a}{program.measure.op}{b}),{a}{program.measure.op}{b},0))"
         ranged = _range_terms(program.measure, table)
         return f"=INDEX({shown},MATCH({way}({ranged}),{ranged},0))"
-    if program.entity == ENTITY_GROUP and program.grain is not None:     # a date key's month or year: stated by its read-as and cells
+    if program.entity == ENTITY_GROUP and (program.grain is not None or program.items or program.bands):     # a date key's month or year, a list's items, stated ranges: stated by its read-as and cells
         return "=NA()"
     if program.entity == ENTITY_GROUP:
         key = _range(table, program.key.position) if program.key.position != SECTION else "Section"
@@ -887,6 +936,8 @@ def _rank_formula(program: Rank, table: CatalogTable, tables: RequestTables) -> 
             inner = f"{_IFS[program.function]}({_range(table, columns[0].position)},{key},UNIQUE({key}){tail})"
             if program.by_size:
                 inner = f"ABS({inner})"
+        if program.figure:     # the top group's own figure
+            return f"={way}({inner})"
         if program.tie is not None:     # the order stated for ties: the key's, after the figure's
             return f"=TAKE(SORTBY(UNIQUE({key}),{inner},{order},UNIQUE({key}),{1 if program.tie == TIE_UP else -1}),{program.count})"
         return f"=INDEX(SORTBY(UNIQUE({key}),{inner},{order}),1)"

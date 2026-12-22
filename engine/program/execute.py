@@ -40,6 +40,24 @@ def needs_peers(program: Program) -> tuple[str, ...]:
     return (program.table,) if isinstance(program, Rank) and program.entity == ENTITY_PEER else ()
 
 
+def needs_items(program: Program) -> tuple[str, ...]:
+    """The tables whose list items a program reads (items_table): a rank of a list's items, a count of them apart."""
+    if isinstance(program, Stated):
+        return needs_items(program.figure)
+    if isinstance(program, (Calc, Check)):
+        return tuple(table for side in (program.left, program.right) if isinstance(side, (Agg, Rank, Calc, Check, Stated)) for table in needs_items(side))
+    return (program.table,) if isinstance(program, (Agg, Rank)) and program.items else ()
+
+
+def needs_bands(program: Program) -> tuple[tuple, ...]:
+    """The stated ranges a program reads (bands_table): each (table, position of the number key, ranges)."""
+    if isinstance(program, Stated):
+        return needs_bands(program.figure)
+    if isinstance(program, (Calc, Check)):
+        return tuple(held for side in (program.left, program.right) if isinstance(side, (Agg, Rank, Calc, Check, Stated)) for held in needs_bands(side))
+    return ((program.table, program.key.position, program.bands),) if isinstance(program, Rank) and program.bands else ()
+
+
 def prepare(program: Program, tables: RequestTables):
     """Load what a program reads, and return its query (to_query): each table it reads, with the stored columns its
     query reads (engine/program/store.py stores a position once read), and a peer rank's melted view."""
@@ -49,6 +67,10 @@ def prepare(program: Program, tables: RequestTables):
     tables.ensure_query(query)
     for table_id in needs_peers(program):
         tables.ensure_peers(table_id)
+    for table_id in needs_items(program):
+        tables.ensure_items(table_id)
+    for table_id, position, bands in needs_bands(program):
+        tables.ensure_bands(table_id, position, bands)
     return query
 
 
@@ -103,7 +125,7 @@ def _displayed(program: Program, rows, tables: RequestTables) -> tuple[tuple, ..
         return tuple(tuple(words.get(cell, cell) for words, cell in zip(spellings, row)) for row in rows)
     if isinstance(program, Show) and program.listing:
         keyed = program.shown[0]
-    elif isinstance(program, Rank) and program.entity == ENTITY_GROUP and program.grain is None:     # a month or year is its own text
+    elif isinstance(program, Rank) and program.entity == ENTITY_GROUP and program.grain is None and not program.items and not program.bands:     # a month or year, an item, a stated range, is its own text
         keyed = program.key
     if keyed is None:
         return tuple(tuple(row) for row in rows)
@@ -172,6 +194,8 @@ def answered(program: Program, rows, catalog) -> tuple[tuple, ...]:
     if isinstance(program, Rank) and program.entity == ENTITY_PEER:
         apart = told_apart(catalog.table(program.table), program.peers)
         return tuple((apart.get(row[0], row[0]), *row[1:]) for row in rows) if apart else rows
+    if isinstance(program, Rank) and program.entity == ENTITY_GROUP and program.figure:     # the top group's figure, the group beside it
+        return tuple((row[1], row[0], *row[2:]) for row in rows)
     if isinstance(program, Check) and program.said is None:
         return tuple((("Yes" if row[0] == "True" else "No" if row[0] == "False" else row[0]), *row[1:]) for row in rows)
     sources: tuple = ()
@@ -199,6 +223,10 @@ def _cell_key(cell) -> tuple:
 
 
 _PLAIN_WRITING = re.compile(r"^[\d\s.,+\-−]*$")     # digits, separators and signs: a number written plainly
+# a day written as a timestamp at its first instant, at no offset ("1936-07-09 00:00:00+00:00", "2011-07-22T00:00Z"):
+# the day itself, as a system exports a column of days, and the answer gives the day (DataBench's find set, Central/14:
+# "the dates of the top 4 highest maximum temperatures" are 1936-07-09 ...)
+_MIDNIGHT = re.compile(r"\d{4}-\d{2}-\d{2}[ T]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00:?00)?")
 
 
 def _writings(table, position: int) -> dict[tuple, str]:
@@ -214,7 +242,8 @@ def _writings(table, position: int) -> dict[tuple, str]:
         key = ("number", float(number)) if number is not None else ("day", day) if day is not None else None
         if key is not None and written not in (None, ""):
             held.setdefault(key, set()).add(str(written))
-    return {key: next(iter(texts)) for key, texts in held.items() if len(texts) == 1 and not _PLAIN_WRITING.match(next(iter(texts)))}
+    return {key: next(iter(texts)) for key, texts in held.items()
+            if len(texts) == 1 and not _PLAIN_WRITING.match(next(iter(texts))) and not _MIDNIGHT.fullmatch(next(iter(texts)))}
 
 
 def run_dual(program: Program, tables: RequestTables, *, slug: str = "program", python_row_limit: int = 10_000) -> Result:

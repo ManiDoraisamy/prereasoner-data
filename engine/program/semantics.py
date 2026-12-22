@@ -5,6 +5,7 @@ rule, so a read-as line or a test can cite why a rule is what it is. No score re
 """
 from __future__ import annotations
 
+import math
 import re
 from decimal import Decimal
 
@@ -56,6 +57,33 @@ def fold(value: object) -> str:
 def number_text(value: float | int | Decimal) -> str:
     """A number as exact text: 36.0 is "36", 0.1 is "0.1"."""
     return canonical_decimal(Decimal(str(value)))
+
+
+def bands_name(bands: tuple[float, ...]) -> str:
+    """Stated ranges by their edges, lowest first, an open last one a plus: (0, 18, 30, 50, inf) is "0|18|30|50|+"."""
+    return "|".join("+" if edge == math.inf else number_text(edge) for edge in bands)
+
+
+def bands_named(name: str) -> tuple[float, ...]:
+    """bands_name's inverse."""
+    return tuple(math.inf if edge == "+" else float(edge) for edge in name.split("|"))
+
+
+def band_labels(bands: tuple[float, ...]) -> tuple[str, ...]:
+    """Each range as a question writes it: "0-18", "18-30", "30-50", "50+"."""
+    edges = [number_text(edge) for edge in bands if edge != math.inf]
+    return tuple(f"{low}-{high}" for low, high in zip(edges, edges[1:])) + ((f"{edges[-1]}+",) if bands[-1] == math.inf else ())
+
+
+def band_of(number: float | None, bands: tuple[float, ...]) -> str | None:
+    """The stated range a number is in, or None outside them all. An edge two ranges share is the lower one's: 18 is
+    in "0-18", as a range written "0-18" holds its own end, and the lowest edge is in the first."""
+    if number is None or number < bands[0]:
+        return None
+    for label, high in zip(band_labels(bands), bands[1:]):
+        if number <= high:
+            return label
+    return None
 
 
 def cell_number(cell: Cell | None) -> float | None:

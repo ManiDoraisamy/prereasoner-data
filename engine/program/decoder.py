@@ -16,7 +16,8 @@ from typing import Callable, Mapping, Sequence
 
 from engine.program.catalog import Catalog, CatalogTable
 from engine.program.index import Atom, TableIndex, index_of
-from engine.program.semantics import fold
+from engine.program.semantics import bands_named, fold
+from engine.program.names import SLOT_BANDS
 from engine.program.language import (SUMMED_IN, Absent, Between, Words, Across, Agg, Taken, addresses_printed, shows_its_choice, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, answer_type_of, is_sound, measure_columns, measure_coordinates, peers_name, period_from_name, shown_together, Stated, STATED_POWERS)
 from engine.program.names import (BETWEEN, CELL_AGGREGATES, FIRST, LAST, ORDER_ENDS, LONGEST_RUN, LOWEST, RUN, SERIES_AGGREGATES, SLOT_ORDER, A_COUNT, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, ANY, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, EVERY, EVERY_COLUMN, GT, IS, LT, NEIGHBOURS, NO, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, AGG, AVG, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, MAX, MIN, MINUS, NE, NUMBER_AGGREGATES, OVER, PLUS, RANK, ROW_OPS, SHOW, SLOT_AGGREGATE,
                                   SLOT_ANSWER_TYPE, SLOT_BLANK, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_COMPARISON, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_DIRECTION, SLOT_ENTITY, SLOT_FILTER, SLOT_FORM, SLOT_KEY, SLOT_LINE, SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION,
@@ -126,7 +127,7 @@ def _measure_order(table: CatalogTable, measure) -> tuple:
     if isinstance(measure, DateOf):
         return (3, "", (rank[measure.column.position],))
     if isinstance(measure, Words):
-        return (5, "", (rank[measure.column.position],))
+        return (5, "c" if measure.characters else "", (rank[measure.column.position],))
     if isinstance(measure, LineOrder):
         return (6, "", ())
     return (4, "", tuple(sorted(rank[column.position] for column in measure.columns)))
@@ -520,6 +521,9 @@ def _absent_listing(table_id: str, shown: Col, key: Col, by: Col, where: tuple[C
     return Show(table_id, (shown,), (), listing=True, absent=Absent(key, by, where))
 
 
+BAND_KEYS_MOST = 3     # the number columns stated ranges are tried as the groups of, the likeliest keys
+
+
 class _Search:
     """One question's frames."""
 
@@ -757,15 +761,22 @@ class _Search:
             return None
         return (above[0], below[0]), self.s(above[1]) + self.s(below[1])
 
-    def rank_counts(self) -> list[tuple[int, str]]:
+    def rank_counts(self, apart: tuple[float, ...] = ()) -> list[tuple[int, str]]:
         """The whole numbers the question states that could say how many a rank keeps (2 to RANK_COUNT_MOST), each with
-        the coordinate that states it; at most two, the likeliest first."""
+        the coordinate that states it; at most two, the likeliest first. apart: numbers that state something else (the
+        edges of stated ranges), which say how many of nothing."""
         out = []
         for name in sorted(self.positive(SLOT_NUMBER), key=lambda name: (round(-self.s(name), _ROUND), name)):
             value = float(name.split(":", 1)[1])
-            if value.is_integer() and 2 <= value <= RANK_COUNT_MOST and int(value) not in {n for n, _ in out}:
+            if value.is_integer() and 2 <= value <= RANK_COUNT_MOST and value not in apart and int(value) not in {n for n, _ in out}:
                 out.append((int(value), name))
         return out[:2]
+
+    def stated_bands(self) -> list[tuple[tuple[float, ...], str]]:
+        """The ranges the question states for a number column's groups (words.py reads them), with the coordinate that
+        states them; the likeliest."""
+        names = sorted(self.positive(SLOT_BANDS), key=lambda name: (round(-self.s(name), _ROUND), name))
+        return [(bands_named(name.split(":", 1)[1]), name) for name in names[:1]]
 
     def type_score(self, kind: str) -> float:
         return self.s(coordinate(SLOT_ANSWER_TYPE, kind))
@@ -1031,9 +1042,15 @@ class _Search:
                     options.append(_Option(peers.score + weight, Across(tuple(Col(table.id, position) for position in peers.payload))))
         if dates:
             options.extend(_Option(self.s(coordinate(SLOT_MEASURE, Col(table.id, position).name)), DateOf(Col(table.id, position))) for position in index.date_columns)
-        # a column of prose measured by its words ("the longest post"), where the reading names it as the measure
-        options.extend(_Option(self.s(coordinate(SLOT_MEASURE, Col(table.id, position).name)), Words(Col(table.id, position)))
-                       for position in table.prose_columns if self.s(coordinate(SLOT_MEASURE, Col(table.id, position).name)) > 0)
+        # a column of prose measured by its words ("the longest post") or, a list aside, its characters ("the lengths of
+        # the longest headlines"), where the reading names it as the measure: the two are built alike and the choice reads
+        # which the question means
+        for position in table.prose_columns:
+            named = self.s(coordinate(SLOT_MEASURE, Col(table.id, position).name))
+            if named > 0:
+                options.append(_Option(named, Words(Col(table.id, position))))
+                if position in table.character_counts:
+                    options.append(_Option(named, Words(Col(table.id, position), characters=True)))
         held = sorted(((option, _measure_order(table, option.payload)) for option in options), key=lambda item: (round(-item[0].score, _ROUND), item[1]))
         self.slots[key] = [option for option, _ in held]
         return self.slots[key]
@@ -1257,6 +1274,9 @@ class _Search:
         distinct = agg + s(coordinate(SLOT_AGGREGATE, COUNT_DISTINCT)) + self.type_score(A_COUNT)
         keys = self.column_options(table, all_positions, SLOT_MEASURE)
         frames += self.condition_frames(distinct, (keys,), lambda options, where: Agg(COUNT_DISTINCT, options[0], table.id, where), table, index, placed, max_policy=2)
+        # a list column's items counted apart beside its whole cells ("how many unique speakers" of "['A', 'B']" cells)
+        listed_columns = [option for option in keys if option.payload.position in table.list_columns]
+        frames += self.condition_frames(distinct, (listed_columns,), lambda options, where: Agg(COUNT_DISTINCT, options[0], table.id, where, items=True), table, index, placed, max_policy=2) if listed_columns else []
         # rank
         rank = s(coordinate(SLOT_FORM, RANK)) + table_score
         rank_measures = self.measure_options(table, index, dates=True)
@@ -1277,6 +1297,28 @@ class _Search:
             frames += self.condition_frames(sized, (group_keys, plain), lambda options, where, d=direction: Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=SUM, by_size=True), table, index, atoms, rank=True, max_policy=2)
             counted = group + s(coordinate(SLOT_AGGREGATE, COUNT))
             frames += self.condition_frames(counted, (group_keys,), lambda options, where, d=direction: Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT), table, index, atoms, rank=True, max_policy=2, choices=True)
+            # "how many songs were released in the year with the most releases": the top group's own figure the answer,
+            # offered beside the group where the reading holds the answer a count (or, of a total, a number)
+            figure_keys = self.column_options(table, all_positions + ([SECTION] if any(table.section_texts) else []), SLOT_KEY)     # the figure's type scores, not the key's
+            if self.type_score(A_COUNT) > 0:
+                frames += self.condition_frames(counted + self.type_score(A_COUNT), (figure_keys,), lambda options, where, d=direction: Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, figure=True), table, index, atoms, rank=True, max_policy=2)
+            # "the most common age range (0-18, 18-30, 30-50, 50+)": the ranges the question states the groups of a
+            # number key, the answer a range as written; the numbers that are their edges state no count of a rank
+            for bands, stated in self.stated_bands():
+                banded = counted + s(stated) + self.type_score(A_NAME)
+                band_keys = [option for option in figure_keys if option.payload.position in index.number_columns][:BAND_KEYS_MOST]
+                frames += self.condition_frames(banded, (band_keys,), lambda options, where, d=direction, b=bands: Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, bands=b), table, index, atoms, rank=True, max_policy=2, choices=True)
+                for n, several in self.rank_counts(apart=bands):
+                    frames += self.condition_frames(banded + s(several), (band_keys,), lambda options, where, d=direction, b=bands, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, count=n, bands=b)), table, index, atoms, rank=True, max_policy=2)
+            if self.type_score(A_NUMBER) > 0:
+                totalled = group + s(coordinate(SLOT_AGGREGATE, SUM)) + self.type_score(A_NUMBER)
+                frames += self.condition_frames(totalled, (figure_keys, measures), lambda options, where, d=direction: Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=SUM, figure=True), table, index, atoms, rank=True, max_policy=2)
+            # a list column's items as the groups, beside its whole cells ("the most mentioned user" of "['A', 'B']" cells)
+            listed_keys = [option for option in group_keys if option.payload.position in table.list_columns]
+            if listed_keys:
+                frames += self.condition_frames(counted, (listed_keys,), lambda options, where, d=direction: Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, items=True), table, index, atoms, rank=True, max_policy=2, choices=True)
+                if self.type_score(A_COUNT) > 0:     # "how many times has the most mentioned user been mentioned": the top item's count
+                    frames += self.condition_frames(counted + self.type_score(A_COUNT), ([option for option in figure_keys if option.payload.position in table.list_columns],), lambda options, where, d=direction: Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, items=True, figure=True), table, index, atoms, rank=True, max_policy=2)
             # a date key's year or month of any year as the group ("which year had the most hires", "which month were
             # the most games played"): offered beside the day's own groups, under the same scores, for a count and a
             # total. Not its year-month: a group cell '2009-10' answers "which month" as no one asks it (the month's
@@ -1293,6 +1335,8 @@ class _Search:
                 if worded:     # "the word counts of the 3 longest posts": the figures themselves, which no column shows
                     frames += self.condition_frames(line + many + self.type_score(A_NUMBER), (worded,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_LINE, table.id, d, where, options[0], (), count=n)), table, index, atoms, rank=True)
                 frames += self.condition_frames(counted + many, (group_keys,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, count=n)), table, index, atoms, rank=True, max_policy=2)
+                if listed_keys:     # the top items of a list column
+                    frames += self.condition_frames(counted + many, (listed_keys,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, count=n, items=True)), table, index, atoms, rank=True, max_policy=2)
                 summed = group + s(coordinate(SLOT_AGGREGATE, SUM)) + many
                 frames += self.condition_frames(summed, (group_keys, measures), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=SUM, count=n)), table, index, atoms, rank=True, max_policy=2)
                 for function in (AVG, MIN, MAX):     # "the bottom 2 branches by average rating"

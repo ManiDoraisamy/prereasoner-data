@@ -13,10 +13,12 @@ from engine.deterministic.lower import rows_view, shared_entries
 from engine.program.catalog import Catalog
 from engine.program.language import (Absent, Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_labels, addresses_printed, columns_of)
 from engine.program.names import AFTER, ANY, FIRST, DEVIATION, IS, MEDIAN, SAME, ANYWHERE, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, EQ, EVERY, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, NO, OVER, PLUS, STARTS, SUM, TIMES, TIE_DOWN, TIE_UP
+from engine.program.semantics import bands_name
 from engine.program.semantics import fold as fold_text
-from engine.program.store import (LABEL, LABEL_LENGTH, LINE, LOOKUP, ONE_ROW, PEER_FOLD, PEER_NAME, PEER_NUMBER, POSITION, RATES, ROLE, SECTION_FOLD, SECTION_PATH, SECTION_TEXT,
-                                  day_column, fold_column, number_column, peers_table, position_of, rate_column, rate_day_column, sql_table, table_id_of,
-                                  text_column, trail_table, words_column)
+from engine.program.store import BAND, BANDS, bands_table
+from engine.program.store import (ITEM, LABEL, LABEL_LENGTH, LINE, LOOKUP, ONE_ROW, PEER_FOLD, PEER_NAME, PEER_NUMBER, POSITION, RATES, ROLE, SECTION_FOLD, SECTION_PATH,
+                                  SECTION_TEXT, characters_column, day_column, fold_column, items_table, number_column, peers_table, position_of, rate_column,
+                                  rate_day_column, sql_table, table_id_of, text_column, trail_table, words_column)
 from engine.sheet.names import RECORD
 from engine.sql_ast import (Abs, Aggregate, BinaryExpr, BlankAsZero, BooleanExpr, ColumnRef, Comparison, DatePart, InPredicate, Join, Literal, LongestRun, OrderTerm, Rounded, ScalarSubquery, SelectItem, SelectQuery, SQLType, Star, and_predicates, column_refs)
 
@@ -118,8 +120,21 @@ def _data_lines(table: str):
     return Comparison(ColumnRef(sql_table(table), ROLE, SQLType.TEXT), "=", Literal(RECORD, SQLType.TEXT))
 
 
-def _words(column: Col) -> ColumnRef:
-    return ColumnRef(sql_table(column.table), words_column(column.position), SQLType.REAL)
+def _items_source(table: str, position: int, where: tuple[Condition, ...], printed: bool) -> tuple[str, tuple[Join, ...], ColumnRef, list]:
+    """A list column's items as rows (items_table), joined to their lines: the view, the join, the item, and the terms
+    that keep the column's items on the lines the conditions keep."""
+    items = items_table(table)
+    join = Join(sql_table(table), ColumnRef(items, LINE, SQLType.INTEGER), ColumnRef(sql_table(table), LINE, SQLType.INTEGER))
+    terms = [Comparison(ColumnRef(items, POSITION, SQLType.INTEGER), "=", Literal(position, SQLType.INTEGER))]
+    if not printed:
+        terms.append(_data_lines(table))
+    terms.extend(map(_condition, where))
+    return items, (join,), ColumnRef(items, ITEM, SQLType.TEXT), terms
+
+
+def _words(measure: Words) -> ColumnRef:
+    column = measure.column
+    return ColumnRef(sql_table(column.table), (characters_column if measure.characters else words_column)(column.position), SQLType.REAL)
 
 
 def _measure(measure: Measure):
@@ -128,7 +143,7 @@ def _measure(measure: Measure):
     if isinstance(measure, LineOrder):
         return ColumnRef(sql_table(measure.table), LINE, SQLType.INTEGER)
     if isinstance(measure, Words):
-        return _words(measure.column)
+        return _words(measure)
     if isinstance(measure, DateOf):
         return _day(measure.column)
     if isinstance(measure, Size):
@@ -154,7 +169,7 @@ def _present(measure: Measure):
     if isinstance(measure, LineOrder):     # every line stands somewhere
         return None
     if isinstance(measure, Words):
-        return _is_null(_words(measure.column), negated=True)
+        return _is_null(_words(measure), negated=True)
     if isinstance(measure, DateOf):
         return _is_null(_day(measure.column), negated=True)
     if isinstance(measure, Size):
@@ -240,6 +255,9 @@ def _agg_query(program: Agg, catalog: Catalog) -> SelectQuery:
         return SelectQuery((SelectItem(run, VALUE),), sql_table(table), where=_data_lines(table))
     if program.cells:
         return _cells_query(program, addresses_printed(program.where))
+    if program.items:     # a list column's items counted apart
+        source, joins, item, terms = _items_source(table, program.measure.position, program.where, addresses_printed(program.where))
+        return SelectQuery((SelectItem(Aggregate("COUNT", item, distinct=True), VALUE),), source, joins=joins, where=_where(*terms))
     guard = None
     if program.function == COUNT:
         value = Aggregate("COUNT", Star())
@@ -299,22 +317,43 @@ def _rank_query(program: Rank, catalog: Catalog) -> SelectQuery:
             return SelectQuery((tied, *select), sql_table(table), where=where, order_by=broken, limit=1)
         return SelectQuery((tied, *select), sql_table(table), where=where, order_by=(OrderTerm(value, order),), limit=1, with_ties=True)
     if program.entity == ENTITY_GROUP:     # a date key may group by its year-month, year or month of any year (grain)
-        key = DatePart(program.grain, _day(program.key)) if program.grain is not None else _fold(program.key)
-        if program.function == COUNT:
-            value, guard = Aggregate("COUNT", Star()), None
+        source, joins = sql_table(table), ()
+        if program.items:     # each item of the key's lists a group, counted once for each time a kept line lists it
+            source, joins, key, terms = _items_source(table, program.key.position, program.where, printed)
+            value, where = Aggregate("COUNT", Star()), _where(*terms)
+        elif program.bands:     # each stated range of the key's numbers a group, of the lines whose number it holds
+            source, joins, key, terms = _bands_source(table, program.key.position, program.bands, program.where, printed)
+            value, where = Aggregate("COUNT", Star()), _where(*terms)
         else:
-            value, guard = Aggregate(_FUNCTIONS[program.function], _measure(program.measure)), _present(program.measure)
-        where = _where(None if printed else _data_lines(table), *map(_condition, program.where), _is_null(key, negated=True), guard)
+            key = DatePart(program.grain, _day(program.key)) if program.grain is not None else _fold(program.key)
+            if program.function == COUNT:
+                value, guard = Aggregate("COUNT", Star()), None
+            else:
+                value, guard = Aggregate(_FUNCTIONS[program.function], _measure(program.measure)), _present(program.measure)
+            where = _where(None if printed else _data_lines(table), *map(_condition, program.where), _is_null(key, negated=True), guard)
         ranked = OrderTerm(Abs(value) if program.by_size else value, order)
         keyed = OrderTerm(key, "DESC" if program.tie == TIE_DOWN else "ASC")     # a tie broken by the key, A to Z unless the question states Z to A
         if program.nth > 1:        # the one group at that place
-            return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), sql_table(table), where=where, group_by=(key,), order_by=(ranked, keyed), limit=1, offset=program.nth - 1)
+            return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), source, joins=joins, where=where, group_by=(key,), order_by=(ranked, keyed), limit=1, offset=program.nth - 1)
         if program.count > 1:      # exactly that many groups
-            return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), sql_table(table), where=where, group_by=(key,), order_by=(ranked, keyed), limit=program.count)
-        if program.tie is not None:     # an order stated for ties: the one group first in it
-            return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), sql_table(table), where=where, group_by=(key,), order_by=(ranked, keyed), limit=1)
-        return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), sql_table(table), where=where, group_by=(key,), order_by=(ranked,), limit=1, with_ties=True)
+            return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), source, joins=joins, where=where, group_by=(key,), order_by=(ranked, keyed), limit=program.count)
+        if program.tie is not None or program.figure:     # an order stated for ties: the one group first in it; a figure asked is one figure, tied groups sharing it
+            return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), source, joins=joins, where=where, group_by=(key,), order_by=(ranked, keyed), limit=1)
+        return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), source, joins=joins, where=where, group_by=(key,), order_by=(ranked,), limit=1, with_ties=True)
     return _peer_query(program, printed, order)
+
+
+def _bands_source(table: str, position: int, bands: tuple[float, ...], where: tuple[Condition, ...], printed: bool) -> tuple[str, tuple[Join, ...], ColumnRef, list]:
+    """A number column's lines by the ranges the question states (bands_table), joined to their lines: the view, the
+    join, the range, and the terms that keep the column's ranges on the lines the conditions keep."""
+    held = bands_table(table)
+    join = Join(sql_table(table), ColumnRef(held, LINE, SQLType.INTEGER), ColumnRef(sql_table(table), LINE, SQLType.INTEGER))
+    terms = [Comparison(ColumnRef(held, POSITION, SQLType.INTEGER), "=", Literal(position, SQLType.INTEGER)),
+             Comparison(ColumnRef(held, BANDS, SQLType.TEXT), "=", Literal(bands_name(bands), SQLType.TEXT))]
+    if not printed:
+        terms.append(_data_lines(table))
+    terms.extend(map(_condition, where))
+    return held, (join,), ColumnRef(held, BAND, SQLType.TEXT), terms
 
 
 def _peer_cells(table: str, positions, where: tuple[Condition, ...], printed: bool) -> tuple[list, tuple]:
@@ -400,6 +439,11 @@ def _top_value(program: Rank, catalog: Catalog, numeric: bool, line: bool = Fals
         measure = _measure(program.measure)
         where = _where(None if printed else _data_lines(table), *map(_condition, program.where), _present(program.measure))
         return ScalarSubquery(SelectQuery((SelectItem(value, VALUE),), sql_table(table), where=where, order_by=(OrderTerm(measure, order), OrderTerm(ColumnRef(sql_table(table), LINE, SQLType.INTEGER))), limit=1))
+    if program.items or program.bands:     # the top item of a list column, the top stated range of a number column: the first by its text among tied ones
+        source, joins, item, terms = (_items_source(table, program.key.position, program.where, printed) if program.items
+                                      else _bands_source(table, program.key.position, program.bands, program.where, printed))
+        return ScalarSubquery(SelectQuery((SelectItem(item, VALUE),), source, joins=joins, where=_where(*terms), group_by=(item,),
+                                          order_by=(OrderTerm(Aggregate("COUNT", Star()), order), OrderTerm(item)), limit=1))
     key = _fold(program.key)
     if program.function == COUNT:
         ranked, guard = Aggregate("COUNT", Star()), None

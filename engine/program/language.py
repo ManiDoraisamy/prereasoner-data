@@ -11,7 +11,8 @@ from typing import TypeAlias
 from engine.program.names import (CELL_AGGREGATES, ORDER_ENDS, SUM, A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, BEFORE, BETWEEN, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, GT, LT, EVERY, EVERY_COLUMN, IS, NO, QUANTIFIERS, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_ORDER, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, FIRST, LAST, LOWEST, AGG, AGGREGATES, ANCHORS, ANYWHERE, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, LONGEST_RUN, RUN, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, HIGHEST,
                                   MINUS, NE, NUMBER_AGGREGATES, SERIES_AGGREGATES, OVER, PLUS, RANK, RANK_ENTITIES, ROW_OPS, SHOW, SLOT_AGGREGATE, SLOT_ANSWER_TYPE, SLOT_BLANK, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_COMPARISON, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_DIRECTION, SLOT_ENTITY, SLOT_FILTER, SLOT_FORM, SLOT_KEY, SLOT_LINE,
                                   SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION, SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, GRAINS, BREAKDOWN_GRAINS, PERCENT_OP, coordinate, SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_TIE, TIES)
-from engine.program.semantics import fold, number_text
+from engine.program.names import SLOT_BANDS
+from engine.program.semantics import bands_name, fold, number_text
 from engine.sheet.names import P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_YEAR, PERIOD_KINDS
 
 SECTION = -1     # the position of a table's section, which behaves as a text column
@@ -76,9 +77,12 @@ class Across:
 @dataclass(frozen=True, slots=True)
 class Words:
     """A text cell's number of words, line by line: its text, spaces cleaned, split at its spaces ("the longest post",
-    "the 4 shortest posts" by their words). Only a column of prose holds them (CatalogTable.prose_columns); a blank
-    cell is no line."""
+    "the 4 shortest posts" by their words), or a list cell's items ("the article with the most keywords",
+    CatalogTable.list_columns). characters: its number of characters instead ("the lengths of the 5 longest
+    headlines" are 96, 96, 95 ... characters in DataBench's find set, NYTimes/18), for prose, not lists. Only a column
+    of prose or of lists holds them (CatalogTable.prose_columns); a blank cell is no line."""
     column: Col
+    characters: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -505,10 +509,13 @@ class Agg:
     taken: Taken | None = None     # the figure reads lines taken by place (Taken), not every line the conditions keep
     cells: bool = False
     summaries: bool = False
+    items: bool = False     # a distinct count of a list column's items, each item a value ("how many unique speakers"; CatalogTable.items)
 
     def __post_init__(self):
         if self.summaries and (self.function not in SUMMED_IN or self.cells or self.taken is not None or addresses_printed(self.where)):
             raise ValueError("a figure of every line the conditions keep reads the summary lines beside the lines they stand for")
+        if self.items and (self.function != COUNT_DISTINCT or self.cells or self.magnitude or self.taken is not None):
+            raise ValueError("a list's items are counted apart, and nothing else")
         if self.cells and (self.function not in CELL_AGGREGATES or not isinstance(self.measure, Across) or self.magnitude or self.taken is not None):
             raise ValueError("cell by cell reads an average, a lowest or a highest of peer columns")
         if self.taken is not None and (self.function not in (*NUMBER_AGGREGATES, COUNT) or self.magnitude or addresses_printed(self.where)
@@ -552,6 +559,15 @@ class Rank:
            them ("If you find a tie then keep the highest IDs", "If there is a tie use reverse alphabetical order"), and a
            rank of one keeps exactly one line or group, the first in that order, where without it every tied one is kept.
            None: ties as above.
+    items  a group rank's key is a list column (CatalogTable.list_columns) whose cells' items are its groups, each line
+           counted once for each item it holds ("the most mentioned user", "the top 4 mentioned names": the items of
+           "['Alice', 'Bob']" are Alice and Bob, where its whole cell is one group without it); a count alone.
+    bands  the ranges the question states as a number key's groups ("the most common age range (0-18, 18-30, 30-50,
+           50+)"), by their edges, an open last range's end infinite: each line is in the range that holds its number
+           (semantics.band_of), a line outside them all in none; a count alone.
+    figure a group rank answers with the top group's figure, the group beside it ("how many songs were released in the
+           year with the most releases" is 489, of 2020): the same ranking, the figure the answer where the question
+           asks a number. One group, the top one.
     """
     entity: str
     table: str
@@ -568,8 +584,18 @@ class Rank:
     grain: str | None = None
     nth: int = 1
     tie: str | None = None
+    items: bool = False
+    figure: bool = False
+    bands: tuple[float, ...] = ()
 
     def __post_init__(self):
+        if self.bands and (self.entity != ENTITY_GROUP or self.function != COUNT or self.grain is not None or self.items or self.by_size
+                           or len(self.bands) < 3 or any(low >= high for low, high in zip(self.bands, self.bands[1:]))):
+            raise ValueError("stated ranges group a number key's lines, counted, by two ranges or more in ascending order")
+        if self.figure and (self.entity != ENTITY_GROUP or self.count != 1 or self.nth != 1):
+            raise ValueError("the figure of a ranking is its top group's, and nothing else")
+        if self.items and (self.entity != ENTITY_GROUP or self.function != COUNT or self.grain is not None or self.by_size):
+            raise ValueError("a list's items are counted as the groups of a group rank, and nothing else")
         if self.tie is not None and (self.tie not in TIES or self.entity == ENTITY_PEER or self.mark is not None or isinstance(self.measure, LineOrder)
                                      or (self.entity == ENTITY_LINE and (not self.shown or self.shown[0].position < 0))):
             raise ValueError("a stated order for ties breaks a ranking of lines by a shown column of the table, or of groups by their key")
@@ -1014,6 +1040,8 @@ def _body_coordinates(program: Program) -> list[str]:
             names.append(coordinate(SLOT_NTH, str(program.nth)))
         if program.tie is not None:
             names.append(coordinate(SLOT_TIE, program.tie))
+        if program.bands:
+            names.append(coordinate(SLOT_BANDS, bands_name(program.bands)))
     for condition in program.where:
         names.extend(condition_coordinates(condition))
     return names
@@ -1059,6 +1087,10 @@ def answer_type_of(program: Program, column_kind) -> str:
         return A_DATE if program.mark is None and hasattr(catalog, "peers_kind") and catalog.peers_kind(program.table, program.peers) == A_DATE else A_NAME
     if program.entity == ENTITY_LINE and not program.shown:      # the figures themselves
         return A_NUMBER
+    if program.entity == ENTITY_GROUP and program.figure:        # the top group's figure
+        return A_COUNT if program.function == COUNT else A_NUMBER
+    if program.entity == ENTITY_GROUP and program.bands:         # a stated range, by its writing
+        return A_NAME
     return _type_of_column(program.key, column_kind) if program.entity == ENTITY_GROUP else _type_of_shown(program.shown, column_kind)
 
 
