@@ -18,19 +18,19 @@ Your `orders.csv` has a `City`, an `Amount` and a `Currency` column. It has no c
 |---|---|---|
 | Paris | 840 | EUR |
 | Strasbourg | 400 | EUR |
-| Kehl | 310 | EUR |
+| Berlin | 310 | EUR |
 | New York | 500 | USD |
 
 You ask:
 
 > sales in France in US dollars
 
-Kehl is a German town across the Rhine from Strasbourg. Prereasoner answers in five steps:
+Prereasoner answers in five steps:
 
 1. **Read the sheet.** Each tab becomes a table. Each column gets a SQL type, such as `TEXT` for `City` and
    `NUMERIC` for `Amount`.
 2. **Link the sheet to world data.** The `City` column is typed as a city. Each cell is matched by meaning to a city
-   in the knowledgebase, which knows that Strasbourg is in France, Kehl is in Germany and New York is in the United
+   in the knowledgebase, which knows that Strasbourg is in France, Berlin is in Germany and New York is in the United
    States. The `Currency` column holds currency codes, so each amount gets the European Central Bank's exchange rate
    for the currency in its row.
 3. **Read the question.** The engine lists what the question could mean: which column to add up, which rows to keep
@@ -40,7 +40,7 @@ Kehl is a German town across the Rhine from Strasbourg. Prereasoner answers in f
 4. **Build and run the query.** Rules turn those picks into a typed SQL query. No model writes it. The query runs on
    a private SQLite database made for this one request.
 5. **Show the work.** You get the answer, $1,327.30 at €1 = $1.0704, with its SQL. Each step is a sheet you can
-   open: enriched, exchange rates, filtered and calculated. Kehl and New York are not in the filtered sheet.
+   open: enriched, exchange rates, filtered and calculated. Berlin and New York are not in the filtered sheet.
 
 If a city can't be matched or a rate is missing for a date, the answer says which rows it left out instead of
 guessing.
@@ -143,10 +143,12 @@ from a calculation that is already typed, so it needs no model and no database s
 from engine.program.catalog import Catalog
 from engine.program.execute import run_dual
 from engine.program.language import Agg, Col, Equals
+from engine.program.lowering import to_query
 from engine.program.names import SUM
-from engine.program.output import formula, read_as
+from engine.program.output import read_as
 from engine.program.store import RequestTables
 from engine.sheet import compile_workbook, workbook_from_json
+from engine.sql_ast import render_query
 
 rows = [["Region", "Passengers"], ["Intl", 5], ["Dom", 50], ["Intl", 6],
         ["Intl", 7], ["Dom", 40]]
@@ -157,7 +159,7 @@ table = catalog.tables[0].id
 international = Equals(Col(table, 0), "intl")
 total = Agg(SUM, Col(table, 1), table, (international,))
 print(read_as(total, catalog))
-print(formula(total, tables))
+print(render_query(to_query(total, catalog)))
 print(run_dual(total, tables).rows)
 ```
 
@@ -165,13 +167,15 @@ It prints:
 
 ```text
 the total of Passengers on "Traffic" where Region is "Intl"
-=SUMIFS('Traffic'!B2:B6,'Traffic'!A2:A6,"Intl")
+SELECT SUM("_t0"."c1_n") AS "value" FROM "_t0" WHERE ("_t0"."_role" = 'record' AND "_t0"."c0_f" = 'intl')
 (('18',),)
 ```
 
-The first line is how the question was read. The second is the same calculation as a spreadsheet formula. The third
-is the result: the international flights carry 18 passengers. `run_dual` runs the SQL and the Python and checks
-that they agree. Change the first 5 to 9 and the result is 22. Change the domestic 50 and it stays 18.
+The first line is how the question was read. The second is the SQL. `_t0` is the Traffic tab as the engine stores it:
+`c0_f` is the Region column in lowercase for matching, `c1_n` is the Passengers column as a number and
+`_role = 'record'` keeps the data rows, not the header or total rows. The third is the result: the international
+flights carry 18 passengers. `run_dual` runs the SQL and the Python and checks that they agree. Change the first 5 to
+9 and the result is 22. Change the domestic 50 and it stays 18.
 
 **Run the full service.** `python -m engine.fetch_weights` downloads the public runtime files (about 470 MB, no
 account or token) and checks each one against its pinned hash. See [runtime artifacts](engine/data/README.md), then
