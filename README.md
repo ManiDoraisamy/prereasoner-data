@@ -12,12 +12,19 @@ fact your sheet doesn't have, such as a city's country, the query joins that tab
 
 ## An example
 
-Your `orders.csv` has a `City` column and an `Amount` column in euros. It has no country column. You ask:
+Your `orders.csv` has a `City` column and an `Amount` column in euros. It has no country column:
+
+| City | Amount |
+|---|---|
+| Paris | 840 |
+| Strasbourg | 400 |
+| Kehl | 310 |
+
+You ask:
 
 > sales in France in US dollars
 
-The orders are Paris €840, Strasbourg €400 and Kehl €310. Kehl is a German town across the Rhine from Strasbourg.
-Prereasoner answers in five steps:
+Kehl is a German town across the Rhine from Strasbourg. Prereasoner answers in five steps:
 
 1. **Read the sheet.** Each tab becomes a table. Each column gets a SQL type, such as `TEXT` for `City` and
    `NUMERIC` for `Amount`.
