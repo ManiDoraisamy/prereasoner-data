@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 
 import regress.run_dev_decisions as dev
-from engine.request_validation import MAX_REQUEST_BYTES
+from engine.request_validation import MAX_REQUEST_BYTES, MAX_UPLOAD_CELLS
 
 WIDE = 1_010   # past the worksheet limit of 1,000 columns (web/public/lib/upload-limits.js, sheets-addon/Code.js GRID_LIMITS)
 
@@ -81,7 +81,8 @@ def test_a_csv_file_past_the_engines_limits_is_refused_as_the_engine_refuses_it(
     for how in ("file", "sidebar"):
         assert [table["name"] for table in uploaded(within, how)] == ["bridge_counts"]
         assert [table["name"] for table in uploaded(lines(80_001), how)] == ["bridge_counts"]     # 8,000,105 characters
-    past = [(within + "".join(f"e{i},{i}\n" for i in range(377_326)), "has too many cells; maximum is 1000000"),
+    more = MAX_UPLOAD_CELLS // 2 - 122_675 + 1       # one line past the cells, of two columns (377,326 while they are 1,000,000)
+    past = [(within + "".join(f"e{i},{i}\n" for i in range(more)), f"has too many cells; maximum is {MAX_UPLOAD_CELLS}"),
             (",".join(f"c{i}" for i in range(WIDE)) + "\n" + ",".join("1" for _ in range(WIDE)) + "\n", "has too many columns; maximum is 1000"),
             (lines(MAX_REQUEST_BYTES // 100 + 1), "uploaded tables are too large")]     # 31,457,305 characters
     for how in ("file", "sidebar"):

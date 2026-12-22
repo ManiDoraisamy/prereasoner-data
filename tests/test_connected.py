@@ -674,6 +674,59 @@ def test_the_preparation_is_kept_by_what_the_links_reach() -> None:
     print("  PASS  the connected preparation is kept by what its links reach")
 
 
+def test_a_workbook_near_the_cache_is_kept_with_its_connected_form() -> None:
+    """A connected form holds more cells than its workbook, and the cache let go of one entry at a time: a workbook
+    whose cells with its form's pass the cache's kept its form alone, so every later question read the workbook's
+    stored record or prepared it again, and connected it again. DataBench test's 079_Coffee with a column of US states
+    (2,385,872 cells, its form 2,982,320, a cache of 5,000,000): 170 s, 193 s, 154 s and 169 s for four questions
+    through the served entry on the workstation (2026-12-22). A later question on the workbook prepares and connects
+    nothing. Contrastive: another workbook read meanwhile lets the first go whole, and the first's next question
+    prepares and connects it again."""
+    import engine.prepared as prepared_module
+    import engine.program.answer as answer
+    import engine.program.connected as connected_module
+    from unittest.mock import patch
+
+    _use_fake_reader()
+    tables = _tables()
+    others = normalize_tables([{"name": "stock", "columns": ["Item", "Units"], "rows": [["Nut", "4"], ["Bolt", "9"]]}])
+    done = {"prepared": 0, "connected": 0}
+    prepare, connect = answer.prepare, connected_module.connect
+
+    def prepared(workbook):
+        done["prepared"] += 1
+        return prepare(workbook)
+
+    def connected(*args):
+        done["connected"] += 1
+        return connect(*args)
+
+    def question():
+        """One request on its own database: the workbook read, then connected, as TableQuery.workbook reads it."""
+        with scratch_database() as database:
+            _knowledgebase(database)
+            key, plain = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(tables))
+            return key, connected_workbook(key, plain, _links(), database.connection)[0]
+
+    kept = prepared_module._WORKBOOKS
+    with patch.dict(kept, clear=True):
+        key, identity = question()
+        own, form = kept[key][1], kept[identity][1]
+    assert form > own, (own, form)
+    with patch.dict(kept, clear=True), patch.object(prepared_module, "WORKBOOK_CACHE_CELLS", form), \
+            patch.object(answer, "prepare", prepared), patch.object(connected_module, "connect", connected):
+        assert question() == (key, identity) and done == {"prepared": 1, "connected": 1}, done
+        assert list(kept) == [key, identity], "the workbook is let go for its connected form"
+        question()
+        question()
+        assert done == {"prepared": 1, "connected": 1}, f"a later question prepares or connects the workbook again: {done}"
+        other, _ = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(others))
+        assert list(kept) == [other], "a workbook another pushes out goes with its connected form"
+        question()
+        assert done == {"prepared": 3, "connected": 2}, done      # the other workbook's preparation, then the first's again
+    print("  PASS  a workbook near the cache is kept with its connected form")
+
+
 # -------------------------------------------------------------------------------------------- through select_query
 def test_select_query_reads_the_connected_workbook_and_asks_the_currency_first() -> None:
     _use_fake_reader()
@@ -2834,6 +2887,7 @@ TESTS = [
     test_a_table_with_a_place_column_takes_no_entity_link,
     test_without_links_the_workbook_is_its_own,
     test_the_preparation_is_kept_by_what_the_links_reach,
+    test_a_workbook_near_the_cache_is_kept_with_its_connected_form,
     test_connecting_reads_only_the_columns_a_link_adds,
     test_select_query_reads_the_connected_workbook_and_asks_the_currency_first,
     test_the_spider_evaluator_connects_the_keys_serving_finds,

@@ -446,8 +446,10 @@ Only the retry (step 8 below) runs a query a model wrote.
 2. `prepared_workbook` compiles it, types its text dates (one Decisions call) and, beside them, asks the unit of
    magnitude each table writes its figures in from its title and headers (one Decisions call: `closed.scale_record`;
    "Fiscal Years 2020 to 2024 ($000)" counts thousands), warms the decoder and lists each table's targets, once per
-   content, kept in the process (`WORKBOOK_CACHE_CELLS`); requests that find its preparation in progress read its
-   result, kept or not, and a request reads its workbook once (`RequestDatabase` holds it); in a served request the stock
+   content, kept in the process (`WORKBOOK_CACHE_CELLS`, twice the cells an upload may hold: a workbook is kept with its
+   connected forms and let go with them, the least recently read first, never the one a request is reading; a workbook
+   past `LARGE_WORKBOOK_CELLS` is prepared while no other such one is); requests that find its preparation in progress
+   read its result, kept or not, and a request reads its workbook once (`RequestDatabase` holds it); in a served request the stock
    reading's vectors its conversation keeps for its tables are held before the reading (`hold_sheet_vectors`).
 3. In a served request the world layer's links connect it (`engine/program/connected.py`). `KnowledgeReasoner._serve`
    registers `link_request` on the request's database; the own-data path's first read of the workbook builds the

@@ -5,6 +5,70 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## Large workbooks: a workbook is kept with its connected forms, the cache follows the cell limit, one large preparation at a time (2026-12-22)
+
+Three rules of the prepared-workbook cache (`engine/prepared.py`), found by reading DataBench test's 079_Coffee
+(2,236,740 cells) in a worktree with the cell limit alone raised to 2,500,000. The limits do not move here: 1,000,000
+cells and 30 MiB stand until Cloud Run measures large files (the entry below). No answer moves: the four dev replays on
+the finished tree are at exact parity with the committed reference (WikiTableQuestions 300, messy 120, fresh dev 622
+and DataBench dev 300: no answer changed, no call missing, no error), the demo's 91 questions on its maps answer as the
+unchanged engine's do, field for field, and Coffee's 38 questions through the served entry answer on the finished
+engine as they did before the first rule below. The keep gate's DataBench set, read whole with the other two rules and
+the limit raised, answers its 308 questions inside today's limit exactly as the gate run of 2026-12-21 did (no answer,
+mark or first answer's text differs).
+
+**A workbook is kept with its connected forms** (this one changes production today). A connected form
+(`connected_workbook`: the workbook with the columns its links reach) holds more cells than its workbook, and the cache
+let go of one entry at a time, the least recently used. A linked workbook whose cells with its form's pass
+`WORKBOOK_CACHE_CELLS` therefore kept its form alone: every later question waited for the workbook's stored record or
+read it again, or prepared the workbook again, and connected it again. At today's limit, Coffee's first 59,000 lines
+with a column of US state names (944,016 cells, its form 1,180,000, the cache 2,000,000), four questions through the
+served entry on the workstation: 104.7 s, 17.8 s, 68.6 s and 64.6 s, and in a second run 80.3 s, 53.3 s, 33.4 s and
+67.8 s, before; 55.9 s, then 8.5 s, 5.4 s and 4.7 s after (the record's reading goes through the workstation's proxy,
+20 to 58 s of each later question; an instance reads it faster and connects again all the same). The whole file
+with that column (2,385,872 cells, its form 2,982,320, a cache of 5,000,000 at the raised limit): 170.5 s, 193.3 s,
+153.6 s and 168.7 s before; 154.8 s, then 17.3 s, 12.8 s and 9.7 s after. A form holds its workbook's tables
+(`engine/program/connected.py` `connect` copies the lines, not the cells), so a form kept without its workbook freed
+almost nothing: the process held 3.89 GiB before and 3.94 GiB after. The rule (`_keep_workbook`, `_let_go`): an entry
+names its workbook; the least recently read workbook goes with its forms, a workbook as recently read as its latest
+read part; the workbook a request is reading is never let go, and keeps the two forms one request reads
+(`REQUEST_FORMS`: the connected one, and that one with its money columns in the currency asked) past the cache; a form
+is kept only while its workbook is, and neither is kept when it alone is past the cache. So the cache holds its cells
+as before, or one workbook with its forms.
+
+**The cache follows the limit.** `WORKBOOK_CACHE_CELLS` was a number of its own (2,000,000) beside the upload's cell
+limit: with the limit alone raised, Coffee passed the cache and each request prepared it again (105 s and 103 s for two
+requests). It is twice the cells an upload may hold (`2 * MAX_UPLOAD_CELLS`, today's number), so two workbooks at the
+limit are kept whatever the limit is. The server's parse cache (4,000,000 cells) and the kept derivations
+(`engine/relations.py`, about 4,000,000 cells of workbooks) each hold a workbook of 2,500,000 cells and are not changed.
+
+**One large preparation at a time.** A workbook past `LARGE_WORKBOOK_CELLS` (1,000,000: none today, the limit) is
+prepared, and its stored record written, while no other such workbook is (`_one_large`), and the cache makes room
+before its preparation, not after (`_make_room`). One preparation of Coffee with its record's writing peaked 2.6 GiB
+above the process's level and two different workbooks of its size at once 5.24 GiB; with the rule the two peak 4.25 GiB,
+the second's first answer waiting for the first's preparation (203 s against 102 s on the workstation). A workbook
+within 1,000,000 cells waits for nothing, so no small request queues behind a large one, and a request waiting its
+turn gives up when its budget is spent (`engine/request_deadline.py`). This is the "one large preparation at a time
+per instance" the entry below names as the fallback, built before the measurement so that Cloud Run measures it. It
+takes its turn by the workbook's cells, the unit the limit and the cache count, where that entry says by measured
+bytes: a workbook's bytes are known only once it is prepared.
+
+**Not decided here: the limit.** What 2,500,000 cells would open was measured in that worktree on 2026-12-22, a dirty
+tree's runs, recorded when they are run on a commit: Coffee's 38 DataBench test questions served right 35 on each
+option; 47 of the never-read set's 65 refused questions answered, 44 and 43 served right; the keep gate's DataBench
+set 245 -> 282 right of 368 with none of its 308 answered questions moved, and the gate's rate rule not met (5 of the
+44 opened answers wrong without a mark where it allows 3). Whether the limit is released is the owner's decision after
+Cloud Run measures it; an instance that reads several large files in turn is one more case to measure there (the
+workstation's whole process tree peaked 7.9 GiB over eight such workbooks on Gemini's vectors and 12 GiB on bge-m3).
+
+Tests: `tests/test_request_database.py` (two workbooks at the cell limit kept; large workbooks one at a time and a
+small one waiting for nothing; a workbook kept with its forms and let go with them) and `tests/test_connected.py` (a
+workbook near the cache kept with its connected form, through the real preparation and connection); each fails on the
+rule it replaces. The clients' tests that held 1,000,000 as a number now read the definition
+(`sheets-addon/tests/addon.test.js`, `web/tests/workbook_import.test.js`, `web/tests/excel_host.test.mjs`,
+`tests/test_request_limits.py`, `tests/test_sidebar_read.py`), so the limit can move without them; the pin in
+`tests/test_request_limits.py` that holds the numbers until Cloud Run measures large files is untouched.
+
 ## Large files: one limit definition, a gzip upload, one CSV reading, one preparation (2026-12-20)
 
 The upload limits were held three times: `engine/request_validation.py`, `web/public/lib/upload-limits.js` and the

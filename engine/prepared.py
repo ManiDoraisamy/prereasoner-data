@@ -62,6 +62,7 @@ import numpy as np
 from engine import request_timing
 from engine.compute import background
 from engine.numeric import canonical_decimal, register_sqlite_decimal, sqlite_numeric
+from engine.request_validation import MAX_UPLOAD_CELLS
 
 # The preparation's own format. Raise it whenever what a preparation holds, or how it is computed, changes: a
 # stored preparation of another format is computed again.
@@ -121,9 +122,23 @@ def arm_deadline(connection) -> None:
     2026-11-28 the retry's query left the request's database with none."""
     from engine.request_deadline import expired
     connection.set_progress_handler(lambda: int(expired()), DEADLINE_STEPS)
-# Prepared workbooks (``prepared_workbook``) are kept until they hold these many cells: a prepared workbook holds its
-# catalog, the decoder's indexes and the stock reading's targets, several times the cells' own size.
-WORKBOOK_CACHE_CELLS = 2_000_000
+# Prepared workbooks (``prepared_workbook``) and their connected forms (``connected_workbook``) are kept until they hold
+# these many cells: a prepared workbook holds its catalog, the decoder's indexes and the stock reading's targets, several
+# times the cells' own size. Twice the cells an upload may hold (2,000,000 while the limit is 1,000,000), so two
+# workbooks at the limit are kept: held as a number of its own, a limit raised past it left the workbook prepared again
+# by every request that read it (DataBench test's 079_Coffee, 2,236,740 cells, with the limit alone raised to 2,500,000:
+# 105 s and 103 s for two requests on the workstation, 2026-12-22). What is let go when they are passed: ``_let_go``.
+WORKBOOK_CACHE_CELLS = 2 * MAX_UPLOAD_CELLS
+# The connected forms of its workbook one request reads (engine/tables.py TableQuery.workbook): the one its links
+# connect, and that one with its money columns in the currency the question asks for. The workbook a request is reading
+# keeps these many beside its own preparation, whatever the cache holds (``_let_go``).
+REQUEST_FORMS = 2
+# A workbook past these many cells is prepared, and its record written, one at a time in a process (``_one_large``). One
+# such preparation with the writing of its record peaks about 1.2 GiB a million cells: two workbooks of DataBench test's
+# 079_Coffee's size (2,236,740 cells) prepared at once peaked 5.24 GiB above the process's level, one alone 2.6 GiB (the
+# workstation, 2026-12-22), and an instance holds 8 GiB. Two workbooks of up to 1,000,000 cells, the upload's limit
+# until then, are what an instance was released holding at once: a workbook within them waits for nothing.
+LARGE_WORKBOOK_CELLS = 1_000_000
 # A served request's prepared workbook is kept in chat.prepared_table too, so a question on another instance reads it
 # rather than compiling the workbook again: the browser's sync and the chat's question reach the engine by different
 # routes that no affinity cookie joins, and the 12,165-row childcare file's first question compiled and prepared it on
@@ -1116,7 +1131,9 @@ def kept_reading(slot, compute):
             running.set()
 
 
-_WORKBOOKS: OrderedDict = OrderedDict()      # workbook identity -> (its preparation, its cells), oldest use first
+# identity -> (its preparation, its cells, its workbook's identity), oldest use first: a workbook's own preparation
+# under the workbook's identity, each connected form of it under the form's (connected_workbook)
+_WORKBOOKS: OrderedDict = OrderedDict()
 _WORKBOOKS_LOCK = threading.Lock()
 _PREPARING: dict[str, "_Preparing"] = {}     # workbook identity -> its preparation in progress
 _GRID_KEYS: OrderedDict = OrderedDict()     # ids of a workbook's grids -> (weak references to them, identity, cells)
@@ -1186,7 +1203,9 @@ def workbook_key(tabs):
 def prepared_workbook(tables, conversation=None):
     """(identity, preparation) of the workbook the own-data path reads for a request's tables: one tab per table, in
     the tables' order, each the table's grid (engine/tables.py table_grid). Prepared once per content
-    (engine/program/answer.py prepare) and kept, least recently used first out, while ``WORKBOOK_CACHE_CELLS`` hold.
+    (engine/program/answer.py prepare) and kept with its connected forms, the least recently read workbook first out,
+    while ``WORKBOOK_CACHE_CELLS`` hold (``_let_go``); a workbook past LARGE_WORKBOOK_CELLS is prepared while no other
+    such one is (``_one_large``).
     Concurrent requests for identical content share one preparation. Waiters use the result even
     when it exceeds the cache budget. They retry if the preparation failed. RequestDatabase keeps
     the result for later calls in the same request. Raises LLMUnavailable if a Decisions call fails.
@@ -1251,11 +1270,14 @@ def _shared_workbook(key, cells, tabs, conversation):
                     before = unanswered()
                     if _prepared_before(key):         # this content prepared again in this process: the cache let it go
                         request_timing.count("prepare_workbook_again")
-                    with request_timing.span("prepare_workbook"):
-                        prepared = prepare(workbook_from_json({"name": "", "tabs": tabs}))
+                    with _one_large(cells) as large:
+                        if large:
+                            _make_room(cells)
+                        with request_timing.span("prepare_workbook"):
+                            prepared = prepare(workbook_from_json({"name": "", "tabs": tabs}))
                     if conversation and unanswered() == before:
                         ready = prepared
-                        held.then(lambda: _store_workbook(conversation, record, version, ready))
+                        held.then(lambda: _store_workbook(conversation, record, version, ready, cells))
         _keep_workbook(key, prepared, cells)
         mine.prepared = prepared
     finally:
@@ -1424,26 +1446,94 @@ def _stored_workbook(conversation, record, version):
     return prepared
 
 
-def _store_workbook(conversation, record, version, prepared):
-    """Keep ``prepared`` for ``conversation`` (store_record), when its stored form is kept (workbook_blob)."""
-    blob = workbook_blob(prepared)
+def _store_workbook(conversation, record, version, prepared, cells):
+    """Keep ``prepared``, a workbook of ``cells``, for ``conversation`` (store_record), when its stored form is kept
+    (workbook_blob): the form is written and read back, a second copy of the workbook while it lasts, so a large
+    workbook's is written while no other large workbook is prepared or written (_one_large)."""
+    with _one_large(cells):
+        blob = workbook_blob(prepared)
     if blob is not None:
         store_record(conversation, record, version, blob)
 
 
-def _keep_workbook(key, prepared, cells):
+_LARGE_WORKBOOK = threading.Lock()     # held while a workbook past LARGE_WORKBOOK_CELLS is prepared or its record written
+
+
+@contextmanager
+def _one_large(cells):
+    """The block runs alone among the preparations and record writings of workbooks past LARGE_WORKBOOK_CELLS, and is
+    given whether ``cells`` is one: a workbook within them waits for nothing, so no small request queues behind a large
+    one. A request waiting its turn gives up when its budget is spent (RequestTimedOut)."""
+    if cells <= LARGE_WORKBOOK_CELLS:
+        yield False
+        return
+    from engine.request_deadline import remaining
+    with request_timing.span("prepare_large_wait"):
+        while not _LARGE_WORKBOOK.acquire(timeout=1.0):
+            remaining()                                   # raises once the request's budget is spent
+    try:
+        yield True
+    finally:
+        _LARGE_WORKBOOK.release()
+
+
+def _make_room(cells):
+    """Let go of the kept workbooks that a workbook of ``cells`` pushes out of the cache once it is kept
+    (_keep_workbook), before it is prepared rather than after: what they hold is free while it is prepared."""
     if cells <= WORKBOOK_CACHE_CELLS:
         with _WORKBOOKS_LOCK:
-            _WORKBOOKS[key] = (prepared, cells)
-            while sum(entry[1] for entry in _WORKBOOKS.values()) > WORKBOOK_CACHE_CELLS:
-                _WORKBOOKS.popitem(last=False)
+            _let_go(None, cells)
+
+
+def _keep_workbook(key, prepared, cells, of=None):
+    """Keep ``prepared``, of ``cells``, under ``key``: a workbook's own preparation, or a connected form of the workbook
+    ``of`` (connected_workbook), which is kept only while its workbook is. Neither is kept when it alone is past the
+    cache's cells."""
+    if cells > WORKBOOK_CACHE_CELLS:
+        return
+    with _WORKBOOKS_LOCK:
+        if of is not None and of not in _WORKBOOKS:
+            return
+        _WORKBOOKS[key] = (prepared, cells, of or key)
+        _WORKBOOKS.move_to_end(key)
+        _let_go(of or key)
+
+
+def _let_go(used, room=0):
+    """With the cache's lock held: while the kept cells and ``room`` are past the cache's, the least recently read
+    workbook goes, with its connected forms (a workbook is as recently read as its latest read part). Never the workbook
+    ``used``, the one a request is reading: of its forms, those past REQUEST_FORMS go, least recently read first, while
+    it alone is past the cache.
+
+    A connected form holds its workbook's tables (engine/program/connected.py connect), so a form kept without its
+    workbook frees almost nothing, and the workbook is read to find its form. Let go one part at a time, DataBench
+    test's 079_Coffee with a column of US states (2,385,872 cells, its connected form 2,982,320, a cache of 5,000,000)
+    kept its form alone, and each of four questions read its stored record or prepared it again and connected it again:
+    170 s, 193 s, 154 s and 169 s through the served entry on the workstation (2026-12-22), where a workbook kept with
+    its form is read at once."""
+    held = sum(entry[1] for entry in _WORKBOOKS.values()) + room
+    if held <= WORKBOOK_CACHE_CELLS:
+        return
+    parts: dict = {}                              # workbook -> its kept parts, the most recently read first
+    for identity in reversed(_WORKBOOKS):
+        parts.setdefault(_WORKBOOKS[identity][2], []).append(identity)
+    for workbook in reversed(list(parts)):        # the least recently read workbook first
+        if held <= WORKBOOK_CACHE_CELLS:
+            return
+        if workbook != used:
+            for identity in parts[workbook]:
+                held -= _WORKBOOKS.pop(identity)[1]
+    forms = [identity for identity in reversed(parts.get(used, ())) if identity != used]
+    while held > WORKBOOK_CACHE_CELLS and len(forms) > REQUEST_FORMS:
+        held -= _WORKBOOKS.pop(forms.pop(0))[1]
 
 
 def connected_workbook(key, prepared, links, connection, target=None):
     """(identity, preparation) of the workbook ``key`` with what the request's ``links`` connect
     (engine/program/connected.py), its money columns read in ``target`` when one is given: the reached columns are
     read on the request's ``connection``, and the preparation is kept by the workbook and what they hold, so requests
-    reaching the same knowledgebase rows share it. The workbook's own (key, preparation) when nothing links."""
+    reaching the same knowledgebase rows share it, and kept with its workbook (_keep_workbook). The workbook's own
+    (key, preparation) when nothing links."""
     from engine.program.answer import prepare_catalog
     from engine.program.connected import connect, linked_columns, links_on, reach
     placed = links_on(prepared.catalog, links, target)
@@ -1460,7 +1550,7 @@ def connected_workbook(key, prepared, links, connection, target=None):
     with request_timing.span("prepare_connected"):
         catalog = connect(prepared.catalog, placed, reached)
         connected = prepare_catalog(catalog, prepared.typed, linked_columns(placed), prepared.scales, prepared.groups)
-    _keep_workbook(identity, connected, sum(len(table.lines) * len(table.columns) for table in catalog.tables))
+    _keep_workbook(identity, connected, sum(len(table.lines) * len(table.columns) for table in catalog.tables), of=key)
     return identity, connected
 
 

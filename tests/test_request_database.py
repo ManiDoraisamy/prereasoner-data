@@ -1038,6 +1038,148 @@ def test_a_workbook_past_the_cache_is_prepared_once_for_every_request_waiting_on
     assert not prepared._PREPARING
 
 
+def test_two_workbooks_at_the_cell_limit_are_kept():
+    """The cache's cells were a number of their own (2,000,000) beside the upload's cell limit. With the limit alone
+    raised to 2,500,000, DataBench test's 079_Coffee (2,236,740 cells) passed the cache: two requests on it prepared it
+    twice (105 s and 103 s on the workstation, 2026-12-22), where a workbook within the cache is prepared once. The
+    cache holds twice the cells an upload may hold, whatever the limit, so a workbook at the limit is kept beside a
+    second of its size. On a tree that raises the limit alone the first assertion fails. Contrastive: a third workbook
+    of that size lets the least recently used go, and a workbook past the cache is not kept."""
+    import engine.request_validation as limits
+
+    most = limits.MAX_UPLOAD_CELLS
+    assert prepared.WORKBOOK_CACHE_CELLS == 2 * most, (prepared.WORKBOOK_CACHE_CELLS, most)
+    with patch.dict(prepared._WORKBOOKS, clear=True):
+        prepared._keep_workbook("workbook", "its preparation", most)
+        prepared._keep_workbook("second", "its preparation", most)
+        assert list(prepared._WORKBOOKS) == ["workbook", "second"], list(prepared._WORKBOOKS)
+        prepared._keep_workbook("another", "its preparation", most)
+        assert list(prepared._WORKBOOKS) == ["second", "another"], "the least recently used is let go"
+        prepared._keep_workbook("past the cache", "its preparation", 2 * most + 1)
+        assert list(prepared._WORKBOOKS) == ["second", "another"], "a workbook past the cache is not kept"
+
+
+def test_a_workbook_is_kept_with_its_connected_forms_and_let_go_with_them():
+    """A connected form (connected_workbook) holds more cells than its workbook, so a workbook near the cache's cells
+    passed them with its form, and the cache let go of its least recently used entry: the workbook's own preparation.
+    DataBench test's 079_Coffee with a column of US states (2,385,872 cells, its form 2,982,320, a cache of 5,000,000)
+    kept its form alone, and each of four questions read or prepared the workbook again and connected it again (170 s,
+    193 s, 154 s and 169 s through the served entry on the workstation, 2026-12-22). The workbook a request is reading
+    is kept with the two forms a request reads, past the cache; workbooks go whole, the least recently read first, a
+    workbook as recently read as its latest read part. Contrastive: a third form lets the least recently read form go;
+    within the cache nothing goes; a form whose workbook is not kept, or that is past the cache alone, is not kept."""
+    keep, kept = prepared._keep_workbook, prepared._WORKBOOKS
+    with patch.object(prepared, "WORKBOOK_CACHE_CELLS", 10), patch.dict(kept, clear=True):
+        keep("book", "its preparation", 6)
+        keep("book+links", "connected", 8, of="book")
+        assert list(kept) == ["book", "book+links"], f"the workbook a request reads is let go for its connected form: {list(kept)}"
+        keep("book+dollars", "connected, in dollars", 8, of="book")
+        assert list(kept) == ["book", "book+links", "book+dollars"], f"the two forms one request reads are kept: {list(kept)}"
+        keep("book+euros", "connected, in euros", 8, of="book")
+        assert list(kept) == ["book", "book+dollars", "book+euros"], f"past them the least recently read form goes, never the workbook: {list(kept)}"
+        keep("other", "its preparation", 3)
+        assert list(kept) == ["other"], f"a workbook let go goes with its forms: {list(kept)}"
+        keep("gone+links", "connected", 2, of="gone")
+        assert list(kept) == ["other"], f"a form is kept only with its workbook: {list(kept)}"
+        keep("small", "its preparation", 2)
+        keep("small+links", "connected", 3, of="small")
+        assert list(kept) == ["other", "small", "small+links"], f"within the cache nothing goes: {list(kept)}"
+        keep("third", "its preparation", 4)
+        assert list(kept) == ["small", "small+links", "third"], f"the least recently read workbook goes: {list(kept)}"
+        with prepared._WORKBOOKS_LOCK:
+            kept.move_to_end("small+links")              # a question reads small's connected form (connected_workbook)
+        keep("fourth", "its preparation", 3)
+        assert list(kept) == ["small", "small+links", "fourth"], f"a workbook is as recently read as its latest read part: {list(kept)}"
+        prepared._make_room(6)                            # before a large workbook is prepared
+        assert list(kept) == ["fourth"], f"room is made of whole workbooks: {list(kept)}"
+        keep("fourth+links", "connected", 11, of="fourth")
+        assert list(kept) == ["fourth"], f"a form past the cache alone is not kept: {list(kept)}"
+
+
+def test_large_workbooks_are_prepared_and_written_one_at_a_time_and_a_small_one_waits_for_nothing():
+    """Two workbooks of DataBench test's 079_Coffee's size (2,236,740 cells) prepared at once, each then written as its
+    record, peaked 5.24 GiB above the process's level, and one alone 2.6 GiB (the workstation, 2026-12-22): every
+    preparation ran beside every other. A workbook past LARGE_WORKBOOK_CELLS is prepared, and its record written (a
+    second copy of it while that lasts), while no other large one is, and the cache lets go of what it pushes out
+    before its preparation, not after. Contrastive: a workbook within LARGE_WORKBOOK_CELLS is prepared while a large
+    preparation runs and lets go of nothing first; a request waiting its turn gives up when its budget is spent."""
+    import threading
+    import engine.program.answer as answer
+    import engine.request_deadline as request_deadline
+    from engine.tables import normalize_tables
+
+    def workbook(name, rows):
+        tables = normalize_tables([{"name": name, "columns": ["Order", "Amount"], "rows": [[str(at), "1"] for at in range(rows)]}])
+        return tables, prepared.workbook_key([table["grid"] for table in tables])[1]
+
+    (small, small_cells), (large, large_cells), (other, other_cells) = workbook("small", 1), workbook("large", 4), workbook("other", 5)
+    assert small_cells < large_cells < other_cells
+    inside, most_inside, kept_on_entry, lock = [], [0], {}, threading.Lock()
+    entered = {name: threading.Event() for name in ("small", "large", "other", "record", "again")}
+    release = {name: threading.Event() for name in ("small", "large", "other", "record", "again")}
+
+    def heavy(name):
+        with lock:
+            inside.append(name)
+            most_inside[0] = max(most_inside[0], len([one for one in inside if one != "small"]))
+            kept_on_entry[name] = list(prepared._WORKBOOKS)
+        entered[name].set()
+        release[name].wait(5)
+        with lock:
+            inside.remove(name)
+        return f"{name} prepared"
+
+    def ask(tables):
+        return lambda: prepared.prepared_workbook(tables)
+
+    with patch.object(answer, "prepare", lambda workbook: heavy(threading.current_thread().name)), \
+            patch.object(prepared, "workbook_blob", lambda kept: heavy("record") and None), \
+            patch.object(prepared, "LARGE_WORKBOOK_CELLS", small_cells), \
+            patch.object(prepared, "WORKBOOK_CACHE_CELLS", large_cells + other_cells - 1), \
+            patch.dict(prepared._WORKBOOKS, clear=True):
+        prepared._keep_workbook("kept before", "its preparation", other_cells)
+        threads = {name: threading.Thread(target=ask(tables), name=name) for name, tables in (("large", large), ("other", other), ("small", small))}
+        threads["record"] = threading.Thread(target=lambda: prepared._store_workbook("conversation", "record", "version", "kept", large_cells))
+        threads["large"].start()
+        assert entered["large"].wait(5)
+        assert kept_on_entry["large"] == [], "the cache makes room before a large workbook is prepared"
+        threads["other"].start(); threads["record"].start(); threads["small"].start()
+        assert entered["small"].wait(5), "a small workbook is prepared while a large one is"
+        release["small"].set(); threads["small"].join(5)
+        assert not threads["small"].is_alive()
+        time.sleep(0.3)
+        assert not entered["other"].is_set() and not entered["record"].is_set(), "a second large workbook waits its turn"
+        for name in ("large", "other", "record"):
+            release[name].set()
+        for thread in threads.values():
+            thread.join(10)
+        assert not any(thread.is_alive() for thread in threads.values())
+        assert entered["other"].is_set() and entered["record"].is_set() and most_inside[0] == 1, most_inside
+
+        with prepared._WORKBOOKS_LOCK:
+            prepared._WORKBOOKS.clear()
+        prepared._keep_workbook("kept before", "its preparation", large_cells + other_cells - 1)
+        release["again"].set()
+        again = threading.Thread(name="again", target=ask(normalize_tables(
+            [{"name": "again", "columns": ["Order", "Amount"], "rows": [["another", "2"]]}])))
+        again.start(); again.join(5)
+        assert kept_on_entry["again"] == ["kept before"], "a small workbook lets go of nothing before it is kept"
+
+        assert prepared._LARGE_WORKBOOK.acquire(timeout=1)
+        token = request_deadline.begin(0.2)
+        try:
+            with prepared._one_large(large_cells):
+                raise AssertionError("the turn was taken while another held it")
+        except request_deadline.RequestTimedOut:
+            pass
+        finally:
+            request_deadline.end(token)
+            prepared._LARGE_WORKBOOK.release()
+        with prepared._one_large(small_cells) as large_one:
+            assert large_one is False
+    assert not prepared._PREPARING and not prepared._LARGE_WORKBOOK.locked()
+
+
 def test_a_workbooks_key_is_hashed_a_piece_at_a_time_as_it_was():
     """The workbook's key (workbook_key) hashed the whole workbook written as one JSON text and that text's UTF-8 bytes,
     both held at once: 0.12 GB for the first 60,000 rows of DataBench test's 068_WorldBank_Awards, 0.5 GB for its 4.8
@@ -1476,6 +1618,9 @@ TESTS = [
     test_a_background_preparation_prints_its_own_timing_line,
     test_a_workbook_is_prepared_once_while_requests_wait_for_it,
     test_a_workbook_past_the_cache_is_prepared_once_for_every_request_waiting_on_it_and_once_a_request,
+    test_two_workbooks_at_the_cell_limit_are_kept,
+    test_a_workbook_is_kept_with_its_connected_forms_and_let_go_with_them,
+    test_large_workbooks_are_prepared_and_written_one_at_a_time_and_a_small_one_waits_for_nothing,
     test_a_workbooks_key_is_hashed_a_piece_at_a_time_as_it_was,
     test_a_workbooks_key_is_kept_while_its_grids_live_and_holds_none_of_them,
     test_a_workbook_prepared_again_in_one_process_is_counted_on_its_timing_line,

@@ -734,11 +734,12 @@ def test_a_tabs_rows_and_a_tables_characters_are_bounded_by_the_workbooks_cells_
     are the limits, refused without truncating."""
     columns = ["date", "east", "west", "total"]
     assert upload_shape_error([("bridge", len(columns), 122_675)]) is None
-    assert 250_001 * len(columns) == MAX_UPLOAD_CELLS + 4
-    assert upload_shape_error([("bridge", len(columns), 250_001)]) == "The uploaded workbook has too many cells; maximum is 1000000"
-    halves = [(name, len(columns), 122_675) for name in ("a", "b", "c")]
+    past = MAX_UPLOAD_CELLS // len(columns) + 1          # one row more than fills the cells (250,001 while they are 1,000,000)
+    assert past * len(columns) == MAX_UPLOAD_CELLS + 4
+    assert upload_shape_error([("bridge", len(columns), past)]) == f"The uploaded workbook has too many cells; maximum is {MAX_UPLOAD_CELLS}"
+    halves = [(name, len(columns), past // 2 - 1) for name in ("a", "b", "c")]     # two tabs fill the cells, a third is past them
     assert upload_shape_error(halves[:2]) is None
-    assert upload_shape_error(halves) == "The uploaded workbook has too many cells; maximum is 1000000"
+    assert upload_shape_error(halves) == f"The uploaded workbook has too many cells; maximum is {MAX_UPLOAD_CELLS}"
 
     long_text = "note\n" + "x" * 8_000_001
     assert [sent["name"] for sent in validate_tables([{"name": "notes", "data": long_text}])] == ["notes"]

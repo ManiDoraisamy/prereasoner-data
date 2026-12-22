@@ -363,10 +363,14 @@ assert.equal(normalize([['id','amount'],[1,2209131137.42],[2,0.5],['Total',22091
     'with the empty rows between, it holds more than 1,000 cells; move or delete what stands below row 11');
   // A small sheet with one value typed far below its lines is told where that value is, not that it is too large; a sheet
   // whose lines themselves pass the cells keeps the limit's words (the Accuracy review, 2026-12-16).
-  const stray=XLSX.utils.aoa_to_sheet([['Name','Value'],...Array.from({length:5000},(_,i)=>['r'+i,i])]);
+  // The sheets here are as wide as takes the grid's last row past the cells (two columns while they are 1,000,000), so the
+  // limit moves in its one definition (lib/upload-limits.js).
+  const most=UPLOAD_LIMITS.cells.toLocaleString('en-US');
+  const filler=Array.from({length:Math.max(0,Math.floor(UPLOAD_LIMITS.cells/1048576)-1)},(_,i)=>'More '+(i+1));
+  const stray=XLSX.utils.aoa_to_sheet([['Name','Value',...filler],...Array.from({length:5000},(_,i)=>['r'+i,i,...filler.map(()=>i)])]);
   XLSX.utils.sheet_add_aoa(stray,[['x']],{origin:'A1048576'});
   assert.equal(file(stray).error,'Sheet "Counts": it holds a value at row 1,048,576, far below its other lines (the last at row 5,001): '+
-    'with the empty rows between, it holds more than 1,000,000 cells; move or delete what stands below row 5,001');
+    'with the empty rows between, it holds more than '+most+' cells; move or delete what stands below row 5,001');
   assert.equal(lines(ledger(1200,null),small).toString(),'Sheet "Counts": each worksheet may contain at most 1,000 cells');
   // Lines that fit with one empty row among them that takes the sheet past the cells: nothing stands far below them, so
   // the empty row is counted (the Accuracy review's case 9: 2,500 lines of two with row 1,000 blank under 5,000 cells).
@@ -374,10 +378,11 @@ assert.equal(normalize([['id','amount'],[1,2209131137.42],[2,0.5],['Total',22091
   assert.equal(file(inner,{...UPLOAD_LIMITS,cells:5000}).error,
     'Sheet "Counts": each worksheet may contain at most 5,000 cells, and with its 1 empty row this one holds more');
   // Two values far below the lines: the first named, and the row the lines end at clears both.
-  const twice=XLSX.utils.aoa_to_sheet([['Name','Value'],...Array.from({length:5000},(_,i)=>['r'+i,i])]);
+  const wider=Array.from({length:Math.max(0,Math.floor(UPLOAD_LIMITS.cells/700000)-1)},(_,i)=>'More '+(i+1));     // row 700,000 past the cells too
+  const twice=XLSX.utils.aoa_to_sheet([['Name','Value',...wider],...Array.from({length:5000},(_,i)=>['r'+i,i,...wider.map(()=>i)])]);
   XLSX.utils.sheet_add_aoa(twice,[['x']],{origin:'A700000'});XLSX.utils.sheet_add_aoa(twice,[['y']],{origin:'A1048576'});
   assert.equal(file(twice).error,'Sheet "Counts": it holds a value at row 700,000, far below its other lines (the last at row 5,001): '+
-    'with the empty rows between, it holds more than 1,000,000 cells; move or delete what stands below row 5,001');
+    'with the empty rows between, it holds more than '+most+' cells; move or delete what stands below row 5,001');
   // A range that ends at the grid's last row by formatting alone (a styled cell with no value) still opens, read whole.
   const tail=XLSX.utils.aoa_to_sheet([['county','sites'],['Albany',12],['Bronx',7]]);
   tail.A1048576={t:'z'};tail['!ref']='A1:B1048576';
