@@ -9,6 +9,40 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A large linked workbook on Cloud Run, before and after 5b5528fb (2026-12-22)
+
+Production measured on itself, the same day, through chat.prereasoner.com in Chrome (Option 1; engine 4 vCPU, 8 GiB,
+concurrency 2, two warm instances): revision prereasoner-api-00589-sir (008538e5) and, after the traffic moved at
+11:17Z, prereasoner-api-00592-pex (5b5528fb: a workbook kept with its connected forms). Each workbook is a CSV of
+59,000 lines and 16 columns, 944,016 cells (6.2 MiB), one column of US state names that the request's links join; a
+different 59,000 lines each time, so no first question finds a stored record. Times are the engine's `[timing] reason`
+totals; every answer is right (59,000 lines, 50 states, 1,180 lines a state).
+
+| Question, in one conversation | 00589-sir | 00592-pex |
+|---|---:|---:|
+| First (the workbook prepared) | 115.9 s | 119.4 s |
+| Second | 46.5 s | 32.9 s |
+| Third | 55.6 s | 44.5 s (another instance, its first read of the workbook) |
+| Fourth | 49.8 s | 14.4 s |
+| Fifth to eighth | not asked | 16.4, 13.8, 16.1, 15.2 s |
+| A follow-up while a second such workbook is first asked | 131.0 s | 18.7 s |
+| That second workbook's first question | 162.9 s | 134.3 s |
+
+On 00589-sir every later question built the connected form again (10 to 15 s) and three of four waited for or read the
+stored workbook (8 to 27 s); on 00592-pex a later question on an instance that holds the workbook spends nothing
+preparing. What remains of a later question, 14 to 19 s, is in no named phase (the `serve` span's own time 9 to 17 s):
+not measured further here. The first question is unchanged, half of it the wait for the workbook's preparation (58 s).
+Memory, the highest p99 of the instances in one-minute windows: 44% of 8 GiB on 00589-sir, 31% on 00592-pex. No error
+line and no 5xx on 00592-pex in the run. A conversation made before the release prepares its workbook again at its
+first question after it (139.6 s: a stored workbook is kept by the engine's version), as at every release.
+
+Not measured: a workbook over 1,000,000 cells, which production refuses; the limit's decision still needs that
+measurement on Cloud Run. One chat turn of the 13 asked on 00592-pex never returned to the page though the engine
+answered it (the chat service, unchanged since bda6ff5a, logged no end of its request); asked again after a reload it
+answered in 20 s. The build 431f962e passed its four stages; the release smoke job passed; one demo question
+(customer-orders, 1,038.58 USD) and the pre-release conversation were asked in Chrome, the full Chrome gate was not run.
+The phase lines are in `prereasoner-scratch/beat-frontier/prod/` on the workstation, not in the repository.
+
 ## The launch commit as served, and the reading series after it not kept (2026-12-20)
 
 Three commits read through the served entry on the same day's knowledgebase, Option 1 (Gemini Embedding 2), each
