@@ -10,4 +10,4 @@ requests>=2.31,<3               # scheduled source synchronization shipped in th
 defusedxml>=0.7,<1              # bounded parsing for publisher XML snapshots
 firebase-admin>=6.5,<7          # auth token verification + optional RTDB trace streaming
 google-genai==1.75.0            # Vertex AI Gemini, Gemini Embedding 2 and the Decisions API (engine/llm.py)
-huggingface_hub==1.29.0         # the manifest-pinned bundle (engine/fetch_weights.py)
+huggingface_hub==2.4.0         # the manifest-pinned bundle (engine/fetch_weights.py)

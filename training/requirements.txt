@@ -8,10 +8,10 @@ torch==2.13.0
 
 # encoder stack (stock bge-m3 for the typed column head, training/kb_tables). Models download from Hugging Face —
 # set HF_TOKEN in the environment (never hardcode it).
-transformers==5.10.4
-tokenizers==0.22.2
-safetensors==0.7.0
-huggingface_hub==1.29.0
+transformers==5.25.0
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface_hub==2.4.0
 
 # numerics
 numpy==1.26.4
