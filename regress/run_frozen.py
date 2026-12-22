@@ -101,7 +101,9 @@ def alone(args, name: str, folder: str, items, commit: str, dirty: bool) -> int:
     held = {}
     if args.resume and progress.exists():
         held = {row["id"]: row for row in (json.loads(line) for line in progress.read_text(encoding="utf-8").splitlines() if line.strip())}
-        held = {key: row for key, row in held.items() if row.get("outcome") != "failed"}     # a failed call is asked again
+        # a failed call is asked again, and a refused workbook read again: no model saw it, and the workbook it could not
+        # read (an archive group not yet fetched, an importer since fixed) may be readable now
+        held = {key: row for key, row in held.items() if row.get("outcome") not in ("failed", "refused")}
     started = time.time()
     with open(progress, "w", encoding="utf-8", newline="\n") as sink:
         for row in held.values():

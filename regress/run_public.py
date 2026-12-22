@@ -117,6 +117,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import engine.llm as llm
+from engine.artifact_provenance import fingerprint_paths
 from regress import eval_sets
 
 PUBLIC = eval_sets.SETS / "public"
@@ -1040,17 +1041,18 @@ def engine_hash(root: Path = eval_sets.REPO) -> str:
             digest.update(name.encode("utf-8") + b"\0" + path.read_bytes() + b"\0")
     manifest = root / "engine" / "data" / "weights_manifest.json"
     if manifest.exists():
-        data = Path(os.environ.get("PREREASONER_DATA_DIR") or root / "engine" / "data")
-        for name in sorted(json.loads(manifest.read_text(encoding="utf-8")).get("files", {})):
-            digest.update(name.encode("utf-8") + b"\0" + (_file_sha(data / name) if (data / name).is_file() else "absent").encode("ascii") + b"\0")
-    return digest.hexdigest()
-
-
-def _file_sha(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as source:
-        for chunk in iter(lambda: source.read(1 << 22), b""):
-            digest.update(chunk)
+        data = Path(os.environ.get("PREREASONER_DATA_DIR") or manifest.parent)
+        pins = json.loads(manifest.read_text(encoding="utf-8"))
+        files = fingerprint_paths({name: data / name for name in pins.get("files", {})})
+        if data.resolve() != manifest.parent.resolve():
+            # The checkout's files above cover the committed heads in engine/data; a data folder elsewhere is what the
+            # engine loads, so a head whose bytes there differ counts too. A byte-identical copy keeps the stamp.
+            heads = pins.get("committed_artifacts", {})
+            packaged = fingerprint_paths({name: manifest.parent / name for name in heads})
+            runtime = fingerprint_paths({name: data / name for name in heads})
+            files.update((name, value) for name, value in runtime.items() if value != packaged[name])
+        for name, value in sorted(files.items()):
+            digest.update(name.encode("utf-8") + b"\0" + (value or "absent").encode("ascii") + b"\0")
     return digest.hexdigest()
 
 

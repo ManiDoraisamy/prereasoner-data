@@ -231,6 +231,68 @@ def test_the_hash_covers_the_data_files_the_engine_loads():
             if held_env is not None:
                 os.environ["PREREASONER_DATA_DIR"] = held_env
 
+def test_the_gate_stamp_tracks_the_runtime_copy_of_a_committed_head():
+    # 2026-12-11 review: with PREREASONER_DATA_DIR elsewhere the engine loads a committed head (mark.json, ...) from that
+    # folder, but the stamp hashed only the checkout's copy, so a run whose head changed under it kept its stamp
+    import os
+    import shutil
+    from unittest.mock import patch
+
+    with tempfile.TemporaryDirectory() as folder:
+        root = _checkout(folder)
+        packaged = root / "engine" / "data"
+        head = packaged / "key_head.json"
+        head.write_text('{"threshold": 0.95}', encoding="utf-8")
+        manifest_path = packaged / "weights_manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["committed_artifacts"] = {head.name: {"sha256": "pinned"}}
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        _git(root, "add", "engine/data")
+        runtime = shutil.copytree(packaged, Path(folder) / "runtime")
+        run = Path(folder) / "run"
+        with patch.object(os, "environ", {**os.environ, "PREREASONER_DATA_DIR": str(packaged)}):
+            public.stamp_run(run, root)
+            os.environ["PREREASONER_DATA_DIR"] = str(runtime)
+            public.confirm_stamp(run, root)     # a byte-identical copy keeps the stamp
+            for content in ('{"threshold": 0.70}', None):
+                if content is None:
+                    (runtime / head.name).unlink()
+                else:
+                    (runtime / head.name).write_text(content, encoding="utf-8")
+                try:
+                    public.confirm_stamp(run, root)
+                except SystemExit:
+                    continue
+                raise AssertionError("a changed or missing runtime head kept the run's stamp")
+
+
+def test_a_resumed_frozen_read_reads_a_refused_workbook_again():
+    # 2026-12-11 review: --resume kept a refused row (a workbook the archive had not yet fetched), so the read counted it
+    # wrong for good although no model had seen it
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    import regress.run_frozen as frozen
+
+    args = SimpleNamespace(system="neon", tag="sample", resume=True, cap=0, threads=1)
+    items = [SimpleNamespace(id=f"fn/{key}", form="lookup", family="other") for key in ("answered", "refused")]
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        progress = root / "regress" / "results" / "frozen" / args.tag / "progress-neon.jsonl"
+        progress.parent.mkdir(parents=True)
+        previous = [{"id": items[0].id, "outcome": "wrong", "right": False},
+                    {"id": items[1].id, "outcome": "refused", "right": False, "error": "FileNotFoundError: workbook"}]
+        progress.write_text("".join(json.dumps(row) + "\n" for row in previous), encoding="utf-8")
+
+        def read(system, batch, sink, done, *rest):
+            assert done == {items[0].id}, done
+            sink.write(json.dumps({"id": items[1].id, "outcome": "right", "right": True}) + "\n")
+
+        with patch.object(frozen.dev, "ROOT", root), patch.object(frozen, "READS", root / "reads"), \
+                patch.object(public, "WORK", root / "public"), patch.object(public, "run_frontier", read):
+            frozen.alone(args, "freshunread", "fresh_unread", items, "sample", False)
+        assert [row["outcome"] for row in map(json.loads, progress.read_text(encoding="utf-8").splitlines())] == ["wrong", "right"]
+
 
 def test_a_run_is_stamped_as_it_begins_and_refused_if_the_engine_changes():
     import os
@@ -269,10 +331,14 @@ def test_a_model_alone_reads_each_question_on_its_own_payload():
             raise ValueError("over the limit")
         return [{"name": f"tab of {item.id}"}]
 
-    own = [SimpleNamespace(id=f"fd/FD-{n}", book="w") for n in (1, 2)]
-    got = list(public.item_payloads(own, read))
-    assert [tables[0]["name"] for _, tables, _ in got] == ["tab of fd/FD-1", "tab of fd/FD-2"] and reads == ["fd/FD-1", "fd/FD-2"]
-    reads.clear()
+    for prefix in public.eval_sets.FRESH_ROOTS:     # every fresh set, the never-read one (fn/) included, as the sidebar sends it
+        own = [SimpleNamespace(id=f"{prefix}/q{n}", book="w") for n in (1, 2)]
+        assert all(public.own_upload(item) == "sidebar" for item in own), prefix
+        got = list(public.item_payloads(own, read))
+        assert [tables[0]["name"] for _, tables, _ in got] == [f"tab of {item.id}" for item in own]
+        assert reads == [item.id for item in own]
+        reads.clear()
+    assert public.own_upload(SimpleNamespace(id="messy1/q1")) == "grids"
     shared = [SimpleNamespace(id=f"nu-{n}", book="csv/1.csv") for n in (1, 2)]
     got = list(public.item_payloads(shared, read))
     assert reads == ["nu-1"] and got[0][1] is got[1][1], "a public set's table is read once"
@@ -445,6 +511,7 @@ TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_two_pro
          test_the_judge_half_is_counted_from_two_reads, test_a_judge_read_holding_a_served_error_is_not_judged,
          test_keeping_changed_engine_files_needs_their_gate_record, test_churn_is_not_kept,
          test_what_production_serves_is_reported, test_the_hash_covers_the_data_files_the_engine_loads,
+         test_the_gate_stamp_tracks_the_runtime_copy_of_a_committed_head, test_a_resumed_frozen_read_reads_a_refused_workbook_again,
          test_a_run_is_stamped_as_it_begins_and_refused_if_the_engine_changes, test_a_model_alone_reads_each_question_on_its_own_payload,
          test_a_teacher_answers_each_closed_question_with_its_option_and_is_replayed,
          test_a_record_file_that_differs_from_its_manifest_is_never_judged]
