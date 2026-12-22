@@ -12,13 +12,14 @@ fact your sheet doesn't have, such as a city's country, the query joins that tab
 
 ## An example
 
-Your `orders.csv` has a `City` column and an `Amount` column in euros. It has no country column:
+Your `orders.csv` has a `City`, an `Amount` and a `Currency` column. It has no country column:
 
-| City | Amount |
-|---|---|
-| Paris | 840 |
-| Strasbourg | 400 |
-| Kehl | 310 |
+| City | Amount | Currency |
+|---|---|---|
+| Paris | 840 | EUR |
+| Strasbourg | 400 | EUR |
+| Kehl | 310 | EUR |
+| New York | 500 | USD |
 
 You ask:
 
@@ -29,8 +30,9 @@ Kehl is a German town across the Rhine from Strasbourg. Prereasoner answers in f
 1. **Read the sheet.** Each tab becomes a table. Each column gets a SQL type, such as `TEXT` for `City` and
    `NUMERIC` for `Amount`.
 2. **Link the sheet to world data.** The `City` column is typed as a city. Each cell is matched by meaning to a city
-   in the knowledgebase, which knows that Strasbourg is in France and Kehl is in Germany. Each amount gets the
-   European Central Bank's exchange rate for its currency and date.
+   in the knowledgebase, which knows that Strasbourg is in France, Kehl is in Germany and New York is in the United
+   States. The `Currency` column holds currency codes, so each amount gets the European Central Bank's exchange rate
+   for the currency in its row.
 3. **Read the question.** The engine lists what the question could mean: which column to add up, which rows to keep
    and which currency to show. The Decisions API is a Gemini model that can only choose among the options it is
    given. It returns a probability for each option. Here it picks the SUM of `Amount`, the country France and US
@@ -38,7 +40,7 @@ Kehl is a German town across the Rhine from Strasbourg. Prereasoner answers in f
 4. **Build and run the query.** Rules turn those picks into a typed SQL query. No model writes it. The query runs on
    a private SQLite database made for this one request.
 5. **Show the work.** You get the answer, $1,327.30 at €1 = $1.0704, with its SQL. Each step is a sheet you can
-   open: enriched, exchange rates, filtered and calculated. Kehl is not in the filtered sheet.
+   open: enriched, exchange rates, filtered and calculated. Kehl and New York are not in the filtered sheet.
 
 If a city can't be matched or a rate is missing for a date, the answer says which rows it left out instead of
 guessing.
