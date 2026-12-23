@@ -42,6 +42,21 @@ gate sets. The dev references are re-recorded on it and replay at parity:
 | Messy (120) | 106 -> 106 | 5 -> 5 | one record differs, no label |
 | Demo (91, live links) | 87 -> 87 | 0 | 4 asked |
 
+Released on 2026-12-23 as 38d20f54: engine prereasoner-api-00598-qic (Cloud Build bbc26b7a, its four stages passed;
+smoke job execution prereasoner-api-release-smoke-25qb2; rollback `bash infra/shift_traffic.sh prereasoner-api
+prereasoner-api-00595-piy`); no file of the chat image, of `web/` or of the add-ons changed. The gate on the deployed
+site, in the desktop app's browser on the gate account, against the morning's passes on a8347678:
+
+- Existing conversations (24, 82 turns): 0 errors; 80 the same in rows and reply, 2 outside their rows; marks as before.
+- Fresh conversations (24, 106 turns): 0 errors; 104 the same, 2 outside their rows; marks as before (83 very likely
+  correct, 12 likely correct, 1 likely wrong, 1 very likely wrong, 9 none).
+- A made-up list of 40 Australian customers, seven questions in one conversation, each right against the value
+  computed from its rows: "number of customers from US" 0; "how many customers pay more than 19 and less than 49 a
+  month" 13; "how many customers have a first name starting with B" 4; "how many customers are not on the Basic plan"
+  26; "how many customers joined on a weekend" 15; "what is the earliest joined date" 2026-01-01; "how many more Pro
+  customers than Basic customers are there" -1. Six shown as very likely or likely correct with no retry.
+- Logs from the shift through the gate: no ERROR line and no 5xx on engine or chat.
+
 What the four gate runs of the night showed, for the review the owner ordered next (why the gate sets lose, and one
 design for both):
 
