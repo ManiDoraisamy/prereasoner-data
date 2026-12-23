@@ -126,6 +126,26 @@ gate's public run under `regress/sets/public/records/st-gate`, the judge half's 
 
 The word bundle was promoted on 2026-12-23 at weights revision 0e741dde (`engine/data/weights_manifest.json`); the gate's engine hash is of this tree reading the same bundle from the candidate folder, before the manifest named it.
 
+Released on 2026-12-23 as a8347678: engine prereasoner-api-00595-piy (Cloud Build de0a717f, its four stages passed;
+smoke job execution prereasoner-api-release-smoke-489jh; rollback `bash infra/shift_traffic.sh prereasoner-api
+prereasoner-api-00592-pex`, whose manifest reads words revision ef51e2cf), chat prereasoner-chat-00316-mas (rollback
+prereasoner-chat-00312-vew), Hosting redeployed. `python -m regress.release_record 5b5528fb a8347678`: no test
+deleted, no demo expectation changed. The gate on the deployed site, in the desktop app's browser on the gate account
+(Claude in Chrome did not connect):
+
+- Existing conversations (24, 82 turns): 0 errors; 69 the same as the 2026-12-18 pass in rows and reply, 11 differ by
+  the ECB rates of the day (344.89 -> 344.22 US dollars for Belgium), 2 outside their rows.
+- Fresh conversations (24, 106 turns, every `prompt.txt` then its `eval.txt` in one conversation): 0 errors; 89 the
+  same, 14 by the rates, 3 outside their rows. Marks: 83 very likely correct, 12 likely correct, 1 likely wrong,
+  1 very likely wrong, 9 none.
+- A made-up list of 40 Australian customers (State of VIC, NSW, QLD, WA, SA; no country column): "number of customers
+  from US" -> 0, likely correct, no question asked back; "number of customers from Australia" -> 40, very likely
+  correct.
+- `nydoh_child_adult_care_food_program.csv` (2.0 MB), "How many participating sites statewide are certified as
+  breastfeeding-friendly?" -> 627, right, in 52 s.
+- Logs from the shift through the gate: no ERROR line and no 5xx on engine or chat.
+- Not run: the Sheets sidebar and the Excel pane in their hosts (their files are unchanged).
+
 ## The top group's figure, stated ranges, a list's items and a text's characters: DataBench training's find set 290 -> 297 of 340 answered; never-read DataBench 245 -> 246 of 368, 3 won and 2 lost; kept, no accuracy gain claimed (2026-12-22)
 
 Four forms the Decisions path could not build, found on DataBench training's find set (`python -m regress.run_public
