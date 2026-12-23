@@ -47,6 +47,15 @@ _DATE_FORMS = re.compile(r"(?<![\w/.-])(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.-]\d{1
 # puts after a number ("grades 6 through 8, what ...") is no part of it: until 2026-12-13 "8," read as no number at all.
 _NUMBER = re.compile(r"(?<![\w/.-])[$€£¥]?\d(?:\d|,(?=\d))*(?:\.\d+)?\s*%?")
 _TIME_STATED = re.compile(r"(?<![\w.:])" + DURATION.pattern + r"(?![\w:])")
+# A time of day the question writes by the twelve-hour clock ("6 pm", "6:30 p.m.", "11am"): the hour and the minutes a
+# sheet's time cell writes as 18:00, which a column of times reads as 18 * 60 (semantics.duration_seconds) and one that
+# writes its seconds as sixty times that (decoder._in_seconds). Until 2026-12-22 "after 6 pm" read the amount 6, and a
+# column of times kept every line above 0:06.
+_CLOCK_STATED = re.compile(r"(?<![\w.:])(1[0-2]|0?[1-9])(?::([0-5]\d))?\s?([ap])\.?m\b\.?")
+# A two-digit number ending in 0 with an s glued on ("in their 50s", "the 40's"): the ten numbers it begins, 50 to 59,
+# whose two ends the question states. A year written so is a period (YEARS_FROM). Until 2026-12-22 it read the number
+# 50 alone, and "patients in their 50s" counted the patients aged 50.
+_TENS_STATED = re.compile(r"(?<![\w.,/:-])([1-9]0)['’]?s\b")
 # Zeros alone: how a sheet and a question write the unit their figures count in ("($000)", "in 000s"), no amount.
 _ZEROS_ALONE = re.compile(r"0{2,}")
 
@@ -99,9 +108,24 @@ def _numbers(low: str, out: dict[str, float]) -> None:
     zeros alone: "collections exceeding 100 million dollars ($000)" names thousands as its sheet's title does, and
     read as the amount 0 the question kept every line above 0 (FD-0453, 2026-12-04)."""
     taken = [match.span() for match in (*_DATE_FORMS.finditer(low), *_YEAR.finditer(low), *YEARS_FROM.finditer(low), *_year_runs(low))]
+    for match in _CLOCK_STATED.finditer(low):     # "6:30 pm": the time of day a cell writes 18:30
+        if any(start <= match.start() < end for start, end in taken):
+            continue
+        taken.append(match.span())
+        hour = int(match.group(1)) % 12 + (12 if match.group(3) == "p" else 0)
+        out[coordinate(SLOT_NUMBER, number_text(hour * 60 + int(match.group(2) or 0)))] = NUMBER_ALONE
+    clocks = list(taken)
     for match in _TIME_STATED.finditer(low):     # "35:00": a time, read as a sheet's time cells are
+        if any(start <= match.start() < end for start, end in clocks):
+            continue
         taken.append(match.span())
         out[coordinate(SLOT_NUMBER, number_text(duration_seconds(match.group(0))))] = NUMBER_ALONE
+    for match in _TENS_STATED.finditer(low):
+        if any(start <= match.start() < end for start, end in taken):
+            continue
+        taken.append(match.span())
+        for end in (int(match.group(1)), int(match.group(1)) + 9):
+            out[coordinate(SLOT_NUMBER, number_text(end))] = NUMBER_ALONE
     for match in _NUMBER.finditer(low):
         if any(start <= match.start() < end for start, end in taken):
             continue

@@ -40,7 +40,7 @@ from engine.deterministic.plan import (
     WindowView,
 )
 from engine.numeric import canonical_decimal
-from engine.sql_ast import date_span_sql, month_of_date_sql, year_month_of_date_sql, year_of_date_sql
+from engine.sql_ast import date_span_sql, month_of_date_sql, weekday_of_date_sql, year_month_of_date_sql, year_of_date_sql
 
 
 def _function(function: str, operand: str, places: int | None = None) -> str:
@@ -54,6 +54,8 @@ def _function(function: str, operand: str, places: int | None = None) -> str:
         return year_month_of_date_sql(operand)
     if function == "YEAR":
         return year_of_date_sql(operand)
+    if function == "WEEKDAY":
+        return weekday_of_date_sql(operand)
     if function == "ABS":
         return f"decimal_abs({operand})"
     if function == "BLANK_ZERO":

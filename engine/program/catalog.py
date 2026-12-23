@@ -404,7 +404,7 @@ class CatalogTable:
             return self._fold_of(condition.column.position, i) in {fold(value) for value in condition.values}
         if isinstance(condition, NotEquals):
             text = self._fold_of(condition.column.position, i)
-            return text is not None and text != fold(condition.value)
+            return text is not None and all(text != fold(value) for value in condition.values)
         if isinstance(condition, Contains):
             text = self._fold_of(condition.column.position, i)
             if text is None:
@@ -415,16 +415,13 @@ class CatalogTable:
             day = self.days[condition.column.position][i]
             if day is None:
                 return False
-            span = condition.span
-            if span.start is None:
-                return int(day[5:7]) == span.month
-            return span.start <= day <= (span.end or span.start)
+            return condition.span.keeps(day)
         if isinstance(condition, InYears):
             number = self.numbers[condition.column.position][i]
             return number is not None and condition.first <= number <= condition.last
         if isinstance(condition, Between):
             number = self.numbers[condition.column.position][i]
-            return number is not None and condition.low <= number <= condition.high
+            return number is not None and (condition.low < number if condition.open_low else condition.low <= number) and (number < condition.high if condition.open_high else number <= condition.high)
         if isinstance(condition, Compare):
             number = self.numbers[condition.column.position][i]
             return number is not None and _compared(number, condition.op, condition.number)

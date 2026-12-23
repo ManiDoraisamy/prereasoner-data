@@ -386,7 +386,7 @@ class TableIndex:
             return _as_mask((years >= condition.first) & (years <= condition.last) & ~np.isnan(years))
         if isinstance(condition, Between):
             numbers = self.number_arrays[condition.column.position]
-            return _as_mask((numbers >= condition.low) & (numbers <= condition.high) & ~np.isnan(numbers))
+            return _as_mask(((numbers > condition.low) if condition.open_low else (numbers >= condition.low)) & ((numbers < condition.high) if condition.open_high else (numbers <= condition.high)) & ~np.isnan(numbers))
         if isinstance(condition, IsNumber):
             return _as_mask(~np.isnan(self.number_arrays[condition.column.position]))
         if isinstance(condition, CompareLine):
@@ -404,7 +404,7 @@ class TableIndex:
         span = condition.span
         lines = []
         for day, held in self.day_lines[condition.column.position].items():
-            if int(day[5:7]) == span.month if span.start is None else span.start <= day <= (span.end or span.start):
+            if span.keeps(day):
                 lines.extend(held)
         return bitmask(lines, len(self.table.lines))
 

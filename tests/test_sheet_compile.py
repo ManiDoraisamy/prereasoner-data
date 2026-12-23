@@ -2071,6 +2071,13 @@ def test_statistic_lines_under_a_date_key_are_printed():
     # Under a text key a line whose figure is its column's sum is printed by that arithmetic; no word is read.
     rows = [["Hub", "Price"]] + [[f"h{i}", 2.0 + i] for i in range(10)] + [["Sum", 65.0]]
     assert len(_tab(rows).tables[0].lines) == 10
+    # A record whose date is not written fills the text columns as records do: it stays a record (2026-12-23: a sheet
+    # of 8,020 reviews, one dated "NaT", answered 8,019 to "how many reviews are there"). A statistic under the same
+    # table names nothing in them and is still printed.
+    rows = ([["Posted", "Country", "Company", "Stars"]] + [[36892 + i, "GB", "Wise", 5.0] for i in range(6)] + [["TBD", "GR", "Wise", 4.0]]
+            + [[36900 + i, "US", "Stripe", 3.0] for i in range(6)] + [["Average", None, None, 4.0]])
+    table = _tab_heads(rows, {1}, columnFormats=[{"f": "mm/dd/yy"}]).tables[0]
+    assert len(table.lines) == 13 and [line.label for line in table.printed] == ["Average"], ([line.label for line in table.printed], len(table.lines))
     rows = [["Hub", "Price"]] + [[f"h{i}", 2.0 + i] for i in range(10)] + [["Sum", 64.0]]
     assert len(_tab(rows).tables[0].lines) == 11
 

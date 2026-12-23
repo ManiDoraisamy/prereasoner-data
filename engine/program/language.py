@@ -8,12 +8,12 @@ from __future__ import annotations
 from dataclasses import dataclass, fields, is_dataclass
 from typing import TypeAlias
 
-from engine.program.names import (CELL_AGGREGATES, ORDER_ENDS, SUM, A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, BEFORE, BETWEEN, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, GT, LT, EVERY, EVERY_COLUMN, IS, NO, QUANTIFIERS, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_ORDER, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, FIRST, LAST, LOWEST, AGG, AGGREGATES, ANCHORS, ANYWHERE, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, LONGEST_RUN, RUN, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, HIGHEST,
+from engine.program.names import (MIN, MAX, CELL_AGGREGATES, ORDER_ENDS, SUM, A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, BEFORE, BETWEEN, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, GT, LT, EVERY, EVERY_COLUMN, IS, NO, QUANTIFIERS, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_ORDER, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, FIRST, LAST, LOWEST, AGG, AGGREGATES, ANCHORS, ANYWHERE, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, LONGEST_RUN, RUN, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, HIGHEST,
                                   MINUS, NE, NUMBER_AGGREGATES, SERIES_AGGREGATES, OVER, PLUS, RANK, RANK_ENTITIES, ROW_OPS, SHOW, SLOT_AGGREGATE, SLOT_ANSWER_TYPE, SLOT_BLANK, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_COMPARISON, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_DIRECTION, SLOT_ENTITY, SLOT_FILTER, SLOT_FORM, SLOT_KEY, SLOT_LINE,
                                   SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION, SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, GRAINS, BREAKDOWN_GRAINS, PERCENT_OP, coordinate, SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_TIE, TIES)
 from engine.program.names import SLOT_BANDS
 from engine.program.semantics import bands_name, fold, number_text
-from engine.sheet.names import P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_YEAR, PERIOD_KINDS
+from engine.sheet.names import P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_WEEKDAY, P_YEAR, PERIOD_KINDS
 
 SECTION = -1     # the position of a table's section, which behaves as a text column
 TOGETHER = "together"
@@ -150,9 +150,15 @@ class OneOf:
 
 @dataclass(frozen=True, slots=True)
 class NotEquals:
-    """A text cell is some other value: "other than EES". A blank is no other value and never passes, as with a number's != (Compare)."""
+    """A text cell is some other value: "other than EES". A blank is no other value and never passes, as with a number's != (Compare).
+    others: more values the cell is none of ("outside Manhattan and Brooklyn": other than either), in their folded order after value."""
     column: Col
     value: str
+    others: tuple[str, ...] = ()
+
+    @property
+    def values(self) -> tuple[str, ...]:
+        return (self.value, *self.others)
 
 
 @dataclass(frozen=True, slots=True)
@@ -169,20 +175,27 @@ class Contains:
 
 @dataclass(frozen=True, slots=True, order=True)
 class PeriodSpan:
-    """A stretch of time: start and end are ISO days; a month of any year has only month."""
+    """A stretch of time: start and end are ISO days; a month of any year has only month, and the days of the week of
+    any week only weekdays (ISO numbers, Monday 1 to Sunday 7, ascending: (6, 7) is the weekend)."""
     kind: str
     start: str | None = None
     end: str | None = None
     month: int | None = None
+    weekdays: tuple[int, ...] | None = None
 
     def __post_init__(self):
         if self.kind not in PERIOD_KINDS:
             raise ValueError(f"unknown period kind: {self.kind}")
-        if self.start is None and self.month is None:
-            raise ValueError("a period names days or a month")
+        if self.start is None and self.month is None and self.weekdays is None:
+            raise ValueError("a period names days, a month or days of the week")
+        if self.weekdays is not None and (self.kind != P_WEEKDAY or not self.weekdays or tuple(sorted(set(self.weekdays))) != self.weekdays
+                                          or not all(1 <= day <= 7 for day in self.weekdays)):
+            raise ValueError("days of the week are ISO numbers 1 to 7, ascending, each once")
 
     @property
     def name(self) -> str:
+        if self.weekdays is not None:
+            return "w" + "".join(str(day) for day in self.weekdays)
         if self.start is None:
             return f"m{self.month:02d}"
         if self.kind == P_DAY:
@@ -195,9 +208,30 @@ class PeriodSpan:
             return f"{self.start[:4]}-q{(int(self.start[5:7]) + 2) // 3}"
         return f"{self.start}..{self.end}"
 
+    def keeps(self, day: str) -> bool:
+        """Whether an ISO day falls in the period: the one reading the catalog's masks make (CatalogTable, TableIndex),
+        which the SQL makes too (engine/program/lowering.py)."""
+        if self.weekdays is not None:
+            return iso_weekday(day) in self.weekdays
+        if self.start is None:
+            return int(day[5:7]) == self.month
+        return self.start <= day <= (self.end or self.start)
+
+
+def iso_weekday(day: str) -> int:
+    """The day of the week of an ISO day, Monday 1 to Sunday 7, by the arithmetic the SQL reads it with
+    (engine/sql_ast.py weekday_of_date_sql), so a day no calendar holds ("2023-02-30") reads alike in both."""
+    year, month, number = int(day[:4]), int(day[5:7]), int(day[8:10])
+    shift = (14 - month) // 12
+    year, month = year - shift, month + 12 * shift - 2
+    return (number + year + year // 4 - year // 100 + year // 400 + (31 * month) // 12 + 6) % 7 + 1
+
 
 def period_from_name(name: str) -> PeriodSpan:
-    """The period a coordinate names: "2002", "2001-02", "2001-11-29", "m02" (a month of any year), "2001-q4", or "first..last"."""
+    """The period a coordinate names: "2002", "2001-02", "2001-11-29", "m02" (a month of any year), "w67" (days of the
+    week of any week: Saturday and Sunday), "2001-q4", or "first..last"."""
+    if name.startswith("w"):
+        return PeriodSpan(P_WEEKDAY, weekdays=tuple(int(digit) for digit in name[1:]))
     if name.startswith("m"):
         return PeriodSpan(P_MONTH, month=int(name[1:]))
     if ".." in name:
@@ -260,10 +294,18 @@ class Compare:
 @dataclass(frozen=True, slots=True)
 class Between:
     """A number cell lies between two numbers the question states, both ends kept ("a score between 300 and 310");
-    text and blanks never pass."""
+    text and blanks never pass. An end the question excludes is open ("at least 50 but under 70": open_high; the two
+    bounds the compared call reads on one column, closed.compared_scores)."""
     column: Col
     low: float
     high: float
+    open_low: bool = False
+    open_high: bool = False
+
+    @property
+    def ops(self) -> tuple[str, str]:
+        """The comparison each end reads: the low end's, then the high end's."""
+        return (">" if self.open_low else ">=", "<" if self.open_high else "<=")
 
     def __post_init__(self):
         if not self.low < self.high:
@@ -374,7 +416,7 @@ def condition_coordinates(condition: Condition) -> tuple[str, ...]:
     if isinstance(condition, OneOf):
         return (coordinate(SLOT_FILTER, condition.column.name), *(coordinate(SLOT_VALUE, condition.column.name, number_text(value) if condition.numbers else fold(value)) for value in condition.values))
     if isinstance(condition, NotEquals):
-        return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_COMPARISON, NE), coordinate(SLOT_VALUE, condition.column.name, fold(condition.value)))
+        return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_COMPARISON, NE), *(coordinate(SLOT_VALUE, condition.column.name, fold(value)) for value in condition.values))
     if isinstance(condition, Contains):
         if condition.anchor != ANYWHERE:
             return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_CONTAINS, condition.column.name, fold(condition.text), condition.anchor))
@@ -389,6 +431,9 @@ def condition_coordinates(condition: Condition) -> tuple[str, ...]:
         # scores as the pair of them does and the range question's reading decides between the two; ends the column
         # does not hold as values score nothing more (a reading scores no such value).
         ends = (number_text(condition.low), number_text(condition.high))
+        if condition.open_low or condition.open_high:     # two bounds of one column: each number under its own comparison
+            return (coordinate(SLOT_FILTER, condition.column.name), *(coordinate(SLOT_NUMBER, end) for end in ends),
+                    *(coordinate(SLOT_COMPARISON, op) for op in dict.fromkeys(condition.ops)))
         return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_COMPARISON, BETWEEN),
                 *(coordinate(SLOT_NUMBER, end) for end in ends), *(coordinate(SLOT_VALUE, condition.column.name, end) for end in ends))
     if isinstance(condition, CompareColumns):
@@ -514,6 +559,8 @@ class Agg:
     def __post_init__(self):
         if self.summaries and (self.function not in SUMMED_IN or self.cells or self.taken is not None or addresses_printed(self.where)):
             raise ValueError("a figure of every line the conditions keep reads the summary lines beside the lines they stand for")
+        if isinstance(self.measure, DateOf) and (self.function not in (MIN, MAX) or self.cells or self.magnitude or self.summaries or self.taken is not None):
+            raise ValueError("of a date column's days a figure is the earliest or the latest")
         if self.items and (self.function != COUNT_DISTINCT or self.cells or self.magnitude or self.taken is not None):
             raise ValueError("a list's items are counted apart, and nothing else")
         if self.cells and (self.function not in CELL_AGGREGATES or not isinstance(self.measure, Across) or self.magnitude or self.taken is not None):
@@ -795,6 +842,8 @@ class Stated:
             raise ValueError("a stated figure is a program of one number")
         if isinstance(figure, Calc) and figure.magnitude:
             raise ValueError("a stated figure reads a calc as it is, not its size")
+        if isinstance(figure, Agg) and isinstance(figure.measure, DateOf):
+            raise ValueError("a date is not rounded or restated in a unit")
         if self.power not in (0, *STATED_POWERS):
             raise ValueError("a figure is restated in billions or trillions")
         if self.places is not None and (isinstance(self.places, bool) or not isinstance(self.places, int) or not 0 <= self.places <= STATED_PLACES_MOST):
@@ -1075,6 +1124,8 @@ def answer_type_of(program: Program, column_kind) -> str:
     if isinstance(program, Calc):
         return A_PERCENT if program.op == OVER else A_NUMBER
     if isinstance(program, Agg):
+        if isinstance(program.measure, DateOf):     # the earliest or the latest day of a date column
+            return A_DATE
         return A_COUNT if program.function in (COUNT, COUNT_DISTINCT, LONGEST_RUN) else A_NUMBER
     if isinstance(program, Breakdown):      # a figure for each group: the figure's type
         return A_COUNT if program.function == COUNT else A_NUMBER

@@ -189,8 +189,8 @@ class BinaryValue:
 
 @dataclass(frozen=True)
 class FunctionValue:
-    """A scalar function of one value: LOWER and TEXT of any value, MONTH and YEAR of a date (integers) and its
-    YEAR_MONTH (the text '2026-08'), ABS of a number, BLANK_ZERO: a number whose blank counts 0, and ROUND: a number
+    """A scalar function of one value: LOWER and TEXT of any value, MONTH, YEAR and WEEKDAY (Monday 1 to Sunday 7) of a
+    date (integers) and its YEAR_MONTH (the text '2026-08'), ABS of a number, BLANK_ZERO: a number whose blank counts 0, and ROUND: a number
     rounded to ``places`` decimal places (0 to 6), which no other function states."""
 
     function: str
@@ -198,7 +198,7 @@ class FunctionValue:
     places: int | None = None
 
     def __post_init__(self) -> None:
-        if self.function not in {"LOWER", "TEXT", "MONTH", "YEAR", "YEAR_MONTH", "ABS", "BLANK_ZERO", "ROUND"}:
+        if self.function not in {"LOWER", "TEXT", "MONTH", "YEAR", "YEAR_MONTH", "WEEKDAY", "ABS", "BLANK_ZERO", "ROUND"}:
             raise ValueError(f"unsupported scalar function: {self.function}")
         if (self.function == "ROUND") != (self.places is not None):
             raise ValueError("only ROUND states decimal places, and always states them")
@@ -1050,7 +1050,7 @@ class AnalysisPlan:
         if isinstance(value, LiteralValue):
             return type(value.value) in {int, Decimal}
         if isinstance(value, FunctionValue):
-            return value.function in {"MONTH", "YEAR", "ABS", "BLANK_ZERO", "ROUND"}
+            return value.function in {"MONTH", "YEAR", "WEEKDAY", "ABS", "BLANK_ZERO", "ROUND"}
         return isinstance(value, (BinaryValue, SpanValue))
 
     def numeric_values(self) -> dict[str, frozenset[str]]:

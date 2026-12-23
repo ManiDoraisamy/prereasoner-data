@@ -49,13 +49,13 @@ from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
 from engine.program.decoder import NAMED_VALUES_MOST, table_reach
 from engine.program.index import WORD, index_of
 from engine.program.language import SECTION, Col, PeriodSpan, Program, columns_of, peers_name, period_from_name, tables_of
-from engine.program.names import (OVER, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
+from engine.program.names import (SLOT_VALUE, LE, GE, SLOT_BOUNDS, EACH_BOUND, OVER, ANYWHERE, STARTS, ENDS, SLOT_CONTAINS, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
                                   SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, contains_parts, coordinate, SLOT_TIE, TIE_DOWN, TIE_UP)
 from engine.program.scoring import Reading
 from engine.program.semantics import fold, number_text
 from engine.program.words import YEARS_FROM
 from engine.sheet.compiler import key_values
-from engine.sheet.names import AXIS_PERIOD, AXIS_SEQUENCE, P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_YEAR, V_NUMBER
+from engine.sheet.names import AXIS_PERIOD, AXIS_SEQUENCE, P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_WEEKDAY, P_YEAR, V_NUMBER
 
 W = 2.0                    # an API probability's weight on the decoder's reading
 CHOOSE_K = 50              # candidates the choice offers
@@ -344,6 +344,12 @@ def _stated_periods(scores: Mapping[str, float], kind: str) -> list[PeriodSpan]:
 
 def _has_days(catalog: Catalog) -> bool:
     return any(any(days) for table in catalog.tables for days in table.days)
+
+
+def _has_written_days(catalog: Catalog) -> bool:
+    """A column of some other kind than numbers holds a day: a column of salaries from 20,000 to 60,000 reads as serial
+    days (semantics.cell_day) and is no column of dates to ask a day of the week of."""
+    return any(any(days) for table in catalog.tables for column, days in zip(table.table.columns, table.days) if column.kind != V_NUMBER)
 
 
 def stated_number_question(questions: dict) -> dict[str, str]:
@@ -1086,11 +1092,14 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
                   said_words: Mapping[str, str] | None = None, said_fields: Mapping[str, Mapping[str, float]] | None = None,
                   linked: frozenset[tuple[str, str]] = frozenset(), order_fields: Mapping[str, Mapping[str, float]] | None = None,
                   catalog: Catalog | None = None, scales: Collection[int] = (), held_texts: Mapping[str, str] | None = None,
-                  held: Mapping[str, float] | None = None) -> NamedReading:
+                  held: Mapping[str, float] | None = None, weekdays: Mapping[str, float] | None = None,
+                  part_spans: Mapping[str, str] | None = None, part_fields: Mapping[str, Mapping[str, float]] | None = None) -> NamedReading:
     """The stock reading with the API's answers in it, applied in order: the slots' terms, the percent operator, the
     stated number, period and year, the value set (a value read as one across the columns a key links), the counted
     values, the composed period, the question's own two words, the texts a row's cells hold (``held_texts``, the holds
-    question's options, and ``held``, its answer), the end of the table it takes its lines from, a stated
+    question's options, and ``held``, its answer), the days of the week it restricts a date to (``weekdays``, the
+    weekday call's answer), the part of a text it keeps rows by (``part_spans``, the part call's spans, and
+    ``part_fields``, its answers), the end of the table it takes its lines from, a stated
     number at the magnitude the question writes after it, a section
     the shown or key question did not offer and the peer sets its measure columns name (both over ``catalog``); and the
     closed heads. ``scales``: the powers of ten the workbook's tables write their figures in (table_scales)."""
@@ -1104,12 +1113,16 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
         scores = counted_value_scores(scores, record, fields)
         scores = named_count_scores(scores, fields)
     scores = composed_period_scores(scores, record, fields)
+    scores = weekday_scores(scores, weekdays)
     if said_words and said_fields:
         scores = said_scores(scores, said_words, said_fields)
     if held_texts:
         scores = holds_scores(scores, held_texts, held)
+    if part_spans and catalog is not None:
+        scores = part_scores(scores, part_spans, part_fields, catalog)
     if order_fields:
         scores = order_scores(scores, order_fields)
+        scores = compared_scores(scores, order_fields)
         scores = magnitude_scores(scores, order_fields.get("number_magnitude"), scales)
     if catalog is not None:
         scores = section_scores(scores, record, fields, catalog)
@@ -1221,7 +1234,8 @@ def magnitude_scores(scores: Mapping[str, float], probabilities: Mapping[str, fl
     reads the lines. ``scales``: the powers of ten the workbook's tables write their figures in (table_scales; 0 for
     a table that writes them in full): the number joins at its size in each, "over 100 million dollars" as 100,000 on
     a table of thousands of dollars ("Fiscal Years 2020 to 2024 ($000)"), and at its full size only where a table
-    writes its figures in full (none given: every table does)."""
+    writes its figures in full (none given: every table does), and where no table states a unit at each smaller unit
+    of magnitude as well (a thousand times, a million times smaller)."""
     out = dict(scores)
     if not probabilities:
         return out
@@ -1229,6 +1243,12 @@ def magnitude_scores(scores: Mapping[str, float], probabilities: Mapping[str, fl
     if probabilities.get(best, 0.0) <= max(probabilities.get(NONE, 0.0), P_FLOOR):
         return out
     powers = sorted({MAGNITUDES[best] - scale for scale in (scales or (0,))}, reverse=True)
+    if not any(scales):
+        # nothing says what unit any table writes its figures in (a list of net worths in millions under the header
+        # "finalWorth"): the number at each smaller unit of magnitude too, and the choice reads the lines each keeps.
+        # Until 2026-12-22 "worth more than 50 billion dollars" was read at 50,000,000,000 and at 50 alone, and kept
+        # no line or every line.
+        powers = sorted({*powers, *(power for power in range(MAGNITUDES[best] - 3, 0, -3))}, reverse=True)
     prefix = f"{SLOT_NUMBER}:"
     for name, score in scores.items():
         if not name.startswith(prefix) or score <= 0:
@@ -1238,8 +1258,13 @@ def magnitude_scores(scores: Mapping[str, float], probabilities: Mapping[str, fl
         except ArithmeticError:
             continue
         if 0 < abs(number) < MAGNITUDE_UNDER:
+            # the number's own comparison (compared_scores: bounds:<number>=<comparison>) is its comparison at each size
+            own = [(bound.rpartition("=")[2], held) for bound, held in scores.items() if bound.startswith(f"{SLOT_BOUNDS}:{number_text(number)}=")]
             for power in powers:
-                out.setdefault(coordinate(SLOT_NUMBER, number_text(number * Decimal(10) ** power)), score)
+                sized = number_text(number * Decimal(10) ** power)
+                out.setdefault(coordinate(SLOT_NUMBER, sized), score)
+                for op, held in own:
+                    out.setdefault(coordinate(SLOT_BOUNDS, sized, op), held)
     return out
 
 
@@ -1371,6 +1396,171 @@ def tie_record(question: str) -> tuple[dict, dict]:
     and every answer recorded for it, is the same as before it was asked (2026-12-13: asked inside the order call, it
     changed every question's body and the endpoint's answers to the order call's other questions with it)."""
     return {"question": question}, {"tie_rule": {"instructions": TIE_QUESTION, "criteria": {**TIE_OPTIONS, NONE: "no rule for ties"}}}
+
+
+# ------------------------------------------------------------------------------------------------ the compared call
+COMPARED_QUESTION = ("The question states the number {number}. Does it keep the rows whose figure is compared with that number, and "
+                     "how? none if that number is not a bound on a figure: how many items the question asks for (the top 3), a "
+                     "calendar year, a date, a name, or a value a cell is equal to.")
+# The options, each a comparison a condition of that number reads; the last, an end of a range, joins as a stated number.
+COMPARED_OPTIONS = {"c00": "above it: more than, over, greater than, exceeding",
+                    "c01": "below it: less than, under, fewer than",
+                    "c02": "it or more: at least, no less than, a minimum of",
+                    "c03": "it or less: at most, up to, no more than, a maximum of",
+                    "c04": "one end of a range of a figure: between it and another number, from it to another number"}
+RANGE_END = "c04"
+COMPARED_OF = {"c00": GT, "c01": LT, "c02": GE, "c03": LE}
+COMPARED_MOST = 4
+COMPARED = "compared:"
+
+
+def compared_record(question: str, scores: Mapping[str, float]) -> tuple[dict, dict, dict[str, str]]:
+    """The compared call: for each number the question states (the reading's likeliest COMPARED_MOST), how the question
+    compares a figure with it, over the question alone; asked only where the reading holds two stated numbers or a
+    number it read as a year:
+    (STATE, questions, {field: the number's text}), all empty otherwise. A call of its own beside the reading call, as
+    the tie call is. The reading's comparison question names one comparison for the whole question: "over 60 with
+    cholesterol above 240" kept one bound (its one word was one condition's), and "a trip distance above 1.59 and a
+    fare below 12.1" none of the second (the generated sweep, 2026-12-23: 5 of 8 such questions wrong). Asked of each
+    number, the answer names the comparison that number's condition reads, and says of a count, a year or a date that
+    it bounds nothing: read as a bound whenever two numbers were stated, "which three states ... as of September 30"
+    lost its answer to the conditions that added (fresh dev FD-0141, FD-0211)."""
+    prefix = f"{SLOT_NUMBER}:"
+    best = [text for _score, text in sorted(((score, name[len(prefix):]) for name, score in scores.items() if name.startswith(prefix) and score > 0), key=lambda held: (-held[0], held[1]))]
+    # a number from 1900 to 2099 is read as a year and never as a number (words._YEAR): "how many products cost more
+    # than 2000" built no condition and counted every line. Each such number is asked too, alone as well: a bound
+    # joins as the number it is (compared_scores), a year stays the period it was read as.
+    years = [number_text(int(span.start[:4])) for span in sorted(_stated_periods(scores, P_YEAR), key=lambda span: span.start or "") if span.start]
+    years = [text for text in dict.fromkeys(years) if text not in best]
+    if len(best) < 2 and not years:
+        return {}, {}, {}
+    mapping = {f"compared_{at}": text for at, text in enumerate((*best, *years)[:COMPARED_MOST])}
+    questions = {field: {"instructions": COMPARED_QUESTION.format(number=text), "criteria": {**COMPARED_OPTIONS, NONE: "that number bounds no figure"}}
+                 for field, text in mapping.items()}
+    return {"question": question}, questions, mapping
+
+
+def compared_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
+    """The comparison the API holds likeliest for a stated number, where likelier than none (the fields named compared:<number>) joins
+    the reading as that comparison, at W * (log p - log p(none)) unless the reading holds it higher, and as
+    bounds:<number>=<comparison>, by which the decoder builds that number's conditions under its own comparison alone
+    (reading_atoms); the number as a value of any column falls by the same term. Two numbers so compared join as
+    bounds:each: their conditions may read one comparison word (decoder._lent). A bounds name is no coordinate of any
+    program: it scores nothing and a condition's coordinates are as they were (a fourth coordinate on every comparison
+    put each behind the readings it tied with, whatever the question: the pool orders ties by their count)."""
+    out = dict(scores)
+    bound = 0
+    # only where the reading itself, which sees the sheet, reads a comparison: "veterans aged 70 and older" over columns
+    # of age groups compares no cell, and the call, which sees the question alone, says "70 or more" (fresh dev FD-0536,
+    # 2026-12-23: the bound on a column of counts filled the list and the right total left it)
+    if not any(scores.get(coordinate(SLOT_COMPARISON, op), 0.0) > 0 for op in (*COMPARED_OF.values(), BETWEEN)):
+        return out
+    for field, probabilities in fields.items():
+        if not field.startswith(COMPARED) or not probabilities:
+            continue
+        number = field[len(COMPARED):]
+        none = max(probabilities.get(NONE, 0.0), P_FLOOR)
+        key = max(COMPARED_OPTIONS, key=lambda option: (probabilities.get(option, 0.0), option))     # the likeliest comparison alone: one number, one bound
+        term = W * (_log(probabilities.get(key, 0.0)) - math.log(none))
+        if term <= 0:     # a number the call holds to bound no figure keeps the conditions the reading builds for it
+            continue
+        if key == RANGE_END:     # a range's end is a stated number (the range question and decoder.range_ends build the range)
+            out.setdefault(coordinate(SLOT_NUMBER, number), round(term, SCORE_DIGITS))
+            continue
+        bound += 1
+        op = COMPARED_OF[key]
+        out[coordinate(SLOT_COMPARISON, op)] = max(out.get(coordinate(SLOT_COMPARISON, op), 0.0), round(term, SCORE_DIGITS))
+        out[coordinate(SLOT_BOUNDS, number, op)] = round(min(term, W), SCORE_DIGITS)
+        out.setdefault(coordinate(SLOT_NUMBER, number), round(term, SCORE_DIGITS))     # a number read as a year until now
+        # a bound is no cell's value: "fare below 12.1" over a column that holds a 12.1 is not the lines whose fare is 12.1
+        tail = f"={number}"
+        for name in [name for name in out if name.startswith(f"{SLOT_VALUE}:") and name.endswith(tail)]:
+            out[name] = min(out[name], round(-term, SCORE_DIGITS))
+    if bound >= 2:
+        out[coordinate(SLOT_BOUNDS, EACH_BOUND)] = round(W, SCORE_DIGITS)
+    return out
+
+
+# ------------------------------------------------------------------------------------------------- the weekday call
+WEEKDAY_QUESTION = ("Does the question restrict a date to certain days of the week, whatever the week: one day of the week, "
+                    "the weekend, or the working days? none if it names no day of the week.")
+# The options, each the ISO numbers of its days (Monday 1 to Sunday 7): a period of that name (PeriodSpan.weekdays).
+WEEKDAY_OPTIONS = {"d01": "Mondays", "d02": "Tuesdays", "d03": "Wednesdays", "d04": "Thursdays", "d05": "Fridays",
+                   "d06": "Saturdays", "d07": "Sundays", "d67": "the weekend: Saturdays and Sundays",
+                   "d15": "the working days: Mondays to Fridays"}
+WEEKDAYS_OF = {"d01": (1,), "d02": (2,), "d03": (3,), "d04": (4,), "d05": (5,), "d06": (6,), "d07": (7,), "d67": (6, 7), "d15": (1, 2, 3, 4, 5)}
+
+
+def weekday_record(question: str, catalog: Catalog) -> tuple[dict, dict]:
+    """The weekday call: whether the question restricts a date to days of the week ("sales made on weekends", "hired on
+    a Monday"), over the question alone, asked of a workbook holding a column of days: (STATE, questions), both empty
+    of any other workbook. A call of its own beside the reading call, as the tie call is, so every body recorded before
+    it is the same. Until 2026-12-22 nothing read a day of the week: "how many sales were made on weekends" counted
+    every line."""
+    if not _has_written_days(catalog):
+        return {}, {}
+    return {"question": question}, {"weekday": {"instructions": WEEKDAY_QUESTION, "criteria": {**WEEKDAY_OPTIONS, NONE: "no day of the week"}}}
+
+
+def weekday_scores(scores: Mapping[str, float], probabilities: Mapping[str, float] | None) -> dict[str, float]:
+    """The days of the week the API holds likelier than none join the reading as a period of any week (period:w67 for
+    the weekend), at W * (log p - log p(none)): the decoder builds a date condition from any positive period."""
+    mapping = {option: coordinate(SLOT_PERIOD, PeriodSpan(P_WEEKDAY, weekdays=days).name) for option, days in WEEKDAYS_OF.items()}
+    return added_scores(scores, mapping, probabilities)
+
+
+# ---------------------------------------------------------------------------------------------------- the part call
+PART_QUESTION = ("Does the question keep the rows whose text begins with, ends with or contains letters or words it states "
+                 "(names starting with A, emails ending in .org, titles with love in them)? none if it keeps rows no such way.")
+PART_OPTIONS = {"p00": "begins with them", "p01": "ends with them", "p02": "contains them, anywhere in the text"}
+PART_OF = {"p00": STARTS, "p01": ENDS, "p02": ANYWHERE}
+PART_TEXT_QUESTION = ("Where the question keeps the rows whose text begins with, ends with or contains letters or words it "
+                      "states, which of these are those letters or words? none if it keeps rows no such way.")
+
+
+def part_record(question: str) -> tuple[dict, dict, dict[str, str]]:
+    """The part call: whether the question keeps rows by a part of a text, and which of its spans is that part, over
+    the question alone: (STATE, questions, {key: span}), all empty for a question with no word. A call of its own, as
+    the tie call is. The language holds the condition (Contains and its anchor) and, until 2026-12-22, no reading
+    proposed an anchored one, nor a text inside longer cells where some cell is exactly it (semantics.exact_wins):
+    "how many foods have names starting with A" counted every line."""
+    spans = said_spans(question)
+    if not spans:
+        return {}, {}, {}
+    mapping = {f"w{at:03d}": span for at, span in enumerate(spans)}
+    return ({"question": question},
+            {"text_part": {"instructions": PART_QUESTION, "criteria": {**PART_OPTIONS, NONE: "no such way"}},
+             "part_text": {"instructions": PART_TEXT_QUESTION, "criteria": {**mapping, NONE: "none"}}}, mapping)
+
+
+def part_scores(scores: Mapping[str, float], mapping: Mapping[str, str], fields: Mapping[str, Mapping[str, float]] | None,
+                catalog: Catalog) -> dict[str, float]:
+    """Each way the API holds likelier than none with each span it holds likelier than none joins the reading as a
+    contains coordinate (anchored for begins and ends) on every column of text some cell of which holds the span that
+    way, at the lower of the two terms, W * (log p - log p(none)); a coordinate the reading holds higher keeps its
+    score."""
+    out = dict(scores)
+    ways, texts = (fields or {}).get("text_part") or {}, (fields or {}).get("part_text") or {}
+    if not ways or not texts:
+        return out
+    term = lambda probabilities, key: W * (_log(probabilities.get(key, 0.0)) - math.log(max(probabilities.get(NONE, 0.0), P_FLOOR)))     # noqa: E731
+    anchors = {anchor: way for key, anchor in PART_OF.items() if (way := term(ways, key)) > 0}
+    stated = {fold(span): said for key, span in mapping.items() if (said := term(texts, key)) > 0}
+    if not anchors or not stated:
+        return out
+    for table in catalog.tables:
+        index = index_of(table)
+        for position, cells in index.value_lines.items():
+            if table.columns[position].kind == "number":
+                continue
+            column = Col(table.id, position).name
+            for text, said in stated.items():
+                for anchor, way in anchors.items():
+                    held = (cell for cell in cells if (cell.startswith(text) if anchor == STARTS else cell.endswith(text) if anchor == ENDS else text in cell))
+                    if any(cell != text for cell in held):     # where every cell that holds it is the text itself, the column's value reads it
+                        name = coordinate(SLOT_CONTAINS, column, text) if anchor == ANYWHERE else coordinate(SLOT_CONTAINS, column, text, anchor)
+                        out[name] = max(out.get(name, 0.0), round(min(way, said), SCORE_DIGITS))
+    return out
 
 
 def order_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
@@ -1617,7 +1807,7 @@ def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[s
     return AnswerChoice(kind, int(served[1:]), other, mass[best], none, alike, kind == ANSWERED and mark >= formula.sure, mark)
 
 
-__all__ = ["ORDER_QUESTION", "order_record", "order_scores", "tie_record", "ANSWERED", "CHOOSE_K", "ERRED", "W", "WARNED",
+__all__ = ["ORDER_QUESTION", "order_record", "order_scores", "tie_record", "compared_record", "COMPARED", "weekday_record", "part_record", "ANSWERED", "CHOOSE_K", "ERRED", "W", "WARNED",
            "AnswerChoice", "ReadingRecord", "answer_key", "answer_masses",
            "choice_record", "choose_answer", "convert_choice", "convert_record", "fused_reading", "reading_record", "said_record", "sheet_state",
            "value_set_question", "value_set_scores", "scale_record", "table_scales", "group_records", "group_values"]

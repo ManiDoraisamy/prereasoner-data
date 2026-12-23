@@ -21,9 +21,11 @@ _AGG_WORDS = {SUM: "total", AVG: "average", MIN: "lowest", MAX: "highest", COUNT
               LONGEST_RUN: "most lines in a row", MEDIAN: "median", DEVIATION: "standard deviation"}
 _COMPARE_WORDS = {EQ: "equal to", GE: "at least", GT: "above", LE: "at most", LT: "below", NE: "other than"}
 _OP_WORDS = {PLUS: "plus", MINUS: "minus", TIMES: "times", OVER: "over"}
+_WEEKDAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")     # a period's days of the week, by ISO number
 _UNIT_WORDS = {9: "billions", 12: "trillions"}     # a stated figure's unit, by its power of ten (language.py STATED_POWERS)
 _VERDICT_WORDS = {GT: "above", GE: "at least", LT: "below", LE: "at most", EQ: "equal to", NE: "different from"}
 _VERDICT_FORMULA = {GT: ">", GE: ">=", LT: "<", LE: "<=", EQ: "=", NE: "<>"}
+_DAY_WORDS = {MIN: "earliest", MAX: "latest"}     # a date column's lowest and highest day (Agg of a DateOf)
 _SHEET_FUNCTION = {SUM: "SUM", AVG: "AVERAGE", MIN: "MIN", MAX: "MAX", MEDIAN: "MEDIAN", DEVIATION: "STDEV"}
 _IFS = {SUM: "SUMIFS", AVG: "AVERAGEIFS", MIN: "MINIFS", MAX: "MAXIFS"}
 _MAX_CELLS = 2000
@@ -100,12 +102,19 @@ def _condition_words(catalog: Catalog, condition: Condition) -> str:
         named = " or ".join(f'"{_value_words(catalog, condition.column, value)}"' for value in condition.values)
         return f"{_name(catalog, condition.column)} is {named}"
     if isinstance(condition, NotEquals):
-        return f'{_name(catalog, condition.column)} is other than "{_value_words(catalog, condition.column, condition.value)}"'
+        return f'{_name(catalog, condition.column)} is other than ' + " or ".join(f'"{_value_words(catalog, condition.column, value)}"' for value in condition.values)
     if isinstance(condition, Contains):
         where = {ANYWHERE: "holds", STARTS: "starts with", ENDS: "ends with"}[condition.anchor]
         return f'{_name(catalog, condition.column)} {where} "{condition.text}"'
     if isinstance(condition, InPeriod):
+        if condition.span.weekdays is not None:
+            days = [_WEEKDAY_NAMES[day - 1] for day in condition.span.weekdays]
+            return f"{_name(catalog, condition.column)} falls on a {' or '.join(days) if len(days) < 5 else days[0] + ' to ' + days[-1]}"
         return f"{_name(catalog, condition.column)} falls in {condition.span.name}"
+    if isinstance(condition, Between) and (condition.open_low or condition.open_high):
+        said = {">": "above", ">=": "at least", "<": "below", "<=": "at most"}
+        return (f"{_name(catalog, condition.column)} is {said[condition.ops[0]]} {_number_words(catalog, condition.column, condition.low)} and "
+                f"{said[condition.ops[1]]} {_number_words(catalog, condition.column, condition.high)}")
     if isinstance(condition, Between):
         return f"{_name(catalog, condition.column)} is between {_number_words(catalog, condition.column, condition.low)} and {_number_words(catalog, condition.column, condition.high)}"
     if isinstance(condition, InYears):
@@ -288,7 +297,7 @@ def read_as(program: Program, catalog: Catalog) -> str:
         elif program.function in CELL_AGGREGATES and isinstance(program.measure, Across):     # each line's sum one number: said so, as cell by cell it is another figure
             head = f"the {_AGG_WORDS[program.function]} per line of {_measure_words(catalog, program.measure)} {place}"
         else:
-            head = f"the {_AGG_WORDS[program.function]} of {_measure_words(catalog, program.measure)} {place}"
+            head = f"the {_DAY_WORDS[program.function] if isinstance(program.measure, DateOf) else _AGG_WORDS[program.function]} of {_measure_words(catalog, program.measure)} {place}"
         if program.magnitude:
             head = f"the size of {head}"
         return head + (f" where {where}" if where else "") + _summary_clause(program, table) + _lone_figure(program, table) + _units_added(program, table, catalog)
@@ -670,7 +679,7 @@ def _criteria(catalog: Catalog, where: tuple[Condition, ...]) -> list[str] | Non
             out.extend((range_, f'">={condition.first}"', range_, f'"<={condition.last}"'))
         elif isinstance(condition, Between):
             range_ = _range(catalog.table(condition.column.table), condition.column.position)
-            out.extend((range_, f'">={number_text(condition.low)}"', range_, f'"<={number_text(condition.high)}"'))
+            out.extend((range_, f'"{condition.ops[0]}{number_text(condition.low)}"', range_, f'"{condition.ops[1]}{number_text(condition.high)}"'))
         elif isinstance(condition, IsBlank):
             table = catalog.table(condition.column.table)
             out.extend((_range(table, condition.column.position), '"<>"' if condition.filled else '""'))
@@ -752,7 +761,7 @@ def _filter_array(catalog: Catalog, where: tuple[Condition, ...]) -> str | None:
         elif isinstance(condition, InYears):
             tests.append(f"({range_}>={condition.first})*({range_}<={condition.last})")
         elif isinstance(condition, Between):
-            tests.append(f"({range_}>={number_text(condition.low)})*({range_}<={number_text(condition.high)})")
+            tests.append(f"({range_}{condition.ops[0]}{number_text(condition.low)})*({range_}{condition.ops[1]}{number_text(condition.high)})")
         elif isinstance(condition, IsBlank):
             tests.append(f'({range_}{"<>" if condition.filled else "="}"")')
         else:

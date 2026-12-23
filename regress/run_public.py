@@ -1181,10 +1181,13 @@ def gate_verdict(sets: dict) -> dict:
             "served right": [sum(pair[0] for pair in served), sum(pair[1] for pair in served)], "every set whole": whole, "verdict": verdict}
 
 
-def gate(base: str, candidate: str, judge: tuple[str, str]) -> dict:
+def gate(base: str, candidate: str, judge: tuple[str, str], owner: str | None = None) -> dict:
     """The keep rule's record of a candidate against its base: each GATE set's counts (compare, engine alone) and the
     judge half's (judge_counts), the verdict, the commit and the engine's files measured; written to
-    regress/sets/gates/<date>-<candidate>.json. Counts alone: no question, answer or id."""
+    regress/sets/gates/<date>-<candidate>.json. Counts alone: no question, answer or id. ``owner``: the owner's own
+    words keeping a change the rule does not (2026-12-23: "Ship the batch", of forms that raised made-up questions over
+    the training tables from 81.5% to 88.5% right and read not kept by one unmarked wrong answer in 1,480). The verdict
+    stays the rule's; the record says whose word kept it (``kept by``), and check_gate keeps on that."""
     import datetime
     import subprocess
 
@@ -1227,11 +1230,16 @@ def gate(base: str, candidate: str, judge: tuple[str, str]) -> dict:
     record = {"date": datetime.date.today().isoformat(), "base": base, "candidate": candidate, "judge": list(judge), "commit": commit, "dirty": dirty,
               "engine_hash": measured or engine_hash(), "hashed": "as its runs began" if measured else "as the record was written (its runs carry no stamp)",
               "base_engine_hash": next(iter(stamps["base"] - {None}), None), "sets": sets, **gate_verdict(sets)}
+    if owner and owner.strip():
+        record[KEPT_BY] = f"the owner's word, {record['date']}: {owner.strip()}"
     GATES.mkdir(parents=True, exist_ok=True)
     target = GATES / f"{record['date']}-{candidate}.json"
     target.write_bytes((json.dumps(record, indent=1) + "\n").encode("utf-8"))
     print(f"-> {target}", flush=True)
     return record
+
+
+KEPT_BY = "kept by"
 
 
 def check_gate(path: Path | None, root: Path = eval_sets.REPO, kept: str | None = None) -> str:
@@ -1248,7 +1256,8 @@ def check_gate(path: Path | None, root: Path = eval_sets.REPO, kept: str | None 
     record = json.loads(Path(path).read_text(encoding="utf-8"))
     if record.get("engine_hash") != now:
         raise SystemExit(f"{path} was measured on other engine files than these")
-    if record.get("verdict") not in ("an accuracy gain", "kept, no accuracy gain claimed"):
+    by = record.get(KEPT_BY)     # the owner's word over the rule, written by --gate ... --owner; nothing else keeps a "not kept"
+    if record.get("verdict") not in ("an accuracy gain", "kept, no accuracy gain claimed") and not (isinstance(by, str) and by.startswith("the owner's word, ")):
         raise SystemExit(f"{path}: {record.get('verdict')}")
     if set(record.get("sets") or ()) != {*GATE, "judge half"}:
         raise SystemExit(f"{path} does not hold every gate set's counts")
@@ -1715,6 +1724,7 @@ def main() -> int:
     parser.add_argument("--compare", nargs=2, metavar=("RUN_A", "RUN_B"))
     parser.add_argument("--summary")
     parser.add_argument("--gate", nargs=2, metavar=("BASE_RUN", "CANDIDATE_RUN"), help="the keep rule: a candidate's runs of the GATE sets against its base's")
+    parser.add_argument("--owner", metavar="WORDS", help="with --gate: the owner's own words keeping a change the rule reads not kept; the record names them")
     parser.add_argument("--judge", nargs=2, metavar=("BASE_TAG", "CANDIDATE_TAG"), help="with --gate: the two reads of round three's judge half (regress/run_frozen.py --tag), or their progress files")
     parser.add_argument("--census")
     parser.add_argument("--show")
@@ -1740,8 +1750,8 @@ def main() -> int:
     if args.gate:
         if not args.judge:
             parser.error("--gate needs --judge BASE_TAG CANDIDATE_TAG: the judge half is one of the gate's sets")
-        record = gate(*args.gate, tuple(args.judge))
-        print(json.dumps({key: record[key] for key in ("sets", "wins", "losses", "sign_test_p", "unmarked wrong", "verdict")}, indent=1))
+        record = gate(*args.gate, tuple(args.judge), args.owner)
+        print(json.dumps({key: record[key] for key in ("sets", "wins", "losses", "sign_test_p", "unmarked wrong", "verdict", KEPT_BY) if key in record}, indent=1))
         return 0
     if args.census:
         census(args.census, args.show)

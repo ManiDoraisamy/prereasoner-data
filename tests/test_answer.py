@@ -492,9 +492,14 @@ def test_a_number_under_a_magnitude_is_read_at_its_size() -> None:
     assert "number_magnitude" in order_record("did it exceed one million")[1]
     number = lambda text: coordinate(SLOT_NUMBER, text)     # noqa: E731
     held = {number("1"): 4.0, number("2024"): 8.0, number("40"): 0.3, number("7"): -1.0}
-    assert magnitude_scores(held, {"g06": 0.9, NONE: 0.05}) == {**held, number("1000000"): 4.0, number("40000000"): 0.3}, "the numbers it holds above zero, under a thousand"
+    assert magnitude_scores(held, {"g06": 0.9, NONE: 0.05}, {3, 6}) == {**held, number("1000"): 4.0, number("1"): 4.0, number("40000"): 0.3, number("40"): 0.3}, "the numbers it holds above zero, under a thousand, in each table's unit"
+    # no table states a unit: the number at its full size and at each smaller unit of magnitude too (2026-12-22: "worth
+    # more than 50 billion dollars" on net worths written in millions under the header "finalWorth" kept no line)
+    assert magnitude_scores(held, {"g06": 0.9, NONE: 0.05}) == {**held, number("1000000"): 4.0, number("1000"): 4.0, number("40000000"): 0.3, number("40000"): 0.3}
     assert magnitude_scores(held, {"g06": 0.2, NONE: 0.7}) == held and magnitude_scores(held, None) == held, "no magnitude likelier than none"
-    assert magnitude_scores({number("3.5"): 2.0}, {"g09": 0.8, NONE: 0.1}) == {number("3.5"): 2.0, number("3500000000"): 2.0}
+    assert magnitude_scores({number("3.5"): 2.0}, {"g09": 0.8, NONE: 0.1}) == {number("3.5"): 2.0, number("3500000000"): 2.0, number("3500000"): 2.0, number("3500"): 2.0}
+    assert magnitude_scores({number("50"): 2.0}, {"g09": 0.8, NONE: 0.1}, {0}) == {number("50"): 2.0, number("50000000000"): 2.0, number("50000000"): 2.0, number("50000"): 2.0}, "asked, and no table states one"
+    assert magnitude_scores({number("5"): 2.0}, {"g03": 0.8, NONE: 0.1}) == {number("5"): 2.0, number("5000"): 2.0}, "thousands hold no smaller unit"
     assert magnitude_scores({number("1"): 4.0, number("1000"): 9.0}, {"g03": 0.9, NONE: 0.05})[number("1000")] == 9.0, "a number the reading already holds keeps its score"
 
 
@@ -511,7 +516,7 @@ def test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in() 
     millions = {"g06": 0.9, NONE: 0.05}
     assert set(magnitude_scores({number("100"): 1.0}, millions, {3})) == {number("100"), number("100000")}, "thousands only"
     assert set(magnitude_scores({number("100"): 1.0}, millions, {0, 3})) == {number("100"), number("100000"), number("100000000")}
-    assert set(magnitude_scores({number("100"): 1.0}, millions)) == {number("100"), number("100000000")}, "no unit asked: full size"
+    assert set(magnitude_scores({number("100"): 1.0}, millions)) == {number("100"), number("100000000"), number("100000")}, "no unit asked: full size, and each smaller unit"
     assert set(magnitude_scores({number("2"): 1.0}, {"g12": 0.9, NONE: 0.05}, {6})) == {number("2"), number("2000000")}, "2 trillion in millions"
     rows = [["Fiscal Years 2020 to 2024 ($000)", "", ""], ["Source", "Fiscal Year 2023", "Fiscal Year 2024"],
             ["Retail Sales", 14884882.1, 14868951.78], ["Use", 1024292.19, 998305.9124], ["Cigarette", 273212.3389, 245525.7869]]
@@ -1296,6 +1301,218 @@ def test_an_either_or_is_answered_in_the_questions_words() -> None:
     said = _with_transport(FakeTransport(rule), lambda: answer("is the total amount for East more or less than 200", prepared, RequestTables(prepared.catalog)))
     assert said.kind == ANSWERED and said.rows == (("more",),) and said.read_as.startswith("'more' if ")
 
+def _counting_rule(wanted, more=None):
+    """A reading rule for a count: ``wanted`` favours an option by a word of its description per question, ``more``
+    answers a side call's question itself ({question: callable(question) -> {option: weight}})."""
+    def rule(name, question, state):
+        if name == "reading":
+            return {next(option for option in question["criteria"] if option != NONE): 0.8}
+        if more and name in more:
+            return more[name](question)
+        needles = wanted.get(name)
+        if needles:
+            found = [(_option(question, needle), weight) for needle, weight in (needles if isinstance(needles, list) else [(needles, 0.8)])]
+            if all(option is not None for option, _ in found):
+                return dict(found)
+        return {NONE: 0.9} if NONE in question["criteria"] else {}
+    return rule
+
+
+def _count_listed(question, rows, rule, name="People"):
+    """(the answer, {read-as line: the count it returned}) of ``question`` over ``rows`` through the whole path: its
+    listed counts of lines."""
+    _use_fake_reader()
+    prepared = _with_transport(FakeTransport(lambda *a: {}), lambda: prepare(_workbook(rows, name=name)))
+    said = _with_transport(FakeTransport(rule), lambda: answer(question, prepared, RequestTables(prepared.catalog)))
+    return said, {line: rows[0][0] for line, rows in zip(said.listed_read_as, said.listed_rows) if len(rows) == 1 and len(rows[0]) == 1 and line.startswith("the number of lines on")}
+
+
+PEOPLE = [["Name", "Age", "Score", "Joined", "Seen"],
+          ["Ann Lee", 65.0, 250.0, "2024-01-05", "09:15"], ["Bo Ray", 61.0, 200.0, "2024-01-06", "18:00"], ["Cy Abbot", 52.0, 300.0, "2024-01-07", "18:30"],
+          ["Di Moss", 59.0, 260.0, "2024-01-08", "21:05"], ["Ed Lane", 50.0, 100.0, "2024-02-10", "06:10"], ["Fay Abel", 70.0, 241.0, "2024-02-12", "17:59"],
+          ["Gus Low", 49.0, 500.0, "2024-03-02", "12:00"], ["Al Hart", 60.0, 240.0, "2024-03-03", "00:06"]]
+
+
+def _compared(way, asked=None):
+    """The compared call's answers: each stated number under the option ``way`` names for it by a word, else none."""
+    def answer(question):
+        number = question["instructions"].split("the number ", 1)[1].split(".", 1)[0]
+        if asked is not None:
+            asked.append(number)
+        needle = way.get(number)
+        return {_option(question, needle): 0.9, NONE: 0.1} if needle else {NONE: 0.9}
+    return {f"compared_{at}": answer for at in range(4)}
+
+
+PRICED = [["Item", "Price", "Stock", "Listed"],
+          ["Desk", 2500.0, 3.0, "2021-03-01"], ["Lamp", 1999.0, 40.0, "2000-06-01"], ["Sofa", 2001.0, 7.0, "2019-01-05"], ["Rug", 150.0, 2000.0, "2000-02-02"],
+          ["Bed", 3200.0, 1.0, "2022-08-09"], ["Mat", 20.0, 12.0, "2020-10-10"], ["Bench", 2000.0, 5.0, "2018-04-04"]]
+
+
+def test_a_number_that_looks_like_a_year_is_an_amount_where_the_question_compares_with_it() -> None:
+    """The review of 2026-12-23 (B1) and the generated sweep: a number from 1900 to 2099 is read as a year and never as
+    a number, so "how many products cost more than 2000" built no condition and counted every line, unwarned, and
+    "a rank between 665 and 1929" kept one end (2,004 where 1,411 is right). The compared call asks of each such number
+    too, alone as well: a bound joins as the number it is under its own comparison, a range's end as a stated number.
+    Negative: where the call says the number bounds nothing (a year), no comparison with it is built."""
+    reads = {"form": "agg", "aggregate": "count", "comparison": ">", "answer_type": "count", "filter": "Price"}
+    asked = []
+    said, listed = _count_listed("how many items cost more than 2000", PRICED, _counting_rule(reads, _compared({"2000": "above it"}, asked)), name="Items")
+    assert asked == ["2000"], asked
+    assert listed.get('the number of lines on "Items" where Price is above 2000') == 3, listed     # Desk, Sofa, Bed
+    from engine.program.closed import COMPARED, compared_record, compared_scores
+    year = {"period:2000": 0.9}
+    state, questions, numbers = compared_record("how many items were listed in 2000", year)
+    assert list(numbers.values()) == ["2000"] and len(questions) == 1, (questions, numbers)
+    assert compared_scores(year, {COMPARED + "2000": {NONE: 0.9, "c00": 0.05}}) == year, "a year the call holds no bound adds nothing"
+    said = {COMPARED + "2000": {NONE: 0.01, "c00": 0.9}}
+    bound = compared_scores({**year, "comparison:>": 1.0, "value:t0.1=2000": 3.0}, said)
+    # only where the reading itself reads a comparison: the call sees the question alone, and "aged 70 and older" over
+    # columns of age groups compares no cell (fresh dev FD-0536, 2026-12-23)
+    assert compared_scores({**year, "value:t0.1=2000": 3.0}, said) == {**year, "value:t0.1=2000": 3.0}
+    assert bound["number:2000"] > 0 and bound["bounds:2000=>"] > 0 and bound["comparison:>"] > 0 and bound["value:t0.1=2000"] < 0, bound
+    assert compared_record("how many items are there", {"number:5": 0.3}) == ({}, {}, {}), "one plain number is not asked"
+    # a number the call holds to bound no figure ("the three largest ... in 2023") keeps the conditions the reading
+    # builds for it: the call adds nothing
+    counted = {"number:3": 0.3, "period:2023": 0.9, "comparison:>": 1.0}
+    assert compared_scores(counted, {COMPARED + "3": {NONE: 0.9, "c00": 0.05}, COMPARED + "2023": {NONE: 0.9}}) == counted
+    # a number's own comparison is its comparison at each size the magnitude call restates it in ("over 100 million")
+    from engine.program.closed import magnitude_scores, MAGNITUDES
+    million = next(option for option, power in MAGNITUDES.items() if power == 6)
+    sized = magnitude_scores({"number:100": 0.3, "bounds:100=>": 2.0}, {million: 0.9, NONE: 0.05})
+    assert sized.get("number:100000000") == 0.3 and sized.get("bounds:100000000=>") == 2.0, sized
+    # a range's end joins as a stated number and no bound: the range question and decoder.range_ends build the range
+    end = compared_scores({"number:665": 0.3, "period:1929": 0.9, "comparison:between": 1.0}, {COMPARED + "1929": {NONE: 0.01, "c04": 0.95}, COMPARED + "665": {NONE: 0.01, "c04": 0.95}})
+    assert end["number:1929"] > 0 and not [name for name in end if name.startswith(("bounds:", "comparison:")) and name != "comparison:between"], end
+
+
+def test_one_comparison_word_reads_two_numbers_as_two_bounds() -> None:
+    """A training dataset's own columns, 2026-12-22: "how many patients over 60 have cholesterol above 240" was read as
+    Age is "60" and Cholesterol above 240 (12 where 88 is right): the question's one comparison filled one condition
+    (decoder._stated) and its other number was left to be a value. The compared call (closed.compared_record) reads
+    each stated number's own comparison: its conditions are built under that comparison alone and score it
+    (bounds:<number>=<comparison>), the number as a cell's value falls, and two conditions so compared may share one
+    comparison word (decoder._lent). The generated sweep, 2026-12-23: "a trip distance above 1.59 and a fare amount
+    below 12.1" was read as the lines whose fare is 12.1 and distance 1.59 (29 where 5,562 is right; 5 of 8 such
+    questions), and on a sheet of 59 columns a comparison of two columns took the words. Negative: one number makes no
+    second bound, and a condition with no stated number lends no word: a comparison of two columns uses it up, as a
+    named value's does (WikiTableQuestions dev nt-12960 and fresh dev FD-0141, FD-0211 lost their answers to the
+    conditions a looser rule added, 2026-12-23)."""
+    from engine.program.decoder import _lent, _stated
+    from engine.program.index import Atom
+    from engine.program.language import Col, Compare, CompareColumns, condition_coordinates
+    atom = lambda condition: Atom(condition, condition.column.position if hasattr(condition, "column") else 0, condition_coordinates(condition))     # noqa: E731
+    age, score = Col("t0", 1), Col("t0", 2)
+    over_60, over_240, score_over_60 = atom(Compare(age, ">", 60.0)), atom(Compare(score, ">", 240.0)), atom(Compare(score, ">", 60.0))
+    shared = _stated(over_60) & _stated(over_240)
+    assert shared and shared <= _lent(over_60) and shared <= _lent(over_240), "two numbers: two bounds under one comparison word"
+    assert not (_stated(over_60) & _stated(score_over_60)) <= _lent(over_60), "one number fills one condition"
+    columns = Atom(CompareColumns(age, ">", score), 1, condition_coordinates(CompareColumns(age, ">", score)))
+    assert not _lent(columns) and _stated(columns) & _stated(over_60), "a comparison of two columns lends no word"
+    reads = {"form": "agg", "aggregate": "count", "comparison": ">", "answer_type": "count", "filter": [("Age", 0.5), ("Score", 0.45)]}
+    ends = lambda listed, *tails: [count for line, count in listed.items() if any(line.endswith(tail) for tail in tails)]     # noqa: E731
+    asked = []
+    said, listed = _count_listed("how many people over 60 have a score above 240", PEOPLE, _counting_rule(reads, _compared({"60": "above it", "240": "above it"}, asked)))
+    assert sorted(asked) == ["240", "60"], asked
+    # Ann Lee (65, 250) and Fay Abel (70, 241); Bo Ray's score and Al Hart's age and score are no higher
+    assert ends(listed, "where Age is above 60 and Score is above 240", "where Score is above 240 and Age is above 60") == [2], listed
+    # each number under its own comparison: "over 60 with a score below 240" (the reading's one comparison says above)
+    said, listed = _count_listed("how many people over 60 have a score below 240", PEOPLE, _counting_rule(reads, _compared({"60": "above it", "240": "below it"})))
+    assert ends(listed, "where Age is above 60 and Score is below 240", "where Score is below 240 and Age is above 60") == [1], listed     # Bo Ray
+    assert not ends(listed, "where Age is below 60 and Score is above 240", "where Score is above 240 and Age is below 60"), "a number is built under its own comparison alone"
+    # the call says neither number is a bound: the word is one condition's, as before
+    said, listed = _count_listed("how many people over 60 have a score above 240", PEOPLE, _counting_rule(reads, _compared({})))
+    assert ends(listed, "where Age is above 60 and Score is above 240", "where Score is above 240 and Age is above 60") == [], listed
+
+
+def test_a_number_with_an_s_glued_on_is_the_ten_numbers_it_begins() -> None:
+    """2026-12-22: "how many patients are in their 50s" counted the patients aged 50 (25 where 374 is right): the word
+    reader read the number 50 alone. A two-digit number ending in 0 with an s glued on states both ends of the ten
+    numbers it begins, and the range question (order call) reads the range between them. Negative: a year written so
+    is a period and states no amount, and a plain number states itself alone."""
+    from engine.program.words import _numbers, _periods
+    read = lambda text: {name.split(":", 1)[1] for name in (lambda out: (_numbers(text, out), out)[1])({})}     # noqa: E731
+    assert read("how many patients are in their 50s") == {"50", "59"} and read("customers in their 40's") == {"40", "49"}
+    assert read("how many of the 50 students passed") == {"50"} and read("a score of 50 seconds") == {"50"}
+    assert read("songs from the 1970s") == set(), "a year: a period"
+    periods: dict = {}
+    _periods("songs from the 1970s", periods)
+    assert coordinate(SLOT_PERIOD, "1970") in periods
+    rule = _counting_rule({"form": "agg", "aggregate": "count", "answer_type": "count", "filter": "Age"},
+                          {"number_range": lambda question: {_option(question, "between"): 0.85, NONE: 0.15},
+                           "value": lambda question: {_option(question, "'50'"): 0.3, _option(question, "'59'"): 0.3, NONE: 0.3}})
+    said, listed = _count_listed("how many people are in their 50s", PEOPLE, rule)
+    assert [count for line, count in listed.items() if line.endswith("where Age is between 50 and 59")] == [3], listed     # 52, 59 and 50
+
+
+def test_a_time_by_the_twelve_hour_clock_is_the_time_a_cell_writes() -> None:
+    """2026-12-22: "how many sales were made after 6 pm" read the amount 6 and kept every line above 0:06 (1,000 where
+    279 is right). A time with am or pm is the hour and minutes a time cell writes (18:00), which a column of times
+    reads as 18 * 60 (semantics.duration_seconds). Negative: a number with no am or pm is its amount."""
+    from engine.program.words import _numbers
+    read = lambda text: {name.split(":", 1)[1] for name in (lambda out: (_numbers(text, out), out)[1])({})}     # noqa: E731
+    assert read("sales made after 6 pm") == {"1080"} and read("before 6:30 p.m.") == {"1110"} and read("by 11am") == {"660"}
+    assert read("at 12 am") == {"0"} and read("at 12pm") == {"720"} and read("after 6:00PM".lower()) == {"1080"}
+    assert read("more than 6 pms") == {"6"} and read("over 6 sales") == {"6"} and read("13 pm") == {"13"}, "no clock time"
+    rule = _counting_rule({"form": "agg", "aggregate": "count", "comparison": ">", "answer_type": "count", "filter": "Seen"})
+    said, listed = _count_listed("how many people were seen after 6 pm", PEOPLE, rule)
+    assert [count for line, count in listed.items() if line.endswith("where Seen is above 18:00")] == [2], listed     # 18:30 and 21:05
+
+
+def test_days_of_the_week_are_a_period_of_any_week() -> None:
+    """2026-12-22: "how many sales were made on weekends" counted every line: nothing read a day of the week. The
+    weekday call asks, of a workbook holding days, which days of the week the question restricts a date to; they join
+    as a period of any week and the decoder builds the date condition, beside the column's own period. Negative: no day
+    of the week likelier than none adds nothing, and a workbook holding no day is not asked."""
+    from engine.program.closed import weekday_record, weekday_scores
+    assert weekday_record("how many on weekends", _catalog([["Name", "Amount"], ["a", 1.0], ["b", 2.0], ["c", 3.0]])) == ({}, {})
+    # a column of salaries reads as serial days; it is no date to ask a day of the week of (the review of 2026-12-23)
+    assert weekday_record("how many on weekends", _catalog([["Name", "Salary"], ["a", 30000.0], ["b", 45000.0], ["c", 52000.0], ["d", 21000.0]])) == ({}, {})
+    state, questions = weekday_record("how many on weekends", _catalog(PEOPLE))
+    assert state == {"question": "how many on weekends"} and list(questions) == ["weekday"] and NONE in questions["weekday"]["criteria"]
+    assert weekday_scores({}, {"d67": 0.9, NONE: 0.05}) == {coordinate(SLOT_PERIOD, "w67"): W * (math.log(0.9) - math.log(0.05))}
+    assert weekday_scores({"x": 1.0}, {"d67": 0.2, NONE: 0.7}) == {"x": 1.0} and weekday_scores({"x": 1.0}, None) == {"x": 1.0}
+    weekend = lambda question: {_option(question, "weekend"): 0.9, NONE: 0.05}     # noqa: E731
+    rule = _counting_rule({"form": "agg", "aggregate": "count", "answer_type": "count", "filter": "Joined"}, {"weekday": weekend})
+    said, listed = _count_listed("how many people joined on a weekend", PEOPLE, rule)
+    assert [count for line, count in listed.items() if line.endswith("Joined falls on a Saturday or Sunday")] == [5], listed     # 6, 7 Jan, 10 Feb, 2, 3 Mar 2024
+    both = _counting_rule({"form": "agg", "aggregate": "count", "answer_type": "count", "filter": "Joined", "stated_period": "month 01"}, {"weekday": weekend})
+    said, listed = _count_listed("how many people joined on a weekend in January", PEOPLE, both)
+    assert [count for line, count in listed.items() if line.endswith("where Joined falls in m01 and Joined falls on a Saturday or Sunday")] == [2], listed
+    none = _counting_rule({"form": "agg", "aggregate": "count", "answer_type": "count", "filter": "Joined"})
+    said, listed = _count_listed("how many people joined", PEOPLE, none)
+    assert not any("falls on" in line for line in listed), listed
+
+
+def test_a_part_of_a_text_is_a_condition_the_question_states() -> None:
+    """2026-12-22: "how many foods have names starting with A" counted every line, and "how many songs have love in the
+    title" the two songs named exactly "love": the language holds a text's beginning, end and inside (Contains and its
+    anchor) and no reading proposed an anchored one, nor a text inside longer cells where some cell is exactly it. The
+    part call asks which way the question keeps rows by a part of a text and which of its spans is the part. Negative:
+    no way likelier than none, or no span, adds nothing; a column no cell of which holds the span that way gains none."""
+    from engine.program.closed import part_record, part_scores
+    from engine.program.names import ENDS
+    catalog = _catalog(PEOPLE)
+    state, questions, spans = part_record("names starting with A")
+    assert state == {"question": "names starting with A"} and sorted(questions) == ["part_text", "text_part"] and "A" in spans.values()
+    assert part_record("") == ({}, {}, {})
+    key = next(key for key, span in spans.items() if span == "A")
+    begins = part_scores({}, spans, {"text_part": {"p00": 0.9, NONE: 0.05}, "part_text": {key: 0.8, NONE: 0.1}}, catalog)
+    assert begins == {coordinate(SLOT_CONTAINS, "t0.0", "a", STARTS): round(W * (math.log(0.8) - math.log(0.1)), 4)}, begins     # Ann Lee, Al Hart
+    assert part_scores({"x": 1.0}, spans, {"text_part": {"p00": 0.1, NONE: 0.8}, "part_text": {key: 0.8, NONE: 0.1}}, catalog) == {"x": 1.0}
+    assert part_scores({"x": 1.0}, spans, {"text_part": {"p00": 0.9, NONE: 0.05}, "part_text": {key: 0.05, NONE: 0.9}}, catalog) == {"x": 1.0}
+    assert part_scores({"x": 1.0}, spans, None, catalog) == {"x": 1.0}
+    ends = part_scores({}, {"w000": "Lee"}, {"text_part": {"p01": 0.9, NONE: 0.05}, "part_text": {"w000": 0.9, NONE: 0.05}}, catalog)
+    assert list(ends) == [coordinate(SLOT_CONTAINS, "t0.0", "lee", ENDS)], ends
+    inside = part_scores({}, {"w000": "ab"}, {"text_part": {"p02": 0.9, NONE: 0.05}, "part_text": {"w000": 0.9, NONE: 0.05}}, catalog)
+    assert list(inside) == [coordinate(SLOT_CONTAINS, "t0.0", "ab")], inside     # Cy Abbot, Fay Abel
+    more = {"text_part": lambda question: {"p00": 0.9, NONE: 0.05},
+            "part_text": lambda question: {next(key for key, span in question["criteria"].items() if span == "A"): 0.9, NONE: 0.05}}
+    rule = _counting_rule({"form": "agg", "aggregate": "count", "answer_type": "count", "filter": "Name"}, more)
+    said, listed = _count_listed("how many people have names starting with A", PEOPLE, rule)
+    assert [count for line, count in listed.items() if line.endswith('Name starts with "a"')] == [2], listed
+
+
 # --------------------------------------------------------------------------------------------------------- the path
 def test_answer_reads_decodes_and_chooses_through_its_calls() -> None:
     """The reading call (and the value-set call), the said, order and tie calls beside them (the order call's four questions:
@@ -1313,7 +1530,8 @@ def test_answer_reads_decodes_and_chooses_through_its_calls() -> None:
     said = _with_transport(transport, lambda: answer(question, prepared, RequestTables(prepared.catalog)))
     names = [list(body["questions"]) for body in transport.bodies]
     assert names[-1] == ["reading"] and ["said_above", "said_below"] in names and ["answer_places", "answer_unit", "figure_ratio", "figure_sign", "figure_size", "line_order", "line_run", "number_magnitude", "number_range", "rank_place", "series_figure"] in names and ["tie_rule"] in names and any("value" in called for called in names), names
-    assert len(names) in (5, 6), names
+    assert ["part_text", "text_part"] in names and ["weekday"] in names, "the part call and, on a workbook holding days, the weekday call"
+    assert len(names) in (7, 8), names
     assert said.listed_rows and said.probabilities is not None and len(said.probabilities) == min(len(said.listed_rows), CHOOSE_K) + 1
     assert said.listed_answers == tuple(answer_key(rows) for rows in said.listed_rows)
     expected = choose_answer(said.probabilities, said.listed_answers)
@@ -2038,7 +2256,11 @@ TESTS = [
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
     test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_fresh_grader_reads_a_month_alone_in_the_year_the_question_fixes, test_the_fresh_grader_names_months_in_english_wherever_it_runs, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_columns_value_that_stands_for_its_others_is_read_once_at_the_workbooks_loading, test_a_line_of_rates_headed_by_its_own_column_is_asked_and_set_apart, test_every_column_is_asked_its_groups_and_one_request_once, test_a_stated_summary_leaves_the_reading_request_of_a_question_naming_another_value_as_it_was, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_the_order_call_reads_an_order_stated_for_ties, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_a_question_naming_five_values_reads_them_as_one_set, test_choice_record_lists_each_candidate_with_its_answer_and_none,
-    test_the_request_body_is_sorted_and_hashable, test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
+    test_the_request_body_is_sorted_and_hashable, test_one_comparison_word_reads_two_numbers_as_two_bounds, test_a_number_that_looks_like_a_year_is_an_amount_where_the_question_compares_with_it,
+    test_a_number_with_an_s_glued_on_is_the_ten_numbers_it_begins,
+         test_a_time_by_the_twelve_hour_clock_is_the_time_a_cell_writes, test_days_of_the_week_are_a_period_of_any_week,
+         test_a_part_of_a_text_is_a_condition_the_question_states,
+         test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
     test_said_words_join_the_reading_only_above_none, test_a_contained_word_reads_the_apis_term_for_it, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_engine_alone,
     test_a_failed_call_reaches_the_caller,
     test_a_batch_another_run_is_writing_is_read_to_its_last_whole_line, test_packing_a_batch_again_keeps_what_was_packed, test_text_dates_are_typed_when_the_workbook_loads, test_dates_typed_on_one_tab_compile_that_tab_alone_again, test_digit_dates_ask_the_order_only_when_the_column_never_shows_it,

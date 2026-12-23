@@ -10,10 +10,10 @@ from engine.program.catalog import Catalog
 from engine.program.decoder import Decoder, POLICY, _Checks, _Conditions, _Option
 from engine.program.execute import run, run_dual
 from engine.program.index import Atom, TableIndex, stated_probability
-from engine.program.language import conditions_of, measure_columns
+from engine.program.language import Stated, condition_coordinates, conditions_of, measure_columns
 from engine.program.language import (Absent, Across, Agg, Between, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Contains, DateOf, Equals, InPeriod, InSection, InYears, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, PeriodSpan, Rank, RowArithmetic, SECTION, Show, Size, Words, answer_type_of, coordinates, form_of, tables_of, is_sound, period_from_name, shown_together)
 from engine.program.lowering import plan_schema, to_query
-from engine.program.names import (A_COUNT, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, BEFORE, BREAKDOWN, SAME, CHECK, EQ, EVERY, IS, LT, NE, NO, VERSUS, ANSWER_TYPES, AVG, CALC, COMPARISONS, COUNT, COUNT_DISTINCT, ENDS, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, LONGEST_RUN, EV_ADDS_TWICE, EV_BARE_ZERO, EV_EMPTY, EV_FAILED, EV_FILTER_DID_NOTHING, EV_FRACTION_FOR_COUNT, EV_MANY_ROWS, EV_PRINTED_TIE, EV_RAN,
+from engine.program.names import (A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, BEFORE, BREAKDOWN, SAME, CHECK, EQ, EVERY, IS, LT, NE, NO, VERSUS, ANSWER_TYPES, AVG, CALC, COMPARISONS, COUNT, COUNT_DISTINCT, ENDS, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, LONGEST_RUN, EV_ADDS_TWICE, EV_BARE_ZERO, EV_EMPTY, EV_FAILED, EV_FILTER_DID_NOTHING, EV_FRACTION_FOR_COUNT, EV_MANY_ROWS, EV_PRINTED_TIE, EV_RAN,
                                   EV_REPEATED_LINES, EV_ROW_COUNT_FOR_AMOUNT, EV_SHAPE_AGREES, EV_TOO_LARGE_FOR_SHARE, EV_TYPE_AGREES, EV_WRONG_KIND, EVIDENCE, FORMS, GE, GT, HIGHEST, LOWEST, MAX, MIN, MINUS, OVER, PLUS, SEMANTICS, SLOT_AGGREGATE, SLOT_FORM, SLOTS, STARTS, SUM, TIMES, coarse_type, coordinate, slot_of, GRAIN_CALENDAR_MONTH, GRAIN_MONTH, GRAIN_YEAR)
 from engine.program.output import cells_used, compress, explain, formula, read_as
 from engine.program.scoring import Reading, Weights, score_program
@@ -268,6 +268,23 @@ def test_periods():
     assert count(period_from_name("2001-q1")) == 4.0
     assert count(period_from_name("2002")) == 0.0
     assert count(period_from_name("2001-01-02..2001-02-28")) == 3.0
+    # days of the week of any week (2026-12-22: "sales made on weekends" counted every line): Monday 1 to Sunday 7, read
+    # by one arithmetic in the catalog's masks and in the SQL, checked here against the calendar's own reading
+    import datetime
+    from engine.program.language import iso_weekday
+    assert period_from_name("w67").weekdays == (6, 7) and period_from_name("w67").name == "w67" and period_from_name("w1").kind == "weekday"
+    assert [iso_weekday(day) for day in ("2001-01-01", "2026-08-04", "2000-02-29", "1999-12-31", "2024-03-03")] == [1, 2, 2, 5, 7]
+    held = [day for day, data in zip(table.days[2], table.is_data) if day is not None and data]
+    for name in ("w1", "w3", "w67", "w12345"):
+        want = sum(datetime.date.fromisoformat(day).isoweekday() in period_from_name(name).weekdays for day in held)
+        assert count(period_from_name(name)) == float(want), name
+    assert count(period_from_name("w1")) >= 2.0 and count(period_from_name("w12345")) + count(period_from_name("w67")) == float(len(held))
+    for bad in ((), (7, 6), (0,), (1, 1)):
+        try:
+            PeriodSpan("weekday", weekdays=bad)
+        except ValueError:
+            continue
+        raise AssertionError(f"days of the week {bad} made a period")
     for header in ("Term Start", "Volume"):      # whole serial days the sheet did not format are numbers, whatever the header says
         assert not _setup([[header, "Rate"], [36892, 1.0], [36923, 2.0], [36951, 3.0]])[1].is_date_column(0)
 
@@ -969,7 +986,7 @@ def test_sections_nested_bands_and_the_section_shown():
 def test_python_masks_agree_with_the_sql():
     """The decoder's occurring check reads Python bitmasks, the answer SQL: the two must keep the same lines, condition by condition."""
     _, table, tables, col = _trades()
-    conditions = [Equals(col(0), "EES"), Equals(col(3), 30.0), Contains(col(0), "trans"), Contains(col(0), "tran", STARTS), Contains(col(0), "rado", ENDS), InPeriod(col(2), period_from_name("2001-01")), InPeriod(col(2), period_from_name("m02")), Compare(col(3), GT, 0.0),
+    conditions = [Equals(col(0), "EES"), Equals(col(3), 30.0), Contains(col(0), "trans"), Contains(col(0), "tran", STARTS), Contains(col(0), "rado", ENDS), InPeriod(col(2), period_from_name("2001-01")), InPeriod(col(2), period_from_name("m02")), InPeriod(col(2), period_from_name("w1")), InPeriod(col(2), period_from_name("w67")), InPeriod(col(2), period_from_name("w12345")), Compare(col(3), GT, 0.0),
                   CompareColumns(col(3), GT, col(4)), IsBlank(col(4)), IsBlank(col(4), filled=True), IsNumber(col(4)), OnLine(table.id, "total")]
     index = TableIndex(table)
     for condition in conditions:
@@ -2548,10 +2565,11 @@ def test_a_year_beside_a_comma_is_read_and_is_a_value_of_a_long_year_column():
     stated = {name: 1.0 for name in coordinates(gold, catalog.column_kind) if not name.startswith("value:")}
     assert gold in Decoder(catalog).enumerate(Reading({**stated, coordinate("period", "2020"): 0.9}), k=50)[0]
     assert gold not in Decoder(catalog).enumerate(Reading(stated), k=50)[0], "no year read, no condition on it"
-    # a year the column does not hold is no value of it
+    # a year the column does not hold is no value of it under a total or a read: only a count of its lines, which is 0
+    # (test_a_year_the_column_does_not_hold_keeps_no_line)
     absent = read_question("In calendar year 1950, what was the total amount paid out?", catalog, Decoder(catalog))
-    assert not any(isinstance(condition, Equals) and condition.value == 1950.0
-                   for program in Decoder(catalog).enumerate(absent, k=50)[0] for condition in getattr(program, "where", ()))
+    assert all(isinstance(program, Agg) and program.function == COUNT for program in Decoder(catalog).enumerate(absent, k=50)[0]
+               if any(isinstance(condition, Equals) and condition.value == 1950.0 for condition in getattr(program, "where", ())))
     # a number's own comma or point is no sentence's: its digits are no year
     for question in ("which line paid 2,020 dollars", "a rate of 2020.5 was paid when", "paid in fiscal 2020-21"):
         assert coordinate("period", "2020") not in read_question(question, catalog, Decoder(catalog)).scores, question
@@ -3505,6 +3523,202 @@ def test_a_share_of_lines_counts_both_sides():
     assert share in Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(share, catalog.column_kind)}), k=50)[0][:3]
 
 
+def test_a_share_of_a_groups_lines_counts_the_group_as_its_whole():
+    """A training dataset's own columns, 2026-12-22: "what percentage of first class passengers survived" (0.63) was
+    read as first class over all passengers (0.24): a count share's whole was every line. The decoder offers the lines
+    two conditions keep over the lines one of them keeps, either one naming the group. Negative: the share of all lines
+    stays, and each whole is its own reading."""
+    rows = [["Passenger", "Class", "Survived"]] + [[f"p{i}", cls, flag] for i, (cls, flag) in enumerate(
+        [("first", "yes"), ("first", "yes"), ("first", "no"), ("second", "yes"), ("second", "no"), ("second", "no"), ("third", "no"), ("third", "no"), ("third", "no"), ("third", "yes")], 1)]
+    catalog, table, tables = _setup(rows)
+    first, survived = Equals(Col(table.id, 1), "first"), Equals(Col(table.id, 2), "yes")
+    of_first = Calc(Agg(COUNT, None, table.id, (first, survived)), OVER, Agg(COUNT, None, table.id, (first,)))
+    of_survivors = Calc(Agg(COUNT, None, table.id, (first, survived)), OVER, Agg(COUNT, None, table.id, (survived,)))
+    assert abs(_one(_answer(of_first, tables)) - 2 / 3) < 1e-9 and _one(_answer(of_survivors, tables)) == 0.5
+    assert answer_type_of(of_first, catalog.column_kind) == A_PERCENT
+    listed = Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(of_first, catalog.column_kind)}), k=50)[0]
+    same = lambda a, b: a.left.where and set(a.left.where) == set(b.left.where) and a.right.where == b.right.where     # noqa: E731
+    shares = [program for program in listed if isinstance(program, Calc) and isinstance(program.left, Agg) and isinstance(program.right, Agg)]
+    assert any(same(program, of_first) for program in shares[:6]) and any(same(program, of_survivors) for program in shares[:6]), [read_as(program, catalog) for program in listed[:8]]
+    assert "over the number of lines" in read_as(of_first, catalog) and 'where Class is "first"' in read_as(of_first, catalog).split(", over ")[1]
+    assert Calc(Agg(COUNT, None, table.id, (first,)), OVER, Agg(COUNT, None, table.id)) in listed, "the share of all lines stays"
+
+
+def test_two_sets_of_lines_are_contrasted_by_their_averages_and_their_counts():
+    """The natural-question sweep on DataBench's training sheets, 2026-12-23: 17 of 18 differences and 9 of 12 ratios
+    between two groups were wrong, and "do superhost listings cost more on average" compared the groups' totals
+    unwarned. A contrast of two sets of lines read one cell or a total on each side; it reads their averages and their
+    counts too: "the difference in average rating between recommended and not recommended reviews", "how many more
+    men than women", "the ratio of steel to wood coasters", and the yes or no between two averages. Negative: the
+    contrast of totals stays."""
+    rows = [["Review", "Recommended", "Rating", "Kind"],
+            ["r1", "yes", 5.0, "steel"], ["r2", "yes", 4.0, "steel"], ["r3", "yes", 5.0, "wood"], ["r4", "no", 2.0, "steel"], ["r5", "no", 1.0, "steel"],
+            ["r6", "yes", 4.0, "steel"], ["r7", "yes", 3.0, "wood"]]
+    catalog, table, tables = _setup(rows)
+    yes, no, rating = Equals(Col(table.id, 1), "yes"), Equals(Col(table.id, 1), "no"), Col(table.id, 2)
+    steel, wood = Equals(Col(table.id, 3), "steel"), Equals(Col(table.id, 3), "wood")
+    averages = Calc(Agg(AVG, rating, table.id, (yes,)), MINUS, Agg(AVG, rating, table.id, (no,)))
+    more = Calc(Agg(COUNT, None, table.id, (yes,)), MINUS, Agg(COUNT, None, table.id, (no,)))
+    ratio = Calc(Agg(COUNT, None, table.id, (steel,)), OVER, Agg(COUNT, None, table.id, (wood,)))
+    higher = Check(VERSUS, Agg(AVG, rating, table.id, (no,)), op=">", right=Agg(AVG, rating, table.id, (yes,)))
+    assert abs(_one(_answer(averages, tables)) - (4.2 - 1.5)) < 1e-9 and _one(_answer(more, tables)) == 3 and _one(_answer(ratio, tables)) == 2.5
+    assert _answer(higher, tables)[0][0] in (False, "False"), "two reviews' average of 1.5 is not above five reviews' 4.2, whatever their totals"
+    assert "the average of Rating" in read_as(averages, catalog) and "minus the average of Rating" in read_as(averages, catalog)
+    for wanted in (averages, more, ratio, higher):
+        listed = Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(wanted, catalog.column_kind)}), k=50)[0]
+        assert wanted in listed[:12], (read_as(wanted, catalog), [read_as(program, catalog) for program in listed[:6]])
+    totals = Calc(Agg(SUM, rating, table.id, (yes,)), MINUS, Agg(SUM, rating, table.id, (no,)))
+    assert totals in Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(totals, catalog.column_kind)}), k=50)[0][:12]
+
+
+def test_two_bounds_of_one_column_are_a_range_with_the_ends_the_question_keeps():
+    """The natural-question sweep, 2026-12-23: "how many have glucose of at least 100 but under 126" was read as between
+    100 and 126, both ends kept (283 where 274 is right, unwarned), and "at least 50 but under 70 mph" as bounds on two
+    different columns: one column took one condition. A range's ends are each kept or open (Between.open_low,
+    open_high), built from the two bounds the compared call reads; both programs and the formula read the same ends.
+    Negative: a range with both ends kept is the range it was, and a contrast's two sides never both use one stated
+    number (decoder._spent_twice)."""
+    from engine.program.decoder import _spent_twice
+    from engine.program.index import Atom
+    rows = [["Patient", "Glucose", "Insulin"], ["a", 99.0, 100.0], ["b", 100.0, 110.0], ["c", 110.0, 126.0], ["d", 125.9, 90.0], ["e", 126.0, 125.0], ["f", 140.0, 100.0]]
+    catalog, table, tables = _setup(rows)
+    glucose, insulin = Col(table.id, 1), Col(table.id, 2)
+    half = Between(glucose, 100.0, 126.0, open_high=True)
+    assert _one(_answer(Agg(COUNT, None, table.id, (half,)), tables)) == 3                                        # b, c, d
+    assert _one(_answer(Agg(COUNT, None, table.id, (Between(glucose, 100.0, 126.0),)), tables)) == 4               # and e
+    assert _one(_answer(Agg(COUNT, None, table.id, (Between(glucose, 100.0, 126.0, open_low=True, open_high=True),)), tables)) == 2
+    assert read_as(Agg(COUNT, None, table.id, (half,)), catalog).endswith("where Glucose is at least 100 and below 126")
+    assert condition_coordinates(half) == ("filter:t0.1", "number:100", "number:126", "comparison:>=", "comparison:<"), condition_coordinates(half)
+    # the compared call's reading of each number (closed.compared_scores) builds the range; no program holds its names
+    reading = Reading({**{name: 1.0 for name in coordinates(Agg(COUNT, None, table.id, (half,)), catalog.column_kind)}, "bounds:100=>=": 1.0, "bounds:126=<": 1.0, "bounds:each": 1.0})
+    listed = Decoder(catalog).enumerate(reading, k=50)[0]
+    assert Agg(COUNT, None, table.id, (half,)) in listed[:3], [read_as(program, catalog) for program in listed[:5]]
+    atom = lambda condition: Atom(condition, condition.column.position, condition_coordinates(condition))     # noqa: E731
+    assert _spent_twice((atom(half), atom(Between(insulin, 100.0, 126.0, open_high=True)))), "one stated number is one side's"
+    assert not _spent_twice((atom(Equals(Col(table.id, 0), "a")), atom(Equals(Col(table.id, 0), "b"))))
+
+
+def test_a_year_the_column_does_not_hold_keeps_no_line():
+    """The natural-question sweep, 2026-12-23: "were any loans approved in 2011" over approval years ending at 2010 was
+    answered yes, read of 2010, the nearest year the column holds: a value no line holds built no condition. A whole
+    year the question states is the value of a column of years that holds no such year, as the one condition of a count
+    (0) or of a check that any line holds it (no). Negative: a year the column holds is its value as before, and the
+    unheld year is offered under no total and beside no other condition."""
+    rows = [["Loan", "Approved", "State"]] + [[f"l{at}", 2005.0 + at % 6, "NY" if at % 2 else "CA"] for at in range(18)]
+    catalog, table, tables = _setup(rows)
+    year = Col(table.id, 1)
+    none = Agg(COUNT, None, table.id, (Equals(year, 2011.0),))
+    asked = {"form:agg": 1.0, "aggregate:count": 1.0, "filter:t0.1": 1.0, "period:2011": 1.0, "conditions:t0=1": 1.0}
+    programs = Decoder(catalog).enumerate(Reading(asked), k=50)[0]
+    assert programs[0] == none and _one(_answer(none, tables)) == 0, read_as(programs[0], catalog)
+    holding = [program for program in programs if any(getattr(condition, "value", None) == 2011.0 for condition in conditions_of(program))]
+    assert holding == [none], [read_as(program, catalog) for program in holding]
+    check = {"form:check": 1.0, "quantifier:any": 1.0, "aggregate:count": 1.0, "filter:t0.1": 1.0, "period:2011": 1.0, "conditions:t0=1": 1.0}
+    first = Decoder(catalog).enumerate(Reading(check), k=20)[0][0]
+    assert isinstance(first, Check) and first.left.where == (Equals(year, 2011.0),) and _answer(first, tables)[0][0] in (False, "False"), read_as(first, catalog)
+    held = dict(asked, **{"period:2011": 0.0, "period:2010": 1.0, "value:t0.1=2010": 1.0})
+    assert Decoder(catalog).enumerate(Reading(held), k=20)[0][0] == Agg(COUNT, None, table.id, (Equals(year, 2010.0),))
+    # a year another cell writes (a season in words) is that column's to read: no line of the year column is offered
+    seasons = [["Loan", "Approved", "Season"]] + [[f"l{at}", 2005.0 + at % 6, "2011-12" if at % 2 else "2009-10"] for at in range(18)]
+    written, sheet, _tables = _setup(seasons)
+    for program in Decoder(written).enumerate(Reading(asked), k=50)[0]:
+        assert not any(isinstance(condition, Equals) and condition.value == 2011.0 for condition in conditions_of(program)), read_as(program, written)
+
+
+def test_a_ten_of_two_digits_over_a_column_of_years_is_that_decade():
+    """The natural-question sweep, 2026-12-23: "how many loans were approved in the 90s" over approval years was read as
+    the years 90 to 99 and answered 0 (16,385 are right). The ten a question writes with two digits is, over a column of
+    year numbers, that ten of each century the column holds a year of, scored as the range the reading states.
+    Negative: over a column of ages the ten stays the numbers 50 to 59, and a century the column holds no year of is
+    not offered."""
+    rows = [["Loan", "Approved", "Age"]] + [[f"l{at}", 1986.0 + at, 40.0 + at] for at in range(24)]
+    catalog, table, tables = _setup(rows)
+    year, age = Col(table.id, 1), Col(table.id, 2)
+    asked = {"form:agg": 1.0, "aggregate:count": 1.0, "filter:t0.1": 1.0, "number:90": 1.0, "number:99": 1.0, "comparison:between": 1.0, "conditions:t0=1": 1.0}
+    programs = Decoder(catalog).enumerate(Reading(asked), k=50)[0]
+    nineties = Agg(COUNT, None, table.id, (Between(year, 1990.0, 1999.0),))
+    assert programs[0] == nineties and _one(_answer(nineties, tables)) == 10, read_as(programs[0], catalog)
+    assert not any(isinstance(condition, Between) and condition.low in (1890.0, 2090.0) for program in programs for condition in conditions_of(program))
+    fifties = {**{name: score for name, score in asked.items() if not name.startswith(("number:", "filter:"))}, "filter:t0.2": 1.0, "number:50": 1.0, "number:59": 1.0}
+    assert Decoder(catalog).enumerate(Reading(fifties), k=50)[0][0] == Agg(COUNT, None, table.id, (Between(age, 50.0, 59.0),))
+
+
+def test_a_stated_number_is_spent_once_across_two_tables():
+    """Fresh dev, 2026-12-23. A calculation across two tables added both sides' scores, so one stated bound read on
+    each table outranked the count the question asked (FD-0110, FD-0428): its two conditions spend no stated number
+    twice. Negative: two tables compared under different conditions are still built."""
+    first = [["Unit", "Debt"]] + [[f"u{at}", 100.0 * (at + 1)] for at in range(6)]
+    second = [["Unit", "Debt"]] + [[f"v{at}", 150.0 * (at + 1)] for at in range(6)]
+    book = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "One", "rows": first}, {"name": "Two", "rows": second}]})))
+    one, two = [t for t in book.tables if t.kind != "family"][:2]
+    asked = {"form:calc": 1.0, "calc_op:+": 1.0, f"table:{one.id}": 1.0, f"table:{two.id}": 1.0, f"shown:{one.id}.1": 1.0, f"shown:{two.id}.1": 1.0,
+             f"filter:{one.id}.1": 1.0, f"filter:{two.id}.1": 1.0, "comparison:>": 1.0, "number:300": 1.0}
+    for program in Decoder(book).enumerate(Reading(asked), k=50)[0]:
+        if isinstance(program, Calc) and isinstance(program.left, Show) and isinstance(program.right, Show) and program.left.table != program.right.table:
+            bounds = [condition for side in (program.left, program.right) for condition in side.where if isinstance(condition, Compare) and condition.number == 300.0]
+            assert len(bounds) < 2, read_as(program, book)
+
+
+def test_a_negation_reads_a_number_value_and_a_set_of_values():
+    """The natural-question sweep, 2026-12-23: "how many passengers were not in third class" over classes 1 to 3 was
+    answered with the third class's count (487 where 400 is right): a negated value was built for a text column alone.
+    "How many listings are outside Manhattan and Brooklyn" listed either district's complement and never both. A number
+    column's negated value is the lines of any other number, scored by the value the reading names; a negated set is the
+    lines of none of its values. Negative: a blank is no other value, and without a negation neither is built."""
+    rows = [["Passenger", "Class", "District"], ["a", 1.0, "Bronx"], ["b", 3.0, "Queens"], ["c", 3.0, "Brooklyn"], ["d", 2.0, "Manhattan"], ["e", 3.0, None], ["f", 1.0, "Brooklyn"]]
+    catalog, table, tables = _setup(rows)
+    cls, district = Col(table.id, 1), Col(table.id, 2)
+    not_third = Agg(COUNT, None, table.id, (Compare(cls, "!=", 3.0),))
+    neither = Agg(COUNT, None, table.id, (NotEquals(district, "Brooklyn", ("Manhattan",)),))
+    assert _one(_answer(not_third, tables)) == 3 and _one(_answer(neither, tables)) == 2, "Bronx and Queens: a blank is no other value"
+    assert read_as(neither, catalog).endswith('where District is other than "Brooklyn" or "Manhattan"')
+    asked = {"form:agg": 1.0, "aggregate:count": 1.0, "comparison:!=": 1.0, "filter:t0.1": 1.0, "value:t0.1=3": 1.0, "conditions:t0=1": 1.0}
+    assert not_third in Decoder(catalog).enumerate(Reading(asked), k=20)[0][:3]
+    both = {"form:agg": 1.0, "aggregate:count": 1.0, "comparison:!=": 1.0, "filter:t0.2": 1.0, "value:t0.2=brooklyn": 1.0, "value:t0.2=manhattan": 1.0, "conditions:t0=1": 1.0}
+    said = read_as(neither, catalog)
+    assert said in [read_as(program, catalog) for program in Decoder(catalog).enumerate(Reading(both), k=20)[0][:3]]
+    plain = {name: score for name, score in both.items() if name != "comparison:!="}
+    assert said not in [read_as(program, catalog) for program in Decoder(catalog).enumerate(Reading(plain), k=50)[0]]
+
+
+def test_the_earliest_and_latest_day_of_a_date_column_are_figures():
+    """A training dataset's own columns, 2026-12-23: "what is the earliest hire date" was read rightly (the lowest of
+    the date column) and answered with every different date: a figure was built of number columns only. The lowest and
+    the highest of a date column's days are figures, answered as dates by both deterministic programs, a blank date in
+    neither; conditions keep their lines. Negative: no total or average of days."""
+    rows = [["Name", "Hired", "Team"], ["a", "2015-03-02", "x"], ["b", "2012-07-09", "y"], ["c", "2019-01-11", "x"], ["d", "2012-07-09", "x"], ["e", "", "y"]]
+    catalog, table, tables = _setup(rows)
+    hired, team = Col(table.id, 1), Col(table.id, 2)
+    earliest, latest = Agg(MIN, DateOf(hired), table.id), Agg(MAX, DateOf(hired), table.id)
+    assert _answer(earliest, tables) == (("2012-07-09",),) and _answer(latest, tables) == (("2019-01-11",),)
+    assert _answer(Agg(MIN, DateOf(hired), table.id, (Equals(team, "x"),)), tables) == (("2012-07-09",),)
+    assert _answer(Agg(MAX, DateOf(hired), table.id, (Equals(team, "y"),)), tables) == (("2012-07-09",),)
+    assert answer_type_of(earliest, catalog.column_kind) == A_DATE
+    assert read_as(earliest, catalog) == 'the earliest of Hired on "Sheet1"' and read_as(latest, catalog) == 'the latest of Hired on "Sheet1"'
+    for program in (earliest, latest):
+        assert program in Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(program, catalog.column_kind)}), k=50)[0][:3]
+    for function in (SUM, AVG):
+        try:
+            Agg(function, DateOf(hired), table.id)
+        except ValueError:
+            continue
+        raise AssertionError("of a date column's days a figure is the earliest or the latest")
+    # The review of 2026-12-23: a date figure rounded or restated raised at run time (a failed candidate above the right
+    # one), and a date column most of whose cells are text ("n/a") is typed as text: it is offered where the reading
+    # names it as the measure.
+    try:
+        Stated(earliest, 0, 2)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a date is not rounded")
+    rows = [["Task", "Due"], ["a", "n/a"], ["b", "2021-05-03"], ["c", "n/a"], ["d", "2020-02-01"], ["e", "n/a"], ["f", "n/a"], ["g", "2022-01-09"], ["h", "n/a"]]
+    catalog, table, tables = _setup(rows)
+    due = Agg(MIN, DateOf(Col(table.id, 1)), table.id)
+    assert _answer(due, tables) == (("2020-02-01",),)
+    assert due in Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(due, catalog.column_kind)}), k=50)[0][:5]
+
+
 def test_a_date_key_breaks_down_by_its_month():
     """"How many orders per month?" grouped the lines by each order date, one group a day, and only a deeper pool held
     that reading, which the chooser then took. A breakdown's grain GRAIN_MONTH groups a date key by its year-month
@@ -4212,6 +4426,9 @@ def test_read_as_in_the_sheets_own_words():
     assert "minus" in read_as(Calc(Agg(SUM, col(3), t), MINUS, Agg(SUM, col(4), t)), catalog)
     assert "by size" in read_as(Rank(ENTITY_GROUP, t, HIGHEST, (), col(3), key=col(1), function=SUM, by_size=True), catalog)
     assert "falls in 2001-01" in read_as(Agg(COUNT, None, t, (InPeriod(col(2), period_from_name("2001-01")),)), catalog)
+    assert "falls on a Saturday or Sunday" in read_as(Agg(COUNT, None, t, (InPeriod(col(2), period_from_name("w67")),)), catalog)
+    assert "falls on a Monday to Friday" in read_as(Agg(COUNT, None, t, (InPeriod(col(2), period_from_name("w12345")),)), catalog)
+    assert "falls on a Wednesday" in read_as(Agg(COUNT, None, t, (InPeriod(col(2), period_from_name("w3")),)), catalog)
     assert 'on the line "Total"' in read_as(Show(t, (col(3),), (OnLine(t, "Total"),)), catalog)
 
 
@@ -4488,7 +4705,12 @@ TESTS = [
     test_partial_value_match, test_case_and_spacing_do_not_count, test_periods, test_any_of_a_column_no_line_leaves_blank_is_not_zero, test_a_count_and_an_average_read_a_long_tables_summary_lines_as_well_as_without, test_a_stated_summary_is_named_by_its_value_never_by_its_label, test_a_stated_line_is_stepped_past_taken_and_ranked_as_a_printed_total_is, test_none_of_a_column_no_line_leaves_blank_is_zero, test_blanks, test_ties_keep_every_tied_line, test_units, test_mixed_columns, test_repeated_rows, test_the_lines_directly_under_a_band_are_its_level, test_sections_nested_bands_and_the_section_shown, test_python_masks_agree_with_the_sql,
     test_calc_shapes, test_the_difference_between_two_figures_is_how_far_apart_they_are, test_rank_across_peer_columns, test_several_peer_columns_ranked, test_a_compared_column_is_named_by_the_period_that_tells_it_apart, test_columns_one_header_cell_tells_apart_are_peers_named_by_it, test_no_figure_is_taken_across_a_pair_only_its_headers_make, test_a_peer_set_the_reading_names_is_shown_side_by_side_on_one_line, test_a_cell_asked_by_its_size_is_shown_without_its_sign, test_a_figure_of_peer_columns_cell_by_cell, test_an_average_of_one_line_says_it_is_that_lines_figure, test_the_decoder_reads_peer_columns_cell_by_cell_where_the_reading_holds_the_figure, test_a_rank_keeps_as_many_as_the_question_states, test_the_decoder_proposes_how_many_a_question_states, test_a_check_says_yes_or_no, test_the_decoder_checks_only_when_the_reading_names_a_check, test_a_rank_across_columns_called_by_a_period_answers_with_a_date, test_a_rank_among_one_line_is_no_rank, test_an_average_for_each_group_needs_a_group_of_two_lines, test_a_rank_of_several_ranges_over_several_lines, test_a_check_sets_the_lines_of_one_value_against_another, test_a_check_the_reading_names_no_way_for_builds_each_way_alike, test_a_check_asks_whether_the_kept_lines_cell_is_a_text, test_a_check_compares_a_share_with_a_stated_number, test_a_check_asks_whether_there_is_any_of_a_figure, test_a_rank_among_a_choice_is_named_by_the_choices_column, test_a_choice_among_named_values, test_a_run_of_bins_from_a_named_value, test_a_choice_among_named_numbers, test_a_check_asks_what_the_top_one_is, test_a_check_asks_whether_the_top_one_is_the_same_or_compares_two_aggregates, test_a_figure_is_stated_in_a_unit_and_rounded, test_a_rank_answers_the_place_asked, test_a_rank_breaks_its_ties_in_the_order_the_question_states, test_a_section_the_other_conditions_hold_is_no_condition, test_a_check_answers_in_the_questions_own_words, test_a_read_takes_the_line_after_or_before_the_kept_one, test_new_ast_nodes_render_and_validate, test_plan_schema_holds_only_what_a_query_reads, test_perfect_readings_give_the_gold_first, test_decoder_is_deterministic_and_order_free, test_the_list_does_not_depend_on_hash_order,
     test_scores_come_in_as_data_and_nothing_else_moves_the_list, test_contributions_are_named_and_sum_to_the_score, test_intervention_a_named_coordinate_moves_the_score_by_its_weight, test_policy_prunes_values_only_where_it_says, test_conditions_stay_on_distinct_columns,
-    test_a_value_of_a_few_valued_number_column_is_named, test_a_number_condition_may_be_an_equality, test_a_breakdown_gives_a_figure_for_each_group, test_amounts_in_several_currencies_are_given_per_currency, test_a_column_stating_its_currency_is_not_split_by_currency, test_a_rate_column_gives_a_percent_share_of_a_measure, test_a_share_of_lines_counts_both_sides, test_a_date_key_breaks_down_by_its_month, test_a_period_of_whole_years_tests_a_column_of_year_numbers, test_a_number_compares_with_the_line_a_value_names, test_lines_listed_before_or_after_the_line_a_value_names, test_a_rank_of_two_conditions_takes_no_line_before_or_after, test_the_decoder_breaks_down_only_when_the_reading_names_a_breakdown, test_times_read_as_numbers_in_the_sheet_and_the_question, test_a_number_compared_with_times_is_offered_in_their_seconds, test_an_ordinal_is_not_a_stated_number, test_zeros_alone_in_a_question_state_no_amount, test_words_alone_read_a_question, test_verifier_shape_and_type_evidence, test_printed_total_ties_only_under_its_exact_conditions, test_verifier_runs_the_top_programs_and_never_raises, test_a_code_python_reads_as_infinite_is_text_to_the_verifier, test_read_as_in_the_sheets_own_words,
+    test_a_value_of_a_few_valued_number_column_is_named, test_a_number_condition_may_be_an_equality, test_a_breakdown_gives_a_figure_for_each_group, test_amounts_in_several_currencies_are_given_per_currency, test_a_column_stating_its_currency_is_not_split_by_currency, test_a_rate_column_gives_a_percent_share_of_a_measure, test_a_share_of_a_groups_lines_counts_the_group_as_its_whole, test_two_sets_of_lines_are_contrasted_by_their_averages_and_their_counts, test_two_bounds_of_one_column_are_a_range_with_the_ends_the_question_keeps,
+         test_a_negation_reads_a_number_value_and_a_set_of_values,
+         test_a_stated_number_is_spent_once_across_two_tables,
+         test_a_ten_of_two_digits_over_a_column_of_years_is_that_decade,
+         test_a_year_the_column_does_not_hold_keeps_no_line,
+         test_the_earliest_and_latest_day_of_a_date_column_are_figures, test_a_share_of_lines_counts_both_sides, test_a_date_key_breaks_down_by_its_month, test_a_period_of_whole_years_tests_a_column_of_year_numbers, test_a_number_compares_with_the_line_a_value_names, test_lines_listed_before_or_after_the_line_a_value_names, test_a_rank_of_two_conditions_takes_no_line_before_or_after, test_the_decoder_breaks_down_only_when_the_reading_names_a_breakdown, test_times_read_as_numbers_in_the_sheet_and_the_question, test_a_number_compared_with_times_is_offered_in_their_seconds, test_an_ordinal_is_not_a_stated_number, test_zeros_alone_in_a_question_state_no_amount, test_words_alone_read_a_question, test_verifier_shape_and_type_evidence, test_printed_total_ties_only_under_its_exact_conditions, test_verifier_runs_the_top_programs_and_never_raises, test_a_code_python_reads_as_infinite_is_text_to_the_verifier, test_read_as_in_the_sheets_own_words,
     test_cells_are_the_exact_addresses_used, test_formula_a_user_can_check, test_explain_carries_the_named_contributions,
     test_a_conditions_number_is_one_exact_decimal_and_a_percent_as_the_sheet_writes_it,
 ]

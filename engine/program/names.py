@@ -202,9 +202,11 @@ TIE_UP, TIE_DOWN = "up", "down"
 TIES = (TIE_UP, TIE_DOWN)
 MANY_NAMED = "many"
 SLOT_BANDS = "bands"       # the ranges a question states for a number column's groups, by their edges: bands:0|18|30|50|+
+SLOT_BOUNDS = "bounds"     # how many of its stated numbers a question compares: bounds:each is two or more, each with its own figure
+EACH_BOUND = "each"
 SLOTS = (SLOT_FORM, SLOT_AGGREGATE, SLOT_DIRECTION, SLOT_SIZE, SLOT_ENTITY, SLOT_COMPARISON, SLOT_ROW_OP, SLOT_CALC_OP, SLOT_CALC_LEFT, SLOT_ANSWER_TYPE, SLOT_TABLE, SLOT_MEASURE, SLOT_KEY, SLOT_SHOWN, SLOT_FILTER, SLOT_VALUE,
          SLOT_CONTAINS, SLOT_LINE, SLOT_SECTION, SLOT_PERIOD, SLOT_NUMBER, SLOT_BLANK, SLOT_PEERS, SLOT_LISTING, SLOT_CONDITIONS, SLOT_QUANTIFIER, SLOT_NEIGHBOUR, SLOT_SAID, SLOT_ORDER,
-         SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED, SLOT_TIE, SLOT_BANDS)
+         SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED, SLOT_TIE, SLOT_BANDS, SLOT_BOUNDS)
 
 # The fixed semantics, each named so a read-as line or a test can cite one.
 SEM_SIGNS = "signs"

@@ -1462,7 +1462,10 @@ def _key_totals_by(lines: list[Line], adds: np.ndarray, codes: dict[int, tuple[n
 
 
 def _stray_key_lines(columns: list[Column], records: list[Line]) -> set[int]:
-    """Lines whose key cell is text where the key column otherwise holds dates, beside figures: statistics printed under the data, whatever their word. The first filled column is the key."""
+    """Lines whose key cell is text where the key column otherwise holds dates, beside figures: statistics printed under the data, whatever their word. The first filled column is the key.
+    A line that fills the table's text columns as its records do is a record whose date is not written ("TBD", "n/a"
+    in a date column): a statistic names nothing in them. Until 2026-12-23 such a record was read as a printed total
+    and left every count: a sheet of 8,020 reviews, one dated "NaT", answered 8,019 to "how many reviews are there"."""
     for column in columns:
         cells = [line.cells[column.position] for line in records if column.position in line.cells]
         if not cells:
@@ -1470,7 +1473,13 @@ def _stray_key_lines(columns: list[Column], records: list[Line]) -> set[int]:
         dated = sum(1 for cell in cells if cell.kind in (V_DATE, V_PERIOD))
         if dated < 5 or dated < _STRAY_KEY_DATED * len(cells):
             return set()
-        return {line.row for line in records if (cell := line.cells.get(column.position)) is not None and cell.kind == V_TEXT and any(other.kind == V_NUMBER for other in line.cells.values())}
+        texts = [other.position for other in columns if other.position != column.position
+                 and sum(1 for line in records if (held := line.cells.get(other.position)) is not None and held.kind == V_TEXT) >= _STRAY_KEY_DATED * len(records)]
+
+        def a_record(line: Line) -> bool:
+            return bool(texts) and all((held := line.cells.get(position)) is not None and held.kind == V_TEXT for position in texts)
+        return {line.row for line in records if (cell := line.cells.get(column.position)) is not None and cell.kind == V_TEXT
+                and any(other.kind == V_NUMBER for other in line.cells.values()) and not a_record(line)}
     return set()
 
 

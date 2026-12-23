@@ -5,6 +5,101 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## Questions a table's own columns invite: each number's comparison, open ranges, two groups compared, negations, tens, clock times, days of the week, a text's part, a group's share, the earliest date (2026-12-23)
+
+The owner's order (2026-12-22): do not run the suites while questions like "customers from US" fail; take each
+training dataset, write the questions its columns and data invite, not the dataset's own, and try them. 263 questions
+on 22 DataBench training tables (`spider/results/RESULTS.md`), each right answer computed from the rows, went through
+the served entry. Each class of miss was traced to its cause in the Decisions path and fixed there as generic
+semantics (numbers, clocks, calendars, texts), one program in both deterministic emitters where a form is new. No
+question's words are in the code.
+
+- **Each stated number has its own comparison** (a call of its own, `engine/program/closed.py` `compared_record`,
+  `compared_scores`; `engine/program/decoder.py` `reading_atoms`, `_lent`). Asked where the question states two
+  numbers or a number that looks like a year: for each number, whether the question keeps the rows above it, below
+  it, at it or more, at it or less, whether it is one end of a range, or none of these (how many items are asked for,
+  a calendar year, a value a cell equals). "Over 60 with cholesterol above 240" kept one bound, a coordinate being
+  spent by one condition; "more than 2 passengers and a fare under 10" has two different words and read both numbers
+  under either. Where the call reads two or more numbers as bounds, each is built only under its own comparison
+  (`bounds:<number>=<op>`), its reading as a value of a column falls, and two compared numbers may read one
+  comparison word; one bound keeps every comparison the reading names, as before the call. The bounds name scores
+  the reading and is no coordinate of a program: the pool orders equal scores by a program's count of coordinates,
+  and a coordinate added to every comparison put each behind its ties on every question (WikiTableQuestions dev
+  listings equal to the base's: 212 of 300 with it, 268 without). "Worth more than 2000" is an amount, where the reading took 2000 for the year: the number joins
+  the reading's numbers. The call sees the question alone, so its answers join only where the reading, which sees the
+  sheet, itself reads a comparison or a range: "veterans aged 70 and older" over columns of age groups compares no
+  cell, and the bound it would add filled the list (fresh dev FD-0536, FD-0537). A number's comparison is its
+  comparison at each size the magnitude call restates it in ("over 100 million", `magnitude_scores`). The first form of this call (one answer for the question: does it compare two numbers)
+  held from 2026-12-22 for a day and is replaced by this one, with its `number_bounds` field; asked that way, a
+  question with two different comparison words still read one of them for both.
+- **A range with an open end** (`engine/program/language.py` `Between.open_low`, `open_high`; both emitters; read as
+  "is at least 100 and below 126"). Two bounds on one column, a lower and an upper, are one condition that keeps the
+  ends the question keeps: "100 or more but under 126".
+- **Two sets of lines compared by their averages or their counts** (`decoder.py` `calc_frames`, `check_frames`,
+  `_contrast_agg`, `_versus_groups`). "How much higher is the average rating of X than Y", "how many more men than
+  women", "are smokers older on average": the contrast was built of sums only, and is built by averages and counts
+  only between two sets the reading itself names (each side's condition scored above zero) and under the operator
+  the reading holds (a difference, a ratio), averages only where it reads an average. Two conditions of one
+  calculation, on one table or on two (`cross_table_frames`), may not both spend a name the question states once
+  (`_spent_twice`).
+- **A negation reads a number value and a set of values** (`reading_atoms`, `one_of_atoms`;
+  `language.NotEquals.others`). "Not in third class" over classes 1 to 3 built the negation for a text column alone
+  and answered the third class's count; "outside Manhattan and Brooklyn" is the lines of neither.
+- **A year the column does not hold keeps no line** (`decoder.py` `unheld_options`). "Were any loans approved in
+  2011" over approval years ending at 2010 was answered yes, read of 2010, the nearest year the column holds. A
+  whole year the question states is the value of a column of year numbers that holds no such year, only as the one
+  condition of a count (0) or of a check that any line or no line holds it, and only where no cell of the table
+  writes that year in any column (a Season of "2011-12" holds it). Other values no line holds (a text, a
+  part of a text) still build no condition: not built.
+- **A ten of two digits over a column of years is that decade** (`reading_atoms`). "Approved in the 90s" was the
+  years 90 to 99 and kept no line; over a column of year numbers it is that ten of each century the column holds a
+  year of.
+- **A record whose date is not written is a record** (`engine/sheet/compiler.py` `_stray_key_lines`). A line with
+  text where the first column holds dates was read as a statistic printed under the data ("Average"); a line that
+  fills the table's text columns as its records do is a record ("TBD", "n/a" in a date column). A sheet of 8,020
+  reviews, one of them undated, answered 8,019 to "how many reviews are there" at the highest mark.
+- **A day of the week is read of written dates only** (`closed.py` `_has_written_days`; `reading_atoms`). A column
+  of salaries from 20,000 to 60,000 reads as serial days and was offered a weekday. **The earliest and latest date of
+  a column typed as text** is offered where the reading names that column as the measure; a date figure is never
+  rounded or restated in a unit (`language.Stated`).
+- **A number with an s glued on is the ten it begins** (`engine/program/words.py` `_TENS_STATED`). "In their 50s" is
+  the numbers 50 and 59, which the range question reads as both ends.
+- **A time by the twelve-hour clock** (`_CLOCK_STATED`). "After 6 pm", "6:30 p.m." are the minutes a column of times
+  writes as 18:00 and 18:30.
+- **Days of the week are a period of any week** (`engine/program/language.py` `PeriodSpan.weekdays`, `P_WEEKDAY`;
+  `engine/sql_ast.py` `weekday_of_date_sql`, `DatePart("weekday")`; the deterministic plan's `WEEKDAY`; a call of its
+  own, `engine/program/closed.py` `weekday_record`, asked only where the workbook holds dates). The call's options
+  are the seven days, the weekend and the working days; its answer is a period on each date column, which joins the
+  column's own period ("on a Monday in February"). The day of a date is whole-number arithmetic both emitters
+  compute alike (checked on every day of 1899-2101 against the calendar).
+- **A part of a text** (`part_record`, `part_scores`). "Names starting with A", "titles ending in son", "love in the
+  title": one call asks which of the question's own spans is the part and whether a text begins with it, ends with it
+  or holds it; the condition is offered on every text column some cell of which holds the span that way.
+- **A stated size in the column's unit** (`magnitude_scores`). "Worth more than 50 billion" on a column written in
+  millions: where no column states a scale the number is offered at each smaller unit of thousands too, and the
+  choice reads which one the column's figures are.
+- **The share of a group** (`decoder.py` `_count_share_within`). "What percentage of first class passengers
+  survived" counted first class over every line. The lines two conditions keep over the lines one of them keeps is
+  offered with either condition as the whole.
+- **The earliest and the latest day of a date column** (`Agg` of a `DateOf`, MIN and MAX only; answer type date;
+  read as "the earliest of"), built where the reading names a date as the answer's type. The reading already said the lowest of the date column and nothing was built of it.
+
+Each is a side call or a form of its own, so no recorded body of another call changes; the weekday, the part and the
+compared call add up to three requests beside the reading's, in the same pool: the weekday call where the workbook
+holds written dates, the compared call where the question states two numbers or a year. Not built, each named in RESULTS.md with its example: the time of day of a timestamp column, a set of
+numbers written as words on a number column, the rank a line holds, a whole word inside a text ("Smith" counts
+"Goldsmith"), either of two columns, and readings that need knowledge the sheet does not state (a title inside a
+name, months as years, seconds as minutes).
+
+**Kept by the owner's word, not by the rule.** The keep gate reads this change not kept
+(`regress/sets/gates/2026-12-23-gh-gate.json`: 8 won, 5 lost, unmarked and wrong 166 -> 167 of about 1,480 answered,
+the judge half served 241 -> 238), while made-up questions over the training tables rose from 81.5% to 88.5% right
+(728 paired). Shown both, the owner ordered it shipped (2026-12-23: "you are holding genuinely important fixes because
+of an artificial rule to benchmax?", then "Ship the batch"). The rule stands for every other change. The record of a
+gate may now name the owner's words (`python -m regress.run_public --gate ... --owner WORDS`, the record's `kept by`),
+and `check_gate` keeps references on a "not kept" verdict only with them; the verdict itself stays the rule's and its
+counts must still give it. Why the gate sets lose, and one design for both, is the review the owner ordered next.
+
 ## A column is tried on the tables under the type the Decisions API names: a State column joins the states (2026-12-22)
 
 The owner's entry list (2026-12-22): Australian addresses, State "VIC" on every line. "number of customers from US" was

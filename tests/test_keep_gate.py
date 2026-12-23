@@ -146,6 +146,10 @@ def test_keeping_changed_engine_files_needs_their_gate_record():
         lost = {**sets, "judge half": held(0, 2, 3, 3)}
         for record, refused in ((None, True), ({"engine_hash": "other", "verdict": "an accuracy gain", "sets": sets}, True),
                                 ({"engine_hash": public.engine_hash(root), "verdict": "not kept", "sets": sets}, True),
+                                # the owner's word keeps what the rule does not (2026-12-23); any other word does not, and its counts must still give its verdict
+                                ({"engine_hash": public.engine_hash(root), "verdict": "not kept", "sets": lost, "kept by": "the owner's word, 2026-12-23: Ship the batch"}, False),
+                                ({"engine_hash": public.engine_hash(root), "verdict": "not kept", "sets": lost, "kept by": "the session's own judgment"}, True),
+                                ({"engine_hash": public.engine_hash(root), "verdict": "not kept", "sets": sets, "kept by": "the owner's word, 2026-12-23: Ship the batch"}, True),
                                 ({"engine_hash": public.engine_hash(root), "verdict": "kept, no accuracy gain claimed"}, True),     # no counts
                                 ({"engine_hash": public.engine_hash(root), "verdict": "kept, no accuracy gain claimed", "sets": lost}, True),     # its counts lose
                                 ({"engine_hash": public.engine_hash(root), "verdict": "kept, no accuracy gain claimed", "sets": sets}, False)):

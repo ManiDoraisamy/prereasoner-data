@@ -33,7 +33,7 @@ from engine.named.chooser import PRIOR, score_candidates
 from engine.named.units import Target
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
 from engine.program.closed import (ANSWERED, ERRED, WARNED, answer_key, choice_record, choose_answer, convert_choice, convert_record, group_records, group_values,
-                                   fused_reading, holds_record, order_record, reading_record, said_record, scale_record, table_scales, tie_record,
+                                   fused_reading, holds_record, order_record, reading_record, said_record, scale_record, table_scales, tie_record, weekday_record, part_record, compared_record, COMPARED,
                                    value_set_question)
 from engine.program.dates import typed_dates
 from engine.program.decoder import Decoder
@@ -234,8 +234,14 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
     order_state, order_questions = order_record(question)
     tie_state, tie_questions = tie_record(question)
     holds_state, holds_questions, held_texts = holds_record(question, named.reading.scores)
-    with span("decisions_read"), ThreadPoolExecutor(max_workers=4) as beside:
-        # the said, order, tie and holds calls read the question alone, so they run beside the reading call and the value-set call
+    weekday_state, weekday_questions = weekday_record(question, catalog)
+    compared_state, compared_questions, compared_numbers = compared_record(question, named.reading.scores)
+    part_state, part_questions, part_spans = part_record(question)
+    with span("decisions_read"), ThreadPoolExecutor(max_workers=7) as beside:
+        # the said, order, tie, holds, weekday, part and compared calls read the question alone, so they run beside the reading call and the value-set call
+        part_call = beside.submit(contextvars.copy_context().run, decide, part_state, part_questions) if part_questions else None
+        weekday_call = beside.submit(contextvars.copy_context().run, decide, weekday_state, weekday_questions) if weekday_questions else None
+        compared_call = beside.submit(contextvars.copy_context().run, decide, compared_state, compared_questions) if compared_questions else None
         said_call = beside.submit(contextvars.copy_context().run, decide, said_state, said_questions) if said_questions else None
         holds_call = beside.submit(contextvars.copy_context().run, decide, holds_state, holds_questions) if holds_questions else None
         order_call = beside.submit(contextvars.copy_context().run, decide, order_state, order_questions)
@@ -247,11 +253,16 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
         order = order_call.result()
         tie = tie_call.result()
         holds = holds_call.result() if holds_call is not None else None
-    tokens = reading.tokens + (sets.tokens if sets else 0) + (said.tokens if said else 0) + order.tokens + tie.tokens + (holds.tokens if holds else 0)
+        weekday = weekday_call.result() if weekday_call is not None else None
+        compared = compared_call.result() if compared_call is not None else None
+        part = part_call.result() if part_call is not None else None
+    tokens = (reading.tokens + (sets.tokens if sets else 0) + (said.tokens if said else 0) + order.tokens + tie.tokens + (holds.tokens if holds else 0)
+              + (weekday.tokens if weekday else 0) + (part.tokens if part else 0) + (compared.tokens if compared else 0))
     with span("program_pool"):
         fused = fused_reading(named, record, reading.fields, set_names, sets.fields["value_set"] if sets else None,
-                              said_words, said.fields if said else None, prepared.linked, {**order.fields, **tie.fields}, catalog,
-                              set(prepared.scales.values()), held_texts, holds.fields["holds"] if holds else None)
+                              said_words, said.fields if said else None, prepared.linked, {**order.fields, **tie.fields, **({COMPARED + compared_numbers[field]: held for field, held in compared.fields.items() if field in compared_numbers} if compared else {})}, catalog,
+                              set(prepared.scales.values()), held_texts, holds.fields["holds"] if holds else None,
+                              weekday.fields["weekday"] if weekday else None, part_spans, part.fields if part else None)
         decoded = prepared.decoder.decode(fused.reading, k=DECODE_K, weights=DEFAULT_WEIGHTS)
         verified = verify(decoded.programs, tables, fused.expected, top=DECODE_K)
         listed = [candidate for candidate in score_candidates(verified, fused, catalog, PRIOR) if candidate.rows]

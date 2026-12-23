@@ -9,7 +9,7 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
-## Not kept: the forms a table's own columns invite (each number's own comparison, two groups contrasted, negations, a decade, a year no cell writes, the earliest and latest day, a text's part, days of the week): 8 won, 5 lost, unmarked and wrong 166 -> 167 (2026-12-23)
+## The forms a table's own columns invite (each number's own comparison, two groups contrasted, negations, a decade, a year no cell writes, the earliest and latest day, a text's part, days of the week): made-up questions 81.5% -> 88.5% right; the keep gate 8 won, 5 lost, unmarked and wrong 166 -> 167, not kept by the rule, shipped on the owner's word (2026-12-23)
 
 The owner's order (2026-12-22): on each training dataset, ask the questions its columns invite, not only the ones it
 ships, and fix what fails. On made-up questions over the training tables (DataBench training, WikiTableQuestions
@@ -19,7 +19,7 @@ questions) from 81.5% to 88.5% right, and a readable WikiTableQuestions training
 8 won, none lost.
 
 The keep gate does not keep it (`regress/sets/gates/2026-12-23-gh-gate.json`, base `ops-gate-final`, the judge half's
-read `regress/sets/frozen_reads/2026-12-23-gh-judge.json`):
+read `regress/sets/frozen_reads/2026-12-23-gh-judge.json`, records `regress/sets/public/records/gh-gate/`):
 
 | Set | Right | Won | Lost | Unmarked and wrong |
 |---|---:|---:|---:|---:|
@@ -30,7 +30,20 @@ read `regress/sets/frozen_reads/2026-12-23-gh-judge.json`):
 | Total | | 8 | 5 | 166 -> 167 |
 
 More won than lost, but the share of answers unmarked and wrong rose by one, so the rule refuses it, and the served
-judge half fell by 3. The code is not committed. What the four gate runs of the night showed, for the next attempt:
+judge half fell by 3. Shown both figures, the owner ordered it shipped ("Ship the batch", 2026-12-23; DECISIONS.md):
+the gate's record names his words (`kept by`) and its verdict stays the rule's. No accuracy gain is claimed on the
+gate sets. The dev references are re-recorded on it and replay at parity:
+
+| Dev set | Right | Unmarked and wrong | Other labels |
+|---|---:|---:|---|
+| Fresh dev (622) | 506 -> 510 | 5 -> 5 | flagged right 29 -> 27, flagged wrong 33 -> 31, asked 49 |
+| DataBench dev (300) | 263 -> 264 | 12 -> 13 | flagged wrong 7 -> 5 |
+| WikiTableQuestions dev (300) | 231 -> 231 | 18 -> 18 | one asked answer now flagged and right |
+| Messy (120) | 106 -> 106 | 5 -> 5 | one record differs, no label |
+| Demo (91, live links) | 87 -> 87 | 0 | 4 asked |
+
+What the four gate runs of the night showed, for the review the owner ordered next (why the gate sets lose, and one
+design for both):
 
 - The pool orders equal scores by the count of a program's coordinates. A `bounds` coordinate added to every
   comparison put every comparison behind its ties on every question (WikiTableQuestions dev listings equal to the

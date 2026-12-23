@@ -63,11 +63,15 @@ def _condition(condition: Condition):
             return BooleanExpr("OR", tuple(Comparison(_number(condition.column), "=", Literal(float(value))) for value in condition.values))
         return BooleanExpr("OR", tuple(Comparison(_fold(condition.column), "=", Literal(fold_text(value), SQLType.TEXT)) for value in condition.values))
     if isinstance(condition, NotEquals):
-        return Comparison(_fold(condition.column), "!=", Literal(fold_text(condition.value), SQLType.TEXT))
+        tests = tuple(Comparison(_fold(condition.column), "!=", Literal(fold_text(value), SQLType.TEXT)) for value in condition.values)
+        return tests[0] if len(tests) == 1 else BooleanExpr("AND", tests)
     if isinstance(condition, Contains):
         return Comparison(_fold(condition.column), "LIKE", _like(condition.text, condition.anchor))
     if isinstance(condition, InPeriod):
         span, day = condition.span, _day(condition.column)
+        if span.weekdays is not None:
+            on = tuple(Comparison(DatePart("weekday", day), "=", Literal(weekday)) for weekday in span.weekdays)
+            return on[0] if len(on) == 1 else BooleanExpr("OR", on)
         if span.start is None:
             return Comparison(DatePart("month", day), "=", Literal(span.month))
         return BooleanExpr("AND", (Comparison(day, ">=", Literal(span.start, SQLType.DATE)), Comparison(day, "<=", Literal(span.end or span.start, SQLType.DATE))))
@@ -78,7 +82,7 @@ def _condition(condition: Condition):
         return Comparison(_number(condition.column), "!=" if condition.op == NE else condition.op, Literal(float(condition.number)))
     if isinstance(condition, Between):
         number = _number(condition.column)
-        return BooleanExpr("AND", (Comparison(number, ">=", Literal(float(condition.low))), Comparison(number, "<=", Literal(float(condition.high)))))
+        return BooleanExpr("AND", (Comparison(number, condition.ops[0], Literal(float(condition.low))), Comparison(number, condition.ops[1], Literal(float(condition.high)))))
     if isinstance(condition, CompareColumns):
         return Comparison(_number(condition.column), "!=" if condition.op == NE else condition.op, _number(condition.other))
     if isinstance(condition, CompareLine):     # against the first data line the value names; that line's key kept out

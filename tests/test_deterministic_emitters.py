@@ -1428,6 +1428,33 @@ def test_a_ranking_by_a_value_it_does_not_show_runs_in_both_programs():
         raise AssertionError("a sort showed a value its source lacks")
 
 
+def test_a_weekday_comparison_runs_in_both_programs():
+    # "How many transfers were signed on a weekend?" (2026-12-22: nothing read a day of the week, and the count kept
+    # every line): the day of the week of each date, Monday 1 to Sunday 7, by one whole-number arithmetic in the SQL
+    # program and in the Python program.
+    from engine.sql_ast import BooleanExpr, DatePart
+
+    signed = ColumnRef("transfers", "signed", SQLType.DATE)
+    weekday = DatePart("weekday", signed)
+    schema = [{"table": "transfers", "name": "hospital", "affinity": "TEXT", "values": ["Mayo", "Charite", "Toronto"]},
+              {"table": "transfers", "name": "signed", "affinity": "TEXT", "is_date": True,
+               "values": ["2026-08-04", "2026-08-08", "2026-08-09"]}]
+    rows = ["CREATE TABLE conversation.transfers (hospital TEXT, signed DATE)",
+            "INSERT INTO conversation.transfers VALUES ('Mayo', '2026-08-04'), ('Charite', '2026-08-08'), "
+            "('Toronto', '2026-08-09'), ('Cleveland', '2024-02-29'), ('Oslo', '2000-01-01'), ('Lyon', NULL)"]
+    weekend = SelectQuery((SelectItem(Aggregate("COUNT", Star()), "transfers"),), "transfers",
+                          where=BooleanExpr("OR", (Comparison(weekday, "=", Literal(6, SQLType.INTEGER)),
+                                                   Comparison(weekday, "=", Literal(7, SQLType.INTEGER)))))
+    result = _execute_fixture(lower_select_query("weekend", weekend, schema, ()), rows, estimated_rows=6)
+    assert result.mode.value == "verify"                       # both programs ran and agreed
+    assert [tuple(row.values()) for row in result.rows] == [(3,)], result.rows     # 8 and 9 August 2026, 1 January 2000
+    tuesday = SelectQuery((SelectItem(Aggregate("COUNT", Star()), "transfers"),), "transfers",
+                          where=Comparison(weekday, "=", Literal(2, SQLType.INTEGER)))
+    result = _execute_fixture(lower_select_query("tuesday", tuesday, schema, ()), rows, estimated_rows=6)
+    assert result.mode.value == "verify"
+    assert [tuple(row.values()) for row in result.rows] == [(1,)], result.rows     # 4 August 2026; 29 February 2024 is a Thursday
+
+
 def test_a_month_comparison_runs_in_both_programs():
     # "How many transfers were signed in August?" (2026-10-02): the month of each date, read from its
     # ISO text by the SQL program and from the date by the Python program.

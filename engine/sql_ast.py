@@ -85,7 +85,7 @@ class BinaryExpr:
 @dataclass(frozen=True)
 class DatePart:
     """One calendar field or period of a date column: the ``month`` of '2026-08-04' is the integer 8, its ``year`` the
-    integer 2026, and its ``year_month`` the text '2026-08'.
+    integer 2026, its ``year_month`` the text '2026-08' and its ``weekday`` the integer 2 (Monday 1 to Sunday 7).
 
     "How many transfers were signed in August?" compares the month of each date, and "total amount by month"
     groups by the year-month (2026-10-02). Both SQLite and PostgreSQL read them from the date's ISO text
@@ -103,7 +103,7 @@ class DatePart:
         return self.operand.name
 
 
-DATE_PARTS = frozenset({"month", "year", "year_month"})
+DATE_PARTS = frozenset({"month", "year", "year_month", "weekday"})
 
 
 @dataclass(frozen=True)
@@ -361,9 +361,21 @@ def year_of_date_sql(operand: str) -> str:
     return f"CAST(SUBSTR(CAST({operand} AS TEXT), 1, 4) AS INTEGER)"
 
 
+def weekday_of_date_sql(operand: str) -> str:
+    """The day of the week of an ISO date, Monday 1 to Sunday 7, as one SQL expression SQLite and PostgreSQL both run:
+    '2026-08-04' -> 2. Whole-number arithmetic on the date's year, month and day (neither engine's own calendar
+    function is the other's), the arithmetic engine/program/language.py iso_weekday reads the catalog's days with. The
+    typed AST renders DatePart with it and the deterministic SQL emitter renders WEEKDAY with it."""
+    text = f"CAST({operand} AS TEXT)"
+    year, month, day = (f"CAST(SUBSTR({text}, {start}, {length}) AS INTEGER)" for start, length in ((1, 4), (6, 2), (9, 2)))
+    shift = f"((14 - {month}) / 12)"
+    year, month = f"({year} - {shift})", f"({month} + 12 * {shift} - 2)"
+    return f"(({day} + {year} + {year} / 4 - {year} / 100 + {year} / 400 + (31 * {month}) / 12 + 6) % 7 + 1)"
+
+
 def date_part_sql(part: str, operand: str) -> str:
-    """A DatePart's SQL: the month, the year or the year-month of an ISO date."""
-    return {"year_month": year_month_of_date_sql, "year": year_of_date_sql}.get(part, month_of_date_sql)(operand)
+    """A DatePart's SQL: the month, the year, the year-month or the day of the week of an ISO date."""
+    return {"year_month": year_month_of_date_sql, "year": year_of_date_sql, "weekday": weekday_of_date_sql}.get(part, month_of_date_sql)(operand)
 
 
 def day_number(text: str) -> int:

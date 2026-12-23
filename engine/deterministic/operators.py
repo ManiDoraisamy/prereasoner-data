@@ -443,6 +443,18 @@ def YEAR(value):
     return int(text[:4])
 
 
+def WEEKDAY(value):
+    """The day of the week of a date, Monday 1 to Sunday 7, by the arithmetic the SQL program reads it with
+    (engine.sql_ast.weekday_of_date_sql): '2026-08-04' -> 2."""
+    if value is None:
+        return None
+    text = value.isoformat() if isinstance(value, date) else str(value)
+    year, month, day = int(text[:4]), int(text[5:7]), int(text[8:10])
+    shift = (14 - month) // 12
+    year, month = year - shift, month + 12 * shift - 2
+    return (day + year + year // 4 - year // 100 + year // 400 + (31 * month) // 12 + 6) % 7 + 1
+
+
 def YEAR_MONTH(value):
     """The year-month of a date, read from its ISO text as the SQL program reads it: '2026-08-04' ->
     '2026-08'."""
