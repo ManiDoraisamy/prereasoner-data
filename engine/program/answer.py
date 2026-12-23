@@ -44,6 +44,7 @@ from engine.program.scoring import DEFAULT_WEIGHTS
 from engine.program.stock import stock_reader, workbook_targets
 from engine.program.store import RequestTables
 from engine.program.verifier import verify
+from engine.program.words import restated
 from engine.request_timing import count, span
 from engine.sheet import compile_workbook
 from engine.sheet.names import TAB_NAME
@@ -83,7 +84,8 @@ class Answer:
     For serving, evaluation and display: listed_* hold every candidate that returned rows, in decoder order (the choice's
     r00, r01, ...): its program, read-as line, rows and its answer's identity (closed.answer_key); pick is the likeliest
     answer's first listing (None when nothing ran) and runner_up the next answer's; probabilities is the choice's answer
-    (None when nothing ran); tokens are the input tokens the calls billed."""
+    (None when nothing ran); tokens are the input tokens the calls billed. The listed_* fields, pick and probabilities
+    are of the list the answer was chosen from: the stock list, or the late list where late."""
     kind: str
     program: Program | None
     rows: tuple[tuple, ...]
@@ -101,6 +103,11 @@ class Answer:
     alike: bool = False
     sure: bool = False
     mark: float | None = None
+    late: bool = False                                   # the answer is the late list's (answer)
+    late_asked: bool = False                             # the choice was asked on the late list too
+    late_probabilities: dict[str, float] | None = None   # its answer there, where asked
+    late_read_as: tuple[str, ...] = ()                   # the late list's read-as lines and rows, where asked
+    late_rows: tuple[tuple[tuple, ...], ...] = ()
 
 
 def prepare(workbook: WorkbookPayload) -> Prepared:
@@ -220,35 +227,92 @@ def convert_target(question: str, catalog: Catalog, targets: list[str], active_s
     return convert_choice(decision.fields["convert"], criteria)
 
 
+@dataclass(frozen=True)
+class _Listing:
+    """One list of candidates that ran, as the choice is asked about it: the candidates in decoder order, each one's
+    read-as line and its answer's identity, and the choice call's state and questions (None where nothing ran)."""
+    listed: tuple
+    lines: tuple[str, ...]
+    answers: tuple[str, ...]
+    state: dict | None
+    questions: dict | None
+
+    @property
+    def programs(self) -> tuple[Program, ...]:
+        return tuple(candidate.verified.scored.program for candidate in self.listed)
+
+
+def _listing(question: str, prepared: Prepared, tables: RequestTables, fused, in_view: str | None, late: bool, ran: dict) -> _Listing:
+    """The list one reading builds: decoded (with the late forms where ``late``), verified and scored. ran: each
+    program's verification by its expected answer type, shared by the two lists of one question."""
+    catalog = prepared.catalog
+    decoded = prepared.decoder.decode(fused.reading, k=DECODE_K, weights=DEFAULT_WEIGHTS, late=late)
+    verified = verify(decoded.programs, tables, fused.expected, top=DECODE_K, ran=ran)
+    listed = tuple(candidate for candidate in score_candidates(verified, fused, catalog, PRIOR) if candidate.rows)
+    lines = tuple(read_as(candidate.verified.scored.program, catalog) for candidate in listed)
+    answers = tuple(answer_key(candidate.rows) for candidate in listed)
+    state = questions = None
+    if listed:
+        state, questions = choice_record(catalog, question, [(line, candidate.rows) for line, candidate in zip(lines, listed)], in_view,
+                                         [candidate.verified.scored.program for candidate in listed])
+    return _Listing(listed, lines, answers, state, questions)
+
+
 def answer(question: str, prepared: Prepared, tables: RequestTables, active_sheet: str | None = None) -> Answer:
     """One question over a prepared workbook, its programs run on tables (the request's, over prepared.catalog).
     active_sheet: the tab the client has in view when the question is asked; on a workbook of several tabs both records
     name it. The answer comes back with its mark, from the reading's and the choice's own probabilities
-    (closed.choose_answer, engine/program/mark.py): no other model is asked about it. Raises LLMUnavailable."""
+    (closed.choose_answer, engine/program/mark.py): no other model is asked about it. Raises LLMUnavailable.
+
+    Two lists, stock first and late second (owner, 2026-12-23). The stock list is built from the stock reading by the
+    decoder without the late forms, and the choice is asked on it: no late form and no late evidence (the weekday, part
+    and compared calls, a clock time, a two-digit ten, a number at a smaller unit) changes its programs, its order, the
+    choice's body, the answer or its mark. The late list is built beside it from the late reading with the late forms;
+    where it differs from the stock list the choice is asked on it too, in the same round. The late answer is served,
+    with its own mark, only where the stock choice did not decide (its answer is not ANSWERED) and the late choice
+    decides on another program. Until then every form's candidates entered the one list: a form re-asked, on another
+    list, questions the engine had answered and marked (beat-frontier REVIEW2: of ten harmful events on the keep gate,
+    seven were another candidate picked on a changed list, two a mark moved on an unchanged program)."""
     catalog = prepared.catalog
     in_view = active_sheet
+    reader = stock_reader()
     with span("program_read"):
-        named = stock_reader().read(question, catalog, prepared.decoder, prepared.targets)
+        named = reader.read(question, catalog, prepared.decoder, prepared.targets)
         record = reading_record(question, named, catalog, in_view)
+        # the late reading's own words, where it reads a number another way: its reading call is its own too
+        late_named = reader.read(question, catalog, prepared.decoder, prepared.targets, late=True) if restated(question) else named
+        own_words = late_named.reading.scores != named.reading.scores
+        late_record = reading_record(question, late_named, catalog, in_view) if own_words else record
     said_state, said_questions, said_words = said_record(question)
     order_state, order_questions = order_record(question)
     tie_state, tie_questions = tie_record(question)
     holds_state, holds_questions, held_texts = holds_record(question, named.reading.scores)
+    late_holds_state, late_holds_questions, late_held_texts = holds_record(question, late_named.reading.scores) if own_words else (holds_state, holds_questions, held_texts)
     weekday_state, weekday_questions = weekday_record(question, catalog)
-    compared_state, compared_questions, compared_numbers = compared_record(question, named.reading.scores)
+    compared_state, compared_questions, compared_numbers = compared_record(question, late_named.reading.scores)
     part_state, part_questions, part_spans = part_record(question)
-    with span("decisions_read"), ThreadPoolExecutor(max_workers=7) as beside:
+
+    def read(asked_record):
+        """The reading call and its value-set call over one record."""
+        reading = decide(asked_record.state, asked_record.questions)
+        set_question, set_names = value_set_question(asked_record, reading.fields)
+        return reading, set_names, decide(asked_record.state, {"value_set": set_question}) if set_question else None
+
+    def beside_call(pool, state, questions):
+        return pool.submit(contextvars.copy_context().run, decide, state, questions) if questions else None
+
+    with span("decisions_read"), ThreadPoolExecutor(max_workers=9) as beside:
         # the said, order, tie, holds, weekday, part and compared calls read the question alone, so they run beside the reading call and the value-set call
-        part_call = beside.submit(contextvars.copy_context().run, decide, part_state, part_questions) if part_questions else None
-        weekday_call = beside.submit(contextvars.copy_context().run, decide, weekday_state, weekday_questions) if weekday_questions else None
-        compared_call = beside.submit(contextvars.copy_context().run, decide, compared_state, compared_questions) if compared_questions else None
-        said_call = beside.submit(contextvars.copy_context().run, decide, said_state, said_questions) if said_questions else None
-        holds_call = beside.submit(contextvars.copy_context().run, decide, holds_state, holds_questions) if holds_questions else None
+        part_call = beside_call(beside, part_state, part_questions)
+        weekday_call = beside_call(beside, weekday_state, weekday_questions)
+        compared_call = beside_call(beside, compared_state, compared_questions)
+        said_call = beside_call(beside, said_state, said_questions)
+        holds_call = beside_call(beside, holds_state, holds_questions)
+        late_holds_call = beside_call(beside, late_holds_state, late_holds_questions) if own_words else None
+        late_read_call = beside.submit(contextvars.copy_context().run, read, late_record) if own_words else None
         order_call = beside.submit(contextvars.copy_context().run, decide, order_state, order_questions)
         tie_call = beside.submit(contextvars.copy_context().run, decide, tie_state, tie_questions)
-        reading = decide(record.state, record.questions)
-        set_question, set_names = value_set_question(record, reading.fields)
-        sets = decide(record.state, {"value_set": set_question}) if set_question else None
+        reading, set_names, sets = read(record)
         said = said_call.result() if said_call is not None else None
         order = order_call.result()
         tie = tie_call.result()
@@ -256,29 +320,47 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
         weekday = weekday_call.result() if weekday_call is not None else None
         compared = compared_call.result() if compared_call is not None else None
         part = part_call.result() if part_call is not None else None
+        late_reading, late_set_names, late_sets = late_read_call.result() if late_read_call is not None else (reading, set_names, sets)
+        late_holds = late_holds_call.result() if late_holds_call is not None else holds
     tokens = (reading.tokens + (sets.tokens if sets else 0) + (said.tokens if said else 0) + order.tokens + tie.tokens + (holds.tokens if holds else 0)
               + (weekday.tokens if weekday else 0) + (part.tokens if part else 0) + (compared.tokens if compared else 0))
+    if own_words:
+        tokens += late_reading.tokens + (late_sets.tokens if late_sets else 0) + (late_holds.tokens if late_holds is not None and late_holds is not holds else 0)
+    ordered = {**order.fields, **tie.fields}
     with span("program_pool"):
+        ran: dict = {}
         fused = fused_reading(named, record, reading.fields, set_names, sets.fields["value_set"] if sets else None,
-                              said_words, said.fields if said else None, prepared.linked, {**order.fields, **tie.fields, **({COMPARED + compared_numbers[field]: held for field, held in compared.fields.items() if field in compared_numbers} if compared else {})}, catalog,
-                              set(prepared.scales.values()), held_texts, holds.fields["holds"] if holds else None,
-                              weekday.fields["weekday"] if weekday else None, part_spans, part.fields if part else None)
-        decoded = prepared.decoder.decode(fused.reading, k=DECODE_K, weights=DEFAULT_WEIGHTS)
-        verified = verify(decoded.programs, tables, fused.expected, top=DECODE_K)
-        listed = [candidate for candidate in score_candidates(verified, fused, catalog, PRIOR) if candidate.rows]
-        lines = tuple(read_as(candidate.verified.scored.program, catalog) for candidate in listed)
-        answers = tuple(answer_key(candidate.rows) for candidate in listed)
-    probabilities = None
-    if listed:
-        with span("decisions_choose"):
-            state, questions = choice_record(catalog, question, [(line, candidate.rows) for line, candidate in zip(lines, listed)], in_view,
-                                             [candidate.verified.scored.program for candidate in listed])
-            choice = decide(state, questions)
-        probabilities, tokens = choice.fields["reading"], tokens + choice.tokens
-    worded = tuple(in_header_words(candidate.verified.scored.program, catalog) for candidate in listed)
-    # a reading that leaves out lines the sheet states as summaries rests on the group question's reading of them
-    rests_on = tuple(stated_probability(candidate.verified.scored.program, catalog) for candidate in listed)
-    decision = choose_answer(probabilities, answers, worded, reading.fields, rests_on)
+                              said_words, said.fields if said else None, prepared.linked, ordered, catalog,
+                              set(prepared.scales.values()), held_texts, holds.fields["holds"] if holds else None)
+        stock = _listing(question, prepared, tables, fused, in_view, False, ran)
+        late_fused = fused_reading(late_named, late_record, late_reading.fields, late_set_names, late_sets.fields["value_set"] if late_sets else None,
+                                   said_words, said.fields if said else None, prepared.linked,
+                                   {**ordered, **({COMPARED + compared_numbers[field]: held for field, held in compared.fields.items() if field in compared_numbers} if compared else {})},
+                                   catalog, set(prepared.scales.values()), late_held_texts, late_holds.fields["holds"] if late_holds else None,
+                                   weekday.fields["weekday"] if weekday else None, part_spans, part.fields if part else None, late=True)
+        late = _listing(question, prepared, tables, late_fused, in_view, True, ran)
+    # the late list is asked about only where it is another list than the stock one
+    ask_late = late.questions is not None and (late.state, late.questions) != (stock.state, stock.questions)
+    probabilities = late_probabilities = None
+    if stock.questions is not None or ask_late:
+        with span("decisions_choose"), ThreadPoolExecutor(max_workers=1) as beside:
+            late_call = beside.submit(contextvars.copy_context().run, decide, late.state, late.questions) if ask_late else None
+            if stock.questions is not None:
+                choice = decide(stock.state, stock.questions)
+                probabilities, tokens = choice.fields["reading"], tokens + choice.tokens
+            if late_call is not None:
+                late_choice = late_call.result()
+                late_probabilities, tokens = late_choice.fields["reading"], tokens + late_choice.tokens
+        if ask_late:
+            count("decisions_late_choices", 1)
+    decision = _decision(stock, probabilities, reading.fields, catalog)
+    served, served_probabilities = stock, probabilities
+    if ask_late and decision.kind != ANSWERED:
+        late_decision = _decision(late, late_probabilities, late_reading.fields, catalog)
+        stock_program = stock.programs[decision.pick] if decision.pick is not None else None
+        if late_decision.kind == ANSWERED and late.programs[late_decision.pick] != stock_program:
+            decision, served, served_probabilities = late_decision, late, late_probabilities
+    listed, lines = served.listed, served.lines
     chosen = listed[decision.pick] if decision.pick is not None else None
     uncertain: tuple[str, ...] = ()
     if decision.kind == WARNED and decision.runner_up is not None:
@@ -286,9 +368,19 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
         uncertain = tuple(name for name in coordinates(chosen.verified.scored.program) if name not in theirs)
     return Answer(decision.kind, chosen.verified.scored.program if chosen else None, chosen.rows if chosen else (),
                   lines[decision.pick] if chosen else "", decision.mass, uncertain, lines,
-                  tuple(candidate.rows for candidate in listed), answers, probabilities, tokens,
-                  tuple(candidate.verified.scored.program for candidate in listed), decision.pick, decision.runner_up,
-                  decision.alike is not None, decision.sure, decision.mark)
+                  tuple(candidate.rows for candidate in listed), served.answers, served_probabilities, tokens,
+                  served.programs, decision.pick, decision.runner_up,
+                  decision.alike is not None, decision.sure, decision.mark, served is late and late is not stock,
+                  ask_late, late_probabilities if ask_late else None, late.lines if ask_late else (),
+                  tuple(candidate.rows for candidate in late.listed) if ask_late else ())
+
+
+def _decision(listing: _Listing, probabilities, reading_fields, catalog: Catalog):
+    """The choice's decision over one list (closed.choose_answer)."""
+    worded = tuple(in_header_words(program, catalog) for program in listing.programs)
+    # a reading that leaves out lines the sheet states as summaries rests on the group question's reading of them
+    rests_on = tuple(stated_probability(program, catalog) for program in listing.programs)
+    return choose_answer(probabilities, listing.answers, worded, reading_fields, rests_on)
 
 
 __all__ = ["ANSWERED", "DECODE_K", "ERRED", "WARNED", "Answer", "Prepared", "answer", "convert_target", "prepare", "prepare_catalog"]

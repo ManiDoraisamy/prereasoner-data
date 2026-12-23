@@ -9,6 +9,54 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Two lists, the stock list asked first: against the forms as shipped the keep gate reads 5 won, 3 lost, unmarked wrong 167 = 167, the judge half as served 238 -> 241; kept, no accuracy gain claimed (2026-12-23)
+
+The forms below were shipped on the owner's word over a gate that read not kept. The cause of its losses and the
+design are in `DECISIONS.md` ("Two lists"): every form's candidates had entered the one list the choice judges. The
+stock list is now built and asked as before the forms, the late list beside it, and a late answer is served only where
+the stock answer is not decided and the late one is, on another program.
+
+**The stock list is the engine before the forms.** The dev replay (`python -m regress.run_dev_decisions`, recorded
+answers only) against the references of a8347678: 1,342 questions, 0 bodies missing, 0 errors, 1,334 at exact parity
+in list, choice probabilities, pick and mark. The 8 others are each a late answer taken after an undecided stock
+answer: nt-3187, FD-0040, FD-0267, FD-0379, FD-0576 and `062_Trump/13` right; FD-0374 and `061_Disneyland/10` wrong
+and shown as likely correct (a confident late answer after a stock "none").
+
+**The keep gate** (runs `tl-gate`, judge half `regress/sets/frozen_reads/2026-12-23-tl-judge.json`, record
+`regress/sets/gates/2026-12-23-tl-gate.json`), against the forms as shipped (`gh-gate`, what was live) and, for the
+record, against the engine before them (`ops-gate-final`):
+
+| Set | Against the forms as shipped: right, won, lost, unmarked wrong | Against the engine before the forms |
+|---|---|---|
+| wtq-fresh3 (1,000) | 800 = 800, 1, 1, 85 -> 84 | 798 -> 800, 2, 0, 83 -> 84 |
+| databench-unread (368) | 249 = 249, 1, 1, 38 = 38 | 246 -> 249, 3, 0, 38 = 38 |
+| hitab-judge (296) | 241 = 241, 0, 0, 21 = 21 | 241 = 241, 0, 0, 21 = 21 |
+| fresh judge half (296), the engine alone | 219 -> 221, 3, 1, 23 -> 24 | 221 = 221, 0, 0, 24 = 24 |
+| fresh judge half as served | 238 -> 241 | 241 = 241 |
+| Total | 5 won, 3 lost (sign test p 0.73), 167 = 167 of 1,896 | 5 won, 0 lost (p 0.06), 166 -> 167 |
+| The rule | kept, no accuracy gain claimed | not kept, by the one unmarked wrong answer |
+
+Against the engine before the forms the judge half is the same answer for answer, and no public answer is lost: the
+forms now add 5 right answers and one wrong answer shown as correct, where the one list added 8, lost 5 and cost three
+served answers.
+
+**Dev references re-recorded** (kept under the gate record; labels against the references of 38d20f54):
+
+| Set | Right | Unmarked and wrong |
+|---|---:|---:|
+| WikiTableQuestions dev (300) | 231 -> 232 | 18 = 18 |
+| messy (120) | 106 = 106 | 5 = 5 |
+| fresh dev (622) | 510 = 510 | 5 -> 6 |
+| DataBench dev (300) | 264 = 264 | 13 = 13 |
+
+**Cost**, on the judge half through the served entry with recorded answers on the workstation: building the lists
+(`program_pool_ms`) p50 58 -> 126 ms, p90 263 -> 493 ms; the choice was asked on the late list too on 77 of 295
+answers, beside the stock call.
+
+Not measured: the made-up questions over the training tables on this engine (the review's replay of the recorded
+runs expects 54 of the forms' 65 wins kept; the 11 others overrode a decided answer). Not built: a cut for late
+answers, and the stock corrections named in `DECISIONS.md`.
+
 ## The forms a table's own columns invite (each number's own comparison, two groups contrasted, negations, a decade, a year no cell writes, the earliest and latest day, a text's part, days of the week): made-up questions 81.5% -> 88.5% right; the keep gate 8 won, 5 lost, unmarked and wrong 166 -> 167, not kept by the rule, shipped on the owner's word (2026-12-23)
 
 The owner's order (2026-12-22): on each training dataset, ask the questions its columns invite, not only the ones it

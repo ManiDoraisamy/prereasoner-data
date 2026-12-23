@@ -337,10 +337,10 @@ class StockReader:
             for text, vector in zip(texts, vectors):
                 self.cache.setdefault(text, vector)
 
-    def read(self, question: str, catalog: Catalog, decoder: Decoder, targets: dict[str, tuple[list[Target], list[tuple[str, ...]]]]) -> NamedReading:
+    def read(self, question: str, catalog: Catalog, decoder: Decoder, targets: dict[str, tuple[list[Target], list[tuple[str, ...]]]], late: bool = False) -> NamedReading:
         """The question's stock reading: the word reader's scores, each target's similarity (on bge-m3's scale: the
         source's ``scaled``) added on the coordinates its link fills, and the closed heads at their uniform shares."""
-        floor = read_question(question, catalog, decoder).scores
+        floor = read_question(question, catalog, decoder, late).scores
         scores = dict(floor)
         words = question_words(question)
         phrases = sorted({" ".join(words[at:at + size]) for size in range(1, PHRASE_WORDS + 1) for at in range(len(words) - size + 1)} | {question})

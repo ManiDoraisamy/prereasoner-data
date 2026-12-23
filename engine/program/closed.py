@@ -1093,7 +1093,8 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
                   linked: frozenset[tuple[str, str]] = frozenset(), order_fields: Mapping[str, Mapping[str, float]] | None = None,
                   catalog: Catalog | None = None, scales: Collection[int] = (), held_texts: Mapping[str, str] | None = None,
                   held: Mapping[str, float] | None = None, weekdays: Mapping[str, float] | None = None,
-                  part_spans: Mapping[str, str] | None = None, part_fields: Mapping[str, Mapping[str, float]] | None = None) -> NamedReading:
+                  part_spans: Mapping[str, str] | None = None, part_fields: Mapping[str, Mapping[str, float]] | None = None,
+                  late: bool = False) -> NamedReading:
     """The stock reading with the API's answers in it, applied in order: the slots' terms, the percent operator, the
     stated number, period and year, the value set (a value read as one across the columns a key links), the counted
     values, the composed period, the question's own two words, the texts a row's cells hold (``held_texts``, the holds
@@ -1102,7 +1103,10 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
     ``part_fields``, its answers), the end of the table it takes its lines from, a stated
     number at the magnitude the question writes after it, a section
     the shown or key question did not offer and the peer sets its measure columns name (both over ``catalog``); and the
-    closed heads. ``scales``: the powers of ten the workbook's tables write their figures in (table_scales)."""
+    closed heads. ``scales``: the powers of ten the workbook's tables write their figures in (table_scales).
+    ``late``: the late reading (engine/program/answer.py), which alone takes the weekday, part and compared calls'
+    answers and a stated number at each smaller unit; the stock reading is given none of them and is the reading no
+    late evidence moves."""
     scores = api_scores(named.reading.scores, record, fields)
     scores = percent_scores(scores, record.percent, fields.get("row_formula"))
     scores = added_scores(scores, record.numbers, fields.get("stated_number"))
@@ -1113,17 +1117,19 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
         scores = counted_value_scores(scores, record, fields)
         scores = named_count_scores(scores, fields)
     scores = composed_period_scores(scores, record, fields)
-    scores = weekday_scores(scores, weekdays)
+    if late:
+        scores = weekday_scores(scores, weekdays)
     if said_words and said_fields:
         scores = said_scores(scores, said_words, said_fields)
     if held_texts:
         scores = holds_scores(scores, held_texts, held)
-    if part_spans and catalog is not None:
+    if late and part_spans and catalog is not None:
         scores = part_scores(scores, part_spans, part_fields, catalog)
     if order_fields:
         scores = order_scores(scores, order_fields)
-        scores = compared_scores(scores, order_fields)
-        scores = magnitude_scores(scores, order_fields.get("number_magnitude"), scales)
+        if late:
+            scores = compared_scores(scores, order_fields)
+        scores = magnitude_scores(scores, order_fields.get("number_magnitude"), scales, late)
     if catalog is not None:
         scores = section_scores(scores, record, fields, catalog)
         scores = peer_set_scores(scores, record, fields, catalog)
@@ -1226,7 +1232,7 @@ MAGNITUDE_OPTIONS = {"g03": "thousands: the number times 1,000", "g06": "million
 MAGNITUDE_UNDER = 1000     # a number of a thousand or more is written out in full: a magnitude scales only smaller ones
 
 
-def magnitude_scores(scores: Mapping[str, float], probabilities: Mapping[str, float] | None, scales: Collection[int] = ()) -> dict[str, float]:
+def magnitude_scores(scores: Mapping[str, float], probabilities: Mapping[str, float] | None, scales: Collection[int] = (), late: bool = False) -> dict[str, float]:
     """A stated number at its size: where the API holds one magnitude likelier than none, each number the reading holds
     below MAGNITUDE_UNDER (written in digits or as a word) joins the reading again times that magnitude, at its own
     score: "one million" is 1 and 1,000,000, "40k" is 40 and 40,000. The number as written stays, since a question may
@@ -1235,7 +1241,7 @@ def magnitude_scores(scores: Mapping[str, float], probabilities: Mapping[str, fl
     a table that writes them in full): the number joins at its size in each, "over 100 million dollars" as 100,000 on
     a table of thousands of dollars ("Fiscal Years 2020 to 2024 ($000)"), and at its full size only where a table
     writes its figures in full (none given: every table does), and where no table states a unit at each smaller unit
-    of magnitude as well (a thousand times, a million times smaller)."""
+    of magnitude as well (a thousand times, a million times smaller): a late reading's alone (``late``)."""
     out = dict(scores)
     if not probabilities:
         return out
@@ -1243,7 +1249,7 @@ def magnitude_scores(scores: Mapping[str, float], probabilities: Mapping[str, fl
     if probabilities.get(best, 0.0) <= max(probabilities.get(NONE, 0.0), P_FLOOR):
         return out
     powers = sorted({MAGNITUDES[best] - scale for scale in (scales or (0,))}, reverse=True)
-    if not any(scales):
+    if late and not any(scales):
         # nothing says what unit any table writes its figures in (a list of net worths in millions under the header
         # "finalWorth"): the number at each smaller unit of magnitude too, and the choice reads the lines each keeps.
         # Until 2026-12-22 "worth more than 50 billion dollars" was read at 50,000,000,000 and at 50 alone, and kept

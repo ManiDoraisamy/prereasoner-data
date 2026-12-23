@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from engine.program.execute import Result, run
 from engine.program.index import index_of
@@ -262,15 +262,22 @@ def verify_one(scored: ScoredProgram, tables: RequestTables, expected: str | Non
     return Verified(scored, result, tuple(evidence))
 
 
-def verify(programs, tables: RequestTables, expected: str | None = None, *, top: int = 50) -> tuple[Verified, ...]:
-    """The first top programs, in order, each with its result and evidence, as far as the budget of lines read goes."""
+def verify(programs, tables: RequestTables, expected: str | None = None, *, top: int = 50, ran: dict | None = None) -> tuple[Verified, ...]:
+    """The first top programs, in order, each with its result and evidence, as far as the budget of lines read goes.
+    ran: the verifications of one question's other list, by program and expected type; a program both lists hold is
+    run once (engine/program/answer.py)."""
     out = []
     read = 0
     for scored in list(programs)[:top]:
         read += _lines_of(scored.program, tables.catalog)
         if read > LINES_READ and len(out) >= MIN_RUN:
             break
-        out.append(verify_one(scored, tables, expected))
+        held = ran.get((scored.program, expected)) if ran is not None else None
+        if held is None:
+            held = verify_one(scored, tables, expected)
+            if ran is not None:
+                ran[(scored.program, expected)] = held
+        out.append(held if held.scored is scored else replace(held, scored=scored))
     return tuple(out)
 
 

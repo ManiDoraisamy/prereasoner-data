@@ -3536,7 +3536,7 @@ def test_a_share_of_a_groups_lines_counts_the_group_as_its_whole():
     of_survivors = Calc(Agg(COUNT, None, table.id, (first, survived)), OVER, Agg(COUNT, None, table.id, (survived,)))
     assert abs(_one(_answer(of_first, tables)) - 2 / 3) < 1e-9 and _one(_answer(of_survivors, tables)) == 0.5
     assert answer_type_of(of_first, catalog.column_kind) == A_PERCENT
-    listed = Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(of_first, catalog.column_kind)}), k=50)[0]
+    listed = Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(of_first, catalog.column_kind)}), k=50, late=True)[0]
     same = lambda a, b: a.left.where and set(a.left.where) == set(b.left.where) and a.right.where == b.right.where     # noqa: E731
     shares = [program for program in listed if isinstance(program, Calc) and isinstance(program.left, Agg) and isinstance(program.right, Agg)]
     assert any(same(program, of_first) for program in shares[:6]) and any(same(program, of_survivors) for program in shares[:6]), [read_as(program, catalog) for program in listed[:8]]
@@ -3565,10 +3565,10 @@ def test_two_sets_of_lines_are_contrasted_by_their_averages_and_their_counts():
     assert _answer(higher, tables)[0][0] in (False, "False"), "two reviews' average of 1.5 is not above five reviews' 4.2, whatever their totals"
     assert "the average of Rating" in read_as(averages, catalog) and "minus the average of Rating" in read_as(averages, catalog)
     for wanted in (averages, more, ratio, higher):
-        listed = Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(wanted, catalog.column_kind)}), k=50)[0]
+        listed = Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(wanted, catalog.column_kind)}), k=50, late=True)[0]
         assert wanted in listed[:12], (read_as(wanted, catalog), [read_as(program, catalog) for program in listed[:6]])
     totals = Calc(Agg(SUM, rating, table.id, (yes,)), MINUS, Agg(SUM, rating, table.id, (no,)))
-    assert totals in Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(totals, catalog.column_kind)}), k=50)[0][:12]
+    assert totals in Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(totals, catalog.column_kind)}), k=50, late=True)[0][:12]
 
 
 def test_two_bounds_of_one_column_are_a_range_with_the_ends_the_question_keeps():
@@ -3609,19 +3609,19 @@ def test_a_year_the_column_does_not_hold_keeps_no_line():
     year = Col(table.id, 1)
     none = Agg(COUNT, None, table.id, (Equals(year, 2011.0),))
     asked = {"form:agg": 1.0, "aggregate:count": 1.0, "filter:t0.1": 1.0, "period:2011": 1.0, "conditions:t0=1": 1.0}
-    programs = Decoder(catalog).enumerate(Reading(asked), k=50)[0]
+    programs = Decoder(catalog).enumerate(Reading(asked), k=50, late=True)[0]
     assert programs[0] == none and _one(_answer(none, tables)) == 0, read_as(programs[0], catalog)
     holding = [program for program in programs if any(getattr(condition, "value", None) == 2011.0 for condition in conditions_of(program))]
     assert holding == [none], [read_as(program, catalog) for program in holding]
     check = {"form:check": 1.0, "quantifier:any": 1.0, "aggregate:count": 1.0, "filter:t0.1": 1.0, "period:2011": 1.0, "conditions:t0=1": 1.0}
-    first = Decoder(catalog).enumerate(Reading(check), k=20)[0][0]
+    first = Decoder(catalog).enumerate(Reading(check), k=20, late=True)[0][0]
     assert isinstance(first, Check) and first.left.where == (Equals(year, 2011.0),) and _answer(first, tables)[0][0] in (False, "False"), read_as(first, catalog)
     held = dict(asked, **{"period:2011": 0.0, "period:2010": 1.0, "value:t0.1=2010": 1.0})
-    assert Decoder(catalog).enumerate(Reading(held), k=20)[0][0] == Agg(COUNT, None, table.id, (Equals(year, 2010.0),))
+    assert Decoder(catalog).enumerate(Reading(held), k=20, late=True)[0][0] == Agg(COUNT, None, table.id, (Equals(year, 2010.0),))
     # a year another cell writes (a season in words) is that column's to read: no line of the year column is offered
     seasons = [["Loan", "Approved", "Season"]] + [[f"l{at}", 2005.0 + at % 6, "2011-12" if at % 2 else "2009-10"] for at in range(18)]
     written, sheet, _tables = _setup(seasons)
-    for program in Decoder(written).enumerate(Reading(asked), k=50)[0]:
+    for program in Decoder(written).enumerate(Reading(asked), k=50, late=True)[0]:
         assert not any(isinstance(condition, Equals) and condition.value == 2011.0 for condition in conditions_of(program)), read_as(program, written)
 
 
@@ -3635,12 +3635,12 @@ def test_a_ten_of_two_digits_over_a_column_of_years_is_that_decade():
     catalog, table, tables = _setup(rows)
     year, age = Col(table.id, 1), Col(table.id, 2)
     asked = {"form:agg": 1.0, "aggregate:count": 1.0, "filter:t0.1": 1.0, "number:90": 1.0, "number:99": 1.0, "comparison:between": 1.0, "conditions:t0=1": 1.0}
-    programs = Decoder(catalog).enumerate(Reading(asked), k=50)[0]
+    programs = Decoder(catalog).enumerate(Reading(asked), k=50, late=True)[0]
     nineties = Agg(COUNT, None, table.id, (Between(year, 1990.0, 1999.0),))
     assert programs[0] == nineties and _one(_answer(nineties, tables)) == 10, read_as(programs[0], catalog)
     assert not any(isinstance(condition, Between) and condition.low in (1890.0, 2090.0) for program in programs for condition in conditions_of(program))
     fifties = {**{name: score for name, score in asked.items() if not name.startswith(("number:", "filter:"))}, "filter:t0.2": 1.0, "number:50": 1.0, "number:59": 1.0}
-    assert Decoder(catalog).enumerate(Reading(fifties), k=50)[0][0] == Agg(COUNT, None, table.id, (Between(age, 50.0, 59.0),))
+    assert Decoder(catalog).enumerate(Reading(fifties), k=50, late=True)[0][0] == Agg(COUNT, None, table.id, (Between(age, 50.0, 59.0),))
 
 
 def test_a_stated_number_is_spent_once_across_two_tables():
@@ -3653,7 +3653,7 @@ def test_a_stated_number_is_spent_once_across_two_tables():
     one, two = [t for t in book.tables if t.kind != "family"][:2]
     asked = {"form:calc": 1.0, "calc_op:+": 1.0, f"table:{one.id}": 1.0, f"table:{two.id}": 1.0, f"shown:{one.id}.1": 1.0, f"shown:{two.id}.1": 1.0,
              f"filter:{one.id}.1": 1.0, f"filter:{two.id}.1": 1.0, "comparison:>": 1.0, "number:300": 1.0}
-    for program in Decoder(book).enumerate(Reading(asked), k=50)[0]:
+    for program in Decoder(book).enumerate(Reading(asked), k=50, late=True)[0]:
         if isinstance(program, Calc) and isinstance(program.left, Show) and isinstance(program.right, Show) and program.left.table != program.right.table:
             bounds = [condition for side in (program.left, program.right) for condition in side.where if isinstance(condition, Compare) and condition.number == 300.0]
             assert len(bounds) < 2, read_as(program, book)
@@ -3673,12 +3673,12 @@ def test_a_negation_reads_a_number_value_and_a_set_of_values():
     assert _one(_answer(not_third, tables)) == 3 and _one(_answer(neither, tables)) == 2, "Bronx and Queens: a blank is no other value"
     assert read_as(neither, catalog).endswith('where District is other than "Brooklyn" or "Manhattan"')
     asked = {"form:agg": 1.0, "aggregate:count": 1.0, "comparison:!=": 1.0, "filter:t0.1": 1.0, "value:t0.1=3": 1.0, "conditions:t0=1": 1.0}
-    assert not_third in Decoder(catalog).enumerate(Reading(asked), k=20)[0][:3]
+    assert not_third in Decoder(catalog).enumerate(Reading(asked), k=20, late=True)[0][:3]
     both = {"form:agg": 1.0, "aggregate:count": 1.0, "comparison:!=": 1.0, "filter:t0.2": 1.0, "value:t0.2=brooklyn": 1.0, "value:t0.2=manhattan": 1.0, "conditions:t0=1": 1.0}
     said = read_as(neither, catalog)
-    assert said in [read_as(program, catalog) for program in Decoder(catalog).enumerate(Reading(both), k=20)[0][:3]]
+    assert said in [read_as(program, catalog) for program in Decoder(catalog).enumerate(Reading(both), k=20, late=True)[0][:3]]
     plain = {name: score for name, score in both.items() if name != "comparison:!="}
-    assert said not in [read_as(program, catalog) for program in Decoder(catalog).enumerate(Reading(plain), k=50)[0]]
+    assert said not in [read_as(program, catalog) for program in Decoder(catalog).enumerate(Reading(plain), k=50, late=True)[0]]
 
 
 def test_the_earliest_and_latest_day_of_a_date_column_are_figures():
@@ -3696,7 +3696,7 @@ def test_the_earliest_and_latest_day_of_a_date_column_are_figures():
     assert answer_type_of(earliest, catalog.column_kind) == A_DATE
     assert read_as(earliest, catalog) == 'the earliest of Hired on "Sheet1"' and read_as(latest, catalog) == 'the latest of Hired on "Sheet1"'
     for program in (earliest, latest):
-        assert program in Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(program, catalog.column_kind)}), k=50)[0][:3]
+        assert program in Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(program, catalog.column_kind)}), k=50, late=True)[0][:3]
     for function in (SUM, AVG):
         try:
             Agg(function, DateOf(hired), table.id)
@@ -3716,7 +3716,7 @@ def test_the_earliest_and_latest_day_of_a_date_column_are_figures():
     catalog, table, tables = _setup(rows)
     due = Agg(MIN, DateOf(Col(table.id, 1)), table.id)
     assert _answer(due, tables) == (("2020-02-01",),)
-    assert due in Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(due, catalog.column_kind)}), k=50)[0][:5]
+    assert due in Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(due, catalog.column_kind)}), k=50, late=True)[0][:5]
 
 
 def test_a_date_key_breaks_down_by_its_month():

@@ -1,0 +1,133 @@
+{
+ "date": "2026-12-23",
+ "base": "gh-gate",
+ "candidate": "tl-gate",
+ "judge": [
+  "gh-judge",
+  "tl-judge"
+ ],
+ "commit": "71a2ab1bacba1852402891b01bd89a1ad2fa4fe7",
+ "dirty": true,
+ "engine_hash": "f546565b209958b2353ff4484019960e2a89ce4bec0d02910260b000c707417e",
+ "hashed": "as its runs began",
+ "base_engine_hash": "16e8fa05a8d0e78e9995d385069962bb59916dde672d8224b1d5ae2ee560943d",
+ "sets": {
+  "wtq-fresh3": {
+   "questions": 1000,
+   "expected": 1000,
+   "right": [
+    800,
+    800
+   ],
+   "wins": 1,
+   "losses": 1,
+   "unmarked wrong": [
+    85,
+    84
+   ],
+   "answered": [
+    1000,
+    1000
+   ],
+   "errors": [
+    0,
+    0
+   ]
+  },
+  "databench-unread": {
+   "questions": 368,
+   "expected": 368,
+   "right": [
+    249,
+    249
+   ],
+   "wins": 1,
+   "losses": 1,
+   "unmarked wrong": [
+    38,
+    38
+   ],
+   "answered": [
+    308,
+    308
+   ],
+   "errors": [
+    0,
+    0
+   ]
+  },
+  "hitab-judge": {
+   "questions": 296,
+   "expected": 296,
+   "right": [
+    241,
+    241
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    21,
+    21
+   ],
+   "answered": [
+    296,
+    296
+   ],
+   "errors": [
+    0,
+    0
+   ]
+  },
+  "judge half": {
+   "questions": 296,
+   "read": [
+    296,
+    296
+   ],
+   "right": [
+    219,
+    221
+   ],
+   "served right": [
+    238,
+    241
+   ],
+   "wins": 3,
+   "losses": 1,
+   "unmarked wrong": [
+    23,
+    24
+   ],
+   "answered": [
+    292,
+    292
+   ],
+   "errors": [
+    0,
+    0
+   ],
+   "expected": 296
+  }
+ },
+ "wins": 5,
+ "losses": 3,
+ "sign_test_p": 0.7266,
+ "unmarked wrong": [
+  167,
+  167
+ ],
+ "answered": [
+  1896,
+  1896
+ ],
+ "unmarked wrong share": [
+  0.0881,
+  0.0881
+ ],
+ "served right": [
+  238,
+  241
+ ],
+ "every set whole": true,
+ "verdict": "kept, no accuracy gain claimed"
+}

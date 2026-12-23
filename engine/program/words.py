@@ -103,24 +103,24 @@ def _span_score(period, out: dict[str, float], score: float) -> None:
     out[coordinate(SLOT_PERIOD, PeriodSpan(kind, period.start, period.end).name)] = score
 
 
-def _numbers(low: str, out: dict[str, float]) -> None:
+def _numbers(low: str, out: dict[str, float], late: bool = False) -> None:
     """Numbers and times the question writes in digits. A date's digits and a year state no amount, and neither do
     zeros alone: "collections exceeding 100 million dollars ($000)" names thousands as its sheet's title does, and
     read as the amount 0 the question kept every line above 0 (FD-0453, 2026-12-04)."""
     taken = [match.span() for match in (*_DATE_FORMS.finditer(low), *_YEAR.finditer(low), *YEARS_FROM.finditer(low), *_year_runs(low))]
-    for match in _CLOCK_STATED.finditer(low):     # "6:30 pm": the time of day a cell writes 18:30
+    for match in _CLOCK_STATED.finditer(low) if late else ():     # "6:30 pm": the time of day a cell writes 18:30
         if any(start <= match.start() < end for start, end in taken):
             continue
         taken.append(match.span())
         hour = int(match.group(1)) % 12 + (12 if match.group(3) == "p" else 0)
         out[coordinate(SLOT_NUMBER, number_text(hour * 60 + int(match.group(2) or 0)))] = NUMBER_ALONE
-    clocks = list(taken)
+    clocks = list(taken) if late else []
     for match in _TIME_STATED.finditer(low):     # "35:00": a time, read as a sheet's time cells are
         if any(start <= match.start() < end for start, end in clocks):
             continue
         taken.append(match.span())
         out[coordinate(SLOT_NUMBER, number_text(duration_seconds(match.group(0))))] = NUMBER_ALONE
-    for match in _TENS_STATED.finditer(low):
+    for match in _TENS_STATED.finditer(low) if late else ():
         if any(start <= match.start() < end for start, end in taken):
             continue
         taken.append(match.span())
@@ -319,14 +319,22 @@ def _table_words(table_id: str, index: TableIndex, question_words: set[str], raw
         out[coordinate(SLOT_CONDITIONS, table_id, count)] = -EXTRA_CONDITION * max(0, count - asked) - UNREAD_CONDITION * max(0, asked - count)
 
 
-def read_question(question: str, catalog: Catalog, decoder: Decoder) -> Reading:
-    """The question's reading from its digits and the sheet's own words."""
+def restated(question: str) -> bool:
+    """Whether the late reading reads a number of the question another way than the stock reading does: a time by the
+    twelve-hour clock, or the ten numbers a two-digit ten begins (read_question's ``late``)."""
+    low = fold(question)
+    return _CLOCK_STATED.search(low) is not None or _TENS_STATED.search(low) is not None
+
+
+def read_question(question: str, catalog: Catalog, decoder: Decoder, late: bool = False) -> Reading:
+    """The question's reading from its digits and the sheet's own words. late: a clock time and a two-digit ten are
+    read as the late list reads them (_numbers); the stock reading keeps the digits as written."""
     low = fold(question)
     raw_words = _TOKEN.findall(low)
     question_words = set(raw_words)
     out: dict[str, float] = {coordinate(SLOT_SHOWN, TOGETHER, count): -SHOWN_MORE * (count - 1) for count in (2, 3)}
     _periods(low, out)
-    _numbers(low, out)
+    _numbers(low, out, late)
     _bands(low, out)
     periods = any(name.startswith(f"{SLOT_PERIOD}:") for name in out)
     numbers = any(name.startswith(f"{SLOT_NUMBER}:") for name in out)
@@ -336,4 +344,4 @@ def read_question(question: str, catalog: Catalog, decoder: Decoder) -> Reading:
     return Reading(out)
 
 
-__all__ = ["read_question"]
+__all__ = ["read_question", "restated"]

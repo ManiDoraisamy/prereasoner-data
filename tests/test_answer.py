@@ -495,10 +495,11 @@ def test_a_number_under_a_magnitude_is_read_at_its_size() -> None:
     assert magnitude_scores(held, {"g06": 0.9, NONE: 0.05}, {3, 6}) == {**held, number("1000"): 4.0, number("1"): 4.0, number("40000"): 0.3, number("40"): 0.3}, "the numbers it holds above zero, under a thousand, in each table's unit"
     # no table states a unit: the number at its full size and at each smaller unit of magnitude too (2026-12-22: "worth
     # more than 50 billion dollars" on net worths written in millions under the header "finalWorth" kept no line)
-    assert magnitude_scores(held, {"g06": 0.9, NONE: 0.05}) == {**held, number("1000000"): 4.0, number("1000"): 4.0, number("40000000"): 0.3, number("40000"): 0.3}
+    assert magnitude_scores(held, {"g06": 0.9, NONE: 0.05}, late=True) == {**held, number("1000000"): 4.0, number("1000"): 4.0, number("40000000"): 0.3, number("40000"): 0.3}
+    assert magnitude_scores(held, {"g06": 0.9, NONE: 0.05}) == {**held, number("1000000"): 4.0, number("40000000"): 0.3}, "the stock reading: full size alone"
     assert magnitude_scores(held, {"g06": 0.2, NONE: 0.7}) == held and magnitude_scores(held, None) == held, "no magnitude likelier than none"
-    assert magnitude_scores({number("3.5"): 2.0}, {"g09": 0.8, NONE: 0.1}) == {number("3.5"): 2.0, number("3500000000"): 2.0, number("3500000"): 2.0, number("3500"): 2.0}
-    assert magnitude_scores({number("50"): 2.0}, {"g09": 0.8, NONE: 0.1}, {0}) == {number("50"): 2.0, number("50000000000"): 2.0, number("50000000"): 2.0, number("50000"): 2.0}, "asked, and no table states one"
+    assert magnitude_scores({number("3.5"): 2.0}, {"g09": 0.8, NONE: 0.1}, late=True) == {number("3.5"): 2.0, number("3500000000"): 2.0, number("3500000"): 2.0, number("3500"): 2.0}
+    assert magnitude_scores({number("50"): 2.0}, {"g09": 0.8, NONE: 0.1}, {0}, late=True) == {number("50"): 2.0, number("50000000000"): 2.0, number("50000000"): 2.0, number("50000"): 2.0}, "asked, and no table states one"
     assert magnitude_scores({number("5"): 2.0}, {"g03": 0.8, NONE: 0.1}) == {number("5"): 2.0, number("5000"): 2.0}, "thousands hold no smaller unit"
     assert magnitude_scores({number("1"): 4.0, number("1000"): 9.0}, {"g03": 0.9, NONE: 0.05})[number("1000")] == 9.0, "a number the reading already holds keeps its score"
 
@@ -516,7 +517,7 @@ def test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in() 
     millions = {"g06": 0.9, NONE: 0.05}
     assert set(magnitude_scores({number("100"): 1.0}, millions, {3})) == {number("100"), number("100000")}, "thousands only"
     assert set(magnitude_scores({number("100"): 1.0}, millions, {0, 3})) == {number("100"), number("100000"), number("100000000")}
-    assert set(magnitude_scores({number("100"): 1.0}, millions)) == {number("100"), number("100000000"), number("100000")}, "no unit asked: full size, and each smaller unit"
+    assert set(magnitude_scores({number("100"): 1.0}, millions, late=True)) == {number("100"), number("100000000"), number("100000")}, "no unit asked: full size, and each smaller unit"
     assert set(magnitude_scores({number("2"): 1.0}, {"g12": 0.9, NONE: 0.05}, {6})) == {number("2"), number("2000000")}, "2 trillion in millions"
     rows = [["Fiscal Years 2020 to 2024 ($000)", "", ""], ["Source", "Fiscal Year 2023", "Fiscal Year 2024"],
             ["Retail Sales", 14884882.1, 14868951.78], ["Use", 1024292.19, 998305.9124], ["Cigarette", 273212.3389, 245525.7869]]
@@ -1324,7 +1325,9 @@ def _count_listed(question, rows, rule, name="People"):
     _use_fake_reader()
     prepared = _with_transport(FakeTransport(lambda *a: {}), lambda: prepare(_workbook(rows, name=name)))
     said = _with_transport(FakeTransport(rule), lambda: answer(question, prepared, RequestTables(prepared.catalog)))
-    return said, {line: rows[0][0] for line, rows in zip(said.listed_read_as, said.listed_rows) if len(rows) == 1 and len(rows[0]) == 1 and line.startswith("the number of lines on")}
+    # the late list where the choice was asked on it: a late form stands in it alone
+    lines, held = (said.late_read_as, said.late_rows) if said.late_asked else (said.listed_read_as, said.listed_rows)
+    return said, {line: rows[0][0] for line, rows in zip(lines, held) if len(rows) == 1 and len(rows[0]) == 1 and line.startswith("the number of lines on")}
 
 
 PEOPLE = [["Name", "Age", "Score", "Joined", "Seen"],
@@ -1425,13 +1428,79 @@ def test_one_comparison_word_reads_two_numbers_as_two_bounds() -> None:
     assert ends(listed, "where Age is above 60 and Score is above 240", "where Score is above 240 and Age is above 60") == [], listed
 
 
+def _two_lists(stock, late, bodies=None, evidence=True):
+    """The answer to a question of two bounds over PEOPLE with the choice answered per list: ``stock`` and ``late`` each
+    (a word of the option to pick or None for none, its probability). The late list is the one that holds the two
+    bounds as two conditions; ``evidence``: whether the compared call reads the bounds at all. bodies: each choice
+    call's state and question, as sent."""
+    import json
+    late_line = "where Age is above 60 and Score is above 240"
+    reads = {"form": "agg", "aggregate": "count", "comparison": ">", "answer_type": "count", "filter": [("Age", 0.5), ("Score", 0.45)]}
+    inner = _counting_rule(reads, _compared({"60": "above it", "240": "above it"} if evidence else {}))
+
+    def rule(name, question, state):
+        if name != "reading":
+            return inner(name, question, state)
+        if bodies is not None:
+            bodies.append(json.dumps([state, question], sort_keys=True))
+        needle, p = late if _option(question, late_line) is not None else stock
+        if needle is None:
+            return {NONE: p}
+        return {_option(question, needle): p, NONE: round(1.0 - p, 6)}
+    return _count_listed("how many people over 60 have a score above 240", PEOPLE, rule)[0]
+
+
+def test_a_decided_stock_answer_is_unmoved_by_late_evidence() -> None:
+    """Two lists, stock first (owner, 2026-12-23). Until then every form's candidates entered the one list the choice
+    was asked about, and the mark was fitted on the lists before them: on the keep gate of the forms a table's own
+    columns invite, 7 of 10 harmful events were another candidate picked on a changed list (four of them in place of
+    a right answer already shown as correct) and 2 a mark moved on a program the forms did not change (beat-frontier
+    REVIEW2). The stock list is asked first and a decided answer stands: the same answer, reading, mark, kind, list
+    and probabilities as with no late evidence, whatever the late choice says, and the stock choice's body holds no
+    late candidate. Negative: an undecided stock answer is where the late list is read (the next test)."""
+    above = "where Score is above Age"
+    with_bodies, without_bodies = [], []
+    plain = _two_lists((above, 0.95), (None, 0.9), without_bodies, evidence=False)
+    assert plain.kind == ANSWERED and not plain.late, (plain.kind, plain.mark)
+    moved = _two_lists((above, 0.95), ("where Age is above 60 and Score is above 240", 0.99), with_bodies)
+    assert moved.late_asked and not moved.late, "the choice was asked on the late list, and the stock answer stands"
+    stock_body = [body for body in with_bodies if "where Age is above 60 and Score is above 240" not in body]
+    assert len(with_bodies) == 2 and len(stock_body) == 1 and stock_body[0] in without_bodies, "the stock choice's body is the one sent with no late evidence"
+    for field in ("kind", "program", "rows", "read_as", "mass", "mark", "sure", "pick", "runner_up", "listed_read_as", "listed_rows", "listed_answers", "probabilities"):
+        assert getattr(moved, field) == getattr(plain, field), field
+    assert "where Age is above 60 and Score is above 240" not in " ".join(moved.listed_read_as), "no late candidate in the stock list"
+
+
+def test_a_late_answer_is_taken_only_after_an_undecided_stock_choice() -> None:
+    """The late answer is served, with its own mark, only where the stock choice did not decide and the late choice
+    decides on another program. Each other case keeps the stock answer, its mark and the retry it owes: a late choice
+    that decides nothing (its pick under none: the keep gate lost a right answer to the largest of tiny probabilities,
+    and a very likely wrong answer its retry to a late mark that only rose to likely wrong), and a late choice that
+    decides on the stock answer's own program, where the stock mark stands (a mark crossed a cut on an unchanged
+    program ten times on the gate's public sets)."""
+    both = "where Age is above 60 and Score is above 240"
+    above = "where Score is above Age"
+    taken = _two_lists((None, 0.9), (both, 0.99))
+    assert taken.late and taken.kind == ANSWERED and taken.rows == ((2,),) and taken.read_as.endswith(both), (taken.kind, taken.read_as)
+    assert both in " ".join(taken.listed_read_as), "the served list is the late one"
+    stock = _two_lists((None, 0.9), (None, 0.9), evidence=False)
+    assert stock.kind == ERRED and not stock.late
+    for late in ((None, 0.9), (both, 0.05)):     # the late choice says none; its pick is the largest of tiny probabilities
+        kept = _two_lists((None, 0.9), late)
+        assert kept.late_asked and not kept.late and kept.kind == ERRED and kept.mark == stock.mark and kept.rows == stock.rows, late
+    warned = _two_lists((above, 0.5), (above, 0.99))     # the late list decides on the stock pick's own program
+    alone = _two_lists((above, 0.5), (None, 0.9), evidence=False)
+    assert alone.kind != ANSWERED, alone.mark
+    assert warned.late_asked and not warned.late and warned.mark == alone.mark and warned.kind == alone.kind and warned.program == alone.program
+
+
 def test_a_number_with_an_s_glued_on_is_the_ten_numbers_it_begins() -> None:
     """2026-12-22: "how many patients are in their 50s" counted the patients aged 50 (25 where 374 is right): the word
     reader read the number 50 alone. A two-digit number ending in 0 with an s glued on states both ends of the ten
     numbers it begins, and the range question (order call) reads the range between them. Negative: a year written so
     is a period and states no amount, and a plain number states itself alone."""
     from engine.program.words import _numbers, _periods
-    read = lambda text: {name.split(":", 1)[1] for name in (lambda out: (_numbers(text, out), out)[1])({})}     # noqa: E731
+    read = lambda text: {name.split(":", 1)[1] for name in (lambda out: (_numbers(text, out, True), out)[1])({})}     # noqa: E731
     assert read("how many patients are in their 50s") == {"50", "59"} and read("customers in their 40's") == {"40", "49"}
     assert read("how many of the 50 students passed") == {"50"} and read("a score of 50 seconds") == {"50"}
     assert read("songs from the 1970s") == set(), "a year: a period"
@@ -1450,7 +1519,7 @@ def test_a_time_by_the_twelve_hour_clock_is_the_time_a_cell_writes() -> None:
     279 is right). A time with am or pm is the hour and minutes a time cell writes (18:00), which a column of times
     reads as 18 * 60 (semantics.duration_seconds). Negative: a number with no am or pm is its amount."""
     from engine.program.words import _numbers
-    read = lambda text: {name.split(":", 1)[1] for name in (lambda out: (_numbers(text, out), out)[1])({})}     # noqa: E731
+    read = lambda text: {name.split(":", 1)[1] for name in (lambda out: (_numbers(text, out, True), out)[1])({})}     # noqa: E731
     assert read("sales made after 6 pm") == {"1080"} and read("before 6:30 p.m.") == {"1110"} and read("by 11am") == {"660"}
     assert read("at 12 am") == {"0"} and read("at 12pm") == {"720"} and read("after 6:00PM".lower()) == {"1080"}
     assert read("more than 6 pms") == {"6"} and read("over 6 sales") == {"6"} and read("13 pm") == {"13"}, "no clock time"
@@ -2256,7 +2325,8 @@ TESTS = [
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
     test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_fresh_grader_reads_a_month_alone_in_the_year_the_question_fixes, test_the_fresh_grader_names_months_in_english_wherever_it_runs, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_columns_value_that_stands_for_its_others_is_read_once_at_the_workbooks_loading, test_a_line_of_rates_headed_by_its_own_column_is_asked_and_set_apart, test_every_column_is_asked_its_groups_and_one_request_once, test_a_stated_summary_leaves_the_reading_request_of_a_question_naming_another_value_as_it_was, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_the_order_call_reads_an_order_stated_for_ties, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_a_question_naming_five_values_reads_them_as_one_set, test_choice_record_lists_each_candidate_with_its_answer_and_none,
-    test_the_request_body_is_sorted_and_hashable, test_one_comparison_word_reads_two_numbers_as_two_bounds, test_a_number_that_looks_like_a_year_is_an_amount_where_the_question_compares_with_it,
+    test_the_request_body_is_sorted_and_hashable, test_one_comparison_word_reads_two_numbers_as_two_bounds, test_a_decided_stock_answer_is_unmoved_by_late_evidence,
+    test_a_late_answer_is_taken_only_after_an_undecided_stock_choice, test_a_number_that_looks_like_a_year_is_an_amount_where_the_question_compares_with_it,
     test_a_number_with_an_s_glued_on_is_the_ten_numbers_it_begins,
          test_a_time_by_the_twelve_hour_clock_is_the_time_a_cell_writes, test_days_of_the_week_are_a_period_of_any_week,
          test_a_part_of_a_text_is_a_condition_the_question_states,

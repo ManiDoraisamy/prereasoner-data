@@ -5,6 +5,47 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## Two lists: the stock list is asked first, a late form answers only what it left undecided (2026-12-23)
+
+The forms a table's own columns invite (the entry below) were shipped on the owner's word over a keep gate that read
+not kept: 8 won, 5 lost, unmarked wrong 166 to 167, the judge half as served 241 to 238. The owner ordered the cause
+found and fixed (2026-12-23) and, shown the design, said "Yes, build it" and then "Land the two lists".
+
+The cause (the review of the gate's ten harmful events, counts only): every form put its candidates into the one list
+of fifty that one choice call judges, and the mark was fitted on the lists before them. Seven events were another
+candidate picked on a changed list, four of them in place of a right answer already shown as correct; two were a mark
+moved on a program no form changed; three a retry no longer owed. A form's evidence firing does not mean the question
+needs its candidate, and once it fires the whole list is judged again.
+
+The decision: `engine/program/answer.py` builds two lists inside the one selection.
+
+- The stock list is built from the stock reading by the decoder without the late forms, and the choice is asked on it.
+  No late form and no late evidence changes its programs, their order, the choice's body, the answer or its mark.
+- The late list is built beside it from the late reading with the late forms. Where its choice body is another, the
+  choice is asked on it too, in the same round: no answer waits longer.
+- The late answer is served, with its own mark, only where the stock answer is not decided (not likely or very likely
+  correct) and the late answer is, on another program. Otherwise the stock answer, its mark and the retry it owes
+  stand.
+
+What is late: every form of the entry below. In the decoder a late form's site reads `_Search.late`
+(`Decoder.decode(late=True)`); the weekday, part and compared calls' answers and a stated number at each smaller unit
+join only the late reading (`closed.fused_reading(late=True)`); a clock time and a two-digit ten are read only by the
+late word reading (`words.read_question(late=True)`), which then has its own reading call. The compiler's record rule
+(`_stray_key_lines`) is a correction of the stock engine and stays stock. A form becomes stock only by passing the keep
+gate as a stock change.
+
+This is one path with two stages, not a second selection: one decoder, verifier, choice record and `choose_answer`,
+no setting, and `TableQuery.select_query` still the one caller. One choice call cannot both keep the stock
+probabilities and admit new options, so the stages cannot be one list.
+
+Cost: a second decode of each question (a program both lists hold is run once), and a second choice call where the
+lists differ, beside the first. Measured in `spider/results/RESULTS.md`.
+
+Not decided here: a higher cut for late answers (a confident wrong late answer after a stock "none" is still shown as
+likely correct; a cut is a promotion of `engine/data/mark.json` and the owner's to approve), and the corrections of
+the stock engine the forms had made by overriding decided answers (a versus by averages, two bounds as one range, a
+year no cell writes), each to pass the gate as a stock change.
+
 ## Questions a table's own columns invite: each number's comparison, open ranges, two groups compared, negations, tens, clock times, days of the week, a text's part, a group's share, the earliest date (2026-12-23)
 
 The owner's order (2026-12-22): do not run the suites while questions like "customers from US" fail; take each
