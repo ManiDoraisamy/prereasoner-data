@@ -87,7 +87,7 @@ The project is open source so this vocabulary can grow the way the periodic tabl
 Each step below makes one more part of the reasoning interpretable. Under each step is its accuracy on 500 HiTab
 test questions, asked of real report tables from Statistics Canada and the US National Science Foundation.
 
-### 1. LLM black box
+### 1. Black box on GPU farm
 
 **Claude Opus 5.5: 78.0% right**
 
@@ -96,7 +96,7 @@ Paris, Lyon and London, with sales in euros and pounds, picks which ones are in 
 at the rate it learned in training. You can't see which rows it counted or which exchange rate it used, so you have
 to trust that it knows.
 
-### 2. Interpretable query (Option 1)
+### 2. Interpretable query on CPU
 
 **84.2% right**
 
@@ -107,7 +107,7 @@ build the query from those picks, so the SQL shows you how your English was unde
 This is Option 1. It runs in production and it is the default: `VECTORS=gemini-embedding-2`. Gemini Embedding 2
 supplies the text embeddings, so the engine runs no model of its own and needs no GPU.
 
-### 3. Interpretable data type (Option 2)
+### 3. Interpretable datatype on GPU
 
 **84.2% right**
 
@@ -119,7 +119,7 @@ Each step is a sheet you can open: enriched, exchange rates, filtered and calcul
 This is Option 2: `VECTORS=bge-m3`. The engine runs the bge-m3 embedding model and our column-typing model on your
 own CPU or GPU. Their model files are not published yet.
 
-### 4. Interpretable logic (planned)
+### 4. Interpretable logic on GPU
 
 Even with readable data types, the Decisions API still picks the SUM, the filter and the join. Next, our named
 dimension engine picks them too. Data types, joins, filters and functions like SUM and AVERAGE all become named
