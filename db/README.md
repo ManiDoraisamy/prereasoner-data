@@ -158,12 +158,21 @@ better city coverage.
 python db/sync/sync_entity.py --qid Q6256 --label country --max 1000   # bulk one type
 python db/sync/sync_entity.py --qid Q515 --label city --lazy "Kyoto"   # one entity for a maintainer
 python -m db.sync.sync_counties --apply                                  # every US county into "administrative territorial entity"
+python -m db.sync.sync_states --apply                                    # each covered country's divisions the states table lacks
 ```
 
 These commands are sync/maintenance tools. They are never imported by the serving request
 path. After a per-type sync, rebuild `words` and any qid projections that depend on it before
 serving the new snapshot. A bulk `sync_entity` run of the administrative territorial entity type
 writes its own sample of the class again: run `sync_counties --apply` after it.
+
+`sync_states` reads Wikidata's present divisions of each country `public.admin` already holds
+divisions of, and adds the ones the table lacks to `public.admin`, `knowledgebase."States"`,
+`knowledgebase."u_s_state"` and `knowledgebase."words"` (one word each, the division's name) in one
+transaction; without `--apply` it prints what it would add and writes nothing. Serving matches cells
+against the word bundle (`engine/data/kb_words/`), so a division it adds is read only after the bundle
+is built on the new words and promoted (`training/kb_tables`: `export`, `vectors grow`, `vectors
+assemble`, `calibrate`, `promote`).
 
 ### Source-owned reference sync
 

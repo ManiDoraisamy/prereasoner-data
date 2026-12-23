@@ -640,7 +640,9 @@ coverage/abstention outcome; synchronization and release activation are offline 
 `engine/kb_columns.py` decides both, by meaning, through the bundle's vector source (`engine/program/stock.py`:
 Gemini Embedding 2 under Option 1, bge-m3 under Option 2); no key, word list or exact lookup decides a join. Option 1's
 bundle holds no typed column head: each column that can name entities is typed by one closed Decisions question a
-table (`KbColumns.named`), and the cell check below is the same. The head described next is Option 2's. A column joins knowledgebase table T
+table (`KbColumns.named`) and listed the named type's table, then those of the types under it in the knowledgebase's
+own order (`KbColumns.listed`; `kb_words/words.json` `under`: a State column of 'VIC' is an administrative territorial
+entity to the API, and the states' table lies under that type), and the cell check below is the same. The head described next is Option 2's. A column joins knowledgebase table T
 only when two checks pass:
 
 1. **Named dimensions.** The typed column head (`engine/data/kb_table_head.npz`, its types, thresholds, order and
@@ -673,8 +675,10 @@ adds is right 95% of the time, `training/kb_tables/calibrate.py`). A cell that m
 the Decisions API: a closed choice among its five nearest entities of T (by canonical name) and none, taken at a
 probability of 0.8 or more (`decide_columns`, every column of a stage at once). It asks whether the cell IS one of
 them, beside a draw of twelve of the column's values: asked which state 'Middlesex County, Massachusetts' was, it named the state the county lies in. The word's own surface then names the knowledgebase rows
-(`engine/entities.py`, `engine/knowledge_query.py`), so "Inde" reaches India and "Pariss" Paris. Each (table, cell)
-is computed once a process. The typing record of every column read (named by the head or by the Decisions API, the
+(`engine/entities.py`, `engine/knowledge_query.py`), so "Inde" reaches India and "Pariss" Paris. A (table, cell)'s
+nearest words are computed once a process; the API's choice for a cell is kept for the column's values it was shown
+beside (`column_context`, one draw a column) and shared by a column of those values alone, so no sheet decides
+another's cell ('WA' among VIC, NSW and QLD is Western Australia, among CA, TX and NY Washington). The typing record of every column read (named by the head or by the Decisions API, the
 share of its cells matched, whether it joined) reaches the response's `typing`.
 
 **Datatypes, in SQL's terms.** A cell's primitive type is an SQL type (`sql_type`: INTEGER, NUMERIC, DATE,

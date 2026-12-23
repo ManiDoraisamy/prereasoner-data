@@ -657,11 +657,13 @@ async function retryTurn(index){
   if(convId()!==cid)return;                                   // another chat is open by now
   const now=shared.revisedTurn(was,retried), at=CHAT.findIndex(t=>t.key===key);
   if(at>=0){ const t=CHAT[at]; t.retrying=false; t.reply=now.reply; t.check=now.check;
-    if(now.replaced){ if(retried.analysis&&retried.analysis.slug)t.analysis=Object.assign({},retried.analysis);
+    if(now.replaced){ if(now.withdrawn)t.analysis=null;
+      else if(retried.analysis&&retried.analysis.slug)t.analysis=Object.assign({},retried.analysis);
       t.asks=shared.renderAsks(retried.calls.map(c=>c.read_as||c.question),t.q); }
     t.html=archivedTurnHtml(t,at); }
   else if(TURN_KEY===key&&SETTLED){ RETRYING=false; CHECK=now.check;
-    if(now.replaced){ REVISED=true; CONV=REPLY=now.reply; CALLS=retried.calls; } }
+    if(now.replaced){ REVISED=true; CONV=REPLY=now.reply; CALLS=retried.calls; }
+    if(now.withdrawn) withdrawReading(); }
   else return;                                                // the turn is gone
   if(now.replaced){ REVISIONS.push({q:q,was:was.reply,now:now.reply}); HISTORY=revisedTranscript(HISTORY);
     try{ sessionStorage.setItem('pr_orch_history', JSON.stringify(HISTORY)); }catch(_){} }
@@ -1296,6 +1298,16 @@ function dropStale(){
   if(!BOOK.some(s=>s.stale))return;
   BOOK=BOOK.filter(s=>!s.stale);
   if(!BOOK.some(s=>s.id===ACTIVE)) ACTIVE=BOOK.length?BOOK[0].id:null;
+}
+// The live turn's retry found that the sheet cannot answer the question (turn-renderer.js revisedTurn: withdrawn). The
+// first reading's steps and result are then no answer's and leave the workbook with it: a filter step that kept one
+// row and a result of 1 stood beside "The spreadsheet does not include a country column" (2026-12-22). The
+// person's own sheets and saved reference data stay.
+function withdrawReading(){
+  BOOK=BOOK.filter(s=>s.cls==='input'||s.cls==='master');
+  VIEWS=[]; J=null; EXEC=null; TURN_ANALYSIS=null; STATUS='Done';
+  if(!BOOK.some(s=>s.id===ACTIVE)) ACTIVE=BOOK.length?BOOK[0].id:null;
+  paint();
 }
 function appendView(v,execution=null,executionKey=null){
   v=RESULT_WIRE.table(v);

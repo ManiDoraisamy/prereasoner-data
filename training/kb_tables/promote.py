@@ -63,6 +63,11 @@ def words_problems(words_dir: Path) -> list[str]:
     for table in words["tables"]:
         if table not in words.get("floors", {}):
             problems.append(f"{table!r} has no floor (training.kb_tables.calibrate)")
+    types = set(words.get("types", {}))
+    if "under" not in words:
+        problems.append("the words hold no order between their types (training.kb_tables.vectors assemble: under)")
+    elif not set(words["under"]) <= types or any(not set(lower) <= types for lower in words["under"].values()):
+        problems.append("the order between the types names a type no column is named as")
     return problems
 
 

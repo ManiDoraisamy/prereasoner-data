@@ -6,7 +6,11 @@ A column joins knowledgebase table T when both of two checks pass:
 
 1. The column's type. Where the bundle holds no typed column head (the Gemini Embedding 2 bundle: no model of the
    engine's own), the Decisions API names every column's type among every type with a table (kb_words/words.json
-   ``types``) and none (``KbColumns.named``, ``decide_types``), and the column is listed that type's table. Where it
+   ``types``) and none (``KbColumns.named``, ``decide_types``), and the column is listed that type's table, then the
+   tables of the types under it (``KbColumns.listed``; the order is the knowledgebase's own, kb_words/words.json
+   ``under``), the likelier by the API first: for a table under the named type the check is the named type over it,
+   as the head's is. A State column of 'VIC' or 'Bayern' is named an administrative territorial entity, whose table
+   holds no state; U.S. state, whose table holds eight countries' states, lies under it (2026-12-22). Where it
    holds the head (the bge-m3 bundle), named dimensions: the typed column head, one sigmoid per user-defined type of the knowledgebase (54: city, country,
    U.S. state, human, politician, business, sports team ...; engine/data/kb_table_head.npz, its types, thresholds,
    order and tables in kb_table_head.json; training/kb_tables), reads the column's header and a sample of its cells as
@@ -21,7 +25,8 @@ A column joins knowledgebase table T when both of two checks pass:
    its fallback where it is unsure: a column it lists no table for but leans to (``leans``: a type with a table at a
    sigmoid of LIKELY or more, under the type's cut, more likely than not and short of the precision it fires at) is
    asked of the API, which names the column's type among every type with a table and none (``decide_types``); the
-   column is listed that type's table when the API names one the head leans to, the two readers agreeing. Over the
+   column is listed that type's table, and those of the types under it by the head's sigmoids (``listed``), when the
+   API names one the head leans to, the two readers agreeing. Over the
    frozen test columns (regress/sets/kb_types, the API's recorded answers) this names 8 more right and 1 wrong with the
    head in production, where the API's type taken on every column the head lists no table for names 12 more right and
    13 wrong (spider/results/RESULTS.md, 2026-12-08). A column the head neither lists nor leans on joins nothing, and no
@@ -82,6 +87,7 @@ SEARCH_WORDS = 24          # a cell's nearest words its OPTIONS entities are dra
 DECIDE_FLOOR = 0.8         # the probability its choice must reach (decisions_cells_eval, 2026-11-30)
 DECIDE_BATCH = 30          # cells one Decisions call asks about
 CONTEXT_CELLS = 12         # the column's values a Decisions call is shown beside the cells it asks about
+CELL_CONTEXTS = 8          # the columns' contexts a process keeps a cell's Decisions choices for, the latest ones
 SPLIT_LEAST = 3            # distinct cells a written form must hold for the column to be read by that form's parts
 SPLIT_FORMS = 4            # the written forms of a column read for a split, the most cells first
 KEY_SHARE = 0.9            # the share of a surrogate key's cells that are codes
@@ -224,10 +230,13 @@ def field_types(reader, fields: list[tuple[str, list, bool]]) -> list[dict]:
     """Each composite field's type, read on the field's distinct values, for each (header, values, read): ``currency``
     (the knowledgebase's currencies) when every value is a currency symbol; else their SQL type (``sql_type_shares``; a
     column of INTEGER and NUMERIC values is NUMERIC, of DATE and TIMESTAMP values TIMESTAMP, as SQL widens it) when none
-    is TEXT; else, for a field ``read`` for a knowledgebase type, the type (table) the head names for its values, with
-    the share of them that are its words (``shares``), or TEXT when the head names none; TEXT for a field not ``read``
-    (a form's head field, whose entity is its column's own table's: ``read_split``). The head reads every field asked of
-    it in one batch, and their shares are read together."""
+    is TEXT; else, for a field ``read`` for a knowledgebase type, the first of the tables listed for its values
+    (``listings``) of which CELL_SHARE of them are words, with that share, as a whole column joins one
+    (``join_columns``), else its likeliest with its share, or TEXT when none is listed; TEXT for a field not ``read``
+    (a form's head field, whose entity is its column's own table's: ``read_split``). Every field asked is listed in one
+    batch, and their shares are read together. Read on its likeliest table alone, the state field of 'Geelong, VIC'
+    (an administrative territorial entity to the Decisions API, whose table holds no state) was no type, the cell no
+    row, and a City column so written joined nothing; 'Austin, TX' joined as the city's own alias (2026-12-22)."""
     out, asked = [], []
     for header, values, read in fields:
         distinct = sorted({value for value in values if value})
@@ -244,10 +253,10 @@ def field_types(reader, fields: list[tuple[str, list, bool]]) -> list[dict]:
         out.append({"type": "TEXT"})
         if read:
             asked.append((len(out) - 1, header, distinct))
-    named = reader.tables([(header, distinct) for _at, header, distinct in asked])
-    found = [(at, distinct, table) for (at, _header, distinct), (table, _score) in zip(asked, named) if table is not None]
-    for (at, _distinct, table), share in zip(found, reader.shares([(distinct, table) for _at, distinct, table in found])):
-        out[at] = {"type": table, "share": round(share, 4)}
+    columns = [(header, distinct) for _at, header, distinct in asked]
+    listed = {i: found for i, found in enumerate(reader.listings(columns) if columns else ()) if found}
+    for i, (table, _score, share) in sorted(join_columns(reader, columns, listed, {}).items()):
+        out[asked[i][0]] = {"type": table, "share": round(share, 4)}
     return out
 
 
@@ -304,6 +313,12 @@ def check_sample(cells) -> list[str]:
     return random.Random(seed).sample(distinct, min(CHECK_CELLS, len(distinct)))
 
 
+def column_context(cells) -> tuple[str, ...]:
+    """The values of a column a Decisions call about its cells is shown beside them: the first CONTEXT_CELLS of the
+    column's seeded draw (``check_sample``), the same whichever of its cells a call asks about."""
+    return tuple(check_sample(cells)[:CONTEXT_CELLS])
+
+
 class KbColumns:
     """The head and the knowledgebase's word vectors, loaded once a process (kb_columns). The vectors stay int8 in
     memory, one contiguous block of rows a table (a surface of two tables, 'Georgia', is a row of each), and are read
@@ -327,8 +342,9 @@ class KbColumns:
             self.under: dict[str, list[str]] = {t: list(meta["hierarchy"].get(t, ())) for t in self.types}
             self.table_of: dict[str, str] = dict(meta["tables"])      # a type -> the knowledgebase table of its words
         else:
-            self.types, self.under = [], {}
+            self.types = []
             self.table_of = dict(words["types"])                       # a type with a table -> that table
+            self.under = {t: [u for u in words.get("under", {}).get(t, ()) if u in self.table_of] for t in self.table_of}
         q = np.load(data / WORDS.name / "vectors.npy", allow_pickle=False)
         scale = np.load(data / WORDS.name / "scale.npy", allow_pickle=False).astype(np.float32)
         surfaces, canonicals = words["surfaces"], words["canonicals"]
@@ -339,7 +355,7 @@ class KbColumns:
         self.keys: dict[str, list[str]] = {table: words["norms"][start:end] for table, (start, end) in words["tables"].items()}
         self._row_of: dict[str, dict[str, int]] = {}                # table -> {surface: its row}, read on first use
         self._memo: OrderedDict = OrderedDict()        # (table, cell) -> its OPTIONS nearest words
-        self._chosen: OrderedDict = OrderedDict()      # (table, cell) -> the Decisions API's word, or None
+        self._chosen: OrderedDict = OrderedDict()      # (table, cell) -> {a column's context: the Decisions API's word, or None}
         self._scored: OrderedDict = OrderedDict()      # a column's text -> its types' sigmoids
         self._typed: OrderedDict = OrderedDict()       # (a table's name, its columns' texts) -> the Decisions API's tables for them
         self._memo_lock = threading.Lock()
@@ -410,32 +426,56 @@ class KbColumns:
                  if t in self.table_of and LIKELY <= score < self.thresholds[self.types.index(t)]}
                 for row in self.scores(header_cells)]
 
-    def tables(self, header_cells: list[tuple[str, list]]) -> list[tuple[str | None, float]]:
-        """For each (header, cells): its likeliest knowledgebase table (``candidates``; with no head the Decisions API's,
-        ``named``), or (None, 0.0)."""
-        if not self.head:
-            return [(table, 1.0) if table else (None, 0.0) for table in self.named("", header_cells)]
-        return [found[0] if found else (None, 0.0) for found in self.candidates(header_cells)]
+    def listings(self, header_cells: list[tuple[str, list]]) -> list[list[tuple[str, float]]]:
+        """For each (header, cells) read on its own, as a composite cell's field is (``field_types``): the tables it may
+        be, the likeliest first. With the head, its likeliest table alone (``candidates``); with none, the table of the
+        type the Decisions API names for it, then those of the types under it (``named``)."""
+        if self.head:
+            return [found[:1] for found in self.candidates(header_cells)]
+        return self.named("", header_cells)
 
-    def named(self, table_name: str, header_cells: list[tuple[str, list]]) -> list[str | None]:
-        """For each (header, cells): the knowledgebase table of the type the Decisions API names for it among every type
-        with a table and none (``decide_types``), or None. A table's columns are asked together and their answers kept
-        once a process by the table's name and every column's text (SCORED_TEXTS tables at most), so a table reads the
-        same whichever request asks first; a call left unanswered is not kept, so a later request asks again."""
+    def tables(self, header_cells: list[tuple[str, list]]) -> list[tuple[str | None, float]]:
+        """For each (header, cells): its likeliest knowledgebase table (``listings``), or (None, 0.0)."""
+        return [found[0] if found else (None, 0.0) for found in self.listings(header_cells)]
+
+    def listed(self, kind: str, scores: dict[str, float]) -> list[tuple[str, float]]:
+        """The knowledgebase tables a column of the type ``kind`` may join, the likeliest first, each with its type's
+        score (``scores``: the Decisions API's probability of each type, or the head's sigmoids): the type's own table,
+        then those of the types under it (``under``), the higher score first, CANDIDATE_TABLES at most. A table under
+        the type holds things of the type, so the type is the check for it too, and the column's cells decide between
+        them (``join_columns``): a State column of 'VIC' is an administrative territorial entity to the API, that
+        type's table holds no state, and U.S. state lies under it. An Australian entry list's State column joined
+        nothing so, and "customers from US" found no country to read (2026-12-22)."""
+        order = [kind] + sorted((u for u in self.under.get(kind, ()) if u in self.table_of),
+                                key=lambda t: (-scores.get(t, 0.0), t))
+        seen, tables = set(), []
+        for t in order:
+            if self.table_of[t] not in seen:
+                seen.add(self.table_of[t])
+                tables.append((self.table_of[t], float(scores.get(t, 0.0))))
+        return tables[:CANDIDATE_TABLES]
+
+    def named(self, table_name: str, header_cells: list[tuple[str, list]]) -> list[list[tuple[str, float]]]:
+        """For each (header, cells): the knowledgebase tables it may join by the type the Decisions API names for it
+        among every type with a table and none (``decide_types``, ``named_type``), the likeliest first, each with the
+        API's probability of its type (``listed``: the named type's table, then those of the types under it); none
+        where the API names none. A table's columns are asked together and their answers kept once a process by the
+        table's name and every column's text (SCORED_TEXTS tables at most), so a table reads the same whichever request
+        asks first; a call left unanswered is not kept, so a later request asks again."""
         key = (str(table_name), tuple(typing_text(header, cells) for header, cells in header_cells))
         with self._memo_lock:
             known = self._typed.get(key)
         if known is None:
             from engine import llm
             before = llm.unanswered()
-            kinds = decide_types(str(table_name), list(header_cells), sorted(self.table_of))
-            known = [self.table_of[kind] if kind else None for kind in kinds]
+            answers = decide_types(str(table_name), list(header_cells), sorted(self.table_of))
+            known = [self.listed(kind, scores) if kind else [] for scores in answers for kind in (named_type(scores),)]
             if llm.unanswered() == before:
                 with self._memo_lock:
                     self._typed[key] = known
                     while len(self._typed) > SCORED_TEXTS:
                         self._typed.popitem(last=False)
-        return list(known)
+        return [list(found) for found in known]
 
     def _top(self, cells: list[str], table: str) -> dict[str, list[tuple[str, str, float]]]:
         """Each cell's nearest words of ``table`` by meaning, nearest first, one a canonical name (the nearest of its
@@ -498,41 +538,55 @@ class KbColumns:
         (``decide_columns``), as that entity's nearest surface and its cosine. {cell: (surface, cosine)}."""
         return self.matches([(cells, table)])[0]
 
-    def matches(self, columns: list[tuple[list, str]]) -> list[dict[str, tuple[str, float]]]:
+    def matches(self, columns: list[tuple[list, str]], contexts: list | None = None) -> list[dict[str, tuple[str, float]]]:
         """``match`` for each (cells, table), the Decisions API asked about every column's unmatched cells at once
         (``decide_columns``): each call is the one ``match`` makes for its column, and the calls run side by side
-        rather than a column at a time. A cell an earlier column of the round asks about is not asked again for a later
-        one, as a column at a time it was answered before the later one was read. A hospital report's tab of 354
-        columns asked about 28 typed columns' cells, one column after another, at every table a column was read on
-        (fresh dev's FD-0278, 2026-12-10)."""
+        rather than a column at a time. A hospital report's tab of 354 columns asked about 28 typed columns' cells, one
+        column after another, at every table a column was read on (fresh dev's FD-0278, 2026-12-10).
+
+        The API reads a cell beside its column's other values (``contexts``: each column's, by default its own
+        ``column_context``), and its choice is kept for those values and shared by them alone: 'WA' among VIC, NSW and
+        QLD is Western Australia, among CA, TX and NY it is Washington. Kept by the table and the cell alone, the first
+        sheet a process read decided the cell for every later one, whoever's it was: a list of American customers read
+        after an Australian one had its 'WA' lines counted as Australia's (2026-12-22). A column read again (its
+        share, then its cells) finds its own choices; two columns of a round that hold the same values ask once, and
+        two that do not ask each for itself."""
         held, jobs, pending = [], [], set()
-        for cells, table in columns:
+        for (cells, table), context in zip(columns, contexts if contexts is not None else [None] * len(columns)):
             cells = [cell for cell in dict.fromkeys(str(c).strip() for c in cells) if cell]
+            context = column_context(cells) if context is None else tuple(context)
             found = self.nearest(cells, table)
             rest = [cell for cell in cells if cell not in found]
             top = self._top(rest, table) if rest else {}
             with self._memo_lock:
-                asked = {cell: self._chosen[(table, cell)] for cell in rest if (table, cell) in self._chosen}
-            unasked = [cell for cell in rest if cell not in asked and (table, cell) not in pending and top[cell]]
+                asked = {cell: self._chosen[(table, cell)][context] for cell in rest
+                         if context in self._chosen.get((table, cell), ())}
+            unasked = [cell for cell in rest if cell not in asked and (table, cell, context) not in pending and top[cell]]
             if unasked:
-                pending.update((table, cell) for cell in unasked)
-                jobs.append((table, {cell: [name for _surface, name, _sim in top[cell]] for cell in unasked},
-                             check_sample(cells)[:CONTEXT_CELLS]))
-            held.append((table, rest, found, top, asked))
+                pending.update((table, cell, context) for cell in unasked)
+                jobs.append((table, {cell: [name for _surface, name, _sim in top[cell]] for cell in unasked}, context))
+            held.append((table, rest, found, top, asked, context))
         answered = {}
         if jobs:
             from engine import request_timing
             with request_timing.span("kb_cell_decisions"):
                 answers = decide_columns(jobs)
-            answered = {(table, cell): surface for (table, _options, _context), chosen in zip(jobs, answers)
+            answered = {(table, cell, context): surface for (table, _options, context), chosen in zip(jobs, answers)
                         for cell, surface in chosen.items()}
-            with self._memo_lock:
-                self._chosen.update(answered)
-                while len(self._chosen) > MEMO_CELLS:
-                    self._chosen.popitem(last=False)
         out = []
-        for table, rest, found, top, asked in held:
-            asked.update({cell: answered[(table, cell)] for cell in rest if (table, cell) in answered})
+        with self._memo_lock:
+            for table, rest, _found, _top, asked, context in held:
+                for cell in rest:
+                    if cell not in asked and (table, cell, context) in answered:
+                        asked[cell] = answered[(table, cell, context)]
+                        kept = self._chosen.setdefault((table, cell), {})
+                        kept[context] = asked[cell]
+                        self._chosen.move_to_end((table, cell))
+                        while len(kept) > CELL_CONTEXTS:
+                            del kept[next(iter(kept))]
+            while len(self._chosen) > MEMO_CELLS:
+                self._chosen.popitem(last=False)
+        for _table, _rest, found, top, asked, _context in held:
             for cell, name in asked.items():
                 if name is not None:
                     found[cell] = next((surface, sim) for surface, canonical, sim in top[cell] if canonical == name)
@@ -548,23 +602,37 @@ class KbColumns:
         reads are encoded for all the columns at once (``_encode_cells``), in full batches rather than a column's few
         at a time, and the Decisions API is asked about them for all the columns at once (``matches``)."""
         samples = [check_sample(cells) for cells, _table in columns]
+        contexts = [tuple(sample[:CONTEXT_CELLS]) for sample in samples]          # each column's own (column_context)
         self._encode_cells([(table, cell) for sample, (_cells, table) in zip(samples, columns) for cell in sample[:CHECK_FIRST]])
         read = [i for i, sample in enumerate(samples) if sample]
         found = [0.0] * len(columns)
-        for i, matched in zip(read, self.matches([(samples[i][:CHECK_FIRST], columns[i][1]) for i in read])):
+        for i, matched in zip(read, self.matches([(samples[i][:CHECK_FIRST], columns[i][1]) for i in read],
+                                                 [contexts[i] for i in read])):
             found[i] = len(matched) / len(samples[i][:CHECK_FIRST])
         unsettled = [i for i, sample in enumerate(samples)
                      if len(sample) > CHECK_FIRST and CLEAR_BELOW <= found[i] <= CLEAR_ABOVE]
         self._encode_cells([(columns[i][1], cell) for i in unsettled for cell in samples[i][CHECK_FIRST:]])
-        for i, matched in zip(unsettled, self.matches([(samples[i], columns[i][1]) for i in unsettled])):
+        for i, matched in zip(unsettled, self.matches([(samples[i], columns[i][1]) for i in unsettled],
+                                                      [contexts[i] for i in unsettled])):
             found[i] = len(matched) / len(samples[i])
         return found
+
+    def decided(self, table: str, cells) -> dict[str, str | None]:
+        """Of ``cells``, those the Decisions API was asked about as words of ``table`` (``matches``), each with its
+        choice in the column's context it was last asked in: the entity's canonical name, or None where it chose
+        none."""
+        out = {}
+        with self._memo_lock:
+            for cell in dict.fromkeys(str(c).strip() for c in cells):
+                kept = self._chosen.get((table, cell))
+                if kept:
+                    out[cell] = next(reversed(kept.values()))
+        return out
 
     def chosen(self, table: str, cells) -> set[str]:
         """Of ``cells``, those whose word of ``table`` is the Decisions API's choice (``match``), not their nearest by
         meaning: the API's share of a column's cell decisions."""
-        with self._memo_lock:
-            return {cell for cell in (str(c).strip() for c in cells) if self._chosen.get((table, cell)) is not None}
+        return {cell for cell, name in self.decided(table, cells).items() if name is not None}
 
     def _encode_cells(self, pairs: list[tuple[str, str]]) -> None:
         """Encode, in one batched encoding, the cells of ``pairs`` (table, cell) whose nearest words of their table are
@@ -636,15 +704,25 @@ def join_columns(reader, columns: list[tuple[str, list[str]]], listed: dict[int,
     return best
 
 
-def decide_types(table_name: str, columns: list[tuple[str, list]], types: list[str]) -> list[str | None]:
-    """The Decisions API's type for each of ``columns`` (header, cells) of one request table: a closed choice among
-    ``types`` (every type with a table) and none, each column read as the head reads it (``typing_text``), TYPE_BATCH
-    columns a call. The API's likeliest option is its answer; a column of a call that cannot be answered is None (the
-    preparation is then not kept: engine/llm.py ``unanswered``)."""
+def named_type(scores: dict[str, float] | None) -> str | None:
+    """The type the Decisions API names for a column (``decide_types``): its likeliest option, the first by name of two
+    as likely; None when that is none of the types, or the call went unanswered."""
+    if not scores:
+        return None
+    best = max(sorted(scores), key=lambda option: scores[option])
+    return None if best == NONE else best
+
+
+def decide_types(table_name: str, columns: list[tuple[str, list]], types: list[str]) -> list[dict[str, float] | None]:
+    """The Decisions API's reading of the type of each of ``columns`` (header, cells) of one request table: a closed
+    choice among ``types`` (every type with a table) and none, each column read as the head reads it (``typing_text``),
+    TYPE_BATCH columns a call. For each column, the API's probability of every option; its likeliest is the type it
+    names (``named_type``). A column of a call that cannot be answered is None (the preparation is then not kept:
+    engine/llm.py ``unanswered``)."""
     from engine.llm import LLMUnavailable, decide
     criteria = {name: f"a {name}" for name in types}
     criteria[NONE] = "none of these kinds of thing"
-    out: list[str | None] = []
+    out: list[dict[str, float] | None] = []
     for start in range(0, len(columns), TYPE_BATCH):
         batch = columns[start:start + TYPE_BATCH]
         state = {"table": table_name,
@@ -657,10 +735,7 @@ def decide_types(table_name: str, columns: list[tuple[str, list]], types: list[s
         except LLMUnavailable:
             out.extend([None] * len(batch))
             continue
-        for i in range(len(batch)):
-            probabilities = fields[f"c{i}"]
-            best = max(sorted(probabilities), key=lambda option: probabilities[option])
-            out.append(None if best == NONE else best)
+        out.extend({option: float(p) for option, p in fields[f"c{i}"].items()} for i in range(len(batch)))
     return out
 
 
@@ -714,6 +789,6 @@ def decide_columns(columns: list[tuple[str, dict[str, list[str]], tuple]]) -> li
     return found
 
 
-__all__ = ["CELL_SHARE", "KbColumns", "SQL_TYPES", "cell_parts", "column_text", "check_sample", "decide_columns", "decide_types",
-           "field_types", "head_field", "join_columns", "kb_columns", "key_role", "most_specific", "read_split", "sql_type",
-           "sql_type_shares", "typing_text"]
+__all__ = ["CELL_SHARE", "KbColumns", "SQL_TYPES", "cell_parts", "column_context", "column_text", "check_sample", "decide_columns", "decide_types",
+           "field_types", "head_field", "join_columns", "kb_columns", "key_role", "most_specific", "named_type", "read_split",
+           "sql_type", "sql_type_shares", "typing_text"]

@@ -9,8 +9,8 @@ names for it (``KbColumns.candidates``, on stock bge-m3: the first of its tables
 by serving's own rule, engine/kb_columns.py ``join_columns``), and where its cells write several values together, the
 SQL row type ``read_split`` reads.
 
-No Postgres. Where the bundle holds no typed column head (the Gemini Embedding 2 bundle), a column's type is the one
-the Decisions API names, as serving's preparation reads it (``KbColumns.named``). Where serving also asks the Decisions
+No Postgres. Where the bundle holds no typed column head (the Gemini Embedding 2 bundle), a column's tables are those of
+the type the Decisions API names and of the types under it, as serving's preparation reads them (``KbColumns.named``). Where serving also asks the Decisions
 API about a cell meaning leaves unmatched (engine/knowledge_query.py ``_route_table``), this readout asks nothing: a row
 type's fields are matched to a table's words by meaning alone (``KbColumns.nearest``).
 """
@@ -24,16 +24,17 @@ SHARE_DIGITS = 4
 
 
 class _ByMeaning:
-    """The knowledgebase readers ``read_split`` reads, by meaning alone: the head's table (``KbColumns.tables``), a
-    cell's nearest word (``KbColumns.nearest``), and a column's share of drawn cells (``check_sample``) whose nearest
-    word of the table is their own name or stands at the table's floor. Serving's share (``KbColumns.shares``) also
-    asks the Decisions API about the cells meaning leaves unmatched, so this share is at most serving's."""
+    """The knowledgebase readers ``read_split`` reads, by meaning alone: a field's listed tables
+    (``KbColumns.listings``), a cell's nearest word (``KbColumns.nearest``), and a column's share of drawn cells
+    (``check_sample``) whose nearest word of the table is their own name or stands at the table's floor. Serving's
+    share (``KbColumns.shares``) also asks the Decisions API about the cells meaning leaves unmatched, so this share is
+    at most serving's."""
 
     def __init__(self, columns):
         self.columns = columns
 
-    def tables(self, header_cells):
-        return self.columns.tables(header_cells)
+    def listings(self, header_cells):
+        return self.columns.listings(header_cells)
 
     def nearest(self, cells, table):
         return self.columns.nearest(cells, table)
@@ -69,7 +70,7 @@ class DimensionModel:
         reader = _ByMeaning(kb_columns()) if read else None
         asked = [(names[at], filled[at]) for at in read]
         if read and not reader.columns.head:
-            listed = {i: [(found, None)] if found else [] for i, found in enumerate(reader.columns.named(str(table["name"]), asked))}
+            listed = dict(enumerate(reader.columns.named(str(table["name"]), asked)))
         else:
             listed = dict(enumerate(reader.columns.candidates(asked))) if read else {}
         # a composite column is read as the row type of its likeliest table, and a column's type is the table it joins

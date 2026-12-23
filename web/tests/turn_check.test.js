@@ -68,8 +68,9 @@ assert.ok(!R.owesRetry(revised.check));
 // retry ran and found the question unanswerable.
 const cannot = {state: 'retried', level: null, answerable: false, reason: 'The sheet has no column of costs.'};
 const unanswerable = R.revisedTurn(turn, {reply: 'The sheet has no column of costs.', check: cannot});
-assert.deepStrictEqual(unanswerable, {replaced: true, reply: 'The sheet has no column of costs.', check: null});
+assert.deepStrictEqual(unanswerable, {replaced: true, withdrawn: true, reply: 'The sheet has no column of costs.', check: null});
 assert.strictEqual(R.renderCheck(cannot, 'data-retry="0"'), '', 'a question back carries no mark');
+assert.ok(!('withdrawn' in revised), 'a retry that answers withdraws nothing: its first answer stays under the mark');
 
 // A reply with no check is not the retry's: it is the chat's sentence for a failed engine call. It never takes the
 // answer's place (until 2026-11-28 it did, and the mark went with it).
@@ -410,6 +411,14 @@ assert.match(R.renderCheck(reloaded.check, null, false, named),
   new RegExp('First answer: 42 This answer is very likely wrong\\.[^<]*</p><p class="checkfirstbook"><a data-book="' +
     firstBook.analysis_id + '@1">'));
 assert.ok(!/data-book/.test(R.renderCheck(reloaded.check)), 'a client that opens no analyses draws the first answer alone');
+// A retry that found the sheet cannot answer withdraws the first reading: the turn opens no workbook, live or on
+// reload. The owner's entry list (2026-12-22) kept a filter step of one row and a result of 1 in the workbook
+// beside "The spreadsheet does not include a country column".
+const withdrawn = R.keptTurn(kept(1, k1, 'customers from US', turn.reply, {analysis: firstBook, check: erred,
+  retry: {reply: 'The sheet has no column of costs.', check: cannot, calls: []}}));
+assert.strictEqual(withdrawn.analysis, null, 'the first reading\'s workbook is no answer\'s');
+assert.strictEqual(withdrawn.reply, 'The sheet has no column of costs.');
+assert.strictEqual(withdrawn.check, null);
 // contrastive: a first answer that opened no workbook names none, and a second retry keeps the first answer's
 assert.deepStrictEqual(R.revisedTurn(turn, {reply: '876.50', check: retriedCheck}).check.first, {reply: '42', reason: erred.reason});
 const second = R.revisedTurn({reply: live.reply, check: live.check, analysis: secondBook}, {reply: '900', check: retriedCheck});

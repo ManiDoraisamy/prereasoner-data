@@ -45,6 +45,9 @@ class _Reader:
     def candidates(self, header_cells):
         return [[found] if found[0] else [] for found in self.tables(header_cells)]
 
+    def listings(self, header_cells):
+        return self.candidates(header_cells)
+
     def nearest(self, cells, table):
         return {cell: (cell, 1.0) for cell in cells if cell in self.words.get(table, ())}
 
@@ -218,23 +221,36 @@ def test_a_columns_type_is_the_first_of_its_tables_whose_words_it_holds():
 
 def test_without_the_typed_head_a_columns_type_is_the_one_the_decisions_api_names():
     """Gemini Embedding 2's bundle holds no typed column head: each column that can name entities is typed by the
-    Decisions API (KbColumns.named, one closed question for the table's columns), and the first of its tables of which
-    half its cells are words is its type, as serving joins it. A column the API names nothing has none."""
+    Decisions API (KbColumns.named, one closed question for the table's columns: the named type's table, then those of
+    the types under it), and the first of its tables of which half its cells are words is its type, as serving joins
+    it. A column the API names nothing has none. A county column the API names an administrative territorial entity,
+    whose table holds none of its cells, is typed by the table under that type that holds them (2026-12-22: a State
+    column of an Australian list was named so and typed nothing, the states' table never tried)."""
     class Headless(_Reader):
         head = None
 
         def named(self, table_name, header_cells):
-            self.asked = (table_name, [header for header, _cells in header_cells])
-            return ["city" if header == "City" else None for header, _cells in header_cells]
+            self.asked = getattr(self, "asked", None) or (table_name, [header for header, _cells in header_cells])
+            return [{"City": [("city", 0.9)], "County": [("administrative territorial entity", 0.8), ("state", 0.1)]}.get(header, [])
+                    for header, _cells in header_cells]
+
+        def listings(self, header_cells):               # a composite cell's field: listed by the API too
+            return self.named("", header_cells)
 
         def candidates(self, header_cells):
             raise AssertionError("no head to list candidates")
-    reader = Headless({}, {"city": {"Paris", "Lyon", "Nice"}})
+    reader = Headless({}, {"city": {"Paris", "Lyon", "Nice"}, "state": set(COUNTIES)})
     with _Installed(reader):
         columns = {column["name"]: column for column in dimension_module.DimensionModel().analyze(TABLE)["columns"]}
     ok(reader.asked[0] == "sales" and "City" in reader.asked[1], f"the table's columns asked together: {reader.asked}")
     ok(columns["City"]["knowledgebase_type"] == "city", f"the type the API names: {columns['City']}")
-    ok(columns["County"]["knowledgebase_type"] is None, f"none named, none typed: {columns['County']}")
+    ok(columns["County"]["knowledgebase_type"] == "state", f"the table under the named type that holds its cells: {columns['County']}")
+    ok(columns["Order"]["knowledgebase_type"] is None, f"none named, none typed: {columns['Order']}")
+    reader = Headless({}, {"city": {"Paris", "Lyon", "Nice"}})
+    with _Installed(reader):
+        columns = {column["name"]: column for column in dimension_module.DimensionModel().analyze(TABLE)["columns"]}
+    ok(columns["County"]["knowledgebase_type"] == "administrative territorial entity",
+       f"no listed table holds its cells, the named type's own stands: {columns['County']}")
 
 
 TESTS = [

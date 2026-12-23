@@ -21,7 +21,9 @@ from engine.dataset_semantics import SYNTH_COLUMN_PREFIX
 
 # The index: three countries, two cities. A cell's vector is set beside its word's.
 WORDS = {"country": ["Germany", "India", "Japan"], "city": ["Lyon", "Paris"]}
-AXES = {"India": 0, "Germany": 1, "Japan": 2, "Paris": 3, "Lyon": 3}
+AXES = {"India": 0, "Germany": 1, "Japan": 2, "Paris": 3, "Lyon": 3, "Kent": 0, "Tasmania": 1, "Victoria": 2}
+# The states' index (``_stated``): a county in the table of the type the API names, the states in a table under it.
+AREAS = {"administrative territorial entity": ["Kent"], "state": ["Tasmania", "Victoria"]}
 
 
 def _unit(vector):
@@ -41,7 +43,10 @@ CELLS = {"Inde": _unit([1.0, 0.25, 0.0, 0.0]),          # India by meaning: cosi
          "Allemagne": _unit([0.0, 1.0, 0.45, 0.0]),     # Germany, cosine 0.912
          "Xyzzy": _unit([0.3, 0.3, 0.3, 0.0]),          # nothing: 0.577 from each country
          "INDIA!": _unit([1.0, 0.0, 0.9, 0.9]),         # its own name, spelled otherwise, below the floor
-         "Pariss": _unit([0.0, 0.0, 0.2, 1.0])}         # Paris, cosine 0.981
+         "Pariss": _unit([0.0, 0.0, 0.2, 1.0]),         # Paris, cosine 0.981
+         "VIC": _unit([0.0, 0.45, 1.0, 0.0]),           # Victoria's code: cosine 0.912, under the states' floor
+         "TAS": _unit([0.0, 1.0, 0.45, 0.0]),           # Tasmania's: 0.912
+         "Ava": _unit([0.5, 0.5, 0.5, 0.5])}            # a person: 0.5 from every word
 
 
 class _Reader:
@@ -80,9 +85,10 @@ class _Reader:
         return np.stack([self._vector(text) for text in texts])
 
 
-def _data(folder: Path, floors=None):
+def _data(folder: Path, floors=None, words=None):
     """A data folder holding a typed head of two types (country, and human, which has no table here) and the
-    four-dimensional word index."""
+    four-dimensional word index (``words``: its tables' words, WORDS unless given)."""
+    held = words or WORDS
     weight = np.zeros((4, 2), dtype=np.float32)
     np.savez(folder / "kb_table_head.npz", weight=weight, bias=np.zeros(2, dtype=np.float32))
     (folder / "kb_table_head.json").write_text(json.dumps({"types": ["country", "human"],
@@ -91,9 +97,9 @@ def _data(folder: Path, floors=None):
     words = folder / "kb_words"
     words.mkdir()
     surfaces, rows, tables = [], [], {}
-    for table in sorted(WORDS):
+    for table in sorted(held):
         start = len(surfaces)
-        for surface in WORDS[table]:
+        for surface in held[table]:
             surfaces.append(surface)
             rows.append(_word_vector(surface))
         tables[table] = [start, len(surfaces)]
@@ -104,7 +110,7 @@ def _data(folder: Path, floors=None):
     (words / "words.json").write_text(json.dumps({"tables": tables, "surfaces": surfaces, "canonicals": surfaces,
                                                    "norms": [s.lower() for s in surfaces],
                                                    "floors": floors or {"country": 0.9, "city": 0.97},
-                                                   "vectors": stock.vector_name()}), encoding="utf-8")
+                                                   "vectors": stock.vector_name(), "under": {}}), encoding="utf-8")
     return folder
 
 
@@ -162,13 +168,122 @@ def test_without_a_head_the_decisions_api_names_each_columns_table():
         try:
             header_cells = [("Nation", ["Inde", "Allemagne"]), ("Score", ["x", "y"])]
             assert not columns.head
-            assert columns.named("results", header_cells) == ["country", None]
-            assert columns.named("results", header_cells) == ["country", None] and len(transport.bodies) == 1
-            assert columns.tables(header_cells) == [("country", 1.0), (None, 0.0)] and len(transport.bodies) == 2
+            assert columns.named("results", header_cells) == [[("country", 0.9)], []]
+            assert columns.named("results", header_cells) == [[("country", 0.9)], []] and len(transport.bodies) == 1
+            assert columns.tables(header_cells) == [("country", 0.9), (None, 0.0)] and len(transport.bodies) == 2
             criteria = transport.bodies[0]["questions"]["c0"]["criteria"]
             assert sorted(criteria) == ["city", "country", "none"], criteria
         finally:
             llm.DECISIONS_TRANSPORT = held
+
+
+def _stated(folder: Path, under) -> Path:
+    """A headless data folder (``_headless``) of four types with a table: administrative territorial entity, whose table
+    holds a county; U.S. state, whose table is the states'; city and country. ``under`` is the bundle's type order."""
+    data = _data(folder, floors={"administrative territorial entity": 0.96, "state": 0.93, "country": 0.9, "city": 0.97},
+                 words={**WORDS, **AREAS})
+    (data / "kb_table_head.npz").unlink()
+    (data / "kb_table_head.json").unlink()
+    words_file = data / "kb_words" / "words.json"
+    words = json.loads(words_file.read_text(encoding="utf-8"))
+    words["types"] = {"administrative territorial entity": "administrative territorial entity", "U.S. state": "state",
+                      "city": "city", "country": "country"}
+    words["under"] = under
+    words_file.write_text(json.dumps(words), encoding="utf-8")
+    return data
+
+
+def _typed_as(answers):
+    """A Decisions rule: a column's type by its header (``answers``: header -> {option: probability}, else none), and
+    a cell's entity its first option when that is the state its code stands for, else none of them."""
+    codes = {"VIC": "Victoria", "TAS": "Tasmania"}
+
+    def rule(name, question, state):
+        if "columns" in state:
+            text = next(column["text"] for column in state["columns"] if column["id"] == name)
+            return dict(answers.get(text.split(":")[0], {"none": 0.9}))
+        cell = question["instructions"].split('"')[1]
+        return {"w1": 0.9} if f'"{codes.get(cell)}"' in question["criteria"].get("w1", "") else {"none": 0.9}
+
+    return rule
+
+
+def test_a_type_the_api_names_lists_the_tables_under_it():
+    """The owner's event entries (2026-12-22): a State column of 'VIC' is an administrative territorial entity to the
+    Decisions API (.83; U.S. state .014, as an Australian state is no U.S. state), that type's table holds counties and
+    no state, and the column was listed that one table: it joined nothing, and "customers from US" found no country.
+    A named type lists its own table, then those of the types under it in the bundle's order, the likelier by the API
+    first. Contrasts: country, likelier than U.S. state but not under the named type, is never listed; a type with
+    nothing under it lists its own table alone; a column named none lists nothing; a bundle with no order lists the
+    named type's table alone, as it did."""
+    import engine.llm as llm
+    from tests.test_answer import FakeTransport
+
+    rule = _typed_as({"State": {"administrative territorial entity": 0.8, "country": 0.07, "city": 0.05, "U.S. state": 0.02},
+                      "Nation": {"country": 0.9}})
+    held = llm.DECISIONS_TRANSPORT
+    header_cells = [("State", ["VIC", "TAS"]), ("Nation", ["Inde", "Allemagne"]), ("Score", ["x", "y"])]
+    try:
+        with tempfile.TemporaryDirectory() as folder, _Installed():
+            llm.DECISIONS_TRANSPORT = FakeTransport(rule)
+            columns = kb.KbColumns(_stated(Path(folder), {"administrative territorial entity": ["U.S. state", "city"]}))
+            named = columns.named("entries", header_cells)
+            first = columns.tables(header_cells)
+            fields = columns.listings(header_cells)
+        with tempfile.TemporaryDirectory() as folder, _Installed():
+            llm.DECISIONS_TRANSPORT = FakeTransport(rule)
+            alone = kb.KbColumns(_stated(Path(folder), {})).named("entries", header_cells)
+    finally:
+        llm.DECISIONS_TRANSPORT = held
+    assert named == [[("administrative territorial entity", 0.8), ("city", 0.05), ("state", 0.02)],
+                     [("country", 0.9)], []], named
+    assert first == [("administrative territorial entity", 0.8), ("country", 0.9), (None, 0.0)], first
+    assert fields == named, fields                  # a composite cell's field is listed as a column is
+    assert alone == [[("administrative territorial entity", 0.8)], [("country", 0.9)], []], alone
+    assert kb.named_type({"none": 0.6, "city": 0.4}) is None and kb.named_type(None) is None
+    assert kb.named_type({"city": 0.5, "country": 0.5}) == "city"
+
+
+def test_a_state_column_joins_the_states_under_the_type_the_api_names():
+    """Serving's preparation on the owner's shape (2026-12-22), with no typed head: State is named an administrative
+    territorial entity, whose table holds none of its cells; the states' table, under it, holds them (a code by the
+    Decisions API's choice of the state it stands for), so the column joins the states and is a place route. Contrasts
+    on the same table: County's cells are the named type's own words, so it joins that table and no table under it is
+    read for it; Customer is named none and joins nothing; with no order in the bundle State joins nothing, as it did,
+    its record the named type's table, unjoined."""
+    import engine.llm as llm
+    from engine.knowledge_query import KnowledgeQuery
+    from tests.test_answer import FakeTransport
+
+    rule = _typed_as({"State": {"administrative territorial entity": 0.8, "U.S. state": 0.02},
+                      "County": {"administrative territorial entity": 0.9}})
+    table = {"name": "entries", "columns": ["State", "County", "Customer"],
+             "rows": [["VIC", "Kent", "Ava"], ["TAS", "Kent", "Ava"], ["Victoria", "Kent", "Ava"], ["VIC", "Kent", "Ava"]]}
+
+    def route(under):
+        held, held_columns = llm.DECISIONS_TRANSPORT, kb.kb_columns
+        try:
+            with tempfile.TemporaryDirectory() as folder, _Installed():
+                reader = kb.KbColumns(_stated(Path(folder), under))
+                llm.DECISIONS_TRANSPORT, kb.kb_columns = FakeTransport(rule), (lambda: reader)
+                q = KnowledgeQuery.__new__(KnowledgeQuery)
+                q.words = {"country": {}, "city": {}, "u_s_state": {}}
+                routes, typing, entity_tables, _splits = q._route_table(table)
+                return routes, {item["column"]: item for item in typing}, entity_tables
+        finally:
+            llm.DECISIONS_TRANSPORT, kb.kb_columns = held, held_columns
+
+    routes, record, entity_tables = route({"administrative territorial entity": ["U.S. state"]})
+    assert routes == {("entries", "State"): "u_s_state"}, routes
+    assert record["State"]["table_named"] == "state" and record["State"]["joined"], record["State"]
+    assert record["State"]["named_by"] == "decisions" and record["State"]["cell_share"] == 1.0, record["State"]
+    assert record["State"]["score"] == 0.02, record["State"]
+    assert entity_tables == {"County": "administrative territorial entity"}, entity_tables
+    assert record["County"]["joined"] and record["County"]["score"] == 0.9, record["County"]
+    assert "Customer" not in record, record
+    routes, record, _entities = route({})
+    assert routes == {}, routes
+    assert record["State"]["table_named"] == "administrative territorial entity" and not record["State"]["joined"], record["State"]
 
 
 def test_word_vectors_of_another_source_are_refused():
@@ -297,6 +412,52 @@ def test_publish_uploads_what_the_pinned_revision_does_not_hold():
             assert all(c["parent_commit"] == revision for c in commits), commits
 
 
+def test_the_bundle_carries_the_knowledgebases_type_order():
+    """The order between types is the knowledgebase's own tree (knowledgebase."types": each type's parent), read by the
+    export beside the words and written into the word bundle among the types a column is named as: U.S. state stands
+    under administrative territorial entity, so a State column the Decisions API names the parent may join the states
+    (2026-12-22). Contrasts: city, under urban settlement in that tree, is not under administrative territorial entity;
+    a type with nothing under it is left out; a chain that returns to itself ends; a type no column is named as is not
+    carried. An export without its order is refused, and so is a bundle without one or one naming a type it lacks."""
+    from training.kb_tables import promote, vectors
+    from training.kb_tables.export import order_path, type_order
+
+    tree = [("Q35657", "U.S. state", "Q107390"), ("Q107390", "federated state", "Q56061"),
+            ("Q56061", "administrative territorial entity", "Q1"), ("Q1", "territory", None),
+            ("Q515", "city", "Q2"), ("Q2", "urban settlement", "Q1"), ("Q6256", "country", "Q1"),
+            ("Q8", "loop", "Q9"), ("Q9", "loop back", "Q8")]
+    order = type_order(tree)
+    assert order["administrative territorial entity"] == ["U.S. state", "federated state"], order
+    assert order["territory"] == ["U.S. state", "administrative territorial entity", "city", "country", "federated state",
+                                  "urban settlement"], order
+    assert "city" not in order and "U.S. state" not in order, order
+    assert order["loop"] == ["loop back"] and order["loop back"] == ["loop"], order
+    types = {"U.S. state": "state", "administrative territorial entity": "administrative territorial entity",
+             "city": "city", "country": "country"}
+    with tempfile.TemporaryDirectory() as folder:
+        words_path = Path(folder) / "words.jsonl.gz"
+        assert order_path(words_path) == Path(folder) / "words.order.json"
+        try:
+            vectors.type_order(words_path, types)
+            raise AssertionError("an export without its type order was read")
+        except SystemExit as refused:
+            assert "words.order.json is missing" in str(refused), refused
+        order_path(words_path).write_text(json.dumps({"under": order}), encoding="utf-8")
+        assert vectors.type_order(words_path, types) == {"administrative territorial entity": ["U.S. state"]}
+    with tempfile.TemporaryDirectory() as candidate:
+        folder = _data(Path(candidate))
+        words_file = folder / "kb_words" / "words.json"
+        words = json.loads(words_file.read_text(encoding="utf-8"))
+        assert promote.words_problems(folder) == []
+        words["types"], words["under"] = {"country": "country"}, {"country": ["city"]}
+        words_file.write_text(json.dumps(words), encoding="utf-8")
+        assert promote.words_problems(folder) == ["the order between the types names a type no column is named as"]
+        del words["under"]
+        words_file.write_text(json.dumps(words), encoding="utf-8")
+        assert promote.words_problems(folder) == [
+            "the words hold no order between their types (training.kb_tables.vectors assemble: under)"]
+
+
 def test_the_words_export_is_audited_before_the_vectors_are_built():
     """The vectors serve what the words hold. On 2026-12-03 the words held 25,676 cities named by their own item id
     ('Q22905' for Bradford), nearly every hospital's word twice, and names in no Latin script under the empty key;
@@ -419,8 +580,9 @@ class _Route:
 
     head = True
 
-    def __init__(self, named, shares, more=None, lean=None):
+    def __init__(self, named, shares, more=None, lean=None, below=None):
         self.named, self.held, self.more, self.lean, self.read, self.asked = named, shares, more or {}, lean or {}, [], []
+        self.below = below or {}                 # a type -> the tables listed after its own (KbColumns.listed)
         self.table_of = {"city": "city", "country": "country", "hospital": "hospital", "human": "human", "school": "school"}
 
     def candidates(self, columns):
@@ -430,8 +592,14 @@ class _Route:
     def leans(self, columns):
         return [dict(self.lean.get(header, {})) for header, _cells in columns]
 
-    def tables(self, columns):
-        return [found[0] if found else (None, 0.0) for found in self.candidates(columns)]
+    def scores(self, columns):
+        return [dict(self.lean.get(header, {})) for header, _cells in columns]
+
+    def listed(self, kind, scores):
+        return [(self.table_of[kind], scores[kind]), *self.below.get(kind, ())]
+
+    def listings(self, columns):
+        return [found[:1] for found in self.candidates(columns)]
 
     def shares(self, columns):
         self.asked.extend(table for _cells, table in columns)
@@ -518,6 +686,41 @@ def test_a_column_the_head_leans_on_is_asked_of_the_decisions_api():
     assert routes == {("t", "Pays"): "country"} and sent == [], (routes, sent)
 
 
+def test_a_leaning_column_the_api_names_lists_the_tables_under_its_type():
+    """With the head: a column it leans on, and the API names as the head leans, is listed that type's table and then
+    those of the types under it, as a column whose type fired is (``KbColumns.candidates``). Thing leans to hospital
+    and the API names hospital; the hospitals' table holds one in ten of its cells and the table under it nine in ten,
+    so it joins that one. Listed its own table alone it joined nothing (2026-12-22). Contrast: with nothing under the
+    type, the column is recorded with the type's own table, unjoined."""
+    import engine.llm as llm
+    from engine.knowledge_query import KnowledgeQuery
+
+    def decide(state, questions):
+        return llm.Decision({column["id"]: {option: (0.9 if option == "hospital" else 0.02)
+                                            for option in questions[column["id"]]["criteria"]}
+                             for column in state["columns"]}, 0)
+
+    def route(below):
+        reader = _Route({}, {"hospital": 0.1, "school": 0.9}, lean={"Thing": {"hospital": 0.6}}, below=below)
+        held, held_decide = kb.kb_columns, llm.decide
+        kb.kb_columns, llm.decide = (lambda: reader), decide
+        try:
+            q = KnowledgeQuery.__new__(KnowledgeQuery)
+            q.words = {"country": {}, "city": {}}
+            table = {"name": "t", "columns": ["Thing"], "rows": [["Mayo Clinic"], ["Lake School"], ["Pine Office"]]}
+            _routes, typing, entity_tables, _splits = q._route_table(table)
+            return typing[0], entity_tables, reader.asked
+        finally:
+            kb.kb_columns, llm.decide = held, held_decide
+
+    record, entity_tables, asked = route({"hospital": [("school", 0.2)]})
+    assert entity_tables == {"Thing": "school"} and asked == ["hospital", "school"], (entity_tables, asked)
+    assert record["table_named"] == "school" and record["joined"] and record["named_by"] == "decisions", record
+    record, entity_tables, asked = route({})
+    assert entity_tables == {} and asked == ["hospital"], (entity_tables, asked)
+    assert record["table_named"] == "hospital" and not record["joined"] and record["score"] == 0.6, record
+
+
 def test_the_head_leans_to_a_type_under_its_cut_at_one_half_or_more():
     """``leans``: the types with a table whose sigmoid is LIKELY (one half) or more and under the type's cut. A type
     that fires is no lean, and a type with no table (human here) is never one."""
@@ -545,8 +748,8 @@ def test_the_decisions_api_is_asked_about_every_columns_cells_at_once():
     """A hospital report's tab asked the Decisions API about its typed columns' unmatched cells one column after
     another, at every table each column was read on (fresh dev's FD-0278, 2026-12-10). The share check asks about every
     column of a stage at once: each call here waits for the other, so a column at a time the first waits alone and
-    fails. A cell an earlier column of the round asks about is not asked again for a later one, as it was not when the
-    columns were asked in turn."""
+    fails. Two columns of a round that hold the same values ask about a cell once; a column of other values asks for
+    itself, the API reading the cell beside them."""
     import threading
 
     import engine.llm as llm
@@ -573,12 +776,17 @@ def test_the_decisions_api_is_asked_about_every_columns_cells_at_once():
             llm.decide = both
             shares = kb.KbColumns(data).shares([(["Xyzzy"], "country"), (["Qqq"], "city")])
             llm.decide = plain
-            found = kb.KbColumns(data).matches([(["Xyzzy"], "country"), (["Xyzzy", "Inde"], "country")])
+            found = kb.KbColumns(data).matches([(["Xyzzy", "Inde"], "country"), (["Inde", "Xyzzy", "Inde"], "country")])
+            same = list(cells)
+            del cells[:]
+            apart = kb.KbColumns(data).matches([(["Xyzzy"], "country"), (["Xyzzy", "Inde"], "country")])
     finally:
         llm.decide = held
     assert sorted(tables) == ["city", "country"] and shares == [1.0, 1.0], (tables, shares)
-    assert cells == [["Xyzzy"]], cells
-    assert found[0].keys() == {"Xyzzy"} and found[1].keys() == {"Xyzzy", "Inde"}, found
+    assert same == [["Xyzzy"]], same
+    assert found[0].keys() == {"Xyzzy", "Inde"} and found[1].keys() == {"Xyzzy", "Inde"}, found
+    assert sorted(cells) == [["Xyzzy"], ["Xyzzy"]], cells
+    assert apart[0].keys() == {"Xyzzy"} and apart[1].keys() == {"Xyzzy", "Inde"}, apart
 
 
 def test_a_column_joins_the_first_of_its_tables_whose_words_it_holds():
@@ -661,7 +869,7 @@ def test_a_column_no_table_names_is_not_split():
 def test_a_cell_meaning_leaves_unmatched_is_asked_of_the_decisions_api():
     """'Xyzzy' stands at no country's floor: the Decisions API chooses among its nearest countries (equally near, in the
     order of their names), its choice taken at
-    DECIDE_FLOOR or more and none below; each (table, cell) is asked once a process, and a call that cannot be
+    DECIDE_FLOOR or more and none below; a column's cell is asked once a process, and a call that cannot be
     answered is asked again later. A cell meaning matches is never asked."""
     import engine.llm as llm
 
@@ -688,12 +896,56 @@ def test_a_cell_meaning_leaves_unmatched_is_asked_of_the_decisions_api():
             first = columns.match(["Inde", "Xyzzy", "Pariss"], "country")
             assert first == {"Inde": first["Inde"]}, first                 # the call failed: nothing chosen, nothing kept
             found = columns.match(["Inde", "Xyzzy", "Pariss"], "country")
-            again = columns.match(["Xyzzy", "Pariss"], "country")
+            again = columns.match(["Pariss", "Xyzzy", "Inde"], "country")
+            decided = columns.decided("country", ["Inde", "Xyzzy", "Pariss", "Qqq"])
     finally:
         llm.decide = held
     assert asked == [["Pariss", "Xyzzy"], ["Pariss", "Xyzzy"]], asked
     assert {cell: surface for cell, (surface, _sim) in found.items()} == {"Inde": "India", "Xyzzy": "Germany"}, found
-    assert {cell: surface for cell, (surface, _sim) in again.items()} == {"Xyzzy": "Germany"}, again
+    assert {cell: surface for cell, (surface, _sim) in again.items()} == {"Inde": "India", "Xyzzy": "Germany"}, again
+    assert decided == {"Xyzzy": "Germany", "Pariss": None}, decided       # asked: its choice, or none; never asked: left out
+
+
+def test_a_cells_choice_is_kept_for_its_columns_context():
+    """'WA' among VIC, NSW and QLD is Western Australia; among CA, TX and NY it is Washington. The Decisions API is
+    shown the column's other values, and its choice was kept by the table and the cell alone: the first sheet a
+    process read decided the cell for every later one, and a list of American customers read after an Australian one
+    had its 'WA' lines counted as Australia's (2026-12-22). A choice is kept for its column's context: another column
+    asks for itself, the first column read again does not ask, and a column's share and its cells are read under one
+    context, the column's own (``column_context``), whichever of its cells a call asks about."""
+    import engine.llm as llm
+
+    asked, contexts = [], []
+
+    def decide(state, questions):
+        context = state.get("other values of the column") or []
+        asked.append(sorted(q["instructions"].split('"')[1] for q in questions.values()))
+        contexts.append(tuple(context))
+        best = "w1" if "Inde" in context else "w2"
+        return llm.Decision({name: {option: (0.9 if option == best else 0.1 / (len(question["criteria"]) - 1))
+                                    for option in question["criteria"]} for name, question in questions.items()}, 0)
+
+    wide = [f"Zq{n:02d}" for n in range(kb.CHECK_FIRST + 8)]              # more cells than a share's first read
+    held = llm.decide
+    llm.decide = decide
+    try:
+        with tempfile.TemporaryDirectory() as folder, _Installed():
+            columns = kb.KbColumns(_data(Path(folder)))
+            indian = columns.match(["Xyzzy", "Inde"], "country")
+            other = columns.match(["Xyzzy", "Pariss"], "country")
+            again = columns.match(["Inde", "Xyzzy"], "country")
+            latest = columns.decided("country", ["Xyzzy"])
+            del asked[:], contexts[:]
+            columns.shares([(wide, "country")])
+            columns.match(wide, "country")
+    finally:
+        llm.decide = held
+    names = {cell: surface for found in (indian, other) for cell, (surface, _sim) in found.items() if cell == "Xyzzy"}
+    assert indian["Xyzzy"][0] != other["Xyzzy"][0], (indian, other)        # each column's own choice
+    assert again["Xyzzy"] == indian["Xyzzy"] and latest == {"Xyzzy": other["Xyzzy"][0]}, (again, latest, names)
+    # the wide column: every call shows the column's own context, and no cell is asked twice
+    assert set(contexts) == {kb.column_context(wide)}, contexts
+    assert sorted(cell for call in asked for cell in call) == sorted(wide), asked
 
 
 def test_the_decisions_api_chooses_among_entities_not_spellings():
@@ -1002,8 +1254,9 @@ class _Parts:
 
     head = True
 
-    def __init__(self, named, shares, words=()):
+    def __init__(self, named, shares, words=(), below=None):
         self.named, self.held, self.words, self.read = named, shares, set(words), []
+        self.below = below or {}                 # a table -> the tables listed after it (KbColumns.listings)
 
     def tables(self, columns):
         self.read.extend(header for header, _cells in columns)
@@ -1011,6 +1264,9 @@ class _Parts:
 
     def candidates(self, columns):
         return [[found] if found[0] else [] for found in self.tables(columns)]
+
+    def listings(self, columns):
+        return [[found, *self.below.get(found[0], ())] if found[0] else [] for found in self.tables(columns)]
 
     def leans(self, columns):
         return [{} for _column in columns]
@@ -1046,6 +1302,23 @@ def test_a_composite_column_is_a_row_type_only_when_a_field_has_a_type():
     assert kb.read_split(_Parts({"City 2": ("state", 0.99)}, {"state": 1.0}), "City", cities, "city")["share"] == 1.0
     named = _Parts({"City 2": ("state", 0.99)}, {"state": 1.0}, words=cities)
     assert kb.read_split(named, "City", cities, "city") is None            # the same column, its cells city words
+
+
+def test_a_composite_cells_field_is_typed_by_the_first_listed_table_that_holds_it():
+    """'Geelong, VIC': the Decisions API names the state field an administrative territorial entity, whose table holds
+    no state; U.S. state lies under it and holds every value. A field is typed as a column joins a table
+    (``join_columns``): the first of its listed tables (``listings``) of which half its values are words. Read on its
+    likeliest table alone, the field had no type, the cell was no row, and a City column so written joined nothing
+    (2026-12-22). A field no listed table holds half of stays untyped, and the cell is read whole."""
+    cities = ["Geelong, VIC", "Cairns, QLD", "Newcastle, NSW"]
+    listed = {"City 2": ("administrative territorial entity", 0.75)}
+    below = {"administrative territorial entity": [("state", 0.02)]}
+    reader = _Parts(listed, {"administrative territorial entity": 0.0, "state": 1.0}, below=below)
+    split = kb.read_split(reader, "City", cities, "city")
+    assert split and split["forms"][0]["fields"] == [{"type": "TEXT"}, {"type": "state", "share": 1.0}], split
+    assert split["heads"]["Geelong, VIC"] == "Geelong" and split["qualifiers"]["Cairns, QLD"] == [("state", "QLD")], split
+    short = _Parts(listed, {"administrative territorial entity": 0.0, "state": 0.2}, below=below)
+    assert kb.read_split(short, "City", cities, "city") is None
 
 
 def test_a_county_column_joins_the_state_table_through_its_state_field():
@@ -1381,6 +1654,10 @@ def test_the_links_ledger_reads_every_answer_its_links_can_move_alike_on_both_si
 
 TESTS = [
     test_without_a_head_the_decisions_api_names_each_columns_table,
+    test_a_type_the_api_names_lists_the_tables_under_it,
+    test_a_state_column_joins_the_states_under_the_type_the_api_names,
+    test_a_leaning_column_the_api_names_lists_the_tables_under_its_type,
+    test_the_bundle_carries_the_knowledgebases_type_order,
     test_word_vectors_of_another_source_are_refused,
     test_a_city_cell_names_its_names_primary_city_then_the_most_populous,
     test_semtab_scores_as_semtab_publishes_them,
@@ -1407,6 +1684,7 @@ TESTS = [
     test_a_column_of_values_under_a_title_is_never_read,
     test_a_column_no_table_names_is_not_split,
     test_a_cell_meaning_leaves_unmatched_is_asked_of_the_decisions_api,
+    test_a_cells_choice_is_kept_for_its_columns_context,
     test_the_decisions_api_chooses_among_entities_not_spellings,
     test_a_share_the_first_cells_settle_reads_no_more,
     test_a_words_rows_are_read_by_their_stored_key,
@@ -1424,6 +1702,7 @@ TESTS = [
     test_a_composite_column_is_typed_by_the_entity_its_cells_name,
     test_a_full_stop_after_a_letter_separates_no_part,
     test_a_composite_column_is_a_row_type_only_when_a_field_has_a_type,
+    test_a_composite_cells_field_is_typed_by_the_first_listed_table_that_holds_it,
     test_a_county_column_joins_the_state_table_through_its_state_field,
     test_a_composite_city_is_the_city_its_other_fields_name,
     test_a_city_is_the_city_its_rows_country_names,

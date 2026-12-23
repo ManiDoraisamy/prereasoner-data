@@ -9,6 +9,123 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Not kept: the forms a table's own columns invite (each number's own comparison, two groups contrasted, negations, a decade, a year no cell writes, the earliest and latest day, a text's part, days of the week): 8 won, 5 lost, unmarked and wrong 166 -> 167 (2026-12-23)
+
+The owner's order (2026-12-22): on each training dataset, ask the questions its columns invite, not only the ones it
+ships, and fix what fails. On made-up questions over the training tables (DataBench training, WikiTableQuestions
+training; generated per column by kind, graded against values computed from the rows), the engine alone answered about
+80% right at 7ab8f1aa. One batch of generic forms in the decoder and the closed questions raised the paired sample (728
+questions) from 81.5% to 88.5% right, and a readable WikiTableQuestions training sample (991) from 852 to 860 right with
+8 won, none lost.
+
+The keep gate does not keep it (`regress/sets/gates/2026-12-23-gh-gate.json`, base `ops-gate-final`, the judge half's
+read `regress/sets/frozen_reads/2026-12-23-gh-judge.json`):
+
+| Set | Right | Won | Lost | Unmarked and wrong |
+|---|---:|---:|---:|---:|
+| wtq-fresh3 | 798 -> 800 | 3 | 1 | 83 -> 85 |
+| databench-unread | 246 -> 249 | 4 | 1 | 38 -> 38 |
+| hitab-judge | 241 -> 241 | 0 | 0 | 21 -> 21 |
+| fresh judge half (engine; served 241 -> 238) | 221 -> 219 | 1 | 3 | 24 -> 23 |
+| Total | | 8 | 5 | 166 -> 167 |
+
+More won than lost, but the share of answers unmarked and wrong rose by one, so the rule refuses it, and the served
+judge half fell by 3. The code is not committed. What the four gate runs of the night showed, for the next attempt:
+
+- The pool orders equal scores by the count of a program's coordinates. A `bounds` coordinate added to every
+  comparison put every comparison behind its ties on every question (WikiTableQuestions dev listings equal to the
+  base's: 212 of 300 with it, 268 without). A new form must not add a coordinate to a condition that exists.
+- New candidates move the choice's probabilities on questions that do not call for them, and the mark, fitted on the
+  old listings, drifts: of the 4 newly unmarked wrong on wtq-fresh3, 2 are the same program as the base's with a mark
+  that went from warned to answered. Each form was therefore built only where the reading names it (contrasts under
+  the read operator, date figures under a date type, an unheld year where no cell writes it); that took the batch from
+  15 won, 13 lost, 166 -> 172 to the figures above.
+- Not built at all: a whole-word text match, a rank a line holds, the time of day of a timestamp, the second highest
+  among distinct values, a list cell's membership, either of two columns, seasons, a month as a number.
+
+## A State column joins the states: on an Australian list "customers from Australia" is 40 by the state's country and "from US" 0 by the retry; state names matched 174 -> 188 of 188; the keep gate 0 won, 0 lost, kept, no accuracy gain claimed (2026-12-22)
+
+The owner's entry list (DECISIONS.md, same date) on made-up lists of its shape (40 lines, 17 columns, Australian
+addresses; no line of his sheet), each question through the served entry (`KnowledgeReasoner.serve`, Option 1, live
+Postgres and Decisions API) with the retry its mark owes. Base: main at 7ab8f1aa with the promoted words. Change: the
+tree of this entry with the candidate words (`training/kb_tables/data/experiments/states-20261222/`, 559,706 rows over
+26 tables: 6 new surfaces, every table's floor unchanged, `under` holding U.S. state under administrative territorial
+entity). The code alone moves nothing: a bundle with no `under` lists the named type's table alone.
+
+| State written as | Question | Base | Change |
+|---|---|---|---|
+| VIC on every line | (the State column) | named an administrative territorial entity, cell share 0.0, joins nothing | joins the states, cell share 1.0 |
+| | number of customers from US | engine 1 (the different State), very likely wrong; the retry "... does not include a country column ...", sent with "Which interpretation should I use?" | engine 1 (the different State → country), very likely wrong; the retry 0 |
+| | number of customers from Australia | 40 with no condition, likely wrong (0.53) | 40 where State → country is "Australia", likely correct (0.95) |
+| VIC, NSW, QLD, WA, SA | from US / from Australia | not read | engine 1, very likely wrong, the retry 0 / 40 by the state's country (0.97) |
+| CA, TX, NY, WA, FL | from US / from Australia | not read | 40 where State → country is "United States" (0.96) / engine 40 with no condition, very likely wrong, the retry 0 |
+| VIC, NSW, QLD, WA, SA, read after the American list in one process | from US / from Australia | not read | as before it: WA is Western Australia here and Washington there |
+
+A question the sheet cannot answer ("how many customers are over 60 years old", "average rainfall in the customers'
+suburbs", on each list): the retry's reason is the reply ("The spreadsheet does not contain any rainfall data for the
+suburbs."), with no question after it, where it was sent with "Which interpretation should I use?".
+
+The states table's words (`codes_probe`, each country's divisions as a column of made-up lines, the candidate words):
+
+| | Before | After |
+|---|---:|---:|
+| Division names matched to the right row, of 188 | 174 (14 unmatched) | 188 |
+| Codes in a column, of 154 | 123 right, 2 wrong, 29 unmatched | 129 right, 2 wrong, 23 unmatched |
+| Each code as a column of one value, of 77 | 67 right, 1 wrong, 9 unmatched | 70 right, 1 wrong, 6 unmatched |
+
+The two wrong codes are the same before and after: India's LA read as Louisiana and the United States' MP as Madhya
+Pradesh. A "City, State" column: Australian codes ("Geelong, VIC") and German names ("Munich, Bavaria") are now read
+by their parts, 8 of 8 cells each with the field typed a state; United States codes, Canadian codes and names and
+Australian names are read whole as before, most whole cells being a city's own word (7, 7, 8 and 6 of 8).
+
+The keep gate (`regress/sets/gates/2026-12-22-st-gate.json`; base the runs of a3815cf7's gate, engine alone on the
+three public sets, the judge half through the served entry):
+
+| Set | Base right | Change right | Won / lost | Unmarked and wrong |
+|---|---:|---:|---|---|
+| wtq-fresh3, 1,000 | 798 | 798 | 0 / 0 | 83 -> 83 |
+| databench-unread, 368 (308 answered) | 246 | 246 | 0 / 0 | 38 -> 38 |
+| hitab-judge, 296 | 241 | 241 | 0 / 0 | 21 -> 21 |
+| Judge half, served, 296 | 241 (221 first) | 241 (221 first) | 0 / 0 | 24 -> 24 |
+
+Kept, no accuracy gain claimed (sign test p = 1.0): the gate's sets hold no sheet of this shape, and this is not an
+accuracy gain on questions no one read. The four dev replays on the finished tree are at exact parity with the
+committed reference (WikiTableQuestions dev 300, messy 120, fresh dev 622, DataBench dev 300: no answer changed, no
+call missing), and the demo's 91 questions on its maps answer as main's do, field for field (the demo replay is not
+at parity with its committed reference on main either: 20 mismatches and 2 misses on both).
+
+A sweep of the common place and entity columns on made-up sheets through the same path (`shapes_probe`, the candidate
+words), to find what else joins nothing:
+
+| Column | Columns joined | Cells right |
+|---|---:|---:|
+| Country by name | 1 of 1 | 24 of 24 |
+| Country by 2-letter code (38 codes under two headers) | 2 of 2 | 62 of 76 |
+| Country by 3-letter code | 1 of 1 | 30 of 38 |
+| Country by its people's name ("Australian") | 0 of 2 | 0 of 76 |
+| State of the eight countries, by name, under State, Province, Region and State/Province headers | 4 of 4 | 96 of 96 |
+| State of ten other countries (Japan, Brazil, Mexico, China, Spain, Netherlands, South Africa, New Zealand, Switzerland, Nigeria) | 0 of 10 | 0 of 205 |
+| City (capitals; towns of 20,000 to 200,000 people in four countries) | 9 of 9 | 213 of 216 |
+| Fifteen entity tables (university, hospital, bank, car model, film ...) | 15 of 15 | 360 of 360 |
+
+Every state column of the sweep is named an administrative territorial entity (0.77 to 0.91) and joins only through
+the tables under it.
+
+Not built, each found here: the engine's own reading states no condition on a place no line holds, so "from US" on
+an Australian list is 1 by the engine and 0 only by the retry; the divisions of countries outside the eight join
+nothing (the reach is by the state's name, `connected.py WORLDS`, so two countries' divisions of one name cannot both
+be rows); a nationality column joins nothing; 7 of 38 two-letter country codes and 8 of 38 three-letter ones are
+unmatched, and of the divisions' 154 codes 23 are unmatched and 2 wrong; cities in the 14 added divisions get a
+region at the next `sync_wikidata --regions` fill; a postcode has no table; Option 2's local bundle is not rebuilt.
+
+Tests: `tests/test_kb_columns.py`, `tests/test_connected.py`, `tests/test_converse.py`, `tests/test_source_sync.py`,
+`tests/test_dimension_model.py`, `web/tests/turn_check.test.js`, `web/tests/browser/release-flow.spec.js`. Records: the
+gate's public run under `regress/sets/public/records/st-gate`, the judge half's two reads in
+`regress/sets/frozen_reads/2026-12-22-st-judge{,2}.json` (the second on the finished tree), their calls in
+`regress/sets/calls` and `regress/sets/retry_calls`.
+
+The word bundle was promoted on 2026-12-23 at weights revision 0e741dde (`engine/data/weights_manifest.json`); the gate's engine hash is of this tree reading the same bundle from the candidate folder, before the manifest named it.
+
 ## The top group's figure, stated ranges, a list's items and a text's characters: DataBench training's find set 290 -> 297 of 340 answered; never-read DataBench 245 -> 246 of 368, 3 won and 2 lost; kept, no accuracy gain claimed (2026-12-22)
 
 Four forms the Decisions path could not build, found on DataBench training's find set (`python -m regress.run_public

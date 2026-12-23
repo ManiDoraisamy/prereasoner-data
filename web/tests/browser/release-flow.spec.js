@@ -1723,8 +1723,11 @@ test('an answer very likely wrong is shown at once and replaced in place by its 
 // The same retry coming back while its turn is still the last one: the answer changes in view, the workbook opens the
 // retry's stored analysis, and a retry that does not come back leaves the first answer with its mark and a Retry. So
 // does a retry the chat answers with its sentence for a failed engine call (a normal response, no mark in its trace):
-// until 2026-11-28 that sentence took the answer's place and the mark went with it.
-for(const outcome of ['answers','fails','errors','answered in another tab first'])test('a retry that '+outcome+' settles the live turn in place',async({page})=>{
+// until 2026-11-28 that sentence took the answer's place and the mark went with it. A retry that finds the sheet cannot
+// answer the question withdraws the first reading: its reason is the reply, with no mark, and the first reading's steps
+// and result leave the workbook (the owner's entry list, 2026-12-22: a filter step that kept one row and a result
+// of 1 stood beside "The spreadsheet does not include a country column").
+for(const outcome of ['answers','fails','errors','answered in another tab first','finds the sheet cannot answer'])test('a retry that '+outcome+' settles the live turn in place',async({page})=>{
   await mockAuth(page);
   await page.addInitScript(()=>{
     sessionStorage.setItem('pr_world_tables',JSON.stringify([{name:'orders',data:'order_id,city,amount\n1,Paris,120\n2,Lyon,60'}]));
@@ -1740,6 +1743,12 @@ for(const outcome of ['answers','fails','errors','answered in another tab first'
       json.traces=[{jobId:'retry',question:body.message,engine:{status:'error',error:'engine unavailable'}}];
       return route.fulfill({response,json});
     }
+    if(body.retry&&outcome==='finds the sheet cannot answer'){
+      json.reply='The sheet has no column of costs.';
+      json.traces=[{jobId:'retry',question:body.message,engine:{status:'clarify',clarify:{reason:json.reply,dropped:[]},
+        check:{state:'retried',level:null,confidence:null,answerable:false,reason:json.reply}}}];
+      return route.fulfill({response,json});
+    }
     json.reply=body.retry?'180':'2';
     json.traces[0].engine.check=body.retry
       ? {state:'retried',level:'likely_correct',confidence:null,reason:'Retried: Gemini 4 Neon wrote this query.',retry:{sql:'SELECT SUM("amount") FROM "orders"'}}
@@ -1752,13 +1761,21 @@ for(const outcome of ['answers','fails','errors','answered in another tab first'
   await page.goto('/reason');
   const turn=page.locator('.turn-pair').last();
   await expect.poll(()=>sent.length).toBe(2);
-  await expect(turn.locator('.turn-check')).not.toHaveClass(/check-retrying/);
+  if(outcome==='finds the sheet cannot answer')await expect(turn.locator('.turn-check')).toHaveCount(0);   // no mark is left
+  else await expect(turn.locator('.turn-check')).not.toHaveClass(/check-retrying/);
   await expect(page.locator('#chatsend')).toBeEnabled();
   await expect(page.locator('.analysiserror')).toHaveCount(0);
   if(outcome==='answers'){
     await expect(turn.locator('.turn-answer')).toContainText('180');
     await expect(turn.locator('.turn-check')).toHaveClass(/check-likely_correct/);
     await expect(page.locator('.wb.result tbody')).toContainText('180');
+  }else if(outcome==='finds the sheet cannot answer'){
+    await expect(turn.locator('.turn-answer')).toHaveText('The sheet has no column of costs.');
+    await expect(turn.locator('.turn-check')).toHaveCount(0);
+    await expect(page.locator('.wb.result')).toHaveCount(0);    // the first reading's result is no answer's
+    expect(await page.evaluate(()=>BOOK.filter(s=>s.cls==='deriv').length)).toBe(0);
+    expect(await page.evaluate(()=>BOOK.filter(s=>s.cls==='input').length)).toBe(1);   // the person's sheet stays
+    await expect(page.locator('#rail .resultline')).toHaveCount(0);
   }else if(outcome==='answered in another tab first'){
     await expect(turn.locator('.turn-answer')).toContainText('190');
     await expect(turn.locator('.turn-answer')).not.toContainText('180');

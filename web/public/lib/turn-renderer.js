@@ -519,14 +519,17 @@
   // opened, where it opened one). ``retried``: the chat's answer to the same question asked with retry:true ({reply,
   // check}), or null when it did not come back. Only a reply whose check says the retry ran (state retried) takes the
   // turn's place: its answer, keeping what the engine's first answer was (``check.first``: its first line, its reason,
-  // and the original workbook revision), or a reply that the sheet cannot answer the question (``answerable`` false), with no mark.
+  // and the original workbook revision), or a reply that the sheet cannot answer the question (``answerable`` false), with no mark:
+  // that reply withdraws the first reading (``withdrawn``), whose steps and result are then no answer's, and a client
+  // that shows a workbook takes them out of it (a filter step that kept one row and a result of 1 stood beside
+  // "The spreadsheet does not include a country column", 2026-12-22).
   // Anything else leaves the turn as it was, with a note of why (``check.note``): a retry whose query failed or
   // found no value, and a reply that carries no check at all. That last one is the chat's sentence for a failed
   // engine call, which until 2026-11-28 took the answer's place and its mark.
   function revisedTurn(turn, retried) {
     var was = (turn && turn.check) || {}, now = retried && retried.check;
     if (retried && retried.reply && now && now.state === 'retried') {
-      if (now.answerable === false) return {replaced: true, reply: retried.reply, check: null};
+      if (now.answerable === false) return {replaced: true, withdrawn: true, reply: retried.reply, check: null};
       var first = was.first || {reply: firstLine(turn.reply), reason: String(was.reason || '')};
       if (!was.first && turn.analysis) first.analysis = turn.analysis;
       return {replaced: true, reply: retried.reply, check: Object.assign({}, now, {first: first})};
@@ -607,7 +610,8 @@
       shown.check = now.check;
       if (now.replaced) {
         shown.status = 'answered';
-        if (kept.retry.analysis) shown.analysis = kept.retry.analysis;
+        if (now.withdrawn) shown.analysis = null;              // the first reading's workbook is no answer's
+        else if (kept.retry.analysis) shown.analysis = kept.retry.analysis;
         shown.calls = Array.isArray(kept.retry.calls) ? kept.retry.calls : [];
       }
     }

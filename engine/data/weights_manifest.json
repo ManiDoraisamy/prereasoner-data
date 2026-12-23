@@ -14,11 +14,11 @@
     }
   },
   "files": {
-    "kb_words/scale.npy": "01c145f4aaa2540d362bcf502fc5776ff2b47858ff04d6c715344e93c65a7197",
-    "kb_words/vectors.npy": "71b4e9abee2f2a96660e6a172fe1d6ad9f2d63aead762496265bbda5eebac56e",
-    "kb_words/words.json": "6728a16cad66c1e6ffbd81cd3160e8c6e1e9055dad6f340ec1dfae12bc5080fa"
+    "kb_words/scale.npy": "210891913ca56e3a8800d3c6604aa3c1c425ab0578ffec09848f296f4fcd6e90",
+    "kb_words/vectors.npy": "c2dffa1ff2036b41cdd00189a05eb60ba844b75737ecb068605ad234001e77af",
+    "kb_words/words.json": "a1cbc81be90c42666c7a68bcf76ad3cdf9e03cf8471a1b5410d12c3aeb21a3e5"
   },
   "repository": "prereasoner/prereasoner-weights",
-  "revision": "ef51e2cf7fa62ca92bcb0a43722fd639f2861951",
+  "revision": "0e741ddede38b9abfd9a27225bb60d7ff69dfc6f",
   "version": 1
 }

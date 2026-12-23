@@ -31,7 +31,11 @@ from engine.tables import qident, qlit
 
 ARROW = " → "
 # A place or entity link needs this many distinct matched cells: production types an entity column from three cells up
-# (engine/knowledge_query.py prepare_table); two cells ("Yes", "No") can both be city names.
+# (engine/knowledge_query.py prepare_table), and one of two cells can be a place's name by chance (a yes/no column was
+# routed as cities with one of its two cells matched: the demo's bank-marketing, regress/sets/demo_maps). A place
+# column every one of whose distinct cells is matched is linked with fewer: an entry list of one state ("VIC" on every
+# line) or two is a State column all the same, and with no link "customers from US" found no country to read
+# (2026-12-22).
 LINK_MIN_CELLS = 3
 RATE_PREFIX = "rate_to_"     # a knowledgebase exchange-rate column, the currency it converts to after it
 UNMATCHED_NAMES = 5          # the cells an answer's unmatched lines are named by (``unmatched``)
@@ -240,7 +244,8 @@ def links_on(catalog: Catalog, links: RequestLinks, target: str | None = None) -
     with no place column), its money columns read in ``target`` when the question asks for one, and its keys. A
     compiled table is its request table by tab, a column by its place, kept only where the compiled column is the
     request table's column at that place; a place or entity column is linked when its mapping holds at least
-    LINK_MIN_CELLS of its distinct cells, a place column only when production routes on its cells (CELL_SHARE)."""
+    LINK_MIN_CELLS of its distinct cells, a place column only when production routes on its cells (CELL_SHARE), and a
+    place column of fewer distinct cells when its mapping holds every one of them."""
     by_tab = {table.tab: table for table in catalog.tables if table.kind == KIND_TABLE}
 
     def at(tab: str, position: int | None):
@@ -256,7 +261,7 @@ def links_on(catalog: Catalog, links: RequestLinks, target: str | None = None) -
         table = at(place.tab, place.position)
         share = place.matched / place.cells if place.cells else 0.0
         if (table is not None and place.world_type in WORLDS and place.bridged and share >= CELL_SHARE
-                and place.matched >= LINK_MIN_CELLS):
+                and (place.matched >= LINK_MIN_CELLS or place.matched == place.cells)):
             out.append(Link(table.id, place.position, place.column, place.world_type, place.mapping))
     placed = {link.table_id for link in out}
     for entity in links.entities:

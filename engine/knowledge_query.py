@@ -375,12 +375,15 @@ class KnowledgeQuery(TableQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, Ent
         A column of three or more cells that is no surrogate key (engine/kb_columns.py ``key_role``) and whose distinct
         cells are CELL_SHARE or more TEXT (``names_entities``) is typed by the Decisions API where the bundle holds no
         typed column head (``KbColumns.named``: every such column of the table in one closed question among every type
-        with a table and none, its typing record named by "decisions"); else it is read by the typed column head, which lists the tables
+        with a table and none, its typing record named by "decisions", its score the API's probability of the table's
+        type), and is listed the table of the type the API names, then those of the types under it
+        (``KbColumns.listed``); else it is read by the typed column head, which lists the tables
         it may join, the likeliest first (``KbColumns.candidates``): the table of the most specific fired type that has
         one; then the tables of the types under a fired type, by their own sigmoid but whatever it is; then those of
         the other fired types. A column it lists no table for but leans to (``KbColumns.leans``) is asked of the
         Decisions API, the head's fallback (``decide_types``, every column so asked in one call), and is listed the
-        table of the type the API names when the head leans to that type; its typing record is named by "decisions".
+        table of the type the API names, and those of the types under it, when the head leans to that type; its
+        typing record is named by "decisions".
         A column the head neither lists nor leans on joins nothing, and no model is asked. A composite
         column it lists a table for is read as an SQL row type by the first (``read_split``); one it lists none for is
         not split, its fields qualifying no entity (a hospital report's 66 columns were split for the 7 a table names,
@@ -391,8 +394,8 @@ class KnowledgeQuery(TableQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, Ent
         near zero, and trying such a table only at its own sigmoid's half lost SemTab's served cells 351,554 -> 347,932
         right (spider/results/RESULTS.md, 2026-12-05), while a column of counties is joined to cities the same way. A
         synthesized measure-currency column holds an ISO code the engine wrote, never an entity."""
-        from engine.kb_columns import (CELL_SHARE, decide_types, join_columns, kb_columns, key_role, names_entities, read_split,
-                                       sql_type_shares)
+        from engine.kb_columns import (CELL_SHARE, decide_types, join_columns, kb_columns, key_role, named_type, names_entities,
+                                       read_split, sql_type_shares)
         columns, typing, keys = [], [], []
         for ci, col in enumerate(table["columns"]):
             if is_synthetic_currency_column(col):
@@ -409,7 +412,7 @@ class KnowledgeQuery(TableQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, Ent
         by_api = set()
         if not reader.head:
             with request_timing.span("kb_type_decisions"):
-                named = [[(found, None)] if found else [] for found in reader.named(table["name"], columns)] if columns else []
+                named = reader.named(table["name"], columns) if columns else []
             by_api = {i for i, found in enumerate(named) if found}
         else:
             with request_timing.span("typing"):
@@ -420,10 +423,12 @@ class KnowledgeQuery(TableQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, Ent
             if leaning:
                 with request_timing.span("kb_type_decisions"):
                     answered = decide_types(table["name"], [columns[i] for i in sorted(leaning)], sorted(reader.table_of))
-                for i, kind in zip(sorted(leaning), answered):
-                    if kind in leaning[i]:
-                        named[i] = [(reader.table_of[kind], leaning[i][kind])]
-                        by_api.add(i)
+                agreed = [(i, kind) for i, kind in zip(sorted(leaning), map(named_type, answered)) if kind in leaning[i]]
+                with request_timing.span("typing"):
+                    sigmoids = reader.scores([columns[i] for i, _kind in agreed])
+                for (i, kind), row in zip(agreed, sigmoids):
+                    named[i] = reader.listed(kind, row)
+                    by_api.add(i)
         decided = {i: found for i, found in enumerate(named) if found}
         splits = {}
         with request_timing.span("typing"):

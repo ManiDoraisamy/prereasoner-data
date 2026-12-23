@@ -73,17 +73,22 @@ def unread_words_reply(words, options=()) -> str:
     return f"I couldn't tell what {quoted} {verb} in your sheets. Ask again with the column's name as the sheet spells it."
 
 
-def clarify_reply(clarify: dict[str, Any]) -> str:
+def clarify_reply(clarify: dict[str, Any], unanswerable: bool = False) -> str:
     """The engine's clarification, with the question it proposes quoted as one the user can send. One without a
     reason or a proposal names the words it could not read: "Which interpretation should I use?" with nothing
     to choose from was the whole reply to "keyword volume for home inspection checklist" (2026-10-05). A refusal
     naming cells that are not numbers says why there is no answer and asks nothing: it ended "so it can't be
-    totaled. Which interpretation should I use?" (the planted-text test in the browser, 2026-10-09)."""
+    totaled. Which interpretation should I use?" (the planted-text test in the browser, 2026-10-09). So does the
+    retry's word that the sheet does not hold what the question asks (``unanswerable``: its check's ``answerable``
+    false, engine/tables.py retry_answer): "The spreadsheet does not include a country column to identify which
+    customers are from the US. Which interpretation should I use?" offered no interpretation (2026-12-22)."""
     proposed = str(clarify.get("proposed") or "").strip()
     dropped = [str(word).strip() for word in clarify.get("dropped") or () if str(word).strip()]
     if not clarify.get("reason") and not proposed and dropped:
         return unread_words_reply(dropped)
     reason = str(clarify.get("reason") or "I need one more detail before I can answer that.").strip()
+    if unanswerable:
+        return reason if reason[-1:] in ".?!" else reason + "."
     if proposed:
         sentence = reason if reason[-1:] in ".?!" else reason + "."
         return f"{sentence} Try asking: “{proposed}”"
@@ -159,7 +164,7 @@ def retried_reason(reason: Any) -> str:
 def terminal_reply(shaped: dict[str, Any]) -> str:
     """Render the engine's terminal facts, without an external presentation model."""
     if shaped.get("status") == "clarify":
-        return clarify_reply(shaped.get("clarify") or {})
+        return clarify_reply(shaped.get("clarify") or {}, unanswerable=(shaped.get("check") or {}).get("answerable") is False)
     if shaped.get("status") == "error":
         return error_reply(shaped)
     answer = shaped.get("answer") or {}

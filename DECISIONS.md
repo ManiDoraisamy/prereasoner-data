@@ -5,6 +5,89 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A column is tried on the tables under the type the Decisions API names: a State column joins the states (2026-12-22)
+
+The owner's entry list (2026-12-22): Australian addresses, State "VIC" on every line. "number of customers from US" was
+answered "The spreadsheet does not include a country column to identify which customers are from the US. Which
+interpretation should I use?" Traced on a made-up list of the same shape through the served entry (40 lines, 17
+columns): the Decisions API names the State column an administrative territorial entity (0.83; U.S. state 0.01, as an
+Australian state is none), the column was listed that one type's table, which holds counties and no state (cell share
+0.0), and it joined nothing, written "VIC" or "Victoria" alike. Nothing then linked a line to a country: the engine's
+own answer was 1, marked very likely wrong, and the owed retry said the tables hold no country.
+
+- **The tables under the named type** (`engine/kb_columns.py` `KbColumns.listed`, `named`, `named_type`;
+  `decide_types` returns each option's probability). A column the API names a type is listed that type's table, then
+  the tables of the types under it, the likelier by the API first, `CANDIDATE_TABLES` at most; `join_columns` tries
+  them in turn, as it does the head's (`candidates`), and the column joins the first of which half its cells are
+  words. The order between the types is the knowledgebase's own (`training/kb_tables/export.py` `type_order`, written
+  beside the words; `vectors.py assemble` puts it in `kb_words/words.json` as `under`; `promote.py words_problems`
+  refuses a bundle without it). Among the bundle's 24 types with a table it is one fact: U.S. state lies under
+  administrative territorial entity. A bundle with no order lists the named type's table alone, as before. Both
+  callers read the listing (`engine/knowledge_query.py` `_route_table`, where the API and the head agree too;
+  `engine/dimension.py`). The named type's own table is tried first, so a column that joined a table joins the same
+  one.
+- **A composite cell's field the same way** (`field_types`, `KbColumns.listings`). The state field of
+  "Geelong, VIC" was typed on its likeliest table alone and had no type, so the cell was no row and a City column so
+  written was read whole: of eight such cells with Australian codes one was a city's word, of eight German ones
+  ("Munich, Bavaria") none. A field is now listed as a column is and typed by the first listed table that holds half
+  its values (`join_columns`). With the typed head a field is listed its likeliest table alone, as before.
+  "Austin, TX" is unchanged: the whole cell is the city's own word.
+- **A place column of one or two values is linked** (`engine/program/connected.py` `links_on`). `LINK_MIN_CELLS`
+  dropped a place link whose mapping held fewer than three distinct cells: the owner's State column holds one. A
+  place column is linked with fewer when its mapping holds every one of its distinct cells. One of two cells is
+  still no link, nor two of three: the demo's bank-marketing routes two two-valued columns (default, loan) as cities
+  by one of their two cells and complex-unsold-products a category column by two of its three, and linked they put a
+  city's columns on those workbooks, so six of the demo's 91 questions read texts production's workbook never held.
+  Entity links keep the three-cell rule.
+- **A cell's choice is kept for the column it was read in** (`KbColumns.matches`, `column_context`,
+  `CELL_CONTEXTS`). The API chooses a cell's entity beside the column's other values, and its choice was kept once a
+  process by the table and the cell alone: "WA" beside VIC, NSW and QLD is Western Australia, beside CA, TX and NY it
+  is Washington, and whichever sheet an instance read first decided the cell for every later one, whoever's it was.
+  The choice is kept by the column's shown values (the first `CONTEXT_CELLS` of its seeded draw, the same in the
+  share's two stages and the match) and read back for those alone; eight contexts a cell, the latest kept. Two
+  columns of a round with the same values ask once; two with different values ask each for itself. A wide column's
+  first share stage showed a second draw of its first 32 sampled cells and now shows the column's own, so its bodies
+  differ from the recorded ones on the served path (sent live once and recorded).
+- **The states table completed, by its rows** (`db/sync/sync_states.py`, dry by default). `public.admin`, which the
+  states table and its words are built from, held 175 divisions of eight countries (United States, India, France,
+  Italy, Germany, Canada, Australia, United Kingdom) and lacked some of theirs. The sync adds every division Wikidata
+  lists as contained in one of those countries today (P150 on a statement that has not ended, the item of a class
+  under administrative territorial entity and not dissolved): 14 rows, Queensland, Quebec, Hamburg, Saarland,
+  England, Manipur, Delhi, Chandigarh, Guam and five external or dependent territories; Lorraine is left out as no
+  administrative entity today. Written to production's knowledgebase on 2026-12-22 in one transaction
+  (`public.admin`, `knowledgebase."States"`, `knowledgebase."u_s_state"`, `knowledgebase."words"`), and inert until
+  the word vectors built from the words are promoted. A division's code is registered as no word: two-letter codes
+  are shared between countries (WA, TN, NT, LA, GA, MP), a word two entities share names one of them whatever the
+  sheet, and the API's choice in the column's context names the right one.
+- **A retry that cannot answer says why and asks nothing** (`engine/answer_presentation.py` `clarify_reply`,
+  `terminal_reply`; `web/public/lib/turn-renderer.js` `revisedTurn`, `web/public/lib/workbook.js`
+  `withdrawReading`). The retry's word that the sheet does not hold what the question asks (`check.answerable`
+  false) was sent as a clarification, and every clarification without a question mark got "Which interpretation
+  should I use?" with nothing to choose. The reason is now the reply. The first reading's steps and result (a
+  filter step that kept one row, a result of 1) stood in the workbook beside that reply: the web client takes them
+  out (`withdrawn`), the person's sheets and saved reference data staying. The add-ons write no sheets and already
+  take the retried turn whole.
+- **What it does not change.** No rule of a type's check, no floor, no cut: a column joins only when its type is
+  named and half its cells are the table's words. The typed head's listing, and Option 2's local bundle, which is
+  not rebuilt here. A state reached by its name: the reader reaches a state's country through the state's name
+  (`connected.py WORLDS`), so two countries' divisions of one name cannot both be rows, and the divisions of
+  countries outside the eight (Japan's prefectures, Brazil's states) are not added by this sync.
+- **Measured** (`spider/results/RESULTS.md`, same date). The keep gate: no first answer won or lost on its four
+  sets, unmarked and wrong 166 -> 166, kept with no accuracy gain claimed
+  (`regress/sets/gates/2026-12-22-st-gate.json`); its sets hold no sheet of this shape. The dev replays are at
+  parity and the demo's 91 questions answer as main's do.
+- **Not built.** The engine's own reading states no condition on a place no line holds: on the Australian list "from
+  US" is answered 1 by the engine, marked very likely wrong, and 0 by the retry it owes. A reach keyed by the cell's
+  entity instead of its name, which more countries' divisions and codes as words both need. A nationality column
+  ("Australian") joins nothing; a postcode has no table.
+- Tests: `tests/test_kb_columns.py` (`test_a_type_the_api_names_lists_the_tables_under_it`,
+  `test_a_state_column_joins_the_states_under_the_type_the_api_names`,
+  `test_a_composite_cells_field_is_typed_by_the_first_listed_table_that_holds_it`,
+  `test_a_cells_choice_is_kept_for_its_columns_context`), `tests/test_connected.py`
+  (`test_a_place_column_of_one_value_is_linked`), `tests/test_converse.py`
+  (`test_a_sheet_that_cannot_answer_says_why_and_asks_nothing`), `tests/test_source_sync.py` (the states sync's two),
+  `tests/test_dimension_model.py`, `web/tests/turn_check.test.js`, `web/tests/browser/release-flow.spec.js`.
+
 ## Large workbooks: a workbook is kept with its connected forms, the cache follows the cell limit, one large preparation at a time (2026-12-22)
 
 Three rules of the prepared-workbook cache (`engine/prepared.py`), found by reading DataBench test's 079_Coffee
@@ -934,7 +1017,8 @@ the next: `Page 1-6`'s 28 typed columns made 62 calls one after another.
   run side by side (eight at a time). Each call is the one the column asked before: one table, `DECIDE_BATCH` cells of
   one column, that column's context draw (`CONTEXT_CELLS`). A cell an earlier column of the stage asks about of the
   same table is not asked again for a later one, as it was answered before the later one was read when they were
-  asked in turn; `match` is `matches` of one column. Recorded answers hold: no body changes.
+  asked in turn; `match` is `matches` of one column. Recorded answers hold: no body changes. (Since 2026-12-22 only
+  where the two columns show the same values: a cell's choice is kept for its column's context, that date's entry.)
 - **What it does not change.** Which tables a column lists (`KbColumns.candidates`), the shares, the joins and the
   cells' words: every set reads the same. The listing of the tables under a fired type with no table of its own
   (organism, person, federated state, ...) stays; dropping it was measured and not kept (spider/results/RESULTS.md,
@@ -943,7 +1027,7 @@ the next: `Page 1-6`'s 28 typed columns made 62 calls one after another.
   (13 calls at once, not 62 one after another); the links ledger, SemTab and the dev replay are main's to the record,
   with no call that main did not make.
 - Test: `tests/test_kb_columns.py` `test_the_decisions_api_is_asked_about_every_columns_cells_at_once` (two columns'
-  calls must be open together, and a cell two columns of a stage share is asked once).
+  calls must be open together, and a cell two columns of the same values share is asked once).
 
 ## The evaluations refuse what the engine refuses: a CSV file, and a public set's tables, go through the engine's own upload checks (2026-12-10)
 

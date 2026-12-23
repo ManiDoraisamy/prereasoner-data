@@ -869,6 +869,116 @@ def test_the_county_sync_adds_the_counties_the_table_lacks_into_the_columns_it_h
     assert applied.index(inserts[0]) < applied.index("COMMIT") < applied.index(words), applied   # the rows are kept first
 
 
+def test_a_division_the_states_table_lacks_is_added_for_a_country_it_covers():
+    """The states table held five of Australia's six states: a State column written QLD had no word to be, and "number
+    of customers from US" on an entry list of Australian addresses could not be read by the state's country
+    (2026-12-22). db/sync/sync_states.py adds the divisions Wikidata lists today for a country the table covers: one
+    the table holds is left as it is, and so is one with no name, one of no class of administrative entity today
+    (Lorraine, a region of France until 2015), and one whose name another row carries (the reader reaches a state's
+    country by its name). A new row's level is its class the country's held divisions carry as theirs."""
+    from db.sync import sync_states
+
+    held = [{"qid": "Q36687", "name": "Victoria", "country_qid": "Q408", "country": "Australia", "level": "state of Australia"},
+            {"qid": "Q3224", "name": "New South Wales", "country_qid": "Q408", "country": "Australia", "level": "state of Australia"},
+            {"qid": "Q22", "name": "Scotland", "country_qid": "Q145", "country": "United Kingdom",
+             "level": "constituent country of the United Kingdom"}]
+    found = [{"qid": qid, "country_qid": country, "population": population, "capital_qid": None}
+             for qid, country, population in (("Q21", "Q145", 57106398), ("Q1137", "Q142", 2345197), ("Q3224", "Q408", 8414000),
+                                              ("Q36074", "Q408", 5618800), ("Q900001", "Q408", None), ("Q900002", "Q145", 7))]
+    kinds = {"Q36687": {"Q5852411"}, "Q3224": {"Q5852411"}, "Q22": {"Q6256", "Q3336843"}, "Q21": {"Q6256", "Q3336843"},
+             "Q36074": {"Q5852411"}, "Q900001": {"Q5852411"}, "Q900002": {"Q3336843"}}
+    names = {"Q21": "England", "Q1137": "Lorraine", "Q36074": "Queensland ", "Q900001": None, "Q900002": "victoria"}
+    class_names = {"Q5852411": "state of Australia", "Q6256": "country", "Q3336843": "constituent country of the United Kingdom"}
+    add, left = sync_states.missing(held, found, kinds, names, class_names)
+    assert add == [{"qid": "Q21", "name": "England", "country_qid": "Q145", "country": "United Kingdom",
+                    "level": "constituent country of the United Kingdom", "population": 57106398, "capital_qid": None},
+                   {"qid": "Q36074", "name": "Queensland", "country_qid": "Q408", "country": "Australia",
+                    "level": "state of Australia", "population": 5618800, "capital_qid": None}], add
+    assert {row["qid"]: row["why"] for row in left} == {"Q1137": "of no class of administrative entity today",
+                                                        "Q900001": "no name", "Q900002": "its name is another row's"}, left
+    # the reads: a country's list today (no ended or deprecated statement, no dissolved item), a class of today's
+    for needed in ("p:P150", "pq:P582", "wdt:P576", "wikibase:DeprecatedRank"):
+        assert needed in sync_states.DIVISIONS, needed
+    for needed in ("p:P31", "pq:P582", "wdt:P279* wd:Q56061", "wikibase:DeprecatedRank"):
+        assert needed in sync_states.CLASSES, needed
+    entity = "http://www.wikidata.org/entity/"
+    bound = [{"x": {"value": entity + "Q36074"}, "c": {"value": entity + "Q408"}, "population": {"value": "5618800"}},
+             {"x": {"value": entity + "Q176"}, "c": {"value": entity + "Q16"}, "capital": {"value": entity + "Q2145"}}]
+    with patch.object(sync_states, "wdqs", lambda query, **_how: bound):
+        assert sync_states.listed(["Q16", "Q408"]) == [
+            {"qid": "Q176", "country_qid": "Q16", "population": None, "capital_qid": "Q2145"},
+            {"qid": "Q36074", "country_qid": "Q408", "population": 5618800, "capital_qid": None}]
+
+
+def test_the_states_sync_writes_a_division_where_a_rebuild_would_write_it():
+    """A dry run reads the staging table and writes nothing. ``--apply`` writes each new division to public.admin,
+    knowledgebase."States", knowledgebase."u_s_state" (its country's and continent's ids) and its word (type state,
+    keyed by its id, the States row as props), as build_world, build_u_s_state and build_words write one from its
+    staging row; a table that already holds the division takes nothing, so a run after a stopped one finishes it."""
+    import psycopg2.extras
+
+    from db.sync import sync_states
+
+    add = [{"qid": "Q36074", "name": "Queensland", "country_qid": "Q408", "country": "Australia",
+            "level": "state of Australia", "population": 5618800, "capital_qid": "Q34932"},
+           {"qid": "Q176", "name": "Quebec", "country_qid": "Q16", "country": "Canada",
+            "level": "province of Canada", "population": 8501833, "capital_qid": None}]
+    events = []
+
+    class Cursor:
+        rowcount = 2
+
+        def execute(self, sql, params=None):
+            events.append(sql.split(" ", 1)[0])
+            self.rows = ([("Q36687", "Victoria", "Q408", "Australia", "state of Australia")] if "FROM public.admin" in sql else
+                         [("quebec",)] if 'FROM knowledgebase."States"' in sql else
+                         [("Q408", "Q55643"), ("Q16", "Q49")] if 'FROM knowledgebase."country"' in sql else
+                         [("Q176",)] if 'FROM knowledgebase."words"' in sql else [])
+
+        def fetchall(self):
+            return self.rows
+
+    class Connection:
+        def cursor(self):
+            return Cursor()
+
+        def commit(self):
+            events.append("COMMIT")
+
+        def close(self):
+            events.append("CLOSE")
+
+    def execute_values(_cursor, sql, rows):
+        events.append(("INSERT", sql, [tuple(row) for row in rows]))
+
+    def run(*arguments, rows=add):
+        del events[:]
+        with patch.object(sync_states, "read", lambda held: (rows, [])), patch.object(sync_states, "connect", Connection), \
+                patch.object(psycopg2.extras, "execute_values", execute_values), \
+                patch.object(sys, "argv", ["sync_states", *arguments]), contextlib.redirect_stdout(io.StringIO()):
+            assert sync_states.main() == 0
+        return list(events)
+
+    assert run() == ["SELECT", "CLOSE"], events                                 # the staging rows: no write
+    assert run("--apply", rows=[]) == ["SELECT", "CLOSE"], events               # nothing to add: no write
+    applied = run("--apply")
+    inserts = {event[1].split("(")[0].replace("INSERT INTO ", "").strip(): event for event in applied if event[0] == "INSERT"}
+    assert list(inserts) == ["public.admin", 'knowledgebase."States"', 'knowledgebase."u_s_state"', 'knowledgebase."words"'], list(inserts)
+    assert inserts["public.admin"][2] == [("Q36074", "Queensland", "Q408", "Australia", None, "state of Australia", 5618800, "Q34932"),
+                                          ("Q176", "Quebec", "Q16", "Canada", None, "province of Canada", 8501833, None)]
+    assert "ON CONFLICT (qid) DO NOTHING" in inserts["public.admin"][1] and "ON CONFLICT (qid) DO NOTHING" in inserts['knowledgebase."u_s_state"'][1]
+    states = inserts['knowledgebase."States"'][2]                               # Quebec's row is there already
+    assert [row[:4] for row in states] == [("Queensland", "Australia", 5618800, "state of Australia")] and states[0][5] == sync_states.SOURCE
+    assert inserts['knowledgebase."u_s_state"'][2] == [("Q36074", "Queensland", "Q408", "Q55643"), ("Q176", "Quebec", "Q16", "Q49")]
+    (word,) = inserts['knowledgebase."words"'][2]                               # Quebec's word is there already
+    assert (word[0], word[1], word[2], word[4], word[5], word[6], word[7]) == (
+        "Queensland", "Queensland", "state", "queensland", "Q36074", "Australia", True), word
+    assert word[3].adapted["level"] == "state of Australia" and word[3].adapted["population"] == 5618800
+    # the staging read's connection is closed before Wikidata is read; the four writes are one transaction
+    assert applied[:2] == ["SELECT", "CLOSE"] and applied[-2:] == ["COMMIT", "CLOSE"] and applied.count("COMMIT") == 1, applied
+    assert applied.index(inserts['knowledgebase."words"']) < applied.index("COMMIT"), applied
+
+
 def test_an_item_is_named_in_english_then_the_language_neutral_label_never_by_its_id():
     """Wikidata keeps a name every language writes alike under ``mul`` and drops the English copy. The settlement sync
     read English alone and stored the id the label service binds for an item without one: 25,676 of 200,886
@@ -1065,6 +1175,8 @@ TESTS = [
     test_a_registered_word_carries_its_own_key,
     test_a_county_row_is_its_name_its_country_and_the_state_it_lies_in,
     test_the_county_sync_adds_the_counties_the_table_lacks_into_the_columns_it_has,
+    test_a_division_the_states_table_lacks_is_added_for_a_country_it_covers,
+    test_the_states_sync_writes_a_division_where_a_rebuild_would_write_it,
     test_an_item_is_named_in_english_then_the_language_neutral_label_never_by_its_id,
     test_a_name_in_no_latin_script_keeps_its_own_key,
     test_city_words_follow_the_cities_table,

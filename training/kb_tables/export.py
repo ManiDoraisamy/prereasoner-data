@@ -7,6 +7,11 @@ configured for (engine/config.py KB_PG_*), as one COPY; it writes nothing there.
 The export is audited before it is written (``audit``), and none is written while a word fails: the vectors and their
 floors are built from it, and what it holds wrongly they serve.
 
+Beside the words it writes the knowledgebase's own order between its types (``order_path``: OUT.order.json, {"under":
+{a type's label: the labels of the types under it}}), read off knowledgebase."types" in the same read (``type_order``):
+the word vectors carry it to serving (training/kb_tables/vectors.py assemble, kb_words/words.json ``under``), where a
+column the Decisions API names a type may join a table of a type under it (engine/kb_columns.py ``KbColumns.listed``).
+
 usage: python -X utf8 -m training.kb_tables.export OUT.jsonl.gz"""
 from __future__ import annotations
 
@@ -16,6 +21,7 @@ import io
 import json
 import sys
 import tempfile
+from collections import defaultdict
 from pathlib import Path
 
 
@@ -43,12 +49,38 @@ def audit(words: list[dict]) -> list[str]:
     return [f"{kind}: {len(found)} (e.g. {found[0]})" for kind, found in sorted(kinds.items())]
 
 
+def order_path(words_path: Path) -> Path:
+    """The type order written beside a words export: words.jsonl.gz -> words.order.json."""
+    return words_path.with_name(words_path.name.split(".")[0] + ".order.json")
+
+
+def type_order(types: list[tuple[str, str, str | None]]) -> dict[str, list[str]]:
+    """{a type's label: the labels of the types under it}, by the knowledgebase's own tree of types (``types``: each
+    row of knowledgebase."types" as (qid, label, parent's qid)): U lies under T when T stands on U's chain of parents.
+    U.S. state lies under administrative territorial entity; city, under urban settlement, does not. A type with
+    nothing under it is left out, and a chain that returns to itself ends there."""
+    label = {qid: name for qid, name, _parent in types if name}
+    parent = {qid: up for qid, _name, up in types}
+    under = defaultdict(set)
+    for qid, name in label.items():
+        seen, at = {qid}, parent.get(qid)
+        while at in label and at not in seen:
+            seen.add(at)
+            if label[at] != name:
+                under[label[at]].add(name)
+            at = parent.get(at)
+    return {name: sorted(lower) for name, lower in sorted(under.items())}
+
+
 def main(argv: list[str]) -> int:
     from engine.pg import _pg
     out = Path(argv[0])
     connection = _pg()
     try:
         connection.set_session(readonly=True)
+        cursor = connection.cursor()
+        cursor.execute('SELECT qid, label, parent_qid FROM knowledgebase."types" ORDER BY qid')
+        order = type_order([(qid, label, parent) for qid, label, parent in cursor.fetchall()])
         with tempfile.TemporaryFile(mode="w+b") as raw:
             connection.cursor().copy_expert(
                 'COPY (SELECT id, surface, canonical, type, qid, norm FROM knowledgebase."words" ORDER BY id) '
@@ -65,7 +97,8 @@ def main(argv: list[str]) -> int:
     with gzip.open(out, "wt", encoding="utf-8", newline="\n") as target:
         for word in words:
             target.write(json.dumps(word, ensure_ascii=False) + "\n")
-    print(f"{len(words)} words written to {out}", flush=True)
+    order_path(out).write_text(json.dumps({"under": order}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"{len(words)} words written to {out}; {len(order)} types with types under them to {order_path(out)}", flush=True)
     return 0
 
 

@@ -12,7 +12,9 @@ each): kb_words/vectors.npy (int8), kb_words/scale.npy (float32) and kb_words/wo
 rows, the surfaces in row order (every surface the parts encoded; an export taken later may hold words a sync added
 since, which are counted and reach a cell by meaning at the next encoding), each row's canonical name in its table (the first by name where the surface names two
 entities), each row's stored keys (``norm``: the key its knowledgebase rows are read by, space-separated where the
-surface's rows hold two), the words export's hash, the vector source (``vectors``) and the types a column is named as (``types``: table_types)).
+surface's rows hold two), the words export's hash, the vector source (``vectors``), the types a column is named as
+(``types``: table_types) and the order between them (``under``: a type -> the types under it, the knowledgebase's own,
+written beside the words by training/kb_tables/export.py; ``type_order``)).
 
 ``grow``: both parts of a later export from the promoted vectors, encoding only the surfaces they lack.
 
@@ -53,6 +55,21 @@ def table_types() -> dict[str, str]:
     if head.is_file():
         return dict(json.loads(head.read_text(encoding="utf-8"))["tables"])
     return dict(json.loads((Path(DATA_DIR) / "kb_words" / "words.json").read_text(encoding="utf-8")).get("types", {}))
+
+
+def type_order(words_path: Path, types: dict[str, str]) -> dict[str, list[str]]:
+    """The order between the types a column is named as (``types``): each type -> the types under it, as the export
+    read it off the knowledgebase (training/kb_tables/export.py ``order_path``, ``type_order``), kept among ``types``
+    alone. A bundle without a head lists a column the tables of the types under the type the Decisions API names
+    (engine/kb_columns.py ``KbColumns.listed``). An export with no order beside it is refused: its bundle would list a
+    column its named type's table alone, as bundles did before 2026-12-22."""
+    from training.kb_tables.export import order_path
+    held = order_path(words_path)
+    if not held.is_file():
+        raise SystemExit(f"{held} is missing: the export writes the knowledgebase's type order beside the words "
+                         "(python -m training.kb_tables.export)")
+    under = json.loads(held.read_text(encoding="utf-8"))["under"]
+    return {kind: lower for kind in sorted(types) for lower in ([u for u in under.get(kind, ()) if u in types],) if lower}
 
 
 def surface_types(words_path: Path) -> dict[str, set[str]]:
@@ -202,7 +219,8 @@ def assemble(words_path: Path, part_dirs: list[Path], out: Path) -> None:
     types = {kind: table for kind, table in table_types().items() if table in tables}
     (target / "words.json").write_text(json.dumps({"tables": tables, "surfaces": surfaces, "canonicals": canonicals, "norms": keys,
                                                    "words_export_sha256": export, "unencoded_surfaces": unencoded,
-                                                   "vectors": vector_source(), "tokens": TOKENS, "types": types},
+                                                   "vectors": vector_source(), "tokens": TOKENS, "types": types,
+                                                   "under": type_order(words_path, types)},
                                                   ensure_ascii=False),
                                        encoding="utf-8")
     print(f"{total} rows over {len(tables)} tables ({len(seen)} distinct surfaces; {unencoded} of the export's not yet "

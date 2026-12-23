@@ -213,12 +213,13 @@ def asked_cells(table: dict, preparation: TablePreparation) -> list[list]:
             continue
         at = table["columns"].index(column)
         cells = {str(row[at]).strip() for row in table["rows"] if at < len(row) and str(row[at]).strip()}
+        decided = reader.decided(kind, cells | {head_field(cell) for cell in cells})
         with reader._memo_lock:
-            for cell in sorted(cells | {head_field(cell) for cell in cells}):
+            for cell in sorted(decided):
                 top = reader._memo.get((kind, cell))
-                if (kind, cell) in reader._chosen and top:
+                if top:
                     _surface, name, cosine = top[0]
-                    out.append([column, cell, name, round(float(cosine), 4), reader._chosen[(kind, cell)]])
+                    out.append([column, cell, name, round(float(cosine), 4), decided[cell]])
     return out
 
 

@@ -40,6 +40,22 @@ def test_a_clarification_without_a_reason_names_the_words_it_could_not_read():
     assert terminal_reply({'status': 'clarify', 'clarify': {'proposed': 'total amount', 'dropped': ['sales']}}) == (
         'I need one more detail before I can answer that. Try asking: “total amount”')
 
+def test_a_sheet_that_cannot_answer_says_why_and_asks_nothing():
+    """The owner's entry list (2026-12-22): "number of customers from US" on a sheet with no country was answered "The
+    spreadsheet does not include a country column to identify which customers are from the US. Which interpretation
+    should I use?", with no interpretation to choose. The retry's word that the sheet does not hold what the question
+    asks (its check's answerable false, engine/tables.py retry_answer) is the whole reply, one sentence. Contrast: the
+    same reason from a reading that does need a choice still asks for one."""
+    from engine.answer_presentation import terminal_reply
+    reason = "The spreadsheet does not include a country column to identify which customers are from the US."
+    check = {'state': 'retried', 'level': None, 'confidence': None, 'answerable': False, 'reason': reason}
+    assert terminal_reply({'status': 'clarify', 'clarify': {'reason': reason, 'dropped': []}, 'check': check}) == reason
+    assert terminal_reply({'status': 'clarify', 'clarify': {'reason': reason[:-1], 'dropped': []}, 'check': check}) == reason
+    assert terminal_reply({'status': 'clarify', 'clarify': {'reason': reason}}) == reason + ' Which interpretation should I use?'
+    asked = {'state': 'warned', 'level': 'likely_wrong', 'confidence': 0.4, 'answerable': None}
+    assert terminal_reply({'status': 'clarify', 'clarify': {'reason': reason}, 'check': asked}).endswith('Which interpretation should I use?')
+
+
 def test_reply_presents_the_computed_answer_without_external_processing():
     from engine.answer_presentation import terminal_reply
     with patch.object(llm, 'generate_text', side_effect=AssertionError('Results must not reach Gemini')):
@@ -367,6 +383,7 @@ def test_trace_deletion_filters_by_conversation():
 
 TESTS = [
     test_a_clarification_without_a_reason_names_the_words_it_could_not_read,
+    test_a_sheet_that_cannot_answer_says_why_and_asks_nothing,
     test_reply_presents_the_computed_answer_without_external_processing,
     test_an_engine_failure_is_one_sentence_the_user_can_act_on,
     test_a_blank_answer_or_a_link_in_a_cell_is_shown_as_data,

@@ -515,6 +515,28 @@ def test_a_place_column_few_cells_match_is_not_linked() -> None:
     print("  PASS  a place column whose mapping holds few of its cells is not linked")
 
 
+def test_a_place_column_of_one_value_is_linked() -> None:
+    """The owner's entry list (2026-12-22): State is "VIC" on every line, production routes it to the states, and its
+    link was dropped for holding fewer than three distinct cells, so "customers from US" found no country. A place
+    column production routes is linked with fewer when its mapping holds every one of its distinct cells: a list of
+    one state, or of two. Contrasts: one of two cells matched is not linked, nor two of three (a yes/no column was
+    routed as cities by one of its cells, the demo's bank-marketing); an entity column of one matched cell is not (an
+    entity's table is a sample of its class); a place column with no mapping rows is not."""
+    one = PlaceLink("orders", "City", 1, "city", BRIDGE, True, 1, 1)
+    _key, plain, _ck, _c = _connected(links=_links(place=one, keys=(), money=()))
+    assert links_on(plain.catalog, _links(place=one, keys=(), money=())) == [Link("t0", 1, "City", "city", BRIDGE)]
+    both = PlaceLink("orders", "City", 1, "city", BRIDGE, True, 2, 2)
+    assert links_on(plain.catalog, _links(place=both, keys=(), money=())) == [Link("t0", 1, "City", "city", BRIDGE)]
+    for cells, matched in ((2, 1), (3, 2)):
+        chance = PlaceLink("orders", "City", 1, "city", BRIDGE, True, cells, matched)
+        assert links_on(plain.catalog, _links(place=chance, keys=(), money=())) == [], (cells, matched)
+    unbridged = PlaceLink("orders", "City", 1, "city", BRIDGE, False, 1, 1)
+    assert links_on(plain.catalog, _links(place=unbridged, keys=(), money=())) == []
+    bank = EntityLink("orders", "Customer", 0, "bank", "bank", BRIDGE, False, True, 1, True)
+    assert links_on(plain.catalog, RequestLinks(columns={"orders": tuple(ORDERS["columns"])}, entities=(bank,))) == []
+    print("  PASS  a place column of one value is linked")
+
+
 def test_a_key_whose_values_repeat_adds_nothing() -> None:
     twice = {**CUSTOMERS, "rows": [*CUSTOMERS["rows"], ["Ann", "Bronze"]]}
     _key, _plain, _ck, connected = _connected(customers=twice)
@@ -2879,6 +2901,7 @@ TESTS = [
     test_the_request_tables_hold_the_reached_columns,
     test_a_linked_value_is_read_as_one_across_the_key_and_its_column,
     test_a_place_column_few_cells_match_is_not_linked,
+    test_a_place_column_of_one_value_is_linked,
     test_a_key_whose_values_repeat_adds_nothing,
     test_a_reached_column_that_restates_the_lines_own_column_is_not_added,
     test_a_reached_number_the_sheet_measures_itself_is_not_added,
