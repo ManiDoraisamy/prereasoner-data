@@ -17,30 +17,39 @@ Your `orders.csv` has a `City`, an `Amount` and a `Currency` column. It has no c
 | City | Amount | Currency |
 |---|---|---|
 | Paris | 840 | EUR |
-| Strasbourg | 400 | EUR |
-| Berlin | 310 | EUR |
-| New York | 500 | USD |
+| Lyon | 400 | EUR |
+| London | 310 | GBP |
 
 You ask:
 
-> sales in France in US dollars
+> Sales in France in USD?
 
 Prereasoner answers in five steps:
 
 1. **Read the sheet.** Each tab becomes a table. Each column gets a SQL type, such as `TEXT` for `City` and
    `NUMERIC` for `Amount`.
 2. **Link the sheet to world data.** The `City` column is typed as a city. Each cell is matched by meaning to a city
-   in the knowledgebase, which knows that Strasbourg is in France, Berlin is in Germany and New York is in the United
-   States. The `Currency` column holds currency codes, so each amount gets the European Central Bank's exchange rate
-   for the currency in its row.
+   in the knowledgebase. Its cities and countries come from Wikidata, where Paris and Lyon are in France and London
+   is in the United Kingdom. The `Currency` column holds currency codes, so each amount gets the European Central
+   Bank's exchange rate for the currency in its row.
 3. **Read the question.** The engine lists what the question could mean: which column to add up, which rows to keep
    and which currency to show. The Decisions API is a Gemini model that can only choose among the options it is
    given. It returns a probability for each option. Here it picks the SUM of `Amount`, the country France and US
    dollars.
-4. **Build and run the query.** Rules turn those picks into a typed SQL query. No model writes it. The query runs on
-   a private SQLite database made for this one request.
-5. **Show the work.** You get the answer, $1,327.30 at €1 = $1.0704, with its SQL. Each step is a sheet you can
-   open: enriched, exchange rates, filtered and calculated. Berlin and New York are not in the filtered sheet.
+4. **Build and run the query.** Rules turn those picks into a typed SQL query. No model writes it. Shortened, it
+   reads:
+
+   ```sql
+   SELECT SUM(amount * usd) FROM orders JOIN cities USING (city) JOIN rates USING (currency) WHERE country = 'France'
+   ```
+
+   The query runs on a private SQLite database made for this one request.
+5. **Show the work.** London is left out, so the orders from France add up to €1,240. At the ECB's rate of
+   16 December 2026, €1 = $1.0704, you get $1,327.30 with its SQL. Each step is a sheet you can open: enriched,
+   exchange rates, filtered and calculated.
+
+An LLM converts at the euro rate from its training data. At €1 = $1.17 it answers $1,450.80. That rate can be months
+old.
 
 If a city can't be matched or a rate is missing for a date, the answer says which rows it left out instead of
 guessing.
@@ -82,10 +91,10 @@ test questions, asked of real report tables from Statistics Canada and the US Na
 
 **Claude Opus 5.5: 78.0% right**
 
-Say, you ask for sales in France in US dollars. Your `orders.csv` has a city column, but no country column. An
-LLM reads Paris, Strasbourg and Kehl, a German town next to Strasbourg, and picks which ones are in France from
-what it knows. You can't see how it counted Kehl or which exchange rate it used, so you have to trust that it
-knows.
+Say, you ask for sales in France in USD. Your `orders.csv` has a city column, but no country column. An LLM reads
+Paris, Lyon and London, with sales in euros and pounds, picks which ones are in France and converts euros to dollars
+at the rate it learned in training. You can't see which rows it counted or which exchange rate it used, so you have
+to trust that it knows.
 
 ### 2. Interpretable query (Option 1)
 
@@ -104,8 +113,8 @@ supplies the text embeddings, so the engine runs no model of its own and needs n
 
 The Decisions API still decides what each column holds, so it decides which cities are in France. Our named
 dimension model takes that over. It types your city column as a place and looks up each city's country in
-Wikidata, where Kehl is in Germany. Then it joins the exchange rate, keeps the orders from France and converts
-each amount to US dollars. Each step is a sheet you can open: enriched, exchange rates, filtered and calculated.
+Wikidata. Then it joins the exchange rate, keeps the orders from France and converts each amount to US dollars.
+Each step is a sheet you can open: enriched, exchange rates, filtered and calculated.
 
 This is Option 2: `VECTORS=bge-m3`. The engine runs the bge-m3 embedding model and our column-typing model on your
 own CPU or GPU. Their model files are not published yet.
