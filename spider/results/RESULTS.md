@@ -57,6 +57,24 @@ Not measured: the made-up questions over the training tables on this engine (the
 runs expects 54 of the forms' 65 wins kept; the 11 others overrode a decided answer). Not built: a cut for late
 answers, and the stock corrections named in `DECISIONS.md`.
 
+Released on 2026-12-23 as 8113c50c: engine prereasoner-api-00601-sil (Cloud Build b12eefc7, its four stages passed;
+smoke job execution prereasoner-api-release-smoke-dmb8r; rollback `bash infra/shift_traffic.sh prereasoner-api
+prereasoner-api-00598-qic`); no file of the chat image, of `web/` or of the add-ons changed. Before it: the hermetic
+suite, the nine live engine suites, ruff, bandit and CI passed. The gate on the deployed site, in the desktop app's
+browser on the gate account, against the day's earlier passes on 38d20f54:
+
+- Existing conversations (24, 82 turns): 0 errors; 70 the same in rows and reply, 11 moved by the day's new ECB rate
+  (under 0.2%), 1 outside its rows.
+- Fresh conversations (24, 106 turns): 0 errors; 90 the same, 14 moved by the rate, 2 outside their rows; marks 85
+  very likely correct, 10 likely correct, 1 likely wrong, 1 very likely wrong, 9 none.
+- A made-up list of 40 Australian customers, eight questions in one conversation, each right against the value
+  computed from its rows and shown as likely or very likely correct: "number of customers from US" 0; pay more than 19
+  and less than 49 a month, 13; a first name starting with B, 4; not on the Basic plan, 26; joined on a weekend, 15;
+  the earliest joined date, 2026-01-01; how many more Pro than Basic customers, -1; "do Pro customers pay more on
+  average than Basic customers", yes.
+- Logs from the shift through the gate: no ERROR line and no 5xx on engine or chat; the choice was asked on the late
+  list too on 13 requests.
+
 ## The forms a table's own columns invite (each number's own comparison, two groups contrasted, negations, a decade, a year no cell writes, the earliest and latest day, a text's part, days of the week): made-up questions 81.5% -> 88.5% right; the keep gate 8 won, 5 lost, unmarked and wrong 166 -> 167, not kept by the rule, shipped on the owner's word (2026-12-23)
 
 The owner's order (2026-12-22): on each training dataset, ask the questions its columns invite, not only the ones it
