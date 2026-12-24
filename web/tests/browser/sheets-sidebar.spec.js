@@ -1,14 +1,22 @@
-// The Google Sheets add-on's sidebar (sheets-addon/Sidebar.html), run as Sheets runs it: on an Apps Script
-// content origin, loading the web rail's shared component, the upload importer and the shared Firebase
-// module from chat.prereasoner.com (served here from web/public), with google.script.run standing in for
-// Code.js and a realtime database the test drives.
+// The Google Sheets add-on's sidebar (sheets-addon/Sidebar.html) and its "Previous conversations" window, run as Sheets
+// runs them (sheets-sidebar-harness.js).
 const {test, expect} = require('@playwright/test');
-const {conversation, orders, views, openSidebar, answer} = require('./sheets-sidebar-harness.js');
+const {SIDEBAR_URL, conversation, orders, views, openSidebar, openPrevious, answer} = require('./sheets-sidebar-harness.js');
 
 const calls = (page, name) => page.evaluate(n => window.__calls.filter(call => call.name === n), name);
+async function ask(page, question) {
+  await page.evaluate(() => { window.__server.pendingAsk = null; });
+  await page.locator('#question').fill(question);
+  await page.locator('#question').press('Enter');
+}
+// The request the script was given for the question; -> what it holds.
+async function asked(page) {
+  await expect.poll(() => page.evaluate(() => Boolean(window.__server.pendingAsk))).toBe(true);
+  return page.evaluate(() => window.__server.pendingAsk.arg);
+}
 
 test('hosted shell loads three shared schema-only questions while the composer stays editable', async ({page}) => {
-  await openSidebar(page, orders, {}, {contextDelay: 1000});
+  await openSidebar(page, orders, {}, {delays: {getSidebarContext: 1000}});
   await expect(page.locator('#question')).toBeEditable();
   await page.locator('#question').fill('my draft');
   await expect(page.locator('#suggestions .starter-question')).toHaveCount(3);
@@ -43,7 +51,7 @@ test('suggestion failure never blocks reading, typing or sending a question, and
 
 test('long suggested questions wrap into full-height cards without overlapping', async ({page}) => {
   await openSidebar(page, orders);
-  await page.locator('.branding-below').evaluate(element => { element.style.width = '220px'; });
+  await page.locator('#scroll').evaluate(element => { element.style.width = '220px'; });
   const buttons = page.locator('#suggestions .starter-question');
   await expect(buttons).toHaveCount(3);
   // Apps Script's add-on stylesheet gives buttons a compact fixed height. The shared component
@@ -112,6 +120,7 @@ test('the Sheets sidebar renders the web rail, with live steps from the realtime
   // Upload once: the cells travel with the sync that starts the conversation; the question names them.
   const [sync] = await calls(page, 'syncPrereasonerConversation');
   expect(sync.arg.tables).toEqual([{name: 'Orders', data: 'country,amount\nFrance,840\nFrance,400\nGermany,620',
+    import: expect.objectContaining({sourceSheet: 'Orders', headerRow: 1, dataRows: 3}),
     source: {kind: 'google-sheets-addon', warnings: [], scope: {mode:'all', included:['Orders'], available:['Orders']}}}]);
   expect(sync.arg.conversationId).toBeNull();               // the upload starts the conversation
   expect(ask.tables).toBeUndefined();
@@ -125,7 +134,7 @@ test('the Sheets sidebar renders the web rail, with live steps from the realtime
   await expect(page.locator('#liveTurn .statusline')).toContainText('Reading as: “total amount in France”');
   await page.evaluate(view => window.__rtdb.child('runs/sheet-user/job-1/views', '0', view), views[0]);
   await page.evaluate(() => window.__rtdb.value('runs/sheet-user/job-1/execution', {actual: 'python', verified: false}));
-  await expect(page.locator('#liveTurn .steplink')).toHaveText(['1Kept only the rows where country is France. · from OrdersPY ran']);
+  await expect(page.locator('#liveTurn .steplink')).toHaveText(['1 Kept only the rows where country is France. from Orders · PY ran']);
   await expect(page.locator('#liveTurn .statusline')).toContainText('Filtering the rows…');
   await page.evaluate(path => window.__rtdb.value(path + '/reply', 'Total sales in France are **US$1,240**.'), turn);
   await expect(page.locator('#liveTurn .turn-answer')).toHaveText('Total sales in France are US$1,240.');
@@ -137,8 +146,8 @@ test('the Sheets sidebar renders the web rail, with live steps from the realtime
   await expect(page.locator('.reasoning-title')).toHaveText('Reasoning steps for France sales');
   await expect(page.locator('.cotask')).toHaveText('read as “total amount in France”');
   const steps = page.locator('.turn-reasoning .steplink');
-  await expect(steps).toHaveText(['1Kept only the rows where country is France. · from OrdersPY ran',
-    '2Added up the values to get the total. · from filteredPY ran']);
+  await expect(steps).toHaveText(['1 Kept only the rows where country is France. from Orders · PY ran',
+    '2 Added up the values to get the total. from filtered · PY ran']);
   await expect(steps.first()).toHaveAttribute('href',
     'https://chat.prereasoner.com/reason/' + conversation + '?analysis_id=a_11111111111111111111111111111111&revision=1');
   await expect.poll(async () => (await calls(page, 'savePrereasonerSheetConversation')).length).toBe(2);   // opening, answer
@@ -248,7 +257,7 @@ test('a column\'s format and a failed formula reach the upload as a date and an 
 });
 
 test('typing while reading and answering preserves the draft even on failure', async ({page}) => {
-  await openSidebar(page, orders, {}, {contextDelay: 1500});
+  await openSidebar(page, orders, {}, {delays: {getSidebarContext: 1500}});
   await expect(page.locator('#question')).toBeEnabled();
   await expect(page.locator('#send')).toBeEnabled();   // a question sent while the sheet is read waits for it
   await page.locator('#question').fill('total amount');
@@ -309,7 +318,7 @@ test('a tab the importer cannot hold is left out the same way', async ({page}) =
   const [, changed] = await calls(page, 'syncPrereasonerConversation');
   expect(changed.arg.tables.map(table => table.name)).toEqual(['Orders']);
   await answer(page, 'Total sales are **US$1,860**.', views);
-  await expect(page.locator('#thread > .loading .statusline')).toHaveText(
+  await expect(page.locator('#thread .loading .statusline')).toHaveText(
     'Not read: “Huge” (the expanded workbook is too large). The other tabs are read.');
 });
 
@@ -338,7 +347,7 @@ test('a start-up that failed once is made whole by the next question', async ({p
   // The context says how the script works: the question that recovers it uploads once and asks by hash, as a sidebar
   // that opened cleanly does, and signs in with its token.
   await openSidebar(page, orders, {}, {failOnce: {getSidebarContext: 'Exception: Service error: Spreadsheets'}});
-  await expect(page.locator('.empty.sheet-error')).toHaveText('Service error: Spreadsheets');
+  await expect(page.locator('.empty.sheet-error')).toHaveText('Service error: Spreadsheets.');
   await expect(page.locator('#newConversation')).toBeEnabled();
   await page.locator('#question').fill('total amount');
   await page.locator('#question').press('Enter');
@@ -379,7 +388,7 @@ test('a saved chat that cannot be read is tried again, and never replaced by a n
   await expect(page.locator('#scroll')).not.toContainText('request failed');
   await page.locator('#question').fill('keyword volume for home inspection checklist');
   await page.locator('#question').press('Enter');
-  await expect(page.locator('.answer.error')).toContainText('Prereasoner: request failed.');
+  await expect(page.locator('.answer.error')).toHaveText('Something went wrong. Please try again in a moment.');
   await expect(page.locator('.turn.user')).toHaveText('keyword volume for home inspection checklist');
   expect((await calls(page, 'restorePrereasonerSheetConversation')).length).toBe(2);
   expect(await calls(page, 'askPrereasoner')).toEqual([]);
@@ -419,7 +428,7 @@ test('a passing sync failure keeps the chat and the earlier turns', async ({page
   await page.evaluate(() => { window.__server.workbookOptions.failOnce = {syncPrereasonerConversation: 'Prereasoner: request failed.'}; });
   await page.locator('#question').fill('and in Germany?');
   await page.locator('#question').press('Enter');
-  await expect(page.locator('.answer.error')).toContainText('Prereasoner: request failed.');
+  await expect(page.locator('.answer.error')).toHaveText('Something went wrong. Please try again in a moment.');
   expect(await calls(page, 'askPrereasoner')).toEqual([]);
   // Asked again, the same chat is synced and asked.
   await page.locator('#question').fill('and in Germany?');
@@ -448,28 +457,24 @@ test('a chat that can no longer take the changed sheet keeps its turns and histo
   await expect(page.locator('#scroll')).not.toContainText('could not');
 });
 
-test('with a script published before upload once, the cells go with the restore and every question', async ({page}) => {
-  // The sidebar deploys before a script version is published: an older script gets the calls it expects.
-  await openSidebar(page, orders, {}, {uploadOnce: false});
+test('the title lines over a header go with the sheet, and a changed one is sent before the next question', async ({page}) => {
+  // The signed-in upload sent each sheet's cells without its import record, which alone holds the lines over the header
+  // ("Amounts in thousands"): the engine never saw them (2026-12-24). A title changed since the upload changed no cell of
+  // the table, so the sheet was not sent again either.
+  const titled = title => [[title, ''], ['', ''], ...orders];
+  await openSidebar(page, titled('Sales, in thousands'));
+  await expect.poll(async () => (await calls(page, 'syncPrereasonerConversation')).length).toBe(1);
+  const [first] = await calls(page, 'syncPrereasonerConversation');
+  expect(first.authorization).toBe('Bearer id-token');
+  expect(first.arg.tables[0].data).toBe('country,amount\nFrance,840\nFrance,400\nGermany,620');
+  expect(JSON.stringify(first.arg.tables[0].import.titles)).toContain('Sales, in thousands');
+  await page.evaluate(rows => { window.__server.rows = rows; }, titled('Sales, in millions'));
   await page.locator('#question').fill('What are total sales in France?');
-  await expect(page.locator('#newConversation')).toBeEnabled();
   await page.locator('#question').press('Enter');
   await expect.poll(() => page.evaluate(() => Boolean(window.__server.pendingAsk))).toBe(true);
-  // The restore asked for when the sidebar opens goes without the cells, which this script refuses; the
-  // restore after the read carries them.
-  const [early, restore] = await calls(page, 'restorePrereasonerSheetConversation');
-  expect(early.arg).toBeNull();
-  expect(restore.arg.tables[0].data).toBe('country,amount\nFrance,840\nFrance,400\nGermany,620');
-  const ask = await page.evaluate(() => window.__server.pendingAsk.arg);
-  expect(ask.tables[0].data).toBe('country,amount\nFrance,840\nFrance,400\nGermany,620');
-  expect(ask.sourceHash).toBeUndefined();
-  expect(await calls(page, 'syncPrereasonerConversation')).toEqual([]);
-  // There an answer can belong to no conversation: it is shown and not saved.
-  await page.evaluate(() => window.__server.pendingAsk.ok({reply: 'Prereasoner could not answer that question.',
-    conversationId: null, history: [], traces: []}));
-  await expect(page.locator('.turn-answer')).toHaveText('Prereasoner could not answer that question.');
-  expect(await calls(page, 'savePrereasonerSheetConversation')).toEqual([]);
-  await expect(page.locator('#scroll')).not.toContainText('expired');
+  const uploads = await calls(page, 'syncPrereasonerConversation');
+  expect(uploads).toHaveLength(2);
+  expect(JSON.stringify(uploads[1].arg.tables[0].import.titles)).toContain('Sales, in millions');
 });
 
 test('the Sheets sidebar explains a multi-account refusal instead of blaming the sheet', async ({page}) => {
@@ -486,7 +491,10 @@ test('the Sheets sidebar explains a multi-account refusal instead of blaming the
   await page.locator('#question').fill('What is the keyword volume for permit management?');
   await page.locator('#question').press('Enter');
   await expect(page.locator('.answer.error')).toContainText(account);
-  await expect(page.locator('#question')).toHaveValue('What is the keyword volume for permit management?');
+  // The question stands once, in the chat, with the way to ask it again; the composer took it back as well.
+  await expect(page.locator('.turn.user')).toHaveText('What is the keyword volume for permit management?');
+  await expect(page.locator('#question')).toHaveValue('');
+  await expect(page.locator('.turn-failure .turn-action')).toHaveText('Try again');
   expect(await calls(page, 'askPrereasoner')).toEqual([]);
 });
 
@@ -508,7 +516,7 @@ test('a slow sheet read shows what the sidebar is doing from the first moment, w
   // A six-tab workbook left the sidebar blank for ten minutes, and its starters waited for the whole
   // read (2026-10-04). The status is there at once, the starters come with the headers, and typing works.
   await page.clock.install();
-  await openSidebar(page, orders, {}, {contextDelay: 120000});
+  await openSidebar(page, orders, {}, {delays: {getSidebarContext: 120000}});
   await expect(page.locator('#thread .loading')).toContainText('Reading 1 tab…');
   await expect(page.locator('#suggestions .starter-question')).toHaveCount(3);
   await expect(page.locator('#question')).toBeEditable();
@@ -531,7 +539,7 @@ test('a saved chat shows at once while a slow sheet is read, the read being the 
     turns: [{question: 'What are total sales in France?', reply: 'Total sales in France are US$1,240.', steps: [], asks: []}],
     history: [{role: 'user', content: 'What are total sales in France?'}, {role: 'assistant', content: 'Total sales in France are US$1,240.'}]};
   await page.clock.install();
-  await openSidebar(page, orders, {}, {contextDelay: 120000,
+  await openSidebar(page, orders, {}, {delays: {getSidebarContext: 120000},
     restored: {conversationId: conversation, state: saved, stale: false, sourceHash: 'a'.repeat(64)}});
   await expect(page.locator('.turn-answer')).toHaveText('Total sales in France are US$1,240.');
   await expect(page.locator('#thread .loading')).toHaveCount(0);
@@ -543,8 +551,8 @@ test('a saved chat shows at once while a slow sheet is read, the read being the 
   const gap = await page.evaluate(() => document.querySelector('.turn.user').getBoundingClientRect().top -
     document.querySelector('#newConversation').getBoundingClientRect().bottom);
   expect(gap).toBeGreaterThanOrEqual(10);
-  await expect(page.locator('.sidebar.bottom')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-  await expect(page.locator('#send .send-icon')).toBeVisible();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(page.locator('#send svg')).toBeVisible();
   await expect(page.locator('#send')).not.toContainText('↑');
   const [restore] = await calls(page, 'restorePrereasonerSheetConversation');
   expect(restore.arg).toBeNull();
@@ -552,7 +560,7 @@ test('a saved chat shows at once while a slow sheet is read, the read being the 
   await expect(page.locator('#syncStatus')).toHaveText('Synced just now');
   expect((await calls(page, 'restorePrereasonerSheetConversation')).length).toBe(1);
   // Contrast: a sheet with no saved chat shows the reading status in the thread, under no header.
-  await openSidebar(page, orders, {}, {contextDelay: 120000});
+  await openSidebar(page, orders, {}, {delays: {getSidebarContext: 120000}});
   await expect(page.locator('#thread .loading')).toContainText('Reading 1 tab…');
   await expect(page.locator('#topline')).toBeHidden();
 });
@@ -619,6 +627,18 @@ test('a sidebar with no sign-in token uploads through the script', async ({page}
   expect(opened.arg.tables[0].name).toBe('Orders');
 });
 
+test('a sheet read after another account signed in elsewhere is not sent as theirs', async ({page}) => {
+  // Two sheets open in one browser under two accounts share the sign-in of the sidebar that opened last: the other sheet
+  // was stored under that account (2026-12-24). Its own script sends it instead.
+  await openSidebar(page, orders);
+  await expect.poll(async () => (await calls(page, 'syncPrereasonerConversation')).length).toBe(1);
+  await expect(page.locator('#newConversation')).toBeEnabled();
+  await page.evaluate(() => { window.__auth.currentUser = {uid: 'someone-else'}; window.__server.rows = window.__server.rows.concat([['Spain', 100]]); });
+  await ask(page, 'total amount');
+  await asked(page);
+  expect((await calls(page, 'syncPrereasonerConversation')).map(sync => sync.authorization)).toEqual(['Bearer id-token', undefined]);
+});
+
 test('New chat sends the sheet to the new chat at once', async ({page}) => {
   const saved = {client: 'google-sheets-addon', version: 2, turns: [{question: 'q', reply: 'a', steps: [], asks: []}], history: []};
   await openSidebar(page, orders, {}, {restored: {conversationId: conversation, state: saved}});
@@ -634,7 +654,7 @@ test('a slow sheet whose chat stores it answers on that copy without waiting for
   const saved = {client: 'google-sheets-addon', version: 2, turns: [{question: 'q', reply: 'a', steps: [], asks: []}], history: [],
     syncedFingerprint: 'the-stored-sheet', syncedSourceHash: 'b'.repeat(64), readMs: 110000};
   await page.clock.install();
-  await openSidebar(page, orders, {}, {contextDelay: 120000,
+  await openSidebar(page, orders, {}, {delays: {getSidebarContext: 120000},
     restored: {conversationId: conversation, state: saved, sourceHash: 'b'.repeat(64)}});
   await expect(page.locator('.turn-answer')).toHaveText('a');
   await page.locator('#question').fill('total amount');
@@ -657,7 +677,7 @@ test('a slow sheet is read once: a question asked while it is read waits, and la
   // The six-tab workbook was read again before every question, five minutes each (2026-10-04). A sheet
   // whose read takes 15 s or more keeps that read; the header says how old it is and reads it again on a click.
   await page.clock.install();
-  await openSidebar(page, orders, {}, {contextDelay: 20000});
+  await openSidebar(page, orders, {}, {delays: {getSidebarContext: 20000}});
   await expect(page.locator('#thread .loading')).toContainText('Reading 1 tab…');
   await page.locator('#question').fill('total amount');
   await page.locator('#question').press('Enter');
@@ -724,7 +744,7 @@ test('a question whose turn the server keeps another answer of shows the kept an
       kept: {outcome: 'conflict', retry: null, turn: {key: waiting.arg.turnKey, seq: 12, question: waiting.arg.question,
         status: 'answered', reply: 'United States: 876.00 USD', analysis: null, check: sure, retry: null}}});
   }, {conversation, refused, sure});
-  const first = page.locator('[data-turn="0"]');
+  const first = page.locator('.turn-pair').first();
   await expect(first.locator('.turn-answer')).toContainText('United States: 876.00 USD');
   await expect(first.locator('.turn-check')).toHaveClass(/check-very_likely_correct/);
   await expect(page.locator('#thread')).not.toContainText('different input');
@@ -734,6 +754,455 @@ test('a question whose turn the server keeps another answer of shows the kept an
   const next = await page.evaluate(() => window.__server.pendingAsk.arg);
   expect(next.history).toEqual([{role: 'user', content: 'which country has the highest average amount?'},
     {role: 'assistant', content: 'United States: 876.00 USD'}]);
+});
+
+// The owner's screenshot (2026-12-24): "How many templates per product?" was answered "Failed to fetch". The browser sent
+// nothing, so the answer is the browser's word for that; the header still said "Synced just now"; the question stood in
+// the chat and in the composer; and the only way on was to send it from there as a new question.
+test('a sheet that could not be sent says so in words, and Try again asks the same question in place', async ({page}) => {
+  await openSidebar(page, orders);
+  await expect(page.locator('#newConversation')).toBeEnabled();
+  await page.evaluate(() => {
+    const through = window.fetch;
+    window.__offline = true;
+    window.fetch = (url, init) => window.__offline && String(url).endsWith('/api/conversation/sync')
+      ? Promise.reject(new TypeError('Failed to fetch')) : through(url, init);
+    window.__server.rows = window.__server.rows.concat([['Spain', 100]]);      // an edit, so the question sends the sheet
+  });
+  await page.locator('#question').fill('How many units per product?');
+  await page.locator('#question').press('Enter');
+  await expect(page.locator('.answer.error')).toHaveText('Prereasoner could not be reached. Check your connection, then try again.');
+  await expect(page.locator('#syncStatus')).toHaveText('Not synced');
+  await expect(page.locator('.turn.user')).toHaveText(['How many units per product?']);
+  await expect(page.locator('#question')).toHaveValue('');
+  expect(await calls(page, 'askPrereasoner')).toEqual([]);
+
+  await page.locator('#question').fill('my next question');
+  await page.evaluate(() => { window.__offline = false; });
+  await page.locator('.turn-failure .turn-action').click();
+  await expect.poll(() => page.evaluate(() => Boolean(window.__server.pendingAsk))).toBe(true);
+  await expect(page.locator('#syncStatus')).toHaveText('Synced just now');
+  await answer(page, '12 units.', views);
+  await expect(page.locator('.turn-answer')).toHaveText('12 units.');
+  await expect(page.locator('.turn.user')).toHaveText(['How many units per product?']);
+  await expect(page.locator('.answer.error')).toHaveCount(0);
+  await expect(page.locator('#question')).toHaveValue('my next question');
+});
+
+test('Try again keeps the failed question\'s turn key, so the turn the server kept as failed takes the answer', async ({page}) => {
+  await openSidebar(page, orders, {}, {failOnce: {askPrereasoner: 'Exception: chat request budget exceeded'}});
+  await expect(page.locator('#newConversation')).toBeEnabled();
+  await page.locator('#question').fill('total amount');
+  await page.locator('#question').press('Enter');
+  await expect(page.locator('.answer.error')).toHaveText('Too many requests at once. Please try again in a minute.');
+  await page.locator('.turn-failure .turn-action').click();
+  await expect.poll(async () => (await calls(page, 'askPrereasoner')).length).toBe(2);
+  const [first, second] = (await calls(page, 'askPrereasoner')).map(call => call.arg);
+  expect(second.question).toBe('total amount');
+  expect(second.turnKey).toBe(first.turnKey);
+  expect(second.turnId).not.toBe(first.turnId);
+  // An earlier failure offers no button: only the last question can be asked in its own place.
+  await page.evaluate(() => window.__server.pendingAsk.fail({name: 'ScriptError', message: 'Prereasoner is busy; try again shortly'}));
+  await expect(page.locator('.turn-action')).toHaveCount(1);
+  await page.locator('#question').fill('and in France?');
+  await page.locator('#question').press('Enter');
+  await expect(page.locator('#liveTurn')).toHaveCount(1);
+  await expect(page.locator('.turn-action')).toHaveCount(0);
+});
+
+for (const way of ['the reply', 'the live trace alone', 'the live trace beside a reply that does not say']) {
+  test(`a question whose engine call failed is a failure with Try again, by ${way}`, async ({page}) => {
+    // The server keeps such a turn as failed and a reload showed it so: the sidebar drew its words as the answer
+    // (2026-12-24).
+    const words = "Prereasoner couldn't answer that right now. Please ask again in a moment.";
+    await openSidebar(page, orders);
+    await expect(page.locator('#newConversation')).toBeEnabled();
+    await page.locator('#question').fill('total amount');
+    await page.locator('#question').press('Enter');
+    await expect.poll(() => page.evaluate(() => Boolean(window.__server.pendingAsk))).toBe(true);
+    if (way === 'the reply') {
+      await page.evaluate(({conversation, reply}) => window.__server.pendingAsk.ok({reply, conversationId: conversation, history: [],
+        traces: [{jobId: 'job-1', question: 'total amount', status: 'error', check: null, analysis: null, execution: null, views: []}]}),
+      {conversation, reply: words});
+    } else {
+      const turn = 'runs/sheet-user/' + await page.evaluate(() => window.__server.pendingAsk.arg.turnId);
+      await expect.poll(() => page.evaluate(() => window.__rtdb.paths())).toContain('child:' + turn + '/calls');
+      await page.evaluate(path => window.__rtdb.child(path + '/calls', '0', {jobId: 'job-1', question: 'total amount'}), turn);
+      await page.evaluate(([path, reply, alone, conversation]) => { window.__rtdb.value('runs/sheet-user/job-1/status', 'error');
+        window.__rtdb.value(path + '/reply', reply); window.__rtdb.value(path + '/status', 'done');
+        if (alone) window.__server.pendingAsk.fail({name: 'ScriptError', message: 'Exceeded maximum execution time'});
+        else window.__server.pendingAsk.ok({reply, conversationId: conversation, history: [],
+          traces: [{jobId: 'job-1', question: 'total amount', check: null, analysis: null, execution: null, views: []}]}); },
+      [turn, words, way === 'the live trace alone', conversation]);
+    }
+    await expect(page.locator('.answer.error')).toHaveText(words);
+    await expect(page.locator('.turn-answer')).toHaveCount(0);
+    await expect(page.locator('#liveTurn')).toHaveCount(0);
+    const [first] = (await calls(page, 'askPrereasoner')).map(call => call.arg);
+    await page.evaluate(() => { window.__server.pendingAsk = null; });
+    await page.locator('.turn-failure .turn-action').click();
+    await expect.poll(() => page.evaluate(() => Boolean(window.__server.pendingAsk))).toBe(true);
+    expect(await page.evaluate(() => window.__server.pendingAsk.arg.turnKey)).toBe(first.turnKey);
+    await answer(page, 'Three orders.', views);
+    await expect(page.locator('.turn-answer')).toHaveText('Three orders.');
+    await expect(page.locator('.answer.error')).toHaveCount(0);
+  });
+}
+
+test('a question the same words cannot answer says why and offers no Try again', async ({page}) => {
+  // The reason itself says what to change, and Try again under it asked the very words it had just turned down.
+  const words = "I couldn't find a way to answer that from your sheets. Try asking again with the column names as they appear in the sheet.";
+  await openSidebar(page, orders);
+  await expect(page.locator('#newConversation')).toBeEnabled();
+  await page.locator('#question').fill('which are good');
+  await page.locator('#question').press('Enter');
+  await expect.poll(() => page.evaluate(() => Boolean(window.__server.pendingAsk))).toBe(true);
+  await page.evaluate(({conversation, reply}) => window.__server.pendingAsk.ok({reply, conversationId: conversation, history: [],
+    traces: [{jobId: 'job-1', question: 'which are good', status: 'error', check: null, analysis: null, execution: null, views: []}]}),
+  {conversation, reply: words});
+  await expect(page.locator('.answer.error')).toHaveText(words);
+  await expect(page.locator('.turn-action')).toHaveCount(0);
+  await expect(page.locator('#question')).toHaveValue('which are good');          // to be reworded where it is typed
+  // and it leaves alone what was typed meanwhile
+  await ask(page, 'which are the good ones');
+  await asked(page);
+  await page.locator('#question').fill('my draft');
+  await page.evaluate(({conversation, reply}) => window.__server.pendingAsk.ok({reply, conversationId: conversation, history: [],
+    traces: [{jobId: 'job-2', question: 'which are the good ones', status: 'error', check: null, analysis: null, execution: null, views: []}]}),
+  {conversation, reply: words});
+  await expect(page.locator('.answer.error')).toHaveCount(2);
+  await expect(page.locator('#question')).toHaveValue('my draft');
+});
+
+// Apps Script ends a call at its own time limit, and a connection can drop, while the turn runs on: the sidebar said the
+// question had failed, and its answer was kept without it (2026-12-24).
+test.describe('a question whose request is cut while it runs', () => {
+  // The question asked and its turn begun; -> its live trace's path.
+  async function running(page) {
+    await openSidebar(page, orders);
+    await expect(page.locator('#newConversation')).toBeEnabled();
+    await ask(page, 'total amount');
+    const turn = 'runs/sheet-user/' + (await asked(page)).turnId;
+    await expect.poll(() => page.evaluate(() => window.__rtdb.paths())).toContain('value:' + turn + '/error');
+    return turn;
+  }
+  const says = (page, path, value) => page.evaluate(([path, value]) => window.__rtdb.value(path, value), [path, value]);
+  const cut = page => page.evaluate(() => window.__server.pendingAsk.fail({name: 'ScriptError', message: 'Exceeded maximum execution time'}));
+
+  test('gets its answer from the live trace', async ({page}) => {
+    const turn = await running(page);
+    await says(page, turn + '/status', 'running');
+    await cut(page);
+    await page.waitForTimeout(300);
+    await expect(page.locator('#liveTurn')).toHaveCount(1);
+    await expect(page.locator('.answer.error')).toHaveCount(0);
+    await says(page, turn + '/reply', 'Total sales are US$1,860.');
+    await says(page, turn + '/conversation_id', conversation);
+    await says(page, turn + '/status', 'done');
+    await expect(page.locator('.turn-answer')).toHaveText('Total sales are US$1,860.');
+    await expect(page.locator('.answer.error')).toHaveCount(0);
+  });
+
+  test('gets the reason it failed from there', async ({page}) => {
+    const turn = await running(page);
+    await says(page, turn + '/status', 'running');
+    await cut(page);
+    await says(page, turn + '/error', 'Prereasoner is busy; try again shortly');
+    await says(page, turn + '/status', 'error');
+    await expect(page.locator('.answer.error')).toHaveText('Prereasoner is busy right now. Please try again shortly.');
+  });
+
+  test('is given up after four minutes without a sign of life', async ({page}) => {
+    await page.clock.install();
+    const turn = await running(page);
+    await says(page, turn + '/status', 'running');
+    await cut(page);
+    await page.clock.fastForward(200000);
+    await expect(page.locator('#liveTurn')).toHaveCount(1);
+    await page.clock.fastForward(41000);
+    await expect(page.locator('.answer.error')).toHaveText('That took too long. Please try again.');
+    await expect(page.locator('.turn-failure .turn-action')).toBeVisible();
+  });
+
+  test('has failed at once where its turn never began', async ({page}) => {
+    await running(page);
+    await cut(page);
+    await expect(page.locator('.answer.error')).toHaveText('That took too long. Please try again.', {timeout: 2000});
+  });
+});
+
+test('the send button works while the sidebar opens, as the Enter key does', async ({page}) => {
+  await openSidebar(page, orders, {}, {delays: {getSidebarContext: 1500, restorePrereasonerSheetConversation: 1500}});
+  await page.locator('#question').fill('total amount');
+  await page.locator('#send').click({timeout: 1000});
+  await expect(page.locator('#liveTurn .turn.user')).toHaveText('total amount');
+  expect((await asked(page)).question).toBe('total amount');
+});
+
+test.describe('a click on the sync status of a sheet slow to read', () => {
+  // A sheet whose read takes 15 s or more keeps that read for the questions after it.
+  async function slow(page) {
+    await page.clock.install();
+    await openSidebar(page, orders, {}, {delays: {getSidebarContext: 20000}});
+    await expect(page.locator('#thread .loading')).toContainText('Reading 1 tab…');
+    await page.clock.fastForward(21000);
+    await expect.poll(async () => (await calls(page, 'syncPrereasonerConversation')).length).toBe(1);
+    await ask(page, 'total amount');
+    await asked(page);
+    await answer(page, 'Total sales are **US$1,860**.', views);
+    await expect(page.locator('.turn-answer')).toContainText('US$1,860');
+    expect(await calls(page, 'getWorkbookPlan')).toEqual([]);
+    await page.evaluate(() => { window.__server.rows = window.__server.rows.concat([['Spain', 100]]); window.__server.syncHash = 'b'.repeat(64); });
+  }
+  const uploaded = async page => (await calls(page, 'syncPrereasonerConversation')).map(sync => sync.arg.tables[0].data.includes('Spain'));
+
+  test('is waited for by the question asked meanwhile', async ({page}) => {
+    // The question was answered on the cells of before the click.
+    await slow(page);
+    await page.evaluate(() => { window.__server.workbookOptions.delays = {getWorkbookPlan: 20000}; });
+    await page.locator('#syncStatus').click();
+    await expect(page.locator('#syncStatus')).toHaveText('Syncing…');
+    await ask(page, 'and in Spain?');
+    await expect(page.locator('#liveTurn .statusline')).toContainText('Reading the sheet…');
+    await page.clock.fastForward(21000);
+    expect((await asked(page)).sourceHash).toBe('b'.repeat(64));
+    expect(await uploaded(page)).toEqual([false, true]);
+    expect(await calls(page, 'getWorkbookPlan')).toHaveLength(1);
+  });
+
+  test('that failed leaves the next question to read the sheet again', async ({page}) => {
+    await slow(page);
+    await page.evaluate(() => { window.__server.workbookOptions.failOnce = {getWorkbookPlan: 'Exception: Service Spreadsheets timed out'}; });
+    await page.locator('#syncStatus').click();
+    await expect(page.locator('#thread .answer.error')).toHaveText('That took too long. Please try again.');
+    await ask(page, 'and in Spain?');
+    expect((await asked(page)).sourceHash).toBe('b'.repeat(64));
+    expect(await uploaded(page)).toEqual([false, true]);
+  });
+});
+
+test('New chat pressed while a click on the sync status reads the sheet makes one chat', async ({page}) => {
+  // The sheet went twice, to two new chats.
+  const saved = {client: 'google-sheets-addon', version: 2, turns: [{question: 'q', reply: 'a', steps: [], asks: []}], history: []};
+  await openSidebar(page, orders, {}, {restored: {conversationId: conversation, state: saved}, delays: {getWorkbookPlan: 500}});
+  await expect.poll(async () => (await calls(page, 'syncPrereasonerConversation')).length).toBe(1);
+  await expect(page.locator('#syncStatus')).toHaveText('Synced just now');
+  await page.evaluate(() => { window.__server.holdUpload = true; window.__server.rows = window.__server.rows.concat([['Spain', 100]]); });
+  await page.locator('#syncStatus').click();
+  await page.locator('#newConversation').click();
+  await expect.poll(async () => (await calls(page, 'syncPrereasonerConversation')).length).toBe(2);
+  await page.waitForTimeout(800);                                                       // the clicked read has ended
+  expect((await calls(page, 'syncPrereasonerConversation')).length).toBe(2);
+  await page.evaluate(() => { window.__server.holdUpload = false; window.__server.releaseUpload(); });
+  await expect.poll(async () => (await calls(page, 'syncPrereasonerConversation')).map(sync => sync.arg.conversationId))
+    .toEqual([conversation, null, 'c_0123456789abcdef0123456789abcdef']);              // the sheet as read since, to the same new chat
+});
+
+test('a sheet whose unsent change is undone is synced again', async ({page}) => {
+  // It stayed "Not synced" although the chat held it.
+  await openSidebar(page, orders);
+  await expect.poll(async () => (await calls(page, 'syncPrereasonerConversation')).length).toBe(1);
+  await expect(page.locator('#newConversation')).toBeEnabled();
+  await page.evaluate(() => { window.__before = window.__server.rows; window.__server.rows = window.__before.concat([['Spain', 100]]);
+    window.__server.workbookOptions.failOnce = {syncPrereasonerConversation: 'Prereasoner: request failed.'}; });
+  await ask(page, 'total amount');
+  await expect(page.locator('.answer.error')).toBeVisible();
+  await expect(page.locator('#syncStatus')).toHaveText('Not synced');
+  await page.evaluate(() => { window.__server.rows = window.__before; });
+  await ask(page, 'and in France?');
+  await asked(page);
+  await answer(page, 'Total sales in France are US$1,240.', views);
+  await expect(page.locator('#syncStatus')).toHaveText('Synced just now');
+  expect((await calls(page, 'syncPrereasonerConversation')).length).toBe(2);
+});
+
+test('a sheet that could not be read offers to read it again', async ({page}) => {
+  await openSidebar(page, orders, {}, {failOnce: {getSidebarContext: 'Exception: This spreadsheet needs a header row and at least one data row.'}});
+  await expect(page.locator('.empty.sheet-error')).toHaveText('This spreadsheet needs a header row and at least one data row.');
+  await page.locator('#thread .turn-action').click();
+  await expect(page.locator('.empty.sheet-error')).toHaveCount(0);
+  await expect(page.locator('#suggestions .starter-question')).toHaveCount(3);
+  await expect.poll(async () => (await calls(page, 'syncPrereasonerConversation')).length).toBe(1);
+  await expect(page.locator('#thread')).toHaveText('');
+});
+
+test('a New chat that fails is said under the chat, and is no turn of it', async ({page}) => {
+  const saved = {client: 'google-sheets-addon', version: 2, history: [], turns: [{question: 'q', reply: 'a', steps: [], asks: []},
+    {question: '', error: 'Prereasoner is busy.'}]};                // a failed New chat, saved as a turn by an earlier sidebar
+  await openSidebar(page, orders, {clearPrereasonerSheetConversation: 'NetworkError: Connection failure due to HTTP 0'},
+    {restored: {conversationId: conversation, state: saved}});
+  await expect(page.locator('.turn.user')).toHaveText(['q']);
+  await expect(page.locator('#newConversation')).toBeEnabled();
+  await page.locator('#newConversation').click();
+  await expect(page.locator('#thread .answer.error')).toHaveText('Prereasoner could not be reached. Check your connection, then try again.');
+  await expect(page.locator('.turn-pair')).toHaveCount(1);
+  await page.locator('#question').fill('total amount');
+  await page.locator('#question').press('Enter');
+  await expect(page.locator('#thread .answer.error')).toHaveCount(0);
+});
+
+test('the Enter that accepts a word being composed sends nothing', async ({page}) => {
+  // Japanese, Chinese and Korean are typed through an input method, whose Enter accepts the word: it sent the half
+  // question typed so far (2026-12-24). Chrome marks that key press as composing; Safari gives it the key code 229.
+  await openSidebar(page, orders);
+  await expect(page.locator('#suggestions .starter-question')).toHaveCount(3);
+  await page.locator('#question').fill('売上の合');
+  await page.locator('#question').dispatchEvent('keydown', {key: 'Enter', isComposing: true});
+  await page.locator('#question').evaluate(field => field.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', keyCode: 229, bubbles: true, cancelable: true})));
+  await expect(page.locator('.turn.user')).toHaveCount(0);
+  await expect(page.locator('#question')).toHaveValue('売上の合');
+  await page.locator('#question').press('Enter');
+  await expect(page.locator('.turn.user')).toHaveText('売上の合');
+});
+
+test('neither the end of a read nor an answer takes the keyboard from the sheet', async ({page}) => {
+  // The question box took the focus when the reading ended and after every answer, seconds or minutes later, from the
+  // cell the person had gone back to (2026-12-24).
+  await page.clock.install();
+  await openSidebar(page, orders, {}, {delays: {getSidebarContext: 20000}});
+  await expect(page.locator('#question')).toBeFocused();
+  const leave = () => page.evaluate(() => { document.hasFocus = () => false; document.activeElement.blur(); });
+  await leave();                                                    // back to the sheet, which is another frame
+  await page.clock.fastForward(21000);
+  await expect(page.locator('#newConversation')).toBeEnabled();
+  await expect(page.locator('#question')).not.toBeFocused();
+  await page.evaluate(() => { document.hasFocus = () => true; });
+  await page.locator('#question').fill('total amount');
+  await page.locator('#question').press('Enter');
+  await expect.poll(() => page.evaluate(() => Boolean(window.__server.pendingAsk))).toBe(true);
+  await leave();
+  await answer(page, 'Total sales are **US$1,860**.', views);
+  await expect(page.locator('.turn-answer')).toHaveText('Total sales are US$1,860.');
+  await expect(page.locator('#send')).toBeEnabled();
+  await expect(page.locator('#question')).not.toBeFocused();
+});
+
+test('one left edge and one right edge, and a header that stays in place', async ({page}) => {
+  // Google insets the page 16 px in its own panel, and the page added 16 px more: the header, the chat and the composer
+  // stood on three different lines, with loose gaps around them (the owner's marked screenshot, 2026-12-24).
+  await page.setViewportSize({width: 300, height: 480});
+  await openSidebar(page, orders);
+  await expect(page.locator('#suggestions .starter-question')).toHaveCount(3);
+  const box = selector => page.locator(selector).last().boundingBox();
+  const spans = async selector => { const at = await box(selector); expect([selector, at.x, at.x + at.width]).toEqual([selector, 0, 300]); return at; };
+  await spans('#suggestions .starter-question');
+  const composer = await spans('#composer');
+  expect(composer.y + composer.height).toBe(480);
+  // The header comes with the first question, before its answer, and nothing under it moves when the answer comes.
+  await page.locator('#question').fill('total amount');
+  await page.locator('#question').press('Enter');
+  await expect.poll(() => page.evaluate(() => Boolean(window.__server.pendingAsk))).toBe(true);
+  await expect(page.locator('#topline')).toBeVisible();
+  const header = await spans('#topline'), asked = await box('.turn.user .msg');
+  expect(header.y).toBe(0);
+  expect(asked.x + asked.width).toBe(300);
+  await answer(page, 'Total sales are **US$1,860**.', views);
+  await expect(page.locator('#send')).toBeEnabled();
+  expect((await box('.turn.user .msg')).y).toBe(asked.y);
+  // It stays there while a long chat scrolls under it.
+  for (const question of ['and in France?', 'and in Germany?', 'and in Spain?', 'and in Italy?']) {
+    await page.locator('#question').fill(question);
+    await page.locator('#question').press('Enter');
+    await expect.poll(() => page.evaluate(() => window.__server.pendingAsk && window.__server.pendingAsk.arg.question)).toBe(question);
+    await answer(page, 'Total sales are **US$1,860**.', views);
+    await expect(page.locator('.turn-answer')).toHaveCount(await page.locator('.turn.user').count());
+  }
+  const scroll = page.locator('#scroll');
+  expect(await scroll.evaluate(element => element.scrollHeight > element.clientHeight)).toBe(true);
+  expect((await box('#topline')).y).toBe(0);
+  expect((await box('#newConversation')).x).toBe(0);
+  // The turns keep their space from each other, and no text runs under the scroll bar's edge.
+  const [above, below] = await page.locator('.turn-pair').evaluateAll(turns => turns.slice(0, 2).map(turn => turn.getBoundingClientRect().toJSON()));
+  expect(below.top - above.bottom).toBe(24);
+  expect(await scroll.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+});
+
+test('the composer grows with a long question', async ({page}) => {
+  await page.setViewportSize({width: 300, height: 480});
+  await openSidebar(page, orders);
+  const field = page.locator('#question');
+  const height = () => field.evaluate(element => element.clientHeight);
+  expect(await height()).toBe(36);
+  await field.fill('Compare the revenue of each product in the north with the south, leave out returns, and tell me which one changed most');
+  expect(await height()).toBeGreaterThan(60);
+  expect(await field.evaluate(element => element.scrollHeight <= element.clientHeight)).toBe(true);
+  await field.fill('line\n'.repeat(20));
+  expect(await height()).toBe(120);                                 // then it scrolls
+  await field.fill('');
+  expect(await height()).toBe(36);
+});
+
+test('steps the person closed while a question runs stay closed when the next step comes', async ({page}) => {
+  await openSidebar(page, orders);
+  await expect(page.locator('#newConversation')).toBeEnabled();
+  await page.locator('#question').fill('total in France');
+  await page.locator('#question').press('Enter');
+  await expect.poll(() => page.evaluate(() => Boolean(window.__server.pendingAsk))).toBe(true);
+  const turn = 'runs/sheet-user/' + await page.evaluate(() => window.__server.pendingAsk.arg.turnId);
+  await page.evaluate(path => window.__rtdb.child(path + '/calls', '0', {jobId: 'job-1', question: 'total in France'}), turn);
+  await page.evaluate(view => window.__rtdb.child('runs/sheet-user/job-1/views', '0', view), views[0]);
+  await expect(page.locator('#liveTurn .steplink')).toBeVisible();
+  await page.locator('#liveTurn .reasoning-header').click();
+  await expect(page.locator('#liveTurn .steplink')).toBeHidden();
+  await page.evaluate(view => window.__rtdb.child('runs/sheet-user/job-1/views', '1', view), views[1]);
+  await expect(page.locator('#liveTurn .steplink')).toHaveCount(2);
+  await expect(page.locator('#liveTurn .steplink').first()).toBeHidden();
+});
+
+test('an answer that lists rows is a table, and its mark opens under it', async ({page}) => {
+  const reply = '- Product: Lamp; Region: North; sum: 1,200\n- Product: Chair; Region: South; sum: Not recorded';
+  const check = {state: 'warned', level: 'likely_wrong', confidence: 0.48, reason: 'I read this as “the sum of Units”, 48% sure.'};
+  await openSidebar(page, orders);
+  await expect(page.locator('#newConversation')).toBeEnabled();
+  await page.locator('#question').fill('units by product and region');
+  await page.locator('#question').press('Enter');
+  await expect.poll(() => page.evaluate(() => Boolean(window.__server.pendingAsk))).toBe(true);
+  await page.evaluate(({conversation, reply, check, views}) => window.__server.pendingAsk.ok({reply, conversationId: conversation,
+    history: [], traces: [{jobId: 'job-1', question: 'units by product and region', check, views}]}), {conversation, reply, check, views});
+  await expect(page.locator('.turn-answer th')).toHaveText(['Product', 'Region', 'Sum']);
+  await expect(page.locator('.turn-answer tbody tr')).toHaveText(['LampNorth1,200', 'ChairSouthNot recorded']);
+  // Opening the mark leaves the answer where it was; the reason opened above it and pushed it down.
+  const table = await page.locator('.turn-answer table').boundingBox();
+  await page.locator('.checkmark').click();
+  await expect(page.locator('.checkreason')).toBeVisible();
+  expect((await page.locator('.turn-answer table').boundingBox()).y).toBe(table.y);
+  expect((await page.locator('.checkbody').boundingBox()).y).toBeGreaterThanOrEqual(table.y + table.height);
+});
+
+test('a stylesheet that never comes does not keep the sidebar closed', async ({page}) => {
+  await openSidebar(page, orders);
+  const shell = require('fs').readFileSync('sheets-addon/Sidebar.html', 'utf8').replace(/<link rel="stylesheet"[^>]*>/g, '')
+    .replace('<?!= reasonBase ?>', JSON.stringify('https://chat.prereasoner.com/reason/'));
+  await page.route(SIDEBAR_URL, route => route.fulfill({contentType: 'text/html; charset=utf-8', body: shell}));
+  await page.route('https://chat.prereasoner.com/office/sheets/sidebar.css', () => {});
+  await page.clock.install();
+  await page.goto(SIDEBAR_URL, {waitUntil: 'commit'});
+  await expect(async () => {
+    await page.clock.runFor(1000);
+    await expect(page.locator('#suggestions .starter-question')).toHaveCount(3, {timeout: 200});
+  }).toPass({timeout: 15000});
+});
+
+test('the sidebar opens styled, under a published shell that loads no stylesheet', async ({page}) => {
+  // The page's markup was put in place before its stylesheets had come: bare text and buttons, then a jump into the
+  // layout (2026-12-24). The shell of a published script version loads none of them.
+  await openSidebar(page, orders);
+  const shell = require('fs').readFileSync('sheets-addon/Sidebar.html', 'utf8').replace(/<link rel="stylesheet"[^>]*>/g, '')
+    .replace('<?!= reasonBase ?>', JSON.stringify('https://chat.prereasoner.com/reason/'));
+  await page.route(SIDEBAR_URL, route => route.fulfill({contentType: 'text/html; charset=utf-8', body: shell}));
+  await page.route('https://chat.prereasoner.com/**/*.css', async route => { await new Promise(done => setTimeout(done, 700)); await route.fallback(); });
+  await page.addInitScript(() => {
+    new MutationObserver(() => {
+      if (!document.getElementById('scroll') || window.__first) return;
+      window.__first = {composer: getComputedStyle(document.getElementById('composer')).display, sheets: document.styleSheets.length};
+    }).observe(document, {childList: true, subtree: true});
+  });
+  await page.goto(SIDEBAR_URL);
+  await page.locator('#question').fill('my draft');                 // typed in the shell, before the page
+  await expect(page.locator('#suggestions .starter-question')).toHaveCount(3);
+  expect(await page.evaluate(() => window.__first)).toEqual({composer: 'flex', sheets: 3});
+  await expect(page.locator('#question')).toHaveValue('my draft');
+  await expect(page.locator('#question')).toBeFocused();
 });
 
 test('an answer very likely wrong is shown at once and replaced in place by its background retry', async ({page}) => {
@@ -757,7 +1226,7 @@ test('an answer very likely wrong is shown at once and replaced in place by its 
   await expect.poll(() => page.evaluate(() => Boolean(window.__server.pendingAsk))).toBe(true);
   await reply('2', erred, 'total amount');
   // the answer and its mark at once; the retry is out, the icon loads, and the composer is open
-  const first = page.locator('[data-turn="0"]');
+  const first = page.locator('.turn-pair').first();
   await expect(first.locator('.turn-answer')).toContainText('2');
   await expect(first.locator('.turn-check')).toHaveClass(/check-very_likely_wrong check-retrying/);
   await expect(page.locator('#send')).toBeEnabled();
@@ -773,7 +1242,7 @@ test('an answer very likely wrong is shown at once and replaced in place by its 
   await expect(first.locator('.turn-check')).toHaveClass(/check-likely_correct/);
   await expect(first.locator('.turn-check')).not.toHaveClass(/check-retrying/);
   await first.locator('.turn-check summary').click();
-  await expect(first.locator('.checkfirst')).toContainText('First answer: 2 This answer is very likely wrong.');
+  await expect(first.locator('.checkfirst p')).toHaveText(['First answer: 2', /^This answer is very likely wrong\./]);
   await expect(first.locator('.checksql')).toContainText('SELECT SUM("amount") FROM "Orders"');
   await page.waitForTimeout(300);
   expect((await asked()).length).toBe(2);                    // the owed retry is asked once
@@ -859,9 +1328,37 @@ for (const first of ['sheet replaced', 'chat deleted']) {
         }
         await page.evaluate(() => window.__server.pendingAsk.fail({name: 'ScriptError', message: 'Exceeded maximum execution time'}));
         if (second === 'late trace') await expect(page.locator('.turn-answer')).toHaveText('late success');
-        else await expect(page.locator('#thread')).toContainText('Exceeded maximum execution time');
+        else await expect(page.locator('#thread')).toContainText('That took too long. Please try again.');
       }
       await expect(page.locator('#thread')).not.toContainText('a retired attempt');
     });
   }
 }
+
+test('previous conversations: each question once, when it was asked, and a link to its page beside the sheet', async ({page}) => {
+  await page.setViewportSize({width: 360, height: 300});
+  const long = 'Compare the sales of every product by country, by month and by salesperson, and say which of them fell the most';
+  await openPrevious(page, {conversations: [
+    {id: conversation, question: '<b>Total</b> in France? <!--<script>', ts: '2026-09-24T10:15:00Z'},
+    {id: 'c_' + '1'.repeat(32), question: long, ts: null}, {id: 'not a conversation', question: 'Never shown'}]});
+  const items = page.locator('.history-item');
+  await expect(items).toHaveCount(2);
+  await expect(items.first().locator('.history-question')).toHaveText('<b>Total</b> in France? <!--<script>');
+  // The time stood as the server writes it, "2026-09-24T10:15:00Z" (2026-12-24).
+  await expect(items.first().locator('.history-time')).toHaveText(/24/);
+  await expect(page.locator('body')).not.toContainText(/\dT\d|GMT/);
+  await expect(items.first()).toHaveAttribute('href', 'https://chat.prereasoner.com/reason/' + conversation);
+  await expect(items.first()).toHaveAttribute('target', '_blank');
+  await expect(items.last().locator('.history-question')).toHaveText(long);
+  // Google's window names itself: the page said "Previous conversations" a second time under it.
+  await expect(page.locator('body')).not.toContainText('Previous conversations');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
+test('previous conversations: none yet, or why they could not be read', async ({page}) => {
+  await openPrevious(page, {conversations: []});
+  await expect(page.locator('#list')).toHaveText('Your previous conversations will appear here.');
+  await page.unrouteAll();
+  await openPrevious(page, {conversations: [], error: 'Exception: Prereasoner: request failed.'});
+  await expect(page.locator('#list .answer.error')).toHaveText('Something went wrong. Please try again in a moment.');
+});

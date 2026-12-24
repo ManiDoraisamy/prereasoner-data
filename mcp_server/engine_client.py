@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+import socket
 import threading
 import time
 from collections import OrderedDict
@@ -157,13 +158,33 @@ async def _send(http: httpx.AsyncClient, method: str, url: str, **kwargs) -> htt
     return response
 
 
+# A connection the network drops without a word leaves its caller waiting for the whole of its timeout: a question the
+# engine had answered in 140 s was waited on for 58 minutes more, REPLY_SECONDS to the second (2026-12-22). Cloud Run
+# has TCP keepalive off unless a socket asks for it. The engine's sockets ask: one silent for KEEPALIVE_IDLE_SECONDS is
+# probed every KEEPALIVE_INTERVAL_SECONDS, and after KEEPALIVE_PROBES without a sign of the other end the wait ends as a
+# transport error, about a minute after the connection died. call_query then asks once more under the same jobId, and
+# the engine answers with the finished response. A question the engine is still computing is never cut short: its end of
+# the connection answers the probes whatever the engine is doing.
+KEEPALIVE_IDLE_SECONDS, KEEPALIVE_INTERVAL_SECONDS, KEEPALIVE_PROBES = 30, 10, 3
+
+
+def engine_transport() -> httpx.AsyncHTTPTransport:
+    """The transport of every client that calls the engine: its connections are noticed dead (TCP keepalive)."""
+    timing = (("TCP_KEEPIDLE", KEEPALIVE_IDLE_SECONDS), ("TCP_KEEPINTVL", KEEPALIVE_INTERVAL_SECONDS),
+              ("TCP_KEEPCNT", KEEPALIVE_PROBES))
+    return httpx.AsyncHTTPTransport(socket_options=[
+        (socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1),
+        *((socket.IPPROTO_TCP, getattr(socket, name), value) for name, value in timing if hasattr(socket, name)),
+    ])
+
+
 @asynccontextmanager
 async def _http(client: httpx.AsyncClient | None, timeout: float | None):
     """Yield the caller's client (connection reuse across a chat turn's calls) or a temporary one."""
     if client is not None:
         yield client
         return
-    async with httpx.AsyncClient(timeout=timeout or DEFAULT_TIMEOUT) as temporary:
+    async with httpx.AsyncClient(timeout=timeout or DEFAULT_TIMEOUT, transport=engine_transport()) as temporary:
         yield temporary
 
 

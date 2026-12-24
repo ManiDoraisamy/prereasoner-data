@@ -60,7 +60,7 @@ function showPreviousConversations() {
   } catch (error) {
     data = {error: errorMessage_(error), conversations: []};
   }
-  template.initialData = JSON.stringify(data).replace(/<\//g, '<\\/');
+  template.initialData = JSON.stringify(data).replace(/</g, '\\u003c');   // a question holding "<!--" or "</script>" is text
   template.reasonBase = JSON.stringify(PREREASONER_REASON_URL);
   var html = template.evaluate().setTitle('Previous conversations');
   SpreadsheetApp.getUi().showModalDialog(html, 'Previous conversations');
@@ -76,10 +76,8 @@ function listPreviousConversations() {
 }
 
 // Called once when the sidebar opens: the Google token (the sidebar signs in to Firebase with it for
-// the live trace), this spreadsheet's identity, and the tabs to read. `uploadOnce` tells the hosted sidebar that
-// this script uploads a sheet once and asks by its hash (the sidebar deploys before a script version is
-// published, and keeps the older calls for an older script). The cells come tab by tab (getWorkbookTab): read here,
-// in one execution, a six-tab workbook held up the token and the first question for 1:50 (2026-10-30).
+// the live trace), this spreadsheet's identity, and the tabs to read. The cells come tab by tab (getWorkbookTab): read
+// here, in one execution, a six-tab workbook held up the token and the first question for 1:50 (2026-10-30).
 function getSidebarContext(request) {
   limits_(request);
   var spreadsheet = activeSpreadsheet_();
@@ -92,8 +90,7 @@ function getSidebarContext(request) {
     tabs: plan.tabs,
     scope: plan.scope,
     availableTabs: plan.availableTabs,
-    leftOut: plan.leftOut,
-    uploadOnce: true
+    leftOut: plan.leftOut
   };
 }
 
@@ -527,6 +524,11 @@ function traceSummary_(raw) {
     return {
       jobId: String((trace && trace.jobId) || ''),
       question: String((trace && trace.question) || ''),
+      // 'error' where the call failed: the reply is then why, and the sidebar draws a failure (2026-12-24).
+      status: String(engine.status || ''),
+      // The plain reading of the query that ran, the turn's read-as line (without it the line showed the question the
+      // assistant had sent, 2026-12-24).
+      read_as: String((trace && trace.read_as) || engine.read_as || ''),
       // The answer's mark (warned, erred, retried) and the reason it opens on, beside a Retry (owner, 2026-11-21).
       check: engine.check && typeof engine.check === 'object' ? engine.check : null,
       analysis: engine.analysis && typeof engine.analysis === 'object' ? engine.analysis : null,
@@ -553,8 +555,7 @@ function apiRequest_(method, path, payload, failure) {
 }
 
 function chatRequest_(payload, answered) {
-  return fetchJson_(PREREASONER_CHAT_URL, 'post', payload, 'Prereasoner could not be reached. Try again in a moment.',
-    answered);
+  return fetchJson_(PREREASONER_CHAT_URL, 'post', payload, 'Prereasoner could not be reached.', answered);
 }
 
 // `answered`: HTTP statuses the caller handles itself; their body comes back with its `status`.

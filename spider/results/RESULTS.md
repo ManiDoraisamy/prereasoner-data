@@ -1466,7 +1466,11 @@ What changed:
   Sheets user's titles and indents never reached the engine, while every measurement "as the sidebar sends it" (the
   judge half, the never-read set, the dev replay's `--upload sidebar`) sent them. So those measurements overstate what a
   Sheets user got by whatever the record adds. The hosted half ships with hosting; the script's takes a new published
-  version of the add-on. `sheets-addon/tests/addon.test.js` fails on the old code.
+  version of the add-on. `sheets-addon/tests/addon.test.js` fails on the old code. (Correction, 2026-12-24: this
+  reached only the upload that goes through the script. A signed-in sidebar has posted the sheet itself since
+  2026-10-30 (`uploadSheet`), and that post still named each table's name, data and source alone, so most Sheets users'
+  titles and indents went with it only from 2026-12-24. No accuracy gain is claimed: the measurements "as the sidebar
+  sends it" already sent them, and now describe what a Sheets user gets.)
 
 Not kept: reading a question first over the workbook its own links connect, and through the knowledgebase only when
 that reading gives no answer at least likely correct. On the demo's recorded maps it lost 2 of 91 to unwarned wrong

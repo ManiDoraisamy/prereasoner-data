@@ -134,7 +134,10 @@ The PostgreSQL deployment uses five distinct scopes:
 | User | `m_<md5(subject)>` | Reusable private reference tables |
 
 The verified Firebase subject determines the user scope. A client-supplied conversation id is accepted only after
-an ownership check. Client input never selects a user schema directly. Conversation schemas (`c_<32hex>`) from
+an ownership check. Client input never selects a user schema directly. A page asks in the name of the account it opened
+under: one sign-in is shared by a browser's tabs, so a token is given only while that account is the one signed in
+(`web/public/lib/firebase-init.js` `ensureToken`, `hostIdToken`), and a tab opened again under another account forgets the
+chat it held (`workbook-conversations.js` `ownChat`). Conversation schemas (`c_<32hex>`) from
 releases before the request database hold nothing a question reads; they are dropped once that release has soaked.
 
 ## The Request Database
@@ -281,8 +284,9 @@ replay. The legacy Wikidata schema migration is still pending.
 
 1. `db/init.sql` plus the privileged application migration command prepare shared `chat` metadata before deployment.
 2. `engine.request_validation` validates both engine and orchestrator request shapes. It bounds questions, history,
-   table count, per-table size, and aggregate size, then converts display names into one 34-byte canonical table
-   identifier. Names that collide after canonicalization are rejected before parsing or paid inference.
+   table count, per-table size, and aggregate size, then gives each display name a canonical table identifier
+   of at most 34 bytes (`canonical_table_names`). Names that come out alike take the next free number and a name with no
+   Latin letter or digit is `t0`, `t1`..., by the names alone, so the order the tabs are sent in changes no table's name.
 3. A client uploads a conversation's sheets once per change: `POST /api/conversation/sync` stores them (starting the
    conversation when there is none) and returns their `source_hash`; the web app sends it the moment a signed-in
    person picks a file, so the tables are prepared while the question is typed. A question then names them by
@@ -311,7 +315,10 @@ replay. The legacy Wikidata schema migration is still pending.
    to each call into the add-on's script (`sheets-addon/Code.js` `limits_`), which loads no page file. A sheets upload
    alone travels gzip-compressed where the client compresses (`syncBody`); the chat service passes it on as it came,
    and the engine expands it in pieces no further than `MAX_SYNC_BYTES` (`engine/request_limits.py`), refusing an
-   encoded body on any other route (415). Each sheet's CSV is read once: its cells and columns are counted on that
+   encoded body on any other route (415). Its answer names each sheet as it is stored (`names`), the name the page
+   finds its own sheets under (`workbook-conversations.js` `storedName`). A refusal made before a body was read reads
+   the rest of it first, in both services (`request_limits.RequestBody`): closed with bytes unread, a connection is
+   reset and the caller gets a gateway's empty 502 in place of the reason. Each sheet's CSV is read once: its cells and columns are counted on that
    reading before any row is built (`engine/server.py` `_sheet_readings`, 413 past them), and its rows and grid are
    built from it (`engine/tables.py` `read_csv`).
    `engine.server` verifies the Firebase principal and ownership on every call and
@@ -325,7 +332,10 @@ replay. The legacy Wikidata schema migration is still pending.
    row, column, worksheet, and time limits. Host grids (the Excel add-in's and the Google Sheets add-on's cells)
    are written as the workbook those cells would export to and take the same worker, limits and layout rule, so a
    sheet reads exactly as an upload of it would. `sheets-addon/` is a read-only Apps Script add-on. Its sidebar is
-   its own UI in Sheets' style and renders turns with the web rail's shared component (`web/public/lib/turn-renderer.js`).
+   the panel the Excel task pane shares (`web/public/lib/side-panel.js`: the chat, the sheet read, stored and asked about,
+   the header, the starters and the question box), given its own reading and service calls
+   (`web/public/office/sheets/sidebar.js`; `web/public/office/excel/taskpane.js`), and draws turns with the web rail's
+   shared component (`web/public/lib/turn-renderer.js`).
    Live steps come from the web's subscriptions (`web/public/lib/firebase-init.js`), and the sidebar reads the cells
    with the upload importer (`WORKBOOK_IMPORT.convert`). Its Apps Script server returns the visible, non-empty tabs'
    cells and calls `/chat` and the conversation APIs server to server with the user's Firebase identity. It does not
@@ -362,7 +372,8 @@ replay. The legacy Wikidata schema migration is still pending.
    `engine.conversations` reserves the engine-owned analysis id and revision. An inspect request loads an exact
    completed revision without invoking the planner.
 7. `engine.knowledge.KnowledgeReasoner` receives the complete working table set, the question and the tab the
-   client has in view (`active_sheet`, a canonical table name), which the request database carries to the own-data
+   client has in view (`active_sheet`, the tab's name, found among the request's tables by
+   `request_validation.table_in_view`), which the request database carries to the own-data
    path's records. The sheet compiler reads tabs that are copies of one layout (an export kept per product or month)
    as one family, and the read-as line names the tabs it read.
 8. Every question is the reader's: the one selection over the workbook the request's links connect (there is no
@@ -531,8 +542,8 @@ Only the retry (step 8 below) runs a query a model wrote.
    API: it serves the decided answer, or the likeliest reading of an erred one, with its whole `check`, and nothing
    in the response is pending. The chat turn ends there (`orchestrator._run_turn`): the reply, then done, so the
    question box opens with the answer. The client that shows an answer served very likely wrong starts its retry by
-   itself (`web/public/lib/turn-renderer.js` `owesRetry`; `retryTurn` in the web page, the Sheets sidebar and the
-   Excel pane): the turn's question asked again with `retry: true` and the transcript before the turn, while the
+   itself (`web/public/lib/turn-renderer.js` `owesRetry`; `retryTurn` in the web page, `workbook.js`, and in the
+   add-ons' panel, `side-panel.js`): the turn's question asked again with `retry: true` and the transcript before the turn, while the
    turn's icon loads. When it comes back, the retry's answer takes the turn's place in view and in the transcript
    the assistant reads, and its mark keeps what the first answer was (`revisedTurn`); its word that the sheet cannot
    answer the question takes the turn's place; anything else leaves the turn, with a note of why: a retry that did
@@ -895,7 +906,9 @@ planner implementation modules.
   the turn's one client sends both to one instance where it can. A prefetch records nothing and needs a conversation.
 - Cloud Run sends an engine instance at most two requests at once and runs two to four instances
   (`infra/main.tf`). When none can take a request it answers 429 "no available instance", and the chat's
-  engine client asks again with backoff for about a minute (`mcp_server/engine_client.py:_send`).
+  engine client asks again with backoff for about a minute (`mcp_server/engine_client.py:_send`). A connection to the
+  engine that died without a word is noticed within about a minute (TCP keepalive, which Cloud Run leaves off unless a
+  socket asks for it: `engine_client.engine_transport`), and the question is asked once more under its jobId.
 - Requests on one conversation run in parallel: each builds its mappings in its own database. Two requests that
   need one table's preparation share it; the second waits for the first's.
 - Database operations use bounded inputs and explicit transaction ownership.

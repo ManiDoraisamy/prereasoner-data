@@ -1,131 +1,98 @@
-/* Prereasoner — the prereasoner.com brand palette, shared by index + dimension.
-   Tokens measured off the live marketing site (2026-09-04): primary #5d33fb (its CTA fill),
-   deep #4d2dfb (its pressed state), accent #c84a05 (its RESEARCH PAPER badge), and its brand
-   gradient #5d33fb -> #b161fc at 90deg. Its hero element carries that purple TWICE — a
-   background-color at 50% alpha and the gradient background-image at 50% painted over it — so
-   the colour it actually renders over white is #8666fc -> #b07dfc, which is what --grad holds.
-   (Compositing only one of the two layers gives a washed-out #ae99fd; only the raw stops give a
-   garish #5d33fb. Both were tried and rejected against a screenshot of the live site.) White
-   display text lands at 3.9:1 to 2.9:1 here, matching the brand's own contrast. */
+/* Prereasoner — what the home page, the sheet picker and the chat page share: the header, the panel of chats, the account
+   menu and the workbook. The home page's own look is in index.html, the chat's in lib/conversation.css.
+   The purple is the marketing site's (prereasoner.com): #5d33fb, pressed #4d2dfb. It marks what can be done, never a
+   background. */
 :root{
-  --brand:#5d33fb; --brand-deep:#4d2dfb; --accent:#c84a05;
-  --grad:linear-gradient(90deg,#8666fc 0%,#b07dfc 100%);
-  --ink:#fff; --ink-dim:rgba(255,255,255,.80); --ink-faint:rgba(255,255,255,.50);
-  --card-ink:#1e1340; --card-ink-dim:#5b4a8f; --card-line:rgba(93,51,251,.10);
+  --brand:#5d33fb; --brand-deep:#4d2dfb;
+  --card-ink:#1e1340; --card-ink-dim:#5b4a8f;
   --disp:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--disp);background:var(--grad);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+body{font-family:var(--disp);background:#fff;color:#211d2c;min-height:100vh;-webkit-font-smoothing:antialiased}
 .screen{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}
-/* header */
-.hdr{flex:0 0 75px;display:flex;align-items:center;padding:0 31px;z-index:6}
-.brand{display:flex;align-items:center;gap:6px;text-decoration:none;color:#fff}
-.brand:hover{opacity:.92}
-.brand .logo{height:32px;width:auto;display:block}
-.brand span{font-size:20px;font-weight:500;letter-spacing:-.4px;color:#fff}  /* matches the prereasoner.com wordmark */
-.spacer{flex:1}
-.ghost{all:unset;cursor:pointer;padding:4px 12px;font-size:10px;line-height:18px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.85);border-radius:100px;transition:background .16s}
-.ghost:hover{background:rgba(255,255,255,.12)}
-/* input screen */
-.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:0 40px 40px;text-align:center;min-height:0}
-.h1{font-size:clamp(38px,5vw,72px);font-weight:300;line-height:1.05;letter-spacing:-1.6px;max-width:920px;text-wrap:balance}
-.sub{font-size:18px;color:var(--ink-dim);max-width:560px;line-height:1.5}
-.promptcard{width:min(660px,100%);background:#fff;border-radius:12px;box-shadow:0 12px 36px rgba(59,23,174,.20)}
-.promptcard textarea{width:100%;border:none;outline:none;padding:20px 22px;background:transparent;color:var(--card-ink);font-family:var(--mono);font-size:14px;line-height:1.55;resize:vertical;min-height:120px;border-radius:12px}
-.cta{all:unset;cursor:pointer;margin-top:6px;padding:18px 50px;background:var(--brand);color:#fff;font-size:13px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;border-radius:9999px;box-shadow:0 10px 28px rgba(59,23,174,.35),inset 0 -2px 0 rgba(0,0,0,.12);display:inline-flex;align-items:center;gap:12px;transition:transform .18s,box-shadow .18s}
-.cta:hover{transform:translateY(-1px);box-shadow:0 14px 34px rgba(59,23,174,.42),inset 0 -2px 0 rgba(0,0,0,.12)}
-.cta[disabled]{opacity:.55;cursor:default;transform:none}
-.err{color:#ffd9d0;font-family:var(--mono);font-size:12.5px;min-height:16px}
-/* prompt + CSV attachment (attachment chip) */
-.promptcard .qbox{width:100%;border:none;outline:none;padding:18px 20px 8px;background:transparent;color:var(--card-ink);font-family:var(--disp);font-size:16px;line-height:1.5;resize:none;min-height:58px;border-radius:12px 12px 0 0}
-.attachbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px 14px;border-top:1px solid #efeafa}
-.attachbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1.5px dashed #c9bff0;border-radius:9999px;color:var(--brand);font-size:12.5px;font-weight:600;font-family:var(--disp)}
-.attachbtn:hover{background:#f3effd;border-style:solid}
-.attachbtn svg{width:15px;height:15px}
-.chip{display:inline-flex;align-items:center;gap:9px;padding:8px 10px 8px 12px;background:#f3effd;border:1px solid #ddd4f5;border-radius:10px;color:var(--card-ink);font-family:var(--mono);font-size:12px;max-width:100%}
-.chip .ic{width:26px;height:26px;border-radius:6px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 auto}
-.chip .meta{display:flex;flex-direction:column;line-height:1.25;min-width:0}
-.chip .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
-.chip .sz{color:var(--card-ink-dim);font-size:10.5px}
-.chip .x{all:unset;cursor:pointer;color:var(--card-ink-dim);font-size:16px;padding:0 4px;line-height:1}
-.chip .x:hover{color:#d33}
-.promptcard.drag{outline:2px dashed var(--brand);outline-offset:3px}
-.hint{font-size:12px;color:var(--ink-faint);font-family:var(--mono);align-self:flex-start}
-/* upload widget (CSV drop-zone) */
-.dropzone{width:min(560px,100%);background:#fff;border-radius:16px;border:2px dashed #cfc4f3;cursor:pointer;
-  padding:40px 28px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
-  box-shadow:0 12px 36px rgba(59,23,174,.18);transition:border-color .16s,background .16s,transform .16s}
-.dropzone:hover{border-color:var(--brand);background:#faf9ff}
-.dropzone.drag{border-color:var(--brand);border-style:solid;background:#f3effd;transform:translateY(-2px)}
-.dropzone .upic{width:54px;height:54px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff}
-.dropzone .upic svg{width:26px;height:26px}
-.dz-title{font-size:18px;font-weight:600;color:var(--card-ink)}
-.dz-sub{font-size:13px;color:var(--card-ink-dim);font-family:var(--mono)}
-.dz-browse{color:var(--brand);font-weight:600;text-decoration:underline}
-.filecard{width:min(560px,100%);background:#fff;border-radius:16px;box-shadow:0 12px 36px rgba(59,23,174,.18);padding:16px;display:flex;align-items:center;gap:13px}
-.filecard .ic{width:42px;height:42px;border-radius:9px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 auto}
-.filecard .meta{flex:1;min-width:0}.filecard .nm{font-family:var(--mono);font-size:13.5px;font-weight:600;color:var(--card-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.filecard .sz{font-family:var(--mono);font-size:11.5px;color:var(--card-ink-dim);margin-top:2px}
-.filecard .x{all:unset;cursor:pointer;color:var(--card-ink-dim);font-size:18px;padding:0 6px}.filecard .x:hover{color:#d33}
-/* landing — the chat widget is the hero: one centered column, prompt card front and center */
-.page{min-height:100vh;display:flex;flex-direction:column}
-.sitefoot{flex:0 0 auto;padding:0 36px 18px;text-align:center;display:flex;justify-content:center;gap:16px}.sitefoot a{color:rgba(255,255,255,.85);font-size:12px;text-decoration:none}.sitefoot a:hover{color:#fff;text-decoration:underline}
-.hero{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:24px 40px 56px;display:flex;align-items:center;justify-content:center}
-.hero-left{width:100%;max-width:720px;display:flex;flex-direction:column;align-items:center;gap:24px}
-/* match formfacade.com hero headline: Inter 500 (medium), ~44px, -1px tracking */
-.hero-left .h1{font-size:clamp(32px,3.4vw,44px);font-weight:500;line-height:1.386;letter-spacing:-1px;text-align:center;text-wrap:normal}
-.hero-left .promptcard{width:100%}
-.hero-left .err{align-self:stretch;text-align:center}
-/* desktop: the headline reads as ONE line (the column is 720px but the h1 may exceed it, centered) */
-@media(min-width:1000px){
-  .hero-left .h1{white-space:nowrap;max-width:none}
-}
-@media(max-width:880px){
-  .hero{padding:12px 24px 40px}
-}
-/* analysis screen */
-.stage{flex:0 0 auto;padding:14px 36px 4px;text-align:center}
-.badge{font-family:var(--mono);font-size:11px;letter-spacing:5px;color:var(--ink-dim);text-transform:uppercase}
-.cap{font-size:16px;color:var(--ink-dim);margin-top:6px}
-.gridwrap{flex:1;min-height:0;overflow:auto;padding:8px 36px 16px;display:flex;justify-content:center}
-.gridcard{background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(59,23,174,.28);overflow:hidden;max-width:100%;align-self:flex-start}
-table.sheet{border-collapse:separate;border-spacing:0}
-.sheet th,.sheet td{border-right:1px solid #efeafa;border-bottom:1px solid #efeafa;padding:9px 12px;vertical-align:top;text-align:left}
-.sheet th{background:#f3effd;color:var(--brand);font-weight:600;font-size:12px;font-family:var(--mono);letter-spacing:.3px}
-.sheet th.corner{width:36px}
-.sheet td.rn{background:#faf9ff;color:#b3acce;text-align:center;font-family:var(--mono);font-size:12px;width:36px}
-.val{font-family:var(--mono);font-size:13px;color:var(--card-ink)}
-.tags{margin-top:6px;min-height:16px;display:flex;flex-wrap:wrap;gap:4px}
-.tag{border-radius:9999px;padding:2px 9px;font-family:var(--mono);font-size:10.5px;font-weight:600;color:#fff;transition:opacity .3s,transform .3s}
-.sheet tr.filterrow td{background:#f6f3fe;border-bottom:2px solid #ddd4f5;padding:6px 12px}
-/* per-cell pills: NSM meaning (orange, category emoji + prime) + datatype (color by abstract type) */
-.cp{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:18px}
-.primebadge,.dtbadge{border-radius:9999px;padding:3px 11px;font-family:var(--mono);font-size:11px;font-weight:600;color:#fff;text-transform:lowercase;letter-spacing:.2px;white-space:nowrap}
-.primebadge{background:#c84a05}    /* NSM — category emoji + prime — orange (accent) */
-/* .dtbadge background is set inline per most-abstract type (date/fraction/number) */
-/* controls */
-.controls{flex:0 0 78px;display:flex;align-items:center;gap:20px;padding:0 36px;z-index:5}
-.playbtn{all:unset;cursor:pointer;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--brand);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(59,23,174,.30);transition:transform .16s}
-.playbtn:hover{transform:scale(1.06)}
-.stepbtn{all:unset;cursor:pointer;color:#fff;opacity:.85;font-size:18px;padding:0 4px}
-.scrub{flex:1;height:30px;position:relative;cursor:pointer;display:flex;align-items:center}
-.track{width:100%;height:5px;background:rgba(255,255,255,.22);border-radius:9999px;position:relative}
-.fill{position:absolute;left:0;top:0;height:100%;background:#fff;border-radius:9999px}
-.knob{position:absolute;top:50%;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);transform:translate(-50%,-50%)}
-.ticks{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
-.tick{width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,.45)}
-.lcount{font-family:var(--mono);font-size:12px;color:#fff;min-width:108px;text-align:right}
-.foot{flex:0 0 auto;padding:0 36px 12px;text-align:center;color:var(--ink-faint);font-size:11px}
+.page{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;transition:margin-left .2s ease}
+.spin{display:inline-block;flex:0 0 auto;width:14px;height:14px;border:2px solid #d9d2f3;border-top-color:var(--brand);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 
-/* ---- WORKBOOK app layout (/reason + /world). Purple stays in the HEADER only; the
-   workspace is white edge-to-edge: sheet grid left, chat rail right (hairline divider),
-   Google-Sheets-style bottom tab bar (active tab fuses with the sheet; arrow paging, no
-   scrollbar; reference sheets are ordinary tabs). Logic: lib/workbook.js; pages are thin
-   shells with <body class=app>. ---- */
-body.app{background:#fff}
-.app .hdr{background:var(--grad);box-shadow:0 1px 0 rgba(93,51,251,.15)}
-.spin{display:inline-block;width:13px;height:13px;border:2.5px solid #d9d2f3;border-top-color:var(--brand);border-radius:50%;animation:sp .8s linear infinite;flex:0 0 auto}@keyframes sp{to{transform:rotate(360deg)}}
+/* ---- The header, of one height and one margin on the home page and the chat page, so nothing jumps between them ---- */
+.hdr{flex:0 0 64px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #e8e6eb;background:#fff;z-index:6}
+.brand{display:flex;align-items:center;gap:8px;color:#21183d;text-decoration:none}
+.brand .logo{display:block;width:30px;height:30px;object-fit:contain}
+.brand span{font-size:19px;font-weight:600}
+body.signed-in:not(.app) .hdr .brand{display:none}
+.spacer{flex:1}
+.ghost{all:unset;box-sizing:border-box;height:34px;padding:0 16px;border:1px solid #cfc6e8;border-radius:17px;color:var(--brand);font-size:13px;font-weight:600;cursor:pointer}
+.ghost:hover{border-color:var(--brand);background:#f8f6ff}
+.ghost:disabled{border-color:#e0dce6;background:none;color:#5f5a6b;cursor:default}
+.ghost[hidden]{display:none}
+/* the icon, not the button's edge, stands on the header's margin */
+.menubtn{all:unset;display:grid;place-items:center;flex:0 0 auto;width:36px;height:36px;margin-left:-8px;border-radius:9px;color:#514a5c;cursor:pointer}
+.menubtn[hidden]{display:none}
+.menubtn:hover{background:#f3effd;color:var(--brand)}
+.menubtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.htitle{flex:1;min-width:0;color:#2b2631;font-size:15px;font-weight:500;line-height:20px;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* The person's menu */
+.accountwrap{position:relative;flex:0 0 auto}.accountwrap[hidden]{display:none}
+.accountbtn{all:unset;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.accountbtn:hover{background:var(--brand-deep)}
+.accountmenu{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:80;width:220px;padding:6px;border:1px solid #dfdbe5;border-radius:12px;background:#fff;box-shadow:0 14px 38px rgba(31,25,43,.16)}
+.accountmenu.open{display:block}
+.accountidentity{display:flex;flex-direction:column;gap:2px;margin-bottom:6px;padding:8px 10px 12px;border-bottom:1px solid #ece9ef}
+.accountidentity>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.accountidentity strong{font-size:13px;font-weight:600}.accountidentity span{color:#5f5a6b;font-size:12px}
+.accountmenu a,.accountmenu button{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 10px;border-radius:8px;color:#40394a;font-size:13px;line-height:20px;cursor:pointer}
+.accountmenu a:hover,.accountmenu button:hover{background:#f3f0f7;color:var(--brand)}
+
+/* ---- The panel of chats, on both pages: beside the page on a wide screen, over it on a small one ---- */
+.drawer-backdrop{display:none;position:fixed;inset:0;z-index:41;background:rgba(24,20,32,.28)}
+.drawer{position:fixed;inset:0 auto 0 0;z-index:42;display:flex;flex-direction:column;width:280px;max-width:88vw;border-right:1px solid #e7e4ea;background:#fbfbfc;transform:translateX(-100%);transition:transform .2s ease}
+.drawer[hidden]{display:none}
+.drawer.open{transform:none}
+.drawerhd{flex:0 0 64px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 20px;border-bottom:1px solid #e8e6eb;font-size:15px;font-weight:600}
+.drawerx{all:unset;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#5f5a6b;font-size:22px;line-height:1;cursor:pointer}
+.drawerx:hover{background:#f0edf4;color:#211d2c}
+.railtop{padding:12px 12px 4px}
+.convnew{all:unset;box-sizing:border-box;display:block;width:100%;padding:9px 12px;border:1px solid #d9d3e5;border-radius:10px;background:#fff;color:#342a48;font-size:14px;font-weight:500;line-height:20px;text-align:center;cursor:pointer}
+.convnew:hover{border-color:var(--brand);background:#f8f6ff;color:var(--brand)}
+.convlist{flex:1;min-height:0;padding:8px 8px 16px;overflow-y:auto}
+.convitem{position:relative;border-radius:10px}
+.convitem:hover{background:#f1eff4}.convitem.on{background:#eae5f7}
+.convitem.loading{opacity:.6}
+.convopen{display:block;padding:8px 36px 8px 12px;border-radius:10px;color:#211d2c;text-decoration:none}
+.convopen>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.convopen .cq{font-size:14px;line-height:20px}.convopen .ct{color:#5f5a6b;font-size:12px;line-height:16px}
+.convdel{all:unset;position:absolute;right:6px;top:calc(50% - 14px);display:grid;place-items:center;width:28px;height:28px;border-radius:8px;color:#5f5a6b;cursor:pointer;opacity:0}
+.convdel svg{width:16px;height:16px}
+.convitem:hover .convdel,.convitem:focus-within .convdel{opacity:1}
+@media(hover:none){.convdel{opacity:1}}
+.convdel:hover{background:#fbe4e4;color:#b3261e}
+.convclear{all:unset;box-sizing:border-box;display:block;margin-top:8px;padding:8px 12px;border-radius:10px;color:#5f5a6b;font-size:13px;line-height:20px;cursor:pointer}
+.convclear:hover:not(:disabled){background:#f1eff4;color:#211d2c}
+.convclear.danger:hover:not(:disabled){background:#fbe4e4;color:#b3261e}
+.convempty{padding:12px;color:#5f5a6b;font-size:13px;line-height:20px}
+.converror button{all:unset;color:var(--brand);font-weight:600;cursor:pointer}.converror button:hover{text-decoration:underline}
+.railuser{display:flex;align-items:center;gap:10px;min-width:0;padding:12px 20px;border-top:1px solid #e7e4ea}
+.railuser[hidden]{display:none}
+.railav{display:grid;place-items:center;flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:600}
+.railwho{min-width:0;color:#40394a;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(.brand,.ghost,.menubtn,.accountbtn,.drawerx,.convnew):focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+:is(.accountmenu a,.accountmenu button,.convopen,.convdel,.convclear,.converror button):focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.app .hdr,.app .workmain{transition:margin-left .2s ease}
+@media(min-width:901px){
+  body.chat-nav-open:not(.app) .page,body.app.chat-nav-open .hdr,body.app.chat-nav-open .workmain{margin-left:280px}
+  body.chat-nav-open .menubtn{display:none}
+}
+@media(max-width:900px){
+  .drawer{width:300px}
+  .drawer.open{box-shadow:0 0 42px rgba(30,25,42,.2)}
+  .drawer-backdrop.open{display:block}
+  body.chat-nav-open{overflow:hidden}
+}
+
+/* ---- The chat page's workbook: the sheet at the left, the chat at the right, a tab for each sheet under them.
+   Logic: lib/workbook.js. ---- */
 .app .workmain{flex:1;min-height:0;display:flex;gap:0;padding:0}
 .sheetside{flex:1;min-width:0;display:flex;flex-direction:column;background:#fff}
 
@@ -133,44 +100,46 @@ body.app{background:#fff}
 .sheetcard{flex:1;min-height:0;background:#fff;display:flex;flex-direction:column;overflow:hidden}
 .bandbar{height:3px;flex:0 0 auto}
 .band-input{background:#27b57e}.band-deriv{background:var(--brand)}.band-ref{background:#b9b3cf}.band-master{background:#e0912a}
-.sheetband{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid #efeafa}
+.sheetband{flex:0 0 45px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid #e7e4ea}
 .sheetband .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
 .sheetband .snm{font:600 13px var(--mono);color:var(--card-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sheetband .skind{font:600 9.5px var(--mono);letter-spacing:1.1px;text-transform:uppercase;padding:3px 9px;border-radius:9999px;flex:0 0 auto}
-.skind.input{background:#e2f6ec;color:#177a53}.skind.deriv{background:#eee9fc;color:var(--brand)}.skind.ref{background:#f0eef6;color:#6f6a87}.skind.master{background:#fbeed6;color:#a5651a}
+.skind.input{background:#e2f6ec;color:#177a53}.skind.deriv{background:#eee9fc;color:var(--brand)}.skind.ref{background:#f0eef6;color:#645f7c}.skind.master{background:#fbeed6;color:#85500f}
 .sqlbtn{all:unset;cursor:pointer;font:600 10.5px var(--mono);letter-spacing:.8px;color:var(--brand);padding:4px 10px;border:1px solid #ddd4f5;border-radius:9999px;flex:0 0 auto}
 .sqlbtn:hover{background:#f3effd}
-.mbtn{all:unset;cursor:pointer;font:600 11px var(--disp);color:#8a6a2e;padding:4px 11px;border:1px solid #ead9bd;border-radius:9999px;flex:0 0 auto;margin-left:6px}
+.mbtn{all:unset;cursor:pointer;font:600 11px var(--disp);color:#77592a;padding:4px 11px;border:1px solid #ead9bd;border-radius:9999px;flex:0 0 auto;margin-left:6px}
 .mbtn:hover{background:#fbeed6}
-.mbtn.msave.dirty{background:#e0912a;color:#fff;border-color:#e0912a}.mbtn.msave.dirty:hover{background:#cf8420}
-.masterhint{display:flex;align-items:center;gap:14px;padding:8px 14px;font:12.5px/1.5 var(--disp);color:#8a6a2e;background:#fdf7ec;border-bottom:1px solid #f0e6d4}
+.mbtn.msave.dirty{background:#96590f;color:#fff;border-color:#96590f}.mbtn.msave.dirty:hover{background:#7d4a0c}
+.masterhint{display:flex;align-items:center;gap:14px;padding:8px 14px;font:12.5px/1.5 var(--disp);color:#77592a;background:#fdf7ec;border-bottom:1px solid #f0e6d4}
 .masterhint>span:first-child{flex:1;min-width:0}
-.masterhint b{color:#a5651a}
+.masterhint b{color:#85500f}
 .mactions{display:flex;gap:4px;flex:0 0 auto}
-.mlink{all:unset;cursor:pointer;font:600 11.5px var(--disp);color:#a5651a;padding:3px 9px;border-radius:9999px}
+.mlink{all:unset;cursor:pointer;font:600 11.5px var(--disp);color:#85500f;padding:3px 9px;border-radius:9999px}
 .mlink:hover{background:#f6ead2}
-/* Generate-reference-data popup: an editable prompt the user confirms before the AI fills the master table */
-.genbackdrop{position:fixed;inset:0;z-index:50;background:rgba(30,19,64,.42);display:flex;align-items:center;justify-content:center;padding:20px}
-.gencard{width:min(560px,100%);background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(59,23,174,.32);padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px}
-.genhd{font:600 16px var(--disp);color:var(--card-ink)}
-.genhd b{color:var(--brand)}
-.gensub{font:13px/1.5 var(--disp);color:var(--card-ink-dim)}
-.genta{width:100%;min-height:104px;resize:vertical;border:1px solid #ddd4f5;border-radius:10px;padding:12px 14px;font:13.5px/1.55 var(--disp);color:var(--card-ink);outline:none;background:#faf9ff}
-.genta:focus{border-color:var(--brand);background:#fff}
-.genmsg{font:12.5px/1.4 var(--mono);color:var(--card-ink-dim);min-height:16px}
-.genmsg.err{color:#d33}
-.genbtns{display:flex;justify-content:flex-end;gap:10px;margin-top:2px}
-.gencancel,.genrun{all:unset;cursor:pointer;padding:9px 20px;border-radius:9999px;font:700 12.5px var(--disp)}
-.gencancel{color:var(--card-ink-dim)}
-.gencancel:hover{background:#f3effd;color:var(--brand)}
-.genrun{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(59,23,174,.30)}
+/* A dialog over the page: a title, what it is about, and its close button. */
+.dialog{width:min(720px,calc(100vw - 32px));max-height:min(82dvh,760px);margin:auto;border:0;border-radius:16px;background:#fff;color:#211d2c;box-shadow:0 20px 60px rgba(32,26,48,.24);overflow:hidden}
+.dialog[open]{display:flex;flex-direction:column}
+.dialog:modal{overscroll-behavior:contain}
+.dialog::backdrop{background:rgba(24,20,32,.36);overflow:hidden;overscroll-behavior:contain}
+.dialoghd{flex:0 0 auto;display:flex;align-items:flex-start;gap:12px;padding:14px 12px 14px 20px;border-bottom:1px solid #ece9ef}
+.dialoghd>div{flex:1;min-width:0;padding-top:4px}
+.dialoghd h1{font-size:16px;font-weight:600;line-height:24px;overflow-wrap:anywhere}
+.dialoghd p{color:#5f5a6b;font-size:13px;line-height:20px;overflow-wrap:anywhere}
+.px{all:unset;display:grid;place-items:center;flex:0 0 auto;width:32px;height:32px;border-radius:50%;color:#5f5a6b;font-size:22px;line-height:1;cursor:pointer}
+.px:hover{background:#f3f0f7;color:#211d2c}
+.px:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* What to fill a reference table with. */
+.genbody{display:flex;flex-direction:column;gap:16px;padding:16px 20px 20px}
+.genbody textarea{field-sizing:content;width:100%;min-height:104px;max-height:40dvh;resize:vertical;border:1px solid #ddd7e6;border-radius:12px;padding:10px 12px;font:14px/20px var(--disp);color:#211d2c;background:#fff}
+.genbody textarea:focus-visible{outline:2px solid var(--brand);outline-offset:-1px;border-color:transparent}
+.genrun{all:unset;align-self:flex-end;cursor:pointer;height:36px;padding:0 18px;border-radius:18px;background:var(--brand);color:#fff;font:600 14px/36px var(--disp)}
 .genrun:hover{background:var(--brand-deep)}
-.genrun[disabled]{opacity:.55;cursor:default}
+.genrun:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 /* master toolbar: the ⋮ menu (saved sheet), the close (✕) icon (dismiss an unsaved sheet), and the dropdown */
-.mbtn.mdots{min-width:0;padding:1px 9px;font:600 18px/1 var(--disp);color:#a5651a;background:transparent;border:1px solid transparent}
+.mbtn.mdots{min-width:0;padding:1px 9px;font:600 18px/1 var(--disp);color:#85500f;background:transparent;border:1px solid transparent}
 .mbtn.mdots:hover{background:#f6ead2;border-color:#eadfc7}
-.mlink.mclose{font-size:12px;line-height:1;padding:4px 7px;color:#b08a4a}
-.mlink.mclose:hover{background:#f6ead2;color:#8a6a2e}
+.mlink.mclose{font-size:12px;line-height:1;padding:4px 7px;color:#77592a}
+.mlink.mclose:hover{background:#f6ead2;color:#85500f}
 .mmenu{position:fixed;z-index:60;min-width:152px;background:#fff;border:1px solid #e6ddf5;border-radius:10px;box-shadow:0 14px 36px rgba(59,23,174,.22);padding:5px}
 .mmenu button{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;padding:9px 12px;border-radius:7px;font:600 13px var(--disp);color:var(--card-ink)}
 .mmenu button:hover{background:#f3effd;color:var(--brand)}
@@ -180,20 +149,16 @@ body.app{background:#fff}
 .wbtoast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:14px;background:#241a4d;color:#fff;padding:11px 16px;border-radius:10px;box-shadow:0 14px 34px rgba(20,8,60,.4);font:13px var(--disp);max-width:92vw}
 .wbtoast-act{all:unset;cursor:pointer;color:#c3b6ff;font-weight:700;padding:3px 8px;border-radius:6px}
 .wbtoast-act:hover{background:rgba(255,255,255,.13);color:#fff}
-.wtab .unsaveddot{color:#e0912a;font-weight:700}
-/* Per-column provenance from the server trace: upload, published reference, calculation, or mixed. */
+.wtab .unsaveddot{color:#b4690e;font-weight:700}
+/* What the chat said a column of the person's own sheet is in. */
 .provtag{display:inline-block;margin-left:6px;font:800 8.5px/1 var(--disp);letter-spacing:.06em;padding:2px 4px;border-radius:4px;vertical-align:middle}
-.provtag.src{background:#e2f5e9;color:#178a3a}
-.provtag.ai{background:#ece6fb;color:var(--brand)}
 .provtag.kb{background:#e3f0fb;color:#175e8a}
-.provtag.mixed{background:#fdf0e3;color:#8a4b12}
-/* The owning table is the chip; the provenance kind is a glyph beside it. Splitting the
-   <table>__<column> alias keeps the header readable without renaming the SQL column. */
+/* The owning table is the chip, and where it comes from is the icon in it (or beside the name of a calculated column).
+   Splitting the <table>__<column> alias keeps the header readable without renaming the SQL column. */
 .tabtag{display:inline-block;margin-left:6px;padding:2px 5px;border-radius:4px;background:#f1edfb;
   color:var(--card-ink-dim);font:600 9px/1 var(--mono);letter-spacing:.04em;vertical-align:middle}
-.provemoji{display:inline-block;margin-left:5px;font-size:11.5px;line-height:1;vertical-align:middle;cursor:default}
-/* Inside the chip the glyph leads the table name, so it loses the standalone gap. */
-.tabtag .provemoji{margin:0 3px 0 0;font-size:10.5px}
+.provicon{width:12px;height:12px;margin-left:6px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1;stroke-linejoin:round;stroke-linecap:round;opacity:.8}
+.tabtag .provicon{width:10px;height:10px;margin:0 4px 0 0;vertical-align:-1px}
 .wb th.prov-src{box-shadow:inset 0 -2px 0 #b7e4c6}
 .wb th.prov-ai{box-shadow:inset 0 -2px 0 #cbbdf3}
 .wb th.prov-kb{box-shadow:inset 0 -2px 0 #b5d7f0}
@@ -201,67 +166,58 @@ body.app{background:#fff}
 /* B3: autofilled reference cells (edit to confirm) */
 .wb td.aicell{background:#f7f4ff;position:relative}
 .wb td.aicell::after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:#c3b2f0}
-/* A5: tab strip grouped into pipeline zones (Sources · Reference · Steps · Result) */
-.tabzone{display:inline-flex;align-items:center;gap:2px;padding-left:9px;margin-left:5px;border-left:1px solid #e7e1f5}
-.tabzone:first-child{border-left:none;margin-left:0;padding-left:0}
-.tabzlabel{font:800 8.5px/1 var(--disp);letter-spacing:.09em;text-transform:uppercase;color:#a79fce;padding:0 5px 0 0;white-space:nowrap}
-.wtab.refsuggest{color:var(--brand);border:1px dashed #c9bff0;background:#faf9ff}
+/* The strip's groups, in order: the person's sheets, reference data, the steps, the result. */
+.tabzone{display:inline-flex;align-items:stretch}
+.tabzone+.tabzone{border-left:1px solid #dfdce2}
+.wtab.refsuggest{align-self:center;height:28px;margin:0 8px;padding:0 12px;border:1px dashed #c9bff0;border-radius:14px;color:var(--brand);background:#faf9ff}
 .wtab.refsuggest:hover{background:#f3effd;border-style:solid}
-.mmenu-hd{font:700 11px var(--disp);color:#8a82ac;padding:6px 12px 5px}
-.mmenu-sub{color:#a79fce;font-weight:500;font-size:11px}
-/* D3: reference bar — quiet once populated; the long pitch lives behind a "?" */
-.mhelp{all:unset;cursor:help;display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#eadfc7;color:#8a6a2e;font:800 10px var(--disp);margin-left:5px}
-.mhelp:hover{background:#e0d1b3}
-.masterhint.quiet{background:#fdfaf3;color:#9c8b6a}
+.mmenu-hd{font:700 11px var(--disp);color:#70668b;padding:6px 12px 5px}
+.mmenu-sub{color:#70668b;font-weight:500;font-size:11px}
 /* E1: grounding caption under the Result sheet */
 .resultcap{padding:9px 14px;font:12.5px var(--disp);color:var(--card-ink-dim);border-top:1px solid #efeafa}
 .resultcap b{color:var(--card-ink)}
 .resultcap .mlink{color:var(--brand);padding:2px 6px}
 .resultcap .mlink:hover{background:#f3effd;border-radius:6px}
-/* C1: reasoning-step lineage + E3: delete icon */
-.steplin{color:#a79fce;font-weight:500}
-.mmenu button.danger .dgico{font-size:12px;margin-right:3px}
 /* inline column-name editor (spreadsheet-style, replaces the prompt() dialog) */
 .wb th.colnamewrap{padding:2px}
 .wb input.colnameedit{width:100%;min-width:100px;box-sizing:border-box;border:1.5px solid var(--brand);border-radius:5px;padding:5px 8px;font:600 12px var(--disp);color:var(--card-ink);background:#fff;outline:none}
-.wb input.colnameedit::placeholder{color:#b9b2cf;font-weight:500}
+.wb input.colnameedit::placeholder{color:#70668b;font-weight:500}
 .sqlrow{display:none;flex:0 0 auto;padding:9px 16px;border-bottom:1px solid #efeafa;background:#faf9ff}
 .sqlrow.open{display:block}
-.vsql{display:flex;flex-wrap:wrap;gap:4px}.vtok{background:#4a2db5;color:#fff;border-radius:6px;padding:2px 7px;font:600 11px var(--mono)}
-.vtok.kw{background:#7c3aed}.vtok.world{background:#c026d3}.vtok.lit{background:#d6336c}.vtok.tbl{background:#0891b2}
-/* Generated Python keeps its line structure — the loop nesting IS the derivation, so it is a
-   code block, not the SQL token chips. */
-.vpy{margin:0;max-height:320px;overflow:auto;white-space:pre;font:500 11.5px/1.65 var(--mono);color:#2a1c4e;-webkit-font-smoothing:antialiased}
-.vpy .pt.kw{color:#7c3aed;font-weight:700}
-.vpy .pt.op{color:#0891b2;font-weight:700}
-.vpy .pt.str{color:#d6336c}
-.vpy .pt.cmt{color:#8b83a8;font-style:italic}
+/* A step's source. Python keeps its lines, since the loop nesting is the derivation; a query is one line, so it wraps. */
+.vpy,.vsql{margin:0;max-height:320px;overflow:auto;white-space:pre;font:500 11.5px/1.65 var(--mono);color:#2a1c4e;-webkit-font-smoothing:antialiased}
+.vsql{white-space:pre-wrap;overflow-wrap:anywhere}
+.pt.kw{color:#7c3aed;font-weight:700}
+.pt.op{color:#0e7490;font-weight:700}
+.pt.str{color:#c2255c}
+.pt.cmt{color:#6f6788;font-style:italic}
 /* The split source badge: one pill, two segments. The MAIN segment names the language and
    toggles the panel; the CARET opens the Python/SQL/Both picker (shared .mmenu popup). */
 .srcsplit{display:inline-flex;flex:0 0 auto}
 .srcsplit .srcmain{border-radius:9999px 0 0 9999px;background:#fff}
 .srcsplit .srcmain.on{background:#f3effd}
-.srcsplit .srccaret{border-radius:0 9999px 9999px 0;border-left:0;background:#fff;padding:4px 9px 4px 7px;font-size:9px}
+.srcsplit .srccaret{border-radius:0 9999px 9999px 0;border-left:0;background:#fff;padding:4px 8px 4px 6px;display:grid;place-items:center}
+.srccaret svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .srcsplit .sqlbtn:hover{background:#ece5fb}
 .mmenu button.on{color:var(--brand);background:#f7f4fe}
 /* Captions labelling each block when the panel shows BOTH languages at once. */
-.srccap{font:600 10px var(--mono);letter-spacing:.8px;color:#8a7fb8;margin:8px 0 4px;text-transform:uppercase}
+.srccap{font:600 10px var(--mono);letter-spacing:.8px;color:#70668b;margin:8px 0 4px;text-transform:uppercase}
 .srccap:first-child{margin-top:0}
 /* Says which backend produced the rows. The unexecuted counterpart is still readable — it is
    generated from the same plan — so this is a statement of provenance, not a warning. */
 .srcnote{margin:0 0 8px;font:12px var(--disp);color:var(--card-ink-dim);line-height:1.5}
-.srcnote.ok{color:#0891b2}
+.srcnote.ok{color:#0e7490}
 .srccontext{display:flex;align-items:center;gap:6px;margin:0 0 7px;color:#70668b;font:600 10.5px var(--mono)}
 .srcsep{color:#b0a8c8}
 .srclink{all:unset;cursor:pointer;color:var(--brand);font:600 12px var(--disp);text-decoration:underline}
 .srclink:hover{color:var(--brand-deep)}
 .sheetscroll{flex:1;min-height:0;overflow:auto}
 .sheetscroll::-webkit-scrollbar{height:9px;width:9px}.sheetscroll::-webkit-scrollbar-thumb{background:#d9d2f3;border-radius:6px}.sheetscroll::-webkit-scrollbar-track{background:transparent}
-table.wb{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
-.wb th,.wb td{border-right:1px solid #efeafa;border-bottom:1px solid #efeafa;padding:7px 12px;text-align:left;vertical-align:top;white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis}
-.wb th{position:sticky;top:0;z-index:2;background:#f3effd;color:var(--brand);font:600 12px var(--mono);letter-spacing:.3px}
-.wb th.rn,.wb td.rn{position:sticky;left:0;z-index:1;background:#faf9ff;color:#b3acce;text-align:center;font:12px var(--mono);min-width:40px;max-width:40px}
-.wb th.rn{z-index:3;background:#f3effd}
+table.wb{border-collapse:separate;border-spacing:0;font-size:13px}
+.wb th,.wb td{border-right:1px solid #e8e6eb;border-bottom:1px solid #e8e6eb;padding:7px 12px;text-align:left;vertical-align:top;white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis}
+.wb th{position:sticky;top:0;z-index:2;background:#f6f5f7;color:#51475f;font:600 12px var(--mono);letter-spacing:.3px}
+.wb th.rn,.wb td.rn{position:sticky;left:0;z-index:1;background:#fafafa;color:#77717f;text-align:center;font:12px var(--mono);min-width:40px;max-width:40px}
+.wb th.rn{z-index:3;background:#f6f5f7}
 /* a derived sheet keeps its first column (the line's own key: order ID) in view beside the row number while its added
    columns (country, rate, converted amount) scroll in (the outside review of U1, 2026-12-15) */
 .wb.readonly th:nth-child(2),.wb.readonly td:nth-child(2){position:sticky;left:40px;z-index:1;background:#fff;box-shadow:1px 0 0 #efeafa}
@@ -269,90 +225,49 @@ table.wb{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%
 .wb td{font-family:var(--mono);color:var(--card-ink)}
 .wb td.n,.wb th.n{text-align:right;font-variant-numeric:tabular-nums}
 .wb.result td{color:#4a2db5;font-weight:600}
-.capnote{padding:8px 16px;font:11.5px var(--mono);color:var(--card-ink-dim);border-top:1px solid #efeafa}
-.sheetmsg{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--card-ink-dim);font:600 13px var(--mono);padding:30px}
+.capnote{padding:8px 16px;font:12px var(--disp);color:var(--card-ink-dim);border-top:1px solid #efeafa}
+.sheetmsg{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;color:#5f5a6b;font:14px/1.5 var(--disp);padding:30px}
 
-/* bottom tab bar - Google Sheets style: arrows page the strip; active tab fuses with the sheet */
-.tabsbar{flex:0 0 38px;display:flex;align-items:stretch;background:#efeaf9;border-top:1px solid #e3dcf5}
+/* The sheets' tabs, as a spreadsheet's: the one in view is one surface with its sheet. */
+.tabsbar{flex:0 0 48px;display:flex;align-items:stretch;background:#f4f3f5;box-shadow:inset 0 1px #dfdce2}
 .tabarrow{all:unset;cursor:pointer;width:32px;display:flex;align-items:center;justify-content:center;color:#6f5fae;font-size:18px}
 .tabarrow:hover{background:#e4dcf6}
 .tabarrow[disabled]{opacity:.25;cursor:default;background:none}
+.tabarrow[hidden]{display:none}
 .tabscroll{flex:1;display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;min-width:0}
 .tabscroll::-webkit-scrollbar{display:none}
-.wtab{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:0 16px;color:#5b4a8f;font:600 12px var(--mono);white-space:nowrap;max-width:240px;border-right:1px solid #e3dcf5;overflow:hidden;text-overflow:ellipsis}
-.wtab:hover{background:#e6dff7}
-.wtab.active{background:#fff;color:var(--card-ink);margin-top:-1px;padding-top:1px}
+.wtab{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:0 16px;color:#655d70;font:600 12px var(--mono);white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.wtab:hover{background:#ebe8ee}
+.wtab.active{background:#fff;color:#2d2734}
 .wtab .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
 .dot.input{background:#27b57e}.dot.deriv{background:#8f7bf2}.dot.ref{background:#b9b3cf}.dot.master{background:#e0912a}
 .wtab.active .dot.deriv{background:var(--brand)}
 
-/* right rail - the chat */
-.rail{flex:0 0 360px;max-width:360px;background:#fff;border-left:1px solid #e3dcf5;display:flex;flex-direction:column;min-height:0}
-.railscroll{flex:1;min-height:0;overflow-y:auto;padding:16px 18px}
-.railscroll::-webkit-scrollbar{width:8px}.railscroll::-webkit-scrollbar-thumb{background:#d9d2f3;border-radius:6px}
-.turn{margin-bottom:12px}
-.turn.user{display:flex;justify-content:flex-end}
-.turn.user .msg{max-width:88%}
-.turn .msg{font:14px/1.5 var(--disp);color:var(--card-ink);background:#f3effd;border:1px solid #ddd4f5;border-radius:11px;padding:10px 13px;white-space:pre-wrap;word-break:break-word}
-.statusline{display:flex;align-items:center;gap:9px;font:600 12.5px var(--mono);color:var(--card-ink-dim);padding:2px 1px;min-height:20px}
-.steps{display:flex;flex-direction:column;gap:5px;margin-top:9px}
-.steplink{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid #efeafa;border-radius:9px;font:13px var(--disp);color:var(--card-ink)}
-.steplink:hover{border-color:var(--brand);background:#faf9ff}
-.steplink.on{border-color:var(--brand);background:#f3effd}
-.steplink .idx{font:600 10.5px var(--mono);color:#fff;background:#8f7bf2;border-radius:6px;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
-.steplink.refl .idx{background:#b9b3cf}
-.steplink .stx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cotbody .steplink{align-items:flex-start}
-.cotbody .steplink .stx{white-space:normal;overflow:visible;line-height:1.45}
-.cotbody .steplink .idx{margin-top:1px}
-.reasontree{display:flex;flex-direction:column;gap:5px;margin-top:8px}
-.reasonnode{position:relative;min-width:0}
-.branchhead{display:flex;align-items:flex-start;gap:7px;padding:4px 2px;color:#51486b;font:12.5px/1.35 var(--disp)}
-.branchmark{width:7px;height:7px;margin-top:5px;border-radius:50%;background:#8f7bf2;box-shadow:0 0 0 3px #f0ecfd;flex:0 0 auto}
-.branchtxt{display:flex;flex-direction:column;min-width:0}
-.branchtxt b{font-weight:650;color:#4b4167}
-.branchq{margin-top:1px;color:#8b829e;font-size:11.5px}
-.reasonchildren{display:flex;flex-direction:column;gap:3px;margin-left:5px;padding-left:11px;border-left:1px solid #ddd5f4}
-.branchsteps{display:flex;flex-direction:column;gap:4px;margin:2px 0 4px 14px}
-.reasonchildren .branchsteps{margin-left:13px}
-.reasonref{margin:2px 0 2px 17px;color:#9389aa;font:11px var(--disp)}
-.stepbackend{align-self:flex-start;flex:0 0 auto;margin-top:1px;padding:2px 5px;border-radius:5px;background:#f1edfc;color:#6756b7;font:700 8.5px var(--mono);letter-spacing:.15px;white-space:nowrap}
-.stepbackend.both{background:#e7f7fa;color:#087e98}
-.resultline{margin-top:12px;padding:12px 14px;border-radius:11px;background:#eee9fc;border:1px solid #ddd4f5}
-.resultline .rk{font:600 9.5px var(--mono);letter-spacing:1.3px;text-transform:uppercase;color:var(--brand);margin-bottom:4px}
-.resultline .rv{font:600 22px var(--disp);color:var(--card-ink);letter-spacing:-.4px;word-break:break-word}
-.resultline .rv.small{font-size:14px;font-weight:500}
-.warn{margin-top:9px;padding:9px 12px;border-radius:9px;background:#fdf3e6;border:1px solid #f5ddb8;color:#8a5a13;font:12px/1.45 var(--disp)}
-.failbox{margin-top:9px;padding:11px 13px;border-radius:9px;background:#fdeaea;border:1px solid #f2c4c4;color:#8f2020;font:13px/1.5 var(--disp)}
-.retry{all:unset;cursor:pointer;display:inline-block;margin-top:9px;padding:7px 16px;background:var(--brand);color:#fff;border-radius:9999px;font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase}
-.convmsg{margin-top:9px;padding:11px 13px;border-radius:11px;background:#faf9ff;border:1px solid #efeafa;color:var(--card-ink);font:14px/1.55 var(--disp)}
-.convrun{margin-top:8px}
-.convrun button{all:unset;cursor:pointer;display:inline-block;padding:7px 14px;background:#f3effd;border:1px solid #ddd4f5;color:var(--brand);border-radius:9999px;font:600 12px var(--disp)}
-.convrun button:hover{background:#eee9fc;border-color:var(--brand)}
-/* orchestrated (Gemini assist): the collapsible chain of thought + the mode badge */
-.cot{margin-top:7px}
-.cot summary{display:flex;align-items:center;gap:4px;min-width:0;padding:2px 0;color:#9a93ad;font:12px var(--disp);cursor:pointer;list-style:none}
-.cot summary::-webkit-details-marker{display:none}
-.cot .reasoning-title{display:inline-flex;align-items:center;gap:4px;min-width:0}
-.cot .reasoning-body{margin-top:6px}
-.cotbar{display:flex;align-items:center;gap:4px;min-width:0;color:#9a93ad;font:12px var(--disp)}
-.cotbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;color:#9a93ad;font:12px var(--disp);flex:0 0 auto}
-.cotbtn:hover{color:var(--brand)}
-.cotchev{display:inline-block;transition:transform .15s;font:600 13px var(--disp)}
-.cot.open .cotchev{transform:rotate(90deg)}
-.cot[open] .cotchev{transform:rotate(90deg)}
-.cotbody{margin-top:6px}
-.analysisprefix{white-space:nowrap}
-.analysislink{all:unset;cursor:pointer;color:var(--brand);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-bottom:1px solid transparent}
-.analysislink:hover,.analysislink:focus-visible{border-color:currentColor}
-.analysislink.on{color:#4c35cb}
-.analysisname{font-weight:600;color:var(--card-ink-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.analysiserror{margin:0 0 10px;padding:9px 11px;border-left:3px solid #b04a3c;background:#fff4f1;color:#713127;font:12px/1.45 var(--disp)}
-.sheetsnote{margin:0 0 10px;padding:9px 11px;border-left:3px solid #4a6fb0;background:#f2f6fd;color:#274070;font:12px/1.45 var(--disp)}
-.cot.archived .cotbar{padding:3px 4px}
-.cotask{padding:5px 10px;margin-bottom:6px;border-radius:8px;background:#f6f4ff;border:1px dashed #d8cdf5;color:#5b5273;font:12.5px/1.5 var(--disp)}
-.modebadge{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;margin:0 0 10px;padding:3px 10px;border-radius:9999px;background:#f3effd;border:1px solid #ddd4f5;color:var(--brand);font:600 11px var(--disp);cursor:default}
-/* editable input sheets (what-if) + the Recalculate bar */
+/* right rail - the chat. A turn's own look is the shared chat's (lib/conversation.css); this is the rail around it */
+.rail{flex:0 0 clamp(320px,34vw,380px);display:flex;flex-direction:column;min-width:0;min-height:0;border-left:1px solid #e3e0e6;background:#fff}
+/* the line above the chat, there only while it has something to say (workbook.js renderSourceStatus) */
+.railhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;min-height:48px;padding:0 16px;border-bottom:1px solid #e7e4ea;color:var(--pr-soft);font-size:13px;line-height:1.4}
+.railhead[hidden]{display:none}
+.railscroll{flex:1;min-height:0;overflow-y:auto;padding:20px 16px 24px}
+.railscroll::-webkit-scrollbar{width:8px}.railscroll::-webkit-scrollbar-thumb{background:#d9d5e3;border-radius:6px}
+.askbar{flex:0 0 auto;padding:0 16px 16px}
+/* what the page says of a turn, above its answer: cells taken from another copy of the sheets, a workbook that would not open */
+.turn-note{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--pr-quiet);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.turn-note.after{margin:12px 0 0}
+/* an answer's steps by the name of its analysis, whose workbook the name opens at the left; the one that is open is ink */
+.turn-analysis{margin:0 0 4px;color:var(--pr-soft);font-size:12px;line-height:1.5}
+.analysislink{all:unset;border-radius:4px;color:var(--pr-accent);font-weight:600;cursor:pointer}
+.analysislink:hover{text-decoration:underline}
+.analysislink:focus-visible{outline:2px solid var(--pr-accent);outline-offset:1px}
+.analysislink.on,.analysisname{color:var(--pr-ink);font-weight:600}
+.analysislink:disabled{color:inherit;cursor:default;text-decoration:none}
+.analysislink[aria-busy=true]{opacity:.6;cursor:progress}
+/* the direct path's result (?chat=0), which has no written answer */
+.resultline{margin-top:12px}
+.resultline .rk{color:var(--pr-soft);font-size:12px}
+.resultline .rv{font-size:22px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.resultline .rv.small{font-size:14px;font-weight:400}
+/* editable input sheets (what-if) */
 /* Navigation UX (cell select, arrows, range highlight, copy) applies to EVERY sheet — read-only ones too. */
 .wb td.wbc{cursor:cell;-webkit-user-select:none;user-select:none}
 .wb td.wbc:hover{background:#faf9ff}
@@ -362,180 +277,23 @@ table.wb{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%
 .wb td.wbc.sel{background:#e7dffa;box-shadow:inset 0 0 0 2px var(--brand);position:relative;z-index:1}
 /* Editing-only affordances stay scoped to editable sheets. */
 .wb.editable td.wbc.editing{background:#fff;-webkit-user-select:text;user-select:text;box-shadow:inset 0 0 0 2px var(--brand);cursor:text;white-space:normal}
-.wb.editable tr.newrow td{background:#fbfaff;color:#b9b2cf}   /* the "new record" row (Access datasheet *) — type here to append */
+.wb.editable tr.newrow td{background:#fbfaff;color:#70668b}   /* the "new record" row (Access datasheet *) — type here to append */
 .wb.editable tr.newrow td.wbc:hover{background:#f6f3ff}
 .newstar{color:var(--brand);font-weight:700;font-size:14px;line-height:1}
-.wb.editable td.wbc[data-ph]:empty::before{content:attr(data-ph);color:#c4bdd6;font-style:italic;pointer-events:none}
+.wb.editable td.wbc[data-ph]:empty::before{content:attr(data-ph);color:#70668b;font-style:italic;pointer-events:none}
 /* the "+ new column" ghost column (master sheets) — mirrors the "+ new row" ghost row */
-.wb.editable th.newcol{cursor:pointer;background:#fbfaff;color:#b9b2cf;font:italic 600 11.5px var(--disp);letter-spacing:normal;white-space:nowrap;min-width:112px}
+.wb.editable th.newcol{cursor:pointer;background:#fbfaff;color:#70668b;font:italic 600 11.5px var(--disp);letter-spacing:normal;white-space:nowrap;min-width:112px}
 .wb.editable th.newcol:hover{background:#f0ebfb;color:var(--brand)}
 .wb.editable td.newcol{background:#fbfaff;cursor:pointer}
 .wb.editable td.newcol:hover,.wb.editable th.newcol:hover{background:#f6f3ff}
 .wb.editable td.rn{position:relative}
-.rowdel{all:unset;cursor:pointer;position:absolute;right:2px;top:50%;transform:translateY(-50%);width:15px;height:15px;line-height:15px;text-align:center;border-radius:4px;color:#c9c3d8;font-size:14px;opacity:0}
+.rowdel{all:unset;cursor:pointer;position:absolute;right:2px;top:50%;transform:translateY(-50%);width:15px;height:15px;line-height:15px;text-align:center;border-radius:4px;color:#70668b;font-size:14px;opacity:0}
 .wb.editable tbody tr:hover .rowdel{opacity:1}
 .rowdel:hover{background:#fbe4e4;color:#d05252}
-.recalcbar{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:60;display:none;align-items:center;gap:12px;padding:9px 10px 9px 16px;border-radius:9999px;background:#2b2440;color:#fff;box-shadow:0 8px 26px rgba(40,28,80,.32);font:13px var(--disp)}
-.recalcbar.show{display:inline-flex;animation:recalcin .18s ease-out}
-@keyframes recalcin{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
-.recalcbar button{all:unset;cursor:pointer;padding:6px 15px;border-radius:9999px;background:var(--brand);color:#fff;font:600 12.5px var(--disp)}
-.recalcbar button:hover{background:#7c66ee}
-
-/* chat input bar (rail bottom) */
-.chatbar{flex:0 0 auto;display:flex;align-items:flex-end;gap:8px;padding:10px 12px;border-top:1px solid #efeafa}
-.chatbar textarea{flex:1;border:1px solid #ddd4f5;border-radius:11px;outline:none;resize:none;padding:9px 12px;font:14px/1.45 var(--disp);color:var(--card-ink);background:#faf9ff;max-height:110px}
-.chatbar textarea:focus{border-color:var(--brand);background:#fff}
-.sendbtn{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;flex:0 0 auto}
-.sendbtn:hover{transform:translateY(-1px)}
-.sendbtn[disabled]{opacity:.4;cursor:default;transform:none}
-
-@media(max-width:880px){
+@media(max-width:900px){
+  /* the workbook over the chat, both inside the screen: the question box was cut off under the fold (2026-12-24) */
   .app .workmain{flex-direction:column}
-  .rail{flex:0 0 auto;max-width:none;max-height:44vh;border-left:none;border-top:1px solid #e3dcf5}
-  .sheetside{min-height:48vh}
-}
-
-/* workbook header: hamburger menu + query-as-title + conversations drawer */
-.app .hdr{gap:12px}
-.menubtn{all:unset;cursor:pointer;width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 auto}
-.menubtn:hover{background:rgba(255,255,255,.14)}
-.htitle{flex:1;min-width:0;color:#fff;font:600 15px var(--disp);letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.96}
-/* Signed-in home conversation rail. */
-.homerail{position:fixed;top:0;left:0;bottom:0;width:264px;background:#fff;border-right:1px solid #ece7fa;
-  z-index:30;display:flex;flex-direction:column;overflow:hidden}
-.homerail[hidden]{display:none}
-.railtop{padding:16px 14px 10px}
-.railnew{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;cursor:pointer;
-  padding:10px 12px;border-radius:11px;background:var(--brand);color:#fff;font:600 13px var(--disp)}
-.railnew:hover{filter:brightness(1.07)}
-/* The rail foots with the signed-in account, not another Privacy link — the page already
-   carries exactly one, in the main footer. */
-.railuser{display:flex;align-items:center;gap:9px;padding:11px 14px;border-top:1px solid #f1edfb;min-width:0}
-.railuser[hidden]{display:none}
-.railav{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;
-  display:flex;align-items:center;justify-content:center;font:600 12px var(--disp)}
-.railwho{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  color:var(--card-ink);font:500 13px var(--disp)}
-body.hasrail .page{margin-left:0}
-.homemenubtn{all:unset;cursor:pointer;width:38px;height:38px;border-radius:9px;align-items:center;justify-content:center;color:#fff;flex:0 0 auto}
-.homemenubtn:hover{background:rgba(255,255,255,.14)}
-.homemenubtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.homemenubtn,.homemenubtn[hidden]{display:none}
-.homeback{display:none;position:fixed;inset:0;background:rgba(20,12,48,.42);z-index:40}
-/* .ghost uses `all:unset`, which resets display and so BEATS the UA `[hidden]{display:none}`.
-   Without this the signed-in login button stayed on screen next to the rail. */
-.ghost[hidden]{display:none}
-/* On a phone the signed-in rail becomes an accessible drawer instead of disappearing. */
-@media(max-width:900px){
-  body.hasrail .page{margin-left:0}
-  .homemenubtn:not([hidden]){display:flex}
-  .homerail{display:flex;width:300px;max-width:86vw;z-index:41;border-right:0;box-shadow:0 0 46px rgba(59,23,174,.30);
-    transform:translateX(-100%);transition:transform .2s ease}
-  .homerail[hidden]{display:none}
-  body.homeopen{overflow:hidden}
-  body.homeopen .homerail{transform:none}
-  .homeback.open{display:block}
-}
-.drawer-backdrop{display:none;position:fixed;inset:0;background:rgba(20,12,48,.42);z-index:40}
-.drawer-backdrop.open{display:block}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:86vw;background:#fff;z-index:41;transform:translateX(-100%);transition:transform .2s ease;box-shadow:0 0 46px rgba(59,23,174,.30);display:flex;flex-direction:column}
-.drawer.open{transform:none}
-.drawerhd{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #efeafa;font:600 11px var(--mono);letter-spacing:1.6px;text-transform:uppercase;color:var(--card-ink-dim)}
-.drawerx{all:unset;cursor:pointer;font-size:22px;line-height:1;color:#a79fc6}.drawerx:hover{color:var(--brand)}
-.convnew{display:block;margin:12px 14px 6px;padding:10px 13px;border:1px dashed #c9bff0;border-radius:10px;color:var(--brand);font:600 13px var(--disp);text-decoration:none}
-.convnew:hover{background:#f3effd;border-style:solid}
-.convlist{flex:1;overflow-y:auto;padding:6px 10px 14px}
-.drawerprivacy{display:block;margin:0 18px 15px;color:var(--card-ink-dim);font:12px var(--disp);text-decoration:none}
-.drawerprivacy:hover{color:var(--brand);text-decoration:underline}
-.convitem{position:relative;display:block;width:100%;text-align:left;cursor:pointer;background:none;border:0;border-radius:9px;padding:9px 32px 9px 11px;font:inherit;color:var(--card-ink)}
-.convitem:hover{background:#faf9ff}
-.convitem.on{background:#f3effd}
-.convitem .cq{font:500 13.5px var(--disp);color:var(--card-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.convitem .ct{font:11px var(--mono);color:var(--card-ink-dim);margin-top:2px}
-.convdel{all:unset;position:absolute;right:6px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:26px;height:26px;border-radius:6px;color:#968fa0;cursor:pointer;opacity:0}
-.convdel svg{display:block;width:15px;height:15px}
-.convitem:hover .convdel,.convitem:focus-within .convdel{opacity:1}
-.convdel:hover,.convdel:focus-visible{background:#fbe4e4;color:#d05252}
-.convdel:focus-visible{outline:2px solid #6b3df4;outline-offset:2px}
-.convclear{all:unset;display:block;margin:12px 11px 0;padding:8px;text-align:center;color:#b0a9c4;font:12px var(--disp);cursor:pointer;border-radius:8px}
-.convclear:hover{background:#fbe4e4;color:#d05252}
-.convempty{padding:22px 14px;color:var(--card-ink-dim);font:13px/1.5 var(--disp);text-align:center}
-
-/* ---- 2026 clean workspace redesign: the app now shares the marketing site's white,
-   restrained visual language. Purple is an action/focus accent, not a page background. ---- */
-body{background:#fff;color:#211d2c}
-.page{background:#fff;transition:margin-left .2s ease}
-.page>.hdr{height:64px;flex-basis:64px;padding:0 31px;background:#fff;border-bottom:1px solid #e8e6eb;box-shadow:none}
-.app .hdr{height:72px;flex-basis:72px;padding:0 28px;background:#fff;border-bottom:1px solid #e8e6eb;box-shadow:none}
-.brand{color:#21183d;gap:8px}.brand span{color:#21183d;font-size:19px;font-weight:600;letter-spacing:0}.brand .logo{width:30px;height:30px;object-fit:contain;filter:none}
-.ghost{color:var(--brand);border-color:var(--brand);font-size:11px;padding:5px 15px}.ghost:hover{background:#f5f2ff}
-.hero{padding:46px 40px 64px;align-items:center}.hero-left{max-width:780px;gap:22px}
-.hero-left .h1{color:#211d2c;font-size:clamp(32px,3.2vw,46px);font-weight:400;line-height:1.2;letter-spacing:-1.2px}
-.hero-left .promptcard{border:1px solid #dedbe3;border-radius:14px;box-shadow:0 10px 32px rgba(32,26,48,.08)}
-.promptcard .qbox{min-height:128px;padding:22px 22px 10px;color:#211d2c;font-size:16px}
-.attachbar{border-top:0;padding:10px 13px 13px}
-.addbtn{border-color:#ded8ee;background:#fff;color:#4e4268}.addbtn:hover{border-color:var(--brand);background:#f8f6ff;color:var(--brand)}
-.send{box-shadow:none;border-radius:10px}.send:hover{transform:none}
-.chip{background:#f7f5fb;border-color:#e5e0ee;border-radius:9px;padding-right:5px}.chip:hover{background:#f2eef9}
-.chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.chip .ic{background:#fff;color:#615776;border:1px solid #e1dce9}.chip .ic svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.2}.chip small{color:#746b83;white-space:nowrap;font:10.5px var(--disp)}
-.chipx{all:unset;cursor:pointer;color:#9b94a6;font:17px/1 var(--disp);padding:3px 5px;border-radius:6px}.chipx:hover{background:#f6e7e7;color:#b33a3a}
-.morex{color:#5d536d;font-size:13px}.morex:hover{color:var(--brand)}
-.err{color:#b13a3a;font-family:var(--disp)}
-.upnote{color:#746b83;font:12.5px/1.45 var(--disp);text-align:center;max-width:680px;margin:2px auto 0}.upnote:empty{display:none}
-.sitefoot{padding-bottom:22px}.sitefoot a{color:#756e7f}.sitefoot a:hover{color:var(--brand)}
-.preview{border:1px solid #e2dfe7;box-shadow:0 20px 60px rgba(32,26,48,.16)}
-.pbackdrop{background:rgba(24,20,32,.28)}
-
-/* Conversation navigation: docked on desktop, overlay on compact screens. */
-.homerail,.drawer{width:280px;max-width:88vw;background:#fbfbfc;border-right:1px solid #e7e4ea;box-shadow:none;transform:translateX(-100%);transition:transform .2s ease}
-.homerail{display:flex}.homerail[hidden]{display:none}
-body.home-nav-open .homerail,.drawer.open{transform:none}
-body.hasrail.home-nav-open .page{margin-left:280px}
-.homemenubtn:not([hidden]){display:flex}.homemenubtn,.menubtn{color:#4d4658}.homemenubtn:hover,.menubtn:hover{color:var(--brand);background:#f3effd}
-body.signed-in:not(.app) .page>.hdr .brand{display:none}
-.drawerhd{height:72px;flex:0 0 72px;padding:0 16px 0 18px;border-color:#e7e4ea;color:#706879;font:600 11px var(--disp);letter-spacing:.09em}
-.homerail .drawerhd{height:64px;flex-basis:64px}
-.drawerx{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;font-size:20px}.drawerx:hover{background:#f0edf4}
-.railtop{padding:14px 12px 8px}.railnew,.convnew{box-sizing:border-box;width:100%;margin:0;padding:10px 13px;text-align:left;border:1px solid #d9d3e5;border-radius:9px;background:#fff;color:#342a48;font:600 13px var(--disp);box-shadow:none}
-.railnew::before,.convnew::before{content:"+";margin-right:8px;color:var(--brand);font-size:16px;font-weight:500}.railnew:hover,.convnew:hover{background:#f6f3fc;border-style:solid;border-color:#c9bfdd}
-.convlist{padding:8px 9px 14px}.convitem{padding:10px 34px 10px 11px}.convitem:hover{background:#f1eff4}.convitem.on{background:#eae5f7}
-.convitem .cq{font-size:13px}.convitem .ct{color:#8b8493}
-.railuser{border-color:#e7e4ea}.railav,.accountbtn{background:var(--brand)}
-.homeback,.drawer-backdrop{background:rgba(24,20,32,.28)}
-
-/* Account menu shared by home and workbook. */
-.accountwrap{position:relative;flex:0 0 auto}.accountwrap[hidden]{display:none}
-.accountbtn{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--brand);color:#fff;font:600 13px var(--disp)}
-.accountbtn:hover{background:var(--brand-deep)}
-.accountmenu{display:none;position:absolute;right:0;top:calc(100% + 10px);z-index:80;width:220px;padding:6px;background:#fff;border:1px solid #dfdbe5;border-radius:11px;box-shadow:0 14px 38px rgba(31,25,43,.16)}
-.accountmenu.open{display:block}.accountidentity{display:flex;flex-direction:column;gap:2px;padding:9px 10px 11px;border-bottom:1px solid #ece9ef;color:#2a2531;overflow:hidden}
-.accountidentity strong{font:600 13px var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.accountidentity span{font:11px var(--disp);color:#827a8c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.accountmenu a,.accountmenu button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:9px 10px;border-radius:7px;color:#40394a;font:13px var(--disp)}
-.accountmenu a:hover,.accountmenu button:hover{background:#f3f0f7;color:var(--brand)}
-
-/* Workbook shell. */
-.app .hdr{gap:11px;transition:margin-left .2s ease}.app .workmain{transition:margin-left .2s ease}
-.app .htitle{color:#2b2631;font-weight:500;opacity:1}.app .menubtn{color:#514a5c}
-.sheetband{height:45px;flex-basis:45px;padding:0 16px;border-color:#e7e4ea}.wb th,.wb td{border-color:#e8e6eb}.wb th,.wb th.rn{background:#f6f5f7;color:#51475f}.wb td.rn{background:#fafafa;color:#9d97a3}
-.tabsbar{height:48px;flex-basis:48px;background:#f4f3f5;border-color:#dfdce2}.wtab{color:#655d70;border-color:#e0dde3}.wtab:hover{background:#ebe8ee}.wtab.active{background:#fff;color:#2d2734}
-.rail{flex:0 0 clamp(320px,34vw,380px);max-width:380px;border-color:#e3e0e6}.railhead{height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:flex-end;gap:9px;padding:0 15px;border-bottom:1px solid #e7e4ea;background:#fff}
-.inputcount{color:#77707f;font:500 12px var(--disp)}
-.syncstate{all:unset;box-sizing:border-box;width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px/1 var(--disp);cursor:pointer}
-.syncstate[hidden]{display:none}.syncstate.current{background:#e4f5eb;color:#16804b}.syncstate.checking{background:#fff1d8;color:#a66300;letter-spacing:1px}.syncstate.stale,.syncstate.error{background:#fde7e7;color:#b42323}.syncstate:not([disabled]):hover{box-shadow:0 0 0 3px rgba(180,35,35,.10)}
-.railscroll{padding:18px}.turn .msg{background:#f5f3f8;border-color:#e2dee8}.chatbar{height:48px;flex:0 0 48px;align-items:center;border-color:#e4e1e7;padding:6px 10px}.chatbar textarea{height:36px;min-height:36px;padding:7px 11px;background:#fff;border-color:#d8d4dc}.chatbar textarea:focus{box-shadow:0 0 0 2px rgba(93,51,251,.09)}
-.drawer{z-index:42}.drawer-backdrop{z-index:41}
-@media(min-width:901px){
-  body.app.chat-nav-open .hdr,body.app.chat-nav-open .workmain{margin-left:280px}
-  body.home-nav-open .homemenubtn,body.app.chat-nav-open .menubtn{display:none}
-  .drawer-backdrop.open{display:none}
-}
-@media(max-width:900px){
-  body.hasrail.home-nav-open .page{margin-left:0}
-  .homerail,.drawer{width:300px;box-shadow:0 0 42px rgba(30,25,42,.2)}
-  .homeback.open,.drawer-backdrop.open{display:block}
-  body.app.chat-nav-open .hdr,body.app.chat-nav-open .workmain{margin-left:0}
-  .page>.hdr,.app .hdr{padding:0 18px}
-  .hero{padding:32px 20px 48px}.hero-left .h1{font-size:32px}.promptcard .qbox{min-height:118px}
-  .rail{max-width:none}.railhead{height:42px;flex-basis:42px}
+  .sheetside{flex:1 1 44%;min-height:0}
+  .rail{flex:1 1 56%;border-left:0;border-top:1px solid #dfdce2}
+  .railscroll{padding-top:16px}
 }

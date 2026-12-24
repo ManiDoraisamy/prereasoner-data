@@ -83,17 +83,12 @@ function page({ signedIn = true, sample = false } = {}) {
     assert.strictEqual(r.sent.length, 0, JSON.stringify(options));
   }
 
-  // The page wires it: on a file pick, a chip's removal, and the picker's return once signed in; Ask keeps it.
-  assert(html.includes('SHEETS=next; isSample=false; renderChips(); syncPicked();'));
-  assert(html.includes('renderChips();syncPicked();});'));
-  assert(html.includes('await RESTORED;syncPicked();'));
-  assert(html.includes("if(synced)sessionStorage.setItem('pr_conversation_id',synced.conversation_id);"));
+  // Where the page sends them (a file pick, a chip's removal, the picker's return) and that Ask keeps the conversation:
+  // tests/browser/home-page.spec.js.
 
   // A user the home page opens signed in as is published as window.__uid, which syncPicked reads: the page restored
   // the user with auth.authStateReady() alone, only ensureSignedIn published one, and a returning user's picked file
   // was sent only at Ask (2026-12-12). firebase-init.js runs here with its Firebase modules stubbed.
-  assert(html.includes('const user=await restoredUser();if(user){showSignedIn(user);await RESTORED;syncPicked();}'),
-    'the home page restores its user through restoredUser before the early sync');
   const stub = code => 'data:text/javascript,' + encodeURIComponent(code);
   const firebaseModule = name => new RegExp(`"https://www\\.gstatic\\.com/firebasejs/[^"]+/firebase-${name}\\.js"`);
   const init = fs.readFileSync(path.join(pub, 'lib', 'firebase-init.js'), 'utf8')
@@ -122,7 +117,7 @@ function page({ signedIn = true, sample = false } = {}) {
   // 238f100d, 2026-12-16: Home loaded no turn renderer, so the loader kept the snapshot's turns alone, and marked the
   // read done, so the reason page skipped its own read: a turn asked in another tab or settled after its page went
   // was missing). Every page that loads the conversations script loads the renderer before it, each at one version.
-  const pages = ['index.html', 'reason.html', 'knowledge.html'].map(name => [name, fs.readFileSync(path.join(pub, name), 'utf8')]);
+  const pages = ['index.html', 'reason.html'].map(name => [name, fs.readFileSync(path.join(pub, name), 'utf8')]);
   const versions = {};
   for (const [name, text] of pages) {
     const renderer = text.search(/lib\/turn-renderer\.js\?v=\d+/), loader = text.search(/lib\/workbook-conversations\.js\?v=\d+/);
@@ -192,8 +187,8 @@ function page({ signedIn = true, sample = false } = {}) {
       assert.strictEqual(exact.sent.length - before, over > 0 ? 0 : 1, `${kind}, ${over} byte(s) from the limit`);
     }
   }
-  // Every page that runs the sheets' sync loads the upload limits, whose syncBody it reads when it sends: reason.html and
-  // knowledge.html loaded none until 2026-12-20, so their uploads went unmeasured.
+  // Every page that runs the sheets' sync loads the upload limits, whose syncBody it reads when it sends: the chat page
+  // loaded none until 2026-12-20, so its uploads went unmeasured.
   for (const name of fs.readdirSync(pub).filter(file => file.endsWith('.html'))) {
     const html = fs.readFileSync(path.join(pub, name), 'utf8');
     const sync = html.search(/<script src="\/?lib\/workbook-conversations\.js/);

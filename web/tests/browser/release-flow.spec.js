@@ -9,7 +9,7 @@ for(const status of [401,403,429,500,'network'])test('failed deletion preserves 
   await expect(page.locator('.convitem')).toHaveCount(1);
   await page.route('**/api/conversation/delete',route=>status==='network'?route.abort():route.fulfill({status,contentType:'application/json',body:'{"error":"fixture refusal"}'}));
   const before=page.url();await page.getByRole('button',{name:'Delete chat',exact:true}).click();
-  await expect(page.locator('.converror')).toContainText(/not deleted|fetch|network/i);
+  await expect(page.locator('.converror')).toContainText(status==='network'?'Prereasoner could not be reached.':'That chat was not deleted.');
   await expect(page.locator('.convitem')).toHaveCount(1);
   await expect(page.getByRole('button',{name:'Delete chat',exact:true})).toBeEnabled();
   expect(page.url()).toBe(before);
@@ -43,7 +43,7 @@ async function clearAllFixture(page,count,failAt){
 
 test('clear all deletes each chat with its own delete call and the list empties as it goes',async({page})=>{
   const run=await clearAllFixture(page,55);
-  await page.getByRole('button',{name:'Clear all conversations',exact:true}).click();
+  await page.getByRole('button',{name:'Delete all chats',exact:true}).click();
   await expect(page.locator('.convitem')).toHaveCount(0);
   await expect(page.locator('.convempty')).toContainText('Your previous chats will appear here.');
   expect(run.deleted).toEqual(run.ids);
@@ -55,12 +55,11 @@ test('clear all deletes each chat with its own delete call and the list empties 
 
 test('a failed deletion stops clear all and keeps the chats not yet deleted',async({page})=>{
   const run=await clearAllFixture(page,55,2);
-  await page.getByRole('button',{name:'Clear all conversations',exact:true}).click();
-  await expect(page.locator('.converror')).toContainText('Chat was not deleted (HTTP 500)');
-  await expect(page.locator('.converror')).toContainText('2 deleted before this one.');
+  await page.getByRole('button',{name:'Delete all chats',exact:true}).click();
+  await expect(page.locator('.converror')).toContainText('That chat was not deleted. 2 deleted before it.');
   await expect(page.locator('.convitem')).toHaveCount(48);
   expect(run.deleted).toEqual(run.ids.slice(0,2));
-  await expect(page.getByRole('button',{name:'Clear all conversations',exact:true})).toBeEnabled();
+  await expect(page.getByRole('button',{name:'Delete all chats',exact:true})).toBeEnabled();
 });
 
 test('the home page shows no starter questions and asks for none',async({page})=>{
@@ -81,7 +80,7 @@ test('history failure is visible and preserves loaded chats',async({page})=>{
   await page.getByRole('button',{name:'Conversations',exact:true}).click();await expect(page.locator('.convitem')).toHaveCount(1);
   await page.route('**/api/conversations?*',route=>route.fulfill({status:500,contentType:'application/json',body:'{}'}));
   await page.getByRole('button',{name:'Close chats',exact:true}).click();await page.getByRole('button',{name:'Conversations',exact:true}).click();
-  await expect(page.locator('.converror')).toContainText('Could not load chats');
+  await expect(page.locator('.converror')).toContainText('Could not load your chats.');
   await expect(page.locator('.convitem')).toHaveCount(1);
 });
 
@@ -132,7 +131,7 @@ for(const failure of [null,429,'layout'])test('Google Sheets uses the shared wor
   });
   await page.goto('/picker?use=both');
   if(failure===429){
-    await expect(page.locator('#msg')).toContainText('rate-limited');
+    await expect(page.locator('#msg')).toHaveText('“Supplier report” could not be read. Google rate-limited this import. Wait a minute and try again.');
     expect(await page.evaluate(()=>sessionStorage.getItem(SS.PENDING_SHEETS))).toBeNull();
   }else{
     await expect(page).toHaveURL(/\/sheets\?use=both$/);
@@ -156,9 +155,11 @@ test('a rejected upload cannot submit the previous demo; a retry recovers',async
   await mockAuth(page);await page.goto('/');
   await expect(page.locator('#chips .nm')).toHaveText(['orders']);
   await page.locator('#file').setInputFiles({name:'too-big.csv',mimeType:'text/csv',buffer:Buffer.alloc(2*1024*1024+1)});
-  await expect(page.locator('#err')).toContainText('Upload failed');
-  await expect(page.getByRole('button',{name:'Ask',exact:true})).toBeDisabled();
+  await expect(page.locator('#err')).toHaveText('“too-big.csv” was not attached: it is not an Excel (.xlsx, .xls) or CSV file.');
+  await expect(page.locator('#chips .chip')).toHaveCount(0);
+  await page.locator('#q').fill('total amount');
   await page.locator('#q').press('Enter');
+  await expect(page.locator('#err')).toHaveText('Attach a spreadsheet with a header row and a row of data first.');
   await expect(page).toHaveURL(/\/$/);
   await page.locator('#file').setInputFiles({name:'replacement.csv',mimeType:'text/csv',buffer:Buffer.from('id,amount\n1,7')});
   await expect(page.locator('#chips .nm')).toHaveText(['replacement']);
@@ -174,7 +175,7 @@ for(const [file,names,count,header] of [
   await page.locator('#file').setInputFiles(path.resolve(__dirname,'../../public/dataset',file));
   await expect(page.locator('#chips .nm')).toHaveText(names);
   await page.locator('#chips .chip').first().click();
-  await expect(page.locator('#ph')).toContainText(count+' rows');
+  await expect(page.locator('#ph')).toContainText(count.toLocaleString('en-US')+' rows');
   await expect(page.locator('#ph')).toContainText('header row '+header);
   await expect(page.locator('#err')).toBeEmpty();
 });
@@ -189,11 +190,10 @@ test('a workbook past the old 50,000 rows is accepted, and one past the columns 
     buffer:Buffer.from(XLSX.write(book,{type:'buffer',bookType:'xlsx'}))});
   await upload();await expect(page.locator('#chips .nm')).toHaveText('boundary');
   await page.locator('#chips .chip').first().click();
-  await expect(page.locator('#ph')).toContainText('60000 rows');
+  await expect(page.locator('#ph')).toContainText('60,000 rows');
   book.Sheets.orders=XLSX.utils.aoa_to_sheet([Array.from({length:1001},(_,i)=>'c'+i),Array.from({length:1001},(_,i)=>i)]);
   await upload();await expect(page.locator('#err')).toContainText('1,000 columns');
   await expect(page.locator('#chips .nm')).toHaveText('boundary');
-  await expect(page.getByRole('button',{name:'Ask',exact:true})).toBeDisabled();
 });
 
 // Somebody else's workbook: a tab named `a" onmouseover="..."` put its handler on the tab and on the sheet's heading, and it
@@ -334,7 +334,7 @@ test('a workbook demo with no data fails visibly instead of creating an empty ta
     contentType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',body:Buffer.from(body),
   }));
   await page.goto('/?load=neartail-orders-xlsx');
-  await expect(page.locator('#err')).toContainText('no sheet has a header and a data row');
+  await expect(page.locator('#err')).toHaveText('The example did not load. Attach your own file, or reload the page.');
   await expect(page.locator('#chips .nm')).toHaveCount(0);
 });
 
@@ -348,20 +348,20 @@ test('home menus and previews close cleanly with Escape and restore focus',async
   await page.keyboard.press('Escape');
   await expect(add).toHaveAttribute('aria-expanded','false');
 
-  const chip=page.locator('.chip').first();
+  const chip=page.locator('.chip .nm').first();
   await chip.focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('#preview')).toHaveAttribute('aria-hidden','false');
+  await expect(page.getByRole('dialog',{name:'orders',exact:true})).toBeVisible();
   await expect(page.locator('#preview .px')).toBeFocused();
   await page.keyboard.press('Escape');
-  await expect(page.locator('#preview')).toHaveAttribute('aria-hidden','true');
+  await expect(page.locator('#preview')).toBeHidden();
   await expect(chip).toBeFocused();
 
   const examples=page.locator('#morex');
   await examples.click();
-  await expect(page.locator('#examples')).toHaveAttribute('aria-hidden','false');
+  await expect(page.getByRole('dialog',{name:'Example questions'})).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.locator('#examples')).toHaveAttribute('aria-hidden','true');
+  await expect(page.locator('#examples')).toBeHidden();
   await expect(examples).toBeFocused();
 });
 
@@ -375,15 +375,15 @@ test('sign in, upload, answer, inspect trace, follow up, and delete',async({page
   await page.getByRole('button',{name:'Login'}).click();
   // Signing in exposes history through a closed-by-default drawer. An obsolete persisted
   // preference must not shift the whole page or reopen it on arrival.
-  await expect(page.locator('#homerail')).toBeVisible();
+  await expect(page.getByRole('button',{name:'Conversations',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Login'})).toBeHidden();
-  await expect(page.locator('body')).not.toHaveClass(/home-nav-open/);
+  await expect(page.locator('body')).not.toHaveClass(/chat-nav-open/);
   await expect(page.locator('.page')).toHaveCSS('margin-left','0px');
   await expect(page.locator('.brand')).toBeHidden();
   const homeMenu=page.getByRole('button',{name:'Conversations',exact:true});
   await expect(homeMenu).toHaveAttribute('aria-expanded','false');
-  await expect(page.locator('#homerail')).toHaveAttribute('aria-hidden','true');
-  expect(await page.locator('#homerail').evaluate(element=>element.inert)).toBe(true);
+  await expect(page.locator('#drawer')).toHaveAttribute('aria-hidden','true');
+  expect(await page.locator('#drawer').evaluate(element=>element.inert)).toBe(true);
   await homeMenu.click();
   await expect(page.getByRole('button',{name:'New chat'})).toBeVisible();
   await expect(page.locator('#railuser')).toContainText('Test User');
@@ -412,23 +412,24 @@ test('sign in, upload, answer, inspect trace, follow up, and delete',async({page
   expect(await page.locator('#drawer').evaluate(element=>element.inert)).toBe(true);
   await expect(page.locator('.drawerlinks')).toHaveCount(0);
   await workbookMenu.click();
-  await expect(page.locator('#draweruser')).toContainText('Test User');
+  await expect(page.locator('#railuser')).toContainText('Test User');
   expect(await page.evaluate(()=>Math.abs(document.querySelector('.drawerhd').getBoundingClientRect().bottom-document.querySelector('.hdr').getBoundingClientRect().bottom))).toBeLessThanOrEqual(0.5);
   await page.getByRole('button',{name:'Close chats'}).click();
   await expect(page.locator('.sheetband .snm')).toHaveText('Result');
   await expect(page.locator('.sheetband .skind')).toHaveText('total');
   await expect(page.locator('.wb.result tbody')).toContainText('180');
-  await expect(page.locator('.cotbar').last()).toContainText('Reasoning steps for total sales');
-  await expect(page.locator('.cotbar').last()).not.toContainText(/Created|Updated/);
+  await expect(page.locator('.reasoning-header').last()).toContainText('Reasoning steps for total sales');
+  await expect(page.locator('.reasoning-header').last()).not.toContainText(/Created|Updated/);
   await expect(page.locator('.steplink').first()).not.toContainText(/c_[0-9a-f]{32}|Combined combined/i);
   // Older stored analyses may only expose their source through parsed SQL lineage.
   // That fallback must be cleaned just like the explicit `inputs` array.
   await page.evaluate(()=>{const step=BOOK.find(sheet=>sheet.desc);step.inputs=[];step.sql='SELECT * FROM "c_0123456789abcdef0123456789abcdef"';renderRail();});
   await expect(page.locator('.steplink').first()).toContainText('orders');
   await expect(page.locator('.steplink').first()).not.toContainText(/c_[0-9a-f]{32}/i);
-  const aligned=await page.evaluate(()=>{const band=document.querySelector('.sheetband').getBoundingClientRect(),head=document.querySelector('.railhead').getBoundingClientRect(),tabs=document.querySelector('.tabsbar').getBoundingClientRect(),chat=document.querySelector('.chatbar').getBoundingClientRect();return {top:Math.abs(band.bottom-head.bottom),bottom:Math.abs(tabs.top-chat.top)};});
-  expect(aligned.top).toBeLessThanOrEqual(0.5);
-  expect(aligned.bottom).toBeLessThanOrEqual(0.5);
+  // The question box has the same space at its left, its right and under it, and stands on the chat's own edges.
+  const space=await page.evaluate(()=>{const at=e=>document.querySelector(e).getBoundingClientRect(),rail=at('.rail'),box=at('.composer'),chat=at('#thread');
+    return {left:box.left-rail.left-document.querySelector('.rail').clientLeft,right:rail.right-box.right,under:rail.bottom-box.bottom,offChat:box.left-chat.left};});
+  expect(space).toEqual({left:16,right:16,under:16,offChat:0});
   await page.locator('.wtab').filter({hasText:'orders'}).click();
   const amountHeader=page.locator('th').filter({hasText:'amount'}).first();
   await expect(amountHeader).toContainText('EUR');
@@ -440,15 +441,18 @@ test('sign in, upload, answer, inspect trace, follow up, and delete',async({page
   await expect.poll(async()=>((await page.request.get('/__state')).json()).then(v=>v.requestCount)).toBe(1);
 
   await page.locator('.wtab').filter({hasText:'calculated'}).click();
-  // The header carries the owning table as a chip and the provenance kind as a glyph, so the
-  // <table>__<column> wire alias never reaches the user. aria-label keeps the kind readable.
-  await expect(page.locator('.provemoji')).toHaveText(['\u{1F4C4}','\u{1F4AC}','\u{1F4B1}','\u{1F9EE}']);
+  // The header carries the owning table as a chip and where the column comes from as an icon, so the
+  // <table>__<column> wire alias never reaches the user.
+  const origin=page.locator('.provicon');
+  await expect(origin).toHaveCount(4);
+  for(const [n,name] of [/uploaded data/,/in this conversation/,/European Central Bank/,/^Calculated by Prereasoner/].entries())
+    await expect(origin.nth(n)).toHaveAttribute('aria-label',name);
   // The currency the chat stated for `amount` is a private hashed column; it reads as that measure's currency.
-  await expect(page.locator('th').filter({hasText:'amount currency'}).locator('.tabtag')).toHaveText('\u{1F4AC}orders');
+  await expect(page.locator('th').filter({hasText:'amount currency'}).locator('.tabtag')).toHaveText('orders');
   await expect(page.locator('thead')).not.toContainText(/currency_for|cf38d95c/);
-  await expect(page.locator('.provemoji').first()).toHaveAttribute('aria-label',/uploaded data/);
-  // The glyph leads the table inside one chip: "<currency>exchange_rate", not the reverse.
-  await expect(page.locator('th').filter({hasText:'rate_to_usd'}).locator('.tabtag')).toHaveText('\u{1F4B1}exchange_rate');
+  // The icon leads the table inside one chip, not the reverse.
+  await expect(page.locator('th').filter({hasText:'rate_to_usd'}).locator('.tabtag')).toHaveText('exchange_rate');
+  await expect(page.locator('th').filter({hasText:'rate_to_usd'}).locator('.tabtag > .provicon:first-child')).toHaveCount(1);
   await expect(page.locator('th').filter({hasText:'rate_to_usd'})).not.toContainText('exchange_rate__rate_to_usd');
   await expect(page.locator('th').filter({hasText:'rate_to_usd'})).toHaveAttribute('title',/European Central Bank.*ecb-2026-09-05/);
   // No `use` on the URL, so the deployment's auto policy runs Python for this small input.
@@ -463,8 +467,8 @@ test('sign in, upload, answer, inspect trace, follow up, and delete',async({page
   await page.locator('#chatq').fill('only Paris');
   await page.getByRole('button',{name:'Send'}).click();
   await expect(page.locator('.wb.result tbody')).toContainText('120');
-  await expect(page.locator('.cotbar').last()).toContainText('Reasoning steps for total sales');
-  await expect(page.locator('.cotbar').last()).not.toContainText(/Created|Updated/);
+  await expect(page.locator('.reasoning-header').last()).toContainText('Reasoning steps for total sales');
+  await expect(page.locator('.reasoning-header').last()).not.toContainText(/Created|Updated/);
   await page.locator('.wtab').filter({hasText:'orders'}).click();
   await expect(page.locator('th').filter({hasText:'amount'}).first()).not.toContainText('EUR');
   await page.reload();
@@ -474,8 +478,8 @@ test('sign in, upload, answer, inspect trace, follow up, and delete',async({page
   await page.locator('#chatq').fill('top selling products');
   await page.getByRole('button',{name:'Send'}).click();
   await expect(page.locator('.wb.result tbody')).toContainText('Coat');
-  await expect(page.locator('.cotbar').last()).toContainText('Reasoning steps for top selling products');
-  await expect(page.locator('.cotbar').last()).not.toContainText(/Created|Updated/);
+  await expect(page.locator('.reasoning-header').last()).toContainText('Reasoning steps for top selling products');
+  await expect(page.locator('.reasoning-header').last()).not.toContainText(/Created|Updated/);
 
   const totalSalesLinks=page.locator('.analysislink',{hasText:'total sales'});
   await expect(totalSalesLinks).toHaveCount(2);
@@ -527,14 +531,13 @@ test('Google source freshness uses one quiet status control and recalculates in 
     sessionStorage.setItem('pr_world_q','total amount');
   });
   await page.goto('/reason?chat=0');
-  await expect(page.locator('#inputcount')).toHaveText('1 sheet');
   await expect(page.locator('#syncstate')).toHaveClass(/current/);
+  await expect(page.locator('#railhead')).toBeHidden();         // nothing to do: nothing over the chat
   const turns=await page.locator('.turn.user').count();
   await page.evaluate(()=>{const info=sourceStatusInfo();info.stale=true;writeSourceInfo(info);renderSourceStatus();});
   await expect(page.locator('#syncstate')).toHaveClass(/stale/);
-  await expect(page.locator('#syncstate')).toHaveAttribute('aria-label','Answer is stale. Recalculate');
-  await expect(page.locator('.recalchint')).toHaveCount(0);
-  await expect(page.locator('.analysisstale')).toHaveCount(0);
+  await expect(page.locator('#syncnote')).toHaveText('The data changed after this answer.');
+  await expect(page.locator('#syncstate')).toHaveText('Recalculate');
   await page.locator('#syncstate').click();
   await expect(page.locator('#syncstate')).toHaveClass(/current/);
   await expect(page.locator('.turn.user')).toHaveCount(turns);
@@ -542,7 +545,7 @@ test('Google source freshness uses one quiet status control and recalculates in 
 
 // A link to a conversation the server no longer has, opened in a tab holding another conversation, kept the tab's
 // conversation under the link, and a gate pass's follow-ups went into it (production, 2026-12-14). The page now says
-// the linked conversation was not found (or, the server not reached, offers Retry), shows nothing of the tab's
+// the linked conversation was not found (or, the server not reached, offers Try again), shows nothing of the tab's
 // conversation, and sends nothing from its question box.
 for(const status of [404,503,'network'])test('a conversation link the server cannot open sends nothing elsewhere: '+status,async({page})=>{
   await mockAuth(page);
@@ -561,15 +564,15 @@ for(const status of [404,503,'network'])test('a conversation link the server can
   page.on('request',request=>{const p=new URL(request.url()).pathname;
     if(request.method()==='POST'&&['/chat','/api/reason','/api/conversation/sync'].includes(p))sent.push(p);});
   await page.goto('/reason/'+linked);
-  const box=page.locator('.failbox');
+  const box=page.locator('.turn-failure');
   if(status===404){
-    await expect(box).toContainText('This conversation was not found. It may have been deleted.');
-    await expect(box.getByRole('button',{name:'Retry'})).toHaveCount(0);
+    await expect(box).toContainText('This chat was not found. It may have been deleted, or belong to another account.');
+    await expect(box.getByRole('button',{name:'Try again'})).toHaveCount(0);
     expect(await page.evaluate(()=>['pr_conversation_id','pr_conv_state','pr_orch_history'].map(k=>sessionStorage.getItem(k))))
       .toEqual([null,null,null]);
   }else{
-    await expect(box).toContainText('This conversation could not be loaded. Check your connection and retry.');
-    await expect(box.getByRole('button',{name:'Retry'})).toBeVisible();
+    await expect(box).toContainText('This conversation could not be loaded. Check your connection, then try again.');
+    await expect(box.getByRole('button',{name:'Try again'})).toBeVisible();
     expect(await page.evaluate(()=>sessionStorage.getItem('pr_conversation_id'))).toBe(held);
   }
   await expect(page.locator('.turn.user')).toHaveCount(0);
@@ -669,7 +672,7 @@ test('verify mode offers a Python/SQL picker over the same proven stages',async(
   await expect(page.locator('#popmenu button').filter({hasText:'SQL'})).toContainText('· ran');
   await expect(page.locator('#popmenu button').filter({hasText:'Both'})).toContainText('· ran');
   await page.locator('#popmenu button').filter({hasText:'Python'}).click();
-  await expect(page.locator('#sqlrow .srcnote')).toContainText('every stage matched');
+  await expect(page.locator('#sqlrow .srcnote')).toContainText('every step matched');
   await expect(page.locator('#sqlrow .vpy')).toContainText('calculated.reduce(');
 
   const requestsBefore=(await (await page.request.get('/__state')).json()).requestCount;
@@ -700,7 +703,7 @@ test('a complex eval renders one nested dependency tree with stage-aligned Pytho
 
   await expect(page.locator('.wb.result tbody')).toContainText('Cara');
   await expect(page.locator('.wb.result tbody')).toContainText('Beta');
-  await page.locator('.cotbtn').last().click();
+  await page.locator('.reasoning-header').last().click();
   const tree=page.locator('.reasontree');
   await expect(tree).toBeVisible();
   await expect(tree.locator('.branchhead b').first()).toBeInViewport();
@@ -725,7 +728,7 @@ test('a complex eval renders one nested dependency tree with stage-aligned Pytho
   await expect(page.locator('#sqlrow .srccontext')).toContainText('Promotion gaps');
   await expect(page.locator('#sqlrow .vpy')).toContainText('anti_join');
   await pickLang(page,'SQL');
-  await expect(page.locator('#sqlrow .vsql')).toContainText('NOTEXISTS');
+  await expect(page.locator('#sqlrow .vsql')).toContainText('WHERE NOT EXISTS (SELECT 1');
 });
 
 test('an orchestrated turn keeps backend provenance per engine call',async({page})=>{
@@ -920,7 +923,7 @@ test('an edit made on an older copy is merged into the sheets another tab synced
   expect(statuses).toEqual([200,200]);
   expect(await amountAt(page,0)).toBe('5');
   expect(await amountAt(page,1)).toBe('195');
-  await expect(page.locator('.sheetsnote').last()).toContainText('orders, amount, row 2: 95 → 195');
+  await expect(page.locator('.turn-note').last()).toContainText('orders, amount, row 2: 95 → 195');
   await expect(page.locator('#syncstate')).not.toHaveClass(/stale/);
 });
 test('an edit of a cell another tab changed since is held, named beside theirs, and sent on Recalculate',async({page})=>{
@@ -931,15 +934,15 @@ test('an edit of a cell another tab changed since is held, named beside theirs, 
   await editedAmount(page,'5');                             // this tab: 118 -> 5, the same cell
   await page.locator('#chatq').fill('only Paris');
   await page.getByRole('button',{name:'Send'}).click();
-  await expect(page.locator('.failbox')).toContainText('orders, amount, row 1: 218 there, 5 here');
-  await expect(page.locator('.failbox')).toContainText('Recalculate sends them in place of theirs');
+  await expect(page.locator('.turn-failure')).toContainText('orders, amount, row 1: 218 there, 5 here');
+  await expect(page.locator('.turn-failure')).toContainText('Recalculate sends them in place of theirs');
   let after=await storeNow(page);
   expect(after.syncRefused).toBe(1);
   expect(after.source.hash).toBe(theirs);                      // nothing of tab B's was put back
   expect(statuses).toEqual([200]);                             // nothing was asked
   expect(await amountAt(page,0)).toBe('5');
   await expect(page.locator('#syncstate')).toHaveClass(/stale/);
-  await page.locator('.failbox button',{hasText:'Recalculate'}).click();
+  await page.locator('.turn-failure button',{hasText:'Recalculate'}).click();
   await expect(page.locator('.turn-answer').last()).toContainText('The Paris total is 120.');
   after=await storeNow(page);
   expect(uploads[uploads.length-1].base_hash).toBe(theirs);
@@ -955,7 +958,7 @@ test('a question whose sheets keep moving is asked once more and then ends',asyn
   await page.request.post('/__state',{data:{moveEveryAsk:true}});
   await page.locator('#chatq').fill('only Paris');
   await page.getByRole('button',{name:'Send'}).click();
-  await expect(page.locator('.failbox')).toContainText('The sheets changed again while this was asked');
+  await expect(page.locator('.turn-failure')).toContainText('The sheets changed again while this was asked');
   await page.waitForTimeout(1000);
   const after=await storeNow(page);
   expect(statuses).toEqual([200,409,409]);                    // two attempts, then the end: no loop
@@ -976,7 +979,7 @@ test('a reload after another tab synced newer sheets draws the stored sheets and
   await expect(page.locator('.turn-answer').last()).toContainText('Your total is 180.');
   await expect.poll(()=>firstAmount(page)).toBe('218');
   await expect(page.locator('#syncstate')).toHaveClass(/stale/);
-  await expect(page.locator('#syncstate')).toHaveAttribute('aria-label','Answer is stale. Recalculate');
+  await expect(page.locator('#syncstate')).toBeVisible();
   await page.locator('#chatq').fill('only Paris');
   await page.getByRole('button',{name:'Send'}).click();
   await expect(page.locator('.turn-answer').last()).toContainText('The Paris total is 120.');
@@ -1045,12 +1048,12 @@ for(const [what,theirs,says] of [
   await editedAmount(page,'5');
   await page.locator('#chatq').fill('only Paris');
   await page.getByRole('button',{name:'Send'}).click();
-  await expect(page.locator('.failbox')).toContainText(says);
-  await expect(page.locator('.failbox')).toContainText('Recalculate sends them in place of theirs');
+  await expect(page.locator('.turn-failure')).toContainText(says);
+  await expect(page.locator('.turn-failure')).toContainText('Recalculate sends them in place of theirs');
   expect((await storeNow(page)).source.hash).toBe(stored);     // nothing was sent over them unseen
   expect(statuses).toEqual([200]);
   expect(await firstAmount(page)).toBe('5');
-  await page.locator('.failbox button',{hasText:'Recalculate'}).click();
+  await page.locator('.turn-failure button',{hasText:'Recalculate'}).click();
   await expect(page.locator('.turn-answer').last()).toContainText('The Paris total is 120.');
   const after=await storeNow(page);
   expect(uploads[uploads.length-1].base_hash).toBe(stored);
@@ -1069,8 +1072,8 @@ test('an edit whose rows the other copy moved is held without sending, and Recal
   await editedAmount(page,'5');                               // this tab: order 101's amount 118 -> 5
   await page.locator('#chatq').fill('only Paris');
   await page.getByRole('button',{name:'Send'}).click();
-  await expect(page.locator('.failbox')).toContainText('orders: the rows there are not the rows of your copy');
-  await expect(page.locator('.failbox')).toContainText('Recalculate sends them in place of theirs');
+  await expect(page.locator('.turn-failure')).toContainText('orders: the rows there are not the rows of your copy');
+  await expect(page.locator('.turn-failure')).toContainText('Recalculate sends them in place of theirs');
   await page.waitForTimeout(500);
   let after=await storeNow(page);
   expect(after.syncRefused).toBe(1);
@@ -1078,7 +1081,7 @@ test('an edit whose rows the other copy moved is held without sending, and Recal
   expect(after.source.hash).toBe(stored);                     // nothing put on another order
   expect(statuses).toEqual([200]);
   expect(await firstAmount(page)).toBe('5');                  // the person's sheet kept here, whole
-  await page.locator('.failbox button',{hasText:'Recalculate'}).click();
+  await page.locator('.turn-failure button',{hasText:'Recalculate'}).click();
   await expect(page.locator('.turn-answer').last()).toContainText('The Paris total is 120.');
   after=await storeNow(page);
   expect(uploads[uploads.length-1].base_hash).toBe(stored);
@@ -1089,12 +1092,12 @@ test('an edit whose rows the other copy moved is held without sending, and Recal
 // and before its question: the person's cell and the other copy's are named side by side, and Recalculate sends the
 // person's. The upload's own hash would have read the person's cell as the other copy's and dropped it.
 const heldThenSent=async(page,statuses,count,{chat=true}={})=>{
-  await expect(page.locator('.failbox')).toContainText('orders, amount, row 1: 218 there, 5 here');
+  await expect(page.locator('.turn-failure')).toContainText('orders, amount, row 1: 218 there, 5 here');
   let after=await storeNow(page);
   expect(storedOrders(after)).toContain(',GBP,218\n');        // nothing was sent over the other copy unseen
   expect(statuses).toHaveLength(count-1);
   expect(await firstAmount(page)).toBe('5');
-  await page.locator('.failbox button',{hasText:'Recalculate'}).click();
+  await page.locator('.turn-failure button',{hasText:'Recalculate'}).click();
   await expect.poll(()=>statuses.length).toBe(count);
   after=await storeNow(page);
   expect(storedOrders(after)).toContain(',GBP,5\n');          // the person's value, once they had seen the other's
@@ -1203,7 +1206,7 @@ test('a kept edit is drawn on its own sheet when the chat reopens with its sheet
   await page.request.post('/__state',{data:{replaceSource:{tables:reordered}}});
   await page.getByRole('button',{name:'Conversations',exact:true}).click();
   await Promise.all([page.waitForEvent('load'),page.locator('.convitem').first().click()]);   // opened again: the store's copy
-  await expect.poll(()=>page.evaluate(()=>BOOK.filter(s=>s.cls==='input').map(s=>s.name).join(','))).toBe('tier,orders');
+  await page.waitForFunction(()=>typeof BOOK!=='undefined'&&BOOK.filter(s=>s.cls==='input').map(s=>s.name).join(',')==='tier,orders');   // it reloads once more on the way
   await expect(page.locator('.turn-answer').last()).toContainText('Your total is 180.');
   await expect.poll(()=>firstAmount(page)).toBe('5');        // the person's edit, on the orders sheet
   expect(await page.evaluate(()=>BOOK.find(s=>s.cls==='input'&&s.name==='tier').cols[0])).toBe('tier');
@@ -1219,12 +1222,12 @@ test('a recalculation ends with its turn',async({page})=>{
   await page.keyboard.type('109');
   await page.keyboard.press('Enter');
   const sync=page.locator('#syncstate');
-  await expect(sync).toHaveAttribute('aria-label','Answer is stale. Recalculate');
+  await expect(sync).toBeVisible();
   await sync.click();
   await expect(page.locator('.turn-answer').last()).toContainText('Your total is 180.');
   await expect(sync).not.toHaveClass(/checking/);
   await expect(sync).not.toHaveClass(/stale/);
-  await expect(sync).toBeDisabled();
+  await expect(sync).toBeHidden();
   expect(await page.evaluate(()=>RECALCULATING)).toBe(false);
 });
 
@@ -1254,7 +1257,7 @@ test('a turn kept on the server but missing from this tab\'s snapshot is in the 
   await expect(page.locator('.turn.user').last()).toContainText('only Paris');
   await expect(page.locator('.turn-answer').last()).toContainText('The Paris total is 120.');
   await expect(page.locator('.wb.result tbody')).toContainText('120');
-  await expect(page.locator('.failbox')).toHaveCount(0);
+  await expect(page.locator('.turn-failure')).toHaveCount(0);
   // Saved again with every turn, each under the key the server keeps it by; a reload then opens as saved.
   await expect.poll(()=>page.evaluate(()=>JSON.parse(sessionStorage.getItem('pr_conv_state')||'{}').turns?.length||0)).toBe(2);
   const keys=(await (await page.request.get('/__state')).json()).kept.map(turn=>turn.key);
@@ -1274,14 +1277,14 @@ test('signed-in conversations remain reachable on mobile home',async({page})=>{
   const menu=page.getByRole('button',{name:'Conversations',exact:true});
   await expect(menu).toBeVisible();
   await expect(menu).toHaveAttribute('aria-expanded','false');
-  await expect(page.locator('#homerail')).toHaveAttribute('aria-hidden','true');
-  expect(await page.locator('#homerail').evaluate(element=>element.inert)).toBe(true);
+  await expect(page.locator('#drawer')).toHaveAttribute('aria-hidden','true');
+  expect(await page.locator('#drawer').evaluate(element=>element.inert)).toBe(true);
   await menu.click();
   await expect(menu).toHaveAttribute('aria-expanded','true');
-  await expect(page.locator('#homerail')).toHaveAttribute('aria-hidden','false');
-  await expect(page.locator('body')).toHaveClass(/homeopen/);
+  await expect(page.locator('#drawer')).toHaveAttribute('aria-hidden','false');
+  await expect(page.locator('body')).toHaveClass(/chat-nav-open/);
   await expect(page.getByRole('button',{name:'New chat'})).toBeVisible();
-  await expect(page.locator('#homeback')).toBeVisible();
+  await expect(page.locator('#drawerback')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(menu).toHaveAttribute('aria-expanded','false');
 });
@@ -1441,7 +1444,7 @@ for(const arrival of ['address','Back','reload'])test('a conversation asked afte
   const changed=await reopened(page,CHANGED);
   await expect(changed.locator('.turn-answer').last()).toContainText('Your commission is 10.');
   await expect(changed.locator('#syncstate')).toHaveClass(/stale/);
-  await expect(changed.locator('#syncstate')).toHaveAttribute('aria-label','Answer is stale. Recalculate');
+  await expect(changed.locator('#syncstate')).toBeVisible();
 });
 
 // An edit of a source cell wrote "stale" into the record that holds the store's word on the answer, and its undo
@@ -1466,12 +1469,12 @@ for(const [id,stored] of [[OPENED,'current'],[CHANGED,'stale']])test('a source e
   const sid=await editSource(page,'99');
   await expect(page.locator(`#sheetcard td.wbc[data-sid="${sid}"][data-r="0"][data-c="0"]`)).toHaveText('99');
   await expect(sync).toHaveClass(/stale/);
-  await expect(sync).toHaveAttribute('aria-label','Answer is stale. Recalculate');
+  await expect(sync).toBeVisible();
   await page.keyboard.press('Control+z');
   await expect(page.locator(`#sheetcard td.wbc[data-sid="${sid}"][data-r="0"][data-c="0"]`)).toHaveText(stored0);
   if(stale){
     await expect(sync).toHaveClass(/stale/);
-    await expect(sync).toHaveAttribute('aria-label','Answer is stale. Recalculate');
+    await expect(sync).toBeVisible();
   }else{
     await expect(sync).not.toHaveClass(/stale/);
   }
@@ -1486,8 +1489,8 @@ for(const [id,stored] of [[OPENED,'current'],[CHANGED,'stale']])test('a source e
   const first=()=>page.evaluate(()=>String((BOOK.find(s=>s.cls==='input').rows[0]||[])[0]));
   await expect.poll(first).toBe('77');
   await expect(sync).toHaveClass(/stale/);
-  await expect(sync).toHaveAttribute('aria-label','Answer is stale. Recalculate');
-  await expect(page.locator('.failbox')).toHaveCount(0);
+  await expect(sync).toBeVisible();
+  await expect(page.locator('.turn-failure')).toHaveCount(0);
   await editSource(page,stored0);
   await expect.poll(first).toBe(stored0);
   if(stale)await expect(sync).toHaveClass(/stale/); else await expect(sync).not.toHaveClass(/stale/);
@@ -1602,7 +1605,7 @@ test('an upload that fails keeps the edit, shown as not sent and kept for a relo
   await page.route('**/api/conversation/sync',route=>{failed++;return route.fulfill({status:503,json:{error:'test outage'}});});
   await page.locator('#syncstate').click();
   await expect.poll(()=>failed).toBeGreaterThan(0);
-  await expect(page.locator('.failbox')).toBeVisible();
+  await expect(page.locator('.turn-failure')).toBeVisible();
   expect(await firstAmount(page)).toBe('5');
   expect(await page.evaluate(()=>EDITED)).toBe(true);           // not sent, and said so
   expect(await page.evaluate(()=>heldInputEdits(convId()))).toBe(true);
@@ -1621,7 +1624,7 @@ test('an edit held beside another copy\'s cell is still there after a reload',as
   await page.request.post('/__state',{data:{syncBeforeAsk:{tables:elsewhere(uploads[0].tables)}}});
   await page.locator('#chatq').fill('only Paris');
   await page.locator('#chatsend').click();
-  await expect(page.locator('.failbox')).toContainText('218 there, 5 here');
+  await expect(page.locator('.turn-failure')).toContainText('218 there, 5 here');
   await expect.poll(()=>page.evaluate(()=>EDITED&&!!FAILMSG)).toBe(true);
   expect(storedOrders(await storeNow(page))).toContain(',GBP,218\n');
   await page.reload();
@@ -1731,7 +1734,7 @@ test('an answer very likely wrong is shown at once and replaced in place by its 
   await expect(first.locator('.turn-check')).not.toHaveClass(/check-retrying/);
   await expect(first.locator('.convmsg')).toContainText('180');
   await first.locator('.turn-check summary').click();
-  await expect(first.locator('.checkfirst')).toContainText('First answer: 2 This answer is very likely wrong.');
+  await expect(first.locator('.checkfirst p')).toHaveText(['First answer: 2','This answer is very likely wrong. I read this as “the count of city”, 31% sure.']);
   await expect(first.locator('.checksql')).toContainText('SELECT SUM("amount") FROM "orders"');
   await expect(first.locator('.checkretry')).toBeVisible();
   expect(sent.filter(body=>body.retry).length).toBe(1);
@@ -1786,7 +1789,7 @@ for(const outcome of ['answers','fails','errors','answered in another tab first'
   if(outcome==='finds the sheet cannot answer')await expect(turn.locator('.turn-check')).toHaveCount(0);   // no mark is left
   else await expect(turn.locator('.turn-check')).not.toHaveClass(/check-retrying/);
   await expect(page.locator('#chatsend')).toBeEnabled();
-  await expect(page.locator('.analysiserror')).toHaveCount(0);
+  await expect(page.locator('.turn-note[role=alert]')).toHaveCount(0);
   if(outcome==='answers'){
     await expect(turn.locator('.turn-answer')).toContainText('180');
     await expect(turn.locator('.turn-check')).toHaveClass(/check-likely_correct/);
@@ -1807,7 +1810,8 @@ for(const outcome of ['answers','fails','errors','answered in another tab first'
     await expect(turn.locator('.turn-answer')).toContainText('2');
     await expect(turn.locator('.turn-check')).toHaveClass(/check-very_likely_wrong/);
     await turn.locator('.turn-check summary').click();
-    await expect(turn.locator('.checkreason')).toHaveText('This answer is very likely wrong.');
+    await expect(turn.locator('.checklevel')).toHaveText('Very likely wrong');
+    await expect(turn.locator('.checkreason')).toHaveCount(0);   // its reason said only that
     await expect(turn.locator('.checknote')).toHaveText('The retry did not finish.');
     await expect(turn.locator('.checkretry')).toBeVisible();
     await expect(page.locator('#rail')).not.toContainText("couldn't answer that right now");
@@ -2006,7 +2010,7 @@ test('history rejects a response that names another conversation',async({page})=
   await twoChats(page);
   await page.route('**/api/conversation?id=*',r=>r.fulfill({json:savedChat(chatC)}));
   await page.locator('.convitem .cq').filter({hasText:'Bravo'}).click();
-  await expect(page.locator('.convitem.err, .failbox, .turn-answer').first()).toBeVisible();
+  await expect(page.locator('.converror')).toContainText('That chat did not open.');
   expect(await page.evaluate(()=>sessionStorage.getItem('pr_conversation_id'))).toBeNull();
   expect(page.url()).not.toContain(chatC);
 });
@@ -2046,7 +2050,7 @@ test('a late missing-chat response cannot erase the newer chat',async({page})=>{
   finish();await (await response).finished();
   await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
   expect(await page.evaluate(()=>sessionStorage.getItem('pr_conversation_id'))).toBe(chatC);
-  await expect(page.locator('.failbox')).toHaveCount(0);
+  await expect(page.locator('.turn-failure')).toHaveCount(0);
 });
 test('a failed deep link retries its own id and restores the correct transcript without a new question',async({page})=>{
   await mockAuth(page);
@@ -2057,7 +2061,7 @@ test('a failed deep link retries its own id and restores the correct transcript 
   });
   page.on('request',r=>{if(r.method()==='POST'&&['/chat','/api/reason','/api/conversation/sync'].includes(new URL(r.url()).pathname))posts.push(r.url());});
   await page.goto('/reason/'+chatB);
-  await page.locator('.failbox').getByRole('button',{name:'Retry'}).click();
+  await page.locator('.turn-failure').getByRole('button',{name:'Try again'}).click();
   await expect(page.locator('.turn-answer').last()).toContainText('Saved Bravo');
   expect(reads).toEqual([chatB,chatB]);expect(posts).toEqual([]);
 });
@@ -2089,7 +2093,7 @@ test('a link rejects a mismatched saved transcript without asking the question a
   await page.route('**/api/conversation?id=*',r=>r.fulfill({json:{...savedChat(chatB),state:savedChat(chatC).state}}));
   page.on('request',r=>{if(r.method()==='POST'&&['/chat','/api/reason','/api/conversation/sync'].includes(new URL(r.url()).pathname))posts.push(r.url());});
   await page.goto('/reason/'+chatB);
-  await expect(page.locator('.failbox')).toContainText('could not be loaded');
+  await expect(page.locator('.turn-failure')).toContainText('could not be loaded');
   expect(await page.evaluate(()=>sessionStorage.getItem('pr_conversation_id'))).toBeNull();
   expect(posts).toEqual([]);
 });
@@ -2114,7 +2118,7 @@ test('a stored conversation with no saved view opens its latest workbook and no 
   for(const open of [()=>page.goto('/reason/'+chatB),()=>page.reload(),()=>page.reload()]){
     await open();
     await expect(page.locator('.turn-answer').last()).toContainText('42 saved');
-    await expect(page.locator('.failbox')).toHaveCount(0);
+    await expect(page.locator('.turn-failure')).toHaveCount(0);
   }
   expect(posts).toEqual([]);
 });
@@ -2122,7 +2126,7 @@ test('a stored conversation never answered keeps its question in the box, unsent
   const posts=await viewless(page,()=>[]);
   for(const open of [()=>page.goto('/reason/'+chatB),()=>page.reload()]){
     await open();
-    await expect(page.locator('.failbox')).toContainText('Your question was not run again');
+    await expect(page.locator('.turn-failure')).toContainText('Your question was not run again');
     await expect(page.locator('#chatq')).toHaveValue('Bravo');
   }
   expect(posts).toEqual([]);

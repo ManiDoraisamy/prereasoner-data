@@ -100,6 +100,11 @@ class _Client:
 
 
 class _HTTP:
+    opened: list = []                      # the options each client was opened with, where its test passes them on
+
+    def __init__(self, **options):
+        self.opened.append(options)
+
     async def __aenter__(self):
         return self
 
@@ -137,7 +142,7 @@ async def _run(status: str, *, fail_presentation=False, use=None, query_input=No
     orchestrator.AsyncGeminiClient = lambda **_kwargs: _Client(
         model_calls, fail_presentation, query_input, **client_options,
     )
-    orchestrator.httpx.AsyncClient = lambda **_kwargs: _HTTP()
+    orchestrator.httpx.AsyncClient = lambda **kwargs: _HTTP(**kwargs)
     orchestrator.engine_client.call_query = query
     orchestrator.engine_client.call_analysis_catalog = get_catalog
     try:
@@ -2225,6 +2230,18 @@ def test_the_chat_waits_for_the_engine_as_long_as_an_engine_reply_takes():
     # both within their services' request timeouts: tests/test_release.py, which reads the terraform
 
 
+def test_a_turn_notices_an_engine_connection_that_went_dead():
+    """The engine answered a question in 140 s, its connection went dead without a word, and the turn waited its whole
+    timeout, 58 minutes more, for a reply it could have asked for again (production, 2026-12-22). The turn's client is
+    opened on the engine client's transport, whose dead connections end the wait (tests/test_mcp.py reads the socket)."""
+    transport = object()
+    _HTTP.opened.clear()
+    with patch.object(orchestrator.engine_client, "engine_transport", lambda: transport):
+        asyncio.run(_run("answered"))
+    assert [options.get("transport") for options in _HTTP.opened] == [transport], _HTTP.opened
+    assert _HTTP.opened[0]["timeout"] == orchestrator.engine_client.DEFAULT_TIMEOUT, "a question's time is not cut"
+
+
 def test_the_typed_question_is_read_ahead_beside_the_first_model_round():
     """A chat turn ran its model's first round (1.9 s at the median) and only then the engine's reading of the query it
     chose (2.3 s), one after the other (production, 2026-12-01 to 12-07). The person's question of three words or more
@@ -2310,6 +2327,7 @@ def test_a_prefetch_the_engine_has_not_taken_never_holds_the_reply():
 TESTS = [
     test_a_prefetch_the_engine_has_not_taken_never_holds_the_reply,
     test_the_chat_waits_for_the_engine_as_long_as_an_engine_reply_takes,
+    test_a_turn_notices_an_engine_connection_that_went_dead,
     test_the_tab_on_screen_reaches_every_engine_call,
     test_a_warned_answer_says_so_by_its_mark_and_a_retry_reaches_the_engine,
     test_a_turn_ends_at_the_engines_answer_and_waits_for_no_other_model,

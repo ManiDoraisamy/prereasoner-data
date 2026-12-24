@@ -55,7 +55,8 @@ class InputLineage:
     def _layout(self, record):
         # One validation owner serves HTTP, persistence, caches and trace replay.
         from engine.request_validation import validate_import_metadata
-        return validate_import_metadata(record, row_count=len(self.rows), column_names=self.columns)
+        layout = validate_import_metadata(record, row_count=len(self.rows), column_names=self.columns)
+        return layout if layout and "sourceRows" in layout else None     # a sheet with a row typed in the app names no place
 
     def _source_cell(self, row, column):
         if self.source_layout is None:

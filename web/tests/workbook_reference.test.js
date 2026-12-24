@@ -4,6 +4,7 @@ const assert = require('assert');
 const fs = require('fs');
 const vm = require('vm');
 const path = require('path');
+const {holdsParts, shownIn} = require('./thread_stand_in.js');
 
 const referenceSource = fs.readFileSync(
   path.join(__dirname, '..', 'public', 'lib', 'workbook-reference.js'), 'utf8');
@@ -44,13 +45,12 @@ const context = {
   document: {getElementById: () => null, querySelector: () => null, querySelectorAll: () => []},
   sessionStorage: {getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key)},
   localStorage: {getItem: key => storage.get('local:' + key) || null, setItem: (key, value) => storage.set('local:' + key, value)},
-  SS: {TABLES: 'tables', Q: 'question', SOURCE_INFO: 'source_info', UPLOADED: 'uploaded', EDITS: 'edits', EDITS_OF: 'edits_of'},
+  SS: {TABLES: 'tables', Q: 'question', RUNNING: 'running', SOURCE_INFO: 'source_info', UPLOADED: 'uploaded', EDITS: 'edits', EDITS_OF: 'edits_of', OWNER: 'owner'},
   // lib/shared.js's handoff, with nothing waiting in IndexedDB (the browser specs cover the large path).
   SHEET_HANDOFF: {waiting: () => false, get: async () => null, put: async () => {}, clear: async () => {}},
   forgetInputEdits: async () => { storage.delete('edits_of'); },
   API_BASE: '',
-  slug: (name, index) => name || ('t' + index),
-  parseCSV: () => ({cols: [], rows: []}),
+  parseCSV: () => ({cols: [], rows: [], lines: []}),
   confirm: () => true,
   __finish: finish,
 };
@@ -198,10 +198,10 @@ const checks = `
     const unsafeHeading = analysisHeading({analysis_id:"x');alert(1)//", slug:'total_sales', revision:2});
     if (unsafeHeading.includes('loadAnalysis') || unsafeHeading.includes('alert(1)'))
       throw new Error('an invalid stored analysis id reached an inline workbook handler');
-    const linkedReply = conv2html('See [source](https://example.com/data) and **verify**.');
+    const linkedReply = shared.renderMarkdown('See [source](https://example.com/data) and **verify**.');
     if (!linkedReply.includes('<a href="https://example.com/data"') || !linkedReply.includes('<strong>verify</strong>'))
       throw new Error('shared turn renderer flattened answer links or emphasis');
-    if (conv2html('[bad](javascript:alert(1))').includes('<a '))
+    if (shared.renderMarkdown('[bad](javascript:alert(1))').includes('<a '))
       throw new Error('shared turn renderer accepted an unsafe link');
 
     paint = () => {}; saveConvState = () => {};
@@ -449,7 +449,7 @@ const checks = `
     fetch = keepFetch;
 
     // The own-data path's sheets alias its store's columns (_t0__c3_f): the header reads the request's name for
-    // each from its provenance, the knowledgebase's column under its table with the Wikidata glyph, the upload's
+    // each from its provenance, the knowledgebase's column under its table with the reference's icon, the upload's
     // with its own; a line's own column reads its name alone (2026-12-09). A store column with no such record,
     // and any other engine alias, still splits into its table and column.
     const store = renderGrid({id: 'v1', cls: 'deriv', cols: ['_t0___role', '_t0__c2_n', '_t0__c3_f', '_t1__c9_f'],
@@ -459,7 +459,7 @@ const checks = `
         {kind: 'reference', source: 'Wikidata', table: 'customers', column: 'city → country', operation: 'knowledgebase lookup'},
         {kind: 'derived', source: 'Prereasoner'}]});
     for (const shown of ['>line kind<', '>amount<span class=tabtag', '>city → country<span class=tabtag',
-                         '\u{1F30D}</span>customers</span>', '\u{1F4C4}</span>customers</span>', '>c9_f<span class=tabtag'])
+                         'aria-label="Reference data from Wikidata · knowledgebase lookup"><path d="M6 1.5a4.5', 'aria-label="From your uploaded data"><path d="M3 1.5h4', '>c9_f<span class=tabtag'])
       if (!store.includes(shown)) throw new Error('a store column was not named from its provenance: ' + shown + ' in ' + store);
     if (store.includes('>c3_f<') || store.includes('>_role<') || store.includes('_t0</span>'))
       throw new Error('a store column kept its store name: ' + store);
@@ -491,7 +491,7 @@ const checks = `
       let serial = 0;
       crypto.randomUUID = () => 'turn-' + (++serial);
       const realSetTimeout = held.setTimeout;
-      setTimeout = (fn, ms) => ms >= 100000 ? 0 : realSetTimeout(fn, ms);     // the turn's 180 s safety net never fires here
+      setTimeout = (fn, ms) => ms >= 5000 ? 0 : realSetTimeout(fn, ms);     // the watch over a quiet turn never looks here
       window.PrereasonerTurnRenderer.TRACE_START_MS = 30;
       executionRequestFields = () => ({});
       uploadedSource = async () => ({conversation_id: 'c_' + '1'.repeat(32), source_hash: 'a'.repeat(64)});
@@ -543,7 +543,8 @@ const checks = `
               // asked once more only: refused again, the turn ends with the page's own word, never the service's
               if (got.fail !== SHEETS_KEPT_CHANGING || 'done' in got) throw new Error(label + ': the page ends it: ' + JSON.stringify(got));
             } else if (service) {
-              if (!(typeof got.done === 'string' && got.done.startsWith('⚠')) || 'fail' in got) throw new Error(label + ': the service error ends it: ' + JSON.stringify(got));
+              // a failure with the service's words: they were drawn as the answer, a warning sign before them (2026-12-24)
+              if (got.fail !== 'assistant processing is unavailable for this request' || 'done' in got) throw new Error(label + ': the service error ends it: ' + JSON.stringify(got));
             } else if (last.trace === 'http' || last.trace === 'late') {
               const want = last.trace === 'http' ? 'http success' : 'late success';
               if (got.done !== want || 'fail' in got) throw new Error(label + ': ' + JSON.stringify(got));
@@ -598,7 +599,7 @@ vm.runInContext(turnRendererSource, context, {filename: 'turn-renderer.js'});
   assert.strictEqual(filtered("where contestant_name LIKE '%al%'"), 'Kept only the rows where contestant_name contains al.');
   const link = R.renderStepLink(steps[1], 1, {href: 'https://chat.prereasoner.com/reason/c_1'});
   assert(link.startsWith('<a class="steplink" href="https://chat.prereasoner.com/reason/c_1"'), link);
-  assert(link.includes('<span class=idx>2</span>') && link.includes(' · from filtered') && link.includes('PY = SQL'), link);
+  assert(link.includes('<span class=idx>2</span>') && link.includes('from filtered · <span class="stepbackend') && link.includes('PY = SQL'), link);
   // An answer the reply lists in part links to all of it (the add-ons have no workbook, 2026-10-05).
   const partial = 'Plan: a; sum: 1\n\nThe first 10 of 1,160 rows.\n\nFrom NT. SI could answer this too.';
   assert.strictEqual(R.renderResultLink(partial, 'https://chat.prereasoner.com/reason/c_1?analysis_id=a_1&revision=2'),
@@ -698,13 +699,14 @@ async function linkedPage(answer, extra = {}, scenario = {}) {
     tables: JSON.stringify([{name: 'payments', data: 'amount\n10'}]),
   }, extra)));
   const elements = new Map(), requests = [], reloads = [];
+  const node = id => ({id, innerHTML: '', textContent: '', value: '', title: '', className: '',
+    disabled: false, hidden: false, scrollTop: 0, scrollHeight: 0, scrollLeft: 0, scrollWidth: 0, clientWidth: 0, clientHeight: 0,
+    style: {}, dataset: {}, classList: {add() {}, remove() {}, toggle() {}, contains: () => false},
+    setAttribute() {}, getAttribute: () => null, removeAttribute() {}, addEventListener() {}, focus() {}, contains: () => false,
+    querySelector: () => null, querySelectorAll: () => [], appendChild() {}, prepend() {},
+    scrollIntoView() {}, getBoundingClientRect: () => ({top: 0, left: 0, width: 0, height: 0}), ...holdsParts(node)});
   const element = id => {
-    if (!elements.has(id)) elements.set(id, {id, innerHTML: '', textContent: '', value: '', title: '', className: '',
-      disabled: false, hidden: false, scrollTop: 0, scrollHeight: 0, scrollLeft: 0, scrollWidth: 0, clientWidth: 0,
-      style: {}, dataset: {}, classList: {add() {}, remove() {}, toggle() {}, contains: () => false},
-      setAttribute() {}, getAttribute: () => null, removeAttribute() {}, addEventListener() {}, focus() {}, contains: () => false,
-      querySelector: () => null, querySelectorAll: () => [], appendChild() {}, prepend() {}, insertBefore() {}, remove() {},
-      scrollIntoView() {}, getBoundingClientRect: () => ({top: 0, left: 0, width: 0, height: 0})});
+    if (!elements.has(id)) elements.set(id, node(id));
     return elements.get(id);
   };
   const page = {
@@ -717,7 +719,7 @@ async function linkedPage(answer, extra = {}, scenario = {}) {
     sessionStorage: {getItem: key => storage.has(key) ? storage.get(key) : null, setItem: (key, value) => storage.set(key, String(value)),
       removeItem: key => storage.delete(key)},
     localStorage: {getItem: () => null, setItem() {}},
-    SS: {TABLES: 'tables', Q: 'question', SOURCE_INFO: 'source_info', UPLOADED: 'uploaded', EDITS: 'edits', EDITS_OF: 'edits_of'},
+    SS: {TABLES: 'tables', Q: 'question', RUNNING: 'running', SOURCE_INFO: 'source_info', UPLOADED: 'uploaded', EDITS: 'edits', EDITS_OF: 'edits_of', OWNER: 'owner'},
     forgetInputEdits: async () => { storage.delete('edits_of'); },
     SHEET_HANDOFF: {waiting: () => false, get: async () => null, clear: async () => {},
       put: async (key, value, {current,fields}) => {
@@ -726,8 +728,8 @@ async function linkedPage(answer, extra = {}, scenario = {}) {
         for(const [k,v] of Object.entries(fields))if(v==null)storage.delete(k);else storage.set(k,v);
         return true;
       }},
-    API_BASE: '', slug: (name, index) => name || ('t' + index), parseCSV: () => ({cols: [], rows: []}),
-    confirm: () => true, addEventListener() {}, requestAnimationFrame: fn => fn(),
+    API_BASE: '', parseCSV: () => ({cols: [], rows: [], lines: []}),
+    confirm: () => true, addEventListener() {}, requestAnimationFrame: fn => fn(), ResizeObserver: class { observe() {} },
     fetch: async (url, init) => {
       requests.push({url, body: init && init.body ? String(init.body) : ''});
       if (String(url).startsWith('/api/conversation?id=')) return answer(url, page);
@@ -736,7 +738,6 @@ async function linkedPage(answer, extra = {}, scenario = {}) {
   };
   page.window = page;
   page.ensureToken = async () => 'token';
-  page.sqlTokens = () => [];  // SQL text rendering is outside the identity check.
   // Don't keep Node alive for the 180-second browser watchdog used only by the Home control.
   page.setTimeout = (fn, delay, ...args) => setTimeout(fn, delay, ...args).unref();
   page.executionRequestFields = () => ({});
@@ -770,7 +771,7 @@ async function linkedPage(answer, extra = {}, scenario = {}) {
     await new Promise(resolve => setTimeout(resolve, 20));
     return requests.slice(before);
   };
-  return {storage, element, requests, reloads, asked, value: code => vm.runInContext(code, page)};
+  return {storage, element, chat: () => shownIn(element('thread')), requests, reloads, asked, value: code => vm.runInContext(code, page)};
 }
 const json = (status, body) => async () => ({ok: status >= 200 && status < 300, status, json: async () => body});
 
@@ -865,14 +866,13 @@ async function deepLinkChecks() {
   // of the session's conversation, forgets it, and a follow-up typed there goes nowhere. The page kept the previous
   // conversation, and a gate pass's follow-ups went into it (production, 2026-12-14).
   const missing = await linkedPage(json(404, {error: 'conversation not found'}));
-  const notFound = 'This conversation was not found. It may have been deleted.';
+  const notFound = 'This chat was not found. It may have been deleted, or belong to another account.';
   assert.strictEqual(missing.value('FAILMSG'), notFound, 'a deleted conversation\'s link did not say it was not found');
-  const rail = missing.element('rail').innerHTML;
-  assert(rail.includes(notFound) && rail.includes('onclick=newConversation()') && rail.includes('New chat'), rail);
+  const rail = missing.chat();
+  assert(rail.includes(notFound) && rail.includes('onclick="newConversation()"') && rail.includes('New chat'), rail);
   assert(!rail.includes('location.reload()'), 'a missing conversation offered a retry that cannot find it: ' + rail);
   assert(!rail.includes('total commission'), 'the previous conversation was shown under the link: ' + rail);
   assert(missing.element('sheetcard').innerHTML.includes(notFound), missing.element('sheetcard').innerHTML);
-  assert.strictEqual(missing.element('inputcount').textContent, '0 sheets', 'the previous conversation\'s sheets were counted');
   for (const key of ['pr_conversation_id', 'pr_conv_state', 'pr_orch_history'])
     assert(!missing.storage.has(key), key + ' still names the previous conversation');
   assert.strictEqual(missing.element('chatsend').disabled, true, 'the composer stayed open on a missing conversation');
@@ -880,15 +880,15 @@ async function deepLinkChecks() {
   assert.deepStrictEqual(missing.reloads, []);
   assert.strictEqual(missing.element('convlist')._convBound, true, 'the chats drawer could not open another chat');
 
-  // Not reached (5xx, network): nothing says it was deleted. The page offers Retry, keeps the session as it was, and
+  // Not reached (5xx, network): nothing says it was deleted. The page offers Try again, keeps the session as it was, and
   // still shows and asks nothing of the previous conversation, whose stale answer offers no recalculation here.
   const staleSource = {source_info: JSON.stringify({cid: PREVIOUS, kind: 'csv', stale: true})};
   for (const answer of [json(503, {error: 'unavailable'}), async () => { throw new TypeError('Failed to fetch'); }]) {
     const down = await linkedPage(answer, staleSource);
-    const loadFailed = 'This conversation could not be loaded. Check your connection and retry.';
+    const loadFailed = 'This conversation could not be loaded. Check your connection, then try again.';
     assert.strictEqual(down.value('FAILMSG'), loadFailed);
-    const downRail = down.element('rail').innerHTML;
-    assert(downRail.includes('onclick=location.reload()') && !downRail.includes('newConversation()'), downRail);
+    const downRail = down.chat();
+    assert(downRail.includes('onclick="location.reload()"') && !downRail.includes('newConversation()'), downRail);
     assert(!downRail.includes('total commission'), 'the previous conversation was shown under the link: ' + downRail);
     assert.strictEqual(down.storage.get('pr_conversation_id'), PREVIOUS, 'a transient failure was taken for a deletion');
     assert(down.storage.has('pr_conv_state') && down.storage.has('pr_orch_history'), 'a transient failure cleared the session');
@@ -920,8 +920,8 @@ async function deepLinkChecks() {
       assert.deepStrictEqual(await wrong.asked(), [], way + ': a follow-up was sent');
       continue;
     }
-    assert.strictEqual(wrong.value('FAILMSG'), 'This conversation could not be loaded. Check your connection and retry.', way);
-    assert(wrong.element('rail').innerHTML.includes('onclick=location.reload()'), way + ': no Retry was offered');
+    assert.strictEqual(wrong.value('FAILMSG'), 'This conversation could not be loaded. Check your connection, then try again.', way);
+    assert(wrong.chat().includes('onclick="location.reload()"'), way + ': no Try again was offered');
     assert.strictEqual(wrong.element('chatsend').disabled, true, way + ': the composer stayed open');
     assert.deepStrictEqual(await wrong.asked(), [], way + ': a follow-up was sent');
   }
@@ -952,7 +952,7 @@ async function saveChecks(){
     vm.createContext(ctx);vm.runInContext(conversationSource,ctx);
     let live;
     ctx.convSnapshot=()=>live;
-    ctx.conversationSaveError=msg=>errors.push(msg);
+    ctx.conversationSaveError=msg=>{ if(msg)errors.push(msg); };       // '' says a save landed
     async function save(n){live={cid,v:3,turns:Array.from({length:n},(_,i)=>({q:'turn '+(i+1)}))};ctx.saveConvState();await turn()}
     const cached=()=>JSON.parse(mem.get('pr_conv_state')||'null');
     async function finish(n,ok=true){sent[n].resolve({ok,status:ok?200:500,json:async()=>({saved:cid,stale:false})});await turn()}

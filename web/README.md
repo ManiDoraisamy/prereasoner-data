@@ -6,7 +6,7 @@ framework; the pages use the browser APIs and classic JavaScript modules already
 
 ## Runtime shape
 
-- `reason.html` and `knowledge.html` load the same classic script, `public/lib/workbook.js`.
+- `reason.html` loads the chat page's classic script, `public/lib/workbook.js`.
 - Firebase Authentication supplies the ID token used by authenticated engine routes.
 - The home-page Login button invokes the same Firebase redirect flow used by the workbook; it is not a placeholder.
 - Hosting rewrites `/api/**` to the engine and `/chat` to the optional orchestrator.
@@ -60,13 +60,14 @@ the engine requires non-empty, unique keys and unique column names.
 |---|---|
 | `index.html` | Attach CSV/Excel/Google Sheets data and begin a question — served at `/` and at the single-source landings `/sheets`, `/excel`, `/csv` (Hosting rewrites; the add button narrows to that source) |
 | `reason.html` | Workbook over the general reason endpoint |
-| `knowledge.html` | Same workbook over the knowledge endpoint |
-| `chatui.html` | Orchestrated conversational entry point |
 | `picker.html` | Google Sheets picker/import flow at `/picker` (returns to the landing that opened it) |
 | `admin.html` | Allowlisted operational view |
 
 `public/lib/shared.js` owns common storage, escaping, CSV parsing, and navigation helpers. `workbook.js` owns workbook
 state, rendering, editing, reference lifecycle, conversation restoration, trace subscription, and request submission.
+`turn-renderer.js` (with `conversation.css`) draws a chat's turns, steps, marks and failures for the web app and both
+add-ons; `side-panel.js` (with `side-panel.css`) is the panel the Google Sheets sidebar and the Excel task pane share;
+`account.js` shows who is signed in on the home page and the chat page.
 `public/lib/firebase-init.js` bridges Firebase module APIs into the classic page scripts.
 
 ## Local development

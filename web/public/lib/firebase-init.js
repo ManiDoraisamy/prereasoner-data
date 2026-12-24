@@ -25,8 +25,17 @@ export const auth = getAuth(app);
 export const db = getDatabase(app);
 
 // A fresh Firebase ID token for the signed-in user (the engine verifies it server-side;
-// the per-user Postgres schema = the verified Google sub).
-window.ensureToken = () => getIdToken(auth.currentUser);
+// the per-user Postgres schema = the verified Google sub). Only for the account the page opened as (window.__uid): the
+// tabs of a browser share one sign-in, and after another account had signed in in another tab, this one's next question
+// went with that account's token, and its chat's sheets into that account (2026-12-24).
+window.ensureToken = async () => {
+  if (!auth.currentUser) throw new Error('Your sign-in has expired. Reload Prereasoner, then try again.');
+  sameAccount();
+  return getIdToken(auth.currentUser);
+};
+function sameAccount() {
+  if (window.__uid && window.__uid !== auth.currentUser.uid) throw new Error('Another account has signed in since this page opened. Reload it, then try again.');
+}
 
 // Subscribe to the live reasoning trace the Cloud Run service streams to /runs/{uid}/{jobId}
 // (decoupled from the 60s HTTP proxy timeout — a slow lazy Wikidata fill can exceed it).
@@ -93,7 +102,8 @@ window.subscribeTurn = (uid, turnId, cb) => {
 // Google sign-in as a same-tab REDIRECT (no button, no popup blockers): completes a pending
 // redirect if we are returning from Google, otherwise starts one. Resolves to the uid when
 // signed in (also published as window.__uid), or null when the page is about to navigate away.
-export async function ensureSignedIn(){
+// `asked`: the person pressed a button for it, so a sign-in they backed out of before is no reason to refuse this one.
+export async function ensureSignedIn({asked=false}={}){
   // LOCAL DEV bypass (localhost only): sessionStorage.setItem('pr_test_auth','1') skips Google
   // sign-in and sends a dummy bearer token. Pair with AUTH_TEST_SUB on the engine, which then
   // skips token verification. When the flag is unset, ask the local dev server: the orchestrator
@@ -138,9 +148,10 @@ export async function ensureSignedIn(){
     // Never re-redirect in that state — throw so the page can show a retry UI instead of
     // bouncing the user to the Google account chooser forever.
     const pendingKey = `pr_auth_pending_${selectedProvider}`;
-    if (sessionStorage.getItem(pendingKey)) {
+    if (!asked && sessionStorage.getItem(pendingKey)) {
       sessionStorage.removeItem(pendingKey);
-      throw new Error(`${selectedProvider === 'microsoft' ? 'Microsoft' : 'Google'} sign-in did not complete` + (redirectErr ? ` (${redirectErr.code || redirectErr.message})` : '') + ' — please try again.');
+      if (redirectErr) console.warn('Sign-in did not complete', redirectErr.code || redirectErr.message);
+      throw new Error(`${selectedProvider === 'microsoft' ? 'Microsoft' : 'Google'} sign-in did not complete. Please try again.`);
     }
     sessionStorage.setItem(pendingKey, '1');
     const provider = selectedProvider === 'microsoft' ? new OAuthProvider('microsoft.com') : new GoogleAuthProvider();
@@ -150,6 +161,7 @@ export async function ensureSignedIn(){
     await signInWithRedirect(auth, provider); return null;  // -> identity provider -> back here
   }
   sessionStorage.removeItem(`pr_auth_pending_${selectedProvider}`);
+  sameAccount();                                          // a home page open since before the other account signed in
   window.__uid = auth.currentUser.uid;
   return auth.currentUser.uid;
 }
@@ -166,10 +178,12 @@ export async function signInWithHostToken(accessToken){
   return result.user.uid;
 }
 
-// The signed-in user's Firebase ID token: the Sheets sidebar uploads a sheet with it, straight to the API.
+// The signed-in user's Firebase ID token: the Sheets sidebar uploads a sheet with it, straight to the API. None where the
+// sidebar of a sheet open under another account has signed in since: the add-on's script then uploads, as its own account.
 export async function hostIdToken(){
   await auth.authStateReady();
-  return auth.currentUser ? getIdToken(auth.currentUser) : null;
+  const user = auth.currentUser;
+  return user && user.uid === window.__uid ? getIdToken(user) : null;
 }
 
 // The user a page that opens signed in already is signed in as, published as window.__uid as ensureSignedIn publishes
@@ -182,7 +196,6 @@ export async function restoredUser(){
 }
 
 export async function signOutUser(){
-  const module = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js");
-  await module.signOut(auth);
+  await signOut(auth);
   window.__uid = null;
 }

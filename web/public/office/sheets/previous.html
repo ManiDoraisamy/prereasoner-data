@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <base target="_blank">
-    <link rel="stylesheet" href="https://ssl.gstatic.com/docs/script/css/add-ons1.css">
-    <link rel="stylesheet" href="https://chat.prereasoner.com/office/sheets/previous.css">
+    <link rel="stylesheet" href="https://chat.prereasoner.com/lib/conversation.css">
+    <link rel="stylesheet" href="https://chat.prereasoner.com/lib/side-panel.css">
+    <link rel="stylesheet" href="https://chat.prereasoner.com/office/sheets/sidebar.css">
   </head>
   <body>
-    <div class="sidebar">
-      <div class="header"><span class="gray">Previous conversations</span></div>
-      <div id="list" class="status">Loading…</div>
-    </div>
+    <!-- Google names the window ("Previous conversations") over this page, so the page says it no second time. -->
+    <main class="panel-scroll" id="list"><div class="loading" role="status"><div class="statusline"><span class="spin"></span><span>Loading your conversations…</span></div></div></main>
+    <script src="https://chat.prereasoner.com/lib/turn-renderer.js?v=13"></script>
+    <script src="https://chat.prereasoner.com/lib/side-panel.js"></script>
     <script src="https://chat.prereasoner.com/office/sheets/previous.js"></script>
   </body>
 </html>

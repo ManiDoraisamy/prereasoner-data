@@ -10,101 +10,114 @@
 <meta name="twitter:title" content="Ask your spreadsheet a question | Prereasoner">
 <meta name="twitter:description" content="Get the result with the query and rows behind it.">
 <link rel=preconnect href="https://fonts.googleapis.com"><link rel=preconnect href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel=stylesheet>
-<link rel=stylesheet href="styles.css?v=15">
+<!-- The fonts are loaded beside the page: it stayed blank, its scripts waiting, for as long as Google's list of them was slow (2026-12-24). -->
+<link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel=stylesheet href="styles.css?v=17">
+<link rel=stylesheet href="lib/conversation.css?v=8">
 <style>
-.attachbar{flex-wrap:nowrap}
-.chip{min-width:0;cursor:pointer;padding:6px 12px 6px 7px;gap:8px}
-.chip:hover{background:#ece6fb}
-.chip .ic{width:23px;height:23px;font-size:12px}
-.chip .nm{font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
-.send{all:unset;cursor:pointer;width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;margin-left:auto;flex:0 0 auto;box-shadow:0 4px 14px rgba(59,23,174,.30);transition:background .16s,transform .16s}
-.send:hover{background:var(--brand-deep);transform:translateY(-1px)}
-.send svg{width:18px;height:18px}
-/* "+ Add data" menu (Google Sheets / Excel / CSV) */
+/* The home page's own: one question, what is attached to it, and what the page has to say about it, on one margin. */
+.hero{flex:1;display:flex;justify-content:center;padding:clamp(40px,17vh,176px) 24px 48px}
+.hero-left{width:100%;max-width:720px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.hero-left .h1{margin-bottom:12px;color:#211d2c;font-size:clamp(28px,3.2vw,44px);font-weight:400;line-height:1.2;letter-spacing:-1px;text-align:center;text-wrap:balance}
+@media(min-width:1000px){.hero-left .h1{white-space:nowrap}}
+.promptcard{display:grid;gap:12px;width:100%;padding:16px;border:1px solid #dedbe3;border-radius:18px;background:#fff;box-shadow:0 10px 32px rgba(32,26,48,.08)}
+.promptcard:has(textarea:focus-visible){border-color:var(--brand)}
+.promptcard.drag{outline:2px dashed var(--brand);outline-offset:3px}
+.qbox{field-sizing:content;width:100%;min-height:72px;max-height:40vh;border:0;outline:0;background:none;color:#211d2c;font:400 16px/1.5 var(--disp);resize:none}
+.qbox::placeholder{color:#5f5a6b;opacity:1}
+@supports not (field-sizing:content){.qbox{min-height:96px;resize:vertical}}
+.attachbar{display:flex;align-items:flex-end;gap:8px}
 .addwrap{position:relative;flex:0 0 auto}
-.addbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--brand);font-weight:600;font-size:13px;padding:7px 13px;border-radius:10px;border:1px solid #e5ddfa;background:#faf8ff;transition:background .15s}
-.addbtn:hover{background:#f1ebfd}
-.addbtn .pl{font-size:17px;line-height:1;font-weight:500}
-.addmenu{display:none;position:absolute;bottom:calc(100% + 8px);left:0;background:#fff;border:1px solid #ece6fb;border-radius:12px;box-shadow:0 12px 34px rgba(20,12,48,.18);padding:6px;min-width:196px;z-index:30}
+.addbtn{all:unset;box-sizing:border-box;display:grid;place-items:center;width:36px;height:36px;border:1px solid #d9d5e3;border-radius:50%;color:#4e4268;cursor:pointer}
+.addbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.addbtn:hover{border-color:var(--brand);background:#f8f6ff;color:var(--brand)}
+.addmenu{display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:30;min-width:176px;padding:6px;border:1px solid #dfdbe5;border-radius:12px;background:#fff;box-shadow:0 14px 38px rgba(31,25,43,.16)}
 .addmenu.open{display:block}
-.addmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:9px 11px;border-radius:8px;font-size:13.5px;color:#2a2342;font-weight:500}
-.addmenu button:hover{background:#f3effd}
-.addmenu .mi{width:20px;text-align:center;font-size:15px}
-/* click-to-preview of the attached CSV (spreadsheet) */
-.pbackdrop{display:none;position:fixed;inset:0;background:rgba(20,12,48,.45);z-index:50}
-.preview{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:51;background:#fff;border-radius:14px;max-width:720px;width:92%;max-height:82vh;overflow:auto;box-shadow:0 20px 60px rgba(20,12,48,.35)}
-.preview .ph{position:sticky;top:0;background:#fff;padding:15px 20px;border-bottom:1px solid #efeafa;font:600 13px var(--mono);color:var(--card-ink);z-index:1}
-.preview .ph .c{color:var(--card-ink-dim);font-weight:400}
-.px{position:absolute;top:11px;right:16px;border:0;background:none;font-size:22px;color:#aaa;cursor:pointer;line-height:1;z-index:2}
-.ptab{border-collapse:separate;border-spacing:0;font:13px var(--mono);width:100%}
-.ptab th,.ptab td{border-bottom:1px solid #efeafa;border-right:1px solid #efeafa;padding:6px 11px;text-align:left;color:var(--card-ink);white-space:nowrap}
-.ptab th{background:#f3effd;color:var(--brand);font-weight:600}
-.ptab td.rn,.ptab th.rn{background:#faf9ff;color:#b3acce;text-align:center;width:38px;font-size:11px}
-/* "More examples" is a plain text link with a compact chevron. */
-.morex{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:3px;color:#5d536d;font-size:14px;font-weight:400;line-height:1}
-.morex:hover{text-decoration:underline}
+.addmenu button{all:unset;box-sizing:border-box;display:block;width:100%;padding:9px 12px;border-radius:8px;color:#211d2c;font-size:14px;line-height:20px;cursor:pointer}
+.addmenu button:hover{background:#f3f0f7}
+.chips{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;max-width:100%;height:36px;padding-right:4px;border-radius:18px;background:#f3f0fa;color:#211d2c;font-size:13px;font-weight:500}
+.chip .nm{all:unset;box-sizing:border-box;max-width:220px;padding:8px 6px 8px 14px;border-radius:18px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.chip:hover{background:#eae4f8}
+.chipx{all:unset;display:grid;place-items:center;flex:0 0 auto;width:28px;height:28px;border-radius:50%;color:#5f5a6b;font-size:18px;line-height:1;cursor:pointer}
+.chipx:hover{background:#dcd3f3;color:#211d2c}
+.chip.reading{gap:8px;padding:0 14px 0 12px;background:#f7f6f9;color:#5f5a6b}
+.chip.reading .nm{padding:0;cursor:default}
+.composer-send[aria-busy=true] svg{display:none}
+.composer-send[aria-busy=true]::before{content:"";width:16px;height:16px;border:2px solid #cfc9dc;border-top-color:var(--brand);border-radius:50%;animation:sp .8s linear infinite}
+.err,.upnote,.asking{align-self:stretch;font-size:13px;line-height:20px;text-align:center;overflow-wrap:anywhere}
+.err{color:#b3261e}.upnote,.asking{color:#5f5a6b}
+.err:empty,.upnote:empty,.asking:empty{display:none}
+.morex{all:unset;display:inline-flex;align-items:center;gap:3px;border-radius:4px;color:#5d536d;font-size:14px;font-weight:400;line-height:20px;cursor:pointer}
+.morex[hidden]{display:none}
+.morex:hover{color:var(--brand);text-decoration:underline}
 .morex svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.exlist{padding:8px}
-.exlist button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:11px 14px;border-radius:10px}
-.exlist button:hover{background:#f3effd}
-.exlist .xq{font:600 13.5px var(--mono);color:var(--card-ink)}
-.exlist .xd{font-size:12px;color:var(--card-ink-dim);margin-top:3px}
-.exlist .xempty{padding:14px;color:var(--card-ink-dim);font-size:13px}
+.sitefoot{display:flex;justify-content:center;gap:16px;padding:0 24px 22px}
+.sitefoot a{color:#5f5a6b;font-size:12px;text-decoration:none}.sitefoot a:hover{color:var(--brand);text-decoration:underline}
+/* An attached sheet's rows, and the example questions */
+.exlist{flex:1;min-height:0;padding:8px;overflow:auto}
+.exlist button{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 12px;border-radius:10px;cursor:pointer}
+.exlist button:hover{background:#f5f3f9}
+.exlist .xq{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;line-height:20px}
+.exlist .xd{margin-top:2px;color:#5f5a6b;font-size:12px;line-height:16px}
+.exlist .xempty{padding:12px;color:#5f5a6b;font-size:14px}
+:is(.addbtn,.addmenu button,.chip .nm,.chipx,.morex,.exlist button):focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+:is(.addmenu button,.exlist button):focus-visible{outline-offset:-2px}
+@media(max-width:900px){.hero{padding:40px 16px}}
 </style>
 </head><body>
-<!-- Signed-in home rail. Hidden until auth resolves, so a signed-out visitor never sees it
-     flash. It renders through the SAME renderDrawer()/convlist the /reason drawer uses. -->
-<aside class=homerail id=homerail hidden aria-label="Your conversations">
-  <div class=drawerhd><span>Chats</span><button class=drawerx type=button id=homeclose aria-label="Close chats">&times;</button></div>
-  <div class=railtop>
-    <button class=railnew type=button id=railnew>New chat</button>
-  </div>
+<!-- The person's chats, the panel the chat page has too (lib/workbook-conversations.js). It waits for a sign-in, so a
+     signed-out visitor never sees it flash. -->
+<div class=drawer-backdrop id=drawerback onclick=closeDrawer()></div>
+<aside class=drawer id=drawer aria-label="Conversations" aria-hidden=true inert hidden>
+  <div class=drawerhd><span>Chats</span><button class=drawerx type=button onclick=closeDrawer() aria-label="Close chats">&times;</button></div>
+  <div class=railtop><button class=convnew type=button onclick="newConversation()">New chat</button></div>
   <div class=convlist id=convlist></div>
   <div class=railuser id=railuser hidden></div>
 </aside>
-<div class=homeback id=homeback aria-hidden=true></div>
 <div class=page>
-  <div class=hdr><button class=homemenubtn type=button id=homemenubtn aria-label="Conversations" aria-controls=homerail aria-expanded=false hidden>
-    <svg viewBox="0 0 24 24" aria-hidden=true><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
-  </button><a class=brand href="https://prereasoner.com/"><img class=logo src="https://prereasoner.com/logo.png" alt=""><span>Prereasoner</span></a><div class=spacer></div><button class=ghost type=button id=loginbtn>Login</button>
-    <div class=accountwrap id=accountwrap hidden><button class=accountbtn type=button id=accountbtn aria-label="Account" aria-haspopup=menu aria-expanded=false></button>
-      <div class=accountmenu id=accountmenu role=menu><div class=accountidentity id=accountidentity></div><a href="/support" role=menuitem>Support</a><a href="/privacy" role=menuitem>Privacy</a><a href="/terms" role=menuitem>Terms</a><button type=button id=signoutbtn role=menuitem>Sign out</button></div>
+  <div class=hdr>
+    <button class=menubtn type=button id=menubtn aria-label="Conversations" aria-controls=drawer aria-expanded=false onclick=openDrawer() hidden><svg viewBox="0 0 24 24" aria-hidden=true><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class=brand href="https://prereasoner.com/"><img class=logo src="https://prereasoner.com/logo.png" alt=""><span>Prereasoner</span></a>
+    <div class=spacer></div>
+    <button class=ghost type=button id=loginbtn>Login</button>
+    <div class=accountwrap id=accountwrap hidden><button class=accountbtn type=button id=accountbtn aria-label="Account" aria-controls=accountmenu aria-expanded=false></button>
+      <div class=accountmenu id=accountmenu><div class=accountidentity id=accountidentity></div><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><button type=button id=signoutbtn>Sign out</button></div>
     </div>
   </div>
-  <div class=hero>
+  <main class=hero>
     <form class=hero-left id=f>
     <h1 class=h1 id=hd>Attach a spreadsheet and ask a question</h1>
     <div class=promptcard id=pc>
-      <textarea class=qbox id=q spellcheck=false placeholder="What question do you have about your spreadsheet?">total amount in France in US dollars</textarea>
+      <textarea class=qbox id=q spellcheck=false aria-labelledby=hd placeholder="What question do you have about your spreadsheet?">total amount in France in US dollars</textarea>
       <div class=attachbar>
         <span class=addwrap>
-          <button class=addbtn type=button id=addbtn aria-haspopup=true aria-expanded=false aria-label="Add data" title="Add data"><span class=pl>+</span></button>
-          <div class=addmenu id=addmenu role=menu>
-            <button type=button data-add=sheets><span class=mi>📊</span> Google Sheets</button>
-            <button type=button data-add=excel><span class=mi>📗</span> Excel (.xlsx)</button>
-            <button type=button data-add=csv><span class=mi>📄</span> CSV</button>
+          <button class=addbtn type=button id=addbtn aria-controls=addmenu aria-expanded=false aria-label="Add data" title="Add data"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class=addmenu id=addmenu>
+            <button type=button data-add=sheets>Google Sheets</button>
+            <button type=button data-add=excel>Excel</button>
+            <button type=button data-add=csv>CSV</button>
           </div>
         </span>
-        <span id=chips style="display:flex;gap:7px;flex-wrap:wrap;min-width:0;align-items:center"></span>
-        <button class=send type=submit aria-label="Ask"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width="2.4" stroke-linecap=round stroke-linejoin=round><line x1=12 y1=20 x2=12 y2=5></line><polyline points="6 11 12 5 18 11"></polyline></svg></button>
+        <div class=chips id=chips></div>
+        <button class=composer-send id=send type=submit aria-label="Ask"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
       </div>
     </div>
-    <button type=button class=morex id=morex aria-haspopup=dialog>More examples<svg viewBox="0 0 24 24" aria-hidden=true><polyline points="9 6 15 12 9 18"></polyline></svg></button>
-    <div class=err id=err></div>
+    <div class=err id=err role=alert></div>
     <div class=upnote id=upnote></div>
-  </form>
-  </div>
+    <button type=button class=morex id=morex aria-haspopup=dialog>More examples<svg viewBox="0 0 24 24" aria-hidden=true><polyline points="9 6 15 12 9 18"></polyline></svg></button>
+    <div class=asking id=asking role=status></div>
+    </form>
+  </main>
   <footer class=sitefoot><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></footer>
 </div>
 <input type=file id=file accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls,text/csv,text/plain,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple style="display:none">
-<div class=pbackdrop id=pbackdrop onclick=closePreview() aria-hidden=true></div>
-<div class=preview id=preview role=dialog aria-modal=true aria-label="Spreadsheet preview" aria-hidden=true><button class=px onclick=closePreview() aria-label=Close>&times;</button><div class=ph id=ph></div><div id=ptabwrap></div></div>
-<div class=pbackdrop id=exbackdrop onclick=closeExamples() aria-hidden=true></div>
-<div class=preview id=examples role=dialog aria-modal=true aria-label="Example questions" aria-hidden=true><button class=px onclick=closeExamples() aria-label=Close>&times;</button><div class=ph>Example questions <span class=c>&middot; pick one to load its dataset</span></div><div class=exlist id=exlist></div></div>
-<script src="lib/shared.js?v=3"></script>
-<script src="lib/turn-renderer.js?v=11"></script>
-<script src="lib/workbook-conversations.js?v=12"></script>
+<dialog class=dialog id=preview closedby=any aria-labelledby=phname><div class=dialoghd><div id=ph><h1 id=phname></h1><p id=phabout></p></div><form method=dialog><button class=px aria-label=Close>&times;</button></form></div><div class=sheetscroll id=ptabwrap></div></dialog>
+<dialog class=dialog id=examples closedby=any aria-labelledby=exhd><div class=dialoghd><div><h1 id=exhd>Example questions</h1></div><form method=dialog><button class=px aria-label=Close>&times;</button></form></div><div class=exlist id=exlist></div></dialog>
+<script src="lib/shared.js?v=4"></script>
+<script src="lib/turn-renderer.js?v=13"></script>
+<script src="lib/workbook-conversations.js?v=14"></script>
 <script src="lib/upload-limits.js"></script>
 <script src="lib/xlsx-reader.js"></script>
 <script>
@@ -126,13 +139,15 @@ const DATASETS={'customer-orders':['orders'],'orders-tiers':['orders','tier'],'c
 const DATASET=(p=>Object.prototype.hasOwnProperty.call(DATASETS,p)?p:'customer-orders')(
   new URLSearchParams(location.search).get('load'));
 const $=id=>document.getElementById(id);
+const say=words=>{$('err').textContent=words;};
 const Q0=$('q').value;                                     // the HTML fallback question, captured before any restore
 let DEMO_Q=Q0;                                             // the demo's question while the box still holds it
 // The demo's question belongs to the demo's sheet. When the user's own file replaces the sample, an
 // untouched demo question would ask about France of an assets register (Chrome gate, 2026-10-01).
 function clearDemoQuestion(){ if($('q').value===DEMO_Q){ $('q').value=''; $('q').focus(); } }
-let SHEETS=[], isSample=true;                              // first real upload replaces the demo
-let UPLOAD_PENDING=false, UPLOAD_ERROR='', UPLOAD_BATCH=0;
+let SHEETS=[], isSample=true;
+// The demo goes when the person picks a file of their own, read or refused: what they ask is about theirs.
+function leaveDemo(){ if(isSample){ SHEETS=[];isSample=false;clearDemoQuestion(); } }
 const DEMO_LOAD=Promise.all([
   Promise.all(DATASETS[DATASET].map(n=>{
     // A registry entry ending in .xlsx ships as a real workbook and converts to CSV text
@@ -150,74 +165,118 @@ const DEMO_LOAD=Promise.all([
     });
   })),
   fetch('/dataset/'+DATASET+'/prompt.txt').then(r=>r.ok?r.text():'').catch(()=>''),
-]).then(([t,p])=>{
+]).then(async([t,p])=>{
+  await RESTORED;
   if(isSample){ SHEETS=t.flat(); renderChips(); }          // an upload or picker return that landed first wins
   p=p.trim();                                              // the dataset's prompt fills a PRISTINE box only — never
   if(p&&$('q').value===Q0){ $('q').value=p; DEMO_Q=p; }    // a question the user typed or a picker round-trip restored
-}).catch(e=>{ if(isSample)$('err').textContent='The demo data did not load ('+(e&&e.message||e)+'). Attach your own file, or reload.'; });
+}).catch(error=>{ console.warn('The example did not load',error); if(isSample)say('The example did not load. Attach your own file, or reload the page.'); });
+
 function renderChips(){
   // The worksheets a workbook's import left out, as its first table carries them (XLSX_READER.leftOutNote).
   $('upnote').textContent=SHEETS.flatMap(s=>((s.source&&s.source.warnings)||[]).filter(w=>w.startsWith(XLSX_READER.LEFT_OUT))).join(' ');
-  $('chips').innerHTML=SHEETS.map((s,i)=>'<span class=chip role=button tabindex=0 data-i="'+i+'" title="Preview '+esc(s.filename||s.name)+'"><span class=ic aria-hidden=true><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"></rect><path d="M2.5 6h11M6 2.5v11"></path></svg></span><span class=nm>'+esc(s.name)+'</span><button class=chipx type=button aria-label="Remove '+esc(s.name)+'" title="Remove">&times;</button></span>').join('');
-  [...$('chips').querySelectorAll('.chip')].forEach(el=>el.onclick=e=>{if(!e.target.closest('.chipx'))openPreview(+el.dataset.i);});
-  [...$('chips').querySelectorAll('.chip')].forEach(el=>el.onkeydown=e=>{if(!e.target.closest('.chipx')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPreview(+el.dataset.i);}});
-  [...$('chips').querySelectorAll('.chipx')].forEach(el=>el.onclick=e=>{e.stopPropagation();const chip=el.closest('.chip');SHEETS.splice(+chip.dataset.i,1);isSample=false;renderChips();syncPicked();});
+  $('chips').innerHTML=SHEETS.map((s,i)=>'<span class=chip><button class=nm type=button data-i="'+i+'" title="See the rows of '+esc(s.filename||s.name)+'">'+esc(s.name)
+      +'</button><button class=chipx type=button data-i="'+i+'" aria-label="Remove '+esc(s.name)+'" title="Remove">&times;</button></span>')
+    .concat(READING.map(file=>'<span class="chip reading"><span class=spin></span><span class=nm>'+esc(file.name)+'</span></span>')).join('');
 }
-function openPreview(i){
-  const s=SHEETS[i], p=parseCSV(s.data);
-  $('ph').innerHTML=esc(s.name)+' <span class=c>· '+p.rows.length+' rows × '+p.cols.length+' cols'
-    +(s.import?' · '+(s.import.headerRow?'imported from header row '+s.import.headerRow:'imported using column letters')
-      +(s.import.source==='google-sheets'?' (Google Sheets snapshot)':' (cached Excel values)')
-      +((s.import.warnings||[]).length?' · '+esc(s.import.warnings.join(' ')):''):'')
-    +(p.rows.length>500?' · previewing first 500':'')+'</span>';
-  let h='<table class=ptab><tr><th class=rn></th>'+p.cols.map(c=>'<th>'+esc(c.trim())+'</th>').join('')+'</tr>';
-  p.rows.slice(0,500).forEach((r,ri)=>{h+='<tr><td class=rn>'+(ri+1)+'</td>'+p.cols.map((c,ci)=>'<td>'+esc(r[ci]==null?'':r[ci])+'</td>').join('')+'</tr>';});
-  $('ptabwrap').innerHTML=h+'</table>';
-  showModal('preview','pbackdrop');
+$('chips').addEventListener('click',event=>{
+  const button=event.target.closest('button'); if(!button)return;
+  const at=+button.dataset.i;
+  if(!button.classList.contains('chipx')){ openPreview(at); return; }
+  SHEETS.splice(at,1);isSample=false;renderChips();syncPicked();
+  if(!SHEETS.length)clearDemoQuestion();
+  ($('chips').querySelectorAll('.chipx')[at]||$('q')).focus();
+});
+function openPreview(at){
+  const s=SHEETS[at], {cols,rows}=parseCSV(s.data), from=s.import, many=(n,what)=>n.toLocaleString('en-US')+' '+what+(n===1?'':'s');
+  $('phname').textContent=s.name;
+  $('phabout').textContent=[many(rows.length,'row')+' × '+many(cols.length,'column'),
+    from&&(from.headerRow?'imported from header row '+from.headerRow:'imported using column letters')+(from.source==='google-sheets'?' (Google Sheets snapshot)':' (cached Excel values)'),
+    ...((from&&from.warnings)||[]),
+    rows.length>500&&'the first 500 rows are shown'].filter(Boolean).join(' · ');
+  $('ptabwrap').innerHTML='<table class=wb><thead><tr><th class=rn></th>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'
+    +rows.slice(0,500).map((r,ri)=>'<tr><td class=rn>'+(ri+1)+'</td>'+cols.map((_,ci)=>'<td>'+esc(r[ci])+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  $('preview').showModal();
 }
-let LAST_MODAL_FOCUS=null;
-function showModal(id,backId){const dialog=$(id),back=$(backId);LAST_MODAL_FOCUS=document.activeElement;dialog.style.display='block';back.style.display='block';dialog.setAttribute('aria-hidden','false');back.setAttribute('aria-hidden','false');dialog.querySelector('.px').focus();}
-function hideModal(id,backId){const dialog=$(id),back=$(backId);dialog.style.display='none';back.style.display='none';dialog.setAttribute('aria-hidden','true');back.setAttribute('aria-hidden','true');if(LAST_MODAL_FOCUS&&document.contains(LAST_MODAL_FOCUS))LAST_MODAL_FOCUS.focus();LAST_MODAL_FOCUS=null;}
-function closePreview(){hideModal('preview','pbackdrop');}
 /* "More examples": every /dataset/<dir>/ ships a prompt.txt; the picker lists them and a click loads
    that dataset + prompt via the same ?load= URL the shareable dataset.txt index uses. */
 let EXAMPLES=null;
 async function openExamples(){
-  showModal('examples','exbackdrop');
+  $('examples').showModal();
   if(EXAMPLES)return;
   // Built from DATASETS — the SAME map ?load= resolves against — so every row listed is one that really
   // loads, and each row names the sheets it attaches, not its directory path. The names are printed
   // VERBATIM so a row reads exactly like the chips it produces; no ".csv" is appended, because a chip
   // is a SHEET name (an uploaded .xlsx contributes one chip per worksheet and has no file extension).
+  // A question that several datasets ask is listed once.
   EXAMPLES=(await Promise.all(Object.keys(DATASETS).map(d=>
     fetch('/dataset/'+d+'/prompt.txt').then(r=>r.ok?r.text():'').catch(()=>'')
       .then(p=>({dir:d, files:DATASETS[d].map(baseName).join(', '), prompt:p.trim()}))
-  ))).filter(e=>e.prompt);
+  ))).filter((e,at,all)=>e.prompt&&all.findIndex(other=>other.prompt===e.prompt)===at);
   $('exlist').innerHTML=EXAMPLES.length
-    ? EXAMPLES.map(e=>'<button type=button data-load="'+esc(e.dir)+'"><div class=xq>'+esc(e.prompt)+'</div><div class=xd>'+esc(e.files)+'</div></button>').join('')
-    : '<div class=xempty>The examples did not load — please try again.</div>';
+    ? EXAMPLES.map(e=>'<button type=button data-load="'+esc(e.dir)+'" title="'+esc(e.prompt)+'"><div class=xq>'+esc(e.prompt)+'</div><div class=xd>'+esc(e.files)+'</div></button>').join('')
+    : '<div class=xempty>The examples did not load. Close this and try again.</div>';
   if(!EXAMPLES.length)EXAMPLES=null;                                              // a failed fetch retries on the next open
   [...$('exlist').querySelectorAll('button')].forEach(b=>b.onclick=()=>{location.href='/'+executionQuery('?load='+encodeURIComponent(b.dataset.load));});
 }
-function closeExamples(){hideModal('examples','exbackdrop');}
 $('morex').addEventListener('click',openExamples);
-// Returning from /picker attaches the imported Google Sheet, returning from sign-in restores the draft, and
-// both restore the prompt. The sheets may wait in IndexedDB (SHEET_HANDOFF), so this finishes after load.
-const RESTORED=(async()=>{
-  try{
-    const picked=await SHEET_HANDOFF.get(SS.PENDING_SHEETS);
-    if(picked){
-      if(picked.length){ SHEETS=picked; isSample=false; }
-      await SHEET_HANDOFF.clear(SS.PENDING_SHEETS); await SHEET_HANDOFF.clear(SS.HOME_DRAFT);
-    }else if(sessionStorage.getItem(SS.AUTH_ACTION)){
-      const draft=await SHEET_HANDOFF.get(SS.HOME_DRAFT)||[];
-      if(draft.length){SHEETS=draft;isSample=draft.every(s=>s&&s.source&&s.source.kind==='example');}
+function baseName(n){return XLSX_READER.plainName(n);}
+document.querySelectorAll('dialog[closedby=any]').forEach(lightDismiss);
+
+// What is attached. A workbook gives a sheet for each of its worksheets. The same file picked again changes nothing, and
+// another sheet of a name already here is "orders (2)": two of one name could not be told apart. Sheets a question
+// could not read together are refused here, in words, and not once the question is asked.
+function attach(sheets){
+  const next=SHEETS.slice(), held=SHEETS;
+  for(const sheet of sheets){
+    if(held.some(h=>(h.filename||h.name)===(sheet.filename||sheet.name)&&h.data===sheet.data))continue;
+    let name=sheet.name;
+    for(let n=2;next.some(h=>h.name.toLowerCase()===name.toLowerCase());n++)name=sheet.name+' ('+n+')';
+    next.push(name===sheet.name?sheet:{...sheet,name});
+  }
+  const reason=XLSX_READER.overLimit(next);
+  if(reason)throw new Error(reason);
+  SHEETS=next;
+}
+// Files are read one lot after another, each a chip with its name until it is read, and each refused one is named with
+// the reason. A second lot picked while the first was read threw the first away, and one refused file kept the good
+// ones beside it off the page and Ask locked until all were picked again (2026-12-24).
+let READING=[], READ=Promise.resolve(), REFUSED=0;
+function refuse(name,error){
+  REFUSED++;
+  const reason='“'+name+'” was not attached: '+String((error&&error.message)||error).replace(/\.$/,'')+'.';
+  say([$('err').textContent,reason].filter(Boolean).join(' '));
+}
+function attachFiles(files){
+  const lot=[...files]; if(!lot.length)return;
+  if(!READING.length)say('');
+  leaveDemo();READING.push(...lot);renderChips();
+  READ=READ.then(async()=>{
+    await RESTORED;leaveDemo();
+    for(const file of lot){
+      let sheets=null,refused=null;
+      try{sheets=await XLSX_READER.readFile(file);attach(sheets);}catch(error){refused=error;}
+      READING.splice(READING.indexOf(file),1);renderChips();
+      if(refused)refuse(file.name,refused);
     }
+    syncPicked();
+  });
+}
+// Back from the Google Sheets picker, or from signing in: the sheets that were attached, the picked one beside them, and
+// the question. They may wait in IndexedDB (SHEET_HANDOFF), so this finishes after load. A picked Google Sheet took the
+// place of the files attached before it, and turning back at Google's page brought the demo back (2026-12-24).
+const RESTORED=(async()=>{
+  let draft=null, picked=[];
+  try{
+    draft=await SHEET_HANDOFF.get(SS.HOME_DRAFT); picked=await SHEET_HANDOFF.get(SS.PENDING_SHEETS)||[];
+    await SHEET_HANDOFF.clear(SS.HOME_DRAFT); await SHEET_HANDOFF.clear(SS.PENDING_SHEETS);
+    const q=sessionStorage.getItem(SS.PENDING_Q); if(q!=null){ $('q').value=q; sessionStorage.removeItem(SS.PENDING_Q); }
   }catch(_){}
-  try{ const pq=sessionStorage.getItem(SS.PENDING_Q); if(pq!=null){ $('q').value=pq; sessionStorage.removeItem(SS.PENDING_Q); } }catch(_){}
+  if(draft){SHEETS=draft;isSample=draft.length>0&&draft.every(s=>s&&s.source&&s.source.kind==='example');}
+  if(picked.length)leaveDemo();
+  if(picked.length)try{attach(picked);}catch(error){refuse(picked[0].name,error);}
   renderChips();
 })();
-function baseName(n){return (n||'').replace(/\.(csv|tsv|txt|xlsx|xlsm|xls)$/i,'');}
 // Picked sheets go to a conversation at once when the person is signed in (syncSheets), so the engine prepares them
 // while the question is typed: the 2 MB file's first question waited 70 to 147 s on its preparation, begun only at
 // Ask (production, 2026-12-01 to 12-07). Ask keeps that conversation while its sheets are the ones sent.
@@ -239,85 +298,102 @@ async function syncedConversation(valid){
   if(!EARLY_SYNC||valid.length!==SHEETS.length)return null;
   try{const sent=await EARLY_SYNC;return sent&&sent.fingerprint===await sheetsFingerprint()?sent:null;}catch(_){return null;}
 }
-function addSheet(name,data,kind){if(isSample){SHEETS=[];isSample=false;clearDemoQuestion();}SHEETS.push({name:name,data:data,source:{kind:kind||'csv'}});}
-$('file').addEventListener('change',async function(e){     // CSV/TSV read as text; .xlsx/.xls parsed client-side -> ONE table per worksheet (FK-joinable like multi-CSV)
-  const files=[...e.target.files]; if(!files.length)return;
-  const batch=++UPLOAD_BATCH, pending=[];
-  UPLOAD_PENDING=true; UPLOAD_ERROR='';
-  const ask=document.querySelector('#f button[type=submit]'); ask.disabled=true;
-  $('err').textContent='';
-  try{
-    for(const f of files){
-      if(/\.(xlsx|xlsm|xls)$/i.test(f.name)){
-        const used=await XLSX_READER.readWorkbook(f), left=used.leftOut||[];
-        if(!used.length)throw new Error(left.length?'Sheet "'+left[0].name+'": '+left[0].reason+'.':'“'+f.name+'” has no sheet with a header and a data row.');
-        const note=XLSX_READER.leftOutNote(left);
-        used.forEach((x,at)=>pending.push({name:used.length>1?x.name:baseName(f.name),data:x.csv,filename:f.name,import:x.import,source:{kind:'excel',warnings:[...(at===0&&note?[note]:[]),...(x.import?.warnings||[])].map(warning=>warning.slice(0,4096))}}));
-      }else{
-        const data=await XLSX_READER.readText(f);
-        if(!parseCSV(data).rows.length)throw new Error('“'+f.name+'” has no data rows.');
-        pending.push({name:baseName(f.name),data,filename:f.name,source:{kind:'csv'}});
-      }
-    }
-    if(batch!==UPLOAD_BATCH)return;
-    const next=(isSample?[]:SHEETS).concat(pending);
-    if(next.length>UPLOAD_LIMITS.sheets)throw new Error('Attach at most 8 tables.');
-    if(next.reduce((n,s)=>n+s.data.length,0)>UPLOAD_LIMITS.totalChars)throw new Error('The combined tables are too large.');
-    if(isSample)clearDemoQuestion();
-    SHEETS=next; isSample=false; renderChips(); syncPicked();
-  }catch(err){
-    if(batch!==UPLOAD_BATCH)return;
-    UPLOAD_ERROR='Upload failed: '+((err&&err.message)||err)+' Choose files again to continue.';
-    $('err').textContent=UPLOAD_ERROR;
-  }finally{
-    if(batch===UPLOAD_BATCH){UPLOAD_PENDING=false;ask.disabled=!!UPLOAD_ERROR;e.target.value='';}
-  }
+$('file').addEventListener('change',event=>{attachFiles(event.target.files);event.target.value='';});
+// Files dropped anywhere on the page are attached.
+for(const type of ['dragenter','dragover','dragleave','drop'])document.addEventListener(type,event=>{
+  if(!event.dataTransfer||![...event.dataTransfer.types].includes('Files'))return;
+  event.preventDefault();
+  $('pc').classList.toggle('drag',type==='dragleave'?!!event.relatedTarget:type!=='drop');
+  if(type==='drop')attachFiles(event.dataTransfer.files);
 });
-$('q').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('f').requestSubmit();}});  // Enter sends, Shift+Enter newline
-$('f').addEventListener('submit',async function(e){
-  e.preventDefault();
+
+// ---- signing in, and asking. The send button turns while the page waits, and its line says for what.
+let ASKING=false;
+function asking(on,waitingFor=''){
+  ASKING=on;$('send').setAttribute('aria-busy',on?'true':'false');$('morex').hidden=on;$('asking').textContent=waitingFor;
+}
+// Signed in (true), or on the way to Google (false); an error says in words why neither.
+async function signIn(asked=true){
+  try{return await (await signInCode())(asked);}
+  catch(error){throw new Error(signInFailure(error));}
+}
+async function openAnswer(){                                   // ALL sheets -> /reason, where the question is asked
+  try{ await SHEET_HANDOFF.clear(SS.HOME_DRAFT);[SS.PENDING_Q,SS.AUTH_ACTION].forEach(k=>sessionStorage.removeItem(k)); }catch(_){}
+  location.href='/reason'+executionQuery();
+}
+async function ask(){
+  const refused=REFUSED;
+  if(READING.length)asking(true,'Reading your files…');
   await RESTORED;                                            // a picked or drafted sheet, not the demo
-  if(UPLOAD_PENDING||UPLOAD_ERROR){$('err').textContent=UPLOAD_ERROR||'Wait for the upload to finish.';return;}
-  const q=$('q').value.trim();
-  if(isSample){ try{ await DEMO_LOAD; }catch(_){} }        // a fast Ask must not race the demo fetch
-  if(UPLOAD_PENDING||UPLOAD_ERROR)return;
-  const valid=SHEETS.filter(sheetHasRows);
-  if(!valid.length){$('err').textContent='Attach at least one CSV or Excel file with a header row and a data row.';return;}
-  if(!q){$('err').textContent='Type a question about your table.';return;}
+  while(READING.length)await READ;
+  if(REFUSED!==refused)return false;                         // the question was asked of that file too: its reason is on the page
+  if(isSample)await DEMO_LOAD;                               // a fast Ask must not race the demo fetch
+  const q=$('q').value.trim(), valid=SHEETS.filter(sheetHasRows);
+  if(!valid.length)throw new Error('Attach a spreadsheet with a header row and a row of data first.');
+  if(!q){$('q').focus();throw new Error('Type a question about your spreadsheet.');}
+  if(EARLY_SYNC)asking(true,'Sending your sheets…');
   const synced=await syncedConversation(valid);
-  try{                          // ALL sheets -> /reason (view-stacking composition; delegates plain/world queries to the world path)
+  try{
     await SHEET_HANDOFF.put(SS.TABLES,valid);
     await SHEET_HANDOFF.put(SS.HOME_DRAFT,valid);
-  }catch(_){
-    // Never continue without them: the analysis page would answer its demo tables instead (2026-10-05).
-    $('err').textContent='This browser could not hold the attached sheets for the analysis. Try again in a regular (not private) window.';
-    return;
-  }
-  try{
-    sessionStorage.setItem(SS.Q,q);
-    // A query from home starts a NEW conversation: clear ALL conversation-scoped state, exactly like
-    // newConversation() does. Leaving pr_orch_history behind leaked every prior conversation's transcript
+    // A question from home starts a new chat. Leaving pr_orch_history behind leaked every prior conversation's transcript
     // into the new one's /chat body until it crossed the server's history cap -> 413 on every submit.
-    ['pr_conversation_id','pr_orch_history','pr_conv_state'].forEach(k=>sessionStorage.removeItem(k));
+    CHAT_KEYS.forEach(k=>sessionStorage.removeItem(k));
     if(synced)sessionStorage.setItem('pr_conversation_id',synced.conversation_id);   // the sheets sent when picked
-    sessionStorage.setItem(SS.PENDING_Q,q);
-    sessionStorage.setItem(SS.ENTRY_ROUTE,location.pathname||'/');
-  }catch(_){}
-  await window.requireHomeAuthAction('ask');                       // signed out -> Google -> resume this exact draft
+    for(const [key,value] of [[SS.Q,q],[SS.PENDING_Q,q],[SS.ENTRY_ROUTE,location.pathname||'/'],[SS.AUTH_ACTION,'ask']])sessionStorage.setItem(key,value);
+  }catch(error){
+    // Never continue without them: the analysis page would answer its demo tables instead (2026-10-05).
+    throw new Error(error&&error.name==='SecurityError'?signInFailure(error)
+      :'This browser could not hold the attached sheets for the analysis. Try again in a regular (not private) window.');
+  }
+  if(!window.__uid)asking(true,'Signing you in…');           // signed out -> Google -> this exact question goes on
+  // A sign-in that failed says why, and the person asks again: a reload would have asked by itself, as whoever had signed in.
+  try{if(await signIn())await openAnswer();}
+  catch(error){try{sessionStorage.removeItem(SS.AUTH_ACTION);}catch(_){}throw error;}
+  return true;
+}
+$('f').addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(ASKING)return;
+  if(!READING.length)say('');
+  asking(true);
+  let leaving=false;
+  try{leaving=await ask();}catch(error){say(error.message);}
+  if(!leaving)asking(false);
 });
+$('q').addEventListener('keydown',event=>{if(PrereasonerTurnRenderer.sendsQuestion(event)){event.preventDefault();$('f').requestSubmit();}});   // Shift+Enter: a new line
+function loginButton(on){$('loginbtn').disabled=on;$('loginbtn').textContent=on?'Signing in…':'Login';}
+$('loginbtn').addEventListener('click',async()=>{
+  say('');loginButton(true);
+  try{await signIn();}catch(error){say(error.message);}
+  loginButton(false);
+});
+// Back from Google's page, the browser shows this page as it was left: waiting.
+window.addEventListener('pageshow',event=>{
+  if(!event.persisted)return;
+  loginButton(false);asking(false);
+  try{sessionStorage.removeItem(SS.AUTH_ACTION);}catch(_){}
+});
+
 // Data-source entry: the button is a bare "+" everywhere. On "/" it opens the source menu
 // (Google Sheets / Excel / CSV); on the /sheets, /excel and /csv single-source landings it
 // triggers that source directly, no menu. One addSource() owns every path.
 async function addSource(kind){
   if(kind==='sheets'){
-    try{ sessionStorage.setItem(SS.PENDING_Q,$('q').value);              // preserve the typed prompt across auth + picker
-         sessionStorage.setItem(SS.ENTRY_ROUTE,location.pathname||'/');
-         await SHEET_HANDOFF.put(SS.HOME_DRAFT,SHEETS); }catch(_){}
-    window.requireHomeAuthAction('google-sheets');             // / and /sheets both authenticate at the Google source choice
+    // The Picker owns the one Google redirect for Sheets because it must request drive.file as well as establish the
+    // app session: going there now avoids two sign-ins in a row. The attached files and the question wait here.
+    while(READING.length)await READ;
+    try{
+      if($('q').value!==DEMO_Q)sessionStorage.setItem(SS.PENDING_Q,$('q').value);
+      sessionStorage.setItem(SS.ENTRY_ROUTE,location.pathname||'/');
+      sessionStorage.setItem(SS.RETURN_TO,location.pathname+executionQuery(location.search));
+      await SHEET_HANDOFF.put(SS.HOME_DRAFT,SHEETS);
+    }catch(error){ say(signInFailure(error)); return; }
+    location.href='/picker'+executionQuery();
   } else {
     $('file').setAttribute('accept', kind==='excel'
       ? '.xlsx,.xlsm,.xls,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-      : '.csv,.tsv,.txt,text/csv,text/plain');
+      : '.csv,.tsv,.tab,.txt,text/csv,text/plain');
     $('file').click();
   }
 }
@@ -340,107 +416,32 @@ if(MODE){
   $('hd').textContent=cfg.h1;
   $('q').setAttribute('placeholder',cfg.ph);
   addbtn.setAttribute('aria-label',cfg.lbl); addbtn.setAttribute('title',cfg.lbl);
-  addbtn.removeAttribute('aria-haspopup'); addbtn.removeAttribute('aria-expanded');
+  addbtn.removeAttribute('aria-controls'); addbtn.removeAttribute('aria-expanded');
   addbtn.onclick=function(){addSource(cfg.src);};
 }else{
-  const closeAddMenu=()=>{addmenu.classList.remove('open');addbtn.setAttribute('aria-expanded','false');};
-  addbtn.onclick=function(e){e.stopPropagation();const o=addmenu.classList.toggle('open');addbtn.setAttribute('aria-expanded',o?'true':'false');};
-  document.addEventListener('click',closeAddMenu);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAddMenu();});
-  addmenu.onclick=function(e){e.stopPropagation();};
-  [...addmenu.querySelectorAll('button')].forEach(b=>b.onclick=function(){
-    closeAddMenu();
-    addSource(b.dataset.add);
-  });
+  menuButton(addbtn,addmenu);
+  addmenu.addEventListener('click',event=>{const item=event.target.closest('button');if(item)addSource(item.dataset.add);});
 }
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('examples').getAttribute('aria-hidden')==='false')closeExamples();else if($('preview').getAttribute('aria-hidden')==='false')closePreview();});
 try{ fetch(API_BASE+'/api/reason',{method:'GET',cache:'no-store'}).catch(()=>{}); }catch(_){}   // home -> /reason: pre-warm that backend
 </script>
-<script type="module">
-import { auth, ensureSignedIn, restoredUser, signOutUser } from '/lib/firebase-init.js';
-const login=document.getElementById('loginbtn');
-const homeMenu=document.getElementById('homemenubtn'), homeBack=document.getElementById('homeback');
-const homeRail=document.getElementById('homerail'), homeMedia=window.matchMedia('(max-width: 900px)');
-function setHomeDrawer(open){
-  open=!!open;
-  const returnFocus=!open&&homeRail.contains(document.activeElement);
-  document.body.classList.toggle('home-nav-open',open);
-  document.body.classList.toggle('homeopen',open&&homeMedia.matches);
-  homeBack.classList.toggle('open',open&&homeMedia.matches); homeBack.setAttribute('aria-hidden',open?'false':'true');
-  homeMenu.setAttribute('aria-expanded',open?'true':'false');
-  const concealed=!open; homeRail.inert=concealed;
-  homeRail.setAttribute('aria-hidden',concealed?'true':'false');
-  if(open){ try{ renderDrawer(); }catch(_){} requestAnimationFrame(()=>document.getElementById('homeclose').focus()); }
-  else if(returnFocus)homeMenu.focus();
+<script type=module onerror="signInBlocked()">
+import { ensureSignedIn, restoredUser } from '/lib/firebase-init.js';
+import { showAccount } from '/lib/account.js';
+function showSignedIn(){                                      // the person's chats and account, in place of Login
+  showAccount();
+  $('loginbtn').hidden=true;$('menubtn').hidden=false;$('drawer').hidden=false;document.body.classList.add('signed-in');
+  bindConversationList();setDrawer(false);
 }
-homeMenu.addEventListener('click',()=>setHomeDrawer(!document.body.classList.contains('home-nav-open')));
-homeBack.addEventListener('click',()=>setHomeDrawer(false));
-document.getElementById('homeclose').addEventListener('click',()=>setHomeDrawer(false));
-document.addEventListener('keydown',event=>{ if(event.key==='Escape'){closeAccount();setHomeDrawer(false);} });
-homeMedia.addEventListener('change',()=>setHomeDrawer(false));
-const accountWrap=document.getElementById('accountwrap'),accountBtn=document.getElementById('accountbtn'),accountMenu=document.getElementById('accountmenu');
-function closeAccount(){accountMenu.classList.remove('open');accountBtn.setAttribute('aria-expanded','false');}
-accountBtn.addEventListener('click',event=>{event.stopPropagation();const open=accountMenu.classList.toggle('open');accountBtn.setAttribute('aria-expanded',open?'true':'false');});
-document.addEventListener('click',closeAccount);
-document.getElementById('signoutbtn').addEventListener('click',async()=>{await forgetInputEdits();await signOutUser();location.reload();});
-// Signed in: the rail IS the signed-in state, so the badge is redundant — drop it and show
-// the user's conversations instead. Rendering reuses the /reason drawer's list.
-function showSignedIn(user){
-  login.hidden=true;
-  const rail=document.getElementById('homerail'); if(!rail) return;
-  rail.hidden=false; homeMenu.hidden=false; accountWrap.hidden=!user; document.body.classList.add('hasrail','signed-in'); setHomeDrawer(false);
-  document.getElementById('railnew').onclick=()=>{ try{ newConversation(); }catch(_){ location.href='/'; } };
-  try{ bindConversationList(); }catch(_){}
-  // The rail foots with WHO is signed in. Built with the DOM API, never interpolated
-  // markup: the display name and email come from the identity provider.
-  const box=document.getElementById('railuser'); if(!box||!user) return;
-  const name=(user.displayName||'').trim()||(user.email||'').trim(); if(!name) return;
-  box.textContent='';
-  const av=document.createElement('span'); av.className='railav';
-  av.textContent=name.slice(0,1).toUpperCase();
-  const who=document.createElement('span'); who.className='railwho';
-  who.textContent=name; who.title=(user.email||name);
-  box.append(av,who); box.hidden=false;
-  accountBtn.textContent=name.slice(0,1).toUpperCase();
-  const identity=document.getElementById('accountidentity'); identity.textContent='';
-  const strong=document.createElement('strong');strong.textContent=name;
-  const email=document.createElement('span');email.textContent=user.email||'';
-  identity.append(strong,email);
+signInReady(async asked=>{const uid=await ensureSignedIn({asked});if(uid)showSignedIn();return !!uid;});
+// Back from Google, the question that was asked goes on, once: kept until it had worked, it sent every later visit of
+// somebody who turned back at Google's page to that page again (2026-12-24).
+let resumed=false;
+try{resumed=sessionStorage.getItem(SS.AUTH_ACTION)==='ask';sessionStorage.removeItem(SS.AUTH_ACTION);}catch(_){}
+if(resumed){
+  asking(true,'Signing you in…');
+  try{if(await signIn(false))await openAnswer();}
+  catch(error){asking(false);say(error.message);}
+}else{
+  try{const user=await restoredUser();if(user){showSignedIn();await RESTORED;syncPicked();}}catch(_){}
 }
-async function completeAction(action){
-  sessionStorage.removeItem(SS.AUTH_ACTION);
-  if(action==='ask'){
-    try{ await SHEET_HANDOFF.clear(SS.HOME_DRAFT); }catch(_){}
-    sessionStorage.removeItem(SS.PENDING_Q);
-    location.href='reason'+executionQuery(); return;
-  }
-  if(action==='google-sheets'){
-    sessionStorage.setItem(SS.PENDING_Q,document.getElementById('q').value);
-    sessionStorage.setItem(SS.RETURN_TO,location.pathname+executionQuery(location.search));
-    location.href='picker'+executionQuery();
-  }
-}
-async function requireHomeAuthAction(action){
-  try{sessionStorage.setItem(SS.AUTH_ACTION,action);}catch(_){}
-  // The Picker owns the one Google redirect for Sheets because it must request drive.file as
-  // well as establish the app session. Routing there now avoids two consecutive sign-ins.
-  if(action==='google-sheets'){await completeAction(action);return true;}
-  try{
-    const uid=await ensureSignedIn();
-    if(!uid)return false;
-    showSignedIn(auth.currentUser); await completeAction(action); return true;
-  }catch(error){
-    document.getElementById('err').textContent=(error&&error.message)||'Sign-in failed. Please try again.';
-    return false;
-  }
-}
-window.requireHomeAuthAction=requireHomeAuthAction;
-const pendingAction=sessionStorage.getItem(SS.AUTH_ACTION);
-if(pendingAction==='ask'||pendingAction==='google-sheets') await requireHomeAuthAction(pendingAction);
-else try{const user=await restoredUser();if(user){showSignedIn(user);await RESTORED;syncPicked();}}catch(_){}
-login.addEventListener('click',async()=>{
-  login.disabled=true;login.textContent='Signing in…';
-  try{if(await ensureSignedIn())showSignedIn(auth.currentUser);else{login.disabled=false;login.textContent='Login';}}
-  catch(error){login.disabled=false;login.textContent='Login';document.getElementById('err').textContent=(error&&error.message)||'Sign-in failed. Please try again.';}
-});
 </script></body></html>

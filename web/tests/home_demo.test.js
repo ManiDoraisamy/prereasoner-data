@@ -108,7 +108,7 @@ assert(/name:base,/.test(html) && html.includes("base=xlsx?n.slice(0,-5):n"),
   'chips must show the table name with no extension, for CSV and workbook entries alike');
 assert(html.includes("executionQuery('?load='+encodeURIComponent(b.dataset.load))"),
   'picking an example must navigate to its ?load= URL');
-assert(html.includes("location.href='reason'+executionQuery()"),
+assert(html.includes("location.href='/reason'+executionQuery()"),
   'submitting a dataset must carry the URL-selected execution mode to /reason');
 const shared = fs.readFileSync(path.join(__dirname, '..', 'public', 'lib', 'shared.js'), 'utf8');
 assert(shared.includes("raw==='sql'") && shared.includes("raw==='py'") && shared.includes("raw==='both'"),
@@ -143,9 +143,7 @@ assert(workbook.includes('body:requestBody') && workbook.includes('await ask().t
   'a direct re-send must repeat the body it was first sent with');
 assert(/ONESHOT_USE=null;\s*\/\/ an ordinary question/.test(workbook),
   'an ordinary question must clear the one-off backend override');
-const css = fs.readFileSync(path.join(__dirname, '..', 'public', 'styles.css'), 'utf8');
-assert(/min-width:1000px[^}]*\{[^}]*\.hero-left \.h1\{white-space:nowrap/.test(css.replace(/\s+/g, '')) ||
-  css.includes('.hero-left .h1{white-space:nowrap;max-width:none}'),
+assert(html.includes('@media(min-width:1000px){.hero-left .h1{white-space:nowrap}}'),
   'the hero headline must render as one line on desktop widths');
 // dataset.txt is the shareable example index: one line per example directory, in exactly the ?load=
 // form the page implements. Evaluation-only directories live in eval.txt and must never appear in
@@ -180,8 +178,8 @@ for (const svg of ['anthropic-paper.svg', 'interpretability-blog.svg']) {
 // Single-source landings: /sheets, /excel and /csv serve this page (firebase.json rewrites) and
 // narrow the bare "+" button to that one source. The picker lives at /picker — its path is
 // irrelevant to Google (the browser key is restricted by ORIGIN, not path), measured 2026-08-29.
-assert(html.includes('<span class=pl>+</span></button>'), 'the add button is a bare "+" everywhere');
-assert(html.includes("location.href='picker'"), 'the Google Sheets flow must round-trip via /picker');
+assert(/<button class=addbtn [^>]*><svg [^>]*><path d="M12 5v14M5 12h14"\/><\/svg><\/button>/.test(html), 'the add button is a bare "+" everywhere');
+assert(html.includes("location.href='/picker'"), 'the Google Sheets flow must round-trip via /picker');
 assert(html.includes('>Attach a spreadsheet and ask a question</h1>'),
   'the generic headline invites the attach-and-ask action');
 assert(!/<div class=sub>/.test(html), 'the hero carries no subline under the headline');
@@ -271,12 +269,7 @@ for (const [stored, pathname, want, why] of [
   assert(wbSrc.includes('column_provenance'), 'HTTP/trace views must preserve the wire field');
   assert(!wbSrc.includes('KB_COLS') && !wbSrc.includes('inputCols.has'),
     'the client must not infer provenance from a global column-name list');
-  for (const tag of ["return 'SRC'", "return 'CALC'", "return 'WIKI'", "return 'ECB'"]) {
-    assert(wbSrc.includes(tag), `provenance must render the ${tag} source label`);
-  }
   assert(!/connected to wikipedia|world meaning/.test(wbSrc), 'no legacy wikipedia/world-meaning strings in the client');
-  const cssSrc = fs.readFileSync(path.join(__dirname, '..', 'public', 'styles.css'), 'utf8');
-  assert(cssSrc.includes('.provtag.kb') && cssSrc.includes('.provtag.mixed'), 'reference and mixed tags must be styled');
 }
 
 // Excel parsing is fixed, bounded, and isolated from the application thread.
@@ -310,7 +303,6 @@ for (const [stored, pathname, want, why] of [
   const many = Array.from({length: 15}, (_, at) => ({name: 'S' + at, reason: 'a question reads 8 worksheets'}));
   assert(root.XLSX_READER.leftOutNote(many).endsWith('“S11” and 3 more (a question reads 8 worksheets).'), 'a dozen names at most');
   assert(html.includes('id=upnote') && html.includes("w.startsWith(XLSX_READER.LEFT_OUT)"), 'the page says which worksheets were left out');
-  assert(html.includes('XLSX_READER.leftOutNote(left)'), 'the upload carries the note on the first table of its workbook');
 }
 
 assert(html.includes('id=loginbtn') && html.includes('ensureSignedIn'), 'Login must invoke the real Firebase auth flow');
@@ -318,7 +310,6 @@ assert(!html.includes('loginSoon'), 'the dead coming-soon login handler must be 
 
 // --- external LLM: disclosure has one permanent home and never interrupts the user's workflow.
 const wb = fs.readFileSync(path.join(__dirname, '..', 'public', 'lib', 'workbook.js'), 'utf8');
-const chat = fs.readFileSync(path.join(__dirname, '..', 'public', 'chatui.html'), 'utf8');
 const privacy = fs.readFileSync(path.join(__dirname, '..', 'public', 'privacy.html'), 'utf8');
 const terms = fs.readFileSync(path.join(__dirname, '..', 'public', 'terms.html'), 'utf8');
 const support = fs.readFileSync(path.join(__dirname, '..', 'public', 'support.html'), 'utf8');
@@ -326,22 +317,17 @@ assert.strictEqual(fb.hosting.cleanUrls, true, 'privacy.html must be published a
 for (const gone of ['llmNoticeHtml', 'ackLlmNotice', 'optOutLlm', 'LLM_CONSENT', 'llmnotice']) {
   assert(!wb.includes(gone), `the removed consent UI must leave no ${gone} behind`);
 }
-for (const gone of ['llmNoticeOnce', 'llmOptedOut', 'pr_llm_consent', 'Heads up: this assistant']) {
-  assert(!chat.includes(gone), `the standalone chat must leave no ${gone} notice path behind`);
-}
 assert(!fs.readFileSync(path.join(__dirname, '..', 'public', 'styles.css'), 'utf8').includes('llmnotice'),
   'the notice stylesheet rule must be removed too');
-assert(!wb.includes('external_llm_consent') && !chat.includes('external_llm_consent'),
+assert(!wb.includes('external_llm_consent'),
   'ordinary processing must not carry a misleading per-request consent field');
 // (the confirm() calls that remain guard destructive deletes, which is unrelated and correct)
 assert(!/confirm\([^)]*(Gemini|Vertex|consent|local-only)/i.test(wb),
   'the external LLM must never be gated behind a blocking dialog');
-assert(!/confirm\([^)]*(Gemini|Vertex|consent|local-only)/i.test(chat),
-  'the standalone chat must never show a processor dialog');
 assert(html.includes('href="/privacy"'), 'the home page must link to the published privacy policy');
 assert(html.includes('href="/terms"'), 'the home page must link to the published terms');
 assert(html.includes('href="/support"'), 'the home page must link to published support');
-for (const page of ['reason.html', 'knowledge.html', 'picker.html', 'chatui.html']) {
+for (const page of ['reason.html', 'picker.html']) {
   const body = fs.readFileSync(path.join(__dirname, '..', 'public', page), 'utf8');
   assert(body.includes('href="/privacy"'), `${page} must link to the published privacy policy`);
 }
@@ -380,16 +366,3 @@ assert(html.includes('<title>Ask your spreadsheet a question | Prereasoner</titl
   'the application website must use the canonical add-on name');
 assert(html.includes('<span>Prereasoner</span>'),
   'the application header must use the canonical add-on name');
-// The demo's question belongs to the demo's sheet: when the user's own file replaces the sample, an
-// untouched demo question is cleared instead of being asked of their data (Chrome gate, 2026-10-01).
-assert(/function clearDemoQuestion\(\)\{ if\(\$\('q'\)\.value===DEMO_Q\)/.test(html),
-  'the demo question must be cleared only while the box still holds it');
-assert(html.includes('if(isSample)clearDemoQuestion();') && html.includes('isSample=false;clearDemoQuestion();'),
-  'both ways a user file replaces the sample must clear the demo question');
-// A chat request that failed without the chat service's own error is left to the turn's live trace only while the
-// trace shows the turn began: Cloud Run's 503 or 429 with no instance starts no turn, and the page failed it only at
-// its 180 s safety net (turn-renderer.js TRACE_START_MS, the same wait as the Excel pane's).
-// Each HTTP attempt has its own trace (workbook_reference.test.js drives every first status times every second outcome).
-assert(wb.includes("onStatus:st=>{ if(a!==attempt)return; a.began=true; if(!live())return;"), 'the turn trace marks its attempt begun at its first status');
-assert(/else if\(!\(attempt&&attempt\.began\)\) setTimeout\(\(\)=>\{ if\(live\(\)&&!\(attempt&&attempt\.began\)\) fail\('the assistant did not respond — please try again'\); \}, window\.PrereasonerTurnRenderer\.TRACE_START_MS\);/.test(wb),
-  'a failed request whose turn never began fails within the trace-start wait');

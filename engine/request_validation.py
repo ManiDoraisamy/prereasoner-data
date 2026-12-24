@@ -105,21 +105,25 @@ def validate_import_metadata(value, *, row_count=None, column_names=None):
 
     Legacy display-only import records have no row map and retain their old
     behavior. Physical addresses require a complete original-sheet row/column map.
+    A sheet the person added a row or a column to in the app has no such map, and
+    keeps the title lines and cell indents it is read by (web/public/lib/workbook.js
+    editedSheet); its column map names the columns the file had, the first ones.
     Optional observed shape is supplied after the canonical CSV parser runs.
     """
     if value is None:
         return None
     if not isinstance(value, dict):
         raise RequestValidationError("table import metadata must be an object")
-    if "sourceRows" not in value:
+    placed = "sourceRows" in value
+    if not placed and "titles" not in value and "indentLevels" not in value:
         return None
-    mapping = value["sourceRows"]
+    mapping = value["sourceRows"] if placed else {"encoding": "ranges", "count": 0, "ranges": []}
     if (not isinstance(mapping, dict) or set(mapping) != {"encoding", "count", "ranges"}
             or mapping["encoding"] != "ranges" or type(mapping["count"]) is not int
             or not 0 <= mapping["count"] <= MAX_UPLOAD_CELLS
             or not isinstance(mapping["ranges"], list) or len(mapping["ranges"]) > MAX_UPLOAD_CELLS):
         raise RequestValidationError("table import row map is invalid")
-    if row_count is not None and mapping["count"] != row_count:
+    if placed and row_count is not None and mapping["count"] != row_count:
         raise RequestValidationError("table import row map does not match its CSV rows")
     offset, last_source = 0, 0
     for run in mapping["ranges"]:
@@ -145,7 +149,7 @@ def validate_import_metadata(value, *, row_count=None, column_names=None):
                    or col_number(b["column"]) > 16384 for b in bindings)
             or len({b["column"] for b in bindings}) != len(bindings)):
         raise RequestValidationError("table import column map is invalid")
-    if column_names is not None and [b["name"] for b in bindings] != list(column_names):
+    if column_names is not None and [b["name"] for b in bindings] != list(column_names)[:None if placed else len(bindings)]:
         raise RequestValidationError("table import column map does not match its CSV columns")
     sheet = value.get("sourceSheet")
     if not isinstance(sheet, str) or not 1 <= len(sheet) <= MAX_TABLE_DISPLAY_NAME_CHARS:
@@ -163,9 +167,10 @@ def validate_import_metadata(value, *, row_count=None, column_names=None):
                 or any(run[1] < top or run[1] + run[2] - 1 > bottom for run in mapping["ranges"])):
             raise RequestValidationError("table import cell lies outside its source range")
     out = {"sourceSheet": sheet, "sourceRange": source_range,
-           "sourceRows": {"encoding": "ranges", "count": mapping["count"],
-                          "ranges": [list(run) for run in mapping["ranges"]]},
            "columnBindings": [{"name": b["name"], "column": b["column"]} for b in bindings]}
+    if placed:
+        out["sourceRows"] = {"encoding": "ranges", "count": mapping["count"],
+                             "ranges": [list(run) for run in mapping["ranges"]]}
     # Preserve only the bounded header fact used by the existing upload preview.
     if "headerRow" in value:
         header = value["headerRow"]
@@ -233,17 +238,40 @@ class RequestValidationError(ValueError):
         return self.message
 
 
+def _table_stem(name: object) -> str:
+    """What an identifier keeps of a display name: "" where it holds no Latin letter, digit or underscore."""
+    stem = _KNOWN_TABLE_EXTENSIONS.sub("", str(name or "").strip())
+    return re.sub(r"[^0-9A-Za-z_]+", "_", stem).strip("_").lower()
+
+
 def canonical_table_name(name: object, index: int = 0) -> str:
     """Return one collision-resistant SQL/planner identifier for a display name."""
-    display = str(name or "").strip()
-    stem = _KNOWN_TABLE_EXTENSIONS.sub("", display)
-    normalized = re.sub(r"[^0-9A-Za-z_]+", "_", stem).strip("_").lower()
-    normalized = normalized or f"t{index}"
+    normalized = _table_stem(name) or f"t{index}"
     if len(normalized.encode("ascii")) <= MAX_TABLE_IDENTIFIER_BYTES:
         return normalized
     digest = hashlib.sha256(normalized.encode("ascii")).hexdigest()[:8]
     prefix = normalized[:MAX_TABLE_IDENTIFIER_BYTES - len(digest) - 1].rstrip("_")
     return f"{prefix}_{digest}"
+
+
+def canonical_table_names(names) -> list[str]:
+    """An identifier apiece for a request's tables, in their order. Tabs whose names differ only in what an identifier
+    does not keep share one ("2024 売上" and "2024 顧客", "Sales (US)" and "Sales - US"): the first by name takes it and
+    each after it the next number no other tab has ("2024", "2024_2"). Such a workbook was refused until 2026-12-24.
+    The names alone decide, never their order: the Sheets sidebar sends the tab in view first, and a tab renamed by
+    where the person stood would be another table to every earlier answer."""
+    by_name = sorted(range(len(names)), key=lambda at: (str(names[at] or "").strip(), at))
+    unnamed = [at for at in by_name if not _table_stem(names[at])]
+    own = [canonical_table_name(name, unnamed.index(at) if at in unnamed else 0) for at, name in enumerate(names)]
+    given: dict[int, str] = {}
+    for at in by_name:
+        identifier, number = own[at], 1
+        while identifier in given.values() or (number > 1 and identifier in own):
+            number += 1
+            suffix = f"_{number}"
+            identifier = own[at][:MAX_TABLE_IDENTIFIER_BYTES - len(suffix)].rstrip("_") + suffix
+        given[at] = identifier
+    return [given[at] for at in range(len(names))]
 
 
 def _optional_id(req: dict, name: str, *, conversation: bool = False) -> str | None:
@@ -270,8 +298,7 @@ def validate_tables(value, *, allow_single: bool = False) -> list[dict]:
     if len(value) > MAX_TABLES:
         raise RequestValidationError(f"tables must contain at most {MAX_TABLES} items", 413)
 
-    tables = []
-    identifiers: dict[str, str] = {}
+    tables, names = [], []
     total_chars = 0
     for index, table in enumerate(value):
         if not isinstance(table, dict):
@@ -290,14 +317,8 @@ def validate_tables(value, *, allow_single: bool = False) -> list[dict]:
         total_chars += len(data)
         if total_chars > MAX_TABLE_TOTAL_CHARS:
             raise RequestValidationError("uploaded tables are too large", 413)
-        identifier = canonical_table_name(display_name, index)
-        previous = identifiers.get(identifier)
-        if previous is not None:
-            raise RequestValidationError(
-                f"table names {previous!r} and {display_name!r} resolve to the same identifier"
-            )
-        identifiers[identifier] = display_name
-        normalized = {"name": identifier, "data": data}
+        names.append(display_name)
+        normalized = {"name": display_name, "data": data}
         source = table.get("source")
         if source is not None:
             normalized["source"] = validate_source(source)
@@ -305,7 +326,25 @@ def validate_tables(value, *, allow_single: bool = False) -> list[dict]:
         if imported is not None:
             normalized["import"] = imported
         tables.append(normalized)
+    for table, identifier in zip(tables, canonical_table_names(names)):
+        table["name"] = identifier
     return tables
+
+
+def table_in_view(tables, tab: str | None) -> str | None:
+    """The table of the tab a client has in view (validate_active_sheet), among a request's tables: the first whose
+    import record names that tab (its ``sourceSheet``); of tables sent with no record, the one the tab's name gives
+    (canonical_table_name); else None. By its name alone a tab named in no Latin letter was always "t0", so another
+    tab was read as the one in view (2026-12-24). The spaces at the ends of a tab's name do not count: the request's
+    word is read without them, and its record keeps them."""
+    tab = (tab or "").strip()
+    if not tab:
+        return None
+    for table in tables:
+        if (table["import"]["sourceSheet"].strip() == tab if table.get("import")
+                else table["name"] == canonical_table_name(tab)):
+            return table["name"]
+    return None
 
 
 def upload_shape_error(shapes) -> str | None:
@@ -390,8 +429,8 @@ def validate_base_hash(req: dict) -> str | None:
 
 
 def validate_active_sheet(req: dict) -> str | None:
-    """The name of the tab the person has open, from a client that has tabs: the own-data path's records name it
-    (engine/prepared.py RequestDatabase.active_sheet)."""
+    """The name of the tab the person has open, from a client that has tabs: the own-data path's records name its table
+    (table_in_view; engine/prepared.py RequestDatabase.active_sheet)."""
     value = req.get("active_sheet")
     if value in (None, ""):
         return None

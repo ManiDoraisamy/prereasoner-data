@@ -20,6 +20,7 @@ from engine.request_validation import (
     MAX_UPLOAD_CELLS,
     RequestValidationError,
     canonical_table_name,
+    canonical_table_names,
     upload_shape_error,
     validate_tables,
     validate_chat_request,
@@ -307,6 +308,60 @@ def test_a_web_chat_turn_is_kept_as_it_settles_before_its_reply_leaves():
             assert ask(turnKey=key)[1][0][2]["status"] == "failed"
     finally:
         httpd.shutdown()
+
+
+def test_a_refusal_made_before_the_body_is_read_reaches_its_caller():
+    """A refusal sent before the request's body was read was lost with its connection, which a close over unread bytes
+    resets (production, 2026-12-24): an 8 MB sheet uploaded on a sign-in that had run out got an empty 502 or 503 in
+    place of "sign in required", and an API request of 12 KB with a mistyped key an empty 502. Both services read the
+    rest of the body before they answer (engine/request_limits.py RequestBody), whatever refused it."""
+    import http.client
+    import json
+    import threading
+    from http.server import ThreadingHTTPServer
+
+    from engine import auth
+    from engine import server as engine_server
+    from orchestrator import server as chat_server
+
+    large = bytes(engine_server.MAX_BODY)               # the largest upload taken: more than a connection holds unread
+    past = bytes(engine_server.MAX_BODY + 1)
+    unsigned, signed = (None, None), ("tester", "uid")
+    refusals = [
+        (engine_server, "/api/conversation/sync", "gzip", unsigned, large, 401, "sign in required"),
+        (engine_server, "/api/conversation/sync", "gzip", signed, large, 400, "invalid gzip body"),
+        (engine_server, "/api/reason", "br", signed, large, 415, "unsupported content encoding"),
+        (engine_server, "/api/reason", None, signed, past, 413, "payload too large"),
+        (engine_server, "/api/nothing", None, signed, large, 404, "POST /api/reason"),
+        (chat_server, "/chat", "br", signed, large, 415, "unsupported content encoding"),
+        (chat_server, "/chat", None, signed, past, 413, "payload too large"),
+        (chat_server, "/chat/suggestions", None, unsigned, large, 401, "sign in required"),
+        (chat_server, "/v1/chat/completions", None, unsigned, large, 401, "a valid API key is required"),
+        (chat_server, "/nothing", None, signed, large, 404, "POST /chat"),
+    ]
+    lost = []
+    for module, path, encoding, principal, body, status, word in refusals:
+        httpd = ThreadingHTTPServer(("127.0.0.1", 0), module.H)
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        connection = http.client.HTTPConnection("127.0.0.1", httpd.server_port, timeout=30)
+        try:
+            with patch.object(engine_server, "_verify_principal", lambda _token: principal), \
+                    patch.object(auth, "verified_identity", lambda _token: principal), \
+                    patch.object(auth, "auth_test_sub", lambda: None):
+                connection.request("POST", path, body=body, headers={
+                    "Content-Type": "application/json", "Authorization": "Bearer run-out",
+                    **({"Content-Encoding": encoding} if encoding else {})})
+                response = connection.getresponse()
+                answer = response.read().decode("utf-8")
+            if response.status != status or word not in json.dumps(json.loads(answer)):
+                lost.append((path, encoding, response.status, answer[:80]))
+        except OSError as exc:                                     # the connection was reset under the answer
+            lost.append((path, encoding, type(exc).__name__))
+        finally:
+            connection.close()
+            httpd.shutdown()
+            httpd.server_close()
+    assert not lost, lost
 
 
 def test_a_chat_on_a_deleted_conversation_answers_404_not_500():
@@ -707,6 +762,10 @@ def test_a_long_conversation_keeps_its_most_recent_history_window():
 
 
 def test_table_names_are_canonical_bounded_and_unique_at_every_boundary():
+    """An identifier apiece for a workbook's tabs, whatever their names. Two that keep the same letters and digits
+    ("2024 売上" and "2024 顧客", "Sales (US)" and "Sales - US", a file and a sheet of one name) shared one, and every
+    question on the workbook was refused (2026-12-24). The names decide and never their order, which the Sheets
+    sidebar changes with the tab in view."""
     long_name = "Quarterly Revenue " * 20
     canonical = canonical_table_name(long_name)
     assert len(canonical.encode("ascii")) <= MAX_TABLE_IDENTIFIER_BYTES
@@ -714,22 +773,47 @@ def test_table_names_are_canonical_bounded_and_unique_at_every_boundary():
     assert canonical_table_name("Sales.csv") == "sales"
     assert canonical_table_name("***", 3) == "t3"
 
-    duplicate = {
-        "question": "total amount",
-        "tables": [
-            {"name": "Sales.csv", "data": "amount\n1"},
-            {"name": "sales", "data": "amount\n2"},
-        ],
-    }
-    for validate, request in (
-        (validate_reason_request, duplicate),
-        (validate_chat_request, {"message": "total amount", "tables": duplicate["tables"]}),
+    for named, identifiers in (
+        (["2024 売上", "2024 顧客"], ["2024", "2024_2"]),
+        (["Sales (US)", "Sales - US", "Sales US 2"], ["sales_us", "sales_us_3", "sales_us_2"]),   # a tab's own is no other's
+        (["Sales.csv", "sales", "SALES.xlsx"], ["sales_2", "sales_3", "sales"]),
+        (["売上", "Sales", "顧客", "T1"], ["t0", "sales", "t1_2", "t1"]),
+        (["", "", "orders"], ["t0", "t1", "orders"]),
+        ([long_name, long_name + "(2)", long_name + "!"], None),
     ):
-        try:
-            validate(request)
-            raise AssertionError("canonical table-name collision was accepted")
-        except RequestValidationError as exc:
-            assert exc.status_code == 400 and "same identifier" in str(exc)
+        got = canonical_table_names(named)
+        assert identifiers is None or got == identifiers, (named, got)
+        assert len(set(got)) == len(named) and all(len(name.encode("ascii")) <= MAX_TABLE_IDENTIFIER_BYTES for name in got), got
+        assert canonical_table_names(got) == got, "the chat service sends the engine the names it gave"
+        if "" not in named:
+            assert canonical_table_names(named[::-1]) == got[::-1], "the order the tabs came in named them"
+
+    tables = [{"name": "2024 顧客", "data": "amount\n1"}, {"name": "2024 売上", "data": "amount\n2"}]
+    for sent in (validate_reason_request({"question": "total amount", "tables": tables})["tables"],
+                 validate_chat_request({"message": "total amount", "tables": tables})[1]):
+        assert [(table["name"], table["data"]) for table in sent] == [("2024_2", "amount\n1"), ("2024", "amount\n2")], sent
+
+
+def test_the_tab_in_view_is_found_by_its_own_name():
+    """A client names the tab in view as the sheet does. Named in no Latin letter it was always "t0", so in a workbook of
+    Japanese tabs another tab was read as the one the person was looking at (2026-12-24). The import record holds each
+    table's tab; a tab that was not sent is none of them."""
+    from engine.request_validation import table_in_view, validate_tables
+
+    def sheet(tab, name=None):
+        return {"name": name or tab, "data": "id,amount\n1,2\n3,4", "import": {**_physical_import_metadata(), "sourceSheet": tab}}
+
+    sent = validate_tables([sheet("顧客"), sheet("売上"), sheet("売上", "売上 summaries"), sheet("Sales (US)"), sheet("Sales - US"), sheet("Costs ")])
+    held = {table["name"]: table["import"]["sourceSheet"] for table in sent}
+    for tab in ("顧客", "売上", "Sales (US)", "Sales - US"):
+        assert held[table_in_view(sent, tab)] == tab, (tab, held)
+    assert table_in_view(sent, "売上") == sent[1]["name"], "the tab's own rows before the totals set apart from them"
+    # the request's word for a tab is read without the spaces at its ends; its record holds the name as it is
+    viewed = validate_reason_request({"question": "total amount", "tables": [sheet("Costs ")], "active_sheet": "Costs "})["active_sheet"]
+    assert table_in_view(sent, viewed) == "costs", viewed
+    assert table_in_view(sent, "在庫") is None and table_in_view(sent, "Sales/US") is None and table_in_view(sent, None) is None
+    bare = validate_tables([{"name": "Sales 2024", "data": "a\n1"}, {"name": "Orders", "data": "a\n1"}])
+    assert table_in_view(bare, "Orders") == "orders" and table_in_view(bare, "Notes") is None
 
 
 def test_reason_validation_rejects_unbounded_or_invalid_fields():
@@ -1773,6 +1857,38 @@ def test_a_labels_indent_reaches_the_sheet_the_compiler_reads():
         raise AssertionError(f"import indent levels accepted: {wrong!r:.120}")
 
 
+def test_a_sheet_with_a_row_or_a_column_typed_in_the_app_keeps_what_it_is_read_by():
+    """A person adds a row or a column to an uploaded sheet on the chat page: its record can name no place in the file
+    for it, and the row map of the file refused every question after it (2026-12-24). The page sends the record
+    without the map (web/public/lib/workbook.js editedSheet), and the title lines and cell indents reach the compiler
+    as before; its column map names the file's columns, the first ones. With neither, it is the display-only record
+    of before, kept by no one. A record with a map is held to the sheet's rows and columns as before."""
+    from engine import server
+    from engine.conversations import _store_tables, source_snapshot_hash
+    from engine.request_validation import RequestValidationError, validate_import_metadata, validate_tables
+
+    placed = {**_physical_import_metadata(), "titles": [[1, [["B", "in $000"]]]], "indentLevels": [[0, 2, 1]]}
+    unplaced = {key: value for key, value in placed.items() if key not in ("sourceRows", "sourceRange")}
+    sheet = {"name": "Data", "data": "id,amount\n1,2\n3,4", "import": unplaced}
+    wider = {**sheet, "data": "id,amount,column 3\n1,2,x\n3,4,y"}
+    for edited, columns in ((sheet, ["id", "amount"]), (wider, ["id", "amount", "column 3"])):
+        table = server.sheet_table(edited)
+        assert table["columns"] == columns and len(table["rows"]) == 2, table
+        assert table["grid"]["rows"][0] == ["", "in $000"] and table["grid"]["rowIndents"] == [[2, 6]], table["grid"]
+        assert "sourceRows" not in table["import"] and table["import"]["sourceRange"] is None, table["import"]
+        stored = _store_tables(validate_tables([edited]))
+        assert stored[0]["import"]["titles"] == placed["titles"] and stored[0]["import"]["indentLevels"] == placed["indentLevels"]
+        assert source_snapshot_hash(validate_tables([edited])) != source_snapshot_hash([{**edited, "import": None}])
+    bare = {key: value for key, value in unplaced.items() if key not in ("titles", "indentLevels")}
+    assert validate_import_metadata(bare) is None
+    for refused in ({**sheet, "import": placed}, {**wider, "import": placed}, {**sheet, "data": "amount,id\n1,2"}, {**sheet, "data": "id\n1"}):
+        try:
+            server.sheet_table(refused)
+        except RequestValidationError:
+            continue
+        raise AssertionError(f"a record that does not fit its sheet was read: {refused!r:.160}")
+
+
 def test_every_client_reads_the_one_upload_limits_definition():
     """web/public/lib/upload-limits.js is the upload limits' one definition (2026-12-20): the engine and
     the chat service read its JSON (engine/request_validation.py), the page, its import worker and the Excel task pane
@@ -2185,6 +2301,7 @@ TESTS = [
     test_a_prefetch_is_answered_at_once_and_read_in_the_background,
     test_an_answer_leaves_nothing_to_settle,
     test_a_labels_indent_reaches_the_sheet_the_compiler_reads,
+    test_a_sheet_with_a_row_or_a_column_typed_in_the_app_keeps_what_it_is_read_by,
     test_a_worksheet_as_wide_as_the_column_limit_is_read_and_one_column_more_is_refused,
     test_physical_columns_obey_excel_bounds_even_without_a_declared_range,
     test_title_lines_over_a_header_reach_the_sheet_the_compiler_reads,
@@ -2199,6 +2316,7 @@ TESTS = [
     test_physical_import_metadata_survives_validation_storage_and_source_identity,
     test_parsed_table_cache_binds_source_positions_and_returns_fresh_metadata,
     test_a_new_accounts_concurrent_first_requests_share_one_principal,
+    test_a_refusal_made_before_the_body_is_read_reaches_its_caller,
     test_a_chat_on_a_deleted_conversation_answers_404_not_500,
     test_a_turn_names_its_conversation_and_its_key_and_keeps_only_its_bounded_fields,
     test_a_web_chat_turn_is_kept_as_it_settles_before_its_reply_leaves,
@@ -2217,6 +2335,7 @@ TESTS = [
     test_chat_validation_normalizes_and_bounds_inputs,
     test_a_long_conversation_keeps_its_most_recent_history_window,
     test_table_names_are_canonical_bounded_and_unique_at_every_boundary,
+    test_the_tab_in_view_is_found_by_its_own_name,
     test_reason_validation_rejects_unbounded_or_invalid_fields,
     test_a_tabs_rows_and_a_tables_characters_are_bounded_by_the_workbooks_cells_and_the_requests_characters,
     test_a_csv_cell_as_long_as_the_request_allows_is_read,

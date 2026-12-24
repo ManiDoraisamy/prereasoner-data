@@ -386,6 +386,17 @@ def test_legacy_import_lineage_never_guesses_an_excel_row_from_a_header_offset()
     assert lineage.cell(1, 0)["row"] == 1
 
 
+def test_a_sheet_with_a_row_typed_in_the_app_names_no_place_in_the_file():
+    """Its record holds the title lines it is read by and no row map (web/public/lib/workbook.js editedSheet): a cell's
+    place on the file's sheet is not known, and is not guessed."""
+    from engine.provenance import InputLineage
+
+    table = {"name": "t", "columns": ["v"], "rows": [[1], [2]]}
+    record = {"sourceSheet": "S", "columnBindings": [{"name": "v", "column": "A"}], "titles": [[1, [["A", "in $000"]]]]}
+    lineage = InputLineage(table, source_id="upload", import_record=record)
+    assert lineage.cell(1, 0)["source_cell"] is None and lineage.cell(1, 0)["row"] == 1
+
+
 def test_physical_lineage_rejects_corrupt_or_out_of_range_row_maps():
     from copy import deepcopy
     from engine.provenance import InputLineage
@@ -450,6 +461,7 @@ TESTS = [
     test_context_lineage_captures_the_request_snapshot_and_rejects_ambiguous_names,
     test_physical_cell_lineage_uses_importer_ranges_including_gaps_and_offsets,
     test_legacy_import_lineage_never_guesses_an_excel_row_from_a_header_offset,
+    test_a_sheet_with_a_row_typed_in_the_app_names_no_place_in_the_file,
     test_physical_lineage_rejects_corrupt_or_out_of_range_row_maps,
     test_section_cell_lineage_keeps_the_original_and_the_exact_anchor,
     test_section_scope_conflicts_fail_atomically_without_overfilling,

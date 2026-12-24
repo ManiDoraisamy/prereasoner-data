@@ -1,14 +1,11 @@
 import '../../lib/upload-limits.js';
 
-// The upload's worksheet limits hold per tab before any cell is read; the cell cap bounds what one
-// task-pane read requests from Excel.
-const {sheets: MAX_SHEETS, columns: MAX_COLUMNS, cells: MAX_CELLS, totalChars: MAX_TOTAL_BYTES,
-  requestBytes: MAX_REQUEST_BYTES} = globalThis.UPLOAD_LIMITS;
+// The workbook as the task pane reads it through Office.js, and the bodies the pane posts.
+const {sheets: MAX_SHEETS, columns: MAX_COLUMNS, cells: MAX_CELLS, requestBytes: MAX_REQUEST_BYTES} = globalThis.UPLOAD_LIMITS;
 
 // A request's body as it is posted, measured as the service measures it (upload-limits.js requestBytes, the engine's
-// MAX_REQUEST_BYTES): refused here, in words, before it is sent. Each sheet's CSV is measured as it is read, and the
-// body can be twice its CSV once escaped (the eleventh outside review, 2026-12-17: 16.0 MB of CSV holding backslashes
-// went out as 32.0 MB).
+// MAX_REQUEST_BYTES): refused here, in words, before it is sent. A body can be twice its sheets' CSV once escaped (the
+// eleventh outside review, 2026-12-17: 16.0 MB of CSV holding backslashes went out as 32.0 MB).
 const tooLarge = limit => Object.assign(new Error(`The workbook is larger than one upload holds (${limit / 1048576} MB); remove a table or some of its rows.`), {ends: true});
 export function requestBody(body) {
   const text = JSON.stringify(body);
@@ -20,32 +17,114 @@ export function requestBody(body) {
 export function syncRequest(body) {
   return globalThis.syncBody(JSON.stringify(body), tooLarge);
 }
-const VALUE_CHUNK_ROWS = 200;
 
-// The workbook upload's importer decides headers, dates, durations, merged cells, totals and errors
-// (lib/workbook-import.js through lib/xlsx-worker.js). The task pane reads the cells and hands the
-// grids to that same worker, so an Excel workbook and its uploaded .xlsx become the same tables.
-function normalizeInWorker(grids) {
-  return new Promise((resolve, reject) => {
-    const worker = new Worker(new URL('../../lib/xlsx-worker.js', import.meta.url));
-    worker.onmessage = event => {
-      worker.terminate();
-      if (event.data && event.data.ok) resolve(event.data.sheets);
-      else reject(new Error((event.data && event.data.error) || 'The workbook could not be read.'));
-    };
-    worker.onerror = event => {
-      worker.terminate();
-      reject(new Error(event.message || 'The workbook could not be read.'));
-    };
-    worker.postMessage({grids});
+// What this Excel can do: the manifest asks for ExcelApi 1.2 alone, and everything newer is read where the host has it.
+function supports(version) {
+  return Boolean(Office.context?.requirements?.isSetSupported('ExcelApi', version));
+}
+
+// Excel refuses a read while a cell is being edited, and a person who goes straight from typing a value to asking about it
+// has not left the cell: the question failed with Excel's own error (2026-12-24). Such a read is asked for once more, as one
+// that waits until the cell is left (RunOptions.delayForCellEdit), and the pane is told of the wait: ``onCellEdit``'s
+// callback, with true while a read waits and false once none does. The first sync goes through when the cell is left; the
+// cells are read after it, which on a large workbook takes a minute of its own.
+let waiting = 0, cellEdit = () => {};
+export function onCellEdit(callback) { cellEdit = callback; }
+async function read(batch) {
+  try {
+    return await Excel.run(batch);
+  } catch (error) {
+    if (error?.code !== 'InvalidOperationInCellEditMode') throw error;
+  }
+  let waits = true;
+  const left = () => {
+    if (waits && !--waiting) cellEdit(false);
+    waits = false;
+  };
+  if (!waiting++) cellEdit(true);
+  try {
+    return await Excel.run({delayForCellEdit: true}, async context => {
+      await context.sync();
+      left();
+      return batch(context);
+    });
+  } finally {
+    left();
+  }
+}
+
+// The visible tabs that hold a header and data, in the workbook's order, each with the range its values fill, and the tab
+// in view. Hidden tabs' names and headers went to the suggestion service on open (2026-10-04); the privacy page promises
+// that only visible tabs are read.
+async function dataTabs(context) {
+  const sheets = context.workbook.worksheets, active = sheets.getActiveWorksheet();
+  active.load('name');
+  sheets.load('items/name,items/visibility');
+  await context.sync();
+  const tabs = sheets.items.filter(sheet => sheet.visibility === Excel.SheetVisibility.visible).map(sheet => {
+    const used = sheet.getUsedRange(true);
+    used.load('rowCount,columnCount,rowIndex,columnIndex');
+    return {sheet, used};
+  });
+  await context.sync();
+  return {active: active.name, tabs: tabs.filter(({used}) => used.rowCount > 1 && used.columnCount > 0)};
+}
+
+// The tabs one read holds, the tab in view chosen first, and why any other is left out: a ninth tab, or one past a limit,
+// refused the whole workbook until 2026-12-24. The rule and its words are the Sheets add-on's (sheets-addon/Code.js
+// withinOneRead_, overLimit_). A tab's cells are its data lines, the range's rows under the first, by its columns, as the
+// engine and the workbook importer count them: 250,000 rows of four under a header were refused here and read by the
+// engine (the eighth outside review, 2026-12-16).
+function withinOneRead({active, tabs}) {
+  const said = count => count.toLocaleString('en-US'), chosen = new Set(), leftOut = [];
+  let cells = 0;
+  for (const tab of tabs.filter(({sheet}) => sheet.name === active).concat(tabs.filter(({sheet}) => sheet.name !== active))) {
+    const size = (tab.used.rowCount - 1) * tab.used.columnCount;
+    const reason = chosen.size >= MAX_SHEETS ? `one read holds ${MAX_SHEETS} tabs`
+      : tab.used.columnCount > MAX_COLUMNS ? `it has more than ${said(MAX_COLUMNS)} columns`
+        : size > MAX_CELLS ? `it has more than ${said(MAX_CELLS)} cells`
+          : cells + size > MAX_CELLS ? `one read holds ${said(MAX_CELLS)} cells` : '';
+    if (reason) {
+      leftOut.push({name: tab.sheet.name, reason});
+    } else {
+      chosen.add(tab);
+      cells += size;
+    }
+  }
+  return {tabs: tabs.filter(tab => chosen.has(tab)), leftOut};
+}
+
+// The headers alone, ahead of the cells, for the starter questions: every visible tab's, and which tabs a read holds
+// (``scope``). A header the importer would have to name waits for it, as no columns.
+export async function readWorkbookSchema() {
+  await Office.onReady();
+  return read(async context => {
+    const {active, tabs} = await dataTabs(context);
+    if (tabs.length > 64) throw new Error('Wait for normalized schema.');
+    const headers = tabs.map(({sheet, used}) => {
+      const header = sheet.getRangeByIndexes(used.rowIndex, used.columnIndex, 1, Math.min(MAX_COLUMNS, used.columnCount));
+      header.load('values');
+      return header;
+    });
+    await context.sync();
+    const sheets = tabs.map(({sheet}, index) => {
+      const row = headers[index].values?.[0] || [];
+      const reliable = row.length && row.every(value => typeof value === 'string' && value.trim())
+        && new Set(row.map(value => value.trim().toLowerCase())).size === row.length;
+      return {name: sheet.name, columns: reliable ? row.map(value => value.trim()) : []};
+    });
+    return {sheets, active_sheet: active, scope: withinOneRead({active, tabs}).tabs.map(({sheet}) => sheet.name)};
   });
 }
 
-// Merged areas need ExcelApi 1.13; older hosts send no merge information, so a merged area arrives
-// as its value plus blank cells, exactly as a merged range reads without formatting.
-function mergesSupported() {
-  const requirements = Office.context && Office.context.requirements;
-  return Boolean(requirements && requirements.isSetSupported('ExcelApi', '1.13'));
+// The tab in view, at once or not at all: a question does not wait for it.
+export async function readActiveSheet() {
+  return Excel.run(async context => {
+    const active = context.workbook.worksheets.getActiveWorksheet();
+    active.load('name');
+    await context.sync();
+    return active.name;
+  });
 }
 
 // A label set under another by its cell's indent ("West" over "Mountain" over "Mountain North", no space typed),
@@ -54,12 +133,6 @@ function mergesSupported() {
 // cellIndents). An indent from the right (a right-aligned figure's) sets no label under another.
 const INDENT_COLUMNS = 8;
 const MAX_INDENT = 250;   // Excel's own
-
-function indentsSupported() {
-  const requirements = Office.context && Office.context.requirements;
-  return Boolean(requirements && requirements.isSetSupported('ExcelApi', '1.9'));
-}
-
 function indentOf(cell) {
   const format = cell && cell.format;
   if (!format || format.horizontalAlignment === 'Right') return 0;
@@ -73,144 +146,94 @@ function cellValue(value, type) {
   return value;
 }
 
-// Optional fast metadata lane. Uncertain headers wait for the shared normalized import instead.
-export async function readWorkbookSchema() {
-  await Office.onReady();
-  return Excel.run(async context => {
-    const sheets = context.workbook.worksheets;
-    const active = sheets.getActiveWorksheet();
-    active.load('name'); sheets.load('items/name,items/visibility');
+// A tab's cells, a bounded chunk of rows at a time: a wide worksheet's values, types and formats together pass Excel on
+// the web's limit on one request.
+const CHUNK_ROWS = 200;
+async function readCells(context, {sheet, used}, readIndents) {
+  const rows = [], formats = [], errors = [], indents = [];
+  let hasValues = false;
+  for (let offset = 0; offset < used.rowCount; offset += CHUNK_ROWS) {
+    const count = Math.min(CHUNK_ROWS, used.rowCount - offset);
+    const range = sheet.getRangeByIndexes(used.rowIndex + offset, used.columnIndex, count, used.columnCount);
+    range.load('values,valueTypes,numberFormat');
+    const labels = readIndents ? sheet.getRangeByIndexes(used.rowIndex + offset, used.columnIndex, count, Math.min(INDENT_COLUMNS, used.columnCount))
+      .getCellProperties({format: {indentLevel: true, horizontalAlignment: true}}) : null;
     await context.sync();
-    if (sheets.items.length > 64) throw new Error('Wait for normalized schema.');
-    const used = sheets.items.map(sheet => {
-      const range = sheet.getUsedRangeOrNullObject(true);
-      range.load('isNullObject,rowIndex,columnIndex,rowCount,columnCount');
-      return {sheet,range};
+    (labels?.value || []).forEach((row, r) => row.forEach((cell, c) => {
+      const level = indentOf(cell);
+      if (level) indents.push([offset + r, c, level]);
+    }));
+    range.values.forEach((row, r) => {
+      const types = range.valueTypes?.[r] || [];
+      rows.push(row.map((value, c) => {
+        if (value !== null && value !== '') hasValues = true;
+        return cellValue(value, types[c]);
+      }));
+      formats.push(range.numberFormat?.[r] || []);
+      errors.push(row.map((_, c) => types[c] === Excel.RangeValueType.error));
     });
-    await context.sync();
-    for (const item of used) {
-      if (item.range.isNullObject || !item.range.columnCount) continue;
-      item.header = item.sheet.getRangeByIndexes(item.range.rowIndex, item.range.columnIndex, 1, Math.min(MAX_COLUMNS,item.range.columnCount));
-      item.header.load('values');
-    }
-    await context.sync();
-    // Only visible, populated sheets are described (the privacy page's promise); hidden tabs' names and
-    // headers went to the suggestion service on open (2026-10-04).
-    const visible = used.filter(item => item.sheet.visibility === Excel.SheetVisibility.visible && !item.range.isNullObject && item.range.rowCount > 1);
-    const scope = visible.map(item => item.sheet.name);
-    const schemas = visible.map(item => {
-      const row = item.header?.values?.[0] || [];
-      const reliable = row.length && row.every(value => typeof value === 'string' && value.trim()) && new Set(row.map(value=>value.trim().toLowerCase())).size === row.length;
-      return {name: item.sheet.name, columns: reliable ? row.map(value=>value.trim()) : []};
-    });
-    return {sheets: schemas,active_sheet:active.name,scope};
+  }
+  return hasValues ? {name: sheet.name, rows, formats, errors, ...(indents.length ? {indents} : {})} : null;
+}
+
+// A tab's merged cells, from its range's first cell. An older host sends none, and a merged area then arrives as its value
+// and blank cells, as a merged range reads without formatting.
+async function readMerges(context, {used}) {
+  const merged = used.getMergedAreasOrNullObject();
+  merged.load('isNullObject,areas/items/rowIndex,areas/items/columnIndex,areas/items/rowCount,areas/items/columnCount');
+  await context.sync();
+  return merged.isNullObject ? [] : merged.areas.items.map(area => {
+    const r = area.rowIndex - used.rowIndex, c = area.columnIndex - used.columnIndex;
+    return {s: {r, c}, e: {r: r + area.rowCount - 1, c: c + area.columnCount - 1}};
   });
 }
 
-export async function readActiveSheet() {
-  return Excel.run(async context => {
-    const active = context.workbook.worksheets.getActiveWorksheet();
-    active.load('name');
-    await context.sync();
-    return active.name;
+// The cells of the tabs one read holds, with the tabs it left out and the tab in view.
+export async function readWorkbook() {
+  await Office.onReady();
+  return read(async context => {
+    const {workbook} = context, found = await dataTabs(context), {tabs, leftOut} = withinOneRead(found);
+    const since9 = supports('1.9'), since13 = supports('1.13'), grids = [];
+    if (since9) {
+      workbook.load('use1904DateSystem');
+      await context.sync();
+    }
+    for (const tab of tabs) {
+      const grid = await readCells(context, tab, since9);
+      if (grid) {
+        grids.push({...grid, merges: since13 ? await readMerges(context, tab) : [],
+          date1904: since9 && Boolean(workbook.use1904DateSystem)});
+      }
+    }
+    return {grids, leftOut, active: found.active};
   });
 }
 
-export async function readWorkbook(normalize = normalizeInWorker) {
-  await Office.onReady();
-  const collected = await Excel.run(async context => {
-    const workbook = context.workbook;
-    const worksheets = workbook.worksheets;
-    const active = worksheets.getActiveWorksheet();
-    active.load('name');
-    worksheets.load('items/name,items/visibility,items/id');
-    workbook.load('use1904DateSystem,name');
-    await context.sync();
-    const visible = worksheets.items.filter(sheet => sheet.visibility === Excel.SheetVisibility.visible);
-    const targets = [];
-    for (const sheet of visible) {
-      const used = sheet.getUsedRange(true);
-      used.load('address,rowCount,columnCount,rowIndex,columnIndex');
-      targets.push({sheet, used});
-    }
-    await context.sync();
-    let cellTotal = 0;
-    const candidates = targets.filter(({used}) => used.rowCount > 1 && used.columnCount > 0);
-    if (candidates.length > MAX_SHEETS) throw new Error(`This workbook has more than ${MAX_SHEETS} visible tabs with data.`);
-    for (const {sheet, used} of candidates) {
-      if (used.columnCount > MAX_COLUMNS) {
-        throw new Error(`Sheet "${sheet.name}": each worksheet may contain at most ${MAX_COLUMNS.toLocaleString('en-US')} columns`);
-      }
-      // A tab's cells are its data lines, the used range's rows under the first, by its columns, as the engine and the
-      // workbook importer count them: 250,000 rows of four under a header were refused here and read by the engine
-      // (the eighth outside review, 2026-12-16).
-      cellTotal += (used.rowCount - 1) * used.columnCount;
-      if (cellTotal > MAX_CELLS) {
-        throw new Error('This workbook is too large to analyze in one request. Reduce its used range and try again.');
-      }
-    }
-    const date1904 = Boolean(workbook.use1904DateSystem);
-    const readMerges = mergesSupported();
-    const readIndents = indentsSupported();
-    const grids = [];
-    for (const {sheet, used} of candidates) {
-      // Fetch bounded chunks so a wide worksheet cannot exceed Excel on the web's
-      // request/response limit just because several Office.js matrices are returned together.
-      const rows = [];
-      const formats = [];
-      const errors = [];
-      const indents = [];
-      let hasValues = false;
-      for (let offset = 0; offset < used.rowCount; offset += VALUE_CHUNK_ROWS) {
-        const count = Math.min(VALUE_CHUNK_ROWS, used.rowCount - offset);
-        const range = sheet.getRangeByIndexes(used.rowIndex + offset, used.columnIndex, count, used.columnCount);
-        range.load('values,valueTypes,numberFormat');
-        const labels = readIndents ? sheet.getRangeByIndexes(used.rowIndex + offset, used.columnIndex, count, Math.min(INDENT_COLUMNS, used.columnCount))
-          .getCellProperties({format: {indentLevel: true, horizontalAlignment: true}}) : null;
-        await context.sync();
-        (labels?.value || []).forEach((row, r) => row.forEach((cell, c) => {
-          const level = indentOf(cell);
-          if (level) indents.push([offset + r, c, level]);
-        }));
-        range.values.forEach((row, r) => {
-          const types = range.valueTypes?.[r] || [];
-          rows.push(row.map((value, c) => {
-            if (value !== null && value !== '') hasValues = true;
-            return cellValue(value, types[c]);
-          }));
-          formats.push(range.numberFormat?.[r] || []);
-          errors.push(row.map((_, c) => types[c] === Excel.RangeValueType.error));
-        });
-      }
-      if (!hasValues) continue;
-      const merges = [];
-      if (readMerges) {
-        const areas = used.getMergedAreasOrNullObject();
-        areas.load('isNullObject,areas/items/rowIndex,areas/items/columnIndex,areas/items/rowCount,areas/items/columnCount');
-        await context.sync();
-        if (!areas.isNullObject) {
-          for (const area of areas.areas.items) {
-            const r = area.rowIndex - used.rowIndex;
-            const c = area.columnIndex - used.columnIndex;
-            merges.push({s: {r, c}, e: {r: r + area.rowCount - 1, c: c + area.columnCount - 1}});
-          }
-        }
-      }
-      grids.push({name: sheet.name, rows, formats, errors, merges, date1904, ...(indents.length ? {indents} : {})});
-    }
-    return {grids, name: workbook.name || 'Excel workbook', activeSheet: active.name,
-      sheetNames: worksheets.items.map(sheet=>sheet.name)};
+// The importer an uploaded .xlsx goes through (lib/workbook-import.js), off the pane's page (lib/xlsx-worker.js).
+function convertInWorker(grids) {
+  return new Promise((resolve, reject) => {
+    const worker = new Worker(new URL('../../lib/xlsx-worker.js', import.meta.url));
+    worker.onmessage = ({data}) => {
+      worker.terminate();
+      if (data?.ok) resolve(data);
+      else reject(new Error(data?.error || 'The workbook could not be read.'));
+    };
+    worker.onerror = event => {
+      worker.terminate();
+      reject(new Error(event.message || 'The workbook could not be read.'));
+    };
+    worker.postMessage({grids, leaveOut: true});
   });
-  const sheets = collected.grids.length ? await normalize(collected.grids) : [];
-  let byteTotal = 0;
-  const tables = sheets.map(sheet => {
-    const bytes = new TextEncoder().encode(sheet.csv).byteLength;
-    byteTotal += bytes;
-    if (byteTotal > MAX_TOTAL_BYTES) throw new Error(`Combined workbook data is larger than ${MAX_TOTAL_BYTES / 1048576} MB.`);
-    return {name: sheet.name, data: sheet.csv, import: sheet.import, source: {kind: 'excel', warnings: (sheet.import?.warnings || []).map(warning => warning.slice(0,4096))}};
-  });
-  if (!tables.length) throw new Error('This workbook has no visible table with a header and data rows.');
-  return {tables, name: collected.name, activeSheet: collected.activeSheet, sheetNames: collected.sheetNames};
+}
+
+// The cells read, as the tables the same workbook's uploaded file becomes: one rule for headers, dates, durations, merged
+// cells, totals and errors.
+export async function importWorkbook({grids, leftOut, active}, convert = convertInWorker) {
+  const made = grids.length ? await convert(grids) : {sheets: [], leftOut: []};
+  return {active, leftOut: leftOut.concat(made.leftOut), tables: made.sheets.map(sheet => ({
+    name: sheet.name, data: sheet.csv, import: sheet.import,
+    source: {kind: 'excel', warnings: (sheet.import?.warnings || []).map(warning => warning.slice(0, 4096))}
+  }))};
 }
 
 export async function workbookKey() {

@@ -31,6 +31,11 @@ function stateOf(req){
 function sourceHash(tables){
   return crypto.createHash('sha256').update(JSON.stringify((tables||[]).map(t=>[t.name,t.data]))).digest('hex');
 }
+// The engine stores a sheet under its own name of it, and its answers name it so: "Orders" is "orders" there
+// (engine/request_validation.py canonical_table_names, of which this does what these tests' names need).
+function storedTables(tables){
+  return tables.map(table=>({...table,name:String(table.name).toLowerCase().replace(/[^a-z0-9]+/g,'_')}));
+}
 // The stored orders of one city, as the engine's filter reads them from the sheets the conversation stores.
 function csvRow(line){ const cells=[]; let cell='',quoted=false;
   for(const ch of line){ if(ch==='"')quoted=!quoted; else if(ch===','&&!quoted){ cells.push(cell); cell=''; } else cell+=ch; }
@@ -193,15 +198,15 @@ const server=http.createServer(async(req,res)=>{
     const body=await readJson(req);
     if(req.headers.authorization!=='Bearer local-dev')return send(res,401,{error:'sign in required'});
     if(body.id&&body.id!==conversation)return send(res,404,{error:'conversation not found'});
-    const hash=sourceHash(body.tables),changed=!state.source||state.source.hash!==hash;
+    const tables=storedTables(body.tables),hash=sourceHash(tables),changed=!state.source||state.source.hash!==hash;
     // As engine/conversations.py sync_conversation_source does: sheets edited from a snapshot the conversation no longer
     // stores (`base_hash`), when they are not the stored ones, store nothing and answer 409 with the stored hash.
     if(body.base_hash&&state.source&&state.source.hash!==body.base_hash&&state.source.hash!==hash){
       state.syncRefused=(state.syncRefused||0)+1;
       return send(res,409,{error:"the conversation's sheets changed; upload them again",source_hash:state.source.hash}); }
     state.syncCount+=1;
-    state.source={hash,version:(state.source?state.source.version:0)+(changed?1:0),tables:body.tables};
-    return send(res,200,{conversation_id:conversation,changed,source_hash:hash,dataset_version:state.source.version});
+    state.source={hash,version:(state.source?state.source.version:0)+(changed?1:0),tables};
+    return send(res,200,{conversation_id:conversation,changed,source_hash:hash,dataset_version:state.source.version,names:tables.map(table=>table.name)});
   }
   if(req.method==='GET'&&url.pathname==='/api/reason')return send(res,200,{ok:true});
   if(req.method==='POST'&&url.pathname==='/api/reason'){

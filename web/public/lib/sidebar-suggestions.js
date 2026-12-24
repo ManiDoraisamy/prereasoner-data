@@ -58,7 +58,7 @@
       if(!loaded.length)key='';   // a later update asks again rather than keeping a failure
       render(loaded);
     }
-    function setActive(on){active=!!on;render(loaded);}
+    function setActive(on){active=!!on;container.hidden=!active||!loaded.length;}
     return {update,clear,setActive};
   }
   root.PrereasonerSuggestions={create,schema,merge,header};

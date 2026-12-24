@@ -24,8 +24,8 @@ function readWorkbook(file){
   if(!result.sheets.length&&left.length)throw new Error(file+': Sheet "'+left[0].name+'": '+left[0].reason);
   return Object.assign(result.sheets,{leftOut:left});
 }
-// The grids a live host (Excel task pane, Sheets sidebar) posts to the same worker. The Sheets sidebar converts them
-// with leaveOut (web/public/office/sheets/sidebar.js): a grid past a limit is left out and named, not refusing the rest.
+// The grids a live host (Excel task pane, Sheets sidebar) posts to the same worker. Both convert them with leaveOut
+// (web/public/office/): a grid past a limit is left out and named, not refusing the rest.
 function normalizeGrids(grids,options={}){
   const result=runWorker({grids,leaveOut:Boolean(options.leaveOut)});
   if(!result||!result.ok)throw new Error(result&&result.error||'worker failed');

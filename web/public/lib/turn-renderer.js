@@ -1,6 +1,6 @@
-// Shared turn presentation for the web workspace and Google Sheets add-on.
-// Both surfaces supply their own CSS and actions; this file owns the complete turn order,
-// safe inline Markdown, the reasoning disclosure, and the section-aware reasoning tree.
+// One turn as the web workspace, the Google Sheets sidebar and the Excel task pane draw it, with conversation.css as its
+// styles. This file owns the turn's order, the answer (safe Markdown, a list as a table where it is one) and its mark,
+// the reasoning steps, what is running, and a failure's words; each surface supplies its own actions.
 (function (root) {
   'use strict';
 
@@ -28,6 +28,50 @@
     }
   }
 
+  // The rows of a list whose lines all give the same columns ("Product: Lamp; Region: North; sum: 1,200",
+  // engine/answer_presentation.py _listed), else null. A line that does not split whole into the first line's columns
+  // leaves the list a list, so no word of an answer is ever lost to its layout.
+  function listedTable(items) {
+    var rows = items.map(function (item) {
+      return item.split('; ').map(function (part) { return /^([^:]+): (.*)$/.exec(part); });
+    });
+    var names = rows[0].map(function (cell) { return cell && cell[1]; });
+    var whole = names.length > 1 && rows.every(function (row) {
+      return row.length === names.length && row.every(function (cell, at) { return cell && cell[1] === names[at]; });
+    });
+    return whole ? {names: names, rows: rows.map(function (row) {
+      return row.map(function (cell) { return cell[2]; });
+    })} : null;
+  }
+
+  var FIGURE = /^[-+]?[\d,]+(?:\.\d+)?(?: ?%| [A-Z]{3})?$/, MISSING = 'Not recorded', LONG_CELL = 24;
+
+  function renderList(items, inline) {
+    var table = listedTable(items);
+    if (!table) {
+      return '<ul class="answer-list">' + items.map(function (item) { return '<li>' + inline(item) + '</li>'; }).join('') + '</ul>';
+    }
+    // Figures line up at the right, except in the first column, which names the row; a column of long words keeps room
+    // to be read, and the table scrolls sideways instead.
+    var kinds = table.names.map(function (_, at) {
+      var held = table.rows.map(function (row) { return row[at]; }).filter(function (value) { return value !== MISSING; });
+      if (at && held.length && held.every(function (value) { return FIGURE.test(value); })) return 'figure';
+      return held.some(function (value) { return value.length > LONG_CELL; }) ? 'long' : '';
+    });
+    function cell(tag, value, at) {
+      var kind = [kinds[at], tag === 'td' && value === MISSING ? 'missing' : ''].filter(Boolean).join(' ');
+      return '<' + tag + (tag === 'th' ? ' scope="col"' : '') + (kind ? ' class="' + kind + '"' : '') + '>' + inline(value) + '</' + tag + '>';
+    }
+    // "sum" and "customer name" head their columns as "Sum" and "Customer name"; a name with its own capitals stays.
+    var heads = table.names.map(function (name, at) {
+      return cell('th', /^[a-z]+(?: |$)/.test(name) ? name.charAt(0).toUpperCase() + name.slice(1) : name, at);
+    });
+    return '<div class="answer-table"><table><thead><tr>' + heads.join('') + '</tr></thead><tbody>' +
+      table.rows.map(function (row) {
+        return '<tr>' + row.map(function (value, at) { return cell('td', value, at); }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
   function renderMarkdown(value) {
     var source = String(value == null ? '' : value);
     var tokens = [];
@@ -46,14 +90,37 @@
         escapeHtml(label) + '</a>');
     });
 
-    var html = escapeHtml(source);
-    html = html.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
-    html = html.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
-    html = html.replace(/\n/g, '<br>');
-    html = html.replace(/\u0000PR(\d+)\u0000/g, function (_, index) {
-      return tokens[Number(index)] || '';
+    function inline(text) {
+      return escapeHtml(text)
+        .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+        .replace(/\n/g, '<br>')
+        .replace(/\u0000PR(\d+)\u0000/g, function (_, index) { return tokens[Number(index)] || ''; });
+    }
+
+    // Two or more "- " lines in a row are a list; one alone is text ("- 5" is an answer, not a list of one).
+    var blocks = [], text = [], items = [];
+    function endText() {
+      var said = text.join('\n').replace(/^\n+|\s+$/g, '');
+      text = [];
+      if (said) blocks.push({text: said});
+    }
+    function endItems() {
+      if (items.length > 1) { endText(); blocks.push({items: items}); }
+      else if (items.length) text.push('- ' + items[0]);
+      items = [];
+    }
+    source.split('\n').forEach(function (line) {
+      var item = /^- +(.+)$/.exec(line);
+      if (item) items.push(item[1]);
+      else { endItems(); text.push(line); }
     });
-    return html;
+    endItems();
+    if (!blocks.length) return inline(source);
+    endText();
+    return blocks.map(function (block) {
+      return block.items ? renderList(block.items, inline) : '<p>' + inline(block.text) + '</p>';
+    }).join('');
   }
 
   function analysisName(value) {
@@ -77,20 +144,10 @@
     });
   }
 
-  function defaultStepHtml(step, index) {
-    var label = String(step.label || ('Step ' + (index + 1)));
-    var detail = String(step.detail || '');
-    return '<div class="steplink"><span class="idx">' + (index + 1) + '</span>' +
-      '<span class="stx"><b>' + escapeHtml(label) + '</b>' +
-      (detail ? '<span class="stepdetail">' + escapeHtml(detail) + '</span>' : '') +
-      '</span></div>';
-  }
-
-  function renderReasoningTree(rawSteps, options) {
+  // ``renderStep(step, index)``: a surface's own step link (renderStepLink with its action).
+  function renderReasoningTree(rawSteps, renderStep) {
     var steps = normalizeSteps(rawSteps);
     if (!steps.length) return '';
-    options = options || {};
-    var renderStep = typeof options.renderStep === 'function' ? options.renderStep : defaultStepHtml;
     var bySection = new Map();
     var order = [];
     var loose = [];
@@ -153,8 +210,7 @@
       }
       var children = childIds.map(function (source) { return node(source, depth + 1); }).join('');
       return '<div class="reasonnode depth' + safeDepth + '">' +
-        '<div class="branchhead"><span class="branchmark"></span><span class="branchtxt"><b>' +
-        escapeHtml(section.label) + '</b>' + question + '</span></div>' +
+        '<div class="branchhead"><b>' + escapeHtml(section.label) + '</b>' + question + '</div>' +
         (children ? '<div class="reasonchildren">' + children + '</div>' : '') +
         stepList(section.steps) + '</div>';
     }
@@ -335,25 +391,24 @@
     return clean(names.slice(0, 4).join(', '));
   }
 
-  // One numbered step: its sentence, its lineage, and its backend. The web opens the step's sheet
-  // (`onclick`); the add-on opens the full analysis (`href`); a step still streaming opens nothing.
+  // One numbered step: its sentence, and under it where its rows came from and what ran. The web opens the step's sheet
+  // (`onclick`, its sheet named in `attrs`); the add-on opens the full analysis (`href`); a step still streaming opens
+  // nothing.
   function renderStepLink(step, index, options) {
     options = options || {};
     var description = String(step.description || step.name || step.label || step.title ||
       step.operation || ('Calculation ' + (index + 1))).replace(/^(\w+)\s+\1\b/i, '$1');
-    var lineage = String(step.lineage || '');
-    var inner = '<span class=idx>' + (index + 1) + '</span><span class=stx>' + escapeHtml(description) +
-      (lineage ? '<span class=steplin> · from ' + escapeHtml(lineage) + '</span>' : '') + '</span>' +
-      renderExecutionBadge(step.ran || '');
-    var className = 'steplink' + (options.active ? ' on' : '');
+    var made = [step.lineage ? 'from ' + escapeHtml(step.lineage) : '', renderExecutionBadge(step.ran || '')].filter(Boolean);
+    var inner = '<span class=idx>' + (index + 1) + '</span> <span class=stx>' + escapeHtml(description) +
+      (made.length ? ' <span class=stepmeta>' + made.join(' · ') + '</span>' : '') + '</span>';
     var title = options.title ? ' title="' + escapeAttribute(options.title) + '"' : '';
     if (options.href) {
-      return '<a class="' + className + '" href="' + escapeAttribute(options.href) +
+      return '<a class="steplink" href="' + escapeAttribute(options.href) +
         '" target="_blank" rel="noopener noreferrer"' + title + '>' + inner + '</a>';
     }
-    if (!options.onclick) return '<div class="' + className + '"' + title + '>' + inner + '</div>';
-    return '<button class="' + className + '"' + title + ' onclick="' + escapeAttribute(options.onclick) + '">' +
-      inner + '</button>';
+    if (!options.onclick) return '<div class="steplink"' + title + '>' + inner + '</div>';
+    return '<button type="button" class="steplink"' + (options.attrs ? ' ' + options.attrs : '') + title +
+      ' onclick="' + escapeAttribute(options.onclick) + '">' + inner + '</button>';
   }
 
   // The questions the assistant asked the engine this turn ("read as …").
@@ -399,8 +454,8 @@
     var className = 'turn-reasoning reasoning' + (options.className ? ' ' + escapeAttribute(options.className) : '');
     var toggle = options.onToggle ? ' ontoggle="' + escapeAttribute(options.onToggle) + '"' : '';
     return '<details class="' + className + '"' + (options.open ? ' open' : '') + toggle + '>' +
-      '<summary class="reasoning-header cotbar"><span class="reasoning-toggle cotbtn" aria-hidden="true">' +
-      '<span class="cotchev">&#8250;</span></span><span class="reasoning-title">' + title + '</span></summary>' +
+      '<summary class="reasoning-header"><span class="reasoning-title">' + title + '</span>' +
+      '<svg class="reasoning-toggle" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></summary>' +
       '<div class="reasoning-body">' +
       (url ? '<a class="analysis-open" href="' + escapeAttribute(url) +
         '" target="_blank" rel="noopener noreferrer">Open full analysis &#8599;</a>' : '') +
@@ -478,47 +533,46 @@
     return line.length > 160 ? line.slice(0, 157) + '...' : line;
   }
 
+  // How long a chat request that failed without the chat service's own error waits for its turn's live trace to show
+  // the turn began. The chat service writes the turn's first status before any work (orchestrator/server.py), so a turn
+  // that began shows it within a second or two of the request; one that never began (Cloud Run's 503 or 429 with no
+  // instance) never shows it, and the client says the request failed.
+  var TRACE_START_MS = 10000;
+  // How long an add-on whose request failed listens to a silent trace. A turn nothing was heard of for so long ended without
+  // a word; one that shows life is waited for, however long it takes.
+  var TRACE_QUIET_MS = 240000;
+
   // Whether a failed chat request ends its turn: a body naming the chat service's own error does, at any status
   // (orchestrator/server.py answers every failure so, and once a turn's live trace exists it ends the trace with the
   // same error: its JSON 503 before the trace exists, its 504 at its own time limit). Any other failure (no response,
   // a gateway's own page: Firebase Hosting ends a request at 60 s while the turn runs on, Cloud Run's 503 or 429 with
   // no instance) is left to the live trace for as long as the trace shows the turn began (finishFromTrace in the
   // Excel pane, the web page's TRACE_START_MS). Returns the error that ends the turn, or null.
-  // How long a chat request that failed without the chat service's own error waits for its turn's live trace to show
-  // the turn began. The chat service writes the turn's first status before any work (orchestrator/server.py), so a turn
-  // that began shows it within a second or two of the request; one that never began (Cloud Run's 503 or 429 with no
-  // instance) never shows it, and the client says the request failed.
-  var TRACE_START_MS = 10000;
-
-  // The HTTP attempts of one turn: its first request, and each one after a 409 resync or a lost conversation. Each
-  // attempt is a trace of its own: ``newId()`` gives its id and ``open(id)`` its stream ({promise, cancel}); ``next()``
-  // cancels the attempt before it, settles that stream's promise, and returns the new attempt's id; ``stream()`` is
-  // the current attempt's stream, the one a failed request finishes from. The chat service ends a refused attempt's
-  // trace with an error: an attempt sharing its id and listener rejected with that error and lost its own late answer,
-  // and a stream no one waited on rejected unhandled (the 2026-12-15 review). Every client's turn takes its ids here.
-  function turnAttempts(newId, open) {
-    var current = null;
-    function close() {
-      if (!current) return;
-      current.stream.cancel();
-    }
-    return {
-      next: function () {
-        close();
-        var id = newId(), stream = open(id);
-        if (stream && stream.promise && stream.promise.catch) stream.promise.catch(function () {});   // never unhandled
-        current = {id: id, stream: stream};
-        return id;
-      },
-      stream: function () { return current && current.stream; },
-      id: function () { return current && current.id; },
-      end: close
-    };
-  }
-
   function endingFailure(status, body) {
     var error = body && typeof body === 'object' ? body.error : null;
     return status >= 400 && typeof error === 'string' && error ? error : null;
+  }
+
+  // Whether a chat reply's words are those of a failed engine call: the last call of the turn ended in an error. The server
+  // keeps such a turn as failed (orchestrator.py settled_turn), so every client draws it as a failure: the clients drew it
+  // as an answer until the chat was opened again (2026-12-24).
+  function endedInFailure(traces) {
+    var last = Array.isArray(traces) && traces.length ? traces[traces.length - 1] : null;
+    return !!(last && last.engine && last.engine.status === 'error');
+  }
+
+  // Why an answer's tables are not kept with the chat (engine/server.py: the answer stands, its workbook could not be
+  // saved), in a person's words; '' when they are. No client said so, and a reload showed the answer without them
+  // (2026-12-24).
+  function unsavedReason(traces) {
+    var said = (Array.isArray(traces) ? traces : []).reduce(function (all, trace) {
+      var warnings = trace && trace.engine && trace.engine.warnings;
+      return Array.isArray(warnings) ? all.concat(warnings) : all;
+    }, []).filter(function (warning) { return /this answer (?:was|is) not saved\b/i.test(String(warning)); })[0];
+    if (!said) return '';
+    if (/storage limit/i.test(said)) return 'Your saved chats are full, so this answer’s tables are not saved. Delete a chat you no longer need, then ask again.';
+    if (/too large/i.test(said)) return 'This answer’s tables are too large to save, so they will be gone after a reload.';
+    return 'This chat is full, so this answer’s tables are not saved. Start a new chat to keep them.';
   }
 
   // A turn after its retry came back. ``turn``: {reply, check, analysis} as shown (``analysis``: the workbook its answer
@@ -725,30 +779,103 @@
     if (!mark) return '';
     var retry = check.retry || {}, first = check.first || null;
     var label = retrying ? mark.label + '. Retrying' : mark.label;
+    // The panel's heading is the level: a reason that opens with the same words ("This answer is very likely wrong.
+    // I read this as …") says them once.
+    var said = 'This answer is ' + mark.label.toLowerCase() + '.', reason = String(check.reason || '');
+    if (reason.indexOf(said) === 0) reason = reason.slice(said.length).trim();
     var sql = retry.sql ? '<pre class="checksql">' + escapeHtml(retry.sql) + '</pre>' : '';
-    var before = first && first.reply ? '<p class="checkfirst">First answer: ' + escapeHtml(first.reply) +
-      (first.reason ? ' ' + escapeHtml(first.reason) : '') + '</p>' +
-      (first.analysis && heading ? '<p class="checkfirstbook">' + heading(first.analysis) + '</p>' : '') : '';
+    var before = '';
+    if (first && first.reply) {
+      var was = renderMarkdown(first.reply), listed = /^<(?:p|ul|div)\b/.test(was);
+      before = '<div class="checkfirst"><p>First answer: ' + (listed ? '</p>' + was : was + '</p>') +
+        (first.reason ? '<p>' + escapeHtml(first.reason) + '</p>' : '') + '</div>' +
+        (first.analysis && heading ? '<p class="checkfirstbook">' + heading(first.analysis) + '</p>' : '');
+    }
     var offered = !retrying && retryAttrs != null &&
       (level === 'likely_wrong' || level === 'very_likely_wrong' || check.state === 'retried');
-    var button = offered ? '<button type="button" class="checkretry" ' + retryAttrs + '>Retry</button>' : '';
+    var button = offered ? '<button type="button" class="turn-action checkretry" ' + retryAttrs + '>Retry</button>' : '';
     return '<details class="turn-check check-' + level + (retrying ? ' check-retrying' : '') + '">' +
       '<summary class="checkmark" title="' + label + '" aria-label="' + label + '"' +
       (retrying ? ' role="status"' : '') + '>' + (retrying ? '<span class="checkspin"></span>' : mark.icon) + '</summary>' +
       '<div class="checkbody"><p class="checklevel">' + label + '</p>' +
-      (check.reason ? '<p class="checkreason">' + escapeHtml(check.reason) + '</p>' : '') +
+      (reason ? '<p class="checkreason">' + escapeHtml(reason) + '</p>' : '') +
       (check.note ? '<p class="checknote">' + escapeHtml(check.note) + '</p>' : '') + before + sql + button +
       '</div></details>';
   }
 
+  // An answer and its mark, finished or still being written, on every surface: the words first, then the mark, whose icon
+  // sits at the top right and whose reason opens underneath. The mark stood before the words, so opening it pushed the
+  // answer down the panel (2026-12-24).
+  function renderAnswer(reply, checkHtml) {
+    return '<div class="turn-answer convmsg answer' + (checkHtml ? ' marked' : '') + '">' + renderMarkdown(reply) +
+      String(checkHtml || '') + '</div>';
+  }
+
   function renderAssistantTurn(options) {
     options = options || {};
-    var answer = options.answerHtml != null
-      ? String(options.answerHtml)
-      : renderMarkdown(options.reply || '');
     return '<div class="turn-content">' + String(options.reasoningHtml || '') +
-      '<div class="turn-answer convmsg answer">' + String(options.checkHtml || '') + answer + '</div>' +
-      String(options.afterHtml || '') + '</div>';
+      renderAnswer(options.reply, options.checkHtml) + String(options.afterHtml || '') + '</div>';
+  }
+
+  // What is running now, in one line. ``moreHtml``: a surface's own end of it (the time it has taken).
+  function renderStatus(text, moreHtml) {
+    return '<div class="statusline"><span class="spin" aria-hidden="true"></span><span>' + escapeHtml(text) +
+      String(moreHtml || '') + '</span></div>';
+  }
+
+  // Why something failed, in a person's words. When nothing came back at all a browser says only "Failed to fetch"
+  // (Chrome), "Load failed" (Safari) or "NetworkError when attempting to fetch resource." (Firefox), and Apps Script
+  // "NetworkError: Connection failure due to HTTP 0": the Sheets sidebar gave the first as its answer (2026-12-24). The
+  // services name other failures for programs ("chat request budget exceeded", "internal server error"), and a failed
+  // turn is kept with those words. Any other reason stands, as a sentence.
+  var FAILURES = [
+    [/^(?:TypeError: )?(?:Failed to fetch|Load failed|NetworkError\b.*|Network request failed)\.?$|\bauth\/network-request-failed\b/i,
+      'Prereasoner could not be reached. Check your connection, then try again.'],
+    [/\bsign in required\b|\(auth\/[\w-]+\)/i, 'Your sign-in has expired. Reload Prereasoner, then try again.'],
+    [/\brequest (?:budget|rate limit) exceeded\b/i, 'Too many requests at once. Please try again in a minute.'],
+    [/\b(?:Prereasoner|engine|model) is busy\b/i, 'Prereasoner is busy right now. Please try again shortly.'],
+    [/\btimed out\b|\bmaximum execution time\b/i, 'That took too long. Please try again.'],
+    [/\b(?:message|question) is too long\b/i, 'That question is too long. Shorten it, then ask again.'],
+    [/^(?:$|Request failed\b|internal server error|something went wrong|(?:engine proxy|generate|request budget) unavailable|suggestions temporarily unavailable|assistant processing is unavailable|the question could not be read right now)/i,
+      'Something went wrong. Please try again in a moment.']
+  ];
+  function failureText(error) {
+    // Apps Script puts "Exception: " or "Error: " before a script's own words, and the Sheets script "Prereasoner: "
+    // before the service's.
+    var message = String((error && error.message) || error || '').replace(/^(?:(?:Exception|Error|Prereasoner):\s*)+/, '').trim();
+    // The words of a name are no failure's: a tab "Busy season", left out for its size, was told as "Prereasoner is busy
+    // right now" (2026-12-24).
+    var words = message.replace(/“[^”]*”|"[^"]*"/g, '""');
+    var named = FAILURES.filter(function (failure) { return failure[0].test(words); })[0];
+    if (named) return named[1];
+    return message.charAt(0).toUpperCase() + message.slice(1) + (/[.!?…)”"']$/.test(message) ? '' : '.');
+  }
+
+  // The way on from a question that failed: to ask it again, by ``attrs`` (the surface's own handler). None where the same
+  // words cannot do better, and the reason already says what can (engine/answer_presentation.py: a question the sheet's
+  // columns have to be named in, a chat that is full; a question past the services' length).
+  function askAgainAction(reason, attrs) {
+    return /\bTry asking again with\b|\bStart a new chat\b|\bShorten it\b/.test(failureText(reason)) ? null : {label: 'Try again', attrs: attrs};
+  }
+
+  // What failed: why, and the one way on. ``action``: {label, attrs} of its button (the surface's own handler), or none.
+  function renderFailure(reason, action) {
+    return '<div class="turn-content turn-failure"><div class="answer error" role="alert">' + escapeHtml(failureText(reason)) + '</div>' +
+      (action ? '<button type="button" class="turn-action" ' + action.attrs + '>' + escapeHtml(action.label) + '</button>' : '') +
+      '</div>';
+  }
+
+  // When a saved chat was last asked, in the reader's own time and words ("Dec 23, 10:15 AM"); '' for no date.
+  function shortTime(value) {
+    var date = new Date(value || NaN);
+    return isNaN(date) ? '' : date.toLocaleString(undefined, {month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'});
+  }
+
+  // Whether a key pressed in a question box sends the question: Enter on its own. The Enter that accepts a word while
+  // it is being composed (Japanese, Chinese, Korean) belongs to the word: it sent half a question (2026-12-24).
+  function sendsQuestion(event) {
+    return event.key === 'Enter' && !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey &&
+      !event.isComposing && event.keyCode !== 229;
   }
 
   function renderTurn(options) {
@@ -758,17 +885,73 @@
       String(options.assistantHtml || '') + '</div></div>';
   }
 
+  // A chat on screen: ``container`` holds its parts and ``scroller`` scrolls them (they can be one element). Returns
+  // {draw(parts), toEnd()}. ``parts`` is the whole chat in order, [{key, html}]: each turn, what is running, what the page
+  // says of them. A part keeps its element while it shows the same, so what a person selected in it stays, and the steps
+  // or the reason they opened or closed stay so when it shows something new (``left``: each panel, by its first class,
+  // that stood otherwise than it was drawn, ``shown``).
+  // The end of the chat is kept in view for a reader who is there. Redrawn whole at every change, a chat closed the
+  // steps opened in it and took a reader who had scrolled up back down (2026-12-24).
+  function createThread(container, scroller) {
+    var drawn = new Map();                                 // each part's element, what it shows and how it was left, by its key
+    function toEnd() { scroller.scrollTop = scroller.scrollHeight; }
+    function eachPanel(element, visit) {
+      Array.prototype.forEach.call(element.querySelectorAll('details'), function (panel) { visit(panel, panel.classList[0]); });
+    }
+    function draw(parts) {
+      var atEnd = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 40;
+      if (!drawn.size) container.replaceChildren();        // what the page showed before its script ran
+      var keys = parts.map(function (part) { return part.key; });
+      drawn.forEach(function (was, key) {
+        if (keys.indexOf(key) >= 0) return;
+        was.element.remove();
+        drawn.delete(key);
+      });
+      parts.forEach(function (part, index) {
+        var held = drawn.get(part.key), at = container.children[index];
+        if (!held) drawn.set(part.key, held = {element: container.ownerDocument.createElement('div'), html: '', shown: {}, left: {}});
+        if (at !== held.element) container.insertBefore(held.element, at || null);
+        if (held.html === part.html) return;
+        eachPanel(held.element, function (panel, kind) { if (panel.open !== held.shown[kind]) held.left[kind] = panel.open; });
+        held.element.innerHTML = held.html = part.html;
+        eachPanel(held.element, function (panel, kind) {
+          if (kind in held.left) panel.open = held.left[kind];
+          held.shown[kind] = panel.open;
+        });
+      });
+      if (atEnd) toEnd();
+    }
+    // What a person opens comes into view: the reason of the last answer opened under the foot of the chat, out of sight,
+    // and the mark seemed to do nothing (2026-12-24).
+    container.addEventListener('click', function (event) {
+      var summary = event.target.closest('summary');
+      if (summary) root.setTimeout(function () {
+        if (summary.parentElement.open) summary.parentElement.scrollIntoView({block: 'nearest'});
+      }, 0);
+    });
+    return {draw: draw, toEnd: toEnd};
+  }
+
   root.PrereasonerTurnRenderer = {
     analysisName: analysisName,
+    createThread: createThread,
     escapeAttribute: escapeAttribute,
     escapeHtml: escapeHtml,
     executionRan: executionRan,
+    failureText: failureText,
+    askAgainAction: askAgainAction,
+    renderAnswer: renderAnswer,
     renderAsks: renderAsks,
     renderAssistantTurn: renderAssistantTurn,
     renderCheck: renderCheck,
+    renderFailure: renderFailure,
+    renderStatus: renderStatus,
+    sendsQuestion: sendsQuestion,
     endingFailure: endingFailure,
-    turnAttempts: turnAttempts,
+    endedInFailure: endedInFailure,
+    unsavedReason: unsavedReason,
     TRACE_START_MS: TRACE_START_MS,
+    TRACE_QUIET_MS: TRACE_QUIET_MS,
     turnCheck: turnCheck,
     renderExecutionBadge: renderExecutionBadge,
     renderMarkdown: renderMarkdown,
@@ -790,6 +973,7 @@
     renderStepLink: renderStepLink,
     renderTurn: renderTurn,
     safeHttpUrl: safeHttpUrl,
+    shortTime: shortTime,
     stepDescription: stepDescription,
     stepLabel: stepLabel,
     stepLineage: stepLineage,

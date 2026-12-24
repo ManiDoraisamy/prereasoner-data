@@ -1,79 +1,70 @@
 <!doctype html><html lang=en><head>
-<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>Prereasoner · workbook</title>
 <link rel=preconnect href="https://fonts.googleapis.com"><link rel=preconnect href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel=stylesheet>
-<link rel=stylesheet href="/styles.css?v=15">
-<link rel=stylesheet href="/lib/conversation.css?v=6">
+<!-- The fonts are loaded beside the page: it stayed blank, its scripts waiting, for as long as Google's list of them was slow (2026-12-24). -->
+<link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel=stylesheet href="/styles.css?v=17">
+<link rel=stylesheet href="/lib/conversation.css?v=8">
 </head><body class=app>
 <!-- The read-only WORKBOOK (shared logic: lib/workbook.js; shared styles: styles.css).
      Green sheets = the user's tables (the AI never writes here). Blue sheets = one per
      reasoning step. Grey sheets = the reference lookups it used. -->
 <div class=screen>
   <div class=hdr>
-    <button class=menubtn id=menubtn aria-label="Conversations" aria-controls=drawer aria-expanded=false onclick=openDrawer()><svg viewBox="0 0 24 24" width=20 height=20 aria-hidden=true><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width=2 stroke-linecap=round fill=none/></svg></button>
+    <button class=menubtn type=button id=menubtn aria-label="Conversations" aria-controls=drawer aria-expanded=false onclick=openDrawer()><svg viewBox="0 0 24 24" aria-hidden=true><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     <div class=htitle id=htitle title=""></div>
-    <div class=spacer></div>
-    <div class=accountwrap id=accountwrap hidden><button class=accountbtn type=button id=accountbtn aria-label="Account" aria-haspopup=menu aria-expanded=false></button>
-      <div class=accountmenu id=accountmenu role=menu><div class=accountidentity id=accountidentity></div><a href="/support" role=menuitem>Support</a><a href="/privacy" role=menuitem>Privacy</a><a href="/terms" role=menuitem>Terms</a><button type=button id=signoutbtn role=menuitem>Sign out</button></div>
+    <div class=accountwrap id=accountwrap hidden><button class=accountbtn type=button id=accountbtn aria-label="Account" aria-controls=accountmenu aria-expanded=false></button>
+      <div class=accountmenu id=accountmenu><div class=accountidentity id=accountidentity></div><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><button type=button id=signoutbtn>Sign out</button></div>
     </div>
   </div>
   <div class=drawer-backdrop id=drawerback onclick=closeDrawer()></div>
   <aside class=drawer id=drawer aria-label="Conversations" aria-hidden=true inert>
-    <div class=drawerhd><span>Chats</span><button class=drawerx onclick=closeDrawer() aria-label="Close chats">&times;</button></div>
-    <div class=railtop><button class=convnew onclick="newConversation()">New chat</button></div>
+    <div class=drawerhd><span>Chats</span><button class=drawerx type=button onclick=closeDrawer() aria-label="Close chats">&times;</button></div>
+    <div class=railtop><button class=convnew type=button onclick="newConversation()">New chat</button></div>
     <div class=convlist id=convlist></div>
-    <div class=railuser id=draweruser hidden></div>
+    <div class=railuser id=railuser hidden></div>
   </aside>
   <div class=workmain>
     <div class=sheetside>
       <div class=sheetcard id=sheetcard>
         <div class=sheetmsg id=sheetmsg><span class=spin></span> Loading your data…</div>
       </div>
-      <div class=tabsbar>
-        <button class=tabarrow id=tabL onclick=scrollTabs(-1) aria-label="Previous sheets" disabled>&#8249;</button>
-        <button class=tabarrow id=tabR onclick=scrollTabs(1) aria-label="Next sheets" disabled>&#8250;</button>
+      <div class=tabsbar id=tabsbar>
+        <button class=tabarrow id=tabL onclick=scrollTabs(-1) aria-label="Previous sheets" hidden>&#8249;</button>
+        <button class=tabarrow id=tabR onclick=scrollTabs(1) aria-label="Next sheets" hidden>&#8250;</button>
         <div class=tabscroll id=tabstrip></div>
       </div>
     </div>
     <div class=rail>
-      <div class=railhead><span class=inputcount id=inputcount>0 sheets</span><button class=syncstate id=syncstate type=button hidden></button></div>
-      <div class=railscroll id=rail></div>
-      <div class=chatbar>
-        <textarea id=chatq rows=1 placeholder="Ask a follow-up…"></textarea>
-        <button id=chatsend class=sendbtn aria-label=Send disabled>&#8593;</button>
-      </div>
+      <div class=railhead id=railhead role=status hidden><span id=syncnote></span><button class=turn-action id=syncstate type=button hidden>Recalculate</button></div>
+      <div class=railscroll id=rail><div class=thread id=thread></div></div>
+      <div class=askbar><div class=composer>
+        <textarea id=chatq rows=1 placeholder="Ask a follow-up" aria-label="Ask a follow-up"></textarea>
+        <button class=composer-send id=chatsend type=button aria-label=Send disabled><svg viewBox="0 0 24 24" aria-hidden=true><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+      </div></div>
     </div>
   </div>
 </div>
-<script src="/lib/shared.js?v=3"></script>
+<script src="/lib/shared.js?v=4"></script>
 <script src="/lib/result-wire.js"></script>
-<script src="/lib/turn-renderer.js?v=11"></script>
+<script src="/lib/turn-renderer.js?v=13"></script>
 <script>
 window.WB_CONFIG = { endpoint: '/api/reason' };   // reason: composition over the uploaded sheets (+world joins)
 </script>
 <script src="/lib/workbook-reference.js"></script>
 <script src="/lib/upload-limits.js"></script>
-<script src="/lib/workbook-conversations.js?v=12"></script>
-<script src="/lib/workbook.js?v=16"></script>
-<script type="module">
+<script src="/lib/xlsx-reader.js"></script>
+<script src="/lib/workbook-conversations.js?v=14"></script>
+<script src="/lib/workbook.js?v=18"></script>
+<script>signInCode().catch(()=>fail(signInFailure(),{way:'reload'}));</script>
+<script type=module onerror="signInBlocked()">
 // ensureSignedIn resolves the uid, resolves null when redirecting to Google, and THROWS when a
 // redirect came back without a session (the loop-breaker) — show that instead of looping.
-import { auth, ensureSignedIn, signOutUser } from "/lib/firebase-init.js";
-function showAccount(user){
-  if(!user)return;const wrap=document.getElementById('accountwrap'),btn=document.getElementById('accountbtn'),menu=document.getElementById('accountmenu');
-  const name=(user.displayName||'').trim()||(user.email||'').trim()||'Account';wrap.hidden=false;btn.textContent=name.slice(0,1).toUpperCase();
-  const identity=document.getElementById('accountidentity');identity.textContent='';const strong=document.createElement('strong');strong.textContent=name;
-  const email=document.createElement('span');email.textContent=user.email||'';identity.append(strong,email);
-  btn.onclick=event=>{event.stopPropagation();const open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');};
-  document.addEventListener('click',()=>{menu.classList.remove('open');btn.setAttribute('aria-expanded','false');});
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
-  document.getElementById('signoutbtn').onclick=async()=>{await forgetInputEdits();await signOutUser();location.href='/';};
-  const drawerUser=document.getElementById('draweruser');drawerUser.textContent='';
-  const avatar=document.createElement('span');avatar.className='railav';avatar.textContent=name.slice(0,1).toUpperCase();
-  const who=document.createElement('span');who.className='railwho';who.textContent=name;who.title=user.email||name;
-  drawerUser.append(avatar,who);drawerUser.hidden=false;
-}
-try { if (await ensureSignedIn()){ showAccount(auth.currentUser); run(); } }
-catch (e) { fail((e && e.message) || 'Google sign-in did not complete — please try again.'); }
+import { ensureSignedIn } from "/lib/firebase-init.js";
+import { showAccount } from "/lib/account.js";
+signInReady();
+try { if (await ensureSignedIn()){ showAccount(); run(); } }
+catch (error) { fail(signInFailure(error),{way:'reload'}); }
 </script></body></html>

@@ -7,10 +7,17 @@ function urlConvId(){ const m=(location.pathname||'').match(/\/reason\/(c_[0-9a-
 // holds no conversation, so nothing is asked on it (a deleted conversation's link kept the session's previous
 // conversation, and the follow-ups typed there went into it, 2026-12-14).
 function linkUnopened(){ const id=urlConvId(); return !!id&&id!==convId(); }
+// Whether the chat this tab holds is the signed-in account's. One asked on the home page before anybody signed in is
+// whoever's signs in for it. The tab outlives a sign-in: the page drew one person's chat to the next (2026-12-24).
+function ownChat(){
+  const uid=window.__uid; let owner=null;
+  try{ owner=sessionStorage.getItem(SS.OWNER); if(uid&&!owner)sessionStorage.setItem(SS.OWNER,uid); }catch(_){}
+  return !uid||!owner||owner===uid;
+}
 // A follow-up attaches to this page's conversation: one whose id has landed (a new conversation's arrives with its first
 // answer, else the follow-up would start another), or one whose last turn failed and is asked again.
 let recoveringAnalysis=false;
-function canFollowUp(){ return !recoveringAnalysis&&!linkUnopened()&&!(FAILHOME&&urlConvId())&&!!((SETTLED&&convId())||FAILMSG); }
+function canFollowUp(){ return !recoveringAnalysis&&!linkUnopened()&&!(FAILWAY==='home'&&urlConvId())&&!!((SETTLED&&convId())||FAILMSG); }
 function urlAnalysis(){
   try{
     const params=new URLSearchParams(location.search),id=params.get('analysis_id')||'',raw=params.get('revision')||'';
@@ -49,6 +56,14 @@ async function sheetsFingerprint(){
   return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
 }
 function uploadRecord(){try{return JSON.parse(sessionStorage.getItem(SS.UPLOADED)||'null');}catch(_){return null;}}
+// The name the store keeps the page's sheet `at` by, which is the engine's name for it: "Q3 Sales" is "q3_sales" there. A
+// sheet opened from the store has it already; of one this page sent, the upload's answer said it. Compared by the page's
+// own name, an edit kept for "Orders" found no sheet when its chat was opened again, and another tab's edit of it was
+// overwritten (2026-12-24).
+function storedName(at){
+  const last=uploadRecord(), names=last&&last.cid===convId()&&last.names;
+  return names&&names.length===SHEETS.length?names[at]:(SHEETS[at]||{}).name;
+}
 // A reopened conversation's sheets, as the page loaded them, are its stored snapshot.
 async function settleUploadRecord(){
   const last=uploadRecord();
@@ -63,6 +78,7 @@ async function settleUploadRecord(){
 // older copy sent it whole over the newer one, and the other tab's cells went back without a word (the e97ce2b5 gate,
 // 2026-12-18). uploadedSource then merges the person's edit into the stored sheets (workbook.js mergeMovedSheets).
 async function syncSheets(token,cid,question,fingerprint){
+  if(typeof uploadingSheets==='function')uploadingSheets();
   const last=uploadRecord(),base=cid&&last&&last.cid===cid&&last.sourceHash?last.sourceHash:'';
   // the body measured as sent (upload-limits.js syncBody: its bytes against syncBytes, gzip-compressed where the browser
   // compresses, against requestBytes): refused here, in words, before the engine refuses the whole body
@@ -75,8 +91,9 @@ async function syncSheets(token,cid,question,fingerprint){
   const j=await r.json().catch(()=>({}));
   if(r.status===409&&j.source_hash)throw Object.assign(new Error('The sheets changed again in another tab, on another '
     +'device or in the sidebar while yours were sent. Ask again to send yours with their changes.'),{movedTo:j.source_hash});
-  if(!r.ok||!j.conversation_id||!j.source_hash)throw new Error(j.error||('the sheets could not be uploaded (HTTP '+r.status+')'));
-  try{sessionStorage.setItem(SS.UPLOADED,JSON.stringify({cid:j.conversation_id,sourceHash:j.source_hash,fingerprint}));}catch(_){}
+  if(!r.ok||!j.conversation_id||!j.source_hash)
+    throw Object.assign(new Error(j.error||'the sheets could not be uploaded — please try again'),{missing:!!cid&&r.status===404});   // the chat was deleted
+  try{sessionStorage.setItem(SS.UPLOADED,JSON.stringify({cid:j.conversation_id,sourceHash:j.source_hash,fingerprint,names:j.names}));}catch(_){}
   return {conversation_id:j.conversation_id,source_hash:j.source_hash,stale:j.stale};
 }
 async function uploadedSource(token,question,force){
@@ -116,7 +133,7 @@ async function storedSheets(token,cid){
   const r=await fetch(API_BASE+'/api/conversation?id='+encodeURIComponent(cid),{headers:{Authorization:'Bearer '+token}});
   const j=r.ok?await r.json().catch(()=>null):null;
   if(!j||j.conversation_id!==cid||!j.source_hash||!Array.isArray(j.tables))
-    throw new Error('the conversation’s sheets could not be read (HTTP '+r.status+')');
+    throw Object.assign(new Error('the chat’s sheets could not be read — please try again'),{missing:r.status===404});
   if(convId()!==cid)throw new Error('another conversation is open');
   return j;
 }
@@ -187,14 +204,13 @@ function setConversation(cid){
   if(urlConvId()!==cid){ try{ history.replaceState({}, '', '/reason/'+cid+executionQuery()); }catch(_){} }
   const b=$('chatsend'); if(b) b.disabled=!canFollowUp();   // now that the id landed, a follow-up can safely attach to this conversation
 }
-function prettyTs(iso){ if(!iso)return ''; try{ return new Date(iso).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(_){ return ''; } }
 async function listConversations(before){
   try{ const tk=await window.ensureToken();
     const url=API_BASE+'/api/conversations?limit=50'+(before?'&before='+encodeURIComponent(before):'');
     const r=await fetch(url,{headers:{Authorization:'Bearer '+tk}});
-    if(!r.ok) throw new Error('Could not load chats (HTTP '+r.status+'). Please retry.'); const j=await r.json();
+    if(!r.ok) throw new Error('Could not load your chats.'); const j=await r.json();
     return {conversations:j.conversations||[],next_cursor:j.next_cursor||null};
-  }catch(error){ return {conversations:[],next_cursor:null,error:error.message||'Could not load chats. Please retry.'}; }
+  }catch(error){ return {conversations:[],next_cursor:null,error:window.PrereasonerTurnRenderer.failureText(error)}; }
 }
 // Home history, the workbook drawer and a direct link all load through the same owner.
 let conversationLoad=0;
@@ -215,7 +231,7 @@ async function loadConversation(id){
     // mergedTurns): Home loaded no renderer and marked it done, so the reason page skipped its own read and a chat
     // opened from Home's history lacked a turn asked in another tab (the outside review of 238f100d, 2026-12-16).
     const merged=Array.isArray(j.turns)&&!!(window.PrereasonerTurnRenderer&&window.PrereasonerTurnRenderer.mergedTurns);
-    const fields={...conversationSourceFields(j),[SS.Q]:j.question||'',
+    const fields={...conversationSourceFields(j),[SS.OWNER]:window.__uid||null,[SS.Q]:j.question||'',
       pr_conv_state:st?JSON.stringify(st):null,pr_orch_history:null,pr_conversation_id:id,pr_turns_read:merged?id:null};
     const stored=await SHEET_HANDOFF.put(SS.TABLES,j.tables||[],{current,fields});
     return stored&&current()?200:null;
@@ -223,19 +239,27 @@ async function loadConversation(id){
 }
 async function openConversation(id){
   const item=document.querySelector('.convitem[data-cid="'+id+'"]');
-  if(item){item.classList.remove('err');item.classList.add('loading');}
+  conversationListError('');if(item)item.classList.add('loading');
   const status=await loadConversation(id);
   if(item)item.classList.remove('loading');
   if(status===null)return;
-  if(status===200)location.href='/reason/'+id+executionQuery();
-  else if(item)item.classList.add('err');
+  if(status===200){location.href='/reason/'+id+executionQuery();return;}
+  // Why it did not open: a click that failed changed nothing on the screen (2026-12-24).
+  if(status===404){ if(item)item.remove(); conversationListError('That chat is no longer here. It may have been deleted.',null); }
+  else conversationListError('That chat did not open. Check your connection, then try again.',()=>openConversation(id));
+}
+// What this tab keeps of the chat it shows, beside its sheets and its question: another chat starts without it.
+const CHAT_KEYS=['pr_conversation_id','pr_orch_history','pr_conv_state','pr_turns_read','pr_store_opened','pr_sheets_reread',
+  SS.RUNNING,SS.SOURCE_INFO,SS.OWNER];
+// The whole chat dropped from this tab: a new one starts, or the person signs out.
+function forgetChat(){
+  try{ [...CHAT_KEYS,SS.Q,SS.UPLOADED].forEach(k=>sessionStorage.removeItem(k)); }catch(_){}
+  return Promise.all([SHEET_HANDOFF.clear(SS.TABLES).catch(()=>{}),forgetInputEdits()]);
 }
 function newConversation(){
   ++conversationLoad;
-  let route='/';try{const saved=sessionStorage.getItem(SS.ENTRY_ROUTE)||'/';if(/^\/(sheets|excel|csv)?\/?$/.test(saved))route=saved.replace(/\/$/,'')||'/';
-    ['pr_conversation_id','pr_orch_history','pr_conv_state',SS.Q].forEach(k=>sessionStorage.removeItem(k));
-  }catch(_){}
-  Promise.all([SHEET_HANDOFF.clear(SS.TABLES).catch(()=>{}),forgetInputEdits()]).finally(()=>{location.href=route+executionQuery();});
+  let route='/';try{const saved=sessionStorage.getItem(SS.ENTRY_ROUTE)||'/';if(/^\/(sheets|excel|csv)?\/?$/.test(saved))route=saved.replace(/\/$/,'')||'/';}catch(_){}
+  forgetChat().finally(()=>{location.href=route+executionQuery();});
 }
 function setDrawer(open){
   open=!!open;const drawer=$('drawer'),back=$('drawerback');if(!drawer)return;
@@ -260,51 +284,51 @@ async function renderDrawer(){
   showConversationQuota(list);
   if(!convs.length){ list.innerHTML='<div class=convempty>Your previous chats will appear here.</div>'; return; }
   appendConversationItems(list,convs);
-  if(page.next_cursor){ let cursor=page.next_cursor; const more=document.createElement('button'); more.className='convclear'; more.textContent='Load older conversations';
+  if(page.next_cursor){ let cursor=page.next_cursor; const more=document.createElement('button'); more.className='convclear'; more.textContent='Show older chats';
     more.onclick=async()=>{more.disabled=true;const next=await listConversations(cursor);if(next.error){conversationListError(next.error);more.disabled=false;return;}appendConversationItems(list,next.conversations,more);
       cursor=next.next_cursor;if(cursor)more.disabled=false;else more.remove();}; list.appendChild(more); }
-  const clr=document.createElement('button'); clr.className='convclear'; clr.dataset.clearAll='1';
-  clr.textContent=clearingConversations?'Deleting chats…':'Clear all conversations'; clr.disabled=clearingConversations; clr.onclick=clearAllConvs;
+  const clr=document.createElement('button'); clr.className='convclear danger'; clr.dataset.clearAll='1';
+  clr.textContent=clearingConversations?'Deleting chats…':'Delete all chats'; clr.disabled=clearingConversations; clr.onclick=clearAllConvs;
   list.appendChild(clr);
 }
-// Build with the DOM API (dataset + textContent), never string-concatenated HTML — the conversation
-// id/question come from the server and must not be interpolated into markup or an inline handler.
+// Built with the DOM API (dataset + textContent), never string-concatenated HTML: the conversation id and question come
+// from the server and must not be interpolated into markup or an inline handler. Each chat is a link, so the keyboard
+// opens it and a new tab can hold it; only the pointer could, and only here (2026-12-24).
+const DELETE_ICON='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function appendConversationItems(list,items,before=null){
-  const cur=convId();
+  const cur=convId(), make=(tag,className,fields)=>Object.assign(document.createElement(tag),{className},fields);
   items.forEach(c=>{
-    const b=document.createElement('div'); b.className='convitem'+(c.id===cur?' on':''); b.dataset.cid=c.id;
-    const q=document.createElement('div'); q.className='cq'; q.textContent=c.question||'(untitled)'; b.appendChild(q);
-    if(c.ts){ const t=document.createElement('div'); t.className='ct'; t.textContent=prettyTs(c.ts); b.appendChild(t); }
-    const x=document.createElement('button'); x.className='convdel'; x.type='button'; x.dataset.del=c.id; x.title='Delete chat'; x.setAttribute('aria-label','Delete chat');
-    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    icon.setAttribute('viewBox','0 0 24 24'); icon.setAttribute('aria-hidden','true'); icon.setAttribute('focusable','false');
-    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d','M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3');
-    path.setAttribute('fill','none'); path.setAttribute('stroke','currentColor'); path.setAttribute('stroke-width','1.8');
-    path.setAttribute('stroke-linecap','round'); path.setAttribute('stroke-linejoin','round');
-    icon.appendChild(path); x.appendChild(icon); b.appendChild(x);
-    list.insertBefore(b,before);
+    const item=make('div','convitem'+(c.id===cur?' on':'')); item.dataset.cid=c.id;
+    const open=make('a','convopen',{href:'/reason/'+encodeURIComponent(c.id)+executionQuery(),title:c.question||''});
+    if(c.id===cur)open.setAttribute('aria-current','page');
+    open.append(make('span','cq',{textContent:c.question||'Untitled chat'}));
+    if(c.ts)open.append(make('span','ct',{textContent:window.PrereasonerTurnRenderer.shortTime(c.ts)}));
+    const x=make('button','convdel',{type:'button',title:'Delete chat',innerHTML:DELETE_ICON});
+    x.dataset.del=c.id; x.setAttribute('aria-label','Delete chat');
+    item.append(open,x); list.insertBefore(item,before);
   });
 }
 async function showConversationQuota(list){
   try{const tk=await window.ensureToken();const r=await fetch(API_BASE+'/api/conversation/quota',{headers:{Authorization:'Bearer '+tk}});if(!r.ok)return;
-    const quota=await r.json();if(!Number.isFinite(quota.used)||!Number.isFinite(quota.limit))return;
+    const quota=await r.json();if(!Number.isFinite(quota.used)||!(quota.used>=quota.limit*.9))return;   // said once it matters
     let item=list.querySelector('.convquota');if(!item){item=document.createElement('div');item.className='convempty convquota';list.prepend(item);}
-    item.textContent=quota.used+' of '+quota.limit+' saved chats'+(quota.used>=quota.limit?'. Delete a saved chat to start another, or continue an existing chat.':'.');
+    item.textContent=quota.used+' of '+quota.limit+' saved chats.'+(quota.used>=quota.limit?' Delete one to start another.':'');
   }catch(_){} // quota metadata is optional; a failure must not replace working history
 }
-// One binding for the conversation list, used by BOTH surfaces that render it: the /reason
-// drawer and the signed-in home rail. Delegated, so it survives renderDrawer() rebuilds.
+// One binding for the panel of chats, on the home page and the chat page. Delegated, so it survives renderDrawer() rebuilds.
 function bindConversationList(){
   const cl=$('convlist'); if(!cl||cl._convBound) return; cl._convBound=true;
   cl.addEventListener('click',e=>{
-    const del=e.target.closest('.convdel'); if(del){ e.stopPropagation(); deleteConv(del.dataset.del); return; }
-    const it=e.target.closest('.convitem'); if(it&&it.dataset.cid) openConversation(it.dataset.cid); });
+    const del=e.target.closest('.convdel'); if(del){ deleteConv(del.dataset.del); return; }
+    const open=e.target.closest('.convopen');
+    if(!open||e.ctrlKey||e.metaKey||e.shiftKey)return;        // a new tab or window is the browser's to open
+    e.preventDefault(); openConversation(open.closest('.convitem').dataset.cid); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDrawer(); });
 }
 async function deleteConversationRequest(id){
   const tk=await window.ensureToken();
   const r=await fetch(API_BASE+'/api/conversation/delete',{method:'POST',headers:{'content-type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({id})});
-  if(!r.ok)throw new Error('Chat was not deleted (HTTP '+r.status+'). Please retry.');
+  if(!r.ok)throw new Error('That chat was not deleted.');
 }
 function setItemPending(it,pending){
   if(!it)return;
@@ -314,11 +338,18 @@ function setItemPending(it,pending){
 async function deleteConv(id){
   const it=document.querySelector('.convitem[data-cid="'+id+'"]');
   if(clearingConversations||(it&&it.dataset.pending))return;
-  setItemPending(it,true);
+  conversationListError('');setItemPending(it,true);
   try{ await deleteConversationRequest(id); }
-  catch(error){conversationListError(error.message||'Chat was not deleted. Check your connection and retry.');return;}
+  catch(error){conversationListError(window.PrereasonerTurnRenderer.failureText(error),()=>deleteConv(id));return;}
   finally{setItemPending(it,false);}
-  if(id===convId()) newConversation(); else renderDrawer();   // deleting the open one -> start fresh
+  chatsDeleted(id===convId());
+}
+// `own`: the chat this tab holds went too. The page that shows it starts a new one; the home page stays as it is, for it
+// lost the question being typed and the files attached with it (2026-12-24).
+function chatsDeleted(own){
+  if(own&&urlConvId()){ newConversation(); return; }
+  if(own) forgetChat();
+  renderDrawer();
 }
 // "Clear all" deletes the chats one at a time with each chat's own delete call, newest first, and each leaves the
 // list as its deletion lands. One request that deleted every chat held a database lock on all of their tables at
@@ -326,7 +357,7 @@ async function deleteConv(id){
 // the chats not yet deleted; clearing again continues.
 let clearingConversations=false;
 async function clearAllConvs(){
-  if(clearingConversations||!confirm('Delete ALL your conversations? This cannot be undone.'))return;
+  if(clearingConversations||!confirm('Delete all your chats? This cannot be undone.'))return;
   clearingConversations=true;
   const open=convId(),done=new Set();
   const list=()=>$('convlist');
@@ -339,13 +370,13 @@ async function clearAllConvs(){
       if(page.error)throw new Error(page.error);
       const pending=page.conversations.filter(c=>!done.has(c.id));
       if(!pending.length){
-        if(page.conversations.length)throw new Error('Chats were listed again after they were deleted. Please retry.');
+        if(page.conversations.length)throw new Error('Chats were listed again after they were deleted.');
         break;
       }
       const item=c=>list()&&list().querySelector('.convitem[data-cid="'+c.id+'"]');
       if(list())appendConversationItems(list(),pending.filter(c=>!item(c)),list().querySelector('.convclear'));
       for(const c of pending){
-        const it=item(c);if(!it)throw new Error('The chat list closed. Clear all again to continue.');
+        const it=item(c);if(!it)throw new Error('The list of chats closed. Delete all again to go on.');
         setItemPending(it,true);
         try{await deleteConversationRequest(c.id);}catch(error){setItemPending(it,false);throw error;}
         it.remove();done.add(c.id);
@@ -353,20 +384,22 @@ async function clearAllConvs(){
       }
     }
   }catch(error){
-    clearingConversations=false;progress('Clear all conversations');
-    conversationListError((error.message||'Chats were not deleted. Check your connection and retry.')
-      +(done.size?' '+done.size+' deleted before this one.':''));
+    clearingConversations=false;progress('Delete all chats');
+    conversationListError(window.PrereasonerTurnRenderer.failureText(error)+(done.size?' '+done.size+' deleted before it.':''),clearAllConvs);
     return;
   }
   clearingConversations=false;
-  if(open&&done.has(open)) newConversation(); else renderDrawer();   // the open chat is gone -> start fresh
+  chatsDeleted(!!open&&done.has(open));
 }
 
-function conversationListError(message){
+// What failed here, above the chats that are still there, and its way on (``again``; none: null). '' takes it away.
+function conversationListError(message,again=renderDrawer){
   const list=$('convlist');if(!list)return;
+  let box=list.querySelector('.converror');if(!message){if(box)box.remove();return;}
   const loading=list.querySelector('.convempty');if(loading&&loading.textContent==='Loading…')loading.remove();
-  let box=list.querySelector('.converror');if(!box){box=document.createElement('div');box.className='convempty converror';box.setAttribute('role','alert');list.prepend(box);}
-  box.textContent=message+' ';const retry=document.createElement('button');retry.type='button';retry.textContent='Retry';retry.onclick=renderDrawer;box.appendChild(retry);
+  if(!box){box=document.createElement('div');box.className='convempty converror';box.setAttribute('role','alert');list.prepend(box);}
+  box.textContent=message;if(!again)return;
+  const retry=document.createElement('button');retry.type='button';retry.textContent='Try again';retry.onclick=again;box.append(' ',retry);
 }
 
 /* ---- conversation snapshot: persist a RENDERABLE view of the conversation (turns + derived sheets + result +
@@ -374,8 +407,8 @@ function conversationListError(message){
    from the stored `tables`; master (per-user) reloads via loadMaster; only the derivation + rail are snapshotted. */
 function convSnapshot(){
   const turns=CHAT.map(t=>({q:t.q, reply:t.reply||'', analysis:t.analysis||null, check:t.check||null, key:t.key||undefined,
-    failed:t.failed||undefined}));
-  if(SETTLED && turnReply()) turns.push({q:question, reply:turnReply(), analysis:TURN_ANALYSIS||null, check:CHECK||null, key:TURN_KEY});   // the live (settled) turn isn't archived yet
+    failed:t.failed||undefined, read:t.read&&t.read.length?t.read:undefined}));
+  if(SETTLED && !FAILMSG && turnReply()) turns.push({q:question, reply:turnReply(), analysis:TURN_ANALYSIS||null, check:CHECK||null, key:TURN_KEY, read:liveAsks()});   // the live (settled) turn isn't archived yet
   if(!turns.length) return null;
   const sheets=BOOK.filter(s=>s.cls==='deriv'||s.cls==='ref'||(s.cls==='master'&&(!s.saved||s.dirty))).map(s=>({
     id:s.id, cls:s.cls, name:s.name, cols:s.cols||[],
@@ -445,11 +478,14 @@ function convStateRequest(body,tk){
 async function sendConvStates(){
   while(_saveNext){
     const {body,full}=_saveNext; _saveNext=null;
-    try{ const tk=await window.ensureToken(); _saveToken=tk;
+    let signedIn=false;
+    try{ const tk=await window.ensureToken(); signedIn=true; _saveToken=tk;
       const response=await fetch(API_BASE+'/api/conversation/state',convStateRequest(body,tk));
       // A late reply must never roll back a newer turn or replace a newly opened conversation.
       if(!response.ok){
-        if(stillLatestSave(full))conversationSaveError('This chat view was not saved (HTTP '+response.status+'). Your answer is still available. Download it or retry saving.');
+        const refused=await response.json().catch(()=>null);
+        // a chat deleted elsewhere takes no save: its next question starts a new one (workbook.js leaveDeletedChat)
+        if(stillLatestSave(full)&&response.status!==404)conversationSaveError(notSaved(refused&&refused.error));
         continue;
       }
       // The store says whether the saved answer is stale: another tab may have uploaded since it was computed, and
@@ -457,8 +493,9 @@ async function sendConvStates(){
       const saved=await response.json();
       if(_saveUnconfirmed===body)_saveUnconfirmed=null;
       if(!stillLatestSave(full))continue;
+      conversationSaveError('');
       storeSaysStale(full.cid,saved.stale);
-    }catch(error){if(stillLatestSave(full))conversationSaveError('This chat view was not saved. Check your connection and retry saving.');}
+    }catch(error){if(stillLatestSave(full))conversationSaveError(notSaved('',signedIn?null:error));}
   }
 }
 function flushConvState(){                                    // the page is going: the snapshot no response confirmed goes with it
@@ -484,7 +521,7 @@ function saveConvState(){                                     // persist the sna
     if(st){ try{ sessionStorage.setItem('pr_conv_state',JSON.stringify(st)); }catch(inner){ console.warn('conversation snapshot could not be cached',inner&&inner.name||'Error'); } }
     else console.warn('conversation snapshot exceeds both persistence limits',error&&error.name||'Error');
   }
-  if(!st){conversationSaveError('This workbook is too large to save. Your answer is still available; download it before leaving.');return;}
+  if(!st){conversationSaveError('Your unsaved reference sheets are too large to keep with this chat. Save each one as a reference, or remove some of its rows.');return;}
   const body=JSON.stringify({id:cid, state:st});
   _saveNext={body,full}; _saveUnconfirmed=body;              // durable server persist (survives a fresh session / other device)
   startConvSave();
@@ -492,10 +529,20 @@ function saveConvState(){                                     // persist the sna
 function startConvSave(){
   if(!_saveFlight)_saveFlight=sendConvStates().finally(()=>{_saveFlight=null; if(_saveNext)startConvSave();});
 }
+// Why the chat's latest state is not saved, said under it with a way to save it again; '' once it is. It was a strip in
+// colours of its own that stayed after a later save had landed, and offered a download the page does not have (2026-12-24).
+let SAVE_ERROR='';
 function conversationSaveError(message){
-  let box=document.getElementById('conversation-save-error');
-  if(!box){box=document.createElement('div');box.id='conversation-save-error';box.setAttribute('role','alert');box.style.cssText='padding:10px;background:#fff4df;color:#6c4200;';const host=$('chat')||$('chatrail')||document.body;host.appendChild(box);}
-  box.textContent=message+' ';const retry=document.createElement('button');retry.type='button';retry.textContent='Retry save';retry.onclick=()=>{box.remove();saveConvState();};box.appendChild(retry);
+  if(SAVE_ERROR===message)return;
+  SAVE_ERROR=message; if(typeof renderRail==='function')renderRail();
+}
+function saveAgain(){ conversationSaveError(''); saveConvState(); }
+function notSaved(refused,signIn){
+  if(/storage limit/i.test(refused||''))return 'Your saved chats are full, so this one is not saved. Delete a chat you no longer need, then save again.';
+  if(/too large/i.test(refused||''))return 'This chat has grown too large to save. Start a new chat to keep your next answers.';
+  // `signIn`: why there was none to send it with (it ran out, or is another account's), which says its own way on
+  if(signIn)return 'This chat is not saved yet. '+window.PrereasonerTurnRenderer.failureText(signIn);
+  return 'This chat is not saved yet. Check your connection, then save again.';
 }
 function restoredSheetExecution(st,s){
   return normalizedExecution((s&&s.execution)||((st&&st.v<3)&&st.execution));
@@ -524,7 +571,7 @@ function withKeptTurns(st,kept,cid){
   const merged=shared.mergedTurns(base.turns,kept,{question:t=>t.q,reply:t=>t.reply,analysis:t=>t.analysis});
   const turns=merged.turns.map(({saved,kept:view})=>saved||{q:view.question, reply:view.reply, analysis:view.analysis,
     check:view.check, key:view.key, failed:view.status==='failed'||undefined,
-    asks:view.calls?shared.renderAsks(view.calls.map(c=>c.read_as||c.question),view.question):undefined});
+    read:view.calls?view.calls.map(c=>c.read_as||c.question):undefined});
   if(!merged.behind)return {...base, turns};
   return {...base, turns, behind:true, viewedAnalysis:null,
     history:shared.turnsHistory(turns.map(t=>({question:t.q, reply:t.reply, failed:t.failed})))};
@@ -546,7 +593,7 @@ function restoreConvState(st){                               // render a stored 
     return false;
   }
   noteExecution(st.execution);                               // v1/v2 fallback; v3 stores provenance per sheet
-  (st.sheets||[]).forEach(s=>{ const step=restoredStep(s); BOOK.push({id:s.id||('r'+BOOK.length), cls:s.cls, name:step.name, cols:s.cols||[],
+  (st.sheets||[]).forEach(s=>{ const step=restoredStep(s); BOOK.push({id:/^[\w-]+$/.test(s.id||'')?s.id:'r'+BOOK.length, cls:s.cls, name:step.name, cols:s.cols||[],
       rows:s.rows||[], sql:s.sql||'', python:s.python||'', desc:step.desc, result:!!s.result, columnProvenance:s.columnProvenance||[], saved:!!s.saved, dirty:!!s.dirty,
       viewName:s.viewName||'',op:s.op||'',inputs:s.inputs||[],section:s.section||null,sectionLabel:s.sectionLabel||'',
       sectionQuestion:s.sectionQuestion||'',sectionInputs:s.sectionInputs||[],isOutput:!!s.isOutput,
@@ -561,13 +608,14 @@ function restoreConvState(st){                               // render a stored 
   }
   const turns=st.turns.slice(), last=turns.pop();
   VIEWED_ANALYSIS=st.viewedAnalysis||((last&&last.analysis)||null); ANALYSIS_ERROR=null;
-  CHAT=turns.map((t,i)=>{ const turn={q:t.q, reply:t.reply||'', analysis:t.analysis||null, check:t.check||null,
-      key:t.key||undefined, failed:!!t.failed, asks:t.asks||''};
-    turn.html=turn.failed?'<div class=statusline>&#9888; '+esc(turn.reply)+'</div>':archivedTurnHtml(turn,i,true); return turn; });
+  CHAT=turns.map(t=>({q:t.q, reply:t.reply||'', analysis:t.analysis||null, check:t.check||null, key:t.key||undefined, failed:!!t.failed,
+    read:Array.isArray(t.read)?t.read:[]}));
   // the saved chat's last turn is the live one now, under its key; a saved answer is not retried by itself
   TURN_KEY=(last&&last.key)||newTurnKey(); RETRYING=false; REVISED=false; OWED=true;
   if(last){ question=last.q; TURN_ANALYSIS=last.analysis||null; CHECK=last.check||null;
-    try{ sessionStorage.setItem(SS.Q, last.q); }catch(_){}; CONV=last.reply||''; }
+    try{ sessionStorage.setItem(SS.Q, last.q); }catch(_){}
+    if(last.failed) FAILMSG=last.reply||'something went wrong';   // asked again under its key, the answer takes its place
+    else{ CONV=last.reply||''; CALLS=(Array.isArray(last.read)?last.read:[]).map(question=>({question})); } }
   if(Array.isArray(st.history)) HISTORY=st.history;
   if(Array.isArray(st.datasetSemantics)) DS_META=st.datasetSemantics;
   SETTLED=true; DONE=true; STATUS='';

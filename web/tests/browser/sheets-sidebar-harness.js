@@ -1,8 +1,8 @@
 // Runs the Google Sheets add-on's sidebar (sheets-addon/Sidebar.html) as Sheets runs it: on an Apps Script
-// content origin, loading the web rail's shared component, the upload importer and the shared Firebase
-// module from chat.prereasoner.com (served here from web/public), with google.script.run standing in for
-// Code.js and a realtime database the caller drives (window.__rtdb). Used by the browser test
-// (sheets-sidebar.spec.js) and the Marketplace artwork (docs/marketplace/render-review-assets.js).
+// content origin, loading the shared panel, the upload importer and the shared Firebase module from
+// chat.prereasoner.com (served here from web/public), with google.script.run standing in for Code.js and a
+// realtime database the caller drives (window.__rtdb); and its "Previous conversations" window. Used by the browser
+// test (sheets-sidebar.spec.js) and the Marketplace artwork (docs/marketplace/render-review-assets.js).
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -15,7 +15,7 @@ const types = {'.js': 'text/javascript; charset=utf-8', '.css': 'text/css; chars
 const fakeFirebase = {
   'firebase-app.js': 'export function initializeApp(){return {}}',
   'firebase-auth.js': `
-    const auth = {currentUser: null, authStateReady: async () => {}};
+    const auth = window.__auth = {currentUser: null, authStateReady: async () => {}};
     export function getAuth(){ return auth; }
     export class GoogleAuthProvider { addScope(){} static credential(idToken, accessToken){ return {idToken, accessToken}; } }
     export class OAuthProvider { setCustomParameters(){} }
@@ -48,13 +48,12 @@ const views = [
     inputs: ['france_orders'], is_output: true}
 ];
 
-// Opens the sidebar on `page` with the sheet `rows`; google.script.run calls are recorded in window.__calls
-// and askPrereasoner waits in window.__server.pendingAsk for the caller to answer. `failing` maps a server
-// function to the message Apps Script rejects it with.
-async function openSidebar(page, rows, failing = {}, workbookOptions = {}) {
-  const sidebar = fs.readFileSync(path.join(root, 'sheets-addon/Sidebar.html'), 'utf8')
-    .replace('<?!= reasonBase ?>', JSON.stringify('https://chat.prereasoner.com/reason/'));
-  await page.route(SIDEBAR_URL, route => route.fulfill({contentType: 'text/html; charset=utf-8', body: sidebar}));
+// One of the add-on's pages as Apps Script sends it (`values`: what Code.js writes into it), and the files it loads.
+async function serve(page, shell, values) {
+  const html = Object.entries({reasonBase: 'https://chat.prereasoner.com/reason/', ...values}).reduce((text, [name, value]) =>
+    text.replace(`<?!= ${name} ?>`, () => JSON.stringify(value).replace(/</g, '\\u003c')),
+    fs.readFileSync(path.join(root, 'sheets-addon', shell), 'utf8'));
+  await page.route(SIDEBAR_URL, route => route.fulfill({contentType: 'text/html; charset=utf-8', body: html}));
   await page.route('https://chat.prereasoner.com/**', route => {
     const file = path.join(publicDir, new URL(route.request().url()).pathname);
     if (!file.startsWith(publicDir) || !fs.existsSync(file)) return route.fulfill({status: 404, body: ''});
@@ -63,7 +62,19 @@ async function openSidebar(page, rows, failing = {}, workbookOptions = {}) {
   });
   await page.route('https://www.gstatic.com/firebasejs/**', route => route.fulfill({contentType: 'text/javascript',
     headers: {'access-control-allow-origin': '*'}, body: fakeFirebase[path.basename(new URL(route.request().url()).pathname)]}));
-  await page.route('https://ssl.gstatic.com/**', route => route.fulfill({contentType: 'text/css', body: ''}));
+}
+
+// Opens the "Previous conversations" window on what the script read for it (Code.js listPreviousConversations).
+async function openPrevious(page, initialData) {
+  await serve(page, 'Previous.html', {initialData});
+  await page.goto(SIDEBAR_URL);
+}
+
+// Opens the sidebar on `page` with the sheet `rows`; google.script.run calls are recorded in window.__calls
+// and askPrereasoner waits in window.__server.pendingAsk for the caller to answer. `failing` maps a server
+// function to the message Apps Script rejects it with.
+async function openSidebar(page, rows, failing = {}, workbookOptions = {}) {
+  await serve(page, 'Sidebar.html', {});
   await page.addInitScript(({initialRows, failing, workbookOptions}) => {
     window.__calls = [];
     window.__server = {rows: initialRows, pendingAsk: null, pendingSchemas: [], holdSchemas: false, workbookOptions};
@@ -85,8 +96,7 @@ async function openSidebar(page, rows, failing = {}, workbookOptions = {}) {
         conversation_id: body.id || 'c_0123456789abcdef0123456789abcdef', source_hash: window.__server.syncHash || 'a'.repeat(64)}),
       {status: message ? 500 : 200, headers: {'content-type': 'application/json'}});
     };
-    // What Code.js:readTab_ returns: the upload-once script sends each column's format once and the cells
-    // holding an error; a script published before it (`uploadOnce: false`) sends both for every cell. A tab named in
+    // What Code.js:readTab_ returns: each column's format once, and the cells holding an error. A tab named in
     // `tabLeftOut` is past the limits: {name, leftOut: why}. `grids` gives whole tabs, and `tabRows` other tabs' rows.
     const tab = name => {
       const options = window.__server.workbookOptions;
@@ -95,10 +105,7 @@ async function openSidebar(page, rows, failing = {}, workbookOptions = {}) {
       const leftOut = (options.tabLeftOut || {})[name];
       if (leftOut) return {name, leftOut};
       const rows = (options.tabRows || {})[name] || window.__server.rows;
-      const cells = options.uploadOnce === false
-        ? {formats: rows.map(row => row.map(() => 'General')), errors: rows.map(row => row.map(() => false))}
-        : {columnFormats: (rows[0] || []).map(() => ({f: 'General'})), errorCells: []};
-      return Object.assign({name, rows, merges: [], date1904: false}, cells);
+      return {name, rows, merges: [], date1904: false, columnFormats: (rows[0] || []).map(() => ({f: 'General'})), errorCells: []};
     };
     // What Code.js:workbookPlan_ returns: the tabs one read holds, and why it leaves out any other.
     const plan = () => {
@@ -107,9 +114,7 @@ async function openSidebar(page, rows, failing = {}, workbookOptions = {}) {
         availableTabs: options.availableTabs || options.tabs || ['Orders'], leftOut: options.leftOut || []};
     };
     const handlers = {
-      // The script that uploads a sheet once says so; `uploadOnce: false` is a script published before it.
-      getSidebarContext: (_, ok) => ok(Object.assign({token: 'google-token', spreadsheetId: 'sheet-1', name: 'Sales',
-        uploadOnce: window.__server.workbookOptions.uploadOnce !== false}, plan())),
+      getSidebarContext: (_, ok) => ok(Object.assign({token: 'google-token', spreadsheetId: 'sheet-1', name: 'Sales'}, plan())),
       getWorkbookPlan: (_, ok) => ok(plan()),
       getWorkbookTab: (arg, ok) => ok(tab(arg.name)),
       getWorkbookSchema: (arg, ok) => {
@@ -117,10 +122,7 @@ async function openSidebar(page, rows, failing = {}, workbookOptions = {}) {
         else ok(workbookOptions.schema || {sheets:[{name:'Orders',columns:window.__server.rows[0]}],active_sheet:'Orders',scope:['Orders']});
       },
       getPrereasonerSuggestions: (schema, ok) => ok({questions:['How many rows are in \"Orders\"?','Count rows in \"Orders\" by \"country\".','What is the total \"amount\" in \"Orders\"?'],source:'gemini',schema_only:true}),
-      // A script published before upload once refuses a restore without the cells (its requestTables_).
-      restorePrereasonerSheetConversation: (arg, ok, fail) => window.__server.workbookOptions.uploadOnce === false &&
-        !(arg && arg.tables) ? fail({name: 'ScriptError', message: 'The spreadsheet could not be read. Close and reopen Prereasoner.'})
-        : ok(window.__server.workbookOptions.restored || {conversationId: '', state: null, stale: false}),
+      restorePrereasonerSheetConversation: (_, ok) => ok(window.__server.workbookOptions.restored || {conversationId: '', state: null, stale: false}),
       askPrereasoner: (arg, ok, fail) => { window.__server.pendingAsk = {arg, ok, fail}; },
       savePrereasonerSheetConversation: (arg, ok) => ok({saved: arg.conversationId}),
       clearPrereasonerSheetConversation: (_, ok) => ok({cleared: 'sheet-1'}),
@@ -136,7 +138,10 @@ async function openSidebar(page, rows, failing = {}, workbookOptions = {}) {
           const once = window.__server.workbookOptions.failOnce || {};
           const message = once[name] || failing[name];
           delete once[name];
-          setTimeout(() => message ? fail({name: 'ScriptError', message}) : handlers[name](arg, ok, fail), name === 'getSidebarContext' ? (workbookOptions.contextDelay || 10) : 10);
+          // `delays`: how long a function takes, in ms. The first read of a slow sheet is a slow getSidebarContext, a later one a
+          // slow getWorkbookPlan.
+          const delay = (window.__server.workbookOptions.delays || {})[name] || 10;
+          setTimeout(() => message ? fail({name: 'ScriptError', message}) : handlers[name](arg, ok, fail), delay);
         }});
       }};
     }}}};
@@ -154,4 +159,4 @@ async function answer(page, reply, answerViews) {
   }), {conversation, reply, views: answerViews});
 }
 
-module.exports = {SIDEBAR_URL, conversation, orders, views, openSidebar, answer};
+module.exports = {SIDEBAR_URL, conversation, orders, views, openSidebar, openPrevious, answer};

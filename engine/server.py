@@ -91,6 +91,7 @@ from engine.provenance import ProvenanceContext
 from engine.request_budget import BudgetPolicy, PostgresRequestBudget
 from engine.request_limits import (
     JSONBodyError,
+    RequestBody,
     RequestGate,
     RequestLease,
     SlidingWindowLimiter,
@@ -102,6 +103,7 @@ from engine.request_validation import (
     MAX_REQUEST_BYTES,
     MAX_SYNC_BYTES,
     RequestValidationError,
+    table_in_view,
     upload_shape_error,
     validate_base_hash,
     validate_reason_request,
@@ -292,6 +294,8 @@ def _json_safe(value):
 
 
 class H(BaseHTTPRequestHandler):
+    request_body = None                                  # a POST's body (RequestBody), from do_POST on
+
     def log_message(self, *a):
         pass
 
@@ -310,6 +314,8 @@ class H(BaseHTTPRequestHandler):
                 # The record only serves a repeat of a lost response. Failing to keep it turned a computed
                 # answer into a 500 (review, 2026-10-04); a repeat now runs once its lease lapses.
                 print(f"replay record not kept: {type(exc).__name__}", flush=True)
+        if self.request_body is not None:
+            self.request_body.discard()                  # a refusal sent over an unread body is lost with its connection
         b = body.encode("utf-8")
         self.send_response(code); self.send_header("Content-Type", ctype)
         self._cors()
@@ -323,7 +329,7 @@ class H(BaseHTTPRequestHandler):
         may come gzip-compressed, expanded no further than MAX_SYNC_BYTES; any other route refuses an encoded body."""
         try:
             encoding = body_encoding(self.headers, gzip=sync)
-            return read_json_object(self.rfile, self.headers.get("Content-Length"), max_bytes, encoding=encoding,
+            return read_json_object(self.request_body, self.headers.get("Content-Length"), max_bytes, encoding=encoding,
                                     expanded_bytes=MAX_SYNC_BYTES)
         except JSONBodyError as exc:
             self._send(exc.status_code, json_dumps({"error": str(exc)}))
@@ -587,7 +593,9 @@ class H(BaseHTTPRequestHandler):
                 # hash, and the page merges its edit into those sheets (workbook-conversations.js syncSheets).
                 synced = sync_conversation_source(sub, req.get("id", ""), tables, question[:2000], key=key,
                                                   base=validate_base_hash(req))
-                self._send(200, json_dumps(synced))
+                # ``names``: the sheets as the store and the engine name them, in the order sent, so the page finds its
+                # own among them (web/public/lib/workbook-conversations.js storedName).
+                self._send(200, json_dumps({**synced, "names": [table["name"] for table in tables]}))
                 if MODEL is not None:
                     # The first question finds its tables prepared (engine/prepared.py), and their rows parsed
                     # under the snapshot it names.
@@ -687,6 +695,7 @@ class H(BaseHTTPRequestHandler):
             self._send(500, json_dumps({"error": "internal server error"}))
 
     def do_POST(self):
+        self.request_body = RequestBody(self.rfile, self.headers.get("Content-Length"))
         path = self.path.rstrip("/")
         if path in WORLD_ROUTES:
             self._post_world()
@@ -814,13 +823,14 @@ class H(BaseHTTPRequestHandler):
             ):
                 self._send(400, json_dumps({"error": "generation table shape is invalid"})); return
             if len(columns) > MAX_GENERATE_COLS or len(rows) > MAX_GENERATE_ROWS:
-                self._send(413, json_dumps({"error": "generation table is too large"})); return
+                self._send(413, json_dumps({"error": f"a table to fill may hold {MAX_GENERATE_ROWS} rows and "
+                                                     f"{MAX_GENERATE_COLS} columns at most"})); return
             generation_chars = len(json_dumps({
                 "name": req.get("name"), "columns": columns, "rows": rows,
                 "instruction": req.get("instruction"),
             }, ensure_ascii=False))
             if generation_chars > MAX_GENERATE_CHARS:
-                self._send(413, json_dumps({"error": "generation context is too large"})); return
+                self._send(413, json_dumps({"error": "this table holds too much text to fill"})); return
             lease = self._acquire_paid_budget(sub, "master_generate")
             if lease is None:
                 return
@@ -952,6 +962,7 @@ class H(BaseHTTPRequestHandler):
             if not tabs:
                 self._send(200, json_dumps({"error": "no CSV rows"})); return
             uploaded_count = len(tabs)
+            active = table_in_view(tabs, req["active_sheet"])
             # A question belongs to a CONVERSATION, not the user. A client-supplied conversation id
             # is honored ONLY after the ownership check (chat.user_conversation); otherwise a new
             # conversation is minted for the verified user. No conversation id reaches its stored
@@ -1045,9 +1056,7 @@ class H(BaseHTTPRequestHandler):
                 # answered at once and read in the background. Not where the enrichment states keys: its question is read
                 # on another path.
                 started = (not (enrichment is not None and enrichment.used)
-                           and start_prefetch(tabs, req["question"], conv, req.get("as_of"),
-                                              table_name(req["active_sheet"]) if req.get("active_sheet") else None,
-                                              req.get("use")))
+                           and start_prefetch(tabs, req["question"], conv, req.get("as_of"), active, req.get("use")))
                 self._send(202, json_dumps({"prefetch": started})); return
             provenance_context = ProvenanceContext(
                 tabs, uploaded_count=uploaded_count, reference_count=reference_count,
@@ -1095,7 +1104,6 @@ class H(BaseHTTPRequestHandler):
                 with analysis_execution_context(
                     analysis, conv, execution_mode=req.get("use"), decomposed=decomposed,
                 ), request_timing.span("serve"):
-                    active = table_name(req["active_sheet"]) if req.get("active_sheet") else None
                     if req.get("retry"):
                         # An answer's retry (engine/retry.py): the retry's written query answers it. A client sends
                         # it for the person, or by itself for an answer served very likely wrong.
@@ -1157,7 +1165,7 @@ class H(BaseHTTPRequestHandler):
                         # be saved. Keep the answer usable and disclose the save failure.
                         res.pop('analysis', None)
                         res['persistence'] = {'status': 'unsaved', 'reason': str(exc)}
-                        res.setdefault('warnings', []).append(str(exc) + '; this answer was not saved. Download it before leaving.')
+                        res.setdefault('warnings', []).append(str(exc) + '; this answer is not saved.')
                         snapshot = None
                     except (AnalysisConflict, NotOwned):
                         discard_analysis()

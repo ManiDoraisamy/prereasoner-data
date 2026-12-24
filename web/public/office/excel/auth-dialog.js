@@ -11,12 +11,14 @@ const retry = document.getElementById('retry');
 async function sendCredential(result) {
   const credential = OAuthProvider.credentialFromResult(result);
   if (!credential) throw new Error('The identity provider did not return a sign-in credential.');
+  // Office is ready a moment after its script has loaded. Asked before that, the window told a person who had signed in to
+  // go back to Excel, and never handed the sign-in over (2026-12-24).
+  if (window.Office) await Office.onReady();
   if (!window.Office?.context?.ui?.messageParent) {
     status.textContent = 'Microsoft sign-in succeeded. Return to Excel to finish connecting.';
     retry.hidden = true;
     return;
   }
-  await Office.onReady();
   Office.context.ui.messageParent(JSON.stringify({
     kind: 'pr-auth-result', provider: 'microsoft',
     credential: credential.toJSON()
@@ -54,7 +56,7 @@ async function finishRedirect() {
   try {
     const result = await getRedirectResult(auth);
     if (result) await sendCredential(result);
-    else status.textContent = 'Continue securely with the Microsoft account you use for Prereasoner.';
+    else status.textContent = 'Continue with the Microsoft account you use for Prereasoner.';
   } catch (error) {
     status.textContent = explainMicrosoftAuthError(error);
     retry.textContent = 'Try again';

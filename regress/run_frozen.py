@@ -190,10 +190,10 @@ def main() -> int:
             try:
                 if dev.workbook_key(item, upload) != book:
                     book, tables = dev.workbook_key(item, upload), dev.tables_of(item, upload)
-                first, final = entry.ask(tables, item.question, dev.in_view(item, upload))
+                first, final = entry.ask(tables, item.question, dev.in_view(item, upload, tables))
                 row = dev.served_row(item, name, first if isinstance(first, dict) else {}, final if isinstance(final, dict) else {})
                 if row["level"] == LIKELY_WRONG and row["first"] == "answer":     # the Retry a likely-wrong answer offers, clicked
-                    row["clicked_right"] = dev.served_outcome(item, entry.click(tables, item.question, final, dev.in_view(item, upload)))[1]
+                    row["clicked_right"] = dev.served_outcome(item, entry.click(tables, item.question, final, dev.in_view(item, upload, tables)))[1]
                 row["why"] = ("no rows" if row["level"] else "served error") if row["first"] == "error" else None
             except Exception as error:     # an upload the importer refuses is the product's answer; anything else is asked again
                 row = {"id": item.id, "set": name, "route": None, "level": None, "first": dev.failure(error), "first_right": False,

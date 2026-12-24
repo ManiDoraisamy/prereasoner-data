@@ -1,5 +1,5 @@
-// Excel number-format classification, shared by the Excel add-in (office/excel/host.js) and the
-// workbook upload (lib/workbook-import.js), so one workbook reads the same through either door.
+// Excel number-format classification, for the workbook importer (lib/workbook-import.js) that a file upload, the
+// Google Sheets sidebar and the Excel add-in share, so one workbook reads the same through every door.
 (function(root){
   'use strict';
   const ELAPSED=/\[(?:h+|m+|s+)\]/;

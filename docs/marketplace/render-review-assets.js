@@ -1,16 +1,13 @@
-// Marketplace artwork rendered from the shipped add-on, with example data: the sidebar
-// (sheets-addon/Sidebar.html, run by web/tests/browser/sheets-sidebar-harness.js exactly as the browser
-// test runs it) and the Previous conversations dialog (sheets-addon/Previous.html). PNGs are the
-// Marketplace uploads; each SVG wraps its PNG.
+// Marketplace artwork rendered from the shipped add-on, with example data: the sidebar and the "Previous
+// conversations" window, run by web/tests/browser/sheets-sidebar-harness.js exactly as the browser test runs
+// them. PNGs are the Marketplace uploads; each SVG wraps its PNG.
 const fs = require('fs');
 const path = require('path');
 const {pathToFileURL} = require('url');
 const {chromium} = require('@playwright/test');
-const {openSidebar, answer, views} = require('../../web/tests/browser/sheets-sidebar-harness.js');
+const {openSidebar, openPrevious, answer, views} = require('../../web/tests/browser/sheets-sidebar-harness.js');
 
-const root = path.resolve(__dirname, '../..');
 const out = __dirname;
-const read = relative => fs.readFileSync(path.join(root, relative), 'utf8');
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const logo = fs.readFileSync(path.join(out, 'logo-source.png')).toString('base64');
 const question = 'What are total sales in France?';
@@ -23,18 +20,15 @@ async function capture(browser, scene) {
   try {
     const page = await context.newPage();
     if (scene === 'previous') {
-      const initialData = {conversations: [
+      await openPrevious(page, {conversations: [
         {id: 'c_0123456789abcdef0123456789abcdef', question, ts: '2026-09-24T10:15:00Z'},
         {id: 'c_11111111111111111111111111111111', question: 'Which product sold the most?', ts: '2026-09-23T15:20:00Z'},
         {id: 'c_22222222222222222222222222222222', question: 'Compare sales by country', ts: '2026-09-22T09:00:00Z'}
-      ]};
-      await page.route('https://ssl.gstatic.com/**', route => route.fulfill({contentType: 'text/css', body: ''}));
-      await page.setContent(read('sheets-addon/Previous.html')
-        .replace('<?!= initialData ?>', JSON.stringify(initialData))
-        .replace('<?!= reasonBase ?>', JSON.stringify('https://chat.prereasoner.com/reason/')), {waitUntil: 'networkidle'});
+      ]});
+      await page.locator('.history-item').first().waitFor();
     } else {
       await openSidebar(page, cells);
-      await page.locator('.empty').waitFor();
+      await page.locator('.starter-question').first().waitFor();
       await page.locator('#question').fill(question);
       if (scene === 'answer') {
         await page.locator('#question').press('Enter');

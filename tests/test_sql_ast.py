@@ -2781,7 +2781,7 @@ def test_the_tab_in_view_is_the_requests_active_sheet():
 def test_a_sidebar_read_names_its_tab_in_view_to_the_engine():
     """A client names the tab it has in view (active_sheet): the Sheets sidebar and the Excel pane their active sheet;
     the web page's file upload names none. The evaluators name a tab only where the product does (run_dev_decisions.
-    in_view): under --upload sidebar, the tab each question was written on, as table_name names the sent tables; none
+    in_view): under --upload sidebar, the tab each question was written on, as table_in_view finds its table; none
     for the web's file upload, the workbook read whole, or a set that records no tab, so a replay never states a tab
     the product would not (the Accuracy review, 2026-12-17). They pass it as engine/server.py's request does: the dev
     replay's selections on their scratch database, the served reads (regress/live_schema.served, run by
@@ -2790,7 +2790,6 @@ def test_a_sidebar_read_names_its_tab_in_view_to_the_engine():
     import types
 
     import engine.prepared as prepared
-    from engine.tables import table_name
     from regress import eval_sets, live_schema
     from regress import run_dev_decisions as dev
 
@@ -2798,10 +2797,11 @@ def test_a_sidebar_read_names_its_tab_in_view_to_the_engine():
     held_tab = eval_sets.fresh_tab
     eval_sets.fresh_tab = lambda _item: "County Totals"
     try:
-        assert dev.in_view(item, "sidebar") == table_name("County Totals") == "county_totals"
-        assert dev.in_view(item, "file") is None, "the web page's upload names no tab"
-        assert dev.in_view(item, None) is None, "the workbook read whole: no client names a tab"
-        assert dev.in_view(types.SimpleNamespace(id="messy0", book="m"), "sidebar") is None, "a set that records no tab names none"
+        tables = [{"name": "notes"}, {"name": "county_totals"}]
+        assert dev.in_view(item, "sidebar", tables) == "county_totals"
+        assert dev.in_view(item, "file", tables) is None, "the web page's upload names no tab"
+        assert dev.in_view(item, None, tables) is None, "the workbook read whole: no client names a tab"
+        assert dev.in_view(types.SimpleNamespace(id="messy0", book="m"), "sidebar", tables) is None, "a set that records no tab names none"
     finally:
         eval_sets.fresh_tab = held_tab
     seen = []

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+import socket
 import sys
 import threading
 from http.server import ThreadingHTTPServer
@@ -225,6 +226,21 @@ def run_integration(base):
        f"a lost response is asked for again and answers (got {lost.get('status')}: {lost.get('error')})")
     ok([request.get("jobId") for request in REQUESTS[before:]] == ["jobLost", "jobLost"],
        "the repeat carries the first request's jobId, so the engine can answer it without a second run")
+    # That repeat needs the loss to be noticed. On 2026-12-22 the engine answered in 140 s, the connection went dead
+    # without a word, and the chat service waited 58 minutes more, its whole timeout. Its connections to the engine now
+    # have TCP keepalive on, so a dead one ends the wait about a minute later.
+    async def engine_socket():
+        async with engine_client._http(None, None) as http:
+            async with http.stream("GET", f"{base}/healthz") as response:
+                held = response.extensions["network_stream"].get_extra_info("socket")
+                return {name: held.getsockopt(level, getattr(socket, name)) for level, name in (
+                    (socket.SOL_SOCKET, "SO_KEEPALIVE"), (socket.IPPROTO_TCP, "TCP_KEEPIDLE"),
+                    (socket.IPPROTO_TCP, "TCP_KEEPINTVL"), (socket.IPPROTO_TCP, "TCP_KEEPCNT")) if hasattr(socket, name)}
+    probes = asyncio.run(engine_socket())
+    noticed = (probes.get("TCP_KEEPIDLE", 0)
+               + probes.get("TCP_KEEPINTVL", 0) * probes.get("TCP_KEEPCNT", 0))
+    ok(bool(probes["SO_KEEPALIVE"]) and 0 < noticed <= 90,
+       f"a connection to the engine that goes dead is noticed within 90 s (got {probes})")
     # Without a jobId the engine cannot tell a repeat from a new question, so nothing is repeated.
     LOSE_FIRST_RESPONSE.add(None)
     before = len(REQUESTS)

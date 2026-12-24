@@ -5,6 +5,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const {holdsParts, shownIn} = require('../../web/tests/thread_stand_in.js');
 
 const root = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'Code.js'), 'utf8');
@@ -114,7 +115,6 @@ const blank = sheet(4, 'Blank', [['only a header']]);
 const addon = load(book([orders, notes, hidden, blank], notes));
 const context = addon.getSidebarContext();
 equal([context.token, context.spreadsheetId, context.name], ['google-access-token', 'sheet-id-1', 'Sales data']);
-equal(context.uploadOnce, true, 'the hosted sidebar uploads a sheet once with this script');
 check(!('workbook' in context), 'the token does not wait for the cells');
 equal([context.tabs, context.scope, context.availableTabs], [['Notes', 'Orders'], 'all', ['Notes', 'Orders']]);
 const grids = addon.readAll().grids;
@@ -360,8 +360,8 @@ const api = load(book([notes]), {
   'https://prereasoner-chat-271377281957.us-central1.run.app/chat': [200, {
     reply: ' Total sales in France are **US$840**. ', conversation_id: 'c_0123456789abcdef0123456789abcdef',
     history: [{role: 'user', content: 'total'}, {role: 'tool', content: 'x'}],
-    traces: [{jobId: 'job-1', question: 'total amount in France', engine: {views, analysis: {slug: 'france_sales'},
-      execution: {actual: 'python'}, answer: {rows: [[840]]}}}]}],
+    traces: [{jobId: 'job-1', question: 'total amount in France', read_as: 'the sum of amount where country is France',
+      engine: {status: 'answered', views, analysis: {slug: 'france_sales'}, execution: {actual: 'python'}, answer: {rows: [[840]]}}}]}],
   'https://chat.prereasoner.com/api/spreadsheet/conversation/restore': [200, {conversation_id: '', state: null, source_changed: false}]
 });
 // A question names the sheet the conversation stores by its hash; the cells travel only with the upload.
@@ -374,10 +374,27 @@ equal(chat.body, {message: 'What are total sales in France?', history: [{role: '
   conversation_id: 'c_0123456789abcdef0123456789abcdef', source_hash: stored, active_sheet: 'Notes', turnId: 'turn_1'});
 equal(answer.reply, 'Total sales in France are **US$840**.');
 equal(answer.history, [{role: 'user', content: 'total'}], 'only user and assistant history returns');
-equal(answer.traces, [{jobId: 'job-1', question: 'total amount in France', check: null, analysis: {slug: 'france_sales'},
-  execution: {actual: 'python'}, views: [{name: 'france_orders', op: 'filter', label: "where country = 'France'", inputs: ['c_x']}]}],
+// The plain reading of the query that ran travels too, for the line over the answer: without it the line showed the
+// question the assistant had sent, which the sidebar's chat said again on the page and not in the panel (2026-12-24).
+equal(answer.traces, [{jobId: 'job-1', question: 'total amount in France', status: 'answered', read_as: 'the sum of amount where country is France',
+  check: null, analysis: {slug: 'france_sales'}, execution: {actual: 'python'},
+  views: [{name: 'france_orders', op: 'filter', label: "where country = 'France'", inputs: ['c_x']}]}],
   'steps travel without their rows');
 equal(answer.kept, null, 'a reply that says nothing kept passes nothing');
+// A service that cannot be reached is said once: "Try again in a moment. Try again in a moment." (2026-12-24).
+{
+  const away = load(book([notes]), {'https://identitytoolkit.googleapis.com/': [200, {idToken: 'firebase-id-token'}]});
+  const reach = away.UrlFetchApp.fetch;
+  away.UrlFetchApp.fetch = (url, options) => {
+    if (url.endsWith('/chat')) throw new Error('Address unavailable: ' + url);
+    return reach(url, options);
+  };
+  let said = '';
+  try {
+    away.askPrereasoner({question: 'total', sourceHash: stored, conversationId: 'c_0123456789abcdef0123456789abcdef', turnId: 'turn_4'});
+  } catch (error) { said = error.message; }
+  equal(said, 'Prereasoner could not be reached. Try again in a moment.');
+}
 // How the server kept the turn reaches the sidebar: a request delivered twice, the turn the server keeps under its key
 // (turn-renderer.js keptAnswer; the Chrome gate of 417f2d07, 2026-12-17).
 {
@@ -504,7 +521,8 @@ for (const script of ['https://chat.prereasoner.com/lib/turn-renderer.js', 'http
 // Google's add-on stylesheet spaces adjacent buttons (`button + button { margin-left: 12px }`), which
 // pushed every suggested question after the first to the right; the sidebar styles itself.
 check(!sidebar.includes('add-ons1.css'), 'the sidebar does not load Google’s add-on button styles');
-check(sidebar.includes('R.stepsFromViews(') && sidebar.includes('window.subscribeTurn') && sidebar.includes('WORKBOOK_IMPORT.convert('),
+const panel = fs.readFileSync(path.join(root, '../web/public/lib/side-panel.js'), 'utf8');
+check(panel.includes('R.stepsFromViews(') && sidebar.includes('window.subscribeTurn') && sidebar.includes('WORKBOOK_IMPORT.convert('),
   'steps, the live trace and the import come from the shared web code');
 check(!/liveStepLabel|operationLabel|liveJson|iframe/.test(sidebar), 'no second step presentation, no polling, no framed page');
 // No notices in the sidebar (CLAUDE.md privacy rule: one durable /privacy page, no repeated notices).
@@ -544,14 +562,15 @@ check(source.includes("addItem('Ask a question', 'showSidebar')") && source.incl
 // `direct.fetch`, measured against `direct.requestBytes` when given (the page's own limit otherwise), the page's
 // TextEncoder `direct.TextEncoder` when given.
 function sidebarOn(script, direct) {
-  const elements = {};
-  const element = id => elements[id] || (elements[id] = {id, innerHTML: '', textContent: '', value: '', hidden: false,
+  const elements = {}, node = id => ({id, innerHTML: '', textContent: '', value: '', hidden: false,
     disabled: false, dataset: {}, listeners: {}, addEventListener(type, listener) { this.listeners[type] = listener; },
-    setAttribute() {}, focus() {}});
-  const page = {console: {info() {}, log() {}, warn() {}, error: console.error}, Date, Promise, Math, JSON, URL, TextEncoder,
+    setAttribute() {}, focus() {}, querySelector() { return element(id + ' part'); }, ...holdsParts(node)});
+  const element = id => elements[id] || (elements[id] = node(id));
+  const thread = () => shownIn(element('thread'));
+  const page = {console: {info() {}, log() {}, warn() {}, error: console.error}, Date, Promise, Math, JSON, URL, URLSearchParams, TextEncoder,
     crypto: globalThis.crypto, Uint8Array, ArrayBuffer, setTimeout, clearTimeout,
     setInterval: () => 0, requestAnimationFrame: run => run(), addEventListener() {},
-    document: {getElementById: element, querySelectorAll: () => []},
+    document: {getElementById: element, querySelectorAll: () => [], hasFocus: () => false},
     google: {script: {run: {withSuccessHandler: ok => ({withFailureHandler: fail => Object.fromEntries(Object.keys(script).map(name =>
       [name, arg => { setTimeout(() => { try { ok(JSON.parse(JSON.stringify(script[name](arg) ?? null))); } catch (error) { fail(error); } }, 0); }]))})}}},
     PrereasonerShell: {reasonBase: 'https://chat.prereasoner.com/reason/'},
@@ -563,13 +582,13 @@ function sidebarOn(script, direct) {
   vm.createContext(page);
   const publicFile = file => fs.readFileSync(path.join(root, '../web/public', file), 'utf8');
   for (const file of ['vendor/xlsx-0.20.3.full.min.js', 'lib/upload-limits.js', 'lib/number-format.js', 'lib/workbook-import.js',
-    'lib/turn-renderer.js', 'office/sheets/sidebar.js']) {
+    'lib/result-wire.js', 'lib/turn-renderer.js', 'lib/side-panel.js', 'office/sheets/sidebar.js']) {
     vm.runInContext(publicFile(file), page);
     if (file === 'lib/upload-limits.js' && direct && direct.requestBytes) page.UPLOAD_LIMITS = {...page.UPLOAD_LIMITS, requestBytes: direct.requestBytes};
   }
   const until = async (condition, what) => {
     for (let waited = 0; !condition(); waited += 5) {
-      assert(waited < 30000, 'the sidebar never showed ' + what + '; it shows: ' + elements.thread.innerHTML);
+      assert(waited < 30000, 'the sidebar never showed ' + what + '; it shows: ' + thread());
       await new Promise(resolve => setTimeout(resolve, 5));
     }
     checks++;
@@ -578,7 +597,7 @@ function sidebarOn(script, direct) {
     element('question').value = question;
     element('composer').listeners.submit({preventDefault() {}});
   };
-  return {thread: () => elements.thread.innerHTML, until, ask};
+  return {thread, until, ask};
 }
 const scriptOf = addon => Object.fromEntries(Object.keys(addon)
   .filter(name => typeof addon[name] === 'function' && !name.endsWith('_') && !['onInstall', 'onOpen', 'readAll'].includes(name))
@@ -656,13 +675,17 @@ const scriptOf = addon => Object.fromEntries(Object.keys(addon)
     }));
     return {net, page: sidebarOn(script, {fetch: net.fetch, TextEncoder: net.TextEncoder, requestBytes})};
   };
-  // The body measured at each limit is the upload at open, the sheet sent as soon as it is read (uploadAtOpen, no
+  // The body measured at each limit is the upload at open, the sheet sent as soon as it is read (storeAhead, no
   // question): the control's, `sent` bytes in fewer characters. The limit one byte under it refuses a body whose
   // characters fit, so only its bytes refuse it; a count of characters posts it (the 2026-12-17 review: a refused case
   // that asked at once measured the asked body, 13 bytes over and over in characters too).
   const control = signedIn(special);
   await control.page.until(() => control.net.posts.length === 1, 'the signed-in upload at open');
   const opening = control.net.posts[0], sent = Buffer.byteLength(opening, 'utf8');
+  // The ordinary path sends each sheet's import record as well: it sent the cells alone until 2026-12-24, so the engine
+  // never saw a sheet's title lines or its labels' indents, while the script's path, the one tested above, sent them.
+  check(JSON.parse(opening).tables.every(table => table.import && table.import.sourceSheet === table.name),
+    `the signed-in upload carries each sheet's import record: ${JSON.stringify(JSON.parse(opening).tables.map(table => Object.keys(table)))}`);
   check(opening.length < sent - 1, `the body's characters fit one byte under its bytes (${opening.length} < ${sent - 1})`);
   for (const [limit, posts] of [[sent - 1, false], [sent, true], [sent + 1, true]]) {
     const one = signedIn(special, limit);

@@ -1,11 +1,10 @@
-// workbook.js — the editable WORKBOOK + CHAT shared by /reason and /knowledge. CLASSIC script: load
+// workbook.js — the chat page (reason.html): the editable WORKBOOK beside its CHAT. CLASSIC script: load
 // AFTER lib/shared.js and after an inline <script> that sets window.WB_CONFIG. The page's module
 // block (firebase-init.js) calls run() once signed in, or fail(msg) when sign-in fails.
 //
-// WB_CONFIG: { endpoint:   engine route ('/api/reason' | '/api/knowledge'),
-//              runningMsg: status line while decomposing,
-//              warmupMsg:  status line on the cold-start retry path,
-//              demoQ, demoTables: what to show when arriving with an empty session }
+// WB_CONFIG: { endpoint:   the engine route of the direct path (?chat=0),
+//              runningMsg: its status line while decomposing,
+//              warmupMsg:  its status line while a cold start is retried }
 //
 // Layout: the spreadsheet left (sheet card + Excel-style bottom tabs), the chat rail right.
 // Sheet order = reading order: green input sheets (the user's tables — the AI never writes
@@ -16,34 +15,38 @@ const WB = Object.assign({
   endpoint: '/api/reason',
   runningMsg: 'Decomposing into steps…',
   warmupMsg: 'Warming up the model (cold start)…',
-  demoQ: 'top 3 cities by total amount',
-  demoTables: [{name:'customers',data:'customer_id,name,city\n1,Ada,Paris\n2,Lin,Lyon\n3,Bo,Paris\n4,Sam,Berlin\n5,Mai,Lyon'},
-               {name:'orders',data:'order_id,customer_id,amount,status\n101,1,120,shipped\n102,1,60,shipped\n103,2,80,shipped\n104,2,160,shipped\n105,3,90,shipped\n106,4,40,pending\n107,5,200,shipped\n108,5,30,shipped'}],
 }, window.WB_CONFIG || {});
 
 const $=id=>document.getElementById(id);
-// Step names, sentences and live status lines are the shared rail presentation (lib/turn-renderer.js),
-// the same the Google Sheets add-on renders.
-const {stepLabel,stepDescription:stepDesc,stepStatus}=window.PrereasonerTurnRenderer;
+// A turn's look and words (its answer, mark, steps, status line and failure) are the shared chat's (lib/turn-renderer.js),
+// which the Google Sheets sidebar and the Excel pane draw too.
+const shared=window.PrereasonerTurnRenderer;
+const {analysisName,stepLabel,stepDescription:stepDesc,stepStatus}=shared;
 function getSheets(){
   if(SHEET_HANDOFF.waiting(SS.TABLES))return [];             // too large for sessionStorage: run() reads them
   try{const t=sessionStorage.getItem(SS.TABLES);if(t){const a=JSON.parse(t);if(a&&a.length)return a;}}catch(_){}
-  return urlConvId()?[]:WB.demoTables;
+  return [];
 }
-function getQ(){try{const q=sessionStorage.getItem(SS.Q);if(q)return q;}catch(_){}return urlConvId()?'':WB.demoQ;}
+function getQ(){try{return sessionStorage.getItem(SS.Q)||'';}catch(_){return '';}}
 const SHEETS=getSheets();
-const TABNAMES=SHEETS.map((s,i)=>slug(s.name,i));
 const MAX_RENDER_ROWS=500;
 
 /* ---------------- state ----------------
    BOOK = sheet metas {id, cls:'input'|'deriv'|'ref', name(label, human), cols, rows, sql, result}.
-   CHAT = finished turns [{q, html}] (minimal: the answer line); the CURRENT turn renders live.
+   CHAT = finished turns (archiveTurn); the CURRENT turn renders live.
    RUN guards every async callback so a superseded run (follow-up question) can't paint. */
 let BOOK=[],ACTIVE=null,AUTO=true;
 let CHAT=[],question=getQ();
-let J=null,VIEWS=[],RESOLVES=[],SETTLED=false,DONE=false,UNSUB=null,doneTimer=null,STATUS='Analyzing input…',FAILMSG=null,RUN=0;
-let FAILHOME=false;                              // the failure leaves nothing to retry here: its box offers a new chat, not Retry
-let FAILRECALC=false;                            // the failure holds the person's sheets to send: its box offers Recalculate
+let J=null,VIEWS=[],RESOLVES=[],SETTLED=false,DONE=false,UNSUB=null,doneTimer=null,STATUS='Understanding your question…',FAILMSG=null,RUN=0;
+// The way on a failure offers where it is not to ask again (failureAction): 'home' a new chat (nothing is left to ask
+// here), 'recalc' Recalculate (the failure holds the person's sheets to send), 'reload' reading the page again.
+let FAILWAY='';
+// The chat request followed now: {id: its live trace's, pending: its HTTP answer is still out, began: its trace showed a
+// status, erred: the trace's error while the answer was out, done: the trace says the turn ended, resumed: a request this
+// tab sent before it was reloaded}. HEARD, when anything last came of the turn; SLOW, that is long ago and the page says so.
+let ATTEMPT=null,HEARD=0,SLOW=false,ENDING=0;
+let OPENING='';                                  // the workbook link being opened ("<analysis id>:<revision>")
+let UNSAVED='';                                  // why the live answer's tables are not kept with the chat
 let SEEN=new Set(),SEEN_R=new Set();
 let CONV=null,CONVPENDING=false,CONVPROP=null;   // conversational fallback: a clarify / non-data question answered IN the rail (no redirect)
 let PRESENT=false;                               // present mode: a REAL answer, phrased humanly -> Gemini presents it in words, derivation stays in the panel
@@ -84,15 +87,12 @@ let CHECK=null;                                   // the turn's answer mark (eng
 // the turn's place. TURN_KEY names the live turn, so a retry that comes back finds its turn wherever it is by then; it is
 // the key the server keeps the turn under (engine/conversations.py TurnStore), made once for the question (newTurnKey).
 // OWED: the live turn's owed retry was asked; it is asked once, whatever comes back and whenever its mark arrives.
-const newTurnKey=()=>window.PrereasonerTurnRenderer.newTurnKey();
+const newTurnKey=()=>shared.newTurnKey();
 let RETRYING=false,REVISED=false,OWED=false,TURN_KEY=newTurnKey();
 // The answers retries put in a turn's place ({q, was, now}): a transcript the server built from an older one (a
 // question asked while the retry was out) takes them again.
 let REVISIONS=[];
-function revisedTranscript(history){
-  const shared=window.PrereasonerTurnRenderer;
-  return shared&&shared.revisedHistory?REVISIONS.reduce((list,r)=>shared.revisedHistory(list,r.q,r.was,r.now),history):history;
-}
+function revisedTranscript(history){ return REVISIONS.reduce((list,r)=>shared.revisedHistory(list,r.q,r.was,r.now),history); }
 let HTTPHIST=false;                              // did the /chat body land (authoritative history)? else reconstruct client-side
 let EDITED=false,LASTQ=null;                     // the user edited an input cell (-> offer Recalculate); the last question run
 let RECALCULATING=false,SOURCE_RECALC_ERROR=false;
@@ -163,6 +163,19 @@ function pyHighlight(src){
   }
   return out+esc(src.slice(last));
 }
+const SQLKW=/^(?:WITH|RECURSIVE|SELECT|DISTINCT|FROM|JOIN|LEFT|INNER|CROSS|OUTER|ON|USING|WHERE|AND|OR|NOT|IN|EXISTS|IS|NULL|LIKE|GLOB|BETWEEN|ESCAPE|GROUP|BY|HAVING|ORDER|ASC|DESC|NULLS|LIMIT|OFFSET|UNION|ALL|EXCEPT|INTERSECT|CASE|WHEN|THEN|ELSE|END|AS|CAST|OVER|PARTITION|COLLATE|VALUES)$/i;
+// A query as its Python reads beside it: its keywords, the functions it calls and the values it states stand out. It was
+// drawn as a pill for each word, which copied as a word to a line (2026-12-24).
+function sqlHighlight(src){
+  const piece=(kind,text)=>'<span class="pt '+kind+'">'+esc(text)+'</span>';
+  let out='',last=0;
+  for(const m of src.matchAll(/('(?:[^']|'')*')|"(?:[^"]|"")*"|[A-Za-z_]\w*/g)){
+    const word=m[0], calls=/^\s*\(/.test(src.slice(m.index+word.length,m.index+word.length+8));
+    out+=esc(src.slice(last,m.index))+(m[1]?piece('str',word):SQLKW.test(word)?piece('kw',word):calls&&word[0]!=='"'?piece('op',word):esc(word));
+    last=m.index+word.length;
+  }
+  return out+esc(src.slice(last));
+}
 // The emitted stage keeps its position inside the wrapper method; strip that shared indent
 // for display only. The exact bytes stay in the analysis record.
 function dedent(src){
@@ -180,14 +193,13 @@ function noteAnalysis(value){
   VIEWED_ANALYSIS=Object.assign({},value);
   renderRail();
 }
-function analysisName(value){ return String((value&&value.display_name)||(value&&value.slug)||'analysis').replace(/_/g,' '); }
+// An answer's steps by the name of its analysis, which opens that answer's workbook at the left.
 function analysisHeading(value){
   if(!value||!value.slug)return '';
   const id=String(value.analysis_id||''), rev=Number(value.revision)||0;
-  const current=VIEWED_ANALYSIS&&VIEWED_ANALYSIS.analysis_id===id&&Number(VIEWED_ANALYSIS.revision)===rev;
   const linkable=/^a_[0-9a-f]{32}$/.test(id)&&Number.isInteger(rev)&&rev>=1&&rev<=1000000;
   const link=linkable
-    ? '<button class="analysislink'+(current?' on':'')+'" onclick="loadAnalysis(\''+id+'\','+rev+')">'+esc(analysisName(value))+'</button>'
+    ? '<button type=button class=analysislink data-analysis="'+id+':'+rev+'" onclick="loadAnalysis(\''+id+'\','+rev+')">'+esc(analysisName(value))+'</button>'
     : '<span class=analysisname>'+esc(analysisName(value))+'</span>';
   return '<span class=analysisprefix>Reasoning steps for</span> '+link;
 }
@@ -253,10 +265,6 @@ function renderGrid(m){
   // to guess origin: identical names can legitimately occur in uploads and references.
   const showProv=(m.cls==='deriv'||m.cls==='ref');
   const pcols=Array.isArray(m.columnProvenance)?m.columnProvenance:[];
-  const provTag=p=>{if(!p)return ''; if(p.kind==='input')return 'SRC'; if(p.kind==='asserted')return 'USER'; if(p.kind==='derived')return 'CALC';
-    const s=String(p.source||'REF').toUpperCase(); if(s.includes('WIKIDATA'))return 'WIKI';
-    if(s.includes('CENTRAL BANK')||s==='ECB')return 'ECB'; if(s.includes('IANA'))return 'IANA';
-    if(s.includes('SAVED REFERENCE'))return 'REF'; return s.replace(/[^A-Z0-9]/g,'').slice(0,6)||'REF';};
   const provClass=p=>p&&p.kind==='input'?'src':p&&p.kind==='derived'?'ai':p&&p.kind==='mixed'?'mixed':'kb';
   // Engine views alias columns as <table>__<column> so joined tables cannot collide. That alias
   // is the wire name and the SQL name; the header shows the column alone and carries its table
@@ -276,33 +284,35 @@ function renderGrid(m){
     // words: engine/tables.py StoreNames.provenance) by its name
     if(parts&&p&&p.kind==='derived'&&p.column)return {table:'',label:String(p.column)};
     return parts?{table:parts[1],label:parts[2]}:{table:'',label:String(name)}; };
-  // The kind is a glyph, not a word: the table chip beside it already carries the text.
-  const PROV_EMOJI={SRC:'\u{1F4C4}',USER:'\u{1F4AC}',CALC:'\u{1F9EE}',WIKI:'\u{1F30D}',ECB:'\u{1F4B1}',IANA:'\u{1F310}',REF:'\u{1F4DA}'};
-  const provEmoji=p=>PROV_EMOJI[provTag(p)]||PROV_EMOJI.REF;
+  // Where a column comes from, as a small drawn icon named by its title: the person's sheet, the chat, a calculation, or
+  // a published or saved reference (the globe).
+  const PROV_ICON={input:'M3 1.5h4L9.5 4v6.5H3z',asserted:'M1.5 2h9v6H6l-2.5 2.5V8h-2z',derived:'M2.5 4.5h7M2.5 7.5h7'};
+  const GLOBE='M6 1.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9zM1.5 6h9M6 1.5c-2.5 2.7-2.5 6.3 0 9c2.5-2.7 2.5-6.3 0-9z';
+  const provIcon=p=>'<svg class=provicon viewBox="0 0 12 12" role=img aria-label="'+esc(provTitle(p))+'"><path d="'+(PROV_ICON[p.kind]||GLOBE)+'"></path></svg>';
   const provTitle=p=>{if(!p)return ''; let out=p.kind==='input'?'From your uploaded data':
       p.kind==='asserted'?'Supplied in this conversation':p.kind==='derived'?'Calculated by Prereasoner':'Reference data from '+(p.source||'a published source');
     if(p.operation)out+=' · '+p.operation; if(p.release_id)out+=' · release '+p.release_id;
     if(Array.isArray(p.inputs)&&p.inputs.length)out+=' · inputs: '+p.inputs.join(', '); return out;};
   let h='<div class=sheetscroll><table class="wb'+(m.result?' result':'')+(edit?' editable':' readonly')+'"><thead><tr><th class=rn></th>';
-  for(let ci=0;ci<cols.length;ci++){ const pr=showProv?pcols[ci]:null, pv=provClass(pr);
+  const stated=m.cls==='input'&&DS_META.length?storedName(m.si):null;   // the engine's name of this sheet, which a statement names
+  for(let ci=0;ci<cols.length;ci++){ const pr=showProv?pcols[ci]:null, pv=pr?provClass(pr):'';   // the person's own sheet carries no origin: each of its columns showed the reference data's (2026-12-24)
     if(m.cls==='master'&&m._editCol===ci){                    // inline column-name editor — spreadsheet-style, no prompt() dialog
       h+='<th class=colnamewrap><input class=colnameedit data-orig="'+esc(cols[ci])+'" value="'+esc(cols[ci])+'" placeholder="column name" spellcheck=false autocomplete=off '
-        +'onkeydown="event.stopPropagation(); if(event.key===\'Enter\'){this.blur();} else if(event.key===\'Escape\'){this.value=this.dataset.orig; this.blur();}" '
+        +'onkeydown="event.stopPropagation(); if(event.isComposing||event.keyCode===229)return; if(event.key===\'Enter\'){this.blur();} else if(event.key===\'Escape\'){this.value=this.dataset.orig; this.blur();}" '
         +'onblur="commitColName(\''+m.id+'\','+ci+',this.value,this.dataset.orig)"></th>';
       continue; }
     // dataset-semantics badge: the conversation stated what this measure MEANS ("this is in euros").
     // Rendered as a chip on the user's own column header — metadata, never a fake data column.
-    const ds=(m.cls==='input')?DS_META.find(d=>d.table===m.name&&d.column===cols[ci]):null;
+    const ds=stated?DS_META.find(d=>d.table===stated&&d.column===cols[ci]):null;
     const sc=splitCol(cols[ci],pr);
-    const glyph=pv?'<span class="provemoji '+pv+'" role=img aria-label="'+esc(provTitle(pr))+'" title="'+esc(provTitle(pr))+'">'+provEmoji(pr)+'</span>':'';
+    const icon=pv?provIcon(pr):'';
     h+='<th class="'+((numeric[ci]?'n ':'')+(pv?'prov prov-'+pv:'')).trim()+'"'
       +(m.cls==='master'?' ondblclick="editMasterCol(\''+m.id+'\','+ci+')" title="Double-click to rename"'
         :(ds?' title="'+esc('Denominated in '+ds.currency+' — you said: '+((ds.basis&&ds.basis.text)||'in the chat'))+'"'
           :(pv?' title="'+esc(provTitle(pr))+'"':'')))
       +'>'+esc(sc.label)
-      // The glyph LEADS its table, so the chip reads as one unit ("*globe* city"): the icon
-      // qualifies where the table came from. A calculated column has no table, so it stands alone.
-      +(sc.table?'<span class=tabtag title="'+esc('Column of '+sc.table)+'">'+glyph+esc(sc.table)+'</span>':glyph)
+      // The icon leads its table, so the chip reads as one: where the table came from. A calculated column has no table.
+      +(sc.table?'<span class=tabtag title="'+esc('Column of '+sc.table)+'">'+icon+esc(sc.table)+'</span>':icon)
       +(ds?'<span class="provtag kb" title="'+esc('Supplied in conversation')+'">'+esc(ds.currency)+'</span>':'')+'</th>'; }
   if(m.cls==='master') h+='<th class=newcol onclick="addMasterCol(\''+m.id+'\')" title="Add a column">+ new column</th>';   // ghost "add column" — mirrors the "+ new row" ghost row
   h+='</tr></thead><tbody>';
@@ -320,7 +330,7 @@ function renderGrid(m){
         +' data-sid="'+m.id+'" data-r="'+ri+'" data-c="'+ci+'" tabindex="-1"'+(isNew&&ci===0?' data-ph="+ new row"':'')+' title="'+esc((val===exact||isNew?val:exact)+(aic?'  ·  AI-generated — edit to confirm':''))+'">'+esc(val)+'</td>'; }
     if(m.cls==='master') h+='<td class=newcol onclick="addMasterCol(\''+m.id+'\')"></td>';   // ghost cells under the "+ new column" header
     h+='</tr>'; }
-  if(!rows.length&&!edit) h+='<tr><td class=rn>1</td><td colspan='+Math.max(1,cols.length)+' style="color:#9a93b5">no rows</td></tr>';
+  if(!rows.length&&!edit) h+='<tr><td class=rn>1</td><td colspan='+Math.max(1,cols.length)+' style="color:#70668b">no rows</td></tr>';
   h+='</tbody></table></div>';
   // A derived sheet carries its first lines beside how many it holds (the run's record: `lines`): a filtered sheet of
   // 970 lines read as 50, with nothing said (the Accuracy review of U1, 2026-12-15).
@@ -330,12 +340,6 @@ function renderGrid(m){
 }
 // How many lines a step's sheet holds, where the run's record says (its rows are the first of them); else none said.
 function sheetLines(view){ const n=Number(view&&view.lines); return Number.isInteger(n)&&n>=0?n:undefined; }
-function tokCls(tk){const u=tk.toUpperCase();
-  if(['SELECT','SUM','COUNT','AVG','MIN','MAX','FROM','JOIN','LEFT','ON','WHERE','AND','OR','GROUP','BY','ORDER','LIMIT','DESC','ASC','AS','IS','NULL','NULLIF'].includes(u))return 'kw';
-  if(/^'/.test(tk))return 'lit';
-  const m=tk.match(/^"([^"]+)"$/); if(m&&TABNAMES.includes(m[1].toLowerCase()))return 'tbl';
-  if(/world|meaning/i.test(tk))return 'world';
-  return '';}
 const KINDLBL={input:'Your data',deriv:'Derived',ref:'Public source',master:'Reference'};
 function dispName(s){ let n=s&&s.name||''; if(s&&s.cls==='deriv'&&/(wikipedia|knowledgebase|reference)[_ ]lookup/i.test(n)) n='enriched'; return n; }
 // The tab strip is flat, so each sheet's name there must be its own. Steps share names ("combined" in
@@ -353,9 +357,17 @@ function flatNames(){
   return out;
 }
 function flatName(s,names){ return (names||flatNames()).get(s.id)||dispName(s); }
+// The sheet drawn, and drawn again at every step of a running question: where the person had scrolled it to and the cell
+// they were on stay, and a cell or a column's name they are typing is left alone until they are done (DRAW_OWED). The
+// sheet went back to its top, the keys to nowhere, and what they had typed was gone (2026-12-24).
+let DRAWN=null, DRAW_OWED=false;
+const typingName=()=>{ const a=document.activeElement; return !!(a&&a.classList&&a.classList.contains('colnameedit')); };
+function drawOwed(){ if(DRAW_OWED) renderSheet(); }
 function renderSheet(){
   const m=sheetById(ACTIVE);
-  if(!m){ $('sheetcard').innerHTML='<div class=sheetmsg id=sheetmsg>'+(FAILMSG?'&#9888; '+esc(FAILMSG):'<span class=spin></span> '+esc(STATUS))+'</div>'; return; }
+  DRAW_OWED=!!m&&m.id===DRAWN&&((INEDIT&&!!SEL&&SEL.sid===m.id)||(m._editCol!=null&&typingName()));
+  if(DRAW_OWED)return;
+  if(!m){ $('sheetcard').innerHTML='<div class=sheetmsg id=sheetmsg>'+(FAILMSG?esc(shared.failureText(FAILMSG)):'<span class=spin></span> '+esc(STATUS))+'</div>'; return; }
   let h='<div class="bandbar band-'+m.cls+'"></div><div class=sheetband>'
     +'<span class="dot '+m.cls+'"></span><span class=snm title="'+esc(m.result?'Result':flatName(m))+'">'+esc(m.result?'Result':flatName(m))+'</span>'
     +'<span class="skind '+m.cls+'">'+(m.result?esc(m.name):KINDLBL[m.cls])+'</span>'
@@ -363,16 +375,12 @@ function renderSheet(){
     +(m.cls==='master'?'<span class=spacer></span>'
         +((m.saved&&!m.dirty)                                 // saved -> a ⋮ menu (Autofill / Upload / Delete); otherwise the Save button
            ?'<button class="mbtn mdots" aria-label="More actions" onclick="masterMenu(\''+m.id+'\',this,event)">⋮</button>'
-           :'<button class="mbtn msave dirty" title="Save as reference — reused across your conversations" onclick="saveMaster(\''+m.id+'\')">Save</button>'):'')
+           :'<button class="mbtn msave dirty" title="Save it for all your chats" onclick="saveMaster(\''+m.id+'\')">Save</button>'):'')
     +'</div>';
   if(m.cls==='master'){
-    // D3: teach once, then get out of the way — empty tables get guidance, populated ones a quiet caption; the long pitch moves to a "?".
-    const hasAttr=(m.cols||[]).length>1;
-    const help='Reference data is reused across every conversation. Add attribute columns (category, price, region…), then Autofill or Upload to fill them.';
-    h+='<div class="masterhint'+(hasAttr?' quiet':'')+'">';
-    h+= hasAttr
-      ? '<span>Reference data for <b>'+esc(m.name)+'</b> · reused across your conversations <button class=mhelp title="'+esc(help)+'" aria-label="About reference data">?</button></span>'
-      : '<span>Add a column, then <b>Autofill</b> or <b>Upload</b> to enrich <b>'+esc(m.name)+'</b>. <button class=mhelp title="'+esc(help)+'" aria-label="About reference data">?</button></span>';
+    h+='<div class=masterhint><span>'+((m.cols||[]).length>1
+      ? 'Reference data for <b>'+esc(m.name)+'</b>, used in all your chats.'
+      : 'Add a column, then <b>Autofill</b> or <b>Upload</b> to fill it for each <b>'+esc(m.name)+'</b>. It is used in all your chats.')+'</span>';
     if(!(m.saved&&!m.dirty))                                  // unsaved -> inline actions; once saved they move into the ⋮ menu
       h+='<span class=mactions>'
         +'<button class=mlink'+(m._genBusy?' disabled':'')+' onclick="generateMaster(\''+m.id+'\')">'+esc(m._gen||'Autofill')+'</button>'
@@ -392,7 +400,10 @@ function renderSheet(){
       const links=sources.map(src=>'<button class=mlink onclick="pick(\''+src.id+'\')">'+esc(flatName(src,names))+'</button>').join(' + ');
       h+='<div class=resultcap>= built from '+links+'</div>'; }
   }
-  $('sheetcard').innerHTML=h;
+  const card=$('sheetcard'), was=DRAWN===m.id?card.querySelector('.sheetscroll'):null, at=was&&[was.scrollTop,was.scrollLeft], here=was&&onGrid();
+  card.innerHTML=h; DRAWN=m.id;
+  const now=at&&card.querySelector('.sheetscroll');
+  if(now){ [now.scrollTop,now.scrollLeft]=at; const el=here&&SEL&&cellEl(SEL.sid,SEL.r,SEL.c); if(el)el.focus({preventScroll:true}); }
 }
 // One split control per sheet: the MAIN segment names the language being read and
 // toggles the source panel open/closed; the CARET opens a Python / SQL / Both picker.
@@ -407,7 +418,7 @@ function srcBadge(m){
     +' title="Show or hide this step&#39;s emitted source. This never re-runs the calculation."'
     +' onclick="toggleSrc()">'+label+'</button>'
     +'<button class="sqlbtn srccaret" aria-label="Choose derivation language" aria-haspopup="menu"'
-    +' title="Read the derivation as Python, SQL, or both" onclick="srcMenu(this,event)">&#9662;</button>'
+    +' title="Read the derivation as Python, SQL, or both" onclick="srcMenu(this,event)"><svg viewBox="0 0 12 12" aria-hidden=true><path d="M3 4.5l3 3 3-3"></path></svg></button>'
     +'</span>';
 }
 function srcMenu(btn,ev){
@@ -424,21 +435,15 @@ function srcPanel(m){
   const s=sheetSource(m); if(!s.primary) return '';
   const lang=s.primary;
   const pyBody='<pre class=vpy>'+pyHighlight(dedent(s.py))+'</pre>';
-  const sqlBody='<div class=vsql>'+sqlTokens(s.sql).map(tk=>'<span class="vtok '+tokCls(tk)+'">'+esc(tk)+'</span>').join('')+'</div>';
+  const sqlBody='<pre class=vsql>'+sqlHighlight(s.sql.trim())+'</pre>';
   const body = lang==='both' ? '<div class=srccap>Python</div>'+pyBody+'<div class=srccap>SQL</div>'+sqlBody
              : lang==='py' ? pyBody : sqlBody;
   let note='';
   if(s.ran==='both'){
-    note='<div class="srcnote ok">Both backends ran and every stage matched.</div>';
-  } else if(s.ran&&lang==='both'){
-    const actual=s.ran==='py'?'Python':'SQL', other=s.ran==='py'?'SQL':'Python';
-    note='<div class=srcnote>The '+actual+' produced these rows; the '+other
-      +' is its stage-aligned counterpart &mdash; it was not run. '
-      +'<button class=srclink onclick="verifyRerun()">Run both and compare</button></div>';
+    note='<div class="srcnote ok">Python and SQL both ran, and every step matched.</div>';
   } else if(s.ran&&s.ran!==lang){
-    const shown=lang==='py'?'Python':'SQL', actual=s.ran==='py'?'Python':'SQL';
-    note='<div class=srcnote>This '+shown+' is the stage-aligned counterpart of the '+actual
-      +' that produced these rows &mdash; it was not run. '
+    const [actual,other]=s.ran==='py'?['Python','SQL']:['SQL','Python'];
+    note='<div class=srcnote>'+actual+' made these rows. The '+other+' does the same step and was not run. '
       +'<button class=srclink onclick="verifyRerun()">Run both and compare</button></div>';
   }
   const context=m.sectionLabel
@@ -490,18 +495,25 @@ function renderTabs(){
   const zone=(label,arr,extra)=> (arr.length||extra) ? '<span class=tabzone>'+arr.map(tab).join('')+(extra||'')+'</span>' : '';   // grouped (subtle dividers) but no space-wasting labels
   const suggest = REFCANDS.length ? '<button class="wtab refsuggest" title="'+REFCANDS.length+' reference '+(REFCANDS.length===1?'table':'tables')+' not shown — click to add as a sheet" onclick="refSuggestMenu(this,event)">+ Reference</button>' : '';
   $('tabstrip').innerHTML = zone('Sources',sources) + zone('Reference',reference,suggest) + zone('Steps',steps) + zone('Result',result);
-  const a=document.querySelector('.wtab.active'); if(a&&a.scrollIntoView) a.scrollIntoView({inline:'nearest',block:'nearest'});
-  updateTabArrows();
+  showTab();
 }
 function pick(id){ AUTO=false; ACTIVE=id; paint(); }
 function pickStep(id){ SRCOPEN=true; pick(id); }
 // Google-Sheets-style paging for the tab strip (its native scrollbar is hidden).
 function scrollTabs(d){ const t=$('tabstrip'); if(t) t.scrollBy({left:d*220,behavior:'smooth'}); }
+// Paging, where the sheets are more than the strip holds: measured on the whole bar, so that hiding the arrows never brings
+// them back.
 function updateTabArrows(){
   const t=$('tabstrip'), l=$('tabL'), r=$('tabR'); if(!t||!l||!r)return;
-  const over=t.scrollWidth>t.clientWidth+2;
-  l.disabled=!over||t.scrollLeft<=2;
-  r.disabled=!over||t.scrollLeft+t.clientWidth>=t.scrollWidth-2;
+  l.hidden=r.hidden=t.scrollWidth<=$('tabsbar').clientWidth;
+  l.disabled=t.scrollLeft<=2;
+  r.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-2;
+}
+// The tab of the sheet in view stays in sight: as the strip is drawn, once the page's font widens the tabs, and as the
+// window or the list of chats narrows the strip.
+function showTab(){
+  updateTabArrows();
+  const a=document.querySelector('.wtab.active'); if(a&&a.scrollIntoView) a.scrollIntoView({inline:'nearest',block:'nearest'});
 }
 
 /* ---------------- rendering: the chat rail ---------------- */
@@ -514,108 +526,65 @@ function resultSummary(){
   if(r.rows.length===1) return {k:'result',v:r.columns.map((c,i)=>c+': '+fmt(r.rows[0][i],true)).join('  ·  '),big:false};
   return {k:'result',v:r.rows.length+' rows — see the Result sheet',big:false};
 }
-function conv2html(t){
-  // The same safe inline-Markdown renderer is used by the Google Sheets add-on.
-  if(window.PrereasonerTurnRenderer)return window.PrereasonerTurnRenderer.renderMarkdown(t);
-  return esc(String(t||'')).replace(/\n/g, '<br>');
-}
 // Only THIS turn's derivation is "Reasoning steps". Stale sheets (kept from the previous turn so a conversational
 // follow-up's workbook isn't empty) must NOT render here — else an empty/no-data turn ("chennai?" with no Chennai
 // rows) would show the PRIOR turn's steps (e.g. France's world_join/world_filter) under the new question's header.
 // A derivation sheet as a shared rail step (lib/turn-renderer.js): its sentence, lineage and backend.
 function railStep(s){ return {viewName:s.viewName||'',name:dispName(s),description:s.desc||dispName(s),inputs:s.inputs||[],sql:s.sql||'',
   sectionId:s.section||'',sectionLabel:s.sectionLabel||'',ran:sheetSource(s).ran}; }
-function stepLink(s,index){ const R=window.PrereasonerTurnRenderer, step=railStep(s);
-  step.lineage=R.stepLineage(step,BOOK.filter(x=>x.cls==='deriv').map(railStep),SHEETS.length===1?(SHEETS[0].name||'your data'):'your data');
-  return R.renderStepLink(step,index,{active:s.id===ACTIVE,onclick:"pickStep('"+s.id+"')",
+function stepLink(s,index){
+  const step=railStep(s);
+  step.lineage=shared.stepLineage(step,BOOK.filter(x=>x.cls==='deriv').map(railStep),SHEETS.length===1?(SHEETS[0].name||'your data'):'your data');
+  return shared.renderStepLink(step,index,{onclick:"pickStep('"+s.id+"')",attrs:'data-sheet="'+s.id+'"',
     title:'Open the “'+dispName(s)+'” sheet and its emitted source'+(step.lineage?' — built from: '+step.lineage:'')}); }
-function derivTree(d){
-  if(window.PrereasonerTurnRenderer){
-    const steps=d.map((sheet,index)=>({
-      source:sheet,index,label:sheet.desc||dispName(sheet),detail:sheet.desc||'',kind:sheet.op||'',isOutput:!!sheet.result,
-      sectionId:sheet.section||'',sectionLabel:sheet.sectionLabel||'',sectionQuestion:sheet.sectionQuestion||'',
-      sectionInputs:sheet.sectionInputs||[]
-    }));
-    return window.PrereasonerTurnRenderer.renderReasoningTree(steps,{renderStep:item=>stepLink(item.source,item.index)});
-  }
-  const bySection=new Map(), order=[];
-  d.forEach((sheet,index)=>{ if(!sheet.section)return; if(!bySection.has(sheet.section)){
-      bySection.set(sheet.section,{id:sheet.section,label:sheet.sectionLabel||sheet.section,question:sheet.sectionQuestion||'',inputs:sheet.sectionInputs||[],sheets:[]}); order.push(sheet.section); }
-    bySection.get(sheet.section).sheets.push({sheet,index}); });
-  if(!bySection.size)return '';
-  const output=(d.find(s=>s.result&&s.section)||d.slice().reverse().find(s=>s.section)||{}).section;
-  const seen=new Set();
-  const node=(id,depth)=>{ const section=bySection.get(id); if(!section)return '';
-    if(seen.has(id))return '<div class="reasonref depth'+depth+'">&uarr; '+esc(section.label)+'</div>';
-    seen.add(id);
-    const question=section.question&&section.question.toLowerCase()!==String(section.label).toLowerCase()
-      ? '<span class=branchq>'+esc(section.question)+'</span>':'';
-    const childIds=(section.inputs||[]).slice();
-    if(section.sheets.some(item=>item.sheet.op==='cross')) childIds.sort((a,b)=>{
-      const left=bySection.get(a), right=bySection.get(b);
-      return (left?left.sheets[0].index:Number.MAX_SAFE_INTEGER)-(right?right.sheets[0].index:Number.MAX_SAFE_INTEGER);
-    });
-    const children=childIds.map(source=>node(source,depth+1)).join('');
-    return '<div class="reasonnode depth'+depth+'"><div class=branchhead><span class=branchmark></span><span class=branchtxt><b>'+esc(section.label)+'</b>'+question+'</span></div>'
-      +(children?'<div class=reasonchildren>'+children+'</div>':'')
-      +'<div class=branchsteps>'+section.sheets.map(item=>stepLink(item.sheet,item.index)).join('')+'</div></div>'; };
-  let html=output?node(output,0):'';
-  order.forEach(id=>{if(!seen.has(id))html+=node(id,0);});
-  return '<div class=reasontree>'+html+'</div>';
-}
-function derivLinks(){ const d=BOOK.filter(s=>s.cls==='deriv'&&!s.stale); if(!d.length)return '';
-  const tree=derivTree(d); return tree||('<div class=steps>'+d.map(stepLink).join('')+'</div>'); }
-function asksLine(){
+function derivLinks(){
+  const steps=BOOK.filter(s=>s.cls==='deriv'&&!s.stale).map((sheet,index)=>({
+    source:sheet,index,label:sheet.desc||dispName(sheet),detail:sheet.desc||'',kind:sheet.op||'',isOutput:!!sheet.result,
+    sectionId:sheet.section||'',sectionLabel:sheet.sectionLabel||'',sectionQuestion:sheet.sectionQuestion||'',
+    sectionInputs:sheet.sectionInputs||[]}));
+  return shared.renderReasoningTree(steps,item=>stepLink(item.source,item.index)); }
+function liveAsks(){                                          // what the engine was asked this turn, as it read it
   const asks=CALLS.map(c=>c.read_as||c.question);
-  if(!asks.length&&READ_AS)asks.push(READ_AS);
-  return window.PrereasonerTurnRenderer.renderAsks(asks,question);
+  return asks.length||!READ_AS?asks:[READ_AS];
 }
-// The executable derivation tree — collapsed under a "Reasoning steps" toggle. COTOPEN persists the open state so a
-// re-render (e.g. clicking a step to open its sheet) doesn't snap it shut.
-let COTOPEN=false;
-function cotHtml(){
+// The live turn's steps, closed until the person opens them. STEPS_OPEN: a page opened from an analysis link shows them.
+let STEPS_OPEN=false;
+function reasoningHtml(){
   if(!ORCH) return '';
-  const body=asksLine()+derivLinks();
+  const body=shared.renderAsks(liveAsks(),question)+derivLinks();
   if(!body&&!TURN_ANALYSIS) return '';
-  const heading=TURN_ANALYSIS?analysisHeading(TURN_ANALYSIS):'<span class=analysisprefix>Reasoning steps</span>';
-  if(window.PrereasonerTurnRenderer)return window.PrereasonerTurnRenderer.renderReasoningPanel({
-    titleHtml:heading,bodyHtml:body,open:COTOPEN,className:'cot',onToggle:'setCotOpen(this.open)'
-  });
-  return '<div class="cot'+(COTOPEN?' open':'')+'"><div class=cotbar><button class=cotbtn aria-label="Toggle reasoning steps" onclick="toggleCot()"><span class=cotchev>&#8250;</span></button>'+heading+'</div><div class=cotbody'+(COTOPEN?'':' hidden')+'>'+body+'</div></div>';
+  return shared.renderReasoningPanel({titleHtml:TURN_ANALYSIS?analysisHeading(TURN_ANALYSIS):'Reasoning steps',bodyHtml:body,open:STEPS_OPEN});
 }
-function setCotOpen(open){ COTOPEN=!!open;
-  if(COTOPEN){ const sc=$('rail'), tree=sc&&sc.querySelector('.cot[open],.cot.open'); if(tree){
-    const top=tree.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop;
-    sc.scrollTop=Math.max(0,top-8);
-  }}
+// A failure's one way on. To ask again is the same turn's, under its key, so the answer takes the failed turn's place in
+// the chat the server keeps (engine/conversations.py TurnStore.record). It reloaded the page, which drew the failure again
+// as the answer (2026-12-24).
+const SIGNED_OUT=/\bsign in required\b/i;                    // the service's words
+function failureAction(){
+  if(FAILWAY==='home') return {label:'New chat',attrs:'onclick="newConversation()"'};
+  if(FAILWAY==='recalc') return {label:'Recalculate',attrs:'onclick="recalc()"'};
+  return FAILWAY==='reload'||SIGNED_OUT.test(FAILMSG)||!question?{label:'Try again',attrs:'onclick="location.reload()"'}
+    :shared.askAgainAction(FAILMSG,'onclick="askAgain()"');
 }
-function toggleCot(){ COTOPEN=!COTOPEN; renderRail();
-  if(COTOPEN){ const sc=$('rail'), tree=sc&&sc.querySelector('.cot.open'); if(tree){
-    const top=tree.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop;
-    sc.scrollTop=Math.max(0,top-8);
-  }}
+function askAgain(){
+  if(!(FAILMSG||SLOW)||!question)return;
+  const key=TURN_KEY; resetRun(); TURN_KEY=key; paint(); toEnd(); startRun();
 }
 function turnHtml(){                                          // the CURRENT (live) turn's assistant block
-  let notice=ANALYSIS_ERROR?'<div class=analysiserror>'+esc(ANALYSIS_ERROR)+'</div>':'';
-  if(SHEETS_NOTE) notice+='<div class=sheetsnote>'+esc(SHEETS_NOTE)+'</div>';
-  if(FAILMSG) return notice+'<div class=failbox>'+esc(FAILMSG)+'<br>'+(FAILHOME
-    ?'<button class=retry onclick=newConversation()>New chat</button>'
-    :FAILRECALC?'<button class=retry onclick=recalc()>Recalculate</button>'
-    :'<button class=retry onclick=location.reload()>Retry</button>')+'</div>';
-  return notice+turnHtmlBody();
+  const notes=(ANALYSIS_ERROR?'<div class=turn-note role=alert>'+esc(ANALYSIS_ERROR)+'</div>':'')
+    +(SHEETS_NOTE?'<div class=turn-note>'+esc(SHEETS_NOTE)+'</div>':'');
+  const unsaved=UNSAVED&&SETTLED&&!SAVE_ERROR?'<div class="turn-note after">'+esc(UNSAVED)+'</div>':'';
+  return notes+(FAILMSG?shared.renderFailure(FAILMSG,failureAction()):turnBody()+unsaved);
 }
 // An answer's mark and its Retry (turn-renderer.js renderCheck): ``index`` is the archived turn's place in CHAT, none
 // for the live turn; ``retrying``, its retry is out. The direct path asks no model, so it offers no Retry.
 function checkMark(check,index,retrying){
-  const shared=window.PrereasonerTurnRenderer;
-  return shared&&shared.renderCheck?shared.renderCheck(check,ORCH?'onclick="retryTurn('+(index==null?'':index)+')"':null,!!retrying,analysisHeading):'';
+  return shared.renderCheck(check,ORCH?'onclick="retryTurn('+(index==null?'':index)+')"':null,!!retrying,analysisHeading);
 }
-// An archived turn's markup, from what it keeps: written when the turn is archived, when its retry comes back, and
-// when a saved chat opens (``saved``: a saved turn shows its analysis on either path).
-function archivedTurnHtml(t,index,saved){
-  const heading=analysisHeading(t.analysis), asks=t.asks||'';
-  const meta=(heading||asks)?'<div class="cot archived">'+(heading?'<div class=cotbar>'+heading+'</div>':'')+asks+'</div>':'';
-  return ((ORCH||saved)?meta:'')+'<div class=convmsg>'+checkMark(t.check||null,index,t.retrying)+conv2html(t.reply||'')+'</div>';
+function archivedTurnHtml(t,index){                           // an earlier turn, from what it keeps
+  if(t.failed) return shared.renderFailure(t.reply);
+  const meta=analysisHeading(t.analysis)+shared.renderAsks(t.read||[],t.q);
+  return (t.note?'<div class=turn-note>'+esc(t.note)+'</div>':'')+shared.renderAssistantTurn({
+    reasoningHtml:meta?'<div class=turn-analysis>'+meta+'</div>':'',reply:t.reply,checkHtml:checkMark(t.check||null,index,t.retrying)});
 }
 // Retry (engine/retry.py: Gemini 4 Neon writes the query): the turn's question asked again with retry:true, in the
 // background. The turn's icon loads, the question box stays open, and the retry's answer takes the turn's place in
@@ -623,44 +592,44 @@ function archivedTurnHtml(t,index,saved){
 // icon can change into retry loading"). It runs at once for an answer served very likely wrong (owedRetry), and on a
 // click of the mark's Retry.
 async function retryTurn(index){
-  const shared=window.PrereasonerTurnRenderer;
-  if(!ORCH||!shared||!shared.revisedTurn)return;
+  if(!ORCH)return;
   const held=index==null?null:CHAT[index];
   if(held?(held.retrying||held.failed||!held.q||!held.reply):(!SETTLED||FAILMSG||RETRYING||!CONV))return;
   const key=held?(held.key=held.key||newTurnKey()):TURN_KEY, cid=convId();
   const q=held?held.q:question, was=held?{reply:held.reply,check:held.check,analysis:held.analysis}
     :{reply:CONV,check:CHECK,analysis:TURN_ANALYSIS};
-  if(held){ held.retrying=true; held.html=archivedTurnHtml(held,index); } else RETRYING=true;
+  if(held) held.retrying=true; else RETRYING=true;
   renderRail();
-  let retried=null;
+  let retried=null, asked=0, told=false;                      // when the retry was sent; whether its request brought its outcome
   try{
     const token=await window.ensureToken();
     // A retry asks again on the conversation's stored sheets and never sends the page's own: an edit not yet
     // recalculated stays the person's to send. Replaced since, it asks on the store's (storeSource), which the page
     // shows unless it holds such an edit.
-    const send=async source=>fetch(CHAT_ENDPOINT,{method:'POST',
+    const send=async source=>{ asked=Date.now(); return fetch(CHAT_ENDPOINT,{method:'POST',
       headers:{'content-type':'application/json','Authorization':'Bearer '+token},
       body:JSON.stringify(Object.assign({message:q, history:shared.historyBefore(HISTORY,q,was.reply), retry:true, turnKey:key},
-        source, executionRequestFields(null)))});
+        source, executionRequestFields(null)))}); };
     const last=uploadRecord();
     let response=await send(last&&last.cid===cid&&last.sourceHash?{conversation_id:cid,source_hash:last.sourceHash}
       :await storeSource(token,{adopt:!EDITED}));
     if(response.status===409&&convId()===cid) response=await send(await storeSource(token,{adopt:!EDITED}));
-    const j=response.ok?await response.json().catch(()=>null):null;
+    const j=await response.json().catch(()=>null);
     if(j&&j.reply&&!j.error){ const traces=Array.isArray(j.traces)?j.traces:[], last=traces[traces.length-1];
       retried={reply:j.reply, check:shared.turnCheck(traces), analysis:(last&&last.engine&&last.engine.analysis)||null,
         calls:traces.map(t=>({jobId:t.jobId,question:t.question,read_as:t.read_as}))}; }
-    const kept=shared.keptRetry&&shared.keptRetry(j);         // the server keeps a newer retry's answer: the turn's
+    const kept=shared.keptRetry(j);                           // the server keeps a newer retry's answer: the turn's
     if(kept)retried={reply:kept.reply, check:kept.check, analysis:kept.analysis||null,
       calls:Array.isArray(kept.calls)?kept.calls:[]};
+    told=!!j&&!!(j.reply||j.error);
   }catch(_){}
+  if(!told&&asked&&Date.now()-asked>shared.TRACE_START_MS&&convId()===cid) retried=await keptRetryOf(key,was,cid);
   if(convId()!==cid)return;                                   // another chat is open by now
   const now=shared.revisedTurn(was,retried), at=CHAT.findIndex(t=>t.key===key);
   if(at>=0){ const t=CHAT[at]; t.retrying=false; t.reply=now.reply; t.check=now.check;
     if(now.replaced){ if(now.withdrawn)t.analysis=null;
       else if(retried.analysis&&retried.analysis.slug)t.analysis=Object.assign({},retried.analysis);
-      t.asks=shared.renderAsks(retried.calls.map(c=>c.read_as||c.question),t.q); }
-    t.html=archivedTurnHtml(t,at); }
+      t.read=retried.calls.map(c=>c.read_as||c.question); } }
   else if(TURN_KEY===key&&SETTLED){ RETRYING=false; CHECK=now.check;
     if(now.replaced){ REVISED=true; CONV=REPLY=now.reply; CALLS=retried.calls; }
     if(now.withdrawn) withdrawReading(); }
@@ -674,58 +643,53 @@ async function retryTurn(index){
     if(await loadAnalysis(retried.analysis.analysis_id,retried.analysis.revision)&&TURN_KEY===key){
       const n=BOOK.filter(s=>s.cls==='deriv').length; STATUS=n?answeredStatus(n):'Done'; renderRail(); } }
 }
+// A retry whose request ended without its outcome (Hosting ends a request at 60 s; a written query can take longer) runs
+// on, and the server keeps what it found beside the turn. The page called each of them unfinished (2026-12-24). A retry
+// like the answer on the screen is the one before it, until the last look.
+const RETRY_WAITS=[5000,10000,15000,30000,30000,60000,60000];
+async function keptRetryOf(key,was,cid){
+  for(let look=0;look<RETRY_WAITS.length;look++){
+    await new Promise(done=>setTimeout(done,RETRY_WAITS[look]));
+    if(convId()!==cid)return null;
+    const read=await serverTurns(cid), turn=read&&Array.isArray(read.turns)?read.turns.find(t=>t&&t.key===key):null, kept=turn&&turn.retry;
+    if(kept&&kept.reply&&(kept.reply!==was.reply||look===RETRY_WAITS.length-1))
+      return {reply:kept.reply, check:kept.check||null, analysis:kept.analysis||null, calls:Array.isArray(kept.calls)?kept.calls:[]};
+  }
+  return null;
+}
 // An answer served very likely wrong is owed its retry (turn-renderer.js owesRetry): asked the moment the turn ends.
 function owedRetry(){
-  const shared=window.PrereasonerTurnRenderer;
-  if(ORCH&&SETTLED&&!FAILMSG&&!RETRYING&&!REVISED&&!OWED&&shared&&shared.owesRetry&&shared.owesRetry(CHECK)){ OWED=true; retryTurn(); }
+  if(ORCH&&SETTLED&&!FAILMSG&&!RETRYING&&!REVISED&&!OWED&&shared.owesRetry(CHECK)){ OWED=true; retryTurn(); }
 }
-function turnHtmlBody(){
-  if(CONV){ let h='';
-    const reasoning=ORCH?cotHtml():'';
-    const after=!ORCH&&PRESENT?derivLinks():'';
-    h=window.PrereasonerTurnRenderer
-      ? window.PrereasonerTurnRenderer.renderAssistantTurn({reasoningHtml:reasoning,answerHtml:conv2html(CONV),afterHtml:after,
-          checkHtml:SETTLED?checkMark(CHECK,null,RETRYING):''})
-      : reasoning+'<div class=convmsg>'+conv2html(CONV)+'</div>'+after;
-    if(CONVPROP) h+='<div class=convrun><button onclick="runProposed()">Run &ldquo;'+esc(CONVPROP)+'&rdquo;</button></div>';
-    return h; }
-  if(CONVPENDING) return '<div class=statusline><span class=spin></span> '+esc(STATUS)+'</div>';
-  // LIVE PROSE: an orchestrated turn streams its growing reply onto the turn's RTDB `reply` node
-  // (coalesced full-state writes, docs/SHEETS_AS_REASONING.md untouched — this is rail text only).
-  // Render it as it grows so the answer starts appearing mid-turn; settle() then swaps in the
-  // authoritative CONV text unchanged.
-  // The reply is the engine's answer, and its mark (CHECK, streamed on the call's trace) is on screen with it.
-  if(ORCH&&REPLY&&!SETTLED)
-    return '<div class=statusline><span class=spin></span> '+esc(STATUS)+'</div>'
-          +'<div class=convmsg>'+checkMark(CHECK)+conv2html(REPLY)+'</div>';
-  let h='<div class=statusline>'+(SETTLED?'&#10003; ':'<span class=spin></span> ')+esc(STATUS)+'</div>';
-  if(!ORCH){                                                  // orchestrated runs show a clean status while composing; the full,
-    const refs=BOOK.filter(s=>s.cls==='ref'), derivs=BOOK.filter(s=>s.cls==='deriv');   // plain-English steps live in the "Reasoning steps" panel once the answer lands
-    if(refs.length)
-      h+='<div class=steps>'+refs.map(s=>'<button class="steplink refl'+(s.id===ACTIVE?' on':'')+'" onclick="pick(\''+s.id+'\')"><span class=idx>&#9707;</span><span class=stx>looked up '+esc(s.name)+'</span></button>').join('')+'</div>';
-    if(derivs.length)
-      h+='<div class=steps>'+derivs.map((s,i)=>'<button class="steplink'+(s.id===ACTIVE?' on':'')+'" onclick="pick(\''+s.id+'\')"><span class=idx>'+(i+1)+'</span><span class=stx>'+esc(s.desc||s.name)+'</span></button>').join('')+'</div>';
-  }
-  if(SETTLED){ const rs=resultSummary();
-    if(rs) h+='<div class=resultline><div class=rk>'+esc(rs.k)+'</div><div class="rv'+(rs.big?'':' small')+'">'+esc(rs.v)+'</div></div>';
-  }
-  ((J&&J.warnings)||[]).forEach(w=>{ h+='<div class=warn>&#9888; '+esc(String(w))+'</div>'; });
-  return h;
+// The live turn: its answer with its steps and its mark, the reply as it is written, or what it is doing now. A step still
+// being drawn is on the sheet at the left, so an orchestrated turn shows one line until the answer comes.
+function turnBody(){
+  if(CONV) return shared.renderAssistantTurn({reasoningHtml:reasoningHtml(),reply:CONV,checkHtml:SETTLED?checkMark(CHECK,null,RETRYING):'',
+    afterHtml:(!ORCH&&PRESENT?derivLinks():'')+(CONVPROP?'<button type=button class=turn-action onclick="runProposed()">Run “'+esc(CONVPROP)+'”</button>':'')});
+  if(CONVPENDING) return shared.renderStatus(STATUS);
+  // LIVE PROSE: an orchestrated turn streams its growing reply onto the turn's RTDB `reply` node (coalesced full-state
+  // writes); settle() then swaps in the authoritative CONV text. The reply is the engine's answer, and its mark (CHECK,
+  // streamed on the call's trace) is on screen with it.
+  if(!SETTLED&&ORCH) return REPLY?shared.renderAnswer(REPLY,shared.renderCheck(CHECK,null,false,analysisHeading))
+    :SLOW?shared.renderStatus('This is taking longer than usual…')+'<button type=button class=turn-action onclick="askAgain()">Ask again</button>'
+    :shared.renderStatus(STATUS);
+  if(ORCH) return STATUS?shared.renderStatus(STATUS):'';         // its saved workbook is being opened
+  const looked=ORCH?'':BOOK.filter(s=>s.cls==='ref').map(s=>'<button type=button class=steplink data-sheet="'+s.id+'" onclick="pick(\''+s.id+'\')">'
+    +'<span class=stx>Looked up '+esc(s.name)+'</span></button>').join('')+derivLinks();
+  if(!SETTLED) return shared.renderStatus(STATUS)+looked;
+  const result=resultSummary();
+  return '<div class=statusline>&#10003; '+esc(STATUS)+'</div>'+looked
+    +(result?'<div class=resultline><div class=rk>'+esc(result.k)+'</div><div class="rv'+(result.big?'':' small')+'">'+esc(result.v)+'</div></div>':'');
 }
 function turnReply(){                                         // the current turn's plain answer text (for the persisted snapshot)
   if(CONV) return CONV;
   const rs=resultSummary(); return rs?(rs.k==='result'?rs.v:rs.k+': '+rs.v):'';
 }
 function archiveTurn(){                                       // freeze the turn; its immutable workbook link remains usable
-  let h; const reply=turnReply(), archivedAsks=asksLine();
-  if(FAILMSG) h='<div class=statusline>&#9888; '+esc(FAILMSG)+'</div>';
-  else if(CONV) h=archivedTurnHtml({analysis:TURN_ANALYSIS,asks:archivedAsks,check:CHECK,reply:CONV,retrying:RETRYING},CHAT.length);
-  else{ const rs=resultSummary(); const n=BOOK.filter(s=>s.cls==='deriv').length;
-    h='<div class=statusline>&#10003; '+esc(rs?(rs.k==='result'?rs.v:rs.k+': '+rs.v):('answered in '+n+' step'+(n===1?'':'s')))+'</div>'; }
-  if(SHEETS_NOTE&&!FAILMSG) h='<div class=sheetsnote>'+esc(SHEETS_NOTE)+'</div>'+h;
   // A failed turn keeps the words its page showed, as the server keeps it (orchestrator/server.py _failed_turn).
-  CHAT.push({q:question, html:h, reply:FAILMSG?String(FAILMSG):reply, failed:!!FAILMSG, analysis:TURN_ANALYSIS?Object.assign({},TURN_ANALYSIS):null,
-             check:CHECK, asks:archivedAsks, key:TURN_KEY, retrying:!FAILMSG&&!!CONV&&RETRYING});   // a retry still out finds the turn by its key
+  CHAT.push({q:question, reply:FAILMSG?String(FAILMSG):turnReply()||answeredStatus(BOOK.filter(s=>s.cls==='deriv').length), failed:!!FAILMSG,
+             analysis:TURN_ANALYSIS?Object.assign({},TURN_ANALYSIS):null, check:CHECK, read:liveAsks(), note:FAILMSG?null:SHEETS_NOTE,
+             key:TURN_KEY, retrying:!FAILMSG&&!!CONV&&RETRYING});   // a retry still out finds the turn by its key
 }
 // An analysis belongs to one open conversation. The drawer can change it during either await.
 function analysisRequest(){
@@ -739,9 +703,9 @@ function analysisRequest(){
 async function recoverStoredAnalysis(){
   const {cid,current}=analysisRequest();
   const unavailable='No saved workbook could be opened. Your question was not run again.';
-  recoveringAnalysis=true;
+  recoveringAnalysis=true; STATUS='Opening this chat…'; renderRail();
   try{
-    if(!SHEETS.length){fail('The saved sheets are unavailable. Your question was not run again.',{home:true});return;}
+    if(!SHEETS.length){fail('The saved sheets are unavailable. Your question was not run again.',{way:'home'});return;}
     const token=await window.ensureToken();
     if(!current())return;
     const response=await fetch(API_BASE+'/api/analyses?conversation_id='+encodeURIComponent(cid),
@@ -755,24 +719,25 @@ async function recoverStoredAnalysis(){
       // Never answered: its question waits in the box, unsent; nothing is asked without them, nothing retyped.
       const box=$('chatq'), asked=getQ();
       if(box&&!box.value&&asked)box.value=asked;
-      fail(unavailable);return;
+      fail(unavailable,{way:'reload'});return;
     }
     if(!latest||latest.stale||!/^a_[0-9a-f]{32}$/.test(latest.analysis_id)
         ||!Number.isInteger(latest.revision)||latest.revision<1||latest.revision>1000000){
-      fail(unavailable);return;
+      fail(unavailable,{way:'reload'});return;
     }
     HISTORY=[];SETTLED=true;DONE=true;STATUS='';
     await loadAnalysis(latest.analysis_id,latest.revision,{focusTurn:true,persist:false,recovering:true});
-  }catch(_){if(current())fail(unavailable);}
+  }catch(_){if(current())fail(unavailable,{way:'reload'});}
   finally{recoveringAnalysis=false; if(!linkUnopened()&&cid===convId())renderRail();}
 }
 async function loadAnalysis(analysisId,revision,options){
-  if(!SETTLED||!convId()||!/^a_[0-9a-f]{32}$/.test(String(analysisId))
-      ||!Number.isInteger(Number(revision))||Number(revision)<1||Number(revision)>1000000)return;
+  if(!(SETTLED||FAILMSG)||!convId()||!/^a_[0-9a-f]{32}$/.test(String(analysisId))
+      ||!Number.isInteger(Number(revision))||Number(revision)<1||Number(revision)>1000000)return false;
   options=options||{};
   const oldStatus=STATUS,{cid,current}=analysisRequest();
   if(!current())return false;
   const known=[TURN_ANALYSIS].concat(CHAT.map(turn=>turn.analysis)).find(item=>item&&item.analysis_id===analysisId);
+  const opening=OPENING=analysisId+':'+revision;
   ANALYSIS_ERROR=null; STATUS='Opening '+analysisName(known)+'…'; renderRail();
   try{
     const token=await window.ensureToken();
@@ -828,56 +793,74 @@ async function loadAnalysis(analysisId,revision,options){
         : 'This analysis is shown in the workbook.');
       CHAT=[]; question=linkedQuestion||question; TURN_ANALYSIS=descriptor?Object.assign({},descriptor):null;
       TURN_KEY=newTurnKey(); RETRYING=false; REVISED=false; OWED=false; CHECK=null;   // another turn is on screen: no retry still out is its
-      CONV=linkedReply; COTOPEN=true; setHeaderTitle(question);
+      CONV=linkedReply; STEPS_OPEN=true; setHeaderTitle(question);
     }
-    AUTO=false; STATUS=options.recovering?'Latest saved workbook. Chat history could not be restored.':oldStatus;
+    AUTO=false; STATUS=oldStatus; OPENING='';
+    if(options.recovering) SHEETS_NOTE='This is the latest saved workbook. The chat’s earlier answers could not be restored.';
     paint(); if(options.persist!==false)saveConvState();return true;
   }catch(error){
     if(!current())return false;
-    if(options.recovering){fail('The saved workbook could not be opened. Your question was not run again.');return false;}
+    if(options.recovering){fail('The saved workbook could not be opened. Your question was not run again.',{way:'reload'});return false;}
     STATUS=oldStatus; ANALYSIS_ERROR='Could not open that workbook. Please try again.'; renderRail();
     console.error('analysis load failed',error&&error.name||'Error');
     return false;
-  }
+  }finally{ if(OPENING===opening){ OPENING=''; markOpened(); } }
 }
+let THREAD=null;                                              // the chat on screen (turn-renderer.js createThread)
+function toEnd(){ if(THREAD)THREAD.toEnd(); }
 function renderRail(){
-  let h='';
-  const shared=window.PrereasonerTurnRenderer;
-  for(const t of CHAT) h+=shared?shared.renderTurn({question:t.q,assistantHtml:t.html})
-    :'<div class="turn user"><div class=msg>'+esc(t.q)+'</div></div><div class="turn ai">'+t.html+'</div>';
-  if(!question) h+='<div class=turn-pair><div class="turn ai">'+turnHtml()+'</div></div>';   // a page holding no conversation asks nothing
-  else h+=shared?shared.renderTurn({question:question,assistantHtml:turnHtml()})
-    :'<div class="turn user"><div class=msg>'+esc(question)+'</div></div><div class="turn ai">'+turnHtml()+'</div>';
-  const sc=$('rail'); sc.innerHTML=h; sc.scrollTop=sc.scrollHeight;
+  const box=$('thread');
+  if(box){
+    THREAD=THREAD||shared.createThread(box,$('rail'));
+    const parts=CHAT.map((t,index)=>({key:t.key||t,html:shared.renderTurn({question:t.q,assistantHtml:archivedTurnHtml(t,index)})}));
+    parts.push({key:TURN_KEY,html:question?shared.renderTurn({question,assistantHtml:turnHtml()})
+      :'<div class=turn-pair><div class="turn ai">'+turnHtml()+'</div></div>'});   // a page holding no conversation asks nothing
+    if(SAVE_ERROR) parts.push({key:'save',html:shared.renderFailure(SAVE_ERROR,{label:'Save again',attrs:'onclick="saveAgain()"'})});
+    THREAD.draw(parts); markOpened();
+  }
   // A follow-up needs the conversation_id (arrives with the response), so a NEW conversation keeps send
   // disabled until it lands — otherwise the follow-up would POST conversation_id:null and orphan into a fresh
   // server conversation (splitting the thread + never updating the /reason/<id> URL). ORCH is NOT exempt:
   // its history is client-side, but server-side grouping + the shareable URL still need the id threaded.
   const btn=$('chatsend'); if(btn) btn.disabled=!canFollowUp();
 }
+// Which sheet and which workbook are open is marked on what is drawn, not written into the turns: opening one changes no
+// turn, so the chat stays where the person was reading. Every click on a step took them to the end of it (2026-12-24).
+function markOpened(){
+  const viewed=VIEWED_ANALYSIS?VIEWED_ANALYSIS.analysis_id+':'+VIEWED_ANALYSIS.revision:'';
+  $('thread').querySelectorAll('[data-sheet],[data-analysis]').forEach(link=>{
+    const on=link.dataset.sheet?link.dataset.sheet===ACTIVE:link.dataset.analysis===viewed;
+    link.classList.toggle('on',on);
+    if(on) link.setAttribute('aria-current','true'); else link.removeAttribute('aria-current');
+    if(link.dataset.analysis){ link.disabled=!SETTLED&&!FAILMSG;   // a running question's steps are being drawn there
+      link.setAttribute('aria-busy',String(link.dataset.analysis===OPENING)); } });
+}
 function writeSourceInfo(info){try{sessionStorage.setItem(SS.SOURCE_INFO,JSON.stringify(Object.assign({},info,{cid:convId()})));}catch(_){}}
 function sourceStatusInfo(){const info=typeof currentSourceInfo==='function'?currentSourceInfo():{};if(!info.kind&&typeof sourceKind==='function')info.kind=sourceKind(SHEETS);return info;}
+// The line above the chat, there only when it has something to say: the sheets changed after the answer on screen, or
+// their recalculation failed. Its button recalculates. A failure that offers Recalculate itself needs no second one.
 function renderSourceStatus(){
-  const count=$('inputcount'),button=$('syncstate');if(count)count.textContent=SHEETS.length+' sheet'+(SHEETS.length===1?'':'s');if(!button)return;
-  const info=sourceStatusInfo(),google=info.kind==='google-sheets',stale=EDITED||!!info.stale;
-  button.hidden=linkUnopened()||!(google||stale||SOURCE_RECALC_ERROR);   // a page holding no conversation has no answer to recalculate
-  let cls='current',glyph='✓',label='Source data and answer are in sync',disabled=true;
-  if(SOURCE_RECALC_ERROR){cls='error';glyph='!';label='Recalculation failed. Retry';disabled=false;}
-  else if(RECALCULATING||(!SETTLED&&!FAILMSG&&google)){cls='checking';glyph='…';label=RECALCULATING?'Recalculating with the latest data':'Checking source data';}
-  else if(stale){cls='stale';glyph='↻';label='Answer is stale. Recalculate';disabled=false;}
-  button.className='syncstate '+cls;button.textContent=glyph;button.title=label;button.setAttribute('aria-label',label);button.disabled=disabled;
-  button.onclick=disabled?null:recalc;
+  const line=$('railhead'),button=$('syncstate');if(!line||!button)return;
+  const state=SOURCE_RECALC_ERROR?'error':RECALCULATING||(!SETTLED&&!FAILMSG)?'checking':EDITED||sourceStatusInfo().stale?'stale':'current';
+  button.className='turn-action syncstate '+state;
+  // a page holding no conversation has no answer to recalculate
+  line.hidden=button.hidden=linkUnopened()||(!!FAILMSG&&FAILWAY==='recalc')||!(state==='stale'||state==='error');
+  $('syncnote').textContent=state==='error'?'The recalculation failed.':'The data changed after this answer.';
+  button.onclick=recalc;
 }
 function markSourceAnswerCurrent(){const info=sourceStatusInfo();info.stale=false;writeSourceInfo(info);EDITED=false;RECALCULATING=false;SOURCE_RECALC_ERROR=false;}
 function paint(){ renderTabs(); renderSheet(); renderRail(); renderSourceStatus(); }
 const SHEETS_KEPT_CHANGING='The sheets changed again while this was asked (in another tab, on another device or in the sidebar). Ask again to answer on the latest sheets.';
-function fail(m,options){ unsentInputs(); FAILMSG=String(m||'something went wrong'); FAILHOME=!!(options&&options.home); FAILRECALC=!!(options&&options.recalc); STATUS='failed';if(RECALCULATING){RECALCULATING=false;SOURCE_RECALC_ERROR=true;}paint(); }
+function fail(m,options){ unsentInputs(); FAILMSG=String(m||'something went wrong'); FAILWAY=(options&&options.way)||''; STATUS='failed'; SLOW=false;
+  const kept=runningQuestion(); if(kept&&kept.key===TURN_KEY) keepRunning(kept.id,{failed:FAILMSG,way:FAILWAY});   // a reload says so too
+  // One whose reason is that it has to be worded another way is in the empty question box as well, to be reworded.
+  const box=$('chatq'); if(box&&!box.value&&!FAILWAY&&!shared.askAgainAction(FAILMSG,'')) box.value=question||'';
+  if(RECALCULATING){RECALCULATING=false;SOURCE_RECALC_ERROR=true;}paint(); }
 
 /* ---------------- the run (streaming + fallbacks) ---------------- */
 const ENDPOINT=API_BASE+WB.endpoint;
 function seedInputs(){
-  SHEETS.forEach((s,i)=>{ const p=parseCSV(s.data);
-    addSheet({id:'in'+i, cls:'input', si:i, name:s.name, cols:p.cols, rows:p.rows}); });
+  SHEETS.forEach((s,i)=>addSheet({id:'in'+i, cls:'input', si:i, name:s.name, ...inputOf(s)}));
   stampBaseline();                                            // pristine baseline -> undo back to it clears the Recalculate nag
   ACTIVE=BOOK.length?BOOK[0].id:null; paint();
 }
@@ -885,10 +868,12 @@ function seedInputs(){
 // workbook's other sheets kept, the store's values the new baseline.
 function adoptStoredInputs(){
   const others=BOOK.filter(s=>s.cls!=='input');
-  const inputs=SHEETS.map((s,i)=>{ const p=parseCSV(s.data), held=BOOK.find(b=>b.cls==='input'&&b.si===i);
-    return Object.assign(held||{id:'in'+i, cls:'input', si:i}, {name:s.name, cols:p.cols, rows:p.rows}); });
+  const inputs=SHEETS.map((s,i)=>Object.assign(BOOK.find(b=>b.cls==='input'&&b.si===i)||{id:'in'+i, cls:'input', si:i}, {name:s.name, ...inputOf(s)}));
   BOOK=inputs.concat(others);
-  TABNAMES.splice(0,TABNAMES.length,...SHEETS.map((s,i)=>slug(s.name,i)));
+  // Each step back holds the whole sheet it was made on: undone here, it put this tab's older sheet over the other's
+  // edit, and the next question sent it (2026-12-24).
+  const kept=steps=>steps.filter(step=>others.some(s=>s.id===step.sid));
+  UNDO=kept(UNDO); REDO=kept(REDO);
   if(!BOOK.some(s=>s.id===ACTIVE)) ACTIVE=BOOK.length?BOOK[0].id:null;
   EDITED=false; stampBaseline(); dropInputEdits(); EDIT_BASE=null; paint();
 }
@@ -898,7 +883,11 @@ function adoptStoredInputs(){
    paste ranges; Ctrl+D/R fill down/right; Ctrl+A select all; Ctrl+Z/Y undo/redo) or in EDIT mode
    (caret in the cell — Enter/Tab commit + move, Escape cancels). Input sheets ("what-if" -> Recalculate)
    + master data are editable; the rest read-only. */
-function cellEl(sid,r,c){ return document.querySelector('#sheetcard td.wbc[data-sid="'+sid+'"][data-r="'+r+'"][data-c="'+c+'"]'); }
+// A cell as drawn, found by its place: searching the page for each cell of a selection froze the tab for ten seconds at
+// 2,000 rows (Ctrl+A, 2026-12-24). A sheet draws its first MAX_RENDER_ROWS lines.
+function cellEl(sid,r,c){ const body=document.querySelector('#sheetcard table.wb tbody'), row=body&&body.rows[r], el=row&&row.cells[c+1];
+  return el&&el.dataset.sid===sid?el:null; }
+const onGrid=()=>{ const a=document.activeElement; return !!(a&&a.classList&&a.classList.contains('wbc')); };   // the keyboard and the clipboard are the grid's
 function sheetEditable(sid){ const sh=BOOK.find(s=>s.id===sid); return !!(sh&&(sh.cls==='input'||sh.cls==='master')); }   // read-only sheets navigate + copy, but never edit
 function markDirtySheet(sh){ if(!sh)return; if(sh.cls==='input'){ sh._edited=null; if(!EDITED){ EDITED=true; renderSourceStatus(); } keepInputEdits(); } else if(sh.cls==='master'){
   sh.dirty=true; const b=document.querySelector('.msave'); if(b)b.classList.add('dirty'); saveConvState(); } }
@@ -938,7 +927,41 @@ function refreshDirty(){ const inputs=BOOK.filter(s=>s.cls==='input'); if(!input
 // delayed save or undo runs. Reject writes from a previous account or before New chat
 // cleared the tab's records (INPUT_EDITS_DROPPED).
 let editKeepTimer=null, editKeepOwed=null, editWrite=Promise.resolve();
-function inputCsv(s){ return [s.cols.map(csvCell).join(',')].concat((s.rows||[]).map(r=>r.map(csvCell).join(','))).join('\n'); }
+// An input sheet as the page draws it: its rows, the line of the sheet's text each is (`lines`), and the sheet they came
+// `from`. editedSheet writes the rows back as {data, import}, and what the engine reads a table by goes with the edit
+// (engine/tables.py table_grid): the blank lines that set its blocks apart, how far a label is indented, the lines over
+// its header, and which row of the file each row is. Written from the rows alone, the blank lines were gone at the first
+// cell typed, and with a row added or deleted the record no longer fitted: every question after it was refused ("table
+// import row map does not match its CSV rows", 2026-12-24).
+function inputOf(sheet){ const {cols,rows,lines}=parseCSV(sheet.data); return {cols,rows,lines,from:{lines:lines.slice(),import:sheet.import}}; }
+function editedSheet(s){
+  const {lines:were,import:record}=s.from, map=(record&&record.sourceRows&&record.sourceRows.ranges)||[], levels=(record&&record.indentLevels)||[];
+  const blank=s.cols.map(()=>'').join(','), out=[s.cols.map(csvCell).join(',')], ranges=[], indentLevels=[];
+  let line=0, row=0, run=0, level=0, count=0, typed=false;
+  s.rows.forEach((cells,i)=>{
+    const at=s.lines[i], known=at!==undefined;                // a row typed here is no line of the sheet, and stands under all that are
+    if(known){ for(;line<at;line++){ if(were[row]===line)row++; else out.push(blank); } line=at+1; row++; }   // a deleted row's line goes, a blank one stays
+    if(!cells.some(v=>v!=null&&String(v).trim()!=='')){ out.push(blank); return; }
+    const place=out.length-1; out.push(cells.map(csvCell).join(','));
+    if(known&&map.length){
+      while(run+1<map.length&&map[run+1][0]<row)run++;
+      const source=map[run][1]+row-1-map[run][0], last=ranges[ranges.length-1];
+      if(last&&last[1]+last[2]===source)last[2]++; else ranges.push([count,source,1]);
+    }
+    if(known){
+      while(level<levels.length&&levels[level][0]+levels[level][2]<=at)level++;
+      if(level<levels.length&&levels[level][0]<=at){ const by=levels[level][1], last=indentLevels[indentLevels.length-1];
+        if(last&&last[1]===by&&last[0]+last[2]===place)last[2]++; else indentLevels.push([place,by,1]); }
+    }
+    typed=typed||!known; count++;
+  });
+  while(out.length>1&&out[out.length-1]===blank)out.pop();
+  const data=out.join('\n'); if(!record)return {data,import:record};
+  const {sourceRows,sourceRange,indentLevels:_were,...kept}=record;
+  // The place of its rows on the file's sheet: none is named once a row or a column stands here that the file has not.
+  const placed=sourceRows&&!typed&&s.cols.length===record.columnBindings.length?{sourceRange,sourceRows:{encoding:'ranges',count,ranges}}:{};
+  return {data,import:{...kept,...placed,...(indentLevels.length?{indentLevels}:{}),dataRows:count}};
+}
 function editOwner(){ const of=editsOf(convId()); return of?{of,dropped:INPUT_EDITS_DROPPED}:null; }
 function keepInputEdits(){ clearTimeout(editKeepTimer); editKeepOwed=editKeepOwed||editOwner();
   editKeepTimer=setTimeout(()=>(window.requestIdleCallback||(work=>setTimeout(work,0)))(()=>{ if(editKeepOwed){ settleDirty(); storeInputEdits(); } },{timeout:1000}),300); }
@@ -952,7 +975,7 @@ function storeInputEdits(){
   const sending=()=>!!UNSENT&&UNSENT.cid===cid;                // the edit is on its way to the store: its record stays
   if(!mine())return;
   if(!EDITED){ if(!sending()){ clearTimeout(editKeepTimer); forgetInputEdits(of); } return; }
-  const edited=BOOK.filter(s=>s.cls==='input'&&s._edited&&s.si!=null&&SHEETS[s.si]).map(s=>({si:s.si,name:SHEETS[s.si].name,data:inputCsv(s)}));
+  const edited=BOOK.filter(s=>s.cls==='input'&&s._edited&&s.si!=null&&SHEETS[s.si]).map(s=>({si:s.si,name:storedName(s.si),...editedSheet(s)}));
   editWrite=editWrite.then(()=>SHEET_HANDOFF.put(inputEditsName(of),edited,{current:()=>(EDITED||sending())&&mine()}))
     .catch(()=>forgetInputEdits(of));
 }
@@ -970,8 +993,7 @@ async function restoreInputEdits(){
   const kept=await SHEET_HANDOFF.get(inputEditsName(of)).catch(()=>null);
   if(!Array.isArray(kept)||convId()!==cid)return;
   kept.forEach(k=>{ const si=keptSheet(k), sh=si<0?null:BOOK.find(s=>s.cls==='input'&&s.si===si);
-    if(!sh||typeof k.data!=='string')return;
-    const p=parseCSV(k.data); sh.cols=p.cols; sh.rows=p.rows; });
+    if(sh&&typeof k.data==='string')Object.assign(sh,inputOf(k)); });
   refreshDirty(); paint();
 }
 // Records this tab holds that are not this account's go: another account's edit is never drawn. The one record a page
@@ -992,12 +1014,12 @@ async function tidyInputEdits(of){
   try{ sessionStorage.removeItem(SS.EDITS_OF); }catch(_){}
   await SHEET_HANDOFF.clear(SS.EDITS).catch(()=>{});
 }
-// The sheet a kept edit was made on is the one of its name: the conversation's sheets can come back in another order
-// (the sidebar sends the tab in view first, and reopening the chat from the drawer draws the store's copy), and an
-// edit is never drawn on another sheet. The edit of a sheet moved since was dropped, and the person's edit with it.
+// The sheet a kept edit was made on is the one of its name in the store: the conversation's sheets can come back in
+// another order (the sidebar sends the tab in view first, and reopening the chat from the drawer draws the store's copy),
+// and an edit is never drawn on another sheet. The edit of a sheet moved since was dropped, and the person's edit with it.
 function keptSheet(k){
-  if(SHEETS[k.si]&&SHEETS[k.si].name===k.name)return k.si;
-  const named=SHEETS.map((s,i)=>s.name===k.name?i:-1).filter(i=>i>=0);
+  if(SHEETS[k.si]&&storedName(k.si)===k.name)return k.si;
+  const named=SHEETS.map((s,i)=>storedName(i)===k.name?i:-1).filter(i=>i>=0);
   return named.length===1?named[0]:-1;
 }
 function selRect(){ if(!SEL)return null; const a=(ANCH&&ANCH.sid===SEL.sid)?ANCH:SEL;   // the normalized selection rectangle on SEL's sheet
@@ -1005,14 +1027,15 @@ function selRect(){ if(!SEL)return null; const a=(ANCH&&ANCH.sid===SEL.sid)?ANCH
 function applySelHi(){                                        // repaint the highlight in place (no full re-render) — for fast arrow/drag select
   document.querySelectorAll('#sheetcard td.wbc.sel,#sheetcard td.wbc.insel').forEach(x=>x.classList.remove('sel','insel'));
   if(!SEL)return; const rc=selRect();
-  for(let r=rc.r0;r<=rc.r1;r++)for(let c=rc.c0;c<=rc.c1;c++){ const el=cellEl(rc.sid,r,c); if(el) el.classList.add((r===SEL.r&&c===SEL.c)?'sel':'insel'); }
+  for(let r=rc.r0;r<=rc.r1&&r<MAX_RENDER_ROWS;r++)for(let c=rc.c0;c<=rc.c1;c++){ const el=cellEl(rc.sid,r,c); if(el) el.classList.add((r===SEL.r&&c===SEL.c)?'sel':'insel'); }
 }
 function focusActive(){ if(!SEL)return; const el=cellEl(SEL.sid,SEL.r,SEL.c); if(el){ el.focus({preventScroll:true}); el.scrollIntoView({block:'nearest',inline:'nearest'}); } }
 function selCell(sid,r,c,extend){                            // set the ACTIVE cell (navigate mode); extend=true keeps the anchor -> a range
   commitEdit();
   const sh=BOOK.find(s=>s.id===sid); if(!sh)return; const nc=(sh.cols||[]).length; if(nc===0)return;
   const editable=(sh.cls==='input'||sh.cls==='master');
-  if(c<0)c=0; if(c>=nc)c=nc-1; if(r<0)r=0;
+  if(c<0)c=0; if(c>=nc)c=nc-1; r=Math.max(0,Math.min(r,MAX_RENDER_ROWS-1));   // a cell that is drawn: past the last of them the keys went nowhere
+  AUTO=false;                                                // the person is at work on this sheet: an answer's steps no longer take its place
   if(!editable){ const maxr=lastDataRow(sh); if(r>maxr)r=maxr; }   // read-only: never move past (or grow) the existing data
   if(extend&&SEL&&SEL.sid===sid){ const maxr=lastDataRow(sh); if(r>maxr)r=maxr; SEL={sid:sid,r:r,c:c}; if(!ANCH||ANCH.sid!==sid)ANCH={sid:sid,r:r,c:c}; }   // a RANGE never spans the new-record row
   else { SEL={sid:sid,r:r,c:c}; ANCH={sid:sid,r:r,c:c}; }
@@ -1041,16 +1064,18 @@ function commitEdit(){                                        // write the edit 
       markDirtySheet(sh);
       if(grew) paint(); }                                      // re-render so a fresh new-record row appears below (Access datasheet behavior)
     el.title=v; }
+  drawOwed();
 }
 function cancelEdit(){                                        // discard the edit, restore the original
   if(!INEDIT||!SEL)return; INEDIT=false; const el=cellEl(SEL.sid,SEL.r,SEL.c);
   if(el){ el.textContent=el.dataset.orig!=null?el.dataset.orig:''; el.contentEditable='false'; el.classList.remove('editing'); el.focus(); }
+  drawOwed();
 }
 /* ---- undo / redo: a bounded stack of per-sheet row snapshots (these tables are small). Each mutating op
    calls pushUndo(sid) with the PRE-state; undo swaps in that state and banks the current one for redo. */
-function snap(sid){ const sh=BOOK.find(s=>s.id===sid); if(!sh)return null; return {sid:sid, rows:sh.rows.map(r=>r.slice()), sel:SEL&&{sid:SEL.sid,r:SEL.r,c:SEL.c}, anch:ANCH&&{sid:ANCH.sid,r:ANCH.r,c:ANCH.c}}; }
-function pushUndo(sid){ const s=snap(sid); if(s){ UNDO.push(s); if(UNDO.length>UNDOCAP)UNDO.shift(); REDO.length=0; } }
-function applyState(s){ const sh=BOOK.find(x=>x.id===s.sid); if(!sh)return; sh.rows=s.rows.map(r=>r.slice()); ACTIVE=s.sid; AUTO=false;
+function snap(sid){ const sh=BOOK.find(s=>s.id===sid); if(!sh)return null; return {sid:sid, cols:sh.cols.slice(), rows:sh.rows.map(r=>r.slice()), lines:sh.lines&&sh.lines.slice(), from:sh.from, sel:SEL&&{sid:SEL.sid,r:SEL.r,c:SEL.c}, anch:ANCH&&{sid:ANCH.sid,r:ANCH.r,c:ANCH.c}}; }
+function pushUndo(sid,was){ const s=was||snap(sid); if(s){ UNDO.push(s); if(UNDO.length>UNDOCAP)UNDO.shift(); REDO.length=0; } }
+function applyState(s){ const sh=BOOK.find(x=>x.id===s.sid); if(!sh)return; sh.cols=s.cols.slice(); sh.rows=s.rows.map(r=>r.slice()); sh.lines=s.lines&&s.lines.slice(); sh.from=s.from; ACTIVE=s.sid; AUTO=false;
   SEL=s.sel?{sid:s.sel.sid,r:s.sel.r,c:s.sel.c}:null; ANCH=s.anch?{sid:s.anch.sid,r:s.anch.r,c:s.anch.c}:(SEL&&{sid:SEL.sid,r:SEL.r,c:SEL.c});
   if(sh.cls==='master') markDirtySheet(sh); else refreshDirty(); }   // recompute the recalc bar from baseline so undo-to-pristine clears it
 function undo(){ if(!UNDO.length)return; const s=UNDO.pop(); REDO.push(snap(s.sid)); applyState(s); paint(); focusActive(); }
@@ -1079,7 +1104,7 @@ function selectAll(){ if(!SEL)return; const sh=BOOK.find(s=>s.id===SEL.sid); if(
 function selectRow(){ if(!SEL)return; const sh=BOOK.find(s=>s.id===SEL.sid); if(!sh)return; ANCH={sid:SEL.sid,r:SEL.r,c:0}; SEL={sid:SEL.sid,r:SEL.r,c:(sh.cols||[]).length-1}; applySelHi(); focusActive(); }
 function selectCol(){ if(!SEL)return; const sh=BOOK.find(s=>s.id===SEL.sid); if(!sh)return; ANCH={sid:SEL.sid,r:0,c:SEL.c}; SEL={sid:SEL.sid,r:lastDataRow(sh),c:SEL.c}; applySelHi(); focusActive(); }
 function sheetKey(ev){                                        // the mode controller (fires when a grid cell has focus)
-  if(!SEL)return; const a=document.activeElement; if(!a||!a.classList||!a.classList.contains('wbc'))return;
+  if(!SEL||!onGrid()||ev.isComposing||ev.keyCode===229)return;   // the Enter that accepts a word being composed is the word's
   const sh=BOOK.find(s=>s.id===SEL.sid); if(!sh)return; const k=ev.key;
   const altgr=!!(ev.getModifierState&&ev.getModifierState('AltGraph'));      // AltGr (Ctrl+Alt on Windows) makes @ { } [ ] € etc. — NOT a shortcut
   const ctrl=(ev.ctrlKey||ev.metaKey)&&!ev.altKey&&!altgr;
@@ -1112,8 +1137,8 @@ function sheetKey(ev){                                        // the mode contro
 }
 function serializeRange(){ const rc=selRect(); const sh=BOOK.find(s=>s.id===rc.sid); if(!sh)return '';   // selection -> TSV (Excel/Sheets paste-in format)
   const lines=[]; for(let r=rc.r0;r<=rc.r1;r++){ const cells=[]; for(let c=rc.c0;c<=rc.c1;c++)cells.push((sh.rows[r]&&sh.rows[r][c]!=null)?String(sh.rows[r][c]):''); lines.push(cells.join('\t')); } return lines.join('\n'); }
-function cellCopy(ev){ if(!SEL||INEDIT)return; if(ev.clipboardData){ ev.clipboardData.setData('text/plain', serializeRange()); ev.preventDefault(); } }
-function cellCut(ev){ if(!SEL||INEDIT||!sheetEditable(SEL.sid))return; if(ev.clipboardData){ ev.clipboardData.setData('text/plain', serializeRange()); ev.preventDefault(); clearRange(); } }
+function cellCopy(ev){ if(!SEL||INEDIT||!onGrid())return; if(ev.clipboardData){ ev.clipboardData.setData('text/plain', serializeRange()); ev.preventDefault(); } }
+function cellCut(ev){ if(!SEL||INEDIT||!onGrid()||!sheetEditable(SEL.sid))return; if(ev.clipboardData){ ev.clipboardData.setData('text/plain', serializeRange()); ev.preventDefault(); clearRange(); } }
 // Excel, Google Sheets and this grid's own copy all put TSV on the clipboard (TAB = column, NEWLINE = row); a cell
 // containing a tab/newline/quote is wrapped in double quotes, with "" for a literal quote. Parse in ONE quote-aware
 // pass so an in-cell line break isn't torn into two rows, and a literal comma stays literal (never a delimiter).
@@ -1131,7 +1156,7 @@ function parseClipboard(txt){
   return rows;
 }
 function cellPasteEvent(ev){                                  // paste a TSV block from Excel/Sheets -> REPLACES the selected cells
-  if(!SEL||!sheetEditable(SEL.sid))return; const cd=ev.clipboardData||window.clipboardData; const txt=cd&&cd.getData('text'); if(txt==null||txt==='')return;
+  if(!SEL||!onGrid()||!sheetEditable(SEL.sid))return; const cd=ev.clipboardData||window.clipboardData; const txt=cd&&cd.getData('text'); if(txt==null||txt==='')return;
   if(INEDIT&&!/[\t\n]/.test(txt))return;                     // single value while editing -> let the browser paste into the caret
   ev.preventDefault(); if(INEDIT)cancelEdit(); INEDIT=false;
   const rc=selRect(); const sh=BOOK.find(s=>s.id===rc.sid); if(!sh)return;
@@ -1144,7 +1169,8 @@ function cellPasteEvent(ev){                                  // paste a TSV blo
   else { for(let ri=0;ri<grid.length&&!changed;ri++)for(let ci=0;ci<grid[ri].length;ci++){ const r=rc.r0+ri,c=rc.c0+ci; if(r>=sh.rows.length||c>=sh.cols.length||cellVal(sh,r,c)!==String(grid[ri][ci])){changed=true;break;} } }
   if(!changed)return;
   pushUndo(rc.sid);
-  while(sh.cols.length<needCols){ sh.cols.push('column '+(sh.cols.length+1)); sh.rows.forEach(rw=>{ while(rw.length<sh.cols.length)rw.push(''); }); }
+  while(sh.cols.length<needCols){ let n=sh.cols.length+1; while(sh.cols.some(c=>String(c).trim().toLowerCase()==='column '+n))n++;
+    sh.cols.push('column '+n); sh.rows.forEach(rw=>{ while(rw.length<sh.cols.length)rw.push(''); }); }
   if(single){                                                // one value pasted over a range -> fill the whole selection with it
     const v=String(grid[0][0]);
     for(let r=rc.r0;r<=rc.r1;r++){ while(sh.rows.length<=r)sh.rows.push(sh.cols.map(()=>'')); for(let c=rc.c0;c<=rc.c1;c++)sh.rows[r][c]=v; }
@@ -1157,7 +1183,7 @@ function cellPasteEvent(ev){                                  // paste a TSV blo
 }
 function delRow(sid,r){
   const sh=BOOK.find(s=>s.id===sid); if(!sh||!sh.rows[r]||!sheetEditable(sid))return;
-  pushUndo(sid); sh.rows.splice(r,1); markDirtySheet(sh);
+  pushUndo(sid); sh.rows.splice(r,1); if(sh.lines)sh.lines.splice(r,1); markDirtySheet(sh);
   if(SEL&&SEL.sid===sid){                                     // keep the selection rectangle, shifted up for the removed row (Excel behavior)
     if(SEL.r>r)SEL.r--; SEL.r=Math.min(SEL.r,Math.max(0,sh.rows.length-1));
     if(ANCH&&ANCH.sid===sid){ if(ANCH.r>r)ANCH.r--; ANCH.r=Math.min(ANCH.r,Math.max(0,sh.rows.length-1)); }
@@ -1183,7 +1209,6 @@ function wireGrid(){                                          // one delegated s
   sc.addEventListener('paste', cellPasteEvent);
   sc.addEventListener('focusout', ev=>{ if(INEDIT){ const to=ev.relatedTarget; if(!to||!to.classList||!to.classList.contains('wbc')) commitEdit(); } });
 }
-function csvCell(v){ v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
 // The copy the sheets a turn sends were edited from: each sheet's name and CSV as SHEETS held them before the person's
 // edit went in, the copy the upload record names. Read when the store refuses a sync as moved since (mergeMovedSheets),
 // and kept until the turn's question is taken on the sheets it sent (sentEditBase) or the page takes the store's
@@ -1199,10 +1224,10 @@ let SHEETS_NOTE=null;                                        // what the live tu
 let UNSENT=null;
 function syncInputsToSheets(){                                // serialize edited input sheets back to SHEETS before a run
   const cid=convId();
-  if(editKeepOwed){ settleDirty(); storeInputEdits(); }       // the record holds the edit the turn sends, written now
+  settleDirty(); if(editKeepOwed)storeInputEdits();           // the record holds the edit the turn sends, written now
   if(!EDIT_BASE||EDIT_BASE.cid!==cid) EDIT_BASE={cid, sheets:SHEETS.map(s=>({name:s.name,data:s.data}))};
   if(!UNSENT||UNSENT.cid!==cid) UNSENT={cid, sheets:SHEETS.map(s=>({...s}))};
-  BOOK.filter(s=>s.cls==='input').forEach(s=>{ if(s.si!=null&&SHEETS[s.si]) SHEETS[s.si].data=inputCsv(s); });
+  BOOK.forEach(s=>{ if(s.cls==='input'&&s._edited!==false&&s.si!=null&&SHEETS[s.si])Object.assign(SHEETS[s.si],editedSheet(s)); });   // a sheet nobody touched stays as it came
 }
 // The store took the page's sheets (workbook-conversations.js uploadedSource): they are the conversation's copy in this
 // tab now, and the record of the edit they carry goes, unless the person edited again since.
@@ -1232,13 +1257,13 @@ const NOTE_CELLS=6;                                          // the cells a note
 async function mergeMovedSheets(token,cid){
   const stored=await storedSheets(token,cid), base=EDIT_BASE&&EDIT_BASE.cid===cid?EDIT_BASE.sheets:null;
   if(!base){ await takeStoredSheets(cid,stored); return; }   // no edit of the person's in the copy sent: the store's stands
-  const mine=SHEETS.map(s=>({name:s.name,data:s.data}));
+  const mine=SHEETS.map((s,i)=>({name:s.name,stored:storedName(i),data:s.data,import:s.import}));
   const one=(list,name)=>{ const hits=list.filter(s=>s.name===name); return hits.length===1?hits[0]:null; };
   const at=(rows,r,c)=>rows[r]&&rows[r][c]!=null?String(rows[r][c]):'';
   const there=[], held=[], edits=[], gone=[];
   const cell=(name,cols,r,c)=>name+', '+(cols[c]||'column '+(c+1))+', row '+(r+1);
   for(const m of mine){
-    const b=one(base,m.name), t=one(stored.tables,m.name);
+    const b=one(base,m.name), t=one(stored.tables,m.stored);
     if(b&&b.data===m.data){                                   // not edited here: the stored sheet stands, its changes named
       if(!t||t.data===b.data) continue;
       const seen=mergeSheet(parseCSV(b.data),parseCSV(b.data),parseCSV(t.data));
@@ -1248,7 +1273,7 @@ async function mergeMovedSheets(token,cid){
       continue; }
     if(!t){ gone.push(m.name); continue; }
     const merged=b?mergeSheet(parseCSV(b.data),parseCSV(m.data),parseCSV(t.data)):{held:'columns'};
-    edits.push({name:m.name, mine:m, merged:merged.held?null:merged});
+    edits.push({stored:m.stored, mine:m, merged:merged.held?null:merged});
     if(merged.held){ held.push(m.name+(merged.held==='columns'?': other columns there than in your copy'
       :': the rows there are not the rows of your copy (rows added, removed or reordered there, or another cell of a row you edited changed there)'));
       continue; }
@@ -1256,19 +1281,19 @@ async function mergeMovedSheets(token,cid){
     if(merged.added>0) there.push(m.name+': '+merged.added+' row'+(merged.added===1?'':'s')+' added');
     merged.both.forEach(d=>held.push(cell(m.name,merged.cols,d.r,d.c)+': '+(d.theirs||'(empty)')+' there, '+(d.mine||'(empty)')+' here'));
   }
-  stored.tables.forEach(t=>{ if(!one(mine,t.name)) there.push(t.name+': a sheet added'); });
+  stored.tables.forEach(t=>{ if(!mine.some(m=>m.stored===t.name)) there.push(t.name+': a sheet added'); });
   const listed=items=>items.slice(0,NOTE_CELLS).join('; ')+(items.length>NOTE_CELLS?'; and '+(items.length-NOTE_CELLS)+' more':'');
   const asHeld=note=>Object.assign(new Error(note),{held:true});
   if(gone.length){                                            // the page keeps its whole copy, sent in place of the stored one
-    try{sessionStorage.setItem(SS.UPLOADED,JSON.stringify({cid,sourceHash:stored.source_hash,fingerprint:''}));}catch(_){}
+    try{sessionStorage.setItem(SS.UPLOADED,JSON.stringify({cid,sourceHash:stored.source_hash,fingerprint:'',names:mine.map(m=>m.stored)}));}catch(_){}
     storeSaysStale(cid,true);
     throw asHeld('Not sent: another tab, device or the sidebar stored other sheets since your copy, without '+gone.join(', ')
       +'. Your sheets are kept here; Recalculate sends them in place of theirs.');
   }
   await takeStoredSheets(cid,stored);                         // the stored sheets drawn: the baseline the person's cells now differ from
   UNSENT=null;
-  edits.forEach(e=>{ const sh=BOOK.find(s=>s.cls==='input'&&s.si!=null&&SHEETS[s.si]&&SHEETS[s.si].name===e.name);
-    if(!sh) return; const p=e.merged||parseCSV(e.mine.data); sh.cols=p.cols; sh.rows=p.rows; });
+  edits.forEach(e=>{ const sh=BOOK.find(s=>s.cls==='input'&&s.si!=null&&SHEETS[s.si]&&SHEETS[s.si].name===e.stored);
+    if(sh) Object.assign(sh,e.merged?{cols:e.merged.cols,rows:e.merged.rows}:inputOf(e.mine)); });
   refreshDirty(); paint();                                    // the person's cells, kept across a reload (keepInputEdits)
   if(held.length) throw asHeld('Not sent: another tab, device or the sidebar changed what you edited since your copy. '
     +listed(held)+'. Your values are kept here; Recalculate sends them in place of theirs.');
@@ -1412,8 +1437,6 @@ async function conversationalReply(c){
   }
   CONV=null; CONVPROP=(c&&c.proposed)||null; CONVPENDING=true; STATUS=present?'Putting it in context…':'Thinking…'; renderRail();
   let reply=null;
-  // A background presentation nicety must never be the thing that prompts for AI consent — without a
-  // stored "Yes" it is skipped entirely (no data leaves) and the local fallback text below is used.
   try{
     const token=await window.ensureToken();
     const body={question:c.question,
@@ -1452,6 +1475,93 @@ function runProposed(){ if(!CONVPROP)return; const p=CONVPROP; archiveTurn(); qu
 // announced on the turn's RTDB node with its REWRITTEN question, and the engine streams that call's trace
 // under its own jobId (rendered by the same appendView/appendResolve as the direct path). The turn's answer
 // is rendered directly from the engine result (shown in the rail); the derivation (every call's steps) stays in the panel.
+const HIT_ERROR='the assistant hit an error', NO_RESPONSE='the assistant did not respond — please try again',
+  NO_ANSWER='no answer came back — please try again';
+// The question being asked, kept in this tab until it is answered: {cid, key: the turn's, id: its request's live trace
+// (none when nothing was sent, or what was sent was refused), question, failed, way: how it failed}. A page reloaded
+// meanwhile picks it up (resumeTurn). It showed the chat without the question, or asked it as if new (2026-12-24).
+function keepRunning(id,more){ const cid=convId();
+  if(cid) try{ sessionStorage.setItem(SS.RUNNING,JSON.stringify(Object.assign({cid,key:TURN_KEY,id:id||null,question},more))); }catch(_){} }
+function runningQuestion(){ try{ const kept=JSON.parse(sessionStorage.getItem(SS.RUNNING)||'null');
+  return kept&&kept.cid&&kept.cid===convId()&&kept.key&&kept.question?kept:null; }catch(_){ return null; } }
+function dropRunning(){ try{ sessionStorage.removeItem(SS.RUNNING); }catch(_){} }
+function heard(){ HEARD=Date.now(); if(SLOW){ SLOW=false; renderRail(); } }
+// A question is never cut short by a clock of the page's own: it runs as long as the chat service lets it (its request
+// limit, LONGEST_MS). One nothing is heard of for QUIET_MS says it is taking longer, with a way to ask it again; and once
+// its request is no longer open, the turns the server keeps are read every LOOK_MS, for an end the trace never showed. The
+// page stopped listening after three minutes, and spun without end once anything at all had arrived (2026-12-24).
+const QUIET_MS=180000, LOOK_MS=60000, LONGEST_MS=3600000, WATCH_MS=5000;
+function watchTurn(run){
+  const began=Date.now(); let looked=began; HEARD=began; SLOW=false;
+  const look=()=>{ if(RUN!==run||SETTLED||FAILMSG)return;
+    const now=Date.now(), quiet=now-HEARD;
+    if(now-began>=LONGEST_MS){ fail('the assistant is taking too long — please try again in a moment'); return; }
+    if(quiet>=QUIET_MS&&!SLOW){ SLOW=true; renderRail(); }
+    if(!(ATTEMPT&&ATTEMPT.pending)&&quiet>=LOOK_MS&&now-looked>=LOOK_MS){ looked=now; takeKept(run); }
+    setTimeout(look,WATCH_MS); };
+  setTimeout(look,WATCH_MS);
+}
+// The turn the server keeps under a key, as a reload draws it (turn-renderer.js keptTurn), or null.
+async function keptUnderKey(key){
+  const read=await serverTurns(convId()), turn=read&&Array.isArray(read.turns)?read.turns.find(t=>t&&t.key===key):null;
+  return turn?shared.keptTurn(turn):null;
+}
+// Takes the kept answer as the turn's, where there is one. Returns the kept turn, a failed one included.
+async function takeKept(run){
+  const kept=await keptUnderKey(TURN_KEY);
+  if(RUN===run&&!SETTLED&&kept&&kept.status!=='failed'&&kept.reply) keptAnswerTurn({},kept);
+  return kept;
+}
+// The end of a turn whose words did not reach this page: the server keeps each turn a moment after its trace ends.
+const KEPT_WAITS=[0,1000,2000,4000,8000];
+async function endFromServer(run,why){
+  if(ENDING===run)return; ENDING=run;
+  let kept=null;
+  try{ for(const wait of KEPT_WAITS){
+      if(wait) await new Promise(done=>setTimeout(done,wait));
+      if(RUN===run&&!SETTLED) kept=await takeKept(run);
+      if(RUN!==run||SETTLED)return;
+      if(REPLY&&wait) break; } }                              // its words streamed, and its turn is not kept
+  finally{ if(ENDING===run) ENDING=0; }
+  if(REPLY) markTurnDone(); else fail((kept&&kept.status==='failed'&&kept.reply)||why||NO_ANSWER);
+}
+function retire(a){ if(ATTEMPT===a) ATTEMPT=null; if(a&&a.unsub){ try{a.unsub();}catch(_){} a.unsub=null; } }
+// A trace's error while its request is out waits for the request's own answer: a 409 starts the next attempt, and any other
+// answer is the turn's. The service's words come apart from the status, before it or after it: they are the reason shown.
+function attemptFailed(a,why){
+  const words=why&&why!==HIT_ERROR?String(why):'';
+  if(a.pending){ a.erred=words||a.erred||HIT_ERROR; return; }
+  if(words||!FAILMSG) fail(words||HIT_ERROR);
+}
+// The trace says the turn ended. Its words are here, or on the request still out, or with the server; a turn picked up
+// after a reload is always read from the server, whole: its trace comes back in pieces, and in another order.
+function traceDone(a){ a.done=true; if(REPLY&&!a.resumed) markTurnDone(); else if(!a.pending) endFromServer(RUN); }
+// Each request of a turn (its first, the one after a 409) is a trace of its own with its own subscription, and only the
+// current one's events count: the chat service ends a refused request's trace with an error, which failed the turn the
+// next one was answering (the 2026-12-15 review).
+function followAttempt(a,uid,run){
+  const mine=()=>ATTEMPT===a&&RUN===run, live=()=>mine()&&!SETTLED;
+  a.unsub=window.subscribeTurn(uid,a.id,{
+    onStatus:st=>{ if(!mine())return; a.began=true; heard(); if(!live())return;
+      if(st==='done') traceDone(a); else if(st==='error') attemptFailed(a); },
+    onCall:(k,c)=>{ if(!live()||!c||!c.jobId||SEEN_CALL.has(c.jobId))return; SEEN_CALL.add(c.jobId); heard(); addCall(uid,c); },
+    onReply:t=>{ if(!mine())return; heard(); if(t!=null) REPLY=t;   // ""=a tool round reclaimed its streamed preamble
+      if(SETTLED)return; if(a.done) traceDone(a); else renderRail(); },
+    onConversation:cid=>{ if(mine()) setConversation(cid); },   // stable conversation id -> persist + reflect in the URL
+    onError:e=>{ if(live()) attemptFailed(a,e); },
+  });
+}
+// The chat was deleted in another tab or on another device: its question starts a new one, on the same sheets. The page
+// keeps the earlier answers it shows; their saved workbooks went with the chat. It failed every later question
+// (2026-12-24).
+function leaveDeletedChat(){
+  ['pr_conversation_id','pr_conv_state',SS.UPLOADED,SS.SOURCE_INFO,SS.RUNNING].forEach(k=>{ try{ sessionStorage.removeItem(k); }catch(_){} });
+  try{ history.replaceState({},'','/reason'+executionQuery()); }catch(_){}
+  CHAT.forEach(t=>{ t.analysis=null; });
+  if(EDIT_BASE) EDIT_BASE.cid=null;
+  if(UNSENT) UNSENT.cid=null;
+}
+function uploadingSheets(){ if(SETTLED||FAILMSG)return; STATUS='Sending your sheets…'; renderRail(); }   // workbook-conversations.js syncSheets
 async function startTurn(){
   const myRun=++RUN, turnKey=TURN_KEY; READ_AS=null;   // every request of the turn names it by one key
   const live=()=>RUN===myRun&&!SETTLED;
@@ -1459,102 +1569,121 @@ async function startTurn(){
   LASTQ=question; if(EDITED){ syncInputsToSheets(); EDITED=false; renderSourceStatus(); } stampBaseline();   // pick up any input-cell edits; re-baseline what we're about to compute
   let token;
   try{ token=await window.ensureToken(); }
-  catch(e){ if(RUN===myRun) fail('sign-in required to run on your data: '+(e&&e.message||e)); return; }
+  catch(e){ if(RUN===myRun) fail(e&&e.message||e,{way:'reload'}); return; }
   const uid=window.__uid;
   const streaming=!!(uid&&window.subscribeTurn);
   const newId=()=>(crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2));
-  const parseBody=async r=>{ try{ if(!r)return null; const t=await r.text();
-    const j=t.trim().charAt(0)==='{'?JSON.parse(t):null;
+  const parseBody=async r=>{ const t=await r.text(), j=t.trim().charAt(0)==='{'?JSON.parse(t):null;
     if(r.ok)return j;
     // The chat service's own refusal ends the turn (turn-renderer.js endingFailure): surface its error instead of
     // returning null, which reads as "proxy timeout, keep waiting" and once masked a 413 as an endless spinner.
-    const ending=window.PrereasonerTurnRenderer.endingFailure(r.status,j);
-    return ending?{error:ending}:null; }catch(_){ return null; } };
+    const ending=shared.endingFailure(r.status,j);
+    return ending?{error:ending,code:(j&&j.code)||''}:null; };
+  // The sheets the question is asked on. A chat deleted meanwhile takes no sheets: they start a new one.
+  const sheetsOf=async read=>{ try{ return await read(); }
+    catch(e){ if(!e||!e.missing||RUN!==myRun)throw e; leaveDeletedChat(); return uploadedSource(token,question,true); } };
+  const unsent=(e,what)=>{ if(RUN===myRun) fail((e&&e.message)||what,{way:e&&e.held?'recalc':''}); };
   let source;
-  try{ source=await uploadedSource(token,question); }
-  catch(e){ if(RUN===myRun) fail((e&&e.message)||'the sheets could not be uploaded',{recalc:!!(e&&e.held)}); return; }
-  // (1) LIVE: subscribe to the turn node -> render each announced engine call's trace as it streams. This is
-  // the PRIMARY completion path: the Firebase Hosting proxy times out at ~60s but the engine cold start +
-  // Gemini loop can exceed that, so the answer often lands on RTDB after the HTTP call has already given up.
-  // Each HTTP attempt of the turn (its first request, the one after a 409) is a trace of its own with its own
-  // subscription, and only the current attempt's events count: the chat service ends a refused attempt's trace with
-  // an error, which failed the turn the next attempt was answering (the 2026-12-15 review). A trace's error while its
-  // request is in flight waits for that request: a 409 starts the next attempt; any other answer is the turn's.
-  let attempt=null;                                           // {id, pending, began: its trace showed the first status, erred}
-  const subscribe=a=>{ if(!streaming)return;
-    a.unsub=window.subscribeTurn(uid,a.id,{
-      onStatus:st=>{ if(a!==attempt)return; a.began=true; if(!live())return; if(st==='done') markTurnDone();
-        if(st==='error'){ if(a.pending) a.erred='the assistant hit an error'; else fail('the assistant hit an error'); } },
-      onCall:(k,c)=>{ if(a!==attempt||!live()||!c||!c.jobId||SEEN_CALL.has(c.jobId))return; SEEN_CALL.add(c.jobId); addCall(uid,c); },
-      onReply:t=>{ if(a!==attempt||RUN!==myRun)return; if(t!=null){REPLY=t;} if(!SETTLED)renderRail(); },   // ""=a tool round reclaimed its streamed preamble
-      onConversation:cid=>{ if(a===attempt&&RUN===myRun) setConversation(cid); },   // stable conversation id -> persist + reflect in the URL
-      onError:e=>{ if(a!==attempt||!live())return; if(a.pending){ a.erred=e||'the assistant hit an error'; return; } fail(e||'the assistant hit an error'); },
-    }); };
-  const retire=a=>{ if(attempt===a) attempt=null; if(a&&a.unsub){ try{a.unsub();}catch(_){} a.unsub=null; } };
-  if(streaming) UNSUB=()=>retire(attempt);
-  // The question names the conversation's stored sheets. A 409 means they were replaced since (another tab, device or
-  // the sidebar synced newer ones): a turn carrying the person's own edit uploads the page's sheets and asks once more;
-  // any other asks on the store's sheets, which the page then shows (storeSource). It uploaded its own older copy over
-  // the newer one (by code read, 2026-12-17).
-  const send=async()=>{ const a=attempt={id:newId(),pending:true,began:false,erred:null}; subscribe(a);
-    let r=null;
+  try{ source=await sheetsOf(()=>uploadedSource(token,question)); }
+  catch(e){ unsent(e,'the sheets could not be uploaded'); return; }
+  if(RUN!==myRun)return;
+  STATUS='Understanding your question…'; renderRail();
+  if(streaming) UNSUB=()=>retire(ATTEMPT);
+  // One request of the turn, with its live trace: the trace is the PRIMARY completion path, since Firebase Hosting ends a
+  // request at 60 s while the turn runs on, and its answer then lands on the trace alone. The question names the
+  // conversation's stored sheets. A 409 means they were replaced since (another tab, device or the sidebar synced newer
+  // ones), a 404 that the chat was deleted: neither request ran, and what its trace says is not the turn's.
+  const send=async()=>{ const a=ATTEMPT={id:newId(),pending:true,began:false,erred:null,done:false};
+    if(streaming) followAttempt(a,uid,myRun);
+    keepRunning(a.id); heard();
+    let r=null,j=null;
     try{ r=await fetch(CHAT_ENDPOINT,{method:'POST',
       headers:{'content-type':'application/json','Authorization':'Bearer '+token},
       body:JSON.stringify(Object.assign({message:question, history:HISTORY, turnId:a.id, turnKey},
-        source, executionRequestFields(ONESHOT_USE)))}); }catch(_){}
-    if(r&&r.status===409) retire(a);                          // refused: its trace's error is not the turn's
+        source, executionRequestFields(ONESHOT_USE)))}); j=await parseBody(r); }catch(_){}
+    const moved=!!r&&r.status===409, gone=!!j&&j.code==='conversation_not_found';
+    if(RUN!==myRun){ a.pending=false; return {a,j}; }
+    if(moved||gone){ retire(a); keepRunning(null); }
     else if(r&&r.ok) sentEditBase();                          // the question was taken on the sheets the turn sent
     a.pending=false;
-    return {a,r}; };
+    return {a,j,moved,gone}; };
+  // Refused for its sheets, the question is asked once more: a turn carrying the person's own edit uploads the page's
+  // sheets, any other asks on the store's, which the page then shows (storeSource); it uploaded its own older copy over the
+  // newer one (by code read, 2026-12-17). Once more only: sheets that moved again meanwhile end the turn, and the page
+  // holds the store's copy it read, never asking on in a loop while another tab, device or the sidebar keeps syncing.
   const ENDED={};                                             // the turn already ended with its own word
-  const httpPromise=send().then(async sent=>{ if(sent.r&&sent.r.status===409){
-        try{ source=ownEdit?await uploadedSource(token,question,true):await storeSource(token); }
-        catch(e){ if(RUN===myRun) fail((e&&e.message)||'the sheets could not be read',{recalc:!!(e&&e.held)}); return ENDED; }
-        if(RUN!==myRun) return null;
-        sent=await send();
-        // asked once more only: sheets that moved again meanwhile end the turn, and the page holds the store's copy
-        // it read, never asking on in a loop while another tab, device or the sidebar keeps syncing
-        if(sent.r&&sent.r.status===409){ if(RUN===myRun) fail(SHEETS_KEPT_CHANGING); return ENDED; } }
-      const j=await parseBody(sent.r);
-      // the trace said the attempt failed while its request was in flight, and the request brought no word of its own
-      if(!j&&sent.a.erred&&sent.a===attempt&&live()) fail(sent.a.erred);
-      return j; }).catch(()=>null);
-  // (2) HTTP body (blocking; {reply, traces, history}): the authoritative HISTORY + the completion path when
-  // RTDB is off. On a null body (proxy 60s timeout on a cold engine) DO NOT fail while streaming — the RTDB
-  // 'done' will finish the turn; only fail here if there's no stream to fall back on.
-  httpPromise.then(j=>{ if(RUN!==myRun||REVISED||j===ENDED)return;   // a body later than the retry's answer has nothing to add
+  const asked=async()=>{ let sent=await send();
+    if(RUN===myRun&&(sent.moved||sent.gone)){
+      if(sent.gone) leaveDeletedChat();
+      try{ source=await sheetsOf(()=>sent.gone||ownEdit?uploadedSource(token,question,true):storeSource(token)); }
+      catch(e){ unsent(e,'the sheets could not be read'); return ENDED; }
+      if(RUN!==myRun)return ENDED;
+      STATUS='Understanding your question…'; renderRail();
+      sent=await send();
+      if(RUN===myRun&&(sent.moved||sent.gone)){ fail(SHEETS_KEPT_CHANGING); return ENDED; }
+    }
+    // the trace said the request failed while it was out, and the request brought no word of its own
+    if(!sent.j&&sent.a.erred&&sent.a===ATTEMPT&&live()) attemptFailed(sent.a,sent.a.erred);
+    return sent.j; };
+  // No answer came with the request. The service's own refusal ends the turn with its words: they were drawn as the
+  // answer, with a warning sign before them, and saved as one (2026-12-24). A request that failed without them is left to
+  // the live trace while the trace shows the turn began (turn-renderer.js TRACE_START_MS): Cloud Run's 503 or 429 with no
+  // instance starts no turn.
+  const unanswered=error=>{ const a=ATTEMPT;
+    if(error) fail(error);
+    else if(a&&a.done) endFromServer(myRun);
+    else if(!streaming) fail(NO_RESPONSE);
+    else if(!(a&&a.began)) setTimeout(()=>{ if(live()&&!FAILMSG&&!(ATTEMPT&&ATTEMPT.began)) fail(NO_RESPONSE); }, shared.TRACE_START_MS); };
+  // The request's own body ({reply, traces, history}): the authoritative history, and the end of a turn with no trace.
+  asked().catch(()=>null).then(j=>{ if(RUN!==myRun||REVISED||j===ENDED)return;   // a body later than the retry's answer has nothing to add
     if(j&&j.conversation_id) setConversation(j.conversation_id);
-    const shared=window.PrereasonerTurnRenderer, kept=j&&shared&&shared.keptAnswer?shared.keptAnswer(j,question):null;
+    const kept=j?shared.keptAnswer(j,question):null;
     if(kept){ keptAnswerTurn(j,kept); return; }               // the server keeps another answer under this turn's key
-    if(j&&Array.isArray(j.history)){ HISTORY=revisedTranscript(j.history); HTTPHIST=true; }
-    // A request that failed without the chat service's own error is left to the live trace only while the trace
-    // shows the turn began (turn-renderer.js TRACE_START_MS): Cloud Run's 503 or 429 with no instance starts no turn.
-    if(!j){ if(!streaming){ if(!SETTLED) fail('the assistant did not respond — please try again'); }
-      else if(!(attempt&&attempt.began)) setTimeout(()=>{ if(live()&&!(attempt&&attempt.began)) fail('the assistant did not respond — please try again'); }, window.PrereasonerTurnRenderer.TRACE_START_MS);
-      return; }
-    const check=shared&&shared.turnCheck?shared.turnCheck(j.traces):null;
+    if(!j||(j.error&&!j.reply)){ if(!SETTLED) unanswered(j&&j.error); return; }
+    const check=shared.turnCheck(j.traces);
     // A body of another run than the one the page followed live (a request delivered twice, the server keeping this
     // run's answer: a later revision of its analysis, or no key): its sheets and mark are the turn's, in place of the
     // streamed run's, so a turn never holds two runs' sheets.
-    if(shared&&shared.anotherRun&&shared.anotherRun(j.traces,CALLS)){ const streamed=new Set(CALLS.map(c=>c.jobId));
+    if(shared.anotherRun(j.traces,CALLS)){ const streamed=new Set(CALLS.map(c=>c.jobId));
       BOOK=BOOK.filter(s=>s.cls!=='deriv'||!streamed.has(s.executionKey)); VIEWS=VIEWS.filter(v=>!streamed.has(v.executionKey));
-      if(!RETRYING&&!OWED) CHECK=check; }
+      CALLS=[]; if(!RETRYING&&!OWED) CHECK=check; }
+    if(shared.endedInFailure(j.traces)){ endInFailure(j.reply); return; }   // the next question is read without the failed one
+    if(Array.isArray(j.history)){ HISTORY=revisedTranscript(j.history); HTTPHIST=true; }
     if(check&&!RETRYING&&!OWED){ CHECK=check; if(SETTLED){ renderRail(); saveConvState(); } }   // never over a retry's outcome
     if(Array.isArray(j.traces)) j.traces.forEach(t=>{ const engine=t.engine||{};
-      const call=CALLS.find(c=>c.jobId===t.jobId); if(call&&t.read_as)call.read_as=t.read_as;
+      const call=CALLS.find(c=>c.jobId===t.jobId);              // a call the live trace never showed is the body's
+      if(!call){ SEEN_CALL.add(t.jobId); CALLS.push({jobId:t.jobId,question:t.question,read_as:t.read_as}); } else if(t.read_as) call.read_as=t.read_as;
       noteDatasetSemantics(engine.dataset_semantics); noteAnalysis(engine.analysis);
       noteExecution(engine.execution,t.jobId); });            // metadata even when views streamed live
+    const unsaved=shared.unsavedReason(j.traces); if(unsaved!==UNSAVED){ UNSAVED=unsaved; renderRail(); }
     if(EXEC&&BOOK.some(s=>s.cls==='deriv')) paint();
-    if(j.error&&!VIEWS.length&&!REPLY){ REPLY='⚠ '+j.error; }
-    if(Array.isArray(j.traces)){ try{renderTurnFromHTTP(j);}catch(error){fail('The answer data could not be loaded. Reopen this analysis to recover it.');return;}
+    if(Array.isArray(j.traces)){ try{renderTurnFromHTTP(j);}catch(error){fail('The answer data could not be loaded.',{way:'reload'});return;}
       if(SETTLED){ const n=BOOK.filter(s=>s.cls==='deriv').length; if(n){ STATUS=answeredStatus(n); renderRail(); } saveConvState(); } }   // body landed AFTER 'done' settled: refresh the settled status + re-persist so a reload restores the real derivation
     takeBodyReply(j.reply);
     if(!SETTLED) markTurnDone();
     else{ if(EXEC) saveConvState();                           // late HTTP metadata upgrades the durable per-sheet provenance
       owedRetry(); }                                          // the mark came with the body, after the turn ended
   });
-  // (3) SAFETY NET: fail only if NOTHING arrived through either channel (covers a truly dead run / cold start).
-  setTimeout(()=>{ if(RUN!==myRun||SETTLED)return; if(!VIEWS.length&&!REPLY&&!CALLS.length) fail('the assistant is taking too long — please try again in a moment'); }, 180000);
+  watchTurn(myRun);
+}
+// A question this tab asked and holds no answer to: the page was reloaded, or another chat was opened, while it ran or
+// after it failed. One the server may be answering is followed, never asked again; one that was not sent is asked now, and
+// one that failed for want of a sign-in, which this page has; one that failed otherwise says so, with its way to ask again.
+function resumeTurn(kept,restored){
+  if(restored&&question&&TURN_KEY!==kept.key) archiveTurn();
+  question=kept.question; try{ sessionStorage.setItem(SS.Q,question); }catch(_){}
+  if(!restored) setHeaderTitle(question);
+  resetRun(); TURN_KEY=kept.key; LASTQ=question; STATUS='Waiting for the answer…'; paint(); toEnd();
+  const signedOut=SIGNED_OUT.test(kept.failed)||(kept.way==='reload'&&!kept.id);   // startTurn: no token, so nothing was sent
+  if(kept.failed&&!signedOut){ fail(kept.failed,{way:kept.way==='recalc'?'recalc':''}); return; }
+  if(kept.failed||!kept.id){ startRun(); return; }
+  const run=++RUN, uid=window.__uid;
+  ATTEMPT={id:kept.id,pending:false,began:false,erred:null,done:false,resumed:true};
+  if(!(uid&&window.subscribeTurn)){ endFromServer(run,NO_RESPONSE); return; }
+  UNSUB=()=>retire(ATTEMPT);
+  followAttempt(ATTEMPT,uid,run);
+  setTimeout(()=>{ if(RUN===run&&!SETTLED&&!FAILMSG&&!(ATTEMPT&&ATTEMPT.began)) endFromServer(run,NO_RESPONSE); }, shared.TRACE_START_MS);
+  watchTurn(run);
 }
 function addCall(uid,c){                                      // an engine call Gemini made this turn — stream its trace into the panel
   CALLS.push(c);
@@ -1565,8 +1694,8 @@ function addCall(uid,c){                                      // an engine call 
     onDatasetSemantics:noteDatasetSemantics,
     onAnalysis:noteAnalysis,
     onExecution:e=>{ if(!e)return; noteExecution(e,c.jobId); paint(); },
-    onView:(k,v)=>{ if(!v)return; const id=c.jobId+'/'+k; if(SEEN.has(id))return; appendView(v,null,c.jobId); SEEN.add(id); },
-    onResolve:(k,r)=>{ if(!r||typeof r!=='object'||!r.column)return; const id=c.jobId+'/'+k; if(SEEN_R.has(id))return; SEEN_R.add(id); appendResolve(r); },
+    onView:(k,v)=>{ if(!v)return; heard(); const id=c.jobId+'/'+k; if(SEEN.has(id))return; appendView(v,null,c.jobId); SEEN.add(id); },
+    onResolve:(k,r)=>{ if(!r||typeof r!=='object'||!r.column)return; heard(); const id=c.jobId+'/'+k; if(SEEN_R.has(id))return; SEEN_R.add(id); appendResolve(r); },
     // reconcile this call's last view with its authoritative result rows (calls stream sequentially, so the
     // most recent deriv sheet is this call's last step). The answer + any clarify are synthesized into REPLY.
     onResult:r=>{ if(!r)return; r=RESULT_WIRE.table(r);
@@ -1574,7 +1703,7 @@ function addCall(uid,c){                                      // an engine call 
       const last=BOOK.filter(s=>s.cls==='deriv'&&!s.stale&&s.executionKey===c.jobId).pop();
       if(last){ if(r.columns&&r.columns.length)last.cols=r.columns; last.rows=r.rows; last.columnProvenance=r.column_provenance||last.columnProvenance||[]; last.result=true; if(last.id===ACTIVE)paint(); } else paint(); },
     onCheck:v=>{ CHECK=v; renderRail(); },
-    onStatus:()=>{}, onClarify:()=>{}, onPresent:()=>{}, onError:()=>{},
+    onStatus:status=>{ heard(); c.failed=status==='error'; }, onClarify:()=>{}, onPresent:()=>{}, onError:()=>{},
   });
   callSubs.push(sub);
 }
@@ -1629,25 +1758,36 @@ function keptAnswerTurn(j,kept){
   const answered=items=>{ const out=(items||[]).slice(), last=out[out.length-1];   // the turn's own answer ends the transcript
     if(last&&last.role==='assistant') out[out.length-1]={role:'assistant',content:kept.reply}; return out; };
   if(list){ HISTORY=revisedTranscript(answered(list)); HTTPHIST=true; } else if(SETTLED) HISTORY=answered(HISTORY);
-  const drawn=!!(book&&TURN_ANALYSIS&&TURN_ANALYSIS.analysis_id===book.analysis_id&&TURN_ANALYSIS.revision===book.revision);
+  // a turn picked up after a reload saw its trace again in pieces: its workbook is opened whole
+  const drawn=!!(book&&TURN_ANALYSIS&&TURN_ANALYSIS.analysis_id===book.analysis_id&&TURN_ANALYSIS.revision===book.revision)&&!(ATTEMPT&&ATTEMPT.resumed);
   REPLY=kept.reply; if(!RETRYING&&!OWED) CHECK=kept.check||null;
+  if(kept.calls) CALLS=kept.calls.slice();
   if(book) TURN_ANALYSIS=Object.assign({},book);
-  if(!SETTLED) markTurnDone();
+  if(!SETTLED){ CALLS.forEach(c=>{ c.failed=false; }); markTurnDone(); }
   else { CONV=REPLY; try{ sessionStorage.setItem('pr_orch_history', JSON.stringify(HISTORY)); }catch(_){}
     renderRail(); saveConvState(); owedRetry(); }
   if(book&&!drawn) loadAnalysis(book.analysis_id,book.revision);
 }
-function markTurnDone(){                                      // the turn finished: settle, show Gemini's reply in the rail
+// The engine call the turn ended on failed: the server keeps the turn as failed, with these words, and a reload shows it
+// so. The page drew them as the answer (2026-12-24).
+function endInFailure(words){
+  if(SETTLED) keepRunning(ATTEMPT&&ATTEMPT.id);               // drawn as the answer already, and its record dropped
+  CONV=null; fail(words||NO_ANSWER);
+}
+function markTurnDone(){                                      // the turn finished: settle, show its answer in the rail
   if(SETTLED)return;
+  if(!REPLY){ if(!(ATTEMPT&&ATTEMPT.pending)) endFromServer(RUN); return; }   // it ended, and its words are still to come
+  if(CALLS.length&&CALLS[CALLS.length-1].failed){ endInFailure(REPLY); return; }
   callSubs.forEach(u=>{try{u();}catch(_){}}); callSubs=[];
   // A recalculation ends with its turn. The control stayed "Recalculating with the latest data", disabled, after the
   // answer had come (Chrome, 2026-12-17): the turn's save brings the store's word on the answer (storeSaysStale).
   RECALCULATING=false; SOURCE_RECALC_ERROR=false;
+  FAILMSG=null; FAILWAY=''; SLOW=false; dropRunning();        // an answer that came after all takes a failure's place
+  CONV=REPLY;
   settle();
-  CONV = REPLY || 'Done.';
   // If the /chat body was lost to the proxy timeout, the answer came via RTDB — reconstruct this turn's
   // transcript client-side so the NEXT follow-up still has context.
-  if(!HTTPHIST) HISTORY=HISTORY.concat([{role:'user',content:question},{role:'assistant',content:REPLY||''}]);
+  if(!HTTPHIST) HISTORY=HISTORY.concat([{role:'user',content:question},{role:'assistant',content:REPLY}]);
   try{ sessionStorage.setItem('pr_orch_history', JSON.stringify(HISTORY)); }catch(_){}   // survive a reload of THIS conversation
   if(TRANSPORT_ERROR){recoverTransport();return;}
   const n=BOOK.filter(s=>s.cls==='deriv').length;
@@ -1658,19 +1798,25 @@ function markTurnDone(){                                      // the turn finish
   owedRetry();                                                // an answer very likely wrong: its retry starts now, in the background
 }
 
+// A step's rows did not come over the live trace whole (firebase-init.js watch): the answer stands, and its saved
+// workbook is opened in place of the streamed steps. The answer gave way to an error until they were back, and stayed so
+// when they could not be read (2026-12-24).
 async function recoverTransport(){
-  const run=RUN, analysis=TURN_ANALYSIS;
-  fail('Some result tables could not be loaded. Recovering the saved analysis…');
-  if(analysis&&await loadAnalysis(analysis.analysis_id,analysis.revision)&&RUN===run){
-    TRANSPORT_ERROR=null;FAILMSG=null;paint();saveConvState();
-  }else if(RUN===run){
-    fail('Some result tables could not be recovered. Reopen the saved analysis; no new computation was started.');
-  }
+  const run=RUN, book=TURN_ANALYSIS; TRANSPORT_ERROR=null;
+  STATUS=answeredStatus(BOOK.filter(s=>s.cls==='deriv').length); renderRail(); owedRetry();
+  if(book&&await loadAnalysis(book.analysis_id,book.revision))return;
+  if(RUN!==run)return;
+  ANALYSIS_ERROR=null;
+  if(!CONV){ fail('Some result tables could not be recovered. Your question was not run again.',{way:'reload'}); return; }
+  SHEETS_NOTE='Some of this answer’s tables could not be loaded. Reload the page to open them.'; paint();
 }
 
 async function startRun(){
+  // The page now shows this question, not the analysis its link opened on: a reload opened the link again, without it.
+  if(urlAnalysis()) try{ history.replaceState({},'',location.pathname+executionQuery()); }catch(_){}
+  if(ORCH) keepRunning(null);
   try{ await autosaveRefs(); }                                // reference state is part of this turn: never reason against a stale saved copy
-  catch(e){ fail('Could not save reference data, so the query was not run: '+(e&&e.message||e)); return; }
+  catch(e){ fail('Your reference data could not be saved, so the question was not asked. '+shared.failureText(e)); return; }
   if(ORCH) return startTurn();                                // orchestrated front door; ?chat=0 falls through to the direct path below, which uses no external LLM
   const myRun=++RUN; READ_AS=null;                           // supersede guard: an old run's async callbacks must not paint
   const live=()=>RUN===myRun&&!SETTLED;
@@ -1678,7 +1824,7 @@ async function startRun(){
   LASTQ=question; if(EDITED){ syncInputsToSheets(); EDITED=false; renderSourceStatus(); } stampBaseline();   // pick up any input-cell edits; re-baseline what we're about to compute
   let token;
   try{ token=await window.ensureToken(); }
-  catch(e){ if(RUN===myRun) fail('sign-in required to run on your data: '+(e&&e.message||e)); return; }
+  catch(e){ if(RUN===myRun) fail(e&&e.message||e,{way:'reload'}); return; }
   const uid=window.__uid;
   const jobId=(crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2));
   // (1) kick off the job FIRE-AND-FORGET: on the streaming path the answer arrives via RTDB, not this
@@ -1686,7 +1832,7 @@ async function startRun(){
   const parseBody=async r=>{ try{ if(!r)return null; const txt=await r.text(); return (r.ok&&txt.trim().charAt(0)==='{')?JSON.parse(txt):null; }catch(_){ return null; } };
   let source;
   try{ source=await uploadedSource(token,question); }
-  catch(e){ if(RUN===myRun) fail((e&&e.message)||'the sheets could not be uploaded',{recalc:!!(e&&e.held)}); return; }
+  catch(e){ if(RUN===myRun) fail((e&&e.message)||'the sheets could not be uploaded',{way:e&&e.held?'recalc':''}); return; }
   // One body for the job and every re-send of it: the engine answers a repeated jobId only for the same
   // input, and a re-send rebuilt after the stream had named the new conversation was refused 409 (2026-10-04).
   // The body names the conversation's stored sheets. A 409 that names a source hash means they were replaced
@@ -1703,7 +1849,7 @@ async function startRun(){
     if(!refused||!('source_hash' in refused))return r;
     resent=true;
     try{ source=ownEdit?await uploadedSource(token,question,true):await storeSource(token); }
-    catch(e){ if(RUN===myRun) fail((e&&e.message)||'the sheets could not be read',{recalc:!!(e&&e.held)}); return null; }
+    catch(e){ if(RUN===myRun) fail((e&&e.message)||'the sheets could not be read',{way:e&&e.held?'recalc':''}); return null; }
     requestBody=JSON.stringify(Object.assign({question:question,jobId:jobId}, source, executionRequestFields(ONESHOT_USE)));
     const again=await send();
     if(again.status===409){ if(RUN===myRun) fail(SHEETS_KEPT_CHANGING); return null; }   // asked once more only
@@ -1718,7 +1864,7 @@ async function startRun(){
   // The HTTP body is ATOMIC (result+present+sql together) — the race-free source for present. Stash it and
   // (re)attempt present; tryPresent no-ops until the derivation has settled, so this can't pre-empt streaming.
   httpPromise.then(j=>{ if(RUN!==myRun||!j)return; HTTPJ=j; noteAnalysis(j.analysis); noteExecution(executionOf(j),jobId);
-    try{renderFromJSON(j,jobId);}catch(error){fail('The answer data could not be loaded. Reopen this analysis to recover it.');}
+    try{renderFromJSON(j,jobId);}catch(error){fail('The answer data could not be loaded.',{way:'reload'});}
   });
   // (2) live trace -> sheets appear as the engine works.
   if(uid&&window.subscribeRun){
@@ -1777,10 +1923,11 @@ function resetRun(){
   EXEC_BY_KEY=new Map();
   CALLS=[]; SEEN_CALL=new Set(); REPLY=null; HTTPHIST=false; CHECK=null;  // orchestrated turn state (HISTORY persists across turns)
   RETRYING=false; REVISED=false; OWED=false; TURN_KEY=newTurnKey();   // a new live turn: a retry still out belongs to the archived one
-  TURN_ANALYSIS=null; ANALYSIS_ERROR=null; SHEETS_NOTE=null; FAILRECALC=false;
+  TURN_ANALYSIS=null; ANALYSIS_ERROR=null; SHEETS_NOTE=null; FAILWAY=''; STEPS_OPEN=false;
+  SLOW=false; OPENING=''; UNSAVED='';
   callSubs.forEach(u=>{try{u();}catch(_){}}); callSubs=[];
   SEEN=new Set(); SEEN_R=new Set(); AUTO=true;
-  STATUS='Analyzing input…'; if(!BOOK.some(s=>s.id===ACTIVE)) ACTIVE=BOOK.length?BOOK[0].id:null;
+  STATUS='Understanding your question…'; if(!BOOK.some(s=>s.id===ACTIVE)) ACTIVE=BOOK.length?BOOK[0].id:null;
 }
 function sendChat(){
   const box=$('chatq'); const q=(box&&box.value||'').trim();
@@ -1789,17 +1936,16 @@ function sendChat(){
   archiveTurn();
   box.value='';
   question=q; try{ sessionStorage.setItem(SS.Q,q); }catch(_){}
-  resetRun(); paint();
+  resetRun(); paint(); toEnd();
   if(box) box.focus();                                        // keep the cursor in the chat box for rapid follow-ups
   startRun();
 }
 function wireChat(){
   const box=$('chatq'), btn=$('chatsend');
   if(btn) btn.onclick=sendChat;
-  if(box) box.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); sendChat(); } });
-  const t=$('tabstrip'); if(t) t.addEventListener('scroll',updateTabArrows);
-  window.addEventListener('resize',updateTabArrows);
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDrawer(); });
+  if(box) box.addEventListener('keydown',e=>{ if(shared.sendsQuestion(e)){ e.preventDefault(); sendChat(); } });
+  const t=$('tabstrip'); if(t){ t.addEventListener('scroll',updateTabArrows); new ResizeObserver(()=>requestAnimationFrame(showTab)).observe(t); }
+  if(document.fonts) document.fonts.addEventListener('loadingdone',showTab);
   bindConversationList();
   if(typeof setDrawer==='function')setDrawer(false);
 }
@@ -1812,8 +1958,8 @@ function setHeaderTitle(q){ const el=$('htitle'); if(el){ el.textContent=q; el.t
 // (withKeptTurns). A read that fails or takes past TURNS_READ_MS leaves the snapshot as it is: the chat opens as saved.
 // The read brings the store's word on the chat's sheets too ({source_hash, stale}: `store`), or null.
 const TURNS_READ_MS=4000;
-async function withServerTurns(st,cid){
-  try{ if(sessionStorage.getItem('pr_turns_read')===cid){ sessionStorage.removeItem('pr_turns_read'); return {st,store:null}; } }catch(_){}
+async function serverTurns(cid){
+  if(!cid)return null;
   const ctl=typeof AbortController==='function'?new AbortController():null;
   const timer=setTimeout(()=>{ if(ctl)ctl.abort(); },TURNS_READ_MS);
   try{
@@ -1821,11 +1967,16 @@ async function withServerTurns(st,cid){
     const r=await fetch(API_BASE+'/api/conversation/turns?id='+encodeURIComponent(cid),
       {headers:{Authorization:'Bearer '+token},signal:ctl?ctl.signal:undefined});
     const j=r.ok?await r.json():null;
-    if(!j||j.conversation_id!==cid)return {st,store:null};
-    const store=typeof j.source_hash==='string'&&typeof j.stale==='boolean'?{source_hash:j.source_hash,stale:j.stale}:null;
-    return {st:withKeptTurns(st,j.turns,cid),store};
-  }catch(_){return {st,store:null};}
+    return j&&j.conversation_id===cid?j:null;
+  }catch(_){return null;}
   finally{clearTimeout(timer);}
+}
+async function withServerTurns(st,cid){
+  try{ if(sessionStorage.getItem('pr_turns_read')===cid){ sessionStorage.removeItem('pr_turns_read'); return {st,store:null}; } }catch(_){}
+  const j=await serverTurns(cid);
+  if(!j)return {st,store:null};
+  const store=typeof j.source_hash==='string'&&typeof j.stale==='boolean'?{source_hash:j.source_hash,stale:j.stale}:null;
+  return {st:withKeptTurns(st,j.turns,cid),store};
 }
 // A reload in the tab that held the chat draws the sheets the tab keeps and the store's word on the answer. Where another
 // tab, device or the sidebar synced newer sheets since (the store's hash is not the one this tab uploaded or opened), the
@@ -1842,29 +1993,41 @@ async function openedStoreCopy(cid,store){
   location.reload(); return true;
 }
 async function run(){
+  FAILMSG=null; FAILWAY='';                                   // the sign-in came after all (reason.html signInCode)
+  if(!ownChat()){ await forgetChat(); question=''; SHEETS.length=0; }   // another account's: this page opens its address as a new tab would
+  // Nothing to open and nothing to ask (the bare address, in a new tab): the home page. The page asked a question of its
+  // own about tables of its own, and saved that as the person's chat (2026-12-24).
+  if(!urlConvId()&&!(question&&(SHEETS.length||SHEET_HANDOFF.waiting(SS.TABLES)))){ location.replace('/'+executionQuery()); return; }
   // Deep link: landing on /reason/<id> in a session that isn't that conversation -> load it, then reload so
   // the module-level SHEETS/question pick it up. (A normal home->reason flow has no id in the URL.)
   const linkedAnalysis=urlAnalysis();
+  if(urlConvId()) STATUS='Opening this chat…';
   if(linkUnopened()){
     const status=await loadConversation(urlConvId());
     if(status===null)return;   // the user selected another chat while the request was pending
     if(status===200){location.reload();return;}
     // Not opened: this page shows nothing of the session's previous conversation (its question, its sheets) and asks
     // nothing (canFollowUp), so a follow-up typed here cannot go into it.
-    question=''; SHEETS.length=0; TABNAMES.length=0; bindConversationList();
+    question=''; SHEETS.length=0; bindConversationList();
     if(status===404){
       // Deleted, or never this account's (the server answers both alike): the session forgets the conversation it held.
       ['pr_conversation_id','pr_conv_state','pr_orch_history'].forEach(k=>{ try{ sessionStorage.removeItem(k); }catch(_){} });
-      fail('This conversation was not found. It may have been deleted.',{home:true});
-    }else fail('This conversation could not be loaded. Check your connection and retry.');
+      fail('This chat was not found. It may have been deleted, or belong to another account.',{way:'home'});
+    }else fail('This conversation could not be loaded. Check your connection, then try again.',{way:'reload'});
     return;
   }
-  // Sheets too large for sessionStorage wait in IndexedDB (SHEET_HANDOFF). A 9 MB upload was answered with
-  // the demo tables when they could not be read (2026-10-05); without them there is nothing to analyze.
+  // Sheets too large for sessionStorage wait in IndexedDB (SHEET_HANDOFF); without them there is nothing to analyze.
   if(SHEET_HANDOFF.waiting(SS.TABLES)){
     const handed=await SHEET_HANDOFF.get(SS.TABLES).catch(()=>null);
-    if(!handed||!handed.length){ fail('Your sheets could not be read in this browser. Attach them again from the home page.'); return; }
-    SHEETS.push(...handed); TABNAMES.push(...handed.map((s,i)=>slug(s.name,i)));
+    if(!handed||!handed.length){
+      // The browser dropped its copy: the chat's sheets are the server's too, read again once (2026-12-24).
+      const cid=convId(); let tried=null;
+      try{ tried=sessionStorage.getItem('pr_sheets_reread'); if(cid) sessionStorage.setItem('pr_sheets_reread',cid); }catch(_){}
+      if(cid&&tried!==cid){ const status=await loadConversation(cid); if(status===null)return; if(status===200){ location.reload(); return; } }
+      fail('Your sheets could not be read in this browser. Attach them again.',{way:'home'}); return;
+    }
+    try{ sessionStorage.removeItem('pr_sheets_reread'); }catch(_){}
+    SHEETS.push(...handed);
   }
   // A reopened conversation's sheets are its stored snapshot until the user edits them: fingerprint them now.
   try{ await settleUploadRecord(); }catch(_){}
@@ -1896,16 +2059,24 @@ async function run(){
       const local=(st.sheets||[]).filter(item=>item.cls==='master');
       if((analysis||st.behind)&&restoreConvState({...st,behind:false,compacted:false,sheets:local})){
         if(analysis)await loadAnalysis(analysis.analysis_id,analysis.revision); restored=true;
-      }else{fail('This saved result needs recovery. The original snapshot is retained; open its analysis from conversation history.');return;}
+      }else{fail('This chat could not be drawn as it was saved. It is kept as it is.',{way:'reload'});return;}
     }
-  } }catch(error){fail('This saved result could not be restored. The original snapshot is retained.');return;}
+  } }catch(error){fail('This chat could not be drawn as it was saved. It is kept as it is.',{way:'reload'});return;}
   await restoreInputEdits();                                  // the person's edit not yet recalculated, over the stored sheets
   if(linkedAnalysis){
     // An immutable analysis URL is sufficient to restore the workbook even when this browser has no
     // render snapshot. Never re-run (and potentially bill) the opening question just to open a link.
     if(!restored){SETTLED=true;DONE=true;STATUS='';}
-    await loadAnalysis(linkedAnalysis.analysis_id,linkedAnalysis.revision,{focusTurn:true,persist:false});
-  }else if(!restored){
+    const drawn=await loadAnalysis(linkedAnalysis.analysis_id,linkedAnalysis.revision,{focusTurn:true,persist:false});
+    if(drawn===false&&!restored&&ANALYSIS_ERROR){ ANALYSIS_ERROR=null; fail('That workbook could not be opened.',{way:'reload'}); }
+    return;
+  }
+  const running=ORCH?runningQuestion():null;
+  if(running){
+    if(!((TURN_KEY===running.key&&SETTLED&&!FAILMSG)||CHAT.some(t=>t.key===running.key&&!t.failed))){ resumeTurn(running,restored); return; }
+    dropRunning();                                            // answered while the page was away: its answer is on the screen
+  }
+  if(!restored){
     if(urlConvId())await recoverStoredAnalysis();
     else startRun();  // A fresh Home submission can already have a pre-synced id in sessionStorage.
   }

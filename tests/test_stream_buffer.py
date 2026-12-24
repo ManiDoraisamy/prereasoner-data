@@ -239,6 +239,7 @@ def test_the_chat_orchestrator_answers_after_its_trace_writes():
     order = []
 
     class _Stub:
+        request_body = None
         wfile = io.BytesIO()
 
         def send_response(self, code):

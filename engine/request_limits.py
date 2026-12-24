@@ -56,7 +56,7 @@ def body_encoding(headers, *, gzip: bool = False) -> str:
     raise JSONBodyError("unsupported content encoding", 415)
 
 
-_GZIP_READ = 64 * 1024
+_READ_BYTES = 64 * 1024                                # read at a time of a body taken in pieces
 
 
 def _gunzipped(stream, length: int, expanded_bytes: int) -> bytes:
@@ -67,7 +67,7 @@ def _gunzipped(stream, length: int, expanded_bytes: int) -> bytes:
     out = bytearray()
     remaining = length
     while remaining:
-        piece = stream.read(min(remaining, _GZIP_READ))
+        piece = stream.read(min(remaining, _READ_BYTES))
         if not piece:
             raise JSONBodyError("incomplete request body")
         remaining -= len(piece)
@@ -104,6 +104,39 @@ def read_json_object(stream, content_length: str | None, max_bytes: int, *, enco
     if not isinstance(value, dict):
         raise JSONBodyError("request must be a JSON object")
     return value
+
+
+_DISCARD_BYTES = 32 * 1024 * 1024                      # of one refused body: all Cloud Run passes on of an HTTP/1 request
+
+
+class RequestBody:
+    """A request's body as its handler reads it, no further than the Content-Length it names.
+
+    A refusal made before the body was read (a sign-in run out, an encoding or a size not taken, no such route) reads
+    the rest first (``discard``, in both services' ``_send``): closed with bytes unread, a connection is reset and the
+    refusal on it is lost. An 8 MB sheet uploaded on a sign-in that had run out was answered an empty 502 or 503 in
+    place of "sign in required", and an API request of 12 KB with a mistyped key an empty 502 (2026-12-24)."""
+
+    def __init__(self, stream, content_length: str | None):
+        self._stream = stream
+        try:
+            self.unread = max(0, int(content_length or 0))
+        except ValueError:
+            self.unread = 0                            # refused by parse_content_length; how long it is cannot be told
+
+    def read(self, size: int) -> bytes:
+        data = self._stream.read(min(size, self.unread))
+        self.unread -= len(data)
+        return data
+
+    def discard(self) -> None:
+        """Read what is left of the body and keep none of it."""
+        budget = _DISCARD_BYTES
+        try:
+            while self.unread and budget > 0 and (piece := self.read(_READ_BYTES)):
+                budget -= len(piece)
+        except OSError:
+            pass                                       # the caller has gone: the answer's own write says so
 
 
 class SlidingWindowLimiter:

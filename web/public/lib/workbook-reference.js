@@ -17,14 +17,18 @@ function cacheMaster(sh){
 function inputColumns(){                                      // {lc colname -> original} across the user's input sheets
   const m={}; BOOK.filter(s=>s.cls==='input').forEach(sh=>(sh.cols||[]).forEach(c=>{ const k=String(c||'').trim().toLowerCase(); if(k)m[k]=c; })); return m;
 }
-async function loadMaster(){                                  // cache the user's master tables; SHOW only the ones relevant to THIS data
+// Caches the person's saved tables and shows the ones this data has a use for. -> whether every one of them was read: one
+// that was not is unknown, never missing (referencesRead).
+async function loadMaster(){
+  let read=true;
   try{ const tk=await window.ensureToken();
     const r=await fetch(API_BASE+'/api/master',{headers:{Authorization:'Bearer '+tk}});
-    if(!r.ok)return; const j=await r.json();
+    if(!r.ok)return false; const j=await r.json();
     for(const t of (j.tables||[])){
       const full=await fetch(API_BASE+'/api/master?name='+encodeURIComponent(t.name),{headers:{Authorization:'Bearer '+tk}}).then(x=>x.ok?x.json():null).catch(()=>null);
       if(full&&full.columns){ const d={name:full.name,cols:full.columns,rows:full.rows};
         MDATA[String(full.name).toLowerCase()]=d; MDATA[referenceKey(full.name,full.columns)]=d; }
+      else read=false;
     }
     const cols=inputColumns();                                // a saved master shows only if its name matches a column in this conversation's data (skip unrelated like "product")
     const colVals=k=>{                                        // distinct lower-cased values of THIS data's column named k
@@ -44,7 +48,18 @@ async function loadMaster(){                                  // cache the user'
       } else if(!MSEEN.has(k)){ addMasterSheet(d.name,d.cols,d.rows,true); }   // (if the user already edited the shadow, leave their edits — a Save will overwrite the server intentionally)
     });
     paint();
-  }catch(_){}
+  }catch(_){ return false; }
+  return read;
+}
+// Whether every saved table was read, within 8 s: a read that stalls never holds a question up, and one that failed is
+// tried again. A failed read counted as "nothing is saved", and a table begun here replaced the saved one of its name
+// (2026-12-24).
+async function referencesRead(){
+  const settled=()=>Promise.race([Promise.resolve(MASTER_READY).then(read=>read!==false,()=>false),new Promise(late=>setTimeout(()=>late(null),8000))]);
+  const read=await settled();
+  if(read!==false)return !!read;
+  MASTER_READY=loadMaster();
+  return !!(await settled());
 }
 // After a query, the engine marks each resolved column as connected (wtable) or NOT (unconnected:true).
 // The unconnected ones are the private entities the world model can't enrich — surface each as a master
@@ -120,7 +135,7 @@ async function saveMaster(id){
     try{ if(!localStorage.getItem('pr_ref_explained')){ localStorage.setItem('pr_ref_explained','1');   // D4: one-time explainer
       toast('Saved as reference — “'+sh.name+'” will now appear in your other conversations too.', 'Got it', null, 9000); } }catch(_){}
     if(masterSig(sh)===sentSig){ sh.dirty=false; cacheMaster(sh); }   // an edit during the POST remains dirty and out of the server cache
-  }catch(e){ toast('Could not save “'+sh.name+'”: '+(e&&e.message||e), null, null, 9000); }
+  }catch(e){ toast('Could not save “'+sh.name+'”. '+shared.failureText(e), null, null, 9000); }
   paint();                                                   // refresh the sheet (Save->Saved) AND the tab strip (drop the unsaved dot)
   saveConvState();                                           // fold the saved master into the conversation snapshot
 }
@@ -128,12 +143,13 @@ async function autosaveRefs(){                               // auto-save-on-use
   let pending=BOOK.filter(s=>s.cls==='master' &&
     ((s.saved&&s.dirty) || (!s.saved&&(s.cols||[]).length>1&&(s.rows||[]).some(r=>r.some(hasCellValue)))));
   if(!pending.length) return false;
-  let ready=false;                                            // did loadMaster's cache settle in time? (bounded so a stalled loadMaster never hangs the turn)
-  try{ ready=await Promise.race([Promise.resolve(MASTER_READY).then(()=>true,()=>true), new Promise(res=>setTimeout(()=>res(false),8000))]); }catch(_){ ready=false; }
+  const ready=await referencesRead(), unsaved=ready?[]:pending.filter(sh=>!sh.saved);
+  if(unsaved.length) toast('Your saved reference data could not be read just now, so this answer does not use '
+    +unsaved.map(sh=>'“'+sh.name+'”').join(', ')+'. Ask again in a moment.', null, null, 12000);
   const entities=t=>new Set((t.rows||[]).map(r=>String((r&&r[0])==null?'':r[0]).trim().toLowerCase()).filter(Boolean));   // col-0 join keys
   pending=pending.filter(sh=>{
     if(sh.saved) return true;                                 // an intentionally-edited saved reference is a full sheet -> safe to persist
-    if(!ready) return false;                                  // server state unknown -> don't risk overwriting a saved copy; this reference just joins on the next turn
+    if(!ready) return false;                                  // server state unknown -> don't risk overwriting a saved copy
     const prior=MDATA[referenceKey(sh.name,sh.cols)]||MDATA[String(sh.name||'').toLowerCase()];
     if(!prior) return true;                                   // no server copy of this name -> a genuinely new reference, persist it
     const pe=entities(prior), sameRef=[...entities(sh)].some(v=>pe.has(v));   // shares entities -> the SAME reference (a partial shadow), not a mere name collision
@@ -147,7 +163,7 @@ async function autosaveRefs(){                               // auto-save-on-use
   try{ for(const sh of pending){
     const sig=masterSig(sh); await persistMaster(sh, tk); sh.saved=true;
     if(masterSig(sh)===sig){ sh.dirty=false; cacheMaster(sh); }
-    else throw new Error('“'+sh.name+'” changed while it was being saved; run the query again.');
+    else throw new Error('“'+sh.name+'” changed while it was being saved. Please ask again.');
     changed=true;
   } } finally { if(changed){ paint(); saveConvState(); } }
   return changed;
@@ -167,20 +183,17 @@ function genPromptDefault(sh){
        +(inputCols.length?', so this reference data works alongside my uploaded spreadsheet (columns: '+inputCols.join(', ')+')':'')+'.';
 }
 function generateMaster(id){ const sh=BOOK.find(s=>s.id===id); if(sh) openGenModal(sh); }   // open the editable-prompt popup
-function closeGenModal(){ const ov=document.getElementById('genmodal'); if(ov) ov.remove(); }
+function closeGenModal(){ const dialog=document.getElementById('genmodal'); if(dialog) dialog.remove(); }
 function openGenModal(sh){
   closeGenModal();
-  const ov=document.createElement('div'); ov.id='genmodal'; ov.className='genbackdrop';
-  ov.onclick=e=>{ if(e.target===ov) closeGenModal(); };
-  ov.innerHTML='<div class=gencard role=dialog aria-modal=true>'
-    +'<div class=genhd>Autofill reference data for <b>'+esc(sh.name)+'</b></div>'
-    +'<div class=gensub>Edit the prompt if you like, then Generate. Columns are filled with AI; any values you already entered are kept.</div>'
-    +'<textarea class=genta id=genta spellcheck=false>'+esc(genPromptDefault(sh))+'</textarea>'
-    +'<div class=genmsg id=genmsg></div>'
-    +'<div class=genbtns><button type=button class=gencancel onclick="closeGenModal()">Cancel</button>'
-    +'<button type=button class=genrun id=genrun onclick="runGenerate(\''+sh.id+'\')">Autofill</button></div></div>';
-  document.body.appendChild(ov);
-  const ta=document.getElementById('genta'); if(ta){ ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length); }
+  const dialog=document.createElement('dialog'); dialog.id='genmodal'; dialog.className='dialog';
+  dialog.setAttribute('closedby','any'); dialog.setAttribute('aria-labelledby','genhd');
+  dialog.innerHTML='<div class=dialoghd><div><h1 id=genhd>Autofill “'+esc(sh.name)+'”</h1><p>What you entered yourself is kept.</p></div><form method=dialog><button class=px aria-label=Close>&times;</button></form></div>'
+    +'<div class=genbody><textarea id=genta aria-label="What to fill in" spellcheck=false>'+esc(genPromptDefault(sh))+'</textarea>'
+    +'<button type=button class=genrun onclick="runGenerate(\''+sh.id+'\')">Autofill</button></div>';
+  dialog.addEventListener('close',()=>dialog.remove());
+  document.body.appendChild(dialog); lightDismiss(dialog); dialog.showModal();
+  const ta=document.getElementById('genta'); ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length);
 }
 // Fire the fill job and render the master sheet LIVE as Gemini streams: the header arrives (columns appear),
 // then each row fills in as it completes. RTDB is the primary channel (decoupled from the 60s proxy timeout);
@@ -212,25 +225,30 @@ async function runGenerate(id){
       if(out&&out.columns&&out.columns.length){ sh.cols=out.columns.slice(); sh.rows=(out.rows||[]).map(x=>x.slice()); sh.dirty=true;
         sh.cellAI=new Set(); sh.rows.forEach((r,ri)=>(r||[]).forEach((v,ci)=>{ if(ci>=1&&hasCellValue(v)&&!preFilled.has(ri+','+ci)) sh.cellAI.add(ri+','+ci); })); }
       setGen(null,false); saveConvState(); };                 // -> button back to "Generate"
+    const failed=why=>{ if(done)return; finish(); setGen('Autofill failed — retry',false); saveConvState();
+      if(why)toast('“'+sh.name+'” was not filled. '+shared.failureText(why), null, null, 9000); };
     if(uid&&window.subscribeRun){                             // (1) LIVE stream: header, then each row as it fills
       unsub=window.subscribeRun(uid,jobId,{
         onMasterCols:cols=>applyCols(cols),
         onMasterRow:(k,cells)=>applyRow(parseInt(k,10)||0, cells),
         onResult:v=>{ if(v&&v.columns) complete(v); },
         onStatus:st=>{ if(done)return; if(st==='done'){ finish(); setGen(null,false); saveConvState(); }   // streamed rows already applied; reset the button even if the result node was missed
-                       else if(st==='error'){ finish(); setGen('Autofill failed — retry',false); saveConvState(); } } });
+                       else if(st==='error') failed(); } });
     }
-    timer=setTimeout(()=>{ if(!done){ finish(); setGen('Autofill failed — retry',false); saveConvState(); } }, 180000);
+    timer=setTimeout(()=>failed('timed out'), 180000);
     fetch(API_BASE+'/api/master/generate',{method:'POST',                         // (2) warm/fast fallback: the body returns the whole table
       headers:{'content-type':'application/json','Authorization':'Bearer '+tk},
       body:JSON.stringify({name:sh.name, columns:sh.cols, rows, instruction, jobId})})
-      .then(async r=>{ if(!r.ok){ if(!done&&!uid) setGen('Autofill failed — retry',false); return; }
-        const j=await r.json(); if(!j||!j.columns||done) return;
+      .then(async r=>{ const j=await r.json().catch(()=>null);
+        // The service's own refusal ends it, in its words: the live stream never hears of it, and the button read
+        // "Filling…" for three minutes (2026-12-24). A gateway that gave up says nothing of the job, which runs on.
+        if(!r.ok){ if(!uid||(j&&j.error)) failed((j&&j.error)||'Request failed'); return; }
+        if(!j||!j.columns||done) return;
         if(!uid){ complete(j); return; }                    // no RTDB at all -> the HTTP body IS the result
         await new Promise(res=>setTimeout(res,3000));        // RTDB present: PREFER the live stream (onMasterRow renders row-by-row)
         if(!done && got===0) complete(j); })                 // ...only fall back to the body if the stream showed NO rows (RTDB silent)
       .catch(()=>{});                                          // proxy 60s timeout on a cold engine is EXPECTED; RTDB delivers
-  }catch(_){ setGen('Autofill failed — retry',false); }
+  }catch(error){ setGen('Autofill failed — retry',false); toast('“'+sh.name+'” was not filled. '+shared.failureText(error), null, null, 9000); }
 }
 function removeMasterSheet(id){                               // the ONE remove: take a reference sheet out of the tabs and back under "+ Reference". Reversible, non-destructive.
   const sh=BOOK.find(s=>s.id===id); if(!sh)return;
@@ -250,11 +268,6 @@ function removeMasterSheet(id){                               // the ONE remove:
     MSEEN.add(key); ACTIVE=sh.id; paint(); saveConvState();
   }, 8000);
 }
-function confirmRemoveMasterSheet(id){                        // remove from this workbook; the saved cross-conversation copy remains
-  const sh=BOOK.find(s=>s.id===id); if(!sh)return;
-  if(!confirm('Remove “'+sh.name+'” from this conversation?\nIt stays saved — add it back any time from “+ Reference”.')) return;
-  removeMasterSheet(id);
-}
 async function deleteMasterData(id){                          // permanently delete the authenticated user's saved copy
   const sh=BOOK.find(s=>s.id===id); if(!sh)return;
   if(!confirm('Permanently delete the saved reference “'+sh.name+'”?\nThis removes it from every conversation and cannot be undone.')) return;
@@ -266,14 +279,14 @@ async function deleteMasterData(id){                          // permanently del
     REFCANDS=REFCANDS.filter(c=>c.key!==key); BOOK=BOOK.filter(s=>s.id!==id);
     if(ACTIVE===id) ACTIVE=(BOOK.find(s=>s.cls==='input')||BOOK[0]||{}).id||null;
     paint(); saveConvState(); toast('Deleted saved reference “'+sh.name+'”.', null, null, 7000);
-  }catch(e){ toast('Could not delete “'+sh.name+'”: '+(e&&e.message||e), null, null, 9000); }
+  }catch(e){ toast('Could not delete “'+sh.name+'”. '+shared.failureText(e), null, null, 9000); }
 }
 function masterMenu(id, btn, ev){                             // the ⋮ menu on a saved reference sheet (shared popup in workbook.js)
   openPopMenu(btn,
     '<button onclick="closePopMenu();generateMaster(\''+id+'\')">Autofill</button>'
     +'<button onclick="closePopMenu();masterUpload(\''+id+'\')">Upload</button>'
-    +'<button onclick="closePopMenu();confirmRemoveMasterSheet(\''+id+'\')">Remove from workbook</button>'
-    +'<button class=danger onclick="closePopMenu();deleteMasterData(\''+id+'\')"><span class=dgico aria-hidden=true>🗑</span> Delete saved reference</button>', ev);
+    +'<button onclick="closePopMenu();removeMasterSheet(\''+id+'\')">Remove from workbook</button>'
+    +'<button class=danger onclick="closePopMenu();deleteMasterData(\''+id+'\')">Delete saved reference</button>', ev);
 }
 let _toastTimer=null;
 function toast(msg, actionLabel, actionFn, ms){              // a transient bottom toast with an optional action (e.g. Undo)
@@ -288,34 +301,37 @@ function toast(msg, actionLabel, actionFn, ms){              // a transient bott
 function addMasterCol(id){                                    // add a column and edit its NAME inline (spreadsheet-style, no prompt() dialog)
   const sh=BOOK.find(s=>s.id===id); if(!sh)return;
   for(let i=(sh.cols||[]).length-1;i>=1;i--){ if(String(sh.cols[i]||'').trim()===''){ sh.cols.splice(i,1); sh.rows.forEach(r=>r.splice(i,1)); } }   // drop abandoned unnamed columns first (no accumulation)
-  sh._editCol=null; sh._editWasDirty=!!sh.dirty;
+  sh._editCol=null; sh._editWasDirty=!!sh.dirty; sh._editBefore=snap(id);
   sh.cols.push(''); sh.rows.forEach(r=>r.push('')); sh._editCol=sh.cols.length-1; sh.dirty=true;
   renderSheet();
   setTimeout(()=>{ const inp=document.querySelector('#sheetcard .colnameedit'); if(inp){ inp.focus(); inp.select&&inp.select(); } }, 0);
 }
 function editMasterCol(id, ci){ const sh=BOOK.find(s=>s.id===id); if(!sh)return;   // double-click a header to rename it inline
-  sh._editWasDirty=!!sh.dirty; sh._editCol=ci; renderSheet();
+  sh._editWasDirty=!!sh.dirty; sh._editBefore=snap(id); sh._editCol=ci; renderSheet();
   setTimeout(()=>{ const inp=document.querySelector('#sheetcard .colnameedit'); if(inp){ inp.focus(); inp.select&&inp.select(); } }, 0);
 }
 function commitColName(id, ci, val, original){
   const sh=BOOK.find(s=>s.id===id); if(!sh||sh._editCol==null)return; sh._editCol=null;
-  const wasDirty=!!sh._editWasDirty; delete sh._editWasDirty; let changed=false;
+  const wasDirty=!!sh._editWasDirty, before=sh._editBefore; delete sh._editWasDirty; delete sh._editBefore; let changed=false;
   const nm=String(val||'').trim(), orig=String(original||'').trim();
   const dup=(sh.cols||[]).some((c,i)=>i!==ci&&String(c).trim().toLowerCase()===nm.toLowerCase());
   if(!nm||dup){
     if(orig){ sh.cols[ci]=orig; toast(dup?'Column names must be unique.':'A column name cannot be empty.', null, null, 6000); }
     else { sh.cols.splice(ci,1); sh.rows.forEach(r=>r.splice(ci,1)); sh.dirty=wasDirty; if(sh.cellAI) sh.cellAI=new Set([...sh.cellAI].flatMap(k=>{
       const p=k.split(','), c=+p[1]; return c===ci?[]:[p[0]+','+(c>ci?c-1:c)]; })); changed=true; }
-  } else if(nm!==orig){ sh.cols[ci]=nm; sh.dirty=true; changed=true; }
+  } else if(nm!==orig){ pushUndo(id,before); sh.cols[ci]=nm; sh.dirty=true; changed=true; }
   if(changed) saveConvState();
   renderSheet();
 }
 function masterUpload(id){
   const sh=BOOK.find(s=>s.id===id); if(!sh)return;
-  const inp=document.createElement('input'); inp.type='file'; inp.accept='.csv,.tsv,.txt,text/csv';
-  inp.onchange=()=>{ const f=inp.files&&inp.files[0]; if(!f)return; const rd=new FileReader();
-    rd.onload=()=>{ const p=parseCSV(String(rd.result||'')); if(p.cols.length){ sh.cols=p.cols; sh.rows=p.rows; sh.dirty=true; renderSheet(); saveConvState(); } };
-    rd.readAsText(f); };
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='.xlsx,.xls,.csv,.tsv,.txt,text/csv';
+  // Read as the home page reads a file (xlsx-reader.js): as plain text, a semicolon file came as one column and Excel's
+  // plain CSV lost its accents (2026-12-24).
+  inp.onchange=async()=>{ const f=inp.files&&inp.files[0]; if(!f)return;
+    try{ const {cols,rows}=parseCSV((await XLSX_READER.readFile(f))[0].data);
+      pushUndo(id); sh.cols=cols; sh.rows=rows; sh.cellAI=undefined; markDirtySheet(sh); paint(); }
+    catch(error){ toast('“'+f.name+'” was not read: '+shared.failureText(error), null, null, 9000); } };
   inp.click();
 }
 // This run just produced its OWN first sheet -> retire the previous turn's derivation/reference sheets that

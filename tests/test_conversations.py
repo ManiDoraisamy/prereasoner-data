@@ -654,7 +654,8 @@ def test_the_sync_endpoint_answers_409_with_the_stored_hash_when_the_base_moved(
 
 def test_a_gzip_sheets_upload_is_stored_as_its_plain_twin_and_one_past_its_bounds_is_refused_before_the_store():
     """Section 25, K4 (2026-12-20): POST /api/conversation/sync takes the sheets gzip-compressed (the clients' syncBody)
-    and stores what the plain body stores. A body that expands past MAX_SYNC_BYTES (413), a corrupt one (400), a
+    and stores what the plain body stores, and answers with the stored name of each sheet, in the order sent: the page
+    looked for "Orders" in the store under that name, where it is "orders" (2026-12-24). A body that expands past MAX_SYNC_BYTES (413), a corrupt one (400), a
     workbook past its cells counted on its CSV (413) and gzip on another route (415) are refused before the store is
     reached."""
     import gzip
@@ -688,7 +689,8 @@ def test_a_gzip_sheets_upload_is_stored_as_its_plain_twin_and_one_past_its_bound
         except urllib.error.HTTPError as error:
             return error.code, json.loads(error.read())
 
-    sheets = {"id": cid, "base_hash": stored, "tables": [{"name": "orders", "data": "id,amount\n1,15\n2,20\n"}]}
+    sheets = {"id": cid, "base_hash": stored, "tables": [{"name": "Sales (US)", "data": "id,amount\n1,15\n2,20\n"},
+                                                       {"name": "Orders", "data": "id\n1\n"}]}
     try:
         with (
             patch.object(server, "_verify_principal", lambda token: (token, token)),
@@ -730,6 +732,7 @@ def test_a_gzip_sheets_upload_is_stored_as_its_plain_twin_and_one_past_its_bound
     assert unsigned == 401 and expanded_for == ["gzip"], (unsigned, expanded_for)
     assert signed == plain, "a signed compressed body is read as before"
     assert plain == packed and plain[0] == 200 and plain[1]["changed"] is True, (plain, packed)
+    assert plain[1]["names"] == ["sales_us", "orders"], plain
     assert expanded == (413, {"error": "payload too large"}), expanded
     assert cells == (413, {"error": "The uploaded workbook has too many cells; maximum is 3"}), cells
     assert corrupt == 400 and other == (415, {"error": "unsupported content encoding"}), (corrupt, other)

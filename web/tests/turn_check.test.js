@@ -59,7 +59,7 @@ assert.strictEqual(revised.reply, '876.50');
 assert.deepStrictEqual(revised.check.first, {reply: '42', reason: erred.reason});
 const shown = R.renderCheck(revised.check, 'data-retry="0"');
 assert.match(shown, /check-likely_correct/);
-assert.match(shown, /First answer: 42 This answer is very likely wrong\./);
+assert.match(shown, /<p>First answer: 42<\/p><p>This answer is very likely wrong\./);
 assert.match(shown, /SELECT SUM\(&quot;Amount&quot;\) FROM &quot;orders&quot;/);
 assert.match(shown, /checkretry/, 'a retried answer can be retried again');
 assert.ok(!R.owesRetry(revised.check));
@@ -253,9 +253,9 @@ const b1 = rev => ({analysis_id: 'a_' + '2'.repeat(32), revision: rev});
 const asked = kept(1, k1, 'total amount', 'Your total is 180.', {analysis: a1(1)});
 merged = R.mergedTurns([{q: 'total amount', reply: 'Your total is 180.', key: k2, analysis: b1(1)}], [asked], web);
 assert.deepStrictEqual(merged.turns.map(turn => turn.key), [k2, k1], 'two turns in the same words stay two');
-// A client that keeps no workbook with its turns (the Excel pane) makes a turn's key once, for its question, and sends it
-// with every attempt, the request sent again after a 409 and the retry (taskpane.js ask, retryTurn; the Sheets sidebar
-// likewise, live.turnKey): no path gives a turn a second key, so two keys are two turns.
+// A client that keeps no workbook with its turns (the add-ons' panel) makes a turn's key once, for its question, and sends
+// it with every attempt, the request sent again after a 409 and the retry (side-panel.js ask, retryTurn): no path gives a
+// turn a second key, so two keys are two turns.
 merged = R.mergedTurns([{question: 'total amount', reply: 'Your total is 180.', key: k2}], [asked]);
 assert.strictEqual(merged.turns.length, 2, 'a keyed turn with no workbook is never another key by its words');
 // ... a linked view of a retried turn's answer (the workbook its retry opened) is that turn
@@ -408,7 +408,7 @@ assert.deepStrictEqual(reloaded.analysis, secondBook, "the turn opens the retry'
 assert.deepStrictEqual(reloaded.check.first, live.check.first, 'a reload keeps the first answer as the live turn drew it');
 const named = book => '<a data-book="' + book.analysis_id + '@' + book.revision + '">sheets</a>';
 assert.match(R.renderCheck(reloaded.check, null, false, named),
-  new RegExp('First answer: 42 This answer is very likely wrong\\.[^<]*</p><p class="checkfirstbook"><a data-book="' +
+  new RegExp('<p>First answer: 42</p><p>This answer is very likely wrong\\.[^<]*</p></div><p class="checkfirstbook"><a data-book="' +
     firstBook.analysis_id + '@1">'));
 assert.ok(!/data-book/.test(R.renderCheck(reloaded.check)), 'a client that opens no analyses draws the first answer alone');
 // A retry that found the sheet cannot answer withdraws the first reading: the turn opens no workbook, live or on

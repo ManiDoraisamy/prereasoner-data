@@ -16,7 +16,7 @@ const conversations = fs.readFileSync(path.join(pub, 'lib', 'workbook-conversati
 const shared = fs.readFileSync(path.join(pub, 'lib', 'shared.js'), 'utf8');
 const context = vm.createContext({});
 vm.runInContext([
-  between(shared, 'function parseCSV', '// The SQL table name'),
+  between(shared, 'function parseCSV', '// A file dropped on a page'),
   between(conversations, 'function mergeSheet', '\n}\n') + '\n}',
 ].join('\n'), context);
 const merge = (base, mine, theirs) => {

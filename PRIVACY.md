@@ -132,7 +132,7 @@ analysis snapshot is limited to 32 MiB. These limits bound application
 storage; PostgreSQL backups follow the operator's separately configured backup policy.
 
 Conversation deletion removes owned PostgreSQL metadata, its per-conversation schema, and RTDB jobs
-indexed to that conversation. "Clear all conversations" in the web app deletes each of the user's
+indexed to that conversation. "Delete all chats" in the web app deletes each of the user's
 conversations this way, one request at a time, and stops at the first failure; an RTDB job indexed to no
 conversation expires with the other traces. A configured RTDB deletion failure aborts the operation rather
 than reporting privacy deletion as successful.

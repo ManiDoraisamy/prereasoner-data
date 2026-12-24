@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import * as host from '../public/office/excel/host.js';
-import {readActiveSheet, readWorkbook, readWorkbookSchema} from '../public/office/excel/host.js';
+import {importWorkbook, onCellEdit, readActiveSheet, readWorkbook, readWorkbookSchema} from '../public/office/excel/host.js';
 
 // The task pane posts its cell grids to lib/xlsx-worker.js, the upload importer. The same worker
 // runs here (tests/workbook_fixture.js), so these checks exercise the production rule.
@@ -25,7 +25,6 @@ function sheet(name, visibility, grid, options = {}) {
   const columnIndex = options.columnIndex ?? 0;
   return {
     name, visibility, id: name,
-    getUsedRangeOrNullObject(valuesOnly){return {...this.getUsedRange(valuesOnly),isNullObject:false};},
     getUsedRange(valuesOnly) {
       assert.equal(valuesOnly, true);
       return {
@@ -64,17 +63,22 @@ function sheet(name, visibility, grid, options = {}) {
   };
 }
 
-async function runWorkbook(sheets, name = 'Book1', date1904 = false, merges = false, indents = false) {
-  globalThis.Office.context.requirements = {isSetSupported: (set, version) => set === 'ExcelApi' && ((merges && version === '1.13') || (indents && version === '1.9'))};
+// Excel holding `sheets`, as a host of ExcelApi `api` ('1.2', which the manifest asks for, '1.9', '1.13'), the tab `active`
+// in view: the pane's own read of it, through the importer its worker runs.
+async function runWorkbook(sheets, {date1904 = false, api = '1.9', active = sheets[0].name} = {}) {
+  const at = version => Number(version.split('.')[1]);
+  globalThis.Office.context.requirements = {isSetSupported: (set, version) => set === 'ExcelApi' && at(version) <= at(api)};
   globalThis.Excel.run = callback => callback({
     workbook: {
-      name, use1904DateSystem: date1904,
-      worksheets: {items: sheets, load() {}, getActiveWorksheet(){return {name:sheets[0].name,load(){}};}},
-      load() {}
+      worksheets: {items: sheets, load() {}, getActiveWorksheet() { return {name: active, load() {}}; }},
+      ...(at(api) >= 9 ? {use1904DateSystem: date1904, load() {}} : {})   // an older host has no such property to load
     },
     sync: async () => {}
   });
-  return readWorkbook(normalizeGrids);
+  return importWorkbook(await readWorkbook(), async grids => {
+    const read = normalizeGrids(grids, {leaveOut: true});
+    return JSON.parse(JSON.stringify({sheets: read, leftOut: read.leftOut}));   // from the worker's realm, as a message is
+  });
 }
 
 const visible = sheet('Orders', 'Visible', [
@@ -85,7 +89,8 @@ const visible = sheet('Orders', 'Visible', [
 const hidden = sheet('Hidden', 'Hidden', [['secret'], ['not included']]);
 const empty = sheet('Blank', 'Visible', [[''], ['']]);
 const result = await runWorkbook([visible, hidden, empty]);
-assert.equal(result.name, 'Book1');
+assert.equal(result.active, 'Orders');
+assert.deepEqual(result.leftOut, [], 'a hidden tab and one without values are not tabs left out');
 assert.equal(result.tables.length, 1);
 assert.equal(result.tables[0].name, 'Orders');
 assert.equal(result.tables[0].source.kind, 'excel');
@@ -100,7 +105,7 @@ const dateEpoch = await runWorkbook([sheet('Dates', 'Visible', [
 assert.equal(dateEpoch.tables[0].data, 'date\n2024-01-01');
 const date1904Epoch = await runWorkbook([sheet('Dates', 'Visible', [
   ['date'], [{value: 0, format: 'yyyy-mm-dd'}]
-])], 'Book1904', true);
+])], {date1904: true});
 assert.equal(date1904Epoch.tables[0].data, 'date\n1904-01-01');
 
 const elapsedDuration = await runWorkbook([sheet('Durations', 'Visible', [
@@ -143,7 +148,7 @@ assert.match(errors.tables[0].data, /#DIV\/0!/);
 // two lines ("Order" over "ID") is read whole, as lib/workbook-import.js reads every line of a header (2026-11-30).
 const grouped = await runWorkbook([sheet('Grouped', 'Visible', [
   ['Order', 'Amounts', ''], ['ID', 'Net', 'Tax'], [1, 10, 2]
-], {merges: [[0, 1, 1, 2]]})], 'Grouped', false, true);
+], {merges: [[0, 1, 1, 2]]})], {api: '1.13'});
 assert.match(grouped.tables[0].data, /^"?Order ID"?,Amounts Net,Amounts Tax\n1,10,2$/);
 
 // Hosts with ExcelApi 1.9 send each label cell's indent: "Mountain" indented under "West" is read as standing under
@@ -151,40 +156,78 @@ assert.match(grouped.tables[0].data, /^"?Order ID"?,Amounts Net,Amounts Tax\n1,1
 // host without 1.9 sends none.
 const areas = [['Area', 'Homes'], ['West', 27.7], ['Mountain', 9.2], ['Mountain North', 4.6], ['Pacific', 18.5], ['South', 46.8]];
 const areaIndents = [[2, 0, 1], [3, 0, 2], [4, 0, 1], [1, 1, 2, 'Right']];
-const indentedAreas = await runWorkbook([sheet('Areas', 'Visible', areas, {indents: areaIndents})], 'Areas', false, false, true);
-assert.deepEqual(JSON.parse(JSON.stringify(indentedAreas.tables[0].import.indentLevels)), [[1, 1, 1], [2, 2, 1], [3, 1, 1]]);
-const olderHost = await runWorkbook([sheet('Areas', 'Visible', areas, {indents: areaIndents})], 'Areas');
+const indentedAreas = await runWorkbook([sheet('Areas', 'Visible', areas, {indents: areaIndents})]);
+assert.deepEqual(indentedAreas.tables[0].import.indentLevels, [[1, 1, 1], [2, 2, 1], [3, 1, 1]]);
+const olderHost = await runWorkbook([sheet('Areas', 'Visible', areas, {indents: areaIndents})], {api: '1.2'});
 assert.equal(olderHost.tables[0].import.indentLevels, undefined);
 assert.equal(olderHost.tables[0].data, indentedAreas.tables[0].data);
 
 // The upload's worksheet limits hold per tab before any cell is read: two 6,000-row tabs are read, as their
-// uploaded .xlsx would be; a tab past 1,000 columns is refused by name. A tab's rows have no limit of their own
-// (2026-12-16): a 60,000-row tab is read whole, and the workbook's cells refuse what the rows did.
+// uploaded .xlsx would be; a tab past 1,000 columns is left out by name and the others are read. A tab's rows have no
+// limit of their own (2026-12-16): a 60,000-row tab is read whole, and the workbook's cells leave out what the rows did.
 const rows = count => [['id', 'amount']].concat(Array.from({length: count}, (_, i) => [i + 1, 1]));
 const pair = await runWorkbook([sheet('A', 'Visible', rows(6000)), sheet('B', 'Visible', rows(6000))]);
-assert.equal(JSON.stringify(pair.tables.map(table => table.import.dataRows)), '[6000,6000]');   // tables from the worker's realm
+assert.deepEqual(pair.tables.map(table => table.import.dataRows), [6000, 6000]);
 const long = await runWorkbook([sheet('Long', 'Visible', rows(60000))]);
 assert.equal(long.tables[0].import.dataRows, 60000);
 // Every size here is measured against the cells' one definition (lib/upload-limits.js), so the limit moves there alone.
 const CELLS = globalThis.UPLOAD_LIMITS.cells;
 assert.equal(CELLS % 4, 0);
-await assert.rejects(() => runWorkbook([sheet('Longer', 'Visible', [], {rowCount: CELLS / 2 + 2, columnCount: 2})]),
-  /too large to analyze/);
+const past = `it has more than ${CELLS.toLocaleString('en-US')} cells`, small = sheet('Small', 'Visible', [['id', 'amount'], [1, 10]]);
+const read = async (...sheets) => {
+  const {tables, leftOut} = await runWorkbook(sheets);
+  return [tables.map(table => table.name), leftOut];
+};
+assert.deepEqual(await read(sheet('Longer', 'Visible', [], {rowCount: CELLS / 2 + 2, columnCount: 2}), small),
+  [['Small'], [{name: 'Longer', reason: past}]]);
 // One definition of a cell (the eighth outside review, 2026-12-16): the header line is not counted, as the engine and the
 // importer count a tab's cells, so rows of four under it fill the cells exactly (250,000 of them while the cells are
 // 1,000,000) and one row more is past them.
-const exact = await runWorkbook([sheet('Exact', 'Visible', [], {rowCount: CELLS / 4 + 1, columnCount: 4})]).catch(error => error);
-assert(!/too large to analyze/.test(String(exact)), String(exact));
-await assert.rejects(() => runWorkbook([sheet('Past', 'Visible', [], {rowCount: CELLS / 4 + 2, columnCount: 4})]),
-  /too large to analyze/);
-await assert.rejects(() => runWorkbook([sheet('Wider', 'Visible', [], {rowCount: 2, columnCount: 1001})]),
-  /^Error: Sheet "Wider": each worksheet may contain at most 1,000 columns$/);
+assert.deepEqual((await read(sheet('Exact', 'Visible', [], {rowCount: CELLS / 4 + 1, columnCount: 4})))[1], []);
+assert.deepEqual((await read(sheet('Past', 'Visible', [], {rowCount: CELLS / 4 + 2, columnCount: 4})))[1], [{name: 'Past', reason: past}]);
+assert.deepEqual(await read(sheet('Wider', 'Visible', [], {rowCount: 2, columnCount: 1001}), small),
+  [['Small'], [{name: 'Wider', reason: 'it has more than 1,000 columns'}]]);
 const tooManyCells = [['id', ...Array.from({length: 255}, (_, i) => `c${i}`)]]
   .concat(Array.from({length: Math.ceil(CELLS * 1.024 / 256)}, (_, i) => [i + 1, ...Array(255).fill(1)]));
-await assert.rejects(() => runWorkbook([sheet('Wide', 'Visible', tooManyCells)]),
-  /too large to analyze/);
-await assert.rejects(() => runWorkbook([sheet('No data', 'Visible', [['header']])]),
-  /no visible table/);
+assert.deepEqual(await read(sheet('Wide', 'Visible', tooManyCells)), [[], [{name: 'Wide', reason: past}]]);
+assert.deepEqual(await read(sheet('No data', 'Visible', [['header']])), [[], []]);
+
+// One read holds eight tabs and the workbook's cells: the tab in view is chosen first, and the tables stand in the
+// workbook's order whichever tab is in view, so that looking at another tab is no change of the workbook. Until
+// 2026-12-24 a ninth tab refused the whole workbook.
+{
+  const nine = Array.from({length: 9}, (_, i) => sheet(`T${i + 1}`, 'Visible', [['id', 'amount'], [i + 1, 10]]));
+  const seen = async active => {
+    const {tables, leftOut} = await runWorkbook(nine, {active});
+    return [tables.map(table => table.name).join(), leftOut];
+  };
+  assert.deepEqual(await seen('T1'), ['T1,T2,T3,T4,T5,T6,T7,T8', [{name: 'T9', reason: 'one read holds 8 tabs'}]]);
+  assert.deepEqual(await seen('T9'), ['T1,T2,T3,T4,T5,T6,T7,T9', [{name: 'T8', reason: 'one read holds 8 tabs'}]]);
+  const half = name => sheet(name, 'Visible', [], {rowCount: CELLS / 4 + 2, columnCount: 2});
+  assert.deepEqual((await read(half('First'), half('Second')))[1],
+    [{name: 'Second', reason: `one read holds ${CELLS.toLocaleString('en-US')} cells`}]);
+}
+
+// A cell being edited: Excel refuses the read, which is asked for once more as one that waits for the cell, and the pane
+// is told while it waits. Any other failure is the read's own.
+{
+  await runWorkbook([visible]);
+  const run = globalThis.Excel.run, told = [], asked = [];
+  onCellEdit(waits => told.push(waits));
+  globalThis.Excel.run = async (options, batch) => {
+    asked.push(typeof options === 'function' ? null : options);
+    if (typeof options === 'function') throw Object.assign(new Error('cell-editing mode'), {code: 'InvalidOperationInCellEditMode'});
+    return run(batch);
+  };
+  assert.deepEqual((await Promise.all([readWorkbookSchema(), readWorkbook()])).map(found => found.active || found.active_sheet), ['Orders', 'Orders']);
+  assert.deepEqual(asked, [null, null, {delayForCellEdit: true}, {delayForCellEdit: true}]);
+  assert.deepEqual(told, [true, false], 'told once for both reads, and again when neither waits');
+  await assert.rejects(readActiveSheet(), /cell-editing mode/);          // a question does not wait for the tab in view
+  globalThis.Excel.run = async () => { throw new Error('The workbook is protected.'); };
+  await assert.rejects(readWorkbook(), /The workbook is protected\./);
+  assert.equal(told.length, 2);
+  onCellEdit(() => {});
+}
 
 await runWorkbook([visible,hidden]);
 const metadata=await readWorkbookSchema();
@@ -198,7 +241,6 @@ assert.deepEqual(metadata.sheets[0].columns,['id','customer','company','date','p
 assert(!JSON.stringify(metadata).includes('A, Inc'));
 await runWorkbook([sheet('Duplicate','Visible',[['Amount','Amount'],[1,2]])]);
 assert.deepEqual((await readWorkbookSchema()).sheets[0].columns,[], 'uncertain headers retain sheet metadata for the normalized merge');
-assert.deepEqual(result.sheetNames,['Orders','Hidden','Blank']);
 const {merge,header}=createRequire(import.meta.url)('../public/lib/sidebar-suggestions.js');
 const raw={sheets:[{name:'Orders',columns:[]},{name:'Hidden',columns:['secret']}],scope:['Orders'],active_sheet:'Orders'};
 assert.equal(merge(raw,[]),null,'unknown in-scope headers wait without dropping metadata');
@@ -248,4 +290,4 @@ for (const kind of ['escapes', 'multibyte']) {
   await assert.rejects(host.syncRequest(doubled), /larger than one upload holds \(30 MB\)/);
   assert.equal(globalThis.UPLOAD_LIMITS.syncBytes, limit, 'gzip raises no limit before Cloud Run measures it');
 }
-console.log('Excel workbook reader and shared metadata: 41 checks passed');
+console.log('Excel workbook reader and shared metadata: passed');

@@ -5,44 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Prereasoner</title>
+  <link rel="stylesheet" href="../../lib/conversation.css">
+  <link rel="stylesheet" href="../../lib/side-panel.css">
   <link rel="stylesheet" href="taskpane.css">
-  <link rel="stylesheet" href="../../lib/conversation.css?v=6">
-  <link rel="stylesheet" href="../../lib/sidebar-suggestions.css">
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
-  <script src="../../lib/number-format.js?v=1"></script>
   <script src="../../lib/result-wire.js?v=1"></script>
   <script src="../../lib/sidebar-suggestions.js"></script>
-  <script src="../../lib/turn-renderer.js?v=11"></script>
+  <script src="../../lib/turn-renderer.js?v=13"></script>
+  <script src="../../lib/side-panel.js"></script>
   <script type="module" src="taskpane.js"></script>
 </head>
-<body>
-  <main id="app" aria-live="polite">
-    <header class="topline">
-      <div class="workbook"><span id="sheetCount">Excel workbook</span><span id="dataState" class="data-state"></span></div>
-      <nav class="topline-actions" aria-label="Conversation actions">
-        <button id="previousChats" class="quiet" type="button" hidden>Previous conversations</button>
-        <button id="newChat" class="quiet" type="button" hidden>New chat</button>
-      </nav>
-    </header>
-    <section id="notice" class="notice" hidden></section>
-    <section id="authPanel" class="auth-panel" aria-labelledby="authTitle" hidden>
-      <h2 id="authTitle">Sign in to Prereasoner</h2>
-      <p>Continue with Microsoft to ask questions and reopen your saved analyses.</p>
+<!-- What the pane shows (taskpane.js show): the chat, the list the ribbon's "Previous conversations" opens, or the sign-in. -->
+<body data-view="chat">
+  <header class="topline" id="topline" hidden>
+    <button class="new-chat" id="newConversation" type="button" disabled><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10"/></svg>New chat</button>
+    <button class="sync-status" id="syncStatus" type="button" title="Sync now" hidden><span></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M11 6a5 5 0 1 1-1.5-3.6M11 1v2.5H8.5"/></svg></button>
+  </header>
+  <header class="topline" id="historyTop">
+    <h1 id="historyTitle">Previous conversations</h1>
+    <button id="askQuestion" type="button">Ask a question</button>
+  </header>
+  <main class="panel-scroll" id="scroll">
+    <section id="authPanel" class="auth-panel" aria-labelledby="authTitle">
+      <h1 id="authTitle">Sign in to Prereasoner</h1>
+      <p>Ask questions about your workbook and reopen your earlier conversations.</p>
       <button id="signInMicrosoft" class="auth-button" type="button">Continue with Microsoft</button>
-      <p id="authError" class="error" role="alert" hidden></p>
+      <p id="authStatus" role="alert" hidden></p>
     </section>
-    <section id="thread" class="thread" aria-label="Conversation"></section>
+    <section id="history" aria-labelledby="historyTitle">
+      <div id="historyList"></div>
+      <button id="loadMore" class="turn-action" type="button" hidden>Load older conversations</button>
+    </section>
     <section id="suggestions" hidden></section>
-    <section id="history" class="history" aria-label="Previous conversations" hidden>
-      <h1>Previous conversations</h1>
-      <div id="historyList" class="history-list"></div>
-      <button id="loadMore" class="quiet load-more" type="button" hidden>Load older conversations</button>
-    </section>
-    <form id="composer" class="composer">
-      <label class="sr-only" for="question">Ask a question about this workbook</label>
-      <textarea id="question" rows="1" placeholder="Ask a question about this workbook…" maxlength="20000"></textarea>
-      <button id="send" type="submit" aria-label="Send question" disabled>↑</button>
-    </form>
+    <div id="thread" class="thread" aria-live="polite"><div class="loading" role="status"><div class="statusline"><span class="spin"></span><span>Opening Prereasoner…</span></div></div></div>
   </main>
+  <form class="composer" id="composer">
+    <label class="sr-only" for="question">Ask about this workbook</label>
+    <textarea id="question" placeholder="Ask about this workbook…" rows="1"></textarea>
+    <button class="composer-send" id="send" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+  </form>
 </body>
 </html>

@@ -735,7 +735,7 @@ async def _run_turn(user_message: str, tables: list[dict], history: list[dict], 
     # implementation of the engine contract, not two.
     async with (
         AsyncGeminiClient(model=model, project=project, location=location) as client,
-        httpx.AsyncClient(timeout=engine_client.DEFAULT_TIMEOUT) as http,
+        httpx.AsyncClient(timeout=engine_client.DEFAULT_TIMEOUT, transport=engine_client.engine_transport()) as http,
     ):
         if source_hash:
             tables = await engine_client.call_conversation_source(

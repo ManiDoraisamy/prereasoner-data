@@ -12,6 +12,8 @@ const {STATE_COOKIE} = require('./server.js');
 const test = base.extend({
   context: async ({context, baseURL}, use) => {
     await context.addCookies([{name: STATE_COOKIE, value: randomUUID(), url: baseURL}]);
+    // The pages' fonts are Google's: a run stood still for its slow answer (2026-12-24), so no test waits for it.
+    await context.route('https://fonts.googleapis.com/**', route => route.fulfill({contentType: 'text/css', body: ''}));
     await use(context);
   },
 });

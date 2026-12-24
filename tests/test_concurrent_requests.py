@@ -367,8 +367,8 @@ def test_the_firebase_app_is_initialized_once_under_concurrent_requests():
 
 
 def test_a_question_reads_the_tab_in_view_and_a_failed_decisions_call_is_retryable():
-    """The request's active sheet reaches the reasoner as the table it names (a canonical table name), which the own-data
-    path's records name as the tab in view; and a Decisions call that fails (engine.llm.LLMUnavailable) answers a
+    """The request's active sheet reaches the reasoner as the table it names (table_in_view), which the own-data path's
+    records name as the tab in view, a tab named in no Latin letter too; and a Decisions call that fails (engine.llm.LLMUnavailable) answers a
     retryable 503, never a 500 and never an answer from a reading the API did not make."""
     import urllib.error
     import urllib.request
@@ -415,11 +415,16 @@ def test_a_question_reads_the_tab_in_view_and_a_failed_decisions_call_is_retryab
         ):
             answered = ask("total amount", "job_view", active_sheet="Sales 2024")
             plain = ask("total amount", "job_plain")
+            tabs = [{"name": tab, "data": "id,amount\n1,2\n", "import": {
+                "sourceSheet": tab, "sourceRange": "A1:B2", "sourceRows": {"encoding": "ranges", "count": 1, "ranges": [[0, 2, 1]]},
+                "columnBindings": [{"name": "id", "column": "A"}, {"name": "amount", "column": "B"}]}} for tab in ("売上", "顧客")]
+            named = ask("total amount", "job_named", tables=tabs, active_sheet="顧客")
             down = ask("down", "job_down")
     finally:
         httpd.shutdown()
     assert answered[0] == 200 and seen[0] == "sales_2024", (answered, seen)
     assert plain[0] == 200 and seen[1] is None, (plain, seen)
+    assert named[0] == 200 and seen[2] == "t1", (named, seen)
     assert down[0] == 503 and down[1].get("retryable") is True, down
     print("  PASS  the tab in view reaches the reasoner; a failed Decisions call is a retryable 503")
 

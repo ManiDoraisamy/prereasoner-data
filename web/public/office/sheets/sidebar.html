@@ -2,35 +2,33 @@
 <html>
   <head>
     <base target="_top">
+    <!-- No version in these three addresses: the add-on's own page (sheets-addon/Sidebar.html) links the same ones, and
+         boot.js loads none twice. Hosting serves every stylesheet with no-cache. -->
+    <link rel="stylesheet" href="https://chat.prereasoner.com/lib/conversation.css">
+    <link rel="stylesheet" href="https://chat.prereasoner.com/lib/side-panel.css">
     <link rel="stylesheet" href="https://chat.prereasoner.com/office/sheets/sidebar.css">
-    <link rel="stylesheet" href="https://chat.prereasoner.com/lib/conversation.css?v=6">
-    <link rel="stylesheet" href="https://chat.prereasoner.com/lib/sidebar-suggestions.css">
   </head>
   <body>
-    <div class="sidebar branding-below" id="scroll">
-      <div class="topline" id="topline" hidden>
-        <button class="new-chat" id="newConversation" type="button" disabled>+ New chat</button>
-        <button class="sync-status" id="syncStatus" type="button" title="Sync now" hidden></button>
-      </div>
-      <div id="thread" aria-live="polite"><div class="loading" role="status"><div class="statusline"><span class="spin"></span><span>Opening Prereasoner…</span></div></div></div>
+    <header class="topline" id="topline" hidden>
+      <button class="new-chat" id="newConversation" type="button" disabled><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10"/></svg>New chat</button>
+      <button class="sync-status" id="syncStatus" type="button" title="Sync now" hidden><span></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M11 6a5 5 0 1 1-1.5-3.6M11 1v2.5H8.5"/></svg></button>
+    </header>
+    <main class="panel-scroll" id="scroll">
       <section id="suggestions" hidden></section>
-    </div>
+      <div id="thread" class="thread" aria-live="polite"><div class="loading" role="status"><div class="statusline"><span class="spin"></span><span>Opening Prereasoner…</span></div></div></div>
+    </main>
+    <form class="composer" id="composer">
+      <label class="sr-only" for="question">Ask about this spreadsheet</label>
+      <textarea id="question" placeholder="Ask about this spreadsheet…" rows="1"></textarea>
+      <button class="composer-send" id="send" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+    </form>
 
-    <div class="sidebar bottom">
-      <form class="composer" id="composer">
-        <label class="sr-only" for="question">Ask about this spreadsheet</label>
-        <textarea id="question" placeholder="Ask about this spreadsheet…" rows="1"></textarea>
-        <button id="send" type="submit" aria-label="Send" aria-busy="false" disabled>
-          <svg class="send-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-          <span class="send-busy spin" aria-hidden="true"></span>
-        </button>
-      </form>
-    </div>
-
-    <!-- The web rail's shared component and the web upload importer, from chat.prereasoner.com. -->
+    <!-- The web rail's shared component, the panel the Excel task pane shares, and the web upload importer, from
+         chat.prereasoner.com. -->
     <script src="https://chat.prereasoner.com/lib/result-wire.js?v=1"></script>
     <script src="https://chat.prereasoner.com/lib/sidebar-suggestions.js"></script>
-    <script src="https://chat.prereasoner.com/lib/turn-renderer.js?v=11"></script>
+    <script src="https://chat.prereasoner.com/lib/turn-renderer.js?v=13"></script>
+    <script src="https://chat.prereasoner.com/lib/side-panel.js"></script>
     <script src="https://chat.prereasoner.com/vendor/xlsx-0.20.3.full.min.js"></script>
     <script src="https://chat.prereasoner.com/lib/upload-limits.js"></script>
     <script src="https://chat.prereasoner.com/lib/number-format.js"></script>

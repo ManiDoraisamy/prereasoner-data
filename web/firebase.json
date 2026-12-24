@@ -21,14 +21,16 @@
         "run": { "serviceId": "prereasoner-api", "region": "us-central1" }
       },
       { "source": "/reason/**", "destination": "/reason.html" },
-      { "source": "/knowledge/**", "destination": "/knowledge.html" },
       { "source": "/sheets", "destination": "/index.html" },
       { "source": "/excel", "destination": "/index.html" },
       { "source": "/csv", "destination": "/index.html" }
     ],
     "redirects": [
-      { "source": "/world", "destination": "/knowledge", "type": 301 },
-      { "source": "/world/**", "destination": "/knowledge", "type": 301 },
+      { "source": "/world", "destination": "/", "type": 301 },
+      { "source": "/world/**", "destination": "/", "type": 301 },
+      { "source": "/knowledge", "destination": "/", "type": 301 },
+      { "source": "/knowledge/**", "destination": "/", "type": 301 },
+      { "source": "/chatui", "destination": "/", "type": 301 },
       { "source": "/sheet", "destination": "/sheets", "type": 301 },
       { "source": "/CSV", "destination": "/csv", "type": 301 }
     ],

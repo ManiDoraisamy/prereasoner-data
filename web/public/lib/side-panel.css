@@ -1,0 +1,45 @@
+/* The frame both add-on panels share, the Google Sheets sidebar and the Excel task pane: a header, the chat that scrolls
+   under it, the starter questions, what the panel says while it reads the sheet, and the question box at the foot. The
+   turns and the question box are conversation.css; a host's own stylesheet holds its typeface and what only it has.
+   Everything stands on one left edge and one right edge (owner, 2026-12-24: the margins and gaps did not line up). */
+html,body{height:100%}
+body{display:flex;flex-direction:column;box-sizing:border-box;margin:0;overflow:hidden;color:var(--pr-ink);font-size:14px;line-height:1.5}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* The header, once a chat exists: New chat, and when the sheet was last read (a click reads it again) */
+.topline{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.topline button{display:inline-flex;align-items:center;gap:6px;min-width:0;height:24px;margin:0;padding:0;border:0;border-radius:4px;background:none;color:var(--pr-soft);font:inherit;font-size:13px;line-height:24px;white-space:nowrap;cursor:pointer}
+.topline button:hover:not(:disabled){color:var(--pr-accent)}
+.topline button:disabled{cursor:default}
+.topline svg{flex:none;width:12px;height:12px;fill:none;stroke:currentcolor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.new-chat:disabled{opacity:.6}
+.sync-status[data-state=syncing] svg{animation:turn-spin 1s linear infinite}
+.topline .sync-status[data-state=unsent]{color:var(--pr-bad)}
+
+/* The chat, scrolling between the header and the question box. The bar has its own room beside the words. */
+.panel-scroll{flex:1;min-height:0;padding:0 0 12px;overflow:hidden auto}
+.panel-scroll::-webkit-scrollbar{width:12px}
+.panel-scroll::-webkit-scrollbar-thumb{border:solid transparent;border-width:0 0 0 6px;border-radius:9px 3px 3px 9px/3px;background:color-mix(in srgb,currentcolor 25%,transparent) padding-box}
+.composer{flex:none}
+
+/* The starter questions of an empty chat. The reading status stands under them, so none moves away from a click when the
+   reading ends. */
+.starter-questions{display:flex;flex-direction:column;gap:8px}
+.starter-questions:not([hidden])+.thread:not(:empty){margin-top:16px}
+.starter-question{display:block;box-sizing:border-box;width:100%;min-width:0;height:auto;max-height:none;margin:0;padding:10px 12px;border:1px solid var(--pr-line);border-radius:12px;background:var(--pr-surface);color:var(--pr-ink);font:inherit;font-size:13px;line-height:1.5;text-align:left;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.starter-question:hover{border-color:var(--pr-accent)}
+
+/* Saved chats, each a link to its page: the Sheets add-on's "Previous conversations" window and the Excel pane's */
+.history-item{display:block;padding:10px 0;border-bottom:1px solid var(--pr-line);color:var(--pr-ink);text-decoration:none}
+.history-item:last-of-type{border-bottom:0}
+.history-item:hover{color:var(--pr-accent)}
+.history-question{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.history-time{display:block;margin-top:2px;color:var(--pr-soft);font-size:12px}
+.history-empty{margin:0;color:var(--pr-soft)}
+
+/* What the panel says of the sheet while it is read */
+.loading-hint{margin:2px 0 0 22px;color:var(--pr-soft);font-size:12px}
+
+.topline button:focus-visible,.starter-question:focus-visible,.history-item:focus-visible{outline:2px solid var(--pr-accent);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.sync-status[data-state=syncing] svg{animation:turn-fade 1.2s ease-in-out infinite alternate}}

@@ -32,7 +32,7 @@ import httpx
 from engine import config, dataset_attestation, llm
 from engine.numeric import json_dumps
 from engine.request_limits import (
-    JSONBodyError, RequestGate, body_encoding, cors_headers, parse_content_length, read_json_object,
+    JSONBodyError, RequestBody, RequestGate, body_encoding, cors_headers, parse_content_length, read_json_object,
 )
 from mcp_server import engine_client
 from orchestrator import openai_api
@@ -42,8 +42,8 @@ from engine.trace import drain_request
 
 WEB_ROOT = Path(config.__file__).resolve().parent.parent / "web" / "public"
 MAX_BODY = MAX_REQUEST_BYTES
-# A turn: the engine's longest reply and the model's rounds around it, within the chat service's 300 s request
-# timeout (infra/orchestrator.tf).
+# A turn: the engine's longest reply and the model's rounds around it, within the chat service's request timeout
+# (infra/orchestrator.tf).
 CHAT_TIMEOUT_SECONDS = engine_client.DEFAULT_TIMEOUT + 40
 CHAT_GATE = RequestGate(requests=10, window_seconds=60, in_flight=8)
 # The in-flight bound is per process across all users: one let a second user's sidebar open fail
@@ -97,6 +97,8 @@ _MIME = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=u
 
 
 class H(BaseHTTPRequestHandler):
+    request_body = None                                  # a POST's body (RequestBody), from do_POST on
+
     def log_message(self, *a):  # quiet
         pass
 
@@ -106,6 +108,8 @@ class H(BaseHTTPRequestHandler):
 
     def _send(self, code, body, ctype="application/json", retry_after=None):
         drain_request()                                  # the turn's queued trace writes, the final reply included, first
+        if self.request_body is not None:
+            self.request_body.discard()                  # a refusal sent over an unread body is lost with its connection
         b = body if isinstance(body, bytes) else body.encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", ctype)
@@ -123,7 +127,7 @@ class H(BaseHTTPRequestHandler):
     def _read_json(self):
         try:
             body_encoding(self.headers)                   # an encoded body is the sheets upload's alone (_proxy_api)
-            return read_json_object(self.rfile, self.headers.get("Content-Length"), MAX_BODY)
+            return read_json_object(self.request_body, self.headers.get("Content-Length"), MAX_BODY)
         except JSONBodyError as exc:
             self._send(exc.status_code, json_dumps({"error": str(exc)}))
             return None
@@ -164,6 +168,7 @@ class H(BaseHTTPRequestHandler):
             self._static(path)
 
     def do_POST(self):
+        self.request_body = RequestBody(self.rfile, self.headers.get("Content-Length"))
         path = self.path.split("?", 1)[0]
         if path.rstrip("/") == "/chat/suggestions":
             self._suggestions()
@@ -190,7 +195,7 @@ class H(BaseHTTPRequestHandler):
                 self._send(401, json_dumps({"error": "sign in required"})); return
             try:
                 body_encoding(self.headers)
-                body = read_json_object(self.rfile, self.headers.get("Content-Length"), 512 * 1024)
+                body = read_json_object(self.request_body, self.headers.get("Content-Length"), 512 * 1024)
                 schema = validate_schema(body)
             except JSONBodyError as exc:
                 self._send(exc.status_code, json_dumps({"error": str(exc)})); return
@@ -358,7 +363,7 @@ class H(BaseHTTPRequestHandler):
                 self._api_error(503, "the model is unavailable; try again shortly", "server_error"); return
             try:
                 body_encoding(self.headers)
-                body = read_json_object(self.rfile, self.headers.get("Content-Length"), MAX_BODY)
+                body = read_json_object(self.request_body, self.headers.get("Content-Length"), MAX_BODY)
             except JSONBodyError as exc:
                 self._api_error(exc.status_code, str(exc)); return
             try:
@@ -457,7 +462,7 @@ class H(BaseHTTPRequestHandler):
                     n = parse_content_length(self.headers.get("Content-Length"), MAX_BODY)
                 except JSONBodyError as exc:
                     self._send(exc.status_code, json_dumps({"error": str(exc)})); return
-                body = self.rfile.read(n) if n else None
+                body = self.request_body.read(n) if n else None
                 headers["content-type"] = self.headers.get("content-type", "application/json")
                 if encoding:
                     headers["content-encoding"] = encoding

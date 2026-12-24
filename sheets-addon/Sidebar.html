@@ -1,6 +1,10 @@
-<!doctype html><html><head><base target="_top"><meta charset="utf-8"></head><body>
-<p id="bootStatus" role="status">Loading Prereasoner…</p>
-<label for="question">Ask about this spreadsheet</label><textarea id="question" placeholder="Ask about this spreadsheet…"></textarea>
+<!doctype html><html><head><base target="_top"><meta charset="utf-8">
+<link rel="stylesheet" href="https://chat.prereasoner.com/lib/conversation.css">
+<link rel="stylesheet" href="https://chat.prereasoner.com/lib/side-panel.css">
+<link rel="stylesheet" href="https://chat.prereasoner.com/office/sheets/sidebar.css">
+</head><body>
+<main class="panel-scroll"><div class="loading" role="status"><div class="statusline"><span class="spin"></span><span>Opening Prereasoner…</span></div></div></main>
+<form class="composer" onsubmit="return false"><label class="sr-only" for="question">Ask about this spreadsheet</label><textarea id="question" rows="1" placeholder="Ask about this spreadsheet…"></textarea></form>
 <script>window.PrereasonerShell = {reasonBase: <?!= reasonBase ?>}; window.PrereasonerShell.page = "sidebar";</script>
-<script src="https://chat.prereasoner.com/office/sheets/boot.js" onerror="document.getElementById('bootStatus').textContent='Prereasoner could not load. Close and reopen the sidebar to retry.'"></script>
+<script src="https://chat.prereasoner.com/office/sheets/boot.js" onerror="document.querySelector('.loading').textContent='Prereasoner could not load. Close and reopen the sidebar to try again.'"></script>
 </body></html>

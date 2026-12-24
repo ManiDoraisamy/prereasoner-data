@@ -5,6 +5,64 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A question ends with its answer or its reason, in the name of the account that asked it (2026-12-24)
+
+**Decision.**
+
+- **A connection that died is noticed.** The client of the engine turns on TCP keepalive (`mcp_server/engine_client.py`
+  `engine_transport`). A reply lost on a dead connection ends as a transport error about a minute later, and the
+  question is asked once more under its jobId, which the engine answers with the response it had finished. A question
+  still being computed is not cut short: the engine's end of the connection answers the probes meanwhile.
+- **A refusal outlives its upload.** Both services read what is left of a request's body before they answer it
+  (`engine/request_limits.py` `RequestBody`).
+- **A request cut while its turn runs on has not failed.** The Sheets sidebar takes the answer, or the reason there is
+  none, from the turn's live trace, as the Excel pane and the web app do (`office/sheets/sidebar.js` `send`).
+- **A page asks in the name of the account it opened under.** It gets a token only while that account is the one signed
+  in, and a tab opened again under another account forgets the chat it held (`firebase-init.js` `ensureToken`,
+  `workbook-conversations.js` `ownChat`).
+
+**Why.** On 2026-12-22 a question the engine had answered in 140 s was waited on for 58 minutes more, the client's whole
+time limit: the connection had died without a word, and Cloud Run leaves keepalive off unless a socket asks for it
+(docs.cloud.google.com/run/docs/troubleshooting). With the network cut under a waiting question on Linux, the client
+with keepalive had the answer after 63 s, and the one without it none at its whole limit of 200 s. A service that answers
+before it has read the body closes the connection with bytes unread, which resets it: an 8 MB sheet sent on a sign-in
+that had run out got an empty 502 or 503, through Hosting too, and an API request of 12 KB with a mistyped key an empty
+502 two times in three; the same requests, read first, get their 401. Firebase shares one sign-in between a browser's
+tabs: after a second person signed in, a tab open since before asked with that person's token, and reloaded it showed
+them the first person's chat.
+
+## One panel for both add-ons, one thread for every screen, and what the screens no longer carry (2026-12-24)
+
+The owner's order, over a screenshot of the Sheets sidebar with its uneven margins marked: "Find all bugs and UX issues
+(make it simpler/minimal/aesthetically placent with proper spacing) across the board". What it settled:
+
+- **One panel.** The Sheets sidebar and the Excel task pane were two programs for one chat, so a defect fixed in one
+  stayed in the other. The chat, the sheet read, stored and asked about, the header, the starters, the question box and
+  their look are `web/public/lib/side-panel.js` and `side-panel.css`. A host gives it how its sheet is read and how its
+  services are reached (`office/sheets/sidebar.js`, `office/excel/taskpane.js`), nothing else. `turn-renderer.js` and
+  `conversation.css` draw a turn, its steps, its mark and its failure in both add-ons and the web app, and redraw a
+  chat in place (`createThread`): what the person opened stays open and the chat stays where they scrolled it.
+- **A failure is no answer.** A question whose engine call failed is drawn as a failure with its reason, as the server
+  keeps it, not as an answer until the next reload. Try again asks it under the same turn key, so the chat holds the
+  question once, and it is not offered where the same words cannot help (`askAgainAction`).
+- **A workbook is never refused for its tab names.** An identifier keeps a name's Latin letters and digits, so two tabs
+  that keep the same ones ("2024 売上" and "2024 顧客") were refused as one name. Each now has its own, by the names
+  alone (`request_validation.canonical_table_names`), and the tab in view is found among the request's tables
+  (`table_in_view`), where a name with no Latin letter had pointed at the first table. The evaluators call the same two.
+  Tabs whose names keep nothing are `t0`, `t1`... by their names, where the order sent decided before: in a sidebar chat
+  begun before this, a currency stated for one such tab can stand on another that has the same column.
+- **An edited sheet keeps its title lines and indents.** Adding or deleting a row in the app dropped the sheet's whole
+  import record, because its line-by-line map no longer fits. The titles and indents are kept, moved with their rows,
+  and the record may come without the map (`validate_import_metadata`).
+- **Pages show their text before their typeface.** Six pages waited, blank, for Google's fonts; the fonts now load
+  beside the page.
+
+Removed: `knowledge.html` and `chatui.html`, which no page linked, and `lib/table-render.js`, which only `chatui.html`
+loaded (Hosting sends their addresses home); the sidebar's path for scripts published before `uploadOnce` (the entry of
+2026-10-05); the two add-ons' own copies of the thread and its styles. A chat the Excel pane saved in its first format
+(two in production, the last written 2026-11-22, each expiring after 90 days) opens on the turns the server keeps, so
+no conversion was written.
+
 ## Where both choices decide, the likelier answer is served (2026-12-24)
 
 **Decision.** Where the stock choice and the late choice both decide (each answer ANSWERED), the late answer is
@@ -6151,7 +6209,8 @@ the sheet read), and sent them again with every later one. The branch waited thr
   `uploadOnce: true`. With an older script it restores and asks with the cells, as that script expects.
   This compatibility path serves one consumer, the published v30 script. Remove the old branch of
   `sidebar.js:submit`/`restore` once the Marketplace serves a script that says `uploadOnce` (the owner
-  publishes it; target 2026-10-12).
+  publishes it; target 2026-10-12). Removed 2026-12-24: every version published since 31 says so, and the script no
+  longer answers a question that carries cells.
 - **Restores without cells.** The new script sends none. The sidebar trusts the conversation's stored hash only
   when it equals the `syncedSourceHash` its saved state recorded with its last upload, so a copy another
   sidebar replaced is uploaded again. The engine still accepts cells from the older script.

@@ -41,11 +41,13 @@ const SS = {
   PENDING_SHEETS: 'pr_pending_sheets',// JSON [{name,data}] — Google Sheets import -> home
   PENDING_Q: 'pr_pending_q',          // the typed prompt preserved across the Sheets picker round-trip
   RETURN_TO: 'pr_return_to',          // home route (/, /sheets, /excel, /csv) the picker returns to
-  HOME_DRAFT: 'pr_home_draft',        // attachments preserved across the sign-in redirect
-  AUTH_ACTION: 'pr_auth_action',      // ask | google-sheets — resumed after redirect
+  HOME_DRAFT: 'pr_home_draft',        // attachments preserved across the sign-in redirect and the Sheets picker
+  AUTH_ACTION: 'pr_auth_action',      // 'ask' — the question goes on after the sign-in redirect
   ENTRY_ROUTE: 'pr_entry_route',      // landing route New chat returns to
+  RUNNING: 'pr_running',              // {cid, key, id, question, failed} of the question being asked (workbook.js resumeTurn)
+  OWNER: 'pr_chat_owner',             // the account whose chat the tab holds (workbook-conversations.js ownChat)
   SOURCE_INFO: 'pr_source_info',      // source hash/kind for the result freshness control
-  UPLOADED: 'pr_uploaded',            // {cid, sourceHash, fingerprint} of the sheets the conversation stores
+  UPLOADED: 'pr_uploaded',            // {cid, sourceHash, fingerprint, names} of the sheets the conversation stores
   EDITS: 'pr_input_edits',            // JSON [{si,name,data}] — the person's input edits not yet recalculated, one a conversation (inputEditsName)
   EDITS_OF: 'pr_input_edits_of'       // "<uid> <conversation id>" of the one record a page from before 2026-12-20 kept under EDITS
 };
@@ -163,33 +165,70 @@ function forgetInputEdits(of){
 // quote left in one closed title="..." and added an event handler (a worksheet's name did, until 2026-12-24).
 function esc(s){return (s==null?'':s+'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
-// Quote-aware CSV parse: "Dominguez, Mcmillan and Donovan" is ONE cell.
-function parseCSV(t){
-  const rows=[];let row=[],cur='',q=false;t=(t||'').replace(/\r/g,'');
+// A text's cells, the engine's own reading (engine/tables.py read_csv): "Dominguez, Mcmillan and Donovan" is ONE cell.
+// A quote opens a cell only where the cell starts: the inch mark of `12" pipe` is the cell's own character. Opened
+// anywhere, it took in every line down to the next one, and the rows shown were not the rows asked about (2026-12-24).
+// The lines that hold nothing are left out; `lines` says which line under the header each row is, those counted.
+function parseCSV(t,mark=','){
+  const rows=[],lines=[];let row=[],cur='',q=false,line=0;t=(t||'').replace(/\r/g,'');
+  const end=()=>{row.push(cur);if(row.some(x=>x.trim()!=='')){rows.push(row);lines.push(line);}line++;row=[];cur='';};
   for(let i=0;i<t.length;i++){const ch=t[i];
     if(q){ if(ch==='"'){ if(t[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=ch; }
-    else if(ch==='"')q=true;
-    else if(ch===','){row.push(cur);cur='';}
-    else if(ch==='\n'){row.push(cur);if(row.some(x=>x.trim()!==''))rows.push(row);row=[];cur='';}
+    else if(ch==='"'&&/^ *$/.test(cur)){q=true;cur='';}
+    else if(ch===mark){row.push(cur);cur='';}
+    else if(ch==='\n')end();
     else cur+=ch;}
-  row.push(cur);if(row.some(x=>x.trim()!==''))rows.push(row);
-  return {cols:(rows[0]||[]).map(s=>s.trim()),rows:rows.slice(1)};}
+  end();
+  return {cols:(rows[0]||[]).map(s=>s.trim()),rows:rows.slice(1),lines:lines.slice(1).map(at=>at-lines[0]-1)};}
+// One cell as a CSV writes it.
+function csvCell(v){ v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
 
-// The SQL table name the server derives from a sheet's file name (for token colouring).
-function slug(n,i){return ((n||'').replace(/\.csv$/i,'').replace(/[^0-9A-Za-z_]+/g,'_').replace(/^_+|_+$/g,'').toLowerCase())||('t'+i);}
+// A file dropped on a page opens in the page's place, and the question and the chat go with it (2026-12-24). A page
+// that takes a drop has taken it before this (index.html).
+if(typeof window!=='undefined'&&typeof window.addEventListener==='function')for(const type of ['dragover','drop'])window.addEventListener(type,event=>{
+  if(event.defaultPrevented||!event.dataTransfer||![...event.dataTransfer.types].includes('Files'))return;
+  event.preventDefault();event.dataTransfer.dropEffect='none';
+});
 
-// Split SQL on whitespace but keep "quoted identifiers" / 'literals' (which may contain spaces).
-function sqlTokens(sql){
-  const toks=[];let cur='',q=null;
-  for(const ch of (sql||'')){ if(q){cur+=ch;if(ch===q)q=null;} else if(ch==='"'||ch==="'"){q=ch;cur+=ch;} else if(/\s/.test(ch)){if(cur){toks.push(cur);cur='';}} else cur+=ch; }
-  if(cur)toks.push(cur);return toks;
+// Google's sign-in code comes with a page's module script (lib/firebase-init.js loads it from gstatic.com). The script
+// says that it runs (signInReady, with the way to sign in), its element that it was blocked (signInBlocked), and a page
+// waits for either no longer than this: every button that needed it did nothing at all, and an opened chat loaded for
+// ever (2026-12-24).
+const SIGN_IN_WAIT_MS=15000;
+let signInReady,signInBlocked;
+const SIGN_IN=new Promise((ready,blocked)=>{signInReady=ready;signInBlocked=()=>blocked(null);});
+SIGN_IN.catch(()=>{});
+function signInCode(){
+  let late;
+  return Promise.race([SIGN_IN,new Promise((_,blocked)=>{late=setTimeout(()=>blocked(null),SIGN_IN_WAIT_MS);})]).finally(()=>clearTimeout(late));
+}
+// Why nobody can be signed in here, in words. No error: the code never came. Firebase names its own errors for programs
+// ("Firebase: Error (auth/network-request-failed).").
+function signInFailure(error){
+  if(!error)return 'Sign-in could not load. Check your connection, or whether an extension blocks it, then reload the page.';
+  if(error.name==='SecurityError')return 'This browser blocks storage for this site, and signing in needs it. Allow it, then reload the page.';
+  if(/network/.test(error.code||''))return 'The sign-in could not be reached. Check your connection, then try again.';
+  return error.code||!error.message?'Sign-in did not complete. Please try again.':error.message;
 }
 
-// Human labels for the engine's view ops (the decomposition breadcrumb).
-const OPLBL={filter:'filter',time_filter:'time filter',having:'having',join:'join',world_join:'world',world_filter:'world filter',group_agg:'aggregate',yoy:'YoY growth',running:'running total',divide:'ratio',share:'share',topn:'top-N',sort:'sort'};
-function oplabel(op){return OPLBL[op]||op;}
+// A button that opens a small menu under it. A choice, a click elsewhere and Escape close it.
+function menuButton(button,menu){
+  const show=on=>{menu.classList.toggle('open',on);button.setAttribute('aria-expanded',on?'true':'false');};
+  button.addEventListener('click',()=>show(!menu.classList.contains('open')));
+  document.addEventListener('click',event=>{if(!button.contains(event.target))show(false);});
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    const inside=menu.contains(document.activeElement);
+    show(false);if(inside)button.focus();
+  });
+}
 
-// UI constants: the transport play/pause icons and the small "reasoning" spinner.
-const PLAY='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 6,20 20,12"/></svg>';
-const PAUSE='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>';
-const SPINNER='<span class=spin></span>';
+// A click beside a dialog closes it. Safari has no closedby: there the press and the release must both be outside, so
+// a text selection that ends beside the dialog leaves it open.
+function lightDismiss(dialog){
+  if('closedBy' in HTMLDialogElement.prototype)return;
+  const outside=e=>{const r=dialog.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;};
+  let pressed=false;
+  dialog.addEventListener('pointerdown',e=>{pressed=outside(e);});
+  dialog.addEventListener('pointerup',e=>{if(pressed&&outside(e))dialog.close();});
+}

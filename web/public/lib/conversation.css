@@ -1,67 +1,140 @@
-/* Shared conversation presentation for the Prereasoner web rail and spreadsheet add-ons.
-   Host pages own their outer layout; this file owns turn, reasoning and answer styling. */
-.turn-pair{margin:0 0 16px;min-width:0}
-.turn{margin:0 0 12px;min-width:0}
-.turn.user{display:flex;justify-content:flex-end}
-.turn .msg{max-width:100%;font:14px/1.5 Inter,Arial,sans-serif;color:#302a3b;background:#f5f3f8;border:1px solid #e2dee8;border-radius:11px;padding:10px 13px;white-space:pre-wrap;word-break:break-word}
-.turn.user .msg{max-width:90%;background:#f1edfa;border-color:#e2d9f5}
-.turn-content{min-width:0;color:#302a3b;font:14px/1.55 Inter,Arial,sans-serif}
-.turn-answer.answer,.answer.convmsg,.convmsg{margin-top:8px;padding:11px 13px;border:1px solid #e7e2ed;border-radius:10px;background:#fff;color:#302a3b;font:14px/1.55 Inter,Arial,sans-serif;overflow-wrap:anywhere}
-.turn-answer a,.answer a,.convmsg a{color:#6040dc}
-.turn-answer code,.answer code,.convmsg code{padding:1px 4px;border-radius:4px;background:#f2eff7;font:12px Consolas,monospace}
-.turn-answer.pending,.answer.pending{color:#6c6577}
-.answer.error{color:#9c2b25;border-color:#efc5c2;background:#fff7f6}
-.turn-reasoning,.reasoning{margin:7px 0 0;min-width:0;color:#655d70}
-.turn-reasoning>summary,.reasoning>summary{display:flex;align-items:center;gap:5px;min-width:0;padding:4px 0;color:#746d7e;font:12px/1.4 Inter,Arial,sans-serif;cursor:pointer;list-style:none}
-.turn-reasoning>summary::-webkit-details-marker,.reasoning>summary::-webkit-details-marker{display:none}
-.reasoning-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 16px;width:16px;height:18px}
-.cotchev{display:inline-block;transition:transform .15s}
-.turn-reasoning[open] .cotchev,.reasoning[open] .cotchev{transform:rotate(90deg)}
-.reasoning-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.reasoning-body{padding:3px 0 5px;color:#554d61}
-.analysis-open{display:inline-block;margin:2px 0 7px 21px;color:#6040dc;text-decoration:none;font-size:12px}
-.analysis-open:hover,.analysis-open:focus-visible{text-decoration:underline}
-.result-open{margin:6px 0 0;font-size:12px}
-.cotask{margin:0 0 7px 21px;padding:5px 8px;border-radius:7px;background:#f7f5fa;color:#655d70;font-size:12px;line-height:1.45}
-.reasontree{display:flex;flex-direction:column;gap:5px}
-.reasonnode{position:relative;min-width:0}
-.branchhead{display:flex;align-items:flex-start;gap:7px;padding:4px 2px;color:#51486b;line-height:1.4}
-.branchmark{width:7px;height:7px;margin-top:6px;border-radius:50%;background:#8f7bf2;box-shadow:0 0 0 3px #f0ecfd;flex:0 0 auto}
-.branchtxt{display:flex;flex-direction:column;min-width:0}
-.branchtxt b{color:#4b4167;font-weight:600}
-.branchq{margin-top:1px;color:#81788e;font-size:12px}
-.reasonchildren{margin-left:8px;padding-left:9px;border-left:1px solid #e2dced}
-.reasonref{margin:3px 0 3px 17px;color:#81788e;font-size:11px}
-.branchsteps{display:flex;flex-direction:column;gap:4px;margin:2px 0 5px 14px}
-.reasontree>.branchsteps{margin-left:0}
-.steplink{display:flex;align-items:flex-start;gap:8px;min-width:0;padding:7px 8px;border:1px solid #e9e5ee;border-radius:8px;background:#fff;color:#302a3b;text-decoration:none;line-height:1.4}
-a.steplink:hover,a.steplink:focus-visible{border-color:#b9a8e8;background:#faf9fd}
-.steplink .idx{display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;width:20px;height:20px;border-radius:6px;background:#8f7bf2;color:#fff;font-size:11px}
-.steplink .stx{flex:1;min-width:0}
-.steplin{display:block;color:#81788e;font-size:11px}
-.stepbackend{align-self:flex-start;flex:0 0 auto;margin-left:2px;padding:1px 5px;border-radius:4px;background:#f1edfc;color:#6756b7;font:700 9px/1.5 Consolas,monospace;white-space:nowrap}
-.result-table-wrap{max-width:100%;overflow:auto}
-.result-table{width:100%;border-collapse:collapse;font-size:12px}
-.result-table th,.result-table td{padding:5px;border:1px solid #e7e2ed;text-align:left}
-.result-table th{background:#f7f5fa}
-/* An answer's mark (turn-renderer.js renderCheck): warned, erred, retried; a click opens its reason and a Retry */
-.turn-check{float:right;margin:-3px -4px 4px 8px;font:13px/1.45 Inter,Arial,sans-serif}
-.turn-check>summary{list-style:none;cursor:pointer;width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:14px;user-select:none}
+/* The conversation as every surface shows it: the web rail, the Google Sheets sidebar and the Excel task pane. This file
+   owns the colors, the turns, the answer and its mark, the reasoning steps, the status line, a failure and the question
+   box; a host page owns its outer layout and its typeface, which the text here inherits. A host that follows the
+   person's dark setting says so (`color-scheme: light dark` on :root), and every color answers with its second value. */
+:root{
+  --pr-ink:light-dark(#1f1b2d,#ebe8f4);
+  --pr-soft:light-dark(#5f5a6b,#b5afc4);
+  --pr-line:light-dark(#d9d5e3,#4b4654);
+  --pr-surface:light-dark(#fff,#2b2833);
+  --pr-bubble:light-dark(#e7e1fc,#3d3560);
+  --pr-accent:light-dark(#5d33fb,#b9a9ff);
+  --pr-on-accent:light-dark(#fff,#1b1233);
+  --pr-good:light-dark(#1b7a35,#8fdba4);
+  --pr-good-soft:light-dark(#dcf1e1,#1f3d29);
+  --pr-warn:light-dark(#8a5000,#fbd071);
+  --pr-warn-soft:light-dark(#fdecc8,#463810);
+  --pr-bad:light-dark(#b3261e,#f5a9a3);
+  --pr-bad-soft:light-dark(#fbe3e1,#4d2422);
+  --pr-on-mark:light-dark(#fff,#17141f);
+  --pr-quiet:color-mix(in srgb,currentcolor 6%,transparent);     /* a panel one step off whatever it lies on */
+}
+
+/* The turns, one after another; each is the question at the right, then what was read, the steps, and the answer */
+.thread{display:flex;flex-direction:column;gap:24px;min-width:0}
+.turn-pair{min-width:0;color:var(--pr-ink);font-size:14px;line-height:1.5}
+.turn{min-width:0}
+.turn.user{display:flex;justify-content:flex-end;margin:0 0 12px}
+.turn .msg{max-width:88%;padding:8px 12px;border-radius:14px;background:var(--pr-bubble);white-space:pre-wrap;overflow-wrap:anywhere}
+.turn-content{min-width:0}
+.cotask{margin:0 0 4px;color:var(--pr-soft);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+
+/* The answer. Its mark sits at the top right, where the first line leaves it room; its reason opens underneath. */
+.turn-answer{position:relative;min-width:0;overflow-wrap:anywhere}
+.turn-answer.marked{min-height:24px}
+.turn-answer.marked::before{content:"";float:right;width:30px;height:24px}
+.turn-answer p{margin:0}
+.turn-answer p+p,.answer-list+p,.answer-table+p{margin-top:8px}
+.turn-answer a{color:var(--pr-accent)}
+.turn-answer code{padding:1px 4px;border-radius:4px;background:var(--pr-quiet);font:12px/1.5 Consolas,Menlo,monospace}
+.answer-list{margin:0;padding:0 0 0 18px}
+.answer-list li{margin:0 0 4px}
+.answer-list li:last-child{margin-bottom:0}
+.answer-table{max-width:100%;overflow-x:auto}
+.answer-table table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}
+.answer-table th,.answer-table td{padding:6px 12px 6px 0;border-bottom:1px solid var(--pr-line);text-align:left;vertical-align:top;overflow-wrap:break-word}
+.answer-table th:last-child,.answer-table td:last-child{padding-right:0}
+.answer-table th{padding-top:0;color:var(--pr-soft);font-size:12px;font-weight:600}
+.answer-table tr:last-child td{border-bottom:0}
+.answer-table .figure{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.answer-table .long{min-width:140px}
+.answer-table .missing{color:var(--pr-soft)}
+
+/* The mark: one of four icons; a click opens its reason (turn-renderer.js renderCheck) */
+.turn-check>summary{position:absolute;top:-1px;right:0;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:13px;line-height:1;cursor:pointer;list-style:none;user-select:none}
 .turn-check>summary::-webkit-details-marker{display:none}
-.check-very_likely_correct>summary{color:#fff;background:#1e8e3e}
-.check-likely_correct>summary{color:#1e7a36;background:#e3f4e7}
-.check-likely_wrong>summary{color:#a86200;background:#fff3dc}
-.check-very_likely_wrong>summary{color:#fff;background:#c5221f}
-.check-retrying>summary{color:#b3261e;background:#fde8e6}
-.checkspin{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:checkspin .8s linear infinite}
-@keyframes checkspin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.checkspin{animation:none}}
-.turn-check[open]{float:none;margin:0 0 8px;padding:8px 10px;border:1px solid #e7e2ed;border-radius:8px;background:#faf9fc}
-.turn-check[open]>summary{margin-bottom:4px}
-.checklevel{margin:0 0 4px;font-weight:600;color:#302a3b}
-.checkreason{margin:0 0 6px;color:#302a3b}
-.checkfirst,.checkfirstbook{margin:0 0 6px;color:#6b6478}
-.checknote{margin:0 0 6px;color:#8a4b00}
-.checksql{margin:0 0 6px;padding:6px 8px;max-height:140px;overflow:auto;white-space:pre-wrap;border-radius:6px;background:#f2eff7;font:12px Consolas,monospace}
-.checkretry{padding:4px 12px;border:1px solid #6040dc;border-radius:6px;background:#6040dc;color:#fff;font:600 12px Inter,Arial,sans-serif;cursor:pointer}
-.checkretry:hover{background:#4c30c0}
+.check-very_likely_correct>summary{color:var(--pr-on-mark);background:var(--pr-good)}
+.check-likely_correct>summary{color:var(--pr-good);background:var(--pr-good-soft)}
+.check-likely_wrong>summary{color:var(--pr-warn);background:var(--pr-warn-soft)}
+.check-very_likely_wrong>summary{color:var(--pr-on-mark);background:var(--pr-bad)}
+.check-retrying>summary{color:var(--pr-bad);background:var(--pr-bad-soft)}
+.checkbody{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--pr-quiet);font-size:13px;line-height:1.5}
+.checkbody>*{margin:0}
+.checkbody>*+*{margin-top:6px}
+.checklevel{font-weight:600}
+.checkfirst,.checkfirstbook{color:var(--pr-soft)}
+.checkfirst>*{margin:0}
+.checkfirst>*+*{margin-top:4px}
+.checknote{color:var(--pr-warn)}
+.checksql{max-height:140px;padding:8px 10px;overflow:auto;border-radius:8px;background:var(--pr-quiet);font:12px/1.5 Consolas,Menlo,monospace;white-space:pre-wrap}
+
+/* What a person can press inside a turn: Retry, Try again, New chat, Recalculate */
+.turn-action{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 14px;border:1px solid var(--pr-line);border-radius:16px;background:var(--pr-surface);color:var(--pr-accent);font-family:inherit;font-size:13px;font-weight:600;line-height:1;cursor:pointer}
+.turn-action:hover{border-color:var(--pr-accent)}
+.turn-action:active{background:var(--pr-bubble)}
+.checkbody>.turn-action{margin-top:10px}
+
+/* A question that got no answer: why, and the way on */
+.turn-failure>.turn-action{margin-top:8px}
+.answer.error{color:var(--pr-bad)}
+
+/* The steps: a closed line above the answer; open, a numbered list */
+.turn-reasoning{margin:0 0 4px;min-width:0;color:var(--pr-soft)}
+.turn-reasoning>summary{display:flex;align-items:center;gap:4px;width:fit-content;max-width:100%;padding:2px 0;border-radius:6px;font-size:12px;line-height:1.5;cursor:pointer;list-style:none}
+.turn-reasoning>summary::-webkit-details-marker{display:none}
+.turn-reasoning>summary:hover{color:var(--pr-ink)}
+.reasoning-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reasoning-toggle{flex:0 0 auto;width:12px;height:12px;fill:none;stroke:currentcolor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.turn-reasoning[open]>summary .reasoning-toggle{transform:rotate(90deg)}
+.reasoning-body{padding:4px 0 12px}
+.analysis-open{display:inline-block;color:var(--pr-accent);font-size:12px;line-height:1.5;text-decoration:none}
+.analysis-open:hover{text-decoration:underline}
+.result-open{margin-top:8px}
+.reasoning-body>.analysis-open{margin-bottom:8px}
+.reasontree{display:flex;flex-direction:column;gap:8px}
+.reasonnode{min-width:0}
+.branchhead{padding:4px 0;font-size:12px;line-height:1.5}
+.branchhead b{display:block;color:var(--pr-ink);font-size:13px;font-weight:600}
+.branchq{display:block}
+.reasonchildren{display:flex;flex-direction:column;gap:8px;margin:4px 0 4px 2px;padding-left:12px;border-left:1px solid var(--pr-line)}
+.reasonref{font-size:12px}
+.branchsteps{display:flex;flex-direction:column}
+.steplink{display:flex;align-items:baseline;gap:8px;width:100%;min-width:0;padding:5px 0;border:0;border-radius:6px;background:none;color:var(--pr-ink);font:inherit;font-size:13px;line-height:1.45;text-align:left;text-decoration:none}
+a.steplink,button.steplink{cursor:pointer}
+a.steplink:hover,button.steplink:hover,.steplink.on{color:var(--pr-accent)}
+.steplink .idx{flex:0 0 auto;min-width:1em;color:var(--pr-soft);font-variant-numeric:tabular-nums}
+.steplink .stx{flex:1;min-width:0;overflow-wrap:anywhere}
+.stepmeta{display:block;color:var(--pr-soft);font-size:12px}
+
+/* What is running now */
+.statusline{display:flex;align-items:flex-start;gap:8px;min-width:0;color:var(--pr-soft);font-size:13px;line-height:20px;overflow-wrap:anywhere}
+.statusline .spin{margin-top:3px}
+.elapsed{font-variant-numeric:tabular-nums}
+.statusline .spin,.checkspin{flex:0 0 auto;box-sizing:border-box;width:14px;height:14px;border:2px solid color-mix(in srgb,currentcolor 25%,transparent);border-top-color:currentcolor;border-radius:50%;animation:turn-spin .8s linear infinite}
+.checkspin{width:12px;height:12px}
+@keyframes turn-spin{to{transform:rotate(360deg)}}
+@keyframes turn-fade{to{opacity:.35}}
+
+/* The question box: one field that grows with the question and holds its send button */
+.composer{display:flex;align-items:flex-end;gap:4px;box-sizing:border-box;min-width:0;padding:3px 3px 3px 14px;border:1px solid var(--pr-line);border-radius:22px;background:var(--pr-surface);color:var(--pr-ink)}
+.composer:has(textarea:focus-visible){border-color:var(--pr-accent);outline:1px solid var(--pr-accent);outline-offset:-2px}
+.composer textarea{flex:1;field-sizing:content;box-sizing:border-box;width:100%;min-width:0;height:auto;min-height:36px;max-height:120px;margin:0;padding:8px 0;border:0;outline:0;background:none;color:inherit;font:inherit;font-size:14px;line-height:20px;resize:none}
+.composer textarea::placeholder{color:var(--pr-soft);opacity:1}
+.composer-send{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:36px;height:36px;margin:0;padding:0;border:0;border-radius:50%;background:var(--pr-accent);color:var(--pr-on-accent);cursor:pointer}
+.composer-send svg{width:18px;height:18px;fill:currentcolor}
+.composer-send:hover:not(:disabled){background:color-mix(in srgb,var(--pr-accent) 88%,var(--pr-ink))}
+.composer-send:disabled{background:var(--pr-quiet);color:var(--pr-soft);cursor:default}
+/* A browser that cannot grow a field shows two lines of it and lets the person drag it taller */
+@supports not (field-sizing:content){.composer textarea{min-height:56px;resize:vertical}}
+/* iOS zooms the page into a field whose text is smaller than this */
+@media (pointer:coarse){.composer textarea{font-size:16px}}
+
+/* The keyboard's focus, drawn inside each control: an add-on's frame cuts off what is drawn outside it */
+.turn-answer a:focus-visible,.turn-check>summary:focus-visible,.turn-action:focus-visible,.turn-reasoning>summary:focus-visible,
+.analysis-open:focus-visible,.steplink:focus-visible{outline:2px solid var(--pr-accent);outline-offset:-2px}
+.composer-send:focus-visible{outline:2px solid var(--pr-on-accent);outline-offset:-4px}
+.answer-table:focus-visible{outline:2px solid var(--pr-accent);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){
+  .reasoning-toggle{transition:none}
+  .statusline .spin,.checkspin{animation:turn-fade 1.2s ease-in-out infinite alternate}
+}

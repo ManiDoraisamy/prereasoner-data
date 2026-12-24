@@ -512,11 +512,11 @@ def test_privacy_is_a_published_route_not_a_request_dialog():
     privacy = _text("web/public/privacy.html")
     assert "Vertex AI" in privacy and "Gemini" in privacy and "Google Cloud" in privacy
     assert "Anthropic" not in privacy and "Anthropic" not in _text("PRIVACY.md")
-    for page in ("index.html", "reason.html", "knowledge.html", "picker.html", "chatui.html"):
+    for page in ("index.html", "reason.html", "picker.html"):
         assert 'href="/privacy"' in _text(f"web/public/{page}")
     client = (_text("web/public/lib/workbook-reference.js")
               + _text("web/public/lib/workbook-conversations.js")
-              + _text("web/public/lib/workbook.js") + _text("web/public/chatui.html"))
+              + _text("web/public/lib/workbook.js"))
     assert "external_llm_consent" not in client
     assert not re.search(
         r"confirm\([^)]*(Gemini|Vertex|consent|local-only)", client, re.IGNORECASE

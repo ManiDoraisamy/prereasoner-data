@@ -195,7 +195,9 @@ Calabash Pipe       Detective Accessory
 
 The lifecycle is:
 
-1. The workbook discovers or creates the reference sheet.
+1. A saved table whose keys occur in the uploaded data opens as a sheet, where it can be edited, autofilled or replaced
+   by an upload. Since 2026-12-16 the app no longer offers to start a table from a column of the sheet: a first one is
+   saved through `POST /api/master`.
 2. `POST /api/master` validates and atomically replaces the authenticated user's saved table.
 3. Before each query, the browser auto-saves dirty references. Failure stops the query.
 4. `engine.master.relevant_tables` loads saved references through one database connection.
@@ -223,7 +225,7 @@ localStorage.setItem('pr_api_base', 'http://localhost:8080');
 sessionStorage.setItem('pr_test_auth', '1');
 ```
 
-The frontend has no production build step. `reason.html` and `knowledge.html` load the shared classic script
+The frontend has no production build step. `reason.html` loads the classic script
 `web/public/lib/workbook.js`. Excel files are parsed by `web/public/lib/xlsx-worker.js` using the vendored,
 version-pinned SheetJS build; its compressed, expanded, row, column, worksheet, and time limits are covered by the
 release browser test.
