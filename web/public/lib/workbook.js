@@ -286,7 +286,7 @@ function renderGrid(m){
   let h='<div class=sheetscroll><table class="wb'+(m.result?' result':'')+(edit?' editable':' readonly')+'"><thead><tr><th class=rn></th>';
   for(let ci=0;ci<cols.length;ci++){ const pr=showProv?pcols[ci]:null, pv=provClass(pr);
     if(m.cls==='master'&&m._editCol===ci){                    // inline column-name editor — spreadsheet-style, no prompt() dialog
-      h+='<th class=colnamewrap><input class=colnameedit data-orig="'+escAttr(cols[ci])+'" value="'+escAttr(cols[ci])+'" placeholder="column name" spellcheck=false autocomplete=off '
+      h+='<th class=colnamewrap><input class=colnameedit data-orig="'+esc(cols[ci])+'" value="'+esc(cols[ci])+'" placeholder="column name" spellcheck=false autocomplete=off '
         +'onkeydown="event.stopPropagation(); if(event.key===\'Enter\'){this.blur();} else if(event.key===\'Escape\'){this.value=this.dataset.orig; this.blur();}" '
         +'onblur="commitColName(\''+m.id+'\','+ci+',this.value,this.dataset.orig)"></th>';
       continue; }
@@ -294,16 +294,16 @@ function renderGrid(m){
     // Rendered as a chip on the user's own column header — metadata, never a fake data column.
     const ds=(m.cls==='input')?DS_META.find(d=>d.table===m.name&&d.column===cols[ci]):null;
     const sc=splitCol(cols[ci],pr);
-    const glyph=pv?'<span class="provemoji '+pv+'" role=img aria-label="'+escAttr(provTitle(pr))+'" title="'+escAttr(provTitle(pr))+'">'+provEmoji(pr)+'</span>':'';
+    const glyph=pv?'<span class="provemoji '+pv+'" role=img aria-label="'+esc(provTitle(pr))+'" title="'+esc(provTitle(pr))+'">'+provEmoji(pr)+'</span>':'';
     h+='<th class="'+((numeric[ci]?'n ':'')+(pv?'prov prov-'+pv:'')).trim()+'"'
       +(m.cls==='master'?' ondblclick="editMasterCol(\''+m.id+'\','+ci+')" title="Double-click to rename"'
-        :(ds?' title="'+escAttr('Denominated in '+ds.currency+' — you said: '+((ds.basis&&ds.basis.text)||'in the chat'))+'"'
-          :(pv?' title="'+escAttr(provTitle(pr))+'"':'')))
+        :(ds?' title="'+esc('Denominated in '+ds.currency+' — you said: '+((ds.basis&&ds.basis.text)||'in the chat'))+'"'
+          :(pv?' title="'+esc(provTitle(pr))+'"':'')))
       +'>'+esc(sc.label)
       // The glyph LEADS its table, so the chip reads as one unit ("*globe* city"): the icon
       // qualifies where the table came from. A calculated column has no table, so it stands alone.
-      +(sc.table?'<span class=tabtag title="'+escAttr('Column of '+sc.table)+'">'+glyph+esc(sc.table)+'</span>':glyph)
-      +(ds?'<span class="provtag kb" title="'+escAttr('Supplied in conversation')+'">'+esc(ds.currency)+'</span>':'')+'</th>'; }
+      +(sc.table?'<span class=tabtag title="'+esc('Column of '+sc.table)+'">'+glyph+esc(sc.table)+'</span>':glyph)
+      +(ds?'<span class="provtag kb" title="'+esc('Supplied in conversation')+'">'+esc(ds.currency)+'</span>':'')+'</th>'; }
   if(m.cls==='master') h+='<th class=newcol onclick="addMasterCol(\''+m.id+'\')" title="Add a column">+ new column</th>';   // ghost "add column" — mirrors the "+ new row" ghost row
   h+='</tr></thead><tbody>';
   const rateK=cols.map((_,ci)=>edit?null:rateDigits(m,ci));
@@ -317,7 +317,7 @@ function renderGrid(m){
       let mark=''; if(rc){ if(ri===SEL.r&&ci===SEL.c)mark=' sel'; else if(ri>=rc.r0&&ri<=rc.r1&&ci>=rc.c0&&ci<=rc.c1)mark=' insel'; }
       const aic=(m.cls==='master'&&m.cellAI&&m.cellAI.has(ri+','+ci))?' aicell':'';   // B3: autofilled cell (edit to confirm)
       h+='<td class="'+(numeric[ci]?'n ':'')+'wbc'+mark+aic+'"'   // EVERY cell is a navigable wbc; only editable sheets accept edits/paste/new-row
-        +' data-sid="'+m.id+'" data-r="'+ri+'" data-c="'+ci+'" tabindex="-1"'+(isNew&&ci===0?' data-ph="+ new row"':'')+' title="'+escAttr((val===exact||isNew?val:exact)+(aic?'  ·  AI-generated — edit to confirm':''))+'">'+esc(val)+'</td>'; }
+        +' data-sid="'+m.id+'" data-r="'+ri+'" data-c="'+ci+'" tabindex="-1"'+(isNew&&ci===0?' data-ph="+ new row"':'')+' title="'+esc((val===exact||isNew?val:exact)+(aic?'  ·  AI-generated — edit to confirm':''))+'">'+esc(val)+'</td>'; }
     if(m.cls==='master') h+='<td class=newcol onclick="addMasterCol(\''+m.id+'\')"></td>';   // ghost cells under the "+ new column" header
     h+='</tr>'; }
   if(!rows.length&&!edit) h+='<tr><td class=rn>1</td><td colspan='+Math.max(1,cols.length)+' style="color:#9a93b5">no rows</td></tr>';
@@ -371,8 +371,8 @@ function renderSheet(){
     const help='Reference data is reused across every conversation. Add attribute columns (category, price, region…), then Autofill or Upload to fill them.';
     h+='<div class="masterhint'+(hasAttr?' quiet':'')+'">';
     h+= hasAttr
-      ? '<span>Reference data for <b>'+esc(m.name)+'</b> · reused across your conversations <button class=mhelp title="'+escAttr(help)+'" aria-label="About reference data">?</button></span>'
-      : '<span>Add a column, then <b>Autofill</b> or <b>Upload</b> to enrich <b>'+esc(m.name)+'</b>. <button class=mhelp title="'+escAttr(help)+'" aria-label="About reference data">?</button></span>';
+      ? '<span>Reference data for <b>'+esc(m.name)+'</b> · reused across your conversations <button class=mhelp title="'+esc(help)+'" aria-label="About reference data">?</button></span>'
+      : '<span>Add a column, then <b>Autofill</b> or <b>Upload</b> to enrich <b>'+esc(m.name)+'</b>. <button class=mhelp title="'+esc(help)+'" aria-label="About reference data">?</button></span>';
     if(!(m.saved&&!m.dirty))                                  // unsaved -> inline actions; once saved they move into the ⋮ menu
       h+='<span class=mactions>'
         +'<button class=mlink'+(m._genBusy?' disabled':'')+' onclick="generateMaster(\''+m.id+'\')">'+esc(m._gen||'Autofill')+'</button>'

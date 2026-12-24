@@ -102,7 +102,7 @@
 <div class=preview id=preview role=dialog aria-modal=true aria-label="Spreadsheet preview" aria-hidden=true><button class=px onclick=closePreview() aria-label=Close>&times;</button><div class=ph id=ph></div><div id=ptabwrap></div></div>
 <div class=pbackdrop id=exbackdrop onclick=closeExamples() aria-hidden=true></div>
 <div class=preview id=examples role=dialog aria-modal=true aria-label="Example questions" aria-hidden=true><button class=px onclick=closeExamples() aria-label=Close>&times;</button><div class=ph>Example questions <span class=c>&middot; pick one to load its dataset</span></div><div class=exlist id=exlist></div></div>
-<script src="lib/shared.js?v=2"></script>
+<script src="lib/shared.js?v=3"></script>
 <script src="lib/turn-renderer.js?v=11"></script>
 <script src="lib/workbook-conversations.js?v=12"></script>
 <script src="lib/upload-limits.js"></script>
@@ -158,7 +158,7 @@ const DEMO_LOAD=Promise.all([
 function renderChips(){
   // The worksheets a workbook's import left out, as its first table carries them (XLSX_READER.leftOutNote).
   $('upnote').textContent=SHEETS.flatMap(s=>((s.source&&s.source.warnings)||[]).filter(w=>w.startsWith(XLSX_READER.LEFT_OUT))).join(' ');
-  $('chips').innerHTML=SHEETS.map((s,i)=>'<span class=chip role=button tabindex=0 data-i="'+i+'" title="Preview '+escAttr(s.filename||s.name)+'"><span class=ic aria-hidden=true><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"></rect><path d="M2.5 6h11M6 2.5v11"></path></svg></span><span class=nm>'+esc(s.name)+'</span><button class=chipx type=button aria-label="Remove '+escAttr(s.name)+'" title="Remove">&times;</button></span>').join('');
+  $('chips').innerHTML=SHEETS.map((s,i)=>'<span class=chip role=button tabindex=0 data-i="'+i+'" title="Preview '+esc(s.filename||s.name)+'"><span class=ic aria-hidden=true><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"></rect><path d="M2.5 6h11M6 2.5v11"></path></svg></span><span class=nm>'+esc(s.name)+'</span><button class=chipx type=button aria-label="Remove '+esc(s.name)+'" title="Remove">&times;</button></span>').join('');
   [...$('chips').querySelectorAll('.chip')].forEach(el=>el.onclick=e=>{if(!e.target.closest('.chipx'))openPreview(+el.dataset.i);});
   [...$('chips').querySelectorAll('.chip')].forEach(el=>el.onkeydown=e=>{if(!e.target.closest('.chipx')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPreview(+el.dataset.i);}});
   [...$('chips').querySelectorAll('.chipx')].forEach(el=>el.onclick=e=>{e.stopPropagation();const chip=el.closest('.chip');SHEETS.splice(+chip.dataset.i,1);isSample=false;renderChips();syncPicked();});

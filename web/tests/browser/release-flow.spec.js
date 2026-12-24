@@ -196,6 +196,28 @@ test('a workbook past the old 50,000 rows is accepted, and one past the columns 
   await expect(page.getByRole('button',{name:'Ask',exact:true})).toBeDisabled();
 });
 
+// Somebody else's workbook: a tab named `a" onmouseover="..."` put its handler on the tab and on the sheet's heading, and it
+// ran in the signed-in page when the pointer crossed them (2026-12-24). A name is words, wherever it is drawn.
+test('a worksheet\'s name is text, never markup, wherever it is drawn',async({page})=>{
+  const name='a" onmouseover="ran=1" b="';
+  const book=XLSX.utils.book_new();
+  for(const tab of [name,'costs'])XLSX.utils.book_append_sheet(book,XLSX.utils.aoa_to_sheet([['item','amount'],['x',1]]),tab);
+  await mockAuth(page);await page.goto('/');
+  await page.locator('#file').setInputFiles({name:'theirs.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    buffer:Buffer.from(XLSX.write(book,{type:'buffer',bookType:'xlsx'}))});
+  await expect(page.locator('#chips .nm')).toHaveText([name,'costs']);
+  await page.locator('#q').fill('total amount');
+  await page.getByRole('button',{name:'Ask',exact:true}).click();
+  await expect(page.locator('.turn-answer').last()).toContainText('Your total is 180.');
+  const tab=page.locator('.wtab').first();
+  await tab.click();
+  await expect(tab).toHaveAttribute('title',name);
+  await expect(page.locator('.sheetband .snm')).toHaveAttribute('title',name);
+  await tab.hover();await page.locator('.sheetband .snm').hover();
+  expect(await page.evaluate(()=>window.ran)).toBeUndefined();
+  expect(await page.locator('[onmouseover]').count()).toBe(0);
+});
+
 for(const malformed of [false,true])test('partial streams reconcile without duplicate stages (malformed='+malformed+')',async({page})=>{
   await mockAuth(page);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));

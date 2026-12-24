@@ -159,11 +159,9 @@ function forgetInputEdits(of){
   return Promise.all([...names].map(name => SHEET_HANDOFF.clear(name).catch(() => {})));
 }
 
-// HTML-escape for TEXT NODES (& < >). NOT safe inside an attribute value — use escAttr there.
-function esc(s){return (s==null?'':s+'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
-// HTML-escape for a double-quoted ATTRIBUTE value: also neutralize " (and ') so a crafted cell/name
-// can't break out of e.g. title="…" and inject an event handler (attribute-injection XSS).
-function escAttr(s){return esc(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+// The one HTML escape: safe in text and inside a quoted attribute value. A name or a cell is somebody's words, and a
+// quote left in one closed title="..." and added an event handler (a worksheet's name did, until 2026-12-24).
+function esc(s){return (s==null?'':s+'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 // Quote-aware CSV parse: "Dominguez, Mcmillan and Donovan" is ONE cell.
 function parseCSV(t){

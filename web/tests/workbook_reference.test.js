@@ -34,7 +34,6 @@ const storage = new Map();
 const context = {
   console,
   esc: value => String(value),
-  escAttr: value => String(value),
   setTimeout,
   clearTimeout,
   TextEncoder,
@@ -709,7 +708,7 @@ async function linkedPage(answer, extra = {}, scenario = {}) {
     return elements.get(id);
   };
   const page = {
-    console, setTimeout, clearTimeout, TextEncoder, URL, URLSearchParams, esc: value => String(value), escAttr: value => String(value),
+    console, setTimeout, clearTimeout, TextEncoder, URL, URLSearchParams, esc: value => String(value),
     crypto: {randomUUID: () => 'job', subtle: require('crypto').webcrypto.subtle},
     location: {search: '', pathname: '/reason/' + LINKED, reload: () => reloads.push(page.location.pathname)},
     history: {replaceState() {}},
