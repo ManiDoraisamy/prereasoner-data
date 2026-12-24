@@ -9,6 +9,68 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## DataBench's answer reader reads a cell as a number only where the whole cell is one: no served answer moves; DataBench dev 265 -> 266 right and the keep gate's DataBench set 248 -> 250, none lost (2026-12-24)
+
+`regress/eval_sets.py` `databench_answer`, the harness and not the engine. Where DataBench asks a list of numbers, a
+row whose first cell is no number states its figure in its last number (the grader correction of 2026-11-30). Whether
+a cell was a number was read by dropping every character but a digit, "." and "-", so a label holding a digit was a
+number and its row's figure was never read: "B2" was 2, "2021/22" 202122, "Principal Data Scientist with over 10 years
+experience" 10. A cell is now a number as the fresh sets' answers read one, by their own `to_number`, which
+`fresh_answer` already uses: the whole cell a number, a "$" before it or a "%" after it, thousands commas. One
+definition serves both readers, and `_databench_number_or_none` is removed. The official comparison
+(`regress/databench_compare.py`) still grades the test split as written, and the dev comparison (`databench_same`) is
+unchanged. No engine file changed, so no answer a person gets moves. Measured on 9a6eb2db's engine files (engine hash
+c3afc2b9..., the kl3 gate's); 8c3a74b5 since changed only the two servers' cross-origin headers.
+
+The case it was found on, DataBench dev 053_Patents/18, "Provide a list with the median number of claims for the B2 and
+S1 kinds separately" (gold [16, 1]): the engine answered B2 16 and S1 1, the median of each kind. The reader made that
+['B2', 'S1'], graded as [2, 1], wrong; it now reads [16.0, 1.0], right.
+
+| Measurement | Before | After |
+|---|---|---|
+| DataBench dev replay, 300 questions, every call replayed: answered right / wrong, unwarned (flagged right 11, flagged wrong 6, asked 4 as before) | 265 / 14 | 266 / 13 |
+| the same: first answer right / some listed answer right | 277 / 292 | 278 / 293 |
+| the keep gate's DataBench set, 368 questions, the landed engine re-run with every call replayed: right / unmarked wrong | 248 / 40 (kl3-gate) | 250 / 39 (kl3r) |
+| every committed DataBench record (62 files), re-read where its kept rows are the whole answer | | 19 turn right, none wrong |
+
+- **Dev:** two records moved, each only toward right (replayed again with each listed answer's rows shown). In
+  053_Patents/18 its served answer, listed answer 8 (read as "the median of num_claims for each kind on "Patents" where
+  kind is "B2" or "S1"", rows B2 16.0 and S1 1.0), and listed answer 27, the same rows, turn right. In 050_ING/17, "What
+  are the word counts of the 3 longest posts?" (gold [61, 60, 59]), whose served answer was right already, listed answer
+  4 ("text of the 3 lines with the highest number of words of text") shows each post beside its word count, 61, 60 and
+  59; the second post's text holds the digit 3, so the old reader took that text for a number and kept it as the
+  answer, wrong; it now reads [61.0, 60.0, 59.0], right. 37 more listed answers of the two questions read otherwise and
+  stay wrong: another figure stands beside each label (a median under one more condition, a total, an average, the
+  posts' ids). The reference is kept on the same engine files and gate record (`kept.json` unchanged).
+- **The keep gate's DataBench set** (totals only): the re-run holds the same answer as kl3-gate's on all 368 questions
+  (the kind, the mark, how many answers it listed, the kept rows and the read-as line of each of the 308 answered; 60
+  refused in both), so only grades moved: 2 answers turn right, none wrong.
+- **Committed records:** a record keeps only an answer's first rows (the engine's and a written query's first three, of
+  four cells; a retry's first five; a model's first twenty), so it is re-graded only where those rows are the whole
+  answer. There, 19 answers turn right and none wrong, all on DataBench test: one served answer (a retry's) in each of
+  18 prereasoner runs from 2026-11-27 on, and one engine answer in the 2026-11-22 benchmark's prereasoner_pool file
+  (314 -> 315 of 450). No other engine-alone figure moves. 10 records read otherwise with the same grade. 135 read
+  otherwise on rows that may be cut, so they are not settled (kl3-gate's three on the gate's set were; two of them turn
+  right). On the readable training set those are 8 questions, 7 in the engine's records and 1 in Neon's, wrong under
+  either reader except one likely right now, 048_Data/16, "What are the top 4 average salaries for job titles": its
+  third title, "Principal Data Scientist with over 10 years experience", was taken for the number 10, and the record
+  keeps three of its four rows. One shows what the fixed reader gives up: 019_Aircraft/19, "What are the 6 highest
+  numbers of ground casualties" (gold [1600, 900, 237, 107, 88, 87]), was answered with rows "Fatalities: 1600" beside
+  1692.0; the old reader kept "Fatalities: 1600", the fixed one reads 1692.0, and the second row (6, or 159, against
+  900) leaves it wrong either way. The latest table's DataBench test row (cmp2-o1-ec37) reads Option 1 as served
+  376 -> 377 of 522 and its engine alone 359, with 2 records not settled.
+- **The keep gate** compares the grades its runs stored, so a base graded by the old reader and a candidate graded by
+  the fixed one are no pair on DataBench's lists. `kl3r` (`regress/sets/public/records/kl3r`) is the landed engine's
+  base on the fixed reader: its databench-unread is the re-run above, and its wtq-fresh3 and hitab-judge are kl3-gate's
+  records byte for byte, whose graders did not change. Its three sets read 802, 250 and 243 right; with the judge
+  half's 25 (kl3-judge, read by the fresh sets' reader, unchanged), unmarked wrong 169 of 1,896 (kl3-gate 170). A gate
+  measured on this commit or later takes `kl3r` and `kl3-judge` as its base, not `kl3-gate`.
+
+Tests: `tests.test_answer` 95 passed, 0 failed, with `test_a_label_holding_a_digit_is_no_number` (it fails on the old
+reader, which read ['B2', 'S1']); the hermetic `tests.run_all` (no live, engine or orchestrator suite): 50 suites exit
+0, 11 tests skipped for want of the runtime bundle or the key head, which the landing tree does not hold; ruff (F, E9),
+bandit, the lock check and Python 3.11 compileall pass.
+
 ## Three lists and five corrections of the stock engine: the keep gate reads 8 won, 6 lost, unmarked wrong 167 -> 170 of 1,896, the judge half as served 241 -> 241; not kept by the rule, landed on the owner's word (2026-12-24)
 
 The owner's order (2026-12-23): fix every kind of question a person asks of a sheet, then land, push, promote and run

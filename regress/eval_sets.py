@@ -486,15 +486,20 @@ def databench_answer(rows, kind: str):
     """The answer a result states: each row's first cell; a list answer every row's, as its Python list text. Where a
     list of numbers is asked, a row whose first cell is no number states its figure in its last number: the engine
     shows a rank's or a group's row as its name, then its figure ("list the three highest rebound totals" is answered
-    "Andre Drummond 1247, Andre Drummond 1232, ..."), as the fresh sets' number answers are read (fresh_answer). A model
-    that writes its query is told to put the answer first, and its rows read as before."""
+    "Andre Drummond 1247, Andre Drummond 1232, ..."), as the fresh sets' number answers are read (fresh_answer). A cell
+    is a number as fresh_answer reads one, by the set's own to_number: the whole cell a number, with thousands commas,
+    a "$" before it or a "%" after it. So a label holding a digit is a label: "B2" and "S1", the kinds of "the median
+    number of claims for the B2 and S1 kinds" (DataBench dev 053_Patents/18), were read as 2 and 1 while every
+    character but a digit, "." and "-" was dropped to read a cell. A model that writes its query is told to put the
+    answer first, and its rows read as before."""
+    to_number = _common().to_number
     rows = [row for row in rows if row is not None and len(row)]
     if kind == "list[number]":
         firsts = []
         for row in rows:
             first = row[0]
-            if first not in (None, "") and _databench_number_or_none(first) is None:
-                figures = [cell for cell in row if cell not in (None, "") and _databench_number_or_none(cell) is not None]
+            if first not in (None, "") and to_number(first) is None:
+                figures = [cell for cell in row if to_number(cell) is not None]
                 first = figures[-1] if figures else first
             if first not in (None, ""):
                 firsts.append(first)
@@ -503,13 +508,6 @@ def databench_answer(rows, kind: str):
     if not firsts:
         return None
     return str(firsts) if kind.startswith("list") else firsts[0]
-
-
-def _databench_number_or_none(value):
-    try:
-        return _databench_number(value)
-    except (ValueError, TypeError):
-        return None
 
 
 def databench_grader(kind: str, truth, official: bool = False):

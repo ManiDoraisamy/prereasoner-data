@@ -364,6 +364,28 @@ def test_a_list_of_numbers_is_read_from_each_rows_figure() -> None:
     assert grade([["Attractions", 12], ["Automotive", 41]]) and not grade([["Attractions", 13], ["Automotive", 41]])
 
 
+def test_a_label_holding_a_digit_is_no_number() -> None:
+    """DataBench dev 053_Patents/18 (the outside review of 2026-12-24): "Provide a list with the median number of claims
+    for the B2 and S1 kinds separately" was answered B2 16 and S1 1, each row its kind and then its figure, and graded
+    wrong: the reader took a cell for a number wherever its digits alone made one, so "B2" and "S1" were read as 2 and
+    1, the answer [2, 1] against the gold [16, 1]. A cell is a number where the whole cell is one, as the fresh sets'
+    number answers are read (a "$" before it, a "%" after it, thousands commas): a label holding a digit (a kind, a
+    season "2021/22", a name "COVID-19") states its figure after it. A row that begins with a number, or a label with
+    no figure beside it, reads as before."""
+    import importlib.util
+    if importlib.util.find_spec("pandas") is None:
+        raise Skipped("needs pandas (the DataBench comparison); the evaluation installs it, the engine image does not")
+    from regress import eval_sets
+    answer = eval_sets.databench_answer
+    assert answer([["B2", 16], ["S1", 1]], "list[number]") == "[16, 1]"
+    assert answer([["2021/22", "4,120"], ["COVID-19", "12.5%"]], "list[number]") == "['4,120', '12.5%']"
+    assert answer([["$1,247.50", "B2"], ["-3", "S1"]], "list[number]") == "['$1,247.50', '-3']"
+    assert answer([["B2"], ["S1"]], "list[number]") == "['B2', 'S1']"
+    for official in (True, False):
+        grade = eval_sets.databench_grader("list[number]", "[16, 1]", official=official)
+        assert grade([["B2", 16], ["S1", 1]]) and not grade([["B2", 15], ["S1", 1]])
+
+
 def test_every_fresh_set_is_read_as_a_client_sends_its_workbooks() -> None:
     """The judge half and the never-read set (prefixes fj/, fn/) were missing from run_public's fresh-set uploads, so a
     model alone on them (run_frozen --system) looked for their workbooks among WikiTableQuestions' tables and refused
@@ -3158,7 +3180,7 @@ TESTS = [
     test_the_mark_not_the_choices_none_decides_an_answer_is_very_likely_wrong, test_nothing_listed_errs, test_answer_key_tells_rows_apart, test_the_hitab_grader_reads_the_gold_list_at_its_decimals, test_every_fresh_set_is_read_as_a_client_sends_its_workbooks,
     test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
-    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_fresh_grader_reads_a_month_alone_in_the_year_the_question_fixes, test_the_fresh_grader_names_months_in_english_wherever_it_runs, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_columns_value_that_stands_for_its_others_is_read_once_at_the_workbooks_loading, test_a_line_of_rates_headed_by_its_own_column_is_asked_and_set_apart, test_every_column_is_asked_its_groups_and_one_request_once, test_a_stated_summary_leaves_the_reading_request_of_a_question_naming_another_value_as_it_was, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_the_order_call_reads_an_order_stated_for_ties, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
+    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_a_label_holding_a_digit_is_no_number, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_fresh_grader_reads_a_month_alone_in_the_year_the_question_fixes, test_the_fresh_grader_names_months_in_english_wherever_it_runs, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_columns_value_that_stands_for_its_others_is_read_once_at_the_workbooks_loading, test_a_line_of_rates_headed_by_its_own_column_is_asked_and_set_apart, test_every_column_is_asked_its_groups_and_one_request_once, test_a_stated_summary_leaves_the_reading_request_of_a_question_naming_another_value_as_it_was, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_the_order_call_reads_an_order_stated_for_ties, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_a_question_naming_five_values_reads_them_as_one_set, test_choice_record_lists_each_candidate_with_its_answer_and_none,
     test_the_request_body_is_sorted_and_hashable, test_one_comparison_word_reads_two_numbers_as_two_bounds, test_a_decided_stock_answer_is_unmoved_by_late_evidence,
     test_a_late_answer_is_taken_only_after_an_undecided_stock_choice, test_the_likelier_of_two_decided_answers_is_served,
