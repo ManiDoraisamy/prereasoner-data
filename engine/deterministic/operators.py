@@ -10,7 +10,7 @@ from functools import cmp_to_key
 import re
 from typing import Generic, TypeVar
 
-from engine.numeric import decimal_deviation, decimal_divide, decimal_median, decimal_round, wire_document
+from engine.numeric import decimal_correlation, decimal_deviation, decimal_divide, decimal_median, decimal_percentile, decimal_round, wire_document
 from engine.sql_ast import DAYS_PER_UNIT, day_number
 
 T = TypeVar("T")
@@ -348,6 +348,29 @@ def FINALIZE_STDEV(current: SeriesState) -> Decimal | None:
     return decimal_deviation(current.values)
 
 
+PERCENTILE = MEDIAN      # a percentile gathers the series as well; its FINALIZE takes the level the plan states
+
+
+def FINALIZE_PERCENTILE(current: SeriesState, level: Decimal) -> Decimal | None:
+    return decimal_percentile(current.values, level)
+
+
+@dataclass
+class PairSeriesState:
+    """The two values a correlation reads of each row that holds both, in the order met."""
+    pairs: list[tuple[Decimal, Decimal]] = field(default_factory=list)
+
+
+def CORREL(current: PairSeriesState, first, second) -> PairSeriesState:
+    if first is not None and second is not None:
+        current.pairs.append((Decimal(str(first)), Decimal(str(second))))
+    return current
+
+
+def FINALIZE_CORREL(current: PairSeriesState) -> Decimal | None:
+    return decimal_correlation(current.pairs)
+
+
 def AVG(current: AverageState, value) -> AverageState:
     if value is None:
         return current
@@ -427,6 +450,12 @@ def LIKE(value, pattern):
     return re.fullmatch(expression, str(value), re.DOTALL) is not None
 
 
+def NOT_LIKE(value, pattern):
+    """SQL's NOT LIKE: a text the pattern does not match; an empty value is neither like nor unlike it."""
+    held = LIKE(value, pattern)
+    return None if held is None else not held
+
+
 def MONTH(value):
     """The month of a date, read from its ISO text as the SQL program reads it: '2026-08-04' -> 8."""
     if value is None:
@@ -441,6 +470,15 @@ def YEAR(value):
         return None
     text = value.isoformat() if isinstance(value, date) else str(value)
     return int(text[:4])
+
+
+def DAY(value):
+    """The day of the month of a date, read from its ISO text as the SQL program reads it (engine.sql_ast.day_of_date_sql):
+    '2026-08-04' -> 4."""
+    if value is None:
+        return None
+    text = value.isoformat() if isinstance(value, date) else str(value)
+    return int(text[8:10])
 
 
 def WEEKDAY(value):
@@ -467,11 +505,13 @@ def YEAR_MONTH(value):
 def SPAN(start, end, until, unit):
     """How long a row lasted in ``unit``s, as the SQL program computes it (engine.sql_ast.date_span_sql): the
     days from ``start``'s date to ``end``'s, or to ``until`` when ``end`` is empty or missing, over the unit's
-    length in days; None when the start is empty or missing."""
+    length in days; None when the start is empty or missing, or the end is and no ``until`` stands in for it."""
     first = _day(start)
     if first is None:
         return None
     last = _day(end)
+    if last is None and until is None:
+        return None
     return ((day_number(until) if last is None else last) - first) / DAYS_PER_UNIT[unit]
 
 

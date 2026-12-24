@@ -53,6 +53,9 @@ class Aggregate:
     function: str
     operand: "ColumnRef | Star | BinaryExpr | Abs"
     distinct: bool = False
+    # The second argument of the two aggregates that take one (TWO_ARGUMENT_AGGREGATES): a PERCENTILE's level, a number
+    # above 0 and below 1 (0.9 is the 90th percentile), and the other number column of a CORREL.
+    second: "ColumnRef | Literal | None" = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "function", self.function.upper())
@@ -104,6 +107,16 @@ class DatePart:
 
 
 DATE_PARTS = frozenset({"month", "year", "year_month", "weekday"})
+DATE_PARTS |= {"day"}     # the day of the month, 1 to 31: '2026-08-04' -> 4 (day_of_date_sql)
+# The days of the week by DatePart's weekday, Monday 1 to Sunday 7, as an answer, a read-as line and a sheet name them.
+WEEKDAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+
+
+def weekday_name(value):
+    """A DatePart weekday (Monday 1 to Sunday 7) as the day's name; any other value, a name among them, as it is."""
+    if isinstance(value, bool) or not isinstance(value, (int, float, Decimal)) or value != int(value) or not 1 <= int(value) <= 7:
+        return value
+    return WEEKDAY_NAMES[int(value) - 1]
 
 
 @dataclass(frozen=True)
@@ -139,11 +152,19 @@ class DateSpan:
     The days come from each date's ISO digits by the Julian day number formula in integer arithmetic
     (day_number_sql), which SQLite, PostgreSQL and the Python program compute alike, so no engine's calendar
     arithmetic decides how long a month is. It names its start column's table and name for the rewrites that
-    group a query's comparisons by column."""
-    start: ColumnRef
-    end: ColumnRef | None
+    group a query's comparisons by column.
+
+    A calculation's span runs between two days that scalar queries read ("how many days between the earliest and the
+    latest order": the days from (SELECT MIN(day)) to (SELECT MAX(day))), as a spreadsheet subtracts two dates. It
+    names no column and runs until no date (``until`` is None): no day stands in for a day a query did not find.
+
+    A line's span between two of its own date columns runs until no date as well ("the days from order date to ship
+    date": the end's day less the start's, as a spreadsheet's =B2-A2): a line with no day in either column has none,
+    and the lines' spans may be totalled, averaged or ranged over (SPAN_AGGREGATES)."""
+    start: "ColumnRef | ScalarSubquery"
+    end: "ColumnRef | ScalarSubquery | None"
     unit: str
-    until: str
+    until: str | None
 
     @property
     def table(self) -> str:
@@ -152,6 +173,11 @@ class DateSpan:
     @property
     def name(self) -> str:
         return self.start.name
+
+
+# The figures of the lines' spans between two of their date columns (a DateSpan of two columns until no date): each
+# span is a number of days.
+SPAN_AGGREGATES = frozenset({"SUM", "AVG", "MIN", "MAX"})
 
 
 @dataclass(frozen=True)
@@ -323,8 +349,12 @@ class ASTValidationError(ValueError):
 
 
 # MEDIAN and STDEV (the sample standard deviation) are functions of the request's database (engine/numeric.py
-# register_sqlite_decimal): no SQL engine names both alike, and only the program path's figures read them.
-AGGREGATES = frozenset({"COUNT", "SUM", "AVG", "MIN", "MAX", "MEDIAN", "STDEV"})
+# register_sqlite_decimal): no SQL engine names both alike, and only the program path's figures read them. So are the
+# two aggregates of two arguments, as a spreadsheet writes them: PERCENTILE(column, level), the number that stands
+# that fraction of the way through the column's numbers in their order, and CORREL(column, column), Pearson's
+# correlation over the rows where both are numbers.
+TWO_ARGUMENT_AGGREGATES = frozenset({"PERCENTILE", "CORREL"})
+AGGREGATES = frozenset({"COUNT", "SUM", "AVG", "MIN", "MAX", "MEDIAN", "STDEV"}) | TWO_ARGUMENT_AGGREGATES
 COMPARISONS = frozenset({"=", "!=", "<>", ">", "<", ">=", "<=", "LIKE", "NOT LIKE", "IS", "IS NOT"})
 SET_OPERATORS = frozenset({"UNION", "INTERSECT", "EXCEPT"})
 
@@ -373,8 +403,18 @@ def weekday_of_date_sql(operand: str) -> str:
     return f"(({day} + {year} + {year} / 4 - {year} / 100 + {year} / 400 + (31 * {month}) / 12 + 6) % 7 + 1)"
 
 
+def day_of_date_sql(operand: str) -> str:
+    """The day of the month of an ISO date as one SQL expression SQLite and PostgreSQL both run: '2026-08-04' -> 4.
+    "How many talks have a recorded date on day 15 of any month" matched the letters "15" in the date, the year 2015
+    too (the generated sweep, 2026-12-23). The typed AST renders DatePart with it and the deterministic SQL emitter
+    renders DAY with it."""
+    return f"CAST(SUBSTR(CAST({operand} AS TEXT), 9, 2) AS INTEGER)"
+
+
 def date_part_sql(part: str, operand: str) -> str:
     """A DatePart's SQL: the month, the year, the year-month or the day of the week of an ISO date."""
+    if part == "day":     # the day of the month
+        return day_of_date_sql(operand)
     return {"year_month": year_month_of_date_sql, "year": year_of_date_sql, "weekday": weekday_of_date_sql}.get(part, month_of_date_sql)(operand)
 
 
@@ -400,10 +440,15 @@ def day_number_sql(operand: str) -> str:
             f" + {years} / 400 - 32045)")
 
 
-def date_span_sql(start: str, end: str | None, unit: str, until: str) -> str:
+_SPAN_FROM, _SPAN_TO = '"span"."from_day"', '"span"."to_day"'
+
+
+def date_span_sql(start: str, end: str | None, unit: str, until: str | None) -> str:
     """A DateSpan's SQL: the days from ``start``'s date to ``end``'s, or to ``until`` when ``end`` is empty or
-    not given, over the unit's length in days. The typed AST and the deterministic SQL emitter render a span
-    with it."""
+    not given, over the unit's length in days; with no ``until``, from the one day to the other and nothing where
+    either is missing. The typed AST and the deterministic SQL emitter render a span with it."""
+    if until is None:
+        return f"(({day_number_sql(end)} - {day_number_sql(start)}) / {DAYS_PER_UNIT[unit]!r})"
     finish = str(day_number(until))
     if end is not None:
         finish = f"COALESCE({day_number_sql(end)}, {finish})"
@@ -430,7 +475,7 @@ def expression_type(expr: ScalarExpr) -> SQLType:
     if isinstance(expr, Aggregate):
         if expr.function == "COUNT":
             return SQLType.INTEGER
-        if expr.function in {"AVG", "MEDIAN", "STDEV"}:
+        if expr.function in {"AVG", "MEDIAN", "STDEV"} | TWO_ARGUMENT_AGGREGATES:
             return SQLType.REAL
         return expression_type(expr.operand)
     if isinstance(expr, BinaryExpr):
@@ -742,6 +787,23 @@ def _validate_expr(expr: ScalarExpr, visible: frozenset[str], *, allow_star: boo
     if isinstance(expr, DateSpan):
         if expr.unit not in DAYS_PER_UNIT:
             raise ASTValidationError(f"unsupported span unit: {expr.unit}")
+        if expr.until is None and isinstance(expr.start, ColumnRef) and isinstance(expr.end, ColumnRef):
+            # a line's span from one of its date columns to another, until no other date ("the days from order date to
+            # ship date", as a spreadsheet's =B2-A2): nothing where either day is missing
+            if expr.start.type != SQLType.DATE or expr.end.type != SQLType.DATE or expr.start == expr.end:
+                raise ASTValidationError("a line's span runs between two different date columns")
+            _validate_expr(expr.start, visible)
+            _validate_expr(expr.end, visible)
+            return
+        if isinstance(expr.start, ScalarSubquery) or isinstance(expr.end, ScalarSubquery) or expr.until is None:
+            # a calculation's span: from one scalar query's day to another's, each a date, until no other
+            for side in (expr.start, expr.end):
+                if not isinstance(side, ScalarSubquery) or value_type(side) != SQLType.DATE:
+                    raise ASTValidationError("a span between scalar subqueries reads the day of each")
+                _validate_expr(side, visible)
+            if expr.until is not None:
+                raise ASTValidationError("a span between scalar subqueries runs until no date")
+            return
         if not ISO_DAY.fullmatch(expr.until or ""):
             raise ASTValidationError("a span runs until an ISO date")
         for column in (expr.start, expr.end):
@@ -767,6 +829,28 @@ def _validate_expr(expr: ScalarExpr, visible: frozenset[str], *, allow_star: boo
     if isinstance(expr, Aggregate):
         if expr.function not in AGGREGATES:
             raise ASTValidationError(f"unsupported aggregate: {expr.function}")
+        if (expr.function in TWO_ARGUMENT_AGGREGATES) != (expr.second is not None):
+            raise ASTValidationError("PERCENTILE and CORREL take a second argument, and no other aggregate does")
+        if expr.function in TWO_ARGUMENT_AGGREGATES:
+            if expr.distinct or not isinstance(expr.operand, ColumnRef) or not expr.operand.type.numeric:
+                raise ASTValidationError(f"{expr.function} requires a numeric column")
+            level = expr.second.value if isinstance(expr.second, Literal) else None
+            if expr.function == "PERCENTILE" and (isinstance(level, bool) or not isinstance(level, (Real, Decimal)) or not 0 < level < 1):
+                raise ASTValidationError("a percentile's level is a number above 0 and below 1")
+            if expr.function == "CORREL" and (not isinstance(expr.second, ColumnRef) or not expr.second.type.numeric or expr.second == expr.operand):
+                raise ASTValidationError("a correlation reads two different numeric columns")
+            return
+        # of a date column's years or months, the different ones counted (COUNT(DISTINCT its year)) and the latest or
+        # the earliest (MAX, MIN); no other aggregate reads a date part
+        period = isinstance(expr.operand, DatePart) and ((expr.function == "COUNT" and expr.distinct) or (expr.function in ("MIN", "MAX") and not expr.distinct))
+        if period:
+            _validate_expr(expr.operand, visible)
+            return
+        # of each line's span between two of its date columns, a number of days, the total, the average, the lowest and
+        # the highest ("the average days from order date to ship date"); no other aggregate reads a span
+        if isinstance(expr.operand, DateSpan) and expr.function in SPAN_AGGREGATES and not expr.distinct:
+            _validate_expr(expr.operand, visible)
+            return
         if not isinstance(expr.operand, (ColumnRef, Star, BinaryExpr, Abs)):
             raise ASTValidationError("aggregate operands must be a column, star, or row expression")
         if isinstance(expr.operand, Star) and expr.function != "COUNT":
@@ -872,8 +956,10 @@ def _render_expr(expr: ScalarExpr, dialect: str = "standard") -> str:
                 "SUM": "decimal_sum", "AVG": "decimal_avg",
                 "MIN": "decimal_min", "MAX": "decimal_max",
                 "MEDIAN": "decimal_median", "STDEV": "decimal_stdev",
+                "PERCENTILE": "decimal_percentile", "CORREL": "decimal_correl",
             }.get(function, function)
-        return f"{function}({distinct}{_render_expr(expr.operand, dialect)})"
+        second = "" if expr.second is None else f", {_render_expr(expr.second, dialect)}"
+        return f"{function}({distinct}{_render_expr(expr.operand, dialect)}{second})"
     if isinstance(expr, BinaryExpr):
         if expr.operator in VERDICT_OPERATORS:
             left, right = _render_expr(expr.left, dialect), _render_expr(expr.right, dialect)
@@ -914,6 +1000,9 @@ def _render_expr(expr: ScalarExpr, dialect: str = "standard") -> str:
     if isinstance(expr, BlankAsZero):
         return f"COALESCE({_render_expr(expr.operand, dialect)}, 0)"
     if isinstance(expr, DateSpan):
+        if isinstance(expr.start, ScalarSubquery):     # each scalar query once, its day read by name
+            ends = f'{_render_expr(expr.start, dialect)} AS "from_day", {_render_expr(expr.end, dialect)} AS "to_day"'
+            return f'(SELECT {date_span_sql(_SPAN_FROM, _SPAN_TO, expr.unit, expr.until)} FROM (SELECT {ends}) AS "span")'
         return date_span_sql(_render_expr(expr.start, dialect),
                              None if expr.end is None else _render_expr(expr.end, dialect), expr.unit, expr.until)
     raise TypeError(f"unsupported expression: {type(expr).__name__}")
@@ -960,7 +1049,7 @@ def value_type(expr: ScalarExpr) -> SQLType:
         while isinstance(query, SetQuery):
             query = query.left
         return value_type(query.select[0].expression) if len(query.select) == 1 else SQLType.UNKNOWN
-    if isinstance(expr, Aggregate) and expr.function not in {"COUNT", "AVG", "MEDIAN", "STDEV"}:
+    if isinstance(expr, Aggregate) and expr.function not in {"COUNT", "AVG", "MEDIAN", "STDEV"} | TWO_ARGUMENT_AGGREGATES:
         return value_type(expr.operand)
     if isinstance(expr, (Abs, BlankAsZero)):
         return value_type(expr.operand)
@@ -1074,12 +1163,14 @@ def _expr_tables(expr: ScalarExpr) -> set[str]:
         return {expr.table}
     if isinstance(expr, LongestRun):
         return {expr.order.table} | _predicate_tables(expr.predicate)
+    if isinstance(expr, Aggregate) and isinstance(expr.second, ColumnRef):     # a correlation's two columns
+        return _expr_tables(expr.operand) | {expr.second.table}
     if isinstance(expr, (Aggregate, DatePart, Lower, Abs, BlankAsZero, Rounded)):
         return _expr_tables(expr.operand)
     if isinstance(expr, BinaryExpr):
         return _expr_tables(expr.left) | _expr_tables(expr.right)
     if isinstance(expr, DateSpan):
-        return {column.table for column in (expr.start, expr.end) if column is not None}
+        return {column.table for column in (expr.start, expr.end) if isinstance(column, ColumnRef)}
     return set()
 
 

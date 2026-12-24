@@ -9,6 +9,108 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Three lists and five corrections of the stock engine: the keep gate reads 8 won, 6 lost, unmarked wrong 167 -> 170 of 1,896, the judge half as served 241 -> 241; not kept by the rule, landed on the owner's word (2026-12-24)
+
+The owner's order (2026-12-23): fix every kind of question a person asks of a sheet, then land, push, promote and run
+the production gate; and (2026-12-24) "Yes, land it" for the review session's build once it passes the keep gate. It
+did not pass; shown the gate below and the generated questions' gain, he answered "Land it". The build is the review
+session's F2 (the kinds list) with five corrections of the stock engine (`DECISIONS.md`, the entries of 2026-12-24),
+and the fixes of an outside review of it.
+
+**What a person sees.** Asked of the training tables on the build before the outside review's fixes (the review
+session's probes, recorded calls): "are there any duplicate songs" (Billboard) is True, very likely correct, where the
+live engine said False, likely correct; "is the average tmin higher for Summer than for Spring" (Climate) True, very
+likely correct (live: False, likely correct); "the difference in average wid between affection and achievement"
+(Happy) 372.04, right (live: 115); "how many players have an age greater than 21 and less than 28" (Fifa) 6,310, right
+(live: 8,326, marked likely correct); "what is the second highest age" the second different age (live: the second
+line's, 77 over two patients of 77 and one of 76). On production after the release, the made-up sheets below.
+
+**The kinds list and the corrections, by the generated questions** (the review session's sweep, `ask/gen2.py`'s 1,022
+questions over the 49 DataBench training tables, each answer computed from the rows): the live engine 354 right
+(34.6%); the kinds list's first increment 456 (44.6%), won 102, lost 0. Of the round-two check's answers the kinds list
+served likely or very likely correct, 151 of 153 are right. Of the five corrections: R1 changes 5 of the 267 generated
+questions with a recorded late decision, each wrong to right; S1 answers 83 of 88 nth questions over 44 tables right
+and none wrong unwarned (11 were wrong unwarned). The whole landed build was not swept.
+
+**The keep gate** (runs `kl3-gate`, judge half `regress/sets/frozen_reads/2026-12-24-kl3-judge.json`, record
+`regress/sets/gates/2026-12-24-kl3-gate.json`), against what is live (8113c50c: `tl-gate`, `tl-judge`); engine alone,
+first answers:
+
+| set | questions | right | won | lost | unmarked wrong |
+|---|---:|---:|---:|---:|---:|
+| WikiTableQuestions fresh (`wtq-fresh3`) | 1,000 | 800 -> 802 | 4 | 2 | 84 -> 84 |
+| DataBench never read (`databench-unread`) | 368 | 249 -> 248 | 0 | 1 | 38 -> 40 |
+| HiTab judge half (`hitab-judge`) | 296 | 241 -> 243 | 3 | 1 | 21 -> 21 |
+| fresh judge half | 296 | 221 -> 220 | 1 | 2 | 24 -> 25 |
+| **all** | **1,960** | | **8** | **6** | **167 -> 170** |
+
+Sign test on the wins and losses p = 0.79; the unmarked-wrong share 0.0881 -> 0.0897; the judge half as served (first
+answer, then the retry its mark owes) 241 -> 241 of 296; every set whole. The rule keeps a build whose wins are at least
+its losses and whose unmarked-wrong share does not rise: the share rose by three answers of 1,896, so it reads **not
+kept**. The record names the owner's words over it (`kept by`: "Land it", 2026-12-24), and the dev references below
+are kept under that record.
+
+By mechanism (counts only; the sets are read in totals): two of the three new unmarked wrong answers are DataBench
+questions where the stock list held its answer very likely wrong (owed the retry) and the kinds list now serves a text
+measured by its length, likely correct; the third is the judge half's. On the readable round-two check of the
+generated questions the kinds list's answers marked likely or very likely correct are right 151 times of 153. Two
+earlier runs of this build (records not committed) differ only as follows: before the outside review's line exception (`kl-gate`) it read 9
+won and 6 lost on the same unmarked totals, the exception (a printed line its label names is a line, fresh dev
+FD-0440) moving one HiTab answer, marked likely wrong on both runs, from right to wrong; before the time exception
+(`kl2-gate`, a time of a column of times has no characters) every set read as it does here.
+
+**Dev references re-recorded** (kept under the gate record; labels against the references of 8113c50c; decided
+answers are marked likely or very likely correct, warned ones likely wrong, and very likely wrong ones are retried in
+serving):
+
+| set | questions | decided right | decided wrong | warned right | warned wrong | very likely wrong |
+|---|---:|---:|---:|---:|---:|---:|
+| WikiTableQuestions dev | 300 | 232 -> 235 | 18 -> 20 | 12 -> 10 | 14 -> 14 | 24 -> 21 |
+| messy | 120 | 106 -> 106 | 5 -> 5 | 6 -> 6 | 2 -> 2 | 1 -> 1 |
+| fresh dev | 622 | 510 -> 513 | 6 -> 6 | 28 -> 25 | 30 -> 30 | 48 -> 48 |
+| DataBench dev | 300 | 264 -> 265 | 13 -> 14 | 12 -> 11 | 5 -> 6 | 6 -> 4 |
+| **all** | **1,342** | **1,112 -> 1,119** | **42 -> 45** | **58 -> 52** | **51 -> 52** | **79 -> 74** |
+
+Fourteen labels moved. Eight answers are now decided right: nt-1502, FD-0337 and 060_Bakery/15 were very likely
+wrong, nt-2919, nt-5753, FD-0118, FD-0331 and 050_ING/2 warned. The three answers newly decided wrong are each a
+reading of the gold or the grader, not of the question: "name a state listed at least 4 times" (nt-10814) is answered
+with the six such states, the gold's one among them; "how many networks do not air sports" (nt-8160) 3, counting
+"Independent", whose programming "varies", where the gold leaves it out; and "the median number of claims for the B2
+and S1 kinds" (053_Patents/18) 16 and 1, right, which the grader reads as wrong (below). Three moved within their
+marks' warnings: FD-0152, warned right, is now very likely wrong; "are there any organizations" (063_Influencers/0)
+takes the check of a repeated value, warned and now wrong; and 056_Emoji/3 is still right, now warned (its mark 0.86
+to 0.62).
+
+**The outside review.** Probes beyond the build's own examples found seven defects; each is fixed with a regression
+test that fails on the build without it (`tests/test_program.py`): a rounded day span answered 2 for 1,091 days and was
+listed first; a text cell that reads as a number had no length (four-character titles counted 3 of 5; the fix is the
+review session's form of it, under which a time of a column of times still has none, where the first form gave
+"2:05:31" seven characters); a calc whose
+left side a kind measures carried a coordinate no stock reading asks, moving stock candidates down the choice's
+options; a rank by weekday, year or month showed no cells; a place below the top counted by different numbers showed
+two names over one number and a formula reading a total line or a blank as a number; and two printed lines named by
+their labels were compared as groups (fresh dev FD-0440, "did us beet sugar production exceed cane sugar production in
+2021/22": the totals of every line holding each label answered No, the two lines' cells Yes). Left for the next
+release, each measured on a probe (`DECISIONS.md`): a column against its own average compared in floats on the
+candidate run and exactly when served (at a tie the choice groups the candidate with another answer; the served answer
+is right), a change asked by its size losing its change forms, and a place below the top of a date column counting
+lines. Found and not fixed here, an evaluation defect: the DataBench dev grader reads a label that holds a digit as a
+number (`regress/eval_sets.py` `databench_answer` over `_databench_number_or_none`: "B2" is 2), so "the median number
+of claims for the B2 and S1 kinds" (053_Patents/18), answered 16 and 1 beside their kinds, is graded wrong.
+
+**Cost**, the third list on recorded calls, paired, on the workstation: +45 ms median and +263 ms at the 90th
+percentile of engine time a question (measured on the kinds list's first build); one more closed call a question (the
+kinds call), and a third choice call where the kinds list holds a form of its own.
+
+**Checks** on the landed tree: the focused suites (program 217, answer 94, SQL AST 100, connected 64, deterministic
+emitters 78; 0 failed), the program suite without torch (215 passed, 2 skipped as torch-only), ruff F,E9, bandit -lll,
+compileall under Python 3.11 and `deploy.dependency_locks` as CI runs them, the hermetic `tests.run_all` (50 suites,
+exit 0; skipped as in CI: the tests that need the provisioned bundle or a key head), `regress.run_regression
+--offline` (9 passed, 0 failed, 4 known limitations), `npm run test:web` (exit 0), the live suites on the proxy
+(`tests.test_datasets` PASS, its chat follow-ups excluded by design; `tests.test_world` 82/82; `tests.test_geo` 51/51)
+and the demo replay (91 questions, every label as before: 87 right, 4 very likely wrong). Not run here: the browser
+suite (`npm run test:browser`; Playwright is not installed on this workstation), which CI runs on the push.
+
 ## Two lists, the stock list asked first: against the forms as shipped the keep gate reads 5 won, 3 lost, unmarked wrong 167 = 167, the judge half as served 238 -> 241; kept, no accuracy gain claimed (2026-12-23)
 
 The forms below were shipped on the owner's word over a gate that read not kept. The cause of its losses and the

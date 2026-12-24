@@ -51,7 +51,7 @@ _TYPE = {
     SQLType.UNKNOWN: ("object", "Text"),
 }
 # The aggregates whose running state is finalized into their value, each with that state (operators.py).
-_FINALIZED = {"AVG": "AverageState", "MEDIAN": "SeriesState", "STDEV": "SeriesState"}
+_FINALIZED = {"AVG": "AverageState", "MEDIAN": "SeriesState", "STDEV": "SeriesState", "PERCENTILE": "SeriesState", "CORREL": "PairSeriesState"}
 _BINARY_FUNCTION = {"+": "ADD", "-": "SUBTRACT", "*": "MULTIPLY", "/": "DIVIDE",
                     ">": "VERDICT_GT", ">=": "VERDICT_GE", "<": "VERDICT_LT", "<=": "VERDICT_LE", "=": "VERDICT_EQ", "<>": "VERDICT_NE"}
 _PREDICATE_FUNCTION = {
@@ -65,6 +65,7 @@ _PREDICATE_FUNCTION = {
     "IS": "IS",
     "IS NOT": "IS_NOT",
     "LIKE": "LIKE",
+    "NOT LIKE": "NOT_LIKE",
 }
 
 
@@ -1166,7 +1167,7 @@ class PythonEmitter:
         fields.extend(
             f"{aggregate.name}="
             + (
-                f"FINALIZE_{aggregate.function}(result.{aggregate.name})"
+                f"FINALIZE_{aggregate.function}(result.{aggregate.name}{_stated_level(aggregate)})"
                 if aggregate.function in _FINALIZED
                 else f"FINALIZE_COUNT_DISTINCT(result.{aggregate.name})" if aggregate.distinct
                 else f"result.{aggregate.name}"
@@ -1192,7 +1193,13 @@ class PythonEmitter:
             plan, aggregate.operand, "row", source_tables, source_values
         )
         function = "COUNT_DISTINCT" if aggregate.distinct else aggregate.function
-        return f"{function}(result.{aggregate.name}, {operand})"
+        # A correlation reads a second value of each row; a percentile's second argument is its level, which its
+        # FINALIZE takes (_stated_level).
+        second = (
+            "" if aggregate.second is None or isinstance(aggregate.second, LiteralValue)
+            else ", " + self._python_value(plan, aggregate.second, "row", source_tables, source_values)
+        )
+        return f"{function}(result.{aggregate.name}, {operand}{second})"
 
     @staticmethod
     def _aggregate_initial(aggregate: AggregateValue) -> str:
@@ -1298,6 +1305,12 @@ def _analysis_method(slug: str) -> str:
     return f"analysis_{slug}" if keyword.iskeyword(slug) else slug
 
 
+def _stated_level(aggregate: AggregateValue) -> str:
+    """What a percentile's FINALIZE takes after its state: the level the plan states, as a literal. Nothing of any
+    other aggregate."""
+    return f", {_python_literal(aggregate.second.value)}" if isinstance(aggregate.second, LiteralValue) else ""
+
+
 def _python_literal(value: object) -> str:
     if isinstance(value, Decimal):
         if not value.is_finite():
@@ -1360,8 +1373,9 @@ def _operator_imports(plan: AnalysisPlan) -> tuple[str, ...]:
                     names.add(aggregate.function)
                 if aggregate.function in _FINALIZED:
                     names.update({_FINALIZED[aggregate.function], f"FINALIZE_{aggregate.function}"})
-                if aggregate.operand is not None:
-                    add_value(aggregate.operand)
+                for operand in (aggregate.operand, aggregate.second):
+                    if operand is not None:
+                        add_value(operand)
         elif isinstance(view, WindowView):
             names.update({"SUM", "EQ", "LE", "ADD", "SUBTRACT", "DIVIDE"})
         elif isinstance(view, RunView):
@@ -1378,7 +1392,7 @@ def _orm_value(plan, value):
         raise TypeError("a span is not a join value")
     if isinstance(value, FunctionValue):
         operand = _orm_value(plan, value.operand)
-        if value.function in {"MONTH", "YEAR", "YEAR_MONTH", "WEEKDAY", "ABS", "BLANK_ZERO", "ROUND"}:
+        if value.function in {"MONTH", "YEAR", "YEAR_MONTH", "WEEKDAY", "DAY", "ABS", "BLANK_ZERO", "ROUND"}:
             raise TypeError(f"{value.function} is not a join value")
         return (
             f"cast({operand}, Text)"

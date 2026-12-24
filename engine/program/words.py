@@ -56,6 +56,12 @@ _CLOCK_STATED = re.compile(r"(?<![\w.:])(1[0-2]|0?[1-9])(?::([0-5]\d))?\s?([ap])
 # whose two ends the question states. A year written so is a period (YEARS_FROM). Until 2026-12-22 it read the number
 # 50 alone, and "patients in their 50s" counted the patients aged 50.
 _TENS_STATED = re.compile(r"(?<![\w.,/:-])([1-9]0)['’]?s\b")
+# A number written with a minus sign before its digits ("over -1", "colder than −5"): below zero. _NUMBER's own digits
+# begin after no hyphen, so a range's second end ("18-30") is no amount; until 2026-12-24 a minus sign hid its number
+# too, and "does every patient have a pregnancies over -1" read no number at all (the generated sweep's second round:
+# 11 of 15 such questions about every line answered No, each gold Yes). A hyphen after a word, a digit or a sign is no
+# minus ("top-5", "18-30").
+_SIGNED_STATED = re.compile(r"(?<![\w/.,:+\-\u2212])[-\u2212][$€£¥]?\d(?:\d|,(?=\d))*(?:\.\d+)?\s*%?")
 # Zeros alone: how a sheet and a question write the unit their figures count in ("($000)", "in 000s"), no amount.
 _ZEROS_ALONE = re.compile(r"0{2,}")
 
@@ -126,6 +132,17 @@ def _numbers(low: str, out: dict[str, float], late: bool = False) -> None:
         taken.append(match.span())
         for end in (int(match.group(1)), int(match.group(1)) + 9):
             out[coordinate(SLOT_NUMBER, number_text(end))] = NUMBER_ALONE
+    for match in _SIGNED_STATED.finditer(low) if late else ():
+        if any(start <= match.start() < end for start, end in taken):
+            continue
+        taken.append(match.span())
+        text = match.group(0).strip()
+        value = stated_number(text)
+        if value is None or value == 0:
+            continue
+        out[coordinate(SLOT_NUMBER, number_text(value))] = NUMBER_ALONE
+        if text.endswith("%"):
+            out[coordinate(SLOT_NUMBER, number_text(value * 100))] = NUMBER_ALONE / 2
     for match in _NUMBER.finditer(low):
         if any(start <= match.start() < end for start, end in taken):
             continue
@@ -321,14 +338,14 @@ def _table_words(table_id: str, index: TableIndex, question_words: set[str], raw
 
 def restated(question: str) -> bool:
     """Whether the late reading reads a number of the question another way than the stock reading does: a time by the
-    twelve-hour clock, or the ten numbers a two-digit ten begins (read_question's ``late``)."""
+    twelve-hour clock, the ten numbers a two-digit ten begins, or a number below zero (read_question's ``late``)."""
     low = fold(question)
-    return _CLOCK_STATED.search(low) is not None or _TENS_STATED.search(low) is not None
+    return any(form.search(low) is not None for form in (_CLOCK_STATED, _TENS_STATED, _SIGNED_STATED))
 
 
 def read_question(question: str, catalog: Catalog, decoder: Decoder, late: bool = False) -> Reading:
-    """The question's reading from its digits and the sheet's own words. late: a clock time and a two-digit ten are
-    read as the late list reads them (_numbers); the stock reading keeps the digits as written."""
+    """The question's reading from its digits and the sheet's own words. late: a clock time, a two-digit ten and a
+    number below zero are read as the late list reads them (_numbers); the stock reading keeps the digits as written."""
     low = fold(question)
     raw_words = _TOKEN.findall(low)
     question_words = set(raw_words)

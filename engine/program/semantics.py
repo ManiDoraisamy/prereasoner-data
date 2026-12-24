@@ -134,6 +134,51 @@ def is_serial_day(value: object) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and SERIAL_DAY_FIRST <= value <= SERIAL_DAY_LAST and float(value).is_integer()
 
 
+# A time of day as a day cell writes it: hours on the 24-hour clock and minutes, with seconds where written, after the
+# day ("2023-01-07T17:23:11.000", "4/27/1966 14:30"), and nothing after it but a zone written in marks and digits ("Z",
+# "+05:30"). A time a word follows (a 12-hour clock's mark, a zone's name) is not read: telling the half of the day
+# takes the word, and no word of any language is read here.
+_TIME_WRITTEN = re.compile(r"(?<![\d:])(\d{1,2}):(\d{2})(?::\d{2}(?:[.,]\d+)?)?")
+_TIME_ZONE = re.compile(r"(?:[Zz]|[+-]\d{1,2}(?::?\d{2})?)?")
+DAY_SECONDS = 86400
+
+
+def cell_time(cell: Cell | None) -> int | None:
+    """The time of day a day cell writes, in minutes after midnight: the time it writes after its day (17:23 is 1043;
+    "00:00" written is midnight, 0) or a serial day's fraction (0.75 is 18:00). None for a cell that writes no time
+    (a day alone, a whole serial day: a submission whose day alone is known was made at no hour the question can
+    keep), for a cell that is no day, and for one whose time a word follows. Until 2026-12-23 no reading of a cell
+    kept its time: "how many respondents have a submitted at before 6 am" counted every line."""
+    seconds = cell_seconds(cell)
+    return None if seconds is None else seconds // 60
+
+
+def cell_seconds(cell: Cell | None) -> int | None:
+    """The time of day a day cell writes, in seconds after midnight, as cell_time reads it (17:23:11 is 62591), the
+    seconds written after the minutes, a fraction of a second dropped; None where cell_time reads none. Lines taken by a
+    column's latest times read them to the second (language.Taken.by): the ten latest trips by tpep pickup datetime,
+    three of them in one minute, read to the minute took another trip's distance (the generated sweep over DataBench's
+    training tables, 2026-12-23)."""
+    if cell is None or cell.kind != V_DATE:
+        return None
+    raw = cell.raw
+    if isinstance(raw, (int, float)) and not isinstance(raw, bool):
+        if not math.isfinite(raw):
+            return None
+        seconds = round((raw - math.floor(raw)) * DAY_SECONDS)     # to the second, so 17:00 (0.7083...) is not 16:59
+        return min(seconds, DAY_SECONDS - 1) if seconds else None
+    if not isinstance(raw, str):
+        return None
+    if ":" not in raw:
+        return None
+    written = _TIME_WRITTEN.search(raw)
+    if written is None or int(written[1]) > 23 or int(written[2]) > 59 or not _TIME_ZONE.fullmatch(raw[written.end():].strip()):
+        return None
+    parts = written[0].split(":")
+    second = min(int(parts[2][:2]), 59) if len(parts) > 2 else 0
+    return int(written[1]) * 3600 + int(written[2]) * 60 + second
+
+
 def cell_text(cell: Cell | None) -> str | None:
     """A cell as an answer shows it: a number as exact text, a date as its ISO day, anything else as the sheet wrote it, spaces cleaned. A blank is None."""
     if cell is None or cell.kind == V_BLANK:

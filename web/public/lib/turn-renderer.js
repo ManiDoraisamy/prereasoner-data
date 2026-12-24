@@ -189,6 +189,8 @@
       if (calls('avg') || /\bavg\b|average/.test(label)) return 'average';
       if (calls('median') || /\bmedian\b/.test(label)) return 'median';
       if (calls('stdev') || /\bstandard deviation\b/.test(label)) return 'standard deviation';
+      if (calls('percentile') || /\bpercentile\b/.test(label)) return 'percentile';
+      if (calls('correl') || /\bcorrelation\b/.test(label)) return 'correlation';
       // "What is the highest purchase cost?" was badged EXTREMES (2026-10-01): one extreme is named.
       var highest = calls('max') || /\bmax\b/.test(label), lowest = calls('min') || /\bmin\b/.test(label);
       if (highest && lowest) return 'extremes';
@@ -266,6 +268,10 @@
       if (/ and /.test(named)) return 'Computed the ' + named + '.';
       return {count: 'Counted the rows.', average: 'Averaged the values.', median: 'Found the median value.',
         'standard deviation': 'Measured how far the values spread (their standard deviation).',
+        // a percentile and a correlation add nothing up: without a sentence of its own each read "Added up the
+        // values to get the total." (2026-12-23)
+        percentile: 'Found the value at the stated percentile of the values.',
+        correlation: 'Measured how closely the two columns rise and fall together (their correlation).',
         highest: 'Found the highest value.', lowest: 'Found the lowest value.',
         extremes: 'Found the highest and lowest values.'}[stepLabel(view)] || 'Added up the values to get the total.';
     }

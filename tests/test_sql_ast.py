@@ -491,6 +491,219 @@ def test_a_duration_is_how_long_rows_lasted_not_a_quantity_and_an_interval():
                                              for row in subscriptions["rows"]),)] == [(3,)]
 
 
+def test_a_span_between_two_scalar_days_reads_each_day_once():
+    """"How many days are there between the earliest and the latest order" (the generated sweep, 2026-12-23): a DateSpan
+    from one scalar subquery's day to another's, as a spreadsheet subtracts two dates. The day number reads a date's
+    digits eleven times, so each subquery is written once and its day read by name; the span runs until no other date.
+    Contrast: a line's span keeps its columns and its until date. Negative: a span from a column to a subquery, one
+    between subqueries that runs until a date, and one of a number are refused."""
+    import sqlite3
+    from datetime import date
+    from engine.sql_ast import DateSpan, ScalarSubquery
+
+    day = ColumnRef("orders", "day", SQLType.DATE)
+    amount = ColumnRef("orders", "amount", SQLType.INTEGER)
+
+    def end(function, of=day):
+        return ScalarSubquery(SelectQuery((SelectItem(Aggregate(function, of), "value"),), "orders"))
+
+    def between(start, finish, unit="day", until=None):
+        return SelectQuery((SelectItem(DateSpan(start, finish, unit, until), "value"),), "one")
+
+    connection = sqlite3.connect(":memory:")
+    connection.execute("CREATE TABLE orders (day TEXT, shipped TEXT, amount INTEGER)")
+    connection.execute("CREATE TABLE one (one INTEGER)")
+    connection.execute("INSERT INTO one VALUES (1)")
+    connection.executemany("INSERT INTO orders VALUES (?, ?, 1)", [("2024-02-28", "2024-03-01"), ("2025-12-27", None), ("2024-03-01", "2024-03-01"), (None, None)])
+    query = between(end("MIN"), end("MAX"))
+    validate_query(query)
+    sql = render_query(query)
+    assert sql.count("SELECT MIN(") == 1 and sql.count("SELECT MAX(") == 1, sql
+    assert connection.execute(sql).fetchall() == [((date(2025, 12, 27) - date(2024, 2, 28)).days,)] == [(668,)]
+    assert connection.execute(render_query(between(end("MAX"), end("MIN")))).fetchall() == [(-668,)]
+    weeks = between(end("MIN"), end("MAX"), "week")
+    validate_query(weeks)
+    assert connection.execute(render_query(weeks)).fetchall() == [(668 / 7,)]
+    connection.execute("DELETE FROM orders WHERE day IS NOT NULL")
+    assert connection.execute(sql).fetchall() == [(None,)], "no day, no days between: no date stands in"
+    # contrast: a line's span, as before
+    shipped = ColumnRef("orders", "shipped", SQLType.DATE)
+    line = SelectQuery((SelectItem(Aggregate("COUNT", Star())),), "orders", where=Comparison(DateSpan(day, shipped, "day", "2024-03-05"), ">", Literal(1, SQLType.INTEGER)))
+    validate_query(line)
+    assert '"span"' not in render_query(line)
+    for bad in (between(day, end("MAX")), between(end("MIN"), shipped), between(end("MIN"), None), between(end("MIN"), end("MAX"), until="2026-01-01"),
+                between(end("MIN", amount), end("MAX", amount)), between(day, shipped)):
+        try:
+            validate_query(bad)
+        except ASTValidationError:
+            continue
+        raise AssertionError("a span that is neither a line's nor between two scalar days validated")
+
+
+def test_a_lines_span_between_two_of_its_date_columns_runs_until_no_date():
+    """"What is the average number of days between recorded date and published date" (the generated sweep, 2026-12-23:
+    none of 6 such questions right): a line's days from one of its date columns to another, a DateSpan of two columns
+    until no date, the end's day number less the start's from each date's digits, as a spreadsheet subtracts two dates
+    and with no engine's calendar function; a line with no day in either column has none, a time of day is dropped,
+    and the lines' spans are totalled, averaged or ranged over (SPAN_AGGREGATES). Contrast: a span to the question's
+    date keeps its until. Negative: a column with itself, a number column, and a distinct count or a median of the
+    spans are refused."""
+    import sqlite3
+    from engine.sql_ast import DateSpan
+
+    day, shipped = ColumnRef("orders", "day", SQLType.DATE), ColumnRef("orders", "shipped", SQLType.DATE)
+    amount = ColumnRef("orders", "amount", SQLType.INTEGER)
+    connection = sqlite3.connect(":memory:")
+    connection.execute("CREATE TABLE orders (day TEXT, shipped TEXT, amount INTEGER)")
+    # 2 days (the leap day inside), none (no shipping day), 0, none (no order day), -5 (shipped before, the time dropped)
+    connection.executemany("INSERT INTO orders VALUES (?, ?, 1)", [("2024-02-28", "2024-03-01"), ("2025-12-27", None), ("2024-03-01", "2024-03-01"), (None, "2024-01-01"),
+                                                                    ("2024-03-10 23:59", "2024-03-05")])
+    span = DateSpan(day, shipped, "day", None)
+    for function, expected in (("AVG", -1.0), ("SUM", -3.0), ("MIN", -5.0), ("MAX", 2.0)):
+        query = SelectQuery((SelectItem(Aggregate(function, span), "value"),), "orders")
+        validate_query(query)
+        sql = render_query(query)
+        assert connection.execute(sql).fetchall() == [(expected,)], (function, sql)
+        assert "julianday" not in sql.lower() and "date_part" not in sql.lower() and "extract" not in sql.lower(), sql
+    longer = SelectQuery((SelectItem(Aggregate("COUNT", Star())),), "orders", where=Comparison(span, ">", Literal(1.0, SQLType.REAL)))
+    validate_query(longer)
+    assert connection.execute(render_query(longer)).fetchall() == [(1,)], "the 2 days alone"
+    assert connection.execute(render_query(SelectQuery((SelectItem(Aggregate("AVG", DateSpan(shipped, day, "day", None)), "value"),), "orders"))).fetchall() == [(1.0,)]
+    # contrast: a line's span to the question's date, as before
+    running = SelectQuery((SelectItem(Aggregate("COUNT", Star())),), "orders", where=Comparison(DateSpan(day, shipped, "day", "2026-01-01"), ">", Literal(1, SQLType.INTEGER)))
+    validate_query(running)
+    assert connection.execute(render_query(running)).fetchall() == [(2,)], "the 2 days and the running 2025-12-27"
+    for bad in (SelectQuery((SelectItem(DateSpan(day, day, "day", None), "value"),), "orders"), SelectQuery((SelectItem(DateSpan(day, amount, "day", None), "value"),), "orders"),
+                SelectQuery((SelectItem(Aggregate("COUNT", span, distinct=True), "value"),), "orders"), SelectQuery((SelectItem(Aggregate("MEDIAN", span), "value"),), "orders")):
+        try:
+            validate_query(bad)
+        except ASTValidationError:
+            continue
+        raise AssertionError("a span of a column with itself, of a number, or a distinct count or a median of spans validated")
+
+
+def test_a_date_columns_day_of_the_month_is_read_from_its_digits():
+    """"How many talks have a recorded date on day 15 of any month" (Ted: 229) was the count of the dates holding the
+    letters "15", the year 2015 too (525; the generated sweep, 2026-12-23): DatePart("day"), the day of the month read
+    from the date's ISO digits as its month is, one expression SQLite and PostgreSQL both run, with no engine's calendar
+    function; a time of day does not move it and a missing date is on no day. Contrast: the month of the same dates.
+    Negative: no other part name, nor a day of a column that is no date."""
+    import sqlite3
+    from engine.sql_ast import DATE_PARTS, DatePart, day_of_date_sql
+
+    day = ColumnRef("talks", "recorded", SQLType.DATE)
+    assert "day" in DATE_PARTS and day_of_date_sql("x") == "CAST(SUBSTR(CAST(x AS TEXT), 9, 2) AS INTEGER)"
+    connection = sqlite3.connect(":memory:")
+    connection.execute("CREATE TABLE talks (recorded TEXT, views INTEGER)")
+    connection.executemany("INSERT INTO talks VALUES (?, 1)", [("2015-03-15",), ("2015-04-02",), ("2016-01-15 10:00:00",), (None,), ("2020-02-15",), ("2015-12-01",)])
+
+    def counted(part, number):
+        query = SelectQuery((SelectItem(Aggregate("COUNT", Star())),), "talks", where=Comparison(DatePart(part, day), "=", Literal(number, SQLType.INTEGER)))
+        validate_query(query)
+        sql = render_query(query)
+        assert "julianday" not in sql.lower() and "strftime" not in sql.lower() and "extract" not in sql.lower(), sql
+        return connection.execute(sql).fetchall()
+
+    assert counted("day", 15) == [(3,)] and counted("day", 1) == [(1,)] and counted("day", 31) == [(0,)]
+    assert counted("month", 3) == [(1,)], "the month of the same dates: another condition"
+    for bad in (DatePart("dayofmonth", day), DatePart("day", ColumnRef("talks", "views", SQLType.INTEGER))):
+        try:
+            validate_query(SelectQuery((SelectItem(Aggregate("COUNT", Star())),), "talks", where=Comparison(bad, "=", Literal(15, SQLType.INTEGER))))
+        except ASTValidationError:
+            continue
+        raise AssertionError("an unknown date part, or a day of a column that is no date, validated")
+
+
+def test_a_distinct_count_reads_a_date_columns_years():
+    """"How many different years does the order date cover" (the generated sweep, 2026-12-23): COUNT(DISTINCT the year
+    of a date column), which validation refused as no column, star or row expression. A distinct count reads a date
+    column's years or year-months, and a MAX or a MIN their latest or earliest; a missing date is in none. Contrast:
+    the column's own different values, as before. Negative: no other aggregate reads a date part, nor a count that is
+    not distinct, nor a distinct MAX, nor a part of a column that is no date."""
+    import sqlite3
+    from engine.sql_ast import DatePart
+
+    day = ColumnRef("orders", "day", SQLType.DATE)
+    city = ColumnRef("orders", "city", SQLType.TEXT)
+
+    def counted(operand, function="COUNT", distinct=True):
+        return SelectQuery((SelectItem(Aggregate(function, operand, distinct=distinct), "value"),), "orders")
+
+    connection = sqlite3.connect(":memory:")
+    connection.execute("CREATE TABLE orders (city TEXT, day TEXT)")
+    connection.executemany("INSERT INTO orders VALUES (?, ?)", [("Paris", "2024-12-05"), ("Lyon", "2025-03-20"), ("Paris", "2025-03-02"), ("Nice", None), ("Lyon", "2023-01-01"), ("Lyon", "2025-03-20")])
+    for query, expected in ((counted(DatePart("year", day)), 3), (counted(DatePart("year_month", day)), 3), (counted(day), 4)):
+        validate_query(query)
+        assert connection.execute(render_query(query)).fetchall() == [(expected,)], render_query(query)
+    # and the latest or the earliest of them ("in the last year of the data")
+    for query, expected in ((counted(DatePart("year", day), "MAX", False), 2025), (counted(DatePart("year_month", day), "MIN", False), "2023-01")):
+        validate_query(query)
+        assert connection.execute(render_query(query)).fetchall() == [(expected,)], render_query(query)
+    for bad in (counted(DatePart("year", day), distinct=False), counted(DatePart("year", day), "MAX"), counted(DatePart("year", day), "SUM"), counted(DatePart("year", day), "AVG", False),
+                counted(DatePart("year", city)), counted(DatePart("decade", day))):
+        try:
+            validate_query(bad)
+        except ASTValidationError:
+            continue
+        raise AssertionError("an aggregate of a date part that is no distinct count of a date column's validated")
+
+
+def test_a_percentile_and_a_correlation_take_a_typed_second_argument():
+    """"What is the 90th percentile of ladder score", "what is the correlation between pregnancies and glucose" (the
+    generated sweep, 2026-12-23: 34 of 35 percentiles answered with the column's average, none of 31 correlations
+    right): the typed AST held no aggregate of two arguments. PERCENTILE(column, level) and CORREL(column, column)
+    carry theirs as a typed field (Aggregate.second: a number literal above 0 and below 1, or a second numeric
+    column), render as functions of the request's database in both dialects (engine/numeric.py
+    register_sqlite_decimal) and run there: the number at position level x (count - 1) of the column's numbers in
+    their order, between two positions the lower one and that fraction of the step up, and Pearson's correlation
+    over the rows holding both numbers. Contrast: the 50th percentile is the MEDIAN, which takes no second argument.
+    Negative: no other aggregate takes one, neither of the two goes without, a level of 0, of 1 or of 90 is no
+    fraction of the way, and neither reads a text column, a row expression, distinct values or one column twice."""
+    import sqlite3
+    from engine.numeric import register_sqlite_decimal
+
+    score, bonus, name = ColumnRef("scores", "score", SQLType.REAL), ColumnRef("scores", "bonus", SQLType.REAL), ColumnRef("scores", "name", SQLType.TEXT)
+
+    def figure(function, operand, second=None, distinct=False):
+        return SelectQuery((SelectItem(Aggregate(function, operand, distinct, second), "value"),), "scores")
+
+    def level(value):
+        return Literal(value, SQLType.REAL)
+
+    p90, middle, together = figure("percentile", score, level(0.9)), figure("PERCENTILE", score, level(0.5)), figure("CORREL", score, bonus)
+    assert render_query(p90) == 'SELECT PERCENTILE("scores"."score", 0.9) AS "value" FROM "scores"'
+    assert render_query(p90, dialect="sqlite_decimal") == 'SELECT decimal_percentile("scores"."score", 0.9) AS "value" FROM "scores"'
+    assert render_query(together) == 'SELECT CORREL("scores"."score", "scores"."bonus") AS "value" FROM "scores"'
+    assert render_query(together, dialect="sqlite_decimal") == 'SELECT decimal_correl("scores"."score", "scores"."bonus") AS "value" FROM "scores"'
+    connection = sqlite3.connect(":memory:")
+    register_sqlite_decimal(connection)
+    connection.execute("CREATE TABLE scores (name TEXT, score REAL, bonus REAL)")
+    # a line with no score is in no percentile of it, and a line missing either number is in no pair
+    connection.executemany("INSERT INTO scores VALUES (?, ?, ?)", [("a", 1.0, 1.0), ("b", 2.0, 3.0), ("c", 3.0, 2.0), ("d", 4.0, 4.0), ("e", None, 9.0), ("f", 6.0, None)])
+    for query, expected in ((p90, 5.2),                              # 1 2 3 4 6: position 3.6, 4 + 0.6 x (6 - 4)
+                            (middle, 3.0), (figure("MEDIAN", score), 3.0),
+                            (figure("PERCENTILE", bonus, level(0.25)), 2.0),      # 1 2 3 4 9: position 1
+                            (together, 0.8)):                        # (1,1) (2,3) (3,2) (4,4): spreads 5 and 5, shared 4
+        assert connection.execute(render_query(query)).fetchall() == [(expected,)], render_query(query)
+        exact = connection.execute(render_query(query, dialect="sqlite_decimal")).fetchall()
+        assert [(float(value),) for value, in exact] == [(expected,)] and isinstance(exact[0][0], str), (render_query(query, dialect="sqlite_decimal"), exact)
+    connection.execute("DELETE FROM scores WHERE name <> 'a'")
+    assert connection.execute(render_query(p90)).fetchall() == [(1.0,)], "the one number is at every level"
+    assert connection.execute(render_query(together)).fetchall() == [(None,)], "one pair has no correlation"
+    for bad in (figure("MEDIAN", score, level(0.5)), figure("SUM", score, bonus), figure("COUNT", score, level(0.9), distinct=True),
+                figure("PERCENTILE", score), figure("CORREL", score),
+                figure("PERCENTILE", score, level(0)), figure("PERCENTILE", score, level(1)), figure("PERCENTILE", score, level(90)), figure("PERCENTILE", score, Literal(True)),
+                figure("PERCENTILE", score, Literal("0.9", SQLType.TEXT)), figure("PERCENTILE", score, bonus), figure("PERCENTILE", name, level(0.9)),
+                figure("PERCENTILE", BinaryExpr(score, "*", bonus), level(0.9)), figure("PERCENTILE", score, level(0.9), distinct=True),
+                figure("CORREL", score, name), figure("CORREL", name, score), figure("CORREL", score, score), figure("CORREL", score, level(0.9)),
+                figure("CORREL", score, bonus, distinct=True)):
+        try:
+            validate_query(bad)
+        except ASTValidationError:
+            continue
+        raise AssertionError(f"an aggregate that states no one figure of two arguments validated: {bad.select[0].expression}")
+
+
 def test_a_superscript_is_no_number_to_the_date_and_duration_readers():
     """A superscript is a digit to str.isdigit that int cannot read: "the last ² days" and "20 m ² sold on 2024-03-05"
     raised ValueError (invalid literal for int(): '²') in the duration and date readers, and the question failed
@@ -2665,6 +2878,11 @@ TESTS = [
     test_star_is_only_a_projection_or_count_operand,
     test_pool_oracle_counts_only_eligible_denotation_hits_and_validates_checkpoints,
     test_a_duration_is_how_long_rows_lasted_not_a_quantity_and_an_interval,
+    test_a_span_between_two_scalar_days_reads_each_day_once,
+    test_a_lines_span_between_two_of_its_date_columns_runs_until_no_date,
+    test_a_date_columns_day_of_the_month_is_read_from_its_digits,
+    test_a_distinct_count_reads_a_date_columns_years,
+    test_a_percentile_and_a_correlation_take_a_typed_second_argument,
     test_a_superscript_is_no_number_to_the_date_and_duration_readers,
     test_proposal_import_rejects_malformed_model_text,
     test_decoded_sql_normalizer_preserves_multiline_statements_and_strips_fences,

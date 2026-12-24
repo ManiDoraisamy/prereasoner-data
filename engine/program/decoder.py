@@ -12,14 +12,37 @@ from __future__ import annotations
 import heapq
 from dataclasses import dataclass, replace
 from itertools import combinations
+from itertools import permutations
 from typing import Callable, Mapping, Sequence
 
 from engine.program.catalog import Catalog, CatalogTable
 from engine.program.index import Atom, TableIndex, index_of
 from engine.program.semantics import bands_named, fold
 from engine.program.names import SLOT_BANDS, GE, LE
+from engine.program.names import (EITHER_OR, GRAIN_WEEKDAY, KEPT_OVERALL, KEPT_REPEATED, KEPT_SINGLE, KEPT_STATED, LENGTH_CHARACTERS, LENGTH_WORDS, PLACE_HELD, SLOT_EITHER, SLOT_GRAIN,
+                                  SLOT_GROUPS, SLOT_LENGTH, SLOT_OWN, SLOT_PLACE)
+from engine.program.names import CHANGE_SHARE, EXTENT_DAYS, PAIRS_COUNTED, PAIRS_EACH, PAIRS_RANKED, SLOT_CHANGE, SLOT_EXTENT, SLOT_PAIRS, SLOT_PER
+from engine.program.names import CORRELATION, PERCENTILE, PERCENTILE_LEVELS, RELATION_CORRELATION, SLOT_PERCENTILE, SLOT_RELATION
+from engine.program.names import SLOT_TAKEN
+from engine.program.names import PRODUCT_LINES, PRODUCT_WEIGHTED, SLOT_PRODUCT
+from engine.program.names import MULTIPLES, SLOT_MULTIPLE
+from engine.program.names import DEVIATION_COUNTS, SLOT_DEVIATIONS
+from engine.program.names import SLOT_WITHIN, WITHIN_SHARE
+from engine.program.semantics import number_text
+from engine.program.language import Either, Groups, Named
+from engine.program.language import PeriodSpan
+from engine.program.language import InHours
+from engine.program.names import GRAIN_HOUR, SLOT_HOUR_BEFORE, SLOT_HOUR_FROM
+from engine.program.language import Both
+from engine.program.names import ANYWHERE, BOTH_AND, BOTH_WITHOUT, ENDS, SLOT_BOTH, STARTS
+from engine.program.language import CompareDays, DaysBetween
+from engine.program.names import APART_FIGURE, APART_LINES, SLOT_APART
+from engine.program.names import GAP_OPS, HIGHEST, SLOT_GAP
+from engine.program.names import SLOT_TAKEN_BY
+from engine.program.names import COLUMN_COUNT, SHEET_BLANKS, SHEET_COLUMNS, SLOT_SHEET
+from engine.program.catalog import KIND_TABLE
 from engine.sheet.names import V_NUMBER
-from engine.program.language import (condition_coordinates, SUMMED_IN, Absent, Between, Words, Across, Agg, Taken, addresses_printed, shows_its_choice, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, answer_type_of, is_sound, measure_columns, measure_coordinates, peers_name, period_from_name, shown_together, Stated, STATED_POWERS)
+from engine.program.language import (condition_coordinates, SUMMED_IN, Absent, Between, Words, Across, Agg, Taken, addresses_printed, shows_its_choice, Breakdown, Calc, Check, Col, OneOf, Compare, CompareLength, CompareOwn, OWN_BOUNDS, OWN_ENDS, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, answer_type_of, is_sound, measure_columns, measure_coordinates, peers_name, period_from_name, shown_together, Stated, STATED_POWERS)
 from engine.program.names import (SLOT_BOUNDS, EACH_BOUND, BETWEEN, CELL_AGGREGATES, FIRST, LAST, ORDER_ENDS, LONGEST_RUN, LOWEST, RUN, SERIES_AGGREGATES, SLOT_ORDER, A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, ANY, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, EVERY, EVERY_COLUMN, GT, IS, LT, NEIGHBOURS, NO, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, AGG, AVG, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, MAX, MIN, MINUS, NE, NUMBER_AGGREGATES, OVER, PLUS, RANK, ROW_OPS, SHOW, SLOT_AGGREGATE,
                                   SLOT_ANSWER_TYPE, SLOT_BLANK, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_COMPARISON, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_DIRECTION, SLOT_ENTITY, SLOT_FILTER, SLOT_FORM, SLOT_KEY, SLOT_LINE, SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION,
                                   SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, SUM, TIMES, BREAKDOWN_GRAINS, GRAIN_CALENDAR_MONTH, GRAIN_YEAR, PERCENT_OP, contains_parts, coordinate, slot_of, SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED, MANY_NAMED, SLOT_TIE)
@@ -30,6 +53,20 @@ _LINE_GROUP = -2
 _SECTION_GROUP = -3
 _PLACE_GROUP = -4     # a line listed before or after the line a value names
 _WEEKDAY_GROUP = -1000     # a date column's days of the week, from here down by its position: a group beside the column's own
+_LENGTH_GROUP = -20000     # a text column's length against a stated number, from here down by its position: a group beside the column's own
+_OWN_GROUP = -40000        # a number column against a figure of its own, from here down by its position: a group beside the column's own
+_EITHER_GROUP = -100000    # either of two conditions, from here down by its place among those built: each a group of its own
+_HOUR_GROUP = -60000       # a time column's part of the day, from here down by its position: a group beside the column's own (a day and an hour)
+HOURS_READ_MOST = 2        # the likeliest hours the kinds call reads a part of the day as starting at, and as ending before
+_APART_GROUP = -60000      # a line's days between two of its date columns against a stated number: one such condition, a group beside the columns' own
+_MONTHDAY_GROUP = -80000   # a date column's day of the month, from here down by its position: a group beside the column's own period
+EITHER_SIDES_MOST = 3       # a column's likeliest conditions that may be a side of an either
+EITHER_OWN_SIDES_MOST = 8   # the same, where both sides are that one column's
+EITHER_COLUMNS_MOST = 3     # the likeliest columns an either's two sides are of
+EITHER_PAIRS_MOST = 6       # the likeliest pairs built as an either
+_BOTH_GROUP = -200000      # two parts of one column's cells, both held or one without the other, from here down by its place among those built: each a group of its own
+BOTH_PAIRS_MOST = 6         # the likeliest pairs of one column's parts built so
+STATED_GROUPS_MOST = 2     # the stated numbers groups are tried as kept against, the likeliest
 
 
 @dataclass(frozen=True, slots=True)
@@ -104,6 +141,7 @@ _CLOSE = 1e-8
 NAMED_VALUES_MOST = 6          # as many values as a question names together, and the reading's set question offers (closed.value_set_question):
                                # "coal, petroleum liquids, petroleum coke, natural gas, and other fossil gas" beside a facility type (FD-0209)
 RUN_ANCHORS = 3                # a run of a column's values is read from its three likeliest values the reading names
+PAIR_COLUMNS = 3               # the pairs two columns make are read among a slot's three likeliest columns
 RUN_PRIOR = -0.1               # a run scores as the value it is read from, just under it: the value alone is listed first
 _LINK_SLOTS = {SLOT_MEASURE: 0, SLOT_KEY: 0, SLOT_SHOWN: 0, SLOT_VALUE: 1, SLOT_CONTAINS: 1, SLOT_LINE: 1, SLOT_SECTION: 1, SLOT_TABLE: 2}
 _ATOM_KINDS = {IsNumber: 0, IsBlank: 1, InSection: 3, OnLine: 4}
@@ -358,18 +396,35 @@ class Decoder:
         for index in self.indexes.values():
             index.warm()
 
-    def decode(self, reading: Reading, *, k: int = 50, weights: Weights = DEFAULT_WEIGHTS, late: bool = False) -> Decoded:
+    def decode(self, reading: Reading, *, k: int = 50, weights: Weights = DEFAULT_WEIGHTS, late: bool = False, kinds: bool = False) -> Decoded:
         """The top k programs, best first, each scored and its contributions named. late: the late forms are built too
         (the late list, engine/program/answer.py); without them the list is the stock list, which no late form and no
-        late evidence changes by a program, a score or a place."""
-        programs, candidates, frames, pops = self.enumerate(reading, k=k, weights=weights, late=late)
+        late evidence changes by a program, a score or a place. kinds: the forms of the kinds list are built too, those
+        the kinds call reads (_Search.kind) and those built on the late reading since the late list was kept; without
+        them the late list is the one no such form changes."""
+        programs, candidates, frames, pops = self.enumerate(reading, k=k, weights=weights, late=late, kinds=kinds)
         scored = [score_program(program, reading, self.catalog, weights) for program in programs]
-        order = sorted(range(len(scored)), key=lambda at: (round(-scored[at].score, _ROUND), len(scored[at].contributions), at))
-        return Decoded(_one_of_each_twin(tuple(scored[at] for at in order)), candidates, frames, pops)
+        return Decoded(_one_of_each_twin(_best_first(scored)), candidates, frames, pops)
 
-    def enumerate(self, reading: Reading, *, k: int = 50, weights: Weights = DEFAULT_WEIGHTS, late: bool = False) -> tuple[list[Program], int, int, int]:
+    def decode_kinds(self, reading: Reading, late: Decoded, *, k: int = 50, weights: Weights = DEFAULT_WEIGHTS, places: int = 25) -> Decoded | None:
+        """The kinds list's programs: the late list's with the forms of the kinds list among them. ``reading`` is the
+        late reading with what the kinds call reads, ``late`` the late list's decode. The list's own forms are the
+        programs this reading's decode with them (decode kinds) holds that ``late`` does not: they take at most
+        ``places`` of the k places, best first, and the late list's programs the others, each scored by this reading,
+        all in the decoder's order. A kind's term put fifty kept-groups forms on one list and left on it no plain
+        filter, which the late list had answered by (fresh dev, 2026-12-23): a list's own forms never crowd out the
+        forms the list before it held. None where the decode holds no such form: the kinds list is the late list."""
+        decoded = self.decode(reading, k=k, weights=weights, late=True, kinds=True)
+        held = {scored.program for scored in late.programs}
+        own = [scored for scored in decoded.programs if scored.program not in held][:places]
+        if not own:
+            return None
+        kept = [score_program(scored.program, reading, self.catalog, weights) for scored in late.programs[:k - len(own)]]
+        return Decoded(_one_of_each_twin(_best_first([*own, *kept])), decoded.candidates, decoded.frames, decoded.pops)
+
+    def enumerate(self, reading: Reading, *, k: int = 50, weights: Weights = DEFAULT_WEIGHTS, late: bool = False, kinds: bool = False) -> tuple[list[Program], int, int, int]:
         """The search alone: programs in the order the frames give them, the size of the kept space, the frames, the tuples popped."""
-        search = _Search(self, reading, weights, late)
+        search = _Search(self, reading, weights, late, kinds)
         frames: list[_Frame] = []
         for table in search.linked_tables():
             frames.extend(search.table_frames(table))
@@ -392,7 +447,7 @@ class Decoder:
         # every program of one number states it by its size, in place of the figure as written (_by_its_size)
         if search.s(coordinate(SLOT_SIZE, STATED_BY_SIZE)) > 0:
             frames = [_Frame(frame.base, frame.slots, lambda options, b=frame.build: _by_its_size(b(options), self.indexes)) for frame in frames]
-        return _best(frames, k, self.policy, lambda program: _without_held_places(program, self.indexes))
+        return _best(frames, k, self.policy, lambda program: _without_held_places(program, self.indexes), kinds)
 
 
 def _without_held_places(program: Program, indexes: Mapping[str, TableIndex]) -> Program:
@@ -430,6 +485,12 @@ def _without_held_places(program: Program, indexes: Mapping[str, TableIndex]) ->
         return program if len(kept) == len(where) else replace(program, where=tuple(kept))
     except (ValueError, KeyError):        # a form that cannot stand without the section is its own reading
         return program
+
+
+def _best_first(scored: Sequence[ScoredProgram]) -> tuple[ScoredProgram, ...]:
+    """Scored programs in the decoder's order: by rounded score, then the fewer contributions, then the order given."""
+    order = sorted(range(len(scored)), key=lambda at: (round(-scored[at].score, _ROUND), len(scored[at].contributions), at))
+    return tuple(scored[at] for at in order)
 
 
 def _one_of_each_twin(scored: tuple) -> tuple:
@@ -485,9 +546,10 @@ def _bound(frame: _Frame, indices: tuple[int, ...]) -> float | None:
     return total
 
 
-def _best(frames: list[_Frame], k: int, policy: Policy, reading_of: Callable[[Program], Program] | None = None) -> tuple[list[Program], int, int, int]:
+def _best(frames: list[_Frame], k: int, policy: Policy, reading_of: Callable[[Program], Program] | None = None, kinds: bool = False) -> tuple[list[Program], int, int, int]:
     """The k best programs of the frames, best first. ``reading_of`` gives the one reading two programs may both state
-    (_without_held_places): only the first of them is listed."""
+    (_without_held_places): only the first of them is listed. ``kinds``: a line shown by the text its own length ranks
+    ("which name is the longest") is sound, a form of the kinds list (language.is_sound own_length)."""
     heap: list[tuple[float, int, tuple[int, ...]]] = []
     candidates = 0
     for at, frame in enumerate(frames):
@@ -522,7 +584,7 @@ def _best(frames: list[_Frame], k: int, policy: Policy, reading_of: Callable[[Pr
                     visited.add((at, following))
                     heapq.heappush(heap, (round(-bound, _ROUND), at, following))
         program = frame.build(tuple(frame.slots[j][i].payload for j, i in enumerate(indices)))
-        if program is None or program in seen or not is_sound(program):
+        if program is None or program in seen or not is_sound(program, own_length=kinds):
             continue
         seen.add(program)
         if reading_of is not None:
@@ -540,7 +602,7 @@ def _score(frame: _Frame, indices: tuple[int, ...]) -> float:
 
 def _absent_listing(table_id: str, shown: Col, key: Col, by: Col, where: tuple[Condition, ...]) -> Show | None:
     """A listing of shown whose key no line holding where holds; none where a condition reads a band or a printed line."""
-    if any(isinstance(condition, (InSection, OnLine)) or condition.column.table != by.table for condition in where):
+    if any(isinstance(condition, (InSection, OnLine, Either)) or condition.column.table != by.table for condition in where):
         return None
     return Show(table_id, (shown,), (), listing=True, absent=Absent(key, by, where))
 
@@ -551,9 +613,10 @@ BAND_KEYS_MOST = 3     # the number columns stated ranges are tried as the group
 class _Search:
     """One question's frames."""
 
-    def __init__(self, decoder: Decoder, reading: Reading, weights: Weights, late: bool = False):
+    def __init__(self, decoder: Decoder, reading: Reading, weights: Weights, late: bool = False, kinds: bool = False):
         self.decoder = decoder
         self.late = late     # the late forms are built too (Decoder.decode)
+        self.kinds = kinds   # and the kinds list's (Decoder.decode)
         self.reading = reading
         self.weights = weights
         self.policy = decoder.policy
@@ -826,12 +889,118 @@ class _Search:
             out[atom.condition] = atom
         for atom in self.reading_atoms(table, index):
             out.setdefault(atom.condition, atom)
+        for atom in self.either_atoms(table, index, list(out.values())):
+            out.setdefault(atom.condition, atom)
+        for atom in self.both_atoms(table, index, list(out.values())):
+            out.setdefault(atom.condition, atom)
         held = [(_Option(self.atom_score(atom), atom), _atom_order(table, atom)) for atom in out.values()]
         held.sort(key=lambda item: (round(-item[0].score, _ROUND), item[1]))
         return [option for option, _ in held]
 
     def atom_score(self, atom: Atom) -> float:
         return sum(self.s(name) for name in atom.names) + (RUN_PRIOR if atom.run else 0.0)
+
+    def kind(self, slot: str, value: str) -> float:
+        """What the kinds call reads of one kind of question (closed.kinds_scores), for the kinds list alone
+        (engine/program/answer.py): a kind's forms are built for no stock list and no late list, whatever its reading
+        holds."""
+        return self.s(coordinate(slot, value)) if self.kinds else 0.0
+
+    def own_bounds(self) -> dict[float, set[str]]:
+        """Each number the compared call reads as a bound, with the comparison it reads for it (bounds:<number>=<comparison>),
+        where it reads two or more numbers so (bounds:each); empty otherwise."""
+        own: dict[float, set[str]] = {}
+        for name in self.positive(SLOT_BOUNDS) if self.checks.lend else ():
+            stated, _, op = name.split(":", 1)[1].partition("=")
+            if op:
+                own.setdefault(float(stated), set()).add(op)
+        return own
+
+    def either_atoms(self, table: CatalogTable, index: TableIndex, atoms: list[Atom]) -> list[Atom]:
+        """Either of two conditions as one condition ("patients with hypertension or heart disease", language.Either),
+        only where the kinds call reads the question so (either:or above zero): the likeliest pairs
+        (EITHER_PAIRS_MOST) of the conditions the reading scores above zero, one of each of two different columns of the
+        table, the earlier column first; each column's likeliest conditions (EITHER_SIDES_MOST) of the likeliest
+        columns (EITHER_COLUMNS_MOST). One condition of the sets a frame takes, in a group of its own, so it stands
+        beside the others a question states; its two sides need share no line, as two conditions that both hold must.
+
+        Where the compared call reads two or more numbers as bounds, a comparison is a side only by one of them, and
+        two comparisons are sides by two different ones: a question states each bound once, and a number it holds to
+        bound nothing is none ("either a unit price over 55 or a tax 5% over 12.1" over a column headed "Tax 5%":
+        the header's 5 and 0.05 filled one column's sides, the likeliest four all its own, and no either was built;
+        the generated sweep, 2026-12-23). The pairs are ranked whole: the likeliest sides of all may be one column's.
+
+        Two sides of one column too, where they are the lines outside a range ("an age below 21 or above 38") or the
+        texts holding either of two parts ("names that mention james or thomas"), as language.Either takes them: the
+        first was answered with one of its two bounds, or with the second bound moved to another column, and the
+        second with one of its two words (the generated sweep, 2026-12-23: none of seven right)."""
+        if self.kind(SLOT_EITHER, EITHER_OR) <= 0:
+            return []
+        own = self.own_bounds()
+        bounded = lambda condition: isinstance(condition, Compare) and isinstance(condition.number, (int, float))     # noqa: E731
+        by_column: dict[Col, list[Atom]] = {}
+        sides = [atom for atom in atoms if isinstance(atom.condition, (Equals, NotEquals, Contains, InPeriod, InYears, Compare, Between, IsBlank))
+                 and atom.condition.column.position >= 0 and not getattr(atom.condition, "stated", False) and not atom.run and self.atom_score(atom) > 0
+                 and not (own and bounded(atom.condition) and float(atom.condition.number) not in own)]
+        for atom in sorted(sides, key=lambda atom: (round(-self.atom_score(atom), _ROUND), _atom_order(table, atom))):
+            by_column.setdefault(atom.condition.column, []).append(atom)
+        columns = sorted(by_column, key=lambda column: (round(-self.atom_score(by_column[column][0]), _ROUND), column.position))[:EITHER_COLUMNS_MOST]
+        pairs = []
+        ordered = sorted(columns, key=lambda column: column.position)
+        for a, b in (*combinations(ordered, 2), *((column, column) for column in ordered)):
+            # one column's own two sides are few of the pairs its conditions make (language.Either takes a range's
+            # outside and two parts of a text alone), so more of them are tried
+            most = EITHER_SIDES_MOST if a != b else EITHER_OWN_SIDES_MOST
+            for at, first in enumerate(by_column[a][:most]):
+                for second in by_column[b][:most] if a != b else by_column[a][at + 1:most]:
+                    if own and bounded(first.condition) and bounded(second.condition) and first.condition.number == second.condition.number:
+                        continue
+                    either = _either_of(first.condition, second.condition)
+                    if either is not None:
+                        pairs.append((round(-(self.atom_score(first) + self.atom_score(second)), _ROUND), _atom_order(table, first), _atom_order(table, second), either))
+        pairs.sort(key=lambda pair: pair[:3])
+        return [index.atom_of(either, _EITHER_GROUP - at) for at, (_score, _a, _b, either) in enumerate(pairs[:EITHER_PAIRS_MOST])]
+
+    def both_atoms(self, table: CatalogTable, index: TableIndex, atoms: list[Atom]) -> list[Atom]:
+        """Two parts of one column's cells as one condition (language.Both), only where the kinds call reads the
+        question so: both held (both:and above zero: "job titles containing both analyst and associate", "talks that
+        list both en and es", a list's items being parts of its cell) or one held and the other not (both:without:
+        "talks that have en but not es"). Two parts of one column were two conditions of one group, which no set of
+        conditions takes together: the first counted the titles holding "analyst", where 7 hold both, and "how many
+        posts list test 1 without test 2" was served 0 for 420 (the generated sweep, 2026-12-23: 2 of 17 such
+        questions right). The pairs are the likeliest
+        (BOTH_PAIRS_MOST) of the parts the reading scores above zero that some cell holds, each column's likeliest
+        parts (EITHER_OWN_SIDES_MOST) of the likeliest columns (EITHER_COLUMNS_MOST), ranked whole as an either's
+        own-column pairs are; each is one condition in a group of its own, so it stands beside the others a question
+        states. A pair that says no more than one of its parts makes none (_both_of).
+
+        Which of two parts is the one not held, the reading does not say: the not it reads (comparison:!=) is the whole
+        condition's, and a part scores the same on either side. Both orders are built, alike in score, and the choice
+        reads which the question means."""
+        kinds = [value for value in (BOTH_AND, BOTH_WITHOUT) if self.kind(SLOT_BOTH, value) > 0]
+        if not kinds:
+            return []
+        by_column: dict[Col, list[Atom]] = {}
+        parts = [atom for atom in atoms if isinstance(atom.condition, Contains) and not atom.condition.negated and atom.condition.column.position >= 0
+                 and not atom.run and self.atom_score(atom) > 0 and index.mask(atom.condition)]
+        for atom in sorted(parts, key=lambda atom: (round(-self.atom_score(atom), _ROUND), _atom_order(table, atom))):
+            by_column.setdefault(atom.condition.column, []).append(atom)
+        columns = sorted(by_column, key=lambda column: (round(-self.atom_score(by_column[column][0]), _ROUND), column.position))[:EITHER_COLUMNS_MOST]
+        pairs = []
+        for column in sorted(columns, key=lambda column: column.position):
+            likeliest = by_column[column][:EITHER_OWN_SIDES_MOST]
+            for at, first in enumerate(likeliest):
+                for second in likeliest[at + 1:]:
+                    pairs.append((round(-(self.atom_score(first) + self.atom_score(second)), _ROUND), _atom_order(table, first), _atom_order(table, second), first.condition, second.condition))
+        pairs.sort(key=lambda pair: pair[:3])
+        built: dict[Both, None] = {}
+        for _score, _a, _b, first, second in pairs[:BOTH_PAIRS_MOST]:
+            for value in kinds:
+                for held, other in ((first, second), (second, first)):
+                    both = _both_of(held, other, without=value == BOTH_WITHOUT)
+                    if both is not None:
+                        built.setdefault(both)
+        return [index.atom_of(both, _BOTH_GROUP - at) for at, both in enumerate(built)]
 
     def unheld_options(self, table: CatalogTable, index: TableIndex) -> list[_Option]:
         """A whole year the question states, as the value of a column of year numbers that holds no such year: "were any
@@ -871,6 +1040,20 @@ class _Search:
         taken = sum(self.s(name) for name in sorted(shared))
         return [_Option(option.score - taken, option.payload) for option in held]
 
+    def names_side(self, index: TableIndex, option: _Option) -> bool:
+        """Whether the reading itself names one side of a contrast: its condition scores above zero. For the kinds
+        list, a whole year the reading holds as a period is named too where the side is that year of a column of plain
+        year numbers: the condition is the column's value (reading_atoms), a coordinate no reading scores for a column
+        of many years, so the second side of two such years, which the column's own coordinate counts once
+        (without_shared), scored nothing. "The difference in average tmin between 2020 and 2019" was answered with one
+        cell less another, and "by what percentage did the number of tornadoes change from 2020 to 2021" with a share
+        of all the lines (the generated sweep, 2026-12-23: 1 of 6 and none of 14 right)."""
+        if option.score > 0:
+            return True
+        condition = option.payload.condition
+        return (self.kinds and isinstance(condition, Equals) and isinstance(condition.value, float) and condition.value == int(condition.value)
+                and condition.column.position in index.year_columns and self.s(coordinate(SLOT_PERIOD, str(int(condition.value)))) > 0)
+
     def left_atoms(self, held: list[_Option], *, shared_only: bool = False) -> list[_Option]:
         """Conditions as a calc's left side reads them: what only that side fills is named as the left's, since a - b is not b - a."""
         if not self.positive(SLOT_CALC_LEFT):
@@ -909,6 +1092,8 @@ class _Search:
                 continue
             position = int(column[len(prefix):])
             out.append(index.atom_of(Contains(Col(table.id, position), text, anchor), position))
+            if not_equal and self.kinds:     # "names that do not mention james": the text cells that do not hold it
+                out.append(index.atom_of(Contains(Col(table.id, position), text, anchor, negated=True), position))
         for name in self.by_slot.get(SLOT_VALUE, ()):
             body = name.split(":", 1)[1]
             if not body.startswith(prefix):
@@ -948,6 +1133,16 @@ class _Search:
                 if text in index.nested_bands:      # the lines one level under it ("the census regions" under its band)
                     out.append(index.atom_of(InSection(table.id, text, direct=True), _SECTION_GROUP))
         periods = [period_from_name(name.split(":", 1)[1]) for name in self.positive(SLOT_PERIOD)]
+        # a day of any month of any year ("on day 15 of any month"), which only the kinds call writes (closed.KINDS
+        # month_day): a condition of its own beside the column's other period ("on the 15th of a month in 2020" holds
+        # both), of written dates alone, as a day of the week is, and on the kinds list alone
+        monthdays = [span for span in periods if span.monthday is not None] if self.kinds else []
+        periods = [span for span in periods if span.monthday is None]
+        if monthdays:
+            dated = [position for position, days in enumerate(table.days) if position not in index.date_columns and self.s(coordinate(SLOT_FILTER, Col(table.id, position).name)) > 0 and any(days)]
+            for position in (*index.date_columns, *dated):
+                if table.table.columns[position].kind != V_NUMBER:
+                    out.extend(index.atom_of(InPeriod(Col(table.id, position), span), _MONTHDAY_GROUP - position) for span in monthdays)
         if periods:
             # a column the sheet types as dates; or one the reading itself asks to filter that holds any day
             named = [position for position, days in enumerate(table.days) if position not in index.date_columns and self.s(coordinate(SLOT_FILTER, Col(table.id, position).name)) > 0 and any(days)]
@@ -979,16 +1174,13 @@ class _Search:
         numbers = [float(name.split(":", 1)[1]) for name in self.positive(SLOT_NUMBER)]
         if numbers:
             # the comparisons the reading names, a range aside (it has its own atoms below); any of them when it names none
-            asked = [op for op in dict.fromkeys(name.split(":", 1)[1].split("@", 1)[0] for name in self.positive(SLOT_COMPARISON)) if op != BETWEEN] or COMPARE_OPS
+            named = [op for op in dict.fromkeys(name.split(":", 1)[1].split("@", 1)[0] for name in self.positive(SLOT_COMPARISON)) if op != BETWEEN]
+            asked = named or COMPARE_OPS
             # where the compared call reads two or more numbers as bounds (bounds:each), each is built under its own
             # comparison alone (bounds:<number>=<comparison>): "distance above 1.59 and fare below 12.1" is no distance
             # below 1.59. One bound keeps every comparison the reading names, as before the call: the list a question of
             # one number is chosen from is the one the mark was fitted on.
-            own: dict[float, set[str]] = {}
-            for name in self.positive(SLOT_BOUNDS) if self.checks.lend else ():
-                stated, _, op = name.split(":", 1)[1].partition("=")
-                if op:
-                    own.setdefault(float(stated), set()).add(op)
+            own = self.own_bounds()
             for position in index.number_columns:
                 col = Col(table.id, position)
                 ops = [op for op in asked if op in COMPARE_OPS and not (op == EQ and position in index.few_numbers)]     # a few-valued column states its values as Equals
@@ -1002,6 +1194,21 @@ class _Search:
                 for high, high_op in highs:
                     if low < high and (low_op == GT or high_op == LT):     # both ends kept is the range the range question reads (Between)
                         out.extend(index.atom_of(Between(Col(table.id, position), low, high, open_low=low_op == GT, open_high=high_op == LT), position) for position in index.number_columns)
+            # a text's length against a stated number ("names of more than 29 characters", "reviews under 50 words"):
+            # only where the kinds call reads the question as measuring a text by its length, of the columns it can mean,
+            # and under the comparisons the reading names; a length stated with none is that length ("titles of 3
+            # words"), so the number a rank counts its lines by ("the 3 longest posts") fills no list with comparisons
+            for column, characters, _asked in self.lengths_asked(table):
+                measure = Words(column, characters=characters)
+                out.extend(index.atom_of(CompareLength(measure, op, number), _LENGTH_GROUP - column.position)
+                           for op in (named or (EQ,)) if op in COMPARE_OPS for number in numbers if number not in own or op in own[number])
+            # a line's days between two of its date columns against a stated number ("how many talks took more than 104
+            # days from recorded date to published date"): only where the kinds call reads the lines kept so
+            # (apart:lines above zero), of the date columns the reading likeliest filters by, in each order, under the
+            # comparisons the reading names; a number of days stated with none is that number
+            for option in self.days_apart(table, index, SLOT_FILTER) if self.kind(SLOT_APART, APART_LINES) > 0 else ():
+                out.extend(index.atom_of(CompareDays(option.payload, op, number), _APART_GROUP)
+                           for op in (named or (EQ,)) if op in COMPARE_OPS for number in numbers if number not in own or op in own[number])
         # a range between the two likeliest numbers the question states, both ends kept ("a score between 300 and 310"):
         # only where the order call's range question reads one
         ends = self.range_ends()
@@ -1016,6 +1223,64 @@ class _Search:
                     for century in sorted({int(number) // 100 * 100 for number in held if ends[0] <= number % 100 <= ends[1]}):
                         column = Col(table.id, position)
                         out.append(Atom(Between(column, century + ends[0], century + ends[1]), position, condition_coordinates(Between(column, ends[0], ends[1]))))
+        # a column against a figure of its own ("an age above the average", "how many have the highest fare"): only
+        # where the kinds call reads the question so, of the number columns the reading names. A bound is read under
+        # the comparison the reading names, from above and from below where it names none; an end is the lines that
+        # hold it.
+        bounds = [op for op in dict.fromkeys(name.split(":", 1)[1].split("@", 1)[0] for name in self.positive(SLOT_COMPARISON)) if op in (GT, GE, LT, LE)] or [GT, LT]
+        for function in (*OWN_BOUNDS, *OWN_ENDS):
+            if self.kind(SLOT_OWN, function) <= 0:
+                continue
+            for position in sorted(index.number_columns):
+                column = Col(table.id, position)
+                if table.columns[position].kind == "number" and self.named_column(column) > 0:
+                    out.extend(index.atom_of(CompareOwn(column, op, function), _OWN_GROUP - position) for op in ((EQ,) if function in OWN_ENDS else bounds))
+            # a date column's lines in the latest or the earliest year, or month, its days hold ("published in the last
+            # year of the data"): the same end, of a date the reading names; which grain is the choice's to read
+            for position in sorted(index.date_columns) if function in OWN_ENDS else ():
+                column = Col(table.id, position)
+                if self.named_column(column) > 0:
+                    out.extend(index.atom_of(CompareOwn(column, EQ, function, grain), _OWN_GROUP - position) for grain in BREAKDOWN_GRAINS)
+        # a bound that is a multiple of the column's own figure ("an age more than twice the average", "at least half
+        # the highest age"): only where the kinds call reads a multiple, of each figure it reads of a column's own, for
+        # the number columns the reading names and under the comparisons a bound is read under above. A multiple of
+        # the highest or the lowest is a bound as the average's is. Read as the number it states, "half" gave 'Age is
+        # at least 0.5', and with no number to hold every line was counted (the generated sweep, 2026-12-23).
+        multiples = [factor for factor in MULTIPLES if self.kind(SLOT_MULTIPLE, number_text(factor)) > 0]
+        for factor in multiples:
+            for function in (*OWN_BOUNDS, *OWN_ENDS):
+                if self.kind(SLOT_OWN, function) <= 0:
+                    continue
+                for position in sorted(index.number_columns):
+                    column = Col(table.id, position)
+                    if table.columns[position].kind == "number" and self.named_column(column) > 0:
+                        out.extend(index.atom_of(CompareOwn(column, op, function, factor=factor), _OWN_GROUP - position) for op in bounds)
+        # standard deviations above or below the column's average ("an age more than two standard deviations above the
+        # average"): only where the kinds call reads a number of them, for the number columns the reading names and
+        # under the comparisons a bound is read under above, each from the other side too ("more than 2 standard
+        # deviations below the mean" names "more than" and "below"). Read as the number it states, "over 2 standard
+        # deviations above the mean age" gave 'Age is above 2', and with no number every line was counted (the
+        # generated sweep, 2026-12-23).
+        sides = list(dict.fromkeys((*bounds, *({GT: LT, GE: LE, LT: GT, LE: GE}[op] for op in bounds))))
+        for deviations in DEVIATION_COUNTS:
+            if self.kind(SLOT_DEVIATIONS, deviations) <= 0:
+                continue
+            for position in sorted(index.number_columns):
+                column = Col(table.id, position)
+                if table.columns[position].kind == "number" and self.named_column(column) > 0:
+                    out.extend(index.atom_of(CompareOwn(column, op, AVG, deviations=deviations), _OWN_GROUP - position) for op in sides)
+        # within a percent of the column's average on either side ("an age within 10% of the average"): only where the
+        # kinds call reads the question so, of each number the reading states, a percent as stated ("10 percent") or
+        # as the share a percent sign states (10% is 0.1), for the number columns the reading names. Read as the
+        # number it states, it gave 'Age is at least 0.1' and 'dy is equal to 10' (the generated sweep, 2026-12-23).
+        if self.kind(SLOT_WITHIN, WITHIN_SHARE) > 0:
+            for stated in self.positive(SLOT_NUMBER):
+                number = float(stated.split(":", 1)[1])
+                percent = round(number * 100, 9) if 0 < number < 1 else number
+                for position in sorted(index.number_columns) if 0 < percent < 100 else ():
+                    column = Col(table.id, position)
+                    if table.columns[position].kind == "number" and self.named_column(column) > 0:
+                        out.append(index.atom_of(CompareOwn(column, BETWEEN, AVG, within=percent), _OWN_GROUP - position))
         for comparison in self.positive(SLOT_COMPARISON):
             op = comparison.split(":", 1)[1]
             if "@" in op or op == BETWEEN:
@@ -1023,6 +1288,10 @@ class _Search:
             scored = sorted((position for position in index.number_columns if self.s(coordinate(SLOT_FILTER, Col(table.id, position).name)) > 0), key=lambda position: (round(-self.s(coordinate(SLOT_FILTER, Col(table.id, position).name)), _ROUND), table.column_rank[position]))[:self.policy.compared_columns]
             for a in scored:
                 out.extend(index.atom_of(CompareColumns(Col(table.id, a), op, Col(table.id, b)), a) for b in scored if a != b)
+                # a multiple of the other column's number on the line ("the age at least double the fare" was answered
+                # 'Age is at least Fare', 593 for 412; the generated sweep, 2026-12-23): only where the kinds call reads
+                # a multiple, under a comparison a bound is read under
+                out.extend(index.atom_of(CompareColumns(Col(table.id, a), op, Col(table.id, b), factor=factor), a) for factor in multiples if op in (GT, GE, LT, LE) for b in scored if a != b)
         out.extend(self.line_compared_atoms(table, index))
         for blank in self.positive(SLOT_BLANK):
             word = blank.split(":", 1)[1]
@@ -1030,6 +1299,26 @@ class _Search:
                 out.extend(index.atom_of(IsNumber(Col(table.id, position)), position) for position in index.number_columns if self.s(coordinate(SLOT_FILTER, Col(table.id, position).name)) > 0)
             else:
                 out.extend(self._blank_atom(table, index, position, filled=word == "filled") for position in range(len(table.columns)))
+                out.extend(self.empty_list_atoms(table, index, filled=word == "filled"))
+        # a part of the day a column of times falls in ("how many respondents have a submitted at before 6 am", "...
+        # between 9 am and 5 pm"): only where the kinds call reads an hour the part starts at or ends before (the
+        # generated sweep over DataBench's training tables, 2026-12-23: each was answered by every line or a day's)
+        out.extend(index.atom_of(part, _HOUR_GROUP - part.column.position) for part in self.hours_asked(table))
+        return out
+
+    def empty_list_atoms(self, table: CatalogTable, index: TableIndex, filled: bool) -> list[Atom]:
+        """A list with no item, beside a blank cell, for the kinds list alone: "how many articles have nothing in
+        keywords" is the 5,951 cells written "[]", each a filled cell, and the blank condition counted the cells left
+        blank (the generated sweep, 2026-12-23: 2 of 4 such questions right). Of each column of lists the reading names
+        that holds such a cell: the lines whose number of items is 0 or, where the reading reads filled, above 0 (a
+        list that lists something), read from the same words as the blank condition, which stays beside it in the
+        column's group. By the cells alone."""
+        out = []
+        for position in table.list_columns if self.kinds else ():
+            column = Col(table.id, position)
+            if self.named_column(column) > 0 and index.mask(CompareLength(Words(column), EQ, 0.0)):
+                names = index.atom_of(IsBlank(column, filled=filled), position).names
+                out.append(Atom(CompareLength(Words(column), GT if filled else EQ, 0.0), position, names))
         return out
 
     @staticmethod
@@ -1106,6 +1395,57 @@ class _Search:
         keep = self.policy.wide_columns if len(table.columns) > self.policy.wide_table else len(options)
         return [options[at] for at in order[:keep]]
 
+    def pair_options(self, table: CatalogTable, columns: Sequence[_Option], slot: str, asked: str, typed: bool = False, read_by: str = SLOT_PAIRS) -> list[_Option]:
+        """The pairs a slot's likeliest columns make, best first, each in sheet order and scored as its two columns
+        together with what the kinds call reads is asked of pairs (``asked``: pairs:counted, pairs:ranked, pairs:each;
+        of two number columns' correlation, relation:correlation, the relation slot ``read_by``):
+        a question that names two columns for one group ("which pair of sex and chest pain type has the most patients",
+        "how many different combinations of school and sex") reads both in the slot, and a pair with a column it does
+        not name scores below the other column alone. None where the kinds call reads no such question."""
+        read = self.kind(read_by, asked)
+        if read <= 0:
+            return []
+        top = [option.payload for option in columns if isinstance(option.payload, Col) and option.payload.position >= 0][:PAIR_COLUMNS]
+        options = []
+        for one, other in combinations(top, 2):
+            pair = tuple(sorted((one, other), key=lambda column: column.position))
+            score = read + sum(self.s(coordinate(slot, column.name)) for column in pair)
+            if typed:
+                score += self.type_score(answer_type_of(Show(table.id, pair), self.decoder.catalog.column_kind))
+            options.append(_Option(score, pair))
+        return sorted(options, key=lambda option: (round(-option.score, _ROUND), tuple(table.column_rank[column.position] for column in option.payload)))
+
+    def days_apart(self, table: CatalogTable, index: TableIndex, slot: str) -> list[_Option]:
+        """The days between two of a line's date columns (language.DaysBetween), best first: each order of the slot's
+        likeliest date columns, never a column with itself. A figure's start is the column the question names first
+        where the reading says which (calc_left: "from A to B" is B less A, and "between A and B" names A first); a
+        condition's two orders score alike ("the date more than 1600 days after the user created at" names its end
+        first), and the choice tells them apart."""
+        dates = self.column_options(table, index.date_columns, slot)[:PAIR_COLUMNS]
+        options = []
+        for start, end in permutations(dates, 2):
+            sided = self.s(coordinate(SLOT_CALC_LEFT, coordinate(SLOT_MEASURE, start.payload.name))) if slot == SLOT_MEASURE else 0.0
+            options.append(_Option(start.score + end.score + sided, DaysBetween(start.payload, end.payload)))
+        rank = table.column_rank
+        return sorted(options, key=lambda option: (round(-option.score, _ROUND), rank[option.payload.start.position], rank[option.payload.end.position]))
+
+    def ordered_pairs(self, table: CatalogTable, index: TableIndex, figures: Sequence[_Option]) -> list[_Option]:
+        """The (figure, order) pairs a figure over the lines another column's values take reads (language.Taken.by),
+        best first: each of the measure's likeliest number columns (``figures``, a date column none) with each of the
+        likeliest date columns and the likeliest number columns the reading names (named_column: as the measure, or as
+        what it shows, groups by or filters: "the 10 days with the latest fecha" read fecha as a condition's), never the
+        figure's own column, each scored as its two columns."""
+        rank, dates = table.column_rank, set(index.date_columns)
+        top = [option for option in figures if isinstance(option.payload, Col) and option.payload.position not in dates][:PAIR_COLUMNS]
+
+        def likeliest(positions):
+            named = [_Option(self.named_column(Col(table.id, position)), Col(table.id, position)) for position in positions]
+            return sorted(named, key=lambda option: (round(-option.score, _ROUND), rank[option.payload.position]))[:PAIR_COLUMNS]
+
+        orders = likeliest(sorted(dates)) + likeliest([position for position in index.number_columns if position not in dates])
+        options = [_Option(figure.score + order.score, (figure.payload, order.payload)) for figure in top for order in orders if order.payload != figure.payload]
+        return sorted(options, key=lambda option: (round(-option.score, _ROUND), rank[option.payload[0].position], rank[option.payload[1].position]))
+
     def measure_options(self, table: CatalogTable, index: TableIndex, *, dates: bool = False, arithmetic: bool = True) -> list[_Option]:
         """Measures: a number column; two under an operator; peers added across; a size; for a rank, a date column read as its day."""
         key = (table.id, "measures", dates, arithmetic)
@@ -1137,15 +1477,68 @@ class _Search:
         # a column of prose measured by its words ("the longest post") or, a list aside, its characters ("the lengths of
         # the longest headlines"), where the reading names it as the measure: the two are built alike and the choice reads
         # which the question means
+        worded: dict[tuple[int, bool], float] = {}
         for position in table.prose_columns:
             named = self.s(coordinate(SLOT_MEASURE, Col(table.id, position).name))
             if named > 0:
-                options.append(_Option(named, Words(Col(table.id, position))))
-                if position in table.character_counts:
-                    options.append(_Option(named, Words(Col(table.id, position), characters=True)))
+                worded[(position, False)] = named
+                if position in table.character_columns:
+                    worded[(position, True)] = named
+        # and any text column by its characters ("which name is the longest", "the average length of a title"), prose
+        # also by its words, where the kinds call reads the question as measuring a text by its length (length:<unit>):
+        # the columns the reading names, as the measure or as what it shows, groups by or filters
+        for column, characters, asked in self.lengths_asked(table):
+            worded[(column.position, characters)] = max(worded.get((column.position, characters), 0.0), self.named_column(column)) + asked
+        options.extend(_Option(score, Words(Col(table.id, position), characters=characters)) for (position, characters), score in worded.items())
         held = sorted(((option, _measure_order(table, option.payload)) for option in options), key=lambda item: (round(-item[0].score, _ROUND), item[1]))
         self.slots[key] = [option for option, _ in held]
         return self.slots[key]
+
+    def named_column(self, column: Col) -> float:
+        """How far the reading names a column a kind of question reads (a text its length is read of, a number compared
+        with its own figure): as the measure, or as what the question shows, groups by or filters."""
+        return max(self.s(coordinate(slot, column.name)) for slot in (SLOT_MEASURE, SLOT_SHOWN, SLOT_KEY, SLOT_FILTER))
+
+    def lengths_asked(self, table: CatalogTable) -> list[tuple[Col, bool, float]]:
+        """The text columns a question the kinds call reads as measuring a text by its length can mean, each with the
+        unit read (characters or words, of any text column, lists aside: a list's number is its items) and the unit's
+        score: the columns the reading names (named_column). None where the call reads no length."""
+        out = []
+        for characters, unit in ((True, LENGTH_CHARACTERS), (False, LENGTH_WORDS)):
+            asked = self.kind(SLOT_LENGTH, unit)
+            if asked <= 0:
+                continue
+            for position in sorted(table.character_columns):
+                column = Col(table.id, position)
+                if self.named_column(column) > 0:
+                    out.append((column, characters, asked))
+        # a list's number is its items ("talks with more than one available language", "articles that list at least
+        # three keywords"): read under the words unit, as Words counts a list, of the list columns the reading names.
+        # A list has no characters, so until 2026-12-23 no length was read of one.
+        asked = self.kind(SLOT_LENGTH, LENGTH_WORDS)
+        if asked > 0:
+            out.extend((Col(table.id, position), False, asked) for position in table.list_columns if self.named_column(Col(table.id, position)) > 0)
+        return out
+
+    def hours_asked(self, table: CatalogTable) -> list[InHours]:
+        """The parts of the day a question the kinds call reads as keeping rows by their time of day can mean: from
+        each of the likeliest hours it reads the part as starting at (hour_from), up to each it reads it as ending
+        before (hour_before), and each alone; of the columns of times (CatalogTable.time_columns) the reading names, or
+        the table's one. None where the call reads no hour, and none of a column whose cells write no time."""
+        if not self.kinds:
+            return []
+
+        def read(slot: str) -> list[int]:
+            names = sorted(self.positive(slot), key=lambda name: (round(-self.s(name), _ROUND), name))[:HOURS_READ_MOST]
+            return [int(name.split(":", 1)[1]) for name in names]
+
+        starts, ends = read(SLOT_HOUR_FROM), read(SLOT_HOUR_BEFORE)
+        if not starts and not ends:
+            return []
+        timed = sorted(table.time_columns)
+        columns = timed if len(timed) == 1 else [position for position in timed if self.named_column(Col(table.id, position)) > 0]
+        parts = [*((start, None) for start in starts), *((None, end) for end in ends), *((start, end) for start in starts for end in ends if start < end)]
+        return [InHours(Col(table.id, position), start, end) for position in columns for start, end in parts]
 
     def percent_options(self, top: list[_Option], rates: list[_Option], index: TableIndex) -> list[_Option]:
         """A measure and a rate column (TableIndex.rate_columns): the rate's share of the measure (PercentOf) where the
@@ -1353,6 +1746,44 @@ class _Search:
             read = s(coordinate(SLOT_AGGREGATE, function))
             if read > 0:
                 frames += self.condition_frames(agg + read + self.type_score(A_NUMBER), (plain,), lambda options, where, f=function: Agg(f, options[0], table.id, where), table, index, placed)
+        # a percentile of a number column ("the 95th percentile of delivery times"), at each percent the kinds call
+        # reads (percentile:<percent> above zero), and the correlation of two number columns the reading names ("the
+        # correlation between rainfall and crop yield"), the earlier column first, only where the kinds call reads one
+        # (relation:correlation above zero): figures no aggregate of the reading names
+        for level in PERCENTILE_LEVELS:
+            read = self.kind(SLOT_PERCENTILE, level)
+            if read > 0:
+                frames += self.condition_frames(agg + read + self.type_score(A_NUMBER), (plain,), lambda options, where, at=level: Agg(PERCENTILE, options[0], table.id, where, level=at), table, index, placed)
+        related = self.pair_options(table, plain, SLOT_MEASURE, RELATION_CORRELATION, read_by=SLOT_RELATION)
+        if related:
+            frames += self.condition_frames(agg + self.type_score(A_NUMBER), (related,), lambda options, where: Agg(CORRELATION, options[0][0], table.id, where, also=options[0][1]), table, index, placed, max_policy=2)
+        # a figure of two number columns multiplied line by line ("the total of price times quantity"), of the pairs the
+        # measure's likeliest columns make, the earlier column first, only where the kinds call reads one (product:lines
+        # above zero). The reading's measure is one choice of one column: "what is the sum of age times resting bp across
+        # all patients" named RestingBP alone, measure_options multiplies only two columns the reading both names, and
+        # the answer was 'the total of RestingBP' (the generated sweep, 2026-12-23). The same program the stock list
+        # builds where the reading names both columns, per currency as any amount is (_per_unit).
+        multiplied = self.pair_options(table, plain, SLOT_MEASURE, PRODUCT_LINES, read_by=SLOT_PRODUCT)
+        for function in NUMBER_AGGREGATES if multiplied else ():
+            base = agg + s(coordinate(SLOT_AGGREGATE, function)) + s(coordinate(SLOT_ROW_OP, TIMES)) + self.type_score(A_NUMBER)
+            frames += self.condition_frames(base, (multiplied,), lambda options, where, f=function: _product(f, options[0], table.id, where, unit, index), table, index, placed, max_policy=2)
+        # one column's average weighted by another ("the average price weighted by units sold"), of the same pairs, only
+        # where the kinds call reads one (product:weighted above zero): "what is the average age weighted by resting bp"
+        # was answered 'the average of Age' (the generated sweep, 2026-12-23: none of 7 right). The figure is the column
+        # the reading's measure names the more firmly, the other the weight; where it names the two alike, both orders,
+        # for the choice to decide (_weighed). Not where the lines name their currency: a figure per currency is no calc.
+        weighed = [_Option(option.score, sides) for option in self.pair_options(table, plain, SLOT_MEASURE, PRODUCT_WEIGHTED, read_by=SLOT_PRODUCT)
+                   for sides in _weighed(option.payload, self.s)] if unit is None else []
+        if weighed:     # an average, one number over the kept lines (language.form_of)
+            frames += self.condition_frames(agg + self.type_score(A_NUMBER) + s(coordinate(SLOT_AGGREGATE, AVG)), (weighed,), lambda options, where: _weighted_average(table.id, options[0], where, index), table, index, placed, max_policy=2)
+        # the average, the highest, the lowest or the total of each line's days between two of its date columns ("the
+        # average number of days between recorded date and published date"): only where the kinds call reads a figure
+        # of those days (apart:figure above zero), of the date columns the reading likeliest measures, in each order
+        apart = self.kind(SLOT_APART, APART_FIGURE)
+        spans = self.days_apart(table, index, SLOT_MEASURE) if apart > 0 else []
+        for function in NUMBER_AGGREGATES if spans else ():
+            base = agg + apart + s(coordinate(SLOT_AGGREGATE, function)) + self.type_score(A_NUMBER)
+            frames += self.condition_frames(base, (spans,), lambda options, where, f=function: _days_figure(f, options[0], table.id, where), table, index, placed)
         count = agg + s(coordinate(SLOT_AGGREGATE, COUNT)) + self.type_score(A_COUNT)
         # a figure of lines taken by place ("the average age of the first three on the list", "how many of the first ten
         # games were wins"): only where the order call reads the first or the last lines, the question states how
@@ -1369,6 +1800,35 @@ class _Search:
                         frames += self.condition_frames(base, (measures,), lambda options, where, f=function, t=taken: _taken(f, options[0], table.id, where, t), table, index, atoms, max_policy=2)
                 if s(coordinate(SLOT_AGGREGATE, COUNT)) > 0:
                     frames += self.condition_frames(count + placed_at + s(stated), (), lambda options, where, t=taken: _taken(COUNT, None, table.id, where, t), table, index, atoms, min_conditions=1, max_policy=2)
+        # a total or an average of the few highest or lowest numbers of a column ("what is the total of the three highest
+        # age values" was answered with the three lines, "what is the average of the five highest age values" with the
+        # average of the ages above 5: the generated sweep, 2026-12-23, none of 10 right): the lines holding the
+        # measure's own highest or lowest numbers, as many as the question states (Taken by a direction), of the number
+        # columns the reading names, only where the kinds call reads that end (taken:highest, taken:lowest above zero)
+        # and the reading holds that figure; not where the lines name their currency, whose figures are given per currency
+        for end in DIRECTIONS if unit is None else ():
+            read_end = self.kind(SLOT_TAKEN, end)
+            for n, stated in self.rank_counts() if read_end > 0 else ():
+                for function in (SUM, AVG):
+                    read = s(coordinate(SLOT_AGGREGATE, function))
+                    if read > 0:
+                        frames += self.condition_frames(agg + read + self.type_score(A_NUMBER) + read_end + s(stated), (plain,), lambda options, where, f=function, t=Taken(end, n): _taken(f, options[0], table.id, where, t), table, index, atoms, max_policy=2)
+        # a total, an average, a lowest or a highest of a column over the few lines holding another column's highest or
+        # lowest values, a date column's latest or earliest ("what is the average tmin of the 10 days with the latest
+        # fecha" was answered with the average of tmin where fecha holds "10", "what is the average views of the 10 talks
+        # with the latest recorded date" with the average of views: the generated sweep over DataBench's training
+        # tables, 2026-12-23, none of 10 right): of the number columns the reading names as the measure, each taken by
+        # a date or a number column it names (Taken.by, never the figure's own column), as many as the question states,
+        # only where the kinds call reads that end (taken_by:highest, taken_by:lowest above zero) and the reading holds
+        # that figure; not where the lines name their currency, whose figures are given per currency
+        for end in DIRECTIONS if unit is None else ():
+            read_end = self.kind(SLOT_TAKEN_BY, end)
+            ordered = self.ordered_pairs(table, index, plain) if read_end > 0 else []
+            for n, stated in self.rank_counts() if ordered else ():
+                for function in NUMBER_AGGREGATES:
+                    read = s(coordinate(SLOT_AGGREGATE, function))
+                    if read > 0:
+                        frames += self.condition_frames(agg + read + self.type_score(A_NUMBER) + read_end + s(stated), (ordered,), lambda options, where, f=function, e=end, c=n: _taken(f, options[0][0], table.id, where, Taken(e, c, options[0][1])), table, index, atoms, max_policy=2)
         # "the US and Jamaica combined", "members from Lawton and Oklahoma City": a total or a count over a choice of named
         # values is one figure over both; an average, a lowest or a highest of a choice is a rank's question
         frames += self.condition_frames(count, (), lambda options, where: Agg(COUNT, None, table.id, where), table, index, placed, choices=True)
@@ -1385,14 +1845,86 @@ class _Search:
         # a list column's items counted apart beside its whole cells ("how many unique speakers" of "['A', 'B']" cells)
         listed_columns = [option for option in keys if option.payload.position in table.list_columns]
         frames += self.condition_frames(distinct, (listed_columns,), lambda options, where: Agg(COUNT_DISTINCT, options[0], table.id, where, items=True), table, index, placed, max_policy=2) if listed_columns else []
+        # the different years, or months, a date column's days fall in, beside its different days ("how many different
+        # years does the published date cover"): a late form, the grain the choice's to read as a breakdown's is
+        # the pairs two columns make, counted ("how many different combinations of sex and chest pain type")
+        paired = self.pair_options(table, keys, SLOT_MEASURE, PAIRS_COUNTED)
+        if paired:
+            frames += self.condition_frames(distinct, (paired,), lambda options, where: _pairs_counted(table.id, options[0], where), table, index, placed, max_policy=2)
+        # a date column's different years or months ("over how many years do the invoices run"): only where the kinds
+        # call reads it (extent:year, extent:year_month above zero)
+        for grain in BREAKDOWN_GRAINS:
+            covered = self.kind(SLOT_EXTENT, grain)
+            dated_keys = [option for option in keys if option.payload.position in index.date_columns] if covered > 0 else []
+            if dated_keys:
+                frames += self.condition_frames(distinct + covered, (dated_keys,), lambda options, where, g=grain: Agg(COUNT_DISTINCT, options[0], table.id, where, grain=g), table, index, placed, max_policy=2)
+        frames += self.groups_frames(table, index, placed, distinct, listed, keys, columns)
+        # one average over a key's groups of each group's own lines or total ("the average number of orders per
+        # customer": the lines over the number of different customers), a number: only where the kinds call reads it
+        # (per:count, per:sum above zero)
+        per_keys = self.column_options(table, all_positions, SLOT_KEY) if self.kinds and self.positive(SLOT_PER) else []
+        averaged = s(coordinate(SLOT_FORM, CALC)) + table_score + self.type_score(A_NUMBER)
+        if per_keys and self.kind(SLOT_PER, COUNT) > 0:
+            frames += self.condition_frames(averaged + self.kind(SLOT_PER, COUNT) + s(coordinate(SLOT_AGGREGATE, COUNT)), (per_keys,),
+                                            lambda options, where: _group_average(table.id, COUNT, None, options[0], where), table, index, placed, max_policy=2)
+        if per_keys and self.kind(SLOT_PER, SUM) > 0:
+            frames += self.condition_frames(averaged + self.kind(SLOT_PER, SUM) + s(coordinate(SLOT_AGGREGATE, SUM)), (per_keys, plain),
+                                            lambda options, where: _group_average(table.id, SUM, options[1], options[0], where), table, index, placed, max_policy=2)
+        # a date key's years or months as the groups ("the average number of reviews per month"), beside its different
+        # days: which of them is the choice's to read, as a breakdown's grain is
+        dated_per = [option for option in per_keys if option.payload.position in index.date_columns and table.own_days(option.payload.position) is not None]
+        for grain in BREAKDOWN_GRAINS if dated_per else ():
+            if self.kind(SLOT_PER, COUNT) > 0:
+                frames += self.condition_frames(averaged + self.kind(SLOT_PER, COUNT) + s(coordinate(SLOT_AGGREGATE, COUNT)), (dated_per,),
+                                                lambda options, where, g=grain: _group_average(table.id, COUNT, None, options[0], where, g, table.own_days(options[0].position)),
+                                                table, index, placed, max_policy=2)
+            if self.kind(SLOT_PER, SUM) > 0:
+                frames += self.condition_frames(averaged + self.kind(SLOT_PER, SUM) + s(coordinate(SLOT_AGGREGATE, SUM)), (dated_per, plain),
+                                                lambda options, where, g=grain: _group_average(table.id, SUM, options[1], options[0], where, g, table.own_days(options[0].position)),
+                                                table, index, placed, max_policy=2)
+        # the highest group's figure less the lowest's, or over it ("what is the difference between the highest and the
+        # lowest average unit price across branch values" was answered with the column's own highest less its lowest, and
+        # "how far apart are the highest and lowest average tmin among the season values" with each season's average: the
+        # generated sweep, 2026-12-23, none of 13 right): one ranking of a key's groups by their lines counted or a number
+        # column added or averaged, its two ends (language.group_gap), only where the kinds call reads it (gap:difference,
+        # gap:ratio above zero), each figure ordered by the reading's aggregate. A count needs no number column; a total or
+        # an average is not built where the lines name their currency, whose figures are given per currency.
+        gap_keys = self.column_options(table, all_positions, SLOT_KEY) if self.kinds and self.positive(SLOT_GAP) else []
+        for value, op in GAP_OPS.items() if gap_keys else ():
+            read = self.kind(SLOT_GAP, value)
+            if read <= 0:
+                continue
+            ends = averaged + read + s(coordinate(SLOT_CALC_OP, op))
+            frames += self.condition_frames(ends + s(coordinate(SLOT_AGGREGATE, COUNT)), (gap_keys,),
+                                            lambda options, where, o=op: _group_gap(table.id, o, COUNT, None, options[0], where), table, index, placed, max_policy=2)
+            for function in (SUM, AVG) if unit is None and plain else ():
+                frames += self.condition_frames(ends + s(coordinate(SLOT_AGGREGATE, function)), (gap_keys, plain),
+                                                lambda options, where, o=op, f=function: _group_gap(table.id, o, f, options[1], options[0], where), table, index, placed, max_policy=2)
         # rank
         rank = s(coordinate(SLOT_FORM, RANK)) + table_score
         rank_measures = self.measure_options(table, index, dates=True)
         counts = self.rank_counts()
         group_keys = self.column_options(table, all_positions + ([SECTION] if any(table.section_texts) else []), SLOT_KEY, typed=True)
+        pair_keys = self.pair_options(table, group_keys, SLOT_KEY, PAIRS_RANKED, typed=True)
+        # the place a named line or group holds in a ranking ("where does Alabama rank among states by number of
+        # tornadoes"): only where the kinds call reads one (place:held above zero). A rank whose conditions name the
+        # line, or a value of the group's key, answers with its place among the rest (_line_place, _group_place); the
+        # answer is a number, so the keys score as keys alone
+        held_place = self.kind(SLOT_PLACE, PLACE_HELD)
+        place_keys = self.column_options(table, all_positions, SLOT_KEY) if held_place > 0 else []
+        weekday = self.kind(SLOT_GRAIN, GRAIN_WEEKDAY)     # a date key's day of the week as the group, only where the kinds call reads it
+        hour = self.kind(SLOT_GRAIN, GRAIN_HOUR)           # a time column's hour of the day as the group, the same
         for direction in DIRECTIONS:
             turn = rank + s(coordinate(SLOT_DIRECTION, direction))
             line = turn + s(coordinate(SLOT_ENTITY, ENTITY_LINE))
+            if held_place > 0:
+                asked = held_place + self.type_score(A_NUMBER)
+                frames += self.condition_frames(line + asked, (rank_measures,), lambda options, where, d=direction: _line_place(table, index, d, where, options[0]), table, index, atoms, min_conditions=1, rank=True)
+                counted_place = turn + s(coordinate(SLOT_ENTITY, ENTITY_GROUP)) + s(coordinate(SLOT_AGGREGATE, COUNT)) + asked
+                frames += self.condition_frames(counted_place, (place_keys,), lambda options, where, d=direction: _group_place(table, d, where, None, options[0], COUNT), table, index, atoms, min_conditions=1, rank=True, max_policy=2)
+                for function in (SUM, AVG, MIN, MAX):
+                    figured_place = turn + s(coordinate(SLOT_ENTITY, ENTITY_GROUP)) + s(coordinate(SLOT_AGGREGATE, function)) + asked
+                    frames += self.condition_frames(figured_place, (place_keys, plain), lambda options, where, d=direction, f=function: _group_place(table, d, where, options[1], options[0], f), table, index, atoms, min_conditions=1, rank=True, max_policy=2)
             frames += self.condition_frames(line, (shown, rank_measures), lambda options, where, d=direction: _line_rank(table, index, d, where, options[1], options[0]), table, index, atoms, rank=True, choices=True)
             # "between Florida and Ohio, which spent more": among one choice of named values the line is named by the
             # column the choice is in, whatever the reading's shown slot says (the answer is Florida or Ohio)
@@ -1401,10 +1933,23 @@ class _Search:
             for function in (SUM, AVG, MIN, MAX):
                 base = group + s(coordinate(SLOT_AGGREGATE, function))
                 frames += self.condition_frames(base, (group_keys, measures if function == SUM else plain), lambda options, where, d=direction, f=function: Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=f), table, index, atoms, rank=True, max_policy=2, choices=True)
+            # the group of the top median or standard deviation ("which branch has the highest median unit price"), on
+            # the kinds list, only where the order call's figure question reads one
+            for function in SERIES_AGGREGATES if self.kinds else ():
+                read = s(coordinate(SLOT_AGGREGATE, function))
+                if read > 0:
+                    frames += self.condition_frames(group + read, (group_keys, plain), lambda options, where, d=direction, f=function: Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=f), table, index, atoms, rank=True, max_policy=2)
             sized = group + s(coordinate(SLOT_AGGREGATE, SUM)) + s(coordinate(SLOT_SIZE, BY_SIZE))
             frames += self.condition_frames(sized, (group_keys, plain), lambda options, where, d=direction: Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=SUM, by_size=True), table, index, atoms, rank=True, max_policy=2)
             counted = group + s(coordinate(SLOT_AGGREGATE, COUNT))
             frames += self.condition_frames(counted, (group_keys,), lambda options, where, d=direction: Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT), table, index, atoms, rank=True, max_policy=2, choices=True)
+            # the pair two keys make that holds the most lines, or the top figure ("which pair of sex and chest pain
+            # type has the most patients", "the combination of branch and city with the highest average rating")
+            if pair_keys:
+                frames += self.condition_frames(counted, (pair_keys,), lambda options, where, d=direction: _pair_rank(table.id, d, where, None, options[0], COUNT), table, index, atoms, rank=True, max_policy=2)
+                for function in (SUM, AVG, MIN, MAX):
+                    figured = group + s(coordinate(SLOT_AGGREGATE, function))
+                    frames += self.condition_frames(figured, (pair_keys, measures if function == SUM else plain), lambda options, where, d=direction, f=function: _pair_rank(table.id, d, where, options[1], options[0], f), table, index, atoms, rank=True, max_policy=2)
             # "how many songs were released in the year with the most releases": the top group's own figure the answer,
             # offered beside the group where the reading holds the answer a count (or, of a total, a number)
             figure_keys = self.column_options(table, all_positions + ([SECTION] if any(table.section_texts) else []), SLOT_KEY)     # the figure's type scores, not the key's
@@ -1436,6 +1981,28 @@ class _Search:
                 frames += self.condition_frames(counted, (dated_keys,), lambda options, where, d=direction, g=grain: Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, grain=g), table, index, atoms, rank=True, max_policy=2)
                 summed_by = group + s(coordinate(SLOT_AGGREGATE, SUM))
                 frames += self.condition_frames(summed_by, (dated_keys, measures), lambda options, where, d=direction, g=grain: Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=SUM, grain=g), table, index, atoms, rank=True, max_policy=2)
+                # and by an average, a lowest or a highest ("which year has the highest average rating"), only where the
+                # reading holds that figure: until 2026-12-23 the day's own groups alone were ranked by one, and the
+                # question was answered with a single date (the generated sweep: none of 3 right)
+                for function in (AVG, MIN, MAX) if self.kinds else ():
+                    figured_by = s(coordinate(SLOT_AGGREGATE, function))
+                    if figured_by > 0:
+                        frames += self.condition_frames(group + figured_by, (dated_keys, plain), lambda options, where, d=direction, g=grain, f=function: Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=f, grain=g), table, index, atoms, rank=True, max_policy=2)
+            if weekday > 0 and dated_keys:     # "which day of the week has the most trips", "the weekday with the highest average fare": the day's name the answer
+                named_keys = [_Option(s(coordinate(SLOT_KEY, option.payload.name)) + self.type_score(A_NAME), option.payload) for option in dated_keys]
+                frames += self.condition_frames(counted + weekday, (named_keys,), lambda options, where, d=direction: Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, grain=GRAIN_WEEKDAY), table, index, atoms, rank=True, max_policy=2)
+                for function in (SUM, AVG):
+                    figured = group + s(coordinate(SLOT_AGGREGATE, function)) + weekday
+                    frames += self.condition_frames(figured, (named_keys, measures if function == SUM else plain), lambda options, where, d=direction, f=function: Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=f, grain=GRAIN_WEEKDAY), table, index, atoms, rank=True, max_policy=2)
+            # "which hour of the day has the most respondents by submitted at": a column of times grouped by the hour
+            # its cells write, the hour (0 to 23) the answer; only where the kinds call reads the hours as the groups
+            hour_keys = [_Option(s(coordinate(SLOT_KEY, option.payload.name)) + self.type_score(A_NUMBER), option.payload) for option in group_keys
+                         if option.payload.position in table.time_columns] if hour > 0 else []
+            if hour_keys:
+                frames += self.condition_frames(counted + hour, (hour_keys,), lambda options, where, d=direction: Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, grain=GRAIN_HOUR), table, index, atoms, rank=True, max_policy=2)
+                for function in (SUM, AVG):
+                    figured = group + s(coordinate(SLOT_AGGREGATE, function)) + hour
+                    frames += self.condition_frames(figured, (hour_keys, measures if function == SUM else plain), lambda options, where, d=direction, f=function: Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=f, grain=GRAIN_HOUR), table, index, atoms, rank=True, max_policy=2)
             for n, stated in counts:     # "the 5 oldest", "the 2 most common": exactly that many, scored by the stated number
                 many = s(stated)
                 frames += self.condition_frames(line + many, (shown, rank_measures), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_LINE, table.id, d, where, options[1], options[0], count=n)), table, index, atoms, rank=True)
@@ -1443,6 +2010,8 @@ class _Search:
                 if worded:     # "the word counts of the 3 longest posts": the figures themselves, which no column shows
                     frames += self.condition_frames(line + many + self.type_score(A_NUMBER), (worded,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_LINE, table.id, d, where, options[0], (), count=n)), table, index, atoms, rank=True)
                 frames += self.condition_frames(counted + many, (group_keys,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, count=n)), table, index, atoms, rank=True, max_policy=2)
+                if pair_keys:     # "the 3 most common combinations of education and marital status"
+                    frames += self.condition_frames(counted + many, (pair_keys,), lambda options, where, d=direction, n=n: _pair_rank(table.id, d, where, None, options[0], COUNT, count=n), table, index, atoms, rank=True, max_policy=2)
                 if listed_keys:     # the top items of a list column
                     frames += self.condition_frames(counted + many, (listed_keys,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, count=n, items=True)), table, index, atoms, rank=True, max_policy=2)
                 summed = group + s(coordinate(SLOT_AGGREGATE, SUM)) + many
@@ -1478,11 +2047,67 @@ class _Search:
                     flags = sorted((_Option(s(coordinate(SLOT_PEERS, table.id, peers_name(held))), held) for held in index.flag_sets), key=lambda option: (round(-option.score, _ROUND), sorted(table.column_rank[position] for position in option.payload)))
                     frames += self.condition_frames(peer + self.type_score(A_NAME), (flags, marks), lambda options, where, d=direction: Rank(ENTITY_PEER, table.id, d, where, peers=options[0], mark=options[1]), table, index, atoms, rank=True, max_policy=0)
                 frames += self.condition_frames(peer + self.type_score(A_NAME), (marks,), lambda options, where, d=direction: Rank(ENTITY_PEER, table.id, d, where, peers=index.mark_columns(options[0]), mark=options[0]), table, index, atoms, rank=True, max_policy=0)
+        # the sheet itself: the number of the table's own columns ("how many columns does the sheet have" was answered
+        # with its number of lines), and which of them holds the most blank cells over its data lines ("which column has
+        # the most missing values" with the column of the highest total; the generated sweep, 2026-12-23), each with no
+        # condition, of a table of one tab, only where the kinds call reads it (sheet:columns, sheet:blanks above zero)
+        columns_read, blanks_read = self.kind(SLOT_SHEET, SHEET_COLUMNS), self.kind(SLOT_SHEET, SHEET_BLANKS)
+        if table.kind == KIND_TABLE and columns_read > 0:
+            frames.append(_Frame(agg + columns_read + self.type_score(A_COUNT) + s(coordinate(SLOT_CONDITIONS, table.id, 0)), (), lambda options: Agg(COLUMN_COUNT, None, table.id)))
+        if table.kind == KIND_TABLE and blanks_read > 0 and len(own) > 1:
+            blanks = rank + s(coordinate(SLOT_DIRECTION, HIGHEST)) + s(coordinate(SLOT_ENTITY, ENTITY_PEER)) + blanks_read + self.type_score(A_NAME)
+            frames.append(_Frame(blanks + s(coordinate(SLOT_CONDITIONS, table.id, 0)), (), lambda options: Rank(ENTITY_PEER, table.id, blanks=True)))
         # a check or a calc spends the comparison in its head: a line comparison inside one of its sides would read it twice
         unlined = [option for option in atoms if not isinstance(option.payload.condition, CompareLine)]
         frames += self.calc_frames(table, index, unlined, measures, plain)
         frames += self.check_frames(table, index, unlined, measures, plain)
         frames += self.breakdown_frames(table, index, atoms, measures, plain, group_keys, unit)
+        return frames
+
+    def groups_frames(self, table: CatalogTable, index: TableIndex, atoms: list[_Option], distinct: float, listed: float | None, keys: list[_Option], columns: list[_Option],
+                      wrap=None) -> list[_Frame]:
+        """The groups of a key column kept by a figure of their own (language.Groups), counted and listed, only where
+        the kinds call reads the question so (a groups coordinate above zero): "how many song titles appear more than
+        once", "which countries have more than 10 billionaires". Counted, they stand where a distinct count of the key
+        stands (``distinct``, the key its measure: ``keys``); listed, where a list of it stands (``listed``, the key
+        shown: ``columns``; None builds no list). A stated number is each of the likeliest the reading scores above
+        zero (STATED_GROUPS_MOST), under each comparison it names, or any when it names none, as a condition reads it
+        (reading_atoms); a total or an average is of a number column the reading asks to filter. ``wrap`` makes the
+        program of the counted groups, where it is not the count itself (a yes or no of any or none: check_frames)."""
+        s = self.s
+        frames: list[_Frame] = []
+        made = (lambda groups: groups) if wrap is None else (lambda groups: None if groups is None else wrap(groups))     # noqa: E731
+        numbers = sorted(self.positive(SLOT_NUMBER), key=lambda name: (round(-s(name), _ROUND), name))[:STATED_GROUPS_MOST]
+        asked = [op for op in dict.fromkeys(name.split(":", 1)[1].split("@", 1)[0] for name in self.positive(SLOT_COMPARISON)) if op in COMPARE_OPS] or list(COMPARE_OPS)
+        figures = self.column_options(table, index.number_columns, SLOT_FILTER)
+        for kind in (KEPT_REPEATED, KEPT_SINGLE, *KEPT_STATED):
+            kept = self.kind(SLOT_GROUPS, kind)
+            if kept <= 0:
+                continue
+            if kind not in KEPT_STATED:
+                frames += self.condition_frames(distinct + kept, (keys,), lambda options, where, k=kind: made(_kept_groups(table, options, k, None, None, where, False)), table, index, atoms, max_policy=2)
+                if listed is not None:
+                    frames += self.condition_frames(listed + kept, (columns,), lambda options, where, k=kind: _kept_groups(table, options, k, None, None, where, True), table, index, atoms, max_policy=2)
+                continue
+            for name in numbers:
+                number = float(name.split(":", 1)[1])
+                for op in asked:
+                    stated = kept + s(name) + s(coordinate(SLOT_COMPARISON, op))
+                    slots = lambda held: (held,) if kind == COUNT else (held, figures)     # noqa: E731
+                    build = lambda options, where, k=kind, o=op, n=number, listing=False: _kept_groups(table, options, k, o, n, where, listing)     # noqa: E731
+                    frames += self.condition_frames(distinct + stated, slots(keys), lambda options, where, b=build: made(b(options, where)), table, index, atoms, max_policy=2)
+                    if listed is not None:
+                        frames += self.condition_frames(listed + stated, slots(columns), lambda options, where, b=build: b(options, where, listing=True), table, index, atoms, max_policy=2)
+        # the groups whose average is above or below the measure's overall average ("how many seasons have an average
+        # tmin above the overall average tmin" counted the seasons: the generated sweep's second round, 2026-12-23,
+        # none of 12 right), under each comparison the reading names above or below, else both
+        overall = self.kind(SLOT_GROUPS, KEPT_OVERALL)
+        for op in ([op for op in asked if op in (GT, GE, LT, LE)] or [GT, LT]) if overall > 0 else ():
+            stated = overall + s(coordinate(SLOT_COMPARISON, op))
+            build = lambda options, where, o=op, listing=False: _kept_groups(table, options, KEPT_OVERALL, o, None, where, listing)     # noqa: E731
+            frames += self.condition_frames(distinct + stated, (keys, figures), lambda options, where, b=build: made(b(options, where)), table, index, atoms, max_policy=2)
+            if listed is not None:
+                frames += self.condition_frames(listed + stated, (columns, figures), lambda options, where, b=build: b(options, where, listing=True), table, index, atoms, max_policy=2)
         return frames
 
     def breakdown_frames(self, table: CatalogTable, index: TableIndex, atoms: list[_Option], measures: list[_Option], plain: list[_Option], keys: list[_Option], unit: Col | None) -> list[_Frame]:
@@ -1499,8 +2124,23 @@ class _Search:
             base = each + s(coordinate(SLOT_AGGREGATE, function)) + self.type_score(A_NUMBER)
             figures = measures if function == SUM else plain
             frames += self.condition_frames(base, (grouped, figures), lambda options, where, f=function: _figure_of_groups(table, index, _per_unit(Breakdown(f, options[1], table.id, (options[0],), where), unit, index)), table, index, atoms, max_policy=2, choices=True)
+        # a median or a standard deviation for each group ("median unit price by branch", which the one median of the
+        # column answered: the generated sweep's second round, 2026-12-23, none of its two right), on the kinds list,
+        # only where the order call's figure question reads one
+        for function in SERIES_AGGREGATES if self.kinds else ():
+            read = s(coordinate(SLOT_AGGREGATE, function))
+            if read > 0:
+                frames += self.condition_frames(each + read + self.type_score(A_NUMBER), (grouped, plain), lambda options, where, f=function: _figure_of_groups(table, index, _per_unit(Breakdown(f, options[1], table.id, (options[0],), where), unit, index)), table, index, atoms, max_policy=2, choices=True)
         counted = each + s(coordinate(SLOT_AGGREGATE, COUNT)) + self.type_score(A_COUNT)
         frames += self.condition_frames(counted, (keys,), lambda options, where: Breakdown(COUNT, None, table.id, (options[0],), where), table, index, atoms, max_policy=2, choices=True)
+        # a figure for each pair two keys make, a pivot's two fields ("patients for each sex and chest pain type", "the
+        # average age by sex and chest pain type" were answered by one of the two, 2026-12-23)
+        paired = self.pair_options(table, grouped, SLOT_KEY, PAIRS_EACH, typed=True)
+        if paired:
+            frames += self.condition_frames(counted, (paired,), lambda options, where: _pair_breakdown(table, index, COUNT, None, options[0], where, unit), table, index, atoms, max_policy=2)
+            for function in NUMBER_AGGREGATES:
+                base = each + s(coordinate(SLOT_AGGREGATE, function)) + self.type_score(A_NUMBER)
+                frames += self.condition_frames(base, (paired, measures if function == SUM else plain), lambda options, where, f=function: _pair_breakdown(table, index, f, options[1], options[0], where, unit), table, index, atoms, max_policy=2)
         # a date key grouped by its month or year ("orders per month", "hires per year"): offered beside the day's own
         # groups, under the same scores
         dated = [option for option in grouped if option.payload.position in index.date_columns]
@@ -1510,6 +2150,24 @@ class _Search:
                 figures = measures if function == SUM else plain
                 frames += self.condition_frames(base, (dated, figures), lambda options, where, f=function, g=grain: _per_unit(Breakdown(f, options[1], table.id, (options[0],), where, grain=g), unit, index), table, index, atoms, max_policy=2)
             frames += self.condition_frames(counted, (dated,), lambda options, where, g=grain: Breakdown(COUNT, None, table.id, (options[0],), where, grain=g), table, index, atoms, max_policy=2)
+        # a date key grouped by its day of the week ("sales by day of the week"): only where the kinds call reads it
+        weekday = self.kind(SLOT_GRAIN, GRAIN_WEEKDAY)
+        if weekday > 0 and dated:
+            for function in NUMBER_AGGREGATES:
+                base = each + s(coordinate(SLOT_AGGREGATE, function)) + self.type_score(A_NUMBER) + weekday
+                figures = measures if function == SUM else plain
+                frames += self.condition_frames(base, (dated, figures), lambda options, where, f=function: _per_unit(Breakdown(f, options[1], table.id, (options[0],), where, grain=GRAIN_WEEKDAY), unit, index), table, index, atoms, max_policy=2)
+            frames += self.condition_frames(counted + weekday, (dated,), lambda options, where: Breakdown(COUNT, None, table.id, (options[0],), where, grain=GRAIN_WEEKDAY), table, index, atoms, max_policy=2)
+        # a column of times grouped by the hour of the day its cells write ("respondents by hour of the day"): only
+        # where the kinds call reads the hours as the groups
+        hour = self.kind(SLOT_GRAIN, GRAIN_HOUR)
+        timed = [option for option in grouped if option.payload.position in table.time_columns] if hour > 0 else []
+        if timed:
+            for function in NUMBER_AGGREGATES:
+                base = each + s(coordinate(SLOT_AGGREGATE, function)) + self.type_score(A_NUMBER) + hour
+                figures = measures if function == SUM else plain
+                frames += self.condition_frames(base, (timed, figures), lambda options, where, f=function: _per_unit(Breakdown(f, options[1], table.id, (options[0],), where, grain=GRAIN_HOUR), unit, index), table, index, atoms, max_policy=2)
+            frames += self.condition_frames(counted + hour, (timed,), lambda options, where: Breakdown(COUNT, None, table.id, (options[0],), where, grain=GRAIN_HOUR), table, index, atoms, max_policy=2)
         return frames
 
     def check_frames(self, table: CatalogTable, index: TableIndex, atoms: list[_Option], measures: list[_Option], plain: list[_Option]) -> list[_Frame]:
@@ -1522,12 +2180,17 @@ class _Search:
         base = s(coordinate(SLOT_FORM, CHECK)) + s(coordinate(SLOT_TABLE, table.id)) + self.type_score(A_YES_NO)
         counted = s(coordinate(SLOT_AGGREGATE, COUNT))
         frames: list[_Frame] = []
+        group_keys = self.column_options(table, [column.position for column in table.columns], SLOT_MEASURE) if self.kinds and self.positive(SLOT_GROUPS) else []
         for quantifier in (ANY, NO):
             head = base + s(coordinate(SLOT_QUANTIFIER, quantifier)) + counted
             frames += self.condition_frames(head, (), lambda options, where, q=quantifier: Check(q, Agg(COUNT, None, table.id, where)), table, index, atoms, min_conditions=1, max_policy=2)
             unheld = self.unheld_options(table, index) if self.late else []
             if unheld:
                 frames.append(_Frame(head + s(coordinate(SLOT_CONDITIONS, table.id, 1)), (unheld,), lambda options, q=quantifier: Check(q, Agg(COUNT, None, table.id, (options[0],)))))
+            # some group, or none, kept by a figure of its own ("does any name appear more than once"): the kept groups
+            # counted against zero, only where the kinds call reads groups so kept (groups_frames)
+            kept_groups = base + s(coordinate(SLOT_QUANTIFIER, quantifier)) + s(coordinate(SLOT_AGGREGATE, COUNT_DISTINCT))
+            frames += self.groups_frames(table, index, atoms, kept_groups, None, group_keys, [], wrap=lambda groups, q=quantifier: Check(q, groups))
             # some, or none, of a figure ("did Oregon report any cases that week"): its total over the kept lines against zero
             some = base + s(coordinate(SLOT_QUANTIFIER, quantifier)) + s(coordinate(SLOT_AGGREGATE, SUM))
             frames += self.condition_frames(some, (plain,), lambda options, where, q=quantifier: Check(q, Agg(SUM, options[0], table.id, where)), table, index, atoms, min_conditions=1, max_policy=2)
@@ -1553,6 +2216,15 @@ class _Search:
                 for function in NUMBER_AGGREGATES:
                     frames += self.condition_frames(head + s(coordinate(SLOT_AGGREGATE, function)), (measures if function == SUM else plain,), lambda options, where, f=function, o=op, n=number: Check(VERSUS, Agg(f, options[0], table.id, where), op=o, number=n), table, index, atoms, max_policy=2)
                 frames += self.condition_frames(head + counted, (), lambda options, where, o=op, n=number: Check(VERSUS, Agg(COUNT, None, table.id, where), op=o, number=n), table, index, atoms, max_policy=2)
+                # the share of the lines the conditions keep, of every line or of the lines one of two conditions keeps,
+                # against a share the question states ("do more than half of the patients have more than 3
+                # pregnancies": the half was read as a bound of the column, or the count compared with 0.5; the
+                # generated sweep's second round, 2026-12-23, none of 4 right): on the kinds list, a stated number
+                # between 0 and 1
+                if self.kinds and 0 < number < 1:
+                    for whole in (None, 0, 1):
+                        frames += self.condition_frames(head + counted, (), lambda options, where, o=op, n=number, w=whole: _share_of_lines(table.id, where, o, n, w), table, index, atoms,
+                                                        min_conditions=1 if whole is None else 2, max_policy=2)
                 # how many different values a column holds, against the number ("are there more than 3 regions?")
                 frames += self.condition_frames(head + s(coordinate(SLOT_AGGREGATE, COUNT_DISTINCT)), (counted_columns,), lambda options, where, o=op, n=number: Check(VERSUS, Agg(COUNT_DISTINCT, options[0], table.id, where), op=o, number=n), table, index, atoms, max_policy=2)
                 # one total's share of another over the same lines, against the number ("did federal funds account for
@@ -1580,26 +2252,34 @@ class _Search:
         all_positions = [column.position for column in table.columns]
         distinct = versus + s(coordinate(SLOT_COMPARISON, EQ)) + s(coordinate(SLOT_AGGREGATE, COUNT_DISTINCT)) + counted
         frames += self.condition_frames(distinct, (self.column_options(table, all_positions, SLOT_MEASURE),), lambda options, where: Check(VERSUS, Agg(COUNT_DISTINCT, options[0], table.id, where), op=EQ, right=Agg(COUNT, None, table.id, where)), table, index, atoms, max_policy=1)
+        # beside it, on every list, whether any value, and whether no value, is on more than one line (language.Groups),
+        # scored by the quantifier the reading holds: the check above answers whether every value is its own, so "are
+        # there any duplicate songs" was answered False, likely correct, where songs repeat (the generated sweep,
+        # 2026-12-24: 20 such questions over 40 tables, none decided right, 11 wrong with no warning)
+        for quantifier in (ANY, NO):
+            repeated = base + s(coordinate(SLOT_QUANTIFIER, quantifier)) + s(coordinate(SLOT_AGGREGATE, COUNT_DISTINCT))
+            frames += self.condition_frames(repeated, (self.column_options(table, all_positions, SLOT_MEASURE),), lambda options, where, q=quantifier: _checked(q, _kept_groups(table, options, KEPT_REPEATED, None, None, where, False)), table, index, atoms, max_policy=1)
         # one number column on two lines or two sets of lines ("was a's time above b's?")
         shown_numbers = self.column_options(table, index.number_columns, SLOT_SHOWN)
         two = s(coordinate(SLOT_CONDITIONS, table.id, 2))
         summed = s(coordinate(SLOT_AGGREGATE, SUM))
         for held, other in self.contrast_groups(table, self.without_choices(atoms)):
             for op in asked:
-                frames.append(_Frame(versus + ways[op] + two, (shown_numbers, held, other), lambda options, o=op: _versus_lines(self.late, table, options, o)))
+                frames.append(_Frame(versus + ways[op] + two, (shown_numbers, held, other), lambda options, o=op: _versus_lines(self.late, table, index, options, o)))
                 # the lines of one value against those of another, counted or a measure added ("more reporting entries
                 # than domestic flights", "more passengers than domestic flights")
                 frames.append(_Frame(versus + ways[op] + two + counted, (held, other), lambda options, o=op: _versus_groups(self.late, table, None, options, o)))
                 frames.append(_Frame(versus + ways[op] + two + summed, (plain, held, other), lambda options, o=op: _versus_groups(self.late, table, options[0], options[1:], o)))
                 # by their averages ("do superhost listings cost more on average than the others": read as their totals
-                # until 2026-12-23, the larger group's total won whatever its average)
-                if self.late and s(coordinate(SLOT_AGGREGATE, AVG)) > 0:
+                # until 2026-12-23, the larger group's total won whatever its average; on the stock list too since
+                # 2026-12-24, where two groups are no longer two lines' cells, _versus_lines)
+                if s(coordinate(SLOT_AGGREGATE, AVG)) > 0:
                     frames.append(_Frame(versus + ways[op] + two + s(coordinate(SLOT_AGGREGATE, AVG)), (plain, held, other), lambda options, o=op: _versus_groups(self.late, table, options[0], options[1:], o, function=AVG)))
             if said is not None:
-                frames.append(_Frame(versus + said[1] + two, (shown_numbers, held, other), lambda options, w=said[0]: _versus_lines(self.late, table, options, None, w)))
+                frames.append(_Frame(versus + said[1] + two, (shown_numbers, held, other), lambda options, w=said[0]: _versus_lines(self.late, table, index, options, None, w)))
                 frames.append(_Frame(versus + said[1] + two + counted, (held, other), lambda options, w=said[0]: _versus_groups(self.late, table, None, options, None, w)))
                 frames.append(_Frame(versus + said[1] + two + summed, (plain, held, other), lambda options, w=said[0]: _versus_groups(self.late, table, options[0], options[1:], None, w)))
-                if self.late and s(coordinate(SLOT_AGGREGATE, AVG)) > 0:
+                if s(coordinate(SLOT_AGGREGATE, AVG)) > 0:
                     frames.append(_Frame(versus + said[1] + two + s(coordinate(SLOT_AGGREGATE, AVG)), (plain, held, other), lambda options, w=said[0]: _versus_groups(self.late, table, options[0], options[1:], None, w, function=AVG)))
         # whether the top one by one rank is also the top one by another: the same line, or the same group's key
         same = base + s(coordinate(SLOT_QUANTIFIER, SAME))
@@ -1712,7 +2392,7 @@ class _Search:
             # one column, two lines or two sets of lines: the value differs
             for held, other in groups:
                 frames.append(_Frame(head + aggregate + conditions(2), (plain, held, other), lambda options, o=op, z=sized: _contrast_agg(self.late, table, index, options, o, z)))
-                frames.append(_Frame(head + conditions(2), (shown_numbers, held, other), lambda options, o=op, z=sized: _contrast_show(self.late, table, options, o, z)))
+                frames.append(_Frame(head + conditions(2), (shown_numbers, held, other), lambda options, o=op, z=sized: _contrast_show(self.late, table, index, options, o, z)))
                 frames.append(_Frame(head + aggregate + conditions(3), (plain, held, other, selectors[0]), lambda options, o=op, z=sized: _contrast_agg(self.late, table, index, options, o, z)))
                 # the two sets of lines by their averages, and counted ("the difference in average rating between
                 # recommended and not recommended reviews", "how many more men than women", "the ratio of steel to wood
@@ -1722,10 +2402,9 @@ class _Search:
                 # one class a question names, every other class made a contrast, and a column's averages and counts by
                 # each filled the list ("survival rate in third class" lost its share to third class over second).
                 # And only under the operator the reading holds: every other operator's contrast of the same two sets
-                # stood in the list of each question that counts two values.
-                if not self.late:
-                    continue
-                held, other = [option for option in held if option.score > 0], [option for option in other if option.score > 0]
+                # stood in the list of each question that counts two values. On the stock list too since 2026-12-24,
+                # where two groups are no longer the cells of their first lines (_contrast_show)
+                held, other = [option for option in held if self.names_side(index, option)], [option for option in other if self.names_side(index, option)]
                 if not held or not other or s(coordinate(SLOT_CALC_OP, op)) <= 0:
                     continue
                 averaged = head + s(coordinate(SLOT_AGGREGATE, AVG))
@@ -1742,11 +2421,36 @@ class _Search:
             frames.append(_Frame(head + aggregate + conditions(0), (left_measures, plain), lambda options, o=op, z=sized: _two_measures(table, options, o, z)))
             for count, chosen in enumerate(selectors, 1):
                 frames.append(_Frame(head + aggregate + conditions(count), (left_measures, plain, chosen), lambda options, o=op, z=sized: _two_measures(table, options, o, z)))
+        # a change as a share of where it started ("the percent change in reviews from 2020 to 2021", "by what percent
+        # did sales grow from March to April"): what it came to less where it started, over where it started, only where
+        # the kinds call reads it (change:share above zero), between two sets the reading itself names or two columns
+        # of one line; the left of the reading's contrast is what it came to
+        changed = self.kind(SLOT_CHANGE, CHANGE_SHARE)
+        if changed > 0:
+            head = base + changed + self.type_score(A_PERCENT)
+            for held, other in groups:
+                held, other = [option for option in held if self.names_side(index, option)], [option for option in other if self.names_side(index, option)]
+                if not held or not other:
+                    continue
+                for function in (SUM, AVG):
+                    frames.append(_Frame(head + s(coordinate(SLOT_AGGREGATE, function)) + conditions(2), (plain, held, other), lambda options, f=function: _change(_contrast_agg(self.late, table, index, options, MINUS, False, f))))
+                frames.append(_Frame(head + s(coordinate(SLOT_AGGREGATE, COUNT)) + conditions(2), (held, other), lambda options: _change(_contrast_agg(self.late, table, index, (None, *options), MINUS, False, COUNT))))
+                frames.append(_Frame(head + conditions(2), (shown_numbers, held, other), lambda options: _change(_contrast_show(self.late, table, index, options, MINUS))))
+            for count, chosen in enumerate(read_lines, 1):
+                frames.append(_Frame(head + conditions(count), (left_shown, shown_numbers, chosen), lambda options: _change(_columns_on_a_line(table, options, MINUS))))
         # one measure's spread, its highest less its lowest over the kept lines ("how long have they been playing", "the
         # difference between the highest and the lowest average"): a contrast of two aggregates of one column
         spread = base + s(coordinate(SLOT_CALC_OP, MINUS)) + self.type_score(A_NUMBER) + s(coordinate(SLOT_AGGREGATE, MAX)) + s(coordinate(SLOT_AGGREGATE, MIN))
         frames.append(_Frame(spread + conditions(0), (plain,), lambda options: _spread(table, options)))
         frames.append(_Frame(spread + conditions(1), (plain, selectors[0]), lambda options: _spread(table, options)))
+        # the days a date column's days span, its latest day less its earliest ("how many days are there between the
+        # earliest and the latest order"): the same contrast of one column's two ends, of its days (language.day_spread);
+        # only where the kinds call reads it (extent:days above zero)
+        spanned = self.kind(SLOT_EXTENT, EXTENT_DAYS)
+        days = [_Option(s(coordinate(SLOT_MEASURE, Col(table.id, position).name)), DateOf(Col(table.id, position))) for position in index.date_columns] if spanned > 0 else []
+        if days:
+            frames.append(_Frame(spread + spanned + conditions(0), (days,), lambda options: _spread(table, options)))
+            frames.append(_Frame(spread + spanned + conditions(1), (days, selectors[0]), lambda options: _spread(table, options)))
         # a share: part over whole, and a over a plus b on one line
         share = base + s(coordinate(SLOT_CALC_OP, OVER)) + self.type_score(A_PERCENT) + conditions(1)
         parts = selectors[0]
@@ -1853,11 +2557,85 @@ def _contrast_agg(late, table, index, options, op, sized=False, function=SUM):
     return Calc(Agg(function, measure, table.id, with_shared + (left.condition,)), op, Agg(function, measure, table.id, with_shared + (right.condition,)), magnitude=sized)
 
 
-def _contrast_show(late, table, options, op, sized=False):
+def _change(difference):
+    """What a figure came to less where it started, as a share of where it started (language.change_sides); None where
+    there is no such difference."""
+    return Calc(difference, OVER, difference.right) if difference is not None else None
+
+
+def _group_average(table_id, function, measure, key, where, grain=None, days=None):
+    """One average over a key's groups of each group's lines counted, or of a measure added (language.group_average):
+    the lines that hold a key over the number of different keys. With a grain, the groups are a date key's years or
+    months: the lines that hold a day (``days``, the key's first and last day) over the number of different years or
+    months. None where the measure is the key itself."""
+    if measure == key:
+        return None
+    if grain is None:
+        return Calc(Agg(function, measure, table_id, (*where, IsBlank(key, True))), OVER, Agg(COUNT_DISTINCT, key, table_id, where))
+    held = InPeriod(key, PeriodSpan(P_RANGE, *days))
+    return Calc(Agg(function, measure, table_id, (*where, held)), OVER, Agg(COUNT_DISTINCT, key, table_id, where, grain=grain))
+
+
+def _group_gap(table_id, op, function, measure, key, where):
+    """The highest group's figure less the lowest's, or over it (language.group_gap): one ranking of a key's groups by
+    their lines counted or a measure added or averaged, the top group's figure at each end, the highest on the left.
+    None where the measure is the key itself."""
+    if measure == key:
+        return None
+    high = Rank(ENTITY_GROUP, table_id, HIGHEST, where, measure, key=key, function=function, figure=True)
+    return Calc(high, op, replace(high, direction=LOWEST))
+
+
+def _product(function: str, pair: tuple[Col, Col], table_id: str, where: tuple[Condition, ...], unit: Col | None, index: TableIndex) -> Agg | Breakdown | None:
+    """A figure of two number columns multiplied line by line, the earlier column first: the program the stock list
+    builds of two columns the reading names (_Search.measure_options), per currency where the lines name theirs
+    (_per_unit). None of a money column and its own conversion, which are one amount twice."""
+    if index.one_money(tuple(column.position for column in pair)):
+        return None
+    return _per_unit(Agg(function, RowArithmetic(pair[0], TIMES, pair[1]), table_id, where), unit, index)
+
+
+def _weighed(pair: tuple[Col, Col], s) -> list[tuple[Col, Col]]:
+    """A pair's (figure, weight) orders: the column the reading's measure names the more firmly is the figure ("the
+    average age weighted by resting bp" names Age), and where it names the two alike, both, the earlier column first."""
+    first, second = (round(s(coordinate(SLOT_MEASURE, column.name)), _ROUND) for column in pair)
+    if first == second:
+        return [pair, (pair[1], pair[0])]
+    return [pair] if first > second else [(pair[1], pair[0])]
+
+
+def _weighted_average(table_id: str, sides: tuple[Col, Col], where: tuple[Condition, ...], index: TableIndex) -> Calc | None:
+    """One column's average weighted by another over the kept lines (language.weighted_average): the total of the figure
+    times the weight over the total of the weight on the lines holding a number in the figure. None of a money column
+    and its own conversion, which are one amount twice."""
+    figure, weight = sides
+    if index.one_money((figure.position, weight.position)):
+        return None
+    return Calc(Agg(SUM, RowArithmetic(figure, TIMES, weight), table_id, where), OVER, Agg(SUM, weight, table_id, (*where, IsNumber(figure))))
+
+
+def _contrast_show(late, table, index, options, op, sized=False):
+    """One line's cell against another's, by a calculation ("how much higher was a's time than b's"), each side the one
+    line its condition keeps; two groups of lines are contrasted by a figure of their lines (_contrast_agg), as they are
+    compared (_versus_lines): "what is the difference in average wid between affection and achievement" was answered
+    115 from one line of each (the generated sweep, 2026-12-24)."""
     column, left, right = options
     if left is right or ((op == PLUS or sized) and repr(left.condition) > repr(right.condition)) or (late and _spent_twice((left, right))):
         return None
+    if any(_a_group(index, table, side) for side in (left, right)):
+        return None
     return Calc(Show(table.id, (column,), (left.condition,)), op, Show(table.id, (column,), (right.condition,)), magnitude=sized)
+
+
+def _a_group(index, table, side) -> bool:
+    """A side that keeps lines by their cells and keeps more than one: a group, compared by a figure of its lines
+    (_versus_groups, _contrast_agg), never by its first line's cell. A side that addresses a printed line (its label, a
+    band's direct lines, a stated summary value: language.addresses_printed) names that line however many lines print
+    its label (a heading's own parts, the same table printed again in another unit), and is compared by the line's cell,
+    as a read takes the shortest label: "did us beet sugar production exceed cane sugar production in 2021/22" compared
+    the totals of every line holding each label, the cane heading's five states and both units, and answered No, which
+    the two lines' cells answered Yes (fresh dev FD-0440; outside review, 2026-12-24)."""
+    return not addresses_printed((side.condition,)) and _kept_lines(index, table, (side.condition,)) > 1
 
 
 def _columns_on_a_line(table, options, op, sized=False):
@@ -1868,9 +2646,16 @@ def _columns_on_a_line(table, options, op, sized=False):
     return Calc(Show(table.id, (a,), where), op, Show(table.id, (b,), where), magnitude=sized)
 
 
-def _versus_lines(late, table, options, op, said=None):
+def _versus_lines(late, table, index, options, op, said=None):
+    """One line's cell against another's ("was a's time above b's"), each side the one line its condition keeps. Where a
+    side keeps more lines, the first one's cell is no figure of them: "is the average rank higher for Finance &
+    Investments than for Technology" was answered True by the first two such lines' ranks, where the averages say False
+    (the generated sweep, 2026-12-24: 13 such answers, 9 right by chance, 3 wrong with no warning); the groups are
+    compared by a figure of their lines (_versus_groups)."""
     column, left, right = options
     if left is right or (late and _spent_twice((left, right))):
+        return None
+    if any(_a_group(index, table, side) for side in (left, right)):
         return None
     return Check(VERSUS, Show(table.id, (column,), (left.condition,)), op=op, right=Show(table.id, (column,), (right.condition,)), said=said)
 
@@ -1903,6 +2688,129 @@ def _line_rank(table, index, direction, where, measure, shown):
     if shows_its_choice(program) or (where and _kept_lines(index, table, where) <= 1):
         return None
     return program
+
+
+def _either_of(first: Condition, second: Condition) -> Either | None:
+    """Either of two conditions as language.Either takes them, in either order; None where it takes neither order (two
+    conditions of one column that are no range's outside and no two parts of a text)."""
+    for a, b in ((first, second), (second, first)):
+        try:
+            return Either(a, b)
+        except ValueError:
+            continue
+    return None
+
+
+def _implies(held: Contains, part: Contains) -> bool:
+    """Whether every text that holds ``held`` its way holds ``part`` its way: "vaccination" stands in every text that
+    holds "vaccination and immunization", and a text that starts with "anna" starts with "an"."""
+    outer, inner = fold(held.text), fold(part.text)
+    if part.anchor == ANYWHERE:
+        return inner in outer
+    return held.anchor == part.anchor and (outer.startswith(inner) if part.anchor == STARTS else outer.endswith(inner) if part.anchor == ENDS else False)
+
+
+def _both_of(held: Contains, other: Contains, without: bool) -> Both | None:
+    """Two parts of one column's text as language.Both takes them: ``held`` and ``other`` both held (in the one order it
+    takes two held parts in: None for the other order), or with ``without`` the first held and the second not. None
+    where the pair says no more than one of its parts does: a text that holds one always holds the other its way
+    ("vaccination and immunization" and "vaccination" together are the first alone, and no text holds the first
+    without the second)."""
+    if _implies(held, other) or (not without and _implies(other, held)):
+        return None
+    try:
+        return Both(held, replace(other, negated=True) if without else other)
+    except ValueError:
+        return None
+
+
+def _checked(quantifier: str, groups: Groups | None) -> Check | None:
+    """Whether any, or no, group of ``groups`` is kept (None where no such groups stand)."""
+    return None if groups is None else Check(quantifier, groups)
+
+
+def _kept_groups(table, options, kind: str, op: str | None, number: float | None, where, listing: bool) -> Groups | None:
+    """The groups of a key kept by a figure of their own (Groups): of more than one line or of exactly one, or by a
+    stated number against their count of lines or the total or the average of a measure that is another column, or by
+    that average against the measure's own overall one (KEPT_OVERALL, no number). None
+    where the key is no column of cells (a line's label), a condition addresses printed lines (groups are of data
+    lines: "the total line" is in no group), the key is the measure, or a condition already reads that measure."""
+    key, measure = options[0], options[1] if len(options) > 1 else None
+    if key.position < 0 or addresses_printed(where):
+        return None
+    if measure is not None and (measure == key or any(getattr(condition, "column", None) == measure for condition in where)):
+        return None
+    return Groups(table.id, key, kind, where, measure, op, number, listing)
+
+
+def _named(condition) -> bool:
+    """A condition that names an item by its text: a value of a column, no summary value among them."""
+    return isinstance(condition, Equals) and isinstance(condition.value, str) and not condition.stated and condition.column.position >= 0
+
+
+def _line_place(table, index, direction, where, measure) -> Rank | None:
+    """The place a named line holds among the lines ranked by a measure (Rank.place): of the conditions, the one that
+    names the line is the value keeping the fewest lines, the first such in the conditions' order; the others keep the
+    lines it is ranked among. None where no condition names a line, the measure is where lines stand, the named
+    column is the measure's own, or the value names more than one of those lines: a name on several lines is a group
+    of them, whose place is a group's (_group_place), and no one line's."""
+    named = [condition for condition in where if _named(condition)]
+    if not named or isinstance(measure, LineOrder) or addresses_printed(where):
+        return None
+    name = min(named, key=lambda condition: index.mask(condition).bit_count())
+    if name.column in measure_columns(measure) or _kept_lines(index, table, where) != 1:
+        return None
+    return Rank(ENTITY_LINE, table.id, direction, tuple(condition for condition in where if condition is not name), measure, (), place=Named(name.column, name.value))
+
+
+def _group_place(table, direction, where, measure, key: Col, function: str) -> Rank | None:
+    """The place a named group holds among a key's groups ranked by a figure (Rank.place): the one condition that names
+    a value of the key says which group, and the others keep the lines the groups are of. None where no condition, or
+    more than one, names a value of the key, or one addresses printed lines: a place is among data lines."""
+    named = [condition for condition in where if _named(condition) and condition.column == key]
+    if len(named) != 1 or addresses_printed(where) or (measure is not None and key in measure_columns(measure)):
+        return None
+    return Rank(ENTITY_GROUP, table.id, direction, tuple(condition for condition in where if condition is not named[0]), measure, key=key, function=function, place=Named(key, named[0].value))
+
+
+def _pair_breakdown(table, index, function: str, measure, pair: tuple[Col, Col], where: tuple[Condition, ...], unit: Col | None) -> Breakdown | None:
+    """A figure for each pair two keys make (Breakdown.keys), per currency where the lines name theirs; None where the
+    measure is one of the keys, or an average, a lowest or a highest would read one line a group (_figure_of_groups)."""
+    if measure is not None and set(measure_columns(measure)) & set(pair):
+        return None
+    try:
+        program = Breakdown(function, measure, table.id, pair, where)
+        return program if function == COUNT else _figure_of_groups(table, index, _per_unit(program, unit, index))
+    except ValueError:
+        return None
+
+
+def _days_figure(function: str, measure: DaysBetween, table_id: str, where: tuple[Condition, ...]) -> Agg | None:
+    """A figure of the kept lines' days between two of their date columns (language.DaysBetween); None under a
+    condition that reads printed lines, which hold no dates of a line of their own."""
+    if addresses_printed(where):
+        return None
+    return Agg(function, measure, table_id, where)
+
+
+def _pairs_counted(table_id: str, pair: tuple[Col, Col], where: tuple[Condition, ...]) -> Agg | None:
+    """The different pairs two columns make on the kept lines, counted (Agg.also); None where the conditions read
+    lines no pair is made of (the printed ones)."""
+    try:
+        return Agg(COUNT_DISTINCT, pair[0], table_id, where, also=pair[1])
+    except ValueError:
+        return None
+
+
+def _pair_rank(table_id: str, direction: str, where: tuple[Condition, ...], measure, pair: tuple[Col, Col], function: str, count: int = 1) -> Rank | None:
+    """The pairs two keys make ranked by their count of lines or by a figure of a measure (Rank.also); None where the
+    conditions read lines no pair is made of, or the measure is one of the keys."""
+    if measure is not None and set(measure_columns(measure)) & set(pair):
+        return None
+    try:
+        return Rank(ENTITY_GROUP, table_id, direction, where, measure, key=pair[0], function=function, also=pair[1], count=count)
+    except ValueError:
+        return None
 
 
 def _several(table, index, program: Rank) -> Rank | None:
@@ -2062,6 +2970,15 @@ def _same_groups(table_id, key, where, left, right):
         return Check(SAME, sides[0], right=sides[1])
     except ValueError:
         return None
+
+
+def _share_of_lines(table_id, where, op, number, whole=None):
+    """The lines the conditions keep over every data line, or over the lines the condition at ``whole`` keeps (one of
+    two), against a stated share; None where there is no condition to share by."""
+    if not where or (whole is not None and len(where) != 2):
+        return None
+    base = () if whole is None else (where[whole],)
+    return Check(VERSUS, Calc(Agg(COUNT, None, table_id, where), OVER, Agg(COUNT, None, table_id, base)), op=op, number=number)
 
 
 def _share_versus(table_id, options, where, op, number):

@@ -51,6 +51,23 @@ from engine.program.index import WORD, index_of
 from engine.program.language import SECTION, Col, PeriodSpan, Program, columns_of, peers_name, period_from_name, tables_of
 from engine.program.names import (SLOT_VALUE, LE, GE, SLOT_BOUNDS, EACH_BOUND, OVER, ANYWHERE, STARTS, ENDS, SLOT_CONTAINS, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
                                   SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, contains_parts, coordinate, SLOT_TIE, TIE_DOWN, TIE_UP)
+from engine.program.names import (AVG, COUNT, EITHER_OR, GRAIN_WEEKDAY, KEPT_OVERALL, KEPT_REPEATED, KEPT_SINGLE, LENGTH_CHARACTERS, LENGTH_WORDS, MAX, MIN, PLACE_HELD, SLOT_EITHER, SLOT_GRAIN,
+                                  SLOT_GROUPS, SLOT_LENGTH, SLOT_OWN, SLOT_PLACE, SUM)
+from engine.program.names import (CHANGE_SHARE, EXTENT_DAYS, GRAIN_MONTH, GRAIN_YEAR, PAIRS_COUNTED, PAIRS_EACH, PAIRS_RANKED, SLOT_CHANGE, SLOT_EXTENT, SLOT_PAIRS,
+                                  SLOT_PER)
+from engine.program.names import PERCENTILE_LEVELS, RELATION_CORRELATION, SLOT_PERCENTILE, SLOT_RELATION
+from engine.program.names import HIGHEST, LOWEST, SLOT_TAKEN
+from engine.program.names import PRODUCT_LINES, PRODUCT_WEIGHTED, SLOT_PRODUCT
+from engine.program.names import GRAIN_HOUR, HOURS_BEFORE, HOURS_FROM, SLOT_HOUR_BEFORE, SLOT_HOUR_FROM
+from engine.program.names import BOTH_AND, BOTH_WITHOUT, SLOT_BOTH
+from engine.program.names import MULTIPLES, SLOT_MULTIPLE
+from engine.program.names import DEVIATION_COUNTS, SLOT_DEVIATIONS
+from engine.program.names import SLOT_WITHIN, WITHIN_SHARE
+from engine.program.names import APART_FIGURE, APART_LINES, SLOT_APART
+from engine.program.names import GAP_DIFFERENCE, GAP_RATIO, SLOT_GAP
+from engine.program.names import SLOT_TAKEN_BY
+from engine.program.names import SHEET_BLANKS, SHEET_COLUMNS, SLOT_SHEET
+from engine.program.output import ordinal
 from engine.program.scoring import Reading
 from engine.program.semantics import fold, number_text
 from engine.program.words import YEARS_FROM
@@ -1106,7 +1123,8 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
     closed heads. ``scales``: the powers of ten the workbook's tables write their figures in (table_scales).
     ``late``: the late reading (engine/program/answer.py), which alone takes the weekday, part and compared calls'
     answers and a stated number at each smaller unit; the stock reading is given none of them and is the reading no
-    late evidence moves."""
+    late evidence moves. The kinds list's reading is the late reading given the kinds call's answers too (among
+    ``order_fields``); the late list's is given none of them."""
     scores = api_scores(named.reading.scores, record, fields)
     scores = percent_scores(scores, record.percent, fields.get("row_formula"))
     scores = added_scores(scores, record.numbers, fields.get("stated_number"))
@@ -1129,6 +1147,7 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
         scores = order_scores(scores, order_fields)
         if late:
             scores = compared_scores(scores, order_fields)
+            scores = kinds_scores(scores, order_fields)
         scores = magnitude_scores(scores, order_fields.get("number_magnitude"), scales, late)
     if catalog is not None:
         scores = section_scores(scores, record, fields, catalog)
@@ -1487,6 +1506,513 @@ def compared_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[st
     return out
 
 
+# --------------------------------------------------------------------------------------------------- the kinds call
+# Twelve kinds of question the language held no form for until 2026-12-23, each read of the question alone. The decoder
+# builds a kind's programs only where its question is read likelier than none, and for the kinds list alone
+# (engine/program/answer.py), so a question of none of these kinds is decoded as before the call, and the stock list
+# and the late list of every question are. From the sweep of written questions over DataBench's training tables (2026-12-23, 1,887
+# questions): "where does alabama rank among states by number of tornadoes" was answered 2,358 for 10 (the count of its
+# lines; 32 such questions, 3 right), "how many song titles appear more than once" counted the lines of a number above 1
+# (about 20), "which day of the week has the most trips" named a date (5), and "patients with hypertension or heart
+# disease" was read as both at once (9). The questions' own examples are none of the sweep's: a question that is its
+# own example measures nothing.
+GROUPS_QUESTION = ("Is the question about the groups of some column (the cities, the products, the customers) that a figure of "
+                   "each group as a whole keeps: how many rows the group has, or the total or the average of a figure over its "
+                   "rows (order numbers entered more than once, cities with more than 10 stores, customers whose orders total "
+                   "over 500, regions whose average sale is above the overall average)? It may ask which groups those are, how many there are, or whether there are any at all. Choose "
+                   "how it keeps them. none if it keeps single rows by their own cells (people older than 60, orders over "
+                   "500), asks for the top group, or keeps no groups.")
+GROUPS_OPTIONS = {"g00": "the groups that appear more than once: repeated, duplicated, on several rows",
+                  "g01": "the groups that appear exactly once: on one row only, never repeated",
+                  "g02": "the groups whose number of rows is compared with a number the question states",
+                  "g03": "the groups whose total of a figure is compared with a number the question states",
+                  "g04": "the groups whose average of a figure is compared with a number the question states",
+                  "g05": "the groups whose average of a figure is above or below that figure's average over all the rows (the overall average)"}
+GROUPS_OF = {"g00": KEPT_REPEATED, "g01": KEPT_SINGLE, "g02": COUNT, "g03": SUM, "g04": AVG, "g05": KEPT_OVERALL}
+PLACE_QUESTION = ("Does the question name one item and ask for the place or rank that item holds when the items are ranked by "
+                  "a figure or a count (where does Norway rank among the countries by number of medals; what is Ford's "
+                  "rank by revenue; what position does the film hold by ticket sales)? none if it asks which item stands at "
+                  "a place (the second highest, the top one), or names no item to place.")
+PLACE_OPTIONS = {"k00": "the place or rank the named item holds in a ranking"}
+GRAIN_QUESTION = ("Does the question ask for a figure for each day of the week, or which day of the week has the most or the "
+                  "least (sales by day of the week; which weekday has the most visits; the busiest day of the week)? none "
+                  "if it names a day of the week only to keep rows (sales on Mondays, weekend visits), or asks about dates, "
+                  "months or years.")
+GRAIN_OPTIONS = {"w00": "the days of the week are the groups it compares or lists"}
+EITHER_QUESTION = ("Does the question keep the rows that meet either of two different conditions, one or the other or both "
+                   "(employees who are remote or part-time; orders that are late or damaged; a weight under 50 or over 90; "
+                   "titles that mention storm or flood)? none if every condition it states must hold together, if it "
+                   "offers two whole values of one column (from Paris or Lyon), or if it asks which of two is higher.")
+EITHER_OPTIONS = {"e00": "either of two conditions keeps a row"}
+# A text measured by how long it is: "how many names have more than 29 characters" counted the one line holding a name
+# near the question's words, and "which name is the longest" the name on the most lines (the generated sweep,
+# 2026-12-23: none of the four length families right on any table). An option reads the unit; where the question names
+# none, both units are read and the choice between the programs is the reader's.
+LENGTH_QUESTION = ("Does the question measure a text itself by how long it is: by its number of characters or letters, or by "
+                   "its number of words (the longest title; titles of more than 40 characters; the average length of a "
+                   "comment in words)? none if what is long or short is a time, a distance, an amount or another figure "
+                   "(the longest flight, the shortest route), or it measures no text.")
+LENGTH_OPTIONS = {"l00": "by its number of characters or letters",
+                  "l01": "by its number of words",
+                  "l02": "by its length, with no unit named"}
+LENGTH_OF = {"l00": (LENGTH_CHARACTERS,), "l01": (LENGTH_WORDS,), "l02": (LENGTH_CHARACTERS, LENGTH_WORDS)}
+# A column against a figure of its own: "how many passengers have an age above the average" counted every line (no
+# number is stated for a comparison to hold), and "how many passengers have the highest age" printed the lines of each
+# age (the generated sweep, 2026-12-23: none of 14 and 3 of 14 right).
+# The rows of a date column's latest or earliest year or month are kept the same way, by a figure of the column's
+# own: "how many reviews have a published date in the last year of the data" printed each year's count where the last
+# year holds 4,953 (the generated sweep, 2026-12-23: 1 of 4 such questions right; the options of the highest and the
+# lowest number read two of three wordings, so the period has options of its own).
+OWN_QUESTION = ("Does the question keep rows by comparing each row's cell with a figure of that same column taken over the "
+                "whole table: a number above or below the column's average or its median, a number that is the column's "
+                "highest or lowest, or a date that falls in the latest or the earliest year or month the column holds "
+                "(employees who earn more than the average salary; products priced below the median; how many students "
+                "got the top score; the visits in the most recent year on record; sign-ups in the first month of the "
+                "data)? Choose the figure. none if it compares with a number or a period it states (older than 60; in "
+                "2021), with another row or item (more than Canada), or asks for the average, the highest, the lowest or "
+                "the latest date itself (the average salary; who has the top score; when was the last visit).")
+OWN_OPTIONS = {"o00": "the column's average (its mean)",
+               "o01": "the column's median",
+               "o02": "the column's highest number: the rows that hold it",
+               "o03": "the column's lowest number: the rows that hold it",
+               "o04": "the latest year or month a date column holds: the rows dated in it",
+               "o05": "the earliest year or month a date column holds: the rows dated in it"}
+OWN_OF = {"o00": AVG, "o01": MEDIAN, "o02": MAX, "o03": MIN, "o04": MAX, "o05": MIN}
+# One average over the groups of a column: "what is the average number of patients per sex" was answered with each
+# sex's count, where 918 patients of two sexes average 459 (the generated sweep, 2026-12-23: none of 10 right).
+PER_QUESTION = ("Does the question ask for one figure that is an average over the groups of some column, where each "
+                "group's own figure is how many rows it has or its total of a number (the average number of orders per "
+                "customer; on average, how many players does each team have; the average total spend per customer)? "
+                "Choose each group's own figure. none if it asks for a figure of every group (the orders of each "
+                "customer; the average price by category), for the average of a column's own numbers (the average "
+                "price), or for the group with the most.")
+PER_OPTIONS = {"a00": "how many rows each group has, averaged over the groups",
+               "a01": "each group's total of a number, averaged over the groups"}
+PER_OF = {"a00": COUNT, "a01": SUM}
+# A change as a share of where it started: "the percent change in the number of reviews from 2020 to 2021" was answered
+# 2.825, the ratio of the two counts, where the change is 182.5% (the generated sweep, 2026-12-23: none of 4 right).
+CHANGE_QUESTION = ("Does the question ask how much a figure changed from one period, group or item to another as a percent "
+                   "or a share of where it started (the percent change in sales from March to April; the growth rate of "
+                   "the population between the two censuses; by what percent did revenue fall)? none if it asks for the "
+                   "difference itself (how much more; the change in sales), for a share of a whole (what percent of "
+                   "orders are late), or for how many times as large one figure is as another.")
+CHANGE_OPTIONS = {"c00": "the change as a percent or a share of where it started"}
+# The pairs two columns make: "which pair of sex and chest pain type has the most patients" was answered with one
+# column's group under a value of the other, "how many different combinations of sex and chest pain type are there"
+# with one column's count, and "the average age by sex and chest pain type" with one average (the generated sweep,
+# 2026-12-23: none of 34 pair questions right, each warned). Two columns' values together are one item.
+PAIRS_QUESTION = ("Does the question treat two columns together, so that each combination of a value of one with a value of "
+                  "the other is one item (every city with every product; each team in each season)? It may ask how many "
+                  "different combinations there are, which combination has the most or the least, or for a figure of "
+                  "every combination (how many distinct pairings of author and publisher are there; which combination of "
+                  "color and size sold the most; the number of employees for each department and job title). Choose "
+                  "what it asks of them. none if one column alone makes the groups, even where it names a value of "
+                  "another (the products sold in Paris; the busiest team in 2019), or if it compares two columns' figures.")
+PAIRS_OPTIONS = {"p00": "how many different combinations of the two columns' values there are",
+                 "p01": "which combination of the two columns' values has the most or the least",
+                 "p02": "a figure for every combination of the two columns' values"}
+PAIRS_OF = {"p00": PAIRS_COUNTED, "p01": PAIRS_RANKED, "p02": PAIRS_EACH}
+# What a date column's days cover: "how many days are there between the earliest and the latest published date" was
+# answered with the number of different dates (814, where the days span 906), and "how many different years does the
+# published date cover" with the number of different days (the generated sweep, 2026-12-23: 1 of 6 and none of 4
+# right). Asked of a workbook holding a column of days.
+EXTENT_QUESTION = ("Does the question ask how much time the dates of a column cover: the number of days between its "
+                   "earliest and its latest date, or how many different years or different months its dates fall in (how "
+                   "many days passed between the first and the last delivery; over how many years do the invoices run; "
+                   "in how many separate months were there sign-ups)? none if it asks for a date itself (the earliest "
+                   "delivery), counts rows in a period (invoices in 2021), asks for a figure of each year or month, or "
+                   "measures the time between two different columns' dates.")
+EXTENT_OPTIONS = {"x00": "the number of days between the column's earliest and latest date",
+                  "x01": "how many different years its dates fall in",
+                  "x02": "how many different months its dates fall in"}
+EXTENT_OF = {"x00": EXTENT_DAYS, "x01": GRAIN_YEAR, "x02": GRAIN_MONTH}
+# A number column's percentile: "what is the 90th percentile of ladder score" was answered with the column's average,
+# as "what is the first quartile of fare" was (the generated sweep, 2026-12-23: 34 of 35 percentile questions so, each
+# warned). An option is a whole percent (names.PERCENTILE_LEVELS), a quartile by the percent it is. Asked of a workbook
+# holding a column of numbers.
+PERCENTILE_QUESTION = ("Does the question ask for a percentile of a column of numbers: the value that a stated percent of the "
+                       "column's numbers fall at or below (the 95th percentile of delivery times; the 10th percentile of "
+                       "rents; the upper quartile of the salaries)? Choose the percentile. none if it asks what percent or "
+                       "share of the rows something is (what percent of orders are late), which rows stand above or below a "
+                       "percentile, for a percentile that is not listed here, or for the median, an average, a highest or a "
+                       "lowest by that name.")
+PERCENTILE_QUARTILES = {25: "the first or lower quartile", 75: "the third or upper quartile"}
+PERCENTILE_OF = {f"q{level:02d}": level for level in PERCENTILE_LEVELS}
+PERCENTILE_OPTIONS = {option: f"the {ordinal(level)} percentile" + (f": {PERCENTILE_QUARTILES[level]}" if level in PERCENTILE_QUARTILES else "")
+                      for option, level in PERCENTILE_OF.items()}
+# Two number columns' correlation: "what is the correlation between pregnancies and glucose" was answered with one
+# column's average, or with a figure for each value of the other (the generated sweep, 2026-12-23: none of 31 right).
+# Asked of a workbook holding a table of two columns of numbers.
+RELATION_QUESTION = ("Does the question ask how closely two columns of numbers move together: the correlation between them, "
+                     "how strongly one is related to the other (the correlation between rainfall and crop yield; how "
+                     "strongly are price and mileage correlated; the correlation coefficient of height and weight)? none "
+                     "if it compares two figures (which of two is higher, the difference between them), asks for a figure "
+                     "of each group of a column (the average yield by region), or relates no two columns of numbers.")
+RELATION_OPTIONS = {"r00": "the correlation between two columns of numbers: how closely one rises or falls with the other"}
+# One figure of the few highest or lowest numbers of a column: "what is the total of the three highest age values"
+# was answered with the three lines, and "what is the average of the five highest age values" with the average of the
+# ages above 5 (the generated sweep, 2026-12-23: none of 10 right, each marked very likely wrong). An option is the
+# end the numbers are taken from (taken:highest, taken:lowest); how many is the number the question states, and the
+# figure the aggregate the reading call reads. Asked of a workbook holding a column of numbers.
+TAKEN_QUESTION = ("Does the question ask for one figure, a total or an average, of only the few highest or the few lowest "
+                  "numbers of a column, as many as it states (the total of the three largest orders; what the ten best "
+                  "scores add up to; the mean of the 4 shortest delivery times)? Choose which numbers. none if it asks "
+                  "for those rows or numbers themselves as a list (the three largest orders; the five cheapest products), "
+                  "for the single highest or lowest number, for a figure of the rows above or below a number it states "
+                  "(the total of the orders over 500), or for a figure of the first or the last rows as they are listed.")
+TAKEN_OPTIONS = {"n00": "a figure of the few highest numbers of a column",
+                 "n01": "a figure of the few lowest numbers of a column"}
+TAKEN_OF = {"n00": HIGHEST, "n01": LOWEST}
+# A bound that is a multiple of another figure: "how many passengers have an age more than twice the average" counted
+# every line where 30 is right, "how many patients have an age of at least half the highest age" was answered 'Age is at
+# least 0.5' (918 for 853), and "for how many passengers is the age at least double the fare" 'Age is at least Fare' (593
+# for 412): the generated sweep, 2026-12-23, 1 of 20 such questions right. An option is one of the plain multiples
+# (names.MULTIPLES); which figure it multiplies is the own-figure question's to read (the column's average, median,
+# highest or lowest), or the reading's own two columns. Asked of a workbook holding a column of numbers.
+MULTIPLE_QUESTION = ("Does the question keep rows by comparing each row's number with a multiple or a fraction of another "
+                     "figure: with twice, three times or half the same column's average, median, highest or lowest, or with a "
+                     "multiple of another column's number on the same row (employees who earn more than twice the average "
+                     "salary; products priced at half the highest price or less; orders whose shipping cost is at least "
+                     "double their tax)? Choose the multiple. none if the bound is a number the question states (older "
+                     "than 60; more than 2 orders), if it compares with the figure itself and no multiple of it (above the "
+                     "average; a shipping cost higher than the tax), if it states a percent of a figure or a number of "
+                     "standard deviations, or if the multiple is not listed here.")
+MULTIPLE_WORDS = {0.5: "half the figure: 0.5 times it", 1.5: "one and a half times the figure: 1.5 times it", 2: "twice the figure: double it, 2 times it",
+                  3: "three times the figure: triple it", 4: "four times the figure", 5: "five times the figure", 10: "ten times the figure"}
+MULTIPLE_OF = {f"m{at:02d}": multiple for at, multiple in enumerate(MULTIPLES)}
+MULTIPLE_OPTIONS = {option: MULTIPLE_WORDS[multiple] for option, multiple in MULTIPLE_OF.items()}
+# A bound a number of standard deviations from a column's average: "how many patients have an age more than two
+# standard deviations above the average" (15) was answered with every line, and "how many passengers have an age over 2
+# standard deviations above the mean age" 'Age is above 2' (the generated sweep, 2026-12-23). An option is a whole
+# number of them (names.DEVIATION_COUNTS); above or below is the comparison's to read. Asked of a workbook holding a
+# column of numbers.
+DEVIATIONS_QUESTION = ("Does the question keep rows whose number lies more or less than a stated number of standard "
+                       "deviations above or below the same column's average (patients whose cholesterol is more than two "
+                       "standard deviations above the mean; orders at least one standard deviation below the average "
+                       "value)? Choose the number of standard deviations. none if it asks for the standard deviation "
+                       "itself, compares with the average itself, a multiple of it or a number it states, keeps the rows "
+                       "within some standard deviations of the average on both sides, or if the number is not listed here.")
+DEVIATIONS_OF = {f"s{count:02d}": count for count in DEVIATION_COUNTS}
+DEVIATIONS_OPTIONS = {option: f"{count} standard deviation{'' if count == 1 else 's'} above or below the column's average" for option, count in DEVIATIONS_OF.items()}
+# A number within a percent of its column's average: "how many patients have an age within 10% of the average" (360) was
+# answered 'Age is at least 0.1', and "how many tornadoes have a dy within 10 percent of the mean dy" (6,938) 'dy is equal
+# to 10' (the generated sweep, 2026-12-23). The percent is a number the reading already holds. Asked of a workbook
+# holding a column of numbers.
+WITHIN_QUESTION = ("Does the question keep rows whose number lies within a stated percent of the same column's average, on "
+                   "either side of it (orders within 10% of the average order value; days whose temperature is within 5 "
+                   "percent of the mean)? none if it compares with the average itself or a multiple of it, states a number "
+                   "of standard deviations, keeps rows above or below a stated number, or states no percent.")
+WITHIN_OPTIONS = {"p00": "within a stated percent of the column's average, above or below it"}
+# The days between two date columns of one row: "what is the average number of days between recorded date and
+# published date" was answered 'the average of the cells in talk_id to duration', and "how many talks took more than
+# 104 days from recorded date to published date" with the count of every line (the generated sweep, 2026-12-23: none
+# of 6 such questions right, each marked likely wrong). Asked of a workbook holding a table of two date columns.
+APART_QUESTION = ("Does the question ask about the time between two different dates of the same row, the days from one "
+                  "column's date to another column's date on each row: a figure of those days (the average number of "
+                  "days from order date to ship date; the longest time between opened and closed), or the rows kept by "
+                  "how many days lie between their two dates (orders that took more than 30 days to deliver; tickets "
+                  "closed within 2 days of being opened)? Choose which. none if it asks how much time one column's "
+                  "dates cover (the days between the earliest and the latest order), keeps rows whose date falls in a "
+                  "period (orders in 2021; sign-ups in March), or asks for a date itself.")
+APART_OPTIONS = {"t00": "a figure of the days between each row's two dates: their average, highest, lowest or total",
+                 "t01": "the rows whose days between their two dates are compared with a number the question states"}
+APART_OF = {"t00": APART_FIGURE, "t01": APART_LINES}
+# A day of the month, whatever the month and the year: "how many talks have a recorded date on day 15 of any month" was
+# answered 'the number of lines where recorded_date holds "15"' (525, the year 2015 too, where 229 fall on a 15th), and
+# "how many properties have an actualización on the 1st of a month" with the count of every line (the generated
+# sweep, 2026-12-23: 7 of 19 right, 5 served wrong with no warning). An option is a day, 1 to 31, read as the period of
+# that name (language.PeriodSpan.monthday, "d15"), a condition of its own beside the column's other period. Asked of a
+# workbook holding a column of days.
+MONTHDAY_QUESTION = ("Does the question keep rows whose date falls on one day of the month, whatever the month and the year "
+                     "(payments made on the 1st of a month; deliveries on day 20 of any month; invoices dated the "
+                     "fifteenth)? Choose the day. none if it names a whole date (March 15, 2021), only a month or a year, "
+                     "a day of the week, the first or the last date of the data, or no day of the month.")
+MONTHDAY_OF = {f"n{day:02d}": f"d{day:02d}" for day in range(1, 32)}
+MONTHDAY_OPTIONS = {f"n{day:02d}": f"day {day} of a month: the {ordinal(day)}" for day in range(1, 32)}
+# Each field's options, as the reading's values each is read as: one value, or the values an option reads alike.
+KINDS = (("kept_groups", SLOT_GROUPS, GROUPS_OF), ("place_held", SLOT_PLACE, {"k00": PLACE_HELD}), ("week_groups", SLOT_GRAIN, {"w00": GRAIN_WEEKDAY}),
+         ("either_rows", SLOT_EITHER, {"e00": EITHER_OR}), ("text_length", SLOT_LENGTH, LENGTH_OF), ("own_figure", SLOT_OWN, OWN_OF),
+         ("group_average", SLOT_PER, PER_OF), ("change_share", SLOT_CHANGE, {"c00": CHANGE_SHARE}), ("column_pairs", SLOT_PAIRS, PAIRS_OF),
+         ("date_extent", SLOT_EXTENT, EXTENT_OF), ("percentile_level", SLOT_PERCENTILE, PERCENTILE_OF),
+         ("column_relation", SLOT_RELATION, {"r00": RELATION_CORRELATION}))
+KINDS = (*KINDS, ("taken_numbers", SLOT_TAKEN, TAKEN_OF))
+# Two number columns multiplied line by line, and one column's average weighted by another: "what is the sum of age
+# times resting bp across all patients" was answered 'the total of RestingBP' (121,540 for 6,544,454), "what is the sum
+# of age times fare across all passengers" with the two columns added across, and "what is the average age weighted by
+# resting bp" with the plain average (53.51 for 53.846092; the generated sweep, 2026-12-23: none of 7 such questions
+# right, each marked very likely wrong). The reading's measure is one choice of one column, so it names one of the
+# two and no frame multiplied them. Asked of a workbook holding a table of two columns of numbers.
+PRODUCT_QUESTION = ("Does the question multiply two columns of numbers row by row: a total, an average, a highest or a "
+                    "lowest of one column times another on each row (the total of price times quantity; the average of "
+                    "hours multiplied by hourly rate; the sum of length times width over all rooms), or the average of "
+                    "one column weighted by another, each row's number counting as much as its weight (the average price "
+                    "weighted by units sold; the credit-weighted average grade)? Choose what it asks. none if it adds two "
+                    "columns (price plus tax), asks for the ratio or the difference of two figures (total cost over total "
+                    "units; revenue less cost), for how closely two columns move together (their correlation), or for a "
+                    "figure of one column alone.")
+PRODUCT_OPTIONS = {"t00": "a figure of two columns multiplied row by row: the total, average, highest or lowest of one times the other",
+                   "t01": "the average of one column weighted by another column"}
+PRODUCT_OF = {"t00": PRODUCT_LINES, "t01": PRODUCT_WEIGHTED}
+KINDS = (*KINDS, ("column_product", SLOT_PRODUCT, PRODUCT_OF))
+# The time of day, three more fields, asked of a workbook holding a column of days whose cells write a time
+# (_has_times). "how many respondents have a submitted at before 6 am" counted every line, as "... after 8 pm" and
+# "... between 9 am and 5 pm" did, and "which hour of the day has the most respondents by submitted at" counted the
+# lines of each day (the generated sweep over DataBench's training tables, 2026-12-23: 2 of 25 questions of the time of
+# day right, the rest warned): a cell's day was read and its time dropped. A part of the day runs from a whole hour up
+# to, not including, another: one field reads the hour it starts at, one the hour it ends before, and the question's
+# own words for an hour ("8 pm", "noon", "17:00") are the model's to read, each option an hour of the 24-hour clock.
+HOUR_FROM_QUESTION = ("Does the question keep rows by the time of day they fall at, in a part of the day that starts at a whole "
+                      "hour it states: at or after that hour, between that hour and a later one, or within that one hour "
+                      "(calls made after 10 pm; arrivals at 3 pm or later; logins from 1 pm to 4 pm; orders placed between "
+                      "7:00 and 11:00; visits during the 2 pm hour, which starts at 14:00)? Choose the hour that part of the "
+                      "day starts at, on the 24-hour clock. none if it states no hour the part starts at (calls before 7 "
+                      "am), states a time that is no whole hour (after 9:30), names a part of the day with no hour (in the "
+                      "evening), or asks about dates, days of the week or a figure for each hour.")
+HOUR_BEFORE_QUESTION = ("Does the question keep rows by the time of day they fall at, in a part of the day that ends before a "
+                        "whole hour it states: earlier than that hour, between an earlier hour and that one, or within the one "
+                        "hour before it (calls made before 7 am; deliveries earlier than midday; logins from 1 pm to 4 pm; "
+                        "orders placed between 7:00 and 11:00; visits during the 2 pm hour, which ends before 15:00)? Choose "
+                        "the hour that part of the day ends before, on the 24-hour clock. none if it states no hour the part "
+                        "ends before (calls after 10 pm), states a time that is no whole hour (before 9:30), names a part of "
+                        "the day with no hour (at night), or asks about dates, days of the week or a figure for each hour.")
+HOUR_GROUPS_QUESTION = ("Does the question ask for a figure for each hour of the day, or which hour of the day has the most or "
+                        "the least (orders by hour of the day; the busiest hour for calls; at which hour are the fewest "
+                        "tickets opened)? none if it names an hour only to keep rows (calls after 10 pm, logins before 7 am), "
+                        "or asks about dates, days of the week, months or years.")
+
+
+def _hour_words(hour: int) -> str:
+    """An hour option's words: the hour on the 24-hour clock, then as a 12-hour clock says it; midnight at either end
+    of the day and noon by their names."""
+    if hour in (0, 24):
+        return f"{hour}:00, midnight at the {'start' if hour == 0 else 'end'} of the day"
+    return f"{hour}:00, {hour % 12 or 12} {'am' if hour < 12 else 'pm'}" + (", noon" if hour == 12 else "")
+
+
+HOUR_FROM_OF = {f"f{hour:02d}": hour for hour in HOURS_FROM}
+HOUR_BEFORE_OF = {f"b{hour:02d}": hour for hour in HOURS_BEFORE}
+HOUR_FROM_OPTIONS = {option: _hour_words(hour) for option, hour in HOUR_FROM_OF.items()}
+HOUR_BEFORE_OPTIONS = {option: _hour_words(hour) for option, hour in HOUR_BEFORE_OF.items()}
+HOUR_GROUPS_OPTIONS = {"h00": "the hours of the day are the groups it compares or lists"}
+KINDS += (("hours_from", SLOT_HOUR_FROM, HOUR_FROM_OF), ("hours_before", SLOT_HOUR_BEFORE, HOUR_BEFORE_OF), ("hour_groups", SLOT_GRAIN, {"h00": GRAIN_HOUR}))
+
+
+def _has_times(catalog: Catalog) -> bool:
+    """Whether the workbook holds a column of days whose cells write a time of day (CatalogTable.time_columns). The
+    time of day is asked of such a workbook alone, so the kinds call's body is what it was for every other."""
+    return any(table.time_columns for table in catalog.tables)
+# Two parts of one column's cells, both held or one without the other (language.Both): "how many job postings have a
+# job title containing both analyst and associate" counted the titles holding "analyst" (7 hold both), "how many talks
+# list both en and es in available lang" and "how many talks have en but not es among their available lang" were read
+# by one of the two, and "how many posts list test 1 without test 2 in test" was served 0 for 420 (the generated sweep,
+# 2026-12-23: 2 of 17 right). Two conditions of a program are of two columns; whether the question states two parts of
+# one, and whether the second is held or not, is read here. Asked of a workbook holding a column of text or of lists.
+BOTH_QUESTION = ("Does the question keep rows by two different words, phrases or list items that it looks for inside the "
+                 "cells of one and the same column, a text or a list: the rows whose cell holds both of them, or the rows "
+                 "whose cell holds one of them and does not hold the other (subjects that mention both invoice and "
+                 "overdue; recipes whose ingredients include both garlic and basil; tickets tagged urgent but not "
+                 "billing; reviews that mention refund without apology)? Choose which. none if holding either one of "
+                 "the two is enough (titles that mention storm or flood), if the two are looked for in two different "
+                 "columns or are whole values of two columns (from Lyon and paid by card), or if it looks for one word, "
+                 "phrase or item only.")
+BOTH_OPTIONS = {"b00": "the same text or list holds both of the two",
+                "b01": "it holds one of the two and does not hold the other"}
+BOTH_OF = {"b00": BOTH_AND, "b01": BOTH_WITHOUT}
+# A list by how many items it holds: "how many talks have more than one item in available lang" and "how many articles
+# list more than one keywords" were read with no count of a list's items (the generated sweep, 2026-12-23: 1 of 5
+# right), a list having no characters for the length question's units to measure. Its number of items is the number
+# Words counts of a list column, read under the words unit (length:words); the length question is asked as it was.
+# "How many articles have nothing in keywords" is the same count at 0, of the cells written "[]". Asked of a workbook
+# holding a column of lists.
+LIST_QUESTION = ("Does the question count the items that one cell lists, where a cell holds several tags, languages or "
+                 "names as a list: the rows whose list has more or fewer items than a number it states, the rows whose "
+                 "list is empty, or a figure of the number of items (recipes with more than five ingredients; posts with "
+                 "no tags at all; the paper with the most authors; the average number of tags on a post)? none if it "
+                 "looks for an item in the lists (posts tagged travel), counts the rows or how often an item appears "
+                 "across the rows (the most common tag), or measures a text by its characters or its words.")
+LIST_OPTIONS = {"i00": "the number of items in each row's own list"}
+KINDS = (*KINDS, ("both_parts", SLOT_BOTH, BOTH_OF), ("list_size", SLOT_LENGTH, {"i00": LENGTH_WORDS}))
+KINDS = (*KINDS, ("bound_multiple", SLOT_MULTIPLE, MULTIPLE_OF))
+KINDS = (*KINDS, ("bound_deviations", SLOT_DEVIATIONS, DEVIATIONS_OF))
+KINDS = (*KINDS, ("bound_within", SLOT_WITHIN, {"p00": WITHIN_SHARE}))
+KINDS += (("date_apart", SLOT_APART, APART_OF),)
+KINDS += (("month_day", SLOT_PERIOD, MONTHDAY_OF),)     # a day of any month: the period of that name, of the kinds reading alone
+# The highest group's figure against the lowest's: "what is the difference between the highest and the lowest average
+# unit price across branch values" was answered with the column's own highest less its lowest (89.88 for 1.828171), and
+# "how far apart are the highest and lowest average tmin among the season values" with each season's average (the
+# generated sweep, 2026-12-23: none of 13 right, each marked very likely wrong). An option is how the two ends are set
+# against each other (language.group_gap); each group's figure is the aggregate the reading call reads, the groups the
+# key it reads. Asked of every workbook, as the groups kept by a figure and the average over groups are: a count of each
+# group's rows needs no column of numbers.
+GAP_QUESTION = ("Does the question ask how far apart the highest and the lowest of the groups of some column are, by one "
+                "figure of each group as a whole: how many rows the group has, or the total or the average of a number "
+                "over its rows (the gap between the best and the worst average rating of the stores; how many more visits "
+                "the busiest ward had than the quietest; how many times the top region's total sales are the bottom "
+                "region's)? Choose whether it asks their difference or how many times one is the other. none if it asks "
+                "for the figure of every group, for the top or the bottom group or its figure alone, for the highest and "
+                "the lowest numbers of a column itself (the range of the prices), or compares two groups it names.")
+GAP_OPTIONS = {"d00": "the difference: the highest group's figure less the lowest group's",
+               "d01": "how many times one is the other: the highest group's figure divided by the lowest group's"}
+GAP_OF = {"d00": GAP_DIFFERENCE, "d01": GAP_RATIO}
+KINDS += (("group_gap", SLOT_GAP, GAP_OF),)
+
+# One figure of a column over the few rows holding another column's highest or lowest values: "what is the average tmin
+# of the 10 days with the latest fecha" was answered with the average of tmin where fecha holds "10", and "what is the
+# average rank of the ten most recent billionaires according to birth date" with the average of rank where birthDate is
+# filled (the generated sweep over DataBench's training tables, 2026-12-23: none of 10 right, each marked very likely
+# wrong). The other column orders the rows and the figure reads its own column, which the own-number question reads as
+# one (taken_numbers): an option is the end the rows are taken from (taken_by:highest, taken_by:lowest); how many is
+# the number the question states, the figure the aggregate the reading call reads, and the two columns the reading's
+# measure. Asked of a workbook holding a table of a column of numbers beside another of numbers or of days.
+TAKEN_ROWS_QUESTION = ("Does the question ask for one figure, a total, an average, a lowest or a highest, of one column over "
+                       "only the few rows that hold the highest, the lowest, the latest or the earliest values of another "
+                       "column, as many as it states (the average temperature of the 10 most recent days; the total sales of "
+                       "the three largest orders by quantity; the average fare of the 5 oldest passengers; the highest "
+                       "score of the 4 earliest entries)? Choose which rows. none if the figure is of the same column whose "
+                       "values pick the rows (the total of the three largest orders), if it asks for the rows or their "
+                       "values themselves as a list (the 10 most recent days), for a figure of the rows above or below a "
+                       "value it states (the average fare of the passengers over 60), or for a figure of the first or the "
+                       "last rows as they are listed.")
+TAKEN_ROWS_OPTIONS = {"t00": "the rows with the highest numbers or the latest dates of another column",
+                      "t01": "the rows with the lowest numbers or the earliest dates of another column"}
+TAKEN_ROWS_OF = {"t00": HIGHEST, "t01": LOWEST}
+KINDS += (("taken_rows", SLOT_TAKEN_BY, TAKEN_ROWS_OF),)
+
+# The sheet itself: "how many columns does the sheet have" and "how many columns are there in the sheet" were answered
+# with the number of lines (the generated sweep over DataBench's training tables, 2026-12-23: none of 47 right; Heart's
+# 12 columns read 918, Titanic's 8 read 887), and "which column has the most missing values" or "... the most blank
+# cells" with the column of the highest total or of the most of some text (3 of 29 right; Titanic's is age). No
+# reading's aggregate names a count of columns, and no peer set every column. Asked of every workbook.
+SHEET_QUESTION = ("Does the question ask about the sheet or table itself rather than about the values in its rows: how many "
+                  "columns it has (how many columns does the sheet have; the number of fields in the table), or which of "
+                  "its columns holds the most blank, empty or missing cells (which column has the most missing values; the "
+                  "field left empty most often)? Choose which. none if it counts rows or records, asks how many blank "
+                  "cells one column it names holds, keeps or counts rows by a blank cell, or asks about the values themselves.")
+SHEET_OPTIONS = {"s00": "how many columns the sheet or table has",
+                 "s01": "which of its columns holds the most blank, empty or missing cells"}
+SHEET_OF = {"s00": SHEET_COLUMNS, "s01": SHEET_BLANKS}
+KINDS += (("sheet_itself", SLOT_SHEET, SHEET_OF),)
+
+
+def _date_columns_most(catalog: Catalog) -> int:
+    """The most date columns one table of the workbook has: the days between two of a line's dates read two of one
+    table (TableIndex.date_columns)."""
+    return max((len(index_of(table).date_columns) for table in catalog.tables), default=0)
+
+
+def _number_columns_most(catalog: Catalog) -> int:
+    """The most columns holding a number that one table of the workbook has: a percentile reads one, a correlation two
+    of one table."""
+    return max((len(index_of(table).number_columns) for table in catalog.tables), default=0)
+
+
+def _ordered_by_another(catalog: Catalog) -> bool:
+    """Whether one table of the workbook holds a column of numbers beside another column of numbers or of days: a
+    figure of the one over the rows the other's highest or lowest values pick reads two of one table (Taken.by)."""
+    for table in catalog.tables:
+        index = index_of(table)
+        ordered = set(index.number_columns) | set(index.date_columns)
+        if set(index.number_columns) - set(index.date_columns) and len(ordered) >= 2:
+            return True
+    return False
+
+
+def kinds_record(question: str, catalog: Catalog) -> tuple[dict, dict]:
+    """The kinds call: closed questions of the question alone, each a kind of question the language had no stock form
+    for, in a call of its own beside the reading call, as the tie call is, so every body recorded before it is the same;
+    its questions were written together, as one body's questions answer together (2026-12-13). Asked of every workbook:
+    whether the question keeps groups by a figure of their own, asks the place a named item holds in a ranking, keeps
+    the rows meeting either of two conditions, measures a text by its length, compares a column with a figure of its
+    own, averages a figure over the groups of a column, states a change as a share of where it started, or treats two
+    columns' values together as one item. Each other question only of a workbook holding what it reads (2026-12-23): of
+    a column of days, the day of the week as the groups, what the days cover and a day of the month; of a table of two
+    date columns, the days between a line's two dates; of a column of numbers, a percentile, a bound that is a multiple
+    of a figure, standard deviations from the average or within a percent of it, and a figure of the few highest or
+    lowest numbers; of a table of two number columns, their correlation, and the two multiplied line by line or one's
+    average weighted by the other; of a column of times (_has_times), the hour a part of the day starts at, the hour it
+    ends before, and the hours of the day as the groups; of a column of text or of lists, two parts of one column's
+    cells, both held or one without the other; of a column of lists, a list's number of items.
+    Asked of every workbook too: how far apart the highest and the lowest group's figures are (GAP_QUESTION).
+    Of a table of a column of numbers beside another of numbers or of days (_ordered_by_another), a figure of the few
+    rows the other's highest or lowest values pick.
+    Asked of every workbook too (2026-12-24): whether the question asks about the sheet itself, its number of columns
+    or which of its columns holds the most blank cells."""
+    questions = {"kept_groups": {"instructions": GROUPS_QUESTION, "criteria": {**GROUPS_OPTIONS, NONE: "no groups kept so"}},
+                 "place_held": {"instructions": PLACE_QUESTION, "criteria": {**PLACE_OPTIONS, NONE: "no place of a named item"}},
+                 "either_rows": {"instructions": EITHER_QUESTION, "criteria": {**EITHER_OPTIONS, NONE: "no"}},
+                 "text_length": {"instructions": LENGTH_QUESTION, "criteria": {**LENGTH_OPTIONS, NONE: "no text measured by its length"}},
+                 "own_figure": {"instructions": OWN_QUESTION, "criteria": {**OWN_OPTIONS, NONE: "no column compared with a figure of its own"}},
+                 "group_average": {"instructions": PER_QUESTION, "criteria": {**PER_OPTIONS, NONE: "no average over groups"}},
+                 "change_share": {"instructions": CHANGE_QUESTION, "criteria": {**CHANGE_OPTIONS, NONE: "no change as a share"}},
+                 "column_pairs": {"instructions": PAIRS_QUESTION, "criteria": {**PAIRS_OPTIONS, NONE: "no two columns together"}}}
+    if _has_written_days(catalog):
+        questions["week_groups"] = {"instructions": GRAIN_QUESTION, "criteria": {**GRAIN_OPTIONS, NONE: "no"}}
+        questions["date_extent"] = {"instructions": EXTENT_QUESTION, "criteria": {**EXTENT_OPTIONS, NONE: "no"}}
+    numbers = _number_columns_most(catalog)
+    if numbers >= 1:
+        questions["percentile_level"] = {"instructions": PERCENTILE_QUESTION, "criteria": {**PERCENTILE_OPTIONS, NONE: "no percentile"}}
+        # a bound that is a multiple of another figure (twice the average, half the highest, double another column)
+        questions["bound_multiple"] = {"instructions": MULTIPLE_QUESTION, "criteria": {**MULTIPLE_OPTIONS, NONE: "no bound that is a multiple of a figure"}}
+        # a bound a number of standard deviations above or below the column's average
+        questions["bound_deviations"] = {"instructions": DEVIATIONS_QUESTION, "criteria": {**DEVIATIONS_OPTIONS, NONE: "no bound in standard deviations"}}
+        # a number within a stated percent of the column's average
+        questions["bound_within"] = {"instructions": WITHIN_QUESTION, "criteria": {**WITHIN_OPTIONS, NONE: "no band about the average"}}
+    if numbers >= 2:
+        questions["column_relation"] = {"instructions": RELATION_QUESTION, "criteria": {**RELATION_OPTIONS, NONE: "no correlation of two columns"}}
+        questions["column_product"] = {"instructions": PRODUCT_QUESTION, "criteria": {**PRODUCT_OPTIONS, NONE: "no two columns multiplied row by row and no weighted average"}}
+    if numbers >= 1:     # one figure of the few highest or lowest numbers of a column
+        questions["taken_numbers"] = {"instructions": TAKEN_QUESTION, "criteria": {**TAKEN_OPTIONS, NONE: "no figure of only the few highest or lowest"}}
+    if _has_times(catalog):     # the time of day: the hours a part of the day runs between, and the hours as the groups
+        questions["hours_from"] = {"instructions": HOUR_FROM_QUESTION, "criteria": {**HOUR_FROM_OPTIONS, NONE: "no hour a part of the day starts at"}}
+        questions["hours_before"] = {"instructions": HOUR_BEFORE_QUESTION, "criteria": {**HOUR_BEFORE_OPTIONS, NONE: "no hour a part of the day ends before"}}
+        questions["hour_groups"] = {"instructions": HOUR_GROUPS_QUESTION, "criteria": {**HOUR_GROUPS_OPTIONS, NONE: "no"}}
+    # two parts of one column's cells, of a workbook holding a column whose cells are text (one the sheet does not type
+    # as numbers); a list's number of items, of one holding a column of lists. A workbook of numbers alone is asked
+    # neither, and its body is the one it was.
+    if any(table.character_columns or table.list_columns for table in catalog.tables):
+        questions["both_parts"] = {"instructions": BOTH_QUESTION, "criteria": {**BOTH_OPTIONS, NONE: "no two parts of one column's cells"}}
+    if any(table.list_columns for table in catalog.tables):
+        questions["list_size"] = {"instructions": LIST_QUESTION, "criteria": {**LIST_OPTIONS, NONE: "no count of a list's items"}}
+    if _has_written_days(catalog):     # a day of any month: asked of a workbook holding a column of days
+        questions["month_day"] = {"instructions": MONTHDAY_QUESTION, "criteria": {**MONTHDAY_OPTIONS, NONE: "no day of the month"}}
+    if _date_columns_most(catalog) >= 2:     # the days between two dates of a line: asked of a table holding two date columns
+        questions["date_apart"] = {"instructions": APART_QUESTION, "criteria": {**APART_OPTIONS, NONE: "no days between two dates of a row"}}
+    # the highest group's figure against the lowest's: asked of every workbook, a count of each group's rows needing no number
+    questions["group_gap"] = {"instructions": GAP_QUESTION, "criteria": {**GAP_OPTIONS, NONE: "no gap between the highest and the lowest group"}}
+    if _ordered_by_another(catalog):     # a figure of the few rows another column's highest or lowest values pick
+        questions["taken_rows"] = {"instructions": TAKEN_ROWS_QUESTION, "criteria": {**TAKEN_ROWS_OPTIONS, NONE: "no figure of only the few rows another column picks"}}
+    # the sheet itself, its number of columns or the column holding the most blank cells: asked of every workbook
+    questions["sheet_itself"] = {"instructions": SHEET_QUESTION, "criteria": {**SHEET_OPTIONS, NONE: "no question about the sheet's own columns"}}
+    return {"question": question}, questions
+
+
+def kinds_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
+    """Each kind the API holds likelier than none joins the reading at W * (log p - log p(none)): groups:<how kept>,
+    place:held, grain:weekday, either:or, length:<unit>, own:<figure>, per:<figure>, change:share, pairs:<what is
+    asked of them>, extent:<days, year or year_month>, percentile:<percent>, relation:correlation, taken:<end>,
+    product:<lines or weighted>, hour_from:<hour>, hour_before:<hour>, grain:hour, both:<and or without>,
+    multiple:<factor>, deviations:<count>, within:share, apart:<figure or lines>, period:d<day of the month>. The
+    decoder builds that kind's programs only where its coordinate is set (engine/program/decoder.py table_frames,
+    atoms_of), and each program of the kind fills it. A value two options read (a length's unit, named or not, as a
+    list's number of items is length:words, the unit Words counts a list's items in; a column's highest number and its
+    latest period) joins at the likelier of them.
+    The highest group's figure against the lowest's joins as gap:<difference or ratio>.
+    And taken_by:<end>, the rows another column's highest or lowest values pick.
+    A question about the sheet itself joins as sheet:<columns or blanks>."""
+    out = dict(scores)
+    for field, slot, read in KINDS:
+        probabilities = fields.get(field) or {}
+        if not probabilities:
+            continue
+        none = max(probabilities.get(NONE, 0.0), P_FLOOR)
+        for key, values in read.items():
+            term = round(W * (_log(probabilities.get(key, 0.0)) - math.log(none)), SCORE_DIGITS)
+            for value in values if isinstance(values, tuple) else (values,):
+                if term > 0 and term > out.get(coordinate(slot, value), 0.0):
+                    out[coordinate(slot, value)] = term
+    return out
+
+
 # ------------------------------------------------------------------------------------------------- the weekday call
 WEEKDAY_QUESTION = ("Does the question restrict a date to certain days of the week, whatever the week: one day of the week, "
                     "the weekend, or the working days? none if it names no day of the week.")
@@ -1813,7 +2339,7 @@ def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[s
     return AnswerChoice(kind, int(served[1:]), other, mass[best], none, alike, kind == ANSWERED and mark >= formula.sure, mark)
 
 
-__all__ = ["ORDER_QUESTION", "order_record", "order_scores", "tie_record", "compared_record", "COMPARED", "weekday_record", "part_record", "ANSWERED", "CHOOSE_K", "ERRED", "W", "WARNED",
+__all__ = ["ORDER_QUESTION", "order_record", "order_scores", "tie_record", "kinds_record", "kinds_scores", "compared_record", "COMPARED", "weekday_record", "part_record", "ANSWERED", "CHOOSE_K", "ERRED", "W", "WARNED",
            "AnswerChoice", "ReadingRecord", "answer_key", "answer_masses",
            "choice_record", "choose_answer", "convert_choice", "convert_record", "fused_reading", "reading_record", "said_record", "sheet_state",
            "value_set_question", "value_set_scores", "scale_record", "table_scales", "group_records", "group_values"]

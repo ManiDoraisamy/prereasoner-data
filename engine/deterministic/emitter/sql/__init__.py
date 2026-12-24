@@ -29,6 +29,7 @@ from engine.deterministic.plan import (
     FunctionValue,
     JunctionValue,
     LiteralValue,
+    NUMBER_AGGREGATES,
     PredicateValue,
     ProjectedView,
     ReducedView,
@@ -41,6 +42,7 @@ from engine.deterministic.plan import (
 )
 from engine.numeric import canonical_decimal
 from engine.sql_ast import date_span_sql, month_of_date_sql, weekday_of_date_sql, year_month_of_date_sql, year_of_date_sql
+from engine.sql_ast import day_of_date_sql
 
 
 def _function(function: str, operand: str, places: int | None = None) -> str:
@@ -56,6 +58,8 @@ def _function(function: str, operand: str, places: int | None = None) -> str:
         return year_of_date_sql(operand)
     if function == "WEEKDAY":
         return weekday_of_date_sql(operand)
+    if function == "DAY":
+        return day_of_date_sql(operand)
     if function == "ABS":
         return f"decimal_abs({operand})"
     if function == "BLANK_ZERO":
@@ -64,7 +68,8 @@ def _function(function: str, operand: str, places: int | None = None) -> str:
 
 _DECIMAL = {"+": "decimal_add", "-": "decimal_sub", "*": "decimal_mul", "/": "decimal_div"}
 _DECIMAL_AGGREGATE = {"SUM": "decimal_sum", "AVG": "decimal_avg", "MIN": "decimal_min", "MAX": "decimal_max",
-                      "MEDIAN": "decimal_median", "STDEV": "decimal_stdev"}
+                      "MEDIAN": "decimal_median", "STDEV": "decimal_stdev",
+                      "PERCENTILE": "decimal_percentile", "CORREL": "decimal_correl"}
 _ORDERED = frozenset({"=", "!=", "<>", ">", "<", ">=", "<="})
 
 
@@ -441,12 +446,14 @@ class SQLEmitter:
         )
         function = aggregate.function
         if function in _DECIMAL_AGGREGATE and (
-            function in {"SUM", "AVG", "MEDIAN", "STDEV"} or self._plan.numeric(aggregate.operand, self._numbers)
+            function in NUMBER_AGGREGATES or self._plan.numeric(aggregate.operand, self._numbers)
         ):
             # Exact: a decimal sum, and an average rounded half up at the division scale, as the Python
             # program's SUM and AVG (engine.numeric.decimal_divide).
             function = _DECIMAL_AGGREGATE[function]
-        return f"{function}({'DISTINCT ' if aggregate.distinct else ''}{operand})"
+        # the second argument of the two aggregates that take one: a percentile's level, a correlation's other column
+        second = "" if aggregate.second is None else f", {self._value(aggregate.second, tables, values)}"
+        return f"{function}({'DISTINCT ' if aggregate.distinct else ''}{operand}{second})"
 
     def _window(self, view, tables, values, source):
         def scoped(value, alias):

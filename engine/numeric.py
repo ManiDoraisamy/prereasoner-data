@@ -265,6 +265,48 @@ def decimal_deviation(values: Iterable[Decimal]) -> Decimal | None:
         return variance.sqrt().quantize(Decimal(1).scaleb(-DIVISION_SCALE), rounding=ROUND_HALF_UP)
 
 
+def decimal_percentile(values: Iterable[Decimal], level: Decimal) -> Decimal | None:
+    """The number that stands ``level`` (a fraction from 0 to 1) of the way through ``values`` in their order, as a
+    spreadsheet's PERCENTILE gives it: the one at position level x (count - 1), counted from 0, and where the position
+    falls between two of them, the lower one and that fraction of the step up to the higher (rounded half up at the
+    division scale); None of none, or of a level outside 0 to 1. The position and the step are exact. SQLite's
+    decimal_percentile and percentile and the Python emitter's PERCENTILE all take it here."""
+    ordered = sorted(values)
+    if not ordered or not 0 <= level <= 1:
+        return None
+    with localcontext() as context:
+        context.prec = DECIMAL_PRECISION
+        position = level * (len(ordered) - 1)
+        below = int(position)
+        if position == below:
+            return ordered[below]
+        between = ordered[below] + (ordered[below + 1] - ordered[below]) * (position - below)
+        return between.quantize(Decimal(1).scaleb(-DIVISION_SCALE), rounding=ROUND_HALF_UP)
+
+
+def decimal_correlation(pairs: Iterable[tuple[Decimal, Decimal]]) -> Decimal | None:
+    """Pearson's correlation of the two numbers of each of ``pairs``, as a spreadsheet's CORREL gives it: how closely
+    the one rises and falls with the other, from -1 to 1; None of fewer than two pairs, and None where either side's
+    numbers are all one number (it has no spread to compare). Each side's spread and what the two share are whole
+    sums; the root of the spreads' product is taken at DECIMAL_PRECISION digits and the quotient rounded half up at the
+    division scale, as decimal_deviation takes its root, so SQLite's decimal_correl and correl and the Python
+    emitter's CORREL say the same."""
+    held = list(pairs)
+    count = len(held)
+    if count < 2:
+        return None
+    with localcontext() as context:
+        context.prec = DECIMAL_PRECISION
+        left = sum((first for first, _second in held), Decimal(0))
+        right = sum((second for _first, second in held), Decimal(0))
+        left_spread = count * sum((first * first for first, _second in held), Decimal(0)) - left * left
+        right_spread = count * sum((second * second for _first, second in held), Decimal(0)) - right * right
+        if left_spread <= 0 or right_spread <= 0:
+            return None
+        shared = count * sum((first * second for first, second in held), Decimal(0)) - left * right
+        return (shared / (left_spread * right_spread).sqrt()).quantize(Decimal(1).scaleb(-DIVISION_SCALE), rounding=ROUND_HALF_UP)
+
+
 def _decimal_arg(value: Any) -> Decimal | None:
     if value is None:
         return None
@@ -272,6 +314,11 @@ def _decimal_arg(value: Any) -> Decimal | None:
         return parse_decimal(value, enforce_input_bounds=False)
     except ValueError:
         return None
+
+
+def _own_number(value: Any) -> Decimal | None:
+    """One of SQLite's own numbers as the exact decimal it prints as; None of anything else (a text, a blank)."""
+    return _decimal_arg(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else None
 
 
 def _binary(operator: str, left: Any, right: Any) -> str | None:
@@ -384,6 +431,62 @@ class _Deviation(_Median):
         return statistics.stdev(self.values) if len(self.values) > 1 else None
 
 
+class _DecimalPercentile:
+    """decimal_percentile(value, level): decimal_percentile of the values that read as numbers, at the level its first
+    line states (a query states one), as canonical decimal text."""
+    number = staticmethod(_decimal_arg)
+    written = staticmethod(canonical_decimal)
+
+    def __init__(self) -> None:
+        self.values: list[Decimal] = []
+        self.level: Decimal | None = None
+
+    def step(self, value: Any, level: Any) -> None:
+        number = self.number(value)
+        if number is not None:
+            self.values.append(number)
+        if self.level is None:
+            self.level = _decimal_arg(level)
+
+    def finalize(self) -> Any:
+        result = None if self.level is None else decimal_percentile(self.values, self.level)
+        return None if result is None else self.written(result)
+
+
+class _Percentile(_DecimalPercentile):
+    """PERCENTILE(value, level) over SQLite's own numbers, the dialect the program path's candidates run in
+    (engine/program/execute.py): the same decimal_percentile of them, as a float, so a candidate's figure is the served
+    one's; a value that is no number is skipped."""
+    number = staticmethod(_own_number)
+    written = staticmethod(float)
+
+
+class _DecimalCorrelation:
+    """decimal_correl(first, second): decimal_correlation of the lines where both values read as numbers, as canonical
+    decimal text."""
+    number = staticmethod(_decimal_arg)
+    written = staticmethod(canonical_decimal)
+
+    def __init__(self) -> None:
+        self.pairs: list[tuple[Decimal, Decimal]] = []
+
+    def step(self, first: Any, second: Any) -> None:
+        pair = (self.number(first), self.number(second))
+        if pair[0] is not None and pair[1] is not None:
+            self.pairs.append(pair)
+
+    def finalize(self) -> Any:
+        result = decimal_correlation(self.pairs)
+        return None if result is None else self.written(result)
+
+
+class _Correlation(_DecimalCorrelation):
+    """CORREL(first, second) over SQLite's own numbers: the same decimal_correlation of the lines where both are
+    numbers, as a float."""
+    number = staticmethod(_own_number)
+    written = staticmethod(float)
+
+
 def register_sqlite_decimal(connection: sqlite3.Connection) -> None:
     connection.create_function("decimal_add", 2, lambda a, b: _binary("+", a, b), deterministic=True)
     connection.create_function("decimal_sub", 2, lambda a, b: _binary("-", a, b), deterministic=True)
@@ -400,6 +503,10 @@ def register_sqlite_decimal(connection: sqlite3.Connection) -> None:
     connection.create_aggregate("decimal_stdev", 1, _DecimalDeviation)
     connection.create_aggregate("median", 1, _Median)
     connection.create_aggregate("stdev", 1, _Deviation)
+    connection.create_aggregate("decimal_percentile", 2, _DecimalPercentile)
+    connection.create_aggregate("decimal_correl", 2, _DecimalCorrelation)
+    connection.create_aggregate("percentile", 2, _Percentile)
+    connection.create_aggregate("correl", 2, _Correlation)
 
     def collate(left: str, right: str) -> int:
         result = _compare(left, right)

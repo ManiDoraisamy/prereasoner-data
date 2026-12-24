@@ -645,6 +645,17 @@ vm.runInContext(turnRendererSource, context, {filename: 'turn-renderer.js'});
   assert.deepStrictEqual(['avg', 'max', 'min', 'median', 'stdev', 'sum']
     .map(fn => R.stepLabel({op: 'group_agg', sql: `SELECT decimal_${fn}("_t0__c6_n") AS "value" FROM "query_calculated"`, label: 'total'})),
     ['average', 'highest', 'lowest', 'median', 'standard deviation', 'total']);
+  // A percentile and a correlation are figures of two arguments, named as the engine names them (engine/deterministic/
+  // service.py _STEP_WORDS), and neither adds anything up: each read "Added up the values to get the total."
+  // without a sentence of its own (2026-12-23).
+  const percentile = {op: 'group_agg', sql: `SELECT decimal_percentile("_t0__c3_n", '0.9') AS "value" FROM "t_filtered"`, label: 'total'};
+  const correlation = {op: 'group_agg', sql: 'SELECT decimal_correl("_t0__c3_n", "_t0__c4_n") AS "value" FROM "t_filtered"', label: 'total'};
+  assert.deepStrictEqual([percentile, correlation].map(R.stepLabel), ['percentile', 'correlation']);
+  assert.deepStrictEqual([percentile, correlation, {op: 'group_agg', computes: 'percentile', label: 'percentile', sql: ''},
+    {op: 'group_agg', computes: 'correlation', label: 'correlation', sql: ''}].map(R.stepDescription),
+    ['Found the value at the stated percentile of the values.', 'Measured how closely the two columns rise and fall together (their correlation).',
+      'Found the value at the stated percentile of the values.', 'Measured how closely the two columns rise and fall together (their correlation).']);
+  assert.strictEqual(R.stepLabel({op: 'group_agg', sql: 'SELECT decimal_sum("percentile") AS "value" FROM a', label: 'total'}), 'total');
   assert.strictEqual(R.stepLabel({op: 'group_agg', sql: 'SELECT decimal_sum("max speed") AS "value" FROM a', label: 'total'}), 'total');
   assert.strictEqual(R.stepLabel({op: 'group_agg', sql: 'SELECT SUM("count") AS "value" FROM a', label: 'total'}), 'total');
   // The own-data path names what a grouping step computes from the figures its sheet shows: a breakdown also calls

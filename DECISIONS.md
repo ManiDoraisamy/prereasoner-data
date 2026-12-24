@@ -5,6 +5,326 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## Where both choices decide, the likelier answer is served (2026-12-24)
+
+**Decision.** Where the stock choice and the late choice both decide (each answer ANSWERED), the late answer is
+served if it is another answer, of a program the stock list does not hold, and its mark is the higher
+(`engine/program/answer.py` `answer`). The stock list, its choice's body and its decision are computed as before, and
+no call is added. This moves answers the stock list decided.
+
+**Why.** The two lists (2026-12-23) served a late answer only where the stock choice had not decided, so a decided
+stock answer stood whatever the late choice said: "how many players have an age greater than 21 and less than 28"
+was served the stock list's inclusive range (8,326, marked likely correct; 6,310 is right) over the late list's
+"above 21 and below 28", which the late choice decided at a higher mark. Of 862 generated questions over nine training tables, the two lists lost 16
+the one list had right, 14 of them with no warning (strictly between two numbers 6, a half-open range 5, two numbers
+compared yes or no 2, a difference of two figures 2, a text's first letter 1), and won one (a share). Replayed on the
+recorded calls, the rule changes 5 of the 267 generated questions with a recorded late decision, each from wrong to
+right (two ranges of one table, two bounds of another, a yes or no of a third), and of the 1,120 dev questions it
+changes the program of 9 answers and the grade of none; asked again, the Fifa question above is served 6,310.
+
+## A place below the top asked of a column's own number counts its different numbers (2026-12-24)
+
+**Decision.** A place below the top of a ranking asked of a column's own number, no other column shown beside it
+("the second highest age", "the third lowest fare"), counts the column's different numbers (`language.Rank.values`):
+in the typed SQL a `SELECT DISTINCT` of the number at `LIMIT 1 OFFSET n - 1`, in both programs of the dual emitter
+alike, its formula `=LARGE(UNIQUE(FILTER(range,range<>"")),n)` or the same with `SMALL` (a blank left out, which
+`UNIQUE` reads as 0; over a range holding a total line, none: `=NA()`), and the answer the number under the column's
+one name. With another column shown the place stays the line that stands there, a tie broken by sheet order, as
+before. A place beyond the column's different numbers is no answer. This is a correction of the stock engine: it
+moves the stock list.
+
+**Why.** "What is the second highest age" over two patients of 77 and one of 76 was answered 77, the second line of
+the ranking, with no warning, and "the third lowest age" 1 where three passengers are 1 (the generated sweep,
+2026-12-23: 16 of 28 such questions wrong, 11 of them unwarned). With this rule, 41 of 44 "nth highest" and 42 of 44
+"nth lowest" questions over 44 of the training tables are right and none is wrong unwarned (the five misses are
+readings of the column, marked); the dev references move no answer (two read-as lines of one DataBench workbook change
+words).
+
+## A check reads its number once (2026-12-24)
+
+**Decision.** A check of a column's figure against a number is not sound where its own conditions hold that same
+column against that same number (`engine/program/language.py` `is_sound`): "whether the lowest speed of the lines
+above 40 is above 40" is decided by its conditions. A count of the kept lines against the number stays ("are there
+more than 40 coasters faster than 40"). This is a correction of the stock engine: it leaves every list.
+
+**Why.** "Do all coasters have a speed1 value above 40" was answered Yes, likely wrong, by the check its own
+conditions decide (the generated sweep's second round, 2026-12-24: 4 of the 15 questions about every line wrong
+so, each gold No); a question states its number once, as a group's kept lines (`Groups`) and lines taken by place
+(`Agg.taken`) already read it.
+
+## Whether any value repeats is asked beside whether every value is its own (2026-12-24)
+
+**Decision.** Beside the check of whether every value of a column is its own (the number of its different values
+equal to the number of lines), every list builds whether any value, and whether no value, is on more than one line
+(`decoder.check_frames`, `language.Groups` kept repeated), scored by the quantifier the reading holds. Until now the
+kinds list alone built them, where the kinds call reads groups so kept. This is a correction of the stock engine: it
+adds to the stock list's programs and moves the answers its choice decides.
+
+**Why.** "Are there any duplicate songs" (Billboard) was answered False, likely correct, by whether every song is its
+own, which answers the opposite yes or no. On the live code's sweep of 40 training tables, 20 questions asking whether
+any value repeats ("are there any duplicate country codes", "does any food name appear more than once") were none of
+them decided right, and 11 were wrong with no warning; where the stock choice did not decide, the kinds list's whether
+any value is on more than one line was right.
+
+## Two groups are compared by a figure of their lines, never by their first lines (2026-12-24)
+
+**Decision.** A check of one line's cell against another's (`decoder._versus_lines`: "was a's time above b's"), and a
+calculation of them (`_contrast_show`: "how much higher was a's time than b's"), is built only where each of its two
+conditions keeps one data line; two groups of lines are compared and contrasted by a figure of their lines, counted,
+totalled or averaged (`_versus_groups`, `_contrast_agg`), and their averages and counts are built on the stock list as
+on the late one. This is a correction of the stock engine: it changes the stock list's programs and moves the answers
+its choice decides.
+
+**Why.** "Is the average rank higher for Finance & Investments than for Technology" (Forbes) was answered True, very
+likely correct, by whether the first Finance line's rank is above the first Technology line's, where the averages say
+False. Across the generated sweeps, 13 questions comparing two groups' averages were answered by their first lines: 9
+right by chance, 3 wrong with no warning (Forbes; Climate, "is the average tmin higher for Summer than for Spring";
+Airbnbs), 1 warned. "What is the difference in average wid between affection and achievement" (Happy) was answered
+115 from one line of each, where the averages differ by 372. The two questions of one line each ("is the ladder score
+of France higher than that of Jamaica", two passengers' ages) were right, and stay so.
+
+**A printed line is no group** (outside review, 2026-12-24). A side that addresses a printed line (its label, a band's
+direct lines, a stated summary value: `language.addresses_printed`) names that line, however many lines print its
+label, and stays a line against a line (`decoder._a_group`), read as a label is read, by the shortest label. On fresh
+dev, "did us beet sugar production exceed cane sugar production in 2021/22" (FD-0440) was answered No once the rule
+above counted every line holding each label: the cane heading and its five states, in the table printed twice, in
+short and in metric tons. The two lines' cells answer Yes, as they did before the rule.
+
+## The kinds list: a third list, for the kinds of question the kinds call reads (2026-12-23)
+
+The owner's order (2026-12-23): "extensively generate all kinds of questions user might ask based the columns and
+data and then try them, and if it doesnt work and fix all the issues". 5,008 written questions of 204 families over
+the 49 DataBench training tables, each right answer computed from the rows, went through the one selection
+(`spider/results/RESULTS.md`). The families the language held no form for are each one typed form, in both
+deterministic emitters:
+
+- **groups kept by a figure of their own** (`language.Groups`, and whether any is: `Check` of it): "how many song
+  titles appear more than once", "which countries have more than 10 billionaires";
+- **the place a named line or group holds in a ranking** (`Rank.place`): "where does alabama rank among states by
+  number of tornadoes";
+- **a date key's day of the week as the group** (`GRAIN_WEEKDAY`): "which day of the week has the most trips";
+- **either of two conditions** (`language.Either`): "patients with hypertension or heart disease";
+- **a text measured by its length** (`Words` of any text column, by its characters or its words, `CompareLength`):
+  "which name is the longest", "names of more than 29 characters", "names longer than 4 words"; a text column's
+  characters and words are stored once a query measures them (`RequestTables.ensure_lengths`), a prose column's with
+  its position as before;
+- **a column against a figure of its own** (`language.CompareOwn`): "passengers older than the average", and the lines
+  of a date column's latest or earliest year or month ("in the last year of the data");
+- **one average over a column's groups** (`language.group_average`): "the average number of patients per sex", and
+  over a date column's years or months, the lines that hold a day over the number of different months ("the average
+  number of reviews per month"), each grain a program of its own for the choice to read;
+- **groups kept against the overall average** (`Groups` with `KEPT_OVERALL`): "how many seasons have an average
+  temperature above the overall average", "which regions sell below the average"; the average over every data line,
+  as a line's own figure is (`CompareOwn`), counted or listed;
+- **a share of the lines against a stated share** (`Check` of a count over a count): "do more than half of the
+  patients have more than 3 pregnancies", over every line or over the lines one of two conditions keeps, only where the
+  stated number is between 0 and 1;
+- **a median or a standard deviation for each group** (`Breakdown` and a group `Rank` by `MEDIAN` or `DEVIATION`):
+  "median unit price by branch", "which branch has the highest median price", only where the order call's figure
+  question reads that figure;
+- **a change as a share of where it started** (`language.change_sides`): "the percent change in reviews from 2020 to
+  2021";
+- **the pairs two columns make** (`Agg.also`, `Rank.also`, a breakdown of two keys): how many there are, the pair
+  with the most, a figure for each;
+- **what a date column's days cover** (`language.day_spread`, a distinct count of its years or months): "how many days
+  between the earliest and the latest date", "how many different years";
+- **a total or an average of the few highest or lowest numbers of a column** (`language.Taken` by a direction,
+  `Taken.by_number`): "what is the total of the three highest age values", "what is the average of the five highest
+  age values"; of the lines the conditions keep, the count holding the measure's own highest (or lowest) numbers, as a
+  spreadsheet's `SUM(LARGE(range,{1,2,3}))` reads them, two lines holding the same number two of the count and a blank
+  or a text cell never taken. Its lines are one filter at the last number taken (`CatalogTable.taken_bound`,
+  `lowering._number_cut`), at it only as far as the last tied line taken, as the lines taken by place are a filter at a
+  place, so both emitters run it with no new plan operation. The kinds call asks it of a workbook holding a column of
+  numbers (`taken_numbers`: taken:highest, taken:lowest); how many is the number the question states, as a rank's
+  count, and the figure the total or the average the reading reads.
+- **the highest group's figure against the lowest's** (`language.group_gap`: a calc of two group ranks' figures,
+  `Rank.figure`, the same but for their direction, the highest on the left): "what is the difference between the
+  highest and the lowest average unit price across branch values" was the column's own highest less its lowest, "how
+  far apart are the highest and lowest average tmin among the season values" each season's average (the generated
+  sweep, 2026-12-23: none of 13 right, each marked very likely wrong). Each group's figure is its lines counted, or a
+  number column's total or average over its lines holding a number, of the kept lines that hold a key; the highest
+  less the lowest, or over it, as pandas reads it of the lines holding both cells: one group is 0 apart and once
+  itself, no group gives no answer, nor does a lowest of 0 under a ratio. Each end is the highest or the lowest of the
+  rank's own grouped query read as a derived table (`lowering._scalar`), so both emitters run it as a calculation of
+  two branches, each over its own sheet of the groups, with no new plan operation; its formula takes the groups'
+  figures over whole ranges (`output._group_figures`), `=LET(...,g,FILTER(f,n>0),MAX(g)-MIN(g))`. The kinds call
+  asks it of every workbook (`group_gap`: gap:difference, gap:ratio), a count of each group's rows reading no number.
+- **a figure of the few lines with another column's highest, lowest, latest or earliest values** (`language.Taken`
+  with `by`, `Taken.by_column`): "what is the average tmin of the 10 days with the latest fecha" was the average of tmin
+  where fecha holds "10", "what is the average views of the 10 talks with the latest recorded date" the plain average
+  (the generated sweep, 2026-12-23: none of 10 right). Of the lines the conditions keep, the count holding the other
+  column's highest (or lowest) values, a number column by its numbers, a date column by its days and, where its cells
+  write a time of day, by the time on that day to the second (`semantics.cell_seconds`: three of Taxi's ten latest
+  trips by tpep pickup datetime are of one minute); a line with no value there never taken, a tie at the cut taken as
+  the sheet lists it, the figure's blank or text cells among the lines taken skipped. Its lines are one filter at the
+  last value taken (`CatalogTable.taken_lines`, `lowering._order_cut`), at it as far as the last tied line taken, and
+  in a column of times, which the store does not hold, the lines of that day taken each by its place, so both
+  emitters run it with no new plan operation; its formula is
+  `=AVERAGE(TAKE(SORTBY(FILTER(IF(ISNUMBER(x),x,""),kept),FILTER(order,kept),-1),10))`, the taken cells listed
+  instead where a day column holds a cell that is no day ("n/a", which a sheet sorts above its dates). The kinds call
+  asks it of a workbook holding a table of a column of numbers beside another of numbers or of days (`taken_rows`:
+  taken_by:highest, taken_by:lowest), a field of its own beside `taken_numbers`, whose options read the column the
+  figure reads; the figure is a number column the reading's measure names and the order a date or a number column it
+  names (as the measure, or as what it shows, groups by or filters), never the figure's own, and of two number columns
+  each is built over the other for the choice to read which.
+- **two number columns multiplied line by line, and one column's average weighted by another** (`RowArithmetic` of
+  two columns under `TIMES` in a total, an average, a lowest or a highest; `language.weighted_average`, the total of
+  the figure times the weight over the total of the weight on the lines holding a number in the figure): "what is the
+  sum of age times resting bp across all patients" was 'the total of RestingBP', "what is the average age weighted by
+  resting bp" the plain average (the generated sweep, 2026-12-23: none of 7 right). The language held the product,
+  and the stock list builds it only of two columns the reading both names as the measure, a one-choice question
+  that names one of them; the kinds list builds both forms of the pairs the measure's likeliest columns make, the
+  weighted average's figure the column the measure names the more firmly (both orders where it names the two alike).
+  A weighted average answers one number over the kept lines, so its form is `agg`. Its own kinds field,
+  `column_product` (product:lines, product:weighted), is asked of a workbook holding a table of two number columns,
+  as the correlation's is; its formulas are `=SUMPRODUCT(a,b)` and `=SUMPRODUCT(x,w)/SUMPRODUCT(--ISNUMBER(x),w)`;
+- **two parts of one column's cells held together, or one held without the other** (`language.Both`, one condition
+  beside `Either`): "how many job postings have a job title containing both analyst and associate", "how many talks
+  list both en and es in available lang", "how many talks have en but not es among their available lang". It lowers
+  to the AND of the two parts' tests, its mask is the AND of their masks, its formula one range under two criteria
+  (`"*en*"` and `"<>*es*"`); a list's items are parts of its cell's text, as one part alone is read. Which of two parts
+  is the one left out the reading does not say, so both orders are built alike and the choice reads which is meant;
+- **a list by its number of items** (`CompareLength` of `Words` of a list column): "how many talks have more than one
+  item in available lang", read under the words unit; and, where the reading reads a list column blank, the lines
+  whose list has no item ("how many articles have nothing in keywords": the cells written "[]", which are filled),
+  beside the blank cells the earlier lists read;
+- **the days between two date columns of a line** (`language.DaysBetween`, a measure, and `CompareDays`, a condition):
+  "what is the average number of days between recorded date and published date", "how many talks took more than 104
+  days from recorded date to published date" (none of 6 such questions right); the end's day less the start's in whole
+  days, as a spreadsheet subtracts two dates (`=B2-A2`), below zero where the end stands first and none where either
+  date is blank: their average, highest, lowest or total over the kept lines, or the lines whose days stand above,
+  below, at least, at most or equal to a number the question states. Both orders of two date columns are built and the
+  choice tells them apart, a figure's start read as the column the question names first (`calc_left`). Both programs
+  read it as a `DateSpan` of two columns until no date (`date_span_sql`, `operators.SPAN`), a figure's spans a column
+  of their own first, and its formula subtracts the cells' days, `INT(end)-INT(start)`, over the lines holding both;
+- **a day of any month** (`PeriodSpan.monthday`, the period named `d15`, kept by `InPeriod`): "how many talks have a
+  recorded date on day 15 of any month" (Ted: 229, served 525, the letters "15" in the year 2015 too), "how many
+  properties have an actualización on the 1st of a month"; the day of the month read from the date's ISO digits as its
+  month is (`DatePart("day")`, `day_of_date_sql`, `operators.DAY`), read as "where recorded_date falls on day 15 of a
+  month": a condition group of its own beside the column's other period ("on the 15th of a month in 2015" holds both),
+  of written dates alone, as the days of the week are;
+- **a percentile of a number column** (`Agg.level` of a `PERCENTILE`, a whole percent from 1 to 99): "what is the 90th
+  percentile of ladder score", "the first quartile of fare"; the number that percent of the way up the column's
+  numbers, as a spreadsheet's PERCENTILE interpolates it (`engine/numeric.py` `decimal_percentile`);
+- **the correlation of two number columns** (`Agg.also` of a `CORRELATION`): "what is the correlation between
+  pregnancies and glucose"; Pearson's over the lines holding both numbers, as a spreadsheet's CORREL
+  (`decimal_correlation`), none of fewer than two such lines or of a column of one number.
+- **the time of day** (`language.InHours`, `GRAIN_HOUR`): "how many respondents have a submitted at before 6 am", "...
+  between 9 am and 5 pm", "which hour of the day has the most respondents by submitted at"; a part of the day from one
+  whole hour up to, not including, another, and the hours 0 to 23 as the groups, of a column of days whose cells write
+  a time (`CatalogTable.time_columns`; a cell that writes no time is in no part and no hour). The store holds a line's
+  hour (`store.hour_column`, `c{p}_h`) once a query reads it (`RequestTables.ensure_hours`), so both emitters compare
+  and group it with operators they had. Three kinds fields read it, asked only of a workbook holding such a column: the
+  hour the part starts at and the hour it ends before (an option per whole hour of the 24-hour clock, the question's
+  "8 pm" or "noon" the model's to read) and the hours as the groups.
+- **a bound that is a multiple of another figure, standard deviations from the average, or within a percent of it**
+  (`CompareOwn.factor`, `CompareColumns.factor`, `CompareOwn.deviations`, `CompareOwn.within`): "passengers with an age
+  more than twice the average", "an age of at least half the highest age", "the age at least double the fare", "an age
+  more than two standard deviations above the average", "an age within 10% of the average". A multiple is one of
+  0.5, 1.5, 2, 3, 4, 5 and 10 times the column's average, median, highest or lowest (a bound, of an end too) or the
+  other column's number on the line; standard deviations are 1, 2 or 3 of the sample's (as STDEV) above the average
+  (above, at least) or below it (below, at most); a band is the average less and plus a percent the reading states
+  of it, both ends kept. Three kinds fields read them (`bound_multiple`, `bound_deviations`, `bound_within`), asked of
+  a workbook holding a column of numbers; the lowering multiplies the bound (a number times a scalar subquery or the
+  other column, the average plus or minus a number times the deviation's subquery, a band's two ends whichever is
+  the lower), so both emitters run it with no new plan operation.
+- **the sheet itself: its number of columns, and the column holding the most blank cells** (an `Agg` of
+  `names.COLUMN_COUNT`; `Rank.blanks`, a peer rank of no named peers, 2026-12-24): "how many columns does the sheet
+  have" was answered with the number of lines (none of 47 right: Heart's 12 columns read 918), "which column has the
+  most missing values" with the column of the highest total or of the most of some text (3 of 29 right). The count is
+  of the table's own columns (a split cell's parts and a column a link reaches are none of them); the ranking is of
+  its own columns by their blank cells over the data lines, a blank as `IsBlank` reads it, the most first, every tied
+  column kept, and none where no column holds a blank; the fewest is no form. Each reads a view the store loads once a
+  query reads it (`store.columns_table`, `store.blanks_table`, laid out as the melted view), so both emitters run them
+  with no new plan operation; their formulas are `=COLUMNS(...)` of the header row and `COUNTBLANK` by `BYCOL`. Their
+  kinds field, `sheet_itself` (sheet:columns, sheet:blanks), is asked of every workbook. "How many blank cells does Age
+  have" stays a stock form, a count of the lines `IsBlank` keeps. Their sheets list what is counted before counting
+  it: the table's own columns ("where column is not empty") and the blank cells ("where cell text is empty"), each a
+  filter of the melted view, which the trail shows whatever it keeps, since its rows are not the lines of the upload
+  its sheet names (`engine/deterministic/service.py`, `StoreNames.melted`); a count read from the upload with no sheet
+  of what it counted broke the dataset suite's sheet contract ("no record of what 'COUNT(column)' computes").
+
+The last two are the first aggregates of two arguments: the typed AST's `Aggregate.second` and the plan's
+`AggregateValue.second` hold a percentile's level or a correlation's other column, each emitter writes it
+(`decimal_percentile(column, '0.9')`, `decimal_correl(column, column)`; `FINALIZE_PERCENTILE`, a pair-series state),
+and no other aggregate takes one.
+
+Two more are built on the late reading with no question of their own: a text that does not hold a part ("names that
+do not mention james", `Contains(negated=True)`), and a date key's year or month ranked by an average, a lowest or a
+highest ("which year has the highest average rating").
+
+Each kind is read by one more closed question of the question alone (the kinds call, `closed.kinds_record`: up to 27
+fields in one call beside the reading call, probabilities over options the engine wrote; `closed.kinds_scores` puts a
+kind the API holds likelier than none on the reading as a coordinate of its own, `names.KIND_SLOTS`). Ten fields are
+asked of every workbook (`kept_groups`, `place_held`, `either_rows`, `text_length`, `own_figure`, `group_average`,
+`change_share`, `column_pairs`, `group_gap`, a count of each group's rows needing no column of numbers, and
+`sheet_itself`); each other only of a workbook holding what it reads: a column of days (`week_groups`, `date_extent`,
+and `month_day`, the days 1 to 31, each the period `d01` to `d31` on the reading's own `period` coordinate, which only
+the kinds reading holds), a table of two date columns (`date_apart`), a column of numbers (`percentile_level` at 21
+listed percents, `bound_multiple`, `bound_deviations`, `bound_within`, `taken_numbers`), a table of two number columns
+(`column_relation`, `column_product`), a table of a column of numbers beside another of numbers or of days
+(`taken_rows`, `closed._ordered_by_another`), a column of times (`hours_from`, `hours_before`, `hour_groups`), a column
+of text or of lists (`both_parts`) and a column of lists (`list_size`). Every workbook is asked `group_gap` and
+`sheet_itself`, so the body of every kinds call changed with the fields of 2026-12-23 and 2026-12-24, and every
+recorded kinds call is asked again before a replay measures it.
+
+**Where the forms stand: on a third list.** First built into the one list, the forms answered their own families and
+moved answers the engine had decided (the keep gate of the entry below). Entered on the late list, they took every
+place of it: a kind's coordinate is a term of each of its programs, fifty kept-groups forms filled the list of "which
+three states each had more than one million enrollees", and the answer the late list had decided was lost (fresh dev,
+2026-12-23). So the rule of the two lists is applied one step on:
+
+- The kinds list is the late reading with what the kinds call reads, decoded with the forms above
+  (`Decoder.decode(kinds=True)`; `_Search.kinds`, `_Search.kind`). Its own forms are the programs that decode holds
+  and the late list's does not; they take at most `KIND_PLACES` (25) of the fifty places and the late list's programs
+  keep the others (`Decoder.decode_kinds`), so the choice reads a kind's forms beside the forms the late list held.
+- Where the kinds list holds such a form the choice is asked on it too, in the same round as the other two.
+- Its answer is served, with its own mark, only where neither the stock answer nor the late answer is decided and
+  the kinds answer is, on a form of its own: a program neither earlier list held. Otherwise the earlier answer, its
+  mark and the retry it owes stand.
+
+So no form above changes the stock list or the late list of any question by a program, a score, a place or a choice's
+body, nor an answer either of them decides; `tests.test_program`
+`test_no_form_of_the_kinds_list_stands_on_an_earlier_list` and `tests.test_answer`
+`test_a_kinds_answer_is_taken_only_where_neither_earlier_choice_decided` hold it. The prior candidate order
+(`engine/named/chooser.py`) reads a program's parts as the reading scores them (`scoring.read_names`): a kind's
+coordinate the reading does not hold is no part of a program, asked or unasked, or a prose column's words, which
+both earlier lists hold, slid two places down the stock list.
+
+This is the one path with three stages, not another selection: one decoder, verifier, choice record and
+`choose_answer`, no setting. Cost: the kinds call (one more closed call per question, beside the reading call), a
+third decode per question, and a third choice call where the kinds list holds a form of its own, beside the others.
+
+Not decided here, each the owner's or the gate's: a form becomes a late or a stock form only by passing the keep gate
+as that change; an unwarned wrong stock answer (a value asked of a column that does not hold it, a whole word matched
+inside another) is a correction of the stock engine and not a form.
+
+**Outside review before landing (2026-12-24).** Two reviewers outside the build ran probes beyond its own examples;
+each defect they proved is fixed with a regression test that fails without it. A rounded day span was a stated
+figure lowered as one ISO text less another: SQLite's floats answered 2 for 1,091 days, the exact run raised a
+TypeError, and the decoder listed it first. The days between two days are whole and never stated (`language.Stated`),
+and a day span lowers to the days between at any depth (`lowering._scalar`). A text cell that reads as a number had no
+length and no words: "how many titles have 4 characters" over 1984, Dune, It, Emma, 2001, Jaws counted 3. It is the
+text it writes, in its characters and its words, prose's word counts included (`CatalogTable._uncounted`, the review
+session's form of the same fix); a time of a column of times stays a length of time, with neither ("which track is the
+longest" is no count of the characters of "2:05:31"). A calc whose left side a kind measures named that side
+`calc_left:length:words`, a name no stock reading asks, which moved stock candidates down the choice's options; a
+side is named without its kinds, as without a product (`language.coordinates`). A rank by weekday, year or month
+showed no cells (`output.cells_used`). A place below the top counted by different numbers showed two names over its
+one number, and a formula that reads a total line or a blank as a number (`output.answer_columns`, `_rank_formula`).
+Declared, not avoided: the stock list's characters change as the cells write them, a number-looking cell's
+included (on the keep gate's databench-unread the same totals without it, and on every gate set the same totals in
+either of its two forms). Of the dev
+replay's four new answers wrong and unwarned, one was the engine's (FD-0440: two printed lines compared as groups,
+fixed in "Two groups are compared by a figure of their lines" above); three are a grader's or a dataset's reading: all
+six states listed at least four times where the gold names one (nt-10814), a network whose programming "varies"
+counted as airing no sports (nt-8160), and the two medians asked "for the B2 and S1 kinds separately" served beside
+their kinds where the grader reads the label "B2" as the number 2 (`regress/eval_sets.py` `databench_answer`, an
+evaluation defect for its own change). Left for the next release, each measured on a
+probe: a column against its own average is compared in floats on the candidate run and exactly on the served one, so
+at a tie the choice groups the candidate with another answer (the served answer is right); a change asked by its size
+loses its change forms; and a place below the top of a date column counts lines, not different days.
+
 ## Two lists: the stock list is asked first, a late form answers only what it left undecided (2026-12-23)
 
 The forms a table's own columns invite (the entry below) were shipped on the owner's word over a keep gate that read
@@ -25,12 +345,13 @@ The decision: `engine/program/answer.py` builds two lists inside the one selecti
   choice is asked on it too, in the same round: no answer waits longer.
 - The late answer is served, with its own mark, only where the stock answer is not decided (not likely or very likely
   correct) and the late answer is, on another program. Otherwise the stock answer, its mark and the retry it owes
-  stand.
+  stand. (Since 2026-12-24 also where both are decided and the late one is the likelier: "Where both choices decide,
+  the likelier answer is served", above.)
 
 What is late: every form of the entry below. In the decoder a late form's site reads `_Search.late`
 (`Decoder.decode(late=True)`); the weekday, part and compared calls' answers and a stated number at each smaller unit
-join only the late reading (`closed.fused_reading(late=True)`); a clock time and a two-digit ten are read only by the
-late word reading (`words.read_question(late=True)`), which then has its own reading call. The compiler's record rule
+join only the late reading (`closed.fused_reading(late=True)`); a clock time, a two-digit ten and a number below zero
+are read only by the late word reading (`words.read_question(late=True)`), which then has its own reading call. The compiler's record rule
 (`_stray_key_lines`) is a correction of the stock engine and stays stock. A form becomes stock only by passing the keep
 gate as a stock change.
 
@@ -107,6 +428,8 @@ question's words are in the code.
   the numbers 50 and 59, which the range question reads as both ends.
 - **A time by the twelve-hour clock** (`_CLOCK_STATED`). "After 6 pm", "6:30 p.m." are the minutes a column of times
   writes as 18:00 and 18:30.
+- **A number with a minus sign is below zero** (`_SIGNED_STATED`). "Over -1", "colder than −5", "a balance of -$1,200";
+  a hyphen after a word, a digit or a sign is no minus ("top-5", "18-30").
 - **Days of the week are a period of any week** (`engine/program/language.py` `PeriodSpan.weekdays`, `P_WEEKDAY`;
   `engine/sql_ast.py` `weekday_of_date_sql`, `DatePart("weekday")`; the deterministic plan's `WEEKDAY`; a call of its
   own, `engine/program/closed.py` `weekday_record`, asked only where the workbook holds dates). The call's options

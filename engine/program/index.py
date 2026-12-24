@@ -13,7 +13,8 @@ from functools import cached_property
 import numpy as np
 
 from engine.program.catalog import CatalogTable
-from engine.program.language import SECTION, SUMMED_IN, Agg, Between, Calc, Check, Col, Compare, CompareLine, Condition, LineOrder, Contains, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, OnLine, OneOf, PercentOf, RowArithmetic, Size, Stated, addresses_printed, condition_coordinates
+from engine.program.language import SECTION, SUMMED_IN, Agg, Between, Calc, Check, Col, Compare, CompareLength, CompareLine, CompareOwn, Condition, LineOrder, Contains, Either, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, OnLine, OneOf, PercentOf, RowArithmetic, Size, Stated, addresses_printed, condition_coordinates
+from engine.program.language import Both
 from engine.program.names import ENDS, EQ, GE, GT, LE, LT, MINUS, NE, PLUS, STARTS
 from engine.program.semantics import CURRENCY_CODES, fold
 from engine.program.spelling import SHORTEST, edits_allowed, near_spellings
@@ -86,6 +87,7 @@ class TableIndex:
     def __init__(self, table: CatalogTable):
         self.table = table
         self._masks: dict[Condition, int] = {}
+        self._lengths: dict[tuple[int, bool], np.ndarray] = {}
         self._lone_groups: dict[tuple[int, int], bool] = {}
 
     def groups_of_one(self, position: int, mask: int) -> bool:
@@ -364,6 +366,10 @@ class TableIndex:
 
     def _read_mask(self, condition: Condition) -> int:
         size = len(self.table.lines)
+        if isinstance(condition, Either):
+            return self.mask(condition.first) | self.mask(condition.second)
+        if isinstance(condition, Both):
+            return self.mask(condition.first) & self.mask(condition.second)
         if isinstance(condition, (Equals, Contains)) and condition.column.position >= 0:
             position = condition.column.position
             if isinstance(condition, Equals):
@@ -372,7 +378,7 @@ class TableIndex:
                 return _as_mask(self.number_arrays[position] == condition.value)
             want = fold(condition.text)
             found = (text.startswith(want) if condition.anchor == STARTS else text.endswith(want) if condition.anchor == ENDS else want in text for text in self.value_lines[position])
-            lines = [line for text, hit in zip(self.value_lines[position], found) if hit for line in self.value_lines[position][text]]
+            lines = [line for text, hit in zip(self.value_lines[position], found) if hit != condition.negated for line in self.value_lines[position][text]]
             return bitmask(lines, size)
         if isinstance(condition, OneOf) and condition.column.position >= 0:
             if condition.numbers:
@@ -381,6 +387,18 @@ class TableIndex:
             return bitmask([line for value in condition.values for line in lines.get(fold(value), [])], size)
         if isinstance(condition, Compare):
             return _as_mask(COMPARE_ARRAYS[condition.op](self.number_arrays[condition.column.position], condition.number) & ~np.isnan(self.number_arrays[condition.column.position]))
+        if isinstance(condition, CompareLength):
+            lengths = self._length_array(condition.column.position, condition.measure.characters)
+            return _as_mask(COMPARE_ARRAYS[condition.op](lengths, condition.number) & ~np.isnan(lengths))
+        if isinstance(condition, CompareOwn) and condition.grain is not None:     # line by line, the days being no numbers
+            return self.table.condition_mask(condition)
+        if isinstance(condition, CompareOwn) and condition.within is not None:     # line by line, a band of two ends
+            return self.table.condition_mask(condition)
+        if isinstance(condition, CompareOwn):
+            figure = self.table.own_bound(condition)
+            if figure is None:
+                return 0
+            return _as_mask(COMPARE_ARRAYS[condition.op](self.number_arrays[condition.column.position], figure) & ~np.isnan(self.number_arrays[condition.column.position]))
         if isinstance(condition, InYears):
             years = self.number_arrays[condition.column.position]
             return _as_mask((years >= condition.first) & (years <= condition.last) & ~np.isnan(years))
@@ -399,6 +417,13 @@ class TableIndex:
         if isinstance(condition, InPeriod):
             return self._period_mask(condition)
         return self.table.condition_mask(condition)
+
+    def _length_array(self, position: int, characters: bool) -> np.ndarray:
+        """A text column's number of characters, or of words, line by line (CatalogTable.counted); nan for a blank, and for a figure's words in a prose column (CatalogTable.word_counts)."""
+        held = self._lengths.get((position, characters))
+        if held is None:
+            held = self._lengths[(position, characters)] = np.array([np.nan if length is None else length for length in self.table.counted(position, characters)], dtype=float)
+        return held
 
     def _period_mask(self, condition: InPeriod) -> int:
         span = condition.span

@@ -1428,11 +1428,11 @@ def test_one_comparison_word_reads_two_numbers_as_two_bounds() -> None:
     assert ends(listed, "where Age is above 60 and Score is above 240", "where Score is above 240 and Age is above 60") == [], listed
 
 
-def _two_lists(stock, late, bodies=None, evidence=True):
-    """The answer to a question of two bounds over PEOPLE with the choice answered per list: ``stock`` and ``late`` each
-    (a word of the option to pick or None for none, its probability). The late list is the one that holds the two
-    bounds as two conditions; ``evidence``: whether the compared call reads the bounds at all. bodies: each choice
-    call's state and question, as sent."""
+def _two_lists(stock, late, bodies=None, evidence=True, rows=None):
+    """The answer to a question of two bounds over PEOPLE (or ``rows``) with the choice answered per list: ``stock``
+    and ``late`` each (a word of the option to pick or None for none, its probability). The late list is the one that
+    holds the two bounds as two conditions; ``evidence``: whether the compared call reads the bounds at all. bodies:
+    each choice call's state and question, as sent."""
     import json
     late_line = "where Age is above 60 and Score is above 240"
     reads = {"form": "agg", "aggregate": "count", "comparison": ">", "answer_type": "count", "filter": [("Age", 0.5), ("Score", 0.45)]}
@@ -1447,7 +1447,7 @@ def _two_lists(stock, late, bodies=None, evidence=True):
         if needle is None:
             return {NONE: p}
         return {_option(question, needle): p, NONE: round(1.0 - p, 6)}
-    return _count_listed("how many people over 60 have a score above 240", PEOPLE, rule)[0]
+    return _count_listed("how many people over 60 have a score above 240", PEOPLE if rows is None else rows, rule)[0]
 
 
 def test_a_decided_stock_answer_is_unmoved_by_late_evidence() -> None:
@@ -1456,14 +1456,15 @@ def test_a_decided_stock_answer_is_unmoved_by_late_evidence() -> None:
     columns invite, 7 of 10 harmful events were another candidate picked on a changed list (four of them in place of
     a right answer already shown as correct) and 2 a mark moved on a program the forms did not change (beat-frontier
     REVIEW2). The stock list is asked first and a decided answer stands: the same answer, reading, mark, kind, list
-    and probabilities as with no late evidence, whatever the late choice says, and the stock choice's body holds no
-    late candidate. Negative: an undecided stock answer is where the late list is read (the next test)."""
+    and probabilities as with no late evidence, and the stock choice's body holds no late candidate, wherever the
+    late choice does not mark another answer of its own the likelier (test_the_likelier_of_two_decided_answers_is_served).
+    Negative: an undecided stock answer is where the late list is read (the next test)."""
     above = "where Score is above Age"
     with_bodies, without_bodies = [], []
     plain = _two_lists((above, 0.95), (None, 0.9), without_bodies, evidence=False)
     assert plain.kind == ANSWERED and not plain.late, (plain.kind, plain.mark)
-    moved = _two_lists((above, 0.95), ("where Age is above 60 and Score is above 240", 0.99), with_bodies)
-    assert moved.late_asked and not moved.late, "the choice was asked on the late list, and the stock answer stands"
+    moved = _two_lists((above, 0.95), ("where Age is above 60 and Score is above 240", 0.9), with_bodies)
+    assert moved.late_asked and not moved.late, "the choice was asked on the late list and decided there at a lower mark: the stock answer stands"
     stock_body = [body for body in with_bodies if "where Age is above 60 and Score is above 240" not in body]
     assert len(with_bodies) == 2 and len(stock_body) == 1 and stock_body[0] in without_bodies, "the stock choice's body is the one sent with no late evidence"
     for field in ("kind", "program", "rows", "read_as", "mass", "mark", "sure", "pick", "runner_up", "listed_read_as", "listed_rows", "listed_answers", "probabilities"):
@@ -1494,6 +1495,110 @@ def test_a_late_answer_is_taken_only_after_an_undecided_stock_choice() -> None:
     assert warned.late_asked and not warned.late and warned.mark == alone.mark and warned.kind == alone.kind and warned.program == alone.program
 
 
+# PEOPLE with the scores of all but two lines under their ages: the two lines over 60 with a score above 240 are the
+# two whose score is above their age, so the late list's form and the stock list's return one answer
+PEOPLE_ALIKE = [PEOPLE[0]] + [row if row[1] > 60 and row[2] > 240 else [row[0], row[1], row[2] / 100, *row[3:]] for row in PEOPLE[1:]]
+
+
+def test_the_likelier_of_two_decided_answers_is_served() -> None:
+    """Both choices decided. "How many players have an age greater than 21 and less than 28" was served 8,326 with no
+    warning, the stock list's "Age is between 21 and 28", where 6,310 is right: the late list held "above 21 and below
+    28" and its choice decided on it at a higher mark, but a decided stock answer stood whatever the late choice said
+    (the generated sweep, 2026-12-23: of 862 questions the one list and the two lists were both asked, the two lists
+    lost 16 the one list had right, 14 of them with no warning, and won one: bounds that leave out an end, and yes-or-no
+    comparisons of two averages among them). Where both decide, the late answer is served if it is another answer,
+    of a form the stock list does not hold, and the engine marks it the likelier of the two. The stock list, its
+    choice's body and its own decision are as they were, and no call is added: the late choice is asked in the same
+    round already. Contrast, the same two lists: a late mark no higher than the stock's leaves the stock answer.
+    Negative: a late choice that decides on a program the stock list holds, or on a form of its own that returns the
+    stock answer, leaves the stock answer, its reading and its mark."""
+    both, above = "where Age is above 60 and Score is above 240", "where Score is above Age"
+    bodies, plain_bodies = [], []
+    plain = _two_lists((above, 0.95), (None, 0.9), plain_bodies, evidence=False)
+    taken = _two_lists((above, 0.95), (both, 0.99), bodies)
+    assert plain.kind == ANSWERED and plain.rows == ((8,),) and not plain.late
+    assert taken.late and taken.kind == ANSWERED and taken.rows == ((2,),) and taken.read_as.endswith(both) and taken.mark > plain.mark, (taken.kind, taken.read_as, taken.mark)
+    assert both in " ".join(taken.listed_read_as), "the served list is the late one"
+    stock_body = [body for body in bodies if both not in body]
+    assert len(bodies) == 2 and len(stock_body) == 1 and stock_body[0] in plain_bodies, "the stock choice's body is as before, and no choice is added"
+    # contrast: the late choice decides on its own form at no higher a mark
+    for late in ((both, 0.95), (both, 0.9)):
+        kept = _two_lists((above, 0.95), late)
+        assert kept.late_asked and not kept.late and (kept.kind, kept.rows, kept.mark, kept.read_as) == (plain.kind, plain.rows, plain.mark, plain.read_as), late
+    # negative: the late choice decides, likelier, on a program the stock list holds
+    held = _two_lists((above, 0.95), (above, 0.99))
+    assert held.late_asked and not held.late and (held.rows, held.mark, held.read_as) == (plain.rows, plain.mark, plain.read_as)
+    # negative: its own form returns the stock answer; the stock reading and mark stand
+    alone = _two_lists((above, 0.95), (None, 0.9), evidence=False, rows=PEOPLE_ALIKE)
+    same = _two_lists((above, 0.95), (both, 0.99), rows=PEOPLE_ALIKE)
+    assert alone.kind == ANSWERED and alone.rows == ((2,),) and both in " ".join(same.late_read_as), (alone.kind, alone.rows)
+    assert same.late_asked and not same.late and same.read_as.endswith(above) and (same.rows, same.mark) == (alone.rows, alone.mark), (same.late, same.read_as)
+
+
+def _three_lists(stock, late, kinds, bodies=None, read=True):
+    """The answer to a question of two bounds over PEOPLE with the choice answered per list: ``stock``, ``late`` and
+    ``kinds`` each (a word of the option to pick or None for none, its probability). The late list is the one that
+    holds the two bounds as two conditions, the kinds list the one that holds a column above its own average; ``read``:
+    whether the kinds call reads that kind at all. bodies: each choice call's state and question, as sent."""
+    import json
+    late_line, kinds_line = "where Age is above 60 and Score is above 240", "above the average of"
+    reads = {"form": "agg", "aggregate": "count", "comparison": ">", "answer_type": "count", "filter": [("Age", 0.5), ("Score", 0.45)]}
+    inner = _counting_rule(reads, _compared({"60": "above it", "240": "above it"}))
+
+    def rule(name, question, state):
+        if name == "own_figure":
+            return {"o00": 0.9, NONE: 0.05} if read else {NONE: 0.9}
+        if name != "reading":
+            return inner(name, question, state)
+        if bodies is not None:
+            bodies.append(json.dumps([state, question], sort_keys=True))
+        needle, p = kinds if _option(question, kinds_line) is not None else late if _option(question, late_line) is not None else stock
+        if needle is None:
+            return {NONE: p}
+        return {_option(question, needle): p, NONE: round(1.0 - p, 6)}
+    return _count_listed("how many people over 60 have a score above 240", PEOPLE, rule)[0]
+
+
+def test_a_kinds_answer_is_taken_only_where_neither_earlier_choice_decided() -> None:
+    """Three lists, each asked in order: the kinds list holds the forms the kinds call reads among the late list's
+    programs, and its answer is served only where neither the stock choice nor the late one decided and its own choice
+    decides on a form of its own. Entered on the late list, a kind's forms took every place of it: "which three states
+    each had more than one million enrollees" lost the answer the late list had decided, to fifty kept-groups forms
+    with no plain filter among them (fresh dev, 2026-12-23). A decided stock answer and a decided late answer stand,
+    each field and each choice body the same as with no kind read; a kinds choice that decides nothing, or decides on
+    a program an earlier list held, leaves the stock answer, its mark and the retry it owes."""
+    both, above, own = "where Age is above 60 and Score is above 240", "where Score is above Age", "where Score is above the average of Score"
+    taken = _three_lists((None, 0.9), (None, 0.9), (own, 0.99))
+    assert taken.kinds and not taken.late and taken.kind == ANSWERED and taken.rows == ((2,),) and taken.read_as.endswith(own), (taken.kind, taken.read_as)
+    assert own in " ".join(taken.listed_read_as) and both in " ".join(taken.listed_read_as), "the served list is the kinds one: its own forms among the late list's"
+    assert own not in " ".join(taken.late_read_as), "no form of the kinds list on the late list"
+    # a decided stock answer stands, the same in every field as with no kind read, and so do both earlier bodies
+    with_bodies, without_bodies = [], []
+    plain = _three_lists((above, 0.95), (None, 0.9), (None, 0.9), without_bodies, read=False)
+    moved = _three_lists((above, 0.95), (None, 0.9), (own, 0.99), with_bodies)
+    assert plain.kind == ANSWERED and not plain.kinds_asked and moved.kinds_asked and not moved.kinds
+    for field in ("kind", "program", "rows", "read_as", "mass", "mark", "sure", "pick", "runner_up", "listed_read_as", "listed_rows", "listed_answers", "probabilities",
+                  "late", "late_asked", "late_probabilities", "late_read_as", "late_rows"):
+        assert getattr(moved, field) == getattr(plain, field), field
+    earlier = [body for body in with_bodies if "above the average of" not in body]
+    assert len(with_bodies) == 3 and len(without_bodies) == 2 and sorted(earlier) == sorted(without_bodies), "the stock choice's body and the late one's are those sent with no kind read"
+    # a decided late answer stands too
+    late = _three_lists((None, 0.9), (both, 0.99), (own, 0.99))
+    assert late.late and not late.kinds and late.kinds_asked and late.read_as.endswith(both), (late.kind, late.read_as)
+    assert late.mark == _two_lists((None, 0.9), (both, 0.99)).mark, "with the mark the late list gave it"
+    # a late choice that decides on the stock pick itself has decided: the stock answer stands, and no kinds answer
+    same = _three_lists((above, 0.5), (above, 0.99), (own, 0.99))
+    alone = _two_lists((above, 0.5), (above, 0.99))
+    assert same.kinds_asked and not same.kinds and not same.late and alone.kind != ANSWERED and same.read_as.endswith(above), (same.kind, same.read_as)
+    assert (same.kind, same.mark, same.rows, same.pick) == (alone.kind, alone.mark, alone.rows, alone.pick), "the stock answer and its mark, as with two lists"
+    # the kinds choice says none, picks the largest of tiny probabilities, or decides on a program an earlier list held
+    stock = _three_lists((None, 0.9), (None, 0.9), (None, 0.9), read=False)
+    assert stock.kind == ERRED and not stock.kinds_asked
+    for kinds in ((None, 0.9), (own, 0.05), (both, 0.99), (above, 0.99)):
+        kept = _three_lists((None, 0.9), (None, 0.9), kinds)
+        assert kept.kinds_asked and not kept.kinds and not kept.late and kept.kind == ERRED and kept.mark == stock.mark and kept.rows == stock.rows, kinds
+
+
 def test_a_number_with_an_s_glued_on_is_the_ten_numbers_it_begins() -> None:
     """2026-12-22: "how many patients are in their 50s" counted the patients aged 50 (25 where 374 is right): the word
     reader read the number 50 alone. A two-digit number ending in 0 with an s glued on states both ends of the ten
@@ -1512,6 +1617,34 @@ def test_a_number_with_an_s_glued_on_is_the_ten_numbers_it_begins() -> None:
                            "value": lambda question: {_option(question, "'50'"): 0.3, _option(question, "'59'"): 0.3, NONE: 0.3}})
     said, listed = _count_listed("how many people are in their 50s", PEOPLE, rule)
     assert [count for line, count in listed.items() if line.endswith("where Age is between 50 and 59")] == [3], listed     # 52, 59 and 50
+
+
+COLD_DAYS = [["Day", "Temp"], ["2024-01-01", -7.0], ["2024-01-02", -3.0], ["2024-01-03", 2.0], ["2024-01-04", -12.5], ["2024-01-05", 0.0], ["2024-01-06", 4.5]]
+
+
+def test_a_number_with_a_minus_sign_is_read_below_zero() -> None:
+    """2026-12-24: "does every patient have a pregnancies over -1" read no number at all (the minus sign's hyphen hid its
+    digits) and answered No by whether every line holds 1, and "colder than −5" read 5 (the generated sweep's second
+    round: 11 of 15 questions about every line with a bound below zero wrong). The late reading reads a number written
+    with a minus sign below zero, and the late list builds its conditions and checks. Contrast: the stock reading keeps
+    the digits as written. Negative: a range's second end, a hyphenated word and a number's own hyphen state no number
+    below zero."""
+    from engine.program.semantics import fold
+    from engine.program.words import _numbers, restated
+    read = lambda text, late=True: {name.split(":", 1)[1] for name in (lambda out: (_numbers(fold(text), out, late), out)[1])({})}     # noqa: E731
+    assert read("does every patient have a pregnancies over -1") == {"-1"} and read("does every patient have a pregnancies over -1", late=False) == set()
+    assert read("days colder than \u22125") == {"-5"} and read("days colder than \u22125", late=False) == {"5"}
+    assert read("a balance of -$1,200") == {"-1200"} and read("between -3 and +3") == {"-3", "3"}
+    assert read("ages 18-30") == {"18"} and read("the top-5 players") == set() and read("covid-19 cases") == set() and read("5 - 3") == {"3", "5"}
+    assert restated("over -1") and not restated("ages 18-30") and not restated("over 2,000")
+    rule = _counting_rule({"form": "agg", "aggregate": "count", "comparison": "<", "answer_type": "count", "filter": "Temp"})
+    said, listed = _count_listed("how many days had a temp below -5", COLD_DAYS, rule, name="Days")
+    assert said.late_asked, "the late reading reads another number than the stock reading"
+    assert [count for line, count in listed.items() if line.endswith("where Temp is below -5")] == [2], listed     # -7 and -12.5
+    # both choices decide, and the late one at the higher mark: its answer is served (the likelier of two decided answers)
+    assert said.late and said.rows == ((2,),) and said.read_as == 'the number of lines on "Days" where Temp is below -5', said.read_as
+    said, listed = _count_listed("how many days had a temp below 5", COLD_DAYS, rule, name="Days")
+    assert not said.late_asked and [count for line, count in listed.items() if line.endswith("where Temp is below 5")] == [6], listed
 
 
 def test_a_time_by_the_twelve_hour_clock_is_the_time_a_cell_writes() -> None:
@@ -1582,10 +1715,710 @@ def test_a_part_of_a_text_is_a_condition_the_question_states() -> None:
     assert [count for line, count in listed.items() if line.endswith('Name starts with "a"')] == [2], listed
 
 
+VISITS = [["Shop", "City", "Day", "Spend", "Member", "Trial"],
+          ["Acme", "Austin", "2026-01-05", 5.0, "yes", "no"], ["Acme", "Dallas", "2026-01-06", 7.0, "no", "no"],
+          ["Bolt", "Mobile", "2026-01-12", 4.0, "no", "yes"], ["Crux", "Topeka", "2026-01-07", 9.0, "no", "no"],
+          ["Bolt", "Selma", "2026-01-13", 2.0, "yes", "yes"], ["Acme", "Waco", "2026-01-19", 1.0, "no", "no"],
+          ["Dune", "Akron", "2026-01-08", 4.0, "no", "no"]]
+
+
+def _late_lines(said):
+    """The read-as lines of the last list the choice was asked on: the kinds list (a form of it stands in it alone),
+    else the late list (a late form stands in it and in the kinds list), else the one list there is."""
+    return said.kinds_read_as if said.kinds_asked else said.late_read_as if said.late_asked else said.listed_read_as
+
+
+def _late_rows(said):
+    """The rows of _late_lines's list, line for line."""
+    return said.kinds_rows if said.kinds_asked else said.late_rows if said.late_asked else said.listed_rows
+
+
+def _choice_bodies(transport):
+    """Each choice call a transport was sent: (its state and question as sent, the lines it offers)."""
+    return [(json.dumps([body["input"], body["questions"]], sort_keys=True), tuple(body["questions"]["reading"]["criteria"].values()))
+            for body in transport.bodies if "reading" in body["questions"]]
+
+
+def _all_listed(question, rows, rule, name="Visits"):
+    """(the answer, {read-as line: its rows}, the transport) of ``question`` over ``rows`` through the whole path: every
+    reading of the late list where the choice was asked on it, else of the one list."""
+    _use_fake_reader()
+    prepared = _with_transport(FakeTransport(lambda *a: {}), lambda: prepare(_workbook(rows, name=name)))
+    transport = FakeTransport(rule)
+    said = _with_transport(transport, lambda: answer(question, prepared, RequestTables(prepared.catalog)))
+    return said, dict(zip(_late_lines(said), _late_rows(said))), transport
+
+
+def test_the_kinds_call_reads_the_kinds_of_question_the_language_had_no_form_for() -> None:
+    """The written sweep over DataBench's training tables (2026-12-23, 1,887 questions): "where does alabama rank among
+    states by number of tornadoes" was answered 2,358 for 10, "how many song titles appear more than once" counted the
+    lines of a number above 1, "which day of the week has the most trips" named one date, and "patients with
+    hypertension or heart disease" was read as both at once; and the generated sweep of the same day: "how many names
+    have more than 29 characters" counted one line. The kinds call asks the five of the question alone, in one body of
+    its own beside the reading call (so no body recorded before it changes), the day of the week only of a workbook
+    holding a column of days, and a sixth, a column against a figure of its own ("how many passengers have an age
+    above the average" counted every line); a kind the API holds likelier than none joins the reading as its
+    coordinate, and the decoder builds that kind's programs only there. A seventh and an eighth: one average over a
+    column's groups ("the average number of patients per sex" was each sex's count) and a change as a share of where it
+    started ("the percent change from 2020 to 2021" was the ratio of the two). An eleventh and a twelfth, each asked
+    only of a workbook that holds its columns: a number column's percentile at a listed percent ("what is the 90th
+    percentile of ladder score" was the column's average), of a workbook holding a column of numbers, and two number
+    columns' correlation ("what is the correlation between pregnancies and glucose" was one column's average), of one
+    holding a table of two. Negative: a kind no likelier than none adds nothing, and a question read as none of them
+    lists what it listed before the call. A thirteenth, of a workbook holding a table of two number columns as the
+    correlation is: whether the question multiplies two of them line by line ("what is the sum of age times resting bp
+    across all patients" was the total of RestingBP) or asks one's average weighted by the other ("what is the average
+    age weighted by resting bp" was the plain average)."""
+    from engine.program.closed import (CHANGE_OPTIONS, EXTENT_OF, GROUPS_OF, KINDS, LENGTH_OF, OWN_OF, PAIRS_OF, PER_OF, PERCENTILE_OF, PERCENTILE_OPTIONS, RELATION_OPTIONS,
+                                       kinds_record, kinds_scores)
+    from engine.program.names import (AVG, CHANGE_SHARE, COUNT, EITHER_OR, EXTENT_DAYS, GRAIN_MONTH, GRAIN_WEEKDAY, GRAIN_YEAR, KEPT_OVERALL, KEPT_REPEATED, KEPT_SINGLE, LENGTH_CHARACTERS,
+                                      LENGTH_WORDS, MAX, MEDIAN, MIN, PAIRS_COUNTED, PAIRS_EACH, PAIRS_RANKED, PERCENTILE_LEVELS, PLACE_HELD, RELATION_CORRELATION, SLOT_CHANGE,
+                                      SLOT_EITHER, SLOT_EXTENT, SLOT_GRAIN, SLOT_GROUPS, SLOT_LENGTH, SLOT_OWN, SLOT_PAIRS, SLOT_PER, SLOT_PERCENTILE, SLOT_PLACE, SLOT_RELATION, SUM)
+    state, questions = kinds_record("how many shops appear more than once", _catalog([["Name", "Amount"], ["a", 1.0], ["b", 2.0], ["c", 3.0]]))
+    assert state == {"question": "how many shops appear more than once"}, "the question alone: no line of the workbook leaves with it"
+    assert sorted(questions) == ["both_parts", "bound_deviations", "bound_multiple", "bound_within", "change_share", "column_pairs", "either_rows", "group_average", "group_gap", "kept_groups", "own_figure", "percentile_level", "place_held", "sheet_itself", "taken_numbers", "text_length"], \
+        "no column of days: neither the day of the week nor what the days cover is asked; one column of numbers: a percentile is asked, and no correlation of two"
+    assert all(NONE in asked["criteria"] and len(asked["criteria"]) >= 2 and asked["instructions"] for asked in questions.values())
+    assert set(questions["kept_groups"]["criteria"]) == {*GROUPS_OF, NONE} and GROUPS_OF == {"g00": KEPT_REPEATED, "g01": KEPT_SINGLE, "g02": COUNT, "g03": SUM, "g04": AVG, "g05": KEPT_OVERALL}
+    assert sorted(kinds_record("the busiest day of the week", _catalog(VISITS))[1]) == ["both_parts", "bound_deviations", "bound_multiple", "bound_within", "change_share", "column_pairs", "date_extent", "either_rows", "group_average", "group_gap", "kept_groups", "month_day", "own_figure", "percentile_level",
+                                                                                         "place_held", "sheet_itself", "taken_numbers", "taken_rows", "text_length", "week_groups"]
+    # a column of salaries reads as serial days; it is no date to ask a day of the week of
+    salaries = kinds_record("the busiest day of the week", _catalog([["Name", "Salary"], ["a", 30000.0], ["b", 45000.0], ["c", 52000.0], ["d", 21000.0]]))[1]
+    assert "week_groups" not in salaries and "date_extent" not in salaries
+    assert [field for field, _slot, _read in KINDS] == ["kept_groups", "place_held", "week_groups", "either_rows", "text_length", "own_figure", "group_average", "change_share", "column_pairs",
+                                                       "date_extent", "percentile_level", "column_relation", "taken_numbers", "column_product",
+                                                       "hours_from", "hours_before", "hour_groups", "both_parts", "list_size",
+                                                       "bound_multiple", "bound_deviations", "bound_within", "date_apart", "month_day", "group_gap", "taken_rows", "sheet_itself"]
+    # a percentile is asked of a workbook holding a column of numbers, at the listed whole percents (a quartile by the
+    # percent it is), and a correlation of one holding a table of two; a workbook of text alone is asked neither
+    unnumbered = kinds_record("the 90th percentile of the names", _catalog([["Name", "City"], ["a", "x"], ["b", "y"], ["c", "z"]]))[1]
+    assert "percentile_level" not in unnumbered and "column_relation" not in unnumbered and "column_relation" not in questions
+    paired = kinds_record("how correlated are age and score", _catalog(PEOPLE))[1]
+    assert set(paired["column_relation"]["criteria"]) == {*RELATION_OPTIONS, NONE} == {"r00", NONE} and "percentile_level" in paired
+    assert set(questions["percentile_level"]["criteria"]) == {*PERCENTILE_OF, NONE} and tuple(PERCENTILE_OF.values()) == PERCENTILE_LEVELS and PERCENTILE_OF["q05"] == 5 and PERCENTILE_OF["q90"] == 90
+    assert PERCENTILE_OPTIONS["q90"] == "the 90th percentile" and PERCENTILE_OPTIONS["q01"] == "the 1st percentile" and PERCENTILE_OPTIONS["q25"] == "the 25th percentile: the first or lower quartile"
+    assert PERCENTILE_OPTIONS["q75"] == "the 75th percentile: the third or upper quartile" and questions["percentile_level"]["criteria"]["q50"] == "the 50th percentile"
+    assert set(questions["column_pairs"]["criteria"]) == {*PAIRS_OF, NONE} and PAIRS_OF == {"p00": PAIRS_COUNTED, "p01": PAIRS_RANKED, "p02": PAIRS_EACH}
+    assert EXTENT_OF == {"x00": EXTENT_DAYS, "x01": GRAIN_YEAR, "x02": GRAIN_MONTH}
+    assert set(questions["text_length"]["criteria"]) == {*LENGTH_OF, NONE} and set(questions["own_figure"]["criteria"]) == {*OWN_OF, NONE}
+    assert set(questions["group_average"]["criteria"]) == {*PER_OF, NONE} and PER_OF == {"a00": COUNT, "a01": SUM} and set(questions["change_share"]["criteria"]) == {*CHANGE_OPTIONS, NONE}
+    term = round(W * (math.log(0.9) - math.log(0.05)), 4)
+    assert kinds_scores({}, {"own_figure": {"o00": 0.9, NONE: 0.05}}) == {coordinate(SLOT_OWN, AVG): term}
+    assert kinds_scores({}, {"kept_groups": {"g05": 0.9, NONE: 0.05}}) == {coordinate(SLOT_GROUPS, KEPT_OVERALL): term}, "the overall average"
+    # a date column's latest or earliest year or month is its highest or lowest, read as the number's is: at the likelier of the two options
+    assert OWN_OF == {"o00": AVG, "o01": MEDIAN, "o02": MAX, "o03": MIN, "o04": MAX, "o05": MIN}
+    assert kinds_scores({}, {"own_figure": {"o04": 0.9, "o02": 0.02, NONE: 0.05}}) == {coordinate(SLOT_OWN, MAX): term} == kinds_scores({}, {"own_figure": {"o02": 0.9, NONE: 0.05}})
+    assert kinds_scores({}, {"column_pairs": {"p00": 0.9, NONE: 0.05}}) == {coordinate(SLOT_PAIRS, PAIRS_COUNTED): term} and kinds_scores({}, {"column_pairs": {"p02": 0.9, NONE: 0.05}}) == {coordinate(SLOT_PAIRS, PAIRS_EACH): term}
+    assert kinds_scores({}, {"date_extent": {"x00": 0.9, NONE: 0.05}}) == {coordinate(SLOT_EXTENT, EXTENT_DAYS): term} and kinds_scores({}, {"date_extent": {"x02": 0.9, NONE: 0.05}}) == {coordinate(SLOT_EXTENT, GRAIN_MONTH): term}
+    assert kinds_scores({}, {"group_average": {"a00": 0.9, NONE: 0.05}}) == {coordinate(SLOT_PER, COUNT): term} and kinds_scores({}, {"group_average": {"a01": 0.9, NONE: 0.05}}) == {coordinate(SLOT_PER, SUM): term}
+    assert kinds_scores({}, {"percentile_level": {"q90": 0.9, NONE: 0.05}}) == {coordinate(SLOT_PERCENTILE, 90): term} == {"percentile:90": term}
+    assert kinds_scores({}, {"percentile_level": {"q25": 0.5, "q75": 0.3, NONE: 0.1}}) == {coordinate(SLOT_PERCENTILE, 25): round(W * (math.log(0.5) - math.log(0.1)), 4),
+                                                                                         coordinate(SLOT_PERCENTILE, 75): round(W * (math.log(0.3) - math.log(0.1)), 4)}
+    assert kinds_scores({}, {"column_relation": {"r00": 0.9, NONE: 0.05}}) == {coordinate(SLOT_RELATION, RELATION_CORRELATION): term} == {"relation:correlation": term}
+    assert kinds_scores({}, {"percentile_level": {"q90": 0.05, NONE: 0.9}, "column_relation": {"r00": 0.05, NONE: 0.9}}) == {}
+    from engine.program.closed import PRODUCT_OF, PRODUCT_OPTIONS, PRODUCT_QUESTION
+    from engine.program.names import PRODUCT_LINES, PRODUCT_WEIGHTED, SLOT_PRODUCT
+    assert set(paired["column_product"]["criteria"]) == {*PRODUCT_OPTIONS, NONE} == {"t00", "t01", NONE} and paired["column_product"]["instructions"] == PRODUCT_QUESTION
+    assert PRODUCT_OF == {"t00": PRODUCT_LINES, "t01": PRODUCT_WEIGHTED} and "column_product" not in questions and "column_product" not in unnumbered
+    assert kinds_scores({}, {"column_product": {"t00": 0.9, NONE: 0.05}}) == {coordinate(SLOT_PRODUCT, PRODUCT_LINES): term} == {"product:lines": term}
+    assert kinds_scores({}, {"column_product": {"t01": 0.9, NONE: 0.05}}) == {"product:weighted": term}
+    assert kinds_scores({}, {"column_product": {"t00": 0.05, "t01": 0.05, NONE: 0.9}}) == {}
+    # the days between two dates of a row ("what is the average number of days between recorded date and published
+    # date" was 'the average of the cells in talk_id to duration', the generated sweep of 2026-12-23: none of 6 right):
+    # asked of a workbook holding a table of two date columns alone, a figure of the days or the rows kept by them
+    from engine.program.closed import APART_OF, APART_OPTIONS
+    from engine.program.names import APART_FIGURE, APART_LINES, SLOT_APART
+    tickets = [["Ticket", "Opened", "Closed"], ["a", "2024-01-01", "2024-01-11"], ["b", "2024-02-27", "2024-03-02"], ["c", "2024-05-05", "2024-05-06"]]
+    dated = kinds_record("the average days from opened to closed", _catalog(tickets))[1]
+    assert set(dated["date_apart"]["criteria"]) == {*APART_OPTIONS, NONE} == {"t00", "t01", NONE} and APART_OF == {"t00": APART_FIGURE, "t01": APART_LINES}
+    assert "between two different dates of the same row" in dated["date_apart"]["instructions"] and "date_extent" in dated
+    assert all("date_apart" not in asked for asked in (questions, salaries, unnumbered, kinds_record("the busiest day of the week", _catalog(VISITS))[1])), "one date column or none: not asked"
+    assert kinds_scores({}, {"date_apart": {"t00": 0.9, NONE: 0.05}}) == {coordinate(SLOT_APART, APART_FIGURE): term} == {"apart:figure": term}
+    assert kinds_scores({}, {"date_apart": {"t01": 0.9, NONE: 0.05}}) == {coordinate(SLOT_APART, APART_LINES): term} == {"apart:lines": term}
+    assert kinds_scores({}, {"date_apart": {"t00": 0.04, "t01": 0.05, NONE: 0.9}}) == {}
+    # a day of any month ("how many talks have a recorded date on day 15 of any month" was 'the number of lines where
+    # recorded_date holds "15"', the generated sweep of 2026-12-23): asked of a workbook holding a column of days, each
+    # day 1 to 31 an option read as the period of that name, which only the kinds reading holds
+    from engine.program.closed import MONTHDAY_OF, MONTHDAY_OPTIONS
+    assert set(dated["month_day"]["criteria"]) == {*MONTHDAY_OPTIONS, NONE} and len(MONTHDAY_OPTIONS) == 31 and MONTHDAY_OF["n15"] == "d15" and MONTHDAY_OF["n01"] == "d01"
+    assert MONTHDAY_OPTIONS["n01"] == "day 1 of a month: the 1st" and MONTHDAY_OPTIONS["n22"] == "day 22 of a month: the 22nd" and dated["month_day"]["criteria"][NONE] == "no day of the month"
+    assert "one day of the month, whatever the month and the year" in dated["month_day"]["instructions"]
+    assert all("month_day" not in asked for asked in (questions, salaries, unnumbered)), "no column of days, or serial days of salaries: not asked"
+    assert kinds_scores({}, {"month_day": {"n15": 0.9, NONE: 0.05}}) == {coordinate(SLOT_PERIOD, "d15"): term} == {"period:d15": term}
+    assert kinds_scores({}, {"month_day": {"n15": 0.04, NONE: 0.9}}) == {}
+    assert kinds_scores({}, {"change_share": {"c00": 0.9, NONE: 0.05}}) == {coordinate(SLOT_CHANGE, CHANGE_SHARE): term} and kinds_scores({}, {"change_share": {"c00": 0.05, NONE: 0.9}}) == {}
+    assert kinds_scores({}, {"kept_groups": {"g00": 0.9, NONE: 0.05}}) == {coordinate(SLOT_GROUPS, KEPT_REPEATED): term}
+    assert kinds_scores({}, {"kept_groups": {"g03": 0.9, NONE: 0.05}}) == {coordinate(SLOT_GROUPS, SUM): term}
+    assert kinds_scores({}, {"place_held": {"k00": 0.9, NONE: 0.05}, "week_groups": {"w00": 0.9, NONE: 0.05}, "either_rows": {"e00": 0.9, NONE: 0.05}}) == {
+        coordinate(SLOT_PLACE, PLACE_HELD): term, coordinate(SLOT_GRAIN, GRAIN_WEEKDAY): term, coordinate(SLOT_EITHER, EITHER_OR): term}
+    # a length's unit: the one the question names, or both where it names none, each at the likelier of its options
+    assert kinds_scores({}, {"text_length": {"l00": 0.9, NONE: 0.05}}) == {coordinate(SLOT_LENGTH, LENGTH_CHARACTERS): term}
+    assert kinds_scores({}, {"text_length": {"l01": 0.9, NONE: 0.05}}) == {coordinate(SLOT_LENGTH, LENGTH_WORDS): term}
+    assert kinds_scores({}, {"text_length": {"l02": 0.9, NONE: 0.05}}) == {coordinate(SLOT_LENGTH, LENGTH_CHARACTERS): term, coordinate(SLOT_LENGTH, LENGTH_WORDS): term}
+    units = kinds_scores({}, {"text_length": {"l00": 0.5, "l02": 0.3, NONE: 0.1}})
+    assert units[coordinate(SLOT_LENGTH, LENGTH_CHARACTERS)] == round(W * (math.log(0.5) - math.log(0.1)), 4) > units[coordinate(SLOT_LENGTH, LENGTH_WORDS)] == round(W * (math.log(0.3) - math.log(0.1)), 4)
+    both = kinds_scores({}, {"kept_groups": {"g02": 0.5, "g03": 0.3, NONE: 0.1}})
+    assert set(both) == {coordinate(SLOT_GROUPS, COUNT), coordinate(SLOT_GROUPS, SUM)} and both[coordinate(SLOT_GROUPS, COUNT)] > both[coordinate(SLOT_GROUPS, SUM)]
+    # no kind likelier than none, an equal share, or no answer: the reading as it stood
+    held = {"x": 1.0}
+    for fields in ({"kept_groups": {"g00": 0.1, NONE: 0.8}, "place_held": {"k00": 0.2, NONE: 0.8}, "either_rows": {"e00": 0.3, NONE: 0.7}},
+                   {"kept_groups": {**{option: 1 / 6 for option in GROUPS_OF}, NONE: 1 / 6}, "week_groups": {"w00": 0.5, NONE: 0.5}}, {}, {"kept_groups": {}}):
+        assert kinds_scores(held, fields) == held, fields
+
+    # through the whole path, each kind listed first with its answer where the call reads it, and not listed where it does not
+    yes = lambda option: (lambda question: {option: 0.9, NONE: 0.05})     # noqa: E731
+    the_set = lambda *values: (lambda question: {next(option for option, text in question["criteria"].items() if sorted(text.split(" and ")) == sorted(values)): 0.9})     # noqa: E731
+    cases = (
+        ("how many shops appear more than once", {"form": "agg", "aggregate": "countd", "answer_type": "count", "measure": "Shop"}, {"kept_groups": yes("g00")},
+         'the number of different Shop on "Visits", each on more than one line', ((2,),)),      # Acme and Bolt
+        ("which shops have a total spend above 8", {"form": "show", "answer_type": "list", "shown": "Shop", "filter": "Spend", "comparison": ">"}, {"kept_groups": yes("g03")},
+         'the different Shop on "Visits", each with a total of Spend above 8', (("Acme",), ("Crux",))),      # 13 and 9; Bolt 6, Dune 4
+        ("where does Bolt rank among the shops by total spend",
+         {"form": "rank", "entity": "group", "direction": "highest", "aggregate": "sum", "key": "Shop", "measure": "Spend", "filter": "Shop", "value": "'Bolt'", "answer_type": "number"},
+         {"place_held": yes("k00"), "value_set": the_set("Shop = 'Bolt'")}, 'the rank of "Bolt" among the different Shop on "Visits" by total of Spend, the highest first', ((3,),)),
+        ("which day of the week has the most visits", {"form": "rank", "entity": "group", "direction": "highest", "aggregate": "count", "key": "Day", "answer_type": "name"},
+         {"week_groups": yes("w00")}, 'the day of the week of Day with the most lines on "Visits"', (("Monday", 3),)),      # January 5, 12 and 19 of 2026
+        ("how many visits were by a member or on a trial",
+         {"form": "agg", "aggregate": "count", "answer_type": "count", "filter": [("Member", 0.4), ("Trial", 0.4)], "value": [("Member = 'yes'", 0.4), ("Trial = 'yes'", 0.4)]},
+         {"either_rows": yes("e00"), "value_set": the_set("Member = 'yes'", "Trial = 'yes'"), "value_count": lambda question: {_option(question, "2"): 0.9}},
+         'the number of lines on "Visits" where either Member is "yes" or Trial is "yes"', ((3,),)),      # Austin, Mobile, Selma
+        # a text by its length: "which name is the longest" named the name on the most lines, and "how many names have
+        # more than 29 characters" counted one line (the generated sweep, 2026-12-23: no length question right)
+        ("which city has the shortest name", {"form": "rank", "entity": "line", "direction": "lowest", "shown": "City", "answer_type": "name"}, {"text_length": yes("l02")},
+         'City of the line with the lowest number of characters of City on "Visits"', (("Waco", 4.0),)),
+        ("how many cities have a name longer than 5 characters", {"form": "agg", "aggregate": "count", "answer_type": "count", "filter": "City", "comparison": ">"}, {"text_length": yes("l00")},
+         'the number of lines on "Visits" where the number of characters of City is above 5', ((4,),)),      # Austin, Dallas, Mobile, Topeka
+        # a column against its own figure: "how many passengers have an age above the average" counted every line,
+        # and "how many have the highest age" printed the lines of each age (the generated sweep, 2026-12-23)
+        ("how many visits spent more than the average", {"form": "agg", "aggregate": "count", "answer_type": "count", "filter": "Spend", "comparison": ">"}, {"own_figure": yes("o00")},
+         'the number of lines on "Visits" where Spend is above the average of Spend', ((3,),)),      # 5, 7 and 9 above 32/7
+        ("how many visits had the lowest spend", {"form": "agg", "aggregate": "count", "answer_type": "count", "filter": "Spend"}, {"own_figure": yes("o03")},
+         'the number of lines on "Visits" where Spend is equal to the lowest of Spend', ((1,),)),      # Waco's 1
+        # one average over a column's groups: "what is the average number of patients per sex" was answered with each
+        # sex's count (the generated sweep, 2026-12-23: none of 10 right); read as a figure for each group, as the
+        # reading call reads it, the kind's own program still stands first
+        ("what is the average number of visits per shop", {"form": "breakdown", "aggregate": "count", "answer_type": "number", "key": "Shop"}, {"group_average": yes("a00")},
+         'the average number of lines per different Shop on "Visits"', ((1.75,),)),      # seven visits to four shops
+        ("what is the average total spend per shop", {"form": "breakdown", "aggregate": "sum", "measure": "Spend", "answer_type": "number", "key": "Shop"}, {"group_average": yes("a01")},
+         'the average total of Spend per different Shop on "Visits"', ((8.0,),)),      # 32 over four shops
+    )
+    for question, wanted, kind, line, rows in cases:
+        said, listed, transport = _all_listed(question, VISITS, _counting_rule(wanted, kind))
+        assert listed.get(line) == rows, (question, line, listed)
+        # the hermetic backbone reads every question's answer as a number, so a count stands before any yes or no: a yes
+        # or no is held to be the first of those listed
+        ranked = [found for found in _late_lines(said) if found.startswith("whether ")] if wanted["form"] == "check" else _late_lines(said)
+        assert ranked[0] == line, (question, _late_lines(said)[:3])
+        kinds_bodies = [body for body in transport.bodies if "kept_groups" in body["questions"]]
+        assert len(kinds_bodies) == 1 and sorted(kinds_bodies[0]["questions"]) == ["both_parts", "bound_deviations", "bound_multiple", "bound_within", "change_share", "column_pairs", "date_extent", "either_rows", "group_average", "group_gap", "kept_groups", "month_day", "own_figure", "percentile_level",
+                                                                                   "place_held", "sheet_itself", "taken_numbers", "taken_rows", "text_length", "week_groups"], question
+        assert json.loads(kinds_bodies[0]["input"][len("STATE:\n"):]) == {"question": question}
+        plain, unread, plain_transport = _all_listed(question, VISITS, _counting_rule(wanted, {name: answered for name, answered in kind.items() if name.startswith("value")}))
+        assert line not in unread, (question, "listed though the kinds call read none")
+        # three lists: a kind's forms stand on the kinds list alone. The stock choice and the late one, where the late
+        # list is another list, are asked the bodies they are asked with the kind read as none, whatever the kinds
+        # call reads
+        earlier = [sent for sent, offered in _choice_bodies(transport) if not any(line in text for text in offered)]
+        assert said.kinds_asked and len(_choice_bodies(transport)) == 2 + said.late_asked and len(earlier) == 1 + said.late_asked, (question, len(_choice_bodies(transport)))
+        assert sorted(earlier) == sorted(sent for sent, _offered in _choice_bodies(plain_transport)), (question, "the stock list or the late list moved with the kinds call")
+        assert not plain.kinds_asked and line not in said.late_read_as and line not in (said.listed_read_as if not said.kinds else ()), (question, "a kind's form on an earlier list")
+        kept_by_own = lambda found: " where " in found and any(figure in found.split(" where ", 1)[1] for figure in ("the average of Spend", "the lowest of Spend"))     # noqa: E731
+        assert not any(" each on " in found or " each with " in found or found.startswith("the rank of ") or "day of the week of" in found or "where either " in found
+                       or "number of characters of" in found or kept_by_own(found) or (found.startswith("whether ") and " is on " in found)
+                       or " per different " in found or found.endswith("as a share of the first") for found in unread), (question, [found for found in unread])
+    # a yes or no of the kept groups: "does any city appear more than once" was answered "True", whether the number of
+    # different cities is above 1 (the generated sweep, 2026-12-23: four of four wrong, two with no warning). Since
+    # 2026-12-24 it stands on every list, beside the check of whether every value is its own (S2, decoder.check_frames):
+    # listed with its answer where the kinds call reads groups so kept, and where it reads none, no kinds list asked
+    for question, wanted, line, rows in (
+            ("does any shop appear more than once", {"form": "check", "quantifier": "any", "aggregate": "countd", "answer_type": "yes_no", "measure": "Shop"},
+             'whether any Shop on "Visits" is on more than one line', (("True",),)),      # Acme and Bolt
+            ("does any city appear more than once", {"form": "check", "quantifier": "any", "aggregate": "countd", "answer_type": "yes_no", "measure": "City"},
+             'whether any City on "Visits" is on more than one line', (("False",),))):    # each city is on one line
+        _said, listed, _transport = _all_listed(question, VISITS, _counting_rule(wanted, {"kept_groups": yes("g00")}))
+        plain, unread, _plain_transport = _all_listed(question, VISITS, _counting_rule(wanted, {}))
+        assert listed.get(line) == rows and unread.get(line) == rows and not plain.kinds_asked, (question, sorted(unread)[:4])
+    # the pairs two columns make, what a date column's days cover and the rows of its latest month (the generated
+    # sweep, 2026-12-23: none of 34 pair questions right, 1 of 6 spans, none of 4 counts of years, 1 of 4 of the last
+    # year): each listed with its answer among the kinds list's first two where the call reads it, on no earlier list,
+    # and nowhere where it reads none. A number column's percentile and two number columns' correlation the same (34
+    # of 35 percentile questions were answered with the column's average, and none of 31 correlations was right), the
+    # correlation on a sheet of two columns of numbers (a case's own sheet is its last part; the helper names it
+    # "Visits" as it names every sheet)
+    plots = [["Plot", "Rain", "Yield"], ["a", 1.0, 1.0], ["b", 2.0, 3.0], ["c", 3.0, 2.0], ["d", 4.0, 4.0]]
+    sales = [["Item", "Price", "Units"], ["a", 2.0, 10.0], ["b", 3.0, 4.0], ["c", 5.0, ""], ["d", 4.0, 5.0]]
+    more = (
+        ("how many different combinations of shop and member are there", {"form": "agg", "aggregate": "countd", "answer_type": "count", "measure": [("Shop", 0.4), ("Member", 0.4)]},
+         {"column_pairs": yes("p00")}, 'the number of different pairs of Shop and Member on "Visits"', ((6,),)),      # Acme with no twice
+        ("which combination of shop and member has the most visits", {"form": "rank", "entity": "group", "direction": "highest", "aggregate": "count", "key": [("Shop", 0.4), ("Member", 0.4)], "answer_type": "name"},
+         {"column_pairs": yes("p01")}, 'the pair of Shop and Member with the most lines on "Visits"', (("Acme", "no", 2),)),
+        ("the number of visits for each shop and member", {"form": "breakdown", "aggregate": "count", "answer_type": "count", "key": [("Shop", 0.4), ("Member", 0.4)]},
+         {"column_pairs": yes("p02")}, 'the number of lines for each Shop and Member on "Visits"',
+         (("Acme", "yes", 1), ("Acme", "no", 2), ("Bolt", "no", 1), ("Crux", "no", 1), ("Bolt", "yes", 1), ("Dune", "no", 1))),
+        ("how many days passed between the first and the last visit", {"form": "calc", "calc_op": "difference", "aggregate": [("highest", 0.4), ("lowest", 0.4)], "measure": "Day", "answer_type": "number"},
+         {"date_extent": yes("x00")}, 'the number of days from the earliest of Day on "Visits" to the latest of Day on "Visits"', ((14.0,),)),      # January 5 to 19
+        ("in how many separate months were there visits", {"form": "agg", "aggregate": "countd", "answer_type": "count", "measure": "Day"},
+         {"date_extent": yes("x02")}, 'the number of different months of Day on "Visits"', ((1,),)),
+        ("how many visits were in the latest month of the data", {"form": "agg", "aggregate": "count", "answer_type": "count", "filter": "Day"},
+         {"own_figure": yes("o04")}, 'the number of lines on "Visits" where Day is in the latest month of Day', ((7,),)),
+        # Spend's numbers are 1 2 4 4 5 7 9: the 90th percentile stands at position 0.9 x 6 = 5.4, the 7 and 0.4 of the
+        # step to 9; the first quartile at position 1.5, halfway from the 2 to the 4
+        ("what is the 90th percentile of spend", {"form": "agg", "answer_type": "number", "measure": "Spend"},
+         {"percentile_level": yes("q90")}, 'the 90th percentile of Spend on "Visits"', ((7.8,),)),
+        ("what is the first quartile of spend", {"form": "agg", "answer_type": "number", "measure": "Spend"},
+         {"percentile_level": yes("q25")}, 'the 25th percentile of Spend on "Visits"', ((3.0,),)),
+        # (1, 1) (2, 3) (3, 2) (4, 4): 4 x 29 - 10 x 10 = 16 over the root of the two spreads, 20 and 20
+        ("what is the correlation between rain and yield", {"form": "agg", "answer_type": "number", "measure": [("Rain", 0.4), ("Yield", 0.4)]},
+         {"column_relation": yes("r00")}, 'the correlation of Rain and Yield on "Visits"', ((0.8,),), plots),
+        # two number columns multiplied line by line, and one's average weighted by the other, the reading naming one of
+        # the two as the measure, as it named RestingBP alone for "what is the sum of age times resting bp across all
+        # patients" (the generated sweep, 2026-12-23: none of 7 right): 2 x 10 + 3 x 4 + 4 x 5 = 52, the line with no
+        # units in neither total, over 10 + 4 + 5 units
+        ("what is the total of price times units", {"form": "agg", "aggregate": "sum", "answer_type": "number", "measure": "Units"},
+         {"column_product": yes("t00")}, 'the total of Price times Units on "Visits"', ((52.0,),), sales),
+        ("what is the average price weighted by units", {"form": "agg", "aggregate": "avg", "answer_type": "number", "measure": "Price"},
+         {"column_product": yes("t01")}, 'the average of Price weighted by Units on "Visits"', ((52 / 19,),), sales),
+    )
+    for question, wanted, kind, line, rows, *sheet in more:
+        sheet = sheet[0] if sheet else VISITS
+        said, listed, transport = _all_listed(question, sheet, _counting_rule(wanted, kind))
+        assert said.kinds_asked and listed.get(line) == rows and line in _late_lines(said)[:2], (question, _late_lines(said)[:3])
+        assert line not in said.late_read_as and (said.kinds or line not in said.listed_read_as), (question, "a kind's form on an earlier list")
+        plain, unread, plain_transport = _all_listed(question, sheet, _counting_rule(wanted))
+        assert line not in unread and not plain.kinds_asked, (question, "listed though the kinds call read none")
+        earlier = [sent for sent, offered in _choice_bodies(transport) if not any(line in text for text in offered)]
+        assert sorted(earlier) == sorted(sent for sent, _offered in _choice_bodies(plain_transport)), (question, "the stock list or the late list moved with the kinds call")
+    # the days between two date columns of a row: "what is the average number of days between recorded date and
+    # published date" and "how many talks took more than 104 days from recorded date to published date" were answered
+    # with an average of unrelated columns and the count of every line (the generated sweep, 2026-12-23: none of 6 right).
+    # Days: a 10, b 4 (the leap day inside), c none (no closing day), e 0, g 40 (across the new year).
+    tickets = [["Ticket", "Opened", "Closed", "Team"], ["a", "2024-01-01", "2024-01-11", "east"], ["b", "2024-02-27", "2024-03-02", "west"], ["c", "2024-05-05", "", "east"],
+               ["e", "2024-07-10", "2024-07-10", "east"], ["g", "2023-12-25", "2024-02-03", "west"]]
+    apart = (
+        ("what is the average number of days from opened to closed", {"form": "agg", "aggregate": "average", "answer_type": "number", "measure": [("Opened", 0.4), ("Closed", 0.4)]},
+         {"date_apart": yes("t00")}, 'the average of the days from Opened to Closed on "Visits"', ((13.5,),)),
+        ("how many tickets took more than 5 days from opened to closed", {"form": "agg", "aggregate": "count", "answer_type": "count", "filter": [("Opened", 0.4), ("Closed", 0.4)], "comparison": ">"},
+         {"date_apart": yes("t01")}, 'the number of lines on "Visits" where Closed is more than 5 days after Opened', ((2,),)),
+    )
+    for question, wanted, kind, line, rows in apart:
+        said, listed, transport = _all_listed(question, tickets, _counting_rule(wanted, kind))
+        assert said.kinds_asked and listed.get(line) == rows and line in _late_lines(said)[:2], (question, listed.get(line), _late_lines(said)[:3])
+        assert line not in said.late_read_as and (said.kinds or line not in said.listed_read_as), (question, "a kind's form on an earlier list")
+        kinds_bodies = [body for body in transport.bodies if "kept_groups" in body["questions"]]
+        assert len(kinds_bodies) == 1 and "date_apart" in kinds_bodies[0]["questions"], question
+        plain, unread, plain_transport = _all_listed(question, tickets, _counting_rule(wanted))
+        assert line not in unread and not plain.kinds_asked and not any(" days after " in found or "the days from " in found for found in unread), (question, "listed though the kinds call read none")
+        earlier = [sent for sent, offered in _choice_bodies(transport) if not any(line in text for text in offered)]
+        assert sorted(earlier) == sorted(sent for sent, _offered in _choice_bodies(plain_transport)), (question, "the stock list or the late list moved with the kinds call")
+    # a day of any month: "how many talks have a recorded date on day 15 of any month" was 'the number of lines where
+    # recorded_date holds "15"' (Ted: 525, where 229 fall on a 15th; the generated sweep, 2026-12-23). On a 15th: a, c
+    # (at a time of day) and e; d has no date. The kinds call's day reaches the kinds reading alone: the stock list and
+    # the late list ask what they asked without it.
+    talks = [["Talk", "Recorded", "Views"], ["a", "2015-03-15", 1.0], ["b", "2015-04-02", 2.0], ["c", "2016-01-15 10:00:00", 3.0], ["d", "", 4.0],
+             ["e", "2020-02-15", 5.0], ["f", "2015-12-01", 6.0]]
+    question = "how many talks have a recorded date on day 15 of any month"
+    wanted = {"form": "agg", "aggregate": "count", "answer_type": "count", "filter": [("Recorded", 0.8)]}
+    line = 'the number of lines on "Visits" where Recorded falls on day 15 of a month'
+    said, listed, transport = _all_listed(question, talks, _counting_rule(wanted, {"month_day": yes("n15")}))
+    assert said.kinds_asked and listed.get(line) == ((3,),) and line in _late_lines(said)[:2], (listed.get(line), _late_lines(said)[:3])
+    assert line not in said.late_read_as and (said.kinds or line not in said.listed_read_as), "a kind's form on an earlier list"
+    kinds_bodies = [body for body in transport.bodies if "kept_groups" in body["questions"]]
+    assert len(kinds_bodies) == 1 and "month_day" in kinds_bodies[0]["questions"] and "date_apart" not in kinds_bodies[0]["questions"], "one date column: the day asked, the days between two not"
+    plain, unread, plain_transport = _all_listed(question, talks, _counting_rule(wanted))
+    assert line not in unread and not plain.kinds_asked and not any("day 15 of a month" in found for found in unread), "listed though the kinds call read none"
+    earlier = [sent for sent, offered in _choice_bodies(transport) if not any(line in text for text in offered)]
+    assert sorted(earlier) == sorted(sent for sent, _offered in _choice_bodies(plain_transport)), "the stock list or the late list moved with the kinds call"
+    # a change as a share of where it started: "the percent change in reviews from 2020 to 2021" was answered with the
+    # ratio of the two counts (the generated sweep, 2026-12-23: none of 4 right). Both ways round are listed, the
+    # choice deciding which the question starts from, before the ratio; with the kind read as none, no change is listed
+    question, wanted = "by what percent does spend change from non-members to members", {
+        "form": "calc", "calc_op": "ratio", "aggregate": "sum", "measure": "Spend", "answer_type": "percent", "filter": "Member", "value": [("Member = 'yes'", 0.4), ("Member = 'no'", 0.4)]}
+    values = {"value_set": the_set("Member = 'no'", "Member = 'yes'"), "value_count": lambda asked: {_option(asked, "2"): 0.9}}
+    said, listed, _ = _all_listed(question, VISITS, _counting_rule(wanted, {"change_share": yes("c00"), **values}))
+    fell = 'the change from the total of Spend on "Visits" where Member is "no" to the total of Spend on "Visits" where Member is "yes", as a share of the first'
+    rose = 'the change from the total of Spend on "Visits" where Member is "yes" to the total of Spend on "Visits" where Member is "no", as a share of the first'
+    assert listed.get(fell) == ((-0.72,),) and listed.get(rose) == ((2.5714285714285716,),), listed      # 25 without against 7 with
+    assert set(_late_lines(said)[:2]) == {fell, rose}, _late_lines(said)[:3]
+    ratio = 'the total of Spend on "Visits" where Member is "no", over the total of Spend on "Visits" where Member is "yes"'
+    assert listed.get(ratio) == ((3.5714285714285716,),), "the ratio the reading call reads stays listed"
+    _said, unread, _ = _all_listed(question, VISITS, _counting_rule(wanted, values))
+    assert ratio in unread and not any(found.endswith("as a share of the first") for found in unread), [found for found in unread if found.endswith("first")]
+    # the either's two sides read together are listed beside it, as before: the choice decides between them
+    said, listed, _ = _all_listed(cases[4][0], VISITS, _counting_rule(cases[4][1], cases[4][2]))
+    assert listed.get('the number of lines on "Visits" where Member is "yes" and Trial is "yes"') == ((1,),), listed      # Selma alone
+
+
+def test_the_kinds_call_reads_a_question_of_the_sheet_itself() -> None:
+    """"How many columns does the sheet have" and "how many columns are there in the sheet" were answered with the
+    number of lines (Heart's 12 columns read 918, Titanic's 8 read 887), and "which column has the most missing
+    values" or "which column has the most blank cells" with the column of the highest total or of the most of some text
+    (the generated sweep over DataBench's training tables, 2026-12-23: none of 47 right, and 3 of 29). The kinds call
+    asks every workbook whether the question asks about the sheet itself (sheet_itself): how many columns it has, read
+    as sheet:columns, or which of its columns holds the most blank or missing cells, read as sheet:blanks. Through the
+    whole path the kind's program is listed with its answer among the kinds list's first two, on no earlier list, and
+    not at all where the call reads none; the stock list and the late list are asked what they were asked. Negative:
+    an option no likelier than none adds nothing."""
+    from engine.program.closed import SHEET_OF, SHEET_OPTIONS, SHEET_QUESTION, kinds_record, kinds_scores
+    from engine.program.names import SHEET_BLANKS, SHEET_COLUMNS, SLOT_SHEET
+    for rows in ([["Name", "City"], ["a", "x"], ["b", "y"], ["c", "z"]], [["Name", "Amount"], ["a", 1.0], ["b", 2.0], ["c", 3.0]], VISITS):
+        asked = kinds_record("how many columns does the sheet have", _catalog(rows))[1]["sheet_itself"]
+        assert asked == {"instructions": SHEET_QUESTION, "criteria": {**SHEET_OPTIONS, NONE: "no question about the sheet's own columns"}}, "asked of every workbook"
+    assert SHEET_OF == {"s00": SHEET_COLUMNS, "s01": SHEET_BLANKS} and set(SHEET_OPTIONS) == set(SHEET_OF)
+    assert all(word in SHEET_QUESTION for word in ("how many columns", "blank", "missing", "none if it counts rows"))
+    term = round(W * (math.log(0.9) - math.log(0.05)), 4)
+    assert kinds_scores({}, {"sheet_itself": {"s00": 0.9, NONE: 0.05}}) == {coordinate(SLOT_SHEET, SHEET_COLUMNS): term} == {"sheet:columns": term}
+    assert kinds_scores({}, {"sheet_itself": {"s01": 0.9, NONE: 0.05}}) == {coordinate(SLOT_SHEET, SHEET_BLANKS): term} == {"sheet:blanks": term}
+    assert kinds_scores({}, {"sheet_itself": {"s00": 0.05, "s01": 0.04, NONE: 0.9}}) == {}
+    # Visits has six columns; of the crew's four, Age is blank on three lines (Bo's, Cy's and Ed's), Port on two, Fare on one
+    crew = [["Name", "Port", "Age", "Fare"], ["Ann", "Cork", 22.0, 7.25], ["Bo", "", None, 8.05], ["Cy", "Leeds", None, None], ["Di", "", 30.0, 9.5], ["Ed", "York", None, 6.0]]
+    yes = lambda option: (lambda question: {option: 0.9, NONE: 0.05})     # noqa: E731
+    cases = (("how many columns does the sheet have", {"form": "agg", "aggregate": "count", "answer_type": "count"}, "s00", 'the number of columns of "Visits"', ((6,),), VISITS),
+             ("which column has the most missing values", {"form": "rank", "direction": "highest", "answer_type": "name"}, "s01",
+              'which of the columns of "Visits" holds the most blank cells', (("Age", 3),), crew))
+    for question, wanted, option, line, rows, sheet in cases:
+        said, listed, transport = _all_listed(question, sheet, _counting_rule(wanted, {"sheet_itself": yes(option)}))
+        assert said.kinds_asked and listed.get(line) == rows and line in _late_lines(said)[:2], (question, _late_lines(said)[:3], listed.get(line))
+        assert line not in said.late_read_as and (said.kinds or line not in said.listed_read_as), (question, "a kind's form on an earlier list")
+        kinds_bodies = [body for body in transport.bodies if "sheet_itself" in body["questions"]]
+        assert len(kinds_bodies) == 1 and "kept_groups" in kinds_bodies[0]["questions"], (question, "one kinds call, its questions together")
+        plain, unread, plain_transport = _all_listed(question, sheet, _counting_rule(wanted))
+        assert line not in unread and not plain.kinds_asked, (question, "listed though the kinds call read none")
+        earlier = [sent for sent, offered in _choice_bodies(transport) if not any(line in text for text in offered)]
+        assert sorted(earlier) == sorted(sent for sent, _offered in _choice_bodies(plain_transport)), (question, "the stock list or the late list moved with the kinds call")
+
+
+def test_the_kinds_call_reads_a_figure_of_the_few_highest_or_lowest_numbers() -> None:
+    """"What is the total of the three highest age values" (Heart: 77 + 77 + 76) and "what do the 3 highest age values
+    add up to" (Titanic: 80 + 74 + 71) were answered with a list of the three lines, and "what is the average of the
+    five highest age values" with the average of the ages above 5 (the generated sweep over DataBench's training
+    tables, 2026-12-23: none of 10 right, each marked very likely wrong). The kinds call asks a workbook holding a
+    column of numbers whether the question asks one figure of the few highest or the few lowest numbers of a column
+    (taken_numbers): an option for each end, read as taken:highest or taken:lowest; how many is the number the question
+    states, and the figure the aggregate the reading call reads. Through the whole path the kind's program is listed
+    with its answer among the kinds list's first two, on no earlier list, and not at all where the call reads none.
+    Negative: a workbook of text alone is not asked, and an end no likelier than none adds nothing."""
+    from engine.program.closed import TAKEN_OF, TAKEN_OPTIONS, kinds_record, kinds_scores
+    from engine.program.names import HIGHEST, LOWEST, SLOT_TAKEN
+    asked = kinds_record("what is the total of the three highest spend values", _catalog(VISITS))[1]["taken_numbers"]
+    assert set(asked["criteria"]) == {*TAKEN_OF, NONE} == {"n00", "n01", NONE} and TAKEN_OF == {"n00": HIGHEST, "n01": LOWEST}
+    assert asked["instructions"] and all(asked["criteria"][option] == TAKEN_OPTIONS[option] for option in TAKEN_OF) and asked["criteria"][NONE]
+    assert "taken_numbers" not in kinds_record("the three highest names", _catalog([["Name", "City"], ["a", "x"], ["b", "y"], ["c", "z"]]))[1], "a workbook of text alone is not asked"
+    term = round(W * (math.log(0.9) - math.log(0.05)), 4)
+    assert kinds_scores({}, {"taken_numbers": {"n00": 0.9, NONE: 0.05}}) == {coordinate(SLOT_TAKEN, HIGHEST): term} == {"taken:highest": term}
+    assert kinds_scores({}, {"taken_numbers": {"n01": 0.9, NONE: 0.05}}) == {coordinate(SLOT_TAKEN, LOWEST): term} == {"taken:lowest": term}
+    assert kinds_scores({}, {"taken_numbers": {"n00": 0.05, "n01": 0.05, NONE: 0.9}}) == {}
+    # Spend holds 5 7 4 9 2 1 4: the three highest are 9 7 5, the three lowest 1 2 and the first 4 as listed (Bolt's at
+    # Mobile; the other 4 is Dune's), and the average of the two highest is 8
+    yes = lambda option: (lambda question: {option: 0.9, NONE: 0.05})     # noqa: E731
+    cases = (("what is the total of the 3 highest spend values", "sum", "3", "n00", 'the total of the 3 highest Spend on "Visits"', ((21.0,),)),
+             ("what do the 3 lowest spend values add up to", "sum", "3", "n01", 'the total of the 3 lowest Spend on "Visits"', ((7.0,),)),
+             ("what is the average of the 2 highest spend values", "avg", "2", "n00", 'the average of the 2 highest Spend on "Visits"', ((8.0,),)))
+    for question, figure, count, end, line, rows in cases:
+        wanted = {"form": "agg", "aggregate": figure, "answer_type": "number", "measure": "Spend", "stated_number": count}
+        said, listed, transport = _all_listed(question, VISITS, _counting_rule(wanted, {"taken_numbers": yes(end)}))
+        assert said.kinds_asked and listed.get(line) == rows and line in _late_lines(said)[:2], (question, _late_lines(said)[:3], listed.get(line))
+        assert line not in said.late_read_as and (said.kinds or line not in said.listed_read_as), (question, "a kind's form on an earlier list")
+        kinds_bodies = [body for body in transport.bodies if "taken_numbers" in body["questions"]]
+        assert len(kinds_bodies) == 1 and "kept_groups" in kinds_bodies[0]["questions"], (question, "one kinds call, its questions together")
+        plain, unread, plain_transport = _all_listed(question, VISITS, _counting_rule(wanted))
+        assert line not in unread and not plain.kinds_asked, (question, "listed though the kinds call read none")
+
+
+def test_the_kinds_call_reads_the_highest_groups_figure_against_the_lowests() -> None:
+    """"What is the difference between the highest and the lowest average unit price across branch values" (Supermarket:
+    1.828171) was answered 89.88, the column's own highest less its lowest, and "how far apart are the highest and lowest
+    average tmin among the season values" (Climate: 14.38727) with each season's average (the generated sweep over
+    DataBench's training tables, 2026-12-23: none of 13 right, each marked very likely wrong). The kinds call asks every
+    workbook, a count of each group's rows needing no column of numbers, whether the question sets the highest group's
+    figure against the lowest's (group_gap): an option for their difference and one for how many times one is the other,
+    read as gap:difference or gap:ratio; each group's figure is the aggregate the reading call reads, the groups the key
+    it reads. Through the whole path the kind's program is listed with its answer among the kinds list's first two, on
+    no earlier list, and not at all where the call reads none; the stock list and the late list ask what they asked
+    without it. Negative: an option no likelier than none adds nothing."""
+    from engine.program.closed import GAP_OF, GAP_OPTIONS, kinds_record, kinds_scores
+    from engine.program.names import GAP_DIFFERENCE, GAP_RATIO, SLOT_GAP
+    asked = kinds_record("what is the gap between the highest and the lowest total spend of the shops", _catalog(VISITS))[1]["group_gap"]
+    assert set(asked["criteria"]) == {*GAP_OF, NONE} == {"d00", "d01", NONE} and GAP_OF == {"d00": GAP_DIFFERENCE, "d01": GAP_RATIO}
+    assert asked["instructions"] and all(asked["criteria"][option] == GAP_OPTIONS[option] for option in GAP_OF) and asked["criteria"][NONE]
+    assert "group_gap" in kinds_record("how many more rows has the busiest city than the quietest", _catalog([["Name", "City"], ["a", "x"], ["b", "y"], ["c", "x"]]))[1], \
+        "a workbook of text alone is asked: a count of each group's rows reads no number"
+    term = round(W * (math.log(0.9) - math.log(0.05)), 4)
+    assert kinds_scores({}, {"group_gap": {"d00": 0.9, NONE: 0.05}}) == {coordinate(SLOT_GAP, GAP_DIFFERENCE): term} == {"gap:difference": term}
+    assert kinds_scores({}, {"group_gap": {"d01": 0.9, NONE: 0.05}}) == {coordinate(SLOT_GAP, GAP_RATIO): term} == {"gap:ratio": term}
+    assert kinds_scores({}, {"group_gap": {"d00": 0.05, "d01": 0.05, NONE: 0.9}}) == {}
+    # Spend by Shop: Acme's 5, 7 and 1, Bolt's 4 and 2, Crux's 9, Dune's 4: totals 13, 6, 9 and 4, averages 13/3, 3, 9
+    # and 4, lines 3, 2, 1 and 1
+    yes = lambda option: (lambda question: {option: 0.9, NONE: 0.05})     # noqa: E731
+    cases = (("what is the difference between the highest and the lowest total spend across the shops", {"aggregate": "sum", "calc_op": "difference", "measure": "Spend"}, "d00",
+              'the highest total of Spend for each Shop on "Visits", minus the lowest', ((9.0,),)),
+             ("how far apart are the highest and the lowest average spend among the shops", {"aggregate": "avg", "calc_op": "difference", "measure": "Spend"}, "d00",
+              'the highest average of Spend for each Shop on "Visits", minus the lowest', ((6.0,),)),
+             ("how many times the lowest total spend of a shop is the highest", {"aggregate": "sum", "calc_op": "ratio", "measure": "Spend"}, "d01",
+              'the highest total of Spend for each Shop on "Visits", over the lowest', ((3.25,),)),
+             ("how many more visits had the busiest shop than the quietest", {"aggregate": "count", "calc_op": "difference"}, "d00",
+              'the highest number of lines for each Shop on "Visits", minus the lowest', ((2,),)))
+    for question, read, option, line, rows in cases:
+        wanted = {"form": "calc", "answer_type": "number", "key": "Shop", **read}
+        said, listed, transport = _all_listed(question, VISITS, _counting_rule(wanted, {"group_gap": yes(option)}))
+        assert said.kinds_asked and listed.get(line) == rows and line in _late_lines(said)[:2], (question, _late_lines(said)[:3], listed.get(line))
+        assert line not in said.late_read_as and (said.kinds or line not in said.listed_read_as), (question, "a kind's form on an earlier list")
+        kinds_bodies = [body for body in transport.bodies if "group_gap" in body["questions"]]
+        assert len(kinds_bodies) == 1 and "kept_groups" in kinds_bodies[0]["questions"], (question, "one kinds call, its questions together")
+        plain, unread, plain_transport = _all_listed(question, VISITS, _counting_rule(wanted))
+        assert line not in unread and not plain.kinds_asked, (question, "listed though the kinds call read none")
+        earlier = [sent for sent, offered in _choice_bodies(transport) if not any(line in text for text in offered)]
+        assert sorted(earlier) == sorted(sent for sent, _offered in _choice_bodies(plain_transport)), (question, "the stock list or the late list moved with the kinds call")
+
+
+def test_the_kinds_call_reads_a_figure_of_the_few_rows_another_column_picks() -> None:
+    """"What is the average tmin of the 10 days with the latest fecha" (Climate: 2.17) was answered with the average of
+    tmin where fecha holds "10", and "what is the average views of the 10 talks with the latest recorded date" (Ted:
+    381,216.0) with the average of views (the generated sweep over DataBench's training tables, 2026-12-23: none of 10
+    right, each marked very likely wrong). The kinds call asks a workbook holding a table of a column of numbers beside
+    another of numbers or of days whether the question asks one figure of a column over the few rows holding another
+    column's highest or lowest values (taken_rows): an option for each end, read as taken_by:highest or
+    taken_by:lowest; how many is the number the question states, the figure the aggregate the reading call reads.
+    Through the whole path the kind's program is listed with its answer among the kinds list's first two, on no earlier
+    list, and not at all where the call reads none. Negative: a workbook of one column of numbers and text, or of text
+    alone, is not asked, and an end no likelier than none adds nothing."""
+    from engine.program.closed import TAKEN_ROWS_OF, TAKEN_ROWS_OPTIONS, kinds_record, kinds_scores
+    from engine.program.names import HIGHEST, LOWEST, SLOT_TAKEN_BY
+    asked = kinds_record("what is the average spend of the 2 most recent visits", _catalog(VISITS))[1]["taken_rows"]
+    assert set(asked["criteria"]) == {*TAKEN_ROWS_OF, NONE} == {"t00", "t01", NONE} and TAKEN_ROWS_OF == {"t00": HIGHEST, "t01": LOWEST}
+    assert asked["instructions"] and all(asked["criteria"][option] == TAKEN_ROWS_OPTIONS[option] for option in TAKEN_ROWS_OF) and asked["criteria"][NONE]
+    assert "taken_rows" not in kinds_record("the average amount of the 2 latest", _catalog([["Name", "Amount"], ["a", 1.0], ["b", 2.0], ["c", 3.0]]))[1], "one column of numbers orders no other"
+    assert "taken_rows" not in kinds_record("the three highest names", _catalog([["Name", "City"], ["a", "x"], ["b", "y"], ["c", "z"]]))[1], "a workbook of text alone is not asked"
+    assert "taken_rows" in kinds_record("the average fare of the 2 oldest", _catalog([["Name", "Age", "Fare"], ["a", 30.0, 7.5], ["b", 41.0, 12.0], ["c", 19.0, 8.0]]))[1], "two columns of numbers: either orders the other"
+    term = round(W * (math.log(0.9) - math.log(0.05)), 4)
+    assert kinds_scores({}, {"taken_rows": {"t00": 0.9, NONE: 0.05}}) == {coordinate(SLOT_TAKEN_BY, HIGHEST): term} == {"taken_by:highest": term}
+    assert kinds_scores({}, {"taken_rows": {"t01": 0.9, NONE: 0.05}}) == {coordinate(SLOT_TAKEN_BY, LOWEST): term} == {"taken_by:lowest": term}
+    assert kinds_scores({}, {"taken_rows": {"t00": 0.05, "t01": 0.05, NONE: 0.9}}) == {}
+    # Spend by Day: Jan 5 5, Jan 6 7, Jan 12 4, Jan 7 9, Jan 13 2, Jan 19 1, Jan 8 4: the two latest days' are 1 and 2,
+    # the three latest's 1 2 4, the two earliest's 5 and 7
+    yes = lambda option: (lambda question: {option: 0.9, NONE: 0.05})     # noqa: E731
+    cases = (("what is the average spend of the 2 visits with the latest day", "avg", "2", "t00", 'the average of Spend of the 2 lines with the latest Day on "Visits"', ((1.5,),)),
+             ("what is the total spend of the 3 most recent visits by day", "sum", "3", "t00", 'the total of Spend of the 3 lines with the latest Day on "Visits"', ((7.0,),)),
+             ("what is the average spend of the 2 earliest visits by day", "avg", "2", "t01", 'the average of Spend of the 2 lines with the earliest Day on "Visits"', ((6.0,),)))
+    for question, figure, count, end, line, rows in cases:
+        wanted = {"form": "agg", "aggregate": figure, "answer_type": "number", "measure": "Spend", "stated_number": count}
+        said, listed, transport = _all_listed(question, VISITS, _counting_rule(wanted, {"taken_rows": yes(end)}))
+        assert said.kinds_asked and listed.get(line) == rows and line in _late_lines(said)[:2], (question, _late_lines(said)[:3], listed.get(line))
+        assert line not in said.late_read_as and (said.kinds or line not in said.listed_read_as), (question, "a kind's form on an earlier list")
+        kinds_bodies = [body for body in transport.bodies if "taken_rows" in body["questions"]]
+        assert len(kinds_bodies) == 1 and "taken_numbers" in kinds_bodies[0]["questions"], (question, "one kinds call, its questions together")
+        plain, unread, plain_transport = _all_listed(question, VISITS, _counting_rule(wanted))
+        assert line not in unread and not plain.kinds_asked, (question, "listed though the kinds call read none")
+# Submissions as DataBench writes a timestamp (regress/eval_sets.py): the hours 5 6 9 16 17 20 23 9
+SUBMISSIONS = [["Name", "Submitted At", "Score"],
+               ["Ann", "2023-01-07 05:59:00+00:00", 1.0], ["Bo", "2023-01-07 06:00:00+00:00", 2.0], ["Cy", "2023-01-08 09:15:00+00:00", 3.0],
+               ["Di", "2023-01-08 16:59:59+00:00", 4.0], ["Ed", "2023-01-09 17:00:00+00:00", 5.0], ["Flo", "2023-01-09 20:00:00+00:00", 6.0],
+               ["Gus", "2023-01-10 23:30:00+00:00", 7.0], ["Kim", "2023-01-12 09:45:00+00:00", 11.0]]
+
+
+def test_the_kinds_call_reads_the_time_of_day() -> None:
+    """"How many respondents have a submitted at before 6 am", "... after 8 pm", "... between 9 am and 5 pm" and "which
+    hour of the day has the most respondents by submitted at" were answered by a count of every line or of a day's
+    (the generated sweep over DataBench's training tables, 2026-12-23: 2 of 25 right, the rest warned). Three fields
+    of the kinds call, asked only of a workbook holding a column of days whose cells write a time of day: the hour a
+    part of the day starts at and the hour it ends before, each an option per whole hour of the 24-hour clock (the
+    question's "8 pm" or "noon" the model's to read, no word of it read by the engine), and the hours of the day as
+    the groups. Each hour read likelier than none joins the reading as hour_from:<hour>, hour_before:<hour> or
+    grain:hour; through the whole path each question's form is listed first or second on the kinds list with its
+    answer. Negative: a workbook of bare days, of times with no day or of no day is asked none of the three, a kind
+    no likelier than none adds nothing, and with the three read as none no part of the day and no hour is listed and
+    the stock and late choices are asked the bodies they were."""
+    from engine.program.closed import HOUR_BEFORE_OF, HOUR_BEFORE_OPTIONS, HOUR_FROM_OF, HOUR_FROM_OPTIONS, KINDS, kinds_record, kinds_scores
+    from engine.program.names import GRAIN_HOUR, SLOT_GRAIN, SLOT_HOUR_BEFORE, SLOT_HOUR_FROM
+    timed = {"hours_from", "hours_before", "hour_groups"}
+    state, questions = kinds_record("how many respondents have a submitted at before 6 am", _catalog(SUBMISSIONS))
+    assert state == {"question": "how many respondents have a submitted at before 6 am"} and timed <= set(questions)
+    for rows in (VISITS, PEOPLE, ROWS):     # bare days; times of no day; no day
+        assert not timed & set(kinds_record("how many visits before 6 am", _catalog(rows))[1]), rows[0]
+    assert HOUR_FROM_OF == {f"f{hour:02d}": hour for hour in range(24)} and HOUR_BEFORE_OF == {f"b{hour:02d}": hour for hour in range(1, 25)}
+    assert set(questions["hours_from"]["criteria"]) == {*HOUR_FROM_OF, NONE} and set(questions["hours_before"]["criteria"]) == {*HOUR_BEFORE_OF, NONE}
+    assert set(questions["hour_groups"]["criteria"]) == {"h00", NONE} and all(questions[field]["instructions"] for field in timed)
+    assert HOUR_FROM_OPTIONS["f20"] == "20:00, 8 pm" and HOUR_FROM_OPTIONS["f12"] == "12:00, 12 pm, noon" and HOUR_FROM_OPTIONS["f00"] == "0:00, midnight at the start of the day"
+    assert HOUR_BEFORE_OPTIONS["b06"] == "6:00, 6 am" and HOUR_BEFORE_OPTIONS["b24"] == "24:00, midnight at the end of the day" and HOUR_BEFORE_OPTIONS["b13"] == "13:00, 1 pm"
+    fields = [field for field, _slot, _read in KINDS]
+    assert fields[fields.index("hours_from"):fields.index("hours_from") + 3] == ["hours_from", "hours_before", "hour_groups"]
+    term = round(W * (math.log(0.9) - math.log(0.05)), 4)
+    assert kinds_scores({}, {"hours_from": {"f20": 0.9, NONE: 0.05}}) == {coordinate(SLOT_HOUR_FROM, 20): term} == {"hour_from:20": term}
+    assert kinds_scores({}, {"hours_before": {"b06": 0.9, NONE: 0.05}}) == {coordinate(SLOT_HOUR_BEFORE, 6): term} == {"hour_before:6": term}
+    assert kinds_scores({}, {"hour_groups": {"h00": 0.9, NONE: 0.05}}) == {coordinate(SLOT_GRAIN, GRAIN_HOUR): term} == {"grain:hour": term}
+    assert kinds_scores({}, {"hours_from": {"f09": 0.9, NONE: 0.05}, "hours_before": {"b17": 0.9, NONE: 0.05}}) == {"hour_from:9": term, "hour_before:17": term}
+    assert kinds_scores({}, {"hours_from": {"f20": 0.05, NONE: 0.9}, "hours_before": {"b06": 0.3, NONE: 0.7}, "hour_groups": {"h00": 0.5, NONE: 0.5}}) == {}
+    # through the whole path, each listed among the kinds list's first two with its answer where the call reads it
+    yes = lambda option: (lambda question: {option: 0.9, NONE: 0.05})     # noqa: E731
+    counted = {"form": "agg", "aggregate": "count", "answer_type": "count", "filter": "Submitted At"}
+    cases = (
+        ("how many respondents have a submitted at before 6 am", counted, {"hours_before": yes("b06")},
+         'the number of lines on "Visits" where the time of Submitted At is before 6:00', ((1,),)),      # Ann's 5:59
+        ("how many respondents have a submitted at between 9 am and 5 pm", counted, {"hours_from": yes("f09"), "hours_before": yes("b17")},
+         'the number of lines on "Visits" where the time of Submitted At is from 9:00 up to 17:00', ((3,),)),      # Cy, Di's 16:59, Kim; not Ed's 17:00
+        ("how many respondents have a submitted at after 8 pm", counted, {"hours_from": yes("f20")},
+         'the number of lines on "Visits" where the time of Submitted At is from 20:00 on', ((2,),)),      # Flo, Gus
+        ("which hour of the day has the most respondents by submitted at",
+         {"form": "rank", "entity": "group", "direction": "highest", "aggregate": "count", "key": "Submitted At", "answer_type": "number"},
+         {"hour_groups": yes("h00")}, 'the hour of the day of Submitted At with the most lines on "Visits"', ((9, 2),)),      # Cy's and Kim's
+    )
+    for question, wanted, kind, line, rows in cases:
+        said, listed, transport = _all_listed(question, SUBMISSIONS, _counting_rule(wanted, kind))
+        assert said.kinds_asked and listed.get(line) == rows and line in _late_lines(said)[:2], (question, _late_lines(said)[:3], listed.get(line))
+        assert line not in said.late_read_as and (said.kinds or line not in said.listed_read_as), (question, "a kind's form on an earlier list")
+        kinds_bodies = [body for body in transport.bodies if "kept_groups" in body["questions"]]
+        assert len(kinds_bodies) == 1 and timed <= set(kinds_bodies[0]["questions"]), question
+        plain, unread, plain_transport = _all_listed(question, SUBMISSIONS, _counting_rule(wanted))
+        assert line not in unread and not plain.kinds_asked, (question, "listed though the kinds call read none")
+        assert not any(" the time of " in found or "hour of the day" in found for found in unread), (question, unread)
+        earlier = [sent for sent, offered in _choice_bodies(transport) if not any(line in text for text in offered)]
+        assert sorted(earlier) == sorted(sent for sent, _offered in _choice_bodies(plain_transport)), (question, "the stock list or the late list moved with the kinds call")
+POSTINGS = [["Title", "Languages", "Openings"],
+            ["Senior Analyst", "['en', 'es', 'fr']", 10.0], ["Associate Analyst", "['en']", 20.0], ["Analyst and Associate lead", "['es', 'en']", 30.0],
+            ["Associate", "[]", 40.0], ["Clerk", "['fr']", 50.0], ["Data analyst, associate level", "['en', 'fr']", 70.0], ["Engineer", "['es']", 80.0]]
+
+
+def test_the_kinds_call_reads_two_parts_of_one_column_and_a_lists_number_of_items() -> None:
+    """The generated sweep over DataBench's training tables (2026-12-23): "how many job postings have a job title
+    containing both analyst and associate" counted the titles holding "analyst" (7 hold both), "how many talks list
+    both en and es in available lang" (3,915) and "how many talks have en but not es among their available lang" (90)
+    were read by one of the two parts, "how many posts list test 1 without test 2 in test" was served 0 for 420, "how
+    many talks have more than one item in available lang" (3,981) read no list's number of items, and "how many
+    articles have nothing in keywords" (5,951 cells written "[]") counted the blank cells. The kinds call asks two
+    fields more: two parts of one column's cells, both held or one without the other (both_parts, of a workbook
+    holding a column of text or of lists), and a list's number of items (list_size, of one holding a column of lists),
+    each joining the reading as its coordinate (both:and, both:without; length:words, the unit Words counts a list's
+    items in). Through the whole path each form is listed with its answer among the kinds list's first where the call
+    reads it, on no earlier list, and nowhere where it reads none; an empty list is listed beside the blank cell where
+    the reading reads the list column blank. Negative: a workbook of numbers alone is asked neither field, one of text
+    alone no list's size, and a field no likelier than none adds nothing."""
+    from engine.program.closed import BOTH_OF, BOTH_OPTIONS, KINDS, LIST_OPTIONS, kinds_record, kinds_scores
+    from engine.program.names import BOTH_AND, BOTH_WITHOUT, LENGTH_CHARACTERS, LENGTH_WORDS, SLOT_BOTH, SLOT_LENGTH
+    _, questions = kinds_record("how many postings list both en and es", _catalog(POSTINGS))
+    assert {"both_parts", "list_size", "text_length", "either_rows"} <= set(questions), sorted(questions)
+    assert questions["both_parts"]["criteria"] == {**BOTH_OPTIONS, NONE: "no two parts of one column's cells"} and set(BOTH_OPTIONS) == {"b00", "b01"}
+    assert questions["list_size"]["criteria"] == {**LIST_OPTIONS, NONE: "no count of a list's items"} and set(LIST_OPTIONS) == {"i00"}
+    assert "either one of the two is enough" in questions["both_parts"]["instructions"] and "two different columns" in questions["both_parts"]["instructions"]
+    assert BOTH_OF == {"b00": BOTH_AND, "b01": BOTH_WITHOUT} and ("both_parts", SLOT_BOTH, BOTH_OF) in KINDS and ("list_size", SLOT_LENGTH, {"i00": LENGTH_WORDS}) in KINDS
+    texts = kinds_record("how many cities hold both a and e", _catalog(VISITS))[1]
+    assert "both_parts" in texts and "list_size" not in texts, "a workbook of text holds no list to count the items of"
+    numbers = kinds_record("how many hold both", _catalog([["Amount", "Price"], [1.0, 2.0], [3.0, 4.0], [5.0, 6.0]]))[1]
+    assert "both_parts" not in numbers and "list_size" not in numbers, "a workbook of numbers alone is asked neither: its body is the one it was"
+    term = round(W * (math.log(0.9) - math.log(0.05)), 4)
+    assert kinds_scores({}, {"both_parts": {"b00": 0.9, NONE: 0.05}}) == {coordinate(SLOT_BOTH, BOTH_AND): term} == {"both:and": term}
+    assert kinds_scores({}, {"both_parts": {"b01": 0.9, NONE: 0.05}}) == {coordinate(SLOT_BOTH, BOTH_WITHOUT): term} == {"both:without": term}
+    assert kinds_scores({}, {"list_size": {"i00": 0.9, NONE: 0.05}}) == {coordinate(SLOT_LENGTH, LENGTH_WORDS): term} == {"length:words": term}
+    # a list's items and a text's words are one unit: it joins at the likelier of the two fields that read it
+    held = kinds_scores({}, {"list_size": {"i00": 0.5, NONE: 0.1}, "text_length": {"l00": 0.9, "l01": 0.2, NONE: 0.1}})
+    assert held == {coordinate(SLOT_LENGTH, LENGTH_CHARACTERS): round(W * (math.log(0.9) - math.log(0.1)), 4), coordinate(SLOT_LENGTH, LENGTH_WORDS): round(W * (math.log(0.5) - math.log(0.1)), 4)}, held
+    assert kinds_scores({"x": 1.0}, {"both_parts": {"b00": 0.05, "b01": 0.05, NONE: 0.9}, "list_size": {"i00": 0.1, NONE: 0.8}}) == {"x": 1.0}
+
+    # through the whole path
+    yes = lambda option: (lambda question: {option: 0.9, NONE: 0.05})     # noqa: E731
+    contains = lambda *spans: {"text_part": yes("p02"),     # noqa: E731
+                               "part_text": lambda question: {**{key: 0.9 for key, span in question["criteria"].items() if span in spans}, NONE: 0.05}}
+    counted = {"form": "agg", "aggregate": "count", "answer_type": "count"}
+    cases = (
+        ("how many postings list both en and es in languages", {**counted, "filter": "Languages"}, {"both_parts": yes("b00"), **contains("en", "es")},
+         ('the number of lines on "Postings" where Languages holds "en" and holds "es"',), ((2,),)),      # ['en', 'es', 'fr'] and ['es', 'en']
+        ("how many postings have a title containing both analyst and associate", {**counted, "filter": "Title"}, {"both_parts": yes("b00"), **contains("analyst", "associate")},
+         ('the number of lines on "Postings" where Title holds "analyst" and holds "associate"',), ((3,),)),
+        # which of the two is left out the reading does not say: both orders stand first, and the choice reads which
+        ("how many postings have en but not es in languages", {**counted, "filter": "Languages", "comparison": "!="}, {"both_parts": yes("b01"), **contains("en", "es")},
+         ('the number of lines on "Postings" where Languages holds "en" and does not hold "es"', 'the number of lines on "Postings" where Languages holds "es" and does not hold "en"'),
+         ((2,),)),      # ['en'] and ['en', 'fr']; ['es'] the other way round
+        # "one" is the number the stated-number question reads of a word
+        ("how many postings have more than one item in languages", {**counted, "filter": "Languages", "comparison": ">"},
+         {"list_size": yes("i00"), "stated_number": lambda question: {next(option for option, text in question["criteria"].items() if text == "1"): 0.9, NONE: 0.05}},
+         ('the number of lines on "Postings" where the number of items of Languages is above 1',), ((3,),)),      # three items, two, two
+    )
+    for question, wanted, kind, lines, rows in cases:
+        said, listed, transport = _all_listed(question, POSTINGS, _counting_rule(wanted, kind), name="Postings")
+        # the part call reads "en" of the titles too ("Senior", "Engineer"): a program holding that part as well may stand first
+        assert said.kinds_asked and listed.get(lines[0]) == rows and set(lines) <= set(_late_lines(said)[:len(lines) + 1]), (question, _late_lines(said)[:4])
+        assert not any(line in said.late_read_as or (not said.kinds and line in said.listed_read_as) for line in lines), (question, "a kind's form on an earlier list")
+        unkinded = {name: answered for name, answered in kind.items() if name not in ("both_parts", "list_size")}
+        plain, unread, plain_transport = _all_listed(question, POSTINGS, _counting_rule(wanted, unkinded), name="Postings")
+        assert not any(line in unread for line in lines), (question, "listed though the kinds call read none")
+        # the stock choice and the late one are asked as they are with the kinds read as none (where a negation is read,
+        # the kinds list is asked then too, of the part not held alone)
+        earlier, plain_bodies = [sent for sent, offered in _choice_bodies(transport) if not any(line in text for line in lines for text in offered)], [sent for sent, _ in _choice_bodies(plain_transport)]
+        assert set(earlier) <= set(plain_bodies) and len(earlier) == len(plain_bodies) - plain.kinds_asked == 1 + said.late_asked, (question, "the stock list or the late list moved with the kinds call")
+    said, listed, _ = _all_listed(cases[2][0], POSTINGS, _counting_rule(cases[2][1], cases[2][2]), name="Postings")
+    assert listed.get(cases[2][3][1]) == ((1,),), "['es'] alone holds es without en"
+    # an empty list: where the reading reads the list column blank, the lines whose list has no item stand beside the
+    # blank cells, which are none here (a cell written "[]" is filled)
+    question, wanted = "how many postings have nothing in languages", {**counted, "filter": "Languages", "blank": "blank"}
+    said, listed, _ = _all_listed(question, POSTINGS, _counting_rule(wanted, {"list_size": yes("i00")}), name="Postings")
+    empty = 'the number of lines on "Postings" where the number of items of Languages is equal to 0'
+    assert listed.get(empty) == ((1,),) and empty in _late_lines(said)[:2], (_late_lines(said)[:4], listed.get(empty))
+    assert empty not in said.late_read_as and (said.kinds or empty not in said.listed_read_as), "a form of the kinds list"
+    assert listed.get('the number of lines on "Postings" where Languages is blank') == ((0,),), "the blank cell the earlier lists read stays beside it, and counts none"
+def test_the_kinds_call_reads_a_bound_that_is_a_multiple_or_standard_deviations_of_a_figure() -> None:
+    """The generated sweep over DataBench's training tables (2026-12-23: 1 of 20 right): "how many passengers have an
+    age more than twice the average" and "how many patients have an age more than two standard deviations above the
+    average" were answered with every line, "how many patients have an age of at least half the highest age" with
+    'Age is at least 0.5', and "for how many passengers is the age at least double the fare" with 'Age is at least
+    Fare'; "how many patients have an age within 10% of the average" with 'Age is at least 0.1'. The kinds call asks
+    three more questions of a workbook holding a column of numbers: the plain multiple of a figure a bound is (a half,
+    one and a half, double, three, four, five or ten times), the standard deviations a bound lies from the column's
+    average (1, 2 or 3), each option read as its number under its slot, and whether a number lies within a percent of
+    the average (the percent a number the reading states). Through the
+    whole path each form is listed with its answer where the call reads it, on no earlier list, and nowhere where it
+    reads none. Negative: of a workbook of text alone neither is asked, and a kind no likelier than none adds nothing."""
+    from engine.program.closed import DEVIATIONS_OF, DEVIATIONS_OPTIONS, MULTIPLE_OF, MULTIPLE_OPTIONS, kinds_record, kinds_scores
+    from engine.program.names import DEVIATION_COUNTS, MULTIPLES, SLOT_DEVIATIONS, SLOT_MULTIPLE
+    questions = kinds_record("how many shops spent more than twice the average", _catalog([["Name", "Amount"], ["a", 1.0], ["b", 2.0], ["c", 3.0]]))[1]
+    assert set(questions["bound_multiple"]["criteria"]) == {*MULTIPLE_OF, NONE} and tuple(MULTIPLE_OF.values()) == MULTIPLES == (0.5, 1.5, 2, 3, 4, 5, 10)
+    assert set(questions["bound_deviations"]["criteria"]) == {*DEVIATIONS_OF, NONE} and tuple(DEVIATIONS_OF.values()) == DEVIATION_COUNTS == (1, 2, 3)
+    assert MULTIPLE_OPTIONS["m00"] == "half the figure: 0.5 times it" and MULTIPLE_OPTIONS["m02"] == "twice the figure: double it, 2 times it" and MULTIPLE_OPTIONS["m06"] == "ten times the figure"
+    assert DEVIATIONS_OPTIONS["s01"] == "1 standard deviation above or below the column's average" and DEVIATIONS_OPTIONS["s02"] == "2 standard deviations above or below the column's average"
+    assert all(questions[field]["instructions"] and NONE in questions[field]["criteria"] for field in ("bound_multiple", "bound_deviations"))
+    unnumbered = kinds_record("which names are more than twice as long", _catalog([["Name", "City"], ["a", "x"], ["b", "y"], ["c", "z"]]))[1]
+    assert "bound_multiple" not in unnumbered and "bound_deviations" not in unnumbered
+    term = round(W * (math.log(0.9) - math.log(0.05)), 4)
+    assert kinds_scores({}, {"bound_multiple": {"m02": 0.9, NONE: 0.05}}) == {coordinate(SLOT_MULTIPLE, 2): term} == {"multiple:2": term}
+    assert kinds_scores({}, {"bound_multiple": {"m00": 0.9, NONE: 0.05}}) == {"multiple:0.5": term} and kinds_scores({}, {"bound_multiple": {"m01": 0.9, NONE: 0.05}}) == {"multiple:1.5": term}
+    assert kinds_scores({}, {"bound_deviations": {"s02": 0.9, NONE: 0.05}}) == {coordinate(SLOT_DEVIATIONS, 2): term} == {"deviations:2": term}
+    assert kinds_scores({}, {"bound_multiple": {"m02": 0.05, NONE: 0.9}, "bound_deviations": {"s02": 0.05, NONE: 0.9}}) == {}
+    # within a percent of the average: one option, the percent being a number the reading states
+    assert set(questions["bound_within"]["criteria"]) == {"p00", NONE} and "bound_within" not in unnumbered
+    assert kinds_scores({}, {"bound_within": {"p00": 0.9, NONE: 0.05}}) == {"within:share": term} and kinds_scores({}, {"bound_within": {"p00": 0.05, NONE: 0.9}}) == {}
+    # through the whole path, each form among the kinds list's first two where the call reads it, on no earlier list
+    yes = lambda option: (lambda question: {option: 0.9, NONE: 0.05})     # noqa: E731
+    cases = (
+        # Spend's numbers are 1 2 4 4 5 7 9: half the highest is 4.5, which the 5, the 7 and the 9 are at least
+        ("how many visits spent at least half the highest spend", {"form": "agg", "aggregate": "count", "answer_type": "count", "filter": "Spend", "comparison": ">="},
+         {"own_figure": yes("o02"), "bound_multiple": yes("m00")}, 'the number of lines on "Visits" where Spend is at least 0.5 times the highest of Spend', ((3,),), VISITS),
+        # their average is 32/7 and their deviation 2.76: one deviation above the average is 7.33, which the 9 alone is above
+        ("how many visits spent more than one standard deviation above the average", {"form": "agg", "aggregate": "count", "answer_type": "count", "filter": "Spend", "comparison": ">"},
+         {"own_figure": yes("o00"), "bound_deviations": yes("s01")}, 'the number of lines on "Visits" where Spend is above the average of Spend plus 1 standard deviation', ((1,),), VISITS),
+        # four times the ages are 260 244 208 236 200 280 196 240: Cy's 300, Di's 260, Gus's 500 and Al's 240 are at least them
+        ("how many people have a score at least four times their age", {"form": "agg", "aggregate": "count", "answer_type": "count", "filter": [("Score", 0.4), ("Age", 0.4)], "comparison": ">="},
+         {"bound_multiple": yes("m04")}, 'the number of lines on "Visits" where Score is at least 4 times Age', ((4,),), PEOPLE),
+        # within 20% of 32/7 is from 3.66 to 5.49: the two 4s and the 5
+        ("how many visits spent within 20% of the average", {"form": "agg", "aggregate": "count", "answer_type": "count", "filter": "Spend"},
+         {"own_figure": yes("o00"), "bound_within": yes("p00")}, 'the number of lines on "Visits" where Spend is within 20% of the average of Spend', ((3,),), VISITS),
+    )
+    for question, wanted, kind, line, rows, sheet in cases:
+        said, listed, transport = _all_listed(question, sheet, _counting_rule(wanted, kind))
+        assert said.kinds_asked and listed.get(line) == rows and line in _late_lines(said)[:2], (question, _late_lines(said)[:3])
+        assert line not in said.late_read_as and (said.kinds or line not in said.listed_read_as), (question, "a kind's form on an earlier list")
+        kinds_bodies = [body for body in transport.bodies if "kept_groups" in body["questions"]]
+        assert len(kinds_bodies) == 1 and {"bound_multiple", "bound_deviations", "bound_within"} <= set(kinds_bodies[0]["questions"]), question
+        plain, unread, plain_transport = _all_listed(question, sheet, _counting_rule(wanted))
+        assert line not in unread and not plain.kinds_asked, (question, "listed though the kinds call read none")
+        earlier = [sent for sent, offered in _choice_bodies(transport) if not any(line in text for text in offered)]
+        assert sorted(earlier) == sorted(sent for sent, _offered in _choice_bodies(plain_transport)), (question, "the stock list or the late list moved with the kinds call")
+    # with the figure read and no multiple, the figure itself is listed and no multiple of it
+    _said, listed, _ = _all_listed(cases[0][0], VISITS, _counting_rule(cases[0][1], {"own_figure": yes("o02")}))
+    assert cases[0][3] not in listed and listed.get('the number of lines on "Visits" where Spend is equal to the highest of Spend') == ((1,),), list(listed)[:5]
+
+
 # --------------------------------------------------------------------------------------------------------- the path
 def test_answer_reads_decodes_and_chooses_through_its_calls() -> None:
-    """The reading call (and the value-set call), the said, order and tie calls beside them (the order call's four questions:
-    the first or last lines, a run, a median or standard deviation, a range between two numbers), then the choice call."""
+    """The reading call (and the value-set call), the said, order, tie and kinds calls beside them (the order call's four
+    questions: the first or last lines, a run, a median or standard deviation, a range between two numbers), then the
+    choice call."""
     _use_fake_reader()
     prepared = _with_transport(FakeTransport(lambda *a: {}), lambda: prepare(_workbook()))
     question = "total amount for East"
@@ -1600,7 +2433,9 @@ def test_answer_reads_decodes_and_chooses_through_its_calls() -> None:
     names = [list(body["questions"]) for body in transport.bodies]
     assert names[-1] == ["reading"] and ["said_above", "said_below"] in names and ["answer_places", "answer_unit", "figure_ratio", "figure_sign", "figure_size", "line_order", "line_run", "number_magnitude", "number_range", "rank_place", "series_figure"] in names and ["tie_rule"] in names and any("value" in called for called in names), names
     assert ["part_text", "text_part"] in names and ["weekday"] in names, "the part call and, on a workbook holding days, the weekday call"
-    assert len(names) in (7, 8), names
+    assert ["both_parts", "bound_deviations", "bound_multiple", "bound_within", "change_share", "column_pairs", "column_product", "column_relation", "date_extent", "either_rows", "group_average", "group_gap", "kept_groups", "month_day", "own_figure", "percentile_level", "place_held", "sheet_itself", "taken_numbers", "taken_rows", "text_length",
+            "week_groups"] in names, "the kinds call, its three questions of days on a workbook holding days and its two of numbers on one holding two columns of them"
+    assert len(names) in (8, 9), names
     assert said.listed_rows and said.probabilities is not None and len(said.probabilities) == min(len(said.listed_rows), CHOOSE_K) + 1
     assert said.listed_answers == tuple(answer_key(rows) for rows in said.listed_rows)
     expected = choose_answer(said.probabilities, said.listed_answers)
@@ -2326,10 +3161,14 @@ TESTS = [
     test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_fresh_grader_reads_a_month_alone_in_the_year_the_question_fixes, test_the_fresh_grader_names_months_in_english_wherever_it_runs, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_columns_value_that_stands_for_its_others_is_read_once_at_the_workbooks_loading, test_a_line_of_rates_headed_by_its_own_column_is_asked_and_set_apart, test_every_column_is_asked_its_groups_and_one_request_once, test_a_stated_summary_leaves_the_reading_request_of_a_question_naming_another_value_as_it_was, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_the_order_call_reads_an_order_stated_for_ties, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_a_question_naming_five_values_reads_them_as_one_set, test_choice_record_lists_each_candidate_with_its_answer_and_none,
     test_the_request_body_is_sorted_and_hashable, test_one_comparison_word_reads_two_numbers_as_two_bounds, test_a_decided_stock_answer_is_unmoved_by_late_evidence,
-    test_a_late_answer_is_taken_only_after_an_undecided_stock_choice, test_a_number_that_looks_like_a_year_is_an_amount_where_the_question_compares_with_it,
-    test_a_number_with_an_s_glued_on_is_the_ten_numbers_it_begins,
+    test_a_late_answer_is_taken_only_after_an_undecided_stock_choice, test_the_likelier_of_two_decided_answers_is_served,
+    test_a_kinds_answer_is_taken_only_where_neither_earlier_choice_decided,
+    test_a_number_that_looks_like_a_year_is_an_amount_where_the_question_compares_with_it,
+    test_a_number_with_an_s_glued_on_is_the_ten_numbers_it_begins, test_a_number_with_a_minus_sign_is_read_below_zero,
          test_a_time_by_the_twelve_hour_clock_is_the_time_a_cell_writes, test_days_of_the_week_are_a_period_of_any_week,
-         test_a_part_of_a_text_is_a_condition_the_question_states,
+         test_a_part_of_a_text_is_a_condition_the_question_states, test_the_kinds_call_reads_the_kinds_of_question_the_language_had_no_form_for,
+         test_the_kinds_call_reads_the_time_of_day,
+         test_the_kinds_call_reads_a_bound_that_is_a_multiple_or_standard_deviations_of_a_figure,
          test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
     test_said_words_join_the_reading_only_above_none, test_a_contained_word_reads_the_apis_term_for_it, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_engine_alone,
     test_a_failed_call_reaches_the_caller,
@@ -2338,6 +3177,11 @@ TESTS = [
     test_the_dev_replay_runs_from_a_clean_clone,
     test_a_questions_encoding_runs_before_a_background_encoding, test_a_question_waiting_on_texts_in_flight_raises_their_job,
     test_a_texts_vector_is_computed_at_one_shape_whatever_is_read_beside_it,
+    test_the_kinds_call_reads_a_figure_of_the_few_highest_or_lowest_numbers,
+    test_the_kinds_call_reads_two_parts_of_one_column_and_a_lists_number_of_items,
+    test_the_kinds_call_reads_the_highest_groups_figure_against_the_lowests,
+    test_the_kinds_call_reads_a_figure_of_the_few_rows_another_column_picks,
+    test_the_kinds_call_reads_a_question_of_the_sheet_itself,
 ]
 
 if __name__ == "__main__":

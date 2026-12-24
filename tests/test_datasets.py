@@ -308,9 +308,23 @@ def _number(cell):
 
 
 _AGGREGATE = re.compile(r"(?P<function>SUM|AVERAGE|MIN|MAX|COUNT|MEDIAN|STDEV)\((?P<distinct>DISTINCT )?(?P<column>.+)\)")
+# a figure of two arguments, headed as a spreadsheet writes it (engine/deterministic/service.py _formulas): a
+# percentile's column and how far up its numbers it stands ("PERCENTILE(Score, 0.9)" is the 90th), a correlation's two
+# columns ("CORREL(Score, Bonus)")
+_PAIRED = re.compile(r"(?P<function>PERCENTILE|CORREL)\((?P<arguments>.+)\)")
+_LEVEL = re.compile(r"0\.\d+")
 # a key a grouping computes from a date column, headed in words (engine/deterministic/service.py DATE_KEYS): "orders
-# per month" by "month of order_date" ('2026-08'), "year of order_date" (2026), "calendar month of order_date" (8)
-_DATE_PART = re.compile(r"(?P<part>calendar month|month|year) of (?P<column>.+)")
+# per month" by "month of order_date" ('2026-08'), "year of order_date" (2026), "calendar month of order_date" (8),
+# "day of the week of order_date" (the day's name, which its sheets show; in order Monday to Sunday)
+_DATE_PART = re.compile(r"(?P<part>calendar month|month|year|day of the week|hour of the day) of (?P<column>.+)")
+# an ISO day with a time of day after it, a zone in marks and digits at most ("2023-01-09 18:00:35+00:00"): the
+# contract's own reading, apart from the engine's (engine/program/semantics.py cell_time)
+_TIMED_DAY = re.compile(r"(?P<day>\d{4}-\d{2}-\d{2})[T ](?P<hour>\d{1,2}):\d{2}(?::\d{2}(?:[.,]\d+)?)?(?:[Zz]|[+-]\d{1,2}(?::?\d{2})?)?")
+_DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")     # the contract's own, by date.weekday()
+# a figure counted from a text column's cells, headed in words (engine/tables.py StoreNames.column): "the average length
+# of a name" totals "number of characters of Name", which no sheet shows as a column of its own; the contract counts it
+# from the column the sheet does show (2026-12-23: a total of lengths was a figure it could not name)
+_LENGTH = re.compile(r"number of (?P<unit>characters|words) of (?P<column>.+)")
 _ATOM = re.compile(r"(?P<column>.+?) (?:(?P<empty>is (?:not )?empty)|(?P<reading>is (?:not )?a (?:number|date))"
                    r"|(?P<op><=|>=|!=|<>|=|<|>) (?P<value>'(?:[^']|'')*'|-?\d+(?:\.\d+)?))")
 _GROUPED = re.compile(r"[-+]?\d{1,3}(?:,\d{3})+(?:\.\d*)?")
@@ -388,26 +402,48 @@ class RequestTruth:
 
 
 def _date_part(part, cell):
-    """A date cell's month ('2026-01'), year (2026) or calendar month (1), as the engine's DatePart reads an ISO day
-    (``part`` as _DATE_PART reads a header): None for a blank, UNKNOWN for a cell the contract reads no ISO day in."""
+    """A date cell's month ('2026-01'), year (2026), calendar month (1) or day of the week ('Monday'), as the engine's
+    DatePart reads an ISO day and its sheets show it (``part`` as _DATE_PART reads a header): None for a blank, UNKNOWN
+    for a cell the contract reads no ISO day in. Its hour of the day (0 to 23) where the cell shows a time after its
+    day, UNKNOWN where it shows none (a sheet prints a date as its day)."""
     text = "" if cell is None else str(cell).strip()
     if not text:
         return None
+    if part == "hour of the day":
+        timed = _TIMED_DAY.fullmatch(text)
+        return Decimal(int(timed.group("hour"))) if timed is not None else UNKNOWN
     try:
         day = date.fromisoformat(text[:10])
     except ValueError:
         return UNKNOWN
     if part == "month":
         return f"{day.year:04d}-{day.month:02d}"
+    if part == "day of the week":
+        return _DAYS[day.weekday()]
     return Decimal(day.year if part == "year" else day.month)
 
 
 def _cell(cell):
-    """A cell as two sheets showing one value agree on it: blank as None, a figure as its Decimal, text as written."""
+    """A cell as two sheets showing one value agree on it: blank as None, a figure as its Decimal, text as written, and
+    an ISO day with a time of day after it as the day, which is how every sheet prints a date (engine/program/semantics.py
+    cell_text; a column of times, 2026-12-23)."""
     if cell is None or str(cell).strip() == "":
         return None
+    timed = _TIMED_DAY.fullmatch(str(cell).strip())
+    if timed is not None:
+        return timed.group("day")
     number = _number(cell)
     return number if number is not None else str(cell).strip()
+
+
+def _length(unit, raw):
+    """A text cell's number of characters, or of words, as a person counts them, its spaces cleaned; None for a blank
+    or a figure, which is no text."""
+    cell = _cell(raw)
+    if cell is None or isinstance(cell, Decimal):
+        return None
+    text = " ".join(str(cell).split())
+    return Decimal(len(text) if unit == "characters" else len(text.split()))
 
 
 def _sheet(view):
@@ -476,6 +512,14 @@ def _conditions(label):
 def _holds(atom, row, headers):
     """Whether a line meets one condition of a filter's label; None where no shown column has its name."""
     at = _by_head(headers).get(atom.group("column"))
+    counted = _LENGTH.fullmatch(atom.group("column")) if at is None else None
+    if counted is not None and counted.group("column") in _by_head(headers) and atom.group("op") and _number(atom.group("value")) is not None:
+        # a text's length against a number: counted from the column the sheet shows; a blank or a figure has none
+        at = _by_head(headers)[counted.group("column")]
+        length = _length(counted.group("unit"), row[at] if at < len(row) else None)
+        value = _number(atom.group("value"))
+        return length is not None and {"=": length == value, "!=": length != value, "<>": length != value, "<": length < value, "<=": length <= value,
+                                       ">": length > value, ">=": length >= value}[atom.group("op")]
     if at is None:
         return None
     cell = _cell(row[at] if at < len(row) else None)
@@ -499,9 +543,42 @@ def _holds(atom, row, headers):
             ">": cell > value, ">=": cell >= value}[atom.group("op")]
 
 
-def _figure(function, cells, distinct=False):
+def _two_arguments(head, there):
+    """(function, its first column's place on the sheet it reads, its second argument) of a figure of two arguments
+    (_PAIRED) whose columns that sheet shows: a PERCENTILE's level as a Decimal, a CORREL's other column's place. None
+    of any other head. A column's own name may hold a comma: the arguments part where both sides read."""
+    match = _PAIRED.fullmatch(head)
+    for cut in (found.start() for found in re.finditer(", ", match.group("arguments"))) if match else ():
+        first, second = match.group("arguments")[:cut], match.group("arguments")[cut + 2:]
+        if first in there and match.group("function") == "PERCENTILE" and _LEVEL.fullmatch(second):
+            return "PERCENTILE", there[first], Decimal(second)
+        if first in there and match.group("function") == "CORREL" and second in there:
+            return "CORREL", there[first], there[second]
+    return None
+
+
+def _correlation(first, second):
+    """Two columns' correlation over their cells, line beside line, as a spreadsheet's CORREL computes it: Pearson's,
+    by each number's distance from its column's mean, over the lines holding a number in both; None of fewer than two
+    such lines, or where either column holds one number on all of them; UNKNOWN over a text cell, which the contract
+    does not read as a number."""
+    if any(cell is not None and not isinstance(cell, Decimal) for cell in (*first, *second)):
+        return UNKNOWN
+    pairs = [(a, b) for a, b in zip(first, second) if a is not None and b is not None]
+    if len(pairs) < 2 or len({a for a, _ in pairs}) < 2 or len({b for _, b in pairs}) < 2:
+        return None
+    mean_a, mean_b = sum((a for a, _ in pairs), Decimal(0)) / len(pairs), sum((b for _, b in pairs), Decimal(0)) / len(pairs)
+    shared = sum(((a - mean_a) * (b - mean_b) for a, b in pairs), Decimal(0))
+    spreads = sum(((a - mean_a) ** 2 for a, _ in pairs), Decimal(0)) * sum(((b - mean_b) ** 2 for _, b in pairs), Decimal(0))
+    return shared / spreads.sqrt()
+
+
+def _figure(function, cells, distinct=False, second=None):
     """An aggregate's figure over a column's cells as the sheet's function computes it; UNKNOWN over text it does not
-    order or add."""
+    order or add. ``second`` is the other argument of a figure of two: a PERCENTILE's level (0.9 for the 90th), a
+    CORREL's other column's cells, line beside line."""
+    if function == "CORREL":
+        return _correlation(cells, second)
     present = [cell for cell in cells if cell is not None]
     if distinct:
         present = list(dict.fromkeys(present))
@@ -525,6 +602,11 @@ def _figure(function, cells, distinct=False):
             return None
         mean = sum(numbers, Decimal(0)) / len(numbers)
         return (sum(((number - mean) ** 2 for number in numbers), Decimal(0)) / (len(numbers) - 1)).sqrt()
+    if function == "PERCENTILE":   # as a spreadsheet's PERCENTILE: the number at position level x (count - 1) of the numbers in their order, counted from 0; between two positions, the lower one and that share of the step up
+        ordered = sorted(numbers)
+        position = second * (len(ordered) - 1)
+        below = int(position)
+        return ordered[below] if position == below else ordered[below] + (ordered[below + 1] - ordered[below]) * (position - below)
     return min(numbers) if function == "MIN" else max(numbers)
 
 
@@ -738,10 +820,16 @@ def _recomputed(view, sheet, sources, decided=False) -> list[str]:
         keys, figures = [], []
         for at, (_chip, head) in enumerate(headers):
             match = _AGGREGATE.fullmatch(head)
+            counted = _LENGTH.fullmatch(match.group("column")) if match else None
+            paired = _two_arguments(head, there)
             if head == "number of lines":
-                figures.append((at, "LINES", None, False))
+                figures.append((at, "LINES", None, False, None, None))
+            elif paired is not None:     # a percentile with its level, a correlation with its other column
+                figures.append((at, paired[0], paired[1], False, None, paired[2]))
             elif match and match.group("column") in there:
-                figures.append((at, match.group("function"), there[match.group("column")], bool(match.group("distinct"))))
+                figures.append((at, match.group("function"), there[match.group("column")], bool(match.group("distinct")), None, None))
+            elif counted is not None and counted.group("column") in there:     # a total of a text column's lengths
+                figures.append((at, match.group("function"), there[counted.group("column")], bool(match.group("distinct")), counted.group("unit"), None))
             elif head in there:
                 keys.append((at, there[head], None))
             elif (part := _DATE_PART.fullmatch(head)) and part.group("column") in there:
@@ -774,8 +862,10 @@ def _recomputed(view, sheet, sources, decided=False) -> list[str]:
             groups.setdefault(key_of(row), []).append(row)
         if not keys:
             groups.setdefault((), [])
-        expected = {key: [Decimal(len(members)) if function == "LINES" else _figure(function, [_cell(member[b]) for member in members], distinct)
-                          for _at, function, b, distinct in figures] for key, members in groups.items()}
+        expected = {key: [Decimal(len(members)) if function == "LINES"
+                          else _figure(function, [_cell(member[b]) if unit is None else _length(unit, member[b]) for member in members], distinct,
+                                       [_cell(member[second]) for member in members] if function == "CORREL" else second)
+                          for _at, function, b, distinct, unit, second in figures] for key, members in groups.items()}
         actual_keys = Counter(tuple(_cell(row[a]) for a, _, _ in keys) for row in rows)
         if actual_keys != Counter(expected.keys()):
             broken.append(f"{name}: group keys or multiplicities differ from {read_name!r}")
@@ -786,7 +876,7 @@ def _recomputed(view, sheet, sources, decided=False) -> list[str]:
             if key not in expected:
                 broken.append(f"{name}: {list(key)} is no group of {read_name!r}")
                 continue
-            for (at, _function, _b, _distinct), figure in zip(figures, expected[key]):
+            for (at, _function, _b, _distinct, _unit, _second), figure in zip(figures, expected[key]):
                 if figure is not UNKNOWN and not _close(row[at], figure):
                     broken.append(f"{name}: {headers[at][1]} reads {row[at]} where {read_name!r} gives {figure}")
     return broken
@@ -836,9 +926,15 @@ def _ordered(view, sheet, read, grouped=False, grouped_from=None) -> list[str]:
             firsts.setdefault(tuple(_cell(cell) if part is None else _date_part(part, cell) for cell, (_, _, part) in zip(cells, keys)), at)
         first_line = [firsts.get(line) for line in _lines_of(read_rows, [a for a, _, _ in keys])]
 
+    def ranked(term, row):
+        """The cell a term ranks a line by; a day of the week by its place in the week, as its ordering reads it."""
+        cell = _cell(row[there[term["by"]]])
+        part = _DATE_PART.fullmatch(term["by"])
+        return _DAYS.index(cell) if part and part.group("part") == "day of the week" and cell in _DAYS else cell
+
     def key(at):
         row = read_rows[at]
-        return [(first_line[at] if first_line is not None else at) if term.get("line") else _cell(row[there[term["by"]]]) for term in order]
+        return [(first_line[at] if first_line is not None else at) if term.get("line") else ranked(term, row) for term in order]
 
     def compare(a, b, terms):
         for term, x, y in zip(terms, a, b):
@@ -1367,15 +1463,20 @@ def sheet_contract(response, tables, truth=None, *, evidence=None) -> list[str]:
     # "average" on the sheet and the Result together passed (the fifth outside review, 2026-12-15).
     from engine.deterministic.service import _SHEET_FUNCTIONS
     from engine.program.names import COUNT_DISTINCT
-    from engine.program.output import _AGG_WORDS
+    from engine.program.output import _AGG_WORDS, RANK_WORD, ordinal
 
     function_of = {sheet: program.lower() for program, sheet in _SHEET_FUNCTIONS.items()}
     for view in views:
         for shown, computed in zip(view.get("columns") or [], view.get("sheet_columns") or []):
-            match = _AGGREGATE.fullmatch(str(computed))
+            match = _AGGREGATE.fullmatch(str(computed)) or _PAIRED.fullmatch(str(computed))
             if match is None or shown == computed:
                 continue
-            word = _AGG_WORDS.get(COUNT_DISTINCT if match.group("distinct") else function_of.get(match.group("function")))
+            if match.group("function") == "COUNT" and str(shown) == RANK_WORD:
+                continue     # a place is a count: the lines or groups that stand before the named one, and itself
+            word = _AGG_WORDS.get(COUNT_DISTINCT if match.groupdict().get("distinct") else function_of.get(match.group("function")))
+            level = _LEVEL.fullmatch(match.group("arguments").rsplit(", ", 1)[-1]) if match.group("function") == "PERCENTILE" else None
+            if level is not None:     # a percentile is headed by its percent: "90th percentile Score" over PERCENTILE(Score, 0.9)
+                word = f"{ordinal(int(Decimal(level.group(0)) * 100))} {word}"
             if word is not None and str(shown) != word and not str(shown).startswith(word + " "):
                 broken.append(f"{view.get('name')}: {shown!r} heads {computed!r}")
     declared = [view for view in views if view.get("is_output")]

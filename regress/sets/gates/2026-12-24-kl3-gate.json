@@ -1,0 +1,134 @@
+{
+ "date": "2026-12-24",
+ "base": "tl-gate",
+ "candidate": "kl3-gate",
+ "judge": [
+  "tl-judge",
+  "kl3-judge"
+ ],
+ "commit": "62492a7cb17c1909eaee992caf84f9ef8375dae8",
+ "dirty": true,
+ "engine_hash": "c3afc2b9aabff56b5536da09cf39b58f922b673e1a59096d3274dfa560164e10",
+ "hashed": "as its runs began",
+ "base_engine_hash": "f546565b209958b2353ff4484019960e2a89ce4bec0d02910260b000c707417e",
+ "sets": {
+  "wtq-fresh3": {
+   "questions": 1000,
+   "expected": 1000,
+   "right": [
+    800,
+    802
+   ],
+   "wins": 4,
+   "losses": 2,
+   "unmarked wrong": [
+    84,
+    84
+   ],
+   "answered": [
+    1000,
+    1000
+   ],
+   "errors": [
+    0,
+    0
+   ]
+  },
+  "databench-unread": {
+   "questions": 368,
+   "expected": 368,
+   "right": [
+    249,
+    248
+   ],
+   "wins": 0,
+   "losses": 1,
+   "unmarked wrong": [
+    38,
+    40
+   ],
+   "answered": [
+    308,
+    308
+   ],
+   "errors": [
+    0,
+    0
+   ]
+  },
+  "hitab-judge": {
+   "questions": 296,
+   "expected": 296,
+   "right": [
+    241,
+    243
+   ],
+   "wins": 3,
+   "losses": 1,
+   "unmarked wrong": [
+    21,
+    21
+   ],
+   "answered": [
+    296,
+    296
+   ],
+   "errors": [
+    0,
+    0
+   ]
+  },
+  "judge half": {
+   "questions": 296,
+   "read": [
+    296,
+    296
+   ],
+   "right": [
+    221,
+    220
+   ],
+   "served right": [
+    241,
+    241
+   ],
+   "wins": 1,
+   "losses": 2,
+   "unmarked wrong": [
+    24,
+    25
+   ],
+   "answered": [
+    292,
+    292
+   ],
+   "errors": [
+    0,
+    0
+   ],
+   "expected": 296
+  }
+ },
+ "wins": 8,
+ "losses": 6,
+ "sign_test_p": 0.7905,
+ "unmarked wrong": [
+  167,
+  170
+ ],
+ "answered": [
+  1896,
+  1896
+ ],
+ "unmarked wrong share": [
+  0.0881,
+  0.0897
+ ],
+ "served right": [
+  241,
+  241
+ ],
+ "every set whole": true,
+ "verdict": "not kept",
+ "kept by": "the owner's word, 2026-12-24: Land it (to \"Shall I land it over the keep rule, with your words written into the gate record?\")"
+}

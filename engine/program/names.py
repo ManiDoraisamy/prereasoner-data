@@ -35,6 +35,17 @@ LONGEST_RUN = "run"
 MEDIAN = "median"
 DEVIATION = "stdev"
 SERIES_AGGREGATES = (MEDIAN, DEVIATION)
+# A measure's percentile (the number a stated percent of the way up its numbers in their order, between two of them
+# the share of the step a spreadsheet's PERCENTILE takes) and two measures' correlation (Pearson's over the lines
+# holding both numbers, a spreadsheet's CORREL): figures no reading's aggregate slot names (they are in neither
+# AGGREGATES nor SERIES_AGGREGATES). Only the kinds call reads them (SLOT_PERCENTILE, SLOT_RELATION below), and a
+# program of either fills that coordinate where another aggregate fills its aggregate's.
+PERCENTILE = "percentile"
+CORRELATION = "correl"
+PERCENTILE_LEVELS = (1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 99)     # the percents the kinds call offers
+# The number of a table's own columns ("how many columns does the sheet have"): a count of no line and no measure, a
+# fact of the sheet itself. No reading's aggregate slot names it; only the kinds call reads it (SLOT_SHEET below).
+COLUMN_COUNT = "columns"
 
 # Which way a rank runs.
 HIGHEST = "highest"
@@ -108,8 +119,11 @@ PERCENT_OP = "%"   # a rate's percent of a measure (PercentOf): a row operator a
 GRAIN_MONTH = "year_month"     # a date key grouped by its year-month (sql_ast.DatePart's part of that name)
 GRAIN_YEAR = "year"            # a date key grouped by its year
 GRAIN_CALENDAR_MONTH = "month"     # a date key grouped by its month of any year, every October together (DatePart "month")
-GRAINS = (GRAIN_MONTH, GRAIN_YEAR, GRAIN_CALENDAR_MONTH)
+GRAIN_WEEKDAY = "weekday"         # a date key grouped by its day of the week, every Monday together (DatePart "weekday": ISO, Monday 1 to Sunday 7)
+GRAINS = (GRAIN_MONTH, GRAIN_YEAR, GRAIN_CALENDAR_MONTH, GRAIN_WEEKDAY)
 BREAKDOWN_GRAINS = (GRAIN_MONTH, GRAIN_YEAR)     # a breakdown's: "orders per month" runs month by month
+GRAIN_HOUR = "hour"     # a date key grouped by the hour of the day its cells write, every 9 o'clock hour together (the stored hour, 0 to 23: store.hour_column)
+GRAINS += (GRAIN_HOUR,)
 CALC_OPS = (MINUS, PLUS, OVER)
 
 # What the answer is. The fine list is what the question reads as (answer_location.txt); a program states a coarse type, since a sheet does not say whether a name is a person's or a company's.
@@ -204,9 +218,95 @@ MANY_NAMED = "many"
 SLOT_BANDS = "bands"       # the ranges a question states for a number column's groups, by their edges: bands:0|18|30|50|+
 SLOT_BOUNDS = "bounds"     # how many of its stated numbers a question compares: bounds:each is two or more, each with its own figure
 EACH_BOUND = "each"
+# What the kinds call reads of the question alone (closed.kinds_record): each joins the reading only where the API
+# holds it likelier than none, and the decoder builds its forms only where it is set.
+SLOT_GROUPS = "groups"     # the groups of a key column kept by a figure of their own (language.Groups): groups:repeated, groups:single, groups:count, groups:sum, groups:avg
+KEPT_REPEATED = "repeated"     # the groups of more than one line: the values that appear more than once
+KEPT_SINGLE = "single"         # the groups of exactly one line: the values that appear once
+KEPT_STATED = (COUNT, SUM, AVG)     # the groups whose count of lines, total or average compares with a number the question states
+KEPT_OVERALL = "overall"       # the groups whose average of a measure compares with its average over every data line ("above the overall average")
+KEPT = (KEPT_REPEATED, KEPT_SINGLE, *KEPT_STATED, KEPT_OVERALL)
+SLOT_PLACE = "place"       # the place a named line or group holds in a ranking (Rank.place): place:held
+PLACE_HELD = "held"
+SLOT_GRAIN = "grain"       # the part of a date the question groups by, where no column holds it: grain:weekday
+SLOT_EITHER = "either"     # two conditions either of which keeps a line (language.Either): either:or
+EITHER_OR = "or"
+SLOT_LENGTH = "length"     # a text measured by how long it is (language.Words, CompareLength): length:characters, length:words
+LENGTH_CHARACTERS, LENGTH_WORDS = "characters", "words"
+SLOT_OWN = "own"           # a column against a figure of its own (language.CompareOwn): own:avg, own:median, own:max, own:min
+SLOT_PER = "per"           # one average over a key's groups of each group's own count or total (language.group_average): per:count, per:sum
+SLOT_CHANGE = "change"     # a change stated as a share of where it started (language.change_sides): change:share
+CHANGE_SHARE = "share"
+SLOT_PAIRS = "pairs"       # the pairs two columns' values make together (Agg.also, Rank.also, a breakdown of two keys): pairs:counted, pairs:ranked, pairs:each
+PAIRS_COUNTED, PAIRS_RANKED, PAIRS_EACH = "counted", "ranked", "each"
+SLOT_EXTENT = "extent"     # what a date column's days cover: the days between its two ends (language.day_spread), its different years or months (Agg.grain): extent:days, extent:year, extent:year_month
+EXTENT_DAYS = "days"
+SLOT_PERCENTILE = "percentile"     # a number column's percentile, by its percent (Agg.level): percentile:90
+SLOT_RELATION = "relation"     # how two number columns move together (Agg.also of a CORRELATION): relation:correlation
+RELATION_CORRELATION = "correlation"
+SLOT_TAKEN = "taken"       # one figure of the few highest or lowest numbers of its own measure (language.Taken by a direction): taken:highest, taken:lowest
+SLOT_HOUR_FROM = "hour_from"         # the whole hour the kept part of the day starts at (language.InHours.start): hour_from:9
+SLOT_HOUR_BEFORE = "hour_before"     # the whole hour the kept part of the day ends before (language.InHours.end): hour_before:17
+HOURS_FROM = tuple(range(24))         # 0:00, the day's start, to 23:00
+HOURS_BEFORE = tuple(range(1, 25))    # 1:00 to 24:00, the day's end
+SLOT_BOTH = "both"         # two parts of one column's cells a line holds together, or the first without the second (language.Both): both:and, both:without
+BOTH_AND, BOTH_WITHOUT = "and", "without"
+SLOT_APART = "apart"       # the days between two date columns of one line (language.DaysBetween, CompareDays): apart:figure, apart:lines
+APART_FIGURE = "figure"        # a figure of each line's days between: their average, highest, lowest or total
+APART_LINES = "lines"          # the lines kept by their days between, held against a number the question states
+# The slots only the kinds call fills (engine/program/closed.py KINDS): what it reads of a question's kind. They are
+# the kinds list's evidence (engine/program/answer.py): the stock reading and the late reading hold none of them, and a
+# program's coordinate of one is a term of its score only where the reading holds it (engine/program/scoring.py
+# read_names).
+KIND_SLOTS = frozenset({SLOT_GROUPS, SLOT_PLACE, SLOT_GRAIN, SLOT_EITHER, SLOT_LENGTH, SLOT_OWN, SLOT_PER, SLOT_CHANGE, SLOT_PAIRS, SLOT_EXTENT,
+                        SLOT_PERCENTILE, SLOT_RELATION})
+KIND_SLOTS = KIND_SLOTS | {SLOT_TAKEN}
+# two number columns multiplied line by line (a RowArithmetic of two columns under TIMES: product:lines), and one
+# column's average weighted by another (language.weighted_average: product:weighted)
+SLOT_PRODUCT = "product"
+PRODUCT_LINES, PRODUCT_WEIGHTED = "lines", "weighted"
+KIND_SLOTS = KIND_SLOTS | {SLOT_PRODUCT}
+KIND_SLOTS |= frozenset({SLOT_HOUR_FROM, SLOT_HOUR_BEFORE})
+
 SLOTS = (SLOT_FORM, SLOT_AGGREGATE, SLOT_DIRECTION, SLOT_SIZE, SLOT_ENTITY, SLOT_COMPARISON, SLOT_ROW_OP, SLOT_CALC_OP, SLOT_CALC_LEFT, SLOT_ANSWER_TYPE, SLOT_TABLE, SLOT_MEASURE, SLOT_KEY, SLOT_SHOWN, SLOT_FILTER, SLOT_VALUE,
          SLOT_CONTAINS, SLOT_LINE, SLOT_SECTION, SLOT_PERIOD, SLOT_NUMBER, SLOT_BLANK, SLOT_PEERS, SLOT_LISTING, SLOT_CONDITIONS, SLOT_QUANTIFIER, SLOT_NEIGHBOUR, SLOT_SAID, SLOT_ORDER,
-         SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED, SLOT_TIE, SLOT_BANDS, SLOT_BOUNDS)
+         SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED, SLOT_TIE, SLOT_BANDS, SLOT_BOUNDS, SLOT_GROUPS, SLOT_PLACE, SLOT_GRAIN, SLOT_EITHER, SLOT_LENGTH, SLOT_OWN, SLOT_PER, SLOT_CHANGE,
+         SLOT_PAIRS, SLOT_EXTENT, SLOT_PERCENTILE, SLOT_RELATION)
+SLOTS = (*SLOTS, SLOT_TAKEN)
+SLOTS = (*SLOTS, SLOT_PRODUCT)
+SLOTS += (SLOT_HOUR_FROM, SLOT_HOUR_BEFORE)
+KIND_SLOTS = KIND_SLOTS | {SLOT_BOTH}
+SLOTS = (*SLOTS, SLOT_BOTH)
+# A bound that is a multiple of another figure, read by the kinds call (closed.MULTIPLE_QUESTION, DEVIATIONS_QUESTION).
+SLOT_MULTIPLE = "multiple"     # a bound that is a plain multiple of a figure (CompareOwn.factor, CompareColumns.factor): multiple:2, multiple:0.5
+MULTIPLES = (0.5, 1.5, 2, 3, 4, 5, 10)     # the plain multiples the kinds call offers: a half, one and a half, double, three, four, five and ten times
+SLOT_DEVIATIONS = "deviations"     # a bound a number of sample standard deviations above or below a column's average (CompareOwn.deviations): deviations:2
+DEVIATION_COUNTS = (1, 2, 3)     # the numbers of standard deviations the kinds call offers
+KIND_SLOTS = KIND_SLOTS | {SLOT_MULTIPLE, SLOT_DEVIATIONS}
+SLOTS = (*SLOTS, SLOT_MULTIPLE, SLOT_DEVIATIONS)
+SLOT_WITHIN = "within"     # a number within a stated percent of its column's average, on either side (CompareOwn.within): within:share
+WITHIN_SHARE = "share"     # the one value the kinds call reads of it (closed.WITHIN_QUESTION); the percent is a number the reading states
+KIND_SLOTS = KIND_SLOTS | {SLOT_WITHIN}
+SLOTS = (*SLOTS, SLOT_WITHIN)
+KIND_SLOTS |= {SLOT_APART}
+SLOTS += (SLOT_APART,)
+# The highest group's figure against the lowest's, read by the kinds call (closed.GAP_QUESTION): their difference or
+# how many times one is the other (language.group_gap)
+SLOT_GAP = "gap"     # gap:difference, gap:ratio
+GAP_DIFFERENCE, GAP_RATIO = "difference", "ratio"
+GAP_OPS = {GAP_DIFFERENCE: MINUS, GAP_RATIO: OVER}     # each gap's calculation of the two figures
+KIND_SLOTS |= {SLOT_GAP}
+SLOTS += (SLOT_GAP,)
+SLOT_TAKEN_BY = "taken_by"     # one figure of the few lines holding another column's highest or lowest values, a date column's latest or earliest (language.Taken.by): taken_by:highest, taken_by:lowest
+KIND_SLOTS |= {SLOT_TAKEN_BY}
+SLOTS += (SLOT_TAKEN_BY,)
+# A question about the sheet itself, read by the kinds call (closed.SHEET_QUESTION): how many columns it has, or which
+# of its columns holds the most blank cells over its data lines: sheet:columns, sheet:blanks
+SLOT_SHEET = "sheet"
+SHEET_COLUMNS = "columns"     # the number of the table's own columns (an Agg of COLUMN_COUNT)
+SHEET_BLANKS = "blanks"       # which of its own columns holds the most blank cells (Rank.blanks)
+KIND_SLOTS |= {SLOT_SHEET}
+SLOTS += (SLOT_SHEET,)
 
 # The fixed semantics, each named so a read-as line or a test can cite one.
 SEM_SIGNS = "signs"

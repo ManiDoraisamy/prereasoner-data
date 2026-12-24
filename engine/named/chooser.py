@@ -11,8 +11,9 @@ from typing import TYPE_CHECKING, Mapping, Sequence
 
 from engine.named.reader import NamedReading
 from engine.program.catalog import Catalog
-from engine.program.language import coordinates, form_of, tables_of
+from engine.program.language import form_of, tables_of
 from engine.program.names import (EV_ADDS_TWICE, EV_BARE_ZERO, EV_EMPTY, EV_FAILED, EV_FILTER_DID_NOTHING, EV_FRACTION_FOR_COUNT, EV_MANY_ROWS, EV_PRINTED_TIE, EV_REPEATED_LINES, EV_ROW_COUNT_FOR_AMOUNT, EV_ROW_DUMP, EV_SHAPE_AGREES, EV_TOO_LARGE_FOR_SHARE, EV_TYPE_AGREES, EV_WRONG_KIND, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_FILTER, SLOT_FORM, SLOT_LINE, SLOT_SECTION, SLOT_VALUE, slot_of)
+from engine.program.scoring import read_names
 
 if TYPE_CHECKING:
     from engine.program.verifier import Verified
@@ -49,9 +50,13 @@ PRIOR = Chooser({"parts_asked": 1.0, "parts_unasked": -1.0, "type_agrees": 1.0, 
 
 
 def features_of(verified: Verified, named: NamedReading, catalog: Catalog, *, rank: int, best_score: float) -> dict[str, float]:
-    """The named evidence of one candidate, rounded so a comparison never turns on a float's last bits."""
+    """The named evidence of one candidate, rounded so a comparison never turns on a float's last bits. Its parts are
+    its coordinates as the reading scores them (scoring.read_names): a kind's coordinate the reading does not hold is
+    no part of it, asked or unasked, so a candidate both lists hold stands in the stock list where it stood before the
+    kinds call (a prose column's words slid two places down fresh dev's stock lists under a part the stock reading
+    could never ask, 2026-12-23)."""
     program = verified.scored.program
-    names = coordinates(program, catalog.column_kind)
+    names = read_names(program, named.reading, catalog.column_kind)
     parts = [name for name in names if not name.startswith(f"{SLOT_FORM}:") and slot_of(name) != SLOT_CONDITIONS]
     asked = [name for name in parts if named.reading.score(name) > 0]
     features = {

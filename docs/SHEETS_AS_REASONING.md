@@ -177,17 +177,39 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   alike by the conditions each was kept by or else the part of the analysis it comes from, and a calculation names
   each figure it reads by that header in brackets ("[SUM(Amount) where City = 'Paris'] / [SUM(Amount)]"); a
   key a grouping computes from a date column is headed by what it computes in words ("month of order_date", "year
-  of Date", "calendar month of Date": `engine/deterministic/service.py` `DATE_KEYS`; it showed `key_0`, then the
-  plan's `year_month(order_date)`) and each total and the groups' order are recomputed from the days the sheet below
-  holds; a
-  decomposed answer's columns are its output sheet's. A formula calls no function the plan only stores or reads a
+  of Date", "calendar month of Date", "day of the week of Date": `engine/deterministic/service.py` `DATE_KEYS`; it
+  showed `key_0`, then the plan's `year_month(order_date)`) and each total and the groups' order are recomputed from
+  the days the sheet below holds; a day of the week is its name on every sheet (Monday, never 1:
+  `ExecutionResult.displayed`, `engine/sql_ast.py` `weekday_name`), and its sheets are ordered as a week reads,
+  Monday first; a
+  decomposed answer's columns are its output sheet's. A count of groups is headed by the key it counts
+  ("COUNT(DISTINCT Currency)", `engine/program/lowering.py` `_groups_counted`), apart from each group's own "number
+  of lines" beside it: counted as lines, the Result's name for the one ("rank", "number of different Currency")
+  headed the other too. The place a named line or group holds is the count of the lines or groups that stand before
+  it and its own, kept by one filtered sheet whose label says so ("where Score > [Score where Name = 'Bob'] or Name
+  = 'Bob'"), and the Result heads that count "rank". A formula calls no function the plan only stores or reads a
   value by (`engine/deterministic/service.py` `STORAGE_FUNCTIONS`): a difference is "Amount → USD - Amount", as a
   spreadsheet's - reads a blank as 0, never "blank_zero(Amount → USD) - ..." (orders-tiers on 00552-yej).
   `tests/test_connected.py` `test_a_difference_and_a_total_across_columns_are_headed_as_a_spreadsheet_writes_them`,
   `tests/test_connected.py`
   `test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them`,
-  `test_a_total_by_month_heads_its_month_by_what_it_computes`, `tests/test_complex_datasets.py`
+  `test_a_total_by_month_heads_its_month_by_what_it_computes`,
+  `test_a_count_of_groups_and_a_day_of_the_week_read_alike_on_every_sheet_once_served`, `tests/test_complex_datasets.py`
   `test_a_decomposed_answer_heads_each_figure_by_what_it_computes`, `sheet_contract`'s plan-name rule.
+  A figure of the few highest or lowest numbers of a column keeps its lines by one filtered sheet at the last number
+  taken ("where transfers >= 11"; where lines tie at it and one is left out, "where (transfers > 9 or (transfers = 9
+  and row position <= 3))"), and its formula is a spreadsheet's `=SUM(LARGE(range,{1,2,3}))`, the conditions a FILTER
+  inside it: `tests/test_connected.py` `test_the_few_highest_numbers_a_figure_takes_are_one_filter_in_the_sheets_words`.
+  A figure of the few lines with another column's highest or latest values keeps them so too, by one filtered sheet
+  at the last value taken ("where Day >= 2026-01-09"; a tie left out, "where (Day > 2026-01-09 or (Day = 2026-01-09
+  and row position <= 2))"; in a column of times, the lines of the last day taken each by its place, "where (Pickup >
+  2023-01-07 or (Pickup = 2023-01-07 and (row position = 1 or row position = 3)))"), and its formula is
+  `=AVERAGE(TAKE(SORTBY(FILTER(...),FILTER(order,...),-1),10))`:
+  `tests/test_connected.py` `test_the_few_lines_another_columns_values_take_are_one_filter_in_the_sheets_words`.
+  The hour of the day a column of times groups by (2026-12-23) is headed so too, "hour of the day of Submitted At"
+  (`engine/tables.py` `StoreNames.column`), its groups 0 to 23 in the day's order; `sheet_contract` recomputes each
+  hour's total where the sheet below shows its cells' times, and counts the check not made where it shows only their
+  days, as a sheet prints a date.
 - SR18. No tab is named by the store: a sheet's tab is its stage's name, or for a step the client names by its label
   that label, so a second sheet of one step in one analysis is numbered, never named by a table's id ("t0 calculated"
   showed on orders-tiers from 94eb71a6 until the Chrome gate on U1a, 2026-12-16). The numbers follow the tabs: where
@@ -241,20 +263,28 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   compared with it as the column writes it ("Name = 'Cy'"). A table's cells read across its columns (a peer rank, a
   figure across columns cell by cell) show "column" and "cell" (`engine/tables.py` `StoreNames.PEERS`), their condition
   "where (column = 'Score' or column = 'Bonus') and cell is a number", and `sheet_contract` checks each shown cell is a
-  cell of the column it names. A prose column's count of words is "number of words of Notes", a branch's step is
+  cell of the column it names. A prose column's count of words is "number of words of Notes" and a text column's
+  length "number of characters of Name", each counted from the upload's cells and badged as derived, a branch's step is
   labelled by its step ("top results"), and a computed figure keeps its own badge, never another branch's of the same
   plan name. A longest run is labelled "longest run" and its figure headed by the condition each line of the run meets ("most
   lines in a row where Score > 3", `engine/deterministic/service.py` `RUN`); its condition keeps no line, so it owes no
   filtered sheet (`engine/program/lowering.py` `_selections`), and `sheet_contract` recomputes the run from the sheet
-  it reads, as it recomputes a median and a sample standard deviation. An ordering's record marks as the line's own
+  it reads, as it recomputes a median and a sample standard deviation. A figure of two arguments is headed with both, as
+  a spreadsheet writes it ("PERCENTILE(Score, 0.9)" for the 90th percentile, "CORREL(Score, Bonus)":
+  `engine/deterministic/service.py` `_formulas`), its step labelled "percentile" or "correlation", and the Result heads
+  it by the answer's words ("90th percentile Score", "correlation Score and Bonus"); `sheet_contract` recomputes each
+  from the sheet it reads (the percentile by its position among the column's numbers in their order, the correlation
+  over the lines holding both numbers) and refuses a Result headed by another percent or by another figure's word. An
+  ordering's record marks as the line's own
   order only its place or row id: a label's length, which puts the shortest label a reading names first, is no line
   order, and no sheet shows it, so that ordering is counted not checked. The census of the program forms' sheets
   found 12 of 60 forms broken on 2026-12-16 (an empty "anchor 1 total" sheet, "where line > anchor_1",
   `year_month(Day)`, `_t0_peers_`, "value_1 = 'cy'", "1 top results", a count of words headed "Notes", SUM(Bonus)
   badged SUM(Score)), and 4 more of 104 once widened to every form of the language (a run headed "value", a median and
   a deviation the contract could not recompute, a total line's ordering recorded as line order).
-  `tests/test_connected.py` `test_every_program_form_reads_in_the_requests_words` (104 forms; it fails when a form of
-  `engine/program/language.py` has no case, and refuses a trail damaged each way), `web/tests/workbook_reference.test.js`.
+  `tests/test_connected.py` `test_every_program_form_reads_in_the_requests_words` (157 forms; it fails when a form of
+  `engine/program/language.py` has no case, and refuses a trail damaged each way) and
+  `test_a_percentile_and_a_correlation_are_headed_by_the_answers_words_once_served`, `web/tests/workbook_reference.test.js`.
 
 Registered in `CLAUDE.md`'s ownership map. Demo datasets under `web/public/dataset/` are the
 standing fixtures for this checklist.

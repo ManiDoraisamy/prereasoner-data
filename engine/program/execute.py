@@ -12,12 +12,13 @@ from engine.deterministic import DeterministicAnalysis, ExecutionMode
 from engine.numeric import DecimalText
 from engine.prepared import SharedConnection
 from engine.program.catalog import CatalogTable
-from engine.program.language import Agg, Breakdown, Calc, Check, Col, Program, Rank, Show, Stated, tables_of
+from engine.program.language import Agg, Breakdown, Calc, Check, Col, Groups, Program, Rank, Show, Stated, tables_of
 from engine.program.lowering import to_plan, to_query
-from engine.program.names import ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, GRAIN_CALENDAR_MONTH, MAX, MIN
+from engine.program.names import ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, GRAIN_CALENDAR_MONTH, GRAIN_WEEKDAY, MAX, MIN
+from engine.program.names import COLUMN_COUNT
 from engine.program.store import RequestTables
 from engine.sheet.values import parse_period
-from engine.sql_ast import render_query
+from engine.sql_ast import render_query, weekday_name
 
 # The candidates run on SQLite's own floats: fifty of them on a large table cost what one costs in exact decimals. Their answers are compared with printed figures at 1e-6 and differ from exact arithmetic at about 1e-13. A chosen program's answer comes from run_dual, in exact decimals.
 SQL_DIALECT = "standard"
@@ -37,6 +38,8 @@ def needs_peers(program: Program) -> tuple[str, ...]:
         return needs_peers(program.left) + needs_peers(program.right)
     if isinstance(program, Agg):
         return (program.table,) if program.cells else ()
+    if isinstance(program, Rank) and program.blanks:     # its own columns' blank cells, which no melted view of filled cells holds
+        return ()
     return (program.table,) if isinstance(program, Rank) and program.entity == ENTITY_PEER else ()
 
 
@@ -58,6 +61,21 @@ def needs_bands(program: Program) -> tuple[tuple, ...]:
     return ((program.table, program.key.position, program.bands),) if isinstance(program, Rank) and program.bands else ()
 
 
+def needs_columns(program: Program) -> tuple[str, ...]:
+    """The tables whose own columns a program counts (store.columns_table): the number of the sheet's columns, which no
+    stated figure restates (language.Stated)."""
+    if isinstance(program, (Calc, Check)):
+        return tuple(table for side in (program.left, program.right) if isinstance(side, (Agg, Rank, Calc, Check, Stated)) for table in needs_columns(side))
+    return (program.table,) if isinstance(program, Agg) and program.function == COLUMN_COUNT else ()
+
+
+def needs_blanks(program: Program) -> tuple[str, ...]:
+    """The tables whose own columns' blank cells a program counts (store.blanks_table): its columns ranked by them."""
+    if isinstance(program, (Calc, Check)):
+        return tuple(table for side in (program.left, program.right) if isinstance(side, (Agg, Rank, Calc, Check, Stated)) for table in needs_blanks(side))
+    return (program.table,) if isinstance(program, Rank) and program.blanks else ()
+
+
 def prepare(program: Program, tables: RequestTables):
     """Load what a program reads, and return its query (to_query): each table it reads, with the stored columns its
     query reads (engine/program/store.py stores a position once read), and a peer rank's melted view."""
@@ -71,6 +89,10 @@ def prepare(program: Program, tables: RequestTables):
         tables.ensure_items(table_id)
     for table_id, position, bands in needs_bands(program):
         tables.ensure_bands(table_id, position, bands)
+    for table_id in needs_columns(program):
+        tables.ensure_columns(table_id)
+    for table_id in needs_blanks(program):
+        tables.ensure_blanks(table_id)
     return query
 
 
@@ -101,10 +123,19 @@ def month_words(table: CatalogTable, position: int) -> dict[int, str]:
 
 def _displayed(program: Program, rows, tables: RequestTables) -> tuple[tuple, ...]:
     """Rows with the sheet's spelling back, and no row at all for a result that says nothing: a sum over no lines is one row of NULL."""
+    if isinstance(program, Rank) and program.place is not None:
+        # the place the named line or group holds: no line or group counted says it is not among those ranked, and has none
+        rows = [tuple(row) for row in rows]
+        return tuple(rows) if rows and rows[0][0] is not None and float(rows[0][0]) > 0 else ()
     if isinstance(program, Rank) and program.entity == ENTITY_LINE and program.count == 1 and program.nth == 1:
         rows = [tuple(row[1:]) for row in rows]      # the line number that put tied lines in sheet order (lowering.TIED_LINE)
     if not rows or all(all(cell is None for cell in row) for row in rows):
         return ()
+    if isinstance(program, Groups):          # how many groups are kept, or their keys in the sheet's spelling
+        if not program.listing:
+            return tuple(tuple(row) for row in rows)
+        words = tables.catalog.table(program.table).written_spelling[program.key.position]
+        return tuple((words.get(row[0], row[0]),) for row in rows)
     if isinstance(program, Check) and program.said is not None:     # the question's word that holds; equal says neither
         verdict = float(rows[0][0])
         return ((program.said[0],),) if verdict > 0 else ((program.said[1],),) if verdict < 0 else ()
@@ -113,11 +144,18 @@ def _displayed(program: Program, rows, tables: RequestTables) -> tuple[tuple, ..
     if isinstance(program, Breakdown):      # each group's cells by their fold, back in the sheet's spelling
         spellings = [tables.catalog.table(column.table).written_spelling[column.position] for column in program.groups]
         width = len(spellings)
+        if program.grain == GRAIN_WEEKDAY:      # the first key's day of the week, by its name
+            rows = [(weekday_name(row[0]), *row[1:]) for row in rows]
         return tuple(tuple(words.get(cell, cell) for words, cell in zip(spellings, row[:width])) + tuple(row[width:]) for row in rows)
+    if isinstance(program, Rank) and program.grain == GRAIN_WEEKDAY:
+        return tuple((weekday_name(row[0]), *row[1:]) for row in rows)
     if isinstance(program, Rank) and program.grain == GRAIN_CALENDAR_MONTH:     # the month as the column writes it
         words = month_words(tables.catalog.table(program.key.table), program.key.position)
         return tuple((words.get(int(row[0]), row[0]) if row[0] is not None else None, *row[1:]) for row in rows)
     keyed: Col | None = None
+    if isinstance(program, Rank) and program.also is not None:     # a pair of keys: each cell back in its column's spelling
+        spellings = [tables.catalog.table(column.table).written_spelling[column.position] for column in (program.key, program.also)]
+        return tuple(tuple(words.get(cell, cell) for words, cell in zip(spellings, row[:2])) + tuple(row[2:]) for row in rows)
     if isinstance(program, Show) and program.every:     # the lines' own text, as stored
         return tuple(tuple(row) for row in rows)
     if isinstance(program, Show) and program.listing and len(program.shown) > 1:     # each column's folds back in its spelling
@@ -201,7 +239,7 @@ def answered(program: Program, rows, catalog) -> tuple[tuple, ...]:
     sources: tuple = ()
     if isinstance(program, Show) and not program.every and not program.magnitude:     # a size is a number, in no cell's writing
         sources = program.shown
-    elif isinstance(program, Rank) and program.entity == ENTITY_LINE:
+    elif isinstance(program, Rank) and program.entity == ENTITY_LINE and program.place is None:     # a place is a number, in no cell's writing
         sources = program.shown + ((program.measure,) if isinstance(program.measure, Col) else ())
     elif isinstance(program, Agg) and program.function in (MIN, MAX) and isinstance(program.measure, Col):
         sources = (program.measure,)

@@ -202,7 +202,7 @@ a fuzzy city word only against the cities the request's tables name, since a cit
 of their rows.
 
 SQLite has no exact decimal type, so the database registers the decimal functions (`engine/numeric.py`): the SQL
-program computes arithmetic, SUM/AVG/MIN/MAX/MEDIAN/STDEV, comparisons and ordering through them and returns numbers as
+program computes arithmetic, SUM/AVG/MIN/MAX/MEDIAN/STDEV/PERCENTILE/CORREL, comparisons and ordering through them and returns numbers as
 decimal text, which the runtime reads back as Decimals; the Python program's columns read the same text through
 `ExactDecimal`. Both programs agree exactly at every stage. `lower()` and `upper()` fold every alphabet, text sorts
 by code point in both programs, empty values sort last in both directions, and a statement ends at the request's
@@ -419,7 +419,7 @@ Only the retry (step 8 below) runs a query a model wrote.
 | `engine/program/connected.py` | The connected catalog: the request's links placed on the workbook (`links_on`), what each reaches on the request's database (`reach`) and the columns it adds (`connect`) |
 | `engine/knowledge_bridges.py` | The request's links (`request_links`: routes and their mappings, entity columns, keys and their mappings, money columns and their rates) and their registration per served request (`link_request`) |
 | `engine/sheet/` | The sheet compiler: tabs to tables (headers, sections, printed lines, a label indented under another as the level it stands under, families of copies, a text column's figures as number columns of their own: `Score #1`, `Score #2`), the wire form a host sends (`payload.py`: a tab's rows, and how far each line's first cell is indented, `rowIndents`) |
-| `engine/program/answer.py` | `prepare` and `answer`: the stock reading, the closed-question calls, the decoder, the verifier, the choice and the per-answer decision, over two lists: the stock list asked first, and the late list (the late forms and their evidence) whose answer is served only where the stock answer is not decided and the late one is, on another program |
+| `engine/program/answer.py` | `prepare` and `answer`: the stock reading, the closed-question calls, the decoder, the verifier, the choice and the per-answer decision, over three lists asked in order: the stock list first; the late list (the late forms and their evidence), whose answer is served where the stock answer is not decided and the late one is, on another program, or where both are decided and the late one is another answer, of a program the stock list does not hold, at a higher mark; and the kinds list (the late list's programs with the forms the kinds call reads among them, at most `KIND_PLACES` of the places), whose answer is served only where neither earlier answer is decided and its own is, on a form neither earlier list held |
 | `engine/program/closed.py` | The sheet's description, the closed questions per slot and the added ones, the fused reading, the choice record and the per-answer decision (`choose_answer`: the likeliest answer and its mark's level) |
 | `engine/program/mark.py` | The mark: the fitted formula's features over the reading call's and the choice call's probabilities, and its loader (`engine/data/mark.json`, its weights and three cuts; written only by `training/marks/promote.py`) |
 | `engine/program/stock.py` | The stock reading: the word reader plus the vector source's similarity, read on bge-m3's scale (the shortlist of options) |

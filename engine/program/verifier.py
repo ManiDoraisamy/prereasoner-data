@@ -214,7 +214,7 @@ def adds_across_members(program: Program, catalog) -> bool:
     if isinstance(program, Rank) and program.entity == ENTITY_LINE:
         return False
     member = Col(table.id, 0)
-    return not any(isinstance(condition, (Equals, Contains, InPeriod, InYears)) and condition.column == member for condition in program.where)
+    return not any(isinstance(condition, (Equals, Contains, InPeriod, InYears)) and not getattr(condition, "negated", False) and condition.column == member for condition in program.where)
 
 
 # How many lines a question's candidates may read in all. The first MIN_RUN always run. A hard, deterministic stop: time depends on the machine and so may not decide what runs.

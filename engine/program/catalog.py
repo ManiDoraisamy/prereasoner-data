@@ -7,11 +7,20 @@ from __future__ import annotations
 
 import ast
 import hashlib
+import statistics
 from functools import cached_property
 
-from engine.program.language import (Between, Col, Compare, CompareColumns, CompareLine, Condition, LineOrder, Contains, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, NotEquals, OnLine, OneOf, SECTION)
-from engine.program.names import ANYWHERE, ENDS, EQ, FIRST, GE, GT, LE, LT, NE, STARTS
+from engine.program.language import (Between, Col, Compare, CompareColumns, CompareLength, CompareLine, CompareOwn, Condition, LineOrder, Contains, Either, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, NotEquals, OnLine, OneOf, SECTION)
+from engine.program.language import Both
+from engine.program.names import ANYWHERE, AVG, ENDS, EQ, FIRST, GE, GRAIN_YEAR, GT, LE, LT, MAX, MEDIAN, MIN, NE, STARTS
+from engine.program.names import HIGHEST
+from engine.program.names import DEVIATION
+from engine.program.language import CompareDays
+from engine.sql_ast import day_number
 from engine.program.semantics import cell_day, cell_number, cell_text, cell_written, duration_numbers, fold, is_filled
+from engine.program.language import InHours
+from engine.program.semantics import cell_time
+from engine.program.semantics import cell_seconds
 from engine.sheet.compiler import SECTION_MARK
 from engine.sheet.model import Cell, Column, Context, Line, SheetModel, Table
 from engine.sheet.names import F_PERCENT, LABEL, NOTE, PRINTED_ROLES, RECORD, S_KEY_STATED, V_DATE, V_NUMBER, V_PERIOD, V_TEXT
@@ -284,28 +293,138 @@ class CatalogTable:
     @cached_property
     def word_counts(self) -> dict[int, list[float | None]]:
         """Each prose column's cells as their number of words (texts are stored with spaces cleaned), and each list
-        column's as its items; None for a blank or a figure."""
+        column's as its items; None for a blank, and for a figure of a list (items) or of a column of times."""
         lists = set(self.list_columns)
 
         def count(position: int, i: int, text: str) -> float:
             return float(len(self.items(position)[i])) if position in lists else float(len(text.split()))
-        return {position: [None if text is None or number is not None else count(position, i, text) for i, (text, number) in enumerate(zip(self.texts[position], self.numbers[position]))]
+        return {position: [None if self._uncounted(position, text, number) or (number is not None and position in lists) else count(position, i, text)
+                           for i, (text, number) in enumerate(zip(self.texts[position], self.numbers[position]))]
                 for position in self.prose_columns}
 
+    def _uncounted(self, position: int, text: str | None, number: float | None) -> bool:
+        """A cell of a text column with no words or characters to count: a blank, or a time of a column of times. A
+        figure a text column holds is a text of it as the sheet wrote it: "117" is a listing's name of one word and of
+        three characters, which a spreadsheet's LEN counts too, where the count left it out ("how many listings have a
+        one-word name" answered 217 of Airbnb's where 222 names are one word, 5 of them figures: the generated sweep's
+        second round, 2026-12-24)."""
+        return text is None or (number is not None and position in self.durations)
+
     @cached_property
-    def character_counts(self) -> dict[int, list[float | None]]:
-        """Each prose column's cells, lists aside, as their number of characters (texts are stored with spaces
-        cleaned); None for a blank or a figure."""
+    def character_columns(self) -> frozenset[int]:
+        """The text columns whose cells have a number of characters a question can measure ("which name is the
+        longest", "titles of more than 40 characters"): every column the sheet does not type as numbers, lists aside
+        (a list's number is its items). Until 2026-12-23 only prose held it, and "how many names have more than 29
+        characters" counted the one line holding a name the question's words were nearest (the generated sweep: none
+        of the four length families right)."""
         lists = set(self.list_columns)
-        return {position: [None if text is None or number is not None else float(len(text)) for text, number in zip(self.texts[position], self.numbers[position])]
-                for position in self.prose_columns if position not in lists}
+        return frozenset(position for position, column in enumerate(self.table.columns) if column.kind != V_NUMBER and position not in lists)
+
+    @cached_property
+    def _character_cells(self) -> dict[int, list[float | None]]:
+        return {}
 
     def characters(self, position: int) -> list[float | None]:
-        return self.character_counts[position]
+        """A text column's cells (character_columns) as their number of characters, each cell as the sheet wrote it: a
+        spreadsheet's LEN of the cell, which the answer's formula is (engine/program/output.py), so a run of spaces and
+        a space at either end count as they stand, and a figure's as written (_uncounted). None for a blank. Read once a
+        program measures the column. Counted of the text with its spaces cleaned, "how many names have more than 47
+        characters" answered 8,230 of Airbnb's listings where LEN of the cells counts 8,339: 109 names hold a run of
+        spaces or end in one (the generated sweep, 2026-12-23)."""
+        if position not in self.character_columns:
+            raise KeyError(position)
+        held = self._character_cells.get(position)
+        if held is None:
+            cells = (line.cells.get(position) for line in self.lines)
+            held = self._character_cells[position] = [
+                None if self._uncounted(position, text, number) else float(len(cell.raw if isinstance(cell.raw, str) else text))
+                for cell, text, number in zip(cells, self.texts[position], self.numbers[position])]
+        return held
 
     def counted(self, position: int, characters: bool) -> list[float | None]:
         """A Words measure's numbers per line: characters, or words (a list's items)."""
         return self.characters(position) if characters else self.words(position)
+
+    @cached_property
+    def time_columns(self) -> frozenset[int]:
+        """The columns of days whose cells write a time of day: a column of days where some cell stands past midnight
+        (semantics.cell_time). A column where every time is midnight or absent writes none: a day typed as a
+        date-time shows 00:00:00 and says nothing of the hour. Until 2026-12-23 a cell's day was read and its time
+        dropped: "how many respondents have a submitted at before 6 am" counted every line (the generated sweep over
+        DataBench's training tables, 2026-12-23: 2 of 25 questions of the time of day right)."""
+        return frozenset(position for position in range(len(self.table.columns)) if self.is_date_column(position)
+                         and any(cell_time(line.cells.get(position)) for line in self.lines))
+
+    @cached_property
+    def _time_cells(self) -> dict[int, list[int | None]]:
+        return {}
+
+    def times(self, position: int) -> list[int | None]:
+        """Each line's time of day in a column of time_columns, in minutes after midnight (a cell at 17:23 is 1043, one
+        written at 00:00 is 0); None where the cell writes no time (a day alone), for a blank cell, one that is no day
+        and one whose time is not read (semantics.cell_time). Read when a time condition or the hour groups ask, as
+        characters are (the store holds the hour only where a query reads it: store.hour_column); KeyError for a
+        column that writes no time."""
+        if position not in self.time_columns:
+            raise KeyError(position)
+        held = self._time_cells.get(position)
+        if held is None:
+            held = self._time_cells[position] = [cell_time(line.cells.get(position)) for line in self.lines]
+        return held
+
+    @cached_property
+    def _own_figures(self) -> dict[tuple[int, str], float | None]:
+        return {}
+
+    def own_figure(self, position: int, function: str) -> float | None:
+        """A figure of a column over its number cells on the data lines (CompareOwn): its average, median, highest or
+        lowest; None where no data line holds a number."""
+        key = (position, function)
+        if key not in self._own_figures:
+            held = [number for number, data in zip(self.numbers[position], self.is_data) if data and number is not None]
+            self._own_figures[key] = None if not held else {AVG: lambda: sum(held) / len(held), MEDIAN: lambda: statistics.median(held), MAX: lambda: max(held), MIN: lambda: min(held),
+                                                            DEVIATION: lambda: statistics.stdev(held) if len(held) > 1 else None}[function]()
+        return self._own_figures[key]
+
+    def own_bound(self, condition: CompareOwn) -> float | None:
+        """The number a column's cells are held against (CompareOwn): the column's own figure, that figure times the
+        condition's factor ("more than twice the average"), or the average and that many standard deviations above or
+        below it ("more than two standard deviations above the average"); None where no data line holds a number, or,
+        of standard deviations, fewer than two do."""
+        figure = self.own_figure(condition.column.position, condition.function)
+        if figure is not None and condition.deviations is not None:
+            spread = self.own_figure(condition.column.position, DEVIATION)
+            return None if spread is None else figure + condition.deviations * spread if condition.op in (GT, GE) else figure - condition.deviations * spread
+        return figure if figure is None or condition.factor is None else condition.factor * figure
+
+    def own_period(self, position: int, function: str, grain: str) -> str | None:
+        """The latest or the earliest year ("2021") or year-month ("2021-12") a date column's days hold on the data
+        lines (CompareOwn.grain), as the first digits of its ISO days; None where no data line holds a day."""
+        key = (position, function, grain)
+        if key not in self._own_figures:
+            cut = 4 if grain == GRAIN_YEAR else 7
+            held = [day[:cut] for day, data in zip(self.days[position], self.is_data) if data and day is not None]
+            self._own_figures[key] = None if not held else max(held) if function == MAX else min(held)
+        return self._own_figures[key]
+
+    def own_days(self, position: int) -> tuple[str, str] | None:
+        """The earliest and the latest day a date column holds on the data lines: every line of the column that holds
+        a day falls between them (an average over the column's years or months, language.group_average); None where no
+        data line holds a day."""
+        key = (position, "days")
+        if key not in self._own_figures:
+            held = [day for day, data in zip(self.days[position], self.is_data) if data and day is not None]
+            self._own_figures[key] = (min(held), max(held)) if held else None
+        return self._own_figures[key]
+
+    def days_between(self, start: int, end: int, i: int) -> float | None:
+        """Line ``i``'s days from the day of its column ``start`` to the day of its column ``end`` (language.DaysBetween):
+        the end's day number less the start's, as a spreadsheet subtracts two dates and as both programs compute it
+        (engine/sql_ast.py day_number); None where either cell holds no day."""
+        first, last = self.days[start][i], self.days[end][i]
+        if first is None or last is None:
+            return None
+        return float(day_number(last) - day_number(first))
 
     def items(self, position: int) -> list[tuple[str, ...] | None]:
         """A list column's cells as their items (list_items), a cell written otherwise one item, its text; None for a
@@ -321,7 +440,24 @@ class CatalogTable:
         return {}
 
     def words(self, position: int) -> list[float | None]:
-        return self.word_counts[position]
+        """A text column's cells as their number of words (texts are stored with spaces cleaned), a list's as its items,
+        a figure's as written (_uncounted); None for a blank. Prose's are counted with the table (word_counts); any
+        other text column's (character_columns) once a program measures it: "how many passengers have a name longer than
+        4 words" counted the one line holding the name the question's words were nearest, no column but prose holding
+        words (the generated sweep's second round, 2026-12-23: none of 13 right)."""
+        if position in self.word_counts:
+            return self.word_counts[position]
+        if position not in self.character_columns:
+            raise KeyError(position)
+        held = self._worded_cells.get(position)
+        if held is None:
+            held = self._worded_cells[position] = [None if self._uncounted(position, text, number) else float(len(text.split()))
+                                                   for text, number in zip(self.texts[position], self.numbers[position])]
+        return held
+
+    @cached_property
+    def _worded_cells(self) -> dict[int, list[float | None]]:
+        return {}
 
     @cached_property
     def label_folds(self) -> list[str]:
@@ -393,6 +529,10 @@ class CatalogTable:
         return _mask(i for i in range(len(self.lines)) if self._holds(condition, i))
 
     def _holds(self, condition: Condition, i: int) -> bool:
+        if isinstance(condition, Either):
+            return self._holds(condition.first, i) or self._holds(condition.second, i)
+        if isinstance(condition, Both):     # the cell holds the first part, and the second too or not, as that side says
+            return self._holds(condition.first, i) and self._holds(condition.second, i)
         if isinstance(condition, Equals):
             if isinstance(condition.value, (int, float)):
                 number = self.numbers[condition.column.position][i]
@@ -410,12 +550,16 @@ class CatalogTable:
             if text is None:
                 return False
             want = fold(condition.text)
-            return want in text if condition.anchor == ANYWHERE else text.startswith(want) if condition.anchor == STARTS else text.endswith(want) if condition.anchor == ENDS else False
+            held = want in text if condition.anchor == ANYWHERE else text.startswith(want) if condition.anchor == STARTS else text.endswith(want) if condition.anchor == ENDS else False
+            return held != condition.negated
         if isinstance(condition, InPeriod):
             day = self.days[condition.column.position][i]
             if day is None:
                 return False
             return condition.span.keeps(day)
+        if isinstance(condition, InHours):
+            minutes = self.times(condition.column.position)[i] if condition.column.position in self.time_columns else None
+            return minutes is not None and condition.keeps(minutes // 60)
         if isinstance(condition, InYears):
             number = self.numbers[condition.column.position][i]
             return number is not None and condition.first <= number <= condition.last
@@ -425,9 +569,25 @@ class CatalogTable:
         if isinstance(condition, Compare):
             number = self.numbers[condition.column.position][i]
             return number is not None and _compared(number, condition.op, condition.number)
+        if isinstance(condition, CompareOwn) and condition.grain is not None:     # a day in the column's latest or earliest year or month
+            day, end = self.days[condition.column.position][i], self.own_period(condition.column.position, condition.function, condition.grain)
+            return day is not None and end is not None and day.startswith(end)
+        if isinstance(condition, CompareOwn) and condition.within is not None:     # between the average less and plus the percent of it, both ends kept
+            number, figure = self.numbers[condition.column.position][i], self.own_figure(condition.column.position, condition.function)
+            ends = None if figure is None else (figure - condition.within / 100 * figure, figure + condition.within / 100 * figure)
+            return number is not None and ends is not None and min(ends) <= number <= max(ends)
+        if isinstance(condition, CompareOwn):
+            number, figure = self.numbers[condition.column.position][i], self.own_bound(condition)
+            return number is not None and figure is not None and _compared(number, condition.op, figure)
         if isinstance(condition, CompareColumns):
             a, b = self.numbers[condition.column.position][i], self.numbers[condition.other.position][i]
-            return a is not None and b is not None and _compared(a, condition.op, b)
+            return a is not None and b is not None and _compared(a, condition.op, b if condition.factor is None else condition.factor * b)
+        if isinstance(condition, CompareLength):
+            length = self.counted(condition.column.position, condition.measure.characters)[i]
+            return length is not None and _compared(length, condition.op, condition.number)
+        if isinstance(condition, CompareDays):
+            days = self.days_between(condition.measure.start.position, condition.measure.end.position, i)
+            return days is not None and _compared(days, condition.op, condition.number)
         if isinstance(condition, CompareLine):
             number = float(i) if isinstance(condition.column, LineOrder) else self.numbers[condition.column.position][i]
             anchor = self.line_number(condition)
@@ -466,6 +626,69 @@ class CatalogTable:
         if len(lines) <= taken.count:
             return None
         return lines[taken.count - 1] if taken.end == FIRST else lines[-taken.count]
+
+    def taken_bound(self, where: tuple[Condition, ...], taken, position: int) -> tuple[float, int | None] | None:
+        """Where lines taken by their figure's own number end (engine/program/language.py Taken.by_number): of the
+        lines ``where`` keeps that hold a number in column ``position``, ordered by that number (the highest first, or
+        the lowest) and, where two hold the same number, as the sheet lists them, the first ``count``. The number the
+        last of them holds, and that line's place where a line holding the same number stands after it and is left out
+        (None where every line holding that number is taken). None where no more lines hold a number than it takes:
+        nothing is cut. The lines are the data lines, or every line of a column only printed lines fill, as the query
+        reads them (engine/program/lowering.py), which holds each line against the bound; the cells an answer cites are
+        read the same way (output.kept_lines)."""
+        mask = self.all_mask if position in self.printed_only_columns else self.data_mask
+        for condition in where:
+            mask &= self.condition_mask(condition)
+        numbers = self.numbers[position]
+        lines = [i for i in range(len(self.lines)) if mask >> i & 1 and numbers[i] is not None]
+        if len(lines) <= taken.count:
+            return None
+        lines.sort(key=lambda i: (-numbers[i] if taken.end == HIGHEST else numbers[i], i))
+        last = lines[taken.count - 1]
+        return numbers[last], (last if numbers[lines[taken.count]] == numbers[last] else None)
+
+    @cached_property
+    def _order_keys(self) -> dict[int, list[tuple | None]]:
+        return {}
+
+    def order_keys(self, position: int) -> list[tuple | None]:
+        """Each line's value in a column as lines taken by it are ordered (engine/program/language.py Taken.by): a date
+        column's day, as ISO text, and its time of day in seconds where the column writes times (time_columns; a day
+        alone, or one whose time is not read, at its start), as (day, seconds); any other column's number, as (number,
+        0). None for a cell holding no day, or no number."""
+        held = self._order_keys.get(position)
+        if held is None:
+            if self.is_date_column(position):
+                timed = position in self.time_columns
+                held = [None if day is None else (day, (cell_seconds(line.cells.get(position)) or 0) if timed else 0)
+                        for day, line in zip(self.days[position], self.lines)]
+            else:
+                held = [None if number is None else (number, 0) for number in self.numbers[position]]
+            self._order_keys[position] = held
+        return held
+
+    def order_held(self, where: tuple[Condition, ...], taken, position: int) -> list[int]:
+        """The lines a figure of column ``position`` taken by another column's values orders (engine/program/language.py
+        Taken.by), in sheet order: those ``where`` keeps that hold a value in that column (order_keys). The lines are the
+        data lines, or every line where only printed lines fill the figure's column, as the query reads them
+        (engine/program/lowering.py _order_cut); the cells an answer cites are read the same way (output.kept_lines)."""
+        mask = self.all_mask if position in self.printed_only_columns else self.data_mask
+        for condition in where:
+            mask &= self.condition_mask(condition)
+        keys = self.order_keys(taken.by.position)
+        return [i for i in range(len(self.lines)) if mask >> i & 1 and keys[i] is not None]
+
+    def taken_lines(self, where: tuple[Condition, ...], taken, position: int) -> list[int] | None:
+        """The lines such a figure takes: of the lines it orders (order_held), ordered by their values (the highest or
+        the latest first, or the lowest or the earliest) and, where two hold the same value, as the sheet lists them,
+        the first ``count``, in that order. None where no more lines hold a value than it takes: every such line is
+        taken, nothing is cut."""
+        lines = self.order_held(where, taken, position)
+        if len(lines) <= taken.count:
+            return None
+        keys = self.order_keys(taken.by.position)
+        lines.sort(key=lambda i: keys[i], reverse=taken.end == HIGHEST)     # a sort stays stable reversed: a tie as the sheet lists it
+        return lines[:taken.count]
 
     def line_number(self, condition: CompareLine) -> float | None:
         """The number a CompareLine compares with: its column's cell on the first data line whose key is its value, or the

@@ -15,12 +15,15 @@ from datetime import date
 from decimal import Decimal
 from typing import TypeAlias
 
-from engine.sql_ast import DAYS_PER_UNIT, ISO_DAY, SQLType
+from engine.sql_ast import DAYS_PER_UNIT, ISO_DAY, TWO_ARGUMENT_AGGREGATES, SQLType
 
 _SCHEMAS = frozenset({"conversation", "knowledgebase", "public"})
-_AGGREGATES = frozenset({"SUM", "MAX", "MIN", "COUNT", "AVG", "MEDIAN", "STDEV"})
+_AGGREGATES = frozenset({"SUM", "MAX", "MIN", "COUNT", "AVG", "MEDIAN", "STDEV"}) | TWO_ARGUMENT_AGGREGATES
+# The figures of numbers alone, which read no text and are numbers whatever they read (the SQL emitter computes each
+# through its decimal function): a total, an average, a median, a deviation, a percentile and a correlation.
+NUMBER_AGGREGATES = frozenset({"SUM", "AVG", "MEDIAN", "STDEV"}) | TWO_ARGUMENT_AGGREGATES
 _BINARY = frozenset({"+", "-", "*", "/", ">", ">=", "<", "<=", "=", "<>"})   # a verdict (>, =, ...) is 1 or 0
-_COMPARISONS = frozenset({"=", "!=", "<>", ">", "<", ">=", "<=", "IS", "IS NOT", "LIKE"})
+_COMPARISONS = frozenset({"=", "!=", "<>", ">", "<", ">=", "<=", "IS", "IS NOT", "LIKE", "NOT LIKE"})
 
 
 @dataclass(frozen=True)
@@ -198,7 +201,7 @@ class FunctionValue:
     places: int | None = None
 
     def __post_init__(self) -> None:
-        if self.function not in {"LOWER", "TEXT", "MONTH", "YEAR", "YEAR_MONTH", "WEEKDAY", "ABS", "BLANK_ZERO", "ROUND"}:
+        if self.function not in {"LOWER", "TEXT", "MONTH", "YEAR", "YEAR_MONTH", "WEEKDAY", "DAY", "ABS", "BLANK_ZERO", "ROUND"}:
             raise ValueError(f"unsupported scalar function: {self.function}")
         if (self.function == "ROUND") != (self.places is not None):
             raise ValueError("only ROUND states decimal places, and always states them")
@@ -209,17 +212,21 @@ class FunctionValue:
 @dataclass(frozen=True)
 class SpanValue:
     """How long a row lasted in ``unit``s (engine.sql_ast.DateSpan): the days from ``start``'s date to ``end``'s,
-    or to ``until`` when ``end`` is empty or not given, over the unit's length in days."""
+    or to ``until`` when ``end`` is empty or not given, over the unit's length in days. A calculation's span runs
+    from one day to another and until no date (``until`` is None): it has no value where either day is missing."""
 
     start: Value
     end: Value | None
     unit: str
-    until: str
+    until: str | None
 
     def __post_init__(self) -> None:
         if self.unit not in DAYS_PER_UNIT:
             raise ValueError(f"unsupported span unit: {self.unit}")
-        if not ISO_DAY.fullmatch(self.until or ""):
+        if self.until is None:
+            if self.end is None:
+                raise ValueError("a span until no date runs to an end")
+        elif not ISO_DAY.fullmatch(self.until):
             raise ValueError("a span runs until an ISO date")
 
 
@@ -261,10 +268,15 @@ class SelectedValue:
 
 @dataclass(frozen=True)
 class AggregateValue:
+    """One figure of a reduced view's rows. ``second`` is the second argument of the two aggregates that take one
+    (engine.sql_ast TWO_ARGUMENT_AGGREGATES): a PERCENTILE's level, a number literal above 0 and below 1 (0.9 is the
+    90th percentile), and the other value a CORREL reads of each row."""
+
     name: str
     function: str
     operand: Value | None = None
     distinct: bool = False
+    second: Value | None = None
 
     def __post_init__(self) -> None:
         function = self.function.upper()
@@ -274,6 +286,13 @@ class AggregateValue:
             raise ValueError(f"{function} requires an operand")
         if self.distinct and (function != "COUNT" or self.operand is None):
             raise ValueError("distinct counting requires a COUNT operand")
+        if (function in TWO_ARGUMENT_AGGREGATES) != (self.second is not None):
+            raise ValueError("PERCENTILE and CORREL take a second argument, and no other aggregate does")
+        level = self.second.value if isinstance(self.second, LiteralValue) else None
+        if function == "PERCENTILE" and not (isinstance(level, Decimal) and 0 < level < 1):
+            raise ValueError("a percentile's level is a number above 0 and below 1")
+        if function == "CORREL" and isinstance(self.second, LiteralValue):
+            raise ValueError("a correlation reads two values of each row")
         _require_identifier(self.name, "aggregate name")
         object.__setattr__(self, "function", function)
 
@@ -803,16 +822,14 @@ class AnalysisPlan:
                     for item in view.group_by:
                         self._validate_value(item.value, stage_tables, stage_values)
                     for aggregate in view.aggregates:
-                        if aggregate.operand is not None:
-                            self._validate_value(
-                                aggregate.operand, stage_tables, stage_values
-                            )
-                            if aggregate.function in {"SUM", "AVG", "MEDIAN", "STDEV"} and self._carries_text(
-                                aggregate.operand, stage_text
-                            ):
+                        for operand in (aggregate.operand, aggregate.second):
+                            if operand is None:
+                                continue
+                            self._validate_value(operand, stage_tables, stage_values)
+                            if aggregate.function in NUMBER_AGGREGATES and self._carries_text(operand, stage_text):
                                 raise ValueError(
                                     f"{aggregate.function} needs numbers, but "
-                                    f"{_value_label(aggregate.operand)} is stored as text"
+                                    f"{_value_label(operand)} is stored as text"
                                 )
                     stage_text = {
                         item.name for item in view.group_by if self._carries_text(item.value, stage_text)
@@ -1050,7 +1067,7 @@ class AnalysisPlan:
         if isinstance(value, LiteralValue):
             return type(value.value) in {int, Decimal}
         if isinstance(value, FunctionValue):
-            return value.function in {"MONTH", "YEAR", "WEEKDAY", "ABS", "BLANK_ZERO", "ROUND"}
+            return value.function in {"MONTH", "YEAR", "WEEKDAY", "DAY", "ABS", "BLANK_ZERO", "ROUND"}
         return isinstance(value, (BinaryValue, SpanValue))
 
     def numeric_values(self) -> dict[str, frozenset[str]]:
@@ -1064,7 +1081,7 @@ class AnalysisPlan:
                     if column.type in {SQLType.INTEGER, SQLType.REAL}}
 
         def aggregate_number(aggregate, current):
-            return (aggregate.function in {"COUNT", "SUM", "AVG", "MEDIAN", "STDEV"}
+            return (aggregate.function == "COUNT" or aggregate.function in NUMBER_AGGREGATES
                     or self.numeric(aggregate.operand, current))
 
         out: dict[str, frozenset[str]] = {}

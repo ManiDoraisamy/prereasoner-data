@@ -1053,7 +1053,7 @@ class StoreNames:
         rate = self._rate(table, column)
         if rate is not None:
             return self._rate_name(held, *rate)
-        from engine.program.store import words_column
+        from engine.program.store import characters_column, words_column
 
         position = position_of(column)
         if position is None or position >= len(held.table.columns):
@@ -1061,8 +1061,17 @@ class StoreNames:
         named = self._named(held, position, self._side(table), self._restated(table, held, position))[1]
         if (table, position) in self._through:
             named = f"{named} ({self._through[(table, position)]})"
-        # a prose column's number of words is a figure of its own, named as the Result names it (output.py): a Words
-        # rank's sheet headed the count 7 "Notes" (the census of the program forms' sheets, 2026-12-16)
+        from engine.program.store import hour_column
+
+        # a time column's hour of the day is a figure of its own, named as the Result names its groups (output.py):
+        # "which hour of the day has the most respondents by submitted at" had no column of hours (2026-12-23)
+        if column == hour_column(position):
+            return f"hour of the day of {named}"
+        # a text column's number of words or of characters is a figure of its own, named as the Result names it
+        # (output.py): a Words rank's sheet headed the count 7 "Notes" (the census of the program forms' sheets,
+        # 2026-12-16), and a length's the count 81 "Name" (2026-12-23)
+        if column == characters_column(position):
+            return f"number of characters of {named}"
         return f"number of words of {named}" if column == words_column(position) else named
 
     def _rate_name(self, held, position: int, part: str, read) -> str:
@@ -1072,7 +1081,7 @@ class StoreNames:
     def provenance(self, table: str, column: str) -> dict | None:
         """The badge of ``column`` (engine/provenance.py's record), or None for a table or column that is no store's."""
         from engine.program.language import Col
-        from engine.program.store import position_of, words_column
+        from engine.program.store import characters_column, position_of, words_column
 
         held = self._held(table)
         if held is None:
@@ -1100,8 +1109,12 @@ class StoreNames:
         through = self._through.get((table, position))
         if through is not None:     # the key a side of a table reached twice is reached through (_sides_through)
             name = f"{name} ({through})"
-        if column == words_column(position):     # counted from the upload's cells, not one of them
-            return {"kind": "derived", "source": "Prereasoner", "column": self.column(table, column), "operation": "words"}
+        from engine.program.store import hour_column
+
+        if column == hour_column(position):     # read from the upload's cells, not one of them
+            return {"kind": "derived", "source": "Prereasoner", "column": self.column(table, column), "operation": "hour"}
+        if column in (words_column(position), characters_column(position)):     # counted from the upload's cells, not one of them
+            return {"kind": "derived", "source": "Prereasoner", "column": self.column(table, column), "operation": "words" if column == words_column(position) else "characters"}
         if not self.catalog.reached(Col(held.id, position)) or restated is not None:
             # a column a key's side restates is the other table's own column, its cells the upload's: never the
             # conversion or the lookup of the column it restates
@@ -1171,6 +1184,13 @@ class StoreNames:
         from engine.program.store import ROLE
 
         return column == ROLE and self.line_column(table, column)
+
+    def melted(self, table: str) -> bool:
+        """Whether store table ``table`` is a melted view of a catalog table (store.peers_of: its cells, its own columns or
+        its blank cells, one row each): a sheet of it names the upload, whose lines its rows are not."""
+        from engine.program.store import peers_of
+
+        return peers_of(table) is not None
 
     def records_only(self, table: str) -> bool:
         """Whether every line of store table ``table`` is a record: a condition on a line's role keeps them all."""

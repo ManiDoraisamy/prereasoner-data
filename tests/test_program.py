@@ -12,16 +12,20 @@ from engine.program.execute import run, run_dual
 from engine.program.index import Atom, TableIndex, stated_probability
 from engine.program.language import Stated, condition_coordinates, conditions_of, measure_columns
 from engine.program.language import (Absent, Across, Agg, Between, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Contains, DateOf, Equals, InPeriod, InSection, InYears, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, PeriodSpan, Rank, RowArithmetic, SECTION, Show, Size, Words, answer_type_of, coordinates, form_of, tables_of, is_sound, period_from_name, shown_together)
+from engine.program.language import CompareLength, Either, Groups, Named
+from engine.program.language import Both
 from engine.program.lowering import plan_schema, to_query
+from engine.program.names import EACH_BOUND, GRAIN_WEEKDAY, KEPT_REPEATED, KEPT_SINGLE, SLOT_BOUNDS, SLOT_EITHER, SLOT_GRAIN, SLOT_GROUPS, SLOT_NUMBER, SLOT_PLACE
 from engine.program.names import (A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, BEFORE, BREAKDOWN, SAME, CHECK, EQ, EVERY, IS, LT, NE, NO, VERSUS, ANSWER_TYPES, AVG, CALC, COMPARISONS, COUNT, COUNT_DISTINCT, ENDS, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, LONGEST_RUN, EV_ADDS_TWICE, EV_BARE_ZERO, EV_EMPTY, EV_FAILED, EV_FILTER_DID_NOTHING, EV_FRACTION_FOR_COUNT, EV_MANY_ROWS, EV_PRINTED_TIE, EV_RAN,
                                   EV_REPEATED_LINES, EV_ROW_COUNT_FOR_AMOUNT, EV_SHAPE_AGREES, EV_TOO_LARGE_FOR_SHARE, EV_TYPE_AGREES, EV_WRONG_KIND, EVIDENCE, FORMS, GE, GT, HIGHEST, LOWEST, MAX, MIN, MINUS, OVER, PLUS, SEMANTICS, SLOT_AGGREGATE, SLOT_FORM, SLOTS, STARTS, SUM, TIMES, coarse_type, coordinate, slot_of, GRAIN_CALENDAR_MONTH, GRAIN_MONTH, GRAIN_YEAR)
-from engine.program.output import cells_used, compress, explain, formula, read_as
+from engine.program.output import answer_columns, cells_used, compress, explain, formula, read_as
 from engine.program.scoring import Reading, Weights, score_program
 from engine.program.semantics import (SEMANTIC_COUNTS, cell_day, exact_wins, fold, share_forms, stated_number)
 from engine.program.store import RequestTables
 from engine.program.verifier import LINES_READ, MIN_RUN, adds_across_members, is_exact, significant_digits, verify, verify_one
 from engine.program.words import read_question, stands_whole
 from engine.sheet import compile_workbook, workbook_from_json
+from engine.sheet.names import P_WEEKDAY
 from engine.sql_ast import (Abs, Aggregate, ASTValidationError, BinaryExpr, BlankAsZero, ColumnRef, OrderTerm, SelectItem, SelectQuery, SQLType, render_query)
 
 
@@ -1825,7 +1829,7 @@ def test_a_column_of_prose_is_measured_by_its_characters():
     catalog, table, tables = _setup(rows)
     author, text = Col(table.id, 0), Col(table.id, 2)
     characters, words = Words(text, characters=True), Words(text)
-    assert set(table.character_counts) == {2}, table.character_counts
+    assert table.character_columns == {0, 1, 2}, table.character_columns     # every text column; Likes is numbers
     assert _answer(Agg(MAX, characters, table.id), tables) == ((67.0,),)
     assert _answer(Agg(MAX, words, table.id), tables) == ((11.0,),), "the same column by its words"
     assert _answer(Rank(ENTITY_LINE, table.id, HIGHEST, (), characters, (author,)), tables) == (("gu", 67.0),)
@@ -1839,7 +1843,7 @@ def test_a_column_of_prose_is_measured_by_its_characters():
     assert built[0] == by_words and Rank(ENTITY_LINE, table.id, HIGHEST, (), characters, (author,)) in built, built[:4]
     # negative: a column of lists counts its items and has no characters; a reading that names no prose measure builds neither
     listed = _setup([["Headline", "Keywords"], *[[f"a headline of six words {at}", f"['k{at}', 'x']"] for at in range(6)]])[1]
-    assert listed.list_columns == (1,) and set(listed.character_counts) == {0}, listed.character_counts
+    assert listed.list_columns == (1,) and listed.character_columns == {0}, listed.character_columns
     likes_read = Reading({name: 1.0 for name in coordinates(Rank(ENTITY_LINE, table.id, HIGHEST, (), Col(table.id, 3), (author,)), catalog.column_kind)})
     assert not any(isinstance(getattr(scored.program, "measure", None), Words) for scored in Decoder(catalog).decode(likes_read, k=200).programs)
 
@@ -3571,6 +3575,93 @@ def test_two_sets_of_lines_are_contrasted_by_their_averages_and_their_counts():
     assert totals in Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(totals, catalog.column_kind)}), k=50, late=True)[0][:12]
 
 
+def test_a_yes_or_no_of_any_repeated_value_is_listed_beside_whether_every_value_is_its_own():
+    """S2 (2026-12-24): "are there any duplicate songs" (Billboard) was answered False, likely correct, by whether the
+    number of different songs equals the number of lines, the check of whether every song is its own, which answers
+    the opposite yes or no; across the live code's sweep 20 such questions over 40 tables ("are there any duplicate
+    country codes", "does any food name appear more than once") were none of them decided right, and 11 were wrong
+    with no warning. Beside that check every list builds whether any value, and whether no value, is on more than one
+    line, scored by the quantifier the reading holds. Contrast: "are all names different" still lists the check of
+    every value its own, and both answer alike. Negative: a yes or no of a kept line ("is there any loan in region
+    x") still lists its own check first."""
+    catalog, table, tables = _setup(LOANS)
+    t, name, region = table.id, Col(table.id, 0), Col(table.id, 1)
+
+    def listed(program, late=False):
+        return Decoder(catalog).enumerate(Reading({coordinate: 1.0 for coordinate in coordinates(program, catalog.column_kind)}), k=50, late=late)[0]
+    every_own = Check(VERSUS, Agg(COUNT_DISTINCT, region, t), op=EQ, right=Agg(COUNT, None, t))
+    repeated, none_repeated = Check(ANY, Groups(t, region, KEPT_REPEATED)), Check(NO, Groups(t, region, KEPT_REPEATED))
+    assert _answer(every_own, tables) == (("False",),) and _answer(repeated, tables) == (("True",),), "regions repeat: any repeats, and not every one is its own"
+    assert _answer(none_repeated, tables) == (("False",),)
+    for late in (False, True):
+        assert repeated in listed(repeated, late)[:3], [read_as(program, catalog) for program in listed(repeated, late)[:5]]
+        assert none_repeated in listed(none_repeated, late)[:3]
+    assert read_as(repeated, catalog) == 'whether any Region on "Sheet1" is on more than one line', read_as(repeated, catalog)
+    # contrast: every value its own, which names do; both checks answer alike
+    names_own, names_repeated = Check(VERSUS, Agg(COUNT_DISTINCT, name, t), op=EQ, right=Agg(COUNT, None, t)), Check(NO, Groups(t, name, KEPT_REPEATED))
+    assert names_own in listed(names_own)[:12] and _answer(names_own, tables) == (("True",),) and _answer(names_repeated, tables) == (("True",),)
+    # negative: a kept line's own check
+    kept = Check(ANY, Agg(COUNT, None, t, (Equals(region, "x"),)))
+    assert listed(kept)[0] == kept, [read_as(program, catalog) for program in listed(kept)[:4]]
+
+
+def test_two_groups_are_compared_by_a_figure_of_their_lines_not_by_their_first_lines():
+    """S7 (2026-12-24): "is the average rank higher for Finance & Investments than for Technology" (Forbes) was answered
+    True, very likely correct, by whether the first Finance line's rank is above the first Technology line's, where the
+    averages say False; across the generated sweeps 13 questions comparing two groups' averages were answered by their
+    first lines, 9 right by chance and 3 wrong with no warning (Forbes; Climate, "is the average tmin higher for Summer
+    than for Spring"; Airbnbs). A check of one line's cell against another's stands only where each side keeps one
+    line (decoder._versus_lines), and so does a calculation of them (_contrast_show: "the difference in average wid
+    between affection and achievement" was 115, one line of each); the averages of two groups stand on the stock list
+    as on the late one. Contrast:
+    two lines each named ("is Ann's score above Bob's") are still a line against a line. Negative: the totals of the
+    two groups are still compared."""
+    rows = [["Name", "Team", "Score"], ["ann", "red", 9.0], ["bob", "blue", 5.0], ["cy", "red", 1.0], ["di", "blue", 6.0], ["ed", "red", 2.0]]
+    catalog, table, tables = _setup(rows)
+    t, name, team, score = table.id, Col(table.id, 0), Col(table.id, 1), Col(table.id, 2)
+    red, blue = Equals(team, "red"), Equals(team, "blue")
+
+    def listed(program, late=False):
+        return Decoder(catalog).enumerate(Reading({coordinate: 1.0 for coordinate in coordinates(program, catalog.column_kind)}), k=50, late=late)[0]
+    first_lines = Check(VERSUS, Show(t, (score,), (red,)), op=">", right=Show(t, (score,), (blue,)))
+    averages = Check(VERSUS, Agg(AVG, score, t, (red,)), op=">", right=Agg(AVG, score, t, (blue,)))
+    assert _answer(first_lines, tables)[0][0] in (True, "True"), "ann's 9 is above bob's 5"
+    assert _answer(averages, tables)[0][0] in (False, "False"), "red's 4 is not above blue's 5.5"
+    for late in (False, True):
+        assert first_lines not in listed(first_lines, late), "two groups of lines are not their first lines"
+        assert averages in listed(averages, late)[:12], [read_as(program, catalog) for program in listed(averages, late)[:6]]
+    # contrast: one line each, a line against a line
+    lines = Check(VERSUS, Show(t, (score,), (Equals(name, "ann"),)), op=">", right=Show(t, (score,), (Equals(name, "bob"),)))
+    assert lines in listed(lines)[:12] and _answer(lines, tables)[0][0] in (True, "True")
+    # negative: the two groups' totals
+    totals = Check(VERSUS, Agg(SUM, score, t, (red,)), op=">", right=Agg(SUM, score, t, (blue,)))
+    assert totals in listed(totals)[:12] and _answer(totals, tables)[0][0] in (True, "True"), "red's 12 is above blue's 11"
+    # and by a calculation: "the difference in average score between red and blue" is no difference of first lines
+    first_gap, average_gap = Calc(Show(t, (score,), (red,)), MINUS, Show(t, (score,), (blue,))), Calc(Agg(AVG, score, t, (red,)), MINUS, Agg(AVG, score, t, (blue,)))
+    assert _one(_answer(first_gap, tables)) == 4 and _one(_answer(average_gap, tables)) == -1.5
+    for late in (False, True):
+        assert first_gap not in listed(first_gap, late), "two groups of lines are not their first lines"
+        assert average_gap in listed(average_gap, late)[:12]
+    line_gap = Calc(Show(t, (score,), (Equals(name, "ann"),)), MINUS, Show(t, (score,), (Equals(name, "bob"),)))
+    assert line_gap in listed(line_gap)[:12] and _one(_answer(line_gap, tables)) == 4, "ann's 9 less bob's 5"
+    # contrast: a side that names a printed line by its label is that line, however many lines print the label (its
+    # heading's parts, the table printed again in another unit): "did us beet sugar production exceed cane sugar
+    # production in 2021/22" was answered No by the totals of every line holding each label, where the two lines say
+    # Yes (fresh dev FD-0440; outside review, 2026-12-24)
+    sugar = [["Item", "2021/22"], ["Production: beet sugar", 5000.0], ["Production: cane sugar", 4000.0],
+             ["Production: cane sugar: Florida", 2100.0], ["Production: cane sugar: Louisiana", 1500.0], ["Production: cane sugar: Texas", 400.0],
+             ["Metric: production: beet sugar", 4536.0], ["Metric: production: cane sugar", 3629.0], ["Metric: production: cane sugar: Florida", 1905.0]]
+    sugar_catalog, sugar_table, sugar_tables = _setup(sugar)
+    s, year = sugar_table.id, Col(sugar_table.id, 1)
+    beet, cane = OnLine(s, "production: beet sugar"), OnLine(s, "production: cane sugar")
+    two_lines = Check(VERSUS, Show(s, (year,), (beet,)), op=">", right=Show(s, (year,), (cane,)))
+    all_lines = Check(VERSUS, Agg(SUM, year, s, (beet,)), op=">", right=Agg(SUM, year, s, (cane,)))
+    assert _answer(two_lines, sugar_tables)[0][0] in (True, "True") and _answer(all_lines, sugar_tables)[0][0] in (False, "False"), "5,000 against 4,000; 9,536 against 13,534"
+    for late in (False, True):
+        heard = Decoder(sugar_catalog).enumerate(Reading({coordinate: 1.0 for coordinate in coordinates(two_lines, sugar_catalog.column_kind)}), k=50, late=late)[0]
+        assert two_lines in heard[:12], [read_as(program, sugar_catalog) for program in heard[:6]]
+
+
 def test_two_bounds_of_one_column_are_a_range_with_the_ends_the_question_keeps():
     """The natural-question sweep, 2026-12-23: "how many have glucose of at least 100 but under 126" was read as between
     100 and 126, both ends kept (283 where 274 is right, unwarned), and "at least 50 but under 70 mph" as bounds on two
@@ -3719,6 +3810,935 @@ def test_the_earliest_and_latest_day_of_a_date_column_are_figures():
     assert due in Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(due, catalog.column_kind)}), k=50, late=True)[0][:5]
 
 
+def test_the_days_between_a_date_columns_ends():
+    """"How many days are there between the earliest and the latest published date" was answered with the number of
+    different dates (814, where the days span 906; the generated sweep, 2026-12-23: 1 of 6 right): the contrast of a
+    column's two ends was built of number columns only. A date column's latest day less its earliest is the days between
+    them, as a spreadsheet subtracts two dates (language.day_spread), each day read by its own query and the span between
+    the two computed alike by both deterministic programs; conditions keep its lines, and a leap day inside counts.
+    Contrast: a number column's spread stands as before, on the stock list too, and the earliest less the latest is the
+    same days below zero. Negative: a day adds to, divides or subtracts from nothing but the other end of its own
+    column's days over the same lines; no line kept, no row; and the stock list builds none (a late form)."""
+    from engine.program.language import day_spread
+    from engine.program.names import SLOT_AGGREGATE, SLOT_CALC_OP, SLOT_MEASURE
+
+    rows = [["Order", "Order date", "Amount", "Region"], ["o1", "2024-12-05", 10.0, "east"], ["o2", "2025-03-20", 20.0, "west"], ["o3", "2025-03-02", 5.0, "east"],
+            ["o4", "2025-07-11", 7.0, "west"], ["o5", "2025-12-27", 8.0, "east"], ["o6", "", 3.0, "west"], ["o7", "2024-02-28", 1.0, "north"], ["o8", "2024-03-01", 2.0, "north"]]
+    catalog, table, tables = _setup(rows)
+    t, day, amount, region = table.id, Col(table.id, 1), Col(table.id, 2), Col(table.id, 3)
+    ends = lambda first, second, *where: Calc(Agg(first, DateOf(day), t, where), MINUS, Agg(second, DateOf(day), t, where))     # noqa: E731
+    span, west, north = ends(MAX, MIN), ends(MAX, MIN, Equals(region, "west")), ends(MAX, MIN, Equals(region, "north"))
+    assert day_spread(span) and _answer(span, tables) == ((668.0,),), "2024-02-28 to 2025-12-27, the blank date in neither"
+    assert _answer(west, tables) == ((113.0,),), "2025-03-20 to 2025-07-11"
+    assert _answer(north, tables) == ((2.0,),), "2024-02-28 to 2024-03-01: the leap day between them"
+    assert _answer(ends(MIN, MAX), tables) == ((-668.0,),), "the earliest less the latest: the same days, below zero"
+    assert read_as(span, catalog) == 'the number of days from the earliest of Order date on "Sheet1" to the latest of Order date on "Sheet1"'
+    assert read_as(west, catalog) == ('the number of days from the earliest of Order date on "Sheet1" where Region is "west" to the latest of Order date on "Sheet1" '
+                                      'where Region is "west"')
+    assert formula(span, tables).startswith("=(MAX('Sheet1'!B") and ") - (MIN('Sheet1'!B" in formula(span, tables), "a sheet subtracts the two dates"
+    assert answer_type_of(span, catalog.column_kind) == A_NUMBER
+    names = coordinates(span, catalog.column_kind)
+    assert coordinate(SLOT_CALC_OP, MINUS) in names and coordinate(SLOT_MEASURE, day.name) in names and coordinate(SLOT_AGGREGATE, MAX) in names, names
+    assert _listed(catalog, span)[0] == span and west in _listed(catalog, west)[:3]
+    assert not any(day_spread(program) for program in _listed(catalog, span, late=False)), "a late form: the stock list builds none"
+    # contrast: a number column's spread, as before and on both lists
+    plain = Calc(Agg(MAX, amount, t), MINUS, Agg(MIN, amount, t))
+    assert not day_spread(plain) and _answer(plain, tables) == ((19.0,),) and plain in _listed(catalog, plain, late=False) and plain in _listed(catalog, plain)
+    # negative: a day and a number, a day over a day, two days added, one end twice, the two ends of different lines
+    latest, earliest = Agg(MAX, DateOf(day), t), Agg(MIN, DateOf(day), t)
+    for other in (Calc(latest, MINUS, Agg(MIN, amount, t)), Calc(Agg(MAX, amount, t), MINUS, earliest), Calc(latest, OVER, earliest), Calc(latest, PLUS, earliest),
+                  Calc(latest, MINUS, latest), Calc(Agg(MAX, DateOf(day), t, (Equals(region, "east"),)), MINUS, earliest)):
+        assert not day_spread(other) and not is_sound(other), read_as(other, catalog)
+    assert is_sound(span) and is_sound(west)
+    assert _answer(ends(MAX, MIN, Equals(region, "south")), tables) == (), "no line kept: no days between"
+    # a rounding the question asks leaves the days as they stand: they are whole. The rounded twin, lowered as text less
+    # text, answered 2 for 1,091 days on SQLite's floats, raised a TypeError on the exact run, and was listed first
+    # under a reading asking it (outside review, 2026-12-24)
+    from engine.program.names import SLOT_PLACES
+    try:
+        Stated(span, 0, 0)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a day span is not rounded or restated in a unit")
+    rounded = {name: 1.0 for name in coordinates(span, catalog.column_kind)} | {coordinate(SLOT_PLACES, 0): 1.0}
+    listed = Decoder(catalog).enumerate(Reading(rounded), k=50, late=True, kinds=True)[0]
+    assert listed[0] == span and not any(isinstance(program, Stated) and day_spread(program.figure) for program in listed), [read_as(program, catalog) for program in listed[:3]]
+    rounded_amounts = Stated(plain, 0, 0)     # contrast: a number column's spread is rounded as asked
+    assert _answer(rounded_amounts, tables) == ((19.0,),) and rounded_amounts in Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(rounded_amounts, catalog.column_kind)}), k=50)[0]
+
+
+# Tickets opened and closed: a 10 days, b 4 (the leap day inside), c and d none (a blank date), e 0 (one day twice),
+# f -5 (closed before it was opened), g 40 (across the new year). Hours are 3 to 9.
+_TICKETS = [["Ticket", "Opened", "Closed", "Team", "Hours"],
+            ["a", "2024-01-01", "2024-01-11", "east", 3.0], ["b", "2024-02-27", "2024-03-02", "west", 4.0], ["c", "2024-05-05", "", "east", 5.0],
+            ["d", "", "2024-06-01", "west", 6.0], ["e", "2024-07-10", "2024-07-10", "east", 7.0], ["f", "2024-09-20", "2024-09-15", "west", 8.0],
+            ["g", "2023-12-25", "2024-02-03", "east", 9.0]]
+
+
+def _days_apart_listed(programs) -> bool:
+    """Does a list hold a program of the days between two date columns, as a figure or as a condition?"""
+    from engine.program.language import CompareDays, DaysBetween
+    return any(isinstance(getattr(program, "measure", None), DaysBetween) or any(isinstance(condition, CompareDays) for condition in getattr(program, "where", ()))
+               for program in programs)
+
+
+def test_the_days_between_two_date_columns_of_a_line():
+    """"What is the average number of days between recorded date and published date" (Ted: 307.2) was answered 'the
+    average of the cells in talk_id to duration', and "on average, how many days pass from user created at to date"
+    with an average of unrelated columns (the generated sweep over DataBench's training tables, 2026-12-23: none of 6
+    such questions right, each marked likely wrong): the language held no measure of two dates of one line. A line's
+    days from one of its date columns to another (language.DaysBetween) are the end's day less the start's in whole
+    days, as a spreadsheet subtracts two dates (=B2-A2), alike in the typed AST and both deterministic programs: below
+    zero where the end stands before the start, 0 for one day twice, none where either date is blank; their average,
+    highest, lowest and total over the kept lines. Contrast: the span of one date column's ends (language.day_spread)
+    and a number column's average are other programs with other answers. Negative: only the kinds list builds it, where
+    the kinds call reads a figure of the days (apart:figure), never of a table holding one date column; a column with
+    itself, two tables, a count of the days and a figure of a date fixed to one value are no programs."""
+    from engine.program.language import DaysBetween, day_spread
+    from engine.program.names import SLOT_APART
+    catalog, table, tables = _setup(_TICKETS)
+    t, opened, closed, team, hours = table.id, Col(table.id, 1), Col(table.id, 2), Col(table.id, 3), Col(table.id, 4)
+    days = DaysBetween(opened, closed)
+    average, east = Agg(AVG, days, t), Agg(AVG, days, t, (Equals(team, "east"),))
+    assert _answer(average, tables) == ((9.8,),), "10 + 4 + 0 - 5 + 40 over five lines; c and d hold one date each"
+    assert _answer(Agg(MAX, days, t), tables) == ((40.0,),) and _answer(Agg(MIN, days, t), tables) == ((-5.0,),) and _answer(Agg(SUM, days, t), tables) == ((49.0,),)
+    assert _answer(east, tables) == ((50 / 3,),), "a 10, e 0 and g 40; c has no closing day"
+    assert _answer(Agg(AVG, DaysBetween(closed, opened), t), tables) == ((-9.8,),), "the other way round: the same days, below zero"
+    assert read_as(average, catalog) == 'the average of the days from Opened to Closed on "Sheet1"'
+    assert read_as(east, catalog) == 'the average of the days from Opened to Closed on "Sheet1" where Team is "east"'
+    assert read_as(Agg(MAX, days, t, (Equals(ticket := Col(t, 0), "f"),)), catalog) == 'the highest of the days from Opened to Closed on "Sheet1" where Ticket is "f" (one line: its own figure)'
+    assert _answer(Agg(MAX, days, t, (Equals(ticket, "f"),)), tables) == ((-5.0,),)
+    assert formula(average, tables) == "=AVERAGE(FILTER(INT('Sheet1'!C2:C8)-INT('Sheet1'!B2:B8),ISNUMBER('Sheet1'!B2:B8)*ISNUMBER('Sheet1'!C2:C8)))"
+    assert formula(east, tables) == "=AVERAGE(FILTER(INT('Sheet1'!C2:C8)-INT('Sheet1'!B2:B8),ISNUMBER('Sheet1'!B2:B8)*ISNUMBER('Sheet1'!C2:C8)*('Sheet1'!D2:D8=\"east\")))"
+    assert answer_type_of(average, catalog.column_kind) == A_NUMBER and is_sound(average) and is_sound(east)
+    assert coordinates(average, catalog.column_kind) == ("form:agg", "answer_type:number", f"table:{t}", "aggregate:avg", f"measure:{t}.1", f"measure:{t}.2", "apart:figure",
+                                                         f"calc_left:measure:{t}.1", f"conditions:{t}=0")
+    # the kinds list: first under its own reading, the other order beside it for the choice to tell apart
+    listed = _listed(catalog, average)
+    assert listed[0] == average and Agg(AVG, DaysBetween(closed, opened), t) in listed and east in _listed(catalog, east)[:3], [read_as(program, catalog) for program in listed[:4]]
+    for earlier in (_listed(catalog, average, kinds=False), _listed(catalog, average, late=False), _listed(catalog, average, without=SLOT_APART)):
+        assert not _days_apart_listed(earlier), "the late list, the stock list and a reading without the kind build none"
+    # contrast: one date column's span and a number column's average
+    spread = Calc(Agg(MAX, DateOf(closed), t), MINUS, Agg(MIN, DateOf(closed), t))
+    assert day_spread(spread) and _answer(spread, tables) == ((248.0,),), "2024-01-11 to 2024-09-15"
+    assert _answer(Agg(AVG, hours, t), tables) == ((6.0,),) and Agg(AVG, hours, t) in _listed(catalog, Agg(AVG, hours, t), late=False)
+    # negative: a table of one date column
+    single, single_table, _single_tables = _setup([[row[0], row[1], row[4]] for row in _TICKETS])
+    reading = {"form:agg": 1.0, "aggregate:avg": 1.0, "answer_type:number": 1.0, "apart:figure": 1.0, f"measure:{single_table.id}.1": 1.0, f"table:{single_table.id}": 1.0}
+    assert not _days_apart_listed(Decoder(single).enumerate(Reading(reading), k=50, late=True, kinds=True)[0])
+    assert _raises(lambda: DaysBetween(opened, opened)) and _raises(lambda: DaysBetween(opened, Col("t9", 2))) and _raises(lambda: DaysBetween(opened, Col(t, -1)))
+    assert _raises(lambda: Agg(COUNT_DISTINCT, days, t)) and _raises(lambda: Agg(MAX, days, t, magnitude=True)) and _raises(lambda: Agg(AVG, days, "t9"))
+    assert not is_sound(Agg(AVG, days, t, (Equals(opened, "2024-01-01"),))), "a date fixed to one value is no figure of its days"
+
+
+def test_the_lines_kept_by_the_days_between_two_dates():
+    """"How many talks took more than 104 days from recorded date to published date" (Ted: 1,989) and "for how many
+    tweets is the date more than 1600 days after the user created at" (Boris: 1,742) were each answered with the count
+    of every line (the generated sweep, 2026-12-23): no condition held a line's two dates against a stated number.
+    CompareDays keeps the lines whose days between two of their date columns (language.DaysBetween) stand above, below,
+    at least, at most or equal to the number; a line with no day in either column never passes, in both programs.
+    Contrast: a number column held against the same number keeps other lines. Negative: built only where the kinds call
+    reads the lines kept so (apart:lines), on no earlier list and never of a table holding one date column."""
+    from engine.program.language import CompareDays, DaysBetween
+    from engine.program.names import GE, LE, SLOT_APART
+    catalog, table, tables = _setup(_TICKETS)
+    t, ticket, opened, closed, team, hours = table.id, Col(table.id, 0), Col(table.id, 1), Col(table.id, 2), Col(table.id, 3), Col(table.id, 4)
+    days = DaysBetween(opened, closed)
+    longer = Agg(COUNT, None, t, (CompareDays(days, GT, 5.0),))
+    assert _answer(longer, tables) == ((2,),), "a 10 and g 40"
+    assert _answer(Agg(COUNT, None, t, (CompareDays(days, LE, 4.0),)), tables) == ((3,),), "b 4, e 0 and f -5; c and d hold one date each"
+    assert _answer(Agg(COUNT, None, t, (CompareDays(days, EQ, 0.0),)), tables) == ((1,),) and _answer(Agg(COUNT, None, t, (CompareDays(days, LT, 0.0),)), tables) == ((1,),), "e, and f"
+    assert _answer(Agg(COUNT, None, t, (CompareDays(days, GE, 10.0), Equals(team, "east"))), tables) == ((2,),), "a and g"
+    assert _answer(Agg(COUNT, None, t, (CompareDays(DaysBetween(closed, opened), GE, 5.0),)), tables) == ((1,),), "the other way round: f, closed five days before it was opened"
+    assert _answer(Show(t, (ticket,), (CompareDays(days, GT, 5.0),), listing=True), tables) == (("a",), ("g",))
+    assert _answer(Agg(AVG, hours, t, (CompareDays(days, GT, 5.0),)), tables) == ((6.0,),), "a figure of the lines kept: 3 and 9"
+    assert read_as(longer, catalog) == 'the number of lines on "Sheet1" where Closed is more than 5 days after Opened'
+    assert read_as(Agg(COUNT, None, t, (CompareDays(days, EQ, 1.0),)), catalog) == 'the number of lines on "Sheet1" where Closed is exactly 1 day after Opened'
+    assert formula(longer, tables) == "=SUMPRODUCT(--((ISNUMBER('Sheet1'!B2:B8)*ISNUMBER('Sheet1'!C2:C8)*IFERROR((INT('Sheet1'!C2:C8)-INT('Sheet1'!B2:B8))>5,0))))"
+    assert coordinates(longer, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:count", f"filter:{t}.1", f"filter:{t}.2", "comparison:>", "number:5",
+                                                        "apart:lines", f"conditions:{t}=1")
+    assert is_sound(longer) and answer_type_of(longer, catalog.column_kind) == A_COUNT
+    # the kinds list: both orders, the choice's to tell apart; on no earlier list, nor without the kind
+    listed = _listed(catalog, longer)
+    assert longer in listed[:2] and Agg(COUNT, None, t, (CompareDays(DaysBetween(closed, opened), GT, 5.0),)) in listed[:2], [read_as(program, catalog) for program in listed[:4]]
+    for earlier in (_listed(catalog, longer, kinds=False), _listed(catalog, longer, late=False), _listed(catalog, longer, without=SLOT_APART)):
+        assert not _days_apart_listed(earlier), "the late list, the stock list and a reading without the kind build none"
+    # contrast: a number column held against the same number
+    assert _answer(Agg(COUNT, None, t, (Compare(hours, GT, 5.0),)), tables) == ((4,),), "6, 7, 8 and 9 hours"
+    # negative: a table of one date column; a comparison of no kind, of no days
+    single, single_table, _single_tables = _setup([[row[0], row[1], row[4]] for row in _TICKETS])
+    s = single_table.id
+    reading = {"form:agg": 1.0, "aggregate:count": 1.0, "answer_type:count": 1.0, "apart:lines": 1.0, "comparison:>": 1.0, "number:5": 1.0, f"filter:{s}.1": 1.0, f"table:{s}": 1.0, f"conditions:{s}=1": 1.0}
+    assert not _days_apart_listed(Decoder(single).enumerate(Reading(reading), k=50, late=True, kinds=True)[0])
+    assert _raises(lambda: CompareDays(days, "~", 5.0)) and _raises(lambda: CompareDays(opened, GT, 5.0))
+
+
+def test_a_day_of_any_month_keeps_the_lines_dated_on_it():
+    """"How many talks have a recorded date on day 15 of any month" (Ted: 229) was answered 'the number of lines where
+    recorded_date holds "15"' (525: the letters "15" inside the year 2015 too), with no warning, as on Climate and
+    Airbnbs, and "how many properties have an actualización on the 1st of a month" with the count of every line (the
+    generated sweep over DataBench's training tables, 2026-12-23: 7 of 19 right, 5 served wrong with no warning). A day
+    of any month of any year is a period (PeriodSpan.monthday, named "d15"), its InPeriod the date's day of the month
+    read from the ISO text as its month is, alike in the typed AST and both deterministic programs: a time of day does
+    not move it, a blank date is on no day, and a year beside it keeps both. Contrast: the letters "15" in the cells are
+    another condition with another answer. Negative: only the kinds list builds it, from a period coordinate only the
+    kinds call writes, never of a number column's serial days; a day 0 or 32, or a day with a month or a start, is no
+    period."""
+    from engine.sheet.names import P_DAY, P_MONTH, P_YEAR
+    rows = [["Talk", "Recorded", "Views"], ["a", "2015-03-15", 1.0], ["b", "2015-04-02", 2.0], ["c", "2016-01-15 10:00:00", 3.0], ["d", "", 4.0],
+            ["e", "2020-02-15", 5.0], ["f", "2015-12-01", 6.0], ["g", "2021-07-31", 7.0]]
+    catalog, table, tables = _setup(rows)
+    t, day, views = table.id, Col(table.id, 1), Col(table.id, 2)
+    fifteenth = PeriodSpan(P_DAY, monthday=15)
+    assert fifteenth.name == "d15" and period_from_name("d15") == fifteenth and period_from_name("d01") == PeriodSpan(P_DAY, monthday=1)
+    assert fifteenth.keeps("2015-03-15") and fifteenth.keeps("2016-01-15") and not fifteenth.keeps("2015-04-02")
+    on_15th = Agg(COUNT, None, t, (InPeriod(day, fifteenth),))
+    assert _answer(on_15th, tables) == ((3,),), "a, c (its time of day aside) and e; d has no date"
+    in_2015 = Agg(COUNT, None, t, (InPeriod(day, fifteenth), InPeriod(day, PeriodSpan(P_YEAR, "2015-01-01", "2015-12-31"))))
+    assert _answer(in_2015, tables) == ((1,),), "a alone: the 15th of a month in 2015"
+    assert _answer(Agg(SUM, views, t, (InPeriod(day, PeriodSpan(P_DAY, monthday=31)),)), tables) == ((7.0,),) and _answer(Agg(COUNT, None, t, (InPeriod(day, PeriodSpan(P_DAY, monthday=1)),)), tables) == ((1,),)
+    assert _answer(Show(t, (Col(t, 0),), (InPeriod(day, fifteenth),), listing=True), tables) == (("a",), ("c",), ("e",))
+    assert read_as(on_15th, catalog) == 'the number of lines on "Sheet1" where Recorded falls on day 15 of a month'
+    assert read_as(in_2015, catalog) == 'the number of lines on "Sheet1" where Recorded falls on day 15 of a month and Recorded falls in 2015'
+    assert formula(on_15th, tables) == "=COUNTA('Sheet1'!A2,'Sheet1'!A4,'Sheet1'!A6)", "no plain criterion: the kept cells are counted"
+    assert coordinates(on_15th, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:count", f"filter:{t}.1", "period:d15", f"conditions:{t}=1")
+    # the kinds list, with the year beside it; on no earlier list, whatever the reading holds
+    assert _listed(catalog, on_15th)[0] == on_15th and in_2015 in _listed(catalog, in_2015)[:3]
+    for earlier in (_listed(catalog, on_15th, kinds=False), _listed(catalog, on_15th, late=False), _listed(catalog, on_15th, without="period")):
+        assert not any(isinstance(condition, InPeriod) and condition.span.monthday is not None for program in earlier for condition in getattr(program, "where", ())), \
+            "the late list, the stock list and a reading without the period build none"
+    # contrast: the letters "15" in the cells, the year 2015 among them
+    assert _answer(Agg(COUNT, None, t, (Contains(day, "15"),)), tables) == ((5,),), "a, b, c, e and f"
+    # negative: a number column's serial days; no such day
+    serial = {"form:agg": 1.0, "aggregate:count": 1.0, "answer_type:count": 1.0, f"filter:{t}.2": 1.0, "period:d15": 1.0, f"table:{t}": 1.0, f"conditions:{t}=1": 1.0}
+    assert not any(isinstance(condition, InPeriod) and condition.column == views for program in Decoder(catalog).enumerate(Reading(serial), k=50, late=True, kinds=True)[0]
+                   for condition in getattr(program, "where", ()))
+    for bad in (lambda: PeriodSpan(P_DAY, monthday=0), lambda: PeriodSpan(P_DAY, monthday=32), lambda: PeriodSpan(P_MONTH, monthday=15), lambda: PeriodSpan(P_DAY, "2020-01-15", monthday=15),
+                lambda: PeriodSpan(P_DAY, month=3, monthday=15), lambda: PeriodSpan(P_DAY, monthday=True)):
+        assert _raises(bad)
+
+
+def test_a_date_columns_different_years_and_months_are_counted():
+    """"How many different years does the published date cover" was answered with a figure for each year (2021: 4,953,
+    2020: 1,753, 2019: 1,313, where the answer is 3; the generated sweep, 2026-12-23: none of 8 right): a distinct count
+    read a column's cells and nothing of a date but its days. The different years, or year-months, of a date column's
+    days are counted (Agg.grain), each period a column of its own on the sheets, in both deterministic programs; a blank
+    date is in none, and conditions keep their lines. Contrast: the different days stand as before, on the stock list
+    too. Negative: only a distinct count takes a grain, and the stock list builds none (a late form)."""
+    from engine.program.names import GRAIN_MONTH, GRAIN_WEEKDAY, GRAIN_YEAR
+
+    rows = [["Order", "Order date", "Amount", "Region"], ["o1", "2024-12-05", 10.0, "east"], ["o2", "2025-03-20", 20.0, "west"], ["o3", "2025-03-02", 5.0, "east"],
+            ["o4", "2025-07-11", 7.0, "west"], ["o5", "2025-12-27", 8.0, "east"], ["o6", "", 3.0, "west"], ["o7", "2023-01-01", 1.0, "west"], ["o8", "2025-03-20", 2.0, "east"]]
+    catalog, table, tables = _setup(rows)
+    t, day, amount, region = table.id, Col(table.id, 1), Col(table.id, 2), Col(table.id, 3)
+    years, months, days = Agg(COUNT_DISTINCT, day, t, grain=GRAIN_YEAR), Agg(COUNT_DISTINCT, day, t, grain=GRAIN_MONTH), Agg(COUNT_DISTINCT, day, t)
+    assert _answer(years, tables) == ((3,),), "2023, 2024 and 2025; the blank date in none"
+    assert _answer(months, tables) == ((5,),), "2023-01, 2024-12, 2025-03 (three lines), 2025-07 and 2025-12"
+    assert _answer(days, tables) == ((6,),), "the different days, as before: 2025-03-20 twice"
+    east = Agg(COUNT_DISTINCT, day, t, (Equals(region, "east"),), grain=GRAIN_YEAR)
+    assert _answer(east, tables) == ((2,),) and _answer(Agg(COUNT_DISTINCT, day, t, (Equals(region, "west"),), grain=GRAIN_MONTH), tables) == ((3,),)
+    assert _answer(Agg(COUNT_DISTINCT, day, t, (Equals(region, "north"),), grain=GRAIN_YEAR), tables) == ((0,),), "no line kept: no year"
+    assert read_as(years, catalog) == 'the number of different years of Order date on "Sheet1"' and read_as(months, catalog) == 'the number of different months of Order date on "Sheet1"'
+    assert read_as(east, catalog) == 'the number of different years of Order date on "Sheet1" where Region is "east"'
+    assert read_as(days, catalog) == 'the number of different Order date on "Sheet1"'
+    assert formula(years, tables).startswith("=COUNTA(UNIQUE(YEAR(VSTACK(") and formula(months, tables).startswith('=COUNTA(UNIQUE(TEXT(VSTACK(') and '"yyyy-mm"' in formula(months, tables)
+    assert answer_type_of(years, catalog.column_kind) == A_COUNT
+    late, stock = _listed(catalog, years), _listed(catalog, years, late=False)
+    assert years in late and days in late and months in _listed(catalog, months), [read_as(program, catalog) for program in late[:6]]
+    assert months not in late and years not in _listed(catalog, months), "the years or the months, as the kinds call reads the question (extent:year, extent:year_month)"
+    assert coordinates(years, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:countd", f"measure:{t}.1", "extent:year", f"conditions:{t}=0")
+    for earlier in (stock, _listed(catalog, years, kinds=False)):
+        assert days in earlier and not any(isinstance(program, Agg) and program.grain is not None for program in earlier), "a form of the kinds list: the stock list and the late list count the days alone"
+    assert east in _listed(catalog, east)
+    assert not any(isinstance(program, Agg) and program.grain is not None and program.measure != day for program in late), "of a date column alone"
+    for function, measure, extra in ((COUNT, None, {}), (SUM, amount, {}), (MAX, DateOf(day), {}), (COUNT_DISTINCT, day, {"items": True})):
+        try:
+            Agg(function, measure, t, grain=GRAIN_YEAR, **extra)
+        except ValueError:
+            continue
+        raise AssertionError("only a distinct count of a column counts its years or months")
+    try:
+        Agg(COUNT_DISTINCT, day, t, grain=GRAIN_WEEKDAY)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a distinct count's grain is a year or a month")
+
+
+def test_the_pairs_two_columns_make_are_counted_ranked_and_broken_down():
+    """"Which pair of sex and chest pain type has the most patients" was answered with one column's top value among the
+    other's lines, "how many different combinations of sex and chest pain type are there" with one column's different
+    values, and "the average age by sex and chest pain type" with one average (the generated sweep, 2026-12-23: none of
+    34 pair questions right). Two columns' values make pairs on the data lines, a line blank in either in none: the
+    pairs are counted apart (Agg.also), ranked by their lines or by a figure with both cells shown (Rank.also), and
+    given a figure each (a breakdown's two keys); both emitters alike. Built for the late list alone, among a slot's
+    likeliest columns, each pair scored as its two columns together. Contrast: one column's different values and its top
+    value, and the different combinations listed. Negative: a column makes no pair with itself, nor with a column a
+    condition fixes to one value; a pair's rank takes no grain, place, stated tie or figure alone; the stock list builds
+    none, and a reading that names one key lists its own rank first."""
+    from engine.program.language import is_sound
+    from engine.program.names import SLOT_KEY, TIE_UP
+
+    rows = [["Patient", "Sex", "Pain", "Age"], ["p1", "M", "ASY", 40], ["p2", "M", "ASY", 50], ["p3", "F", "ASY", 60], ["p4", "F", "NAP", 30], ["p5", "M", "nap", 45],
+            ["p6", "M", "", 33], ["p7", "", "ATA", 61], ["p8", "F", "NAP", 52], ["p9", "m", "ASY", 47]]
+    catalog, table, tables = _setup(rows)
+    t, sex, pain, age = table.id, Col(table.id, 1), Col(table.id, 2), Col(table.id, 3)
+    pairs = Agg(COUNT_DISTINCT, sex, t, also=pain)
+    top = Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=sex, function=COUNT, also=pain)
+    each = Breakdown(COUNT, None, t, (sex, pain))
+    # counted: M with ASY and NAP, F with ASY and NAP; p6 has no pain type and p7 no sex, and "m" and "nap" are M and NAP
+    assert _answer(pairs, tables) == ((4,),)
+    assert _answer(Agg(COUNT_DISTINCT, sex, t, (Compare(age, LT, 45.0),), also=pain), tables) == ((2,),), "p1 (M, ASY) and p4 (F, NAP); p6 is under 45 too and in no pair"
+    assert _answer(Agg(COUNT_DISTINCT, sex, t, (Compare(age, GT, 90.0),), also=pain), tables) == ((0,),)
+    # ranked: both cells shown in the sheet's spelling, the figure last; every tied pair kept; several, and a place below the top, one by one
+    assert _answer(top, tables) == (("M", "ASY", 3),)
+    assert _answer(Rank(ENTITY_GROUP, t, LOWEST, (), None, key=sex, function=COUNT, also=pain), tables) == (("F", "ASY", 1), ("M", "NAP", 1))
+    assert _answer(Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=sex, function=COUNT, also=pain, count=2), tables) == (("M", "ASY", 3), ("F", "NAP", 2))
+    assert _answer(Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=sex, function=COUNT, also=pain, nth=2), tables) == (("F", "NAP", 2),)
+    assert _answer(Rank(ENTITY_GROUP, t, HIGHEST, (), age, key=sex, function=AVG, also=pain), tables) == (("F", "ASY", 60.0),)
+    assert _answer(Rank(ENTITY_GROUP, t, HIGHEST, (Compare(age, LT, 60.0),), age, key=sex, function=SUM, also=pain), tables) == (("M", "ASY", 137.0),), "40, 50 and 47"
+    # a figure for each pair, in the order the pairs first appear
+    assert _answer(each, tables) == (("M", "ASY", 3), ("F", "ASY", 1), ("F", "NAP", 2), ("M", "NAP", 1))
+    assert _answer(Breakdown(AVG, age, t, (sex, pain)), tables) == (("M", "ASY", 137.0 / 3), ("F", "ASY", 60.0), ("F", "NAP", 41.0), ("M", "NAP", 45.0))
+    # the same profile, other readings: one column's different values and its top value, and the combinations listed
+    assert _answer(Agg(COUNT_DISTINCT, sex, t), tables) == ((2,),) and _answer(Agg(COUNT_DISTINCT, pain, t), tables) == ((3,),)
+    assert _answer(Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=sex, function=COUNT), tables) == (("M", 5),)
+    assert _answer(Show(t, (sex, pain), listing=True), tables) == (("M", "ASY"), ("F", "ASY"), ("F", "NAP"), ("M", "NAP"))
+    assert read_as(pairs, catalog) == 'the number of different pairs of Sex and Pain on "Sheet1"'
+    assert read_as(top, catalog) == 'the pair of Sex and Pain with the most lines on "Sheet1"'
+    assert read_as(Rank(ENTITY_GROUP, t, HIGHEST, (), age, key=sex, function=AVG, also=pain, count=2), catalog) == 'the 2 pairs of Sex and Pain with the highest average of Age on "Sheet1"'
+    assert formula(pairs, tables) == """=IFERROR(ROWS(UNIQUE(FILTER(HSTACK('Sheet1'!B2:B10,'Sheet1'!C2:C10),('Sheet1'!B2:B10<>"")*('Sheet1'!C2:C10<>"")))),0)""", formula(pairs, tables)
+    assert formula(top, tables) == """=TAKE(GROUPBY(HSTACK('Sheet1'!B2:B10,'Sheet1'!C2:C10),'Sheet1'!B2:B10,COUNTA,0,0,-3,('Sheet1'!B2:B10<>"")*('Sheet1'!C2:C10<>"")),1)""", formula(top, tables)
+    assert formula(Rank(ENTITY_GROUP, t, LOWEST, (), None, key=sex, function=COUNT, also=pain, nth=2), tables).startswith("=CHOOSEROWS(GROUPBY(") and formula(Rank(ENTITY_GROUP, t, LOWEST, (), None, key=sex, function=COUNT, also=pain, nth=2), tables).endswith(",2)")
+    assert coordinates(pairs, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:countd", f"measure:{t}.1", f"measure:{t}.2", "pairs:counted", f"conditions:{t}=0")
+    assert coordinates(top, catalog.column_kind) == ("form:rank", "answer_type:name", f"table:{t}", "entity:group", "direction:highest", "aggregate:count", f"key:{t}.1", f"key:{t}.2", "pairs:ranked",
+                                                       f"conditions:{t}=0")
+    assert "pairs:each" in coordinates(each, catalog.column_kind) and "pairs:each" not in coordinates(Breakdown(COUNT, None, t, (sex,)), catalog.column_kind)
+    # the cells behind them: both cells of each line in a pair, or of the top pair's lines
+    assert compress(cells_used(pairs, tables, ())) == ("'Sheet1'!B2:B6", "'Sheet1'!B9:B10", "'Sheet1'!C2:C6", "'Sheet1'!C9:C10")
+    assert compress(cells_used(top, tables, run(top, tables).rows)) == ("'Sheet1'!B2:B3", "'Sheet1'!B10", "'Sheet1'!C2:C3", "'Sheet1'!C10")
+    # no pair of a column with itself, nor with a grain, a place, a stated tie, a figure alone, or of a list's items
+    assert _raises(lambda: Agg(COUNT_DISTINCT, sex, t, also=sex)) and _raises(lambda: Agg(COUNT, None, t, also=pain)) and _raises(lambda: Agg(COUNT_DISTINCT, sex, t, also=pain, items=True))
+    assert _raises(lambda: Agg(COUNT_DISTINCT, sex, t, also=pain, grain=GRAIN_YEAR)) and _raises(lambda: Agg(SUM, age, t, also=pain))
+    assert _raises(lambda: Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=sex, function=COUNT, also=sex)) and _raises(lambda: Rank(ENTITY_LINE, t, HIGHEST, (), age, shown=(sex,), also=pain))
+    assert _raises(lambda: Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=sex, function=COUNT, also=pain, figure=True)) and _raises(lambda: Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=sex, function=COUNT, also=pain, tie=TIE_UP))
+    assert _raises(lambda: Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=sex, function=COUNT, also=pain, grain=GRAIN_YEAR))
+    # a column a condition fixes to one value makes no pairs, and a pair's own key is no figure of it
+    assert not is_sound(Agg(COUNT_DISTINCT, sex, t, (Equals(pain, "asy"),), also=pain)) and not is_sound(Rank(ENTITY_GROUP, t, HIGHEST, (Equals(pain, "asy"),), None, key=sex, function=COUNT, also=pain))
+    assert is_sound(pairs) and is_sound(top) and is_sound(Rank(ENTITY_GROUP, t, HIGHEST, (Compare(age, LT, 60.0),), None, key=sex, function=COUNT, also=pain))
+    # the decoder: the kinds list builds each for a reading that names both columns, only where the kinds call reads
+    # what the question asks of pairs (pairs:counted, pairs:ranked, pairs:each), and the stock list and the late list none
+    from engine.program.names import SLOT_PAIRS
+    paired = lambda programs: [listed for listed in programs if (isinstance(listed, (Agg, Rank)) and listed.also is not None) or (isinstance(listed, Breakdown) and len(listed.keys) == 2)]     # noqa: E731
+    for program in (pairs, top, each, Rank(ENTITY_GROUP, t, HIGHEST, (), age, key=sex, function=AVG, also=pain), Breakdown(AVG, age, t, (sex, pain))):
+        assert _listed(catalog, program)[0] == program, read_as(program, catalog)
+        assert not paired(_listed(catalog, program, late=False)) and not paired(_listed(catalog, program, kinds=False)), "a form of the kinds list: the stock list and the late list build none"
+        assert not paired(_listed(catalog, program, without=SLOT_PAIRS)), "nor the kinds list, where the kinds call reads no pairs"
+    assert all(isinstance(listed, Agg) for listed in paired(_listed(catalog, pairs))) and all(isinstance(listed, Rank) for listed in paired(_listed(catalog, top))), "what it reads is asked of them, alone"
+    # a reading that names one key lists that key's own rank first, the pair below it
+    single = Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=sex, function=COUNT)
+    assert _listed(catalog, single)[0] == single and _listed(catalog, top, without=SLOT_KEY)[0] != top
+    assert _listed(catalog, Agg(COUNT_DISTINCT, sex, t))[0] == Agg(COUNT_DISTINCT, sex, t)
+
+
+def test_a_percentile_of_a_number_column():
+    """"What is the 90th percentile of ladder score", "75th percentile pregnancies", "what is the first quartile of
+    fare" were answered with the column's average, each warned (the generated sweep, 2026-12-23: 34 of 35 so): between
+    a column's lowest and its highest the language had its median and no other number. A percentile (Agg.level, a whole
+    percent from 1 to 99) is the number that percent of the way up the kept numbers in their order, as a spreadsheet's
+    PERCENTILE and pandas' quantile give it: the one at position level / 100 x (count - 1), counted from 0, and between
+    two positions the lower number and that share of the step up; a blank is skipped, and of no number there is none.
+    Both emitters agree with the typed query (one function, engine.numeric decimal_percentile). Built for the kinds
+    list alone, of the number columns the reading names and under the conditions it holds, at each percent the kinds
+    call reads (percentile:90). Contrast: the 50th percentile is the median, which stands as before, and the same
+    percent among one team's lines is another number. Negative: no percentile of no number; none without a percent, at
+    a percent outside 1 to 99, of a count, of a figure a line computes, by its size or with a second column, and no
+    other figure takes a percent; the stock list and the late list build none, nor the kinds list where the kinds call
+    reads no percentile."""
+    from engine.program.names import MEDIAN, PERCENTILE, SLOT_PERCENTILE
+
+    rows = [["Name", "Team", "Pay", "Grade"], ["Ann", "East", 10.0, 3], ["Bo", "East", 40.0, 1], ["Cy", "West", 20.0, 4], ["Di", "West", None, None], ["Ed", "East", 75.0, 2],
+            ["Flo", "West", 30.0, None]]
+    catalog, table, tables = _setup(rows)
+    t, name, team, pay, grade = table.id, Col(table.id, 0), Col(table.id, 1), Col(table.id, 2), Col(table.id, 3)
+    at = lambda percent, column=pay, *where: Agg(PERCENTILE, column, t, where, level=percent)     # noqa: E731
+    figure = lambda program: _one(_answer(program, tables))     # noqa: E731
+    # Grade's numbers are 1 2 3 4: the 90th percentile stands at position 0.9 x 3 = 2.7, the 3 and 0.7 of the step to 4
+    assert abs(figure(at(90, grade)) - 3.7) < 1e-9
+    assert abs(figure(at(25, grade)) - 1.75) < 1e-9 and abs(figure(at(1, grade)) - 1.03) < 1e-9 and abs(figure(at(99, grade)) - 3.97) < 1e-9, "positions 0.75, 0.03 and 2.97"
+    # Pay's are 10 20 30 40 75, Di's blank skipped: position 3.6 is the 40 and 0.6 of the 35 up to 75; positions 1 and 3
+    # are numbers of the column; position 0.4 is the 10 and 0.4 of the 10 up to 20
+    assert abs(figure(at(90)) - 61.0) < 1e-9 and figure(at(25)) == 20.0 and figure(at(75)) == 40.0 and abs(figure(at(10)) - 14.0) < 1e-9
+    # the same profile, other readings: the 50th percentile is the median, and neither it nor the average (35) the
+    # question was answered with is the 90th; the same percent of one team's lines is another number
+    assert figure(at(50)) == 30.0 == figure(Agg(MEDIAN, pay, t)) and abs(figure(at(50, grade)) - 2.5) < 1e-9 and abs(figure(Agg(MEDIAN, grade, t)) - 2.5) < 1e-9
+    assert figure(Agg(AVG, pay, t)) == 35.0 and figure(at(90)) not in (figure(Agg(MEDIAN, pay, t)), figure(Agg(AVG, pay, t)))
+    west = at(25, pay, Equals(team, "west"))
+    assert abs(figure(west) - 22.5) < 1e-9, "20 30: position 0.25"
+    assert abs(figure(at(90, pay, Equals(team, "east"))) - 68.0) < 1e-9, "10 40 75: position 1.8, the 40 and 0.8 of the 35 up to 75"
+    assert figure(at(90, pay, Equals(name, "ann"))) == 10.0 == figure(at(1, pay, Equals(name, "ann"))), "one number is its every percentile"
+    assert _answer(at(90, pay, Equals(name, "di")), tables) == (), "no number, no percentile"
+    assert read_as(at(90), catalog) == 'the 90th percentile of Pay on "Sheet1"' and read_as(west, catalog) == 'the 25th percentile of Pay on "Sheet1" where Team is "West"'
+    assert [read_as(at(percent), catalog).split(" percentile")[0] for percent in (1, 2, 3, 5, 11, 12, 13, 21, 22, 23, 99)] == \
+        ["the 1st", "the 2nd", "the 3rd", "the 5th", "the 11th", "the 12th", "the 13th", "the 21st", "the 22nd", "the 23rd", "the 99th"]
+    assert formula(at(90), tables) == "=PERCENTILE('Sheet1'!C2:C7,0.9)" and formula(at(5, grade), tables) == "=PERCENTILE('Sheet1'!D2:D7,0.05)"
+    assert formula(west, tables) == "=PERCENTILE(VSTACK('Sheet1'!C4,'Sheet1'!C7),0.25)", "no PERCENTILEIFS: the kept cells"
+    assert formula(at(90, pay, Equals(name, "di")), tables) == "=NA()", "of no number a sheet has no percentile either"
+    assert answer_type_of(at(90), catalog.column_kind) == A_NUMBER and answer_columns(at(90), catalog) == ("90th percentile Pay",)
+    assert coordinates(at(90), catalog.column_kind) == ("form:agg", "answer_type:number", f"table:{t}", "percentile:90", f"measure:{t}.2", f"conditions:{t}=0")
+    assert compress(cells_used(at(90), tables, ())) == ("'Sheet1'!C2:C4", "'Sheet1'!C6:C7") and compress(cells_used(west, tables, ())) == ("'Sheet1'!C4", "'Sheet1'!C7")
+    # no percentile without a percent, at a percent outside 1 to 99 or not whole, of a count, of a figure a line
+    # computes, by its size or with a second column; and no other figure takes a percent
+    assert _raises(lambda: Agg(PERCENTILE, pay, t)) and _raises(lambda: at(0)) and _raises(lambda: at(100)) and _raises(lambda: at(2.5)) and _raises(lambda: at(True))
+    assert _raises(lambda: Agg(PERCENTILE, None, t, level=90)) and _raises(lambda: Agg(PERCENTILE, RowArithmetic(pay, "-", grade), t, level=90))
+    assert _raises(lambda: Agg(PERCENTILE, pay, t, level=90, magnitude=True)) and _raises(lambda: Agg(PERCENTILE, pay, t, level=90, also=grade))
+    assert _raises(lambda: Agg(MEDIAN, pay, t, level=50)) and _raises(lambda: Agg(SUM, pay, t, level=90)) and _raises(lambda: Agg(COUNT, None, t, level=90))
+    # a column a condition fixes to one value holds one number: no percentile of it
+    assert is_sound(at(90)) and is_sound(west) and not is_sound(at(90, pay, Equals(pay, 40.0)))
+    # the decoder: the kinds list builds it of the number columns the reading names, under the reading's conditions, at
+    # the percent the kinds call reads (percentile:<percent>); the stock list and the late list build none
+    percentiles = lambda programs: [listed for listed in programs if isinstance(listed, Agg) and listed.function == PERCENTILE]     # noqa: E731
+    for program in (at(90), at(25), at(90, grade), west):
+        assert _listed(catalog, program)[0] == program, read_as(program, catalog)
+        assert not percentiles(_listed(catalog, program, late=False)) and not percentiles(_listed(catalog, program, kinds=False)), "a form of the kinds list: the stock list and the late list build none"
+        assert not percentiles(_listed(catalog, program, without=SLOT_PERCENTILE)), "nor the kinds list, where the kinds call reads no percentile"
+    assert {listed.level for listed in percentiles(_listed(catalog, at(90)))} == {90}, "at the percent it reads, alone"
+    quartiles = {read: 1.0 for read in coordinates(at(25), catalog.column_kind)} | {coordinate(SLOT_PERCENTILE, 75): 1.0}
+    assert {listed.level for listed in percentiles(Decoder(catalog).enumerate(Reading(quartiles), k=50, late=True, kinds=True)[0])} == {25, 75}, "each percent the kinds call reads"
+    # a median, as before: the reading that names it lists it first, and no percentile beside it
+    median = Agg(MEDIAN, pay, t)
+    assert _listed(catalog, median)[0] == median and not percentiles(_listed(catalog, median))
+
+
+# the sheet itself: Score a split cell ("3-1"), Notes blank on every line, City (text) and Age (numbers) on two lines
+# each, Fare on one
+PASSENGER_BLANKS = [["Name", "City", "Age", "Score", "Fare", "Notes"],
+                    ["Ann", "Paris", 30.0, "3-1", 7.25, ""], ["Bo", "", 41.0, "2-2", 8.05, ""], ["Cy", "Lyon", None, "0-1", 9.5, ""],
+                    ["Di", "Nice", 25.0, "1", 10.0, ""], ["Ed", "", 33.0, "4-2", None, ""], ["Flo", "Rome", None, "2", 12.0, ""],
+                    ["Gus", "Oslo", 52.0, "1-1", 6.5, ""], ["Hal", "Bern", 47.0, "5-0", 7.0, ""], ["Ivy", "Rome", 29.0, "2-3", 8.0, ""],
+                    ["Jo", "Lima", 38.0, "0-0", 9.0, ""]]
+
+
+def test_the_sheets_own_columns_counted_and_the_column_holding_the_most_blank_cells():
+    """"How many columns does the sheet have" and "how many columns are there in the sheet" were answered with the
+    number of lines (Heart's 12 columns read 918, Titanic's 8 read 887, Climate's 26 read 36,858), and "which column
+    has the most missing values" or "which column has the most blank cells" with the column of the highest total
+    ('which of Pclass to Fare is highest on "Titanic"': Fare, where it is age) or of the most of some text (the
+    generated sweep over DataBench's training tables, 2026-12-23: none of 47 right, and 3 of 29). Two forms of the
+    kinds list, read by the kinds call's question of the sheet itself (sheet:columns, sheet:blanks): the number of the
+    table's own columns, no split cell's part among them, and the own column holding the most blank cells over the data
+    lines, a blank as IsBlank reads it, every tied column kept. Checked by hand: six columns with Notes and five
+    without, not the eight and the seven the catalog holds with Score's two parts, nor the ten lines; Notes, blank on
+    every line, holds the most (10); without it City, a text column, and Age, a number column, tie at 2, and Score's
+    second part, blank on Di's and Flo's lines, is no column of the sheet; of Name and Score alone no column holds a
+    blank, and there is no answer. Contrast: the late list and the stock list are as they were, the number of lines
+    first; the blank cells of one column the question names are counted on the stock list. Negative: no count of the
+    columns of a measure, under a condition, by its size, by a period or stated in a unit; no ranking by blank cells of
+    named columns, the fewest first, under a condition, of several, at a place, of a mark, by size or of a key's
+    groups; neither form where the kinds call reads no question of the sheet, and no ranking of a table of one column."""
+    from engine.program.names import COLUMN_COUNT, SLOT_PLACES, SLOT_SHEET
+
+    catalog, table, tables = _setup(PASSENGER_BLANKS, name="Titanic")
+    t, city, age = table.id, Col(table.id, 1), Col(table.id, 2)
+    columns, blanks = Agg(COLUMN_COUNT, None, t), Rank(ENTITY_PEER, t, blanks=True)
+    assert [column.name for column in table.columns if column.col < 0] == ["Score #1", "Score #2"], "the catalog holds Score's two parts"
+    assert _answer(columns, tables) == ((6,),) and _answer(Agg(COUNT, None, t), tables) == ((10,),), "six columns, ten lines"
+    assert _answer(blanks, tables) == (("Notes", 10),), "Notes, blank on every line"
+    loaded = {name for (name,) in tables.connection.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+    assert {f"_{t}_columns", f"_{t}_blanks"} <= loaded and f"_{t}_peers" not in loaded, "no melted view of the filled cells"
+    from engine.program.store import peers_of
+    assert peers_of(f"_{t}_columns") == peers_of(f"_{t}_blanks") == peers_of(f"_{t}_peers") == t and peers_of(f"_{t}_t1") is None, "each view named as a melted view's sheets are"
+    trimmed_catalog, trimmed, trimmed_tables = _setup([row[:5] for row in PASSENGER_BLANKS], name="Titanic")
+    u = trimmed.id
+    tie = Rank(ENTITY_PEER, u, blanks=True)
+    assert _answer(Agg(COLUMN_COUNT, None, u), trimmed_tables) == ((5,),)
+    assert _answer(tie, trimmed_tables) == (("Age", 2), ("City", 2)), "a tie: both, by name"
+    second = next(column for column in trimmed.columns if column.name == "Score #2")
+    assert [line.cells.get(0).value for i, line in enumerate(trimmed.lines) if trimmed.folds[second.position][i] is None] == ["Di", "Flo"], "a part as blank as the two"
+    _filled, filled, filled_tables = _setup([row[:1] + row[3:4] for row in PASSENGER_BLANKS], name="Titanic")
+    assert _answer(Agg(COLUMN_COUNT, None, filled.id), filled_tables) == ((2,),) and _answer(Rank(ENTITY_PEER, filled.id, blanks=True), filled_tables) == (), "no blank, no column"
+    # how a person checks it: the read-as line, the formula and the cells
+    assert read_as(columns, catalog) == 'the number of columns of "Titanic"' and read_as(blanks, catalog) == 'which of the columns of "Titanic" holds the most blank cells'
+    assert formula(columns, tables) == "=COLUMNS('Titanic'!A1:F1)" and formula(Agg(COLUMN_COUNT, None, u), trimmed_tables) == "=COLUMNS('Titanic'!A1:E1)"
+    assert formula(blanks, tables) == "=LET(n,BYCOL('Titanic'!A2:F11,LAMBDA(c,COUNTBLANK(c))),IF(MAX(n)=0,NA(),FILTER('Titanic'!A1:F1,n=MAX(n))))"
+    assert formula(tie, trimmed_tables) == "=LET(n,BYCOL('Titanic'!A2:E11,LAMBDA(c,COUNTBLANK(c))),IF(MAX(n)=0,NA(),FILTER('Titanic'!A1:E1,n=MAX(n))))"
+    assert compress(cells_used(columns, tables, ((6,),))) == tuple(f"'Titanic'!{letter}1" for letter in "ABCDEF"), "each column's header"
+    assert compress(cells_used(blanks, tables, (("Notes", 10),))) == ("'Titanic'!F2:F11",)
+    assert compress(cells_used(tie, trimmed_tables, (("Age", 2), ("City", 2)))) == ("'Titanic'!B3", "'Titanic'!B6", "'Titanic'!C4", "'Titanic'!C7"), "Bo's and Ed's City, Cy's and Flo's Age"
+    assert answer_columns(columns, catalog) == ("number of columns",) and answer_columns(blanks, catalog) == ("column", "blank cells")
+    assert answer_type_of(columns, catalog.column_kind) == A_COUNT and answer_type_of(blanks, catalog.column_kind) == A_NAME
+    assert coordinates(columns, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "sheet:columns", f"conditions:{t}=0")
+    assert coordinates(blanks, catalog.column_kind) == ("form:rank", "answer_type:name", f"table:{t}", "entity:peer", "direction:highest", "sheet:blanks", f"conditions:{t}=0")
+    for program in (columns, blanks):
+        assert is_sound(program) and verify_one(score_program(program, Reading({}), catalog), tables, None).result is not None
+    # contrast: one named column's blank cells, a count of lines the stock list reads (IsBlank)
+    named = Agg(COUNT, None, t, (IsBlank(age),))
+    assert _answer(named, tables) == ((2,),) and _listed(catalog, named, late=False)[0] == named
+    # negative: the count of the columns reads no measure, no condition, no size, no period and no unit; the ranking
+    # is of every own column, the most first, one at the top, with nothing else
+    for bad in (lambda: Agg(COLUMN_COUNT, age, t), lambda: Agg(COLUMN_COUNT, None, t, (IsBlank(age),)), lambda: Agg(COLUMN_COUNT, None, t, magnitude=True),
+                lambda: Agg(COLUMN_COUNT, None, t, grain=GRAIN_YEAR), lambda: Stated(columns, places=0), lambda: Stated(columns, power=9),
+                lambda: Rank(ENTITY_PEER, t, blanks=True, peers=(1, 2)), lambda: Rank(ENTITY_PEER, t, LOWEST, blanks=True), lambda: Rank(ENTITY_PEER, t, HIGHEST, (IsBlank(age),), blanks=True),
+                lambda: Rank(ENTITY_PEER, t, blanks=True, count=2), lambda: Rank(ENTITY_PEER, t, blanks=True, nth=2), lambda: Rank(ENTITY_PEER, t, blanks=True, mark="x"),
+                lambda: Rank(ENTITY_PEER, t, blanks=True, by_size=True), lambda: Rank(ENTITY_GROUP, t, key=city, function=COUNT, blanks=True)):
+        assert _raises(bad)
+    # the decoder: the kinds list builds each where the kinds call reads it, first; the late list and the stock list
+    # build neither, the number of lines first as before, nor the kinds list where the kinds call reads no such question
+    for program in (columns, blanks):
+        assert _listed(catalog, program)[0] == program, read_as(program, catalog)
+        assert program not in _listed(catalog, program, kinds=False) and program not in _listed(catalog, program, late=False), "a form of the kinds list alone"
+        assert program not in _listed(catalog, program, without=SLOT_SHEET), "nor where the kinds call reads no question of the sheet"
+    assert _listed(catalog, columns, kinds=False)[0] == Agg(COUNT, None, t) == _listed(catalog, columns, late=False)[0], "the number of lines, as the sweep saw"
+    assert _listed(trimmed_catalog, tie)[0] == tie, "the tie's ranking too"
+    rounded = {name: 1.0 for name in coordinates(columns, catalog.column_kind)} | {coordinate(SLOT_PLACES, 0): 1.0}
+    assert not any(isinstance(listed, Stated) and listed.figure == columns for listed in Decoder(catalog).enumerate(Reading(rounded), k=50, late=True, kinds=True)[0]), "no column count rounded"
+    one, lone, _one_tables = _setup([row[:1] for row in PASSENGER_BLANKS], name="Titanic")
+    assert Rank(ENTITY_PEER, lone.id, blanks=True) not in _listed(one, Rank(ENTITY_PEER, lone.id, blanks=True)), "one column ranks against none"
+    assert _listed(one, Agg(COLUMN_COUNT, None, lone.id))[0] == Agg(COLUMN_COUNT, None, lone.id)
+
+
+def test_the_correlation_of_two_number_columns():
+    """"What is the correlation between pregnancies and glucose", "how correlated are age and fare" were answered with
+    one column's average, or with a figure for each value of the other (the generated sweep, 2026-12-23: none of 31
+    right): every figure read one column. A correlation (Agg.also of a CORRELATION) is Pearson's between two number
+    columns over the kept lines holding a number in both, as a spreadsheet's CORREL and pandas' corr give it, from -1
+    to 1; of fewer than two such lines, or where either column holds one number on all of them, there is none. Both
+    emitters agree with the typed query (one function, engine.numeric decimal_correlation: whole sums and one root).
+    Built for the kinds list alone, of the pairs the number columns a reading names make, each pair once with its
+    earlier column first, only where the kinds call reads a correlation (relation:correlation). Contrast: the same two
+    columns among one team's lines and above a stated number, a column that falls as the other rises, and the average
+    the question was answered with. Negative: no correlation of a column with itself, with a column of one number, of
+    one pair of numbers, of a figure a line computes, by its size or at a percent; a column a condition fixes to one
+    value rises or falls with nothing; the stock list and the late list build none, nor the kinds list where the kinds
+    call reads no correlation."""
+    import statistics
+    from engine.program.names import CORRELATION, SLOT_RELATION
+
+    rows = [["Name", "Team", "Pay", "Bonus", "Debt", "Flat"], ["Ann", "East", 10.0, 1.0, 9, 5], ["Bo", "East", 40.0, 3.0, 3, 5], ["Cy", "West", 20.0, 2.0, 7, 5],
+            ["Di", "West", None, 9.0, 2, 5], ["Ed", "East", 75.0, None, 1, 5], ["Flo", "West", 30.0, 4.0, 5, 5]]
+    catalog, table, tables = _setup(rows)
+    t, name, team, pay, bonus, debt, flat = table.id, *(Col(table.id, position) for position in range(6))
+    of = lambda first, second, *where: Agg(CORRELATION, first, t, where, also=second)     # noqa: E731
+    figure = lambda program: _one(_answer(program, tables))     # noqa: E731
+    both, falls, east = of(pay, bonus), of(pay, debt), of(pay, bonus, Equals(team, "east"))
+    # Pay and Bonus on the four lines holding both (Di has no pay, Ed no bonus): (10, 1) (40, 3) (20, 2) (30, 4). Four
+    # times the products' sum less the sums' product is 4 x 290 - 100 x 10 = 160; Pay's spread is 4 x 3000 - 100 x 100 =
+    # 2000 and Bonus's 4 x 30 - 10 x 10 = 20, the root of their product 200: 160 / 200
+    assert abs(figure(both) - 0.8) < 1e-12 and figure(of(bonus, pay)) == figure(both), "the two columns either way round"
+    # Pay and Debt on five lines, (10, 9) (40, 3) (20, 7) (75, 1) (30, 5): -1500 over the root of 12500 x 200, which is
+    # -3 over the root of 10; Debt falls as Pay rises
+    assert abs(figure(falls) + 3 / 10 ** 0.5) < 1e-12 and abs(figure(falls) - statistics.correlation([10.0, 40.0, 20.0, 75.0, 30.0], [9.0, 3.0, 7.0, 1.0, 5.0])) < 1e-12
+    assert abs(figure(of(bonus, debt)) - statistics.correlation([1.0, 3.0, 2.0, 9.0, 4.0], [9.0, 3.0, 7.0, 2.0, 5.0])) < 1e-12
+    # the same profile, other readings: the East's two lines holding both rise together; above 15 the pairs are
+    # (40, 3) (20, 2) (30, 4), 3 x 280 - 90 x 9 = 30 over the root of 600 x 6; and the average is no correlation
+    assert abs(figure(east) - 1.0) < 1e-12 and abs(figure(of(pay, bonus, Compare(pay, GT, 15.0))) - 0.5) < 1e-12
+    assert abs(figure(of(pay, debt, Equals(team, "east"))) - statistics.correlation([10.0, 40.0, 75.0], [9.0, 3.0, 1.0])) < 1e-12
+    assert figure(Agg(AVG, pay, t)) == 35.0
+    # none of a column that holds one number throughout, of one pair, or of none
+    assert _answer(of(pay, flat), tables) == (), "Flat is 5 on every line: it rises and falls with nothing"
+    assert _answer(of(pay, bonus, Equals(name, "ann")), tables) == () and _answer(of(pay, bonus, Equals(name, "di")), tables) == ()
+    assert read_as(both, catalog) == 'the correlation of Pay and Bonus on "Sheet1"' and read_as(east, catalog) == 'the correlation of Pay and Bonus on "Sheet1" where Team is "East"'
+    assert formula(both, tables) == "=CORREL('Sheet1'!C2:C7,'Sheet1'!D2:D7)", "a sheet's CORREL skips a line blank in either, as the figure does"
+    assert formula(east, tables) == "=CORREL('Sheet1'!C2:C3,'Sheet1'!D2:D3)", "no CORRELIFS: the kept lines' cells, line beside line"
+    assert formula(of(pay, bonus, Compare(pay, GT, 15.0)), tables) == "=CORREL(VSTACK('Sheet1'!C3:C4,'Sheet1'!C7),VSTACK('Sheet1'!D3:D4,'Sheet1'!D7))"
+    assert formula(of(pay, bonus, Equals(name, "di")), tables) == "=NA()"
+    assert answer_type_of(both, catalog.column_kind) == A_NUMBER and answer_columns(both, catalog) == ("correlation Pay and Bonus",)
+    assert coordinates(both, catalog.column_kind) == ("form:agg", "answer_type:number", f"table:{t}", "relation:correlation", f"measure:{t}.2", f"measure:{t}.3", f"conditions:{t}=0")
+    # the cells behind it: both cells of each line it pairs
+    assert compress(cells_used(both, tables, ())) == ("'Sheet1'!C2:C4", "'Sheet1'!C7", "'Sheet1'!D2:D4", "'Sheet1'!D7")
+    # no correlation of one column, of a column with itself or another table's, of a figure a line computes, by its
+    # size or at a percent; and no other figure but a count of pairs takes a second column
+    assert _raises(lambda: Agg(CORRELATION, pay, t)) and _raises(lambda: of(pay, pay)) and _raises(lambda: Agg(CORRELATION, None, t, also=bonus)) and _raises(lambda: of(pay, Col("t9", 3)))
+    assert _raises(lambda: of(RowArithmetic(pay, "-", debt), bonus)) and _raises(lambda: Agg(CORRELATION, pay, t, also=bonus, magnitude=True)) and _raises(lambda: Agg(CORRELATION, pay, t, also=bonus, level=90))
+    assert _raises(lambda: Agg(AVG, pay, t, also=bonus))
+    # a column a condition fixes to one value rises or falls with nothing
+    assert is_sound(both) and is_sound(east) and not is_sound(of(pay, bonus, Equals(bonus, 3.0))) and not is_sound(of(pay, bonus, Equals(pay, 40.0)))
+    # the decoder: the kinds list builds it of the pairs the number columns a reading names make, only where the kinds
+    # call reads a correlation (relation:correlation); the stock list and the late list build none
+    related = lambda programs: [listed for listed in programs if isinstance(listed, Agg) and listed.function == CORRELATION]     # noqa: E731
+    for program in (both, falls, east):
+        assert _listed(catalog, program)[0] == program, read_as(program, catalog)
+        assert not related(_listed(catalog, program, late=False)) and not related(_listed(catalog, program, kinds=False)), "a form of the kinds list: the stock list and the late list build none"
+        assert not related(_listed(catalog, program, without=SLOT_RELATION)), "nor the kinds list, where the kinds call reads no correlation"
+    # each pair once, its earlier column first: the two columns the other way round are the same reading
+    assert _listed(catalog, of(bonus, pay))[0] == both and all(listed.measure.position < listed.also.position for listed in related(_listed(catalog, both)))
+    # the average the question was answered with, as before: the reading that names it lists it first, no correlation beside it
+    average = Agg(AVG, pay, t)
+    assert _listed(catalog, average)[0] == average and not related(_listed(catalog, average))
+
+
+def test_a_figure_of_the_few_highest_or_lowest_numbers_of_a_column():
+    """"What is the total of the three highest age values" (Heart: 77 + 77 + 76) and "what do the 3 highest age values
+    add up to" (Titanic: 80 + 74 + 71) were answered with a list of the three lines, "what is the average of the five
+    highest age values" with the average of the ages above 5, and "what is the average of the five highest dy values"
+    with the average of the dy equal to 5 (the generated sweep, 2026-12-23: none of 10 right, each marked very likely
+    wrong). Taken by a direction takes, of the lines the conditions keep, the ``count`` holding the highest (or the
+    lowest) numbers of the figure's own measure, as a spreadsheet's SUM(LARGE(range, {1, 2, 3})) reads them: each line
+    one number, so two lines holding the same number are two of the count, a blank or a text cell is never taken, and
+    where fewer lines hold a number than the count, all that hold one are. Both emitters agree with the typed query (a
+    filter at the last number taken, no new plan operation). Built for the kinds list alone, of the number columns the
+    reading names, the total or the average the reading holds, at the count the question states, where the kinds call
+    reads that end (taken:highest, taken:lowest). Contrast: the plain total and the list of the three highest lines are
+    other programs with other answers. Negative: none of a count, a median, a computed figure or a size; none on the stock
+    list or the late list, nor on the kinds list where the kinds call reads no end or the question states no count."""
+    from engine.program.language import Taken
+    from engine.program.names import FIRST, MEDIAN, SLOT_TAKEN
+    rows = [["Name", "Class", "Age", "Fare"], ["Ann", "first", 77.0, 30.0], ["Bo", "second", 76.0, 12.0], ["Cy", "first", 77.0, "n/a"], ["Di", "third", None, 8.0],
+            ["Ed", "first", 76.0, 44.0], ["Flo", "second", 40.0, None], ["Gus", "first", 20.0, 9.5]]
+    catalog, table, tables = _setup(rows)
+    t, klass, age, fare = table.id, Col(table.id, 1), Col(table.id, 2), Col(table.id, 3)
+    of = lambda function, column, end, count, *where: Agg(function, column, t, where, taken=Taken(end, count))     # noqa: E731
+    figure = lambda program: _one(_answer(program, tables))     # noqa: E731
+    first = Equals(klass, "first")
+    # Age holds 77 77 76 76 40 20 (Di's blank no number): the three highest are both 77s and the first 76 as listed
+    total3 = of(SUM, age, HIGHEST, 3)
+    assert figure(total3) == 230.0 and abs(figure(of(AVG, age, HIGHEST, 3)) - 230.0 / 3) < 1e-9
+    assert figure(of(SUM, age, HIGHEST, 2)) == 154.0, "two lines holding the same number are two of the count"
+    assert figure(of(SUM, age, HIGHEST, 4)) == 306.0 and abs(figure(of(AVG, age, HIGHEST, 5)) - 69.2) < 1e-9, "77 77 76 76, and 40 the fifth"
+    assert figure(of(SUM, age, LOWEST, 2)) == 60.0 and figure(of(SUM, age, LOWEST, 3)) == 136.0, "20 40, then the first 76 as listed"
+    assert figure(of(SUM, age, HIGHEST, 9)) == 366.0 == figure(Agg(SUM, age, t)), "fewer numbers than the count: every one, the blank none"
+    # Fare holds 30 12 8 44 9.5: Cy's "n/a" and Flo's blank are never taken
+    assert figure(of(SUM, fare, HIGHEST, 3)) == 86.0 and figure(of(AVG, fare, LOWEST, 2)) == 8.75 and figure(of(SUM, fare, LOWEST, 6)) == 103.5
+    # the conditions keep the lines first: first class's fares are 30, 44 and 9.5 (Cy's "n/a" none), second class's ages 76 and 40
+    low2 = of(AVG, fare, LOWEST, 2, first)
+    assert figure(of(SUM, fare, HIGHEST, 2, first)) == 74.0 and figure(low2) == 19.75
+    assert figure(of(SUM, age, HIGHEST, 3, Equals(klass, "second"))) == 116.0 and figure(of(MAX, age, LOWEST, 2, first)) == 76.0
+    # contrast: the plain total, the misread average over the ages above 5, and the list of the three highest lines
+    # answer otherwise; a total of the lines taken by place is another figure again
+    assert figure(Agg(SUM, age, t)) == 366.0 != figure(total3) and figure(Agg(AVG, age, t, (Compare(age, GT, 5.0),))) == 61.0 != figure(of(AVG, age, HIGHEST, 5))
+    listed = Rank(ENTITY_LINE, t, HIGHEST, (), age, (age,), count=3)
+    assert len(_answer(listed, tables)) == 3 and listed != total3
+    assert figure(Agg(SUM, age, t, (), taken=Taken(FIRST, 4))) == 230.0 != figure(of(SUM, age, HIGHEST, 4)), "the first four lines as listed hold Di's blank"
+    # the read-as line, the formula and the cells read
+    assert read_as(total3, catalog) == 'the total of the 3 highest Age on "Sheet1"', read_as(total3, catalog)
+    assert read_as(low2, catalog) == 'the average of the 2 lowest Fare on "Sheet1" where Class is "first"', read_as(low2, catalog)
+    assert formula(total3, tables) == "=SUM(LARGE('Sheet1'!C2:C8,{1,2,3}))", formula(total3, tables)
+    assert formula(of(AVG, fare, LOWEST, 5), tables) == "=AVERAGE(SMALL('Sheet1'!D2:D8,{1,2,3,4,5}))" == formula(of(AVG, fare, LOWEST, 9), tables), "as many places as numbers taken"
+    assert formula(low2, tables) == "=AVERAGE(SMALL(FILTER('Sheet1'!D2:D8,ISNUMBER('Sheet1'!D2:D8)*('Sheet1'!B2:B8=\"first\")),{1,2}))", formula(low2, tables)
+    assert cells_used(total3, tables, ()) == ("'Sheet1'!C2", "'Sheet1'!C3", "'Sheet1'!C4"), cells_used(total3, tables, ())
+    assert cells_used(low2, tables, ()) == ("'Sheet1'!D2", "'Sheet1'!D8"), cells_used(low2, tables, ())
+    names = coordinates(total3, catalog.column_kind)
+    assert names.count("taken:highest") == 1 and "number:3" in names and not any(name.startswith("order:") for name in names), names
+    assert answer_type_of(total3, catalog.column_kind) == A_NUMBER
+    # no figure of a count, a median, a computed figure, by its size, nor one line
+    for bad in (lambda: Taken(HIGHEST, 1), lambda: Agg(COUNT, None, t, (), taken=Taken(HIGHEST, 3)), lambda: Agg(MEDIAN, age, t, (), taken=Taken(HIGHEST, 3)),
+                lambda: Agg(SUM, RowArithmetic(age, "-", fare), t, (), taken=Taken(HIGHEST, 3)), lambda: Agg(SUM, age, t, (), magnitude=True, taken=Taken(LOWEST, 3))):
+        assert _raises(bad), "lines taken by a figure's own number accepted what they cannot say"
+    # the number says how many are taken, so no condition holds a column against it too: the misread "the ages above 5"
+    assert not is_sound(of(AVG, age, HIGHEST, 5, Compare(age, GT, 5.0))) and is_sound(of(AVG, age, HIGHEST, 5, Compare(age, GT, 30.0))) and is_sound(total3)
+    # the decoder: the kinds list builds it of the number columns the reading names, under its conditions, at its
+    # count, with the end the kinds call reads; the stock list and the late list build none
+    by_number = lambda programs: [program for program in programs if isinstance(program, Agg) and program.taken is not None and program.taken.by_number]     # noqa: E731
+    for program in (total3, of(AVG, age, HIGHEST, 5), of(SUM, fare, LOWEST, 3), low2):
+        assert _listed(catalog, program)[0] == program, (read_as(program, catalog), [read_as(listed, catalog) for listed in _listed(catalog, program)[:3]])
+        assert not by_number(_listed(catalog, program, late=False)) and not by_number(_listed(catalog, program, kinds=False)), "a form of the kinds list: the stock list and the late list build none"
+        assert not by_number(_listed(catalog, program, without=SLOT_TAKEN)), "nor the kinds list, where the kinds call reads no end"
+        assert not by_number(_listed(catalog, program, without=SLOT_NUMBER)), "nor where the question states no count"
+    assert {(program.taken.end, program.function) for program in by_number(_listed(catalog, total3))} == {(HIGHEST, SUM)}, "the end it reads, the figure the reading holds"
+    plain = Agg(SUM, age, t)
+    assert _listed(catalog, plain)[0] == plain and not by_number(_listed(catalog, plain)), "a plain total, as before"
+
+
+def test_a_figure_of_the_few_lines_with_another_columns_highest_or_latest_values():
+    """"What is the average tmin of the 10 days with the latest fecha" (Climate: 2.17) was answered with the average of
+    tmin where fecha holds "10" (9.996), "what is the average rank of the ten most recent billionaires according to birth
+    date" (Forbes: 1585.8) with the average of rank where birthDate is filled, "what is the average views of the 10 talks
+    with the latest recorded date" (Ted: 381,216.0) with the average of views, and "the average trip distance of the ten
+    most recent trips according to tpep pickup datetime" (Taxi: 1.798) with the plain average (the generated sweep over
+    DataBench's training tables, 2026-12-23: none of 10 right, each marked very likely wrong). Taken by another column
+    (Taken.by) takes, of the lines the conditions keep, the ``count`` holding that column's highest (or lowest) values: a
+    number column by its numbers, a date column by its days, the latest first, and where its cells write a time of day
+    by the time on that day to the second (three of Taxi's ten latest trips are of one minute). A line with no value in
+    that column is never taken, a tie at the cut is taken as the sheet lists it, a blank or a text cell of the figure
+    among the lines taken is skipped, and where fewer lines hold a value than the count all that hold one are taken.
+    Both emitters agree with the typed query (a filter at the last value taken, no new plan operation). Built for the
+    kinds list alone, of the number columns the reading names as the measure each over a date or a number column it
+    names, the figure the reading holds, at the count the question states, where the kinds call reads that end
+    (taken_by:highest, taken_by:lowest). Contrast: the plain figure, the lines taken by the figure's own number and the
+    times read to the minute answer otherwise. Negative: none of a count, a median, a computed figure, a size, its own
+    column or another table's; none on the stock list or the late list, nor on the kinds list where the kinds call reads
+    no end or the question states no count."""
+    from engine.program.language import Taken
+    from engine.program.names import FIRST, MEDIAN, SLOT_TAKEN_BY
+    rows = [["Name", "Day", "Score", "Age", "Team"], ["A", "2026-01-05", 10.0, 30.0, "x"], ["B", "2026-01-09", 20.0, 41.0, "y"], ["C", "2026-01-09", None, 41.0, "x"],
+            ["D", None, 40.0, 25.0, "x"], ["E", "2026-01-07", "n/a", 52.0, "y"], ["F", "2026-01-09", 60.0, 19.0, "x"], ["G", "2026-01-02", 70.0, None, "y"]]
+    catalog, table, tables = _setup(rows)
+    t, day, score, age, team = table.id, Col(table.id, 1), Col(table.id, 2), Col(table.id, 3), Col(table.id, 4)
+    of = lambda function, column, end, count, by, *where: Agg(function, column, t, where, taken=Taken(end, count, by))     # noqa: E731
+    figure = lambda program: _one(_answer(program, tables))     # noqa: E731
+    # Day holds Jan 5, 9, 9, (D's blank), 7, 9, 2: the two latest are B's and C's of the three on Jan 9, as listed
+    latest2 = of(AVG, score, HIGHEST, 2, day)
+    assert figure(latest2) == 20.0, "B's 20 and C's blank, skipped: F's Jan 9 is the third as listed"
+    assert figure(of(AVG, score, HIGHEST, 3, day)) == 40.0 and figure(of(SUM, score, HIGHEST, 4, day)) == 80.0, "B C F, then E's Jan 7 and its \"n/a\""
+    assert figure(of(MAX, score, HIGHEST, 4, day)) == 60.0 and figure(of(MIN, score, HIGHEST, 4, day)) == 20.0
+    assert figure(of(AVG, score, LOWEST, 2, day)) == 40.0, "G's Jan 2 and A's Jan 5: 70 and 10"
+    assert figure(of(SUM, score, HIGHEST, 9, day)) == 160.0 != figure(Agg(SUM, score, t)) == 200.0, "fewer days than the count: every line holding one, D's blank day none"
+    # Age holds 30 41 41 25 52 19 (G's blank): by a number column, its highest and its lowest
+    lowest3 = of(SUM, score, LOWEST, 3, age)
+    assert figure(of(AVG, score, HIGHEST, 2, age)) == 20.0, "E's 52 (its \"n/a\" skipped) and B's 41, not C's as listed"
+    assert figure(lowest3) == 110.0 and figure(of(SUM, score, LOWEST, 9, age)) == 130.0, "F D A; every age, G's 70 none"
+    # the conditions keep the lines first: team x's days are A's Jan 5 and C's and F's Jan 9
+    kept = of(AVG, score, HIGHEST, 2, day, Equals(team, "x"))
+    assert figure(kept) == 60.0 and figure(of(MAX, score, HIGHEST, 2, day, Equals(team, "y"))) == 20.0, "C's blank and F's 60; B's 20 and E's \"n/a\""
+    # a column of times: the latest lines of one day taken by their times to the second, a day alone at its start
+    trips = [["Trip", "Pickup", "Distance"], ["a", "2023-01-07 08:59:26+00:00", 1.0], ["b", "2023-01-07 08:59:03+00:00", 2.0], ["c", "2023-01-07 08:59:16+00:00", 4.0],
+             ["d", "2023-01-06 23:59:59+00:00", 8.0], ["e", "2023-01-07", 16.0], ["f", "2023-01-07 00:00:00+00:00", 32.0], ["g", None, 64.0], ["h", "2023-01-07 08:59:16+00:00", None]]
+    timed, timed_table, timed_tables = _setup(trips)
+    pickup, distance = Col(timed_table.id, 1), Col(timed_table.id, 2)
+    timed_of = lambda function, end, count: Agg(function, distance, timed_table.id, (), taken=Taken(end, count, pickup))     # noqa: E731
+    timed_figure = lambda program: _one(_answer(program, timed_tables))     # noqa: E731
+    assert timed_table.time_columns == frozenset({1}) and timed_table.order_keys(1)[:3] == [("2023-01-07", 32366), ("2023-01-07", 32343), ("2023-01-07", 32356)]
+    assert timed_figure(timed_of(AVG, HIGHEST, 2)) == 2.5, "a's 08:59:26 and c's 08:59:16, before h's as listed; read to the minute, a's and b's: 1.5"
+    assert abs(timed_figure(timed_of(AVG, HIGHEST, 4)) - 7.0 / 3) < 1e-9, "a c h (its blank skipped) and b"
+    assert timed_figure(timed_of(AVG, LOWEST, 2)) == 12.0 and timed_figure(timed_of(SUM, LOWEST, 3)) == 56.0, "d's Jan 6, then e's day alone and f's midnight; g's blank none"
+    # contrast: the plain average, the lines taken by the figure's own numbers and the misread condition on the day
+    assert figure(Agg(AVG, score, t)) == 40.0 and figure(Agg(AVG, score, t, (), taken=Taken(HIGHEST, 2))) == 65.0 != figure(latest2)
+    assert timed_figure(Agg(AVG, distance, timed_table.id)) != timed_figure(timed_of(AVG, HIGHEST, 2))
+    # the read-as line, the formula and the cells read
+    assert read_as(latest2, catalog) == 'the average of Score of the 2 lines with the latest Day on "Sheet1"', read_as(latest2, catalog)
+    assert read_as(lowest3, catalog) == 'the total of Score of the 3 lines with the lowest Age on "Sheet1"', read_as(lowest3, catalog)
+    assert read_as(kept, catalog) == 'the average of Score of the 2 lines with the latest Day on "Sheet1" where Team is "x"', read_as(kept, catalog)
+    assert read_as(timed_of(AVG, LOWEST, 2), timed) == 'the average of Distance of the 2 lines with the earliest Pickup on "Sheet1"'
+    assert formula(latest2, tables) == ("=AVERAGE(TAKE(SORTBY(FILTER(IF(ISNUMBER('Sheet1'!C2:C8),'Sheet1'!C2:C8,\"\"),('Sheet1'!B2:B8<>\"\")),"
+                                        "FILTER('Sheet1'!B2:B8,('Sheet1'!B2:B8<>\"\")),-1),2))"), formula(latest2, tables)
+    assert formula(lowest3, tables) == ("=SUM(TAKE(SORTBY(FILTER(IF(ISNUMBER('Sheet1'!C2:C8),'Sheet1'!C2:C8,\"\"),ISNUMBER('Sheet1'!D2:D8)),"
+                                        "FILTER('Sheet1'!D2:D8,ISNUMBER('Sheet1'!D2:D8)),1),3))"), formula(lowest3, tables)
+    assert formula(kept, tables) == ("=AVERAGE(TAKE(SORTBY(FILTER(IF(ISNUMBER('Sheet1'!C2:C8),'Sheet1'!C2:C8,\"\"),('Sheet1'!B2:B8<>\"\")*('Sheet1'!E2:E8=\"x\")),"
+                                     "FILTER('Sheet1'!B2:B8,('Sheet1'!B2:B8<>\"\")*('Sheet1'!E2:E8=\"x\")),-1),2))"), formula(kept, tables)
+    assert cells_used(of(AVG, score, HIGHEST, 3, day), tables, ()) == ("'Sheet1'!C3", "'Sheet1'!C7"), "B's and F's: C's blank holds no cell"
+    # a day column holding a cell that is no day ("n/a", which a sheet sorts above its dates): the taken cells listed
+    marked, marked_table, marked_tables = _setup([row if row[0] != "D" else ["D", "n/a", *row[2:]] for row in rows])
+    marked_latest2 = Agg(AVG, Col(marked_table.id, 2), marked_table.id, (), taken=Taken(HIGHEST, 2, Col(marked_table.id, 1)))
+    assert marked_table.is_date_column(1) and _one(_answer(marked_latest2, marked_tables)) == 20.0, "D's \"n/a\" is no day: never taken"
+    assert "SORTBY" not in formula(marked_latest2, marked_tables) and "C3" in formula(marked_latest2, marked_tables), formula(marked_latest2, marked_tables)
+    assert formula(of(AVG, score, HIGHEST, 2, day, Equals(team, "z")), tables) == "=NA()", "no line kept: no figure a sheet can take"
+    names = coordinates(latest2, catalog.column_kind)
+    assert names.count("taken_by:highest") == 1 and names.count(f"measure:{day.name}") == 1 and f"measure:{score.name}" in names and "number:2" in names, names
+    assert not any(name.startswith(("taken:", "order:")) for name in names), names
+    assert answer_type_of(latest2, catalog.column_kind) == A_NUMBER
+    # no lines taken by another column's values from the first or the last, nor by a section; no figure of a count, a
+    # median, a computed figure, by its size, of the order column itself or by another table's column
+    for bad in (lambda: Taken(FIRST, 3, day), lambda: Taken(HIGHEST, 3, Col(t, SECTION)), lambda: Taken(HIGHEST, 1, day),
+                lambda: Agg(COUNT, None, t, (Equals(team, "x"),), taken=Taken(HIGHEST, 3, day)), lambda: of(MEDIAN, score, HIGHEST, 3, day),
+                lambda: of(SUM, RowArithmetic(score, "-", age), HIGHEST, 3, day), lambda: Agg(SUM, score, t, (), magnitude=True, taken=Taken(LOWEST, 3, day)),
+                lambda: of(AVG, score, HIGHEST, 3, score), lambda: of(AVG, score, HIGHEST, 3, Col("t9", 1))):
+        assert _raises(bad), "lines taken by another column's values accepted what they cannot say"
+    # the number says how many are taken, so no condition holds a column against it too
+    assert not is_sound(of(AVG, score, HIGHEST, 2, day, Compare(age, GT, 2.0))) and is_sound(of(AVG, score, HIGHEST, 2, day, Compare(age, GT, 30.0))) and is_sound(latest2)
+    # the decoder: the kinds list builds it of the number columns the reading names as the measure, each over a date or
+    # a number column it names, under its conditions, at its count, with the end the kinds call reads; the stock list
+    # and the late list build none
+    by_column = lambda programs: [program for program in programs if isinstance(program, Agg) and program.taken is not None and program.taken.by_column]     # noqa: E731
+    for program in (latest2, lowest3, kept, of(MAX, score, LOWEST, 3, day)):
+        assert program in _listed(catalog, program)[:2], (read_as(program, catalog), [read_as(listed, catalog) for listed in _listed(catalog, program)[:3]])
+        assert not by_column(_listed(catalog, program, late=False)) and not by_column(_listed(catalog, program, kinds=False)), "a form of the kinds list: the stock list and the late list build none"
+        assert not by_column(_listed(catalog, program, without=SLOT_TAKEN_BY)), "nor the kinds list, where the kinds call reads no end"
+        assert not by_column(_listed(catalog, program, without=SLOT_NUMBER)), "nor where the question states no count"
+    assert _listed(catalog, latest2)[0] == latest2 and _listed(catalog, kept)[0] == kept and _listed(timed, timed_of(AVG, HIGHEST, 2))[0] == timed_of(AVG, HIGHEST, 2), "a date column orders: no figure of it"
+    # of two number columns both the reading names as the measure alike, each is built over the other, for the choice
+    # to read which; the column the reading names otherwise too ("the 3 youngest" read as a condition on Age) orders first
+    assert set(_listed(catalog, lowest3)[:2]) == {lowest3, of(SUM, age, LOWEST, 3, score)}, [read_as(listed, catalog) for listed in _listed(catalog, lowest3)[:3]]
+    filtered = {**{name: 1.0 for name in coordinates(lowest3, catalog.column_kind)}, f"measure:{age.name}": 0.2, f"filter:{age.name}": 1.0}
+    assert Decoder(catalog).enumerate(Reading(filtered), k=50, late=True, kinds=True)[0][0] == lowest3
+    built = by_column(_listed(catalog, latest2))
+    assert {(program.taken.end, program.function) for program in built} == {(HIGHEST, AVG)}, "the end it reads, the figure the reading holds"
+    assert all(program.measure != program.taken.by and not table.is_date_column(program.measure.position) for program in built), "a figure of a number column, never over itself"
+    both = Reading({**{name: 1.0 for name in coordinates(latest2, catalog.column_kind)}, "taken_by:lowest": 1.0})
+    assert {program.taken.end for program in by_column(Decoder(catalog).enumerate(both, k=50, late=True, kinds=True)[0])} == {HIGHEST, LOWEST}, "both ends, where the kinds call reads both"
+    plain = Agg(AVG, score, t)
+    assert _listed(catalog, plain)[0] == plain and not by_column(_listed(catalog, plain)), "a plain average, as before"
+
+
+SALES = [["Item", "Region", "Price", "Units", "Rating"], ["pen", "North", 2.0, 10, 4], ["ink", "North", 5.0, None, 3], ["pad", "South", 3.0, 4, "n/a"],
+         ["cap", "South", "tbd", 6, 5], ["bag", "North", 10.0, 0, 2], ["box", "South", 6.0, 5, 1]]
+
+
+def test_a_figure_of_two_number_columns_multiplied_line_by_line():
+    """"What is the sum of age times resting bp across all patients" (Heart: 6,544,454) was answered 'the total of
+    RestingBP' (121,540), "what is the sum of age times fare across all passengers" (Titanic: 906,284.0047) 'the total
+    of Age to Fare added across', and "what is the total of tmin multiplied by tmax" (Climate: 8,704,698.47) 'the total
+    of tmin to indicativo added across' (the generated sweep, 2026-12-23: none of 7 such questions right, each marked
+    very likely wrong). The language held the product (RowArithmetic under TIMES: a line blank or no number in either column is
+    left out) and the stock list builds it of two columns the reading both names as the measure; the reading's measure
+    is one choice of one column, so it named one, and no frame multiplied them. The kinds list builds a total, an
+    average, a lowest and a highest of the pairs the measure's likeliest columns make, the earlier column first, under
+    the reading's conditions, only where the kinds call reads a product (product:lines). Both emitters agree with the
+    typed query. Contrast: the total of either column alone, the two columns added, and the product among one
+    region's lines are other numbers; named by both columns, it is the stock form it was. Negative: a table of one
+    number column builds none; nor do the stock list, the late list, or the kinds list where the kinds call reads no
+    product, of a column the reading does not name; a column times itself is no product of two columns."""
+    from engine.program.names import PRODUCT_LINES, SLOT_MEASURE, SLOT_PRODUCT
+
+    catalog, table, tables = _setup(SALES)
+    t, item, region, price, units, rating = table.id, *(Col(table.id, position) for position in range(5))
+    of = lambda function, *where: Agg(function, RowArithmetic(price, TIMES, units), t, where)     # noqa: E731
+    figure = lambda program: _one(_answer(program, tables))     # noqa: E731
+    total, north = of(SUM), of(SUM, Equals(region, "north"))
+    # pen 2 x 10, pad 3 x 4, bag 10 x 0, box 6 x 5: ink has no units and cap's price is "tbd", so neither line is read
+    assert figure(total) == 62.0 and figure(of(AVG)) == 15.5 and figure(of(MAX)) == 30.0 and figure(of(MIN)) == 0.0
+    assert figure(north) == 20.0 and figure(of(SUM, Equals(region, "south"))) == 42.0, "pen and bag; pad and box"
+    assert figure(Agg(SUM, RowArithmetic(units, TIMES, rating), t)) == 10 * 4 + 6 * 5 + 0 * 2 + 5 * 1, "pad's rating is n/a, ink has no units"
+    assert _answer(of(SUM, Equals(item, "ink")), tables) == () and _answer(of(SUM, Equals(item, "cap")), tables) == (), "a line with no number in one column is no line of the product"
+    # the same profile, other readings: either column's own total, and the two columns added line by line
+    assert figure(Agg(SUM, price, t)) == 26.0 and figure(Agg(SUM, units, t)) == 25.0 and figure(Agg(SUM, RowArithmetic(price, PLUS, units), t)) == 51.0
+    assert read_as(total, catalog) == 'the total of Price times Units on "Sheet1"' and read_as(north, catalog) == 'the total of Price times Units on "Sheet1" where Region is "North"'
+    assert read_as(of(AVG), catalog) == 'the average of Price times Units on "Sheet1"' and answer_columns(total, catalog) == ("total Price times Units",)
+    # a sheet's SUMPRODUCT of two ranges counts a blank or a text cell 0, so its line adds nothing, as the figure
+    # leaves it out; the conditions are one more array of 1s and 0s. An average, a lowest or a highest must leave the
+    # line out, not count it 0: its kept lines are written out
+    assert formula(total, tables) == "=SUMPRODUCT('Sheet1'!C2:C7,'Sheet1'!D2:D7)"
+    assert formula(north, tables) == "=SUMPRODUCT('Sheet1'!C2:C7,'Sheet1'!D2:D7,--(('Sheet1'!B2:B7=\"North\")))"
+    assert formula(of(AVG), tables) == "=AVERAGE(('Sheet1'!C2*'Sheet1'!D2),('Sheet1'!C4*'Sheet1'!D4),('Sheet1'!C6*'Sheet1'!D6),('Sheet1'!C7*'Sheet1'!D7))"
+    assert answer_type_of(total, catalog.column_kind) == A_NUMBER
+    assert coordinates(total, catalog.column_kind) == ("form:agg", "answer_type:number", f"table:{t}", "aggregate:sum", f"measure:{t}.2", "row_op:*", f"measure:{t}.3", "product:lines", f"conditions:{t}=0")
+    assert coordinate(SLOT_PRODUCT, PRODUCT_LINES) not in coordinates(Agg(SUM, RowArithmetic(price, PLUS, units), t), catalog.column_kind), "two columns added are no product"
+    # a calc that holds a product names its left side as it did: the kind is read of the question, of no side
+    held = coordinates(Calc(total, MINUS, Agg(SUM, price, t)), catalog.column_kind)
+    assert "product:lines" in held and not any(name.startswith("calc_left:product") for name in held), held
+    # a column times itself is no product of two columns, and one a condition fixes to one value multiplies nothing
+    assert is_sound(total) and is_sound(north) and not is_sound(Agg(SUM, RowArithmetic(price, TIMES, price), t)) and not is_sound(of(SUM, Equals(units, 4.0)))
+    # the decoder. Read as the failing questions were, one column named as the measure and the other below the
+    # uniform share: the kinds list builds the product and lists it first; the stock list and the late list build none,
+    # nor the kinds list where the kinds call reads no product
+    products = lambda programs: [listed for listed in programs if isinstance(getattr(listed, "measure", None), RowArithmetic) and listed.measure.op == TIMES]     # noqa: E731
+    for program in (total, north, of(AVG), of(MAX)):
+        named = {name: 1.0 for name in coordinates(program, catalog.column_kind)} | {coordinate(SLOT_MEASURE, units.name): -0.5, coordinate(SLOT_MEASURE, rating.name): -3.0}
+        lists = {(late, kinds): Decoder(catalog).enumerate(Reading(named), k=50, late=late, kinds=kinds)[0] for late, kinds in ((False, False), (True, False), (True, True))}
+        assert lists[True, True][0] == program, read_as(lists[True, True][0], catalog)
+        assert not products(lists[False, False]) and not products(lists[True, False]), "the reading names one column: the stock list and the late list multiply nothing"
+        unread = {name: score for name, score in named.items() if slot_of(name) != SLOT_PRODUCT}
+        assert not products(Decoder(catalog).enumerate(Reading(unread), k=50, late=True, kinds=True)[0]), "nor the kinds list, where the kinds call reads no product"
+        assert all(listed.measure.left.position < listed.measure.right.position for listed in products(lists[True, True])), "each pair once, its earlier column first"
+    # named by both columns it is the stock form it was, on every list
+    assert all(_listed(catalog, total, late=late, kinds=kinds)[0] == total for late, kinds in ((False, False), (True, False), (True, True)))
+    # the total the question was answered with, as before: the reading that names it lists it first, no product beside it
+    plain = Agg(SUM, price, t)
+    assert _listed(catalog, plain)[0] == plain and not products(_listed(catalog, plain))
+    # a table of one number column has no two columns to multiply
+    lone, lone_table, _ = _setup([["Item", "Price"], ["pen", 2.0], ["ink", 5.0], ["pad", 3.0]])
+    asked = {name: 1.0 for name in coordinates(Agg(SUM, Col(lone_table.id, 1), lone_table.id), lone.column_kind)} | {coordinate(SLOT_PRODUCT, PRODUCT_LINES): 1.0, "row_op:*": 1.0}
+    assert not products(Decoder(lone).enumerate(Reading(asked), k=50, late=True, kinds=True)[0])
+
+
+def test_one_columns_average_weighted_by_another():
+    """"What is the average age weighted by resting bp" (Heart: 53.846092) was answered 'the average of Age' (53.51),
+    and "what is the fare-weighted average of age" (Titanic: 32.173465) and "what is the inj-weighted average of dy"
+    (Tornados: 14.820465) with the plain average too (the generated sweep, 2026-12-23: none of 7 such questions right,
+    each marked very likely wrong). A weighted average is the total of the figure times the weight, line by line, over
+    the total of the weight on the lines holding a number in the figure (language.weighted_average): a line with no
+    number in either column adds to neither total, a weight of 0 counts its line for nothing, and where the weights add
+    to 0 there is no average. The kinds list builds it only where the kinds call reads one (product:weighted), its
+    figure the column the reading's measure names the more firmly and both orders where it names the two alike, under
+    the reading's conditions. Both emitters agree with the typed query. Contrast: the plain average, the total of the
+    product over every weight (a ratio as before), and the other order are other numbers. Negative: a table of one
+    number column builds none; nor do the stock list, the late list, or the kinds list where the kinds call reads no
+    weighted average; a figure a condition fixes to one value weighs nothing."""
+    from engine.program.language import weighted_average
+    from engine.program.names import PRODUCT_WEIGHTED, SLOT_MEASURE, SLOT_PRODUCT
+
+    catalog, table, tables = _setup(SALES)
+    t, item, region, price, units, rating = table.id, *(Col(table.id, position) for position in range(5))
+
+    def weighted(figure, weight, *where):
+        return Calc(Agg(SUM, RowArithmetic(figure, TIMES, weight), t, where), OVER, Agg(SUM, weight, t, (*where, IsNumber(figure))))
+
+    figure = lambda program: _one(_answer(program, tables))     # noqa: E731
+    by_units, north = weighted(price, units), weighted(price, units, Equals(region, "north"))
+    # pen 2 x 10, pad 3 x 4, bag 10 x 0, box 6 x 5 over 10 + 4 + 0 + 5: ink has no units (adds to neither), cap's price
+    # is "tbd" (its 6 units are no weight of a price), bag's 0 units count its 10 for nothing
+    assert figure(by_units) == 62 / 19 and figure(north) == 20 / 10 and figure(weighted(price, units, Equals(region, "south"))) == 42 / 9
+    assert figure(weighted(units, price)) == 62 / 21, "the other order: pen 2, pad 3, bag 10, box 6 weigh the units; cap's price is no weight"
+    assert _answer(weighted(price, units, Equals(item, "bag")), tables) == (), "a weight of 0 alone: no average"
+    assert _answer(weighted(price, units, Equals(item, "cap")), tables) == (), "no number in the figure: no average"
+    # the same profile, other readings: the plain average, and the total of the product over every weight
+    over_every = Calc(Agg(SUM, RowArithmetic(price, TIMES, units), t), OVER, Agg(SUM, units, t))
+    assert figure(Agg(AVG, price, t)) == 26 / 5 and figure(over_every) == 62 / 25 and weighted_average(over_every) is None
+    assert weighted_average(by_units) == (price, units) and weighted_average(weighted(units, price)) == (units, price)
+    assert weighted_average(Calc(Agg(SUM, RowArithmetic(price, TIMES, units), t), OVER, Agg(SUM, units, t, (IsNumber(units),)))) is None, "the weight's own numbers are no figure's"
+    assert read_as(by_units, catalog) == 'the average of Price weighted by Units on "Sheet1"'
+    assert read_as(north, catalog) == 'the average of Price weighted by Units on "Sheet1" where Region is "North"'
+    assert read_as(over_every, catalog) == 'the total of Price times Units on "Sheet1", over the total of Units on "Sheet1"'
+    # a sheet's SUMPRODUCT counts a blank or a text cell 0: a line with no price adds nothing to the top, and by
+    # ISNUMBER nothing to the bottom; the conditions are one more array of 1s and 0s on each side
+    assert formula(by_units, tables) == "=SUMPRODUCT('Sheet1'!C2:C7,'Sheet1'!D2:D7)/SUMPRODUCT(--ISNUMBER('Sheet1'!C2:C7),'Sheet1'!D2:D7)"
+    assert formula(north, tables) == ("=SUMPRODUCT('Sheet1'!C2:C7,'Sheet1'!D2:D7,--(('Sheet1'!B2:B7=\"North\")))"
+                                      "/SUMPRODUCT(--ISNUMBER('Sheet1'!C2:C7),'Sheet1'!D2:D7,--(('Sheet1'!B2:B7=\"North\")))")
+    assert answer_type_of(by_units, catalog.column_kind) == A_NUMBER and answer_type_of(over_every, catalog.column_kind) == A_PERCENT
+    assert form_of(by_units) == "agg" and form_of(over_every) == CALC, "an average, one number over the kept lines; the ratio a calc"
+    assert coordinates(by_units, catalog.column_kind) == ("form:agg", "answer_type:number", "product:weighted", f"table:{t}", "aggregate:avg", f"measure:{t}.2", f"measure:{t}.3", f"conditions:{t}=0")
+    assert coordinates(north, catalog.column_kind)[-1] == f"conditions:{t}=1", "the figure holding a number is no condition the question states"
+    assert is_sound(by_units) and is_sound(north) and not is_sound(weighted(price, units, Equals(price, 2.0)))
+    # the decoder. The reading names Price the more firmly as the measure, Units below it: the kinds list builds the
+    # average of Price weighted by Units and lists it first, not the other order; the stock list and the late list
+    # build none, nor the kinds list where the kinds call reads no weighted average
+    averages = lambda programs: [listed for listed in programs if weighted_average(listed) is not None]     # noqa: E731
+    for program in (by_units, north):
+        named = {name: 1.0 for name in coordinates(program, catalog.column_kind)} | {coordinate(SLOT_MEASURE, units.name): 0.5, coordinate(SLOT_MEASURE, rating.name): -3.0}
+        lists = {(late, kinds): Decoder(catalog).enumerate(Reading(named), k=50, late=late, kinds=kinds)[0] for late, kinds in ((False, False), (True, False), (True, True))}
+        assert lists[True, True][0] == program, read_as(lists[True, True][0], catalog)
+        assert all(weighted_average(listed)[0] == price for listed in averages(lists[True, True])), "the figure is the column the measure names the more firmly"
+        assert not averages(lists[False, False]) and not averages(lists[True, False])
+        unread = {name: score for name, score in named.items() if slot_of(name) != SLOT_PRODUCT}
+        assert not averages(Decoder(catalog).enumerate(Reading(unread), k=50, late=True, kinds=True)[0])
+    # named alike, both orders, for the choice to decide
+    alike = {name: 1.0 for name in coordinates(by_units, catalog.column_kind)} | {coordinate(SLOT_MEASURE, rating.name): -3.0}
+    listed = Decoder(catalog).enumerate(Reading(alike), k=50, late=True, kinds=True)[0]
+    assert by_units in listed[:2] and weighted(units, price) in listed[:2], [read_as(program, catalog) for program in listed[:3]]
+    # a table of one number column has no weight beside its figure
+    lone, lone_table, _ = _setup([["Item", "Price"], ["pen", 2.0], ["ink", 5.0], ["pad", 3.0]])
+    asked = {name: 1.0 for name in coordinates(Agg(AVG, Col(lone_table.id, 1), lone_table.id), lone.column_kind)} | {coordinate(SLOT_PRODUCT, PRODUCT_WEIGHTED): 1.0}
+    assert not averages(Decoder(lone).enumerate(Reading(asked), k=50, late=True, kinds=True)[0])
+
+
+def test_a_date_columns_lines_in_its_latest_year_or_month():
+    """"How many reviews have a published date in the last year of the data" was answered with a figure for each year,
+    and of a coaster table with the lines at the highest of another column (the generated sweep, 2026-12-23: 2 of 8
+    right). A date column's lines in the latest or the earliest year, or year-month, its days hold on the data lines
+    (CompareOwn.grain), by both deterministic programs; the period is the whole column's, whatever else the question
+    keeps, and a blank date is in none. Built only where the kinds call reads a figure of the column's own (own:max,
+    own:min), of a date column the reading names. Contrast: the same year stated ("in 2025") is a period's condition,
+    and a number column's highest stands as before. Negative: no average or median year, no comparison but "in", and
+    the stock list builds none (a late form)."""
+    from engine.program.index import index_of
+    from engine.program.language import CompareOwn, InPeriod, PeriodSpan
+    from engine.program.names import GRAIN_MONTH, GRAIN_WEEKDAY, GRAIN_YEAR, MEDIAN, SLOT_OWN
+    from engine.sheet.names import P_YEAR
+
+    rows = [["Order", "Order date", "Amount", "Region"], ["o1", "2024-12-05", 10.0, "east"], ["o2", "2025-03-20", 20.0, "west"], ["o3", "2025-03-02", 5.0, "east"],
+            ["o4", "2025-07-11", 7.0, "west"], ["o5", "2025-12-27", 8.0, "east"], ["o6", "", 3.0, "west"], ["o7", "2023-01-01", 1.0, "west"], ["o8", "2025-12-20", 2.0, "east"]]
+    catalog, table, tables = _setup(rows)
+    t, order, day, amount, region = table.id, Col(table.id, 0), Col(table.id, 1), Col(table.id, 2), Col(table.id, 3)
+    assert table.own_period(1, MAX, GRAIN_YEAR) == "2025" and table.own_period(1, MAX, GRAIN_MONTH) == "2025-12" and table.own_period(1, MIN, GRAIN_YEAR) == "2023"
+    last_year, last_month = CompareOwn(day, EQ, MAX, GRAIN_YEAR), CompareOwn(day, EQ, MAX, GRAIN_MONTH)
+    first_year, first_month = CompareOwn(day, EQ, MIN, GRAIN_YEAR), CompareOwn(day, EQ, MIN, GRAIN_MONTH)
+    counted = lambda *where: Agg(COUNT, None, t, where)     # noqa: E731
+    assert _answer(counted(last_year), tables) == ((5,),), "o2, o3, o4, o5 and o8 are of 2025; the blank date of no year"
+    assert _answer(counted(last_month), tables) == ((2,),) and _answer(counted(first_year), tables) == ((1,),) and _answer(counted(first_month), tables) == ((1,),)
+    assert _answer(Agg(SUM, amount, t, (last_year,)), tables) == ((42.0,),) and _answer(Show(t, (order,), (last_month,), listing=True), tables) == (("o5",), ("o8",))
+    # the period is the whole column's, whatever else is kept: of the west's lines, two are of 2025; none of its lines is of December 2025
+    assert _answer(counted(last_year, Equals(region, "west")), tables) == ((2,),) and _answer(counted(last_month, Equals(region, "west")), tables) == ((0,),)
+    # the same profile, another reading: the year the question states
+    assert _answer(counted(InPeriod(day, PeriodSpan(P_YEAR, "2025-01-01", "2025-12-31"))), tables) == ((5,),)
+    assert read_as(counted(last_year), catalog) == 'the number of lines on "Sheet1" where Order date is in the latest year of Order date'
+    assert read_as(counted(first_month), catalog) == 'the number of lines on "Sheet1" where Order date is in the earliest month of Order date'
+    assert coordinates(counted(last_year), catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:count", f"filter:{t}.1", "own:max", f"conditions:{t}=1")
+    for condition in (last_year, last_month, first_year, first_month):
+        assert table.condition_mask(condition) == index_of(table).mask(condition) != 0
+    assert _raises(lambda: CompareOwn(day, EQ, AVG, GRAIN_YEAR)) and _raises(lambda: CompareOwn(day, EQ, MEDIAN, GRAIN_MONTH)) and _raises(lambda: CompareOwn(day, GT, MAX, GRAIN_YEAR))
+    assert _raises(lambda: CompareOwn(day, EQ, MAX, GRAIN_WEEKDAY))
+    # the decoder: built where the kinds call reads an end of the column's own, of a date column the reading names
+    periods = lambda programs: {(condition.function, condition.grain) for listed in programs for condition in conditions_of(listed) if isinstance(condition, CompareOwn) and condition.grain}     # noqa: E731
+    for program in (counted(last_year), counted(last_month), counted(first_year)):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        assert not periods(_listed(catalog, program, without=SLOT_OWN)), read_as(program, catalog)
+        assert not periods(_listed(catalog, program, late=False)), "a late form: the stock list builds none"
+    assert periods(_listed(catalog, counted(last_year))) == {(MAX, GRAIN_YEAR), (MAX, GRAIN_MONTH)}, "the end the reading names, by year and by month: the choice reads which"
+    # a number column's highest, as before: the lines that hold it
+    top = counted(CompareOwn(amount, EQ, MAX))
+    assert _answer(top, tables) == ((1,),) and top in _listed(catalog, top) and not periods(_listed(catalog, top))
+
+
 def test_a_date_key_breaks_down_by_its_month():
     """"How many orders per month?" grouped the lines by each order date, one group a day, and only a deeper pool held
     that reading, which the chooser then took. A breakdown's grain GRAIN_MONTH groups a date key by its year-month
@@ -3755,11 +4775,26 @@ def test_a_date_key_groups_by_its_month_or_year_to_rank_and_break_down():
     busiest_year = Rank(ENTITY_GROUP, table.id, HIGHEST, (), None, key=day, function=COUNT, grain=GRAIN_YEAR)
     assert _answer(busiest_month, tables) == (("2025-03", 2),)
     assert _answer(busiest_year, tables) == ((2025, 4),)
+    # the cells behind the top month or year are its lines' dates: none were shown, each date's fold matched with the
+    # group's key (outside review, 2026-12-24)
+    assert cells_used(busiest_year, tables, _answer(busiest_year, tables)) == ("'Sheet1'!B3", "'Sheet1'!B4", "'Sheet1'!B5", "'Sheet1'!B6"), "2025's four orders"
+    assert cells_used(busiest_month, tables, _answer(busiest_month, tables)) == ("'Sheet1'!B3", "'Sheet1'!B4"), "March 2025's two"
     assert _answer(Rank(ENTITY_GROUP, table.id, LOWEST, (), amount, key=day, function=SUM, grain=GRAIN_YEAR), tables) == ((2024, 10.0),)
     assert _answer(Breakdown(SUM, amount, table.id, (day,), grain=GRAIN_YEAR), tables) == ((2024, 10.0), (2025, 40.0))
     assert read_as(busiest_year, catalog) == 'the year of Order date with the most lines on "Sheet1"'
     listed = Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(busiest_year, catalog.column_kind)}), k=50)[0]
     assert busiest_year in listed and busiest_month not in listed, "a rank by year is offered; by year-month, which answers 'which month' as no one asks it, is not"
+    # "which year has the highest average amount" named one date, the day's own group (the generated sweep, 2026-12-23:
+    # none of 3 right): a rank by year is offered under an average, a lowest or a highest too, where the reading holds it
+    from dataclasses import replace
+
+    by_average = Rank(ENTITY_GROUP, table.id, HIGHEST, (), amount, key=day, function=AVG, grain=GRAIN_YEAR)
+    assert _answer(by_average, tables) == ((2024, 10.0), (2025, 10.0)), "2024's one order of 10, and 2025's 40 over four: a tie keeps both"
+    assert _answer(replace(by_average, direction=LOWEST, function=MAX), tables) == ((2024, 10.0),), "2025's highest is 20"
+    assert _answer(replace(by_average, function=MIN), tables) == ((2024, 10.0),) and read_as(by_average, catalog) == 'the year of Order date with the highest average of Amount on "Sheet1"'
+    assert by_average in _listed(catalog, by_average) and replace(by_average, function=MIN) in _listed(catalog, replace(by_average, function=MIN))
+    totalled = Rank(ENTITY_GROUP, table.id, HIGHEST, (), amount, key=day, function=SUM, grain=GRAIN_YEAR)
+    assert not any(isinstance(program, Rank) and program.grain == GRAIN_YEAR and program.function in (AVG, MIN, MAX) for program in _listed(catalog, totalled)), "no average is read: none is ranked by"
     try:
         Rank(ENTITY_LINE, table.id, HIGHEST, (), amount, (day,), grain=GRAIN_YEAR)
     except ValueError:
@@ -4533,6 +5568,25 @@ def test_the_prior_candidate_order_reads_only_the_served_evidence():
     assert [candidate.verified.scored.program for candidate in ordered] == programs, "the part the reading asks for first"
     # parts: answer type, table, aggregate, measure (one asked); the filtered sum adds a filter and its value
     assert (ordered[0].features["parts_asked"], ordered[1].features["parts_asked"]) == (0.25, 0.1667), [c.features for c in ordered]
+    # a kind's coordinate (what the kinds call reads of the question, late evidence) is a part only where the reading
+    # holds it: a prose column's words, a candidate both lists hold, slid two places down the stock list of "which place
+    # recorded the highest number of magnitude 5 and above earthquakes" and two more (fresh dev, 2026-12-23) under a
+    # part the stock reading could never ask. Contrast: the reading that holds the kind counts it, asked.
+    from engine.named.chooser import features_of
+    from engine.program.names import LENGTH_WORDS, SLOT_LENGTH
+    worded = Agg(MAX, Words(Col(table.id, 2)), table.id)
+    assert coordinate(SLOT_LENGTH, LENGTH_WORDS) in coordinates(worded, catalog.column_kind)
+
+    def parts(scores):
+        asked = Reading(scores)
+        read = NamedReading(QuestionRead("the longest text", closed), asked, table_reach(asked))
+        features = features_of(verify([score_program(worded, asked, catalog)], tables, read.expected)[0], read, catalog, rank=0, best_score=0.0)
+        return features["parts_asked"], features["parts_unasked"], len(score_program(worded, asked, catalog).contributions)
+
+    text = {coordinate(SLOT_MEASURE, f"{table.id}.2"): 0.9}
+    assert parts(text) == (0.25, 0.75, 6), "the stock reading: four parts, the measure asked; the kind is none of them"
+    assert parts({**text, coordinate(SLOT_LENGTH, LENGTH_WORDS): 0.7}) == (0.4, 0.6, 7), "the reading that holds the kind: five parts, two asked"
+    assert features_of(verified[0], named, catalog, rank=0, best_score=verified[0].scored.score) == ordered[0].features, "a program of no kind reads as before"
 
 def test_a_backbones_tokenizer_takes_one_call_at_a_time() -> None:
     """A fast tokenizer rewrites its truncation and padding state on a call that asks for another, so two threads in it
@@ -4689,6 +5743,1863 @@ def test_a_conditions_number_is_one_exact_decimal_and_a_percent_as_the_sheet_wri
     assert formula(Agg(COUNT, None, table.id, (Between(col(3), -2.5, 30308047.0),)), tables) == "=COUNTIFS('Sheet1'!D2:D4,\">=-2.5\",'Sheet1'!D2:D4,\"<=30308047\")"
 
 
+# ------------------------------------------------------------------- the kinds: groups kept, a place held, either, weekday
+STORMS = [["State", "City", "Date", "Tornadoes", "Injuries", "Hail", "Flood"],
+          ["Texas", "Austin", "2026-01-05", 5, 10, "yes", "no"],
+          ["Texas", "Dallas", "2026-01-06", 7, 0, "no", "no"],
+          ["Alabama", "Mobile", "2026-01-12", 4, 3, "no", "yes"],
+          ["Kansas", "Topeka", "2026-01-07", 9, 1, "no", "no"],
+          ["Alabama", "Selma", "2026-01-13", 2, 8, "yes", "yes"],
+          ["Texas", "Waco", "2026-01-19", 1, 2, "no", "no"],
+          ["Ohio", "Akron", "2026-01-08", 4, "", "no", "no"],
+          ["", "Nowhere", "2026-01-09", 3, 1, "yes", "no"]]
+
+
+def _storms():
+    catalog, table, tables = _setup(STORMS)
+    return catalog, table, tables, lambda at: Col(table.id, at)
+
+
+def _listed(catalog, program, without=None, k=50, late=True, kinds=True):
+    """The programs the decoder lists for a reading that scores each coordinate of ``program`` 1, the coordinates of
+    slot ``without`` left out: the kinds list's decode (the late forms and the kinds list's built too), with
+    kinds=False the late list, with late=False too the stock list."""
+    scores = {name: 1.0 for name in coordinates(program, catalog.column_kind) if without is None or slot_of(name) != without}
+    return Decoder(catalog).enumerate(Reading(scores), k=k, late=late, kinds=late and kinds)[0]
+
+
+def test_no_form_of_the_kinds_list_stands_on_an_earlier_list():
+    """Three lists (engine/program/answer.py): the forms built since the late list was kept stand on the kinds list
+    alone, so the stock list and the late list of every question are the lists they were, by a program and a place.
+    Entered on the late list, a kind's forms took every place of it and "which three states each had more than one
+    million enrollees" lost the answer the late list had decided (fresh dev, 2026-12-23). One program of each form,
+    under a reading that scores every coordinate of it, the kind's too: listed by the decode of the kinds list, and by
+    neither the late list's nor the stock list's. Contrast: a late form (a negation of a number) stands on the late
+    list and on the kinds list, and on no stock list; a stock form on all three, as whether any value is on more than
+    one line is since 2026-12-24 (S2)."""
+    from engine.program.language import CompareOwn, DateOf, IsBlank
+    from engine.program.names import CORRELATION, KIND_SLOTS, NE, PERCENTILE
+    from engine.program.language import InPeriod, PeriodSpan, Taken
+    from engine.program.names import GRAIN_MONTH, KEPT_OVERALL, MEDIAN
+    from engine.sheet.names import P_RANGE
+    catalog, table, _tables, col = _storms()
+    t, state, city, day, tornadoes, injuries, hail = table.id, col(0), col(1), col(2), col(3), col(4), col(5)
+    yes, no = (Agg(SUM, tornadoes, t, (Equals(hail, value),)) for value in ("yes", "no"))
+    length = Words(city, characters=True)
+    forms = {
+        "groups kept by a figure of their own": Groups(t, state, KEPT_REPEATED),
+        "the place a named group holds": Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=state, function=COUNT, place=Named(state, "alabama")),
+        "a date key's day of the week": Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=day, function=COUNT, grain=GRAIN_WEEKDAY),
+        "either of two conditions": Agg(COUNT, None, t, (Either(Compare(tornadoes, LT, 3.0), Compare(tornadoes, GT, 6.0)),)),
+        "a text that does not hold a part": Agg(COUNT, None, t, (Contains(city, "al", negated=True),)),
+        "a text measured by its length": Agg(MAX, length, t),
+        "a length compared with a number": Agg(COUNT, None, t, (CompareLength(length, GT, 5.0),)),
+        "a short text's words compared with a number": Agg(COUNT, None, t, (CompareLength(Words(city), GT, 1.0),)),
+        "the groups whose average is above the overall average": Groups(t, state, KEPT_OVERALL, (), tornadoes, GT),
+        "a share of the lines against a stated share": Check(VERSUS, Calc(Agg(COUNT, None, t, (Compare(tornadoes, GT, 3.0),)), OVER, Agg(COUNT, None, t)), op=GT, number=0.5),
+        "two parts of one text held together": Agg(COUNT, None, t, (Both(Contains(city, "a"), Contains(city, "o")),)),
+        "one part of a text held without another": Agg(COUNT, None, t, (Both(Contains(city, "a"), Contains(city, "o", negated=True)),)),
+        "a column against its own average": Agg(COUNT, None, t, (CompareOwn(tornadoes, GT, AVG),)),
+        "the lines of a date column's latest year": Agg(COUNT, None, t, (CompareOwn(day, EQ, MAX, GRAIN_YEAR),)),
+        "one average over a key's groups": Calc(Agg(COUNT, None, t, (IsBlank(state, True),)), OVER, Agg(COUNT_DISTINCT, state, t)),
+        "one average over a date key's months": Calc(Agg(COUNT, None, t, (InPeriod(day, PeriodSpan(P_RANGE, "2026-01-05", "2026-01-19")),)), OVER,
+                                                     Agg(COUNT_DISTINCT, day, t, grain=GRAIN_MONTH)),
+        "a change as a share of where it started": Calc(Calc(yes, MINUS, no), OVER, no),
+        "a date key's year ranked by an average": Rank(ENTITY_GROUP, t, HIGHEST, (), tornadoes, key=day, function=AVG, grain=GRAIN_YEAR),
+        "the days between a date column's ends": Calc(Agg(MAX, DateOf(day), t), MINUS, Agg(MIN, DateOf(day), t)),
+        "a date column's different years": Agg(COUNT_DISTINCT, day, t, grain=GRAIN_YEAR),
+        "the pairs two columns make, counted": Agg(COUNT_DISTINCT, state, t, also=hail),
+        "the pair with the most lines": Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=state, function=COUNT, also=hail),
+        "a figure for each pair": Breakdown(SUM, tornadoes, t, (state, hail)),
+        "a median for each group": Breakdown(MEDIAN, tornadoes, t, (state,)),
+        "the group of the highest median": Rank(ENTITY_GROUP, t, HIGHEST, (), tornadoes, key=state, function=MEDIAN),
+        "a percentile of a number column": Agg(PERCENTILE, tornadoes, t, level=90),
+        "the correlation of two number columns": Agg(CORRELATION, tornadoes, t, also=injuries),
+        "a figure of the few highest numbers of a column": Agg(SUM, tornadoes, t, taken=Taken(HIGHEST, 3)),
+        "one column's average weighted by another": Calc(Agg(SUM, RowArithmetic(tornadoes, TIMES, injuries), t), OVER, Agg(SUM, injuries, t, (IsNumber(tornadoes),))),
+    }
+    forms["a bound that is a multiple of a column's own figure"] = Agg(COUNT, None, t, (CompareOwn(tornadoes, GT, AVG, factor=2),))
+    forms["a bound that is a multiple of a column's highest"] = Agg(COUNT, None, t, (CompareOwn(tornadoes, GE, MAX, factor=0.5),))
+    forms["a bound that is a multiple of another column on the line"] = Agg(COUNT, None, t, (CompareColumns(tornadoes, GE, injuries, factor=2),))
+    forms["a bound standard deviations above a column's average"] = Agg(COUNT, None, t, (CompareOwn(tornadoes, GT, AVG, deviations=2),))
+    forms["a bound standard deviations below a column's average"] = Agg(COUNT, None, t, (CompareOwn(tornadoes, LT, AVG, deviations=1),))
+    forms["a number within a percent of its column's average"] = Agg(COUNT, None, t, (CompareOwn(tornadoes, "between", AVG, within=10),))
+    forms["the highest group's figure less the lowest's"] = Calc(Rank(ENTITY_GROUP, t, HIGHEST, (), tornadoes, key=state, function=AVG, figure=True), MINUS,
+                                                                  Rank(ENTITY_GROUP, t, LOWEST, (), tornadoes, key=state, function=AVG, figure=True))
+    forms["a figure of the few lines with a date column's latest days"] = Agg(AVG, injuries, t, taken=Taken(HIGHEST, 3, day))
+    forms["a figure of the few lines with another column's lowest numbers"] = Agg(SUM, injuries, t, taken=Taken(LOWEST, 2, tornadoes))
+    from engine.program.names import COLUMN_COUNT
+    forms["the number of the sheet's own columns"] = Agg(COLUMN_COUNT, None, t)
+    forms["the sheet's own column holding the most blank cells"] = Rank(ENTITY_PEER, t, blanks=True)
+    # a calc whose left side is measured by a kind (a text's words less a number, a stock form) names that side by its
+    # column alone, as before the kinds list: "calc_left:length:words" stood on it, a name no stock reading asks, and
+    # moved it down the stock choice's options (outside review, 2026-12-24)
+    from engine.program.names import SLOT_CALC_LEFT
+    words_less = Calc(Agg(SUM, Words(city), t), MINUS, Agg(SUM, tornadoes, t))
+    sided = [name for name in coordinates(words_less, catalog.column_kind) if slot_of(name) == SLOT_CALC_LEFT]
+    assert sided and not any(slot_of(name.split(":", 1)[1]) in KIND_SLOTS for name in sided), sided
+    for name, program in forms.items():
+        assert program in _listed(catalog, program), (name, "not on the kinds list")
+        assert program not in _listed(catalog, program, kinds=False), (name, "on the late list")
+        assert program not in _listed(catalog, program, late=False), (name, "on the stock list")
+        # and the earlier lists are the lists of the same reading with no kind in it: the kind's coordinate moves no place
+        plain = {coordinate_name: 1.0 for coordinate_name in coordinates(program, catalog.column_kind) if slot_of(coordinate_name) not in KIND_SLOTS}
+        for late in (False, True):
+            assert _listed(catalog, program, late=late, kinds=False) == Decoder(catalog).enumerate(Reading(plain), k=50, late=late)[0], (name, late)
+    # whether any value is on more than one line stands on every list, beside the check of whether every value is its
+    # own (S2, 2026-12-24, decoder.check_frames): a correction of the stock engine, which answered "are there any
+    # duplicate songs" with the opposite yes or no
+    repeated = Check(ANY, Groups(t, state, KEPT_REPEATED))
+    for late, kinds in ((False, False), (True, False), (True, True)):
+        assert repeated in _listed(catalog, repeated, late=late, kinds=kinds), (late, kinds)
+    # two number columns multiplied line by line: a stock form where the reading names both as the measure
+    # (_Search.measure_options); named by one, the other below the uniform share, it stands on the kinds list alone
+    from engine.program.names import SLOT_MEASURE
+    product = Agg(SUM, RowArithmetic(tornadoes, TIMES, injuries), t)
+    named = {name: 1.0 for name in coordinates(product, catalog.column_kind)} | {coordinate(SLOT_MEASURE, injuries.name): -0.5}
+    lists = [Decoder(catalog).enumerate(Reading(named), k=50, late=late, kinds=kinds)[0] for late, kinds in ((False, False), (True, False), (True, True))]
+    assert product not in lists[0] and product not in lists[1] and product in lists[2], "a product of two columns the reading does not both name"
+    plain = {name: score for name, score in named.items() if slot_of(name) not in KIND_SLOTS}
+    assert [lists[0], lists[1]] == [Decoder(catalog).enumerate(Reading(plain), k=50, late=late)[0] for late in (False, True)]
+    # the forms read of a column of lists, on a table that holds one: the same of each
+    lists, listed_table, _listed_tables, listed_col = _postings()
+    items = Words(listed_col(1))
+    list_forms = {
+        "a list's number of items compared with a number": Agg(COUNT, None, listed_table.id, (CompareLength(items, GT, 1.0),)),
+        "the lines whose list has no item": Agg(COUNT, None, listed_table.id, (CompareLength(items, EQ, 0.0),)),
+        "two items of one list held together": Agg(COUNT, None, listed_table.id, (Both(Contains(listed_col(1), "en"), Contains(listed_col(1), "es")),)),
+    }
+    for name, program in list_forms.items():
+        assert program in _listed(lists, program), (name, "not on the kinds list")
+        assert program not in _listed(lists, program, kinds=False), (name, "on the late list")
+        assert program not in _listed(lists, program, late=False), (name, "on the stock list")
+        plain = {coordinate_name: 1.0 for coordinate_name in coordinates(program, lists.column_kind) if slot_of(coordinate_name) not in KIND_SLOTS}
+        for late in (False, True):
+            assert _listed(lists, program, late=late, kinds=False) == Decoder(lists).enumerate(Reading(plain), k=50, late=late)[0], (name, late)
+    # the days between two date columns of a line, a figure of them and the lines they keep: of a table of two dates
+    from engine.program.language import CompareDays, DaysBetween
+    dated, dated_table, _dated_tables = _setup(_TICKETS)
+    apart = DaysBetween(Col(dated_table.id, 1), Col(dated_table.id, 2))
+    for name, program in {"a figure of the days between two dates": Agg(AVG, apart, dated_table.id),
+                          "the lines kept by the days between two dates": Agg(COUNT, None, dated_table.id, (CompareDays(apart, GT, 5.0),)),
+                          "a day of any month": Agg(COUNT, None, dated_table.id, (InPeriod(Col(dated_table.id, 1), PeriodSpan("day", monthday=15)),))}.items():
+        assert program in _listed(dated, program), (name, "not on the kinds list")
+        assert program not in _listed(dated, program, kinds=False) and program not in _listed(dated, program, late=False), (name, "on an earlier list")
+        plain = {coordinate_name: 1.0 for coordinate_name in coordinates(program, dated.column_kind) if slot_of(coordinate_name) not in KIND_SLOTS}
+        for late in (False, True):
+            assert _listed(dated, program, late=late, kinds=False) == Decoder(dated).enumerate(Reading(plain), k=50, late=late)[0], (name, late)
+    negated = Agg(COUNT, None, t, (Compare(tornadoes, NE, 5.0),))
+    asked = {"form:agg": 1.0, "aggregate:count": 1.0, "comparison:!=": 1.0, f"filter:{t}.3": 1.0, f"value:{t}.3=5": 1.0, f"conditions:{t}=1": 1.0}
+    lists = [Decoder(catalog).enumerate(Reading(asked), k=50, late=late, kinds=kinds)[0] for late, kinds in ((False, False), (True, False), (True, True))]
+    assert negated not in lists[0] and negated in lists[1] and negated in lists[2], "a late form: on the late list and the kinds list"
+    total = Agg(SUM, tornadoes, t)
+    assert all(total in _listed(catalog, total, late=late, kinds=kinds) for late, kinds in ((False, False), (True, False), (True, True)))
+    # the time of day (2026-12-23), of a table holding a column of times: a part of the day, the hours as the groups
+    from engine.program.language import InHours
+    from engine.program.names import GRAIN_HOUR
+    timed, timed_table, _timed_tables = _setup(TIMED)
+    seen, score = Col(timed_table.id, 1), Col(timed_table.id, 3)
+    for name, program in {"a part of the day": Agg(COUNT, None, timed_table.id, (InHours(seen, start=9, end=17),)),
+                          "the hour of the day with the most lines": Rank(ENTITY_GROUP, timed_table.id, HIGHEST, (), None, key=seen, function=COUNT, grain=GRAIN_HOUR),
+                          "a figure for each hour of the day": Breakdown(SUM, score, timed_table.id, (seen,), grain=GRAIN_HOUR)}.items():
+        assert program in _listed(timed, program), (name, "not on the kinds list")
+        assert program not in _listed(timed, program, kinds=False), (name, "on the late list")
+        assert program not in _listed(timed, program, late=False), (name, "on the stock list")
+        plain = {coordinate_name: 1.0 for coordinate_name in coordinates(program, timed.column_kind) if slot_of(coordinate_name) not in KIND_SLOTS}
+        for late in (False, True):
+            assert _listed(timed, program, late=late, kinds=False) == Decoder(timed).enumerate(Reading(plain), k=50, late=late)[0], (name, late)
+
+
+def _raises(build) -> bool:
+    try:
+        build()
+    except ValueError:
+        return True
+    return False
+
+
+def test_groups_kept_by_a_figure_of_their_own_are_counted_and_listed():
+    """"How many song titles appear more than once", "which countries have more than 10 billionaires", "customers whose
+    orders total over 500": a condition keeps lines by their own cells, and the language had no form for a group kept by
+    a figure of the group, so the first counted the lines of a number above 1 (the written sweep over DataBench's
+    training tables, 2026-12-23: about 20 such questions, none right). Groups keeps the groups of a key by their count
+    of lines (more than one, exactly one, or against a stated number) or by the total or the average of a measure
+    against a stated number, counted, or listed with the largest figure first; a blank key is no group and a blank
+    number is in no total; both emitters alike. Contrast: the lines whose own number passes the bound, and the key's
+    different values with no figure asked, read as before. The decoder builds a kind only where the kinds call reads
+    it (groups:<kind> above zero), so a question of no such kind is decoded as it was."""
+    catalog, table, tables, col = _storms()
+    t, state, city, tornadoes, injuries, hail = table.id, col(0), col(1), col(3), col(4), col(5)
+    repeated = Groups(t, state, KEPT_REPEATED)
+    by_total = Groups(t, state, SUM, (), tornadoes, GT, 8)
+    assert _answer(repeated, tables) == ((2,),), "Texas and Alabama; the line with no state is in no group"
+    assert _answer(Groups(t, state, KEPT_SINGLE), tables) == ((2,),), "Kansas and Ohio"
+    assert _answer(Groups(t, state, COUNT, (), None, GE, 3), tables) == ((1,),), "Texas alone has three lines"
+    assert _answer(by_total, tables) == ((2,),), "Texas 13 and Kansas 9; Alabama's 6 and Ohio's 4 are not above 8"
+    assert _answer(Groups(t, state, AVG, (), injuries, LT, 4), tables) == ((1,),), "Kansas 1; Texas averages 4, and Ohio's one line holds no number"
+    assert _answer(Groups(t, state, KEPT_REPEATED, listing=True), tables) == (("Texas",), ("Alabama",)), "the largest group first"
+    assert _answer(Groups(t, state, SUM, (), tornadoes, GT, 8, listing=True), tables) == (("Texas",), ("Kansas",))
+    assert _answer(Groups(t, state, KEPT_REPEATED, (Equals(hail, "no"),)), tables) == ((1,),), "among the lines with no hail, Texas alone repeats"
+    assert _answer(Groups(t, city, KEPT_REPEATED), tables) == ((0,),), "no city repeats: none, and an answer"
+    assert _answer(Groups(t, city, KEPT_REPEATED, listing=True), tables) == ()
+    # the same profile, another reading: the lines whose own number passes the bound, and the key's different values
+    assert _answer(Agg(COUNT, None, t, (Compare(tornadoes, GT, 8),)), tables) == ((1,),), "one line holds more than 8; two states total more"
+    assert _answer(Agg(COUNT_DISTINCT, state, t), tables) == ((4,),), "four states in all, two of them repeated"
+    # what the answer says of itself
+    assert read_as(repeated, catalog) == 'the number of different State on "Sheet1", each on more than one line'
+    assert read_as(Groups(t, state, KEPT_SINGLE, listing=True), catalog) == 'the different State on "Sheet1", each on exactly one line'
+    assert read_as(Groups(t, state, COUNT, (), None, GE, 3), catalog) == 'the number of different State on "Sheet1", each on at least 3 lines'
+    assert read_as(by_total, catalog) == 'the number of different State on "Sheet1", each with a total of Tornadoes above 8'
+    assert read_as(Groups(t, state, AVG, (Equals(hail, "no"),), injuries, LT, 4, listing=True), catalog) == \
+        'the different State on "Sheet1", each with an average of Injuries below 4, among the lines where Hail is "no"'
+    assert answer_columns(repeated, catalog) == ("number of different State",) and answer_columns(Groups(t, state, KEPT_REPEATED, listing=True), catalog) == ("State",)
+    assert compress(cells_used(repeated, tables, ())) == ("'Sheet1'!A2:A8",), "each grouped line's key; the line with none is no cell of it"
+    assert compress(cells_used(by_total, tables, ())) == ("'Sheet1'!A2:A8", "'Sheet1'!D2:D8")
+    assert formula(repeated, tables) == "=LET(k,UNIQUE(FILTER('Sheet1'!A2:A9,'Sheet1'!A2:A9<>\"\")),n,COUNTIFS('Sheet1'!A2:A9,k),f,n,SUMPRODUCT((n>0)*(f>1)))"
+    assert formula(by_total, tables) == ("=LET(k,UNIQUE(FILTER('Sheet1'!A2:A9,'Sheet1'!A2:A9<>\"\")),n,COUNTIFS('Sheet1'!A2:A9,k,'Sheet1'!D2:D9,\"<>\"),"
+                                         "f,SUMIFS('Sheet1'!D2:D9,'Sheet1'!A2:A9,k),SUMPRODUCT((n>0)*(f>8)))")
+    assert formula(Groups(t, state, KEPT_REPEATED, listing=True), tables).endswith("SORTBY(FILTER(k,(n>0)*(f>1)),FILTER(f,(n>0)*(f>1)),-1,FILTER(k,(n>0)*(f>1)),1))")
+    # its coordinates: a count of different keys or a list of them, how the groups are kept, and the stated figure as a condition
+    assert coordinates(repeated, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:countd", f"measure:{t}.0", "groups:repeated", f"conditions:{t}=0")
+    assert coordinates(by_total, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:countd", f"measure:{t}.0", "groups:sum", f"filter:{t}.3", "comparison:>", "number:8",
+                                     f"conditions:{t}=1")
+    assert answer_type_of(Groups(t, state, KEPT_REPEATED, listing=True), catalog.column_kind) == A_LIST and answer_type_of(repeated, catalog.column_kind) == A_COUNT
+    # the forms it refuses
+    assert _raises(lambda: Groups(t, state, KEPT_REPEATED, (), tornadoes)), "a repeated group states no figure"
+    assert _raises(lambda: Groups(t, state, SUM, (), None, GT, 8)), "a total needs its measure"
+    assert _raises(lambda: Groups(t, state, COUNT, (), tornadoes, GT, 8)), "a count of lines takes none"
+    assert _raises(lambda: Groups(t, state, SUM, (), state, GT, 8)), "a group's total is of another column"
+    assert _raises(lambda: Groups(t, state, "most", ())) and _raises(lambda: Groups(t, state, SUM, (), tornadoes, "~", 8))
+    assert not is_sound(Groups(t, state, KEPT_REPEATED, (Equals(state, "texas"),))), "a key fixed to one value has one group"
+    assert not is_sound(Groups(t, state, SUM, (Compare(tornadoes, GT, 8),), tornadoes, GT, 8)), "the stated number is the groups' or a line's, not both"
+    # "more than once", "exactly once": the one is the groups' own, and a column held against 1 reads it twice ("how
+    # many different names are used by more than one listing" kept the lines of a listing id above 1, the generated
+    # sweep, 2026-12-23); a column held against any other number is a condition of its own
+    for kept in (KEPT_REPEATED, KEPT_SINGLE):
+        assert not is_sound(Groups(t, state, kept, (Compare(tornadoes, GT, 1),))) and not is_sound(Groups(t, state, kept, (Equals(tornadoes, 1.0),))), kept
+        assert is_sound(Groups(t, state, kept, (Compare(tornadoes, GT, 2),))) and is_sound(Groups(t, state, kept, (Equals(hail, "yes"),))), kept
+    assert is_sound(repeated) and is_sound(by_total)
+    # groups are of data lines and of a column's cells: a condition on a printed line, or a line's label as the key, builds
+    # none (the first run through the whole path raised here, 2026-12-23: every line's label is a condition a frame may take)
+    from engine.program.decoder import _kept_groups
+    assert _raises(lambda: Groups(t, state, KEPT_REPEATED, (OnLine(t, "total"),))) and _raises(lambda: Groups(t, Col(t, -1), KEPT_REPEATED))
+    assert _kept_groups(table, (state,), KEPT_REPEATED, None, None, (OnLine(t, "total"),), False) is None
+    assert _kept_groups(table, (Col(t, -1),), KEPT_REPEATED, None, None, (), False) is None
+    assert _kept_groups(table, (state, tornadoes), SUM, GT, 8.0, (Compare(tornadoes, GT, 3),), False) is None, "a condition already reads the measure"
+    assert _kept_groups(table, (state, tornadoes), SUM, GT, 8.0, (Equals(hail, "no"),), True) == Groups(t, state, SUM, (Equals(hail, "no"),), tornadoes, GT, 8.0, listing=True)
+    # the decoder: built where the kinds call reads the kind, and not otherwise
+    for program in (repeated, by_total, Groups(t, state, KEPT_REPEATED, listing=True), Groups(t, state, COUNT, (), None, GE, 3)):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        assert not any(isinstance(listed, Groups) for listed in _listed(catalog, program, without=SLOT_GROUPS)), read_as(program, catalog)
+
+
+def test_whether_any_or_no_group_is_kept_by_a_figure_of_its_own():
+    """"Does any name appear more than once", "are there any duplicate invoice ids", "is any customer on more than 5
+    orders": a yes or no of any or none read a count of lines or a total against zero, so these were answered with
+    whether the number of different names is above 1, or is equal to the number of lines: "True" for a sheet whose
+    every name is its own, twice with no warning (the generated sweep, 2026-12-23: four of four wrong). A yes or no of
+    any or none now also reads the kept groups counted (language.Groups): some group is kept, or none is. Both
+    emitters alike. Contrast: whether any line is kept, and whether the different values are more than one, read as
+    before. The decoder builds it only where the kinds call reads groups so kept."""
+    catalog, table, tables, col = _storms()
+    t, state, city, tornadoes, hail = table.id, col(0), col(1), col(3), col(5)
+    any_state, no_state = Check(ANY, Groups(t, state, KEPT_REPEATED)), Check(NO, Groups(t, state, KEPT_REPEATED))
+    any_city, no_city = Check(ANY, Groups(t, city, KEPT_REPEATED)), Check(NO, Groups(t, city, KEPT_REPEATED))
+    assert _answer(any_state, tables) == (("True",),) and _answer(no_state, tables) == (("False",),), "Texas and Alabama repeat"
+    assert _answer(any_city, tables) == (("False",),) and _answer(no_city, tables) == (("True",),), "every city is on one line: no group is kept, and the answer is no, never none"
+    assert _answer(Check(ANY, Groups(t, state, COUNT, (), None, GE, 3)), tables) == (("True",),), "Texas is on three lines"
+    assert _answer(Check(ANY, Groups(t, state, COUNT, (), None, GE, 4)), tables) == (("False",),), "no state is on four"
+    assert _answer(Check(ANY, Groups(t, state, SUM, (), tornadoes, GT, 20)), tables) == (("False",),), "the largest total is Texas's 13"
+    assert _answer(Check(NO, Groups(t, state, SUM, (Equals(hail, "no"),), tornadoes, GT, 8)), tables) == (("False",),), "among the lines with no hail a state still totals above 8"
+    assert _answer(Check(ANY, Groups(t, state, KEPT_SINGLE)), tables) == (("True",),), "Kansas and Ohio are each on one line"
+    # the same profile, other readings: whether any line is kept, and whether the different values are more than one
+    assert _answer(Check(ANY, Agg(COUNT, None, t, (Equals(state, "texas"),))), tables) == (("True",),)
+    assert _answer(Check(VERSUS, Agg(COUNT_DISTINCT, city, t), op=GT, number=1), tables) == (("True",),), "what the sweep's questions were answered with: eight cities, and none repeats"
+    # what the answer says of itself
+    assert read_as(any_state, catalog) == 'whether any State on "Sheet1" is on more than one line'
+    assert read_as(no_city, catalog) == 'whether no City on "Sheet1" is on more than one line'
+    assert read_as(Check(ANY, Groups(t, state, COUNT, (), None, GE, 3)), catalog) == 'whether any State on "Sheet1" is on at least 3 lines'
+    assert read_as(Check(NO, Groups(t, state, SUM, (Equals(hail, "no"),), tornadoes, GT, 8)), catalog) == \
+        'whether no State on "Sheet1" has a total of Tornadoes above 8, among the lines where Hail is "no"'
+    assert answer_columns(any_state, catalog) == ("answer",) and answer_type_of(any_state, catalog.column_kind) == A_YES_NO
+    assert compress(cells_used(any_state, tables, ())) == ("'Sheet1'!A2:A8",)
+    assert formula(any_state, tables) == "=(LET(k,UNIQUE(FILTER('Sheet1'!A2:A9,'Sheet1'!A2:A9<>\"\")),n,COUNTIFS('Sheet1'!A2:A9,k),f,n,SUMPRODUCT((n>0)*(f>1))))>0"
+    assert formula(no_state, tables).endswith("SUMPRODUCT((n>0)*(f>1))))=0")
+    # its coordinates: the yes or no and its quantifier, then the counted groups' own
+    assert coordinates(any_state, catalog.column_kind) == ("form:check", "answer_type:yes_no", "quantifier:any", f"table:{t}", "aggregate:countd", f"measure:{t}.0", "groups:repeated", f"conditions:{t}=0")
+    # the forms it refuses
+    assert _raises(lambda: Check(ANY, Groups(t, state, KEPT_REPEATED, listing=True))), "a list of groups is no count to hold against zero"
+    assert _raises(lambda: Check(EVERY, Groups(t, state, KEPT_REPEATED))), "every reads a count of lines"
+    assert _raises(lambda: Check(ANY, Groups(t, state, KEPT_REPEATED), op=GT, number=1)), "any and no state no comparison of their own"
+    assert is_sound(any_state) and not is_sound(Check(ANY, Groups(t, state, KEPT_REPEATED, (Equals(state, "texas"),)))), "a key fixed to one value has one group"
+    # the decoder: built where the kinds call reads groups so kept, and not otherwise; never as a list. Whether any or
+    # no value is on more than one line stands without that reading since 2026-12-24, on every list (S2, beside the
+    # check of whether every value is its own); groups kept by a stated figure still need it
+    for program in (any_state, no_city, Check(ANY, Groups(t, state, COUNT, (), None, GE, 3)), Check(ANY, Groups(t, state, SUM, (), tornadoes, GT, 20))):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        unread = [listed for listed in _listed(catalog, program, without=SLOT_GROUPS) if isinstance(listed, Check) and isinstance(listed.left, Groups)]
+        assert all(listed.left.kept == KEPT_REPEATED and listed.left.measure is None and listed.left.number is None for listed in unread), [read_as(listed, catalog) for listed in unread]
+        assert not any(isinstance(listed, Check) and isinstance(listed.left, Groups) and listed.left.listing for listed in _listed(catalog, program))
+
+
+def test_a_text_is_measured_by_its_length():
+    """"Which name is the longest", "the length of the longest name in characters", "the average length of the name"
+    and "how many names have more than 29 characters" (the generated sweep, 2026-12-23: none of the four families right
+    on any table; Titanic's were answered the name on the most lines, the highest cell of four number columns, their
+    average, and 1 for 190). Only prose held a number of characters, and no condition compared a length. Every text
+    column, lists aside, is measured by its characters (CatalogTable.character_columns), a length compares with a
+    stated number (CompareLength), and a rank of one line shows the text its length ranks. The decoder builds them
+    only where the kinds call reads the question as measuring a text by its length (length:<unit> above zero), of the
+    columns the reading names. Contrast: the same number against a number column; one line's own number is still an
+    agg; a blank is no text of any length."""
+    from engine.program.names import LE, SLOT_LENGTH
+    from engine.program.store import characters_column, counted_with_position, position_layout
+    catalog, table, tables, col = _storms()
+    t, state, city, tornadoes, hail = table.id, col(0), col(1), col(3), col(5)
+    length = Words(city, characters=True)
+    assert table.character_columns == {0, 1, 2, 5, 6} and table.prose_columns == (), (table.character_columns, table.prose_columns)
+    assert table.characters(1) == [6.0, 6.0, 6.0, 6.0, 5.0, 4.0, 5.0, 7.0] and table.characters(0)[7] is None, "the line with no state has no length"
+    assert 3 not in table.character_columns and 4 not in table.character_columns, "a number column has no characters"
+    # a text column's characters are stored once a query measures it, a prose column's with its position: a sheet of
+    # many text columns pays for no length a question did not ask
+    assert counted_with_position(table) == frozenset() and characters_column(1) not in dict(position_layout(table, [1]))
+    assert characters_column(1) in dict(position_layout(table, [1], {characters_column(1)})) and characters_column(3) not in dict(position_layout(table, [3], {characters_column(3)})), "a number column has none"
+    stored = lambda: {row[1] for row in tables.connection.execute(f'PRAGMA table_info("_{t}")')}     # noqa: E731
+    longest, shortest = Rank(ENTITY_LINE, t, HIGHEST, (), length, (city,)), Rank(ENTITY_LINE, t, LOWEST, (), length, (city,))
+    assert _answer(longest, tables) == (("Nowhere", 7.0),) and _answer(shortest, tables) == (("Waco", 4.0),)
+    assert characters_column(1) in stored() and characters_column(0) not in stored(), "stored for the column the query measured, alone"
+    assert _answer(Agg(MAX, length, t), tables) == ((7.0,),) and _answer(Agg(AVG, length, t), tables) == ((5.625,),)
+    above, at_most = Agg(COUNT, None, t, (CompareLength(length, GT, 5.0),)), Agg(COUNT, None, t, (CompareLength(length, LE, 5.0),))
+    assert _answer(above, tables) == ((5,),) and _answer(at_most, tables) == ((3,),), "Selma, Waco and Akron are five letters or fewer"
+    assert _answer(Agg(COUNT, None, t, (CompareLength(Words(state, characters=True), LT, 5.0),)), tables) == ((1,),), "Ohio; the line with no state is no short one"
+    assert _answer(Show(t, (city,), (CompareLength(length, EQ, 6.0),), listing=True), tables) == (("Austin",), ("Dallas",), ("Mobile",), ("Topeka",))
+    assert _answer(Agg(SUM, tornadoes, t, (CompareLength(length, GT, 5.0), Equals(hail, "no"))), tables) == ((20.0,),)
+    # the same profile, another reading: the number against a number column
+    assert _answer(Agg(COUNT, None, t, (Compare(tornadoes, GT, 5.0),)), tables) != _answer(above, tables)
+    assert read_as(longest, catalog) == 'City of the line with the highest number of characters of City on "Sheet1"'
+    assert read_as(above, catalog) == 'the number of lines on "Sheet1" where the number of characters of City is above 5'
+    assert read_as(Agg(AVG, length, t), catalog) == 'the average of the number of characters of City on "Sheet1"'
+    assert "LEN(" in formula(longest, tables) and "LEN(" in formula(Agg(MAX, length, t), tables)
+    assert coordinates(above, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:count", f"filter:{t}.1", "comparison:>", "number:5", "length:characters", f"conditions:{t}=1")
+    assert "length:characters" in coordinates(longest, catalog.column_kind) and "length:words" in coordinates(Agg(MAX, Words(city), t), catalog.column_kind)
+    from engine.program.index import index_of
+    assert table.condition_mask(CompareLength(length, GT, 5.0)) == index_of(table).mask(CompareLength(length, GT, 5.0)) != 0
+    assert is_sound(longest, own_length=True) and not is_sound(longest), "a text's length is no cell of its column: shown by it, a late form"
+    assert not is_sound(Rank(ENTITY_LINE, t, HIGHEST, (), tornadoes, (tornadoes,)), own_length=True), "one line's own number is an agg"
+    assert _raises(lambda: CompareLength(city, GT, 5.0)) and _raises(lambda: CompareLength(length, "about", 5.0))
+    # the decoder: built where the kinds call reads a length, and not otherwise
+    for program in (longest, shortest, Agg(MAX, length, t), Agg(AVG, length, t), above, at_most, Show(t, (city,), (CompareLength(length, EQ, 6.0),), listing=True)):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        unread = _listed(catalog, program, without=SLOT_LENGTH)
+        assert not any(isinstance(getattr(listed, "measure", None), Words) or any(isinstance(condition, CompareLength) for condition in conditions_of(listed)) for listed in unread), read_as(program, catalog)
+    # a length the question states with no comparison is that length ("cities of 6 letters"), and no other: the number a
+    # rank counts its lines by ("the 3 longest names") filled the list with a comparison of each kind
+    from engine.program.names import SLOT_COMPARISON
+    compared = lambda programs: {condition.op for listed in programs for condition in conditions_of(listed) if isinstance(condition, CompareLength)}     # noqa: E731
+    assert compared(_listed(catalog, Show(t, (city,), (CompareLength(length, EQ, 6.0),), listing=True), without=SLOT_COMPARISON)) == {EQ}
+    assert compared(_listed(catalog, above)) == {GT}, "the comparison the reading names, alone"
+
+
+PASSENGER_NAMES = [["Name", "Port", "Fare"],
+                   ["Mr. Pehr Fabian Oliver Malkolm Myhrman", "S", 7.25],
+                   ["Miss Anna Smith", "C", 80.0],
+                   ["Cher", "Q", 13.0],
+                   ["Mrs. John  Bradley Cumings", "C", 71.28],
+                   ["", "S", 8.05],
+                   ["Master Gosta Leonard Palsson", "S", 21.07]]
+
+
+def test_a_short_texts_words_are_counted():
+    """"How many passengers have a name longer than 4 words" was answered 1, the line holding the name the question's
+    words were nearest, "how many songs have a one-word song" 6, the songs holding "word", and "how many countries
+    have a country name of more than 1 words" 153, every country (the generated sweep's second round, 2026-12-23: none
+    of 13 right; the kinds call read length:words each time). Only prose held words. Any text column's words are
+    counted once a program measures it (CatalogTable.words), stored then (RequestTables.ensure_lengths), in both
+    programs of the dual emitter, on the kinds list where the call reads length:words. Contrast: the name's
+    characters. Negative: a blank name has no words, a number column none, and no reading without length:words lists
+    a count of words."""
+    from engine.program.names import SLOT_LENGTH
+    from engine.program.store import characters_column, position_layout, words_column
+    catalog, table, tables = _setup(PASSENGER_NAMES)
+    t, name, port, fare = table.id, Col(table.id, 0), Col(table.id, 1), Col(table.id, 2)
+    assert table.prose_columns == () and 0 in table.character_columns, (table.prose_columns, table.character_columns)
+    assert table.words(0) == [6.0, 3.0, 1.0, 4.0, None, 4.0], table.words(0)
+    try:
+        table.words(2)
+        raise AssertionError("a number column has no words")
+    except KeyError:
+        pass
+    assert words_column(0) not in dict(position_layout(table, [0])) and words_column(0) in dict(position_layout(table, [0], {words_column(0)}))
+    assert words_column(2) not in dict(position_layout(table, [2], {words_column(2)})), "a number column has none"
+    stored = lambda: {row[1] for row in tables.connection.execute(f'PRAGMA table_info("_{t}")')}     # noqa: E731
+    words = Words(name)
+    longer = Agg(COUNT, None, t, (CompareLength(words, GT, 4.0),))
+    single = Agg(COUNT, None, t, (CompareLength(words, EQ, 1.0),))
+    assert _answer(longer, tables) == ((1,),) and _answer(single, tables) == ((1,),), "Myhrman's six words; Cher's one"
+    assert words_column(0) in stored() and characters_column(0) not in stored(), "stored for the count the query measured, alone"
+    assert _answer(Agg(AVG, words, t), tables) == ((3.6,),), "18 words over the five names; the blank is none"
+    assert _answer(Rank(ENTITY_LINE, t, HIGHEST, (), words, (name,)), tables) == (("Mr. Pehr Fabian Oliver Malkolm Myhrman", 6.0),)
+    assert abs(_answer(Agg(SUM, fare, t, (CompareLength(words, GE, 4.0),)), tables)[0][0] - 99.6) < 1e-9, "7.25, 71.28 and 21.07"
+    # the same profile, another reading: the name's characters
+    assert _answer(Agg(COUNT, None, t, (CompareLength(Words(name, characters=True), GT, 4.0),)), tables) == ((4,),), "Cher's four letters are not above 4"
+    assert characters_column(0) in stored()
+    assert _answer(Agg(COUNT, None, t, (CompareLength(Words(port), EQ, 1.0),)), tables) == ((6,),), "each port a word of its own, the nameless line's too"
+    assert read_as(longer, catalog) == 'the number of lines on "Sheet1" where the number of words of Name is above 4', read_as(longer, catalog)
+    assert read_as(Agg(AVG, words, t), catalog) == 'the average of the number of words of Name on "Sheet1"'
+    assert formula(longer, tables) == "=COUNTA('Sheet1'!A2)", "a length is no COUNTIFS criterion: the kept line's cell is counted"
+    assert "SUBSTITUTE(TRIM(" in formula(Agg(AVG, words, t), tables), formula(Agg(AVG, words, t), tables)
+    # the decoder: on the kinds list where the call reads length:words, and nowhere else
+    for program in (longer, single, Agg(AVG, words, t)):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        assert program not in _listed(catalog, program, kinds=False) and program not in _listed(catalog, program, late=False)
+        assert not any(isinstance(getattr(listed, "measure", None), Words) or any(isinstance(condition, CompareLength) for condition in conditions_of(listed))
+                       for listed in _listed(catalog, program, without=SLOT_LENGTH)), read_as(program, catalog)
+
+
+def test_a_share_of_the_lines_is_checked_against_a_stated_share():
+    """"Do more than half of the patients have a pregnancies above 3" was answered Yes by whether the lines above 3
+    outnumber the lines of 3, and "is the age above 28 for more than half of the passengers" by whether the average
+    age above 0.5 is above 28 (the generated sweep's second round, 2026-12-23: none of 4 right, each gold No). The
+    lines the conditions keep over every line, or over the lines one of two conditions keeps, against the share the
+    question states, on the kinds list where the stated number is between 0 and 1, in both programs of the dual
+    emitter. Contrast: the count of the kept lines against the number. Negative: a stated number of 1 or more builds
+    no share."""
+    catalog, table, tables = _setup(PASSENGER_NAMES)
+    t, port, fare = table.id, Col(table.id, 1), Col(table.id, 2)
+    lines = Agg(COUNT, None, t)
+
+    def share(where, number, base=()):
+        return Check(VERSUS, Calc(Agg(COUNT, None, t, where), OVER, Agg(COUNT, None, t, base)), op=GT, number=number)
+    half = share((Compare(fare, GT, 10.0),), 0.5)
+    assert _answer(half, tables) == (("True",),), "80, 13, 71.28 and 21.07: four of the six lines"
+    twenty = share((Compare(fare, GT, 20.0),), 0.5)
+    assert _answer(twenty, tables) == (("False",),), "three of six is half, not more"
+    within = share((Compare(fare, GT, 10.0), Equals(port, "s")), 0.5, (Equals(port, "s"),))
+    assert _answer(within, tables) == (("False",),), "of the three lines of S, 21.07 alone"
+    assert _answer(Calc(Agg(COUNT, None, t, (Compare(fare, GT, 10.0),)), OVER, lines), tables)[0][0] == 4 / 6
+    assert read_as(half, catalog) == 'whether the number of lines on "Sheet1" where Fare is above 10, over the number of lines on "Sheet1" is above 0.5', read_as(half, catalog)
+    assert formula(half, tables).startswith("=((COUNTIFS('Sheet1'!C2:C7,\">10\")) / (COUNTA(") and formula(half, tables).endswith(">0.5"), formula(half, tables)
+    # the same profile, another reading: the kept lines' count against the number, which answers Yes for three lines
+    assert _answer(Check(VERSUS, Agg(COUNT, None, t, (Compare(fare, GT, 20.0),)), op=GT, number=0.5), tables) == (("True",),)
+    # on the kinds list where a share is stated, and nowhere else
+    for program in (half, within):
+        assert program in _listed(catalog, program, k=100), read_as(program, catalog)
+        assert program not in _listed(catalog, program, kinds=False, k=100) and program not in _listed(catalog, program, late=False, k=100)
+    whole = Check(VERSUS, Agg(COUNT, None, t, (Compare(fare, GT, 10.0),)), op=GT, number=3.0)
+    assert not any(isinstance(program, Check) and isinstance(program.left, Calc) for program in _listed(catalog, whole, k=100)), "a stated 3 is no share"
+
+
+SEASON_TEMPS = [["Season", "Tmin"], ["Winter", 1.0], ["Winter", 3.0], ["Winter", 2.0], ["Spring", 8.0], ["Spring", 10.0], ["Summer", 18.0],
+                ["Summer", 20.0], ["Summer", 22.0], ["Autumn", 10.0], ["Autumn", 12.0], ["", 30.0]]
+
+
+def test_groups_are_kept_by_their_average_against_the_overall_average():
+    """"How many season values have an average tmin above the overall average tmin" was answered 4, the different
+    seasons, and "for how many seasons is the average tmin higher than the average tmin overall" the same (the generated
+    sweep's second round, 2026-12-23: none of 12 right). The groups whose average of a measure is above or below its
+    average over every data line, as a line's own figure is (CompareOwn): counted or listed, in the typed SQL, the dual
+    emitter and the sheet's formula, on the kinds list where the kinds call reads the overall average. Contrast: groups
+    kept against a stated number. Negative: a number, an equal or no measure is refused, and no reading without it
+    lists one."""
+    from dataclasses import replace
+    from engine.program.names import KEPT_OVERALL, SLOT_GROUPS
+    catalog, table, tables = _setup(SEASON_TEMPS)
+    t, season, tmin = table.id, Col(table.id, 0), Col(table.id, 1)
+    above = Groups(t, season, KEPT_OVERALL, (), tmin, GT)
+    assert _answer(above, tables) == ((1,),), "the overall average is 136 / 11, 12.36: Summer's 20 alone is above it"
+    assert _answer(replace(above, listing=True), tables) == (("Summer",),)
+    below = Groups(t, season, KEPT_OVERALL, (), tmin, LT)
+    assert _answer(below, tables) == ((3,),) and _answer(replace(below, listing=True), tables) == (("Autumn",), ("Spring",), ("Winter",))
+    # the same profile, another reading: groups kept against a stated number
+    assert _answer(Groups(t, season, AVG, (), tmin, GT, 10.0), tables) == ((2,),), "Summer's 20 and Autumn's 11"
+    assert read_as(above, catalog) == 'the number of different Season on "Sheet1", each with an average of Tmin above the average of Tmin', read_as(above, catalog)
+    assert read_as(replace(below, listing=True), catalog) == 'the different Season on "Sheet1", each with an average of Tmin below the average of Tmin'
+    sheet = formula(above, tables)
+    assert sheet.startswith("=LET(k,UNIQUE(FILTER(") and sheet.endswith("SUMPRODUCT((n>0)*(f>AVERAGE('Sheet1'!B2:B12))))"), sheet
+    for refused in (lambda: Groups(t, season, KEPT_OVERALL, (), tmin, GT, 5.0), lambda: Groups(t, season, KEPT_OVERALL, (), tmin, EQ), lambda: Groups(t, season, KEPT_OVERALL, (), None, GT),
+                    lambda: Groups(t, season, KEPT_OVERALL, (), season, GT)):
+        try:
+            refused()
+            raise AssertionError("refused")
+        except ValueError:
+            pass
+    for program in (above, replace(below, listing=True)):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        assert program not in _listed(catalog, program, kinds=False) and program not in _listed(catalog, program, late=False)
+        assert not any(isinstance(listed, Groups) and listed.kept == KEPT_OVERALL for listed in _listed(catalog, program, without=SLOT_GROUPS))
+
+
+def test_a_place_asked_of_a_columns_own_number_counts_its_different_numbers():
+    """"What is the second highest age" over two patients of 77 and one of 76 was answered 77, the second line of the
+    ranking, with no warning; "the third lowest age" 1 where three passengers are 1 (the generated sweep, 2026-12-23:
+    16 of 28 wrong, 11 of them unwarned). A place below the top asked of the column's own number, no line shown beside
+    it, counts the column's different numbers (Rank.values), in the typed SQL (SELECT DISTINCT ... LIMIT 1 OFFSET n - 1)
+    and both programs of the dual emitter, and answers with the number. Contrast: the same place with another column
+    shown is the line that stands there, a tie broken by sheet order as before. Negative: a place beyond the different
+    numbers is no answer."""
+    rows = [["Country", "Region", "Rent"], ["a", "x", 67.2], ["b", "y", 59.1], ["c", "x", 80.5], ["d", "z", 59.1], ["e", "y", 12.0], ["f", "x", 3.0], ["g", "z", 80.5]]
+    catalog, table, tables = _setup(rows)
+    country, region, rent = (Col(table.id, at) for at in range(3))
+    own = lambda nth, direction=HIGHEST, where=(): Rank(ENTITY_LINE, table.id, direction, where, rent, (rent,), nth=nth)     # noqa: E731
+    line = lambda nth, direction=HIGHEST: Rank(ENTITY_LINE, table.id, direction, (), rent, (country,), nth=nth)     # noqa: E731
+    assert own(2).values and not line(2).values and not Rank(ENTITY_LINE, table.id, HIGHEST, (), rent, (country, rent), nth=2).values
+    # c and g both hold 80.5, the highest: the second highest rent is 67.2, and the second line is g
+    assert [_answer(own(nth), tables) for nth in (2, 3, 4, 5)] == [((67.2,),), ((59.1,),), ((12.0,),), ((3.0,),)]
+    assert [_answer(own(nth, LOWEST), tables) for nth in (2, 3, 4)] == [((12.0,),), ((59.1,),), ((67.2,),)]
+    assert [_answer(line(nth), tables)[0] for nth in (2, 3, 4)] == [("g", 80.5), ("a", 67.2), ("b", 59.1)], "a line shown beside: the lines in their order, as before"
+    assert _answer(own(2, HIGHEST, (Equals(region, "x"),)), tables) == ((67.2,),) and _answer(own(2, HIGHEST, (Equals(region, "z"),)), tables) == ((59.1,),)
+    assert _answer(own(3, HIGHEST, (Equals(region, "z"),)), tables) == (), "region z holds two different rents: no third"
+    assert read_as(own(2), catalog) == 'the 2nd highest of the different Rent on "Sheet1"' and read_as(line(2), catalog) == 'Country of the line with the 2nd highest Rent on "Sheet1"'
+    assert formula(own(3, LOWEST), tables) == "=SMALL(UNIQUE(FILTER('Sheet1'!C2:C8,'Sheet1'!C2:C8<>\"\")),3)" and formula(line(2), tables).startswith("=INDEX(")
+    assert cells_used(own(3), tables, _answer(own(3), tables)) == ("'Sheet1'!C3", "'Sheet1'!C5"), "both lines that hold 59.1"
+    # the answer is the one number, under the one name: two over it read "Rent: 67.2 · Rent: " (outside review, 2026-12-24)
+    assert answer_columns(own(2), catalog) == ("Rent",) and answer_columns(line(2), catalog) == ("Country", "Rent")
+    # a sheet's formula over a range holding a total line, or a blank, reads them as numbers (UNIQUE reads a blank as 0):
+    # the formula of a total line's range is none, and a blank is left out of a plain one
+    _, totalled, held = _setup([["Name", "Age"], ["a", 10.0], ["b", 8.0], ["c", 8.0], ["d", 5.0], ["Total", 31.0]])
+    second = Rank(ENTITY_LINE, totalled.id, HIGHEST, (), Col(totalled.id, 1), (Col(totalled.id, 1),), nth=2)
+    assert _answer(second, held) == ((8.0,),) and formula(second, held) == "=NA()", formula(second, held)
+    assert answer_type_of(own(2), catalog.column_kind) == A_NUMBER and is_sound(own(2)) and not is_sound(own(1)), "the top one's own number is an aggregate"
+    assert coordinate("nth", 2) in coordinates(own(2), catalog.column_kind) and own(2) in _listed(catalog, own(2))
+
+
+COASTERS = [["Coaster", "Speed"], ["Alpha", 45.0], ["Bolt", 38.0], ["Comet", 52.0], ["Drift", 41.0]]
+
+
+def test_a_check_does_not_read_its_number_twice():
+    """"Do all coasters have a speed1 value above 40" was answered Yes by whether the lowest speed of the lines above 40
+    is above 40, which the lines above 40 decide (the generated sweep's second round, 2026-12-24: 4 of 15 questions
+    about every line wrong so, each gold No). A figure of a column held against a number its own conditions hold that
+    column against is no reading of the question. Contrast: the lowest of every line against the number, and the
+    lines kept by another number. Negative: a count of the kept lines against the same number is a question
+    ("are there more than 40 coasters faster than 40")."""
+    catalog, table, tables = _setup(COASTERS)
+    t, speed = table.id, Col(table.id, 1)
+    every = Check(VERSUS, Agg(MIN, speed, t), op=GT, number=40.0)
+    twice = Check(VERSUS, Agg(MIN, speed, t, (Compare(speed, GT, 40.0),)), op=GT, number=40.0)
+    assert _answer(every, tables) == (("False",),), "Bolt's 38"
+    assert _answer(twice, tables) == (("True",),), "true of any lines above 40"
+    assert is_sound(every) and not is_sound(twice) and not is_sound(Check(VERSUS, Agg(AVG, speed, t, (Compare(speed, LT, 40.0),)), op=LT, number=40.0))
+    assert is_sound(Check(VERSUS, Agg(MIN, speed, t, (Compare(speed, GT, 40.0),)), op=GT, number=50.0)), "another number"
+    assert is_sound(Check(VERSUS, Agg(COUNT, None, t, (Compare(speed, GT, 40.0),)), op=GT, number=40.0)), "a count states how many lines"
+    for listed in (_listed(catalog, every, late=False, kinds=False), _listed(catalog, every)):
+        assert every in listed and twice not in listed, [read_as(program, catalog) for program in listed[:5]]
+
+
+def test_a_change_is_stated_as_a_share_of_where_it_started():
+    """"The percent change in the number of reviews from 2020 to 2021" was answered 2.825, the ratio of the two counts,
+    where the change is 182.5% of where it started (the generated sweep, 2026-12-23: none of 4 right). What a figure
+    came to less where it started, over where it started: a calc of calcs the language held (language.change_sides),
+    built only where the kinds call reads it (change:share above zero), in both programs of the dual emitter. Contrast:
+    with no such reading the same two sets give no change, the difference and the ratio standing as before. Negative: a
+    change from nothing has no share and answers no row."""
+    from engine.program.language import change_sides, stated_conditions
+    from engine.program.names import CHANGE_SHARE, SLOT_CALC_LEFT, SLOT_CHANGE, SLOT_CONDITIONS, SLOT_VALUE
+
+    catalog, table, tables, col = _storms()
+    t, tornadoes, hail = table.id, col(3), col(5)
+    yes, no, never = (Agg(SUM, tornadoes, t, (Equals(hail, value),)) for value in ("yes", "no", "maybe"))
+    change = Calc(Calc(yes, MINUS, no), OVER, no)
+    assert change_sides(change) == (yes, no)
+    assert change_sides(Calc(yes, OVER, no)) is None and change_sides(Calc(Calc(yes, MINUS, no), OVER, yes)) is None and change_sides(Calc(Calc(yes, MINUS, no), MINUS, no)) is None
+    assert _answer(change, tables) == ((-0.6,),), "10 with hail against 25 without: down by three fifths"
+    lines = lambda value: Agg(COUNT, None, t, (Equals(hail, value),))     # noqa: E731
+    counted = Calc(Calc(lines("yes"), MINUS, lines("no")), OVER, lines("no"))
+    assert _answer(counted, tables) == ((-0.4,),), "three lines against five"
+    assert _answer(Calc(Calc(no, MINUS, yes), OVER, yes), tables) == ((1.5,),), "and from 10 to 25: up by one and a half"
+    assert read_as(change, catalog) == ('the change from the total of Tornadoes on "Sheet1" where Hail is "no" to the total of Tornadoes on "Sheet1" where Hail is "yes", '
+                                        "as a share of the first")
+    assert formula(change, tables) == """=((SUMIFS('Sheet1'!D2:D9,'Sheet1'!F2:F9,"yes")) - (SUMIFS('Sheet1'!D2:D9,'Sheet1'!F2:F9,"no"))) / (SUMIFS('Sheet1'!D2:D9,'Sheet1'!F2:F9,"no"))"""
+    names = coordinates(change, catalog.column_kind)
+    assert coordinate(SLOT_CHANGE, CHANGE_SHARE) in names and not any(name.startswith("calc_op:") for name in names), names
+    assert coordinate(SLOT_CONDITIONS, t, 2) in names and stated_conditions(change) == 2, "where it started stands twice in the calc and once in the question"
+    assert coordinate(SLOT_CALC_LEFT, coordinate(SLOT_VALUE, hail.name, "yes")) in names and coordinate(SLOT_CALC_LEFT, coordinate(SLOT_VALUE, hail.name, "no")) not in names
+    assert answer_type_of(change, catalog.column_kind) == A_PERCENT
+    assert _listed(catalog, change)[0] == change and _listed(catalog, counted)[0] == counted
+    # only where the kinds call reads a change: the same two sets, read as a difference or a ratio, build none
+    for plain in (Calc(yes, MINUS, no), Calc(yes, OVER, no)):
+        listed = _listed(catalog, plain)
+        assert plain in listed and not any(change_sides(program) for program in listed), [read_as(program, catalog) for program in listed if change_sides(program)]
+    assert not any(change_sides(program) for program in _listed(catalog, change, without=SLOT_CHANGE))
+    assert _answer(Calc(Calc(yes, MINUS, never), OVER, never), tables) == (), "from nothing: no share"
+
+
+def test_a_texts_characters_are_counted_as_the_sheet_wrote_the_cell():
+    """"How many names have more than 47 characters" was answered 8,230 of Airbnb's listings where a spreadsheet's LEN
+    of the cells counts 8,339 (the generated sweep, 2026-12-23): 109 names hold a run of spaces or end in one, the
+    count read the text with its spaces cleaned, and the answer's own formula, LEN of the cell, said another number.
+    A cell's characters are the cell's as the sheet wrote it. Contrast: a cell with no space to clean counts as
+    before, and its words are counted as before. Negative: a question still finds the cell however it is spaced."""
+    rows = [["Name", "Beds"], ["Sunny  loft near  park", 2.0], ["Quiet room ", 1.0], ["Studio", 1.0], [" Garden flat", 3.0]]
+    catalog, table, tables = _setup(rows)
+    name = Col(table.id, 0)
+    length = Words(name, characters=True)
+    assert table.texts[0][:2] == ["Sunny loft near park", "Quiet room"], "the text a question is matched with has its spaces cleaned"
+    assert table.characters(0) == [22.0, 11.0, 6.0, 12.0], "LEN of each cell: its runs of spaces and the space at either end count"
+    assert _answer(Agg(COUNT, None, table.id, (CompareLength(length, GT, 20.0),)), tables) == ((1,),), "22 characters as written, 20 cleaned"
+    assert _answer(Agg(COUNT, None, table.id, (CompareLength(length, GT, 10.0),)), tables) == ((3,),), "the two cells ending or starting in a space too"
+    assert _answer(Agg(MAX, length, table.id), tables) == ((22.0,),) and _answer(Rank(ENTITY_LINE, table.id, HIGHEST, (), length, (name,)), tables)[0][1] == 22.0
+    assert table.condition_mask(CompareLength(length, GT, 20.0)) == TableIndex(table).mask(CompareLength(length, GT, 20.0)) == 0b1
+    assert "LEN(" in formula(Agg(MAX, length, table.id), tables), "the formula the count must equal"
+    # contrast: a cell with nothing to clean; the words of a cell, however spaced
+    assert table.characters(0)[2] == 6.0
+    # negative: the cell is still found by its cleaned text
+    assert _answer(Agg(SUM, Col(table.id, 1), table.id, (Equals(name, "quiet room"),)), tables) == ((1.0,),)
+    # a text cell that reads as a number is the text it writes: "how many titles have 4 characters" over 1984, Dune, It,
+    # Emma, 2001, Jaws counted 3, its formula listing the three, where LEN counts 5 (outside review, 2026-12-24)
+    _, titles, held = _setup([["Title", "Copies"], ["1984", 3.0], ["Dune", 1.0], ["It", 2.0], ["Emma", 4.0], ["2001", 5.0], ["Jaws", 6.0]])
+    title = Col(titles.id, 0)
+    four = Agg(COUNT, None, titles.id, (CompareLength(Words(title, characters=True), EQ, 4.0),))
+    assert titles.characters(0) == [4.0, 4.0, 2.0, 4.0, 4.0, 4.0] and titles.words(0) == [1.0] * 6
+    assert _answer(four, held) == ((5,),) and formula(four, held) == "=COUNTA('Sheet1'!A2:A3,'Sheet1'!A5:A7)", formula(four, held)
+    assert _answer(Rank(ENTITY_LINE, titles.id, LOWEST, (), Words(title, characters=True), (title,), count=3), held) == (("It", 2.0), ("1984", 4.0), ("Dune", 4.0))
+    # negative: a time of a column of times is a length of time, no text measured by its characters or words ("which
+    # track is the longest" read as the most characters of "2:05:31"; outside review, 2026-12-24, catalog._uncounted)
+    _, tracks, _ = _setup([["Track", "Duration"], ["Intro", "3:36"], ["Echo", "2:05:31"], ["Rise", "4:01"], ["Fall", "1:02"]])
+    assert 1 in tracks.durations and 1 in tracks.character_columns, (tracks.durations, tracks.character_columns)
+    assert tracks.characters(1) == [None] * 4 and tracks.words(1) == [None] * 4, (tracks.characters(1), tracks.words(1))
+    assert tracks.characters(0) == [5.0, 4.0, 4.0, 4.0], "the track names beside them are texts"
+
+
+def test_two_years_of_a_long_year_column_are_the_sides_of_a_contrast():
+    """"What is the difference in average tmin between 2020 and 2019" was answered with one cell less another, and "by
+    what percentage did the number of tornadoes change from 2020 to 2021" with a share of all the lines (the generated
+    sweep, 2026-12-23: 1 of 6 and none of 14 right). A year over a column of many plain year numbers is that column's
+    value (test_a_year_beside_a_comma_is_read_and_is_a_value_of_a_long_year_column), a coordinate no reading scores,
+    so the second of two such years scored nothing and the contrasts between two sets the reading names took neither.
+    For the kinds list a year the reading holds as a period is named (decoder names_side): the difference of the two
+    years' averages and the change between them as a share. Contrast: the late list builds neither, as before.
+    Negative: a year the reading holds no period for is no side."""
+    from engine.program.language import change_sides
+    from engine.program.names import CHANGE_SHARE, SLOT_CHANGE
+
+    rows = [["Calendar Year", "Benefit payments"]] + [[float(1966 + i // 2), 100.0 + i] for i in range(120)]
+    catalog, table, tables = _setup(rows)
+    index = TableIndex(table)
+    assert index.year_columns == (0,) and 0 not in index.few_numbers, "sixty years: more than a few-valued column states"
+    year, paid = Col(table.id, 0), Col(table.id, 1)
+    later, earlier = (Agg(AVG, paid, table.id, (Equals(year, value),)) for value in (2020.0, 2019.0))
+    difference = Calc(later, MINUS, earlier)
+    assert _answer(difference, tables) == ((2.0,),), "208 and 209 against 206 and 207"
+    change = Calc(difference, OVER, earlier)
+    assert change_sides(change) == (later, earlier) and abs(float(_one(_answer(change, tables))) - 2.0 / 206.5) < 1e-12
+    # the reading as the question gives it: both years as periods, and nothing naming the column's values
+    stated = {name: 1.0 for name in coordinates(difference, catalog.column_kind) if "value:" not in name}
+    reading = {**stated, coordinate("period", "2020"): 0.9, coordinate("period", "2019"): 0.9}
+    decoder = Decoder(catalog)
+    assert difference in decoder.enumerate(Reading(reading), k=50, late=True, kinds=True)[0]
+    assert difference not in decoder.enumerate(Reading(reading), k=50, late=True)[0], "the late list is the list it was"
+    assert difference not in decoder.enumerate(Reading(reading), k=50)[0], "and the stock list"
+    shared = {**{name: 1.0 for name in coordinates(change, catalog.column_kind) if "value:" not in name}, coordinate("period", "2020"): 0.9, coordinate("period", "2019"): 0.9}
+    assert coordinate(SLOT_CHANGE, CHANGE_SHARE) in shared
+    assert change in decoder.enumerate(Reading(shared), k=50, late=True, kinds=True)[0]
+    assert not any(change_sides(program) for program in decoder.enumerate(Reading(shared), k=50, late=True)[0])
+    # one year read: the other is no side the reading names, whatever the column holds
+    one = {**stated, coordinate("period", "2020"): 0.9}
+    listed = decoder.enumerate(Reading(one), k=50, late=True, kinds=True)[0]
+    assert difference not in listed and not any(isinstance(program, Calc) and isinstance(program.left, Agg) and program.left.function == AVG and isinstance(program.right, Agg)
+                                                 and program.left.where != program.right.where for program in listed), "no contrast of two averages"
+
+
+def test_a_groups_own_figure_is_averaged_over_the_groups():
+    """"What is the average number of patients per sex" was answered with each sex's count, where 918 patients of two
+    sexes average 459 (the generated sweep, 2026-12-23: none of 10 right). One average over a key's groups of each
+    group's own figure, its lines counted or a measure added: the lines that hold a key (or their total) over the
+    number of different keys (language.group_average), a number and no share, built only where the kinds call reads
+    it (per:count, per:sum above zero), in both programs of the dual emitter. Contrast: the same division over every
+    line, or over another count, is a ratio as before. Negative: lines of no group average nothing."""
+    from engine.program.language import group_average, stated_conditions
+    from engine.program.names import SLOT_AGGREGATE, SLOT_CONDITIONS, SLOT_KEY, SLOT_PER, SLOT_TABLE
+
+    catalog, table, tables, col = _storms()
+    t, state, tornadoes, hail = table.id, col(0), col(3), col(5)
+    per = Calc(Agg(COUNT, None, t, (IsBlank(state, True),)), OVER, Agg(COUNT_DISTINCT, state, t))
+    assert group_average(per) == state and _answer(per, tables) == ((1.75,),), "seven lines of four states; the eighth names none"
+    summed = Calc(Agg(SUM, tornadoes, t, (Equals(hail, "no"), IsBlank(state, True))), OVER, Agg(COUNT_DISTINCT, state, t, (Equals(hail, "no"),)))
+    assert group_average(summed) == state and _answer(summed, tables) == ((6.25,),), "25 without hail over Texas, Alabama, Kansas and Ohio"
+    ratio = Calc(Agg(COUNT, None, t), OVER, Agg(COUNT_DISTINCT, state, t))      # every line, the one of no state too: no average over the groups
+    assert group_average(ratio) is None and group_average(Calc(Agg(COUNT, None, t, (IsBlank(state, True),)), OVER, Agg(COUNT, None, t))) is None
+    assert answer_type_of(per, catalog.column_kind) == A_NUMBER and answer_type_of(summed, catalog.column_kind) == A_NUMBER and answer_type_of(ratio, catalog.column_kind) == A_PERCENT
+    assert read_as(per, catalog) == 'the average number of lines per different State on "Sheet1"'
+    assert read_as(summed, catalog) == 'the average total of Tornadoes per different State on "Sheet1" where Hail is "no"'
+    names = coordinates(per, catalog.column_kind)
+    assert names == ("form:calc", "answer_type:number", coordinate(SLOT_PER, COUNT), coordinate(SLOT_TABLE, t), coordinate(SLOT_AGGREGATE, COUNT), coordinate(SLOT_KEY, state.name), coordinate(SLOT_CONDITIONS, t, 0)), names
+    assert stated_conditions(summed) == 1 and coordinate(SLOT_PER, SUM) in coordinates(summed, catalog.column_kind), "the key filled is no condition the question states"
+    assert _listed(catalog, per)[0] == per and _listed(catalog, summed)[0] == summed
+    # only where the kinds call reads an average over groups
+    assert not any(group_average(program) for program in _listed(catalog, per, without=SLOT_PER))
+    assert not any(group_average(program) for program in _listed(catalog, Breakdown(COUNT, None, t, keys=(state,))))
+    nothing = Calc(Agg(COUNT, None, t, (Equals(hail, "maybe"), IsBlank(state, True))), OVER, Agg(COUNT_DISTINCT, state, t, (Equals(hail, "maybe"),)))
+    assert _answer(nothing, tables) == (), "no line, no group: no average"
+
+
+SCORES_BY_TEAM = [["Team", "Player", "Score", "Joined"],
+                  ["Red", "Ann", 10, "2024-01-05"],
+                  ["Red", "Bob", 30, "2024-01-20"],
+                  ["Red", "Cy", 50, "2024-02-03"],
+                  ["Blue", "Di", 5, "2024-02-11"],
+                  ["Blue", "Ed", 7, "2024-02-25"],
+                  ["Blue", "Flo", 100, "2024-03-02"],
+                  ["Blue", "Gus", 9, "2024-03-09"],
+                  ["Green", "Hal", 40, "2024-03-30"],
+                  ["Green", "Ida", 44, "2024-04-02"]]
+
+
+def test_a_median_or_a_deviation_is_given_for_each_group():
+    """"Median unit price by branch" was answered with the one median of the column, and "median tmin by season"
+    likewise (the generated sweep's second round, 2026-12-23: none of the family's questions right): a breakdown
+    summed, averaged, took the lowest or the highest, or counted, and a group rank the same. Each group's median or
+    standard deviation is a breakdown's figure and a group rank's, in both programs of the dual emitter, built on the
+    kinds list only where the reading holds that figure. Contrast: the average for each group, which differs where a
+    group holds one far number. Negative: a reading that holds no median builds none, and neither earlier list does."""
+    from engine.program.names import DEVIATION, MEDIAN
+
+    catalog, table, tables = _setup(SCORES_BY_TEAM)
+    t, team, score = table.id, Col(table.id, 0), Col(table.id, 2)
+    median = Breakdown(MEDIAN, score, t, (team,))
+    assert _answer(median, tables) == (("Red", 30.0), ("Blue", 8.0), ("Green", 42.0)), _answer(median, tables)
+    average = Breakdown(AVG, score, t, (team,))
+    assert _answer(average, tables) == (("Red", 30.0), ("Blue", 30.25), ("Green", 42.0)), "the far 100 moves Blue's average, not its median"
+    deviation = Breakdown(DEVIATION, score, t, (team,))
+    rows = _answer(deviation, tables)
+    assert [row[0] for row in rows] == ["Red", "Blue", "Green"] and abs(rows[0][1] - 20.0) < 1e-9 and abs(rows[1][1] - 46.52866) < 1e-4 and abs(rows[2][1] - 2.8284271) < 1e-6, rows
+    kept = Breakdown(MEDIAN, score, t, (team,), (Compare(score, "<", 50.0),))
+    assert _answer(kept, tables) == (("Red", 20.0), ("Blue", 7.0), ("Green", 42.0)), _answer(kept, tables)
+    top = Rank(ENTITY_GROUP, t, HIGHEST, (), score, key=team, function=MEDIAN)
+    low = Rank(ENTITY_GROUP, t, LOWEST, (), score, key=team, function=MEDIAN)
+    assert _answer(top, tables) == (("Green", 42.0),) and _answer(low, tables) == (("Blue", 8.0),), (_answer(top, tables), _answer(low, tables))
+    assert _answer(Rank(ENTITY_GROUP, t, HIGHEST, (), score, key=team, function=AVG), tables) == (("Green", 42.0),)
+    assert _answer(Rank(ENTITY_GROUP, t, LOWEST, (), score, key=team, function=AVG), tables) == (("Red", 30.0),), "by its average the lowest is Red; by its median, Blue"
+    assert answer_type_of(median, catalog.column_kind) == A_NUMBER
+    assert read_as(median, catalog) == 'the median of Score for each Team on "Sheet1"', read_as(median, catalog)
+    assert read_as(top, catalog) == 'the Team with the highest median of Score on "Sheet1"', read_as(top, catalog)
+    assert formula(median, tables) == "=GROUPBY('Sheet1'!A2:A10,'Sheet1'!C2:C10,MEDIAN,0,0)", formula(median, tables)
+    assert formula(top, tables) == "=LET(g,GROUPBY('Sheet1'!A2:A10,'Sheet1'!C2:C10,MEDIAN,0,0),f,TAKE(g,,-1),FILTER(TAKE(g,,1),f=MAX(f)))", formula(top, tables)
+    assert formula(low, tables).endswith("FILTER(TAKE(g,,1),f=MIN(f)))"), formula(low, tables)
+    # built on the kinds list, where the reading holds the figure
+    assert median in _listed(catalog, median) and top in _listed(catalog, top) and deviation in _listed(catalog, deviation)
+    for program in (median, top):
+        assert program not in _listed(catalog, program, kinds=False) and program not in _listed(catalog, program, late=False)
+    assert not any(isinstance(program, (Breakdown, Rank)) and program.function == MEDIAN for program in _listed(catalog, average))
+    # a median ranks a key's groups by a number column, and nothing else
+    for wrong in (dict(by_size=True), dict(figure=True)):
+        try:
+            Rank(ENTITY_GROUP, t, HIGHEST, (), score, key=team, function=MEDIAN, **wrong)
+        except ValueError:
+            continue
+        raise AssertionError(wrong)
+
+
+SALES_BY_DAY = [["Region", "Day", "Sales"],
+                ["North", "2024-11-03", 10],
+                ["North", "2024-11-20", 20],
+                ["South", "2024-12-05", 30],
+                ["South", "2025-01-07", 40],
+                ["North", "2025-01-09", 50],
+                ["South", "2025-01-30", 60],
+                ["North", "", 70],
+                ["South", "2025-03-02", 80]]
+
+
+def test_a_date_keys_months_or_years_are_the_groups_of_an_average():
+    """"What is the average number of reviews per month, going by published date" was answered with the reviews of
+    each month, and on the kinds list with the average per different day, 9.85 where the months average 258.7 (the
+    generated sweep's second round, 2026-12-23: 1 of 9 right; the kinds call read the average over groups each
+    time). A date key's groups may be its years or its months: the lines that hold a day, those from the key's first
+    day to its last, over the number of different years or months (language.group_average), built beside the average
+    per different day only where the kinds call reads an average over groups, in both programs of the dual emitter.
+    Contrast: the average per different day. Negative: a line with no day is in no month and adds nothing, and a
+    count of some other days over the months is a ratio, worded as one."""
+    from engine.program.language import InPeriod, PeriodSpan, group_average, period_from_name
+    from engine.program.names import GRAIN_MONTH, SLOT_PER
+    from engine.sheet.names import P_RANGE
+
+    catalog, table, tables = _setup(SALES_BY_DAY)
+    t, region, day, sales = table.id, Col(table.id, 0), Col(table.id, 1), Col(table.id, 2)
+    assert table.own_days(1) == ("2024-11-03", "2025-03-02") and table.own_days(0) is None
+    held = InPeriod(day, PeriodSpan(P_RANGE, "2024-11-03", "2025-03-02"))
+    monthly = Calc(Agg(COUNT, None, t, (held,)), OVER, Agg(COUNT_DISTINCT, day, t, grain=GRAIN_MONTH))
+    yearly = Calc(Agg(COUNT, None, t, (held,)), OVER, Agg(COUNT_DISTINCT, day, t, grain=GRAIN_YEAR))
+    assert group_average(monthly) == day and _answer(monthly, tables) == ((1.75,),), "seven lines with a day over November, December, January and March"
+    assert group_average(yearly) == day and _answer(yearly, tables) == ((3.5,),), "three of 2024 and four of 2025; the line with no day is in neither"
+    summed = Calc(Agg(SUM, sales, t, (held,)), OVER, Agg(COUNT_DISTINCT, day, t, grain=GRAIN_MONTH))
+    assert group_average(summed) == day and _answer(summed, tables) == ((72.5,),), "290 over four months: the 70 of the line with no day is in none"
+    north = Calc(Agg(SUM, sales, t, (Equals(region, "north"), held)), OVER, Agg(COUNT_DISTINCT, day, t, (Equals(region, "north"),), grain=GRAIN_MONTH))
+    assert group_average(north) == day and _answer(north, tables) == ((40.0,),), "80 of the North over its November and its January"
+    assert answer_type_of(monthly, catalog.column_kind) == A_NUMBER
+    assert read_as(monthly, catalog) == 'the average number of lines per month of Day on "Sheet1"'
+    assert read_as(yearly, catalog) == 'the average number of lines per year of Day on "Sheet1"'
+    assert read_as(north, catalog) == 'the average total of Sales per month of Day on "Sheet1" where Region is "North"'
+    assert formula(monthly, tables) == """=(COUNTIFS('Sheet1'!B2:B9,">=2024-11-03",'Sheet1'!B2:B9,"<=2025-03-02")) / (COUNTA(UNIQUE(TEXT(VSTACK('Sheet1'!B2:B7,'Sheet1'!B9),"yyyy-mm"))))""", formula(monthly, tables)
+    # the same profile, another reading: the average per different day, each day one line
+    daily = Calc(Agg(COUNT, None, t, (IsBlank(day, True),)), OVER, Agg(COUNT_DISTINCT, day, t))
+    assert group_average(daily) == day and _answer(daily, tables) == ((1.0,),)
+    # built beside it, for both grains, only where the kinds call reads an average over groups
+    listed = _listed(catalog, monthly)
+    assert monthly in listed and yearly in listed and daily in listed
+    assert not any(group_average(program) for program in _listed(catalog, monthly, without=SLOT_PER))
+    assert monthly not in _listed(catalog, monthly, kinds=False) and monthly not in _listed(catalog, monthly, late=False)
+    assert summed in _listed(catalog, summed)[:3], "beside the total per different day and per year, which score alike: the choice reads which"
+    # a count of some other days over the months is a ratio of two figures, and its words say so
+    part = Calc(Agg(COUNT, None, t, (InPeriod(day, period_from_name("2025")),)), OVER, Agg(COUNT_DISTINCT, day, t, grain=GRAIN_MONTH))
+    assert group_average(part) is None and _answer(part, tables) == ((1.0,),)
+    other = Calc(Agg(COUNT, None, t, (InPeriod(day, PeriodSpan(P_RANGE, "2024-12-01", "2025-01-31")),)), OVER, Agg(COUNT_DISTINCT, day, t, grain=GRAIN_MONTH))
+    assert _answer(other, tables) == ((1.0,),) and "per month" not in read_as(other, catalog), read_as(other, catalog)
+
+
+def test_a_column_is_compared_with_a_figure_of_its_own():
+    """"How many passengers have an age above the average" counted every line (the question states no number for a
+    comparison to hold), and "how many passengers have the highest age" printed the lines of each age (the generated
+    sweep, 2026-12-23: none of 14 and 3 of 14 right). A number cell compares with its own column's average or median
+    over the data lines, or holds its highest or lowest number (CompareOwn); the figure is of the whole column,
+    whatever else the question keeps. Both emitters alike (a scalar subquery, crossed in). The decoder builds it only
+    where the kinds call reads the question so (own:<figure> above zero), of the number columns the reading names.
+    Contrast: the same comparison with a stated number. Negative: nothing stands above a column's highest, and a total
+    is no bound."""
+    from engine.program.index import index_of
+    from engine.program.language import CompareOwn
+    from engine.program.names import LE, MEDIAN, SLOT_OWN
+    catalog, table, tables, col = _storms()
+    t, city, tornadoes, hail = table.id, col(1), col(3), col(5)
+    assert table.numbers[3] == [5.0, 7.0, 4.0, 9.0, 2.0, 1.0, 4.0, 3.0]
+    assert table.own_figure(3, AVG) == 4.375 and table.own_figure(3, MEDIAN) == 4.0 and table.own_figure(3, MAX) == 9.0 and table.own_figure(3, MIN) == 1.0
+    above, below = Agg(COUNT, None, t, (CompareOwn(tornadoes, GT, AVG),)), Agg(COUNT, None, t, (CompareOwn(tornadoes, LT, AVG),))
+    assert _answer(above, tables) == ((3,),) and _answer(below, tables) == ((5,),), "5, 7 and 9 stand above 4.375"
+    assert _answer(Agg(COUNT, None, t, (CompareOwn(tornadoes, GE, MEDIAN),)), tables) == ((5,),) and _answer(Agg(COUNT, None, t, (CompareOwn(tornadoes, LT, MEDIAN),)), tables) == ((3,),)
+    assert _answer(Agg(COUNT, None, t, (CompareOwn(tornadoes, LE, MEDIAN),)), tables) == ((5,),), "the two lines of 4 are at the median"
+    top, bottom = Show(t, (city,), (CompareOwn(tornadoes, EQ, MAX),), listing=True), Agg(COUNT, None, t, (CompareOwn(tornadoes, EQ, MIN),))
+    assert _answer(top, tables) == (("Topeka",),) and _answer(bottom, tables) == ((1,),)
+    # the figure is the whole column's, whatever else is kept: of the lines with no hail, 7 and 9 stand above 4.375
+    assert _answer(Agg(SUM, tornadoes, t, (CompareOwn(tornadoes, GT, AVG), Equals(hail, "no"))), tables) == ((16.0,),)
+    # the same profile, another reading: the number against a number the question states
+    assert _answer(Agg(COUNT, None, t, (Compare(tornadoes, GT, 4.0),)), tables) == ((3,),) and _answer(Agg(COUNT, None, t, (Compare(tornadoes, GT, 5.0),)), tables) == ((2,),)
+    assert read_as(above, catalog) == 'the number of lines on "Sheet1" where Tornadoes is above the average of Tornadoes'
+    assert read_as(top, catalog) == 'the different City on "Sheet1" where Tornadoes is equal to the highest of Tornadoes'
+    assert formula(above, tables) == """=COUNTIFS('Sheet1'!D2:D9,">"&AVERAGE('Sheet1'!D2:D9))""", formula(above, tables)
+    assert coordinates(above, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:count", f"filter:{t}.3", "comparison:>", "own:avg", f"conditions:{t}=1")
+    assert coordinates(bottom, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:count", f"filter:{t}.3", "own:min", f"conditions:{t}=1"), "an end states no comparison"
+    for condition in (CompareOwn(tornadoes, GT, AVG), CompareOwn(tornadoes, LE, MEDIAN), CompareOwn(tornadoes, EQ, MAX)):
+        assert table.condition_mask(condition) == index_of(table).mask(condition) != 0
+    assert _raises(lambda: CompareOwn(tornadoes, GT, MAX)) and _raises(lambda: CompareOwn(tornadoes, EQ, AVG)) and _raises(lambda: CompareOwn(tornadoes, GT, SUM))
+    # the decoder: built where the kinds call reads a figure of the column's own, and not otherwise
+    owned = lambda programs: {(condition.op, condition.function) for listed in programs for condition in conditions_of(listed) if isinstance(condition, CompareOwn)}     # noqa: E731
+    for program in (above, below, top, bottom, Agg(COUNT, None, t, (CompareOwn(tornadoes, GE, MEDIAN),))):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        assert not owned(_listed(catalog, program, without=SLOT_OWN)), read_as(program, catalog)
+    assert owned(_listed(catalog, above)) == {(GT, AVG)} and owned(_listed(catalog, bottom)) == {(EQ, MIN)}, "the comparison and the figure the reading names, alone"
+    # a bound the reading names no comparison for is read from above and from below
+    from engine.program.names import SLOT_COMPARISON
+    assert owned(_listed(catalog, above, without=SLOT_COMPARISON)) == {(GT, AVG), (LT, AVG)}
+    # a text column the reading names holds no figure of its own to compare with
+    named_city = {name: 1.0 for name in (f"filter:{t}.1", "own:avg", "form:agg", "aggregate:count", f"table:{t}")}
+    assert not owned(Decoder(catalog).enumerate(Reading(named_city), k=50)[0])
+
+
+# Ages 30, 10, 40, 0 and 20 beside a blank and a text: their average and their median are 20, the highest 40, the
+# lowest 0. Ann's age is exactly double her fare, Ed's more than double his, and Flo's age and fare are both 0.
+FARED = [["Name", "Age", "Fare"],
+              ["Ann", 30, 15], ["Bob", "", 5], ["Cy", 10, ""], ["Di", "n/a", 4], ["Ed", 40, 10], ["Flo", 0, 0], ["Gus", 20, 15]]
+
+
+def test_a_bound_that_is_a_multiple_of_a_columns_own_figure():
+    """"How many passengers have an age more than twice the average" (Titanic: 30) and "how many days have a tmin more
+    than twice the average" (Climate: 2,930) were answered with the count of every line; "how many patients have an age
+    of at least half the highest age" (Heart: 853) with 'Age is at least 0.5' (918) and "how many songs have a rank
+    that is half the maximum rank or more" (Billboard: 2,601) with every line (the generated sweep over DataBench's
+    training tables, 2026-12-23: 1 of 20 questions of a bound that is a multiple of another figure right). CompareOwn
+    with a factor holds a number cell against that many times its column's average, median, highest or lowest over
+    the data lines; a multiple of an end is a bound as the average's is. Both emitters alike (the scalar subquery
+    times a number). Contrast: the same bound with no factor, and the number the question states as a plain bound
+    ('Age is at least 0.5'), are other programs with other answers. Negative: the decoder builds it for the kinds list
+    alone, where the kinds call reads both a multiple and a figure of the column's own; with no multiple read a
+    CompareOwn is the program it was."""
+    from engine.program.index import index_of
+    from engine.program.language import CompareOwn, condition_coordinates
+    from engine.program.lowering import _condition
+    from engine.program.names import LE, MEDIAN, MULTIPLES, SLOT_COMPARISON, SLOT_MULTIPLE, SLOT_OWN
+    from engine.program.semantics import number_text
+    from engine.sql_ast import ScalarSubquery
+    catalog, table, tables = _setup(FARED)
+    t, name, age = table.id, Col(table.id, 0), Col(table.id, 1)
+    assert table.numbers[1] == [30.0, None, 10.0, None, 40.0, 0.0, 20.0] and table.columns[1].kind == "number"
+    assert table.own_figure(1, AVG) == 20.0 == table.own_figure(1, MEDIAN) and table.own_figure(1, MAX) == 40.0 and table.own_figure(1, MIN) == 0.0
+    count = lambda condition: _answer(Agg(COUNT, None, t, (condition,)), tables)     # noqa: E731
+    twice, half, plain = CompareOwn(age, GT, AVG, factor=2), CompareOwn(age, GE, MAX, factor=0.5), CompareOwn(age, GT, AVG)
+    # twice the average is 40: no age stands above it, and Ed's 40 is at it
+    assert count(twice) == ((0,),) and count(CompareOwn(age, GE, AVG, factor=2)) == ((1,),)
+    # half the highest is 20: 30, 40 and Gus's 20, which is at it
+    assert count(half) == ((3,),) and count(CompareOwn(age, GT, MAX, factor=0.5)) == ((2,),)
+    assert _answer(Show(t, (name,), (half,), listing=True), tables) == (("Ann",), ("Ed",), ("Gus",))
+    # one and a half times the median is 30, which Ann's age is at; half the average is 10, which Cy's is at and the zero below
+    assert count(CompareOwn(age, GE, MEDIAN, factor=1.5)) == ((2,),) and count(CompareOwn(age, LT, MEDIAN, factor=1.5)) == ((3,),)
+    assert count(CompareOwn(age, LT, AVG, factor=0.5)) == ((1,),) and count(CompareOwn(age, LE, AVG, factor=0.5)) == ((2,),)
+    # twice the lowest, 0, is 0: the zero alone is at most it, and every number at least it; a blank and a text never pass
+    assert count(CompareOwn(age, LE, MIN, factor=2)) == ((1,),) and count(CompareOwn(age, GE, MIN, factor=2)) == ((5,),)
+    # the figure is the whole column's, whatever else is kept: of the fares of 15, Ann's age alone is above half the highest
+    assert _answer(Agg(SUM, age, t, (CompareOwn(age, GT, MAX, factor=0.5), Equals(Col(t, 2), 15.0))), tables) == ((30.0,),)
+    # contrast: the same bound with no factor, and the number the question states as a plain bound
+    assert count(plain) == ((2,),) and count(CompareOwn(age, EQ, MAX)) == ((1,),) and count(Compare(age, GE, 0.5)) == ((4,),)
+    for condition in (twice, half, CompareOwn(age, LT, MEDIAN, factor=1.5), CompareOwn(age, LE, MIN, factor=2)):
+        assert table.condition_mask(condition) == index_of(table).mask(condition), condition
+    assert index_of(table).mask(half) == 0b1010001 and index_of(table).mask(twice) == 0, "Ann, Ed and Gus; no line"
+    above, halved = Agg(COUNT, None, t, (twice,)), Agg(COUNT, None, t, (half,))
+    assert read_as(above, catalog) == 'the number of lines on "Sheet1" where Age is above 2 times the average of Age'
+    assert read_as(halved, catalog) == 'the number of lines on "Sheet1" where Age is at least 0.5 times the highest of Age'
+    assert formula(above, tables) == """=COUNTIFS('Sheet1'!B2:B8,">"&2*AVERAGE('Sheet1'!B2:B8))""", formula(above, tables)
+    assert formula(halved, tables) == """=COUNTIFS('Sheet1'!B2:B8,">="&0.5*MAX('Sheet1'!B2:B8))""", formula(halved, tables)
+    assert coordinates(above, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:count", f"filter:{t}.1", "comparison:>", "own:avg", "multiple:2", f"conditions:{t}=1")
+    assert condition_coordinates(half) == (f"filter:{t}.1", "comparison:>=", "own:max", "multiple:0.5"), "a multiple of an end states its comparison"
+    assert all(coordinate(SLOT_MULTIPLE, multiple) == coordinate(SLOT_MULTIPLE, number_text(multiple)) for multiple in MULTIPLES), "one spelling of a multiple's coordinate"
+    # with no factor a CompareOwn is the program it was: its coordinates, its words, its formula and its query
+    assert plain == CompareOwn(age, GT, AVG, None, None) and plain.factor is None
+    assert condition_coordinates(plain) == (f"filter:{t}.1", "comparison:>", "own:avg") and condition_coordinates(CompareOwn(age, EQ, MAX)) == (f"filter:{t}.1", "own:max")
+    assert read_as(Agg(COUNT, None, t, (plain,)), catalog) == 'the number of lines on "Sheet1" where Age is above the average of Age'
+    assert formula(Agg(COUNT, None, t, (plain,)), tables) == """=COUNTIFS('Sheet1'!B2:B8,">"&AVERAGE('Sheet1'!B2:B8))"""
+    assert isinstance(_condition(plain).right, ScalarSubquery) and isinstance(_condition(twice).right, BinaryExpr)
+    # once the figure is the figure itself, a multiple is a bound and no equality, and nothing stands above a highest
+    assert _raises(lambda: CompareOwn(age, GT, AVG, factor=1)) and _raises(lambda: CompareOwn(age, GT, AVG, factor=0)) and _raises(lambda: CompareOwn(age, GT, AVG, factor=-2))
+    assert _raises(lambda: CompareOwn(age, EQ, MAX, factor=0.5)) and _raises(lambda: CompareOwn(age, GT, AVG, factor=True)) and _raises(lambda: CompareOwn(age, GT, SUM, factor=2))
+    assert _raises(lambda: CompareOwn(age, GT, MAX, GRAIN_YEAR, factor=2)) and _raises(lambda: CompareOwn(age, GT, MAX))
+    assert is_sound(above) and is_sound(Agg(AVG, age, t, (twice,))) and is_sound(Show(t, (name,), (half,), listing=True))
+    assert not is_sound(Agg(COUNT, None, t, (twice, OnLine(t, "total")))), "a total over one pinned line ranges over no lines a bound keeps"
+    # the decoder: on the kinds list alone, where the kinds call reads a multiple and a figure of the column's own
+    owned = lambda programs: {(condition.op, condition.function, condition.factor) for listed in programs for condition in conditions_of(listed) if isinstance(condition, CompareOwn)}     # noqa: E731
+    for condition in (twice, half, CompareOwn(age, LT, MEDIAN, factor=1.5), CompareOwn(age, LE, MIN, factor=2)):
+        program = Agg(COUNT, None, t, (condition,))
+        assert _listed(catalog, program)[0] == program, read_as(program, catalog)
+        assert (condition.op, condition.function, condition.factor) in owned(_listed(catalog, program))
+        assert all(factor is None for _op, _function, factor in owned(_listed(catalog, program, without=SLOT_MULTIPLE))), "no multiple read: the figure itself"
+        assert not owned(_listed(catalog, program, without=SLOT_OWN)), "no figure of the column's own read"
+        assert not owned(_listed(catalog, program, kinds=False)) and not owned(_listed(catalog, program, late=False)), "the late list and the stock list hold none"
+    assert owned(_listed(catalog, above)) == {(GT, AVG, 2), (GT, AVG, None)} and owned(_listed(catalog, halved)) == {(GE, MAX, 0.5), (EQ, MAX, None)}
+    assert owned(_listed(catalog, above, without=SLOT_COMPARISON)) == {(GT, AVG, 2), (LT, AVG, 2), (GT, AVG, None), (LT, AVG, None)}, "a bound no comparison is named for: from above and from below"
+    # with no multiple read the list is the one the figure itself is listed on, and a multiple not listed builds none
+    assert _listed(catalog, above, without=SLOT_MULTIPLE) == _listed(catalog, Agg(COUNT, None, t, (plain,)))
+    unlisted = {**{found: 1.0 for found in coordinates(above, catalog.column_kind) if slot_of(found) != SLOT_MULTIPLE}, "multiple:7": 1.0}
+    assert owned(Decoder(catalog).enumerate(Reading(unlisted), k=50, late=True, kinds=True)[0]) == {(GT, AVG, None)}
+
+
+def test_a_bound_that_is_a_multiple_of_another_column_on_the_line():
+    """"For how many passengers is the age at least double the fare" (Titanic: 412) was answered 'Age is at least Fare'
+    (593), and "for how many tornadoes is the dy at least double the inj" (Tornados: 65,255) 'dy is at least inj' (the
+    generated sweep over DataBench's training tables, 2026-12-23). CompareColumns with a factor holds a number cell
+    against that many times the other column's number on the same line; a line blank or text on either side never
+    passes. Both emitters alike (the other column times a number). Contrast: the same comparison with no factor, and
+    the number the question states as a plain bound ('Age is at least 2'), are other programs with other answers.
+    Negative: the decoder builds it for the kinds list alone, where the kinds call reads a multiple; with no multiple
+    read a CompareColumns is the program it was."""
+    from engine.program.index import index_of
+    from engine.program.lowering import _condition
+    from engine.program.names import LE, SLOT_MULTIPLE
+    catalog, table, tables = _setup(FARED)
+    t, name, age, fare = table.id, Col(table.id, 0), Col(table.id, 1), Col(table.id, 2)
+    count = lambda condition: _answer(Agg(COUNT, None, t, (condition,)), tables)     # noqa: E731
+    double = CompareColumns(age, GE, fare, factor=2)
+    # Ann's 30 is exactly double her 15, Ed's 40 more than double his 10 and Flo's 0 double her 0; Gus's 20 is under
+    # double his 15. Bob's blank age, Cy's blank fare and Di's text pass on neither side
+    assert count(double) == ((3,),) and count(CompareColumns(age, GT, fare, factor=2)) == ((1,),)
+    assert _answer(Show(t, (name,), (double,), listing=True), tables) == (("Ann",), ("Ed",), ("Flo",))
+    # half the fare: Flo's 0 alone is at most it, and none is below it; Gus's fare of 15 alone is above half his age
+    assert count(CompareColumns(age, LE, fare, factor=0.5)) == ((1,),) and count(CompareColumns(age, LT, fare, factor=0.5)) == ((0,),)
+    assert count(CompareColumns(fare, GT, age, factor=0.5)) == ((1,),)
+    # contrast: the same comparison with no factor (Gus's 20 is at least his 15), and the number stated as a plain bound
+    assert count(CompareColumns(age, GE, fare)) == ((4,),) and count(Compare(age, GE, 2.0)) == ((4,),)
+    for condition in (double, CompareColumns(age, LE, fare, factor=0.5), CompareColumns(fare, GT, age, factor=0.5)):
+        assert table.condition_mask(condition) == index_of(table).mask(condition), condition
+    assert index_of(table).mask(double) == 0b0110001, "Ann, Ed and Flo"
+    program = Agg(COUNT, None, t, (double,))
+    assert read_as(program, catalog) == 'the number of lines on "Sheet1" where Age is at least 2 times Fare'
+    # no plain criterion compares two cells of a line: the kept cells are counted, as with no factor
+    assert formula(program, tables) == "=COUNTA('Sheet1'!A2,'Sheet1'!A6:A7)", formula(program, tables)
+    assert coordinates(program, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:count", f"filter:{t}.1", f"filter:{t}.2", "comparison:>=",
+                                                         f"comparison:>=@{t}.1", "multiple:2", f"conditions:{t}=1")
+    # with no factor a CompareColumns is the program it was: its coordinates, its words and its query
+    plain = CompareColumns(age, GE, fare)
+    assert plain == CompareColumns(age, GE, fare, None) and plain.factor is None
+    assert condition_coordinates(plain) == (f"filter:{t}.1", f"filter:{t}.2", "comparison:>=", f"comparison:>=@{t}.1")
+    assert read_as(Agg(COUNT, None, t, (plain,)), catalog) == 'the number of lines on "Sheet1" where Age is at least Fare'
+    assert isinstance(_condition(plain).right, ColumnRef) and isinstance(_condition(double).right, BinaryExpr)
+    # a multiple is a bound: no equality or difference with it, and once is the other column itself
+    assert _raises(lambda: CompareColumns(age, EQ, fare, factor=2)) and _raises(lambda: CompareColumns(age, NE, fare, factor=2)) and _raises(lambda: CompareColumns(age, GE, fare, factor=1))
+    assert is_sound(program) and is_sound(Show(t, (name,), (double,), listing=True))
+    # the decoder: on the kinds list alone, where the kinds call reads a multiple, under the comparison the reading names
+    compared = lambda programs: {(condition.column, condition.op, condition.other, condition.factor) for listed in programs for condition in conditions_of(listed) if isinstance(condition, CompareColumns)}     # noqa: E731
+    for condition in (double, CompareColumns(age, LE, fare, factor=0.5)):
+        listed = Agg(COUNT, None, t, (condition,))
+        assert _listed(catalog, listed)[0] == listed, read_as(listed, catalog)
+        assert (condition.column, condition.op, condition.other, condition.factor) in compared(_listed(catalog, listed))
+        assert all(factor is None for *_sides, factor in compared(_listed(catalog, listed, without=SLOT_MULTIPLE))), "no multiple read: the other column itself"
+        assert all(factor is None for *_sides, factor in compared(_listed(catalog, listed, kinds=False)) | compared(_listed(catalog, listed, late=False))), "the late list and the stock list hold none"
+    assert _listed(catalog, program, without=SLOT_MULTIPLE) == _listed(catalog, Agg(COUNT, None, t, (plain,)))
+
+
+# Scores 0, 2, 2, 2, 4, 6 and 12 beside a blank and a text: their average is 4 and their sample standard deviation 4
+# (squared distances from the average of 96 over 6), so one deviation above the average is 8, two are 12 (Cy's score),
+# and one below is 0 (Ed's).
+DEVIATED = [["Name", "Score"], ["Ann", 2], ["Bob", ""], ["Cy", 12], ["Di", "n/a"], ["Ed", 0], ["Flo", 4], ["Gus", 2], ["Hal", 6], ["Ivy", 2]]
+
+
+def test_a_bound_that_is_standard_deviations_from_a_columns_average():
+    """"How many patients have an age more than two standard deviations above the average" (Heart: 15) was answered
+    with every line, and "how many passengers have an age over 2 standard deviations above the mean age" (Titanic: 37)
+    with 'Age is above 2' (the generated sweep over DataBench's training tables, 2026-12-23). CompareOwn with
+    deviations holds a number cell against its column's average and that many standard deviations above it (above or
+    at least) or below it (below or at most); the average and the deviation (the sample's, as STDEV) are of the
+    column's number cells on the data lines. Both emitters alike (two scalar subqueries summed). Contrast: the average
+    itself, a multiple of it, and the number the question states as a plain bound ('Score is above 2') are other
+    programs with other answers. Negative: the decoder builds it for the kinds list alone, where the kinds call reads a
+    number of standard deviations; a column of one number has no deviation, and no line passes."""
+    from engine.program.index import index_of
+    from engine.program.language import CompareOwn
+    from engine.program.names import DEVIATION, LE, MEDIAN, SLOT_DEVIATIONS, SLOT_OWN
+    catalog, table, tables = _setup(DEVIATED)
+    t, name, score = table.id, Col(table.id, 0), Col(table.id, 1)
+    assert table.own_figure(1, AVG) == 4.0 and table.own_figure(1, DEVIATION) == 4.0
+    count = lambda condition: _answer(Agg(COUNT, None, t, (condition,)), tables)     # noqa: E731
+    above, below = CompareOwn(score, GT, AVG, deviations=2), CompareOwn(score, LE, AVG, deviations=1)
+    # two deviations above the average are 12: Cy's 12 is at it, and none above it
+    assert count(above) == ((0,),) and count(CompareOwn(score, GE, AVG, deviations=2)) == ((1,),)
+    # one above is 8, which Cy's 12 is above; one below is 0, Ed's zero, which none is below and Ed's is at
+    assert count(CompareOwn(score, GT, AVG, deviations=1)) == ((1,),) and count(CompareOwn(score, LT, AVG, deviations=1)) == ((0,),)
+    assert _answer(Show(t, (name,), (below,), listing=True), tables) == (("Ed",),) and count(CompareOwn(score, GT, AVG, deviations=3)) == ((0,),)
+    # contrast: above the average itself (6 and 12), twice it (12), and the number stated as a plain bound (4, 6 and 12)
+    assert count(CompareOwn(score, GT, AVG)) == ((2,),) and count(CompareOwn(score, GT, AVG, factor=2)) == ((1,),) and count(Compare(score, GT, 2.0)) == ((3,),)
+    for condition in (above, below, CompareOwn(score, GE, AVG, deviations=2), CompareOwn(score, GT, AVG, deviations=1)):
+        assert table.condition_mask(condition) == index_of(table).mask(condition), condition
+    assert index_of(table).mask(CompareOwn(score, GE, AVG, deviations=2)) == 0b100 and index_of(table).mask(below) == 0b10000, "Cy; Ed"
+    upper, lower = Agg(COUNT, None, t, (above,)), Agg(COUNT, None, t, (below,))
+    assert read_as(upper, catalog) == 'the number of lines on "Sheet1" where Score is above the average of Score plus 2 standard deviations'
+    assert read_as(lower, catalog) == 'the number of lines on "Sheet1" where Score is at most the average of Score minus 1 standard deviation'
+    assert formula(upper, tables) == """=COUNTIFS('Sheet1'!B2:B10,">"&AVERAGE('Sheet1'!B2:B10)+2*STDEV('Sheet1'!B2:B10))""", formula(upper, tables)
+    assert formula(lower, tables) == """=COUNTIFS('Sheet1'!B2:B10,"<="&AVERAGE('Sheet1'!B2:B10)-1*STDEV('Sheet1'!B2:B10))""", formula(lower, tables)
+    assert coordinates(upper, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:count", f"filter:{t}.1", "comparison:>", "own:avg", "deviations:2", f"conditions:{t}=1")
+    assert condition_coordinates(below) == (f"filter:{t}.1", "comparison:<=", "own:avg", "deviations:1")
+    # a column of one number has no deviation: no line is kept by one, where the line at its average is
+    _lone_catalog, lone, lone_tables = _setup([["Name", "Score"], ["a", 5], ["b", "x"]])
+    assert lone.own_figure(1, DEVIATION) is None and lone.own_bound(CompareOwn(Col(lone.id, 1), LE, AVG, deviations=1)) is None
+    assert _answer(Agg(COUNT, None, lone.id, (CompareOwn(Col(lone.id, 1), LE, AVG, deviations=1),)), lone_tables) == ((0,),)
+    assert _answer(Agg(COUNT, None, lone.id, (CompareOwn(Col(lone.id, 1), LE, AVG),)), lone_tables) == ((1,),)
+    # standard deviations are a bound from the average alone, a whole number of them from one, with no multiple beside
+    assert _raises(lambda: CompareOwn(score, GT, MEDIAN, deviations=2)) and _raises(lambda: CompareOwn(score, EQ, AVG, deviations=2)) and _raises(lambda: CompareOwn(score, GT, AVG, deviations=0))
+    assert _raises(lambda: CompareOwn(score, GT, AVG, deviations=1.5)) and _raises(lambda: CompareOwn(score, GT, AVG, deviations=True)) and _raises(lambda: CompareOwn(score, GT, AVG, factor=2, deviations=2))
+    assert _raises(lambda: CompareOwn(score, GT, MAX, deviations=1)) and CompareOwn(score, GT, AVG).deviations is None
+    assert is_sound(upper) and is_sound(Show(t, (name,), (below,), listing=True)) and not is_sound(Agg(COUNT, None, t, (above, OnLine(t, "total"))))
+    # the decoder: on the kinds list alone, where the kinds call reads a number of standard deviations
+    owned = lambda programs: {(condition.op, condition.function, condition.deviations) for listed in programs for condition in conditions_of(listed) if isinstance(condition, CompareOwn)}     # noqa: E731
+    for program in (upper, lower):
+        condition = program.where[0]
+        assert _listed(catalog, program)[0] == program, read_as(program, catalog)
+        assert all(deviations is None for _op, _function, deviations in owned(_listed(catalog, program, without=SLOT_DEVIATIONS))), "no deviations read: none built"
+        assert all(deviations is None for _op, _function, deviations in owned(_listed(catalog, program, kinds=False)) | owned(_listed(catalog, program, late=False))), "the late list and the stock list hold none"
+        assert (condition.op, AVG, condition.deviations) in owned(_listed(catalog, program, without=SLOT_OWN)), "the average is the deviations' own figure"
+    assert owned(_listed(catalog, upper)) == {(GT, AVG, 2), (LT, AVG, 2), (GT, AVG, None)}, "each from the other side too: 'more than 2 below' names 'more than'"
+    assert owned(_listed(catalog, lower)) == {(LE, AVG, 1), (GE, AVG, 1), (LE, AVG, None)}
+    assert {(GT, AVG, 2), (LT, AVG, 2)} <= owned(_listed(catalog, upper, without="comparison")), "a bound no comparison is named for: from above and from below"
+
+
+# Ages 18, 22, 0, 21, 19 and 40 beside a blank and a text: their average is 20, so within 10% of it is 18 to 22 (Ann's
+# and Cy's ages at the two ends) and within 5% is 19 to 21. Temperatures of -18, -22 and -20 average -20.
+BANDED = [["Name", "Age", "Temp"], ["Ann", 18, -18], ["Bob", "", ""], ["Cy", 22, -22], ["Di", "n/a", -20], ["Ed", 0, ""], ["Flo", 21, ""], ["Gus", 19, ""], ["Hal", 40, ""]]
+
+
+def test_a_number_within_a_percent_of_its_columns_average():
+    """"How many patients have an age within 10% of the average" (Heart: 360) was answered 'Age is at least 0.1' (918),
+    and "how many tornadoes have a dy within 10 percent of the mean dy" (Tornados: 6,938) 'dy is equal to 10' (the
+    generated sweep over DataBench's training tables, 2026-12-23). CompareOwn within a percent keeps a number cell
+    from the column's average less that percent of the average's size to the average plus it, both ends kept; the
+    average is of the column's number cells on the data lines, and a negative average has its band as a positive one
+    does. Both emitters alike (the scalar subquery, its size and the percent). Contrast: the number the question
+    states taken as a plain bound ('Age is at least 0.1', 'Age is equal to 10') and the average itself are other
+    programs with other answers. Negative: the decoder builds it for the kinds list alone, where the kinds call reads
+    the question so, of the numbers the reading states, as a percent or as the share a percent sign states."""
+    from engine.program.index import index_of
+    from engine.program.language import CompareOwn
+    from engine.program.names import BETWEEN, LE, MEDIAN, SLOT_NUMBER, SLOT_WITHIN
+    catalog, table, tables = _setup(BANDED)
+    t, name, age, temp = table.id, Col(table.id, 0), Col(table.id, 1), Col(table.id, 2)
+    assert table.own_figure(1, AVG) == 20.0 and table.own_figure(2, AVG) == -20.0
+    count = lambda condition: _answer(Agg(COUNT, None, t, (condition,)), tables)     # noqa: E731
+    ten, five = CompareOwn(age, BETWEEN, AVG, within=10), CompareOwn(age, BETWEEN, AVG, within=5)
+    # 18 to 22: Ann's 18 and Cy's 22 at the ends, Flo's 21 and Gus's 19; 19 to 21: Flo and Gus; the zero, the 40, the
+    # blank and the text in neither
+    assert count(ten) == ((4,),) and count(five) == ((2,),)
+    assert _answer(Show(t, (name,), (ten,), listing=True), tables) == (("Ann",), ("Cy",), ("Flo",), ("Gus",))
+    assert count(CompareOwn(temp, BETWEEN, AVG, within=10)) == ((3,),), "-22 to -18: a negative average's band"
+    # contrast: the stated number as a plain bound, and the average itself
+    assert count(Compare(age, GE, 0.1)) == ((5,),) and count(Equals(age, 10.0)) == ((0,),) and count(CompareOwn(age, GT, AVG)) == ((3,),)
+    for condition in (ten, five, CompareOwn(temp, BETWEEN, AVG, within=10)):
+        assert table.condition_mask(condition) == index_of(table).mask(condition), condition
+    assert index_of(table).mask(ten) == 0b1100101, "Ann, Cy, Flo and Gus"
+    program = Agg(COUNT, None, t, (ten,))
+    assert read_as(program, catalog) == 'the number of lines on "Sheet1" where Age is within 10% of the average of Age'
+    assert formula(program, tables) == ("""=COUNTIFS('Sheet1'!B2:B9,">="&AVERAGE('Sheet1'!B2:B9)-0.1*ABS(AVERAGE('Sheet1'!B2:B9)),"""
+                                        """'Sheet1'!B2:B9,"<="&AVERAGE('Sheet1'!B2:B9)+0.1*ABS(AVERAGE('Sheet1'!B2:B9)))"""), formula(program, tables)
+    # the percent as the question states it: 10 ("10 percent") or the share a percent sign states (10% is 0.1)
+    assert condition_coordinates(ten) == (f"filter:{t}.1", "own:avg", "within:share", "number:10", "number:0.1")
+    assert coordinates(program, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:count", f"filter:{t}.1", "own:avg", "within:share",
+                                                         "number:10", "number:0.1", f"conditions:{t}=1")
+    # a band is about the average, of a percent above 0 and below 100, and none of the column's figures is a band otherwise
+    assert _raises(lambda: CompareOwn(age, BETWEEN, MEDIAN, within=10)) and _raises(lambda: CompareOwn(age, GE, AVG, within=10)) and _raises(lambda: CompareOwn(age, BETWEEN, AVG, within=0))
+    assert _raises(lambda: CompareOwn(age, BETWEEN, AVG, within=100)) and _raises(lambda: CompareOwn(age, BETWEEN, AVG, within=True)) and _raises(lambda: CompareOwn(age, BETWEEN, AVG))
+    assert _raises(lambda: CompareOwn(age, BETWEEN, AVG, factor=2, within=10)) and _raises(lambda: CompareOwn(age, BETWEEN, AVG, deviations=1, within=10))
+    assert is_sound(program) and is_sound(Show(t, (name,), (ten,), listing=True)) and CompareOwn(age, LE, AVG).within is None
+    # the decoder: on the kinds list alone, where the kinds call reads the question so, of the stated number either way
+    banded = lambda programs: {condition.within for listed in programs for condition in conditions_of(listed) if isinstance(condition, CompareOwn) and condition.within is not None}     # noqa: E731
+    assert _listed(catalog, program)[0] == program, read_as(program, catalog)
+    for stated in ("10", "0.1"):
+        reading = {found: 1.0 for found in coordinates(program, catalog.column_kind) if slot_of(found) != SLOT_NUMBER} | {f"number:{stated}": 1.0}
+        assert banded(Decoder(catalog).enumerate(Reading(reading), k=50, late=True, kinds=True)[0]) == {10}, stated
+        assert not banded(Decoder(catalog).enumerate(Reading(reading), k=50, late=True)[0]) and not banded(Decoder(catalog).enumerate(Reading(reading), k=50)[0]), "the late list and the stock list hold none"
+    assert not banded(_listed(catalog, program, without=SLOT_WITHIN)), "no band read: none built"
+    assert not banded(_listed(catalog, program, without=SLOT_NUMBER)), "no percent stated: none built"
+
+
+def test_a_text_that_does_not_hold_a_part():
+    """"How many passengers do not mention james in the name", "emails that do not end in .org": a part of a text
+    kept the cells that hold it, and no form kept the ones that do not, so the first counted the 24 names that do (the
+    generated sweep, 2026-12-23: none of three right). A negated Contains keeps the text cells that do not hold the
+    part, begin with it or end with it; a blank cell holds no text and never passes, as with NotEquals; both emitters
+    alike. Contrast: the cells that hold it, and a whole value the cell is other than. The decoder builds it only where
+    the reading states a not (comparison:!= above zero) beside the part."""
+    catalog, table, tables, col = _storms()
+    t, state, city, tornadoes, hail = table.id, col(0), col(1), col(3), col(5)
+    without = Agg(COUNT, None, t, (Contains(city, "al", negated=True),))
+    assert _answer(without, tables) == ((7,),) and _answer(Agg(COUNT, None, t, (Contains(city, "al"),)), tables) == ((1,),), "Dallas holds it; the other seven cities do not"
+    assert _answer(Agg(COUNT, None, t, (Contains(state, "t", STARTS, negated=True),)), tables) == ((4,),), "Texas's three lines begin with t; the line with no state is no text that does not"
+    assert _answer(Agg(COUNT, None, t, (Contains(state, "t", STARTS),)), tables) == ((3,),)
+    assert _answer(Show(t, (city,), (Contains(city, "a", ENDS, negated=True),), listing=True), tables) == (("Austin",), ("Dallas",), ("Mobile",), ("Waco",), ("Akron",), ("Nowhere",))
+    assert _answer(Agg(SUM, tornadoes, t, (Contains(city, "al", negated=True), Equals(hail, "no"))), tables) == ((18.0,),)
+    # the same profile, another reading: a whole value the cell is other than
+    assert _answer(Agg(COUNT, None, t, (NotEquals(city, "dallas"),)), tables) == ((7,),)
+    assert read_as(without, catalog) == 'the number of lines on "Sheet1" where City does not hold "al"'
+    assert read_as(Agg(COUNT, None, t, (Contains(state, "t", STARTS, negated=True),)), catalog) == 'the number of lines on "Sheet1" where State does not start with "t"'
+    assert read_as(Agg(COUNT, None, t, (Contains(city, "a", ENDS, negated=True),)), catalog) == 'the number of lines on "Sheet1" where City does not end with "a"'
+    assert coordinates(without, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:count", f"filter:{t}.1", "comparison:!=", f"contains:{t}.1=al", f"conditions:{t}=1")
+    assert tuple(condition_coordinates(Contains(city, "al"))) == (f"filter:{t}.1", f"contains:{t}.1=al"), "a part that is held reads as before"
+    from engine.program.index import index_of
+    from engine.program.names import SLOT_COMPARISON
+    assert table.condition_mask(Contains(city, "al", negated=True)) == index_of(table).mask(Contains(city, "al", negated=True))
+    assert _raises(lambda: Either(Contains(city, "al", negated=True), Contains(city, "se", negated=True))), "two parts a text holds neither of is no either"
+    # the decoder: built where the reading states a not beside the part, and not otherwise
+    for program in (without, Agg(COUNT, None, t, (Contains(state, "t", STARTS, negated=True),)), Show(t, (city,), (Contains(city, "a", ENDS, negated=True),), listing=True)):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        assert not any(getattr(condition, "negated", False) for listed in _listed(catalog, program, without=SLOT_COMPARISON) for condition in conditions_of(listed)), read_as(program, catalog)
+
+
+def test_the_place_a_named_line_or_group_holds_in_a_ranking():
+    """"Where does alabama rank among states by number of tornadoes" was answered 2358, a count of its lines, for 10
+    (the written sweep, 2026-12-23: 32 such questions, 3 right): a rank answered with the top of a ranking, and no form
+    answered where a named one stands in it. A rank's place names the line or the group (Named) and answers with one
+    more than the lines or groups that stand before it in the rank's direction, so tied ones share a place; a group
+    is ranked by its count of lines or by a figure, among the lines the other conditions keep; a name that is not
+    among those ranked, or has no figure, has no place and gives no answer, never 0. Both emitters alike. Contrast: the
+    top of the same ranking, and the count of the named one's lines, read as before. The decoder builds a place only
+    where the kinds call reads one (place:held above zero), a line's only where the value names one line."""
+    catalog, table, tables, col = _storms()
+    t, state, city, tornadoes, injuries = table.id, col(0), col(1), col(3), col(4)
+
+    def group(name, function=COUNT, measure=None, direction=HIGHEST, where=()):
+        return Rank(ENTITY_GROUP, t, direction, where, measure, key=state, function=function, place=Named(state, name))
+
+    def line(name, measure=tornadoes, direction=HIGHEST, where=()):
+        return Rank(ENTITY_LINE, t, direction, where, measure, (), place=Named(city, name))
+
+    assert _answer(group("alabama"), tables) == ((2,),), "Texas has three lines, Alabama two"
+    assert _answer(group("alabama", SUM, tornadoes), tables) == ((3,),), "Texas 13, Kansas 9, Alabama 6"
+    assert _answer(group("ohio", SUM, tornadoes, LOWEST), tables) == ((1,),), "the lowest total first"
+    assert _answer(group("kansas"), tables) == ((3,),), "tied with Ohio at one line: both third, two groups standing before"
+    assert _answer(group("ohio"), tables) == ((3,),)
+    assert _answer(group("nevada"), tables) == (), "no such state: no place, and no answer"
+    assert _answer(group("ohio", AVG, injuries), tables) == (), "Ohio's one line holds no number of injuries: it is in no ranking by them"
+    assert _answer(group("texas", where=(Equals(col(5), "no"),)), tables) == ((1,),), "among the lines with no hail"
+    assert _answer(line("dallas"), tables) == ((2,),), "9 stands before its 7"
+    assert _answer(line("akron"), tables) == ((4,),), "tied with Mobile at 4: three lines stand before both"
+    assert _answer(line("mobile"), tables) == ((4,),)
+    assert _answer(line("waco", direction=LOWEST), tables) == ((1,),)
+    assert _answer(line("selma", where=(Equals(state, "alabama"),)), tables) == ((2,),), "among Alabama's two lines"
+    assert _answer(line("akron", injuries), tables) == (), "its injuries are blank: no place by them"
+    assert _answer(line("boston"), tables) == ()
+    # the same profile, another reading: the top of the ranking, and the named one's own lines
+    assert _answer(Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=state, function=COUNT), tables) == (("Texas", 3),)
+    assert _answer(Agg(COUNT, None, t, (Equals(state, "alabama"),)), tables) == ((2,),)
+    # what the answer says of itself
+    held, by_line = group("alabama", SUM, tornadoes), line("dallas")
+    assert read_as(group("alabama"), catalog) == 'the rank of "Alabama" among the different State on "Sheet1" by number of lines, the highest first'
+    assert read_as(held, catalog) == 'the rank of "Alabama" among the different State on "Sheet1" by total of Tornadoes, the highest first'
+    assert read_as(by_line, catalog) == 'the rank of the line where City is "Dallas" among the lines on "Sheet1" by Tornadoes, the highest first'
+    assert read_as(line("selma", direction=LOWEST, where=(Equals(state, "alabama"),)), catalog) == \
+        'the rank of the line where City is "Selma" among the lines on "Sheet1" by Tornadoes, the lowest first, among the lines where State is "Alabama"'
+    assert answer_columns(held, catalog) == ("rank",) and answer_columns(by_line, catalog) == ("rank",)
+    assert answer_type_of(held, catalog.column_kind) == A_NUMBER and answer_type_of(by_line, catalog.column_kind) == A_NUMBER
+    assert compress(cells_used(held, tables, ())) == ("'Sheet1'!A2:A8", "'Sheet1'!D2:D8"), "each group's lines: their keys and figures"
+    assert compress(cells_used(by_line, tables, ())) == ("'Sheet1'!B3", "'Sheet1'!D3", "'Sheet1'!D5"), "the line named, its figure, and the one figure before it"
+    assert cells_used(line("akron", injuries), tables, ()) == ()
+    assert formula(held, tables) == ("=LET(k,UNIQUE(FILTER('Sheet1'!A2:A9,'Sheet1'!A2:A9<>\"\")),n,COUNTIFS('Sheet1'!A2:A9,k,'Sheet1'!D2:D9,\"<>\"),f,SUMIFS('Sheet1'!D2:D9,'Sheet1'!A2:A9,k),"
+                                     "own,MATCH(\"Alabama\",k,0),IF(INDEX(n,own)>0,SUMPRODUCT((n>0)*(f>INDEX(f,own)))+1,NA()))")
+    assert formula(by_line, tables) == "=COUNTIFS('Sheet1'!D2:D9,\">\"&'Sheet1'!D3)+1"
+    assert formula(line("selma", where=(Equals(state, "alabama"),)), tables) == "=COUNTIFS('Sheet1'!D2:D9,\">\"&'Sheet1'!D6,'Sheet1'!A2:A9,\"Alabama\")+1"
+    assert formula(line("akron", injuries), tables) == "=NA()"
+    assert coordinates(group("alabama"), catalog.column_kind) == ("form:rank", "answer_type:number", f"table:{t}", "entity:group", "direction:highest", "aggregate:count", f"key:{t}.0", "place:held",
+                                              f"filter:{t}.0", f"value:{t}.0=alabama", f"conditions:{t}=1")
+    # the forms it refuses
+    assert _raises(lambda: Rank(ENTITY_LINE, t, HIGHEST, (), tornadoes, (city,), place=Named(city, "dallas"))), "a place shows no column: it is the answer"
+    assert _raises(lambda: Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=state, function=COUNT, place=Named(city, "dallas"))), "a group's place names a value of its key"
+    assert _raises(lambda: Rank(ENTITY_LINE, t, HIGHEST, (), tornadoes, (), place=Named(city, "dallas"), nth=2)), "a place is no nth of the ranking"
+    assert _raises(lambda: Rank(ENTITY_LINE, t, HIGHEST, (), LineOrder(t), (), place=Named(city, "dallas"))), "where a line stands in the sheet is no figure to rank by"
+    assert not is_sound(line("dallas", where=(Equals(city, "dallas"),))), "the named line is named once"
+    assert is_sound(held) and is_sound(by_line)
+    # a place is among data lines: a condition on a printed line builds none
+    from engine.program.decoder import _group_place, _line_place
+    from engine.program.index import index_of
+    index = index_of(table)
+    assert _raises(lambda: line("dallas", where=(OnLine(t, "total"),))) and _raises(lambda: group("alabama", where=(OnLine(t, "total"),)))
+    assert _line_place(table, index, HIGHEST, (Equals(city, "dallas"), OnLine(t, "total")), tornadoes) is None
+    assert _group_place(table, HIGHEST, (Equals(state, "alabama"), OnLine(t, "total")), None, state, COUNT) is None
+    assert _line_place(table, index, HIGHEST, (Equals(city, "dallas"),), tornadoes) == by_line
+    assert _group_place(table, HIGHEST, (Equals(state, "alabama"),), tornadoes, state, SUM) == held
+    assert _group_place(table, HIGHEST, (Equals(city, "dallas"),), None, state, COUNT) is None, "no condition names a value of the key"
+    # the decoder: built where the kinds call reads a place, and not otherwise; a line's only where the value names one line
+    for program in (group("alabama"), held, by_line, line("selma", where=(Equals(state, "alabama"),))):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        assert not any(isinstance(listed, Rank) and listed.place is not None for listed in _listed(catalog, program, without=SLOT_PLACE)), read_as(program, catalog)
+    several = Rank(ENTITY_LINE, t, HIGHEST, (), tornadoes, (), place=Named(state, "texas"))
+    listed = _listed(catalog, several)
+    assert several not in listed, "Texas names three lines: a line's place is no reading of it"
+    assert Rank(ENTITY_GROUP, t, HIGHEST, (), tornadoes, key=state, function=SUM, place=Named(state, "texas")) in listed, "its place as a group is"
+
+
+def test_a_date_key_groups_by_its_day_of_the_week():
+    """"Which day of the week has the most trips", "sales by day of the week": a date key grouped by each day, by its
+    month or by its year, and a weekday only kept lines ("trips on a Monday"), so the first named one date (the written
+    sweep, 2026-12-23: 5 such questions, none right). The grain GRAIN_WEEKDAY groups a date key by its day of any week
+    (sql_ast.DatePart "weekday", both emitters alike): a rank's top day and a breakdown's days are named (Monday), and a
+    breakdown lists them Monday to Sunday; a blank date is in no group. Contrast: the same key by its own days, and a
+    weekday as a condition, read as before. The decoder builds the grain only where the kinds call reads it
+    (grain:weekday above zero)."""
+    catalog, table, tables, col = _storms()
+    t, day, tornadoes = table.id, col(2), col(3)
+    busiest = Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=day, function=COUNT, grain=GRAIN_WEEKDAY)
+    by_day = Breakdown(SUM, tornadoes, t, keys=(day,), grain=GRAIN_WEEKDAY)
+    assert _answer(busiest, tables) == (("Monday", 3),), "January 5, 12 and 19 of 2026 are Mondays"
+    assert cells_used(busiest, tables, _answer(busiest, tables)) == ("'Sheet1'!C2", "'Sheet1'!C4", "'Sheet1'!C7"), "the three Mondays' dates: none were shown (outside review, 2026-12-24)"
+    assert _answer(Rank(ENTITY_GROUP, t, LOWEST, (), tornadoes, key=day, function=SUM, grain=GRAIN_WEEKDAY), tables) == (("Friday", 3.0),)
+    assert _answer(Rank(ENTITY_GROUP, t, HIGHEST, (), tornadoes, key=day, function=AVG, grain=GRAIN_WEEKDAY), tables) == (("Wednesday", 9.0),)
+    assert _answer(by_day, tables) == (("Monday", 10.0), ("Tuesday", 9.0), ("Wednesday", 9.0), ("Thursday", 4.0), ("Friday", 3.0)), "Monday first, as a week reads"
+    assert _answer(Breakdown(COUNT, None, t, keys=(day,), where=(Equals(col(0), "texas"),), grain=GRAIN_WEEKDAY), tables) == (("Monday", 2), ("Tuesday", 1))
+    # the same profile, another reading: each day its own group, and a weekday that keeps lines
+    assert len(_answer(Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=day, function=COUNT), tables)) == 8, "every date is on one line: eight tied days"
+    mondays = InPeriod(day, PeriodSpan(P_WEEKDAY, weekdays=(1,)))
+    assert _answer(Agg(SUM, tornadoes, t, (mondays,)), tables) == ((10.0,),), "the lines on a Monday, as the day's group totals"
+    # what the answer says of itself
+    assert read_as(busiest, catalog) == 'the day of the week of Date with the most lines on "Sheet1"'
+    assert read_as(by_day, catalog) == 'the total of Tornadoes for each day of the week of Date on "Sheet1"'
+    assert answer_columns(busiest, catalog) == ("day of the week of Date", "number of lines") and answer_columns(by_day, catalog) == ("day of the week of Date", "total Tornadoes")
+    assert f"grain:{GRAIN_WEEKDAY}" in coordinates(busiest) and f"grain:{GRAIN_WEEKDAY}" in coordinates(by_day)
+    assert _raises(lambda: Rank(ENTITY_LINE, t, HIGHEST, (), tornadoes, (day,), grain=GRAIN_WEEKDAY)), "only a group rank groups a date key"
+    # the decoder: built where the kinds call reads the days of the week as the groups, and not otherwise
+    for program in (busiest, by_day, Rank(ENTITY_GROUP, t, HIGHEST, (), tornadoes, key=day, function=SUM, grain=GRAIN_WEEKDAY)):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        assert not any(getattr(listed, "grain", None) == GRAIN_WEEKDAY for listed in _listed(catalog, program, without=SLOT_GRAIN)), read_as(program, catalog)
+
+
+def test_either_of_two_conditions_keeps_a_line():
+    """"How many patients have hypertension or heart disease" was read as both at once, the conditions of a program all
+    holding together, and counted the few with both (the written sweep, 2026-12-23: 9 such questions wrong). Either is
+    one condition of two sides, on two columns or, as a range's outside or two parts of a text, on one: a line kept
+    where one side holds or both, counted, totalled and listed as any condition is, beside others ("... or flooding,
+    with more than 3 tornadoes"), both emitters alike.
+    Contrast: both at once, and two values of one column (OneOf), read as before. The decoder builds an either only
+    where the kinds call reads one (either:or above zero), of the conditions the reading scores, and never beside a
+    second condition on a column it reads."""
+    catalog, table, tables, col = _storms()
+    t, state, city, tornadoes, hail, flood = table.id, col(0), col(1), col(3), col(5), col(6)
+    either = Either(Equals(hail, "yes"), Equals(flood, "yes"))
+    counted = Agg(COUNT, None, t, (either,))
+    assert _answer(counted, tables) == ((4,),), "Austin, Mobile, Selma and Nowhere; Selma has both and is one line"
+    assert _answer(Agg(SUM, tornadoes, t, (either,)), tables) == ((14.0,),)
+    assert _answer(Agg(COUNT, None, t, (either, Compare(tornadoes, GT, 3))), tables) == ((2,),), "of those, Austin's 5 and Mobile's 4"
+    assert _answer(Show(t, (city,), (either,), listing=True), tables) == (("Austin",), ("Mobile",), ("Selma",), ("Nowhere",))
+    assert _answer(Agg(COUNT, None, t, (Either(Equals(state, "kansas"), Compare(tornadoes, LT, 3)),)), tables) == ((3,),), "a value on one side, a number on the other: Topeka, Selma, Waco"
+    # the same profile, another reading: both at once, and two values of one column
+    assert _answer(Agg(COUNT, None, t, (Equals(hail, "yes"), Equals(flood, "yes"))), tables) == ((1,),), "Selma alone has both"
+    assert _answer(Agg(COUNT, None, t, (OneOf(state, ("kansas", "ohio")),)), tables) == ((2,),)
+    # what the answer says of itself
+    assert read_as(counted, catalog) == 'the number of lines on "Sheet1" where either Hail is "yes" or Flood is "yes"'
+    assert read_as(Agg(COUNT, None, t, (either, Compare(tornadoes, GT, 3))), catalog) == \
+        'the number of lines on "Sheet1" where (either Hail is "yes" or Flood is "yes") and Tornadoes is above 3'
+    assert compress(cells_used(Agg(SUM, tornadoes, t, (either,)), tables, ())) == ("'Sheet1'!D2", "'Sheet1'!D4", "'Sheet1'!D6", "'Sheet1'!D9")
+    assert formula(counted, tables) == "=SUMPRODUCT(--(((('Sheet1'!F2:F9=\"yes\")+('Sheet1'!G2:G9=\"yes\"))>0)))"
+    assert formula(Agg(SUM, tornadoes, t, (either, Compare(tornadoes, GT, 3))), tables) == \
+        "=SUMPRODUCT('Sheet1'!D2:D9,--(((('Sheet1'!F2:F9=\"yes\")+('Sheet1'!G2:G9=\"yes\"))>0)*('Sheet1'!D2:D9>3)))"
+    assert coordinates(counted, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:count", f"filter:{t}.5", f"value:{t}.5=yes", f"filter:{t}.6", f"value:{t}.6=yes", "either:or",
+                                    f"conditions:{t}=2"), "its two sides are two conditions the question states"
+    assert tuple(condition_coordinates(either)) == (f"filter:{t}.5", f"value:{t}.5=yes", f"filter:{t}.6", f"value:{t}.6=yes", "either:or")
+    # the forms it refuses
+    assert _raises(lambda: Either(Equals(flood, "yes"), Equals(hail, "yes"))), "the earlier column first: one reading, one order"
+    assert _raises(lambda: Either(Equals(state, "kansas"), Equals(state, "ohio"))), "two values of one column are a OneOf"
+    # one column's own two sides: the lines outside a range, and the texts that hold either of two parts. "How many
+    # passengers have an age below 21 or above 38" was answered with the lines above 38 alone, or with its second bound
+    # moved to another column, and "mention either james or thomas in the name" with james alone (the generated sweep,
+    # 2026-12-23: none of seven right). Contrast: the lines inside the range, and each side alone.
+    outside, parts = Either(Compare(tornadoes, LT, 3), Compare(tornadoes, GT, 6)), Either(Contains(city, "al"), Contains(city, "se"))
+    assert _answer(Agg(COUNT, None, t, (outside,)), tables) == ((4,),), "Selma's 2 and Waco's 1 below; Dallas's 7 and Topeka's 9 above"
+    assert _answer(Agg(COUNT, None, t, (Between(tornadoes, 3, 6),)), tables) == ((4,),) and _answer(Agg(COUNT, None, t, (Compare(tornadoes, GT, 6),)), tables) == ((2,),)
+    assert _answer(Show(t, (city,), (outside,), listing=True), tables) == (("Dallas",), ("Topeka",), ("Selma",), ("Waco",))
+    assert _answer(Agg(COUNT, None, t, (parts,)), tables) == ((2,),) and _answer(Agg(COUNT, None, t, (Contains(city, "al"),)), tables) == ((1,),), "Dallas and Selma; Dallas alone holds al"
+    assert _answer(Agg(SUM, tornadoes, t, (parts, Equals(hail, "no"))), tables) == ((7.0,),), "of those, Dallas had no hail"
+    assert read_as(Agg(COUNT, None, t, (outside,)), catalog) == 'the number of lines on "Sheet1" where either Tornadoes is below 3 or Tornadoes is above 6'
+    assert read_as(Agg(COUNT, None, t, (parts,)), catalog) == 'the number of lines on "Sheet1" where either City holds "al" or City holds "se"'
+    assert formula(Agg(COUNT, None, t, (outside,)), tables) == "=SUMPRODUCT(--(((('Sheet1'!D2:D9<3)+('Sheet1'!D2:D9>6))>0)))"
+    assert coordinates(Agg(COUNT, None, t, (outside,)), catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:count", f"filter:{t}.3", "comparison:<", "number:3", "comparison:>",
+                                                                             "number:6", "either:or", f"conditions:{t}=2")
+    assert outside.outside and not outside.parts and parts.parts and not parts.outside and not either.outside and not either.parts
+    for refused, why in ((lambda: Either(Compare(tornadoes, GT, 6), Compare(tornadoes, LT, 3)), "the lower bound first"),
+                         (lambda: Either(Compare(tornadoes, LT, 6), Compare(tornadoes, GT, 3)), "below 6 or above 3 is every line"),
+                         (lambda: Either(Compare(tornadoes, GT, 3), Compare(tornadoes, GT, 6)), "above 3 says above 6 too"),
+                         (lambda: Either(Compare(tornadoes, LT, 3), Compare(tornadoes, GT, 3)), "one number is no range"),
+                         (lambda: Either(Contains(city, "se"), Contains(city, "al")), "the parts in their folded order"),
+                         (lambda: Either(Contains(city, "al"), Contains(city, "AL")), "one part twice"),
+                         (lambda: Either(Equals(city, "austin"), Contains(city, "w")), "any other two conditions of one column")):
+        assert _raises(refused), why
+    assert not is_sound(Agg(COUNT, None, t, (outside, Compare(tornadoes, GT, 1)))), "a second condition on the either's column"
+    for program in (Agg(COUNT, None, t, (outside,)), Show(t, (city,), (outside,), listing=True), Agg(COUNT, None, t, (parts,))):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        assert not any(isinstance(condition, Either) for listed in _listed(catalog, program, without=SLOT_EITHER) for condition in conditions_of(listed)), read_as(program, catalog)
+    assert _raises(lambda: Either(Equals(hail, "yes"), OnLine(t, "total"))), "a printed line is no side"
+    assert _raises(lambda: Either(Equals(hail, "yes"), either))
+    assert not is_sound(Agg(COUNT, None, t, (either, Equals(flood, "yes")))), "a second condition on a column the either reads says the either away"
+    assert is_sound(counted) and is_sound(Agg(COUNT, None, t, (either, Compare(tornadoes, GT, 3))))
+    # the decoder: built where the kinds call reads an either, and not otherwise
+    for program in (counted, Agg(SUM, tornadoes, t, (either,)), Show(t, (city,), (either,), listing=True)):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        assert not any(isinstance(condition, Either) for listed in _listed(catalog, program, without=SLOT_EITHER) for condition in conditions_of(listed)), read_as(program, catalog)
+    # two bounds, and numbers that bound nothing: "either a unit price over 55 or a tax 5% over 12.1" over a column headed
+    # "Tax 5%" read the header's 5 and 0.05 as stated numbers, the four likeliest sides were all one column's, and no
+    # either was built (the generated sweep, 2026-12-23: answered 365, the lines with both, for 636). Where the compared
+    # call reads two numbers as bounds, an either's comparisons are by those two, one each.
+    sales = [["Item", "Unit price", "Tax 5%", "Quantity"], ["a", 60, 13.0, 1], ["b", 20, 14.0, 2], ["c", 70, 3.0, 3], ["d", 10, 2.0, 4], ["e", 56, 12.5, 5]]
+    catalog2, table2, tables2 = _setup(sales)
+    price, tax = Col(table2.id, 1), Col(table2.id, 2)
+    asked = Agg(COUNT, None, table2.id, (Either(Compare(price, GT, 55), Compare(tax, GT, 12.1)),))
+    assert _answer(asked, tables2) == ((4,),), "a, c and e by the price, b by the tax"
+    scores = {name: 1.0 for name in coordinates(asked, catalog2.column_kind)}
+    scores.update({coordinate(SLOT_NUMBER, "0.05"): 1.0, coordinate(SLOT_NUMBER, "5"): 0.5, coordinate(SLOT_BOUNDS, "55", GT): 1.0, coordinate(SLOT_BOUNDS, "12.1", GT): 1.0,
+                   coordinate(SLOT_BOUNDS, EACH_BOUND): 1.0})
+    listed = Decoder(catalog2).enumerate(Reading(scores), k=50, late=True, kinds=True)[0]
+    eithers = [condition for program in listed for condition in conditions_of(program) if isinstance(condition, Either)]
+    assert asked in listed and eithers, [read_as(program, catalog2) for program in listed[:6]]
+    assert all({side.number for side in found.sides} == {55.0, 12.1} for found in eithers), sorted({read_as(Agg(COUNT, None, table2.id, (found,)), catalog2) for found in eithers})
+    # with no bounds read (one stated number: the compared call is not asked), both sides may compare with it, and the
+    # pairs are ranked whole: a column holding the likeliest sides of all still pairs with another's
+    one = Agg(COUNT, None, table2.id, (Either(Compare(price, GT, 12.1), Compare(tax, GT, 12.1)),))
+    assert _answer(one, tables2) == ((4,),), "every price but d's is above 12.1, and d's tax is not"
+    plain = {name: 1.0 for name in coordinates(one, catalog2.column_kind)}
+    plain[coordinate(SLOT_NUMBER, "5")] = 0.5
+    assert one in Decoder(catalog2).enumerate(Reading(plain), k=50, late=True, kinds=True)[0]
+    for late in (False, True):
+        assert not any(isinstance(condition, Either) for program in Decoder(catalog2).enumerate(Reading(plain), k=50, late=late)[0] for condition in conditions_of(program)), "an either is a form of the kinds list: the stock list and the late list hold none"
+
+
+# Times of day as DataBench writes a timestamp (regress/eval_sets.py: str of a pandas Timestamp): Hal's cell is blank,
+# Ida's a day alone, Jo's written at midnight; Joined is a column of bare days
+TIMED = [["Name", "Submitted At", "Joined", "Score"],
+         ["Ann", "2023-01-07 05:59:00+00:00", "2020-01-01", 1.0], ["Bo", "2023-01-07 06:00:00+00:00", "2020-01-02", 2.0],
+         ["Cy", "2023-01-08 09:15:00+00:00", "2020-01-03", 3.0], ["Di", "2023-01-08 16:59:59+00:00", "2020-01-04", 4.0],
+         ["Ed", "2023-01-09 17:00:00+00:00", "2020-01-05", 5.0], ["Flo", "2023-01-09 20:00:00+00:00", "2020-01-06", 6.0],
+         ["Gus", "2023-01-10 23:30:00+00:00", "2020-01-07", 7.0], ["Hal", "", "2020-01-08", 8.0],
+         ["Ida", "2023-01-11", "2020-01-09", 9.0], ["Jo", "2023-01-11 00:00:00+00:00", "2020-01-10", 10.0],
+         ["Kim", "2023-01-12 09:45:00+00:00", "2020-01-11", 11.0]]
+
+
+def test_a_column_of_days_writes_its_time_of_day():
+    """"How many respondents have a submitted at before 6 am" counted every line, as "... after 8 pm" and "... between
+    9 am and 5 pm" did (the generated sweep over DataBench's training tables, 2026-12-23: 2 of 25 questions of the time
+    of day right): a cell's day was read and its time dropped. The catalog holds, lazily, the columns of days whose
+    cells write a time of day (CatalogTable.time_columns) and each line's time in minutes after midnight (times): a
+    cell written at 17:23 is 1043, one written at 00:00 is 0, a typed day's fraction its time. Negative: a day alone, a
+    whole serial day, a blank, a cell that is no day and a time a word follows write none; a column of bare days and one
+    whose every time is midnight are no column of times. Contrast: a cell's day, text and number read as before, and the
+    store holds a column's hour only once a query reads it (store.hour_column)."""
+    from engine.program.semantics import cell_time
+    from engine.program.store import hour_column
+    from engine.program.language import InHours
+    from engine.sheet.model import Cell
+    from engine.sheet.names import V_DATE, V_TEXT
+
+    catalog, table, tables = _setup(TIMED)
+    assert table.time_columns == frozenset({1}), "Submitted At writes times; Joined's days, the names and the scores none"
+    assert table.times(1) == [359, 360, 555, 1019, 1020, 1200, 1410, None, None, 0, 585], "Hal's blank and Ida's day alone write no time; Jo's midnight is 0"
+    try:
+        table.times(2)
+        raise AssertionError("a column of bare days has no times")
+    except KeyError:
+        pass
+    # the day, the text and the number of each cell read as they did
+    assert table.days[1] == ["2023-01-07", "2023-01-07", "2023-01-08", "2023-01-08", "2023-01-09", "2023-01-09", "2023-01-10", None, "2023-01-11", "2023-01-11", "2023-01-12"]
+    assert table.days[2][0] == "2020-01-01" and table.numbers[3][0] == 1.0 and table.texts[0][0] == "Ann"
+    assert _catalog([["Seen"], ["2023-01-01 00:00:00"], ["2023-01-02 00:00:00"], ["2023-01-03"]]).tables[0].time_columns == frozenset(), "every time midnight: no column of times"
+    # a typed day's fraction is its time; a whole one, a day alone, a 12-hour clock's mark and a text write none
+    assert cell_time(Cell(2, 0, 45000.75, V_DATE, "2023-03-15")) == 1080 and cell_time(Cell(2, 0, 45000.0, V_DATE, "2023-03-15")) is None
+    assert cell_time(Cell(2, 0, "2023-01-07T17:23:11.000", V_DATE, "2023-01-07")) == 1043 and cell_time(Cell(2, 0, "2023-01-07T17:23:11Z", V_DATE, "2023-01-07")) == 1043
+    assert cell_time(Cell(2, 0, "1/7/2023 5:59 PM", V_DATE, "2023-01-07")) is None and cell_time(Cell(2, 0, "17:23", V_TEXT, "17:23")) is None and cell_time(None) is None
+    # the store: no hour column until a query reads one, then the hour of each line that writes a time
+    stored = lambda: [row[1] for row in tables.connection.execute(f'PRAGMA table_info("_{table.id}")')]     # noqa: E731
+    assert _answer(Agg(COUNT, None, table.id, (Compare(Col(table.id, 3), GT, 5.0),)), tables) == ((6,),) and hour_column(1) not in stored()
+    assert _answer(Agg(COUNT, None, table.id, (InHours(Col(table.id, 1), end=6),)), tables) == ((2,),) and hour_column(1) in stored()
+    assert [row[0] for row in tables.connection.execute(f'SELECT "{hour_column(1)}" FROM "_{table.id}" ORDER BY "_line"')] == [5, 6, 9, 16, 17, 20, 23, None, None, 0, 9]
+
+
+def test_rows_are_kept_by_the_time_of_day():
+    """"How many respondents have a submitted at before 6 am" (gold 17), "... after 8 pm" (93 or 94), "... between 9 am
+    and 5 pm" (80), "... in the morning, before 12:00" (101) and "how many reviews have a published date before 9 am"
+    (2,057) were each answered by a count of every line or of a day's (the generated sweep over DataBench's training
+    tables, 2026-12-23). A part of the day (InHours) keeps the lines whose time of day falls from one whole hour up to,
+    not including, another: before 6:00, from 20:00 on, from 9:00 up to 17:00. It lowers to plain comparisons of the
+    stored hour, which both deterministic emitters run as the typed query does; a cell that writes no time is in no
+    part. Built for the kinds list alone, of the columns of times the reading names (the table's one), from the hours
+    the kinds call reads (hour_from, hour_before), alone or beside other conditions. Contrast: the same hour against a
+    number column is a comparison of its numbers, another program and another answer. Negative: a column of bare days
+    takes no part of the day; no part without an hour, ending before it starts or at no whole hour; the stock list,
+    the late list and the kinds list without the hour read build none."""
+    from engine.program.language import InHours
+    from engine.program.names import SLOT_HOUR_BEFORE, SLOT_HOUR_FROM
+
+    catalog, table, tables = _setup(TIMED)
+    t, name, at, score = table.id, Col(table.id, 0), Col(table.id, 1), Col(table.id, 3)
+    count = lambda *where: _one(_answer(Agg(COUNT, None, t, where), tables))     # noqa: E731
+    # hours 5 6 9 16 17 20 23 - - 0 9: before 6:00 Ann's 5:59 and Jo's midnight; from 20:00 Flo's and Gus's; from 9:00 up
+    # to 17:00 Cy's, Di's 16:59 and Kim's, not Ed's 17:00; before 12:00 Ann, Bo, Cy, Jo and Kim. Ida's day alone is in none.
+    assert count(InHours(at, end=6)) == 2 and count(InHours(at, start=20)) == 2 and count(InHours(at, start=9, end=17)) == 3 and count(InHours(at, end=12)) == 5
+    assert count(InHours(at, start=0)) == 9 == count() - 2, "every line that writes a time: Hal's blank and Ida's day alone write none"
+    assert count(InHours(at, end=12), Compare(score, LT, 5.0)) == 3, "beside another condition: Ann, Bo and Cy"
+    assert _one(_answer(Agg(SUM, score, t, (InHours(at, start=9, end=17),)), tables)) == 18.0, "Cy's 3, Di's 4 and Kim's 11"
+    assert _answer(Show(t, (name,), (InHours(at, end=6),), listing=True), tables) == (("Ann",), ("Jo",))
+    morning = Agg(COUNT, None, t, (InHours(at, end=6),))
+    office = Agg(COUNT, None, t, (InHours(at, start=9, end=17),))
+    assert read_as(morning, catalog) == 'the number of lines on "Sheet1" where the time of Submitted At is before 6:00'
+    assert read_as(Agg(COUNT, None, t, (InHours(at, start=20),)), catalog) == 'the number of lines on "Sheet1" where the time of Submitted At is from 20:00 on'
+    assert read_as(office, catalog) == 'the number of lines on "Sheet1" where the time of Submitted At is from 9:00 up to 17:00'
+    hour = "IFERROR(HOUR('Sheet1'!B2:B12),VALUE(MID('Sheet1'!B2:B12,SEARCH(\":\",'Sheet1'!B2:B12)-2,2)))"
+    timed = "((ISNUMBER(SEARCH(\":\",'Sheet1'!B2:B12))+(IFERROR(MOD('Sheet1'!B2:B12,1),0)>0))>0)"
+    assert formula(morning, tables) == f"=SUMPRODUCT(--(({timed}*({hour}<6))))", formula(morning, tables)
+    assert formula(office, tables) == f"=SUMPRODUCT(--(({timed}*({hour}>=9)*({hour}<17))))", formula(office, tables)
+    assert coordinates(office, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:count", f"filter:{t}.1", "hour_from:9", "hour_before:17", f"conditions:{t}=1")
+    assert compress(cells_used(morning, tables, ())) == ("'Sheet1'!A2", "'Sheet1'!A11")
+    # contrast: the same bound against a number column compares its numbers (1 to 5 below 6)
+    assert count(Compare(score, LT, 6.0)) == 5 and Agg(COUNT, None, t, (Compare(score, LT, 6.0),)) != morning
+    # no part of the day without an hour, ending before it starts, at no whole hour or outside the day
+    assert _raises(lambda: InHours(at)) and _raises(lambda: InHours(at, 17, 9)) and _raises(lambda: InHours(at, 9, 9)) and _raises(lambda: InHours(at, 24))
+    assert _raises(lambda: InHours(at, end=0)) and _raises(lambda: InHours(at, 9.5)) and _raises(lambda: InHours(at, True))
+    # the decoder: the kinds list builds each part the kinds call reads, of the column of times; nothing else does
+    parts = lambda programs: [held for held in programs for condition in conditions_of(held) if isinstance(condition, InHours)]     # noqa: E731
+    for program in (morning, office, Agg(COUNT, None, t, (InHours(at, start=20),)), Agg(SUM, score, t, (InHours(at, start=9, end=17),))):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        assert not parts(_listed(catalog, program, late=False)) and not parts(_listed(catalog, program, kinds=False)), "a form of the kinds list: the stock list and the late list build none"
+    assert not parts(_listed(catalog, morning, without=SLOT_HOUR_BEFORE)), "no hour read, no part of the day"
+    unstarted = _listed(catalog, office, without=SLOT_HOUR_FROM)
+    assert office not in unstarted and all(condition.start is None for held in parts(unstarted) for condition in conditions_of(held) if isinstance(condition, InHours)), \
+        "the hour it ends before alone: the parts before 17:00, none from 9:00"
+    # a column of bare days: the hour the call reads keeps no line by it, and no part of the day is built
+    bare, bare_table, _bare_tables = _setup([row[:1] + row[2:] for row in TIMED])
+    asked = {"form:agg": 1.0, "aggregate:count": 1.0, "answer_type:count": 1.0, f"table:{bare_table.id}": 1.0, f"filter:{bare_table.id}.1": 1.0, "hour_before:6": 1.0}
+    assert not parts(Decoder(bare).enumerate(Reading(asked), k=50, late=True, kinds=True)[0]) and Decoder(bare).enumerate(Reading(asked), k=50, late=True, kinds=True)[0]
+
+
+def test_a_column_of_times_groups_by_the_hour_of_the_day():
+    """"Which hour of the day has the most respondents by submitted at" (gold 18) and "at what hour do most published
+    dates fall" (10) were answered with a day, the day's lines counted (the generated sweep over DataBench's training
+    tables, 2026-12-23). The hour of the day (GRAIN_HOUR) is a grain for groups beside the day of the week: a column of
+    times grouped by the hour its cells write, the group's cell the hour, 0 to 23, for a rank (by its count, total or
+    average) and a breakdown (a figure for each hour, in the hours' order). Both emitters group by the stored hour as
+    the typed query does; a cell that writes no time is in no hour. Built for the kinds list alone where the kinds
+    call reads the hours as the groups (grain:hour). Contrast: the same column's day of the week is another group and
+    another answer. Negative: a column of bare days has no hours; the stock list, the late list and the kinds list
+    without the grain build none."""
+    from engine.program.names import GRAIN_HOUR
+
+    catalog, table, tables = _setup(TIMED)
+    t, at, joined, score = table.id, Col(table.id, 1), Col(table.id, 2), Col(table.id, 3)
+    busiest = Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=at, function=COUNT, grain=GRAIN_HOUR)
+    # hours 5 6 9 16 17 20 23 - - 0 9: the 9 o'clock hour holds Cy's and Kim's lines; Jo's midnight averages 10
+    assert _answer(busiest, tables) == ((9, 2),)
+    assert _answer(Rank(ENTITY_GROUP, t, HIGHEST, (), score, key=at, function=AVG, grain=GRAIN_HOUR), tables) == ((0, 10.0),)
+    assert _answer(Rank(ENTITY_GROUP, t, LOWEST, (), score, key=at, function=SUM, grain=GRAIN_HOUR), tables) == ((5, 1.0),)
+    each = Breakdown(COUNT, None, t, (at,), grain=GRAIN_HOUR)
+    assert _answer(each, tables) == ((0, 1), (5, 1), (6, 1), (9, 2), (16, 1), (17, 1), (20, 1), (23, 1)), "the hours in order; Hal's blank and Ida's day alone in none"
+    assert _answer(Breakdown(SUM, score, t, (at,), (Compare(score, GT, 2.0),), grain=GRAIN_HOUR), tables) == ((0, 10.0), (9, 14.0), (16, 4.0), (17, 5.0), (20, 6.0), (23, 7.0))
+    assert read_as(busiest, catalog) == 'the hour of the day of Submitted At with the most lines on "Sheet1"'
+    assert read_as(each, catalog) == 'the number of lines for each hour of the day of Submitted At on "Sheet1"'
+    assert answer_type_of(busiest, catalog.column_kind) == A_NUMBER and formula(busiest, tables) == "=NA()" == formula(each, tables), "stated by its read-as and cells, as a day of the week is"
+    assert coordinates(busiest, catalog.column_kind) == ("form:rank", "answer_type:number", f"table:{t}", "entity:group", "direction:highest", "aggregate:count", f"key:{t}.1", "grain:hour", f"conditions:{t}=0")
+    assert compress(cells_used(busiest, tables, _answer(busiest, tables))) == ("'Sheet1'!B4", "'Sheet1'!B12"), "the key cells of the 9 o'clock hour's lines"
+    # contrast: the same column's day of the week reads its days, Ida's too: Saturday the 7th, Sunday the 8th, Monday the
+    # 9th and Wednesday the 11th hold two lines each, tied
+    assert _answer(Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=at, function=COUNT, grain=GRAIN_WEEKDAY), tables) == (("Monday", 2), ("Wednesday", 2), ("Saturday", 2), ("Sunday", 2))
+    # the decoder: the kinds list builds the hours as the groups where the kinds call reads them; nothing else does
+    hourly = lambda programs: [held for held in programs if getattr(held, "grain", None) == GRAIN_HOUR]     # noqa: E731
+    for program in (busiest, each, Rank(ENTITY_GROUP, t, HIGHEST, (), score, key=at, function=AVG, grain=GRAIN_HOUR)):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        assert not hourly(_listed(catalog, program, late=False)) and not hourly(_listed(catalog, program, kinds=False)), "a form of the kinds list"
+        assert not hourly(_listed(catalog, program, without=SLOT_GRAIN)), "no grain read, no hours as the groups"
+    # a column of bare days has no hours: the grain read builds no group of it
+    by_day = Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=joined, function=COUNT, grain=GRAIN_HOUR)
+    listed = _listed(catalog, by_day)
+    assert by_day not in listed and hourly(listed) and all((held.key if isinstance(held, Rank) else held.keys[0]) == at for held in hourly(listed)), "the column of times alone"
+# ----------------------------------------------- the kinds: two parts of one column, and a list by its number of items
+POSTINGS = [["Job title", "Languages", "Notes", "Openings"],
+            ["Senior Analyst", "['en', 'es', 'fr']", "associate track", 10],
+            ["Associate Analyst", "['en']", "remote", 20],
+            ["Analyst and Associate lead", "['es', 'en']", "associate track", 30],
+            ["Associate", "[]", "remote", 40],
+            ["Clerk", "['fr']", "analyst support", 50],
+            ["", "['en', 'fr']", "remote", 60],
+            ["Data analyst, associate level", "", "on site", 70],
+            ["Engineer", "['es']", "on site", 80]]
+
+
+def _postings():
+    catalog, table, tables = _setup(POSTINGS)
+    return catalog, table, tables, lambda at: Col(table.id, at)
+
+
+def _boths(programs) -> list:
+    return [condition for program in programs for condition in conditions_of(program) if isinstance(condition, Both)]
+
+
+def test_a_part_at_an_end_of_a_text_is_tested_at_that_end_in_a_sheet():
+    """2026-12-24: the array of kept lines a sheet filters by (a breakdown's GROUPBY, an either's SUMPRODUCT) searched a
+    text part anywhere in the cell, whatever end the query held it to: the titles beginning with "a" or ending with "t"
+    were 4 in the answer and 5 in the sheet (SEARCH("a") also keeps "Data analyst, associate level"), and inside both
+    parts, or negated, such a part had no test and the sheet showed =NA() (output._filter_array). A part held to the
+    start is tested on the cell's first letters (LEFT), to the end on its last (RIGHT), compared with the part as the
+    query compares it, case aside. Contrast: a part anywhere is SEARCH and its negation ISERROR(SEARCH), as before.
+    Negative: the answers, the read-as lines and a count's COUNTIFS criteria ("a*", "*t") do not change."""
+    catalog, table, tables, col = _postings()
+    t, title, notes = table.id, col(0), col(2)
+    begins, ends = Contains(title, "a", STARTS), Contains(title, "t", ENDS)
+    either = Agg(COUNT, None, t, (Either(begins, ends),))
+    assert _answer(either, tables) == ((4,),), "Senior Analyst, Associate Analyst, Analyst and Associate lead, Associate"
+    assert formula(either, tables) == """=SUMPRODUCT(--((((LEFT('Sheet1'!A2:A9,1)="a")+(RIGHT('Sheet1'!A2:A9,1)="t"))>0)))""", formula(either, tables)
+    by_notes = Breakdown(COUNT, None, t, (notes,), (begins,))
+    assert sorted(_answer(by_notes, tables)) == [("associate track", 1), ("remote", 2)], _answer(by_notes, tables)
+    assert formula(by_notes, tables) == """=GROUPBY('Sheet1'!C2:C9,'Sheet1'!C2:C9,COUNTA,0,0,,(LEFT('Sheet1'!A2:A9,1)="a"))""", formula(by_notes, tables)
+    not_begins = Breakdown(COUNT, None, t, (notes,), (Contains(title, "a", STARTS, negated=True),))
+    assert sorted(_answer(not_begins, tables)) == [("analyst support", 1), ("associate track", 1), ("on site", 2)], "Senior Analyst, Clerk, the two on site; the blank title is in neither"
+    assert formula(not_begins, tables) == """=GROUPBY('Sheet1'!C2:C9,'Sheet1'!C2:C9,COUNTA,0,0,,((LEFT('Sheet1'!A2:A9,1)<>"a")*('Sheet1'!A2:A9<>"")))""", formula(not_begins, tables)
+    # contrast: a part anywhere, and its negation, are searched as before
+    assert formula(Breakdown(COUNT, None, t, (notes,), (Contains(title, "analyst"),)), tables) == """=GROUPBY('Sheet1'!C2:C9,'Sheet1'!C2:C9,COUNTA,0,0,,ISNUMBER(SEARCH("analyst",'Sheet1'!A2:A9)))"""
+    assert formula(Breakdown(COUNT, None, t, (notes,), (Contains(title, "analyst", negated=True),)), tables) == (
+        """=GROUPBY('Sheet1'!C2:C9,'Sheet1'!C2:C9,COUNTA,0,0,,(ISERROR(SEARCH("analyst",'Sheet1'!A2:A9))*('Sheet1'!A2:A9<>"")))""")
+    # negative: the read-as and a count's criteria
+    assert read_as(either, catalog) == 'the number of lines on "Sheet1" where either Job title starts with "a" or Job title ends with "t"'
+    assert formula(Agg(COUNT, None, t, (Both(begins, ends),)), tables) == """=COUNTIFS('Sheet1'!A2:A9,"a*",'Sheet1'!A2:A9,"*t")"""
+
+
+def test_one_text_or_one_list_holds_both_of_two_parts():
+    """"How many job postings have a job title containing both analyst and associate" counted the titles holding
+    "analyst", where 7 hold both; "how many songs mention both woman and world in the song" (1 does), "how many talks
+    list both en and es in available lang" (3,915) and "how many articles list both Vaccination and Immunization and
+    Politics and Government in keywords" (284) were read by one of the two as well (the generated sweep, 2026-12-23:
+    1 of 11 right). Two parts of one column are two conditions of one group, and no set of conditions takes two of a
+    group. Both is one condition of one column's two parts, a list's items being parts of its cell's text: counted,
+    totalled, averaged and listed as any condition is, beside others, both emitters alike, its formula one range under
+    two criteria. Contrast: either of the same two parts keeps more lines, and the same two parts on two columns are
+    two plain conditions. Negative: a part no cell holds, and a part the other always brings with it, make no pair;
+    the decoder builds a pair only where the kinds call reads one (both:and above zero)."""
+    from engine.program.index import index_of
+    from engine.program.names import SLOT_BOTH
+    catalog, table, tables, col = _postings()
+    t, title, langs, notes, openings = table.id, col(0), col(1), col(2), col(3)
+    assert table.list_columns == (1,) and table.character_columns == {0, 2}, (table.list_columns, table.character_columns)
+    analyst, associate, en, es = Contains(title, "analyst"), Contains(title, "associate"), Contains(langs, "en"), Contains(langs, "es")
+    both, items = Both(analyst, associate), Both(en, es)
+    counted = Agg(COUNT, None, t, (both,))
+    assert _answer(counted, tables) == ((3,),), "Associate Analyst, Analyst and Associate lead, and Data analyst, associate level"
+    assert _answer(Agg(COUNT, None, t, (analyst,)), tables) == ((4,),) and _answer(Agg(COUNT, None, t, (associate,)), tables) == ((4,),), "each part alone, as the question was answered"
+    assert _answer(Agg(SUM, openings, t, (both,)), tables) == ((120.0,),), "20, 30 and 70"
+    assert _answer(Show(t, (title,), (both,), listing=True), tables) == (("Associate Analyst",), ("Analyst and Associate lead",), ("Data analyst, associate level",))
+    assert _answer(Agg(COUNT, None, t, (both, Equals(notes, "remote"))), tables) == ((1,),), "of those, Associate Analyst alone is remote"
+    # a list's items are parts of its cell
+    assert _answer(Agg(COUNT, None, t, (items,)), tables) == ((2,),), "['en', 'es', 'fr'] and ['es', 'en']"
+    assert _answer(Agg(AVG, openings, t, (items,)), tables) == ((20.0,),), "10 and 30"
+    assert _answer(Agg(COUNT, None, t, (items, Compare(openings, GT, 10))), tables) == ((1,),)
+    # parts at the two ends of a text
+    ends = Both(Contains(title, "a", STARTS), Contains(title, "t", ENDS))
+    assert _answer(Agg(COUNT, None, t, (ends,)), tables) == ((1,),), "Associate Analyst begins with a and ends with t"
+    # the same profile, other readings: either of the two parts, and the two parts on two columns
+    assert _answer(Agg(COUNT, None, t, (Either(analyst, associate),)), tables) == ((5,),), "every title but Clerk, Engineer and the blank one"
+    assert _answer(Agg(COUNT, None, t, (Either(en, es),)), tables) == ((5,),), "every list but [], ['fr'] and the blank cell"
+    apart = Agg(COUNT, None, t, (analyst, Contains(notes, "associate")))
+    assert _answer(apart, tables) == ((2,),), "Senior Analyst and Analyst and Associate lead are on the associate track"
+    # what the answer says of itself
+    assert read_as(counted, catalog) == 'the number of lines on "Sheet1" where Job title holds "analyst" and holds "associate"'
+    assert read_as(Agg(COUNT, None, t, (items, Compare(openings, GT, 10))), catalog) == 'the number of lines on "Sheet1" where Languages holds "en" and holds "es" and Openings is above 10'
+    assert read_as(Agg(COUNT, None, t, (ends,)), catalog) == 'the number of lines on "Sheet1" where Job title starts with "a" and ends with "t"'
+    assert formula(counted, tables) == """=COUNTIFS('Sheet1'!A2:A9,"*analyst*",'Sheet1'!A2:A9,"*associate*")""", formula(counted, tables)
+    assert formula(Agg(SUM, openings, t, (both,)), tables) == """=SUMIFS('Sheet1'!D2:D9,'Sheet1'!A2:A9,"*analyst*",'Sheet1'!A2:A9,"*associate*")"""
+    assert formula(Agg(COUNT, None, t, (items,)), tables) == """=COUNTIFS('Sheet1'!B2:B9,"*en*",'Sheet1'!B2:B9,"*es*")"""
+    assert formula(Agg(COUNT, None, t, (ends,)), tables) == """=COUNTIFS('Sheet1'!A2:A9,"a*",'Sheet1'!A2:A9,"*t")"""
+    by_notes = formula(Breakdown(COUNT, None, t, (notes,), (both,)), tables)
+    assert by_notes == """=GROUPBY('Sheet1'!C2:C9,'Sheet1'!C2:C9,COUNTA,0,0,,(ISNUMBER(SEARCH("analyst",'Sheet1'!A2:A9))*ISNUMBER(SEARCH("associate",'Sheet1'!A2:A9))))""", by_notes
+    assert formula(Breakdown(COUNT, None, t, (notes,), (ends,)), tables) == (
+        """=GROUPBY('Sheet1'!C2:C9,'Sheet1'!C2:C9,COUNTA,0,0,,((LEFT('Sheet1'!A2:A9,1)="a")*(RIGHT('Sheet1'!A2:A9,1)="t")))"""), "a part at an end of the text, at that end"
+    assert compress(cells_used(Agg(SUM, openings, t, (both,)), tables, ())) == ("'Sheet1'!D3:D4", "'Sheet1'!D8")
+    assert coordinates(counted, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:count", f"filter:{t}.0", f"contains:{t}.0=analyst", f"contains:{t}.0=associate", "both:and",
+                                                         f"conditions:{t}=1"), "one condition of the one column"
+    assert tuple(condition_coordinates(items)) == (f"filter:{t}.1", f"contains:{t}.1=en", f"contains:{t}.1=es", "both:and")
+    for condition in (both, items, ends):
+        assert table.condition_mask(condition) == index_of(table).mask(condition) != 0
+    # the forms it refuses, and the programs that say a part twice
+    for refused, why in ((lambda: Both(associate, analyst), "two parts held stand in their folded order: one reading, one order"),
+                         (lambda: Both(analyst, Contains(title, "Analyst")), "one part twice"),
+                         (lambda: Both(analyst, en), "two columns' parts are two conditions"),
+                         (lambda: Both(Contains(title, "analyst", negated=True), associate), "the first part is held"),
+                         (lambda: Both(analyst, Equals(title, "clerk")), "a whole value is no part"),
+                         (lambda: Both(analyst, both), "a both is no part")):
+        assert _raises(refused), why
+    assert is_sound(counted) and is_sound(Agg(COUNT, None, t, (both, Equals(notes, "remote")))) and is_sound(Show(t, (title,), (both,), listing=True))
+    assert not is_sound(Agg(COUNT, None, t, (both, Contains(title, "senior")))), "a third part of the same column states a part beside the pair"
+    assert not is_sound(Agg(COUNT, None, t, (both, analyst))) and not is_sound(Agg(COUNT, None, t, (both, Either(Contains(title, "clerk"), Contains(title, "engineer")))))
+    # the decoder: built where the kinds call reads both of two parts, beside the other conditions a question states,
+    # and not otherwise
+    for program in (counted, Agg(SUM, openings, t, (both,)), Agg(AVG, openings, t, (items,)), Show(t, (title,), (both,), listing=True),
+                    Agg(COUNT, None, t, (both, Equals(notes, "remote"))), Agg(COUNT, None, t, (ends,))):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        assert not _boths(_listed(catalog, program, without=SLOT_BOTH)), read_as(program, catalog)
+        assert not _boths(_listed(catalog, program, kinds=False)) and not _boths(_listed(catalog, program, late=False)), "a form of the kinds list"
+    assert all(not found.second.negated for found in _boths(_listed(catalog, counted))), "both held is read: no part is left out"
+    assert Agg(COUNT, None, t, (Either(analyst, associate),)) not in _listed(catalog, counted), "nor is either of them enough"
+    # two parts on two columns are two plain conditions, whatever the kinds call reads
+    asked = {name: 1.0 for name in coordinates(apart, catalog.column_kind)}
+    asked[coordinate(SLOT_BOTH, "and")] = 1.0
+    listed = Decoder(catalog).enumerate(Reading(asked), k=50, late=True, kinds=True)[0]
+    assert apart in listed and not _boths(listed), [read_as(program, catalog) for program in listed[:4]]
+    # a part no cell holds makes no pair, nor a part every text holding the other holds too
+    assert not _boths(_listed(catalog, Agg(COUNT, None, t, (Both(analyst, Contains(title, "zebra")),))))
+    within = Both(analyst, Contains(title, "senior analyst"))
+    assert _answer(Agg(COUNT, None, t, (within,)), tables) == _answer(Agg(COUNT, None, t, (Contains(title, "senior analyst"),)), tables) == ((1,),)
+    assert not _boths(_listed(catalog, Agg(COUNT, None, t, (within,)))), "a text holding senior analyst holds analyst: the pair says no more than its longer part"
+
+
+def test_one_text_or_one_list_holds_one_part_and_not_another():
+    """"How many talks have en but not es among their available lang" (90 do) and "how many posts list test 1 without
+    test 2 in test" (420; served 0, with a warning): one part held and another not, of one column, was no condition,
+    the two being conditions of one group (the generated sweep, 2026-12-23: 1 of 6 right). Both with its second part
+    not held keeps the cells that hold the first and not the second; a blank cell holds no text and never passes; both
+    emitters alike; its formula the one range under "*a*" and "<>*b*", the first criterion keeping out the blank a
+    "<>" passes. Contrast: the part not held alone keeps every other text, and both parts held keeps the other lines.
+    The reading does not say which of the two is left out (its not is the whole condition's), so the decoder builds
+    both orders, only where the kinds call reads one without the other (both:without above zero), and the choice
+    reads which is meant."""
+    from engine.program.index import index_of
+    from engine.program.names import SLOT_BOTH
+    catalog, table, tables, col = _postings()
+    t, title, langs, notes, openings = table.id, col(0), col(1), col(2), col(3)
+    analyst, associate, en, es = Contains(title, "analyst"), Contains(title, "associate"), Contains(langs, "en"), Contains(langs, "es")
+    not_ = lambda part: Contains(part.column, part.text, part.anchor, negated=True)     # noqa: E731
+    without, other, listed_without = Both(analyst, not_(associate)), Both(associate, not_(analyst)), Both(en, not_(es))
+    counted = Agg(COUNT, None, t, (without,))
+    assert _answer(counted, tables) == ((1,),) and _answer(Show(t, (title,), (without,), listing=True), tables) == (("Senior Analyst",),)
+    assert _answer(Agg(COUNT, None, t, (other,)), tables) == ((1,),) and _answer(Show(t, (title,), (other,), listing=True), tables) == (("Associate",),)
+    assert _answer(Agg(COUNT, None, t, (listed_without,)), tables) == ((2,),), "['en'] and ['en', 'fr']"
+    assert _answer(Agg(SUM, openings, t, (listed_without,)), tables) == ((80.0,),), "20 and 60"
+    assert _answer(Agg(COUNT, None, t, (Both(es, not_(en)),)), tables) == ((1,),), "['es'] alone"
+    assert _answer(Agg(COUNT, None, t, (listed_without, Equals(notes, "remote"))), tables) == ((2,),)
+    assert _answer(Agg(COUNT, None, t, (Both(Contains(title, "a", STARTS), Contains(title, "t", ENDS, negated=True)),)), tables) == ((2,),), "Analyst and Associate lead, and Associate"
+    # the same profile, other readings: the part not held alone, the part held alone, and both held
+    assert _answer(Agg(COUNT, None, t, (not_(es),)), tables) == ((4,),), "every list without es, the empty one too; the blank cell is no text"
+    assert _answer(Agg(COUNT, None, t, (en,)), tables) == ((4,),) and _answer(Agg(COUNT, None, t, (Both(en, es),)), tables) == ((2,),)
+    # what the answer says of itself
+    assert read_as(counted, catalog) == 'the number of lines on "Sheet1" where Job title holds "analyst" and does not hold "associate"'
+    assert read_as(Agg(COUNT, None, t, (listed_without, Equals(notes, "remote"))), catalog) == \
+        'the number of lines on "Sheet1" where Languages holds "en" and does not hold "es" and Notes is "remote"'
+    assert formula(counted, tables) == """=COUNTIFS('Sheet1'!A2:A9,"*analyst*",'Sheet1'!A2:A9,"<>*associate*")""", formula(counted, tables)
+    assert formula(Agg(SUM, openings, t, (listed_without,)), tables) == """=SUMIFS('Sheet1'!D2:D9,'Sheet1'!B2:B9,"*en*",'Sheet1'!B2:B9,"<>*es*")"""
+    by_notes = formula(Breakdown(COUNT, None, t, (notes,), (listed_without,)), tables)
+    assert by_notes == ("""=GROUPBY('Sheet1'!C2:C9,'Sheet1'!C2:C9,COUNTA,0,0,,(ISNUMBER(SEARCH("en",'Sheet1'!B2:B9))"""
+                        """*(ISERROR(SEARCH("es",'Sheet1'!B2:B9))*('Sheet1'!B2:B9<>""))))"""), by_notes
+    assert coordinates(counted, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:count", f"filter:{t}.0", f"contains:{t}.0=analyst", "comparison:!=", f"contains:{t}.0=associate",
+                                                         "both:without", f"conditions:{t}=1"), "the part not held with the not the question states"
+    for condition in (without, other, listed_without):
+        assert table.condition_mask(condition) == index_of(table).mask(condition) != 0
+    assert is_sound(counted) and not is_sound(Agg(COUNT, None, t, (without, not_(Contains(title, "senior"))))), "a second condition on the pair's column"
+    assert _raises(lambda: Both(not_(analyst), not_(associate))), "two parts a text holds neither of is no pair"
+    # the decoder: both orders, alike in score, where the kinds call reads one part without the other
+    for program in (counted, Agg(SUM, openings, t, (listed_without,)), Show(t, (title,), (other,), listing=True), Agg(COUNT, None, t, (listed_without, Equals(notes, "remote")))):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        assert not _boths(_listed(catalog, program, without=SLOT_BOTH)), read_as(program, catalog)
+        assert not _boths(_listed(catalog, program, kinds=False)) and not _boths(_listed(catalog, program, late=False)), "a form of the kinds list"
+    decoded = Decoder(catalog).decode(Reading({name: 1.0 for name in coordinates(counted, catalog.column_kind)}), k=50, late=True, kinds=True).programs
+    scores = {scored.program: scored.score for scored in decoded}
+    assert scores[counted] == scores[Agg(COUNT, None, t, (other,))] == decoded[0].score, "which part is left out is the choice's to read"
+    assert all(found.second.negated for found in _boths(_listed(catalog, counted))), "one without the other is read: no pair of two held parts"
+    # a part every text holding the other holds too is never the one left out of it; the other way round is a reading
+    longer, shorter = Contains(title, "senior analyst"), analyst
+    built = _boths(_listed(catalog, Agg(COUNT, None, t, (Both(shorter, not_(longer)),))))
+    assert Both(shorter, not_(longer)) in built and Both(longer, not_(shorter)) not in built
+    assert _answer(Agg(COUNT, None, t, (Both(shorter, not_(longer)),)), tables) == ((3,),), "the analysts who are not senior analysts"
+
+
+def test_a_list_is_measured_by_how_many_items_it_holds():
+    """"How many talks have more than one item in available lang" (3,981 do) and "how many articles list more than one
+    keywords" (39,908): no list was read by its number of items against a stated number (the generated sweep,
+    2026-12-23: 1 of 5 right). The length question's units are a text's characters and words, a list has no
+    characters, and the decoder read a length of the text columns alone. A list's number of items is the number Words
+    counts of a list column: compared with a stated number (CompareLength) where the kinds call reads the question as
+    counting a list's items (length:words above zero, the list question's reading), of the list columns the reading
+    names. Contrast: the same number against a number column, and a text's characters, read as before. Negative: a
+    list has no characters, a blank cell no items, and a reading of characters alone reads no list."""
+    from engine.program.names import LE, SLOT_COMPARISON, SLOT_LENGTH
+    catalog, table, tables, col = _postings()
+    t, title, langs, openings = table.id, col(0), col(1), col(3)
+    assert table.words(1) == [3.0, 1.0, 2.0, 0.0, 1.0, 2.0, None, 1.0], table.words(1)
+    size = Words(langs)
+    several, three = Agg(COUNT, None, t, (CompareLength(size, GT, 1.0),)), Agg(COUNT, None, t, (CompareLength(size, GE, 3.0),))
+    assert _answer(several, tables) == ((3,),), "['en', 'es', 'fr'], ['es', 'en'] and ['en', 'fr']"
+    assert _answer(three, tables) == ((1,),) and _answer(Agg(COUNT, None, t, (CompareLength(size, LE, 1.0),)), tables) == ((4,),), "one item three times, and none once; the blank cell is no list"
+    assert _answer(Show(t, (title,), (CompareLength(size, GT, 1.0),), listing=True), tables) == (("Senior Analyst",), ("Analyst and Associate lead",)), "the third such line has no title"
+    assert _answer(Agg(SUM, openings, t, (CompareLength(size, EQ, 1.0),)), tables) == ((150.0,),), "20, 50 and 80"
+    # the same profile, another reading: the number against a number column
+    assert _answer(Agg(COUNT, None, t, (Compare(openings, GT, 1.0),)), tables) == ((8,),)
+    assert read_as(several, catalog) == 'the number of lines on "Sheet1" where the number of items of Languages is above 1'
+    assert read_as(three, catalog) == 'the number of lines on "Sheet1" where the number of items of Languages is at least 3'
+    assert coordinates(several, catalog.column_kind) == ("form:agg", "answer_type:count", f"table:{t}", "aggregate:count", f"filter:{t}.1", "comparison:>", "number:1", "length:words", f"conditions:{t}=1")
+    # the decoder: built where the kinds call reads a count of a list's items, under the comparison the reading names
+    sized = lambda programs: {(condition.column, condition.measure.characters, condition.op) for listed in programs for condition in conditions_of(listed) if isinstance(condition, CompareLength)}     # noqa: E731
+    for program in (several, three, Show(t, (title,), (CompareLength(size, GT, 1.0),), listing=True), Agg(SUM, openings, t, (CompareLength(size, EQ, 1.0),))):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        assert not sized(_listed(catalog, program, without=SLOT_LENGTH)), read_as(program, catalog)
+        assert not sized(_listed(catalog, program, kinds=False)) and not sized(_listed(catalog, program, late=False)), "a form of the kinds list"
+    assert sized(_listed(catalog, several)) == {(langs, False, GT)}, "the list the reading names, by its items, under the comparison it names"
+    assert sized(_listed(catalog, Agg(COUNT, None, t, (CompareLength(size, EQ, 2.0),)), without=SLOT_COMPARISON)) == {(langs, False, EQ)}, "a number of items stated with no comparison is that number"
+    # a reading of characters reads no list, and a text's characters are read as before
+    by_characters = {name: 1.0 for name in coordinates(several, catalog.column_kind) if slot_of(name) != SLOT_LENGTH}
+    by_characters[coordinate(SLOT_LENGTH, "characters")] = 1.0
+    assert not sized(Decoder(catalog).enumerate(Reading(by_characters), k=50, late=True, kinds=True)[0]), "a list has no characters"
+    longer = Agg(COUNT, None, t, (CompareLength(Words(title, characters=True), GT, 9.0),))
+    assert _answer(longer, tables) == ((4,),), "Senior Analyst, Associate Analyst, Analyst and Associate lead, and Data analyst, associate level"
+    assert sized(_listed(catalog, longer)) == {(title, True, GT)} and 1 not in table.character_columns, "no list is measured by its characters"
+
+
+def test_a_list_with_no_item_is_read_beside_a_blank_cell():
+    """"How many articles have nothing in keywords" is the 5,951 cells written "[]", and "how many listings have an
+    empty amenities list" is 1: a cell written "[]" is a filled cell, so the blank condition such a question is read
+    as counted the cells left blank and none of these (the generated sweep, 2026-12-23: 2 of 4 right). Where the
+    reading reads a list column as blank, the kinds list also holds the lines whose list has no item, its number of
+    items being 0, beside the blank condition the earlier lists build; where it reads the column as filled, the lists
+    that list something. Contrast: the blank cells and the filled cells are counted as before. Negative: a list
+    column no cell of which is written empty, a column the reading does not name, and the earlier lists hold no such
+    form."""
+    catalog, table, tables, col = _postings()
+    t, title, langs = table.id, col(0), col(1)
+    size = Words(langs)
+    empty, blank = Agg(COUNT, None, t, (CompareLength(size, EQ, 0.0),)), Agg(COUNT, None, t, (IsBlank(langs),))
+    listing, filled = Agg(COUNT, None, t, (CompareLength(size, GT, 0.0),)), Agg(COUNT, None, t, (IsBlank(langs, True),))
+    assert _answer(empty, tables) == ((1,),) and _answer(Show(t, (title,), (CompareLength(size, EQ, 0.0),), listing=True), tables) == (("Associate",),)
+    assert _answer(blank, tables) == ((1,),) and _answer(Show(t, (title,), (IsBlank(langs),), listing=True), tables) == (("Data analyst, associate level",),), "the cell left blank is another line"
+    assert _answer(listing, tables) == ((6,),) and _answer(filled, tables) == ((7,),), "a filled cell may list nothing"
+    assert read_as(empty, catalog) == 'the number of lines on "Sheet1" where the number of items of Languages is equal to 0'
+    assert read_as(listing, catalog) == 'the number of lines on "Sheet1" where the number of items of Languages is above 0'
+    # the decoder: a reading of blank builds the empty list beside the blank cell, for the kinds list alone
+    sized = lambda programs: {(condition.column, condition.op, condition.number) for listed in programs for condition in conditions_of(listed) if isinstance(condition, CompareLength)}     # noqa: E731
+    kinds = _listed(catalog, blank)
+    assert blank in kinds and empty in kinds and sized(kinds) == {(langs, EQ, 0.0)}, sized(kinds)
+    assert blank in _listed(catalog, blank, kinds=False) and not sized(_listed(catalog, blank, kinds=False)) and not sized(_listed(catalog, blank, late=False))
+    kinds = _listed(catalog, filled)
+    assert filled in kinds and listing in kinds and sized(kinds) == {(langs, GT, 0.0)}, sized(kinds)
+    assert not sized(_listed(catalog, filled, kinds=False)) and not sized(_listed(catalog, filled, late=False))
+    # on the kinds list as it is assembled, the blank cell the late list read stays beside the empty list
+    reading = Reading({name: 1.0 for name in coordinates(blank, catalog.column_kind)})
+    decoder = Decoder(catalog)
+    assembled = decoder.decode_kinds(reading, decoder.decode(reading, k=50, late=True), k=50)
+    assert assembled is not None and {blank, empty} <= {scored.program for scored in assembled.programs}
+    # a column the reading does not name, and a column of lists none of which is written empty, build none
+    assert not sized(_listed(catalog, Agg(COUNT, None, t, (IsBlank(title),))))
+    tagged, tags, _ = _setup([["Tags", "Views"], *[[f"['t{at}', 'x']", at] for at in range(6)], ["", 9]])
+    assert tags.list_columns == (0,) and tags.words(0)[-1] is None
+    unlisted = Agg(COUNT, None, tags.id, (IsBlank(Col(tags.id, 0)),))
+    assert unlisted in _listed(tagged, unlisted) and not sized(_listed(tagged, unlisted)), "no cell lists nothing: the blank cell is the one reading"
+
+
+GAP_SEASONS = [["Season", "Tmin", "Site", "Rain"],
+               ["Winter", 1.0, "north", 4.0], ["Winter", 3.0, "south", 6.0], ["Winter", 2.0, "north", None],
+               ["Spring", 8.0, "north", 1.0], ["Spring", 12.0, "south", 3.0],
+               ["Summer", 18.0, "north", 0.0], ["Summer", 2.0, "south", 0.0],
+               ["Autumn", "n/a", "north", 5.0], ["Autumn", None, "south", 7.0],
+               ["", 30.0, "north", 9.0]]
+
+
+def test_the_highest_groups_figure_is_set_against_the_lowests():
+    """"What is the difference between the highest and the lowest average unit price across branch values" (Supermarket:
+    1.828171) was answered with the column's own highest less its lowest, 89.88, and "how far apart are the highest and
+    lowest average tmin among the season values" (Climate: 14.38727) with each season's average (the generated sweep over
+    DataBench's training tables, 2026-12-23: none of 13 right, each marked very likely wrong). One ranking of a key's
+    groups, its two ends' figures less or over each other (language.group_gap): the kept lines that hold a key, by group,
+    each group's lines counted or its numbers added or averaged, a group with no number in no part of it. Hand-checked
+    as pandas reads it (the lines holding both cells, grouped, the highest less the lowest), in the typed SQL and the dual
+    emitter, the read-as, the cells and the sheet's formula; on the kinds list alone where the kinds call reads it.
+    Contrast: groups tied at either end, one group, conditions keeping some lines. Negative: no line kept, or a lowest of
+    0 under a ratio, is no answer, and an ill-formed pair of ends is refused."""
+    from dataclasses import replace
+    from engine.program.language import group_gap
+    from engine.program.names import SLOT_GAP
+    catalog, table, tables = _setup(GAP_SEASONS, name="Climate")
+    t, season, tmin, site, rain = table.id, *(Col(table.id, at) for at in range(4))
+
+    def gap(function, measure, op=MINUS, where=(), key=season):
+        high = Rank(ENTITY_GROUP, t, HIGHEST, where, measure, key=key, function=function, figure=True)
+        return Calc(high, op, replace(high, direction=LOWEST))
+
+    # Winter's 1, 3 and 2; Spring's 8 and 12; Summer's 18 and 2; Autumn's "n/a" and blank, no number; the blank
+    # Season's 30, in no group. Averages 2, 10 and 10 (two groups tied highest), totals 6, 20 and 20, lines 3, 2, 2 and 2
+    average = gap(AVG, tmin)
+    assert _one(_answer(average, tables)) == 8.0 and _one(_answer(gap(AVG, tmin, OVER), tables)) == 5.0
+    assert _one(_answer(gap(SUM, tmin), tables)) == 14.0 and abs(_one(_answer(gap(SUM, tmin, OVER), tables)) - 20 / 6) < 1e-12
+    assert _one(_answer(gap(COUNT, None), tables)) == 1.0 and _one(_answer(gap(COUNT, None, OVER), tables)) == 1.5, "Autumn's lines are counted"
+    # the lines Site keeps north: Winter's 1 and 2, Spring's 8, Summer's 18, Autumn's text
+    north = (Equals(site, "north"),)
+    assert _one(_answer(gap(AVG, tmin, where=north), tables)) == 16.5 and _one(_answer(gap(SUM, tmin, where=north), tables)) == 15.0
+    assert _one(_answer(gap(COUNT, None, OVER, where=north), tables)) == 2.0
+    # one group is both ends: 0 apart, once itself
+    alone = (Compare(tmin, GT, 15.0),)
+    assert _one(_answer(gap(AVG, tmin, where=alone), tables)) == 0.0 and _one(_answer(gap(AVG, tmin, OVER, where=alone), tables)) == 1.0
+    # by another key: north's 1, 2, 8, 18 and 30, south's 3, 12 and 2
+    assert abs(_one(_answer(gap(AVG, tmin, key=site), tables)) - (59 / 5 - 17 / 3)) < 1e-12
+    # Rain: Winter's 4 and 6 (a blank beside them), Spring's 1 and 3, Summer's 0 and 0, Autumn's 5 and 7
+    assert _one(_answer(gap(AVG, rain), tables)) == 6.0 and _one(_answer(gap(SUM, rain), tables)) == 12.0
+    assert _answer(gap(AVG, rain, OVER), tables) == () and _answer(gap(SUM, rain, OVER), tables) == (), "a lowest of 0 divides nothing"
+    assert _answer(gap(AVG, tmin, where=(Compare(tmin, GT, 50.0),)), tables) == (), "no line kept: no group and no figure"
+    # what it fills, its type and its lines, each once
+    assert form_of(average) == CALC and answer_type_of(average, catalog.column_kind) == A_NUMBER == answer_type_of(gap(AVG, tmin, OVER), catalog.column_kind)
+    assert coordinates(average, catalog.column_kind) == ("form:calc", "answer_type:number", "gap:difference", "calc_op:-", f"table:{t}", "aggregate:avg",
+                                                         f"measure:{tmin.name}", f"key:{season.name}", f"conditions:{t}=0"), coordinates(average, catalog.column_kind)
+    assert conditions_of(gap(COUNT, None, OVER, where=north)) == north and "gap:ratio" in coordinates(gap(COUNT, None, OVER), catalog.column_kind)
+    assert read_as(average, catalog) == 'the highest average of Tmin for each Season on "Climate", minus the lowest', read_as(average, catalog)
+    counted = gap(COUNT, None, OVER, where=north)
+    assert read_as(counted, catalog) == 'the highest number of lines for each Season on "Climate" where Site is "north", over the lowest', read_as(counted, catalog)
+    # every group's figure decides both ends: each kept line's key cell, and its number where the figure reads one
+    assert cells_used(average, tables, ()) == tuple(f"'Climate'!{column}{row}" for row in range(2, 9) for column in "AB")
+    assert cells_used(counted, tables, ()) == tuple(f"'Climate'!A{row}" for row in (2, 4, 5, 7, 9))
+    # the sheet's figures over whole ranges, of the groups with lines that count; Tmin's "n/a" is a text a sheet's count of filled cells counts
+    assert formula(gap(AVG, rain), tables) == ("=LET(k,UNIQUE(FILTER('Climate'!A2:A11,'Climate'!A2:A11<>\"\")),n,COUNTIFS('Climate'!A2:A11,k,'Climate'!D2:D11,\"<>\"),"
+                                               "f,IF(n>0,AVERAGEIFS('Climate'!D2:D11,'Climate'!A2:A11,k),0),g,FILTER(f,n>0),MAX(g)-MIN(g))"), formula(gap(AVG, rain), tables)
+    assert formula(counted, tables) == ("=LET(k,UNIQUE(FILTER('Climate'!A2:A11,'Climate'!A2:A11<>\"\")),n,COUNTIFS('Climate'!A2:A11,k,'Climate'!C2:C11,\"north\"),"
+                                        "f,n,g,FILTER(f,n>0),MAX(g)/MIN(g))"), formula(counted, tables)
+    assert formula(average, tables) == "=NA()"
+    # ill-formed ends: the lowest first, ends of two keys, measures, figures or sets of lines, a sum of the two, the
+    # size of a gap that is never below 0, a highest of each group (the column's own), the groups themselves, by size
+    high, low = average.left, average.right
+    for refused in (lambda: Calc(low, MINUS, high), lambda: Calc(high, MINUS, replace(low, key=site)), lambda: Calc(high, MINUS, replace(low, measure=rain)),
+                    lambda: Calc(high, MINUS, replace(low, function=SUM)), lambda: Calc(high, MINUS, replace(low, where=north)), lambda: Calc(high, PLUS, low),
+                    lambda: Calc(high, MINUS, low, magnitude=True), lambda: gap(MAX, tmin), lambda: Calc(replace(high, figure=False), MINUS, replace(low, figure=False)),
+                    lambda: Calc(replace(high, by_size=True), MINUS, replace(low, by_size=True)), lambda: gap(AVG, tmin, key=Col(t, SECTION))):
+        assert _raises(refused), "refused"
+    for program in (average, gap(SUM, tmin, OVER), counted):
+        assert program in _listed(catalog, program), read_as(program, catalog)
+        assert program not in _listed(catalog, program, kinds=False) and program not in _listed(catalog, program, late=False)
+        assert not any(group_gap(listed) is not None for listed in _listed(catalog, program, without=SLOT_GAP)), "no gap read: none built"
+
+
 TESTS = [
     test_one_group_reading_two_figures_rest_on_counts_once,
     test_a_question_reads_its_conditions_once_not_at_each_of_its_frames,
@@ -4710,9 +7621,30 @@ TESTS = [
          test_a_stated_number_is_spent_once_across_two_tables,
          test_a_ten_of_two_digits_over_a_column_of_years_is_that_decade,
          test_a_year_the_column_does_not_hold_keeps_no_line,
-         test_the_earliest_and_latest_day_of_a_date_column_are_figures, test_a_share_of_lines_counts_both_sides, test_a_date_key_breaks_down_by_its_month, test_a_period_of_whole_years_tests_a_column_of_year_numbers, test_a_number_compares_with_the_line_a_value_names, test_lines_listed_before_or_after_the_line_a_value_names, test_a_rank_of_two_conditions_takes_no_line_before_or_after, test_the_decoder_breaks_down_only_when_the_reading_names_a_breakdown, test_times_read_as_numbers_in_the_sheet_and_the_question, test_a_number_compared_with_times_is_offered_in_their_seconds, test_an_ordinal_is_not_a_stated_number, test_zeros_alone_in_a_question_state_no_amount, test_words_alone_read_a_question, test_verifier_shape_and_type_evidence, test_printed_total_ties_only_under_its_exact_conditions, test_verifier_runs_the_top_programs_and_never_raises, test_a_code_python_reads_as_infinite_is_text_to_the_verifier, test_read_as_in_the_sheets_own_words,
+         test_the_earliest_and_latest_day_of_a_date_column_are_figures, test_the_days_between_a_date_columns_ends, test_a_date_columns_different_years_and_months_are_counted, test_a_date_columns_lines_in_its_latest_year_or_month, test_the_pairs_two_columns_make_are_counted_ranked_and_broken_down, test_a_percentile_of_a_number_column, test_the_correlation_of_two_number_columns, test_no_form_of_the_kinds_list_stands_on_an_earlier_list, test_a_share_of_lines_counts_both_sides, test_a_date_key_breaks_down_by_its_month, test_a_period_of_whole_years_tests_a_column_of_year_numbers, test_a_number_compares_with_the_line_a_value_names, test_lines_listed_before_or_after_the_line_a_value_names, test_a_rank_of_two_conditions_takes_no_line_before_or_after, test_the_decoder_breaks_down_only_when_the_reading_names_a_breakdown, test_times_read_as_numbers_in_the_sheet_and_the_question, test_a_number_compared_with_times_is_offered_in_their_seconds, test_an_ordinal_is_not_a_stated_number, test_zeros_alone_in_a_question_state_no_amount, test_words_alone_read_a_question, test_verifier_shape_and_type_evidence, test_printed_total_ties_only_under_its_exact_conditions, test_verifier_runs_the_top_programs_and_never_raises, test_a_code_python_reads_as_infinite_is_text_to_the_verifier, test_read_as_in_the_sheets_own_words,
     test_cells_are_the_exact_addresses_used, test_formula_a_user_can_check, test_explain_carries_the_named_contributions,
     test_a_conditions_number_is_one_exact_decimal_and_a_percent_as_the_sheet_writes_it,
+    test_groups_kept_by_a_figure_of_their_own_are_counted_and_listed, test_whether_any_or_no_group_is_kept_by_a_figure_of_its_own,
+    test_the_place_a_named_line_or_group_holds_in_a_ranking, test_a_text_that_does_not_hold_a_part, test_a_text_is_measured_by_its_length, test_a_short_texts_words_are_counted, test_a_share_of_the_lines_is_checked_against_a_stated_share, test_groups_are_kept_by_their_average_against_the_overall_average, test_a_column_is_compared_with_a_figure_of_its_own, test_a_change_is_stated_as_a_share_of_where_it_started, test_two_years_of_a_long_year_column_are_the_sides_of_a_contrast, test_a_texts_characters_are_counted_as_the_sheet_wrote_the_cell, test_a_groups_own_figure_is_averaged_over_the_groups, test_a_date_keys_months_or_years_are_the_groups_of_an_average, test_a_median_or_a_deviation_is_given_for_each_group,
+    test_a_date_key_groups_by_its_day_of_the_week, test_either_of_two_conditions_keeps_a_line,
+    test_a_figure_of_the_few_highest_or_lowest_numbers_of_a_column,
+    test_a_figure_of_the_few_lines_with_another_columns_highest_or_latest_values,
+    test_a_figure_of_two_number_columns_multiplied_line_by_line, test_one_columns_average_weighted_by_another,
+    test_a_column_of_days_writes_its_time_of_day, test_rows_are_kept_by_the_time_of_day, test_a_column_of_times_groups_by_the_hour_of_the_day,
+    test_one_text_or_one_list_holds_both_of_two_parts, test_one_text_or_one_list_holds_one_part_and_not_another,
+    test_a_list_is_measured_by_how_many_items_it_holds, test_a_list_with_no_item_is_read_beside_a_blank_cell,
+    test_a_bound_that_is_a_multiple_of_a_columns_own_figure,
+    test_a_bound_that_is_a_multiple_of_another_column_on_the_line, test_a_bound_that_is_standard_deviations_from_a_columns_average,
+    test_a_number_within_a_percent_of_its_columns_average,
+    test_the_days_between_two_date_columns_of_a_line, test_the_lines_kept_by_the_days_between_two_dates,
+    test_a_day_of_any_month_keeps_the_lines_dated_on_it,
+    test_the_highest_groups_figure_is_set_against_the_lowests,
+    test_a_part_at_an_end_of_a_text_is_tested_at_that_end_in_a_sheet,
+    test_the_sheets_own_columns_counted_and_the_column_holding_the_most_blank_cells,
+    test_a_place_asked_of_a_columns_own_number_counts_its_different_numbers,
+    test_a_check_does_not_read_its_number_twice,
+    test_two_groups_are_compared_by_a_figure_of_their_lines_not_by_their_first_lines,
+    test_a_yes_or_no_of_any_repeated_value_is_listed_beside_whether_every_value_is_its_own,
 ]
 
 # These load bge-m3's backbone (Option 2's stack): Option 1's image and the public CI's hermetic environment install no

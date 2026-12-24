@@ -1455,6 +1455,84 @@ def test_a_weekday_comparison_runs_in_both_programs():
     assert [tuple(row.values()) for row in result.rows] == [(1,)], result.rows     # 4 August 2026; 29 February 2024 is a Thursday
 
 
+def test_a_time_of_day_runs_in_both_programs():
+    # "How many respondents have a submitted at before 6 am" and "which hour of the day has the most respondents by
+    # submitted at" (the generated sweep over DataBench's training tables, 2026-12-23: 2 of 25 right): the store holds
+    # each line's hour of the day (engine/program/store.py hour_column) once a query reads it, so a part of the day is
+    # plain comparisons of that whole number and the hours as the groups a grouping by it, which both programs run with
+    # the operators they had. A cell that writes no time is NULL there: no comparison passes it and no group holds it.
+    from engine.deterministic import DeterministicAnalysis, ExecutionMode
+    from engine.prepared import SharedConnection
+    from engine.program.catalog import Catalog
+    from engine.program.execute import prepare, run
+    from engine.program.language import Agg, Breakdown, Col, Compare, InHours, Rank
+    from engine.program.lowering import to_plan
+    from engine.program.names import AVG, COUNT, ENTITY_GROUP, GRAIN_HOUR, HIGHEST, LT, SUM
+    from engine.program.store import RequestTables, hour_column
+    from engine.sheet import compile_workbook, workbook_from_json
+    from sqlalchemy.pool import StaticPool
+
+    rows = [["Name", "Submitted At", "Score"], ["Ann", "2023-01-07 05:59:00+00:00", 1.0], ["Bo", "2023-01-07 06:00:00+00:00", 2.0],
+            ["Cy", "2023-01-08 09:15:00+00:00", 3.0], ["Di", "2023-01-08 16:59:59+00:00", 4.0], ["Ed", "2023-01-09 17:00:00+00:00", 5.0],
+            ["Flo", "2023-01-09 20:00:00+00:00", 6.0], ["Hal", "", 8.0], ["Ida", "2023-01-11", 9.0], ["Kim", "2023-01-12 09:45:00+00:00", 11.0]]
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]})))
+    t, at, score = "t0", Col("t0", 1), Col("t0", 2)
+    forms = (     # the hours 5 6 9 16 17 20 - - 9: Hal's blank and Ida's day alone write no time
+        (Agg(COUNT, None, t, (InHours(at, end=6),)), [(1,)]),
+        (Agg(COUNT, None, t, (InHours(at, start=20),)), [(1,)]),
+        (Agg(SUM, score, t, (InHours(at, start=9, end=17), Compare(score, LT, 10.0))), [(7.0,)]),     # Cy's 3 and Di's 4; Kim's 11 above 10
+        (Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=at, function=COUNT, grain=GRAIN_HOUR), [(9, 2)]),
+        (Rank(ENTITY_GROUP, t, HIGHEST, (), score, key=at, function=AVG, grain=GRAIN_HOUR), [(9, 7.0)]),     # Cy's 3 and Kim's 11; Flo's 6 at 20:00
+        (Breakdown(COUNT, None, t, (at,), grain=GRAIN_HOUR), [(5, 1), (6, 1), (9, 2), (16, 1), (17, 1), (20, 1)]),
+    )
+    for program, expected in forms:
+        tables = RequestTables(catalog)
+        prepare(program, tables)
+        plan = to_plan(program, catalog)
+        assert hour_column(1) in {column.name for table in plan.tables for column in table.columns}, program
+        shared = SharedConnection(tables.connection)
+        engine = create_engine("sqlite+pysqlite://", creator=lambda shared=shared: shared, poolclass=StaticPool)
+        result = DeterministicAnalysis(plan, conversation_schema="main", dataset_version="sheet").run(engine, mode=ExecutionMode.VERIFY, estimated_rows=len(rows))
+        assert result.mode.value == "verify", program     # both programs ran, every stage compared
+        assert [tuple(float(value) if isinstance(value, (str, Decimal)) else value for value in row.values()) for row in result.rows] == expected, (program, result.rows)
+        assert [tuple(row) for row in run(program, tables).rows] == expected, program     # the typed query alike
+
+
+def test_a_day_of_the_month_comparison_runs_in_both_programs():
+    # "How many talks have a recorded date on day 15 of any month" (Ted: 229) was the count of the dates holding the
+    # letters "15", the year 2015 too (525; the generated sweep, 2026-12-23): the day of the month of each date, read
+    # from its ISO text by the SQL program (sql_ast.day_of_date_sql) and by the Python program (operators.DAY) alike;
+    # a time of day does not move it, and no date is on no day. Contrast: the month of the same dates is another
+    # condition. Negative: no 31st among them, no line.
+    from engine.sql_ast import BooleanExpr, DatePart
+
+    recorded = ColumnRef("talks", "recorded", SQLType.DATE)
+    schema = [{"table": "talks", "name": "title", "affinity": "TEXT", "values": ["a", "b", "c"]},
+              {"table": "talks", "name": "recorded", "affinity": "TEXT", "is_date": True, "values": ["2015-03-15", "2015-04-02", "2016-01-15 10:00:00"]}]
+    rows = ["CREATE TABLE conversation.talks (title TEXT, recorded DATE)",
+            "INSERT INTO conversation.talks VALUES ('a', '2015-03-15'), ('b', '2015-04-02'), ('c', '2016-01-15 10:00:00'), "
+            "('d', NULL), ('e', '2020-02-15'), ('f', '2015-12-01'), ('g', '2021-07-30')"]
+
+    def counted(where):
+        return SelectQuery((SelectItem(Aggregate("COUNT", Star()), "talks"),), "talks", where=where)
+
+    day = DatePart("day", recorded)
+    for name, query, expected in (
+            ("fifteenth", counted(Comparison(day, "=", Literal(15, SQLType.INTEGER))), [(3,)]),         # a, c at 10:00, e
+            ("first", counted(Comparison(day, "=", Literal(1, SQLType.INTEGER))), [(1,)]),              # f
+            ("thirty_first", counted(Comparison(day, "=", Literal(31, SQLType.INTEGER))), [(0,)]),
+            ("fifteenth_in_2015", counted(BooleanExpr("AND", (Comparison(day, "=", Literal(15, SQLType.INTEGER)),
+                                                              Comparison(DatePart("year", recorded), "=", Literal(2015, SQLType.INTEGER))))), [(1,)]),   # a
+            ("march", counted(Comparison(DatePart("month", recorded), "=", Literal(3, SQLType.INTEGER))), [(1,)])):
+        result = _execute_fixture(lower_select_query(name, query, schema, ()), rows, estimated_rows=7)
+        assert result.mode.value == "verify", (name, result.mode)       # both programs ran and agreed
+        assert [tuple(row.values()) for row in result.rows] == expected, (name, result.rows)
+    listed = SelectQuery((SelectItem(ColumnRef("talks", "title", SQLType.TEXT), "title"),), "talks",
+                         where=Comparison(day, "=", Literal(15, SQLType.INTEGER)), order_by=(OrderTerm(ColumnRef("talks", "title", SQLType.TEXT)),))
+    result = _execute_fixture(lower_select_query("listed", listed, schema, ()), rows, estimated_rows=7)
+    assert result.mode.value == "verify" and [tuple(row.values()) for row in result.rows] == [("a",), ("c",), ("e",)], result.rows
+
+
 def test_a_month_comparison_runs_in_both_programs():
     # "How many transfers were signed in August?" (2026-10-02): the month of each date, read from its
     # ISO text by the SQL program and from the date by the Python program.
@@ -1563,6 +1641,64 @@ def test_a_span_comparison_runs_in_both_programs():
         [(2,)], "where years from started to 2027-01-10 > 1")
 
 
+def test_the_days_between_two_date_columns_of_a_row_run_in_both_programs():
+    # "what is the average number of days between recorded date and published date" and "how many talks took more than
+    # 104 days from recorded date to published date" (the generated sweep, 2026-12-23: none of 6 right, each marked
+    # likely wrong): a row's days from one date column to another, a DateSpan of two columns until no date, the end's
+    # Julian day number less the start's from each date's ISO digits (sql_ast.day_number_sql, operators.SPAN), so the
+    # SQL program and the Python program agree and no engine's calendar decides; a time of day is dropped, as the day
+    # of each is read. A figure of the rows' spans reads them as a column of its own first; a condition holds a span
+    # against a stated number. A row with no day in either column has none, and an end before its start is below zero.
+    # Contrast: the other way round is the same days below zero. Negative: no row kept, no figure.
+    from engine.sql_ast import DateSpan
+
+    opened = ColumnRef("tickets", "opened", SQLType.DATE)
+    closed = ColumnRef("tickets", "closed", SQLType.DATE)
+    team = ColumnRef("tickets", "team", SQLType.TEXT)
+    schema = [{"table": "tickets", "name": "team", "affinity": "TEXT", "values": ["east", "west"]},
+              {"table": "tickets", "name": "opened", "affinity": "TEXT", "is_date": True, "values": ["2024-01-01", "2023-12-25 08:30:00", None]},
+              {"table": "tickets", "name": "closed", "affinity": "TEXT", "is_date": True, "values": ["2024-01-11", "2024-02-03", ""]}]
+    rows = ["CREATE TABLE conversation.tickets (team TEXT, opened DATE, closed DATE)",
+            "INSERT INTO conversation.tickets VALUES "
+            "('east', '2024-01-01', '2024-01-11'), "           # 10 days
+            "('west', '2024-02-27', '2024-03-02'), "           # 4: the leap day inside
+            "('east', '2024-05-05', ''), "                     # no closing day: none
+            "('west', NULL, '2024-06-01'), "                   # no opening day: none
+            "('east', '2024-07-10', '2024-07-10'), "           # 0: one day twice
+            "('west', '2024-09-20', '2024-09-15'), "           # -5: closed before it was opened
+            "('east', '2023-12-25 08:30:00', '2024-02-03')"]   # 40: across the new year, its time of day dropped
+    days, back = DateSpan(opened, closed, "day", None), DateSpan(closed, opened, "day", None)
+
+    def figure(function, span, where=None):
+        return SelectQuery((SelectItem(Aggregate(function, span), "value"),), "tickets", where=where)
+
+    by_team = SelectQuery((SelectItem(team, "team"), SelectItem(Aggregate("MAX", days), "longest")), "tickets", group_by=(team,), order_by=(OrderTerm(team),))
+    counted = lambda op, number, span=days: SelectQuery((SelectItem(Aggregate("COUNT", Star()), "value"),), "tickets", where=Comparison(span, op, Literal(number, SQLType.REAL)))  # noqa: E731
+    for name, query, expected in (
+            ("average", figure("AVG", days), [(Decimal("9.8"),)]),                 # 10 + 4 + 0 - 5 + 40 over five
+            ("total", figure("SUM", days), [(Decimal(49),)]),
+            ("longest", figure("MAX", days), [(Decimal(40),)]),
+            ("shortest", figure("MIN", days), [(Decimal(-5),)]),
+            ("back", figure("AVG", back), [(Decimal("-9.8"),)]),
+            ("east", figure("AVG", days, Comparison(team, "=", Literal("east"))), [(Decimal(50) / Decimal(3),)]),
+            ("north", figure("AVG", days, Comparison(team, "=", Literal("north"))), [(None,)]),
+            ("by_team", by_team, [("east", Decimal(40)), ("west", Decimal(4))]),
+            ("over_five", counted(">", 5.0), [(Decimal(2),)]),                    # 10 and 40
+            ("at_most_four", counted("<=", 4.0), [(Decimal(3),)]),                # 4, 0 and -5
+            ("same_day", counted("=", 0.0), [(Decimal(1),)]),
+            ("back_five", counted(">=", 5.0, back), [(Decimal(1),)])):            # the -5, the other way round
+        plan = lower_select_query(name, query, schema, ())
+        result = _execute_fixture(plan, rows, estimated_rows=7)
+        assert result.mode.value == "verify", (name, result.mode)       # both programs ran and agreed
+        served = [tuple(cell if cell is None or isinstance(cell, str) else Decimal(str(cell)) for cell in row.values()) for row in result.rows]
+        if name == "average":     # each row's days a column of their own first, the sheet a person reads before the figure
+            assert [view["op"] for view in result.record()["views"]] == ["convert", "group_agg"], result.record()["views"]
+        if name == "east":
+            assert abs(served[0][0] - expected[0][0]) < Decimal("1e-9"), (name, result.rows)
+            continue
+        assert served == expected, (name, result.rows)
+
+
 def test_a_total_by_month_groups_by_the_year_month_in_both_programs():
     # "total amount by month" was one ungrouped total (2026-10-02). The year-month of each date is the group key,
     # read from its ISO text by the SQL program and from the date by the Python program, and August 2025 and
@@ -1614,6 +1750,20 @@ def test_a_contained_text_runs_in_both_programs():
     # Contrast with the month label: LOWER is how the programs compare, not the condition, so the label omits it.
     labels = {view["logical_name"]: view["label"] for view in result.record()["views"]}
     assert labels["filtered"] == "where contestant_name LIKE '%al%'", labels
+    # "the contestants whose names do not contain 'Al'" (the generated sweep, 2026-12-23: a text that does not hold a
+    # part had no form): NOT LIKE in both programs; an empty value is neither like nor unlike the part (the operator
+    # below, and tests/test_program.py test_a_text_that_does_not_hold_a_part on a line with no text).
+    unlike = SelectQuery((SelectItem(name),), "contestants",
+                         where=Comparison(Lower(name), "NOT LIKE", Literal("%al%", SQLType.TEXT)),
+                         order_by=(OrderTerm(name, "ASC"),))
+    result = _execute_fixture(lower_select_query("not_contained", unlike, schema, ()), [
+        "CREATE TABLE conversation.contestants (contestant_name TEXT)",
+        "INSERT INTO conversation.contestants VALUES ('Alana'), ('Bob'), ('Kendall'), ('Sal_ly')",
+    ], estimated_rows=4)
+    assert result.mode.value == "verify"
+    assert [tuple(row.values()) for row in result.rows] == [("Bob",)], result.rows
+    from engine.deterministic.operators import NOT_LIKE
+    assert NOT_LIKE("bob", "%al%") is True and NOT_LIKE("sal_ly", "%al%") is False and NOT_LIKE(None, "%al%") is None
 
 
 def test_a_filter_on_a_scalar_subquery_reads_a_neighbouring_line_in_both_programs():
@@ -1651,6 +1801,701 @@ def test_a_filter_on_a_scalar_subquery_reads_a_neighbouring_line_in_both_program
                                schema, ())
     assert not any(isinstance(view, CrossView) for view in plain.views)
     assert [type(view).__name__ for view in plain.views][:2] == ["CombinedView", "FilteredView"]
+
+
+def test_a_query_over_groups_counts_lists_and_places_them_in_both_programs():
+    # "how many cities have more than one order", "which cities have more than one order", "where does Lyon rank among
+    # cities by number of orders": a second stage over a grouped query's rows (a derived table), which one statement
+    # over the lines cannot say and the lowering refused until 2026-12-23. The groups lower once; a filter comparing
+    # with a value of the same groups reads their stage.
+    from engine.deterministic.lower import UnsupportedDeterministicPlan
+    from engine.sql_ast import BooleanExpr, ScalarSubquery, SubquerySource
+
+    city = ColumnRef("orders", "city", SQLType.TEXT)
+    amount = ColumnRef("orders", "amount", SQLType.INTEGER)
+    schema = [{"table": "orders", "name": "city", "affinity": "TEXT", "values": ["Paris", "Lyon", "Nice"]},
+              {"table": "orders", "name": "amount", "affinity": "INTEGER", "values": [10, 20, 5]}]
+    statements = [
+        "CREATE TABLE conversation.orders (city TEXT, amount INTEGER)",
+        "INSERT INTO conversation.orders VALUES ('Paris', 10), ('Lyon', 20), ('Paris', 5), ('Nice', 7), ('Lyon', 1), "
+        "('Paris', 2), ('Rome', 40), (NULL, 3)",
+    ]
+    counted = SelectQuery((SelectItem(city, "city"), SelectItem(Aggregate("COUNT", Star()), "figure")), "orders",
+                          where=Comparison(city, "IS NOT", Literal(None)), group_by=(city,))
+    summed = replace(counted, select=(SelectItem(city, "city"), SelectItem(Aggregate("SUM", amount), "figure")))
+    key = ColumnRef("groups", "city", SQLType.TEXT)
+    figure = ColumnRef("groups", "figure", SQLType.INTEGER)
+
+    def kept(inner, operator, number):
+        return SelectQuery((SelectItem(Aggregate("COUNT", Star()), "value"),), SubquerySource(inner, "groups"),
+                           where=Comparison(figure, operator, Literal(number)))
+
+    def listed(inner, operator, number):
+        return SelectQuery((SelectItem(key, "city"),), SubquerySource(inner, "groups"),
+                           where=Comparison(figure, operator, Literal(number)),
+                           order_by=(OrderTerm(figure, "DESC"), OrderTerm(key, "ASC")))
+
+    def place(inner, named, operator=">"):
+        other = ColumnRef("named", "city", SQLType.TEXT)
+        anchor = SelectQuery((SelectItem(ColumnRef("named", "figure", SQLType.INTEGER), "value"),),
+                             SubquerySource(inner, "named"), where=Comparison(other, "=", Literal(named)))
+        return SelectQuery((SelectItem(Aggregate("COUNT", Star()), "value"),), SubquerySource(inner, "groups"),
+                           where=BooleanExpr("OR", (Comparison(figure, operator, ScalarSubquery(anchor)),
+                                                    Comparison(key, "=", Literal(named)))))
+
+    for name, query, expected in (
+            ("repeated", kept(counted, ">", 1), [(2,)]),                 # Paris 3, Lyon 2; Nice and Rome once
+            ("single", kept(counted, "=", 1), [(2,)]),                   # same profile, the other comparison
+            ("none_kept", kept(counted, ">", 9), [(0,)]),                # no group passes: a count of none
+            ("summed", kept(summed, ">=", 20), [(2,)]),                  # totals: Rome 40, Lyon 21; Paris 17, Nice 7
+            ("listing", listed(counted, ">", 1), [("Paris",), ("Lyon",)]),            # the largest first
+            ("listing_by_total", listed(summed, ">", 10), [("Rome",), ("Lyon",), ("Paris",)]),
+            ("place_top", place(counted, "Paris"), [(1,)]),
+            ("place_second", place(counted, "Lyon"), [(2,)]),
+            ("place_tied", place(counted, "Rome"), [(3,)]),              # Nice and Rome tie third: two above, itself
+            ("place_by_total", place(summed, "Paris"), [(3,)]),          # Rome 40, Lyon 21, then Paris 17
+            ("place_from_below", place(summed, "Paris", "<"), [(2,)]),   # Nice 7, then Paris 17
+            ("place_of_none", place(counted, "Oslo"), [(0,)])):          # no such group: no value, no group kept
+        plan = lower_select_query(name, query, schema, ())
+        result = _execute_fixture(plan, statements, estimated_rows=8)
+        assert result.mode.value == "verify", (name, result.mode)       # both programs ran and agreed
+        assert [tuple(row.values()) for row in result.rows] == expected, (name, result.rows)
+    # The groups are one stage, read by the filter's own value too: one reduction of the lines, not two.
+    plan = lower_select_query("place_once", place(counted, "Lyon"), schema, ())
+    assert sum(1 for view in plan.views if isinstance(view, CombinedView)) == 1, [view.name for view in plan.views]
+    # Contrast: a query over the lines themselves lowers as before, with no stage named for groups.
+    plain = lower_select_query("plain", replace(counted, where=None), schema, ())
+    assert not any("_groups_" in view.name for view in plain.views)
+    # Negative: a derived table that is no grouped query, and an outer query that groups again, stay refused.
+    for bad in (SelectQuery((SelectItem(Aggregate("COUNT", Star()), "value"),),
+                            SubquerySource(SelectQuery((SelectItem(city, "city"),), "orders"), "groups")),
+                replace(kept(counted, ">", 1), select=(SelectItem(key, "city"), SelectItem(Aggregate("COUNT", Star()), "n")), group_by=(key,))):
+        try:
+            lower_select_query("refused", bad, schema, ())
+        except UnsupportedDeterministicPlan:
+            pass
+        else:
+            raise AssertionError("an unsupported query over a derived table lowered")
+
+
+def test_a_count_of_a_date_columns_different_years_runs_in_both_programs():
+    # "how many different years does the order date cover" (the generated sweep, 2026-12-23: answered with a figure for
+    # each year): COUNT(DISTINCT year of the date), which the lowering refused ("only a scalar COUNT(DISTINCT column)").
+    # The period is a column of its own first (a calculated stage), then its different values are counted, in both
+    # programs; a missing date is in no year. Contrast: the different year-months, and the column's own different
+    # values as before, with no calculated stage. Negative: a distinct count of any other expression, a grouped one and
+    # a distinct total stay refused.
+    from engine.deterministic.lower import UnsupportedDeterministicPlan
+    from engine.sql_ast import DatePart
+
+    day = ColumnRef("orders", "day", SQLType.DATE)
+    amount = ColumnRef("orders", "amount", SQLType.INTEGER)
+    city = ColumnRef("orders", "city", SQLType.TEXT)
+    schema = [{"table": "orders", "name": "city", "affinity": "TEXT", "values": ["Paris", "Lyon", "Nice"]},
+              {"table": "orders", "name": "day", "affinity": "TEXT", "is_date": True, "values": ["2024-12-05", "2025-03-20", "2025-12-27"]},
+              {"table": "orders", "name": "amount", "affinity": "INTEGER", "values": [10, 20, 5]}]
+    statements = ["CREATE TABLE conversation.orders (city TEXT, day DATE, amount INTEGER)",
+                  "INSERT INTO conversation.orders VALUES ('Paris', '2024-12-05', 10), ('Lyon', '2025-03-20', 20), ('Paris', '2025-12-27', 5), "
+                  "('Lyon', '2025-03-02', 7), ('Lyon', '2023-01-01', 1), ('Nice', NULL, 3), ('Nice', '2025-03-20', 3)"]
+
+    def counted(operand, where=None):
+        return SelectQuery((SelectItem(Aggregate("COUNT", operand, distinct=True), "value"),), "orders", where=where)
+
+    for name, query, expected, calculated in (
+            ("years", counted(DatePart("year", day)), [(3,)], True),                                             # 2023, 2024, 2025
+            ("months", counted(DatePart("year_month", day)), [(4,)], True),                                      # 2025-03 three times
+            ("lyon_years", counted(DatePart("year", day), Comparison(city, "=", Literal("Lyon"))), [(2,)], True),
+            ("no_years", counted(DatePart("year", day), Comparison(city, "=", Literal("Oslo"))), [(0,)], True),
+            ("days", counted(day), [(5,)], False)):                                                              # the column's own values, as before
+        plan = lower_select_query(name, query, schema, ())
+        assert any(isinstance(view, CalculatedView) for view in plan.views) == calculated, (name, [view.name for view in plan.views])
+        result = _execute_fixture(plan, statements, estimated_rows=7)
+        assert result.mode.value == "verify", (name, result.mode)       # both programs ran and agreed
+        assert [tuple(row.values()) for row in result.rows] == expected, (name, result.rows)
+    for bad in (counted(BinaryExpr(amount, "+", amount)), counted(DatePart("year", BinaryExpr(amount, "+", amount))),
+                SelectQuery((SelectItem(city, "city"), SelectItem(Aggregate("COUNT", DatePart("year", day), distinct=True), "value")), "orders", group_by=(city,)),
+                SelectQuery((SelectItem(Aggregate("SUM", DatePart("year", day), distinct=True), "value"),), "orders")):
+        try:
+            lower_select_query("refused", bad, schema, ())
+        except (UnsupportedDeterministicPlan, TypeError, ValueError):
+            continue
+        raise AssertionError("a distinct count the lowering does not carry lowered")
+
+
+def test_the_pairs_two_keys_make_are_counted_and_ranked_in_both_programs():
+    # "how many different combinations of sex and chest pain type are there", "which pair of sex and chest pain type
+    # has the most patients" (the generated sweep, 2026-12-23): the groups two keys make, a line with either missing in
+    # none, as a derived table whose lines are counted; and the same groups ordered by their figure, every tied top
+    # pair kept or a stated number of them, a tie then broken by the two keys. Contrast: one key's groups counted.
+    # Negative: a derived table that is no grouped query stays refused.
+    from engine.deterministic.lower import UnsupportedDeterministicPlan
+    from engine.sql_ast import SubquerySource, and_predicates, validate_query
+
+    sex = ColumnRef("patients", "sex", SQLType.TEXT)
+    pain = ColumnRef("patients", "pain", SQLType.TEXT)
+    age = ColumnRef("patients", "age", SQLType.INTEGER)
+    schema = [{"table": "patients", "name": "sex", "affinity": "TEXT", "values": ["m", "f"]},
+              {"table": "patients", "name": "pain", "affinity": "TEXT", "values": ["asy", "nap", "ata"]},
+              {"table": "patients", "name": "age", "affinity": "INTEGER", "values": [40, 50]}]
+    statements = ["CREATE TABLE conversation.patients (sex TEXT, pain TEXT, age INTEGER)",
+                  "INSERT INTO conversation.patients VALUES ('m', 'asy', 40), ('m', 'asy', 50), ('f', 'asy', 60), ('f', 'nap', 30), ('m', 'nap', 45), "
+                  "('m', NULL, 33), (NULL, 'ata', 61), ('f', 'nap', 52), ('m', 'asy', 47)"]
+    held = and_predicates((Comparison(sex, "IS NOT", Literal(None)), Comparison(pain, "IS NOT", Literal(None))))
+    lines = Aggregate("COUNT", Star())
+
+    def groups(keys, where=held):
+        select = tuple(SelectItem(key, name) for key, name in zip(keys, ("key", "key_2"))) + (SelectItem(lines, "figure"),)
+        return SelectQuery(select, "patients", where=where, group_by=keys)
+
+    def top(direction, limit=1, with_ties=True, broken=()):
+        select = (SelectItem(sex, "key"), SelectItem(pain, "key_2"), SelectItem(lines, "value"))
+        return SelectQuery(select, "patients", where=held, group_by=(sex, pain), order_by=(OrderTerm(lines, direction), *broken), limit=limit, with_ties=with_ties)
+
+    counted = SelectQuery((SelectItem(lines, "value"),), SubquerySource(groups((sex, pain)), "groups"))
+    young = SelectQuery((SelectItem(lines, "value"),), SubquerySource(groups((sex, pain), and_predicates((held, Comparison(age, "<", Literal(45))))), "groups"))
+    one_key = SelectQuery((SelectItem(lines, "value"),), SubquerySource(groups((pain,), Comparison(pain, "IS NOT", Literal(None))), "groups"))
+    two = top("DESC", limit=2, with_ties=False, broken=(OrderTerm(sex), OrderTerm(pain)))
+    for name, query, expected in (
+            ("pairs_counted", counted, [(4,)]),                                     # m and f with asy and nap
+            ("young_pairs", young, [(2,)]),                                         # (m, asy) and (f, nap); the line with no pain in none
+            ("one_key", one_key, [(3,)]),                                           # asy, nap and ata
+            ("top_pair", top("DESC"), [("m", "asy", 3)]),
+            ("fewest_pairs", top("ASC"), [("f", "asy", 1), ("m", "nap", 1)]),     # both tied pairs
+            ("two_pairs", two, [("m", "asy", 3), ("f", "nap", 2)])):
+        validate_query(query)
+        plan = lower_select_query(name, query, schema, ())
+        result = _execute_fixture(plan, statements, estimated_rows=9)
+        assert result.mode.value == "verify", (name, result.mode)       # both programs ran and agreed
+        assert sorted(tuple(row.values()) for row in result.rows) == sorted(expected), (name, result.rows)
+        if name == "two_pairs":     # the order stated: the figure, then the keys
+            assert [tuple(row.values()) for row in result.rows] == expected, result.rows
+    listing = SelectQuery((SelectItem(sex, "key"),), "patients", where=held)
+    try:
+        lower_select_query("no_groups", SelectQuery((SelectItem(lines, "value"),), SubquerySource(listing, "groups")), schema, ())
+    except UnsupportedDeterministicPlan:
+        return
+    raise AssertionError("a derived table of plain lines was lowered")
+
+
+def test_a_bound_that_is_a_multiple_or_standard_deviations_of_a_figure_runs_in_both_programs():
+    # "how many passengers have an age more than twice the average", "how many patients have an age of at least half
+    # the highest age", "for how many passengers is the age at least double the fare", "how many patients have an age
+    # more than two standard deviations above the average" (the generated sweep, 2026-12-23: 1 of 20 right): a filter
+    # against a number times a scalar subquery's figure, against a number times another column on the line, and
+    # against one scalar subquery's average plus or minus a number times another's sample standard deviation, and
+    # between the average less and plus a share of it ("within 10% of the average"), as
+    # engine/program/lowering.py writes CompareOwn and CompareColumns with a factor or deviations. Each subquery lowers
+    # as its own branch crossed with the rows, and the bound is a typed arithmetic value both programs compute in
+    # Decimal, so they agree line by line. A line with no age, or no fare, passes no bound. Contrast: the figure itself
+    # keeps other lines.
+    from engine.sql_ast import BooleanExpr, ScalarSubquery
+    age = ColumnRef("people", "age", SQLType.INTEGER)
+    fare = ColumnRef("people", "fare", SQLType.REAL)
+    name = ColumnRef("people", "name", SQLType.TEXT)
+    schema = [{"table": "people", "name": "name", "affinity": "TEXT", "values": ["ann", "bob"]},
+              {"table": "people", "name": "age", "affinity": "INTEGER", "values": [30, 10, 40, 0, 20]},
+              {"table": "people", "name": "fare", "affinity": "REAL", "values": ["15", "5", "10", "0"]}]
+    # the ages 30 10 40 0 20: their average 20, their highest 40, their sample deviation the root of 250 (15.81)
+    statements = ["CREATE TABLE conversation.people (name TEXT, age INTEGER, fare NUMERIC)",
+                  "INSERT INTO conversation.people VALUES ('ann', 30, 15), ('bob', NULL, 5), ('cy', 10, NULL), ('ed', 40, 10), ('flo', 0, 0), ('gus', 20, 15)"]
+
+    def figure(function):
+        return ScalarSubquery(SelectQuery((SelectItem(Aggregate(function, age), "value"),), "people"))
+
+    def counted(where):
+        return SelectQuery((SelectItem(Aggregate("COUNT", Star()), "value"),), "people", where=where)
+
+    def times(number, value):
+        return BinaryExpr(Literal(float(number)), "*", value)
+
+    for title, query, expected in (
+            ("twice_average", counted(Comparison(age, ">=", times(2, figure("AVG")))), [(Decimal(1),)]),          # 40: Ed's, at it
+            ("above_twice_average", counted(Comparison(age, ">", times(2, figure("AVG")))), [(Decimal(0),)]),
+            ("half_highest", counted(Comparison(age, ">=", times(0.5, figure("MAX")))), [(Decimal(3),)]),       # 20: 30, 40 and 20
+            ("average", counted(Comparison(age, ">=", figure("AVG"))), [(Decimal(3),)]),                         # the figure itself
+            ("double_fare", counted(Comparison(age, ">=", times(2, fare))), [(Decimal(3),)]),                   # Ann at it, Ed, Flo's 0
+            ("above_double_fare", counted(Comparison(age, ">", times(2, fare))), [(Decimal(1),)]),
+            ("deviation_above", counted(Comparison(age, ">", BinaryExpr(figure("AVG"), "+", times(1, figure("STDEV"))))), [(Decimal(1),)]),     # 35.81: 40
+            ("deviation_below", counted(Comparison(age, "<=", BinaryExpr(figure("AVG"), "-", times(1, figure("STDEV"))))), [(Decimal(1),)]),    # 4.19: 0
+            ("two_deviations_above", counted(Comparison(age, ">", BinaryExpr(figure("AVG"), "+", times(2, figure("STDEV"))))), [(Decimal(0),)]),
+            # within 50% of the average of 20: from 10 to 30 whichever end is lower, both kept: Ann's 30, Cy's 10 and Gus's 20
+            ("within_half", counted(BooleanExpr("OR", tuple(BooleanExpr("AND", (Comparison(age, ">=", low), Comparison(age, "<=", high))) for low, high in (
+                (BinaryExpr(figure("AVG"), "-", times(0.5, figure("AVG"))), BinaryExpr(figure("AVG"), "+", times(0.5, figure("AVG")))),
+                (BinaryExpr(figure("AVG"), "+", times(0.5, figure("AVG"))), BinaryExpr(figure("AVG"), "-", times(0.5, figure("AVG")))))))), [(Decimal(3),)]),
+            ("listed_double_fare", SelectQuery((SelectItem(name, "name"),), "people", where=Comparison(age, ">=", times(2, fare))), [("ann",), ("ed",), ("flo",)])):
+        plan = lower_select_query(title, query, schema, ())
+        result = _execute_fixture(plan, statements, estimated_rows=6)
+        assert result.mode.value == "verify", (title, result.mode)       # both programs ran and agreed
+        served = [tuple(cell if cell is None or isinstance(cell, str) else Decimal(str(cell)) for cell in row.values()) for row in result.rows]
+        assert served == expected, (title, result.rows)
+    # each program states the bound as the arithmetic it is: the number times the subquery's figure
+    plan = lower_select_query("twice_average", counted(Comparison(age, ">=", times(2, figure("AVG")))), schema, ())
+    source = PythonEmitter().emit(plan)
+    assert "GE(row.people__age, MULTIPLY(Decimal('2.0'), row.anchor_1))" in source.files[source.entrypoint], source.files[source.entrypoint]
+    assert """decimal_cmp("people__age", decimal_mul('2', "anchor_1")) >= 0""" in SQLEmitter().emit(plan).source
+
+
+def test_a_percentile_and_a_correlation_run_in_both_programs():
+    # "what is the 90th percentile of ladder score", "what is the correlation between pregnancies and glucose" (the
+    # generated sweep, 2026-12-23: 34 of 35 percentiles answered with the column's average, none of 31 correlations
+    # right): the two aggregates of two arguments, PERCENTILE(column, level) and CORREL(column, column), a typed
+    # second argument of the plan's aggregate (AggregateValue.second) that both programs compute through
+    # engine/numeric.py (decimal_percentile, decimal_correlation), so they agree to the last place. A percentile is
+    # the number at position level x (count - 1) of the column's numbers in their order, and between two positions the
+    # lower one and that fraction of the step up; a correlation is Pearson's over the rows that hold both numbers.
+    # Contrast: the 50th percentile is the median, and a filter moves each figure. Negative: no row, one pair, or a
+    # column of one number gives no figure; a second argument on another aggregate, none on these two, a level that
+    # is no fraction and a text column are refused.
+    score = ColumnRef("scores", "score", SQLType.INTEGER)
+    bonus = ColumnRef("scores", "bonus", SQLType.REAL)
+    flat = ColumnRef("scores", "flat", SQLType.INTEGER)
+    team = ColumnRef("scores", "team", SQLType.TEXT)
+    schema = [{"table": "scores", "name": "team", "affinity": "TEXT", "values": ["east", "west"]},
+              {"table": "scores", "name": "score", "affinity": "INTEGER", "values": [1, 2, 3, 4, 6]},
+              {"table": "scores", "name": "bonus", "affinity": "REAL", "values": ["1.5", "3.5", "2.5", "4.5", "9.5"]},
+              {"table": "scores", "name": "flat", "affinity": "INTEGER", "values": [7]}]
+    # a line with no score is in no percentile of it, and a line missing either number is in no pair
+    statements = ["CREATE TABLE conversation.scores (team TEXT, score INTEGER, bonus NUMERIC, flat INTEGER)",
+                  "INSERT INTO conversation.scores VALUES ('east', 1, 1.5, 7), ('east', 2, 3.5, 7), ('east', 3, 2.5, 7), ('west', 4, 4.5, 7), "
+                  "('west', NULL, 9.5, 7), ('west', 6, NULL, 7)"]
+
+    def percentile(column, level, where=None):
+        return SelectQuery((SelectItem(Aggregate("PERCENTILE", column, second=Literal(level, SQLType.REAL)), "value"),), "scores", where=where)
+
+    def correlation(first, second, where=None):
+        return SelectQuery((SelectItem(Aggregate("CORREL", first, second=second), "value"),), "scores", where=where)
+
+    def of(name):
+        return Comparison(team, "=", Literal(name))
+
+    median = SelectQuery((SelectItem(Aggregate("MEDIAN", score), "value"),), "scores")
+    by_team = SelectQuery((SelectItem(team, "team"), SelectItem(Aggregate("PERCENTILE", score, second=Literal(0.5, SQLType.REAL)), "middle"),
+                           SelectItem(Aggregate("CORREL", score, second=bonus), "together")), "scores", group_by=(team,))
+    for name, query, expected in (
+            ("p90", percentile(score, 0.9), [(Decimal("5.2"),)]),               # 1 2 3 4 6: position 3.6, 4 + 0.6 x (6 - 4)
+            ("p50", percentile(score, 0.5), [(Decimal(3),)]),                   # position 2: the 3
+            ("median", median, [(Decimal(3),)]),
+            ("p25_bonus", percentile(bonus, 0.25), [(Decimal("2.5"),)]),        # 1.5 2.5 3.5 4.5 9.5: position 1
+            ("p90_bonus", percentile(bonus, 0.9), [(Decimal("7.5"),)]),         # position 3.6: 4.5 + 0.6 x (9.5 - 4.5)
+            ("p90_east", percentile(score, 0.9, of("east")), [(Decimal("2.8"),)]),      # 1 2 3: position 1.8, 2 + 0.8 x 1
+            ("p90_north", percentile(score, 0.9, of("north")), [(None,)]),
+            # (1, 1.5) (2, 3.5) (3, 2.5) (4, 4.5): the scores' spread 5, the bonuses' 5, what they share 4; 4 / 5
+            ("together", correlation(score, bonus), [(Decimal("0.8"),)]),
+            ("together_east", correlation(score, bonus, of("east")), [(Decimal("0.5"),)]),      # spreads 2 and 2, shared 1
+            ("together_west", correlation(score, bonus, of("west")), [(None,)]),              # one line holds both
+            ("flat", correlation(score, flat), [(None,)]),                                    # a column of one number
+            ("by_team", by_team, [("east", Decimal(2), Decimal("0.5")), ("west", Decimal(5), None)])):      # west: 4 6, halfway
+        plan = lower_select_query(name, query, schema, ())
+        result = _execute_fixture(plan, statements, estimated_rows=6)
+        assert result.mode.value == "verify", (name, result.mode)       # both programs ran and agreed
+        served = [tuple(cell if cell is None or isinstance(cell, str) else Decimal(str(cell)) for cell in row.values()) for row in result.rows]
+        assert served == expected, (name, result.rows)
+    # each program names the operation and its second argument
+    plan = lower_select_query("p90", percentile(score, 0.9), schema, ())
+    python, sql = PythonEmitter().emit(plan), SQLEmitter().emit(plan).source
+    source = python.files[python.entrypoint]
+    assert "value=PERCENTILE(result.value, row.scores.score)," in source and "value=FINALIZE_PERCENTILE(result.value, Decimal('0.9'))," in source, source
+    assert "from engine.deterministic.operators import FINALIZE_PERCENTILE, PERCENTILE, SeriesState, View" in source
+    assert """SELECT decimal_percentile("scores__score", '0.9') AS """ in sql, sql
+    plan = lower_select_query("together", correlation(score, bonus), schema, ())
+    python, sql = PythonEmitter().emit(plan), SQLEmitter().emit(plan).source
+    source = python.files[python.entrypoint]
+    assert "value=CORREL(result.value, row.scores.score, row.scores.bonus)," in source and "value=FINALIZE_CORREL(result.value)," in source, source
+    assert "from engine.deterministic.operators import CORREL, FINALIZE_CORREL, PairSeriesState, View" in source
+    assert 'SELECT decimal_correl("scores__score", "scores__bonus") AS ' in sql, sql
+    refused = (lambda: AggregateValue("value", "MEDIAN", ColumnValue("scores", "score"), second=LiteralValue(Decimal("0.9"))),
+               lambda: AggregateValue("value", "PERCENTILE", ColumnValue("scores", "score")),
+               lambda: AggregateValue("value", "PERCENTILE", ColumnValue("scores", "score"), second=LiteralValue(Decimal(1))),
+               lambda: AggregateValue("value", "PERCENTILE", ColumnValue("scores", "score"), second=ColumnValue("scores", "bonus")),
+               lambda: AggregateValue("value", "CORREL", ColumnValue("scores", "score")),
+               lambda: AggregateValue("value", "CORREL", ColumnValue("scores", "score"), second=LiteralValue(Decimal("0.9"))),
+               lambda: lower_select_query("text", correlation(score, team), schema, ()),
+               lambda: lower_select_query("text", percentile(team, 0.9), schema, ()))
+    for build in refused:
+        try:
+            build()
+        except (ValueError, TypeError):
+            continue
+        raise AssertionError("an aggregate of two arguments that states no one figure was accepted")
+
+
+def test_a_product_of_two_columns_and_a_weighted_average_run_in_both_programs():
+    # "what is the sum of age times resting bp across all patients" and "what is the average age weighted by resting bp"
+    # (the generated sweep, 2026-12-23: none of 7 right): the plan's row arithmetic, each line's two numbers
+    # multiplied (MULTIPLY, decimal_mul) where both are numbers, then added; and its calc of two aggregates, that total
+    # over the weights added where the figure is a number (DIVIDE, decimal_div). Nothing new to the plan: both programs
+    # run each through the program's own lowering and agree with the typed query, line by line and to the last place.
+    # Contrast: a condition moves each figure. Negative: weights adding to 0, or no number in the figure, give no average.
+    from engine.program.catalog import Catalog
+    from engine.program.execute import run, run_dual
+    from engine.program.language import Agg, Calc, Col, Equals, IsNumber, RowArithmetic
+    from engine.program.lowering import to_plan
+    from engine.program.names import AVG, MAX, OVER, SUM, TIMES
+    from engine.program.store import RequestTables
+    from engine.sheet import compile_workbook, workbook_from_json
+
+    rows = [["Item", "Region", "Price", "Units"], ["pen", "North", 2.0, 10], ["ink", "North", 5.0, None], ["pad", "South", 3.0, 4],
+            ["cap", "South", "tbd", 6], ["bag", "North", 9.0, 0], ["box", "South", 6.0, 5]]
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]})))
+    tables = RequestTables(catalog)
+    t = catalog.tables[0].id
+    item, region, price, units = (Col(t, position) for position in range(4))
+
+    def product(function, *where):
+        return Agg(function, RowArithmetic(price, TIMES, units), t, where)
+
+    def weighted(*where):
+        return Calc(product(SUM, *where), OVER, Agg(SUM, units, t, (*where, IsNumber(price))))
+
+    assert all(line.role == "record" for line in catalog.tables[0].lines), "every line a record: none read as a subtotal of those above"
+    north = Equals(region, "north")
+    for name, program, expected in (("total", product(SUM), 62.0), ("total_north", product(SUM, north), 20.0), ("average", product(AVG), 15.5),
+                                    ("highest", product(MAX), 30.0), ("weighted", weighted(), 62 / 19), ("weighted_north", weighted(north), 2.0),
+                                    ("weighted_bag", weighted(Equals(item, "bag")), None), ("weighted_cap", weighted(Equals(item, "cap")), None)):
+        typed, dual = run(program, tables).rows, run_dual(program, tables).rows     # run_dual: both programs ran and agreed
+        if expected is None:
+            assert typed == dual == (), (name, typed, dual)
+            continue
+        assert len(typed) == len(dual) == 1 and abs(float(dual[0][0]) - expected) < 1e-12 and abs(float(typed[0][0]) - expected) < 1e-12, (name, typed, dual)
+    # each program names the operation: the line's product, and the weighted average's division of the two totals
+    plan = to_plan(weighted(), catalog, "weighted")
+    python, sql = PythonEmitter().emit(plan), SQLEmitter().emit(plan).source
+    source = python.files[python.entrypoint]
+    assert "aggregate_operand_1=MULTIPLY(row.t0.c2_n, row.t0.c3_n)," in source and "calculated=DIVIDE(row.value_1, row.value_2)," in source, source
+    assert 'decimal_mul("_t0__c2_n", "_t0__c3_n")' in sql and 'decimal_div("value_1", "value_2")' in sql, sql
+    assert '("_t0__c2_n" IS NOT NULL AND "_t0__c3_n" IS NOT NULL)' in sql and 'AND "_t0__c2_n" IS NOT NULL);' in sql, "both numbers for the product; a number in the figure for its weight"
+
+
+def test_the_highest_groups_figure_against_the_lowests_runs_in_both_programs():
+    # "what is the difference between the highest and the lowest average unit price across branch values" (the generated
+    # sweep, 2026-12-23: none of 13 such questions right): each group's figure, the groups a stage of their own, their
+    # highest and their lowest reduced over them (MAX, decimal_max; MIN, decimal_min), each end a branch, and the calc of
+    # the two (SUBTRACT, decimal_sub; DIVIDE, decimal_div). Nothing new to the plan: both programs run each through the
+    # program's own lowering and agree with the typed query, to the last place. Contrast: a condition moves both ends, a
+    # count reads no measure. Negative: no line kept, or a lowest of 0 under a ratio, gives no answer.
+    from engine.program.catalog import Catalog
+    from engine.program.execute import run, run_dual
+    from engine.program.language import Calc, Col, Compare, Equals, Rank
+    from engine.program.lowering import to_plan
+    from engine.program.names import AVG, COUNT, ENTITY_GROUP, GT, HIGHEST, LOWEST, MINUS, OVER, SUM
+    from engine.program.store import RequestTables
+    from engine.sheet import compile_workbook, workbook_from_json
+
+    # A's 10 and 20, B's 5 and 7, C's text, D's 0, and the blank Branch's 50, in no group
+    rows = [["Branch", "Price", "City"], ["A", 10.0, "x"], ["A", 20.0, "y"], ["B", 5.0, "x"], ["B", 7.0, "y"], ["C", "tbd", "y"], ["", 50.0, "x"], ["D", 0.0, "x"]]
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]})))
+    tables = RequestTables(catalog)
+    t = catalog.tables[0].id
+    branch, price, city = (Col(t, position) for position in range(3))
+
+    def gap(function, measure, op=MINUS, *where):
+        high = Rank(ENTITY_GROUP, t, HIGHEST, where, measure, key=branch, function=function, figure=True)
+        return Calc(high, op, replace(high, direction=LOWEST))
+
+    for name, program, expected in (("average", gap(AVG, price), 15.0), ("total", gap(SUM, price), 30.0), ("count", gap(COUNT, None), 1.0),
+                                    ("count_ratio", gap(COUNT, None, OVER), 2.0), ("average_y", gap(AVG, price, MINUS, Equals(city, "y")), 13.0),
+                                    ("ratio_y", gap(AVG, price, OVER, Equals(city, "y")), 20 / 7), ("count_x", gap(COUNT, None, MINUS, Equals(city, "x")), 0.0),
+                                    ("ratio_of_none", gap(AVG, price, OVER), None), ("none_kept", gap(SUM, price, MINUS, Compare(price, GT, 100.0)), None)):
+        typed, dual = run(program, tables).rows, run_dual(program, tables).rows     # run_dual: both programs ran and agreed
+        if expected is None:
+            assert typed == dual == (), (name, typed, dual)
+            continue
+        assert len(typed) == len(dual) == 1 and abs(float(dual[0][0]) - expected) < 1e-12 and abs(float(typed[0][0]) - expected) < 1e-12, (name, typed, dual)
+    # each program names the operation: the groups' highest and lowest, each over the groups' own stage, and their calc
+    for op, python_op, sql_op in ((MINUS, "SUBTRACT", "decimal_sub"), (OVER, "DIVIDE", "decimal_div")):
+        plan = to_plan(gap(AVG, price, op), catalog, "gap")
+        python, sql = PythonEmitter().emit(plan), SQLEmitter().emit(plan).source
+        source = python.files[python.entrypoint]
+        assert "value=MAX(result.value, row.value)," in source and "value=MIN(result.value, row.value)," in source, source
+        assert f"calculated={python_op}(row.value_1, row.value_2)," in source, source
+        assert 'decimal_max("value")' in sql and 'decimal_min("value")' in sql and f'{sql_op}("value_1", "value_2")' in sql, sql
+        assert sum(1 for view in plan.views if view.name.endswith("_groups_total")) == 2, [view.name for view in plan.views]
+
+
+def test_the_sheets_own_columns_and_their_blank_cells_run_in_both_programs():
+    # "how many columns does the sheet have" was answered with the number of lines, and "which column has the most
+    # missing values" with the column of the highest total (the generated sweep, 2026-12-23: none of 47 right, and 3
+    # of 29): the sheet's own columns, one row each of the columns view, counted by their names (COUNT), and the blank
+    # cells of its own columns on the data lines, one row each of the blanks view, counted column by column (COUNT_STAR),
+    # the most first and every tied column kept (ties_on, RANK), as a peer rank is. Nothing new to the plan: both
+    # programs run each through the program's own lowering and agree with the typed query. Contrast: City and Age tie
+    # at 2 and both stand; Score's split part is no column of the sheet. Negative: of a sheet with no blank, no column.
+    from engine.program.catalog import Catalog
+    from engine.program.execute import run, run_dual
+    from engine.program.language import Agg, Rank
+    from engine.program.lowering import to_plan
+    from engine.program.names import COLUMN_COUNT, ENTITY_PEER
+    from engine.program.store import RequestTables
+    from engine.sheet import compile_workbook, workbook_from_json
+
+    rows = [["Name", "City", "Age", "Score", "Fare"], ["Ann", "Paris", 30.0, "3-1", 7.25], ["Bo", "", 41.0, "2-2", 8.05], ["Cy", "Lyon", None, "0-1", 9.5],
+            ["Di", "Nice", 25.0, "1", None], ["Ed", "", None, "4", 7.0]]
+    def catalog_of(sheet):
+        return Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": sheet}]})))
+
+    catalog = catalog_of(rows)
+    assert [column.name for column in catalog.tables[0].columns if column.col < 0] == ["Score #1"], "Score's part: in the catalog, no column of the sheet"
+    for held, columns, blanks in ((catalog, ((5,),), (("Age", 2), ("City", 2))), (catalog_of([["Name", "Fare"], ["a", 1.0], ["b", 2.0]]), ((2,),), ())):
+        tables = RequestTables(held)
+        t = held.tables[0].id
+        for program, expected in ((Agg(COLUMN_COUNT, None, t), columns), (Rank(ENTITY_PEER, t, blanks=True), blanks)):
+            typed, dual = run(program, tables).rows, run_dual(program, tables).rows     # run_dual: both programs ran and agreed
+            assert typed == dual == expected, (program, typed, dual)
+    # each program names the operation: the columns counted by their names, the blank cells counted and ranked
+    t = catalog.tables[0].id
+    plan = to_plan(Agg(COLUMN_COUNT, None, t), catalog, "sheet")
+    python, sql = PythonEmitter().emit(plan), SQLEmitter().emit(plan).source
+    assert "value=COUNT(result.value, row.t0_columns.name)," in python.files[python.entrypoint] and 'COUNT("_t0_columns___name")' in sql, sql
+    plan = to_plan(Rank(ENTITY_PEER, t, blanks=True), catalog, "sheet")
+    python, sql = PythonEmitter().emit(plan), SQLEmitter().emit(plan).source
+    source = python.files[python.entrypoint]
+    assert "value=COUNT_STAR(result.value)," in source and "ties_on=1," in source and "EQ(row.t0_blanks.role, 'record')" in source, source
+    assert 'RANK() OVER (ORDER BY "value" COLLATE decimal DESC NULLS LAST)' in sql and "\"_t0_blanks___role\" = 'record'" in sql, sql
+
+
+def test_lines_in_a_date_columns_latest_year_run_in_both_programs():
+    # "how many reviews have a published date in the last year of the data" (the generated sweep, 2026-12-23): the
+    # lines whose date's year is the latest the column holds, year of the date = (SELECT MAX(year of the date)). The
+    # figure's branch makes the year a column of its own first and takes its latest; the lines cross with it and the
+    # filter compares each line's year with it, in both programs. Contrast: the earliest year-month, a text ('2023-01')
+    # both programs order alike, and the latest year among kept lines only. Negative: a total or an average of a date
+    # part stays refused.
+    from engine.sql_ast import ASTValidationError, DatePart, ScalarSubquery, and_predicates, validate_query
+
+    day = ColumnRef("orders", "day", SQLType.DATE)
+    city = ColumnRef("orders", "city", SQLType.TEXT)
+    schema = [{"table": "orders", "name": "city", "affinity": "TEXT", "values": ["Paris", "Lyon", "Nice"]},
+              {"table": "orders", "name": "day", "affinity": "TEXT", "is_date": True, "values": ["2024-12-05", "2025-03-20", "2025-12-27"]}]
+    statements = ["CREATE TABLE conversation.orders (city TEXT, day DATE)",
+                  "INSERT INTO conversation.orders VALUES ('Paris', '2024-12-05'), ('Lyon', '2025-03-20'), ('Paris', '2025-12-27'), "
+                  "('Lyon', '2025-03-02'), ('Lyon', '2023-01-01'), ('Nice', NULL), ('Nice', '2025-12-20')"]
+
+    def kept(part, function, also=None, among=None):
+        period = DatePart(part, day)
+        end = ScalarSubquery(SelectQuery((SelectItem(Aggregate(function, period), "value"),), "orders", where=among))
+        where = Comparison(period, "=", end)
+        return SelectQuery((SelectItem(Aggregate("COUNT", Star()), "value"),), "orders", where=where if also is None else and_predicates((where, also)))
+
+    lyon = Comparison(city, "=", Literal("Lyon"))
+    for name, query, expected in (
+            ("latest_year", kept("year", "MAX"), [(4,)]),                       # 2025: four lines; the missing date in none
+            ("earliest_year", kept("year", "MIN"), [(1,)]),                     # 2023
+            ("latest_month", kept("year_month", "MAX"), [(2,)]),                # 2025-12
+            ("earliest_month", kept("year_month", "MIN"), [(1,)]),              # 2023-01
+            ("latest_year_lyon", kept("year", "MAX", also=lyon), [(2,)]),       # the whole column's latest year, of Lyon's lines
+            ("lyons_earliest", kept("year", "MIN", among=lyon), [(1,)])):       # the earliest year among Lyon's lines: 2023
+        validate_query(query)
+        plan = lower_select_query(name, query, schema, ())
+        assert sum(1 for view in plan.views if isinstance(view, CalculatedView)) == 1, (name, [view.name for view in plan.views])
+        result = _execute_fixture(plan, statements, estimated_rows=7)
+        assert result.mode.value == "verify", (name, result.mode)       # both programs ran and agreed
+        assert [tuple(row.values()) for row in result.rows] == expected, (name, result.rows)
+    for function in ("SUM", "AVG"):
+        try:
+            validate_query(kept("year", function))
+        except ASTValidationError:
+            continue
+        raise AssertionError("a total or an average of a date part validated")
+
+
+def test_a_figure_of_the_few_highest_or_lowest_numbers_runs_in_both_programs():
+    # "what is the total of the three highest age values" (the generated sweep, 2026-12-23: answered with a list of the
+    # three lines): the lines holding the measure's own highest or lowest numbers are one filter at the last number
+    # taken (engine/program/lowering.py _number_cut), above it or, where lines tie at it, at it as far as the last tied
+    # line taken; so the SQL program and the Python program run one filter and one figure and no plan operation is new.
+    # A tie at the cut, a blank and a text cell, a condition and fewer numbers than the count, each alike in both
+    # programs (every stage compared) and alike with the typed query.
+    from sqlalchemy.pool import StaticPool
+
+    from engine.deterministic import DeterministicAnalysis, ExecutionMode
+    from engine.prepared import SharedConnection
+    from engine.program.catalog import Catalog
+    from engine.program.execute import prepare, run
+    from engine.program.language import Agg, Col, Equals, Taken
+    from engine.program.lowering import to_plan, to_query
+    from engine.program.names import AVG, HIGHEST, LOWEST, SUM
+    from engine.program.store import RequestTables
+    from engine.sheet import compile_workbook, workbook_from_json
+    from engine.sql_ast import render_query
+
+    rows = [["Name", "Class", "Age", "Fare"], ["Ann", "first", 77, 30], ["Bo", "second", 76, 12], ["Cy", "first", 77, "n/a"], ["Di", "third", "", 8],
+            ["Ed", "first", 76, 44], ["Flo", "second", 40, ""], ["Gus", "first", 20, 9.5]]
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]})))
+    tables = RequestTables(catalog)
+    t = catalog.tables[0].id
+    klass, age, fare = Col(t, 1), Col(t, 2), Col(t, 3)
+    for program, expected, cut in (
+            (Agg(SUM, age, t, (), taken=Taken(HIGHEST, 3)), Decimal(230), " OR "),               # 77 77 and Bo's 76, the first as listed
+            (Agg(SUM, age, t, (), taken=Taken(HIGHEST, 4)), Decimal(306), ">= 76.0"),           # both 76s: no tied line left out
+            (Agg(SUM, age, t, (), taken=Taken(LOWEST, 3)), Decimal(136), " OR "),                # 20 40 and Bo's 76
+            (Agg(SUM, fare, t, (), taken=Taken(HIGHEST, 9)), Decimal("103.5"), "IS NOT NULL"),   # every number: "n/a" and the blank none
+            (Agg(AVG, fare, t, (Equals(klass, "first"),), taken=Taken(LOWEST, 2)), Decimal("19.75"), "<= 30.0")):     # first class: 9.5 and 30
+        prepare(program, tables)
+        shared = SharedConnection(tables.connection)
+        engine = create_engine("sqlite+pysqlite://", creator=lambda shared=shared: shared, poolclass=StaticPool)
+        plan = to_plan(program, catalog, "taken")
+        result = DeterministicAnalysis(plan, conversation_schema="main", dataset_version="sheet").run(engine, mode=ExecutionMode.VERIFY, estimated_rows=7)
+        assert result.mode.value == "verify", (program, result.mode)       # both programs ran and agreed, stage by stage
+        assert [Decimal(str(value)) for row in result.rows for value in row.values()] == [expected], (program, result.rows)
+        assert Decimal(str(run(program, tables).rows[0][0])) == expected, "the typed query alike"
+        assert cut in render_query(to_query(program, catalog)), render_query(to_query(program, catalog))
+
+
+def test_a_figure_of_the_lines_another_columns_values_take_runs_in_both_programs():
+    # "what is the average tmin of the 10 days with the latest fecha" (the generated sweep over DataBench's training
+    # tables, 2026-12-23: answered with the average of tmin where fecha holds "10"): the lines holding another column's
+    # highest or lowest values are one filter at the last value taken (engine/program/lowering.py _order_cut), a number
+    # or a day beyond it or, where lines tie at it, at it as far as the last tied line taken, and in a column of times
+    # those of that day taken each by its place; so the SQL program and the Python program run one filter and one
+    # figure and no plan operation is new. A tie at the cut, a blank order cell, a blank and a text cell among the lines
+    # taken, a condition, fewer lines than the count and the latest lines of one day taken by their times, each alike in
+    # both programs (every stage compared) and alike with the typed query.
+    from sqlalchemy.pool import StaticPool
+
+    from engine.deterministic import DeterministicAnalysis, ExecutionMode
+    from engine.prepared import SharedConnection
+    from engine.program.catalog import Catalog
+    from engine.program.execute import prepare, run
+    from engine.program.language import Agg, Col, Equals, Taken
+    from engine.program.lowering import to_plan, to_query
+    from engine.program.names import AVG, HIGHEST, LOWEST, SUM
+    from engine.program.store import RequestTables
+    from engine.sheet import compile_workbook, workbook_from_json
+    from engine.sql_ast import render_query
+
+    rows = [["Name", "Day", "Score", "Age", "Team", "Pickup"],
+            ["A", "2026-01-05", 10, 30, "x", "2023-01-07 08:59:26+00:00"], ["B", "2026-01-09", 20, 41, "y", "2023-01-07 08:59:03+00:00"],
+            ["C", "2026-01-09", "", 41, "x", "2023-01-07 08:59:16+00:00"], ["D", "", 40, 25, "x", "2023-01-06 23:59:59+00:00"],
+            ["E", "2026-01-07", "n/a", 52, "y", "2023-01-07"], ["F", "2026-01-09", 60, 19, "x", "2023-01-07 00:00:00+00:00"],
+            ["G", "2026-01-02", 70, "", "y", ""]]
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]})))
+    tables = RequestTables(catalog)
+    t = catalog.tables[0].id
+    day, score, age, team, pickup = Col(t, 1), Col(t, 2), Col(t, 3), Col(t, 4), Col(t, 5)
+    for program, expected, cut in (
+            (Agg(AVG, score, t, (), taken=Taken(HIGHEST, 2, day)), Decimal(20), '_line" <= 2'),         # B and C of the three on Jan 9, the first as listed; C's blank skipped
+            (Agg(SUM, score, t, (), taken=Taken(HIGHEST, 4, day)), Decimal(80), ">= '2026-01-07'"),     # B C F and E's "n/a": no tied line left out
+            (Agg(AVG, score, t, (), taken=Taken(LOWEST, 2, day)), Decimal(40), "<= '2026-01-05'"),      # G's 70 and A's 10
+            (Agg(SUM, score, t, (), taken=Taken(HIGHEST, 9, day)), Decimal(160), "IS NOT NULL"),        # every line holding a day: D's 40 none
+            (Agg(AVG, score, t, (), taken=Taken(HIGHEST, 2, age)), Decimal(20), '_line" <= 1'),         # E's 52 ("n/a") and B's 41, not C's
+            (Agg(SUM, score, t, (Equals(team, "x"),), taken=Taken(LOWEST, 3, age)), Decimal(110), "<= 30.0"),     # team x: F 19, D 25, A 30
+            (Agg(SUM, age, t, (), taken=Taken(HIGHEST, 2, pickup)), Decimal(71), '_line" = 0 OR'),     # 08:59:26 and 08:59:16 of one day, by their times
+            (Agg(AVG, score, t, (), taken=Taken(LOWEST, 3, pickup)), Decimal(50), '_line" = 4 OR')):   # Jan 6, then E's day alone and F's midnight
+        prepare(program, tables)
+        shared = SharedConnection(tables.connection)
+        engine = create_engine("sqlite+pysqlite://", creator=lambda shared=shared: shared, poolclass=StaticPool)
+        plan = to_plan(program, catalog, "taken")
+        result = DeterministicAnalysis(plan, conversation_schema="main", dataset_version="sheet").run(engine, mode=ExecutionMode.VERIFY, estimated_rows=7)
+        assert result.mode.value == "verify", (program, result.mode)       # both programs ran and agreed, stage by stage
+        assert [Decimal(str(value)) for row in result.rows for value in row.values()] == [expected], (program, result.rows)
+        assert Decimal(str(run(program, tables).rows[0][0])) == expected, "the typed query alike"
+        assert cut in render_query(to_query(program, catalog)), render_query(to_query(program, catalog))
+
+
+def test_two_parts_of_one_text_and_a_lists_number_of_items_run_in_both_programs():
+    # "how many job postings have a job title containing both analyst and associate", "how many talks have en but not
+    # es among their available lang", "how many talks have more than one item in available lang" and "how many articles
+    # have nothing in keywords" (the generated sweep, 2026-12-23): two parts of one column's folded text both held, or
+    # the first held and the second not, are the two tests the single parts lower to under AND
+    # (engine/program/lowering.py, language.Both), and a list's number of items is the store's count of them compared
+    # with a number (CompareLength), as the program lowering writes them. Both programs run each and agree. Contrast:
+    # either of the two parts (OR) keeps more lines. A blank cell is NULL: LIKE and NOT LIKE pass neither, and it has no
+    # number of items.
+    from engine.sql_ast import BooleanExpr
+
+    title, langs = ColumnRef("talks", "title_fold", SQLType.TEXT), ColumnRef("talks", "langs_fold", SQLType.TEXT)
+    items, views = ColumnRef("talks", "langs_items", SQLType.REAL), ColumnRef("talks", "views", SQLType.REAL)
+    schema = [{"table": "talks", "name": "title_fold", "affinity": "TEXT", "values": ["senior analyst", "associate analyst", "clerk"]},
+              {"table": "talks", "name": "langs_fold", "affinity": "TEXT", "values": ["['en', 'es']", "['en']", "[]"]},
+              {"table": "talks", "name": "langs_items", "affinity": "REAL", "values": [2.0, 1.0, 0.0]},
+              {"table": "talks", "name": "views", "affinity": "REAL", "values": [10.0, 20.0, 30.0]}]
+    statements = ["CREATE TABLE conversation.talks (title_fold TEXT, langs_fold TEXT, langs_items REAL, views REAL)",
+                  "INSERT INTO conversation.talks VALUES ('senior analyst', '[''en'', ''es'', ''fr'']', 3, 10), ('associate analyst', '[''en'']', 1, 20), "
+                  "('analyst and associate lead', '[''es'', ''en'']', 2, 30), ('associate', '[]', 0, 40), ('clerk', '[''fr'']', 1, 50), "
+                  "(NULL, '[''en'', ''fr'']', 2, 60), ('data analyst, associate level', NULL, NULL, 70)"]
+
+    def like(column, part, negated=False):
+        return Comparison(column, "NOT LIKE" if negated else "LIKE", Literal(f"%{part}%", SQLType.TEXT))
+
+    def counted(where):
+        return SelectQuery((SelectItem(Aggregate("COUNT", Star()), "value"),), "talks", where=where)
+
+    analyst_and_associate = BooleanExpr("AND", (like(title, "analyst"), like(title, "associate")))
+    for name, query, expected in (
+            ("both_parts", counted(analyst_and_associate), [(3,)]),
+            ("both_items", counted(BooleanExpr("AND", (like(langs, "en"), like(langs, "es")))), [(2,)]),                 # ['en', 'es', 'fr'], ['es', 'en']
+            ("one_without_the_other", counted(BooleanExpr("AND", (like(langs, "en"), like(langs, "es", negated=True)))), [(2,)]),     # ['en'], ['en', 'fr']
+            ("the_other_way_round", counted(BooleanExpr("AND", (like(langs, "es"), like(langs, "en", negated=True)))), [(0,)]),
+            ("either_part", counted(BooleanExpr("OR", (like(title, "analyst"), like(title, "associate")))), [(5,)]),         # contrast: either keeps more
+            ("total_where_both", SelectQuery((SelectItem(Aggregate("SUM", views), "value"),), "talks", where=analyst_and_associate), [(120.0,)]),
+            ("titles_where_both", SelectQuery((SelectItem(title),), "talks", where=analyst_and_associate, order_by=(OrderTerm(title, "ASC"),)),
+             [("analyst and associate lead",), ("associate analyst",), ("data analyst, associate level",)]),
+            ("more_than_one_item", counted(Comparison(items, ">", Literal(1.0))), [(3,)]),
+            ("no_item", counted(Comparison(items, "=", Literal(0.0))), [(1,)])):         # the cell written "[]"; the blank cell has none
+        plan = lower_select_query(name, query, schema, ())
+        result = _execute_fixture(plan, statements, estimated_rows=7)
+        assert result.mode.value == "verify", (name, result.mode)       # both programs ran and agreed
+        assert [tuple(row.values()) for row in result.rows] == expected, (name, result.rows)
+
+
+def test_the_days_between_two_days_a_calculation_reads_run_in_both_programs():
+    # "how many days are there between the earliest and the latest order" (the generated sweep, 2026-12-23: answered
+    # with the number of different days): day less day, as a spreadsheet subtracts two dates. Each day is a scalar
+    # subquery and a branch of the one plan; the calculation is the span between the two branches' days, by the day
+    # number both programs compute alike, and until no other date. Contrast: the span the other way round is the same
+    # days below zero, and a kept pair spans its own lines, a leap day inside counted. Negative: no line kept is no
+    # day and so no days between, in both programs; a span from a line's column to a scalar subquery's day, a span
+    # between scalar subqueries that runs until a date, and one of a number are refused.
+    from engine.deterministic import lower_calculation
+    from engine.deterministic.lower import UnsupportedDeterministicPlan
+    from engine.sql_ast import ASTValidationError, DateSpan, ScalarSubquery, and_predicates, validate_query
+
+    day = ColumnRef("orders", "day", SQLType.DATE)
+    city = ColumnRef("orders", "city", SQLType.TEXT)
+    amount = ColumnRef("orders", "amount", SQLType.INTEGER)
+    schema = [{"table": "orders", "name": "city", "affinity": "TEXT", "values": ["Paris", "Lyon", "Nice"]},
+              {"table": "orders", "name": "day", "affinity": "TEXT", "is_date": True, "values": ["2024-12-05", "2025-03-20", "2025-12-27"]},
+              {"table": "orders", "name": "amount", "affinity": "INTEGER", "values": [10, 20, 5]}]
+    statements = ["CREATE TABLE conversation.orders (city TEXT, day DATE, amount INTEGER)",
+                  "INSERT INTO conversation.orders VALUES ('Paris', '2024-12-05', 10), ('Lyon', '2025-03-20', 20), ('Paris', '2025-12-27', 5), "
+                  "('Lyon', '2024-02-28', 7), ('Lyon', '2024-03-01', 1), ('Nice', NULL, 3)",
+                  "CREATE TABLE conversation.one (one INTEGER)", "INSERT INTO conversation.one VALUES (1)"]
+
+    def end(function, kept=None, of=day):
+        dated = Comparison(day, "IS NOT", Literal(None))
+        return ScalarSubquery(SelectQuery((SelectItem(Aggregate(function, of), "value"),), "orders", where=dated if kept is None else and_predicates((dated, kept))))
+
+    def between(start, finish, until=None):
+        return SelectQuery((SelectItem(DateSpan(start, finish, "day", until), "value"),), "one")
+
+    lyon, oslo = Comparison(city, "=", Literal("Lyon")), Comparison(city, "=", Literal("Oslo"))
+    for name, query, expected in (
+            ("all", between(end("MIN"), end("MAX")), [(668,)]),                       # 2024-02-28 to 2025-12-27
+            ("back", between(end("MAX"), end("MIN")), [(-668,)]),                     # the same days below zero
+            ("lyon", between(end("MIN", lyon), end("MAX", lyon)), [(386,)]),          # 2024-02-28 to 2025-03-20
+            ("one_day", between(end("MIN"), end("MIN")), [(0,)]),                     # a day to itself
+            ("none", between(end("MIN", oslo), end("MAX", oslo)), [(None,)])):        # no line kept: no day, no days between
+        validate_query(query)
+        plan = lower_calculation(name, query, schema, ())
+        result = _execute_fixture(plan, statements, estimated_rows=6)
+        assert result.mode.value == "verify", (name, result.mode)       # both programs ran and agreed
+        assert [tuple(None if value is None else int(value) for value in row.values()) for row in result.rows] == expected, (name, result.rows)
+    plan = lower_calculation("all", between(end("MIN"), end("MAX")), schema, ())
+    assert [type(view).__name__ for view in plan.views][-3:] == ["CrossView", "CalculatedView", "ProjectedView"], [view.name for view in plan.views]
+    for bad in (between(day, end("MAX")), between(end("MIN"), None), between(end("MIN"), end("MAX"), "2026-01-01"), between(end("MIN", of=amount), end("MAX", of=amount))):
+        try:
+            validate_query(bad)
+        except ASTValidationError:
+            pass
+        else:
+            raise AssertionError("a span that is neither a line's nor between two scalar days validated")
+    for bad in (between(day, end("MAX")), between(end("MIN"), None)):
+        try:
+            lower_calculation("refused", bad, schema, ())
+        except (UnsupportedDeterministicPlan, ValueError, TypeError):
+            pass
+        else:
+            raise AssertionError("a calculation's span of one scalar day lowered")
 
 
 def test_a_share_of_the_whole_runs_in_both_programs():

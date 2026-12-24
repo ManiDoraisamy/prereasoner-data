@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Mapping
 
 from engine.program.language import Program, coordinates
-from engine.program.names import ROLE_OF_SLOT, SLOTS, slot_of
+from engine.program.names import KIND_SLOTS, ROLE_OF_SLOT, SLOTS, slot_of
 
 
 @dataclass(frozen=True, slots=True)
@@ -62,7 +62,15 @@ class ScoredProgram:
     bias: float = 0.0
 
 
+def read_names(program: Program, reading: Reading, column_kind=None) -> tuple[str, ...]:
+    """A program's coordinates as a reading scores them: each of them, a kind's (names.KIND_SLOTS, what the kinds call
+    reads of the question) only where the reading holds it. The stock reading holds no kind, so a program both lists
+    hold (a prose column measured by its words) has there the terms it had before the kinds call, in number and in
+    name: the stock list keeps its order, and a stock answer the coordinates shown with it."""
+    return tuple(name for name in coordinates(program, column_kind) if slot_of(name) not in KIND_SLOTS or reading.score(name) > 0)
+
+
 def score_program(program: Program, reading: Reading, catalog, weights: Weights = DEFAULT_WEIGHTS) -> ScoredProgram:
-    """A program's score and its named contributions. catalog says a column's kind, which the program's answer type reads."""
-    terms = tuple(Contribution(name, slot_of(name), reading.score(name), weights.of(slot_of(name))) for name in coordinates(program, catalog.column_kind))
+    """A program's score and its named contributions (read_names). catalog says a column's kind, which the program's answer type reads."""
+    terms = tuple(Contribution(name, slot_of(name), reading.score(name), weights.of(slot_of(name))) for name in read_names(program, reading, catalog.column_kind))
     return ScoredProgram(program, weights.bias + sum(term.value for term in terms), terms, weights.bias)

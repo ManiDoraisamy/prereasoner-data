@@ -52,6 +52,7 @@ from engine.deterministic.runtime import (
 )
 
 from engine.numeric import canonical_decimal, wire_value
+from engine.sql_ast import weekday_name
 
 DEFAULT_DEBUG_ROOT = Path(__file__).with_name("_gen") / "py"
 _ENTITY = re.compile(r"Q\d+")
@@ -130,9 +131,16 @@ def _term(value, labels, names=None, heads=None):
         return str(value.value)
     if isinstance(value, BinaryValue):
         return f"({_term(value.left, labels, names, heads)} {value.operator} {_term(value.right, labels, names, heads)})"
+    if isinstance(value, FunctionValue) and value.function in _PERIODS_IN_WORDS:
+        # a date's year or year-month a condition compares with a figure of the column's own ("year of Day = [MAX(year
+        # of Day)]"), in the words its column is headed by (DATE_KEYS); a month of any year and a day of the week keep
+        # the function's form, which the client reads ("month(signed) = 8": "signed is in August")
+        return f"{DATE_KEYS[value.function]} {_term(value.operand, labels, names, heads)}"
     if isinstance(value, FunctionValue):
         return f"{value.function.lower()}({_term(value.operand, labels, names, heads)})"
     if isinstance(value, SpanValue):
+        if value.until is None:     # from one day to another, as a calculation reads two days: no date stands in for either
+            return f"{value.unit}s from {_term(value.start, labels, names, heads)} to {_term(value.end, labels, names, heads)}"
         until = value.until if value.end is None else f"{_term(value.end, labels, names, heads)} or {value.until}"
         return f"{value.unit}s from {_term(value.start, labels, names, heads)} to {until}"
     return str(value)
@@ -251,7 +259,7 @@ def _carried(stages, names, shapes=None) -> dict[str, dict[str, tuple[str, str]]
 # a grouping step's name by the function of the figures it shows (the client's step chip and sentence,
 # web/public/lib/turn-renderer.js stepLabel)
 _STEP_WORDS = {"SUM": "total", "AVG": "average", "COUNT": "count", "MEDIAN": "median", "STDEV": "standard deviation",
-               "MAX": "highest", "MIN": "lowest"}
+               "MAX": "highest", "MIN": "lowest", "PERCENTILE": "percentile", "CORREL": "correlation"}
 
 
 def _computes(stages, formulas, carried, names) -> dict[str, str]:
@@ -291,10 +299,18 @@ WHOSE = "whose "
 # The longest run's figure, headed by the condition each line of the run meets: "most lines in a row where Score > 3"
 # (tests/test_datasets.py sheet_contract recomputes the run from the sheet it reads, line after line)
 RUN = "most lines in a row "
-# A grouping key a date part computes, headed in words: "month of Day" groups by '2026-08', "year of Day" by 2026 and
-# "calendar month of Day" by the month of any year (tests/test_datasets.py sheet_contract recomputes the groups by it)
-DATE_KEYS = {"YEAR_MONTH": "month of", "YEAR": "year of", "MONTH": "calendar month of"}
-_SHEET_FUNCTIONS = {"SUM": "SUM", "AVG": "AVERAGE", "MIN": "MIN", "MAX": "MAX", "MEDIAN": "MEDIAN", "STDEV": "STDEV", "COUNT": "COUNT"}
+# A grouping key a date part computes, headed in words: "month of Day" groups by '2026-08', "year of Day" by 2026,
+# "calendar month of Day" by the month of any year and "day of the week of Day" by the day of any week, Monday 1 to
+# Sunday 7 (tests/test_datasets.py sheet_contract recomputes the groups by it)
+DATE_KEYS = {"YEAR_MONTH": "month of", "YEAR": "year of", "MONTH": "calendar month of", "WEEKDAY": "day of the week of"}
+_PERIODS_IN_WORDS = frozenset({"YEAR_MONTH", "YEAR"})     # the periods a formula names in those words too (_term)
+
+
+def _names_a_day(formula) -> bool:
+    """Whether a column's formula is a day of the week a grouping computes (DATE_KEYS): its cells show the day's name."""
+    return isinstance(formula, str) and formula.startswith(DATE_KEYS["WEEKDAY"] + " ")
+_SHEET_FUNCTIONS = {"SUM": "SUM", "AVG": "AVERAGE", "MIN": "MIN", "MAX": "MAX", "MEDIAN": "MEDIAN", "STDEV": "STDEV", "COUNT": "COUNT",
+                    "PERCENTILE": "PERCENTILE", "CORREL": "CORREL"}
 
 
 def _kept_by(name, stages, wheres) -> list[str]:
@@ -405,6 +421,11 @@ def _formulas(stages, labels, names, carried, shapes=None, sections=None, wheres
                 # program forms' sheets, 2026-12-16)
                 heads = {name: head for name, head in source.items() if head}
                 read = _resolved(value, source_carried, frozenset(), heads)
+                if isinstance(read, FunctionValue) and read.function in DATE_KEYS:
+                    # a period of a date column as a column of its own, which a count of the different ones reads
+                    # ("how many different years"): headed as a grouping's key is, "year of Day"
+                    held[item.name] = f"{DATE_KEYS[read.function]} {_term(read.operand, labels, names, heads)}"
+                    continue
                 spelled = _spelled(read, names) if isinstance(read, BinaryValue) else {}
                 formula = _term(read, {**labels, **spelled}, names, heads)
                 held[item.name] = formula[1:-1] if formula.startswith("(") and formula.endswith(")") else formula
@@ -425,8 +446,14 @@ def _formulas(stages, labels, names, carried, shapes=None, sections=None, wheres
                 held[aggregate.name] = "number of lines"
                 continue
             inner = term(_operand(aggregate.operand), source, source_carried)
-            held[aggregate.name] = None if inner is None else (
-                f"{_SHEET_FUNCTIONS[aggregate.function.upper()]}({'DISTINCT ' if aggregate.distinct else ''}{inner})")
+            # a figure of two arguments is headed with both, as a spreadsheet writes it: a percentile's share of the
+            # way up ("PERCENTILE(Score, 0.9)"), a correlation's other column ("CORREL(Score, Bonus)")
+            second = (None if aggregate.second is None
+                      else canonical_decimal(aggregate.second.value) if isinstance(aggregate.second, LiteralValue)
+                      else term(_operand(aggregate.second), source, source_carried))
+            held[aggregate.name] = None if inner is None or (aggregate.second is not None and second is None) else (
+                f"{_SHEET_FUNCTIONS[aggregate.function.upper()]}({'DISTINCT ' if aggregate.distinct else ''}{inner}"
+                f"{'' if second is None else ', ' + second})")
         out[view.name] = held
     return out
 
@@ -505,18 +532,19 @@ def _row_selection(predicate, names):
         if named is not None:
             return f"column {predicate.operator} {named!r}"
     if not names.line_column(col.table, col.column):
-        if predicate.operator != "LIKE" or not isinstance(term, str) or "%" in term.strip("%") or "_" in term:
+        if predicate.operator not in ("LIKE", "NOT LIKE") or not isinstance(term, str) or "%" in term.strip("%") or "_" in term:
             return None
         text = term.strip("%")
         if not text:
             return None
         head = _term(col, {}, names)
+        does = "does not " if predicate.operator == "NOT LIKE" else ""     # "Name does not contain 'james'"
         if term.startswith("%") and term.endswith("%"):
-            return f"{head} contains {text!r}"
+            return f"{head} {does}contain{'' if does else 's'} {text!r}"
         if term.endswith("%"):
-            return f"{head} starts with {text!r}"
+            return f"{head} {does}start{'' if does else 's'} with {text!r}"
         if term.startswith("%"):
-            return f"{head} ends with {text!r}"
+            return f"{head} {does}end{'' if does else 's'} with {text!r}"
         return None
     if col.column == LINE and predicate.operator in {"<=", ">=", "<", ">", "="} and isinstance(term, int):
         return f"row position {predicate.operator} {term + 1}"
@@ -701,13 +729,17 @@ class ExecutionResult:
 
     def displayed(self, step: str, rows) -> tuple[dict[str, object], ...]:
         """A stage's rows as the user sees them: a knowledgebase entity in a reference column shows its
-        label (docs/SHEETS_AS_REASONING.md rule 5). The programs and their parity keep the stored QID."""
-        columns = self.reference_columns.get(step, frozenset())
-        if not columns or not self.labels:
+        label (docs/SHEETS_AS_REASONING.md rule 5), and a key a grouping computes as a day of the week shows the day's
+        name on every sheet that holds it (SR17: the group sheet showed 6 and the Result "Saturday"). The programs and
+        their parity keep the stored QID and the day's number."""
+        columns = self.reference_columns.get(step, frozenset()) if self.labels else frozenset()
+        days = frozenset(column for column, formula in self.formulas.get(step, {}).items() if _names_a_day(formula))
+        if not columns and not days:
             return tuple(rows)
         return tuple(
             {
-                column: self.labels.get(value, value) if column in columns and isinstance(value, str) else value
+                column: weekday_name(value) if column in days
+                else self.labels.get(value, value) if column in columns and isinstance(value, str) else value
                 for column, value in row.items()
             }
             for row in rows
@@ -784,8 +816,9 @@ class ExecutionResult:
                     "section_question": section.get("question"),
                     "section_inputs": section.get("inputs", []),
                     # a branch's stage is labelled by its step, not its number: a check's top line read "1 top results"
-                    # (the census of the program forms' sheets, 2026-12-16)
-                    "label": self.computes.get(step) or self.step_labels.get(step, re.sub(r"^\d+_", "", suffix).replace("_", " ")),
+                    # (the census of the program forms' sheets, 2026-12-16); nor by its being the branch of a figure a
+                    # condition compares with: the period column such a figure reads was "anchor 1 calculated" (2026-12-23)
+                    "label": self.computes.get(step) or self.step_labels.get(step, re.sub(r"^(?:anchor_)?\d+_", "", suffix).replace("_", " ")),
                     "sql": sql,
                     "python": self.emission.python.manifest["view_sources"].get(step, ""),
                     "columns": headers,
@@ -873,6 +906,14 @@ class DeterministicAnalysis:
             ),
             python=PythonEmitter().emit(self.plan, **metadata),
         )
+
+    def _reads_melted(self, source) -> bool:
+        """Whether ``source`` is a melted view of a catalog table (engine/tables.py StoreNames.melted), read whole or
+        through an entry the emitters inline: the own-data path's alone."""
+        if self.names is None:
+            return False
+        inlined = {view.name: view.tables for view in self.plan.views if view.name in self.plan.inlined_entries()}
+        return any(self.names.melted(str(table)) for table in inlined.get(source, (source,)))
 
     def _lines(self, source, at, view_rows, bind, schema_map):
         """How many lines ``source`` holds: a stage's rows, or a request table's (read whole or through an entry the
@@ -1054,9 +1095,12 @@ class DeterministicAnalysis:
         carried = _carried(stages, self.names, shapes) if self.names is not None else {}
         at = {view.name: index for index, view in enumerate(stages)}
         unshown = {view.name for view in filters
-                   if at[view.name] != output_index and len(view_rows[at[view.name]]) == self._lines(view.source, at, view_rows, bind, schema_map)}
+                   if at[view.name] != output_index and not self._reads_melted(view.source)
+                   and len(view_rows[at[view.name]]) == self._lines(view.source, at, view_rows, bind, schema_map)}
         # docs/SHEETS_AS_REASONING.md row 4: a filtered sheet appears when lines are dropped; one that drops none would
-        # repeat the sheet before it (the outside review of U1, 2026-12-15). The record keeps its condition
+        # repeat the sheet before it (the outside review of U1, 2026-12-15). A filter of a melted view is shown whatever
+        # it keeps: its rows are cells or columns, not the lines of the upload its sheet names, and no sheet before it
+        # shows them (2026-12-24: "how many columns does the sheet have" counted a sheet no step showed). The record keeps its condition
         # (``kept_whole``): the contract holds it against every line it read. So does a selection or an ordering that
         # holds every line of the sheet it reads and only columns that sheet shows (_repeats): an anchored reading's
         # lines before Bob's amount is crossed in, its one value selected and ranked first (2026-12-16).
