@@ -581,9 +581,9 @@ test('an address with nothing at it says so, and leads back', async ({page}) => 
 
 test.describe('while Google\'s list of fonts does not answer', () => {
   // The browser drew nothing, and ran no script, for as long as it waited for it: the pages were blank.
-  for (const address of ['/', '/reason', '/picker', '/privacy.html', '/404.html'])
+  for (const address of ['/', '/reason/c_0123456789abcdef0123456789abcdef', '/picker', '/privacy.html', '/404.html'])
     test(address + ' is drawn', async ({page}) => {
-      await page.route('https://fonts.googleapis.com/**', () => {});
+      await page.route(/^https:\/\/(fonts\.googleapis|www\.gstatic)\.com\//, () => {});   // nor its sign-in code: with it the page may leave for another
       await page.goto(address, {waitUntil: 'commit'});
       await expect.poll(() => page.evaluate(() => performance.getEntriesByName('first-contentful-paint').length), {timeout: 5000}).toBe(1);
     });
