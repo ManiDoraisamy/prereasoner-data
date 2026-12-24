@@ -193,3 +193,19 @@ def allowed_origin(origin: str | None, configured: str) -> str | None:
                     and re.fullmatch(r"[a-z0-9-]+", middle)):
                 return origin
     return None
+
+
+# The request headers a client sets on a call from another origin: Content-Type and Authorization on every call, and
+# Content-Encoding on a sheets upload, which the Sheets sidebar posts gzip-compressed from Google's script origin
+# (upload-limits.js syncBody, body_encoding). A preflight that leaves one out makes the browser send nothing: the
+# sidebar's every upload failed so from 2026-12-20, when its uploads began to travel compressed, to 2026-12-24.
+CORS_ALLOW_HEADERS = "Content-Type, Authorization, Content-Encoding"
+
+
+def cors_headers(origin: str | None, configured: str) -> list[tuple[str, str]]:
+    """The cross-origin headers of each response, a preflight's included, for a request from ``origin``: the origin
+    where it is allowed (allowed_origin), the methods, and every request header a client sets (CORS_ALLOW_HEADERS).
+    The engine and the chat service both send these (their ``H._cors``)."""
+    allowed = allowed_origin(origin, configured)
+    return ([("Access-Control-Allow-Origin", allowed), ("Vary", "Origin")] if allowed else []) + [
+        ("Access-Control-Allow-Methods", "POST, GET, OPTIONS"), ("Access-Control-Allow-Headers", CORS_ALLOW_HEADERS)]

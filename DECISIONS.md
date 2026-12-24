@@ -624,7 +624,11 @@ knowledge.html, which upload the sheets, loaded no limits until now: their uploa
 
 A sheets upload (`POST /api/conversation/sync`) alone travels gzip-compressed where the client compresses
 (`syncBody`: the page, the Excel pane and the sidebar; the script only past one body, which it cannot be while the two
-limits are equal). The chat service passes it on as it came; the engine reads it in pieces and expands it no further
+limits are equal). The sidebar posts it from Google's script origin, so the browser asks first whether its
+Content-Encoding may be sent: until 2026-12-24 both services allowed Content-Type and Authorization alone, Chrome sent
+none of the sidebar's uploads, and its questions were answered "Failed to fetch"; the one list of headers a client
+sets across origins is `engine/request_limits.py` `cors_headers`, which both services send. The chat service passes
+it on as it came; the engine reads it in pieces and expands it no further
 than `MAX_SYNC_BYTES` (413 once past), refuses a second member, a cut or corrupt body (400) and an encoded body on any
 other route (415). Each sheet's CSV is read once (`engine/tables.py` `read_csv`): its cells and columns are counted on that
 reading before any row is built and before anything is stored (`engine/server.py` `_sheet_readings`, 413), and its

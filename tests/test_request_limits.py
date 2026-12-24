@@ -398,6 +398,57 @@ def test_cors_requires_exact_configured_origin():
     assert allowed_origin("http://n-abc-script.googleusercontent.com", sidebar) is None
 
 
+def test_the_sheets_sidebar_may_send_its_upload_across_origins():
+    """2026-12-24: a question in the Sheets sidebar was answered "Failed to fetch". The sidebar posts the sheet straight
+    to the engine from Google's script origin, and since 2026-12-20 the body travels gzip-compressed (upload-limits.js
+    syncBody), which names its Content-Encoding. Chrome asks the service first (a preflight naming each header the
+    request sets) and sends nothing when the answer leaves one out: both services allowed Content-Type and
+    Authorization alone, so every signed-in sidebar's upload was refused in the browser, unseen by the service (its log
+    held the preflight and no upload). Each service answers the preflight Chrome sends for that upload with every
+    header the sidebar and syncBody set allowed, and names no other origin than an allowed one."""
+    import re
+    import threading
+    import urllib.request
+    from http.server import ThreadingHTTPServer
+    from pathlib import Path
+
+    from engine import server as engine_server
+    from orchestrator import server as chat_server
+
+    root = Path(__file__).resolve().parents[1]
+    sidebar = (root / "web/public/office/sheets/sidebar.js").read_text(encoding="utf-8")
+    compressed = (root / "web/public/lib/upload-limits.js").read_text(encoding="utf-8")
+    call = re.search(r"fetch\(SYNC_URL, \{method: 'POST',\s*headers: Object\.assign\(\{(.*?)\}, posted\.headers\)", sidebar, re.S)
+    assert call, "the sidebar's upload is the fetch this test reads"
+    sent = re.findall(r"'?([A-Za-z-]+)'?:\s", call[1]) + re.findall(r"headers:\{'([A-Za-z-]+)':", compressed)
+    assert sorted(sent) == ["Authorization", "Content-Encoding", "Content-Type"], sent
+    asked = sorted(name.lower() for name in sent)                # as Chrome names them: lower case, in order
+    sidebar_origin = "https://n-abc123-0lu-script.googleusercontent.com"
+    for service in (engine_server, chat_server):
+        httpd = ThreadingHTTPServer(("127.0.0.1", 0), service.H)
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+
+        def preflight(origin):
+            request = urllib.request.Request(
+                f"http://127.0.0.1:{httpd.server_address[1]}/api/conversation/sync", method="OPTIONS",
+                headers={"Origin": origin, "Access-Control-Request-Method": "POST",
+                         "Access-Control-Request-Headers": ",".join(asked)})
+            with urllib.request.urlopen(request, timeout=20) as response:
+                return response.status, response.headers
+
+        try:
+            with patch.object(config, "CORS_ORIGINS", "https://*-script.googleusercontent.com"):
+                status, headers = preflight(sidebar_origin)
+                allowed = {name.strip().lower() for name in headers["Access-Control-Allow-Headers"].split(",")}
+                assert status == 204 and headers["Access-Control-Allow-Origin"] == sidebar_origin, (service.__name__, status)
+                assert "POST" in headers["Access-Control-Allow-Methods"].split(", "), service.__name__
+                assert set(asked) <= allowed, (service.__name__, "not allowed: " + ", ".join(sorted(set(asked) - allowed)))
+                status, headers = preflight("https://evil.example")
+                assert status == 204 and headers["Access-Control-Allow-Origin"] is None, service.__name__
+        finally:
+            httpd.shutdown()
+
+
 def test_auth_test_sub_is_ignored_outside_explicit_nonproduction():
     with patch.dict("os.environ", {"AUTH_TEST_SUB": "local", "APP_ENV": "production"}, clear=False):
         with patch.object(config, "APP_ENV", "production"):
@@ -2139,6 +2190,7 @@ TESTS = [
     test_title_lines_over_a_header_reach_the_sheet_the_compiler_reads,
     test_every_client_reads_the_one_upload_limits_definition,
     test_a_gzip_body_expands_in_pieces_within_its_bound_and_only_a_sheets_upload_may_send_one,
+    test_the_sheets_sidebar_may_send_its_upload_across_origins,
     test_a_sheets_csv_is_read_once_and_its_cells_counted_before_any_row_is_built,
     test_a_sheets_csv_is_read_a_line_at_a_time_as_it_was,
     test_a_sheets_rows_are_built_once_and_a_parse_no_one_keeps_is_not_copied,

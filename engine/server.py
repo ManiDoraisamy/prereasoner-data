@@ -94,8 +94,8 @@ from engine.request_limits import (
     RequestGate,
     RequestLease,
     SlidingWindowLimiter,
-    allowed_origin,
     body_encoding,
+    cors_headers,
     read_json_object,
 )
 from engine.request_validation import (
@@ -296,12 +296,8 @@ class H(BaseHTTPRequestHandler):
         pass
 
     def _cors(self):
-        origin = allowed_origin(self.headers.get("Origin"), config.CORS_ORIGINS)
-        if origin:
-            self.send_header("Access-Control-Allow-Origin", origin)
-            self.send_header("Vary", "Origin")
-        self.send_header("Access-Control-Allow-Methods", "POST, GET, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+        for name, value in cors_headers(self.headers.get("Origin"), config.CORS_ORIGINS):
+            self.send_header(name, value)
 
     def _send(self, code, body, ctype="application/json", retry_after=None):
         self._status = code                              # every exit path, so the timing line reports the outcome
