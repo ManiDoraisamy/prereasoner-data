@@ -111,6 +111,31 @@ exit 0; skipped as in CI: the tests that need the provisioned bundle or a key he
 and the demo replay (91 questions, every label as before: 87 right, 4 very likely wrong). Not run here: the browser
 suite (`npm run test:browser`; Playwright is not installed on this workstation), which CI runs on the push.
 
+Released on 2026-12-24 as fa7be5d2: engine prereasoner-api-00604-cim (Cloud Build 8fe4e8b2, its four stages passed;
+smoke job execution prereasoner-api-release-smoke-jjlhn; rollback `bash infra/shift_traffic.sh prereasoner-api
+prereasoner-api-00601-sil`), chat prereasoner-chat-00319-zoj (Cloud Build 03dac43f: `engine/numeric.py`, which the chat
+image copies, changed; rollback prereasoner-chat-00316-mas), Hosting redeployed (`web/public/lib/turn-renderer.js`).
+CI passed on the push (run 51576033078, the browser suite included). The gate on the deployed site, in the desktop
+app's browser on the gate account, against 8113c50c's passes:
+
+- Existing conversations (24, 82 turns): 0 errors; 81 the same in rows and reply; 1 the same in rows, a column title
+  worded by the chat model ("by spend" for "by total spend").
+- Fresh conversations (24, 106 turns): 0 errors; 104 the same; 2 the same in rows, their column titles worded by the
+  chat model.
+- Made-up sheets (`prereasoner-scratch/gate-fa7be5d2/`), ten questions, each right against the value computed from the
+  rows. Twelve players in one conversation: older than 21 and younger than 28, 5 (very likely correct); the second
+  highest age, 31 (likely correct); any duplicate names, yes (very likely correct); do all have a rating above 60, no
+  (very likely correct); is the average rating of Rovers higher than of Harbor, yes (very likely correct); the weekday
+  the most joined on, Monday with 9 (likely correct); the days between the first and the last joined date, 196 (likely
+  correct). Eight titles: exactly 4 characters, 5, "1984" and "2001" among them (very likely correct). Five tracks: the
+  average duration, 263.4 seconds (likely correct); the longest track, Run at 6:12, where the longest name is another
+  track's (very likely correct).
+- Logs from the shift through the gate: no ERROR line and no 5xx on engine or chat; the choice was asked on the late
+  list on 8 requests and on the kinds list on 5.
+
+Found on the gate, not fixed: a count of days is shown as "196.00", and an average of durations as "263.40" with no
+unit (seconds, where the sheet writes minutes and seconds).
+
 ## Two lists, the stock list asked first: against the forms as shipped the keep gate reads 5 won, 3 lost, unmarked wrong 167 = 167, the judge half as served 238 -> 241; kept, no accuracy gain claimed (2026-12-23)
 
 The forms below were shipped on the owner's word over a gate that read not kept. The cause of its losses and the
