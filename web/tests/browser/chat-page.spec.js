@@ -357,6 +357,37 @@ test('an earlier answer\'s workbook opens after a later question failed', async 
   await expect(failure(page)).toHaveText('That took too long. Please try again.');
 });
 
+test('a press anywhere on the header of the steps opens them; its name opens their workbook while another is on screen', async ({page}) => {
+  // The name is a button for its workbook. With that one on screen already a press on it did nothing: half of the header
+  // was dead, and CI's wider letters put the middle of it there.
+  const chat = await openChat(page), reads = [], totals = {[book(1).analysis_id]: [book(1), 180], [book(2).analysis_id]: [book(2, 'Paris total'), 120]};
+  await page.route('**/api/analysis?*', route => { const id = new URL(route.request().url()).searchParams.get('analysis_id'), [analysis, total] = totals[id]; reads.push(id);
+    return route.fulfill({json: {analysis, question: 'total amount', turn: {question: 'total amount', reply: 'Your total.'},
+      response: {question: 'total amount', conversation_id: conversation, analysis, views: [view(total)], result: {columns: ['total'], rows: [[total]]}}}}); });
+  const press = async () => { const at = await turn(page).locator('.reasoning-header .analysislink').boundingBox();
+    await page.mouse.click(at.x + at.width / 2, at.y + at.height / 2); };
+  const steps = turn(page).locator('.reasontree');
+  (await sent(chat)).answer(reply('Your total is 180.'));
+  await answers(page, 'Your total is 180.');
+  await press();
+  await expect(steps).toBeVisible();
+  await press();
+  await expect(steps).toBeHidden();
+  expect(reads).toEqual([]);
+
+  await follow(page, 'and in Paris?');
+  (await sent(chat, 2)).answer(reply('The Paris total is 120.', {question: 'and in Paris?', analysis: book(2, 'Paris total'), value: 120}));
+  await answers(page, 'The Paris total is 120.');
+  await page.locator('.turn-analysis .analysislink').click();
+  await expect(page.locator('.wb.result tbody')).toContainText('180');
+  await press();
+  await expect(page.locator('.wb.result tbody')).toContainText('120');
+  expect(reads).toEqual([book(1).analysis_id, book(2).analysis_id]);
+  await expect(steps).toBeHidden();
+  await press();
+  await expect(steps).toBeVisible();
+});
+
 test('a chat whose last question failed opens on the failure, and Try again asks it under its key', async ({page}) => {
   // It opened with the failure drawn as the answer.
   const failed = keptTurn('t_1', 'total amount', NOT_NOW, {status: 'failed'});
