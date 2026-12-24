@@ -51,18 +51,28 @@ Ask questions in plain language and inspect the source rows and calculations beh
 
 ## Certification notes draft
 
-1. Open the supplied synthetic Excel workbook and select **Home → Prereasoner → Ask a question** (or open the add-in from **My Add-ins**).
-2. Sign in using the reviewer test account provided in Partner Center.
-3. Ask “What were sales in France?” and confirm that the response includes an answer and expandable calculation steps.
-4. Ask a follow-up question and verify that the conversation retains its workbook context.
-5. Confirm that the source workbook cells are unchanged.
-6. Open **Previous conversations** and select the saved analysis.
+1. In a new workbook, enter this table starting at cell A1:
 
-Before submission, provide working reviewer credentials and confirm whether the reviewer needs a paid entitlement. Do not put employee contact details or secrets in this draft.
+   | bank | account manager | deposits |
+   | --- | --- | --- |
+   | UBS | Martin Keller | 900 |
+   | Credit Suisse | Anna Roth | 650 |
+   | Deutsche Bank | Jonas Weber | 700 |
+   | BNP Paribas | Claire Dubois | 550 |
+   | JPMorgan Chase | Emily Park | 1200 |
+   | Barclays | Oliver Grant | 500 |
+
+2. Select **Home → Prereasoner → Ask a question** (in a narrow window the Prereasoner group is under the ribbon's **⋯** overflow).
+3. Select **Continue with Microsoft**, allow the sign-in window, and sign in with a Microsoft account.
+4. Ask “total deposits for JPMorgan Chase”. The answer is 1,200; expand **How this was calculated** to see the steps.
+5. Confirm that the source workbook cells are unchanged.
+6. Select **Previous conversations** and reopen the conversation.
+
+Steps 2–4 passed in Excel on the web against production on 2026-11-22. Before submission, confirm that a Microsoft work account (the account type reviewers use) can sign in, not only a personal one, and that the free plan covers the review. Do not put employee contact details or secrets in these notes.
 
 ## Submission checks (not customer-facing copy)
 
-- Partner Center was checked on 2026-09-30. The signed-in account has no publishing workspace or Office Store enrollment yet; Microsoft’s Office Store enrollment page asks for a work account. The current personal `@live.com` sign-in cannot be used to populate an offer until the publisher account is enrolled.
+- Partner Center, checked 2026-11-22 with the work account: enrollment began 2026-09-30 and is not finished. The publisher account is Pending with no Partner ID, the AI Cloud Partner Program is Initialized, there are no agreements, and Microsoft 365 and Copilot are not registered. The Office Store enrollment ends on Identifiers with no Add publisher, Add account is disabled, and the support form's Workspace list is empty, so an online ticket cannot be filed. Microsoft support has to unblock the enrollment before the add-in can be submitted.
 - After enrollment, confirm the selected publisher name matches `MailRecipe LLC` in `excel-addon/manifest.xml`.
 - Reserve `Prereasoner` in Partner Center and keep it identical to the manifest `DisplayName`.
 - Confirm the advertised free/paid plan limits and entitlements match the live Excel Copilot pricing and sign-up flow.
