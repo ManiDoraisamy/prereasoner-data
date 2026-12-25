@@ -5,6 +5,20 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A question that writes a column asks about the tab that has it (2026-12-25)
+
+**Decision.** On a workbook of several tabs the reading, the choice and the retry are told one rule for which tab a
+question asks about (`engine/program/closed.py` `TAB_IN_VIEW_CONVENTION`, which `engine/retry.py` states too): the tab it
+names, or the only tab that has the column it names; any other question that several tabs could answer alike asks about
+the tab in view. A word for the calculation (total, average, count) names no column, so "What is the total?" stays with
+the open tab when another tab has a Total column.
+
+**Why.** The rule spoke only of a question that names no tab, and the retry's own copy of it said the tab in view first.
+With "Orders" open, "What is the total amount?" added up its Revenue (1,146.55), marked likely correct; the only Amount
+stands on another tab (75.41). On 134 made-up questions asked with one tab open, 124 were answered right before and 133
+after, none lost, and the unwarned wrong ones fell from 10 to 1. The retry's own answers on the same questions went from
+128 right to 134. A workbook of one tab is described as before, so nothing is asked differently there.
+
 ## A request's own words, sheets and counts are held to what it says now (2026-12-25)
 
 **Decision.**

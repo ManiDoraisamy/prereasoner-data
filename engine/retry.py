@@ -28,6 +28,7 @@ from decimal import Decimal
 
 from engine import config
 from engine.llm import LLMUnavailable, write_query
+from engine.program.closed import TAB_IN_VIEW_CONVENTION
 from engine.request_timing import span
 from engine.request_validation import MAX_TABLE_TOTAL_CHARS
 
@@ -48,9 +49,9 @@ SYSTEM = (
     "You answer a person's question about their spreadsheet by writing ONE SQLite SELECT statement over the tables "
     "described. A column named \"a → b\" holds what the sheet's column a reaches (a bank's country, a country's "
     "continent, an amount in another currency): use it as any column. "
-    "The tables are the tabs of one workbook, in its order: answer from ONE tab, the tab in view when one "
-    "is named, else the first tab that holds what the question asks, and combine tabs only when the question asks "
-    "across them. Use only those tables and columns, each name in double quotes exactly as given. Numbers are stored as "
+    "The tables are the tabs of one workbook, in its order: answer from ONE tab, and combine tabs only when the question "
+    "asks across them. " + TAB_IN_VIEW_CONVENTION + " With no tab in view, it asks about the first tab that holds what it "
+    "asks. Use only those tables and columns, each name in double quotes exactly as given. Numbers are stored as "
     "numbers and dates as ISO text (YYYY-MM-DD). Do not use WITH clauses or the REPLACE function; use subqueries. "
     "Name each output column for what it holds. Read the question literally: a total is a SUM, a count of lines a "
     "COUNT, and a filter matches the values the tables actually hold (match text case-insensitively when the "

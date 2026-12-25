@@ -278,6 +278,17 @@ def test_a_workbook_of_several_tabs_names_the_tab_in_view() -> None:
     assert reading_record("hours of the blue team", named, catalog, "Staff").state["tab in view"] == "Staff"
     assert choice_record(catalog, "q", [("r", [(1,)])], "Staff")[0]["tab in view"] == "Staff"
 
+
+def test_one_rule_says_which_tab_a_question_asks_about() -> None:
+    """The reading, the choice and the retry are told one rule for which tab a question asks about, and it sends a question
+    that writes a column to the only tab that has it. The rule spoke of a question that names no tab alone, so the open tab
+    answered from a column of like meaning: "What is the total amount?" with Orders open added up its Revenue (1,146.55),
+    and the only Amount stands on Q1/Q2 (75.41), marked likely correct (production, 2026-12-25)."""
+    from engine.retry import SYSTEM
+
+    assert "the only tab that has the column it names" in TAB_IN_VIEW_CONVENTION
+    assert SYSTEM.count(TAB_IN_VIEW_CONVENTION) == 1 and "the tab in view when one is named" not in SYSTEM, SYSTEM
+
 def test_reading_record_offers_each_slot_its_coordinates() -> None:
     catalog = _catalog()
     named = _stock_reading("total amount for East in 2024", catalog)
@@ -3204,6 +3215,7 @@ TESTS = [
     test_the_kinds_call_reads_the_highest_groups_figure_against_the_lowests,
     test_the_kinds_call_reads_a_figure_of_the_few_rows_another_column_picks,
     test_the_kinds_call_reads_a_question_of_the_sheet_itself,
+    test_one_rule_says_which_tab_a_question_asks_about,
 ]
 
 if __name__ == "__main__":
