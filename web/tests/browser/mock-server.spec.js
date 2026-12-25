@@ -19,7 +19,7 @@ test('each test starts from its own fixture-server state', async ({page, playwri
   // a question sent with no turn key is answered and keeps no turn
   expect(await (await page.request.get('/__state')).json()).toEqual({deleted: true, requestCount: 1, syncCount: 1,
     chatKeys: [null], kept: [], storeReads: 0, reads: [synced.source_hash],
-    source: {hash: synced.source_hash, version: 1, tables: [{name: 'orders', data: 'amount\n180\n'}]}});
+    source: {hash: synced.source_hash, version: 1, tables: [{name: 'orders', display_name: 'orders', data: 'amount\n180\n'}]}});
   const revision = '/api/analysis?analysis_id=a_11111111111111111111111111111111&revision=1';
   expect((await page.request.get(revision)).status()).toBe(200);
 

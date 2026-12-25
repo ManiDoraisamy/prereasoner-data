@@ -91,21 +91,29 @@ def _new_analysis_id():
 
 def _store_tables(sheets):
     """The uploaded CSVs (name+data) kept so a conversation re-opens with its source in a fresh
-    browser session, and so a GCS-archived schema can be re-hydrated end-to-end."""
-    out = []
+    browser session, and so a GCS-archived schema can be re-hydrated end-to-end. A sheet's own name
+    (``display_name``) is kept where the record does not give it already (engine/request_validation.py
+    display_names): a tab a sidebar sent is named by its import record, so the snapshot of every chat
+    begun in one keeps the hash it had before names were kept, and no answer there reads as stale."""
+    from engine.request_validation import display_names, validate_import_metadata, validate_source
+
+    out, names = [], []
     for s in (sheets or []):
         if isinstance(s, dict) and (s.get("data") or "").strip():
             table = {"name": s.get("name") or "table", "data": s["data"]}
             source = s.get("source")
             if isinstance(source, dict) and isinstance(source.get("kind"), str):
-                from engine.request_validation import validate_source
                 table["source"] = validate_source(source)
-            from engine.request_validation import validate_import_metadata
             imported = validate_import_metadata(s.get("import"))
             if imported is not None:
                 table["import"] = imported
             out.append(table)
-    return out[:8]
+            names.append(s.get("display_name"))
+    out = out[:8]
+    for table, name, given in zip(out, names, display_names(out)):
+        if name and name != given:
+            table["display_name"] = name
+    return out
 
 
 def _encoded_size(value) -> int:
@@ -962,11 +970,14 @@ def stored_source(user_id, conversation_id, source_hash, *, tables=True):
 
 
 def get_conversation(user_id, conversation_id):
-    """One conversation's opening prompt + stored tables + the last renderable snapshot (state), for
+    """One conversation's opening prompt + stored tables (each with the name its person gave it,
+    engine/request_validation.py display_names) + the last renderable snapshot (state), for
     re-opening it — after the same ownership check. Raises NotOwned if it isn't this user's conversation.
     `state` lets the client RESTORE what the user saw (turns, derived sheets, result) instead of re-running;
     `turns` are the turns the server kept (TurnStore), which say which turns the chat holds; `stale` whether its
     latest answer read older sheets than the ones it stores (_answer_stale)."""
+    from engine.request_validation import display_names
+
     if not _ID_RE.match(conversation_id or ""):
         raise NotOwned("bad conversation id")
     conn = _pg()
@@ -985,7 +996,9 @@ def get_conversation(user_id, conversation_id):
         conn.commit()
         if not row:
             raise NotOwned("conversation not found")
-        return {"conversation_id": conversation_id, "question": row[0] or "", "tables": row[1] or [],
+        stored = row[1] or []
+        tables = [{**table, "display_name": name} for table, name in zip(stored, display_names(stored))]
+        return {"conversation_id": conversation_id, "question": row[0] or "", "tables": tables,
                 "state": row[2] or None, "source_hash": row[3] or "", "dataset_version": int(row[4] or 0),
                 "turns": turns, "stale": stale}
     finally:
@@ -1065,11 +1078,11 @@ def _turn_bytes(question, reply, *objects) -> int:
 
 def _turn_rows(cur, conversation_id) -> list[dict]:
     """The chat's latest MAX_TURNS_READ kept turns, in the order they settled."""
-    cur.execute('SELECT turn_key, seq, question, status, reply, analysis, mark, retry '
+    cur.execute('SELECT turn_key, seq, question, status, reply, analysis, mark, retry, calls '
                 'FROM "chat"."conversation_turn" WHERE conversation_id = %s ORDER BY seq DESC LIMIT %s',
                 (conversation_id, MAX_TURNS_READ))
     return [{"key": row[0], "seq": int(row[1]), "question": row[2] or "", "status": row[3], "reply": row[4] or "",
-             "analysis": row[5] or None, "check": row[6] or None, "retry": row[7] or None}
+             "analysis": row[5] or None, "check": row[6] or None, "retry": row[7] or None, "calls": row[8] or None}
             for row in reversed(cur.fetchall())]
 
 
@@ -1170,7 +1183,8 @@ def _later_revision(proposed, saved) -> bool:
 
 class TurnStore:
     """Each settled turn of a chat, kept by the server when it settles (chat migration 14, ``chat.conversation_turn``):
-    one row a turn, under the key its client made once for the question, in the order the turns settled. A reload, a
+    one row a turn, under the key its client made once for the question, in the order the turns settled, with the engine
+    calls its read-as line is drawn from (chat migration 16, ``calls``). A reload, a
     second tab or another device reads the chat's turns here; the browser's snapshot keeps what the person was looking
     at, never which turns exist. The chat service records each turn of the web chat (orchestrator/server.py), and a
     retry's outcome beside the answer it retried, which each client revises its turn by (turn-renderer.js revisedTurn).
@@ -1212,8 +1226,9 @@ class TurnStore:
                     analysis = None
             question, status, reply = turn["question"], turn["status"], turn["reply"]
             encoded_analysis, encoded_mark = _encoded_turn(analysis), _encoded_turn(turn.get("check"))
-            size = _turn_bytes(question, reply, encoded_analysis, encoded_mark)
-            cur.execute('SELECT seq, question, status, reply, analysis, mark, turn_bytes, retry '
+            encoded_calls = _encoded_turn(turn.get("calls") or None)
+            size = _turn_bytes(question, reply, encoded_analysis, encoded_mark, encoded_calls)
+            cur.execute('SELECT seq, question, status, reply, analysis, mark, turn_bytes, retry, calls '
                         'FROM "chat"."conversation_turn" WHERE conversation_id = %s AND turn_key = %s FOR UPDATE',
                         (conversation_id, key))
             row = cur.fetchone()
@@ -1239,12 +1254,12 @@ class TurnStore:
                     return {"key": key, "seq": int(row[0]), "recorded": False, "conflict": True,
                             "turn": {"key": key, "seq": int(row[0]), "question": row[1] or "", "status": row[2],
                                      "reply": row[3] or "", "analysis": row[4] or None, "check": row[5] or None,
-                                     "retry": row[7] or None}}
+                                     "retry": row[7] or None, "calls": row[8] or None}}
                 _check_storage(cur, user_id, previous=int(row[6] or 0), replacement=size)
                 cur.execute('UPDATE "chat"."conversation_turn" SET question = %s, status = %s, reply = %s, '
-                            'analysis = %s::jsonb, mark = %s::jsonb, retry = NULL, turn_bytes = %s, '
+                            'analysis = %s::jsonb, mark = %s::jsonb, retry = NULL, calls = %s::jsonb, turn_bytes = %s, '
                             'dataset_version = %s, updated_at = now() WHERE conversation_id = %s AND turn_key = %s',
-                            (question, status, reply, encoded_analysis, encoded_mark, size,
+                            (question, status, reply, encoded_analysis, encoded_mark, encoded_calls, size,
                              turn.get("dataset_version"), conversation_id, key))
                 seq = int(row[0])
             else:
@@ -1256,10 +1271,10 @@ class TurnStore:
                 _check_storage(cur, user_id, replacement=size)
                 seq = int(last or 0) + 1
                 cur.execute('INSERT INTO "chat"."conversation_turn" (conversation_id, turn_key, seq, question, status, '
-                            'reply, analysis, mark, turn_bytes, dataset_version) '
-                            'VALUES (%s, %s, %s, %s, %s, %s, %s::jsonb, %s::jsonb, %s, %s)',
+                            'reply, analysis, mark, calls, turn_bytes, dataset_version) '
+                            'VALUES (%s, %s, %s, %s, %s, %s, %s::jsonb, %s::jsonb, %s::jsonb, %s, %s)',
                             (conversation_id, key, seq, question, status, reply, encoded_analysis, encoded_mark,
-                             size, turn.get("dataset_version")))
+                             encoded_calls, size, turn.get("dataset_version")))
             cur.execute('UPDATE "chat"."conversation" SET last_active_at = now(), expires_at = %s '
                         'WHERE conversation_id = %s', (_expiry(user_id), conversation_id))
             conn.commit()
@@ -1345,7 +1360,7 @@ class TurnStore:
                         (conversation_id, user_id))
             if cur.fetchone() is None:
                 raise NotOwned("conversation not found")
-            cur.execute('SELECT seq, question, reply, analysis, mark, turn_bytes, retry '
+            cur.execute('SELECT seq, question, reply, analysis, mark, turn_bytes, retry, calls '
                         'FROM "chat"."conversation_turn" WHERE conversation_id = %s AND turn_key = %s FOR UPDATE',
                         (conversation_id, key))
             row = cur.fetchone()
@@ -1394,7 +1409,7 @@ class TurnStore:
                 return refused
             encoded_retry = _encoded_turn(retry)
             size = _turn_bytes(row[1] or "", row[2] or "", _encoded_turn(row[3] or None), _encoded_turn(row[4] or None),
-                               encoded_retry)
+                               encoded_retry, _encoded_turn(row[7] or None))
             _check_storage(cur, user_id, previous=int(row[5] or 0), replacement=size)
             cur.execute('UPDATE "chat"."conversation_turn" SET retry = %s::jsonb, turn_bytes = %s, updated_at = now() '
                         'WHERE conversation_id = %s AND turn_key = %s', (encoded_retry, size, conversation_id, key))
@@ -1408,7 +1423,7 @@ class TurnStore:
 
     def turns(self, user_id, conversation_id) -> dict:
         """The chat's kept turns in the order they settled ({key, seq, question, status, reply, analysis, check,
-        retry}), with the hash of the sheets the conversation stores and the store's word on whether the answer it
+        retry, calls}), with the hash of the sheets the conversation stores and the store's word on whether the answer it
         shows is stale (_answer_stale): {turns, source_hash, stale}. A page reloaded in the tab that held the chat
         compares the hash with the copy of the sheets it holds and reads the store's when they differ (workbook.js
         run): a reload drew the tab's own older copy as current after another tab had synced newer sheets (Chrome,

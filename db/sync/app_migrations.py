@@ -314,6 +314,24 @@ CHAT_MIGRATIONS = (
                 CONSTRAINT chat_conversation_turn_dataset_version_positive CHECK (dataset_version > 0)''',
         ),
     ),
+    ApplicationMigration(
+        16,
+        "turn_calls",
+        (
+            # Each kept turn's engine calls ([{jobId, question, read_as}], as a kept retry has its own), which a client
+            # draws the answer's read-as line from: a chat opened again in the sidebar or the task pane drew every earlier
+            # answer without it. An answer kept before this takes its line from the workbook it saved (2,512 answers in
+            # production, 2 s, 2026-12-25); one whose workbook holds no line has none.
+            '''ALTER TABLE "chat"."conversation_turn" ADD COLUMN IF NOT EXISTS calls jsonb''',
+            '''UPDATE "chat"."conversation_turn" t
+                SET calls = held.calls, turn_bytes = t.turn_bytes + octet_length(held.calls::text)
+                FROM (SELECT ar.analysis_id, ar.revision, jsonb_build_array(jsonb_build_object(
+                          'question', ar.question, 'read_as', ar.response->>'read_as')) AS calls
+                      FROM "chat"."analysis_revision" ar WHERE ar.response->>'read_as' <> '') held
+                WHERE t.calls IS NULL AND held.analysis_id = t.analysis->>'analysis_id'
+                  AND held.revision = (t.analysis->>'revision')::int''',
+        ),
+    ),
 )
 
 # Legacy compatibility functions from the former request-time Wikidata fill path.

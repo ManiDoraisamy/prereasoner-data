@@ -115,10 +115,10 @@ def workbook_tables(catalog) -> list[dict]:
     return out
 
 
-def retry(question: str, tables: list[dict], guard) -> Retried:
+def retry(question: str, tables: list[dict], guard, in_view: str | None = None) -> Retried:
     """The retry of ``question`` over the request's ``tables`` (normalized: name, columns, rows), on the request's
-    database. ``guard`` is the one SQL guard (engine/tables.py TableQuery.guard). Never raises: a failed call is a
-    Retried with its error."""
+    database. ``guard`` is the one SQL guard (engine/tables.py TableQuery.guard); ``in_view`` the tab the client has in
+    view, by its name among ``tables``. Never raises: a failed call is a Retried with its error."""
     from engine.prepared import scratch_database
 
     with span("retry"), scratch_database() as database:
@@ -129,7 +129,7 @@ def retry(question: str, tables: list[dict], guard) -> Retried:
                 _typed_copies(connection, tables, copies)
             except (sqlite3.Error, OverflowError, ValueError) as exc:
                 return Retried(True, "", "", error=f"copies: {type(exc).__name__}: {exc}")
-            prompt = _prompt(question, connection, copies, database.active_sheet)
+            prompt = _prompt(question, connection, copies, in_view)
             try:
                 written = write_query(SYSTEM, prompt)
             except LLMUnavailable as exc:
@@ -271,7 +271,7 @@ def _shown(value) -> str:
 def _prompt(question: str, connection, copies: list[tuple[str, str | None]], in_view: str | None = None) -> str:
     """The question and its tables as the model reads them: per table its columns with their SQLite types, its row
     count, its first SAMPLE_ROWS lines, and the values of each text column that holds at most FEW_VALUES of them; the
-    tab the client has in view (engine/prepared.py RequestDatabase.active_sheet) when the workbook has several. A
+    tab the client has in view (``in_view``) when the workbook has several. A
     copy that continues a table split across copies (``_parts``) says so, and how to join it."""
     parts = []
     for name, continues in copies:

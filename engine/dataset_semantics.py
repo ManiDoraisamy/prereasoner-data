@@ -106,8 +106,9 @@ def validate_ops(ops, tables, *, attested=False):
         table = by_name.get(table_name)
         if table is None:
             raise DatasetOpError(f"dataset operation names a table that is not uploaded: {table_name!r}")
+        shown = table.get("display_name") or table_name     # what the person calls the sheet: the sentence may be their reply
         if column not in table["columns"]:
-            raise DatasetOpError(f"dataset operation names a column {column!r} that is not in {table_name!r}")
+            raise DatasetOpError(f"dataset operation names a column {column!r} that is not in {shown!r}")
         op = {"op": kind, "table": table_name, "column": column}
         basis = raw.get("basis")
         if not isinstance(basis, dict) or basis.get("source") != "conversation":
@@ -126,13 +127,13 @@ def validate_ops(ops, tables, *, attested=False):
             if not _ISO_CODE.match(currency) or currency not in ISO4217_CODES:
                 raise DatasetOpError(f"currency must be a supported ISO 4217 code, got {metadata.get('currency')!r}")
             if not _numeric_measure(table, column):
-                raise DatasetOpError(f"{table_name!r}.{column!r} must be a numeric monetary measure")
+                raise DatasetOpError(f"{shown!r}.{column!r} must be a numeric monetary measure")
             clean = {"currency": currency}
             date_column = metadata.get("date_column")
             if date_column is not None:
                 if date_column not in table["columns"]:
                     raise DatasetOpError(
-                        f"metadata date_column {date_column!r} is not a column of {table_name!r}")
+                        f"metadata date_column {date_column!r} is not a column of {shown!r}")
                 if not _valid_date_binding(table, column, date_column):
                     raise DatasetOpError(
                         f"metadata date_column {date_column!r} must contain an ISO date for every "
@@ -141,7 +142,7 @@ def validate_ops(ops, tables, *, attested=False):
             existing = next((c for c in table["columns"] if is_currency_source_column(c)), None)
             if existing is not None:
                 raise DatasetOpError(
-                    f"{table_name!r} already has a currency column ({existing!r}) — the uploaded data "
+                    f"{shown!r} already has a currency column ({existing!r}) — the uploaded data "
                     "outranks a conversational claim; edit the column instead")
             op["metadata"] = clean
         normalized.append(op)
@@ -203,7 +204,7 @@ def validate_replay(ops, tables):
         basis = raw.get("basis")
         if not (isinstance(basis, dict) and basis.get("attested") is True):
             raise DatasetOpError(
-                f"please restate the currency for {table_name!r}.{column!r}; its saved claim "
+                f"please restate the currency for {table.get('display_name') or table_name!r}.{column!r}; its saved claim "
                 "predates authenticated provenance"
             )
         validate_ops([raw], tables, attested=True)

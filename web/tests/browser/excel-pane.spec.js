@@ -389,9 +389,11 @@ test('the saved chat comes back as it was, with the turns the server kept meanwh
   const kept = (key, seq, question, reply, more) => ({key, seq, question, reply, status: 'answered', analysis: null, check: null, retry: null, ...more});
   const pane = await openPane(page, {replies: {'/api/spreadsheet/conversation/restore': {body: {conversation_id: conversation, source_hash: '7'.repeat(64),
     state: {client: 'prereasoner-excel-addon', version: 2, turns: [saved], history: [], syncedFingerprint: 'x', syncedSourceHash: '7'.repeat(64)},
-    turns: [kept(saved.key, 1, saved.question, saved.reply), kept('m'.repeat(32), 2, 'And in the north?', 'Two.')]}}}});
+    turns: [kept(saved.key, 1, saved.question, saved.reply), kept('m'.repeat(32), 2, 'And in the north?', 'Two.',
+      {calls: [{jobId: 'j2', question: 'And in the north?', read_as: 'the number of rows on "Q3 Orders" where Region is "North"'}]})]}}}});
   await expect(page.locator('.turn.user')).toHaveText(['How many orders are there?', 'And in the north?']);
   await expect(page.locator('.turn-answer')).toHaveText(['Three.', 'Two.']);
+  await expect(page.locator('.cotask')).toHaveText('read as \u201cthe number of rows on "Q3 Orders" where Region is "North"\u201d');
   await expect(page.locator('#topline')).toBeVisible();
   await expect(page.locator('#newConversation')).toHaveText('New chat');
   await opened(page, pane);

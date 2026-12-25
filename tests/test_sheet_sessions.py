@@ -51,8 +51,9 @@ def test_restore_returns_the_mapped_sidebar_snapshot():
         def fetchall(self):
             # the chat's kept turns, latest first (conversations._turn_rows): one the snapshot never saved
             assert 'FROM "chat"."conversation_turn"' in self.statements[-1][0] and self.statements[-1][1][0] == cid
-            return [("k" * 12, 2, "Where?", "answered", "Paris", None, None, None),
-                    ("j" * 12, 1, "Who?", "answered", "Sherlock Holmes", None, None, None)]
+            return [("k" * 12, 2, "Where?", "answered", "Paris", None, None, None, None),
+                    ("j" * 12, 1, "Who?", "answered", "Sherlock Holmes", None, None, None,
+                     [{"question": "Who?", "read_as": '"customer" of "Customers"'}])]
 
     cursor = Cursor()
     connection = _Connection(cursor)
@@ -64,6 +65,8 @@ def test_restore_returns_the_mapped_sidebar_snapshot():
     # the server's turns, in the order they settled, beside the snapshot that drew one of them
     assert [(turn["seq"], turn["question"], turn["reply"]) for turn in restored["turns"]] == [
         (1, "Who?", "Sherlock Holmes"), (2, "Where?", "Paris")]
+    # each with the calls its read-as line is drawn from: a chat opened again in the sidebar showed its answers without it
+    assert [turn["calls"] for turn in restored["turns"]] == [[{"question": "Who?", "read_as": '"customer" of "Customers"'}], None]
     assert connection.commits == 1 and connection.rollbacks == 0 and connection.closed
 
 

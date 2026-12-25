@@ -223,7 +223,8 @@ def _named_keys(edges, working, candidate):
 
 
 def _request_rows(stored_name, name, full, named, row_limit):
-    """The saved rows one request reads, and the warning that says what it left out.
+    """The saved rows one request reads, as a table under the name it was saved by (``display_name``, what an answer calls
+    it) beside its identifier ``name``, and the warning that says what it left out.
 
     A reference larger than the request budget keeps every row whose key the working tables name, the rows
     a join to it can match, then fills the budget with the others in key order. A key-order prefix dropped
@@ -233,7 +234,7 @@ def _request_rows(stored_name, name, full, named, row_limit):
     """
     rows = full["rows"]
     if len(rows) <= row_limit:
-        return table_from_rows(name, full["columns"], rows), None
+        return {**table_from_rows(name, full["columns"], rows), "display_name": stored_name}, None
     keys = join_keys(cells(table_from_rows(name, full["columns"][:1], [row[:1] for row in rows]), 0))
     matched = [index for index, key in enumerate(keys) if key in named]
     if len(matched) > row_limit:
@@ -241,7 +242,7 @@ def _request_rows(stored_name, name, full, named, row_limit):
                       f'rows and a request reads at most {row_limit:,}.')
     chosen = set(matched)
     chosen.update([index for index in range(len(rows)) if index not in chosen][:row_limit - len(matched)])
-    table = table_from_rows(name, full["columns"], [rows[index] for index in sorted(chosen)])
+    table = {**table_from_rows(name, full["columns"], [rows[index] for index in sorted(chosen)]), "display_name": stored_name}
     left = len(rows) - row_limit
     return table, (f'Saved reference "{stored_name}" has {len(rows):,} rows and a request reads {row_limit:,}: '
                    f'this answer read every row your data names and left out {left:,} other '

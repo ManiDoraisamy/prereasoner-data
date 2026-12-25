@@ -49,15 +49,15 @@
 </div>
 <script src="/lib/shared.js?v=4"></script>
 <script src="/lib/result-wire.js"></script>
-<script src="/lib/turn-renderer.js?v=13"></script>
+<script src="/lib/turn-renderer.js?v=14"></script>
 <script>
 window.WB_CONFIG = { endpoint: '/api/reason' };   // reason: composition over the uploaded sheets (+world joins)
 </script>
 <script src="/lib/workbook-reference.js"></script>
 <script src="/lib/upload-limits.js"></script>
 <script src="/lib/xlsx-reader.js"></script>
-<script src="/lib/workbook-conversations.js?v=14"></script>
-<script src="/lib/workbook.js?v=19"></script>
+<script src="/lib/workbook-conversations.js?v=15"></script>
+<script src="/lib/workbook.js?v=20"></script>
 <script>signInCode().catch(()=>fail(signInFailure(),{way:'reload'}));</script>
 <script type=module onerror="signInBlocked()">
 // ensureSignedIn resolves the uid, resolves null when redirecting to Google, and THROWS when a

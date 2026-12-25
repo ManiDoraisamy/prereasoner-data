@@ -441,6 +441,34 @@ def test_save_state_rejects_an_oversized_snapshot_and_rolls_back():
     assert connection.commits == 0 and connection.rollbacks == 1 and connection.closed
 
 
+def test_a_stored_sheet_keeps_its_own_name_and_a_sidebars_chat_its_hash():
+    """The store keeps the name on a sheet's tab ("Sales (US)" beside its identifier sales_us) where the sheet's import
+    record does not already give it. A chat a sidebar began has that record, so the hash of its sheets, which says
+    whether an answer there is stale and whether they must be sent again, is the one it had before names were kept.
+    The conversation gives every table's name (get_conversation), older chats' too."""
+    from engine.request_validation import validate_tables
+
+    record = {"sourceSheet": "Sales (US)", "sourceRange": "A1:B2", "sourceRows": {"encoding": "ranges", "count": 1, "ranges": [[0, 2, 1]]},
+              "columnBindings": [{"name": "id", "column": "A"}, {"name": "amount", "column": "B"}]}
+    sheet = {"name": "Sales (US)", "data": "id,amount\n1,2", "import": record, "source": {"kind": "google-sheets-addon"}}
+    kept = conversations._store_tables(validate_tables([sheet]))
+    assert kept == conversations._store_tables([{**sheet, "name": "sales_us"}]) and "display_name" not in kept[0], kept
+    totals = conversations._store_tables(validate_tables([sheet, {**sheet, "name": "Sales (US) summaries"}]))
+    assert [table["name"] for table in totals] == ["sales_us", "sales_us_summaries"], totals
+    assert not any("display_name" in table for table in totals), "the total rows the importer sets aside are named by their tab"
+
+    typed = conversations._store_tables(validate_tables([{"name": "Orders 2026.csv", "data": "id\n1"}, {"name": "orders", "data": "id\n1"}]))
+    assert [(table["name"], table.get("display_name")) for table in typed] == [("orders_2026", "Orders 2026.csv"), ("orders", None)], typed
+
+    row = ("total?", [*kept, *typed], None, "a" * 64, 1)
+    rules = [('SELECT c.initial_prompt', row, []), ('FROM "chat"."user_conversation" WHERE conversation_id', (1,), []),
+             (_SOURCE_ROW, ("a" * 64, 1), [])]
+    with patch.object(conversations, "_pg", return_value=_Connection(_Scripted(rules))):
+        tables = conversations.get_conversation("user", _CID)["tables"]
+    assert [table["display_name"] for table in tables] == ["Sales (US)", "Orders 2026.csv", "orders"], tables
+    assert [table["name"] for table in tables] == ["sales_us", "orders_2026", "orders"]
+
+
 def test_source_snapshot_hash_is_order_independent_but_value_sensitive():
     orders = {"name": "orders.csv", "data": "id,amount\n1,10\n"}
     tiers = {"name": "tier.csv", "data": "tier,discount\nGold,0.1\n"}
@@ -1492,14 +1520,15 @@ _CID = "c_" + "7" * 32
 _KEY = "k" * 32
 _ANALYSIS = {"analysis_id": "a_" + "8" * 32, "slug": "tier_totals", "revision": 2, "action": "create"}
 _CHECK = {"state": "decided", "level": "very_likely_correct", "reason": "The reading is the stock one."}
+_CALLS = [{"jobId": "j0", "question": "total by tier", "read_as": 'total of "amount" for each "tier" of "Orders"'}]
 
 
 _KEPT_AT = datetime(2026, 12, 16, 22, 0, tzinfo=timezone.utc)       # when the kept retry's workbook revision was completed
 _COMPLETED_AT = datetime(2026, 12, 16, 22, 30, tzinfo=timezone.utc)  # when a named workbook revision was completed
 
 
-def _turn_rules(*, owner=True, complete=True, row=None, count=(2, 2), version=2, kept_version=2, kept_completed=_KEPT_AT):
-    """``complete``: the named workbook revision is complete (at _COMPLETED_AT, or at the datetime given) or not.
+def _turn_rules(*, owner=True, complete=True, row=None, calls=None, count=(2, 2), version=2, kept_version=2, kept_completed=_KEPT_AT):
+    """``row``: the kept turn, ``calls`` its engine calls. ``complete``: the named workbook revision is complete (at _COMPLETED_AT, or at the datetime given) or not.
     ``version``: the dataset version it was computed on, the conversation's being 2; ``kept_version`` and
     ``kept_completed``: the kept retry's revision's (``kept_version`` None: the conversation holds it no more)."""
     done = None if complete is False else (_COMPLETED_AT if complete is True else complete, version, 2)
@@ -1509,7 +1538,7 @@ def _turn_rules(*, owner=True, complete=True, row=None, count=(2, 2), version=2,
             ("SELECT ar.dataset_version, ar.completed_at FROM", kept, []),
             ("ar.status = %s", done, []),
             ("SELECT COALESCE(SUM", (0,), []),
-            ("turn_key = %s FOR UPDATE", row, []),
+            ("turn_key = %s FOR UPDATE", None if row is None else (*row, calls), []),
             ("SELECT COUNT(*), COALESCE(MAX(seq), 0)", count, [])]
 
 
@@ -1558,7 +1587,7 @@ def test_a_settled_turn_is_kept_once_under_its_key_in_the_order_turns_settled():
     analysis revision keeps its place and drops the retry the earlier answer had, an analysis the chat holds no complete revision
     of is not named, and another person's conversation or a chat at its turn cap keeps nothing."""
     turn = {"question": "total by tier", "status": "answered", "reply": "Gold: 940.75 USD", "analysis": _ANALYSIS,
-            "check": _CHECK}
+            "check": _CHECK, "calls": _CALLS}
     limit = patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000)
 
     cursor = _Scripted(_turn_rules())
@@ -1569,12 +1598,13 @@ def test_a_settled_turn_is_kept_once_under_its_key_in_the_order_turns_settled():
     assert insert.startswith('INSERT INTO "chat"."conversation_turn"'), insert
     assert params[:6] == (_CID, _KEY, 3, "total by tier", "answered", "Gold: 940.75 USD"), params
     assert json.loads(params[6]) == _ANALYSIS and json.loads(params[7]) == _CHECK
-    assert params[8] == sum(len(part.encode("utf-8")) for part in ("total by tier", "Gold: 940.75 USD", params[6], params[7]))
+    assert json.loads(params[8]) == _CALLS and ", calls, " in insert, "the calls its read-as line is drawn from"
+    assert params[9] == sum(len(part.encode("utf-8")) for part in ("total by tier", "Gold: 940.75 USD", *params[6:9]))
     assert touch[0].startswith('UPDATE "chat"."conversation" SET last_active_at'), touch
     assert "prereasoner-conversation-quota:user" in cursor.statements[0][1][0]
     assert connection.commits == 1 and connection.rollbacks == 0 and connection.closed
 
-    same = (3, "total by tier", "answered", "Gold: 940.75 USD", _ANALYSIS, _CHECK, params[8], None)
+    same = (3, "total by tier", "answered", "Gold: 940.75 USD", _ANALYSIS, _CHECK, params[9], None)
     cursor = _Scripted(_turn_rules(row=same))
     with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
         assert conversations.TURNS.record("user", _CID, _KEY, turn) == {"key": _KEY, "seq": 3, "recorded": False}
@@ -1586,6 +1616,7 @@ def test_a_settled_turn_is_kept_once_under_its_key_in_the_order_turns_settled():
         assert conversations.TURNS.record("user", _CID, _KEY, turn)["seq"] == 3
     update = cursor.writes()[0]
     assert update[0].startswith('UPDATE "chat"."conversation_turn"') and "retry = NULL" in update[0], update
+    assert "calls = %s::jsonb" in update[0] and json.dumps(_CALLS, separators=(",", ":")) in update[1], update
     assert not any(text.startswith("INSERT") for text, _ in cursor.writes())
 
     cursor = _Scripted(_turn_rules(complete=False))
@@ -1627,10 +1658,13 @@ def test_a_retry_is_kept_beside_the_turn_it_retried_and_every_reader_sees_the_ke
              "analysis": {**_ANALYSIS, "revision": 3}, "calls": [{"jobId": "j1", "read_as": "total by tier"}]}
     limit = patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000)
     row = (4, "total by tier", "Gold: 900 USD", _ANALYSIS, _CHECK, 120, None)
-    cursor = _Scripted(_turn_rules(row=row))
+    cursor = _Scripted(_turn_rules(row=row, calls=_CALLS))
     with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
         assert conversations.TURNS.record_retry("user", _CID, _KEY, retry) == {"key": _KEY, "seq": 4, "recorded": True}
     (update, params), = cursor.writes()
+    assert params[1] == sum(len(part.encode("utf-8")) for part in (
+        "total by tier", "Gold: 900 USD", params[0], *(json.dumps(held, separators=(",", ":")) for held in (_ANALYSIS, _CHECK, _CALLS)))), \
+        "the turn's own calls stay, and stay counted"
     assert update.startswith('UPDATE "chat"."conversation_turn" SET retry = %s::jsonb'), update
     assert json.loads(params[0]) == retry and params[2:] == (_CID, _KEY)
     cursor = _Scripted(_turn_rules(row=None))
@@ -1638,12 +1672,12 @@ def test_a_retry_is_kept_beside_the_turn_it_retried_and_every_reader_sees_the_ke
         assert conversations.TURNS.record_retry("user", _CID, _KEY, retry) == {"key": _KEY, "recorded": False}
     assert cursor.writes() == []
 
-    kept = [("m" * 32, 2, "and silver?", "failed", "something went wrong; try again in a moment", None, None, None),
-            (_KEY, 1, "total by tier", "answered", "Gold: 900 USD", _ANALYSIS, _CHECK, retry)]   # latest first
+    kept = [("m" * 32, 2, "and silver?", "failed", "something went wrong; try again in a moment", None, None, None, None),
+            (_KEY, 1, "total by tier", "answered", "Gold: 900 USD", _ANALYSIS, _CHECK, retry, _CALLS)]   # latest first
     shaped = [{"key": _KEY, "seq": 1, "question": "total by tier", "status": "answered", "reply": "Gold: 900 USD",
-               "analysis": _ANALYSIS, "check": _CHECK, "retry": retry},
+               "analysis": _ANALYSIS, "check": _CHECK, "retry": retry, "calls": _CALLS},
               {"key": "m" * 32, "seq": 2, "question": "and silver?", "status": "failed",
-               "reply": "something went wrong; try again in a moment", "analysis": None, "check": None, "retry": None}]
+               "reply": "something went wrong; try again in a moment", "analysis": None, "check": None, "retry": None, "calls": None}]
     rules = [('FROM "chat"."conversation_turn" WHERE conversation_id = %s ORDER BY seq DESC LIMIT %s', None, kept),
              ('SELECT c.initial_prompt', ("total by tier", [], {"v": 3}, "a" * 64, 1), []),
              ('FROM "chat"."user_conversation" WHERE conversation_id', (1,), []),
@@ -1950,7 +1984,7 @@ def test_a_refused_turn_names_the_turn_kept():
     answer = "city \u2192 country: United States; average amount \u2192 USD: 876.00"
     row = (12, question, "answered", answer, first, mark, 140, None)
     shown = {"key": _KEY, "seq": 12, "question": question, "status": "answered", "reply": answer, "analysis": first,
-             "check": mark, "retry": None}
+             "check": mark, "retry": None, "calls": _CALLS}
     limit = patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000)
     second = {**first, "analysis_id": "a_" + "5" * 32}
     withdrawn = ('UPDATE "chat"."analysis_revision" SET status = %s, response = NULL, response_bytes = 0 WHERE analysis_id = %s AND revision = %s AND status = %s',
@@ -1971,7 +2005,7 @@ def test_a_refused_turn_names_the_turn_kept():
                                                                "reply": answer, "analysis": first,
                                                                "check": {**mark, "level": "likely_correct"}}, [], []),
     ]:
-        cursor = _Scripted(_turn_rules(row=row))
+        cursor = _Scripted(_turn_rules(row=row, calls=_CALLS))
         with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
             result = conversations.TURNS.record("user", _CID, _KEY, late)
         assert result == {"key": _KEY, "seq": 12, "recorded": False, "conflict": True, "turn": shown}, (case, result)
@@ -2022,6 +2056,7 @@ TESTS = [
     test_a_real_edit_makes_the_answer_shown_stale_in_the_syncs_own_response,
     test_a_late_save_cannot_replace_the_same_pages_newer_turn,
     test_save_state_rejects_an_oversized_snapshot_and_rolls_back,
+    test_a_stored_sheet_keeps_its_own_name_and_a_sidebars_chat_its_hash,
     test_source_snapshot_hash_is_order_independent_but_value_sensitive,
     test_source_replacement_advances_dataset_version_and_marks_analyses_stale,
     test_new_conversation_quota_counts_only_unexpired_conversations,

@@ -39,7 +39,7 @@ from engine.analysis import (
 from engine.decomposition import DecompositionError, validate_decomposition
 # AsyncGeminiClient is the turn's model client; tests replace this module attribute with a fake.
 from engine.llm import AsyncGeminiClient
-from engine.request_validation import REQUEST_ID_MOST, RequestValidationError, validate_question
+from engine.request_validation import REQUEST_ID_MOST, TURN_CALL_FIELDS, RequestValidationError, validate_question
 from mcp_server import engine_client
 from mcp_server.descriptions import DESCRIBE_DESC, QUERY_DESC
 from orchestrator.system_prompt import SYSTEM_PROMPT
@@ -600,6 +600,12 @@ def _turn_engines(result: dict[str, Any]) -> list[dict[str, Any]]:
     return [trace.get("engine") or {} for trace in result.get("traces") or () if isinstance(trace, dict)]
 
 
+def _turn_calls(result: dict[str, Any]) -> list[dict[str, str]]:
+    """The turn's engine calls as the store keeps them: what each client draws the answer's read-as line from."""
+    return [{name: trace[name] for name in TURN_CALL_FIELDS if isinstance(trace.get(name), str)}
+            for trace in result.get("traces") or () if isinstance(trace, dict)]
+
+
 def _turn_check(engines: list[dict[str, Any]]) -> dict[str, Any] | None:
     """The answer's mark as the clients read it (turn-renderer.js turnCheck): the last engine call's that has one."""
     return next((engine["check"] for engine in reversed(engines) if isinstance(engine.get("check"), dict)), None)
@@ -615,14 +621,16 @@ def _turn_version(engines: list[dict[str, Any]]) -> int | None:
 def settled_turn(message: str, result: dict[str, Any]) -> dict[str, Any]:
     """The turn the engine keeps (engine/conversations.py TurnStore) from what ``run_chat`` returned: the person's
     words, the reply they were shown, how the turn ended (answered, clarified, failed, or chat: no engine call), the
-    analysis its answer opened, as the web client notes it (the last engine call's), the answer's mark, and the version
-    of the sheets the answer read (which decides whether it is stale: engine/conversations.py _answer_stale)."""
+    analysis its answer opened, as the web client notes it (the last engine call's), the answer's mark, its engine calls
+    (_turn_calls: a chat opened again drew its answers without their read-as lines, 2026-12-25), and the version of the
+    sheets the answer read (which decides whether it is stale: engine/conversations.py _answer_stale)."""
     engines = _turn_engines(result)
     status = _TURN_ENDS.get(engines[-1].get("status"), "failed") if engines else "chat"
     analysis = next((engine["analysis"] for engine in reversed(engines) if isinstance(engine.get("analysis"), dict)),
                     None) if status == "answered" else None
     return {"question": message, "status": status, "reply": str(result.get("reply") or ""), "analysis": analysis,
-            "check": _turn_check(engines), "dataset_version": _turn_version(engines) if status == "answered" else None}
+            "check": _turn_check(engines), "calls": _turn_calls(result),
+            "dataset_version": _turn_version(engines) if status == "answered" else None}
 
 
 def retried_turn(result: dict[str, Any]) -> dict[str, Any] | None:
@@ -630,13 +638,10 @@ def retried_turn(result: dict[str, Any]) -> dict[str, Any] | None:
     client reads it from the retry's reply (workbook.js retryTurn): None when the retry brought no answer."""
     if not result.get("reply") or result.get("error"):
         return None
-    traces = [trace for trace in result.get("traces") or () if isinstance(trace, dict)]
     engines = _turn_engines(result)
     last = engines[-1] if engines else {}
-    calls = [{name: trace[name] for name in ("jobId", "question", "read_as") if isinstance(trace.get(name), str)}
-             for trace in traces]
     retry = {"reply": str(result["reply"]), "check": _turn_check(engines),
-             "analysis": last.get("analysis") if isinstance(last.get("analysis"), dict) else None, "calls": calls}
+             "analysis": last.get("analysis") if isinstance(last.get("analysis"), dict) else None, "calls": _turn_calls(result)}
     version = _turn_version(engines)
     if version is not None:
         retry["dataset_version"] = version

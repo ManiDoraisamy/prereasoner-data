@@ -77,8 +77,8 @@ test('one cell typed changes that cell alone, in its sheet and in the others', a
   await page.keyboard.type('35');
   await page.keyboard.press('Enter');
   const [sheet, other] = await askedOn(page, chat);
-  expect(sheet).toEqual({...report(), name: 'report', data: report().data.replace('Lamps,30', 'Lamps,35')});
-  expect(other).toEqual({...tiers, name: 'tiers'});
+  expect(sheet).toEqual({...report(), name: 'report', display_name: 'Report', data: report().data.replace('Lamps,30', 'Lamps,35')});
+  expect(other).toEqual({...tiers, name: 'tiers', display_name: 'Tiers'});
 });
 
 test('a paste that added columns is undone whole', async ({page}) => {
@@ -123,8 +123,8 @@ test.describe('a sheet the engine stores under its own name ("Orders", as "order
     await page.request.post('/__state', {data: {serveStore: true}});
     await page.getByRole('button', {name: 'Conversations', exact: true}).click();
     await Promise.all([page.waitForEvent('load'), page.locator('.convitem').first().click()]);
-    await page.waitForFunction(() => typeof BOOK !== 'undefined' && BOOK.some(sheet => sheet.name === 'orders'));   // the store's copy
-    await expect.poll(() => page.evaluate(() => BOOK.find(sheet => sheet.name === 'orders').rows[0].join())).toBe('1,Paris,5');
+    await page.waitForFunction(() => typeof BOOK !== 'undefined' && BOOK.some(sheet => sheet.name === 'Orders'));   // the store's copy, under the sheet's own name
+    await expect.poll(() => page.evaluate(() => BOOK.find(sheet => sheet.name === 'Orders').rows[0].join())).toBe('1,Paris,5');
   });
 
   test('a currency stated in the chat is shown on its column', async ({page}) => {

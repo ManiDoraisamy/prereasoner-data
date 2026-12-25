@@ -184,13 +184,13 @@ class QueryReplay:
         return held
 
 
-def retry_row(planner, item, selection) -> dict:
-    """Serving's retry of an erred question (engine/retry.py over the workbook its selection read, as
-    TableQuery.serve retries it), graded: right, wrong, unanswerable (the model says the sheet cannot answer it) or
+def retry_row(planner, item, selection, in_view=None) -> dict:
+    """Serving's retry of an erred question (engine/retry.py over the workbook its selection read and the tab in view, as
+    TableQuery.retry_answer asks it), graded: right, wrong, unanswerable (the model says the sheet cannot answer it) or
     failed (no query ran)."""
     from engine.retry import retry, workbook_tables
 
-    retried = retry(item.question, workbook_tables(selection.catalog), planner.guard)
+    retried = retry(item.question, workbook_tables(selection.catalog), planner.guard, in_view)
     outcome = ("right" if graded(item, retried.rows) else "wrong") if retried.answered else (
         "unanswerable" if not retried.answerable else "failed")
     return {"outcome": outcome, "sql": retried.sql, "reason": retried.reason, "error": retried.error,
@@ -1705,7 +1705,7 @@ def main() -> int:
                         selection = planner.select_query(item.question, tables)
                     row.update(selection_row(item, selection))
                     if query_replay is not None and row["kind"] == ERRED and name != "demo":
-                        row["retry"] = retry_row(planner, item, selection)
+                        row["retry"] = retry_row(planner, item, selection, database.active_sheet)
                 except ReplayMiss as miss:
                     book, tables = None, None
                     request.close()

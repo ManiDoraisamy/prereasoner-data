@@ -79,7 +79,8 @@ def normalize_table_name(name):
 
 def normalize_tables(tables):
     """Return the canonical table/row representation used by planning and execution: each table with its grid, the
-    one an uploaded sheet carries, else its header and rows (``table_grid``)."""
+    one an uploaded sheet carries, else its header and rows (``table_grid``), and the name its person gave it
+    (``display_name``) where it carries one."""
     normalized = []
     for table in tables:
         original_columns = list(table["columns"])
@@ -91,8 +92,15 @@ def normalize_tables(tables):
             "columns": columns,
             "rows": rows,
             "grid": table["grid"] if "grid" in table else table_grid(table["name"], header=original_columns, rows=rows),
+            **({"display_name": table["display_name"]} if table.get("display_name") else {}),
         })
     return normalized
+
+
+def tab_names(tables) -> dict[str, str]:
+    """{the name the engine reads a table by, its tab on the workbook -> the name its person gave it} of the tables that
+    carry one: what an answer calls each sheet (engine/program/catalog.py Catalog.titled)."""
+    return {str(table["grid"]["name"]): table["display_name"] for table in tables if table.get("display_name")}
 
 
 def _fk_columns(fk, side):
@@ -392,13 +400,16 @@ class TableQuery:
         the likeliest answer is answered, warned or very likely wrong (engine/program/closed.py ERRED: nothing is
         decided, and ``erred`` holds it). No model writes a program; the retry of an erred answer (``serve``,
         engine/retry.py) is the one written query. The candidates that returned rows are the pool, each its program's
-        typed AST (engine/program/lowering.py) and SQL with its read-as line as evidence. A question longer than
+        typed AST (engine/program/lowering.py) and SQL with its read-as line as evidence. The question is read on the
+        tabs' identifiers; the selection's catalog, which its answer, its steps and its read-as line are worded from,
+        calls each tab as its person does (``tab_names``). A question longer than
         ONE_QUERY_WORDS words whose answer is very likely wrong asks, in an analysis, for the decomposition proposal
         (engine/decomposition.py declined_compound). Raises LLMUnavailable when a Decisions call fails."""
         from engine.prepared import hold_sheet_vectors, scratch_database
         from engine.program.answer import ERRED, WARNED, answer
         from engine.program.closed import answer_masses
         from engine.program.lowering import to_query
+        from engine.program.output import read_as
         from engine.sql_ast import render_query
         from engine.sql_candidate import ScoredQuery
         from engine.sql_rank import PoolSelection
@@ -410,15 +421,17 @@ class TableQuery:
             said = database.answered(key, question, lambda: answer(question, prepared, store, database.active_sheet))
         mass, _first = answer_masses(said.probabilities, said.listed_answers)
         scores = [mass.get(answer_id, 0.0) for answer_id in said.listed_answers]
+        catalog = prepared.catalog.titled(tab_names(tables))
+        lines = said.listed_read_as if catalog is prepared.catalog else [read_as(program, catalog) for program in said.listed_programs]
         pool = []
-        for program, line, score in zip(said.listed_programs, said.listed_read_as, scores):
+        for program, line, score in zip(said.listed_programs, lines, scores):
             query = to_query(program, prepared.catalog)
             pool.append(ScoredQuery(query, render_query(query), score, (line,)))
         ranking = tuple(sorted(range(len(pool)), key=lambda index: (-scores[index], index)))
         erred = said.kind == ERRED
         return PoolSelection(tuple(pool), ranking, None if erred else said.pick, said.mark,
                              said.pick if erred else None, said.kind == WARNED, said.uncertain, said.runner_up,
-                             said.probabilities, said.listed_programs, said.listed_rows, prepared.catalog, store, _path_converts(question, targets),
+                             said.probabilities, said.listed_programs, said.listed_rows, catalog, store, _path_converts(question, targets),
                              said.alike, said.sure)
 
     @staticmethod
@@ -497,7 +510,8 @@ class TableQuery:
 
     def retry_answer(self, tables, question, explicit_fks=()):
         """The retry of an answer (engine/retry.py): Gemini 4 Neon writes the query over the workbook the question
-        reads (``workbook``: its tables and what the request's links reach), whatever the Decisions path read. It is
+        reads (``workbook``: its tables and what the request's links reach), whatever the Decisions path read, each tab
+        by the name its person gave it (``tab_names``), as its reason calls it. It is
         one request, the person's Retry: a client sends it by itself, in the background, for an answer ``serve`` gave
         marked very likely wrong, after that answer is on screen, and the retry's answer takes its place (owner,
         2026-11-27). The response has ``serve``'s shape: the retry's rows and query (``check`` retried), its word that
@@ -509,7 +523,9 @@ class TableQuery:
         norm, _fks = self.ingest(tables, explicit_fks=explicit_fks)
         with scratch_database() as database:
             _key, prepared, _targets = self.workbook(question, norm, database)
-            retried = retry(question, workbook_tables(prepared.catalog), self.guard)
+            names = tab_names(norm)
+            retried = retry(question, workbook_tables(prepared.catalog.titled(names)), self.guard,
+                            names.get(database.active_sheet, database.active_sheet))
         response = {"question": question, "sql": retried.sql or None, "valid": retried.answered, "error": None,
                     "result": None, "read_as": retried.reason or None, "model": retried_model(),
                     "tables": [{"name": table["name"], "columns": table["columns"], "n_rows": len(table["rows"])}
@@ -1128,7 +1144,8 @@ class StoreNames:
                 "column": name, "operation": "amount × rate" if converted else "knowledgebase lookup", **({"through": through} if through else {})}
 
     def value(self, table: str, column: str, value):
-        """``value`` of ``column`` as the sheet writes it: a fold in its spelling, any other cell as it is."""
+        """``value`` of ``column`` as the sheet writes it: a fold in its spelling, a tab by the name its person gave it
+        (CatalogTable.tab_name), any other cell as it is."""
         from engine.program.store import LABEL, LINE, fold_column, position_of
 
         held = self._held(table)
@@ -1137,8 +1154,10 @@ class StoreNames:
         if held is not None and column == LABEL and isinstance(value, str) and value:
             return next((line.label for line, folded in zip(held.lines, held.label_folds) if folded == value), value)
         position = position_of(column)
-        if held is None or position is None or column != fold_column(position) or not isinstance(value, str):
+        if held is None or position is None or not isinstance(value, str):
             return value
+        if column != fold_column(position):
+            return held.tab_name(position, value)
         return held.written_spelling.get(position, {}).get(value, value)
 
     def table_name(self, table: str) -> str:

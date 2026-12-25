@@ -15,6 +15,7 @@ from engine.request_limits import (
     read_json_object,
 )
 from engine.request_validation import (
+    MAX_QUESTION_CHARS,
     MAX_TABLE_IDENTIFIER_BYTES,
     MAX_TABLE_TOTAL_CHARS,
     MAX_UPLOAD_CELLS,
@@ -157,12 +158,16 @@ def test_a_turn_names_its_conversation_and_its_key_and_keeps_only_its_bounded_fi
     analysis = {"analysis_id": "a_" + "4" * 32, "slug": "tier_totals", "revision": 2, "action": "create",
                 "stale": False, "dataset_version": 1, "views": ["dropped"]}
     turn = {"id": cid, "key": key, "question": " total by tier ", "status": "answered", "reply": "Gold: 940.75 USD",
-            "analysis": analysis, "check": {"state": "decided", "level": "likely_correct"}}
+            "analysis": analysis, "check": {"state": "decided", "level": "likely_correct"},
+            "calls": [{"jobId": "j0", "question": "total by tier", "read_as": "x" * (MAX_QUESTION_CHARS + 5), "sql": "dropped"}]}
     conversation, kept_key, kept, retry = validate_turn_record(turn)
     assert (conversation, kept_key, retry) == (cid, key, None)
     assert kept == {"question": "total by tier", "status": "answered", "reply": "Gold: 940.75 USD",
                     "analysis": {k: v for k, v in analysis.items() if k != "views"},
-                    "check": {"state": "decided", "level": "likely_correct"}, "dataset_version": None}, kept
+                    "check": {"state": "decided", "level": "likely_correct"}, "dataset_version": None,
+                    # a line longer than a question is cut to one: the answer is kept all the same
+                    "calls": [{"jobId": "j0", "question": "total by tier", "read_as": "x" * (MAX_QUESTION_CHARS - 1) + "…"}]}, kept
+    assert validate_turn_record({**turn, "calls": None})[2]["calls"] == [], "a chat service from before the calls were kept"
     _, _, none, retried = validate_turn_record({"id": cid, "key": key, "retry": {
         "reply": "Gold: 941 USD", "check": None, "analysis": None,
         "calls": [{"jobId": "j1", "question": "total", "read_as": "total by tier", "sql": "dropped"}]}})
@@ -172,7 +177,8 @@ def test_a_turn_names_its_conversation_and_its_key_and_keeps_only_its_bounded_fi
                 {**turn, "key": "bad key " * 2}, {**turn, "status": "done"}, {**turn, "question": " "},
                 {**turn, "reply": 3}, {**turn, "analysis": {"slug": "x"}}, {**turn, "analysis": {**analysis, "revision": 0}},
                 {**turn, "check": ["level"]}, {"id": cid, "key": key, "retry": "yes"},
-                {"id": cid, "key": key, "retry": {"calls": [{}] * 21}}, {"key": key, "status": "chat", "question": "x"}):
+                {"id": cid, "key": key, "retry": {"calls": [{}] * 21}}, {**turn, "calls": [{}] * 21}, {**turn, "calls": ["j0"]},
+                {**turn, "calls": [{"read_as": 3}]}, {"key": key, "status": "chat", "question": "x"}):
         _refused(validate_turn_record, bad)
     assert _refused(validate_turn_record, {**turn, "reply": "x" * 100_001}).status_code == 413
     assert _refused(validate_turn_record, {**turn, "check": {"reason": "x" * 70_000}}).status_code == 413
@@ -255,7 +261,10 @@ def test_a_web_chat_turn_is_kept_as_it_settles_before_its_reply_leaves():
             outcome.update({"result": answered, "raise": None})
             assert ask(turnKey=key) == (200, [(cid, key, {"question": "total by tier", "status": "answered",
                                                           "reply": "Gold: 940.75 USD", "analysis": analysis,
-                                                          "check": check, "dataset_version": 3}, None,
+                                                          "check": check, "dataset_version": 3,
+                                                          "calls": [{"jobId": "j0", "question": "total by tier"},
+                                                                    {"jobId": "j1", "question": "total by tier",
+                                                                     "read_as": "total by customer tier"}]}, None,
                                                     "id-token")])
             assert ask() == (200, []), "a request with no turn key keeps nothing"
             outcome["result"] = {"reply": "Which tier do you mean?", "conversation_id": cid, "history": [],
@@ -265,7 +274,7 @@ def test_a_web_chat_turn_is_kept_as_it_settles_before_its_reply_leaves():
                                  "traces": []}
             assert ask(turnKey=key)[1][0][2] == {"question": "total by tier", "status": "chat",
                                                  "reply": "Hello! Ask me about your sheet.", "analysis": None,
-                                                 "check": None, "dataset_version": None}
+                                                 "check": None, "calls": [], "dataset_version": None}
             retried = {"state": "retried", "level": "likely_correct", "sql": "SELECT 1"}
             outcome["result"] = {"reply": "Gold: 941 USD", "conversation_id": cid, "history": [],
                                  "traces": [{"jobId": "j3", "question": "total by tier", "read_as": "total",
@@ -689,7 +698,7 @@ def test_chat_validation_normalizes_and_bounds_inputs():
         "analysis": {"action": "modify", "analysis_id": "a_" + "1" * 32,
                      "slug": "total_amount"},
     })
-    assert out[:3] == ("total amount", [{"name": "orders", "data": "id,amount\n1,2\n"}],
+    assert out[:3] == ("total amount", [{"name": "orders", "display_name": "orders", "data": "id,amount\n1,2\n"}],
                        [{"role": "user", "content": "hello"}])
     assert out[4] is None and out[5] == "verify"
     assert out[6] == {"action": "modify", "analysis_id": "a_" + "1" * 32,
@@ -794,6 +803,35 @@ def test_table_names_are_canonical_bounded_and_unique_at_every_boundary():
         assert [(table["name"], table["data"]) for table in sent] == [("2024_2", "amount\n1"), ("2024", "amount\n2")], sent
 
 
+def test_a_sheet_keeps_the_name_on_its_tab_beside_its_identifier():
+    """The identifier alone went on to the engine and into the store, so an answer and a chat opened again read "sheet1"
+    and "sales_us" (the owner's sidebar, 2026-12-25). The person's own name travels beside it, through the chat
+    service's own validation of an API chat's tables too, and a stored table's is read from its import record."""
+    from engine.request_validation import display_names
+
+    names = ["Sheet1", "Sales (US)", "Sales - US", "2024 売上", "2024 顧客", "Orders.csv"]
+    sent = [{"name": name, "data": "amount\n1"} for name in names]
+    once = validate_tables(sent)
+    assert [table["display_name"] for table in once] == names
+    assert [table["name"] for table in once] == canonical_table_names(names)
+    twice = validate_tables(once)
+    assert twice == once, "the engine names a table the chat service sent it as the chat service did"
+    assert [table["display_name"] for table in validate_tables(once[::-1])] == names[::-1]
+
+    def tab(name, sheet, **own):
+        return {"name": name, "data": "id,amount\n1,2", "import": {**_physical_import_metadata(), "sourceSheet": sheet}, **own}
+
+    for stored, shown in (
+        ([tab("sheet1", "Sheet1"), tab("sales_us", "Sales (US)")], ["Sheet1", "Sales (US)"]),        # a sidebar's chat
+        ([tab("sales_us", "Sales (US)"), tab("sales_us_2", "Sales - US")], ["Sales (US)", "Sales - US"]),
+        ([tab("jan", "Jan"), tab("jan_summaries", "Jan")], ["Jan", "Jan summaries"]),                # its total rows, set aside
+        ([tab("orders", "Sheet1")], ["orders"]),                 # a file of one sheet, kept before names were
+        ([tab("orders", "Sheet1", display_name="Orders 2026")], ["Orders 2026"]),
+        ([{"name": "orders", "data": "id\n1"}], ["orders"]),     # a table with no record of a sheet
+    ):
+        assert display_names(stored) == shown, (stored, display_names(stored))
+
+
 def test_the_tab_in_view_is_found_by_its_own_name():
     """A client names the tab in view as the sheet does. Named in no Latin letter it was always "t0", so in a workbook of
     Japanese tabs another tab was read as the one the person was looking at (2026-12-24). The import record holds each
@@ -823,7 +861,7 @@ def test_reason_validation_rejects_unbounded_or_invalid_fields():
         "jobId": "job_1",
     })
     assert valid["question"] == "total amount"
-    assert valid["tables"] == [{"name": "revenue_report", "data": "amount\n1"}]
+    assert valid["tables"] == [{"name": "revenue_report", "display_name": "Revenue Report.xlsx", "data": "amount\n1"}]
     assert valid["jobId"] == "job_1"
     sourced = validate_reason_request({
         "question": "total amount",
@@ -2335,6 +2373,7 @@ TESTS = [
     test_chat_validation_normalizes_and_bounds_inputs,
     test_a_long_conversation_keeps_its_most_recent_history_window,
     test_table_names_are_canonical_bounded_and_unique_at_every_boundary,
+    test_a_sheet_keeps_the_name_on_its_tab_beside_its_identifier,
     test_the_tab_in_view_is_found_by_its_own_name,
     test_reason_validation_rejects_unbounded_or_invalid_fields,
     test_a_tabs_rows_and_a_tables_characters_are_bounded_by_the_workbooks_cells_and_the_requests_characters,

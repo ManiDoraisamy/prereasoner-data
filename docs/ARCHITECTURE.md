@@ -287,6 +287,9 @@ replay. The legacy Wikidata schema migration is still pending.
    table count, per-table size, and aggregate size, then gives each display name a canonical table identifier
    of at most 34 bytes (`canonical_table_names`). Names that come out alike take the next free number and a name with no
    Latin letter or digit is `t0`, `t1`..., by the names alone, so the order the tabs are sent in changes no table's name.
+   The person's own name travels beside the identifier (`display_name`): the engine reads, links and asks its models by
+   the identifier, and an answer (its read-as line, steps, lineage, reason and retry) calls the sheet by the name on its
+   tab (`engine/program/catalog.py` `Catalog.titled`, `engine/tables.py` `tab_names`, `engine/provenance.py`).
 3. A client uploads a conversation's sheets once per change: `POST /api/conversation/sync` stores them (starting the
    conversation when there is none) and returns their `source_hash`; the web app sends it the moment a signed-in
    person picks a file, so the tables are prepared while the question is typed. A question then names them by
@@ -812,7 +815,8 @@ requests and responses.
 a PostgreSQL constraint before an identifier can name a schema. Conversation lists use a stable
 `(created_at, conversation_id)` cursor so equal timestamps do not skip rows.
 
-The source tables in a conversation retain their canonical upload names (`orders.csv` becomes `orders`). A
+The source tables in a conversation are kept under their identifiers (`orders.csv` becomes `orders`), each with the name
+its person gave it where its import record does not already say it (`conversations._store_tables`, `display_names`). A
 question loads them into its own database (see The Request Database); their preparations persist per table
 version, so a follow-up turn neither types nor matches unchanged data again. Derived sheets are not views: they are the
 executed SQL, rows, and provenance returned by the one planner and stored as an immutable analysis revision. Their
@@ -838,7 +842,8 @@ chat service keeps each turn of a client's chat as it settles, before its reply 
 a 409 and for the turn's retry): its question, how it ended (answered, clarified, failed, or chat), its reply, the
 analysis revision it answered with (only one the conversation holds complete), its mark and the version of the
 conversation's sheets its answer read (chat migration 15, `dataset_version`: the engine's response carries the version
-`begin_analysis` read, also when the workbook could not be saved); a retry's outcome is kept beside the answer it
+`begin_analysis` read, also when the workbook could not be saved), and its engine calls, which its read-as line is drawn
+from (chat migration 16, `calls`; an answer kept before it took its line from the workbook it saved); a retry's outcome is kept beside the answer it
 retried (only one naming a workbook the conversation holds complete, or none), with the version it read. Whether the
 answer shown is stale is decided on the last turn that answered (`conversations._answer_stale`). A client's
 snapshot (`conversation.state`, a sheet session's sidebar state) keeps how it drew each turn; every client opens a chat

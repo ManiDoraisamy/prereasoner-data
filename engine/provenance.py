@@ -245,10 +245,13 @@ def _record(kind: str, source: str, *, table=None, column=None, release_id=None,
 
 
 class ProvenanceContext:
-    """Decorate one request's HTTP response and streamed trace with column lineage."""
+    """Decorate one request's HTTP response and streamed trace with column lineage. A record names a table as its
+    person does (its ``display_name``); the engine's own evidence (a computation's columns, a stage's row keys) names
+    it by its identifier, which the lookups here are keyed by."""
 
     def __init__(self, tables, *, uploaded_count: int, reference_count: int = 0,
                  enrichment=None, dataset_semantics=()):
+        self._shown: dict[str, str] = {}
         self._by_column: dict[str, list[dict]] = {}
         self._by_location: dict[tuple[str, str], dict] = {}
         self._last: dict[str, dict] = {}
@@ -268,6 +271,7 @@ class ProvenanceContext:
 
         for index, table in enumerate(tables):
             name = str(table.get("name") or "")
+            shown = self._shown[name.casefold()] = str(table.get("display_name") or name)
             snapshot = {"name": name, "columns": tuple(table.get("columns") or ()),
                         "rows": tuple(tuple(row.get(c) for c in table["columns"]) if isinstance(row, dict)
                                       else tuple(row) for row in table.get("rows") or ()),
@@ -288,12 +292,12 @@ class ProvenanceContext:
                 asserted = asserted_columns.get((name.casefold(), str(column).casefold()))
                 if asserted is not None:
                     item = _record(
-                        "asserted", "conversation", table=name, column=str(column),
+                        "asserted", "conversation", table=shown, column=str(column),
                         operation="measure currency",
-                        inputs=(f'{name}.{asserted.get("column")}',),
+                        inputs=(f'{shown}.{asserted.get("column")}',),
                     )
                 else:
-                    item = _record(meta["kind"], meta["source"], table=name, column=str(column),
+                    item = _record(meta["kind"], meta["source"], table=shown, column=str(column),
                                    release_id=meta.get("release_id"))
                 self._by_column.setdefault(str(column).casefold(), []).append(item)
                 self._by_location[(name.casefold(), str(column).casefold())] = item
@@ -410,16 +414,16 @@ class ProvenanceContext:
         item = self._by_location.get((str(table).casefold(), str(column).casefold()))
         return deepcopy(item) if item is not None else self._catalog_record(column)
 
-    @staticmethod
-    def _expression_inputs(expression: dict) -> list[str]:
+    def _expression_inputs(self, expression: dict) -> list[str]:
         kind = expression.get("kind") if isinstance(expression, dict) else None
         if kind == "column":
-            return [f'{expression.get("table")}.{expression.get("column")}']
+            table = str(expression.get("table"))
+            return [f'{self._shown.get(table.casefold(), table)}.{expression.get("column")}']
         if kind == "aggregate":
-            return ProvenanceContext._expression_inputs(expression.get("operand") or {})
+            return self._expression_inputs(expression.get("operand") or {})
         if kind == "binary":
-            return (ProvenanceContext._expression_inputs(expression.get("left") or {})
-                    + ProvenanceContext._expression_inputs(expression.get("right") or {}))
+            return (self._expression_inputs(expression.get("left") or {})
+                    + self._expression_inputs(expression.get("right") or {}))
         return []
 
     def _expression_record(self, expression: dict, output_column: str) -> dict:

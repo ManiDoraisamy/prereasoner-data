@@ -394,6 +394,20 @@ test('a saved chat that cannot be read is tried again, and never replaced by a n
   expect(await calls(page, 'askPrereasoner')).toEqual([]);
 });
 
+test('a chat opened again keeps each answer\'s read-as line', async ({page}) => {
+  // The server kept no reading, so every answer a sidebar had not drawn itself came back without its line, and was saved
+  // so (2026-12-25). Each is the server's: of the turn this sidebar never drew, and of the one it saved with none.
+  const line = 'the total of Amount on "Sales (US)"';
+  const kept = (key, seq, question, reply, calls) => ({key: key.repeat(32), seq, question, reply, status: 'answered', analysis: null, check: null, retry: null, calls});
+  await openSidebar(page, orders, {}, {restored: {conversationId: conversation, sourceHash: '',
+    state: {client: 'google-sheets-addon', version: 2, history: [], turns: [{question: 'total?', reply: 'It is 180.', steps: [], asks: [], key: 'a'.repeat(32)}]},
+    turns: [kept('a', 1, 'total?', 'It is 180.', [{jobId: 'j1', question: 'total?', read_as: line}]),
+      kept('b', 2, 'and in the east?', 'It is 120.', [{jobId: 'j2', question: 'and in the east?', read_as: line + ' where Region is "East"'}]),
+      kept('c', 3, 'thanks', 'You are welcome.', null)]}});
+  await expect(page.locator('.turn.user')).toHaveText(['total?', 'and in the east?', 'thanks']);
+  await expect(page.locator('.cotask')).toHaveText([`read as \u201c${line}\u201d`, `read as \u201c${line} where Region is "East"\u201d`]);
+});
+
 test('a question in a chat deleted elsewhere is asked once more as a new chat, keeping the thread', async ({page}) => {
   // The chat service answered 500 to every question in a deleted conversation, and the sidebar kept
   // sending the dead id (2026-10-04). Its 404 now drops the id, and the question runs once more.

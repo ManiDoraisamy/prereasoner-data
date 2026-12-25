@@ -585,6 +585,8 @@ vm.runInContext(turnRendererSource, context, {filename: 'turn-renderer.js'});
     ['filtered', 'Kept only the rows where country is France.', 'orders', 'py'],
     ['total', 'Added up the values to get the total.', 'filtered', 'both']
   ]);
+  // A sheet is called what its tab is called: "Q3_Sales" read "Q3 Sales" (2026-12-25).
+  assert.strictEqual(R.stepsFromViews([{...views[0], inputs: ['Q3_Sales', 'Sales (US)']}])[0].lineage, 'Q3_Sales, Sales (US)');
   assert.strictEqual(R.stepStatus(views[0]), 'Filtering the rows…');
   // A filter's sentence reads every comparison in its label. The engine's month comparison names the
   // month: "total transfers signed in August" read "where signed = 8" (Chrome gate, 2026-10-02).

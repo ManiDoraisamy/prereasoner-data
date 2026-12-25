@@ -127,20 +127,21 @@ function page({ signedIn = true, sample = false } = {}) {
   }
   for (const [file, seen] of Object.entries(versions)) assert.strictEqual(seen.size, 1, `${file} at one version on every page`);
   const renderer = fs.readFileSync(path.join(pub, 'lib', 'turn-renderer.js'), 'utf8');
-  const loaderSource = [between(conversations, 'let conversationLoad=0;', 'async function openConversation'),
+  const loaderSource = [between(conversations, 'function ownSheets', 'function storedName('),
+    between(conversations, 'let conversationLoad=0;', 'async function openConversation'),
     between(conversations, 'function withKeptTurns', 'function restoreConvState')].join('\n');
-  async function opened(withRenderer, turns) {
+  async function opened(withRenderer, turns, tables = []) {
     const handed = [];
     const context = vm.createContext({ JSON, Object, Array, Map, String, Number, location: { pathname: '/', search: '' },
       API_BASE: 'https://engine.test', SS: { TABLES: 'pr_tables', Q: 'pr_q' }, conversationSourceFields: () => ({}),
-      SHEET_HANDOFF: { put: async (_key, _tables, { fields }) => { handed.push(fields); return true; } },
+      SHEET_HANDOFF: { put: async (_key, sheets, { fields }) => { handed.push(fields); handed.push(sheets); return true; } },
       window: { ensureToken: async () => 'token' },
-      fetch: async () => ({ ok: true, json: async () => ({ conversation_id: 'c_1', question: 'q', tables: [],
+      fetch: async () => ({ ok: true, json: async () => ({ conversation_id: 'c_1', question: 'q', tables,
         state: { v: 3, cid: 'c_1', turns: [{ q: 'Bravo', reply: 'Saved Bravo', key: 'a'.repeat(32) }], sheets: [], history: [] }, turns }) }) });
     if (withRenderer) { context.self = context.window; vm.runInContext(renderer, context); context.window.PrereasonerTurnRenderer = context.self.PrereasonerTurnRenderer || context.PrereasonerTurnRenderer; }
     vm.runInContext(loaderSource, context);
     assert.strictEqual(await vm.runInContext("loadConversation('c_1')", context), 200);
-    return handed[0];
+    return tables.length ? JSON.parse(JSON.stringify(handed[1])) : handed[0];
   }
   const keptTurns = [{ key: 'a'.repeat(32), seq: 1, question: 'Bravo', status: 'chat', reply: 'Saved Bravo' },
     { key: 'b'.repeat(32), seq: 2, question: 'What changed?', status: 'chat', reply: 'The second message.' }];
@@ -150,6 +151,10 @@ function page({ signedIn = true, sample = false } = {}) {
   assert.strictEqual(merged.pr_turns_read, 'c_1', 'a read the loader merged is marked done');
   assert.strictEqual((await opened(false, keptTurns)).pr_turns_read, null, 'a read no merge ran is left to the reason page');
   assert.strictEqual((await opened(true, undefined)).pr_turns_read, null, 'a reply without the kept turns is left to the reason page');
+
+  // A sheet of an opened chat is called what its tab is called; the store's identifier read "sales_us" (2026-12-25).
+  assert.deepStrictEqual(await opened(true, keptTurns, [{ name: 'sales_us', display_name: 'Sales (US)', data: 'a\n1' }, { name: 'orders', data: 'b\n2' }]),
+    [{ name: 'Sales (US)', data: 'a\n1' }, { name: 'orders', data: 'b\n2' }]);
 
   // A sheets upload's expanded body is bounded (upload-limits.js syncBytes, the engine's MAX_SYNC_BYTES, equal to one
   // request's body until Cloud Run measures more): a body past it is refused in words before it is sent, and one inside

@@ -496,7 +496,10 @@
       state.history = (Array.isArray(saved.history) ? saved.history : []).slice(-KEPT);
       if (Array.isArray(kept) && kept.length) {
         var merged = R.mergedTurns(state.turns, kept, {analysis: function (turn) { return turn.analysis; }});
-        state.turns = merged.turns.map(function (entry) { return entry.saved || keptTurn(entry.kept); });
+        state.turns = merged.turns.map(function (entry) {
+          return entry.saved ? Object.assign({}, entry.saved, {asks: R.mergedReadings(entry.saved.asks, entry.saved.reply, entry.kept)})
+            : keptTurn(entry.kept);
+        });
         if (merged.behind) {
           state.history = R.turnsHistory(state.turns.map(function (turn) {
             return {question: turn.question, reply: turn.reply, failed: !!turn.error};

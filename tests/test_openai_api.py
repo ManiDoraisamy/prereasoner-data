@@ -241,7 +241,7 @@ def test_the_route_answers_one_body_or_a_stream_with_the_retry_after_the_answer(
                 reply = json.loads(text)
                 assert reply["choices"][0]["message"]["content"].startswith("15\n\nLikely correct.")
                 assert reply["usage"]["prompt_tokens"] > 0
-                assert synced[0]["tables"] == [{"name": "sales", "data": SALES}]
+                assert synced[0]["tables"] == [{"name": "sales", "display_name": "sales", "data": SALES}]
                 assert asked[0]["tables"] == [] and asked[0]["source_hash"] == "a" * 64, "asked by the snapshot, carrying no rows"
                 assert asked[0]["principal"] == "api:openrouter" and not asked[0].get("retry")
                 status, text = _post(httpd.server_port, body, token="pr_wrong")

@@ -7,7 +7,8 @@ no hidden inputs. Every emitter of views (the deterministic plan's, `engine/dete
 any future path) and the renderer (`web/public/lib/workbook.js`)
 follow this contract. Do not restate these rules elsewhere; change them here.
 
-An uploaded table belongs to the conversation and keeps its canonical CSV stem (`orders`, `customers`). A
+An uploaded table belongs to the conversation and is shown under the name on its tab ("Sales (US)"), wherever a sheet, a
+step, a column or a read-as line names it; its identifier (`sales_us`) stays in the SQL and in the engine's own evidence. A
 conversation may contain several named analyses over those shared inputs. Each completed analysis revision stores
 the exact returned SQL, rows, and provenance. The UI shows short logical tab labels, while the wire-level derived
 view names are prefixed by the analysis slug: `total_sales_combined`, `total_sales_filtered`, and

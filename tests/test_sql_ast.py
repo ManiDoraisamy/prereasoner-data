@@ -2366,7 +2366,7 @@ def test_the_retry_reads_a_table_wider_than_sqlite_holds_in_parts():
         database = prepared.RequestDatabase(None, "wide")
         token = prepared._DATABASE.set(database)
         try:
-            outcome = retry("Bob's figure 2050", [wide, narrow], guard)
+            outcome = retry("Bob's figure 2050", [wide, narrow], guard, database.active_sheet)
             return outcome, database.connection.execute("SELECT name FROM temp.sqlite_master").fetchall()
         finally:
             prepared._DATABASE.reset(token)
@@ -2439,7 +2439,7 @@ def test_the_retry_reads_typed_copies_of_the_tables_and_leaves_the_database_alon
         database = prepared.RequestDatabase(None, "orders")
         token = prepared._DATABASE.set(database)
         try:
-            outcome = retry("which codes are over 50", tables, guard)
+            outcome = retry("which codes are over 50", tables, guard, database.active_sheet)
             left = database.connection.execute("SELECT name FROM temp.sqlite_master").fetchall()
             return outcome, left
         finally:

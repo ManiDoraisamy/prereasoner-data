@@ -381,7 +381,7 @@
           return source.sectionId && source.sectionId !== step.sectionId && source.sectionLabel
             ? source.sectionLabel : source.name;
         }
-        return clean(value).replace(/_/g, ' ');
+        return clean(value);
       }).join(', ');
     }
     var names = [], pattern = /(?:from|join)\s+"([^"]+)"/gi, match;
@@ -657,13 +657,14 @@
   }
 
   // A turn the server kept (engine/conversations.py TurnStore: {key, seq, question, status, reply, analysis, check,
-  // retry}) as a client shows it: the answer its retry put in its place (revisedTurn), else its own. ``calls``: the
-  // retry's engine calls when its answer took the turn's place, else null. A turn its retry answered is answered,
+  // retry, calls}) as a client shows it: the answer its retry put in its place (revisedTurn), else its own. ``calls``: the
+  // engine calls of the answer shown, which its read-as line is drawn from. A turn its retry answered is answered,
   // whatever its first attempt was: a failed turn left failed was drawn with the retry's answer and left out of the
   // transcript the assistant reads (the outside review of 89e23b0c, 2026-12-16).
   function keptTurn(kept) {
     var shown = {key: kept.key, question: String(kept.question || ''), status: kept.status || 'answered',
-      reply: String(kept.reply || ''), check: kept.check || null, analysis: kept.analysis || null, calls: null};
+      reply: String(kept.reply || ''), check: kept.check || null, analysis: kept.analysis || null,
+      calls: Array.isArray(kept.calls) ? kept.calls : null};
     if (kept.retry && typeof kept.retry === 'object') {
       var now = revisedTurn({reply: shown.reply, check: shown.check, analysis: shown.analysis}, kept.retry);
       shown.reply = now.reply;
@@ -757,6 +758,15 @@
     });
     if (!behind) behind = drawn.some(function (turn, at) { return turn !== mine[at]; });
     return {turns: out, behind: behind};
+  }
+
+  // What a merged turn's read-as line is drawn from (renderAsks): the readings its snapshot saved, else, for the same
+  // answer, those of the calls the server keeps. A chat opened again before the server kept them saved its earlier
+  // answers with none, and drew them without the line ever after (2026-12-25).
+  function mergedReadings(saved, reply, kept) {
+    if (saved && saved.length) return saved;
+    return kept && kept.calls && String(reply || '') === kept.reply
+      ? kept.calls.map(function (call) { return String(call.read_as || call.question || ''); }) : [];
   }
 
   // The transcript the assistant reads ([{role, content}]), rebuilt from a chat's turns ({question, reply, failed}): a
@@ -964,6 +974,7 @@
     anotherRun: anotherRun,
     keptTurn: keptTurn,
     mergedTurns: mergedTurns,
+    mergedReadings: mergedReadings,
     newTurnKey: newTurnKey,
     owesRetry: owesRetry,
     turnsHistory: turnsHistory,

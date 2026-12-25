@@ -221,14 +221,40 @@ def told_apart(table: CatalogTable, positions) -> dict[str, str]:
     return {table.columns[position].name: table.columns[position].path[level] for position in positions}
 
 
+def _sheet_columns(program: Program) -> tuple[Col | None, ...]:
+    """The column whose cells stand at each place of a program's rows, as its query shows them (_displayed): a shown
+    column, a group's key; None for a key read by its day, its month or its year. Places past them hold figures."""
+    if isinstance(program, Show) or (isinstance(program, Rank) and program.entity == ENTITY_LINE and program.place is None):
+        return program.shown
+    if isinstance(program, Groups):
+        return (program.key,) if program.listing else ()
+    if isinstance(program, Breakdown):
+        return program.groups if program.grain is None else (None, *program.groups[1:])
+    if isinstance(program, Rank) and program.entity == ENTITY_GROUP and program.place is None and program.grain is None and not program.items and not program.bands:
+        return (program.key,) if program.also is None else (program.key, program.also)
+    return ()
+
+
+def _tabs_named(program: Program, rows: tuple[tuple, ...], catalog) -> tuple[tuple, ...]:
+    """``rows`` with each cell naming the tab a line stands on by the name its person gave that tab (``catalog`` shown
+    by them: Catalog.titled): "Jan 2026" for the group jan_2026 of three months' tabs read as one."""
+    named = {at: catalog.table(column.table) for at, column in enumerate(_sheet_columns(program))
+             if column is not None and column.position == catalog.table(column.table).tab_position}
+    if not named:
+        return rows
+    return tuple(tuple(named[at].tab_name(named[at].tab_position, cell) if at in named else cell for at, cell in enumerate(row)) for row in rows)
+
+
 def answered(program: Program, rows, catalog) -> tuple[tuple, ...]:
     """The rows as the answer gives them, the choice having read them as shown (_displayed): a verdict says Yes or No,
     a cell the answer takes from a column of numbers or days (a shown cell, the top line's, a column's lowest or
-    highest) reads as the sheet writes it ("£5.00", "April 27, 1966") where the column writes that value one way, and
-    the column a rank across columns names is called by what tells it apart from the others compared (told_apart)."""
+    highest) reads as the sheet writes it ("£5.00", "April 27, 1966") where the column writes that value one way, a
+    tab by the name its person gave it (_tabs_named), and the column a rank across columns names is called by what
+    tells it apart from the others compared (told_apart)."""
     rows = tuple(tuple(row) for row in rows)
     if not rows:
         return rows
+    rows = _tabs_named(program, rows, catalog)
     if isinstance(program, Rank) and program.entity == ENTITY_PEER:
         apart = told_apart(catalog.table(program.table), program.peers)
         return tuple((apart.get(row[0], row[0]), *row[1:]) for row in rows) if apart else rows
@@ -274,7 +300,7 @@ def _writings(table, position: int) -> dict[tuple, str]:
     held: dict[tuple, set[str]] = {}
     for at, line in enumerate(table.lines):
         cell = line.cells.get(position)
-        raw = cell.raw if cell is not None else None
+        raw = table.tab_name(position, cell.raw) if cell is not None else None
         written = " ".join(raw.split()) if isinstance(raw, str) else table.written[position][at]
         number, day = table.numbers[position][at], table.days[position][at]
         key = ("number", float(number)) if number is not None else ("day", day) if day is not None else None

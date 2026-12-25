@@ -1238,7 +1238,7 @@ function wireGrid(){                                          // one delegated s
   sc.addEventListener('paste', cellPasteEvent);
   sc.addEventListener('focusout', ev=>{ if(INEDIT){ const to=ev.relatedTarget; if(!to||!to.classList||!to.classList.contains('wbc')) commitEdit(); } });
 }
-// The copy the sheets a turn sends were edited from: each sheet's name and CSV as SHEETS held them before the person's
+// The copy the sheets a turn sends were edited from: each sheet's stored name and CSV as SHEETS held them before the person's
 // edit went in, the copy the upload record names. Read when the store refuses a sync as moved since (mergeMovedSheets),
 // and kept until the turn's question is taken on the sheets it sent (sentEditBase) or the page takes the store's
 // (adoptStoredInputs): a client that names no base (the sidebar, or a page from before base_hash) can sync an older copy
@@ -1254,7 +1254,7 @@ let UNSENT=null;
 function syncInputsToSheets(){                                // serialize edited input sheets back to SHEETS before a run
   const cid=convId();
   settleDirty(); if(editKeepOwed)storeInputEdits();           // the record holds the edit the turn sends, written now
-  if(!EDIT_BASE||EDIT_BASE.cid!==cid) EDIT_BASE={cid, sheets:SHEETS.map(s=>({name:s.name,data:s.data}))};
+  if(!EDIT_BASE||EDIT_BASE.cid!==cid) EDIT_BASE={cid, sheets:SHEETS.map((s,i)=>({name:storedName(i),data:s.data}))};
   if(!UNSENT||UNSENT.cid!==cid) UNSENT={cid, sheets:SHEETS.map(s=>({...s}))};
   BOOK.forEach(s=>{ if(s.cls==='input'&&s._edited!==false&&s.si!=null&&SHEETS[s.si])Object.assign(SHEETS[s.si],editedSheet(s)); });   // a sheet nobody touched stays as it came
 }
@@ -1292,7 +1292,7 @@ async function mergeMovedSheets(token,cid){
   const there=[], held=[], edits=[], gone=[];
   const cell=(name,cols,r,c)=>name+', '+(cols[c]||'column '+(c+1))+', row '+(r+1);
   for(const m of mine){
-    const b=one(base,m.name), t=one(stored.tables,m.stored);
+    const b=one(base,m.stored), t=one(stored.tables,m.stored);
     if(b&&b.data===m.data){                                   // not edited here: the stored sheet stands, its changes named
       if(!t||t.data===b.data) continue;
       const seen=mergeSheet(parseCSV(b.data),parseCSV(b.data),parseCSV(t.data));
@@ -1310,7 +1310,7 @@ async function mergeMovedSheets(token,cid){
     if(merged.added>0) there.push(m.name+': '+merged.added+' row'+(merged.added===1?'':'s')+' added');
     merged.both.forEach(d=>held.push(cell(m.name,merged.cols,d.r,d.c)+': '+(d.theirs||'(empty)')+' there, '+(d.mine||'(empty)')+' here'));
   }
-  stored.tables.forEach(t=>{ if(!mine.some(m=>m.stored===t.name)) there.push(t.name+': a sheet added'); });
+  stored.tables.forEach(t=>{ if(!mine.some(m=>m.stored===t.name)) there.push((t.display_name||t.name)+': a sheet added'); });
   const listed=items=>items.slice(0,NOTE_CELLS).join('; ')+(items.length>NOTE_CELLS?'; and '+(items.length-NOTE_CELLS)+' more':'');
   const asHeld=note=>Object.assign(new Error(note),{held:true});
   if(gone.length){                                            // the page keeps its whole copy, sent in place of the stored one
@@ -1321,7 +1321,7 @@ async function mergeMovedSheets(token,cid){
   }
   await takeStoredSheets(cid,stored);                         // the stored sheets drawn: the baseline the person's cells now differ from
   UNSENT=null;
-  edits.forEach(e=>{ const sh=BOOK.find(s=>s.cls==='input'&&s.si!=null&&SHEETS[s.si]&&SHEETS[s.si].name===e.stored);
+  edits.forEach(e=>{ const sh=BOOK.find(s=>s.cls==='input'&&s.si!=null&&SHEETS[s.si]&&storedName(s.si)===e.stored);
     if(sh) Object.assign(sh,e.merged?{cols:e.merged.cols,rows:e.merged.rows}:inputOf(e.mine)); });
   refreshDirty(); paint();                                    // the person's cells, kept across a reload (keepInputEdits)
   if(held.length) throw asHeld('Not sent: another tab, device or the sidebar changed what you edited since your copy. '

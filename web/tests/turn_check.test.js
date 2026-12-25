@@ -171,6 +171,21 @@ let merged = R.mergedTurns(saved, server, web);
 assert.strictEqual(merged.behind, false);
 assert.deepStrictEqual(merged.turns.map(turn => turn.saved), saved, 'every turn as its client drew it');
 assert.deepStrictEqual(merged.turns.map(turn => turn.key), [k1, k2, k3], "in the server's order");
+// What a turn's read-as line is drawn from: the readings its page saved; where it saved none, the same answer's as the
+// server keeps them (a chat opened again in the sidebar drew its earlier answers without the line, 2026-12-25); another
+// answer's never.
+const reading = 'the total of Amount on "Sales (US)"', calls = [{jobId: 'j', question: 'total amount', read_as: reading}];
+const withCalls = R.keptTurn(kept(1, k1, 'total amount', 'Your total is 180.', {calls}));
+assert.deepStrictEqual(withCalls.calls, calls);
+assert.deepStrictEqual(R.mergedReadings([], 'Your total is 180.', withCalls), [reading]);
+assert.deepStrictEqual(R.mergedReadings(undefined, 'Your total is 180.', withCalls), [reading]);
+assert.deepStrictEqual(R.mergedReadings(['as drawn'], 'Your total is 180.', withCalls), ['as drawn']);
+assert.deepStrictEqual(R.mergedReadings([], 'Your total is 190.', withCalls), []);
+assert.deepStrictEqual(R.mergedReadings([], 'Your total is 180.', R.keptTurn(kept(1, k1, 'total amount', 'Your total is 180.'))), []);
+assert.deepStrictEqual(R.mergedReadings([], 'from before', null), []);
+// A retry's answer in the turn's place is read as its own calls say.
+assert.deepStrictEqual(R.keptTurn(kept(1, k1, 'q', 'a', {calls, retry: {reply: 'b', check: {state: 'retried',
+  level: 'likely_correct'}, analysis: null, calls: [{jobId: 'r', read_as: 'by the retry'}]}})).calls, [{jobId: 'r', read_as: 'by the retry'}]);
 // A snapshot one turn short (another tab asked it, or the page went first): the server's turn is in the chat.
 merged = R.mergedTurns(saved.slice(0, 1), server, web);
 assert.strictEqual(merged.behind, true);

@@ -505,8 +505,9 @@ test('sign in, upload, answer, inspect trace, follow up, and delete',async({page
   await expect(page.locator('.turn-answer').first()).toHaveText('Your total is 180.');
   await expect(page.locator('.turn-reasoning')).toHaveAttribute('open','');
   const linkedParts=page.locator('.turn.ai').locator(':scope > .turn-content').first().locator(':scope > *');
-  await expect(linkedParts.nth(0)).toHaveClass(/turn-reasoning/);
-  await expect(linkedParts.nth(1)).toHaveClass(/turn-answer/);
+  await expect(linkedParts.nth(0)).toHaveText('read as \u201cthe total of amount\u201d');     // kept with the turn, no snapshot needed
+  await expect(linkedParts.nth(1)).toHaveClass(/turn-reasoning/);
+  await expect(linkedParts.nth(2)).toHaveClass(/turn-answer/);
   expect((await (await page.request.get('/__state')).json()).requestCount).toBe(requestsBeforeLinkedOpen);
 
   const deleteChat=page.getByTitle('Delete chat');
@@ -1236,6 +1237,35 @@ test('a recalculation ends with its turn',async({page})=>{
 // device (the Chrome gate of 00542-sar, 2026-12-15: 6 of 24 chats one turn short). A page whose snapshot lacks a kept
 // turn opens the chat with every turn and on its latest answer's workbook, asking nothing again; one whose snapshot
 // holds every turn opens as saved.
+test('a chat opened again shows each sheet\'s own name and each answer\'s read-as line',async({page})=>{
+  // The store names a sheet by its identifier, and the page drew that: "Sales (US)" came back as "sales_us" (2026-12-25).
+  await mockAuth(page);await page.goto('/');
+  const book=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(book,XLSX.utils.aoa_to_sheet([['item','amount'],['x',100],['y',80]]),'Sales (US)');
+  XLSX.utils.book_append_sheet(book,XLSX.utils.aoa_to_sheet([['item','cost'],['x',7],['y',8]]),'orders_2026');
+  await page.locator('#file').setInputFiles({name:'theirs.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    buffer:Buffer.from(XLSX.write(book,{type:'buffer',bookType:'xlsx'}))});
+  await expect(page.locator('#chips .nm')).toHaveText(['Sales (US)','orders_2026']);
+  await page.locator('#q').fill('total amount');
+  await page.getByRole('button',{name:'Ask',exact:true}).click();
+  await expect(page.locator('.turn-answer').last()).toContainText('Your total is 180.');
+  const line='read as \u201cthe total of amount\u201d', cid='c_0123456789abcdef0123456789abcdef';
+  await expect(page.locator('.cotask')).toHaveText(line);
+  await page.request.post('/__state',{data:{serveStore:true}});
+  // Opened in a tab that never held it, from the store alone; then with the snapshot a page saved before the server kept the line.
+  for(const snapshot of [null,'without its line']){
+    await page.evaluate(keep=>{ const held=JSON.parse(sessionStorage.getItem('pr_conv_state')||'null');
+      sessionStorage.clear(); if(keep&&held){held.turns.forEach(turn=>{delete turn.read;});sessionStorage.setItem('pr_conv_state',JSON.stringify(held));} },snapshot);
+    await page.goto('/reason/'+cid);
+    await expect(page.locator('.turn-answer').last()).toContainText('Your total is 180.');
+    await expect(page.locator('.cotask')).toHaveText(line);
+    await expect.poll(()=>page.evaluate(()=>SHEETS.map(sheet=>sheet.name))).toEqual(['Sales (US)','orders_2026']);
+    await expect(page.locator('.wtab',{hasText:'Sales (US)'})).toHaveCount(1);
+    await expect(page.locator('.wtab',{hasText:'sales_us'})).toHaveCount(0);
+    expect(await page.evaluate(()=>SHEETS.map((_,at)=>storedName(at)))).toEqual(['sales_us','orders_2026']);
+  }
+});
+
 test('a turn kept on the server but missing from this tab\'s snapshot is in the chat when it reloads',async({page})=>{
   await mockAuth(page);
   await page.goto('/?load=orders-tiers');

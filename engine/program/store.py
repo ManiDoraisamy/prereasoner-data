@@ -56,14 +56,15 @@ def table_id_of(sql_name: str) -> str:
 
 
 def request_name(catalog: Catalog, sql_name: str, column: str) -> tuple[str, str]:
-    """A store column as the request names it: the table by its tab, a column a position stores (text_column,
+    """A store column as the request names it: the table by its tab's own name in the request (``table.tab``, never the
+    name an answer shows it by: CatalogTable.titled), a column a position stores (text_column,
     fold_column, number_column, day_column, words_column) by its header, as the request's own schema names them; any
     other (a table no catalog table stores, a line's role or label) as it is."""
     held = catalog.by_id.get(table_id_of(sql_name)) if sql_name.startswith("_") else None
     if held is None:
         return sql_name, column
     position = position_of(column)
-    return held.tab, held.column_name(position) if position is not None and position < len(held.table.columns) else column
+    return held.table.tab, held.column_name(position) if position is not None and position < len(held.table.columns) else column
 
 
 def position_of(column: str) -> int | None:

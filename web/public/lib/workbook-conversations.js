@@ -40,7 +40,7 @@ function sourceKind(tables){
 function conversationSourceFields(j){
   const info={cid:j.conversation_id,kind:sourceKind(j.tables),stale:!!j.stale};
   // A fresh fingerprint will be computed from the actual workbook after opening.
-  const uploaded=j.source_hash?JSON.stringify({cid:j.conversation_id,sourceHash:j.source_hash,fingerprint:''}):null;
+  const uploaded=j.source_hash?JSON.stringify({cid:j.conversation_id,sourceHash:j.source_hash,fingerprint:'',names:storedNames(j.tables)}):null;
   return {[SS.SOURCE_INFO]:JSON.stringify(info),[SS.UPLOADED]:uploaded};
 }
 
@@ -56,10 +56,14 @@ async function sheetsFingerprint(){
   return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
 }
 function uploadRecord(){try{return JSON.parse(sessionStorage.getItem(SS.UPLOADED)||'null');}catch(_){return null;}}
-// The name the store keeps the page's sheet `at` by, which is the engine's name for it: "Q3 Sales" is "q3_sales" there. A
-// sheet opened from the store has it already; of one this page sent, the upload's answer said it. Compared by the page's
-// own name, an edit kept for "Orders" found no sheet when its chat was opened again, and another tab's edit of it was
-// overwritten (2026-12-24).
+// The sheets a conversation stores as the page holds them: each called what its person called it. The store's own name for
+// it stays in the upload record (storedName): a chat opened again showed "Q3 Sales" as "q3_sales" (2026-12-25).
+function ownSheets(tables){ return (tables||[]).map(({display_name,...sheet})=>({...sheet,name:display_name||sheet.name})); }
+function storedNames(tables){ return (tables||[]).map(sheet=>sheet.name); }
+// The name the store keeps the page's sheet `at` by, which is the engine's name for it: "Q3 Sales" is "q3_sales" there.
+// The upload record holds it, from the store's sheets or from the upload's answer. Compared by the page's own name, an
+// edit kept for "Orders" found no sheet when its chat was opened again, and another tab's edit of it was overwritten
+// (2026-12-24).
 function storedName(at){
   const last=uploadRecord(), names=last&&last.cid===convId()&&last.names;
   return names&&names.length===SHEETS.length?names[at]:(SHEETS[at]||{}).name;
@@ -139,10 +143,10 @@ async function storedSheets(token,cid){
 }
 // The page takes stored sheets `j` as its own: shown in place of its input sheets, the copy its upload record names.
 async function takeStoredSheets(cid,j){
-  SHEETS.splice(0,SHEETS.length,...j.tables);
+  SHEETS.splice(0,SHEETS.length,...ownSheets(j.tables));
+  try{sessionStorage.setItem(SS.UPLOADED,JSON.stringify({cid,sourceHash:j.source_hash,fingerprint:'',names:storedNames(j.tables)}));}catch(_){}
   if(typeof adoptStoredInputs==='function')adoptStoredInputs();
-  const fingerprint=await sheetsFingerprint();
-  try{sessionStorage.setItem(SS.UPLOADED,JSON.stringify({cid,sourceHash:j.source_hash,fingerprint}));}catch(_){}
+  await settleUploadRecord();
   await SHEET_HANDOFF.put(SS.TABLES,SHEETS,{current:()=>convId()===cid}).catch(()=>{});
 }
 // One sheet's three copies, each {cols, rows} as parseCSV reads them: `base`, the copy the person edited; `mine`, the
@@ -233,7 +237,7 @@ async function loadConversation(id){
     const merged=Array.isArray(j.turns)&&!!(window.PrereasonerTurnRenderer&&window.PrereasonerTurnRenderer.mergedTurns);
     const fields={...conversationSourceFields(j),[SS.OWNER]:window.__uid||null,[SS.Q]:j.question||'',
       pr_conv_state:st?JSON.stringify(st):null,pr_orch_history:null,pr_conversation_id:id,pr_turns_read:merged?id:null};
-    const stored=await SHEET_HANDOFF.put(SS.TABLES,j.tables||[],{current,fields});
+    const stored=await SHEET_HANDOFF.put(SS.TABLES,ownSheets(j.tables),{current,fields});
     return stored&&current()?200:null;
   }catch(_){return current()?0:null;}
 }
@@ -569,9 +573,9 @@ function withKeptTurns(st,kept,cid){
   if(!Array.isArray(kept)||!kept.length||!shared||!shared.mergedTurns)return st;
   const base=(st&&[1,2,3].includes(st.v)&&(!st.cid||st.cid===cid))?st:{v:3, cid, turns:[], sheets:[], history:[]};
   const merged=shared.mergedTurns(base.turns,kept,{question:t=>t.q,reply:t=>t.reply,analysis:t=>t.analysis});
-  const turns=merged.turns.map(({saved,kept:view})=>saved||{q:view.question, reply:view.reply, analysis:view.analysis,
-    check:view.check, key:view.key, failed:view.status==='failed'||undefined,
-    read:view.calls?view.calls.map(c=>c.read_as||c.question):undefined});
+  const turns=merged.turns.map(({saved,kept:view})=>saved?{...saved,read:shared.mergedReadings(saved.read,saved.reply,view)}:{q:view.question,
+    reply:view.reply, analysis:view.analysis, check:view.check, key:view.key, failed:view.status==='failed'||undefined,
+    read:shared.mergedReadings(null,view.reply,view)});
   if(!merged.behind)return {...base, turns};
   return {...base, turns, behind:true, viewedAnalysis:null,
     history:shared.turnsHistory(turns.map(t=>({question:t.q, reply:t.reply, failed:t.failed})))};

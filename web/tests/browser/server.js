@@ -34,8 +34,10 @@ function sourceHash(tables){
 // The engine stores a sheet under its own name of it, and its answers name it so: "Orders" is "orders" there
 // (engine/request_validation.py canonical_table_names, of which this does what these tests' names need).
 function storedTables(tables){
-  return tables.map(table=>({...table,name:String(table.name).toLowerCase().replace(/[^a-z0-9]+/g,'_')}));
+  return tables.map(table=>({...table,display_name:table.name,name:String(table.name).replace(/\.csv$/i,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'')}));
 }
+// The plain reading of the query that ran, which the turn's read-as line shows.
+function readAs(question){ return 'the total of amount'+(/paris/i.test(question||'')?' where city is "Paris"':''); }
 // The stored orders of one city, as the engine's filter reads them from the sheets the conversation stores.
 function csvRow(line){ const cells=[]; let cell='',quoted=false;
   for(const ch of line){ if(ch==='"')quoted=!quoted; else if(ch===','&&!quoted){ cells.push(cell); cell=''; } else cell+=ch; }
@@ -244,11 +246,11 @@ const server=http.createServer(async(req,res)=>{
       const kept=state.kept=state.kept||[], at=kept.findIndex(turn=>turn.key===body.turnKey);
       if(body.retry){ if(at>=0)kept[at].retry={reply,check:null,analysis,calls:[{jobId:'test',question:body.message}]}; }
       else{ const turn={key:body.turnKey,seq:at>=0?kept[at].seq:kept.length+1,question:body.message,status:'answered',
-        reply,analysis,check:null,retry:null};
+        reply,analysis,check:null,retry:null,calls:[{jobId:'test',question:body.message,read_as:readAs(body.message)}]};
         if(at>=0)kept[at]=turn; else kept.push(turn); }
     }
     return send(res,200,{reply,
-      traces:[{jobId:'test',question:body.message,engine:shaped(raw)}],
+      traces:[{jobId:'test',question:body.message,read_as:readAs(body.message),engine:shaped(raw)}],
       history:(body.history||[]).concat([{role:'user',content:body.message},{role:'assistant',content:'Answered.'}]),
       conversation_id:conversation,...(body.turnKey?{kept:{outcome:'kept'}}:{})});
   }

@@ -94,6 +94,12 @@ def test_skips_unrelated_and_key_only_references():
     assert "region" not in names and "bare" not in names, names
 
 
+def test_a_saved_reference_is_called_by_the_name_it_was_saved_under():
+    """Its identifier alone went on, so an answer that joined "Ordered" read "ordered" (2026-12-25)."""
+    result = _selected({"Ordered": {**STORE["ordered"], "name": "Ordered"}})
+    assert [(table["name"], table["display_name"]) for table in result["tables"]] == [("ordered", "Ordered")], result
+
+
 def test_never_shadows_an_uploaded_table():
     store = {"orders": {"name": "orders", "columns": ["ordered", "category"],
                         "rows": STORE["ordered"]["rows"]}}
@@ -311,6 +317,7 @@ def test_validation_rejects_unsafe_reference_shapes():
 TESTS = [
     test_selects_only_the_reference_the_planner_can_join,
     test_skips_unrelated_and_key_only_references,
+    test_a_saved_reference_is_called_by_the_name_it_was_saved_under,
     test_never_shadows_an_uploaded_table,
     test_uses_the_planner_inclusion_threshold,
     test_does_not_select_a_case_insensitive_join_that_sql_cannot_execute,

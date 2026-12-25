@@ -689,12 +689,14 @@ def _merge_key_columns(views, shapes, name: str) -> dict[str, tuple[str, str]]:
 def shown_output(plan, columns, rows, catalogs) -> tuple[list[str], list[tuple]]:
     """The fused answer's columns and rows as the sheet shows them. An output column whose lineage is a column of the
     own-data path's tables (engine/program/store.py) is named by that column's header, as a single answer names it
-    (engine/program/output.py answer_columns), unless another output column already has that name; and a key held as
-    its fold (store.fold_column) shows each value as the column first spells it (engine/program/execute.py
-    _displayed). Other columns (a figure a leaf computed), and plans over the request's own tables, are unchanged."""
+    (engine/program/output.py answer_columns), unless another output column already has that name; and its cells read as
+    a step's sheet shows them (engine/tables.py StoreNames.value): a key held as its fold (store.fold_column) as the
+    column first spells it, a tab by the name its person gave it. Other columns (a figure a leaf computed), and plans
+    over the request's own tables, are unchanged."""
     from engine.program.language import Col
     from engine.program.output import header
     from engine.program.store import day_column, fold_column, number_column, table_id_of, text_column
+    from engine.tables import StoreNames
 
     names, rows = [str(name) for name in columns], [tuple(row) for row in rows]
     if not catalogs:
@@ -715,9 +717,8 @@ def shown_output(plan, columns, rows, catalogs) -> tuple[list[str], list[tuple]]
         shown = header(catalog, Col(table_id, position))
         if shown not in names:
             names[at] = shown
-        if origin[1] == fold_column(position):
-            words[at] = table.written_spelling[position]
-    return names, [tuple(words[at].get(cell, cell) if at in words else cell for at, cell in enumerate(row)) for row in rows]
+        words[at] = (StoreNames(catalog), *origin)
+    return names, [tuple(words[at][0].value(*words[at][1:], cell) if at in words else cell for at, cell in enumerate(row)) for row in rows]
 
 
 def _canonical(keys: dict[str, tuple[str, str]], lineage=None) -> dict[str, tuple[str, str]]:

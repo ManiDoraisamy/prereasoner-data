@@ -274,6 +274,20 @@ def canonical_table_names(names) -> list[str]:
     return [given[at] for at in range(len(names))]
 
 
+def display_names(tables) -> list[str]:
+    """The name a person gave each of a request's or a stored snapshot's tables, in their order: what every answer calls
+    it ("Sales (US)", where its identifier is "sales_us"). A table says it (``display_name``) where its record does not
+    already: a tab of a workbook is named by its import record (``sourceSheet``) when that name gives the table its
+    identifier, as it does in every chat a sidebar or a task pane began, or by that name and "summaries" (the table the
+    importer sets a tab's total rows aside in: web/public/lib/workbook-import.js), and any other table by its identifier.
+    A file of one sheet is named by the file, which its sheet's name ("Sheet1") does not give."""
+    tabs = [((table.get("import") or {}).get("sourceSheet") or "").strip() or table["name"] for table in tables]
+    tabs = [totals if canonical_table_name(totals := f"{tab} summaries") == table["name"] else tab
+            for table, tab in zip(tables, tabs)]
+    return [table.get("display_name") or (tab if identifier == table["name"] else table["name"])
+            for table, tab, identifier in zip(tables, tabs, canonical_table_names(tabs))]
+
+
 def _optional_id(req: dict, name: str, *, conversation: bool = False) -> str | None:
     value = req.get(name)
     if value is None or value == "":
@@ -288,7 +302,10 @@ def _optional_id(req: dict, name: str, *, conversation: bool = False) -> str | N
 
 
 def validate_tables(value, *, allow_single: bool = False) -> list[dict]:
-    """Validate table objects and replace display names with canonical names."""
+    """Validate table objects and give each its identifier (canonical_table_names) as ``name`` beside the name the
+    person gave it (``display_name``): the engine reads tables by the first and an answer calls them by the second. A
+    table that comes with a ``display_name``, as this returned it, is named by that: the chat service validates an API
+    chat's tables and sends them on to the engine, which validates them again."""
     if allow_single and isinstance(value, dict):
         value = [value]
     if value is None:
@@ -303,7 +320,9 @@ def validate_tables(value, *, allow_single: bool = False) -> list[dict]:
     for index, table in enumerate(value):
         if not isinstance(table, dict):
             raise RequestValidationError("each table must be an object")
-        raw_name = table.get("name", f"t{index}")
+        raw_name = table.get("display_name")
+        if raw_name in (None, ""):
+            raw_name = table.get("name")
         data = table.get("data", "")
         if raw_name in (None, ""):
             raw_name = f"t{index}"
@@ -318,7 +337,7 @@ def validate_tables(value, *, allow_single: bool = False) -> list[dict]:
         if total_chars > MAX_TABLE_TOTAL_CHARS:
             raise RequestValidationError("uploaded tables are too large", 413)
         names.append(display_name)
-        normalized = {"name": display_name, "data": data}
+        normalized = {"name": display_name, "display_name": display_name, "data": data}
         source = table.get("source")
         if source is not None:
             normalized["source"] = validate_source(source)
@@ -462,7 +481,7 @@ def validate_reason_request(req: object) -> dict:
         if len(raw_name.strip()) > MAX_TABLE_DISPLAY_NAME_CHARS:
             raise RequestValidationError("table name is too long")
         normalized["data"] = data
-        normalized["table"] = canonical_table_name(raw_name, 0)
+        normalized["table"], normalized["display_name"] = canonical_table_name(raw_name, 0), raw_name.strip()
     normalized["jobId"] = _optional_id(req, "jobId")
     normalized["conversation_id"] = _optional_id(req, "conversation_id", conversation=True)
     normalized["as_of"] = validate_as_of(req.get("as_of"))
@@ -530,7 +549,7 @@ MAX_TURN_REPLY_CHARS = 100_000
 MAX_TURN_OBJECT_BYTES = 64 * 1024        # a turn's mark, as encoded
 MAX_TURN_CALLS = 20
 _TURN_ANALYSIS_FIELDS = ("analysis_id", "slug", "revision", "dataset_version", "action", "stale")
-_TURN_CALL_FIELDS = ("jobId", "question", "read_as")
+TURN_CALL_FIELDS = ("jobId", "question", "read_as")
 
 
 def validate_turn_key(value, *, field: str = "turnKey") -> str | None:
@@ -588,9 +607,27 @@ def _turn_mark(value) -> dict | None:
     return value
 
 
+def _turn_calls(value) -> list[dict]:
+    """A turn's engine calls, each by its TURN_CALL_FIELDS: what a client's read-as line is drawn from. A line longer
+    than a question is cut to one: the record of an answer the person holds is not refused for the length of its line."""
+    calls = value or []
+    if not isinstance(calls, list) or len(calls) > MAX_TURN_CALLS:
+        raise RequestValidationError("turn calls are invalid")
+    kept = []
+    for call in calls:
+        if not isinstance(call, dict):
+            raise RequestValidationError("turn calls are invalid")
+        fields = {name: call[name] for name in TURN_CALL_FIELDS if call.get(name) is not None}
+        if any(not isinstance(text, str) for text in fields.values()):
+            raise RequestValidationError("turn calls are invalid")
+        kept.append({name: text if len(text) <= MAX_QUESTION_CHARS else text[:MAX_QUESTION_CHARS - 1] + "…"
+                     for name, text in fields.items()})
+    return kept
+
+
 def validate_turn_record(req: object):
-    """POST /api/conversation/turn: ``{id, key, question, status, reply, analysis, check, dataset_version}`` for a turn
-    that settled, or ``{id, key, retry: {reply, check, analysis, calls, dataset_version}}`` for its retry's outcome
+    """POST /api/conversation/turn: ``{id, key, question, status, reply, analysis, check, calls, dataset_version}`` for a
+    turn that settled, or ``{id, key, retry: {reply, check, analysis, calls, dataset_version}}`` for its retry's outcome
     (``dataset_version``: the version of the sheets the answer read). Returns (conversation id, key, the turn or None,
     the retry or None)."""
     if not isinstance(req, dict):
@@ -603,19 +640,8 @@ def validate_turn_record(req: object):
         retry = req["retry"]
         if not isinstance(retry, dict):
             raise RequestValidationError("turn retry is invalid")
-        calls = retry.get("calls") or []
-        if not isinstance(calls, list) or len(calls) > MAX_TURN_CALLS:
-            raise RequestValidationError("turn retry's calls are invalid")
-        kept = []
-        for call in calls:
-            if not isinstance(call, dict):
-                raise RequestValidationError("turn retry's calls are invalid")
-            fields = {name: call[name] for name in _TURN_CALL_FIELDS if call.get(name) is not None}
-            if any(not isinstance(text, str) or len(text) > MAX_QUESTION_CHARS for text in fields.values()):
-                raise RequestValidationError("turn retry's calls are invalid")
-            kept.append(fields)
         outcome = {"reply": _turn_reply(retry.get("reply")), "check": _turn_mark(retry.get("check")),
-                   "analysis": _turn_analysis(retry.get("analysis")), "calls": kept}
+                   "analysis": _turn_analysis(retry.get("analysis")), "calls": _turn_calls(retry.get("calls"))}
         version = _turn_version(retry.get("dataset_version"))
         if version is not None:                     # kept retries from before it was carried compare equal still
             outcome["dataset_version"] = version
@@ -625,7 +651,8 @@ def validate_turn_record(req: object):
         raise RequestValidationError("turn status is invalid")
     turn = {"question": validate_question(req.get("question")), "status": status,
             "reply": _turn_reply(req.get("reply")), "analysis": _turn_analysis(req.get("analysis")),
-            "check": _turn_mark(req.get("check")), "dataset_version": _turn_version(req.get("dataset_version"))}
+            "check": _turn_mark(req.get("check")), "calls": _turn_calls(req.get("calls")),
+            "dataset_version": _turn_version(req.get("dataset_version"))}
     return conversation_id, key, turn, None
 
 

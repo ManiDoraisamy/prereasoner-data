@@ -264,7 +264,7 @@ FAMILY_TABS_NAMED = 3     # a family of more member tabs is named by its first a
 def _in_tab(table: CatalogTable) -> str:
     """Where a program reads. A family merging several tabs reads all of them, and says so: named by its first tab
     alone it read as that one tab ("SI" for SI and FF together)."""
-    tabs = list(dict.fromkeys(line.tab for line in table.lines)) if table.kind == KIND_FAMILY else []
+    tabs = table.tabs if table.kind == KIND_FAMILY else ()
     if len(tabs) < 2:
         return f'on "{table.tab}"'
     if len(tabs) <= FAMILY_TABS_NAMED:

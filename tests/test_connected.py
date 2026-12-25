@@ -3270,7 +3270,166 @@ def test_every_column_an_answer_leaves_lines_out_of_is_counted_whatever_its_orde
     print("  PASS  every column an answer leaves lines out of is counted, whatever its kind and order")
 
 
+def _served_as_sent(sheets, programs, kind="answered", links=None):
+    """A question over ``sheets`` ((the name on the tab, its rows), ...) as the engine serves it: the request validated,
+    each sheet parsed, the answer decorated with its columns' lineage. ``programs`` gives the listed programs of the
+    workbook's catalog, the first the pick, in the choice's place."""
+    from engine.deterministic.context import analysis_execution_context
+    from engine.program import answer as path
+    from engine.program.closed import answer_key
+    from engine.program.execute import run
+    from engine.program.output import read_as
+    from engine.provenance import ProvenanceContext
+    from engine.request_validation import validate_tables
+    from engine.server import _parsed_tables
+
+    sent = validate_tables([{"name": name, "data": "\n".join(",".join(str(cell) for cell in row) for row in rows)} for name, rows in sheets])
+    tables, held, seen = _parsed_tables(sent), path.answer, {}
+
+    def stood_in(question, prepared, store, active_sheet=None):
+        listed = tuple(programs(prepared.catalog))
+        seen["lines"] = lines = tuple(read_as(program, prepared.catalog) for program in listed)
+        rows = tuple(tuple(run(program, store).rows) for program in listed)
+        weights = {**{f"r{at:02d}": 0.8 if at == 0 else 0.1 for at in range(len(listed))}, "none": 0.1}
+        return path.Answer(kind, listed[0], rows[0], lines[0], 0.8, (), lines, rows, tuple(answer_key(each) for each in rows), weights, 0,
+                           listed, 0, 1 if len(listed) > 1 else None, False, False, 0.8)
+
+    _use_fake_reader()
+    path.answer = stood_in
+    try:
+        with scratch_database() as database, analysis_execution_context({"slug": "asked", "revision": 1}, "conv"):
+            if links is not None:
+                database.link_with(lambda _tables: links)
+            context = ProvenanceContext(tables, uploaded_count=len(tables))
+            planner = TableQuery.__new__(TableQuery)
+            return context.decorate_response(_with_transport(FakeTransport(lambda *a: {}), lambda: planner.serve(tables, "the total amount"))), seen.get("lines")
+    finally:
+        path.answer = held
+
+
+def _column_of(catalog, tab, name):
+    from engine.program.language import Col
+
+    table = next(table for table in catalog.tables if table.table.tab == tab and any(column.name == name for column in table.columns))
+    return Col(table.id, [column.name for column in table.columns].index(name))
+
+
+def _said(value, names, skip=("name", "table")):
+    """Every text of a response that holds one of ``names`` as a word, but for the engine's own keys (a table's and a
+    column's identifiers, the computation's evidence)."""
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key not in (*skip, "computation", "sql", "ast"):
+                yield from _said(item, names)
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            yield from _said(item, names)
+    elif isinstance(value, str) and any(re.search(rf"(?<!\w){re.escape(name)}(?!\w)", value) for name in names):
+        yield value
+
+
+def test_an_answer_calls_each_sheet_by_the_name_on_its_tab() -> None:
+    """The owner's sidebar (2026-12-25): "Sheet1" read "sheet1", and "Sales (US)" would read "sales_us". The engine keeps
+    its identifiers for SQL, links and the models' records; the read-as line, the reason, the steps and the columns'
+    lineage call a sheet what its tab is called."""
+    from engine.program.language import Agg, Breakdown, Equals
+    from engine.program.names import SUM
+
+    sales = [["Customer", "Region", "Amount"], ["Ann", "East", 120], ["Bob", "West", 80], ["Cy", "East", 45.5]]
+    tiers = [["Customer", "Tier"], ["Ann", "Gold"], ["Bob", "Silver"], ["Cy", "Gold"]]
+
+    def programs(catalog):
+        amount, region = _column_of(catalog, "sales_us", "Amount"), _column_of(catalog, "sales_us", "Region")
+        return [Agg(SUM, amount, amount.table, (Equals(region, "east"),)), Breakdown(SUM, amount, amount.table, (region,))]
+
+    response, stated = _served_as_sent([("Sales (US)", sales), ("Q3 Customers", tiers)], programs, kind="warned")
+    assert response["valid"] and response["result"]["rows"] == [[165.5]], response["error"]
+    assert response["read_as"] == 'the total of Amount on "Sales (US)" where Region is "East"', response["read_as"]
+    assert response["views"][0]["inputs"] == ["Sales (US)"], response["views"][0]
+    assert response["result"]["column_provenance"][0]["inputs"] == ["Sales (US).Amount"]
+    assert not list(_said(response, ("sales_us", "q3_customers"))), list(_said(response, ("sales_us", "q3_customers")))
+    assert [table["name"] for table in response["tables"]] == ["sales_us", "q3_customers"], "the engine's own keys stay"
+    # What the choice is asked is worded as it was: on the identifiers.
+    assert stated == ('the total of Amount on "sales_us" where Region is "East"', 'the total of Amount for each Region on "sales_us"'), stated
+
+    # The same cells under another name of the same identifier: nothing kept of the first request names the second's.
+    response, _ = _served_as_sent([("Sales - US", sales), ("Q3 customers", tiers)], programs, kind="warned")
+    assert response["read_as"] == 'the total of Amount on "Sales - US" where Region is "East"', response["read_as"]
+    assert not list(_said(response, ("Sales (US)", "Q3 Customers"))), response
+
+    # A cell that spells the identifier is the sheet's own, and stays as it is written.
+    odd = [["Region", "Amount"], ["sales_us", 7], ["East", 3]]
+    response, _ = _served_as_sent([("Sales (US)", odd)], lambda c: [Breakdown(SUM, _column_of(c, "sales_us", "Amount"), "t0",
+                                                                             (_column_of(c, "sales_us", "Region"),))])
+    assert response["read_as"] == 'the total of Amount for each Region on "Sales (US)"', response["read_as"]
+    assert sorted(response["result"]["rows"]) == [["East", 3], ["sales_us", 7]], response["result"]["rows"]
+
+    # Two names of one identifier, neither Latin: each keeps its own.
+    pair = [("2024 売上", [["品目", "Amount"], ["a", 1], ["b", 2]]), ("2024 顧客", [["氏名", "Total"], ["c", 5], ["d", 6]])]
+    for tab, header, total in ((0, "Amount", 3), (1, "Total", 11)):
+        def alone(catalog, tab=tab, header=header):
+            return [Agg(SUM, _column_of(catalog, list(dict.fromkeys(t.table.tab for t in catalog.tables))[tab], header), catalog.tables[tab].id, ())]
+        response, _ = _served_as_sent(pair, alone)
+        assert response["read_as"] == f'the total of {header} on "{pair[tab][0]}"' and response["result"]["rows"] == [[total]], response["read_as"]
+
+
+def test_months_tabs_read_as_one_answer_with_the_names_on_the_tabs() -> None:
+    """Three months' tabs read as one table: the answer's rows named each month's tab by its identifier ("jan_2026") under
+    a heading that was a store key ("key_0"), and its read-as line had an empty name there."""
+    from engine.program.language import Agg, Breakdown, Col, Equals
+    from engine.program.names import SUM
+
+    months = [(f"{month} 2026", [["Product", "Region", "Amount"], ["Pens", "East", first], ["Ink", "West", second], ["Paper", "North", third]])
+              for month, first, second, third in (("Jan", 10, 20, 5), ("Feb", 30, 25, 15), ("Mar", 7, 8, 9))]
+
+    def programs(catalog):
+        family = next(table for table in catalog.tables if table.kind == "family")
+        amount = Col(family.id, [column.name for column in family.columns].index("Amount"))
+        return [Breakdown(SUM, amount, family.id, (Col(family.id, family.tab_position),))]
+
+    response, _ = _served_as_sent(months, programs)
+    assert response["read_as"] == 'the total of Amount for each Sheet on "Jan 2026" and "Feb 2026" and "Mar 2026" together', response["read_as"]
+    assert response["result"]["columns"][0] == "Sheet" and response["result"]["rows"] == [["Jan 2026", 35], ["Feb 2026", 70], ["Mar 2026", 24]], response["result"]
+    assert not list(_said(response, ("jan_2026", "feb_2026", "mar_2026"))), list(_said(response, ("jan_2026", "feb_2026", "mar_2026")))
+
+    def one_month(catalog):
+        family = next(table for table in catalog.tables if table.kind == "family")
+        amount = Col(family.id, [column.name for column in family.columns].index("Amount"))
+        return [Agg(SUM, amount, family.id, (Equals(Col(family.id, family.tab_position), "feb_2026"),))]
+
+    response, _ = _served_as_sent(months, one_month)
+    assert response["result"]["rows"] == [[70]] and 'is "Feb 2026"' in response["read_as"], response["read_as"]
+
+
+def test_the_retry_is_asked_about_the_sheets_by_the_names_on_their_tabs() -> None:
+    """The retry's reason and its query are shown to the person: it is asked over their sheets' own names, the tab in
+    view among them."""
+    from unittest.mock import patch
+
+    from engine import retry as module
+    from engine.request_validation import validate_tables
+    from engine.server import _parsed_tables
+
+    asked = {}
+
+    def stood_in(question, tables, guard, in_view=None):
+        asked.update(tables=[table["name"] for table in tables], in_view=in_view)
+        return module.Retried(True, None, "", (), (), "no such column")
+
+    tables = _parsed_tables(validate_tables([{"name": "Sales (US)", "data": "Region,Amount\nEast,1\nWest,2"},
+                                             {"name": "Q3 Customers", "data": "Customer,Tier\nAnn,Gold\nBob,Silver"}]))
+    _use_fake_reader()
+    with scratch_database() as database, patch.object(module, "retry", stood_in):
+        database.active_sheet = "q3_customers"
+        planner = TableQuery.__new__(TableQuery)
+        _with_transport(FakeTransport(lambda *a: {}), lambda: planner.retry_answer(tables, "which tier has Ann?"))
+    assert asked == {"tables": ["Sales (US)", "Q3 Customers"], "in_view": "Q3 Customers"}, asked
+
+
 TESTS = [
+    test_an_answer_calls_each_sheet_by_the_name_on_its_tab,
+    test_months_tabs_read_as_one_answer_with_the_names_on_the_tabs,
+    test_the_retry_is_asked_about_the_sheets_by_the_names_on_their_tabs,
     test_a_decided_readings_trail_is_the_sheets_a_person_builds,
     test_a_trail_shows_what_a_key_holds_as_both_tables_combined,
     test_a_filter_on_a_converted_amount_reads_the_calculated_sheet,

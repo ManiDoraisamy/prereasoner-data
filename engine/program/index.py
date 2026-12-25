@@ -74,7 +74,9 @@ def bitmask(indices: list[int], size: int) -> int:
 
 
 def index_of(table: CatalogTable) -> "TableIndex":
-    """A catalog table's one index, built when first read and kept with it."""
+    """A catalog table's one index, built when first read and kept with it; a table shown by its tabs' own names
+    (CatalogTable.titled) reads the index of the table it shows, whose lines are its own."""
+    table = table.of or table
     held = table.__dict__.get("index")
     if held is None:
         held = table.__dict__["index"] = TableIndex(table)

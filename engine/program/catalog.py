@@ -6,8 +6,10 @@ so no second reading of a cell exists. Everything here is computed once per work
 from __future__ import annotations
 
 import ast
+import copy
 import hashlib
 import statistics
+from dataclasses import replace
 from functools import cached_property
 
 from engine.program.language import (Between, Col, Compare, CompareColumns, CompareLength, CompareLine, CompareOwn, Condition, LineOrder, Contains, Either, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, NotEquals, OnLine, OneOf, SECTION)
@@ -23,7 +25,7 @@ from engine.program.semantics import cell_time
 from engine.program.semantics import cell_seconds
 from engine.sheet.compiler import SECTION_MARK
 from engine.sheet.model import Cell, Column, Context, Line, SheetModel, Table
-from engine.sheet.names import F_PERCENT, LABEL, NOTE, PRINTED_ROLES, RECORD, S_KEY_STATED, V_DATE, V_NUMBER, V_PERIOD, V_TEXT
+from engine.sheet.names import F_PERCENT, LABEL, NOTE, PRINTED_ROLES, RECORD, S_KEY_STATED, TAB_NAME, V_DATE, V_NUMBER, V_PERIOD, V_TEXT
 from engine.sheet.values import parse_number
 
 KIND_TABLE = "table"
@@ -33,7 +35,7 @@ SECTION_NAME = SECTION_MARK      # the band column's shown name: a sign, not a w
 PROSE_WORDS = 5         # a text column of prose: half its cells hold at least this many words
 PROSE_LINES = 5         # ... over at least this many filled text cells
 LIST_SHARE = 0.1        # a column written as lists: at least this share of its filled text cells, and PROSE_LINES of them, are lists
-
+TAB_HEADERS = ("Sheet", "Sheet tab")     # what an answer heads the column naming each line's tab, the first no column of the sheet is headed by
 
 
 def list_items(text: str) -> tuple[str, ...] | None:
@@ -65,6 +67,8 @@ class CatalogTable:
         those columns is this one's, and only the columns it lacks are read."""
         self.id = table_id
         self.table = table
+        self.of: CatalogTable | None = None     # the table this one shows by its tabs' own names (titled)
+        self.names: dict[str, str] = {}         # ... each tab -> the name its person gave it
         self.kind = kind
         self.adds_twice = adds_twice
         self.knowledgebase = frozenset(knowledgebase)
@@ -109,7 +113,50 @@ class CatalogTable:
 
     @property
     def tab(self) -> str:
-        return self.table.tab
+        """The table's tab, by the name its person gave it on a table that shows it (titled); ``table.tab`` is always
+        the request's own name of it."""
+        return self.names.get(self.table.tab, self.table.tab)
+
+    @cached_property
+    def tabs(self) -> tuple[str, ...]:
+        """The tabs its lines stand on, in the workbook's order: several for a family that merges tabs."""
+        return tuple(self.names.get(tab, tab) for tab in dict.fromkeys(line.tab for line in self.lines))
+
+    @cached_property
+    def tab_position(self) -> int | None:
+        """The position of the column naming each line's tab, on a family that merges several tabs; None on any other
+        table (a family of one tab's side-by-side blocks numbers its blocks there)."""
+        if self.kind != KIND_FAMILY or len(self.tabs) < 2:
+            return None
+        return next((column.position for column in self.table.columns if column.role == TAB_NAME), None)
+
+    def tab_name(self, position: int, cell):
+        """A cell of the column at ``position`` as the person reads it: a tab in the column naming each line's tab
+        (tab_position) by the name they gave it, any other cell as it is."""
+        return self.names.get(cell, cell) if self.names and position == self.tab_position and isinstance(cell, str) else cell
+
+    def titled(self, names: dict[str, str]) -> "CatalogTable":
+        """This table as an answer shows it: its tabs by ``names`` (a tab -> the name its person gave it), and the column
+        naming each line's tab, which no sheet holds, headed (TAB_HEADERS). Itself where nothing of it reads otherwise.
+        It is the same table in all a program reads: its id, lines, folds, numbers and conditions, and the index read
+        of it (index.index_of), so a program of the one is a program of the other."""
+        at = self.tab_position
+        if at is None and names.get(self.table.tab, self.table.tab) == self.table.tab:
+            return self
+        shown = copy.copy(self)
+        shown.of, shown.names = self, names
+        for held in ("tabs", "spelling", "written_spelling"):     # what a tab's name stands in
+            shown.__dict__.pop(held, None)
+        if at is not None and not self.table.columns[at].name:
+            held = {column.name.casefold() for column in self.table.columns}
+            header = next((name for name in TAB_HEADERS if name.casefold() not in held), "")
+            shown.table = replace(self.table, columns=[replace(column, name=header) if column.position == at else column for column in self.table.columns])
+        return shown
+
+    def _tabs_named(self, spelling: dict[int, dict[str, str]]) -> dict[int, dict[str, str]]:
+        """The spellings of the table this one shows, its tabs by their names."""
+        at = self.tab_position
+        return spelling if at is None else {**spelling, at: {folded: self.tab_name(at, text) for folded, text in spelling[at].items()}}
 
     @cached_property
     def month_cells(self) -> frozenset[tuple[int, int]]:
@@ -477,6 +524,8 @@ class CatalogTable:
     @cached_property
     def spelling(self) -> dict[int, dict[str, str]]:
         """Per column, fold -> the first stored spelling, so an answer keyed by the fold shows the sheet's words."""
+        if self.of is not None:
+            return self._tabs_named(self.of.spelling)
         out: dict[int, dict[str, str]] = {}
         for position in range(len(self.table.columns)):
             words: dict[str, str] = {}
@@ -495,6 +544,8 @@ class CatalogTable:
     def written_spelling(self) -> dict[int, dict[str, str]]:
         """Per column, fold -> the first cell as the sheet wrote it: what an answer keyed by the fold prints. spelling
         keeps the cleaned text, which a read-as line quotes."""
+        if self.of is not None:
+            return self._tabs_named(self.of.written_spelling)
         out: dict[int, dict[str, str]] = {}
         for position in range(len(self.table.columns)):
             words: dict[str, str] = {}
@@ -831,6 +882,16 @@ class Catalog:
 
     def table(self, table_id: str) -> CatalogTable:
         return self.by_id[table_id]
+
+    def titled(self, names: dict[str, str]) -> "Catalog":
+        """This workbook as an answer shows it, its tabs by the names their person gave them (``names``: a tab -> its
+        name, CatalogTable.titled): what the read-as line, the answer's cells and columns and the steps' sheets are
+        worded from, once a program is chosen. The workbook the question is read on, which the readings and the choice
+        state, is this one. Itself where no table of it reads otherwise."""
+        tables = [table.titled(names) for table in self.tables]
+        if all(shown is table for shown, table in zip(tables, self.tables)):
+            return self
+        return Catalog(tables, self.name, self.identities, self.starts, self.conversions, self.parents, self.restated, self.held)
 
     def column_kind(self, column: Col) -> str:
         if column.position == SECTION:

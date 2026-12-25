@@ -103,6 +103,7 @@ from engine.request_validation import (
     MAX_REQUEST_BYTES,
     MAX_SYNC_BYTES,
     RequestValidationError,
+    display_names,
     table_in_view,
     upload_shape_error,
     validate_base_hash,
@@ -205,18 +206,22 @@ DIM_ROUTE = "/api/dimension"
 
 
 def sheet_table(sheet, cells=None):
-    """The planner table of one uploaded sheet ({"name", "data", "import"}): its CSV read once (``cells``, read_csv, when
-    read; csv_table), its import record validated against what the CSV holds (engine/request_validation.py
-    validate_import_metadata), and its grid holding the record's title lines over the header and its lines' cell
-    indent (engine/tables.py table_grid), from the same reading."""
+    """The planner table of one uploaded sheet ({"name", "display_name", "data", "import"}): its CSV read once
+    (``cells``, read_csv, when read; csv_table), its import record validated against what the CSV holds
+    (engine/request_validation.py validate_import_metadata), its grid holding the record's title lines over the header
+    and its lines' cell indent (engine/tables.py table_grid), from the same reading, and the name the person gave it
+    (``display_name``) where the sheet says it."""
     if cells is None:
         cells = read_csv(sheet["data"])
-    return csv_table(sheet["data"], sheet["name"], cells, imported=lambda columns, rows: validate_import_metadata(
+    table = csv_table(sheet["data"], sheet["name"], cells, imported=lambda columns, rows: validate_import_metadata(
         sheet.get("import"), row_count=rows, column_names=columns if columns else None))
+    return {**table, "display_name": sheet["display_name"]} if sheet.get("display_name") else table
 
 
 def _usable_sheets(sheets):
-    return [sheet for sheet in sheets[:MAX_SHEETS] if isinstance(sheet, dict) and (sheet.get("data") or "").strip()]
+    """The sheets that hold data, each with the name its person gave it (engine/request_validation.py display_names)."""
+    usable = [sheet for sheet in sheets[:MAX_SHEETS] if isinstance(sheet, dict) and (sheet.get("data") or "").strip()]
+    return [{**sheet, "display_name": name} for sheet, name in zip(usable, display_names(usable))]
 
 
 def _sheet_readings(sheets):
@@ -225,7 +230,7 @@ def _sheet_readings(sheets):
     past them (upload_shape_error). _parsed_tables builds the sheets' rows and grids from these readings."""
     usable = _usable_sheets(sheets)
     readings = [read_csv(sheet["data"]) for sheet in usable]
-    error = upload_shape_error((sheet["name"], *csv_shape(sheet["data"], cells)) for sheet, cells in zip(usable, readings))
+    error = upload_shape_error((sheet["display_name"], *csv_shape(sheet["data"], cells)) for sheet, cells in zip(usable, readings))
     if error:
         raise RequestValidationError(error, 413)
     return readings
@@ -246,8 +251,8 @@ def _parsed_tables(sheets, snapshot=None, readings=None):
     else:
         usable = _usable_sheets(sheets)
         key = ("snapshot:" + snapshot if snapshot else
-               hashlib.sha256(json_dumps([[sheet["name"], sheet["data"], sheet.get("import")] for sheet in usable],
-                                         ensure_ascii=False).encode("utf-8")).hexdigest())
+               hashlib.sha256(json_dumps([[sheet["name"], sheet["display_name"], sheet["data"], sheet.get("import")]
+                                          for sheet in usable], ensure_ascii=False).encode("utf-8")).hexdigest())
     with _PARSED_TABLES_LOCK:
         cached = _PARSED_TABLES.get(key)
         if cached is not None:
@@ -268,7 +273,7 @@ def _parsed_tables(sheets, snapshot=None, readings=None):
             _PARSED_TABLES[key] = cached
             while sum(entry[1] for entry in _PARSED_TABLES.values()) > _PARSED_TABLES_MAX_CELLS:
                 _PARSED_TABLES.popitem(last=False)
-    return [{"name": table["name"], "columns": list(table["columns"]),
+    return [{"name": table["name"], "display_name": table["display_name"], "columns": list(table["columns"]),
              "rows": [list(row) for row in table["rows"]], "grid": table["grid"],
              **({"import": deepcopy(table["import"])} if "import" in table else {})} for table in cached[0]]
 
@@ -954,9 +959,9 @@ class H(BaseHTTPRequestHandler):
                 data = req["data"]
                 if not data.strip():
                     self._send(200, json_dumps({"error": "no CSV (need {tables:[…], question})"})); return
-                source_sheets = [{"name": req["table"], "data": data}]
+                source_sheets = [{"name": req["table"], "display_name": req["display_name"], "data": data}]
                 try:
-                    tabs = [csv_table(data, req["table"], _sheet_readings(source_sheets)[0])]
+                    tabs = _parsed_tables(source_sheets)
                 except RequestValidationError as exc:
                     self._send(exc.status_code, json_dumps({"error": str(exc)})); return
             if not tabs:

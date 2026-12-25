@@ -527,14 +527,15 @@ async def call_describe(tables: list[dict], *, base_url: str | None = None,
     """Per-table coverage hint via the engine's stateless /api/dimension, its SQL datatype readout.
 
     Honest scope limit (docs/MCP.md): this reports each column's SQL type, its key and the knowledgebase type the
-    engine reads it as, not which cells actually resolved to world entities. Returns one readout per table.
+    engine reads it as, not which cells actually resolved to world entities. Returns one readout per table, under the
+    name its person gave it, which the reply calls it by.
     """
     base = (base_url or _engine_base_url()).rstrip("/")
     headers = _headers(token, request_id)
     out: list[dict[str, Any]] = []
     async with _http(client, timeout) as http:
         for t in tables or []:
-            name = t.get("name") or "data"
+            name = t.get("display_name") or t.get("name") or "data"
             data = t.get("data") or ""
             if not data.strip():
                 continue

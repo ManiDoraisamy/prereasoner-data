@@ -201,9 +201,10 @@ def run_integration(base):
                                          base_url=base, use="both"))
     ok(REQUESTS[-1].get("use") == "both", "URL-selected execution mode reaches the engine client")
 
-    d = asyncio.run(engine_client.call_describe([{"name": "customers", "data": "city\nParis\nLyon\n"}],
+    d = asyncio.run(engine_client.call_describe([{"name": "customers_eu", "display_name": "Customers (EU)", "data": "city\nParis\nLyon\n"}],
                                                 base_url=base))
     ok("tables" in d and d["tables"], "describe returns per-table readout")
+    ok(d["tables"][0]["table"] == "Customers (EU)", "describe calls a sheet by the name on its tab")
     ok(d["tables"][0].get("columns") is not None, "describe reports columns")
     ok([(c["name"], c["sql_type"], c["knowledgebase_type"]) for c in d["tables"][0]["columns"]]
        == [("city", "TEXT", "city"), ("amount", "NUMERIC", None)],

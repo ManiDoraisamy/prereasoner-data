@@ -5,6 +5,32 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A sheet is called by the name on its tab, and a kept answer keeps its read-as line (2026-12-25)
+
+**Decision.**
+
+- **Two names, each with its use.** A table's identifier (`sales_us`) stays its name in SQL, links, caches, the
+  calculation's evidence and everything the models read; the name its person gave it ("Sales (US)", `display_name`)
+  travels beside it and is what an answer says: its read-as line, its steps, its columns' lineage, the rows and heading
+  of tabs read as one, a refused currency's words. The two meet in one place, once the answer is chosen
+  (`engine/program/catalog.py` `Catalog.titled`). The retry alone is asked over the person's names, since its reason and
+  its query are shown to them.
+- **The store keeps a name only where nothing there says it.** The tab's import record already does in every chat begun
+  in a sidebar or a task pane (`request_validation.display_names`), so those chats' sheets keep their hash and no answer
+  there turns stale. The web page holds each sheet under its own name and finds the store's by the identifier its upload
+  record holds (`workbook-conversations.js` `ownSheets`, `storedName`).
+- **The server keeps what the read-as line is drawn from.** A turn is kept with its engine calls (chat migration 16,
+  `conversation_turn.calls`), as a retry already was, and an answer kept before takes its line from the workbook it
+  saved. A client fills a turn it had saved without the line from the server's copy of the same answer
+  (`turn-renderer.js` `mergedReadings`).
+
+**Why.** The owner's sidebar read "sheet1" for the tab "Sheet1", and "Sales (US)" would have read "sales_us"; three
+months' tabs read as one named each month `jan_2026` in the answer's own rows, under the heading `key_0`. A chat opened
+again in the sidebar or the Excel pane drew every earlier answer without its read-as line, and the web page did until
+that answer's workbook was opened. Wording the question's records by the person's names was not taken: it changes what
+the reading and the choice are asked, which no measurement asked for. An answer given before this keeps the words it was
+given in.
+
 ## A question ends with its answer or its reason, in the name of the account that asked it (2026-12-24)
 
 **Decision.**
