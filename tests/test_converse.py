@@ -40,6 +40,30 @@ def test_a_clarification_without_a_reason_names_the_words_it_could_not_read():
     assert terminal_reply({'status': 'clarify', 'clarify': {'proposed': 'total amount', 'dropped': ['sales']}}) == (
         'I need one more detail before I can answer that. Try asking: “total amount”')
 
+def test_the_sheets_are_told_one_line_a_table():
+    """The reply to a question about the sheets themselves (engine/tables.py sheets_held): one table is a sentence,
+    several are a list, one line each in the workbook's order; a table under a title is told with it, a sheet without a
+    table says so, a wide table's columns are counted past the ones listed, and a link written in a header stays text."""
+    from engine.answer_presentation import COLUMNS_LISTED, terminal_reply
+
+    def reply(*sheets):
+        return terminal_reply({'status': 'described', 'sheets': [
+            {'sheet': name, 'tables': [{'title': title, 'rows': rows, 'columns': columns} for title, rows, columns in tables]}
+            for name, tables in sheets]})
+
+    assert reply(('Orders (EU)', [(None, 1, ['Tier', 'Amount'])])) == (
+        'Your sheet **Orders (EU)** has 1 row. Columns: Tier, Amount.')
+    assert reply(('Report', [('Sales by region', 4, ['Region', 'Sales']), (None, 12, ['Month', 'Visits'])])) == (
+        'Your sheet has these tables:\n\n- **Report** “Sales by region”: 4 rows. Columns: Region, Sales\n'
+        '- **Report**: 12 rows. Columns: Month, Visits')
+    assert reply(('Read me', []), ('Plan *draft*', [(None, 1500, ['[x](https://a.example)'])])) == (
+        'I can see 2 sheets:\n\n- **Read me**: no table\n'
+        '- Plan *draft*: 1,500 rows. Columns: [x] (https://a.example)')
+    assert reply(('Read me', [])) == 'Your sheet **Read me** has no table.'
+    wide = reply(('Wide', [(None, 2, [f'c{at}' for at in range(COLUMNS_LISTED + 3)])]))
+    assert wide.endswith(f'c{COLUMNS_LISTED - 1} and 3 more.'), wide
+
+
 def test_a_sheet_that_cannot_answer_says_why_and_asks_nothing():
     """The owner's entry list (2026-12-22): "number of customers from US" on a sheet with no country was answered "The
     spreadsheet does not include a country column to identify which customers are from the US. Which interpretation
@@ -383,6 +407,7 @@ def test_trace_deletion_filters_by_conversation():
 
 TESTS = [
     test_a_clarification_without_a_reason_names_the_words_it_could_not_read,
+    test_the_sheets_are_told_one_line_a_table,
     test_a_sheet_that_cannot_answer_says_why_and_asks_nothing,
     test_reply_presents_the_computed_answer_without_external_processing,
     test_an_engine_failure_is_one_sentence_the_user_can_act_on,

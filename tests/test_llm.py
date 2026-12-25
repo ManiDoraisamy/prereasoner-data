@@ -365,14 +365,14 @@ def test_chat_facade_replays_a_function_call_with_its_thought_signature():
 
 
 def test_chat_facade_maps_tool_choice_to_function_calling_modes():
-    """The tool loop forces the query call in its recalculation round and turns calls off in its
-    presentation round; both reach Gemini. An argument the facade does not implement is refused,
+    """The tool loop asks for a call of one of its tools in its first round, forces the query call in its recalculation
+    round and turns calls off in its presentation round; each reaches Gemini. An argument the facade does not implement is refused,
     not silently dropped as tool_choice once was."""
-    vertex = _VertexClient([_model_turn(types.Part(text="ok")) for _ in range(4)])
+    vertex = _VertexClient([_model_turn(types.Part(text="ok")) for _ in range(5)])
 
     async def rounds():
         async with llm.AsyncGeminiClient(model="gemini-test") as client:
-            for choice in ({"type": "tool", "name": "prereasoner_query"}, {"type": "none"}, None):
+            for choice in ({"type": "tool", "name": "prereasoner_query"}, {"type": "any"}, {"type": "none"}, None):
                 options = {} if choice is None else {"tool_choice": choice}
                 async with client.messages.stream(model="", max_tokens=64, system="rules", tools=TOOLS,
                                                   messages=[{"role": "user", "content": "total"}],
@@ -390,12 +390,14 @@ def test_chat_facade_maps_tool_choice_to_function_calling_modes():
 
     with patch("google.genai.Client", lambda **_kwargs: vertex):
         asyncio.run(rounds())
-    forced, off, auto, bare = (request["config"] for request in vertex.requests)
+    forced, either, off, auto, bare = (request["config"] for request in vertex.requests)
+    assert either.tool_config.function_calling_config.mode == types.FunctionCallingConfigMode.ANY
+    assert not either.tool_config.function_calling_config.allowed_function_names, "every tool given may be called"
     assert forced.tool_config.function_calling_config.mode == types.FunctionCallingConfigMode.ANY
     assert forced.tool_config.function_calling_config.allowed_function_names == ["prereasoner_query"]
     assert off.tool_config.function_calling_config.mode == types.FunctionCallingConfigMode.NONE
     assert auto.tool_config is None
-    for request in (forced, off, auto):
+    for request in (forced, either, off, auto):
         assert [tool.name for tool in request.tools[0].function_declarations] == [
             "prereasoner_query", "prereasoner_describe"]
     assert bare.tools is None and bare.tool_config is None

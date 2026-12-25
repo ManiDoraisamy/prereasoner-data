@@ -65,6 +65,8 @@ def shape_reason_response(engine_json: dict[str, Any], job_id: str | None) -> di
     j = engine_json if isinstance(engine_json, dict) else {}
 
     # Status mapping (engine has no `status` field; derive it).
+    if isinstance(j.get("sheets"), list):          # what the sheets hold (call_query's describe): no answer, so no more
+        return {"status": "described", "sheets": j["sheets"], "conversation_id": j.get("conversation_id")}
     if j.get("decomposition_required"):
         status = "decompose"
     elif j.get("clarify") is True:
@@ -297,7 +299,8 @@ async def call_query(question: str, tables: list[dict], job_id: str | None = Non
                      use: str | None = None,
                      source_hash: str | None = None,
                      active_sheet: str | None = None,
-                     retry: bool = False) -> dict[str, Any]:
+                     retry: bool = False,
+                     describe: bool = False) -> dict[str, Any]:
     """POST the question + inline tables to the engine's /api/reason and return the shaped tool output.
 
     `tables` is [{name, data}] where data is raw CSV text — exactly the engine's inline shape (no dataset_id).
@@ -309,7 +312,8 @@ async def call_query(question: str, tables: list[dict], job_id: str | None = Non
     ASYNC because both callers are async: the MCP tool (FastMCP awaits it) and the orchestrator's chat
     loop, which runs on one shared event loop and would stall every concurrent turn on a blocking POST.
     One implementation serves both; pass `client` to reuse a connection across a turn's calls. `retry`: an answer's
-    retry, and the engine's retry writes the query (engine/retry.py).
+    retry, and the engine's retry writes the query (engine/retry.py). `describe`: the message asks what the sheets
+    are, and the engine says what each holds (status "described", engine/tables.py sheets_held) instead of answering it.
 
     The answer comes with its mark (`check`: one of four levels, from the engine alone; owner, 2026-11-27). One served
     very likely wrong is owed its retry (`owes_retry`): a chat client asks it in the background after it has shown
@@ -333,6 +337,8 @@ async def call_query(question: str, tables: list[dict], job_id: str | None = Non
         body["use"] = use
     if retry:
         body["retry"] = True
+    if describe:
+        body["describe"] = True
     try:
         async with _http(client, timeout) as http:
             for attempt in (1, 2):

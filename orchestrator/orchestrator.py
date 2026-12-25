@@ -41,7 +41,7 @@ from engine.decomposition import DecompositionError, validate_decomposition
 from engine.llm import AsyncGeminiClient
 from engine.request_validation import REQUEST_ID_MOST, TURN_CALL_FIELDS, RequestValidationError, validate_question
 from mcp_server import engine_client
-from mcp_server.descriptions import DESCRIBE_DESC, QUERY_DESC
+from mcp_server.descriptions import QUERY_DESC, SHEETS_DESC
 from orchestrator.system_prompt import SYSTEM_PROMPT
 
 # What the USER reads when a split cannot be made to work. Validator internals are
@@ -241,11 +241,19 @@ TOOLS = [
         },
     },
     {
-        "name": "prereasoner_describe",
-        "description": DESCRIBE_DESC,
+        "name": "prereasoner_sheets",
+        "description": SHEETS_DESC,
         "input_schema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
 ]
+
+
+# A message that asks something of the user's sheets is answered by a tool, never by the model's own words: the data
+# query or, for a question about the sheets themselves, what they hold. Which of the two is the model's reading of the
+# message. The query alone was allowed until 2026-12-25, so "what's in my sheets?" was read as a question over the rows
+# and answered with every line of the first sheet, marked likely correct, the second sheet never mentioned.
+ANY_TOOL = {"type": "any"}
+QUERY_TOOL = {"type": "tool", "name": "prereasoner_query"}
 
 
 def _system_with_catalog(catalog: list[dict[str, Any]]) -> str:
@@ -720,7 +728,9 @@ async def _run_turn(user_message: str, tables: list[dict], history: list[dict], 
     dataset_ops_repaired = False
     recalculation_requested = False
     smalltalk = _acknowledgment(user_message)
-    recalculation_forced = not smalltalk
+    # The tool the next round has to call; None leaves the round free. An answer's retry and a saved analysis asked for
+    # by name are data questions already.
+    required_tool = None if smalltalk else QUERY_TOOL if retry or analysis_override else ANY_TOOL
     clarification_offered = False                            # the one chance to settle an engine clarify
     unsettled: dict[str, Any] | None = None                  # that clarify, while the model answers it
     conv = conversation_id                                   # ONE conversation for the whole session (captured from the first call if new)
@@ -800,9 +810,9 @@ async def _run_turn(user_message: str, tables: list[dict], history: list[dict], 
                     "model": model, "max_tokens": MAX_MODEL_TOKENS, "system": system_prompt,
                     "tools": TOOLS, "messages": messages, "thinking": MODEL_THINKING,
                 }
-                if recalculation_forced:
-                    round_args["tool_choice"] = {"type": "tool", "name": "prereasoner_query"}
-                    recalculation_forced = False
+                if required_tool:
+                    round_args["tool_choice"] = required_tool
+                    required_tool = None
                 with request_timing.span("llm"):
                     async with client.messages.stream(**round_args) as llm_stream:
                         async for delta in llm_stream.text_stream:
@@ -827,7 +837,7 @@ async def _run_turn(user_message: str, tables: list[dict], history: list[dict], 
                         # forces the query call. The note never reaches the saved transcript,
                         # which keeps only the user's words and the final reply.
                         recalculation_requested = True
-                        recalculation_forced = True
+                        required_tool = QUERY_TOOL
                         if stream_buffer is not None and round_text:
                             stream_buffer.update("")
                         messages.append({"role": "user", "content": RECALCULATION_NOTE})
@@ -843,6 +853,7 @@ async def _run_turn(user_message: str, tables: list[dict], history: list[dict], 
 
                 tool_results = []
                 terminal_query = None
+                sheets = None                                # what the sheets hold, when the model asked for it
                 round_query_seen = False
                 for block in resp.content:
                     if block.type != "tool_use":
@@ -1129,14 +1140,24 @@ async def _run_turn(user_message: str, tables: list[dict], history: list[dict], 
                             "content": json.dumps(_model_feedback(shaped)),
                             "is_error": shaped.get("status") == "error",
                         })
-                    elif block.name == "prereasoner_describe":
+                    elif block.name == "prereasoner_sheets":
+                        job_id = engine_job_id(turn_id, run, call_idx)
+                        call_idx += 1
                         with request_timing.span("engine_call"):
-                            described = await engine_client.call_describe(
-                                tables, base_url=engine_base_url, token=bearer_token, client=http,
+                            sheets = await engine_client.call_query(
+                                user_message, tables, job_id, conv, source_hash=source_hash,
+                                base_url=engine_base_url, token=bearer_token, request_id=job_id, client=http,
+                                describe=True,
                             )
+                        if not conv and sheets.get("conversation_id"):
+                            conv = sheets["conversation_id"]
+                            _emit("conversation_id", conv)
+                        if sheets["status"] == "error":      # a failed turn, as a failed query is
+                            traces.append({"jobId": job_id, "question": user_message, "read_as": None, "engine": sheets})
                         tool_results.append({
                             "type": "tool_result", "tool_use_id": block.id,
-                            "content": json.dumps(described),
+                            "content": json.dumps(_model_feedback(sheets)),
+                            "is_error": sheets["status"] == "error",
                         })
                     else:
                         tool_results.append({
@@ -1151,6 +1172,11 @@ async def _run_turn(user_message: str, tables: list[dict], history: list[dict], 
                     # "step budget" response: five progressively weaker rewrites replaced a useful
                     # terminal result. Render facts locally from the engine result.
                     final_text = _terminal_fallback(terminal_query)
+                    break
+                if sheets is not None and not round_query_seen:
+                    # What the sheets hold ends the turn as an answer does, in the engine's words. Beside a data
+                    # query of the same round it gives way: that query's answer is the turn's.
+                    final_text = _terminal_fallback(sheets)
                     break
             else:
                 final_text = final_text or (

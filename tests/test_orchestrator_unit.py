@@ -173,12 +173,84 @@ def test_terminal_engine_status_uses_one_query_and_a_tool_disabled_presentation(
         result, model_calls, engine_calls = asyncio.run(_run(status))
         assert len(engine_calls) == 1, (status, engine_calls)
         assert len(model_calls) == 1, (status, model_calls)
-        assert model_calls[0]["tools"] is orchestrator.TOOLS and model_calls[0]["tool_choice"] == {"type": "tool", "name": "prereasoner_query"}
+        assert model_calls[0]["tools"] is orchestrator.TOOLS and model_calls[0]["tool_choice"] == {"type": "any"}
         expected = {"answered": "876.50", "clarify": "choose a discount schedule",
                     "error": "engine unavailable"}[status]
         assert result["reply"] == expected
         assert "step budget" not in result["reply"]
         assert len(result["traces"]) == 1
+
+
+def test_a_question_about_the_sheets_is_answered_with_what_they_hold():
+    """"what's in my sheets?" on a workbook of two sheets was answered with every line of the first, marked likely
+    correct, and the second never mentioned (production, 2026-12-25): the chat's first round could call the data query
+    alone, so its tool for the sheets could never run. The round may call either tool now; the sheets' one asks the
+    engine what each holds, ends the turn in the engine's words, and is no answer: no step, no mark, nothing to retry.
+    Contrasts: beside a data query of the same round the query's answer is the turn's; an engine that fails is a failed
+    turn; an answer's retry and a named analysis are data questions, so their round may call the query alone."""
+    held = [{"sheet": "Sales (US)", "tables": [{"title": None, "rows": 1200, "columns": ["Order ID", "Amount"]}]},
+            {"sheet": "Q3 Customers", "tables": [{"title": None, "rows": 1, "columns": ["Customer"]}]}]
+    asked = SimpleNamespace(type="tool_use", name="prereasoner_sheets", id="s1", input={})
+    query = SimpleNamespace(type="tool_use", name="prereasoner_query", id="q1",
+                            input={"question": "total amount", "action": "create", "slug": "total_amount"})
+
+    saved = {"analysis_id": "a_" + "4" * 32, "slug": "total_amount", "latest_question": "total amount", "revision": 1,
+             "stale": False, "latest": True}
+
+    def turn(blocks, described, message="what's in my sheets?", **options):
+        model_calls, engine_calls, streamed = [], [], []
+
+        class Messages:
+            def stream(self, **kwargs):
+                model_calls.append(kwargs)
+                return _MessageStream(SimpleNamespace(stop_reason="tool_use", content=list(blocks)))
+
+        class Client(_Client):
+            def __init__(self):
+                self.messages = Messages()
+
+        async def call_query(*args, **kwargs):
+            engine_calls.append((args, kwargs))
+            return dict(described) if kwargs.get("describe") else {
+                "status": "answered", "answer": {"columns": ["total"], "rows": [["7"]]}}
+
+        async def get_catalog(*_args, **_kwargs):
+            return [saved] if "analysis_override" in options else []
+
+        async def run():
+            with patch.object(orchestrator, "AsyncGeminiClient", lambda **_kwargs: Client()), \
+                    patch.object(orchestrator.httpx, "AsyncClient", lambda **_kwargs: _HTTP()), \
+                    patch.object(orchestrator.engine_client, "call_query", call_query), \
+                    patch.object(orchestrator.engine_client, "call_analysis_catalog", get_catalog):
+                return await orchestrator._run_turn(
+                    message, [{"name": "sales_us", "data": "Order ID,Amount\n1,7\n"}], [],
+                    engine_base_url="http://engine.invalid", bearer_token=None, model="test-model", principal="user-a",
+                    turn_id="turn-1", emit=lambda node, value: streamed.append((node, value)), **options)
+
+        return asyncio.run(run()), model_calls, engine_calls, streamed
+
+    said = {"status": "described", "sheets": held, "conversation_id": "c_new"}
+    result, model_calls, engine_calls, streamed = turn([asked], said)
+    assert model_calls[0]["tool_choice"] == {"type": "any"} and len(model_calls) == 1
+    assert [tool["name"] for tool in orchestrator.TOOLS] == ["prereasoner_query", "prereasoner_sheets"]
+    assert len(engine_calls) == 1 and engine_calls[0][1]["describe"] is True
+    assert engine_calls[0][0][0] == "what's in my sheets?"
+    assert result["reply"] == ("I can see 2 sheets:\n\n- **Sales (US)**: 1,200 rows. Columns: Order ID, Amount\n"
+                               "- **Q3 Customers**: 1 row. Columns: Customer"), result["reply"]
+    assert result["traces"] == [] and result["conversation_id"] == "c_new", "a new conversation is kept as a question's is"
+    assert ("conversation_id", "c_new") in streamed and streamed.index(("reply", result["reply"])) < streamed.index(("status", "done"))
+    kept = orchestrator.settled_turn("what's in my sheets?", result)
+    assert (kept["status"], kept["check"], kept["analysis"], kept["calls"]) == ("chat", None, None, []), kept
+
+    result, _model_calls, engine_calls, _streamed = turn([asked, query], said, message="total amount")
+    assert result["reply"] == "7" and len(result["traces"]) == 1, result["reply"]
+
+    result, _model_calls, _engine_calls, _streamed = turn([asked], {"status": "error", "error": "busy", "http_status": 503})
+    assert result["reply"] == BUSY_REPLY and orchestrator.settled_turn("x", result)["status"] == "failed", result
+
+    for options in ({"retry": True}, {"analysis_override": {"analysis_id": saved["analysis_id"], "slug": saved["slug"]}, "conversation_id": "c_kept"}):
+        _result, model_calls, _engine_calls, _streamed = turn([query], said, message="total amount", **options)
+        assert model_calls[0]["tool_choice"] == {"type": "tool", "name": "prereasoner_query"}, options
 
 
 def test_a_warned_answer_says_so_by_its_mark_and_a_retry_reaches_the_engine():
@@ -658,7 +730,7 @@ def test_a_recalculation_answered_from_memory_still_reaches_the_engine():
     forced = model_calls[1]
     assert forced["last"]["content"] == orchestrator.RECALCULATION_NOTE
     assert forced["tool_choice"] == {"type": "tool", "name": "prereasoner_query"}
-    assert model_calls[0]["tool_choice"] == {"type": "tool", "name": "prereasoner_query"} and len(model_calls) == 2
+    assert model_calls[0]["tool_choice"] == {"type": "any"} and len(model_calls) == 2
     assert result["reply"] == "366.02"
     assert orchestrator.RECALCULATION_NOTE not in json.dumps(result["history"])
 
@@ -2325,6 +2397,7 @@ def test_a_prefetch_the_engine_has_not_taken_never_holds_the_reply():
 
 
 TESTS = [
+    test_a_question_about_the_sheets_is_answered_with_what_they_hold,
     test_a_prefetch_the_engine_has_not_taken_never_holds_the_reply,
     test_the_chat_waits_for_the_engine_as_long_as_an_engine_reply_takes,
     test_a_turn_notices_an_engine_connection_that_went_dead,

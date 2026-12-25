@@ -378,7 +378,9 @@ replay. The legacy Wikidata schema migration is still pending.
    client has in view (`active_sheet`, the tab's name, found among the request's tables by
    `request_validation.table_in_view`), which the request database carries to the own-data
    path's records. The sheet compiler reads tabs that are copies of one layout (an export kept per product or month)
-   as one family, and the read-as line names the tabs it read.
+   as one family, and the read-as line names the tabs it read. A request with `describe: true` (the chat's
+   `prereasoner_sheets`, for a message about the sheets themselves) ends before this step: `engine/tables.py`
+   `sheets_held` says what each uploaded tab holds in that same workbook, and no question is served.
 8. Every question is the reader's: the one selection over the workbook the request's links connect (there is no
     world route).
 9. The selected planner emits a typed query. Supported shapes lower to one shared plan and deterministic SQL/Python

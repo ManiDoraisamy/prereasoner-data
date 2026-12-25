@@ -103,6 +103,29 @@ def tab_names(tables) -> dict[str, str]:
     return {str(table["grid"]["name"]): table["display_name"] for table in tables if table.get("display_name")}
 
 
+def sheets_held(tables, uploaded, conversation=None):
+    """What each of the request's first ``uploaded`` tables, its uploaded sheets, holds as every question over them reads
+    it: [{"sheet": the name its person gave it, "tables": [{"title", "rows", "columns"}]}], in the workbook's order. A
+    sheet's tables are the compiled workbook's (engine/prepared.py prepared_workbook, the one the question's own reading
+    prepares), so a title over the header, a total under the rows or a second table beside the first is told as the
+    engine reads it: the first line of an uploaded sheet named the columns of 19 of 36 real sheets (2026-12-25).
+    ``rows`` counts its records, without the subtotals and totals it prints; ``title`` is the line that names the table
+    where the sheet has one, else None; ``columns`` are the sheet's own, none the reading derives from them."""
+    from engine.prepared import prepared_workbook
+    from engine.program.catalog import KIND_TABLE
+
+    normalized = normalize_tables(tables)
+    _key, prepared = prepared_workbook(normalized, conversation)
+    names = tab_names(normalized)
+    held = {str(table["grid"]["name"]): [] for table in normalized[:uploaded]}
+    for entry in prepared.catalog.tables:
+        table = entry.table
+        if entry.kind == KIND_TABLE and table.tab in held:
+            held[table.tab].append({"title": table.name if table.name != table.tab else None, "rows": len(table.lines),
+                                    "columns": [column.name for column in table.columns if column.col > 0]})
+    return [{"sheet": names.get(tab, tab), "tables": found} for tab, found in held.items()]
+
+
 def _fk_columns(fk, side):
     plural, singular = f"{side}_cols", f"{side}_col"
     return tuple(fk[plural]) if plural in fk else (fk[singular],)

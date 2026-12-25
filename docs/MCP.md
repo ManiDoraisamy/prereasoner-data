@@ -7,7 +7,7 @@ Prereasoner exposes the same engine through HTTP and MCP. MCP is an adapter, not
 ```text
 chat:         client -> orchestrator/server.py -> orchestrator/orchestrator.py
                                                 -> mcp_server/engine_client.py (awaited in-process)
-                                                -> POST /api/reason or /api/dimension
+                                                -> POST /api/reason
 external MCP: MCP client -> mcp_server/server.py (stdio)
                           -> mcp_server/engine_client.py
                           -> POST /api/reason or /api/dimension
@@ -24,6 +24,11 @@ external MCP: MCP client -> mcp_server/server.py (stdio)
   the one before it), and the authoritative analysis catalog. Earlier assistant answers, source cells, generated
   SQL and computed result values are excluded.
   Results and clarifications are rendered by `engine.answer_presentation` without a presentation model.
+- The model's first round has to call one of the chat's two tools: `prereasoner_query` for a question over the data, or
+  `prereasoner_sheets` for a message about the sheets themselves ("what's in my sheets?"). The second sends the message
+  to `/api/reason` with `describe: true`, and the engine says what each uploaded sheet holds as it reads it: its tables,
+  their rows and columns (`engine/tables.py` `sheets_held`). That reply is no answer, so it has no mark, no read-as line
+  and no retry. An answer's retry and a saved analysis asked for by name may call the query alone.
 - Numbers and tables must come from the engine tool response. The orchestrator may not calculate or invent them.
 - Before a follow-up, the orchestrator reads the ownership-scoped `/api/analyses` catalog. The catalog contains
   only ids, slugs, latest questions, revision numbers, and stale flags; it does not duplicate workbook rows. A turn

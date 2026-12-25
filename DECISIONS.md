@@ -5,6 +5,30 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A question about the sheets themselves is told what they hold (2026-12-25)
+
+**Decision.**
+
+- **The chat's model chooses between two tools, and has to choose one.** Its first round may call the data query or
+  `prereasoner_sheets`, for a message about the sheets themselves; it may not reply in its own words. The choice is the
+  model's reading of the message, never a list of words. A retry and a saved analysis asked for by name may call the
+  query alone, and so may the round that asks again for a repeated question's recalculation.
+- **The engine says what the sheets hold, and the reply is in its words.** `/api/reason` with `describe: true` returns
+  every uploaded sheet's tables, their rows and their columns from the workbook the sheets' questions are read on
+  (`engine/tables.py` `sheets_held`), and `engine/answer_presentation.py` words them. It is no answer: no mark, no
+  read-as line, no retry, nothing billed.
+- **The chat's `prereasoner_describe` is gone.** It named each column's SQL type, one paid reading a sheet; the MCP
+  server keeps it for external clients.
+
+**Why.** "what's in my sheets?" on a workbook of two sheets was answered with every line of the first sheet, marked
+likely correct, and the second was never mentioned: the first round could call the query alone, so the chat's tool for
+the sheets had never run. The chat does not word the reply from the CSV it holds, since the first line of an uploaded
+sheet names the columns the engine reads in 19 of 36 real sheets: a title stands over the header, or the header takes
+two lines. Measured on the chat's model with the engine left out: 72 of 72 messages about the sheets
+(18 wordings in five languages, on one sheet and on two, alone and after a question) called the sheets' tool, and 0 of
+647 questions over the data did (the demo sets with their follow-ups, fresh_dev, DataBench dev's). Four made-up ones
+that could be either did ("how many rows are there", "list everything"): the reply states each sheet's rows.
+
 ## A sheet is called by the name on its tab, and a kept answer keeps its read-as line (2026-12-25)
 
 **Decision.**

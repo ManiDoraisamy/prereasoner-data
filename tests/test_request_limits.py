@@ -2243,6 +2243,67 @@ def test_physical_columns_obey_excel_bounds_even_without_a_declared_range():
             raise AssertionError("out-of-sheet physical address was accepted without sourceRange")
 
 
+def test_a_describe_says_what_the_sheets_hold_and_answers_nothing():
+    """The chat's question about the sheets themselves (orchestrator.py prereasoner_sheets) reaches the engine as a
+    describe: the engine says what each uploaded sheet holds on the conversation the question belongs to, minting one as
+    a first question does, and no question is served. A describe records no answer, so it carries nothing to record."""
+    import json
+    import threading
+    import urllib.request
+    from http.server import ThreadingHTTPServer
+
+    from engine import server
+    from mcp_server import engine_client
+
+    base = {"question": "what's in my sheets?", "tables": [{"name": "Sales (US)", "data": "Region,Amount\nEast,1\n"}],
+            "describe": True}
+    assert validate_reason_request(base)["describe"] is True
+    assert validate_reason_request({key: value for key, value in base.items() if key != "describe"})["describe"] is False
+    for extra in ({"describe": "yes"}, {"retry": True}, {"analysis": {"action": "create", "slug": "sheets"}},
+                  {"prefetch": True, "conversation_id": "c_" + "7" * 32}):
+        try:
+            validate_reason_request({**base, **extra})
+            raise AssertionError(f"accepted a describe with {extra}")
+        except RequestValidationError:
+            pass
+
+    told = []
+
+    def sheets_held(tables, uploaded, conversation):
+        told.append(([table["name"] for table in tables], uploaded, conversation))
+        return [{"sheet": tables[0]["display_name"], "tables": [{"title": None, "rows": 1, "columns": ["Region", "Amount"]}]}]
+
+    class Model:
+        def serve(self, *_args, **_kwargs):
+            raise AssertionError("a describe is not a question to serve")
+
+    cid = "c_" + "5" * 32
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.H)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    reference = {"name": "tiers", "columns": ["Tier"], "rows": [["Gold"]]}
+    try:
+        with (
+            patch.object(server, "_verify_principal", lambda _token: ("sub-1", "uid-1")),
+            patch.object(server, "resolve_conversation", lambda *_args: cid),
+            patch.object(server.master, "relevant_tables", lambda *_args: {"tables": [reference], "warnings": []}),
+            patch.object(server, "ENRICHMENT", None),
+            patch.object(server, "MODEL", Model()),
+            patch.object(server, "sheets_held", sheets_held),
+        ):
+            request = urllib.request.Request(
+                f"http://127.0.0.1:{httpd.server_address[1]}/api/reason", data=json.dumps(base).encode(), method="POST",
+                headers={"Authorization": "Bearer token", "Content-Type": "application/json"})
+            with urllib.request.urlopen(request, timeout=30) as response:
+                status, body = response.status, json.loads(response.read())
+    finally:
+        httpd.shutdown()
+    assert status == 200 and body["conversation_id"] == cid and body["source_hash"], (status, body)
+    assert len(told) == 1 and told[0][1:] == (1, cid) and len(told[0][0]) == 2, told
+    shaped = engine_client.shape_reason_response(body, None)
+    assert shaped == {"status": "described", "sheets": body["sheets"], "conversation_id": cid}, shaped
+    assert shaped["sheets"][0]["sheet"] == "Sales (US)"
+
+
 def test_a_prefetch_is_answered_at_once_and_read_in_the_background():
     """The chat service ran its model's first round and then the engine's reading of the query it chose, one after the
     other (1.9 s and 2.3 s at the median, 2026-12-01 to 12-07). It now sends the typed question as a prefetch when the
@@ -2336,6 +2397,7 @@ def test_a_turn_write_needs_a_matching_acknowledgement():
 
 TESTS = [
     test_a_turn_write_needs_a_matching_acknowledgement,
+    test_a_describe_says_what_the_sheets_hold_and_answers_nothing,
     test_a_prefetch_is_answered_at_once_and_read_in_the_background,
     test_an_answer_leaves_nothing_to_settle,
     test_a_labels_indent_reaches_the_sheet_the_compiler_reads,

@@ -201,6 +201,10 @@ def run_integration(base):
                                          base_url=base, use="both"))
     ok(REQUESTS[-1].get("use") == "both", "URL-selected execution mode reaches the engine client")
 
+    ok("describe" not in REQUESTS[-1], "a question asks for no description of its sheets")
+    asyncio.run(engine_client.call_query("what's in my sheets?", tables, "jobSheets", base_url=base, describe=True))
+    ok(REQUESTS[-1].get("describe") is True, "a question about the sheets themselves asks the engine what they hold")
+
     d = asyncio.run(engine_client.call_describe([{"name": "customers_eu", "display_name": "Customers (EU)", "data": "city\nParis\nLyon\n"}],
                                                 base_url=base))
     ok("tables" in d and d["tables"], "describe returns per-table readout")

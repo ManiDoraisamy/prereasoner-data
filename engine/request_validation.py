@@ -498,6 +498,13 @@ def validate_reason_request(req: object) -> dict:
         # nothing, so it carries nothing to record.
         raise RequestValidationError("a prefetch names its conversation and carries no analysis, decomposition, "
                                      "dataset ops, job or retry")
+    if not isinstance(req.get("describe", False), bool):
+        raise RequestValidationError("describe must be true or false")
+    normalized["describe"] = req.get("describe", False)
+    if normalized["describe"] and (normalized["prefetch"] or normalized["retry"] or req.get("analysis")
+                                   or req.get("decomposition") or req.get("dataset_ops")):
+        # What the sheets hold (engine/tables.py sheets_held) is no answer: it opens no analysis and has no retry.
+        raise RequestValidationError("a describe carries no analysis, decomposition, dataset ops, prefetch or retry")
     normalized["dataset_ops"] = _validate_dataset_ops_shape(req.get("dataset_ops"))
     try:
         from engine.decomposition import DecompositionError, validate_decomposition

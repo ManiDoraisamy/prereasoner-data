@@ -113,7 +113,7 @@ from engine.request_validation import (
     validate_turn_record,
 )
 from engine.sheet_sessions import clear_sheet_session, restore_sheet_session, save_sheet_session
-from engine.tables import csv_shape, csv_table, normalize_tables, read_csv, table_name
+from engine.tables import csv_shape, csv_table, normalize_tables, read_csv, sheets_held, table_name
 from engine.trace import drain_request, emitter, request_stream, stream_final
 
 # Questions run in parallel on these shared objects: each request's own state is request-local
@@ -1056,6 +1056,13 @@ class H(BaseHTTPRequestHandler):
                 emit = emitter(uid, req.get("jobId"))
                 stream_final(emit, res)
                 self._send(200, json_dumps(res)); return
+            if req["describe"]:
+                # What the sheets hold, for a message that asks about the sheets themselves (orchestrator.py's
+                # prereasoner_sheets): the workbook a question over them reads, told and not asked.
+                with request_timing.span("serve"):
+                    held = sheets_held(tabs, uploaded_count, conv)
+                self._send(200, json_dumps({"sheets": held, "conversation_id": conv,
+                                            "source_hash": snapshot or source_snapshot_hash(source_sheets)})); return
             if req["prefetch"]:
                 # The typed question, read ahead of the chat model's query in the same words (KnowledgeReasoner.prefetch):
                 # answered at once and read in the background. Not where the enrichment states keys: its question is read

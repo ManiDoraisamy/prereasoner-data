@@ -703,7 +703,8 @@ class AsyncGeminiClient:
 
     @staticmethod
     def _tool_config(tool_choice: dict[str, Any] | None):
-        """``{"type": "tool", "name": n}`` forces a call of ``n``; ``{"type": "none"}`` allows no call."""
+        """``{"type": "tool", "name": n}`` forces a call of ``n``; ``{"type": "any"}`` a call of one of the tools given;
+        ``{"type": "none"}`` allows no call."""
         if tool_choice is None:
             return None
         from google.genai import types
@@ -713,6 +714,8 @@ class AsyncGeminiClient:
                 mode=types.FunctionCallingConfigMode.ANY,
                 allowed_function_names=[tool_choice["name"]],
             )
+        elif tool_choice.get("type") == "any":
+            calling = types.FunctionCallingConfig(mode=types.FunctionCallingConfigMode.ANY)
         elif tool_choice.get("type") == "none":
             calling = types.FunctionCallingConfig(mode=types.FunctionCallingConfigMode.NONE)
         else:

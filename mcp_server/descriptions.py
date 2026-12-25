@@ -30,6 +30,18 @@ tool calls; the bounded retry still creates one engine-owned DAG. Answered, clar
 OUTPUT: {status: "answered"|"decompose"|"clarify"|"error", answer:{columns,rows}, sql, clarify,
 analysis:{analysis_id,slug,revision,action}}."""
 
+# The chat's own (orchestrator/orchestrator.py): an external MCP client holds the sheets it sends.
+SHEETS_DESC = """\
+Tell the user what their sheets are: each sheet by name, how many rows it has and what its columns are called.
+
+WHEN TO CALL THIS: the message is about the sheets themselves rather than about what is recorded in them: which
+sheets or tables there are, what they contain, what their columns are, how many rows each one has, what this file is,
+or what can be asked about it. It takes no input and always covers every sheet.
+WHEN NOT TO: any message that asks to see the data itself, all of it or some of its rows, or for a figure, a count, a
+name, a date, a list or a comparison from it, or that changes the previous result, however short or loosely worded.
+That is `prereasoner_query`, also when the message uses the word sheet, table or column. When a message could be
+either, it is `prereasoner_query`."""
+
 DESCRIBE_DESC = """\
 Report what Prereasoner reads each column of the user's tables as, in SQL's terms: its SQL type (INTEGER,
 NUMERIC, DATE, TIMESTAMP, BOOLEAN, TEXT), whether it is a surrogate key, and the knowledgebase type (city,

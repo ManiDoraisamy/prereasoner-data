@@ -262,6 +262,27 @@ def test_a_money_column_reads_in_the_target_currency_on_the_as_of_day() -> None:
     print("  PASS  a money column reads in the target currency, at the rate of its row's currency on the as-of day")
 
 
+def test_the_sheets_are_told_as_the_engine_reads_them() -> None:
+    """What each uploaded sheet holds (engine/tables.py sheets_held) comes from the workbook its questions are read on:
+    a title over the header names the table and is no column, the total under the rows is no row, a second table of the
+    sheet is told apart, a sheet goes by the name on its tab, and a saved reference table joined to the request is not
+    one of the person's sheets. The first line of the upload, which named the columns before, reads "Sales by region"."""
+    from engine.tables import csv_table, sheets_held
+
+    def upload(name, shown, text):
+        return {**csv_table(text, name), "display_name": shown}
+
+    _use_fake_reader()
+    titled = "Sales by region,,\n,,\nRegion,Units,Sales\nEast,2,10\nWest,3,25\nNorth,4,30\nTotal,9,65\n"
+    tables = [upload("sales_us", "Sales (US)", titled),
+              upload("q3_customers", "Q3 Customers", "Customer,City\nAva,Paris\nBen,Lyon\n"),
+              {"name": "tiers", "columns": ["Tier", "Rate"], "rows": [["Gold", 2], ["Silver", 1]]}]
+    held = _with_transport(FakeTransport(lambda *a: {}), lambda: sheets_held(tables, 2))
+    assert held == [
+        {"sheet": "Sales (US)", "tables": [{"title": "Sales by region", "rows": 3, "columns": ["Region", "Units", "Sales"]}]},
+        {"sheet": "Q3 Customers", "tables": [{"title": None, "rows": 2, "columns": ["Customer", "City"]}]}], held
+
+
 def test_a_date_columns_rates_are_loaded_for_the_days_its_cells_are_read_as() -> None:
     """A conversion joins each line's rate on the day the compiled workbook reads its date cell as, so the request's
     links take the date column and its days from the compiled table (engine/knowledge_bridges.py dated_column), not from
@@ -3427,6 +3448,7 @@ def test_the_retry_is_asked_about_the_sheets_by_the_names_on_their_tabs() -> Non
 
 
 TESTS = [
+    test_the_sheets_are_told_as_the_engine_reads_them,
     test_an_answer_calls_each_sheet_by_the_name_on_its_tab,
     test_months_tabs_read_as_one_answer_with_the_names_on_the_tabs,
     test_the_retry_is_asked_about_the_sheets_by_the_names_on_their_tabs,
