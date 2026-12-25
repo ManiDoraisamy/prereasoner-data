@@ -319,7 +319,11 @@ class PoolSelection:
     run on (engine/program/store.py, on the request's database). ``converts``: the request's money columns could be
     read in another currency, so the path's own convert question read whether the question wants its answer in one
     (engine/program/answer.py convert_target). ``sure``: the decided answer is very likely correct (its mark from the
-    formula's cut ``sure`` up)."""
+    formula's cut ``sure`` up). ``listing`` names the list the pool is, the one the answer was chosen from
+    (engine/program/answer.py STOCK, LATE or KINDS), and ``decided`` holds every list the choice was asked on with its
+    decision (engine/program/answer.py Decided), the stock list first: what the evaluators' records keep of an answer
+    beside its grade (``decided_answer``), so a mark's reliability is read per list and the mark is fitted on what
+    serving read."""
     pool: tuple[ScoredQuery, ...]
     ranking: tuple[int, ...]
     selected: int | None
@@ -336,6 +340,8 @@ class PoolSelection:
     converts: bool = False
     alike: bool = False
     sure: bool = False
+    listing: str = "stock"
+    decided: tuple = ()
 
     @property
     def candidate(self) -> ScoredQuery | None:
@@ -379,6 +385,15 @@ class PoolSelection:
         from engine.program.execute import answered
 
         return answered(self.programs[index], self.rows[index], self.catalog)
+
+    def decided_answer(self, at: int) -> tuple[tuple, ...]:
+        """The rows the pick of the list at ``at`` of ``decided`` gives as its answer (engine/program/execute.py
+        answered), none where that list picked nothing."""
+        from engine.program.execute import answered
+
+        held = self.decided[at]
+        pick = held.choice.pick
+        return answered(held.programs[pick], held.rows[pick], self.catalog) if pick is not None else ()
 
     def columns(self, index: int) -> tuple[str, ...]:
         """The names of pool member ``index``'s answer columns, in the sheet's words (engine/program/output.py)."""

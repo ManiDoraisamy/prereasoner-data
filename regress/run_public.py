@@ -774,10 +774,11 @@ def run_engine(system: str, items, limits, sql, sink, done, ledger: Ledger, batc
                     observed.clear()
                     selection = planner.select_query(item.question, tables)
                     shown = selection.selected if selection.selected is not None else selection.erred
-                    rows = selection.answer(shown) if shown is not None else ()
+                    # the pick as a served request gives it (dev.served_answer): graded so where it is another answer than the choice read
+                    rows, stands = dev.served_answer(selection, shown) if shown is not None else ((), None)
                     kind = dev.kind_of(selection)
                     right = dev.graded(item, rows)
-                    row.update(kind=kind, level=level_of(selection), engine=right, served=right, confidence=selection.confidence, answer=_first(rows),
+                    row.update(kind=kind, level=level_of(selection), engine=right, served=right, confidence=selection.confidence, answer=_first(rows), as_served=stands,
                                listed=len(selection.rows), listed_right=[bool(dev.graded(item, selection.answer(at))) for at in range(len(selection.rows))],
                                read_as=selection.pool[shown].evidence[0] if shown is not None else "")
                     row.update(_stage_fields(selection, shown, row["listed_right"]))
@@ -1022,6 +1023,12 @@ def compare(run_a: str, run_b: str, name: str, system: str) -> dict:
     wins = sum(verdict(b[i], system) and not verdict(a[i], system) for i in ids)
     losses = sum(verdict(a[i], system) and not verdict(b[i], system) for i in ids)
     out.update(wins=wins, losses=losses, sign_test_p=round(sign_test(wins, losses), 4))
+    # the answers the second run gives unmarked that the first did not (it warned of them, retried them, refused or
+    # failed their workbook), and how many of those are wrong: a change that adds answers is weighed on the answers it
+    # adds, which the totals hide (2026-12-25: of 1,164 dev answers served unmarked, the 24 added since launch were
+    # wrong 6 times, the 1,140 before them 38 times)
+    added = [i for i in ids if b[i].get("kind") == "answered" and a[i].get("kind") != "answered"]
+    out["added"] = [len(added), sum(not verdict(b[i], system) for i in added)]
     if system in ("engine", "prereasoner"):     # paired: each question's first stage in a, then in b
         out["stage transitions"] = dict(sorted(collections.Counter(f"{row_stage(a[i])[0]} -> {row_stage(b[i])[0]}" for i in ids).items()))
     return out
@@ -1056,37 +1063,112 @@ def engine_hash(root: Path = eval_sets.REPO) -> str:
     return digest.hexdigest()
 
 
-STAMP = "stamp.json"     # beside a run's records: the engine_hash, commit and dirt it was measured on
+STAMP = "stamp.json"     # beside a run's records: what its grades depend on, as it was when the run began (stamp_now)
+
+# What a run's grades depend on beside the engine's own files, each part's files by pattern from the repository's root.
+# A grade read after one of them changed is another measurement: on 2026-12-24 the DataBench reader was fixed
+# (7126487b), and a base graded before it beside a candidate graded after it read 2 won, 1 lost where the engine's
+# change was 0 won, 1 lost (the measurement review of 2026-12-25, F3). The engine's hash covered engine/ alone.
+MEASURED = {
+    "grader": ("regress/answers.py", "regress/eval_sets.py", "regress/databench_compare.py", "regress/wtq_evaluator.py", "regress/messy_cases.py",
+               "regress/sets/*/scripts/common.py", "regress/sets/fresh_dev/accepted.json"),
+    "loaders": ("regress/run_public.py", "regress/run_dev_decisions.py", "regress/run_frozen.py", "regress/run_messy.py", "regress/messy_workbooks.py",
+                "regress/live_schema.py"),
+    "importer": ("regress/upload_sheets.js", "tests/workbook_fixture.js", "web/public/lib/xlsx-worker.js", "web/public/lib/upload-limits.js",
+                 "web/public/lib/number-format.js", "web/public/lib/workbook-import.js", "web/public/vendor/xlsx-*.js", "sheets-addon/Code.js"),
+    "set files": ("regress/sets/sources.json", "regress/sets/public/samples/*.json", "regress/sets/fresh_*/manifest.json",
+                  "regress/sets/fresh_*/questions.jsonl", "regress/sets/fresh_*/verification.json"),
+}
+MEASURE = ("measure", "settings")     # the fields of a stamp two runs must share to be compared (same_measure)
+
+
+def measure(root: Path = eval_sets.REPO) -> dict:
+    """{part of MEASURED: sha256 of its files as the checkout holds them}, each file by its path and its bytes, a line
+    ending read as LF (a Windows checkout and a Linux one of one commit hash alike)."""
+    out = {}
+    for part, patterns in MEASURED.items():
+        digest = hashlib.sha256()
+        for path in sorted({path for pattern in patterns for path in root.glob(pattern) if path.is_file()}):
+            digest.update(path.relative_to(root).as_posix().encode("utf-8") + b"\0" + path.read_bytes().replace(b"\r\n", b"\n") + b"\0")
+        out[part] = digest.hexdigest()
+    return out
+
+
+def settings() -> dict:
+    """The settings an answer depends on (engine/config.py, from the environment or a .env): the vector source and its
+    width, the Decisions model, the retry's model, the execution mode, and the SQLite the programs run on (a SQLite
+    before 3.43 sums otherwise; regress/run_dev_decisions.py COMPENSATED_SUM)."""
+    import sqlite3
+
+    from engine import config
+    return {"VECTORS": config.VECTORS, "VECTORS_DIMENSIONS": config.VECTORS_DIMENSIONS, "DECISIONS_MODEL": config.DECISIONS_MODEL,
+            "QUERY_MODEL": config.QUERY_MODEL, "DETERMINISTIC_EXECUTION_MODE": config.deterministic_execution_mode(),
+            "sqlite": sqlite3.sqlite_version}
+
+
+def stamp_now(root: Path = eval_sets.REPO) -> dict:
+    """What a run measured now reads with: the engine (engine_hash), every part its grades depend on beside it
+    (measure) and the settings (settings), with the commit and whether tracked files differ from it."""
+    import subprocess
+    return {"engine_hash": engine_hash(root), "measure": measure(root), "settings": settings(),
+            "commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip(),
+            "dirty": bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=root, capture_output=True, text=True).stdout.strip())}
+
+
+def differing(a: dict | None, b: dict | None) -> list[str]:
+    """The names of what two stamps differ in, of the engine and of every part and setting a grade depends on; a stamp
+    that names no measure (a run from before 2026-12-25, or none) differs in all of it."""
+    if not a or not b or any(field not in a or field not in b for field in MEASURE):
+        return ["no stamp of what was measured"]
+    out = [] if a.get("engine_hash") == b.get("engine_hash") else ["engine"]
+    for field in MEASURE:
+        out += [name for name in sorted({*a[field], *b[field]}) if a[field].get(name) != b[field].get(name)]
+    return out
+
+
+def same_measure(a: dict | None, b: dict | None) -> list[str]:
+    """What two stamps differ in beside the engine (differing): empty where their grades can be compared."""
+    return [name for name in differing(a, b) if name != "engine"]
 
 
 def stamp_run(folder: Path, root: Path = eval_sets.REPO) -> dict:
-    """Write (or confirm) the stamp of a run measured in ``folder``: the engine as it is loaded now. A run resumed on
-    other engine files than it began on is refused: its records would mix two engines."""
-    import subprocess
-    now = {"engine_hash": engine_hash(root),
-           "commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip(),
-           "dirty": bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=root, capture_output=True, text=True).stdout.strip())}
+    """Write (or confirm) the stamp of a run measured in ``folder``: the engine and the measure as they are loaded now.
+    A run resumed on other files than it began on is refused: its records would mix two engines, or two graders."""
+    now = stamp_now(root)
     path = folder / STAMP
     if path.exists():
         held = json.loads(path.read_text(encoding="utf-8"))
-        if held["engine_hash"] != now["engine_hash"]:
-            raise SystemExit(f"{folder} was begun on other engine files or data than these: measure it under a new run name")
+        moved = differing(held, now)
+        if moved:
+            raise SystemExit(f"{folder} was begun on other files than these ({', '.join(moved)}): measure it under a new run name")
         return held
     folder.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(now, indent=1) + "\n", encoding="utf-8", newline="\n")
+    path.write_text(json.dumps(now, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     return now
 
 
 def confirm_stamp(folder: Path, root: Path = eval_sets.REPO) -> None:
-    """At a run's end: the engine is still the one it began on (no file edited, no weights promoted under it)."""
-    held = json.loads((folder / STAMP).read_text(encoding="utf-8"))
-    if held["engine_hash"] != engine_hash(root):
-        raise SystemExit(f"{folder}: the engine's files or data changed while it ran; its records mix two engines")
+    """At a run's end: the engine and the measure are still the ones it began on (no file edited, no weights promoted
+    under it)."""
+    moved = differing(json.loads((folder / STAMP).read_text(encoding="utf-8")), stamp_now(root))
+    if moved:
+        raise SystemExit(f"{folder}: what it measures with changed while it ran ({', '.join(moved)}); its records mix two measurements")
+
+
+def held_stamp(folder: Path) -> dict | None:
+    """The stamp a run's folder holds, or None."""
+    path = folder / STAMP
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
 def run_stamp(folder: Path) -> str | None:
-    path = folder / STAMP
-    return json.loads(path.read_text(encoding="utf-8"))["engine_hash"] if path.exists() else None
+    held = held_stamp(folder)
+    return held["engine_hash"] if held else None
+
+
+def set_stamp(run: str, name: str) -> dict | None:
+    """The stamp of a run's read of a set: the working copy's, else the one kept with its committed records (keep)."""
+    return held_stamp(WORK / run / name) or held_stamp(PUBLIC / "records" / run / name)
 
 
 # What a served record's first and final are (regress/run_dev_decisions.py served_outcome, failure): a record holding
@@ -1127,7 +1209,14 @@ def judge_counts(base: Path, candidate: Path, expected: set[str]) -> dict:
             raise SystemExit(f"{path} holds {erred} questions the engine never answered: ask them again "
                              "(python -m regress.run_frozen --set judge --upload --tag TAG --resume) before judging")
     ids = sorted(expected)
+
+    def unmarked(row: dict) -> bool:
+        return row.get("first") == "answer" and row.get("level") in (LIKELY_CORRECT, VERY_LIKELY_CORRECT)
+
+    added = [i for i in ids if unmarked(b[i]) and not unmarked(a[i])]     # given unmarked by the candidate alone (compare's ``added``)
     return {"questions": len(ids), "read": [len(a), len(b)], "right": [sum(bool(a[i]["first_right"]) for i in ids), sum(bool(b[i]["first_right"]) for i in ids)],
+            "unmarked": [sum(unmarked(a[i]) for i in ids), sum(unmarked(b[i]) for i in ids)],
+            "added": [len(added), sum(not b[i]["first_right"] for i in added)],
             "served right": [sum(bool(a[i]["final_right"]) for i in ids), sum(bool(b[i]["final_right"]) for i in ids)],
             "wins": sum(bool(b[i]["first_right"]) and not a[i]["first_right"] for i in ids),
             "losses": sum(bool(a[i]["first_right"]) and not b[i]["first_right"] for i in ids),
@@ -1166,6 +1255,14 @@ def gate_verdict(sets: dict) -> dict:
         if held["expected"] == 0 or held["questions"] > held["expected"] or held["wins"] + held["losses"] > held["questions"] \
                 or any(answered > held["questions"] or wrong > answered for answered, wrong in zip(held["answered"], held["unmarked wrong"])):
             raise SystemExit(f"the gate set {name}'s counts do not add up: {held}")
+        for key in ("unmarked", "added"):     # a record from before 2026-12-25 holds neither
+            if key in held and not (isinstance(held[key], list) and len(held[key]) == 2 and all(map(count, held[key]))):
+                raise SystemExit(f"the gate set {name} holds a count that is no whole number of none or more")
+        if "added" in held and (held["added"][1] > held["added"][0] or held["added"][0] > held["answered"][1]
+                                or held["added"][1] > held["unmarked wrong"][1]):
+            raise SystemExit(f"the gate set {name}'s counts do not add up: {held}")
+        if "unmarked" in held and any(wrong > given or given > answered for wrong, given, answered in zip(held["unmarked wrong"], held["unmarked"], held["answered"])):
+            raise SystemExit(f"the gate set {name}'s counts do not add up: {held}")
     whole = all(held["questions"] == held["expected"] for held in sets.values())
     wins, losses = sum(held["wins"] for held in sets.values()), sum(held["losses"] for held in sets.values())
     before, after = sum(held["unmarked wrong"][0] for held in sets.values()), sum(held["unmarked wrong"][1] for held in sets.values())
@@ -1176,22 +1273,33 @@ def gate_verdict(sets: dict) -> dict:
     kept = whole and after * answered[0] <= before * answered[1] and (wins > losses or wins + losses == 0)
     verdict = "an accuracy gain" if kept and wins > losses and p < GATE_P else "kept, no accuracy gain claimed" if kept else "not kept"
     served = [held["served right"] for held in sets.values() if "served right" in held]
-    return {"wins": wins, "losses": losses, "sign_test_p": round(p, 4), "unmarked wrong": [before, after], "answered": answered,
-            "unmarked wrong share": [round(before / answered[0], 4) if answered[0] else 0.0, round(after / answered[1], 4) if answered[1] else 0.0],
-            "served right": [sum(pair[0] for pair in served), sum(pair[1] for pair in served)], "every set whole": whole, "verdict": verdict}
+    out = {"wins": wins, "losses": losses, "sign_test_p": round(p, 4), "unmarked wrong": [before, after], "answered": answered,
+           "unmarked wrong share": [round(before / answered[0], 4) if answered[0] else 0.0, round(after / answered[1], 4) if answered[1] else 0.0],
+           "served right": [sum(pair[0] for pair in served), sum(pair[1] for pair in served)], "every set whole": whole, "verdict": verdict}
+    if all("added" in held and "unmarked" in held for held in sets.values()):
+        # beside the total, never decided on: the answers the candidate gives unmarked that the base did not, how many of
+        # them are wrong, and the same of the unmarked answers both give. A change that adds answers wrong one time in
+        # four moves a total of a thousand answers by a few; its own answers show it.
+        given = [sum(held["unmarked"][side] for held in sets.values()) for side in (0, 1)]
+        added = [sum(held["added"][at] for held in sets.values()) for at in (0, 1)]
+        earlier = [given[1] - added[0], after - added[1]]
+        out.update({"unmarked": given, "added": {"answers": added[0], "unmarked wrong": added[1],
+                                                 "share": round(added[1] / added[0], 4) if added[0] else None},
+                    "the candidate's other unmarked answers": {"answers": earlier[0], "unmarked wrong": earlier[1],
+                                                               "share": round(earlier[1] / earlier[0], 4) if earlier[0] else None}})
+    return out
 
 
-def gate(base: str, candidate: str, judge: tuple[str, str], owner: str | None = None) -> dict:
-    """The keep rule's record of a candidate against its base: each GATE set's counts (compare, engine alone) and the
-    judge half's (judge_counts), the verdict, the commit and the engine's files measured; written to
-    regress/sets/gates/<date>-<candidate>.json. Counts alone: no question, answer or id. ``owner``: the owner's own
-    words keeping a change the rule does not (2026-12-23: "Ship the batch", of forms that raised made-up questions over
-    the training tables from 81.5% to 88.5% right and read not kept by one unmarked wrong answer in 1,480). The verdict
-    stays the rule's; the record says whose word kept it (``kept by``), and check_gate keeps on that."""
-    import datetime
-    import subprocess
-
+def judge_reads(judge) -> list[Path]:
+    """The two reads of the judge half a gate names: each a progress file, or the tag of a regress/run_frozen.py read."""
     import regress.run_dev_decisions as dev
+    return [Path(tag) if Path(tag).suffix == ".jsonl" else dev.ROOT / "regress" / "results" / "frozen" / tag / "progress.jsonl" for tag in judge]
+
+
+def gate_sets(base: str, candidate: str, judge) -> dict:
+    """Each gate set's counts of a candidate against its base, from their records: the GATE sets (compare, engine
+    alone) and the judge half (judge_counts). Counts alone: no question, answer or id. The record holds them (gate),
+    and a keep counts them again from the very runs the record names (check_gate)."""
     sets = {}
     for name in GATE:
         # each side reads exactly the set's questions, each once with a known kind and its first answer graded: compare
@@ -1209,27 +1317,75 @@ def gate(base: str, candidate: str, judge: tuple[str, str], owner: str | None = 
         sets[name] = {"questions": held["questions"], "expected": len(expected),
                       "right": [held[base]["right"], held[candidate]["right"]], "wins": held["wins"], "losses": held["losses"],
                       "unmarked wrong": [held[base]["unmarked wrong"], held[candidate]["unmarked wrong"]],
+                      "unmarked": [held[run]["unmarked right"] + held[run]["unmarked wrong"] for run in (base, candidate)],
+                      "added": held["added"],
                       "answered": [held[base]["answered"], held[candidate]["answered"]], "errors": [held[base]["errors"], held[candidate]["errors"]]}
-    reads = [Path(tag) if Path(tag).suffix == ".jsonl" else dev.ROOT / "regress" / "results" / "frozen" / tag / "progress.jsonl" for tag in judge]
     judged = {item.id for item in eval_sets.fresh_judge()}
-    half = judge_counts(*reads, judged)
-    sets["judge half"] = {**half, "expected": len(judged)}
-    # the engine each side was measured on, from the stamps its runs wrote as they began (stamp_run); a side whose runs
-    # disagree mixes two engines. Runs from before the stamps (2026-12-06) have none: the record then hashes the engine
-    # as it is when the record is written, and says so.
-    stamps = {side: {run_stamp(WORK / run / name) for name in GATE} | {run_stamp(read.parent)}
-              for side, run, read in (("base", base, reads[0]), ("candidate", candidate, reads[1]))}
-    for side, held in stamps.items():
-        if len(held - {None}) > 1:
-            raise SystemExit(f"the {side}'s runs were measured on different engines: {sorted(held - {None})}")
-    measured = next(iter(stamps["candidate"] - {None}), None)
-    if measured is not None and None in stamps["candidate"]:
-        raise SystemExit("some of the candidate's runs carry no stamp: measure them again under new run names")
-    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=eval_sets.REPO, capture_output=True, text=True).stdout.strip()
-    dirty = bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=eval_sets.REPO, capture_output=True, text=True).stdout.strip())
-    record = {"date": datetime.date.today().isoformat(), "base": base, "candidate": candidate, "judge": list(judge), "commit": commit, "dirty": dirty,
-              "engine_hash": measured or engine_hash(), "hashed": "as its runs began" if measured else "as the record was written (its runs carry no stamp)",
-              "base_engine_hash": next(iter(stamps["base"] - {None}), None), "sets": sets, **gate_verdict(sets)}
+    sets["judge half"] = {**judge_counts(*judge_reads(judge), judged), "expected": len(judged)}
+    return sets
+
+
+def gate_stamps(base: str, candidate: str, judge) -> dict:
+    """{side: the one stamp its runs share}: each side's reads of the GATE sets and of the judge half, each stamped as
+    it began (stamp_run). A side whose runs differ in the engine, or in any part or setting a grade depends on, mixes
+    two measurements; so does a side with a run that carries no such stamp (one from before 2026-12-25): its recorded
+    calls replay, so it is read again."""
+    reads = judge_reads(judge)
+    out = {}
+    for side, run, read in (("base", base, reads[0]), ("candidate", candidate, reads[1])):
+        held = {**{name: set_stamp(run, name) for name in GATE}, "judge half": held_stamp(read.parent)}
+        first = next(iter(held.values()))
+        for name, stamp in held.items():
+            moved = differing(first, stamp)
+            if moved:
+                raise SystemExit(f"the {side}'s read of {name} was measured otherwise than its other reads ({', '.join(moved)}): "
+                                 "read it again under a new run name (a run's recorded calls replay)")
+        out[side] = first
+    return out
+
+
+LOOKS = "looks.jsonl"     # in GATES: one line per engine a gate was judged on against a base (looks)
+
+
+def looks(base_engine: str, engine: str, candidate: str, date: str) -> int:
+    """How many engines the gate's never-read sets have been judged on against the base engine, this one counted: the
+    ledger (GATES/LOOKS) gains this candidate's line if it holds none for its engine, and the count is of the lines
+    naming this base. The gate's sign test and its unmarked-wrong rate are of one look: on the night of 2026-12-23 one
+    batch was read four times while it was reshaped from 15 won, 13 lost to 8 won, 5 lost, and the verdict turned on
+    one answer in 1,896 (the measurement review of 2026-12-25, F6)."""
+    path = GATES / LOOKS
+    held = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.exists() else []
+    if not any(row["base_engine_hash"] == base_engine and row["engine_hash"] == engine for row in held):
+        held.append({"date": date, "base_engine_hash": base_engine, "engine_hash": engine, "candidate": candidate})
+        GATES.mkdir(parents=True, exist_ok=True)
+        path.write_text("".join(json.dumps(row, sort_keys=True) + "\n" for row in held), encoding="utf-8", newline="\n")
+    return len({row["engine_hash"] for row in held if row["base_engine_hash"] == base_engine})
+
+
+def gate(base: str, candidate: str, judge: tuple[str, str], owner: str | None = None) -> dict:
+    """The keep rule's record of a candidate against its base: each GATE set's counts and the judge half's
+    (gate_sets), the verdict, and what each side was measured with (gate_stamps): the two sides must share every part
+    and setting a grade depends on (same_measure), so no grade is paired with one another grader gave. Written to
+    regress/sets/gates/<date>-<candidate>.json. Counts alone: no question, answer or id. ``looks``: how many engines
+    these sets have been judged on against this base, this one counted; above one, the sign test's p is of the last of
+    several looks and is not corrected for them. ``owner``: the owner's own words keeping a change the rule does not
+    (2026-12-23: "Ship the batch", of forms that raised made-up questions over the training tables from 81.5% to 88.5%
+    right and read not kept by one unmarked wrong answer in 1,480). The verdict stays the rule's; the record says whose
+    word kept it (``kept by``), and check_gate keeps on that."""
+    import datetime
+
+    sets = gate_sets(base, candidate, judge)
+    stamps = gate_stamps(base, candidate, judge)
+    moved = same_measure(stamps["base"], stamps["candidate"])
+    if moved:
+        raise SystemExit(f"the base and the candidate were measured otherwise ({', '.join(moved)}): a grade of one is not "
+                         "compared with a grade of the other. Read the base again with these files (its recorded calls replay)")
+    measured = stamps["candidate"]
+    record = {"date": datetime.date.today().isoformat(), "base": base, "candidate": candidate, "judge": list(judge),
+              "commit": measured.get("commit"), "dirty": measured.get("dirty"), "engine_hash": measured["engine_hash"],
+              "base_engine_hash": stamps["base"]["engine_hash"], "measure": measured["measure"], "settings": measured["settings"],
+              "sets": sets, **gate_verdict(sets)}
+    record["looks"] = looks(record["base_engine_hash"], record["engine_hash"], candidate, record["date"])
     if owner and owner.strip():
         record[KEPT_BY] = f"the owner's word, {record['date']}: {owner.strip()}"
     GATES.mkdir(parents=True, exist_ok=True)
@@ -1242,20 +1398,26 @@ def gate(base: str, candidate: str, judge: tuple[str, str], owner: str | None = 
 KEPT_BY = "kept by"
 
 
-def check_gate(path: Path | None, root: Path = eval_sets.REPO, kept: str | None = None) -> str:
-    """Refuse to keep a reference on an engine no gate kept, committed or not: unless the reference was kept on these
-    very engine files (``kept``, the engine hash its kept.json names), the keep needs the record --gate wrote for them,
-    with a verdict that keeps them. Before (2026-12-15) a committed change passed unchecked: the gate looked only at
-    the engine's files against HEAD's. Returns the engine hash the reference is kept on."""
-    now = engine_hash(root)
-    if kept == now:
+def check_gate(path: Path | None, root: Path = eval_sets.REPO, kept: dict | None = None) -> dict:
+    """Refuse to keep a reference on a measurement no gate kept, committed or not. ``kept``: what the reference was
+    last kept on (its kept.json: the engine's hash with the measure and the settings). Kept on these very files and
+    settings, there is nothing to judge. Otherwise the keep needs the record --gate wrote: measured on this engine,
+    these graders, loaders, set files and settings; with a verdict that keeps it, or the owner's word; its base the
+    engine the reference was kept on; and its counts the ones its runs give, counted again here from the records it
+    names, never taken from the record. Before 2026-12-25 the engine's hash alone was compared, so a change to a grader
+    kept a reference with no gate, and a record's counts were read as written (a record edited by hand passed).
+    Returns what the reference is kept on (stamp_now)."""
+    now = stamp_now(root)
+    if kept and not differing(kept, now):
         return now
     if path is None:
-        raise SystemExit("the reference was not kept on these engine files: keeping it needs --gate RECORD "
+        moved = ", ".join(differing(kept, now)) if kept else "never kept"
+        raise SystemExit(f"the reference was not kept on these files ({moved}): keeping it needs --gate RECORD "
                          "(python -m regress.run_public --gate BASE_RUN CANDIDATE_RUN --judge BASE_TAG CANDIDATE_TAG)")
     record = json.loads(Path(path).read_text(encoding="utf-8"))
-    if record.get("engine_hash") != now:
-        raise SystemExit(f"{path} was measured on other engine files than these")
+    moved = differing(record, now)
+    if moved:
+        raise SystemExit(f"{path} was measured on other files than these ({', '.join(moved)})")
     by = record.get(KEPT_BY)     # the owner's word over the rule, written by --gate ... --owner; nothing else keeps a "not kept"
     if record.get("verdict") not in ("an accuracy gain", "kept, no accuracy gain claimed") and not (isinstance(by, str) and by.startswith("the owner's word, ")):
         raise SystemExit(f"{path}: {record.get('verdict')}")
@@ -1263,6 +1425,16 @@ def check_gate(path: Path | None, root: Path = eval_sets.REPO, kept: str | None 
         raise SystemExit(f"{path} does not hold every gate set's counts")
     if gate_verdict(record["sets"])["verdict"] != record["verdict"]:     # the verdict its own counts give, not its word
         raise SystemExit(f"{path}: its counts do not give its verdict")
+    if kept and "measure" in kept and record.get("base_engine_hash") != kept.get("engine_hash"):
+        raise SystemExit(f"{path}'s base is not the engine the reference was kept on: read that engine as the base")
+    if not all(isinstance(record.get(key), str) for key in ("base", "candidate")) or len(record.get("judge") or ()) != 2:
+        raise SystemExit(f"{path} does not name the runs it counted")
+    counted = gate_sets(record["base"], record["candidate"], tuple(record["judge"]))     # refused where a run is not here
+    if counted != record["sets"]:
+        raise SystemExit(f"{path}'s counts are not the ones its runs give: write the record again (--gate)")
+    stamps = gate_stamps(record["base"], record["candidate"], tuple(record["judge"]))
+    if differing(stamps["candidate"], now) or same_measure(stamps["base"], now) or stamps["base"]["engine_hash"] != record["base_engine_hash"]:
+        raise SystemExit(f"{path}'s runs were not measured on these files: read them again")
     return now
 
 
@@ -1700,6 +1872,11 @@ def keep(run: str) -> None:
                 if line.strip():
                     sink.write((line + "\n").encode("utf-8"))
         print("kept", target, flush=True)
+    for path in sorted((WORK / run).glob(f"*/{STAMP}")):     # what the records were measured with, kept beside them
+        target = PUBLIC / "records" / run / path.parent.name / STAMP
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(path.read_bytes())
+        print("kept", target, flush=True)
 
 
 def main() -> int:
@@ -1751,7 +1928,8 @@ def main() -> int:
         if not args.judge:
             parser.error("--gate needs --judge BASE_TAG CANDIDATE_TAG: the judge half is one of the gate's sets")
         record = gate(*args.gate, tuple(args.judge), args.owner)
-        print(json.dumps({key: record[key] for key in ("sets", "wins", "losses", "sign_test_p", "unmarked wrong", "verdict", KEPT_BY) if key in record}, indent=1))
+        print(json.dumps({key: record[key] for key in ("sets", "wins", "losses", "sign_test_p", "looks", "unmarked wrong", "added",
+                                                        "the candidate's other unmarked answers", "verdict", KEPT_BY) if key in record}, indent=1))
         return 0
     if args.census:
         census(args.census, args.show)

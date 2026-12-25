@@ -61,17 +61,24 @@ def test_grade():
 
 def test_a_one_number_answer_is_graded_by_its_figure():
     """Owner, 2026-12-08: grade the answer itself. A one-number answer was right where any number of its row matched
-    the key (a year or a count beside the figure asked) and where a listing held as many lines as the key counts; it is
-    now right only where its one row's figure, the row's last number, is the key."""
+    the key (a year or a count beside the figure asked) and where a listing held as many lines as the key counts. It is
+    right where the result's answer cell is the key, as every grader reads one (regress/answers.py, 2026-12-25): the
+    first column of numbers, the same in every row that holds one. From 2026-12-08 until then it was the one row's last
+    number, which read 17 as the answer of 1234.5 with a count of 17 beside it, while a model that writes its query is
+    told to put the answer first and the engine gives a top group's figure first where the figure is asked
+    (engine/program/execute.py arranged): a number standing first is the answer, a number after it supports it."""
     def answer(*rows):
         return {"result": {"rows": [list(row) for row in rows]}}
 
     assert grade(("scalar", 2), answer(["a"], ["b"]))[0] == "wrong", "a listing of two lines does not say 2"
-    assert grade(("scalar", 2023), answer(["2023", 5311000]))[0] == "wrong", "the year beside the figure is not the answer"
-    assert grade(("scalar", 5311000), answer(["2023", 5311000]))[0] == "right"
+    assert grade(("scalar", 5311000), answer([5311000, "2023"]))[0] == "right" and grade(("scalar", 2023), answer([5311000, "2023"]))[0] == "wrong", \
+        "the year beside the figure is not the answer"
+    assert grade(("scalar", 5311000), answer(["2023", 5311000]))[0] == "wrong", "the year is given first: it is the answer, the figure beside it"
     assert grade(("scalar", 83), answer(["LON", 83]))[0] == "right", "a label before the figure is not read"
-    assert grade(("money", {"usd": 7}), answer([7, 12]))[0] == "wrong" and grade(("money", {"usd": 12}), answer([7, 12]))[0] == "right"
-    assert grade(("scalar", 10), answer([10], [10]))[0] == "wrong"
+    assert grade(("scalar", 1234.5), answer([1234.5, 17]))[0] == "right" and grade(("scalar", 17), answer([1234.5, 17]))[0] == "wrong"
+    assert grade(("money", {"usd": 7}), answer([7, 12]))[0] == "right" and grade(("money", {"usd": 12}), answer([7, 12]))[0] == "wrong"
+    assert grade(("scalar", 10), answer([10], [10]))[0] == "right" and grade(("scalar", 10), answer([10], [11]))[0] == "wrong", \
+        "rows that all hold the one figure say it; rows of several figures are a listing"
     assert grade(("scalar", 10), {"clarify": True, "reason": "which one?"})[0] == "asked"
     assert grade(("scalar", 10), {"error": "boom"})[0] == "asked"
     assert grade(("groups", {"a": 1, "b": 2}), answer(["a", 1], ["b", 2], ["c", 3]))[0] == "right"

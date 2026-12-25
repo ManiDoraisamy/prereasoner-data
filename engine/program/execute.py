@@ -245,6 +245,17 @@ def _tabs_named(program: Program, rows: tuple[tuple, ...], catalog) -> tuple[tup
     return tuple(tuple(named[at].tab_name(named[at].tab_position, cell) if at in named else cell for at, cell in enumerate(row)) for row in rows)
 
 
+def arranged(program: Program, rows) -> tuple[tuple, ...]:
+    """The rows with their cells in the order the answer gives them: the top group's figure first, the group beside it,
+    where the program answers with the figure (Rank.figure); every other program's as run. Two candidates give one
+    answer where these are the same rows (engine/program/answer.py _listing keys a candidate by them): how a cell is
+    then written (answered: Yes for True, "£5.00" for 5) tells no answer from another, the order of its cells does."""
+    rows = tuple(tuple(row) for row in rows)
+    if isinstance(program, Rank) and program.entity == ENTITY_GROUP and program.figure:
+        return tuple((row[1], row[0], *row[2:]) for row in rows)
+    return rows
+
+
 def answered(program: Program, rows, catalog) -> tuple[tuple, ...]:
     """The rows as the answer gives them, the choice having read them as shown (_displayed): a verdict says Yes or No,
     a cell the answer takes from a column of numbers or days (a shown cell, the top line's, a column's lowest or
@@ -259,7 +270,7 @@ def answered(program: Program, rows, catalog) -> tuple[tuple, ...]:
         apart = told_apart(catalog.table(program.table), program.peers)
         return tuple((apart.get(row[0], row[0]), *row[1:]) for row in rows) if apart else rows
     if isinstance(program, Rank) and program.entity == ENTITY_GROUP and program.figure:     # the top group's figure, the group beside it
-        return tuple((row[1], row[0], *row[2:]) for row in rows)
+        return arranged(program, rows)
     if isinstance(program, Check) and program.said is None:
         return tuple((("Yes" if row[0] == "True" else "No" if row[0] == "False" else row[0]), *row[1:]) for row in rows)
     sources: tuple = ()
@@ -310,15 +321,18 @@ def _writings(table, position: int) -> dict[tuple, str]:
             if len(texts) == 1 and not _PLAIN_WRITING.match(next(iter(texts))) and not _MIDNIGHT.fullmatch(next(iter(texts)))}
 
 
-def run_dual(program: Program, tables: RequestTables, *, slug: str = "program", python_row_limit: int = 10_000) -> Result:
-    """The chosen program through both deterministic emitters: the SQL program and the Python program run on one snapshot, every stage compared. A disagreement raises VerificationMismatch."""
+def run_dual(program: Program, tables: RequestTables, *, slug: str = "program", python_row_limit: int = 10_000,
+             mode: ExecutionMode = ExecutionMode.VERIFY) -> Result:
+    """The chosen program through both deterministic emitters: the SQL program and the Python program run on one snapshot, every stage compared. A disagreement raises VerificationMismatch.
+    mode: the emitters run (ExecutionMode: VERIFY, both; an evaluator passes the mode serving is set to, engine/config.py
+    deterministic_execution_mode, so a table past the Python program's row limit runs as serving runs it)."""
     prepare(program, tables)
     shared = SharedConnection(tables.connection)
     engine = create_engine("sqlite+pysqlite://", creator=lambda: shared, poolclass=StaticPool)
     plan = to_plan(program, tables.catalog, slug)
     estimated = sum(len(tables.catalog.table(table_id).lines) for table_id in tables_of(program))
-    result = DeterministicAnalysis(plan, conversation_schema="main", dataset_version="sheet").run(engine, mode=ExecutionMode.VERIFY, estimated_rows=estimated, python_row_limit=python_row_limit)
+    result = DeterministicAnalysis(plan, conversation_schema="main", dataset_version="sheet").run(engine, mode=mode, estimated_rows=estimated, python_row_limit=python_row_limit)
     return Result(displayed(program, [tuple(row.values()) for row in result.rows], tables))
 
 
-__all__ = ["Result", "SQL_DIALECT", "displayed", "prepare", "run", "run_dual"]
+__all__ = ["Result", "SQL_DIALECT", "arranged", "displayed", "prepare", "run", "run_dual"]

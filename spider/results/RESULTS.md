@@ -9,6 +9,132 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The mark and the keep gate against the answers served: what the 24 added answers are, one fact the mark lacked, and a measurement that names what it measured (2026-12-25)
+
+Branch `claude/mark-and-measurement-45c87b` on origin/main 4b9d1ec5; nothing promoted, nothing deployed. Every number is
+from the dev replay on recorded calls (1,342 questions: fresh dev 622, messy 120, DataBench dev 300, the
+WikiTableQuestions sample 300; no call was sent, the replay's environment holds no key). No never-read set was run.
+The structural decisions are in `DECISIONS.md` under the same date.
+
+**What was asked.** The review of 2026-12-25 found that of 1,164 dev answers served unmarked, the 24 the engine had come
+to give since launch (6b8e0945) were wrong 6 times and the 1,140 before them 38 times, and that no record said which
+of the three lists (stock, late, kinds) an answer came from.
+
+**1. The records now say it, and the review's figure holds.** Each record names the list that served, the answer's form
+and every list's decision. On origin/main's engine (replayed at parity with the committed references):
+
+| Answers served unmarked | wrong of answers |
+|---|---|
+| from the stock list | 40 of 1,148 (3.5%) |
+| from the late list | 2 of 8 |
+| from the kinds list | 2 of 8 |
+| unmarked at launch too | 38 of 1,140 (3.3%) |
+| unmarked only since launch | 6 of 24: stock 2 of 9, late 2 of 7, kinds 2 of 8 |
+
+By mark and list, right of answers: stock, very likely wrong 5 of 74, likely wrong 52 of 104, likely correct 729 of 768,
+very likely correct 379 of 380; late, likely correct 5 of 7, very likely correct 1 of 1; kinds the same 5 of 7 and 1
+of 1. By form, unmarked wrong: agg 19 of 493, rank 12 of 399, show 8 of 148, check 2 of 97, calc 1 of 15, breakdown 2
+of 12.
+
+**2. Two causes, in the records.**
+
+- *Where "likely correct" begins.* An answer is "likely correct" from a mark of 0.71. By its mark, whatever list it
+  comes from, an answer is right: 0.71 to 0.80, 24 of 31 (77%); 0.80 to 0.90, 62 of 72 (86%); 0.90 to 0.95, 160 of 177
+  (90%); 0.95 to 0.986, 499 of 509 (98%); above, 385 of 386. Of the 24 added answers 18 are marked below 0.95. At the
+  rate of the other answers of their marks, 2.1 of the 24 would be wrong; 6 are.
+- *A later list that overrules the stock pick.* A later list is served where the stock choice did not decide. Of the
+  later lists' decided picks that are another program than the stock pick, those that give the stock pick's own answer
+  are right 46 of 49; those that give another answer 14 of 22, where their marks say 20. Examples: DataBench dev
+  061_Disneyland/10 (late, marked 0.892, wrong; the stock pick was warned at 0.646 and wrong too); fresh dev FD-0374
+  (late, 0.773, wrong); WikiTableQuestions nt-10814 and nt-8160 (kinds, 0.888 and 0.901, wrong); against FD-0337 and
+  DataBench 053_Patents/18 (kinds, 0.930 and 0.967, right where the stock pick was retried and wrong).
+
+**3. The experiment: which facts make a mark mean on a later list what it means on the stock list.** Contract (written
+before the fit, `training/marks/data/experiments/2026-12-25-overrules/contract.md`): hypothesis, a formula that also
+reads that a later list's pick overrules the stock pick marks the later lists' answers as often right as they are and
+the stock list's no worse; baseline `engine/data/mark.json` sha256 4b1de5cf...; data, the dev replay's records, ten
+folds by workbook, every score out of fold; objective L2 logistic regression at C 0.05 as before, one fact added (at
+5 of its unit), the rows the decisions the records keep; no seed (the fit is deterministic); gates, no worse out of
+fold than the promoted formula's features refitted on the same rows and folds, and the later lists' mean mark within
+0.03 of their share right; no paid compute. Each fact set, out of fold, on the 96 later-list decisions that can be
+served (share right 0.688):
+
+| Facts added to the formula's 57 | later lists: mean mark | of those marked 0.7 and over: mean mark, right (decisions) | log loss, later lists | log loss, stock list |
+|---|---|---|---|---|
+| none | 0.773 | 0.936, 83.6% (73) | 0.431 | 0.189 |
+| the list (late, kinds) | 0.703 | 0.908, 84.6% (65) | 0.403 | 0.189 |
+| the pick's form | 0.773 | 0.936, 83.6% (73) | 0.431 | 0.189 |
+| stated numbers and values the pick does not spend | 0.771 | 0.935, 83.6% (73) | 0.434 | 0.190 |
+| a form's own record in the fitted answers | 0.764 | 0.928, 83.6% (73) | 0.425 | 0.187 |
+| the other lists' agreement, by count and mass | 0.762 | 0.936, 83.6% (73) | 0.392 | 0.187 |
+| **overrules** | **0.716** | **0.939, 90.2% (61)** | **0.353** | 0.189 |
+| overrules and the list | 0.692 | 0.933, 91.4% (58) | 0.365 | 0.189 |
+
+Stock answers with 0, 1 and 2 stated numbers left unspent are right 96.4%, 97.7% and 94.3% of the time: the unspent
+count says nothing the choice has not. At cuts that hold the references' count of each mark, unwarned wrong answers are
+47 to 50 of 1,164 under every set (49 with none): the count does not tell the sets apart, the later lists' marks do.
+One fact is kept, `overrules`. The candidate fitted on the final replay's records (1,339 answers, 1,673 decisions, 1,435
+fitted on), out of fold through the serving rule, beside the promoted formula's own features refitted on the same rows:
+
+| Out of fold, 1,339 answers | promoted features refitted | candidate (with overrules) |
+|---|---|---|
+| unwarned wrong / right warned / right retried (retried 71 in both) | 48 / 61 / 7 | 48 / 58 / 7 |
+| wrong served very likely correct | 3 | 1 |
+| unmarked from the later lists: wrong of answers | 6 of 18 | 3 of 12 |
+| later lists: mean mark against 0.688 right; log loss | 0.773; 0.433 | 0.716; 0.353 |
+| stock list AUC (the mass alone 0.920) | | 0.932 |
+
+It passes `training/marks/promote.py`'s gate. It is **not promoted**: `engine/data/mark.json` is unchanged, names 57
+facts and reads this one not, so no served mark moves. In sample (what a replay under it shows) it retries 75 answers
+at once where the references hold 71; out of fold 71.
+
+What other cuts of "likely correct" come to, out of fold under the candidate (the fit holds the references' counts;
+the cut is the owner's):
+
+| "likely correct" from | answers unmarked | unmarked and wrong | right but warned |
+|---|---|---|---|
+| 0.685 (holds the counts) | 1,164 | 48 | 58 |
+| 0.80 | 1,127 | 42 | 88 |
+| 0.85 | 1,097 | 34 | 111 |
+| 0.90 | 1,040 | 25 | 157 |
+| 0.95 | 902 | 15 | 284 |
+
+**4. Before and after on the 1,342 dev questions** (the formula in place in both; one grader, the new reader, on the
+right-hand column):
+
+| | origin/main 4b9d1ec5 | this branch |
+|---|---|---|
+| first answer right | 1,177 | 1,178 |
+| served unmarked / of them wrong | 1,164 / 44 | 1,164 / 43 |
+| right but warned or retried | 57 | 57 |
+| very likely wrong / likely wrong / likely correct / very likely correct, right of answers | 5 of 74 / 52 of 104 / 739 of 782 / 381 of 382 | 5 of 74 / 52 of 104 / 740 of 782 / 381 of 382 |
+| the pick as served beside the rows the choice read | not measured | 913 the same, 426 a float's last digits apart, 0 another answer |
+
+No pick and no mark's level moved. One served answer is graded otherwise: DataBench dev 063_Influencers/8, "What is the
+most common name?", answered with the four names that tie at 2 (Benjamin Wiederkehr, Christophe Viau, David
+McCandless, DJ Patil); the key names one of them that is not the first, and a rank's tied lines are each an answer
+(`regress/answers.py`). Three answers of the same kind stay right by the same rule (051_Pokemon/9: Shuckle, Munchlax
+and Pyukumuku at speed 5; 056_Emoji/10; 060_Bakery/10), where "one value, the same in every row" alone graded them
+wrong. On 86 questions a listed candidate is graded otherwise by the one reader (WikiTableQuestions 8, messy 5, fresh
+dev 34, DataBench 39); on all but 063_Influencers/8 it is no pick. On messy the one reader replaces the rule of
+2026-12-08 (the one row's last number): a number standing first is the answer and a number after it supports it, as a
+model that writes its query is told and as the engine gives a top group's figure where the figure is asked. None of
+messy's 120 served answers is graded otherwise; on made-up rows two verdicts turn round (a year given first and its
+figure after it is the year; 1234.5 with a count of 17 beside it is 1234.5). Seven marks move in the third decimal (fresh dev FD-0013 0.9256 to 0.9231, FD-0065,
+FD-0100, FD-0125, one more, messy127, one of DataBench): a listed top group and its figure are no longer one answer.
+
+**5. The candidate run against the served run.** The review's class 1a (the choice, the mark and the evaluators read
+the candidates' rows on SQLite's floats; the person gets exact decimals) is real on made-up sheets and is now a test
+(teams costing 0.1 + 0.2 and 0.3: "how many teams' total cost is above 0.3" counts 3 on floats and 2 as served). On
+dev's 1,342 picks the two runs give the same answer every time. So the replay and the public runner now run every pick
+as serving runs it and a difference is a mismatch; the candidates stay on floats. One arithmetic for both would
+change the choice's request body wherever a float's digits show, and needs every choice call asked again.
+
+**Not measured.** The never-read gate sets and the judge half (not run while this was shaped; the gate's new stamp
+needs a base read again with this code first). HiTab and the public test sets under the one reader (their records keep
+three rows of an answer, which the reader cannot regrade). The candidate formula on anything but dev. The time the
+served-run check adds to a gate run (the dev replay took about half as long again on a shared machine).
+
 ## DataBench's answer reader reads a cell as a number only where the whole cell is one: no served answer moves; DataBench dev 265 -> 266 right and the keep gate's DataBench set 248 -> 250, none lost (2026-12-24)
 
 `regress/eval_sets.py` `databench_answer`, the harness and not the engine. Where DataBench asks a list of numbers, a

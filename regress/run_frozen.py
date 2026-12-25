@@ -208,7 +208,9 @@ def main() -> int:
                 print(f"{at + 1}/{len(items)} {round(time.time() - started)}s", flush=True)
     confirm_stamp(out)
     report = {"set": folder, "questions": len(items), "tag": args.tag, "date": datetime.date.today().isoformat(),
-              "upload": args.upload, "commit": commit, "dirty": dirty, "engine_hash": stamp["engine_hash"],
+              # what the read was measured with as it began (its stamp): a resumed read reports the read's, not the resume's
+              "upload": args.upload, "commit": stamp.get("commit", commit), "dirty": stamp.get("dirty", dirty), "engine_hash": stamp["engine_hash"],
+              "measure": stamp.get("measure"), "settings": stamp.get("settings"),
               "calls_batch": batch, "retry_tokens_sent": list(query_replay.tokens), "seconds": round(time.time() - started, 1),
               "totals": totals(measured), **{key: value for key, value in dev.whole(measured, items).items() if key != "error_ids"}}     # counts only
     READS.mkdir(parents=True, exist_ok=True)

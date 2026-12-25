@@ -45,7 +45,6 @@ import csv
 import functools
 import gzip
 import hashlib
-import importlib.util
 import json
 import math
 import os
@@ -58,6 +57,8 @@ import urllib.request
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path
+
+from regress import answers
 from typing import TYPE_CHECKING, Callable
 
 if TYPE_CHECKING:
@@ -192,19 +193,20 @@ def _wtq_canon(tagged: str) -> dict[str, str]:
 
 def wtq_grader(target: str, canon: str = ""):
     """The release's own evaluator (regress/wtq_evaluator.py) over the gold strings and their CoreNLP canonical forms;
-    the answer is each row's first cell."""
+    the answer is every row's answer cell (regress/answers.py: the first column of numbers for a gold of numbers, of
+    text for a gold of text)."""
     from regress import wtq_evaluator as evaluator
 
     strings = evaluator.tsv_unescape_list(target)
     canons = evaluator.tsv_unescape_list(canon) if canon else None
     gold = evaluator.to_value_list(strings, canons if canons and len(canons) == len(strings) else None)
+    # the gold's kind as the evaluator reads it, by its canonical form: "1 year" is the number 1
+    kind = (answers.NUMBER if all(isinstance(value, evaluator.NumberValue) for value in gold)
+            else answers.TEXT if all(isinstance(value, evaluator.StringValue) for value in gold) else answers.FIRST)
 
     def grade(rows) -> bool:
         predicted = []
-        for row in rows:
-            if not row or row[0] in (None, ""):
-                continue
-            value = row[0]
+        for value in answers.answer_cells(rows, kind):
             if isinstance(value, float) and value.is_integer():
                 value = int(value)
             predicted.append(str(value))
@@ -345,10 +347,12 @@ def _hitab_number(value):
 
 
 def hitab_grader(answer: list):
-    """HiTab's answer list against each row's first cell, as a multiset: a number is right when rounded to the gold's
-    decimals it is the gold (HiTab rounds its computed answers), a text when it is the gold ignoring case and outer
-    space."""
+    """HiTab's answer list against the result's answer cells (regress/answers.py: every row's, or one row's first cells
+    of the gold's kind where it gives the gold's several values in one row), as a multiset: a number is right when
+    rounded to the gold's decimals it is the gold (HiTab rounds its computed answers), a text when it is the gold
+    ignoring case and outer space."""
     gold = list(answer)
+    kind = answers.kind_of(gold)
 
     def same(value, truth) -> bool:
         number, target = _hitab_number(value), _hitab_number(truth)
@@ -370,14 +374,7 @@ def hitab_grader(answer: list):
         return True
 
     def grade(rows) -> bool:
-        rows = [row for row in rows if row]
-        if matches([row[0] for row in rows if row[0] not in (None, "")]):
-            return True
-        # a gold of several values ("respectively") given in one row: its first or its last cells, as many as the gold
-        if len(gold) > 1 and len(rows) == 1:
-            cells = [cell for cell in rows[0] if cell not in (None, "")]
-            return matches(cells[:len(gold)]) or matches(cells[-len(gold):])
-        return False
+        return matches(answers.answer_cells(rows, kind, items=len(gold)))
     return grade
 
 
@@ -440,7 +437,12 @@ def _databench_cell(value):
 
 
 def _databench_number(text) -> float:
-    return round(float("".join(ch for ch in str(text) if ch.isdigit() or ch in ".-")), 2)
+    """A cell or a gold as the number it wholly is, at DataBench's two decimals; a text that is no number raises
+    (until 2026-12-25 every character but a digit, "." and "-" was dropped first: "Route 66" read 66)."""
+    number = answers.number_of(text)
+    if number is None:
+        raise ValueError(text)
+    return round(number, 2)
 
 
 def _databench_items_of(text) -> list[str]:
@@ -482,42 +484,40 @@ def databench_same(value, truth, kind: str) -> bool:
     return False
 
 
-def databench_answer(rows, kind: str):
-    """The answer a result states: each row's first cell; a list answer every row's, as its Python list text. Where a
-    list of numbers is asked, a row whose first cell is no number states its figure in its last number: the engine
-    shows a rank's or a group's row as its name, then its figure ("list the three highest rebound totals" is answered
-    "Andre Drummond 1247, Andre Drummond 1232, ..."), as the fresh sets' number answers are read (fresh_answer). A cell
-    is a number as fresh_answer reads one, by the set's own to_number: the whole cell a number, with thousands commas,
-    a "$" before it or a "%" after it. So a label holding a digit is a label: "B2" and "S1", the kinds of "the median
-    number of claims for the B2 and S1 kinds" (DataBench dev 053_Patents/18), were read as 2 and 1 while every
-    character but a digit, "." and "-" was dropped to read a cell. A model that writes its query is told to put the
-    answer first, and its rows read as before."""
-    to_number = _common().to_number
-    rows = [row for row in rows if row is not None and len(row)]
-    if kind == "list[number]":
-        firsts = []
-        for row in rows:
-            first = row[0]
-            if first not in (None, "") and to_number(first) is None:
-                figures = [cell for cell in row if to_number(cell) is not None]
-                first = figures[-1] if figures else first
-            if first not in (None, ""):
-                firsts.append(first)
-    else:
-        firsts = [row[0] for row in rows if row[0] not in (None, "")]
-    if not firsts:
-        return None
-    return str(firsts) if kind.startswith("list") else firsts[0]
+def databench_answer(rows, kind: str, truth):
+    """The answer a result states for a gold of this type (regress/answers.py): its answer cell, or for a list every
+    row's, as its Python list text. A number is read from the first column of numbers: the engine shows a rank's or a
+    group's row as its name, then its figure ("list the three highest rebound totals" is answered "Andre Drummond
+    1247, Andre Drummond 1232, ..."), and a label holding a digit is a label ("B2" and "S1", the kinds of "the median
+    number of claims for the B2 and S1 kinds", DataBench dev 053_Patents/18, were once read as 2 and 1). A category
+    from the first column of text, or the first column where the gold is itself a number; a truth value from the first
+    column. A model that writes its query is told to put the answer first."""
+    return next(iter(databench_answers(rows, kind, truth)), None)
+
+
+def databench_answers(rows, kind: str, truth) -> list:
+    """Every value the result answers the gold with (regress/answers.py answer_choices): one, the tied lines of a rank
+    each, or none; a list answer is one value, its Python list text."""
+    if kind.startswith("list"):
+        cells = answers.answer_cells(rows, answers.NUMBER if kind == "list[number]" else _category_kind(_databench_items_of(truth)))
+        return [str(cells)] if cells else []
+    return answers.answer_choices(rows, answers.NUMBER if kind == "number" else answers.FIRST if kind == "boolean" else _category_kind([truth]))
+
+
+def _category_kind(golds) -> str:
+    """The column a category gold is read from: the first of text, or the first where a gold is a number (a year, a
+    code, a count kept as a category)."""
+    return answers.TEXT if answers.kind_of(golds) == answers.TEXT else answers.FIRST
 
 
 def databench_grader(kind: str, truth, official: bool = False):
     from regress.databench_compare import default_compare
 
     def grade(rows) -> bool:
-        value = databench_answer(rows, kind)
-        if official:
-            return bool(default_compare(value, truth, kind))
-        return value is not None and databench_same(value, truth, kind)
+        values = databench_answers(rows, kind, truth)
+        if official:     # the official comparison reads an absent answer too
+            return any(bool(default_compare(value, truth, kind)) for value in values or [None])
+        return any(databench_same(value, truth, kind) for value in values)
     return grade
 
 
@@ -589,18 +589,12 @@ FRESH_UNREAD = SETS / "fresh_unread"
 FRESH_ROOTS = {"fd": FRESH_DEV, "ff": FRESH_FROZEN, "fu": FRESH_UNSEEN, "fj": FRESH_JUDGE, "fn": FRESH_UNREAD}     # a fresh item's id prefix -> its set's folder
 RELATIVE = 1e-4
 SERIAL_FIRST, SERIAL_LAST = 1, 2958465     # Excel's serial days (1900-01-01 .. 9999-12-31)
-_fresh_common = None
 
 
 def _common():
-    """The set's own normalizers (sets/fresh_dev/scripts/common.py: norm_text, norm_yes_no, parse_list, to_number)."""
-    global _fresh_common
-    if _fresh_common is None:     # loaded whole before it is shared: a grading thread never sees it half built
-        spec = importlib.util.spec_from_file_location("fresh_dev_common", FRESH_DEV / "scripts" / "common.py")
-        loaded = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(loaded)
-        _fresh_common = loaded
-    return _fresh_common
+    """The set's own normalizers (sets/fresh_dev/scripts/common.py: norm_text, norm_yes_no, parse_list, to_number), the
+    one copy the answer reader loads (regress/answers.py common)."""
+    return answers.common()
 
 
 def _numbers_agree(a, b) -> bool:
@@ -703,21 +697,31 @@ def _lists_agree(answer, gold) -> bool:
     return sorted(common.norm_text(v) for v in a) == sorted(common.norm_text(v) for v in b)
 
 
-def fresh_answer(rows, answer_type: str):
-    """The first row's first cell (a number question whose first cell is no number takes that row's last number: a rank
-    row is its key, then its figure); a list answer every row's first cell."""
-    to_number = _common().to_number
-    rows = [row for row in rows if row is not None and len(row)]
-    if not rows:
-        return None
+def fresh_answer(rows, answer_type: str, gold=None):
+    """The answer a result states for a key of this type (regress/answers.py): a number from the first column of
+    numbers (a rank row is its key, then its figure), a name from the first column of text, or the first column where
+    the key is itself a number or no key is given; a date or a yes or no from the first column; a list every row's
+    answer cell, of the kind the key's items are, or one row's first cells of that kind where it holds every item."""
     if answer_type == "list":
-        firsts = [row[0] for row in rows if row[0] not in (None, "")]
-        return firsts or None
-    first = rows[0][0]
-    if answer_type == "number" and to_number(first) is None:
-        numbers = [cell for cell in rows[0] if to_number(cell) is not None]
-        return numbers[-1] if numbers else None
-    return None if first in (None, "") else first
+        items = _common().parse_list(gold) if gold is not None else []
+        return answers.answer_cells(rows, answers.kind_of(items) if items else answers.FIRST, items=len(items) or None) or None
+    return next(iter(_fresh_choices(rows, answer_type, gold)), None)
+
+
+def _fresh_choices(rows, answer_type: str, gold) -> list:
+    """Every value the result answers a one-value key with (regress/answers.py answer_choices): one, the tied lines of
+    a rank each, or none."""
+    named = answer_type == "name" and gold is not None and answers.number_of(gold) is None
+    return answers.answer_choices(rows, answers.NUMBER if answer_type == "number" else answers.TEXT if named else answers.FIRST)
+
+
+def fresh_grade(rows, answer_type: str, gold, question=None) -> bool:
+    """A result against a fresh set's key: its answer for that key (fresh_answer; of tied lines, any) by the sets'
+    rules (fresh_agree)."""
+    rows = list(rows)
+    if answer_type == "list":
+        return fresh_agree(answer_type, fresh_answer(rows, answer_type, gold), gold, question)
+    return any(fresh_agree(answer_type, value, gold, question) for value in _fresh_choices(rows, answer_type, gold))
 
 
 def fresh_agree(answer_type: str, answer, gold, question=None) -> bool:
@@ -808,10 +812,10 @@ def fresh_dev() -> list[Item]:
                 continue
             answer_type, gold = row["answer_type"], row["gold"]
             others = accepted.get(row["id"]) or []
-            also = (lambda rows, t=answer_type, others=others, q=row["question"]: any(fresh_agree(t, fresh_answer(list(rows), t), other, q) for other in others)) if others else None
+            also = (lambda rows, t=answer_type, others=others, q=row["question"]: any(fresh_grade(rows, t, other, q) for other in others)) if others else None
             items.append(Item(f"fd/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
                               _fresh_loader(row["workbook_file"]),
-                              lambda rows, t=answer_type, g=gold, q=row["question"]: fresh_agree(t, fresh_answer(list(rows), t), g, q), also, [],
+                              lambda rows, t=answer_type, g=gold, q=row["question"]: fresh_grade(rows, t, g, q), also, [],
                               program=row["program"], answer=str(gold)))
     return items
 
@@ -833,7 +837,7 @@ def fresh_frozen() -> list[Item]:
             answer_type, gold = row["answer_type"], row["gold"]
             items.append(Item(f"ff/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
                               _fresh_loader(row["workbook_file"], FRESH_FROZEN),
-                              lambda rows, t=answer_type, g=gold, q=row["question"]: fresh_agree(t, fresh_answer(list(rows), t), g, q), None, []))
+                              lambda rows, t=answer_type, g=gold, q=row["question"]: fresh_grade(rows, t, g, q), None, []))
     return items
 
 
@@ -849,7 +853,7 @@ def fresh_judge() -> list[Item]:
             answer_type, gold = row["answer_type"], row["gold"]
             items.append(Item(f"fj/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
                               _fresh_loader(row["workbook_file"], FRESH_JUDGE),
-                              lambda rows, t=answer_type, g=gold, q=row["question"]: fresh_agree(t, fresh_answer(list(rows), t), g, q), None, []))
+                              lambda rows, t=answer_type, g=gold, q=row["question"]: fresh_grade(rows, t, g, q), None, []))
     return items
 
 
@@ -873,7 +877,7 @@ def fresh_unread() -> list[Item]:
             answer_type, gold = row["answer_type"], row["gold"]
             items.append(Item(f"fn/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
                               _fresh_loader(row["workbook_file"], FRESH_UNREAD),
-                              lambda rows, t=answer_type, g=gold, q=row["question"]: fresh_agree(t, fresh_answer(list(rows), t), g, q), None, []))
+                              lambda rows, t=answer_type, g=gold, q=row["question"]: fresh_grade(rows, t, g, q), None, []))
     return items
 
 
@@ -894,10 +898,10 @@ def fresh_unseen() -> list[Item]:
             if row["id"] not in scored:
                 continue
             answer_type, gold, written = row["answer_type"], row["gold"], row.get("gold_as_written")
-            also = (lambda rows, t=answer_type, w=written, q=row["question"]: fresh_agree(t, fresh_answer(list(rows), t), w, q)) if written not in (None, "") else None
+            also = (lambda rows, t=answer_type, w=written, q=row["question"]: fresh_grade(rows, t, w, q)) if written not in (None, "") else None
             items.append(Item(f"fu/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
                               _fresh_loader(row["workbook_file"], FRESH_UNSEEN),
-                              lambda rows, t=answer_type, g=gold, q=row["question"]: fresh_agree(t, fresh_answer(list(rows), t), g, q), also, []))
+                              lambda rows, t=answer_type, g=gold, q=row["question"]: fresh_grade(rows, t, g, q), also, []))
     return items
 
 

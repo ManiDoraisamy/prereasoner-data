@@ -242,6 +242,88 @@ def test_nothing_listed_errs() -> None:
     assert choose_answer({NONE: 1.0}, []).kind == ERRED
 
 
+def test_the_top_group_and_its_figure_are_two_answers() -> None:
+    """The review of 2026-12-25 (class 1d): "how many songs were released in the year with the most releases" lists the
+    top year (2020) and the top year's figure (3). Both run to the rows (2020, 3), and the answer turns the figure's
+    row round afterwards (execute.answered), so keyed by the rows as run the two were one answer: the choice's 0.50 for
+    the year and 0.45 for the count added to 0.95, served answered, a near coin flip as decided. A candidate is keyed
+    by the rows its answer gives: the two are two answers and 0.50 against 0.45 is warned; contrast, a figure alone at
+    0.95 is answered, and two readings of one answer still add."""
+    songs = [["Song", "Year", "Plays"], ["a", 2019.0, 10.0], ["b", 2020.0, 20.0], ["c", 2020.0, 5.0], ["d", 2020.0, 7.0],
+             ["e", 2021.0, 9.0], ["f", 2021.0, 1.0], ["g", 2018.0, 3.0]]
+    group, figure = 'the Year with the most lines on "Songs"', 'the number of lines of the Year with the most lines on "Songs"'
+    reads = {"form": "rank", "aggregate": "count", "answer_type": "count", "key": "Year", "direction": "highest", "entity": "group"}
+
+    def run(split):
+        def rule(name, question, state, inner=_counting_rule(reads)):
+            if name != "reading":
+                return inner(name, question, state)
+            found = {}
+            for option, text in question["criteria"].items():
+                for label, line in (("group", group), ("figure", figure)):
+                    if option != NONE and text.split(" -> ")[0] == line:
+                        found.setdefault(label, option)
+            out = {found[label]: p for label, p in split.items() if label in found}
+            return {**out, NONE: round(1.0 - sum(out.values()), 6)}
+        _use_fake_reader()
+        prepared = _with_transport(FakeTransport(lambda *a: {}), lambda: prepare(_workbook(songs, name="Songs")))
+        return _with_transport(FakeTransport(rule), lambda: answer("how many songs were released in the year with the most releases", prepared, RequestTables(prepared.catalog)))
+
+    said = run({"group": 0.5, "figure": 0.45})
+    keys = {line: key for line, key in zip(said.listed_read_as, said.listed_answers) if line in (group, figure)}
+    assert len(keys) == 2 and keys[group] != keys[figure], "the top year and its count are keyed as one answer"
+    assert said.kind == WARNED and abs(said.mass - 0.5) < 1e-9 and said.read_as == group, (said.kind, said.mass, said.read_as)
+    alone = run({"figure": 0.95})
+    assert alone.kind == ANSWERED and alone.read_as == figure and abs(alone.mass - 0.95) < 1e-9, (alone.kind, alone.mass)
+    counts = {line: key for line, key in zip(said.listed_read_as, said.listed_answers)}
+    assert len(set(counts.values())) < len(counts), "two readings that give one answer still share its key"
+
+
+def test_the_mark_reads_that_a_later_list_overrules_the_stock_pick() -> None:
+    """A later list's pick that gives another answer than the stock list's pick is a second look that disagrees with
+    the first: on dev's 1,342 answers (2026-12-25) the 22 such picks the choice decided were right 14 times where their
+    marks said 20, and those that give the stock pick's answer 46 of 49. The mark reads the fact (``overrules``); a
+    formula that names no such fact (one fitted before it) reads none, and one that names a fact the engine does not
+    compute is refused."""
+    import tempfile
+    from pathlib import Path
+
+    from engine import config
+    from engine.program import mark
+
+    plain = mark.mark_features(None, {"r00": 0.9, NONE: 0.1}, 0.9, 0.0)
+    over = mark.mark_features(None, {"r00": 0.9, NONE: 0.1}, 0.9, 0.0, overrules=True)
+    assert plain["overrules"] == 0.0 and over["overrules"] == 1.0 and {name: value for name, value in over.items() if name != "overrules"} == \
+        {name: value for name, value in plain.items() if name != "overrules"}
+    weighted = mark.MarkFormula(tuple(1.0 if name == "mass" else -2.0 if name == "overrules" else 0.0 for name in mark.FEATURES), 0.0, T_ERR, T_FLAG, T_SURE)
+    assert weighted.probability(over) < weighted.probability(plain)
+    mark._FORMULA = weighted
+    try:
+        stock = choose_answer({"r00": 0.9, NONE: 0.1}, ["a"])
+        same = choose_answer({"r00": 0.9, NONE: 0.1}, ["a"], later=True, stock_answer="a")
+        other = choose_answer({"r00": 0.9, NONE: 0.1}, ["b"], later=True, stock_answer="a")
+        none = choose_answer({"r00": 0.9, NONE: 0.1}, ["b"], later=True, stock_answer=None)     # the stock list picked nothing
+        assert stock.mark == same.mark and other.mark < same.mark and none.mark == other.mark, (stock.mark, same.mark, other.mark)
+        assert other.facts["overrules"] == 1.0 and same.facts["overrules"] == 0.0 and stock.kind == ANSWERED and other.kind != ANSWERED
+    finally:
+        _marks_on_mass()
+    with tempfile.TemporaryDirectory() as folder:
+        held = {"model": config.DECISIONS_MODEL, "bias": 0.0, "cuts": {"erred": 0.1, "flag": 0.5, "sure": 0.9}}
+        before = Path(folder) / "before.json"     # a formula fitted before the fact was read: it loads, and reads none
+        names = [name for name in mark.FEATURES if name != "overrules"]
+        before.write_text(json.dumps({**held, "features": names, "weights": [1.0 if name == "mass" else 0.0 for name in names]}), encoding="utf-8")
+        loaded = mark.MarkFormula.load(before)
+        assert abs(loaded.probability(over) - 0.9) < 1e-9 and loaded.probability(over) == loaded.probability(plain)
+        other = Path(folder) / "other.json"
+        other.write_text(json.dumps({**held, "features": ["mass", "a fact of another engine"], "weights": [1.0, 1.0]}), encoding="utf-8")
+        try:
+            mark.MarkFormula.load(other)
+        except ValueError as refused:
+            assert "a fact of another engine" in str(refused)
+        else:
+            raise AssertionError("a formula naming a fact the engine does not compute was loaded")
+
+
 def test_answer_key_tells_rows_apart() -> None:
     assert answer_key([(1.0,)]) == answer_key(((1.0,),)) and answer_key([(1.0,)]) != answer_key([(1,)]) and answer_key([("a", 2)]) != answer_key([("a", 3)])
 
@@ -354,12 +436,12 @@ def test_a_list_of_numbers_is_read_from_each_rows_figure() -> None:
     if importlib.util.find_spec("pandas") is None:
         raise Skipped("needs pandas (the DataBench comparison); the evaluation installs it, the engine image does not")
     from regress import eval_sets
-    answer = eval_sets.databench_answer
-    assert answer([["Andre Drummond", "1247", "1247.0"], ["DeAndre Jordan", "1171", "1171.0"]], "list[number]") == "['1247.0', '1171.0']"
-    assert answer([["Attractions", 12], ["Automotive", 41]], "list[number]") == "[12, 41]"
-    assert answer([[1247, "Andre Drummond"], [1171, "DeAndre Jordan"]], "list[number]") == "[1247, 1171]"
-    assert answer([["Attractions", 12], ["Automotive", 41]], "list[category]") == "['Attractions', 'Automotive']"
-    assert answer([["Attractions", 12]], "number") == "Attractions" and answer([["Bench Press", "none"]], "list[number]") == "['Bench Press']"
+    answer = eval_sets.databench_answer     # each through the one answer reader (regress/answers.py): the first column of the gold's kind
+    assert answer([["Andre Drummond", "1247", "1247.0"], ["DeAndre Jordan", "1171", "1171.0"]], "list[number]", "[1247, 1171]") == "['1247', '1171']"
+    assert answer([["Attractions", 12], ["Automotive", 41]], "list[number]", "[12, 41]") == "[12, 41]"
+    assert answer([[1247, "Andre Drummond"], [1171, "DeAndre Jordan"]], "list[number]", "[1247, 1171]") == "[1247, 1171]"
+    assert answer([["Attractions", 12], ["Automotive", 41]], "list[category]", "['Attractions', 'Automotive']") == "['Attractions', 'Automotive']"
+    assert answer([["Attractions", 12]], "number", "12") == 12 and answer([["Bench Press", "none"]], "list[number]", "[3]") is None
     grade = eval_sets.databench_grader("list[number]", "[12, 41]", official=True)
     assert grade([["Attractions", 12], ["Automotive", 41]]) and not grade([["Attractions", 13], ["Automotive", 41]])
 
@@ -377,10 +459,10 @@ def test_a_label_holding_a_digit_is_no_number() -> None:
         raise Skipped("needs pandas (the DataBench comparison); the evaluation installs it, the engine image does not")
     from regress import eval_sets
     answer = eval_sets.databench_answer
-    assert answer([["B2", 16], ["S1", 1]], "list[number]") == "[16, 1]"
-    assert answer([["2021/22", "4,120"], ["COVID-19", "12.5%"]], "list[number]") == "['4,120', '12.5%']"
-    assert answer([["$1,247.50", "B2"], ["-3", "S1"]], "list[number]") == "['$1,247.50', '-3']"
-    assert answer([["B2"], ["S1"]], "list[number]") == "['B2', 'S1']"
+    assert answer([["B2", 16], ["S1", 1]], "list[number]", "[16, 1]") == "[16, 1]"
+    assert answer([["2021/22", "4,120"], ["COVID-19", "12.5%"]], "list[number]", "[4120, 12.5]") == "['4,120', '12.5%']"
+    assert answer([["$1,247.50", "B2"], ["-3", "S1"]], "list[number]", "[1247.5, -3]") == "['$1,247.50', '-3']"
+    assert answer([["B2"], ["S1"]], "list[number]", "[2, 1]") is None     # labels alone state no number
     for official in (True, False):
         grade = eval_sets.databench_grader("list[number]", "[16, 1]", official=official)
         assert grade([["B2", 16], ["S1", 1]]) and not grade([["B2", 15], ["S1", 1]])
@@ -412,7 +494,9 @@ def test_the_hitab_grader_reads_the_gold_list_at_its_decimals() -> None:
     # query gives them, or after the row's label; one of the two, or a single value, is still wrong
     both = eval_sets.hitab_grader([69.0, 67.9])
     assert both([["69.0", "67.9"]]) and both([["positive", 69, 67.9]]) and not both([["69"]]) and not both([[69.0, 12.0]])
-    assert not eval_sets.hitab_grader([52.1])([["eastern ontario", 52.1]])
+    # a single value after its row's label is the answer, as on every other set (the one reader, 2026-12-25); a value
+    # beside another row's is not
+    assert eval_sets.hitab_grader([52.1])([["eastern ontario", 52.1]]) and not eval_sets.hitab_grader([52.1])([["east", 52.1], ["west", 3.0]])
 
 
 def test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form() -> None:
@@ -3177,7 +3261,7 @@ TESTS = [
     test_a_sources_similarity_is_read_on_bge_m3s_scale,
     test_a_warmed_reader_owns_its_weights_and_reads_the_same,
     test_a_candidates_probability_is_summed_over_the_same_answer, test_the_answer_is_served_by_the_reading_the_choice_preferred, test_an_answer_worded_like_another_is_warned_never_asked_back, test_ties_go_to_the_earlier_listing, test_the_marks_cuts_err_warn_and_answer,
-    test_the_mark_not_the_choices_none_decides_an_answer_is_very_likely_wrong, test_nothing_listed_errs, test_answer_key_tells_rows_apart, test_the_hitab_grader_reads_the_gold_list_at_its_decimals, test_every_fresh_set_is_read_as_a_client_sends_its_workbooks,
+    test_the_mark_not_the_choices_none_decides_an_answer_is_very_likely_wrong, test_nothing_listed_errs, test_the_top_group_and_its_figure_are_two_answers, test_the_mark_reads_that_a_later_list_overrules_the_stock_pick, test_answer_key_tells_rows_apart, test_the_hitab_grader_reads_the_gold_list_at_its_decimals, test_every_fresh_set_is_read_as_a_client_sends_its_workbooks,
     test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
     test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_a_label_holding_a_digit_is_no_number, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_fresh_grader_reads_a_month_alone_in_the_year_the_question_fixes, test_the_fresh_grader_names_months_in_english_wherever_it_runs, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_columns_value_that_stands_for_its_others_is_read_once_at_the_workbooks_loading, test_a_line_of_rates_headed_by_its_own_column_is_asked_and_set_apart, test_every_column_is_asked_its_groups_and_one_request_once, test_a_stated_summary_leaves_the_reading_request_of_a_question_naming_another_value_as_it_was, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_the_order_call_reads_an_order_stated_for_ties, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,

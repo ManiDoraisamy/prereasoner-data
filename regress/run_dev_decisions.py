@@ -10,6 +10,16 @@ compared with its set's reference (regress/sets/dev_decisions/reference/<set>.js
 every question): the listed answers (answer hashes, in order), their grades, the choice probabilities, the served
 label, any error and, on the demo set, the currency the convert question chose.
 
+A record says what was served and what the mark read of it (2026-12-25): ``list``, the list the answer was chosen from
+(engine/program/answer.py: stock, late or kinds), its ``form`` and ``shape`` (engine/program/language.py), and
+``decided``, every list the choice was asked on with its decision, its pick's grade and the facts the mark read
+(decided_rows), which the mark formula is fitted on (training/marks/fit.py). The pick is run as a served request runs
+it, both deterministic emitters in exact decimals, beside the rows the choice read on SQLite's floats
+(``as_served``, served_answer): another answer than the choice read is graded as the person gets it and is a mismatch.
+Each set's summary counts every mark's answers by the list that served, and the answers the run gives unmarked that
+its reference did not, with how many of them are wrong (gate's ``added``); a run that adds such answers is kept only
+under a mark formula fitted on its own decisions (refit_owed).
+
 A workbook's questions share one request database (engine/prepared.py scratch_database), as a conversation's turns
 share a prepared workbook. The stock reader keeps the vectors of the texts it read before, and a batch's padding can
 move a vector in its last bits, so a run keeps the reference's history by its order, at --threads 4: --sets wtq and
@@ -101,6 +111,7 @@ import engine.sheet
 from engine.prepared import scratch_database
 from engine.program.answer import ANSWERED, ERRED, WARNED
 from engine.program.closed import answer_key
+from engine.program.language import form_of, shape_of
 from engine.tables import LIKELY_WRONG, TableQuery, level_of, normalize_tables
 from regress import eval_sets
 
@@ -113,7 +124,9 @@ DEMO_MAPS = eval_sets.SETS / "demo_maps"
 RETRY_CALLS = eval_sets.SETS / "retry_calls"
 SETS = ("messy", "wtq", "databench", "freshdev", "demo")
 # The fields of a record that the reference keeps (its timing and comparison are the run's own)
-KEPT = ("id", "set", "kind", "label", "mark", "listed", "listed_answer", "listed_right", "choose_p", "pick", "read_as", "error", "miss", "convert_to", "calls", "level")
+KEPT = ("id", "set", "kind", "label", "mark", "listed", "listed_answer", "listed_right", "choose_p", "pick", "read_as", "error", "miss", "convert_to", "calls", "level",
+        "list", "form", "shape", "decided", "as_served", "served_right")
+UNMARKED = ("likely_correct", "very_likely_correct")     # the marks an answer is given under with no warning (engine/tables.py level_of)
 # The fields of a served record that are kept (--served --keep)
 SERVED_KEPT = ("id", "set", "route", "level", "confidence", "first", "first_right", "first_by_key", "final", "final_right", "final_by_key", "final_route", "retried",
                "yes_no", "first_rows", "final_rows", "read_as", "why", "calls", "clicked", "clicked_right", "clicked_rows")
@@ -367,18 +380,103 @@ def kind_of(selection) -> str:
     return ERRED if selection.selected is None else WARNED if selection.warned else ANSWERED
 
 
+def decisions_hash(rows: list[dict]) -> str:
+    """What the mark formula is fitted on of a set's records, as one hash: each question's decisions (decided_rows) by
+    their list, their pick's grade, how the pick stands beside the earlier lists and the facts the mark read (to nine
+    decimals: a platform's last digit is none of it). None of it depends on the formula that marked the records, so a
+    formula fitted on a replay's records names, by this hash, the references that replay keeps
+    (training/marks/fit.py's ``fitted_on``; ``added_unfitted``)."""
+    held = sorted((row["id"], [[decision["list"], decision["right"], decision["alike"], decision["differs"], decision["fresh"], decision["another"],
+                                None if decision["facts"] is None else {name: round(value, 9) for name, value in sorted(decision["facts"].items())}]
+                               for decision in row.get("decided") or ()])
+                  for row in rows if row and not unmeasured(row))
+    return hashlib.sha256(json.dumps(held, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
 def selection_row(item, selection) -> dict:
     """A plain replay's record of the selection the engine made for ``item``: its kind, mark and label, every listed
     answer and its grade, the choice's own probabilities, and ``pick``, the listed candidate the selection served (the
     answered or warned one, or an erred answer's first answer: shown at once, before its retry), saved from the
     selection itself and graded by pick_right; None when nothing is listed."""
     shown = selection.selected if selection.selected is not None else selection.erred
-    rows = selection.answer(shown) if shown is not None else ()
+    rows, stands = served_answer(selection, shown) if shown is not None else ((), None)
     kind = kind_of(selection)
-    return dict(kind=kind, level=level_of(selection), label=label_of(kind, graded(item, rows)), mark=selection.confidence,
-                listed=len(selection.rows), listed_answer=[answer_key(listed) for listed in selection.rows],
-                listed_right=[graded(item, selection.answer(at)) for at in range(len(selection.rows))],
-                choose_p=selection.probabilities, pick=shown, read_as=selection.pool[shown].evidence[0] if shown is not None else "")
+    program = selection.programs[shown] if shown is not None else None
+    row = dict(kind=kind, level=level_of(selection), label=label_of(kind, graded(item, rows)), mark=selection.confidence,
+               listed=len(selection.rows), listed_answer=[answer_key(listed) for listed in selection.rows],
+               listed_right=[graded(item, selection.answer(at)) for at in range(len(selection.rows))],
+               choose_p=selection.probabilities, pick=shown, read_as=selection.pool[shown].evidence[0] if shown is not None else "",
+               list=selection.listing, form=form_of(program) if program is not None else None,
+               shape=list(shape_of(program)) if program is not None else None, decided=decided_rows(item, selection), as_served=stands)
+    if stands == DIFFERS:     # what the person gets is graded, not what the choice read
+        row["served_right"] = graded(item, rows)
+    return row
+
+
+DIFFERS = "differs"
+
+
+def _digits_apart(a, b) -> bool:
+    """Two answers' rows the same but for a float's last digits (a candidate's sum on SQLite's floats beside the served
+    program's exact decimal: 99753.95969969996 and 99753.9596997)."""
+    if len(a) != len(b) or any(len(row) != len(other) for row, other in zip(a, b)):
+        return False
+    for row, other in zip(a, b):
+        for x, y in zip(row, other):
+            if str(x) == str(y):
+                continue
+            try:
+                if not math.isclose(float(x), float(y), rel_tol=1e-9, abs_tol=1e-9):
+                    return False
+            except (TypeError, ValueError):
+                return False
+    return True
+
+
+def served_answer(selection, at: int) -> tuple[tuple, str]:
+    """(the rows to grade, how the served rows stand beside the rows the choice read) for listed candidate ``at``. A
+    served request runs the chosen program through the deterministic emitters in exact decimals (engine/tables.py
+    _run_member, engine/program/execute.py run_dual); the candidates, which the choice, the mark and the listed grades
+    read, run on SQLite's floats. The two differ where a computed figure is compared, tied or rounded (4.35 + 4.35 +
+    4.35 against 13.05: the review of 2026-12-25, class 1a), so the pick is run here as serving runs it, in the mode
+    serving is set to: "same"; "close", a float's last digits apart (the answer the choice read); or DIFFERS, another
+    answer than the choice read, which is graded as the person gets it and reported as a mismatch (compare): on dev's
+    1,342 questions none differs (2026-12-25). A run that fails is named ("error: ...") and is a mismatch too."""
+    from engine import config
+    from engine.deterministic import ExecutionMode
+    from engine.program.execute import answered, run_dual
+
+    read = selection.answer(at)
+    program = selection.programs[at]
+    try:
+        ran = run_dual(program, selection.tables, mode=ExecutionMode(config.deterministic_execution_mode()),
+                       python_row_limit=config.deterministic_python_row_limit())
+    except Exception as error:     # the served request would return this error in its envelope
+        return read, f"error: {type(error).__name__}: {str(error)[:120]}"
+    served = answered(program, ran.rows, selection.catalog)
+    if [list(map(str, row)) for row in served] == [list(map(str, row)) for row in read]:
+        return read, "same"
+    return (read, "close") if _digits_apart(served, read) else (served, DIFFERS)
+
+
+def decided_rows(item, selection) -> list[dict]:
+    """Each list the choice was asked on (engine/program/answer.py Decided), the stock list first, as a record keeps
+    it: the list's name, its decision's kind, mark and mass, its pick's grade (None where it picked nothing), that
+    program's form and structure (engine/program/language.py form_of, shape_of), how the pick stands beside the lists
+    before it (differs, fresh, another: what answer.serving reads), whether another answer reads word for word like
+    it (alike), and the facts the mark read of it, each by its name. ``list`` on the record names the one of them that
+    served. The mark is fitted on these rows (training/marks/fit.py): what serving read, rebuilt nowhere."""
+    out = []
+    for at, held in enumerate(selection.decided):
+        choice = held.choice
+        program = held.programs[choice.pick] if choice.pick is not None else None
+        out.append({"list": held.listing, "kind": choice.kind, "mark": choice.mark, "mass": choice.mass,
+                    "right": graded(item, selection.decided_answer(at)) if program is not None else None,
+                    "form": form_of(program) if program is not None else None,
+                    "shape": list(shape_of(program)) if program is not None else None,
+                    "differs": held.differs, "fresh": held.fresh, "another": held.another, "alike": choice.alike is not None,
+                    "facts": dict(choice.facts) if choice.facts is not None else None})
+    return out
 
 
 def items_of(name, limit):
@@ -409,15 +507,18 @@ def pick_right(row: dict) -> bool:
     if "pick" not in row:
         raise KeyError(f"{row.get('id')}: the record saves no pick (written before 2026-12-17): replay it to grade it")
     pick = row["pick"]
+    if row.get("as_served") == DIFFERS:     # the served rows are another answer than the choice read: theirs is the grade
+        return bool(row.get("served_right"))
     return pick is not None and bool((row.get("listed_right") or [])[pick])
 
 
 def gate(rows: list[dict], held: dict) -> dict:
     """A run against its reference on the same questions: built (some listed answer right), the engine's first answer
     right (pick_right: its own pick, whatever its mark), its wins and losses, and the unwarned wrong answers, each
-    before and after. Neither side gets a win when only one run measured the question."""
+    before and after; and ``added``: the answers the run gives unmarked that the reference did not, and how many of
+    them are wrong. Neither side gets a win when only one run measured the question."""
     counts = {"paired": 0, "built": 0, "reference_built": 0, "pick": 0, "reference_pick": 0,
-              "wins": 0, "losses": 0, "unwarned_wrong": 0, "reference_unwarned_wrong": 0}
+              "wins": 0, "losses": 0, "unwarned_wrong": 0, "reference_unwarned_wrong": 0, "added": [0, 0]}
     for row in rows:
         theirs = held.get(row["id"])
         if theirs is None or unmeasured(row) or unmeasured(theirs):
@@ -432,7 +533,29 @@ def gate(rows: list[dict], held: dict) -> dict:
         counts["losses"] += their_pick and not mine_pick
         counts["unwarned_wrong"] += row.get("label") == "wrong"
         counts["reference_unwarned_wrong"] += theirs.get("label") == "wrong"
+        if row.get("level") in UNMARKED and theirs.get("level") not in UNMARKED:     # given unmarked by this run alone
+            counts["added"][0] += 1
+            counts["added"][1] += not mine_pick
     return counts
+
+
+def refit_owed(name: str, rows: list[dict], held: dict, fitted_on: dict) -> str | None:
+    """Why a run's records of set ``name`` cannot become its reference yet, or None: the run gives answers unmarked
+    that its reference (``held``) did not, and the mark formula in place was not fitted on this run's decisions
+    (``fitted_on``: its provenance's hash of each set's, decisions_hash). A change that adds answers adds them to what
+    the mark describes; its formula is fitted on them in the same change (training/marks/fit.py --reference on this
+    run's records, promoted, the set replayed), not after it: of the 24 dev answers the engine came to give unmarked
+    between 2026-12-20 and 2026-12-25 six were wrong, under a formula fitted before any of them. The demo set is
+    graded on rows and no formula is fitted on it."""
+    if name == "demo":
+        return None
+    added = [row for row in rows if row.get("level") in UNMARKED and (held.get(row["id"]) or {}).get("level") not in UNMARKED]
+    if not added or fitted_on.get(name) == decisions_hash(rows):
+        return None
+    wrong = sum(not pick_right(row) for row in added)
+    return (f"it gives {len(added)} answers unmarked that the reference did not ({wrong} of them wrong), and the mark formula in place "
+            f"was not fitted on this run's decisions: fit it on them (python -m training.marks.fit --reference <this run's "
+            f"records>), promote it, and replay")
 
 
 def label_of(kind: str, right: bool) -> str:
@@ -873,7 +996,7 @@ class EditPair:
                 after = answered(program, result.rows, built["tables"].catalog) if result.rows else ()
             except Exception as error:     # the program on the edited tables: recorded, never raised
                 return f"the program failed on the edit: {type(error).__name__}"
-            agrees = bool(after) and eval_sets.fresh_agree(self.answer_type, eval_sets.fresh_answer(list(after), self.answer_type), built["gold"], self.item.question)
+            agrees = bool(after) and eval_sets.fresh_grade(after, self.answer_type, built["gold"], self.item.question)
             if not agrees:
                 return DIFFERS
             found.append(answer_key(tuple(after)) != answer_key(tuple(rows)) or built["gold_moved"])
@@ -926,7 +1049,7 @@ def recalculated(item, program, tables, rows, office=None) -> dict:
             return {"status": "failed", "formula": text[:300], "error": f"{type(error).__name__}: {str(error)[:160]}"}
     found = eval_sets.fresh_answer([(value,)], answer_type) if value is not None else None
     return {"status": "recalculated", "formula": text[:300], "value": value,
-            "agrees": found is not None and eval_sets.fresh_agree(answer_type, found, eval_sets.fresh_answer(list(rows), answer_type), item.question),
+            "agrees": found is not None and eval_sets.fresh_agree(answer_type, found, eval_sets.fresh_answer(list(rows), answer_type, key), item.question),
             "right": found is not None and eval_sets.fresh_agree(answer_type, found, key, item.question)}
 
 
@@ -1038,19 +1161,23 @@ def reference(name: str, folder: Path = REFERENCE) -> dict:
         return {row["id"]: row for row in map(json.loads, source) if row}
 
 
-KEPT_ON = "kept.json"     # beside a reference folder's sets: {set: {"engine_hash", "gate"}}, what each was kept on
+KEPT_ON = "kept.json"     # beside a reference folder's sets: {set: what it was kept on, and the gate record that kept it}
+STAMPED = ("engine_hash", "measure", "settings")     # what a reference is kept on (regress/run_public.py stamp_now)
 
 
-def kept_on(name: str, folder: Path = REFERENCE) -> str | None:
-    """The engine hash set ``name``'s reference in ``folder`` was kept on (KEPT_ON), or None."""
+def kept_on(name: str, folder: Path = REFERENCE) -> dict | None:
+    """What set ``name``'s reference in ``folder`` was kept on (KEPT_ON): the engine's hash, with the measure and the
+    settings where its keep recorded them (one kept before 2026-12-25 names the engine alone); None where no keep is
+    recorded."""
     path = folder / KEPT_ON
-    return (json.loads(path.read_text(encoding="utf-8")).get(name) or {}).get("engine_hash") if path.exists() else None
+    held = (json.loads(path.read_text(encoding="utf-8")).get(name) or {}) if path.exists() else {}
+    return {key: held[key] for key in STAMPED if key in held} if held.get("engine_hash") else None
 
 
 def keep_reference(name: str, rows: list[dict], folder: Path = REFERENCE, kept: tuple = KEPT, on: tuple = (None, None)) -> None:
     """A kept change's records as the set's reference: the fields KEPT, one line each, no timestamp in the archive; and
-    in KEPT_ON, the engine hash it was kept on and the gate record that kept it (``on``). A set of no question is no
-    reference."""
+    in KEPT_ON, what it was kept on (the engine's hash, the measure and the settings: regress/run_public.py check_gate's
+    return) and the gate record that kept it (``on``). A set of no question is no reference."""
     if not rows:
         raise SystemExit(f"{name}: a set of no question is no reference")
     folder.mkdir(parents=True, exist_ok=True)
@@ -1061,7 +1188,7 @@ def keep_reference(name: str, rows: list[dict], folder: Path = REFERENCE, kept: 
     os.replace(written, folder / f"{name}.jsonl.gz")
     path = folder / KEPT_ON
     held = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    held[name] = {"engine_hash": on[0], "gate": None if on[1] is None else Path(on[1]).as_posix()}
+    held[name] = {**{key: (on[0] or {}).get(key) for key in STAMPED}, "gate": None if on[1] is None else Path(on[1]).as_posix()}
     path.write_text(json.dumps(held, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
 
@@ -1274,6 +1401,10 @@ def compare(row: dict, held: dict, name: str) -> None:
             differs.append("listed grades")
         if row["label"] != reference_label:
             differs.append(f"label {row['label']} vs {reference_label}")
+        if "list" in theirs and row.get("list") != theirs["list"]:     # a reference kept before 2026-12-25 names no list
+            differs.append(f"list {row.get('list')} vs {theirs['list']}")
+        if row.get("as_served") not in (None, "same", "close"):     # the person gets another answer than the choice read and the mark marks
+            differs.append(f"the served rows are not the rows the choice read ({row['as_served']})")
         if name == "demo" and row.get("convert_to") != theirs.get("convert_to"):
             differs.append(f"currency {row.get('convert_to')} vs {theirs.get('convert_to')}")
     row["differs"] = differs
@@ -1319,6 +1450,13 @@ def tally(counts: dict, row: dict) -> None:
         of = counts["levels"].setdefault(row["level"], {"answers": 0, "right": 0})
         of["answers"] += 1
         of["right"] += pick_right(row)
+        if row.get("list"):     # and the same for each list that served (engine/program/answer.py STOCK, LATE, KINDS)
+            of = counts.setdefault("lists", {}).setdefault(row["list"], {}).setdefault(row["level"], {"answers": 0, "right": 0})
+            of["answers"] += 1
+            of["right"] += pick_right(row)
+    if row.get("as_served"):     # the pick as a served request gives it, beside the rows the choice read (served_answer)
+        stands = row["as_served"] if row["as_served"] in ("same", "close", DIFFERS) else "error"
+        counts.setdefault("as_served", {})[stands] = counts.setdefault("as_served", {}).get(stands, 0) + 1
     if "retry" in row:
         retried = counts.setdefault("retry", {})
         retried[row["retry"]["outcome"]] = retried.get(row["retry"]["outcome"], 0) + 1
@@ -1572,6 +1710,13 @@ class DemoRequests:
                 self.world.end_request()
 
 
+def fitted_on() -> dict:
+    """{set: the hash of the decisions the mark formula in place was fitted on} (its provenance, written by
+    training/marks/fit.py); empty for a formula fitted before 2026-12-25."""
+    from engine.program.mark import MARK
+    return (json.loads(MARK.read_text(encoding="utf-8")).get("provenance") or {}).get("fitted_on") or {}
+
+
 def check_sqlite() -> None:
     """Refuse a replay on a SQLite that sums otherwise than production's (COMPENSATED_SUM): its bodies would miss the
     recorded answers, or record ones production never sends, and the counts would not say why."""
@@ -1759,6 +1904,9 @@ def main() -> int:
         if args.keep and (counts["misses"] or counts["errors"] or not counts["whole"]):     # the sets after it are still measured; this one is run again
             print(f"NOT kept {name}'s reference: a reference is a whole set measured in one run with no miss and no error "
                   f"({counts['n']} questions, {counts['misses']} misses, {counts['errors']} errors here)", flush=True)
+            refused.append(name)
+        elif args.keep and (owed := refit_owed(name, measured, held, fitted_on())):
+            print(f"NOT kept {name}'s reference: {owed}", flush=True)
             refused.append(name)
         elif args.keep:
             keeps.append((name, measured, REFERENCE, KEPT, args.kept_on))

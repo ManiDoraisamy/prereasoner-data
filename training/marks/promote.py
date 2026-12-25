@@ -2,12 +2,15 @@
 git and pinned in engine/data/weights_manifest.json's committed_artifacts: the one writer of engine/data/mark.json.
 
 The candidate must name the Decisions model this checkout asks (engine/config.py DECISIONS_MODEL: a formula is fitted on
-one model's probabilities), hold engine/program/mark.py FEATURES in their order, a weight for each, three cuts ordered inside
-(0, 1), and the out-of-fold scores it was fitted with (its provenance); engine/program/mark.py MarkFormula must load it;
-and out of fold it must mark no more wrong answers without a warning, send no more right answers to their retry and warn
-no more right answers than the formula it replaces did out of fold (its own provenance), or, where none is promoted, than
-the served marks of the references it was fitted on. References replayed under a promoted formula hold its marks, which
-it was fitted on: held to them, a refit is held to an in-sample score no out-of-fold score meets.
+one model's probabilities), name its facts among engine/program/mark.py FEATURES, each once with its weight, three cuts
+ordered inside (0, 1), and the out-of-fold scores it was fitted with (its provenance); engine/program/mark.py MarkFormula
+must load it; and out of fold it must mark no more wrong answers without a warning, send no more right answers to their
+retry and warn no more right answers than the formula it replaces: that formula's own features refitted on the candidate's
+very rows and folds (the fit records it: "promoted features refitted"), or, for a candidate that records none, the
+replaced formula's own out-of-fold scores (its provenance), or, where none is promoted, the served marks of the
+references it was fitted on. References replayed under a promoted formula hold its marks, which it was fitted on: held to
+them, a refit is held to an in-sample score no out-of-fold score meets; and a formula's own scores are of the answers it
+was fitted on, which a change that adds answers leaves behind.
 
 Rollback: git checkout the previous engine/data/mark.json and weights_manifest.json together.
 
@@ -33,7 +36,7 @@ def bar(candidate: dict, promoted: dict | None = None) -> dict | None:
     a first formula, the served marks of its references."""
     held = (candidate.get("provenance") or {}).get("held_out") or {}
     if promoted is not None:
-        return ((promoted.get("provenance") or {}).get("held_out") or {}).get("formula")
+        return held.get("promoted features refitted") or ((promoted.get("provenance") or {}).get("held_out") or {}).get("formula")
     return held.get("bar") or held.get("served")
 
 
@@ -43,9 +46,10 @@ def gate(candidate: dict, promoted: dict | None = None) -> list[str]:
     if candidate.get("model") != config.DECISIONS_MODEL:
         problems.append(f"the candidate was fitted on the probabilities of {candidate.get('model') or 'no named model'}, "
                         f"and this engine asks {config.DECISIONS_MODEL}")
-    if tuple(candidate.get("features", ())) != FEATURES:
-        problems.append("the candidate's features are not engine/program/mark.py FEATURES")
-    if len(candidate.get("weights") or ()) != len(FEATURES):
+    names = tuple(candidate.get("features", ()))
+    if not names or any(name not in FEATURES for name in names) or len(set(names)) != len(names):
+        problems.append("the candidate's features are not among engine/program/mark.py FEATURES, each once")
+    if len(candidate.get("weights") or ()) != len(names):
         problems.append("the candidate holds no weight for each feature")
     held = (candidate.get("provenance") or {}).get("held_out") or {}
     served, formula = held.get("served"), held.get("formula")
@@ -55,8 +59,8 @@ def gate(candidate: dict, promoted: dict | None = None) -> list[str]:
     elif not before:
         problems.append("the promoted formula records no out-of-fold scores")
     else:
-        against = ("the promoted formula's, out of fold," if promoted else "its bar's" if held.get("bar") else
-                   "the served marks'")
+        against = ("the promoted formula's features refitted on its rows," if promoted and held.get("promoted features refitted") else
+                   "the promoted formula's, out of fold," if promoted else "its bar's" if held.get("bar") else "the served marks'")
         for name in ("unwarned_wrong", "right_retried", "right_warned"):
             if formula[name] > before[name]:
                 problems.append(f"out of fold the formula's {name} is {formula[name]}, {against} {before[name]}")

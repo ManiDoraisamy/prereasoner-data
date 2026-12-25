@@ -1966,3 +1966,35 @@ __all__ += ["InHours"]
 __all__ += ["Both"]
 __all__ += ["CompareDays", "DaysBetween"]
 __all__ += ["group_gap"]
+
+
+def shape_of(program: Program) -> tuple[str, ...]:
+    """A program's structure as names, each once and sorted: the type of every node it is built of (a column aside)
+    and each field of a node that is set to other than its default ("Rank", "Rank.figure", "CompareOwn"). The records
+    name an answer's form by it (regress/run_dev_decisions.py), so each mark level's reliability is read per form and a
+    form the language gained shows as the names an earlier language lacked; no served answer reads it."""
+    from dataclasses import MISSING
+
+    names: set[str] = set()
+
+    def walk(node) -> None:
+        if isinstance(node, tuple):
+            for member in node:
+                walk(member)
+            return
+        if not is_dataclass(node) or isinstance(node, Col):
+            return
+        kind = type(node).__name__
+        names.add(kind)
+        for held in fields(node):
+            value = getattr(node, held.name)
+            unset = held.default if held.default is not MISSING else held.default_factory() if held.default_factory is not MISSING else MISSING
+            if unset is not MISSING and value != unset:
+                names.add(f"{kind}.{held.name}")
+            walk(value)
+
+    walk(program)
+    return tuple(sorted(names))
+
+
+__all__ += ["shape_of"]

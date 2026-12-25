@@ -49,7 +49,7 @@ def _exercise(args, prior=(), sqlite=(3, 46, 1)):
         mock(dev.llm, "QUERY_TRANSPORT")
         mock(dev.sqlite3, "sqlite_version_info", new=tuple(sqlite))
         mock(dev.sqlite3, "sqlite_version", new=".".join(map(str, sqlite)))
-        mock(public, "check_gate", return_value="permitted")     # an engine revision the gate permits
+        mock(public, "check_gate", return_value={"engine_hash": "permitted", "measure": {}, "settings": {}})     # a measurement the gate permits
         writer = mock(dev, "keep_reference")
         mock(Path, "read_text", return_value=saved)
         mock(Path, "exists", return_value=bool(prior))
@@ -204,7 +204,18 @@ def _selection(probabilities, weights, answers=("right", "wrong")):
     return SimpleNamespace(selected=None if erred else decision.pick, erred=decision.pick if erred else None,
                            warned=decision.kind == WARNED, sure=decision.sure, confidence=decision.mark,
                            probabilities=dict(probabilities), rows=rows, answer=lambda at: rows[at],
-                           pool=[SimpleNamespace(evidence=(f"reading {at}",)) for at in range(len(rows))]), decision
+                           pool=[SimpleNamespace(evidence=(f"reading {at}",)) for at in range(len(rows))], **_listed(len(rows))), decision
+
+
+def _listed(count: int) -> dict:
+    """What a selection holds beside its rows: each listed candidate's program, the list it is, and the lists asked."""
+    from engine.program.language import Col, Show
+    return {"programs": tuple(Show("t0", (Col("t0", at),)) for at in range(count)), "listing": "stock", "decided": ()}
+
+
+def _as_read(selection, at):
+    """A served run that gives the rows the choice read (the dev runner's served_answer, on a selection of no tables)."""
+    return selection.answer(at), "same"
 
 
 def _item(key="q"):
@@ -220,6 +231,11 @@ def test_the_replay_grades_the_engines_own_pick() -> None:
     its label "asked"; a record that saves no pick has none to grade; and the parity check sees a moved pick or mark."""
     from regress import run_dev_decisions as dev
 
+    with patch.object(dev, "served_answer", _as_read):
+        _the_replay_grades_the_engines_own_pick(dev)
+
+
+def _the_replay_grades_the_engines_own_pick(dev) -> None:
     p = {"r00": 0.54, "r01": 0.46}
     before_selection, before_decision = _selection(p, (0.81, 1.0))
     after_selection, after_decision = _selection(p, (0.90, 1.0))
@@ -238,14 +254,15 @@ def test_the_replay_grades_the_engines_own_pick() -> None:
     assert tie["pick"] == tie_decision.pick == 0 and dev.pick_right(tie) is False, (tie, tie_decision)
 
     empty = SimpleNamespace(selected=None, erred=None, warned=False, sure=False, confidence=None, probabilities={"none": 1.0},
-                            rows=(), answer=lambda at: (), pool=[])
+                            rows=(), answer=lambda at: (), pool=[], **_listed(0))
     nothing = dev.selection_row(_item(), empty)
     assert nothing["pick"] is None and nothing["listed_answer"] == [] and dev.pick_right(nothing) is False, nothing
     assert nothing["label"] == "asked"
 
     rows = ((("right",),), (("wrong",),))
     erred = SimpleNamespace(selected=None, erred=0, warned=False, sure=False, confidence=0.05, probabilities={"r00": 0.3, "r01": 0.3, "none": 0.4},
-                            rows=rows, answer=lambda at: rows[at], pool=[SimpleNamespace(evidence=("reading 0",)), SimpleNamespace(evidence=("reading 1",))])
+                            rows=rows, answer=lambda at: rows[at], pool=[SimpleNamespace(evidence=("reading 0",)), SimpleNamespace(evidence=("reading 1",))],
+                            **_listed(2))
     first_right = {"id": "e", "miss": None, "differs": [], **dev.selection_row(_item("e"), erred)}
     assert first_right["label"] == "asked" and first_right["pick"] == 0 and dev.pick_right(first_right) is True, first_right
     counts = {"n": 0, "misses": 0, "errors": 0, "mismatches": 0, "labels": {}, "reference_labels": {}, "levels": {}}
@@ -616,7 +633,69 @@ def test_a_databench_list_cell_is_written_from_its_plain_values() -> None:
     assert eval_sets._databench_cell(np.array([42], dtype="uint32")) == 42, "one element is read as the element (contrast)"
 
 
+def test_the_pick_is_graded_as_a_served_request_gives_it() -> None:
+    """The review of 2026-12-25 (class 1a): the candidates run on SQLite's floats and the served program in exact
+    decimals, and the choice, the mark and every evaluator read the candidate's rows. Teams whose costs are 0.1 + 0.2
+    and 0.3: "how many teams' total cost is above 0.3" counts 3 on floats (0.30000000000000004 is above 0.3) and 2 as
+    served. The replay runs the pick as serving runs it (served_answer): another answer than the choice read is graded
+    as the person gets it and is a mismatch; a float's last digits apart is the answer the choice read."""
+    from engine.program.catalog import Catalog
+    from engine.program.execute import answered, run
+    from engine.program.language import Agg, Col, Groups
+    from engine.program.names import GT, SUM
+    from engine.program.store import RequestTables
+    from engine.sheet import compile_workbook, workbook_from_json
+    from regress import run_dev_decisions as dev
+
+    rows = [["Team", "Cost"], ["A", 0.1], ["A", 0.2], ["B", 0.3], ["C", 1.1], ["C", 2.2], ["D", 3.3]]
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Costs", "rows": rows}]})))
+    table, tables = catalog.tables[0], RequestTables(catalog)
+    team, cost = Col(table.id, 0), Col(table.id, 1)
+    programs = (Groups(table.id, team, SUM, measure=cost, op=GT, number=0.3), Agg(SUM, cost, table.id), Agg("count", None, table.id))
+    listed = tuple(run(program, tables).rows for program in programs)
+    selection = SimpleNamespace(programs=programs, tables=tables, catalog=catalog, answer=lambda at: answered(programs[at], listed[at], catalog))
+    served, stands = dev.served_answer(selection, 0)
+    assert selection.answer(0) == ((3,),) and [tuple(map(str, row)) for row in served] == [("2",)] and stands == dev.DIFFERS, (selection.answer(0), served, stands)
+    assert dev.served_answer(selection, 1)[1] in ("same", "close") and dev.served_answer(selection, 2) == (((6,),), "same")
+    item = SimpleNamespace(id="q", grade=lambda result: [tuple(map(str, row)) for row in result] == [("2",)], alternate=None)
+    shown = SimpleNamespace(selected=0, erred=None, warned=False, sure=False, confidence=0.9, probabilities={"r00": 0.9, "none": 0.1}, rows=listed,
+                            pool=[SimpleNamespace(evidence=(f"reading {at}",)) for at in range(3)], listing="stock", decided=(), **vars(selection))
+    row = {"id": "q", "miss": None, "error": None, **dev.selection_row(item, shown)}
+    assert row["as_served"] == dev.DIFFERS and row["listed_right"][0] is False and row["served_right"] is True and row["label"] == "right" and dev.pick_right(row), row
+    dev.compare(row, {"q": dict(row)}, "messy")
+    assert any("served rows" in what for what in row["differs"]), row["differs"]
+
+
+def test_a_run_that_adds_unmarked_answers_is_kept_only_under_a_formula_fitted_on_it() -> None:
+    """Of the 24 dev answers the engine came to give unmarked between 2026-12-20 and 2026-12-25, six were wrong, under
+    a formula fitted before any of them. A run that gives answers unmarked that its reference did not is kept only
+    when the formula in place was fitted on that run's decisions, named by their hash (decisions_hash): which does not
+    move with the formula's own marks, and moves with a decision's facts or grade."""
+    from regress import run_dev_decisions as dev
+
+    def record(key, level, right=True, mark=0.9, mass=2.0):
+        return {"id": key, "level": level, "mark": mark, "pick": 0, "listed_right": [right], "miss": None, "error": None,
+                "decided": [{"list": "stock", "right": right, "alike": False, "differs": False, "fresh": False, "another": False,
+                             "mark": mark, "kind": "answered", "facts": {"mass": mass}}]}
+
+    held = {"a": record("a", "likely_correct"), "b": record("b", "likely_wrong")}
+    same = [record("a", "likely_correct"), record("b", "likely_wrong")]
+    added = [record("a", "likely_correct"), record("b", "likely_correct", right=False)]
+    assert dev.refit_owed("messy", same, held, {}) is None, "a run that adds no unmarked answer owes no refit"
+    owed = dev.refit_owed("messy", added, held, {})
+    assert owed and "1 answers unmarked" in owed and "1 of them wrong" in owed and "training.marks.fit" in owed, owed
+    assert dev.refit_owed("messy", added, held, {"messy": dev.decisions_hash(added)}) is None
+    assert dev.refit_owed("messy", added, held, {"messy": dev.decisions_hash(same)}) and dev.refit_owed("demo", added, held, {}) is None
+    remarked = [record("a", "very_likely_correct", mark=0.99), record("b", "likely_correct", right=False, mark=0.8)]
+    assert dev.decisions_hash(remarked) == dev.decisions_hash(added), "the hash moved with the formula's marks"
+    assert dev.decisions_hash([record("a", "likely_correct", mass=2.5), added[1]]) != dev.decisions_hash(added)
+    assert dev.decisions_hash([record("a", "likely_correct", right=False), added[1]]) != dev.decisions_hash(added)
+    counts = dev.gate(added, held)
+    assert counts["added"] == [1, 1] and counts["unwarned_wrong"] == 0, counts     # label "wrong" is what the tally counts; the pair counts the added answer
+
+
 TESTS = [
+    test_the_pick_is_graded_as_a_served_request_gives_it, test_a_run_that_adds_unmarked_answers_is_kept_only_under_a_formula_fitted_on_it,
     test_keep_refuses_a_selection_of_the_set,
     test_a_set_of_no_question_is_no_reference,
     test_resume_asks_a_saved_miss_and_error_again_and_totals_every_row,

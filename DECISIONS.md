@@ -5,6 +5,59 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The mark and the keep gate describe the answers that are served (2026-12-25)
+
+**Decision.**
+
+- **A record says what was served and what the mark read of it.** The answer path returns every list the choice was
+  asked on with its decision (`engine/program/answer.py` `Decided`: the stock list, the late list, the kinds list) and
+  names the one that served (`Answer.listing`); which list serves is one pure rule (`serving`). The selection carries
+  them (`engine/sql_rank.py` `PoolSelection.listing`, `decided`), and the dev replay keeps, per list, its decision's
+  kind, mark and mass, its pick's grade, form and structure (`engine/program/language.py` `form_of`, `shape_of`), how
+  the pick stands beside the earlier lists, and the facts the mark read, each by its name
+  (`regress/run_dev_decisions.py` `decided_rows`).
+- **The mark is fitted on those decisions, through the serving rule.** `training/marks/fit.py` reads the records' own
+  facts (no feature is rebuilt from recorded calls), one row per decision that can be served (the stock list's, a later
+  list's of another program), and reads what a formula serves through `closed.marked_kind` and `answer.serving`, the
+  engine's own rules. It reports each mark's answers and how many are right per list and per form, and how the later
+  lists' marks stand beside their share right.
+- **The mark reads one fact of the lists: that a later list's pick overrules the stock pick** (`engine/program/mark.py`
+  `overrules`). A formula names the facts it reads, among `FEATURES`; the one in place names 57 and reads this one not,
+  so no answer's mark moves until a formula that names it is promoted (the owner's word).
+- **A change that adds answers refits the mark in the same change.** A dev run that gives answers unmarked that its
+  reference did not is kept only under a formula fitted on that run's decisions, named by their hash
+  (`decisions_hash`, the formula's `fitted_on`; `refit_owed`). The hash does not depend on the formula's own marks.
+- **A candidate is one answer with another where their rows are the same with the cells in the order the answer gives
+  them** (`engine/program/execute.py` `arranged`, which `answered` itself uses; `answer.py` `_listing`). How a cell is
+  written tells no answer from another.
+- **The evaluators grade the pick as a served request gives it.** `served_answer` runs it through the deterministic
+  emitters in the mode serving is set to; another answer than the choice read is graded as the person gets it and is a
+  mismatch of the replay. The candidates stay on SQLite's floats.
+- **A run's stamp names everything its grade depends on** (`regress/run_public.py` `stamp_now`: the engine's hash, the
+  graders, the loaders, the importer, the sets' files, the settings), and is kept with the run's records (`keep`). The
+  gate refuses two sides that differ in any of it but the engine, or a side with no such stamp; `check_gate` counts the
+  sets again from the runs a record names, requires the record's base to be the engine the reference was kept on, and
+  keeps a reference with no gate only where nothing of the stamp moved. A reference's `kept.json` holds the stamp.
+- **The gate reports the answers a change adds** (given unmarked by the candidate and not by the base) with how many
+  are wrong, beside the total, and counts the engines judged against a base (`looks`, `regress/sets/gates/looks.jsonl`).
+  Neither decides the verdict: the keep rule is the owner's.
+- **One answer reader for every grader** (`regress/answers.py`): a number key is answered by the first column of
+  numbers, a text key by the first column of text, any other by the first column; a cell is a number only where the
+  whole cell is one; a key of one value by one value, or by the tied lines of a rank.
+
+**Why.** The review of 2026-12-25 measured that of 1,164 dev answers served unmarked, the 24 the engine had come to give
+since launch were wrong six times and the 1,140 before them 38 times, and that no record named the list an answer came
+from. The mark's fit rebuilt its features from recorded calls and could not see the later lists; the gate paired grades
+that two graders had given (a base graded before the DataBench reader's fix beside a candidate graded after it read 2
+won, 1 lost where the engine's change was 0 won, 1 lost), trusted a record's own counts, and kept a reference on a
+changed grader with no gate; each grader read the answer by a rule of its own. Measured: `spider/results/RESULTS.md`,
+the entry of the same date.
+
+**Not decided here, the owner's.** Whether the candidate formula is promoted; where "likely correct" begins (the fit
+holds the references' count of each mark, and reports what other cuts come to); whether the added answers' own rate
+should decide a gate; and the exact-decimal arithmetic for the candidates, which would change the choice's request
+bodies and needs every choice call asked again.
+
 ## A question about the sheets themselves is told what they hold (2026-12-25)
 
 **Decision.**

@@ -32,11 +32,12 @@ from engine.llm import decide
 from engine.named.chooser import PRIOR, score_candidates
 from engine.named.units import Target
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
-from engine.program.closed import (ANSWERED, ERRED, WARNED, answer_key, choice_record, choose_answer, convert_choice, convert_record, group_records, group_values,
+from engine.program.closed import (ANSWERED, ERRED, WARNED, AnswerChoice, answer_key, choice_record, choose_answer, convert_choice, convert_record, group_records, group_values,
                                    fused_reading, holds_record, kinds_record, order_record, reading_record, said_record, scale_record, table_scales, tie_record, weekday_record, part_record, compared_record, COMPARED,
                                    value_set_question)
 from engine.program.dates import typed_dates
 from engine.program.decoder import Decoded, Decoder
+from engine.program.execute import arranged
 from engine.program.index import stated_probability
 from engine.program.language import Program, coordinates
 from engine.program.output import in_header_words, read_as
@@ -52,6 +53,7 @@ from engine.sheet.payload import WorkbookPayload
 
 DECODE_K = 50              # programs the decoder lists and the verifier runs
 KIND_PLACES = 25           # of them, the places the kinds list's own forms may take; the late list's programs keep the others (Decoder.decode_kinds)
+STOCK, LATE, KINDS = "stock", "late", "kinds"     # the lists a question's candidates are chosen from, in the order they are built (answer)
 
 
 @dataclass
@@ -86,8 +88,8 @@ class Answer:
     r00, r01, ...): its program, read-as line, rows and its answer's identity (closed.answer_key); pick is the likeliest
     answer's first listing (None when nothing ran) and runner_up the next answer's; probabilities is the choice's answer
     (None when nothing ran); tokens are the input tokens the calls billed. The listed_* fields, pick and probabilities
-    are of the list the answer was chosen from: the stock list, the late list where late, or the kinds list where
-    kinds."""
+    are of the list the answer was chosen from, which ``listing`` names (STOCK, LATE or KINDS); ``decided`` holds every
+    list the choice was asked on, the stock list first, each with its decision (Decided)."""
     kind: str
     program: Program | None
     rows: tuple[tuple, ...]
@@ -105,16 +107,45 @@ class Answer:
     alike: bool = False
     sure: bool = False
     mark: float | None = None
-    late: bool = False                                   # the answer is the late list's (answer)
-    late_asked: bool = False                             # the choice was asked on the late list too
-    late_probabilities: dict[str, float] | None = None   # its answer there, where asked
-    late_read_as: tuple[str, ...] = ()                   # the late list's read-as lines and rows, where asked
-    late_rows: tuple[tuple[tuple, ...], ...] = ()
-    kinds: bool = False                                  # the answer is the kinds list's (answer)
-    kinds_asked: bool = False                            # the choice was asked on the kinds list too
-    kinds_probabilities: dict[str, float] | None = None  # its answer there, where asked
-    kinds_read_as: tuple[str, ...] = ()                  # the kinds list's read-as lines and rows, where asked
-    kinds_rows: tuple[tuple[tuple, ...], ...] = ()
+    listing: str = STOCK
+    decided: tuple["Decided", ...] = ()
+
+    def asked(self, name: str) -> "Decided | None":
+        """The list ``name`` (STOCK, LATE or KINDS) as the choice was asked on it, or None where it was not."""
+        return next((held for held in self.decided if held.listing == name), None)
+
+    # What a later list held, read from ``decided``: the answer is that list's; the choice was asked on it too; its
+    # answer there, its read-as lines and its rows, where asked.
+    late = property(lambda self: self.listing == LATE)
+    late_asked = property(lambda self: self.asked(LATE) is not None)
+    late_probabilities = property(lambda self: held.probabilities if (held := self.asked(LATE)) else None)
+    late_read_as = property(lambda self: held.lines if (held := self.asked(LATE)) else ())
+    late_rows = property(lambda self: held.rows if (held := self.asked(LATE)) else ())
+    kinds = property(lambda self: self.listing == KINDS)
+    kinds_asked = property(lambda self: self.asked(KINDS) is not None)
+    kinds_probabilities = property(lambda self: held.probabilities if (held := self.asked(KINDS)) else None)
+    kinds_read_as = property(lambda self: held.lines if (held := self.asked(KINDS)) else ())
+    kinds_rows = property(lambda self: held.rows if (held := self.asked(KINDS)) else ())
+
+
+@dataclass(frozen=True)
+class Decided:
+    """One list the choice was asked on, and its decision. listing: STOCK, LATE or KINDS; choice: the decision over it
+    (closed.AnswerChoice: its kind, pick, mass, its mark and the facts the mark read); programs, rows, answers and
+    lines: its candidates in the choice's order, each one's rows as run, its answer's identity and its read-as line;
+    probabilities: the choice's answer over them (None where nothing ran). How its pick stands beside the lists built
+    before it, which decides whether it is the one served (serving): differs, another program than the stock list's
+    pick; fresh, a program no list built before it holds; another, another answer than the stock list's pick gives."""
+    listing: str
+    choice: AnswerChoice
+    programs: tuple[Program, ...]
+    rows: tuple[tuple[tuple, ...], ...]
+    answers: tuple[str, ...]
+    lines: tuple[str, ...]
+    probabilities: dict[str, float] | None
+    differs: bool = False
+    fresh: bool = False
+    another: bool = False
 
 
 def prepare(workbook: WorkbookPayload) -> Prepared:
@@ -253,12 +284,16 @@ class _Listing:
 
 def _listing(question: str, prepared: Prepared, tables: RequestTables, fused, in_view: str | None, decoded: Decoded, ran: dict) -> _Listing:
     """The list one reading builds of its decode: verified and scored. ran: each program's verification by its expected
-    answer type, shared by the lists of one question."""
+    answer type, shared by the lists of one question. A candidate's answer is its rows with their cells in the order
+    the answer gives them (execute.arranged), and candidates are one answer where those are the same rows: the top
+    group and the top group's figure run to the same rows and answer with them the other way round, so keyed by the
+    rows as run they were one answer and the choice's probabilities of the two added (0.50 for the year and 0.45 for
+    its count, served as decided: the review of 2026-12-25)."""
     catalog = prepared.catalog
     verified = verify(decoded.programs, tables, fused.expected, top=DECODE_K, ran=ran)
     listed = tuple(candidate for candidate in score_candidates(verified, fused, catalog, PRIOR) if candidate.rows)
     lines = tuple(read_as(candidate.verified.scored.program, catalog) for candidate in listed)
-    answers = tuple(answer_key(candidate.rows) for candidate in listed)
+    answers = tuple(answer_key(arranged(candidate.verified.scored.program, candidate.rows)) for candidate in listed)
     state = questions = None
     if listed:
         state, questions = choice_record(catalog, question, [(line, candidate.rows) for line, candidate in zip(lines, listed)], in_view,
@@ -398,49 +433,80 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
             count("decisions_late_choices", 1)
         if ask_kinds:
             count("decisions_kinds_choices", 1)
-    decision = _decision(stock, probabilities, reading.fields, catalog)
-    served, served_probabilities = stock, probabilities
-    late_decision = _decision(late, late_probabilities, late_reading.fields, catalog) if ask_late else None
-    if decision.kind == ANSWERED:
-        # both choices decided: the late answer where it is another answer, of a form the stock list does not hold,
-        # and the engine marks it the likelier of the two
-        if (late_decision is not None and late_decision.kind == ANSWERED and late.programs[late_decision.pick] not in stock.programs
-                and late.answers[late_decision.pick] != stock.answers[decision.pick] and late_decision.mark > decision.mark):
-            decision, served, served_probabilities = late_decision, late, late_probabilities
-    else:
-        stock_program = stock.programs[decision.pick] if decision.pick is not None else None
-        if late_decision is not None and late_decision.kind == ANSWERED:
-            # decided on the late list: its answer where it is another program than the stock pick, and no later list's
-            if late.programs[late_decision.pick] != stock_program:
-                decision, served, served_probabilities = late_decision, late, late_probabilities
-        elif ask_kinds:
-            kinds_decision = _decision(kinded, kinds_probabilities, late_reading.fields, catalog)
-            if kinds_decision.kind == ANSWERED and kinded.programs[kinds_decision.pick] not in {*stock.programs, *late.programs}:
-                decision, served, served_probabilities = kinds_decision, kinded, kinds_probabilities
-    listed, lines = served.listed, served.lines
-    chosen = listed[decision.pick] if decision.pick is not None else None
+    lists = [(STOCK, stock, probabilities, reading.fields)]
+    if ask_late:
+        lists.append((LATE, late, late_probabilities, late_reading.fields))
+    if ask_kinds:
+        lists.append((KINDS, kinded, kinds_probabilities, late_reading.fields))
+    decided = _decided(lists, {LATE: (stock,), KINDS: (stock, late)}, catalog)
+    held = decided[serving(decided)]
+    decision = held.choice
+    program = held.programs[decision.pick] if decision.pick is not None else None
     uncertain: tuple[str, ...] = ()
     if decision.kind == WARNED and decision.runner_up is not None:
         # a warned answer is the stock list's: its coordinates as the stock reading scores them (no kind's among them)
-        theirs = set(coordinates(listed[decision.runner_up].verified.scored.program))
-        uncertain = tuple(name for name in read_names(chosen.verified.scored.program, fused.reading) if name not in theirs)
-    return Answer(decision.kind, chosen.verified.scored.program if chosen else None, chosen.rows if chosen else (),
-                  lines[decision.pick] if chosen else "", decision.mass, uncertain, lines,
-                  tuple(candidate.rows for candidate in listed), served.answers, served_probabilities, tokens,
-                  served.programs, decision.pick, decision.runner_up,
-                  decision.alike is not None, decision.sure, decision.mark, served is late and late is not stock,
-                  ask_late, late_probabilities if ask_late else None, late.lines if ask_late else (),
-                  tuple(candidate.rows for candidate in late.listed) if ask_late else (),
-                  served is kinded and kinded is not late, ask_kinds, kinds_probabilities if ask_kinds else None,
-                  kinded.lines if ask_kinds else (), tuple(candidate.rows for candidate in kinded.listed) if ask_kinds else ())
+        theirs = set(coordinates(held.programs[decision.runner_up]))
+        uncertain = tuple(name for name in read_names(program, fused.reading) if name not in theirs)
+    return Answer(decision.kind, program, held.rows[decision.pick] if program is not None else (),
+                  held.lines[decision.pick] if program is not None else "", decision.mass, uncertain, held.lines,
+                  held.rows, held.answers, held.probabilities, tokens, held.programs, decision.pick, decision.runner_up,
+                  decision.alike is not None, decision.sure, decision.mark, held.listing, decided)
 
 
-def _decision(listing: _Listing, probabilities, reading_fields, catalog: Catalog):
-    """The choice's decision over one list (closed.choose_answer)."""
+def _decided(lists, before: dict, catalog: Catalog) -> tuple[Decided, ...]:
+    """Each list the choice was asked on with its decision, the stock list first. lists: (name, list, the choice's
+    probabilities over it, the fields of the reading call it was read by); before: the lists built before a later one,
+    asked or not, whose programs its pick is fresh beside."""
+    out: list[Decided] = []
+    for name, listing, probabilities, reading_fields in lists:
+        stock = out[0] if out else None
+        stock_pick = stock.choice.pick if stock is not None else None
+        stock_answer = stock.answers[stock_pick] if stock_pick is not None else None
+        choice = _decision(listing, probabilities, reading_fields, catalog, later=stock is not None, stock_answer=stock_answer)
+        differs = fresh = another = False
+        if stock is not None and choice.pick is not None:
+            program = listing.programs[choice.pick]
+            differs = stock_pick is None or program != stock.programs[stock_pick]
+            fresh = not any(program in earlier.programs for earlier in before[name])
+            another = listing.answers[choice.pick] != stock_answer     # what the mark read of it (mark.py overrules)
+        out.append(Decided(name, choice, listing.programs, tuple(candidate.rows for candidate in listing.listed), listing.answers,
+                           listing.lines, probabilities, differs, fresh, another))
+    return tuple(out)
+
+
+def serving(decided) -> int:
+    """The place in ``decided`` (each list asked, the stock list first) of the list whose answer is served. The stock
+    list's, unless a later list's choice decides (ANSWERED) where that helps: where the stock choice decided too, the
+    late answer if it is another answer, of a program the stock list does not hold, and its mark is the higher; where
+    the stock choice did not decide, the late answer if it is another program than the stock pick, and, the late
+    choice not deciding either, the kinds answer if it is a program neither earlier list holds. It reads each list's
+    kind, mark, differs, fresh and another alone, so the mark's fit weighs a candidate formula by this very rule
+    (training/marks/fit.py)."""
+    stock = decided[0].choice
+    at = {held.listing: place for place, held in enumerate(decided)}
+    late = decided[at[LATE]] if LATE in at else None
+    kinds = decided[at[KINDS]] if KINDS in at else None
+    if stock.kind == ANSWERED:
+        # both choices decided: the late answer where it is another answer, of a form the stock list does not hold,
+        # and the engine marks it the likelier of the two
+        if late is not None and late.choice.kind == ANSWERED and late.fresh and late.another and late.choice.mark > stock.mark:
+            return at[LATE]
+        return 0
+    if late is not None and late.choice.kind == ANSWERED:
+        # decided on the late list: its answer where it is another program than the stock pick, and no later list's
+        return at[LATE] if late.differs else 0
+    if kinds is not None and kinds.choice.kind == ANSWERED and kinds.fresh:
+        return at[KINDS]
+    return 0
+
+
+def _decision(listing: _Listing, probabilities, reading_fields, catalog: Catalog, later: bool = False, stock_answer: str | None = None):
+    """The choice's decision over one list (closed.choose_answer). later: a list asked after the stock list, whose
+    pick's answer stock_answer is (None where it picked nothing)."""
     worded = tuple(in_header_words(program, catalog) for program in listing.programs)
     # a reading that leaves out lines the sheet states as summaries rests on the group question's reading of them
     rests_on = tuple(stated_probability(program, catalog) for program in listing.programs)
-    return choose_answer(probabilities, listing.answers, worded, reading_fields, rests_on)
+    return choose_answer(probabilities, listing.answers, worded, reading_fields, rests_on, later, stock_answer)
 
 
-__all__ = ["ANSWERED", "DECODE_K", "ERRED", "WARNED", "Answer", "Prepared", "answer", "convert_target", "prepare", "prepare_catalog"]
+__all__ = ["ANSWERED", "DECODE_K", "ERRED", "KINDS", "LATE", "STOCK", "WARNED", "Answer", "Decided", "Prepared", "answer", "convert_target", "prepare", "prepare_catalog", "serving"]

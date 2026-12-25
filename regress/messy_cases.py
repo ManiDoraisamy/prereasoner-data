@@ -23,6 +23,7 @@ import hashlib
 from collections import defaultdict
 from dataclasses import dataclass
 
+from regress import answers
 from regress.messy_workbooks import workbook
 
 STUDIED = ("subscriptions", "keywords")
@@ -537,11 +538,11 @@ def grade(expected, response):
     rows = result.get("rows") or []
     if response.get("clarify") or response.get("error") or not result:
         return "asked", str(response.get("reason") or response.get("error") or "no answer")[:300]
-    cells = [[number(v) for v in row if number(v) is not None] for row in rows]
-    # a one-number answer is its one row's figure, the row's last number (a label or a year before it is not the
-    # answer); a listing of lines is not a count, however many lines it holds (owner, 2026-12-08: grade the answer
-    # itself)
-    figure = cells[0][-1] if len(rows) == 1 and cells[0] else None
+    # a one-number answer is the result's answer cell, as every grader reads one (regress/answers.py): the first column
+    # of numbers, the same in every row that holds one; a label before it is not the answer, and a listing of lines
+    # is not a count, however many lines it holds (owner, 2026-12-08: grade the answer itself). Until 2026-12-25 it was
+    # the one row's last number: 1234.5 with a count of 17 beside it was wrong for the key 1234.5 and right for 17.
+    figure = answers.number_of(answers.answer_cell(rows, answers.NUMBER))     # a number's tied rows hold the one figure: one value or none
     if kind == "scalar":
         golds = gold if isinstance(gold, (list, tuple)) else [gold]
         right = figure is not None and any(_close(figure, g) for g in golds)

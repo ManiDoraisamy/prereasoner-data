@@ -126,80 +126,129 @@ def _git(root, *args):
     subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
 
 
+class Gated:
+    """A temporary checkout (an engine file, a grader, an importer file) with a gate's runs beside it: the GATE sets of
+    ten questions each and a judge half of one, written by ``read`` as a run writes them, each stamped as it began."""
+
+    def __init__(self, folder):
+        import contextlib
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        self.root = Path(folder) / "repo"
+        for name, text in (("engine/rule.py", "RULE = 1\n"), ("regress/eval_sets.py", "GRADER = 1\n"),
+                           ("web/public/lib/workbook-import.js", "IMPORTER = 1\n"), ("regress/sets/sources.json", "{}\n")):
+            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / name).write_text(text, encoding="utf-8", newline="\n")
+        _git(self.root, "init", "-q")
+        _git(self.root, "add", ".")
+        _git(self.root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
+        self.work = Path(folder) / "work"
+        self.stack = contextlib.ExitStack()
+        manifest = [SimpleNamespace(id=str(at)) for at in range(10)]
+        for target, name, value in ((public, "WORK", self.work), (public, "PUBLIC", Path(folder) / "public"), (public, "GATES", Path(folder) / "gates"),
+                                    (public, "items_of", lambda name, limit, rows: (manifest, None)),
+                                    (public.eval_sets, "fresh_judge", lambda: [SimpleNamespace(id="j")])):
+            self.stack.enter_context(patch.object(target, name, value))
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.stack.close()
+
+    def read(self, run, rows=None, judge=None, stamp=None):
+        """A run's reads of every gate set and of the judge half; returns its judge read's progress file."""
+        rows = rows or [{"id": str(at), "kind": "answered", "engine": at != 9, "level": "likely_correct"} for at in range(10)]
+        judge = judge or [{"id": "j", "first": "answer", "final": "answer", "first_right": True, "final_right": True, "level": "likely_correct"}]
+        stamp = stamp or public.stamp_now(self.root)
+        for name in (*public.GATE, "judge"):
+            folder = self.work / run / name
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / ("progress.jsonl" if name == "judge" else "engine.jsonl")).write_text(
+                "".join(json.dumps(row) + "\n" for row in (judge if name == "judge" else rows)), encoding="utf-8")
+            (folder / public.STAMP).write_text(json.dumps(stamp), encoding="utf-8")
+        return str(self.work / run / "judge" / "progress.jsonl")
+
+    def gate(self, base="base", candidate="candidate", owner=None):
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            record = public.gate(base, candidate, (str(self.work / base / "judge" / "progress.jsonl"), str(self.work / candidate / "judge" / "progress.jsonl")), owner)
+        return record, public.GATES / f"{record['date']}-{candidate}.json"
+
+
+def _refused(step) -> str | None:
+    try:
+        step()
+    except SystemExit as refused:
+        return str(refused)
+    return None
+
+
 def test_keeping_changed_engine_files_needs_their_gate_record():
-    with tempfile.TemporaryDirectory() as folder:
-        root = Path(folder)
-        (root / "engine").mkdir()
-        (root / "engine" / "rule.py").write_text("RULE = 1\n", encoding="utf-8")
-        _git(root, "init", "-q")
-        _git(root, "add", ".")
-        _git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
-        base = public.engine_hash(root)
-        assert public.check_gate(None, root, base) == base     # a reference kept on these very files: nothing to judge
-        try:     # never kept on them: committed is no exemption
-            public.check_gate(None, root)
-            raise AssertionError("an engine no reference was kept on passed without a gate record")
-        except SystemExit:
-            pass
+    with tempfile.TemporaryDirectory() as folder, Gated(folder) as gated:
+        root = gated.root
+        kept = public.stamp_now(root)
+        assert public.check_gate(None, root, kept) == kept     # a reference kept on these very files: nothing to judge
+        assert _refused(lambda: public.check_gate(None, root)), "an engine no reference was kept on passed without a gate record"
+        gated.read("base")
         (root / "engine" / "rule.py").write_text("RULE = 2\n", encoding="utf-8")
-        sets = {name: held(0, 0, 3, 3) for name in (*public.GATE, "judge half")}
-        lost = {**sets, "judge half": held(0, 2, 3, 3)}
-        for record, refused in ((None, True), ({"engine_hash": "other", "verdict": "an accuracy gain", "sets": sets}, True),
-                                ({"engine_hash": public.engine_hash(root), "verdict": "not kept", "sets": sets}, True),
-                                # the owner's word keeps what the rule does not (2026-12-23); any other word does not, and its counts must still give its verdict
-                                ({"engine_hash": public.engine_hash(root), "verdict": "not kept", "sets": lost, "kept by": "the owner's word, 2026-12-23: Ship the batch"}, False),
-                                ({"engine_hash": public.engine_hash(root), "verdict": "not kept", "sets": lost, "kept by": "the session's own judgment"}, True),
-                                ({"engine_hash": public.engine_hash(root), "verdict": "not kept", "sets": sets, "kept by": "the owner's word, 2026-12-23: Ship the batch"}, True),
-                                ({"engine_hash": public.engine_hash(root), "verdict": "kept, no accuracy gain claimed"}, True),     # no counts
-                                ({"engine_hash": public.engine_hash(root), "verdict": "kept, no accuracy gain claimed", "sets": lost}, True),     # its counts lose
-                                ({"engine_hash": public.engine_hash(root), "verdict": "kept, no accuracy gain claimed", "sets": sets}, False)):
-            path = None
-            if record is not None:
-                path = root / "gate.json"
-                path.write_text(json.dumps(record), encoding="utf-8")
-            try:
-                public.check_gate(path, root, base)
-                assert not refused, record
-            except SystemExit:
-                assert refused, record
+        assert _refused(lambda: public.check_gate(None, root, kept)), "changed engine files were kept without a gate record"
+        lost = [{"id": "j", "first": "answer", "final": "answer", "first_right": False, "final_right": False, "level": "likely_wrong"}]
+        gated.read("candidate")
+        gated.read("loser", judge=lost)
+        record, path = gated.gate()
+        assert record["verdict"] == "kept, no accuracy gain claimed" and public.check_gate(path, root, kept) == public.stamp_now(root)
+        record, path = gated.gate(candidate="loser")
+        assert record["verdict"] == "not kept" and _refused(lambda: public.check_gate(path, root, kept)) == f"{path}: not kept"
+        # the owner's word keeps what the rule does not (2026-12-23); any other word does not
+        _record, path = gated.gate(candidate="loser", owner="Ship the batch")
+        assert public.check_gate(path, root, kept) == public.stamp_now(root)
+        held = json.loads(path.read_text(encoding="utf-8"))
+        path.write_text(json.dumps({**held, "kept by": "the session's own judgment"}), encoding="utf-8")
+        assert _refused(lambda: public.check_gate(path, root, kept)) == f"{path}: not kept"
+        # a record of another engine, and one whose counts give another verdict than its word
+        path.write_text(json.dumps({**held, "engine_hash": "other"}), encoding="utf-8")
+        assert "engine" in _refused(lambda: public.check_gate(path, root, kept))
+        path.write_text(json.dumps({**held, "verdict": "kept, no accuracy gain claimed"}), encoding="utf-8")
+        assert "do not give its verdict" in _refused(lambda: public.check_gate(path, root, kept))
+        path.write_text(json.dumps({key: value for key, value in held.items() if key != "sets"}), encoding="utf-8")
+        assert "every gate set" in _refused(lambda: public.check_gate(path, root, kept))
 
 
 def test_a_committed_change_is_gated_as_an_uncommitted_one_is():
     """The third outside review (2026-12-15): check_gate returned at once when the engine's files equal HEAD's, so a
-    change committed before its keep needed no gate record. A reference is kept on an engine hash: a committed change
-    is refused without the record measured on its files, and kept with it."""
-    with tempfile.TemporaryDirectory() as folder:
-        root = Path(folder)
-        (root / "engine").mkdir()
-        (root / "engine" / "rule.py").write_text("RULE = 1\n", encoding="utf-8")
-        _git(root, "init", "-q")
-        _git(root, "add", ".")
-        _git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
-        base = public.engine_hash(root)
+    change committed before its keep needed no gate record. A reference is kept on what it was measured with: a
+    committed change is refused without the record measured on its files, and kept with it."""
+    with tempfile.TemporaryDirectory() as folder, Gated(folder) as gated:
+        root = gated.root
+        kept = public.stamp_now(root)
+        gated.read("base")
         (root / "engine" / "rule.py").write_text("RULE = 2\n", encoding="utf-8")
         _git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "change")
-        try:
-            public.check_gate(None, root, base)
-            raise AssertionError("a committed change was kept without its gate record")
-        except SystemExit:
-            pass
-        sets = {name: held(0, 0, 3, 3) for name in (*public.GATE, "judge half")}
-        path = root / "gate.json"
-        path.write_text(json.dumps({"engine_hash": public.engine_hash(root), "verdict": "kept, no accuracy gain claimed", "sets": sets}), encoding="utf-8")
-        assert public.check_gate(path, root, base) == public.engine_hash(root)
+        assert _refused(lambda: public.check_gate(None, root, kept)), "a committed change was kept without its gate record"
+        gated.read("candidate")
+        _record, path = gated.gate()
+        assert public.check_gate(path, root, kept)["engine_hash"] == public.engine_hash(root)
 
 
-def test_a_kept_reference_names_the_engine_and_gate_it_was_kept_on():
-    """regress/run_dev_decisions.py keep_reference writes, beside the set, the engine hash and the gate record that kept
-    it (kept.json), which the next keep reads."""
+def test_a_kept_reference_names_what_it_was_kept_on_and_its_gate():
+    """regress/run_dev_decisions.py keep_reference writes, beside the set, what it was kept on (the engine's hash, the
+    measure and the settings: check_gate's return) and the gate record that kept it (kept.json), which the next keep
+    reads; a kept.json from before 2026-12-25 names the engine's hash alone, which is no measure: the next keep is
+    gated."""
     from regress import run_dev_decisions as dev
 
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
-        dev.keep_reference("messy", [{"id": "a", "label": "right"}], folder=root, on=("abc", root / "gate.json"))
-        assert dev.kept_on("messy", root) == "abc" and dev.kept_on("freshdev", root) is None
+        on = {"engine_hash": "abc", "measure": {"grader": "g"}, "settings": {"VECTORS": "v"}, "commit": "c", "dirty": False}
+        dev.keep_reference("messy", [{"id": "a", "label": "right"}], folder=root, on=(on, root / "gate.json"))
+        assert dev.kept_on("messy", root) == {key: on[key] for key in ("engine_hash", "measure", "settings")} and dev.kept_on("freshdev", root) is None
         held = json.loads((root / dev.KEPT_ON).read_text(encoding="utf-8"))
         assert held["messy"]["gate"].endswith("gate.json"), held
+        (root / dev.KEPT_ON).write_text(json.dumps({"messy": {"engine_hash": "abc", "gate": None}}), encoding="utf-8")
+        assert public.differing(dev.kept_on("messy", root), on) == ["no stamp of what was measured"]
 
 
 def _checkout(folder):
@@ -468,6 +517,9 @@ def test_a_record_file_that_differs_from_its_manifest_is_never_judged():
                 path = root / side / "judge" / "progress.jsonl"
                 path.write_text("".join(json.dumps(row) + "\n" for row in judge_rows(case, side)), encoding="utf-8")
                 judges.append(str(path))
+                for name in (*public.GATE, "judge"):     # each read stamped as it began, both sides on one measure
+                    (root / side / name / public.STAMP).write_text(json.dumps(
+                        {"engine_hash": f"engine of {side}", "measure": {"grader": "g"}, "settings": {"VECTORS": "v"}, "commit": "c", "dirty": False}), encoding="utf-8")
             try:
                 with contextlib.redirect_stdout(io.StringIO()):
                     record = public.gate("base", "candidate", tuple(judges))
@@ -509,7 +561,222 @@ def test_two_processes_of_one_pid_keep_their_own_spend():
         assert abs(first.total() - 0.40) < 1e-9 and abs(second.total() - 0.40) < 1e-9, (first.total(), second.total())
 
 
-TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_two_processes_of_one_pid_keep_their_own_spend,test_a_kept_reference_names_the_engine_and_gate_it_was_kept_on,
+def test_a_stamp_names_every_part_a_grade_depends_on():
+    """The measurement review of 2026-12-25 (F3, F5): the engine's hash covered engine/ alone, so a run's stamp could
+    not tell a grader, a loader, the importer, a set's files or a setting from another. A stamp names each part by its
+    files' hash and the settings by their values; a change to one moves that part and no other; a line ending does not."""
+    with tempfile.TemporaryDirectory() as folder, Gated(folder) as gated:
+        root = gated.root
+        before = public.stamp_now(root)
+        assert set(before["measure"]) == {"grader", "loaders", "importer", "set files"} and set(before["settings"]) >= {"VECTORS", "DECISIONS_MODEL", "QUERY_MODEL", "sqlite"}
+        assert public.differing(before, public.stamp_now(root)) == []
+        for name, part in (("regress/eval_sets.py", "grader"), ("web/public/lib/workbook-import.js", "importer"), ("regress/sets/sources.json", "set files"),
+                           ("engine/rule.py", "engine")):
+            held = (root / name).read_bytes()
+            (root / name).write_bytes(held + b"CHANGED = 1\n")
+            assert public.differing(before, public.stamp_now(root)) == [part], (name, public.differing(before, public.stamp_now(root)))
+            (root / name).write_bytes(held.replace(b"\n", b"\r\n") if part != "engine" else held)     # a Windows checkout's line endings
+            assert public.differing(before, public.stamp_now(root)) == [], name
+            (root / name).write_bytes(held)
+        other = {**before, "settings": {**before["settings"], "VECTORS": "bge-m3"}}
+        assert public.differing(before, other) == ["VECTORS"] and public.same_measure(before, other) == ["VECTORS"]
+        assert public.same_measure(before, {**before, "engine_hash": "another"}) == []
+        assert public.differing(before, {"engine_hash": before["engine_hash"], "commit": "c", "dirty": False}) == ["no stamp of what was measured"]
+
+
+def test_the_gate_refuses_two_sides_measured_otherwise():
+    """F3: the gate paired stored grades. A base graded before a grader's fix beside a candidate graded after it read 2
+    won, 1 lost where the engine's change was 0 won, 1 lost (DataBench's gate set, 2026-12-24). Two runs of the same
+    answers whose grades another grader gave are refused, by the part that differs; so is a side with no stamp of what
+    it was measured with, and a side whose own reads differ."""
+    with tempfile.TemporaryDirectory() as folder, Gated(folder) as gated:
+        root = gated.root
+        same = [{"id": str(at), "kind": "answered", "engine": at != 9, "level": "likely_correct"} for at in range(10)]
+        regraded = [{**row, "engine": True} for row in same]     # the same answers, question 9 graded right by another reader
+        gated.read("base", rows=same)
+        (root / "regress" / "eval_sets.py").write_text("GRADER = 2\n", encoding="utf-8")
+        gated.read("candidate", rows=regraded)
+        refused = _refused(gated.gate)
+        assert refused and "grader" in refused and "measured otherwise" in refused, refused
+        gated.read("base", rows=regraded)     # the base read again with the candidate's grader: judged, and nothing won
+        record, _path = gated.gate()
+        assert (record["wins"], record["losses"], record["verdict"]) == (0, 0, "kept, no accuracy gain claimed"), record
+        assert record["measure"] == public.measure(root) and record["settings"] == public.settings(), record
+        legacy = {"engine_hash": "old", "commit": "c", "dirty": False}     # a run from before the measure was stamped
+        gated.read("old", rows=regraded, stamp=legacy)
+        assert "no stamp of what was measured" in _refused(lambda: gated.gate(base="old"))
+        gated.read("mixed", rows=regraded)
+        (gated.work / "mixed" / public.GATE[0] / public.STAMP).write_text(json.dumps({**public.stamp_now(root), "engine_hash": "another"}), encoding="utf-8")
+        assert "measured otherwise than its other reads (engine)" in _refused(lambda: gated.gate(candidate="mixed"))
+
+
+def test_a_gate_record_is_counted_again_from_its_runs():
+    """F5: check_gate checked a record's verdict against the record's own counts, so a record edited by hand passed
+    (wins raised with the verdict that goes with them). A keep counts the sets again from the runs the record names;
+    a count that is not theirs, a run that is no longer the one judged, or a run that is not there, is refused."""
+    with tempfile.TemporaryDirectory() as folder, Gated(folder) as gated:
+        root = gated.root
+        kept = public.stamp_now(root)
+        gated.read("base")
+        (root / "engine" / "rule.py").write_text("RULE = 2\n", encoding="utf-8")
+        gated.read("candidate")
+        record, path = gated.gate()
+        assert public.check_gate(path, root, kept)["engine_hash"] == record["engine_hash"]
+        name = public.GATE[0]
+        raised = {**record, "sets": {**record["sets"], name: {**record["sets"][name], "wins": 9, "right": [9, 10]}}}
+        raised.update(public.gate_verdict(raised["sets"]))     # a record whose counts give its verdict: "an accuracy gain"
+        assert raised["verdict"] == "an accuracy gain"
+        path.write_text(json.dumps(raised), encoding="utf-8")
+        assert "not the ones its runs give" in _refused(lambda: public.check_gate(path, root, kept))
+        path.write_text(json.dumps(record), encoding="utf-8")
+        run = gated.work / "candidate" / name / "engine.jsonl"
+        rows = [json.loads(line) for line in run.read_text(encoding="utf-8").splitlines()]
+        run.write_text("".join(json.dumps({**row, "engine": True}) + "\n" for row in rows), encoding="utf-8")     # a grade moved after the gate
+        assert "not the ones its runs give" in _refused(lambda: public.check_gate(path, root, kept))
+        run.unlink()
+        assert "no records" in _refused(lambda: public.check_gate(path, root, kept))
+
+
+def test_a_change_to_a_grader_alone_is_kept_only_by_a_gate():
+    """F5: check_gate returned at once when the engine's hash was unchanged, so a change under regress/ rewrote the dev
+    reference with --keep and no gate (7126487b moved DataBench's grades so). The reference is kept on the whole
+    measure: a changed grader, importer or setting needs the gate's record on these files, whose base is the engine the
+    reference was kept on."""
+    with tempfile.TemporaryDirectory() as folder, Gated(folder) as gated:
+        root = gated.root
+        kept = public.stamp_now(root)
+        (root / "regress" / "eval_sets.py").write_text("GRADER = 2\n", encoding="utf-8")
+        refused = _refused(lambda: public.check_gate(None, root, kept))
+        assert refused and "grader" in refused and "--gate" in refused, refused
+        gated.read("base")
+        gated.read("candidate")     # both read with the new grader, on the kept engine: nothing won or lost
+        _record, path = gated.gate()
+        assert public.check_gate(path, root, kept)["measure"]["grader"] != kept["measure"]["grader"]
+        # a base that is another engine than the one the reference was kept on is no base for this keep
+        gated.read("elsewhere", stamp={**public.stamp_now(root), "engine_hash": "another engine"})
+        _record, path = gated.gate(base="elsewhere")
+        assert "base is not the engine the reference was kept on" in _refused(lambda: public.check_gate(path, root, kept))
+
+
+def test_the_gate_reports_the_answers_a_change_adds():
+    """Class 5, M1: of 1,164 dev answers served unmarked on 2026-12-25, the 24 the engine added since launch were wrong
+    6 times and the 1,140 before them 38 times; the total moved from 3.4% to 3.8% and said nothing of it. The record
+    holds, beside the total, the answers the candidate gives unmarked that the base did not and how many are wrong,
+    and the same of its other unmarked answers; the verdict is the rule's as before."""
+    with tempfile.TemporaryDirectory() as folder, Gated(folder) as gated:
+        base = [{"id": str(at), "kind": "warned" if at < 4 else "answered", "engine": at != 9, "level": "likely_wrong" if at < 4 else "likely_correct"} for at in range(10)]
+        candidate = [{"id": str(at), "kind": "answered", "engine": at not in (0, 9), "level": "likely_correct"} for at in range(10)]
+        gated.read("base", rows=base)
+        gated.read("candidate", rows=candidate)
+        record, _path = gated.gate()
+        name = public.GATE[0]
+        assert record["sets"][name]["added"] == [4, 1] and record["sets"][name]["unmarked"] == [6, 10], record["sets"][name]
+        assert record["added"] == {"answers": 12, "unmarked wrong": 3, "share": 0.25}, record["added"]
+        assert record["the candidate's other unmarked answers"] == {"answers": 19, "unmarked wrong": 3, "share": round(3 / 19, 4)}, record
+        assert record["unmarked wrong"] == [3, 6] and record["verdict"] == "not kept", record
+
+
+def test_each_engine_judged_against_a_base_is_a_look():
+    """F6: on the night of 2026-12-23 the never-read sets were read four times while one batch was reshaped, and the
+    last read's verdict was written as if it were the first. The record counts the engines judged against its base,
+    its own counted: a second judging of the same engine is no new look, another engine is."""
+    with tempfile.TemporaryDirectory() as folder, Gated(folder) as gated:
+        root = gated.root
+        gated.read("base")
+        seen = []
+        for at, run in enumerate(("first", "second", "third")):
+            (root / "engine" / "rule.py").write_text(f"RULE = {at + 2}\n", encoding="utf-8")
+            gated.read(run)
+            seen.append(gated.gate(candidate=run)[0]["looks"])
+        assert seen == [1, 2, 3] and gated.gate(candidate="second")[0]["looks"] == 3, seen
+        held = [json.loads(line) for line in (public.GATES / public.LOOKS).read_text(encoding="utf-8").splitlines()]
+        assert len(held) == 3 and len({row["engine_hash"] for row in held}) == 3 and {row["base_engine_hash"] for row in held} == {held[0]["base_engine_hash"]}, held
+
+
+def test_a_runs_stamp_is_kept_with_its_records():
+    """F5: keep packed a run's records alone, so a committed run named nothing it was measured with and a gate judged
+    from a clone hashed the clone. The stamp is kept beside the records and read from there."""
+    import contextlib
+    import io
+
+    with tempfile.TemporaryDirectory() as folder, Gated(folder) as gated:
+        gated.read("candidate")
+        name = public.GATE[0]
+        with contextlib.redirect_stdout(io.StringIO()):
+            public.keep("candidate")
+        kept = public.PUBLIC / "records" / "candidate" / name
+        assert (kept / "engine.jsonl.gz").exists() and json.loads((kept / public.STAMP).read_text(encoding="utf-8")) == public.stamp_now(gated.root)
+        (gated.work / "candidate" / name / public.STAMP).unlink()
+        assert public.set_stamp("candidate", name) == public.stamp_now(gated.root)
+
+
+def test_one_reader_says_which_cells_of_a_result_are_its_answer():
+    """The measurement review of 2026-12-25 (F4): each grader read the answer by a rule of its own. One reader
+    (regress/answers.py): a number key is answered by the first column of numbers, a text key by the first column of
+    text, any other by the first column; a cell is a number only where the whole cell is one; a key of one value is
+    answered by one value."""
+    from regress.answers import FIRST, NUMBER, TEXT, answer_cell, answer_cells, answer_choices, kind_of, number_of
+
+    assert number_of("1,234.5") == 1234.5 and number_of("$12") == 12 and number_of("25%") == 25 and number_of("(5)") == -5
+    assert all(number_of(cell) is None for cell in ("Route 66", "B2", "S1", "", None, True, "1,200 USD"))
+    # a number: never cut out of a label; the figure beside a name; the answer first where two numbers stand
+    assert answer_cell([["Route 66"]], NUMBER) is None and answer_cell([["B2", 16]], NUMBER) == 16
+    assert answer_cell([["Andre Drummond", 1247]], NUMBER) == 1247 and answer_cell([[1234.5, 17]], NUMBER) == 1234.5
+    assert answer_cell([[2019, 5321]], NUMBER) == 2019 and answer_cell([[999.0, 17]], NUMBER) == 999.0
+    # a text: the name beside its figure, whichever stands first; one value from several rows only where they agree
+    assert answer_cell([[5, "Adair"]], TEXT) == "Adair" and answer_cell([["Adair", 5]], TEXT) == "Adair"
+    assert answer_cell([["Adair"], ["Boone"], ["Clay"]], TEXT) is None and answer_cell([[5], [9], [11]], NUMBER) is None
+    assert answer_cell([["Adair", 3], ["adair ", 4]], TEXT) == "Adair" and answer_cell([[7.0], ["7"]], NUMBER) == 7.0
+    assert answer_cell([[5]], TEXT) is None and answer_cell([], NUMBER) is None and answer_cell([[None, ""]], FIRST) is None
+    # the tied lines of a rank are each an answer; rows with their own figures, or with nothing beside them, are a listing
+    pokemon = [["Shuckle", 5.0], ["Munchlax", 5.0], ["Pyukumuku", 5.0]]
+    assert answer_choices(pokemon, TEXT) == ["Shuckle", "Munchlax", "Pyukumuku"] and answer_cell(pokemon, TEXT) is None and answer_cell(pokemon, NUMBER) == 5.0
+    assert answer_choices([["Shuckle", 5.0], ["Munchlax", 6.0]], TEXT) == [] and answer_choices([["Adair"], ["Boone"]], TEXT) == []
+    assert answer_choices([["Shuckle", 5.0], [None, 5.0]], TEXT) == ["Shuckle"] and answer_choices([["Adair", 3]], TEXT) == ["Adair"]
+    # any other key: the first column, whatever it holds
+    assert answer_cell([["FY 2023", 512]], FIRST) == "FY 2023" and answer_cell([[2020, 3]], FIRST) == 2020
+    # several values: every row's answer cell, or one row's cells of the key's kind
+    assert answer_cells([["B2"], ["S1"]], NUMBER) == [] and answer_cells([["B2", 7], ["S1", 4]], NUMBER) == [7, 4]
+    assert answer_cells([["Ann", 1247, 2019], ["Bob", 1232, 2018]], NUMBER) == [1247, 1232]
+    assert answer_cells([["Ann", 1247, 2019], ["Bob", 1232, 2018]], TEXT) == ["Ann", "Bob"]
+    assert answer_cells([["canada", 12.3, 4.5]], NUMBER, items=2) == [12.3, 4.5] and answer_cells([["a", "b", 3]], TEXT, items=2) == ["a", "b"]
+    assert answer_cells([["x", None], [None, None], ["y", 2]], TEXT) == ["x", "y"]
+    assert kind_of(["2", 1]) == NUMBER and kind_of(["a", "b"]) == TEXT and kind_of(["a", 1]) == FIRST
+
+
+def test_the_graders_read_the_answer_through_the_one_reader():
+    """F4's three verdicts that were wrong on 2026-12-25, each with its contrast: DataBench read "Route 66" as 66 and
+    the labels "B2", "S1" as 2 and 1; messy read 1234.5 with a count of 17 beside it as 17."""
+    import importlib.util
+    if importlib.util.find_spec("pandas") is None:
+        print("SKIP: the graders need pandas")
+        return
+    from regress.eval_sets import databench_grader, fresh_grade, hitab_grader
+    from regress.messy_cases import grade
+
+    assert not databench_grader("number", "66")([["Route 66"]]) and databench_grader("number", "66")([["Route", 66]])
+    assert not databench_grader("list[number]", "[2, 1]")([["B2"], ["S1"]]) and databench_grader("list[number]", "[2, 1]")([["B2", 2], ["S1", 1]])
+    assert grade(("scalar", 1234.5), {"result": {"rows": [[1234.5, 17]]}})[0] == "right"
+    assert grade(("scalar", 17), {"result": {"rows": [[999.0, 17]]}})[0] == "wrong" and grade(("scalar", 17), {"result": {"rows": [["Ann", 17]]}})[0] == "right"
+    # the same answer, the same verdict on every set
+    for rows, right in (([["Andre Drummond", 1247]], True), ([[5], [9], [11]], False), ([["Route 1247"]], False)):
+        gold = 5 if rows[0][0] == 5 else 1247
+        assert databench_grader("number", str(gold))(rows) == right, rows
+        assert fresh_grade(rows, "number", gold) == right, rows
+        assert hitab_grader([gold])(rows) == right, rows
+        assert (grade(("scalar", gold), {"result": {"rows": rows}})[0] == "right") == right, rows
+    assert not databench_grader("category", "Adair")([["Adair"], ["Boone"], ["Clay"]]) and databench_grader("category", "Adair")([["Adair", 3]])
+    # DataBench dev 051_Pokemon/9, "Which Pokémon has the lowest speed stat?": three tie at 5 and the key names the first
+    tied = [["Shuckle", 5.0], ["Munchlax", 5.0], ["Pyukumuku", 5.0]]
+    for official in (True, False):
+        assert databench_grader("category", "Munchlax", official=official)(tied) and not databench_grader("category", "Pikachu", official=official)(tied)
+        assert not databench_grader("category", "Shuckle", official=official)([["Shuckle", 5.0], ["Munchlax", 6.0]])
+    assert fresh_grade(tied, "name", "Pyukumuku") and not fresh_grade([["Shuckle", 5.0], ["Munchlax", 6.0]], "name", "Shuckle")
+    assert fresh_grade([[5, "Adair"]], "name", "Adair") and not fresh_grade([["Adair"], ["Boone"]], "name", "Adair")
+    assert hitab_grader([12.3])([["canada", 12.3]]) and hitab_grader([12.3, 4.5])([["canada", 12.3, 4.5]])
+
+
+TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_two_processes_of_one_pid_keep_their_own_spend, test_a_kept_reference_names_what_it_was_kept_on_and_its_gate,
          test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins, test_unmarked_wrong_answers_are_weighed_as_a_share_of_the_answered, test_an_error_is_no_answer_the_rate_can_weigh,
          test_a_level_change_is_kept_without_claiming_a_gain, test_an_accuracy_gain_needs_the_sign_test, test_a_set_not_read_whole_keeps_nothing,
          test_the_judge_half_is_counted_from_two_reads, test_a_judge_read_holding_a_served_error_is_not_judged,
@@ -518,7 +785,12 @@ TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_two_pro
          test_the_gate_stamp_tracks_the_runtime_copy_of_a_committed_head, test_a_resumed_frozen_read_reads_a_refused_workbook_again,
          test_a_run_is_stamped_as_it_begins_and_refused_if_the_engine_changes, test_a_model_alone_reads_each_question_on_its_own_payload,
          test_a_teacher_answers_each_closed_question_with_its_option_and_is_replayed,
-         test_a_record_file_that_differs_from_its_manifest_is_never_judged]
+         test_a_record_file_that_differs_from_its_manifest_is_never_judged,
+         test_a_stamp_names_every_part_a_grade_depends_on, test_the_gate_refuses_two_sides_measured_otherwise,
+         test_a_gate_record_is_counted_again_from_its_runs, test_a_change_to_a_grader_alone_is_kept_only_by_a_gate,
+         test_the_gate_reports_the_answers_a_change_adds, test_each_engine_judged_against_a_base_is_a_look,
+         test_a_runs_stamp_is_kept_with_its_records, test_one_reader_says_which_cells_of_a_result_are_its_answer,
+         test_the_graders_read_the_answer_through_the_one_reader]
 
 
 
@@ -528,9 +800,9 @@ def main():
     for test in TESTS:
         try:
             test()
-        except AssertionError as exc:
+        except Exception as exc:     # an error is a failure of its test, and the tests after it still run
             failed += 1
-            print(f"FAIL {test.__name__}: {exc}")
+            print(f"FAIL {test.__name__}: {type(exc).__name__}: {exc}")
     print(f"keep gate: {len(TESTS) - failed} passed, {failed} failed")
     return 1 if failed else 0
 

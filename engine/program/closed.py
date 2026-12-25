@@ -2273,7 +2273,9 @@ class AnswerChoice:
     answer's probability, summed over the candidates returning it; mark: the fitted formula's probability that it is
     right (engine/program/mark.py); alike: the listing of another answer that reads word for word like a reading of this
     one (in the sheet's header words), or None; sure: an answered answer the formula holds very likely correct (from its
-    cut ``sure``; below it, likely correct)."""
+    cut ``sure``; below it, likely correct); facts: what the formula read of it, each fact by its name
+    (mark.mark_features), which the evaluation's records keep and the formula is fitted on, so a fit reads what serving
+    read and rebuilds none of it."""
     kind: str
     pick: int | None
     runner_up: int | None
@@ -2282,6 +2284,7 @@ class AnswerChoice:
     alike: int | None = None
     sure: bool = False
     mark: float | None = None
+    facts: Mapping[str, float] | None = None
 
 
 def answer_masses(probabilities: Mapping[str, float] | None, answers: Sequence[str]) -> tuple[dict[str, float], dict[str, int]]:
@@ -2297,7 +2300,8 @@ def answer_masses(probabilities: Mapping[str, float] | None, answers: Sequence[s
 
 
 def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[str], lines: Sequence[str] = (),
-                  reading: Mapping[str, Mapping[str, float]] | None = None, rests_on: Sequence[float] = ()) -> AnswerChoice:
+                  reading: Mapping[str, Mapping[str, float]] | None = None, rests_on: Sequence[float] = (),
+                  later: bool = False, stock_answer: str | None = None) -> AnswerChoice:
     """Per answer, not per candidate: the API spreads its probability over readings that return the same answer (a right
     answer at ranks 0, 5, 9 and 12 read 0.33, 0.28 and 0.13 on three of them), so a candidate's probability is summed over
     the listed candidates whose answer (answers[i], answer_key) is the same (answer_masses). The likeliest answer, ties to
@@ -2312,7 +2316,10 @@ def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[s
     which it means; the served reading names its column by the sheet's letter ("Amount [C]"). rests_on: per listed
     candidate, the probability of the sheet's reading it rests on (index.stated_probability: a figure leaving out lines
     the loading's group question read as summaries), 1.0 where none is given; a candidate's probability is the choice's
-    times it, so a near-even reading of the sheet lowers the answer's mass and its mark, and may serve its twin."""
+    times it, so a near-even reading of the sheet lowers the answer's mass and its mark, and may serve its twin.
+    later: the list is one asked after the stock list (engine/program/answer.py), and stock_answer the answer the stock
+    list's pick gives (None where it picked nothing): the mark reads whether this pick overrules that one, a second
+    look that disagrees with the first (mark.py ``overrules``)."""
     from engine.program.mark import mark_features, mark_formula
     probabilities = {key: p * (rests_on[int(key[1:])] if key != NONE and int(key[1:]) < len(rests_on) else 1.0)
                      for key, p in (probabilities or {}).items()}
@@ -2327,19 +2334,25 @@ def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[s
     worded = {line for answer, line in offered if answer == best}
     alike = next((at for at, (answer, line) in enumerate(offered) if answer != best and line in worded), None)
     formula = mark_formula()
-    mark = formula.probability(mark_features(reading, probabilities, mass[best], mass[ranked[1]] if len(ranked) > 1 else 0.0))
-    if mark < formula.erred:
-        kind = ERRED
-    elif alike is not None or mark < formula.flag:
-        kind = WARNED
-    else:
-        kind = ANSWERED
+    facts = mark_features(reading, probabilities, mass[best], mass[ranked[1]] if len(ranked) > 1 else 0.0, overrules=later and best != stock_answer)
+    mark = formula.probability(facts)
+    kind = marked_kind(formula, mark, alike is not None)
     served = min((key for key in probabilities if key != NONE and answers[int(key[1:])] == best), key=lambda key: (-probabilities[key], int(key[1:])))
     other = alike if alike is not None else runner_up
-    return AnswerChoice(kind, int(served[1:]), other, mass[best], none, alike, kind == ANSWERED and mark >= formula.sure, mark)
+    return AnswerChoice(kind, int(served[1:]), other, mass[best], none, alike, kind == ANSWERED and mark >= formula.sure, mark, facts)
+
+
+def marked_kind(formula, mark: float, alike: bool) -> str:
+    """The kind an answer of this mark is served as under ``formula``'s cuts: very likely wrong (ERRED) below ``erred``,
+    likely wrong (WARNED) below ``flag`` or where another answer's reading reads word for word like it (``alike``),
+    else ANSWERED. One rule for serving and for the formula's fit (training/marks/fit.py), which reads a candidate's
+    marks through it."""
+    if mark < formula.erred:
+        return ERRED
+    return WARNED if alike or mark < formula.flag else ANSWERED
 
 
 __all__ = ["ORDER_QUESTION", "order_record", "order_scores", "tie_record", "kinds_record", "kinds_scores", "compared_record", "COMPARED", "weekday_record", "part_record", "ANSWERED", "CHOOSE_K", "ERRED", "W", "WARNED",
-           "AnswerChoice", "ReadingRecord", "answer_key", "answer_masses",
+           "AnswerChoice", "ReadingRecord", "answer_key", "answer_masses", "marked_kind",
            "choice_record", "choose_answer", "convert_choice", "convert_record", "fused_reading", "reading_record", "said_record", "sheet_state",
            "value_set_question", "value_set_scores", "scale_record", "table_scales", "group_records", "group_values"]
