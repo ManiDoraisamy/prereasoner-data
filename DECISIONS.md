@@ -75,11 +75,13 @@ Measured in that file's entry on the answer reader, of the same date (the one ab
 `answer_readings`, and DataBench's is `databench_answers`.
 
 **Not decided here, the owner's.** Whether the candidate formula is promoted, and whether it is first judged on the
-never-read sets (a gate run of this branch reads the formula in place and says nothing of the candidate; judging it is
-a second read of the same recorded calls under the candidate's data folder, totals only, and both reads are one look);
-where "likely correct" begins (the fit holds the references' count of each mark, and reports what other cuts come
-to); whether the added answers' own rate should decide a gate; and the exact-decimal arithmetic for the candidates,
-which would change the choice's request bodies and needs every choice call asked again.
+never-read sets (a gate run of this branch reads the formula in place and says nothing of the candidate; judging it is a
+second read of the same recorded calls under the candidate's data folder, totals only; the formula is part of the
+engine's hash, so that read is another engine to the gate's ledger, a second look at the never-read sets against one
+base, or the first against this branch once it is the base); where "likely correct" begins (the fit holds the
+references' count of each mark, and reports what other cuts come to); whether the added answers' own rate should decide
+a gate; and the exact-decimal arithmetic for the candidates, which would change the choice's request bodies and needs
+every choice call asked again.
 
 ## A question about the sheets themselves is told what they hold (2026-12-25)
 

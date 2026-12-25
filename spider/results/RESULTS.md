@@ -136,12 +136,15 @@ but warned): from 0.688, 1,164, 46, 57; from 0.80, 1,128, 40, 86; from 0.85, 1,1
 
 What the candidate's figures rest on, which the entry below did not say: `overrules` was chosen among six facts on the
 same 1,342 dev answers it is then scored on. The ten folds keep a workbook out of its own fit; they do not keep it out
-of the choice of the fact, nor of the unit the fact is fitted at. The difference it shows on the answers it is meant
-for is 3 wrong of 12 unmarked later-list answers against 6 of 18, and the table above shows what one regraded answer
-does to counts of that size. It has been judged on no question that did not choose it. A gate run of this branch
-reads the formula in place (57 facts) and says nothing of the candidate; judging the candidate on the never-read sets
-is a second read of the same recorded calls under the candidate's data folder, totals only, and both reads are one
-look in `looks.jsonl`. That is the owner's decision.
+of the choice of the fact, nor of the unit the fact is fitted at. The difference it shows on the answers it is meant for
+is 3 wrong of 12 unmarked later-list answers against 6 of 18, and the table above shows what one regraded answer does to
+counts of that size. It has been judged on no question that did not choose it. A gate run of this branch reads the
+formula in place (57 facts) and says nothing of the candidate; judging the candidate on the never-read sets is a second
+read of the same recorded calls under the candidate's data folder, totals only. To the gate's ledger it is another
+engine (`looks.jsonl` counts the engines judged against a base, and the formula is part of the engine's hash: 6f2449a1
+with the formula in place, 7de7c856 under the candidate), so the two reads against one base are two looks at the
+never-read sets; judged against this branch once it is the base, the candidate's is the first. The review that asked for
+this paragraph called the two reads one look; the ledger's code does not. That is the owner's decision.
 
 **Limits that stay.** The number is the sheet's, a float: an integer of more than fifteen digits keeps a float's digits,
 so WikiTableQuestions' exact comparison of such a key fails. "USD 5.00", "21 °C" and "5,5" are text to the sheet and so
