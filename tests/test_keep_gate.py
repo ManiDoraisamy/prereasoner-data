@@ -569,6 +569,12 @@ def test_a_stamp_names_every_part_a_grade_depends_on():
         root = gated.root
         before = public.stamp_now(root)
         assert set(before["measure"]) == {"grader", "loaders", "importer", "set files"} and set(before["settings"]) >= {"VECTORS", "DECISIONS_MODEL", "QUERY_MODEL", "sqlite"}
+        # the interpreter and the packages a figure is read and computed with (the review of bf5aed31: one side read on
+        # Python 3.14 and one on production's 3.11 were not told apart)
+        import sys
+        assert before["settings"]["python"] == f"{sys.version_info.major}.{sys.version_info.minor}" and "numpy" in before["settings"], before["settings"]
+        elsewhere = {**before, "settings": {**before["settings"], "python": "3.11" if before["settings"]["python"] != "3.11" else "3.14"}}
+        assert public.same_measure(before, elsewhere) == ["python"], public.same_measure(before, elsewhere)
         assert public.differing(before, public.stamp_now(root)) == []
         for name, part in (("regress/eval_sets.py", "grader"), ("web/public/lib/workbook-import.js", "importer"), ("regress/sets/sources.json", "set files"),
                            ("engine/rule.py", "engine")):
@@ -608,6 +614,38 @@ def test_the_gate_refuses_two_sides_measured_otherwise():
         gated.read("mixed", rows=regraded)
         (gated.work / "mixed" / public.GATE[0] / public.STAMP).write_text(json.dumps({**public.stamp_now(root), "engine_hash": "another"}), encoding="utf-8")
         assert "measured otherwise than its other reads (engine)" in _refused(lambda: gated.gate(candidate="mixed"))
+
+
+def test_a_gate_says_whether_its_sides_read_numbers_alike():
+    """The graders take a cell for a number as the sheet's own reader reads one (regress/answers.py), and that reader
+    is the engine's: a candidate that changes it is graded by another reading than its base, and a win or a loss may
+    be the reading's and not the answer's (the F3 of the measurement review, by another door). The reader's files are
+    the engine's, so the gate cannot ask that they be the same; its record says whether they are."""
+    with tempfile.TemporaryDirectory() as folder, Gated(folder) as gated:
+        root = gated.root
+        reader = root / "engine" / "sheet" / "values.py"
+        reader.parent.mkdir(parents=True)
+        reader.write_text("NUMBER = 1\n", encoding="utf-8", newline="\n")
+        assert set(public.NUMBER_READING) == {"engine/sheet/grid.py", "engine/sheet/values.py"}
+        gated.read("base")
+        (root / "engine" / "rule.py").write_text("RULE = 2\n", encoding="utf-8")     # another engine, the same reader
+        gated.read("candidate")
+        record, _path = gated.gate()
+        assert record[public.NUMBERS_READ] == "alike on both sides", record[public.NUMBERS_READ]
+        reader.write_text("NUMBER = 2\n", encoding="utf-8", newline="\n")     # an engine that reads a number otherwise
+        gated.read("reads")
+        record, _path = gated.gate(candidate="reads")
+        assert record[public.NUMBERS_READ].startswith("otherwise on each side") and record["verdict"] == "kept, no accuracy gain claimed", record
+        reader.write_bytes(b"NUMBER = 2\r\n")     # a Windows checkout's line endings are the same reader
+        assert public.stamp_now(root)[public.NUMBERS_READ] == public.set_stamp("reads", public.GATE[0])[public.NUMBERS_READ]
+
+        def unnamed():     # a stamp that does not name the reading: nothing is said of what it cannot know
+            return {name: value for name, value in public.stamp_now(root).items() if name != public.NUMBERS_READ}
+        gated.read("early", stamp=unnamed())
+        (root / "engine" / "rule.py").write_text("RULE = 3\n", encoding="utf-8")
+        gated.read("later", stamp=unnamed())
+        record, _path = gated.gate(base="early", candidate="later")
+        assert record[public.NUMBERS_READ].startswith("not known"), record[public.NUMBERS_READ]
 
 
 def test_a_gate_record_is_counted_again_from_its_runs():
@@ -710,38 +748,59 @@ def test_a_runs_stamp_is_kept_with_its_records():
         assert public.set_stamp("candidate", name) == public.stamp_now(gated.root)
 
 
+def _one(rows, kind):
+    """The one value a result answers a key with (regress/answers.py answer_choices), or None where it answers with
+    none or with several."""
+    from regress.answers import answer_choices
+    choices = answer_choices(rows, kind)
+    return choices[0] if len(choices) == 1 else None
+
+
+def _several(rows, kind, items=None):
+    """A result's answer to a key of several values, its first reading (regress/answers.py answer_readings)."""
+    from regress.answers import answer_readings
+    return next(iter(answer_readings(rows, kind, items)), [])
+
+
 def test_one_reader_says_which_cells_of_a_result_are_its_answer():
     """The measurement review of 2026-12-25 (F4): each grader read the answer by a rule of its own. One reader
     (regress/answers.py): a number key is answered by the first column of numbers, a text key by the first column of
     text, any other by the first column; a cell is a number only where the whole cell is one; a key of one value is
     answered by one value."""
-    from regress.answers import FIRST, NUMBER, TEXT, answer_cell, answer_cells, answer_choices, kind_of, number_of
+    from regress.answers import FIRST, NUMBER, TEXT, answer_choices, kind_of, number_of, numbers_of
 
-    assert number_of("1,234.5") == 1234.5 and number_of("$12") == 12 and number_of("25%") == 25 and number_of("(5)") == -5
-    assert all(number_of(cell) is None for cell in ("Route 66", "B2", "S1", "", None, True, "1,200 USD"))
+    assert number_of("1,234.5") == 1234.5 and number_of("$12") == 12 and number_of("(5)") == -5
+    assert number_of("25%") == 0.25 and numbers_of("25%") == (0.25, 25.0) and numbers_of("7") == (7.0,) and numbers_of("B2") == ()
+    assert all(number_of(cell) is None for cell in ("Route 66", "B2", "S1", "", None, True, "1,200 USD", "1e999"))
     # a number: never cut out of a label; the figure beside a name; the answer first where two numbers stand
-    assert answer_cell([["Route 66"]], NUMBER) is None and answer_cell([["B2", 16]], NUMBER) == 16
-    assert answer_cell([["Andre Drummond", 1247]], NUMBER) == 1247 and answer_cell([[1234.5, 17]], NUMBER) == 1234.5
-    assert answer_cell([[2019, 5321]], NUMBER) == 2019 and answer_cell([[999.0, 17]], NUMBER) == 999.0
+    assert _one([["Route 66"]], NUMBER) is None and _one([["B2", 16]], NUMBER) == 16
+    assert _one([["Andre Drummond", 1247]], NUMBER) == 1247 and _one([[1234.5, 17]], NUMBER) == 1234.5
+    assert _one([[2019, 5321]], NUMBER) == 2019 and _one([[999.0, 17]], NUMBER) == 999.0
     # a text: the name beside its figure, whichever stands first; one value from several rows only where they agree
-    assert answer_cell([[5, "Adair"]], TEXT) == "Adair" and answer_cell([["Adair", 5]], TEXT) == "Adair"
-    assert answer_cell([["Adair"], ["Boone"], ["Clay"]], TEXT) is None and answer_cell([[5], [9], [11]], NUMBER) is None
-    assert answer_cell([["Adair", 3], ["adair ", 4]], TEXT) == "Adair" and answer_cell([[7.0], ["7"]], NUMBER) == 7.0
-    assert answer_cell([[5]], TEXT) is None and answer_cell([], NUMBER) is None and answer_cell([[None, ""]], FIRST) is None
-    # the tied lines of a rank are each an answer; rows with their own figures, or with nothing beside them, are a listing
+    assert _one([[5, "Adair"]], TEXT) == "Adair" and _one([["Adair", 5]], TEXT) == "Adair"
+    assert _one([["Adair"], ["Boone"], ["Clay"]], TEXT) is None and _one([[5], [9], [11]], NUMBER) is None
+    assert _one([["Adair", 3], ["adair ", 4]], TEXT) == "Adair" and _one([[7.0], ["7"]], NUMBER) == 7.0
+    assert _one([], NUMBER) is None and _one([[None, ""]], FIRST) is None
+    # a key that is text to its set and written as the sheet writes a number is answered by the first column
+    assert _one([[5]], TEXT) == 5 and _one([["41(11)", 3]], TEXT) == "41(11)" and _one([["Adair", "41(11)"]], TEXT) == "Adair"
+    # the tied lines of a rank are each an answer to a key that names one of them, and to no other key; rows with their
+    # own figures, or with nothing beside them, are a listing
     pokemon = [["Shuckle", 5.0], ["Munchlax", 5.0], ["Pyukumuku", 5.0]]
-    assert answer_choices(pokemon, TEXT) == ["Shuckle", "Munchlax", "Pyukumuku"] and answer_cell(pokemon, TEXT) is None and answer_cell(pokemon, NUMBER) == 5.0
-    assert answer_choices([["Shuckle", 5.0], ["Munchlax", 6.0]], TEXT) == [] and answer_choices([["Adair"], ["Boone"]], TEXT) == []
-    assert answer_choices([["Shuckle", 5.0], [None, 5.0]], TEXT) == ["Shuckle"] and answer_choices([["Adair", 3]], TEXT) == ["Adair"]
+    assert answer_choices(pokemon, TEXT, tied=True) == ["Shuckle", "Munchlax", "Pyukumuku"] and answer_choices(pokemon, TEXT) == []
+    assert _one(pokemon, TEXT) is None and _one(pokemon, NUMBER) == 5.0
+    assert answer_choices([["Shuckle", 5.0], ["Munchlax", 6.0]], TEXT, tied=True) == [] and answer_choices([["Adair"], ["Boone"]], TEXT, tied=True) == []
+    assert answer_choices([["Shuckle", 5.0], [None, 5.0]], TEXT, tied=True) == ["Shuckle"] and answer_choices([["Adair", 3]], TEXT) == ["Adair"]
     # any other key: the first column, whatever it holds
-    assert answer_cell([["FY 2023", 512]], FIRST) == "FY 2023" and answer_cell([[2020, 3]], FIRST) == 2020
+    assert _one([["FY 2023", 512]], FIRST) == "FY 2023" and _one([[2020, 3]], FIRST) == 2020
     # several values: every row's answer cell, or one row's cells of the key's kind
-    assert answer_cells([["B2"], ["S1"]], NUMBER) == [] and answer_cells([["B2", 7], ["S1", 4]], NUMBER) == [7, 4]
-    assert answer_cells([["Ann", 1247, 2019], ["Bob", 1232, 2018]], NUMBER) == [1247, 1232]
-    assert answer_cells([["Ann", 1247, 2019], ["Bob", 1232, 2018]], TEXT) == ["Ann", "Bob"]
-    assert answer_cells([["canada", 12.3, 4.5]], NUMBER, items=2) == [12.3, 4.5] and answer_cells([["a", "b", 3]], TEXT, items=2) == ["a", "b"]
-    assert answer_cells([["x", None], [None, None], ["y", 2]], TEXT) == ["x", "y"]
+    assert _several([["B2"], ["S1"]], NUMBER) == [] and _several([["B2", 7], ["S1", 4]], NUMBER) == [7, 4]
+    assert _several([["Ann", 1247, 2019], ["Bob", 1232, 2018]], NUMBER) == [1247, 1232]
+    assert _several([["Ann", 1247, 2019], ["Bob", 1232, 2018]], TEXT) == ["Ann", "Bob"]
+    assert _several([["canada", 12.3, 4.5]], NUMBER, items=2) == [12.3, 4.5] and _several([["a", "b", 3]], TEXT, items=2) == ["a", "b"]
+    assert _several([["x", None], [None, None], ["y", 2]], TEXT) == ["x", "y"]
     assert kind_of(["2", 1]) == NUMBER and kind_of(["a", "b"]) == TEXT and kind_of(["a", 1]) == FIRST
+    # a key's kind is its own set's reading of it, where the set has one
+    assert kind_of(["£5"]) == NUMBER and kind_of(["£5"], lambda value: None) == TEXT
 
 
 def test_the_graders_read_the_answer_through_the_one_reader():
@@ -771,9 +830,145 @@ def test_the_graders_read_the_answer_through_the_one_reader():
     for official in (True, False):
         assert databench_grader("category", "Munchlax", official=official)(tied) and not databench_grader("category", "Pikachu", official=official)(tied)
         assert not databench_grader("category", "Shuckle", official=official)([["Shuckle", 5.0], ["Munchlax", 6.0]])
-    assert fresh_grade(tied, "name", "Pyukumuku") and not fresh_grade([["Shuckle", 5.0], ["Munchlax", 6.0]], "name", "Shuckle")
+    # a fresh set's question has one right answer (the set's own rule): rows that tie are no answer to it
+    assert not fresh_grade(tied, "name", "Pyukumuku") and not fresh_grade([["Shuckle", 5.0], ["Munchlax", 6.0]], "name", "Shuckle")
     assert fresh_grade([[5, "Adair"]], "name", "Adair") and not fresh_grade([["Adair"], ["Boone"]], "name", "Adair")
     assert hitab_grader([12.3])([["canada", 12.3]]) and hitab_grader([12.3, 4.5])([["canada", 12.3, 4.5]])
+
+
+def _graders(key):
+    """{a grader's name: its verdict on rows} for a key of one number, every set's own."""
+    from regress.eval_sets import databench_grader, fresh_grade, hitab_grader, wtq_grader
+    from regress.messy_cases import grade
+    return {"fresh": lambda rows: fresh_grade(rows, "number", key),
+            "DataBench": databench_grader("number", key),
+            "DataBench, official": databench_grader("number", key, official=True),
+            "HiTab": hitab_grader([key]),
+            "WikiTableQuestions": wtq_grader(str(key)),
+            "messy": lambda rows: grade(("scalar", key), {"result": {"rows": [list(row) for row in rows]}})[0] == "right"}
+
+
+def test_a_number_is_what_the_sheets_reader_reads():
+    """The review of bf5aed31 (R1). The one reader took a cell for a number by the fresh sets' own parser ("$" before a
+    number and no other mark), and each grader then read the chosen cell again by a parser of its own. An answer takes
+    a cell from the sheet as the sheet writes it (engine/program/execute.py answered), so "what is the highest price"
+    on a list in pounds, answered £7.50, was graded wrong on every set; so were ¥1,500, "7.50 USD", "2,100 tons" and
+    "50(3)", each a number to the sheet, and WikiTableQuestions' dev nt-13784, "what number of acts does il giustino
+    have?", answered "5 acts" for the key 5. A cell is a number where the sheet's own reader reads the whole cell as
+    one (engine/sheet/grid.py read_cell), the same number, and a number key's answer reaches its grader as that
+    number. Contrast: a label holding a digit stays text, and so does a name that begins with a figure beside the
+    figure it stands for."""
+    import importlib.util
+
+    from engine.sheet.grid import read_cell
+    from engine.sheet.names import V_NUMBER
+    from regress.answers import NUMBER, TEXT, answer_choices, answer_readings, number_of, row_numbers
+
+    written = ("£5.00", "€1,234.50", "¥1,500", "$0.40", "(12.50)", "−6", "5-", "41(11)", "38 (100)", "12%", "–0.4%", "1e3", ".5", "5.",
+               "Route 66", "B2", "S1", "1,23", "3–2", "10:30", "2019-04-30", "#N/A", "-", "n/a", "12 Angry Men", "2,100 tons", "7.50 USD", "–1954",
+               "USD 5.00", "1.234,56", "5k", "1st", "No. 5", "5 of 10", "1/2")
+    for text in written:     # one definition: what the sheet reads as a number, and nothing else
+        cell = read_cell(1, 1, text, None, False)
+        assert number_of(text) == (cell.value if cell is not None and cell.kind == V_NUMBER else None), (text, number_of(text), cell)
+    assert number_of("£5.00") == 5 and number_of("€1,234.50") == 1234.5 and number_of("(12.50)") == -12.5 and number_of("41(11)") == 41
+    assert all(number_of(text) is None for text in ("Route 66", "B2", "1,23", "12 Angry Men", "2,100 tons", "7.50 USD", "USD 5.00"))
+    # a number key's answer is the number itself, read once: no grader reads the written cell again
+    assert _one([["£7.50"]], NUMBER) == 7.5 and _one([["Gadget", "£7.50"]], NUMBER) == 7.5 and _one([["Gadget", "£7.50"]], TEXT) == "Gadget"
+    assert _several([["Widget", "£5.00"], ["Gadget", "£7.50"]], NUMBER) == [5.0, 7.5]
+    # a percent is the fraction the sheet holds and the figure it writes: a number key is answered by either
+    assert answer_choices([["30%"]], NUMBER) == [0.3, 30.0] and answer_readings([["12%"], ["30%"]], NUMBER) == [[0.12, 0.3], [12.0, 30.0]]
+    assert answer_readings([["Ann", 3.0], ["Bob", 4.0]], NUMBER) == [[3.0, 4.0]] and answer_readings([["Ann"], ["Bob"]], TEXT) == [["Ann", "Bob"]]
+    # a figure with its unit after it is a number where the result holds no column of numbers and the column's cells
+    # state one unit, as the sheet's column of them does; to a text key it is text
+    assert _one([["2,100 tons"]], NUMBER) == 2100 and _one([["Gadget", "7.50 USD"]], NUMBER) == 7.5 and _one([["5 acts"]], NUMBER) == 5
+    assert _several([["a", "2,100 tons"], ["b", "900 tons"]], NUMBER) == [2100.0, 900.0] and _several([["2,100 tons"], ["900 kg"]], NUMBER) == []
+    assert _one([["12 Angry Men", 1957.0]], NUMBER) == 1957 and _one([["12 Angry Men", 1957.0]], TEXT) == "12 Angry Men"
+    assert _one([["5 acts"]], TEXT) == "5 acts" and _one([["2,100 tons", "Gadget"]], TEXT) == "2,100 tons"
+    assert _several([["canada", "12.3 tons", "4.5 knots"]], NUMBER, items=2) == [12.3, 4.5] and _several([["3 tons", 5.0, 7.0]], NUMBER, items=2) == [5.0, 7.0]
+    # a breakdown's line read alone: its label, then every number its cells state
+    assert row_numbers(["North", "£1,200", "25%"]) == [[], [1200.0], [0.25, 25.0]] and row_numbers(["Ship A", "2,100 tons"]) == [[], [2100.0]]
+    assert row_numbers(["12 Angry Men", 1957.0]) == [[], [1957.0]] and row_numbers(["Route 66", "B2"]) == [[], []]
+    if importlib.util.find_spec("pandas") is None:
+        print("SKIP (in part): the graders need pandas")
+        return
+    from regress.eval_sets import databench_grader, fresh_grade, hitab_grader
+    from regress.messy_cases import grade
+    right = [([["£7.50"]], 7.5), ([["Gadget", "£7.50"]], 7.5), ([["¥1,500"]], 1500), ([["€1,234.50"]], 1234.5), ([["(12.50)"]], -12.5), ([["50(3)"]], 50),
+             ([["7.50 USD"]], 7.5), ([["2,100 tons"]], 2100), ([["5 acts"]], 5), ([["30%"]], 30), ([["30%"]], 0.3), ([["12 Angry Men", 1957.0]], 1957),
+             ([["$7.50"]], 7.5), ([[7.5]], 7.5)]
+    wrong = [([["£7.50"]], 7), ([["Route 66"]], 66), ([["B2"]], 2), ([["2,100 tons"]], 2), ([["12 Angry Men", 1957.0]], 12), ([["30%"]], 3), ([["USD 5.00"]], 5)]
+    for rows, key in right:
+        said = {name: bool(grade_of(rows)) for name, grade_of in _graders(key).items()}
+        assert all(said.values()), (rows, key, said)
+    for rows, key in wrong:
+        said = {name: bool(grade_of(rows)) for name, grade_of in _graders(key).items()}
+        assert not any(said.values()), (rows, key, said)
+    # several numbers: a list of prices, a list holding a percent, one row's figures
+    prices = [["Widget", "£5.00"], ["Gadget", "£7.50"]]
+    for official in (True, False):
+        assert databench_grader("list[number]", "[5.0, 7.5]", official=official)(prices) and not databench_grader("list[number]", "[5.0, 7.0]", official=official)(prices)
+        assert databench_grader("list[number]", "[4120, 12.5]", official=official)([["2021/22", "4,120"], ["COVID-19", "12.5%"]])
+        assert databench_grader("list[number]", "[4120, 0.125]", official=official)([["2021/22", "4,120"], ["COVID-19", "12.5%"]])
+    assert fresh_grade(prices, "list", [5, 7.5]) and fresh_grade([["a", "12%"], ["b", "30%"]], "list", [12, 30]) and fresh_grade([["a", "12%"], ["b", "30%"]], "list", [0.12, 0.3])
+    assert not fresh_grade([["a", "12%"], ["b", "30%"]], "list", [0.12, 30]) and hitab_grader([5, 7.5])(prices) and hitab_grader([12.3, 4.5])([["canada", "12.3%", "4.5%"]])
+    # a number as small or as large as a float prints with an exponent reaches the official comparison in plain
+    # digits: it keeps a response's digits, "." and "-", and read "1e-05" as no number and "1.5e+16" as 1.516
+    assert databench_grader("number", "0.00001", official=True)([[1e-05]]) and databench_grader("number", "15000000000000000", official=True)([[1.5e16]])
+    assert not databench_grader("number", "1.516", official=True)([[1.5e16]])
+    # a breakdown's figures in pounds and a share written as a percent, on messy
+    assert grade(("groups", {"North": 1200.0, "South": 950.5}), {"result": {"rows": [["North", "£1,200"], ["South", "£950.50"]]}})[0] == "right"
+    assert grade(("groups", {"North": 25.0}), {"result": {"rows": [["North", "25%"]]}})[0] == "right" and grade(("groups", {"North": 0.25}), {"result": {"rows": [["North", "25%"]]}})[0] == "right"
+    assert grade(("groups", {"North": 1300.0}), {"result": {"rows": [["North", "£1,200"]]}})[0] == "wrong"
+    assert grade(("groups", {"Ship A": 2100.0}), {"result": {"rows": [["Ship A", "2,100 tons"]]}})[0] == "right"
+    assert grade(("groups", {"2019": 5.0, "2020": 7.5}), {"result": {"rows": [[2019, "£5.00"], [2020, "£7.50"]]}})[0] == "right"
+    assert grade(("pairs", {("North", "Q1"): 1200.0}), {"result": {"rows": [["North", "Q1", "£1,200"]]}})[0] == "right"
+
+
+def test_tied_lines_share_a_figure():
+    """The review of bf5aed31 (R2). Rows that differ in the answer cell and agree in every other cell were read as the
+    tied lines of a rank, each as right as the one a key names, on every set that asks one value. A filtered listing
+    that shows its filter has that shape: every line of a category ("Ann, Sales", "Bob, Sales", "Cy, Sales") was right
+    for "which is the highest" where the key is one of them, every price beside one label for "the highest price", and
+    on dev two listed answers of fresh dev FD-0521, "Between Berks County and Bucks County, which recorded a higher
+    number of RSV cases?", both counties beside one day, were right for the key Berks, and one of DataBench's
+    060_Bakery/9. The tied lines of a rank share its figure: the cells beside the answer must hold a number. And a tie
+    answers only a key that names one of a tie's lines, which DataBench's keys do; a fresh set's question has one
+    right answer by the set's own rule, and a messy key holds every label it accepts (on fresh dev 86 listed answers
+    were right only as a tie, none of them a tie the data holds). What the rows cannot tell is a listing beside one
+    constant number (the lines of a year, the year shown) from a tie at that number."""
+    import importlib.util
+
+    from regress.answers import NUMBER, TEXT, answer_choices
+
+    listing = [["Ann", "Sales"], ["Bob", "Sales"], ["Cy", "Sales"]]
+    prices = [[5.0, "x"], [7.0, "x"], [9.0, "x"]]
+    counties = [["BERKS", "2026-10-04"], ["BUCKS", "2026-10-04"]]
+    assert answer_choices(listing, TEXT, tied=True) == [] and answer_choices(prices, NUMBER, tied=True) == [] and answer_choices(counties, TEXT, tied=True) == []
+    # one step past the review's rows: two constant texts, a constant yes or no, a third cell that differs
+    assert answer_choices([["Ann", "Sales", "EU"], ["Bob", "Sales", "EU"]], TEXT, tied=True) == [] and answer_choices([["Ann", "True"], ["Bob", "True"]], TEXT, tied=True) == []
+    assert answer_choices([["Ann", 2.0, "EU"], ["Bob", 2.0, "US"]], TEXT, tied=True) == []
+    # the tied lines of a rank: the figure beside the names, before them, or written with its unit
+    assert answer_choices([["Ann", 2.0], ["Bob", 2.0]], TEXT, tied=True) == ["Ann", "Bob"] and answer_choices([[2.0, "Ann"], [2.0, "Bob"]], TEXT, tied=True) == ["Ann", "Bob"]
+    assert answer_choices([["Ship A", "2,100 tons"], ["Ship B", "2,100 tons"]], TEXT, tied=True) == ["Ship A", "Ship B"]
+    assert answer_choices([[2019, 500.0], [2021, 500.0]], NUMBER, tied=True) == [2019.0, 2021.0]
+    assert answer_choices([["Ann", "Sales", 2.0], ["Bob", "Sales", 2.0]], TEXT, tied=True) == ["Ann", "Bob"]
+    assert answer_choices([["Ann", 2023], ["Bob", 2023]], TEXT, tied=True) == ["Ann", "Bob"]     # the limit: a year every line shares reads as their figure
+    # a key of a set that asks one right answer is answered by one value, never by a tie
+    assert answer_choices([["Ann", 2.0], ["Bob", 2.0]], TEXT) == [] and answer_choices([[2019, 500.0], [2021, 500.0]], NUMBER) == []
+    assert answer_choices([["Ann", 500.0], ["Bob", 500.0]], NUMBER) == [500.0]
+    if importlib.util.find_spec("pandas") is None:
+        print("SKIP (in part): the graders need pandas")
+        return
+    from regress.eval_sets import databench_grader, fresh_grade
+    from regress.messy_cases import grade
+    for official in (True, False):
+        assert not databench_grader("category", "Bob", official=official)(listing) and not databench_grader("number", 9, official=official)(prices)
+        assert not databench_grader("category", "BERKS", official=official)(counties)
+        assert databench_grader("category", "Bob", official=official)([["Ann", 2.0], ["Bob", 2.0]]) and not databench_grader("category", "Cy", official=official)([["Ann", 2.0], ["Bob", 2.0]])
+    assert not fresh_grade(listing, "name", "Bob") and not fresh_grade(prices, "number", 9) and not fresh_grade(counties, "name", "BERKS")
+    assert not fresh_grade([["Ann", 2.0], ["Bob", 2.0]], "name", "Bob") and fresh_grade([["Bob", 2.0]], "name", "Bob")
+    assert grade(("scalar", 9), {"result": {"rows": prices}})[0] == "wrong" and grade(("scalar", 2019), {"result": {"rows": [[2019, 500.0], [2021, 500.0]]}})[0] == "wrong"
+    assert grade(("scalar", 500), {"result": {"rows": [["Ann", 500.0], ["Bob", 500.0]]}})[0] == "right"
 
 
 TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_two_processes_of_one_pid_keep_their_own_spend, test_a_kept_reference_names_what_it_was_kept_on_and_its_gate,
@@ -787,10 +982,12 @@ TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_two_pro
          test_a_teacher_answers_each_closed_question_with_its_option_and_is_replayed,
          test_a_record_file_that_differs_from_its_manifest_is_never_judged,
          test_a_stamp_names_every_part_a_grade_depends_on, test_the_gate_refuses_two_sides_measured_otherwise,
+         test_a_gate_says_whether_its_sides_read_numbers_alike,
          test_a_gate_record_is_counted_again_from_its_runs, test_a_change_to_a_grader_alone_is_kept_only_by_a_gate,
          test_the_gate_reports_the_answers_a_change_adds, test_each_engine_judged_against_a_base_is_a_look,
          test_a_runs_stamp_is_kept_with_its_records, test_one_reader_says_which_cells_of_a_result_are_its_answer,
-         test_the_graders_read_the_answer_through_the_one_reader]
+         test_the_graders_read_the_answer_through_the_one_reader, test_a_number_is_what_the_sheets_reader_reads,
+         test_tied_lines_share_a_figure]
 
 
 

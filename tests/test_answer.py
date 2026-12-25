@@ -431,17 +431,19 @@ def test_a_list_of_numbers_is_read_from_each_rows_figure() -> None:
     Automotive 41", each row its name and then its figure, and the harness read each row's first cell: three right
     answers of the served run were graded wrong (069_Taxonomy/25, 074_Lift/27, 076_NBA/24). Where a list of numbers is
     asked, a row whose first cell is no number states its figure in its last number, as the fresh sets' number
-    answers are read. A row that begins with a number reads as before, so a model told to put the answer first does."""
+    answers are read. A row that begins with a number reads as before, so a model told to put the answer first does.
+    Since 2026-12-25 the figure is the result's first column of numbers, and reaches the comparison as the number it
+    is (regress/answers.py)."""
     import importlib.util
     if importlib.util.find_spec("pandas") is None:
         raise Skipped("needs pandas (the DataBench comparison); the evaluation installs it, the engine image does not")
     from regress import eval_sets
-    answer = eval_sets.databench_answer     # each through the one answer reader (regress/answers.py): the first column of the gold's kind
-    assert answer([["Andre Drummond", "1247", "1247.0"], ["DeAndre Jordan", "1171", "1171.0"]], "list[number]", "[1247, 1171]") == "['1247', '1171']"
-    assert answer([["Attractions", 12], ["Automotive", 41]], "list[number]", "[12, 41]") == "[12, 41]"
-    assert answer([[1247, "Andre Drummond"], [1171, "DeAndre Jordan"]], "list[number]", "[1247, 1171]") == "[1247, 1171]"
-    assert answer([["Attractions", 12], ["Automotive", 41]], "list[category]", "['Attractions', 'Automotive']") == "['Attractions', 'Automotive']"
-    assert answer([["Attractions", 12]], "number", "12") == 12 and answer([["Bench Press", "none"]], "list[number]", "[3]") is None
+    answers = eval_sets.databench_answers     # every way a result answers a gold, through the one answer reader (regress/answers.py)
+    assert answers([["Andre Drummond", "1247", "1247.0"], ["DeAndre Jordan", "1171", "1171.0"]], "list[number]", "[1247, 1171]") == ["[1247.0, 1171.0]"]
+    assert answers([["Attractions", 12], ["Automotive", 41]], "list[number]", "[12, 41]") == ["[12.0, 41.0]"]
+    assert answers([[1247, "Andre Drummond"], [1171, "DeAndre Jordan"]], "list[number]", "[1247, 1171]") == ["[1247.0, 1171.0]"]
+    assert answers([["Attractions", 12], ["Automotive", 41]], "list[category]", "['Attractions', 'Automotive']") == ["['Attractions', 'Automotive']"]
+    assert answers([["Attractions", 12]], "number", "12") == [12.0] and answers([["Bench Press", "none"]], "list[number]", "[3]") == []
     grade = eval_sets.databench_grader("list[number]", "[12, 41]", official=True)
     assert grade([["Attractions", 12], ["Automotive", 41]]) and not grade([["Attractions", 13], ["Automotive", 41]])
 
@@ -450,19 +452,20 @@ def test_a_label_holding_a_digit_is_no_number() -> None:
     """DataBench dev 053_Patents/18 (the outside review of 2026-12-24): "Provide a list with the median number of claims
     for the B2 and S1 kinds separately" was answered B2 16 and S1 1, each row its kind and then its figure, and graded
     wrong: the reader took a cell for a number wherever its digits alone made one, so "B2" and "S1" were read as 2 and
-    1, the answer [2, 1] against the gold [16, 1]. A cell is a number where the whole cell is one, as the fresh sets'
-    number answers are read (a "$" before it, a "%" after it, thousands commas): a label holding a digit (a kind, a
-    season "2021/22", a name "COVID-19") states its figure after it. A row that begins with a number, or a label with
-    no figure beside it, reads as before."""
+    1, the answer [2, 1] against the gold [16, 1]. A cell is a number where the whole cell is one, as the sheet's own
+    reader reads a cell (a currency mark before it, a "%" after it, thousands commas; regress/answers.py): a label
+    holding a digit (a kind, a season "2021/22", a name "COVID-19") states its figure after it. A row that begins with
+    a number, or a label with no figure beside it, reads as before. A percent answers as its fraction and as its
+    figure."""
     import importlib.util
     if importlib.util.find_spec("pandas") is None:
         raise Skipped("needs pandas (the DataBench comparison); the evaluation installs it, the engine image does not")
     from regress import eval_sets
-    answer = eval_sets.databench_answer
-    assert answer([["B2", 16], ["S1", 1]], "list[number]", "[16, 1]") == "[16, 1]"
-    assert answer([["2021/22", "4,120"], ["COVID-19", "12.5%"]], "list[number]", "[4120, 12.5]") == "['4,120', '12.5%']"
-    assert answer([["$1,247.50", "B2"], ["-3", "S1"]], "list[number]", "[1247.5, -3]") == "['$1,247.50', '-3']"
-    assert answer([["B2"], ["S1"]], "list[number]", "[2, 1]") is None     # labels alone state no number
+    answers = eval_sets.databench_answers
+    assert answers([["B2", 16], ["S1", 1]], "list[number]", "[16, 1]") == ["[16.0, 1.0]"]
+    assert answers([["2021/22", "4,120"], ["COVID-19", "12.5%"]], "list[number]", "[4120, 12.5]") == ["[4120.0, 0.125]", "[4120.0, 12.5]"]
+    assert answers([["$1,247.50", "B2"], ["-3", "S1"]], "list[number]", "[1247.5, -3]") == ["[1247.5, -3.0]"]
+    assert answers([["B2"], ["S1"]], "list[number]", "[2, 1]") == []     # labels alone state no number
     for official in (True, False):
         grade = eval_sets.databench_grader("list[number]", "[16, 1]", official=official)
         assert grade([["B2", 16], ["S1", 1]]) and not grade([["B2", 15], ["S1", 1]])

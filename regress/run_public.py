@@ -1080,37 +1080,61 @@ MEASURED = {
                   "regress/sets/fresh_*/questions.jsonl", "regress/sets/fresh_*/verification.json"),
 }
 MEASURE = ("measure", "settings")     # the fields of a stamp two runs must share to be compared (same_measure)
+# The engine's files the graders take a cell for a number with (regress/answers.py: a cell is a number where the
+# sheet's own reader reads it as one). They are the engine's, so a base and a candidate may read a number otherwise,
+# and a grade then moves with the reading and not with the answer: a gate's record says whether its sides read
+# numbers alike (gate, NUMBERS_READ). The hash is of the files, so it also moves where no reading does.
+NUMBER_READING = ("engine/sheet/grid.py", "engine/sheet/values.py")
+NUMBERS_READ = "numbers read"
+# The packages a workbook's cells are loaded and read with, an answer's query is run through and its rows are graded
+# with, each by its installed version (settings): numpy 2 writes a list cell otherwise than the locks' 1.26.4
+# (eval_sets._databench_cell), pandas reads a day, and SQLAlchemy hands the rows of a query (engine/program/execute.py).
+PACKAGES = ("numpy", "openpyxl", "pandas", "pyarrow", "sqlalchemy")
+
+
+def _files_hash(root: Path, patterns) -> str:
+    """sha256 of the files the patterns name from ``root``, each by its path and its bytes, a line ending read as LF (a
+    Windows checkout and a Linux one of one commit hash alike)."""
+    digest = hashlib.sha256()
+    for path in sorted({path for pattern in patterns for path in root.glob(pattern) if path.is_file()}):
+        digest.update(path.relative_to(root).as_posix().encode("utf-8") + b"\0" + path.read_bytes().replace(b"\r\n", b"\n") + b"\0")
+    return digest.hexdigest()
 
 
 def measure(root: Path = eval_sets.REPO) -> dict:
-    """{part of MEASURED: sha256 of its files as the checkout holds them}, each file by its path and its bytes, a line
-    ending read as LF (a Windows checkout and a Linux one of one commit hash alike)."""
-    out = {}
-    for part, patterns in MEASURED.items():
-        digest = hashlib.sha256()
-        for path in sorted({path for pattern in patterns for path in root.glob(pattern) if path.is_file()}):
-            digest.update(path.relative_to(root).as_posix().encode("utf-8") + b"\0" + path.read_bytes().replace(b"\r\n", b"\n") + b"\0")
-        out[part] = digest.hexdigest()
-    return out
+    """{part of MEASURED: the hash of its files as the checkout holds them} (_files_hash)."""
+    return {part: _files_hash(root, patterns) for part, patterns in MEASURED.items()}
 
 
 def settings() -> dict:
     """The settings an answer depends on (engine/config.py, from the environment or a .env): the vector source and its
-    width, the Decisions model, the retry's model, the execution mode, and the SQLite the programs run on (a SQLite
-    before 3.43 sums otherwise; regress/run_dev_decisions.py COMPENSATED_SUM)."""
+    width, the Decisions model, the retry's model, the execution mode, the SQLite the programs run on (a SQLite before
+    3.43 sums otherwise; regress/run_dev_decisions.py COMPENSATED_SUM), the interpreter by its minor version
+    (production's is Python 3.11; a sum of floats and the digits a float prints follow the interpreter) and each of
+    PACKAGES by its installed version, None where it is not installed. Until the review of bf5aed31 a side read on
+    Python 3.14 and one read on 3.11 were compared as one measurement."""
     import sqlite3
+    import sys
+    from importlib import metadata
 
     from engine import config
-    return {"VECTORS": config.VECTORS, "VECTORS_DIMENSIONS": config.VECTORS_DIMENSIONS, "DECISIONS_MODEL": config.DECISIONS_MODEL,
+    held = {"VECTORS": config.VECTORS, "VECTORS_DIMENSIONS": config.VECTORS_DIMENSIONS, "DECISIONS_MODEL": config.DECISIONS_MODEL,
             "QUERY_MODEL": config.QUERY_MODEL, "DETERMINISTIC_EXECUTION_MODE": config.deterministic_execution_mode(),
-            "sqlite": sqlite3.sqlite_version}
+            "sqlite": sqlite3.sqlite_version, "python": f"{sys.version_info.major}.{sys.version_info.minor}"}
+    for package in PACKAGES:
+        try:
+            held[package] = metadata.version(package)
+        except metadata.PackageNotFoundError:
+            held[package] = None
+    return held
 
 
 def stamp_now(root: Path = eval_sets.REPO) -> dict:
     """What a run measured now reads with: the engine (engine_hash), every part its grades depend on beside it
-    (measure) and the settings (settings), with the commit and whether tracked files differ from it."""
+    (measure) and the settings (settings), with the engine's own reading of a number, which the graders share
+    (NUMBER_READING), the commit and whether tracked files differ from it."""
     import subprocess
-    return {"engine_hash": engine_hash(root), "measure": measure(root), "settings": settings(),
+    return {"engine_hash": engine_hash(root), "measure": measure(root), "settings": settings(), NUMBERS_READ: _files_hash(root, NUMBER_READING),
             "commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip(),
             "dirty": bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=root, capture_output=True, text=True).stdout.strip())}
 
@@ -1385,6 +1409,15 @@ def gate(base: str, candidate: str, judge: tuple[str, str], owner: str | None = 
               "commit": measured.get("commit"), "dirty": measured.get("dirty"), "engine_hash": measured["engine_hash"],
               "base_engine_hash": stamps["base"]["engine_hash"], "measure": measured["measure"], "settings": measured["settings"],
               "sets": sets, **gate_verdict(sets)}
+    # the graders take a cell for a number as their side's engine reads one (regress/answers.py): where the two
+    # engines' readers are not the same files, a win or a loss may be the reading's and not the answer's
+    read = [stamp.get(NUMBERS_READ) for stamp in (stamps["base"], measured)]
+    record[NUMBERS_READ] = ("not known: a side's stamp does not name the engine's reading of a number" if None in read else
+                            "alike on both sides" if read[0] == read[1] else
+                            "otherwise on each side: the engine's reading of a number, which the graders share, differs between "
+                            "the base and the candidate, so a grade may have moved with the reading and not with the answer")
+    if record[NUMBERS_READ] != "alike on both sides":
+        print(f"numbers read {record[NUMBERS_READ]}", flush=True)
     record["looks"] = looks(record["base_engine_hash"], record["engine_hash"], candidate, record["date"])
     if owner and owner.strip():
         record[KEPT_BY] = f"the owner's word, {record['date']}: {owner.strip()}"

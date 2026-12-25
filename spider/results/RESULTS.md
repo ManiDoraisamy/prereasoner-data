@@ -9,6 +9,160 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The answer reader takes a number as the sheet reads it, and a tie only where a key names one of its lines: one more dev answer is right (1,178 -> 1,179), no pick and no mark moves (2026-12-25, after a review of bf5aed31)
+
+Branch `claude/mark-and-measurement-45c87b`, on bf5aed31 (the entry below); nothing promoted, nothing deployed, no
+engine file changed. Every number is from the dev replay on recorded calls (1,342 questions; no call was sent). No
+never-read set was run. The decisions are in `DECISIONS.md` under the same date.
+
+**What a review of bf5aed31 found, each reproduced before any change.**
+
+- *A right answer written in pounds was graded wrong (R1).* The first shared reader took a cell for a number by the
+  fresh sets' parser, which knows a "$" before a number and no other mark, and each grader then read the chosen cell
+  again by a parser of its own. An answer takes a cell from the sheet as the sheet writes it
+  (`engine/program/execute.py` `answered`). On a made-up price list (£5.00, £7.50, £0.40) "what is the highest price"
+  is answered £7.50 and was graded wrong on all six graders (the fresh sets', DataBench's own and its official
+  comparison, HiTab's, WikiTableQuestions', messy's). So were ¥1,500, €1,234.50, "50(3)", "7.50 USD", "2,100 tons" and
+  "5 acts", on all six; "(12.50)" on DataBench's official comparison, HiTab and WikiTableQuestions; "$7.50" on HiTab
+  and WikiTableQuestions; "30%" for the key 0.3 on all six and for the key 30 on WikiTableQuestions.
+- *A listing beside a constant column was right for any key among its lines (R2).* Rows that differ in the answer
+  cell and agree in every other cell were read as the tied lines of a rank, on every set that asks one value: (Ann,
+  Sales), (Bob, Sales), (Cy, Sales) was right for the key Bob, and prices 5, 7, 9 beside one label for the key 9.
+- *The stamp did not name the interpreter*: a side read on Python 3.14 and one read on production's 3.11 were compared
+  as one measurement.
+
+The tests were written first. Of the final tests' assertions on the graders, 89 fail on bf5aed31 for these reasons
+(`tests/test_keep_gate.py`: `test_a_number_is_what_the_sheets_reader_reads`, `test_tied_lines_share_a_figure`, and
+the stamp's).
+
+**What changed** (`regress/answers.py`, `regress/eval_sets.py`, `regress/messy_cases.py`, `regress/run_public.py`).
+
+1. *One definition of a number.* A cell is a number where the sheet's own reader reads the whole cell as one
+   (`engine/sheet/grid.py` `read_cell`, the reading every cell of every workbook gets), and it is that number. A
+   number key's answer reaches its grader as the number, so no grader reads a written cell again; a key is read by its
+   own set's rule. "Route 66", "B2", "USD 5.00" and "1,23" stay text, as they are to the sheet.
+2. *A percent* is the fraction the sheet holds and the figure it writes: "30%" answers the keys 0.3 and 30.
+3. *A figure with its unit after it* ("5 acts", "2,100 tons": `engine/sheet/values.py` `quantity_of`) is a number to a
+   number key where the result holds no column of numbers and the column's cells state one unit. To a text key it is
+   text. What the rows cannot tell: a name that begins with a figure, given alone to a number key ("12 Angry Men").
+4. *A tie.* Rows tie where they differ in the answer cell, agree in every other cell, and one of those cells is a
+   number, the figure the lines of a rank share. And a tie answers a key only on a set whose keys name one of a tie's
+   lines: DataBench. A fresh set's question has exactly one right answer by the set's own rule
+   (`regress/sets/fresh_dev/scripts/gen.py`; a question with two was dropped), and a messy key holds every label it
+   accepts. What the rows cannot tell: a listing beside one constant number from a tie at that number.
+5. *The official DataBench comparison* is handed a number in plain digits: it keeps a response's digits, "." and "-",
+   so it read the "1e-05" a float prints as no number and "1.5e+16" as 1.516.
+6. *The stamp* names the interpreter's minor version and the installed numpy, openpyxl, pandas, pyarrow and SQLAlchemy
+   among its settings (two sides that differ are refused), and the hash of the engine's files that read a number
+   (`numbers read`). The graders now share those files with the engine, so a candidate that changes them is graded by
+   another reading than its base: a gate's record says whether its two sides read numbers alike. It says so and does
+   not refuse, because the files are the engine's and reading the base again would not make them the same.
+
+**Dev grades that move** (the replay of bf5aed31 against the replay of this code, the records compared field by
+field; the formula in place in both):
+
+| | bf5aed31 | this change |
+|---|---|---|
+| first answer right | 1,178 | 1,179 |
+| served unmarked / of them wrong | 1,164 / 43 | 1,164 / 42 |
+| right but warned or retried | 57 | 57 |
+| very likely wrong / likely wrong / likely correct / very likely correct, right of answers | 5 of 74 / 52 of 104 / 740 of 782 / 381 of 382 | 5 of 74 / 52 of 104 / 741 of 782 / 381 of 382 |
+| unmarked from the stock / late / kinds list, wrong of answers | 39 of 1,148 / 2 of 8 / 2 of 8 | 38 of 1,148 / 2 of 8 / 2 of 8 |
+| the pick as served beside the rows the choice read | 913 the same, 426 a float's last digits apart, 0 another answer | the same |
+
+- *One served answer, to right.* WikiTableQuestions nt-13784, "what number of acts does il giustino have?", key 5,
+  answered "5 acts" from the stock list, marked likely correct (0.928). Twelve listed candidates give that answer.
+- *No other record field moves*: no pick, mark, level, list, form or read-as line on any of the 1,342 questions.
+- *Listed answers that were not served, to wrong: 89* (124 listed candidates on 34 questions; fresh dev 88, DataBench
+  1). 86 of fresh dev's were right only as a tie. Each is a listing beside one constant number on a question whose
+  served answer is right alone: 75 at another figure than the listing's (FD-0013, "which calendar year had the highest
+  total number of living organ donors", key 2025: every year beside 24,474, where the served answer is 2025 at 7,229),
+  8 where the served answer shows no figure to set beside it (FD-0611, "how many grade levels had over 50,000 total
+  students", key 9: the grades 1 to 9, each beside 1, right because one grade is named 9), and 3 that list the lines of
+  the key's own year with the year beside them (FD-0087, FD-0307). Five of the 86 are listings of more than 600 lines
+  (FD-0104: 19,827 ids each beside 1). The other 3 stood beside one day and no number: both counties of FD-0521
+  ("between Berks County and Bucks County, which recorded more", key Berks) twice, and the items of DataBench
+  060_Bakery/9.
+- *No question's listing lost its last right answer or gained its first*: each question's stage (never listed, listed
+  and not chosen) is as before.
+
+Against the committed reference (`regress/sets/dev_decisions/reference`, kept on origin/main's graders and not kept
+again here) the replay differs on 89 questions, in three ways: two labels, both to right (DataBench 063_Influencers/8,
+the entry below; nt-13784, above); seven marks in the third or fourth decimal, as in the entry below (a listed top
+group and its figure are no longer one answer); and the grade of a listed candidate on 84 questions
+(WikiTableQuestions 9, messy 5, fresh dev 31, DataBench 39), a candidate that was not served on all but the two
+above. No question lost its last right listed answer and one gained its first (063_Influencers/8).
+
+**The tie rule's choices, each counted on dev.** The review proposed (A), or (B) where the system is known.
+
+| Rule | served answers regraded | answers listed and not served, regraded |
+|---|---|---|
+| (A) rows alike in every other cell tie only where one of those cells is a number | 0 | 3 to wrong: FD-0521 twice, 060_Bakery/9 |
+| (A), and only on a set whose keys name one of a tie's lines (built) | 0 | 89 to wrong: fresh dev 88, DataBench 1 |
+| (B) a tie only where the pick's program is a rank | 0: the four served ties are ranks | not gradable: a listed candidate's form is not recorded and a frontier system's rows have none, so one answer would be graded by two rules |
+
+(A) alone leaves fresh dev's 86 listings right as ties. The four served answers that are right as a tie are
+DataBench's, each a rank whose lines share its figure (051_Pokemon/9: Shuckle, Munchlax and Pyukumuku at speed 5;
+056_Emoji/10: six foods at 0 g of fat; 060_Bakery/10: eleven items bought once; 063_Influencers/8: four names at 2).
+What is left of the rule's limit, on DataBench dev: 94 answers listed and not served are still right only as a tie
+(10 of them listings of more than 600 lines). 84 stand beside a served answer that is right alone: 74 at another
+figure than the listing's (051_Pokemon/10: Dragon, Ground and Psychic each beside 1, where the served answer is
+Psychic at 30), 10 where the served answer shows no figure. 9 stand beside one of the four served ties (6 at its
+figure, the tie's own lines listed otherwise; 3 at another). 1 stands beside a served answer that is wrong
+(061_Disneyland/10), whose listing also holds an answer that is right alone. None is a list's pick, so no decision
+the mark is fitted on is graded by this limit, and no question whose served answer is wrong has a listing that is
+right only by a tie. On WikiTableQuestions, messy and fresh dev no answer is right only as a tie.
+
+**The candidate formula** (`training/marks/data/experiments/2026-12-25-overrules/`, not promoted) is fitted again on
+this replay's decisions, because one of them is graded otherwise (nt-13784's): the same contract, rows, folds and
+objective. Out of fold through the serving rule, beside the promoted formula's own features refitted on the same rows:
+
+| Out of fold, 1,339 answers | promoted features refitted | candidate (with overrules) | as fitted on bf5aed31's grades: promoted features, candidate |
+|---|---|---|---|
+| unwarned wrong / right warned / right retried (retried 71 in all) | 46 / 60 / 7 | 46 / 57 / 7 | 48 / 61 / 7, 48 / 58 / 7 |
+| wrong served very likely correct | 3 | 3 | 3, 1 |
+| unmarked from the later lists: wrong of answers | 6 of 18 | 3 of 12 | 6 of 18, 3 of 12 |
+| later lists: mean mark against 0.688 right; log loss | 0.773; 0.438 | 0.716; 0.358 | 0.773; 0.433, 0.716; 0.353 |
+| stock list AUC (the mass alone 0.920) | | 0.932 | 0.932 |
+
+One answer graded otherwise moved the unwarned wrong answers from 48 to 46 in both columns and took away what the
+candidate showed on wrong answers served very likely correct (1 against 3; now 3 against 3). The cuts that hold the
+references' count of each mark moved from 0.171 / 0.685 / 0.9896 to 0.173 / 0.688 / 0.9900; the weight of `overrules`
+from -1.801 to -1.797. The candidate passes `training/marks/promote.py`'s gate against the formula in place, as
+before; `engine/data/mark.json` is unchanged and no served mark moves. In sample it retries 72 answers at once where
+the references hold 71. Other cuts of "likely correct", out of fold under it (answers unmarked, of them wrong, right
+but warned): from 0.688, 1,164, 46, 57; from 0.80, 1,128, 40, 86; from 0.85, 1,101, 34, 108; from 0.90, 1,040, 24,
+157; from 0.95, 910, 15, 277.
+
+What the candidate's figures rest on, which the entry below did not say: `overrules` was chosen among six facts on the
+same 1,342 dev answers it is then scored on. The ten folds keep a workbook out of its own fit; they do not keep it out
+of the choice of the fact, nor of the unit the fact is fitted at. The difference it shows on the answers it is meant
+for is 3 wrong of 12 unmarked later-list answers against 6 of 18, and the table above shows what one regraded answer
+does to counts of that size. It has been judged on no question that did not choose it. A gate run of this branch
+reads the formula in place (57 facts) and says nothing of the candidate; judging the candidate on the never-read sets
+is a second read of the same recorded calls under the candidate's data folder, totals only, and both reads are one
+look in `looks.jsonl`. That is the owner's decision.
+
+**Limits that stay.** The number is the sheet's, a float: an integer of more than fifteen digits keeps a float's digits,
+so WikiTableQuestions' exact comparison of such a key fails. "USD 5.00", "21 °C" and "5,5" are text to the sheet and so
+to the graders. Each set keeps its own closeness (DataBench's official comparison cuts to two decimals,
+WikiTableQuestions compares exactly). HiTab's own rule, unchanged from origin/main, grades two rows that state one value
+wrong for a key of one value. A system that answers a question of one value with a ranked listing is wrong under the one
+reader, where the fresh sets' and DataBench's graders took its first cell until bf5aed31: such a system is told "one row
+holding the value for a single answer" (`engine/retry.py` `ANSWER_FIRST`). On dev that turns 62 listed answers of fresh
+dev and 7 of DataBench wrong against origin/main's graders, none of them served. A label that is itself a number, set
+before the figure (a year, then its total), is the answer a number key is read against, as it was on origin/main for
+every grader but messy's, which took the one row's last number: 3 listed answers of messy dev turn wrong by it
+(messy161: 100, then 59.39), none of them served.
+
+**Not measured.** The never-read gate sets and the judge half. HiTab, the public test sets and the frontier systems'
+recorded answers under the reader (test sets are read in totals only, and their records keep three rows of an
+answer). Golds of sets not read here: DataBench's development comparison reads its gold with the same reading as a
+cell; none of dev's 300 golds, and none of fresh dev's 622 keys, is read otherwise by the parser used before. A gate
+between an engine that changes the sheet's number reading and its base is said, not resolved: the remedy is to keep
+each served answer's rows in a run's records, so a gate grades both sides with one grader at the time it is judged.
+That is not built.
+
 ## The mark and the keep gate against the answers served: what the 24 added answers are, one fact the mark lacked, and a measurement that names what it measured (2026-12-25)
 
 Branch `claude/mark-and-measurement-45c87b` on origin/main 4b9d1ec5; nothing promoted, nothing deployed. Every number is
@@ -73,8 +227,12 @@ served (share right 0.688):
 Stock answers with 0, 1 and 2 stated numbers left unspent are right 96.4%, 97.7% and 94.3% of the time: the unspent
 count says nothing the choice has not. At cuts that hold the references' count of each mark, unwarned wrong answers are
 47 to 50 of 1,164 under every set (49 with none): the count does not tell the sets apart, the later lists' marks do.
-One fact is kept, `overrules`. The candidate fitted on the final replay's records (1,339 answers, 1,673 decisions, 1,435
-fitted on), out of fold through the serving rule, beside the promoted formula's own features refitted on the same rows:
+One fact is kept, `overrules`. What that rests on (added after a review of this entry): the fact was chosen among
+these six on the same 1,342 dev answers it is then scored on. The folds keep a workbook out of its own fit, not out of
+the choice of the fact or of the unit it is fitted at; the difference it shows on the answers it is meant for is 3
+wrong of 12 against 6 of 18; and it has been judged on no question that did not choose it. The candidate fitted on
+the final replay's records (1,339 answers, 1,673 decisions, 1,435 fitted on), out of fold through the serving rule,
+beside the promoted formula's own features refitted on the same rows:
 
 | Out of fold, 1,339 answers | promoted features refitted | candidate (with overrules) |
 |---|---|---|
@@ -86,7 +244,8 @@ fitted on), out of fold through the serving rule, beside the promoted formula's 
 
 It passes `training/marks/promote.py`'s gate. It is **not promoted**: `engine/data/mark.json` is unchanged, names 57
 facts and reads this one not, so no served mark moves. In sample (what a replay under it shows) it retries 75 answers
-at once where the references hold 71; out of fold 71.
+at once where the references hold 71; out of fold 71. The entry above fits it again after one answer is graded
+otherwise: 46 / 57 / 7 against 46 / 60 / 7, and 3 wrong answers served very likely correct against 3.
 
 What other cuts of "likely correct" come to, out of fold under the candidate (the fit holds the references' counts;
 the cut is the owner's):
@@ -111,17 +270,19 @@ right-hand column):
 | the pick as served beside the rows the choice read | not measured | 913 the same, 426 a float's last digits apart, 0 another answer |
 
 No pick and no mark's level moved. One served answer is graded otherwise: DataBench dev 063_Influencers/8, "What is the
-most common name?", answered with the four names that tie at 2 (Benjamin Wiederkehr, Christophe Viau, David
-McCandless, DJ Patil); the key names one of them that is not the first, and a rank's tied lines are each an answer
-(`regress/answers.py`). Three answers of the same kind stay right by the same rule (051_Pokemon/9: Shuckle, Munchlax
-and Pyukumuku at speed 5; 056_Emoji/10; 060_Bakery/10), where "one value, the same in every row" alone graded them
-wrong. On 86 questions a listed candidate is graded otherwise by the one reader (WikiTableQuestions 8, messy 5, fresh
-dev 34, DataBench 39); on all but 063_Influencers/8 it is no pick. On messy the one reader replaces the rule of
+most common name?", answered with the four names that tie at 2 (Benjamin Wiederkehr, Christophe Viau, David McCandless,
+DJ Patil); the key names one of them that is not the first, and a rank's tied lines are each an answer
+(`regress/answers.py`; the entry above narrows the rule to a DataBench key, whose gold names one of a tie's lines, and
+to lines that share a number). Three answers of the same kind stay right by the same rule (051_Pokemon/9: Shuckle,
+Munchlax and Pyukumuku at speed 5; 056_Emoji/10; 060_Bakery/10), where "one value, the same in every row" alone graded
+them wrong. On 86 questions a listed candidate is graded otherwise by the one reader (WikiTableQuestions 8, messy 5,
+fresh dev 34, DataBench 39); on all but 063_Influencers/8 it is no pick. On messy the one reader replaces the rule of
 2026-12-08 (the one row's last number): a number standing first is the answer and a number after it supports it, as a
 model that writes its query is told and as the engine gives a top group's figure where the figure is asked. None of
 messy's 120 served answers is graded otherwise; on made-up rows two verdicts turn round (a year given first and its
-figure after it is the year; 1234.5 with a count of 17 beside it is 1234.5). Seven marks move in the third decimal (fresh dev FD-0013 0.9256 to 0.9231, FD-0065,
-FD-0100, FD-0125, one more, messy127, one of DataBench): a listed top group and its figure are no longer one answer.
+figure after it is the year; 1234.5 with a count of 17 beside it is 1234.5). Seven marks move in the third decimal
+(fresh dev FD-0013 0.9256 to 0.9231, FD-0065, FD-0100, FD-0125, one more, messy127, one of DataBench): a listed top
+group and its figure are no longer one answer.
 
 **5. The candidate run against the served run.** The review's class 1a (the choice, the mark and the evaluators read
 the candidates' rows on SQLite's floats; the person gets exact decimals) is real on made-up sheets and is now a test

@@ -23,7 +23,10 @@ don't have to reverse-engineer the reasoning.
   lists' marks stand beside their share right.
 - **The mark reads one fact of the lists: that a later list's pick overrules the stock pick** (`engine/program/mark.py`
   `overrules`). A formula names the facts it reads, among `FEATURES`; the one in place names 57 and reads this one not,
-  so no answer's mark moves until a formula that names it is promoted (the owner's word).
+  so no answer's mark moves until a formula that names it is promoted (the owner's word). What the candidate's figures
+  rest on: the fact was chosen among six on the same 1,342 dev answers it is then scored on. The folds keep a workbook
+  out of its own fit, not out of the choice of the fact or of the unit it is fitted at, and the difference it shows is
+  3 wrong of 12 unmarked later-list answers against 6 of 18. It has been judged on no set that did not choose it.
 - **A change that adds answers refits the mark in the same change.** A dev run that gives answers unmarked that its
   reference did not is kept only under a formula fitted on that run's decisions, named by their hash
   (`decisions_hash`, the formula's `fitted_on`; `refit_owed`). The hash does not depend on the formula's own marks.
@@ -34,16 +37,28 @@ don't have to reverse-engineer the reasoning.
   emitters in the mode serving is set to; another answer than the choice read is graded as the person gets it and is a
   mismatch of the replay. The candidates stay on SQLite's floats.
 - **A run's stamp names everything its grade depends on** (`regress/run_public.py` `stamp_now`: the engine's hash, the
-  graders, the loaders, the importer, the sets' files, the settings), and is kept with the run's records (`keep`). The
-  gate refuses two sides that differ in any of it but the engine, or a side with no such stamp; `check_gate` counts the
-  sets again from the runs a record names, requires the record's base to be the engine the reference was kept on, and
-  keeps a reference with no gate only where nothing of the stamp moved. A reference's `kept.json` holds the stamp.
+  graders, the loaders, the importer, the sets' files, and the settings, among them the interpreter's minor version and
+  the installed versions of numpy, openpyxl, pandas, pyarrow and SQLAlchemy), and is kept with the run's records
+  (`keep`). The gate refuses two sides that differ in any of it but the engine, or a side with no such stamp;
+  `check_gate` counts the sets again from the runs a record names, requires the record's base to be the engine the
+  reference was kept on, and keeps a reference with no gate only where nothing of the stamp moved. A reference's
+  `kept.json` holds the stamp.
 - **The gate reports the answers a change adds** (given unmarked by the candidate and not by the base) with how many
   are wrong, beside the total, and counts the engines judged against a base (`looks`, `regress/sets/gates/looks.jsonl`).
   Neither decides the verdict: the keep rule is the owner's.
 - **One answer reader for every grader** (`regress/answers.py`): a number key is answered by the first column of
-  numbers, a text key by the first column of text, any other by the first column; a cell is a number only where the
-  whole cell is one; a key of one value by one value, or by the tied lines of a rank.
+  numbers, a text key by the first column of text, any other by the first column. A cell is a number where the sheet's
+  own reader reads the whole cell as one (`engine/sheet/grid.py` `read_cell`), and a number key's answer reaches its
+  grader as that number: an answer takes a cell as the sheet writes it ("£7.50", "41(11)"), and no grader reads the
+  written cell again by a parser of its own. A percent answers as the fraction the sheet holds and as the figure it
+  writes; a figure with its unit after it ("5 acts") is a number to a number key where the result holds no column of
+  numbers. A key is read by its own set's rule. A key of one value is answered by one value; by the tied lines of a
+  rank only on a set whose keys name one of a tie's lines (DataBench; a fresh set's question has one right answer by
+  the set's own rule, a messy key holds every label it accepts), and only where the lines share a number.
+- **The graders' reading of a number is the engine's, and a gate says whether its two sides share it.** A stamp names
+  the reader's files by their hash (`run_public.py` `NUMBER_READING`, `numbers read`), and a gate's record says
+  whether the base and the candidate read numbers alike. It is a statement and not a refusal: the files are the
+  engine's, which a candidate may change, and a refusal could not be met by reading the base again.
 
 **Why.** The review of 2026-12-25 measured that of 1,164 dev answers served unmarked, the 24 the engine had come to give
 since launch were wrong six times and the 1,140 before them 38 times, and that no record named the list an answer came
@@ -51,12 +66,20 @@ from. The mark's fit rebuilt its features from recorded calls and could not see 
 that two graders had given (a base graded before the DataBench reader's fix beside a candidate graded after it read 2
 won, 1 lost where the engine's change was 0 won, 1 lost), trusted a record's own counts, and kept a reference on a
 changed grader with no gate; each grader read the answer by a rule of its own. Measured: `spider/results/RESULTS.md`,
-the entry of the same date.
+the entry of the same date. A review of the first reader (bf5aed31) then found that it took a cell for a number by the
+fresh sets' parser, which knows "$" and no other mark, so a right answer in pounds or euros was graded wrong on every
+set; that it read rows alike in any cell as tied, so a listing that shows its filter was right for any key among its
+lines; and that a stamp did not name the interpreter, so a side read on Python 3.14 was paired with one read on 3.11.
+Measured in that file's entry on the answer reader, of the same date (the one above the first). The reader's
+`answer_cell` and `answer_cells` and `eval_sets.databench_answer` are gone with it: a grader asks `answer_choices` or
+`answer_readings`, and DataBench's is `databench_answers`.
 
-**Not decided here, the owner's.** Whether the candidate formula is promoted; where "likely correct" begins (the fit
-holds the references' count of each mark, and reports what other cuts come to); whether the added answers' own rate
-should decide a gate; and the exact-decimal arithmetic for the candidates, which would change the choice's request
-bodies and needs every choice call asked again.
+**Not decided here, the owner's.** Whether the candidate formula is promoted, and whether it is first judged on the
+never-read sets (a gate run of this branch reads the formula in place and says nothing of the candidate; judging it is
+a second read of the same recorded calls under the candidate's data folder, totals only, and both reads are one look);
+where "likely correct" begins (the fit holds the references' count of each mark, and reports what other cuts come
+to); whether the added answers' own rate should decide a gate; and the exact-decimal arithmetic for the candidates,
+which would change the choice's request bodies and needs every choice call asked again.
 
 ## A question about the sheets themselves is told what they hold (2026-12-25)
 

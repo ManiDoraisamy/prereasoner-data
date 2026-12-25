@@ -47,7 +47,8 @@ class Case:
 
 
 def number(value):
-    """The number a cell holds as a person reads it ("$1,234.50", "25%"), else None."""
+    """The number a key or a workbook's cell holds as a person reads it ("$1,234.50", "25%"), else None. A result's
+    cells are read by the one answer reader (regress/answers.py)."""
     try:
         return float(str(value).replace(",", "").replace("%", "").replace("$", "").strip())
     except ValueError:
@@ -515,17 +516,19 @@ def _close(value, gold):
 
 
 def _labelled(rows, numbered=False):
-    """{label: its row's numbers} of a result's rows. numbered: the labels are numbers (a breakdown by year), each row's
-    first cell its label, written as a whole number where it is one."""
+    """{label: its row's numbers} of a result's rows, each cell read as the one answer reader reads it
+    (regress/answers.py row_numbers: "£1,200" is 1200, "25%" is 0.25 and 25). numbered: the labels are numbers (a
+    breakdown by year), each row's first cell its label, written as a whole number where it is one."""
     found = {}
     for row in rows:
         if numbered:
-            if len(row) >= 2 and number(row[0]) is not None:
-                label = number(row[0])
-                found[str(int(label)) if label.is_integer() else str(label)] = [number(v) for v in row[1:] if number(v) is not None]
+            label = answers.number_of(row[0]) if len(row) >= 2 else None
+            if label is not None:
+                found[str(int(label)) if label.is_integer() else str(label)] = [x for held in answers.row_numbers(row[1:]) for x in held]
             continue
-        labels = [str(v) for v in row if number(v) is None and str(v) != "None"]
-        values = [number(v) for v in row if number(v) is not None]
+        numbers = answers.row_numbers(row)
+        labels = [str(v) for v, held in zip(row, numbers) if not held and str(v) != "None"]
+        values = [x for held in numbers for x in held]
         if labels and values:
             found[labels[0]] = values
     return found
@@ -538,18 +541,20 @@ def grade(expected, response):
     rows = result.get("rows") or []
     if response.get("clarify") or response.get("error") or not result:
         return "asked", str(response.get("reason") or response.get("error") or "no answer")[:300]
-    # a one-number answer is the result's answer cell, as every grader reads one (regress/answers.py): the first column
-    # of numbers, the same in every row that holds one; a label before it is not the answer, and a listing of lines
-    # is not a count, however many lines it holds (owner, 2026-12-08: grade the answer itself). Until 2026-12-25 it was
-    # the one row's last number: 1234.5 with a count of 17 beside it was wrong for the key 1234.5 and right for 17.
-    figure = answers.number_of(answers.answer_cell(rows, answers.NUMBER))     # a number's tied rows hold the one figure: one value or none
+    # a one-number answer is the result's answer cell, as every grader reads one (regress/answers.py answer_choices):
+    # the first column of numbers, the same in every row that holds one, as the number the cell is (a percent its
+    # fraction or its figure); a label before it is not the answer, and a listing of lines is not a count, however
+    # many lines it holds (owner, 2026-12-08: grade the answer itself). A key here holds every value it accepts, so
+    # rows that tie are no answer. Until 2026-12-25 it was the one row's last number: 1234.5 with a count of 17 beside
+    # it was wrong for the key 1234.5 and right for 17.
+    figures = answers.answer_choices(rows, answers.NUMBER)
     if kind == "scalar":
         golds = gold if isinstance(gold, (list, tuple)) else [gold]
-        right = figure is not None and any(_close(figure, g) for g in golds)
+        right = any(_close(figure, g) for figure in figures for g in golds)
     elif kind == "money":
         labelled = _labelled(rows)
         if len(gold) == 1:
-            right = figure is not None and any(_close(figure, g) for g in gold.values())
+            right = any(_close(figure, g) for figure in figures for g in gold.values())
         else:
             right = all(k in labelled and any(_close(x, v) for x in labelled[k]) for k, v in gold.items())
     elif kind == "first":
@@ -557,8 +562,7 @@ def grade(expected, response):
     elif kind == "rows":
         right = len(rows) == gold
     elif kind == "pairs":
-        right = bool(gold) and all(any({str(a), str(b)} <= {str(v) for v in row} and any(_close(number(v), n) for v in row
-                                                                                       if number(v) is not None)
+        right = bool(gold) and all(any({str(a), str(b)} <= {str(v) for v in row} and any(_close(x, n) for held in answers.row_numbers(row) for x in held)
                                        for row in rows) for (a, b), n in gold.items())
     elif kind == "groups":
         labelled = _labelled(rows, numbered=all(number(k) is not None for k in gold))

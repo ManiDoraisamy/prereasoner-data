@@ -56,6 +56,7 @@ import threading
 import urllib.request
 import zipfile
 from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
 
 from regress import answers
@@ -194,7 +195,7 @@ def _wtq_canon(tagged: str) -> dict[str, str]:
 def wtq_grader(target: str, canon: str = ""):
     """The release's own evaluator (regress/wtq_evaluator.py) over the gold strings and their CoreNLP canonical forms;
     the answer is every row's answer cell (regress/answers.py: the first column of numbers for a gold of numbers, of
-    text for a gold of text)."""
+    text for a gold of text), a number as the number the cell is: the evaluator reads "£7.50" and "30%" as text."""
     from regress import wtq_evaluator as evaluator
 
     strings = evaluator.tsv_unescape_list(target)
@@ -205,12 +206,11 @@ def wtq_grader(target: str, canon: str = ""):
             else answers.TEXT if all(isinstance(value, evaluator.StringValue) for value in gold) else answers.FIRST)
 
     def grade(rows) -> bool:
-        predicted = []
-        for value in answers.answer_cells(rows, kind):
-            if isinstance(value, float) and value.is_integer():
-                value = int(value)
-            predicted.append(str(value))
-        return bool(predicted) and bool(evaluator.check_denotation(gold, evaluator.to_value_list(predicted)))
+        for reading in answers.answer_readings(rows, kind):
+            predicted = [str(int(value) if isinstance(value, float) and value.is_integer() else value) for value in reading]
+            if evaluator.check_denotation(gold, evaluator.to_value_list(predicted)):
+                return True
+        return False
     return grade
 
 
@@ -348,11 +348,11 @@ def _hitab_number(value):
 
 def hitab_grader(answer: list):
     """HiTab's answer list against the result's answer cells (regress/answers.py: every row's, or one row's first cells
-    of the gold's kind where it gives the gold's several values in one row), as a multiset: a number is right when
-    rounded to the gold's decimals it is the gold (HiTab rounds its computed answers), a text when it is the gold
-    ignoring case and outer space."""
+    of the gold's kind where it gives the gold's several values in one row; a number as the number the cell is, a
+    percent as its fraction or its figure), as a multiset: a number is right when rounded to the gold's decimals it is
+    the gold (HiTab rounds its computed answers), a text when it is the gold ignoring case and outer space."""
     gold = list(answer)
-    kind = answers.kind_of(gold)
+    kind = answers.kind_of(gold, _hitab_number)
 
     def same(value, truth) -> bool:
         number, target = _hitab_number(value), _hitab_number(truth)
@@ -374,7 +374,7 @@ def hitab_grader(answer: list):
         return True
 
     def grade(rows) -> bool:
-        return matches(answers.answer_cells(rows, kind, items=len(gold)))
+        return any(matches(reading) for reading in answers.answer_readings(rows, kind, items=len(gold)))
     return grade
 
 
@@ -437,12 +437,22 @@ def _databench_cell(value):
 
 
 def _databench_number(text) -> float:
-    """A cell or a gold as the number it wholly is, at DataBench's two decimals; a text that is no number raises
-    (until 2026-12-25 every character but a digit, "." and "-" was dropped first: "Route 66" read 66)."""
+    """An answer's number or a gold as the number it wholly is, at DataBench's two decimals; a text that is no number
+    raises (until 2026-12-25 every character but a digit, "." and "-" was dropped first: "Route 66" read 66)."""
     number = answers.number_of(text)
     if number is None:
         raise ValueError(text)
     return round(number, 2)
+
+
+def _databench_written(value):
+    """A value as the comparisons read it: a number as plain decimal text ("0.00001", "7.5"), anything else as it
+    is. The official comparison keeps a response's digits, "." and "-" and nothing else, so it reads the "1e-05" a
+    float prints as no number and "1.5e+16" as 1.516."""
+    if isinstance(value, bool) or not isinstance(value, float):
+        return value
+    text = repr(value)
+    return format(Decimal(text), "f") if "e" in text else text
 
 
 def _databench_items_of(text) -> list[str]:
@@ -484,24 +494,22 @@ def databench_same(value, truth, kind: str) -> bool:
     return False
 
 
-def databench_answer(rows, kind: str, truth):
-    """The answer a result states for a gold of this type (regress/answers.py): its answer cell, or for a list every
-    row's, as its Python list text. A number is read from the first column of numbers: the engine shows a rank's or a
-    group's row as its name, then its figure ("list the three highest rebound totals" is answered "Andre Drummond
-    1247, Andre Drummond 1232, ..."), and a label holding a digit is a label ("B2" and "S1", the kinds of "the median
-    number of claims for the B2 and S1 kinds", DataBench dev 053_Patents/18, were once read as 2 and 1). A category
-    from the first column of text, or the first column where the gold is itself a number; a truth value from the first
-    column. A model that writes its query is told to put the answer first."""
-    return next(iter(databench_answers(rows, kind, truth)), None)
-
-
 def databench_answers(rows, kind: str, truth) -> list:
-    """Every value the result answers the gold with (regress/answers.py answer_choices): one, the tied lines of a rank
-    each, or none; a list answer is one value, its Python list text."""
+    """Every value the result answers a gold of this type with (regress/answers.py): its answer cell, or for a list
+    every row's, as its Python list text. A number is read from the first column of numbers, as the number the cell is
+    ("£7.50" is 7.5): the engine shows a rank's or a group's row as its name, then its figure ("list the three highest
+    rebound totals" is answered "Andre Drummond 1247, Andre Drummond 1232, ..."), and a label holding a digit is a
+    label ("B2" and "S1", the kinds of "the median number of claims for the B2 and S1 kinds", DataBench dev
+    053_Patents/18, were once read as 2 and 1). A category from the first column of text, or the first column where
+    the gold is itself a number; a truth value from the first column. A model that writes its query is told to put
+    the answer first. One value; the tied lines of a rank each (DataBench's gold names one of them: 063_Influencers/8,
+    "What is the most common name?", is four names at 2, and the gold the second); a percent's fraction and its
+    figure; or none. A list answer is one value, or two where a list of numbers holds a percent (answer_readings)."""
+    if kind == "list[number]":
+        return ["[" + ", ".join(_databench_written(number) for number in reading) + "]" for reading in answers.answer_readings(rows, answers.NUMBER)]
     if kind.startswith("list"):
-        cells = answers.answer_cells(rows, answers.NUMBER if kind == "list[number]" else _category_kind(_databench_items_of(truth)))
-        return [str(cells)] if cells else []
-    return answers.answer_choices(rows, answers.NUMBER if kind == "number" else answers.FIRST if kind == "boolean" else _category_kind([truth]))
+        return [str(reading) for reading in answers.answer_readings(rows, _category_kind(_databench_items_of(truth)))]
+    return answers.answer_choices(rows, answers.NUMBER if kind == "number" else answers.FIRST if kind == "boolean" else _category_kind([truth]), tied=True)
 
 
 def _category_kind(golds) -> str:
@@ -516,7 +524,7 @@ def databench_grader(kind: str, truth, official: bool = False):
     def grade(rows) -> bool:
         values = databench_answers(rows, kind, truth)
         if official:     # the official comparison reads an absent answer too
-            return any(bool(default_compare(value, truth, kind)) for value in values or [None])
+            return any(bool(default_compare(_databench_written(value), truth, kind)) for value in values or [None])
         return any(databench_same(value, truth, kind) for value in values)
     return grade
 
@@ -699,29 +707,35 @@ def _lists_agree(answer, gold) -> bool:
 
 def fresh_answer(rows, answer_type: str, gold=None):
     """The answer a result states for a key of this type (regress/answers.py): a number from the first column of
-    numbers (a rank row is its key, then its figure), a name from the first column of text, or the first column where
-    the key is itself a number or no key is given; a date or a yes or no from the first column; a list every row's
-    answer cell, of the kind the key's items are, or one row's first cells of that kind where it holds every item."""
-    if answer_type == "list":
-        items = _common().parse_list(gold) if gold is not None else []
-        return answers.answer_cells(rows, answers.kind_of(items) if items else answers.FIRST, items=len(items) or None) or None
-    return next(iter(_fresh_choices(rows, answer_type, gold)), None)
+    numbers (a rank row is its key, then its figure), as the number the cell is; a name from the first column of text,
+    or the first column where the key is itself a number or no key is given; a date or a yes or no from the first
+    column; a list every row's answer cell, of the kind the key's items are, or one row's first cells of that kind
+    where it holds every item. Where the result answers in several ways (_fresh_choices, _fresh_lists), the first."""
+    return next(iter(_fresh_lists(rows, gold) if answer_type == "list" else _fresh_choices(rows, answer_type, gold)), None)
+
+
+def _fresh_lists(rows, gold) -> list[list]:
+    """Every way the result answers a list key (regress/answers.py answer_readings): one, or two where a list of
+    numbers holds a percent. The kind of the key's items is the sets' own reading of them."""
+    items = _common().parse_list(gold) if gold is not None else []
+    return answers.answer_readings(rows, answers.kind_of(items, _common().to_number) if items else answers.FIRST, items=len(items) or None)
 
 
 def _fresh_choices(rows, answer_type: str, gold) -> list:
-    """Every value the result answers a one-value key with (regress/answers.py answer_choices): one, the tied lines of
-    a rank each, or none."""
-    named = answer_type == "name" and gold is not None and answers.number_of(gold) is None
+    """Every value the result answers a one-value key with (regress/answers.py answer_choices): one, a percent's
+    fraction and its figure, or none. A fresh set's question has exactly one right answer by the set's own rule
+    (sets/fresh_dev/scripts/gen.py; a question with two was dropped), and any other form it accepts stands beside its
+    key: rows that tie are no answer to it."""
+    named = answer_type == "name" and gold is not None and _common().to_number(gold) is None
     return answers.answer_choices(rows, answers.NUMBER if answer_type == "number" else answers.TEXT if named else answers.FIRST)
 
 
 def fresh_grade(rows, answer_type: str, gold, question=None) -> bool:
-    """A result against a fresh set's key: its answer for that key (fresh_answer; of tied lines, any) by the sets'
-    rules (fresh_agree)."""
+    """A result against a fresh set's key: its answer for that key (fresh_answer; of a percent's two numbers, either)
+    by the sets' rules (fresh_agree)."""
     rows = list(rows)
-    if answer_type == "list":
-        return fresh_agree(answer_type, fresh_answer(rows, answer_type, gold), gold, question)
-    return any(fresh_agree(answer_type, value, gold, question) for value in _fresh_choices(rows, answer_type, gold))
+    return any(fresh_agree(answer_type, value, gold, question)
+               for value in (_fresh_lists(rows, gold) if answer_type == "list" else _fresh_choices(rows, answer_type, gold)))
 
 
 def fresh_agree(answer_type: str, answer, gold, question=None) -> bool:
