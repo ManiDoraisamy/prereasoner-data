@@ -80,8 +80,17 @@ second read of the same recorded calls under the candidate's data folder, totals
 engine's hash, so that read is another engine to the gate's ledger, a second look at the never-read sets against one
 base, or the first against this branch once it is the base); where "likely correct" begins (the fit holds the
 references' count of each mark, and reports what other cuts come to); whether the added answers' own rate should decide
-a gate; and the exact-decimal arithmetic for the candidates, which would change the choice's request bodies and needs
-every choice call asked again.
+a gate; the exact-decimal arithmetic for the candidates, which would change the choice's request bodies and needs
+every choice call asked again; and which comparison grades DataBench outside its test split. Dev, the training
+questions and the never-read gate set are graded by `databench_same`, which rounds a number to two decimals, and the
+test split by the published comparison, which cuts it: the table's mean 80.938..., for the key 80.94, is right on dev
+and wrong on test (051_Pokemon/7, the one served dev answer where they differ; `spider/results/RESULTS.md`,
+2026-12-26). It is left so: the public figure is measured on the test split, by the published comparison as written,
+and dev, where the mark is fitted, keeps the comparison that agrees with the table on that answer. One comparison for
+every split would be the published one; changed later it is a grader's change, kept only by a gate. A published
+grader is otherwise left as written: the reader adds no rule to one beyond the answer's column, a number as the sheet
+reads it and DataBench's tie, so a wrong key is reported and not graded around (the same entry: 16 dev answers graded
+wrong are their table's own).
 
 ## A question about the sheets themselves is told what they hold (2026-12-25)
 

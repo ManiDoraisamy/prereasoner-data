@@ -9,6 +9,103 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Dev's public keys against their tables: of 42 answers served unmarked and graded wrong, 14 are the table's own answer, and the one wrong answer at "very likely correct" is right; no grader changes (2026-12-26)
+
+Branch `claude/mark-and-measurement-45c87b`, on a43b4694; no grader and no engine file changed, nothing promoted,
+nothing deployed. Every number is from the dev replay of that code on recorded calls (1,342 questions; no call sent)
+and from the tables themselves. No never-read set was run.
+
+**What was asked.** A review of dev's 170 misses at b35ef9a6 (each read against its table, nothing run) filed 25 as the
+key's or the grader's fault, 10 of DataBench dev and 15 of the WikiTableQuestions sample, and 2 as right picks the mark
+held back. It offered them as outside cases for the answer reader, with the caution that a published key stays the
+measure of a public set: a wrong key is reported, never graded around. Each of the 27 was checked here against its
+table, and the reader was then set beside the published graders on every dev answer of the two sets.
+
+**The 25 against their tables.**
+
+| What the table says | Answers | Which |
+|---|---|---|
+| The served answer is the table's own; the key is wrong, rounded or worded otherwise | 12 unmarked, 1 warned, 1 retried | 054_Joe/7 (22 mentions of the most mentioned name; the key 383 counts the empty lists), 057_Spain/12 (the key keeps the empty list among the five intentions), 060_Bakery/7 (5,089 afternoon transactions; the key 2,478 is nothing in the data), 060_Bakery/8 (afternoon, 5,089 transactions against the morning's 4,103; warned), 061_Disneyland/10 (the earliest month, 2010-05; the key 2010-12 is the smallest text), nt-10597 (the average is 1.0286; the key 1), nt-1512 (true, answered Yes), nt-13033 (17 goals; the key 35 is in no cell), nt-3213 (15 events of 50 km; the key 17 counts 5000 m and 20,000 m), nt-5430 (Dinorwic Quarry on 13 lines, the key's Penrhyn Quarry on 9), nt-1582 (W; the key says win), nt-10176 (two players with a total of 1; the key adds one with 2), nt-2281 (6 Walker titles; the key 5), nt-6620 (three buildings listed before 1974; the key two; retried) |
+| The answer lists every true answer, the key names one | 2 unmarked | nt-1995 (the United States and Ecuador won gold and no silver), nt-10814 (six states are on four lines or more) |
+| A tie of a rank, graded right since bf5aed31 | 1 | 063_Influencers/8 (four names on 2 lines each) |
+| Open: the question reads two ways, or the key is malformed | 3 unmarked, 1 warned | 054_Joe/2 (the most mentioned name is the most retweeted by its tweets' total, another by one tweet), 054_Joe/15 (a key of one author, with a stray quote, for "the top 2 authors"; the answer names him on two lines), 054_Joe/18 (the key counts whole list cells, the answer names; warned), nt-6949 (51 lines of ALP and 7 of ALP/ALP (A-C); the key 57) |
+| The table cannot give the key, and the served answer is not the table's either | 1 warned, 3 retried | 058_US/6 (the key 0; the table gives 1,158, the answer 1,051), nt-3782 (warned), nt-2366, nt-11579 (its pick equals the key by a reading that is not the question's) |
+
+The two right picks the mark held back (058_US/4, nt-10953) are right by the key and by the table, and retried at once.
+
+**What that does to the figures of the mark** (the formula in place). The keys' figures stay the measure; the second
+column says how far the keys are from the tables on the answers the review read, which were the misses alone: an answer
+graded right against a wrong key is not in it.
+
+| | by the keys | with the 16 counted right |
+|---|---|---|
+| first answer right, of 1,342 | 1,179 | 1,195 |
+| WikiTableQuestions dev, of 300 | 248 | 259 |
+| DataBench dev, of 300 | 279 | 284 |
+| served unmarked and wrong, of 1,164 | 42 | 28 (25 with the three open ones) |
+| very likely correct: right of answers | 381 of 382 | 382 of 382 |
+| likely correct | 741 of 782 | 754 of 782 |
+| likely wrong | 52 of 104 | 53 of 104 |
+| very likely wrong | 5 of 74 | 6 of 74 |
+
+The one wrong answer served very likely correct is nt-2281, "how many total titles were published by walker?": the table
+holds six, the key says 5. Of WikiTableQuestions dev's 19 answers served unmarked and wrong, 10 are the table's own.
+
+**The fit, out of fold**, with those grades (`training/marks/fit.py`'s own functions, in scratch
+`mark-measure/keynoise.py`; a diagnostic, not a candidate: nothing is fitted on grades a review corrected).
+
+| Out of fold, 1,339 answers: unwarned wrong / right warned / right retried / wrong at very likely correct | the candidate's 58 facts | the promoted formula's 57 |
+|---|---|---|
+| fitted on the keys' grades, counted by them | 46 / 57 / 7 / 3 | 46 / 60 / 7 / 3 |
+| the same formula and cuts, the 16 counted right | 34 / 59 / 9 / 1 | 32 / 62 / 9 / 1 |
+| fitted on the grades with the 16 right, counted with them | 33 / 61 / 7 / 2 | 32 / 62 / 8 / 1 |
+
+The keys' faults change how the counts read, not which formula is fitted: 12 of the candidate's 46 unwarned wrong
+answers are the table's own, and a formula fitted on the corrected grades differs by one or two answers in each count
+(its cuts 0.198 / 0.707 / 0.995 against 0.173 / 0.688 / 0.990; 131 answers change level at the cuts' edges, 65 up and 66
+down). The three right picks retried at once (058_US/4, nt-10953, nt-11579) stay very likely wrong under the candidate
+out of fold (marks 0.08, 0.06, 0.13): `overrules` is not about them.
+
+**The reader beside the published graders, on every dev answer of the two sets** (scratch
+`mark-measure/published_vs_reader.py`: the reader's grade against the published grader run alone on the first column
+as it is written).
+
+| alike / the reader right alone / the published grader right alone | served answers | listed answers kept whole |
+|---|---|---|
+| WikiTableQuestions | 299 / 1 / 0 of 300 | 4,832 / 9 / 0 of 4,841 |
+| DataBench, the published comparison through the reader and alone | 298 / 2 / 0 of 300 | 5,206 / 75 / 6 of 5,287 |
+
+The reader right alone: nt-13784 ("5 acts" for the key 5), a number key answered by a name and then its figure (8
+listed, WikiTableQuestions), 053_Patents/18 (the figures beside the labels B2 and S1), and on DataBench the ties and
+the figures after a label. The published comparison right alone, 6 listed answers and none served: four listings of
+several values whose first is the key (a key of one value is answered by one value), and two of 056_Emoji/10 whose tied
+lines each carry a second label (a name and its emoji, at 0.0): the tie rule asks every other cell alike. On each of
+the 25 the reader's grade is the published grader's own on the answer's cells, 063_Influencers/8 aside.
+
+**DataBench dev is graded by a comparison of ours, the test split by the published one, and they differ on one served
+answer.** `databench_same` (dev, the training questions and the never-read gate set `databench-unread`) rounds a number
+to two decimals; the published `default_compare` (the test split) cuts it. "What is the average attack stat for all
+Pokémon?" (051_Pokemon/7) is answered 80.938..., the table's mean, and the key is 80.94: dev grades it right, the
+published comparison wrong (8093 against 8094). Through the reader the two differ on that one of 300 served answers and
+on 11 of 5,287 listed: 3 right on dev alone (051_Pokemon/7; 0.7794 for the key 0.7826 and 0.2696 for 0.2748, alike at
+two rounded decimals) and 8 right by the published comparison alone (three lists compared as sets once their lengths
+agree; 0.0899 for the key 0.08465 and four lists of numbers under 0.01, alike once cut). Nothing is changed here. The
+test split, where the public figure is measured, is graded by the published comparison as written. Dev is where the
+mark is fitted and a miss is diagnosed, and on the one served answer where the two differ dev's comparison is the one
+that agrees with the table. A gate grades both of its sides by one comparison, so neither choice moves a gate's
+verdict. Whether one comparison should grade every split is the owner's (`DECISIONS.md`, 2026-12-25, "Not decided
+here"); changed later, it is a grader's change and is kept only by a gate.
+
+**Left as they are.** WikiTableQuestions' published evaluator, run alone on the served cells, grades Yes wrong for the
+key true (and True right), two nations wrong for a key of one, and 1.0286 wrong for 1. The reader hands it the answer
+and adds nothing, so these stay wrong (`tests/test_keep_gate.py` `test_a_published_grader_stays_the_measure`). What
+would move them is the engine's wording, not a grader: a check asked "true or false" is written Yes or No
+(`engine/program/execute.py` `answered`; 4 of WikiTableQuestions dev's 2,831 keys are true or false, 36 yes or no), and
+"name a state listed at least 4 times" is answered with all six. Neither is changed on this branch.
+
+**Not measured.** An answer graded right against a wrong key (the review read the misses). The fresh and messy sets,
+whose keys are computed from the rows. The never-read sets, the test sets and the frontier systems' records.
+
 ## The answer reader takes a number as the sheet reads it, and a tie only where a key names one of its lines: one more dev answer is right (1,178 -> 1,179), no pick and no mark moves (2026-12-25, after a review of bf5aed31)
 
 Branch `claude/mark-and-measurement-45c87b`, on bf5aed31 (the entry below); nothing promoted, nothing deployed, no
@@ -149,7 +246,8 @@ this paragraph called the two reads one look; the ledger's code does not. That i
 **Limits that stay.** The number is the sheet's, a float: an integer of more than fifteen digits keeps a float's digits,
 so WikiTableQuestions' exact comparison of such a key fails. "USD 5.00", "21 °C" and "5,5" are text to the sheet and so
 to the graders. Each set keeps its own closeness (DataBench's official comparison cuts to two decimals,
-WikiTableQuestions compares exactly). HiTab's own rule, unchanged from origin/main, grades two rows that state one value
+WikiTableQuestions compares exactly; DataBench's development comparison rounds where the official one cuts: the entry
+above). HiTab's own rule, unchanged from origin/main, grades two rows that state one value
 wrong for a key of one value. A system that answers a question of one value with a ranked listing is wrong under the one
 reader, where the fresh sets' and DataBench's graders took its first cell until bf5aed31: such a system is told "one row
 holding the value for a single answer" (`engine/retry.py` `ANSWER_FIRST`). On dev that turns 62 listed answers of fresh

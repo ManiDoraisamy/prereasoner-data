@@ -971,6 +971,48 @@ def test_tied_lines_share_a_figure():
     assert grade(("scalar", 500), {"result": {"rows": [["Ann", 500.0], ["Bob", 500.0]]}})[0] == "right"
 
 
+def test_a_published_grader_stays_the_measure():
+    """The review of dev's misses at b35ef9a6 (2026-12-25) filed 25 of 170 as the key's or the grader's fault. Read
+    against their tables, the served answer of 16 is the table's own; the reader grades them wrong all the same,
+    because a published grader does: it adds no rule to one beyond the answer's column, a number as the sheet reads
+    it and DataBench's tie, so a wrong key is reported and never graded around. WikiTableQuestions' evaluator compares
+    a truth value by its word (nt-1512, "any person can petition matters 2 and 17. true or false?", answered Yes for
+    the key true), every value of a key (nt-1995, "which nation won gold but did not win silver?": the United States
+    and Ecuador both, the key names one; nt-10814, "name a state listed at least 4 times": six are), a number as it
+    stands (nt-10597: the average is 1.0286, the key 1) and a word as written (nt-1582: W for the key win). DataBench's
+    comparison reads a yes as true, counts a list's items before it compares them (054_Joe/15: one author on two lines
+    for a key that holds him once) and reads a month as a date (061_Disneyland/10: the earliest month, 2010-05, for a
+    key that is the smallest text, 2010-12)."""
+    import importlib.util
+    if importlib.util.find_spec("pandas") is None:
+        print("SKIP: the graders need pandas")
+        return
+    from regress import wtq_evaluator
+    from regress.databench_compare import default_compare
+    from regress.eval_sets import databench_grader, wtq_grader
+
+    def published(cells, key):     # WikiTableQuestions' evaluator alone, on the answer's cells as they are written
+        return wtq_evaluator.check_denotation(wtq_evaluator.to_value_list(key.split("|")), wtq_evaluator.to_value_list(cells))
+
+    cases = [([["Yes"]], "true", False), ([["True"]], "true", True), ([["Yes"]], "yes", True), ([["No"]], "false", False),
+             ([["United States"], ["Ecuador"]], "United States", False), ([["United States"]], "United States", True),
+             ([["TX"], ["FL"], ["GA"], ["LA"], ["AL"], ["MS"]], "TX", False), ([["TX"]], "TX", True),
+             ([[1.0285714285714285]], "1", False), ([[1.0]], "1", True), ([["W", 6]], "win", False),
+             ([["Yordan Miliev"], ["Ivo Ivanov"]], "Serginho Greene|Yordan Miliev|Ivo Ivanov", False)]
+    for rows, key, right in cases:
+        assert bool(wtq_grader(key)(rows)) == right, (rows, key)
+        assert bool(published([str(row[0]) for row in rows], key)) == right, (rows, key)
+    for official in (True, False):
+        # a truth value is read by its set's own rule: DataBench's comparison takes a yes for true
+        assert databench_grader("boolean", "True", official=official)([["Yes"]]) and not databench_grader("boolean", "False", official=official)([["Yes"]])
+        one_author = databench_grader("list[category]", "['Joe Biden'']", official=official)
+        assert not one_author([["Joe Biden", 205169.0], ["Joe Biden", 101314.0]]) and one_author([["Joe Biden", 205169.0]])
+        assert not databench_grader("category", "2010-12", official=official)([["2010-05-01"]]) and databench_grader("category", "2010-12", official=official)([["2010-12-01"]])
+        assert not databench_grader("number", "383", official=official)([[22, "KamalaHarris"]])
+    assert not default_compare("['Joe Biden', 'Joe Biden']", "['Joe Biden'']", "list[category]") and default_compare("['Joe Biden']", "['Joe Biden'']", "list[category]")
+    assert not default_compare("2010-05-01", "2010-12", "category") and default_compare("Yes", "True", "boolean")
+
+
 TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_two_processes_of_one_pid_keep_their_own_spend, test_a_kept_reference_names_what_it_was_kept_on_and_its_gate,
          test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins, test_unmarked_wrong_answers_are_weighed_as_a_share_of_the_answered, test_an_error_is_no_answer_the_rate_can_weigh,
          test_a_level_change_is_kept_without_claiming_a_gain, test_an_accuracy_gain_needs_the_sign_test, test_a_set_not_read_whole_keeps_nothing,
@@ -987,7 +1029,7 @@ TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_two_pro
          test_the_gate_reports_the_answers_a_change_adds, test_each_engine_judged_against_a_base_is_a_look,
          test_a_runs_stamp_is_kept_with_its_records, test_one_reader_says_which_cells_of_a_result_are_its_answer,
          test_the_graders_read_the_answer_through_the_one_reader, test_a_number_is_what_the_sheets_reader_reads,
-         test_tied_lines_share_a_figure]
+         test_tied_lines_share_a_figure, test_a_published_grader_stays_the_measure]
 
 
 
