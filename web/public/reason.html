@@ -5,7 +5,7 @@
 <!-- The fonts are loaded beside the page: it stayed blank, its scripts waiting, for as long as Google's list of them was slow (2026-12-24). -->
 <link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-<link rel=stylesheet href="/styles.css?v=17">
+<link rel=stylesheet href="/styles.css?v=18">
 <link rel=stylesheet href="/lib/conversation.css?v=8">
 </head><body class=app>
 <!-- The read-only WORKBOOK (shared logic: lib/workbook.js; shared styles: styles.css).
@@ -57,7 +57,7 @@ window.WB_CONFIG = { endpoint: '/api/reason' };   // reason: composition over th
 <script src="/lib/upload-limits.js"></script>
 <script src="/lib/xlsx-reader.js"></script>
 <script src="/lib/workbook-conversations.js?v=14"></script>
-<script src="/lib/workbook.js?v=18"></script>
+<script src="/lib/workbook.js?v=19"></script>
 <script>signInCode().catch(()=>fail(signInFailure(),{way:'reload'}));</script>
 <script type=module onerror="signInBlocked()">
 // ensureSignedIn resolves the uid, resolves null when redirecting to Google, and THROWS when a

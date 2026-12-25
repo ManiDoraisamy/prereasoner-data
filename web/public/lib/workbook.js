@@ -96,8 +96,14 @@ function revisedTranscript(history){ return REVISIONS.reduce((list,r)=>shared.re
 let HTTPHIST=false;                              // did the /chat body land (authoritative history)? else reconstruct client-side
 let EDITED=false,LASTQ=null;                     // the user edited an input cell (-> offer Recalculate); the last question run
 let RECALCULATING=false,SOURCE_RECALC_ERROR=false;
-let TURN_ANALYSIS=null,VIEWED_ANALYSIS=null;      // current rail identity; analysis revision displayed at left
-let ANALYSIS_ERROR=null;                         // non-modal failure while opening a stored workbook revision
+// The live turn's analysis, and the one whose workbook is at the left (null while the live turn draws its own). That
+// workbook is one answer's: its steps are listed under that answer alone, and a retry changes it only with that answer. It
+// was taken for the last answer's: an earlier answer's workbook, opened, had its steps listed under the last answer as
+// that answer's own (Chrome, 2026-12-25).
+let TURN_ANALYSIS=null,VIEWED_ANALYSIS=null;
+const sameAnalysis=(a,b)=>!!a&&!!b&&a.analysis_id===b.analysis_id&&a.revision===b.revision;
+const ownsWorkbook=(analysis,live)=>VIEWED_ANALYSIS?sameAnalysis(analysis,VIEWED_ANALYSIS):!!live;
+let ANALYSIS_ERROR=null;                         // a stored workbook that did not open: {key: the turn that shows it, words}
 let SEL=null,ANCH=null,INEDIT=false;              // spreadsheet: the ACTIVE cell {sid,r,c}, the selection ANCHor {sid,r,c}, edit mode
 let UNDO=[],REDO=[],DRAG=false;                   // per-sheet undo/redo snapshots; mouse drag-select in progress
 const UNDOCAP=120;
@@ -199,7 +205,7 @@ function analysisHeading(value){
   const id=String(value.analysis_id||''), rev=Number(value.revision)||0;
   const linkable=/^a_[0-9a-f]{32}$/.test(id)&&Number.isInteger(rev)&&rev>=1&&rev<=1000000;
   const link=linkable
-    ? '<button type=button class=analysislink data-analysis="'+id+':'+rev+'" onclick="loadAnalysis(\''+id+'\','+rev+')">'+esc(analysisName(value))+'</button>'
+    ? '<button type=button class=analysislink data-analysis="'+id+':'+rev+'" onclick="loadAnalysis(\''+id+'\','+rev+',{steps:true})">'+esc(analysisName(value))+'</button>'
     : '<span class=analysisname>'+esc(analysisName(value))+'</span>';
   return '<span class=analysisprefix>Reasoning steps for</span> '+link;
 }
@@ -526,9 +532,6 @@ function resultSummary(){
   if(r.rows.length===1) return {k:'result',v:r.columns.map((c,i)=>c+': '+fmt(r.rows[0][i],true)).join('  ·  '),big:false};
   return {k:'result',v:r.rows.length+' rows — see the Result sheet',big:false};
 }
-// Only THIS turn's derivation is "Reasoning steps". Stale sheets (kept from the previous turn so a conversational
-// follow-up's workbook isn't empty) must NOT render here — else an empty/no-data turn ("chennai?" with no Chennai
-// rows) would show the PRIOR turn's steps (e.g. France's world_join/world_filter) under the new question's header.
 // A derivation sheet as a shared rail step (lib/turn-renderer.js): its sentence, lineage and backend.
 function railStep(s){ return {viewName:s.viewName||'',name:dispName(s),description:s.desc||dispName(s),inputs:s.inputs||[],sql:s.sql||'',
   sectionId:s.section||'',sectionLabel:s.sectionLabel||'',ran:sheetSource(s).ran}; }
@@ -537,8 +540,10 @@ function stepLink(s,index){
   step.lineage=shared.stepLineage(step,BOOK.filter(x=>x.cls==='deriv').map(railStep),SHEETS.length===1?(SHEETS[0].name||'your data'):'your data');
   return shared.renderStepLink(step,index,{onclick:"pickStep('"+s.id+"')",attrs:'data-sheet="'+s.id+'"',
     title:'Open the “'+dispName(s)+'” sheet and its emitted source'+(step.lineage?' — built from: '+step.lineage:'')}); }
-function derivLinks(){
-  const steps=BOOK.filter(s=>s.cls==='deriv'&&!s.stale).map((sheet,index)=>({
+// The steps of the workbook at the left. The live turn's are its own alone: the sheets of the turn before it stay there,
+// stale, until it draws one, and a turn with none ("chennai?" with no Chennai rows) would show that turn's steps.
+function derivLinks(live){
+  const steps=BOOK.filter(s=>s.cls==='deriv'&&!(live&&s.stale)).map((sheet,index)=>({
     source:sheet,index,label:sheet.desc||dispName(sheet),detail:sheet.desc||'',kind:sheet.op||'',isOutput:!!sheet.result,
     sectionId:sheet.section||'',sectionLabel:sheet.sectionLabel||'',sectionQuestion:sheet.sectionQuestion||'',
     sectionInputs:sheet.sectionInputs||[]}));
@@ -547,13 +552,14 @@ function liveAsks(){                                          // what the engine
   const asks=CALLS.map(c=>c.read_as||c.question);
   return asks.length||!READ_AS?asks:[READ_AS];
 }
-// The live turn's steps, closed until the person opens them. STEPS_OPEN: a page opened from an analysis link shows them.
-let STEPS_OPEN=false;
-function reasoningHtml(){
-  if(!ORCH) return '';
-  const body=shared.renderAsks(liveAsks(),question)+derivLinks();
-  if(!body&&!TURN_ANALYSIS) return '';
-  return shared.renderReasoningPanel({titleHtml:TURN_ANALYSIS?analysisHeading(TURN_ANALYSIS):'Reasoning steps',bodyHtml:body,open:STEPS_OPEN});
+// What a turn was read as, and its steps: listed where its workbook is the one at the left, else the name that opens it.
+// They are closed until the person opens them, or its workbook by its name (STEPS_OPEN: that turn's key).
+let STEPS_OPEN=null;
+function reasoningHtml(key,q,read,analysis,live){
+  const steps=ownsWorkbook(analysis,live)?derivLinks(live):'', name=analysisHeading(analysis);
+  return shared.renderAsks(read,q)+(steps
+    ?shared.renderReasoningPanel({titleHtml:name||'Reasoning steps',bodyHtml:steps,open:key===STEPS_OPEN})
+    :name?'<div class=turn-analysis>'+name+'</div>':'');
 }
 // A failure's one way on. To ask again is the same turn's, under its key, so the answer takes the failed turn's place in
 // the chat the server keeps (engine/conversations.py TurnStore.record). It reloaded the page, which drew the failure again
@@ -569,8 +575,10 @@ function askAgain(){
   if(!(FAILMSG||SLOW)||!question)return;
   const key=TURN_KEY; resetRun(); TURN_KEY=key; paint(); toEnd(); startRun();
 }
+// Why a turn's workbook did not open, where its name was pressed: it stood under the last answer, out of sight.
+function unopenedNote(key){ return ANALYSIS_ERROR&&ANALYSIS_ERROR.key===key?'<div class=turn-note role=alert>'+esc(ANALYSIS_ERROR.words)+'</div>':''; }
 function turnHtml(){                                          // the CURRENT (live) turn's assistant block
-  const notes=(ANALYSIS_ERROR?'<div class=turn-note role=alert>'+esc(ANALYSIS_ERROR)+'</div>':'')
+  const notes=unopenedNote(TURN_KEY)
     +(SHEETS_NOTE?'<div class=turn-note>'+esc(SHEETS_NOTE)+'</div>':'');
   const unsaved=UNSAVED&&SETTLED&&!SAVE_ERROR?'<div class="turn-note after">'+esc(UNSAVED)+'</div>':'';
   return notes+(FAILMSG?shared.renderFailure(FAILMSG,failureAction()):turnBody()+unsaved);
@@ -582,9 +590,8 @@ function checkMark(check,index,retrying){
 }
 function archivedTurnHtml(t,index){                           // an earlier turn, from what it keeps
   if(t.failed) return shared.renderFailure(t.reply);
-  const meta=analysisHeading(t.analysis)+shared.renderAsks(t.read||[],t.q);
-  return (t.note?'<div class=turn-note>'+esc(t.note)+'</div>':'')+shared.renderAssistantTurn({
-    reasoningHtml:meta?'<div class=turn-analysis>'+meta+'</div>':'',reply:t.reply,checkHtml:checkMark(t.check||null,index,t.retrying)});
+  return unopenedNote(keyOf(t))+(t.note?'<div class=turn-note>'+esc(t.note)+'</div>':'')+shared.renderAssistantTurn({
+    reasoningHtml:reasoningHtml(keyOf(t),t.q,t.read||[],t.analysis),reply:t.reply,checkHtml:checkMark(t.check||null,index,t.retrying)});
 }
 // Retry (engine/retry.py: Gemini 4 Neon writes the query): the turn's question asked again with retry:true, in the
 // background. The turn's icon loads, the question box stays open, and the retry's answer takes the turn's place in
@@ -626,22 +633,23 @@ async function retryTurn(index){
   if(!told&&asked&&Date.now()-asked>shared.TRACE_START_MS&&convId()===cid) retried=await keptRetryOf(key,was,cid);
   if(convId()!==cid)return;                                   // another chat is open by now
   const now=shared.revisedTurn(was,retried), at=CHAT.findIndex(t=>t.key===key);
+  const book=now.replaced&&!now.withdrawn&&retried.analysis&&retried.analysis.slug?Object.assign({},retried.analysis):null;
+  const own=ownsWorkbook(at>=0?CHAT[at].analysis:TURN_ANALYSIS,at<0);   // asked before the answer changes
   if(at>=0){ const t=CHAT[at]; t.retrying=false; t.reply=now.reply; t.check=now.check;
-    if(now.replaced){ if(now.withdrawn)t.analysis=null;
-      else if(retried.analysis&&retried.analysis.slug)t.analysis=Object.assign({},retried.analysis);
-      t.read=retried.calls.map(c=>c.read_as||c.question); } }
+    if(now.replaced){ if(now.withdrawn||book)t.analysis=book; t.read=retried.calls.map(c=>c.read_as||c.question); } }
   else if(TURN_KEY===key&&SETTLED){ RETRYING=false; CHECK=now.check;
-    if(now.replaced){ REVISED=true; CONV=REPLY=now.reply; CALLS=retried.calls; }
-    if(now.withdrawn) withdrawReading(); }
+    if(now.replaced){ REVISED=true; CONV=REPLY=now.reply; CALLS=retried.calls; if(now.withdrawn||book)TURN_ANALYSIS=book; }
+    if(now.withdrawn){ VIEWS=[]; J=null; EXEC=null; STATUS='Done'; } }
   else return;                                                // the turn is gone
+  if(now.withdrawn&&own) withdrawReading();
   if(now.replaced){ REVISIONS.push({q:q,was:was.reply,now:now.reply}); HISTORY=revisedTranscript(HISTORY);
     try{ sessionStorage.setItem('pr_orch_history', JSON.stringify(HISTORY)); }catch(_){} }
   renderRail();
   if(SETTLED||FAILMSG) saveConvState();                       // a question still being answered is saved when it ends, whole
-  // The live turn's workbook follows its answer: the retry's stored analysis opens in place of the first reading's.
-  if(at<0&&now.replaced&&retried.analysis&&retried.analysis.slug){ noteAnalysis(retried.analysis);
-    if(await loadAnalysis(retried.analysis.analysis_id,retried.analysis.revision)&&TURN_KEY===key){
-      const n=BOOK.filter(s=>s.cls==='deriv').length; STATUS=n?answeredStatus(n):'Done'; renderRail(); } }
+  // The workbook at the left follows its answer: the retry's stored analysis opens in place of the first reading's. While
+  // another answer's is open it stays, and the turn's name opens the retry's.
+  if(book&&own&&await loadAnalysis(book.analysis_id,book.revision)&&TURN_KEY===key){
+    const n=BOOK.filter(s=>s.cls==='deriv').length; STATUS=n?answeredStatus(n):'Done'; renderRail(); }
 }
 // A retry whose request ended without its outcome (Hosting ends a request at 60 s; a written query can take longer) runs
 // on, and the server keeps what it found beside the turn. The page called each of them unfinished (2026-12-24). A retry
@@ -664,8 +672,8 @@ function owedRetry(){
 // The live turn: its answer with its steps and its mark, the reply as it is written, or what it is doing now. A step still
 // being drawn is on the sheet at the left, so an orchestrated turn shows one line until the answer comes.
 function turnBody(){
-  if(CONV) return shared.renderAssistantTurn({reasoningHtml:reasoningHtml(),reply:CONV,checkHtml:SETTLED?checkMark(CHECK,null,RETRYING):'',
-    afterHtml:(!ORCH&&PRESENT?derivLinks():'')+(CONVPROP?'<button type=button class=turn-action onclick="runProposed()">Run “'+esc(CONVPROP)+'”</button>':'')});
+  if(CONV) return shared.renderAssistantTurn({reasoningHtml:ORCH?reasoningHtml(TURN_KEY,question,liveAsks(),TURN_ANALYSIS,true):'',reply:CONV,checkHtml:SETTLED?checkMark(CHECK,null,RETRYING):'',
+    afterHtml:(!ORCH&&PRESENT?derivLinks(true):'')+(CONVPROP?'<button type=button class=turn-action onclick="runProposed()">Run “'+esc(CONVPROP)+'”</button>':'')});
   if(CONVPENDING) return shared.renderStatus(STATUS);
   // LIVE PROSE: an orchestrated turn streams its growing reply onto the turn's RTDB `reply` node (coalesced full-state
   // writes); settle() then swaps in the authoritative CONV text. The reply is the engine's answer, and its mark (CHECK,
@@ -675,7 +683,7 @@ function turnBody(){
     :shared.renderStatus(STATUS);
   if(ORCH) return STATUS?shared.renderStatus(STATUS):'';         // its saved workbook is being opened
   const looked=ORCH?'':BOOK.filter(s=>s.cls==='ref').map(s=>'<button type=button class=steplink data-sheet="'+s.id+'" onclick="pick(\''+s.id+'\')">'
-    +'<span class=stx>Looked up '+esc(s.name)+'</span></button>').join('')+derivLinks();
+    +'<span class=stx>Looked up '+esc(s.name)+'</span></button>').join('')+derivLinks(true);
   if(!SETTLED) return shared.renderStatus(STATUS)+looked;
   const result=resultSummary();
   return '<div class=statusline>&#10003; '+esc(STATUS)+'</div>'+looked
@@ -736,9 +744,11 @@ async function loadAnalysis(analysisId,revision,options){
   options=options||{};
   const oldStatus=STATUS,{cid,current}=analysisRequest();
   if(!current())return false;
+  const wanted={analysis_id:analysisId,revision:Number(revision)}, turn=turnOf(wanted);
   const known=[TURN_ANALYSIS].concat(CHAT.map(turn=>turn.analysis)).find(item=>item&&item.analysis_id===analysisId);
   const opening=OPENING=analysisId+':'+revision;
   ANALYSIS_ERROR=null; STATUS='Opening '+analysisName(known)+'…'; renderRail();
+  if(options.focusTurn&&turn)putTurn(turn,parseFloat(getComputedStyle($('rail')).paddingTop));   // where a chat's first turn stands
   try{
     const token=await window.ensureToken();
     if(!current())return false;
@@ -749,8 +759,7 @@ async function loadAnalysis(analysisId,revision,options){
     if(!current())return false;
     if(!response.ok||!payload||!payload.response)throw new Error((payload&&payload.error)||'analysis unavailable');
     const answer=RESULT_WIRE.decode(payload.response), descriptor=payload.analysis||answer.analysis;
-    const matches=meta=>meta&&meta.analysis_id===analysisId&&meta.revision===Number(revision);
-    if(!matches(descriptor)||(answer.analysis&&!matches(answer.analysis))||
+    if(!sameAnalysis(descriptor,wanted)||(answer.analysis&&!sameAnalysis(answer.analysis,wanted))||
         (payload.conversation_id&&payload.conversation_id!==cid)||(options.recovering&&descriptor.stale))
       throw new Error('different or stale analysis');
     if(Array.isArray(answer.views))answer.views=answer.views.map(v=>RESULT_WIRE.table(v));
@@ -783,36 +792,56 @@ async function loadAnalysis(analysisId,revision,options){
         output.columnProvenance=answer.result.column_provenance||output.columnProvenance||[]; }
       output.result=true; ACTIVE=output.id;
     } else ACTIVE=(BOOK.find(s=>s.cls==='input')||BOOK[0]||{}).id||null;
-    VIEWED_ANALYSIS=descriptor?Object.assign({},descriptor):null; ANALYSIS_ERROR=null;
-    if(options.focusTurn){
+    VIEWED_ANALYSIS=Object.assign({},descriptor); ANALYSIS_ERROR=null;
+    // What the question was read as is kept with its workbook, not with the turn the server keeps.
+    const read=answer.read_as?[String(answer.read_as)]:[], held=CHAT.find(t=>sameAnalysis(t.analysis,descriptor));
+    if(held&&!(held.read&&held.read.length))held.read=read;
+    if(sameAnalysis(TURN_ANALYSIS,descriptor)&&!liveAsks().length)CALLS=read.map(question=>({question}));
+    if(options.focusTurn&&!turn){                             // a chat whose turns were not kept: this answer alone
       const linked=payload.turn&&typeof payload.turn==='object'?payload.turn:{};
       const linkedQuestion=String(linked.question||payload.question||answer.question||'').trim();
       const summary=resultSummary();
       const linkedReply=String(linked.reply||'').trim()||(summary
         ? (summary.k==='result'?summary.v:(summary.k+': '+summary.v))
         : 'This analysis is shown in the workbook.');
-      CHAT=[]; question=linkedQuestion||question; TURN_ANALYSIS=descriptor?Object.assign({},descriptor):null;
-      TURN_KEY=newTurnKey(); RETRYING=false; REVISED=false; OWED=false; CHECK=null;   // another turn is on screen: no retry still out is its
-      CONV=linkedReply; STEPS_OPEN=true; setHeaderTitle(question);
+      CHAT=[]; question=linkedQuestion||question; TURN_ANALYSIS=Object.assign({},descriptor);
+      TURN_KEY=newTurnKey(); RETRYING=false; REVISED=false; OWED=true;   // another turn is on screen: no retry still out is its, and opened again it is not retried by itself
+      CHECK=answer.check||null; CALLS=read.map(question=>({question})); CONV=linkedReply; setHeaderTitle(question);
     }
+    if(options.steps||options.focusTurn)STEPS_OPEN=turn||TURN_KEY;
     AUTO=false; STATUS=oldStatus; OPENING='';
     if(options.recovering) SHEETS_NOTE='This is the latest saved workbook. The chat’s earlier answers could not be restored.';
-    paint(); if(options.persist!==false)saveConvState();return true;
+    // Its steps unfold under its answer, and another's fold: the answer opened stays where the person sees it.
+    const top=turn&&turnTop(turn); paint(); if(turn)putTurn(turn,top);
+    if(options.persist!==false)saveConvState();return true;
   }catch(error){
     if(!current())return false;
     if(options.recovering){fail('The saved workbook could not be opened. Your question was not run again.',{way:'reload'});return false;}
-    STATUS=oldStatus; ANALYSIS_ERROR='Could not open that workbook. Please try again.'; renderRail();
+    STATUS=oldStatus; ANALYSIS_ERROR={key:turn||TURN_KEY,words:'Could not open that workbook. Please try again.'}; renderRail();
     console.error('analysis load failed',error&&error.name||'Error');
     return false;
   }finally{ if(OPENING===opening){ OPENING=''; markOpened(); } }
 }
 let THREAD=null;                                              // the chat on screen (turn-renderer.js createThread)
 function toEnd(){ if(THREAD)THREAD.toEnd(); }
+// A turn of the chat by its key (one saved before turns had keys is its own), the last turn that names an analysis (its
+// answer's, or in its mark that of the answer a retry replaced), and where a turn stands below the top of the rail.
+const keyOf=t=>t.key||t;
+const namesAnalysis=(analysis,own,check)=>sameAnalysis(analysis,own)||sameAnalysis(analysis,check&&check.first&&check.first.analysis);
+function turnOf(analysis){
+  if(namesAnalysis(analysis,TURN_ANALYSIS,CHECK))return TURN_KEY;
+  const held=CHAT.slice().reverse().find(t=>!t.failed&&namesAnalysis(analysis,t.analysis,t.check)); return held?keyOf(held):null;
+}
+function turnTop(key){
+  const at=CHAT.findIndex(t=>keyOf(t)===key);
+  return $('thread').children[at<0?CHAT.length:at].getBoundingClientRect().top-$('rail').getBoundingClientRect().top;
+}
+function putTurn(key,top){ $('rail').scrollTop+=turnTop(key)-top; }
 function renderRail(){
   const box=$('thread');
   if(box){
     THREAD=THREAD||shared.createThread(box,$('rail'));
-    const parts=CHAT.map((t,index)=>({key:t.key||t,html:shared.renderTurn({question:t.q,assistantHtml:archivedTurnHtml(t,index)})}));
+    const parts=CHAT.map((t,index)=>({key:keyOf(t),html:shared.renderTurn({question:t.q,assistantHtml:archivedTurnHtml(t,index)})}));
     parts.push({key:TURN_KEY,html:question?shared.renderTurn({question,assistantHtml:turnHtml()})
       :'<div class=turn-pair><div class="turn ai">'+turnHtml()+'</div></div>'});   // a page holding no conversation asks nothing
     if(SAVE_ERROR) parts.push({key:'save',html:shared.renderFailure(SAVE_ERROR,{label:'Save again',attrs:'onclick="saveAgain()"'})});
@@ -824,8 +853,8 @@ function renderRail(){
   // its history is client-side, but server-side grouping + the shareable URL still need the id threaded.
   const btn=$('chatsend'); if(btn) btn.disabled=!canFollowUp();
 }
-// Which sheet and which workbook are open is marked on what is drawn, not written into the turns: opening one changes no
-// turn, so the chat stays where the person was reading. Every click on a step took them to the end of it (2026-12-24).
+// Which sheet is open, and which workbook, is marked on what is drawn, not written into the turns: opening a sheet changes
+// no turn, so the chat stays where the person was reading. Every click on a step took them to the end of it (2026-12-24).
 function markOpened(){
   const viewed=VIEWED_ANALYSIS?VIEWED_ANALYSIS.analysis_id+':'+VIEWED_ANALYSIS.revision:'';
   $('thread').querySelectorAll('[data-sheet],[data-analysis]').forEach(link=>{
@@ -1319,18 +1348,18 @@ function recalc(){                                            // re-run the last
    conversation. Unresolved text columns surface here as empty sheets to fill and reuse. ---- */
 let MSEEN=new Set();                                          // master/unresolved names already surfaced (no dupes)
 const referenceKey=(name,cols)=>String((cols&&cols[0])||name||'').trim().toLowerCase();
-function dropStale(){
+function dropStale(){                                         // the live turn draws its own sheets: the workbook is its from here
+  VIEWED_ANALYSIS=TURN_ANALYSIS;
   if(!BOOK.some(s=>s.stale))return;
   BOOK=BOOK.filter(s=>!s.stale);
   if(!BOOK.some(s=>s.id===ACTIVE)) ACTIVE=BOOK.length?BOOK[0].id:null;
 }
-// The live turn's retry found that the sheet cannot answer the question (turn-renderer.js revisedTurn: withdrawn). The
-// first reading's steps and result are then no answer's and leave the workbook with it: a filter step that kept one
-// row and a result of 1 stood beside "The spreadsheet does not include a country column" (2026-12-22). The
-// person's own sheets and saved reference data stay.
+// The retry of the answer whose workbook is at the left found that the sheet cannot answer the question
+// (turn-renderer.js revisedTurn: withdrawn). The first reading's steps and result are then no answer's and leave the
+// workbook with it: a filter step that kept one row and a result of 1 stood beside "The spreadsheet does not include a
+// country column" (2026-12-22). The person's own sheets and saved reference data stay.
 function withdrawReading(){
-  BOOK=BOOK.filter(s=>s.cls==='input'||s.cls==='master');
-  VIEWS=[]; J=null; EXEC=null; TURN_ANALYSIS=null; STATUS='Done';
+  BOOK=BOOK.filter(s=>s.cls==='input'||s.cls==='master'); VIEWED_ANALYSIS=null;
   if(!BOOK.some(s=>s.id===ACTIVE)) ACTIVE=BOOK.length?BOOK[0].id:null;
   paint();
 }
@@ -1759,7 +1788,7 @@ function keptAnswerTurn(j,kept){
     if(last&&last.role==='assistant') out[out.length-1]={role:'assistant',content:kept.reply}; return out; };
   if(list){ HISTORY=revisedTranscript(answered(list)); HTTPHIST=true; } else if(SETTLED) HISTORY=answered(HISTORY);
   // a turn picked up after a reload saw its trace again in pieces: its workbook is opened whole
-  const drawn=!!(book&&TURN_ANALYSIS&&TURN_ANALYSIS.analysis_id===book.analysis_id&&TURN_ANALYSIS.revision===book.revision)&&!(ATTEMPT&&ATTEMPT.resumed);
+  const drawn=sameAnalysis(book,TURN_ANALYSIS)&&!(ATTEMPT&&ATTEMPT.resumed);
   REPLY=kept.reply; if(!RETRYING&&!OWED) CHECK=kept.check||null;
   if(kept.calls) CALLS=kept.calls.slice();
   if(book) TURN_ANALYSIS=Object.assign({},book);
@@ -1923,7 +1952,7 @@ function resetRun(){
   EXEC_BY_KEY=new Map();
   CALLS=[]; SEEN_CALL=new Set(); REPLY=null; HTTPHIST=false; CHECK=null;  // orchestrated turn state (HISTORY persists across turns)
   RETRYING=false; REVISED=false; OWED=false; TURN_KEY=newTurnKey();   // a new live turn: a retry still out belongs to the archived one
-  TURN_ANALYSIS=null; ANALYSIS_ERROR=null; SHEETS_NOTE=null; FAILWAY=''; STEPS_OPEN=false;
+  TURN_ANALYSIS=null; ANALYSIS_ERROR=null; SHEETS_NOTE=null; FAILWAY=''; STEPS_OPEN=null;
   SLOW=false; OPENING=''; UNSAVED='';
   callSubs.forEach(u=>{try{u();}catch(_){}}); callSubs=[];
   SEEN=new Set(); SEEN_R=new Set(); AUTO=true;
@@ -2058,14 +2087,15 @@ async function run(){
       // analysis when one made any (its sheets are not this snapshot's).
       const local=(st.sheets||[]).filter(item=>item.cls==='master');
       if((analysis||st.behind)&&restoreConvState({...st,behind:false,compacted:false,sheets:local})){
-        if(analysis)await loadAnalysis(analysis.analysis_id,analysis.revision); restored=true;
+        if(analysis&&!linkedAnalysis)await loadAnalysis(analysis.analysis_id,analysis.revision); restored=true;
       }else{fail('This chat could not be drawn as it was saved. It is kept as it is.',{way:'reload'});return;}
     }
   } }catch(error){fail('This chat could not be drawn as it was saved. It is kept as it is.',{way:'reload'});return;}
   await restoreInputEdits();                                  // the person's edit not yet recalculated, over the stored sheets
   if(linkedAnalysis){
-    // An immutable analysis URL is sufficient to restore the workbook even when this browser has no
-    // render snapshot. Never re-run (and potentially bill) the opening question just to open a link.
+    // The chat opens at the answer the link names, its workbook at the left, its steps under it. It showed that answer
+    // alone, without its mark, what it was read as or the rest of the chat ("Open full analysis", 2026-12-25). The link is
+    // enough where nothing of the chat was kept: the opening question is never asked again (and billed) to open one.
     if(!restored){SETTLED=true;DONE=true;STATUS='';}
     const drawn=await loadAnalysis(linkedAnalysis.analysis_id,linkedAnalysis.revision,{focusTurn:true,persist:false});
     if(drawn===false&&!restored&&ANALYSIS_ERROR){ ANALYSIS_ERROR=null; fail('That workbook could not be opened.',{way:'reload'}); }

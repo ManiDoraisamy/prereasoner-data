@@ -339,31 +339,182 @@ test('a question asked from an analysis link is in the chat after a reload', asy
   expect(chat.asked).toHaveLength(2);
 });
 
+// The workbook at the left is one answer's. The page took it for the last answer's (Chrome, 2026-12-25).
+const right = {state: 'served', level: 'very_likely_correct', confidence: 0.99, reason: 'Sure of it.'};
+const doubt = {state: 'served', level: 'likely_wrong', confidence: 0.4, reason: 'Two readings are close.'};
+const wrong = {state: 'erred', level: 'very_likely_wrong', confidence: 0.1, reason: 'This answer is very likely wrong.'};
+const kept = (value, rows) => [{...view(rows), name: 'kept', op: 'filter', label: 'kept rows', is_output: false}, view(value)];
+// Each answer: its question, its words, its workbook, the steps of that and its mark. Long words make each taller than the chat.
+const more = ' ' + 'It adds up every order in the sheet. '.repeat(40);
+const said = [
+  {question: 'total amount', words: 'Your total is 180.' + more, analysis: book(1), views: [view(180)], value: 180, check: right},
+  {question: 'and in Paris?', words: 'The Paris total is 120.' + more, analysis: book(2, 'Paris total'), views: kept(120, 1), value: 120, check: doubt},
+  {question: 'and in Lyon?', words: 'The Lyon total is 60.' + more, analysis: book(3, 'Lyon total'), views: kept(60, 2), value: 60, check: wrong}];
+const steps = (page, index) => page.locator('.turn-pair').nth(index).locator('.steplink');
+// Every workbook the server keeps, -> the analyses read.
+async function workbooks(page, broken = '') {
+  const reads = [];
+  await page.route('**/api/analysis?*', route => {
+    const id = new URL(route.request().url()).searchParams.get('analysis_id'), one = said.find(item => item.analysis.analysis_id === id);
+    reads.push(id);
+    if (id === broken || !one) return route.fulfill({status: 404, json: {error: 'analysis not found'}});
+    return route.fulfill({json: {conversation_id: conversation, analysis: one.analysis, question: one.question, turn: {question: one.question, reply: one.words},
+      response: {question: one.question, conversation_id: conversation, analysis: one.analysis, views: one.views, check: one.check,
+        read_as: 'the reading of ' + one.question, result: {columns: ['total'], rows: [[one.value]]}}}});
+  });
+  return reads;
+}
+async function ask(page, chat, count) {
+  const one = said[count - 1];
+  if (count > 1) await follow(page, one.question);
+  (await sent(chat, count)).answer(reply(one.words, {question: one.question, analysis: one.analysis, value: one.value, check: one.check === wrong ? doubt : one.check,
+    engine: {views: one.views}}));
+  await answers(page, one.words.slice(0, 20));
+}
+
+test('an earlier answer\'s workbook, opened, lists its steps under that answer', async ({page}) => {
+  // They were listed under the last answer, as that answer's own.
+  await page.setViewportSize({width: 1366, height: 560});
+  const chat = await openChat(page), reads = await workbooks(page);
+  await ask(page, chat, 1);
+  await ask(page, chat, 2);
+  await turn(page).locator('.reasoning-header').click();
+  await expect(steps(page, 1)).toHaveCount(2);
+  await expect(steps(page, 0)).toHaveCount(0);
+
+  const first = page.locator('.turn-analysis .analysislink');
+  await first.scrollIntoViewIfNeeded();
+  const at = async () => (await page.locator('.turn.user').first().boundingBox()).y, before = await at();
+  await first.click();
+  await expect(page.locator('.wb.result tbody')).toContainText('180');
+  await expect(steps(page, 0)).toHaveCount(1);
+  await expect(steps(page, 0)).toBeVisible();                                      // its name was pressed for them
+  const header = page.locator('.turn-pair').first().locator('.reasoning-header');
+  await header.click();
+  await expect(steps(page, 0)).toBeHidden();
+  await header.click();
+  await expect(steps(page, 0)).toBeVisible();
+  await expect(steps(page, 1)).toHaveCount(0);
+  await expect(page.locator('.turn-check')).toHaveCount(2);
+  expect(Math.abs(await at() - before)).toBeLessThanOrEqual(1);                    // the answer opened stays where it was
+
+  await turn(page).locator('.turn-analysis .analysislink').click();
+  await expect(page.locator('.wb.result tbody')).toContainText('120');
+  await expect(steps(page, 1)).toHaveCount(2);
+  await expect(steps(page, 0)).toHaveCount(0);
+  expect(reads).toEqual([book(1).analysis_id, book(2).analysis_id]);
+});
+
+test('a turn that makes no workbook lists no steps, and the one on the screen stays its answer\'s', async ({page}) => {
+  // After a reload the last workbook's steps were listed under it.
+  const chat = await openChat(page);
+  await ask(page, chat, 1);
+  await follow(page, 'thank you');
+  (await sent(chat, 2)).answer({reply: 'You are welcome.', conversation_id: conversation, history: [], traces: []});
+  await answers(page, 'You are welcome.');
+  for (const when of ['answered', 'reloaded']) {
+    if (when === 'reloaded') { await page.reload(); await answers(page, 'You are welcome.'); }
+    await expect(page.locator('.wb.result tbody'), when).toContainText('180');
+    await expect(turn(page).locator('.turn-reasoning'), when).toHaveCount(0);
+    await expect(steps(page, 0), when).toHaveCount(1);
+  }
+  // The next one's own sheets take the workbook, and its steps are its own.
+  await follow(page, said[1].question);
+  (await sent(chat, 3)).answer(reply(said[1].words, {question: said[1].question, analysis: said[1].analysis, value: 120, check: doubt, engine: {views: said[1].views}}));
+  await answers(page, 'The Paris total is 120.');
+  await expect(steps(page, 2)).toHaveCount(2);
+  await expect(steps(page, 0)).toHaveCount(0);
+});
+
+for (const [index, which] of ['the first answer', 'an answer between', 'the last answer'].entries()) {
+  test(`a link to ${which} of a chat opens the chat there, whole`, async ({page}) => {
+    // "Open full analysis" showed that answer alone, without its mark or what it was read as.
+    await page.setViewportSize({width: 1366, height: 560});
+    const turns = said.map((one, seq) => keptTurn('turn-' + seq, one.question, one.words, {seq: seq + 1, analysis: one.analysis, check: one.check}));
+    await page.route('**/api/conversation?id=*', route => route.fulfill({json: {conversation_id: conversation, question: 'total amount', tables: orders, state: null, turns}}));
+    const reads = await workbooks(page), linked = page.locator('.turn-pair').nth(index);
+    const chat = await openChat(page, {question: null, tables: null, turns, address: `/reason/${conversation}?analysis_id=${said[index].analysis.analysis_id}&revision=1`});
+    await expect(page.locator('.wb.result tbody')).toContainText(String(said[index].value));
+    await expect(page.locator('.turn.user')).toHaveText(said.map(one => one.question));
+    await expect(page.locator('.turn-check')).toHaveCount(3);
+    await expect(linked.locator('.turn-check')).toHaveClass(new RegExp('check-' + said[index].check.level));
+    await expect(linked.locator('.cotask')).toHaveText('read as “the reading of ' + said[index].question + '”');
+    await expect(linked.locator('.steplink')).toHaveCount(said[index].views.length);
+    await expect(linked.locator('.steplink').first()).toBeVisible();
+    await expect(page.locator('.steplink')).toHaveCount(said[index].views.length);
+    const at = (await linked.boundingBox()).y - (await page.locator('#rail').boundingBox()).y;
+    expect(Math.abs(at - 20)).toBeLessThanOrEqual(1);                              // where a chat's first turn stands
+    expect(reads).toEqual([said[index].analysis.analysis_id]);
+    expect(chat.asked).toEqual([]);                                                // nothing asked again, the wrong answer's retry included
+  });
+}
+
+test('a workbook that does not open says so at its own answer', async ({page}) => {
+  // The words stood under the last answer, out of sight of the name that was pressed.
+  const chat = await openChat(page);
+  await workbooks(page, book(1).analysis_id);
+  await ask(page, chat, 1);
+  await ask(page, chat, 2);
+  await page.locator('.turn-analysis .analysislink').click();
+  await expect(page.locator('.turn-pair').first().locator('.turn-note')).toHaveText('Could not open that workbook. Please try again.');
+  await expect(turn(page).locator('.turn-note')).toHaveCount(0);
+  await expect(page.locator('.wb.result tbody')).toContainText('120');
+  await expect(steps(page, 1)).toHaveCount(2);
+});
+
+for (const outcome of ['answers', 'finds the sheet cannot answer']) {
+  test(`a retry that ${outcome} leaves the workbook of another answer on the screen`, async ({page}) => {
+    // The last answer's retry took over whatever was open at the left.
+    const chat = await openChat(page), reads = await workbooks(page);
+    await ask(page, chat, 1);
+    await ask(page, chat, 2);
+    await turn(page).locator('.turn-check summary').click();
+    await turn(page).getByRole('button', {name: 'Retry'}).click();
+    const retry = await sent(chat, 3);
+    expect(retry.body.retry).toBe(true);
+    await page.locator('.turn-analysis .analysislink').click();
+    await expect(page.locator('.wb.result tbody')).toContainText('180');
+    const refused = outcome !== 'answers', words = refused ? 'The sheet names no city.' : 'The Lyon total is 60.';
+    retry.answer(reply(words, {question: said[1].question, analysis: said[2].analysis, value: 60,
+      check: refused ? {state: 'retried', level: null, confidence: null, answerable: false, reason: words} : {state: 'retried', level: 'likely_correct', confidence: null, reason: 'Retried.'},
+      engine: refused ? {analysis: null, views: []} : {}}));
+    await expect(turn(page).locator('.turn-answer')).toContainText(words);
+    await expect(page.locator('.wb.result tbody')).toContainText('180');
+    await expect(steps(page, 0)).toHaveCount(1);
+    await expect(steps(page, 1)).toHaveCount(0);
+    expect(reads).toEqual([book(1).analysis_id]);
+    if (refused) { await expect(turn(page).locator('.analysislink')).toHaveCount(0); return; }
+    await turn(page).locator('.turn-analysis .analysislink').click();              // its name opens the retry's
+    await expect(page.locator('.wb.result tbody')).toContainText('60');
+    await expect(steps(page, 1)).toHaveCount(2);
+    // The answer it replaced opens from the mark, still open. Its steps are no answer's in the chat.
+    await turn(page).locator('.checkfirstbook .analysislink').click();
+    await expect(page.locator('.wb.result tbody')).toContainText('120');
+    await expect(page.locator('.steplink')).toHaveCount(0);
+    await expect(turn(page).locator('.cotask')).toHaveText('read as “the sum of and in Paris?”');
+  });
+}
+
 test('an earlier answer\'s workbook opens after a later question failed', async ({page}) => {
   // Its link did nothing until a question was answered.
-  const chat = await openChat(page);
-  (await sent(chat)).answer(reply('Your total is 180.'));
-  await answers(page, 'Your total is 180.');
-  await follow(page, 'and in Paris?');
-  (await sent(chat, 2)).answer({error: 'chat request timed out'}, 504);
+  const chat = await openChat(page), reads = await workbooks(page);
+  await ask(page, chat, 1);
+  await ask(page, chat, 2);
+  await follow(page, 'and in Lyon?');
+  (await sent(chat, 3)).answer({error: 'chat request timed out'}, 504);
   await expect(failure(page)).toHaveText('That took too long. Please try again.');
-  const reads = [];
-  await page.route('**/api/analysis?*', route => { reads.push(new URL(route.request().url()).searchParams.get('analysis_id'));
-    return route.fulfill({json: {analysis: book(1), question: 'total amount', turn: {question: 'total amount', reply: 'Your total is 180.'},
-      response: {question: 'total amount', conversation_id: conversation, analysis: book(1), views: [view(180)], result: {columns: ['total'], rows: [[180]]}}}}); });
-  await page.locator('.analysislink').first().click();
+  await expect(steps(page, 1)).toHaveCount(2);                                     // the workbook on the screen is still the last answer's
+  await page.locator('.turn-analysis .analysislink').click();
   await expect.poll(() => reads).toEqual([book(1).analysis_id]);
   await expect(page.locator('.wb.result tbody')).toContainText('180');
+  await expect(steps(page, 0)).toHaveCount(1);
   await expect(failure(page)).toHaveText('That took too long. Please try again.');
 });
 
-test('a press anywhere on the header of the steps opens them; its name opens their workbook while another is on screen', async ({page}) => {
+test('a press anywhere on the header of the steps opens and closes them', async ({page}) => {
   // The name is a button for its workbook. With that one on screen already a press on it did nothing: half of the header
   // was dead, and CI's wider letters put the middle of it there.
-  const chat = await openChat(page), reads = [], totals = {[book(1).analysis_id]: [book(1), 180], [book(2).analysis_id]: [book(2, 'Paris total'), 120]};
-  await page.route('**/api/analysis?*', route => { const id = new URL(route.request().url()).searchParams.get('analysis_id'), [analysis, total] = totals[id]; reads.push(id);
-    return route.fulfill({json: {analysis, question: 'total amount', turn: {question: 'total amount', reply: 'Your total.'},
-      response: {question: 'total amount', conversation_id: conversation, analysis, views: [view(total)], result: {columns: ['total'], rows: [[total]]}}}}); });
+  const chat = await openChat(page), reads = await workbooks(page);
   const press = async () => { const at = await turn(page).locator('.reasoning-header .analysislink').boundingBox();
     await page.mouse.click(at.x + at.width / 2, at.y + at.height / 2); };
   const steps = turn(page).locator('.reasontree');
@@ -374,18 +525,6 @@ test('a press anywhere on the header of the steps opens them; its name opens the
   await press();
   await expect(steps).toBeHidden();
   expect(reads).toEqual([]);
-
-  await follow(page, 'and in Paris?');
-  (await sent(chat, 2)).answer(reply('The Paris total is 120.', {question: 'and in Paris?', analysis: book(2, 'Paris total'), value: 120}));
-  await answers(page, 'The Paris total is 120.');
-  await page.locator('.turn-analysis .analysislink').click();
-  await expect(page.locator('.wb.result tbody')).toContainText('180');
-  await press();
-  await expect(page.locator('.wb.result tbody')).toContainText('120');
-  expect(reads).toEqual([book(1).analysis_id, book(2).analysis_id]);
-  await expect(steps).toBeHidden();
-  await press();
-  await expect(steps).toBeVisible();
 });
 
 test('a chat whose last question failed opens on the failure, and Try again asks it under its key', async ({page}) => {
@@ -498,12 +637,12 @@ for (const way of ['the live trace', 'the reply alone']) {
     if (way === 'the live trace') await trace(page, first.body.turnId, 'calls/0', {jobId: 'job-11', question: 'the sum of total amount'});
     first.answer(reply('Your total is 180.'));
     await answers(page, 'Your total is 180.');
-    const read = turn(page).locator('.cotask'), steps = turn(page).locator('.reasoning-header');
-    await steps.click();
+    const read = turn(page).locator('.cotask');
     await expect(read).toHaveText('read as “the sum of total amount”');
+    await expect(read).toBeVisible();                                             // over the closed steps, as in the add-ons
     await page.reload();
     await answers(page, 'Your total is 180.');
-    await steps.click();
     await expect(read).toHaveText('read as “the sum of total amount”');
+    await expect(read).toBeVisible();
   });
 }

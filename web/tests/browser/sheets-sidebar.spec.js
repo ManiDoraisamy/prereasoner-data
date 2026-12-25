@@ -933,6 +933,7 @@ test.describe('a question whose request is cut while it runs', () => {
 
 test('the send button works while the sidebar opens, as the Enter key does', async ({page}) => {
   await openSidebar(page, orders, {}, {delays: {getSidebarContext: 1500, restorePrereasonerSheetConversation: 1500}});
+  await page.waitForFunction(() => window.__calls.some(call => call.name === 'getSidebarContext'));   // the read it must not wait for begins here
   await page.locator('#question').fill('total amount');
   await page.locator('#send').click({timeout: 1000});
   await expect(page.locator('#liveTurn .turn.user')).toHaveText('total amount');

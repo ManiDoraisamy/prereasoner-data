@@ -494,15 +494,15 @@ test('sign in, upload, answer, inspect trace, follow up, and delete',async({page
 
   // A Sheets reasoning link carries one immutable analysis revision. Opening it must select that
   // workbook and turn, not whichever analysis happened to be active in this browser session. It
-  // must also work in a fresh tab with no local render snapshot and must not re-run the question.
+  // must also work in a fresh tab with no local render snapshot, there too in the whole chat, and
+  // must not re-run the question.
   await page.evaluate(()=>sessionStorage.removeItem('pr_conv_state'));
   const requestsBeforeLinkedOpen=(await (await page.request.get('/__state')).json()).requestCount;
   await page.goto('/reason/c_0123456789abcdef0123456789abcdef?analysis_id=a_11111111111111111111111111111111&revision=1');
   await expect(page.locator('.wb.result tbody')).toContainText('180');
   await expect(page.locator('.analysislink.on')).toHaveText('total sales');
-  await expect(page.locator('.turn.user')).toHaveCount(1);
-  await expect(page.locator('.turn.user')).toContainText('total amount');
-  await expect(page.locator('.turn-answer')).toHaveText('Your total is 180.');
+  await expect(page.locator('.turn.user')).toHaveText(['total amount in US dollars','only Paris','top selling products']);
+  await expect(page.locator('.turn-answer').first()).toHaveText('Your total is 180.');
   await expect(page.locator('.turn-reasoning')).toHaveAttribute('open','');
   const linkedParts=page.locator('.turn.ai').locator(':scope > .turn-content').first().locator(':scope > *');
   await expect(linkedParts.nth(0)).toHaveClass(/turn-reasoning/);

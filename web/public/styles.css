@@ -255,7 +255,7 @@ table.wb{border-collapse:separate;border-spacing:0;font-size:13px}
 .turn-note{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--pr-quiet);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .turn-note.after{margin:12px 0 0}
 /* an answer's steps by the name of its analysis, whose workbook the name opens at the left; the one that is open is ink */
-.turn-analysis{margin:0 0 4px;color:var(--pr-soft);font-size:12px;line-height:1.5}
+.turn-analysis{margin:0 0 4px;padding:2px 0;color:var(--pr-soft);font-size:12px;line-height:1.5}
 .analysislink{all:unset;border-radius:4px;color:var(--pr-accent);font-weight:600;cursor:pointer}
 .analysislink:hover{text-decoration:underline}
 .analysislink:focus-visible{outline:2px solid var(--pr-accent);outline-offset:1px}

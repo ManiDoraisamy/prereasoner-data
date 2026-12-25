@@ -92,8 +92,10 @@ strip remains a flat topological list because it is a workbook navigator, not a 
    `modify` may shorten the analysis name by dropping filter words its question no longer asks about; the id and
    revision history are kept, and the next revision's sheets carry the new name.
 10. **A workbook link is exact.** “Reasoning steps for total sales” links to both the analysis id and revision.
-    Selecting it retains the source and private-reference tabs and replaces only the derived stack. Stale analyses
-    are marked when a source table changes and must be recomputed before their old values are treated as current.
+    Selecting it retains the source and private-reference tabs and replaces only the derived stack. The chat lists
+    the open workbook's steps under the answer that owns it and nowhere else; every other answer shows its name. A
+    link from outside opens the whole chat at that answer. Stale analyses are marked when a source table changes
+    and must be recomputed before their old values are treated as current.
 11. **Dual emitters stay stage-aligned.** When an analysis is in the dual-emitter subset, every
     SQL view and Python `View` has the same slug-prefixed name and consumes the same named dependencies.
     Linear stages normally consume the immediately prior stage; `cross` and `anti_join` name both inputs.
