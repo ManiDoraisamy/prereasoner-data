@@ -6,12 +6,14 @@ and, when the answer was served very likely wrong, the retry's answer after it. 
 """
 from __future__ import annotations
 
+import asyncio
 import base64
 import hashlib
 import http.client
 import json
 import os
 import threading
+import time
 from datetime import date
 from http.server import ThreadingHTTPServer
 from unittest.mock import patch
@@ -265,6 +267,57 @@ def test_the_route_answers_one_body_or_a_stream_with_the_retry_after_the_answer(
         httpd.shutdown()
 
 
+def test_a_failed_retry_leaves_the_answer_and_a_retry_that_cannot_answer_counts_none():
+    """The review of 2026-12-25: a first answer marked very likely wrong was computed and counted, then its retry's
+    chat turn failed and the caller got 500 or 503 for it, counted again on every try; and a retry saying the sheet
+    cannot answer was the whole reply, and counted. The answer stands when its retry fails or outlasts the wait, in one
+    body and in a stream, and the count is made once, on the reply that stands."""
+    reason = "The sheet has no column of costs."
+    cannot = {"reply": reason, "traces": [{"engine": {"status": "clarify", "clarify": {"reason": reason}, "check": {
+        "state": "retried", "level": None, "answerable": False, "reason": reason}}}]}
+    digest = hashlib.sha256(KEY.encode("utf-8")).hexdigest()
+    body = _request({"role": "user", "content": [{"type": "text", "text": "total cost"}, _file("sales.csv", SALES)]})
+    httpd = _serve()
+    try:
+        for outcome, told, count in ((RuntimeError("model round failed"), "15", 1), ("no end", "15", 1),
+                                     (server_module.engine_client.EngineStatusError(503), "15", 1), (cannot, reason, 0)):
+            for stream in (False, True):
+                counted, (_asked, _synced, first_turn, sync) = [], _fake_turns("very_likely_wrong")
+
+                async def run_chat(*args, **kw):
+                    if not kw.get("retry"):
+                        return await first_turn(*args, **kw)
+                    if isinstance(outcome, Exception):
+                        raise outcome
+                    if outcome == "no end":
+                        await asyncio.sleep(60)
+                    return outcome
+
+                async def question_count(**kw):
+                    counted.append(kw["token"])
+
+                with patch.dict(os.environ, {"PREREASONER_API_KEYS": f"openrouter:{digest}", "AUTH_TEST_SUB": ""}), \
+                        patch.object(server_module.llm, "available", lambda: True), \
+                        patch.object(server_module, "run_chat", run_chat), \
+                        patch.object(server_module, "CHAT_TIMEOUT_SECONDS", 0.5 if outcome == "no end" else 30), \
+                        patch.object(server_module, "API_KEEPALIVE_SECONDS", 0.2), \
+                        patch.object(server_module.engine_client, "call_conversation_sync", sync), \
+                        patch.object(server_module.engine_client, "call_question_count", question_count):
+                    status, text = _post(httpd.server_port, {**body, "stream": stream})
+                    for _ in range(100):                     # a stream's last event may go out before its count
+                        if len(counted) >= count:
+                            break
+                        time.sleep(0.02)
+                assert status == 200 and '"error"' not in text, (outcome, stream, text)
+                if stream:
+                    assert "15" in text and (reason in text) == (told == reason) and text.rstrip().endswith("[DONE]"), text
+                else:
+                    assert json.loads(text)["choices"][0]["message"]["content"].startswith(told), text
+                assert len(counted) == count, (outcome, stream, counted)
+    finally:
+        httpd.shutdown()
+
+
 def _answer_turns(first_status, traced=True):
     """A fake chat turn ending on an engine answer of ``first_status`` (or, untraced, on no engine call at all)."""
     async def run_chat(message, tables, history, **kw):
@@ -418,6 +471,7 @@ TESTS = [
     test_the_route_answers_one_body_or_a_stream_with_the_retry_after_the_answer,
     test_a_request_with_no_table_is_refused_with_how_to_attach_one,
     test_a_question_counts_once_for_its_key_when_its_turn_delivers_an_answer,
+    test_a_failed_retry_leaves_the_answer_and_a_retry_that_cannot_answer_counts_none,
     test_each_keys_first_hundred_questions_are_free_and_the_rest_billable,
     test_the_engine_counts_an_api_keys_question_and_only_an_api_keys,
 ]

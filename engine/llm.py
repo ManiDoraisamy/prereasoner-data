@@ -431,15 +431,18 @@ QUERY_TRANSPORT = _post_query
 
 def write_query(system: str, prompt: str) -> WrittenQuery:
     """One retry call: the query the model writes for ``prompt`` (engine/retry.py builds it), or its word that the
-    tables cannot answer the question. Raises LLMUnavailable and nothing else."""
+    tables cannot answer the question. Raises LLMUnavailable and nothing else: also for an answer that says it can be
+    answered and holds no query, which was served as the model's word that it cannot (2026-12-25)."""
     answer = QUERY_TRANSPORT(query_payload(system, prompt))
     try:
         parsed = json.loads(answer.get("text") or "")
         answerable, sql, reason = bool(parsed["answerable"]), str(parsed.get("sql") or ""), str(parsed.get("reason") or "")
     except (ValueError, KeyError, TypeError) as exc:
         raise LLMUnavailable(f"Retry query answer is not its JSON ({type(exc).__name__})") from None
+    if answerable and not sql.strip():
+        raise LLMUnavailable("Retry query answer holds no query")
     usage = answer.get("usage") or {}
-    return WrittenQuery(answerable and bool(sql.strip()), sql.strip(), reason.strip(),
+    return WrittenQuery(answerable, sql.strip(), reason.strip(),
                         int(usage.get("promptTokenCount") or 0),
                         int(usage.get("candidatesTokenCount") or 0) + int(usage.get("thoughtsTokenCount") or 0))
 

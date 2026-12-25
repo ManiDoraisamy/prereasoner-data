@@ -1105,8 +1105,8 @@ def observe_execution():
         }))
         return original(record, columns, rows)
 
-    def observe_retry(connection, sql):
-        answered = ran(connection, sql)
+    def observe_retry(connection, sql, names):
+        answered = ran(connection, sql, names)
         connection.execute("PRAGMA query_only = ON")
         try:
             cursor = connection.execute(sql)

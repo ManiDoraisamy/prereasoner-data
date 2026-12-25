@@ -11,7 +11,6 @@ from engine.dataset_semantics import (
     effective,
     synthetic_currency_column,
     validate_ops,
-    validate_replay,
 )
 
 
@@ -72,9 +71,9 @@ def test_replay_last_set_wins_and_clear_removes():
     log = _validated(_set("EUR"), _set("GBP")) + [
         {"op": "clear_measure_metadata", "table": "responses", "column": "budget"},
     ]
-    assert effective(log) == {}
+    assert effective(log, _tables()) == {}
     log.extend(_validated(_set("CHF")))
-    assert effective(log)[("responses", "budget")]["currency"] == "CHF"
+    assert effective(log, _tables())[("responses", "budget")]["currency"] == "CHF"
     assert len(log) == 4
 
 
@@ -195,28 +194,60 @@ def test_direct_request_and_missing_basis_are_rejected():
         assert "basis" in str(exc)
 
 
-def test_legacy_persisted_set_requires_restatement():
-    legacy = _set()
-    assert effective([legacy]) == {}
-    try:
-        validate_replay([legacy], _tables())
-        raise AssertionError("an applicable legacy claim must request an authenticated restatement")
-    except DatasetOpError as exc:
-        assert "restate" in str(exc)
+def test_a_claim_the_sheet_no_longer_bears_out_says_nothing():
+    """The review of 2026-12-25: "amounts are in euros" was stored, the sheet gained a currency column (as the refusal
+    itself told the person to do), and every later question on it was refused, whatever it asked. The sheet outranks
+    the claim, so the claim is left out; so is one whose amounts are no longer all numbers, whose dates no longer read,
+    or that was stored without its authenticated provenance. It holds again once the sheet bears it out."""
+    claim = _validated(_set(date_column="submitted"))
+    gained = _tables()
+    gained[0]["columns"].append("currency")
+    gained[0]["rows"] = [row + ["USD"] for row in gained[0]["rows"]]
+    noted, undated = _tables(), _tables()
+    noted[0]["rows"][0][3] = "to be agreed"
+    undated[0]["rows"][0][0] = "last week"
+    for tables in (gained, noted, undated):
+        before = [list(tables[0]["columns"]), [list(row) for row in tables[0]["rows"]]]
+        assert apply(tables, claim) == [] and [tables[0]["columns"], tables[0]["rows"]] == before, tables
+    assert apply(_tables(), [_set()]) == [], "a claim stored without its provenance"
+    assert [row["currency"] for row in apply(_tables(), claim)] == ["EUR"]
+    # A claim the sheet does not bear out keeps no other from it.
+    rows = _tables()
+    rows[0]["columns"].append("cost")
+    rows[0]["rows"] = [row + ["a lot"] for row in rows[0]["rows"]]
+    both = claim + [{**claim[0], "column": "cost", "metadata": {"currency": "GBP"}}]
+    assert [(row["column"], row["currency"]) for row in apply(rows, both)] == [("budget", "EUR")]
 
 
-def test_clear_allows_replacement_sheet_while_active_claim_is_rechecked():
-    claim = _validated(_set())[0]
-    replacement = _tables()
-    replacement[0]["columns"].append("currency")
-    replacement[0]["rows"] = [row + ["USD"] for row in replacement[0]["rows"]]
-    try:
-        validate_replay([claim], replacement)
-        raise AssertionError("an active claim must not shadow an uploaded currency source")
-    except DatasetOpError as exc:
-        assert "outranks" in str(exc)
-    cleared = [claim, {"op": "clear_measure_metadata", "table": "responses", "column": "budget"}]
-    assert validate_replay(cleared, replacement) == cleared
+def test_a_stated_currency_stays_on_the_tab_it_was_said_of():
+    """The review of 2026-12-25: a tab's identifier is given among the request's tabs, and a stated currency was kept by
+    it. "Sales - US" alone is "sales_us"; with "Sales (US)" added, that tab is, and the euros moved to it. The same for
+    tabs named in no Latin letter. The claim keeps the tab's own name, also when the tab is cleared, moved or gone."""
+    from engine.request_validation import validate_tables
+
+    def tabs(*names):
+        return [{"name": table["name"], "display_name": table["display_name"], "columns": ["item", "amount"], "rows": [["a", "1"]]}
+                for table in validate_tables([{"name": name, "data": "item,amount\na,1"} for name in names])]
+
+    def marked(names, log):
+        tables = tabs(*names)
+        apply(tables, log)
+        return [table["display_name"] for table in tables if len(table["columns"]) == 3]
+
+    for tab, added in (("Sales - US", "Sales (US)"), ("売上", "予算"), ("Sales", "Costs")):
+        alone = tabs(tab)
+        log = _validated(_set(table=alone[0]["name"], column="amount"), tables=alone)
+        assert log[0]["sheet"] == tab
+        for names in ((tab,), (tab, added), (added, tab)):
+            assert marked(names, log) == [tab], (names, marked(names, log))
+        assert marked((added,), log) == [], "its tab is not here"
+        beside = tabs(tab, added)
+        clear = {"op": "clear_measure_metadata", "table": beside[0]["name"], "column": "amount",
+                 "basis": {"source": "conversation", "text": "not euros"}}
+        assert marked((tab, added), log + _validated(clear, tables=beside)) == []
+    # One stored before its tab's name was kept with it is found by its identifier, as it was.
+    stored = {key: value for key, value in _validated(_set())[0].items() if key != "sheet"}
+    assert [row["table"] for row in apply(_tables(), [stored])] == ["responses"]
 
 
 def test_orchestrator_attests_only_current_user_quotes():
@@ -252,7 +283,7 @@ def test_orchestrator_binds_only_unambiguous_column_as_table_errors():
 
     # The Chrome release gate caught the capitalized form: the model wrote "Budget" for both
     # fields, the exact-spelling repair missed it, and "This is in euros" became a clarify
-    # ("names a table that is not uploaded: 'Budget'"). A case-only difference is the same
+    # ("there is no sheet named 'Budget' here"). A case-only difference is the same
     # unambiguous transcription error, bound to the header's own spelling.
     capital = dataset_attestation.bind_unambiguous_columns(
         [_set(table="Budget", column="Budget")], csv_tables)[0]
@@ -284,8 +315,8 @@ TESTS = [
     test_multiple_measures_get_distinct_private_columns,
     test_unsupported_currency_and_non_monetary_measure_are_rejected,
     test_direct_request_and_missing_basis_are_rejected,
-    test_legacy_persisted_set_requires_restatement,
-    test_clear_allows_replacement_sheet_while_active_claim_is_rechecked,
+    test_a_claim_the_sheet_no_longer_bears_out_says_nothing,
+    test_a_stated_currency_stays_on_the_tab_it_was_said_of,
     test_orchestrator_attests_only_current_user_quotes,
     test_orchestrator_binds_only_unambiguous_column_as_table_errors,
 ]

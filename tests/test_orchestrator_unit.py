@@ -174,7 +174,7 @@ def test_terminal_engine_status_uses_one_query_and_a_tool_disabled_presentation(
         assert len(engine_calls) == 1, (status, engine_calls)
         assert len(model_calls) == 1, (status, model_calls)
         assert model_calls[0]["tools"] is orchestrator.TOOLS and model_calls[0]["tool_choice"] == {"type": "any"}
-        expected = {"answered": "876.50", "clarify": "choose a discount schedule",
+        expected = {"answered": "876.50", "clarify": "choose a discount schedule.",
                     "error": "engine unavailable"}[status]
         assert result["reply"] == expected
         assert "step budget" not in result["reply"]
@@ -553,9 +553,9 @@ def _dataset_op_repair_turn(engine_answers):
 
 REJECTED_OP = {
     "status": "clarify",
-    "clarify": {"reason": "dataset operation names a table that is not uploaded: 'budget'"},
+    "clarify": {"reason": "there is no sheet named 'budget' here"},
     "dataset_ops_rejected": True,
-    "rejection_detail": "dataset operation names a table that is not uploaded: 'budget'",
+    "rejection_detail": "there is no sheet named 'budget' here",
 }
 
 
@@ -568,14 +568,14 @@ def test_a_rejected_dataset_op_gets_one_repair_with_the_uploaded_columns():
     assert len(engine_calls) == 2, engine_calls
     repair = model_calls[1]["tool_result"]
     assert repair["status"] == "repair_required" and repair["code"] == "invalid_dataset_ops", repair
-    assert "not uploaded: 'budget'" in repair["detail"]
+    assert "no sheet named 'budget'" in repair["detail"]
     assert "responses (country, budget)" in repair["detail"], repair["detail"]
     corrected = engine_calls[1][1]["dataset_ops"][0]
     assert (corrected["table"], corrected["column"]) == ("responses", "budget")
     with patch.dict("os.environ", {"DATASET_ATTESTATION_KEY": "unit-test-secret"}):
         assert dataset_attestation.verify("user-a", engine_calls[1][1]["dataset_ops"],
                                           engine_calls[1][1]["dataset_attestation"])
-    assert "not uploaded" not in result["reply"]
+    assert "no sheet named" not in result["reply"]
     assert result["traces"][0]["engine"].get("dataset_ops_rejected") is True
 
 
@@ -591,7 +591,7 @@ def test_terminal_fallback_preserves_the_engine_outcome():
     }) == "876.50"
     assert orchestrator._terminal_fallback({
         "status": "clarify", "clarify": {"reason": "choose a discount schedule"},
-    }) == "choose a discount schedule"
+    }) == "choose a discount schedule."
     assert orchestrator._terminal_fallback({
         "status": "error", "error": "engine unavailable",
     }) == "engine unavailable"
@@ -869,6 +869,19 @@ def test_an_engine_clarification_the_conversation_settles_is_answered():
         [{"question": COMMISSION_FOLLOW_UP}, {"question": appended}],
         [COMMISSION_CLARIFY, COMMISSION_ANSWER])
     assert engine_calls == [COMMISSION_FOLLOW_UP, appended], engine_calls
+
+
+def test_the_retrys_word_that_the_sheet_cannot_answer_is_the_reply():
+    """The review of 2026-12-25: in a chat with an earlier turn, the retry's "the sheet does not hold that" went back to
+    the model as wording to settle, and the answer to another question of the model's took its place. It is the reply
+    at once, as it is in a chat's first turn; COMMISSION_CLARIFY above is the contrast, a wording the chat settles."""
+    reason = "The sheet has no country column."
+    cannot = {"status": "clarify", "clarify": {"reason": reason},
+              "check": {"state": "retried", "level": None, "confidence": None, "answerable": False, "reason": reason}}
+    result, model_calls, engine_calls = _clarified_follow_up(
+        [{"question": COMMISSION_FOLLOW_UP}, {"question": "total commission by country"}], [cannot, COMMISSION_ANSWER])
+    assert (engine_calls, result["reply"]) == ([COMMISSION_FOLLOW_UP], reason), (engine_calls, result["reply"])
+    assert len(model_calls) == 1, model_calls
 
 
 def test_an_engine_clarification_is_settled_at_most_once():
@@ -2440,6 +2453,7 @@ TESTS = [
     test_the_typed_question_is_read_ahead_beside_the_first_model_round,
     test_a_recalculated_analysis_reads_its_own_question_ahead,
     test_an_engine_clarification_the_conversation_settles_is_answered,
+    test_the_retrys_word_that_the_sheet_cannot_answer_is_the_reply,
     test_an_engine_clarification_is_settled_at_most_once,
     test_a_result_is_presented_on_its_own_in_a_continued_conversation,
     test_a_clarification_nothing_earlier_can_settle_is_terminal,

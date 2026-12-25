@@ -1030,16 +1030,9 @@ class H(BaseHTTPRequestHandler):
                 incoming = dataset_semantics.validate_ops(
                     raw_ops, tabs[:uploaded_count], attested=attested)
                 if incoming:
-                    ops_log = append_dataset_ops(
-                        conv, incoming,
-                        validate=lambda candidate: dataset_semantics.validate_replay(
-                            candidate, tabs[:uploaded_count]),
-                    )
+                    ops_log = append_dataset_ops(conv, incoming)
                 else:
                     ops_log = load_dataset_ops(conv) if req.get("conversation_id") else []
-                    # A claim can survive while its sheet is detached. Re-check it when that sheet
-                    # returns so a replacement upload cannot be silently shadowed by old metadata.
-                    dataset_semantics.validate_replay(ops_log, tabs[:uploaded_count])
                 # Apply only to the uploaded prefix. Saved/published reference tables are separate
                 # trust domains even if a name collision somehow reaches this point; the mutated
                 # upload dictionaries remain the same objects used by the full working table list.

@@ -2503,6 +2503,80 @@ def test_the_retry_copies_names_and_whole_numbers_as_sqlite_reads_them():
     assert failed.answerable and not failed.answered and failed.error.startswith("copies:") and not prompts and left == [], (failed, left)
 
 
+def test_the_retrys_query_reads_the_requests_tables_and_nothing_else():
+    """The review of 2026-12-25: the guard is a list of forbidden words, so a written query could read what else stands in
+    the request's database (its catalogs, the engine's own tables, SQLite's own settings) and build a value of any
+    size. SQLite refuses it every table but the request's copies and what past the sheets' own size it builds or
+    returns; the bounds are the written query's alone. Contrast: joins, subqueries, windows, a JSON list and the
+    connection's own functions over the copies run, under a tab name in any case."""
+    import sqlite3
+
+    from engine import prepared, retry as retry_module
+
+    tables = [{"name": "Orders", "columns": ["Region", "Amount"], "rows": [["North", 10], ["South", 20], ["north", 5]]},
+              {"name": "Regions", "columns": ["Region", "Lead"], "rows": [["North", "Ada"], ["South", "Bo"]]},
+              {"name": "sqlite_stats", "columns": ["n"], "rows": [[7]]}]
+    guard = TableQuery.guard.__get__(_hermetic_planner())
+
+    def outcome(sql, in_view=None):
+        prompts, restore = _neon([{"answerable": True, "sql": sql, "reason": "r"}] * 2)
+        try:
+            with prepared.scratch_database() as database:
+                connection = database.connection
+                connection.execute('CREATE TABLE IF NOT EXISTS main."_secret" ("held" TEXT)')
+                connection.execute('INSERT INTO main."_secret" VALUES (1)')
+                connection.execute('CREATE TEMP TABLE "_kept" ("held" TEXT)')
+                longest = connection.getlimit(sqlite3.SQLITE_LIMIT_LENGTH)
+                told = retry_module.retry("how much", tables, guard, in_view)
+                assert connection.getlimit(sqlite3.SQLITE_LIMIT_LENGTH) == longest
+                assert connection.execute('SELECT "held" FROM main."_secret"').fetchall(), "the engine reads its own tables after"
+                assert [row[0] for row in connection.execute("SELECT name FROM temp.sqlite_master")] == ["_kept"]
+            return told, prompts
+        finally:
+            restore()
+
+    for sql in ("SELECT name FROM sqlite_master", "SELECT name FROM temp.sqlite_master", 'SELECT * FROM main."_secret"',
+                'SELECT * FROM "_secret"', 'SELECT * FROM "_kept"', 'SELECT COUNT(*) FROM "_secret"',
+                'SELECT COUNT(*) FROM "_KEPT"', "SELECT COUNT(*) FROM sqlite_schema", "SELECT COUNT(*) FROM pragma_database_list",
+                'SELECT (SELECT "held" FROM "_secret") FROM "Orders"', 'SELECT * FROM "Orders" UNION SELECT "held", 1 FROM "_secret"',
+                "SELECT * FROM pragma_database_list", "SELECT * FROM pragma_table_info('_secret')", "SELECT load_extension('x')",
+                "SELECT zeroblob(200000000)", "SELECT hex(zeroblob(20000000))",
+                'SELECT zeroblob(20000000) FROM "Orders" AS a, "Orders" AS b'):
+        told, prompts = outcome(sql)
+        assert not told.answered and told.answerable and told.error and not told.rows, (sql, told)
+        assert len(prompts) == 2 and "IT FAILED:" in prompts[1], sql
+    for sql, rows in (
+            ('SELECT "Lead", SUM("Amount") FROM "Orders" JOIN "Regions" ON lower("Orders"."Region") = lower("Regions"."Region") GROUP BY "Lead" ORDER BY 1',
+             (("Ada", 15), ("Bo", 20))),
+            ('SELECT COUNT(*) FROM temp."orders"', ((3,),)),
+            ('SELECT x."r" FROM (SELECT "Region" AS r, ROW_NUMBER() OVER (ORDER BY "Amount" DESC) AS n FROM "Orders") AS x WHERE x.n = 1', (("South",),)),
+            ('SELECT SUM(j.value) FROM "Orders", json_each(\'[1,2]\') AS j', ((9,),)),
+            ('SELECT median("Amount"), strftime(\'%Y\', \'2026-12-25\'), (SELECT "n" FROM "_sqlite_stats") FROM "Orders"', ((10, "2026", 7),))):
+        told, _prompts = outcome(sql)
+        assert told.answered and told.rows == rows, (sql, told)
+    _told, prompts = outcome('SELECT 1', in_view="sqlite_stats")
+    assert 'TAB IN VIEW: "_sqlite_stats"' in prompts[0], "the tab in view by its copy's name"
+
+
+def test_an_answer_that_holds_no_query_is_a_failed_retry():
+    """A retry whose answer says the tables can answer the question and holds no query was served as "the sheet cannot
+    answer it", with a reason that described a query (the review of 2026-12-25). It is a call that failed: the answer
+    on screen stays. Contrast: the model's own word that they cannot."""
+    from engine import prepared
+    from engine.retry import retry
+
+    guard = TableQuery.guard.__get__(_hermetic_planner())
+    tables = [{"name": "orders", "columns": ["Amount"], "rows": [["9"]]}]
+    for answerable, reason in ((True, "Adds every amount."), (False, "The sheet has no cost.")):
+        _prompts, restore = _neon([{"answerable": answerable, "sql": " ", "reason": reason}])
+        try:
+            with prepared.scratch_database():
+                told = retry("total cost", tables, guard)
+        finally:
+            restore()
+        assert (told.answerable, told.error is None) == (answerable, not answerable) and not told.answered, told
+
+
 def test_the_retry_is_told_to_put_the_answer_first():
     """The public benchmark told the models it compares to put the answer itself in the first output column, and the
     retry was never told: of the 71 DataBench test answers it rewrote at release 4a3b86e5, 9 held the right values
@@ -2862,6 +2936,8 @@ TESTS = [
     test_the_retrys_copies_never_take_a_tables_name_or_each_others,
     test_the_retry_copies_names_and_whole_numbers_as_sqlite_reads_them,
     test_the_retry_reads_a_table_wider_than_sqlite_holds_in_parts,
+    test_the_retrys_query_reads_the_requests_tables_and_nothing_else,
+    test_an_answer_that_holds_no_query_is_a_failed_retry,
     test_the_retry_is_told_to_put_the_answer_first,
     test_an_answer_is_served_with_its_mark_one_of_four_levels,
     test_an_analysis_runs_the_chosen_program_on_both_emitters,

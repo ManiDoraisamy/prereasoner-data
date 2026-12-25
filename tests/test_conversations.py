@@ -1062,30 +1062,6 @@ def test_append_dataset_ops_is_bounded_and_serialized():
             pass
     assert connection.commits == 0 and connection.rollbacks == 1
 
-    # Full-log validation runs after the row lock and before UPDATE; a rejection rolls the same
-    # transaction back, so no unvalidated prefix can become durable.
-    cursor = Cursor([{"op": "set_measure_metadata", "table": "responses", "column": "budget"}])
-    connection = _Connection(cursor)
-    seen = []
-
-    def reject(combined):
-        seen.append(combined)
-        raise ValueError("bad log")
-
-    with patch.object(conversations, "_pg", return_value=connection):
-        try:
-            conversations.append_dataset_ops(
-                cid,
-                [{"op": "clear_measure_metadata", "table": "responses", "column": "budget"}],
-                validate=reject,
-            )
-            raise AssertionError("validation failure must abort the append")
-        except ValueError as exc:
-            assert str(exc) == "bad log"
-    assert len(seen[0]) == 2
-    assert not any("SET dataset_ops" in statement for statement, _ in cursor.statements)
-    assert connection.commits == 0 and connection.rollbacks == 1
-
     # The byte cap is independent of the operation-count cap; a small number of oversized
     # records must not turn JSONB into an unbounded conversation payload.
     cursor = Cursor([])

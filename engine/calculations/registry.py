@@ -195,7 +195,7 @@ def _plain_reason(assessment: dict) -> str:
     if specification == "currency" and target:
         if assessment.get("status") == "ambiguous":
             return (f"{target} can mean converting every amount into {target} or keeping only the rows "
-                    f"already in {target}.")
+                    f"already in {target}. Which do you mean?")
         if (assessment.get("source_currency") or {}).get("state") == "absent":
             return (f"Your data doesn't say which currency the amounts are in, so I can't convert them "
                     f"into {target}. Which currency are they in?")

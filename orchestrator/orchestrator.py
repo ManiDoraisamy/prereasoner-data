@@ -1040,7 +1040,7 @@ async def _run_turn(user_message: str, tables: list[dict], history: list[dict], 
                             # engine refuses) is the model's to correct once, with the uploaded
                             # columns in hand. The engine persisted nothing it rejected; without this
                             # the validator's sentence became the reply (Chrome pass, 2026-09-24:
-                            # "names a table that is not uploaded: 'budget'"). The raw clarify stays
+                            # "there is no sheet named 'budget' here"). The raw clarify stays
                             # in the trace, and a second rejection is terminal.
                             dataset_ops_repaired = True
                             detail = str(shaped.get("rejection_detail") or "the engine rejected it")
@@ -1100,6 +1100,7 @@ async def _run_turn(user_message: str, tables: list[dict], history: list[dict], 
                                 })
                             continue
                         if (shaped.get("status") == "clarify" and not clarification_offered
+                                and (shaped.get("check") or {}).get("answerable") is not False
                                 and not forced_analysis and decomposition is None
                                 and _question_words(question) == _question_words(user_message)
                                 and any(item.get("role") == "user" for item in history or ())):
@@ -1110,7 +1111,9 @@ async def _run_turn(user_message: str, tables: list[dict], history: list[dict], 
                             # earlier had said what the user means. A transcript that already held that
                             # clarification made it 5 of 8 turns. The clarification of a follow-up sent in
                             # the user's own words goes back to the model once, to be answered from an
-                            # earlier turn or asked of the user; the result after it is terminal.
+                            # earlier turn or asked of the user; the result after it is terminal. The retry's
+                            # word that the sheet cannot answer (its check's ``answerable`` false) is no
+                            # wording to settle: handed back, another question's answer took its place.
                             clarification_offered = True
                             unsettled = shaped
                             tool_results.append({

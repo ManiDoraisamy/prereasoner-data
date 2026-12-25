@@ -77,16 +77,25 @@ def test_a_sheet_that_cannot_answer_says_why_and_asks_nothing():
     """The owner's entry list (2026-12-22): "number of customers from US" on a sheet with no country was answered "The
     spreadsheet does not include a country column to identify which customers are from the US. Which interpretation
     should I use?", with no interpretation to choose. The retry's word that the sheet does not hold what the question
-    asks (its check's answerable false, engine/tables.py retry_answer) is the whole reply, one sentence. Contrast: the
-    same reason from a reading that does need a choice still asks for one."""
+    asks (its check's answerable false, engine/tables.py retry_answer) is the whole reply, one sentence. So is every
+    other reason the engine gives for no answer (the review of 2026-12-25), and one with something to choose asks for
+    the choice itself (engine/calculations/registry.py)."""
+    from engine.calculations.registry import calculation_clarify
     from engine.answer_presentation import terminal_reply
     reason = "The spreadsheet does not include a country column to identify which customers are from the US."
     check = {'state': 'retried', 'level': None, 'confidence': None, 'answerable': False, 'reason': reason}
     assert terminal_reply({'status': 'clarify', 'clarify': {'reason': reason, 'dropped': []}, 'check': check}) == reason
     assert terminal_reply({'status': 'clarify', 'clarify': {'reason': reason[:-1], 'dropped': []}, 'check': check}) == reason
-    assert terminal_reply({'status': 'clarify', 'clarify': {'reason': reason}}) == reason + ' Which interpretation should I use?'
     asked = {'state': 'warned', 'level': 'likely_wrong', 'confidence': 0.4, 'answerable': None}
-    assert terminal_reply({'status': 'clarify', 'clarify': {'reason': reason}, 'check': asked}).endswith('Which interpretation should I use?')
+    assert terminal_reply({'status': 'clarify', 'clarify': {'reason': reason}, 'check': asked}) == reason
+
+    def told(**assessment):
+        clarified = calculation_clarify('q', {}, [{'specification': 'currency', 'target': 'USD', 'status': 'unmet', 'realized': False, **assessment}])
+        return terminal_reply({'status': 'clarify', 'clarify': {'reason': clarified['reason'], 'proposed': clarified['proposed']}})
+
+    assert told() == "I couldn't confirm this amount in USD."
+    assert told(status='ambiguous') == ('USD can mean converting every amount into USD or keeping only the rows already in USD. '
+                                        'Which do you mean?')
 
 
 def test_reply_presents_the_computed_answer_without_external_processing():
@@ -94,11 +103,10 @@ def test_reply_presents_the_computed_answer_without_external_processing():
     with patch.object(llm, 'generate_text', side_effect=AssertionError('Results must not reach Gemini')):
         assert terminal_reply({'status': 'answered', 'answer': {'columns': ['net_amount'], 'rows': [['876.50']]}}) == '876.50'
         assert terminal_reply({'status': 'answered', 'answer': {'rows': [[-120]]}}) == '-120'
-        assert terminal_reply({'status': 'clarify', 'clarify': {'reason': 'Choose a measure'}}) == 'Choose a measure'
+        assert terminal_reply({'status': 'clarify', 'clarify': {'reason': 'Choose a measure'}}) == 'Choose a measure.'
         reason = 'GBP can mean converting every order into GBP or keeping only the orders recorded in GBP'
-        # One sentence ends before the question: "…recorded in GBP Which interpretation…" ran on (2026-10-04).
-        assert terminal_reply({'status': 'clarify', 'clarify': {'reason': reason}}) == reason + '. Which interpretation should I use?'
-        assert terminal_reply({'status': 'clarify', 'clarify': {'reason': reason + '.'}}) == reason + '. Which interpretation should I use?'
+        assert terminal_reply({'status': 'clarify', 'clarify': {'reason': reason}}) == reason + '.'
+        assert terminal_reply({'status': 'clarify', 'clarify': {'reason': reason + '.'}}) == reason + '.'
         assert terminal_reply({'status': 'clarify', 'clarify': {'reason': 'Which Amount column should I use?'}}) == 'Which Amount column should I use?'
         # A refusal naming cells that are not numbers asks nothing: it ended "Which interpretation should I use?"
         # with nothing to choose (the planted-text test in the browser, 2026-10-09).
@@ -172,8 +180,7 @@ def test_a_blank_answer_or_a_link_in_a_cell_is_shown_as_data():
     from engine.answer_presentation import terminal_reply
     # A result that holds nothing is a question back, with how it was read when the route says: a flat "No matching rows
     # were found" or "No value was recorded" was false 34 times in 186 on real sheets (2026-11-01).
-    unsure = ("I'm not confident I read this question right. Ask again with the column names as your sheet spells them. "
-              "Which interpretation should I use?")
+    unsure = ("I'm not confident I read this question right. Ask again with the column names as your sheet spells them.")
     for rows in ([], [['']], [['   ']], [[None]], [['', None], ['', '']]):
         assert terminal_reply({'status': 'answered', 'answer': {'columns': ['note'], 'rows': rows}}) == unsure
     read = terminal_reply({'status': 'answered', 'read_as': 'note where id is 5', 'answer': {'columns': ['note'], 'rows': []}})

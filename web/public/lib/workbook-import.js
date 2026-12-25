@@ -400,31 +400,60 @@
   // of each cell holding an error. Per-cell formats and flags were 14.7 MB of a six-tab export's 24.5 MB
   // read (2026-10-05). The Excel pane hands the worker the per-cell formats and errors Office.js reads,
   // with no transfer to shrink, and Sheets script v30 sends them too.
+  //
+  // Each grid is an .xlsx of its own, under one name of ours. A live host's tab is called what its person calls it, and
+  // the format refuses many of those names ("Q1/Q2", "Why?", "History", two alike in their first 31 letters): written
+  // under the tabs' own names in one file, one such tab failed the read of the whole spreadsheet (2026-12-25).
   const ERROR_CODES={'#NULL!':0x00,'#DIV/0!':0x07,'#VALUE!':0x0F,'#REF!':0x17,'#NAME?':0x1D,'#NUM!':0x24,'#N/A':0x2A};
-  function gridWorkbook(grids,XLSX){
+  const GRID_SHEET='Sheet1',CELL_TEXT=32767;      // the most characters the format's cell holds; a Google Sheets cell holds 50,000
+  function openGrid(grid,XLSX){
+    const rows=grid.rows||[],columns=grid.columnFormats,long=[];
+    const exceptions=columns&&columns.map(column=>new Map(column&&column.x||[]));
+    const failing=grid.errorCells&&new Set(grid.errorCells.map(cell=>cell[0]+','+cell[1]));
+    const formatAt=(r,c)=>columns?(exceptions[c]?.has(r)?exceptions[c].get(r):columns[c]?.f):grid.formats?.[r]?.[c];
+    const errorAt=(r,c)=>failing?failing.has(r+','+c):Boolean(grid.errors?.[r]?.[c]);
+    const written=XLSX.utils.aoa_to_sheet(rows.map((row,r)=>row.map((value,c)=>{
+      if(typeof value!=='string'||value.length<=CELL_TEXT)return value===''?null:value;
+      long.push([r,c,value]);
+      return value.slice(0,CELL_TEXT);
+    })));
+    rows.forEach((row,r)=>row.forEach((value,c)=>{
+      const address=XLSX.utils.encode_cell({r,c});
+      if(errorAt(r,c)){
+        written[address]={t:'e',v:ERROR_CODES[String(value)]??0x0F,w:String(value)};return;
+      }
+      const format=formatAt(r,c);
+      if(typeof value==='number'&&written[address]&&format&&format!=='General')written[address].z=format;
+    }));
+    if(Array.isArray(grid.merges)&&grid.merges.length)written['!merges']=grid.merges;
     const book=XLSX.utils.book_new();
-    let date1904=false;
-    grids.forEach((grid,index)=>{
-      const rows=grid.rows||[],columns=grid.columnFormats;
-      const exceptions=columns&&columns.map(column=>new Map(column&&column.x||[]));
-      const failing=grid.errorCells&&new Set(grid.errorCells.map(cell=>cell[0]+','+cell[1]));
-      const formatAt=(r,c)=>columns?(exceptions[c]?.has(r)?exceptions[c].get(r):columns[c]?.f):grid.formats?.[r]?.[c];
-      const errorAt=(r,c)=>failing?failing.has(r+','+c):Boolean(grid.errors?.[r]?.[c]);
-      const sheet=XLSX.utils.aoa_to_sheet(rows.map(r=>r.map(v=>v===''?null:v)));
-      rows.forEach((row,r)=>row.forEach((value,c)=>{
-        const address=XLSX.utils.encode_cell({r,c});
-        if(errorAt(r,c)){
-          sheet[address]={t:'e',v:ERROR_CODES[String(value)]??0x0F,w:String(value)};return;
-        }
-        const format=formatAt(r,c);
-        if(typeof value==='number'&&sheet[address]&&format&&format!=='General')sheet[address].z=format;
-      }));
-      if(Array.isArray(grid.merges)&&grid.merges.length)sheet['!merges']=grid.merges;
-      date1904=date1904||Boolean(grid.date1904);
-      XLSX.utils.book_append_sheet(book,sheet,String(grid.name||'Sheet'+(index+1)).slice(0,31));
+    XLSX.utils.book_append_sheet(book,written,GRID_SHEET);
+    if(grid.date1904)book.Workbook={WBProps:{date1904:true}};
+    const {workbook,date1904}=openWorkbook(XLSX.write(book,{type:'array',bookType:'xlsx'}),XLSX);
+    const sheet=workbook.Sheets[GRID_SHEET];
+    for(const [r,c,text] of long){            // the text the format's cell could not hold, whole again
+      const cell=sheet['!data']?.[r]?.[c];
+      if(cell&&cell.t==='s')Object.assign(cell,{v:text,w:text});
+    }
+    return {sheet,date1904,indent:gridIndent(grid)};
+  }
+  function openWorkbook(bytes,XLSX,bookFiles=false){
+    const workbook=XLSX.read(new Uint8Array(bytes),{
+      type:'array',dense:true,
+      cellFormula:true,cellDates:true,cellHTML:false,cellNF:true,cellStyles:false,bookVBA:false,bookFiles,
     });
-    if(date1904)book.Workbook={WBProps:{date1904:true}};
-    return XLSX.write(book,{type:'array',bookType:'xlsx'});
+    // Number formats are kept (cellNF) so an elapsed duration can be told from a date.
+    return {workbook,date1904:Boolean(workbook.Workbook&&workbook.Workbook.WBProps&&workbook.Workbook.WBProps.date1904)};
+  }
+  // The worksheets of an upload in their order, each with the name its person gave it: [{name, open()}], open giving
+  // {sheet, date1904, indent}. A file's cells hold an indent its values do not (cellIndents); a live host sends the
+  // indent of its label cells beside their values (gridIndent).
+  function worksheets(data,XLSX){
+    if(Array.isArray(data.grids))return data.grids.map((grid,index)=>({
+      name:String(grid.name||'Sheet'+(index+1)),open:()=>openGrid(grid,XLSX)}));
+    const {workbook,date1904}=openWorkbook(data.buffer,XLSX,true),indents=cellIndents(workbook,XLSX);
+    return workbook.SheetNames.map(name=>({
+      name,open:()=>({sheet:workbook.Sheets[name],date1904,indent:indents&&indents(name)})}));
   }
   // The cells a worksheet holds: from its first cell to the last row and the last column with a value or a
   // formula, or null when it holds none. A sheet formatted down a whole column declares all 1,048,576 rows though it
@@ -513,20 +542,16 @@
     };
   }
   // The cell indent a live host sends with a grid (the Excel task pane, office/excel/host.js): [row, column, level] of
-  // each cell it indents from the left, both from 0 at the grid's first cell, which gridWorkbook writes at the
-  // worksheet's first cell. -> worksheet name => ((row, column) => level) or null, as cellIndents.
-  function gridIndents(grids){
-    const byName=new Map();
-    grids.forEach((grid,index)=>{
-      const cells=new Map();
-      for(const cell of Array.isArray(grid.indents)?grid.indents:[]){
-        const [r,c,level]=Array.isArray(cell)?cell:[];
-        const kept=Math.min(MAX_INDENT,Math.max(0,Math.floor(Number(level)||0)));
-        if(Number.isInteger(r)&&Number.isInteger(c)&&r>=0&&c>=0&&c<16384&&kept)cells.set(r*16384+c,kept);
-      }
-      if(cells.size)byName.set(String(grid.name||'Sheet'+(index+1)).slice(0,31),(row,column)=>cells.get(row*16384+column)||0);
-    });
-    return byName.size?name=>byName.get(name)||null:null;
+  // each cell it indents from the left, both from 0 at the grid's first cell, which openGrid writes at the
+  // worksheet's first cell. -> ((row, column) => level) or null, as cellIndents gives for a worksheet.
+  function gridIndent(grid){
+    const cells=new Map();
+    for(const cell of Array.isArray(grid.indents)?grid.indents:[]){
+      const [r,c,level]=Array.isArray(cell)?cell:[];
+      const kept=Math.min(MAX_INDENT,Math.max(0,Math.floor(Number(level)||0)));
+      if(Number.isInteger(r)&&Number.isInteger(c)&&r>=0&&c>=0&&c<16384&&kept)cells.set(r*16384+c,kept);
+    }
+    return cells.size?(row,column)=>cells.get(row*16384+column)||0:null;
   }
   // The whole conversion: file bytes ({buffer}) or live cells ({grids}) -> {ok, sheets, leftOut} or {ok:false,
   // error}, within the upload limits. The upload worker (lib/xlsx-worker.js) runs it off the page; the
@@ -541,32 +566,23 @@
       leftOut.push({name,reason});
     };
     try{
-      const bytes=Array.isArray(data.grids)?new Uint8Array(gridWorkbook(data.grids,XLSX)):new Uint8Array(data.buffer);
-      const workbook=XLSX.read(bytes,{
-        type:'array',dense:true,
-        cellFormula:true,cellDates:true,cellHTML:false,cellNF:true,cellStyles:false,bookVBA:false,
-        bookFiles:!Array.isArray(data.grids),
-      });
-      // A file's cells hold an indent its values do not (cellIndents); a live host sends the indent of its label cells
-      // beside their values (gridIndents).
-      const indents=Array.isArray(data.grids)?gridIndents(data.grids):cellIndents(workbook,XLSX);
-      // Number formats are kept (cellNF) so an elapsed duration can be told from a date.
-      const date1904=Boolean(workbook.Workbook&&workbook.Workbook.WBProps&&workbook.Workbook.WBProps.date1904);
+      // A name past what a sheet's may hold, which only a file no spreadsheet program wrote has, is cut (upload-limits.js).
+      const opened=worksheets(data,XLSX).map(sheet=>({...sheet,name:[...sheet.name].slice(0,limits.nameChars).join('')}));
       // A question reads limits.sheets worksheets. A workbook that holds more is read by its first ones, in its own
       // order, and the others that hold cells are named as left out, as the Sheets sidebar names the tabs past one
       // read: refused whole, 18 of 95 real government workbooks could not be asked at all through a file upload
       // (2026-11-30).
       let total=0,read=0,cellTotal=0;
       const sheets=[];
-      for(const name of workbook.SheetNames){
-        const sheet=workbook.Sheets[name];
-        if(read>=limits.sheets){
-          if(filledRange(sheet,XLSX))leftOut.push({name,reason:'a question reads '+limits.sheets+' worksheets'});
-          continue;
-        }
+      for(const {name,open} of opened){
         // A worksheet's own problem names it: a workbook (or a whole spreadsheet) can have several.
         let normalized,cells=0;
         try{
+          const {sheet,date1904,indent}=open();
+          if(read>=limits.sheets){
+            if(filledRange(sheet,XLSX))leftOut.push({name,reason:'a question reads '+limits.sheets+' worksheets'});
+            continue;
+          }
           // A worksheet is read whole and its limits read the range its values fill, a formatted tail left out: a
           // reader stopped at a row count kept the lines above a blank row at the stop, and a total came back short
           // with no notice (60,000 rows with row 50,002 blank read as 50,000; the eighth outside review,
@@ -578,7 +594,7 @@
           cells=range?(range.e.r-range.s.r)*(range.e.c-range.s.c+1):0;
           if(cells>limits.cells)throw new Error(pastCells(sheet,range,limits.cells,XLSX));
           if(range)sheet['!ref']=XLSX.utils.encode_range(range);
-          normalized=range?normalize(sheet,XLSX,{date1904,titles:limits.titles,indent:indents&&indents(name)}):null;
+          normalized=range?normalize(sheet,XLSX,{date1904,titles:limits.titles,indent}):null;
         }catch(error){leaving(name,(error&&error.message)||String(error));continue;}
         if(!normalized)continue;
         if(cellTotal+cells>limits.cells){
@@ -595,7 +611,7 @@
         if(normalized.summaryCsv){
           total+=normalized.summaryCsv.length;
           const base=name+' summaries';let summaryName=base;
-          while(workbook.SheetNames.includes(summaryName)||sheets.some(s=>s.name===summaryName))summaryName+=' summary';
+          while(opened.some(other=>other.name===summaryName)||sheets.some(s=>s.name===summaryName))summaryName+=' summary';
           const {indentLevels:_ofTheDataLines,...record}=normalized.import;
           sheets.push({name:summaryName,csv:normalized.summaryCsv,import:{...record,section:'summaries',warnings:[],
             sourceRows:normalized.import.summarySourceRows,summarySourceRows:{encoding:'ranges',count:0,ranges:[]},
@@ -621,5 +637,5 @@
       return {ok:false,error:(error&&error.message)||String(error)};
     }
   }
-  root.WORKBOOK_IMPORT={normalize,gridWorkbook,convert};
+  root.WORKBOOK_IMPORT={normalize,convert};
 })(typeof window==='undefined'?globalThis:window);

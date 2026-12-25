@@ -54,15 +54,6 @@ def unreadable_measure_reason(column, cells, function="SUM"):
     return f"The {column} column has {held} ({shown}), so it can't be {done}."
 
 
-_UNREADABLE_MEASURE = re.compile(r"The .+ column has .+, so it can't be (?:totaled|averaged)\.")
-
-
-def is_unreadable_measure_reason(text):
-    """Whether ``text`` is ``unreadable_measure_reason``'s sentence. It says why there is no answer and asks nothing,
-    so the reply asks no interpretation after it (``clarify_reply``)."""
-    return bool(_UNREADABLE_MEASURE.fullmatch(str(text or "").strip()))
-
-
 def unread_words_reply(words, options=()) -> str:
     """A reply naming question words no reading of the sheets reads, and the columns they could mean."""
     quoted = " and ".join(f"“{word}”" for word in words)
@@ -73,29 +64,19 @@ def unread_words_reply(words, options=()) -> str:
     return f"I couldn't tell what {quoted} {verb} in your sheets. Ask again with the column's name as the sheet spells it."
 
 
-def clarify_reply(clarify: dict[str, Any], unanswerable: bool = False) -> str:
-    """The engine's clarification, with the question it proposes quoted as one the user can send. One without a
-    reason or a proposal names the words it could not read: "Which interpretation should I use?" with nothing
-    to choose from was the whole reply to "keyword volume for home inspection checklist" (2026-10-05). A refusal
-    naming cells that are not numbers says why there is no answer and asks nothing: it ended "so it can't be
-    totaled. Which interpretation should I use?" (the planted-text test in the browser, 2026-10-09). So does the
-    retry's word that the sheet does not hold what the question asks (``unanswerable``: its check's ``answerable``
-    false, engine/tables.py retry_answer): "The spreadsheet does not include a country column to identify which
-    customers are from the US. Which interpretation should I use?" offered no interpretation (2026-12-22)."""
+def clarify_reply(clarify: dict[str, Any]) -> str:
+    """The engine's clarification: its reason as one sentence, with the question it proposes quoted as one the user
+    can send. One without a reason or a proposal names the words it could not read. Only the reason asks: whoever
+    writes one with something to choose ends it with the question (engine/calculations/registry.py). Until 2026-12-25
+    a reason that asked nothing got "Which interpretation should I use?" after it, with nothing to choose: "I couldn't
+    confirm this amount in USD. Which interpretation should I use?"."""
     proposed = str(clarify.get("proposed") or "").strip()
     dropped = [str(word).strip() for word in clarify.get("dropped") or () if str(word).strip()]
     if not clarify.get("reason") and not proposed and dropped:
         return unread_words_reply(dropped)
     reason = str(clarify.get("reason") or "I need one more detail before I can answer that.").strip()
-    if unanswerable:
-        return reason if reason[-1:] in ".?!" else reason + "."
-    if proposed:
-        sentence = reason if reason[-1:] in ".?!" else reason + "."
-        return f"{sentence} Try asking: “{proposed}”"
-    if ("?" not in reason and not re.search(r"\b(?:choose|select|try asking)\b", reason, re.I)
-            and not is_unreadable_measure_reason(reason)):
-        reason = (reason if reason[-1:] in ".!" else reason + ".") + " Which interpretation should I use?"
-    return reason
+    sentence = reason if reason[-1:] in ".?!" else reason + "."
+    return f"{sentence} Try asking: “{proposed}”" if proposed else sentence
 
 
 _OFFERED = re.compile(r"Try asking: “([^”]+)”\s*$")
@@ -208,7 +189,7 @@ def terminal_reply(shaped: dict[str, Any]) -> str:
     if shaped.get("status") == "described":
         return sheets_reply(shaped.get("sheets") or [])
     if shaped.get("status") == "clarify":
-        return clarify_reply(shaped.get("clarify") or {}, unanswerable=(shaped.get("check") or {}).get("answerable") is False)
+        return clarify_reply(shaped.get("clarify") or {})
     if shaped.get("status") == "error":
         return error_reply(shaped)
     answer = shaped.get("answer") or {}

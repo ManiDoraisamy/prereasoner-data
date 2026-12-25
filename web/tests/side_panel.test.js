@@ -73,4 +73,48 @@ assert.deepEqual([shortTime(''), shortTime(null), shortTime('soon')], ['', '', '
   const list = renderMarkdown('- Product: Lamp; Units: 65\n- Product: Chair; Revenue: 960');
   assert(!list.includes('<table') && list.includes('Product: Chair; Revenue: 960'), list);
 }
-console.log('add-on panel and shared chat: passed');
+
+// A Retry on a reopened chat, over a stub page and a stub host. The panel does not know the copy its chat stores (the sheet
+// was changed, or stored by another panel, since) until the sheet is read and sent again; a Retry pressed in that time sent
+// no copy's name and ended "The retry did not finish.", and so did one whose copy another panel replaced (2026-12-25).
+(async () => {
+  const {holdsParts} = require('./thread_stand_in.js');
+  const elements = {}, element = () => { const listeners = {}, span = {textContent: ''};
+    return Object.assign(holdsParts(element), {listeners, dataset: {}, hidden: false, disabled: false, value: '', title: '', innerHTML: '',
+      classList: {add() {}, remove() {}, toggle() {}}, setAttribute() {}, removeAttribute() {}, append() {}, focus() {},
+      addEventListener(type, handler) { listeners[type] = handler; }, querySelector: () => span}); };
+  globalThis.document = {getElementById: id => elements[id] || (elements[id] = element()), querySelectorAll: () => [],
+    hasFocus: () => false, createElement: element};
+  globalThis.setInterval = () => 0;
+  console.info = () => {};
+  require('../public/lib/sidebar-suggestions.js');
+  const wait = ms => new Promise(done => setTimeout(done, ms)), stored = 'a'.repeat(64), newer = 'c'.repeat(64);
+  const turn = {question: 'total amount?', reply: 'Total: 7', key: 'k'.repeat(16), check: {level: 'likely_wrong', state: 'warned', reason: 'two columns fit'}};
+  async function retried(knows, replaced) {
+    for (const id of Object.keys(elements)) delete elements[id];
+    const sent = [], uploads = [];
+    const host = {client: 'google-sheets-addon', noun: 'sheet', file: 'spreadsheet', url: () => '', errorText: error => String(error && error.message || error),
+      suggest: async () => ({}), headers: async () => ({sheets: [{name: 'Orders', columns: ['Product', 'Amount']}], active_sheet: 'Orders', scope: ['Orders']}),
+      read: async () => { await wait(10); return {}; },
+      tables: async () => ({tables: [{name: 'Orders', data: 'Product,Amount\nLamp,5', import: null}], leftOut: [], active: 'Orders'}),
+      restore: async () => ({conversationId: chat, sourceHash: stored, turns: [],
+        state: {client: 'google-sheets-addon', version: 2, turns: [{...turn}], history: [], syncedSourceHash: knows ? stored : newer, syncedFingerprint: 'old', readMs: knows ? 1e6 : 0}}),
+      upload: async id => { uploads.push(id); await wait(60); return {conversationId: chat, sourceHash: uploads.length > 1 || !knows ? newer : stored}; },
+      send: async request => { sent.push(request.sourceHash); assert(request.retry && request.conversationId === chat && request.turnKey === turn.key);
+        if (!/^[0-9a-f]{64}$/.test(request.sourceHash || '')) throw new Error('Send the sheet to Prereasoner before asking.');   // Code.js askPrereasoner
+        if (replaced && sent.length === 1) return {sourceChanged: true};                                                       // the service's 409
+        return {reply: 'Total: 5', conversationId: chat, history: [], traces: [{question: request.question, check: {level: 'likely_correct', state: 'retried'}}]}; },
+      save: async () => {}, clear: async () => {}};
+    const panel = globalThis.PrereasonerSidePanel.create(host);
+    panel.setBusy(false); panel.open();
+    for (let tries = 0; !panel.state.turns.length && tries < 100; tries++) await wait(2);
+    elements.thread.listeners.click({target: {closest: () => ({dataset: {retry: '0'}})}});
+    for (let tries = 0; (panel.state.turns[0].retrying || !sent.length) && tries < 200; tries++) await wait(5);
+    return {reply: panel.state.turns[0].reply, note: panel.state.turns[0].check.note, sent};
+  }
+  assert.deepEqual(await retried(false, false), {reply: 'Total: 5', note: undefined, sent: [newer]}, 'it waits for the sheet, as a question does');
+  const again = await retried(true, true);
+  assert.deepEqual([again.reply, again.note, again.sent.length], ['Total: 5', undefined, 2], 'the sheet is stored again, then asked once more');
+  console.log('add-on panel and shared chat: passed');
+  process.exit(0);
+})().catch(error => { console.error(error); process.exit(1); });

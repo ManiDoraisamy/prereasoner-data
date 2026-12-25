@@ -3,10 +3,10 @@ question, the first 100 of each key free).
 
 One row per key and month in ``chat.api_usage`` (chat migration 13), kept when the key's conversations lapse thirty days
 after their last turn (engine/conversations.py): the count is the billing record, and it holds the key's name, the
-month and the number only, never a question, a table or an answer. A question counts once, when its turn delivers an
-answer (orchestrator/server.py ``_api_turn``: the first answer, or the retry's when the first was not one); a refused
-request, a failed turn, a reply that the sheet cannot answer the question and a turn that asked the engine nothing
-count none. The chat service has no database, so it counts through the engine (``POST /api/usage/question``).
+month and the number only, never a question, a table or an answer. A question counts once, when the reply that stands
+at its turn's end is an answer (orchestrator/server.py ``_api_turn``: the retry's reply where a retry took the first
+answer's place, else the first); a refused request, a failed turn, a reply that the sheet cannot answer the question
+and a turn that asked the engine nothing count none. The chat service has no database, so it counts through the engine (``POST /api/usage/question``).
 
   python -m engine.api_usage      each key's questions by month, its first FREE_QUESTIONS free and the rest billable,
                                   priced at OPENAI_PRICE_REQUEST when that is set

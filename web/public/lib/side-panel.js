@@ -448,17 +448,27 @@
     // Retry (engine/retry.py: Gemini 4 Neon writes the query): the turn's question asked again with retry, in the
     // background. The turn's icon loads, the composer stays open, and the retry's answer takes the turn's place in view
     // (owner, 2026-11-27: "never ever wait for neon to show engine's answer ... the icon can change into retry loading").
-    // It runs at once for an answer served very likely wrong, and on a click of the mark's Retry.
+    // It runs at once for an answer served very likely wrong, and on a click of the mark's Retry. It reads the copy the chat
+    // stores, as its question did; a reopened panel that does not know that copy yet stores the sheet first, and one that
+    // another panel replaced is stored again: a Retry pressed meanwhile did not finish (2026-12-25).
     async function retryTurn(turn) {
       if (!turn || turn.retrying || turn.error || !turn.question) return;
       var was = {reply: turn.reply, check: turn.check}, retried = null;
       turn.retrying = true;
       render();
       try {
+        if (!state.sourceHash) await prepared(turn.question);
         // Its turn's key, where the turn has one (an older saved turn has none): the server keeps the retry beside it.
-        var response = await host.send(Object.assign({question: turn.question, conversationId: state.conversationId,
-          sourceHash: state.sourceHash, history: R.historyBefore(state.history, turn.question, turn.reply), retry: true},
-          turn.key ? {turnKey: turn.key} : {}));
+        var send = function () {
+          return host.send(Object.assign({question: turn.question, conversationId: state.conversationId,
+            sourceHash: state.sourceHash, history: R.historyBefore(state.history, turn.question, turn.reply), retry: true},
+            turn.key ? {turnKey: turn.key} : {}));
+        };
+        var response = await send();
+        if (response && response.sourceChanged) {
+          await storeAgain(turn.question);
+          response = await send();
+        }
         // The server keeps a newer retry's answer (another tab's): the turn's, as every reload shows it.
         var newer = R.keptRetry(response);
         retried = newer ? keptTurn(newer)

@@ -490,4 +490,31 @@ assert.equal(normalize([['id','amount'],[1,2209131137.42],[2,0.5],['Total',22091
   const [junk]=normalizeGrids([{name:'data',rows,indents:[[3,0,0],[-1,0,2],['4',0,2],[4,0,'x'],null]}]);
   assert.equal(junk.import.indentLevels,undefined);
 }
+// A tab's name is its person's, not the interim .xlsx format's (2026-12-25): one Google Sheets tab called "Q1/Q2" failed
+// the read of the whole spreadsheet ("Sheet name cannot contain : \\ / ? * [ ]"), as did two tabs alike in their first 31
+// letters, and a longer name was cut there, so the tab in view was never found by it. Each tab is read alone, named whole.
+{
+  const pets=(name,rows)=>({name,rows:rows||[['Pet','Weight'],['Rex',12],['Tom',4]],columnFormats:[{f:'General'},{f:'General'}],errorCells:[],merges:[]});
+  const names=['Pets','Q1/Q2','Cost: 2026','Why?','50% * plan','Income [actual]','History',"'26"];
+  const read=WORKBOOK_IMPORT.convert({grids:names.map(name=>pets(name)),leaveOut:true},XLSX,UPLOAD_LIMITS);
+  assert.equal(read.ok,true,read.error);
+  assert.equal(JSON.stringify([read.sheets.map(sheet=>sheet.name),read.sheets.map(sheet=>sheet.import.sourceSheet),read.leftOut]),JSON.stringify([names,names,[]]));
+  assert.equal(new Set(read.sheets.map(sheet=>sheet.csv)).size,1,'a tab reads the same under any name');
+  const alike=['Customer satisfaction survey 2026 - North','Customer satisfaction survey 2026 - South'];
+  const long=WORKBOOK_IMPORT.convert({grids:alike.map(name=>pets(name)),leaveOut:true},XLSX,UPLOAD_LIMITS);
+  assert.equal(JSON.stringify(long.sheets&&long.sheets.map(sheet=>sheet.import.sourceSheet)),JSON.stringify(alike),long.error);
+  // A name longer than a sheet's may be (nameChars, counted as the server counts) is cut to it: the tab was attached and
+  // every question on it refused, "display name is too long".
+  const wordy='\u{1F43E}'.repeat(100)+'n'.repeat(100),cut=WORKBOOK_IMPORT.convert({grids:[pets(wordy)],leaveOut:true},XLSX,UPLOAD_LIMITS);
+  assert.equal(cut.ok,true,cut.error);
+  assert.equal(JSON.stringify([cut.sheets[0].name,cut.sheets[0].import.sourceSheet]),JSON.stringify(Array(2).fill('\u{1F43E}'.repeat(100)+'n'.repeat(28))));
+  // A Google Sheets cell holds 50,000 characters, an .xlsx cell 32,767: the text is read whole.
+  const note='n'.repeat(49999)+'!',noted=WORKBOOK_IMPORT.convert({grids:[pets('Pets'),pets('Notes',[['Note','Count'],[note,1],['short',2]])],leaveOut:true},XLSX,UPLOAD_LIMITS);
+  assert.equal(noted.ok,true,noted.error);
+  assert.equal(noted.sheets[1].csv,'Note,Count\n'+note+',1\nshort,2');
+  // The tabs' problems stay their own: one that cannot be read is left out by its name, and the others come back.
+  const broken=WORKBOOK_IMPORT.convert({grids:[pets('Pets'),pets('Q1/Q2',[['A','B'],null])],leaveOut:true},XLSX,UPLOAD_LIMITS);
+  assert.equal(broken.ok,true,broken.error);
+  assert.equal(JSON.stringify([broken.sheets.map(sheet=>sheet.name),broken.leftOut.map(tab=>tab.name)]),JSON.stringify([['Pets'],['Q1/Q2']]));
+}
 console.log('workbook layout: checks passed (including source-row lineage, 3 downloaded originals, 3 timezones, 2 date systems, host grids and the cell indent of a file and of the Excel pane)');

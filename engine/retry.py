@@ -7,18 +7,18 @@ retried here at once, and the person may retry any marked answer. A retry reads 
 (``workbook_tables`` of engine/tables.py TableQuery.workbook's catalog: each compiled table of a tab, its record lines,
 with the columns the request's links add to it, "bank → country", "country → continent", "amount → USD"). It describes
 those tables (each table's columns with their types, its row count, its first lines and, for a text column of few
-values, those values), sends
-the question with it through engine/llm.py ``write_query`` (one call), guards the query the model writes (one SELECT,
-no forbidden keyword: engine/tables.py ``TableQuery.guard``) and runs it on the request's database (engine/prepared.py)
-over typed copies of the request's tables: TEMP tables built from their rows, each named as its table, numbers as
-numbers and text as text by the column's own cells (a column whose every filled cell is a plain number, none
-zero-padded, is numbers), read-only, bounded in time and rows; the database's own tables are not touched. A query that fails is sent back with its
-error once. The model may say the tables cannot answer the question: that is the one case the person is asked (the
-question is wrong). The query, its reason and the model are recorded on the answer. Nothing here logs a question, a
-cell or a query.
+values, those values), sends the question with it through engine/llm.py ``write_query`` (one call), guards the query the
+model writes (one SELECT, no forbidden keyword: engine/tables.py ``TableQuery.guard``) and runs it on the request's
+database (engine/prepared.py) over typed copies of the request's tables: TEMP tables built from their rows, each named
+as its table, numbers as numbers and text as text by the column's own cells (a column whose every filled cell is a plain
+number, none zero-padded, is numbers), read-only, bounded in time, rows and size. SQLite itself refuses it every other
+table (``_reads_only``). A query that fails is sent back with its error once. The model may say the tables cannot answer
+the question: that is the one case the person is asked (the question is wrong). The query, its reason and the model are
+recorded on the answer. Nothing here logs a question, a cell or a query.
 """
 from __future__ import annotations
 
+import itertools
 import math
 import re
 import sqlite3
@@ -29,12 +29,14 @@ from decimal import Decimal
 from engine import config
 from engine.llm import LLMUnavailable, write_query
 from engine.request_timing import span
+from engine.request_validation import MAX_TABLE_TOTAL_CHARS
 
 SAMPLE_ROWS = 5               # a table's first lines shown to the model
 FEW_VALUES = 25               # a text column of at most this many distinct values lists them all
 VALUE_CHARS = 60              # a shown cell is cut to this many characters
 ROW_LIMIT = 10_000            # rows a retried answer returns at most
 QUERY_SECONDS = 15.0          # a written query runs this long at most
+RESULT_CHARS = MAX_TABLE_TOTAL_CHARS   # a value it builds, and all it returns, hold at most what a request's sheets may
 REPAIRS = 1                   # a failed query is sent back with its error this many times
 
 # Where the answer stands in the rows the query returns. The public benchmark told the models it compares this so and
@@ -129,7 +131,10 @@ def retry(question: str, tables: list[dict], guard, in_view: str | None = None) 
                 _typed_copies(connection, tables, copies)
             except (sqlite3.Error, OverflowError, ValueError) as exc:
                 return Retried(True, "", "", error=f"copies: {type(exc).__name__}: {exc}")
-            prompt = _prompt(question, connection, copies, in_view)
+            # The tab in view by the name its copy took (told apart, _apart).
+            view = next((copy for table, copy in zip(tables, (name for name, continues in copies if continues is None))
+                         if table["name"] == in_view), None)
+            prompt = _prompt(question, connection, copies, view)
             try:
                 written = write_query(SYSTEM, prompt)
             except LLMUnavailable as exc:
@@ -141,7 +146,7 @@ def retry(question: str, tables: list[dict], guard, in_view: str | None = None) 
                 error = None if ok else f"guard: {why}"
                 if ok:
                     try:
-                        columns, rows = _run(connection, written.sql)
+                        columns, rows = _run(connection, written.sql, [name for name, _continues in copies])
                         return Retried(True, written.sql, written.reason, columns, rows)
                     except sqlite3.Error as exc:
                         error = f"{type(exc).__name__}: {exc}"
@@ -241,7 +246,9 @@ def _typed_copies(connection, tables: list[dict], copies: list[tuple[str, str | 
     database already holds; a copy is listed before its lines are written, so one whose writing fails is dropped too."""
     widest = connection.getlimit(sqlite3.SQLITE_LIMIT_COLUMN)
     taken = {str(row[0]).casefold() for row in connection.execute("SELECT name FROM temp.sqlite_master WHERE type = 'table'")}
-    named = [_apart(str(table["name"]), taken) for table in tables]
+    # SQLite keeps the names that begin "sqlite_" for its own tables: a tab "sqlite_stats" failed every retry.
+    wanted = [str(table["name"]) for table in tables]
+    named = [_apart("_" + name if name.casefold().startswith("sqlite_") else name, taken) for name in wanted]
     for table, name in zip(tables, named):
         rows = table["rows"]
         held = {PART_LINE.casefold()} if len(table["columns"]) > widest else set()
@@ -300,19 +307,54 @@ def _prompt(question: str, connection, copies: list[tuple[str, str | None]], in_
     return "TABLES:\n" + "\n\n".join(parts) + view + f"\n\nQUESTION: {question}"
 
 
-def _run(connection, sql: str) -> tuple[tuple[str, ...], tuple[tuple, ...]]:
-    """The written query's columns and rows (at most ROW_LIMIT), run read-only and stopped after QUERY_SECONDS."""
+LIST_READERS = {"json_each", "json_tree"}     # SQLite's table functions that read the one value they are given
+
+
+def _reads_only(names):
+    """SQLite's authorizer for the written query: it selects, computes, and reads the tables of ``names`` (the copies).
+    Everything else the request's database holds is the engine's own (the request's words and vectors, the reached
+    knowledgebase rows, the catalogs that name them), and the guard's list of forbidden words let a query read it
+    ("SELECT * FROM sqlite_master", "FROM main.input_words"; the review of 2026-12-25). An unqualified name is the
+    copy's, SQLite's temporary tables before any other; a refused read fails the query, which is sent back once."""
+    copies = {name.casefold() for name in names}
+
+    def allowed(action, what, name, database, _source):
+        if action == sqlite3.SQLITE_SELECT:
+            return sqlite3.SQLITE_OK
+        if action == sqlite3.SQLITE_FUNCTION:
+            return sqlite3.SQLITE_DENY if str(name).casefold() == "load_extension" else sqlite3.SQLITE_OK
+        if action == sqlite3.SQLITE_READ and (
+                str(what).casefold() in LIST_READERS or database in ("temp", "", None) and str(what).casefold() in copies):
+            return sqlite3.SQLITE_OK
+        return sqlite3.SQLITE_DENY
+    return allowed
+
+
+def _run(connection, sql: str, names) -> tuple[tuple[str, ...], tuple[tuple, ...]]:
+    """The written query's columns and rows (at most ROW_LIMIT), run read-only over the tables of ``names`` alone
+    (``_reads_only``), stopped after QUERY_SECONDS, and stopped where a value it builds or the rows it returns are past
+    RESULT_CHARS: one call can build a gigabyte ("zeroblob(1000000000)") before any time is up."""
     from engine.prepared import arm_deadline
     from engine.request_deadline import expired
 
     deadline = time.monotonic() + QUERY_SECONDS
     connection.set_progress_handler(lambda: 1 if time.monotonic() > deadline or expired() else 0, 10_000)
     connection.execute("PRAGMA query_only = ON")
+    longest = connection.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, RESULT_CHARS)
+    connection.set_authorizer(_reads_only(names))
+    cursor, rows, held = connection.cursor(), [], 0
     try:
-        cursor = connection.execute(sql)
-        rows = cursor.fetchmany(ROW_LIMIT)
+        cursor.execute(sql)
+        for row in itertools.islice(cursor, ROW_LIMIT):
+            held += sum(len(value) for value in row if isinstance(value, (str, bytes)))
+            if held > RESULT_CHARS:
+                raise sqlite3.DataError("the rows it returns are too large")
+            rows.append(row)
         columns = tuple(str(d[0]) for d in cursor.description or ())
     finally:
+        cursor.close()
+        connection.set_authorizer(None)
+        connection.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, longest)
         connection.execute("PRAGMA query_only = OFF")
         arm_deadline(connection)             # the request's own deadline again: a connection holds one handler
     return columns, tuple(tuple(_value(value) for value in row) for row in rows)

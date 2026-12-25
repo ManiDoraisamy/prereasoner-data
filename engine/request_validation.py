@@ -41,7 +41,7 @@ MAX_UPLOAD_COLUMNS = UPLOAD_LIMITS["columns"]
 # characters, as they allow (the owner's decision, 2026-12-16; DECISIONS.md "The cell limit governs a tab's rows").
 # Counted on the sheets' CSV as read, before any row is built (upload_shape_error).
 MAX_UPLOAD_CELLS = UPLOAD_LIMITS["cells"]
-MAX_TABLE_DISPLAY_NAME_CHARS = 128
+MAX_TABLE_DISPLAY_NAME_CHARS = UPLOAD_LIMITS["nameChars"]
 # One request's body as it travels, the engine's and the chat's alike (Cloud Run takes 32 MiB). A body that escaping or
 # a wide script takes past it is refused whole (request_limits, 413); every client measures the body it sends against
 # the same number first. A sheets upload (POST /api/conversation/sync) alone may travel gzip-compressed, read through a
@@ -352,18 +352,21 @@ def validate_tables(value, *, allow_single: bool = False) -> list[dict]:
 
 def table_in_view(tables, tab: str | None) -> str | None:
     """The table of the tab a client has in view (validate_active_sheet), among a request's tables: the first whose
-    import record names that tab (its ``sourceSheet``); of tables sent with no record, the one the tab's name gives
-    (canonical_table_name); else None. By its name alone a tab named in no Latin letter was always "t0", so another
-    tab was read as the one in view (2026-12-24). The spaces at the ends of a tab's name do not count: the request's
-    word is read without them, and its record keeps them."""
+    import record names that tab (its ``sourceSheet``); of tables sent with no record, the one its person calls by
+    that name (``display_name``), then the one the name gives an identifier (canonical_table_name: a tab "Sales" of a
+    file "sales.csv"); else None. An identifier is given among the request's tabs, so by it alone "Sales - US" was the
+    tab "Sales (US)" beside it (2026-12-25), and a tab named in no Latin letter was always "t0" (2026-12-24). The
+    spaces at the ends of a tab's name do not count: the request's word is read without them, and its record keeps
+    them."""
     tab = (tab or "").strip()
     if not tab:
         return None
-    for table in tables:
-        if (table["import"]["sourceSheet"].strip() == tab if table.get("import")
-                else table["name"] == canonical_table_name(tab)):
-            return table["name"]
-    return None
+    own = [(table["import"]["sourceSheet"] if table.get("import") else table.get("display_name") or table["name"]).strip()
+           for table in tables]
+    if tab in own:
+        return tables[own.index(tab)]["name"]
+    identifier = canonical_table_name(tab) if _table_stem(tab) else None
+    return next((table["name"] for table in tables if not table.get("import") and table["name"] == identifier), None)
 
 
 def upload_shape_error(shapes) -> str | None:
