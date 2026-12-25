@@ -162,11 +162,13 @@ def retried_reason(reason: Any) -> str:
 
 
 COLUMNS_LISTED = 40      # the columns of one table a reply names; the rest are counted
+CELL_SHOWN = 80          # the characters of one of them it shows
 
 
 def sheets_reply(sheets: list[dict[str, Any]]) -> str:
     """What the person's sheets hold (engine/tables.py sheets_held), as the reply to a message that asks about the
-    sheets themselves: every table with its rows and its columns' names, one line a table."""
+    sheets themselves: every table with its rows and its columns' names, one line a table; one without a header by the
+    text of its first lines, which may name its columns or be records."""
     def named(sheet, table=None):
         name = _data_text(sheet["sheet"])
         # a name holding the mark would show it: "**Q3 *draft***"
@@ -176,17 +178,26 @@ def sheets_reply(sheets: list[dict[str, Any]]) -> str:
     def size(table):
         return f"{table['rows']:,} row" + ("" if table["rows"] == 1 else "s")
 
-    def columns(table):
-        shown = [_data_text(column) for column in table["columns"][:COLUMNS_LISTED]]
-        more = len(table["columns"]) - len(shown)
-        return ", ".join(shown) + (f" and {more} more" if more else "")
+    def listed(texts):
+        shown = [_data_text(text) for text in texts[:COLUMNS_LISTED]]
+        more = len(texts) - len(shown)
+        return ", ".join(text if len(text) <= CELL_SHOWN else text[:CELL_SHOWN].rstrip() + "…" for text in shown) + (
+            f" and {more} more" if more else "")
+
+    def held_in(table):
+        if table["columns"] is not None:
+            return f"{size(table)}. Columns: {listed(table['columns'])}"
+        lines = [f"“{listed(line)}”" for line in table["lines"]]
+        if table["rows"] > len(lines):
+            return f"{table['rows']:,} lines, the first {lines[0]}"
+        return f"one line, {lines[0]}" if len(lines) == 1 else f"two lines, {lines[0]} and {lines[1]}"
 
     if len(sheets) == 1 and len(sheets[0]["tables"]) < 2:
         if not sheets[0]["tables"]:
             return f"Your sheet {named(sheets[0])} has no table."
         table = sheets[0]["tables"][0]
-        return f"Your sheet {named(sheets[0], table)} has {size(table)}. Columns: {columns(table)}."
-    lines = [f"- {named(sheet, table)}: {size(table)}. Columns: {columns(table)}" if table else f"- {named(sheet)}: no table"
+        return f"Your sheet {named(sheets[0], table)} has {held_in(table)}."
+    lines = [f"- {named(sheet, table)}: {held_in(table)}" if table else f"- {named(sheet)}: no table"
              for sheet in sheets for table in sheet["tables"] or [None]]
     held = "Your sheet has these tables" if len(sheets) == 1 else f"I can see {len(sheets)} sheets"
     return f"{held}:\n\n" + "\n".join(lines)

@@ -188,8 +188,8 @@ def test_a_question_about_the_sheets_is_answered_with_what_they_hold():
     engine what each holds, ends the turn in the engine's words, and is no answer: no step, no mark, nothing to retry.
     Contrasts: beside a data query of the same round the query's answer is the turn's; an engine that fails is a failed
     turn; an answer's retry and a named analysis are data questions, so their round may call the query alone."""
-    held = [{"sheet": "Sales (US)", "tables": [{"title": None, "rows": 1200, "columns": ["Order ID", "Amount"]}]},
-            {"sheet": "Q3 Customers", "tables": [{"title": None, "rows": 1, "columns": ["Customer"]}]}]
+    held = [{"sheet": "Sales (US)", "tables": [{"title": None, "rows": 1200, "columns": ["Order ID", "Amount"], "lines": None}]},
+            {"sheet": "Q3 Customers", "tables": [{"title": None, "rows": 1, "columns": ["Customer"], "lines": None}]}]
     asked = SimpleNamespace(type="tool_use", name="prereasoner_sheets", id="s1", input={})
     query = SimpleNamespace(type="tool_use", name="prereasoner_query", id="q1",
                             input={"question": "total amount", "action": "create", "slug": "total_amount"})

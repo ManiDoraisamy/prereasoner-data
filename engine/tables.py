@@ -105,24 +105,45 @@ def tab_names(tables) -> dict[str, str]:
 
 def sheets_held(tables, uploaded, conversation=None):
     """What each of the request's first ``uploaded`` tables, its uploaded sheets, holds as every question over them reads
-    it: [{"sheet": the name its person gave it, "tables": [{"title", "rows", "columns"}]}], in the workbook's order. A
+    it: [{"sheet": the name its person gave it, "tables": [{"title", "rows", "columns", "lines"}]}], in the workbook's order. A
     sheet's tables are the compiled workbook's (engine/prepared.py prepared_workbook, the one the question's own reading
     prepares), so a title over the header, a total under the rows or a second table beside the first is told as the
     engine reads it: the first line of an uploaded sheet named the columns of 19 of 36 real sheets (2026-12-25).
     ``rows`` counts its records, without the subtotals and totals it prints; ``title`` is the line that names the table
-    where the sheet has one, else None; ``columns`` are the sheet's own, none the reading derives from them."""
+    where the sheet has one, else None; ``columns`` are the sheet's own, none the reading derives from them. A table the
+    reading finds no header over names no column: ``columns`` is None, ``rows`` counts its lines, a title over them
+    among them, and ``lines`` holds the first two as the sheet writes them. A tab of a header alone ("Task", "Owner") is
+    such a table; it was told as one row of columns A and B (2026-12-25). The table a client's importer sets a tab's
+    total rows aside in ("Sales summaries", its record naming the tab "Sales": web/public/lib/workbook-import.js) is no
+    sheet of the person's: four sheets, one with a total, were told as five (2026-12-25)."""
     from engine.prepared import prepared_workbook
     from engine.program.catalog import KIND_TABLE
 
     normalized = normalize_tables(tables)
     _key, prepared = prepared_workbook(normalized, conversation)
     names = tab_names(normalized)
-    held = {str(table["grid"]["name"]): [] for table in normalized[:uploaded]}
+
+    def set_aside(table):
+        tab = (table.get("import") or {}).get("sourceSheet")
+        return bool(tab) and str(table.get("display_name") or "").startswith(f"{tab.strip()} summaries")
+
+    sheets = [table for table, sent in zip(normalized[:uploaded], tables) if not set_aside(sent)]
+    held = {str(table["grid"]["name"]): [] for table in sheets}
+    written = {str(table["grid"]["name"]): table["grid"]["rows"] for table in sheets}
+
+    def told(table):
+        if table.header_rows:
+            return {"title": table.name if table.name != table.tab else None, "rows": len(table.lines),
+                    "columns": [column.name for column in table.columns if column.col > 0], "lines": None}
+        rows = sorted({int(re.search(r"\d+", address)[0]) for address, _text in table.context.titles}
+                      | {line.row for line in (*table.lines, *table.printed)})
+        lines = [[str(int(cell) if isinstance(cell, float) and cell.is_integer() else cell).strip()
+                  for cell in written[table.tab][row - 1] if cell is not None] for row in rows[:2]]
+        return {"title": None, "rows": len(rows), "columns": None, "lines": [[cell for cell in line if cell] for line in lines]}
+
     for entry in prepared.catalog.tables:
-        table = entry.table
-        if entry.kind == KIND_TABLE and table.tab in held:
-            held[table.tab].append({"title": table.name if table.name != table.tab else None, "rows": len(table.lines),
-                                    "columns": [column.name for column in table.columns if column.col > 0]})
+        if entry.kind == KIND_TABLE and entry.table.tab in held and entry.table.lines:
+            held[entry.table.tab].append(told(entry.table))
     return [{"sheet": names.get(tab, tab), "tables": found} for tab, found in held.items()]
 
 

@@ -16,7 +16,9 @@ don't have to reverse-engineer the reasoning.
 - **The engine says what the sheets hold, and the reply is in its words.** `/api/reason` with `describe: true` returns
   every uploaded sheet's tables, their rows and their columns from the workbook the sheets' questions are read on
   (`engine/tables.py` `sheets_held`), and `engine/answer_presentation.py` words them. It is no answer: no mark, no
-  read-as line, no retry, nothing billed.
+  read-as line, no retry, nothing billed. A table the engine finds no header over names no column: it is told by the text
+  of its first lines, so a tab that holds a header alone says so. The table the importer sets a tab's total rows aside in
+  is no sheet of the person's, and is not told.
 - **The chat's `prereasoner_describe` is gone.** It named each column's SQL type, one paid reading a sheet; the MCP
   server keeps it for external clients.
 

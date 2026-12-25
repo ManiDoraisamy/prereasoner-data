@@ -48,7 +48,7 @@ def test_the_sheets_are_told_one_line_a_table():
 
     def reply(*sheets):
         return terminal_reply({'status': 'described', 'sheets': [
-            {'sheet': name, 'tables': [{'title': title, 'rows': rows, 'columns': columns} for title, rows, columns in tables]}
+            {'sheet': name, 'tables': [{'title': title, 'rows': rows, 'columns': columns, 'lines': None} for title, rows, columns in tables]}
             for name, tables in sheets]})
 
     assert reply(('Orders (EU)', [(None, 1, ['Tier', 'Amount'])])) == (
@@ -60,6 +60,15 @@ def test_the_sheets_are_told_one_line_a_table():
         'I can see 2 sheets:\n\n- **Read me**: no table\n'
         '- Plan *draft*: 1,500 rows. Columns: [x] (https://a.example)')
     assert reply(('Read me', [])) == 'Your sheet **Read me** has no table.'
+
+    def headerless(rows, *lines):
+        return terminal_reply({'status': 'described', 'sheets': [
+            {'sheet': 'To do', 'tables': [{'title': None, 'rows': rows, 'columns': None, 'lines': list(lines)}]}]})
+
+    assert headerless(1, ['Task', 'Owner']) == 'Your sheet **To do** has one line, “Task, Owner”.'
+    assert headerless(2, ['Task', 'Owner'], ['Write', 'Ann']) == 'Your sheet **To do** has two lines, “Task, Owner” and “Write, Ann”.'
+    assert headerless(1200, ['1', '2'], ['3', '4']) == 'Your sheet **To do** has 1,200 lines, the first “1, 2”.'
+    assert headerless(1, ['n' * 200]).endswith('has one line, “' + 'n' * 80 + '…”.')
     wide = reply(('Wide', [(None, 2, [f'c{at}' for at in range(COLUMNS_LISTED + 3)])]))
     assert wide.endswith(f'c{COLUMNS_LISTED - 1} and 3 more.'), wide
 
