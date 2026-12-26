@@ -233,6 +233,7 @@ _EXECUTION_USE = {
 class RequestValidationError(ValueError):
     message: str
     status_code: int = 400
+    code: str = ""              # what a caller acts on, where it has something to do (engine/changed_rows.py)
 
     def __str__(self) -> str:
         return self.message
@@ -367,6 +368,31 @@ def table_in_view(tables, tab: str | None) -> str | None:
         return tables[own.index(tab)]["name"]
     identifier = canonical_table_name(tab) if _table_stem(tab) else None
     return next((table["name"] for table in tables if not table.get("import") and table["name"] == identifier), None)
+
+
+def validate_files(value) -> list[dict]:
+    """The files of an API key's request in its order, each as validate_tables gives a table ({name, display_name,
+    data}), one of changed rows with its "key" (engine/changed_rows.py). Several files may be of one table, the one
+    their name says, so the tables they are of are what is checked as an upload's tables are."""
+    if value is None:
+        return []
+    if not isinstance(value, list):
+        raise RequestValidationError("tables must be a list")
+    files: list[tuple[str, str, str | None]] = []
+    of_table: dict[str, list[str]] = {}
+    for index, file in enumerate(value):
+        if not isinstance(file, dict):
+            raise RequestValidationError("each table must be an object")
+        name, data, key = file.get("display_name") or file.get("name") or f"t{index}", file.get("data") or "", file.get("key")
+        if not isinstance(name, str) or not isinstance(data, str):
+            raise RequestValidationError("table name and data must be strings")
+        if not isinstance(key, (str, type(None))):
+            raise RequestValidationError("a changed-rows file's key must be a column's header")
+        files.append((name.strip(), data, key))
+        of_table.setdefault(name.strip(), []).append(data)
+    checked = validate_tables([{"name": name, "data": "".join(texts)} for name, texts in of_table.items()])
+    tables = dict(zip(of_table, checked))
+    return [{**tables[name], "data": data, **({"key": key} if key is not None else {})} for name, data, key in files]
 
 
 def upload_shape_error(shapes) -> str | None:

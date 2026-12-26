@@ -39,12 +39,14 @@ _SOURCES_MAX_CHARS = 64_000_000
 class StoredSourceError(Exception):
     """A question named stored sheets the engine does not hold for this user: 409 with the stored hash when
     they were replaced (the turn ends there and its client acts on the store's copy: the web page asks on it, an add-on
-    uploads its live sheet), 404 when there is no such conversation."""
+    uploads its live sheet), 404 when there is no such conversation. Or an API key's chat whose files the engine did
+    not take, with the ``code`` its caller acts on where there is one (engine/changed_rows.py)."""
 
-    def __init__(self, status: int, message: str, source_hash: str = ""):
+    def __init__(self, status: int, message: str, source_hash: str = "", code: str = ""):
         super().__init__(message)
         self.status = status
         self.source_hash = source_hash
+        self.code = code
 
 
 def _engine_base_url() -> str:
@@ -248,10 +250,12 @@ async def call_conversation_sync(tables: list[dict], *, conversation_key: str, q
                                  base_url: str | None = None, token: str | None = None,
                                  timeout: float | None = None, request_id: str | None = None,
                                  client: httpx.AsyncClient | None = None) -> dict[str, Any]:
-    """Upload the sheets of an API key's chat to the conversation its key names (engine/conversations.py
-    sync_conversation_source): {conversation_id, changed, source_hash, dataset_version}. The same sheets store
-    nothing again (changed false); its questions then name them by ``source_hash`` and carry no rows, as the web
-    clients' do. Raises EngineStatusError on a refusal, StoredSourceError(413) past the key's storage."""
+    """Upload the files of an API key's request to the conversation its chat's key names (engine/conversations.py
+    sync_conversation_source): {conversation_id, changed, source_hash, dataset_version, tables}, ``tables`` each table
+    the conversation then holds with its data rows. A file with a "key" holds the rows that changed since, and with no
+    file the conversation's tables stay as they are (engine/changed_rows.py). The same sheets store nothing again
+    (changed false); its questions then name them by ``source_hash`` and carry no rows, as the web clients' do. Raises
+    StoredSourceError when the files are not taken (400, 409, or 413 past a limit), EngineStatusError on another refusal."""
     base = (base_url or _engine_base_url()).rstrip("/")
     body = {"tables": tables, "conversation_key": conversation_key, "question": question[:2000]}
     try:
@@ -260,12 +264,14 @@ async def call_conversation_sync(tables: list[dict], *, conversation_key: str, q
                             headers=_headers(token, request_id), timeout=timeout or DEFAULT_TIMEOUT)
     except httpx.HTTPError as e:
         raise EngineStatusError(503, f"could not reach the Prereasoner engine at {base}: {e}") from e
-    if r.status_code in (400, 413):
+    if r.status_code in (400, 409, 413):
         try:
-            message = str(r.json().get("error") or "")
+            refusal = r.json()
         except ValueError:
-            message = ""
-        raise StoredSourceError(r.status_code, message or f"the engine refused the tables (HTTP {r.status_code})")
+            refusal = {}
+        raise StoredSourceError(r.status_code, str(refusal.get("error") or "")
+                                or f"the engine refused the tables (HTTP {r.status_code})",
+                                code=str(refusal.get("code") or ""))
     if r.status_code != 200:
         raise EngineStatusError(r.status_code)
     return r.json()

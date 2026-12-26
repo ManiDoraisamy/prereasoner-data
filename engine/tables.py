@@ -213,6 +213,16 @@ def read_csv(csv_text):
     return [row or _EMPTY_LINE for row in _csv.reader(_csv_lines(csv_text or ""), skipinitialspace=True)]
 
 
+def csv_records(csv_text):
+    """A CSV's records as read_csv reads them, each with its own text, its line ends included: (text, cells). A table
+    rewritten from them keeps every record it does not change byte for byte (engine/changed_rows.py)."""
+    lines, start = list(_csv_lines(csv_text or "")), 0
+    reader = _csv.reader(lines, skipinitialspace=True)
+    for cells in reader:
+        yield "".join(lines[start:reader.line_num]), cells
+        start = reader.line_num
+
+
 def _row_reading(text, cells):
     """The CSV as parse_rows reads it: the text stripped of its whitespace at either end. ``cells``, the text's own
     reading (read_csv), is that reading when the text opens with no whitespace: stripping its end changes only its

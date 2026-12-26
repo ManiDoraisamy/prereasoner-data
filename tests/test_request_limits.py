@@ -1343,7 +1343,8 @@ def test_an_answer_still_goes_out_when_its_replay_record_cannot_be_kept():
 def test_a_question_names_its_stored_sheets_and_a_changed_sheet_is_uploaded_again():
     """Upload once (2026-10-02): a client uploads its sheets when they change and asks by conversation and
     source hash, so a question carries no rows. The engine serves the stored sheets, parsed once per
-    content; a replaced snapshot answers 409 with the stored hash, and another user's conversation 404."""
+    content; a replaced snapshot answers 409 with the stored hash, and another user's conversation 404. The sheets it
+    read are never written back: that undid the rows another request had synced while this one read them (2026-12-26)."""
     import json
     import threading
     import urllib.error
@@ -1354,7 +1355,7 @@ def test_a_question_names_its_stored_sheets_and_a_changed_sheet_is_uploaded_agai
 
     cid = "c_" + "9" * 32
     stored = [{"name": "orders", "data": "id,amount\n1,2\n2,5\n"}]
-    served, parsed = [], []
+    served, parsed, written = [], [], []
 
     reads = []
 
@@ -1398,7 +1399,7 @@ def test_a_question_names_its_stored_sheets_and_a_changed_sheet_is_uploaded_agai
             patch.object(server, "stored_source", stored_source),
             patch.object(server, "load_dataset_ops", lambda _conversation: []),
             patch.object(server, "csv_table", csv_table),
-            patch.object(server, "resolve_conversation", lambda *_args: cid),
+            patch.object(server, "resolve_conversation", lambda _user, _conversation, _question, sheets: written.append(sheets) or cid),
             patch.object(server.master, "relevant_tables", lambda *_args: {"tables": [], "warnings": []}),
             patch.object(server, "emitter", lambda *_args: (lambda *_a, **_k: None)),
             patch.object(server, "MODEL", Model()),
@@ -1426,6 +1427,7 @@ def test_a_question_names_its_stored_sheets_and_a_changed_sheet_is_uploaded_agai
             principal["value"] = ("sub-2", "uid-2")
             assert post(reference)[0] == 404, "another user's conversation does not exist"
             assert len(served) == 3, "the two questions and the re-send ran; the refused ones did not"
+            assert written == [None, None, None], "the store's own sheets are not stored again"
     finally:
         httpd.shutdown()
 

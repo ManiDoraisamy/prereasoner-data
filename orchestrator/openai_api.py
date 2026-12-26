@@ -10,14 +10,27 @@ Reading a request (``parse_request``):
   OpenRouter's chat completions carry), as a text part that is the file's contents (``File: "name"`` then the rows,
   as chat clients inline an attachment), or as a fenced block of delimited rows. A spreadsheet (.xlsx, .xls), a PDF,
   an image or a URL is refused (415) and the reply says to attach each worksheet as CSV. Every message's tables are
-  read, a later one of the same name replacing an earlier: a router resends the whole chat on every turn. A request
-  that attaches no table is refused (400, ``table_required``): the model answers only over the tables a request
-  carries, and a reply saying it could not answer "right now" read as a fault to be retried (2026-12-08).
+  read, a later one of the same name replacing an earlier: a router resends the whole chat on every turn.
+- A chat that names its ``session_id`` keeps its tables between requests, so a caller sends each table whole once and
+  then only what changed. A ``file`` part whose data URL carries ``key=<column>`` (``data:text/csv;key=Response%20ID;
+  base64,...``, the column's header percent-encoded) holds the table's header and the rows that changed: each key
+  value's rows take the place of the ones the chat holds, and a row that is empty but for its key removes them; a
+  table left with no row is held no more (engine/changed_rows.py). Where the chat does not hold the table, or holds it
+  with other columns, the request is refused (409, ``table_not_held`` or ``columns_differ``) and the caller sends its
+  tables whole. A request that attaches nothing is asked over the tables the chat holds; where it holds none, or names
+  no session, it is refused (400, ``table_required``): a reply saying it could not answer "right now" read as a fault
+  to retry (2026-12-08).
 - The question is the last message, the user's; the user's and the assistant's earlier messages are the history,
   their tables taken out. System and tool messages are not read: the chat's own instructions are the orchestrator's.
+- A last message that attaches files and says nothing is a sync, not a question: its files are stored and their
+  preparation begins, so the question that follows finds its tables ready. Nothing is asked, counted or kept as a turn;
+  the reply's content is empty. Every message's files are read on every request, in order, so a caller that sends rows
+  in requests of their own resends its earlier messages as text, without their files: an earlier file read again
+  after them puts its older rows back.
 - The chat's key is the router's ``session_id`` (body, or the ``x-session-id`` header) when it sends one, else the
   chat's first user message with its tables and the router's end-user id: what a resent chat holds the same on every
   turn, so each turn lands on one conversation, its tables unchanged stored once (sync's ``changed`` false).
+  Requests of one session may be of different people asking at once: each is asked over the tables as they then are.
 
 Writing a reply: the answer as the web chat renders it (engine/answer_presentation.py terminal_reply), then its mark
 and the mark's reason in words (engine/tables.py answer_check), since a chat client shows no icons, then the SQL query
@@ -25,7 +38,8 @@ that computed it: each answer comes with its query. An answer served
 very likely wrong is owed its retry (engine/retry.py): a streamed reply sends the answer first and the retry's answer
 after it, so the answer never waits for the retry (owner, 2026-11-27); a reply that is one body carries the settled
 answer, as the MCP tool does (mcp_server/engine_client.py settled_query). Usage counts tokens as characters / 4, the
-same for the prompt (every message's text and tables) and the completion.
+same for the prompt (every message's text and tables) and the completion. ``tables`` names each table the chat holds
+after the request with its data rows, by which a caller that sends changed rows checks its own count.
 """
 from __future__ import annotations
 
@@ -42,6 +56,7 @@ import time
 import uuid
 from dataclasses import dataclass, field
 from typing import Any
+from urllib.parse import unquote
 
 MODEL_ID = "prereasoner/data"
 CHARS_PER_TOKEN = 4
@@ -56,6 +71,8 @@ LEVELS = {"very_likely_correct": "Very likely correct", "likely_correct": "Likel
 _FENCE = re.compile(r"```[^\n`]*\n(.*?)```", re.S)
 _FILE_HEADER = re.compile(r'\A\s*File:\s*"([^"\n]{1,200})"\s*\n')
 _DATA_URL = re.compile(r"\Adata:([^;,]*)(;[^,]*)?,", re.S)
+_KEY = "key="                   # the data URL's parameter that names a changed-rows file's key column
+_FILE_PARTS = ("file", "input_file")
 
 
 class ApiRequestError(Exception):
@@ -68,13 +85,19 @@ class ApiRequestError(Exception):
 
 @dataclass
 class ChatCall:
-    """One chat completions request, read: the turn's inputs as the web chat takes them."""
+    """One chat completions request, read: the turn's inputs as the web chat takes them, ``message`` empty for a sync.
+    ``tables`` are its files in their order, [{name, data}], one of changed rows with its "key"."""
     message: str
     tables: list[dict] = field(default_factory=list)
     history: list[dict] = field(default_factory=list)
     key: str = ""
     stream: bool = False
     prompt_chars: int = 0
+
+    @property
+    def whole(self) -> bool:
+        """Whether the request carries every table its question reads: files, and none of them changed rows."""
+        return bool(self.tables) and not any("key" in table for table in self.tables)
 
 
 # ------------------------------------------------------------------------------------------------ reading a request
@@ -101,20 +124,24 @@ def _delimited(text: str, delimiter: str | None) -> tuple[str, str] | None:
     return None
 
 
-def _decoded(data: str) -> tuple[str, bytes]:
-    """(the media type, the bytes) of a ``file_data`` value: a base64 data URL, or plain base64."""
+def _decoded(data: str) -> tuple[str, str | None, bytes]:
+    """(the media type, the key column of a changed-rows file or None, the bytes) of a ``file_data`` value: a base64
+    data URL, or plain base64."""
     match = _DATA_URL.match(data)
     media, payload = ((match[1] or "").lower(), data[match.end():]) if match else ("", data)
-    is_base64 = bool(match and match[2] and "base64" in match[2]) or not match
+    parameters = (match[2] or "").split(";") if match else []
+    key = next((unquote(given[len(_KEY):]) for given in parameters if given.startswith(_KEY)), None)
+    is_base64 = any("base64" in given for given in parameters if not given.startswith(_KEY)) or not match
     try:
         raw = base64.b64decode(payload, validate=False) if is_base64 else payload.encode("utf-8")
     except (binascii.Error, ValueError) as exc:
         raise ApiRequestError(400, "an attached file's data is not valid base64") from exc
-    return media, raw
+    return media, key, raw
 
 
-def _file_table(part: dict) -> tuple[str, str]:
-    """(name, CSV text) of a ``file`` part, or ApiRequestError(415) for a file that is not a CSV or TSV table."""
+def _file_table(part: dict) -> tuple[str, str, str | None]:
+    """(name, CSV text, the key column of a changed-rows file or None) of a ``file`` part, or ApiRequestError(415) for a
+    file that is not a CSV or TSV table."""
     held = part.get("file") if isinstance(part.get("file"), dict) else part
     name = str(held.get("filename") or "table")
     if held.get("file_id") or held.get("file_url") or held.get("url"):
@@ -123,7 +150,7 @@ def _file_table(part: dict) -> tuple[str, str]:
     data = held.get("file_data")
     if not isinstance(data, str) or not data:
         raise ApiRequestError(400, "an attached file has no file_data")
-    media, raw = _decoded(data)
+    media, key, raw = _decoded(data)
     suffix = os.path.splitext(name.lower())[1]
     refused_type = ("spreadsheetml" in media or media.startswith("image/") or media == "application/pdf"
                     or (media == "application/vnd.ms-excel" and suffix != ".csv"))      # a CSV is often labelled so
@@ -138,7 +165,7 @@ def _file_table(part: dict) -> tuple[str, str]:
     if table is None:
         raise ApiRequestError(415, f"{name} holds no table of two rows and two columns or more. " + ATTACH_AS_CSV,
                               code="unsupported_attachment")
-    return _stem(name), table[1]
+    return _stem(name), table[1], key
 
 
 def _stem(name: str) -> str:
@@ -146,14 +173,14 @@ def _stem(name: str) -> str:
     return stem or "table"
 
 
-def _text_tables(text: str) -> tuple[str, list[tuple[str, str]]]:
-    """(the text without its tables, [(name, CSV)]) of a text part: the whole part when it is an inlined file
-    (``File: "name"`` then its rows), else each fenced block of delimited rows."""
+def _text_tables(text: str) -> tuple[str, list[tuple[str, str, str | None]]]:
+    """(the text without its tables, [(name, CSV, None)]) of a text part: the whole part when it is an inlined file
+    (``File: "name"`` then its rows), else each fenced block of delimited rows. Each is a whole table."""
     header = _FILE_HEADER.match(text)
     if header:
         table = _delimited(text[header.end():], TABLE_SUFFIXES.get(os.path.splitext(header[1].lower())[1]))
         if table is not None:
-            return "", [(_stem(header[1]), table[1])]
+            return "", [(_stem(header[1]), table[1], None)]
     found, kept, at = [], [], 0
     for match in _FENCE.finditer(text):
         table = _delimited(match[1], None)
@@ -161,12 +188,12 @@ def _text_tables(text: str) -> tuple[str, list[tuple[str, str]]]:
             continue
         kept.append(text[at:match.start()])
         at = match.end()
-        found.append(("", table[1]))
+        found.append(("", table[1], None))
     kept.append(text[at:])
     return ("".join(kept).strip() if found else text), found
 
 
-def _content(message: dict) -> tuple[str, list[tuple[str, str]]]:
+def _content(message: dict) -> tuple[str, list[tuple[str, str, str | None]]]:
     """(text, tables) of one message's content: a string or a list of parts."""
     content = message.get("content")
     if content is None:
@@ -185,7 +212,7 @@ def _content(message: dict) -> tuple[str, list[tuple[str, str]]]:
             if text:
                 texts.append(text)
             tables.extend(found)
-        elif kind in ("file", "input_file"):
+        elif kind in _FILE_PARTS:
             tables.append(_file_table(part))
         elif kind in ("image_url", "input_image", "input_audio", "audio", "video_url"):
             raise ApiRequestError(415, "images, audio and video are not read. " + ATTACH_AS_CSV, code="unsupported_attachment")
@@ -194,23 +221,32 @@ def _content(message: dict) -> tuple[str, list[tuple[str, str]]]:
     return "\n\n".join(texts), tables
 
 
-def _named(tables: list[tuple[str, str]]) -> list[dict]:
-    """The tables as the engine takes them, [{name, data}], each name once: a later file of one name replaces an
-    earlier (an updated upload), and the unnamed tables (fenced blocks) are named table, table_2, ... in the order
-    their contents first appear, the same contents resent being the same table."""
-    by_name: dict[str, str] = {}
+def _attaches(message: dict) -> bool:
+    """Whether a message carries a file part."""
+    content = message.get("content")
+    return isinstance(content, list) and any(part.get("type") in _FILE_PARTS for part in content)
+
+
+def _named(tables: list[tuple[str, str, str | None]]) -> list[dict]:
+    """The files as the engine takes them, [{name, data}], one of changed rows with its "key". A later whole file of one
+    name replaces every earlier file of it (an updated upload), and files of changed rows follow it in their order. The
+    unnamed tables (fenced blocks) are named table, table_2, ... in the order their contents first appear, the same
+    contents resent being the same table."""
+    by_name: dict[str, list[dict]] = {}
     unnamed: list[str] = []
-    for name, data in tables:
-        if name:
-            by_name[name] = data
+    for name, data, key in tables:
+        if key is not None:
+            by_name.setdefault(name, []).append({"name": name, "data": data, "key": key})
+        elif name:
+            by_name[name] = [{"name": name, "data": data}]
         elif data not in unnamed:
             unnamed.append(data)
     for at, data in enumerate(unnamed):
         name = "table" if at == 0 else f"table_{at + 1}"
         while name in by_name:
             name += "_"
-        by_name[name] = data
-    return [{"name": name, "data": data} for name, data in by_name.items()]
+        by_name[name] = [{"name": name, "data": data}]
+    return [file for files in by_name.values() for file in files]
 
 
 def parse_request(body: Any, headers: Any = None) -> ChatCall:
@@ -227,31 +263,31 @@ def parse_request(body: Any, headers: Any = None) -> ChatCall:
     messages = body.get("messages")
     if not isinstance(messages, list) or not messages:
         raise ApiRequestError(400, "messages must be a non-empty list")
-    read: list[tuple[str, str, list[tuple[str, str]]]] = []
+    read: list[tuple[str, str, list[tuple[str, str, str | None]]]] = []
     for message in messages:
         if not isinstance(message, dict) or not isinstance(message.get("role"), str):
             raise ApiRequestError(400, "each message must be an object with a role")
         text, tables = _content(message)
         read.append((message["role"], text, tables))
     role, question, _ = read[-1]
-    if role != "user" or not question.strip():
+    if role != "user" or not (question.strip() or _attaches(messages[-1])):
         raise ApiRequestError(400, "the last message must be the user's question")
     all_tables = [table for _, _, tables in read for table in tables]
-    if not all_tables:
-        raise ApiRequestError(400, "no table is attached: every request carries the tables its question reads. "
-                              + ATTACH_AS_CSV, code="table_required")
+    session = body.get("session_id") or (headers.get("x-session-id") if headers is not None else None)
+    if not all_tables and not session:
+        raise ApiRequestError(400, "no table is attached: a request carries the tables its question reads, or names the "
+                              "session_id of a chat that holds them. " + ATTACH_AS_CSV, code="table_required")
     history = [{"role": said, "content": text} for said, text, _ in read[:-1] if said in ("user", "assistant") and text]
     first = next(((text, tables) for said, text, tables in read if said == "user"), ("", []))
-    session = body.get("session_id") or (headers.get("x-session-id") if headers is not None else None)
     if session:
         key = "session:" + str(session)[:400]
     else:
         digest = hashlib.sha256(json.dumps({"user": str(body.get("user") or ""), "first": first[0],
                                             "tables": [[name, hashlib.sha256(data.encode("utf-8")).hexdigest()]
-                                                       for name, data in first[1]]},
+                                                       for name, data, _ in first[1]]},
                                            ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
         key = "chat:" + digest
-    prompt_chars = sum(len(text) for _, text, _ in read) + sum(len(data) for _, data in all_tables)
+    prompt_chars = sum(len(text) for _, text, _ in read) + sum(len(data) for _, data, _ in all_tables)
     stream = body.get("stream", False)
     if not isinstance(stream, bool):
         raise ApiRequestError(400, "stream must be true or false")
@@ -319,18 +355,23 @@ def completion_id() -> str:
     return "chatcmpl-" + uuid.uuid4().hex
 
 
-def completion(answer_id: str, content: str, use: dict, created: int | None = None) -> dict:
+def completion(answer_id: str, content: str, use: dict, tables: list[dict], created: int | None = None) -> dict:
+    """A reply that is one body: the answer, its usage and the ``tables`` the chat holds, [{name, rows}]."""
     return {"id": answer_id, "object": "chat.completion", "created": created or int(time.time()), "model": MODEL_ID,
             "choices": [{"index": 0, "message": {"role": "assistant", "content": content}, "finish_reason": "stop"}],
-            "usage": use}
+            "usage": use, "tables": tables}
 
 
-def chunk(answer_id: str, created: int, delta: dict, finish_reason: str | None = None, use: dict | None = None) -> bytes:
-    """One server-sent event of a streamed reply; the last carries the finish reason and the usage."""
+def chunk(answer_id: str, created: int, delta: dict, finish_reason: str | None = None, use: dict | None = None,
+          tables: list[dict] | None = None) -> bytes:
+    """One server-sent event of a streamed reply; the last carries the finish reason, the usage and the ``tables`` the
+    chat holds."""
     body = {"id": answer_id, "object": "chat.completion.chunk", "created": created, "model": MODEL_ID,
             "choices": [{"index": 0, "delta": delta, "finish_reason": finish_reason}]}
     if use is not None:
         body["usage"] = use
+    if tables is not None:
+        body["tables"] = tables
     return b"data: " + json.dumps(body, ensure_ascii=False).encode("utf-8") + b"\n\n"
 
 

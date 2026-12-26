@@ -37,7 +37,9 @@ from engine.request_limits import (
 from mcp_server import engine_client
 from orchestrator import openai_api
 from orchestrator.orchestrator import retried_turn, run_chat, settled_turn
-from engine.request_validation import MAX_REQUEST_BYTES, RequestValidationError, validate_chat_request
+from engine.request_validation import (
+    MAX_REQUEST_BYTES, RequestValidationError, validate_chat_request, validate_files,
+)
 from engine.trace import drain_request
 
 WEB_ROOT = Path(config.__file__).resolve().parent.parent / "web" / "public"
@@ -62,6 +64,7 @@ CHAT_REFUSALS = {
 # 429 with another provider rather than queueing it).
 API_GATE = RequestGate(requests=20, window_seconds=60, in_flight=6)
 API_KEEPALIVE_SECONDS = 10
+API_ASKS = 3             # an API question's tries while other requests of its session change the tables under it
 _SUGGESTIONS = OrderedDict()
 _SUGGESTIONS_LOCK = threading.Lock()
 
@@ -348,7 +351,7 @@ class H(BaseHTTPRequestHandler):
 
     def _completions(self):
         """OpenAI-compatible chat completions for an API key: the web chat's own turn over the tables the request
-        attaches (orchestrator/openai_api.py), streamed with keep-alives or as one body."""
+        attaches or its session holds (orchestrator/openai_api.py), streamed with keep-alives or as one body."""
         from engine.auth import is_api_principal, verified_identity
         from engine.config import auth_test_sub
         lease = None
@@ -368,41 +371,48 @@ class H(BaseHTTPRequestHandler):
                 self._api_error(exc.status_code, str(exc)); return
             try:
                 call = openai_api.parse_request(body, self.headers)
-                # The turn's inputs bounded as the web chat's are: one validator for both.
-                message, tables, history = validate_chat_request(
-                    {"message": call.message, "tables": call.tables, "history": call.history})[:3]
+                message, history = "", []
+                if call.message:
+                    # A question's inputs bounded as the web chat's are: one validator for both. A sync asks nothing.
+                    message, _, history = validate_chat_request({"message": call.message, "history": call.history})[:3]
+                files = validate_files(call.tables)
             except openai_api.ApiRequestError as exc:
                 self._api_error(exc.status, str(exc), exc.kind, exc.code); return
             except RequestValidationError as exc:
-                self._api_error(exc.status_code, str(exc)); return
+                self._api_error(exc.status_code, str(exc), code=exc.code or None); return
             lease, retry_after, _reason = API_GATE.acquire(uid)
             if lease is None:
                 self._api_error(429, "the model is busy; try again shortly", "rate_limit_error", retry_after=retry_after)
                 return
             parts: queue.Queue = queue.Queue()
             fut = asyncio.run_coroutine_threadsafe(
-                _api_turn(message, tables, history, call.key, self._bearer(), uid, parts.put), _LOOP)
+                _api_turn(message, files, history, call.key, call.whole, self._bearer(), uid, parts.put), _LOOP)
             answer_id, created = openai_api.completion_id(), int(time.time())
             if call.stream:
-                self._stream_completion(fut, parts, answer_id, created, call.prompt_chars)
+                # Whether the session can take changed rows, or holds a table at all, only its stored tables say: a
+                # request it cannot take is refused with its status, before the stream begins. So is a sync, whose
+                # stream has nothing else to say.
+                held = None if call.whole and message else _held(fut, parts)
+                self._stream_completion(fut, parts, answer_id, created, call.prompt_chars, held)
                 return
-            answer, retried = _settled(fut, parts)
-            content = retried or answer
-            self._send(200, json_dumps(openai_api.completion(answer_id, content,
-                                                             openai_api.usage(call.prompt_chars, content), created)))
+            turn = _settled(fut, parts)
+            content = turn.get("retry") or turn.get("answer", "")
+            self._send(200, json_dumps(openai_api.completion(
+                answer_id, content, openai_api.usage(call.prompt_chars, content), turn["tables"], created)))
         except FutureTimeoutError:
             self._api_error(504, "the answer timed out", "server_error")
         except Exception as exc:                             # noqa: BLE001
-            status, kind, message = _api_failure(exc)
+            status, kind, message, code = _api_failure(exc)
             print(f"orchestrator completions failed: {type(exc).__name__}", flush=True)
-            self._api_error(status, message, kind, retry_after=5 if status == 503 else None)
+            self._api_error(status, message, kind, code, retry_after=5 if status == 503 else None)
         finally:
             if lease is not None:
                 lease.release()
 
-    def _stream_completion(self, fut, parts, answer_id, created, prompt_chars):
+    def _stream_completion(self, fut, parts, answer_id, created, prompt_chars, held):
         """The reply as server-sent events: a keep-alive comment while the answer is computed, the answer as soon as
-        it is, the retry's answer after it when one is owed, then the finish with the usage."""
+        it is, the retry's answer after it when one is owed, then the finish with the usage and the tables the chat
+        holds (``held``, when the turn has said them already)."""
         drain_request()
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream; charset=utf-8")
@@ -437,15 +447,18 @@ class H(BaseHTTPRequestHandler):
                     if fut.exception() is not None:
                         raise fut.exception()
                     break
+                if kind == "tables":
+                    held = text
+                    continue
                 piece = text if kind == "answer" else "\n\nRevised answer: " + text
                 write(openai_api.chunk(answer_id, created, {"content": piece}))
                 sent += piece
-            write(openai_api.chunk(answer_id, created, {}, "stop", openai_api.usage(prompt_chars, sent)))
+            write(openai_api.chunk(answer_id, created, {}, "stop", openai_api.usage(prompt_chars, sent), held))
         except Exception as exc:                             # noqa: BLE001 - a stream ends with its error event
-            status, kind, message = (504, "server_error", "the answer timed out") if isinstance(exc, FutureTimeoutError) \
-                else _api_failure(exc)
+            status, kind, message, code = ((504, "server_error", "the answer timed out", None)
+                                           if isinstance(exc, FutureTimeoutError) else _api_failure(exc))
             print(f"orchestrator completions stream failed: {type(exc).__name__}", flush=True)
-            write(b"data: " + json_dumps(openai_api.error_body(status, message, kind)).encode("utf-8") + b"\n\n")
+            write(b"data: " + json_dumps(openai_api.error_body(status, message, kind, code)).encode("utf-8") + b"\n\n")
         write(openai_api.DONE)
 
     # ---------- /api proxy ----------
@@ -492,26 +505,55 @@ class H(BaseHTTPRequestHandler):
         self._send(200, f.read_bytes(), ctype)
 
 
-async def _api_turn(message, tables, history, key, token, uid, deliver):
-    """One chat completions turn: the chat's tables uploaded to the conversation its key names (stored again only
-    when changed), the question asked by their snapshot as the web chat asks it, the answer delivered with its mark,
-    then the retry's answer when the answer was served very likely wrong. A retry that fails leaves the answer as it
-    was delivered: until 2026-12-25 it took the whole turn with it, and the caller got an error for an answer. The
-    question is counted for the key when the reply that stands at the end is an answer (engine/api_usage.py). Delivers
-    ("answer", text), maybe ("retry", text), then ("done", None), the last also when the turn fails."""
+async def _api_turn(message, files, history, key, whole, token, uid, deliver):
+    """One chat completions turn: the request's files uploaded to the conversation its key names (stored again only
+    when they change its tables), the question asked by the tables' snapshot as the web chat asks it, the answer
+    delivered with its mark, then the retry's answer when the answer was served very likely wrong. A retry that fails
+    leaves the answer as it was delivered: until 2026-12-25 it took the whole turn with it, and the caller got an error
+    for an answer. The question is counted for the key when the reply that stands at the end is an answer
+    (engine/api_usage.py). With no ``message`` the turn is a sync and ends once its files are stored: nothing is asked,
+    counted or kept as a turn. Delivers ("tables", what the conversation holds), ("answer", text), maybe
+    ("retry", text), then ("done", None), the last also when the turn fails. ``whole``: the request carried every table
+    its question reads (openai_api.py ChatCall)."""
+    async def sync(files):
+        return await engine_client.call_conversation_sync(
+            files, conversation_key=key, question=message, base_url=config.ENGINE_BASE_URL, token=token)
+
     try:
-        synced = await engine_client.call_conversation_sync(
-            tables, conversation_key=key, question=message, base_url=config.ENGINE_BASE_URL, token=token)
+        synced = await sync(files)
+        if message and not synced["tables"]:
+            raise engine_client.StoredSourceError(400, "this session holds no table now that its last row is removed: "
+                                                  "send a table whole to ask over it", code="table_required")
+        deliver(("tables", synced["tables"]))
+        if not message:
+            return
         conversation, source_hash = synced["conversation_id"], synced["source_hash"]
         common = dict(engine_base_url=config.ENGINE_BASE_URL, bearer_token=token, model=config.llm_model(),
                       project=config.GOOGLE_CLOUD_PROJECT, location=config.GEMINI_LOCATION, principal=uid)
-        first = await run_chat(message, [], history, conversation_id=conversation, source_hash=source_hash, **common)
+
+        async def ask(conversation, **more):
+            """The question asked on the snapshot. One over the tables its session holds is asked again when another
+            request of the session changed them meanwhile (409), on the tables as they then are: they hold this
+            request's rows too. One that carried its own tables is asked over no others."""
+            nonlocal source_hash
+            for tries_left in reversed(range(API_ASKS)):
+                last = whole or not tries_left
+                try:
+                    turn = await run_chat(message, [], history, conversation_id=conversation, source_hash=source_hash,
+                                          **common, **more)
+                    if last or (openai_api.terminal_result(turn) or {}).get("http_status") != 409:
+                        return turn
+                except engine_client.StoredSourceError as exc:
+                    if last or exc.status != 409:
+                        raise
+                source_hash = (await sync([]))["source_hash"]
+
+        first = await ask(conversation)
         result = openai_api.terminal_result(first)
         deliver(("answer", openai_api.marked(first["reply"], result)))
         if result is not None and engine_client.owes_retry(result):
             try:
-                again = await run_chat(message, [], history, conversation_id=first.get("conversation_id") or conversation,
-                                       source_hash=source_hash, retry=True, **common)
+                again = await ask(first.get("conversation_id") or conversation, retry=True)
             except (Exception, asyncio.CancelledError) as exc:   # noqa: BLE001 - the delivered answer stands, and is counted
                 print(f"orchestrator api retry failed: {type(exc).__name__}", flush=True)
             else:
@@ -536,37 +578,52 @@ async def _count_question(result, token, uid) -> None:
         print(f"orchestrator api question count failed: HTTP {exc.status}", flush=True)
 
 
+def _delivered(fut, parts, deadline):
+    """The next (kind, value) a turn delivers, or FutureTimeoutError past the ``deadline``."""
+    try:
+        return parts.get(timeout=max(1.0, deadline - time.monotonic()))
+    except queue.Empty:
+        fut.cancel()
+        raise FutureTimeoutError()
+
+
+def _held(fut, parts):
+    """The tables the chat holds, the first thing a turn delivers; the failure of a turn that ended before it."""
+    kind, tables = _delivered(fut, parts, time.monotonic() + CHAT_TIMEOUT_SECONDS)
+    if kind != "tables":
+        fut.result(timeout=5)
+    return tables
+
+
 def _settled(fut, parts):
-    """(the answer, the retry's answer or None) of a turn, once it is done: a reply that is one body carries the
-    settled answer, as the MCP tool's does. An answer whose retry outlasts the wait is the reply."""
-    answer = retried = None
+    """All a turn delivered, by kind, once it is done ({"tables"}, with "answer" where it asked a question and "retry"
+    where that was retried): a reply that is one body carries the settled answer, as the MCP tool's does. An answer
+    whose retry outlasts the wait is the reply."""
+    turn = {}
     deadline = time.monotonic() + 2 * CHAT_TIMEOUT_SECONDS
     while True:
         try:
-            kind, text = parts.get(timeout=max(1.0, deadline - time.monotonic()))
-        except queue.Empty:
-            fut.cancel()
-            if answer is not None:
-                return answer, retried
-            raise FutureTimeoutError()
-        if kind == "answer":
-            answer = text
-        elif kind == "retry":
-            retried = text
-        else:
+            kind, value = _delivered(fut, parts, deadline)
+        except FutureTimeoutError:
+            if "answer" in turn:
+                return turn
+            raise
+        if kind == "done":
             break
+        turn[kind] = value
     fut.result(timeout=5)                                    # the turn's own failure, raised here
-    return answer, retried
+    return turn
 
 
 def _api_failure(exc):
-    """(HTTP status, OpenAI error type, message) of a turn that failed."""
+    """(HTTP status, OpenAI error type, message, the code its caller acts on or None) of a turn that failed."""
     if isinstance(exc, engine_client.StoredSourceError):
-        return (exc.status if exc.status in (400, 404, 409, 413) else 502), "invalid_request_error", str(exc)
+        status = exc.status if exc.status in (400, 404, 409, 413) else 502
+        return status, "invalid_request_error", str(exc), exc.code or None
     if isinstance(exc, engine_client.EngineStatusError):
         status, body = CHAT_REFUSALS.get(exc.status, CHAT_REFUSALS[503])
-        return status, ("rate_limit_error" if status in (429, 503) else "invalid_request_error"), body["error"]
-    return 500, "server_error", CHAT_FAILURE
+        return status, ("rate_limit_error" if status in (429, 503) else "invalid_request_error"), body["error"], None
+    return 500, "server_error", CHAT_FAILURE, None
 
 
 def main():

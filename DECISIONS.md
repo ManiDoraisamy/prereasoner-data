@@ -5,6 +5,41 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A session of the API keeps its tables: whole once, then the rows that changed, and ahead of the question (2026-12-26)
+
+**Decision.** A caller with a table of its own, such as a form's responses, asks questions of it through the chat
+completions endpoint, one session a form.
+
+- **Changed rows go through the one sync route.** A file whose data URL carries `key=<column>` holds the table's header
+  and the rows that changed. For each key value its rows take the place of the stored rows holding it, a new value's go
+  at the end, and a row that is empty but for its key removes them (`engine/changed_rows.py`, called by
+  `engine/server.py` `_post_conv_sync` alone). A key's rows are replaced together because a response can be several rows
+  of a line-item table. The records move as their own text, so the result is the table sent whole, byte for byte, under
+  the same snapshot hash, and everything after the store is as it was. A table left with no row is held no more: no file
+  could have sent it.
+- **A file finds its table by its name as the person writes it.** Identifiers are given among one request's tables
+  ("2024", then "2024_2"), so a file sent alone could have named another's.
+- **Whole files alone are the chat's whole set, as before.** With changed rows, or with no file, the tables a request
+  does not name stay. All of a request's files apply or none does.
+- **The rows are applied outside the lock and stored on the tables they were applied to.** Several people ask of one
+  form at once. Applying 5,000 rows took 0.15 s and 50,000 took 1.5 s, too long to hold the key's lock, so a store that
+  moved meanwhile is read and the rows are applied again (`SourceChanged`, the web clients' own guard). A question whose
+  session moved while it was asked is asked again over the tables as they then are, three times at most.
+- **A question named by its snapshot writes nothing back.** The engine stored a question's sheets again when it asked
+  by their hash. Read before another request's sync and written after it, they undid its rows.
+- **Files with no text are a sync** (owner, 2026-12-26: "Send full or diff CSV with empty message as soon as Chat is
+  clicked and let the user type the query and it will be synced by the time"). The tables are stored, their preparation
+  begins, and the question that follows joins it. A sync is no turn: nothing is asked, counted, kept or named by it.
+- **A session outlives the limits of a conversation.** From the 51st question kept, or the 101st asking of one, a
+  conversation refused every question like it, and a caller cannot begin another for the same form. An API key's chat
+  deletes the analysis asked longest ago, or the oldest revision the analysis does not stand on, and never one still
+  being answered. A person's chat is refused as it was: its history opens each of them.
+
+**Rejected.** A route of its own for changed rows: a second way into the store, with the limits, the preparation and the
+quotas to keep in step. Appending rows only: a response edited or deleted at its source would stay as it was. Refusing a
+file for a table the session holds with other columns by dropping it: the caller cannot tell, so it is told (409) and
+sends its tables whole.
+
 ## A question that writes a column asks about the tab that has it (2026-12-25)
 
 **Decision.** On a workbook of several tabs the reading, the choice and the retry are told one rule for which tab a
@@ -3081,7 +3116,8 @@ whatever the table's size ($0.0065 to $0.0084 measured on 28 turns, 2026-12-08).
 - **No table.** A request that attached no table ran a turn over nothing and was answered 200 with "Prereasoner
   couldn't answer that right now. Please ask again in a moment.", which reads as a fault to retry (the docs check,
   2026-12-08). It is refused: 400, code `table_required`, saying to attach the table as CSV on every request (a router
-  resends the whole chat, so a follow-up carries the first message's table).
+  resends the whole chat, so a follow-up carries the first message's table). Since 2026-12-26 a session that holds its
+  tables needs none attached.
 
 ## A wholly empty column between a sheet's columns reaches the sheet compiler as the gap it is (2026-12-01)
 

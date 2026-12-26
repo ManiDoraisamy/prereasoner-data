@@ -74,11 +74,26 @@ question runs through `run_chat` by their snapshot's hash. The router resends th
 chat's key is its `session_id`, or else its first user message with its tables and the router's end-user id
 (`engine/conversations.py` `keyed_conversation_id`): every turn lands on one conversation, its unchanged tables are not
 stored again, and a changed upload encodes only the texts new to it (`engine/prepared.py` `keep_sheet_vectors`). The
-reply is the answer with its mark in words and the whole SQL query that computed it (its views as one WITH query); a streamed reply sends the retry's answer after the answer when the answer
-was served very likely wrong. The key verifies in both services as the principal `api:<name>` (`engine/auth.py`,
-`PREREASONER_API_KEYS` holding only the keys' hashes); its conversations lapse thirty days after their last turn, under their own limits.
-A request that attaches no table is refused (400 `table_required`). Each question a key is answered counts once for it (the reply that stands once its retry has run is an answer),
-by month, in `chat.api_usage` (`engine/api_usage.py`, through the engine's `POST /api/usage/question`, since the chat
+reply is the answer with its mark in words and the whole SQL query that computed it (its views as one WITH query); a
+streamed reply sends the retry's answer after the answer when the answer was served very likely wrong. The key verifies
+in both services as the principal `api:<name>` (`engine/auth.py`, `PREREASONER_API_KEYS` holding only the keys'
+hashes); its conversations lapse thirty days after their last turn, under their own limits.
+
+A chat that names its `session_id` keeps its tables between requests, so a caller with a table of its own (a form's
+responses) sends each table whole once and then only what changed: a file whose data URL names its key column
+(`data:text/csv;key=<column>;base64,...`) holds the rows that changed, and a request with no file is asked over the
+tables held. `engine/changed_rows.py` applies the files to the stored tables inside the one sync route, all of them or
+none; the table it makes is, byte for byte, the table sent whole, and it is stored only over the tables it was made
+from, so requests of one session that arrive together each keep their rows. A last message with files and no text is a
+sync: its files are stored and their preparation begins ahead of the question, and nothing is asked, counted or kept as
+a turn. Every reply names the tables held with their data rows (`tables`). A refusal its caller acts on has a code of
+its own: 409 `table_not_held` and `columns_differ` (send every table whole), 400 `key_missing`, and 400
+`table_required` where the chat holds no table and the request attaches none. The session goes on as long as its caller
+keeps it: past the most analyses or revisions a conversation holds it gives up the ones asked longest ago, where a
+person's chat is refused (`engine/conversations.py` `begin_analysis`).
+
+Each question a key is answered counts once for it (the reply that stands once its retry has run is an answer), by
+month, in `chat.api_usage` (`engine/api_usage.py`, through the engine's `POST /api/usage/question`, since the chat
 service has no database): the count the API is billed by, each key's first 100 questions free, kept when its
 conversations lapse. `GET /v1/models` lists the price per request the deployment sets (`OPENAI_PRICE_REQUEST`).
 
