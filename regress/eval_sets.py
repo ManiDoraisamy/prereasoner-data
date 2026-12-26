@@ -25,6 +25,8 @@ Our own sets and records are tracked under regress/sets/ (sets/README.md); the p
                               read for totals only by regress/run_frozen.py --set unread, never for development
   messy()                     regress/messy_cases.py's dev split on its seeded workbooks
   tabs()                      regress/tab_cases.py's questions on workbooks of several tabs, each asked with one open
+  dated()                     regress/dated_cases.py's questions that say what day they are asked on, as a caller of the
+                              API ends them, on workbooks made around that day
   semtab_2t()                 SemTab's Tough Tables, Wikidata version (180 tables, cell and column ground truth, the
                               type hierarchy), scored by semtab_cea_score and semtab_cta_score as SemTab 2020's own
                               evaluators score them; read by regress/run_semtab.py through the knowledgebase join
@@ -945,6 +947,32 @@ def tabs() -> list[Item]:
 
     return [Item(f"tabs{at}", case.question, case.workbook, case.workbook, case.family, "gold", lambda name=case.workbook: load(name),
                  lambda rows, c=case: grade(c.expected, {"result": {"columns": [], "rows": rows}})[0] == "right", None, [], tab=case.view)
+            for at, case in enumerate(cases())]
+
+
+def dated() -> list[Item]:
+    """regress/dated_cases.py's questions, each saying what day it is asked on, on the workbooks it makes. Graded by the
+    messy benchmark's grade and held to the period asked: a grouped answer's lines are the key's groups and no other,
+    and an answer of names ("names") is the key's names and no other."""
+    from engine.program.catalog import Catalog
+    from engine.sheet import compile_workbook, workbook_from_json
+    from regress.dated_cases import WORKBOOKS, cases
+    from regress.messy_cases import grade
+
+    def load(name: str) -> Catalog:
+        return Catalog.from_model(compile_workbook(workbook_from_json({"name": name, "tabs": [{"name": tab, "rows": rows} for tab, rows in WORKBOOKS[name].items()]})))
+
+    def right(expected, rows) -> bool:
+        kind, gold = expected
+        rows = [list(row) for row in rows]
+        if kind in ("names", "groups") and len(rows) != len(gold):
+            return False
+        if kind == "names":
+            return {str(name) for name in gold} <= {str(cell) for row in rows for cell in row}
+        return grade(expected, {"result": {"columns": [], "rows": rows}})[0] == "right"
+
+    return [Item(f"dated{at}", case.question, case.workbook, case.workbook, case.family, "gold", lambda name=case.workbook: load(name),
+                 lambda rows, c=case: right(c.expected, rows), (lambda rows, c=case: any(right(also, rows) for also in c.also)) if case.also else None, [])
             for at, case in enumerate(cases())]
 
 

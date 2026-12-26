@@ -1,6 +1,7 @@
-"""The dev replay: the Decisions path through the one own-data selection on the 1,476 dev questions (messy dev, the
-WikiTableQuestions dev sample, DataBench dev, our fresh dev set and the tabs set, 134 questions each asked with one tab
-of several open; regress/eval_sets.py loads them) and the demo gate's
+"""The dev replay: the Decisions path through the one own-data selection on the 1,757 dev questions (messy dev, the
+WikiTableQuestions dev sample, DataBench dev, our fresh dev set, the tabs set, 134 questions each asked with one tab
+of several open, and the dated set, 281 questions of which most say what day they are asked on; regress/eval_sets.py
+loads them) and the demo gate's
 91 questions, each held to its measured reference. No frozen set is read.
 
 Every question runs through engine/tables.py TableQuery.select_query (no active sheet) on the request tables of its
@@ -99,7 +100,7 @@ import tempfile
 
 import engine.llm as llm
 import engine.sheet
-from engine.prepared import scratch_database
+from engine.prepared import link_tables, scratch_database
 from engine.program.answer import ANSWERED, ERRED, WARNED
 from engine.program.closed import answer_key
 from engine.tables import LIKELY_WRONG, TableQuery, level_of, normalize_tables
@@ -112,7 +113,7 @@ SERVED = eval_sets.SETS / "dev_decisions" / "served"
 SERVED_UPLOAD = {way: eval_sets.SETS / "dev_decisions" / f"served_upload_{way}" for way in ("web", "sidebar")}
 DEMO_MAPS = eval_sets.SETS / "demo_maps"
 RETRY_CALLS = eval_sets.SETS / "retry_calls"
-SETS = ("messy", "wtq", "databench", "freshdev", "tabs", "demo")
+SETS = ("messy", "wtq", "databench", "freshdev", "tabs", "dated", "demo")
 # The fields of a record that the reference keeps (its timing and comparison are the run's own)
 KEPT = ("id", "set", "kind", "label", "mark", "listed", "listed_answer", "listed_right", "choose_p", "pick", "read_as", "error", "miss", "convert_to", "calls", "level")
 # The fields of a served record that are kept (--served --keep)
@@ -235,8 +236,10 @@ def csv_text(rows) -> str:
 
 
 # How each dev set's workbooks reach a client that uploads them (--upload): a workbook file, a live host's cells, a CSV.
-# The tabs set asks each question with one tab open, which the sidebar alone names: it is sent so in every run.
-UPLOADS = {"freshdev": "file", "messy": "grids", "wtq": "csv", "databench": "csv", "tabs": "sidebar"}
+# Two sets are sent so in every run: the tabs set, which asks each question with one tab open, as the sidebar alone names
+# one, and the dated set, whose questions a caller of the API asks, with its tables as CSV text.
+UPLOADS = {"freshdev": "file", "messy": "grids", "wtq": "csv", "databench": "csv", "tabs": "sidebar", "dated": "csv"}
+ALWAYS_SENT = ("tabs", "dated")
 # --upload sidebar: a workbook file as the Google Sheets sidebar sends it, read by the add-on's own code
 # (sheets-addon/Code.js, run by regress/upload_sheets.js): its visible tabs that hold rows, the tab in view first, as many
 # as one read holds, a tab past the worksheet limits trimmed to its filled cells or left out, where the web upload
@@ -336,8 +339,8 @@ def sent_tables(sheets) -> list[dict]:
 
 def upload_of(name: str, args) -> str | None:
     """The way set ``name``'s workbooks are uploaded under the run's --upload: UPLOADS, a workbook file under --upload
-    sidebar as the sidebar reads it; the tabs set as the sidebar sends it, in a plain run too."""
-    if not args.upload and name != "tabs":
+    sidebar as the sidebar reads it; ALWAYS_SENT's sets as their client sends them, in a plain run too."""
+    if not args.upload and name not in ALWAYS_SENT:
         return None
     return "sidebar" if args.upload == "sidebar" and UPLOADS[name] == "file" else UPLOADS[name]
 
@@ -387,7 +390,7 @@ def items_of(name, limit):
     with capturing():
         source = (eval_sets.messy() if name == "messy" else eval_sets.wtq_dev_sample() if name == "wtq"
                   else eval_sets.fresh_dev() if name == "freshdev" else eval_sets.tabs() if name == "tabs"
-                  else eval_sets.databench("dev", max_rows=60000))
+                  else eval_sets.dated() if name == "dated" else eval_sets.databench("dev", max_rows=60000))
     return [item for item in source if item.label == "gold"][:limit]
 
 
@@ -1706,6 +1709,8 @@ def main() -> int:
                             request.close()
                             tables = tables_of(item, upload_of(name, args), args.unstyled)
                             database = request.enter_context(scratch_database())
+                            if name == "dated":
+                                link_tables(database, planner)     # its tables connect by their keys, as a served request's do
                             book = workbook_key(item, upload_of(name, args))
                         database.active_sheet = in_view(item, upload_of(name, args), tables)     # each question's own tab in view
                         selection = planner.select_query(item.question, tables)

@@ -32,19 +32,19 @@ from engine.llm import decide
 from engine.named.chooser import PRIOR, score_candidates
 from engine.named.units import Target
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
-from engine.program.closed import (ANSWERED, ERRED, WARNED, answer_key, choice_record, choose_answer, convert_choice, convert_record, group_records, group_values,
+from engine.program.closed import (ANSWERED, ERRED, WARNED, AskedOn, asked_on, asked_on_record, answer_key, choice_record, choose_answer, convert_choice, convert_record, group_records, group_values,
                                    fused_reading, holds_record, kinds_record, order_record, reading_record, said_record, scale_record, table_scales, tie_record, weekday_record, part_record, compared_record, COMPARED,
-                                   value_set_question)
+                                   value_set_question, without_other_years)
 from engine.program.dates import typed_dates
 from engine.program.decoder import Decoded, Decoder
 from engine.program.index import stated_probability
 from engine.program.language import Program, coordinates
 from engine.program.output import in_header_words, read_as
 from engine.program.scoring import DEFAULT_WEIGHTS, read_names
-from engine.program.stock import stock_reader, workbook_targets
+from engine.program.stock import question_phrases, stock_reader, workbook_targets
 from engine.program.store import RequestTables
 from engine.program.verifier import verify
-from engine.program.words import restated
+from engine.program.words import restated, without_day
 from engine.request_timing import count, span
 from engine.sheet import compile_workbook
 from engine.sheet.names import TAB_NAME
@@ -266,11 +266,31 @@ def _listing(question: str, prepared: Prepared, tables: RequestTables, fused, in
     return _Listing(listed, lines, answers, state, questions, decoded)
 
 
+def _asked_on(question: str, catalog: Catalog, reader) -> tuple[AskedOn | None, int]:
+    """The day a question says it is asked on, with the periods it counts from that day (closed.asked_on), and the
+    tokens of its call: one closed call before the reading, for a question that writes a day in digits alone. The
+    question's phrases are read into vectors beside it, with the day and without, so the reading waits for one round
+    and not for two. Raises LLMUnavailable."""
+    state, questions, mapping = asked_on_record(question, catalog)
+    if not questions:
+        return None, 0
+    phrases = sorted({phrase for said in (question, *(without_day(question, day) for day in mapping.values())) for phrase in question_phrases(said)})
+    with span("decisions_asked_on"), ThreadPoolExecutor(max_workers=1) as beside:
+        call = beside.submit(contextvars.copy_context().run, decide, state, questions)
+        reader.encode(phrases)
+        decision = call.result()
+    return asked_on(mapping, decision.fields), decision.tokens
+
+
 def answer(question: str, prepared: Prepared, tables: RequestTables, active_sheet: str | None = None) -> Answer:
     """One question over a prepared workbook, its programs run on tables (the request's, over prepared.catalog).
     active_sheet: the tab the client has in view when the question is asked; on a workbook of several tabs both records
     name it. The answer comes back with its mark, from the reading's and the choice's own probabilities
     (closed.choose_answer, engine/program/mark.py): no other model is asked about it. Raises LLMUnavailable.
+
+    A question that says what day it is asked on ("Today is Saturday, 2026-12-26.") is read without that day, which is
+    no date of its rows, and with the periods it counts from it ("last month", the 7 days up to it), on every list
+    (_asked_on). It is no late form: without it the stock reading holds the day as a condition of the rows.
 
     Two lists, stock first and late second (owner, 2026-12-23). The stock list is built from the stock reading by the
     decoder without the late forms, and the choice is asked on it: no late form and no late evidence (the weekday, part
@@ -301,13 +321,21 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
     catalog = prepared.catalog
     in_view = active_sheet
     reader = stock_reader()
+    asked, asked_tokens = _asked_on(question, catalog, reader)
+    # the day a question is asked on is no word of what it asks its rows for: the reading is given the rest of it
+    said_of_rows = without_day(question, asked.day) if asked is not None else question
+
+    def stock_read(**late):
+        held = reader.read(said_of_rows, catalog, prepared.decoder, prepared.targets, **late)
+        return held if asked is None else without_other_years(held, said_of_rows, catalog, asked)
+
     with span("program_read"):
-        named = reader.read(question, catalog, prepared.decoder, prepared.targets)
-        record = reading_record(question, named, catalog, in_view)
+        named = stock_read()
+        record = reading_record(question, named, catalog, in_view, asked)
         # the late reading's own words, where it reads a number another way: its reading call is its own too
-        late_named = reader.read(question, catalog, prepared.decoder, prepared.targets, late=True) if restated(question) else named
+        late_named = stock_read(late=True) if restated(said_of_rows) else named
         own_words = late_named.reading.scores != named.reading.scores
-        late_record = reading_record(question, late_named, catalog, in_view) if own_words else record
+        late_record = reading_record(question, late_named, catalog, in_view, asked) if own_words else record
     said_state, said_questions, said_words = said_record(question)
     order_state, order_questions = order_record(question)
     tie_state, tie_questions = tie_record(question)
@@ -351,7 +379,7 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
         late_reading, late_set_names, late_sets = late_read_call.result() if late_read_call is not None else (reading, set_names, sets)
         late_holds = late_holds_call.result() if late_holds_call is not None else holds
         kinds = kinds_call.result()
-    tokens = (reading.tokens + (sets.tokens if sets else 0) + (said.tokens if said else 0) + order.tokens + tie.tokens + (holds.tokens if holds else 0)
+    tokens = (asked_tokens + reading.tokens + (sets.tokens if sets else 0) + (said.tokens if said else 0) + order.tokens + tie.tokens + (holds.tokens if holds else 0)
               + (weekday.tokens if weekday else 0) + (part.tokens if part else 0) + (compared.tokens if compared else 0) + kinds.tokens)
     if own_words:
         tokens += late_reading.tokens + (late_sets.tokens if late_sets else 0) + (late_holds.tokens if late_holds is not None and late_holds is not holds else 0)
@@ -360,7 +388,7 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
         ran: dict = {}
         fused = fused_reading(named, record, reading.fields, set_names, sets.fields["value_set"] if sets else None,
                               said_words, said.fields if said else None, prepared.linked, ordered, catalog,
-                              set(prepared.scales.values()), held_texts, holds.fields["holds"] if holds else None)
+                              set(prepared.scales.values()), held_texts, holds.fields["holds"] if holds else None, asked=asked)
         stock = _listing(question, prepared, tables, fused, in_view, prepared.decoder.decode(fused.reading, k=DECODE_K, weights=DEFAULT_WEIGHTS), ran)
 
         def late_fused_with(read: dict):
@@ -369,7 +397,7 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
                                  said_words, said.fields if said else None, prepared.linked,
                                  {**ordered, **read, **({COMPARED + compared_numbers[field]: held for field, held in compared.fields.items() if field in compared_numbers} if compared else {})},
                                  catalog, set(prepared.scales.values()), late_held_texts, late_holds.fields["holds"] if late_holds else None,
-                                 weekday.fields["weekday"] if weekday else None, part_spans, part.fields if part else None, late=True)
+                                 weekday.fields["weekday"] if weekday else None, part_spans, part.fields if part else None, late=True, asked=asked)
 
         late_fused = late_fused_with({})
         late = _listing(question, prepared, tables, late_fused, in_view, prepared.decoder.decode(late_fused.reading, k=DECODE_K, weights=DEFAULT_WEIGHTS, late=True), ran)

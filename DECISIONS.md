@@ -5,6 +5,56 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A question that says what day it is asked on is read by that day (2026-12-26)
+
+"How many orders came in last month? Today is Saturday, 2026-12-26." was answered 4, likely correct; right is 3. The
+API's callers end a question with the day, since the engine has no clock, and the engine did not read it: a date with
+the sentence's full stop behind it was no date, and its year was the amount 2026. "Last month" was then offered as
+"month 11 of any year" alone, "this week" was read as two of the days its lines hold, and "last 7 days" as one of them.
+
+**Decision.** A question that writes a day in digits, over a workbook that holds days or years, makes one call more,
+before its reading (`engine/program/closed.py` `asked_on_record`, beside the encoding of its phrases): which day it
+writes is the day it is asked on; which days it names by where they stand from that one (a calendar unit or a weekend, a
+number of units up to it or from it on, one unit a number of them away, a day of the week, everything on one side); how
+many units it counts; and which side of those days it keeps ("since last month", "before this week", "so far this
+year"). Every option is a kind of period, none is a word of the question, and the API answers in probabilities alone.
+
+- **The engine counts the days** (`counted_period`, `asked_on`). A week begins on Monday, as the engine's days of the
+  week do, and a weekend is its Saturday and Sunday. A number of units up to the day ends with it ("the last 7 days" are
+  it and the six before it); a run of days with no number said is no period. One unit a number of them away is that
+  calendar unit ("two months ago" is a month). A day of the week is the last one before the day or the first after it.
+  The dates stand in the read-as line, so a person who counts them another way sees it.
+- **They join the reading as periods**, at the lowest of the terms they rest on, like any other the reading holds. Which
+  column they restrict, and with what, is the decoder's and the choice's, as for a period written out.
+- **The day itself is no condition on the rows** (`words.without_day`). One writing of it is taken out of what the stock
+  reading reads; a question that writes it twice says it of its rows too. The records still show the whole question.
+- **A date written without its year is the nearest of its name.** Where the question says its day, a month, a quarter or
+  a day of a month is offered as the last up to that day and the first after it, and today's own month or quarter also
+  up to that day and from it on (`AskedOn.months`, `days_of`), beside the month of any year. With a year the question
+  counts it is that year's ("in November last year"). "In November" counted every November, marked likely correct, for
+  the reason "last month" did.
+- **Nor does such a day name the cells of another year** (`without_other_years`). The words "20 Nov" cover the cell of
+  20 November in every year, and the value question took two of them. The cells of another year are dropped from the
+  reading where a day the question can mean lies within the days its column holds, so a sheet of years ago still has
+  that day in its own years.
+- **A month called by its name is not counted.** "Last June" asked in June was read as the month before it, May. The API
+  is offered "a month or a quarter by its own name" beside the counted ones, and what it holds likelier leaves the name
+  to the reading.
+- **No other question changes.** One that writes no day in digits makes the same calls, byte for byte. This is no fourth
+  list and no late form: without it the stock reading holds the day as a condition of the rows, which is the error.
+- **A full stop after a date is the sentence's** (`words._DATE_FORMS`), as it was after a year.
+
+**Rejected.** A list of the words that name such periods: a wording outside it would be read as before, and it would be
+one more list to keep. A field of the request for the day: the question says it already, and a caller would have to
+send it. Only the lines of the matching days offered as values, as for "this week" before: a day with no line is then
+missing from the period without a word.
+
+**Not covered.** A day whose month is written as a word ("Today is December 26, 2026."); hours ("in the last 24 hours"
+is read as days); "from a day to today", read as from that day on; a day of a month alone ("on the 9th" is every 9th);
+one figure for each of two periods ("this month and last month"), which the engine does not give for two months written
+out either; a part of a compound question of over 30 words, where that part is written without the day. The chat model and the
+web, Sheets and Excel clients say no day, so "last month" asked there still has none to count from.
+
 ## A session of the API keeps its tables: whole once, then the rows that changed, and ahead of the question (2026-12-26)
 
 **Decision.** A caller with a table of its own, such as a form's responses, asks questions of it through the chat

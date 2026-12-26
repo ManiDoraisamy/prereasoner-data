@@ -65,6 +65,12 @@ _READER_LOCK = threading.Lock()
 
 
 
+def question_phrases(question: str) -> list[str]:
+    """The texts the stock reading encodes for a question: the question and its phrases, sorted."""
+    words = question_words(question)
+    return sorted({" ".join(words[at:at + size]) for size in range(1, PHRASE_WORDS + 1) for at in range(len(words) - size + 1)} | {question})
+
+
 def target_texts(table, targets: list[Target]) -> list[str]:
     """The texts the stock reading encodes for one table's targets: a target's own text, the table by its tab's name or
     its first columns' names."""
@@ -342,9 +348,7 @@ class StockReader:
         source's ``scaled``) added on the coordinates its link fills, and the closed heads at their uniform shares."""
         floor = read_question(question, catalog, decoder, late).scores
         scores = dict(floor)
-        words = question_words(question)
-        phrases = sorted({" ".join(words[at:at + size]) for size in range(1, PHRASE_WORDS + 1) for at in range(len(words) - size + 1)} | {question})
-        asked = self.encode(phrases)
+        asked = self.encode(question_phrases(question))
         for table in catalog.tables:
             held = targets.get(table.id)
             if held is None or not table.lines or not held[0]:
@@ -412,6 +416,6 @@ def stock_reader() -> StockReader:
         return _READER
 
 
-__all__ = ["STOCK_BACKBONE", "STOCK_SCALE", "BackboneVectors", "GeminiVectors", "StockReader", "read_scale", "stock_reader",
+__all__ = ["STOCK_BACKBONE", "STOCK_SCALE", "BackboneVectors", "GeminiVectors", "StockReader", "question_phrases", "read_scale", "stock_reader",
            "target_texts", "vector_identity", "vector_name",
            "vector_source", "workbook_targets", "workbook_texts"]

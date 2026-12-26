@@ -2579,6 +2579,31 @@ def test_a_year_beside_a_comma_is_read_and_is_a_value_of_a_long_year_column():
         assert coordinate("period", "2020") not in read_question(question, catalog, Decoder(catalog)).scores, question
 
 
+def test_a_date_before_the_sentences_full_stop_is_read():
+    """"How many orders came in last month? Today is Saturday, 2026-12-26." (a form's questions through the API,
+    2026-12-26): a date with a full stop behind it was read as no date, and its year as the amount 2026, so the day the
+    question was asked on was never known and "last month" was read as that month of every year. The stop belongs to
+    the sentence where nothing goes on from it, after a date as after a year; a version's or an address's has a digit
+    behind it. A day the question writes twice says when it is asked once: its other writing stays."""
+    from engine.program.words import without_day, written_days
+    catalog, _, _ = _setup([["Order", "Placed"], ["a", "2026-11-05"], ["b", "2026-12-24"], ["c", "2025-11-17"]])
+
+    def periods(question):
+        scores = read_question(question, catalog, Decoder(catalog)).scores
+        assert not any(name.startswith("number:") for name in scores), (question, "a date states no amount")
+        return {name.split(":", 1)[1] for name in scores if name.startswith("period:")}
+
+    for question, held in (("How many orders came in last month? Today is Saturday, 2026-12-26.", {"2026-12-26"}), ("orders before 12/26/2026.", {"2026-12-26"}),
+                           ("orders after 26.12.2026.", {"2026-12-26"}), ("orders placed in 2026-11.", {"2026-11"}), ("orders placed in 11/2026.", {"2026-11"}),
+                           ("orders between 2026-01-01 and 2026-02-01.", {"2026-01-01", "2026-02-01"}), ("As of 2026-12-26, how many orders?", {"2026-12-26"})):
+        assert periods(question) == held, (question, periods(question))
+    for question in ("version 1.2.2026.1", "the address 10.12.20.5", "part 2026-12-26-3", "at 2026-12-26T10:00"):
+        assert written_days(question) == [], question
+    question = "Orders since 2026-12-01? Today is 2026-12-26 (2026-12-26)."
+    assert [day for day, _, _ in written_days(question)] == ["2026-12-01", "2026-12-26", "2026-12-26"]
+    assert without_day(question, "2026-12-26") == "Orders since 2026-12-01? Today is 2026-12-26 ()." and without_day(question, "2026-01-01") == question
+
+
 def test_a_number_beside_a_sentences_comma_is_read():
     """"Across grades 6 through 8, what was the total enrollment ..." (fresh dev FD-0613): the word reader took the
     sentence's comma into the number ("8,"), which reads as no number, so the question stated 6 alone and neither the
@@ -7608,7 +7633,7 @@ TESTS = [
     test_the_stock_reader_loads_its_backbone_onto_the_serving_device,
     test_the_planners_modules_are_imported_before_a_preparation_thread_starts,
     test_the_prior_candidate_order_reads_only_the_served_evidence,
-    test_a_year_beside_a_comma_is_read_and_is_a_value_of_a_long_year_column, test_a_number_beside_a_sentences_comma_is_read,
+    test_a_year_beside_a_comma_is_read_and_is_a_value_of_a_long_year_column, test_a_date_before_the_sentences_full_stop_is_read, test_a_number_beside_a_sentences_comma_is_read,
     test_two_years_joined_by_a_hyphen_are_the_ends_of_a_run_of_years,
     test_the_answer_says_yes_or_no_and_a_cell_as_the_sheet_writes_it, test_a_day_written_at_midnight_is_answered_as_the_day, test_a_column_of_prose_is_measured_by_its_characters, test_a_column_of_lists_is_measured_by_its_items, test_a_list_columns_items_are_ranked_and_counted_apart, test_the_top_groups_figure_is_the_answer_where_the_question_asks_a_number, test_the_ranges_a_question_states_are_the_groups_of_a_number_column,
     test_a_date_key_groups_by_its_month_or_year_to_rank_and_break_down, test_a_date_key_groups_by_its_month_of_any_year_named_as_the_column_writes_it, test_the_most_lines_in_a_row, test_a_measures_spread_is_its_highest_less_its_lowest, test_lines_are_taken_by_where_they_stand, test_lines_taken_by_place_answer_a_question_read_as_a_list, test_a_figure_of_lines_taken_by_place, test_a_median_and_a_standard_deviation, test_a_check_compares_how_many_different_values_with_a_stated_number, test_a_number_between_two_stated_numbers, test_a_range_between_two_values_the_column_holds_scores_as_those_values, test_a_span_of_years_over_a_band_a_year, test_a_text_column_of_figures_reads_each_figure_as_a_number, test_a_figure_a_bound_mark_opens_is_no_value, test_a_score_opening_with_a_mark_gets_the_mark_as_its_own_part, test_two_columns_under_one_header_read_alike_in_its_words, test_every_column_lists_every_line, test_an_exact_number_prints_alike_from_either_emitter, test_a_workbook_reads_its_values_within_a_token_bound, test_a_listing_of_values_no_line_holds, test_a_listing_of_several_columns_gives_their_distinct_combinations, test_tied_lines_print_in_sheet_order, test_a_fused_leaf_shows_its_answer_without_the_tie_order, test_a_table_wider_than_sqlite_holds_is_read, test_a_rank_by_words_prints_the_word_counts, test_an_answer_prints_the_cell_as_the_sheet_wrote_it, test_a_cell_read_as_written_is_held_once, test_an_index_holds_each_line_number_and_each_value_once, test_a_column_of_prose_is_measured_by_its_words, test_several_shown_columns_cost_a_named_coordinate, test_a_stated_number_a_column_holds_reads_as_its_value, test_a_misspelled_word_reads_as_the_sheets_word, test_a_word_only_one_column_holds_says_which, test_several_columns_shown_type_the_same_however_they_stand, test_across_adds_peer_columns_of_a_line, test_the_decoder_reaches_across_when_a_word_asks, test_a_total_does_not_range_over_one_pinned_line_beside_several_lines, test_a_text_other_than, test_answer_types_place_money_quantity, test_decoder_ties_do_not_follow_sheet_order, test_a_family_adding_twice_says_so, test_a_family_of_tabs_reads_as_all_its_tabs, test_axes_are_read_by_their_kind, test_a_question_reads_the_tables_its_links_reach, test_verifier_stops_at_its_budget_of_lines, test_a_condition_search_stops_at_its_budget_of_checks, test_a_value_stands_whole_without_a_pattern_for_each_value,

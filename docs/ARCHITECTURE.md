@@ -502,7 +502,16 @@ Only the retry (step 8 below) runs a query a model wrote.
    and a value a key and its column both hold is read as one value in the value sets. A database with no linker (an
    evaluator's scratch database) reads its workbook unconnected. In the served chain the reader answers every
    question on the connected workbook; a place filter, a world column and a stated currency are columns of it.
-4. The stock reading scores the program language's coordinates; the reading record offers each slot its options and
+4. A question that writes a day in digits, over a workbook that holds days or years, is first asked whether that day is
+   the one it is asked on ("Today is Saturday, 2026-12-26."), and which days it counts from it: a calendar unit or a
+   weekend, a number of units up to today or from it, a day of the week, and which side of them it keeps
+   (`closed.asked_on_record`, one Decisions call beside the encoding of the question's phrases). The engine works out
+   their dates (`closed.asked_on`, `counted_period`), the reading holds them as periods, and the day itself is no
+   condition on the rows (`words.without_day`). In such a question a month, a quarter or a day written without its year
+   is offered as the last of its name up to that day and the first after it, the one that day stands in also as far as
+   it and from it on, or as the one of a year it counts ("in November last year"; `AskedOn.months`, `days_of`), and the
+   same day of another year is no cell it names (`closed.without_other_years`). No other question makes this call.
+   The stock reading scores the program language's coordinates; the reading record offers each slot its options and
    one Decisions call answers it (a second answers the value sets, and a third, beside them, reads which of the
    question's own words name a comparison's two outcomes; a fourth, beside them too, whether the question takes lines
    by where they stand in a table, the first ones or the last, whether it counts the most lines in a row, whether it

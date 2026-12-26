@@ -303,6 +303,42 @@ def test_a_column_only_another_tab_has_is_asked_of_that_tab() -> None:
     wrong = [(case.view, case.question) for key, case in asked.items() if case.family in ("other", "alike") and not pick_right(held[key])]
     assert not wrong, wrong
 
+
+def test_a_question_that_says_its_day_is_answered_from_the_dates_it_counts_from_it() -> None:
+    """The kept measurement of regress/dated_cases.py's questions (regress/run_dev_decisions.py --sets dated) answers
+    every one that counts a period from the day it is asked on, or counts the year of a date it names, from those dates,
+    and every one that names no date, or writes its year, from the rows it did. Before 2026-12-26 "last month" was that
+    month of any year and "this week" two of the days its lines hold: 89 of the 138 counted periods were answered wrong."""
+    from regress.dated_cases import cases
+    from regress.run_dev_decisions import pick_right, reference
+
+    held = reference("dated")
+    asked = {f"dated{at}": case for at, case in enumerate(cases())}
+    assert set(held) == set(asked), "the kept measurement is not of these questions"
+    sure = ("counted", "beside", "none", "written", "rows")
+    wrong = [(case.workbook, case.question) for key, case in asked.items() if case.family in sure and not pick_right(held[key])]
+    assert not wrong, wrong
+
+
+def test_the_dated_set_holds_an_answer_to_the_period_asked() -> None:
+    """regress/eval_sets.py ``dated``: groups and names are right where they are the key's and no other, since a group or
+    a name of another month shows the period was not kept; the other way a person counts a week is right beside the key."""
+    from regress import eval_sets
+    from regress.dated_cases import cases
+
+    held = {(case.workbook, case.question.split("?")[0]): (case, item) for case, item in zip(cases(), eval_sets.dated())}
+    case, areas = held["bakery 2026-12-26", "How many orders came from each area last month"]
+    rows = [[area, figure] for area, figure in case.expected[1].items()]
+    assert areas.grade(rows) and not areas.grade([*rows, ["Harbour", 1]]) and not areas.grade([[area, figure + 1] for area, figure in rows])
+    case, names = held["clinic 2026-12-26", "Who has an appointment today"]
+    rows = [[name] for name in case.expected[1]]
+    assert names.grade(rows) and not names.grade([*rows, ["Nobody Else"]]) and not names.grade(rows[1:])
+    case, week = held["clinic 2026-12-26", "How many appointments are there this week"]
+    monday, sunday = case.expected[1], case.also[0][1]
+    assert monday != sunday and week.grade([[monday]]) and not week.grade([[sunday]]) and week.alternate([[sunday]]), (monday, sunday)
+    assert not week.alternate([[monday + sunday]])
+
+
 def test_reading_record_offers_each_slot_its_coordinates() -> None:
     catalog = _catalog()
     named = _stock_reading("total amount for East in 2024", catalog)
@@ -344,6 +380,194 @@ def test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins()
     eighteen = spans("how many orders in the 1800's?")
     assert {coordinate(SLOT_PERIOD, "1800-01-01..1809-12-31"), coordinate(SLOT_PERIOD, "1800-01-01..1899-12-31")} <= eighteen
     assert not any(name.endswith("..2029-12-31") or name.endswith("..2119-12-31") for name in spans("orders in 2020"))
+
+
+DATED = [["Order", "Submitted", "Area"], ["a", "2023-02-10", "East"], ["b", "2024-02-11", "West"], ["c", "2024-02-29", "East"],
+         ["d", "2024-03-12", "West"], ["e", "2024-03-18", "East"], ["f", "2024-03-19", "North"], ["g", "2024-01-30", "West"]]
+
+
+def _dated(question, rows=DATED, day=0.97, **favoured):
+    """An answer to ``question`` over dated orders, a count the reading is sure of, where the asked-on call favours the
+    options whose words ``favoured`` begins ({field: words}), or none; with the bodies sent. The choice takes the first
+    line it lists."""
+    def rule(name, asked, state):
+        if name == "asked_on":
+            return {"d00": day}
+        if name.startswith("counted_"):
+            option = next((option for option, words in asked["criteria"].items() if name in favoured and words.startswith(favoured[name])), NONE)
+            return {option: 0.96}
+        if name in favoured:
+            return {next(option for option, words in asked["criteria"].items() if words.startswith(favoured[name])): 0.96}
+        if name == "reading":
+            return {next(option for option in asked["criteria"] if option != NONE): 0.8}
+        wanted = {"form": "agg", "aggregate": "count", "answer_type": "number"}
+        if name in wanted and _option(asked, wanted[name]) is not None:
+            return {_option(asked, wanted[name]): 0.95}
+        return {NONE: 0.95} if NONE in asked["criteria"] else {}
+    _use_fake_reader()
+    prepared = _with_transport(FakeTransport(lambda *a: {}), lambda: prepare(_workbook(rows)))
+    transport = FakeTransport(rule)
+    said = _with_transport(transport, lambda: answer(question, prepared, RequestTables(prepared.catalog)))
+    return said, transport.bodies
+
+
+def test_a_period_counted_from_the_day_a_question_is_asked_on_is_its_range_of_dates() -> None:
+    """"How many orders came in last month? Today is Saturday, 2026-12-26." (a form's questions through the API,
+    2026-12-26) answered 4, likely correct; right is 3. The question's one date was the day it was asked on, and
+    nothing read a period from it: the period question offered "month 11 of any year" alone, which counted the
+    November of the year before too. Where a question writes a day, the API says whether that day is today and which
+    days it counts from it, and the engine works out their dates: a month, a week, the days up to it. The day itself is
+    then no condition on the rows."""
+    for named, more, read, count in (("last month", {}, "2024-02", 2), ("this month", {}, "2024-03", 3), ("yesterday", {}, "2024-03-18", 1),
+                                     ("this year", {}, "2024", 6), ("last year", {}, "2023", 1), ("last week", {}, "2024-03-11..2024-03-17", 1),
+                                     ("a number of days up to today", {"counted_many": "8"}, "2024-03-12..2024-03-19", 3),
+                                     ("every day before today", {}, "0001-01-01..2024-03-18", 6),
+                                     ("last month", {"counted_side": "every day from their first on"}, "2024-02-01..9999-12-31", 5),
+                                     ("this week", {"counted_side": "every day before them"}, "0001-01-01..2024-03-17", 5),
+                                     ("a day of the week before today", {"counted_weekday": "Tuesday", "counted_side": "every day from"}, "2024-03-12..9999-12-31", 3)):
+        said, bodies = _dated("How many orders came in then? Today is Tuesday, 2024-03-19.", counted_days=named, **more)
+        assert said.rows == ((float(count),),) or said.rows == ((count,),), (named, said.rows, said.read_as)
+        assert f"Submitted falls in {read}" in said.read_as, (named, said.read_as)
+        assert not any("any year" in words for body in bodies for asked in body["questions"].values() for words in asked["criteria"].values()), named
+    # a day the rows are kept by stays one, whatever the call says of the days counted from today: no day is today's
+    said, bodies = _dated("How many orders came in on 2024-03-19?", day=0.02, counted_days="last month")
+    assert "Submitted falls in 2024-02" not in said.read_as and any("before 2024-03-19" in words for body in bodies for asked in body["questions"].values() for words in asked["criteria"].values())
+    # today's date with nothing counted from it: no condition on it, and a month named by its name is asked as before
+    said, bodies = _dated("How many orders came in in February? Today is Tuesday, 2024-03-19.")
+    assert "2024-03-19" not in said.read_as and any(words == "month 02 of any year" for body in bodies for asked in body["questions"].values() for words in asked["criteria"].values())
+
+
+def test_a_date_without_a_year_is_one_near_the_day_the_question_is_asked_on() -> None:
+    """"How many orders came in in November? Today is Saturday, 2026-12-26." was offered November of any year alone and
+    counted two of them, marked likely correct (2026-12-26). Where a question says its day, a month, a quarter or a day
+    written without a year is offered as the last of its name before that day and the next after it, with the one the day
+    stands in ("last December" and "this December" asked in December), beside any year's; beside a year it counts from
+    that day, as that year's; and beside another period it counts, not at all, unless it calls a month by its name
+    ("last June" asked in June was read as the month before it, May). A question that writes its day twice says it of
+    its rows too."""
+    from engine.program.closed import AskedOn
+    near = AskedOn("2024-03-19", {})
+    words = dict(near.months())
+    names = list(words)
+    assert len(names) == 37 and {"2023-11", "2024-11", "2023-03", "2024-03", "2025-03", "2024-02", "2025-02", "2023-q1", "2024-q1", "2025-q1", "2023-q2", "2024-q2"} <= set(names)
+    assert "2023-02" not in names, "a month nearer than the last one before today"
+    assert words["2024-03"] == "2024-03: the month 3 today stands in" and words["2023-03"] == "2023-03: the last month 3 before that one" and words["2023-q4"] == "2023-Q4: the last quarter 4 before today"
+    assert words["2024-03-19..2024-03-31"] == "2024-03 from today on: the rest of it" and words["2024-01-01..2024-03-19"] == "2024-Q1 up to today: so far in it"
+    assert near.days_of([18]) == sorted([f"2024-{m:02d}-18" for m in range(1, 13)] + [f"2025-{m:02d}-18" for m in range(1, 4)] + [f"2023-{m:02d}-18" for m in range(4, 13)])
+    assert [day for day in near.days_of([29, 31]) if day[5:7] == "02"] == ["2024-02-29", "2028-02-29"] and "2024-04-31" not in near.days_of([31])
+    last_year = AskedOn("2024-03-19", {"period:2023": 5.0}, ("2023",), False)
+    assert [name for name, _ in last_year.months()] == [f"2023-{m:02d}" for m in range(1, 13)] + [f"2023-q{q}" for q in range(1, 5)]
+    assert last_year.days_of([18]) == [f"2023-{m:02d}-18" for m in range(1, 13)]
+    either = dict(AskedOn("2024-03-19", {}, ("2023",), True).months())
+    assert either["2023-02"] == "2023-02" and "2024-02" in either and len(either) == 39, "the year it counts and the nearest, where either can be meant"
+    counted = AskedOn("2024-03-19", {"period:2024-02": 5.0}, (), False)
+    assert counted.months() == [] and counted.days_of([18]) == []
+
+    def offered(question, **favoured):
+        said, bodies = _dated(question, **favoured)
+        return said, {name: list(asked["criteria"].values()) for body in bodies for name, asked in body["questions"].items()}
+    said, asked = offered("How many orders came in in February? Today is Tuesday, 2024-03-19.", stated_period="2024-02:")
+    assert "Submitted falls in 2024-02" in said.read_as and [row[0] for row in said.rows] == [2], (said.read_as, said.rows)
+    assert "month 02 of any year" in asked["stated_period"] and "date_relation" in asked and "written_day" not in asked
+    said, asked = offered("How many orders came in in February last year? Today is Tuesday, 2024-03-19.", counted_days="last year", stated_period="2023-02")
+    assert "month 02 of any year" not in asked["stated_period"] and "2024-02" not in asked["stated_period"] and "Submitted falls in 2023-02" in said.read_as, said.read_as
+    assert "stated_period" not in offered("How many orders came in last month? Today is Tuesday, 2024-03-19.", counted_days="last month")[1]
+    assert "2024-03-12" in offered("How many orders came in on March 12? Today is Tuesday, 2024-03-19.")[1]["written_day"]
+    said, asked = offered("How many orders came in on 2024-03-19? Today is Tuesday, 2024-03-19.")
+    assert any("Submitted is \"2024-03-19\"" in line for line in said.listed_read_as) and "before 2024-03-19, that day not included" in asked["stated_period"], said.listed_read_as[:4]
+
+
+def test_a_day_without_a_year_is_no_cell_of_another_year() -> None:
+    """"How many pick-ups on 20 Nov? Today is Wednesday, 2026-12-23." read the cells "2025-11-20" and "2026-11-20" both as
+    what it names and counted two years, marked likely correct (2026-12-26). The day a question names without its year is
+    one near its own; the same day of another year is offered only by a column that holds none of the near ones."""
+    from engine.program.closed import AskedOn, without_other_years
+    from engine.named.reader import NamedReading, QuestionRead
+    from engine.program.scoring import Reading
+
+    def kept(rows, question, asked):
+        catalog = _catalog([["Order", "Submitted"], *rows])
+        scores = {f"value:t0.1={day}": 0.8 for _order, day in rows} | {"value:t0.0=a": 0.5}
+        read = without_other_years(NamedReading(QuestionRead(question, {}), Reading(scores)), question, catalog, asked)
+        return sorted(name.split("=", 1)[1] for name in read.reading.scores)
+
+    near = AskedOn("2026-12-23", {})
+    rows = [["a", "2025-11-20"], ["b", "2026-11-20"], ["c", "2025-10-06"], ["d", "2026-12-01"]]
+    assert kept(rows, "How many pick-ups on 20 Nov?", near) == ["2025-10-06", "2026-11-20", "2026-12-01", "a"]
+    assert kept(rows, "How many pick-ups on October 6?", near) == ["2025-11-20", "2026-11-20", "2026-12-01", "a"], "a day the sheet spans and no row has"
+    assert kept(rows, "How many pick-ups on 20 Nov?", AskedOn("2026-12-23", {"period:2025": 5.0}, ("2025",), False)) == ["2025-10-06", "2025-11-20", "2026-12-01", "a"]
+    assert kept(rows[:1] + rows[2:3], "How many pick-ups on 20 Nov?", near) == ["2025-10-06", "2025-11-20", "a"], "a sheet of the year before alone"
+    for question in ("How many pick-ups in November?", "How many cost over 45?"):
+        assert len(kept(rows, question, near)) == 5, question
+
+
+def test_a_question_that_writes_no_day_is_asked_as_before() -> None:
+    """The asked-on call is one more round before the reading, for a question that writes a day in digits over a
+    workbook that holds days or years; every other question's calls are what they were."""
+    from engine.program.closed import asked_on_record
+    for question in ("How many orders came in last month?", "total amount for East in 2024", "orders before March 10, 2024", "orders in 2024-03"):
+        assert asked_on_record(question, _catalog(DATED)) == ({}, {}, {}), question
+        assert not any("asked_on" in body["questions"] for body in _dated(question)[1]), question
+    dated = "How many orders came in last month? Today is Tuesday, 2024-03-19."
+    assert asked_on_record(dated, _catalog([[row[0], row[2]] for row in DATED])) == ({}, {}, {}), "no column of days to count"
+    state, questions, mapping = asked_on_record(dated, _catalog(DATED))
+    assert state == {"question": dated} and set(questions) == {"asked_on", "counted_days", "counted_many", "counted_side", "counted_weekday"} and mapping == {"d00": "2024-03-19"}
+
+
+def test_a_period_counted_from_a_day_is_the_calendars() -> None:
+    """Weeks begin on Monday, as the engine's days of the week do; a month back from the 31st ends on the month's last
+    day; a number of units up to today ends with today; a day of the week is the last one before today or the first after
+    it. Nothing is read past the calendar's ends. A side of a period is everything before it, up to its end, from its
+    first day on or after it, or its own days up to today or from today on."""
+    from engine.program.closed import COUNTED_OPTIONS, COUNTED_SIDES, asked_on, counted_period
+
+    def option_of(words):
+        return next(option for option, text in COUNTED_OPTIONS.items() if text.startswith(words))
+
+    def period(day, words, many=1, weekday=None):
+        span = counted_period(day, option_of(words), many, weekday)
+        return span and span.name
+
+    for day, words, many, want in (("2026-12-26", "this week", 1, "2026-12-21..2026-12-27"), ("2026-12-27", "this week", 1, "2026-12-21..2026-12-27"),
+                                   ("2026-12-28", "last week", 1, "2026-12-21..2026-12-27"), ("2026-12-26", "next week", 1, "2026-12-28..2027-01-03"),
+                                   ("2026-01-15", "last month", 1, "2025-12"), ("2026-12-31", "next month", 1, "2027-01"), ("2026-01-15", "last quarter", 1, "2025-q4"),
+                                   ("2026-11-02", "next quarter", 1, "2027-q1"), ("2026-12-26", "next year", 1, "2027"),
+                                   ("2026-12-26", "a number of days up to today", 7, "2026-12-20..2026-12-26"), ("2026-12-26", "a number of days up to today", 1, "2026-12-26"),
+                                   ("2026-05-31", "a number of months up to today", 3, "2026-03-01..2026-05-31"), ("2024-02-29", "a number of years up to today", 1, "2023-03-01..2024-02-29"),
+                                   ("2026-12-26", "a number of weeks from today on", 2, "2026-12-26..2027-01-08"), ("2026-12-26", "one day, a number of days before", 3, "2026-12-23"),
+                                   ("2026-12-26", "every day more than a number of days", 30, "0001-01-01..2026-11-25"), ("2026-12-26", "today and every day after", 1, "2026-12-26..9999-12-31"),
+                                   ("2026-12-26", "the month before last", 1, "2026-10"), ("2027-01-03", "last weekend", 1, "2026-12-26..2026-12-27"),
+                                   ("2026-12-26", "one month, a number of months before", 2, "2026-10"), ("2026-12-26", "one week, a number of weeks after", 2, "2027-01-04..2027-01-10"),
+                                   ("2026-12-26", "every day more than a number of weeks after", 2, "2027-01-10..9999-12-31"),
+                                   ("0001-01-01", "yesterday", 1, None), ("9999-12-31", "next year", 1, None)):
+        assert period(day, words, many) == want, (day, words, many, period(day, words, many))
+    for day, words, weekday, want in (("2026-12-26", "a day of the week before", 5, "2026-12-25"), ("2026-12-28", "a day of the week before", 1, "2026-12-21"),
+                                      ("2026-12-26", "a day of the week after", 5, "2027-01-01"), ("2026-12-26", "a day of the week after", None, None)):
+        assert period(day, words, 1, weekday) == want, (day, words, weekday)
+
+    def sided(words, side, day="2026-12-23"):
+        fields = {"asked_on": {"d00": 0.99, NONE: 0.01}, "counted_days": {option_of(words): 0.97, NONE: 0.03}, "counted_side": {side: 0.9, NONE: 0.1}}
+        return [name.split(":", 1)[1] for name in asked_on({"d00": day}, fields).periods]
+
+    wanted = {"on": ["2026-12"], "before": ["0001-01-01..2026-11-30"], "until": ["0001-01-01..2026-12-31"], "from": ["2026-12-01..9999-12-31"],
+              "after": ["2027-01-01..9999-12-31"], "so far": ["2026-12-01..2026-12-23"], "left": ["2026-12-23..2026-12-31"]}
+    assert set(wanted) == set(COUNTED_SIDES) and {side: sided("this month", side) for side in COUNTED_SIDES} == wanted
+    assert sided("last month", "left") == [] and sided("every day before today", "from") == ["0001-01-01..2026-12-22"], "one side of today takes no other"
+
+    def read(ways, **more):
+        fields = {"asked_on": {"d00": 0.99, NONE: 0.01}, "counted_days": {option_of(words): p for words, p in ways.items()} | {NONE: 0.02}, **more}
+        held = asked_on({"d00": "2026-12-23"}, fields)
+        return sorted(name.split(":", 1)[1] for name in held.periods), held.years, held.near
+
+    by_name = "a month or a quarter by its own name"
+    # both sides the API holds are read ("the bookings starting next month"), and one near none is not
+    assert read({"next month": 0.95}, counted_side={"from": 0.53, "on": 0.42, "after": 0.005, NONE: 0.02})[0] == ["2027-01", "2027-01-01..9999-12-31"]
+    # a unit alone is one of it ("in the past week"); a number of days is none without its number ("in recent days" was today)
+    assert read({"a number of weeks up to today": 0.95})[0] == ["2026-12-17..2026-12-23"] and read({"a number of days up to today": 0.95})[0] == []
+    # a month called by its name is none of the periods counted ("last June" asked in June was May), and the nearest of its name can be meant
+    assert read({by_name: 0.5, "last month": 0.45}) == ([], (), True)
+    assert read({by_name: 0.6, "last year": 0.3}) == ([], ("2025",), True), "the year it counts too"
+    assert read({by_name: 0.04, "last month": 0.9}) == (["2026-11"], (), False) and read({}) == ([], (), True)
 
 
 def test_a_sheet_without_days_or_years_asks_no_period() -> None:
@@ -2766,11 +2990,11 @@ def test_packing_a_batch_again_keeps_what_was_packed() -> None:
 def test_the_dev_replay_runs_from_a_clean_clone() -> None:
     """The dev replay's reference and the Decisions answers it reads are committed (regress/sets): each set's reference
     holds every one of its questions once, a served label each, and the recorded answers hold every call the reference
-    made. This checks Decision coverage for 1,476 dev questions and 91 demo questions. Full replay also requires
+    made. This checks Decision coverage for 1,757 dev questions and 91 demo questions. Full replay also requires
     the source datasets and text vectors."""
     from regress import eval_sets
     from regress.run_dev_decisions import SETS, reference
-    sizes = {"messy": 120, "wtq": 300, "databench": 300, "freshdev": 622, "tabs": 134, "demo": 91}
+    sizes = {"messy": 120, "wtq": 300, "databench": 300, "freshdev": 622, "tabs": 134, "dated": 281, "demo": 91}
     store = eval_sets.CallStore()
     for name in SETS:
         held = reference(name)
@@ -3231,6 +3455,13 @@ TESTS = [
     test_the_kinds_call_reads_a_question_of_the_sheet_itself,
     test_one_rule_says_which_tab_a_question_asks_about,
     test_a_column_only_another_tab_has_is_asked_of_that_tab,
+    test_a_period_counted_from_the_day_a_question_is_asked_on_is_its_range_of_dates,
+    test_a_date_without_a_year_is_one_near_the_day_the_question_is_asked_on,
+    test_a_day_without_a_year_is_no_cell_of_another_year,
+    test_a_question_that_writes_no_day_is_asked_as_before,
+    test_a_period_counted_from_a_day_is_the_calendars,
+    test_a_question_that_says_its_day_is_answered_from_the_dates_it_counts_from_it,
+    test_the_dated_set_holds_an_answer_to_the_period_asked,
 ]
 
 if __name__ == "__main__":

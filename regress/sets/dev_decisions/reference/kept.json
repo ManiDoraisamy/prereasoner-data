@@ -3,6 +3,10 @@
   "engine_hash": "c3afc2b9aabff56b5536da09cf39b58f922b673e1a59096d3274dfa560164e10",
   "gate": "regress/sets/gates/2026-12-24-kl3-gate.json"
  },
+ "dated": {
+  "engine_hash": "59ed6ec8a4eea4fa2baf8c2dc0e91b57d09b395e0eaf45dfeb2730e814c95e6c",
+  "gate": "regress/sets/gates/2026-12-26-dates-gate.json"
+ },
  "demo": {
   "engine_hash": "57be5dbf73745cd945364d82c0ce87362e711b19a1f2ed324debf7a2a6bb4b44",
   "gate": "regress/sets/gates/2026-12-26-ot-gate.json"

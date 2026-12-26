@@ -9,6 +9,43 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A question that says what day it is asked on keeps the dates it counts from that day: 60 such questions first asked once the change stood, 20 -> 57 right; 281 made with it, 129 -> 254 of the 257 asked of both engines; none lost, and no other development answer moves; the keep gate 0 won, 0 lost, unwarned wrong 170 = 170 of 1,896; kept, no accuracy gain claimed (2026-12-26)
+
+The change is one closed call before the reading, for a question that writes a day in digits (`engine/program/closed.py`
+`asked_on_record`; DECISIONS.md, 2026-12-26). This entry's commit against a7810038 (engine files 59ed6ec8 against e588180d),
+first answers through the one selection on CSV text, as a caller of the API sends it. Every key is computed from the
+sheet's rows, none from the engine.
+
+| Questions | Before | After | Won / lost |
+|---|---|---|---|
+| Held out, first asked once the change stood (60), right | 20 | 57 | 37 / 0 |
+| the same, wrong with no warning | 3 | 1 | |
+| Held out, the half read question by question while the change was made (60), right | 24 | 56 | 32 / 0 |
+| the same, wrong with no warning | 10 | 2 | |
+| `dated` (`regress/dated_cases.py`), made while the change was: the 257 asked of both engines, right | 129 | 254 | 125 / 0 |
+| the same, wrong with no warning | 31 | 2 | |
+| `dated`, all 281, right | | 277 | |
+
+- **The held-out questions** were written with their keys by a session that was given neither the engine nor these
+  questions: six workbooks, three days to ask on, and, of 120 questions, 15 that name no period and 10 that write a day
+  without saying it is today. They are kept outside the repository.
+- **By kind, `dated`:** a period counted from the day 49 -> 138 of 138; a date with its year, or no date at all 66 -> 66
+  of 66; a month or a day written without its year 11 -> 24 of 26 (27 of 29); a side of such a period 0 -> 8 of 8 (22 of
+  23); a date of a year it counts 1 -> 5 of 5 (11 of 11); groups within a period 2 -> 13 of 14.
+- **Still wrong:** "How many pick-ups on the 9th?" counts every 9th; "Which vehicles are picked up on December 31?" lists
+  the line numbers beside the vehicles; one figure is given for "this month and last month"; "opened last month and still
+  open" leaves out that they are open. The last two are marked very likely wrong.
+- **Every other question:** none of the 1,476 other development questions or the 91 demo questions writes a day in digits,
+  so each makes the calls it made. All six sets replay at parity.
+- **Time:** the call adds about 0.2 s to a question that takes it (the 60 above, asked of both engines within the same
+  minute: median 1.65 -> 1.92 s, mean 2.54 -> 2.51 s). The question's phrases are read into vectors beside it.
+
+The keep gate (`regress/sets/gates/2026-12-26-dates-gate.json`, against ot-gate), on questions never read: wtq-fresh3
+802 = 802 of 1,000; databench-unread 250 = 250 of 308; hitab-judge 243 = 243 of 296; the judge half 219 = 219 of 296,
+and as served, after the retry, 237 = 237. Wrong with no warning 170 = 170 of 1,896. None of the 1,960 questions
+differs in its answer, its mark or its reading; two of them write a day in digits and made the new call. The base is
+the engine of f535ea07: a7810038 differs from it in how a session's tables are held, not in how a question is read.
+
 ## A question that writes a column only another tab has is answered from that tab: with one tab of several open 124 -> 133 of 134 right, unwarned wrong 10 -> 1; the keep gate 3 won, 2 lost, unwarned wrong 170 = 170 of 1,896; kept, no accuracy gain claimed (2026-12-26)
 
 The change is one sentence the reading, the choice and the retry are told on a workbook of several tabs

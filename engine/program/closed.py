@@ -38,7 +38,7 @@ import hashlib
 import json
 import math
 import re
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from decimal import Decimal
 from itertools import combinations
@@ -70,7 +70,7 @@ from engine.program.names import SHEET_BLANKS, SHEET_COLUMNS, SLOT_SHEET
 from engine.program.output import ordinal
 from engine.program.scoring import Reading
 from engine.program.semantics import fold, number_text
-from engine.program.words import YEARS_FROM
+from engine.program.words import WRITTEN_YEAR, YEARS_FROM, written_days
 from engine.sheet.compiler import key_values
 from engine.sheet.names import AXIS_PERIOD, AXIS_SEQUENCE, P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_WEEKDAY, P_YEAR, V_NUMBER
 
@@ -386,7 +386,7 @@ def stated_number_question(questions: dict) -> dict[str, str]:
     return mapping
 
 
-def stated_period_question(questions: dict, scores: Mapping[str, float], catalog: Catalog, question: str = "") -> dict[str, str]:
+def stated_period_question(questions: dict, scores: Mapping[str, float], catalog: Catalog, question: str = "", asked: AskedOn | None = None) -> dict[str, str]:
     """A period the question writes in words. The word reader reads days, months and years written in digits; a month's
     name, a quarter, "between", "before" and "since" are read by nothing, though the language holds each (PeriodSpan)
     and the decoder builds a date condition from any positive period coordinate. Options from the years and days the
@@ -397,7 +397,10 @@ def stated_period_question(questions: dict, scores: Mapping[str, float], catalog
     column of days or a column of year numbers (a span of whole years tests those, InYears). With a year written, the
     month a run of months begins with and the month it ends with are asked beside it (RUN_FIRST_QUESTION,
     RUN_LAST_QUESTION): the period question takes one choice, and "from January through June of 2025" names two months
-    (composed_period_scores joins them). Returns {option: coordinate}."""
+    (composed_period_scores joins them). asked: the day the question says it is asked on, where it writes one
+    (asked_on). With no other year or day written, a month or a quarter is then one of a year it counts from that day
+    ("in November last year") or one of those nearest to it (AskedOn.months), offered beside the month of any year.
+    Returns {option: coordinate}."""
     if not _has_days(catalog) and not any(index_of(table).year_columns for table in catalog.tables):
         return {}
     stated = sorted((name for name, score in scores.items() if name.startswith(f"{SLOT_PERIOD}:") and score > 0), key=lambda name: (-scores[name], name))
@@ -410,8 +413,10 @@ def stated_period_question(questions: dict, scores: Mapping[str, float], catalog
     def ranged(first: str, last: str, words: str) -> None:
         options.append((PeriodSpan(P_RANGE, first, last).name, words))
 
-    if years:
-        months = {f"r{at:02d}": f"{year}-{month:02d}" for at, (year, month) in enumerate((year, month) for year in years for month in range(1, 13))}
+    near = asked.months() if asked is not None and not years and not days else []
+    if years or near:
+        named = [f"{year}-{month:02d}" for year in years for month in range(1, 13)] or [name for name, _ in near if period_from_name(name).kind == P_MONTH]
+        months = {f"r{at:02d}": name for at, name in enumerate(named)}
         for key, instructions in (("run_first", RUN_FIRST_QUESTION), ("run_last", RUN_LAST_QUESTION)):
             questions[key] = {"instructions": instructions, "criteria": {**months, NONE: "no such run"}}
     for year in years:
@@ -436,8 +441,11 @@ def stated_period_question(questions: dict, scores: Mapping[str, float], catalog
         ranged((d + dt.timedelta(days=1)).isoformat(), PERIOD_LAST, f"after {day}, that day not included")
     if len(days) == 2:
         ranged(days[0], days[1], f"{days[0]} to {days[1]}, both included")
-    if not years and not days:
+    options += near
+    if not years and not days and (asked is None or asked.near):
         options += [(f"m{month:02d}", f"month {month:02d} of any year") for month in range(1, 13)]
+    if not options:
+        return {}
     mapping = {f"o{at:02d}": coordinate(SLOT_PERIOD, name) for at, (name, _) in enumerate(options)}
     criteria = {f"o{at:02d}": words for at, (_, words) in enumerate(options)}
     criteria[NONE] = "no such period"
@@ -445,23 +453,27 @@ def stated_period_question(questions: dict, scores: Mapping[str, float], catalog
     return mapping
 
 
-def written_day_questions(questions: dict, question: str, scores: Mapping[str, float], catalog: Catalog) -> dict[str, str]:
+def written_day_questions(questions: dict, question: str, scores: Mapping[str, float], catalog: Catalog, asked: AskedOn | None = None) -> dict[str, str]:
     """A day the question writes with its month as a word ("before July 10, 2026"): which day, and how the question
     restricts a date to it. The day's options are every month of each year the question writes in digits with each whole
     number from 1 to 31 its text writes in digits, as ISO days; the relation's options are DATE_RELATIONS. Asked when the
     workbook holds a column of days and the question writes a year and such a number. With a year and no such number,
     the relation alone is asked where the period question is: the months it names in words are then the named periods
-    ("from January through June of 2025" is the range between two of them, composed_period_scores). Returns {option:
-    ISO day}."""
+    ("from January through June of 2025" is the range between two of them, composed_period_scores). asked: the day the
+    question says it is asked on; with no year or day written beside it, a day's year is one the question counts from
+    that day or one that puts it nearest, the last such day up to it or the first after it (AskedOn.days_of). Returns
+    {option: ISO day}."""
     if not _has_days(catalog):
         return {}
     years = sorted({int(span.start[:4]) for span in _stated_periods(scores, P_YEAR) if span.start})[:PERIODS_STATED_MOST]
-    numbers = sorted({int(text) for text in DAY_NUMBER.findall(question) if 1 <= int(text) <= 31})[:DAY_NUMBERS_MOST]
-    if years and not numbers and "stated_period" in questions:
+    numbers = _day_numbers(question)
+    near = asked.days_of(numbers) if asked is not None and not years and not _stated_periods(scores, P_DAY) else []
+    named = bool(years) or (asked is not None and bool(asked.months()) and not _stated_periods(scores, P_DAY))
+    if named and not (numbers and (years or near)) and "stated_period" in questions:
         questions["date_relation"] = {"instructions": DATE_RELATION_QUESTION, "criteria": {**{r: r for r in DATE_RELATIONS}, NONE: "no date is restricted that way"}}
-    if not years or not numbers:
+    if not numbers or not (years or near):
         return {}
-    days = []
+    days = list(near)
     for year in years:
         for month in range(1, 13):
             for day in numbers:
@@ -473,6 +485,319 @@ def written_day_questions(questions: dict, question: str, scores: Mapping[str, f
     questions["written_day"] = {"instructions": WRITTEN_DAY_QUESTION, "criteria": {**mapping, NONE: "no day is written with its month as a word"}}
     questions["date_relation"] = {"instructions": DATE_RELATION_QUESTION, "criteria": {**{r: r for r in DATE_RELATIONS}, NONE: "no date is restricted that way"}}
     return mapping
+
+
+# ------------------------------------------------------------------------------------------------ the asked-on call
+ASKED_ON_QUESTION = ("Which of these days does the question give as today's date, the day it is asked on, rather than as a date it "
+                     "keeps rows by? none if it says of no day that it is today.")
+COUNTED_QUESTION = ("Which days does the question name by where they stand from today (yesterday, last month, this week, the last 30 "
+                    "days, since Monday)? none if it names no such days: it keeps rows by no date, or only by days, months or years "
+                    "it writes out.")
+COUNTED_MANY_QUESTION = ("Where the question counts days, weeks, months, quarters or years back or ahead from today, how many of that very "
+                         "unit does it say (two weeks is 2 weeks, never 14 days; half a year is 6 months; a couple is 2, a few 3)? none if it "
+                         "states no such number.")
+COUNTED_SIDE_QUESTION = ("Against the days it names by where they stand from today, which days does the question keep rows of? none if "
+                         "it names no such days.")
+COUNTED_WEEKDAY_QUESTION = ("Which day of the week does the question name as one certain day near today (last Friday, since Monday, by "
+                            "Thursday)? The day of the week it says today is does not count. none if it names no such day.")
+# The days a question can name by where they stand from today: each option's words, and what the engine reads in it, the
+# unit and how far from today's own it stands (AT), a number of units up to today or from today on (UP_TO, FROM_ON), the
+# one unit that many units away (AWAY), the days more than that many units before or after today (OLDER, LATER), the
+# named day of the week last before today or first after it (WEEKDAY), or all the days on one side of today. A month or
+# a quarter called by its name is none of these (NAMED): "last June" asked in June was read as the month before it, May.
+# A run's words show the unit alone as well as a number of it ("the past week"), or it is taken for that many days.
+AT, UP_TO, FROM_ON, AWAY, OLDER, LATER = "at", "up to", "from on", "away", "older", "later"
+WEEKDAY, BEFORE_TODAY, SINCE_TODAY, NAMED = "weekday", "before today", "since today", "named"
+_COUNTED = (("today", AT, "day", 0), ("yesterday", AT, "day", -1), ("tomorrow", AT, "day", 1),
+            *((f"this {unit}: the calendar {unit} today stands in", AT, unit, 0) for unit in ("week", "month", "quarter", "year")),
+            *((f"last {unit}: the calendar {unit} before it", AT, unit, -1) for unit in ("week", "month", "quarter", "year")),
+            *((f"the {unit} before last: two calendar {unit}s before it", AT, unit, -2) for unit in ("week", "month", "quarter", "year")),
+            *((f"next {unit}: the calendar {unit} after it", AT, unit, 1) for unit in ("week", "month", "quarter", "year")),
+            ("this weekend: the Saturday and Sunday of the week today stands in", AT, "weekend", 0),
+            ("last weekend: the Saturday and Sunday of the week before it", AT, "weekend", -1),
+            ("next weekend: the Saturday and Sunday of the week after it", AT, "weekend", 1),
+            ("a day of the week before today: last Friday, since Monday", WEEKDAY, "day", -1),
+            ("a day of the week after today: next Friday, by Thursday", WEEKDAY, "day", 1),
+            *((f"a number of {unit}s up to today: {said}", UP_TO, unit, 0)
+              for unit, said in (("day", "the last 10 days"), ("week", "the past week, the last 2 weeks"), ("month", "the past month, the last 3 months"),
+                                 ("quarter", "the last 2 quarters"), ("year", "the past year, the last 5 years"))),
+            *((f"a number of {unit}s from today on: {said}", FROM_ON, unit, 0)
+              for unit, said in (("day", "the next 10 days"), ("week", "the coming week, the next 2 weeks"), ("month", "the coming month, the next 3 months"),
+                                 ("quarter", "the next 2 quarters"), ("year", "within a year, the next 5 years"))),
+            *((f"one {unit}, a number of {unit}s before this one: {many} {unit}s ago", AWAY, unit, -1)
+              for unit, many in (("day", 3), ("week", 2), ("month", 2), ("year", 3))),
+            *((f"one {unit}, a number of {unit}s after this one: in {many} {unit}s", AWAY, unit, 1)
+              for unit, many in (("day", 3), ("week", 2), ("month", 2), ("year", 3))),
+            *((f"every day more than a number of {unit}s before today: older than {many} {unit}s", OLDER, unit, 0)
+              for unit, many in (("day", 30), ("week", 2), ("month", 6), ("year", 2))),
+            *((f"every day more than a number of {unit}s after today: over {many} {unit}s away", LATER, unit, 0)
+              for unit, many in (("day", 30), ("week", 2), ("month", 6), ("year", 2))),
+            ("every day before today: overdue, already past", BEFORE_TODAY, "day", 0),
+            ("today and every day after it: upcoming, still to come", SINCE_TODAY, "day", 0),
+            ("a month or a quarter by its own name, whether last, this or next: last June, this December, next Q1", NAMED, "month", 0))
+COUNTED_OPTIONS = {f"c{at:02d}": words for at, (words, *_read) in enumerate(_COUNTED)}
+COUNTED_OF = {f"c{at:02d}": tuple(read) for at, (_words, *read) in enumerate(_COUNTED)}
+# Which days are kept against the ones so named: themselves, or a side of them (_beside), or their days on one side of today.
+SO_FAR, REMAINING = "so far", "left"
+COUNTED_SIDES = {"on": "those days themselves: last month, in the last 7 days, yesterday",
+                 "before": "every day before them: before this week, earlier than last month",
+                 "until": "every day up to their end: up to yesterday, by the end of next week, no later than Friday",
+                 "from": "every day from their first on: since last month, from tomorrow on",
+                 "after": "every day after them: after next week, later than tomorrow",
+                 SO_FAR: "those of them up to today: so far this month, the year to date",
+                 REMAINING: "those of them from today on: left this month, the rest of the week"}
+NAMED_LEAST = 0.05     # the least probability of a month called by its name that offers the nearest of its name beside what the question counts
+DAYS_ASKED_MOST = 4
+COUNTED_NUMBERS = (*range(1, 32), 45, 60, 90, 100, 120, 180, 365)     # what a question counts its days in, written as a word; those it writes in digits are offered too
+COUNTED_NUMBER_MOST = 9999
+WHOLE_NUMBER = re.compile(r"(?<![\w.,/:-])(\d{1,4})(?![\w/:-]|[.,]\d)")
+MONTHS_OF = {"month": 1, "quarter": 3, "year": 12}
+
+
+@dataclass(frozen=True)
+class AskedOn:
+    """The day a question is asked on, as it writes it, and the periods it names by where they stand from that day: each
+    a period coordinate with its term. ``years``: the years among what it counts ("last year"), one of which a month, a
+    quarter or a day written beside it without a year is of; ``near``: whether such a name can be the nearest to the day
+    instead, where the question calls a month by its name or counts nothing."""
+    day: str
+    periods: Mapping[str, float]
+    years: tuple[str, ...] = ()
+    near: bool = True
+
+    def months(self) -> list[tuple[str, str]]:
+        """The months and quarters a name without a year can mean in the question, each with its words: those of the
+        years it counts from its day and, where the nearest can be meant, the one the day stands in (whole, up to that
+        day, and from it on: "so far in December") with the last of its name before it and the next after it, and of
+        every other name the last before the day and the next after it."""
+        out = {f"{year}-{part}": f"{year}-{part.upper()}" for year in self.years for part in (*(f"{month:02d}" for month in range(1, 13)), "q1", "q2", "q3", "q4")}
+        year, month = int(self.day[:4]), int(self.day[5:7])
+        for unit, size, today, form in (("month", 12, month, "{:02d}"), ("quarter", 4, (month + 2) // 3, "q{}")) if self.near else ():
+            for at in range(1, size + 1):
+                own = [(year, f"the {unit} {at} today stands in")] if at == today else []
+                last, after = (year if at < today else year - 1), (year if at > today else year + 1)
+                for of, words in (*own, (last, f"the last {unit} {at} before {'that one' if own else 'today'}"), (after, f"the next {unit} {at} after {'that one' if own else 'today'}")):
+                    if 1 <= of <= 9999:
+                        name = f"{of:04d}-{form.format(at)}"
+                        out.setdefault(name, f"{name.upper()}: {words}")
+            own_name = f"{year:04d}-{form.format(today)}"
+            for side, words in ((SO_FAR, "up to today: so far in it"), (REMAINING, "from today on: the rest of it")):
+                if (part := _side_of(period_from_name(own_name), side, self.day)) is not None:
+                    out.setdefault(part.name, f"{own_name.upper()} {words}")
+        return list(out.items())
+
+    def days_of(self, numbers: Collection[int]) -> list[str]:
+        """The days (ISO) a number and a month's name without a year can mean in the question: those of the years it
+        counts from its day and, where the nearest can be meant, each one's last up to that day and first after it."""
+        def held(years: Iterable[int], month: int, number: int) -> list[str]:
+            out = []
+            for year in years:
+                try:
+                    out.append(dt.date(year, month, number).isoformat())
+                except ValueError:     # no 30th of February, nor a year past the calendar's ends
+                    continue
+            return out
+
+        out: set[str] = set()
+        for month in range(1, 13):
+            for number in numbers:
+                out.update(held(map(int, self.years), month, number))
+                if self.near:
+                    around = held(range(int(self.day[:4]) - 8, int(self.day[:4]) + 9), month, number)     # eight years hold a 29th of February on either side
+                    out.update((*[day for day in around if day <= self.day][-1:], *[day for day in around if day > self.day][:1]))
+        return sorted(out)
+
+
+def asked_on_record(question: str, catalog: Catalog) -> tuple[dict, dict, dict[str, str]]:
+    """The asked-on call: which of the days the question writes in digits is the day it is asked on, which days it names
+    by where they stand from that one (with the number of units it counts and the day of the week it says), and which
+    side of them it keeps, over the question alone: (STATE, questions, {option: ISO day}), all empty where it writes no
+    day or the workbook holds no column of days or years, so no other question's calls change. Asked before the reading,
+    which it decides: a day that only says when the question is asked is no date its rows are kept by
+    (words.without_day), and "last month" is a month of one year. Until 2026-12-26 such a question was offered that month
+    of any year alone, and "How many orders came in last month? Today is Saturday, 2026-12-26." counted the November of
+    the year before too, marked likely correct; "this week" was read as two of the days its lines hold, or as the lines
+    from one of them on."""
+    days = sorted({day for day, _start, _end in written_days(question)})[:DAYS_ASKED_MOST]
+    if not days or not (_has_days(catalog) or any(index_of(table).year_columns for table in catalog.tables)):
+        return {}, {}, {}
+    mapping = {f"d{at:02d}": day for at, day in enumerate(days)}
+    numbers = sorted({*COUNTED_NUMBERS, *(int(text) for text in WHOLE_NUMBER.findall(question) if 1 <= int(text) <= COUNTED_NUMBER_MOST)})
+    weekdays = {option: words.removesuffix("s") for option, words in WEEKDAY_OPTIONS.items() if len(WEEKDAYS_OF[option]) == 1}
+    return ({"question": question},
+            {"asked_on": {"instructions": ASKED_ON_QUESTION, "criteria": {**mapping, NONE: "no day is given as today's date"}},
+             "counted_days": {"instructions": COUNTED_QUESTION, "criteria": {**COUNTED_OPTIONS, NONE: "no days named by where they stand from today"}},
+             "counted_many": {"instructions": COUNTED_MANY_QUESTION, "criteria": {**{f"n{number}": number_text(number) for number in numbers}, NONE: "no such number"}},
+             "counted_side": {"instructions": COUNTED_SIDE_QUESTION, "criteria": {**COUNTED_SIDES, NONE: "no days named by where they stand from today"}},
+             "counted_weekday": {"instructions": COUNTED_WEEKDAY_QUESTION, "criteria": {**weekdays, NONE: "no such day of the week"}}},
+            mapping)
+
+
+def _months_from(day: dt.date, months: int) -> dt.date:
+    """The day of the month ``day`` stands on, ``months`` months away, or that month's last day where it has no such day."""
+    at = day.year * 12 + day.month - 1 + months
+    first = dt.date(at // 12, at % 12 + 1, 1)
+    last = (dt.date(at // 12 + (at % 12 == 11), (at + 1) % 12 + 1, 1) - dt.timedelta(days=1)).day
+    return first.replace(day=min(day.day, last))
+
+
+def _days(first: dt.date | str, last: dt.date | str) -> PeriodSpan:
+    """The period from one day to another, both included; the one day where they are the same."""
+    first, last = str(first), str(last)
+    return PeriodSpan(P_DAY, first, first) if first == last else PeriodSpan(P_RANGE, first, last)
+
+
+def _beside(span: PeriodSpan, relation: str) -> PeriodSpan:
+    """Every day before a named period, up to its end, from its first day on or after it (a relation of DATE_RELATIONS):
+    the range between that side of it and the calendar's own end."""
+    start, end = dt.date.fromisoformat(span.start), dt.date.fromisoformat(span.end or span.start)
+    one = dt.timedelta(days=1)
+    first, last = {"before": (PERIOD_FIRST, start - one), "until": (PERIOD_FIRST, end),
+                   "from": (start, PERIOD_LAST), "after": (end + one, PERIOD_LAST)}[relation]
+    return PeriodSpan(P_RANGE, str(first), str(last))
+
+
+def counted_period(day: str, option: str, many: int = 1, weekday: int | None = None) -> PeriodSpan | None:
+    """The period an option of the asked-on call names, counted from ``day`` (ISO). A week begins on Monday (the engine's
+    days of the week are ISO's: Monday 1), its weekend its Saturday and Sunday; a number of units up to the day ends with
+    it, so the last 7 days are the day and the six before it, and the last month (a number of months, one) the day and
+    those back to the day after the same day of the month before; units from the day on begin with it; one unit a number
+    of them away is that calendar unit, a day that day; a day of the week is the last one before the day or the first
+    after it. None past the calendar's ends, or where a day of the week is not said which."""
+    kind, unit, away = COUNTED_OF[option]
+    today, one = dt.date.fromisoformat(day), dt.timedelta(days=1)
+
+    def moved(units: int) -> dt.date:
+        return today + units * (one if unit == "day" else 7 * one) if unit in ("day", "week", "weekend") else _months_from(today, units * MONTHS_OF[unit])
+
+    try:
+        if kind == BEFORE_TODAY:
+            return _beside(_days(today, today), "before")
+        if kind == SINCE_TODAY:
+            return _beside(_days(today, today), "from")
+        if kind == OLDER:
+            return _beside(_days(moved(-many), moved(-many)), "before")
+        if kind == LATER:
+            return _beside(_days(moved(many), moved(many)), "after")
+        if kind == UP_TO:
+            return _days(moved(-many) + one, today)
+        if kind == FROM_ON:
+            return _days(today, moved(many) - one)
+        if kind == WEEKDAY:
+            if weekday is None:
+                return None
+            apart = (today.isoweekday() - weekday if away < 0 else weekday - today.isoweekday()) % 7 or 7
+            return _days(today + away * apart * one, today + away * apart * one)
+        at = moved(away * many if kind == AWAY else away)
+        if unit == "day":
+            return _days(at, at)
+        if unit in ("week", "weekend"):
+            monday = at - (at.isoweekday() - 1) * one
+            return _days(monday + (5 * one if unit == "weekend" else 0 * one), monday + 6 * one)
+        return period_from_name(f"{at:%Y-%m}" if unit == "month" else f"{at:%Y}-q{(at.month + 2) // 3}" if unit == "quarter" else f"{at:%Y}")
+    except (OverflowError, ValueError):
+        return None
+
+
+def _side_of(span: PeriodSpan, side: str, day: str) -> PeriodSpan | None:
+    """The days a question keeps against a period it counts from ``day`` (COUNTED_SIDES): its own, those beside it
+    (_beside), or its own on one side of that day; None where it has none there."""
+    if side == "on":
+        return span
+    try:
+        if side not in (SO_FAR, REMAINING):
+            return _beside(span, side)
+    except OverflowError:
+        return None
+    first, last = (span.start, min(span.end or span.start, day)) if side == SO_FAR else (max(span.start, day), span.end or span.start)
+    return _days(first, last) if first <= last else None
+
+
+def asked_on(mapping: Mapping[str, str], fields: Mapping[str, Mapping[str, float]]) -> AskedOn | None:
+    """The day the question is asked on, the likeliest of those it writes where the API holds it likelier than none, and
+    the periods it counts from it: each named way the API holds likelier than none and than a month called by its name
+    (NAMED), at W * (log p - log p(either)), under the likeliest number it counts (one unit where it states none, "in the
+    past week"; a number of days, one unit away and older or later than a number of units need theirs) or the likeliest
+    day of the week, on each side of it the API holds likelier than none ("the bookings starting next month" are those
+    of that month or from it on), at the lowest of the terms it takes. A way that is itself one side of today takes no
+    other. None where no written day is today's."""
+    def terms(field: str, silent: Collection[str] = (NONE,)) -> dict[str, float]:
+        p = fields.get(field) or {}
+        none = math.log(max(sum(p.get(option, 0.0) for option in silent), P_FLOOR))
+        return {option: term for option in p if option not in silent and (term := round(W * (_log(p[option]) - none), SCORE_DIGITS)) > 0}
+
+    def likeliest(held: Mapping[str, float]) -> str | None:
+        order = {option: at for at, option in enumerate(held)}
+        return min(held, key=lambda option: (-held[option], order[option]), default=None)
+
+    days, numbers, weekdays = terms("asked_on"), terms("counted_many"), terms("counted_weekday")
+    if not days:
+        return None
+    day, many, weekday = mapping[likeliest(days)], likeliest(numbers), likeliest(weekdays)
+    sides = terms("counted_side") or {"on": math.inf}
+    by_name = [option for option, (kind, *_) in COUNTED_OF.items() if kind == NAMED]
+
+    def counted(option: str) -> tuple[float, PeriodSpan | None]:
+        """The period one way names, with the term of the number or the day of the week it takes; none where it lacks one."""
+        kind, unit, _away = COUNTED_OF[option]
+        if kind == WEEKDAY:
+            return (weekdays[weekday], counted_period(day, option, weekday=WEEKDAYS_OF[weekday][0])) if weekday is not None else (0.0, None)
+        if kind in (UP_TO, FROM_ON, AWAY, OLDER, LATER) and many is not None:
+            return numbers[many], counted_period(day, option, int(many[1:]))
+        if kind in (AWAY, OLDER, LATER) or (kind in (UP_TO, FROM_ON) and unit == "day"):
+            return 0.0, None
+        return math.inf, counted_period(day, option)
+
+    periods: dict[str, float] = {}
+    for option, term in sorted(terms("counted_days", (NONE, *by_name)).items()):
+        lowest, span = counted(option)
+        for side, held in (sides if COUNTED_OF[option][0] in (AT, AWAY, WEEKDAY) else {"on": math.inf}).items():
+            kept = _side_of(span, side, day) if span is not None else None
+            if kept is not None:
+                name = coordinate(SLOT_PERIOD, kept.name)
+                periods[name] = max(periods.get(name, 0.0), min(term, lowest, held))
+    ways = terms("counted_days")
+    years = {span.name for option in ways if COUNTED_OF[option][0] in (AT, AWAY) and COUNTED_OF[option][1] == "year" and (span := counted(option)[1]) is not None}
+    return AskedOn(day, periods, tuple(sorted(years)), not ways or any(fields["counted_days"].get(option, 0.0) >= NAMED_LEAST for option in by_name))
+
+
+def _day_numbers(question: str) -> list[int]:
+    """The whole numbers from 1 to 31 the question writes in digits: what a day it names can be."""
+    return sorted({int(text) for text in DAY_NUMBER.findall(question) if 1 <= int(text) <= 31})[:DAY_NUMBERS_MOST]
+
+
+def without_other_years(named: NamedReading, question: str, catalog: Catalog, asked: AskedOn) -> NamedReading:
+    """The stock reading of a question that says its day, without the cells of a day it cannot mean. A day written
+    without its year ("on 20 Nov") is one of AskedOn.days_of, but its words cover the cell of the same day in any year,
+    and the value questions took both as what it names: "How many pick-ups on 20 Nov?" counted the 20 November of two
+    years, marked likely correct (2026-12-26). Such a cell stays where no day the question can mean lies within the days
+    its column holds: a sheet of years ago has that day in its own years alone."""
+    scores = named.reading.scores
+    if _stated_periods(scores, P_YEAR) or _stated_periods(scores, P_DAY):
+        return named
+    meant: dict[str, list[str]] = {}
+    for day in asked.days_of(_day_numbers(question)):
+        meant.setdefault(day[5:], []).append(day)
+    tables = {table.id: table for table in catalog.tables} if meant else {}
+    out = dict(scores)
+    for name in [name for name in scores if name.startswith(f"{SLOT_VALUE}:")]:
+        column, _, text = name.split(":", 1)[1].partition("=")
+        table_id, _, position = column.rpartition(".")
+        if table_id not in tables or not position.isdigit():
+            continue
+        days = tables[table_id].days[int(position)]
+        lines = index_of(tables[table_id]).value_lines[int(position)].get(text) or ()
+        day = (days[lines[0]] or "")[:10] if lines and days else ""
+        near = meant.get(day[5:], ())
+        if not near or day in near:
+            continue
+        held = [other[:10] for other in days if other]
+        if any(min(held) <= other <= max(held) for other in near):
+            del out[name]
+    if len(out) == len(scores):
+        return named
+    reading = Reading(out)
+    return replace(named, reading=reading, reach=table_reach(reading))
 
 
 def _year_columns(catalog: Catalog) -> bool:
@@ -533,10 +858,11 @@ class ReadingRecord:
     percent: tuple
 
 
-def reading_record(question: str, named: NamedReading, catalog: Catalog, active_sheet: str | None = None) -> ReadingRecord:
+def reading_record(question: str, named: NamedReading, catalog: Catalog, active_sheet: str | None = None, asked: AskedOn | None = None) -> ReadingRecord:
     """The reading record of a question over the stock reading (engine/program/stock.py): one question per slot with two
     options or more, the stock reading's best first (at most OPTIONS_MOST; VALUE_OPTIONS_MOST for the value slot), then the
     added questions. Options are keyed o00, o01, ... in that order. active_sheet: the client's tab in view (sheet_state).
+    asked: the day the question is asked on and the periods it counts from it (asked_on), where it writes one.
     A small workbook is shown whole, line by line (whole_tables), as the choice is shown it."""
     state = sheet_state(catalog, question, active_sheet)
     whole = whole_tables(catalog)
@@ -560,8 +886,8 @@ def reading_record(question: str, named: NamedReading, catalog: Catalog, active_
     _one_value_each(questions, options)
     scores = named.reading.scores
     numbers = stated_number_question(questions)
-    periods = stated_period_question(questions, scores, catalog, question)
-    days = written_day_questions(questions, question, scores, catalog)
+    periods = stated_period_question(questions, scores, catalog, question, asked)
+    days = written_day_questions(questions, question, scores, catalog, asked)
     years = stated_year_question(questions, scores, catalog)
     counted = value_count_question(questions, options)
     percent = row_formula_question(questions)
@@ -962,15 +1288,25 @@ def composed_period_scores(scores: Mapping[str, float], record: ReadingRecord, f
             added[PeriodSpan(P_RANGE, first[1].start, last[1].end or last[1].start).name] = min(held, first[0], last[0])
     else:
         t, span = named[0]
-        start, end = dt.date.fromisoformat(span.start), dt.date.fromisoformat(span.end or span.start)
-        one = dt.timedelta(days=1)
-        first, last = {"before": (PERIOD_FIRST, (start - one).isoformat()), "until": (PERIOD_FIRST, end.isoformat()),
-                       "from": (start.isoformat(), PERIOD_LAST), "after": ((end + one).isoformat(), PERIOD_LAST)}[relation]
-        added[PeriodSpan(P_RANGE, first, last).name] = min(held, t)
+        added[_beside(span, relation).name] = min(held, t)
     out = dict(scores)
     for name, t in added.items():
         if t > 0 and coordinate(SLOT_PERIOD, name) not in scores:
             out[coordinate(SLOT_PERIOD, name)] = t
+    return out
+
+
+def counted_from_day_scores(scores: Mapping[str, float], asked: AskedOn) -> dict[str, float]:
+    """The periods a question counts from the day it is asked on, each at its term. A year of them the reading holds a
+    part of ("in November last year": the month, a quarter, a day, a run of them) only says that part's year, as a year
+    written in digits does, and is read at a written year's score."""
+    held = [span for span in (period_from_name(name.split(":", 1)[1]) for name, score in scores.items()
+                              if name.startswith(f"{SLOT_PERIOD}:") and score > 0) if span.start and span.kind != P_YEAR]
+    out = dict(scores)
+    for name, term in asked.periods.items():
+        year = name.split(":", 1)[1]
+        parted = year in asked.years and any(span.start[:4] == year == (span.end or span.start)[:4] for span in held)
+        out.setdefault(name, min(term, WRITTEN_YEAR) if parted else term)
     return out
 
 
@@ -1116,9 +1452,10 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
                   catalog: Catalog | None = None, scales: Collection[int] = (), held_texts: Mapping[str, str] | None = None,
                   held: Mapping[str, float] | None = None, weekdays: Mapping[str, float] | None = None,
                   part_spans: Mapping[str, str] | None = None, part_fields: Mapping[str, Mapping[str, float]] | None = None,
-                  late: bool = False) -> NamedReading:
+                  late: bool = False, asked: AskedOn | None = None) -> NamedReading:
     """The stock reading with the API's answers in it, applied in order: the slots' terms, the percent operator, the
-    stated number, period and year, the value set (a value read as one across the columns a key links), the counted
+    stated number, period and year, the periods the question counts from the day it is asked on (``asked``), the value
+    set (a value read as one across the columns a key links), the counted
     values, the composed period, the question's own two words, the texts a row's cells hold (``held_texts``, the holds
     question's options, and ``held``, its answer), the days of the week it restricts a date to (``weekdays``, the
     weekday call's answer), the part of a text it keeps rows by (``part_spans``, the part call's spans, and
@@ -1140,6 +1477,8 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
         scores = counted_value_scores(scores, record, fields)
         scores = named_count_scores(scores, fields)
     scores = composed_period_scores(scores, record, fields)
+    if asked is not None:
+        scores = counted_from_day_scores(scores, asked)
     if late:
         scores = weekday_scores(scores, weekdays)
     if said_words and said_fields:
@@ -2344,7 +2683,7 @@ def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[s
     return AnswerChoice(kind, int(served[1:]), other, mass[best], none, alike, kind == ANSWERED and mark >= formula.sure, mark)
 
 
-__all__ = ["ORDER_QUESTION", "order_record", "order_scores", "tie_record", "kinds_record", "kinds_scores", "compared_record", "COMPARED", "weekday_record", "part_record", "ANSWERED", "CHOOSE_K", "ERRED", "W", "WARNED",
+__all__ = ["AskedOn", "asked_on", "asked_on_record", "counted_period", "ORDER_QUESTION", "order_record", "order_scores", "tie_record", "kinds_record", "kinds_scores", "compared_record", "COMPARED", "weekday_record", "part_record", "ANSWERED", "CHOOSE_K", "ERRED", "W", "WARNED",
            "AnswerChoice", "ReadingRecord", "answer_key", "answer_masses",
            "choice_record", "choose_answer", "convert_choice", "convert_record", "fused_reading", "reading_record", "said_record", "sheet_state",
-           "value_set_question", "value_set_scores", "scale_record", "table_scales", "group_records", "group_values"]
+           "value_set_question", "value_set_scores", "scale_record", "table_scales", "group_records", "group_values", "without_other_years"]
