@@ -9,6 +9,121 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The keep gate on this branch and on the candidate mark formula: the branch moves no first answer on 1,960 never-read questions and is kept, no accuracy gain claimed; the candidate formula wins none, loses two, unmarked wrong 166 -> 162 of 1,896, and is not kept (2026-12-26)
+
+Branch `claude/mark-and-measurement-45c87b`, on 36a83314; no engine file and no grader changed, nothing promoted,
+nothing deployed: no served answer changes. On the owner's word ("Both gates") the never-read gate sets were read on this
+branch for the first time, every call from the records with no key set: no Decisions call and no embedding was missing
+on any read, and nothing was paid. Every figure is a total; no question, answer or id of a never-read set was opened.
+
+**What was read.** Three engines, each on the three public gate sets (the engine alone) and on the judge half through
+the served entry, uploaded as the Sheets sidebar sends it. The reads share the graders, the loaders, the importer, the
+set files and the settings (their stamps differ in the engine alone), and the three engines read a number alike.
+
+| Side | Tree | Engine |
+|---|---|---|
+| base | this branch with the one change that can move an answer taken out: a listed candidate keyed by its rows as run, as on main (`engine/program/answer.py` `_listing`; scratch commit 714a68b8) | 5d9fdadafe40 |
+| branch | 36a83314 | 6f2449a145df |
+| candidate formula | this branch with `engine/data/mark.json` and its manifest line as `training/marks/promote.py` writes the candidate as last fitted on 2026-12-25 (58 facts, 1,435 decisions of 1,339 dev answers; the experiment's file sha256 f823efa2..., as promoted 7b470bb4...; scratch commit bf9936fe) | 7963987b553d |
+
+The base's answers are main's. On the 1,664 questions of the public sets it gives the pick, the mark's level, the
+list's length and the mark to three decimals of main's kept run `kl3-gate` on every question, and on the judge half the
+totals of main's kept read `kl3-judge` (220 first answers right, and each level's answers and how many are right). Its
+grades differ from that run's own by this branch's answer reader alone: WikiTableQuestions 802 -> 804 (three graded
+right, one wrong), DataBench 248 -> 252 (four graded right), HiTab 243 -> 242 (one graded wrong).
+
+**1. The branch against its base** (`regress/sets/gates/2026-12-26-mm-branch.json`).
+
+| Set | Questions | Answered | Right, base -> branch | Won | Lost | Unmarked and wrong |
+|---|---|---|---|---|---|---|
+| WikiTableQuestions (wtq-fresh3) | 1,000 | 1,000 | 804 -> 804 | 0 | 0 | 82 -> 82 |
+| DataBench (databench-unread) | 368 | 308 | 252 -> 252 | 0 | 0 | 38 -> 38 |
+| HiTab (hitab-judge) | 296 | 296 | 242 -> 242 | 0 | 0 | 21 -> 21 |
+| the judge half, served entry | 296 | 292 | 220 -> 220 | 0 | 0 | 25 -> 25 |
+| all | 1,960 | 1,896 | 1,518 -> 1,518 | 0 | 0 | 166 -> 166 (8.76% of the answered) |
+
+By the rule: **kept, no accuracy gain claimed**. On the public sets no pick, no list's length and no mark's level
+differs on any of the 1,664 questions; on the judge half one right answer's mark moves from very likely correct to
+likely correct, and no grade moves. The first engine judged against this base.
+
+**2. The candidate formula against the branch** (`regress/sets/gates/2026-12-26-mm-formula.json`).
+
+| Set | Right, branch -> candidate | Won | Lost | Unmarked and wrong | Answers unmarked | Unmarked by the candidate alone (wrong) |
+|---|---|---|---|---|---|---|
+| WikiTableQuestions | 804 -> 803 | 0 | 1 | 82 -> 76 | 829 -> 819 | 4 (1) |
+| DataBench | 252 -> 251 | 0 | 1 | 38 -> 37 | 279 -> 276 | 3 (2) |
+| HiTab | 242 -> 242 | 0 | 0 | 21 -> 23 | 248 -> 252 | 5 (2) |
+| the judge half, served entry | 220 -> 220 | 0 | 0 | 25 -> 26 | 236 -> 238 | 2 (1) |
+| all | 1,518 -> 1,516 | 0 | 2 | 166 -> 162 (8.76% -> 8.54% of 1,896 answered) | 1,592 -> 1,585 | 14 (6) |
+
+By the rule: **not kept**: it wins no first answer and loses two (sign test p 0.5). The first engine judged against
+this base. What it changes, in counts:
+
+- *Which answer is served.* The mark decides which list serves, so a formula moves picks: on the public sets nine
+  answers are another pick, five wrong before and after, two right before and after, and two right before and wrong
+  after. Those two are the losses: answers the branch serves unmarked and right, which the candidate serves as another
+  pick, warned or retried.
+- *The levels.* 269 of the 1,960 answers change level. Likely correct to very likely correct 110 (12 of them wrong);
+  very likely correct to likely correct 92 (4 wrong); likely correct to likely wrong 16 (9 right); likely wrong to
+  likely correct 14 (6 wrong); likely wrong to very likely wrong 14 (4 right); very likely wrong to likely wrong 18 (2
+  right); likely correct to very likely wrong 5 (none right). The answers it takes out of the unmarked ones are 21, 10
+  of them wrong by the branch's grades; those it adds are 14, 6 of them wrong.
+- *Retried at once.* 146 -> 147 answers (public sets 116 -> 128, the judge half 30 -> 19), right among them 18 -> 20.
+
+**3. What a level means on never-read questions**, right of answers. The 1,899 marked answers are the public sets'
+1,604 and the judge half's 295, three of which are answers with no rows.
+
+| Level | formula in place | candidate | dev under the formula in place (1,342 questions, the entry below) |
+|---|---|---|---|
+| very likely correct | 433 of 450 (96.2%) | 443 of 468 (94.7%) | 381 of 382 (99.7%) |
+| likely correct | 993 of 1,142 (87.0%) | 980 of 1,117 (87.7%) | 741 of 782 (94.8%) |
+| likely wrong | 74 of 161 (46.0%) | 73 of 167 (43.7%) | 52 of 104 (50.0%) |
+| very likely wrong, retried at once | 18 of 146 (12.3%) | 20 of 147 (13.6%) | 5 of 74 (6.8%) |
+| right but warned or retried | 92 | 93 | 57 |
+
+By the mark itself, on the public sets' 1,604 answers (the judge half's records keep the level, not the mark):
+
+| | formula in place | candidate |
+|---|---|---|
+| mean mark against the share right | 0.849 against 0.809 | 0.850 against 0.808 |
+| log loss; Brier score | 0.387; 0.1075 | 0.394; 0.1059 |
+| the chance a right answer's mark is above a wrong one's (AUC) | 0.826 | 0.825 |
+| marked 0.99 and over, right of answers | 181 of 191 (94.8%) | 338 of 360 (93.9%) |
+| 0.95 to 0.99 | 741 of 801 (92.5%) | 626 of 677 (92.5%) |
+| 0.90 to 0.95 | 174 of 203 (85.7%) | 138 of 165 (83.6%) |
+| 0.80 to 0.90 | 98 of 126 (77.8%) | 91 of 113 (80.5%) |
+| 0.69 to 0.80 | 32 of 49 (65.3%) | 25 of 39 (64.1%) |
+
+Two readings. The candidate tells a right answer from a wrong one no better than the formula in place on questions
+that did not choose it: the same AUC, a log loss a little worse, four fewer wrong answers unmarked for three fewer
+right ones, and eight more wrong answers at very likely correct. What it showed on dev, out of fold, was the later
+lists' marks nearer their share right, on 96 decisions; here it costs two first answers and shows nothing for them.
+And under either formula the mark says more than it knows off dev: an answer marked 0.95 or over is right 922 times of
+992 (92.9%) on these sets where dev's are right 884 of 895 (98.8%), and the AUC is 0.826 where dev's stock list reads
+0.932. The formula is fitted on dev's 1,342 questions alone.
+
+**How it was read, and what it does not show.**
+
+- *The calls.* Each read ran with no key and with transports that send nothing and count what the records lack: no
+  Decisions body and no embedding on any of the twelve reads, and each run's spend is $0.00. The judge half was read on
+  the live database, one read at a time; each read's lease was closed by the read itself.
+- *The answer after the owed retry is not measured here.* Since main's b35ef9a6 (2026-12-25) the retry names a sheet as
+  its tab does, and no retry of the judge half had been recorded after it: 49 of the 59 retries the base and the branch
+  owe or offer had no recorded answer (47 of 57 under the candidate), and none was asked. Each side reads 221 right
+  after the retry where main's read of 2026-12-24 held 241. The gate never decides on that figure.
+- *DataBench.* The 60 questions on workbooks over the upload limit are refused on every side, as in every gate.
+- *Looks.* The ledger (`regress/sets/gates/looks.jsonl`) counts one engine judged against each base. Plainly: three
+  engines read the never-read sets in this session, the base's being main's kept engine graded again.
+- *Main has moved.* The gates were read on the branch as it stands on 4b9d1ec5. Main's f535ea07 changes what a workbook
+  of several tabs is told and 281a52c0 keeps the references and a gate on it; the branch lands only merged with them,
+  and a keep of the references on the merged files needs the gate read on those files.
+- *The two scratch commits* are on no branch. The base is 36a83314 with one line of `_listing` back to
+  `answer_key(candidate.rows)`; the candidate formula is the experiment's fit (`python -m training.marks.fit
+  --reference` the branch's dev replay; the fit is deterministic) written by `promote.py` into a copy of the data
+  folder. The runs' per-question records are on this machine (`regress/results/public/mm-base`, `mm-branch`,
+  `mm-formula`, and the three reads under `regress/results/frozen/`); the repository holds the two gate records and
+  the three reports of the judge half, totals only.
+
 ## Dev's public keys against their tables: of 42 answers served unmarked and graded wrong, 14 are the table's own answer, and the one wrong answer at "very likely correct" is right; no grader changes (2026-12-26)
 
 Branch `claude/mark-and-measurement-45c87b`, on a43b4694; no grader and no engine file changed, nothing promoted,

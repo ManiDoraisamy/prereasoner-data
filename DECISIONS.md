@@ -26,7 +26,9 @@ don't have to reverse-engineer the reasoning.
   so no answer's mark moves until a formula that names it is promoted (the owner's word). What the candidate's figures
   rest on: the fact was chosen among six on the same 1,342 dev answers it is then scored on. The folds keep a workbook
   out of its own fit, not out of the choice of the fact or of the unit it is fitted at, and the difference it shows is
-  3 wrong of 12 unmarked later-list answers against 6 of 18. It has been judged on no set that did not choose it.
+  3 wrong of 12 unmarked later-list answers against 6 of 18. Judged on the never-read sets on the owner's word
+  (2026-12-26, "Both gates"), the candidate won no first answer, lost two and took four wrong answers of 166 out of
+  the unmarked ones: not kept by the rule, and not promoted (`spider/results/RESULTS.md`, that date).
 - **A change that adds answers refits the mark in the same change.** A dev run that gives answers unmarked that its
   reference did not is kept only under a formula fitted on that run's decisions, named by their hash
   (`decisions_hash`, the formula's `fitted_on`; `refit_owed`). The hash does not depend on the formula's own marks.
@@ -74,11 +76,7 @@ Measured in that file's entry on the answer reader, of the same date (the one ab
 `answer_cell` and `answer_cells` and `eval_sets.databench_answer` are gone with it: a grader asks `answer_choices` or
 `answer_readings`, and DataBench's is `databench_answers`.
 
-**Not decided here, the owner's.** Whether the candidate formula is promoted, and whether it is first judged on the
-never-read sets (a gate run of this branch reads the formula in place and says nothing of the candidate; judging it is a
-second read of the same recorded calls under the candidate's data folder, totals only; the formula is part of the
-engine's hash, so that read is another engine to the gate's ledger, a second look at the never-read sets against one
-base, or the first against this branch once it is the base); where "likely correct" begins (the fit holds the
+**Not decided here, the owner's.** Where "likely correct" begins (the fit holds the
 references' count of each mark, and reports what other cuts come to); whether the added answers' own rate should decide
 a gate; the exact-decimal arithmetic for the candidates, which would change the choice's request bodies and needs
 every choice call asked again; and which comparison grades DataBench outside its test split. Dev, the training
