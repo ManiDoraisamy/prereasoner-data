@@ -8,7 +8,7 @@ import json
 import pathlib
 import sys
 
-sys.path.insert(0, r"C:\work\prereasoner-data")
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[5]))     # the repository root
 from regress import eval_sets  # noqa: E402  (light: no engine import at module level)
 
 ROOT = pathlib.Path(__file__).resolve().parents[5] / "regress" / "sets" / "public" / "records"

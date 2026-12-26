@@ -1045,6 +1045,24 @@ def test_a_command_a_review_gives_finds_the_repository():
     assert commands, "no review's README gives a command of this form"
 
 
+def test_a_review_script_puts_no_other_checkout_on_its_path():
+    """A path written out in a review's script is one machine's. Four scripts of the review of 2026-12-08 put
+    ``C:\\work\\prereasoner-data`` on their path: in a worktree they read that tree's records with the main checkout's
+    loaders and graders, and on a clone they found no repository at all. A script names what it puts on ``sys.path``
+    from where it stands, never as a written path."""
+    reviews = public.eval_sets.SETS / "reviews"
+    root = public.eval_sets.REPO
+    scripts = sorted(reviews.glob("*/scripts/*.py"))
+    assert scripts, "no review holds a script"
+    for script in scripts:
+        for node in ast.walk(ast.parse(script.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Call) and ast.unparse(node.func) in ("sys.path.insert", "sys.path.append"):
+                written = [argument.value for argument in node.args
+                           if isinstance(argument, ast.Constant) and isinstance(argument.value, str)]
+                assert not written, \
+                    f"{script.relative_to(root).as_posix()} puts the written path {written[0]} on its path at line {node.lineno}"
+
+
 TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_two_processes_of_one_pid_keep_their_own_spend, test_a_kept_reference_names_what_it_was_kept_on_and_its_gate,
          test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins, test_unmarked_wrong_answers_are_weighed_as_a_share_of_the_answered, test_an_error_is_no_answer_the_rate_can_weigh,
          test_a_level_change_is_kept_without_claiming_a_gain, test_an_accuracy_gain_needs_the_sign_test, test_a_set_not_read_whole_keeps_nothing,
@@ -1062,7 +1080,7 @@ TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_two_pro
          test_a_runs_stamp_is_kept_with_its_records, test_one_reader_says_which_cells_of_a_result_are_its_answer,
          test_the_graders_read_the_answer_through_the_one_reader, test_a_number_is_what_the_sheets_reader_reads,
          test_tied_lines_share_a_figure, test_a_published_grader_stays_the_measure,
-         test_a_command_a_review_gives_finds_the_repository]
+         test_a_command_a_review_gives_finds_the_repository, test_a_review_script_puts_no_other_checkout_on_its_path]
 
 
 
