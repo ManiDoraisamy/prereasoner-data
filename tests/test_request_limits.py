@@ -1,12 +1,14 @@
 """Hermetic security and resource-bound tests."""
 from __future__ import annotations
 
+import json
 from io import BytesIO
 from unittest.mock import patch
 
 from engine import config
 from engine.request_budget import BudgetPolicy, PostgresRequestBudget
 from engine.request_limits import (
+    MAX_JSON_DEPTH,
     JSONBodyError,
     RequestGate,
     SlidingWindowLimiter,
@@ -178,7 +180,8 @@ def test_a_turn_names_its_conversation_and_its_key_and_keeps_only_its_bounded_fi
                 {**turn, "reply": 3}, {**turn, "analysis": {"slug": "x"}}, {**turn, "analysis": {**analysis, "revision": 0}},
                 {**turn, "check": ["level"]}, {"id": cid, "key": key, "retry": "yes"},
                 {"id": cid, "key": key, "retry": {"calls": [{}] * 21}}, {**turn, "calls": [{}] * 21}, {**turn, "calls": ["j0"]},
-                {**turn, "calls": [{"read_as": 3}]}, {"key": key, "status": "chat", "question": "x"}):
+                {**turn, "calls": [{"read_as": 3}]}, {"key": key, "status": "chat", "question": "x"},
+                {**turn, "question": "a\x00b"}, {**turn, "reply": "a\ud83d"}, {"id": cid, "key": key, "retry": {"reply": "a\x00b"}}):
         _refused(validate_turn_record, bad)
     assert _refused(validate_turn_record, {**turn, "reply": "x" * 100_001}).status_code == 413
     assert _refused(validate_turn_record, {**turn, "check": {"reason": "x" * 70_000}}).status_code == 413
@@ -1002,12 +1005,19 @@ def test_json_body_guard_rejects_bad_lengths_payloads_and_shapes():
         except JSONBodyError as exc:
             assert exc.status_code == status
     assert read_json_object(BytesIO(b'{"ok":true}'), "11", 20) == {"ok": True}
-    for raw in (b"[1]", b"{bad"):
+    def nested(depth):
+        return b'{"a":' * (depth - 1) + b"[]" + b"}" * (depth - 1)
+
+    # The last three raised past the reader and answered 500 on every route of both services (2026-12-26): a number of
+    # more digits than Python reads, and nesting past its stack, at a depth that differed by version and by handler.
+    for raw in (b"[1]", b"{bad", b'{"a":' + b"9" * 5000 + b"}", nested(100_000), nested(MAX_JSON_DEPTH + 1)):
         try:
-            read_json_object(BytesIO(raw), str(len(raw)), 20)
+            read_json_object(BytesIO(raw), str(len(raw)), 1_000_000)
             raise AssertionError
         except JSONBodyError as exc:
             assert exc.status_code == 400
+    deepest = nested(MAX_JSON_DEPTH)
+    assert read_json_object(BytesIO(deepest), str(len(deepest)), 1_000_000) == json.loads(deepest)
 
 
 def test_shared_request_gate_releases_capacity_and_limits_rate():

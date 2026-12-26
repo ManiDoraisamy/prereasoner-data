@@ -14,6 +14,7 @@ from datetime import datetime, timedelta, timezone
 from engine import config
 from engine.conversations import NotOwned, QuotaExceeded, _turn_rows, source_snapshot_hash
 from engine.pg import _pg
+from engine.request_validation import stored_json
 
 
 _SPREADSHEET_ID_RE = re.compile(r"^[A-Za-z0-9_-]{10,256}$")
@@ -37,7 +38,7 @@ def _expiry(now=None):
 def _state_payload(state):
     if not isinstance(state, dict):
         raise ValueError("sidebar state must be an object")
-    encoded = json.dumps(state, ensure_ascii=False, separators=(",", ":"))
+    encoded = stored_json(state, "the sidebar's chat")
     size = len(encoded.encode("utf-8"))
     if size > MAX_SIDEBAR_STATE_BYTES:
         raise QuotaExceeded("sidebar state is too large")

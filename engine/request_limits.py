@@ -86,10 +86,25 @@ def _gunzipped(stream, length: int, expanded_bytes: int) -> bytes:
     return bytes(out)
 
 
+MAX_JSON_DEPTH = 100           # objects and lists inside one another; none of 426 saved chats nests past 8 (2026-12-26)
+
+
+def _nested_past(value, depth: int) -> bool:
+    """Whether ``value`` holds objects and lists nested deeper than ``depth``, itself the first."""
+    level = [value]
+    for _ in range(depth):
+        level = [inner for outer in level for inner in (outer.values() if isinstance(outer, dict) else outer)
+                 if isinstance(inner, (dict, list))]
+        if not level:
+            return False
+    return True
+
+
 def read_json_object(stream, content_length: str | None, max_bytes: int, *, encoding: str = "",
                      expanded_bytes: int | None = None) -> dict:
     """Read one bounded JSON object, rejecting malformed JSON and top-level arrays. ``max_bytes`` bounds the body as it
-    travels; a gzip body (``encoding``, body_encoding) is expanded no further than ``expanded_bytes``."""
+    travels; a gzip body (``encoding``, body_encoding) is expanded no further than ``expanded_bytes``. A body nested past
+    MAX_JSON_DEPTH is refused here: past Python's stack it raised in the reader, or in the handler that wrote it again."""
     length = parse_content_length(content_length, max_bytes)
     if encoding == "gzip":
         if not length or expanded_bytes is None:
@@ -99,10 +114,12 @@ def read_json_object(stream, content_length: str | None, max_bytes: int, *, enco
         raw = stream.read(length) if length else b"{}"
     try:
         value = json.loads(raw)
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+    except (ValueError, RecursionError) as exc:        # no JSON, no text, a number of more digits than Python reads
         raise JSONBodyError("invalid JSON payload") from exc
     if not isinstance(value, dict):
         raise JSONBodyError("request must be a JSON object")
+    if _nested_past(value, MAX_JSON_DEPTH):
+        raise JSONBodyError("request is nested too deeply")
     return value
 
 

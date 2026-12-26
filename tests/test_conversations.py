@@ -682,6 +682,88 @@ def test_the_sync_endpoint_answers_409_with_the_stored_hash_when_the_base_moved(
     assert lone[0] == 400 and "base_hash" in lone[1]["error"], lone
 
 
+def test_a_body_of_the_wrong_shape_is_refused_and_touches_no_chat():
+    """POST /api/conversation/state and /delete each answered 500 with a TypeError (2026-12-26, 09:59Z), which only an
+    ``id`` that is no text raises there, in the store's check of its form. An upload's ``id`` and the admin page's were
+    read the same way. What PostgreSQL keeps in no ``jsonb`` column (NaN, an infinity, a NUL, half of a surrogate pair)
+    raised in the store of a chat, a turn and a sidebar, and a question or a sheet that held one raised on its way
+    there. Each is refused (400). Text that names no chat of the caller's is the 404 it was, on which the web page
+    starts a new chat, and an upload that names none starts one."""
+    import contextlib
+    import io
+    import urllib.error
+    import urllib.request
+    from http.server import ThreadingHTTPServer
+
+    from engine import server
+
+    store, said = _Store(), io.StringIO()
+    mine, theirs, sheets = "c_" + "a" * 32, "c_" + "b" * 32, [{"name": "orders", "data": "id,amount\n1,5\n"}]
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.H)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+
+    def post(route, **body):
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{httpd.server_port}{route}", data=json.dumps(body).encode(), method="POST",
+            headers={"Authorization": "Bearer ana", "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                return response.status, json.loads(response.read())
+        except urllib.error.HTTPError as error:
+            return error.code, json.loads(error.read())
+
+    def chats():
+        return dict(store.rows("SELECT conversation_id, state FROM conversation"))
+
+    def unreached():
+        raise AssertionError("no id of the wrong shape reaches this store")
+
+    state, delete, sync = (f"/api/conversation/{name}" for name in ("state", "delete", "sync"))
+    try:
+        with contextlib.redirect_stdout(said), \
+                patch.object(server, "_verify_principal", lambda token: (token, token)), \
+                patch.object(server.admin, "verify_admin", lambda token: token), \
+                patch.object(server.admin, "_pg", unreached), patch("engine.sheet_sessions._pg", unreached), \
+                patch.object(server, "MODEL", None), patch.object(conversations, "_pg", store.connect):
+            for cid, owner in ((mine, "ana"), (theirs, "ben")):
+                conversations.resolve_conversation(owner, None, "total", sheets, minted_id=cid)
+            assert post(state, id=mine, state={"turns": ["\\u0000"]}) == (200, {"saved": mine, "stale": False})
+            held = chats()
+            assert held == {mine: {"turns": ["\\u0000"]}, theirs: None}, "text that spells a NUL is text"
+
+            for wrong in (5, 0, 1.5, True, False, [], ["x"], [mine], {}, {"id": mine}):
+                for route, body in ((state, {"state": {}}), (delete, {}), (sync, {"tables": sheets}),
+                                    ("/api/admin/delete", {"target": "conversation"}), ("/api/admin/delete", {"target": "user"})):
+                    assert post(route, id=wrong, **body) == (400, {"error": "id must be text"}), (route, wrong)
+            for unkept in (float("nan"), float("inf"), "a\x00b", "a\ud83d"):
+                turn = {"id": mine, "key": "k" * 16}
+                for route, body in ((state, {"id": mine, "state": {"turns": [unkept]}}),
+                                    ("/api/conversation/turn", {**turn, "question": "q", "status": "answered", "check": {"reason": unkept}}),
+                                    ("/api/conversation/turn", {**turn, "retry": {"check": {"reason": unkept}}}),
+                                    ("/api/spreadsheet/conversation/state",
+                                     {"spreadsheet_id": "sheet_0123456789", "conversation_id": mine, "state": {"turns": [unkept]}})):
+                    status, answer = post(route, **body)
+                    assert status == 400 and "cannot be stored" in answer["error"], (route, unkept, status, answer)
+            for unkept in ("a\x00b", "a\ud83d"):
+                for body in ({"question": unkept, "tables": sheets}, {"question": "total", "tables": sheets, "active_sheet": unkept},
+                             {"question": "total", "tables": [{"name": "orders", "data": f"id,note\n1,{unkept}\n"}]}):
+                    for asked in ({}, {"jobId": "job-0123456789"}):
+                        status, answer = post("/api/knowledge", **body, **asked)
+                        assert status == 400 and "cannot be stored" in answer["error"], (body, asked, status, answer)
+            assert chats() == held
+
+            for unnamed in ({}, {"id": None}, {"id": ""}, {"id": "x"}, {"id": mine + "\n"}, {"id": theirs}):
+                for route in (state, delete):
+                    assert post(route, state={}, **unnamed) == (404, {"error": "conversation not found"}), (route, unnamed)
+            assert [post(sync, tables=sheets, id=cid)[0] for cid in ("x", theirs)] == [404, 404] and chats() == held
+            assert post("/api/admin/delete", target="conversation", id="x") == (400, {"error": "invalid conversation id"})
+            begun = [post(sync, tables=sheets, **unnamed)[1]["conversation_id"] for unnamed in ({}, {"id": None}, {"id": ""})]
+            assert len({mine, theirs, *begun}) == 5 and chats() == {**held, **dict.fromkeys(begun)}
+    finally:
+        httpd.shutdown()
+    assert "failed" not in said.getvalue(), said.getvalue()
+
+
 def test_a_gzip_sheets_upload_is_stored_as_its_plain_twin_and_one_past_its_bounds_is_refused_before_the_store():
     """Section 25, K4 (2026-12-20): POST /api/conversation/sync takes the sheets gzip-compressed (the clients' syncBody)
     and stores what the plain body stores, and answers with the stored name of each sheet, in the order sent: the page
@@ -903,7 +985,7 @@ class _Store:
     TABLES = """
         CREATE TABLE user_profile (user_id text PRIMARY KEY, last_seen timestamptz);
         CREATE TABLE auth_principal (firebase_uid text PRIMARY KEY, principal_id text NOT NULL UNIQUE);
-        CREATE TABLE conversation (conversation_id text PRIMARY KEY, initial_prompt text, tables jsonb, source_hash text,
+        CREATE TABLE conversation (conversation_id text PRIMARY KEY, initial_prompt text, tables jsonb, state jsonb, source_hash text,
           dataset_version bigint NOT NULL DEFAULT 1, source_bytes bigint NOT NULL DEFAULT 0,
           state_bytes bigint NOT NULL DEFAULT 0, last_active_at timestamptz, expires_at timestamptz);
         CREATE TABLE user_conversation (user_id text, conversation_id text, PRIMARY KEY (user_id, conversation_id));
@@ -2454,6 +2536,7 @@ TESTS = [
     test_source_sync_keeps_the_answer_but_marks_changed_data_stale,
     test_a_sync_edited_from_sheets_the_store_no_longer_holds_stores_nothing,
     test_the_sync_endpoint_answers_409_with_the_stored_hash_when_the_base_moved,
+    test_a_body_of_the_wrong_shape_is_refused_and_touches_no_chat,
     test_a_gzip_sheets_upload_is_stored_as_its_plain_twin_and_one_past_its_bounds_is_refused_before_the_store,
     test_an_unchanged_source_is_not_stored_again,
     test_a_question_names_its_stored_sheets_by_hash,

@@ -427,6 +427,11 @@ display name never reaches SQL directly: `engine.request_validation.canonical_ta
 extensions, normalizes to ASCII, reserves space for runtime bridge suffixes, and hashes overlong names. The engine
 revalidates orchestrator calls at its own trust boundary.
 
+Both services read a request's body through `engine/request_limits.py` `read_json_object`: one JSON object, nested no
+deeper than `MAX_JSON_DEPTH`. What a chat, a turn, a sidebar or an upload keeps as JSON is encoded by
+`request_validation.stored_json`, and a question and its sheets pass it: a NaN, an infinity, a NUL or half of a surrogate
+pair, which PostgreSQL keeps in no `jsonb` column, is the request's error (400), not the store's.
+
 Provenance has two inputs. Source records describe uploaded tables, selected private references, and activated
 publisher snapshots. Computation records come from the selected typed AST and name each output expression,
 operator, and qualified operand. Intermediate view records propagate those origins through the emitted operation

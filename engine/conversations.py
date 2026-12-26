@@ -40,6 +40,7 @@ from engine.analysis import (
 )
 from engine.numeric import wire_value, json_dumps
 from engine.pg import _pg
+from engine.request_validation import stored_json
 
 # conversation_id is also a Postgres schema name — keep it a safe, fixed-shape identifier.
 _ID_RE = re.compile(r"^c_[0-9a-f]{32}$")
@@ -116,8 +117,8 @@ def _store_tables(sheets):
     return out
 
 
-def _encoded_size(value) -> int:
-    return len(json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+def _encoded_size(stored_tables) -> int:
+    return len(stored_json(stored_tables, "an uploaded sheet").encode("utf-8"))
 
 
 def source_snapshot_hash(sheets) -> str:
@@ -1087,7 +1088,7 @@ def save_state(user_id, conversation_id, state):
                 stored_state.pop("sourceHash", None)
             # Match the browser's TextEncoder(JSON.stringify(...)) quota calculation:
             # compact UTF-8 JSON, without Python's default ASCII expansion or spaces.
-            encoded = json.dumps(stored_state, ensure_ascii=False, separators=(",", ":"))
+            encoded = stored_json(stored_state, "the chat")
             state_bytes = len(encoded.encode("utf-8"))
             if state_bytes > MAX_STATE_BYTES:
                 raise QuotaExceeded("conversation state is too large")

@@ -302,6 +302,32 @@ def _optional_id(req: dict, name: str, *, conversation: bool = False) -> str | N
     return value
 
 
+def validate_id(req: dict) -> str:
+    """The ``id`` a request names, "" where it names none. Text that is no conversation of the caller's is the store's to
+    refuse (NotOwned, 404). A number, true, a list or an object raised TypeError in the store's check of the id's form:
+    a request to save a chat and one to delete a chat answered 500 (2026-12-26)."""
+    value = req.get("id")
+    if value is None:
+        return ""
+    if not isinstance(value, str):
+        raise RequestValidationError("id must be text")
+    return value
+
+
+def stored_json(value, what: str) -> str:
+    """``value`` as the compact JSON text a jsonb column keeps. PostgreSQL keeps no NaN or infinity, no NUL and no half of
+    a surrogate pair: ``what`` holds one is the request's error, not the store's."""
+    try:
+        encoded = json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+        encoded.encode("utf-8")
+        kept = "\\u0000" not in encoded.replace("\\\\", "")       # the escape of a NUL, not text that spells one
+    except ValueError:
+        kept = False
+    if not kept:
+        raise RequestValidationError(f"{what} holds a character or a number that cannot be stored")
+    return encoded
+
+
 def validate_tables(value, *, allow_single: bool = False) -> list[dict]:
     """Validate table objects and give each its identifier (canonical_table_names) as ``name`` beside the name the
     person gave it (``display_name``): the engine reads tables by the first and an answer calls them by the second. A
@@ -491,6 +517,7 @@ def validate_reason_request(req: object) -> dict:
     """Validate the authenticated /api/reason and /api/knowledge body."""
     if not isinstance(req, dict):
         raise RequestValidationError("request must be a JSON object")
+    stored_json(req, "the question or one of its sheets")    # the conversation keeps both
     normalized = dict(req)
     normalized["question"] = validate_question(req.get("question"))
     normalized["tables"] = validate_tables(req.get("tables"), allow_single=True)
@@ -637,8 +664,7 @@ def _turn_mark(value) -> dict | None:
         return None
     if not isinstance(value, dict):
         raise RequestValidationError("turn check is invalid")
-    if len(json.dumps(value, ensure_ascii=False, separators=(",", ":"), default=str).encode("utf-8")) \
-            > MAX_TURN_OBJECT_BYTES:
+    if len(stored_json(value, "a turn's check").encode("utf-8")) > MAX_TURN_OBJECT_BYTES:
         raise RequestValidationError("turn check is too large", 413)
     return value
 
@@ -681,6 +707,7 @@ def validate_turn_record(req: object):
         version = _turn_version(retry.get("dataset_version"))
         if version is not None:                     # kept retries from before it was carried compare equal still
             outcome["dataset_version"] = version
+        stored_json(outcome, "a turn's retry")
         return conversation_id, key, None, outcome
     status = req.get("status")
     if status not in TURN_STATUSES:
@@ -689,6 +716,7 @@ def validate_turn_record(req: object):
             "reply": _turn_reply(req.get("reply")), "analysis": _turn_analysis(req.get("analysis")),
             "check": _turn_mark(req.get("check")), "calls": _turn_calls(req.get("calls")),
             "dataset_version": _turn_version(req.get("dataset_version"))}
+    stored_json(turn, "a turn")
     return conversation_id, key, turn, None
 
 
