@@ -1,0 +1,148 @@
+{
+ "calls_batch": "2026-12-26-dates-judge-freshjudge-39536",
+ "commit": "a7810038b6a94abc2d3e566ed41d7fb0866d5377",
+ "date": "2026-12-26",
+ "dirty": true,
+ "engine_hash": "59ed6ec8a4eea4fa2baf8c2dc0e91b57d09b395e0eaf45dfeb2730e814c95e6c",
+ "errors": 0,
+ "missing": 0,
+ "outside": 0,
+ "questions": 296,
+ "repeated": 0,
+ "retry_tokens_sent": [
+  0,
+  0
+ ],
+ "seconds": 2273.6,
+ "set": "fresh_judge",
+ "tag": "dates-judge",
+ "totals": {
+  "clicked_right": 251,
+  "domain": {
+   "health": {
+    "n": 68,
+    "right": 64
+   },
+   "other": {
+    "n": 228,
+    "right": 173
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 291,
+    "right": 237
+   },
+   "asked": {
+    "n": 4,
+    "right": 0
+   },
+   "error": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "final_right": 237,
+  "first": {
+   "answer": {
+    "n": 292,
+    "right": 219
+   },
+   "asked": {
+    "n": 1,
+    "right": 0
+   },
+   "error": {
+    "n": 3,
+    "right": 0
+   }
+  },
+  "first_right": 219,
+  "form": {
+   "average": {
+    "n": 54,
+    "right": 44
+   },
+   "comparison": {
+    "n": 28,
+    "right": 22
+   },
+   "date_period": {
+    "n": 13,
+    "right": 12
+   },
+   "filtered_count": {
+    "n": 49,
+    "right": 36
+   },
+   "filtered_sum": {
+    "n": 90,
+    "right": 69
+   },
+   "group_by": {
+    "n": 6,
+    "right": 6
+   },
+   "lookup": {
+    "n": 1,
+    "right": 1
+   },
+   "top_n": {
+    "n": 32,
+    "right": 28
+   },
+   "yes_no": {
+    "n": 23,
+    "right": 19
+   }
+  },
+  "level": {
+   "None": {
+    "n": 1,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 135,
+    "right": 109
+   },
+   "likely_wrong": {
+    "n": 30,
+    "right": 5
+   },
+   "very_likely_correct": {
+    "n": 102,
+    "right": 102
+   },
+   "very_likely_wrong": {
+    "n": 28,
+    "right": 3
+   }
+  },
+  "n": 296,
+  "retried": {
+   "False": {
+    "n": 268,
+    "right": 216
+   },
+   "True": {
+    "n": 28,
+    "right": 21
+   }
+  },
+  "route": {
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 295,
+    "right": 219
+   },
+   "engine - clarify (the named measure is not numeric)": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "why": {
+   "no rows": 3
+  }
+ },
+ "upload": "sidebar",
+ "whole": true
+}

@@ -2615,6 +2615,21 @@ def test_plan_rejects_an_ambiguous_combined_relationship():
         assert "exactly one relationship" in str(exc)
 
 
+def assert_one_query(result, connection):
+    """The run's program as one query (GeneratedSQL.query), asked alone with none of its stages made before it, gives
+    its output's rows, and defines every stage it names."""
+    from engine.deterministic.runtime import _number, execute_sql
+
+    program = result.emission.sql
+    output, query = program.manifest["output"], program.query
+    numeric = set(program.manifest["view_numbers"].get(output, ()))
+    rows = tuple({column: _number(value) if column in numeric else value for column, value in row._mapping.items()}
+                 for row in connection.exec_driver_sql(query))
+    assert rows == execute_sql(program, connection), query
+    named = [name for name in program.manifest["views"] if name != output and f'"{name}"' in query]
+    assert all(f'"{name}" AS (\n' in query for name in named), query
+
+
 def _execute_fixture(plan, statements, mode="verify", estimated_rows=3):
     engine = _sqlite_engine()
     try:
@@ -2623,11 +2638,13 @@ def _execute_fixture(plan, statements, mode="verify", estimated_rows=3):
             connection.exec_driver_sql("ATTACH DATABASE ':memory:' AS knowledgebase")
             for statement in statements:
                 connection.exec_driver_sql(statement)
-            return DeterministicAnalysis(plan, conversation_schema="conversation").run(
+            result = DeterministicAnalysis(plan, conversation_schema="conversation").run(
                 connection,
                 mode=mode,
                 estimated_rows=estimated_rows,
             )
+            assert_one_query(result, connection)
+            return result
     finally:
         engine.dispose()
 

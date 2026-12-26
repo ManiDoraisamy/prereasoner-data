@@ -42,7 +42,12 @@ YEARS_FROM = re.compile(r"(?<![\w.,/:-])((?:1\d|20)\d0)['’]?(?=[^\W\d_])")
 # year's name ("2025-2026"), read as before. Until 2026-12-04 the run's first year alone was read, as an amount, and
 # the reading held every year from it on ("average spending 2015-2019": fresh dev, three questions of 507).
 _YEAR_RUN = re.compile(r"(?<![\w/:.,-])((?:19|20)\d{2})\s?-\s?((?:19|20)\d{2})(?![\w/:-]|[.,]\d)")
-_DATE_FORMS = re.compile(r"(?<![\w/.-])(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2})|\d{4}[-/]\d{1,2}|\d{1,2}/\d{4})(?![\w/.-])")
+# A date the question writes in digits. A full stop after it is the sentence's where nothing goes on from it ("Today is
+# Saturday, 2026-12-26."), as after a year (_YEAR); a version's or a longer number's has a digit behind it ("1.2.20.5").
+# Until 2026-12-26 a full stop left the whole date unread, its year taken for the amount 2026: a question that ends by
+# saying what day it is asked on named no day, so "last month" could only be read as that month of every year.
+_DATE_FORMS = re.compile(r"(?<![\w/.-])(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2})|\d{4}[-/]\d{1,2}|\d{1,2}/\d{4})(?![\w/-]|\.\w)")
+WRITTEN_YEAR = 0.9     # the score of a year the question writes in digits
 # A number the question writes in digits. A comma is the number's only with a digit after it ("1,000"); one the sentence
 # puts after a number ("grades 6 through 8, what ...") is no part of it: until 2026-12-13 "8," read as no number at all.
 _NUMBER = re.compile(r"(?<![\w/.-])[$€£¥]?\d(?:\d|,(?=\d))*(?:\.\d+)?\s*%?")
@@ -93,10 +98,28 @@ def _periods(low: str, out: dict[str, float]) -> None:
         if period is not None and period.start is not None:
             _span_score(period, out, 1.0)
     for match in (*_YEAR.finditer(low), *YEARS_FROM.finditer(low)):
-        out.setdefault(coordinate(SLOT_PERIOD, match.group(1)), 0.9)
+        out.setdefault(coordinate(SLOT_PERIOD, match.group(1)), WRITTEN_YEAR)
     for match in _year_runs(low):
         for year in match.groups():
-            out.setdefault(coordinate(SLOT_PERIOD, year), 0.9)
+            out.setdefault(coordinate(SLOT_PERIOD, year), WRITTEN_YEAR)
+
+
+def written_days(question: str) -> list[tuple[str, int, int]]:
+    """The days the question writes in digits, in its order: (the ISO day, where its characters begin, where they end)."""
+    out = []
+    for match in _DATE_FORMS.finditer(question):
+        period = parse_period(match.group(0))
+        if period is not None and period.kind == P_DAY and period.start is not None:
+            out.append((period.start, match.start(), match.end()))
+    return out
+
+
+def without_day(question: str, day: str) -> str:
+    """The question without the digits that say it is asked on ``day`` (engine/program/closed.py asked_on): what is left
+    is what it says of its rows. A question that writes the day twice says it of its rows too ("the orders of
+    2026-12-26. Today is Saturday, 2026-12-26."), so one writing alone, the last, is taken out."""
+    at = next(((start, end) for written, start, end in reversed(written_days(question)) if written == day), None)
+    return question if at is None else question[:at[0]] + question[at[1]:]
 
 
 def _year_runs(low: str) -> list:
@@ -361,4 +384,4 @@ def read_question(question: str, catalog: Catalog, decoder: Decoder, late: bool 
     return Reading(out)
 
 
-__all__ = ["read_question", "restated"]
+__all__ = ["WRITTEN_YEAR", "read_question", "restated", "without_day", "written_days"]

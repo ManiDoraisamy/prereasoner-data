@@ -385,8 +385,10 @@ In a plain replay, `n` includes attempts, `measured` excludes missing responses 
 and losses. A genuine answer marked very likely wrong still counts as `asked`. A missing call
 has no answer label. An incomplete run fails parity and cannot replace a reference.
 
-The five development sets contain 1,476 questions. Another 91 exercise the demos. The `tabs` set (134 questions,
-`regress/tab_cases.py`) asks each question with one tab of several open, as the Sheets sidebar does, in every run.
+The six development sets contain 1,757 questions. Another 91 exercise the demos. The `tabs` set (134 questions,
+`regress/tab_cases.py`) asks each question with one tab of several open, as the Sheets sidebar does, in every run. The
+`dated` set (281, `regress/dated_cases.py`) asks questions that say what day they are asked on ("last month? Today is
+Saturday, 2026-12-26."), as a caller of the API ends them.
 Use separate processes for the following commands. Each run compares against the last committed
 reference. A changed answer, missing call and infrastructure error have different meanings.
 Only report parity when all three counts are zero.
@@ -396,6 +398,7 @@ python -m regress.run_dev_decisions --sets wtq --tag parity_wtq
 python -m regress.run_dev_decisions --sets messy,freshdev --tag parity_mf
 python -m regress.run_dev_decisions --sets databench --tag parity_fd
 python -m regress.run_dev_decisions --sets tabs --tag parity_tabs
+python -m regress.run_dev_decisions --sets dated --tag parity_dated
 python -m regress.run_dev_decisions --sets demo --demo-maps --tag parity_demo
 ```
 

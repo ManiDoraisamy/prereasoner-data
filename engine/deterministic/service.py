@@ -777,12 +777,7 @@ class ExecutionResult:
         kept_whole = []     # each filter of a condition the person stated that kept every line it read: no sheet
         shown_as: dict[str, dict[str, str]] = {}     # each stage's column -> the header its sheet shows it under
         badges: dict[str, dict] = {}       # a column a stage computed -> its badge, which later stages carry
-        for step, statement, rows in zip(
-            self.emission.python.manifest["views"],
-            self.emission.sql.statements,
-            self.view_rows,
-            strict=True,
-        ):
+        for (step, sql), rows in zip(self.emission.sql.selects.items(), self.view_rows, strict=True):
             carried, formulas = self.carried.get(step, {}), self.formulas.get(step, {})
             stored, columns = _sheet_columns(self.emission.python.manifest["view_columns"][step], self.names, carried, formulas)
             headers = [column if column in (stored or {}) or self.names is None else
@@ -800,7 +795,6 @@ class ExecutionResult:
             if spelled and self.names is not None:
                 rows = [{column: self.names.value(*spelled[column], row.get(column)) if column in spelled
                          else row.get(column) for column in columns} for row in rows]
-            sql = statement.split(" AS ", 1)[1]
             suffix = self.emission.python.manifest["view_logical_names"][step]
             section_id = self.emission.python.manifest["view_sections"][step]
             section = sections.get(section_id, {})

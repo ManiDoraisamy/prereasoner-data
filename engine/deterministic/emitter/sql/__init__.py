@@ -95,10 +95,33 @@ class GeneratedSQL:
     def source_sha256(self) -> str:
         return hashlib.sha256(self.source.encode("utf-8")).hexdigest()
 
+    @property
+    def selects(self) -> dict[str, str]:
+        """Each stage's own SELECT, by its name, in the stages' order."""
+        return {str(name): statement.split(" AS ", 1)[1] for name, statement in zip(self.manifest["views"], self.statements, strict=True)}
+
+    @property
+    def query(self) -> str:
+        """The program as one query: its output's SELECT, with every stage it reads, in their order, as one WITH query.
+        A stage no sheet shows is among them (engine/deterministic/service.py ``unshown``): a total reads the filter
+        that kept every line, an extreme the ranking its answer repeats, and a query built from the shown steps named
+        them and never defined them."""
+        selects, inputs = self.selects, self.manifest["view_inputs"]
+        output = str(self.manifest["output"])
+        read, reading = set(), [output]
+        while reading:
+            for name in inputs[reading.pop()]:
+                if name in selects and name not in read:
+                    read.add(name)
+                    reading.append(name)
+        steps = ",\n".join(f"{_q(name)} AS (\n  {select}\n)" for name, select in selects.items() if name in read)
+        return f"WITH {steps}\n{selects[output]}" if steps else selects[output]
+
     def record(self) -> dict[str, object]:
         return {
             "source": self.source,
             "source_sha256": self.source_sha256,
+            "query": self.query,
             "manifest": dict(self.manifest),
         }
 

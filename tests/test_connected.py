@@ -21,6 +21,7 @@ from engine.program.connected import ARROW, LINK_MIN_CELLS, Link, Upload, conver
 from engine.program.store import RequestTables, sql_table, text_column
 from engine.tables import TableQuery, normalize_tables
 from tests.test_answer import FakeTransport, _option, _use_fake_reader, _with_transport
+from tests.test_deterministic_emitters import assert_one_query
 
 ORDERS = {"name": "orders", "columns": ["Customer", "City", "Amount", "Currency"],
           "rows": [["Ann", "Paris", "100", "EUR"], ["Bob", "Lyon", "50", "EUR"], ["Cy", "Tokyo", "2000", "JPY"],
@@ -1005,8 +1006,11 @@ def _trail_run(catalog, program):
     plan = trail(program, catalog, tables, "t")
     shared = SharedConnection(tables.connection)
     engine = create_engine("sqlite+pysqlite://", creator=lambda: shared, poolclass=StaticPool)
-    return DeterministicAnalysis(plan, conversation_schema="main", dataset_version="sheet",
-                                 names=StoreNames(catalog)).run(engine, mode=ExecutionMode.VERIFY, estimated_rows=5), tables
+    result = DeterministicAnalysis(plan, conversation_schema="main", dataset_version="sheet",
+                                   names=StoreNames(catalog)).run(engine, mode=ExecutionMode.VERIFY, estimated_rows=5)
+    with engine.connect() as connection:
+        assert_one_query(result, connection)
+    return result, tables
 
 
 def _served_record(catalog, program):
@@ -1354,6 +1358,27 @@ def test_a_retried_answer_shows_the_rows_its_own_query_returns() -> None:
               "check": {"state": "retried", "level": None, "answerable": False}}
     assert sheet_contract(cannot, [ORDERS], evidence=evidence) == []
     print("  PASS  a retried answer shows the rows its own query returns on the copies it read")
+
+
+def test_a_replys_query_defines_every_step_it_reads() -> None:
+    """A chat completion ends with the one query that computed it (orchestrator/openai_api.py whole_query). A step that
+    keeps every line has no sheet since 2026-12-15, and the reply built its query from the sheets' steps: "What is the
+    total amount?" replied `SELECT decimal_sum(...) FROM "query_filtered"`, a step it defined nowhere (2026-12-26). The
+    query is the engine's own now, with that step in it, and asked alone of the request's tables it gives the answer."""
+    from engine.program.language import Agg, Col, Compare, Equals
+    from engine.program.names import GE, SUM
+    from orchestrator.openai_api import whole_query
+
+    catalog = _connected("USD")[-1].catalog
+    whole, anns = (sum(float(row[2]) for row in ORDERS["rows"] if keep(row[0])) for keep in (lambda name: True, lambda name: name.casefold() == "ann"))
+    for kept, total in (((), whole), ((Compare(Col("t0", 2), GE, 0),), whole), ((Equals(Col("t0", 0), "ann"),), anns)):
+        result, tables = _trail_run(catalog, Agg(SUM, Col("t0", 2), "t0", kept))
+        record = result.record()
+        query = whole_query({"status": "answered", "sql": record["final_sql"], "views": record["views"], "deterministic": {"sql": record["sql"]}})
+        steps = [name for name in result.emission.sql.manifest["views"] if f'"{name}"' in query]
+        assert steps and all(f'"{name}" AS (' in query for name in steps), query
+        [[figure]] = tables.connection.execute(query).fetchall()
+        assert float(figure) == total, (kept, figure, query)
 
 
 def test_each_condition_a_reading_states_is_a_filtered_sheet_or_kept_whole() -> None:
@@ -3488,6 +3513,7 @@ TESTS = [
          test_a_line_picked_by_its_label_is_a_filtered_sheet_the_total_reads,
          test_the_returned_workbook_still_matches_the_execution,
          test_a_retried_answer_shows_the_rows_its_own_query_returns,
+    test_a_replys_query_defines_every_step_it_reads,
     test_each_condition_a_reading_states_is_a_filtered_sheet_or_kept_whole,
          test_the_sheet_contract_rejects_a_trail_broken_each_way,
     test_a_row_label_or_position_is_a_real_filter_even_on_an_all_record_sheet,
