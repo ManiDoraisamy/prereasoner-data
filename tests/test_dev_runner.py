@@ -666,6 +666,48 @@ def test_the_pick_is_graded_as_a_served_request_gives_it() -> None:
     assert any("served rows" in what for what in row["differs"]), row["differs"]
 
 
+def test_a_demo_pick_is_run_as_served_on_its_open_request_database() -> None:
+    """Each demo question's selection lives on its own request database (DemoRequests.select: the snapshot production
+    built for its dataset), and the replay runs the pick as serving runs it once the selection is made (served_answer).
+    The database closed as select returned, so every demo answer's served rows went unread ("error: ProgrammingError:
+    Cannot operate on a closed database": 91 of 91 demo questions a mismatch on 2aba8379, 2026-12-26) and no demo
+    reference could be kept. It stays open on the caller's stack until the caller ends the question's request."""
+    import sqlite3
+
+    import engine.program.answer as answer
+    from engine import prepared
+    from engine.program.catalog import Catalog
+    from engine.program.execute import answered, run
+    from engine.program.language import Agg
+    from engine.sheet import compile_workbook, workbook_from_json
+    from regress import run_dev_decisions as dev
+
+    rows = [["Team", "Cost"], ["A", 0.5], ["B", 1.5]]
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Costs", "rows": rows}]})))
+    programs = (Agg("count", None, catalog.tables[0].id),)
+
+    def select_query(question, tables):     # the one selection's result, its tables on the request's database as the engine holds them
+        held = prepared.current_database().program_tables("book", catalog)
+        listed = tuple(run(program, held).rows for program in programs)
+        return SimpleNamespace(programs=programs, tables=held, catalog=catalog, answer=lambda at: answered(programs[at], listed[at], catalog))
+
+    image = sqlite3.connect(":memory:")
+    image.execute('CREATE TABLE "held" ("one" INTEGER)')
+    with tempfile.TemporaryDirectory() as folder, contextlib.ExitStack() as request, \
+            patch.object(dev, "TableQuery", return_value=SimpleNamespace(select_query=select_query)), \
+            patch.object(answer, "convert_target", answer.convert_target):     # DemoRequests records the convert question's currency through it
+        maps = Path(folder)
+        (maps / "costs.csv").write_bytes(b"Team,Cost\nA,0.5\nB,1.5\n")
+        (maps / "book.json").write_bytes(b"{}")
+        (maps / "book.main.sqlite").write_bytes(image.serialize())
+        (maps / "book.kb.sqlite").write_bytes(image.serialize())
+        demo = dev.DemoRequests(maps)
+        selection = demo.select(SimpleNamespace(book="book", folder=maps, question="how many teams"), request)
+        assert dev.served_answer(selection, 0) == (((2,),), "same"), dev.served_answer(selection, 0)
+        request.close()
+        assert prepared.current_database() is None     # the question's request ends where the caller ends it
+
+
 def test_a_run_that_adds_unmarked_answers_is_kept_only_under_a_formula_fitted_on_it() -> None:
     """Of the 24 dev answers the engine came to give unmarked between 2026-12-20 and 2026-12-25, six were wrong, under
     a formula fitted before any of them. A run that gives answers unmarked that its reference did not is kept only
@@ -695,7 +737,8 @@ def test_a_run_that_adds_unmarked_answers_is_kept_only_under_a_formula_fitted_on
 
 
 TESTS = [
-    test_the_pick_is_graded_as_a_served_request_gives_it, test_a_run_that_adds_unmarked_answers_is_kept_only_under_a_formula_fitted_on_it,
+    test_the_pick_is_graded_as_a_served_request_gives_it, test_a_demo_pick_is_run_as_served_on_its_open_request_database,
+    test_a_run_that_adds_unmarked_answers_is_kept_only_under_a_formula_fitted_on_it,
     test_keep_refuses_a_selection_of_the_set,
     test_a_set_of_no_question_is_no_reference,
     test_resume_asks_a_saved_miss_and_error_again_and_totals_every_row,

@@ -1668,7 +1668,8 @@ class DemoRequests:
     """Each demo question as a served request reads it: its own request database (engine/prepared.py
     request_database, the knowledgebase's base image attached), the world layer's links registered on it
     (engine/knowledge_bridges.py link_request, as engine/knowledge.py registers them), then the one own-data selection
-    over the dataset's tables as the gate sends them. The convert question's currency is recorded per question.
+    over the dataset's tables as the gate sends them, the request open until the caller has read the answer as served
+    (select). The convert question's currency is recorded per question.
 
     With ``maps`` (the request databases production built for the demo on 2026-11-18, which demo25 read: build_maps.py's
     maps/<dataset>.json with its .main.sqlite bridges, read as mappings, and .kb.sqlite knowledgebase part), each question's database
@@ -1692,7 +1693,10 @@ class DemoRequests:
             return self.converted
         answer_module.convert_target = recorded
 
-    def select(self, item: DemoItem):
+    def select(self, item: DemoItem, request: contextlib.ExitStack):
+        """The question's selection, its request open on ``request`` (the caller's) until the caller closes it: the
+        selection's tables are on the request's database, and the replay runs the pick on them as serving runs it once
+        the selection is made (served_answer). A request closed here left every demo answer's served rows unread."""
         import tests.test_datasets as gate
         from engine.prepared import request_database
         from engine.relations import request_memo
@@ -1702,18 +1706,17 @@ class DemoRequests:
         self.converted = None
         if self.maps is not None:
             record = json.loads((self.maps / f"{item.book}.json").read_text(encoding="utf-8"))
-            with scratch_database() as database:
-                database.connection.deserialize((self.maps / f"{item.book}.main.sqlite").read_bytes())
-                database.connection.deserialize((self.maps / f"{item.book}.kb.sqlite").read_bytes(), name="knowledgebase")
-                database.link_with(lambda _tables: maps_links(record, database))
-                return self.world.select_query(item.question, normalize_tables(self.tables[item.book]))
-        with request_scope(), request_memo(), request_database():
-            self.world.begin_request()
-            try:
-                self.world.link_request(DEMO_AS_OF)
-                return self.world.select_query(item.question, normalize_tables(self.tables[item.book]))
-            finally:
-                self.world.end_request()
+            database = request.enter_context(scratch_database())
+            database.connection.deserialize((self.maps / f"{item.book}.main.sqlite").read_bytes())
+            database.connection.deserialize((self.maps / f"{item.book}.kb.sqlite").read_bytes(), name="knowledgebase")
+            database.link_with(lambda _tables: maps_links(record, database))
+            return self.world.select_query(item.question, normalize_tables(self.tables[item.book]))
+        for scope in (request_scope(), request_memo(), request_database()):
+            request.enter_context(scope)
+        self.world.begin_request()
+        request.callback(self.world.end_request)
+        self.world.link_request(DEMO_AS_OF)
+        return self.world.select_query(item.question, normalize_tables(self.tables[item.book]))
 
 
 def fitted_on() -> dict:
@@ -1843,7 +1846,8 @@ def main() -> int:
                 observed.clear()
                 try:
                     if name == "demo":
-                        selection = demo.select(item)
+                        request.close()     # each demo question is a request of its own
+                        selection = demo.select(item, request)
                         row["convert_to"] = demo.converted
                     else:
                         if workbook_key(item, upload_of(name, args)) != book:
