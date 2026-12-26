@@ -38,8 +38,7 @@ def _expiry(now=None):
 def _state_payload(state):
     if not isinstance(state, dict):
         raise ValueError("sidebar state must be an object")
-    encoded = stored_json(state, "the sidebar's chat")
-    size = len(encoded.encode("utf-8"))
+    encoded, size = stored_json(state, "the sidebar's chat")
     if size > MAX_SIDEBAR_STATE_BYTES:
         raise QuotaExceeded("sidebar state is too large")
     return encoded, size

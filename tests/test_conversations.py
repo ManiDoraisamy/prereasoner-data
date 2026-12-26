@@ -719,12 +719,14 @@ def test_a_body_of_the_wrong_shape_is_refused_and_touches_no_chat():
         raise AssertionError("no id of the wrong shape reaches this store")
 
     state, delete, sync = (f"/api/conversation/{name}" for name in ("state", "delete", "sync"))
+    first = SimpleNamespace(claim=lambda _key, _fingerprint: (True, None), finish=lambda *_: None, release=lambda *_: None)
     try:
         with contextlib.redirect_stdout(said), \
                 patch.object(server, "_verify_principal", lambda token: (token, token)), \
                 patch.object(server.admin, "verify_admin", lambda token: token), \
                 patch.object(server.admin, "_pg", unreached), patch("engine.sheet_sessions._pg", unreached), \
-                patch.object(server, "MODEL", None), patch.object(conversations, "_pg", store.connect):
+                patch.object(server, "MODEL", None), patch.object(server, "WORLD_REPLAY", first), \
+                patch.object(conversations, "_pg", store.connect):
             for cid, owner in ((mine, "ana"), (theirs, "ben")):
                 conversations.resolve_conversation(owner, None, "total", sheets, minted_id=cid)
             assert post(state, id=mine, state={"turns": ["\\u0000"]}) == (200, {"saved": mine, "stale": False})
@@ -746,7 +748,8 @@ def test_a_body_of_the_wrong_shape_is_refused_and_touches_no_chat():
                     assert status == 400 and "cannot be stored" in answer["error"], (route, unkept, status, answer)
             for unkept in ("a\x00b", "a\ud83d"):
                 for body in ({"question": unkept, "tables": sheets}, {"question": "total", "tables": sheets, "active_sheet": unkept},
-                             {"question": "total", "tables": [{"name": "orders", "data": f"id,note\n1,{unkept}\n"}]}):
+                             {"question": "total", "tables": [{"name": "orders", "data": f"id,note\n1,{unkept}\n"}]},
+                             {"question": "total", "table": "orders", "data": f"id,note\n1,{unkept}\n"}):
                     for asked in ({}, {"jobId": "job-0123456789"}):
                         status, answer = post("/api/knowledge", **body, **asked)
                         assert status == 400 and "cannot be stored" in answer["error"], (body, asked, status, answer)

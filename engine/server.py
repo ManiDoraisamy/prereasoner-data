@@ -256,7 +256,7 @@ def _parsed_tables(sheets, snapshot=None, readings=None):
         usable = _usable_sheets(sheets)
         key = ("snapshot:" + snapshot if snapshot else
                hashlib.sha256(json_dumps([[sheet["name"], sheet["display_name"], sheet["data"], sheet.get("import")]
-                                          for sheet in usable], ensure_ascii=False).encode("utf-8")).hexdigest())
+                                          for sheet in usable], ensure_ascii=False).encode("utf-8", "surrogatepass")).hexdigest())
     with _PARSED_TABLES_LOCK:
         cached = _PARSED_TABLES.get(key)
         if cached is not None:
@@ -944,8 +944,8 @@ class H(BaseHTTPRequestHandler):
                 replay_key = (self.path.rstrip("/"), sub, req["jobId"])
                 waited = time.perf_counter()
                 import hashlib
-                fingerprint = hashlib.sha256(json_dumps(req, sort_keys=True, ensure_ascii=False,
-                                                        separators=(",", ":")).encode()).hexdigest()
+                fingerprint = hashlib.sha256(json_dumps(req, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+                                             .encode("utf-8", "surrogatepass")).hexdigest()   # the store refuses half a pair
                 try:
                     owner, replayed = WORLD_REPLAY.claim(replay_key, fingerprint)
                 except ReplayConflict as exc:
@@ -1008,6 +1008,8 @@ class H(BaseHTTPRequestHandler):
                 conv = resolve_conversation(
                     sub, req.get("conversation_id"), req.get("question", ""), None if snapshot else source_sheets,
                 )
+            except RequestValidationError as exc:        # a sheet holds what the store cannot keep (stored_json)
+                self._send(exc.status_code, json_dumps({"error": str(exc)})); return
             except NotOwned:
                 # 404 (not 403) to match GET /api/conversation — "not yours" and "absent" look identical (no enumeration).
                 self._send(404, json_dumps({"error": "conversation not found"})); return

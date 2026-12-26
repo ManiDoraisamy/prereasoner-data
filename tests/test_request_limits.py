@@ -900,12 +900,19 @@ def test_reason_validation_rejects_unbounded_or_invalid_fields():
                                                            "analysis_id": "a_" + "1" * 32}},
         {"question": "x", "tables": [], "use": "javascript"},
         {"question": "x", "tables": [], "use": 1},
+        {"question": "a\x00b", "tables": []},
+        {"question": "a\ud83d", "tables": []},
     ):
         try:
             validate_reason_request(body)
             raise AssertionError("invalid reasoning request was accepted")
         except RequestValidationError:
             pass
+    # The question's sheets pass: the store checks them as it encodes them (test_conversations.py test_a_body_of_the_wrong_
+    # shape_...). Encoded here as well, 34,500 rows added 37 ms to a question (2026-12-26).
+    kept = "note\na\x00b"
+    assert validate_reason_request({"question": "x", "tables": [{"name": "data", "data": kept}]})["tables"][0]["data"] == kept
+    assert validate_reason_request({"question": "x", "data": kept})["data"] == kept
 
 
 def test_a_tabs_rows_and_a_tables_characters_are_bounded_by_the_workbooks_cells_and_the_requests_characters():

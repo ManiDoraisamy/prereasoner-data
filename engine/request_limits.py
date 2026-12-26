@@ -87,14 +87,16 @@ def _gunzipped(stream, length: int, expanded_bytes: int) -> bytes:
 
 
 MAX_JSON_DEPTH = 100           # objects and lists inside one another; none of 426 saved chats nests past 8 (2026-12-26)
+_JSON_NESTS = frozenset((dict, list))
 
 
 def _nested_past(value, depth: int) -> bool:
-    """Whether ``value`` holds objects and lists nested deeper than ``depth``, itself the first."""
+    """Whether ``value``, as the JSON reader built it, holds objects and lists nested deeper than ``depth``, itself the
+    first. Every cell of a saved chat's or a reference's rows is looked at, so by its type alone."""
     level = [value]
     for _ in range(depth):
-        level = [inner for outer in level for inner in (outer.values() if isinstance(outer, dict) else outer)
-                 if isinstance(inner, (dict, list))]
+        level = [inner for outer in level for inner in (outer.values() if type(outer) is dict else outer)
+                 if type(inner) in _JSON_NESTS]
         if not level:
             return False
     return True

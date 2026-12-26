@@ -118,7 +118,7 @@ def _store_tables(sheets):
 
 
 def _encoded_size(stored_tables) -> int:
-    return len(stored_json(stored_tables, "an uploaded sheet").encode("utf-8"))
+    return stored_json(stored_tables, "an uploaded sheet")[1]
 
 
 def source_snapshot_hash(sheets) -> str:
@@ -1088,8 +1088,7 @@ def save_state(user_id, conversation_id, state):
                 stored_state.pop("sourceHash", None)
             # Match the browser's TextEncoder(JSON.stringify(...)) quota calculation:
             # compact UTF-8 JSON, without Python's default ASCII expansion or spaces.
-            encoded = stored_json(stored_state, "the chat")
-            state_bytes = len(encoded.encode("utf-8"))
+            encoded, state_bytes = stored_json(stored_state, "the chat")
             if state_bytes > MAX_STATE_BYTES:
                 raise QuotaExceeded("conversation state is too large")
             _check_storage(cur, user_id, previous=int(owned[1] or 0), replacement=state_bytes)
