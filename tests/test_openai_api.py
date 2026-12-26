@@ -219,19 +219,14 @@ def test_the_reply_carries_its_mark_in_words_its_query_and_usage_counts_characte
     queried = {**result, "sql": 'SELECT SUM("amount") FROM "sales" WHERE "region" = \'East\''}
     assert openai_api.marked("15", queried).endswith(
         "81% sure.\n\n```sql\nSELECT SUM(\"amount\") FROM \"sales\" WHERE \"region\" = 'East'\n```"), "each answer comes with its query"
-    # A decided answer runs as views, and its `sql` is only the last: the reply's query is the whole chain, so the filter
-    # the sum read is in it (the live East total, 2026-12-01, showed only `decimal_sum(...) FROM "query_filtered"`).
-    filtered = ('SELECT * FROM (SELECT "main"."_t0"."c2_f" AS "_t0__c2_f", "main"."_t0"."c4_n" AS "_t0__c4_n" '
-                'FROM "main"."_t0") AS "query_combined" WHERE ("_t0__c2_f" = \'east\')')
+    # A decided answer runs in steps, and its `sql` is only the last: the reply's query is the whole program, as the
+    # engine states it, so the filter the sum read is in it (the live East total, 2026-12-01, showed only
+    # `decimal_sum(...) FROM "query_filtered"`; tests/test_connected.py holds the engine's own to every step it reads).
     total = 'SELECT decimal_sum("_t0__c4_n") AS "value" FROM "query_filtered"'
-    decided = {**result, "sql": total, "views": [
-        {"name": "query_filtered", "inputs": ["_t0"], "sql": filtered, "is_output": False},
-        {"name": "query_unread", "inputs": ["_t0"], "sql": 'SELECT 1 FROM "main"."_t0"', "is_output": False},
-        {"name": "query_total", "inputs": ["query_filtered"], "sql": total, "is_output": True}]}
-    assert openai_api.marked("195.75", decided).endswith(
-        f'```sql\nWITH "query_filtered" AS (\n  {filtered}\n)\n{total}\n```'), "the whole query, not its last view"
-    assert openai_api.whole_query({"views": [{"name": "query_total", "inputs": ["_t0"], "sql": total,
-                                              "is_output": True}]}) == total
+    whole = f'WITH "query_filtered" AS (\n  SELECT * FROM "main"."_t0" WHERE ("_t0__c2_f" = \'east\')\n)\n{total}'
+    decided = {**result, "sql": total, "deterministic": {"sql": {"query": whole}}}
+    assert openai_api.marked("195.75", decided).endswith(f"```sql\n{whole}\n```"), "the whole query, not its last step"
+    assert openai_api.whole_query({"sql": total}) == total and openai_api.whole_query({}) == ""
     assert openai_api.usage(40, "15") == {"prompt_tokens": 10, "completion_tokens": 1, "total_tokens": 11}
     held = [{"name": "sales", "rows": 3}]
     body = openai_api.completion("chatcmpl-1", "15", openai_api.usage(40, "15"), held, created=1)

@@ -330,28 +330,13 @@ def unavailable(turn: dict) -> ApiRequestError | None:
 
 
 def whole_query(result: dict) -> str:
-    """The one SQL query that computed an answer from the request's rows. A decided answer runs as views, each reading
-    the one before (the web chat's reasoning steps), and its `sql` is only the last of them: the query is that view
-    with every view it reads, in their order, as one WITH query. A retried answer is one written query, its `sql`."""
-    views = [view for view in result.get("views") or () if isinstance(view, dict) and str(view.get("sql") or "").strip()]
-    output = next((view for view in views if view.get("is_output")), None)
-    if output is None:
-        sql = result.get("sql")
-        return sql.strip() if isinstance(sql, str) else ""
-    by_name = {view.get("name"): view for view in views}
-    needed, reading = set(), [output]
-    while reading:
-        for name in reading.pop().get("inputs") or ():
-            if name in by_name and name not in needed:
-                needed.add(name)
-                reading.append(by_name[name])
-    steps = [view for view in views if view.get("name") in needed]
-    final = str(output["sql"]).strip()
-    if not steps:
-        return final
-    defined = ",\n".join('"' + str(view["name"]).replace('"', '""') + f'" AS (\n  {str(view["sql"]).strip()}\n)'
-                         for view in steps)
-    return f"WITH {defined}\n{final}"
+    """The one SQL query that computed an answer from the request's rows. A decided answer runs in steps, each reading
+    the ones before, and its `sql` is only the last of them: the engine states them all as one query
+    (engine/deterministic/emitter/sql GeneratedSQL.query), the steps no sheet shows included. A retried answer is one
+    written query, its `sql`."""
+    program = (result.get("deterministic") or {}).get("sql") or {}
+    query = program.get("query") or result.get("sql")
+    return query.strip() if isinstance(query, str) else ""
 
 
 def marked(reply: str, result: dict | None) -> str:

@@ -3141,12 +3141,16 @@ when a CSV is attached, check whether the table is already there and needs an in
   minute, 6 at once), answering an early 429 as a router asks.
 - **The reply.** The answer as the web chat renders it, then its mark and the mark's reason in words, since a chat
   client shows no icons, then the SQL query that computed it in a fenced block: each answer comes with its query
-  (prereasoner.com). A decided answer runs as views and its `sql` is only the last, so the reply's query is that view
-  with every view it reads as one WITH query (`orchestrator/openai_api.py` `whole_query`); the live East total first
-  showed only its sum, not the filter the sum read. A streamed reply sends the answer as soon as it is computed, keep-alive comments before it,
-  and the retry's answer after it when the answer was served very likely wrong, so the answer never waits for the retry
-  (owner, 2026-11-27); a reply that is one body carries the settled answer, as the MCP tool does. Usage counts tokens
-  as characters / 4.
+  (prereasoner.com). A decided answer runs in steps and its `sql` is only the last, so the reply's query is that step
+  with every step it reads as one WITH query; the live East total first showed only its sum, not the filter the sum
+  read. The engine states that query (`GeneratedSQL.query`; `orchestrator/openai_api.py` `whole_query` shows it). The
+  reply built it from the steps that have a sheet until 2026-12-26, and a step whose sheet would repeat the one before
+  it (a filter that keeps every line, the ranking an extreme is read from) has had none since 2026-12-15: a plain total
+  read `FROM "query_filtered"`, which its query defined nowhere. Of 205 recorded development questions 118 were answered
+  with such a query; the engine's own, run alone on the request's database, gives the answer's rows on all 205. A
+  streamed reply sends the answer as soon as it is computed, keep-alive comments before it, and the retry's answer after
+  it when the answer was served very likely wrong, so the answer never waits for the retry (owner, 2026-11-27); a reply
+  that is one body carries the settled answer, as the MCP tool does. Usage counts tokens as characters / 4.
 - **Not settled here.** The prices, and whether OpenRouter forwards `session_id` to a provider (the fingerprint keys
   the chat when it does not), are checked against a live listing.
 

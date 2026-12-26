@@ -74,10 +74,11 @@ question runs through `run_chat` by their snapshot's hash. The router resends th
 chat's key is its `session_id`, or else its first user message with its tables and the router's end-user id
 (`engine/conversations.py` `keyed_conversation_id`): every turn lands on one conversation, its unchanged tables are not
 stored again, and a changed upload encodes only the texts new to it (`engine/prepared.py` `keep_sheet_vectors`). The
-reply is the answer with its mark in words and the whole SQL query that computed it (its views as one WITH query); a
-streamed reply sends the retry's answer after the answer when the answer was served very likely wrong. The key verifies
-in both services as the principal `api:<name>` (`engine/auth.py`, `PREREASONER_API_KEYS` holding only the keys'
-hashes); its conversations lapse thirty days after their last turn, under their own limits.
+reply is the answer with its mark in words and the whole SQL query that computed it (every step it ran in, shown on a
+sheet or not, as one WITH query: `engine/deterministic/emitter/sql` `GeneratedSQL.query`); a streamed reply sends the
+retry's answer after the answer when the answer was served very likely wrong. The key verifies in both services as the
+principal `api:<name>` (`engine/auth.py`, `PREREASONER_API_KEYS` holding only the keys' hashes); its conversations
+lapse thirty days after their last turn, under their own limits.
 
 A chat that names its `session_id` keeps its tables between requests, so a caller with a table of its own (a form's
 responses) sends each table whole once and then only what changed: a file whose data URL names its key column
