@@ -1,0 +1,896 @@
+{
+ "reviewed": "2026-12-26",
+ "run": "ops-find-final",
+ "set": "databench-train",
+ "engine_commit": "a3815cf7",
+ "what": "the marked answers graded wrong: served with no warning, warned, or very likely wrong and owed a retry",
+ "answers": [
+  {
+   "id": "db/001_Forbes/14",
+   "class": "two readings",
+   "level": "likely_correct",
+   "mark": 0.9426,
+   "question": "What is the title of the billionaire with the lowest rank?",
+   "key": "nan",
+   "read_as": "title of the line with the lowest rank on \"Forbes\"",
+   "answer": [
+    [
+     "CEO",
+     "1.0"
+    ]
+   ],
+   "table": "rank runs from 1 (title CEO) to 2578 (title empty)"
+  },
+  {
+   "id": "db/007_Fifa/3",
+   "class": "misread",
+   "level": "likely_correct",
+   "mark": 0.7334,
+   "question": "Are there any players who are taller than 6 feet and have an agility score above 90?",
+   "key": "False",
+   "read_as": "whether there is any line on \"Fifa\" where Height_ft<gx:number> is \"6\" and Agility<gx:number> is above 90",
+   "answer": [
+    [
+     "Yes"
+    ]
+   ],
+   "table": "taller than 6 feet is read as Height_ft is \"6\""
+  },
+  {
+   "id": "db/013_Roller/1",
+   "class": "misread",
+   "level": "likely_wrong",
+   "mark": 0.3921,
+   "question": "Is there a roller coaster in the dataset that operates at a speed more than 100 mph?",
+   "key": "True",
+   "read_as": "whether the highest of speed_mph on \"Roller\" where Speed is above speed_mph and Status is \"Operating\" (one line: its own figure) is above 100",
+   "answer": [
+    [
+     "No"
+    ]
+   ],
+   "table": "speed_mph reaches 149.1; the question is read as one speed column above another"
+  },
+  {
+   "id": "db/013_Roller/12",
+   "class": "misread",
+   "level": "very_likely_wrong",
+   "mark": 0.0436,
+   "question": "What are the names of the top 3 fastest roller coasters?",
+   "key": "[Formula Rossa, Kingda Ka, Top Thrill Dragster]",
+   "read_as": "coaster_name, Name of the 3 lines with the highest speed1_value times speed_mph on \"Roller\"",
+   "answer": [
+    [
+     "Formula Rossa",
+     "None",
+     "35784.0"
+    ],
+    [
+     "Do-Dodonpa",
+     "None",
+     "20124.0"
+    ],
+    [
+     "Red Force (roller coaster)",
+     "None",
+     "20124.0"
+    ]
+   ],
+   "table": "the fastest are read as the highest speed1_value times speed_mph"
+  },
+  {
+   "id": "db/013_Roller/15",
+   "class": "two readings",
+   "level": "likely_correct",
+   "mark": 0.9607,
+   "question": "Name the 4 oldest roller coasters in the dataset.",
+   "key": "[Switchback Railway, Flip Flap Railway, Loop the Loop (Coney Island), Loop the Loop (Young's Pier)]",
+   "read_as": "coaster_name of the 4 lines with the lowest year_introduced on \"Roller\"",
+   "answer": [
+    [
+     "Switchback Railway",
+     "1884.0"
+    ],
+    [
+     "Flip Flap Railway",
+     "1895.0"
+    ],
+    [
+     "Switchback Railway (Euclid Beach Park)",
+     "1896.0"
+    ]
+   ],
+   "table": "by year_introduced, which every line holds: ['Switchback Railway', 'Flip Flap Railway', 'Switchback Railway (Euclid Beach Park)', 'Loop the Loop (Coney Island)']; by opening_date_clean, empty in 250 lines: ['Switchback Railway', 'Flip Flap Railway', 'Loop the Loop (Coney Island)', \"Loop the Loop (Young's Pier)\"]"
+  },
+  {
+   "id": "db/013_Roller/19",
+   "class": "two readings",
+   "level": "likely_correct",
+   "mark": 0.9443,
+   "question": "Name the introduction years of the 6 oldest roller coasters in the dataset.",
+   "key": "[1884, 1895, 1901, 1901, 1902, 1902]",
+   "read_as": "year_introduced of the 6 lines with the lowest year_introduced on \"Roller\"",
+   "answer": [
+    [
+     "1884",
+     "1884.0"
+    ],
+    [
+     "1895",
+     "1895.0"
+    ],
+    [
+     "1896",
+     "1896.0"
+    ]
+   ],
+   "table": "by year_introduced, which every line holds: [1884, 1895, 1896, 1901, 1901, 1902]; by opening_date_clean, empty in 250 lines: [1884, 1895, 1901, 1901, 1902, 1902]"
+  },
+  {
+   "id": "db/013_Roller/7",
+   "class": "misread",
+   "level": "very_likely_wrong",
+   "mark": 0.0819,
+   "question": "What is the total number of roller coasters designed by 'Edwin Madeupname' in the dataset?",
+   "key": "0",
+   "read_as": "the number of lines on \"Roller\" where Designer holds \"coasters\"",
+   "answer": [
+    [
+     "1"
+    ]
+   ],
+   "table": "designed by 'Edwin Madeupname' is read as Designer holds \"coasters\""
+  },
+  {
+   "id": "db/015_Food/16",
+   "class": "misread",
+   "level": "very_likely_wrong",
+   "mark": 0.0655,
+   "question": "What are the lengths of the top 5 most common sub group names?",
+   "key": "[6, 5, 7, 15, 4]",
+   "read_as": "the 5 values of SUB GROUP with the most lines on \"Food\"",
+   "answer": [
+    [
+     "Fishes",
+     "111"
+    ],
+    [
+     "Herbs",
+     "61"
+    ],
+    [
+     "Berries",
+     "55"
+    ]
+   ],
+   "table": "the names are given, not their lengths"
+  },
+  {
+   "id": "db/015_Food/19",
+   "class": "misread",
+   "level": "very_likely_wrong",
+   "mark": 0.0844,
+   "question": "What are the three most common group name lengths?",
+   "key": "[6.0, 13.0, 10.0]",
+   "read_as": "the 3 values of GROUP with the most lines on \"Food\"",
+   "answer": [
+    [
+     "Aquatic foods",
+     "166"
+    ],
+    [
+     "Fruits",
+     "130"
+    ],
+    [
+     "Vegetables",
+     "130"
+    ]
+   ],
+   "table": "the names are counted, not their lengths"
+  },
+  {
+   "id": "db/019_Aircraft/13",
+   "class": "key",
+   "level": "likely_correct",
+   "mark": 0.9852,
+   "question": "List the top 5 locations where the most incidents have occurred. If there are two or more with the same number order them alphabetically",
+   "key": "['Arnhem', 'Beirut International Airport (BEY)', 'Glasgow-Preswick Airport', 'Havana-José Martí International Airport (HAV)', 'Miami International Airport, FL (MIA)']",
+   "read_as": "the 5 values of Incident_Location with the most lines on \"Aircraft\", ties broken by Incident_Location in ascending order",
+   "answer": [
+    [
+     "unknown",
+     "316"
+    ],
+    [
+     "Havana-José ...",
+     "106"
+    ],
+    [
+     "Miami Intern...",
+     "67"
+    ]
+   ],
+   "table": "Incident_Location by lines: unknown 273, Havana-José ... 106, Miami Intern... 67, Rio de Janei... 49, Beirut Inter... 48, Amsterdam-Sc... 43, Unknown 43; of the key's 5 places, 1 are cells of the column"
+  },
+  {
+   "id": "db/019_Aircraft/16",
+   "class": "misread",
+   "level": "very_likely_wrong",
+   "mark": 0.0297,
+   "question": "What are the 5 highest numbers of onboard passengers in incidents?",
+   "key": "[509.0, 503.0, 497.0, 451.0, 440.0]",
+   "read_as": "Onboard_Passengers of the 5 lines with the highest the number of characters of Onboard_Passengers on \"Aircraft\"",
+   "answer": [
+    [
+     "Fatalities: 167 / Occupants: 167",
+     "32.0"
+    ],
+    [
+     "Fatalities: 149 / Occupants: 149",
+     "32.0"
+    ],
+    [
+     "Fatalities: 247 / Occupants: 247",
+     "32.0"
+    ]
+   ],
+   "table": "the highest numbers are read as the longest cells of Onboard_Passengers"
+  },
+  {
+   "id": "db/019_Aircraft/17",
+   "class": "misread",
+   "level": "very_likely_wrong",
+   "mark": 0.0375,
+   "question": "List the 3 highest numbers of onboard crew in incidents.",
+   "key": "[32.0, 31.0, 29.0]",
+   "read_as": "Onboard_Crew of the 3 lines with the highest the number of characters of Onboard_Crew on \"Aircraft\"",
+   "answer": [
+    [
+     "Fatalities: 17 / Occupants: 17",
+     "30.0"
+    ],
+    [
+     "Fatalities: 10 / Occupants: 10",
+     "30.0"
+    ],
+    [
+     "Fatalities: 14 / Occupants: 14",
+     "30.0"
+    ]
+   ],
+   "table": "the highest numbers are read as the longest cells of Onboard_Crew"
+  },
+  {
+   "id": "db/021_Telco/15",
+   "class": "two readings",
+   "level": "likely_correct",
+   "mark": 0.9357,
+   "question": "What are the 2 most common services for which customers have multiple lines?",
+   "key": "['No', 'Yes']",
+   "read_as": "the 2 values of InternetService with the most lines on \"Telco\" where MultipleLines is \"Yes\"",
+   "answer": [
+    [
+     "Fiber optic",
+     "1938"
+    ],
+    [
+     "DSL",
+     "691"
+    ]
+   ],
+   "table": "InternetService among MultipleLines Yes: Fiber optic 1,938, DSL 691, No 342; MultipleLines itself: No 3,390, Yes 2,971, No phone service 682"
+  },
+  {
+   "id": "db/025_Data/0",
+   "class": "misread",
+   "level": "likely_correct",
+   "mark": 0.7513,
+   "question": "Is the most visited URL related to 'no code data science'?",
+   "key": "True",
+   "read_as": "whether the Keyword with the most lines on \"Data\" where Keyword holds \"data science\" is \"no code data science\"",
+   "answer": [
+    [
+     "No"
+    ]
+   ],
+   "table": "the most visited URL is read as the Keyword with the most lines"
+  },
+  {
+   "id": "db/025_Data/12",
+   "class": "tie",
+   "level": "likely_correct",
+   "mark": 0.8616,
+   "question": "What are the top 3 URLs with the highest average monthly searches?",
+   "key": "['https://www.obviously.ai/', 'https://venturebeat.com/2021/10/12/no-code-ai-startup-obviously-ai-raises-4-7m/', 'https://hbr.org/2021/11/how-no-code-platforms-could-disrupt-the-it-industry']",
+   "read_as": "the 3 values of URLs with the highest total of Avg. monthly searches on \"Data\"",
+   "answer": [
+    [
+     "https://hbr.org/2021/11/how-no-code-platforms-can-bring-ai-t",
+     "300.0"
+    ],
+    [
+     "https://www.obviously.ai/",
+     "300.0"
+    ],
+    [
+     "https://analyticsindiamag.com/top-12-no-code-machine-learnin",
+     "250.0"
+    ]
+   ],
+   "table": "62 of the 62 lines hold the highest Avg. monthly searches, 50"
+  },
+  {
+   "id": "db/025_Data/15",
+   "class": "tie",
+   "level": "likely_wrong",
+   "mark": 0.6554,
+   "question": "Enumerate the 3 URLs with the highest ranking.",
+   "key": "['https://www.obviously.ai/', 'https://www.obviously.ai/', 'https://venturebeat.com/2021/10/12/no-code-ai-startup-obviously-ai-raises-4-7m/']",
+   "read_as": "URLs of the 3 lines with the lowest Ranking on \"Data\"",
+   "answer": [
+    [
+     "https://www.obviously.ai/",
+     "1.0"
+    ],
+    [
+     "https://www.obviously.ai/",
+     "1.0"
+    ],
+    [
+     "https://towardsdatascience.com/towards-no-code-analytics-mak",
+     "1.0"
+    ]
+   ],
+   "table": "6 lines hold Ranking 1"
+  },
+  {
+   "id": "db/025_Data/18",
+   "class": "two readings",
+   "level": "likely_correct",
+   "mark": 0.9161,
+   "question": "Provide the lowest 5 rankings of URLs with low competition (if any).",
+   "key": "[11, 10, 10, 9, 9]",
+   "read_as": "URLs, Ranking of the 5 lines with the lowest Ranking on \"Data\" where Competition is \"Low\"",
+   "answer": [
+    [
+     "https://towardsdatascience.com/towards-no-code-analytics-mak",
+     "1",
+     "1.0"
+    ],
+    [
+     "https://venturebeat.com/2021/10/12/no-code-ai-analytics-may-",
+     "1",
+     "1.0"
+    ],
+    [
+     "https://www.obviously.ai/",
+     "2",
+     "2.0"
+    ]
+   ],
+   "table": "Ranking among the 21 Low competition lines: the five lowest numbers [1, 1, 2, 2, 3], the five worst places [11, 10, 10, 9, 9]"
+  },
+  {
+   "id": "db/025_Data/5",
+   "class": "two readings",
+   "level": "very_likely_correct",
+   "mark": 0.9928,
+   "question": "What is the lowest ranking value in the dataset?",
+   "key": "11",
+   "read_as": "the lowest of Ranking on \"Data\"",
+   "answer": [
+    [
+     "1.0"
+    ]
+   ],
+   "table": "Ranking runs from 1 to 11: the lowest number, or the worst place"
+  },
+  {
+   "id": "db/028_Predict/0",
+   "class": "key",
+   "level": "very_likely_correct",
+   "mark": 0.9992,
+   "question": "Are there any individuals in the dataset who are above 60 years of age?",
+   "key": "False",
+   "read_as": "whether there is any line on \"Predict\" where Age is above 60",
+   "answer": [
+    [
+     "Yes"
+    ]
+   ],
+   "table": "Age reaches 81 in 768 lines"
+  },
+  {
+   "id": "db/028_Predict/1",
+   "class": "key",
+   "level": "very_likely_correct",
+   "mark": 0.9993,
+   "question": "Does anyone have a Diabetes Pedigree Function score above 2.5?",
+   "key": "True",
+   "read_as": "whether there is any line on \"Predict\" where DiabetesPedigreeFunction is above 2.5",
+   "answer": [
+    [
+     "No"
+    ]
+   ],
+   "table": "DiabetesPedigreeFunction reaches 2.42"
+  },
+  {
+   "id": "db/028_Predict/15",
+   "class": "tie",
+   "level": "likely_correct",
+   "mark": 0.9416,
+   "question": "List the diabetes outcomes of the bottom 4 individuals with the lowest blood pressure.",
+   "key": "[0, 0, 0, 0]",
+   "read_as": "Outcome of the 4 lines with the lowest BloodPressure on \"Predict\"",
+   "answer": [
+    [
+     "0",
+     "0.0"
+    ],
+    [
+     "1",
+     "0.0"
+    ],
+    [
+     "0",
+     "0.0"
+    ]
+   ],
+   "table": "35 lines hold the lowest BloodPressure, 0"
+  },
+  {
+   "id": "db/028_Predict/16",
+   "class": "key",
+   "level": "likely_correct",
+   "mark": 0.9723,
+   "question": "What are the ages of the top 4 individuals with the highest number of pregnancies?",
+   "key": "[51, 67, 67, 67]",
+   "read_as": "Age of the 4 lines with the highest Pregnancies on \"Predict\"",
+   "answer": [
+    [
+     "47",
+     "17.0"
+    ],
+    [
+     "43",
+     "15.0"
+    ],
+    [
+     "46",
+     "14.0"
+    ]
+   ],
+   "table": "the four lines with the most Pregnancies ([17, 15, 14, 14]) hold Age [47, 43, 46, 38]"
+  },
+  {
+   "id": "db/028_Predict/18",
+   "class": "key",
+   "level": "likely_correct",
+   "mark": 0.9808,
+   "question": "Enumerate the blood pressure levels of the top 5 individuals with the highest Diabetes Pedigree Function scores.",
+   "key": "[0, 0, 0, 0, 0]",
+   "read_as": "BloodPressure of the 5 lines with the highest DiabetesPedigreeFunction on \"Predict\"",
+   "answer": [
+    [
+     "78",
+     "2.42"
+    ],
+    [
+     "70",
+     "2.329"
+    ],
+    [
+     "40",
+     "2.288"
+    ]
+   ],
+   "table": "the five lines with the highest DiabetesPedigreeFunction hold BloodPressure [78, 70, 40, 82, 66]"
+  },
+  {
+   "id": "db/029_NYTimes/11",
+   "class": "misread",
+   "level": "very_likely_wrong",
+   "mark": 0.0571,
+   "question": "What is the most common material amongst articles with the least number of keywords?",
+   "key": "News",
+   "read_as": "material_type of the line with the lowest the number of items of keywords on \"NYTimes\"",
+   "answer": [
+    [
+     "Correction",
+     "0.0"
+    ],
+    [
+     "Quote",
+     "0.0"
+    ],
+    [
+     "News",
+     "0.0"
+    ]
+   ],
+   "table": "material_type among the articles with the fewest keywords: News 3,765, briefing 1,059, Interactive Feature 348; the most common among them is not taken"
+  },
+  {
+   "id": "db/029_NYTimes/12",
+   "class": "key",
+   "level": "likely_correct",
+   "mark": 0.8822,
+   "question": "List the material types of the top 3 articles with the longest headlines.",
+   "key": "['News', 'News', 'News']",
+   "read_as": "material_type of the 3 lines with the highest the number of characters of headline on \"NYTimes\"",
+   "answer": [
+    [
+     "Interactive Feature",
+     "145.0"
+    ],
+    [
+     "News",
+     "143.0"
+    ],
+    [
+     "News",
+     "143.0"
+    ]
+   ],
+   "table": "the three longest headlines ([145, 143, 143] characters) are ['Interactive Feature', 'News', 'News']"
+  },
+  {
+   "id": "db/029_NYTimes/15",
+   "class": "tie",
+   "level": "likely_correct",
+   "mark": 0.9449,
+   "question": "List the material types of the bottom 4 articles with the least number of keywords.",
+   "key": "['News', 'News', 'News', 'News']",
+   "read_as": "material_type of the 4 lines with the lowest the number of items of keywords on \"NYTimes\"",
+   "answer": [
+    [
+     "Correction",
+     "0.0"
+    ],
+    [
+     "Quote",
+     "0.0"
+    ],
+    [
+     "News",
+     "0.0"
+    ]
+   ],
+   "table": "5,951 articles hold the fewest keywords (0)"
+  },
+  {
+   "id": "db/029_NYTimes/16",
+   "class": "misread",
+   "level": "very_likely_wrong",
+   "mark": 0.0527,
+   "question": "What are the lengths of the headlines of the top 4 articles with the most number of keywords?",
+   "key": "[86, 85, 84, 84]",
+   "read_as": "headline of the 4 lines with the highest the number of items of keywords on \"NYTimes\"",
+   "answer": [
+    [
+     "A List of Recent Mass Shootings in the United States",
+     "45.0"
+    ],
+    [
+     "Over 160 Confederate Symbols Were Removed in 2020, Group Say",
+     "21.0"
+    ],
+    [
+     "When the Gunman’s Motive Remains a Mystery: Does It Matter?",
+     "21.0"
+    ]
+   ],
+   "table": "the headlines are given, not their lengths"
+  },
+  {
+   "id": "db/029_NYTimes/18",
+   "class": "key",
+   "level": "likely_correct",
+   "mark": 0.8523,
+   "question": "Enumerate the lengths of the headlines of the top 5 articles with the longest headlines.",
+   "key": "[96, 96, 95, 95, 95]",
+   "read_as": "the 5 highest of the number of characters of headline on \"NYTimes\"",
+   "answer": [
+    [
+     "145.0"
+    ],
+    [
+     "143.0"
+    ],
+    [
+     "143.0"
+    ]
+   ],
+   "table": "the five longest headlines hold [145, 143, 143, 138, 137] characters"
+  },
+  {
+   "id": "db/031_Trustpilot/10",
+   "class": "tie",
+   "level": "likely_correct",
+   "mark": 0.9199,
+   "question": "Which country had the lowest representation in the reviews?",
+   "key": "CW",
+   "read_as": "the country_code with the fewest lines on \"Trustpilot\"",
+   "answer": [
+    [
+     "AI",
+     "1"
+    ],
+    [
+     "AW",
+     "1"
+    ],
+    [
+     "AZ",
+     "1"
+    ]
+   ],
+   "table": "40 country codes hold the fewest reviews (1 each)"
+  },
+  {
+   "id": "db/033_Employee/11",
+   "class": "key",
+   "level": "likely_correct",
+   "mark": 0.9763,
+   "question": "Among the employees who have had a work accident in sales, what's the most common salary level?",
+   "key": "low",
+   "read_as": "the salary with the most lines on \"Employee\" where Work Accident is \"Yes\" and Department is \"sales\"",
+   "answer": [
+    [
+     "medium",
+     "285"
+    ]
+   ],
+   "table": "salary among Work Accident Yes in sales: medium 285, low 265, high 37"
+  },
+  {
+   "id": "db/033_Employee/17",
+   "class": "tie",
+   "level": "likely_correct",
+   "mark": 0.947,
+   "question": "For the 2 employees with the top satisfaction levels who belong to the sales department, what are their salary levels?",
+   "key": "['low', 'low']",
+   "read_as": "salary of the 2 lines with the highest Satisfaction Level on \"Employee\" where Department is \"sales\"",
+   "answer": [
+    [
+     "low",
+     "1.0"
+    ],
+    [
+     "medium",
+     "1.0"
+    ]
+   ],
+   "table": "30 sales employees hold the top Satisfaction Level, 1.0"
+  },
+  {
+   "id": "db/033_Employee/9",
+   "class": "key",
+   "level": "very_likely_correct",
+   "mark": 0.9874,
+   "question": "What's the most common marital status in the database?",
+   "key": "Married",
+   "read_as": "the Marital_Status with the most lines on \"Employee\"",
+   "answer": [
+    [
+     "Together",
+     "7086"
+    ]
+   ],
+   "table": "Marital_Status by lines: Together 7,086, Single 4,845, Married 3,068"
+  },
+  {
+   "id": "db/035_Billboard/0",
+   "class": "misread",
+   "level": "likely_wrong",
+   "mark": 0.4431,
+   "question": "Is the song with the highest rank from 1965?",
+   "key": "True",
+   "read_as": "whether Year of the line with the highest Rank on \"Billboard\" is also Year of the line with the highest Source on \"Billboard\"",
+   "answer": [
+    [
+     "No"
+    ]
+   ],
+   "table": "from 1965 is read as the Year of a second line"
+  },
+  {
+   "id": "db/035_Billboard/12",
+   "class": "two readings",
+   "level": "likely_correct",
+   "mark": 0.7525,
+   "question": "Who are the artists of the top 5 ranked songs?",
+   "key": "['sam the sham and the pharaohs', 'ssgt barry sadler', 'the beach boys', 'the beatles', 'the beatles']",
+   "read_as": "the different Artist on \"Billboard\" where Rank is at most 5",
+   "answer": [
+    [
+     "sam the sham and the pharaohs"
+    ],
+    [
+     "four tops"
+    ],
+    [
+     "the rolling stones"
+    ]
+   ],
+   "table": "51 songs hold Rank 1, over Year 1965 to 2015"
+  },
+  {
+   "id": "db/035_Billboard/14",
+   "class": "misread",
+   "level": "very_likely_wrong",
+   "mark": 0.0348,
+   "question": "What are the top 4 songs by rank produced in the most recent year?",
+   "key": "['uptown funk', 'thinking out loud', 'see you again', 'trap queen']",
+   "read_as": "Song of the 4 lines with the lowest Rank on \"Billboard\"",
+   "answer": [
+    [
+     "wooly bully",
+     "1.0"
+    ],
+    [
+     "ballad of the green berets",
+     "1.0"
+    ],
+    [
+     "to sir with love",
+     "1.0"
+    ]
+   ],
+   "table": "the most recent year is not read"
+  },
+  {
+   "id": "db/038_Stroke/0",
+   "class": "two readings",
+   "level": "likely_wrong",
+   "mark": 0.7041,
+   "question": "Is it true that the oldest person in the dataset has a stroke?",
+   "key": "True",
+   "read_as": "stroke of the line with the highest age on \"Stroke\"",
+   "answer": [
+    [
+     "1",
+     "82.0"
+    ],
+    [
+     "1",
+     "82.0"
+    ],
+    [
+     "1",
+     "82.0"
+    ]
+   ],
+   "table": "56 people hold the highest age, 82.0: stroke 0 47, 1 9; the answer lists them, where yes or no is asked"
+  },
+  {
+   "id": "db/042_Predict/17",
+   "class": "key",
+   "level": "likely_correct",
+   "mark": 0.9644,
+   "question": "What are the 3 lowest final grades of students who have more than 10 absences?",
+   "key": "[4, 14, 17]",
+   "read_as": "G3 of the 3 lines with the lowest G3 on \"Predict\" where absences is above 10",
+   "answer": [
+    [
+     "4",
+     "4.0"
+    ],
+    [
+     "5",
+     "5.0"
+    ],
+    [
+     "5",
+     "5.0"
+    ]
+   ],
+   "table": "G3 among the 66 lines with absences above 10, lowest first: [4, 5, 5]"
+  },
+  {
+   "id": "db/042_Predict/18",
+   "class": "two readings",
+   "level": "likely_correct",
+   "mark": 0.9498,
+   "question": "What are the top 4 ages of students whose mother's education level is above 3?",
+   "key": "[15, 16, 18, 17]",
+   "read_as": "age of the 4 lines with the highest age on \"Predict\" where Medu is above 3",
+   "answer": [
+    [
+     "20",
+     "20.0"
+    ],
+    [
+     "19",
+     "19.0"
+    ],
+    [
+     "19",
+     "19.0"
+    ]
+   ],
+   "table": "age among the 131 lines with Medu above 3: the four highest [20, 19, 19, 19], the four most frequent [15, 16, 18, 17]"
+  },
+  {
+   "id": "db/045_Predict/16",
+   "class": "two readings",
+   "level": "likely_correct",
+   "mark": 0.8876,
+   "question": "What are the top 5 most popular scores?",
+   "key": "[0, 35, 23, 1, 26]",
+   "read_as": "popularity of the 5 lines with the highest popularity on \"Predict\"",
+   "answer": [
+    [
+     "94",
+     "94.0"
+    ],
+    [
+     "93",
+     "93.0"
+    ],
+    [
+     "92",
+     "92.0"
+    ]
+   ],
+   "table": "popularity: the five highest [94, 93, 92, 88, 87], the five most frequent [0, 35, 23, 1, 26]"
+  },
+  {
+   "id": "db/045_Predict/5",
+   "class": "key",
+   "level": "very_likely_correct",
+   "mark": 0.9962,
+   "question": "What's the average song duration in the dataset?",
+   "key": "228998.0798095238",
+   "read_as": "the average of duration_ms on \"Predict\"",
+   "answer": [
+    [
+     "228986.69315420894"
+    ]
+   ],
+   "table": "the average of duration_ms over 21,000 lines (9 empty) is 228986.693"
+  },
+  {
+   "id": "db/047_Bank/17",
+   "class": "tie",
+   "level": "likely_correct",
+   "mark": 0.9818,
+   "question": "What are the five customer IDs with the highest credit limit?",
+   "key": "[34516.0, 34516.0, 34516.0, 34516.0, 34516.0]",
+   "read_as": "id of the 5 lines with the highest credit_limit on \"Bank\"",
+   "answer": [
+    [
+     "6142",
+     "34516.0"
+    ],
+    [
+     "8479",
+     "34516.0"
+    ],
+    [
+     "1571",
+     "34516.0"
+    ]
+   ],
+   "table": "362 customers hold the highest credit_limit, 34516.0"
+  },
+  {
+   "id": "db/049_Boris/12",
+   "class": "two readings",
+   "level": "likely_correct",
+   "mark": 0.9276,
+   "question": "Who are the top three authors (by ID) with the most followers?",
+   "key": "[3131144855, 3131144855, 3131144855]",
+   "read_as": "the 3 values of author_id<gx:category> with the highest highest of user_followers_count<gx:number> on \"Boris\"",
+   "answer": [
+    [
+     "3131144855",
+     "3543402.0"
+    ]
+   ],
+   "table": "1 author_id in 3,220 lines: one author, or the author of each of three lines"
+  }
+ ]
+}

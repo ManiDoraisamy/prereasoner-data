@@ -9,6 +9,137 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The mark outside dev, read on DataBench's training questions: of 29 answers served with no warning and graded wrong, 2 are the engine's misreadings, 11 are keys their tables contradict, 6 are ties and 10 are questions that read two ways; fitted on such answers the mark ranks them no better (2026-12-26)
+
+What it says of the product: on 339 marked answers from outside the sets the mark is fitted on, the mark warned of,
+or sent to the retry, 11 of the engine's 13 misreadings, and no answer at "very likely correct" is the engine's
+error. The grades alone say 29 of 309 answers served with no warning are wrong (9.4%); by the tables 2 of them are
+the engine's. Nothing served changes: no engine file, grader, key, loader or mark formula is touched, and a published
+key stays the measure on a public set. No call was made and nothing was paid.
+
+**Why it was read.** The gate below shows the levels meaning less on never-read questions than on dev: on
+`databench-unread` 38 of 279 answers served unmarked are graded wrong, and the mark orders a right answer above a
+wrong one 0.757 of the time, against 0.903 out of fold on DataBench's dev questions. Before asking the owner for a paid sample to fit the
+mark on answers from outside dev, the question was whether such a fit could rank them better. The never-read sets are
+totals only. `databench-train`, the find set, may be opened: 400 of DataBench's gold training questions, read for
+diagnosis (rules have been written from them; the mark has never been fitted on them), never a gate or a test. Today's engine has no recorded calls for it (its request bodies changed on
+2026-12-25), so the answers are those of commit a3815cf7 (2026-12-22, the mark formula in place, the kept run
+`ops-find-final`): 60 questions refused for their workbook's size, 339 answers marked. That run was replayed on its
+own commit from its committed calls with each mark's 57 facts kept beside it: 400 of 400 the same answer and level,
+no call missing, and the formula in place gives every recorded mark back exactly.
+
+**1. Fitted on answers from outside dev, the same facts rank them no better.** Each row scored on the 339 find
+answers; "dev + find" and "find" are out of fold by workbook (ten folds, 32 workbooks), so no answer is scored by a
+fit that read its workbook. The cuts are the ones in place, by the mark's number alone (one right answer at 0.994 is
+served warned by another rule, so 310 here is 309 by level).
+
+| The 57 facts fitted on | AUC | Log loss | No warning, wrong | Very likely correct, wrong | Right, warned or retried |
+|---|---|---|---|---|---|
+| dev: the formula in place | 0.794 | 0.361 | 29 of 310 (9.4%) | 5 of 140 | 16 |
+| dev, refitted on this branch's decisions | 0.773 | 0.368 | 28 of 311 | 8 of 168 | 14 |
+| dev and the find answers | 0.757 | 0.349 | 27 of 309 | 5 of 103 | 15 |
+| the find answers alone | 0.728 | 0.345 | 26 of 306 | 2 of 32 | 17 |
+| the formula in place, recalibrated on the find answers (two numbers) | 0.775 | 0.314 | 28 of 308 | 2 of 13 | 17 |
+| no fit: one minus the choice's "none" | 0.765 | | | | |
+
+AUC less the formula in place, answers resampled 4,000 times: dev and the find answers -0.036 (95% -0.067 to
+-0.012); the find answers alone -0.065 (-0.123 to -0.013). A fit on these answers calibrates better (log loss 0.361
+to 0.345) by calling fewer answers very likely correct, and orders them worse. So a paid fitting sample would not buy
+ranking, and section 2 says why: most of what it would be fitted against is not the engine's error.
+
+**2. What the 42 answers graded wrong are, by their tables.** Each key was set beside its table
+(`regress/sets/reviews/2026-12-26/databench_find_keys.json`, every answer; `scripts/keys_against_tables.py` computes
+the table's side).
+
+| Class | Served with no warning (29) | Warned, or owed a retry (13) |
+|---|---|---|
+| The key is not the table's answer under any reading, and the engine's answer is | 11 | 0 |
+| A tie at the cut: more lines hold the value than the question asks for | 6 | 1 |
+| The wording, or two columns, give two answers and the key takes the other | 10 | 1 |
+| The engine misread the question | 2 | 11 |
+
+The rows, as the tables hold them:
+
+- `028_Predict/0` "Are there any individuals ... above 60 years of age?": the key is False; Age reaches 81 in 768
+  lines. The engine's Yes carries "very likely correct" and is graded wrong.
+- `028_Predict/1` "Does anyone have a Diabetes Pedigree Function score above 2.5?": the key is True; the column
+  reaches 2.42.
+- `033_Employee/9` "the most common marital status": the key is Married; Together holds 7,086 lines, Single 4,845,
+  Married 3,068.
+- `033_Employee/11` the most common salary among sales employees with a work accident: the key is low; medium 285,
+  low 265, high 37.
+- `028_Predict/16` the ages of the four with the most pregnancies: the key is [51, 67, 67, 67]; the lines with 17,
+  15, 14 and 14 pregnancies hold ages [47, 43, 46, 38]. `028_Predict/18` likewise: the key [0, 0, 0, 0, 0], the
+  table [78, 70, 40, 82, 66].
+- `042_Predict/17` the three lowest final grades among more than 10 absences: the key is [4, 14, 17]; the table's
+  are [4, 5, 5].
+- `029_NYTimes/18` the lengths of the five longest headlines: the key is [96, 96, 95, 95, 95]; the longest hold
+  [145, 143, 143, 138, 137] characters.
+- `045_Predict/5` the average song duration: the key is 228998.08; the column's average over 21,000 lines, 9 of them
+  empty, is 228986.69.
+- `019_Aircraft/13` the five places with the most incidents: four of the key's five places are no cell of the
+  column, whose cells are cut short as published ("Havana-José ...", 106 lines).
+- Ties: `047_Bank/17` asks five customer ids with the highest credit limit and 362 customers hold it;
+  `031_Trustpilot/10` asks the country with the fewest reviews and 40 country codes hold one each;
+  `029_NYTimes/15` asks four articles with the fewest keywords and 5,951 hold none.
+- Two readings: `025_Data/5` "the lowest ranking value", where Ranking runs from 1 to 11 and the key takes 11, the
+  worst place; `045_Predict/16` "the top 5 most popular scores", the five highest popularity values or the five most
+  frequent; `013_Roller/19` the six oldest coasters by `year_introduced`, which every line holds, or by
+  `opening_date_clean`, empty in 250 lines, which the key used.
+- The two misreadings served with no warning, both just above the cut (0.710): `007_Fifa/3` (0.733) reads "taller
+  than 6 feet" as `Height_ft` is "6"; `025_Data/0` (0.751) reads "the most visited URL" as the keyword with the most
+  lines.
+
+**3. The same 339 answers by level, three ways.** "The tables' own answers right" counts the wrong keys and the ties
+as right (18 answers); the last column also leaves the 11 questions that read two ways out.
+
+| | As the keys grade | The tables' own answers right | And the two readings left out |
+|---|---|---|---|
+| Right of marked | 297 of 339 | 315 of 339 | 315 of 328 |
+| Served with no warning, wrong | 29 of 309 (9.4%) | 12 of 309 (3.9%) | 2 of 299 (0.7%) |
+| Very likely correct, right | 134 of 139 | 138 of 139 | 138 of 138 |
+| Likely correct, right | 146 of 170 | 159 of 170 | 159 of 161 |
+| Likely wrong, right | 15 of 19 | 16 of 19 | 16 of 18 |
+| Very likely wrong, right | 2 of 11 | 2 of 11 | 2 of 11 |
+| The mark orders a right answer above a wrong one (AUC) | 0.794 | 0.906 | 0.987 |
+
+Graded by the tables, a fit on these answers still ranks no better than the formula in place: 0.893 with dev and the
+find answers against 0.906 (-0.011, 95% -0.039 to +0.009), and 0.987 against 0.987 with the two readings left out.
+
+**4. Where "likely correct" begins, on these answers.** The cut in place is 0.710. The owner's decision, not changed
+here; this is what a higher cut would do on this set.
+
+| Cut | No warning | Wrong by the keys | Wrong by the tables | The engine's misreadings | Right by the tables, warned or retried |
+|---|---|---|---|---|---|
+| 0.710 (in place) | 310 | 29 | 12 | 2 | 17 |
+| 0.80 | 304 | 26 | 9 | 0 | 20 |
+| 0.90 | 293 | 22 | 8 | 0 | 30 |
+| 0.95 | 255 | 12 | 2 | 0 | 62 |
+| 0.986 (very likely correct) | 140 | 5 | 1 | 0 | 176 |
+
+**What this does and does not show.**
+
+- It shows the mark's gap outside dev, as the grades give it on DataBench, is mostly not the mark's: 27 of the 29
+  answers the grades call wrong with no warning are a wrong key, a tie or a question with two answers. No fit of the
+  mark can rank those, because nothing about the question or the choice separates them from right answers.
+- It does not show the same of the never-read set `databench-unread`, whose questions cannot be opened. They are the
+  same publisher's questions and keys, so it is likely, and it is not verified.
+- It is one reader's verdicts and one-sided: only answers graded wrong were read, so an answer graded right against a
+  wrong key is not found. The key and tie verdicts are computed from the tables; the two-readings and misreading
+  verdicts are judgments, each written beside its rows.
+- It is the engine of 2026-12-22, the last with recorded calls for this set. Reading it on today's engine costs API
+  calls, which were not made.
+- WikiTableQuestions' and HiTab's find sets were not read this way: their latest kept runs (2026-12-03 and
+  2026-12-05) are older than the mark formula in place.
+- A tie at an ordered cut is something the engine knows when it runs the query and the mark does not read. Seven of
+  the 42 are filed as ties, and `038_Stroke/0` (56 people hold the highest age) is an eighth, filed under two
+  readings because the engine listed them where yes or no was asked. Nothing is built on it here.
+
+**Run it again.** `python -X utf8 regress/sets/reviews/2026-12-26/scripts/keys_against_tables.py` (the record against
+the tables, and section 3) and `.../mark_fit_outside_dev.py --dev regress/results/dev_decisions/TAG [--tables]
+[--drop]` (sections 1 and 4, on the records of a dev replay that keeps its decisions: this branch's at df1267b6 gave
+the figures above). Worktree at 83e79c1e, clean but for this entry and the review's folder.
+
 ## The refit rule is asked of the sets the mark formula is fitted on: a tabs run that added one unmarked answer could never have been kept; the gate below is owed again on the files that land (2026-12-26)
 
 Branch `claude/mark-and-measurement-45c87b`, after 42f90cfe (the entry below). No answer, mark, grade or record
