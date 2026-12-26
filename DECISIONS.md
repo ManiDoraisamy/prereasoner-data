@@ -76,6 +76,8 @@ sends its tables whole.
 - **A change that adds answers refits the mark in the same change.** A dev run that gives answers unmarked that its
   reference did not is kept only under a formula fitted on that run's decisions, named by their hash
   (`decisions_hash`, the formula's `fitted_on`; `refit_owed`). The hash does not depend on the formula's own marks.
+  The rule holds for the sets the formula names as fitted on (its provenance's `sets`: the four dev sets) and for no
+  other: the demo set and the tabs set, which no fit reads, owe none.
 - **A candidate is one answer with another where their rows are the same with the cells in the order the answer gives
   them** (`engine/program/execute.py` `arranged`, which `answered` itself uses; `answer.py` `_listing`). How a cell is
   written tells no answer from another.

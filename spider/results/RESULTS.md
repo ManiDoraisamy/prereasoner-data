@@ -9,6 +9,41 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The refit rule is asked of the sets the mark formula is fitted on: a tabs run that added one unmarked answer could never have been kept; the gate below is owed again on the files that land (2026-12-26)
+
+Branch `claude/mark-and-measurement-45c87b`, after 42f90cfe (the entry below). No answer, mark, grade or record
+changes: the product effect is none.
+
+**The defect** (found by the session building relative dates, reading this branch). A dev run that gives answers
+unmarked that its reference did not is kept only under a mark formula fitted on that run's decisions (`refit_owed`,
+bf5aed31), and the rule was asked of every set but the demo set. The formula is fitted on the four dev sets
+(`training/marks/fit.py` `SETS`, its provenance's `sets`), so its `fitted_on` can never name the tabs set, which main
+added to the replay on 2026-12-25 (281a52c0): a tabs run with one more unmarked answer than its reference owed a
+refit no fit could pay, and the set's reference could never have been kept again. It is the class of the demo defect
+in the entry below: a rule written for the four dev sets, met by a set that joined the replay later. The merge
+brought the set in, and nothing read the rule on it.
+
+**The fix.** The rule is asked of the sets the formula in place names. `fitted_on()` reads the provenance's `sets`,
+each with the hash of its decisions (none for the formula in place, fitted before 2026-12-25: a dev set that adds an
+answer owes its refit, as before), and `refit_owed` returns nothing for a set the formula does not name. The demo
+set's special case goes, the formula naming neither set. `tests/test_dev_runner.py`
+`test_a_set_the_mark_formula_is_not_fitted_on_owes_no_refit` fails without it ("tabs: no fit reads it, and it owes a
+refit").
+
+**Read on the records** (`mark-measure/gate/refit_dry.py m4`; nothing kept). Against main's kept references the
+branch's final replay adds no unmarked answer on any of the six sets, so the landing owes no refit. Outside the
+test's examples, on those records with one reference answer made a warned one: the tabs set and the demo set owe
+nothing; the WikiTableQuestions set owes its refit, and owes nothing under a formula that names that run's decisions.
+
+**The gate.** `regress/run_dev_decisions.py` is one of the files the gate's stamp covers (its loaders), so the record
+of the entry below names 42f90cfe's files. On this tree the engine and the settings are the record's and the loaders'
+hash is not, and `check_gate` permits no keep. The gate is read again, from records, on the files that land. Another
+session's engine change (relative dates in a question that states today) is due on main first; the read follows that
+merge, so these sets are read once more and not twice.
+
+Tests: the dev runner's suite 22 passed (one new), the keep gate's 35, the mark's 10; CI's ruff command clean; compiles
+on 3.11 and 3.14; the dev runner's suite with no torch to import.
+
 ## The keep gate on the merged files: no first answer, no list and no level moves on 1,960 never-read questions (0 won, 0 lost, unmarked wrong 167 = 167, 237 = 237 right after the owed retry); kept, no accuracy gain claimed. The unkept formula's fact leaves the engine, and the demo set's answers are read as served again (2026-12-26)
 
 Branch `claude/mark-and-measurement-45c87b`, commits 484ec9a4, 56d80610, 2aba8379 and df1267b6, after 176312a3 (the

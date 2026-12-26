@@ -723,11 +723,12 @@ def test_a_run_that_adds_unmarked_answers_is_kept_only_under_a_formula_fitted_on
     held = {"a": record("a", "likely_correct"), "b": record("b", "likely_wrong")}
     same = [record("a", "likely_correct"), record("b", "likely_wrong")]
     added = [record("a", "likely_correct"), record("b", "likely_correct", right=False)]
-    assert dev.refit_owed("messy", same, held, {}) is None, "a run that adds no unmarked answer owes no refit"
-    owed = dev.refit_owed("messy", added, held, {})
+    before = {"messy": None}     # a formula fitted on the set before its provenance named the decisions (2026-12-25)
+    assert dev.refit_owed("messy", same, held, before) is None, "a run that adds no unmarked answer owes no refit"
+    owed = dev.refit_owed("messy", added, held, before)
     assert owed and "1 answers unmarked" in owed and "1 of them wrong" in owed and "training.marks.fit" in owed, owed
     assert dev.refit_owed("messy", added, held, {"messy": dev.decisions_hash(added)}) is None
-    assert dev.refit_owed("messy", added, held, {"messy": dev.decisions_hash(same)}) and dev.refit_owed("demo", added, held, {}) is None
+    assert dev.refit_owed("messy", added, held, {"messy": dev.decisions_hash(same)}) and dev.refit_owed("demo", added, held, before) is None
     remarked = [record("a", "very_likely_correct", mark=0.99), record("b", "likely_correct", right=False, mark=0.8)]
     assert dev.decisions_hash(remarked) == dev.decisions_hash(added), "the hash moved with the formula's marks"
     assert dev.decisions_hash([record("a", "likely_correct", mass=2.5), added[1]]) != dev.decisions_hash(added)
@@ -736,9 +737,44 @@ def test_a_run_that_adds_unmarked_answers_is_kept_only_under_a_formula_fitted_on
     assert counts["added"] == [1, 1] and counts["unwarned_wrong"] == 0, counts     # label "wrong" is what the tally counts; the pair counts the added answer
 
 
+def test_a_set_the_mark_formula_is_not_fitted_on_owes_no_refit() -> None:
+    """The mark formula is fitted on the sets its provenance names (training/marks/fit.py ``sets``: the four dev sets),
+    and the tabs set joined the replay on 2026-12-25: the formula's ``fitted_on`` never names it, so a tabs run that
+    came to give one answer unmarked owed a refit no fit could pay, and its reference could never be kept again. The
+    rule holds for the sets the formula in place names (fitted_on) and for no other. A set of a formula fitted before
+    its provenance named its decisions (2026-12-25) is named with no hash, and owes its refit."""
+    from engine.program import mark
+    from regress import run_dev_decisions as dev
+
+    def record(key, level, right=True):
+        return {"id": key, "level": level, "mark": 0.9, "pick": 0, "listed_right": [right], "miss": None, "error": None,
+                "decided": [{"list": "stock", "right": right, "alike": False, "differs": False, "fresh": False, "another": False,
+                             "mark": 0.9, "kind": "answered", "facts": {"mass": 2.0}}]}
+
+    held = {"a": record("a", "likely_correct"), "b": record("b", "likely_wrong")}
+    added = [record("a", "likely_correct"), record("b", "likely_correct", right=False)]
+    place = mark.MARK
+    with tempfile.TemporaryDirectory() as folder:
+        try:
+            mark.MARK = Path(folder) / "mark.json"
+            mark.MARK.write_text(json.dumps({"provenance": {"sets": ["messy", "wtq"], "fitted_on": {"wtq": dev.decisions_hash(added)}}}),
+                                 encoding="utf-8")
+            fitted = dev.fitted_on()
+        finally:
+            mark.MARK = place
+    for name in ("tabs", "demo"):
+        assert dev.refit_owed(name, added, held, fitted) is None, f"{name}: no fit reads it, and it owes a refit"
+    assert fitted == {"messy": None, "wtq": dev.decisions_hash(added)}, fitted
+    assert dev.refit_owed("messy", added, held, fitted), "a set the formula names with no hash owes its refit"
+    assert dev.refit_owed("wtq", added, held, fitted) is None
+    in_place = dev.fitted_on()     # the formula in place names the sets it was fitted on, every one a set of the replay
+    assert in_place and set(in_place) <= set(dev.SETS), in_place
+
+
 TESTS = [
     test_the_pick_is_graded_as_a_served_request_gives_it, test_a_demo_pick_is_run_as_served_on_its_open_request_database,
     test_a_run_that_adds_unmarked_answers_is_kept_only_under_a_formula_fitted_on_it,
+    test_a_set_the_mark_formula_is_not_fitted_on_owes_no_refit,
     test_keep_refuses_a_selection_of_the_set,
     test_a_set_of_no_question_is_no_reference,
     test_resume_asks_a_saved_miss_and_error_again_and_totals_every_row,

@@ -18,8 +18,8 @@ A record says what was served and what the mark read of it (2026-12-25): ``list`
 it, both deterministic emitters in exact decimals, beside the rows the choice read on SQLite's floats
 (``as_served``, served_answer): another answer than the choice read is graded as the person gets it and is a mismatch.
 Each set's summary counts every mark's answers by the list that served, and the answers the run gives unmarked that
-its reference did not, with how many of them are wrong (gate's ``added``); a run that adds such answers is kept only
-under a mark formula fitted on its own decisions (refit_owed).
+its reference did not, with how many of them are wrong (gate's ``added``); on a set the mark formula is fitted on, a
+run that adds such answers is kept only under a formula fitted on its own decisions (refit_owed).
 
 A workbook's questions share one request database (engine/prepared.py scratch_database), as a conversation's turns
 share a prepared workbook. The stock reader keeps the vectors of the texts it read before, and a batch's padding can
@@ -544,15 +544,16 @@ def gate(rows: list[dict], held: dict) -> dict:
 def refit_owed(name: str, rows: list[dict], held: dict, fitted_on: dict) -> str | None:
     """Why a run's records of set ``name`` cannot become its reference yet, or None: the run gives answers unmarked
     that its reference (``held``) did not, and the mark formula in place was not fitted on this run's decisions
-    (``fitted_on``: its provenance's hash of each set's, decisions_hash). A change that adds answers adds them to what
-    the mark describes; its formula is fitted on them in the same change (training/marks/fit.py --reference on this
-    run's records, promoted, the set replayed), not after it: of the 24 dev answers the engine came to give unmarked
-    between 2026-12-20 and 2026-12-25 six were wrong, under a formula fitted before any of them. The demo set is
-    graded on rows and no formula is fitted on it."""
-    if name == "demo":
+    (``fitted_on``: each set the formula is fitted on with the hash of its decisions, decisions_hash). A change that
+    adds answers adds them to what the mark describes; its formula is fitted on them in the same change
+    (training/marks/fit.py --reference on this run's records, promoted, the set replayed), not after it: of the 24 dev
+    answers the engine came to give unmarked between 2026-12-20 and 2026-12-25 six were wrong, under a formula fitted
+    before any of them. A set the formula is not fitted on owes none, no fit being able to pay it: the demo set,
+    graded on rows, and the tabs set, read for what a client sends."""
+    if name not in fitted_on:
         return None
     added = [row for row in rows if row.get("level") in UNMARKED and (held.get(row["id"]) or {}).get("level") not in UNMARKED]
-    if not added or fitted_on.get(name) == decisions_hash(rows):
+    if not added or fitted_on[name] == decisions_hash(rows):
         return None
     wrong = sum(not pick_right(row) for row in added)
     return (f"it gives {len(added)} answers unmarked that the reference did not ({wrong} of them wrong), and the mark formula in place "
@@ -1720,10 +1721,13 @@ class DemoRequests:
 
 
 def fitted_on() -> dict:
-    """{set: the hash of the decisions the mark formula in place was fitted on} (its provenance, written by
-    training/marks/fit.py); empty for a formula fitted before 2026-12-25."""
-    from engine.program.mark import MARK
-    return (json.loads(MARK.read_text(encoding="utf-8")).get("provenance") or {}).get("fitted_on") or {}
+    """{set: the hash of its decisions} for each set the mark formula in place was fitted on (its provenance, written
+    by training/marks/fit.py: ``sets``, and from 2026-12-25 ``fitted_on``); None for a set of a formula fitted before,
+    whose provenance names its sets and not their decisions."""
+    from engine.program import mark
+    provenance = json.loads(mark.MARK.read_text(encoding="utf-8"))["provenance"]
+    hashes = provenance.get("fitted_on") or {}
+    return {name: hashes.get(name) for name in provenance["sets"]}
 
 
 def check_sqlite() -> None:
