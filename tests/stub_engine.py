@@ -92,10 +92,12 @@ class H(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
-    def _send(self, code, obj):
+    def _send(self, code, obj, retry_after=None):
         b = json.dumps(obj).encode()
         self.send_response(code)
         self.send_header("Content-Type", "application/json")
+        if retry_after:
+            self.send_header("Retry-After", str(retry_after))
         self.send_header("Content-Length", str(len(b)))
         self.end_headers()
         self.wfile.write(b)
@@ -125,7 +127,7 @@ class H(BaseHTTPRequestHandler):
             self.wfile.write(body)
             return
         if path in ("/api/reason", "/api/knowledge") and req.get("jobId") in ENGINE_RATE_LIMITED:
-            self._send(429, {"error": "request rate limit exceeded"})
+            self._send(429, {"error": "request rate limit exceeded"}, retry_after=37)
             return
         if path in ("/api/reason", "/api/knowledge") and req.get("jobId") in LOSE_FIRST_RESPONSE:
             LOSE_FIRST_RESPONSE.discard(req.get("jobId"))

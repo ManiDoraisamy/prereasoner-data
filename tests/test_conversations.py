@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 import threading
 from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from engine import conversations
@@ -891,6 +893,410 @@ def test_an_api_keys_chat_is_one_conversation_named_by_its_key():
         pass
     else:
         raise AssertionError("an id and a key are one name too many")
+
+
+class _Store:
+    """The chat tables as engine/conversations.py meets them, in SQLite: its own statements run, so what one replaces,
+    counts or deletes is what a test sees. A connection holds the store until it closes, as the statements' locks do,
+    and each begins a second after the last. ``meanwhile`` is called once, just after a chat's tables are next read."""
+
+    TABLES = """
+        CREATE TABLE user_profile (user_id text PRIMARY KEY, last_seen timestamptz);
+        CREATE TABLE auth_principal (firebase_uid text PRIMARY KEY, principal_id text NOT NULL UNIQUE);
+        CREATE TABLE conversation (conversation_id text PRIMARY KEY, initial_prompt text, tables jsonb, source_hash text,
+          dataset_version bigint NOT NULL DEFAULT 1, source_bytes bigint NOT NULL DEFAULT 0,
+          state_bytes bigint NOT NULL DEFAULT 0, last_active_at timestamptz, expires_at timestamptz);
+        CREATE TABLE user_conversation (user_id text, conversation_id text, PRIMARY KEY (user_id, conversation_id));
+        CREATE TABLE conversation_turn (conversation_id text, seq integer, status text, analysis jsonb, retry jsonb,
+          turn_bytes bigint, dataset_version integer);
+        CREATE TABLE analysis (analysis_id text PRIMARY KEY, conversation_id text NOT NULL, slug text NOT NULL,
+          latest_question text NOT NULL DEFAULT '', latest_revision integer NOT NULL DEFAULT 0,
+          stale boolean NOT NULL DEFAULT false, created_at timestamptz DEFAULT (now()),
+          updated_at timestamptz DEFAULT (now()), UNIQUE (conversation_id, slug));
+        CREATE TABLE analysis_revision (analysis_id text NOT NULL REFERENCES analysis ON DELETE CASCADE,
+          revision integer NOT NULL, action text, question text, status text, input_hash text, dataset_version bigint,
+          response jsonb, response_bytes bigint NOT NULL DEFAULT 0, created_at timestamptz DEFAULT (now()),
+          completed_at timestamptz, PRIMARY KEY (analysis_id, revision));
+    """
+    # What a statement says in PostgreSQL's words alone, as SQLite says it.
+    WORDS = (('"chat".', ""), ("%s", "?"), ("::jsonb", ""), (" FOR UPDATE", ""), ("now() - interval '1 hour'", "hour_ago()"),
+             ("#>> '{check,state}'", "->> '$.check.state'"), ('DELETE FROM "analysis" a ', 'DELETE FROM "analysis" AS a '))
+
+    def __init__(self):
+        sqlite3.register_converter("jsonb", json.loads)
+        self.now, self.meanwhile, self.statements = datetime(2026, 12, 26, tzinfo=timezone.utc), None, []
+        self.lock = threading.RLock()
+        self.db = sqlite3.connect(":memory:", check_same_thread=False, isolation_level=None,
+                                  detect_types=sqlite3.PARSE_DECLTYPES)
+        for name, arguments, value in (("now", 0, lambda: self.now.isoformat()),
+                                       ("hour_ago", 0, lambda: (self.now - timedelta(hours=1)).isoformat()),
+                                       ("hashtext", 1, lambda name: 1), ("pg_advisory_xact_lock", 1, lambda key: None)):
+            self.db.create_function(name, arguments, value)
+        self.db.executescript("PRAGMA foreign_keys = ON;" + self.TABLES)
+
+    def connect(self):
+        """What engine.pg._pg gives."""
+        self.lock.acquire()
+        self.now += timedelta(seconds=1)
+        self.db.execute("BEGIN")
+        return SimpleNamespace(cursor=lambda: _StoreCursor(self), commit=lambda: self._end("COMMIT; BEGIN"),
+                               rollback=lambda: self._end("ROLLBACK; BEGIN"), close=self._close)
+
+    def _end(self, how):
+        for statement in how.split("; "):
+            self.db.execute(statement)
+
+    def _close(self):
+        self._end("ROLLBACK")
+        read = self.statements and self.statements[-1].startswith("SELECT c.tables, c.source_hash")
+        other, self.meanwhile = (self.meanwhile, None) if read else (None, self.meanwhile)
+        self.lock.release()
+        if other is not None:
+            other()
+
+    def rows(self, statement, *params):
+        with self.lock:
+            return self.db.execute(statement, params).fetchall()
+
+    @property
+    def tables(self):
+        """The tables the store's one chat holds, or None before its first upload."""
+        held = self.rows("SELECT tables FROM conversation")
+        return held[0][0] if held else None
+
+    @property
+    def version(self):
+        return self.rows("SELECT dataset_version FROM conversation")[0][0]
+
+    def wrote(self):
+        """The writes to a chat's own row since last asked: its tables stored, its life extended, or neither."""
+        said = [text.split("SET ")[1].split(" ")[0] if "SET" in text else "tables" for text in self.statements
+                if text.startswith(('UPDATE "conversation" SET', 'INSERT INTO "conversation"'))]
+        self.statements.clear()
+        return said
+
+
+class _StoreCursor:
+    def __init__(self, store):
+        self.store, self.at = store, store.db.cursor()
+        self.fetchone, self.fetchall = self.at.fetchone, self.at.fetchall
+
+    @property
+    def rowcount(self):
+        return self.at.rowcount
+
+    def execute(self, statement, params=()):
+        for theirs, ours in self.store.WORDS:
+            statement = statement.replace(theirs, ours)
+        self.store.statements.append(statement)
+        self.at.execute(statement, [value.isoformat() if isinstance(value, datetime) else value for value in params])
+
+
+_FORM = ("Response ID,Name,Notes,Score\n"
+         "r1,Asha,first,10\n"
+         'r2,Ben,"two lines,\nand a comma",20\n'
+         "r3,Chen,,30\n")
+
+
+def _uploaded(tables):
+    """Tables {name: CSV} as a chat stores them once they are sent whole."""
+    from engine.request_validation import validate_tables
+
+    return conversations._store_tables(validate_tables([{"name": name, "data": data} for name, data in tables.items()]))
+
+
+def _held(stored, *files):
+    """The tables {name: CSV} a chat holding ``stored`` holds after a request's files, as the sync route applies them."""
+    from engine.changed_rows import held_tables
+    from engine.request_validation import validate_files
+
+    tables = held_tables(_uploaded(stored), validate_files(
+        [{"name": name, "data": data, **({"key": key} if key else {})} for name, data, key in files]))
+    return {table["display_name"]: table["data"] for table in tables}
+
+
+def _changed(rows, stored=_FORM, key="Response ID"):
+    """The table after one file of changed rows, its header the form's."""
+    return _held({"responses": stored}, ("responses", "Response ID,Name,Notes,Score\n" + rows, key))["responses"]
+
+
+def test_changed_rows_make_the_table_the_whole_file_makes():
+    """A form's responses (2026-12-26): its table is sent whole once and then, with each question, only the
+    responses added, edited or deleted since. The table the chat then holds is, byte for byte, the one sent whole, so
+    its snapshot has the same hash and its answers are the same."""
+    whole = ("Response ID,Name,Notes,Score\n"
+             "r1,Asha,first,10\n"
+             'r2,Ben,"now ""quoted"",\nthree\nlines",25\n'
+             "r4,Dina,new,40\n"
+             "r5,Eli,newer,50\n")
+    changes = 'r4,Dina,new,40\nr2,Ben,"now ""quoted"",\nthree\nlines",25\nr3,,,\nr5,Eli,newer,50\n'
+    merged = _changed(changes)
+    assert merged == whole, merged
+    assert conversations.source_snapshot_hash(_uploaded({"responses": merged})) == \
+        conversations.source_snapshot_hash(_uploaded({"responses": whole}))
+    assert _changed(changes, stored=merged) == whole, "the same file applied again leaves the table as it is"
+    # A table and a file whose last line has no line end hold the same rows.
+    assert _changed(changes.rstrip("\n"), stored=_FORM.rstrip("\n")) == whole
+
+
+def test_a_keys_rows_take_the_place_of_all_the_rows_the_table_holds_for_it():
+    """A repeating section is a table of its own with several rows a response: a response edited sends all its rows, and
+    they take the place of the first the table holds, however many it held."""
+    items = "Response ID,Item,Qty\nr1,Pen,1\nr2,Ink,2\nr1,Pad,3\nr3,Cap,4\n"
+
+    def after(rows, key="Response ID"):
+        return _held({"items": items}, ("items", "Response ID,Item,Qty\n" + rows, key))["items"].splitlines()[1:]
+
+    assert after("r1,Pen,9\nr1,Box,8\nr1,Bag,7\n") == ["r1,Pen,9", "r1,Box,8", "r1,Bag,7", "r2,Ink,2", "r3,Cap,4"]
+    assert after("r1,,\n") == ["r2,Ink,2", "r3,Cap,4"], "a row that is empty but for its key removes all its key's rows"
+    assert after("r9,,\n") == items.splitlines()[1:], "a key the table does not hold has no row to remove"
+    assert after("r7,Map,1\nr2,Ink,5\nr7,Key,2\nr6,Nib,3\n") == \
+        ["r1,Pen,1", "r2,Ink,5", "r1,Pad,3", "r3,Cap,4", "r7,Map,1", "r7,Key,2", "r6,Nib,3"], "new keys in their order"
+    # Key values are compared as their exact text, in whichever column holds them.
+    assert after("R1,Pen,9\n") == items.splitlines()[1:] + ["R1,Pen,9"]
+    assert after("r8,Ink,6\n", key="Item") == ["r1,Pen,1", "r8,Ink,6", "r1,Pad,3", "r3,Cap,4"]
+    # A row with no value at all is no row; a key of nought is a key.
+    assert after(",,\nr3,Cap,0\n") == ["r1,Pen,1", "r2,Ink,2", "r1,Pad,3", "r3,Cap,0"]
+
+
+def test_changed_rows_a_table_cannot_take_are_refused_with_the_code_their_caller_acts_on():
+    """A chat that no longer holds the table, or holds it with other columns, cannot tell what the rows change: 409, and
+    the caller sends its tables whole. Rows that cannot be told apart are its caller's mistake: 400."""
+    from engine.request_validation import RequestValidationError
+
+    header = "Response ID,Name,Notes,Score\n"
+
+    def refused(files, stored={"responses": _FORM}):
+        try:
+            _held(stored, *files)
+        except RequestValidationError as exc:
+            return exc.status_code, exc.code
+        raise AssertionError("the files were taken")
+
+    row = "r1,Asha,first,11\n"
+    changes = ("responses", header + row, "Response ID")
+    assert refused([changes], {}) == refused([changes], {"items": "a,b\n1,2\n"}) == (409, "table_not_held")
+    for other in ("Response ID,Name,Score,Notes\n", "Response ID,Name,Notes,Total\n", "Response ID,Name,Notes,Score,Age\n",
+                  "Response ID,Name,Notes\n"):
+        assert refused([("responses", other + row, "Response ID")]) == (409, "columns_differ"), other
+    assert refused([("responses", header + row, "response id")]) == (400, "key_missing")
+    assert refused([("responses", header + row, " ")]) == (400, "key_missing")
+    assert refused([("responses", header + ",Asha,first,11\n", "Response ID")]) == (400, "key_missing")
+    assert refused([], {}) == (400, "table_required"), "nothing attached and nothing held"
+    # A header quoted otherwise names the same columns.
+    quoted = ("responses", '"Response ID","Name","Notes","Score"\n' + row, "Response ID")
+    assert _held({"responses": _FORM}, quoted)["responses"] == _changed(row)
+
+
+def test_changed_rows_are_of_the_table_their_file_names_whatever_its_identifier():
+    """An identifier is given among a request's tables (canonical_table_names), so the one a file sent alone has says
+    nothing of the table it is of: "2024 orders ₹" and "2024 orders €" are "2024_orders" and "2024_orders_2" together,
+    each "2024_orders" alone, and tables named in no Latin letter "t0" and "t1". Changed rows of the second went into
+    the first."""
+    for first, second in (("2024 orders ₹", "2024 orders €"), ("பதில்கள்", "பொருட்கள்"), ("Sales (US)", "Sales - US")):
+        stored = {first: "id,n\n1,2\n", second: "id,n\n1,3\n"}
+        assert len({table["name"] for table in _uploaded(stored)}) == 2
+        for name, other in ((first, second), (second, first)):
+            held = _held(stored, (name, "id,n\n1,9\n", "id"))
+            assert held == {**stored, name: "id,n\n1,9\n"}, (name, held)
+            # The tables keep the names and identifiers they have when all are sent whole.
+            assert conversations.source_snapshot_hash(_uploaded(held)) == \
+                conversations.source_snapshot_hash(_uploaded({other: stored[other], name: "id,n\n1,9\n"}))
+
+
+def test_a_requests_files_apply_in_their_order_and_leave_the_tables_they_do_not_name():
+    items = "Response ID,Item\nr1,Pen\n"
+    header = _FORM.split("\n")[0] + "\n"
+    stored = {"responses": _FORM, "items": items}
+    edit = ("responses", header + "r1,Asha,edited,11\n", "Response ID")
+    whole = ("responses", header + "r8,Gus,only,80\n", None)
+    assert _held(stored) == stored, "nothing attached: the tables held"
+    edited = _held(stored, edit)
+    assert "r1,Asha,edited,11" in edited["responses"] and edited["items"] == items
+    # A whole file and changed rows of one table fold in the order they come.
+    folded = _held(stored, whole, edit)
+    assert folded == {"responses": header + "r8,Gus,only,80\nr1,Asha,edited,11\n", "items": items}, folded
+    assert _held(stored, edit, whole, edit) == _held(stored, whole, edit)
+    twice = _held(stored, edit, ("responses", header + "r1,Asha,again,12\n", "Response ID"))
+    assert twice["responses"].splitlines()[1] == "r1,Asha,again,12"
+    # A form's first score is a table the chat does not hold: sent whole beside the changed rows of those it holds.
+    scores = ("scores", "Response ID,Score\nr1,7\n", None)
+    assert _held(stored, edit, scores) == _held(stored, scores, edit) == {**edited, "scores": scores[1]}
+
+
+def test_a_table_left_with_no_row_is_held_no_more():
+    """No file can send a table with no row, so one whose last response is deleted leaves the chat, and is sent whole
+    when it has a row again."""
+    header, items = _FORM.split("\n")[0] + "\n", "Response ID,Item\nr1,Pen\nr1,Pad\n"
+    gone = ("responses", header + "r1,,,\nr2,,,\nr3,,,\n", "Response ID")
+    assert _held({"responses": _FORM, "items": items}, gone) == {"items": items}
+    assert _held({"responses": _FORM}, gone) == {}
+    # What the request's files leave counts, not what one of them does on the way.
+    back = ("responses", header + "r9,Ira,back,1\n", "Response ID")
+    assert _held({"responses": _FORM}, gone, back) == {"responses": header + "r9,Ira,back,1\n"}
+    assert _held({"responses": _FORM}, gone, ("responses", _FORM, None)) == {"responses": _FORM}
+
+
+def test_changed_rows_are_stored_over_the_tables_they_were_applied_to_and_no_others():
+    """POST /api/conversation/sync for an API key's chat, several people asking in it at once: its changed rows are
+    applied to the tables read, outside the lock every chat of the key waits on (0.6 s of work for 20,000 rows,
+    2026-12-26), and stored on their hash. Rows another request stored in between are kept: these are applied to its
+    tables too. What cannot be applied stores nothing, what changes nothing writes no table, and the tables prepared
+    for the question are the ones held. A person's sync says no count and names no key."""
+    import urllib.error
+    import urllib.request
+    from http.server import ThreadingHTTPServer
+
+    from engine import server
+
+    header = _FORM.split("\n")[0] + "\n"
+    store, prepared = _Store(), []
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.H)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+
+    def sync(*files, principal="api:forms", **more):
+        body = {"question": "how many", "tables": [{"name": name, "data": data, **({"key": key} if key else {})}
+                                                   for name, data, key in files], **more}
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{httpd.server_port}/api/conversation/sync", data=json.dumps(body).encode(), method="POST",
+            headers={"Authorization": f"Bearer {principal}", "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                return response.status, json.loads(response.read())
+        except urllib.error.HTTPError as error:
+            return error.code, json.loads(error.read())
+
+    def chat(*files):
+        return sync(*files, conversation_key="session:ff:1")
+
+    edit = ("responses", header + "r3,Chen,now,31\n", "Response ID")
+    try:
+        with patch.object(server, "_verify_principal", lambda token: (token, token)), \
+                patch.object(server, "MODEL", SimpleNamespace(qw=None)), \
+                patch("engine.prepared.prepare_sheets_in_background",
+                      lambda _resolver, tables, _conversation: prepared.append([len(table["rows"]) for table in tables])), \
+                patch.object(conversations, "_pg", store.connect):
+            status, body = chat(edit)
+            assert (status, body["code"]) == (409, "table_not_held") and store.tables is None and store.wrote() == []
+            status, first = chat(("responses", _FORM, None))
+            assert status == 200 and first["tables"] == [{"name": "responses", "rows": 3}] and store.wrote() == ["tables"]
+            status, changed = chat(edit)
+            assert status == 200 and changed["changed"] and changed["dataset_version"] == 2, changed
+            assert changed["conversation_id"] == first["conversation_id"] and store.wrote() == ["tables"]
+            assert "r3,Chen,now,31" in store.tables[0]["data"]
+            removal = ("responses", header + "r404,,,\n", "Response ID")
+            for files in ((edit,), (), (removal,)):
+                status, same = chat(*files)
+                assert same == {**changed, "changed": False}, same
+                assert store.wrote() == ["last_active_at"], "the same rows, a question alone, or no row to remove"
+
+            store.meanwhile = lambda: chat(("responses", header + "r7,Fay,theirs,70\n", "Response ID"))
+            status, both = chat(("responses", header + "r8,Gus,ours,80\n", "Response ID"))
+            assert store.tables[0]["data"].endswith("r7,Fay,theirs,70\nr8,Gus,ours,80\n"), store.tables[0]["data"]
+            assert status == 200 and both["tables"] == [{"name": "responses", "rows": 5}] and store.version == 4
+            assert both["source_hash"] == conversations.source_snapshot_hash(store.tables)
+            assert prepared == [[3], [3], [3], [3], [3], [4], [5]], prepared
+            store.wrote()
+
+            held = json.dumps(store.tables)
+            status, body = chat(edit, ("items", "Response ID,Item\nr1,Pen\n", "Response ID"))
+            assert (status, body["code"]) == (409, "table_not_held"), "one file refused leaves the other's table too"
+            with patch.object(conversations.config, "max_api_conversation_storage_bytes", return_value=len(held) + 20):
+                status, body = chat(("responses", header + "r9,Ira,a row that no longer fits,1\n", "Response ID"))
+            assert status == 413 and "code" not in body, body
+            assert json.dumps(store.tables) == held and store.wrote() == []
+
+            # Every response deleted: the chat holds nothing, prepares nothing, and takes no question until it is sent
+            # a table whole. Only changed rows empty a chat; an upload that holds no row is refused as it was.
+            begun = len(prepared)
+            status, body = chat(("responses", header + "".join(f"r{at},,,\n" for at in (1, 2, 3, 7, 8)), "Response ID"))
+            assert status == 200 and body["tables"] == [] and body["changed"] and store.tables == [], body
+            assert [(chat(*files)[0], chat(*files)[1]["code"]) for files in ((), (edit,))] == \
+                [(400, "table_required"), (409, "table_not_held")]
+            assert chat(("responses", " ", None))[0] == 400 and len(prepared) == begun
+            status, body = chat(("responses", _FORM, None))
+            assert status == 200 and body["tables"] == [{"name": "responses", "rows": 3}], body
+
+            status, body = sync(("responses", _FORM, None), principal="person")
+            assert status == 200 and "tables" not in body, body
+            status, body = sync(edit, principal="person", conversation_key="session:ff:1")
+            assert status == 400 and "API key" in body["error"], body
+    finally:
+        httpd.shutdown()
+
+
+def test_an_api_keys_chat_answers_past_its_bounds_and_a_persons_is_refused_as_it_was():
+    """A form's session is its chat for as long as its caller keeps it, and everyone's questions make its analyses
+    (2026-12-26): from the 51st question, or the 101st asking of one, every question like it was refused for good, and
+    the caller cannot begin another. An API key's chat gives up the analysis asked longest ago, or the oldest revision
+    of the one asked again, and answers. A person's keeps every workbook its history opens, and begins a new chat."""
+    store, sheets = _Store(), [{"name": "responses", "data": _FORM}]
+
+    def chat(user, **named):
+        with patch.object(conversations, "_new_id", lambda: "c_" + "7" * 32):
+            held = conversations.sync_conversation_source(user, "", sheets, **named)
+
+        def ask(question, analysis=None, settle=conversations.complete_analysis):
+            spec = {"action": "create", "slug": f"analysis_{question}"} if analysis is None else \
+                {"action": "modify", "slug": analysis["slug"], "analysis_id": analysis["analysis_id"]}
+            begun = conversations.begin_analysis(user, held["conversation_id"], spec, question, request_input_hash="b" * 64,
+                                                 request_source_hash=held["source_hash"])
+            if settle is conversations.complete_analysis:
+                settle(user, held["conversation_id"], begun, question, {"result": [[1]]})
+            elif settle is not None:
+                settle(user, held["conversation_id"], begun)
+            return begun
+
+        def catalog():
+            return [entry["latest_question"] for entry in conversations.list_analyses(user, held["conversation_id"])]
+
+        return ask, catalog
+
+    def refused(ask, *question):
+        try:
+            ask(*question)
+        except conversations.QuotaExceeded:
+            return True
+        return False
+
+    most, revisions = conversations.MAX_ANALYSES_PER_CONVERSATION, conversations.MAX_ANALYSIS_REVISIONS
+    with patch.object(conversations, "_pg", store.connect):
+        ask, catalog = chat("api:forms", key="session:ff:1")
+        first, second = ask("q1"), ask("q2")
+        answering = ask("q2", second, settle=None)           # asked again, and still being answered
+        for at in range(3, most + 1):
+            ask(f"q{at}")
+        ask("q1", first)                                     # asked again since: the last to go
+        for at in range(most + 1, most + 11):
+            ask(f"q{at}")
+        kept = catalog()
+        assert len(kept) == most and {"q1", "q2"} <= set(kept), kept
+        assert sorted(set(range(1, most + 11)) - {int(question[1:]) for question in kept}) == list(range(3, 13)), \
+            "the ones asked longest ago went, oldest first"
+        assert conversations.complete_analysis("api:forms", conversations.keyed_conversation_id(
+            "api:forms", "session:ff:1"), answering, "q2", {"result": [[2]]})["analysis"]["revision"] == 2
+
+        def held_revisions():
+            return [row[0] for row in store.rows("SELECT revision FROM analysis_revision WHERE analysis_id = ? "
+                                                 "ORDER BY revision", first["analysis_id"])]
+
+        numbers = [ask("q1", first)["revision"] for _ in range(revisions + 20)]
+        assert numbers == list(range(3, revisions + 23)), "a revision's number is never given twice"
+        assert held_revisions() == numbers[-revisions:]
+        for _ in range(revisions + 5):
+            ask("q1", first, settle=conversations.fail_analysis)
+        assert held_revisions()[0] == numbers[-1] and len(held_revisions()) == revisions, \
+            "the last answer stays under every failure since"
+
+        store = _Store()
+        with patch.object(conversations, "_pg", store.connect):
+            ask, catalog = chat("person")
+            one = ask("q1")
+            for at in range(2, most + 1):
+                ask(f"q{at}")
+            for _ in range(revisions - 1):
+                ask("q1", one)
+            assert refused(ask, "one more") and refused(ask, "q1", one) and len(catalog()) == most
 
 
 def test_an_api_keys_conversations_lapse_under_their_own_limits():
@@ -2023,6 +2429,14 @@ TESTS = [
     test_a_settled_turn_is_kept_once_under_its_key_in_the_order_turns_settled,
     test_a_retry_is_kept_beside_the_turn_it_retried_and_every_reader_sees_the_kept_turns,
     test_an_api_keys_chat_is_one_conversation_named_by_its_key,
+    test_changed_rows_make_the_table_the_whole_file_makes,
+    test_a_keys_rows_take_the_place_of_all_the_rows_the_table_holds_for_it,
+    test_changed_rows_a_table_cannot_take_are_refused_with_the_code_their_caller_acts_on,
+    test_changed_rows_are_of_the_table_their_file_names_whatever_its_identifier,
+    test_a_requests_files_apply_in_their_order_and_leave_the_tables_they_do_not_name,
+    test_a_table_left_with_no_row_is_held_no_more,
+    test_changed_rows_are_stored_over_the_tables_they_were_applied_to_and_no_others,
+    test_an_api_keys_chat_answers_past_its_bounds_and_a_persons_is_refused_as_it_was,
     test_an_api_keys_conversations_lapse_under_their_own_limits,
     test_a_sheet_uploaded_when_a_client_opened_is_no_chat_until_a_question_names_it,
     test_conversation_page_uses_a_stable_timestamp_and_id_cursor,

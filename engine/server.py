@@ -58,6 +58,7 @@ from engine.analysis import (
 )
 from engine.auth import _bearer, _verify_principal, is_api_principal
 from engine import llm
+from engine.changed_rows import held_tables
 from engine.config import HOST, PORT
 from engine.conversations import (
     TURNS,
@@ -75,6 +76,7 @@ from engine.conversations import (
     get_analysis_revision,
     get_analysis_turn,
     get_conversation,
+    keyed_source,
     list_analyses,
     load_dataset_ops,
     resolve_conversation,
@@ -107,6 +109,7 @@ from engine.request_validation import (
     table_in_view,
     upload_shape_error,
     validate_base_hash,
+    validate_files,
     validate_reason_request,
     validate_tables,
     validate_import_metadata,
@@ -567,6 +570,11 @@ class H(BaseHTTPRequestHandler):
         uploads require a bearer token before decompression. Plain requests may also carry an
         idToken in the body. Validate the workbook limits before persistence, then reuse the
         parsed CSV records for background preparation.
+
+        An API key's chat may send only the rows that changed since, or no table. They are applied to the tables it
+        stores (engine/changed_rows.py) and the result is stored on their hash: another request of the chat that stored
+        its rows meanwhile is not undone, these rows are applied to its tables too. The reply names each table the chat
+        then holds with its data rows (``tables``). A refusal its caller acts on carries a ``code``.
         """
         try:
             signed = None
@@ -586,29 +594,44 @@ class H(BaseHTTPRequestHandler):
             if not sub:
                 self._send(401, json_dumps({"error": "sign in required"})); return
             try:
-                tables = validate_tables(req.get("tables"))
-                readings = _sheet_readings(tables)
-                question = req.get("question") or ""
-                if not isinstance(question, str):
-                    raise RequestValidationError("question must be text")
                 key = req.get("conversation_key")
                 if key is not None and not is_api_principal(sub):
                     raise RequestValidationError("a conversation key names an API key's chat")
+                files = validate_files(req.get("tables")) if key is not None else []
+                changes = key is not None and (not files or any("key" in file for file in files))
+                question = req.get("question") or ""
+                if not isinstance(question, str):
+                    raise RequestValidationError("question must be text")
                 # The page names the stored sheets its copy was edited from: a store moved since answers 409 with its
                 # hash, and the page merges its edit into those sheets (workbook-conversations.js syncSheets).
-                synced = sync_conversation_source(sub, req.get("id", ""), tables, question[:2000], key=key,
-                                                  base=validate_base_hash(req))
+                sheets, base = req.get("tables"), validate_base_hash(req)
+                while True:
+                    if changes:
+                        stored, base = keyed_source(sub, key)
+                        sheets = held_tables(stored, files)
+                    tables = validate_tables(sheets)
+                    readings = _sheet_readings(tables)
+                    try:
+                        synced = sync_conversation_source(sub, req.get("id", ""), tables, question[:2000], key=key, base=base)
+                        break
+                    except SourceChanged:
+                        if not changes:
+                            raise
+                if key is not None:
+                    synced["tables"] = [{"name": sheet["display_name"],
+                                         "rows": sum(any(cell.strip() for cell in row) for row in cells[1:])}
+                                        for sheet, cells in zip(_usable_sheets(tables), readings)]
                 # ``names``: the sheets as the store and the engine name them, in the order sent, so the page finds its
                 # own among them (web/public/lib/workbook-conversations.js storedName).
                 self._send(200, json_dumps({**synced, "names": [table["name"] for table in tables]}))
-                if MODEL is not None:
+                if MODEL is not None and tables:
                     # The first question finds its tables prepared (engine/prepared.py), and their rows parsed
                     # under the snapshot it names.
                     from engine.prepared import prepare_sheets_in_background
                     prepare_sheets_in_background(MODEL.qw, _parsed_tables(tables, synced["source_hash"], readings),
                                                  synced["conversation_id"])
             except RequestValidationError as exc:
-                self._send(exc.status_code, json_dumps({"error": str(exc)}))
+                self._send(exc.status_code, json_dumps({"error": str(exc), **({"code": exc.code} if exc.code else {})}))
             except NotOwned:
                 self._send(404, json_dumps({"error": "conversation not found"}))
             except SourceChanged as exc:
@@ -973,8 +996,10 @@ class H(BaseHTTPRequestHandler):
             # conversation is minted for the verified user. No conversation id reaches its stored
             # records without passing through this authorization (no IDOR).
             try:
+                # Sheets a question names by their hash are the store's own: written back, they undid the rows
+                # another request of the conversation had synced while this one read them.
                 conv = resolve_conversation(
-                    sub, req.get("conversation_id"), req.get("question", ""), source_sheets,
+                    sub, req.get("conversation_id"), req.get("question", ""), None if snapshot else source_sheets,
                 )
             except NotOwned:
                 # 404 (not 403) to match GET /api/conversation — "not yours" and "absent" look identical (no enumeration).

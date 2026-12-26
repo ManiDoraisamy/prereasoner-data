@@ -277,6 +277,7 @@ def run_integration(base):
         limited = asyncio.run(engine_client.call_query("total amount in France", tables, "jobRate", base_url=base))
         ok(limited["status"] == "error" and limited.get("http_status") == 429 and len(REQUESTS) - before == 1,
            "the engine's own 429 is not asked again")
+        ok(limited.get("retry_after") == 37 and "retry_after" not in full, "it says how long the engine asks to wait")
     finally:
         engine_client.NO_INSTANCE_RETRY_SECONDS = retry_delays
         NO_INSTANCE.clear()

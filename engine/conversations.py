@@ -185,6 +185,23 @@ def keyed_conversation_id(user_id, key) -> str:
     return "c_" + hashlib.sha256(f"{user_id}\x00{key}".encode("utf-8")).hexdigest()[:32]
 
 
+def keyed_source(user_id, key):
+    """(the sheets an API key's chat stores, their hash), or ([], "") where its key names no conversation yet, or one
+    that lapsed: what the rows it sends as changed are applied to (engine/changed_rows.py), and the ``base`` the result
+    is stored on."""
+    conn = _pg()
+    try:
+        cur = conn.cursor()
+        cur.execute('SELECT c.tables, c.source_hash FROM "chat"."conversation" c '
+                    'JOIN "chat"."user_conversation" uc ON uc.conversation_id = c.conversation_id '
+                    'WHERE c.conversation_id = %s AND uc.user_id = %s', (keyed_conversation_id(user_id, key), user_id))
+        row = cur.fetchone()
+        conn.commit()
+        return (row[0] or [], row[1] or "") if row else ([], "")
+    finally:
+        conn.close()
+
+
 def resolve_conversation(user_id, conversation_id, initial_prompt, sheets, *, minted_id=None):
     """Return the conversation id to use as the working schema. Upserts the user profile.
     If `conversation_id` is given it MUST belong to `user_id` (else NotOwned). Otherwise a new
@@ -286,18 +303,21 @@ def sync_conversation_source(user_id, conversation_id, sheets, initial_prompt=""
     these (_answer_stale), so a client learns it from the sync itself.
 
     ``key`` names the conversation by an API key's chat instead (keyed_conversation_id): the first upload of the
-    chat starts it under that id, every later one is that conversation's.
+    chat starts it under that id, every later one is that conversation's. A chat syncs with every question, so the
+    tables it already holds are not written again.
 
     ``base`` names the stored snapshot the client's sheets were edited from (the web page's copy:
     web/public/lib/workbook-conversations.js syncSheets). When the conversation stores another snapshot by then,
     neither ``base`` nor these sheets, the sync stores nothing and raises SourceChanged with the stored hash: another
     tab, device or the sidebar synced since, and these sheets, sent whole, would put back the cells that sync changed
     without a word to either (the lost update the e97ce2b5 gate found, 2026-12-18). The page merges its edit into the
-    stored sheets and sends again on their hash. A client whose sheets are the source itself (the Sheets sidebar, the
-    Excel pane, an API key's chat) names no base.
+    stored sheets and sends again on their hash, and so does the server with the rows an API key's chat sends as changed
+    (engine/server.py _post_conv_sync). A client whose sheets are the source itself (the Sheets sidebar, the Excel pane,
+    an API key's chat that sends its tables whole) names no base. No upload may hold no sheet; changed rows may leave
+    an API key's chat none, once they have removed its last row.
     """
     stored_tables = _store_tables(sheets)
-    if not stored_tables:
+    if not stored_tables and (key is None or base is None):
         raise ValueError("at least one source table is required")
     if key is not None:
         if conversation_id:
@@ -332,16 +352,20 @@ def sync_conversation_source(user_id, conversation_id, sheets, initial_prompt=""
                 raise NotOwned("conversation not found")
             if base is not None and row[1] and row[1] not in (base, source_hash):
                 raise SourceChanged(row[1])
-            _check_storage(cur, user_id, previous=int(row[0] or 0), replacement=source_bytes)
             changed = bool(row[1] and row[1] != source_hash)
-            if changed:
-                cur.execute('UPDATE "chat"."analysis" SET stale = true, updated_at = now() '
-                            'WHERE conversation_id = %s', (conversation_id,))
-            cur.execute('UPDATE "chat"."conversation" SET tables = %s, source_hash = %s, source_bytes = %s, '
-                        'dataset_version = dataset_version + %s, last_active_at = now(), expires_at = %s '
-                        'WHERE conversation_id = %s',
-                        (json.dumps(stored_tables), source_hash, source_bytes, int(changed),
-                         _expiry(user_id), conversation_id))
+            if key is not None and row[1] == source_hash:
+                cur.execute('UPDATE "chat"."conversation" SET last_active_at = now(), expires_at = %s '
+                            'WHERE conversation_id = %s', (_expiry(user_id), conversation_id))
+            else:
+                _check_storage(cur, user_id, previous=int(row[0] or 0), replacement=source_bytes)
+                if changed:
+                    cur.execute('UPDATE "chat"."analysis" SET stale = true, updated_at = now() '
+                                'WHERE conversation_id = %s', (conversation_id,))
+                cur.execute('UPDATE "chat"."conversation" SET tables = %s, source_hash = %s, source_bytes = %s, '
+                            'dataset_version = dataset_version + %s, last_active_at = now(), expires_at = %s '
+                            'WHERE conversation_id = %s',
+                            (json.dumps(stored_tables), source_hash, source_bytes, int(changed),
+                             _expiry(user_id), conversation_id))
             version = int(row[2] or 0) + int(changed)
             stale = _answer_stale(cur, conversation_id, version)     # the page learns it from the sync, not a reload
             conn.commit()
@@ -463,6 +487,30 @@ def _renamed_analysis(cur, conversation_id, analysis_id, stored, requested):
     return requested
 
 
+def _retired_analysis(cur, conversation_id) -> bool:
+    """Delete the analysis asked longest ago of an API key's chat that holds the most it may, and say whether one went:
+    not one still being answered. The chat is one session for as long as its caller keeps it (a form's, everyone's who
+    asks of it), it cannot be begun again, and no client of a key opens an earlier analysis (2026-12-26)."""
+    cur.execute('DELETE FROM "chat"."analysis" WHERE analysis_id = ('
+                'SELECT ar.analysis_id FROM "chat"."analysis_revision" ar '
+                'JOIN "chat"."analysis" a ON a.analysis_id = ar.analysis_id WHERE a.conversation_id = %s '
+                'GROUP BY ar.analysis_id HAVING MAX(CASE WHEN ar.status = %s '
+                'AND ar.created_at > now() - interval \'1 hour\' THEN 1 ELSE 0 END) = 0 '
+                'ORDER BY MAX(ar.created_at), ar.analysis_id LIMIT 1)', (conversation_id, "pending"))
+    return cur.rowcount == 1
+
+
+def _retired_revision(cur, analysis_id) -> bool:
+    """Delete the oldest revision of an API key's analysis that holds the most it may, and say whether one went: not the
+    answer it stands on, nor one still being answered."""
+    cur.execute('DELETE FROM "chat"."analysis_revision" WHERE analysis_id = %s AND revision = ('
+                'SELECT MIN(ar.revision) FROM "chat"."analysis_revision" ar '
+                'JOIN "chat"."analysis" a ON a.analysis_id = ar.analysis_id '
+                'WHERE ar.analysis_id = %s AND ar.status <> %s AND ar.revision <> a.latest_revision)',
+                (analysis_id, analysis_id, "pending"))
+    return cur.rowcount == 1
+
+
 def begin_analysis(user_id, conversation_id, spec, question, *, request_input_hash,
                    request_source_hash):
     """Reserve one create/modify revision and return its server-owned descriptor, with ``decomposed``: whether the
@@ -500,7 +548,8 @@ def begin_analysis(user_id, conversation_id, spec, question, *, request_input_ha
         if action == "create":
             cur.execute('SELECT COUNT(*) FROM "chat"."analysis" WHERE conversation_id = %s',
                         (conversation_id,))
-            if int(cur.fetchone()[0] or 0) >= MAX_ANALYSES_PER_CONVERSATION:
+            if int(cur.fetchone()[0] or 0) >= MAX_ANALYSES_PER_CONVERSATION and not (
+                    is_api_principal(user_id) and _retired_analysis(cur, conversation_id)):
                 raise QuotaExceeded("conversation has too many analyses")
             requested = canonical_analysis_slug(spec["slug"])
             cur.execute('SELECT slug FROM "chat"."analysis" WHERE conversation_id = %s',
@@ -541,7 +590,8 @@ def begin_analysis(user_id, conversation_id, spec, question, *, request_input_ha
             cur.execute('SELECT COUNT(*), COALESCE(MAX(revision), 0) '
                         'FROM "chat"."analysis_revision" WHERE analysis_id = %s', (analysis_id,))
             revision_count, max_revision = cur.fetchone()
-            if int(revision_count or 0) >= MAX_ANALYSIS_REVISIONS:
+            if int(revision_count or 0) >= MAX_ANALYSIS_REVISIONS and not (
+                    is_api_principal(user_id) and _retired_revision(cur, analysis_id)):
                 raise QuotaExceeded("analysis has too many revisions")
             revision = int(max_revision or 0) + 1
         cur.execute(
