@@ -2300,8 +2300,7 @@ def answer_masses(probabilities: Mapping[str, float] | None, answers: Sequence[s
 
 
 def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[str], lines: Sequence[str] = (),
-                  reading: Mapping[str, Mapping[str, float]] | None = None, rests_on: Sequence[float] = (),
-                  later: bool = False, stock_answer: str | None = None) -> AnswerChoice:
+                  reading: Mapping[str, Mapping[str, float]] | None = None, rests_on: Sequence[float] = ()) -> AnswerChoice:
     """Per answer, not per candidate: the API spreads its probability over readings that return the same answer (a right
     answer at ranks 0, 5, 9 and 12 read 0.33, 0.28 and 0.13 on three of them), so a candidate's probability is summed over
     the listed candidates whose answer (answers[i], answer_key) is the same (answer_masses). The likeliest answer, ties to
@@ -2316,10 +2315,7 @@ def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[s
     which it means; the served reading names its column by the sheet's letter ("Amount [C]"). rests_on: per listed
     candidate, the probability of the sheet's reading it rests on (index.stated_probability: a figure leaving out lines
     the loading's group question read as summaries), 1.0 where none is given; a candidate's probability is the choice's
-    times it, so a near-even reading of the sheet lowers the answer's mass and its mark, and may serve its twin.
-    later: the list is one asked after the stock list (engine/program/answer.py), and stock_answer the answer the stock
-    list's pick gives (None where it picked nothing): the mark reads whether this pick overrules that one, a second
-    look that disagrees with the first (mark.py ``overrules``)."""
+    times it, so a near-even reading of the sheet lowers the answer's mass and its mark, and may serve its twin."""
     from engine.program.mark import mark_features, mark_formula
     probabilities = {key: p * (rests_on[int(key[1:])] if key != NONE and int(key[1:]) < len(rests_on) else 1.0)
                      for key, p in (probabilities or {}).items()}
@@ -2334,7 +2330,7 @@ def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[s
     worded = {line for answer, line in offered if answer == best}
     alike = next((at for at, (answer, line) in enumerate(offered) if answer != best and line in worded), None)
     formula = mark_formula()
-    facts = mark_features(reading, probabilities, mass[best], mass[ranked[1]] if len(ranked) > 1 else 0.0, overrules=later and best != stock_answer)
+    facts = mark_features(reading, probabilities, mass[best], mass[ranked[1]] if len(ranked) > 1 else 0.0)
     mark = formula.probability(facts)
     kind = marked_kind(formula, mark, alike is not None)
     served = min((key for key in probabilities if key != NONE and answers[int(key[1:])] == best), key=lambda key: (-probabilities[key], int(key[1:])))

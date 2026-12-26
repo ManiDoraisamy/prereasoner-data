@@ -21,14 +21,17 @@ don't have to reverse-engineer the reasoning.
   list's of another program), and reads what a formula serves through `closed.marked_kind` and `answer.serving`, the
   engine's own rules. It reports each mark's answers and how many are right per list and per form, and how the later
   lists' marks stand beside their share right.
-- **The mark reads one fact of the lists: that a later list's pick overrules the stock pick** (`engine/program/mark.py`
-  `overrules`). A formula names the facts it reads, among `FEATURES`; the one in place names 57 and reads this one not,
-  so no answer's mark moves until a formula that names it is promoted (the owner's word). What the candidate's figures
-  rest on: the fact was chosen among six on the same 1,342 dev answers it is then scored on. The folds keep a workbook
-  out of its own fit, not out of the choice of the fact or of the unit it is fitted at, and the difference it shows is
-  3 wrong of 12 unmarked later-list answers against 6 of 18. Judged on the never-read sets on the owner's word
-  (2026-12-26, "Both gates"), the candidate won no first answer, lost two and took four wrong answers of 166 out of
-  the unmarked ones: not kept by the rule, and not promoted (`spider/results/RESULTS.md`, that date).
+- **A formula names the facts it reads, and no fact of the lists is among them.** `engine/data/mark.json` names its
+  facts among `engine/program/mark.py` `FEATURES`, each once with its weight; one naming a fact the engine does not
+  compute is refused. One fact of the lists was tried and is gone: that a later list's pick overrules the stock pick
+  (`overrules`, in the engine from bf5aed31 until the gate below, read by no promoted formula). It was chosen among six
+  on the same 1,342 dev answers it was then scored on; the folds kept a workbook out of its own fit, not out of the
+  choice of the fact, and the difference it showed was 3 wrong of 12 unmarked later-list answers against 6 of 18.
+  Judged on the never-read sets on the owner's word (2026-12-26, "Both gates"), the formula that read it won no first
+  answer, lost two and took four wrong answers of 166 out of the unmarked ones, at the same AUC as the formula in
+  place: not kept by the rule, not promoted (`spider/results/RESULTS.md`, that date). An experiment is promoted or
+  deleted, so the fact, its unit in the fit and its test left the engine; the records still say how a later list's
+  pick stands beside the stock pick (`Decided.differs`, `fresh`, `another`), which the serving rule reads.
 - **A change that adds answers refits the mark in the same change.** A dev run that gives answers unmarked that its
   reference did not is kept only under a formula fitted on that run's decisions, named by their hash
   (`decisions_hash`, the formula's `fitted_on`; `refit_owed`). The hash does not depend on the formula's own marks.

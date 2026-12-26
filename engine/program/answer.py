@@ -462,13 +462,13 @@ def _decided(lists, before: dict, catalog: Catalog) -> tuple[Decided, ...]:
         stock = out[0] if out else None
         stock_pick = stock.choice.pick if stock is not None else None
         stock_answer = stock.answers[stock_pick] if stock_pick is not None else None
-        choice = _decision(listing, probabilities, reading_fields, catalog, later=stock is not None, stock_answer=stock_answer)
+        choice = _decision(listing, probabilities, reading_fields, catalog)
         differs = fresh = another = False
         if stock is not None and choice.pick is not None:
             program = listing.programs[choice.pick]
             differs = stock_pick is None or program != stock.programs[stock_pick]
             fresh = not any(program in earlier.programs for earlier in before[name])
-            another = listing.answers[choice.pick] != stock_answer     # what the mark read of it (mark.py overrules)
+            another = listing.answers[choice.pick] != stock_answer     # another answer than the stock pick's, or the stock list picked none
         out.append(Decided(name, choice, listing.programs, tuple(candidate.rows for candidate in listing.listed), listing.answers,
                            listing.lines, probabilities, differs, fresh, another))
     return tuple(out)
@@ -500,13 +500,12 @@ def serving(decided) -> int:
     return 0
 
 
-def _decision(listing: _Listing, probabilities, reading_fields, catalog: Catalog, later: bool = False, stock_answer: str | None = None):
-    """The choice's decision over one list (closed.choose_answer). later: a list asked after the stock list, whose
-    pick's answer stock_answer is (None where it picked nothing)."""
+def _decision(listing: _Listing, probabilities, reading_fields, catalog: Catalog):
+    """The choice's decision over one list (closed.choose_answer)."""
     worded = tuple(in_header_words(program, catalog) for program in listing.programs)
     # a reading that leaves out lines the sheet states as summaries rests on the group question's reading of them
     rests_on = tuple(stated_probability(program, catalog) for program in listing.programs)
-    return choose_answer(probabilities, listing.answers, worded, reading_fields, rests_on, later, stock_answer)
+    return choose_answer(probabilities, listing.answers, worded, reading_fields, rests_on)
 
 
 __all__ = ["ANSWERED", "DECODE_K", "ERRED", "KINDS", "LATE", "STOCK", "WARNED", "Answer", "Decided", "Prepared", "answer", "convert_target", "prepare", "prepare_catalog", "serving"]

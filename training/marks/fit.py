@@ -30,11 +30,6 @@ and ``fitted_on`` names them by set (regress/run_dev_decisions.py decisions_hash
 is refused until the formula in place was fitted on its records, so the mark is refitted in the change that adds the
 answers and not after it.
 
-Every fact is a log odds but the one yes or no of the lists (engine/program/mark.py ``overrules``), which is fitted
-at SCALE of its unit: the penalty that shrinks sixty facts toward nothing would else leave a fact that holds on some
-forty decisions unsaid. At 3, 5 and 10 the later lists' marks come out alike (2026-12-25); the weight is written in the
-fact's own unit.
-
 A formula belongs to one Decisions model: another model spreads its probabilities otherwise (Decision 1's formula on
 Decision 2's probabilities marked 252 of dev's answers very likely wrong where it marks 109 on its own). The candidate
 names the model this checkout asks (engine/config.py DECISIONS_MODEL), whose recorded calls the references must hold
@@ -74,7 +69,6 @@ SETS = ("freshdev", "messy", "databench", "wtq")
 LEVELS = ("very_likely_wrong", "likely_wrong", "likely_correct", "very_likely_correct")
 C = 0.05
 FOLDS = 10
-SCALE = {"overrules": 5.0}     # the unit a yes-or-no fact is fitted at, beside the log odds
 
 
 def workbooks() -> dict[str, str]:
@@ -117,9 +111,9 @@ def served_counts(reference: Path) -> Counter:
 
 
 def features_of(decision: dict, names=FEATURES) -> list[float]:
-    """A decision's facts in the order of ``names``, each at the unit it is fitted at (SCALE)."""
+    """A decision's facts in the order of ``names``."""
     try:
-        return [decision["facts"][name] * SCALE.get(name, 1.0) for name in names]
+        return [decision["facts"][name] for name in names]
     except KeyError as missing:
         raise SystemExit(f"a record's decision holds no fact {missing}: its records were made under other features than "
                          "engine/program/mark.py FEATURES; replay them on this engine first") from None
@@ -311,7 +305,7 @@ def main() -> None:
     print(json.dumps(held["auc"]), json.dumps(held["sets"]))
     final = LogisticRegression(C=C, max_iter=10000).fit(X[fitted_on], y[fitted_on])
     candidate = {"model": config.DECISIONS_MODEL, "features": list(FEATURES),
-                 "weights": [round(float(w) * SCALE.get(name, 1.0), 8) for w, name in zip(final.coef_[0], FEATURES)],     # in each fact's own unit
+                 "weights": [round(float(w), 8) for w in final.coef_[0]],
                  "bias": round(float(final.intercept_[0]), 8),
                  "cuts": {"erred": round(cuts.erred, 8), "flag": round(cuts.flag, 8), "sure": round(cuts.sure, 8)},
                  "provenance": {"fit": "training/marks/fit.py", "C": C, "folds": FOLDS, "answers": len(asked), "decisions": len(y),
@@ -321,7 +315,7 @@ def main() -> None:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(candidate, indent=1) + "\n", encoding="utf-8", newline="\n")
     loaded = MarkFormula.load(args.out)
-    check = np.array([loaded.probability({name: value / SCALE.get(name, 1.0) for name, value in zip(FEATURES, row)}) for row in X])
+    check = np.array([loaded.probability(dict(zip(FEATURES, row))) for row in X])
     assert np.allclose(check, final.predict_proba(X)[:, 1], atol=1e-6), "engine/program/mark.py reads the formula otherwise than scikit-learn"
     # what the written formula serves on the very rows it was fitted on (in sample: what a replay of these records
     # under it shows, each answer through the serving rule; the out-of-fold scores above are the ones to judge it by)

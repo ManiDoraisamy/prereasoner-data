@@ -3,22 +3,15 @@
 The facts are the Decisions API's probabilities the path already holds when it chooses: the reading call's, per slot
 (how firmly it read the measure, the filter, the value, the form ...: the likeliest option's probability and none's),
 and the choice call's (its likeliest reading, the next one, none, how spread it is, the chosen answer's mass, summed
-over the readings returning it, and the next answer's), and one fact of the lists: that a later list's pick overrules the
-stock list's pick (``overrules``: a pick of the late or the kinds list, engine/program/answer.py, that gives another
-answer than the stock list's pick, or where the stock list picked none). A later list is asked after the stock list
-and served where the stock choice did not decide, so its pick is a second look at the question; one that disagrees
-with the first is right less often than its own probabilities say: on dev's 1,342 answers (2026-12-25) the 22 such picks
-the choice decided were right 14 times where their marks said 20, and those that give the stock pick's answer 46 of 49;
-with the fact read, out of fold, the later lists' marks say what their answers do (their decisions at 0.7 and over:
-0.933 against 91.4% right, where 0.936 against 83.6% without it). On Gemini Decision 2's probabilities the mass alone ranks right
+over the readings returning it, and the next answer's). On Gemini Decision 2's probabilities the mass alone ranks right
 above wrong answers with an AUC of 0.927 on the dev sets' 1,338 answers; the formula, out of fold by workbook, 0.932 (on
 Decision 1's, the mark's model until 2026-12-13, 0.858 and 0.894 on 1,341). No other model is asked about the answer,
 and nothing waits for one (owner, 2026-11-27).
 
 The formula and its three cuts live in engine/data/mark.json, fitted by training/marks/fit.py on the decisions the dev
 references keep (each list asked, with the facts read here: a fit reads what serving read and rebuilds none of it) and
-installed only by training/marks/promote.py. It names the facts it reads, among FEATURES: one fitted before a fact was
-read here names it not and reads it not; one naming a fact this engine does not compute is refused. It names the Decisions model whose probabilities it was
+installed only by training/marks/promote.py. It names the facts it reads, among FEATURES, each once with its weight:
+one naming a fact this engine does not compute is refused. It names the Decisions model whose probabilities it was
 fitted on (``model``): another model spreads its own otherwise (Decision 1's formula marked 252 of Decision 2's dev
 answers very likely wrong where it marks 109 on its own), so MarkFormula.load refuses a formula under any other model
 than the engine asks (engine/config.py DECISIONS_MODEL), and the server loads it before its models (engine/server.py):
@@ -44,8 +37,7 @@ EDGE = 1e-6
 READING_SLOTS = ("form", "aggregate", "answer_type", "direction", "table", "measure", "key", "shown", "filter", "value",
                  "line", "section", "quantifier", "comparison", "blank", "calc_op", "entity")
 CHOICE_FACTS = ("choice_top", "choice_second", "choice_none", "choice_spread", "mass", "runner_up")
-LIST_FACTS = ("overrules",)     # 1 where a later list's pick gives another answer than the stock list's pick, else 0
-FEATURES = tuple(name for slot in READING_SLOTS for name in (f"{slot}_likeliest", f"{slot}_none", f"{slot}_unasked")) + CHOICE_FACTS + LIST_FACTS
+FEATURES = tuple(name for slot in READING_SLOTS for name in (f"{slot}_likeliest", f"{slot}_none", f"{slot}_unasked")) + CHOICE_FACTS
 
 
 def _odds(p: float) -> float:
@@ -54,11 +46,10 @@ def _odds(p: float) -> float:
 
 
 def mark_features(reading: Mapping[str, Mapping[str, float]] | None, choice: Mapping[str, float] | None, mass: float,
-                  runner_up: float = 0.0, overrules: bool = False) -> dict[str, float]:
+                  runner_up: float = 0.0) -> dict[str, float]:
     """FEATURES of one answer: ``reading`` the reading call's fields (slot -> option -> probability), ``choice`` the
-    choice call's probabilities over the listed readings and none, ``mass`` the chosen answer's summed probability,
-    ``runner_up`` the next answer's (0 when no other answer was listed) and ``overrules``, that it is a later list's
-    pick giving another answer than the stock list's pick."""
+    choice call's probabilities over the listed readings and none, ``mass`` the chosen answer's summed probability and
+    ``runner_up`` the next answer's (0 when no other answer was listed)."""
     out: dict[str, float] = {}
     reading = reading or {}
     for slot in READING_SLOTS:
@@ -77,7 +68,6 @@ def mark_features(reading: Mapping[str, Mapping[str, float]] | None, choice: Map
     out["choice_spread"] = -sum(v * math.log(v) for v in values if v > 0)
     out["mass"] = _odds(mass)
     out["runner_up"] = _odds(runner_up)
-    out["overrules"] = 1.0 if overrules else 0.0
     return out
 
 

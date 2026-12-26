@@ -279,51 +279,6 @@ def test_the_top_group_and_its_figure_are_two_answers() -> None:
     assert len(set(counts.values())) < len(counts), "two readings that give one answer still share its key"
 
 
-def test_the_mark_reads_that_a_later_list_overrules_the_stock_pick() -> None:
-    """A later list's pick that gives another answer than the stock list's pick is a second look that disagrees with
-    the first: on dev's 1,342 answers (2026-12-25) the 22 such picks the choice decided were right 14 times where their
-    marks said 20, and those that give the stock pick's answer 46 of 49. The mark reads the fact (``overrules``); a
-    formula that names no such fact (one fitted before it) reads none, and one that names a fact the engine does not
-    compute is refused."""
-    import tempfile
-    from pathlib import Path
-
-    from engine import config
-    from engine.program import mark
-
-    plain = mark.mark_features(None, {"r00": 0.9, NONE: 0.1}, 0.9, 0.0)
-    over = mark.mark_features(None, {"r00": 0.9, NONE: 0.1}, 0.9, 0.0, overrules=True)
-    assert plain["overrules"] == 0.0 and over["overrules"] == 1.0 and {name: value for name, value in over.items() if name != "overrules"} == \
-        {name: value for name, value in plain.items() if name != "overrules"}
-    weighted = mark.MarkFormula(tuple(1.0 if name == "mass" else -2.0 if name == "overrules" else 0.0 for name in mark.FEATURES), 0.0, T_ERR, T_FLAG, T_SURE)
-    assert weighted.probability(over) < weighted.probability(plain)
-    mark._FORMULA = weighted
-    try:
-        stock = choose_answer({"r00": 0.9, NONE: 0.1}, ["a"])
-        same = choose_answer({"r00": 0.9, NONE: 0.1}, ["a"], later=True, stock_answer="a")
-        other = choose_answer({"r00": 0.9, NONE: 0.1}, ["b"], later=True, stock_answer="a")
-        none = choose_answer({"r00": 0.9, NONE: 0.1}, ["b"], later=True, stock_answer=None)     # the stock list picked nothing
-        assert stock.mark == same.mark and other.mark < same.mark and none.mark == other.mark, (stock.mark, same.mark, other.mark)
-        assert other.facts["overrules"] == 1.0 and same.facts["overrules"] == 0.0 and stock.kind == ANSWERED and other.kind != ANSWERED
-    finally:
-        _marks_on_mass()
-    with tempfile.TemporaryDirectory() as folder:
-        held = {"model": config.DECISIONS_MODEL, "bias": 0.0, "cuts": {"erred": 0.1, "flag": 0.5, "sure": 0.9}}
-        before = Path(folder) / "before.json"     # a formula fitted before the fact was read: it loads, and reads none
-        names = [name for name in mark.FEATURES if name != "overrules"]
-        before.write_text(json.dumps({**held, "features": names, "weights": [1.0 if name == "mass" else 0.0 for name in names]}), encoding="utf-8")
-        loaded = mark.MarkFormula.load(before)
-        assert abs(loaded.probability(over) - 0.9) < 1e-9 and loaded.probability(over) == loaded.probability(plain)
-        other = Path(folder) / "other.json"
-        other.write_text(json.dumps({**held, "features": ["mass", "a fact of another engine"], "weights": [1.0, 1.0]}), encoding="utf-8")
-        try:
-            mark.MarkFormula.load(other)
-        except ValueError as refused:
-            assert "a fact of another engine" in str(refused)
-        else:
-            raise AssertionError("a formula naming a fact the engine does not compute was loaded")
-
-
 def test_answer_key_tells_rows_apart() -> None:
     assert answer_key([(1.0,)]) == answer_key(((1.0,),)) and answer_key([(1.0,)]) != answer_key([(1,)]) and answer_key([("a", 2)]) != answer_key([("a", 3)])
 
@@ -3264,7 +3219,7 @@ TESTS = [
     test_a_sources_similarity_is_read_on_bge_m3s_scale,
     test_a_warmed_reader_owns_its_weights_and_reads_the_same,
     test_a_candidates_probability_is_summed_over_the_same_answer, test_the_answer_is_served_by_the_reading_the_choice_preferred, test_an_answer_worded_like_another_is_warned_never_asked_back, test_ties_go_to_the_earlier_listing, test_the_marks_cuts_err_warn_and_answer,
-    test_the_mark_not_the_choices_none_decides_an_answer_is_very_likely_wrong, test_nothing_listed_errs, test_the_top_group_and_its_figure_are_two_answers, test_the_mark_reads_that_a_later_list_overrules_the_stock_pick, test_answer_key_tells_rows_apart, test_the_hitab_grader_reads_the_gold_list_at_its_decimals, test_every_fresh_set_is_read_as_a_client_sends_its_workbooks,
+    test_the_mark_not_the_choices_none_decides_an_answer_is_very_likely_wrong, test_nothing_listed_errs, test_the_top_group_and_its_figure_are_two_answers, test_answer_key_tells_rows_apart, test_the_hitab_grader_reads_the_gold_list_at_its_decimals, test_every_fresh_set_is_read_as_a_client_sends_its_workbooks,
     test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
     test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_a_label_holding_a_digit_is_no_number, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_fresh_grader_reads_a_month_alone_in_the_year_the_question_fixes, test_the_fresh_grader_names_months_in_english_wherever_it_runs, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_columns_value_that_stands_for_its_others_is_read_once_at_the_workbooks_loading, test_a_line_of_rates_headed_by_its_own_column_is_asked_and_set_apart, test_every_column_is_asked_its_groups_and_one_request_once, test_a_stated_summary_leaves_the_reading_request_of_a_question_naming_another_value_as_it_was, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_the_order_call_reads_an_order_stated_for_ties, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,

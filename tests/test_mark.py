@@ -73,9 +73,7 @@ def test_features_are_log_odds_with_a_flag_for_a_slot_not_asked() -> None:
 
 def test_a_formula_fitted_on_other_features_is_refused() -> None:
     """A formula names the facts it reads, among those the engine computes (FEATURES), each with its weight: one that
-    names a fact this engine does not compute, or one twice, or holds another number of weights than facts, is refused.
-    One fitted before a fact was read here names it not, and loads (tests/test_answer.py
-    test_the_mark_reads_that_a_later_list_overrules_the_stock_pick)."""
+    names a fact this engine does not compute, or one twice, or holds another number of weights than facts, is refused."""
     held = json.loads(MARK.read_text(encoding="utf-8")) if MARK.exists() else json.loads(
         (Path(__file__).resolve().parents[1] / "engine" / "data" / "mark.json").read_text(encoding="utf-8"))
     with tempfile.TemporaryDirectory() as folder:
@@ -151,7 +149,7 @@ def _record(key: str, level: str, decisions: list[dict], pick_right: bool = True
 def _decision(listing: str, mass: float, right: bool, **stands) -> dict:
     """One list's decision in a record: the facts the mark read of it (every fact at nothing but its mass)."""
     return {"list": listing, "right": right, "alike": False, "differs": False, "fresh": False, "another": False, "form": "agg",
-            "facts": {**{name: 0.0 for name in FEATURES}, "mass": mass, "overrules": float(stands.get("another", False))}, **stands}
+            "facts": {**{name: 0.0 for name in FEATURES}, "mass": mass}, **stands}
 
 
 def _references(folder: Path, records: list[dict]) -> None:
@@ -217,7 +215,7 @@ def test_the_fit_reads_what_serving_read_through_the_serving_rule() -> None:
                                              _record("c", "likely_correct", [_decision("stock", 2.0, True), same])])
         asked = fit.questions(Path(folder) / "kept")
         assert [len(question["decisions"]) for question in asked] == [1, 2, 2]
-        assert fit.features_of(asked[1]["decisions"][1])[-1] == fit.SCALE["overrules"] and fit.features_of(asked[0]["decisions"][0])[-1] == 0.0
+        assert fit.features_of(asked[1]["decisions"][1])[FEATURES.index("mass")] == 3.0 and len(fit.features_of(asked[0]["decisions"][0])) == len(FEATURES)
         marks = {(0, 0): 0.9, (1, 0): 0.3, (1, 1): 0.95, (2, 0): 0.9, (2, 1): 0.95}
         cuts = SimpleNamespace(erred=0.1, flag=0.5, sure=0.99)
         given = fit.served(asked, marks, cuts)
