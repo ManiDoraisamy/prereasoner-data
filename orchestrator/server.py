@@ -404,7 +404,8 @@ class H(BaseHTTPRequestHandler):
         except Exception as exc:                             # noqa: BLE001
             status, kind, message, code = _api_failure(exc)
             print(f"orchestrator completions failed: {type(exc).__name__}", flush=True)
-            self._api_error(status, message, kind, code, retry_after=5 if status == 503 else None)
+            self._api_error(status, message, kind, code,
+                            retry_after=getattr(exc, "retry_after", None) or (5 if status == 503 else None))
         finally:
             if lease is not None:
                 lease.release()
@@ -510,11 +511,12 @@ async def _api_turn(message, files, history, key, whole, token, uid, deliver):
     when they change its tables), the question asked by the tables' snapshot as the web chat asks it, the answer
     delivered with its mark, then the retry's answer when the answer was served very likely wrong. A retry that fails
     leaves the answer as it was delivered: until 2026-12-25 it took the whole turn with it, and the caller got an error
-    for an answer. The question is counted for the key when the reply that stands at the end is an answer
-    (engine/api_usage.py). With no ``message`` the turn is a sync and ends once its files are stored: nothing is asked,
-    counted or kept as a turn. Delivers ("tables", what the conversation holds), ("answer", text), maybe
-    ("retry", text), then ("done", None), the last also when the turn fails. ``whole``: the request carried every table
-    its question reads (openai_api.py ChatCall)."""
+    for an answer. An engine that was busy or failed has given no answer to deliver: the retry's, where one is owed and
+    comes, is the answer; else the turn fails (openai_api.py unavailable). The question is counted for the key when the
+    reply that stands at the end is an answer (engine/api_usage.py). With no ``message`` the turn is a sync and ends
+    once its files are stored: nothing is asked, counted or kept as a turn. Delivers ("tables", what the conversation
+    holds), ("answer", text), maybe ("retry", text), then ("done", None), the last also when the turn fails. ``whole``:
+    the request carried every table its question reads (openai_api.py ChatCall)."""
     async def sync(files):
         return await engine_client.call_conversation_sync(
             files, conversation_key=key, question=message, base_url=config.ENGINE_BASE_URL, token=token)
@@ -534,23 +536,30 @@ async def _api_turn(message, files, history, key, whole, token, uid, deliver):
         async def ask(conversation, **more):
             """The question asked on the snapshot. One over the tables its session holds is asked again when another
             request of the session changed them meanwhile (409), on the tables as they then are: they hold this
-            request's rows too. One that carried its own tables is asked over no others."""
+            request's rows too. One that carried its own tables is asked over no others. A question that found them
+            changed on its last try fails with that 409."""
             nonlocal source_hash
             for tries_left in reversed(range(API_ASKS)):
-                last = whole or not tries_left
                 try:
                     turn = await run_chat(message, [], history, conversation_id=conversation, source_hash=source_hash,
                                           **common, **more)
-                    if last or (openai_api.terminal_result(turn) or {}).get("http_status") != 409:
+                    result = openai_api.terminal_result(turn) or {}
+                    if result.get("http_status") != 409:
                         return turn
+                    changed = engine_client.StoredSourceError(409, str(result.get("error") or "the tables changed"))
                 except engine_client.StoredSourceError as exc:
-                    if last or exc.status != 409:
+                    if exc.status != 409:
                         raise
+                    changed = exc
+                if whole or not tries_left:
+                    raise changed
                 source_hash = (await sync([]))["source_hash"]
 
         first = await ask(conversation)
         result = openai_api.terminal_result(first)
-        deliver(("answer", openai_api.marked(first["reply"], result)))
+        failure = openai_api.unavailable(first)
+        if failure is None:
+            deliver(("answer", openai_api.marked(first["reply"], result)))
         if result is not None and engine_client.owes_retry(result):
             try:
                 again = await ask(first.get("conversation_id") or conversation, retry=True)
@@ -559,8 +568,10 @@ async def _api_turn(message, files, history, key, whole, token, uid, deliver):
             else:
                 retried = openai_api.terminal_result(again)
                 if retried is not None and retried.get("status") in ("answered", "clarify"):
-                    deliver(("retry", openai_api.marked(again["reply"], retried)))
-                    result = retried
+                    deliver(("retry" if failure is None else "answer", openai_api.marked(again["reply"], retried)))
+                    result, failure = retried, None
+        if failure is not None:
+            raise failure
         await _count_question(result, token, uid)
     finally:
         deliver(("done", None))
@@ -617,12 +628,14 @@ def _settled(fut, parts):
 
 def _api_failure(exc):
     """(HTTP status, OpenAI error type, message, the code its caller acts on or None) of a turn that failed."""
+    if isinstance(exc, openai_api.ApiRequestError):
+        return exc.status, exc.kind, str(exc), exc.code
     if isinstance(exc, engine_client.StoredSourceError):
         status = exc.status if exc.status in (400, 404, 409, 413) else 502
         return status, "invalid_request_error", str(exc), exc.code or None
     if isinstance(exc, engine_client.EngineStatusError):
         status, body = CHAT_REFUSALS.get(exc.status, CHAT_REFUSALS[503])
-        return status, ("rate_limit_error" if status in (429, 503) else "invalid_request_error"), body["error"], None
+        return status, ("rate_limit_error" if status in (429, 503) else "invalid_request_error"), body["error"], body["code"]
     return 500, "server_error", CHAT_FAILURE, None
 
 

@@ -34,6 +34,12 @@ completions endpoint, one session a form.
   conversation refused every question like it, and a caller cannot begin another for the same form. An API key's chat
   deletes the analysis asked longest ago, or the oldest revision the analysis does not stand on, and never one still
   being answered. A person's chat is refused as it was: its history opens each of them.
+- **An answer a chat resends is history, never a table.** Each answer carries its query in a fenced block, and one whose
+  lines hold as many commas each read as rows: a chat that sent its answers back with its next question put the query in
+  the place of its session's tables. The tables of every other message are read as they were.
+- **An engine that is busy or failed ends the request in an error** (503 `busy`, with the wait the engine asks for; in a
+  stream already begun, its error event), and nothing is counted. The endpoint answered 200 with the web chat's words
+  for it, which a program cannot tell from an answer. That the tables cannot answer a question stays an answer.
 
 **Rejected.** A route of its own for changed rows: a second way into the store, with the limits, the preparation and the
 quotas to keep in step. Appending rows only: a response edited or deleted at its source would stay as it was. Refusing a

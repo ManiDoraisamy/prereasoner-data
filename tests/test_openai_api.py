@@ -110,8 +110,8 @@ def test_a_request_with_no_table_is_refused_with_how_to_attach_one():
     _refused(_request({"role": "system", "content": "be brief"}, {"role": "user", "content": "total"}), 400, "table_required")
     _refused(_request({"role": "user", "content": [{"type": "text", "text": "total"}]}), 400, "table_required")
     # A chat that names its session is asked over the tables that session holds, which the engine says.
-    named = openai_api.parse_request(_request({"role": "user", "content": "how many?"}, session_id="ff:form-1"))
-    assert (named.tables, named.key, named.whole) == ([], "session:ff:form-1", False), named
+    named = openai_api.parse_request(_request({"role": "user", "content": "how many?"}, session_id="form-1"))
+    assert (named.tables, named.key, named.whole) == ([], "session:form-1", False), named
     # A follow-up that resends the chat carries the first message's table: it is read, not refused.
     follow_up = openai_api.parse_request(_request({"role": "user", "content": [{"type": "text", "text": "total"},
                                                                                _file("sales.csv", SALES)]},
@@ -140,6 +140,36 @@ def test_a_resent_chat_is_one_conversation_and_its_history_holds_no_tables():
     assert other.key != first.key, "another end user's chat is another conversation"
 
 
+QUERY = ('SELECT "region", SUM("amount") AS "total"\n'
+         'FROM "sales" WHERE "region" IN (\'East\', \'West\')\n'
+         'GROUP BY "region" ORDER BY "total" DESC, "region"')
+ANSWER = "- region: West; total: 20\n- region: East; total: 15\n\nVery likely correct.\n\n```sql\n" + QUERY + "\n```"
+
+
+def test_an_answer_a_chat_resends_is_history_and_its_query_is_never_a_table():
+    """Each answer carries its query in a fenced block. One whose lines hold as many commas each was read as a table
+    named "table" when the chat was resent (review, 2026-12-26): beside the chat's own files it was one more, and in a
+    session that holds its tables it was the whole set, so the session's own were gone."""
+    assert openai_api._delimited(QUERY, None) is not None, "the query reads as rows: the case this is about"
+    asked, follow_up = {"role": "user", "content": "total by region"}, {"role": "user", "content": "and North?"}
+    for answer in (ANSWER, [{"type": "text", "text": ANSWER}]):
+        named = openai_api.parse_request(_request(asked, {"role": "assistant", "content": answer}, follow_up, session_id="form-1"))
+        assert named.tables == [] and named.message == "and North?", named
+        assert named.history == [asked, {"role": "assistant", "content": ANSWER}], "the answer is history as it stands"
+        whole = openai_api.parse_request(_request(
+            {"role": "user", "content": [{"type": "text", "text": "total by region"}, _file("sales.csv", SALES)]},
+            {"role": "assistant", "content": answer}, follow_up))
+        assert whole.tables == [{"name": "sales", "data": SALES}] and whole.whole, whole.tables
+    # The user's own fenced rows are a table still, whatever was answered before them.
+    pasted = openai_api.parse_request(_request(asked, {"role": "assistant", "content": ANSWER},
+                                               {"role": "user", "content": "```csv\n" + SALES + "```\nand here?"}, session_id="form-1"))
+    assert pasted.tables == [{"name": "table", "data": SALES}] and pasted.message == "and here?", pasted
+    # An answer whose query is no table to the reader was history before, and is.
+    one_line = "15\n\n```sql\nSELECT SUM(\"amount\") FROM \"sales\"\n```"
+    plain = openai_api.parse_request(_request(asked, {"role": "assistant", "content": one_line}, follow_up, session_id="form-1"))
+    assert plain.tables == [] and plain.history[1]["content"] == one_line, plain
+
+
 def test_a_file_of_changed_rows_names_its_key_column_and_stays_a_file_of_its_table():
     """``data:text/csv;key=<column>;base64,...`` was read as a whole table, its key passed over (2026-12-26): the rows
     that changed replaced every row the chat held. The key is the column's header, percent-decoded; the files of one
@@ -148,7 +178,7 @@ def test_a_file_of_changed_rows_names_its_key_column_and_stays_a_file_of_its_tab
     ask = {"type": "text", "text": "how many"}
 
     def files(*parts):
-        call = openai_api.parse_request(_request({"role": "user", "content": [ask, *parts]}, session_id="ff:1"))
+        call = openai_api.parse_request(_request({"role": "user", "content": [ask, *parts]}, session_id="form-1"))
         assert call.message == "how many"
         return call
 
@@ -372,6 +402,104 @@ def test_a_failed_retry_leaves_the_answer_and_a_retry_that_cannot_answer_counts_
         httpd.shutdown()
 
 
+ANSWERED = {"status": "answered", "check": {"state": "answered", "level": "likely_correct", "reason": "Read."}}
+UNAVAILABLE = ({"status": "error", "error": "request rate limit exceeded", "http_status": 429, "retry_after": 37},
+               {"status": "error", "error": "Engine is busy; retry shortly", "http_status": 503},
+               {"status": "error", "error": "internal server error", "http_status": 500},
+               {"status": "error", "error": "engine returned non-JSON (HTTP 502): <html>", "http_status": 502},
+               {"status": "error", "error": "could not reach the Prereasoner engine at http://engine: reset", "unreachable": True})
+
+
+def test_an_engine_that_is_busy_or_failed_ends_the_request_in_an_error_and_never_in_words():
+    """The engine takes 30 calls a minute from a key: its 429 reached the caller as a 200 reading "Prereasoner is busy
+    right now. Please send your question again shortly.", 8 of 56 questions asked four at once (review, 2026-12-26),
+    and a caller cannot tell that from an answer. It ends in 503 ``busy`` with the wait the engine names, uncounted; a
+    stream already begun carries it as its error event. That the sheets cannot answer a question is an answer."""
+    from engine.answer_presentation import UNREAD_REPLY, terminal_reply
+    body = _request({"role": "user", "content": [{"type": "text", "text": "total amount"}, _file("sales.csv", SALES)]})
+    erred = {"status": "error", "error": "OperationalError: no such column", "check": {
+        "state": "erred", "level": "very_likely_wrong", "reason": "None of the readings is likely."}}
+    with _asked_over(body) as ask:
+        for result in UNAVAILABLE:
+            for stream in (False, True):
+                status, headers, text, counted = ask([result], stream)
+                error = json.loads(text.split("data: ")[-2] if stream else text)["error"]
+                assert error["code"] == "busy" and error["message"] == terminal_reply(result), (result, stream, text)
+                assert counted == 0 and '"content": "Prereasoner' not in text, (result, stream, counted, text)
+                assert status == (200 if stream else 503) and text.rstrip().endswith("[DONE]") == stream, (status, text)
+                assert stream or headers["Retry-After"] == str(result.get("retry_after", 5)), (result, dict(headers))
+        for stream in (False, True):
+            # No reading of the sheets answers it: an answer, as before.
+            unread = {"status": "error", "error": "planner: no valid AST candidate"}
+            status, _headers, text, counted = ask([unread], stream)
+            assert status == 200 and UNREAD_REPLY[:40] in text and '"error"' not in text and counted == 0, text
+            # The answer stands when a look at the sheets beside its question was refused.
+            status, _headers, text, _counted = ask([(ANSWERED, UNAVAILABLE[0])], stream)
+            assert status == 200 and "15" in text and '"error"' not in text, text
+            # A first answer that failed and is owed the retry: the retry's answer is the reply, alone.
+            status, _headers, text, counted = ask([erred, ANSWERED], stream)
+            assert status == 200 and "right now" not in text and "Revised answer" not in text and "15" in text, text
+            assert counted == 1, counted
+            # The retry fails as well: nothing was answered.
+            status, _headers, text, counted = ask([erred, erred], stream)
+            assert (status == 200) == stream and '"code": "busy"' in text and counted == 0, (status, text)
+
+
+def test_a_sync_the_engine_is_too_busy_for_is_refused_as_busy_before_a_stream_begins():
+    """A session's question names its tables only once they are stored: the refusal has its status, stream or not."""
+    async def refuse(files, **kw):
+        raise server_module.engine_client.EngineStatusError(429)
+
+    with _asked_over(_request({"role": "user", "content": "total amount"}, session_id="form-1"), sync=refuse) as ask:
+        for stream in (False, True):
+            status, headers, text, counted = ask([ANSWERED], stream)
+            assert (status, json.loads(text)["error"]["code"], headers["Retry-After"], counted) == (503, "busy", "5", 0), text
+
+
+@contextmanager
+def _asked_over(body, sync=None):
+    """A function that posts ``body`` while the engine answers its question with ``results`` in turn (the first, then
+    the retry's): (status, headers, body text, the questions counted). ``sync`` stands in for the upload."""
+    from engine.answer_presentation import terminal_reply
+    digest = hashlib.sha256(KEY.encode("utf-8")).hexdigest()
+    httpd = _serve()
+
+    def ask(results, stream):
+        counted, left = [], list(results)
+
+        async def run_chat(message, tables, history, **kw):
+            result = left.pop(0)
+            calls = result if isinstance(result, tuple) else (result,)      # the first call's result is the reply
+            return {"reply": "15" if calls[0] is ANSWERED else terminal_reply(calls[0]),
+                    "traces": [{"engine": call} for call in calls], "conversation_id": kw.get("conversation_id")}
+
+        async def count(**kw):
+            counted.append(1)
+            return 1
+
+        with patch.object(server_module, "run_chat", run_chat), \
+                patch.object(server_module.engine_client, "call_question_count", count):
+            connection = http.client.HTTPConnection("127.0.0.1", httpd.server_port, timeout=30)
+            connection.request("POST", "/v1/chat/completions", body=json.dumps({**body, "stream": stream}),
+                               headers={"Content-Type": "application/json", "Authorization": f"Bearer {KEY}"})
+            response = connection.getresponse()
+            text = response.read().decode("utf-8")
+            for _ in range(20):                              # a stream's last event may go out before its count
+                if counted:
+                    break
+                time.sleep(0.01)
+        return response.status, response.headers, text, len(counted)
+
+    try:
+        with patch.dict(os.environ, {"PREREASONER_API_KEYS": f"openrouter:{digest}", "AUTH_TEST_SUB": ""}), \
+                patch.object(server_module.llm, "available", lambda: True), \
+                patch.object(server_module, "API_GATE", server_module.RequestGate(requests=100, window_seconds=60, in_flight=6)), \
+                patch.object(server_module.engine_client, "call_conversation_sync", sync or _fake_turns("x")[3]):
+            yield ask
+    finally:
+        httpd.shutdown()
+
+
 def _answer_turns(first_status, traced=True):
     """A fake chat turn ending on an engine answer of ``first_status`` (or, untraced, on no engine call at all)."""
     async def run_chat(message, tables, history, **kw):
@@ -436,7 +564,7 @@ def test_a_question_counts_once_for_its_key_when_its_turn_delivers_an_answer():
 @contextmanager
 def _session(run_chat, store, counted=None):
     """The chat service over the engine's own sync route and its store (tests/test_conversations.py _Store), each behind
-    HTTP, as a caller with an API key meets them: a function that posts one request of session ff:form-1 and returns
+    HTTP, as a caller with an API key meets them: a function that posts one request of session form-1 and returns
     (status, body), a stream's body its last chunk with every chunk's content joined. ``text`` None sends no text part.
     ``counted`` takes a 1 for each question counted for the key."""
     digest = hashlib.sha256(KEY.encode("utf-8")).hexdigest()
@@ -449,9 +577,9 @@ def _session(run_chat, store, counted=None):
         (counted if counted is not None else []).append(1)
         return 1
 
-    def ask(*files, stream=False, text="how many responses"):
+    def ask(*files, stream=False, text="how many responses", earlier=()):
         said = [] if text is None else [{"type": "text", "text": text}]
-        body = _request({"role": "user", "content": [*said, *files]}, session_id="ff:form-1",
+        body = _request(*earlier, {"role": "user", "content": [*said, *files]}, session_id="form-1",
                         **({"stream": True} if stream else {}))
         status, answer = _post(chat.server_port, body)
         if not stream or status != 200:
@@ -518,6 +646,11 @@ def test_a_session_sends_its_tables_whole_once_and_then_the_rows_that_changed():
         for stream in (False, True):
             status, body = ask(stream=stream)                # no file: the tables the session holds
             assert status == 200 and [table["rows"] for table in body["tables"]] == [3, 2], body
+            status, body = ask(stream=stream, earlier=[{"role": "user", "content": "total by region"},
+                                                       {"role": "assistant", "content": ANSWER}])
+            assert status == 200 and [table["rows"] for table in body["tables"]] == [3, 2] and store.version == 2, \
+                "an answer the chat resends takes no table's place"
+            assert asked[-1]["history"][-1]["content"] == ANSWER, asked[-1]["history"]
         # A deleted response goes from every table; one it leaves with no row is held no more, and is sent whole again.
         status, body = ask(changed("r2,,\n"), changed("r1,\n", "section_12.csv", "Response ID,Item\n"))
         assert status == 200 and body["tables"] == [{"name": "responses", "rows": 2}], body["tables"]
@@ -641,7 +774,7 @@ def test_a_session_asks_again_when_another_request_changed_its_tables_meanwhile(
             refusal = moves.pop(0)
             conversations.sync_conversation_source(
                 "api:openrouter", "", [{"name": "responses", "data": store.tables[0]["data"] + f"r{len(asked) + 2},{refusal}\n"}],
-                key="session:ff:form-1")
+                key="session:form-1")
             if refusal == "snapshot":
                 raise server_module.engine_client.StoredSourceError(
                     409, "the conversation's sheets changed", conversations.source_snapshot_hash(store.tables))
@@ -658,13 +791,17 @@ def test_a_session_asks_again_when_another_request_changed_its_tables_meanwhile(
             assert status == 200 and content.startswith("15"), body
             assert len(asked) == len(set(asked)) == 3 and asked[-1] == conversations.source_snapshot_hash(store.tables)
             assert "r2,Ben" in store.tables[0]["data"], "the request's own rows are in every snapshot it is asked over"
-        # The tables change under every try: the caller is told, and asks again.
-        moves[:], asked[:] = ["snapshot"] * 5, []
-        status, body = ask(ours)
-        assert status == 409 and len(asked) == server_module.API_ASKS and body["error"]["code"] == "409", body
-        moves[:], asked[:] = ["snapshot"], []
-        status, body = ask(whole)
-        assert status == 409 and len(asked) == 1, body
+        # The tables change under every try: the caller is told by the status, however the engine said it, and asks again.
+        for refusal in ("snapshot", "reservation"):
+            moves[:], asked[:] = [refusal] * 5, []
+            status, body = ask(ours)
+            assert status == 409 and len(asked) == server_module.API_ASKS and body["error"]["code"] == "409", body
+            moves[:], asked[:] = [refusal] * 5, []
+            status, body = ask(ours, stream=True)
+            assert status == 200 and body["error"]["code"] == "409" and body["content"] == "", body
+            moves[:], asked[:] = [refusal], []
+            status, body = ask(whole)
+            assert status == 409 and len(asked) == 1, body
 
 
 def test_each_keys_first_hundred_questions_are_free_and_the_rest_billable():
@@ -750,6 +887,7 @@ TESTS = [
     test_a_spreadsheet_an_image_or_a_url_is_refused_with_the_way_to_attach_it,
     test_the_question_is_the_last_user_message_and_the_model_is_named,
     test_a_resent_chat_is_one_conversation_and_its_history_holds_no_tables,
+    test_an_answer_a_chat_resends_is_history_and_its_query_is_never_a_table,
     test_a_file_of_changed_rows_names_its_key_column_and_stays_a_file_of_its_table,
     test_a_routers_session_id_names_the_chat,
     test_a_session_sends_its_tables_whole_once_and_then_the_rows_that_changed,
@@ -762,6 +900,8 @@ TESTS = [
     test_a_request_with_no_table_is_refused_with_how_to_attach_one,
     test_a_question_counts_once_for_its_key_when_its_turn_delivers_an_answer,
     test_a_failed_retry_leaves_the_answer_and_a_retry_that_cannot_answer_counts_none,
+    test_an_engine_that_is_busy_or_failed_ends_the_request_in_an_error_and_never_in_words,
+    test_a_sync_the_engine_is_too_busy_for_is_refused_as_busy_before_a_stream_begins,
     test_each_keys_first_hundred_questions_are_free_and_the_rest_billable,
     test_the_engine_counts_an_api_keys_question_and_only_an_api_keys,
 ]

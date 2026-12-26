@@ -87,8 +87,10 @@ none; the table it makes is, byte for byte, the table sent whole, and it is stor
 from, so requests of one session that arrive together each keep their rows. A last message with files and no text is a
 sync: its files are stored and their preparation begins ahead of the question, and nothing is asked, counted or kept as
 a turn. Every reply names the tables held with their data rows (`tables`). A refusal its caller acts on has a code of
-its own: 409 `table_not_held` and `columns_differ` (send every table whole), 400 `key_missing`, and 400
-`table_required` where the chat holds no table and the request attaches none. The session goes on as long as its caller
+its own: 409 `table_not_held` and `columns_differ` (send every table whole), 400 `key_missing`, 400 `table_required`
+where the chat holds no table and the request attaches none, and 503 `busy` with a Retry-After where the engine was busy
+or failed, which a stream already begun carries as its error event. An answer the chat resends is history as it stands:
+the query it carries is never read as a table. The session goes on as long as its caller
 keeps it: past the most analyses or revisions a conversation holds it gives up the ones asked longest ago, where a
 person's chat is refused (`engine/conversations.py` `begin_analysis`).
 

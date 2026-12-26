@@ -10,7 +10,9 @@ Reading a request (``parse_request``):
   OpenRouter's chat completions carry), as a text part that is the file's contents (``File: "name"`` then the rows,
   as chat clients inline an attachment), or as a fenced block of delimited rows. A spreadsheet (.xlsx, .xls), a PDF,
   an image or a URL is refused (415) and the reply says to attach each worksheet as CSV. Every message's tables are
-  read, a later one of the same name replacing an earlier: a router resends the whole chat on every turn.
+  read, a later one of the same name replacing an earlier: a router resends the whole chat on every turn. An answer's
+  text is never one: each answer carries its query in a fenced block, and a query whose lines hold as many commas each
+  reads as rows, which took the place of a session's tables (review, 2026-12-26).
 - A chat that names its ``session_id`` keeps its tables between requests, so a caller sends each table whole once and
   then only what changed. A ``file`` part whose data URL carries ``key=<column>`` (``data:text/csv;key=Response%20ID;
   base64,...``, the column's header percent-encoded) holds the table's header and the rows that changed: each key
@@ -18,10 +20,11 @@ Reading a request (``parse_request``):
   table left with no row is held no more (engine/changed_rows.py). Where the chat does not hold the table, or holds it
   with other columns, the request is refused (409, ``table_not_held`` or ``columns_differ``) and the caller sends its
   tables whole. A request that attaches nothing is asked over the tables the chat holds; where it holds none, or names
-  no session, it is refused (400, ``table_required``): a reply saying it could not answer "right now" read as a fault
-  to retry (2026-12-08).
-- The question is the last message, the user's; the user's and the assistant's earlier messages are the history,
-  their tables taken out. System and tool messages are not read: the chat's own instructions are the orchestrator's.
+  no session, it is refused (400, ``table_required``). Until 2026-12-08 such a request was told it could not be
+  answered "right now", which asks a caller to send it again, to no end.
+- The question is the last message, the user's; the earlier messages of the user, their tables taken out, and of the
+  assistant, as they stand, are the history. What system and tool messages say is not read: the chat's own instructions
+  are the orchestrator's.
 - A last message that attaches files and says nothing is a sync, not a question: its files are stored and their
   preparation begins, so the question that follows finds its tables ready. Nothing is asked, counted or kept as a turn;
   the reply's content is empty. Every message's files are read on every request, in order, so a caller that sends rows
@@ -37,7 +40,10 @@ and the mark's reason in words (engine/tables.py answer_check), since a chat cli
 that computed it: each answer comes with its query. An answer served
 very likely wrong is owed its retry (engine/retry.py): a streamed reply sends the answer first and the retry's answer
 after it, so the answer never waits for the retry (owner, 2026-11-27); a reply that is one body carries the settled
-answer, as the MCP tool does (mcp_server/engine_client.py settled_query). Usage counts tokens as characters / 4, the
+answer, as the MCP tool does (mcp_server/engine_client.py settled_query). An engine that was busy or failed answered
+nothing, and a caller cannot tell the web chat's words for it from an answer: the request ends in an error (503,
+``busy``, ``unavailable``), in a stream already begun as its error event, and is not counted; that the tables cannot
+answer the question is an answer. Usage counts tokens as characters / 4, the
 same for the prompt (every message's text and tables) and the completion. ``tables`` names each table the chat holds
 after the request with its data rows, by which a caller that sends changed rows checks its own count.
 """
@@ -57,6 +63,8 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import unquote
+
+from engine.answer_presentation import BUSY_REPLY, UNAVAILABLE_REPLY
 
 MODEL_ID = "prereasoner/data"
 CHARS_PER_TOKEN = 4
@@ -78,9 +86,10 @@ _FILE_PARTS = ("file", "input_file")
 class ApiRequestError(Exception):
     """A request the endpoint refuses, with the HTTP status and the OpenAI error type it answers with."""
 
-    def __init__(self, status: int, message: str, kind: str = "invalid_request_error", code: str | None = None):
+    def __init__(self, status: int, message: str, kind: str = "invalid_request_error", code: str | None = None,
+                 retry_after: int | None = None):
         super().__init__(message)
-        self.status, self.kind, self.code = status, kind, code
+        self.status, self.kind, self.code, self.retry_after = status, kind, code, retry_after
 
 
 @dataclass
@@ -194,12 +203,13 @@ def _text_tables(text: str) -> tuple[str, list[tuple[str, str, str | None]]]:
 
 
 def _content(message: dict) -> tuple[str, list[tuple[str, str, str | None]]]:
-    """(text, tables) of one message's content: a string or a list of parts."""
+    """(text, tables) of one message's content: a string or a list of parts. An answer's text holds no table."""
+    read = (lambda text: (text, [])) if message.get("role") == "assistant" else _text_tables
     content = message.get("content")
     if content is None:
         return "", []
     if isinstance(content, str):
-        return _text_tables(content)
+        return read(content)
     if not isinstance(content, list):
         raise ApiRequestError(400, "a message's content must be a string or a list of parts")
     texts, tables = [], []
@@ -208,7 +218,7 @@ def _content(message: dict) -> tuple[str, list[tuple[str, str, str | None]]]:
             raise ApiRequestError(400, "a content part must be an object")
         kind = part.get("type")
         if kind in ("text", "input_text"):
-            text, found = _text_tables(str(part.get("text") or ""))
+            text, found = read(str(part.get("text") or ""))
             if text:
                 texts.append(text)
             tables.extend(found)
@@ -309,6 +319,14 @@ def terminal_result(turn: dict) -> dict | None:
     traces = turn.get("traces") or []
     engine = traces[-1].get("engine") if traces and isinstance(traces[-1], dict) else None
     return engine if isinstance(engine, dict) else None
+
+
+def unavailable(turn: dict) -> ApiRequestError | None:
+    """The error of a chat turn whose reply is the web chat's words for an engine that was busy or failed, or None. The
+    reply says it, not the turn's last engine call: beside an answer, a refused look at the sheets is no failure."""
+    if turn["reply"] not in (BUSY_REPLY, UNAVAILABLE_REPLY):
+        return None
+    return ApiRequestError(503, turn["reply"], "rate_limit_error", "busy", (terminal_result(turn) or {}).get("retry_after"))
 
 
 def whole_query(result: dict) -> str:

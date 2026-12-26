@@ -383,6 +383,8 @@ async def call_query(question: str, tables: list[dict], job_id: str | None = Non
     shaped = shape_reason_response(j, job_id)
     if r.status_code >= 400:
         shaped["http_status"] = r.status_code
+        if r.headers.get("retry-after", "").isdigit():
+            shaped["retry_after"] = int(r.headers["retry-after"])   # how long the engine asks a refused caller to wait
     return shaped
 
 
