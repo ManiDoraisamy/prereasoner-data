@@ -9,6 +9,125 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The keep gate on the merged files: no first answer, no list and no level moves on 1,960 never-read questions (0 won, 0 lost, unmarked wrong 167 = 167, 237 = 237 right after the owed retry); kept, no accuracy gain claimed. The unkept formula's fact leaves the engine, and the demo set's answers are read as served again (2026-12-26)
+
+Branch `claude/mark-and-measurement-45c87b`, commits 484ec9a4, 56d80610, 2aba8379 and df1267b6, after 176312a3 (the
+entry below). None of them changes an answer or a mark: the product effect is none, and what moves is what the
+records can be trusted to say. Every figure here is from recorded calls with no key set; nothing was sent or paid.
+
+**What changed.**
+
+- 484ec9a4: `overrules` (a later list's pick giving another answer than the stock pick's) leaves
+  `engine/program/mark.py`, `closed.py`, `answer.py`, `training/marks/fit.py` and their tests. The formula that read
+  it was judged on the never-read sets (the entry below) and not kept, and an experiment is promoted or deleted. The
+  formula in place never read it, so no mark moves.
+- 56d80610 and 2aba8379: main merged in (281a52c0, the open-tab fix with its tabs set and its re-kept references;
+  acf63d51 and a7810038, the API's session tables).
+- df1267b6: the dev replay runs each pick as serving runs it once the selection is made (`served_answer`, bf5aed31). A
+  demo question's selection lives on its own request database, which `DemoRequests.select` closed as it returned, so
+  all 91 demo questions read "error: ProgrammingError: Cannot operate on a closed database", each a mismatch, and no
+  demo reference could have been kept on this branch. The defect was this branch's own and stood five commits: the
+  replays here covered the four dev sets and never the demo set, and the first replay of every set, after the merge,
+  showed it. `select` now leaves the question's request open on the caller's stack, which the loop closes before
+  the next question. `tests/test_dev_runner.py` `test_a_demo_pick_is_run_as_served_on_its_open_request_database`
+  fails without it (`select` took no stack; with the call as it was, `served_answer` returns the replay's error word
+  for word).
+
+**The keep gate on the merged files** (`python -m regress.run_public --gate mm-merged-base mm-merged --judge
+mm-merged-base-judge mm-merged-judge`; record `regress/sets/gates/2026-12-26-mm-merged.json`, reports
+`regress/sets/frozen_reads/2026-12-26-mm-merged-base-judge.json` and `2026-12-26-mm-merged-judge.json`). Candidate:
+df1267b6, a clean tree (engine 6f1b2d1f). Base: the same commit with a candidate keyed by its rows as run, as on main
+(`_listing`; engine 5ca82316), every other file the candidate's, so one measure and settings stamp. The base's
+answers are main's: on all 1,664 public questions the pick, level, list length and mark of main's kept run `kl3-gate`,
+and on the judge half the totals of main's `ot-judge` (219 first right, 237 as served, each level's count). No
+Decisions body, no retry body and no vector was missing on any of the eight reads. Totals only.
+
+| Set | Questions (answered) | Right, base -> candidate | Won | Lost | Unmarked and wrong |
+|---|---|---|---|---|---|
+| wtq-fresh3 | 1,000 (1,000) | 804 -> 804 | 0 | 0 | 82 = 82 |
+| databench-unread | 368 (308) | 252 -> 252 | 0 | 0 | 38 = 38 |
+| hitab-judge | 296 (296) | 242 -> 242 | 0 | 0 | 21 = 21 |
+| judge half, first answer | 296 (292) | 219 -> 219 | 0 | 0 | 26 = 26 |
+| all | 1,960 (1,896) | 1,517 -> 1,517 | 0 | 0 | 167 = 167 |
+
+No pick, no list length and no level differs on any of the 1,960 questions (at 36a83314 one judge-half answer's
+level moved). The judge half as served, after the retry an answer very likely wrong owes: 237 -> 237, and 251 = 251
+after a clicked Retry; it is measured here for the first time on this branch, main's 281a52c0 having recorded the
+judge half's retries (at 36a83314, 49 of 59 had no recorded answer). Verdict by the rule: kept, no accuracy gain
+claimed. The live database: each judge read took and closed its own lease; 91 live-test leases stood before and
+after, none of them made by these reads. This is the third time these sets were read for this branch (the branch at
+36a83314, the candidate formula, the merged files): the ledger holds a line for each pair of engines.
+
+**What a mark means on dev and off dev** (the formula in place, fitted on dev alone; the merged branch):
+
+| | Dev's 1,342 | Never-read, 1,896 answered |
+|---|---|---|
+| very likely correct, right of answers | 382 of 383 (99.7%) | 435 of 452 (96.2%) |
+| likely correct | 745 of 788 (94.5%) | 991 of 1,141 (86.9%) |
+| likely wrong | 47 of 103 | 72 of 162 |
+| very likely wrong | 5 of 68 | 19 of 144 |
+| served with no warning and wrong | 44 of 1,171 (3.8%) | 167 of 1,593 (10.5%) |
+
+(The never-read levels count three judge-half questions that carry a level and no answer.) A person off dev meets
+a wrong answer with no warning nearly three times as often as dev says.
+
+**Where the formula's facts stop ranking.** The AUC of the stock list's decisions (the chance a right answer is
+marked above a wrong one). On dev, with the formula fitted three ways (`mark-measure/gate/loso.py`):
+
+| Dev set | Stock decisions (right) | The mass alone | Fitted on every row | Out of fold by workbook | Fitted on the other three sets |
+|---|---|---|---|---|---|
+| fresh dev | 619 (538) | 0.978 | 0.989 | 0.982 | 0.956 |
+| messy | 120 (110) | 0.907 | 0.918 | 0.905 | 0.886 |
+| DataBench dev | 300 (276) | 0.864 | 0.930 | 0.903 | 0.902 |
+| WikiTableQuestions dev sample | 300 (248) | 0.851 | 0.900 | 0.869 | 0.875 |
+| all | 1,339 (1,172) | 0.920 | 0.952 | 0.933 | 0.901 |
+
+On the never-read public sets, the formula in place beside two numbers of the choice call itself that the records
+keep (`mark-measure/gate/auc_parts.py`; aggregates):
+
+| Set | Marked answers | The mark | One minus the none probability | The shown reading's probability |
+|---|---|---|---|---|
+| wtq-fresh3 | 1,000 | 0.855 | 0.846 | 0.789 |
+| databench-unread | 308 | 0.757 | 0.757 | 0.738 |
+| hitab-judge | 296 | 0.818 | 0.774 | 0.796 |
+| all | 1,604 | 0.826 | 0.816 | 0.768 |
+
+On WikiTableQuestions the out-of-fold figure dev gives (0.869, or 0.875 fitted without the set) holds on questions
+never read (0.855). On DataBench it does not: 0.903 out of fold on dev, 0.757 never read, where the whole formula
+ranks no better than one minus the none probability alone. DataBench dev is 276 right of 300 after the rules tuned on
+it; its never-read questions are 252 right of 308 answered, and their wrong answers are not ones the formula's facts
+tell apart. So the gap is not the fit's: folds by workbook cannot show it, and a fact chosen on dev (the entry
+below) did not carry. What the mark needs is answers to questions no rule was tuned on: to set the cuts by what a
+level is right there, and to find facts that rank there. That is a fitting sample read for the fit alone (paid
+calls) and one more look at the gate: the owner's word on both.
+
+**Dev, before and after** (main's kept references of 281a52c0 beside the branch at df1267b6, replay `m4`, no call
+missing on any set):
+
+| Dev's 1,342 questions | main's kept references | The branch |
+|---|---|---|
+| first answer right | 1,176 | 1,179 |
+| served unmarked / of them wrong | 1,171 / 47 | 1,171 / 44 |
+| right but warned or retried | 52 | 52 |
+| very likely correct, right of answers | 382 of 383 | 382 of 383 |
+| likely correct | 742 of 788 | 745 of 788 |
+| likely wrong | 47 of 103 | 47 of 103 |
+| very likely wrong | 5 of 68 | 5 of 68 |
+
+No pick and no level differs. Three grades do, each to right by a rule the answer reader states: WikiTableQuestions
+nt-13784 ("5 acts" for the key 5), DataBench 063_Influencers/8 (a true tie), fresh dev FD-0275 (the three right lines
+with their code before the description, which main's grader reads by the code). In all 90 records differ from main's
+kept ones: listed grades on 84 (the three among them) and a mark's last decimals on 8 (two of them among the 84). As
+served, 907 answers are the same and 432 a float's last digits apart; none differs. Main's tabs set (134 made-up
+questions, sent as the sidebar sends them): 133 right and 1 wrong, as its reference holds; 7 records differ (listed
+grades on 5, a mark's last decimals on 2). The demo set: 91 questions, 87 right and 4 asked as its reference holds,
+no record differs; 45 answers the same as served and 46 a float's last digits apart. The gate's record permits
+keeping each of the six references on this engine (`check_gate`, read without keeping anything).
+
+**Not run.** `regress.run_regression --offline` (it reads through Vertex and the Decisions API: paid; the release
+build runs it); the live Postgres and orchestrator suites; the demo set on live links; a browser pass (no client file
+changes). Nothing is kept: the dev references and the gate's runs are kept in the landing, on the owner's word.
+
 ## The keep gate on this branch and on the candidate mark formula: the branch moves no first answer on 1,960 never-read questions and is kept, no accuracy gain claimed; the candidate formula wins none, loses two, unmarked wrong 166 -> 162 of 1,896, and is not kept (2026-12-26)
 
 Branch `claude/mark-and-measurement-45c87b`, on 36a83314; no engine file and no grader changed, nothing promoted,
