@@ -4,16 +4,20 @@
   "gate": "regress/sets/gates/2026-12-24-kl3-gate.json"
  },
  "demo": {
-  "engine_hash": "c3afc2b9aabff56b5536da09cf39b58f922b673e1a59096d3274dfa560164e10",
-  "gate": "regress/sets/gates/2026-12-24-kl3-gate.json"
+  "engine_hash": "57be5dbf73745cd945364d82c0ce87362e711b19a1f2ed324debf7a2a6bb4b44",
+  "gate": "regress/sets/gates/2026-12-26-ot-gate.json"
  },
  "freshdev": {
-  "engine_hash": "c3afc2b9aabff56b5536da09cf39b58f922b673e1a59096d3274dfa560164e10",
-  "gate": "regress/sets/gates/2026-12-24-kl3-gate.json"
+  "engine_hash": "57be5dbf73745cd945364d82c0ce87362e711b19a1f2ed324debf7a2a6bb4b44",
+  "gate": "regress/sets/gates/2026-12-26-ot-gate.json"
  },
  "messy": {
-  "engine_hash": "c3afc2b9aabff56b5536da09cf39b58f922b673e1a59096d3274dfa560164e10",
-  "gate": "regress/sets/gates/2026-12-24-kl3-gate.json"
+  "engine_hash": "57be5dbf73745cd945364d82c0ce87362e711b19a1f2ed324debf7a2a6bb4b44",
+  "gate": "regress/sets/gates/2026-12-26-ot-gate.json"
+ },
+ "tabs": {
+  "engine_hash": "57be5dbf73745cd945364d82c0ce87362e711b19a1f2ed324debf7a2a6bb4b44",
+  "gate": "regress/sets/gates/2026-12-26-ot-gate.json"
  },
  "wtq": {
   "engine_hash": "c3afc2b9aabff56b5536da09cf39b58f922b673e1a59096d3274dfa560164e10",

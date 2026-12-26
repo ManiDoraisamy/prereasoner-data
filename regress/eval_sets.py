@@ -24,6 +24,7 @@ Our own sets and records are tracked under regress/sets/ (sets/README.md); the p
                               federal, state, county and city workbooks, moved there whole before any question was read;
                               read for totals only by regress/run_frozen.py --set unread, never for development
   messy()                     regress/messy_cases.py's dev split on its seeded workbooks
+  tabs()                      regress/tab_cases.py's questions on workbooks of several tabs, each asked with one open
   semtab_2t()                 SemTab's Tough Tables, Wikidata version (180 tables, cell and column ground truth, the
                               type hierarchy), scored by semtab_cea_score and semtab_cta_score as SemTab 2020's own
                               evaluators score them; read by regress/run_semtab.py through the knowledgebase join
@@ -87,6 +88,7 @@ class Item:
     links: list[dict]
     program: str = ""      # the program the set's gold was computed by, where it has one (fresh dev's pandas)
     answer: str = ""       # its gold, as the set states it: what a teacher shown the program is told it computes
+    tab: str = ""          # the tab open when it is asked, where the set states it of each question (tabs)
 
 
 def datasets() -> Path:
@@ -775,6 +777,12 @@ def fresh_tab(item) -> str:
     return _fresh_tabs(item.id.split("/", 1)[0]).get(item.id, "")
 
 
+def open_tab(item) -> str:
+    """The tab in view when the item's question is asked in the Sheets sidebar: the one its set asks it with (tabs), or
+    the one a fresh set's question was written on; none where the set records no tab."""
+    return item.tab or (fresh_tab(item) if item.id.split("/", 1)[0] in FRESH_ROOTS else "")
+
+
 def _fresh_loader(name: str, root: Path = FRESH_DEV):
     def load():
         from engine.program.catalog import Catalog
@@ -922,6 +930,22 @@ def messy() -> list[Item]:
     return [Item(f"messy{at}", case.question, case.workbook, case.workbook, case.family, "gold", lambda name=case.workbook: load(name),
                  lambda rows, c=case: right(c, rows, key_alone=not c.instead), (lambda rows, c=case: right(c, rows)) if case.also and not case.instead else None, [])
             for at, case in enumerate(cases()) if case.split == "dev"]
+
+
+def tabs() -> list[Item]:
+    """regress/tab_cases.py's questions on its workbooks of several tabs, each with the tab open when it is asked, graded
+    by the messy benchmark's grade."""
+    from engine.program.catalog import Catalog
+    from engine.sheet import compile_workbook, workbook_from_json
+    from regress.messy_cases import grade
+    from regress.tab_cases import WORKBOOKS, cases
+
+    def load(name: str) -> Catalog:
+        return Catalog.from_model(compile_workbook(workbook_from_json({"name": name, "tabs": [{"name": tab, "rows": rows} for tab, rows in WORKBOOKS[name].items()]})))
+
+    return [Item(f"tabs{at}", case.question, case.workbook, case.workbook, case.family, "gold", lambda name=case.workbook: load(name),
+                 lambda rows, c=case: grade(c.expected, {"result": {"columns": [], "rows": rows}})[0] == "right", None, [], tab=case.view)
+            for at, case in enumerate(cases())]
 
 
 # ------------------------------------------------------------------------------- SemTab: Tough Tables, Wikidata (2T_WD)

@@ -9,6 +9,33 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A question that writes a column only another tab has is answered from that tab: with one tab of several open 124 -> 133 of 134 right, unwarned wrong 10 -> 1; the keep gate 3 won, 2 lost, unwarned wrong 170 = 170 of 1,896; kept, no accuracy gain claimed (2026-12-26)
+
+The change is one sentence the reading, the choice and the retry are told on a workbook of several tabs
+(`engine/program/closed.py` `TAB_IN_VIEW_CONVENTION`; DECISIONS.md, 2026-12-25). Engine f535ea07 against f449946c, first
+answers unless said otherwise.
+
+| Questions | Before | After | Won / lost |
+|---|---|---|---|
+| `tabs`: 134 made-up questions, each asked with one tab open (`regress/tab_cases.py`), right | 124 | 133 | 9 / 0 |
+| `tabs`, wrong with no warning | 10 | 1 | |
+| `tabs`, the retry's own answers, right | 128 | 134 | 6 / 0 |
+| messy (120) as the sidebar sends it, right | 112 | 114 | 2 / 0 |
+| fresh dev (622) as the sidebar sends it, right | 553 | 549 | 0 / 4 |
+| fresh dev the same way, after the retry, right | 583 | 582 | |
+| fresh dev the same way, wrong with no warning | 9 | 8 | |
+| demos (91), right | 87 | 87 | 0 / 0 |
+
+WikiTableQuestions dev and DataBench dev are at parity: a workbook of one tab is described as before.
+
+The keep gate (`regress/sets/gates/2026-12-26-ot-gate.json`, against kl3-gate), on questions never read: wtq-fresh3 802 =
+802 of 1,000; databench-unread 248 -> 250 of 308; hitab-judge 243 = 243 of 296; the judge half 220 -> 219 of 296, and as
+served, after the retry, 241 -> 237. Wrong with no warning 170 = 170 of 1,896. The kl3-gate base is the engine of
+2026-12-24 (c3afc2b9), so its difference holds the releases of 2026-12-25 too.
+
+The loss on fresh dev is not of tabs: the four are asked of the tab they stand on before and after, and on the 226
+questions whose calls moved the choice's "none" share rose on 18 and fell on 20.
+
 ## DataBench's answer reader reads a cell as a number only where the whole cell is one: no served answer moves; DataBench dev 265 -> 266 right and the keep gate's DataBench set 248 -> 250, none lost (2026-12-24)
 
 `regress/eval_sets.py` `databench_answer`, the harness and not the engine. Where DataBench asks a list of numbers, a

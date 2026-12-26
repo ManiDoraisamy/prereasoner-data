@@ -289,6 +289,20 @@ def test_one_rule_says_which_tab_a_question_asks_about() -> None:
     assert "the only tab that has the column it names" in TAB_IN_VIEW_CONVENTION
     assert SYSTEM.count(TAB_IN_VIEW_CONVENTION) == 1 and "the tab in view when one is named" not in SYSTEM, SYSTEM
 
+
+def test_a_column_only_another_tab_has_is_asked_of_that_tab() -> None:
+    """The kept measurement of regress/tab_cases.py's questions (regress/run_dev_decisions.py --sets tabs) answers every
+    question that writes another tab's column or value from that tab, and every one several tabs could answer alike from
+    the open tab. Before 2026-12-25, 9 of these 75 were answered from the open tab's column of like meaning."""
+    from regress.run_dev_decisions import pick_right, reference
+    from regress.tab_cases import cases
+
+    held = reference("tabs")
+    asked = {f"tabs{at}": case for at, case in enumerate(cases())}
+    assert set(held) == set(asked), "the kept measurement is not of these questions"
+    wrong = [(case.view, case.question) for key, case in asked.items() if case.family in ("other", "alike") and not pick_right(held[key])]
+    assert not wrong, wrong
+
 def test_reading_record_offers_each_slot_its_coordinates() -> None:
     catalog = _catalog()
     named = _stock_reading("total amount for East in 2024", catalog)
@@ -2752,11 +2766,11 @@ def test_packing_a_batch_again_keeps_what_was_packed() -> None:
 def test_the_dev_replay_runs_from_a_clean_clone() -> None:
     """The dev replay's reference and the Decisions answers it reads are committed (regress/sets): each set's reference
     holds every one of its questions once, a served label each, and the recorded answers hold every call the reference
-    made. This checks Decision coverage for 1,342 dev questions and 91 demo questions. Full replay also requires
+    made. This checks Decision coverage for 1,476 dev questions and 91 demo questions. Full replay also requires
     the source datasets and text vectors."""
     from regress import eval_sets
     from regress.run_dev_decisions import SETS, reference
-    sizes = {"messy": 120, "wtq": 300, "databench": 300, "freshdev": 622, "demo": 91}
+    sizes = {"messy": 120, "wtq": 300, "databench": 300, "freshdev": 622, "tabs": 134, "demo": 91}
     store = eval_sets.CallStore()
     for name in SETS:
         held = reference(name)
@@ -3216,6 +3230,7 @@ TESTS = [
     test_the_kinds_call_reads_a_figure_of_the_few_rows_another_column_picks,
     test_the_kinds_call_reads_a_question_of_the_sheet_itself,
     test_one_rule_says_which_tab_a_question_asks_about,
+    test_a_column_only_another_tab_has_is_asked_of_that_tab,
 ]
 
 if __name__ == "__main__":

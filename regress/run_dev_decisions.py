@@ -1,5 +1,6 @@
-"""The dev replay: the Decisions path through the one own-data selection on the 1,342 dev questions (messy dev, the
-WikiTableQuestions dev sample, DataBench dev and our fresh dev set; regress/eval_sets.py loads them) and the demo gate's
+"""The dev replay: the Decisions path through the one own-data selection on the 1,476 dev questions (messy dev, the
+WikiTableQuestions dev sample, DataBench dev, our fresh dev set and the tabs set, 134 questions each asked with one tab
+of several open; regress/eval_sets.py loads them) and the demo gate's
 91 questions, each held to its measured reference. No frozen set is read.
 
 Every question runs through engine/tables.py TableQuery.select_query (no active sheet) on the request tables of its
@@ -111,7 +112,7 @@ SERVED = eval_sets.SETS / "dev_decisions" / "served"
 SERVED_UPLOAD = {way: eval_sets.SETS / "dev_decisions" / f"served_upload_{way}" for way in ("web", "sidebar")}
 DEMO_MAPS = eval_sets.SETS / "demo_maps"
 RETRY_CALLS = eval_sets.SETS / "retry_calls"
-SETS = ("messy", "wtq", "databench", "freshdev", "demo")
+SETS = ("messy", "wtq", "databench", "freshdev", "tabs", "demo")
 # The fields of a record that the reference keeps (its timing and comparison are the run's own)
 KEPT = ("id", "set", "kind", "label", "mark", "listed", "listed_answer", "listed_right", "choose_p", "pick", "read_as", "error", "miss", "convert_to", "calls", "level")
 # The fields of a served record that are kept (--served --keep)
@@ -234,18 +235,19 @@ def csv_text(rows) -> str:
 
 
 # How each dev set's workbooks reach a client that uploads them (--upload): a workbook file, a live host's cells, a CSV.
-UPLOADS = {"freshdev": "file", "messy": "grids", "wtq": "csv", "databench": "csv"}
+# The tabs set asks each question with one tab open, which the sidebar alone names: it is sent so in every run.
+UPLOADS = {"freshdev": "file", "messy": "grids", "wtq": "csv", "databench": "csv", "tabs": "sidebar"}
 # --upload sidebar: a workbook file as the Google Sheets sidebar sends it, read by the add-on's own code
 # (sheets-addon/Code.js, run by regress/upload_sheets.js): its visible tabs that hold rows, the tab in view first, as many
 # as one read holds, a tab past the worksheet limits trimmed to its filled cells or left out, where the web upload
-# refuses a workbook of more worksheets than that or with one too large. The tab in view is the tab the question was
-# written on (eval_sets.fresh_tab).
+# refuses a workbook of more worksheets than that or with one too large. The tab in view is the one the question was
+# written on, or is asked with (eval_sets.open_tab).
 UPLOAD_JS = Path(__file__).with_name("upload_sheets.js")
 
 
 def in_view(item, upload: str | None, tables) -> str | None:
     """The table of the tab a client names as in view for the item's question (the engine's active_sheet), as the
-    product reads it: under --upload sidebar, the tab the question was written on (eval_sets.fresh_tab), which the
+    product reads it: as the sidebar sends it, the tab the question was written on or is asked with (eval_sets.open_tab), which the
     Sheets sidebar sends as its active sheet and first (uploaded_tables "sidebar"), found among the sent ``tables`` as
     engine/server.py finds it (table_in_view). None for a client that names no tab (the web page's file upload,
     "file"; the CSV and grid uploads), for the workbook read whole, and for a set that records no tab (messy,
@@ -255,14 +257,13 @@ def in_view(item, upload: str | None, tables) -> str | None:
     regress/live_schema.py served opened its request database with no active_sheet, and KnowledgeReasoner.serve's
     nested one kept it."""
     from engine.request_validation import table_in_view
-    if upload != "sidebar" or item.id.split("/", 1)[0] not in eval_sets.FRESH_ROOTS:
-        return None
-    return table_in_view(tables, eval_sets.fresh_tab(item))
+    tab = eval_sets.open_tab(item) if upload == "sidebar" else ""
+    return table_in_view(tables, tab) if tab else None
 
 
 def workbook_key(item, upload: str | None):
     """What a replay holds a workbook's request tables by: the workbook, and under the sidebar's way the tab in view."""
-    return (item.book, eval_sets.fresh_tab(item)) if upload == "sidebar" else item.book
+    return (item.book, eval_sets.open_tab(item)) if upload == "sidebar" else item.book
 
 
 class UploadRefused(RuntimeError):
@@ -292,7 +293,7 @@ def uploaded_tables(item, raw: dict, how: str) -> list[dict]:
     a live host's cells; "sidebar", the workbook file's tabs as the Sheets add-on reads and sends them;
     "csv", each tab rendered to CSV text."""
     tabs = [tab for tab in raw.get("tabs") or () if (tab.get("sheetType") or "grid") == "grid"]
-    path = eval_sets.fresh_file(item) if how in ("file", "sidebar") else None
+    path = eval_sets.fresh_file(item) if how in ("file", "sidebar") and not item.tab else None     # the tabs set's workbooks are no files
     if path is not None and path.suffix.lower() == ".csv":
         sheets = ((path.stem, path.read_bytes().decode("utf-8-sig", errors="replace"), None),)
     elif how == "file":
@@ -300,7 +301,7 @@ def uploaded_tables(item, raw: dict, how: str) -> list[dict]:
         sheets = held if len(held) > 1 else tuple((path.stem, text, record) for _name, text, record in held)
     elif how in ("grids", "sidebar"):
         # the sidebar's: every tab and the one in view, for the add-on's own plan and read (regress/upload_sheets.js)
-        body = json.dumps({"tabs": tabs, "inView": eval_sets.fresh_tab(item)} if how == "sidebar" else tabs, ensure_ascii=False, sort_keys=True)
+        body = json.dumps({"tabs": tabs, "inView": eval_sets.open_tab(item)} if how == "sidebar" else tabs, ensure_ascii=False, sort_keys=True)
         source = Path(tempfile.gettempdir()) / f"upload-{how}-{hashlib.sha256(body.encode('utf-8')).hexdigest()[:20]}.json"
         if not source.exists():
             source.write_text(body, encoding="utf-8")
@@ -335,8 +336,8 @@ def sent_tables(sheets) -> list[dict]:
 
 def upload_of(name: str, args) -> str | None:
     """The way set ``name``'s workbooks are uploaded under the run's --upload: UPLOADS, a workbook file under --upload
-    sidebar as the sidebar reads it."""
-    if not args.upload:
+    sidebar as the sidebar reads it; the tabs set as the sidebar sends it, in a plain run too."""
+    if not args.upload and name != "tabs":
         return None
     return "sidebar" if args.upload == "sidebar" and UPLOADS[name] == "file" else UPLOADS[name]
 
@@ -385,7 +386,8 @@ def items_of(name, limit):
     """A dev set's questions (regress/eval_sets.py), the reference's order."""
     with capturing():
         source = (eval_sets.messy() if name == "messy" else eval_sets.wtq_dev_sample() if name == "wtq"
-                  else eval_sets.fresh_dev() if name == "freshdev" else eval_sets.databench("dev", max_rows=60000))
+                  else eval_sets.fresh_dev() if name == "freshdev" else eval_sets.tabs() if name == "tabs"
+                  else eval_sets.databench("dev", max_rows=60000))
     return [item for item in source if item.label == "gold"][:limit]
 
 
@@ -1033,8 +1035,12 @@ def staged(item, name: str, selection, row: dict, observed: Observed, taught: st
 
 
 def reference(name: str, folder: Path = REFERENCE) -> dict:
-    """Each question's reference: its record in the set's last kept measurement."""
-    with gzip.open(folder / f"{name}.jsonl.gz", "rt", encoding="utf-8") as source:
+    """Each question's reference: its record in the set's last kept measurement; none for a set never kept, whose every
+    question then differs (compare)."""
+    path = folder / f"{name}.jsonl.gz"
+    if not path.exists():
+        return {}
+    with gzip.open(path, "rt", encoding="utf-8") as source:
         return {row["id"]: row for row in map(json.loads, source) if row}
 
 

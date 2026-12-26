@@ -2867,7 +2867,7 @@ def test_a_sidebar_read_names_its_tab_in_view_to_the_engine():
     from regress import eval_sets, live_schema
     from regress import run_dev_decisions as dev
 
-    item = types.SimpleNamespace(id="fd/FD-9999", book="b")
+    item = types.SimpleNamespace(id="fd/FD-9999", book="b", tab="")
     held_tab = eval_sets.fresh_tab
     eval_sets.fresh_tab = lambda _item: "County Totals"
     try:
@@ -2875,7 +2875,8 @@ def test_a_sidebar_read_names_its_tab_in_view_to_the_engine():
         assert dev.in_view(item, "sidebar", tables) == "county_totals"
         assert dev.in_view(item, "file", tables) is None, "the web page's upload names no tab"
         assert dev.in_view(item, None, tables) is None, "the workbook read whole: no client names a tab"
-        assert dev.in_view(types.SimpleNamespace(id="messy0", book="m"), "sidebar", tables) is None, "a set that records no tab names none"
+        assert dev.in_view(types.SimpleNamespace(id="messy0", book="m", tab=""), "sidebar", tables) is None, "a set that records no tab names none"
+        assert dev.in_view(types.SimpleNamespace(id="tabs0", book="t", tab="Notes"), "sidebar", tables) == "notes", "a question asked with a tab open"
     finally:
         eval_sets.fresh_tab = held_tab
     seen = []
