@@ -24,6 +24,7 @@ from pathlib import Path
 
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[5]))     # the repository root
 from regress import eval_sets
 from regress import run_public as public
 

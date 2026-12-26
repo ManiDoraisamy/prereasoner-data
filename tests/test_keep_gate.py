@@ -1,7 +1,9 @@
 """The keep rule's own contract (regress/run_public.py gate, check_gate): a change to the engine is kept only on questions
 never read, it is an accuracy gain only at a passed sign test, and the dev replay refuses to keep engine files no gate
 record kept. Hermetic: a temporary git checkout stands for the repository."""
+import ast
 import json
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -1013,6 +1015,36 @@ def test_a_published_grader_stays_the_measure():
     assert not default_compare("2010-05-01", "2010-12", "category") and default_compare("Yes", "True", "boolean")
 
 
+def test_a_command_a_review_gives_finds_the_repository():
+    """A review's README says how to count it again: ``python regress/sets/reviews/<date>/scripts/<name>.py``. Python
+    puts the script's folder on the path and not the repository, so a script run that way names the repository's root
+    itself before it first imports one of the repository's packages, as every review's scripts have. Two scripts of
+    the review of 2026-12-26 did not: each command its README and its results entry gave stopped at "No module named
+    'regress'" (or 'engine'). A command written with PYTHONPATH (a run in another commit's checkout, which must import
+    that checkout's engine) says where the packages come from and is left as it is."""
+    reviews = public.eval_sets.SETS / "reviews"
+    root = public.eval_sets.REPO
+    packages = {folder.name for folder in root.iterdir() if (folder / "__init__.py").exists()}
+    commands = 0
+    for readme in sorted(reviews.glob("*/README.md")):
+        for line in readme.read_text(encoding="utf-8").splitlines():
+            named = re.search(r"\bpython\b[^`|]*?(regress/sets/reviews/[\w-]+/scripts/\w+\.py)", line)
+            if named is None or "PYTHONPATH" in line:
+                continue
+            commands += 1
+            script = root / named.group(1)
+            assert script.exists(), f"{readme.relative_to(root)} names {named.group(1)}, which is not there"
+            tree = ast.parse(script.read_text(encoding="utf-8"))
+            imports = [node.lineno for node in ast.walk(tree)
+                       if (isinstance(node, ast.Import) and any(alias.name.split(".")[0] in packages for alias in node.names))
+                       or (isinstance(node, ast.ImportFrom) and not node.level and (node.module or "").split(".")[0] in packages)]
+            paths = [node.lineno for node in ast.walk(tree)
+                     if isinstance(node, ast.Call) and ast.unparse(node.func) in ("sys.path.insert", "sys.path.append")]
+            assert not imports or (paths and min(paths) < min(imports)), \
+                f"{named.group(1)} imports the repository at line {min(imports)} and names its root nowhere before"
+    assert commands, "no review's README gives a command of this form"
+
+
 TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_two_processes_of_one_pid_keep_their_own_spend, test_a_kept_reference_names_what_it_was_kept_on_and_its_gate,
          test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins, test_unmarked_wrong_answers_are_weighed_as_a_share_of_the_answered, test_an_error_is_no_answer_the_rate_can_weigh,
          test_a_level_change_is_kept_without_claiming_a_gain, test_an_accuracy_gain_needs_the_sign_test, test_a_set_not_read_whole_keeps_nothing,
@@ -1029,7 +1061,8 @@ TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_two_pro
          test_the_gate_reports_the_answers_a_change_adds, test_each_engine_judged_against_a_base_is_a_look,
          test_a_runs_stamp_is_kept_with_its_records, test_one_reader_says_which_cells_of_a_result_are_its_answer,
          test_the_graders_read_the_answer_through_the_one_reader, test_a_number_is_what_the_sheets_reader_reads,
-         test_tied_lines_share_a_figure, test_a_published_grader_stays_the_measure]
+         test_tied_lines_share_a_figure, test_a_published_grader_stays_the_measure,
+         test_a_command_a_review_gives_finds_the_repository]
 
 
 

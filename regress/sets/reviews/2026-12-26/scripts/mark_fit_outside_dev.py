@@ -21,6 +21,7 @@ writer of the formula)."""
 import argparse
 import gzip
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -28,6 +29,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import log_loss, roc_auc_score
 from sklearn.model_selection import GroupKFold
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[5]))     # the repository root
 from engine.program.mark import FEATURES, MARK, MarkFormula
 from training.marks import fit
 

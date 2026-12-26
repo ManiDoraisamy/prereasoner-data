@@ -9,6 +9,134 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## On this project's own questions an answer served with no warning is wrong four times as often outside the workbooks the rules were written from: 7 of 259 on fresh dev's third and fourth rounds, 26 of 237 on their never-read halves; "very likely correct" holds on both (115 of 116, 102 of 102). The merged tree replays dev unchanged, main's dated questions included (2026-12-26)
+
+Branch `claude/mark-and-measurement-45c87b`, on 4dbb9eea (this branch with origin/main 23c4af6a merged in). One test,
+one new review script and one line in each of two others; no engine file, grader, key, loader or formula changed,
+nothing promoted, nothing deployed, no call sent. The never-read halves are counted from the keep gate's own read of
+this date (the entry "The keep gate on the merged files" below): it is no new look at them, and no question, key,
+answer or id of theirs was opened or printed.
+
+**Why it was read.** The entry below found that the gap the grades show on DataBench outside dev is mostly its keys'.
+That says nothing of a set whose keys are sound, and this project holds one made for the question. Fresh dev's third
+and fourth rounds were each split by workbook before use (the sha256 of each source's id,
+`regress/sets/fresh_dev/manifest.json`): the find halves are read for development (302 questions on 52 workbooks,
+FD-0353 on), the judge halves never (`regress/sets/fresh_judge`, 296 questions on 52 workbooks). One pipeline made
+both: a model writes each question and a program for it; the key is the program's result, kept where it matched the
+stated answer and a second pass, shown no answer, computed the same value with a program of its own. Of the first
+round's 176 keys made that way, eight reviewers answering from the cells agreed with 175
+(`regress/sets/reviews/2026-11-28`). The halves hold the same kinds of question in near the same numbers (sums over a
+set of lines 94 and 90, averages 59 and 54, counts 53 and 49, top lists 37 and 32). What differs is whether the
+workbooks have been seen: rules have been written from the find halves since 2026-11-30, and the mark formula in place
+(fitted 2026-12-13) is fitted on their answers.
+
+**What was counted.** The find halves from two dev replays of 4dbb9eea on recorded calls, no call missing: each
+workbook whole, the parity form (tag `m5`), and each workbook as the Sheets sidebar sends it (`--upload sidebar`, tag
+`up-m5`), the form the judge half is read in. The never-read halves from the gate's read `mm-merged-judge` (through the
+served entry, the sidebar's form; the engine of df1267b6, whose read-as line, pick, level and mark on dev's 1,567
+questions are 4dbb9eea's). Each answer is the first one, before any retry.
+
+| | Find halves, each workbook whole | Find halves, as the sidebar sends them | Never-read halves, as the sidebar sends them |
+|---|---|---|---|
+| Questions | 302 | 302 | 296 |
+| First answer right | 255 (84.4%) | 260 (86.1%) | 219 (74.0%) |
+| Served with no warning | 252 | 259 | 237 |
+| Served with no warning and wrong | 7 (2.8%) | 7 (2.7%) | 26 (11.0%) |
+| Very likely correct, right | 90 of 90 | 115 of 116 | 102 of 102 |
+| Likely correct, right | 155 of 162 | 137 of 143 | 109 of 135 |
+| Likely wrong, right | 9 of 28 | 7 of 19 | 5 of 30 |
+| Very likely wrong, right | 1 of 22 | 1 of 24 | 3 of 28 |
+| Wrong first answers warned of or retried | 40 of 47 | 35 of 42 | 50 of 76 |
+| The four levels order right above wrong (AUC, a level's answers tied) | 0.939 | 0.933 | 0.892 |
+
+One never-read question carries no mark. The last two columns side by side, the find halves first: first answers
+wrong 13.9% and 26.0%; served with no warning and wrong 2.7% and 11.0%; "likely correct" and wrong 6 of 143 and 26 of
+135 (4.2% and 19.3%). By Fisher's exact test over the questions p = 0.0002, 0.0002 and 0.0001. A workbook's questions
+fail together, so each side's 52 workbooks were also resampled (10,000 draws), the never-read halves less the find
+halves: first answers wrong +12.1 points (95% from +2.5 to +22.0), no warning and wrong +8.2 points (95% from +2.8 to
++14.2), "likely correct" and wrong +15.1 points (95% from +6.3 to +24.3); the gap is above zero in 99.3%, 99.9% and
+100.0% of the draws.
+
+**What it shows.**
+
+- The engine is right less often on workbooks no rule was written from: 74.0% of first answers against 86.1%.
+- "Very likely correct" holds there: 102 of 102.
+- Every answer served wrong with no warning on the never-read halves is at "likely correct": 26 of its 135, one in
+  five, against 6 of 143 on the find halves. The mark also warns of or retries a smaller share of the wrong first
+  answers there (50 of 76 against 35 of 42).
+- The payload is not the cause: the find halves read whole and read as the sidebar sends them serve the same share
+  wrong with no warning (2.8% and 2.7%).
+- Beside the entry below: on DataBench the gap the grades show is mostly the keys'; on this project's own questions,
+  whose keys a review found sound, it is real.
+
+**What it does not show.**
+
+- Which answers, or why: the never-read halves are counted, never read. Two things were made on the find halves, the
+  rules and the mark's fit, and the counts cannot say how much of the gap is each one's. A reading, not a
+  measurement: on the workbooks the rules were written from, development has already removed the wrong answers that
+  looked sure (a rule is written for a failure seen there), so the cut where "likely correct" begins (0.710, set on
+  dev's answers) was set on fewer confident mistakes than a new workbook brings.
+- The find halves go through the selection (`TableQuery.select_query`), the never-read halves through the served
+  entry that calls it (`KnowledgeReasoner.serve`, with the request's links to the knowledgebase). The served entry
+  cannot be replayed on fresh dev from records: on a ten-question probe 32 of its Decisions bodies and one retry body
+  have no recorded answer. Nothing was sent, so its links were not built; the ten answers had the replay's grades and
+  levels (7 right; likely correct 4 of 6, very likely correct 3 of 3).
+- The mark on the find halves is in sample: the formula in place is fitted on 618 of fresh dev's answers, these among
+  them.
+- WikiTableQuestions' and HiTab's never-read sets (82 of 829 and 21 of 248 served wrong with no warning) are explained
+  by neither entry. On dev's two public sets 14 of the 42 such answers were the table's own (the entry "Dev's public
+  keys against their tables" below).
+
+**Where "likely correct" begins** (the owner's decision; nothing is changed here). For the level to mean on a new
+workbook what it means on dev, its cut has to be set on answers from workbooks no rule was written from, and the
+project holds none it may fit on: fresh dev is what the rules were written from, and the judge half is the gate's.
+Such answers can come two ways, neither taken: a new round of workbooks split three ways (find, a half the cuts are
+set on, judge; the third and fourth rounds cost an estimated $5.25 and $4.32 to generate, and the engine's calls to
+answer a round are paid as well), or part of the judge half given to the cuts and the gate judged on the rest, which
+spends that part as a judge. What a higher cut does was counted on the DataBench find set alone (the entry below,
+section 4: at 0.90 it warns of 4 more wrong answers and of 13 more right ones). It was not counted on the never-read
+halves: a cut chosen there would be fitted on the gate's own questions.
+
+**The merged tree** (4dbb9eea: this branch with main's 8de4106b, a question that says what day it is asked on, and
+23c4af6a, the one query an API reply shows). The dev replay from recorded calls, nothing sent, no Decisions body, retry
+body or vector missing on any set:
+
+- Against this branch's last replay (df1267b6): WikiTableQuestions 300, DataBench 300, messy 120, fresh dev 622, tabs
+  134 and the demo set 91: no read-as line, pick, level, label, list or mark differs. The before and after on dev's
+  1,342 is unchanged: first answer right 1,176 -> 1,179, served with no warning 1,171 = 1,171, of them wrong 47 -> 44,
+  right but warned of or retried 52 = 52.
+- Main's dated set (281 questions), against the reference main kept: the label, pick, level, read-as line, mark and
+  every listed answer are the same on 281 of 281 (270 right, 7 right and warned of, 2 owed a retry, 2 wrong with no
+  warning; very likely correct 176 of 176, likely correct 94 of 96). 59 listed answers on 40 questions, none of them
+  served, are graded right in main's reference and wrong here. Each is one row of two cells, a breakdown whose label
+  is a number set before its figure: for "How many orders came in yesterday? Today is Saturday, 2026-12-26." the
+  served answer is 1 (the lines where Submitted at falls in 2026-12-25), and the listed "for each year of Submitted
+  at" is `2026 | 1`, "for each No." `33 | 1`; for "How many pick-ups on 20 November 2026?" the listed "for each Fee"
+  is `266 | 1`. Main's messy grader read the one row's last number; the one answer reader reads the first column of
+  numbers, the limit stated in the entry of 2026-12-25 below ("A label that is itself a number"), where it turned 3
+  listed answers of messy dev wrong. The landing's keep of the dated reference writes these grades.
+- The refit rule owes nothing on any of the seven sets.
+- The dated set's vectors were not in this thread's store (4,763 texts, read from the endpoint by the session that
+  made the set): a plain replay failed on all 281 questions until they were copied from that session's store.
+  `regress/eval_sets.py` names an archive group for the stores (`vectors-<source>`) and `training/archive.json` holds
+  none, so a clone cannot replay this set without reading those texts from the endpoint. Not changed here.
+
+The suites on this tree: the hermetic `tests.run_all` (50 suites) passes; `tests.test_keep_gate` 36 of 36 with the new
+test; `tests.test_program`, `tests.test_answer`, `tests.test_mark`, `tests.test_dev_runner` and `tests.test_keep_gate`
+pass with torch made unimportable. Not run: `run_regression --offline`, the live suites, the demo set on live links,
+the browser pass, and the keep gate on these files, which is owed before a landing.
+
+**Two of the review's commands did not run as written.** `keys_against_tables.py` and `mark_fit_outside_dev.py`
+(`regress/sets/reviews/2026-12-26/scripts`, the entry below) stopped at "No module named 'regress'" unless PYTHONPATH
+was set, which their README and that entry did not say. Each now names the repository's root before its first import
+of it, as every other review's scripts do; `test_a_command_a_review_gives_finds_the_repository` failed on them first.
+Both give that entry's figures again, run as written.
+
+**Run it again.** `python -X utf8 regress/sets/reviews/2026-12-26/scripts/levels_off_dev.py --dev
+regress/results/dev_decisions/TAG [TAG ...] --judge regress/results/frozen/TAG`: a dev replay's folders (a plain one,
+and one made with `--upload sidebar`) and the folder of a served read of the judge half, which only a keep gate's
+read makes. It prints counts and intervals alone.
+
 ## The mark outside dev, read on DataBench's training questions: of 29 answers served with no warning and graded wrong, 2 are the engine's misreadings, 11 are keys their tables contradict, 6 are ties and 10 are questions that read two ways; fitted on such answers the mark ranks them no better (2026-12-26)
 
 What it says of the product: on 339 marked answers from outside the sets the mark is fitted on, the mark warned of,
@@ -124,6 +252,9 @@ here; this is what a higher cut would do on this set.
   mark can rank those, because nothing about the question or the choice separates them from right answers.
 - It does not show the same of the never-read set `databench-unread`, whose questions cannot be opened. They are the
   same publisher's questions and keys, so it is likely, and it is not verified.
+- It is DataBench's finding and no other set's. On this project's own questions, whose keys a review found sound, the
+  gap outside dev is real (the entry above: 7 of 259 answers served with no warning are wrong on the workbooks the
+  rules were written from, 26 of 237 on the never-read halves of the same rounds).
 - It is one reader's verdicts and one-sided: only answers graded wrong were read, so an answer graded right against a
   wrong key is not found. The key and tie verdicts are computed from the tables; the two-readings and misreading
   verdicts are judgments, each written beside its rows.
