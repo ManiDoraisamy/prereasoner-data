@@ -322,6 +322,65 @@ def test_a_web_chat_turn_is_kept_as_it_settles_before_its_reply_leaves():
         httpd.shutdown()
 
 
+def test_a_chat_turn_that_names_an_analysis_its_chat_does_not_hold_is_refused():
+    """POST /chat naming one answered 500 "something went wrong; try again in a moment" (production, 2026-12-26), whether
+    it named no conversation or one that holds other analyses. It is refused as the engine refuses to show one, and no
+    turn is kept. The refusal passes through a ``with`` written as a generator, which sets its traceback: the exception
+    was frozen, and a FrozenInstanceError took its place."""
+    import json
+    import threading
+    import urllib.error
+    import urllib.request
+    from contextlib import asynccontextmanager
+    from http.server import ThreadingHTTPServer
+
+    from engine import auth
+    from orchestrator import orchestrator, server
+
+    named = {"action": "modify", "analysis_id": "a_" + "1" * 32, "slug": "sales"}
+    held, kept, asked = {"analysis_id": "a_" + "2" * 32, "slug": "tier_totals", "latest_question": "total by tier"}, [], []
+
+    @asynccontextmanager
+    async def client(**_kw):
+        yield None                                       # no model is asked: a round would raise on it
+
+    async def catalog(conversation_id, **_kw):
+        asked.append(conversation_id)
+        return [held]
+
+    async def record_turn(*turn, **_kw):
+        kept.append(turn)
+        return {"outcome": "kept"}
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.H)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+
+    def post(**more):
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{httpd.server_address[1]}/chat", method="POST",
+            data=json.dumps({"message": "total by tier", "analysis": named, **more}).encode(),
+            headers={"Authorization": "Bearer id-token", "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return response.status, json.loads(response.read())
+        except urllib.error.HTTPError as exc:
+            return exc.code, json.loads(exc.read())
+
+    try:
+        with patch.object(auth, "verified_identity", lambda _token: ("uid", "sub")), \
+                patch.object(server.llm, "available", lambda: True), \
+                patch.object(orchestrator, "AsyncGeminiClient", client), \
+                patch.object(server.engine_client, "call_analysis_catalog", catalog), \
+                patch.object(server.engine_client, "call_record_turn", record_turn), \
+                patch.object(server, "CHAT_GATE", RequestGate(requests=100, window_seconds=60, in_flight=8)):
+            refused = (404, {"error": "analysis not found"})
+            assert post() == refused
+            assert post(conversation_id="c_" + "7" * 32, turnKey="k" * 24) == refused and asked == ["c_" + "7" * 32]
+            assert not kept, kept
+    finally:
+        httpd.shutdown()
+
+
 def test_a_refusal_made_before_the_body_is_read_reaches_its_caller():
     """A refusal sent before the request's body was read was lost with its connection, which a close over unread bytes
     resets (production, 2026-12-24): an 8 MB sheet uploaded on a sign-in that had run out got an empty 502 or 503 in
@@ -763,9 +822,9 @@ def test_a_long_conversation_keeps_its_most_recent_history_window():
     history = validate_chat_request({"message": "total", "history": wide})[2]
     assert sum(len(item["content"]) for item in history) <= MAX_HISTORY_CHARS
     assert history == wide[-len(history):] and history[0]["role"] == "user" and len(history) == 8
-    # Malformed input inside the window is still refused.
-    for bad in ([{"role": "system", "content": "x"}], "not a list",
-                [{"role": "user", "content": "x" * 20_001}]):
+    # Malformed input inside the window is still refused; a role that is no text raised a TypeError (2026-12-26).
+    for bad in ([{"role": "system", "content": "x"}], "not a list", [{"role": ["user"], "content": "x"}],
+                [{"role": {}, "content": "x"}], [{"role": "user", "content": "x" * 20_001}]):
         try:
             validate_chat_request({"message": "total", "history": bad})
             raise AssertionError(bad)
@@ -1017,7 +1076,9 @@ def test_json_body_guard_rejects_bad_lengths_payloads_and_shapes():
 
     # The last three raised past the reader and answered 500 on every route of both services (2026-12-26): a number of
     # more digits than Python reads, and nesting past its stack, at a depth that differed by version and by handler.
-    for raw in (b"[1]", b"{bad", b'{"a":' + b"9" * 5000 + b"}", nested(100_000), nested(MAX_JSON_DEPTH + 1)):
+    # Half of a surrogate pair, as an escape or as bytes, in a text or in a name, raised in whatever wrote it as UTF-8.
+    for raw in (b"[1]", b"{bad", b'{"a":' + b"9" * 5000 + b"}", nested(100_000), nested(MAX_JSON_DEPTH + 1),
+                rb'{"a":"x\ud83d"}', rb'{"a":["\uDE00x"]}', rb'{"\ud83d":1}', rb'{"a":"\ude00\ud83d"}', b'{"a":"\xed\xa0\xbd"}'):
         try:
             read_json_object(BytesIO(raw), str(len(raw)), 1_000_000)
             raise AssertionError
@@ -1025,6 +1086,9 @@ def test_json_body_guard_rejects_bad_lengths_payloads_and_shapes():
             assert exc.status_code == 400
     deepest = nested(MAX_JSON_DEPTH)
     assert read_json_object(BytesIO(deepest), str(len(deepest)), 1_000_000) == json.loads(deepest)
+    for raw, held in ((rb'{"a":"\ud83d\uDE00"}', "\U0001f600"), ('{"a":"\U0001f600 서울"}'.encode(), "\U0001f600 서울"),
+                      (rb'{"a":"\\ud83d"}', "\\ud83d"), (b'\xef\xbb\xbf{"a":"K\xc3\xb6ln"}', "Köln")):
+        assert read_json_object(BytesIO(raw), str(len(raw)), 100) == {"a": held}, raw
 
 
 def test_shared_request_gate_releases_capacity_and_limits_rate():
@@ -1831,7 +1895,8 @@ def test_title_lines_over_a_header_reach_the_sheet_the_compiler_reads():
     assert source_snapshot_hash([sheet]) != source_snapshot_hash([{**sheet, "import": _physical_import_metadata()}])
     for wrong in ([[1, [["C", "a column the record does not hold"]]]], [[2, [["A", "far"]]], [1, [["A", "near"]]]],
                   [[1, [["A", ""]]]], [[1, [["A", "x" * (MAX_IMPORT_TITLE_CHARS + 1)]]]], [[65, [["A", "too far"]]]],
-                  [[at, [["A", "a line"]]] for at in range(1, MAX_IMPORT_TITLE_LINES + 2)], [[1, [["A", "a"], ["A", "b"]]]], []):
+                  [[at, [["A", "a line"]]] for at in range(1, MAX_IMPORT_TITLE_LINES + 2)], [[1, [["A", "a"], ["A", "b"]]]], [],
+                  [[1, [[["A"], "a list for a column"]]]], [[1, [[{}, "an object for one"]]]]):       # raised a TypeError
         try:
             validate_import_metadata({**_physical_import_metadata(), "titles": wrong})
         except RequestValidationError:
@@ -2485,6 +2550,7 @@ TESTS = [
     test_physical_import_metadata_survives_validation_storage_and_source_identity,
     test_parsed_table_cache_binds_source_positions_and_returns_fresh_metadata,
     test_a_new_accounts_concurrent_first_requests_share_one_principal,
+    test_a_chat_turn_that_names_an_analysis_its_chat_does_not_hold_is_refused,
     test_a_refusal_made_before_the_body_is_read_reaches_its_caller,
     test_a_chat_on_a_deleted_conversation_answers_404_not_500,
     test_a_turn_names_its_conversation_and_its_key_and_keeps_only_its_bounded_fields,

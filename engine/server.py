@@ -108,6 +108,7 @@ from engine.request_validation import (
     display_names,
     table_in_view,
     upload_shape_error,
+    stored_json,
     validate_base_hash,
     validate_files,
     validate_id,
@@ -256,7 +257,7 @@ def _parsed_tables(sheets, snapshot=None, readings=None):
         usable = _usable_sheets(sheets)
         key = ("snapshot:" + snapshot if snapshot else
                hashlib.sha256(json_dumps([[sheet["name"], sheet["display_name"], sheet["data"], sheet.get("import")]
-                                          for sheet in usable], ensure_ascii=False).encode("utf-8", "surrogatepass")).hexdigest())
+                                          for sheet in usable], ensure_ascii=False).encode("utf-8")).hexdigest())
     with _PARSED_TABLES_LOCK:
         cached = _PARSED_TABLES.get(key)
         if cached is not None:
@@ -605,6 +606,7 @@ class H(BaseHTTPRequestHandler):
                 question = req.get("question") or ""
                 if not isinstance(question, str):
                     raise RequestValidationError("question must be text")
+                stored_json(question, "the question")
                 # The page names the stored sheets its copy was edited from: a store moved since answers 409 with its
                 # hash, and the page merges its edit into those sheets (workbook-conversations.js syncSheets).
                 sheets, base, conversation_id = req.get("tables"), validate_base_hash(req), validate_id(req)
@@ -857,6 +859,8 @@ class H(BaseHTTPRequestHandler):
                 or any(not isinstance(row, list) or len(row) > len(columns) for row in rows)
             ):
                 self._send(400, json_dumps({"error": "generation table shape is invalid"})); return
+            if not isinstance(req.get("instruction") or "", str):       # answered 503, as if the model had failed
+                self._send(400, json_dumps({"error": "instruction must be text"})); return
             if len(columns) > MAX_GENERATE_COLS or len(rows) > MAX_GENERATE_ROWS:
                 self._send(413, json_dumps({"error": f"a table to fill may hold {MAX_GENERATE_ROWS} rows and "
                                                      f"{MAX_GENERATE_COLS} columns at most"})); return
@@ -945,7 +949,7 @@ class H(BaseHTTPRequestHandler):
                 waited = time.perf_counter()
                 import hashlib
                 fingerprint = hashlib.sha256(json_dumps(req, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
-                                             .encode("utf-8", "surrogatepass")).hexdigest()   # the store refuses half a pair
+                                             .encode("utf-8")).hexdigest()
                 try:
                     owner, replayed = WORLD_REPLAY.claim(replay_key, fingerprint)
                 except ReplayConflict as exc:

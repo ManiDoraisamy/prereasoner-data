@@ -687,8 +687,8 @@ def test_a_body_of_the_wrong_shape_is_refused_and_touches_no_chat():
     ``id`` that is no text raises there, in the store's check of its form. An upload's ``id`` and the admin page's were
     read the same way. What PostgreSQL keeps in no ``jsonb`` column (NaN, an infinity, a NUL, half of a surrogate pair)
     raised in the store of a chat, a turn and a sidebar, and a question or a sheet that held one raised on its way
-    there. Each is refused (400). Text that names no chat of the caller's is the 404 it was, on which the web page
-    starts a new chat, and an upload that names none starts one."""
+    there. Each is refused (400), half of a pair by the reader of the body. Text that names no chat of the caller's is
+    the 404 it was, on which the web page starts a new chat, and an upload that names none starts one."""
     import contextlib
     import io
     import urllib.error
@@ -718,6 +718,9 @@ def test_a_body_of_the_wrong_shape_is_refused_and_touches_no_chat():
     def unreached():
         raise AssertionError("no id of the wrong shape reaches this store")
 
+    def refused_as(unkept):
+        return "half of a character" if unkept == "a\ud83d" else "cannot be stored"
+
     state, delete, sync = (f"/api/conversation/{name}" for name in ("state", "delete", "sync"))
     first = SimpleNamespace(claim=lambda _key, _fingerprint: (True, None), finish=lambda *_: None, release=lambda *_: None)
     try:
@@ -745,14 +748,16 @@ def test_a_body_of_the_wrong_shape_is_refused_and_touches_no_chat():
                                     ("/api/spreadsheet/conversation/state",
                                      {"spreadsheet_id": "sheet_0123456789", "conversation_id": mine, "state": {"turns": [unkept]}})):
                     status, answer = post(route, **body)
-                    assert status == 400 and "cannot be stored" in answer["error"], (route, unkept, status, answer)
+                    assert status == 400 and refused_as(unkept) in answer["error"], (route, unkept, status, answer)
             for unkept in ("a\x00b", "a\ud83d"):
+                status, answer = post(sync, id=mine, tables=sheets, question=unkept)        # a NUL: the driver's own words
+                assert status == 400 and refused_as(unkept) in answer["error"], (unkept, status, answer)
                 for body in ({"question": unkept, "tables": sheets}, {"question": "total", "tables": sheets, "active_sheet": unkept},
                              {"question": "total", "tables": [{"name": "orders", "data": f"id,note\n1,{unkept}\n"}]},
                              {"question": "total", "table": "orders", "data": f"id,note\n1,{unkept}\n"}):
                     for asked in ({}, {"jobId": "job-0123456789"}):
                         status, answer = post("/api/knowledge", **body, **asked)
-                        assert status == 400 and "cannot be stored" in answer["error"], (body, asked, status, answer)
+                        assert status == 400 and refused_as(unkept) in answer["error"], (body, asked, status, answer)
             assert chats() == held
 
             for unnamed in ({}, {"id": None}, {"id": ""}, {"id": "x"}, {"id": mine + "\n"}, {"id": theirs}):

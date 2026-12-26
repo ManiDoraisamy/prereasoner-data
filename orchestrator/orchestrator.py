@@ -386,7 +386,7 @@ def _matching_analysis_entry(user_message: str, catalog: list[dict[str, Any]],
                       if item.get("analysis_id") == requested.get("analysis_id")
                       and item.get("slug") == requested.get("slug")), None)
         if match is None:
-            raise RuntimeError("requested analysis is not in the conversation catalog")
+            raise RequestValidationError("analysis not found", 404)
         return match
 
     words = _question_words(user_message)

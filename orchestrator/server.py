@@ -306,6 +306,11 @@ class H(BaseHTTPRequestHandler):
             if kept is not None:
                 res = {**res, "kept": kept}
             self._send(200, json_dumps(res))
+        except RequestValidationError as exc:
+            # The turn names an analysis its conversation does not hold: nothing was asked, and nothing is kept.
+            if emit:
+                emit("status", "error")
+            self._send(exc.status_code, json_dumps({"error": str(exc)}))
         except engine_client.StoredSourceError as exc:
             # The question named stored sheets the engine no longer holds as that snapshot: the turn ends here and
             # keeps nothing, and the client acts on the store's copy (the web page asks on it; an add-on uploads its

@@ -212,7 +212,7 @@ def _import_titles(titles, columns):
             raise RequestValidationError("table import titles are invalid")
         cells = line[1]
         if (not isinstance(cells, list) or not 1 <= len(cells) <= MAX_IMPORT_TITLE_CELLS
-                or any(not isinstance(cell, list) or len(cell) != 2 or cell[0] not in columns
+                or any(not isinstance(cell, list) or len(cell) != 2 or not isinstance(cell[0], str) or cell[0] not in columns
                        or not isinstance(cell[1], str) or not 1 <= len(cell[1]) <= MAX_IMPORT_TITLE_CHARS for cell in cells)
                 or len({cell[0] for cell in cells}) != len(cells)):
             raise RequestValidationError("table import titles are invalid")
@@ -229,7 +229,7 @@ _EXECUTION_USE = {
 }
 
 
-@dataclass(frozen=True)
+@dataclass(eq=False)            # not frozen: a generator's ``with`` sets the traceback of what passes through it
 class RequestValidationError(ValueError):
     message: str
     status_code: int = 400
@@ -743,7 +743,7 @@ def validate_chat_request(req: object):
     normalized_history = []
     history_chars = 0
     for item in reversed(history[-MAX_HISTORY_ITEMS:]):
-        if not isinstance(item, dict) or item.get("role") not in {"user", "assistant"}:
+        if not isinstance(item, dict) or item.get("role") not in ("user", "assistant"):
             raise RequestValidationError("history contains an invalid message")
         content = item.get("content")
         if not isinstance(content, str) or len(content) > MAX_QUESTION_CHARS:

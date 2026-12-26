@@ -102,11 +102,28 @@ def _nested_past(value, depth: int) -> bool:
     return True
 
 
+_HALF = re.compile(r"\\u[dD][89a-fA-F]")                 # the escape of half a surrogate pair, its other half beside it or not
+
+
+def _half_a_character(text: str, value) -> bool:
+    """Whether a text of ``value``, the JSON ``text`` as read, holds half of a surrogate pair without its other half (an
+    emoji cut in two). Only an escape writes one, so a text with none is not looked at again."""
+    if not _HALF.search(text):
+        return False
+    try:
+        json.dumps(value, ensure_ascii=False).encode("utf-8")
+    except UnicodeEncodeError:
+        return True
+    return False
+
+
 def read_json_object(stream, content_length: str | None, max_bytes: int, *, encoding: str = "",
                      expanded_bytes: int | None = None) -> dict:
     """Read one bounded JSON object, rejecting malformed JSON and top-level arrays. ``max_bytes`` bounds the body as it
     travels; a gzip body (``encoding``, body_encoding) is expanded no further than ``expanded_bytes``. A body nested past
-    MAX_JSON_DEPTH is refused here: past Python's stack it raised in the reader, or in the handler that wrote it again."""
+    MAX_JSON_DEPTH is refused here: past Python's stack it raised in the reader, or in the handler that wrote it again.
+    So is one that holds half of a character: UTF-8 has no form for it, so no model, no store and no other service can be
+    sent it, and a question, an earlier message or a file's name that held one answered 500 (2026-12-26)."""
     length = parse_content_length(content_length, max_bytes)
     if encoding == "gzip":
         if not length or expanded_bytes is None:
@@ -115,13 +132,16 @@ def read_json_object(stream, content_length: str | None, max_bytes: int, *, enco
     else:
         raw = stream.read(length) if length else b"{}"
     try:
-        value = json.loads(raw)
+        text = raw.decode(json.detect_encoding(raw))
+        value = json.loads(text)
     except (ValueError, RecursionError) as exc:        # no JSON, no text, a number of more digits than Python reads
         raise JSONBodyError("invalid JSON payload") from exc
     if not isinstance(value, dict):
         raise JSONBodyError("request must be a JSON object")
     if _nested_past(value, MAX_JSON_DEPTH):
         raise JSONBodyError("request is nested too deeply")
+    if _half_a_character(text, value):
+        raise JSONBodyError("the text sent holds half of a character, such as an emoji cut in two")
     return value
 
 

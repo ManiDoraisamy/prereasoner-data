@@ -12,6 +12,7 @@ import hashlib
 import http.client
 import json
 import os
+import re
 import ssl
 import threading
 import time
@@ -440,6 +441,27 @@ def test_an_engine_that_is_busy_or_failed_ends_the_request_in_an_error_and_never
             assert (status == 200) == stream and '"code": "busy"' in text and counted == 0, (status, text)
 
 
+def test_half_of_a_character_in_any_text_is_refused_in_words_and_nothing_is_asked():
+    """A question that ended in half of an emoji (JavaScript's slice, LEFT in a sheet) answered 500 "something went wrong;
+    try again in a moment" every time, as did an earlier message, a file's name, a session and a user that held one
+    (2026-12-26): the model and the engine are sent UTF-8, which has no form for it. A whole emoji is asked as it is."""
+    body = _request({"role": "user", "content": [{"type": "text", "text": "total 😀"}, _file("sales 😀.csv", SALES)]},
+                    {"role": "assistant", "content": "35 😀"}, {"role": "user", "content": "and East 😀?"},
+                    session_id="form 😀", user="ann 😀")
+    whole = json.dumps(body)
+    ends = [match.end() for match in re.finditer(r"\\ud83d\\ude00", whole)]
+    assert len(ends) == 6, whole
+    with _asked_over(body) as ask:
+        status, _headers, text, counted = ask([ANSWERED], False)
+        assert (status, counted) == (200, 1), text
+        for end in ends:
+            body.update(json.loads(whole[:end - len(r"\ude00")] + whole[end:]))
+            for stream in (False, True):
+                status, _headers, text, counted = ask([ANSWERED], stream)
+                assert status == 400 and "half of a character" in json.loads(text)["error"]["message"], (body, status, text)
+                assert counted == 0, body
+
+
 def test_a_sync_the_engine_is_too_busy_for_is_refused_as_busy_before_a_stream_begins():
     """A session's question names its tables only once they are stored: the refusal has its status, stream or not."""
     async def refuse(files, **kw):
@@ -463,6 +485,7 @@ def _asked_over(body, sync=None):
         counted, left = [], list(results)
 
         async def run_chat(message, tables, history, **kw):
+            json.dumps([message, history], ensure_ascii=False).encode("utf-8")      # as the model's client sends them
             result = left.pop(0)
             calls = result if isinstance(result, tuple) else (result,)      # the first call's result is the reply
             return {"reply": "15" if calls[0] is ANSWERED else terminal_reply(calls[0]),
@@ -896,6 +919,7 @@ TESTS = [
     test_a_question_counts_once_for_its_key_when_its_turn_delivers_an_answer,
     test_a_failed_retry_leaves_the_answer_and_a_retry_that_cannot_answer_counts_none,
     test_an_engine_that_is_busy_or_failed_ends_the_request_in_an_error_and_never_in_words,
+    test_half_of_a_character_in_any_text_is_refused_in_words_and_nothing_is_asked,
     test_a_sync_the_engine_is_too_busy_for_is_refused_as_busy_before_a_stream_begins,
     test_each_keys_first_hundred_questions_are_free_and_the_rest_billable,
     test_the_engine_counts_an_api_keys_question_and_only_an_api_keys,

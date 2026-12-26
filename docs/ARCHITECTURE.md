@@ -428,9 +428,10 @@ extensions, normalizes to ASCII, reserves space for runtime bridge suffixes, and
 revalidates orchestrator calls at its own trust boundary.
 
 Both services read a request's body through `engine/request_limits.py` `read_json_object`: one JSON object, nested no
-deeper than `MAX_JSON_DEPTH`. What a chat, a turn, a sidebar or an upload keeps as JSON is encoded by
-`request_validation.stored_json`, and a question and its sheets pass it: a NaN, an infinity, a NUL or half of a surrogate
-pair, which PostgreSQL keeps in no `jsonb` column, is the request's error (400), not the store's.
+deeper than `MAX_JSON_DEPTH`, and no text of it holding half of a surrogate pair (an emoji cut in two), which no UTF-8
+text can carry on to a model, a store or the other service. What a chat, a turn, a sidebar or an upload keeps as JSON is
+encoded by `request_validation.stored_json`, and a question and its sheets pass it: a NaN, an infinity or a NUL, which
+PostgreSQL keeps in no `jsonb` column, is the request's error (400), not the store's.
 
 Provenance has two inputs. Source records describe uploaded tables, selected private references, and activated
 publisher snapshots. Computation records come from the selected typed AST and name each output expression,
