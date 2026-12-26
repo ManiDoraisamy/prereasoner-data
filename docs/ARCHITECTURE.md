@@ -77,7 +77,7 @@ stored again, and a changed upload encodes only the texts new to it (`engine/pre
 reply is the answer with its mark in words and the whole SQL query that computed it (its views as one WITH query); a streamed reply sends the retry's answer after the answer when the answer
 was served very likely wrong. The key verifies in both services as the principal `api:<name>` (`engine/auth.py`,
 `PREREASONER_API_KEYS` holding only the keys' hashes); its conversations lapse thirty days after their last turn, under their own limits.
-A request that attaches no table is refused (400 `table_required`). Each question a key is answered counts once for it,
+A request that attaches no table is refused (400 `table_required`). Each question a key is answered counts once for it (the reply that stands once its retry has run is an answer),
 by month, in `chat.api_usage` (`engine/api_usage.py`, through the engine's `POST /api/usage/question`, since the chat
 service has no database): the count the API is billed by, each key's first 100 questions free, kept when its
 conversations lapse. `GET /v1/models` lists the price per request the deployment sets (`OPENAI_PRICE_REQUEST`).
@@ -375,7 +375,7 @@ replay. The legacy Wikidata schema migration is still pending.
    `engine.conversations` reserves the engine-owned analysis id and revision. An inspect request loads an exact
    completed revision without invoking the planner.
 7. `engine.knowledge.KnowledgeReasoner` receives the complete working table set, the question and the tab the
-   client has in view (`active_sheet`, the tab's name, found among the request's tables by
+   client has in view (`active_sheet`, the tab's name, found among the request's tables by its own name,
    `request_validation.table_in_view`), which the request database carries to the own-data
    path's records. The sheet compiler reads tabs that are copies of one layout (an export kept per product or month)
    as one family, and the read-as line names the tabs it read. A request with `describe: true` (the chat's
@@ -447,7 +447,7 @@ Only the retry (step 8 below) runs a query a model wrote.
 | `engine/sql_rank.py` | The selection record (`PoolSelection`); `analyze_question` for the calculations |
 | `engine/decomposition.py` | The length rule (`ONE_QUERY_WORDS`), closed proposal validation and fusion of the leaves' programs into one shared DAG |
 
-1. Each request table carries its grid: an uploaded sheet's CSV as plain rows (blank rows kept, cells typed as the
+1. Each request table carries its grid: an uploaded sheet's CSV as plain rows (the blank rows between them kept, cells typed as the
    planner types them, trailing blank columns trimmed), else its header and rows. Each line's indent goes with the
    grid (`tables._line_indents`: the spaces its first cell's text begins with, and three characters for each level of
    the cell indent an uploaded file's import record carries, `indentLevels`, which the browser's importer reads from
@@ -537,7 +537,8 @@ Only the retry (step 8 below) runs a query a model wrote.
    table with the columns the request's links reach, `retry.workbook_tables`; columns typed by their cells, row
    counts, first lines, a text column's few values, the tab in view) and writes one SQLite SELECT with the answer in
    its first column (`retry.ANSWER_FIRST`), which the one guard checks and the request's database runs read-only
-   over TEMP typed copies (a failed query goes back once with its error). Its rows are the answer; its word that the
+   over TEMP typed copies, the only tables SQLite lets it read (`retry._reads_only`; a failed query goes back once with
+   its error). Its rows are the answer; its word that the
    tables cannot answer the question is the one question back (its `check` says the retry ran: `answerable` false,
    no mark drawn); a retry that cannot answer, or whose query finds no value (no row, or only blank cells), leaves
    the likeliest reading served, marked very likely wrong. It is one request (`retry: true` on `/chat` and `/api/reason`,

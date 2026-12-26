@@ -10,6 +10,7 @@ database (engine/prepared.py). ``TableQuery.serve`` runs the chosen one and buil
 """
 from __future__ import annotations
 import csv as _csv
+import itertools
 import re
 from engine.numeric import parse_decimal, wire_decimal, wire_rows, observed_numeric_affinity, stored_as_numbers, has_integer_padding
 from engine.relations import relate
@@ -105,24 +106,45 @@ def tab_names(tables) -> dict[str, str]:
 
 def sheets_held(tables, uploaded, conversation=None):
     """What each of the request's first ``uploaded`` tables, its uploaded sheets, holds as every question over them reads
-    it: [{"sheet": the name its person gave it, "tables": [{"title", "rows", "columns"}]}], in the workbook's order. A
+    it: [{"sheet": the name its person gave it, "tables": [{"title", "rows", "columns", "lines"}]}], in the workbook's order. A
     sheet's tables are the compiled workbook's (engine/prepared.py prepared_workbook, the one the question's own reading
     prepares), so a title over the header, a total under the rows or a second table beside the first is told as the
     engine reads it: the first line of an uploaded sheet named the columns of 19 of 36 real sheets (2026-12-25).
     ``rows`` counts its records, without the subtotals and totals it prints; ``title`` is the line that names the table
-    where the sheet has one, else None; ``columns`` are the sheet's own, none the reading derives from them."""
+    where the sheet has one, else None; ``columns`` are the sheet's own, none the reading derives from them. A table the
+    reading finds no header over names no column: ``columns`` is None, ``rows`` counts its lines, a title over them
+    among them, and ``lines`` holds the first two as the sheet writes them. A tab of a header alone ("Task", "Owner") is
+    such a table; it was told as one row of columns A and B (2026-12-25). The table a client's importer sets a tab's
+    total rows aside in ("Sales summaries", its record naming the tab "Sales": web/public/lib/workbook-import.js) is no
+    sheet of the person's: four sheets, one with a total, were told as five (2026-12-25)."""
     from engine.prepared import prepared_workbook
     from engine.program.catalog import KIND_TABLE
 
     normalized = normalize_tables(tables)
     _key, prepared = prepared_workbook(normalized, conversation)
     names = tab_names(normalized)
-    held = {str(table["grid"]["name"]): [] for table in normalized[:uploaded]}
+
+    def set_aside(table):
+        tab = (table.get("import") or {}).get("sourceSheet")
+        return bool(tab) and str(table.get("display_name") or "").startswith(f"{tab.strip()} summaries")
+
+    sheets = [table for table, sent in zip(normalized[:uploaded], tables) if not set_aside(sent)]
+    held = {str(table["grid"]["name"]): [] for table in sheets}
+    written = {str(table["grid"]["name"]): table["grid"]["rows"] for table in sheets}
+
+    def told(table):
+        if table.header_rows:
+            return {"title": table.name if table.name != table.tab else None, "rows": len(table.lines),
+                    "columns": [column.name for column in table.columns if column.col > 0], "lines": None}
+        rows = sorted({int(re.search(r"\d+", address)[0]) for address, _text in table.context.titles}
+                      | {line.row for line in (*table.lines, *table.printed)})
+        lines = [[str(int(cell) if isinstance(cell, float) and cell.is_integer() else cell).strip()
+                  for cell in written[table.tab][row - 1] if cell is not None] for row in rows[:2]]
+        return {"title": None, "rows": len(rows), "columns": None, "lines": [[cell for cell in line if cell] for line in lines]}
+
     for entry in prepared.catalog.tables:
-        table = entry.table
-        if entry.kind == KIND_TABLE and table.tab in held:
-            held[table.tab].append({"title": table.name if table.name != table.tab else None, "rows": len(table.lines),
-                                    "columns": [column.name for column in table.columns if column.col > 0]})
+        if entry.kind == KIND_TABLE and entry.table.tab in held and entry.table.lines:
+            held[entry.table.tab].append(told(entry.table))
     return [{"sheet": names.get(tab, tab), "tables": found} for tab, found in held.items()]
 
 
@@ -183,9 +205,12 @@ def _csv_lines(text):
         start = stop + 1
 
 
+_EMPTY_LINE = []          # an empty line of a CSV, one object for all of them: a text may hold millions, and no reader changes a line
+
+
 def read_csv(csv_text):
     """Parse once so planner rows, grid coordinates and upload limits use the same CSV records."""
-    return list(_csv.reader(_csv_lines(csv_text or ""), skipinitialspace=True))
+    return [row or _EMPTY_LINE for row in _csv.reader(_csv_lines(csv_text or ""), skipinitialspace=True)]
 
 
 def _row_reading(text, cells):
@@ -203,14 +228,24 @@ def _row_width(g):
     return max((index+1 for row in g for index, value in enumerate(row) if value.strip()), default=0)
 
 
+def _filled_lines(cells):
+    """How many of a CSV's lines (read_csv) its sheet reaches: all through its last filled one."""
+    return next((at for at in range(len(cells), 0, -1) if any(value.strip() for value in cells[at - 1])), 0)
+
+
 def csv_shape(text, cells=None):
-    """(columns, data rows) of the table csv_table builds from a CSV, counted without building a row: what
-    the built table's columns and rows would be (engine/request_validation.py upload_shape_error). A sheet with no
-    data row builds no columns."""
+    """(columns, lines under the first) of the sheet csv_table reads from a CSV, counted before a row is built
+    (engine/request_validation.py upload_shape_error): its lines through its last filled one, blank ones between them
+    with them, as its grid holds them (table_grid) and as the importer counts a worksheet's (web/public/lib/
+    workbook-import.js). Counted by its filled lines, two lines with 2,000,000 blank ones between them were 1,000
+    columns' two rows, and 2,000,000,000 cells of grid (2026-12-25). A sheet with no data row builds no columns."""
+    if cells is None:
+        cells = read_csv(text)
     g = _row_reading(text, cells)
     width = _row_width(g) if g else 0
-    rows = sum(1 for r in g[1:] if any((c or "").strip() for c in r)) if width else 0
-    return (width, rows) if rows else (0, 0)
+    if not width or not any(value.strip() for row in g[1:] for value in row):
+        return 0, 0
+    return width, _filled_lines(cells) - 1
 
 
 def parse_rows(text, cells=None):
@@ -290,9 +325,9 @@ def table_grid(name, csv_text=None, header=None, rows=None, imported=None, cells
     form of a tab (engine/sheet/payload.py), named as the table is: {"name", "rows"}. A table's own rows are not it:
     parse_rows drops blank rows and canonicalizes the header, which destroys the structure the compiler reads.
 
-    An uploaded sheet (``csv_text``): its CSV parsed as plain rows, blank rows kept, each cell unquoted as parse_rows
-    unquotes it and given as ``sheet_cell`` gives a text cell, the trailing all-blank columns trimmed as parse_rows
-    trims them; over its header line, the title lines its import record carries (``imported``, validated:
+    An uploaded sheet (``csv_text``): its CSV parsed as plain rows, the blank rows between them kept and those after
+    the last filled one left out, each cell unquoted as parse_rows unquotes it and given as ``sheet_cell`` gives a text
+    cell, the trailing all-blank columns trimmed as parse_rows trims them; over its header line, the title lines its import record carries (``imported``, validated:
     engine/request_validation.py validate_import_metadata), each as far over it as on the sheet and each cell in its
     column's place, so the compiler reads the table's name, period and unit as it reads them on the whole sheet
     ("Fiscal Years 2020 to 2024 ($000)", web/public/lib/workbook-import.js), and how far each line's first cell is
@@ -306,19 +341,20 @@ def table_grid(name, csv_text=None, header=None, rows=None, imported=None, cells
     if cells is None:
         cells = read_csv(csv_text)
     width = max((index + 1 for row in cells for index, value in enumerate(row) if value.strip()), default=0)
-    grid = [[sheet_cell(_unquote(value)) for value in row[:width]] for row in cells]
-    indents = _line_indents(csv_text or "", cells, imported)
+    lines = _filled_lines(cells)
+    grid = [[sheet_cell(_unquote(value)) for value in row[:width]] for row in itertools.islice(cells, lines)]
+    indents = {at: indent for at, indent in _line_indents(csv_text or "", cells, imported).items() if at < lines}
     titles = (imported or {}).get("titles") or []
     over = 0
     if titles:
         place = {binding["column"]: at for at, binding in enumerate(imported["columnBindings"])}
-        lines = [[] for _ in range(titles[-1][0])]
+        heads = [[] for _ in range(titles[-1][0])]
         for above, line in titles:
-            row = lines[len(lines) - above]
+            row = heads[len(heads) - above]
             for column, text in line:
                 row.extend([""] * (place[column] + 1 - len(row)))
                 row[place[column]] = sheet_cell(text)
-        grid, over = [*lines, *grid], len(lines)
+        grid, over = [*heads, *grid], len(heads)
     if not indents:
         return Grid({"name": str(name), "rows": grid})
     return Grid({"name": str(name), "rows": grid,

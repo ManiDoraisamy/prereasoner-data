@@ -221,6 +221,32 @@ would move them is the engine's wording, not a grader: a check asked "true or fa
 **Not measured.** An answer graded right against a wrong key (the review read the misses). The fresh and messy sets,
 whose keys are computed from the rows. The never-read sets, the test sets and the frontier systems' records.
 
+## A question that writes a column only another tab has is answered from that tab: with one tab of several open 124 -> 133 of 134 right, unwarned wrong 10 -> 1; the keep gate 3 won, 2 lost, unwarned wrong 170 = 170 of 1,896; kept, no accuracy gain claimed (2026-12-26)
+
+The change is one sentence the reading, the choice and the retry are told on a workbook of several tabs
+(`engine/program/closed.py` `TAB_IN_VIEW_CONVENTION`; DECISIONS.md, 2026-12-25). Engine f535ea07 against f449946c, first
+answers unless said otherwise.
+
+| Questions | Before | After | Won / lost |
+|---|---|---|---|
+| `tabs`: 134 made-up questions, each asked with one tab open (`regress/tab_cases.py`), right | 124 | 133 | 9 / 0 |
+| `tabs`, wrong with no warning | 10 | 1 | |
+| `tabs`, the retry's own answers, right | 128 | 134 | 6 / 0 |
+| messy (120) as the sidebar sends it, right | 112 | 114 | 2 / 0 |
+| fresh dev (622) as the sidebar sends it, right | 553 | 549 | 0 / 4 |
+| fresh dev the same way, after the retry, right | 583 | 582 | |
+| fresh dev the same way, wrong with no warning | 9 | 8 | |
+| demos (91), right | 87 | 87 | 0 / 0 |
+
+WikiTableQuestions dev and DataBench dev are at parity: a workbook of one tab is described as before.
+
+The keep gate (`regress/sets/gates/2026-12-26-ot-gate.json`, against kl3-gate), on questions never read: wtq-fresh3 802 =
+802 of 1,000; databench-unread 248 -> 250 of 308; hitab-judge 243 = 243 of 296; the judge half 220 -> 219 of 296, and as
+served, after the retry, 241 -> 237. Wrong with no warning 170 = 170 of 1,896. The kl3-gate base is the engine of
+2026-12-24 (c3afc2b9), so its difference holds the releases of 2026-12-25 too.
+
+The loss on fresh dev is not of tabs: the four are asked of the tab they stand on before and after, and on the 226
+questions whose calls moved the choice's "none" share rose on 18 and fell on 20.
 ## The answer reader takes a number as the sheet reads it, and a tie only where a key names one of its lines: one more dev answer is right (1,178 -> 1,179), no pick and no mark moves (2026-12-25, after a review of bf5aed31)
 
 Branch `claude/mark-and-measurement-45c87b`, on bf5aed31 (the entry below); nothing promoted, nothing deployed, no

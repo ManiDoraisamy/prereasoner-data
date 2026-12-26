@@ -143,14 +143,14 @@ def test_shape():
         {
             "question": "q",
             "clarify": True,
-            "reason": "dataset operation names a table that is not uploaded: 'budget'",
+            "reason": "there is no sheet named 'budget' here",
             "dataset_ops_rejected": True,
         },
         "j-op",
     )
     ok(rejected_op["status"] == "clarify" and rejected_op.get("dataset_ops_rejected") is True,
        "a rejected dataset op keeps status 'clarify' and carries the correctable marker")
-    ok("not uploaded: 'budget'" in rejected_op.get("rejection_detail", ""),
+    ok("no sheet named 'budget'" in rejected_op.get("rejection_detail", ""),
        "a rejected dataset op forwards the validator's sentence as the repair detail")
 
     err_field = engine_client.shape_reason_response({"question": "q", "error": "guard: no", "result": None}, "j")

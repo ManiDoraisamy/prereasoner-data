@@ -92,6 +92,54 @@ every split would be the published one; changed later it is a grader's change, k
 grader is otherwise left as written: the reader adds no rule to one beyond the answer's column, a number as the sheet
 reads it and DataBench's tie, so a wrong key is reported and not graded around (the same entry: 16 dev answers graded
 wrong are their table's own).
+## A question that writes a column asks about the tab that has it (2026-12-25)
+
+**Decision.** On a workbook of several tabs the reading, the choice and the retry are told one rule for which tab a
+question asks about (`engine/program/closed.py` `TAB_IN_VIEW_CONVENTION`, which `engine/retry.py` states too): the tab it
+names, or the only tab that has the column it names; any other question that several tabs could answer alike asks about
+the tab in view. A word for the calculation (total, average, count) names no column, so "What is the total?" stays with
+the open tab when another tab has a Total column.
+
+**Why.** The rule spoke only of a question that names no tab, and the retry's own copy of it said the tab in view first.
+With "Orders" open, "What is the total amount?" added up its Revenue (1,146.55), marked likely correct; the only Amount
+stands on another tab (75.41). On 134 made-up questions asked with one tab open, 124 were answered right before and 133
+after, none lost, and the unwarned wrong ones fell from 10 to 1. The retry's own answers on the same questions went from
+128 right to 134. A workbook of one tab is described as before, so nothing is asked differently there.
+
+## A request's own words, sheets and counts are held to what it says now (2026-12-25)
+
+**Decision.**
+
+- **A stated currency holds while its sheet bears it out.** What a chat was told of a sheet ("amounts are in euros") is
+  kept with the sheet's own name and checked against the sheet at every question (`engine/dataset_semantics.py`
+  `effective`). A claim the sheet no longer bears out says nothing: its sheet has gained a currency column, its amounts
+  are no longer all numbers, or it was stored before quotes were authenticated. `validate_replay`, which raised, is
+  deleted, and the compatibility row that asked for a claim to be restated with it.
+- **A tab is known by its own name.** An identifier is given among the request's tabs, so it names a tab within one
+  request alone. What outlives a request, or comes from outside it, names the tab as its person does: a stated currency,
+  and the tab in view (`request_validation.table_in_view`). The identifiers do not change: the models read them.
+- **The renderer asks no question.** A refusal is its reason, one sentence (`engine/answer_presentation.py`
+  `clarify_reply`). A reason with something to choose asks for the choice itself (`engine/calculations/registry.py`).
+- **The retry's word is final, and its failure costs nothing.** Its word that the sheet cannot answer is the reply in
+  any turn of a chat; it went back to the chat's model as a wording to settle, and another question's answer took its
+  place. On the API a retry that fails leaves the answer that was delivered. A key's question is counted once, on the
+  reply that stands at the end, so one that ends on "the sheet cannot answer" is not billed.
+- **An add-on's Retry reads the chat's stored copy as a question does** (`web/public/lib/side-panel.js` `retryTurn`): it
+  stores the sheet first where the panel does not know that copy, and again where another panel replaced it.
+- **A sheet's cells are counted as its grid holds them** (`engine/tables.py` `csv_shape`, `table_grid`): its columns by
+  its lines through the last filled one, blank ones between them with them, as the importer counts a worksheet's. The
+  blank lines after the last filled one are not in the grid.
+- **A file's name is cut to what a sheet's may hold** (`upload-limits.js` `nameChars`, 128, the one definition).
+- **SQLite holds the retry's query to its tables** (`engine/retry.py` `_reads_only`): an authorizer lets it read the
+  request's typed copies, and a value it builds or the rows it returns are at most a request's size. The guard's list
+  of words stays, for the engine's own queries too. An answer that says it can be answered and holds no query is a call
+  that failed (`engine/llm.py` `write_query`), no longer "the sheet cannot answer".
+
+**Why.** Each was reproduced on made-up sheets in the review of 2026-12-25. Two rows of 1,000 columns with 2,000 lines of
+commas between them passed the limit as 2,000 cells and were 2,000,000. "Sales - US" is `sales_us` until "Sales (US)"
+stands beside it, and its euros moved to the new tab. A written query could list the engine's own tables. What the
+models are sent does not change: the recorded answers replay as they were, and the 774 retry queries recorded on the
+open dev sets read their tables, SQLite's own functions and one JSON list.
 
 ## A question about the sheets themselves is told what they hold (2026-12-25)
 
@@ -104,7 +152,9 @@ wrong are their table's own).
 - **The engine says what the sheets hold, and the reply is in its words.** `/api/reason` with `describe: true` returns
   every uploaded sheet's tables, their rows and their columns from the workbook the sheets' questions are read on
   (`engine/tables.py` `sheets_held`), and `engine/answer_presentation.py` words them. It is no answer: no mark, no
-  read-as line, no retry, nothing billed.
+  read-as line, no retry, nothing billed. A table the engine finds no header over names no column: it is told by the text
+  of its first lines, so a tab that holds a header alone says so. The table the importer sets a tab's total rows aside in
+  is no sheet of the person's, and is not told.
 - **The chat's `prereasoner_describe` is gone.** It named each column's SQL type, one paid reading a sheet; the MCP
   server keeps it for external clients.
 
@@ -5321,7 +5371,6 @@ Five paths remain, each for a consumer outside the current code:
 | The response's `currency`, a copy of the currency entry of `calculations` (`calculations/registry.py:attach_calculation_evidence`) | the workbook's `/api/converse` clarify payload (`web/public/lib/workbook.js`) and `regress/browser_gold.py` | both read `calculations[specification == "currency"]` | a public response field: the owner's decision, no date |
 | Dropping pre-rename bridge tables ("… connected/unconnected to wikipedia", `engine/knowledge_bridges.py`; renamed in `00e16b4`, 2026-09-06) | conversation schemas persisted before the rename | no `c_*` schema holds a table with either suffix | 2026-12-05 (90-day retention) |
 | A Sheets sidebar session with no `chat.sheet_session` row reopens the latest conversation on the same source (`engine/sheet_sessions.py`, `legacy`; `60fa976`, 2026-09-14) | Sheets conversations older than sheet sessions | every unexpired Sheets conversation has a session row | 2026-12-13 |
-| A dataset op without authenticated provenance asks to be restated (`engine/dataset_semantics.py:validate_replay`; `8a84991`, 2026-09-07) | ops persisted before attestation | no unexpired conversation holds an unattested op | 2026-12-06 |
 | `/api/dimension` keeps the per-cell `evolution` beside `schema_org` (`engine/dimension.py`) | the MCP `describe` coverage hints (`mcp_server/engine_client.py`) | `describe` reads `schema_org` | when that tool changes, no date |
 
 ## An output currency survives a complete question in between; a fallback names its currency (2026-09-30)

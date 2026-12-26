@@ -379,7 +379,7 @@ def load_dataset_ops(conversation_id):
         conn.close()
 
 
-def append_dataset_ops(conversation_id, new_ops, *, validate=None):
+def append_dataset_ops(conversation_id, new_ops):
     """Append validated ops to the conversation's log and return the FULL updated log.
 
     Append-only by construction: the log is the audit history (a later `set` supersedes an earlier
@@ -389,7 +389,7 @@ def append_dataset_ops(conversation_id, new_ops, *, validate=None):
     conn = _pg()
     try:
         cur = conn.cursor()
-        # Lock and validate the complete log before writing. Per-request limits are not enough:
+        # Lock and bound the complete log before writing. Per-request limits are not enough:
         # repeated turns must not grow one JSONB value without bound or bypass the conversation quota.
         cur.execute('SELECT dataset_ops FROM "chat"."conversation" '
                     'WHERE conversation_id = %s FOR UPDATE', (conversation_id,))
@@ -406,11 +406,6 @@ def append_dataset_ops(conversation_id, new_ops, *, validate=None):
             raise DatasetOpsLimitError(
                 f"this conversation has reached its dataset-semantics limit ({MAX_DATASET_OPS} operations)"
             )
-        if validate is not None:
-            # Validation must see the same locked snapshot that is written. Validating before this
-            # transaction would let two concurrent turns each accept a stale log and persist a
-            # combination that neither request validated.
-            validate(combined)
         cur.execute('UPDATE "chat"."analysis" SET stale = true, updated_at = now() '
                     'WHERE conversation_id = %s', (conversation_id,))
         cur.execute(

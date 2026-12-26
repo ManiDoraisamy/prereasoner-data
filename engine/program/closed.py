@@ -85,15 +85,20 @@ EXAMPLES, CELL_CHARS, MAX_COLUMNS = 3, 30, 60
 TITLE_CHARS = 160          # a table's title in the scale call, its unit with it ("Fiscal Years 2020 to 2024 ($000)"), clipped
 FAMILY_TABS_NAMED = 3      # a family table merging more tabs is named by its first and last
 FAMILY_TABS_LISTED = 12
-TAB_IN_VIEW_CONVENTION = ("A question that names no tab, when tables on several tabs could answer it alike, asks about "
-                          "the tab in view.")
+# The one rule for which of a workbook's tabs a question asks about: the reading and the choice are told it (sheet_state),
+# and the retry (engine/retry.py SYSTEM). Until 2026-12-25 it spoke of a question that names no tab alone, so one that
+# writes a column of another tab was answered from a column of like meaning on the open one: "What is the total amount?"
+# with Orders open added up its Revenue, and the only Amount stands on Q1/Q2.
+TAB_IN_VIEW_CONVENTION = ("A question asks about the tab it names, or the only tab that has the column it names (a word for "
+                          "the calculation, as total, average or count, names no column). Any other question that tables "
+                          "on several tabs could answer alike asks about the tab in view.")
 
 
 def sheet_state(catalog: Catalog, question: str, active_sheet: str | None = None) -> dict:
     """STATE of both records: the question and each table's tab, line count and columns (id, header, kind, three example
     cells). A family table is named by all the tabs it merges, as the engine's read-as names it. A workbook whose data
     tables sit on two tabs or more also names the tab in view (the client's active sheet when it is one of them, else the
-    tab of the first data table) and the convention production keeps among copies of one layout; a workbook on one tab
+    tab of the first data table) and which tab a question asks about (TAB_IN_VIEW_CONVENTION); a workbook on one tab
     is described without them. The request carries the tab in view (engine/prepared.py RequestDatabase.active_sheet)."""
     tables = []
     for table in catalog.tables:

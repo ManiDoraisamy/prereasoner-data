@@ -97,14 +97,26 @@ const latin = text => Buffer.from(text, 'latin1');
   const [sheet] = await reader().readFile(file('Sales 2024.tsv', 'city\tamount\nParis\t5'));
   checks++; assert.deepStrictEqual(JSON.parse(JSON.stringify(sheet)), {name: 'Sales 2024', data: 'city,amount\nParis,5', filename: 'Sales 2024.tsv', source: {kind: 'csv'}});
 
+  // a name past what the services take is cut: the file was attached, and no question about it ran (2026-12-25)
+  for (const name of ['r'.repeat(200) + '.csv', '\u{1F600}'.repeat(150) + '.csv', '売上'.repeat(80) + '.CSV']) {
+    const [long] = await reader().readFile(file(name, 'a\n1'));
+    checks++; assert(name.startsWith(long.name) && [...long.name].length === 128 && long.filename === name, long.name);
+  }
+  checks++; assert.strictEqual((await reader().readFile(file('r'.repeat(128) + '.csv', 'a\n1')))[0].name, 'r'.repeat(128));
+
   // ---- the bounds of a question, before it is asked
   const {readFile, overLimit} = reader(), sized = async (columns, rows) => (await readFile(file('a.csv',
     Array.from({length: columns}, (_, at) => 'c' + at).join(',') + '\n' + (Array(columns).fill(1).join(',') + '\n').repeat(rows))))[0];
+  const spread = async blanks => (await readFile(file('a.csv', 'a,b\n1,2\n' + ',\n'.repeat(blanks) + '3,4\n' + ',\n'.repeat(5))))[0];
   for (const [what, sheets, reason] of [
     ['as wide as a sheet may be', [await sized(1000, 2)], ''],
     ['one column wider', [await sized(1001, 2)], 'a sheet may have at most 1,000 columns'],
     ['two sheets past the cells together', [await sized(100, 5000), await sized(100, 5001)], 'the sheets of a question may hold at most 1,000,000 cells together'],
     ['two sheets that hold as many', [await sized(100, 5000), await sized(100, 5000)], ''],
+    // the blank lines between a sheet's lines are read with them, the ones after its last line are not (2026-12-25)
+    ['blank lines up to the cells', [await spread(499998)], ''],
+    ['one blank line more', [await spread(499999)], 'the sheets of a question may hold at most 1,000,000 cells together'],
+    ['a worksheet\'s blank lines', [{name: 'w', data: 'a\n1', import: {columns: 1000, dataRows: 3, skippedBlankRows: Array(998).fill(4)}}], 'the sheets of a question may hold at most 1,000,000 cells together'],
     ['nine sheets', Array(9).fill(await sized(1, 1)), 'a question reads at most 8 sheets'],
     ['a worksheet, by what its import counted', [{name: 'w', data: 'a\n1', import: {columns: 1200, dataRows: 3}}], 'a sheet may have at most 1,000 columns'],
   ]) { checks++; assert.strictEqual(overLimit(sheets), reason, what); }

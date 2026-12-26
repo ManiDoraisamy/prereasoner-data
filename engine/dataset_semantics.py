@@ -7,13 +7,15 @@ The ONE owner of the dataset-ops grammar (docs/DATASET_FORMATTER.md). v1 is exac
     {"op": "clear_measure_metadata", "table": T, "column": C, "basis": {...}}
 
 An op is a claim from CONVERSATION about the user's own data ("this is in euros"), persisted with
-the conversation as an append-only log. Replaying the log yields the EFFECTIVE metadata (last set
-wins; clear removes). Application is deterministic and additive: each currency claim synthesizes a
-private constant currency-code column for the claimed measure, which the existing FX machinery
+the conversation as an append-only log, each naming its sheet as its person does (``sheet``).
+Replaying the log yields the EFFECTIVE metadata (last set wins; clear removes; a claim today's sheet
+contradicts says nothing). Application is deterministic and additive: each currency claim synthesizes
+a private constant currency-code column for the claimed measure, which the existing FX machinery
 (engine.currency_intent + the knowledge_tables conversion path) consumes exactly as it consumes a
 real uploaded currency column — same rate binding, same (currency, date) join, same trail. No op
 ever changes a cell, and SRC data outranks conversation claims: a table that already carries a
-currency-source column rejects the op with a clarify instead of being silently overridden.
+currency-source column rejects the op with a clarify instead of being silently overridden, and one
+that gains such a column later is read by it.
 """
 from __future__ import annotations
 
@@ -105,11 +107,11 @@ def validate_ops(ops, tables, *, attested=False):
         column = raw.get("column")
         table = by_name.get(table_name)
         if table is None:
-            raise DatasetOpError(f"dataset operation names a table that is not uploaded: {table_name!r}")
+            raise DatasetOpError(f"there is no sheet named {table_name!r} here")
         shown = table.get("display_name") or table_name     # what the person calls the sheet: the sentence may be their reply
         if column not in table["columns"]:
-            raise DatasetOpError(f"dataset operation names a column {column!r} that is not in {shown!r}")
-        op = {"op": kind, "table": table_name, "column": column}
+            raise DatasetOpError(f"the sheet {shown!r} has no column {column!r}")
+        op = {"op": kind, "table": table_name, "sheet": shown, "column": column}
         basis = raw.get("basis")
         if not isinstance(basis, dict) or basis.get("source") != "conversation":
             raise DatasetOpError("dataset metadata requires a conversation basis")
@@ -139,7 +141,8 @@ def validate_ops(ops, tables, *, attested=False):
                         f"metadata date_column {date_column!r} must contain an ISO date for every "
                         f"populated {column!r} value")
                 clean["date_column"] = date_column
-            existing = next((c for c in table["columns"] if is_currency_source_column(c)), None)
+            existing = next((c for c in table["columns"]
+                             if is_currency_source_column(c) and not is_synthetic_currency_column(c)), None)
             if existing is not None:
                 raise DatasetOpError(
                     f"{shown!r} already has a currency column ({existing!r}) — the uploaded data "
@@ -149,83 +152,65 @@ def validate_ops(ops, tables, *, attested=False):
     return normalized
 
 
-def effective(ops):
-    """Replay an append-only op log to the EFFECTIVE metadata: {(table, column): {currency, ...}}.
+def _sheet_said_of(op, tables):
+    """The table of this request a stored op was said of, or None. An identifier is no name to know a tab by: it is
+    given among the request's tabs ("Sales - US" is "sales_us", and "sales_us_2" once "Sales (US)" stands beside it,
+    engine/request_validation.py canonical_table_names), so a stated currency moved to a tab added later (2026-12-25).
+    The op says the tab's own name (``sheet``). One stored before that, or said of a tab known by no other name than
+    its identifier, is found by the identifier."""
+    sheet, held = op.get("sheet"), op.get("table")
+    named = [table for table in tables if sheet and (table.get("display_name") or table["name"]) == sheet]
+    if not named and sheet and sheet != held:
+        return None
+    same = next((table for table in named or tables if table["name"] == held), None)
+    return same or (named[0] if len(named) == 1 else None)
 
-    Later sets replace earlier ones; clear removes. The log itself is the audit history — this
-    function never mutates it.
-    """
+
+def effective(ops, tables):
+    """The log's claims that hold for this request's sheets: {(table, column): {currency, ..., basis}}, each under the
+    identifier its sheet has here (``_sheet_said_of``). Later sets replace earlier ones; clear removes. The log itself
+    is the audit history: this function never mutates it, and a claim whose sheet is not here stays in it.
+
+    A claim is checked against the sheet as it is today (``validate_ops``), and one that no longer holds says nothing:
+    the sheet has gained a currency column of its own, its amounts are no longer all numbers, or the claim was stored
+    without its authenticated provenance. Until 2026-12-25 such a claim refused every later question on the sheet,
+    whatever it asked; the question is answered from the sheet, whose data outranks what was said of it."""
     state = {}
-    for op in ops or []:
-        if not isinstance(op, dict) or op.get("op") not in _OPS:
+    for op in ops or ():
+        if not isinstance(op, dict) or op.get("op") not in _OPS or not isinstance(op.get("column"), str):
             continue
-        table_name, column = op.get("table"), op.get("column")
-        if not isinstance(table_name, str) or not isinstance(column, str):
+        table = _sheet_said_of(op, tables)
+        if table is None:
             continue
-        key = (table_name, column)
+        key = (table["name"], op["column"])
         if op["op"] == "set_measure_metadata":
-            state[key] = op
-        elif op["op"] == "clear_measure_metadata":
-            state.pop(key, None)
-    effective_state = {}
-    for key, op in state.items():
-        basis, metadata = op.get("basis"), op.get("metadata")
-        if (not isinstance(basis, dict) or basis.get("source") != "conversation"
-                or not isinstance(basis.get("text"), str) or not basis.get("text").strip()
-                or basis.get("attested") is not True
-                or not isinstance(metadata, dict) or not metadata.get("currency")):
-            continue
-        effective_state[key] = {**metadata, "basis": basis}
-    return effective_state
-
-
-def validate_replay(ops, tables):
-    """Re-check persisted claims that bind to tables present on this request.
-
-    Claims for sheets that are not attached yet remain in the audit log, but an active claim that
-    becomes applicable to a newly uploaded/replaced sheet must satisfy today's source-precedence and
-    value checks before it can synthesize a column. An applicable legacy record without authenticated
-    provenance asks the user to restate it; a later clear removes it before validation.
-    """
-    by_name = {t["name"]: t for t in tables or ()}
-    active = {}
-    for raw in ops or ():
-        if not isinstance(raw, dict) or raw.get("op") not in _OPS:
-            continue
-        key = (raw.get("table"), raw.get("column"))
-        if raw["op"] == "clear_measure_metadata":
-            active.pop(key, None)
+            state[key] = {**op, "table": table["name"]}
         else:
-            active[key] = raw
-    for (table_name, column), raw in active.items():
-        table = by_name.get(table_name)
-        if table is None or column not in table.get("columns", ()):
+            state.pop(key, None)
+    holding = {}
+    for key, op in state.items():
+        basis = op.get("basis")
+        try:
+            [held] = validate_ops([op], tables, attested=isinstance(basis, dict) and basis.get("attested") is True)
+        except DatasetOpError:
             continue
-        basis = raw.get("basis")
-        if not (isinstance(basis, dict) and basis.get("attested") is True):
-            raise DatasetOpError(
-                f"please restate the currency for {table.get('display_name') or table_name!r}.{column!r}; its saved claim "
-                "predates authenticated provenance"
-            )
-        validate_ops([raw], tables, attested=True)
-    return list(ops or ())
+        holding[key] = {**held["metadata"], "basis": basis}
+    return holding
 
 
 def apply(tables, ops):
     """Apply effective metadata to normalized tables IN PLACE; return the semantics records.
 
     A currency claim appends one synthesized constant column for the claimed measure to the
-    table (validate_ops guarantees no real currency column exists, so the name is free). The
+    table (``effective`` keeps no claim beside a real currency column, so the name is free). The
     records drive the response field and the UI badge; provenance is explicit: the column exists
     because the conversation said so, and the basis quote rides along.
     """
-    state = effective(ops)
+    state = effective(ops, tables)
     records = []
     by_name = {t["name"]: t for t in tables}
     for (table_name, column), metadata in sorted(state.items()):
-        table = by_name.get(table_name)
-        if table is None or column not in table["columns"]:
-            continue                             # table not part of THIS request; the log keeps the claim
+        table = by_name[table_name]
         currency = metadata.get("currency")
         if currency:
             ccy_column = synthetic_currency_column(column)

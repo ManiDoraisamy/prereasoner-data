@@ -54,15 +54,6 @@ def unreadable_measure_reason(column, cells, function="SUM"):
     return f"The {column} column has {held} ({shown}), so it can't be {done}."
 
 
-_UNREADABLE_MEASURE = re.compile(r"The .+ column has .+, so it can't be (?:totaled|averaged)\.")
-
-
-def is_unreadable_measure_reason(text):
-    """Whether ``text`` is ``unreadable_measure_reason``'s sentence. It says why there is no answer and asks nothing,
-    so the reply asks no interpretation after it (``clarify_reply``)."""
-    return bool(_UNREADABLE_MEASURE.fullmatch(str(text or "").strip()))
-
-
 def unread_words_reply(words, options=()) -> str:
     """A reply naming question words no reading of the sheets reads, and the columns they could mean."""
     quoted = " and ".join(f"“{word}”" for word in words)
@@ -73,29 +64,19 @@ def unread_words_reply(words, options=()) -> str:
     return f"I couldn't tell what {quoted} {verb} in your sheets. Ask again with the column's name as the sheet spells it."
 
 
-def clarify_reply(clarify: dict[str, Any], unanswerable: bool = False) -> str:
-    """The engine's clarification, with the question it proposes quoted as one the user can send. One without a
-    reason or a proposal names the words it could not read: "Which interpretation should I use?" with nothing
-    to choose from was the whole reply to "keyword volume for home inspection checklist" (2026-10-05). A refusal
-    naming cells that are not numbers says why there is no answer and asks nothing: it ended "so it can't be
-    totaled. Which interpretation should I use?" (the planted-text test in the browser, 2026-10-09). So does the
-    retry's word that the sheet does not hold what the question asks (``unanswerable``: its check's ``answerable``
-    false, engine/tables.py retry_answer): "The spreadsheet does not include a country column to identify which
-    customers are from the US. Which interpretation should I use?" offered no interpretation (2026-12-22)."""
+def clarify_reply(clarify: dict[str, Any]) -> str:
+    """The engine's clarification: its reason as one sentence, with the question it proposes quoted as one the user
+    can send. One without a reason or a proposal names the words it could not read. Only the reason asks: whoever
+    writes one with something to choose ends it with the question (engine/calculations/registry.py). Until 2026-12-25
+    a reason that asked nothing got "Which interpretation should I use?" after it, with nothing to choose: "I couldn't
+    confirm this amount in USD. Which interpretation should I use?"."""
     proposed = str(clarify.get("proposed") or "").strip()
     dropped = [str(word).strip() for word in clarify.get("dropped") or () if str(word).strip()]
     if not clarify.get("reason") and not proposed and dropped:
         return unread_words_reply(dropped)
     reason = str(clarify.get("reason") or "I need one more detail before I can answer that.").strip()
-    if unanswerable:
-        return reason if reason[-1:] in ".?!" else reason + "."
-    if proposed:
-        sentence = reason if reason[-1:] in ".?!" else reason + "."
-        return f"{sentence} Try asking: “{proposed}”"
-    if ("?" not in reason and not re.search(r"\b(?:choose|select|try asking)\b", reason, re.I)
-            and not is_unreadable_measure_reason(reason)):
-        reason = (reason if reason[-1:] in ".!" else reason + ".") + " Which interpretation should I use?"
-    return reason
+    sentence = reason if reason[-1:] in ".?!" else reason + "."
+    return f"{sentence} Try asking: “{proposed}”" if proposed else sentence
 
 
 _OFFERED = re.compile(r"Try asking: “([^”]+)”\s*$")
@@ -162,11 +143,13 @@ def retried_reason(reason: Any) -> str:
 
 
 COLUMNS_LISTED = 40      # the columns of one table a reply names; the rest are counted
+CELL_SHOWN = 80          # the characters of one of them it shows
 
 
 def sheets_reply(sheets: list[dict[str, Any]]) -> str:
     """What the person's sheets hold (engine/tables.py sheets_held), as the reply to a message that asks about the
-    sheets themselves: every table with its rows and its columns' names, one line a table."""
+    sheets themselves: every table with its rows and its columns' names, one line a table; one without a header by the
+    text of its first lines, which may name its columns or be records."""
     def named(sheet, table=None):
         name = _data_text(sheet["sheet"])
         # a name holding the mark would show it: "**Q3 *draft***"
@@ -176,17 +159,26 @@ def sheets_reply(sheets: list[dict[str, Any]]) -> str:
     def size(table):
         return f"{table['rows']:,} row" + ("" if table["rows"] == 1 else "s")
 
-    def columns(table):
-        shown = [_data_text(column) for column in table["columns"][:COLUMNS_LISTED]]
-        more = len(table["columns"]) - len(shown)
-        return ", ".join(shown) + (f" and {more} more" if more else "")
+    def listed(texts):
+        shown = [_data_text(text) for text in texts[:COLUMNS_LISTED]]
+        more = len(texts) - len(shown)
+        return ", ".join(text if len(text) <= CELL_SHOWN else text[:CELL_SHOWN].rstrip() + "…" for text in shown) + (
+            f" and {more} more" if more else "")
+
+    def held_in(table):
+        if table["columns"] is not None:
+            return f"{size(table)}. Columns: {listed(table['columns'])}"
+        lines = [f"“{listed(line)}”" for line in table["lines"]]
+        if table["rows"] > len(lines):
+            return f"{table['rows']:,} lines, the first {lines[0]}"
+        return f"one line, {lines[0]}" if len(lines) == 1 else f"two lines, {lines[0]} and {lines[1]}"
 
     if len(sheets) == 1 and len(sheets[0]["tables"]) < 2:
         if not sheets[0]["tables"]:
             return f"Your sheet {named(sheets[0])} has no table."
         table = sheets[0]["tables"][0]
-        return f"Your sheet {named(sheets[0], table)} has {size(table)}. Columns: {columns(table)}."
-    lines = [f"- {named(sheet, table)}: {size(table)}. Columns: {columns(table)}" if table else f"- {named(sheet)}: no table"
+        return f"Your sheet {named(sheets[0], table)} has {held_in(table)}."
+    lines = [f"- {named(sheet, table)}: {held_in(table)}" if table else f"- {named(sheet)}: no table"
              for sheet in sheets for table in sheet["tables"] or [None]]
     held = "Your sheet has these tables" if len(sheets) == 1 else f"I can see {len(sheets)} sheets"
     return f"{held}:\n\n" + "\n".join(lines)
@@ -197,7 +189,7 @@ def terminal_reply(shaped: dict[str, Any]) -> str:
     if shaped.get("status") == "described":
         return sheets_reply(shaped.get("sheets") or [])
     if shaped.get("status") == "clarify":
-        return clarify_reply(shaped.get("clarify") or {}, unanswerable=(shaped.get("check") or {}).get("answerable") is False)
+        return clarify_reply(shaped.get("clarify") or {})
     if shaped.get("status") == "error":
         return error_reply(shaped)
     answer = shaped.get("answer") or {}

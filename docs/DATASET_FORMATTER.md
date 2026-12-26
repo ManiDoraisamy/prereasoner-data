@@ -78,8 +78,9 @@ budgets, unchanged (Gemini is always on; there is no switch).
   an absent date column uses the request's `as_of` date.
 - The orchestrator verifies the basis quote against the current user message before the engine
   accepts it. Dataset-operation history is bounded to 200 operations / 64 KiB per conversation.
-- Persisted claims are re-validated when a previously detached sheet returns, so a replacement
-  upload cannot be shadowed by stale metadata or a changed schema.
+- A persisted claim names its sheet by the sheet's own name and is checked against the sheet at every
+  question. One the sheet no longer bears out (it gained a currency column, its amounts are no longer
+  all numbers) says nothing: the question is answered from the sheet, and the claim stays in the log.
 - Ops persist in conversation state, so follow-ups and replays see the same effective dataset,
   and the upload/bridge content hashes include applied ops (metadata changes what a bridge and a
   cached analysis are allowed to reuse).

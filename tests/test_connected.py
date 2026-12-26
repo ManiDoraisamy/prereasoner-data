@@ -279,8 +279,21 @@ def test_the_sheets_are_told_as_the_engine_reads_them() -> None:
               {"name": "tiers", "columns": ["Tier", "Rate"], "rows": [["Gold", 2], ["Silver", 1]]}]
     held = _with_transport(FakeTransport(lambda *a: {}), lambda: sheets_held(tables, 2))
     assert held == [
-        {"sheet": "Sales (US)", "tables": [{"title": "Sales by region", "rows": 3, "columns": ["Region", "Units", "Sales"]}]},
-        {"sheet": "Q3 Customers", "tables": [{"title": None, "rows": 2, "columns": ["Customer", "City"]}]}], held
+        {"sheet": "Sales (US)", "tables": [{"title": "Sales by region", "rows": 3, "columns": ["Region", "Units", "Sales"], "lines": None}]},
+        {"sheet": "Q3 Customers", "tables": [{"title": None, "rows": 2, "columns": ["Customer", "City"], "lines": None}]}], held
+
+    # The total rows the importer sets aside from a tab are no sheet of the person's; a tab they named so themselves is.
+    aside = {**upload("sales_us_summaries", "Sales (US) summaries", "Region,Units,Sales\nTotal,9,65\n"), "import": {"sourceSheet": "Sales (US)"}}
+    own = {**aside, "import": {"sourceSheet": "Sales (US) summaries"}}
+    for third, told in ((aside, ["Sales (US)"]), (own, ["Sales (US)", "Sales (US) summaries"])):
+        both = _with_transport(FakeTransport(lambda *a: {}), lambda: sheets_held([{**tables[0], "import": {"sourceSheet": "Sales (US)"}}, third], 2))
+        assert [sheet["sheet"] for sheet in both] == told, both
+
+    # A table the reading finds no header over is told by its own lines: its columns have no names to give.
+    for text, lines, rows in (("Task,Owner\n", [["Task", "Owner"]], 1), ("Task,Owner\nWrite,Ann\n", [["Task", "Owner"], ["Write", "Ann"]], 2),
+                              (",,\n,Task,Owner\n", [["Task", "Owner"]], 1), ("1,2.5\n3,4\n5,6\n", [["1", "2.5"], ["3", "4"]], 3)):
+        [sheet] = _with_transport(FakeTransport(lambda *a: {}), lambda: sheets_held([upload("todo", "To do", text)], 1))
+        assert sheet == {"sheet": "To do", "tables": [{"title": None, "rows": rows, "columns": None, "lines": lines}]}, sheet
 
 
 def test_a_date_columns_rates_are_loaded_for_the_days_its_cells_are_read_as() -> None:

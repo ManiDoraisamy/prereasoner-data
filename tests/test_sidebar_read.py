@@ -6,6 +6,7 @@ tab out and sends the others; the never-read read of 2026-12-09 counted 80 such 
 frozen read's count of its errors by kind (regress/run_frozen.py) is tested here beside the read."""
 import json
 import tempfile
+import types
 from pathlib import Path
 
 import regress.run_dev_decisions as dev
@@ -72,7 +73,7 @@ def test_a_csv_file_past_the_engines_limits_is_refused_as_the_engine_refuses_it(
             path.write_text(text, encoding="utf-8")
             held, dev.eval_sets.fresh_file = dev.eval_sets.fresh_file, lambda item: path
             try:
-                return dev.uploaded_tables(None, {}, how)
+                return dev.uploaded_tables(types.SimpleNamespace(id="fd/FD-9999", book="b", tab=""), {}, how)
             finally:
                 dev.eval_sets.fresh_file = held
 

@@ -852,6 +852,12 @@ def test_the_tab_in_view_is_found_by_its_own_name():
     assert table_in_view(sent, "在庫") is None and table_in_view(sent, "Sales/US") is None and table_in_view(sent, None) is None
     bare = validate_tables([{"name": "Sales 2024", "data": "a\n1"}, {"name": "Orders", "data": "a\n1"}])
     assert table_in_view(bare, "Orders") == "orders" and table_in_view(bare, "Notes") is None
+    # Sent with no record, a tab is known by its own name first: "Sales - US" was read as "Sales (US)" beside it, whose
+    # identifier is "sales_us", and a tab named in no Latin letter as whichever is "t0" (2026-12-25).
+    names = ("Sales (US)", "Sales - US", "売上", "予算", "2024 顧客")
+    plain = validate_tables([{"name": name, "data": "a\n1"} for name in names])
+    assert [table_in_view(plain, name) for name in names] == [table["name"] for table in plain], plain
+    assert table_in_view(plain, "在庫") is None
 
 
 def test_reason_validation_rejects_unbounded_or_invalid_fields():
@@ -2141,12 +2147,52 @@ def test_a_sheets_csv_is_read_a_line_at_a_time_as_it_was():
     assert indents and indent_peak - after < len(text), (indent_peak - after, len(text))
 
 
+def test_a_sheets_blank_lines_count_and_the_ones_after_its_last_line_are_not_read():
+    """The review of 2026-12-25: an upload's cells were counted on its filled lines alone, and its grid built every line,
+    so two rows of 1,000 columns with 2,000 lines of commas between them passed as 2,000 cells and were 2,000,000. The
+    blank lines between a sheet's lines set its blocks apart and stay in the grid, so they count; the ones after its last
+    filled line say nothing and are not in it."""
+    import tracemalloc
+
+    import engine.server as engine_server
+    import engine.tables as tables
+
+    header, row = ",".join(f"c{at}" for at in range(1000)), ",".join("1" for _ in range(1000))
+    sparse = {"name": "sparse", "display_name": "Sparse", "data": header + "\n" + row + "\n" + ("," * 999 + "\n") * 2000 + row}
+    built = []
+    with patch.object(engine_server, "csv_table", lambda *args, **kwargs: built.append(args)):
+        try:
+            engine_server._parsed_tables([sparse])
+            raise AssertionError("2,002,000 cells were let through")
+        except RequestValidationError as exc:
+            assert exc.status_code == 413 and "too many cells" in str(exc), exc
+    assert not built, "refused before a row is built"
+    text = "item,amount\na,1\n\n,\nb,2\n" + ",\n" * 5 + "\n\n"
+    [table] = engine_server._parsed_tables([{"name": "kept", "display_name": "Kept", "data": text}])
+    assert [["" if cell is None else cell for cell in line] for line in table["grid"]["rows"]] == \
+        [["item", "amount"], ["a", 1.0], [], ["", ""], ["b", 2.0]], table["grid"]["rows"]
+    assert tables.csv_shape(text) == (2, 4) and len(table["rows"]) == 2
+    # an indent an import record states for a blank line at the sheet's end is no line of the grid
+    grid = tables.table_grid("t", "a\n  b\n,\n", imported={"indentLevels": [[0, 1, 2]]})
+    assert len(grid["rows"]) == 2 and [at for at, _indent in grid["rowIndents"]] == [1], grid
+    # millions of empty lines are read without a list for each
+    empty = "a\n1" + "\n" * 1_000_000
+    tracemalloc.start()
+    try:
+        assert tables.csv_shape(empty) == (1, 1)
+        _held, peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+    assert peak < 20_000_000, peak
+
+
 def test_a_sheets_csv_is_read_once_and_its_cells_counted_before_any_row_is_built():
     """Section 25, K4 (2026-12-20): an uploaded sheet's CSV was read two or three times over (its rows, its grid, the
     stripped text again), and its cells were counted on the built rows, so a workbook past the limit was built whole
     before it was refused. One reading now feeds its rows, its grid and its shape: on any CSV the rows are the ones the
-    stripped reading gives, and the shape is what the built table counts; past the cells or columns, the upload is
-    refused (413) before a row is built, and an upload within them reads each sheet's CSV once."""
+    stripped reading gives, and the shape is what the built sheet holds, its columns by its grid's lines under the
+    first; past the cells or columns, the upload is refused (413) before a row is built, and an upload within them reads
+    each sheet's CSV once."""
     import random
 
     import engine.server as engine_server
@@ -2165,11 +2211,14 @@ def test_a_sheets_csv_is_read_once_and_its_cells_counted_before_any_row_is_built
         header, rows = tables.parse_rows(text)
         width = len(header)
         assert all(len(row) == width for row in rows) and bool(header) == bool(rows), (case, text)
-        assert tables.csv_shape(text, cells) == ((width, len(rows)) if rows else (0, 0)), (case, text, width, len(rows))
         built = tables.csv_table(text, "t")
+        lines = built["grid"]["rows"]
+        assert not lines or any(str(cell).strip() for cell in lines[-1]), (case, text)
+        shape = (width, len(lines) - 1) if rows else (0, 0)
+        assert tables.csv_shape(text, cells) == shape == tables.csv_shape(text) and shape[1] >= len(rows), (case, text, shape, len(rows))
         assert tables.csv_table(text, "t", cells) == built, (case, text)
         with patch.object(request_validation, "MAX_UPLOAD_CELLS", 3), patch.object(request_validation, "MAX_UPLOAD_COLUMNS", 2):
-            assert request_validation.upload_shape_error([("t", len(built["columns"]), len(built["rows"]))]) == \
+            assert request_validation.upload_shape_error([("t", *shape)]) == \
                 request_validation.upload_shape_error([("t", *tables.csv_shape(text, cells))]), (case, text)
 
     built = []
@@ -2408,6 +2457,7 @@ TESTS = [
     test_every_client_reads_the_one_upload_limits_definition,
     test_a_gzip_body_expands_in_pieces_within_its_bound_and_only_a_sheets_upload_may_send_one,
     test_the_sheets_sidebar_may_send_its_upload_across_origins,
+    test_a_sheets_blank_lines_count_and_the_ones_after_its_last_line_are_not_read,
     test_a_sheets_csv_is_read_once_and_its_cells_counted_before_any_row_is_built,
     test_a_sheets_csv_is_read_a_line_at_a_time_as_it_was,
     test_a_sheets_rows_are_built_once_and_a_parse_no_one_keeps_is_not_copied,

@@ -297,7 +297,7 @@ def test_a_calculation_clarification_is_a_sentence_for_the_user():
     usd = {"specification": "currency", "target": "USD", "status": "unmet", "reason": technical}
     cases = {
         "I couldn't confirm this amount in USD.": usd,
-        "USD can mean converting every amount into USD or keeping only the rows already in USD.":
+        "USD can mean converting every amount into USD or keeping only the rows already in USD. Which do you mean?":
             {**usd, "status": "ambiguous"},
         "Your data doesn't say which currency the amounts are in, so I can't convert them into USD. "
         "Which currency are they in?": {**usd, "source_currency": {"state": "absent"}},

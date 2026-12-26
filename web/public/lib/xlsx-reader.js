@@ -137,7 +137,9 @@
   // reason, in words that follow the file's name.
   const NOT_A_SHEET='it is not an Excel (.xlsx, .xls) or CSV file';
   const WORKBOOK=/\.(xlsx|xlsm|xls)$/i, TEXT=/\.(csv|tsv|tab|txt)$/i;
-  const plainName=name=>(name||'').replace(WORKBOOK,'').replace(TEXT,'');
+  // A file's name as its sheet's: without its ending, and no longer than a sheet's name may be, which every service
+  // refuses past it (engine/request_validation.py). A longer one was attached and no question about it ran (2026-12-25).
+  const plainName=name=>[...(name||'').replace(WORKBOOK,'').replace(TEXT,'')].slice(0,LIMITS.nameChars).join('');
   async function readFile(file){
     if(WORKBOOK.test(file.name)){
       const sheets=await readWorkbook(file), left=sheets.leftOut||[];
@@ -154,18 +156,20 @@
   }
 
   // Why these sheets cannot be asked about together, or '': the services' own bounds (lib/upload-limits.js), which refused
-  // a wide or a large CSV only once its question was asked (2026-12-24). Each sheet's size is counted once.
+  // a wide or a large CSV only once its question was asked (2026-12-24). Each sheet's size is counted once, its lines
+  // through its last filled one, the blank ones between them with them (engine/tables.py csv_shape).
   const SIZES=new WeakMap();
-  const sizeIn=({cols,rows})=>({columns:rows.reduce((most,row)=>Math.max(most,row.length),cols.length),dataRows:rows.length});
+  const sizeIn=({cols,rows,lines})=>({columns:rows.reduce((most,row)=>Math.max(most,row.length),cols.length),lines:rows.length&&lines[lines.length-1]+1});
   function sizeOf(sheet){
-    if(!SIZES.has(sheet))SIZES.set(sheet,sheet.import||sizeIn(root.parseCSV(sheet.data)));
+    const read=sheet.import;
+    if(!SIZES.has(sheet))SIZES.set(sheet,read?{columns:read.columns,lines:read.dataRows+(read.skippedBlankRows||[]).length}:sizeIn(root.parseCSV(sheet.data)));
     return SIZES.get(sheet);
   }
   function overLimit(sheets){
     const count=number=>number.toLocaleString('en-US'), sum=read=>sheets.reduce((total,sheet)=>total+read(sheet),0);
     if(sheets.length>LIMITS.sheets)return 'a question reads at most '+LIMITS.sheets+' sheets';
     if(sheets.some(sheet=>sizeOf(sheet).columns>LIMITS.columns))return 'a sheet may have at most '+count(LIMITS.columns)+' columns';
-    if(sum(sheet=>sizeOf(sheet).columns*sizeOf(sheet).dataRows)>LIMITS.cells)return 'the sheets of a question may hold at most '+count(LIMITS.cells)+' cells together';
+    if(sum(sheet=>sizeOf(sheet).columns*sizeOf(sheet).lines)>LIMITS.cells)return 'the sheets of a question may hold at most '+count(LIMITS.cells)+' cells together';
     if(sum(sheet=>sheet.data.length)>LIMITS.totalChars)return 'the sheets of a question may hold at most '+LIMITS.totalChars/1048576+' MB together';
     return '';
   }

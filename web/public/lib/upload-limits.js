@@ -5,7 +5,7 @@
 (function(root){
   const limits=/*LIMITS*/{"workbookBytes":16777216,"textBytes":31457280,"requestBytes":31457280,"syncBytes":31457280,
     "totalChars":31457280,"sheets":8,"columns":1000,"cells":1000000,"timeoutMs":45000,
-    "titles":{"lines":8,"cells":16,"chars":300},"questionChars":20000,"historyItems":24,"historyChars":80000}/*END LIMITS*/;
+    "titles":{"lines":8,"cells":16,"chars":300},"nameChars":128,"questionChars":20000,"historyItems":24,"historyChars":80000}/*END LIMITS*/;
   root.UPLOAD_LIMITS=Object.freeze(Object.assign({},limits,{titles:Object.freeze(Object.assign({},limits.titles))}));
   // A sheets upload's body as it is sent: its UTF-8 bytes measured against syncBytes and refused in the sender's words
   // (tooLarge(limit), an Error) before anything is sent, then gzip-compressed where the host compresses

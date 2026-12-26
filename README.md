@@ -89,7 +89,7 @@ test questions, asked of real report tables from Statistics Canada and the US Na
 
 ### 1. Black box on GPU farm
 
-**Claude Opus 5.5: 78.0% right**
+**Claude Fable 5.2: 81.8% right**
 
 Say, you ask for sales in France in USD. Your `orders.csv` has a city column, but no country column. An LLM reads
 Paris, Lyon and London, with sales in euros and pounds, picks which ones are in France and converts euros to dollars
