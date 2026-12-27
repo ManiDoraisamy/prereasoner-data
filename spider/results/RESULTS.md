@@ -9,6 +9,33 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## An answer names no printed line its question does not ask for: 18 of 1,848 development and demo readings are shorter, no answer, call or mark moves; the keep gate 0 won, 0 lost, unwarned wrong 170 = 170 of 1,896; kept, no accuracy gain claimed (2026-12-27)
+
+"How many orders came in today?" was answered right and read as "Submitted at falls in 2026-12-26 and on the line 'b10 ...'".
+The line is left out after the choice (`engine/program/answer.py` `_as_asked`; DECISIONS.md, 2026-12-27), so nothing that
+decides an answer changes. This entry's commit against 99051203, from recorded answers alone.
+
+| Set | Readings | Shorter | Naming a line, before and after |
+|---|---|---|---|
+| Dated questions (`dated`) | 281 | 11 | 13 -> 2 |
+| Fresh dev (`freshdev`) | 622 | 4 | 64 -> 60 |
+| WikiTableQuestions dev (`wtq`) | 300 | 3 | 104 -> 102 |
+| DataBench dev, `tabs`, `demo`, messy | 645 | 0 | 10 -> 10 |
+
+- Every other field of every record (label, mark, list, choice, answer) is the committed reference's, and no question makes
+  another call. The references of `dated` and `wtq` are renewed; `freshdev`'s, compared by outcome, keeps the longer words
+  of its four.
+- 16 of the 18 answers are right, and were. Typical: "the number of lines on "Rentals" where Pick-up date falls in 2026-11-20 and
+  on the line "v-123 truck 2026-11-20"" ends after the date.
+- **Tried first and not measured by the gate:** the same rule in the list the choice reads. It asked 18 of the 300
+  WikiTableQuestions choices, 14 of 343 dated ones and 1 of 134 `tabs` ones in other words, for answers whose rows cannot change.
+- **Still there:** a line the reading call holds unlikely that does narrow the other conditions, 1 of 864 of our own questions,
+  answered 1 for 7 and marked very likely wrong.
+
+The keep gate (`regress/sets/gates/2026-12-27-plain-gate.json`, against dates-gate), on questions never read: wtq-fresh3
+802 = 802 of 1,000; databench-unread 250 = 250 of 368; hitab-judge 243 = 243 of 296; the judge half 219 = 219 of 296, and
+as served, after the retry, 237 = 237. Wrong with no warning 170 = 170 of 1,896.
+
 ## A question that says what day it is asked on keeps the dates it counts from that day: 60 such questions first asked once the change stood, 20 -> 57 right; 281 made with it, 129 -> 254 of the 257 asked of both engines; none lost, and no other development answer moves; the keep gate 0 won, 0 lost, unwarned wrong 170 = 170 of 1,896; kept, no accuracy gain claimed (2026-12-26)
 
 The change is one closed call before the reading, for a question that writes a day in digits (`engine/program/closed.py`

@@ -543,7 +543,9 @@ Only the retry (step 8 below) runs a query a model wrote.
    a total, an average, a lowest, a highest or a count of them (`Agg.taken`, "the average age of the first three").
 5. The programs that returned rows are listed. One Decisions call weighs them (each its read-as line and a preview
    of its answer, and "none of these"); per answer, a candidate's probability is summed over the candidates returning
-   the same answer, and the likeliest answer is served. Its mark is one of four levels (owner, 2026-11-27: "show only
+   the same answer, and the likeliest answer is served: without a printed line that its other conditions keep alone
+   already and that the reading call holds no likelier than no line (`_as_asked`: "came in today", one order that day,
+   had read "... and on the line 'b10 ...'"), its rows the same. Its mark is one of four levels (owner, 2026-11-27: "show only
    icons for: Very likely correct, likely Correct, likely Wrong, Very likely Wrong") of one fitted formula's
    probability that it is right (`engine/program/mark.py`, `engine/data/mark.json`, fitted by `training/marks/` on
    the dev references' recorded calls): a logistic over how firmly the reading call held each slot (its likeliest

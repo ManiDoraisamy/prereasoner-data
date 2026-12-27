@@ -26,10 +26,11 @@ from __future__ import annotations
 import contextvars
 import json
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from engine.llm import decide
 from engine.named.chooser import PRIOR, score_candidates
+from engine.named.names import NONE
 from engine.named.units import Target
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
 from engine.program.closed import (ANSWERED, ERRED, WARNED, AskedOn, asked_on, asked_on_record, answer_key, choice_record, choose_answer, convert_choice, convert_record, group_records, group_values,
@@ -39,11 +40,12 @@ from engine.program.dates import typed_dates
 from engine.program.decoder import Decoded, Decoder
 from engine.program.index import stated_probability
 from engine.program.language import Program, coordinates
+from engine.program.names import SLOT_LINE
 from engine.program.output import in_header_words, read_as
 from engine.program.scoring import DEFAULT_WEIGHTS, read_names
 from engine.program.stock import question_phrases, stock_reader, workbook_targets
 from engine.program.store import RequestTables
-from engine.program.verifier import verify
+from engine.program.verifier import verify, verify_one
 from engine.program.words import restated, without_day
 from engine.request_timing import count, span
 from engine.sheet import compile_workbook
@@ -87,7 +89,7 @@ class Answer:
     answer's first listing (None when nothing ran) and runner_up the next answer's; probabilities is the choice's answer
     (None when nothing ran); tokens are the input tokens the calls billed. The listed_* fields, pick and probabilities
     are of the list the answer was chosen from: the stock list, the late list where late, or the kinds list where
-    kinds."""
+    kinds. The pick stands there as it is served, without a printed line the question does not ask for (_as_asked)."""
     kind: str
     program: Program | None
     rows: tuple[tuple, ...]
@@ -264,6 +266,25 @@ def _listing(question: str, prepared: Prepared, tables: RequestTables, fused, in
         state, questions = choice_record(catalog, question, [(line, candidate.rows) for line, candidate in zip(lines, listed)], in_view,
                                          [candidate.verified.scored.program for candidate in listed])
     return _Listing(listed, lines, answers, state, questions, decoded)
+
+
+def _as_asked(chosen, prepared: Prepared, tables: RequestTables, record, fields) -> Program:
+    """The chosen candidate's program as it is served: without a printed line that its other conditions keep alone
+    already and that the reading call holds no likelier than no line. "How many orders came in today?", one order that
+    day, was read as "Submitted at falls in 2026-12-26 and on the line 'b10 2026-12-26 requested jonas berg ...'". The
+    line question offers every line of a short sheet, and its answer is read against an even share of the options
+    (closed.api_scores): of 57, a line at 0.028 joined the reading though none stood at 0.967 (2026-12-26). It is left
+    out here, after the choice, so no list, call, answer or mark changes; the shorter program is run, and served only
+    where it returns the same rows."""
+    program = chosen.verified.scored.program
+    held, options = fields.get(SLOT_LINE) or {}, {name: option for option, name in (record.options.get(SLOT_LINE) or {}).items()}
+    if NONE not in held:
+        return program
+    plain = prepared.decoder.without_unasked_lines(program, lambda name: name in options and held.get(options[name], 0.0) <= held[NONE])
+    if plain == program:
+        return program
+    again = verify_one(replace(chosen.verified.scored, program=plain), tables, None).result
+    return plain if again is not None and again.rows == chosen.verified.result.rows else program
 
 
 def _asked_on(question: str, catalog: Catalog, reader) -> tuple[AskedOn | None, int]:
@@ -447,15 +468,21 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
                 decision, served, served_probabilities = kinds_decision, kinded, kinds_probabilities
     listed, lines = served.listed, served.lines
     chosen = listed[decision.pick] if decision.pick is not None else None
+    programs, program = served.programs, None
+    if chosen is not None:
+        program = _as_asked(chosen, prepared, tables, *((record, reading.fields) if served is stock else (late_record, late_reading.fields)))
+        if program != programs[decision.pick]:
+            programs = (*programs[:decision.pick], program, *programs[decision.pick + 1:])
+            lines = (*lines[:decision.pick], read_as(program, catalog), *lines[decision.pick + 1:])
     uncertain: tuple[str, ...] = ()
     if decision.kind == WARNED and decision.runner_up is not None:
         # a warned answer is the stock list's: its coordinates as the stock reading scores them (no kind's among them)
         theirs = set(coordinates(listed[decision.runner_up].verified.scored.program))
-        uncertain = tuple(name for name in read_names(chosen.verified.scored.program, fused.reading) if name not in theirs)
-    return Answer(decision.kind, chosen.verified.scored.program if chosen else None, chosen.rows if chosen else (),
+        uncertain = tuple(name for name in read_names(program, fused.reading) if name not in theirs)
+    return Answer(decision.kind, program, chosen.rows if chosen else (),
                   lines[decision.pick] if chosen else "", decision.mass, uncertain, lines,
                   tuple(candidate.rows for candidate in listed), served.answers, served_probabilities, tokens,
-                  served.programs, decision.pick, decision.runner_up,
+                  programs, decision.pick, decision.runner_up,
                   decision.alike is not None, decision.sure, decision.mark, served is late and late is not stock,
                   ask_late, late_probabilities if ask_late else None, late.lines if ask_late else (),
                   tuple(candidate.rows for candidate in late.listed) if ask_late else (),

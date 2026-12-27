@@ -5,6 +5,27 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## An answer names no printed line its question does not ask for (2026-12-27)
+
+"How many orders came in today?", with one order that day, was answered 1, and read as "Submitted at falls in 2026-12-26
+and on the line 'b10 2026-12-26 requested jonas berg ...'", in its words and in its query. The reading call's line
+question offers every line of a short sheet, and `closed.api_scores` reads its answer against an even share of the
+options: of 57, a line held at 0.028 joined the reading though "none" stood at 0.967. The day and the line together
+matched more of the reading than the day alone, and the two keep the same rows, so the list held the longer one alone
+(`decoder._without_held_places`).
+
+**Decision.** Once the choice has picked an answer, a printed line is left out of the program it is served as where its
+other conditions keep that line alone already and the reading call holds it no likelier than no line
+(`engine/program/answer.py` `_as_asked`). The shorter program is run, and served only where it returns the same rows.
+No call, list, choice, row or mark changes; the read-as line, the query and the sheets of the answer do.
+
+**Rejected.** Reading the line question against "none", as the value question is: it asked the choice anew on 271 of 300
+WikiTableQuestions development questions, and one right answer left its list. Leaving the line out of the list itself,
+by the rule above: the choice is then asked in other words on 18 of the 300, for an answer whose rows cannot change.
+
+**Not covered.** A line the call holds unlikely and that does narrow the other conditions stays, and can change a figure:
+one of 864 of our own questions, marked very likely wrong.
+
 ## A question that says what day it is asked on is read by that day (2026-12-26)
 
 "How many orders came in last month? Today is Saturday, 2026-12-26." was answered 4, likely correct; right is 3. The
