@@ -48,8 +48,8 @@ from engine.named.reader import NamedReading
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
 from engine.program.decoder import NAMED_VALUES_MOST, table_reach
 from engine.program.index import WORD, index_of
-from engine.program.language import SECTION, Col, PeriodSpan, Program, columns_of, peers_name, period_from_name, tables_of
-from engine.program.names import (SLOT_VALUE, LE, GE, SLOT_BOUNDS, EACH_BOUND, OVER, ANYWHERE, STARTS, ENDS, SLOT_CONTAINS, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
+from engine.program.language import PERIOD_FIRST, PERIOD_LAST, SECTION, Col, PeriodSpan, Program, columns_of, peers_name, period_from_name, tables_of
+from engine.program.names import (SLOT_VALUE, LE, GE, SLOT_SETTLED, SLOT_BOUNDS, EACH_BOUND, OVER, ANYWHERE, STARTS, ENDS, SLOT_CONTAINS, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
                                   SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, contains_parts, coordinate, SLOT_TIE, TIE_DOWN, TIE_UP)
 from engine.program.names import (AVG, COUNT, EITHER_OR, GRAIN_WEEKDAY, KEPT_OVERALL, KEPT_REPEATED, KEPT_SINGLE, LENGTH_CHARACTERS, LENGTH_WORDS, MAX, MIN, PLACE_HELD, SLOT_EITHER, SLOT_GRAIN,
                                   SLOT_GROUPS, SLOT_LENGTH, SLOT_OWN, SLOT_PLACE, SUM)
@@ -323,7 +323,6 @@ STATED_NUMBER_QUESTION = ("Which number does the question write as a word rather
 STATED_PERIOD_QUESTION = ("Which period does the question restrict a date to, beyond the years and dates it writes in digits: a month, "
                           "a quarter, a range between two years or two dates, or everything before or after one? none if it "
                           "names no such period, or only a year or a date already written in digits.")
-PERIOD_FIRST, PERIOD_LAST = "0001-01-01", "9999-12-31"
 RUN_FIRST_QUESTION = ("Where the question restricts a date to a run of months it names by its first and last month (from "
                       "January through June of 2025), which month does the run begin with? none if it names no such run.")
 RUN_LAST_QUESTION = ("Where the question restricts a date to a run of months it names by its first and last month (from "
@@ -546,7 +545,10 @@ COUNTED_SIDES = {"on": "those days themselves: last month, in the last 7 days, y
                  "after": "every day after them: after next week, later than tomorrow",
                  SO_FAR: "those of them up to today: so far this month, the year to date",
                  REMAINING: "those of them from today on: left this month, the rest of the week"}
-NAMED_LEAST = 0.05     # the least probability of a month called by its name that offers the nearest of its name beside what the question counts
+# The least probability at which the counted-days question reads a way: under it, a way it holds a little likelier than
+# none is no second reading of the words ("since last month", the calendar month at 0.92, was answered over the past
+# month, at 0.02). Of a month called by its name, at which the nearest of its name are offered beside what it counts.
+COUNTED_LEAST = 0.05
 DAYS_ASKED_MOST = 4
 COUNTED_NUMBERS = (*range(1, 32), 45, 60, 90, 100, 120, 180, 365)     # what a question counts its days in, written as a word; those it writes in digits are offered too
 COUNTED_NUMBER_MOST = 9999
@@ -716,10 +718,10 @@ def _side_of(span: PeriodSpan, side: str, day: str) -> PeriodSpan | None:
 def asked_on(mapping: Mapping[str, str], fields: Mapping[str, Mapping[str, float]]) -> AskedOn | None:
     """The day the question is asked on, the likeliest of those it writes where the API holds it likelier than none, and
     the periods it counts from it: each named way the API holds likelier than none and than a month called by its name
-    (NAMED), at W * (log p - log p(either)), under the likeliest number it counts (one unit where it states none, "in the
+    (NAMED), and at COUNTED_LEAST or more, at W * (log p - log p(either)), under the likeliest number it counts (one unit where it states none, "in the
     past week"; a number of days, one unit away and older or later than a number of units need theirs) or the likeliest
     day of the week, on each side of it the API holds likelier than none ("the bookings starting next month" are those
-    of that month or from it on), at the lowest of the terms it takes. A way that is itself one side of today takes no
+    of that month or from it on; with it or without it, only the likelier, likelier_side), at the lowest of the terms it takes. A way that is itself one side of today takes no
     other. None where no written day is today's."""
     def terms(field: str, silent: Collection[str] = (NONE,)) -> dict[str, float]:
         p = fields.get(field) or {}
@@ -734,7 +736,7 @@ def asked_on(mapping: Mapping[str, str], fields: Mapping[str, Mapping[str, float
     if not days:
         return None
     day, many, weekday = mapping[likeliest(days)], likeliest(numbers), likeliest(weekdays)
-    sides = terms("counted_side") or {"on": math.inf}
+    sides = likelier_side(terms("counted_side"), SIDE_PAIRS) or {"on": math.inf}
     by_name = [option for option, (kind, *_) in COUNTED_OF.items() if kind == NAMED]
 
     def counted(option: str) -> tuple[float, PeriodSpan | None]:
@@ -750,6 +752,8 @@ def asked_on(mapping: Mapping[str, str], fields: Mapping[str, Mapping[str, float
 
     periods: dict[str, float] = {}
     for option, term in sorted(terms("counted_days", (NONE, *by_name)).items()):
+        if fields["counted_days"][option] < COUNTED_LEAST:
+            continue
         lowest, span = counted(option)
         for side, held in (sides if COUNTED_OF[option][0] in (AT, AWAY, WEEKDAY) else {"on": math.inf}).items():
             kept = _side_of(span, side, day) if span is not None else None
@@ -758,7 +762,7 @@ def asked_on(mapping: Mapping[str, str], fields: Mapping[str, Mapping[str, float
                 periods[name] = max(periods.get(name, 0.0), min(term, lowest, held))
     ways = terms("counted_days")
     years = {span.name for option in ways if COUNTED_OF[option][0] in (AT, AWAY) and COUNTED_OF[option][1] == "year" and (span := counted(option)[1]) is not None}
-    return AskedOn(day, periods, tuple(sorted(years)), not ways or any(fields["counted_days"].get(option, 0.0) >= NAMED_LEAST for option in by_name))
+    return AskedOn(day, periods, tuple(sorted(years)), not ways or any(fields["counted_days"].get(option, 0.0) >= COUNTED_LEAST for option in by_name))
 
 
 def _day_numbers(question: str) -> list[int]:
@@ -1241,34 +1245,39 @@ def _run_of_months(record: ReadingRecord, fields: Mapping[str, Mapping[str, floa
     return min(t_first, t_last), PeriodSpan(P_RANGE, first.start, last.end or last.start)
 
 
+def _against_none(p: Mapping[str, float], option: str) -> float:
+    """An option's log odds against none, W * (log p - log p(none))."""
+    return W * (_log(p.get(option, 0.0)) - _log(p.get(NONE, 0.0)))
+
+
+def _named_periods(record: ReadingRecord, fields: Mapping[str, Mapping[str, float]]) -> list[tuple[float, PeriodSpan]]:
+    """What the relation question's answer is about, the likeliest first, each at its log odds against none: the days read
+    as written in words or, with none, the months and quarters the period question read."""
+    day_p, span_p = fields.get("written_day") or {}, fields.get("stated_period") or {}
+    named = [(_against_none(day_p, option), PeriodSpan(P_DAY, day, day)) for option, day in record.days.items()]
+    if not any(term > 0 for term, _ in named):
+        spans = [(option, period_from_name(name.split(":", 1)[1])) for option, name in record.periods.items()]
+        named = [(_against_none(span_p, option), span) for option, span in spans if span.kind in (P_MONTH, P_QUARTER) and span.start]
+    return sorted(((term, span) for term, span in named if term > 0), key=lambda item: (-item[0], item[1].start))
+
+
 def composed_period_scores(scores: Mapping[str, float], record: ReadingRecord, fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
-    """The period the three date questions say together, as a coordinate the reading does not already hold. The named
-    periods are the days read as written in words or, with none, the months and quarters the period question read. With
-    no relation (or "on") each named day is a period of its own; with a relation likelier than none the period is
+    """The period the three date questions say together, as a coordinate the reading does not already hold. With no
+    relation (or "on") each named day (_named_periods) is a period of its own; with a relation likelier than none the period is
     everything before, up to, from or after the likeliest named one, or the range between the two likeliest, its term the
     smaller of the relation's and the named one's log odds against none. A run of months the two run questions name
     (_run_of_months), under the relation between, is that range."""
-    day_p, relation_p, span_p = fields.get("written_day") or {}, fields.get("date_relation") or {}, fields.get("stated_period") or {}
-
-    def term(p: Mapping[str, float], option: str) -> float:
-        return W * (_log(p.get(option, 0.0)) - _log(p.get(NONE, 0.0)))
-
-    named = [(term(day_p, option), PeriodSpan(P_DAY, day, day)) for option, day in record.days.items() if term(day_p, option) > 0]
-    run = _run_of_months(record, fields, term)
+    relation_p, named = fields.get("date_relation") or {}, _named_periods(record, fields)
+    run = _run_of_months(record, fields, _against_none)
     if run is not None and relation_p and max(DATE_RELATIONS, key=lambda r: relation_p.get(r, 0.0)) == "between":
         t, span = run
-        t = min(t, term(relation_p, "between"))
+        t = min(t, _against_none(relation_p, "between"))
         out = dict(scores)
         if t > 0 and coordinate(SLOT_PERIOD, span.name) not in scores:
             out[coordinate(SLOT_PERIOD, span.name)] = t
         return out
-    if not named:
-        for option, name in record.periods.items():
-            span = period_from_name(name.split(":", 1)[1])
-            if span.kind in (P_MONTH, P_QUARTER) and span.start and term(span_p, option) > 0:
-                named.append((term(span_p, option), span))
     relation = max(DATE_RELATIONS, key=lambda r: relation_p.get(r, 0.0)) if relation_p else "on"
-    held = term(relation_p, relation) if relation_p else 0.0
+    held = _against_none(relation_p, relation) if relation_p else 0.0
     if relation == "between" and held > 0 and len(named) < 2:
         # "fourth quarters from 2020 to 2024": the years the reading holds are the two ends when the period question
         # names fewer than two periods (it read 2020-q4 and 2024-q4 under none; fresh dev FD-0430, 2026-12-01)
@@ -1293,6 +1302,105 @@ def composed_period_scores(scores: Mapping[str, float], record: ReadingRecord, f
     for name, t in added.items():
         if t > 0 and coordinate(SLOT_PERIOD, name) not in scores:
             out[coordinate(SLOT_PERIOD, name)] = t
+    return out
+
+
+# --------------------------------------------------------------------------------------------------- the side call
+# The two sides of a day, a month or a year that differ in that one alone: the one that keeps it, then the one that leaves it out.
+SIDE_PAIRS = (("until", "before"), ("from", "after"))
+SIDE_QUESTIONS = {"before": ("The question keeps what comes before {named}. Is {named} itself kept too? Up to {named}, until {named}, through "
+                             "{named} and by {named} keep it; before {named} and earlier than {named} leave it out."),
+                  "after": ("The question keeps what comes after {named}. Is {named} itself kept too? Since {named}, from {named} on and "
+                            "starting {named} keep it; after {named} and later than {named} leave it out.")}
+SIDE_OPTIONS = {"before": {"in": "yes, it is kept too: up to {named}, until {named}, through {named}, by {named}",
+                           "out": "no, only what comes before it is kept: before {named}, earlier than {named}"},
+                "after": {"in": "yes, it is kept too: since {named}, from {named} on, starting {named}",
+                          "out": "no, only what comes after it is kept: after {named}, later than {named}"}}
+
+
+SETTLED = "settled"     # among the reading's answers (sided_fields): each day, month or year the side call settled, at the share of the side it took
+
+
+def likelier_side(held: Mapping[str, float], pairs: Iterable[tuple[str, str]]) -> dict[str, float]:
+    """``held`` without the less likely of each pair (SIDE_PAIRS): the two answer one question, whether the named day is
+    kept, which a question means one way. With both in the reading the choice took "since 2023-10-18" for the days after
+    it, though the period question had read that day in at 0.91 (2026-12-26)."""
+    out = dict(held)
+    for pair in pairs:
+        p, q = (out.get(option, 0.0) for option in pair)
+        if p != q:
+            out.pop(pair[1] if p > q else pair[0], None)
+    return out
+
+
+def _side_pairs(periods: Mapping[str, str]) -> list[tuple[str, str, str, PeriodSpan]]:
+    """Of the period question's options, each two that keep one side of a day or a year the question writes in digits,
+    with it and without it: (the option that keeps it, the one that leaves it out, the side, the named one).
+    stated_period_question lists the two one after the other."""
+    spans = [(option, period_from_name(name.split(":", 1)[1])) for option, name in periods.items()]
+    one_day, out = dt.timedelta(days=1), []
+    for (first, one), (second, other) in zip(spans, spans[1:]):
+        if not one.kind == other.kind == P_RANGE:
+            continue
+        if one.start == other.start == PERIOD_FIRST:
+            kept, left, side, begins, ends = second, first, "before", str(dt.date.fromisoformat(one.end) + one_day), other.end
+        elif one.end == other.end == PERIOD_LAST:
+            kept, left, side, begins, ends = first, second, "after", one.start, str(dt.date.fromisoformat(other.start) - one_day)
+        else:
+            continue
+        out.append((kept, left, side, PeriodSpan(P_DAY if begins == ends else P_YEAR, begins, ends)))
+    return out
+
+
+def _next_to(periods: Mapping[str, str], named: PeriodSpan, side: str) -> tuple[str, ...]:
+    """The period question's options that begin right after the named period, or end right before it."""
+    spans, left = {option: period_from_name(name.split(":", 1)[1]) for option, name in periods.items()}, _beside(named, side)
+    return tuple(option for option, span in spans.items() if span.start and (span.start == left.start if side == "after" else (span.end or span.start) == left.end))
+
+
+def side_record(question: str, record: ReadingRecord, fields: Mapping[str, Mapping[str, float]]) -> tuple[dict, dict, dict[str, tuple[str, str, str, str, tuple[str, ...]]]]:
+    """The side call: of each day, month or year that the reading call holds both kept and left out, both likelier than
+    none, whether the question keeps it, over the question alone: (STATE, questions, {field: (the reading call's
+    question, its option that keeps the named one, its option that leaves it out, the named one, the period question's
+    options that begin or end where the option that leaves it out does)}), all empty otherwise. "How many people have joined since 2023-10-18" was
+    answered for the days after that one, marked very likely correct: the relation's and the period's options are bare
+    words, and since was read as after a little more often than as from (30 of 72 such questions wrong, against 1 of
+    the 72 that said from, after, before or until; 2026-12-26). A call of its own after the reading call, whose body it
+    leaves as it was: put into that call's options, such words ask every question that writes a year anew (444 of the
+    1,848 dev questions) and moved answers no day decides."""
+    relation_p, span_p, named = fields.get("date_relation") or {}, fields.get("stated_period") or {}, _named_periods(record, fields)
+    both: list[tuple[str, str, str, str, PeriodSpan]] = []
+    if relation_p and named:
+        likeliest = max(DATE_RELATIONS, key=lambda r: relation_p.get(r, 0.0))
+        both += [("date_relation", kept, left, left, named[0][1]) for kept, left in SIDE_PAIRS if likeliest in (kept, left)]
+    both += [("stated_period", *pair) for pair in _side_pairs(record.periods)]
+    pairs, questions = {}, {}
+    for field, kept, left, side, period in both:
+        p = relation_p if field == "date_relation" else span_p
+        if min(_against_none(p, kept), _against_none(p, left)) > 0:
+            key, name = f"side_{len(pairs)}", period.name
+            pairs[key] = (field, kept, left, name, _next_to(record.periods, period, side))
+            questions[key] = {"instructions": SIDE_QUESTIONS[side].format(named=name),
+                              "criteria": {**{option: words.format(named=name) for option, words in SIDE_OPTIONS[side].items()}, NONE: "it restricts no date that way"}}
+    return ({"question": question} if questions else {}), questions, pairs
+
+
+def sided_fields(fields: Mapping[str, Mapping[str, float]], pairs: Mapping[str, tuple[str, str, str, str, tuple[str, ...]]], answers: Mapping[str, Mapping[str, float]]) -> dict[str, dict[str, float]]:
+    """The reading call's answers with the probability of each two options the side call was asked of shared between them
+    as its answer shares it, where it holds one likelier than none. Where it keeps the named one, a period that begins
+    where the days after it begin is the same misreading with an end ("since February", asked on 2 March, was answered
+    over March); a later one is another period the question names ("of the orders since May, how many came in July").
+    SETTLED names the days, months and years it settled."""
+    out = {field: dict(held) for field, held in fields.items()}
+    for key, (field, kept, left, named, beside) in pairs.items():
+        inside, outside, none = (answers.get(key, {}).get(option, 0.0) for option in ("in", "out", NONE))
+        if max(inside, outside) <= none:
+            continue
+        both, share = out[field][kept] + out[field][left], inside / (inside + outside)
+        out[field][kept], out[field][left] = both * share, both * (1 - share)
+        out.setdefault(SETTLED, {})[named] = max(share, 1 - share)
+        if inside > outside and beside:     # none where the period question was not asked
+            out["stated_period"].update(dict.fromkeys(beside, 0.0))
     return out
 
 
@@ -1470,13 +1578,14 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
     scores = api_scores(named.reading.scores, record, fields)
     scores = percent_scores(scores, record.percent, fields.get("row_formula"))
     scores = added_scores(scores, record.numbers, fields.get("stated_number"))
-    scores = added_scores(scores, record.periods, fields.get("stated_period"))
+    scores = added_scores(scores, record.periods, likelier_side(fields.get("stated_period") or {}, [(kept, left) for kept, left, *_ in _side_pairs(record.periods)]))
     scores = added_scores(scores, record.years, fields.get("stated_year"))
     scores = value_set_scores(scores, set_names, set_probabilities, linked)
     if record.counted:
         scores = counted_value_scores(scores, record, fields)
         scores = named_count_scores(scores, fields)
     scores = composed_period_scores(scores, record, fields)
+    scores = scores | {coordinate(SLOT_SETTLED, named): W for named in fields.get(SETTLED, ())}
     if asked is not None:
         scores = counted_from_day_scores(scores, asked)
     if late:
@@ -2685,5 +2794,5 @@ def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[s
 
 __all__ = ["AskedOn", "asked_on", "asked_on_record", "counted_period", "ORDER_QUESTION", "order_record", "order_scores", "tie_record", "kinds_record", "kinds_scores", "compared_record", "COMPARED", "weekday_record", "part_record", "ANSWERED", "CHOOSE_K", "ERRED", "W", "WARNED",
            "AnswerChoice", "ReadingRecord", "answer_key", "answer_masses",
-           "choice_record", "choose_answer", "convert_choice", "convert_record", "fused_reading", "reading_record", "said_record", "sheet_state",
+           "choice_record", "choose_answer", "convert_choice", "convert_record", "fused_reading", "reading_record", "said_record", "sheet_state", "side_record", "sided_fields",
            "value_set_question", "value_set_scores", "scale_record", "table_scales", "group_records", "group_values", "without_other_years"]

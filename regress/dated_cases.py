@@ -204,7 +204,7 @@ def _day(text: str) -> dt.date | None:
 
 # -------------------------------------------------------------------------------------------------------- the cases
 def cases() -> list[Case]:
-    return [*(case for today in ASKED_ON for case in _around(today)), *_grouped(ASKED_ON[0]), *_rented()]
+    return [*(case for today in ASKED_ON for case in _around(today)), *_grouped(ASKED_ON[0]), *_rented(), *(case for today in ASKED_ON for case in _sided(today))]
 
 
 def _around(today: dt.date) -> list[Case]:
@@ -421,4 +421,31 @@ def _rented() -> list[Case]:
     ask("beside", "How many pick-ups on 20 November last year?", n(on("2025-11-20"), on("2025-11-20")))
     ask("beside", "How many pick-ups on December 18 last year?", n(on("2025-12-18"), on("2025-12-18")))
     ask("beside", "How many pick-ups on December 18 this year?", n(on("2026-12-18"), on("2026-12-18")))
+    return out
+
+
+def _sided(today: dt.date) -> list[Case]:
+    """One side of a day or a month a sheet's lines hold, with that one (since, until) and without it (after, before),
+    each workbook's day in a writing of its own; and three questions a "since" or an "at least" makes no side of a date."""
+    out: list[Case] = []
+    said = f" Today is {WEEKDAYS[today.weekday()]}, {today}."
+    ends = dt.date.min, dt.date.max
+    for book, tab, column, asked, figure, written in (
+            ("bakery", "responses", "Submitted at", "How many orders have come in", _Tab.count, lambda day: f"{day:%B} {day.day}, {day.year}"),
+            ("desk", "Tickets", "Opened", "How many tickets have been opened", _Tab.count, dt.date.isoformat),
+            ("billing", "Invoices", "Issued", "How much have we invoiced", lambda kept: kept.total("Amount"), lambda day: f"{day.month}/{day.day}/{day.year}"),
+            ("staff", "Staff", "Hired", "How many people have joined", _Tab.count, lambda day: f"{day.day} {day:%B %Y}")):
+        lines = _Tab(f"{book} {today}", tab)
+        days = sorted({_day(row[column]) for row in lines.rows})
+        day = days[-len(days) // 4]     # one the lines hold, so that with it and without it are two answers
+        over = min(day, today.replace(day=1) - DAY)     # that day's month, or the last one that is over
+        month, month_ends = _month(over.year, over.month)
+        for words, first, last in ((f"since {written(day)}", day, ends[1]), (f"after {written(day)}", day + DAY, ends[1]), (f"until {written(day)}", ends[0], day), (f"before {written(day)}", ends[0], day - DAY),
+                                   (f"since {month:%B %Y}", month, ends[1]), (f"after {month:%B %Y}", month_ends + DAY, ends[1]), (f"before {month:%B %Y}", ends[0], month - DAY)):
+            out.append(Case(f"{book} {today}", f"{asked} {words}?{said}", figure(lines.within(column, (first, last))), "side"))
+        if book == "desk":
+            hours = lambda test: lines.kept(lambda row: test(float(row["Hours"]))).count()     # noqa: E731
+            out.append(Case(f"desk {today}", f"Since {day:%B} {day.day} was a holiday, how many tickets were opened on that day?{said}", lines.within(column, (day, day)).count(), "nearest"))
+            out.append(Case(f"desk {today}", f"How many tickets took at least 10 hours?{said}", hours(lambda held: held >= 10), "none"))
+            out.append(Case(f"desk {today}", f"How many tickets took more than 10 hours?{said}", hours(lambda held: held > 10), "none"))
     return out

@@ -5,6 +5,45 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## "Since December 14" keeps December 14: a day held both ways is asked about once (2026-12-27)
+
+"How many orders came in since December 14?" was answered without the orders of December 14. Of 72 such questions 30 were
+wrong, 28 of them with no warning. The reading call asks how a question restricts a date, in bare words (from, after), and
+which period it states ("from 2026-12-14 on, that day included", "after 2026-12-14, that day not included"). For "since"
+it held the two sides a little apart, both far above none, both joined the reading, and the choice took either. No other
+wording did this: from, after, before and until were right in 71 of 72.
+
+**Decision.** Where the reading call holds a day, a month or a year the question names both kept and left out, each
+likelier than none, one call more asks which it is, over the question alone (`engine/program/closed.py` `side_record`):
+is the named one itself kept too? Its answer shares out what the two options held (`sided_fields`); where it answers
+none, the reading's own shares stand.
+
+- **The likelier side alone joins the reading** (`likelier_side`), of the relation, of the period question's options and
+  of the side of a counted period: the two answer one question, which a question means one way.
+- **A period beginning right after the named one is the same misreading with an end.** "Since February", asked on 2 March,
+  was answered over March. Where the call keeps the named one, such a period goes; a later one is another period the
+  question names ("of the orders since May, how many came in July").
+- **A way of counting days held under 0.05 is no second reading of the words** (`COUNTED_LEAST`): "since last month", the
+  calendar month at 0.92, was answered over the past month, at 0.02.
+- **A day the call settled is a time and names no line** (`decoder.line_compared_atoms`): "No. is above the No. of the line
+  where Submitted at is 2026-12-14" was listed beside the period, and is the days after it again. First written for every
+  day a period begins or ends at, this took such lines off lists the call had nothing to do with, and "since November 12
+  and before December 25", still read with both ends in, lost its warning (0.67 -> 0.74).
+- **No other question changes.** The reading call is the same, byte for byte, for every question.
+
+**Rejected.** Saying the same in the reading call's own options ("every day from it on, that day included: since,
+starting"). It read "since" right, and asked every question that writes a year anew: 73 of the first 170 fresh dev
+questions had their other answers moved by noise, one won and two or three lost, none of them about a day. A rule that
+"since" keeps its day: a word list, for one language.
+
+**Not covered.** "By December" is read as up to its end or before it, as people use it. Two bounds of different kinds in
+one question ("since November 12 and before December 25") are answered by one relation: 16 of 18 are wrong, as before.
+
+**Kept by the owner's word, not by the rule.** The keep gate reads this change not kept (`regress/sets/gates/2026-12-27-merged-gate.json`: 0 won, 0 lost,
+wrong with no warning 170 -> 171 of 1,896, the one more an answer that was wrong before and lost its warning). Shown that beside
+240 one-sided date questions of our own (196 -> 237 right, wrong with no warning 42 -> 3), the owner ordered it in
+(2026-12-27: "Include the fix"). The rule stands for every other change.
+
 ## An answer names no printed line its question does not ask for (2026-12-27)
 
 "How many orders came in today?", with one order that day, was answered 1, and read as "Submitted at falls in 2026-12-26

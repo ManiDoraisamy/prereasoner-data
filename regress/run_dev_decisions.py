@@ -1,6 +1,6 @@
-"""The dev replay: the Decisions path through the one own-data selection on the 1,757 dev questions (messy dev, the
+"""The dev replay: the Decisions path through the one own-data selection on the 1,819 dev questions (messy dev, the
 WikiTableQuestions dev sample, DataBench dev, our fresh dev set, the tabs set, 134 questions each asked with one tab
-of several open, and the dated set, 281 questions of which most say what day they are asked on; regress/eval_sets.py
+of several open, and the dated set, 343 questions of which most say what day they are asked on; regress/eval_sets.py
 loads them) and the demo gate's
 91 questions, each held to its measured reference. No frozen set is read.
 

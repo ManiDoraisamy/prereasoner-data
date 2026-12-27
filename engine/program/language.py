@@ -216,6 +216,9 @@ class Contains:
             raise ValueError(f"unknown anchor: {self.anchor}")
 
 
+PERIOD_FIRST, PERIOD_LAST = "0001-01-01", "9999-12-31"     # the calendar's own ends: where a period "up to July 10" begins, and one "from July 10 on" ends
+
+
 @dataclass(frozen=True, slots=True, order=True)
 class PeriodSpan:
     """A stretch of time: start and end are ISO days; a month of any year has only month, and the days of the week of

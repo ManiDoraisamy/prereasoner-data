@@ -385,9 +385,9 @@ In a plain replay, `n` includes attempts, `measured` excludes missing responses 
 and losses. A genuine answer marked very likely wrong still counts as `asked`. A missing call
 has no answer label. An incomplete run fails parity and cannot replace a reference.
 
-The six development sets contain 1,757 questions. Another 91 exercise the demos. The `tabs` set (134 questions,
+The six development sets contain 1,819 questions. Another 91 exercise the demos. The `tabs` set (134 questions,
 `regress/tab_cases.py`) asks each question with one tab of several open, as the Sheets sidebar does, in every run. The
-`dated` set (281, `regress/dated_cases.py`) asks questions that say what day they are asked on ("last month? Today is
+`dated` set (343, `regress/dated_cases.py`) asks questions that say what day they are asked on ("last month? Today is
 Saturday, 2026-12-26."), as a caller of the API ends them.
 Use separate processes for the following commands. Each run compares against the last committed
 reference. A changed answer, missing call and infrastructure error have different meanings.
