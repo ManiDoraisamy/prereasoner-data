@@ -2984,6 +2984,32 @@ def test_a_day_written_at_midnight_is_answered_as_the_day():
     assert answered(Agg(MAX, logged, table), (("2001-03-06",),), catalog) == (("2001-03-06 00:00:00+05:00",),)
 
 
+def test_a_day_rows_are_kept_from_names_no_line():
+    """"How many orders have come in since December 14?" over a form's responses, one order on that day, kept the orders
+    whose No. is above that day's one order, which that comparison itself leaves out: 5, marked very likely correct, for
+    6 (2026-12-26): the days after it again, once the side call had read that day in. A day whose side the side call
+    settled is a time and names no line. A day it was not asked about names its line, with a period beside it or without
+    ("more sales than on December 14"), and so does a name beside a settled day ("since December 14, who sold more than
+    Ann")."""
+    from engine.program.index import index_of
+    catalog, table, _tables = _setup([["No.", "Submitted", "Seller", "Sales"], [1.0, "2026-12-02", "Ann", 40.0], [2.0, "2026-12-14", "Ben", 25.0], [3.0, "2026-12-17", "Cy", 60.0],
+                                      [4.0, "2026-12-19", "Dee", 10.0], [5.0, "2026-12-21", "Eli", 35.0]])
+    assert index_of(table).date_columns == (1,)
+
+    def lined(value_column, value, settled, period="2026-12-14..9999-12-31", op=GT):
+        """Whether a program compares with the line the value names, where the reading holds the period and the settled day."""
+        scores = {coordinate("comparison", op): 1.0, coordinate("value", Col(table.id, value_column).name, value): 1.0, coordinate("form", "agg"): 1.0,
+                  coordinate("filter", Col(table.id, 1).name): 1.0, coordinate("filter", Col(table.id, 0).name): 0.5}
+        reading = Reading(scores | ({coordinate("period", period): 1.0} if period else {}) | ({coordinate("settled", settled): 1.0} if settled else {}))
+        return any(isinstance(c, CompareLine) for p in Decoder(catalog).enumerate(reading, k=400)[0] for c in getattr(p, "where", ()))
+
+    day = "2026-12-14"
+    for settled in (day, "2026-12", "2026"):       # the day, or the month or the year it stands in
+        assert not lined(1, day, settled) and lined(2, "ben", settled), settled
+    for settled in (None, "2026-12-17", "2026-11", "2025"):
+        assert lined(1, day, settled) and lined(1, day, settled, None), settled
+
+
 def test_lines_listed_before_or_after_the_line_a_value_names():
     """"How many movies was she in before Vampire Family?", "previous to July 6, 2004, what is the highest prize money?"
     (WikiTableQuestions nt-10892, nt-4745): the lines the sheet lists before (or after) the first data line a value
@@ -7653,7 +7679,7 @@ TESTS = [
          test_a_stated_number_is_spent_once_across_two_tables,
          test_a_ten_of_two_digits_over_a_column_of_years_is_that_decade,
          test_a_year_the_column_does_not_hold_keeps_no_line,
-         test_the_earliest_and_latest_day_of_a_date_column_are_figures, test_the_days_between_a_date_columns_ends, test_a_date_columns_different_years_and_months_are_counted, test_a_date_columns_lines_in_its_latest_year_or_month, test_the_pairs_two_columns_make_are_counted_ranked_and_broken_down, test_a_percentile_of_a_number_column, test_the_correlation_of_two_number_columns, test_no_form_of_the_kinds_list_stands_on_an_earlier_list, test_a_share_of_lines_counts_both_sides, test_a_date_key_breaks_down_by_its_month, test_a_period_of_whole_years_tests_a_column_of_year_numbers, test_a_number_compares_with_the_line_a_value_names, test_lines_listed_before_or_after_the_line_a_value_names, test_a_rank_of_two_conditions_takes_no_line_before_or_after, test_the_decoder_breaks_down_only_when_the_reading_names_a_breakdown, test_times_read_as_numbers_in_the_sheet_and_the_question, test_a_number_compared_with_times_is_offered_in_their_seconds, test_an_ordinal_is_not_a_stated_number, test_zeros_alone_in_a_question_state_no_amount, test_words_alone_read_a_question, test_verifier_shape_and_type_evidence, test_printed_total_ties_only_under_its_exact_conditions, test_verifier_runs_the_top_programs_and_never_raises, test_a_code_python_reads_as_infinite_is_text_to_the_verifier, test_read_as_in_the_sheets_own_words,
+         test_the_earliest_and_latest_day_of_a_date_column_are_figures, test_the_days_between_a_date_columns_ends, test_a_date_columns_different_years_and_months_are_counted, test_a_date_columns_lines_in_its_latest_year_or_month, test_the_pairs_two_columns_make_are_counted_ranked_and_broken_down, test_a_percentile_of_a_number_column, test_the_correlation_of_two_number_columns, test_no_form_of_the_kinds_list_stands_on_an_earlier_list, test_a_share_of_lines_counts_both_sides, test_a_date_key_breaks_down_by_its_month, test_a_period_of_whole_years_tests_a_column_of_year_numbers, test_a_number_compares_with_the_line_a_value_names, test_a_day_rows_are_kept_from_names_no_line, test_lines_listed_before_or_after_the_line_a_value_names, test_a_rank_of_two_conditions_takes_no_line_before_or_after, test_the_decoder_breaks_down_only_when_the_reading_names_a_breakdown, test_times_read_as_numbers_in_the_sheet_and_the_question, test_a_number_compared_with_times_is_offered_in_their_seconds, test_an_ordinal_is_not_a_stated_number, test_zeros_alone_in_a_question_state_no_amount, test_words_alone_read_a_question, test_verifier_shape_and_type_evidence, test_printed_total_ties_only_under_its_exact_conditions, test_verifier_runs_the_top_programs_and_never_raises, test_a_code_python_reads_as_infinite_is_text_to_the_verifier, test_read_as_in_the_sheets_own_words,
     test_cells_are_the_exact_addresses_used, test_formula_a_user_can_check, test_explain_carries_the_named_contributions,
     test_a_conditions_number_is_one_exact_decimal_and_a_percent_as_the_sheet_writes_it,
     test_groups_kept_by_a_figure_of_their_own_are_counted_and_listed, test_whether_any_or_no_group_is_kept_by_a_figure_of_its_own,

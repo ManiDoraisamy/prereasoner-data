@@ -216,6 +216,7 @@ TIE_UP, TIE_DOWN = "up", "down"
 TIES = (TIE_UP, TIE_DOWN)
 MANY_NAMED = "many"
 SLOT_BANDS = "bands"       # the ranges a question states for a number column's groups, by their edges: bands:0|18|30|50|+
+SLOT_SETTLED = "settled"   # the day, month or year the side call settled the side of (closed.side_record), a time and no line: settled:2026-12-14
 SLOT_BOUNDS = "bounds"     # how many of its stated numbers a question compares: bounds:each is two or more, each with its own figure
 EACH_BOUND = "each"
 # What the kinds call reads of the question alone (closed.kinds_record): each joins the reading only where the API
@@ -271,7 +272,7 @@ KIND_SLOTS |= frozenset({SLOT_HOUR_FROM, SLOT_HOUR_BEFORE})
 SLOTS = (SLOT_FORM, SLOT_AGGREGATE, SLOT_DIRECTION, SLOT_SIZE, SLOT_ENTITY, SLOT_COMPARISON, SLOT_ROW_OP, SLOT_CALC_OP, SLOT_CALC_LEFT, SLOT_ANSWER_TYPE, SLOT_TABLE, SLOT_MEASURE, SLOT_KEY, SLOT_SHOWN, SLOT_FILTER, SLOT_VALUE,
          SLOT_CONTAINS, SLOT_LINE, SLOT_SECTION, SLOT_PERIOD, SLOT_NUMBER, SLOT_BLANK, SLOT_PEERS, SLOT_LISTING, SLOT_CONDITIONS, SLOT_QUANTIFIER, SLOT_NEIGHBOUR, SLOT_SAID, SLOT_ORDER,
          SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED, SLOT_TIE, SLOT_BANDS, SLOT_BOUNDS, SLOT_GROUPS, SLOT_PLACE, SLOT_GRAIN, SLOT_EITHER, SLOT_LENGTH, SLOT_OWN, SLOT_PER, SLOT_CHANGE,
-         SLOT_PAIRS, SLOT_EXTENT, SLOT_PERCENTILE, SLOT_RELATION)
+         SLOT_PAIRS, SLOT_EXTENT, SLOT_PERCENTILE, SLOT_RELATION, SLOT_SETTLED)
 SLOTS = (*SLOTS, SLOT_TAKEN)
 SLOTS = (*SLOTS, SLOT_PRODUCT)
 SLOTS += (SLOT_HOUR_FROM, SLOT_HOUR_BEFORE)

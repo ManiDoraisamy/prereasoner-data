@@ -10,7 +10,9 @@
   answer    on the request's tables (store.py, on the request's database): the stock reading (stock.py) -> the reading
             record (closed.py) -> one decide call, and a second over the value sets when the value question has an answer; beside them the said call over the question's own words and the order call over
             the question alone (whether it takes the first or the last lines of a table), and the holds call when the reading
-            proposes that a column's cells hold some of the question's words (which of them the question keeps rows by) ->
+            proposes that a column's cells hold some of the question's words (which of them the question keeps rows by);
+            after it the side call where it holds a day the question names both kept and left out (whether "since
+            December 14" keeps December 14) ->
             the fused reading -> the typed k-best decoder, top DECODE_K,
             every program verified on the request's tables -> the candidate order of the engine's prior chooser -> the
             candidates that returned rows -> the choice record -> one decide call -> the per-answer decision
@@ -28,14 +30,14 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
 
-from engine.llm import decide
+from engine.llm import Decision, decide
 from engine.named.chooser import PRIOR, score_candidates
 from engine.named.names import NONE
 from engine.named.units import Target
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
 from engine.program.closed import (ANSWERED, ERRED, WARNED, AnswerChoice, AskedOn, asked_on, asked_on_record, answer_key, choice_record, choose_answer, convert_choice, convert_record, group_records, group_values,
                                    fused_reading, holds_record, kinds_record, order_record, reading_record, said_record, scale_record, table_scales, tie_record, weekday_record, part_record, compared_record, COMPARED,
-                                   value_set_question, without_other_years)
+                                   side_record, sided_fields, value_set_question, without_other_years)
 from engine.program.dates import typed_dates
 from engine.program.decoder import Decoded, Decoder
 from engine.program.execute import arranged
@@ -403,17 +405,24 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
     part_state, part_questions, part_spans = part_record(question)
 
     def read(asked_record):
-        """The reading call and its value-set call over one record."""
+        """The reading call over one record and, beside each other, its side call and its value-set call; the reading's
+        answers are those the side call settled."""
         reading = decide(asked_record.state, asked_record.questions)
+        side_state, side_questions, sides = side_record(question, asked_record, reading.fields)
+        side_call = beside_call(beside, side_state, side_questions)
         set_question, set_names = value_set_question(asked_record, reading.fields)
-        return reading, set_names, decide(asked_record.state, {"value_set": set_question}) if set_question else None
+        sets = decide(asked_record.state, {"value_set": set_question}) if set_question else None
+        if side_call is not None:
+            side = side_call.result()
+            reading = Decision(sided_fields(reading.fields, sides, side.fields), reading.tokens + side.tokens)
+        return reading, set_names, sets
 
     kinds_state, kinds_questions = kinds_record(question, catalog)
 
     def beside_call(pool, state, questions):
         return pool.submit(contextvars.copy_context().run, decide, state, questions) if questions else None
 
-    with span("decisions_read"), ThreadPoolExecutor(max_workers=10) as beside:
+    with span("decisions_read"), ThreadPoolExecutor(max_workers=12) as beside:
         # the said, order, tie, holds, weekday, part, compared and kinds calls read the question alone, so they run beside the reading call and the value-set call
         kinds_call = beside_call(beside, kinds_state, kinds_questions)
         part_call = beside_call(beside, part_state, part_questions)

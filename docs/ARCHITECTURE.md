@@ -528,7 +528,10 @@ Only the retry (step 8 below) runs a query a model wrote.
    large it is ("by what percentage did the number of clerks decline": a cell, a total or a difference the sheet
    writes below zero is stated by its size, `Show.magnitude` beside `Agg.magnitude` and `Calc.magnitude`: where the
    reading holds it, every program of one number is stated so in place of the figure as written, `_by_its_size`), and whether it asks how many times one figure is another (one over the other):
-   what the reading call's questions do not offer). The shown and key questions offer a table's section among its columns where its lines
+   what the reading call's questions do not offer). Where the reading call holds a day, a month or a year the question
+   names both kept and left out, each likelier than none ("since December 14": from it on, or after it), one call more,
+   over the question alone, asks which of the two it means (`closed.side_record`), and its answer shares out what the two
+   held (`sided_fields`); no other question makes this call. The shown and key questions offer a table's section among its columns where its lines
    stand under sections, and the fused reading names the peer sets the measure answer's columns stand for (the
    columns a row total adds up; three or more listed one by one; two or more that one cell of their header paths
    tells apart, "women" and "men" under one age group, `TableIndex.header_sets`: a rank across them answers with that

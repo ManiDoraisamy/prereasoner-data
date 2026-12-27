@@ -9,6 +9,46 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## "Since December 14" keeps December 14: 62 questions fixed before the change was measured, 51 -> 62 right; 178 more on one-sided dates, 145 -> 175; none lost, and no other development answer moves; the keep gate 0 won, 0 lost, unwarned wrong 170 -> 171 of 1,896: not kept by the rule, kept by the owner's word (2026-12-27)
+
+The change is one closed call beside the second round of calls, for a question whose reading holds a day, a month or a
+year both kept and left out (`engine/program/closed.py` `side_record`; DECISIONS.md, 2026-12-27). This entry's commit
+against 76b4516e, first answers through the one selection. Every key is computed from the sheet's rows, none from the
+engine.
+
+| Questions | Before | After | Won / lost |
+|---|---|---|---|
+| Seven wordings of a side over a day and a month, four workbooks, two days to ask on (62; now in `dated`), right | 51 | 62 | 11 / 0 |
+| the same, wrong with no warning | 11 | 0 | |
+| One-sided dates over eight workbooks, made while the change was (178), right | 145 | 175 | 30 / 0 |
+| the same, wrong with no warning | 31 | 3 | |
+| The held-out questions of 2026-12-26 (120), right | 113 | 113 | 0 / 0 |
+| `dated` as it stood (281), right | 277 | 277 | 0 / 0 |
+
+- **By wording, the 178:** since 42 -> 72 of 72; from 20 of 20, before 16 of 16, until 16 of 16, a year column 10 of 10,
+  a number ("at least 10") 16 of 16, after 19 of 20 and by 6 of 8, as before. Half of them were read in totals only.
+- **By wording, the 62:** since 5 -> 16 of 16; every other wording was right and stays so.
+- **Every other question:** 5 of the 1,848 development and demo questions make the one call more, and the dated questions
+  whose lists held both sides list one. No answer moves outside `dated`, and none is lost in it.
+- **Time:** the call runs beside those of the second round and adds no round of its own, except where a question makes
+  none of those.
+- **Tried and not kept:** the same words put into the reading call's own options. They asked 444 of the 1,848 questions
+  anew; over the first 170 fresh dev questions 73 answers' probabilities moved, one won and two or three lost.
+- **Still wrong:** two bounds of different kinds in one question ("since November 12 and before December 25"), 16 of 18 before and after, 3 of them with no warning;
+  "by December" where it means up to its end.
+- **The keep gate reads it not kept** (`regress/sets/gates/2026-12-27-merged-gate.json`, against plain-gate, 76b4516e's engine): 0 won, 0 lost; wtq-fresh3
+  802 = 802 of 1,000, databench-unread 250 = 250 of 368, hitab-judge 243 = 243 of 296, the judge half 219 = 219 of 296
+  and as served, after the retry, 237 = 237; wrong with no warning 170 -> 171 of 1,896, the one more on wtq-fresh3 (84 -> 85). In totals,
+  one of the gate's questions changes: its answer, wrong before, is the same, and is served without the warning it had. The question
+  was not read.
+- **Kept by the owner's word.** Shown that beside the one-sided date questions above (240 in all: 196 -> 237 right, wrong with no
+  warning 42 -> 3), the owner ordered it in (2026-12-27: "Include the fix"); the record names the words, and its verdict stays the rule's.
+- **Two forms before this one, both not kept on the same count** (`2026-12-27-since-gate.json`, `2026-12-27-settled-gate.json`, against
+  dates-gate). The first took the line a day names out of the list wherever a period begins or ends at that day, asked about or not, and
+  on our own two-bound questions two wrong answers lost their warning (0.67 -> 0.74, 0.35 -> 0.71). The second, this one before it was
+  put on 76b4516e, does so only for a day the side call settled, and both have their warning back. On the questions we may read, it raises
+  the mark of none of the 35 answers wrong before and after, and lowers 3, so there is no evidence to make a third form from.
+
 ## An answer names no printed line its question does not ask for: 18 of 1,848 development and demo readings are shorter, no answer, call or mark moves; the keep gate 0 won, 0 lost, unwarned wrong 170 = 170 of 1,896; kept, no accuracy gain claimed (2026-12-27)
 
 "How many orders came in today?" was answered right and read as "Submitted at falls in 2026-12-26 and on the line 'b10 ...'".

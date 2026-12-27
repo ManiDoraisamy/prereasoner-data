@@ -11,6 +11,7 @@ import hashlib
 import time
 import json
 import math
+import re
 import sys
 
 import numpy as np
@@ -559,6 +560,83 @@ def test_a_date_without_a_year_is_one_near_the_day_the_question_is_asked_on() ->
     assert any("Submitted is \"2024-03-19\"" in line for line in said.listed_read_as) and "before 2024-03-19, that day not included" in asked["stated_period"], said.listed_read_as[:4]
 
 
+def test_a_day_held_both_kept_and_left_out_is_asked_about() -> None:
+    """"How many people have joined since 2023-10-18?" left that day out, marked very likely correct, as "since December
+    17" did: 30 of 72 such questions were wrong, and no other wording (2026-12-26). The reading call read since as "after"
+    a little more often than as "from", and where both joined the reading the choice took the days after. A day held
+    both ways is asked about by itself, "in" or "out" decides, and one of the two is read. Where the call holds it one
+    way nothing more is asked, and the reading call's body is the same either way."""
+    def spans(question, side=None, **favoured):
+        more = {f"side_{at}": words for at, words in enumerate(side.split())} if side else {}
+        said, bodies = _dated(question, day=0.97 if "Today is" in question else 0.0, **favoured, **more)
+        asked = [body for body in bodies if any(name.startswith("side_") for name in body["questions"])]
+        reading_calls = [body for body in bodies if "stated_period" in body["questions"]]
+        return {span for line in said.listed_read_as for span in re.findall(r"Submitted falls in (\S+)", line)}, asked, reading_calls
+
+    in_digits, first, last = "How many orders came in since 2024-03-12?", "0001-01-01", "9999-12-31"
+    kept, left, silent = "from 2024-03-12 on, that day included", "after 2024-03-12, that day not included", {"no such period": 0.01}
+    from_it, past_it = f"2024-03-12..{last}", f"2024-03-13..{last}"
+    silent_before = {"before 2024-03-12": 0.001, "up to 2024-03-12": 0.001} | silent
+    both = {kept: 0.35, left: 0.6} | silent_before
+    read, asked, calls = spans(in_digits, "yes", stated_period=both)
+    assert from_it in read and past_it not in read, read
+    assert [json.loads(body["input"][len("STATE:\n"):]) for body in asked] == [{"question": in_digits}] and list(asked[0]["questions"]) == ["side_0"], asked
+    assert "Since 2024-03-12, from 2024-03-12 on" in asked[0]["questions"]["side_0"]["instructions"], asked
+    read, _asked, _calls = spans(in_digits, "no", stated_period=both)
+    assert past_it in read and from_it not in read, read
+    read, asked, _calls = spans(in_digits, stated_period=both)
+    assert past_it in read and from_it not in read and len(asked) == 1, "where the side call holds neither, the reading's own likelier side"
+    read, asked, alone = spans(in_digits, "no", stated_period={kept: 0.95, left: 0.005} | silent_before)
+    assert from_it in read and past_it not in read and not asked and alone == calls, "held one way, nothing more is asked"
+    # each of two days is asked about by itself
+    read, asked, _calls = spans("How many orders came in after 2024-02-11 and before 2024-03-18?", "no yes",
+                                stated_period={f"{side} {day}": p for day, held in (("2024-02-11", 0.12), ("2024-03-18", 0.35)) for side, p in (("before", held), ("up to", held + 0.02), ("from", 0.001), ("after", 0.001))} | silent)
+    assert len(asked) == 1 and list(asked[0]["questions"]) == ["side_0", "side_1"], asked
+    assert f"{first}..2024-02-10" in read and f"{first}..2024-03-18" in read and not read & {f"{first}..2024-02-11", f"{first}..2024-03-17"}, read
+
+    # a day or a month written as a word: the relation's two options, by the day it is about
+    in_words, none = " Today is Tuesday, 2024-03-19.", "no date is restricted that way"
+    for one, other, side, want in (("after", "from", "yes", from_it), ("from", "after", "no", past_it), ("before", "until", "yes", f"{first}..2024-03-12"), ("until", "before", "no", f"{first}..2024-03-11")):
+        read, asked, _calls = spans(f"How many orders came in {one} March 12?" + in_words, side, written_day="2024-03-12", date_relation={one: 0.6, other: 0.3, none: 0.01})
+        assert want in read and len(asked) == 1, (one, other, side, read)
+    # "since February", asked in March: March so far begins where the days after February do, and is that misreading with
+    # an end; a month further on is another one the question names
+    february = {"2024-02": 0.4, "2024-03 up to today": 0.35, "2024-03:": 0.1} | silent
+    relation = {"after": 0.7, "from": 0.2, none: 0.01}
+    read, _asked, _calls = spans("How many orders have come in since February?" + in_words, "yes", stated_period=february, date_relation=relation)
+    assert f"2024-02-01..{last}" in read and not read & {"2024-03-01..2024-03-19", "2024-03", f"2024-03-01..{last}"}, read
+    read, _asked, _calls = spans("How many orders have come in after February?" + in_words, "no", stated_period=february, date_relation=relation)
+    assert f"2024-03-01..{last}" in read and "2024-03-01..2024-03-19" in read and f"2024-02-01..{last}" not in read, read
+    read, _asked, _calls = spans("Of the orders since January, how many came in in March?" + in_words, "yes", stated_period={"2024-01": 0.5, "2024-03:": 0.4} | silent, date_relation=relation)
+    assert "2024-03" in read, read
+
+
+def test_the_side_calls_answer_shares_out_what_the_two_options_held() -> None:
+    from engine.program.closed import SETTLED, side_record, sided_fields
+    pairs = {"side_0": ("date_relation", "from", "after", "2024-03-12", ("o01",))}
+    fields = {"date_relation": {"from": 0.2, "after": 0.7, "on": 0.06, NONE: 0.04}, "stated_period": {"o00": 0.5, "o01": 0.3, NONE: 0.2}}
+    held = sided_fields(fields, pairs, {"side_0": {"in": 0.9, "out": 0.1, NONE: 0.0}})
+    assert {option: round(p, 6) for option, p in held["date_relation"].items()} == {"from": 0.81, "after": 0.09, "on": 0.06, NONE: 0.04}, held
+    assert held["stated_period"] == {"o00": 0.5, "o01": 0.0, NONE: 0.2} and fields["stated_period"]["o01"] == 0.3, "the reading call's own answers are not written over"
+    assert held[SETTLED] == {"2024-03-12": 0.9} and SETTLED not in fields, "the day it settled, which names no line (decoder.line_compared_atoms)"
+    held = sided_fields(fields, pairs, {"side_0": {"in": 0.1, "out": 0.9, NONE: 0.0}})
+    assert held["date_relation"]["after"] > 0.8 > 0.1 > held["date_relation"]["from"] and held["stated_period"] == fields["stated_period"], held
+    assert sided_fields(fields, pairs, {"side_0": {"in": 0.0, "out": 0.0, NONE: 1.0}}) == fields and sided_fields(fields, {}, {}) == fields
+    # nothing to ask: no relation is asked, none is likeliest, or no day or month is named
+    record = ReadingRecord({}, {}, {}, {}, {}, {"d000": "2024-03-12"}, {}, False, ())
+    named, unsure = {"written_day": {"d000": 0.9, NONE: 0.1}}, {"from": 0.2, "after": 0.3, NONE: 0.1}
+    asked = {**named, "date_relation": unsure}
+    pairs = side_record("since March 12", record, asked)[2]
+    assert pairs == {"side_0": ("date_relation", "from", "after", "2024-03-12", ())}
+    # the relation asked and the period question not (a day written as a word over a workbook that offers no period): there
+    # is no period beside the named day to take out, and it raised a KeyError
+    held = sided_fields(asked, pairs, {"side_0": {"in": 0.9, "out": 0.1, NONE: 0.0}})
+    assert "stated_period" not in held and held["date_relation"]["from"] > 0.4 > held["date_relation"]["after"] and held[SETTLED] == {"2024-03-12": 0.9}, held
+    for fields in (named, {**named, "date_relation": {"from": 0.2, "after": 0.3, NONE: 0.5}}, {"written_day": {"d000": 0.1, NONE: 0.9}, "date_relation": unsure},
+                   {**named, "date_relation": {"on": 0.5, "from": 0.2, "after": 0.2, NONE: 0.1}}):
+        assert side_record("since March 12", record, fields) == ({}, {}, {}), fields
+
+
 def test_a_day_without_a_year_is_no_cell_of_another_year() -> None:
     """"How many pick-ups on 20 Nov? Today is Wednesday, 2026-12-23." read the cells "2025-11-20" and "2026-11-20" both as
     what it names and counted two years, marked likely correct (2026-12-26). The day a question names without its year is
@@ -644,6 +722,12 @@ def test_a_period_counted_from_a_day_is_the_calendars() -> None:
     by_name = "a month or a quarter by its own name"
     # both sides the API holds are read ("the bookings starting next month"), and one near none is not
     assert read({"next month": 0.95}, counted_side={"from": 0.53, "on": 0.42, "after": 0.005, NONE: 0.02})[0] == ["2027-01", "2027-01-01..9999-12-31"]
+    # with the month or without it is one side of it, the likelier; and a way held under COUNTED_LEAST is no reading ("since
+    # last month", 0.92, was answered over the past month, 0.02, and then over the days after the month, 2026-12-26)
+    since_last = {"counted_side": {"from": 0.97, "after": 0.02, NONE: 0.005}, "counted_many": {"n1": 0.75, NONE: 0.2}}
+    assert read({"last month": 0.92, "a number of months up to today": 0.03}, **since_last)[0] == ["2026-11-01..9999-12-31"]
+    assert read({"last month": 0.92}, counted_side={"from": 0.02, "after": 0.97, NONE: 0.005})[0] == ["2026-12-01..9999-12-31"]
+    assert read({"last month": 0.5, "this month": 0.45})[0] == ["2026-11", "2026-12"], "two months the question names are both read"
     # a unit alone is one of it ("in the past week"); a number of days is none without its number ("in recent days" was today)
     assert read({"a number of weeks up to today": 0.95})[0] == ["2026-12-17..2026-12-23"] and read({"a number of days up to today": 0.95})[0] == []
     # a month called by its name is none of the periods counted ("last June" asked in June was May), and the nearest of its name can be meant
@@ -3081,7 +3165,7 @@ def test_the_dev_replay_runs_from_a_clean_clone() -> None:
     the source datasets and text vectors."""
     from regress import eval_sets
     from regress.run_dev_decisions import SETS, reference
-    sizes = {"messy": 120, "wtq": 300, "databench": 300, "freshdev": 622, "tabs": 134, "dated": 281, "demo": 91}
+    sizes = {"messy": 120, "wtq": 300, "databench": 300, "freshdev": 622, "tabs": 134, "dated": 343, "demo": 91}
     store = eval_sets.CallStore()
     for name in SETS:
         held = reference(name)
@@ -3548,6 +3632,8 @@ TESTS = [
     test_a_date_without_a_year_is_one_near_the_day_the_question_is_asked_on,
     test_a_day_without_a_year_is_no_cell_of_another_year,
     test_a_question_that_writes_no_day_is_asked_as_before,
+    test_a_day_held_both_kept_and_left_out_is_asked_about,
+    test_the_side_calls_answer_shares_out_what_the_two_options_held,
     test_a_period_counted_from_a_day_is_the_calendars,
     test_a_question_that_says_its_day_is_answered_from_the_dates_it_counts_from_it,
     test_the_dated_set_holds_an_answer_to_the_period_asked,
