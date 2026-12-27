@@ -224,6 +224,27 @@ The suites on the tree of this paragraph's commit: `tests.test_answer` 107, `tes
 `tests.run_all`. Not run: what the paragraph above lists; the keep gate on these files is owed before a landing (its
 record of 2026-12-26 is of the files of 42f90cfe).
 
+**And once more** (8fedb6f4: this branch with main's 0bf544d0, the entry at the top: a day the reading holds both
+kept and left out is asked about once). One conflict, the names `engine/program/closed.py` exports, both sides' kept;
+`engine/program/answer.py` merged by itself. The dev replay of 8fedb6f4 from recorded calls (tag `m7`), nothing sent,
+nothing missing on any set, 1,910 questions with the dated set's 62 new ones:
+
+- Against main's references (0bf544d0): no pick, level or read-as line differs on any question. The differences are
+  this branch's own, as before, on 138 questions of six sets (WikiTableQuestions 9, DataBench 39, messy 6, fresh dev
+  36, tabs 7, and the dated set's 41, all among its first 281): the grades the one answer reader gives listed
+  answers, three first answers it grades right, ten marks that differ after their second decimal. The demo set is at
+  parity.
+- Against the last replay: outside the dated set two questions' lists differ, one of WikiTableQuestions and one of
+  the demo set, with no pick, level or label moved, and three questions make one call more. The dated set's own
+  moves are main's.
+- The before and after on dev's 1,342 is unchanged (first answer right 1,176 -> 1,179, served with no warning 1,171 =
+  1,171, of them wrong 47 -> 44, right but warned of or retried 52 = 52), and the refit rule owes nothing on any of
+  the seven sets.
+
+The suites on this tree: `tests.test_answer` 109, `tests.test_program` 219, `tests.test_sql_ast` 102,
+`tests.test_keep_gate` 37, `tests.test_mark` 10, `tests.test_dev_runner` 22, and the hermetic `tests.run_all`. The
+keep gate on these files is owed before a landing, as above.
+
 **Two of the review's commands did not run as written.** `keys_against_tables.py` and `mark_fit_outside_dev.py`
 (`regress/sets/reviews/2026-12-26/scripts`, the entry below) stopped at "No module named 'regress'" unless PYTHONPATH
 was set, which their README and that entry did not say. Each now names the repository's root before its first import
