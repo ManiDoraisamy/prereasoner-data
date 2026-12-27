@@ -61,7 +61,7 @@ def validate_analysis_spec(value: object) -> dict[str, Any] | None:
     if unknown:
         raise AnalysisError(f"analysis contains unsupported fields: {', '.join(sorted(unknown))}")
     action = value.get("action")
-    if action not in ANALYSIS_ACTIONS:
+    if not isinstance(action, str) or action not in ANALYSIS_ACTIONS:
         raise AnalysisError("analysis action must be create, modify, or inspect")
     raw_slug = value.get("slug")
     if not isinstance(raw_slug, str) or not raw_slug.strip():

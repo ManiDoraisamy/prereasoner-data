@@ -449,8 +449,15 @@ class Decoder:
             frames = [_Frame(frame.base, frame.slots, lambda options, b=frame.build: _by_its_size(b(options), self.indexes)) for frame in frames]
         return _best(frames, k, self.policy, lambda program: _without_held_places(program, self.indexes), kinds)
 
+    def without_unasked_lines(self, program: Program, unasked: Callable[[str], bool]) -> Program:
+        """The program without each printed line its other conditions keep alone already (_without_held_places) and the
+        question does not ask for: ``unasked`` says it of the line's coordinate. What it keeps, and so its answer, is
+        the same."""
+        plain = _without_held_places(program, self.indexes, lambda condition: isinstance(condition, OnLine) and all(map(unasked, condition_coordinates(condition))))
+        return plain if is_sound(plain, own_length=True) else program
 
-def _without_held_places(program: Program, indexes: Mapping[str, TableIndex]) -> Program:
+
+def _without_held_places(program: Program, indexes: Mapping[str, TableIndex], only: Callable[[Condition], bool] | None = None) -> Program:
     """The program without the sections and lines its other conditions hold already: a section or a line that keeps
     every line a program's other conditions keep says nothing they do not ("on the line hunting and fishing and under
     license taxes" keeps the line "on the line hunting and fishing" keeps; "Data_item is Milk production and on the line
@@ -459,14 +466,16 @@ def _without_held_places(program: Program, indexes: Mapping[str, TableIndex]) ->
     twenty-five readings of the Census Bureau's state tax collections and the right one fell out (fresh dev FD-0107,
     2026-11-29), and a line beside the values that name it held the place a year's condition needed (FD-0430,
     2026-12-01). Both are still built, so the reading's own count of conditions scores each as it stands (a year's
-    panel and its period, "under Year 2023 and the period falls in 2023", is the higher of its pair)."""
+    panel and its period, "under Year 2023 and the period falls in 2023", is the higher of its pair). ``only``: such
+    places alone (Decoder.without_unasked_lines)."""
     try:
         if isinstance(program, Stated):
-            return replace(program, figure=_without_held_places(program.figure, indexes))
+            return replace(program, figure=_without_held_places(program.figure, indexes, only))
         if isinstance(program, Calc):
-            return replace(program, left=_without_held_places(program.left, indexes), right=_without_held_places(program.right, indexes))
+            return replace(program, left=_without_held_places(program.left, indexes, only), right=_without_held_places(program.right, indexes, only))
         if isinstance(program, Check):
-            return replace(program, left=_without_held_places(program.left, indexes), right=None if program.right is None else _without_held_places(program.right, indexes))
+            return replace(program, left=_without_held_places(program.left, indexes, only),
+                           right=None if program.right is None else _without_held_places(program.right, indexes, only))
         where = program.where
         if len(where) < 2 or not any(isinstance(condition, (InSection, OnLine)) for condition in where):
             return program
@@ -474,7 +483,7 @@ def _without_held_places(program: Program, indexes: Mapping[str, TableIndex]) ->
         masks = {condition: index.mask(condition) for condition in where}
         kept = list(where)
         for condition in where:
-            if not isinstance(condition, (InSection, OnLine)) or len(kept) < 2:
+            if not isinstance(condition, (InSection, OnLine)) or len(kept) < 2 or (only is not None and not only(condition)):
                 continue
             others = -1
             for other in kept:

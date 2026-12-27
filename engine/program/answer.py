@@ -26,10 +26,11 @@ from __future__ import annotations
 import contextvars
 import json
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from engine.llm import decide
 from engine.named.chooser import PRIOR, score_candidates
+from engine.named.names import NONE
 from engine.named.units import Target
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
 from engine.program.closed import (ANSWERED, ERRED, WARNED, AnswerChoice, AskedOn, asked_on, asked_on_record, answer_key, choice_record, choose_answer, convert_choice, convert_record, group_records, group_values,
@@ -40,11 +41,12 @@ from engine.program.decoder import Decoded, Decoder
 from engine.program.execute import arranged
 from engine.program.index import stated_probability
 from engine.program.language import Program, coordinates
+from engine.program.names import SLOT_LINE
 from engine.program.output import in_header_words, read_as
 from engine.program.scoring import DEFAULT_WEIGHTS, read_names
 from engine.program.stock import question_phrases, stock_reader, workbook_targets
 from engine.program.store import RequestTables
-from engine.program.verifier import verify
+from engine.program.verifier import verify, verify_one
 from engine.program.words import restated, without_day
 from engine.request_timing import count, span
 from engine.sheet import compile_workbook
@@ -89,7 +91,8 @@ class Answer:
     answer's first listing (None when nothing ran) and runner_up the next answer's; probabilities is the choice's answer
     (None when nothing ran); tokens are the input tokens the calls billed. The listed_* fields, pick and probabilities
     are of the list the answer was chosen from, which ``listing`` names (STOCK, LATE or KINDS); ``decided`` holds every
-    list the choice was asked on, the stock list first, each with its decision (Decided)."""
+    list the choice was asked on, the stock list first, each with its decision (Decided). The pick stands on its list
+    as it is served, without a printed line the question does not ask for (_as_asked)."""
     kind: str
     program: Program | None
     rows: tuple[tuple, ...]
@@ -301,6 +304,25 @@ def _listing(question: str, prepared: Prepared, tables: RequestTables, fused, in
     return _Listing(listed, lines, answers, state, questions, decoded)
 
 
+def _as_asked(chosen, prepared: Prepared, tables: RequestTables, record, fields) -> Program:
+    """The chosen candidate's program as it is served: without a printed line that its other conditions keep alone
+    already and that the reading call holds no likelier than no line. "How many orders came in today?", one order that
+    day, was read as "Submitted at falls in 2026-12-26 and on the line 'b10 2026-12-26 requested jonas berg ...'". The
+    line question offers every line of a short sheet, and its answer is read against an even share of the options
+    (closed.api_scores): of 57, a line at 0.028 joined the reading though none stood at 0.967 (2026-12-26). It is left
+    out here, after the choice, so no list, call, answer or mark changes; the shorter program is run, and served only
+    where it returns the same rows."""
+    program = chosen.verified.scored.program
+    held, options = fields.get(SLOT_LINE) or {}, {name: option for option, name in (record.options.get(SLOT_LINE) or {}).items()}
+    if NONE not in held:
+        return program
+    plain = prepared.decoder.without_unasked_lines(program, lambda name: name in options and held.get(options[name], 0.0) <= held[NONE])
+    if plain == program:
+        return program
+    again = verify_one(replace(chosen.verified.scored, program=plain), tables, None).result
+    return plain if again is not None and again.rows == chosen.verified.result.rows else program
+
+
 def _asked_on(question: str, catalog: Catalog, reader) -> tuple[AskedOn | None, int]:
     """The day a question says it is asked on, with the periods it counts from that day (closed.asked_on), and the
     tokens of its call: one closed call before the reading, for a question that writes a day in digits alone. The
@@ -467,9 +489,17 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
     if ask_kinds:
         lists.append((KINDS, kinded, kinds_probabilities, late_reading.fields))
     decided = _decided(lists, {LATE: (stock,), KINDS: (stock, late)}, catalog)
-    held = decided[serving(decided)]
+    at = serving(decided)
+    held = decided[at]
     decision = held.choice
-    program = held.programs[decision.pick] if decision.pick is not None else None
+    program = None
+    if decision.pick is not None:
+        served, served_fields = lists[at][1], lists[at][3]
+        program = _as_asked(served.listed[decision.pick], prepared, tables, record if at == 0 else late_record, served_fields)
+        if program != held.programs[decision.pick]:     # the pick stands on its list as it is served
+            held = replace(held, programs=(*held.programs[:decision.pick], program, *held.programs[decision.pick + 1:]),
+                           lines=(*held.lines[:decision.pick], read_as(program, catalog), *held.lines[decision.pick + 1:]))
+            decided = (*decided[:at], held, *decided[at + 1:])
     uncertain: tuple[str, ...] = ()
     if decision.kind == WARNED and decision.runner_up is not None:
         # a warned answer is the stock list's: its coordinates as the stock reading scores them (no kind's among them)

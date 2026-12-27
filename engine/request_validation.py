@@ -212,7 +212,7 @@ def _import_titles(titles, columns):
             raise RequestValidationError("table import titles are invalid")
         cells = line[1]
         if (not isinstance(cells, list) or not 1 <= len(cells) <= MAX_IMPORT_TITLE_CELLS
-                or any(not isinstance(cell, list) or len(cell) != 2 or cell[0] not in columns
+                or any(not isinstance(cell, list) or len(cell) != 2 or not isinstance(cell[0], str) or cell[0] not in columns
                        or not isinstance(cell[1], str) or not 1 <= len(cell[1]) <= MAX_IMPORT_TITLE_CHARS for cell in cells)
                 or len({cell[0] for cell in cells}) != len(cells)):
             raise RequestValidationError("table import titles are invalid")
@@ -229,7 +229,7 @@ _EXECUTION_USE = {
 }
 
 
-@dataclass(frozen=True)
+@dataclass(eq=False)            # not frozen: a generator's ``with`` sets the traceback of what passes through it
 class RequestValidationError(ValueError):
     message: str
     status_code: int = 400
@@ -300,6 +300,33 @@ def _optional_id(req: dict, name: str, *, conversation: bool = False) -> str | N
     if not pattern.fullmatch(value):
         raise RequestValidationError(f"{name} is invalid")
     return value
+
+
+def validate_id(req: dict) -> str:
+    """The ``id`` a request names, "" where it names none. Text that is no conversation of the caller's is the store's to
+    refuse (NotOwned, 404). A number, true, a list or an object raised TypeError in the store's check of the id's form:
+    a request to save a chat and one to delete a chat answered 500 (2026-12-26)."""
+    value = req.get("id")
+    if value is None:
+        return ""
+    if not isinstance(value, str):
+        raise RequestValidationError("id must be text")
+    return value
+
+
+def stored_json(value, what: str) -> tuple[str, int]:
+    """``value`` as the compact JSON text a jsonb column keeps, and its size in bytes. PostgreSQL keeps no NaN or infinity,
+    no NUL and no half of a surrogate pair: ``what`` holds one is the request's error, not the store's."""
+    try:
+        encoded = json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+        size = len(encoded.encode("utf-8"))
+        # the escape of a NUL, not text that spells one
+        kept = "\\u0000" not in encoded or "\\u0000" not in encoded.replace("\\\\", "")
+    except ValueError:
+        kept = False
+    if not kept:
+        raise RequestValidationError(f"{what} holds a character or a number that cannot be stored")
+    return encoded, size
 
 
 def validate_tables(value, *, allow_single: bool = False) -> list[dict]:
@@ -491,6 +518,9 @@ def validate_reason_request(req: object) -> dict:
     """Validate the authenticated /api/reason and /api/knowledge body."""
     if not isinstance(req, dict):
         raise RequestValidationError("request must be a JSON object")
+    # The conversation keeps the question and its sheets. The sheets are checked as the store encodes them
+    # (engine/conversations.py resolve_conversation): encoded here as well, 34,500 rows added 37 ms to a question.
+    stored_json({key: value for key, value in req.items() if key not in ("tables", "data")}, "the question")
     normalized = dict(req)
     normalized["question"] = validate_question(req.get("question"))
     normalized["tables"] = validate_tables(req.get("tables"), allow_single=True)
@@ -637,8 +667,7 @@ def _turn_mark(value) -> dict | None:
         return None
     if not isinstance(value, dict):
         raise RequestValidationError("turn check is invalid")
-    if len(json.dumps(value, ensure_ascii=False, separators=(",", ":"), default=str).encode("utf-8")) \
-            > MAX_TURN_OBJECT_BYTES:
+    if stored_json(value, "a turn's check")[1] > MAX_TURN_OBJECT_BYTES:
         raise RequestValidationError("turn check is too large", 413)
     return value
 
@@ -681,6 +710,7 @@ def validate_turn_record(req: object):
         version = _turn_version(retry.get("dataset_version"))
         if version is not None:                     # kept retries from before it was carried compare equal still
             outcome["dataset_version"] = version
+        stored_json(outcome, "a turn's retry")
         return conversation_id, key, None, outcome
     status = req.get("status")
     if status not in TURN_STATUSES:
@@ -689,6 +719,7 @@ def validate_turn_record(req: object):
             "reply": _turn_reply(req.get("reply")), "analysis": _turn_analysis(req.get("analysis")),
             "check": _turn_mark(req.get("check")), "calls": _turn_calls(req.get("calls")),
             "dataset_version": _turn_version(req.get("dataset_version"))}
+    stored_json(turn, "a turn")
     return conversation_id, key, turn, None
 
 
@@ -712,7 +743,7 @@ def validate_chat_request(req: object):
     normalized_history = []
     history_chars = 0
     for item in reversed(history[-MAX_HISTORY_ITEMS:]):
-        if not isinstance(item, dict) or item.get("role") not in {"user", "assistant"}:
+        if not isinstance(item, dict) or item.get("role") not in ("user", "assistant"):
             raise RequestValidationError("history contains an invalid message")
         content = item.get("content")
         if not isinstance(content, str) or len(content) > MAX_QUESTION_CHARS:

@@ -283,6 +283,51 @@ def test_a_malformed_converse_body_is_a_client_error_not_a_500():
         httpd.shutdown()
 
 
+def test_an_instruction_that_is_no_text_is_a_client_error_not_an_unavailable_model():
+    """POST /api/master/generate with an ``instruction`` that is no text answered 503 "generate unavailable", as if Gemini
+    had failed (production, 2026-12-26): the prompt's own strip raised an AttributeError before any model was asked."""
+    import contextlib
+    import threading
+    import urllib.error
+    import urllib.request
+    from http.server import ThreadingHTTPServer
+
+    from engine import server
+
+    asked = []
+
+    def stream_text(*, prompt, **_kw):
+        asked.append(prompt)
+        return iter([_jsonl(["city", "tax"], [["Paris", "20"]])])
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.H)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+
+    def post(**more):
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{httpd.server_address[1]}/api/master/generate", method="POST",
+            data=json.dumps({"name": "taxes", "columns": ["city", "tax"], "rows": [["Paris"]], **more}).encode(),
+            headers={"Authorization": "Bearer token", "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return response.status, json.loads(response.read())
+        except urllib.error.HTTPError as exc:
+            return exc.code, json.loads(exc.read())
+
+    filled = (200, {"columns": ["city", "tax"], "rows": [["Paris", "20"]]})
+    try:
+        with patch.object(server, "_verify_principal", lambda _token: ("sub-1", "uid-1")), \
+                patch.object(server.llm, "available", lambda: True), patch.object(llm, "stream_text", stream_text), \
+                patch.object(server.H, "_acquire_paid_budget", lambda *_: contextlib.nullcontext()):
+            for wrong in (5, 1.5, True, ["add tax"], {"add": "tax"}):
+                assert post(instruction=wrong) == (400, {"error": "instruction must be text"}), wrong
+            assert not asked, "nothing is asked of the model"
+            assert [post(), post(instruction=None), post(instruction=""), post(instruction="add tax")] == [filled] * 4
+            assert [("add tax" in prompt) for prompt in asked] == [False, False, False, True]
+    finally:
+        httpd.shutdown()
+
+
 def test_unavailable_gemini_reaches_reference_generation_as_llm_unavailable():
     from engine import config as cfg
     with patch.object(cfg, 'GOOGLE_CLOUD_PROJECT', None):
@@ -431,6 +476,7 @@ TESTS = [
     test_a_listed_answer_reads_as_a_one_number_answer_does,
     test_a_warned_answer_says_so_by_its_mark_not_its_reply,
     test_a_malformed_converse_body_is_a_client_error_not_a_500,
+    test_an_instruction_that_is_no_text_is_a_client_error_not_an_unavailable_model,
     test_unavailable_gemini_reaches_reference_generation_as_llm_unavailable,
     test_preserves_existing_and_fills_empty,
     test_preserves_by_column_name_even_if_model_reorders,

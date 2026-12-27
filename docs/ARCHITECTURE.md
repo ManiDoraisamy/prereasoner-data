@@ -427,6 +427,12 @@ display name never reaches SQL directly: `engine.request_validation.canonical_ta
 extensions, normalizes to ASCII, reserves space for runtime bridge suffixes, and hashes overlong names. The engine
 revalidates orchestrator calls at its own trust boundary.
 
+Both services read a request's body through `engine/request_limits.py` `read_json_object`: one JSON object, nested no
+deeper than `MAX_JSON_DEPTH`, and no text of it holding half of a surrogate pair (an emoji cut in two), which no UTF-8
+text can carry on to a model, a store or the other service. What a chat, a turn, a sidebar or an upload keeps as JSON is
+encoded by `request_validation.stored_json`, and a question and its sheets pass it: a NaN, an infinity or a NUL, which
+PostgreSQL keeps in no `jsonb` column, is the request's error (400), not the store's.
+
 Provenance has two inputs. Source records describe uploaded tables, selected private references, and activated
 publisher snapshots. Computation records come from the selected typed AST and name each output expression,
 operator, and qualified operand. Intermediate view records propagate those origins through the emitted operation
@@ -537,7 +543,9 @@ Only the retry (step 8 below) runs a query a model wrote.
    a total, an average, a lowest, a highest or a count of them (`Agg.taken`, "the average age of the first three").
 5. The programs that returned rows are listed. One Decisions call weighs them (each its read-as line and a preview
    of its answer, and "none of these"); per answer, a candidate's probability is summed over the candidates returning
-   the same answer, and the likeliest answer is served. Its mark is one of four levels (owner, 2026-11-27: "show only
+   the same answer, and the likeliest answer is served: without a printed line that its other conditions keep alone
+   already and that the reading call holds no likelier than no line (`_as_asked`: "came in today", one order that day,
+   had read "... and on the line 'b10 ...'"), its rows the same. Its mark is one of four levels (owner, 2026-11-27: "show only
    icons for: Very likely correct, likely Correct, likely Wrong, Very likely Wrong") of one fitted formula's
    probability that it is right (`engine/program/mark.py`, `engine/data/mark.json`, fitted by `training/marks/` on
    the decisions the dev references keep, each list asked with the facts read of it): a logistic over how firmly the reading call held each slot (its likeliest

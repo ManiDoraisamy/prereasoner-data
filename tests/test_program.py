@@ -2284,6 +2284,13 @@ def test_a_section_the_other_conditions_hold_is_no_condition():
     assert _without_held_places(named, indexes).where == (Equals(Col(table.id, 0), "w1"),)
     narrowing = Agg(SUM, a, table.id, (Compare(a, ">", 15.0), shared))
     assert _without_held_places(narrowing, indexes) == narrowing
+    # what is served leaves out such a line only where the question does not ask for it (engine/program/answer.py
+    # _as_asked): one asked for, one that narrows and a section stay
+    decoder = Decoder(catalog)
+    assert decoder.without_unasked_lines(named, lambda name: True).where == (Equals(Col(table.id, 0), "w1"),)
+    assert decoder.without_unasked_lines(named, lambda name: False) == named and decoder.without_unasked_lines(narrowing, lambda name: True) == narrowing
+    sectioned = Agg(SUM, a, table.id, (Equals(Col(table.id, 0), "w1"), under))
+    assert decoder.without_unasked_lines(sectioned, lambda name: True) == sectioned
 
 
 def test_a_figure_is_stated_in_a_unit_and_rounded():

@@ -55,6 +55,8 @@ def _qi(name):
 def _validated_table(name, columns, rows):
     """Validate and normalize one reference overwrite before the transaction starts."""
     name = _identifier(name, "table name")
+    if not isinstance(columns, (list, tuple)) or not isinstance(rows, (list, tuple)):
+        raise ValueError("columns and rows must be arrays")
     columns = list(columns or [])
     if not columns:
         raise ValueError("at least one column is required")

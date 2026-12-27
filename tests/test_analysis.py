@@ -59,6 +59,8 @@ def test_action_contract_rejects_ambiguous_identity():
         ({"action": "create"}, "a missing slug"),
         ({"action": "create", "slug": ""}, "an empty slug"),
         ({"action": "create", "slug": 42}, "a non-string slug"),
+        ({"action": ["create"], "slug": "sales"}, "a list for an action"),       # raised a TypeError, 500 (2026-12-26)
+        ({"action": {}, "slug": "sales"}, "an object for an action"),
     )
     for value, message in invalid:
         try:

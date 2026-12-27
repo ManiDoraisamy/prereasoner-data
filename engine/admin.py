@@ -19,6 +19,7 @@ import os
 import re
 
 from engine.pg import _pg
+from engine.request_validation import RequestValidationError
 
 _ID_RE = re.compile(r"^c_[0-9a-f]{32}$")           # a conversation id == its data-schema name; fixed, safe shape
 
@@ -193,7 +194,7 @@ def _drop_schema(cur, cid):
 def delete_conversation(cid):
     """Drop the data schema + delete its chat metadata (ownership link + conversation row)."""
     if not _ID_RE.match(cid or ""):
-        raise ValueError("invalid conversation id")
+        raise RequestValidationError("invalid conversation id")
     conn = _pg()
     try:
         cur = conn.cursor()

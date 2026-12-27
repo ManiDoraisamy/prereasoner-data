@@ -304,6 +304,10 @@ def test_validation_rejects_unsafe_reference_shapes():
         ("products", ["sku"], [["A", "hidden"]],
          "row 1 has more values than the declared columns"),
         ("x" * 64, ["sku"], [], "table name must be at most 63 UTF-8 bytes"),
+        # A number or true raised TypeError and answered 500 (2026-12-26); text was read as a column per letter.
+        ("products", 5, [["A"]], "columns and rows must be arrays"),
+        ("products", ["sku"], True, "columns and rows must be arrays"),
+        ("products", "sku", [["A"]], "columns and rows must be arrays"),
     ]
     for name, columns, rows, message in bad:
         try:

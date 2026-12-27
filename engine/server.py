@@ -108,8 +108,10 @@ from engine.request_validation import (
     display_names,
     table_in_view,
     upload_shape_error,
+    stored_json,
     validate_base_hash,
     validate_files,
+    validate_id,
     validate_reason_request,
     validate_tables,
     validate_import_metadata,
@@ -527,7 +529,9 @@ class H(BaseHTTPRequestHandler):
             if not sub:
                 self._send(401, json_dumps({"error": "sign in required"})); return
             try:
-                self._send(200, json_dumps(save_state(sub, req.get("id", ""), req.get("state"))))
+                self._send(200, json_dumps(save_state(sub, validate_id(req), req.get("state"))))
+            except RequestValidationError as exc:
+                self._send(exc.status_code, json_dumps({"error": str(exc)}))
             except NotOwned:
                 self._send(404, json_dumps({"error": "conversation not found"}))
             except QuotaExceeded as exc:
@@ -602,9 +606,10 @@ class H(BaseHTTPRequestHandler):
                 question = req.get("question") or ""
                 if not isinstance(question, str):
                     raise RequestValidationError("question must be text")
+                stored_json(question, "the question")
                 # The page names the stored sheets its copy was edited from: a store moved since answers 409 with its
                 # hash, and the page merges its edit into those sheets (workbook-conversations.js syncSheets).
-                sheets, base = req.get("tables"), validate_base_hash(req)
+                sheets, base, conversation_id = req.get("tables"), validate_base_hash(req), validate_id(req)
                 while True:
                     if changes:
                         stored, base = keyed_source(sub, key)
@@ -612,7 +617,7 @@ class H(BaseHTTPRequestHandler):
                     tables = validate_tables(sheets)
                     readings = _sheet_readings(tables)
                     try:
-                        synced = sync_conversation_source(sub, req.get("id", ""), tables, question[:2000], key=key, base=base)
+                        synced = sync_conversation_source(sub, conversation_id, tables, question[:2000], key=key, base=base)
                         break
                     except SourceChanged:
                         if not changes:
@@ -714,8 +719,10 @@ class H(BaseHTTPRequestHandler):
                 self._send(401, json_dumps({"error": "sign in required"})); return
             try:
                 self._send(200, json_dumps(
-                    delete_conversation(sub, req.get("id", ""), rtdb_uid=uid)
+                    delete_conversation(sub, validate_id(req), rtdb_uid=uid)
                 ))
+            except RequestValidationError as exc:
+                self._send(exc.status_code, json_dumps({"error": str(exc)}))
             except NotOwned:
                 self._send(404, json_dumps({"error": "conversation not found"}))
         except Exception as e:                               # noqa: BLE001
@@ -788,14 +795,16 @@ class H(BaseHTTPRequestHandler):
                 return
             target = req.get("target")
             if target == "conversation":
-                out = admin.delete_conversation(req.get("id", ""))
+                out = admin.delete_conversation(validate_id(req))
             elif target == "user":
-                out = admin.delete_user(req.get("id", ""), also_auth=bool(req.get("also_auth")))
+                out = admin.delete_user(validate_id(req), also_auth=bool(req.get("also_auth")))
             elif target == "orphans":
                 out = admin.delete_orphans()
             else:
                 self._send(400, json_dumps({"error": "target must be conversation | user | orphans"})); return
             self._send(200, json_dumps({"ok": True, **out}))
+        except RequestValidationError as exc:
+            self._send(exc.status_code, json_dumps({"error": str(exc)}))
         except Exception as e:                               # noqa: BLE001
             print(f"admin delete failed: {type(e).__name__}", flush=True)
             self._send(500, json_dumps({"error": "internal server error"}))
@@ -850,6 +859,8 @@ class H(BaseHTTPRequestHandler):
                 or any(not isinstance(row, list) or len(row) > len(columns) for row in rows)
             ):
                 self._send(400, json_dumps({"error": "generation table shape is invalid"})); return
+            if not isinstance(req.get("instruction") or "", str):       # answered 503, as if the model had failed
+                self._send(400, json_dumps({"error": "instruction must be text"})); return
             if len(columns) > MAX_GENERATE_COLS or len(rows) > MAX_GENERATE_ROWS:
                 self._send(413, json_dumps({"error": f"a table to fill may hold {MAX_GENERATE_ROWS} rows and "
                                                      f"{MAX_GENERATE_COLS} columns at most"})); return
@@ -937,8 +948,8 @@ class H(BaseHTTPRequestHandler):
                 replay_key = (self.path.rstrip("/"), sub, req["jobId"])
                 waited = time.perf_counter()
                 import hashlib
-                fingerprint = hashlib.sha256(json_dumps(req, sort_keys=True, ensure_ascii=False,
-                                                        separators=(",", ":")).encode()).hexdigest()
+                fingerprint = hashlib.sha256(json_dumps(req, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+                                             .encode("utf-8")).hexdigest()
                 try:
                     owner, replayed = WORLD_REPLAY.claim(replay_key, fingerprint)
                 except ReplayConflict as exc:
@@ -1001,6 +1012,8 @@ class H(BaseHTTPRequestHandler):
                 conv = resolve_conversation(
                     sub, req.get("conversation_id"), req.get("question", ""), None if snapshot else source_sheets,
                 )
+            except RequestValidationError as exc:        # a sheet holds what the store cannot keep (stored_json)
+                self._send(exc.status_code, json_dumps({"error": str(exc)})); return
             except NotOwned:
                 # 404 (not 403) to match GET /api/conversation — "not yours" and "absent" look identical (no enumeration).
                 self._send(404, json_dumps({"error": "conversation not found"})); return

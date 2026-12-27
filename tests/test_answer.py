@@ -6,6 +6,7 @@ the same text read alike), and nothing reaches a network, a model file or Postgr
 usage: python -X utf8 -m tests.test_answer"""
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 import time
 import json
@@ -425,16 +426,16 @@ DATED = [["Order", "Submitted", "Area"], ["a", "2023-02-10", "East"], ["b", "202
 
 def _dated(question, rows=DATED, day=0.97, **favoured):
     """An answer to ``question`` over dated orders, a count the reading is sure of, where the asked-on call favours the
-    options whose words ``favoured`` begins ({field: words}), or none; with the bodies sent. The choice takes the first
-    line it lists."""
+    options whose words ``favoured`` begins ({field: words}, or {field: {words: probability}}), or none; with the bodies
+    sent. The choice takes the first line it lists."""
     def rule(name, asked, state):
         if name == "asked_on":
             return {"d00": day}
-        if name.startswith("counted_"):
-            option = next((option for option, words in asked["criteria"].items() if name in favoured and words.startswith(favoured[name])), NONE)
-            return {option: 0.96}
         if name in favoured:
-            return {next(option for option, words in asked["criteria"].items() if words.startswith(favoured[name])): 0.96}
+            held = favoured[name] if isinstance(favoured[name], dict) else {favoured[name]: 0.96}
+            return {next(option for option, words in asked["criteria"].items() if words.startswith(begun) or option == begun): p for begun, p in held.items()}
+        if name.startswith("counted_"):
+            return {NONE: 0.96}
         if name == "reading":
             return {next(option for option in asked["criteria"] if option != NONE): 0.8}
         wanted = {"form": "agg", "aggregate": "count", "answer_type": "number"}
@@ -472,6 +473,27 @@ def test_a_period_counted_from_the_day_a_question_is_asked_on_is_its_range_of_da
     # today's date with nothing counted from it: no condition on it, and a month named by its name is asked as before
     said, bodies = _dated("How many orders came in in February? Today is Tuesday, 2024-03-19.")
     assert "2024-03-19" not in said.read_as and any(words == "month 02 of any year" for body in bodies for asked in body["questions"].values() for words in asked["criteria"].values())
+
+
+def test_a_line_the_question_does_not_ask_for_is_left_out_of_the_answer_served() -> None:
+    """"How many orders came in today?", with one order that day, was read as "Submitted at falls in 2026-12-26 and on
+    the line 'b10 2026-12-26 requested jonas berg ...'" (a bakery's responses through the API, 2026-12-26). The line
+    question offers every line of a short sheet, and its answer is read against an even share of the options: of 57, a
+    line at 0.028 joined the reading though none stood at 0.967. A line the other conditions keep alone already, and
+    that the call holds no likelier than none, is left out of the program and the words served. The choice is asked as
+    before, on the list as it was, and the rows and the mark are the same. A line the call does hold stays."""
+    rows = [DATED[0], *([f"o{at}", str(dt.date(2024, 2, 1) + at * dt.timedelta(days=1)), ("East", "West", "North")[at % 3]] for at in range(40))]
+    line, wrong, calls = "line 'o19 2024-02-20", [], set()
+    for held, pinned in (({line: 0.06, "none": 0.93}, False), ({line: 0.4, "none": 0.55}, False), ({line: 0.9, "none": 0.05}, True)):
+        said, bodies = _dated("How many orders came in today? Today is Tuesday, 2024-02-20.", rows=rows, counted_days="today", line=held)
+        chosen_from = next(body["questions"]["reading"]["criteria"] for body in bodies if "reading" in body["questions"])
+        calls.add(len(bodies))
+        served = next(one for one in said.decided if one.listing == said.listing)     # the list it was chosen from, as a record keeps it
+        if (said.rows != ((1,),) or ("on the line" in said.read_as) != pinned or "Submitted falls in 2024-02-20" not in said.read_as
+                or "on the line" not in chosen_from["r00"] or said.listed_programs[said.pick] != said.program or said.listed_read_as[said.pick] != said.read_as
+                or served.programs[said.pick] != said.program or served.lines[said.pick] != said.read_as):
+            wrong.append((held, said.rows, said.read_as))
+    assert not wrong and len(calls) == 1, (wrong, calls)
 
 
 def test_a_date_without_a_year_is_one_near_the_day_the_question_is_asked_on() -> None:
@@ -3498,6 +3520,7 @@ TESTS = [
     test_one_rule_says_which_tab_a_question_asks_about,
     test_a_column_only_another_tab_has_is_asked_of_that_tab,
     test_a_period_counted_from_the_day_a_question_is_asked_on_is_its_range_of_dates,
+    test_a_line_the_question_does_not_ask_for_is_left_out_of_the_answer_served,
     test_a_date_without_a_year_is_one_near_the_day_the_question_is_asked_on,
     test_a_day_without_a_year_is_no_cell_of_another_year,
     test_a_question_that_writes_no_day_is_asked_as_before,
