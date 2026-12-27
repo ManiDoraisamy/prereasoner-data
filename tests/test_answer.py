@@ -17,7 +17,7 @@ import numpy as np
 
 import engine.llm as llm
 import engine.program.stock as stock
-from engine.program.answer import ANSWERED, ERRED, WARNED, answer, prepare
+from engine.program.answer import ANSWERED, ERRED, LATE, WARNED, answer, prepare
 from engine.program.catalog import Catalog
 from engine.program.closed import (CHOICE_NONE, CHOOSE_K, P_FLOOR, holds_record, holds_scores, NONE, SAID_OPTIONS_MOST, TAB_IN_VIEW_CONVENTION, W, answer_key, choice_record, choose_answer, fused_reading, preview,
                                    ReadingRecord, composed_period_scores, reading_record, said_record, said_scores, said_spans, sheet_state, stated_period_question,
@@ -424,10 +424,10 @@ DATED = [["Order", "Submitted", "Area"], ["a", "2023-02-10", "East"], ["b", "202
          ["d", "2024-03-12", "West"], ["e", "2024-03-18", "East"], ["f", "2024-03-19", "North"], ["g", "2024-01-30", "West"]]
 
 
-def _dated(question, rows=DATED, day=0.97, **favoured):
+def _dated(question, rows=DATED, day=0.97, choose=None, **favoured):
     """An answer to ``question`` over dated orders, a count the reading is sure of, where the asked-on call favours the
     options whose words ``favoured`` begins ({field: words}, or {field: {words: probability}}), or none; with the bodies
-    sent. The choice takes the first line it lists."""
+    sent. The choice takes the first line it lists, or what ``choose`` says of the list it is asked on."""
     def rule(name, asked, state):
         if name == "asked_on":
             return {"d00": day}
@@ -437,7 +437,7 @@ def _dated(question, rows=DATED, day=0.97, **favoured):
         if name.startswith("counted_"):
             return {NONE: 0.96}
         if name == "reading":
-            return {next(option for option in asked["criteria"] if option != NONE): 0.8}
+            return choose(asked) if choose is not None else {next(option for option in asked["criteria"] if option != NONE): 0.8}
         wanted = {"form": "agg", "aggregate": "count", "answer_type": "number"}
         if name in wanted and _option(asked, wanted[name]) is not None:
             return {_option(asked, wanted[name]): 0.95}
@@ -494,6 +494,29 @@ def test_a_line_the_question_does_not_ask_for_is_left_out_of_the_answer_served()
                 or served.programs[said.pick] != said.program or served.lines[said.pick] != said.read_as):
             wrong.append((held, said.rows, said.read_as))
     assert not wrong and len(calls) == 1, (wrong, calls)
+
+
+def test_a_line_the_question_does_not_ask_for_is_left_out_of_a_later_list_that_serves() -> None:
+    """The line of the test above, where a later list serves: the question names a weekday, which the later list alone
+    reads, and the choice names none of the stock list's readings. The line is left out of the later list's pick as it
+    is out of the stock list's, and the decision kept of that list (Answer.decided: what a dev record keeps and the mark
+    is fitted on) holds the program and the words served. A line the call holds stays there too."""
+    rows = [DATED[0], *([f"o{at}", str(dt.date(2024, 2, 1) + at * dt.timedelta(days=1)), ("East", "West", "North")[at % 3]] for at in range(40))]
+    line, wrong = "line 'o19 2024-02-20", []
+
+    def choose(asked):
+        """The first reading of a list that holds the weekday; none of a list that does not."""
+        later = any("falls on a Tuesday" in words for words in asked["criteria"].values())
+        return {next(option for option in asked["criteria"] if option != NONE): 0.9} if later else {NONE: 0.9}
+    for held, pinned in (({line: 0.06, "none": 0.93}, False), ({line: 0.9, "none": 0.05}, True)):
+        said, _bodies = _dated("How many orders came in on Tuesdays? Today is Tuesday, 2024-02-20.", rows=rows, choose=choose,
+                               counted_days="today", line=held, weekday="Tuesday")
+        served = next(one for one in said.decided if one.listing == said.listing)
+        if (said.listing != LATE or said.rows != ((1,),) or ("on the line" in said.read_as) != pinned or "falls on a Tuesday" not in said.read_as
+                or said.listed_programs[said.pick] != said.program or said.listed_read_as[said.pick] != said.read_as
+                or served.programs[said.pick] != said.program or served.lines[said.pick] != said.read_as):
+            wrong.append((held, said.listing, said.rows, said.read_as))
+    assert not wrong, wrong
 
 
 def test_a_date_without_a_year_is_one_near_the_day_the_question_is_asked_on() -> None:
@@ -3521,6 +3544,7 @@ TESTS = [
     test_a_column_only_another_tab_has_is_asked_of_that_tab,
     test_a_period_counted_from_the_day_a_question_is_asked_on_is_its_range_of_dates,
     test_a_line_the_question_does_not_ask_for_is_left_out_of_the_answer_served,
+    test_a_line_the_question_does_not_ask_for_is_left_out_of_a_later_list_that_serves,
     test_a_date_without_a_year_is_one_near_the_day_the_question_is_asked_on,
     test_a_day_without_a_year_is_no_cell_of_another_year,
     test_a_question_that_writes_no_day_is_asked_as_before,

@@ -153,6 +153,37 @@ test; `tests.test_program`, `tests.test_answer`, `tests.test_mark`, `tests.test_
 pass with torch made unimportable. Not run: `run_regression --offline`, the live suites, the demo set on live links,
 the browser pass, and the keep gate on these files, which is owed before a landing.
 
+**Main merged again** (07c60d76: this branch with main's 65095a81, 99051203 and 96d9b874, requests of the wrong shape
+and the one check of a question's sheets, and 76b4516e, the entry above: an answer names no printed line its question
+does not ask for). Two conflicts, by hand. In `engine/program/answer.py` main leaves the line out of the served pick
+after the choice (`_as_asked`); on this branch the served list is the one `serving` names among the lists' decisions,
+so the line is left out of that list's pick, with the reading call the list was read from, and the decision kept of
+the list (`Answer.decided`: what a dev record keeps and the mark is fitted on) holds the pick as it is served. The dev
+replay of 07c60d76 from recorded calls (tag `m6`), nothing sent, no Decisions body, retry body or vector missing on any
+set:
+
+- Against the last replay (4dbb9eea), on the 1,848 questions of the seven sets: 18 read-as lines are shorter, the
+  dated set's 11, fresh dev's 4 and WikiTableQuestions' 3 of the entry above, each served from the stock list, and with
+  each the structure kept of its pick. No pick, level, label, list, mark, listed answer or grade differs, and every
+  question asks the same calls, body for body.
+- Against main's references (76b4516e): question for question the differences of the last replay and no other, 137
+  questions on six sets (the grades the one answer reader gives listed answers, three first answers it grades right,
+  ten marks that differ after their second decimal). The demo set is at parity, 91 of 91.
+- The before and after on dev's 1,342 is unchanged: first answer right 1,176 -> 1,179, served with no warning 1,171 =
+  1,171, of them wrong 47 -> 44, right but warned of or retried 52 = 52. The refit rule owes nothing on any of the
+  seven sets.
+- All 18 are the stock list's, and main's test asks of the stock list alone.
+  `test_a_line_the_question_does_not_ask_for_is_left_out_of_a_later_list_that_serves` asks the same of a later list: a
+  question that names a weekday, which the later list alone reads, with a choice that names none of the stock list's
+  readings. It fails with the rewrite kept to the stock list (the line stays in the words served) and passes on the
+  merge. Main's own test now also asks that the kept decision holds the pick as served, and fails with it left as
+  chosen.
+
+The suites on the tree of this paragraph's commit: `tests.test_answer` 107, `tests.test_program` 218,
+`tests.test_sql_ast` 102, `tests.test_keep_gate` 37, `tests.test_mark` 10, `tests.test_dev_runner` 22, and the hermetic
+`tests.run_all`. Not run: what the paragraph above lists; the keep gate on these files is owed before a landing (its
+record of 2026-12-26 is of the files of 42f90cfe).
+
 **Two of the review's commands did not run as written.** `keys_against_tables.py` and `mark_fit_outside_dev.py`
 (`regress/sets/reviews/2026-12-26/scripts`, the entry below) stopped at "No module named 'regress'" unless PYTHONPATH
 was set, which their README and that entry did not say. Each now names the repository's root before its first import
