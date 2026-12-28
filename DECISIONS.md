@@ -5,6 +5,161 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The mark is fitted on the development sets and on the sets read to find faults (2026-12-28)
+
+**Decision.** The mark formula is fitted on the decisions of dev's answers and of the find sets' (`run_public.FIND`: HiTab's
+find sample, DataBench training, WikiTableQuestions training; a run of one keeps each question's decisions), 2,582 answers
+in all (`training/marks/fit.py --find`). Its cuts hold as many answers warned or retried, and as many very likely correct, as
+the engine before this change served on those questions (`--hold`, `--hold-find`). An answer it holds likelier right than
+wrong is warned and never sent to its retry, however many that count asks (`fit.EVEN`): a retry takes the answer's place
+unasked. It reads two facts of the lists (`mark.LIST_FACTS`): that the answer is a later list's, of another program than the
+stock list's, and that another list's choice gives another answer. No fact that says the reading or the choice is surer of
+the answer lowers its mark, and none that says it is less sure raises it (`fit.SURER`, `fit.UNSURER`).
+
+**Why.** The rules are written from dev, so dev's answers are surer than a new sheet's: of the answers the engine before this
+change served with no warning, 44 of 1,171 were wrong on dev and 110 of 1,112 on the find sets. The change answers more questions
+right (2,229 -> 2,323 of these) and warned of fewer, so under the formula in place more wrong answers would have been served
+with no warning than before it (166 for 154). Out of fold, by the sheets' own readings, the refit serves 143 (148 without the
+two facts), and more right answers with no warning too (2,129 -> 2,143). The facts move together, so a free fit gave some of
+them the other sign: it marked an answer whose filter was read at 0.45 above the same one over a firm filter. Out of fold the
+bounds cost little (143 for the free fit's 140; a log loss of 0.2756 for 0.2730).
+
+**Consequences.** This amends the entry of 2026-12-25 ("no fact of the lists is among them"): the fact tried then marked a
+later list's answer that overrules a stock one, a handful on dev; the later lists now serve 85 of dev's 1,342 answers. An
+answer keeps the decisions of the sheet as it lies, whichever of its layouts serves (`answer.Answer.decided`): which other
+layouts are read hangs on the marks, so with a served layout's decisions kept the formula chose what it was fitted on, and
+of one dev question ("How many Washington counties had an estimated population of at least 500,000 in 2026?") each of two
+fits undid the other. A keep owes the refit for the sets it replays (`refit_owed`: dev's); the find runs a formula was
+fitted on are kept under `regress/sets/public/records/`, so a clone can fit it again. The never-read sets are read in totals
+and never fitted on.
+
+## A column of whole numbers with a mark between them is asked what its cells write (2026-12-28)
+
+**Decision.** Where a column's cells are whole numbers with a comma or a semicolon between them and leave open what they
+write ("101,102"; "20,11"; "6,4"), the loading asks it once a column, with the other headers beside it
+(`closed.number_records`): one number, several numbers, or one thing its numbers tell together. The answer is held by the
+compile (`Column.numbers`, `ListForm.numbers`): a list is counted and found one by one and laid out by its items, a score
+stays the text it is, a price its number. A column whose cells show it themselves is not asked: groups of three of which
+one opens with fewer digits are thousands ("12,500"), an opening zero a decimal ("4,02"). A slip in one cell of many shows
+nothing.
+
+**Why.** "How many plates does c have?" over "12,5", "7,3" and "20,11" was 20.11, and "Which rooms does Olga clean on
+Monday?" 101102, both with no warning, on the live engine and this one (made-up sheets, first asking 31 of 47 right; live 28).
+
+**Consequences.** One more question in the loading's listing call, of such a column alone: 17 of the columns of about 2,400
+readable workbooks.
+
+## A rate over several lines is its totals' rate, and an answer names the kind of thing asked for (2026-12-27)
+
+**Decision.** *Figures across a line.* What a line holds in several columns alike is added up, averaged, compared and ranked
+across them (`language.Across`). *Named things.* A question may name as many lines as it lists, typed or pasted, and is
+answered for them together or one by one (`decoder.NAMED_LISTED_MOST`). *Rates.* That a column is one column's figure over
+another's on every line is told by the figures (`TableIndex.quotients`); over several lines it is the total of the one over
+the total of the other, under the column's own name (`names.RATIO`), beside the average of the lines' own. *Kinds.* An
+answer that names things of another column than the one the question asks for stands aside for one that does
+(`closed.column_asked`, `answer._of_another_column`).
+
+**Why.** "How much does Cy earn this week?" over seven days' columns was one day's 18 for 810; "How much did Ann, Bo, Cy, Di,
+Ed, Fay and Gil sell all together?" 1,285 for 2,955; "Which team has the best same-day solve rate?" a person; "What was the
+pass rate across Hill, Mead and Oak?" 74.6, the average of three rates, for 68.3 (made-up sheets, 2026-12-27).
+
+**Consequences.** These forms stand on the later lists alone. The mark reads two facts more: that an answer is a later
+list's program, and that another list's choice gives another answer (`mark.LIST_FACTS`).
+
+## Every figure a question asks for is answered, side by side, each in the unit asked (2026-12-27)
+
+**Decision.** A question for several figures gets all of them (`language.Breakdown.also`, `Agg.also`, `Show`; the closed
+questions `closed.sorted_record`, `several_record`, `together_record`): several columns, several functions, both ends of a
+ranking, for each group too. A figure no column holds is worked out on the lines from the columns that make it up
+(`amount_record`, `worked_record`, `formula_record`), a ratio over several lines as the ratio of their totals. Figures
+of two units of magnitude are worked out in full (`engine/program/units.py`), and an answer is given in the unit and to
+the place the question asks, a power of ten taken as the column writes its figures: "to the nearest thousand" of 1,120
+under "(thousands)" is 1,120 thousand.
+
+**Why.** "Number of schools and total students in each state" was answered with one of the two; "GDP per person in
+dollars" over billions and millions with 88.27; the best and the worst seller with the best. Over the generated sweep's
+questions for several figures the live engine of 2026-12-25 answered 28 of 87 right, this one 66 (round 4, first run).
+
+**Consequences.** The response's `unit` is a list where the answer's columns differ in theirs. The later lists alone hold
+these forms.
+
+## Each number and each name is read as the sheet and the question write it (2026-12-27)
+
+**Decision.** *Numbers.* A column's own cells show how its country writes numbers (1.234,56; 1 234,5; 12,34,567), what a
+letter or a word after them says ("1.2 t", "$110.5M", "45 kW"), and that a word stands in place of one ("n/a", "tbd":
+`closed.none_record`); a percent written as one is not divided by a hundred again; codes and long numbers keep their
+digits and their zeros. The question's numbers are read by its own language (`closed.digits_record`). *Names.* The first
+and the last name are one name where two columns hold them (`engine/sheet/full_names.py`); a thing answered by its key
+gets the name the key's tab holds for it (`engine/program/naming.py`); a name two columns hold is looked for in either;
+and a name that is a code beside its words, an item of a list or a part of a text is looked for as what it is
+(`closed.meant_record`, `lists_record`). A date is read as its cells write it ("What a sheet and a question say of time").
+
+**Why.** Tracking numbers of 18 digits were rounded and a postcode 07030 lost its zero, with no warning; "Who placed the
+most orders" was "Maria", 43 orders of three Marias; the amounts of German, French, Swiss and Indian sheets were misread.
+
+**Consequences.** More closed questions at a workbook's loading, each only of a workbook that gives a reason for it.
+
+## Each number a question states is spent once, on what the question says of it (2026-12-27)
+
+**Decision.** A number is a bound, a place, a share, a day, a group's name or one end of a range, as the compared call
+reads it (`closed.compared_record`: `bounds:each`), and fills one condition for each place the question states it
+(`decoder._stated`). Two bounds of one column are its range; two ranges, or the outside of one, are one condition
+(`language.Either`); one limit may hold for each, all, any or so many of several columns (`Compare` over `Across`,
+`CompareEach`); a figure worked out from the lines may be held against a number or against another tab's figure. A range
+is built only of two numbers written alike: "$100-200 billion" is no range from 200 million to 100 billion.
+
+**Why.** "Between 21 and 28", "under 40 minutes", "at least 50 but under 70", "over 3% or below 1%" each had a reading
+that spent one number twice or not at all. Range questions: 40 of 65 right on the live engine of 2026-12-25, 58 here
+(round 4, first run).
+
+## A thing is a group by whatever the question groups it by (2026-12-27)
+
+**Decision.** Groups are a column's values, ranges the question states, the items a cell lists, what a number says ("0, 1
+and 2 or more"), two columns at once, and every stretch of the calendar: year, half year, quarter, month, week, decade,
+month of any year, day of the week and hour (`language.Breakdown.grain`, `bands`; `closed.sorted_record` `time_groups`).
+Any of them can be ranked, counted, averaged over, listed in order, and kept by a figure of its own (`language.Groups`).
+A group with nothing in it stays out, but the line for what is left over beside the named things is a group of its own.
+
+**Why.** "Which quarter had the highest sales?" and "sales by week" had no reading at all: 15 of 60 such questions right on
+the live engine of 2026-12-25, 57 at the first run of this one.
+
+## A small sheet is read the other ways a person reads it, and its lines are what they are called (2026-12-27)
+
+**Decision.** Where the sheet as it lies gives no decided answer, its small tables are laid out anew and asked again, all
+at once: each column a line, the headings beside their lines, each period a column, each change from line to line, the
+main lines alone, each item of a list or each cell a line (`engine/sheet/arranged.py`); the likeliest answer is served and
+the sheet so laid out is the trail's first (SR22). Which lines are the list is decided before that. A line is a total by
+what it covers, its place, its formula or its style, and where only a figure or two say so, by its name
+(`closed.tied_record`); a lone label is a heading or a line as `closed.heading_record` says; a line labelled with a span
+of the years beside it, "2016 to 2018 average", gives that average, and none is worked out in its place
+(`CatalogTable.printed_spans`); lists set side by side, under
+one another, or broken into blocks are read each as the list it is (`beside.py`, `wrapped.py`).
+
+**Why.** "In how many of the years did rifles kill more than 400 people?" counts columns. "Which bill is the largest" was
+Food: Rent, as much as the three others together, was taken for their total. With no warning, a line equal by chance to
+the sum of those over it left its table: "How many clients were billed at least 100" was 2 for 3.
+
+**Consequences.** Where the sheet's own reading is decided no layout is asked, but for a question about the change from line to
+line, a list's items or cells of one kind under several headings.
+Two answers that differ are not both right, whichever layout or list of readings gave them: the one served is marked by its
+probability among them. Asked what share came after the one of "over three-quarters of all unincorporated businesses", one list
+chose 19.4 and another 0.1, each at 0.95, and 0.1 was given with no warning. Each stands at the best mark a
+list gave it. On 3,148 readable questions this warns of 11 more wrong answers and of 21 more right ones.
+
+## That nobody is so, and that a cell is blank, are answers (2026-12-27)
+
+**Decision.** A reading no line meets, and one whose cells are blank, are listed for the choice and worded for it
+(`closed.NOTHING_SO`, `CELL_BLANK`), the three likeliest at most, and one that is chosen is served with its mark: "None: no
+row matches." or "Not recorded" (`engine/answer_presentation.py` `terminal_reply`). A question that asks by denying ("which
+have no...") is read so (`closed.says_denied`), and a listing keeps a line that lacks part of what is asked: the ticket
+nobody took is among "what is open, and who is it assigned to?". This ends the rule of 2026-11-02 that a result holding
+nothing is a question back; the server's own sentence for an aggregate over no line is gone with it.
+
+**Why.** Of 35 made-up questions whose right answer is nobody, nothing or a blank, the live engine of 2026-12-25 answered
+none. The rule of 2026-11-02 was measured on readers that chose an empty reading wrongly 36 times of 36; the choice now
+sees every such reading beside the others, in words. Of the 86 such questions of round 4 (first run) 64 are right, against
+14 on that live engine, one wrong with no warning against four.
+
 ## "Since December 14" keeps December 14: a day held both ways is asked about once (2026-12-27)
 
 "How many orders came in since December 14?" was answered without the orders of December 14. Of 72 such questions 30 were
@@ -64,6 +219,89 @@ by the rule above: the choice is then asked in other words on 18 of the 300, for
 
 **Not covered.** A line the call holds unlikely and that does narrow the other conditions stays, and can change a figure:
 one of 864 of our own questions, marked very likely wrong.
+
+## What a sheet and a question say of time (2026-12-25)
+
+**Decision.** (1) A column that writes times carries what they say (`Column.times`: a time of day, a length in hours, a
+length in minutes), by the clock's own mark ("8:15 AM") or the cells' format (`[h]:mm`), else by one closed question at
+the workbook's loading, read at 0.7 (`closed.time_records`). Times in hours and minutes are numbers of hours, held
+against what the question states ("4 hours", "90 minutes", "8:15"), and an answer writes them as the cells do. What one
+cell does not say its column does (`values.column_times`): a word behind a time ("1:20:34 PB", "7:00 pm EDT") is read
+past where the sheet shows it is no half of the day, and "57.73" beside "1:01.20" is seconds. A line whose times are
+those over it added up is a total; a start and an end give the lengths between them as a column. (2) Days written
+without a year ("February 21", "March 30†") stand in a year of no meaning (`Column.no_year`), which no answer names; a
+stretch of days is the day it begins ("14–17 Jan", "February 23 – March 6, 1836"), but in a column most of whose cells
+run from a year to another, terms, which stay texts; and of two short figures beside a month the last is the year
+("25-Sep-24", as a sheet's program writes a day into a CSV: `dates.worded_dates`). (3) Days in digits with the year
+last stand in one order, the one most telling cells of their column show (`values.days_first`), else their table's,
+their workbook's, or that of one closed question, day first from 0.7; the days a question writes stand in one order too
+(`words._day_first`): its own, else the sheets', else the one that names days among theirs. (4) What a question says of
+time that the reading call does not offer is asked in a call of its own beside it, of a workbook that holds days or
+times (`closed.clock_record`): which unit each number it states is of; the number and the unit of a time written in
+words ("longer than a year", "under forty minutes"), the reading call offering no number for "a" and none past twenty;
+and the two parts of a length that is one number ("5 and a half minutes", "1 hour 12 minutes"), which the engine adds
+up. The reading call's body is unchanged, and the forms it adds stand on the late and the kinds lists alone. A figure
+the late list's choice gives in the unit asked, the stock list's own but for the unit, is served whichever mark is
+higher, the stock reading reading no unit. (5) The holding call and the choice are shown the times a stamp writes, the
+choice where a listed program reads them.
+
+**Why.** Excel stores 4:08 as 0.1722 and the browser's importer wrote it as a moment of 1899-12-31, so a timesheet's
+"How many shifts came in under 4 hours?" was answered 74 for 10. A list of by-elections of the 1790s had no years to
+ask about, a season's races "February 21" no month and no order, and neither had an invoice list's "25-Sep-24", a
+season's fairs "14–17 Jan". One walker's "1:20:34 PB" was no time, and "under an hour and 25 minutes" lost it.
+"16/05/2026" beside "04/05/2026" was 16 May beside 5 April, with no warning: 14 day-first columns of
+WikiTableQuestions' tables, and 8,255 of the 20,507 stamps of DataBench's 060_Bakery. "Longer than 5 and a half
+minutes" was held as above half a second, "longer than two months" as above 2 days. The cells alone do not tell what
+"4:08" says (minutes past four, hours worked, a race's minutes), nor the word of a question which part of a day or a
+year it names; no list of words is kept for either.
+
+**Consequences.** One Decisions call more at the loading of a table whose times neither a mark nor a format explains,
+one question more for a workbook whose days never show their order, and one call more per question on a workbook that
+holds days or times. Recorded calls of such workbooks are asked again before a replay measures them.
+
+## The formula answer reads the four row operators (2026-12-24)
+
+**Decision.** The reading call's formula question (`closed.row_formula_question`: whether a line's figure is computed
+from two of its columns, and by which formula) is read for each of its four formulas over two columns as well as for
+the three over 100: a × b, a − b, a + b and a ÷ b each join the reading as their row operator at W · (log p − log
+p(none)) (`engine/program/closed.py` `row_formula_scores`). Peers added across (`Across`) get a row operator of their
+own, `across` (`names.ACROSS_OP`), which no question reads and which stays at 0 as before: the formula question asks of
+two columns, and the API answers none at 0.98 for "the total rainfall across all months for London" (twelve columns).
+No call is added and the reading call's body is unchanged. This is a correction of the stock engine: it may change every
+list.
+
+**Why.** The stock reading sets every closed head's classes at 0 (`engine/program/stock.py`), the four row operators
+included, and nothing else read them: the decoder's own rule that "arithmetic is read only where the reading scores
+it" (`decoder.measure_options`) never applied, and every list held each pair of the columns a question names under
+each operator, and their peers added across, at no cost. "Sum of the top 3 host listings count" (Airbnb) was listed
+first as the total of host_listings_count times host_total_listings_count (the generated sweep, 2026-12-24); peers
+added across stay unread, so "the net migration" (US) is still listed as the total of dest plus origin plus count, the
+codes added. Of the dev references' answers, 11 are row arithmetic: one right, one right with a warning, nine warned,
+retried or wrong (messy95 wrong, very likely correct). The API answers the question plainly: a × b at 0.997 for "the
+total of unit price times quantity", a − b at 0.995 for "the gross income minus the tax", none at 0.995 for "the total
+of unit price" and at 0.994 for "the sum of the top 3 host listings count"; of the 52,293 recorded readings, 50,603
+answer none. The same question scored against none was not kept on 2026-11-20 (spider/results/RESULTS.md: 896 dev, the
+best pick right on 693 against 689, unwarned wrong 88 to 93), on the stack before the fitted mark and the late and
+kinds lists.
+
+## Groups kept by a figure of a measure are counted by their key (2026-12-24)
+
+**Decision.** The groups of a key kept by a figure of a measure (`language.Groups` kept by an average or a total
+against a stated number, or by the measure's overall average) are named by their key in the key slot, as a
+breakdown's key is (`language.coordinates`), and the overall average as the measure's own figure (`own:avg`), as a
+line's is (`CompareOwn`); the decoder bounds those frames with the same options (`Decoder.groups_frames`). Groups
+kept by their count of lines name no measure, and their key stays what a distinct count counts (the measure slot).
+
+**Why.** "How many season values have an average tmin above the overall average tmin" was answered by the number of
+different tmin, each with an average of presMin above the average of presMin, among the lines where tmin is above its
+average (Climate), and the same of host response times (Airbnbs) and of nationalities (Love): 9 of 30 such counts
+right over the generated sweep's rounds. The kinds call reads the season as the key and the tmin as the measure, so a
+key named as what is counted took the tmin's measure score and the seasons' count stood 17th or below. Over the
+seven questions of the family captured with their readings, three answered wrong and four right, the count of the
+key's groups is first on the kinds list of each, by 5 to 9 points.
+
+**Tests.** `test_groups_kept_by_a_figure_are_counted_by_their_key` (Climate's reading: the seasons' count first; it
+fails on the coordinates it replaces); `test_groups_are_kept_by_their_average_against_the_overall_average`.
 
 ## A question that says what day it is asked on is read by that day (2026-12-26)
 
@@ -172,7 +410,7 @@ sends its tables whole.
   list's of another program), and reads what a formula serves through `closed.marked_kind` and `answer.serving`, the
   engine's own rules. It reports each mark's answers and how many are right per list and per form, and how the later
   lists' marks stand beside their share right.
-- **A formula names the facts it reads, and no fact of the lists is among them.** `engine/data/mark.json` names its
+- **A formula names the facts it reads, and no fact of the lists is among them** (two are since 2026-12-28, above). `engine/data/mark.json` names its
   facts among `engine/program/mark.py` `FEATURES`, each once with its weight; one naming a fact the engine does not
   compute is refused. One fact of the lists was tried and is gone: that a later list's pick overrules the stock pick
   (`overrules`, in the engine from bf5aed31 until the gate below, read by no promoted formula). It was chosen among six
@@ -408,8 +646,11 @@ no conversion was written.
 
 **Decision.** Where the stock choice and the late choice both decide (each answer ANSWERED), the late answer is
 served if it is another answer, of a program the stock list does not hold, and its mark is the higher
-(`engine/program/answer.py` `answer`). The stock list, its choice's body and its decision are computed as before, and
-no call is added. This moves answers the stock list decided.
+(`engine/program/answer.py` `answer`). Where the answer so served is decided and the kinds choice decides too, the
+kinds answer is served by the same rule one list on: if it is another answer, of a form neither earlier list holds,
+and its mark is the higher. The stock list, the late list, their choices' bodies and their decisions are computed as
+before, and no call is added: each later choice is asked in the same round already. This moves answers the stock list
+and the late list decided.
 
 **Why.** The two lists (2026-12-23) served a late answer only where the stock choice had not decided, so a decided
 stock answer stood whatever the late choice said: "how many players have an age greater than 21 and less than 28"
@@ -420,6 +661,19 @@ compared yes or no 2, a difference of two figures 2, a text's first letter 1), a
 recorded calls, the rule changes 5 of the 267 generated questions with a recorded late decision, each from wrong to
 right (two ranges of one table, two bounds of another, a yes or no of a third), and of the 1,120 dev questions it
 changes the program of 9 answers and the grade of none; asked again, the Fifa question above is served 6,310.
+
+The kinds list was served only where neither earlier choice decided, so "are there any duplicate names" (Airbnb) was
+answered False, likely correct, by the stock list's whether every name is its own, where the kinds choice had decided
+at 0.996 whether any name is on more than one line, True. Of 736 generated questions over the 49 training tables (the
+25 families the corrections of 2026-12-24 answer, the calls as recorded, on the review session's build of them), serving the likeliest decided answer of the
+three lists moves 13: 12 from wrong with no warning to right (11 of the 25 questions of whether any value repeats, all
+25 now right, and Hacker's "what is the average length of the gx cluster in characters", served the average title
+length of each cluster), and 1 from right to wrong with no warning: Real's "how many properties have an id containing
+the word apartamento or the word duplex", 2,343 by the ids holding either, where 2,338 hold either as a whole word.
+Of the 1,342 dev questions it moves two: DataBench 052_Professional/6, right before and after, and WTQ nt-4569, "how
+many episodes only had one performer?", answered 16 (0.795) by the lines whose Appearance is "only", right, and now 2,
+the air dates each on exactly one line, which the kinds choice decided at 0.987: each line is an episode, and two
+episodes share an air date.
 
 ## A place below the top asked of a column's own number counts its different numbers (2026-12-24)
 
@@ -439,31 +693,74 @@ the ranking, with no warning, and "the third lowest age" 1 where three passenger
 readings of the column, marked); the dev references move no answer (two read-as lines of one DataBench workbook change
 words).
 
+## A number stated against a day is a part of the day (2026-12-24)
+
+**Decision.** A number the reading states as a part of a text is no condition on a column of days (V_DATE,
+`engine/program/decoder.py` `reading_atoms`): a number stated against a date is one of the day's parts, a year or a
+day of a month, which a period states (`InPeriod`), on every list. A word stated against a date's text stays. This
+is a correction of the stock engine.
+
+**Why.** "How many talks have a recorded date on day 15 of any month" was answered 525, likely correct, by the dates
+whose text holds 15, the year 2015 among them, where 229 talks fall on a 15th and the kinds list held that reading
+already, unserved under the stock list's decided answer (the generated sweep, 2026-12-24: 5 questions so on Ted,
+Staff, Employee, Climate and Airbnbs, none warned). A period column written as text ("2003 Q1", "October") is no
+column of days and keeps its parts: "quarter holds 2020" answers fresh dev's FD-0447 to FD-0449 right.
+
 ## A check reads its number once (2026-12-24)
 
-**Decision.** A check of a column's figure against a number is not sound where its own conditions hold that same
-column against that same number (`engine/program/language.py` `is_sound`): "whether the lowest speed of the lines
-above 40 is above 40" is decided by its conditions. A count of the kept lines against the number stays ("are there
-more than 40 coasters faster than 40"). This is a correction of the stock engine: it leaves every list.
+**Decision.** A check of a column's figure against a number is not sound where its own conditions hold a column,
+whichever, against that same number (`engine/program/language.py` `is_sound`): "whether the lowest speed of the
+lines above 40 is above 40" is decided by its conditions, and so is "whether the lowest speed1_value of the lines
+whose speed1 is above 40 is above 40", the two columns holding one speed. A count of the kept lines against the
+number stays ("are there more than 40 coasters faster than 40"). This is a correction of the stock engine: it leaves
+every list.
 
 **Why.** "Do all coasters have a speed1 value above 40" was answered Yes, likely wrong, by the check its own
 conditions decide (the generated sweep's second round, 2026-12-24: 4 of the 15 questions about every line wrong
 so, each gold No); a question states its number once, as a group's kept lines (`Groups`) and lines taken by place
 (`Agg.taken`) already read it.
 
+## A part of a text the question states fills one condition; the part call's spans are distinct as written (2026-12-24)
+
+**Decision.** A part of a text the question states (a contains coordinate's text and where it sits, whichever column
+holds it) is used up by one condition, as a stated number is (`decoder._stated`): two conditions of a program never
+read the same stated part on two columns. Either of two columns holding it (`language.Either`) is still built. The
+part call offers the question's spans distinct as written (`closed.said_spans(written=True)`), so a letter that folds
+as one of the question's words folds is its own option; two spans folding alike are one text, at the likelier's
+term. The said call's spans stay folded. The first is a correction of the stock engine; the second changes only the
+late reading.
+
+**Why.** "How many listings have a name that begins with C" (Airbnb): the part call read begins with "C", which joins
+the reading on every column of text whose cells begin so, each at the one score; the late list was the conjunctions
+of three such columns ("name starts with c and host_name starts with c and description starts with c"), each scored
+three times above the one condition asked, and the warned stock answer, "name holds c" (16,091), was served; London
+the same. "How many players have a name starting with the letter A" (Fifa): the letter was folded into the article of
+"have a name", the call chose "letter A", which no name starts with, and the stock answer, "Name holds a" (9,360),
+was served where 1,458 is right.
+
 ## Whether any value repeats is asked beside whether every value is its own (2026-12-24)
 
 **Decision.** Beside the check of whether every value of a column is its own (the number of its different values
 equal to the number of lines), every list builds whether any value, and whether no value, is on more than one line
-(`decoder.check_frames`, `language.Groups` kept repeated), scored by the quantifier the reading holds. Until now the
-kinds list alone built them, where the kinds call reads groups so kept. This is a correction of the stock engine: it
-adds to the stock list's programs and moves the answers its choice decides.
+(`decoder.check_frames`, `language.Groups` kept repeated), of the reading's three likeliest columns
+(`REPEATED_COLUMNS_MOST`), where the reading holds a count of different values ("duplicate", "unique") or states the
+number 1 a value's lines are counted against ("more than once"), scored by the quantifier and by that count or number.
+Until now the kinds list alone built them, where the kinds
+call reads groups so kept. This is a correction of the stock engine: it adds to the stock list's programs and moves
+the answers its choice decides.
 
 **Why.** "Are there any duplicate songs" (Billboard) was answered False, likely correct, by whether every song is its
 own, which answers the opposite yes or no. On the live code's sweep of 40 training tables, 20 questions asking whether
 any value repeats ("are there any duplicate country codes", "does any food name appear more than once") were none of
 them decided right, and 11 were wrong with no warning; where the stock choice did not decide, the kinds list's whether
-any value is on more than one line was right.
+any value is on more than one line was right. Built of every column at first, 26 of the 47 lines listed for
+DataBench dev's "Are there any organizations in the dataset?" (063_Influencers/0) were repeats, one of each column,
+and it was answered by whether any is_organization is on more than one line, warned as before. Built only where the reading holds
+a count of different values, it was built for none of the sweep's questions it was made for: "does any name appear
+more than once" reads "once" as the number 1 and no count of different values (Titanic: the check of every name its
+own was served, True, likely correct, where no name repeats), and 9 more such questions stayed wrong with no warning.
+Built on every yes or no, it stood first on the list of "Are there foods that do not contain protein?" (DataBench dev
+056_Emoji/3: whether any Protein (g) is on more than one line), whose decided answer was then warned.
 
 ## Two groups are compared by a figure of their lines, never by their first lines (2026-12-24)
 
@@ -471,8 +768,9 @@ any value is on more than one line was right.
 calculation of them (`_contrast_show`: "how much higher was a's time than b's"), is built only where each of its two
 conditions keeps one data line; two groups of lines are compared and contrasted by a figure of their lines, counted,
 totalled or averaged (`_versus_groups`, `_contrast_agg`), and their averages and counts are built on the stock list as
-on the late one. This is a correction of the stock engine: it changes the stock list's programs and moves the answers
-its choice decides.
+on the late one. Two sides of one column are two sets of lines: no side is a part of a text (holds, begins or ends
+with) that keeps every line the other side keeps, or none but them (`_one_and_wider`). This is a correction of the
+stock engine: it changes the stock list's programs and moves the answers its choice decides.
 
 **Why.** "Is the average rank higher for Finance & Investments than for Technology" (Forbes) was answered True, very
 likely correct, by whether the first Finance line's rank is above the first Technology line's, where the averages say
@@ -480,7 +778,10 @@ False. Across the generated sweeps, 13 questions comparing two groups' averages 
 right by chance, 3 wrong with no warning (Forbes; Climate, "is the average tmin higher for Summer than for Spring";
 Airbnbs), 1 warned. "What is the difference in average wid between affection and achievement" (Happy) was answered
 115 from one line of each, where the averages differ by 372. The two questions of one line each ("is the ladder score
-of France higher than that of Jamaica", two passengers' ages) were right, and stay so.
+of France higher than that of Jamaica", two passengers' ages) were right, and stay so. With the averages and counts on
+the stock list, "what share of listings have a host response time of within an hour" (Airbnbs) was answered 1.0,
+warned, by the lines of "within an hour" over those holding "an hour", a part of the value's own words, where 0.27 is
+right: 17 such contrasts stood above the share; on the live code the late list served the same answer.
 
 **A printed line is no group** (outside review, 2026-12-24). A side that addresses a printed line (its label, a band's
 direct lines, a stated summary value: `language.addresses_printed`) names that line, however many lines print its
@@ -488,6 +789,32 @@ label, and stays a line against a line (`decoder._a_group`), read as a label is 
 dev, "did us beet sugar production exceed cane sugar production in 2021/22" (FD-0440) was answered No once the rule
 above counted every line holding each label: the cane heading and its five states, in the table printed twice, in
 short and in metric tons. The two lines' cells answer Yes, as they did before the rule.
+
+## A column the sheet types as text holds no numbers where its texts are more kinds than its figures (2026-12-24)
+
+**Decision.** A figure in a column the sheet types as text (its texts at least half of its cells,
+`engine/sheet/compiler.py` `_type_column`) is no number where the column holds more kinds of text than figures: it is
+one of the column's names or labels written in digits, and no list takes it as a measure, a bound or a side of a
+comparison (`index.number_columns`); a text the question states is still matched against it as written. A column
+holding no more kinds of text than figures is a column of figures whose missing ones the sheet writes as a few codes,
+and keeps its numbers. Whether a cell is a figure stays a condition
+(`index.mixed_columns`), and a column of times written as text keeps their seconds. This is a correction of the stock
+engine: it removes programs from the stock list and moves the answers its choice decides.
+
+**Why.** "How many characters long is the longest name" (DataBench train 045_Predict, 22 figures among 20,999 names)
+was answered 2,084, likely correct, by the highest name read as a number, where 274 is right; a name's length is a form
+of the kinds list, which the stock list's decided answer left unasked. On the generated sweeps such a column was a
+measure or a bound of 20 served answers over 9 tables: "how many names are used by only one track" as the names equal
+to 1, "what is the longest song" by the highest Song read as a number, "on average, how many posts are there per month"
+as the average of title. Every column the sheet types as text was so at first, and fresh dev lost two decided right
+answers on EPA's air quality sheet, whose pollutant columns write a missing figure as "ND" or "IN" (PM10: 205 figures,
+260 "ND"; FD-0183 and FD-0184). A label column whose labels are partly figures loses its numbers: "how many million
+homes have three or more bedrooms" (FD-0374, EIA's housing survey, where the bedroom labels run "1" to "4" and "5 or
+more") was answered by the labels at least 3, without the warning, 70.35 where 76.51 is right; the answer now owed a
+retry. EIA's period column holds 11 years beside 36 month cells of 12 names, so "did natural gas exceed coal in every
+year from 2016 through 2025" (FD-0225) is no longer read as a range of years. It was answered by whether as many lines
+fall in the range as in another, warned, and is now answered by 2016's generation against 2025's, warned; neither
+list holds the comparison year by year.
 
 ## The kinds list: a third list, for the kinds of question the kinds call reads (2026-12-23)
 
@@ -514,7 +841,7 @@ deterministic emitters:
   number of reviews per month"), each grain a program of its own for the choice to read;
 - **groups kept against the overall average** (`Groups` with `KEPT_OVERALL`): "how many seasons have an average
   temperature above the overall average", "which regions sell below the average"; the average over every data line,
-  as a line's own figure is (`CompareOwn`), counted or listed;
+  as a line's own figure is (`CompareOwn`), counted or listed; counted, by the key in the key slot (2026-12-24);
 - **a share of the lines against a stated share** (`Check` of a count over a count): "do more than half of the
   patients have more than 3 pregnancies", over every line or over the lines one of two conditions keeps, only where the
   stated number is between 0 and 1;
@@ -624,7 +951,10 @@ deterministic emitters:
   other column's number on the line; standard deviations are 1, 2 or 3 of the sample's (as STDEV) above the average
   (above, at least) or below it (below, at most); a band is the average less and plus a percent the reading states
   of it, both ends kept. Three kinds fields read them (`bound_multiple`, `bound_deviations`, `bound_within`), asked of
-  a workbook holding a column of numbers; the lowering multiplies the bound (a number times a scalar subquery or the
+  a workbook holding a column of numbers. A multiple is of each figure of the column's own the kinds call reads, or of
+  each of the four where it reads none (the own figure's options are a bound by the average or the median and the
+  rows holding an end, and "an age that is half the maximum age or more" read none: 1 of 12 right until then, the
+  sweep's second round); the lowering multiplies the bound (a number times a scalar subquery or the
   other column, the average plus or minus a number times the deviation's subquery, a band's two ends whichever is
   the lower), so both emitters run it with no new plan operation.
 - **the sheet itself: its number of columns, and the column holding the most blank cells** (an `Agg` of
@@ -678,14 +1008,15 @@ three states each had more than one million enrollees", and the answer the late 
   and the late list's does not; they take at most `KIND_PLACES` (25) of the fifty places and the late list's programs
   keep the others (`Decoder.decode_kinds`), so the choice reads a kind's forms beside the forms the late list held.
 - Where the kinds list holds such a form the choice is asked on it too, in the same round as the other two.
-- Its answer is served, with its own mark, only where neither the stock answer nor the late answer is decided and
-  the kinds answer is, on a form of its own: a program neither earlier list held. Otherwise the earlier answer, its
-  mark and the retry it owes stand.
+- Its answer is served, with its own mark, where the kinds answer is decided on a form of its own (a program neither
+  earlier list held) and neither the stock answer nor the late answer is decided, or the decided one is another
+  answer the engine marks less likely (2026-12-24, "Where both choices decide, the likelier answer is served").
+  Otherwise the earlier answer, its mark and the retry it owes stand.
 
 So no form above changes the stock list or the late list of any question by a program, a score, a place or a choice's
-body, nor an answer either of them decides; `tests.test_program`
-`test_no_form_of_the_kinds_list_stands_on_an_earlier_list` and `tests.test_answer`
-`test_a_kinds_answer_is_taken_only_where_neither_earlier_choice_decided` hold it. The prior candidate order
+body; `tests.test_program` `test_no_form_of_the_kinds_list_stands_on_an_earlier_list` and `tests.test_answer`
+`test_a_kinds_answer_is_taken_where_neither_earlier_choice_decided` and
+`test_the_likeliest_of_three_decided_answers_is_served` hold it. The prior candidate order
 (`engine/named/chooser.py`) reads a program's parts as the reading scores them (`scoring.read_names`): a kind's
 coordinate the reading does not hold is no part of a program, asked or unasked, or a prose column's words, which
 both earlier lists hold, slid two places down the stock list.
@@ -1621,7 +1952,8 @@ What the world routes answered, re-homed:
   answers 0, Neon's, where main's world route said no row matches. This is the outcome not kept on 2026-12-09 (the
   engine's answer giving way to Neon's); with the world routes deleted it stays until the decoder reads a value of a
   knowledgebase column that no line holds. The demo's expectation is the CSV's total, 0. An aggregate the decoder
-  builds over no row still says at once that no row matches (`engine/knowledge_query.py` `empty_answer`).
+  builds over no row says that no row matches (`engine/answer_presentation.py` `terminal_reply`; until
+  2026-12-27 `engine/knowledge_query.py` `empty_answer`).
 - **The rows an answer leaves out** because the cell its link reads matched nothing are named: "1 of 23 source rows
   could not be matched (Brussels (a city in Germany)) and was excluded" (`engine/program/connected.py` `unmatched`,
   from each column a place or entity link reaches that the decided program reads; `Catalog.starts`).
@@ -2461,7 +2793,7 @@ offences, and "of all cases involving a female accused, what percentage were pro
 that held them. Of HiTab's 155 dev tables, 5 held such lines, with 19 of the 300 dev questions.
 
 - **Each head stands for its block** (`engine/sheet/line_facts.py` `_totals_under_heads`): read downward again with the
-  lines each head adds up (`_heads_over`'s spans) taken out, a line whose figures tie the heads' and loose lines' sums
+  lines each head adds up (`_totals_alone`'s spans) taken out, a line whose figures tie the heads' and loose lines' sums
   is a total; the whole sum runs on, so a wider total after it ties too. Lines the other readings tied keep their
   reading.
 - **A total a later printed line adds up is a level of the same table** (`engine/sheet/compiler.py` `_read_on`): as a
@@ -3412,7 +3744,7 @@ Fresh dev's third round, the find half's misses at 59955ef6 (regress/sets/fresh_
   style or subtotal ("Northeast" over its states read a band, standing over the header's code line; "South Atlantic",
   "North Central" ... stayed records). With no band in the sheet a lone label over figures stays a record (a name with
   its figures blank).
-- **A total over two lines** (`engine/sheet/line_facts.py` `_heads_over`, `_between_pair`). In a block of two lines, the
+- **A total over two lines** (`engine/sheet/line_facts.py` `_totals_alone`, `_between_pair`). In a block of two lines, the
   line's figures that add the two (at least OVER_TIE_FIGURES, half its figures, no chance by their size) tie it when
   each figure that does not add lies between the two lines' own, as a mean, a median or a share does: a census region
   over its two divisions, buildings and floorspace added, the mean size and the share between. A figure a little past
@@ -3851,7 +4183,7 @@ Written from the fresh dev questions the engine's own answer missed and a model 
   number under below or above, and the existing comparisons and checks are built from it. The question asks for a test
   of the sign and names the other case as none: a first wording that listed "a surplus, a deficit" as examples read
   "the average monthly trade surplus", the amount of a figure, as the months above zero.
-- **A total read by the lines under it** (`engine/sheet/line_facts.py` `_heads_over`, `_no_chance`). The FAA prints each
+- **A total read by the lines under it** (`engine/sheet/line_facts.py` `_totals_alone`, `_no_chance`). The FAA prints each
   region's total over its states, Washington each county over its unincorporated and incorporated parts and the
   incorporated part over its cities. The upward reading sums every line since the last total it found, so one group
   at the table's foot that does not close (a total of three commands beside loose lines) left every total above it
@@ -5146,8 +5478,10 @@ with SheetJS, which skips bracket sections, but it also read `[h]:mm` as a date:
 
 `web/public/lib/number-format.js` now owns the rule for both importers. It keeps only real date and
 time codes, dropping quoted text, escapes, padding and bracket sections other than `[h]`, `[m]` and
-`[s]`. An elapsed duration keeps the day count Excel stores, in both importers. The upload keeps cell
-formats (`cellNF`) and returns elapsed cells to that count. SheetJS's 1900-02-29 shift is undone, and
+`[s]`. An elapsed duration kept the day count Excel stores, in both importers, until 2026-12-25: nothing
+in the CSV said 1.1458 was a time, and a timesheet's hours were added up in days. The upload keeps cell
+formats (`cellNF`) and writes an elapsed cell as the sheet shows it, `27:30` (`elapsedText`), which the
+engine reads as the length of time it is (`Column.times`). SheetJS's 1900-02-29 shift is undone, and
 the 1904 date system has no shift. All 9 shipped workbooks convert to byte-identical CSV.
 
 ## A money noun that names its table asks for that table's money total (2026-09-25)
@@ -6240,8 +6574,10 @@ A review of the 2026-10-03 changes found:
   process across all users. Now it describes visible, populated tabs only and allows four calls at once.
 - **Total rows.** The importer kept a total row as data unless every other cell was a number, so
   "Total, FR, 3" (a regional subtotal) or "Total, 150, USD" was counted twice without a word. A row
-  led by a total label now goes to the summaries table whatever else it carries
-  (`web/public/lib/workbook-import.js`, shared by uploads, Google import, Sheets and Excel).
+  led by a total label now goes to the summaries table whatever else it carries beside a figure
+  (`web/public/lib/workbook-import.js`, shared by uploads, Google import, Sheets and Excel). Beside names
+  alone the label sums nothing and the row stays: it is a header's second line ("Total | Men | Women") or a
+  heading (2026-12-25; 145 rows of 5,826 real worksheets, none of them holding a figure).
   - Summaries tables give way before a workbook is refused. Five tabs with a total row each made ten
     tables, over the eight a request may carry, and the Sheets sidebar has no picker. Every data region
     is kept, and a region whose total rows were left out says so in its import warnings.
@@ -9631,6 +9967,8 @@ filters are a reading failure, for the readers and the re-scorer.
 ## A result that holds nothing is a question back, one tab never takes a workbook down, a finished lease keeps its pod (2026-11-02)
 
 Three defects from the 100-workbook Enron test and the leases of 2026-11-01.
+
+(The first of these ended on 2026-12-27: "That nobody is so, and that a cell is blank, are answers".)
 
 **False "no data".** 34 of 186 replies said "No matching rows were found", "No value was recorded" or "No rows in your data
 match" while the rows existed: the chosen reading's result was empty, and the reply stated that as a fact about the data. A

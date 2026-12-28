@@ -417,7 +417,10 @@ def _databench_cell(value):
     plain values (``tolist``), never from its elements' reprs: numpy 2 writes a number in a list as np.int64(270815203)
     where numpy 1.26.4, the locks' and the recordings', writes 270815203, and every body of the workbook changed (a
     checkout on numpy 2 missed DataBench's 050_ING, 2026-12-21). Under numpy 1.26.4 the two read alike on all 1,569,667
-    list cells of DataBench's 80 datasets."""
+    list cells of DataBench's 80 datasets. A missing date is a blank cell, as a sheet sends it: pandas writes it NaT,
+    which is no Timestamp, and str() made it the text "NaT" on ten training tables, 18,693 of London's 75,241 last
+    reviews among them, one value the engine grouped and counted, and NYC's due_date (71,788 of 100,000 missing) a
+    column of texts (the generated sweep, 2026-12-24)."""
     if value is None or (isinstance(value, float) and math.isnan(value)):
         return None
     if isinstance(value, bool):
@@ -433,7 +436,7 @@ def _databench_cell(value):
     if isinstance(value, (int, float, str)):
         return value
     import pandas as pd
-    if isinstance(value, pd.Timestamp):
+    if value is pd.NaT or isinstance(value, pd.Timestamp):
         return None if pd.isna(value) else str(value)
     if isinstance(value, (list, tuple)):
         return str(list(value))

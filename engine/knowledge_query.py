@@ -46,38 +46,10 @@ def _row_type(split):
 
 # The order a non-geo entity lookup breaks a tie in: the name's primary entity, then the lowest numeric QID.
 _ENTITY_TIE_BREAK = "is_primary IS TRUE DESC, length(qid), qid"
-_AGGREGATE_WORDS = {"SUM": "total", "AVG": "average", "MIN": "minimum", "MAX": "maximum", "COUNT": "count"}
 DECOMPOSITION_MODEL = "engine - typed AST decomposition requested"
 # The keys of the own-data answer (engine/tables.py TableQuery.serve) a served answer carries.
 _ANSWER_KEYS = ("calculations", "currency", "views", "deterministic", "read_as", "unit", "coverage", "selection", "check",
                 "clarify", "reason", "dropped", "retry", "unmatched")
-
-
-def empty_answer(res, question):
-    """``res``, or, where it is an aggregate over no row, the engine's word that no row matches its reading: every output
-    an aggregate (the typed evidence the planner publishes, never the SQL text) and every cell of its one row empty.
-    SQL returns one all-NULL row for SUM/AVG/MIN/MAX over an empty relation, which rendered as a blank answer: "total
-    budget in Africa" over a sheet with no African row (2026-09-08). The engine says so at once, naming the aggregate in
-    the person's words ("no rows matched, so there is nothing to SUM" was the whole answer, 2026-10-04), its own answer
-    rather than a retry's. An unmet calculation that empties the total is said before this (``KnowledgeQuery.serve``).
-    COUNT yields 0, never NULL, and stays a real answer; a plain SELECT is untouched."""
-    if not isinstance(res, dict) or res.get("clarify") or res.get("error"):
-        return res
-    rows = (res.get("result") or {}).get("rows")
-    if not rows or len(rows) != 1 or any(cell not in (None, "") for cell in rows[0]):
-        return res
-    outputs = [out for branch in ((res.get("computation") or {}).get("branches") or ())
-               for out in (branch.get("outputs") or ())]
-    if not outputs or not all(out.get("aggregate_functions") for out in outputs):
-        return res
-    named = " or ".join(dict.fromkeys(
-        _AGGREGATE_WORDS.get(str(fn).upper(), "result")
-        for fn in sorted({str(fn) for out in outputs for fn in out["aggregate_functions"]})))
-    return {"question": question, "as_of": res.get("as_of"), "clarify": True,
-            "result": None, "error": None, "original_sql": res.get("sql"),
-            "reason": (f"No rows in your data match this question, so there is no {named} to report. "
-                       "Did you mean a different name, place or date?"),
-            "model": "engine - clarify (the query matched no rows)"}
 
 
 class KnowledgeQuery(TableQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, EntityQuery, KnowledgeTableQuery):
@@ -576,7 +548,7 @@ class KnowledgeQuery(TableQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, Ent
         except Exception as error:                       # noqa: BLE001 - the planner's names stand
             print(f"workbook not compiled for a column's name: {type(error).__name__}", flush=True)
             return True
-        return any(fold(column.name) == fold(name) for table in prepared.catalog.tables for column in table.columns)
+        return any(fold(held) == fold(name) for table in prepared.catalog.tables for column in table.columns for held in column.called)
 
     @staticmethod
     def _compiled_numbers(norm, name):
@@ -591,7 +563,7 @@ class KnowledgeQuery(TableQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, Ent
         except Exception as error:                       # noqa: BLE001 - the refusal stands
             print(f"workbook not compiled for a column's type: {type(error).__name__}", flush=True)
             return False
-        kinds = [column.kind for table in prepared.catalog.tables for column in table.columns if fold(column.name) == fold(name)]
+        kinds = [column.kind for table in prepared.catalog.tables for column in table.columns if any(fold(held) == fold(name) for held in column.called)]
         return bool(kinds) and all(kind == V_NUMBER for kind in kinds)
 
     @classmethod
@@ -622,8 +594,7 @@ class KnowledgeQuery(TableQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, Ent
         TableQuery.serve), over the workbook the request's links connect (``link_request``), with its mark. A total or
         average of a column the question names whose cells are not all numbers is refused naming the cells
         (``_measure_refusal``); a question longer than one query asks for its decomposition; a calculation the reading
-        did not realize says why (engine/calculations calculation_clarify); an aggregate over no row says no row
-        matches (``empty_answer``). An answer that reads amounts converted at the
+        did not realize says why (engine/calculations calculation_clarify). An answer that reads amounts converted at the
         knowledgebase's exchange rates says when that table is past its declared cadence (``_table_freshness``)."""
         as_of = as_of or date.today().isoformat()
         norm, fks = self.ingest(tables, explicit_fks=explicit_fks)
@@ -652,4 +623,4 @@ class KnowledgeQuery(TableQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, Ent
         if (res.get("currency") or {}).get("realization") == "converted":
             database = self._database()
             res["warnings"] = self._table_freshness(database.connection, "exchange_rate", as_of)
-        return empty_answer(res, question)
+        return res

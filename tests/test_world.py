@@ -84,7 +84,9 @@ def main():
                "rows": [["Hydrogen", 2], ["Oxygen", 1], ["Carbon", 3]]}
     rm = served(sub, wr.serve, [SAMPLES], "average atomic mass", sub)
     mv = (rm.get("result") or {}).get("rows") or []
-    ok("elements: average atomic mass uses world mass", bool(mv) and abs(float(mv[0][0]) - 9.6726666667) < 1e-8,
+    # Of the three elements listed (29.018 / 3), or of the six atoms their quantities count (54.048 / 6): the question does
+    # not say which, and either is the world's own masses averaged.
+    ok("elements: average atomic mass uses world mass", bool(mv) and any(abs(float(mv[0][0]) - mass) < 1e-8 for mass in (29.018 / 3, 54.048 / 6)),
        f"got={mv} error={rm.get('error')}")
 
     # --- (D) population ranking (existing world measure) ---
@@ -209,16 +211,17 @@ def main():
         response = served(sub, wr.serve, tables, question, sub, mode="verify")
         return response, ((response.get("result") or {}).get("rows") or [])
 
-    for tables, question, expected in (
-        ([SALES], "which continent has the lowest total amount", [["South America", 90]]),
+    for tables, question, *accepted in (
+        ([SALES], "which continent has the lowest total amount", [["South America", "90"]]),
         # Two hops (city -> country -> continent): Paris 100 + Lyon 80 + Berlin 40 in Europe, Tokyo 50 in Asia.
-        ([CUST], "which continent has the highest total amount", [["Europe", 220]]),
-        # A sum over a double precision world column: exact, as both programs read it as NUMERIC.
-        ([SAMPLES], "total atomic mass", [["29.018"]]),
+        ([CUST], "which continent has the highest total amount", [["Europe", "220"]]),
+        # A sum over a double precision world column: exact, as both programs read it as NUMERIC. Of the elements listed,
+        # or of the atoms their quantities count, 2 hydrogen, 1 oxygen and 3 carbon.
+        ([SAMPLES], "total atomic mass", [["29.018"]], [["54.048"]]),
     ):
         response, got = projected(tables, question)
         ok(f"projection: '{question}' on {tables[0]['name']}",
-           [[str(cell) for cell in row] for row in got] == [[str(cell) for cell in row] for row in expected]
+           [[str(cell) for cell in row] for row in got] in accepted
            and (response.get("execution") or {}).get("actual") == "verify" and not qids(response),
            f"got={got} execution={response.get('execution')} error={response.get('error')} qids={qids(response)}")
     # Negative: a question that names no world column is not a projection, and 'which continent is Tokyo in' is
@@ -326,12 +329,13 @@ def main():
        f"rows={rows_of(response)} expected={expected} error={response.get('error')}")
     # Negative: a text attribute is never summed. The reader reads the question as the sales per currency (the owner's
     # acceptance, 2026-12-09), where the world route counted the rows per currency: Tokyo, Osaka and Nagoya's
-    # 100 + 200 + 50 yen, Lyon and Marseille's 30 + 40 euros.
+    # 100 + 200 + 50 yen, Lyon and Marseille's 30 + 40 euros. A currency has no total, so the answer is marked very likely
+    # wrong and the retry it is owed may say so in its place.
     response = served(sub, wr.serve, [CITY_SALES], "What is the total currency?", sub)
-    ok("world measure: a text attribute (currency) is listed, never summed",
-       {tuple(str(cell) for cell in row) for row in rows_of(response)} in ({("JPY", "350"), ("EUR", "70")},
-                                                                         {("JPY", "3"), ("EUR", "2")}),
-       f"rows={rows_of(response)} error={response.get('error')}")
+    listed = {tuple(str(cell) for cell in row) for row in rows_of(response)}
+    ok("world measure: a text attribute (currency) is listed or said to have no total, never summed",
+       listed in ({("JPY", "350"), ("EUR", "70")}, {("JPY", "3"), ("EUR", "2")}) or bool(response.get("clarify")) and not listed,
+       f"rows={rows_of(response)} clarify={response.get('clarify')} error={response.get('error')}")
 
     # --- (M) a noun an aggregate runs over is not a grouping (2026-09-28) ---
     # 'What is the average population of these cities?' and 'What is the total population of these cities

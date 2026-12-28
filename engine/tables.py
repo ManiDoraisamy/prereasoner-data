@@ -12,11 +12,13 @@ from __future__ import annotations
 import csv as _csv
 import itertools
 import re
+from decimal import Decimal
 from engine.numeric import parse_decimal, wire_decimal, wire_rows, observed_numeric_affinity, stored_as_numbers, has_integer_padding
 from engine.relations import relate
 from engine.request_validation import MAX_TABLE_TOTAL_CHARS, canonical_table_name
 from engine.column_names import canonical_columns
 from engine.sheet.payload import INDENT_LEVEL
+from engine.sheet.values import digits_kept, dotted_columns, thousands_dotted
 
 # A cell may be as long as the request's characters: the csv module's own field limit (131,072 characters) failed a
 # question on a CSV whose cell held a long text (tests/test_request_limits.py).
@@ -106,11 +108,12 @@ def tab_names(tables) -> dict[str, str]:
 
 def sheets_held(tables, uploaded, conversation=None):
     """What each of the request's first ``uploaded`` tables, its uploaded sheets, holds as every question over them reads
-    it: [{"sheet": the name its person gave it, "tables": [{"title", "rows", "columns", "lines"}]}], in the workbook's order. A
+    it: [{"sheet": the name its person gave it, "tables": [{"title", "rows", "totals", "columns", "lines"}]}], in the workbook's order. A
     sheet's tables are the compiled workbook's (engine/prepared.py prepared_workbook, the one the question's own reading
     prepares), so a title over the header, a total under the rows or a second table beside the first is told as the
     engine reads it: the first line of an uploaded sheet named the columns of 19 of 36 real sheets (2026-12-25).
-    ``rows`` counts its records, without the subtotals and totals it prints; ``title`` is the line that names the table
+    ``rows`` counts its records and ``totals`` the subtotals and totals it prints: a budget of Rent, Power and Total was
+    told as two rows, where its person sees three (the review of 2026-12-27); ``title`` is the line that names the table
     where the sheet has one, else None; ``columns`` are the sheet's own, none the reading derives from them. A table the
     reading finds no header over names no column: ``columns`` is None, ``rows`` counts its lines, a title over them
     among them, and ``lines`` holds the first two as the sheet writes them. A tab of a header alone ("Task", "Owner") is
@@ -134,13 +137,13 @@ def sheets_held(tables, uploaded, conversation=None):
 
     def told(table):
         if table.header_rows:
-            return {"title": table.name if table.name != table.tab else None, "rows": len(table.lines),
+            return {"title": table.name if table.name != table.tab else None, "rows": len(table.lines), "totals": len(table.printed),
                     "columns": [column.name for column in table.columns if column.col > 0], "lines": None}
         rows = sorted({int(re.search(r"\d+", address)[0]) for address, _text in table.context.titles}
                       | {line.row for line in (*table.lines, *table.printed)})
         lines = [[str(int(cell) if isinstance(cell, float) and cell.is_integer() else cell).strip()
                   for cell in written[table.tab][row - 1] if cell is not None] for row in rows[:2]]
-        return {"title": None, "rows": len(rows), "columns": None, "lines": [[cell for cell in line if cell] for line in lines]}
+        return {"title": None, "rows": len(rows), "totals": 0, "columns": None, "lines": [[cell for cell in line if cell] for line in lines]}
 
     for entry in prepared.catalog.tables:
         if entry.kind == KIND_TABLE and entry.table.tab in held and entry.table.lines:
@@ -282,15 +285,35 @@ def parse_rows(text, cells=None):
 _PLAIN_NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
 
 
-def sheet_cell(value):
+def sheet_cell(value, dotted=False):
     """A cell a sheet holds as text, as the sheet compiler is given it (engine/sheet): a plain number is a number, and
     every other text ("$1,234.50", "25%", "1,370 tons", a date, a name) stays as written for the sheet's own reader,
     which reads its number, unit, percent or day. A cell that is not text is kept. Typed as parse_rows types a cell
     (_typed), "25%" would be 25 and "$1,234.50" a bare amount; left all text, a column of small whole numbers reads
-    as labels and the first line of figures joins the header."""
-    if isinstance(value, str) and _PLAIN_NUMBER.fullmatch(value.strip()):
+    as labels and the first line of figures joins the header. ``dotted``: of a column that sets its thousands apart by dots
+    (_sheet_cells), whose "1.200" stays as written, 1,200 to the sheet's reader and no number to this one. Digits a number
+    does not give back stay as written too ("02139", an account of nineteen digits: engine/sheet/values.py digits_kept)."""
+    if isinstance(value, str) and _PLAIN_NUMBER.fullmatch(value.strip()) and not (dotted and thousands_dotted(value)) and not digits_kept(value):
         return float(value)
     return value
+
+
+def _sheet_cells(rows, own=False):
+    """A sheet's rows with each cell as ``sheet_cell`` gives it. ``own``: rows this reading made, each cell put in its
+    place in them, so no sheet of millions of cells is held twice."""
+    dotted = frozenset()
+    if any(isinstance(cell, str) and thousands_dotted(cell) for row in rows for cell in row):
+        texts = {}
+        for row in rows:
+            for at, cell in enumerate(row):
+                if cell and isinstance(cell, str):
+                    texts.setdefault(at, []).append(cell)
+        dotted = dotted_columns(texts)
+    if not own:
+        return [[sheet_cell(cell, at in dotted) for at, cell in enumerate(row)] for row in rows]
+    for row in rows:
+        row[:] = [sheet_cell(cell, at in dotted) for at, cell in enumerate(row)]
+    return rows
 
 
 _INDENT_MARKS = ("\n ", ", ", '" ', "\n\u00a0", ",\u00a0", '"\u00a0')
@@ -347,12 +370,12 @@ def table_grid(name, csv_text=None, header=None, rows=None, imported=None, cells
     unit the conversation states for a column (dataset semantics) rides on the grid as its "units"
     (engine/sheet/payload.py), never as a column the reading sees. ``cells``: the CSV's reading (read_csv), when read."""
     if csv_text is None:
-        return Grid({"name": str(name), "rows": [list(header), *[[sheet_cell(cell) for cell in row] for row in rows]]})
+        return Grid({"name": str(name), "rows": [list(header), *_sheet_cells(rows)]})
     if cells is None:
         cells = read_csv(csv_text)
     width = max((index + 1 for row in cells for index, value in enumerate(row) if value.strip()), default=0)
     lines = _filled_lines(cells)
-    grid = [[sheet_cell(_unquote(value)) for value in row[:width]] for row in itertools.islice(cells, lines)]
+    grid = _sheet_cells([[_unquote(value) for value in row[:width]] for row in itertools.islice(cells, lines)], own=True)
     indents = {at: indent for at, indent in _line_indents(csv_text or "", cells, imported).items() if at < lines}
     titles = (imported or {}).get("titles") or []
     over = 0
@@ -501,7 +524,7 @@ class TableQuery:
         return PoolSelection(tuple(pool), ranking, None if erred else said.pick, said.mark,
                              said.pick if erred else None, said.kind == WARNED, said.uncertain, said.runner_up,
                              said.probabilities, said.listed_programs, said.listed_rows, catalog, store, _path_converts(question, targets),
-                             said.alike, said.sure, said.listing, said.decided)
+                             said.alike, said.sure, said.unheld, said.thing, said.listing, said.decided)
 
     @staticmethod
     def workbook(question, tables, database):
@@ -574,7 +597,7 @@ class TableQuery:
             record = current_execution_record()
             if record is not None and selection.catalog is not None:
                 record["owed"] = selection.owed(index)
-            overlay_result(record or {}, result["columns"], result["rows"])
+            overlay_result(record or {}, result["columns"], result["rows"], selection.order(index))
         return candidate, result, None
 
     def retry_answer(self, tables, question, explicit_fks=()):
@@ -781,7 +804,7 @@ class TableQuery:
                     if likeliest is not None:
                         candidate, result, err = self._run_member(selection, selection.erred, tablemap)
                         check = {"state": "erred", "level": VERY_LIKELY_WRONG, "confidence": _rounded(selection.confidence),
-                                 "reason": erred_reason(read_as_of(likeliest), selection.confidence)}
+                                 "reason": erred_reason(read_as_of(likeliest), selection.confidence, selection.unheld)}
                     else:
                         err = NO_CANDIDATE
                         check = {"state": "erred", "level": VERY_LIKELY_WRONG, "confidence": None,
@@ -789,10 +812,11 @@ class TableQuery:
         sql = candidate.sql if candidate is not None else None
         computation = None
         if candidate is not None:
+            index = selection.selected if selection.selected is not None else selection.erred
             # The evidence names the columns as the request names them (``request_named``): the grain a total is
             # computed per is "bank → country" on "deposits", not c3_f on _t0, and the result's provenance reads it.
             from engine.calculations import describe_computation
-            computation = request_named(describe_computation(candidate.query), selection.catalog)
+            computation = request_named(describe_computation(candidate.query, selection.order(index)), selection.catalog)
         response = {
             "question": question,
             "sql": sql,
@@ -833,13 +857,17 @@ class TableQuery:
                 response["check"] = answer_check(selection, candidate)
             # The lines the answer leaves out because the cell its link reads matched nothing are said, by name.
             from engine.program.connected import unmatched
-            index = selection.selected if selection.selected is not None else selection.erred
             missed = unmatched(selection.catalog, selection.programs[index]) if index is not None and selection.programs else None
             if missed is not None:
                 response["unmatched"] = missed
+            # how the reply writes a one-cell answer: a share of a whole as a percentage (0.3 is stated as 30%), a year or
+            # a code as it is
+            from engine.program.output import reply_unit
             from engine.sql_ast import share_output
-            if share_output(candidate.query):
-                response["unit"] = "percent"         # a share of a whole: 0.3 is stated as 30%
+            unit = ("percent" if share_output(candidate.query) else
+                    reply_unit(selection.programs[index], selection.catalog, selection.thing) if index is not None and selection.programs else None)
+            if unit is not None:
+                response["unit"] = unit
             # The Decisions path's reading is its own certificate for the calculation it chose: the registry
             # (engine/calculations) reads the request's schema and the path's programs read its store tables, so the
             # registry can never find a ratio, a rate or a currency filter in this query, and its gate would ask back
@@ -967,8 +995,10 @@ class StoreNames:
     a column a key holds from another request table is that table's ("customers", "tier"); a fold is spelled as the
     sheet writes it; a line's own column (its role, its label, its place) is the engine's. The trail's sides of a store
     table (store.py trail_table) are named as the table's own columns, and each converted column's rate and the
-    rate's day as the conversion's. For display only: both programs keep the store's names and folds (rule 1), as an
-    entity's QID is kept."""
+    rate's day as the conversion's. A table the engine laid out anew (engine/sheet/arranged.py) is its upload's: its cells
+    are badged by the tab they stand on, a change computed from two of them as computed, and a later stage that reads it
+    names its rearranged sheet (``arranged``). For display only: both programs keep the store's names and folds (rule 1),
+    as an entity's QID is kept."""
 
     # a line's own store columns (engine/program/store.py LINE_LAYOUT) and the row id SQLite gives each line
     # a line's place reads "row position", as a filter on it does ("row position > 3"): an anchored reading's step read
@@ -991,8 +1021,9 @@ class StoreNames:
         twice."""
         return StoreNames(self.catalog, plan)
 
-    def _sides_through(self, plan) -> dict[tuple[str, int], str]:
-        """{(a side's store table, position) -> the key the side is reached through, as the request names it} for each
+    def _sides_through(self, plan) -> dict[tuple[str, int, bool], str]:
+        """{(a side's store table, position, whether it is the key a column of the side's own table is into the same table:
+        store.py key_column) -> the key the side is reached through, as the request names it} for each
         side of ``plan`` that holds a table reached by two chains of keys or more, and for each side whose chain passes
         through such a table: the orders' Plan and the customers' Tier both key the tiers, and a reading of both
         discounts showed two columns headed "tiers: Discount" and a filter "where Discount = '10' and Discount = '5'"
@@ -1000,35 +1031,41 @@ class StoreNames:
         and the referrer), the referrer's tier's Discount, the tiers reached once, read on the total's sheet as the
         customer's (Q2). Each column there is headed by its key ("Discount (Plan)", "Discount (Referrer → Tier)"), its
         badge still the table it is a line of; a table reached by one chain through tables reached once keeps its own
-        names."""
-        from engine.program.store import position_of, trail_of
+        names. A side that holds lines of the table itself, a person's boss on the same list, is reached twice too, by
+        no key and by one: its columns showed "Reports to → Name" as a column of the upload, which has none
+        (2026-12-25)."""
+        from engine.program.store import READ, key_column, position_of, trail_of
 
         sides = []
         doubled: set[tuple[str, str]] = set()      # (store table id, request table) reached by two chains or more
         for spec in plan.tables:
             side = trail_of(spec.name)
-            if side is None or side[1] not in self.catalog.by_id or side[0] not in self.catalog.by_id:
+            if side is None or side[1] not in self.catalog.by_id and side[1] != READ or side[0] not in self.catalog.by_id:
                 continue
             table_id, part = side
             held = self.catalog.table(table_id)
-            positions = sorted({position for column in spec.columns if (position := position_of(column.name)) is not None
-                                and position < len(held.table.columns)})
-            chains = {position: self._chain(table_id, position, part) for position in positions}
-            sides.append((spec.name, table_id, part, chains))
-            if len(set(chains.values())) > 1:
-                doubled.add((table_id, part))
-        through: dict[tuple[str, int], str] = {}
+            columns = sorted({(position, column.name == key_column(position)) for column in spec.columns if (position := position_of(column.name)) is not None
+                              and position < len(held.table.columns)})
+            # a column read out of a cell a key reaches stands on a sheet of its own (store.py READ), headed as the cell is
+            parts = {part} if part != READ else {self.catalog.owner(table_id, position)[0] for position, _key in columns if self.catalog.hops(table_id, position)}
+            for part in sorted(parts):
+                chains = {(position, key): self._chain(table_id, position, part, key) for position, key in columns
+                          if side[1] != READ or self.catalog.hops(table_id, position) and self.catalog.owner(table_id, position)[0] == part}
+                sides.append((spec.name, table_id, part, chains))
+                if len(set(chains.values())) > 1 or part == table_id:
+                    doubled.add((table_id, part))
+        through: dict[tuple[str, int, bool], str] = {}
         for name, table_id, part, chains in sides:
             held = self.catalog.table(table_id)
-            keys = {self._chain(table_id, key, part): key for key in range(len(held.table.columns))
+            keys = {self._chain(table_id, key, part, True): key for key in range(len(held.table.columns))
                     if (parent := self.catalog.parent(table_id, key)) is not None and parent[0] == part}
-            for position, chain in chains.items():
+            for column, chain in chains.items():
                 passed = {self.catalog.parents[hop][0] for hop in chain[:-1] if hop in self.catalog.parents}
                 if ((table_id, part) in doubled or any((table_id, other) in doubled for other in passed)) and chain in keys:
-                    through[(name, position)] = held.column_name(keys[chain])
+                    through[(name, *column)] = held.column_name(keys[chain])
         return through
 
-    def _reaching(self, table: str, held, position: int) -> list[str] | None:
+    def _reaching(self, table: str, held, position: int, key: bool = False) -> list[str] | None:
         """[table, header] of the column whose cells reach the side of a key's table that store table ``table`` is, for
         the side's key column at ``position``, as the sheet heads it (the key's own table's column, _named, with its own
         key where its side is headed by one); None for every other column. The sheet contract reads each side's key
@@ -1038,21 +1075,22 @@ class StoreNames:
 
         side = trail_of(table)
         parent = self.catalog.parent(held.id, position)
-        if side is None or side[1] not in self.catalog.by_id or parent is None or parent[0] != side[1]:
+        if side is None or side[1] not in self.catalog.by_id or parent is None or parent[0] != side[1] or self.catalog.keys_again(held.id, position, side[1]) and not key:
             return None
         owner_id, at = self.catalog.owner(held.id, position)
         if owner_id == held.id:
             return [held.tab, held.column_name(position)]
         owner = self.catalog.table(owner_id)
-        words = self._through.get((trail_table(held.id, owner_id), position))
+        words = self._through.get((trail_table(held.id, owner_id), position, False))
         return [owner.tab, f"{owner.column_name(at)} ({words})" if words else owner.column_name(at)]
 
-    def _chain(self, table_id: str, position: int, part: str) -> tuple:
+    def _chain(self, table_id: str, position: int, part: str, key: bool = False) -> tuple:
         """The chain of keys by which ``table_id``'s column at ``position`` stands on the side of request table ``part``:
         a key into it, its hops and itself; a column that restates one of the table's, its key's; a column it holds,
-        its hops (Catalog.hops)."""
+        its hops (Catalog.hops), one of its own that keys it again among them, but for the ``key`` it is there
+        (store.py key_column)."""
         parent = self.catalog.parent(table_id, position)
-        if parent is None or parent[0] != part:
+        if parent is None or parent[0] != part or not key and self.catalog.keys_again(table_id, position, part):
             restated = self.catalog.restates(table_id, position, part)
             if restated is None:
                 return self.catalog.hops(table_id, position)
@@ -1060,18 +1098,22 @@ class StoreNames:
         return (*self.catalog.hops(table_id, position), self.catalog.owner(table_id, position))
 
     def _held(self, table: str):
-        from engine.program.store import peers_of, table_id_of, trail_of
+        from engine.program.store import items_of, peers_of, table_id_of, trail_of
 
         if not table.startswith("_"):
             return None
-        side = trail_of(table)
+        side = trail_of(table) or items_of(table)
         return self.catalog.by_id.get(side[0] if side is not None else peers_of(table) or table_id_of(table))
 
     def _own(self, table: str) -> dict[str, str]:
         """{a column store table ``table`` holds of each line, not of a position -> its name}: a line's own columns,
-        and on a melted view each cell's column and the cell (PEERS)."""
-        from engine.program.store import peers_of
+        on a melted view each cell's column and the cell (PEERS), and beside a list's items each item, named as the
+        Result names its groups (output.py)."""
+        from engine.program.store import ITEM, items_of, peers_of
 
+        items = items_of(table)
+        if items is not None:
+            return {**self._LINE, ITEM: f"item of {self.catalog.table(items[0]).column_name(items[1])}"}
         return {**self._LINE, **self.PEERS} if peers_of(table) else self._LINE
 
     def peer_column(self, table: str, position: int) -> str | None:
@@ -1091,27 +1133,52 @@ class StoreNames:
         read = self.catalog.conversions.get((side[0], rate[0]))
         return None if read is None else (rate[0], rate[1], read)
 
-    def _named(self, held, position: int, side: str | None = None, restated: tuple[int, int] | None = None) -> tuple[str, str]:
+    def _figure(self, table: str, column: str) -> tuple[int, str, str] | None:
+        """(the change's position, "now" or "was", its name) of a column of the figures a change is computed from (store.py
+        ensure_figures): "Revenue" beside "Revenue, the year before"; None for every other column."""
+        from engine.program.store import FIGURES, figure_of, trail_of
+
+        side, figure = trail_of(table), figure_of(column)
+        if side is None or side[1] != FIGURES or figure is None:
+            return None
+        step = self.catalog.table(side[0]).steps[figure[0]]
+        return (*figure, step.figure if figure[1] == "now" else f"{step.figure}, {step.before}")
+
+    def arranged(self, table: str) -> str | None:
+        """The store table of the lines store table ``table`` holds, itself, a side or a melted view of it, where the
+        engine laid them out anew: its rearranged sheet shows them. None for every other table."""
+        from engine.program.store import sql_table
+
+        held = self._held(table)
+        return None if held is None or held.layout is None else sql_table(held.id)
+
+    def arranged_label(self, table: str) -> str:
+        """What a rearranged sheet did to the upload, its step's label: "each column of Table 20 a line"."""
+        return self._held(table).layout.said
+
+    def _named(self, held, position: int, side: str | None = None, restated: tuple[int, int] | None = None, key: bool = False) -> tuple[str, str]:
         """(tab, column name) of ``held``'s column at ``position``: a column a key holds from another request table by
         the table's own column it holds (Catalog.owner: the customers' Tier, a key into the tiers, is the customers'),
         any other, the key itself among them, by its own table's; on the side of a key's table (``side``, that table's
         id: store.py trail_table) the key into it, of this table's or one a key holds (Catalog.parent), by that table's
         own key, and a column there that restates one of this table's by the other table's own (``restated``:
         _restated)."""
+        from engine.program.language import Col
+
         if restated is not None:
             key, at = restated
             other = self.catalog.table(self.catalog.parents[(held.id, key)][0])
             return other.tab, other.column_name(at)
         parent = self.catalog.parent(held.id, position) if side is not None else None
-        if parent is not None and parent[0] == side:
+        if parent is not None and parent[0] == side and (key or not self.catalog.keys_again(held.id, position, side)):
             other = self.catalog.table(parent[0])
             return other.tab, other.column_name(parent[1])
         if held.table.columns[position].col == -1:
             owner_id, owner = self.catalog.owner(held.id, position)
             owner_table = self.catalog.table(owner_id)
-            if owner_id != held.id and owner_table.columns[owner].col != -1:
+            if (owner_id != held.id or side == held.id) and not self.catalog.reached(Col(held.id, position)):
                 return owner_table.tab, owner_table.column_name(owner)
-        return held.tab, held.column_name(position)
+        return held.upload, held.column_name(position)
 
     def _side(self, table: str) -> str | None:
         """The request table whose side of the trail store table ``table`` is (store.py trail_table), or None."""
@@ -1135,19 +1202,27 @@ class StoreNames:
         held = self._held(table)
         if held is None:
             return None
-        rate = self._rate(table, column)
+        rate, figure = self._rate(table, column), self._figure(table, column)
         if rate is not None:
             return self._rate_name(held, *rate)
-        from engine.program.store import characters_column, words_column
+        if figure is not None:
+            return figure[2]
+        from engine.program.store import characters_column, key_column, ranges_of, words_column
 
         position = position_of(column)
         if position is None or position >= len(held.table.columns):
             return self._own(table).get(column, column)
-        named = self._named(held, position, self._side(table), self._restated(table, held, position))[1]
-        if (table, position) in self._through:
-            named = f"{named} ({self._through[(table, position)]})"
-        from engine.program.store import hour_column
+        if ranges_of(column) is not None:     # the range its number is in, named as the Result names its groups (output.py)
+            return f"range of {held.column_name(position)}"
+        key = column == key_column(position)
+        named = self._named(held, position, self._side(table), self._restated(table, held, position), key)[1]
+        if (table, position, key) in self._through:
+            named = f"{named} ({self._through[(table, position, key)]})"
+        from engine.program.names import STORED_GRAIN_WORDS
+        from engine.program.store import grain_of, hour_column
 
+        if (grain := grain_of(column)) is not None:     # the week, the quarter, the half year or the decade its day stands in, named the same way
+            return f"{STORED_GRAIN_WORDS[grain]} of {named}"
         # a time column's hour of the day is a figure of its own, named as the Result names its groups (output.py):
         # "which hour of the day has the most respondents by submitted at" had no column of hours (2026-12-23)
         if column == hour_column(position):
@@ -1166,7 +1241,7 @@ class StoreNames:
     def provenance(self, table: str, column: str) -> dict | None:
         """The badge of ``column`` (engine/provenance.py's record), or None for a table or column that is no store's."""
         from engine.program.language import Col
-        from engine.program.store import characters_column, position_of, words_column
+        from engine.program.store import ITEM, characters_column, items_of, key_column, position_of, ranges_of, words_column
 
         held = self._held(table)
         if held is None:
@@ -1180,30 +1255,53 @@ class StoreNames:
             # (the client's "exchange rates" step; the outside review of U1, 2026-12-15)
             return {"kind": "reference", "source": "European Central Bank", "table": RATES_SHEET, "column": name,
                     "operation": "knowledgebase lookup"}
+        figure = self._figure(table, column)
+        if figure is not None:
+            return {"kind": "input", "source": "upload", "table": held.upload, "column": figure[2]}
         position = position_of(column)
         if position is None or position >= len(held.table.columns):
             own = self._own(table)
             if column not in own:
                 return None
+            if column == ITEM:     # one of the things its line's cell lists
+                return {"kind": "derived", "source": "Prereasoner", "column": own[column], "operation": "item",
+                        "inputs": [held.column_name(items_of(table)[1])]}
             # a melted view's cells are badged as such, headed by their name as a line's own columns are
             # (web/public/lib/workbook.js splitCol, tests/test_datasets.py _header)
             return {"kind": "derived", "source": "Prereasoner", "column": own[column],
                     "operation": "line" if column in self._LINE else "cells"}
-        restated = self._restated(table, held, position)
-        tab, name = self._named(held, position, self._side(table), restated)
-        through = self._through.get((table, position))
+        if (ranges := ranges_of(column)) is not None:     # told by the number beside it, no cell of the upload
+            return {"kind": "derived", "source": "Prereasoner", "column": self.column(table, column), "operation": "range",
+                    "inputs": [held.column_name(position)], "ranges": list(ranges)}
+        if position in held.stepped:     # a change: computed from two cells of the upload, and no cell of it
+            return {"kind": "derived", "source": "Prereasoner", "column": held.column_name(position), "operation": "change"}
+        if held.layout is not None and held.layout.tallied and held.table.columns[position].col == held.layout.beside:
+            # the number in the brackets after an item, 1 beside one with none: read from the upload's cells, not one of them
+            return {"kind": "derived", "source": "Prereasoner", "column": held.column_name(position), "operation": "tally"}
+        restated, key = self._restated(table, held, position), column == key_column(position)
+        tab, name = self._named(held, position, self._side(table), restated, key)
+        through = self._through.get((table, position, key))
         if through is not None:     # the key a side of a table reached twice is reached through (_sides_through)
             name = f"{name} ({through})"
-        from engine.program.store import hour_column
+        from engine.program.names import STORED_GRAIN_WORDS
+        from engine.program.store import grain_of, hour_column
 
+        if (grain := grain_of(column)) is not None:     # told by the day beside it, no cell of the upload
+            return {"kind": "derived", "source": "Prereasoner", "column": self.column(table, column), "operation": STORED_GRAIN_WORDS[grain]}
         if column == hour_column(position):     # read from the upload's cells, not one of them
             return {"kind": "derived", "source": "Prereasoner", "column": self.column(table, column), "operation": "hour"}
         if column in (words_column(position), characters_column(position)):     # counted from the upload's cells, not one of them
             return {"kind": "derived", "source": "Prereasoner", "column": self.column(table, column), "operation": "words" if column == words_column(position) else "characters"}
+        read = self.catalog.read_out(Col(held.id, position)) if restated is None else None
+        if read is not None:     # read out of the upload's cells, beside which it stands, not one of them
+            owner = self.catalog.table(read[0])
+            cells = [owner.column_name(at) + (f" ({through})" if through else "") for at in owner.columns[read[1]].of]
+            return {"kind": "derived", "source": "Prereasoner", "column": name, "inputs": cells, **({"through": through} if through else {}),
+                    "operation": "read from " + " and ".join(cells) + (" and the sheet's notes" if not owner.columns[read[1]].path else "")}
         if not self.catalog.reached(Col(held.id, position)) or restated is not None:
             # a column a key's side restates is the other table's own column, its cells the upload's: never the
             # conversion or the lookup of the column it restates
-            reaching = self._reaching(table, held, position)
+            reaching = self._reaching(table, held, position, key)
             return {"kind": "input", "source": "upload", "table": tab, "column": name, **({"through": through} if through else {}),
                     **({"reached_by": reaching} if reaching else {})}
         root_id, root = self.catalog.identities.get((held.id, position), (held.id, position))
@@ -1213,9 +1311,16 @@ class StoreNames:
                 "column": name, "operation": "amount × rate" if converted else "knowledgebase lookup", **({"through": through} if through else {})}
 
     def value(self, table: str, column: str, value):
-        """``value`` of ``column`` as the sheet writes it: a fold in its spelling, a tab by the name its person gave it
-        (CatalogTable.tab_name), any other cell as it is."""
-        from engine.program.store import LABEL, LINE, fold_column, position_of
+        """``value`` of ``column`` as the sheet writes it: a fold in its spelling, a tab by the name its
+        person gave it (CatalogTable.tab_name); of a table laid out anew, a percent as
+        the upload and the Result write it ("73.5%", a change of "25%": the store's 0.25 under "percent change" read as a
+        quarter of a percent, 2026-12-25); a time as its column's cells write one (9.4167 hours are 9:25); a day or a month
+        of a column written without a year in its own words ("May 2", "May"), the year it stands in (Column.no_year) being
+        none of the sheet's; the first day of a month a cell writes as that cell writes it ("Dec 2025"); any other cell as
+        it is."""
+        from engine.program.execute import day_words, month_names
+        from engine.program.store import LABEL, LINE, day_column, fold_column, number_column, position_of, text_column
+        from engine.sheet.values import parse_number
 
         held = self._held(table)
         if held is not None and column == LINE and isinstance(value, int) and not isinstance(value, bool):
@@ -1223,7 +1328,21 @@ class StoreNames:
         if held is not None and column == LABEL and isinstance(value, str) and value:
             return next((line.label for line, folded in zip(held.lines, held.label_folds) if folded == value), value)
         position = position_of(column)
-        if held is None or position is None or not isinstance(value, str):
+        if held is not None and held.layout is not None and position is not None and column in (text_column(position), fold_column(position), number_column(position)):
+            read = parse_number(str(value))
+            written = held.percent_written(position, read.value) if read is not None else None
+            if written is not None:
+                return written
+        if held is None or position is None or position >= len(held.columns):
+            return value
+        if column == number_column(position) and position in held.durations and isinstance(value, (int, float, Decimal)) and not isinstance(value, bool):
+            return held.time_text(position, float(value))
+        if column == day_column(position) and held.columns[position].no_year and value is not None:
+            day = str(value)
+            return month_names(held, position, int(day[5:7]))[0] if len(day) == 7 else day_words(held, position, day)
+        if column == day_column(position) and value is not None and held.writes_periods(position):
+            return held.period_text(position, str(value))
+        if not isinstance(value, str):
             return value
         if column != fold_column(position):
             return held.tab_name(position, value)
@@ -1240,15 +1359,15 @@ class StoreNames:
         side = trail_of(table)
         if side is not None and side[1] in self.catalog.by_id:
             return self.catalog.table(side[1]).tab
-        return held.tab
+        return held.upload
 
     def line_column(self, table: str, column: str) -> bool:
         """Whether ``column`` of store table ``table`` is a line's own (its role, label, place or row id), or on a
         melted view a cell's text or its column's place: the store's, which no sheet shows."""
-        from engine.program.store import position_of
+        from engine.program.store import ITEM, position_of
 
         return (self._held(table) is not None and position_of(column) is None and column in self._own(table)
-                and column not in self.PEERS_SHOWN)
+                and column not in (*self.PEERS_SHOWN, ITEM))
 
     def reading(self, table: str, column: str) -> str | None:
         """What a cell must be for ``column`` of store table ``table`` to hold a value, where that column is a typed
@@ -1275,10 +1394,18 @@ class StoreNames:
 
     def melted(self, table: str) -> bool:
         """Whether store table ``table`` is a melted view of a catalog table (store.peers_of: its cells, its own columns or
-        its blank cells, one row each): a sheet of it names the upload, whose lines its rows are not."""
-        from engine.program.store import peers_of
+        its blank cells, one row each; store.items_of: a list's items): a sheet of it names the upload, whose lines its
+        rows are not."""
+        from engine.program.store import items_of, peers_of
 
-        return peers_of(table) is not None
+        return peers_of(table) is not None or items_of(table) is not None
+
+    def items_label(self, table: str) -> str | None:
+        """What a sheet of a list column's items did to the upload, its step's label ("each item of Languages a line");
+        None for any other store table."""
+        from engine.program.store import ITEM, items_of
+
+        return f"each {self._own(table)[ITEM]} a line" if items_of(table) is not None and self._held(table) is not None else None
 
     def records_only(self, table: str) -> bool:
         """Whether every line of store table ``table`` is a record: a condition on a line's role keeps them all."""
@@ -1290,9 +1417,11 @@ class StoreNames:
     def lookup_label(self, table: str, columns) -> str | None:
         """The step label of a stage that joins the trail side ``table`` of a store table (store.py trail_table), its
         columns ``columns``: what it looks up and on which of the sheet's columns; None for any other table."""
-        from engine.program.store import LOOKUP, RATES, position_of, trail_of
+        from engine.program.store import LOOKUP, RANGES, RATES, position_of, ranges_of, trail_of
 
         side, held = trail_of(table), self._held(table)
+        if side is not None and held is not None and side[1] == RANGES:
+            return "; ".join(f"{self.column(table, column)}: {', '.join(ranges)}" for column in columns if (ranges := ranges_of(column)) is not None)
         if side is None or held is None or side[1] not in (LOOKUP, RATES):
             return None
         if side[1] == RATES:
@@ -1329,9 +1458,9 @@ class StoreNames:
         number), a column the request's links reach beside the column it was reached from, a converted amount's rate
         and the rate's day beside the amount and the converted amount after them; a line's own columns (its role, its
         place, its row id) are the store's and not shown (docs/SHEETS_AS_REASONING.md: the owner's "what is this
-        stupid line kind and rows?", 2026-12-15). A column no store holds (a figure a calculation adds) follows them, as
-        the stage has it."""
-        from engine.program.store import peers_of, position_of, text_column
+        stupid line kind and rows?", 2026-12-15). The two figures a change is computed from stand before it, as a person
+        fills such a column. A column no store holds (a figure a calculation adds) follows them, as the stage has it."""
+        from engine.program.store import ITEM, items_of, key_column, peers_of, position_of, ranges_of, text_column
 
         order = {}
         tables = []
@@ -1359,13 +1488,24 @@ class StoreNames:
             if rate is not None:
                 order[column] = (tables.index(held.id), self._converted_at(held, rate[0]), 1, rate[0], 0 if rate[1] == "rate" else 1)
                 continue
+            figure = self._figure(table, name)
+            if figure is not None:
+                order[column] = (tables.index(held.id), figure[0], -1, 0 if figure[1] == "now" else 1)
+                continue
             position = position_of(name)
             if name in self.PEERS_SHOWN and peers_of(table):
                 order[column] = (tables.index(held.id), -len(self.PEERS_SHOWN) + self.PEERS_SHOWN.index(name), 0, 0, 0, 0)
                 continue                                  # a melted cell: its column, then the cell, before the line's
+            if name == ITEM and items_of(table) is not None:     # after the list its line's cell writes
+                order[column] = (tables.index(held.id), *self._anchor(held, items_of(table)[1])[:4], 1)
+                continue
             if position is None or position >= len(held.table.columns):
                 continue                                  # a line's own column
-            if name != text_column(position) and (held.id, position) in texts:
+            if ranges_of(name) is not None:               # after the number it is the range of
+                order[column] = (tables.index(held.id), *self._anchor(held, position)[:4], 1)
+                continue
+            key = name == key_column(position)            # beside the column of the side's own that is it
+            if name != text_column(position) and not key and (held.id, position) in texts:
                 continue                                  # its text is shown (a converted amount a key reaches: on the key's side)
             restated = self._restated(table, held, position)
             if restated is not None:
@@ -1376,7 +1516,7 @@ class StoreNames:
             parent = self.catalog.parent(held.id, position) if side is not None and (held.id, position) not in self.catalog.parents else None
             # a key a column a key holds is into (the tiers' Tier, the customers' own on their side): on the tiers'
             # side, after the customers' columns, as each of the tiers' columns
-            depth = len(self.catalog.hops(held.id, position)) + 1 if parent is not None and parent[0] == side else None
+            depth = len(self.catalog.hops(held.id, position)) + 1 if parent is not None and parent[0] == side and (key or not self.catalog.keys_again(held.id, position, side)) else None
             order[column] = (tables.index(held.id), *self._anchor(held, position, depth))
         return [*sorted(order, key=lambda column: order[column]), *rest]
 
@@ -1467,7 +1607,7 @@ def answer_check(selection, candidate):
     other = selection.runner_up
     also = read_as_of(selection.pool[other]) if other is not None else None
     return {"state": "warned", "level": level_of(selection), "confidence": _rounded(confidence),
-            "reason": warned_reason(read, also, confidence, selection.alike),
+            "reason": warned_reason(read, also, confidence, selection.alike, selection.unheld),
             "coordinates": list(selection.uncertain), "also_read_as": also}
 
 
@@ -1491,9 +1631,9 @@ def _path_converts(question, targets) -> bool:
     return bool(targets) and (stated is None or stated in set(targets))
 
 
-def erred_reason(read_as, confidence):
+def erred_reason(read_as, confidence, unheld=""):
     from engine.answer_presentation import erred_reason as reason
-    return reason(read_as, confidence)
+    return reason(read_as, confidence, unheld)
 
 
 def retried_model():

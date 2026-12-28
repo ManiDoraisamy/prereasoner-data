@@ -10,11 +10,14 @@ import math
 import re
 from dataclasses import dataclass, replace
 
-from engine.program.execute import Result, run
+from engine.program.execute import Result, hold, run
 from engine.program.index import index_of
-from engine.program.language import Agg, Breakdown, Calc, Check, Col, Contains, Equals, InPeriod, InYears, InSection, OnLine, Program, Rank, Stated, Show, addresses_printed, answer_type_of, conditions_of, measure_columns
+from engine.program.language import (Agg, Breakdown, Calc, Check, Col, Contains, Equals, InPeriod, InPeriods, InYears, InSection, OnLine, Program, Rank, Stated, Show, addresses_printed, answer_type_of, columns_of,
+                                     conditions_of, measure_columns, one_by_one)
+from engine.program.names import ANY, EVERY, LONGEST_RUN, MAX, MIN, NO
 from engine.program.names import (A_CODE, A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, COUNT, COUNT_DISTINCT, ENTITY_LINE, EV_ADDS_TWICE, EV_BARE_ZERO, EV_EMPTY, EV_FAILED, EV_FILTER_DID_NOTHING, EV_FRACTION_FOR_COUNT, EV_MANY_ROWS, EV_PRINTED_TIE, EV_RAN, EV_REPEATED_LINES, EV_ROW_COUNT_FOR_AMOUNT, EV_ROW_DUMP, EV_SHAPE_AGREES,
                                   EV_TOO_LARGE_FOR_SHARE, EV_TYPE_AGREES, EV_WRONG_KIND, SUM, coarse_type)
+from engine.program.output import kept_lines
 from engine.program.scoring import ScoredProgram
 from engine.program.semantics import fold
 from engine.program.store import RequestTables
@@ -89,7 +92,7 @@ def shape_evidence(rows: tuple[tuple, ...], program: Program, expected: str | No
     numbers = [number for number in map(_number, first) if number is not None]
     if len(rows) == 1 and len(first) == 1 and numbers and numbers[0] == 0:
         out.append(Evidence(EV_BARE_ZERO, True))
-    if len(first) >= 4:
+    if len(first) >= 4 and not one_by_one(program):     # several figures asked side by side are no line written out
         out.append(Evidence(EV_ROW_DUMP, True))
     if expected is None:
         return out
@@ -160,7 +163,7 @@ def _label_agrees(line, program: Program) -> bool:
 
 def printed_tie_evidence(program: Program, value: float, tables: RequestTables) -> list[Evidence]:
     """Does this computed number sit exactly on a printed line of the column it adds? Only under answer_location.txt's conditions, and each line that matches is cited by address."""
-    if not isinstance(program, Agg) or program.function != SUM or addresses_printed(program.where) or program.measure is None or program.taken is not None:
+    if not isinstance(program, Agg) or program.function != SUM or addresses_printed(program.where) or program.measure is None or program.taken is not None or program.absent is not None:
         return []
     out: list[Evidence] = []
     if value == 0 or significant_digits(value) < TIE_DIGITS:
@@ -183,17 +186,75 @@ def printed_tie_evidence(program: Program, value: float, tables: RequestTables) 
     return out
 
 
-def _repeated_lines(program: Program, tables: RequestTables) -> list[Evidence]:
-    """A read that hits several lines takes the first, and says so."""
+_SAID_ONCE = (COUNT, COUNT_DISTINCT, LONGEST_RUN, MIN, MAX)     # the figures a line kept twice does not change, and the counts of cells
+
+
+def _lines_hit(program: Program, catalog) -> list[int]:
+    """The lines a read of one cell by its conditions hits, by their place in the table; none of any other program."""
     if not isinstance(program, Show) or program.listing or not program.where:
         return []
-    table = tables.catalog.table(program.table)
+    table = catalog.table(program.table)
     index = index_of(table)
     mask = table.all_mask
     for condition in program.where:
         mask &= index.mask(condition)
-    hits = bin(mask).count("1")
+    return [i for i in range(len(table.lines)) if mask >> i & 1]
+
+
+def _repeated_lines(program: Program, tables: RequestTables) -> list[Evidence]:
+    """A read that hits several lines takes the first, and says so."""
+    hits = len(_lines_hit(program, tables.catalog))
     return [Evidence(EV_REPEATED_LINES, True, f"{hits} lines")] if hits > 1 else []
+
+
+def takes_one_of_several(program: Program, catalog) -> bool:
+    """Whether a read of one cell takes the first of several lines that hold different values there."""
+    hit = _lines_hit(program, catalog)
+    if len(hit) < 2:
+        return False
+    table = catalog.table(program.table)
+    return any(len({table.texts[column.position][i] for i in hit}) > 1 for column in program.shown if isinstance(column, Col) and column.position >= 0)
+
+
+def takes_lines_for_cells(program: Program, catalog, counted: bool = True) -> bool:
+    """Whether a program over a sheet laid out by its cells, where a line of the sheet stands on one for each of its cells
+    (CatalogTable.first), takes the sheet's lines for cells, or its cells for lines. A count of the lines is one of the
+    cells and says so (output.read_as): "how many medals did the French wines get" is the number of France's cells. It
+    counts no line of the sheet that has no cell (CatalogTable.cells_at), and neither does "every cell"; whether there is
+    one, or whether every one is so (none ``counted``), says nothing of the cells where it reads none of what is theirs.
+    A cell that says in words there is none (CatalogTable.gaps) is one only to a question that asks of the cells by what
+    they hold ("how many shifts have nobody on them"), or where it is all there is to show ("who is on the gate").
+    What else reads no cell's own column, the heading it stands under, the cell or a part of it, gives a line's own cells
+    again for each of its cells, and so does a figure of a number of the line's own over lines kept more than once: the
+    days of leave in a register's last column, over the cells marked L, came to a person's days as many times as the
+    person had such cells (an attendance register, 2026-12-25)."""
+    if isinstance(program, Stated):
+        return takes_lines_for_cells(program.figure, catalog)
+    if isinstance(program, (Calc, Check)):
+        counted = isinstance(program, Calc) or program.quantifier not in (ANY, NO, EVERY)
+        return takes_lines_for_cells(program.left, catalog, counted) or program.right is not None and takes_lines_for_cells(program.right, catalog)
+    table = catalog.table(program.table)
+    if not table.first:
+        return False
+    if table.gaps and not any(getattr(condition, "column", None) == Col(program.table, table.cell_column) for condition in program.where):
+        held = [table.folds[table.cell_column][i] in table.gaps for i in kept_lines(program, table, index_of(table))]
+        if any(held) and not (all(held) and isinstance(program, Show) and Col(program.table, table.cell_column) in program.shown):
+            return True
+    if counted and isinstance(program, (Agg, Breakdown, Rank)) and program.function == COUNT:
+        return table.cells_at is not None and any(table.folds[table.cells_at][i] is None for i in kept_lines(program, table, index_of(table)))
+    if not any(table.is_cells_own(column.position) for column in columns_of(program) if column.position >= 0):
+        return True
+    if parts := one_by_one(program):     # each of the figures side by side takes them so, or one of them
+        return any(takes_lines_for_cells(part, catalog, counted) for part in parts)
+    if isinstance(program, Show) or program.function in _SAID_ONCE:
+        return False
+    figures = measure_columns(program.measure) if program.measure is not None else ()
+    if figures and all(column.position >= 0 and table.is_cells_own(column.position) for column in figures):
+        return False
+    keys = program.groups if isinstance(program, Breakdown) else tuple(key for key in (getattr(program, "key", None), getattr(program, "also", None)) if key is not None)
+    told = [position for position, column in enumerate(table.columns) if 0 <= column.col < table.first] + [key.position for key in keys if key.position >= 0]
+    lines = [tuple(table.folds[position][i] for position in told) for i in kept_lines(program, table, index_of(table))]
+    return len(set(lines)) < len(lines)
 
 
 def adds_across_members(program: Program, catalog) -> bool:
@@ -207,6 +268,8 @@ def adds_across_members(program: Program, catalog) -> bool:
     table = catalog.table(program.table)
     if not table.adds_twice or isinstance(program, Show):
         return False
+    if parts := one_by_one(program):
+        return any(adds_across_members(part, catalog) for part in parts)
     if isinstance(program, (Agg, Breakdown)) and program.function not in (SUM, COUNT, COUNT_DISTINCT):
         return False
     if isinstance(program, Breakdown) and Col(table.id, 0) in program.groups:      # each member is its own group
@@ -214,7 +277,7 @@ def adds_across_members(program: Program, catalog) -> bool:
     if isinstance(program, Rank) and program.entity == ENTITY_LINE:
         return False
     member = Col(table.id, 0)
-    return not any(isinstance(condition, (Equals, Contains, InPeriod, InYears)) and not getattr(condition, "negated", False) and condition.column == member for condition in program.where)
+    return not any(isinstance(condition, (Equals, Contains, InPeriod, InPeriods, InYears)) and not getattr(condition, "negated", False) and condition.column == member for condition in program.where)
 
 
 # How many lines a question's candidates may read in all. The first MIN_RUN always run. A hard, deterministic stop: time depends on the machine and so may not decide what runs.
@@ -266,12 +329,15 @@ def verify(programs, tables: RequestTables, expected: str | None = None, *, top:
     """The first top programs, in order, each with its result and evidence, as far as the budget of lines read goes.
     ran: the verifications of one question's other list, by program and expected type; a program both lists hold is
     run once (engine/program/answer.py)."""
-    out = []
-    read = 0
+    listed, read = [], 0
     for scored in list(programs)[:top]:
         read += _lines_of(scored.program, tables.catalog)
-        if read > LINES_READ and len(out) >= MIN_RUN:
+        if read > LINES_READ and len(listed) >= MIN_RUN:
             break
+        listed.append(scored)
+    hold([scored.program for scored in listed if ran is None or (scored.program, expected) not in ran], tables)
+    out = []
+    for scored in listed:
         held = ran.get((scored.program, expected)) if ran is not None else None
         if held is None:
             held = verify_one(scored, tables, expected)
@@ -281,4 +347,4 @@ def verify(programs, tables: RequestTables, expected: str | None = None, *, top:
     return tuple(out)
 
 
-__all__ = ["Evidence", "LINES_READ", "MIN_RUN", "Verified", "adds_across_members", "is_exact", "printed_tie_evidence", "shape_evidence", "significant_digits", "verify", "verify_one"]
+__all__ = ["Evidence", "LINES_READ", "MIN_RUN", "Verified", "adds_across_members", "is_exact", "printed_tie_evidence", "shape_evidence", "significant_digits", "takes_lines_for_cells", "takes_one_of_several", "verify", "verify_one"]

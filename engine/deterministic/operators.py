@@ -11,7 +11,7 @@ import re
 from typing import Generic, TypeVar
 
 from engine.numeric import decimal_correlation, decimal_deviation, decimal_divide, decimal_median, decimal_percentile, decimal_round, wire_document
-from engine.sql_ast import DAYS_PER_UNIT, day_number
+from engine.sql_ast import DAYS_PER_UNIT, day_number, like_parts
 
 T = TypeVar("T")
 U = TypeVar("U")
@@ -145,7 +145,8 @@ class View(Generic[T]):
     def sort(self, name, keys, descending, limit=None, ties_on=0, offset=0):
         """ORDER BY with explicit NULLS LAST; emitters supply deterministic tie keys. With ``ties_on``,
         a row equal to the last kept row on the first ``ties_on`` keys is kept too (FETCH FIRST n ROWS
-        WITH TIES). ``offset`` rows are skipped before the limit's (LIMIT n OFFSET k)."""
+        WITH TIES). ``offset`` rows are skipped before the limit's (LIMIT n OFFSET k); with ``ties_on`` the places
+        are skipped and kept, rows equal on those keys sharing one."""
 
         def compare(left, right, terms=None):
             pairs = zip(keys(left), keys(right), descending, strict=True)
@@ -162,6 +163,10 @@ class View(Generic[T]):
 
         indices = sorted(range(len(self.rows)), key=cmp_to_key(lambda i, j: compare(self.rows[i], self.rows[j])))
         ordered = [self.rows[i] for i in indices]
+        if offset and ties_on:
+            starts = [at for at in range(len(ordered)) if at == 0 or compare(ordered[at], ordered[at - 1], ties_on) != 0] + [len(ordered)]
+            first, last = (starts[min(place, len(starts) - 1)] for place in (offset, offset + limit))
+            return View(name, tuple(ordered[first:last]), self.row_limit, tuple(self.source_rows[i] for i in indices[first:last]))
         end = limit if limit is None else offset + limit
         if limit is not None and ties_on and limit > 0:
             while end < len(ordered) and compare(ordered[end], ordered[limit - 1], ties_on) == 0:
@@ -377,16 +382,35 @@ def AVG(current: AverageState, value) -> AverageState:
     return AverageState(current.total + Decimal(str(value)), current.count + 1)
 
 
+def _exact_beside(left, right):
+    """A float beside an exact number as the number its digits write, as DIVIDE reads both: a line's days (SPAN) are a float,
+    and the longest of them times a stated number was no number at all (2026-12-25)."""
+    if isinstance(left, float) and isinstance(right, Decimal):
+        return Decimal(str(left)), right
+    if isinstance(right, float) and isinstance(left, Decimal):
+        return left, Decimal(str(right))
+    return left, right
+
+
 def ADD(left, right):
-    return None if left is None or right is None else left + right
+    if left is None or right is None:
+        return None
+    left, right = _exact_beside(left, right)
+    return left + right
 
 
 def SUBTRACT(left, right):
-    return None if left is None or right is None else left - right
+    if left is None or right is None:
+        return None
+    left, right = _exact_beside(left, right)
+    return left - right
 
 
 def MULTIPLY(left, right):
-    return None if left is None or right is None else left * right
+    if left is None or right is None:
+        return None
+    left, right = _exact_beside(left, right)
+    return left * right
 
 
 def DIVIDE(left, right):
@@ -442,11 +466,12 @@ def BLANK_ZERO(value):
 
 def LIKE(value, pattern):
     """SQL's LIKE over text, as both SQL engines read it: '%' matches any run of characters, '_' one
-    character, and every other character itself, over the whole text. The search compares lower-cased
-    text with a lower-case pattern (sql_ast.Lower), so case never decides it."""
+    character, and every other character, or one after the pattern's escape (sql_ast.like_parts), itself, over
+    the whole text. The search compares lower-cased text with a lower-case pattern (sql_ast.Lower), so case
+    never decides it."""
     if value is None or pattern is None:
         return None
-    expression = "".join(".*" if part == "%" else "." if part == "_" else re.escape(part) for part in str(pattern))
+    expression = "".join((".*" if part == "%" else ".") if wild else re.escape(part) for part, wild in like_parts(str(pattern)))
     return re.fullmatch(expression, str(value), re.DOTALL) is not None
 
 
@@ -531,6 +556,11 @@ def OR(*values):
     return True if True in values else None if None in values else False
 
 
+def COUNTED(low, high, *values):
+    """Whether from ``low`` to ``high`` of the values hold; one that is unknown does not."""
+    return low <= sum(value is True for value in values) <= high
+
+
 def NE(left, right):
     if left is None or right is None:
         return None
@@ -568,9 +598,12 @@ def LE(left, right):
 
 def _verdict(holds: Callable, left, right):
     """A verdict as SQL computes one: 1 or 0, None when a side is missing; two numbers compare by their decimal values,
-    anything else (an equality of texts) by its text."""
+    two texts as texts, whatever number they could be read as ("NaN" is itself: a status exported so, its commonest one
+    asked about, ended in no answer), anything else by its text."""
     if left is None or right is None:
         return None
+    if isinstance(left, str) and isinstance(right, str):
+        return 1 if holds(left, right) else 0
     try:
         a, b = Decimal(str(left)), Decimal(str(right))
     except InvalidOperation:

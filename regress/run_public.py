@@ -152,6 +152,7 @@ PRICES = {"decisions": (0.10, 0.0), "retry": (3.0, 15.0), "neon": (3.0, 15.0), "
 DATABENCH_TRAIN, DATABENCH_TRAIN_SEED = 400, 20261122
 GATE = ("wtq-fresh3", "databench-unread", "hitab-judge")     # the public sets a kept change is judged on: read in totals only
 GATE_P = 0.05     # a kept change is an accuracy gain only below this sign test p
+FIND = ("hitab-dev", "databench-train", "wtq-train")     # the find sets, each read for diagnosis and never a gate: an engine run of one keeps each question's decisions (run_dev_decisions.decided_rows), which the mark is fitted on beside dev's (training/marks/fit.py --find)
 GATES = eval_sets.SETS / "gates"
 
 
@@ -734,9 +735,10 @@ def _stage_fields(selection, shown, listed_right) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------------------- runs
-def run_engine(system: str, items, limits, sql, sink, done, ledger: Ledger, batch: str, threads: int, deep: bool = False) -> None:
+def run_engine(system: str, items, limits, sql, sink, done, ledger: Ledger, batch: str, threads: int, deep: bool = False, decisions: bool = False) -> None:
     """The engine (or the engine as served, prereasoner, or taught) on each question. deep: each question no listed
-    answer gets right is decoded deep (regress/run_dev_decisions.py deep_search), its record the stage map's evidence."""
+    answer gets right is decoded deep (regress/run_dev_decisions.py deep_search), its record the stage map's evidence.
+    decisions: each record keeps the decision on every list the choice was asked on, as a dev record does (FIND)."""
     import regress.run_dev_decisions as dev
     from engine.prepared import scratch_database
     from engine.program.answer import ERRED
@@ -782,6 +784,8 @@ def run_engine(system: str, items, limits, sql, sink, done, ledger: Ledger, batc
                                listed=len(selection.rows), listed_right=[bool(dev.graded(item, selection.answer(at))) for at in range(len(selection.rows))],
                                read_as=selection.pool[shown].evidence[0] if shown is not None else "")
                     row.update(_stage_fields(selection, shown, row["listed_right"]))
+                    if decisions:
+                        row.update(pick=shown, list=selection.listing, decided=dev.decided_rows(item, selection))
                     if deep and not right and not any(row["listed_right"]):
                         catalog = observed.tables.catalog if observed.tables is not None else selection.catalog
                         row["deep"] = dev.deep_search(observed, lambda one, item=item, catalog=catalog: bool(dev.graded(item, dev.presented(one, catalog))))
@@ -2035,7 +2039,7 @@ def main() -> int:
         stamp_run(target.parent)     # the engine this run reads with, before its first question
     with open(target, "a", encoding="utf-8", newline="\n") as sink:
         if args.system in ("engine", "prereasoner", TAUGHT):
-            run_engine(args.system, items, limits, sql, sink, done, ledger, batch, args.threads, deep=args.deep)
+            run_engine(args.system, items, limits, sql, sink, done, ledger, batch, args.threads, deep=args.deep, decisions=args.set in FIND)
         elif args.system in READERS:
             run_reader(args.system, items, sink, done, ledger, batch, args.threads, rows=args.set in READ_ROWS_SETS)
         else:

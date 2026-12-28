@@ -12,7 +12,7 @@
       .replace(/\[(?![hms]+\])[^\]]*\]/gi,'').toLowerCase();
   }
   // [h]:mm, [mm]:ss: accumulated time. Excel stores it as a day count like a date, but it is a
-  // duration, so it stays that number instead of becoming a timestamp near the 1899 epoch.
+  // duration: the importer writes it as the time the sheet shows, never as a timestamp near the 1899 epoch.
   function isElapsed(format){return ELAPSED.test(codes(format));}
   function isDate(format){
     const c=codes(format);

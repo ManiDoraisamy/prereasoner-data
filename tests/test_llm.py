@@ -13,6 +13,7 @@ Run:  python -m tests.test_llm
 from __future__ import annotations
 
 import asyncio
+import json
 import sys
 import threading
 import time
@@ -537,6 +538,48 @@ def test_developer_api_calls_reuse_a_kept_connection():
     llm._KEPT.clear()
 
 
+def test_more_questions_than_one_decisions_call_holds_are_asked_in_several():
+    """A sheet of 35,000 lines whose customers' names were written 1,800 ways asked 1,800 questions in one body: the
+    endpoint takes 1 to 1,000 ("questions: must have between 1 and 1000 questions"), refused it with a 400, and the
+    workbook had no answers at all (2026-12-27). Contrastive: 1,000 are one body, the one it always was, so a recorded
+    answer replays."""
+    asked = []
+
+    def transport(payload):
+        body = json.loads(payload)
+        if not 1 <= len(body["questions"]) <= 1000:
+            raise llm.LLMUnavailable("400")
+        asked.append(body)
+        return {"answers": {name: {"probabilities": {"yes": 0.75, "no": 0.25}} for name in body["questions"]}, "tokens": 7}
+
+    def questions(count):
+        return {f"q{at:04d}": {"instructions": f"question {at}", "criteria": {"yes": "y", "no": "n"}} for at in range(count)}
+
+    with patch.object(llm, "DECISIONS_TRANSPORT", transport):
+        held = llm.decide({"column": "Customer"}, questions(2100))
+        assert [len(body["questions"]) for body in asked] == [1000, 1000, 100]
+        assert {body["input"] for body in asked} == {'STATE:\n{"column": "Customer"}'}, "each with the whole state"
+        assert list(held.fields) == list(questions(2100)) and held.tokens == 21
+        assert all(field == {"yes": 0.75, "no": 0.25} for field in held.fields.values())
+        asked.clear()
+        one = llm.decide({"column": "Customer"}, questions(1000))
+        assert len(asked) == 1 and asked[0] == json.loads(llm.decisions_payload({"column": "Customer"}, questions(1000))) and one.tokens == 7
+
+    # negative: a part left unanswered leaves the whole call unanswered, never half of it read as the whole
+    def failing(payload):
+        if "q1000" in json.loads(payload)["questions"]:
+            raise llm.LLMUnavailable("503")
+        return transport(payload)
+
+    with patch.object(llm, "DECISIONS_TRANSPORT", failing):
+        try:
+            llm.decide({}, questions(1001))
+        except llm.LLMUnavailable:
+            pass
+        else:
+            raise AssertionError("half an answer was read as the whole")
+
+
 TESTS = [
     test_developer_api_calls_reuse_a_kept_connection,
     test_a_missing_endpoint_does_not_bypass_the_transport_budget,
@@ -554,6 +597,7 @@ TESTS = [
     test_chat_facade_passes_the_thinking_level,
     test_chat_rounds_are_bounded_and_sent_once_more,
     test_a_retry_after_that_is_no_decimal_number_waits_the_clients_own_pause,
+    test_more_questions_than_one_decisions_call_holds_are_asked_in_several,
 ]
 
 

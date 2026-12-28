@@ -2197,12 +2197,15 @@ def _orders_request(name="orders"):
 
 def _choice(first, none=0.0):
     """A fake API (tests/test_answer.py) that reads "total amount for East" as a person would and gives the choice's
-    first listing ``first`` and its "none" option ``none``, the rest sharing what is left."""
+    first listing ``first`` and its "none" option ``none``, the rest sharing what is left. The sheet laid out by its
+    columns (engine/sheet/arranged.py), asked where its own layout decides nothing, holds no reading of it."""
     from tests.test_answer import NONE, _reading_rule
 
     def rule(name, question, state):
         if name == "reading":
             listed = sorted(option for option in question["criteria"] if option != NONE)
+            if ' by column"' in question["criteria"][listed[0]]:
+                return {NONE: 0.97}
             return {listed[0]: first, **({NONE: none} if none else {})}
         return _reading_rule(name, question, state)
     return rule
@@ -2652,7 +2655,7 @@ def test_an_answer_is_served_with_its_mark_one_of_four_levels():
     assert likely_check["state"] == "answered" and likely_check["level"] == LIKELY_CORRECT, likely_check
     assert set(likely_check) == {"state", "level", "confidence", "reason"} and likely_check["reason"].startswith("I read this as “")
 
-    sure, sure_check = served(_choice(0.95))
+    sure, sure_check = served(_choice(0.96))     # above the cut: a probability at the cut may lose its last digit through the formula's odds
     assert sure["valid"] and sure["selection"]["sure"] and sure_check["state"] == "answered"
     assert sure_check["level"] == VERY_LIKELY_CORRECT and sure_check["confidence"] >= T_SURE, sure_check
 
@@ -2927,7 +2930,209 @@ def test_an_uploaded_sheets_grid_keeps_its_structure():
     assert table["grid"] is shared
 
 
+def test_an_uploaded_sheets_numbers_stay_as_written_where_a_dot_parts_their_thousands():
+    """The upload's reader gives a plain number as one and leaves other text to the sheet compiler, so "1.200" reached it
+    as 1.2 and nothing was left to read as 1,200 (a made-up price list, 2026-12-25). Of a sheet that writes its numbers
+    with a comma before the decimals, each cell whose thousands a dot may set apart stays as written, in the CSV of an
+    upload and in rows a host sends, and the compiler reads the sheet as it reads one it is given whole. Contrastive: a
+    sheet that writes "1.38" gives "1.200" as 1.2. Negative: pairs ("1,2", "3,4") say nothing of its dots."""
+    from engine.sheet import compile_workbook, workbook_from_json
+    from engine.tables import sheet_cell, table_grid
+
+    header, names = ["Artikel", "Menge", "Preis"], ("Schrauben", "Muttern", "Dübel", "Haken")
+    def rows(*prices):
+        return [[name, count, price] for name, count, price in zip(names, ("1.200", "900", "2.000", "5"), prices)]
+    def given(*prices):
+        csv = "\n".join([",".join(header), *(f'{name},{count},"{price}"' for name, count, price in rows(*prices))])
+        uploaded, built = table_grid("Lager", csv), table_grid("Lager", header=header, rows=rows(*prices))
+        assert uploaded["rows"] == built["rows"], (uploaded, built)
+        lines = compile_workbook(workbook_from_json({"name": "", "tabs": [uploaded]})).tabs[0].tables[0].lines
+        return [row[1] for row in uploaded["rows"][1:]], [line.cells[1].value for line in lines], [line.cells[2].value for line in lines]
+    assert given("2,50", "8,75", "6,20", "12,40") == (["1.200", 900, "2.000", 5], [1200, 900, 2000, 5], [2.5, 8.75, 6.2, 12.4]), given("2,50", "8,75", "6,20", "12,40")
+    for prices in (("1.38", "8.75", "6.20", "12.40"), ("1,2", "3,4", "5,6", "7,8")):
+        assert given(*prices)[:2] == ([1.2, 900, 2, 5], [1.2, 900, 2, 5]), (prices, given(*prices))
+    cities = table_grid("Städte", "Stadt,Einwohner\nKöln,1.084.831\nEssen,582.415\nBonn,331.885\nBerlin,3.677.472\nHamburg,1.892.122")
+    assert [row[1] for row in cities["rows"][1:]] == ["1.084.831", "582.415", "331.885", "3.677.472", "1.892.122"], cities["rows"]
+    for text, dotted, cell in (("1.200", False, 1.2), ("1.200", True, "1.200"), ("1.38", True, 1.38), ("2,50", False, "2,50")):
+        assert sheet_cell(text, dotted) == cell, (text, dotted, sheet_cell(text, dotted))
+
+
+def test_an_uploaded_sheets_codes_keep_the_digits_they_are_written_with():
+    """The upload's reader made a number of every cell of digits, so a postcode "02139" reached the sheet compiler as 2139
+    and an account of nineteen digits as the float nearest to it (review, 2026-12-25). Digits a number does not give back
+    stay as written, in the CSV of an upload and in rows a host sends, in a header too ("001"). Contrastive: a number
+    without them ("2139", "-7.50") is a number as before. Negative: "2,139" stays a text for the compiler, as it did."""
+    from engine.tables import sheet_cell, table_grid
+
+    csv = "Town,Zip,Account,001\nElm,02139,1234567890123456781,2139\nOak,02140,1234567890123456783,-7.50\nFir,2139,17,0"
+    header, *rows = [line.split(",") for line in csv.split("\n")]
+    uploaded, built = table_grid("Offices", csv), table_grid("Offices", header=header, rows=rows)
+    assert uploaded["rows"] == built["rows"] == [["Town", "Zip", "Account", "001"], ["Elm", "02139", "1234567890123456781", 2139.0], ["Oak", "02140", "1234567890123456783", -7.5], ["Fir", 2139.0, 17.0, 0.0]], uploaded["rows"]
+    for text, cell in (("0452", "0452"), ("123456789012345", 123456789012345.0), ("2,139", "2,139"), ("9" * 400, "9" * 400)):
+        assert sheet_cell(text) == cell, (text[:20], str(sheet_cell(text))[:30])
+
+
+def test_a_query_that_weighs_a_worked_out_figure_is_told_from_one_that_shows_it():
+    """A candidate runs on SQLite's floats, five times as fast on a large table as exact decimals, and floats settled "at
+    least three times their cost" the wrong way: 2 products to the choice, 6 to the person (review, 2026-12-25). A query
+    is told to weigh a figure (sql_ast.weighs_a_figure) where it keeps, judges or orders by a number it works out in
+    fractions: a total or an average of numbers with decimals, a product, a deviation, the lowest of products, and one a
+    subquery worked out, two deep as one. Contrastive: the same figure only shown is weighed by nothing, and a stored
+    number, its highest and a count are no worked-out ones. Negative: whole numbers add up, and one over another is the
+    float nearest it, so their totals and averages stay on floats."""
+    from engine.sql_ast import Abs, weighs_a_figure
+    price, cost, stock = ColumnRef("goods", "price", SQLType.REAL), ColumnRef("goods", "cost", SQLType.REAL), ColumnRef("goods", "stock", SQLType.INTEGER)
+    kind, three, bound = ColumnRef("goods", "kind", SQLType.TEXT), Literal(3, SQLType.INTEGER), Literal(0.3, SQLType.REAL)
+    figure = lambda function, operand: Aggregate(function, operand)     # noqa: E731
+    where = lambda left, operator, right: SelectQuery((SelectItem(kind),), "goods", where=Comparison(left, operator, right))     # noqa: E731
+    ordered = lambda by: SelectQuery((SelectItem(kind),), "goods", group_by=(kind,), order_by=(OrderTerm(by, "DESC"),))     # noqa: E731
+    one = lambda expression, alias="value": SelectQuery((SelectItem(expression, alias),), "goods")     # noqa: E731
+    totals = SelectQuery((SelectItem(kind, "kind"), SelectItem(figure("SUM", price), "total"), SelectItem(figure("COUNT", price), "lines")), "goods", group_by=(kind,))
+    outer = lambda name, source: SelectQuery((SelectItem(ColumnRef("held", name, SQLType.REAL), "kept"),), SubquerySource(source, "held"), where=Comparison(ColumnRef("held", name, SQLType.REAL), ">", bound))     # noqa: E731
+    again = SelectQuery((SelectItem(ColumnRef("held", "total", SQLType.REAL), "kept"),), SubquerySource(totals, "held"))
+    for said, query, weighed in (
+            ("a price at least three times the cost", where(price, ">=", BinaryExpr(three, "*", cost)), True), ("a price above the average", where(price, ">", ScalarSubquery(one(figure("AVG", price)))), True),
+            ("the highest total", ordered(figure("SUM", price)), True), ("the highest average", ordered(figure("AVG", price)), True), ("the largest total by size", ordered(Abs(figure("SUM", price))), True),
+            ("the highest of products", ordered(figure("MAX", BinaryExpr(price, "*", cost))), True), ("a deviation, whole numbers or not", ordered(figure("STDEV", stock)), True),
+            ("whether a total is above 0.3", one(BinaryExpr(figure("SUM", price), ">", bound)), True), ("a total one of several", SelectQuery((SelectItem(kind),), "goods", group_by=(kind,), having=InPredicate(figure("SUM", price), (bound, three))), True),
+            ("a subquery's total", outer("total", totals), True), ("a subquery's of a subquery's", outer("kept", again), True),
+            # contrastive: shown and not weighed, stored, counted
+            ("a total shown", one(figure("SUM", price)), False), ("each kind's total shown", totals, False), ("a price above 0.3", where(price, ">", bound), False), ("a price above the cost", where(price, ">", cost), False),
+            ("a price above the highest cost", where(price, ">", ScalarSubquery(one(figure("MAX", cost)))), False), ("the highest price", ordered(figure("MAX", price)), False), ("the most lines", ordered(figure("COUNT", price)), False),
+            ("a subquery's count", outer("lines", totals), False),
+            # negative: whole numbers, added up and one over another
+            ("the highest total of whole numbers", ordered(figure("SUM", stock)), False), ("their highest average", ordered(figure("AVG", stock)), False), ("three times as many", where(stock, ">=", BinaryExpr(three, "*", stock)), False),
+            ("a total over a count", ordered(BinaryExpr(figure("SUM", stock), "/", figure("COUNT", stock))), False), ("whether a count is above 3", one(BinaryExpr(figure("COUNT", stock), ">", three)), False)):
+        validate_query(query)
+        assert weighs_a_figure(query) is weighed, said
+
+
+def test_a_search_texts_own_marks_are_no_wildcards():
+    """"%a_b%" looks for a, any letter and b: axb was found where a_b was sought, 1000 where 100% was, and an underscore
+    alone in every filled cell (review, 2026-12-25). A text stands in a LIKE's pattern as itself (like_literal), its %, _
+    and backslash each behind LIKE_ESCAPE, the SQL names the escape beside the pattern, and the Python program's LIKE reads
+    the pattern as SQLite does. Contrastive: a text with none of the three is written as it was, and a pattern's own % and
+    _ are wildcards still. Negative: NOT LIKE keeps exactly the others, and neither keeps a blank."""
+    from engine.deterministic.operators import LIKE
+    from engine.numeric import register_sqlite_decimal
+    from engine.sql_ast import LIKE_ESCAPE, like_escape_sql, like_literal, like_parts
+    cells = ["a_b", "axb", "a%b", "a\\b", "a\\_b", "100% wool", "1000 wool", "x_", "_x", "%", "_", "\\", "plain", None]
+    connection = sqlite3.connect(":memory:")
+    register_sqlite_decimal(connection)
+    connection.execute("CREATE TABLE goods (at INTEGER, name TEXT)")
+    connection.executemany("INSERT INTO goods VALUES (?, ?)", list(enumerate(cells)))
+    at, name = ColumnRef("goods", "at", SQLType.INTEGER), ColumnRef("goods", "name", SQLType.TEXT)
+
+    def kept(operator, pattern, dialect):
+        sql = render_query(SelectQuery((SelectItem(at),), "goods", where=Comparison(name, operator, Literal(pattern, SQLType.TEXT)), order_by=(OrderTerm(at),)), dialect=dialect)
+        return sql, [cells[found] for found, in connection.execute(sql)]
+
+    for text in [cell for cell in cells if cell] + ["0%", "b", "%_"]:
+        for pattern, held in ((f"%{like_literal(text)}%", lambda cell: text in cell), (f"{like_literal(text)}%", lambda cell: cell.startswith(text)), (f"%{like_literal(text)}", lambda cell: cell.endswith(text))):     # noqa: B023
+            for dialect in ("standard", "sqlite_decimal"):
+                sql, found = kept("LIKE", pattern, dialect)
+                assert found == [cell for cell in cells if cell and held(cell)], (text, sql, found)
+                assert (f" ESCAPE '{LIKE_ESCAPE}'" in sql) == any(mark in text for mark in "%_\\"), sql
+                sql, others = kept("NOT LIKE", pattern, dialect)
+                assert others == [cell for cell in cells if cell and not held(cell)], (text, sql, others)
+            assert [cell for cell in cells if LIKE(cell, pattern)] == found and LIKE(None, pattern) is None, (text, pattern)
+    assert like_literal("plain") == "plain" and like_escape_sql("%plain%") == "" == like_escape_sql(None) and like_literal("a_b") == r"a\_b" and like_literal("a\\b") == r"a\\b"
+    assert like_parts(r"%a\_b%") == (("%", True), ("a", False), ("_", False), ("b", False), ("%", True)) and like_parts(r"a\\_") == (("a", False), ("\\", False), ("_", True))
+    # contrastive: a pattern written as one
+    for pattern, found in (("%a_b%", ["a_b", "axb", "a%b", "a\\b"]), ("_", ["%", "_", "\\"]), ("1%wool", ["100% wool", "1000 wool"])):
+        assert kept("LIKE", pattern, "standard")[1] == found == [cell for cell in cells if LIKE(cell, pattern)], (pattern, kept("LIKE", pattern, "standard"))
+
+
+def test_a_sum_of_a_lines_figures_is_one_call():
+    """A total over the 47 columns of a survey's 9,000 lines added them two at a time, each time from the text of the sum
+    so far: 4.5 seconds for one listed query and a minute for the question (DataBench 057_Spain, 2026-12-27). The exact
+    dialect gives them to one call, which returns what the calls gave: over whole numbers, decimals, a figure written as
+    text and one that is none. A call takes 100 figures at most, since an older SQLite allows a function 127; and what is
+    taken off or multiplied keeps its place in the sum. Contrast: the standard dialect writes the sum as it did."""
+    from decimal import Decimal, localcontext
+    from engine.numeric import DECIMAL_PRECISION, register_sqlite_decimal
+    width, lines = 230, [[(at * 7 + column * 13) % 19 - 9 for column in range(230)] for at in range(6)]
+    lines[1][3], lines[2][5], lines[3][0], lines[4][7] = "0.10", 12.25, "123456789012345678901234567890.5", "-0"
+    connection = sqlite3.connect(":memory:")
+    register_sqlite_decimal(connection)
+    connection.execute(f"CREATE TABLE survey ({', '.join(f'c{at}' for at in range(width))})")
+    connection.executemany(f"INSERT INTO survey VALUES ({', '.join('?' * width)})", lines)
+    figure = lambda at: ColumnRef("survey", f"c{at}", SQLType.REAL)     # noqa: E731
+    exact = lambda value: Decimal(str(value))     # noqa: E731
+
+    def summed(expression):
+        sql = render_query(SelectQuery((SelectItem(expression),), "survey"), dialect="sqlite_decimal")
+        return sql, [None if value is None else Decimal(value) for value, in connection.execute(sql)]
+    for count, calls in ((2, 1), (47, 1), (100, 1), (101, 2), (199, 2), (200, 3), (230, 3)):
+        total = figure(0)
+        for at in range(1, count):
+            total = BinaryExpr(total, "+", figure(at))
+        sql, found = summed(total)
+        with localcontext(prec=DECIMAL_PRECISION):
+            wanted = [sum(map(exact, line[:count])) for line in lines]
+        assert sql.count("decimal_add(") == calls and found == wanted, (count, sql.count("decimal_add("), found, wanted)
+        if count == 47:
+            assert "decimal_add" not in (plain := render_query(SelectQuery((SelectItem(total),), "survey"))) and plain.count(" + ") == 46
+    mixed = BinaryExpr(BinaryExpr(BinaryExpr(BinaryExpr(figure(8), "+", figure(1)), "-", figure(2)), "+", BinaryExpr(figure(9), "*", figure(4))), "+", BinaryExpr(figure(5), "+", figure(6)))
+    sql, found = summed(mixed)
+    assert found == [exact(line[8]) + line[1] - line[2] + line[9] * line[4] + (exact(line[5]) + line[6]) for line in lines], (sql, found)
+    connection.execute("UPDATE survey SET c1 = NULL WHERE rowid = 2")
+    connection.execute("UPDATE survey SET c1 = 'n/a' WHERE rowid = 3")
+    assert [value is None for value in summed(BinaryExpr(BinaryExpr(figure(8), "+", figure(1)), "+", figure(2)))[1]] == [False, True, True, False, False, False], "no sum with a figure that is none"
+
+
+def test_the_exact_decimal_functions_give_what_the_decimals_give():
+    """The functions SQLite calls on every line of a sheet, each beside the same sum written out in a context of its own, over
+    whole numbers, floats, texts as cells write them, blanks, losses, and figures past a float's digits. They were made
+    two to four times as fast (a ranking of 16,000 lines by two figures together took 0.66 s and takes 0.29,
+    2026-12-27), and nothing they return may move: a text is read once and kept, one context serves every line."""
+    import random
+    from decimal import ROUND_HALF_UP, Decimal, localcontext
+
+    from engine.numeric import DECIMAL_PRECISION, register_sqlite_decimal
+    drawn = random.Random(5)
+    held = [None, 0, 1, -7, 10 ** 15 + 3, 0.1, 0.2, -2.675, 1e-7, 123456.789, 1e22, "0", "-0", "0.10", "1.50", "100", "1e3", "12,345.60", "$4.20", "7%", " 9.9 ", "abc", "", "nan", "1,50",
+            "12345678901234567890123456789012345.6789", "0.00000000000000000001"]
+    held += [round(drawn.uniform(-900, 900), drawn.randint(0, 6)) for _ in range(40)] + [str(round(drawn.uniform(-5, 5), 3)) for _ in range(20)]
+
+    def number(value):
+        if value is None or value in ("abc", "", "nan", "1,50"):
+            return None
+        return Decimal(str(value).strip().strip("$%").replace(",", ""))
+
+    def written(value):
+        if value is None:
+            return None
+        text = format(value, "f")
+        return "0" if value == 0 else text.rstrip("0").rstrip(".") if "." in text else text
+
+    connection = sqlite3.connect(":memory:")
+    register_sqlite_decimal(connection)
+    with localcontext() as context:
+        context.prec = DECIMAL_PRECISION
+        unit = Decimal(1).scaleb(-20)
+        for left in held:
+            for right in held:
+                a, b = number(left), number(right)
+                none = a is None or b is None
+                found = connection.execute("SELECT decimal_add(?1, ?2), decimal_sub(?1, ?2), decimal_mul(?1, ?2), decimal_div(?1, ?2), decimal_cmp(?1, ?2)", (left, right)).fetchone()
+                wanted = (None,) * 5 if none else (written(a + b), written(a - b), written(a * b), written((a / b).quantize(unit, rounding=ROUND_HALF_UP)) if b else None, (a > b) - (a < b))
+                assert found == wanted, (left, right, found, wanted)
+        numbers = [value for value in held if number(value) is not None]
+        connection.execute("CREATE TABLE figures (at INTEGER, figure)")
+        connection.executemany("INSERT INTO figures VALUES (?, ?)", list(enumerate(numbers)))
+        total, average = connection.execute("SELECT decimal_sum(figure), decimal_avg(figure) FROM figures").fetchone()
+        added = sum(map(number, numbers), Decimal(0))
+        assert (total, average) == (written(added), written((added / len(numbers)).quantize(unit, rounding=ROUND_HALF_UP)))
+        ordered = [at for (at,) in connection.execute("SELECT at FROM (SELECT at, decimal_add(figure, 0) AS value FROM figures) ORDER BY value COLLATE decimal, at")]
+        assert ordered == sorted(range(len(numbers)), key=lambda at: (number(numbers[at]), at))
+    # texts that are no numbers stand among themselves as texts do, on either side of a number
+    assert [text for (text,) in connection.execute("SELECT column1 FROM (VALUES ('b'), ('a'), ('10'), ('9')) ORDER BY column1 COLLATE decimal")] == ["9", "10", "a", "b"]
+
+
 TESTS = [
+    test_a_search_texts_own_marks_are_no_wildcards,
+    test_a_query_that_weighs_a_worked_out_figure_is_told_from_one_that_shows_it,
     test_without_a_key_head_the_decisions_api_decides_every_key,
     test_key_meaning_is_read_on_bge_m3s_scale,
     test_a_longest_run_renders_alone_and_counts_unbroken_runs,
@@ -2950,6 +3155,8 @@ TESTS = [
     test_one_question_is_answered_once_per_request,
     test_the_tab_in_view_is_the_requests_active_sheet, test_a_sidebar_read_names_its_tab_in_view_to_the_engine,
     test_an_uploaded_sheets_grid_keeps_its_structure,
+    test_an_uploaded_sheets_numbers_stay_as_written_where_a_dot_parts_their_thousands,
+    test_an_uploaded_sheets_codes_keep_the_digits_they_are_written_with,
     test_schema_graph_preserves_zero_padded_source_codes,
     test_evaluator_shards_are_disjoint_complete_and_merge_only_matching_checkpoints,
     test_star_is_only_a_projection_or_count_operand,
@@ -3029,9 +3236,9 @@ TESTS = [
     test_schema_graph_resolves_normalized_foreign_key_names,
     test_spider_evaluator_does_not_count_all_errors_as_answered,
     test_the_table_a_list_names_after_its_items_by_its_last_word_owns_them,
+    test_a_sum_of_a_lines_figures_is_one_call,
+    test_the_exact_decimal_functions_give_what_the_decimals_give,
 ]
-
-
 
 
 def main():

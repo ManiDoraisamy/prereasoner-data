@@ -10,13 +10,26 @@ program than the stock list's (the only later decisions that are ever served). N
 calls: until 2026-12-25 the fit recomputed the features from the calls and the saved probabilities, which differed from
 serving's on every question the group call weighs (46 on 2026-12-17) and could not tell which list had served.
 
-The formula is scikit-learn's L2 logistic regression (C below), scored out of fold, ten folds by workbook, so no answer
-is marked by a formula that saw its own workbook. What is served is then read through the engine's own rules: an
-answer's kind under trial cuts (engine/program/closed.py marked_kind) and the list that serves
+The formula is an L2 logistic regression (C below) that holds one sense: no fact that says the reading or the choice is
+surer of the answer lowers its mark, and none that says it is less sure raises it (SURER, UNSURER). The facts move
+together, so a free fit gives some of them the other sign: the free refit of 2026-12-28 marked an answer whose filter was
+read at 0.45 above one whose filter was firm. The bounds cost little on questions out of its folds: 143 wrong answers
+with no warning of 2,286 for the free fit's 140, a log loss of 0.2756 for 0.2730. It is scored out of fold, ten folds by
+workbook, so no answer is marked by a formula that saw its own workbook. What is served is then read through the engine's
+own rules: an answer's kind under trial cuts (engine/program/closed.py marked_kind) and the list that serves
 (engine/program/answer.py serving), so a later list's answer is weighed exactly where serving would give it. The three
 cuts hold the references' count of each mark (as many very likely wrong, likely wrong and very likely correct answers
 as the references carry), so the formula moves which answers carry each mark, not how many: no more answers are sent
-to their retry. The written formula is fitted on every row.
+to their retry. Fewer are where that count would reach an answer the formula holds likelier right than wrong (EVEN): a
+retry takes the answer's place unasked, so such an answer is warned, and its retry is the person's to ask. The written
+formula is fitted on every row.
+
+The engine's rules were written from dev, so its answers there are surer than on a sheet it has not seen: with the
+formula fitted on dev alone, 3.8% of dev's answers served with no warning were wrong and 10.4% of those on questions of
+the find sets, statistical reports most of all (2026-12-28). ``--find`` fits on a run of the find sets beside dev
+(regress/run_public.py FIND: HiTab's find sample, DataBench training, WikiTableQuestions training; its records keep each
+question's decisions as a dev record does), and ``--hold-find`` holds another run's count of each mark on them, as
+``--hold`` does the references'. The sets a change is judged on (run_public.GATE) are read in totals and never fitted on.
 
 The report: the references' marks as they stand, the formula out of fold, and beside it the formula in place refitted
 on the same rows and folds over its own features (the bar a candidate is promoted against: training/marks/promote.py);
@@ -25,7 +38,9 @@ form_of), so a level is seen to mean the same on each; the AUC of the stock list
 the formula.
 
 The rows do not depend on the formula that marked the references: a decision's facts, its pick and its grade are the
-same under any cuts. So a formula fitted on a replay's records is the formula of the references that replay keeps,
+same under any cuts, and an answer keeps the decisions of the sheet as it lies whichever of its layouts serves, though
+which others are read hangs on the marks (engine/program/answer.py Answer.decided). So the counts out of fold are of the
+sheet's own readings, and a formula fitted on a replay's records is the formula of the references that replay keeps,
 and ``fitted_on`` names them by set (regress/run_dev_decisions.py decisions_hash): a keep that adds unmarked answers
 is refused until the formula in place was fitted on its records, so the mark is refitted in the change that adds the
 answers and not after it.
@@ -40,7 +55,9 @@ of each mark of the references in place (--hold), so as many answers are retried
 the move.
 
 usage: python -m training.marks.fit [--out training/marks/data/experiments/<id>/mark.json] [--reference RECORDS --hold REFERENCES]
-       RECORDS: the references' folder (default) or a replay's results folder (regress/results/dev_decisions/<tag>)"""
+                                    [--find RUN --hold-find RUN]
+       RECORDS: the references' folder (default) or a replay's results folder (regress/results/dev_decisions/<tag>)
+       RUN: a run of regress/run_public.py that read each set of FIND by the engine system, its records in place or kept"""
 from __future__ import annotations
 
 import argparse
@@ -51,17 +68,18 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
-from sklearn.linear_model import LogisticRegression
+from scipy.optimize import minimize
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import GroupKFold
 
 from engine import config
 from engine.program.answer import STOCK, Decided, serving
 from engine.program.closed import ANSWERED, ERRED, AnswerChoice, marked_kind
-from engine.program.mark import FEATURES, MARK, MarkFormula
+from engine.program.mark import FEATURES, MARK, READING_SLOTS, MarkFormula
 from regress.eval_sets import databench, fresh_dev, wtq_dev_sample
 from regress.messy_cases import cases
 from regress.run_dev_decisions import decisions_hash, pick_right
+from regress.run_public import FIND, records as public_records
 
 DATA = Path(__file__).resolve().parent / "data"
 REFERENCE = Path(__file__).resolve().parents[2] / "regress" / "sets" / "dev_decisions" / "reference"
@@ -69,6 +87,8 @@ SETS = ("freshdev", "messy", "databench", "wtq")
 LEVELS = ("very_likely_wrong", "likely_wrong", "likely_correct", "very_likely_correct")
 C = 0.05
 FOLDS = 10
+SURER = (*(f"{slot}_likeliest" for slot in READING_SLOTS), "choice_top", "mass")
+UNSURER = ("choice_second", "choice_none", "choice_spread", "runner_up")
 
 
 def workbooks() -> dict[str, str]:
@@ -104,10 +124,33 @@ def questions(reference: Path = REFERENCE) -> list[dict]:
     return out
 
 
-def served_counts(reference: Path) -> Counter:
+def found(run: str) -> dict[str, list[dict]]:
+    """{find set: the records of ``run`` that hold an answer} (regress/run_public.py FIND): a file the clients refuse
+    lists nothing and has no mark, and an error is asked again before the run is fitted on."""
+    out = {}
+    for name in FIND:
+        held = list(public_records(run, name, "engine").values())
+        if any(row.get("kind") == "error" for row in held):
+            raise SystemExit(f"{run}/{name} holds errors: ask them again (python -m regress.run_public --run {run} --set {name} --redo-errors)")
+        out[name] = [row for row in held if row.get("level") is not None]
+        if not all(row.get("decided") for row in out[name]):
+            raise SystemExit(f"{run}/{name} keeps no decisions of its answers: read it again on this engine")
+    return out
+
+
+def found_questions(sets: dict[str, list[dict]]) -> list[dict]:
+    """The find sets' answers as ``questions`` gives dev's."""
+    return [{"id": row["id"], "set": name, "book": f"{name}:{row['book']}", "level": row["level"], "list": row["list"],
+             "right": bool(row["engine"]), "decisions": row["decided"]} for name, rows in sets.items() for row in rows]
+
+
+def served_counts(reference: Path, run: str | None = None) -> Counter:
     """How many answers of ``reference``'s records carry each mark, by its place in LEVELS (a question that listed
-    nothing has no mark to count)."""
-    return Counter(LEVELS.index(row["level"]) for name in SETS for row in records(reference, name) if row and row.get("pick") is not None)
+    nothing has no mark to count), with those of ``run`` on the find sets where one is named."""
+    counts = Counter(LEVELS.index(row["level"]) for name in SETS for row in records(reference, name) if row and row.get("pick") is not None)
+    for name in FIND if run else ():
+        counts.update(LEVELS.index(row["level"]) for row in public_records(run, name, "engine").values() if row.get("level") is not None)
+    return counts
 
 
 def features_of(decision: dict, names=FEATURES) -> list[float]:
@@ -131,7 +174,7 @@ def served(asked: list[dict], marks: dict, cuts) -> list[tuple]:
             mark = marks.get((at, place))
             kind = ERRED if mark is None else marked_kind(cuts, mark, held["alike"])
             decided.append(Decided(held["list"], AnswerChoice(kind, None if mark is None else 0, None, None, 0.0, mark=mark),
-                                   (), (), (), (), None, held["differs"], held["fresh"], held["another"]))
+                                   (), (), (), (), None, held["differs"], held["fresh"], held["another"], held["apart"], tuple(held["as_asked"])))
         chosen = serving(decided)
         mark, kind, held = decided[chosen].choice.mark, decided[chosen].choice.kind, question["decisions"][chosen]
         level = 0 if kind == ERRED else 1 if kind != ANSWERED else 3 if mark >= cuts.sure else 2
@@ -142,8 +185,8 @@ def served(asked: list[dict], marks: dict, cuts) -> list[tuple]:
 def cuts_holding(asked: list[dict], marks: dict, counts: Counter) -> SimpleNamespace:
     """The cuts under which as many answers are served with each mark as ``counts`` gives (by the mark's place in
     LEVELS). ``flag`` first: the answers served warned or retried grow as it rises, each trial read through the serving
-    rule, since the cut decides which list serves; then ``erred`` among the answers not answered at that flag, and
-    ``sure`` among those answered."""
+    rule, since the cut decides which list serves; then ``erred`` among the answers not answered at that flag, at most
+    EVEN, and ``sure`` among those answered."""
     values = sorted(set(marks.values()))
     trials = [(a + b) / 2 for a, b in zip(values, values[1:])]
     want = counts[0] + counts[1]
@@ -167,7 +210,7 @@ def cuts_holding(asked: list[dict], marks: dict, counts: Counter) -> SimpleNames
     for at, question in enumerate(asked):
         decided = [Decided(held["list"], AnswerChoice(ERRED if (at, place) not in marks else marked_kind(at_flag, marks[(at, place)], held["alike"]),
                                                       0 if (at, place) in marks else None, None, None, 0.0, mark=marks.get((at, place))),
-                           (), (), (), (), None, held["differs"], held["fresh"], held["another"]) for place, held in enumerate(question["decisions"])]
+                           (), (), (), (), None, held["differs"], held["fresh"], held["another"], held["apart"], tuple(held["as_asked"])) for place, held in enumerate(question["decisions"])]
         choice = decided[serving(decided)].choice
         if choice.mark is not None:
             given.append((choice.mark, choice.kind == ANSWERED))
@@ -177,10 +220,11 @@ def cuts_holding(asked: list[dict], marks: dict, counts: Counter) -> SimpleNames
     erred = (held_back[counts[0] - 1] + held_back[counts[0]]) / 2 if 0 < counts[0] < len(held_back) else flag if counts[0] > 0 else EDGE_CUT
     top = len(answered) - counts[3]
     sure = (answered[top - 1] + answered[top]) / 2 if 0 < top < len(answered) else flag if counts[3] > 0 else 1.0 - EDGE_CUT
-    return SimpleNamespace(erred=min(erred, flag), flag=flag, sure=max(sure, flag))
+    return SimpleNamespace(erred=min(erred, flag, EVEN), flag=flag, sure=max(sure, flag))
 
 
 EDGE_CUT = 1e-9     # a cut no answer falls under, or over, where a mark is to be given to none
+EVEN = 0.5     # an answer at least this likely right is never sent to its retry, whatever count is held
 
 
 def tally(name: str, answers: list[tuple]) -> dict:
@@ -245,6 +289,26 @@ def flags(asked: list[dict], marks: dict, cuts) -> list[dict]:
     return out
 
 
+def regression(X: np.ndarray, y: np.ndarray, names) -> tuple[np.ndarray, float]:
+    """(weights, bias) of the L2 logistic regression of ``y`` on ``X``, whose columns are ``names``: half the weights'
+    squares and C times the rows' log losses at their least, the bias free, each weight of SURER at least 0 and each of
+    UNSURER at most 0."""
+    def objective(held: np.ndarray) -> tuple[float, np.ndarray]:
+        weights, z = held[:-1], X @ held[:-1] + held[-1]
+        off = 1.0 / (1.0 + np.exp(-np.clip(z, -500, 500))) - y     # each row's probability less what it is
+        return (0.5 * weights @ weights + C * np.logaddexp(0.0, np.where(y, -z, z)).sum(),
+                np.append(weights + C * (X.T @ off), C * off.sum()))
+
+    bounds = [(0.0 if name in SURER else None, 0.0 if name in UNSURER else None) for name in names]
+    found = minimize(objective, np.zeros(X.shape[1] + 1), jac=True, method="L-BFGS-B", bounds=[*bounds, (None, None)],
+                     options={"maxiter": 10000, "maxfun": 100000, "ftol": 1e-13, "gtol": 1e-8})
+    return found.x[:-1], float(found.x[-1])
+
+
+def probabilities(X: np.ndarray, weights: np.ndarray, bias: float) -> np.ndarray:
+    return 1.0 / (1.0 + np.exp(-np.clip(X @ weights + bias, -500, 500)))
+
+
 def out_of_fold(asked: list[dict], names) -> tuple[dict, np.ndarray, np.ndarray, np.ndarray, list]:
     """({(question, decision): the probability a formula over ``names`` gives it, fitted without its workbook}, and the
     rows it was scored on: X, right, fitted on (the stock list's decision, a later list's of another program), keys)."""
@@ -257,7 +321,7 @@ def out_of_fold(asked: list[dict], names) -> tuple[dict, np.ndarray, np.ndarray,
     oof = np.zeros(len(y))
     for fitted, scored in GroupKFold(n_splits=FOLDS).split(X, y, groups):
         fitted = fitted[fitted_on[fitted]]
-        oof[scored] = LogisticRegression(C=C, max_iter=10000).fit(X[fitted], y[fitted]).predict_proba(X[scored])[:, 1]
+        oof[scored] = probabilities(X[scored], *regression(X[fitted], y[fitted], names))
     return {key: float(p) for key, p in zip(keys, oof)}, X, y, fitted_on, keys
 
 
@@ -267,9 +331,14 @@ def main() -> None:
     parser.add_argument("--reference", type=Path, default=REFERENCE, help="the records fitted on (default the committed references)")
     parser.add_argument("--hold", type=Path, help="the references whose count of each mark the cuts hold (default the records fitted on): "
                         "for records made on another Decisions model than the references in place")
+    parser.add_argument("--find", metavar="RUN", help="a run of the find sets (regress/run_public.py FIND) fitted on beside the records")
+    parser.add_argument("--hold-find", metavar="RUN", help="the run whose count of each mark on the find sets the cuts hold (default the run fitted on)")
     args = parser.parse_args()
-    asked = questions(args.reference)
-    counts = served_counts(args.hold or args.reference)
+    if args.hold_find and not args.find:
+        parser.error("--hold-find holds a count for --find")
+    beside = found(args.find) if args.find else {}
+    asked = [*questions(args.reference), *found_questions(beside)]
+    counts = served_counts(args.hold or args.reference, args.hold_find or args.find)
     marks, X, y, fitted_on, keys = out_of_fold(asked, FEATURES)
     cuts = cuts_holding(asked, marks, counts)
     print(f"{len(asked)} answers, {sum(question['right'] for question in asked)} right; {len(y)} decisions, {int(fitted_on.sum())} fitted on; "
@@ -298,25 +367,27 @@ def main() -> None:
     held["flag"] = flags(asked, marks, cuts)
     held["auc"] = {"mass": round(float(roc_auc_score(y[stock], mass[stock])), 4), "formula": round(float(roc_auc_score(y[stock], oof[stock])), 4)}
     held["sets"] = {}
-    for name in SETS:
+    for name in (*SETS, *beside):
         at = stock & np.array([asked[question]["set"] == name for question, _place in keys])
         held["sets"][name] = {"answers": int(at.sum()), "auc_mass": round(float(roc_auc_score(y[at], mass[at])), 4),
                               "auc_formula": round(float(roc_auc_score(y[at], oof[at])), 4)}
     print(json.dumps(held["auc"]), json.dumps(held["sets"]))
-    final = LogisticRegression(C=C, max_iter=10000).fit(X[fitted_on], y[fitted_on])
+    weights, bias = regression(X[fitted_on], y[fitted_on], FEATURES)
     candidate = {"model": config.DECISIONS_MODEL, "features": list(FEATURES),
-                 "weights": [round(float(w), 8) for w in final.coef_[0]],
-                 "bias": round(float(final.intercept_[0]), 8),
+                 "weights": [round(float(w), 8) for w in weights],
+                 "bias": round(bias, 8),
                  "cuts": {"erred": round(cuts.erred, 8), "flag": round(cuts.flag, 8), "sure": round(cuts.sure, 8)},
                  "provenance": {"fit": "training/marks/fit.py", "C": C, "folds": FOLDS, "answers": len(asked), "decisions": len(y),
-                                "fitted_decisions": int(fitted_on.sum()), "right": sum(question["right"] for question in asked), "sets": list(SETS),
-                                "fitted_on": {name: decisions_hash(records(args.reference, name)) for name in SETS},
+                                "fitted_decisions": int(fitted_on.sum()), "right": sum(question["right"] for question in asked), "sets": [*SETS, *beside],
+                                "fitted_on": {**{name: decisions_hash(records(args.reference, name)) for name in SETS},
+                                              **{name: decisions_hash(rows) for name, rows in beside.items()}},
+                                "find": args.find, "hold_find": args.hold_find,
                                 "marks_held": {level: counts[at] for at, level in enumerate(LEVELS)}, "held_out": held}}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(candidate, indent=1) + "\n", encoding="utf-8", newline="\n")
     loaded = MarkFormula.load(args.out)
     check = np.array([loaded.probability(dict(zip(FEATURES, row))) for row in X])
-    assert np.allclose(check, final.predict_proba(X)[:, 1], atol=1e-6), "engine/program/mark.py reads the formula otherwise than scikit-learn"
+    assert np.allclose(check, probabilities(X, weights, bias), atol=1e-6), "engine/program/mark.py reads the formula otherwise than its fit"
     # what the written formula serves on the very rows it was fitted on (in sample: what a replay of these records
     # under it shows, each answer through the serving rule; the out-of-fold scores above are the ones to judge it by)
     written = served(asked, {key: float(p) for key, p in zip(keys, check)}, loaded)

@@ -570,7 +570,9 @@ class EntityLink:
 @dataclass(frozen=True)
 class KeyLink:
     """A key of one request table into another, as production finds it (engine/tables.py ingest, engine/relations.py
-    discover_fks), and its mapping: the name of the table in main that holds each of its cells' parent cell."""
+    discover_fks and paired_keys), and its mapping: the name of the table in main that holds each of its cells' parent
+    cell. ``beside``: the further columns of a key of several (a customer's region beside its id), each as its position
+    and the other table's, a line's cells equal to its other line's."""
     tab: str
     column: str
     position: int
@@ -578,6 +580,7 @@ class KeyLink:
     other_column: str
     other_position: int
     mapping: str = ""
+    beside: tuple[tuple[int, int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -613,29 +616,38 @@ class RequestLinks:
 
 
 def table_links(norm, fks, database) -> RequestLinks:
-    """A request's links among its own tables: each table's columns and the single-column keys between them, each side
-    named by its tab: ``fks`` (engine/tables.py ingest's relationships, declared and found from the rows, which an
-    equi-join reads) and the keys engine/relations.py discover_fks finds that join only through their mapping
-    (``mapped``). Each key's mapping (engine/relations.py key_mapping) is held on ``database`` (replace_mapping). The world
-    layer adds what the tables reach in the knowledgebase (engine/knowledge_bridges.py request_links); a caller with no
+    """A request's links among its own tables: each table's columns and the keys between them, each side named by its
+    tab: ``fks`` (engine/tables.py ingest's relationships, declared and found from the rows, which an equi-join reads),
+    the keys engine/relations.py discover_fks finds that join only through their mapping (``mapped``) and the keys of two
+    columns between tables none of those relates (paired_keys), and each table's keys into itself (own_keys: whose boss a
+    person is). A column is one key's, the last of these: a found key
+    stands beside a declared one only where the key head could not weigh the declared one (relate), and a second key took
+    the first one's mapping and left it none to read, so no question was answered. Each key's mapping (engine/relations.py
+    key_mapping), of its first column where it has two, is held on ``database`` (replace_mapping). The world layer adds
+    what the tables reach in the knowledgebase (engine/knowledge_bridges.py request_links); a caller with no
     knowledgebase registers these alone (link_tables)."""
-    from engine.relations import discover_fks, key_mapping
+    from engine.relations import discover_fks, key_mapping, own_keys, paired_keys
     named = {}
     for table in norm:
         named.setdefault(table["name"], table)
     tab = {name: str(table["grid"]["name"]) for name, table in named.items()}
     keyed = {(fk.get("from_table"), fk.get("from_col")) for fk in fks}
-    mapped = [fk for fk in discover_fks(norm) if fk["mapped"] and (fk["from_table"], fk["from_col"]) not in keyed]
-    keys = []
-    for fk in [*fks, *mapped]:
+    found = [*fks, *(fk for fk in discover_fks(norm) if fk["mapped"] and (fk["from_table"], fk["from_col"]) not in keyed)]
+    placed = {}                                  # a table's column -> its key, as the columns of both tables
+    found += paired_keys(norm, found)
+    for fk in [*found, *own_keys(norm, found)]:
         source, target = named.get(fk.get("from_table")), named.get(fk.get("to_table"))
-        if (source is None or target is None or not isinstance(fk.get("from_col"), str) or not isinstance(fk.get("to_col"), str)
-                or fk["from_col"] not in source["columns"] or fk["to_col"] not in target["columns"]):
-            continue
-        mapping = database.replace_mapping(source["name"], fk["from_col"], target["name"], fk["to_col"], MAPPING_TABLE,
-                                           key_mapping(norm, fk))
-        keys.append(KeyLink(tab[source["name"]], fk["from_col"], source["columns"].index(fk["from_col"]),
-                            tab[target["name"]], fk["to_col"], target["columns"].index(fk["to_col"]), mapping))
+        columns, others = tuple(fk.get("from_cols") or (fk.get("from_col"),)), tuple(fk.get("to_cols") or (fk.get("to_col"),))
+        if source is not None and target is not None and set(columns) <= set(source["columns"]) and set(others) <= set(target["columns"]):
+            placed[(source["name"], columns[0])] = (source, columns, target, others)
+    keys = []
+    for source, columns, target, others in placed.values():
+        mapping = database.replace_mapping(source["name"], columns[0], target["name"], others[0], MAPPING_TABLE,
+                                           key_mapping(norm, {"from_table": source["name"], "from_col": columns[0],
+                                                              "to_table": target["name"], "to_col": others[0]}))
+        (position, *own), (parent, *theirs) = map(source["columns"].index, columns), map(target["columns"].index, others)
+        keys.append(KeyLink(tab[source["name"]], columns[0], position, tab[target["name"]], others[0], parent, mapping,
+                            tuple(zip(own, theirs))))
     return RequestLinks({tab[table["name"]]: tuple(table["columns"]) for table in norm}, keys=tuple(keys))
 
 
@@ -1549,7 +1561,7 @@ def connected_workbook(key, prepared, links, connection, target=None):
             return identity, held[0]
     with request_timing.span("prepare_connected"):
         catalog = connect(prepared.catalog, placed, reached)
-        connected = prepare_catalog(catalog, prepared.typed, linked_columns(placed), prepared.scales, prepared.groups)
+        connected = prepare_catalog(catalog, prepared.typed, linked_columns(placed), prepared.scales, prepared.groups, prepared.arranged, prepared.nones, prepared.leftovers, prepared.named, prepared.units)
     _keep_workbook(identity, connected, sum(len(table.lines) * len(table.columns) for table in catalog.tables), of=key)
     return identity, connected
 

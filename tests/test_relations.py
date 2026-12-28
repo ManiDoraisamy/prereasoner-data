@@ -551,7 +551,159 @@ def test_a_kept_key_answer_is_another_transports_never():
         relations._DECIDED.clear()
 
 
+def test_a_key_that_picks_one_of_several_is_no_restatement():
+    """Each city names its country and a country names its capital by the city's number: the second key pairs no row the
+    first does not, and was dropped as restating it, so "what is the capital of Tanzania" was answered "3306" (the
+    generated sweep, 2026-12-25). A key stands where the key beside it pairs its rows with others too: a country's
+    capital, a department's manager, a team's captain. Contrastive: a key that pairs the very rows another does, each
+    with that one alone, restates it still, whichever tab it stands on."""
+    from engine.relations import _one_relation_per_pairing
+    countries = {"name": "countries", "columns": ["Code", "Country", "Capital"], "rows": [["TZ", "Tanzania", 3306], ["JP", "Japan", 1532], ["PE", "Peru", 2890]]}
+    cities = {"name": "cities", "columns": ["ID", "City", "Code"], "rows": [[3305, "Dar es Salaam", "TZ"], [3306, "Dodoma", "TZ"], [1532, "Tokyo", "JP"], [1533, "Osaka", "JP"], [2890, "Lima", "PE"]]}
+    tables = [countries, cities]
+    order = {(t["name"], c): (i, j) for i, t in enumerate(tables) for j, c in enumerate(t["columns"])}
+    best = {("cities", "Code"): (0.99, "countries", "Code", 1.0), ("countries", "Capital"): (0.97, "cities", "ID", 1.0)}
+    assert _one_relation_per_pairing(tables, best, order) == best
+    # one city a country: the capital is the country's one city, which its own Code says already
+    alone = {**cities, "rows": [row for row in cities["rows"] if row[0] in (3306, 1532, 2890)]}
+    assert list(_one_relation_per_pairing([countries, alone], best, order)) == [("cities", "Code")]
+
+
+def test_one_value_another_tab_does_not_hold_ends_no_key():
+    """Sales of nine customers, one of whom nobody listed: 8 of 9 of the sales' customers are held, under VALUE_FLOOR, the
+    key was never asked about, and "which customer has the most sales" had no name to give (made-up sheets, 2026-12-25). A
+    column that names its parents over and over is asked about with one of its values missing. Contrastive: two of nine
+    missing, or one of four, ask nothing, and a column of different cells is no such list: the first sale of each
+    customer, one of whom has none."""
+    from engine import relations
+    customers = {"name": "customers", "columns": ["ID", "Name"], "rows": [[100 + n, f"Person {n}"] for n in range(8)]}
+
+    def asked(buyers, listed=customers):
+        sales = {"name": "sales", "columns": ["Sale", "Customer"], "rows": [[f"s{n}", buyer] for n, buyer in enumerate(buyers)]}
+        held, seen = relations.decide_keys, []
+        relations.decide_keys = lambda _tables, asks: seen.append(dict(asks)) or {}
+        try:
+            relations._discover_fks([sales, listed], 0.9)
+        finally:
+            relations.decide_keys = held
+        return seen[-1]
+    if relations.key_head() is not None:
+        raise Skipped("the key head weighs these keys itself")
+    eight, wanted = [100 + n for n in range(8)], {("sales", "Customer"): [("customers", "ID")]}
+    assert asked([*eight, *eight, 190]) == wanted and asked([*eight, 190, 191, *eight]) == {}, asked([*eight, *eight, 190])
+    assert asked([100, 101, 102, 190, 100, 101]) == {} and asked([100, 101, 102, 103, 190, 100]) == wanted
+    # each customer once, all but one with a first sale on the other tab: each sale is asked about, no customer
+    few = {"name": "customers", "columns": ["Name", "First sale"], "rows": [[f"Person {n}", f"s{n}"] for n in range(5)] + [["Person 9", "none"]]}
+    assert asked([100 + n for n in range(5)], few) == {("sales", "Sale"): [("customers", "First sale")]}
+
+
+def test_a_column_that_names_other_lines_of_its_own_table_is_a_key_into_it():
+    """"Who is Rosa Diaz's boss?" was answered "E11" (made-up sheets, 2026-12-25): "Reports to" holds the Staff ID of the
+    person's boss, and no key within one tab was looked for. The Decisions API is asked of each column whose different
+    values are cells of another column that tells the table's lines apart, and shown the lines those values are of.
+    Contrastive: a column another table's key already has is left to it, a column that says its own line's number again
+    is no other line, and two of six values unheld ask nothing. Negative: an API that says none of them gives no key."""
+    from engine import llm
+    from tests.test_answer import FakeTransport
+    rows = [["E10", "Nora Bell", "", 1], ["E11", "Omar Voss", "E10", 2], ["E12", "Pia Lund", "E10", 3], ["E14", "Rosa Diaz", "E11", 2], ["E15", "Sam Cole", "E11", 2], ["E18", "Vic Stone", "E12", 3]]
+    staff = {"name": "staff", "columns": ["Staff ID", "Name", "Reports to", "Grade"], "rows": rows}
+
+    def found(table, keys=(), answer="p0"):
+        chose = FakeTransport(lambda name, question, state: {answer: 0.95})
+        held, llm.DECISIONS_TRANSPORT = llm.DECISIONS_TRANSPORT, chose
+        relations._DECIDED.clear()
+        try:
+            return relations.own_keys([table], keys), chose.bodies
+        finally:
+            llm.DECISIONS_TRANSPORT = held
+            relations._DECIDED.clear()
+    key = {"from_table": "staff", "from_col": "Reports to", "to_table": "staff", "to_col": "Staff ID", "conf": 0.95}
+    keys, bodies = found(staff)
+    assert keys == [key] and [list(body["questions"]) for body in bodies] == [["k2"]], (keys, bodies)
+    assert sorted(bodies[0]["questions"]["k2"]["criteria"]) == ["none", "p0"], "the staff's numbers alone tell every line apart and hold the bosses'"
+    assert found(staff, [{"from_table": "staff", "from_col": "Reports to", "to_table": "heads", "to_col": "ID"}]) == ([], [])
+    again = {**staff, "columns": ["Staff ID", "Name", "Badge", "Grade"], "rows": [[row[0], row[1], row[0], row[3]] for row in rows]}
+    assert found(again) == ([], []), "a badge that is the line's own number"
+    strays = {**staff, "rows": [[*row[:2], boss, row[3]] for row, boss in zip(rows, ("E90", "E10", "E91", "E11", "E12", "E92"))]}
+    assert found(strays) == ([], [])
+    none, bodies = found(staff, answer="none")
+    assert none == [] and len(bodies) == 1
+    # one boss who is on no line of the list ("None", a head office's number) ends no key
+    stray = {**staff, "rows": [[*row[:2], boss, row[3]] for row, boss in zip([*rows, ["E19", "Wes Pike", "E12", 1]], ("None", "E10", "E11", "E12", "E14", "E14", "E10"))]}
+    assert found(stray)[0] == [key]
+
+
+REGIONS = ["East", "West"]
+PEOPLE = {"name": "people", "columns": ["Region", "Name", "Customer ID", "Tier"],
+          "rows": [[region, f"Person {n}", f"K{n}", tier] for n in range(1, 6) for region, tier in zip(REGIONS, ("Gold", "Silver"))]}
+
+
+def _buyers(pairs, columns=("Order", "customer_id", "REGION", "Amount"), twice=True):
+    """A tab of orders that names each (customer, region) of ``pairs``, twice over."""
+    return {"name": "orders", "columns": list(columns), "rows": [[f"A{n}", *pair, 7 * n + 3] for n, pair in enumerate([*pairs, *(pairs if twice else ())])]}
+
+
+def test_two_columns_key_a_table_no_column_names_a_line_of():
+    """A workbook of orders by region keys its customers by id and region, a customer standing once a region they buy in:
+    no column of the customers names a line alone, so no key was found and "the names of the 3 customers who spent the
+    most in the West region" were their ids (the generated sweep over linked tabs, 2026-12-25). The key is named by the
+    column that tells more of the customers' lines apart, wherever it stands."""
+    pairs = [(row[2], row[0]) for row in PEOPLE["rows"]]
+    orders = _buyers(pairs)
+    key = {"from_table": "orders", "from_cols": ("customer_id", "REGION"), "to_table": "people", "to_cols": ("Customer ID", "Region"),
+           "conf": 1.0, "inclusion": 1.0}
+    assert relations.paired_keys([orders, PEOPLE], []) == relations.paired_keys([PEOPLE, orders], []) == [key]
+    # a tenth of the pairs may be missing from the customers, and an order may name none
+    strays = _buyers([*pairs, ("K9", "North"), (None, "West"), ("K2", None)])
+    found, = relations.paired_keys([strays, PEOPLE], [])
+    assert found["from_cols"] == key["from_cols"] and found["conf"] == 0.91, found
+    # where the first column is another key's, the key goes by the second
+    accounts = {"from_table": "orders", "from_col": "customer_id", "to_table": "accounts", "to_col": "id"}
+    found, = relations.paired_keys([orders, PEOPLE], [accounts])
+    assert (found["from_cols"], found["to_cols"]) == (("REGION", "customer_id"), ("Region", "Customer ID")), found
+    # each column keys one table: the one that holds more of the pairs, and the other goes by the column left
+    fewer = {"name": "credit", "columns": ["Customer ID", "Region", "Limit"], "rows": [[row[2], row[0], 5] for row in PEOPLE["rows"]]}
+    fewer["rows"][3][0] = "K7"
+    found = relations.paired_keys([fewer, orders, PEOPLE], [])
+    assert [(edge["to_table"], edge["from_cols"], edge["conf"]) for edge in found if edge["from_table"] == "orders"] \
+        == [("people", ("customer_id", "REGION"), 1.0), ("credit", ("REGION", "customer_id"), 0.9)], found
+
+
+def test_two_columns_are_no_key_where_they_name_no_line_or_one_column_does():
+    pairs = [(row[2], row[0]) for row in PEOPLE["rows"]]
+    orders = _buyers(pairs)
+
+    def people(**changed):
+        return {**PEOPLE, **changed}
+
+    none = {
+        "a key relates the two tables already": ([orders, PEOPLE], [{"from_table": "orders", "from_col": "customer_id", "to_table": "people", "to_col": "Name"}]),
+        "either way": ([orders, PEOPLE], [{"from_table": "people", "from_cols": ("Name", "Tier"), "to_table": "orders", "to_cols": ("Order", "Amount")}]),
+        "a line a pair on both: the same things side by side": ([_buyers(pairs, twice=False), PEOPLE], []),
+        "a customer standing twice in one region": ([orders, people(rows=[*PEOPLE["rows"][:-1], ["East", "Person 1", "K1", "Bronze"]])], []),
+        "a customer with no region": ([orders, people(rows=[*PEOPLE["rows"][:-1], [None, "Person 5", "K5", "Gold"]])], []),
+        "a fifth of the pairs missing": ([_buyers([*pairs, ("K6", "North"), ("K7", "North"), ("K8", "North")]), PEOPLE], []),
+        "a column that names each line alone": ([_buyers(pairs[::2]), people(rows=PEOPLE["rows"][::2])], []),
+        "other headers": ([_buyers(pairs, ("Order", "Buyer", "REGION", "Amount")), PEOPLE], []),
+        "a header two columns have": ([_buyers(pairs), people(columns=["Region", "region", "Customer ID", "Tier"])], []),
+        "tabs of one schema": ([people(name="orders", rows=[*PEOPLE["rows"], *PEOPLE["rows"]]), PEOPLE], []),
+    }
+    for why, (tables, keys) in none.items():
+        assert relations.paired_keys(tables, keys) == [], why
+    # a measure with decimals names no line; whole numbers (a year) may
+    figures = {"name": "rates", "columns": ["Year", "Zone", "Rate"], "rows": [[2020 + n % 5, "ab"[n // 5], 1.5 + n % 4 / 10] for n in range(10)]}
+    trips = {"name": "trips", "columns": ["Trip", "Year", "Zone", "Rate"], "rows": [[f"T{n}", *figures["rows"][n % 10]] for n in range(20)]}
+    found, = relations.paired_keys([trips, figures], [])
+    assert set(found["from_cols"]) == {"Year", "Zone"} and found["from_cols"][0] == "Year", found
+    assert relations.paired_keys([{**trips, "columns": ["Trip", "Year", "Place", "Rate"]}, figures], []) == [], "a rate names a year's line by chance"
+
+
 TESTS = [
+    test_a_key_that_picks_one_of_several_is_no_restatement,
+    test_one_value_another_tab_does_not_hold_ends_no_key,
+    test_a_column_that_names_other_lines_of_its_own_table_is_a_key_into_it,
+    test_two_columns_key_a_table_no_column_names_a_line_of,
+    test_two_columns_are_no_key_where_they_name_no_line_or_one_column_does,
     test_a_kept_key_answer_is_another_transports_never,
     test_string_column_is_discovered_as_a_foreign_key,
     test_non_unique_parent_is_not_a_spurious_foreign_key,

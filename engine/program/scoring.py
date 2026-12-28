@@ -8,14 +8,15 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Mapping
 
-from engine.program.language import Program, coordinates
-from engine.program.names import KIND_SLOTS, ROLE_OF_SLOT, SLOTS, slot_of
+from engine.program.language import Check, LineOrder, Program, Rank, coordinates
+from engine.program.names import A_LIST, BREAKDOWN, CHECK_OPS, ENTITY_GROUP, ENTITY_LINE, KIND_SLOTS, RANK, ROLE_OF_SLOT, SHOW, SLOTS, SLOT_ANSWER_TYPE, SLOT_COMPARISON, SLOT_ENTITY, SLOT_FORM, SLOT_LISTING, VERSUS, coordinate, slot_of
 
 
 @dataclass(frozen=True, slots=True)
 class Reading:
     """A question read as scores on named coordinates."""
     scores: Mapping[str, float]
+    question: str = ""     # as written: how often it states a number (semantics.times_stated)
 
     def score(self, name: str) -> float:
         return float(self.scores.get(name, 0.0))
@@ -62,12 +63,42 @@ class ScoredProgram:
     bias: float = 0.0
 
 
+def compares(reading: Reading) -> bool:
+    """Whether the reading holds a way of comparing: above, below, equal or one of their fellows, above zero."""
+    return any(reading.score(coordinate(SLOT_COMPARISON, op)) > 0 for op in CHECK_OPS)
+
+
 def read_names(program: Program, reading: Reading, column_kind=None) -> tuple[str, ...]:
     """A program's coordinates as a reading scores them: each of them, a kind's (names.KIND_SLOTS, what the kinds call
     reads of the question) only where the reading holds it. The stock reading holds no kind, so a program both lists
     hold (a prose column measured by its words) has there the terms it had before the kinds call, in number and in
-    name: the stock list keeps its order, and a stock answer the coordinates shown with it."""
-    return tuple(name for name in coordinates(program, column_kind) if slot_of(name) not in KIND_SLOTS or reading.score(name) > 0)
+    name: the stock list keeps its order, and a stock answer the coordinates shown with it.
+
+    Lines taken by their place ("the first venue", "list the page counts of the first five books") are a rank of lines or
+    a show of them, whichever the reading holds the likelier: the order slot says which lines, not the form, and the
+    search builds them so (_Search.table_frames). Scored as a rank alone, the first five books stood under a list of the
+    books whose pages are at most 5. A whole ranking (Rank.every) likewise: a rank of all of its groups, or the figure of
+    each group put in order; of its lines or peer columns, a rank or their list put in order. "Sort the suppliers by number
+    of products, biggest first" reads as a breakdown, and the ranking stood on no list (2026-12-25).
+
+    Two figures compared where the reading holds no way of comparing them ("did Oxford beat Cambridge") are one no
+    likelier above, below or equal: which it is, is asked by itself (closed.yes_record). The reading call offers no
+    equal, so its silence stood ten readings of whether two figures are equal at the head of the list, and no other
+    (db_university, 2026-12-25)."""
+    names = tuple(name for name in coordinates(program, column_kind) if slot_of(name) not in KIND_SLOTS or reading.score(name) > 0)
+    if isinstance(program, Check) and program.quantifier == VERSUS and program.right is not None and not compares(reading):
+        way = coordinate(SLOT_COMPARISON, program.op) if program.op is not None else None
+        names = tuple(name for name in names if name != way)
+    if isinstance(program, Rank) and program.every:
+        rank_of = (coordinate(SLOT_FORM, RANK), coordinate(SLOT_ENTITY, program.entity))
+        in_order = (coordinate(SLOT_FORM, BREAKDOWN if program.entity == ENTITY_GROUP else SHOW), *(name for name in names if name not in rank_of))
+        return max(names, in_order, key=lambda read: sum(reading.score(name) for name in read))
+    if not (isinstance(program, Rank) and isinstance(program.measure, LineOrder)):
+        return names
+    several = (coordinate(SLOT_LISTING, "yes"), coordinate(SLOT_ANSWER_TYPE, A_LIST)) if program.count > 1 else ()
+    ranked = (coordinate(SLOT_FORM, RANK), coordinate(SLOT_ENTITY, ENTITY_LINE))
+    shown = (coordinate(SLOT_FORM, SHOW), *several, *(name for name in names if name not in ranked and not (several and slot_of(name) == SLOT_ANSWER_TYPE)))
+    return max(names, shown, key=lambda read: sum(reading.score(name) for name in read))
 
 
 def score_program(program: Program, reading: Reading, catalog, weights: Weights = DEFAULT_WEIGHTS) -> ScoredProgram:

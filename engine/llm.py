@@ -86,6 +86,7 @@ def available() -> bool:
 
 DECISIONS_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/decisions"
 DECISIONS_MAX_OPTIONS = 255              # the endpoint's limit on one question's options
+DECISIONS_MAX_QUESTIONS = 1000           # and on one call's questions: a body of 1,800 was refused (400) and its workbook had no answers
 # A call answered in 0.4 s at the median and 2.2 s at p90 over 2,655 calls (decisions-probe-20261118), and the served
 # reading call in 0.41 s at the median and 0.53 s at p90 (production [timing], 2026-12-01 to 12-07); a stalled call is
 # sent again rather than waited out: at 20 s a stall held a question 21 s. 429 and 5xx are sent again on the same budget,
@@ -491,7 +492,12 @@ def decide(state: dict, questions: dict) -> Decision:
     """One closed-choice call: ``questions`` maps a name to {"instructions", "criteria": {option: description}}.
     Returns each question's probabilities over exactly its options. Raises LLMUnavailable and nothing else, and counts
     each call it leaves unanswered (``unanswered``): an answer whose envelope is no object where one is expected (a
-    list raised AttributeError) is one."""
+    list raised AttributeError) is one. More questions than one call may hold are asked in several, each with the whole
+    STATE: a sheet of any number of columns is read."""
+    if len(questions) > DECISIONS_MAX_QUESTIONS:
+        names = list(questions)
+        parts = [decide(state, {name: questions[name] for name in names[at:at + DECISIONS_MAX_QUESTIONS]}) for at in range(0, len(names), DECISIONS_MAX_QUESTIONS)]
+        return Decision({name: held for part in parts for name, held in part.fields.items()}, sum(part.tokens for part in parts))
     try:
         payload = decisions_payload(state, questions)
         answer = DECISIONS_TRANSPORT(payload)

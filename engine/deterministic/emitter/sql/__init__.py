@@ -42,7 +42,7 @@ from engine.deterministic.plan import (
 )
 from engine.numeric import canonical_decimal
 from engine.sql_ast import date_span_sql, month_of_date_sql, weekday_of_date_sql, year_month_of_date_sql, year_of_date_sql
-from engine.sql_ast import day_of_date_sql
+from engine.sql_ast import counted_sql, day_of_date_sql, like_escape_sql
 
 
 def _function(function: str, operand: str, places: int | None = None) -> str:
@@ -249,12 +249,13 @@ class SQLEmitter:
                 shown = ", ".join(_q(name) for name in view.shown) if view.shown else None
                 if view.ties_on:
                     # FETCH FIRST n ROWS WITH TIES, which SQLite lacks: rank by the leading terms and keep
-                    # the rows ranked within the limit, in the full order.
+                    # the rows ranked within the limit, in the full order. An offset skips places, not rows.
                     columns = ", ".join(_q(name) for name in columns_by_view[view.source])
+                    placed = f"{_q('__rank')} <= {view.limit}" if not view.offset else f"{_q('__rank')} > {view.offset} AND {_q('__rank')} <= {view.offset + view.limit}"
                     sql = (
-                        f"SELECT {shown or columns} FROM (SELECT *, RANK() OVER (ORDER BY {', '.join(terms[:view.ties_on])}) "
+                        f"SELECT {shown or columns} FROM (SELECT *, {'DENSE_RANK' if view.offset else 'RANK'}() OVER (ORDER BY {', '.join(terms[:view.ties_on])}) "
                         f"AS {_q('__rank')} FROM {relation(view.source)}) AS {_q(view.source)} "
-                        f"WHERE {_q('__rank')} <= {view.limit} ORDER BY {order}"
+                        f"WHERE {placed} ORDER BY {order}"
                     )
                 else:
                     sql = f"SELECT {shown or '*'} FROM {relation(view.source)} ORDER BY {order}"
@@ -509,6 +510,8 @@ class SQLEmitter:
     def _predicate(
         self, predicate: PredicateValue, tables: set[str], values: set[str]
     ) -> str:
+        if isinstance(predicate, JunctionValue) and predicate.held is not None:
+            return counted_sql([self._predicate(child, tables, values) for child in predicate.predicates], predicate.held)
         if isinstance(predicate, JunctionValue):
             return (
                 "("
@@ -531,13 +534,14 @@ class SQLEmitter:
                 f"{self._value(predicate.left, tables, values)} "
                 f"{predicate.operator} {right}"
             )
+        escape = like_escape_sql(predicate.right.value) if predicate.operator in {"LIKE", "NOT LIKE"} and isinstance(predicate.right, LiteralValue) else ""
         return self._compare(
             self._value(predicate.left, tables, values),
             predicate.operator,
             self._value(predicate.right, tables, values),
             self._plan.numeric(predicate.left, self._numbers)
             and self._plan.numeric(predicate.right, self._numbers),
-        )
+        ) + escape
 
     @staticmethod
     def _compare(left: str, operator: str, right: str, numeric: bool) -> str:

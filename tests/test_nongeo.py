@@ -158,13 +158,15 @@ def main():
                          f"(clarify={response.get('clarify')}, error={response.get('error')})")
     # A hospital the knowledgebase lacks is never counted as the nearest other hospital of its city: the
     # spelling-agreement match counted Toronto General Hospital as Toronto East General Hospital (2026-10-09 to
-    # 2026-11-30), which the meaning match and the Decisions API both decline (engine/kb_columns.py). An answer that
-    # reads what the hospital link reaches leaves the line out and names it (engine/program/connected.py unmatched);
-    # one that reads only the sheet's own cells (the Toronto line itself, which is in Canada) counts no other hospital.
+    # 2026-11-30), which the meaning match and the Decisions API both decline (engine/kb_columns.py): the lookup gives it
+    # no country. An answer that reads what the hospital link reaches leaves the line out and names it
+    # (engine/program/connected.py unmatched), or keeps it as the line it is, whose hospital is found in no country; one
+    # that reads only the sheet's own cells (the Toronto line itself, which is in Canada) counts no other hospital.
     lacked = served(schema, R.serve, [TORONTO_GENERAL], "how many transfers in Canada?", schema)
-    reads_link = any(ARROW in str(view.get("label") or "") for view in lacked.get("views") or [])
+    looked_up = [view for view in lacked.get("views") or [] if ARROW in str(view.get("label") or "")]
+    as_another = any("Canada" in row for view in looked_up for row in view.get("rows") or [] if "Toronto General Hospital" in row)
     named = (lacked.get("unmatched") or {}).get("names") or []
-    if reads_link and "Toronto General Hospital" not in named:
+    if as_another or looked_up and "Toronto General Hospital" not in named and rows_of(lacked) != [["8"]]:
         fails.append(f"Toronto General Hospital was counted as another hospital: {rows_of(lacked)} unmatched={named}")
     by_country = served(schema, R.serve, [BANKS], "total deposits by country", schema)
     grouped = sorted(rows_of(by_country))
@@ -176,12 +178,14 @@ def main():
     grain = [branch.get("grouping") for branch in (by_country.get("computation") or {}).get("branches") or []]
     if grain != [[{"table": "deposits", "column": f"bank{ARROW}country"}]]:
         fails.append(f"total deposits by country: the grain is not recorded: {grain}")
-    # Negative: no bank is in Asia, which is said (the retry's word that the sheet cannot answer it) or marked wrong
-    # (likely or very likely, with its Retry), never answered with a blank or a zero as if it held.
+    # Negative: no bank is in Asia, so no figure that counts the others stands without a warning. That none is there is
+    # said by the retry's word that the sheet cannot answer it, by a mark that it is wrong (likely or very likely, with its
+    # Retry), or by the retry's total over the banks in Asia, which is 0 or nothing (DECISIONS.md, 2026-12-27: that no line
+    # is so is an answer).
     asia = served(schema, R.serve, [BANKS], "total deposits for banks in Asia", schema)
     marked = (asia.get("check") or {}).get("level") in ("likely_wrong", "very_likely_wrong")
-    if not (asia.get("clarify") or marked) and rows_of(asia):
-        fails.append(f"total deposits for banks in Asia answered {rows_of(asia)} instead of saying none matched")
+    if not (asia.get("clarify") or marked) and rows_of(asia) not in ([], [["0"]], [["None"]]):
+        fails.append(f"total deposits for banks in Asia answered {rows_of(asia)}, which counts banks that are not there")
     # Negative: a country column of the upload answers "which country" as own data, not the bank's country.
     branches = {"name": "branches", "columns": ["bank", "country", "deposits"], "rows": [
         ["UBS", "Germany", 900], ["Credit Suisse", "Switzerland", 650], ["Deutsche Bank", "Germany", 700]]}

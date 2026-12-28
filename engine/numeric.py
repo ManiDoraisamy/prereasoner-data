@@ -8,7 +8,8 @@ wire as canonical decimal strings; integral results remain JSON integers.
 """
 from __future__ import annotations
 
-from decimal import ROUND_HALF_UP, Decimal, DivisionByZero, InvalidOperation, localcontext
+from decimal import ROUND_HALF_UP, Context, Decimal, DivisionByZero, InvalidOperation, localcontext
+from functools import lru_cache
 import math
 import re
 import sqlite3
@@ -151,9 +152,11 @@ def _validate_input_bounds(value: Decimal) -> None:
 
 def canonical_decimal(value: Decimal) -> str:
     """Return a stable non-exponent decimal representation."""
-    if value == 0:
+    if not value:
         return "0"
-    text = format(value, "f")
+    text = str(value)     # the same digits, and quicker, where it writes no exponent
+    if "E" in text:
+        text = format(value, "f")
     if "." in text:
         text = text.rstrip("0").rstrip(".")
     return text
@@ -216,14 +219,18 @@ def wire_rows(rows: Iterable[Iterable[Any]]) -> list[list[Any]]:
     return [["" if value is None else wire_value(value) for value in row] for row in rows]
 
 
+# The one context every line's sum, difference, product and quotient is made in: entering a context of its own for each
+# cost more than the sum. Its flags are never read.
+_EXACT = Context(prec=DECIMAL_PRECISION)
+_DIVISION_UNIT = Decimal(1).scaleb(-DIVISION_SCALE)
+
+
 def decimal_divide(left: Decimal, right: Decimal) -> Decimal:
     """The one exact division: the quotient rounded half up to DIVISION_SCALE places. SQLite's
     decimal_div and decimal_avg and the Python emitter's DIVIDE and AVG all divide here. SQLite rounded
     half to even and left an average unrounded, so the two backends differed in the last place:
     1 / 2097152 was ...0312 in one and ...0313 in the other (release review, 2026-10-07)."""
-    with localcontext() as context:
-        context.prec = DECIMAL_PRECISION
-        return (left / right).quantize(Decimal(1).scaleb(-DIVISION_SCALE), rounding=ROUND_HALF_UP)
+    return _EXACT.divide(left, right).quantize(_DIVISION_UNIT, rounding=ROUND_HALF_UP, context=_EXACT)
 
 
 def decimal_round(value: Decimal, places: int) -> Decimal:
@@ -263,6 +270,14 @@ def decimal_deviation(values: Iterable[Decimal]) -> Decimal | None:
         squares = sum((value * value for value in held), Decimal(0))
         variance = max(Decimal(0), (count * squares - total * total) / (count * (count - 1)))
         return variance.sqrt().quantize(Decimal(1).scaleb(-DIVISION_SCALE), rounding=ROUND_HALF_UP)
+
+
+def hundredth(number: float) -> float:
+    """A hundredth of a number as its decimals have it: 4.56% is 0.0456. Binary division says 0.045599999999999995, of
+    more than a quarter of the percents of two decimals, and the derivation sheet showed the cell "4.56%" so (made-up
+    sheets, 2026-12-25). The cells and the question's own numbers are read by this one rule, so a bound of 0.7% keeps the
+    cells that say 0.7%, and the 0.007 of another column."""
+    return float(Decimal(repr(float(number))).scaleb(-2)) if math.isfinite(number) else number
 
 
 def decimal_percentile(values: Iterable[Decimal], level: Decimal) -> Decimal | None:
@@ -307,13 +322,31 @@ def decimal_correlation(pairs: Iterable[tuple[Decimal, Decimal]]) -> Decimal | N
         return (shared / (left_spread * right_spread).sqrt()).quantize(Decimal(1).scaleb(-DIVISION_SCALE), rounding=ROUND_HALF_UP)
 
 
+@lru_cache(maxsize=1 << 16)
+def _number_of(text: str) -> Decimal | None:
+    """The number a text is, kept: putting 16,000 of a query's exact sums in order reads each of them some thirty times."""
+    try:
+        return parse_decimal(text, enforce_input_bounds=False)
+    except ValueError:
+        return None
+
+
 def _decimal_arg(value: Any) -> Decimal | None:
     if value is None:
         return None
+    kind = type(value)
+    if kind is str:
+        return _number_of(value)
+    if kind is float:
+        return Decimal(repr(value)) if math.isfinite(value) else None
+    if kind is int:
+        return Decimal(value)
     try:
         return parse_decimal(value, enforce_input_bounds=False)
     except ValueError:
         return None
+
+
 
 
 def _own_number(value: Any) -> Decimal | None:
@@ -326,19 +359,39 @@ def _binary(operator: str, left: Any, right: Any) -> str | None:
     if a is None or b is None:
         return None
     try:
-        with localcontext() as context:
-            context.prec = DECIMAL_PRECISION
-            if operator == "/":
-                result = decimal_divide(a, b)
-            else:
-                result = {
-                    "+": lambda: a + b,
-                    "-": lambda: a - b,
-                    "*": lambda: a * b,
-                }[operator]()
+        if operator == "/":
+            result = decimal_divide(a, b)
+        else:
+            result = _EXACT.subtract(a, b) if operator == "-" else _EXACT.multiply(a, b)
     except (DivisionByZero, InvalidOperation, ZeroDivisionError):
         return None
     return canonical_decimal(result)
+
+
+_WHOLE_FLOAT = 2.0 ** 53     # below it a float without decimals is the whole number it prints as
+
+
+def _added(*values: Any) -> str | None:
+    """The exact sum of a line's figures, none where one of them is none: one after the other, as _binary adds two. Whole
+    figures are added as whole numbers: a line of 43 counts took 40 microseconds as decimals, and one question over the
+    20,000 lines of DataBench's 057_Spain ran 117 such candidates (2026-12-28)."""
+    whole = 0
+    for value in values:
+        if type(value) is not int and not (type(value) is float and -_WHOLE_FLOAT < value < _WHOLE_FLOAT and value.is_integer()):
+            break
+        whole += int(value)
+    else:
+        return str(whole)
+    numbers = [_decimal_arg(value) for value in values]
+    if any(number is None for number in numbers):
+        return None
+    try:
+        total = numbers[0]
+        for number in numbers[1:]:
+            total = _EXACT.add(total, number)
+        return canonical_decimal(total)
+    except InvalidOperation:
+        return None
 
 
 def _absolute(value: Any) -> str | None:
@@ -488,7 +541,7 @@ class _Correlation(_DecimalCorrelation):
 
 
 def register_sqlite_decimal(connection: sqlite3.Connection) -> None:
-    connection.create_function("decimal_add", 2, lambda a, b: _binary("+", a, b), deterministic=True)
+    connection.create_function("decimal_add", -1, _added, deterministic=True)
     connection.create_function("decimal_sub", 2, lambda a, b: _binary("-", a, b), deterministic=True)
     connection.create_function("decimal_mul", 2, lambda a, b: _binary("*", a, b), deterministic=True)
     connection.create_function("decimal_div", 2, lambda a, b: _binary("/", a, b), deterministic=True)
@@ -509,7 +562,11 @@ def register_sqlite_decimal(connection: sqlite3.Connection) -> None:
     connection.create_aggregate("correl", 2, _Correlation)
 
     def collate(left: str, right: str) -> int:
-        result = _compare(left, right)
-        return result if result is not None else (left > right) - (left < right)
+        if left == right:
+            return 0
+        a, b = _number_of(left), _number_of(right)
+        if a is None or b is None:
+            return (left > right) - (left < right)
+        return -1 if a < b else int(a > b)
 
     connection.create_collation("decimal", collate)

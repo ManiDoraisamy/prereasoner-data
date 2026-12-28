@@ -75,6 +75,7 @@ def promote(path: Path) -> None:
     if problems:
         raise SystemExit("candidate rejected:\n  " + "\n  ".join(problems))
     candidate["provenance"]["held_out"]["bar"] = bar(candidate, promoted)
+    (candidate["provenance"].get("in_sample") or {}).pop("answers", None)     # the candidate's file keeps each answer's level, the engine's none
     body = json_artifact_bytes(candidate, indent=1)
     with tempfile.TemporaryDirectory() as folder:
         trial = Path(folder) / NAME

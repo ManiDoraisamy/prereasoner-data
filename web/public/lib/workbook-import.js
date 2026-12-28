@@ -5,13 +5,25 @@
   const filled=v=>v!==null&&v!==undefined&&v!==''&&(typeof v!=='string'||v.trim()!=='');
   const text=v=>typeof v==='string'&&v.trim()!=='';
   const DAY=86400000;
-  // SheetJS reads an elapsed-time cell ([h]:mm) as a Date near its epoch. Give back the day count
-  // Excel stores, so a duration stays the number the Excel add-in (office/excel/host.js) also
-  // keeps; root.NUMBER_FORMAT (lib/number-format.js) decides which formats are elapsed. In the
-  // 1900 system SheetJS counts Excel's fictitious 1900-02-29, so counts below 61 days read one high.
-  function elapsedDays(date,date1904){
-    const ms=date.getTime()-(date1904?Date.UTC(1904,0,1):Date.UTC(1899,11,30));
-    return (!date1904&&ms<61*DAY?ms-DAY:ms)/DAY;
+  // SheetJS reads an elapsed-time cell ([h]:mm) as a Date near its epoch. Give back the time the sheet
+  // shows, in hours and minutes and, where its format or the time itself has them, seconds: "27:30",
+  // "0:18:45". The day count Excel stores went in until 2026-12-25, 1.1458 for 27:30, and nothing said it was
+  // a time: a timesheet's hours were added up in days. root.NUMBER_FORMAT (lib/number-format.js) decides which
+  // formats are elapsed. In the 1900 system SheetJS counts Excel's fictitious 1900-02-29, so counts
+  // below 61 days read one high.
+  function elapsedText(date,date1904,format){
+    const from=date.getTime()-(date1904?Date.UTC(1904,0,1):Date.UTC(1899,11,30));
+    const count=!date1904&&from<61*DAY?from-DAY:from,size=Math.abs(count),two=n=>String(n).padStart(2,'0');
+    const part=size%1000?'.'+String(size%1000).padStart(3,'0').replace(/0+$/,''):'';
+    const seconds=size%60000||root.NUMBER_FORMAT.codes(format).includes('s')?':'+two(Math.floor(size/1000)%60)+part:'';
+    return (count<0?'-':'')+Math.floor(size/3600000)+':'+two(Math.floor(size/60000)%60)+seconds;
+  }
+  // A date as text: its day, and its time where it has one, neither shifted by a timezone (Excel's dates carry
+  // none) nor cut to a day; an elapsed time as elapsedText gives it.
+  function dateText(date){
+    if(date.elapsed)return date.elapsed;
+    const iso=date.toISOString();
+    return iso.endsWith('T00:00:00.000Z')?iso.slice(0,10):iso.slice(0,-1);
   }
   // A number as the file holds it, in plain digits. Left to SheetJS, the CSV gave a number as Excel's General format
   // shows it in a narrow cell, eleven characters wide: 2209131137.42 went out as 2209131137, 0.123456789012 as
@@ -72,7 +84,7 @@
     }));
     raw.forEach((r,i)=>r.forEach((v,c)=>{
       const cell=v instanceof Date&&cellAt(i,c);
-      if(cell&&root.NUMBER_FORMAT.isElapsed(cell.z))r[c]=elapsedDays(v,date1904);
+      if(cell&&root.NUMBER_FORMAT.isElapsed(cell.z))v.elapsed=elapsedText(v,date1904,cell.z);
     }));
     let width=0;
     raw.forEach(r=>r.forEach((v,c)=>{if(filled(v))width=Math.max(width,c+1);}));
@@ -306,7 +318,7 @@
     const held=options&&options.titles;
     if(held&&start>0&&!shifted){
       const titleText=v=>{
-        const said=v instanceof Date?(v.toISOString().endsWith('T00:00:00.000Z')?v.toISOString().slice(0,10):v.toISOString().slice(0,-1)):String(v).trim();
+        const said=v instanceof Date?dateText(v):String(v).trim();
         return Array.from(said.replace(/[\uD800-\uDFFF]/gu,'�')).slice(0,held.chars).join('');
       };
       let above=0;
@@ -356,16 +368,13 @@
       const values=row.filter(filled);
       // A row led by a total label sums rows above it, whatever else it carries ("Total, FR, 3" is
       // France's subtotal; "Total, 150, USD" names its currency). Kept as data, it was counted twice
-      // without a word (2026-10-04).
-      const summary=data.length&&typeof values[0]==='string'&&/^(grand total|sub[ -]?total|total)\s*:?$/i.test(values[0].trim());
-      const normalizedRow=keep.map(c=>row[c]).map(v=>{
-        if(typeof v==='number')return numberText(v);
-        if(!(v instanceof Date))return v;
-        const iso=v.toISOString();
-        // Excel dates carry no timezone. Preserve non-midnight time components
-        // instead of silently truncating a timestamp to a calendar date.
-        return iso.endsWith('T00:00:00.000Z')?iso.slice(0,10):iso.slice(0,-1);
-      });
+      // without a word (2026-10-04). Beside names alone it sums nothing: it is the first name of a
+      // header's second line ("Total | Withheld by employers [3] | Railroad retirement tax"), which left
+      // the table with its columns named by their letters, or a heading over the lines after it
+      // (2026-12-25). A figure has a digit before any letter; a name with its footnote does not.
+      const summary=data.length&&typeof values[0]==='string'&&/^(grand total|sub[ -]?total|total)\s*:?$/i.test(values[0].trim())
+        &&values.slice(1).some(value=>typeof value!=='string'||/^[^\p{L}]*\d/u.test(value));
+      const normalizedRow=keep.map(c=>row[c]).map(v=>typeof v==='number'?numberText(v):v instanceof Date?dateText(v):v);
       if(summary){summaryRows.push(normalizedRow);summarySourceRows.push(i+bounds.s.r+1);}
       else{
         data.push(normalizedRow);dataSourceRows.push(i+bounds.s.r+1);lines.push(normalizedRow);

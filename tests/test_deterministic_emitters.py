@@ -1465,9 +1465,9 @@ def test_a_time_of_day_runs_in_both_programs():
     from engine.prepared import SharedConnection
     from engine.program.catalog import Catalog
     from engine.program.execute import prepare, run
-    from engine.program.language import Agg, Breakdown, Col, Compare, InHours, Rank
+    from engine.program.language import Agg, Breakdown, Col, Compare, Groups, InHours, Rank
     from engine.program.lowering import to_plan
-    from engine.program.names import AVG, COUNT, ENTITY_GROUP, GRAIN_HOUR, HIGHEST, LT, SUM
+    from engine.program.names import AVG, COUNT, ENTITY_GROUP, GRAIN_HOUR, GRAIN_MONTH, GRAIN_WEEK, GT, HIGHEST, LT, SUM
     from engine.program.store import RequestTables, hour_column
     from engine.sheet import compile_workbook, workbook_from_json
     from sqlalchemy.pool import StaticPool
@@ -1484,7 +1484,25 @@ def test_a_time_of_day_runs_in_both_programs():
         (Rank(ENTITY_GROUP, t, HIGHEST, (), None, key=at, function=COUNT, grain=GRAIN_HOUR), [(9, 2)]),
         (Rank(ENTITY_GROUP, t, HIGHEST, (), score, key=at, function=AVG, grain=GRAIN_HOUR), [(9, 7.0)]),     # Cy's 3 and Kim's 11; Flo's 6 at 20:00
         (Breakdown(COUNT, None, t, (at,), grain=GRAIN_HOUR), [(5, 1), (6, 1), (9, 2), (16, 1), (17, 1), (20, 1)]),
+        # the hours a figure of their own keeps, and the days' weeks, counted, kept and at the top (language.Groups.grain)
+        (Groups(t, at, COUNT, (), None, GT, 1.0, True, grain=GRAIN_HOUR), [(9,)]),
     )
+    dated = (
+        (Breakdown(SUM, score, t, (at,), grain=GRAIN_WEEK), [("2023-01-02 to 2023-01-08", 10.0), ("2023-01-09 to 2023-01-15", 31.0)]),
+        (Rank(ENTITY_GROUP, t, HIGHEST, (), score, key=at, function=SUM, grain=GRAIN_WEEK), [("2023-01-09 to 2023-01-15", 31.0)]),
+        (Groups(t, at, SUM, (), score, GT, 20.0, True, grain=GRAIN_WEEK), [("2023-01-09 to 2023-01-15",)]),
+        (Groups(t, at, SUM, (), score, GT, 20.0, grain=GRAIN_MONTH), [(1.0,)]),
+    )
+    for program, expected in dated:
+        tables = RequestTables(catalog)
+        prepare(program, tables)
+        plan = to_plan(program, catalog)
+        shared = SharedConnection(tables.connection)
+        engine = create_engine("sqlite+pysqlite://", creator=lambda shared=shared: shared, poolclass=StaticPool)
+        result = DeterministicAnalysis(plan, conversation_schema="main", dataset_version="sheet").run(engine, mode=ExecutionMode.VERIFY, estimated_rows=len(rows))
+        assert result.mode.value == "verify", program
+        number = lambda value: float(value) if isinstance(value, (int, float, Decimal)) else value     # noqa: E731
+        assert [tuple(map(number, row.values())) for row in result.rows] == expected == [tuple(map(number, row)) for row in run(program, tables).rows], (program, result.rows)
     for program, expected in forms:
         tables = RequestTables(catalog)
         prepare(program, tables)
@@ -1883,8 +1901,10 @@ def test_a_count_of_a_date_columns_different_years_runs_in_both_programs():
     # each year): COUNT(DISTINCT year of the date), which the lowering refused ("only a scalar COUNT(DISTINCT column)").
     # The period is a column of its own first (a calculated stage), then its different values are counted, in both
     # programs; a missing date is in no year. Contrast: the different year-months, and the column's own different
-    # values as before, with no calculated stage. Negative: a distinct count of any other expression, a grouped one and
-    # a distinct total stay refused.
+    # values as before, with no calculated stage. Each city's own are counted beside it ("who worked on every different
+    # day" counts each name's days: a made-up register, 2026-12-25), another figure of the city's too, and rank them ("distinct
+    # clients per rep", "which region has the most different clients": made-up orders, 2026-12-26). Negative: a distinct count of any
+    # other expression, one that keeps groups by a bound on it and a distinct total stay refused.
     from engine.deterministic.lower import UnsupportedDeterministicPlan
     from engine.sql_ast import DatePart
 
@@ -1901,19 +1921,27 @@ def test_a_count_of_a_date_columns_different_years_runs_in_both_programs():
     def counted(operand, where=None):
         return SelectQuery((SelectItem(Aggregate("COUNT", operand, distinct=True), "value"),), "orders", where=where)
 
+    def of_each_city(operand, *more, **shape):
+        return SelectQuery((SelectItem(city, "city"), SelectItem(Aggregate("COUNT", operand, distinct=True), "value"), *more), "orders", group_by=(city,), **shape)
+
     for name, query, expected, calculated in (
             ("years", counted(DatePart("year", day)), [(3,)], True),                                             # 2023, 2024, 2025
             ("months", counted(DatePart("year_month", day)), [(4,)], True),                                      # 2025-03 three times
             ("lyon_years", counted(DatePart("year", day), Comparison(city, "=", Literal("Lyon"))), [(2,)], True),
             ("no_years", counted(DatePart("year", day), Comparison(city, "=", Literal("Oslo"))), [(0,)], True),
-            ("days", counted(day), [(5,)], False)):                                                              # the column's own values, as before
+            ("days", counted(day), [(5,)], False),                                                               # the column's own values, as before
+            ("city_days", of_each_city(day), [("Lyon", 3), ("Nice", 1), ("Paris", 2)], False),
+            ("city_years", of_each_city(DatePart("year", day)), [("Lyon", 2), ("Nice", 1), ("Paris", 2)], True),
+            ("city_days_and_total", of_each_city(day, SelectItem(Aggregate("SUM", amount), "total")), [("Lyon", 3, 28), ("Nice", 1, 6), ("Paris", 2, 15)], False),
+            ("most_days", of_each_city(day, order_by=(OrderTerm(Aggregate("COUNT", day, distinct=True), "DESC"),), limit=1), [("Lyon", 3)], False)):
         plan = lower_select_query(name, query, schema, ())
         assert any(isinstance(view, CalculatedView) for view in plan.views) == calculated, (name, [view.name for view in plan.views])
         result = _execute_fixture(plan, statements, estimated_rows=7)
         assert result.mode.value == "verify", (name, result.mode)       # both programs ran and agreed
-        assert [tuple(row.values()) for row in result.rows] == expected, (name, result.rows)
+        assert sorted(tuple(row.values()) for row in result.rows) == expected, (name, result.rows)
+    figure = Aggregate("COUNT", day, distinct=True)
     for bad in (counted(BinaryExpr(amount, "+", amount)), counted(DatePart("year", BinaryExpr(amount, "+", amount))),
-                SelectQuery((SelectItem(city, "city"), SelectItem(Aggregate("COUNT", DatePart("year", day), distinct=True), "value")), "orders", group_by=(city,)),
+                of_each_city(day, having=Comparison(figure, ">", Literal(1))),
                 SelectQuery((SelectItem(Aggregate("SUM", DatePart("year", day), distinct=True), "value"),), "orders")):
         try:
             lower_select_query("refused", bad, schema, ())

@@ -131,22 +131,24 @@ def _aggregate(rows, functions=("SUM",), columns=("sum",)):
                 {"outputs": [{"numeric": True, "aggregate_functions": list(functions)}]}]}}
 
 
-def test_an_aggregate_over_no_row_says_no_row_matches():
+def test_an_answer_that_holds_nothing_says_which_of_the_two_it_is():
     """Regression for an OBSERVED silent wrong answer (2026-09-08). SUM over an empty relation is one all-NULL row,
     which rendered as [['']] and was returned as if it were an answer: 'total budget in Africa' on a dataset with no
-    African row. The engine says at once that no row matches, naming the aggregate in the person's words
-    (engine/knowledge_query.py empty_answer), its own answer rather than a retry's."""
+    African row. The own-data path tells the two apart where it reads its rows (engine/program/execute.py _displayed):
+    of no line there is no row, of lines whose cells are blank there is a row of blanks; both are served with the mark
+    the choice gave them, and the reply says which it is (engine/answer_presentation.py terminal_reply). "No rows in
+    your data match this question" was said of the south team's bonuses, two lines that leave theirs blank (2026-12-26)."""
+    from engine.answer_presentation import terminal_reply
     tables = [{"name": "leads", "columns": ["country", "budget"], "rows": [["France", 100]]}]
-    served = _answered(_aggregate([[""]]), tables, "total budget in Africa")
-    assert served.get("clarify") is True and served.get("result") is None, served
-    assert served["model"] == "engine - clarify (the query matched no rows)", served
-    reason = served["reason"]
-    assert "no total" in reason and "SUM" not in reason, reason
+    for rows, reply in (([], "None: no row matches."), ([[None]], "Not recorded"), ([[""]], "Not recorded")):
+        served = _answered(_aggregate(rows), tables, "total budget in Africa")
+        assert not served.get("clarify") and served["result"]["rows"] == rows and served["check"]["level"] == "very_likely_correct", served
+        assert terminal_reply({"status": "answered", "answer": served["result"], "check": served["check"], "read_as": served["read_as"]}) == reply
 
 
 def test_real_aggregates_and_plain_selects_keep_their_mark():
-    """The no-rows word is narrow: only an ALL-empty single row whose every output is typed as an aggregate. A real
-    total, a genuine zero COUNT, a plain SELECT, and a multi-row result are served with the mark the choice gave them."""
+    """A real total, a genuine zero COUNT, a plain SELECT, and a multi-row result are served with the mark the choice
+    gave them."""
     tables = [{"name": "leads", "columns": ["country", "budget"], "rows": [["France", 100]]}]
     unchanged = {
         "a real total": (_aggregate([[113000]]), "total budget"),
@@ -177,6 +179,11 @@ def test_a_sheets_title_is_no_column_for_the_unreadable_measure_refusal():
     assert KnowledgeQuery._compiled_column(titled, "State") and KnowledgeQuery._compiled_column(titled, "average fy 2023")
     plain = normalize_tables([{"name": "orders", "columns": ["city", "amount"], "rows": [["Paris", "12 EUR"], ["Lyon", 5], ["Nice", 7]]}])
     assert KnowledgeQuery._compiled_column(plain, "amount"), "a text amount under its own header is still refused by name"
+    # a sheet sent under its columns' letters: "the total of column D" names the column the sheet heads "Average FY 2023"
+    lettered = normalize_tables([{"name": "TFam", "columns": [f"Column {letter}" for letter in "ABCD"], "rows": [
+        ["TANF: Total Number of Families", "", "", ""], *titled[0]["rows"]]}])
+    assert KnowledgeQuery._compiled_column(lettered, "Column D") and KnowledgeQuery._compiled_numbers(lettered, "Column D")
+    assert KnowledgeQuery._compiled_column(lettered, "average fy 2023") and not KnowledgeQuery._compiled_numbers(lettered, "Column A")
 
 
 def test_a_total_over_withheld_cells_is_answered_not_refused():

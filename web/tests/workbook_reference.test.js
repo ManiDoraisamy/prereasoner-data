@@ -292,6 +292,11 @@ const checks = `
     // Reopened without them, "exchange rates" read "enriched" and a breakdown, whose SQL also takes each group's
     // first line by MIN, could read "lowest" (the outside review of U1, 2026-12-15). One saved before is named as before.
     BOOK = [];
+    appendView({name:'t_rearranged', op:'arrange', logical_name:'rearranged', label:'each column of Table 20 a line', columns:['_a0__c0_t'], rows:[['2018']],
+      sql:'SELECT 1', inputs:['Table 20'], column_provenance:[{kind:'input',source:'upload',table:'Table 20',column:'Year'}]}, null, 'call-rates');
+    const laidOut = BOOK[BOOK.length - 1];
+    if (laidOut.name !== 'rearranged' || laidOut.desc !== 'Rearranged the sheet: each column of Table 20 a line.' || STATUS !== 'Rearranging the sheet…')
+      throw new Error('the rearranged tab: ' + JSON.stringify([laidOut.name, laidOut.desc, STATUS]));
     appendView({name:'t_rates', op:'world_join', logical_name:'rates', label:'look up the exchange rate', columns:['amount'], rows:[['310']],
       sql:'SELECT 1', inputs:['orders']}, null, 'call-rates');
     appendView({name:'t_total', op:'group_agg', logical_name:'total', computes:'total', label:'total', columns:['city','SUM(amount)'], rows:[['Paris', 1]],
@@ -303,7 +308,7 @@ const checks = `
       {id:'old', cls:'deriv', op:'world_join', name:'reference lookup', desc:'', cols:['country'], rows:[['France']]}]}))
       throw new Error('a snapshot with saved step identity was not restored');
     const reopenedSteps = BOOK.filter(sheet => sheet.cls === 'deriv').map(sheet => sheet.name);
-    if (JSON.stringify(reopenedSteps) !== JSON.stringify(['exchange rates', 'total', 'reference lookup']))
+    if (JSON.stringify(reopenedSteps) !== JSON.stringify(['rearranged', 'exchange rates', 'total', 'reference lookup']))
       throw new Error('reopened step names: ' + JSON.stringify(reopenedSteps));
     // A step of more rows than a sheet shows is saved with its first rows and its full count, and reopens from the
     // complete analysis, never as a complete sheet of its first 500 (the outside review of U1, 2026-12-15); one that
@@ -629,6 +634,18 @@ vm.runInContext(turnRendererSource, context, {filename: 'turn-renderer.js'});
   assert.strictEqual(R.stepDescription(commission), 'Calculated a new value for each row from the columns before it.');
   assert.strictEqual(R.stepDescription({op: 'join', label: 'combined'}), 'Combined your tables into one table.');
   assert.strictEqual(R.stepDescription({op: 'join', label: 'join orders + tier'}), 'Combined orders and tier into one table.');
+  // An upload laid out another way before anything is computed is a sheet of its own (docs/SHEETS_AS_REASONING.md SR22,
+  // 2026-12-25): its tab, a sentence that says how in the label's words, and what the next step reads.
+  const rearranged = {name: 'answer_rearranged', op: 'arrange', logical_name: 'rearranged', label: 'each column of Table 20 a line', inputs: ['Table 20']};
+  assert.strictEqual(R.stepLabel(rearranged), 'rearranged');
+  assert.strictEqual(R.stepDescription(rearranged), 'Rearranged the sheet: each column of Table 20 a line.');
+  assert.strictEqual(R.stepStatus(rearranged), 'Rearranging the sheet…');
+  assert.strictEqual(R.stepDescription({...rearranged, label: 'each figure of Table 20 less the one before it'}),
+    'Rearranged the sheet: each figure of Table 20 less the one before it.');
+  const over = R.stepsFromViews([rearranged, {name: 'answer_filtered', op: 'filter', label: 'where Year > 2015', inputs: ['answer_rearranged']}], {sourceName: 'Table 20'});
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(over.map(step => [step.name, step.lineage]))), [['rearranged', 'Table 20'], ['filtered', 'rearranged']]);
+  // two such tables are two tabs, numbered as the trail numbers them, never both "rearranged"
+  assert.strictEqual(R.stepLabel({...rearranged, logical_name: 'rearranged_2', label: 'each column of Table 21 a line'}), 'rearranged 2');
   // A cross of one line onto each line is named by what it puts beside them, not as candidate pairs (2026-12-16);
   // a cross of two ranked branches still is.
   const beside = {op: 'cross', label: "beside Amount where Customer = 'Bob'"};

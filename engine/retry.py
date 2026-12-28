@@ -94,7 +94,7 @@ def workbook_tables(catalog) -> list[dict]:
     the catalog's names (the sheet's headers, a repeated one by its letter, a link's column by its path), its record
     lines (no title, header or printed total) with each cell as a number, an ISO day or the text the sheet wrote."""
     from engine.program.catalog import KIND_TABLE
-    from engine.sheet.names import V_DATE, V_NUMBER
+    from engine.sheet.names import V_DATE, V_NUMBER, V_TEXT
 
     out, seen_tabs = [], {}
     for table in catalog.tables:
@@ -109,7 +109,7 @@ def workbook_tables(catalog) -> list[dict]:
                 name, at = f"{table.column_name(position)} ({at})", at + 1
             names.add(name)
             columns.append(name)
-        kinds = [column.kind for column in table.table.columns]
+        kinds = [V_TEXT if column.no_year else column.kind for column in table.table.columns]     # a day with no year as the sheet writes it
         rows = [[table.numbers[p][i] if kinds[p] == V_NUMBER else
                  (table.days[p][i] or table.written[p][i]) if kinds[p] == V_DATE else table.written[p][i]
                  for p in range(len(columns))]

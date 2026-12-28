@@ -1,8 +1,10 @@
 """Line facts: line_facts(grid) reads each filled line of a tab into named coordinates, in the signal order the evidence gives: values, formulas, style, merges. No word of any language is read here: no domain's vocabulary."""
 from __future__ import annotations
 
+import math
 import re
 from collections import Counter
+from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -159,8 +161,9 @@ def _long_tie(total: float, value: float, cells: int) -> bool:
     return cells >= LONG_TIE_CELLS and abs(value) >= LONG_TIE_SIZE and abs(total - value) < 0.005
 
 
-def _blocks(grid: Grid) -> tuple[dict[int, int], dict[int, tuple[int, int]]]:
-    """_block_ties, and for each line that ties its own block the first and last row of the lines it adds up. Read once
+def _blocks(grid: Grid) -> tuple[dict[int, int], dict[int, tuple[int, int]], dict[int, tuple[int, int]]]:
+    """_block_ties, for each line that ties its own block the first and last row of the lines it adds up, and the lines that
+    may add up a few beside them (small_sums). Read once
     and kept on the grid (Grid.blocks) until the compiler retypes a cell (compiler._type_column), the one change to
     what it reads once the grid is read."""
     if grid.blocks is None:
@@ -168,36 +171,69 @@ def _blocks(grid: Grid) -> tuple[dict[int, int], dict[int, tuple[int, int]]]:
     return grid.blocks
 
 
-def _read_blocks(grid: Grid) -> tuple[dict[int, int], dict[int, tuple[int, int]]]:
+@dataclass(frozen=True, slots=True)
+class _Figures:
+    """The figures of a grid's lines, read once for every way its blocks are read (_read_blocks). ``of``: {line: {column:
+    its figure}}; ``at``: {line: its row in the arrays}; ``columns``: {column: its place there}; ``held``: the figures, 0
+    where a line has none; ``filled``: where it has one; ``units``: the unit each is written in (unit_of), 0 of a zero."""
+    of: dict[int, dict[int, float]]
+    at: dict[int, int]
+    columns: dict[int, int]
+    held: np.ndarray
+    filled: np.ndarray
+    units: np.ndarray
+
+
+def _figures_of(grid: Grid, as_written: bool = False) -> _Figures:
+    """The _Figures of every line; ``as_written``: those a sum's arithmetic reads by the value they show (_as_written)."""
+    shapes = grid.shapes or {}
+    of = {r: {c: cell.value for c, cell in grid.rows[r].items() if cell.kind == V_NUMBER and (not as_written or _as_written(shapes, r, c))} for r in grid.filled}
+    columns = {c: at for at, c in enumerate(sorted({c for held in of.values() for c in held}))}
+    lines = [at for at, held in enumerate(of.values()) for _c in held]
+    across = [columns[c] for held in of.values() for c in held]
+    values = [v for held in of.values() for v in held.values()]
+    held, filled, units = np.zeros((len(of), len(columns))), np.zeros((len(of), len(columns)), dtype=bool), np.zeros((len(of), len(columns)))
+    held[lines, across], filled[lines, across], units[lines, across] = values, True, [unit_of(places(v)) if v else 0.0 for v in values]
+    return _Figures(of, {r: at for at, r in enumerate(of)}, columns, held, filled, units)
+
+
+def _read_blocks(grid: Grid) -> tuple[dict[int, int], dict[int, tuple[int, int]], dict[int, tuple[int, int]]]:
     spans: dict[int, tuple[int, int]] = {}
     axes = axis_lines(grid)
     filled = [r for r in grid.filled if r not in axes]
-    under = _ties_one_way(grid, filled, {}, 1, spans, headed=True)
-    over = _ties_one_way(grid, list(reversed(filled)), under, OVER_TIE_FIGURES, spans)
+    read = _figures_of(grid)
+    under = _ties_one_way(grid, read, filled, {}, 1, spans, headed=True)
+    over = _ties_one_way(grid, read, list(reversed(filled)), under, OVER_TIE_FIGURES, spans)
     if not over:
-        over = _over_a_foot(grid, under, spans, axes)
-    over = {**_heads_over(grid, {**under, **over}, spans, axes), **over}
+        over = _over_a_foot(grid, read, under, spans, axes)
+    rows = [r for r in filled if read.of[r]]
+    written = _figures_of(grid, as_written=True) if grid.shapes else read
+    over = {**_totals_alone(grid, written, rows, {**under, **over}, spans, _adds_under), **over}
     ties = {**over, **under}
-    ties.update(_totals_under_heads(grid, filled, ties, spans))
+    ties.update(_totals_under_heads(grid, read, filled, ties, spans))
+    ties.update(_totals_alone(grid, written, rows[::-1], ties, spans, _adds_over, _under_a_heading(grid)))
+    ties.update(_blocks_of_a_list(grid, rows, ties, spans))
     ties.update(_near_ties(grid, ties, spans, axes))
-    return ties, spans
+    return ties, spans, _small_sums(grid, ties, axes)
 
 
 FOOT_HEADS = 2    # a table's total at its foot is read over the totals printed over their blocks when at least this many tie
 
 
-def _over_a_foot(grid: Grid, taken: dict[int, int], spans: dict[int, tuple[int, int]], axes: frozenset[int] = frozenset()) -> dict[int, int]:
+def _over_a_foot(grid: Grid, read: _Figures, taken: dict[int, int], spans: dict[int, tuple[int, int]], axes: frozenset[int] = frozenset()) -> dict[int, int]:
     """Totals printed over their blocks above a total of the whole table at its foot (each census division over its
     states, "U.S. Total" under them all): read upward, the foot's figures enter every running sum first and no division
     ties its states. Read again without the last line of figures, at least FOOT_HEADS lines tie the blocks under them;
     they are totals when the foot ties their sum (sums_to over as many cells as there are heads, on OVER_TIE_FIGURES
     figures or more and half of its own), and the foot is the total of every block they head. Empty otherwise."""
-    rows = [r for r in grid.filled if r not in taken and r not in axes and any(cell.kind == V_NUMBER for cell in grid.rows[r].values())]
+    rows = [r for r in grid.filled if r not in taken and r not in axes and read.of[r]]
     if len(rows) <= FOOT_HEADS:
         return {}
     foot = rows[-1]
+    if foot in grid.kept:
+        return {}
     held: dict[int, tuple[int, int]] = {}
-    heads = _ties_one_way(grid, [r for r in reversed(grid.filled) if r != foot and r not in axes], taken, OVER_TIE_FIGURES, held)
+    heads = _ties_one_way(grid, read, [r for r in reversed(grid.filled) if r != foot and r not in axes], taken, OVER_TIE_FIGURES, held)
     if len(heads) < FOOT_HEADS:
         return {}
     numbers = {c: cell.value for c, cell in grid.rows[foot].items() if cell.kind == V_NUMBER}
@@ -213,23 +249,63 @@ def _over_a_foot(grid: Grid, taken: dict[int, int], spans: dict[int, tuple[int, 
     return {**heads, foot: hits}
 
 
-HEAD_BLOCK_MOST = 400    # a total printed over its block is looked for over at most this many lines under it
+ALONE_MOST = 400         # a total read by the lines beside it alone is looked for over at most this many of them
 CHANCE_MOST = 0.01       # ...and is one only where a table of its length would hold fewer such ties than this by chance
+SAME_SHARE = 0.01        # lines that are the same share of a total in each of its columns, within this, add up in all of them or in none
 
 
-def _no_chance(lines: int, figures: list[float]) -> bool:
-    """Whether figures tying the sums of the lines under them is no accident of the table's length: a figure of size v
-    (counted in the unit it is written in: 9.22 is 922 hundredths) ties a sum by chance about once in v lines, several
-    at once once in their product, so a table of ``lines`` lines holds lines / product such ties. A count of cyclists by the hour, a total beside its two sidewalks, tied the next
-    three hours' sums on 239 of its 60,000 lines. A figure that is the sum of the others on its own line (a total
-    beside its parts) ties whenever they do and counts for nothing."""
-    held = sorted(figures, reverse=True)
-    if len(held) > 2 and abs(held[0] - sum_in_order(held[1:])) < 0.005:
-        held = held[1:]
-    product = 1.0
-    for value in held:
-        product *= max(value, 1.0)
-    return lines / product < CHANCE_MOST
+def _tie_sizes(tied: list[int], own: Mapping[int, float], unit: Mapping[int, float], added: Sequence[Mapping[int, float]]) -> list[float]:
+    """The sizes of the figures ``own`` of a line that equal the sums of the lines ``added`` each on its own account, in the
+    unit each is written in (9.22 is 922 hundredths), the smallest first. A column that is a kept one's multiple all over
+    the block (a paytable's five columns of credits), or the sum of the line's others (a total beside its parts), ties
+    whenever they do and counts for nothing."""
+    held: list[tuple[float, list[float | None]]] = []
+    for c in sorted(tied, key=lambda c: (abs(own[c]), c)):
+        over = [line[c] / own[c] if c in line else None for line in added]
+        if not any(all((a is None) == (b is None) and (a is None or abs(a - b) <= 1e-6 * max(1.0, abs(a))) for a, b in zip(over, known)) for _size, known in held):
+            held.append((abs(own[c]) / unit[c], over))
+    sizes = [size for size, _over in held]
+    if len(sizes) > 2 and abs(sizes[-1] - sum_in_order(sizes[:-1])) < 0.005:
+        sizes.pop()
+    return sizes
+
+
+def _chance(lines: int, sizes: list[float]) -> float:
+    """How many of ``lines`` lines would tie as one does by the accident of the table's length: a figure of size v ties a
+    sum by chance about once in v lines, several at once once in their product. A count of cyclists by the hour, a
+    total beside its two sidewalks, tied the next three hours' sums on 239 of its 60,000 lines."""
+    return lines / math.prod(max(size, 1.0) for size in sizes)
+
+
+CHANCE_TIES = 0.5        # a line with a name of its own, in the middle of its block, is a total where so many lines would hold fewer such ties than this by chance
+DOUBTED_MOST = 24        # of so many doubted lines at most, on a sheet of so many lines, each is weighed by the totals that need it
+DOUBTED_LINES = 2_000
+
+
+def _no_chance(lines: int, tied: list[int], own: Mapping[int, float], unit: Mapping[int, float], added: Sequence[Mapping[int, float]]) -> bool:
+    """Whether the ties of a line over its block are no accident of the table's length: by the size of each of its figures
+    but one that is the sum of the others, and by those that tie each on its own account (_tie_sizes). "Flush" pays 5 for
+    1, the sum of the hands under it, on each of a paytable's five columns, and "Straight" 4 (WikiTableQuestions
+    203-csv/564, 2026-12-25)."""
+    sizes = sorted(abs(own[c]) / unit[c] for c in tied)
+    if len(sizes) > 2 and abs(sizes[-1] - sum_in_order(sizes[:-1])) < 0.005:
+        sizes.pop()
+    return _chance(lines, sizes) < CHANCE_MOST and _chance(lines, _tie_sizes(tied, own, unit, added)) < CHANCE_TIES
+
+
+def _by_chance(grid: Grid, lines: int, r: int, after: int | None, tied: list[int], numbers: dict[int, float], written: dict[int, int], block: list[int]) -> float | None:
+    """The product of the sizes of the ties of a line whose figures may equal the sums of the lines beside it by accident;
+    None of any other line. "South Korea" won three bronzes, as many as India, Kazakhstan and Syria under it, and was no
+    nation of the medal table (WikiTableQuestions 204-csv/320, 2026-12-25). Such a line writes a name of its own, stands
+    among lines of figures (a total closes a block: ``after``, the next line read, is no line of figures beside it), and
+    its ties are few and small (_chance)."""
+    if after is None or abs(after - r) != 1 or not any(cell.kind == V_NUMBER for cell in grid.rows[after].values()) or not any(cell.kind == V_TEXT for cell in grid.rows[r].values()):
+        return None
+    unit = {c: unit_of(max(written.get(c, 0), places(numbers[c]))) or 1.0 for c in tied}
+    if tied and min(abs(numbers[c]) / unit[c] for c in tied) * CHANCE_TIES > lines:
+        return None     # its smallest tie alone is no chance
+    sizes = _tie_sizes(tied, numbers, unit, [{c: cell.value for c, cell in grid.rows[line].items() if cell.kind == V_NUMBER} for line in block])
+    return math.prod(max(size, 1.0) for size in sizes) if _chance(lines, sizes) >= CHANCE_TIES else None
 
 
 def _between_pair(own: dict[int, float], tied: list[int], pair: list[dict[int, float]]) -> bool:
@@ -245,92 +321,288 @@ def _between_pair(own: dict[int, float], tied: list[int], pair: list[dict[int, f
     return True
 
 
-def _heads_over(grid: Grid, taken: dict[int, int], spans: dict[int, tuple[int, int]], axes: frozenset[int] = frozenset()) -> dict[int, int]:
-    """Totals printed over their blocks, each read by the lines under it alone: a region over its states, a county over
-    its unincorporated and incorporated parts, the incorporated part over its cities. The upward reading
-    (_ties_one_way) sums every line since the last total it found, so a table whose foot holds lines of no block (a
-    total of three commands beside loose lines under them) leaves every total above them untied. Here each line, from
-    the last up, is tried as the total of the lines that follow it, down to the first line where its figures tie: at
-    least OVER_TIE_FIGURES of them and half of its own, each a sum of BLOCK_TIE_CELLS nonzero cells or more, or every
-    nonzero figure where there are PAIR_TIE_FIGURES (a block of two lines), or, in a block of two lines, at least
-    OVER_TIE_FIGURES sums whose size makes them no chance while the line's other figures are its means, medians or
-    shares (a census region over its two divisions: buildings and floorspace add up, the mean size and the share do
-    not; fresh dev FD-0378..FD-0381, 2026-12-01, read only the region of three divisions as their total). A total already found under it stands for
-    its whole block, so a total of totals ties their sum: alone, it adds up no block of its own and gets no span
-    (block_spans). With loose lines beside them ("West" over "Mountain", itself over its two halves, and "Pacific",
-    which heads none) its span is every line down to the last it adds up, and the compiler names its totals and loose
-    lines under it (engine/sheet/compiler.py _lines_of_subtotals): given no span, "Pacific" and "Mountain" stood beside
-    the four regions they are parts of (fresh dev FD-0372, 2026-12-04). A line the other readings took (taken) closes whatever stands over it. Where the line's largest
-    figure is passed by a sum of figures none of which is negative, no later line can tie it and the reading stops.
-    A tie a table of this length would hold by chance is none (_no_chance)."""
-    shapes = grid.shapes or {}
-    rows = [r for r in grid.filled if r not in axes and any(cell.kind == V_NUMBER for cell in grid.rows[r].values())]
-    place = {r: at for at, r in enumerate(rows)}
-    numbers = {r: {c: cell.value for c, cell in grid.rows[r].items()
-                   if cell.kind == V_NUMBER and _as_written(shapes, r, c)} for r in rows}
-    heads: dict[int, int] = {}
-    ends: dict[int, int] = {}     # a total found here: the last line of its block
-    for at in range(len(rows) - 3, -1, -1):
-        head = rows[at]
+@dataclass(frozen=True)
+class _Tie:
+    """A line's figures against the sums of the lines beside it."""
+    own: dict[int, float]            # its nonzero figures
+    figures: int                     # how many figures it holds, zeros among them
+    tied: list[int]                  # the columns whose sum its figure is
+    counted: dict[int, int]          # how many nonzero cells each column's sum adds
+    unit: dict[int, float]           # the unit each column is written in
+    added: list[dict[int, float]]    # the lines added, a total among them for its block
+    lines: int                       # the table's lines of figures
+
+
+def _adds_under(tie: _Tie) -> bool:
+    """Whether a line is the total of the lines under it: at least OVER_TIE_FIGURES of its figures tie and half of them,
+    each a sum of BLOCK_TIE_CELLS nonzero cells or more, or every nonzero figure where there are PAIR_TIE_FIGURES (a block
+    of two lines), or, in a block of two lines, at least OVER_TIE_FIGURES sums whose size makes them no chance while the
+    line's other figures are its means, medians or shares (a census region over its two divisions: buildings and
+    floorspace add up, the mean size and the share do not; fresh dev FD-0378..FD-0381, 2026-12-01, read only the region of
+    three divisions as their total). A tie a table of this length would hold by chance is none (_no_chance)."""
+    hits = sum(1 for c in tie.tied if tie.counted[c] >= BLOCK_TIE_CELLS)
+    if hits < OVER_TIE_FIGURES and len(tie.tied) >= PAIR_TIE_FIGURES and len(tie.tied) == len(tie.own):
+        hits = len(tie.tied)     # the sum of two lines on every one of many figures at once is no chance
+    elif hits < OVER_TIE_FIGURES and len(tie.added) == 2 and len(tie.tied) >= OVER_TIE_FIGURES and _between_pair(tie.own, tie.tied, tie.added):
+        hits = len(tie.tied)     # a pair's sums on several figures, the rest means or shares: no chance by their size
+    return hits >= OVER_TIE_FIGURES and hits * 2 >= tie.figures and _no_chance(tie.lines, tie.tied, tie.own, tie.unit, tie.added)
+
+
+def _adds_over(tie: _Tie) -> bool:
+    """Whether a line is the total of the lines right over it, where the lines since the last total are more than those
+    (_ties_one_way has read them): half of its figures tie, and they say more than so many sums would hold by chance, any
+    run of lines over any line being one. What does not speak for a sum of its own counts for nothing: the zeros a figure
+    ends in ("250,000" says 25), the units its sum misses it by, a figure said twice ("250,000 | 250,000" under itself on a
+    credit form's every line), one that adds up the others on its own line, and all but the least where each line is
+    the same share of the total in every column ("$10,000 | 11,340" and "$20,000 | 22,680" over "$30,000 | 34,020", the
+    steps of a tax table). Of 582 lines so read in 1,500 office workbooks 331 hold the formula of their sum; of the
+    others one was read in each of 45 workbooks, and all but one were totals (2026-12-25)."""
+    if len(tie.tied) * 2 < tie.figures:
+        return False
+    said: dict[int, float] = {}
+    for c in tie.tied:
+        digits = whole = round(abs(tie.own[c]) / tie.unit[c])
+        while digits and digits % 10 == 0:     # as _digits, in the unit of its whole column
+            digits //= 10
+        said[whole] = max(digits / (2 * round(abs(sum_in_order([line.get(c, 0.0) for line in tie.added]) - tie.own[c]) / tie.unit[c]) + 1), 1.0)
+    shares = [[line.get(c, 0.0) / tie.own[c] for c in tie.tied] for line in tie.added]
+    if all(max(held) - min(held) <= SAME_SHARE for held in shares):
+        said = {0: min(said.values())}
+    elif len(said) > 2 and 2 * max(said) == sum(said):
+        del said[max(said)]
+    return tie.lines * (tie.lines - 1) / 2 / math.prod(said.values()) < CHANCE_MOST
+
+
+def _under_a_heading(grid: Grid) -> frozenset[int]:
+    """The lines right under a label alone on its line: each begins that heading's block and closes none over it."""
+    return frozenset(r for above, r in zip(grid.filled, grid.filled[1:])
+                     if len(grid.rows[above]) == 1 and next(iter(grid.rows[above].values())).kind == V_TEXT)
+
+
+def _near_sums(lines: np.ndarray, own: np.ndarray, units: np.ndarray, fewest: int) -> np.ndarray:
+    """How many of ``lines``, from the first on, may add up to a line's figures ``own``: each count at which ``fewest`` of
+    them could tie the sums (sums_to's widest allowance), up to the one where the largest is passed by a sum of figures
+    none of which is negative, after which no more can tie it. A screen: trying each count one by one took nine tenths of
+    the reading of a long sheet's lines (2026-12-25)."""
+    sums = np.cumsum(lines, axis=0)
+    allowed = np.minimum(np.arange(2, len(lines) + 2)[:, None] / 2 * units, DECIMAL_SHARE * np.abs(own)) + _REACH_CENTS
+    near = (np.abs(sums - own) <= allowed).sum(axis=1) >= fewest
+    near[0] = False     # one line is no block
+    largest = int(np.abs(own).argmax())
+    if own[largest] > 0:
+        passed = (sums[:, largest] > own[largest] * (1 + ROUNDED_SHARE) + 0.5) & ~np.logical_or.accumulate(lines[:, largest] < 0)
+        if passed.any():
+            near[int(passed.argmax()) + 1:] = False
+    return np.flatnonzero(near) + 1
+
+
+def _none_near(figures: np.ndarray, own: np.ndarray, units: np.ndarray, largest: np.ndarray, fewest: np.ndarray, room: np.ndarray) -> np.ndarray:
+    """For each line of a sheet (its ``figures``, a row each), how many of the lines after it say that none of them, from
+    the first on, may add up to its own figures (_near_sums finds no count), or 0 where some may (the other arguments:
+    _side_by_side). The lines are read side by side, one more after each of them at a time, and each is let go where its
+    own reading ends: a line alone took _near_sums a tenth of a millisecond, 16 of the 72 seconds that compiling 42,656
+    reviews took (DataBench 061_Disneyland, 2026-12-27)."""
+    none = np.zeros(len(figures), dtype=int)
+    active = np.flatnonzero(own.any(axis=1) & (room >= 1))
+    size = np.abs(figures)
+    top = figures[np.arange(len(figures)), largest]
+    sums = np.zeros((len(active), figures.shape[1]))
+    falls = np.zeros(len(active), dtype=bool)         # whether a line added so far is below zero there
+    count = 0
+    while active.size:
+        count += 1
+        added = figures[active + count]
+        sums += added
+        at = (np.arange(active.size), largest[active])
+        falls |= added[at] < 0
+        near = np.zeros(active.size, dtype=bool)
+        if count > 1:     # one line is no block
+            allowed = np.minimum((count + 1) / 2 * units[active], DECIMAL_SHARE * size[active]) + _REACH_CENTS
+            near = ((np.abs(sums - figures[active]) <= allowed) & own[active]).sum(axis=1) >= fewest[active]
+        ends = room[active] <= count
+        ends |= (top[active] > 0) & ~falls & (sums[at] > top[active] * (1 + ROUNDED_SHARE) + 0.5)
+        none[active[ends & ~near]] = count
+        going = ~(near | ends)
+        active, sums, falls = active[going], sums[going], falls[going]
+    return none
+
+
+def _totals_alone(grid: Grid, read: _Figures, rows: list[int], taken: dict[int, int], spans: dict[int, tuple[int, int]], adds_up: Callable[[_Tie], bool],
+                  never: frozenset[int] = frozenset()) -> dict[int, int]:
+    """Totals each read by the lines beside it alone, those after it in ``rows``. Read down the sheet, a total printed
+    over its block (_adds_under): a region over its states, a county over its unincorporated and incorporated parts, the
+    incorporated part over its cities. Read up it, one printed under its block (_adds_over): "MA Subtotal" under its four
+    plans and "Other Subtotal" under its three, below the total of them all. The other reading (_ties_one_way) sums
+    every line since the last total it found, so a line of no block among them (three commands' total at the table's
+    foot, a grand total printed first) leaves every total after it untied.
+
+    Here each line, from the last of ``rows`` back, is tried as the total of the lines that follow it, ALONE_MOST at most,
+    and adds up those that the most of its figures tie, the fewest lines of as many: "Pilot Total w/o Student" tied the
+    seven lines over it in 60 of 76 years, and with "Recreational (only)", a licence of later years, in all. A total
+    found stands for its whole block, so a total of totals ties their sum: alone, it adds up no block of its own and gets
+    no span (block_spans). With loose lines beside them ("West" over "Mountain", itself over its two halves, and
+    "Pacific", which heads none) its span is every line to the last it adds up, and the compiler names its totals and
+    loose lines under it (engine/sheet/compiler.py _lines_of_subtotals): given no span, "Pacific" and "Mountain" stood
+    beside the four regions they are parts of (fresh dev FD-0372, 2026-12-04). A line the other readings took (taken)
+    closes whatever stands beyond it. No line of ``never`` is tried, nor one of the grid's kept."""
+    never = never | grid.kept
+    numbers = read.of
+    if not read.columns or not rows:
+        return {}
+    found: dict[int, int] = {}
+    ends: dict[int, int] = {}                             # a total found here: the last line of its block
+    after: list[int] = []                                 # the lines a total may add, the nearest last: a total found for its block
+    none = _none_near(*_side_by_side(grid, read, rows, taken, never))
+    plain = 0                                             # so many of the last of ``after`` are the rows right after this one
+    for place, head in zip(range(len(rows) - 1, -1, -1), reversed(rows)):
         if head in taken:
+            after.clear()
+            plain = 0
             continue
-        own = {c: v for c, v in numbers[head].items() if v}
-        if len(own) < OVER_TIE_FIGURES:
-            continue
-        figures = sum(1 for cell in grid.rows[head].values() if cell.kind == V_NUMBER)
-        largest = max(own, key=lambda c: (abs(own[c]), -c))
-        total: dict[int, float] = {}
-        counted: dict[int, int] = {}
-        written: dict[int, int] = {c: places(v) for c, v in own.items()}     # the most decimal places each column is written with
-        members, loose, signed, j = 0, False, own[largest] < 0, at + 1
-        under: list[int] = []
-        while j < len(rows) and members < HEAD_BLOCK_MOST:
-            r = rows[j]
-            if r in taken:
-                break
-            under.append(r)
-            for c, v in numbers[r].items():
-                total[c] = total.get(c, 0.0) + v
-                if v:
-                    counted[c] = counted.get(c, 0) + 1
-                    written[c] = max(written.get(c, 0), places(v))
-            signed = signed or numbers[r].get(largest, 0.0) < 0
-            members += 1
-            loose = loose or r not in heads     # a line under it that heads no block of its own
-            last = ends.get(r, r)
-            j = place[last] + 1
-            if members >= 2:
-                tied = [c for c, v in own.items() if counted.get(c, 0) >= 2
-                        and sums_to(total.get(c, 0.0), v, counted[c], unit_of(written[c]))]
-                hits = sum(1 for c in tied if counted[c] >= BLOCK_TIE_CELLS)
-                if hits < OVER_TIE_FIGURES and len(tied) >= PAIR_TIE_FIGURES and len(tied) == len(own):
-                    hits = len(tied)     # the sum of two lines on every one of many figures at once is no chance
-                elif hits < OVER_TIE_FIGURES and members == 2 and len(tied) >= OVER_TIE_FIGURES and _between_pair(own, tied, [numbers[r] for r in under]):
-                    hits = len(tied)     # a pair's sums on several figures, the rest means or shares: no chance by their size
-                if hits >= OVER_TIE_FIGURES and hits * 2 >= figures and _no_chance(len(rows), [abs(own[c]) / (unit_of(written[c]) or 1.0) for c in tied]):
-                    heads[head], ends[head] = hits, last
-                    if loose:
-                        spans[head] = (rows[at + 1], last)
-                    break
-            if not signed and total.get(largest, 0.0) > own[largest] * (1 + ROUNDED_SHARE) + 0.5:
-                break
-    return heads
+        own = {c: v for c, v in numbers[head].items() if v} if head not in never else {}
+        if own and len(after) >= 2 and not 0 < none[place] <= plain:
+            held = sum(1 for cell in grid.rows[head].values() if cell.kind == V_NUMBER)
+            lines = read.held[np.ix_([read.at[r] for r in after[:-ALONE_MOST - 1:-1]], [read.columns[c] for c in own])]
+            block: list[int] = []                         # the lines it adds up, the nearest first
+            for count in _near_sums(lines, np.array(list(own.values())), np.array([unit_of(places(v)) for v in own.values()]), (held + 1) // 2):
+                members = after[:-int(count) - 1:-1]
+                added = [numbers[r] for r in members]
+                counted = {c: sum(1 for line in added if line.get(c)) for c in own}
+                written = {c: max(places(v), *(places(line.get(c, 0.0)) for line in added)) for c, v in own.items()}     # the most decimal places each column is written with
+                tied = [c for c, v in own.items() if counted[c] >= 2
+                        and sums_to(sum_in_order([line.get(c, 0.0) for line in added]), v, counted[c], unit_of(written[c]))]
+                if len(tied) > found.get(head, 0) and adds_up(_Tie(own, held, tied, counted, {c: unit_of(written[c]) or 1.0 for c in tied}, added, len(rows))):
+                    found[head], block = len(tied), members
+            if block:
+                ends[head] = ends.get(block[-1], block[-1])
+                if any(r not in found for r in block):     # a line beside it that is no total of a block of its own
+                    spans[head] = (min(block[0], ends[head]), max(block[0], ends[head]))
+                del after[-len(block):]
+                plain = 0
+        after.append(head)
+        plain += 1
+    return found
 
 
-def _totals_under_heads(grid: Grid, filled: list[int], ties: dict[int, int], spans: dict[int, tuple[int, int]]) -> dict[int, int]:
+def _side_by_side(grid: Grid, read: _Figures, rows: list[int], taken: Collection[int], never: Collection[int]) -> tuple[np.ndarray, ...]:
+    """What _none_near reads of ``rows``: their figures, a row each; which of them are a line's own, weighed against the
+    sums of the lines after it (no zero, none of a line no total is looked for at); the unit each is written in; the place
+    of its largest; how many of them must be near; and how many lines after it may be added, none past the next ``taken``."""
+    at = [read.at[r] for r in rows]
+    figures = read.held[at]
+    own = figures != 0
+    own[[place for place, r in enumerate(rows) if r in taken or r in never]] = False
+    largest, fewest, room = np.zeros(len(rows), dtype=int), np.zeros(len(rows), dtype=int), np.zeros(len(rows), dtype=int)
+    after = 0
+    for place in range(len(rows) - 1, -1, -1):
+        r, held = rows[place], read.of[rows[place]]
+        after = 0 if r in taken else min(after, ALONE_MOST)
+        room[place] = after
+        after += r not in taken
+        if held:
+            largest[place] = read.columns[max(held, key=lambda c: abs(held[c]))]
+        fewest[place] = (sum(1 for cell in grid.rows[r].values() if cell.kind == V_NUMBER) + 1) // 2
+    return figures, own, read.units[at], largest, fewest, room
+
+
+def _in_blocks(figures: Sequence[float]) -> list[tuple[int, int]] | None:
+    """The places of the figures that head a block of two others or more, their sum, with the last of its block, where
+    such blocks part the whole run and nothing is left over; None where they do not. No figure is below zero."""
+    heads, at = [], 0
+    while at < len(figures):
+        head, added, total, to = figures[at], [], 0.0, at + 1
+        if head <= 0:
+            return None
+        most, adds_up = places(head), False
+        while to < len(figures) and not adds_up:
+            if total > head + widest_gap(head, len(added)):
+                return None
+            if figures[to]:
+                added.append(figures[to])
+                total += figures[to]
+                most = max(most, places(figures[to]))
+            to += 1
+            adds_up = len(added) > 1 and abs(total - head) <= widest_gap(head, len(added)) and sums_to(sum_in_order(added), head, len(added), unit_of(most))
+        if not adds_up:
+            return None
+        while to < len(figures) and not figures[to]:
+            to += 1
+        heads.append((at, to - 1))
+        at = to
+    return heads if len(heads) > 1 else None
+
+
+def _blocks_of_a_list(grid: Grid, rows: list[int], ties: dict[int, int], spans: dict[int, tuple[int, int]]) -> dict[int, int]:
+    """Totals that between them part a whole list into blocks: each line of them the sum of the lines under it, or over
+    it, up to the next, and no line left over, but perhaps the grand total of them all at the list's top or foot. One
+    figure alone says little of one such line, and the readings above ask for more: "Kim Shaw", 2,113, over "Ann Low"
+    and "Bo Ray", and "Lee Hart", 2,422, over two more of her own were lines of the list, and its total was twice the
+    team's (made-up lists, 2026-12-26; the engine before it too). All the blocks together are no accident where so many
+    figures would part a list so less often than CHANCE_MOST. A list is the lines of figures between two lines that hold
+    texts alone, a lone heading aside, with no line the other readings took; half of a line's figures or more must be the
+    sums."""
+    lists: list[list[int]] = [[]]
+    held = set(rows)
+    for r in grid.filled:
+        if r in held:
+            lists[-1].append(r)
+        elif len(grid.rows[r]) > 1:
+            lists.append([])
+    found: dict[int, int] = {}
+    shapes = grid.shapes or {}
+    for run in lists:
+        if len(run) < 2 * (1 + 2) or any(r in ties or r in grid.kept for r in run):
+            continue
+        parted: dict[tuple, list[int]] = {}
+        columns = [c for c in grid.rows[run[0]] if all((cell := grid.rows[r].get(c)) is not None and cell.kind == V_NUMBER and cell.value >= 0 and _as_written(shapes, r, c) for r in run)]
+        for c in columns:
+            figures = [grid.rows[r][c].value for r in run]
+            half = sum_in_order(figures) / 2      # a grand total is as much as its blocks' heads, which are as much as the lines
+            for way in (1, -1):
+                lines, values = run[::way], figures[::way]
+                for whole in (None, 0, len(run) - 1):
+                    if whole is not None and abs(values[whole] * 1.5 - half) > widest_gap(half, len(run)):
+                        continue
+                    kept = [at for at in range(len(run)) if at != whole]
+                    blocks = _in_blocks([values[at] for at in kept])
+                    if blocks:
+                        heads = tuple((lines[kept[at]], lines[kept[last]]) for at, last in blocks)
+                        parted.setdefault((heads, lines[whole] if whole is not None else None), []).append(c)
+        for (heads, whole), tied in parted.items():
+            said = math.prod(max(size, 1.0) for head, _last in heads for size in [_digits(grid.rows[head][tied[0]].value)])
+            if len(columns) * 6 / said >= CHANCE_MOST or any(len(tied) * 2 < sum(1 for cell in grid.rows[head].values() if cell.kind == V_NUMBER) for head, _last in heads):
+                continue
+            for head, last in heads:
+                members = [r for r in run if min(head, last) <= r <= max(head, last) and r != head]
+                found[head], spans[head] = len(tied), (min(members), max(members))
+            if whole is not None:
+                found[whole] = len(tied)
+            break
+    return found
+
+
+def _digits(value: float) -> int:
+    """What a figure says: in the unit it is written in, the zeros it ends in aside ("250,000" says 25)."""
+    digits = round(abs(value) / (unit_of(places(value)) or 1.0))
+    while digits and digits % 10 == 0:
+        digits //= 10
+    return digits
+
+
+def _totals_under_heads(grid: Grid, read: _Figures, filled: list[int], ties: dict[int, int], spans: dict[int, tuple[int, int]]) -> dict[int, int]:
     """Totals printed under blocks that their own totals head: "violent offences" over its offences, "property
     offences" over its, then "criminal code", their sum, "total criminal code offences" the criminal code and the
     traffic offences, "total offences" that and the federal statutes. Read downward (_ties_one_way), each head entered
     the running sum beside the lines it heads, so every figure was counted twice and no total under them tied: the
     court tables of HiTab's dev questions answered "the most common charge" with a total and "the percentage of all
     cases" over a whole that held the totals among its lines (2026-12-04). Read again with each head standing for its
-    block (_heads_over: a head over the lines of its span), the lines that tie the heads' and loose lines' sums are
+    block (a head over the lines of its span), the lines that tie the heads' and loose lines' sums are
     totals. Lines the other readings tied keep their reading; a total of several blocks adds up no block of its own and
     gets no span (block_spans)."""
     headed = {r for head, (first, last) in spans.items() if head in ties and head < first for r in filled if first <= r <= last}
     if not headed:
         return {}
-    found = _ties_one_way(grid, filled, dict.fromkeys(headed, 1), 1)
+    found = _ties_one_way(grid, read, filled, dict.fromkeys(headed, 1), 1)
     return {r: hits for r, hits in found.items() if r not in ties}
 
 
@@ -350,6 +622,8 @@ def _near_ties(grid: Grid, ties: dict[int, int], spans: dict[int, tuple[int, int
     numbers = {r: {c: cell.value for c, cell in grid.rows[r].items() if cell.kind == V_NUMBER and _as_written(shapes, r, c)} for r in rows}
     out = {}
     for r in (rows[0], rows[-1]):
+        if r in grid.kept:
+            continue
         own = {c: v for c, v in numbers[r].items() if v}
         others = [o for o in rows if o != r]
         if len(own) < NEAR_TIE_FIGURES or any(v < 0 for v in own.values()):
@@ -370,8 +644,61 @@ def block_spans(grid: Grid) -> dict[int, tuple[int, int]]:
     """For each line whose figures tie the block of lines beside it (_block_ties: the lines since the last such line,
     under it or over it), the first and last row of that block. A line that ties only the whole sum since the top, a
     total of several blocks, has none: it adds up no block of its own. A total printed over totals and loose lines
-    beside them (_heads_over) spans every line under it down to the last it adds up."""
+    beside them (_totals_alone) spans every line under it down to the last it adds up."""
     return _blocks(grid)[1]
+
+
+SMALL_SUM = 30      # a line that nothing but a name says to be a total is one of at most this many lines
+
+
+def small_sums(grid: Grid) -> dict[int, tuple[int, int]]:
+    """The lines whose figures are the sums of all the lines right over them, or right under them, two or more, up to the next total,
+    lone label or blank line, where the readings above leave the line one of the list: each with the first and the last row
+    of those lines. So few figures add up by chance as well: "Total", 11 under Ann's 7 and Bob's 4, and "Plums", 7 under 3
+    apples and 4 pears. What the line is called tells, which the workbook's loading asks (tied.py); until it says so the
+    line stays one of the list. "What is the average size" of two teams of two, each with its total under it, was that of
+    six people (made-up lists, 2026-12-26). 36 of 1,945 open tables hold such a line; a line's own running number (1, 2, 3)
+    is no figure."""
+    return _blocks(grid)[2]
+
+
+def _small_sums(grid: Grid, ties: dict[int, int], axes: frozenset[int]) -> dict[int, tuple[int, int]]:
+    found: dict[int, tuple[int, int]] = {}
+    for order in (grid.filled, grid.filled[::-1]):
+        since: list[tuple[int, dict[int, float]]] = []      # the lines of figures since the last total, lone label or blank line, their figures by column
+        last = None
+        for r in order:
+            if last is not None and abs(r - last) > 1:
+                since = []
+            last = r
+            if len(since) > SMALL_SUM and len(grid.rows[r]) > 1 and r not in ties:
+                continue
+            numbers = {} if r in axes or r in ties or r in found else {c: cell.value for c, cell in grid.rows[r].items() if cell.kind == V_NUMBER}
+            if not numbers:
+                since = []
+            elif r not in grid.kept and _adds_these_few(grid, r, numbers, [line for _r, line in since]):
+                found[r] = (min(since[0][0], since[-1][0]), max(since[0][0], since[-1][0]))
+                since = []
+            else:
+                since.append((r, numbers))
+    return found
+
+
+def _adds_these_few(grid: Grid, r: int, numbers: dict[int, float], lines: list[dict[int, float]]) -> bool:
+    """Whether a line with a name adds up ``lines`` in every nonzero figure it writes, two cells or more of them in one at least."""
+    if not 2 <= len(lines) <= SMALL_SUM or not any(cell.kind == V_TEXT for cell in grid.rows[r].values()):
+        return False
+    several = False
+    for c, value in numbers.items():
+        held = [line[c] for line in lines if c in line]
+        run = [*held, value]
+        if not value or not _as_written(grid.shapes or {}, r, c) or len(run) > 2 and len({b - a for a, b in zip(run, run[1:])}) == 1 and abs(run[1] - run[0]) == 1:
+            continue      # none, one its own line computes, or a running number
+        held = [figure for figure in held if figure]
+        if not held or not sums_to(sum_in_order(held), value, len(held), unit_of(max(places(figure) for figure in (*held, value)))):
+            return False
+        several = several or len(held) > 1
+    return several
 
 
 def _group_ties(grid: Grid, taken: dict[int, int]) -> dict[int, int]:
@@ -502,6 +829,11 @@ def sums_to(total: float, value: float, cells: int, unit: float) -> bool:
     return gap <= allowed + 1e-9 * unit
 
 
+def widest_gap(value: float, cells: int) -> float:
+    """How far a sum of so many cells may ever lie from a figure that is it (sums_to), whatever unit they are written in."""
+    return max(0.005, min((cells + 1) / 2, max(ROUNDED_SHARE, DECIMAL_SHARE) * abs(value)))
+
+
 def _summarizes(numbers: dict[int, float], tied: list[int], hits: int, fewest: int, running: dict[int, float], counted: dict[int, int],
                 written: dict[int, int], running_cells: set[int]) -> bool:
     """Whether a line is its block's printed summary: half its figures or more its column's sum over the block (tied) or
@@ -518,12 +850,84 @@ def _summarizes(numbers: dict[int, float], tied: list[int], hits: int, fewest: i
     return (hits + len(means)) * 2 >= len(numbers)
 
 
-def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: int, spans: dict[int, tuple[int, int]] | None = None, headed: bool = False) -> dict[int, int]:
+def _ties_one_way(grid: Grid, read: _Figures, order: list[int], taken: dict[int, int], fewest: int, spans: dict[int, tuple[int, int]] | None = None, headed: bool = False) -> dict[int, int]:
+    """The lines whose figures tie the block of lines before them in ``order`` (_read_ties), a line whose ties may be an
+    accident (_by_chance) only where the sheet bears it out: such lines together tie more than chance would have it
+    (three quarters' totals of 6, 15 and 24 each over its months), or a total that is no accident adds up only without
+    it (the year's, of the months). Every other is a line of the table's own, and the ties are read again so."""
+    lines = sum(1 for held in read.of.values() if held)
+    doubted: dict[int, float] = {}
+    held: dict[int, tuple[int, int]] = {}
+    ties = _read_ties(grid, read, order, taken, fewest, held, headed, lines, doubted)
+    if doubted and math.comb(lines, len(doubted)) >= CHANCE_TIES * math.prod(doubted.values()):
+        sure = set(ties) - set(doubted)
+        weighed = len(doubted) <= DOUBTED_MOST and len(order) <= DOUBTED_LINES and bool(sure)
+        borne = {r for r in doubted if weighed and not sure <= set(_read_ties(grid, read, order, taken, fewest, {}, headed, lines, None, frozenset(doubted) - {r}))}
+        if borne != set(doubted):
+            held = {}
+            ties = _read_ties(grid, read, order, taken, fewest, held, headed, lines, None, frozenset(borne))
+    if spans is not None:
+        spans.update(held)
+    return ties
+
+
+LOOKED_AHEAD = 60        # a sheet of more totals than this is read line by line from there on
+_ADDED_APART = 1e-9      # two sums of the same figures added in another order differ by less than this share of their sizes
+
+
+def _last_to_weigh(read: _Figures, rows: np.ndarray, apart: np.ndarray, lone: np.ndarray, sure: np.ndarray, first: int | None, block: tuple[dict, dict],
+                   whole: tuple[dict, dict] | None, local: tuple[dict, dict] | None) -> int:
+    """The place of the last of ``rows`` that _read_ties may find to tie, or to be one its name says is a total (``sure``),
+    where no line before it is found one: a figure of it comes near what its column adds up to (_REACH) over the lines
+    since the last total (``block``: their sums and counts so far), over every line (``whole``, once a total is found), or
+    since the last heading line of its own (``lone``; ``local``: where one is open already); or it writes the figures of the
+    ``first`` line of the block again. -1 where none is. The lines set ``apart`` are read past. Reading a long list on behind
+    it finds nothing: down 42,656 reviews every line was weighed four times against sums that had long passed it."""
+    figures = np.where(apart[:, None], 0.0, read.held[rows])
+    if not figures.size:
+        return int(np.flatnonzero(sure)[-1]) if sure.any() else -1
+    size, filled = np.abs(figures), figures != 0
+    before, sizes, many = np.zeros_like(figures), np.zeros_like(figures), np.zeros(figures.shape, dtype=int)
+    before[1:], sizes[1:], many[1:] = np.cumsum(figures[:-1], axis=0), np.cumsum(size[:-1], axis=0), np.cumsum(filled[:-1], axis=0)
+    reach = _REACH * size + _REACH_CENTS
+
+    def near(sums: np.ndarray, cells: np.ndarray, apart: np.ndarray, times: int = 1) -> np.ndarray:
+        return filled & (cells >= 2) & (np.abs(sums - times * figures) <= reach + _ADDED_APART * apart)
+
+    def begun(so_far: tuple[dict, dict]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        sums, cells = (np.array([held.get(c, 0) for c in read.columns]) for held in so_far)
+        return before + sums, many + cells, sizes + np.abs(sums)
+    since = begun(block)
+    weighed = near(*since).any(axis=1) | sure
+    for so_far in (whole, local):
+        if so_far is not None:
+            weighed |= near(*begun(so_far)).any(axis=1)
+    if lone.any():
+        above = np.concatenate(([-1], np.maximum.accumulate(np.where(lone, np.arange(len(rows)), -1))[:-1]))     # the last heading line over each line
+        under = above >= 0
+        weighed[under] |= near(before - before[above + 1], many - many[above + 1], sizes)[under].any(axis=1)
+    if first is not None:
+        again = ~apart & (read.filled[rows] == read.filled[read.at[first]]).all(axis=1) & (figures == read.held[read.at[first]]).all(axis=1)
+        weighed |= again & (near(*since, times=2).sum(axis=1) >= OVER_TIE_FIGURES)
+    found = np.flatnonzero(weighed)
+    return int(found[-1]) if found.size else -1
+
+
+def _read_ties(grid: Grid, read: _Figures, order: list[int], taken: dict[int, int], fewest: int, spans: dict[int, tuple[int, int]], headed: bool, lines: int,
+               doubted: dict[int, float] | None, borne: frozenset[int] = frozenset()) -> dict[int, int]:
     """The lines whose figures tie the block of lines before them in ``order``: the lines since the last tie, every
     summed line since the top once a subtotal has closed a block, and (headed: read downward) the lines since the last
     lone heading line, a band ("2014") standing alone in its line. Without the last, one block that does not tie (a
     year whose quarters are not published, "NA", so its annual line adds nothing up) left every later block summed
-    with it, and no annual line under it tied (fresh dev FD-0431, 2026-12-14)."""
+    with it, and no annual line under it tied (fresh dev FD-0431, 2026-12-14). A line whose ties may be an accident
+    (_by_chance, of the sheet's ``lines`` lines of figures) is written to ``doubted`` with the size of its ties and read as
+    a total; without ``doubted`` only one of ``borne`` is. A line of the grid's kept is none, whatever it ties."""
+    def stands(r: int, after: int | None, tied: list[int], numbers: dict[int, float], written: dict[int, int], block: list[int]) -> bool:
+        size = _by_chance(grid, lines, r, after, tied, numbers, written, block)
+        if size is not None and doubted is not None:
+            doubted[r] = size
+        return size is None or doubted is not None or r in borne
+
     ties: dict[int, int] = {}
     block: list[int] = []                   # the rows summed since the last tie
     local: dict[int, float] = {}            # (headed) the rows summed since the last lone heading line after the last tie
@@ -544,10 +948,27 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
     closed = False     # a subtotal has closed a block since the last total
     shapes = grid.shapes or {}
     first: tuple[int, dict[int, float]] | None = None     # the block's first line and its figures, read once a block (the twin)
-    for r in order:
+    rows = np.array([read.at[r] for r in order], dtype=int)
+    apart = np.array([r in taken for r in order], dtype=bool)
+    lone = np.array([headed and len(grid.rows[r]) == 1 for r in order], dtype=bool) & ~apart
+    sure = np.array([r in grid.summed for r in order], dtype=bool) & ~apart
+    last, begins, looked = -1, 0, 0       # the last line that may be found a total, read afresh from where the sums begin again
+    for at, r in enumerate(order):
+        if at == begins:
+            looked += 1
+            last = len(order) if looked > LOOKED_AHEAD else at + _last_to_weigh(
+                read, rows[at:], apart[at:], lone[at:], sure[at:], block[0] if block else next((other for other in order[at:] if other not in taken and read.of[other]), None),
+                (running, counted), (whole, whole_counted) if closed else None, (local, local_counted) if under_heading else None)
+        if at > last:
+            break
         if r in taken:
             continue
-        numbers = {c: cell.value for c, cell in grid.rows[r].items() if cell.kind == V_NUMBER}
+        if r in grid.summed:     # its name says so (tied.py)
+            ties[r], spans[r], closed, begins = 1, grid.summed[r], True, at + 1
+            running, counted, written, withheld, signed, block = {}, {}, {}, {}, set(), []
+            local, local_counted, local_written, local_block, under_heading = {}, {}, {}, [], False
+            continue
+        numbers = read.of[r]
         # a cell its own formula computes other than as its column's sum (a running balance, a line's arithmetic) is no
         # block's total, whatever it equals; a formula sum is read as one by the formula rules
         running_cells = {c for c in numbers if not _as_written(shapes, r, c)} if shapes else _NO_CELLS
@@ -560,41 +981,44 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
         if hits < fewest and len(tied) >= PAIR_TIE_FIGURES and len(tied) == sum(1 for c, v in numbers.items() if v and c not in running_cells):
             hits = len(tied)     # the sum of two lines on every one of many figures at once is no chance
         long = any(v and c not in running_cells and _long_tie(running.get(c, 0.0), v, counted.get(c, 0)) for c, v in numbers.items())
-        if (hits >= fewest and hits * 2 >= len(numbers)) or long or _summarizes(numbers, tied, hits, max(fewest, SUMMARY_SUMS), running, counted, written, running_cells):
-            ties[r] = max(hits, 1)
-            if spans is not None and block:
+        after = order[at + 1] if at + 1 < len(order) else None
+        ties_here = (hits >= fewest and hits * 2 >= len(numbers)) or _summarizes(numbers, tied, hits, max(fewest, SUMMARY_SUMS), running, counted, written, running_cells)
+        adds_up = long or ties_here and stands(r, after, tied, numbers, written, block)
+        if adds_up and r not in grid.kept:
+            ties[r], begins = max(hits, 1), at + 1
+            if block:
                 spans[r] = (min(block), max(block))
             running, counted, written, withheld, signed, closed, block = {}, {}, {}, {}, set(), True, []
             local, local_counted, local_written, local_block, under_heading = {}, {}, {}, [], False
             continue
         if headed and len(grid.rows[r]) == 1:     # a lone heading line: a block of its own starts under it
             local, local_counted, local_written, local_block, under_heading = {}, {}, {}, [], True
-        elif under_heading and local_block:
+        elif under_heading and local_block and r not in grid.kept:
             tied_here = [c for c, v in numbers.items() if v and c not in running_cells and local_counted.get(c, 0) >= 2
                          and sums_to(local.get(c, 0.0), v, local_counted[c], unit_of(max(local_written.get(c, 0), places(v))))]
             hits_here = sum(1 for c in tied_here if local_counted[c] >= BLOCK_TIE_CELLS)
             if hits_here < fewest and len(tied_here) >= PAIR_TIE_FIGURES and len(tied_here) == sum(1 for c, v in numbers.items() if v and c not in running_cells):
                 hits_here = len(tied_here)
-            if (hits_here >= fewest and hits_here * 2 >= len(numbers)) or _summarizes(numbers, tied_here, hits_here, max(fewest, SUMMARY_SUMS), local, local_counted, local_written, running_cells):
-                ties[r] = max(hits_here, 1)
-                if spans is not None:
-                    spans[r] = (min(local_block), max(local_block))
+            if ((hits_here >= fewest and hits_here * 2 >= len(numbers)) or _summarizes(numbers, tied_here, hits_here, max(fewest, SUMMARY_SUMS), local, local_counted, local_written, running_cells)) \
+                    and stands(r, after, tied_here, numbers, local_written, local_block):
+                ties[r], begins = max(hits_here, 1), at + 1
+                spans[r] = (min(local_block), max(local_block))
                 running, counted, written, withheld, signed, closed, block = {}, {}, {}, {}, set(), True, []
                 local, local_counted, local_written, local_block, under_heading = {}, {}, {}, [], False
                 continue
         # the block's first line printed again at its end: each ties the lines between them
         twin = None
-        if len(block) > BLOCK_TIE_CELLS:
+        if len(block) > BLOCK_TIE_CELLS and not grid.kept.intersection((r, block[0])):
             if first is None or first[0] != block[0]:
-                first = (block[0], {c: cell.value for c, cell in grid.rows[block[0]].items() if cell.kind == V_NUMBER})
+                first = (block[0], read.of[block[0]])
             twin = first[1]
         if twin and twin == numbers:
             hits = sum(1 for c, v in numbers.items() if v and c not in running_cells and counted.get(c, 0) - 1 >= BLOCK_TIE_CELLS
                        and sums_to(running.get(c, 0.0) - v, v, counted[c] - 1, unit_of(max(written.get(c, 0), places(v)))))
             if hits >= max(fewest, OVER_TIE_FIGURES) and hits * 2 >= len(numbers):
                 ties[r] = ties[block[0]] = hits
-                if spans is not None:
-                    spans[r] = spans[block[0]] = (min(block[1:]), max(block[1:]))
+                spans[r] = spans[block[0]] = (min(block[1:]), max(block[1:]))
+                begins = at + 1
                 # the top twin entered the whole sum as a line before it was found a total: a foot total under it adds
                 # the block's lines once, not its total beside them
                 for c, v in twin.items():
@@ -604,12 +1028,12 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
                 running, counted, written, withheld, signed, closed, block = {}, {}, {}, {}, set(), True, []
                 continue
         if closed:
-            hits = sum(1 for c, v in numbers.items() if v and c not in running_cells and whole_counted.get(c, 0) >= BLOCK_TIE_CELLS
-                       and (sums_to(whole.get(c, 0.0), v, whole_counted[c], unit_of(max(whole_written.get(c, 0), places(v))))
-                            or short_by_withheld(whole.get(c, 0.0), v, 0 if c in whole_signed else whole_withheld.get(c, 0))))
+            tied = [c for c, v in numbers.items() if v and c not in running_cells and whole_counted.get(c, 0) >= BLOCK_TIE_CELLS
+                    and (sums_to(whole.get(c, 0.0), v, whole_counted[c], unit_of(max(whole_written.get(c, 0), places(v))))
+                         or short_by_withheld(whole.get(c, 0.0), v, 0 if c in whole_signed else whole_withheld.get(c, 0)))]
             long = any(v and c not in running_cells and _long_tie(whole.get(c, 0.0), v, whole_counted.get(c, 0)) for c, v in numbers.items())
-            if (hits >= fewest and hits * 2 >= len(numbers)) or long:
-                ties[r] = max(hits, 1)
+            if long or len(tied) >= fewest and len(tied) * 2 >= len(numbers) and stands(r, after, tied, numbers, whole_written, order[:at]):
+                ties[r], begins = max(len(tied), 1), at + 1
                 running, counted, written, withheld, signed, block = {}, {}, {}, {}, set(), []     # the whole sum runs on: a wider total may follow ("states", "states and territories", "total")
                 continue
         if numbers:
@@ -621,6 +1045,8 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
                     if v:
                         local_counted[c] = local_counted.get(c, 0) + 1
                         local_written[c] = max(local_written.get(c, 0), places(v))
+        if adds_up:     # a line of the list though it adds up those above it ("Rent", as much as the three bills over it): what follows may be a block of its own
+            local, local_counted, local_written, local_block, under_heading, begins = {}, {}, {}, [], True, at + 1
         for c in _marks(grid.rows[r], whole_counted):
             withheld[c] = withheld.get(c, 0) + 1
             whole_withheld[c] = whole_withheld.get(c, 0) + 1
@@ -845,9 +1271,9 @@ def line_facts(grid: Grid) -> dict[int, LineFacts]:
             agg_column=agg_column, agg_row=agg_row, computed=computed,
             formula_major=agg_column > 0 and (agg_column + agg_row) * 2 >= figures,
             formula_line=bool(numbers) and computed + agg_column > 0 and (agg_column + agg_row + computed) * 2 >= figures,
-            arith_ties=ties.get(r, 0), block_ties=blocks.get(r, 0), group_ties=groups.get(r, 0), bold=style[r][0], fill=style[r][1], under=style[r][2],
+            arith_ties=ties.get(r, 0) if r not in grid.kept else 0, block_ties=blocks.get(r, 0), group_ties=groups.get(r, 0) if r not in grid.kept else 0, bold=style[r][0], fill=style[r][1], under=style[r][2],
             bold_next=apart(r, 0, 1), fill_next=apart(r, 1, 1), under_next=apart(r, 2, 1), bold_prev=apart(r, 0, -1), fill_prev=apart(r, 1, -1),
-            repeated=r in repeats, real_figures=real_figures, sequence=sequence, gap_above=prev_row is None or prev_row != r - 1, gap_below=next_row is None or next_row != r + 1,
+            repeated=r in repeats, real_figures=real_figures, sequence=sequence, gap_above=prev_row is None or prev_row != grid.begins.get(r, r) - 1, gap_below=next_row is None or grid.begins.get(next_row, next_row) != r + 1,
             prev=prev_row, next=next_row, wide_merge=wide[1] - wide[0] + 1 if wide else 0, label_value=any(LABEL_VALUE.match(t) for t in texts),
             value_score=score, named=named, typed_below=typed_share, overlap_below=overlap, over_figures=over_figures)
     return facts

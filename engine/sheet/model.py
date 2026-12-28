@@ -4,6 +4,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from engine.sheet.formulas import column_letter
+from engine.sheet.lists import ListForm
+from engine.sheet.names import NOTE
 from engine.sheet.values import Period
 
 
@@ -44,7 +46,14 @@ class Line:
 @dataclass(slots=True)
 class Column:
     """One column of a table. letter is the sheet's column; name joins the header path, or is the column's letter when nothing names it; header_cells are the addresses the name came from.
-    adds: the positions of the figure columns a row total prints the sum (or the mean) of, where its figures show which; empty for a total known only by its formula's shape."""
+    adds: the positions of the figure columns a row total prints the sum (or the mean) of, where its figures show which; empty for a total known only by its formula's shape.
+    items: how its cells list several things each (engine/sheet/lists.py), None where a cell is one.
+    numbers: what the workbook's loading read its whole numbers with a mark between them to be (lists.NUMBERS), empty where it was not asked.
+    marks: each mark that tells some of its cells from the others, with where in the cell it stands (values.cell_marks).
+    of: the positions of the columns whose cells it is read from: one for a figure or a word of that column's cells and for what a note says of them (engine/sheet/compiler.py), two for a person's first and last name as one (engine/sheet/full_names.py); empty for a column of the sheet's own.
+    times: what the times it writes say ("4:08", "8:15 AM"; names.TIMES_SAY), empty where it writes none or nothing tells.
+    no_year: whether its days are written without a year ("February 21"), and stand in one of no meaning (compiler._days_without_year).
+    sent: the name an importer gave it by its letter ("Column F", Grid.letters), which the request's table has for it whatever the sheet's own header says; empty where the importer found the header."""
     position: int
     col: int
     letter: str
@@ -59,6 +68,27 @@ class Column:
     filled: int = 0
     distinct: int = 0
     adds: tuple[int, ...] = ()
+    items: ListForm | None = None
+    numbers: str = ""
+    marks: tuple[tuple[str, str], ...] = ()
+    sent: str = ""
+    times: str = ""
+    no_year: bool = False
+    of: tuple[int, ...] = ()
+
+    @property
+    def called(self) -> tuple[str, ...]:
+        """The names a request may call it by: its own, and the one it was sent under."""
+        return (self.name, self.sent) if self.sent else (self.name,)
+
+
+@dataclass(frozen=True, slots=True)
+class TimesRead:
+    """What the workbook's loading read of a column of times (engine/program/closed.py time_records). say: what they say
+    (Column.times), empty where it is not settled. since: the sheet column whose times say when what ends at this
+    column's began, or None."""
+    say: str = ""
+    since: int | None = None
 
 
 @dataclass(slots=True)
@@ -101,6 +131,19 @@ class Note:
     address: str
 
 
+@dataclass(frozen=True, slots=True)
+class Said:
+    """One thing the lines around a tab's tables say (engine/sheet/footnotes.py): its words, the sign it explains ("" for
+    none), the cell its words begin in, the sign as the note writes it, the role of its line (a title's or a note's), and
+    what carries its sign in the tab's tables: headers and cells as the sheet writes them ("Belgium \\3")."""
+    text: str
+    sign: str
+    cell: Cell
+    written: str = ""
+    role: str = NOTE
+    of: tuple[str, ...] = ()
+
+
 @dataclass(slots=True)
 class Table:
     """One table of a tab. lines holds its records, printed its subtotal and total lines (searchable, never summed). bands lists the section labels in sheet order. first_row and last_row bound the body; header_rows may be empty."""
@@ -119,7 +162,10 @@ class Table:
     strays: tuple[Stray, ...] = ()
     repeated_header_rows: tuple[int, ...] = ()
     block: int = 0                                # 0, or which side-by-side block of the rows
+    wrapped: bool = False                         # some of its cells do not stand where their line and column say: a list the sheet breaks into blocks side by side, laid out as one, its lines' numbers those of the lines laid out (wrapped.py), or labels stepped over several columns, set in the first (compiler._in_one_column); its cells keep their addresses
     stated: dict[int, dict[str, float]] = field(default_factory=dict)     # {position: {value: probability}} the loading's group question holds summaries of a key column's others, where a line holding one was printed (S_KEY_STATED)
+    totals: dict[int, tuple[str, ...]] = field(default_factory=dict)     # {position: values} a key column's values whose lines the sheet's own figures show to add up its others', by the key (S_KEY_TIE) or by the block they close
+    signed: dict[str, tuple[str, ...]] = field(default_factory=dict)     # {a note's words: the headers and cells that carry its sign, as the sheet writes them} (footnotes.explained)
 
 
 @dataclass(slots=True)
@@ -153,6 +199,8 @@ class TabModel:
     notes: list[Note]
     hidden_columns: tuple[int, ...] = ()
     style_read: bool = True                       # the host read this tab's style whole; False: read none (payload.py)
+    said: tuple[Said, ...] = ()                   # what its titles and notes say, each with what carries its sign (footnotes.py)
+    told: tuple = field(default=(), repr=False, compare=False)     # what its compile was told of it beside its cells (compile_workbook)
 
 
 @dataclass(slots=True)

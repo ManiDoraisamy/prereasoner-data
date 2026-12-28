@@ -1223,10 +1223,11 @@ class PythonEmitter:
             return (
                 predicate.operator
                 + "("
-                + ", ".join(
-                    self._python_predicate(plan, child, row, tables, values)
-                    for child in predicate.predicates
-                )
+                + ", ".join((
+                    *map(str, predicate.held or ()),
+                    *(self._python_predicate(plan, child, row, tables, values)
+                      for child in predicate.predicates),
+                ))
                 + ")"
             )
         left = self._python_value(plan, predicate.left, row, tables, values)

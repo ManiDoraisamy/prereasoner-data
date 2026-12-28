@@ -5,17 +5,20 @@ import os
 import sys
 import tempfile
 
-from engine.sheet import compile_tab, compile_workbook, line_roles, names
-from engine.sheet.compiler import key_values
-from engine.sheet.formulas import classify
+from engine.sheet import TimesRead, compile_tab, compile_workbook, line_roles, names
+from engine.sheet.arranged import BY_CHANGE, BY_PERIOD, arranged
+from engine.sheet.compiler import key_values, lone_labels
+from engine.sheet.footnotes import pieces_of, statements
+from engine.sheet.formulas import classify, column_letter
 from engine.sheet.grid import Grid
 from engine.sheet.line_facts import line_facts
 from engine.sheet.line_model import FEATURES, SECOND_FEATURES, contributions, final_scores, header_score, line_features, load_model, second_features
+from engine.sheet.lists import DECIMALS, NUMBERS, ListForm, cell_items, form_by, numbers_apart, split_items, unsettled_mark
 from engine.sheet.names import (AXIS_GROUP, AXIS_PERIOD, AXIS_SEQUENCE, BAND, COLUMN_ROLES, DATE, F_CURRENCY, F_DATE, F_GENERAL, F_PERCENT, FX_AGG_COLUMN, FX_AGG_ROW, FX_LINK_COLUMN, FX_ROW_ARITH, HEADER, KEY, LABEL, LINE_ROLES,
-                                MEASURE, NOTE, P_MONTH, P_YEAR, PEER, ROW_TOTAL, S_AUTOFILTER_TOP, S_FORMULA_TOTAL, S_FROZEN_LAST, S_SPANNED_KEY, SECTION_LABEL, SHEET_CHART, STRAY_ERROR,
+                                MEASURE, NOTE, P_MONTH, P_YEAR, PEER, ROW_TOTAL, S_ALONE_STATED, S_AUTOFILTER_TOP, S_FORMULA_TOTAL, S_FROZEN_LAST, S_SPANNED_KEY, SECTION_LABEL, SHEET_CHART, STRAY_ERROR,
                                 STRAY_LABEL, STRAY_NUMBER_WITH_WORD, STRAY_REPEATED_HEADER, SUBTOTAL, TAB_NAME, TITLE, TOTAL, V_NUMBER, V_TEXT)
 from engine.sheet.payload import tab_from_json, workbook_from_json
-from engine.sheet.values import cell_figures, figure_share, figures_of, format_kind, parse_number, parse_period, sum_in_order
+from engine.sheet.values import cell_places, figure_share, figures_of, format_kind, parse_number, parse_period, sum_in_order
 
 
 def _tab(rows, name="Sheet1", **more):
@@ -39,6 +42,321 @@ CLEAN = [["Region", "Rep", "Date", "Amount"], ["East", "Ann", 36892, 10.0], ["We
 CLEAN_FORMATS = [{"f": "General"}, {"f": "General"}, {"f": "mm/dd/yy"}, {"f": "#,##0.00"}]
 
 
+def test_a_persons_name_in_two_columns_is_read_as_one_name_too():
+    """"Who placed the most orders" over First Name and Last Name was answered "Maria", 43 orders of three different Marias
+    (made-up sheets, 2026-12-25). The two columns the loading reads as one person's (compile_workbook ``people``) make a
+    column of the whole name beside them, traced to the first name's cell. Contrastive: which columns may hold a part of
+    a name at all goes by their cells: places and codes of one word do too, numbers, long texts and lists do not, and
+    one such column makes no pair. Negative: a line with one part alone is called by it, a line with neither by nothing,
+    and a printed line has a name only where it has both."""
+    from engine.sheet.full_names import name_parts, paired
+    rows = [["Order", "First Name", "Last Name", "City", "Note", "Amount"], ["a1", "Maria", "Lopez", "Hull", "called twice about the delivery, wants it left at the back door", 10.0], ["a2", "Maria", "Silva", "York", "", 20.0],
+            ["a3", "Bo", "", "Hull", "", 5.0], ["a4", "", "", "Bath", "", 7.0], ["a5", "maria", "lopez", "Hull", "", 8.0], ["Total", "", "", "", "", 50.0]]
+    book = workbook_from_json({"name": "book", "tabs": [{"name": "Orders", "rows": rows}, {"name": "Rates", "rows": [["Kind", "Rate"], ["Basic", 1.0], ["Plus", 2.0]]}]})
+    plain = compile_workbook(book)
+    assert [column.name for column in name_parts(plain.tabs[0].tables[0])] == ["First Name", "Last Name", "City"] and not name_parts(plain.tabs[1].tables[0])
+    table = compile_workbook(book, before=plain, people={"Orders": [(2, 3)]}).tabs[0].tables[0]
+    whole = table.columns[-1]
+    assert (whole.name, whole.col, whole.of, whole.role, whole.filled, whole.distinct) == ("First Name and Last Name", -1, (1, 2), LABEL, 4, 3), whole
+    assert [line.cells[whole.position].value if whole.position in line.cells else None for line in table.lines] == ["Maria Lopez", "Maria Silva", "Bo", None, "maria lopez"]
+    assert not any(whole.position in line.cells for line in table.printed) and table.printed
+    first = table.lines[0].cells[whole.position]
+    assert (first.row, first.col) == (table.lines[0].row, 2), "traced to the first name's cell"
+    kept = compile_workbook(book, before=compile_workbook(book), people={"Rates": []}).tabs[0].tables[0]
+    assert [column.name for column in kept.columns] == rows[0], "a tab with no such pair is as it was"
+    # a teacher's two columns beside a student's two make two people, each first name with the last name nearest it
+    assert paired([1, 5], [2, 6]) == [(1, 2), (5, 6)] and paired([2], [1]) == [(2, 1)] and paired([1, 2], [3]) == [(2, 3)] and paired([1], []) == []
+
+
+def test_a_named_line_is_no_total_by_a_small_lucky_sum():
+    """In a medal table "South Korea", three bronzes over three nations of one each, was set apart as their total, and a
+    paytable lost "Flush" and "Straight", 5 and 4 credits for 1 and the sums of the hands under them on each of five
+    columns that are one another's multiples (WikiTableQuestions 204-csv/320 and 203-csv/564, 2026-12-25). A line with a
+    name of its own among lines of figures is a total only where the table would hold no such tie by chance: its ties
+    are weighed by their size, and a column that is another's multiple or the line's own sum counts for nothing.
+    Contrastive: the same small sum closing the table, or closing its block before an empty line, is a total, and so is
+    a line that names nothing; large sums among the lines are totals wherever they stand. Negative: two columns each of
+    its own are two ties."""
+    def printed(rows, name="Sheet1"):
+        tables = _tab(rows, name).tables
+        return [line.label for table in tables for line in table.printed], sum(len(table.lines) for table in tables)
+    medals = [["Rank", "Nation", "Gold", "Silver", "Bronze", "Total"], [1.0, "Aruba", 10.0, 5.0, 1.0, 16.0], [2.0, "Belize", 3.0, 3.0, 4.0, 10.0], [3.0, "Cuba", 1.0, 3.0, 3.0, 7.0], [4.0, "Dominica", 1.0, 1.0, 1.0, 3.0],
+              [5.0, "Fiji", 0.0, 1.0, 0.0, 1.0], [6.0, "Guyana", 0.0, 0.0, 3.0, 3.0], [7.0, "Haiti", 0.0, 0.0, 1.0, 1.0], [7.0, "Jamaica", 0.0, 0.0, 1.0, 1.0], [7.0, "Kenya", 0.0, 0.0, 1.0, 1.0]]
+    assert printed(medals) == ([], 9), printed(medals)
+    assert printed([*medals, ["Total", "Total", 15.0, 13.0, 15.0, 43.0]]) == (["Total Total"], 9)
+    hands = [["Hand", *(f"{at} credits" for at in range(1, 6))], *([name, *(float(pays * at) for at in range(1, 6))] for name, pays in (("Four", 50), ("Full house", 8), ("Flush", 5), ("Straight", 4), ("Three", 3), ("Two pair", 1), ("Jacks", 1)))]
+    assert printed(hands) == ([], 7), printed(hands)
+    # a sheet of two number columns: "Nunavut" changed by the sum of the changes over it, in the middle of the list
+    change = [["Province", "Spent", "Change"], ["Ontario", 50.0, 2.0], ["Quebec", 40.0, -1.0], ["Yukon", 3.0, -4.0], ["Alberta", 20.0, 1.0], ["Nunavut", 4.0, -2.0], ["Manitoba", 95.0, -3.0]]
+    assert printed(change) == ([], 6), printed(change)
+    # contrastive: small sums where a total stands, a line that names nothing, and large ones among the lines
+    small = [["Item", "Qty"], ["Pens", 2.0], ["Cups", 3.0], ["Hats", 1.0], ["All of it", 6.0]]
+    assert printed(small) == (["All of it"], 3), printed(small)
+    assert printed([*small, [], ["Bags", 4.0], ["Pins", 5.0], ["Caps", 2.0], ["And these", 11.0]]) == (["All of it", "And these"], 6)
+    unnamed = [["Item", "Qty"], ["Pens", 2.0], ["Cups", 3.0], ["Hats", 1.0], [None, 6.0], ["Bags", 4.0], ["Pins", 5.0]]
+    assert printed(unnamed)[1] == 5, printed(unnamed)
+    large = [["Office", "Visits", "Cost"], ["Ash", 1210.0, 9120.0], ["Birch", 3405.0, 7244.0], ["Cedar", 2218.0, 1031.0], ["North", 6833.0, 17395.0], ["Dune", 4120.0, 6120.0], ["Elm", 5032.0, 2277.0], ["Fir", 1099.0, 8108.0], ["South", 10251.0, 16505.0]]
+    assert printed(large) == (["North", "South"], 6), printed(large)
+
+
+BILLS = [["Bill", "Amount"], ["Rent", 1385.0], ["Power", 240.0], ["Water", 95.0], ["Food", 1050.0]]
+
+
+def _filled(rows, *lines):
+    """The places of the filled cells of these lines of a sheet, by which the loading names the lines it keeps in their list."""
+    return {(r, c) for r in lines for c, value in enumerate(rows[r - 1], 1) if value not in (None, "")}
+
+
+def test_a_line_set_apart_by_a_sum_or_two_is_given_with_the_lines_it_adds_up():
+    """"Which bill is the largest" was answered Food: Rent, 1,385, is as much as the three other bills together and was
+    set apart as their total (made-up lists, 2026-12-25). No count of the figures tells it from a total. What it is
+    called does, and the loading asks (tests/test_answer.py), so a line set apart on so little is given with its name,
+    its figure and the lines it adds up: a donor of 500 under 200, 150 and 150, the last of four tasks, a student's
+    marks, 家賃 among a month's costs, and a round ten million, whose zeros say nothing. Contrastive: "Gesamtsumme",
+    "合計", "All fruit" and a region under its places are given just so, the line whose figures say the least first.
+    Negative: never a line that names nothing, a total the sheet's own formula adds up, or figures that hold six powers
+    of ten or more between them, which are a sum by no accident."""
+    from engine.sheet.tied import tied_lines
+    def given(rows, **more):
+        (table,) = _tab(rows, **more).tables
+        assert table.printed, "each of these is set apart as a total by the figures"
+        return [([cell.value for cell in tied.names], tied.line.cells[tied.position].value, [line.label for line in tied.added], tied.every) for tied in tied_lines(table)]
+    def closed_by(name, others=("Power", "Water", "Food")):
+        return [["Item", "Amount"], *([other, amount] for other, amount in zip(others, (240.0, 95.0, 1050.0))), [name, 1385.0]]
+    donors = [["Donor", "Gift"], ["Ann Low", 200.0], ["Bo Ray", 150.0], ["Cy Fox", 150.0], ["Dee Pike", 500.0], ["Ed Lane", 75.0], ["Fay Moss", 40.0]]
+    tasks = [["Task", "Hours"], ["Paint", 2.0], ["Sand", 3.0], ["Prime", 1.0], ["Hang", 6.0]]
+    marks = [["Student", "Quiz", "Exam"], ["Ann", 10.0, 40.0], ["Bo", 15.0, 35.0], ["Cy", 25.0, 75.0], ["Di", 18.0, 61.0], ["Ed", 9.0, 52.0]]
+    def funds(*values):
+        return [["Fund", "Value"], *([name, value] for name, value in zip(("Ash", "Birch", "Cedar", "North"), values))]
+    for rows, name, figure, added, every in (
+            (BILLS, "Rent", 1385.0, ["Power", "Water", "Food"], True), (donors, "Dee Pike", 500.0, ["Ann Low", "Bo Ray", "Cy Fox"], False), (tasks, "Hang", 6.0, ["Paint", "Sand", "Prime"], True),
+            (marks, "Cy", 75.0, ["Ann", "Bo"], False), (funds(4500000.0, 3500000.0, 2000000.0, 10000000.0), "North", 10000000.0, ["Ash", "Birch", "Cedar"], True)):
+        assert given(rows) == [([name], figure, added, every)], (name, given(rows))
+    for name, *others in (("家賃", "電気", "水道", "食費"), ("合計", "電気", "水道", "食費"), ("Gesamtsumme", "Strom", "Wasser", "Essen"), ("All fruit", "Apples", "Pears", "Plums")):
+        assert given(closed_by(name, others)) == [([name], 1385.0, others, True)], (name, given(closed_by(name, others)))
+    places = [["Place", "Visits"], ["Hull", 240.0], ["York", 95.0], ["Leeds", 1050.0], ["Yorkshire", 1385.0], ["Bath", 30.0], ["Wells", 45.0], ["Frome", 25.0], ["Somerset", 100.0]]
+    assert given(places) == [(["Somerset"], 100.0, ["Bath", "Wells", "Frome"], False), (["Yorkshire"], 1385.0, ["Hull", "York", "Leeds"], False)], given(places)
+    offices = [["Office", "Spent", "Billed"], ["Ash", 2310.9, 4002.1], ["Birch", 3641.3, 2105.3], ["North", 5952.2, 6107.4], ["Cedar", 812.5, 1990.1], ["Dune", 1204.8, 713.6]]
+    for why, rows, more in (("no name", closed_by(None), {}), ("a formula", closed_by("Everything"), {"formulas": [[4, 1, "=SUM(B2:B4)"]]}), ("two figures that say 9.6 between them", offices, {}),
+                            ("one figure that says 6.5", funds(1204512.0, 2210345.0, 98124.0, 3512981.0), {})):
+        assert given(rows, **more) == [], (why, given(rows, **more))
+    assert given(funds(120451.0, 221034.0, 98123.0, 439608.0)) == [(["North"], 439608.0, ["Ash", "Birch", "Cedar"], True)], "one that says 5.6"
+
+
+def test_a_line_the_loading_keeps_in_its_list_is_a_record_whatever_it_adds_up_to():
+    """The loading reads "Rent" as one more bill and compiles the sheet again with the places of its cells (``kept``): it
+    is a record beside the other three, though its 1,385 is their sum (made-up lists, 2026-12-25). Kept, it leaves
+    another line that adds up all four: the sheet's own "Total", which stood among the bills, or a fifth bill, which is
+    asked of in its turn. Contrastive: told nothing, or told of another line or another tab, the sheet holds Rent a
+    total. Of a list that a page breaks into two blocks side by side the line kept is the one whose cells are named, not
+    the one beside it on its row."""
+    from engine.sheet.names import S_OF_THE_LIST
+    from engine.sheet.tied import tied_lines
+    def read(rows, kept=(), tab="Sheet1"):
+        (table,) = compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]}), kept={tab: kept}).tabs[0].tables
+        assert [line.label for line in table.lines if S_OF_THE_LIST in line.signals] == [line.label for line in table.lines if any((cell.row, cell.col) in kept for cell in line.cells.values()) and tab == "Sheet1"], [(line.label, line.signals) for line in table.lines]
+        return [line.label for line in table.lines], [line.label for line in table.printed], [tied.line.label for tied in tied_lines(table)]
+    assert read(BILLS) == (["Power", "Water", "Food"], ["Rent"], ["Rent"]), read(BILLS)
+    assert read(BILLS, _filled(BILLS, 2)) == (["Rent", "Power", "Water", "Food"], [], []), read(BILLS, _filled(BILLS, 2))
+    assert read(BILLS, _filled(BILLS, 3)) == (["Power", "Water", "Food"], ["Rent"], ["Rent"]), "another line kept"
+    assert read(BILLS, _filled(BILLS, 2), tab="Sheet2") == (["Power", "Water", "Food"], ["Rent"], ["Rent"]), "a line of another tab"
+    for last in ("Total", "Car"):      # what adds up all four stands among them until Rent is one of them
+        rows = [["Bill", "Amount"], ["Power", 240.0], ["Water", 95.0], ["Food", 1050.0], ["Rent", 1385.0], [last, 2770.0]]
+        assert read(rows) == (["Power", "Water", "Food", last], ["Rent"], ["Rent"]), read(rows)
+        assert read(rows, _filled(rows, 5)) == (["Power", "Water", "Food", "Rent"], [last], [last]), read(rows, _filled(rows, 5))
+        assert read(rows, _filled(rows, 5, 6)) == (["Power", "Water", "Food", "Rent", last], [], []), read(rows, _filled(rows, 5, 6))
+    marks = [["Student", "Quiz", "Exam"], ["Ann", 10.0, 40.0], ["Bo", 15.0, 35.0], ["Cy", 25.0, 75.0], ["Di", 18.0, 61.0], ["Ed", 9.0, 52.0]]
+    assert read(marks) == (["Ann", "Bo", "Di", "Ed"], ["Cy"], ["Cy"]) and read(marks, _filled(marks, 4)) == (["Ann", "Bo", "Cy", "Di", "Ed"], [], []), (read(marks), read(marks, _filled(marks, 4)))
+    broken = [["Bill", "Amount", "", "Bill", "Amount"], ["Power", 240.0, "", "Bus", 85.0], ["Water", 95.0, "", "Gym", 145.0], ["Food", 1050.0, "", "Gifts", 33.0], ["Phone", 60.0, "", "Rent", 1708.0]]
+    others = ["Power", "Water", "Food", "Phone", "Bus", "Gym", "Gifts"]
+    assert read(broken) == (others, ["Rent"], ["Rent"]), read(broken)
+    assert read(broken, {(5, 4), (5, 5)}) == ([*others, "Rent"], [], []), read(broken, {(5, 4), (5, 5)})
+    assert read(broken, {(5, 1), (5, 2)}) == (others, ["Rent"], ["Rent"]), "Phone, beside Rent on the sheet's row 5"
+
+
+def test_a_total_under_a_line_kept_in_its_list_adds_up_its_own_lines():
+    """Once Rent, as much as the three bills over it, was kept as one more bill, "All fruit", 102 under the apples, the
+    pears and the plums that follow it, stood among them as a fruit, and the bills came to 2,974 for 2,872: the line was
+    held against everything from the first bill on (a made-up list, 2026-12-26). A line that adds up those over it ends
+    their block, kept or not, so what follows is added up by itself, and a total over the whole list still adds up every
+    line, Rent with them. Contrastive: with nothing kept both are totals, and "All fruit", kept in its turn, is a fruit.
+    Negative: the same list closed by a line that is no sum has no total."""
+    def read(rows, *kept):
+        (table,) = compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]}), kept={"Sheet1": _filled(rows, *kept)}).tabs[0].tables
+        return [line.label for line in table.lines], [line.label for line in table.printed], sum(line.cells[1].value for line in table.lines)
+    fruit = [["Apples", 31.0], ["Pears", 44.0], ["Plums", 27.0]]
+    rows = [["Bill", "Amount"], ["Power", 240.0], ["Water", 95.0], ["Food", 1050.0], ["Rent", 1385.0], *fruit, ["All fruit", 102.0]]
+    bills, fruits = ["Power", "Water", "Food", "Rent"], ["Apples", "Pears", "Plums"]
+    assert read(rows, 5) == ([*bills, *fruits], ["All fruit"], 2872), read(rows, 5)
+    travel = [["Bus", 85.0], ["Trains", 60.0], ["Ferry", 145.0], ["Travel", 290.0]]
+    assert read([*rows, *travel], 5) == ([*bills, *fruits, "Bus", "Trains", "Ferry"], ["All fruit", "Travel"], 3162), read([*rows, *travel], 5)
+    assert read([*rows, ["Everything", 2872.0]], 5) == ([*bills, *fruits], ["All fruit", "Everything"], 2872), read([*rows, ["Everything", 2872.0]], 5)
+    assert read(rows) == ([*bills[:3], *fruits], ["Rent", "All fruit"], 1487), read(rows)
+    assert read(rows, 5, 9) == ([*bills, *fruits, "All fruit"], [], 2974), read(rows, 5, 9)
+    assert read([*rows[:-1], ["Cherries", 103.0]], 5) == ([*bills, *fruits, "Cherries"], [], 2975), read([*rows[:-1], ["Cherries", 103.0]], 5)
+
+
+def test_a_line_that_adds_up_the_few_beside_it_is_one_of_the_list_until_the_loading_says_it_stands_for_them():
+    """"What is the average size" of two teams of two, each with its "Total" under it, was that of six people: 11 under 7 and
+    4 says too little to be set apart, for "Plums", 7 under 3 apples and 4 pears, is no total (made-up lists, 2026-12-26).
+    Such a line stays in its list and is given to be asked of by its name, with the lines it adds up, all those since the
+    last total, label alone or blank line, over it or under it. Told that it stands for them (``summed``), the sheet sets
+    it apart, and what follows starts a block of its own. Contrastive: told nothing, or of one team alone, the other's
+    total stays in the list; told that it is one of them (``kept``), it is given no more. Negative: running numbers, a
+    figure beside that is no such sum, a sum of some of the lines alone and one line's figure again are not given."""
+    from engine.sheet.tied import tied_lines
+    def read(rows, name="Sheet1", **told):
+        """(the lines' labels, the printed totals', [(a line of the list given to be asked of, the lines it adds up)])."""
+        (table,) = compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": name, "rows": rows}]}), **{key: {"Sheet1": held} for key, held in told.items()}).tabs[0].tables
+        assert all(tied.listed is any(tied.line is line for line in table.lines) for tied in tied_lines(table)), "each given as what the table holds it for"
+        return [line.label for line in table.lines], [line.label for line in table.printed], [(tied.line.label, [line.label for line in tied.added]) for tied in tied_lines(table) if tied.listed]
+    teams = [["Name", "Size"], ["Ann", 7.0], ["Bob", 4.0], ["Total", 11.0], ["Cy", 9.0], ["Dee", 3.0], ["Total", 12.0]]
+    names, first, second = [row[0] for row in teams[1:]], ("Total", ["Ann", "Bob"]), ("Total", ["Cy", "Dee"])
+    assert read(teams) == (names, [], [first, second]), read(teams)
+    assert read(teams, summed={(4, 1): (2, 3), (7, 1): (5, 6)}) == (["Ann", "Bob", "Cy", "Dee"], ["Total", "Total"], []), read(teams, summed={(4, 1): (2, 3), (7, 1): (5, 6)})
+    assert read(teams, summed={(4, 1): (2, 3)}) == (["Ann", "Bob", "Cy", "Dee", "Total"], ["Total"], [second]), read(teams, summed={(4, 1): (2, 3)})
+    assert read(teams, kept=_filled(teams, 7)) == (names, [], [first]) and read(teams, "Sheet2", kept=_filled(teams, 7)) == (names, [], [first, second]), "one team's line kept, or another tab's"
+    over = [["Name", "Size"], ["Reds", 11.0], ["Ann", 7.0], ["Bob", 4.0], ["Blues", 12.0], ["Cy", 9.0], ["Dee", 3.0]]
+    assert read(over)[2] == [("Reds", ["Ann", "Bob"]), ("Blues", ["Cy", "Dee"])], read(over)
+    costs = [["Item", "2023", "2024"], ["Revenue"], ["Product", 10.0, 12.0], ["Service", 5.0, 6.0], ["Total revenue", 15.0, 18.0], ["Costs"], ["Wages", 7.0, 8.0], ["Rent", 2.0, 2.0], ["Total costs", 9.0, 10.0], ["Profit", 6.0, 8.0]]
+    assert sorted(read(costs)[2]) == [("Total costs", ["Wages", "Rent"]), ("Total revenue", ["Product", "Service"])], read(costs)
+    for why, rows in (("running numbers", [["No", "Name"], [1.0, "Ann"], [2.0, "Bo"], [3.0, "Cy"], [4.0, "Dee"]]), ("places", [["Name", "Place"], ["Ann", 1.0], ["Bo", 2.0], ["Cy", 3.0], ["Dee", 4.0]]),
+                      ("the ages come to 11, not 12", [["Name", "Size", "Age"], ["Ann", 3.0, 7.0], ["Bob", 1.0, 4.0], ["Cy", 4.0, 12.0], ["Dee", 2.0, 9.0]]),
+                      ("two of the three over it", [["Name", "Size"], ["Ann", 8.0], ["Bob", 4.0], ["Cy", 5.0], ["Dee", 9.0]]), ("one line again", [["Name", "Size"], ["Ann", 7.0], [], ["Bob", 4.0], ["Cy", 4.0], ["Dee", 9.0]])):
+        assert read(rows)[1:] == ([], []), (why, read(rows))
+
+
+def test_a_small_sum_that_its_kind_sets_apart_is_a_total_the_loading_may_keep():
+    """A county of 6, 17 and 15 over its two towns is a small sum, held in the list and given as one of it; but "county", on two
+    lines of large sums already set apart, then sets it apart too, and held one more of the list by its name it stayed a
+    total all the same: it was still given as a line of the list, of which "beside" says nothing new (made-up rows,
+    2026-12-26). What the table holds the line for when it is asked of decides: set apart by a later rule it is a total,
+    and one the loading may keep. Contrastive: where no column tells the counties apart, it is a line of the list."""
+    from engine.sheet.names import S_KIND_TIE, S_MAY_ADD_UP, SUBTOTAL
+    from engine.sheet.tied import tied_lines
+    counties = {"Ash": ((502, 109, 40), (258, 557, 224)), "Birch": ((4, 9, 6), (2, 8, 9)), "Cedar": ((9, 1, 6), (9, 6, 7)), "Dune": ((701, 189, 402), (527, 782, 126), (747, 629, 365)), "Elm": ((392, 410, 63), (14, 77, 429))}
+    def read(levels, **told):
+        """(the line of Birch, what it is given as: (one of the list, the lines it adds up), or None where it is not given)."""
+        rows = [["Place", "Level", "Homes", "Shops", "Farms"]]
+        for name, towns in counties.items():
+            rows += [[name, "county", *map(sum, zip(*towns))], *([f"{name} {at}", "town", *figures] for at, figures in enumerate(towns, 1))]
+        rows.append(["Elsewhere", "town", 12, 5, 33])      # under no county: a list its counties add up whole asks of none of them
+        rows = rows if levels else [[row[0], *row[2:]] for row in rows]
+        (table,) = compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]}), **told).tabs[0].tables
+        (line,) = [line for line in (*table.lines, *table.printed) if line.cells[0].value == "Birch"]
+        return line, next(((tied.listed, [one.cells[0].value for one in tied.added]) for tied in tied_lines(table) if tied.line is line), None)
+    line, given = read(True)
+    assert line.role == SUBTOTAL and {S_KIND_TIE, S_MAY_ADD_UP} <= set(line.signals) and given == (False, ["Birch 1", "Birch 2"]), (line, given)
+    line, given = read(True, kept={"Sheet1": {(cell.row, cell.col) for cell in line.cells.values()}})
+    assert (line.role, given) == (names.RECORD, None), (line, given)
+    line, given = read(False)
+    assert (line.role, given) == (names.RECORD, (True, ["Birch 1", "Birch 2"])), (line, given)
+
+
+def test_a_total_written_as_its_lines_are_is_read_and_asked_of_as_they_are():
+    """"Whole load", "1115 kg" under "900 kg" and "215 kg", was asked of by nobody, for no cell of it was a figure when the lines
+    were read, and set apart as a total its own cell stayed a text and the two crates over it were too few to say what
+    the column is written in: "what do the crates weigh in all" had no figures (made-up lists, 2026-12-26). Once a
+    column's cells are read as figures, by their unit, by the letters of a magnitude or under the marks the sheet
+    explains, a line that adds up those beside it is given to be asked of as one of plain figures is, however large its
+    sum; and a total's cells are read as its lines' are, and count for the column's unit. Contrastive: told that it is one
+    more of the list, or that one load alone stands for its crates, the others stay lines with their figures. Negative:
+    what adds up nothing is not asked of, and a total in another unit is no figure of the column."""
+    from engine.sheet.names import S_MAY_ADD_UP
+    from engine.sheet.tied import tied_lines
+
+    def read(rows, suffixes=None, **told):
+        """(the second column's unit, {line: its figure}, {printed total: its figure}, {a line given to be asked of: the lines it adds up})."""
+        more = {**{key: {"Sheet1": held} for key, held in told.items()}, **({"suffixes": {"Sheet1": {2: suffixes}}} if suffixes else {})}
+        (table,) = compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]}), **more).tabs[0].tables
+        figures = [{line.cells[0].value: line.cells[1].value for line in lines} for lines in (table.lines, table.printed)]
+        assert all(S_MAY_ADD_UP in tied.line.signals for tied in tied_lines(table) if tied.listed), "asked of as a line of plain figures is"
+        return table.columns[1].unit, *figures, {tied.line.cells[0].value: [line.cells[0].value for line in tied.added] for tied in tied_lines(table) if tied.listed}
+    load = [["Crate", "Weight"], ["Anvils", "900 kg"], ["Bolts", "215 kg"], ["Whole load", "1115 kg"]]
+    crates, whole = {"Anvils": 900.0, "Bolts": 215.0}, {"Whole load": 1115.0}
+    assert read(load) == ("kg", {**crates, **whole}, {}, {"Whole load": ["Anvils", "Bolts"]}), read(load)
+    assert read(load, summed={(4, 1): (2, 3)}) == ("kg", crates, whole, {}), read(load, summed={(4, 1): (2, 3)})
+    loads = [["Crate", "Weight"], ["Anvils", "12,480 kg"], ["Bolts", "7,935 kg"], ["First load", "20,415 kg"], ["Chains", "3,317 kg"], ["Drills", "9,246 kg"], ["Second load", "12,563 kg"]]
+    first, second = {"First load": ["Anvils", "Bolts"]}, {"Second load": ["Chains", "Drills"]}
+    assert read(loads)[2:] == ({}, {**first, **second}), read(loads)
+    pies = [["Pie", "Eaten"], ["Apple", "1 slice"], ["Plum", "7 slices"], ["Both", "8 slices"]]
+    assert read(pies) == ("slices", {"Apple": 1.0, "Plum": 7.0, "Both": 8.0}, {}, {"Both": ["Apple", "Plum"]}), read(pies)
+    # the letters of a magnitude, as the loading reads them, and marks a note explains
+    funds = [["Fund", "Raised"], ["Oak", "€1.5M"], ["Elm", "€565K"], ["Ash", "€2.25M"], ["All funds", "€4.315M"]]
+    assert read(funds, {"M": 6, "K": 3}, summed={(5, 1): (2, 4)})[1:] == ({"Oak": 1500000.0, "Elm": 565000.0, "Ash": 2250000.0}, {"All funds": 4315000.0}, {}), read(funds, {"M": 6, "K": 3}, summed={(5, 1): (2, 4)})
+    towns = [["Town", "Homes"], ["Ash", "121*"], ["Bay", 45.0], ["Cove", "75*"], ["All towns", "241*"], [], ["* Estimated."]]
+    assert read(towns)[3] == {"All towns": ["Ash", "Bay", "Cove"]} and read(towns, summed={(5, 1): (2, 4)})[1:] == ({"Ash": 121.0, "Bay": 45.0, "Cove": 75.0}, {"All towns": 241.0}, {}), read(towns, summed={(5, 1): (2, 4)})
+    # contrastive: one more crate of the list, by the loading's word, and one load of the two
+    assert read(load, kept=_filled(load, 4)) == ("kg", {**crates, **whole}, {}, {}), read(load, kept=_filled(load, 4))
+    one = read(loads, summed={(4, 1): (2, 3)})
+    assert one == ("kg", {"Anvils": 12480.0, "Bolts": 7935.0, "Chains": 3317.0, "Drills": 9246.0, "Second load": 12563.0}, {"First load": 20415.0}, second), one
+    # negative: no sum, and a total in pounds of crates in kilograms
+    assert read([*load[:3], ["Clamps", "1120 kg"]]) == ("kg", {**crates, "Clamps": 1120.0}, {}, {}), read([*load[:3], ["Clamps", "1120 kg"]])
+    pounds = read([*load[:3], ["Copper", "88 kg"], ["Nails", "62 kg"], ["Whole load", "2789 lbs"]], summed={(6, 1): (2, 5)})
+    assert pounds == ("kg", {**crates, "Copper": 88.0, "Nails": 62.0}, {"Whole load": "2789 lbs"}, {}), pounds
+    tons = read([["Crate", "Weight"], ["Anvils", "450 kg"], ["Bolts", "380 kg"], ["Chains", "370 kg"], ["Total", "1.2 t"]], summed={(5, 1): (2, 4)})
+    assert tons == ("kg", {"Anvils": 450.0, "Bolts": 380.0, "Chains": 370.0}, {"Total": "1.2 t"}, {}), ("three crates and their total are too few cells of one unit, the crates alone are not (2026-12-27)", tons)
+
+
+def test_a_sheet_laid_out_anew_is_told_which_of_its_lines_are_records():
+    """Laid out with each officer of a case a line, "Fir" of 170 days is as much as the three lines over it, Elm's 40 of
+    either officer and Oak's 90, and was set apart there as their total; on the sheet it adds up nothing (made-up rows,
+    2026-12-25). Each line laid out from records alone is named to the compile (Layout.kept) and is one there too.
+    Contrastive: compiled without them, the sum sets it apart. Negative: a line laid out from a total of the sheet is
+    not named, and is a total again."""
+    from engine.sheet.arranged import BY_ITEM, BY_PAIR, WITH_HEADINGS
+    def laid(rows, way, compiled=compile_workbook, headings=()):
+        book = workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]})
+        _payload, model, of = arranged(compile_workbook(book, headings={"Sheet1": headings}), book, compiled)[way]
+        ((tab, layout),), (table,) = of.items(), model.tabs[0].tables
+        assert tab == model.tabs[0].name, tab
+        return [line.label for line in table.lines], [line.label for line in table.printed], sorted({row for row, _col in layout.kept})
+    cases = [["Case", "Officers", "Days"], ["Elm", "Ann, Bo", 40.0], ["Oak", "Ann", 90.0], ["Fir", "Cy", 170.0], ["Ash", "Di, Ann", 55.0], ["Yew", "Bo", 70.0], ["Box", "Ann, Cy", 30.0]]
+    lines = ["Elm Ann", "Elm Bo", "Oak Ann", "Fir Cy", "Ash Di", "Ash Ann", "Yew Bo", "Box Ann", "Box Cy"]
+    assert not _tab(cases).tables[0].printed and laid(cases, BY_ITEM) == (lines, [], list(range(2, 11))), laid(cases, BY_ITEM)
+    assert laid(cases, BY_PAIR)[1:] == ([], list(range(2, 11))), laid(cases, BY_PAIR)
+    untold = laid(cases, BY_ITEM, lambda payload, **_known: compile_workbook(payload))
+    assert untold[:2] == ([line for line in lines if line != "Fir Cy"], ["Fir Cy"]), untold
+    teams = [["Player", "Goals"], ["Reds"], ["Ann", 120.0], ["Bo", 230.0], ["Cy", 350.0], ["Di", 100.0], ["All Reds", 800.0], ["Blues"], ["Ed", 410.0], ["Flo", 275.0], ["Gus", 90.0], ["All Blues", 775.0]]
+    _lines, printed, kept = laid(teams, WITH_HEADINGS, headings={(2, 1), (8, 1)})
+    assert printed == ["Reds All Reds", "Blues All Blues"] and kept == [2, 3, 4, 5, 7, 8, 9], (printed, kept)
+
+
+def test_a_total_the_sheet_prints_stays_one_where_it_is_laid_out_with_its_headings():
+    """"Reds", Ann 7, Bob 4, "Total" 11, and the Blues' 9 and 3 with theirs: laid out with its headings a column before the
+    names, the sheet held each "Total" as one more player, the points came to 46 for 23 and "the average points of each
+    team" were 7.33 and 8 (made-up lists, 2026-12-26). Such small sums say nothing by themselves there, so each line that is
+    a total of the table is told to the layout's compile with the lines it stands for (Layout.summed, arranged.lines_known),
+    under its lines or over them. Contrastive: a line of the list that the table keeps is a line of the layout as well.
+    Negative: a sheet of no such line tells of none, and a total that stands for no line right beside it is told as none."""
+    from engine.sheet.arranged import WITH_HEADINGS, _stands_for, lines_known
+    from engine.sheet.model import Line
+    from engine.sheet.names import RECORD
+
+    def laid(rows, headings, compiled=compile_workbook, **told):
+        """([(the lines, team and name), (the totals)], what the compile of the layout is told of its totals)."""
+        book = workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]})
+        _payload, model, of = arranged(compile_workbook(book, headings={"Sheet1": headings}, **{key: {"Sheet1": held} for key, held in told.items()}), book, compiled)[WITH_HEADINGS]
+        table, ((tab, layout),) = model.tabs[0].tables[0], of.items()
+        assert lines_known(of) == {"kept": {tab: layout.kept}, "summed": {tab: layout.summed} if layout.summed else {}, "lists": {}}
+        return [line.label for line in table.lines], [line.label for line in table.printed], {row: span for (row, _col), span in layout.summed.items()}
+    under = [["Name", "Points"], ["Reds"], ["Ann", 7.0], ["Bob", 4.0], ["Total", 11.0], ["Blues"], ["Cy", 9.0], ["Dee", 3.0], ["Total", 12.0]]
+    over = [["Name", "Points"], ["Reds"], ["Total", 11.0], ["Ann", 7.0], ["Bob", 4.0], ["Blues"], ["Total", 12.0], ["Cy", 9.0], ["Dee", 3.0]]
+    players, totals, heads = ["Reds Ann", "Reds Bob", "Blues Cy", "Blues Dee"], ["Reds Total", "Blues Total"], {(2, 1), (6, 1)}
+    at_foot, at_head = {(5, 1): (3, 4), (9, 1): (7, 8)}, {(3, 1): (4, 5), (7, 1): (8, 9)}
+    assert laid(under, heads, summed=at_foot) == (players, totals, {4: (2, 3), 7: (5, 6)}), laid(under, heads, summed=at_foot)
+    assert laid(over, heads, summed=at_head) == (players, totals, {2: (3, 4), 5: (6, 7)}), laid(over, heads, summed=at_head)
+    untold = laid(under, heads, lambda payload, kept, **_known: compile_workbook(payload, kept=kept), summed=at_foot)
+    assert untold[:2] == (["Reds Ann", "Reds Bob", "Reds Total", "Blues Cy", "Blues Dee", "Blues Total"], []), "its figures alone set none apart there"
+    # contrastive: a line the table holds as one more of its list; one total alone; negative: no total at all
+    assert laid(under, heads)[2] == {} and laid(under, heads)[1] == [], laid(under, heads)
+    assert laid(under, heads, summed={(9, 1): (7, 8)}) == (["Reds Ann", "Reds Bob", "Reds Total", "Blues Cy", "Blues Dee"], ["Blues Total"], {7: (5, 6)}), laid(under, heads, summed={(9, 1): (7, 8)})
+    line = lambda role, *section: Line(tab="Sheet1", row=1, role=role, cells={}, signals=(), section=section)     # noqa: E731
+    reds, blues = line(RECORD, "Reds"), line(RECORD, "Blues")
+    closing = [reds, reds, line(SUBTOTAL, "Reds"), line(SUBTOTAL, "Reds"), blues]
+    assert [_stands_for(closing, at) for at in (2, 3)] == [(0, 1), None], "the second right under a total: no line of its own"
+
+
 def test_number_parser():
     assert parse_number("(1,234.50)").value == -1234.5
     assert parse_number("$1,234").value == 1234 and parse_number("$1,234").currency == "$"
@@ -57,20 +375,21 @@ def test_a_minus_that_touches_a_figure_is_its_sign_where_nothing_touches_it_on_t
     Before, a golf table's "To par" of "–6" was no number, "268 (–12)" read 12 and a coordinate pair
     "(40.880512, -73.881538)" read its longitude east (WikiTableQuestions csv/203-csv/134.csv, csv/203-csv/531.csv;
     the fresh dev set's georeferenced columns; 2026-12-03)."""
+    def figures(text): return tuple(value for value, _start, _end in figures_of(text))
     assert parse_number("–6").value == -6 and parse_number("–0.4%").value == -0.004
     assert parse_number("−7").value == -7 and parse_number("+2").value == 2
-    assert figures_of("268 (–12)") == (268.0, -12.0)
-    assert figures_of("(40.880512, -73.881538)") == (40.880512, -73.881538)
-    assert figures_of("Texas (31.827233, -99.423022)") == (31.827233, -99.423022)
-    assert figures_of("−10 pts\n−15 pts") == (-10.0, -15.0) and figures_of("+12/-5") == (12.0, -5.0)
+    assert figures("268 (–12)") == (268.0, -12.0)
+    assert figures("(40.880512, -73.881538)") == (40.880512, -73.881538)
+    assert figures("Texas (31.827233, -99.423022)") == (31.827233, -99.423022)
+    assert figures("−10 pts\n−15 pts") == (-10.0, -15.0) and figures("+12/-5") == (12.0, -5.0)
     # the same marks between two figures join them
-    assert figures_of("3–2") == (3.0, 2.0) and figures_of("W 55-7") == (55.0, 7.0) and figures_of("10 -20") == (10.0, 20.0)
-    assert figures_of("1996–97") == (1996.0, 1997.0) and figures_of("1913–1973") == (1913.0, 1973.0)
-    assert figures_of("3 – 2") == (3.0, 2.0)
+    assert figures("3–2") == (3.0, 2.0) and figures("W 55-7") == (55.0, 7.0) and figures("10 -20") == (10.0, 20.0)
+    assert figures("1996–97") == (1996.0, 1997.0) and figures("1913–1973") == (1913.0, 1973.0)
+    assert figures("3 – 2") == (3.0, 2.0)
     # a dash before a bare year opens a span whose start is unwritten: no negative number
-    assert parse_number("–1954") is None and cell_figures("–1954") == (1954.0,)
+    assert parse_number("–1954") is None and [place.value for place in cell_places("–1954")] == [1954.0]
     # a code that only ends in a figure still measures nothing, and a lone dash is no number
-    assert cell_figures("A-123") == () and parse_number("–") is None
+    assert cell_places("A-123") == () and parse_number("–") is None
     model = _tab([["Player", "To par"], ["Ann", "–6"], ["Bob", "–3"], ["Cal", "+2"], ["Dee", "–1"]])
     column = model.tables[0].columns[1]
     assert [line.cells[1].value for line in model.tables[0].lines] == [-6, -3, 2, -1], "the dashes are minus signs"
@@ -227,10 +546,45 @@ def test_totals_over_their_blocks_above_a_total_at_the_foot_are_printed():
     table = _tab(rows).tables[0]
     assert [line.row for line in table.printed] == [2, 6, 9]
     assert {line.label: line.section for line in table.lines} == {"n1": ("North",), "n2": ("North",), "n3": ("North",), "s1": ("South",), "s2": ("South",)}
-    # each total is read by the lines under it (_heads_over): a foot that ties nothing is a record, the totals stay printed
+    # each total is read by the lines under it alone (_totals_alone): a foot that ties nothing is a record, the totals stay printed
     rows[-1] = ["Total", 99, 98, 97, 96]
     table = _tab(rows).tables[0]
     assert [line.row for line in table.printed] == [2, 6] and 9 in [line.row for line in table.lines]
+
+
+def test_a_total_under_its_lines_is_read_by_the_lines_right_over_it():
+    """Medicare's contract summary (gv_cms, 2026-12-25) prints the total of all plans first and each group's subtotal
+    under its plans. Read as the sum of every line since the last total, the first subtotal held the grand total as
+    well, tied nothing and was a plan like the others: a total over the plans counted each of them twice. Of 2,522 lines
+    that a column sum closes in 1,500 office workbooks, read without their formulas as an upload sends them, 1,095 were
+    totals; 1,324 are now."""
+    rows = [["Plan type", "Contracts", "Members"], ["All plans", 922, 36351], ["Local", 682, 35839], ["Fee plans", 4, 34], ["Savings", 2, 3], ["Regional", 15, 149],
+            ["Advantage plans", 703, 36025], ["Cost", 6, 197], ["Health plans", 5, 47], ["Elderly care", 208, 82], ["Other plans", 219, 326], ["Drug plans", 48, 25481]]
+
+    def read(rows, **more):
+        table = _tab_heads(rows, {1}, **more).tables[0]
+        return [line.label for line in table.printed], {line.label: line.section for line in table.lines}
+    printed, under = read(rows)
+    assert {"Advantage plans", "Other plans"} <= set(printed), printed
+    assert under["Savings"] == ("Advantage plans",) and under["Elderly care"] == ("Other plans",), under
+    # a line with figures in some years only is of the block too: with it every year adds up, without it the first two
+    rows = [["Certificate", "1980", "1990", "2000", "2010"], ["All airmen", 9421, 8230, 7755, 7308], ["Student", 1998, 1286, 931, 1192], ["Recreational", "", "", 34, 52],
+            ["Private", 3572, 2995, 2519, 2021], ["Commercial", 1831, 1497, 1216, 1238], ["Airline", 696, 1076, 1415, 1422], ["All but students", 6099, 5568, 5184, 4733], ["Instructors", 604, 637, 802, 966]]
+    printed, under = read(rows)
+    assert printed == ["All but students"] and under["Recreational"] == under["Airline"] == ("All but students",) and under["Student"] == (), (printed, under)
+    # near neighbours, whose figures add up and say nothing by it: the same round figure on every line of a credit form,
+    # a tax table's steps, two shares of a hundred, and a line that opens a heading of its own
+    rows = [["Term", "Party A", "Party B"], ["Rate", 7, 9], ["Threshold", 100000, 100000], ["Minimum", 150000, 150000], ["Delivery amount", 250000, 250000], ["Return amount", 250000, 250000]]
+    assert read(rows)[0] == [], read(rows)
+    rows = [["Pay in 2008", "2009", "2010", "2011"], ["$5,000", 5000, 5670, 6020], ["$10,000", 10000, 11340, 12040], ["$20,000", 20000, 22680, 24080], ["$30,000", 30000, 34020, 36120], ["$40,000", 40000, 45370, 48160]]
+    assert read(rows)[0] == [], read(rows)
+    rows = [["Homes", "1990", "2000", "2010"], ["Garage", 71, 78, 83], ["With", 76, 85, 89], ["Without", 24, 15, 11], ["Fireplace", 100, 100, 100], ["None", 34, 40, 45]]
+    assert read(rows)[0] == [], read(rows)
+    rows = [["Households", "All", "Family"], ["Homes", 9114, 8803], ["Without elderly", 61843, 45149], ["With elderly", 16990, 13261], ["Marital status:"], ["Married", 78833, 58410], ["Single", 2766, 141]]
+    assert "Married" in read(rows)[1], read(rows)
+    # negative: a subtotal the lines over it do not add up to is a line
+    rows = [["Plan type", "Contracts", "Members"], ["All plans", 922, 36351], ["Local", 682, 35839], ["Fee plans", 4, 34], ["Savings", 2, 3], ["Regional", 15, 149], ["Other names", 741, 38025], ["Cost", 6, 197]]
+    assert read(rows)[0] == [], read(rows)
 
 
 def test_a_total_over_its_block_is_read_by_the_lines_under_it():
@@ -290,6 +644,51 @@ def test_a_lone_label_over_repeated_labels_is_a_panels_name():
     # negative: figures that repeat no run under another lone label are no keys
     rows = [["Year", "All"], ["First"], [1953, 5160], [1954, 5621], ["Second"], [1955, 6185], [1956, 8501]]
     assert not _tab(rows).tables[0].bands
+
+
+def test_a_lone_figure_over_repeated_labels_is_a_panels_name():
+    """A survey's spending groups, "$0", "$1 to $50", "$51 to $250", each alone on its line over the same sources: "$0"
+    is a number, so it was a line of its own with every figure blank, the sources under it stood under the heading
+    above, and a listing by group named that heading for "$0" (the generated sweep, 2026-12-25). What stands over the
+    labels the other groups stand over is their sibling, whatever its own text says; a source whose figures are
+    withheld is a line of the group all the same."""
+    rows = [["", "Before", "After"], ["Spent in three months", "", ""],
+            ["$0", "", ""], ["grown", 10, 14], ["legal", 7, 12], ["other", 3, 4],
+            ["$1 to $50", "", ""], ["grown", 5, 7], ["legal", 19, 64], ["other", "f", "f"],
+            ["$51 to $250", "", ""], ["grown", 8, 9], ["legal", 21, 40], ["other", 2, 1]]
+    table = _tab(rows).tables[0]
+    sections = {line.row: line.section for line in table.lines}
+    assert 3 not in sections and sections[4][-1] == "$0" and sections[8] == ("$1 to $50",) and sections[14] == ("$51 to $250",), sections
+    # contrastive: a lone figure over labels that stand under no other lone cell is a line of the list
+    rows = [["", "Before", "After"], ["$0", "", ""], ["grown", 10, 14], ["legal", 7, 12], ["$1 to $50", "", ""], ["bought", 5, 7], ["found", 19, 64]]
+    assert 2 in [line.row for line in _tab(rows).tables[0].lines]
+    # negative: a lone figure in a column of figures heads nothing
+    rows = [["Year", "All"], [1953, 5160], [1946, ""], [1954, 5621], [1955, 6185], [1947, ""], [1954, 5621], [1955, 6185]]
+    assert not _tab(rows).tables[0].bands
+
+
+def test_labels_over_the_middle_of_their_groups_name_the_whole_group():
+    """The Census Bureau's trade history types "Balance", "Exports" and "Imports" over the second of the three columns
+    each names (Total | Goods | Services). A label names the columns from its own on, so the total of the exports was
+    "Balance Total" and "Exports Total" was the imports' (616,882 for 656,094 of 1992: the generated sweep, 2026-12-25).
+    The names below say where the groups begin: they are whole only from the column before each label on."""
+    three = ["Total", "Goods", "Services"]
+    body = [[f"y{i}", *(10 * i + j for j in range(9))] for i in range(1, 5)]
+    names = lambda rows: [column.name for column in _tab_heads(rows, (1, 2)).tables[0].columns]
+    whole = ["Period", *(f"{group} {name}" for group in ("Balance", "Exports", "Imports") for name in three)]
+    middle = ["", "", "Balance", "", "", "Exports", "", "", "Imports", ""]
+    assert names([middle, ["Period", *three * 3], *body]) == whole
+    # the same with an empty column between the groups
+    spaced = [["", "", "Balance", "", "", "", "Exports", "", "", "", "Imports", ""], ["Period", *three, "", *three, "", *three],
+              *([row[0], *row[1:4], "", *row[4:7], "", *row[7:10]] for row in body)]
+    assert names(spaced) == whole
+    # contrastive: labels at the first columns name from there on, and a lone total before whole groups is no part of one
+    assert names([["", "Balance", "", "", "Exports", "", "", "Imports", "", ""], ["Period", *three * 3], *body]) == whole
+    lone = [["", "", "Men", "", "", "Women", "", ""], ["Period", "Total", "Young", "Old", "Total", "Young", "Old", "Total"], *(row[:8] for row in body)]
+    assert names(lone) == ["Period", "Total", "Men Young", "Men Old", "Men Total", "Women Young", "Women Old", "Women Total"]
+    # negative: names that repeat in no group say nothing of where a group begins
+    plain = [["", "", "Balance", "", "", "Exports", ""], ["Period", "Total", "Goods", "Services", "All", "Things", "Work"], *(row[:7] for row in body)]
+    assert names(plain) == ["Period", "Total", "Balance Goods", "Balance Services", "Balance All", "Exports Things", "Exports Work"]
 
 
 def test_a_total_over_subtotals_and_loose_lines_is_printed():
@@ -551,9 +950,9 @@ def test_a_tab_compiled_again_for_its_groups_reads_its_lines_once():
     reads: list[str] = []
     read_roles = compiler.read_roles
 
-    def counted(grid):
+    def counted(grid, *level):
         reads.append(grid.tab.name)
-        return read_roles(grid)
+        return read_roles(grid, *level)
 
     def shape(tab):
         return ([(line.row, line.role, line.signals, line.section) for line in tab.lines],
@@ -564,7 +963,7 @@ def test_a_tab_compiled_again_for_its_groups_reads_its_lines_once():
         roles: dict[int, dict] = {}
         before = compile_workbook(book, roles=roles)
         assert reads == ["Rates", "Dated", "Other"] and sorted(roles) == [0, 1, 2]
-        kept = {at: dict(held) for at, held in roles.items()}
+        kept = {at: {place: dict(held) for place, held in lists.items()} for at, lists in roles.items()}
         after = compile_workbook(book, typed, before, groups, roles=roles)
         assert reads == ["Rates", "Dated", "Other", "Dated"], "the stated tab takes its roles as read; the typed tab is read afresh"
         assert roles == kept, "the second compile leaves the kept reading as read"
@@ -588,8 +987,8 @@ def test_a_tab_compiled_again_for_its_groups_reads_its_lines_once():
             first = compile_tab(plants, roles=kept_plants)
         finally:
             line_roles.header_lines = held_heads
-        assert kept_plants[10][0] == names.HEADER and first.lines[9].role == names.RECORD, "read a header, set a record by the regions"
-        read = dict(kept_plants)
+        assert kept_plants[0][10][0] == names.HEADER and first.lines[9].role == names.RECORD, "read a header, set a record by the regions"
+        read = {at: dict(held) for at, held in kept_plants.items()}
         assert shape(compile_tab(plants, roles=kept_plants)) == shape(first) and kept_plants == read, "the kept reading stays as read"
     finally:
         compiler.read_roles = read_roles
@@ -711,8 +1110,9 @@ def test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total():
     """Pennsylvania's enrollment by school year (fresh dev FD-0644, 2026-12-14): a header "K", "001" ... "012", "Total"
     over each year's Public, PNPE and Total lines. The grades written with a leading zero read as the numbers 1 to 12,
     so the first block's sums held the header and its Total line did not tie its two lines. A line whose numbers are
-    all codes written with a leading zero is a header's axis, added into no sum; written without the zeros, the same
-    header is the count 1 to 12 it reads as, and no year's Total is a total of the lines under the header."""
+    all codes written with a leading zero is a header's axis, added into no sum. Written without the zeros, the same
+    header is the count 1 to 12 it reads as: no line's figures are the sum of all over it, and each year's Total is
+    read by the two lines right over it alone (2026-12-25)."""
     def book(grades):
         rows = [["Year", "Sector", "K", *grades, "Total"]]
         for at, year in enumerate(("2020 - 2021", "2021 - 2022", "2022 - 2023")):
@@ -722,8 +1122,40 @@ def test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total():
         return [line for table in _tab(rows).tables for line in table.printed]
     printed = book([f"{g:03d}" for g in range(1, 13)])
     assert [line.cells[1].value for line in printed] == ["Total"] * 3, [line.row for line in printed]
-    # negative: the same grades written as numbers are figures every sum holds, and no year's Total ties under them
-    assert not book(list(range(1, 13)))
+    printed = book(list(range(1, 13)))
+    assert [line.cells[1].value for line in printed] == ["Total"] * 3, [line.row for line in printed]
+
+
+def test_digits_a_number_does_not_give_back_are_kept_as_written():
+    """Five accounts of nineteen digits that differ in their last were counted as two, and a postcode "02139" was given
+    as 2139 (review, 2026-12-25). A cell with digits a number does not give back, a zero before them or more of them than
+    a number keeps apart, holds them as written, typed as a text or as an integer, and still counts as the number it
+    says: a header "001" ... "012" is the axis of one to twelve, under its own names. Contrastive: fifteen digits or
+    fewer, and more of them that a number does give back, are held as before. Negative: "2,139", "0", "0.5" and a word
+    are no such digits, and a whole number of four hundred digits is a text and raises nothing. A bin "1E2" was shown as
+    100 and held the items of bin 100 (2026-12-26): whole digits, a letter e and whole digits are such a code, and still
+    count as the number they read as. Contrastive: "1.5E+05", "1E+05" and "2.0E5" are numbers as a program writes them."""
+    from engine.program.semantics import cell_text
+    from engine.sheet.values import digits_kept
+    for text, kept in (("02139", True), ("0452", True), ("07700900123", True), ("-0012", True), ("1234567890123456789", True), ("9007199254740993", True), ("9" * 400, True),
+                       ("1E2", True), ("12e4", True), ("1.5E+05", False), ("1E+05", False), ("2.0E5", False), ("1E-2", False), ("E2", False),
+                       ("2139", False), ("2,139", False), ("0", False), ("0.5", False), ("00.5", False), ("007A", False), ("123456789012345", False), ("1234567890123456", False), ("10000000000000000", False)):
+        assert digits_kept(text) is kept, (text[:20], len(text))
+    account, other = 1234567890123456781, 1234567890123456783
+    table = _tab([["Name", "Account", "Zip"], ["Ann", account, "02139"], ["Bo", str(other), "02140"], ["Cy", 17, "2139"], ["Dee", 1234567890123456, 1002]]).tables[0]
+    assert [column.kind for column in table.columns] == [V_TEXT, V_NUMBER, V_NUMBER], [column.kind for column in table.columns]
+    assert [cell_text(line.cells[1]) for line in table.lines] == [str(account), str(other), "17", "1234567890123456"], [cell_text(line.cells[1]) for line in table.lines]
+    assert [cell_text(line.cells[2]) for line in table.lines] == ["02139", "02140", "2139", "1002"], [cell_text(line.cells[2]) for line in table.lines]
+    counted = [(line.cells[1].value, line.cells[2].value) for line in table.lines]
+    assert counted == [(float(account), 2139.0), (float(other), 2140.0), (17.0, 2139.0), (1234567890123456.0, 1002.0)], counted
+    bins = _tab([["Item", "Bin", "Volts"], ["bolt", "1E2", "1.5E+05"], ["nut", "100", "2E+03"], ["gear", "3E1", 40.0], ["cam", 30.0, "1200"]]).tables[0]
+    assert [[(cell_text(line.cells[at]), line.cells[at].value) for line in bins.lines] for at in (1, 2)] == [[("1E2", 100.0), ("100", 100.0), ("3E1", 30.0), ("30", 30.0)], [("150000", 150000.0), ("2000", 2000.0), ("40", 40.0), ("1200", 1200.0)]]
+    grades = [f"{grade:03d}" for grade in range(1, 13)]
+    for header, named in ((grades, grades), (list(range(1, 13)), [str(grade) for grade in range(1, 13)])):
+        table = _tab([["School", *header], ["Elm", *(100 + at for at in range(12))], ["Oak", *(140 + 3 * at for at in range(12))], ["Fir", *(90 + 2 * at for at in range(12))]]).tables[0]
+        assert table.header_rows == (1,) and [axis.kind for axis in table.axes] == [AXIS_SEQUENCE] and [column.name for column in table.columns[1:]] == named, (header, table.header_rows, [axis.kind for axis in table.axes])
+    huge = _tab([["Name", "Number"], ["Ann", int("9" * 400)], ["Bo", 12], ["Cy", 9]]).tables[0]
+    assert [(line.cells[1].kind, line.cells[1].value) for line in huge.lines] == [(V_TEXT, "9" * 400), (V_NUMBER, 12.0), (V_NUMBER, 9.0)], [line.cells[1].kind for line in huge.lines]
 
 
 def test_a_years_summary_line_adds_some_figures_and_averages_the_others():
@@ -845,12 +1277,166 @@ def test_spacer_columns_do_not_split_one_table():
 
 
 def test_repeated_blocks_merge_into_one_family():
-    rows = [["Pipe", "Vol", "", "Pipe", "Vol"], ["a", 1, "", "x", 5], ["b", 2, "", "y", 6], ["c", 3, "", "z", 7]]
+    """Two lists of the same things under one header: a table each, and one family of both."""
+    rows = [["Pipe", "Vol", "", "Pipe", "Vol"], ["a", 1, "", "a", 5], ["b", 2, "", "b", 6], ["c", 3, "", "c", 7]]
     book = compile_workbook(workbook_from_json({"name": "w", "tabs": [{"name": "S", "rows": rows}]}))
     assert len(book.tabs[0].tables) == 2
     family = book.families[0]
     assert family.basis == "repeated_blocks" and len(family.table.lines) == 6
     assert family.table.lines[3].cells[1].address == "D2"
+
+
+def _addressed(table):
+    """Each line's cells as (address, what the sheet wrote), columns in order."""
+    return [[(cell.address, cell.raw) for _, cell in sorted(line.cells.items())] for line in table.lines]
+
+
+def test_a_list_broken_into_blocks_side_by_side_is_one_table():
+    """A page breaks a long list into blocks beside each other and says the header again over each: "where does Ohio rank
+    among the states by size of its economy" was ranked among half of them, and the top five of the first half were
+    served as the top five (the generated sweep, 2026-12-25; 12 of WikiTableQuestions' 2,108 training and dev tables are
+    broken so). The later blocks' lines go on under the first's, so a total printed over the first ties the whole
+    list; every cell keeps its address, and a column of marks the header names nothing of keeps its marks."""
+    rows = [["State", "Output", "Sites", "", "State", "Output", "Sites", ""],
+            ["All states", 340, 41, "", "Dunmere", 15, 3, ""], ["Ardale", 40, 5, "", "Eastlin", 60, 8, "e"], ["Bexford", 25, 6, "", "Farrow", 35, 2, ""], ["Corwen", 90, 10, "", "Gilden", 75, 7, ""]]
+    model = _tab(rows)
+    assert len(model.tables) == 1
+    table = model.tables[0]
+    assert [c.name for c in table.columns][:3] == ["State", "Output", "Sites"]
+    assert [line.cells[0].raw for line in table.lines] == ["Ardale", "Bexford", "Corwen", "Dunmere", "Eastlin", "Farrow", "Gilden"]
+    assert [line.label for line in table.printed] == ["All states"], "the total of the whole list"
+    assert _addressed(table)[3:5] == [[("E2", "Dunmere"), ("F2", 15), ("G2", 3)], [("E3", "Eastlin"), ("F3", 60), ("G3", 8), ("H3", "e")]]
+    assert table.wrapped and [line.row for line in table.lines] == [3, 4, 5, 6, 7, 8, 9], "its lines are numbered as they go on"
+    book = compile_workbook(workbook_from_json({"name": "w", "tabs": [{"name": "S", "rows": rows}]}))
+    assert not book.families and len(book.tabs[0].tables) == 1
+    # A percent keeps its format under a column of plain numbers, a merge and a note below their places.
+    rows = [["Growth by state"], ["State", "Growth", "State", "Growth"], ["Ardale", 0.25, "Corwen", 0.5], ["Bexford", 0.75, "Dunmere", 0.125], ["Source: a survey"]]
+    model = _tab(rows, merges=[{"s": {"r": 0, "c": 0}, "e": {"r": 0, "c": 3}}], columnFormats=[{"f": "General"}, {"f": "0%"}, {"f": "General"}, {"f": "0%"}])
+    table = model.tables[0]
+    assert len(model.tables) == 1 and [cell[1] for cell in _addressed(table)] == [("B3", 0.25), ("B4", 0.75), ("D3", 0.5), ("D4", 0.125)]
+    assert table.columns[1].format_kind == F_PERCENT and table.context.titles == (("A1", "Growth by state"),)
+
+
+def test_a_broken_list_goes_on_in_its_own_order():
+    """A list of years goes on down each block, or reads across the blocks, as its years say; one in no order goes on
+    down. A line of names in its midst, read as a header, is one of its lines."""
+    down = [["Year", "Winner", "Year", "Winner"], [1990, "ann", 1994, "eve"], [1991, "bob", 1995, "fay"], [1992, "cal", 1996, "gus"], [1993, "dee", 1997, "hal"]]
+    across = [["Year", "Winner", "Year", "Winner"], [1990, "ann", 1991, "bob"], [1992, "cal", 1993, "dee"], [1994, "eve", 1995, "fay"], [1996, "gus", 1997, "hal"]]
+    for rows in (down, across):
+        table, = _tab(rows).tables
+        assert [line.cells[0].raw for line in table.lines] == list(range(1990, 1998)) and [line.cells[1].raw for line in table.lines] == ["ann", "bob", "cal", "dee", "eve", "fay", "gus", "hal"]
+    table, = _tab([["Name", "Height", "Name", "Height"], ["Tor", 9, "Pike", 6], ["Fell", 8, "Knott", 5], ["Crag", 7, "Seat", 4]]).tables
+    assert [line.cells[0].raw for line in table.lines] == ["Tor", "Fell", "Crag", "Pike", "Knott", "Seat"]
+    rows = [["Code", "Year", "Code", "Year"], ["A", 1951, "A1", 1957], ["B", 1952, "B1", 1958], ["BB", 1953, "BB1", "none"], ["C", 1954, "C1", 1960], ["D", 1955, "D1", 1961]]
+    held = line_roles.header_lines
+    heads = {("Code", 4), ("BB", 4), ("Year", 4), ("Plant", 4), ("Code", 2), ("Year", 2), ("Plant", 2)}      # the lines read as headers, by their first cell, on the sheet and laid out
+    line_roles.header_lines = lambda grid, facts, printed: {r: [] for r, line in grid.rows.items() if 1 in line and (line[1].raw, max(line)) in heads}
+    try:
+        table, = _tab(rows).tables
+        assert [line.cells[0].raw for line in table.lines] == ["A", "B", "BB", "C", "D", "A1", "B1", "BB1", "C1", "D1"]
+        # Two broken lists, one under the other with a header of its own: each is one list.
+        first, second = _tab([*down, [], ["Plant", "Cost", "Plant", "Cost"], ["Ash", 12, "Elm", 15], ["Birch", 13, "Fir", 11], ["Cedar", 14, "", ""]]).tables
+        assert len(first.lines) == 8 and [c.name for c in second.columns] == ["Plant", "Cost"]
+        assert _addressed(second) == [[("A8", "Ash"), ("B8", 12)], [("A9", "Birch"), ("B9", 13)], [("A10", "Cedar"), ("B10", 14)], [("C8", "Elm"), ("D8", 15)], [("C9", "Fir"), ("D9", 11)]]
+    finally:
+        line_roles.header_lines = held
+
+
+def test_a_small_total_of_a_list_in_blocks_side_by_side_is_told_of_its_own_blocks_lines():
+    """A list a page wraps into two blocks beside each other is compiled a second time, laid out as the one list it is, and
+    what the loading read of its lines went lost on the way: "Team A", 11 under Ann's 7 and Bob's 4, told to stand for
+    them, was a player again, and so was "Team B" beside it (made-up lists, 2026-12-26). Each such line is told there too,
+    with the rows its own block's lines stand on (compiler._summed_there). Contrastive: told of one block alone, the
+    other's stays in the list, and so do both where nothing is told; a list in one block is as before. Negative: a line
+    whose own column holds nothing on the rows it is said to stand for is no total."""
+    from engine.sheet.compiler import _summed_there
+
+    def read(rows, summed=None):
+        (table,) = compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]}), summed={"Sheet1": summed} if summed else None).tabs[0].tables
+        return {line.label: line.section for line in table.lines}, [line.label for line in table.printed]
+    blocks = [["Name", "Size", "", "Name", "Size"], ["Ann", 7.0, "", "Cy", 9.0], ["Bob", 4.0, "", "Dee", 3.0], ["Team A", 11.0, "", "Team B", 12.0]]
+    of_a, of_b = {(4, 1): (2, 3), (4, 2): (2, 3)}, {(4, 4): (2, 3), (4, 5): (2, 3)}
+    in_a, in_b, teams = dict.fromkeys(("Ann", "Bob"), ("Team A",)), dict.fromkeys(("Cy", "Dee"), ("Team B",)), ["Team A", "Team B"]
+    assert read(blocks, {**of_a, **of_b}) == ({**in_a, **in_b}, teams), read(blocks, {**of_a, **of_b})
+    assert read(blocks, of_a) == ({**in_a, "Cy": (), "Dee": (), "Team B": ()}, ["Team A"]), read(blocks, of_a)
+    lines, printed = read(blocks, of_b)
+    assert (sorted(lines), printed) == (["Ann", "Bob", "Cy", "Dee", "Team A"], ["Team B"]) and read(blocks) == (dict.fromkeys(("Ann", "Bob", "Cy", "Dee", "Team A", "Team B"), ()), []), (lines, printed, read(blocks))
+    down = [[row[0], row[1]] for row in blocks] + [[row[3], row[4]] for row in blocks[1:]]
+    assert read(down, {(4, 1): (2, 3), (7, 1): (5, 6)}) == ({**in_a, **in_b}, teams), "one block, one line under the other"
+    # negative: where each cell of the list laid out stands on the tab, of a line that is nowhere in it and of rows no line of its block is on
+    stood = {(2, 1): (2, 1), (3, 1): (3, 1), (4, 1): (4, 1), (5, 1): (2, 4), (6, 1): (3, 4), (7, 1): (4, 4)}
+    assert _summed_there({(4, 1): (2, 3), (4, 4): (2, 3)}, stood) == {(4, 1): (2, 3), (7, 1): (5, 6)}
+    assert _summed_there({(9, 1): (2, 3), (4, 4): (8, 9)}, stood) == {} == _summed_there({}, stood)
+
+
+def test_blocks_side_by_side_that_are_no_one_list_stay_tables():
+    """Two tables beside each other are no list broken in two: a title over each, or over the later alone; the same things
+    in both; figures with no key; a longer block after a shorter; a column that compares them line by line; a block
+    with no line yet."""
+    def tables(rows, **more):
+        return [[c.name for c in table.columns] for table in _tab(rows, **more).tables]
+
+    names = ["Trader", "Pnl", "", "Trader", "Pnl"]
+    lines = [["ann", 5, "", "eve", 8], ["bob", 6, "", "fay", 9], ["cal", 7, "", "gus", 3]]
+    assert tables([names, *lines]) == [["Trader", "Pnl"]]
+    assert len(tables([["North desk", "", "", "South desk", ""], names, *lines])) == 2
+    assert len(tables([["", "", "", "South desk", ""], names, *lines])) == 2
+    assert len(tables([names, ["ann", 5, "", "cal", 8], ["bob", 6, "", "bob", 9], ["cal", 7, "", "ann", 3]])) == 2
+    assert len(tables([names, *lines, ["", "", "", "hal", 4]])) == 2
+    assert len(tables([[*names, ""], *([*line, line[4] - line[1]] for line in lines)])) == 2
+    assert len(tables([["MW", "Price", "MW", "Price"], [40, 2.5, 35, 3.5], [10, 2.25, 80, 3.25], [70, 2.75, 5, 3.75], [20, 2.0, 60, 3.0], [55, 2.1, 15, 3.1]])) == 2
+
+
+def test_two_lists_side_by_side_are_one_only_where_their_figures_are_of_one_unit():
+    """Flour, sugar and salt in kg ("5000 kg") beside bowls, plates and cups by the piece ("2500"), under one header said
+    twice, were read as one list of six that a page breaks in two, its figures in no unit (a made-up sheet,
+    2026-12-25). Two blocks whose figures state different units, or the one a unit and the other none, are two tables,
+    each column in its own unit. Contrastive: the second block in kg too is the rest of one list, and so are states whose
+    output stands in two blocks, in tons or as plain numbers. A unit in a word's forms is one: of eight scorers on two
+    halves of a page, "5 goals" over "3 goals" beside "2 goals" over "1 goal", four were counted (a made-up sheet,
+    2026-12-26); the halves in goals and in cards are two lists. Negative: a block of fewer than three figures states no
+    unit, and a dash is none."""
+    def read(one, other, head=("Item", "In stock")):
+        rows = [[*head, "", *head], *([*left, "", *right] for left, right in zip(one, other))]
+        return [(table.columns[1].unit, _cells(table, table.columns[0].name)[0]) for table in _tab(rows).tables]
+    weighed = [("Flour", "5000 kg"), ("Sugar", "1200 kg"), ("Salt", "340 kg")]
+    names, others = ["Flour", "Sugar", "Salt"], ["Bowls", "Plates", "Cups"]
+    counted = list(zip(others, ("2500", "1800", "960")))
+    assert read(weighed, counted) == [("kg", names), ("", others)], read(weighed, counted)
+    assert read(counted, weighed) == [("", others), ("kg", names)], "either way round"
+    assert read(weighed, [(name, float(figure)) for name, figure in counted]) == [("kg", names), ("", others)], "typed as numbers"
+    for beside, tables in (([("Oil", "2500 l"), ("Milk", "1800 l"), ("Wine", "960 l")], [("kg", names), ("l", ["Oil", "Milk", "Wine"])]), ([("Rice", "2500 kg"), ("Oats", "1800 kg"), ("Beans", "960 kg")], [("kg", [*names, "Rice", "Oats", "Beans"])])):
+        assert read(weighed, beside) == tables, (beside, read(weighed, beside))
+    left, right = [("Ardale", 40), ("Bexford", 25), ("Clifton", 31), ("Cray", 12)], [("Corwen", 90), ("Dunmere", 15), ("Eastlin", 60), ("Farrow", 35)]
+    states = [name for name, _output in (*left, *right)]
+    tons = lambda block: [(name, f"{output} tons") for name, output in block]     # noqa: E731
+    assert read(left, right, ("State", "Output")) == [("", states)] and read(tons(left), tons(right), ("State", "Output")) == [("tons", states)], (read(left, right, ("State", "Output")), read(tons(left), tons(right), ("State", "Output")))
+    assert read(tons(left), [*tons(right[:1]), *((name, "-") for name, _output in right[1:])], ("State", "Output")) == [("tons", states)], "a dash is no figure of another unit"
+    assert [held for _unit, held in read(weighed, [*counted[:2], ("", "")])] == [[*names, "Bowls", "Plates"]], "two figures state no unit"
+    scorers, late = ["Ann", "Bo", "Cy", "Dee"], ["Eve", "Flo", "Gus", "Hal"]
+    first = list(zip(scorers, ("5 goals", "4 goals", "3 goals", "3 goals")))
+    for tallies in (("2 goals", "1 goal", "1 goal", "1 goal"), ("2 goals", "2 goals", "2 goals", "1 goal")):
+        assert read(first, list(zip(late, tallies)), ("Player", "Tally")) == [("goals", [*scorers, *late])], (tallies, read(first, list(zip(late, tallies)), ("Player", "Tally")))
+    cards = read(first, list(zip(late, ("2 cards", "2 cards", "1 card", "1 card"))), ("Player", "Tally"))
+    assert [held for _unit, held in cards] == [scorers, late] and [unit[:4] for unit, _held in cards] == ["goal", "card"], cards
+
+
+def test_halves_of_a_table_are_one_family_whatever_column_has_no_header():
+    """A list of states runs down the left half of a page and on down the right, a column of footnote marks beside the
+    figures there: "which state spent the least" was read of one half (2026-12-25). Where the halves are no one list laid
+    in two (the right one runs longer), they are one family by the headers they show."""
+    head = ["State", "Spent", "Share"]
+    left = [["Kano", 802, 0.4], ["Lagos", 33, 0.1], ["Oyo", 4036, 1.5], ["Osun", 310, 0.3]]
+    right = [["Edo", 73, "e", 0.2], ["Delta", 577, "", 0.5], ["Kogi", 21, "e", 0.1], ["Benue", 811, "", 1.2], ["Imo", 64, "", 0.3]]
+    rows = [[*head, "State", "Spent", "", "Share"], *[[*one, *other] for one, other in zip([*left, ["", "", ""]], right)]]
+    book = compile_workbook(workbook_from_json({"name": "w", "tabs": [{"name": "S", "rows": rows}]}))
+    family, = book.families
+    assert family.basis == "repeated_blocks" and [column.name for column in family.table.columns] == ["", *head, "F"]
+    assert [line.cells[1].raw for line in family.table.lines] == [line[0] for line in (*left, *right)]
+    assert family.table.lines[4].cells[3].address == "G2" and family.table.lines[4].cells[4].raw == "e" and 4 not in family.table.lines[0].cells
+    # contrastive: a named column only one of them has is another table's
+    rows[0][5] = "Grade"
+    assert not compile_workbook(workbook_from_json({"name": "w", "tabs": [{"name": "S", "rows": rows}]})).families
 
 
 def test_months_across_are_an_axis():
@@ -889,8 +1475,9 @@ def test_a_number_with_a_bracketed_aside_reads_as_its_number():
     minus = "−"
     rows = [["Player", "-1967", "Total"], ["Shigeo", "41(11)", "45(11)"], ["Mitsuo", "37(2)", "40(2)"], ["Takaji", "4(0)", "48(1)"]]
     table = _tab(rows).tables[0]
-    assert [column.kind for column in table.columns] == [V_TEXT, V_NUMBER, V_NUMBER]
+    assert [(column.name, column.kind) for column in table.columns] == [("Player", V_TEXT), ("-1967", V_NUMBER), ("Total", V_NUMBER), ("-1967 #2", V_NUMBER), ("Total #2", V_NUMBER)]
     assert [line.cells[2].value for line in table.lines] == [45.0, 40.0, 48.0] and cell_text(table.lines[0].cells[2]) == "45(11)"
+    assert [line.cells[4].value for line in table.lines] == [11.0, 2.0, 1.0]      # what the bracket holds is a column of its own
     months = [["Month", "Jan", "Feb", "Mar", "Apr"], ["Record high C (F)", "38 (100)", "40 (104)", "43 (109)", "48 (118)"],
               ["Record low C (F)", minus + "7 (19)", minus + "7 (19)", minus + "1 (30)", "5 (41)"], ["Sunshine hours", "193", "137", "155", "167"]]
     model = _tab(months)
@@ -901,8 +1488,12 @@ def test_a_number_with_a_bracketed_aside_reads_as_its_number():
     heights = [["Name", "Height"], ["Fabiana", "1.93 m (6 ft 4 in)"], ["Thaisa", "1.96 m (6 ft 5 in)"], ["Sheilla", "1.85 m (6 ft 1 in)"]]
     table = _tab(heights).tables[0]
     assert (table.columns[1].kind, table.columns[1].unit) == (V_NUMBER, "m") and [line.cells[1].value for line in table.lines] == [1.93, 1.96, 1.85]
-    # contrastive: a bracket holding words is no aside, and an accounting negative still reads negative
-    rows = [["Team", "Best"], ["a", "4 (last: 1958)"], ["b", "2 (first: 1950)"], ["c", "1 (last: 1949)"], ["d", "(1,234)"]]
+    # a bracket left open holds its figure too: read as text, the two lines of coefficients were lines of the header
+    model = [["", "high-growth firms", "low-growth firms"], ["", "tobit model", "tobit model"], ["size", "0.796 (0.161", "0.307 (0.135"], ["age", "-0.027 (0.192", "0.002 (0.169"], ["pseudo r2", 0.234, 0.116], ["firms", 895, 302]]
+    table = _tab(model).tables[0]
+    assert table.header_rows == (1, 2) and [line.cells[1].value for line in table.lines] == [0.796, -0.027, 0.234, 895], (table.header_rows, [line.cells for line in table.lines])
+    # contrastive: a bracket holding words is no aside, closed or left open, and an accounting negative still reads negative
+    rows = [["Team", "Best"], ["a", "4 (last: 1958)"], ["b", "2 (first: 1950)"], ["c", "1 (last: 1949"], ["d", "(1,234)"]]
     table = _tab(rows).tables[0]
     assert table.columns[1].kind != V_NUMBER and table.lines[3].cells[1].value == -1234.0
     # negative: a plain text column stays text
@@ -910,10 +1501,962 @@ def test_a_number_with_a_bracketed_aside_reads_as_its_number():
     assert _tab(rows).tables[0].columns[1].kind == V_TEXT
 
 
+def test_a_number_is_read_under_any_currency_mark():
+    """A pay column written "US$57,500.00" was text (a staff workbook's three pay columns, 2026-12-25): no question could
+    add it, average it or set it beside another. Any currency sign is read, with up to three capital letters before it, on
+    either side of the figure. Contrastive: letters with no sign are words, a cent sign writes a hundredth, a mark on
+    both sides is no number, and "1.200 €" is 1,200 as often as 1.2. Negative: the figure alone reads as before."""
+    for text, value in (("US$57,500.00", 57500), ("A$728", 728), ("HK$ 1,200", 1200), ("R$12.50", 12.5), ("₹1,200", 1200), ("₩ 900", 900), ("-US$5.5", -5.5), ("(US$1,200)", -1200),
+                        ("500 €", 500), ("1,200.50€", 1200.5), ("0.5 €", 0.5), ("$1,234", 1234), ("1,234", 1234)):
+        assert parse_number(text) is not None and parse_number(text).value == value, (text, parse_number(text))
+    assert parse_number("US$5").currency == "US$" and parse_number("5 €").currency == "€"
+    for text in ("USD 500", "ABCD$5", "us$5", "50¢", "$5 €", "1.200 €", "5 € 6"):
+        assert parse_number(text) is None, text
+    rows = [["Name", "Pay", "Bonus", "Shift"], ["Ann", "US$57,500.00", "€5 million", "USD 4"], ["Bob", "US$19,500.00", "€2 million", "EUR 5"], ["Cal", "US$9,000.00", "−€3 million", "day"],
+            ["Dee", "US$100,000.00", "€4 million", "night"]]
+    table = _tab(rows).tables[0]
+    assert [(c.kind, c.unit) for c in table.columns] == [(V_TEXT, ""), (V_NUMBER, ""), (V_NUMBER, "million"), (V_TEXT, "")], table.columns
+    assert [line.cells[1].value for line in table.lines] == [57500.0, 19500.0, 9000.0, 100000.0] and [line.cells[2].value for line in table.lines] == [5.0, 2.0, -3.0, 4.0]
+
+
+def test_a_number_with_marks_set_on_it_is_read_in_a_column_of_numbers():
+    """Printed tables set marks on a figure: a note's sign ("43*", "2008†", "1,234[5]"), a tie ("2="), a doubt ("4?"), "and
+    more" ("2,000+"), "number" ("#14"), "about" ("~6", "±15"). In a column of numbers, or where 4 in 5 cells are numbers
+    or marked ones, each is its number and still shows what the sheet wrote; before, each was a stray left out of every
+    figure, and a column of ranks "#14" was text (WikiTableQuestions, 104 columns of 80 training tables, 2026-12-25).
+    Contrastive: a bound ("<5", "> 20") says no value, a column of names a mark opens stays text, and so do an export's
+    order names "#1001", which are no places. Negative: two marked cells of six among words change nothing."""
+    from engine.program.semantics import cell_text
+    from engine.sheet.values import marked_number
+    for text, value in (("43*", 43), ("2008†", 2008), ("2=", 2), ("=4", 4), ("4?", 4), ("2,000+", 2000), ("1,234[5]", 1234), ("7 ^", 7), ("12¹", 12), ("#14", 14), ("~ 6", 6), ("± 4.5%", 0.045), ("US$5,000**", 5000)):
+        assert marked_number(text) is not None and marked_number(text).value == value, (text, marked_number(text))
+    for text in ("43", "<5", ">0.01", "≥3", "*", "#", "#21 Elm St", "12a", "?", "3-4*", "[5]"):
+        assert marked_number(text) is None, text
+    rows = [["Rider", "Rank", "Points", "Chart", "Bay"], ["Ann", 1, "43*", "#14", "#21 Elm"], ["Bob", "2=", "51", "#9", "#22 Oak"], ["Cal", "2=", "<5", "#30", "#23 Fir"], ["Dee", 4, "38[2]", "-", "#24 Ash"],
+            ["Eve", 5, 12, "#2", "#25 Yew"]]
+    table = _tab(rows).tables[0]
+    assert [c.kind for c in table.columns] == [V_TEXT, V_NUMBER, V_NUMBER, V_NUMBER, V_TEXT], table.columns
+    assert [line.cells[1].value for line in table.lines] == [1.0, 2.0, 2.0, 4.0, 5.0] and [cell_text(line.cells[1]) for line in table.lines] == ["1", "2=", "2=", "4", "5"]
+    assert [line.cells[2].value for line in table.lines] == [43.0, 51.0, "<5", 38.0, 12.0] and [s.address for s in table.strays if s.position == 2] == ["C4"], table.strays
+    assert [line.cells[3].value for line in table.lines] == [14.0, 9.0, 30.0, "-", 2.0]
+    orders = _tab([["Name", "Total"], ["#1001", 20], ["#1002", 35], ["#1002", 5], ["#1003", 12], ["#1004", 80]]).tables[0]
+    assert orders.columns[0].kind == V_TEXT, orders.columns
+    words = _tab([["Item", "Note"], ["a", "5*"], ["b", "new"], ["c", "old"], ["d", "7*"], ["e", "worn"], ["f", "lost"]]).tables[0]
+    assert words.columns[1].kind == V_TEXT and [line.cells[1].kind for line in words.lines] == [V_TEXT] * 6
+
+
+def test_the_layout_of_changes_counts_no_years_between_whole_days():
+    """A race's "Year" column holds each edition's day ("October 14, 2012") beside a figure: the layout of each figure less
+    the one before it took the header at its word, counted years between the days and raised, so no question of that
+    sheet had an answer (WikiTableQuestions csv/203-csv/26.csv, once its editions "30th", "29th" read as numbers,
+    2026-12-25). Days are no years: the change is from the line before. Contrastive: a "Year" column of years, one after
+    another, still says the year before."""
+    from engine.sheet.arranged import BY_CHANGE, arranged
+
+    def heads(days):
+        rows = [["Edition", "Year", "Winner", "Runners"], *([f"{at + 1}", day, winner, runners] for at, (day, winner, runners) in enumerate(zip(days, ("Ann", "Bo", "Cy", "Di"), (120, 180, 210, 190))))]
+        book = workbook_from_json({"name": "book", "tabs": [{"name": "Race", "rows": rows}]})
+        return arranged(compile_workbook(book), book, compile_workbook)[BY_CHANGE][0].tabs[0].rows[0]
+    assert any("Runners: change from the line before" in str(head) for head in heads(["2010-10-03", "2011-10-09", "2012-10-14", "2013-10-13"]))
+    assert any("Runners: change from the year before" in str(head) for head in heads([2010, 2011, 2012, 2013]))
+
+
+def test_a_column_of_places_written_as_ordinals_reads_as_numbers():
+    """A "Position" column writes "1st", "18th (q)", "7th" (125 columns of WikiTableQuestions' training tables,
+    2026-12-25): text, with a second column "Position #1" for its figure, so the best finish could be asked of the one
+    and how often they came 1st of the other. The letters the number takes are a mark on it, as the raised ones of "3ª"
+    are, and so is a note in brackets: the column is one of numbers, shows what the sheet wrote and has no second
+    column. Contrastive: letters that number does not take ("18rd"), an ordinal that opens a name ("5th Avenue") and a
+    bracket that holds a figure of its own write no such number; a column with two of them among words stays text."""
+    from engine.program.semantics import cell_text
+    from engine.sheet.values import marked_number
+    for text, value in (("18th", 18), ("1st", 1), ("22ND", 22), ("13th", 13), ("1,021st", 1021), ("4th (t)", 4), ("18th (q)", 18), ("27thq", 27), ("11th*", 11), ("2nd[a]", 2), ("3ª", 3), ("1º", 1)):
+        assert marked_number(text) is not None and marked_number(text).value == value, (text, marked_number(text))
+    for text in ("18rd", "11st", "5th Avenue", "21st century", "3rd (2 pts)", "th", "2ªB"):
+        assert marked_number(text) is None, (text, marked_number(text))
+    rows = [["Year", "Finish", "Street"], [2001, "1st", "5th Avenue"], [2002, "18th (q)", "7th Street"], [2003, "DNF", "2nd Street"], [2004, "7th", "1st Avenue"], [2005, "2nd", "3rd Street"], [2006, "3rd", "9th Avenue"]]
+    table = _tab(rows).tables[0]
+    assert [(c.name, c.kind) for c in table.columns][:2] == [("Year", V_NUMBER), ("Finish", V_NUMBER)] and table.columns[2].kind == V_TEXT, table.columns
+    assert not any(c.name.startswith("Finish ") for c in table.columns), table.columns
+    assert [line.cells[1].value for line in table.lines] == [1.0, 18.0, "DNF", 7.0, 2.0, 3.0] and [cell_text(line.cells[1]) for line in table.lines] == [row[1] for row in rows[1:]]
+    words = _tab([["Item", "Note"], ["a", "1st"], ["b", "new"], ["c", "old"], ["d", "2nd"], ["e", "worn"], ["f", "lost"]]).tables[0]
+    assert words.columns[1].kind == V_TEXT and [line.cells[1].kind for line in words.lines] == [V_TEXT] * 6
+
+
+def test_a_column_says_how_it_sets_its_thousands_and_decimals_apart():
+    """"627 848" births a year were two figures, 627 and 848, and a fertility rate "4,02" two, 4 and 2
+    (WikiTableQuestions' training tables, 13 columns and 5, 2026-12-25). One cell says neither: "555 123" is a
+    telephone's and "1,234" is 1,234 as often as 1.234. A column does: 4 in 5 of its cells, three or more, written so.
+    With decimals after a comma its other cells read so too ("1,385" as 1.385, "1.200" as 1,200). Contrastive: pairs in
+    order ("1,2", "3,4", the episodes of a disc) are no decimals, and one odd cell among grouped thousands turns none of
+    them. Negative: a number spaced any other way, or a comma with no digit on one side, is no number."""
+    from engine.program.semantics import cell_text
+    from engine.sheet.values import comma_number, marked_number
+    for text, value in (("18 520", 18520), ("1 420 436", 1420436), ("-12 500", -12500), ("12\u00a0500 €", 12500), ("2\u202f396\u202f447*", 2396447)):
+        assert marked_number(text) is not None and marked_number(text).value == value, (text, marked_number(text))
+    for text in ("555 1234", "3 12 500", "18 5200", "12 5", "1 234 56"):
+        assert marked_number(text) is None, (text, marked_number(text))
+    for text, value in (("4,02", 4.02), ("39,6", 39.6), ("1.234,56", 1234.56), ("1.234.567", 1234567), ("-0,5%", -0.005), ("12,50 €", 12.5)):
+        assert comma_number(text) is not None and abs(comma_number(text).value - value) < 1e-9, (text, comma_number(text))
+    for text in ("1.38", "1,2,3", "4, 5", ",5", "5,", "4,5 km"):
+        assert comma_number(text) is None, (text, comma_number(text))
+    rows = [["Town", "People", "Rate", "Discs", "Paid"], ["Elm", "1 420 436", "4,02", "1,2", "1,234"], ["Oak", "317 169", "3,9", "3,4", "2,500"], ["Fir", "850", "12,41", "5,6", "12,5"], ["Ash", "87 850", "1,385", "7,8", "9,750"],
+            ["Yew", "1 586", "1.200", "9,10", "3,150"]]
+    table = _tab(rows).tables[0]
+    assert [c.kind for c in table.columns[:5]] == [V_TEXT, V_NUMBER, V_NUMBER, V_TEXT, V_NUMBER], table.columns
+    assert [line.cells[1].value for line in table.lines] == [1420436.0, 317169.0, 850.0, 87850.0, 1586.0] and cell_text(table.lines[0].cells[1]) == "1 420 436"
+    assert [line.cells[2].value for line in table.lines] == [4.02, 3.9, 12.41, 1.385, 1200.0] and [cell_text(line.cells[2]) for line in table.lines] == ["4,02", "3,9", "12,41", "1.385", "1200"]
+    assert [line.cells[4].value for line in table.lines] == [1234.0, 2500.0, "12,5", 9750.0, 3150.0]
+    assert not any(c.name.startswith(("People ", "Rate ")) for c in table.columns), table.columns
+
+
+def test_thousands_parted_as_india_or_switzerland_part_them_are_read():
+    """A ledger kept in India writes "1,23,456" and "₹2,50,463", one kept in Switzerland "1'234'567": each such cell was
+    text. The first shop's line was read into the header, "12,34,567" was a stray that every figure of its column left
+    out, the total was one more shop, and the Swiss column was words (made-up sheets, 2026-12-26). The last three digits
+    are one group, and India parts those before them by twos; an apostrophe, straight or typeset, parts by threes; and
+    a total written so adds the others up. Contrastive: "1,234.5", "1,234,567.89" and "$45,000" are what they were.
+    Negative: a comma that closes no group of three ("1,23", "1,23,45"), a first group of three before one of two, and
+    two kinds of marks in one figure write no number."""
+    for text, value in (("1,23,456", 123456), ("₹2,50,463", 250463), ("12,34,567.50", 1234567.5), ("1,00,00,000", 10_000_000), ("(1,23,456)", -123456), ("1'234'567", 1234567), ("1’234’567.50", 1234567.5), ("12'500", 12500),
+                        ("1,234.5", 1234.5), ("1,234,567.89", 1234567.89), ("$45,000", 45000)):
+        assert parse_number(text) is not None and parse_number(text).value == value, (text, parse_number(text))
+    for text in ("1,23", "1,23,45", "123,45,678", "1,2,345", "1,23,4567", "1,234,56", "1'23", "12'34'567", "1,234'567", "1'234,567"):
+        assert parse_number(text) is None, (text, parse_number(text))
+    rows = [["Shop", "Sales", "Rent", "Umsatz"], ["Pune", "1,23,456", "₹2,50,463", "1'234'567"], ["Agra", "45,000", "₹75,000.50", "45’000"], ["Kochi", "12,34,567", "₹9,500", "950"], ["Surat", "7,500", "₹1,10,000", "12'500.50"],
+            ["Total", "14,10,523", "₹4,44,963.50", "1'293'017.50"]]
+    table = _tab(rows).tables[0]
+    assert [column.kind for column in table.columns] == [V_TEXT, V_NUMBER, V_NUMBER, V_NUMBER] and not table.strays, (table.columns, table.strays)
+    assert [_cells(table, name)[0] for name in rows[0][1:]] == [[123456.0, 45000.0, 1234567.0, 7500.0], [250463.0, 75000.5, 9500.0, 110000.0], [1234567.0, 45000.0, 950.0, 12500.5]], table.lines
+    assert [line.label for line in table.printed] == ["Total"], "a total written as the others are"
+
+
+def test_thousands_parted_by_a_space_of_any_width_are_read():
+    """A French or a Swedish sheet sets its thousands apart by spaces, typed or typeset: no-break, narrow and thin ones,
+    and a unit or decimals after a comma may stand behind them ("12 400 kr", "1 234,50 €"; made-up sheets, 2026-12-26). A
+    column of them is one of numbers, each cell showing what the sheet wrote. Contrastive: two figures a space apart that
+    write no group of three ("18 52") are no number. Negative: one such cell among words is none either: "555 123" is a
+    telephone's as often."""
+    from engine.program.semantics import cell_text
+    from engine.sheet.values import quantity_of
+    for wide, space in (("typed", " "), ("no-break", "\N{NO-BREAK SPACE}"), ("narrow", "\N{NARROW NO-BREAK SPACE}"), ("thin", "\N{THIN SPACE}")):
+        rows = [["Ville", "Habitants", "Loyer", "Budget"], *([name, *(cell.replace(" ", space) for cell in cells)] for name, *cells in (
+            ("Alba", "18 520", "12 400 kr", "1 234,50 €"), ("Brea", "4 310", "9 750 kr", "12 345,00 €"), ("Cova", "950", "800 kr", "999,25 €"), ("Dora", "1 207 400", "1 050 kr", "45 000,75 €")))]
+        table = _tab(rows).tables[0]
+        assert [(column.kind, column.unit) for column in table.columns] == [(V_TEXT, ""), (V_NUMBER, ""), (V_NUMBER, "kr"), (V_NUMBER, "")], (wide, table.columns)
+        assert [_cells(table, name)[0] for name in rows[0][1:]] == [[18520.0, 4310.0, 950.0, 1207400.0], [12400.0, 9750.0, 800.0, 1050.0], [1234.5, 12345.0, 999.25, 45000.75]], (wide, table.lines)
+        assert " ".join(cell_text(table.lines[3].cells[1]).split()) == "1 207 400" and quantity_of(f"12{space}400 kr") == (12400.0, "kr"), (wide, cell_text(table.lines[3].cells[1]), quantity_of(f"12{space}400 kr"))
+    pairs = _tab([["Pair", "Points"], ["a", "18 52"], ["b", "43 10"], ["c", "95 7"], ["d", "12 74"]]).tables[0]
+    assert pairs.columns[1].kind == V_TEXT and [line.cells[1].value for line in pairs.lines] == ["18 52", "43 10", "95 7", "12 74"], pairs.columns
+    names_ = _tab([["Item", "Note"], ["a", "555 123"], ["b", "new"], ["c", "old"], ["d", "worn"], ["e", "lost"]]).tables[0]
+    assert names_.columns[1].kind == V_TEXT and names_.lines[0].cells[1].value == "555 123", names_.columns
+
+
+def test_decimals_after_a_comma_are_read_through_to_the_closing_total():
+    """A price list written "2,50", "11,25", "7,40", "3,35" and closed by "Summe 24,50" held five prices and no total, its
+    sum twice what it is: the commas were read of a table's lines alone, once it was settled which of them are records
+    (made-up, 2026-12-26). A column that writes its decimals so is read before its lines are, the total with the others. In
+    such a column "582.415" is 582,415, and a unit or a currency after the figure stays one. Contrastive: the list
+    written with points is the same table; figures that all read both ways ("1,234", "2,500") are thousands, as English
+    writes them. Negative: pairs in order ("1,2", "3,4"), two such cells, more cells that read both ways than cells that
+    do not, and words between the figures write no decimals after a comma."""
+    from engine.sheet.values import comma_number, decimals_after_comma
+    bills = [["Posten", "Preis"], ["Brot", "2,50"], ["Fisch", "11,25"], ["Milch", "7,40"], ["Obst", "3,35"], ["Summe", "24,50"]]
+    for why, rows in (("commas", bills), ("points", [[cell.replace(",", ".") for cell in row] for row in bills])):
+        table = _tab(rows).tables[0]
+        assert _cells(table, "Preis")[0] == [2.5, 11.25, 7.4, 3.35] and [(line.role, line.cells[1].value) for line in table.printed] == [(TOTAL, 24.5)], (why, table.lines, table.printed)
+    area = _tab([["Ort", "Fläche", "Gewicht"], ["Alt", "582.415", "2,10 kg"], ["Berg", "7,50", "1.250,00 kg"], ["Celle", "12,25", "12,5 kg"], ["Dorf", "3,10", "3 kg"]]).tables[0]
+    assert _cells(area, "Fläche")[0] == [582415.0, 7.5, 12.25, 3.1] and _cells(area, "Gewicht")[0] == [2.1, 1250.0, 12.5, 3.0] and area.columns[2].unit == "kg", (area.columns, area.lines)
+    both = _tab([["Item", "Paid"], ["a", "1,234"], ["b", "2,500"], ["c", "9,750"], ["d", "3,125"]]).tables[0]
+    assert _cells(both, "Paid")[0] == [1234.0, 2500.0, 9750.0, 3125.0], both.lines
+    for text, value in (("582.415", 582415), ("1.234,56", 1234.56), ("1 234,50 €", 1234.5), ("1'234,50", 1234.5), ("0,5", 0.5), ("€ 1.234,56", 1234.56)):
+        assert comma_number(text) is not None and comma_number(text).value == value, (text, comma_number(text))
+    for texts, read in ((("4,02", "3,9", "12,41"), True), (("2,50", "11,25", "7,40", "3,35", "24,50"), True), (("7,50", "12,25", "582.415", "3,10"), True), (("Preise", "4,02", "3,9", "12,41", "Stand Mai"), True),
+                        (("4,02", "1,234", "3,9", "12,41"), True), (("4,02", "3,9"), False), (("1,2", "3,4", "5,6"), False), (("1,234", "2,500", "9,750"), False), (("4,02", "Elm", "Oak", "3,9", "Fir", "12,41"), False),
+                        (("4,02", "1,234", "2,500", "3,750", "9,125", "3,9", "12,41"), False)):
+        assert decimals_after_comma(texts) is read, texts
+
+
+def test_an_amount_with_letters_before_it_is_a_number_where_the_loading_says_what_they_are():
+    """An invoice list writes "Rs. 1,23,456" or "CHF 1'200.00": such a column was text, and nothing could add, rank or
+    compare it (made-up sheets, 2026-12-26). The letters before a number are given beside it as those after one are, and
+    what they are the loading's reading says: a unit, or a power of ten, makes the column one of numbers, and a sheet
+    laid out anew holds the number itself. Contrastive: "Room 12", "Week 3" and "May 5" write a number behind letters too,
+    and with nothing read of these the column is one of names. Negative: letters that touch a plain whole number are a
+    code's ("C4101", "BU1032", "A-1200") and none are given; two currencies stand on no one scale, and a column mostly of
+    words holds no amounts."""
+    from engine.sheet.arranged import BY_COLUMN
+    from engine.sheet.values import lettered_number, prefixed_number, suffixed_number, unsettled_suffixes
+    for text, read in (("USD 1,234.50", (1234.5, "USD")), ("Rs. 1,23,456", (123456.0, "Rs.")), ("Rs.500", (500.0, "Rs.")), ("kr 40", (40.0, "kr")), ("(CHF 1'200.00)", (-1200.0, "CHF")), ("CHF1'200.00", (1200.0, "CHF")),
+                       ("-USD 5.50", (-5.5, "USD")), ("USD -5.50", (-5.5, "USD")), ("EUR 1 234.50", (1234.5, "EUR")), ("Room 12", (12.0, "Room")), ("Week 3", (3.0, "Week"))):
+        assert prefixed_number(text) == (*read, True) == lettered_number(text) and suffixed_number(text) is None, (text, prefixed_number(text))
+    for text in ("C4101", "BU1032", "A-1200", "FY24", "12 kr", "1,234.50", "Elm", "Rs.", "Net thirty 30", "USD 12,5", "(CHF 40"):
+        assert prefixed_number(text) is None, (text, prefixed_number(text))
+    assert lettered_number("€110.5M") == suffixed_number("€110.5M") == (110.5, "M", True)
+
+    def column(cells, says=None):
+        book = workbook_from_json({"name": "book", "tabs": [{"name": "Tab", "rows": [["Item", "Fee", "Kept"], *([f"Item {chr(65 + at)}", cell, 7 * at + 3] for at, cell in enumerate(cells))]}]})
+        model = compile_workbook(book, suffixes={"Tab": {2: says}} if says else None)
+        table = model.tabs[0].tables[0]
+        return table.columns[1].kind, table.columns[1].unit, _cells(table, "Fee")[0], arranged(model, book, compile_workbook)
+    for cells, letters, power, unit, numbers in ((["Rs. 1,23,456", "Rs. 45,000", "Rs. 7,500", "Rs. 12,34,567"], "Rs.", 0, "rs", [123456.0, 45000.0, 7500.0, 1234567.0]), (["CHF 1'200.00", "CHF 850.00", "CHF 12'400.50", "90"], "CHF", 0, "chf", [1200.0, 850.0, 12400.5, 90.0]),
+                                                 (["K 1.5", "K 12", "K 0.8", "K 2"], "K", 3, "", [1500.0, 12000.0, 800.0, 2000.0])):
+        assert unsettled_suffixes(cells) == {letters: [cell for cell in cells if cell != "90"]} and column(cells)[0] == V_TEXT, (cells, unsettled_suffixes(cells), column(cells)[:3])
+        kind, held, read, laid = column(cells, {letters: power})
+        assert (kind, held, read) == (V_NUMBER, unit, numbers), (cells, kind, held, read)
+        assert laid[BY_COLUMN][0].tabs[0].rows[1] == ["Fee", *(cell if cell == "90" else number for cell, number in zip(cells, numbers))], laid[BY_COLUMN][0].tabs[0].rows
+    for cells in (["Room 12", "Room 14", "Room 3", "Room 21"], ["Week 3", "Week 4", "Week 5", "Week 6"], ["May 5", "May 6", "May 7", "May 12"], ["C4101", "C4102", "C4103", "C4110"], ["BU1032", "BU1111", "BU2075", "BU1040"], ["A-1200", "A-1300", "A-1400", "A-1450"]):
+        assert column(cells)[:3] == (V_TEXT, "", cells), (cells, column(cells)[:3])
+    for cells, says in ((["USD 12.50", "EUR 9.00", "USD 8.75", "EUR 4.10"], {"USD": 0, "EUR": 0}), (["USD 12.50", "free", "USD 8.75", "sold", "lent"], {"USD": 0})):
+        assert column(cells, says)[:3] == (V_TEXT, "", cells), (cells, column(cells, says)[:3])
+
+
+def test_a_cell_shows_which_marks_its_sheet_writes_numbers_with():
+    """"Which items cost more than 7,50?" is asked of a sheet that writes "2,50", and its number is read by the marks the
+    sheet's own cells show (2026-12-26): a comma before the decimals, a dot or a space between the thousands, each only
+    where the cell read so is the number the engine holds. Contrastive: "1.200" read as 1.2 shows no such dot, and marks
+    that can be read one way whatever the sheet are none ("1,234.5", "1'234'567", "1,23,456"). Negative: a whole number
+    shows nothing, nor does a text whose figure is not the number read of it."""
+    from engine.sheet.values import number_marks_of
+    for text, number, marks in (("2,50", 2.5, {","}), ("-2,50", -2.5, {","}), ("12,5%", 0.125, {","}), ("2,10 kg", 2.1, {","}), ("1.234,56", 1234.56, {",", "."}), ("1.200", 1200.0, {"."}), ("1.234.567", 1234567.0, {"."}), ("18 520", 18520.0, {" "}),
+                                ("18\N{NO-BREAK SPACE}520", 18520.0, {" "}), ("1\N{NARROW NO-BREAK SPACE}234,50 €", 1234.5, {" ", ","}),
+                                ("1.200", 1.2, set()), ("1,234", 1234.0, set()), ("1,234.5", 1234.5, set()), ("1'234'567", 1234567.0, set()), ("1,23,456", 123456.0, set()), ("45", 45.0, set()), ("2,50", 250.5, set()), ("3-4", 3.0, set())):
+        assert number_marks_of(text, number) == marks, (text, number, number_marks_of(text, number))
+
+
+def test_a_sheet_that_writes_its_decimals_after_a_comma_sets_its_thousands_apart_by_dots():
+    """Quantities written "1.200", "900" and "2.000" beside prices written "2,50" were read as 1.2, 900 and 2, and added up
+    to 908.2 for 4,105 (a made-up price list, 2026-12-25). By itself "1.200" is 1.2, and where the quantities' own column
+    says nothing else, three cells or more of the sheet's other columns that can be read no other way tell: prices, all
+    below ten too ("2,50", "8,75", "6,20"). A column's own cells come first: cities of a million ("1.084.831" beside
+    "331.885"), and villages where every number from a thousand on has a dot and none below it has one ("1.200", "950",
+    "12.800"), of which 950 was the largest beside 12.8 (the review of 2026-12-26). Contrastive: a column that writes
+    decimals after a point ("0.875", "1.38") does so whatever the next column writes, places "3,1" or prices "2,50": a
+    mass of 0.875 was 875, very likely correct. Negative: pairs in order ("1,2", "3,4") and two prices alone say nothing,
+    nor do the numbers two players wore ("41,7", "35,12"), beside which an ERA of "3.125" was 3,125, and neither do an
+    outline's "1.1" and an address of four numbers."""
+    from engine.sheet.values import dotted_columns, pairs_in_order, thousands_dotted
+    def read(rows, name):
+        return _cells(_tab(rows).tables[0], name)[0]
+    names, counts = ["Schrauben", "Muttern", "Dübel", "Haken"], ["1.200", "900", "2.000", "5"]
+    def stock(*prices):
+        return [["Artikel", "Menge", "Preis"], *([name, count, price] for name, count, price in zip(names, counts, prices))]
+    sold = stock("2,50", "8,75", "6,20", "12,40")
+    assert read(sold, "Menge") == [1200.0, 900.0, 2000.0, 5.0] and read(sold, "Preis") == [2.5, 8.75, 6.2, 12.4], (read(sold, "Menge"), read(sold, "Preis"))
+    low = stock("2,50", "8,75", "6,20", "3,10")
+    assert read(low, "Menge") == [1200.0, 900.0, 2000.0, 5.0] and read(low, "Preis") == [2.5, 8.75, 6.2, 3.1], "prices below ten are no pairs"
+    cities = [["Stadt", "Einwohner"], ["Köln", "1.084.831"], ["Essen", "582.415"], ["Bonn", "331.885"], ["Berlin", "3.677.472"], ["Hamburg", "1.892.122"]]
+    assert read(cities, "Einwohner") == [1084831.0, 582415.0, 331885.0, 3677472.0, 1892122.0], read(cities, "Einwohner")
+    villages = [["Pueblo", "Habitantes", "Altura"], ["Alba", "1.200", 1.1], ["Brea", "950", 1.2], ["Cova", "12.800", 1.3], ["Dora", "2.340", 1.4], ["Ella", "780", 1.5]]
+    assert read(villages, "Habitantes") == [1200.0, 950.0, 12800.0, 2340.0, 780.0] and read(villages, "Altura") == [1.1, 1.2, 1.3, 1.4, 1.5], read(villages, "Habitantes")
+    for why, prices in (("a point before the decimals", ("1.38", "8.75", "6.20", "12.40")), ("pairs in order", ("1,2", "3,4", "5,6", "7,8")), ("two prices", ("2,50", "8,75", "", ""))):
+        assert read(stock(*prices), "Menge") == [1.2, 900.0, 2.0, 5.0], (why, read(stock(*prices), "Menge"))
+    for beside in (("3,1", "7,2", "1,4", "9,3"), ("2,50", "8,75", "6,20", "12,40")):
+        samples = [["Sample", "Position", "Mass"], *([name, place, mass] for name, place, mass in zip("abcd", beside, ("1.250", "0.875", "2.340", "12.285")))]
+        assert read(samples, "Mass") == [1.25, 0.875, 2.34, 12.285], (beside, read(samples, "Mass"))
+    for text, dotted in (("1.200", True), ("1.234.567", True), ("1.234,56", True), ("1.38", False), ("12.3456", False), ("2,50", False), ("1.200.5", False)):
+        assert thousands_dotted(text) is dotted, text
+    prices = ["2,50", "8,75", "6,20"]
+    for columns, dotted in (({1: ["1.200"], 2: prices}, {1}), ({1: prices}, set()), ({1: ["1.200", "2.500", "3.750"]}, set()), ({1: ["1.234.567"]}, {1}), ({1: ["1.234,56"]}, {1}),
+                            ({1: ["1.200 kg", "950 kg", "12.800 kg", "3.100 kg"]}, {1}), ({1: ["1.200", "95", "3.100", "4.200", "7"]}, set()), ({1: ["1.1", "1.2", "1.10"], 2: prices}, set()),
+                            ({1: ["0.875", "1.250"], 2: prices}, set()), ({1: ["10.0.0.1", "10.0.0.255"], 2: prices}, set()),
+                            ({1: ["3.125", "2.750"], 2: ["41,7", "22,5", "35,12", "8,3"]}, set()), ({1: ["3.125", "2.750"], 2: ["12,5", "3,1", "8,4"]}, {1}), ({1: ["3.125", "2.750"], 2: ["12,5", "0,25", "8,4"]}, {1})):
+        assert dotted_columns(columns) == dotted, (columns, dotted_columns(columns))
+    for texts, pairs in ((("1,2", "3,4"), True), (("1,2", "3,4", "9,10"), True), (("2,50", "8,75", "6,20"), False), (("4,02", "3,9"), False), (("7,4", "1,2"), False), ((), False)):
+        assert pairs_in_order(texts) is pairs, texts
+
+
+def test_dots_are_read_column_by_column_over_every_table_of_a_tab():
+    """What its dots do was read once for a whole tab: beside prices "3,10" a weight of "0.875" was 875, the heaviest of its
+    list, and a length "2.5" in the table beside it made a stock of "1.200" 1.2, the smallest (made-up lists, 2026-12-26).
+    Each column is read by its own cells, and one that says neither, as "1.200", "900", "2.000", "5" do, by the others of
+    its tab, whichever table they stand in: under it in the same column, or beside it. The upload's reader, which gives a
+    plain number as one before the compiler sees it, reads them the same way. Contrastive: a weight "1.250" beside "0.875"
+    and a length "4.125" beside "2.5" keep their decimals among prices with commas. Negative: beside prices written with
+    points, or two prices alone, or with no other table, the stock is 1.2 as it was."""
+    from engine.tables import table_grid
+
+    def read(rows):
+        """{a column of figures: its values}, over every table of the tab, given whole and as an upload's CSV."""
+        uploaded = table_grid("Lager", "\n".join(",".join(f'"{cell or ""}"' for cell in row) for row in rows))
+        [whole, sent] = [{column.name: _cells(table, column.name)[0] for table in compile_workbook(workbook_from_json({"name": "book", "tabs": [tab]})).tabs[0].tables for column in table.columns if column.kind == V_NUMBER}
+                         for tab in ({"name": "Lager", "rows": rows}, uploaded)]
+        assert whole == sent, (whole, sent)
+        return whole
+    items = ("Schrauben", "Muttern", "Dübel", "Haken")
+    def listed(name, header, cells):
+        return [[name, header], *([item, cell] for item, cell in zip(items, cells))]
+    def beside(*tables):
+        return [[cell for at, table in enumerate(tables) for cell in ([None] * (at > 0) + table[line])] for line in range(5)]
+    stock, prices, lengths = listed("Artikel", "Menge", ("1.200", "900", "2.000", "5")), listed("Ware", "Preis", ("2,50", "8,75", "6,20", "12,40")), listed("Teil", "Länge", ("4.125", "2.5", "3.25", "6.375"))
+    held = {"Menge": [1200.0, 900.0, 2000.0, 5.0], "Preis": [2.5, 8.75, 6.2, 12.4], "Länge": [4.125, 2.5, 3.25, 6.375]}
+    one = [["Teil", "Menge", "Länge", "Preis"], *([row[0], row[1], length[1], price[1]] for row, length, price in zip(stock[1:], lengths[1:], prices[1:]))]
+    assert read(one) == held, read(one)
+    assert read(beside(stock, lengths, prices)) == held, read(beside(stock, lengths, prices))
+    under = [*beside(stock, lengths), [None] * 5, [None] * 5, *([*row, None, None, None] for row in prices)]
+    assert read(under) == held, read(under)
+    weights = [["Teil", "Gewicht", "Preis"], *([item, weight, price] for item, weight, (_name, price) in zip(items, ("1.250", "0.875", "2.340", "12.285"), prices[1:]))]
+    assert read(weights) == {"Gewicht": [1.25, 0.875, 2.34, 12.285], "Preis": held["Preis"]}, read(weights)
+    plain = [1.2, 900.0, 2.0, 5.0]
+    for why, rows in (("prices with points", beside(stock, listed("Ware", "Preis", ("2.50", "8.75", "6.20", "12.40")))), ("two prices", beside(stock, listed("Ware", "Preis", ("2,50", "8,75", None, None)))), ("no other table", stock)):
+        assert read(rows)["Menge"] == plain, (why, read(rows))
+
+
+def test_a_fraction_written_as_one_sign_is_part_of_its_number():
+    """A baseball table's games behind write "32.0" and "36½": the halves were strays, so the furthest behind was 33
+    (WikiTableQuestions csv/204-csv/319.csv, 2026-12-25). A half, a quarter or a third written as one sign adds to the
+    whole number before it, or stands alone. Contrastive: in a height ("5-8½") and before a word ("1½ miles") it is no
+    column's number; "1/2" is three marks that write a date or a score as often."""
+    from engine.program.semantics import cell_text
+    from engine.sheet.values import marked_number
+    for text, value in (("6½", 6.5), ("½", 0.5), ("2 ¾", 2.75), ("-1¼", -1.25), ("36½*", 36.5)):
+        assert marked_number(text) is not None and marked_number(text).value == value, (text, marked_number(text))
+    for text in ("5-8½", "1½ miles", "Elm ½", "1/2"):
+        assert marked_number(text) is None, (text, marked_number(text))
+    table = _tab([["Club", "Behind", "Height"], ["Elm", 33.0, "5-8½"], ["Oak", "36½", "6-0"], ["Fir", "—", "5-11"], ["Ash", 12.0, "6-1"], ["Yew", "½", "5-9½"]]).tables[0]
+    assert table.columns[1].kind == V_NUMBER and [line.cells[1].value for line in table.lines if line.cells[1].kind == V_NUMBER] == [33.0, 36.5, 12.0, 0.5] and cell_text(table.lines[1].cells[1]) == "36½"
+    assert table.columns[2].kind == V_TEXT
+
+
+def test_a_column_of_magnitudes_reads_each_number_in_full():
+    """A column of players' values writes "€110.5M" and "€565K": it was text, so no dearest and no total could be asked of
+    it, and where most cells wrote one kind the others were left out of both (2026-12-25; the rows are made up, no open
+    set holds such a column). What the letters say is read at the workbook's loading: magnitudes are put on the numbers,
+    each cell still shows what the sheet wrote, and letters that are one unit leave their numbers as they stand.
+    Contrastive: letters nothing was read of, two units, and a unit beside a magnitude stand on no one scale, and a
+    column mostly of words holds no figures: each stays as it was."""
+    from engine.program.semantics import cell_text
+    from engine.sheet.arranged import BY_ITEM, arranged
+    from engine.sheet.values import suffixed_number, unsettled_suffixes
+    for text, read in (("€110.5M", (110.5, "M", True)), ("565K", (565.0, "K", True)), ("$1.2 billion", (1.2, "billion", False)), ("565 Mio. €", (565.0, "Mio.", False)), ("-2.4m", (-2.4, "m", True))):
+        assert suffixed_number(text) == read, (text, suffixed_number(text))
+    for text in ("18th", "27thq", "3ª", "M5", "10 Elm St", "2-3M", "565", "Elm"):
+        assert suffixed_number(text) is None, (text, suffixed_number(text))
+    values = ["€110.5M", "€565K", "€2M", "€0", "€900K", "€1.1M"]
+    assert unsettled_suffixes(values + ["-", "€2M"]) == {"M": ["€110.5M", "€2M", "€1.1M"], "K": ["€565K", "€900K"]}
+    assert unsettled_suffixes(["2.4m", "3m", "1.1m"]) == {"m": ["2.4m", "3m", "1.1m"]}
+    assert unsettled_suffixes(["1 week", "3 days", "2 days"]) == {"days": ["3 days", "2 days"], "week": ["1 week"]}
+    # one word apart after every number may be a magnitude too ("$1.2 million", 2026-12-26): what it is is asked of every column
+    assert unsettled_suffixes(["1,370 tons", "20 tons", "3 tons"]) == {"tons": ["1,370 tons", "20 tons", "3 tons"]}
+    assert unsettled_suffixes(["$1.2 million", "$3 million", "$500 million"]) == {"million": ["$1.2 million", "$3 million", "$500 million"]}
+    for texts in (["1st", "2nd", "3rd", "4th"], ["1a", "2b", "3c", "4d", "5e", "6f", "7g"], ["Elm", "Oak", "Fir", "Yew", "2M", "3M", "4M"], ["2M", "3M"], [12.0, 3.0]):
+        assert unsettled_suffixes(map(str, texts)) == {}, (texts, unsettled_suffixes(map(str, texts)))
+
+    def column(cells, says=None):
+        book = workbook_from_json({"name": "book", "tabs": [{"name": "Tab", "rows": [["Player", "Value"], *([f"p{at}", cell] for at, cell in enumerate(cells))]}]})
+        table = compile_workbook(book, suffixes={"Tab": {2: says}} if says else None).tabs[0].tables[0]
+        return table.columns[1], [line.cells[1].value for line in table.lines], [cell_text(line.cells[1]) for line in table.lines], [c.name for c in table.columns[2:]]
+    read, numbers, shown, parts = column(values, {"M": 6, "K": 3})
+    assert (read.kind, read.unit, parts) == (V_NUMBER, "", []) and numbers == [110_500_000.0, 565_000.0, 2_000_000.0, 0.0, 900_000.0, 1_100_000.0], (read, numbers, parts)
+    assert shown[:3] == values[:3], shown
+    fewer = ["850", "12.4K", "9.8K", "730", "640", "2.1M"]
+    assert column(fewer, {"K": 3, "M": 6})[1] == [850.0, 12_400.0, 9_800.0, 730.0, 640.0, 2_100_000.0]
+    metres, numbers, _shown, parts = column(["2.4m", "3m", "1.1m"], {"m": 0})
+    assert (metres.kind, metres.unit, numbers, parts) == (V_NUMBER, "m", [2.4, 3.0, 1.1], []), (metres, numbers, parts)
+    assert column(["3days", "1day", "7days", "1day"], {"days": 0, "day": 0})[1] == [3.0, 1.0, 7.0, 1.0]
+    millions, numbers, shown, parts = column(["$1.2 million", "$3 million", "$0.5 million"], {"million": 6})
+    assert (millions.kind, numbers, shown[0], parts) == (V_NUMBER, [1_200_000.0, 3_000_000.0, 500_000.0], "$1.2 million", []), (millions, numbers, shown, parts)
+    tons, numbers, _shown, parts = column(["1,370 tons", "20 tons", "1 ton"], {"tons": 0, "ton": 0})      # a unit, in a word's forms: read as without the question
+    assert (tons.kind, tons.unit, numbers, parts) == (V_NUMBER, "tons", [1370.0, 20.0, 1.0], []), (tons, numbers, parts)
+    assert column(values)[0].kind == V_TEXT and column(["1R", "2R", "1R"], None)[0].kind == V_TEXT
+    # the sheet laid out by its items is compiled by its cells alone: a number read so stands there in full, "20 tons" as written
+    book = workbook_from_json({"name": "book", "tabs": [{"name": "Sold", "rows": [["Players", "Fee", "Load"], ["Ann, Bo", "€1.1M", "20 tons"], ["Bo", "€900K", "35 tons"], ["Cy, Ann", "€2M", "4 tons"], ["Di", "€3M", "9 tons"], ["Ann, Di", "€5K", "7 tons"]]}]})
+    laid = arranged(compile_workbook(book, suffixes={"Sold": {2: {"M": 6, "K": 3}}}), book, compile_workbook)[BY_ITEM][0].tabs[0].rows
+    assert laid[1] == ["Ann", 1_100_000.0, "20 tons"] and laid[3] == ["Bo", 900_000.0, "35 tons"], laid
+    for cells, says in ((["5 km", "800 m", "3 km", "2 km"], {"km": 0, "m": 0}), (["5m", "800K", "3m", "2K"], {"m": 0, "K": 3}), (["2M", "free", "3M", "sold", "lent"], {"M": 6})):
+        assert column(cells, says)[1:] == column(cells)[1:], (cells, column(cells, says), column(cells))
+
+
+def _places(cells: list, header: str = "Held") -> dict:
+    """{part column: its cells' values, None where a cell holds none} of one column of cells beside a key."""
+    table = _tab([["Key", header]] + [[f"k{at} {'abcdefgh'[at % 8]}", cell] for at, cell in enumerate(cells)]).tables[0]
+    return {column.name: [line.cells[column.position].value if column.position in line.cells else None for line in table.lines]
+            for column in table.columns if column.col < 0 and column.kind == V_NUMBER}
+
+
+def test_a_cells_figures_are_columns_named_by_the_words_beside_them():
+    """"What's the average length, in km, of the streams that join from the right bank?" was served 93.0, from the
+    streams' coordinates: "3 miles (4.8 km)" is three tenths digits at the most and gave no column (WikiTableQuestions
+    csv/203-csv/41.csv, 2026-12-25). Each figure a column's cells write beside the same word is a column that goes by the
+    word, whatever share of the cell its digits are; the forms of one word ("1 mile") are one unit, and the column itself is
+    the figures of the one every cell leads with; a cell that holds none has none, and a longer text a cell or two add
+    names nothing."""
+    streams = ["3 miles (4.8 km)", "1 mile (1.6 km)", "5 miles (8.0 km)", "N/A", "2.8 miles (4.5 km)"]
+    assert _places(streams, "Length") == {"Length km": [4.8, 1.6, 8.0, None, 4.5]}
+    length = _tab([["Key", "Length"], *([f"k{at} {'abcde'[at]}", cell] for at, cell in enumerate(streams))]).tables[0]
+    assert (length.columns[1].kind, length.columns[1].unit) == (V_NUMBER, "miles") and [line.cells[1].value for line in length.lines if line.cells[1].kind == V_NUMBER] == [3.0, 1.0, 5.0, 2.8], length.columns[1]
+    assert _places(["68 years, 3 days", "62 years, 126 days", "1 year, 1 day", "9 years"], "Reigned") == {
+        "Reigned years": [68.0, 62.0, 1.0, 9.0], "Reigned days": [3.0, 126.0, 1.0, None]}
+    # where two texts share a head, the common place still makes a column, and a cell with both words has both
+    assert _places(["8 episodes", "8 episodes; 16 episodes total", "6 episodes", "4 episodes; 20 episodes total", "8 episodes", "10 episodes; 30 episodes total"], "Notes") == {
+        "Notes episodes": [8.0, 8.0, 6.0, 4.0, 8.0, 10.0], "Notes episodes total": [None, 16.0, None, 20.0, None, 30.0]}
+    assert _places(["Season 4, Episode 12", "Season 4, Episode 13", "Season 5, Episode 1"], "Part") == {"Part Season": [4.0, 4.0, 5.0], "Part Episode": [12.0, 13.0, 1.0]}
+    assert _places(["229,568 (40.5%)", "101,200 (17.9%)", "88,001 (15.5%)"], "Votes") == {"Votes %": [0.405, 0.179, 0.155]}      # the votes themselves are the column's numbers
+    # the figure a cell opens with, set apart by one mark, and what a bracket holds beside a figure
+    assert _places(["1843 (completed)", "1847 (completed), 1922 (rebuilt)", "1690 (battle)", "1874 (city incorporated)"], "Date(s)")["Date(s) #1"] == [1843.0, 1847.0, 1690.0, 1874.0]
+    assert _places(["3,570 (7,725)", "4,743\n(6,197)", "5,010 (6,480)", "2,100"], "Size") == {"Size #2": [7725.0, 6197.0, 6480.0, None]}
+    assert _places(["4 - 3", "9 - 4", "2 - 1 (10)", "1 - 0 (12)", "5 - 4 (11)", "8 - 2"], "Score") == {
+        "Score #1": [4.0, 9.0, 2.0, 1.0, 5.0, 8.0], "Score #2": [3.0, 4.0, 1.0, 0.0, 4.0, 2.0], "Score #3": [None, None, 10.0, 12.0, 11.0, None]}
+    # contrastive: a house number, a code, a name that holds a figure and prose are no figures in a place
+    for cells in (["10 Main St", "22 Oak Ave", "7 Elm Rd", "15 Pine Ct"], ["#21 Elm", "#14 Oak", "#7 Fir"], ["Apollo 13", "Apollo 14", "Apollo 15"], ["2014 World Cup", "2010 World Cup", "2006 World Cup"],
+                  ["Moved to a hall of 300 seats in 1954 and closed again within the year for want of an audience to fill it, as the town had hoped",
+                   "Opened with 200 seats in 1921, rebuilt after the fire with fewer than it had before and never as well attended as the first",
+                   "Seated 150 in 1930 when the company moved in, and somewhat more after the balcony was added the following spring"]):
+        assert _places(cells) == {}, (cells, _places(cells))
+    # a table that prints every month in two units says so once: its brackets are no columns
+    months = [["Month", "Jan", "Feb", "Mar", "Apr"], ["High", "38 (100)", "40 (104)", "43 (109)", "48 (118)"], ["Mean", "21 (70)", "22 (72)", "25 (77)", "30 (86)"], ["Low", "7 (45)", "8 (46)", "11 (52)", "15 (59)"]]
+    assert [column.name for column in _tab(months).tables[0].columns] == ["Month", "Jan", "Feb", "Mar", "Apr"]
+    # negative: plain numbers and plain names
+    assert _places([4, 5, 6]) == {} and _places(["Elm", "Oak", "Fir"]) == {}
+
+
+def test_a_figure_a_bracket_sets_beside_a_name_is_a_column():
+    """"How many saves did he pick up?" of "Lane (4)" and "6-7" of a pitcher's "Moore (6-7)" had no column: only a cell a
+    figure opens gave one (WikiTableQuestions csv/203-csv/336.csv, 2026-12-25). A figure its bracket sets apart from the
+    name beside it is a place too, and a lone dash is no cell without one. Contrastive: a bracket of words, or of words and
+    a figure, sets none apart."""
+    assert _places(["Ann Lee (18)", "Bo Day (3)", "Cy Fox (1)", "Ann Lee (19)"], "Winner") == {"Winner #1": [18.0, 3.0, 1.0, 19.0]}
+    assert _places(["Lee (6-7)", "Day (4–3)", "—", "Fox (1-2)", "—", "—"], "Win") == {"Win #1": [6.0, 4.0, None, 1.0, None, None], "Win #2": [7.0, 3.0, None, 2.0, None, None]}
+    assert _places(["Elm (IN)", "Oak (IL)", "Fir (IN)"]) == {} and _places(["Hall (est. 1954)", "Barn (est. 1921)", "Mill (est. 1888)"]) == {}
+
+
+def test_a_figure_behind_a_bracket_or_under_a_name_is_a_column():
+    """A meeting's winners written "Ann Lee (USA) 11.03" had neither a mark nor a land to ask for: "how much faster was
+    she in Rome than in Oslo" and "name all the Kenyan winners" had no column (WikiTableQuestions csv/204-csv/766.csv,
+    2026-12-25). A figure that a bracket's end or a line break parts from the cell's last word is set apart from the name
+    as one in the bracket is, and the bracket before it holds a fact in words as one the cell ends in does. A winner whose
+    figure is a time has none, and takes none from the others. Contrastive: a number a name ends in is of the name."""
+    winners = ["Ann Lee (USA) 11.03", "Bo Day (FRA) 11.10", "Ann Lee (USA) 10.98", "Di Orr (FRA) 11.21"]
+    assert _places(winners, "Winner") == {"Winner #1": [11.03, 11.1, 10.98, 11.21]}
+    assert _places([*winners, "Uma Roe (USA) 8:33.95"], "Winner") == {"Winner #1": [11.03, 11.1, 10.98, 11.21, None]}
+    assert _places(["Ann Lee (R) 2017", "Bo Day (D) 2013", "Cy Fox (I) 2015", "Di Orr (R) 2013"], "Senator") == {"Senator #1": [2017.0, 2013.0, 2015.0, 2013.0]}
+    assert _places(["Rome\n11.03", "Oslo\n11.10", "Rome\n10.98", "Oslo\n11.21"], "Best") == {"Best #1": [11.03, 11.1, 10.98, 11.21]}
+    table = _tab([["Case", "Winner"], *([f"c{at}", cell] for at, cell in enumerate([*winners, "Uma Roe (USA) 8:33.95"]))]).tables[0]
+    lands = next(column for column in table.columns if column.name == "Winner (#)")
+    assert [line.cells[lands.position].raw for line in table.lines] == ["USA", "FRA", "USA", "FRA", "USA"]
+    assert _places(["Apollo 13", "Apollo 14", "Gemini 8", "Gemini 9"], "Flight") == {}
+
+
+def test_a_figures_word_is_its_own():
+    """"2003 Q2" was read as the figure 2003 in the unit "Q2", as "27 km2" is 27 in "km2", so a table of quarters lost its
+    quarter; a file's hash and a part's code gave units of their letters, and "$25,000 to $50,000" the unit "to" (dev
+    sheets, 2026-12-25). Letters a column writes with several numbers have a figure after them, letters inside a code are no
+    unit, a word before another figure says what neither counts, and one that touches its figure is its unit."""
+    assert _places(["2003 Q1", "2003 Q2", "2004 Q3", "2004 Q4"], "Quarter") == {"Quarter #1": [2003.0, 2003.0, 2004.0, 2004.0], "Quarter #2": [1.0, 2.0, 3.0, 4.0]}
+    assert _places(["27.6 km2 (10 sq mi)", "14 km2 (5.4 sq mi)", "3 km2 (1.2 sq mi)"], "Area") == {"Area km2": [27.6, 14.0, 3.0], "Area sq mi": [10.0, 5.4, 1.2]}
+    assert _places(["$25,000 to $50,000", "$50,000 to $75,000", "$75,000 to $100,000"], "Income") == {"Income #1": [25000.0, 50000.0, 75000.0], "Income #2": [50000.0, 75000.0, 100000.0]}
+    assert _places(["Toledo 4p.", "Leon 5p.", "Ibiza 3p.", "Altea 5p."], "Car") == {"Car p": [4.0, 5.0, 3.0, 5.0]}
+    # words a cell or two add beside the one every cell writes name nothing
+    assert _places(["Toledo 1.5 TDCi 100cv", *(f"Leon {90 + at}cv" for at in range(11))], "Car") == {"Car cv": [100.0, *(90.0 + at for at in range(11))]}
+    # contrastive: the letters of a hash or a code are no unit
+    assert not any(name.split()[-1].isalpha() for name in _places(["9881bc3a", "52d1f07c", "1f3a9b0d", "77aa01c2"], "File"))
+    assert _places(["5C-DRV", "6C-DRV", "7D-DRV", "5D-DRV"], "Part") == {}
+
+
+def test_digits_written_in_groups_hold_no_figures_of_their_own() -> None:
+    """"What is Omar's phone number" had "Phone #1", "Phone #2" and "Phone #3" to answer by, 20, 5550 and 101 of "020 5550
+    0101", and "who is older than Dan" was read of the third (a made-up club list, 2026-12-26). Digits in groups that say no
+    amounts, as a telephone number's and a serial number's, are one name: a group in one cell of twenty or more begins with
+    a zero, or every cell writes groups of the same lengths, seven digits and more, with spaces, hyphens and brackets alone
+    between them. Contrastive: a score "3–2", the votes for and against "1204-987", the years "1990-1994", "12.9 (55.2)",
+    medals "10 12 14" and a board "1200 x 600 x 150" are figures, each in its place, beside a telephone number too.
+    Negative: one score of forty written "099-120" says nothing of the others."""
+    for cells in (["020 5550 0101", "020 5550 0142", "020 5550 0187", "020 5550 0116"], ["(555) 234-5678", "(555) 867-5309", "(415) 555-1134", "(212) 555-2177"], ["555-2345", "867-5309", "555-1340", "555-1770"],
+                  ["+1 555 234 5678", "+44 20 5550 0101", "+1 212 555 0177", "+33 6 12 34 56 78"], ["Tel. 020 5550 0101", "Tel. 020 5550 0142", "Tel. 020 5550 0187", "Tel. 020 5550 0116"],
+                  ["1204 5561 9320", "1204 5561 9870", "1204 5562 1100", "1204 5562 1020"], ["123-45-6789", "219-19-9999", "457-55-5462", "278-15-1120"], ["12-34-56", "20-11-81", "40-02-14", "60-16-13"]):
+        assert _places(cells, "Contact") == {}, (cells, _places(cells, "Contact"))
+    club = _tab([["Name", "Phone", "Best", "Age"], ["Ann", "020 5550 0101", "21-18", 41], ["Bo", "020 5550 0142", "21-19", 38], ["Cy", "020 5550 0187", "30-28", 52], ["Omar", "020 5550 0116", "21-9", 29]]).tables[0]
+    assert [column.name for column in club.columns] == ["Name", "Phone", "Best", "Age", "Best #1", "Best #2"], [column.name for column in club.columns]
+    for cells, parts in ((["3–2", "1–0", "4–3", "2–2"], [[3.0, 1.0, 4.0, 2.0], [2.0, 0.0, 3.0, 2.0]]), (["1204-987", "998-1002", "1130-871", "640-1355"], [[1204.0, 998.0, 1130.0, 640.0], [987.0, 1002.0, 871.0, 1355.0]]),
+                         (["1990-1994", "1995-1998", "1999-2003", "2004-2010"], [[1990.0, 1995.0, 1999.0, 2004.0], [1994.0, 1998.0, 2003.0, 2010.0]]),
+                         (["10 12 14", "18 13 15", "24 14 19", "11 10 12"], [[10.0, 18.0, 24.0, 11.0], [12.0, 13.0, 14.0, 10.0], [14.0, 15.0, 19.0, 12.0]]),
+                         (["1200 x 600 x 150", "1800 x 900 x 200", "2400 x 600 x 150", "1200 x 900 x 100"], [[1200.0, 1800.0, 2400.0, 1200.0], [600.0, 900.0, 600.0, 900.0], [150.0, 200.0, 150.0, 100.0]])):
+        assert _places(cells, "Result") == {f"Result #{at}": values for at, values in enumerate(parts, 1)}, (cells, _places(cells, "Result"))
+    assert _places(["12.9 (55.2)", "14.1 (57.4)", "9.8 (49.6)", "11.0 (51.8)"], "High") == {"High #2": [55.2, 57.4, 49.6, 51.8]}      # the first figure is the column's own number
+    scores = _places([*(f"{101 + at}-{98 - at}" for at in range(39)), "099-120"], "Score")
+    assert {name: (values[0], values[-1]) for name, values in scores.items()} == {"Score #1": (101.0, 99.0), "Score #2": (98.0, 120.0)}, scores
+
+
+def _column(cells, header="Officers", **more):
+    """The compiled column of these cells, beside a key, and what each of its cells reads."""
+    model = compile_tab(tab_from_json({"name": "Sheet1", "rows": [["Case", header], *([f"c{at:02d}", cell] for at, cell in enumerate(cells))]}), **more)
+    column = next(column for column in model.tables[0].columns if column.name == header)
+    return column, [line.cells[column.position].raw if column.position in line.cells else None for line in model.tables[0].lines]
+
+
+def test_a_columns_cells_show_that_they_list_things_and_by_which_mark():
+    """"Who is named on the most investigations?" of officers written "Ann Lee, Bo Day" was the cell most lines hold: only
+    a list in brackets ("['a', 'b']") was one (the generated sweep, 2026-12-25). What a mark parts are things of their own
+    where they come back in other cells and change their place there, or stand in a cell of their own. Contrastive: a town
+    and its state, a surname and a first name and an address hold a mark between the parts of one thing, which keep their
+    places; "2008 / 2011" is two facts; "Centre-right" is one word."""
+    for mark, cells in {",": ["Ann Lee, Bo Day", "Bo Day", "Cy Fox, Ann Lee", "Di Orr", "Ann Lee, Cy Fox, Bo Day"],
+                        ";": ["Ann Lee; Bo Day", "Bo Day", "Cy Fox; Ann Lee", "Di Orr", "Ann Lee; Cy Fox; Bo Day"],
+                        "/": ["red/blue", "blue", "green/red", "white", "blue/green/red"],
+                        "&": ["Elm & Oak", "Oak", "Fir & Elm", "Ash", "Oak & Fir"],
+                        "-": ["MN-WI", "WI", "IA-MN", "OH", "WI-IA"]}.items():
+        assert _column(cells)[0].items == ListForm(mark), (mark, cells)
+    # a bracket that follows some items is none of their name, and one that always does is
+    assert _column(["Day, Lee (2)", "Lee", "Fox (3), Day", "Orr", "Day (2), Fox"])[0].items == ListForm(",", bare=True)
+    assert _column(["Elm (IN), Oak (IL)", "Oak (IL)", "Fir (IN), Elm (IN)", "Ash (OH)", "Oak (IL), Fir (IN)"])[0].items == ListForm(",")
+    assert split_items("Ann (Elm, Oak), Bo", ",") == ("Ann (Elm, Oak)", "Bo") and split_items("1,500 seats, a stage", ",") == ("1,500 seats", "a stage")
+    # the first of the numbers a list in brackets holds is no column, the first of a match's sets is
+    mentions = _tab([["Post", "Mentions"], *([f"p{at}", f"[{101 + at}, {202 + at}, {303 - at}]" if at % 2 else f"[{101 + at}]"] for at in range(6))]).tables[0]
+    assert mentions.columns[1].items == ListForm("'") and [column.name for column in mentions.columns] == ["Post", "Mentions"]
+    sets = _tab([["Match", "Score"], ["m1", "6–4, 6–3"], ["m2", "3–6, 6–4"], ["m3", "6–4, 7–5"], ["m4", "6–3, 6–4"], ["m5", "7–5, 6–3"]]).tables[0]
+    assert "Score #1" in [column.name for column in sets.columns], [column.name for column in sets.columns]
+    for cells in (["Elm, Ohio", "Oak, Ohio", "Fir, Iowa", "Ash, Iowa", "Elm, Iowa", "Yew, Ohio"], ["Day, Ann", "Lee, Bo", "Day, Cy", "Fox, Ann", "Orr, Di"],
+                  ["10 Main St, Elm", "12 Main St, Elm", "3 Mill Rd, Oak", "4 Mill Rd, Elm", "7 High St, Oak"], ["2008 / 2011", "2011 / 2014", "2008 / 2014", "2014 / 2008"],
+                  ["Centre-right", "Centre-left", "Far-right", "Centre", "Right-wing"], ["Hall\n(Elm)", "Barn\n(Elm)", "Mill\n(Oak)", "Hall\n(Oak)"]):
+        assert _column(cells)[0].items is None, cells
+
+
+def test_cells_that_each_hold_as_many_parts_may_write_one_thing_by_them():
+    """A column of exchange rates "EUR/USD", "USD/JPY", "JPY/EUR" was a list of currencies, each counted on its own, for its
+    parts come back and change their places (2026-12-25). Where every cell holds as many parts as the next, each
+    may write one thing by them, a pair, a flight "LAX-JFK", a surname and a first name "Smith, John": no list by the cells
+    alone, and one where the loading, asked what the parts say, reads it as one; codes joined by a hyphen are never asked
+    of. Contrastive: "MN" alone beside "MN-WI", and one cell of three names among pairs, show lists. Negative: a semicolon
+    and a line of the cell part no name or code, so two names in every cell are lists."""
+    pairs = ["EUR/USD", "USD/JPY", "EUR/JPY", "JPY/EUR", "USD/EUR"]
+    for cells, asked in ((pairs, "/"), (["Smith, John", "John, Smith", "Lee, Smith", "John, Lee", "Smith, Lee"], ","), (["LAX-JFK", "JFK-LAX", "SFO-LAX", "JFK-SFO", "LAX-SFO"], None)):
+        column, held = _column(cells)
+        assert column.items is None and held == cells and unsettled_mark(cells) == asked, (cells, column.items, unsettled_mark(cells))
+    column, _cells_held = _column(pairs)
+    assert _column(pairs, lists={column.col: "/"})[0].items == ListForm("/"), "read as one at the loading"
+    for cells, form in ((["MN-WI", "MN", "WI-IA", "IA-MN", "WI"], ListForm("-")), (["Ann Lee, Bo Day", "Bo Day, Cy Fox", "Cy Fox, Ann Lee", "Di Orr, Bo Day, Ann Lee"], ListForm(",")),
+                        (["Ann Lee; Bo Day", "Bo Day; Cy Fox", "Cy Fox; Ann Lee", "Di Orr; Bo Day", "Ann Lee; Di Orr"], ListForm(";")),
+                        (["Ann Lee\nBo Day", "Bo Day\nCy Fox", "Cy Fox\nAnn Lee", "Di Orr\nBo Day", "Ann Lee\nDi Orr"], ListForm(";", breaks=True))):
+        assert _column(cells)[0].items == form, (cells, _column(cells)[0].items)
+
+
+def test_the_word_before_the_last_item_is_no_part_of_it():
+    """"Who starred with Ann Lee?" answered "and Bo Day", and a cast of two written "Ann Lee and Bo Day" was one name
+    (WikiTableQuestions csv/202-csv/122.csv, 2026-12-25). The word or sign most of a column's longer lists open their last
+    piece with joins the items, in any language, and joins two alone too. Contrastive: a name that holds the word inside
+    an earlier piece keeps it; a word that opens other pieces as well is part of a name; lists without one have none.
+    "French, German and English" was French and the one language "German and English": the word stands inside the last piece
+    there, with a thing the other cells list on either side of it. Contrastive: "Bosnia and Herzegovina" and "rock and
+    roll", neither half of which any cell lists, are one name each."""
+    casts = ["Ann Lee, Bo Day, and Cy Fox", "Di Orr, Ann Lee, and Eve Ash", "Cy Fox, Di Orr, Bo Day, and Ann Lee", "Ann Lee and Bo Day", "Sun and Moon Band, Bo Day, and Eve Ash", "Eve Ash"]
+    form = _column(casts, "Cast")[0].items
+    assert form == ListForm(",", joint="and", whole=frozenset({"sun and moon band"}))
+    assert [[name for name, _number in cell_items(cast, form)] for cast in casts] == [["Ann Lee", "Bo Day", "Cy Fox"], ["Di Orr", "Ann Lee", "Eve Ash"], ["Cy Fox", "Di Orr", "Bo Day", "Ann Lee"],
+                                                                                      ["Ann Lee", "Bo Day"], ["Sun and Moon Band", "Bo Day", "Eve Ash"], ["Eve Ash"]]
+    assert form_by([cast.replace(" and ", " y ") for cast in casts], ",").joint == "y" and form_by([cast.replace(" and ", " & ") for cast in casts], ",").joint == "&"
+    assert form_by(["van Dal, Lee, van Orr", "Fox, van Dal, van Ek", "van Orr, Day, van Dal", "Day, Lee, Fox"], ",").joint == "", "a word of the names"
+    assert form_by([cast.replace(", and ", ", ") for cast in casts], ",").joint == "and", "the two of the fourth cast are named in others"
+    assert form_by([cast.replace(", and ", ", ") for cast in casts if cast != "Ann Lee and Bo Day"], ",").joint == "" and form_by(["Ann Lee, Bo Day", "Bo Day, Cy Fox"], ",").joint == ""
+    for spoken, last in ((["English, French", "English", "French, German and English", "German", "Spanish, French"], ["French", "German", "English"]),
+                         (["Anglais, Français", "Allemand et Français", "Allemand", "Français, Anglais", "Anglais, Français et Allemand"], ["Anglais", "Français", "Allemand"])):
+        held = _column(spoken, "Languages")[0].items
+        assert held is not None and [name for name, _number in cell_items(max(spoken, key=len), held)] == last, (held, spoken)
+    for one in (["Croatia, Serbia", "Bosnia and Herzegovina, Serbia", "Serbia, Croatia, Bosnia and Herzegovina", "Croatia"], ["pop, rock", "rock, pop, jazz", "jazz, drum and bass", "pop, jazz"]):
+        assert form_by(one, ",").joint == "", one
+
+
+def test_an_item_whose_own_name_holds_the_joining_word_stays_whole():
+    """"How many tours had Hall and Oates?" was asked of cells that listed Hall and Oates as two acts, 0 for 3 (made-up sheet
+    of the review, 2026-12-26): the word that joins the last act to the others stands in that name too. A piece that holds
+    the word and is not its cell's last, where the word joins nothing, is one name, and stays one wherever it stands: first,
+    last, after another act, or in a cell of its own, in any language, and with a sign for the word. Contrastive: the word
+    between two things that no cell shows to be one name still joins them. Negative: lists no word joins hold no such name."""
+    tours = ["Queen, Abba and Kiss", "Abba, Kiss and Queen", "Kiss, Queen and Abba", "Hall and Oates, Queen and Abba", "Queen, Kiss and Hall and Oates", "Abba and Queen", "Hall and Oates", "Abba and Hall and Oates"]
+    acts = [["Queen", "Abba", "Kiss"], ["Abba", "Kiss", "Queen"], ["Kiss", "Queen", "Abba"], ["Hall and Oates", "Queen", "Abba"], ["Queen", "Kiss", "Hall and Oates"], ["Abba", "Queen"], ["Hall and Oates"], ["Abba", "Hall and Oates"]]
+    for word, shown in (("and", tours), ("y", tours), ("&", [cell for cell in tours if cell != "Hall and Oates"])):
+        cells = [cell.replace(" and ", f" {word} ") for cell in shown]
+        form = _column(cells, "Acts")[0].items
+        assert form == ListForm(",", joint=word, whole=frozenset({f"hall {word} oates"})), (word, form)
+        assert [[name.replace(f" {word} ", " and ") for name, _number in cell_items(cell, form)] for cell in cells] == [acts[tours.index(cell)] for cell in shown], word
+    # the longest name first: a shorter one inside it is no name there
+    held = {"hall and oates", "hall and oates and co"}
+    assert split_items("Queen, Kiss and Hall and Oates and Co", ",", "and", held) == ("Queen", "Kiss", "Hall and Oates and Co") and split_items("Hall and Oates and Kiss", ",", "and", held) == ("Hall and Oates", "Kiss")
+    # contrastive: nowhere before a mark, so the word joins two
+    assert split_items("Queen, Hall and Oates", ",", "and") == ("Queen", "Hall", "Oates")
+    plain = form_by(tours[:3] + ["Oates, Queen and Hall", "Hall and Oates"], ",")
+    assert plain == ListForm(",", joint="and") and [name for name, _number in cell_items("Hall and Oates", plain)] == ["Hall", "Oates"], plain
+    # negative: lists that no word joins
+    for cells in (["Rock and Roll, Jazz", "Jazz, Pop", "Pop, Rock and Roll", "Pop"], ["Ann Lee, Bo Day", "Bo Day", "Cy Fox, Ann Lee", "Ann Lee, Cy Fox"]):
+        assert form_by(cells, ",") == ListForm(","), (cells, form_by(cells, ","))
+
+
+def test_lists_typed_with_several_signs_are_asked_of_by_all_of_them():
+    """"Which skill is the most common?" over "Python, SQL and Excel", "Excel and Word", "Python & R" and "SQL, Python,
+    Tableau" was any of the four cells (made-up sheet of the review, 2026-12-26): no one mark parts three of them, so the
+    loading was asked nothing. The comma is asked of with the words and signs that join parts beside it, and read as lists
+    each part is an item, one with "and" or "&" in its own name kept whole. Contrastive: words that only stand between
+    others ("Research and Development", "Health, Safety and Environment", "Bank of Leeds", "Best Actress in a Play") are
+    joined by none of them, for no other cell writes their halves; nor are sentences, whose words other cells repeat.
+    Negative: a sign beside a comma where no word or sign ends a list, one list alone, two cells."""
+    skills = ["Python, SQL and Excel", "Excel and Word", "Python & R", "SQL, Python, Tableau"]
+    lists = [["Python", "SQL", "Excel"], ["Excel", "Word"], ["Python", "R"], ["SQL", "Python", "Tableau"]]
+    column, held = _column(skills, "Skills")
+    assert column.items is None and held == skills and unsettled_mark(skills) == ", and &", (column.items, unsettled_mark(skills))
+    column, held = _column(skills, "Skills", lists={column.col: ", and &"})
+    assert column.items == ListForm(",", joint="and &") and held == skills and [[name for name, _number in cell_items(cell, column.items)] for cell in skills] == lists, column.items
+    for cells, mark, items in ((["Ann, Bo & Cy", "Bo, Cy", "Cy & Ann", "Ann"], ", &", [["Ann", "Bo", "Cy"], ["Bo", "Cy"], ["Cy", "Ann"], ["Ann"]]),
+                               (["ABBA, Queen and Hall and Oates", "Hall and Oates, Kiss and ABBA", "ABBA and Queen", "Kiss"], ", and", [["ABBA", "Queen", "Hall and Oates"], ["Hall and Oates", "Kiss", "ABBA"], ["ABBA", "Queen"], ["Kiss"]]),
+                               (["Anglais, Français et Allemand", "Allemand et Français", "Anglais, Grec", "Grec"], ", et", [["Anglais", "Français", "Allemand"], ["Allemand", "Français"], ["Anglais", "Grec"], ["Grec"]])):
+        assert unsettled_mark(cells) == mark, (cells, unsettled_mark(cells))
+        assert [[name for name, _number in cell_items(cell, form_by(cells, mark))] for cell in cells] == items, (cells, form_by(cells, mark))
+    for one in (["Research and Development", "Sales and Marketing", "Finance", "Health, Safety and Environment", "Legal, Risk and Compliance"], ["Bank of Leeds", "Bank of York", "Town of Leeds, Yorkshire", "Bank of Hull, Humberside", "Leeds"],
+                ["Closed, sold and let", "Late, no reply and refund due", "Paid and closed", "Late, no reply and refund due", "Paid and closed"],
+                ["Python, SQL", "R & D", "Excel, Word", "Sales & Ops"], ["Python, SQL and Excel", "Excel", "SQL"], ["Python, SQL and Excel", "Excel and SQL, Python"]):
+        assert unsettled_mark(one) is None and _column(one, "Kind")[0].items is None, (one, unsettled_mark(one))
+    # where one mark parts them, a word that other cells only repeat is none of the marks
+    for one in (["Best Actress in a Play, Leeds", "Best Actor in a Play, York", "Best Play, Hull"], [f"{what}, when the council gave it to the school" for what in ("Closed", "Sold in May", "Empty", "Let")]):
+        assert unsettled_mark(one) == "," and form_by(one, ",").joint == "", (one, unsettled_mark(one))
+
+
+def test_a_bare_figure_among_percents_is_a_percent():
+    """"What is the average rate?" of the cells "45%", "50", "62%", "38" and "71%" was 17.96 for 53.2%, likely correct (the
+    outside review, 2026-12-26): the two without a sign were read as 50 and 38, the others as shares of one. In a column of
+    percents, two signed cells or more and half of its numbers at least, the others all above 1 and at most 100, or 0, are
+    percents too, whether the sheet holds them as numbers or as texts, and each cell keeps what it writes. Contrastive: an
+    amount over 100, a fraction, a 1 or a figure below zero among them says that the column holds two kinds of figure, and
+    all of it is left as it is. Negative: one signed cell alone, more bare figures than signed ones, no sign at all."""
+    def read(*cells):
+        column = _tab([["Survey", "Rate"], *([f"s{at}", cell] for at, cell in enumerate(cells))]).tables[0]
+        held = [line.cells[1] for line in column.lines]
+        assert [cell.raw for cell in held] == list(cells) and all(cell.kind == V_NUMBER for cell in held), held
+        return [round(cell.value, 6) for cell in held], [cell.format_kind == F_PERCENT for cell in held], column.columns[1].format_kind == F_PERCENT
+    for cells, values in ((("45%", "50", "62%", "38", "71%"), [0.45, 0.5, 0.62, 0.38, 0.71]), (("45%", 50.0, "62%", 38.0, "71%"), [0.45, 0.5, 0.62, 0.38, 0.71]), (("45%", 0.0, "62%", 100.0), [0.45, 0.0, 0.62, 1.0]),
+                          (("4.5%", 7.25, "12%"), [0.045, 0.0725, 0.12])):
+        assert read(*cells) == (values, [True] * len(cells), True), (cells, read(*cells))
+    for other, value in ((250.0, 250.0), (0.5, 0.5), (1.0, 1.0), (-5.0, -5.0), ("101", 101.0)):     # the 38 beside it is left as it is too
+        assert read("45%", other, "62%", 38.0, "71%") == ([0.45, value, 0.62, 38.0, 0.71], [True, False, True, False, True], True), other
+    for cells, values in ((("45%", 50.0, 62.0), [0.45, 50.0, 62.0]), (("45%", 50.0), [0.45, 50.0]), (("45%", "62%", 50.0, 38.0, 71.0), [0.45, 0.62, 50.0, 38.0, 71.0]), ((45.0, 50.0, 62.0), [45.0, 50.0, 62.0])):
+        assert read(*cells) == (values, [isinstance(cell, str) for cell in cells], False), (cells, read(*cells))
+
+
+def test_an_item_to_a_line_of_a_cell_reads_set_apart():
+    """A line break reads as a space, so "Ann Lee" and "Bo Day" on two lines of a cell were the one name "Ann Lee Bo Day"
+    (WikiTableQuestions csv/202-csv/218.csv, 2026-12-25). Items a line each read set apart by a mark the column writes
+    nowhere. Contrastive: two facts of one thing on two lines ("2.7 in" over "230 kpixel") stay as the sheet writes them."""
+    column, cells = _column(["Ann Lee\nBo Day", "Bo Day", "Cy Fox\nAnn Lee", "Di Orr", "Ann Lee\nCy Fox"])
+    assert column.items == ListForm(";", breaks=True) and cells == ["Ann Lee; Bo Day", "Bo Day", "Cy Fox; Ann Lee", "Di Orr", "Ann Lee; Cy Fox"]
+    column, cells = _column(["Ann Lee; aged 9\nBo Day", "Bo Day", "Cy Fox\nAnn Lee; aged 9", "Di Orr", "Ann Lee; aged 9\nCy Fox"])
+    assert column.items == ListForm("|", breaks=True) and cells[0] == "Ann Lee; aged 9| Bo Day"
+    column, cells = _column(["2.7 in\n230 kpixel", "3.0 in\n460 kpixel", "2.7 in\n460 kpixel", "3.5 in\n921 kpixel"], "Display")
+    assert column.items is None and cells[0] == "2.7 in\n230 kpixel"
+
+
+def test_a_column_the_loading_reads_as_lists_is_one():
+    """Medalists on two lines of a cell, each named once: nothing in the cells says "Ann Lee" and "Bo Day" are two people
+    where "Elm" and "Hall" are a town and its stadium, and "how many bronze medals were handed out" counted cells
+    (WikiTableQuestions csv/204-csv/765.csv, 2026-12-25). The workbook's loading asks (closed.listing_records) and the
+    compile again holds the answer, on its tab and column alone and on the family its tab stands in. Contrastive: figures
+    in two parts and sentences ask nothing."""
+    medalists = ["Ann Lee\nBo Day", "Cy Fox\nDi Orr", "Eve Ash\nFay Elm", "Gil Oak\nHal Fir", "Ida Yew\nJo Hay", "Kay Rye"]
+    column, cells = _column(medalists, "Bronze")
+    assert column.items is None and unsettled_mark(medalists) == "\n" and cells[0] == medalists[0]
+    column, cells = _column(medalists, "Bronze", lists={column.col: "\n"})
+    assert column.items == ListForm(";", breaks=True) and cells == ["Ann Lee; Bo Day", "Cy Fox; Di Orr", "Eve Ash; Fay Elm", "Gil Oak; Hal Fir", "Ida Yew; Jo Hay", "Kay Rye"]
+    assert unsettled_mark(["12, 14", "9, 11", "10, 3", "4, 7"]) is None and unsettled_mark(["Elm", "Oak, Ohio", "Fir"]) is None
+    assert unsettled_mark([f"The hall of ward {at} stood empty until the fire of that year, when the council gave it to the school" for at in range(5)]) is None
+    book = workbook_from_json({"name": "Games", "tabs": [{"name": year, "rows": [["Games", "Bronze"], *([f"{year} {at}", cell] for at, cell in enumerate(medalists))]} for year in ("2019", "2020")]})
+    model = compile_workbook(book, lists={"2019": {column.col: "\n"}, "2020": {column.col: "\n"}})
+    assert [tab.tables[0].columns[1].items for tab in model.tabs] == [ListForm(";", breaks=True)] * 2
+    assert next(column.items for column in model.families[0].table.columns if column.name == "Bronze") == ListForm(";", breaks=True)
+    # only the tab an answer names is compiled again
+    first = compile_workbook(book)
+    again = compile_workbook(book, before=first, lists={"2020": {column.col: "\n"}})
+    assert again.tabs[0] is first.tabs[0] and again.tabs[1] is not first.tabs[1]
+
+
+def test_the_words_a_name_ends_in_are_a_column_where_lines_share_them():
+    """"How many of these areas are in more than one state?" of areas written "Elm Park, OH" had no state to count, "total
+    tries for each club" of "2004 (Rovers)" none to group by, and of winners written "Ann Lee (18)" and "Ann Lee" one
+    player stood under two names (the generated sweep, 2026-12-25). What stands after the last comma, in the bracket a
+    cell ends in, or before it is a column where most cells write it, no figure stands in it and lines share it.
+    Contrastive: a bracket that only spells its own cell again, a list, and a name each line has to itself give none."""
+    def words(cells, header="Area"):
+        table = _tab([["Case", header], *([f"c{at:02d}", cell] for at, cell in enumerate(cells))]).tables[0]
+        return {column.name: [line.cells[column.position].raw if column.position in line.cells else None for line in table.lines]
+                for column in table.columns if column.col < 0 and column.kind == V_TEXT}
+    assert words(["Elm Park, OH", "Oak Hill, OH", "Fir, MN-WI", "Ash, WI", "Yew, OH", "Rye, MN-WI"]) == {"Area, #": ["OH", "OH", "MN-WI", "WI", "OH", "MN-WI"]}
+    assert words(["Hall (Elm)", "Barn (Elm)", "Mill (Oak)", "Shed (Oak)", "Forge (Elm)", "Well (Elm)"], "Venue") == {"Venue (#)": ["Elm", "Elm", "Oak", "Oak", "Elm", "Elm"]}
+    assert words(["Ann Lee (18)", "Bo Day (3)", "Ann Lee", "Cy Fox (1)", "Bo Day", "Ann Lee (19)", "Di Orr (2)"], "Winner")["Winner #"] == ["Ann Lee", "Bo Day", "Ann Lee", "Cy Fox", "Bo Day", "Ann Lee", "Di Orr"]
+    assert words(["Sweden (SWE)", "Norway (NOR)", "Italy (ITA)", "Spain (ESP)", "Chile (CHI)", "Peru (PER)"], "Team") == {}
+    assert words(["Ann Lee, Bo Day", "Bo Day", "Cy Fox, Ann Lee", "Di Orr, Bo Day", "Ann Lee, Cy Fox", "Cy Fox, Bo Day"], "Officers") == {}
+    assert words([f"Item {name}, {name}" for name in ("Elm", "Oak", "Fir", "Ash", "Yew", "Rye")]) == {}
+
+
+def test_a_mark_tells_some_of_a_columns_cells_from_the_others():
+    """"What was the average attendance for the road games?" of opponents written "@ Elm" and "Elm" read the lines of two
+    of them, and one opponent stood under two names (WikiTableQuestions csv/203-csv/336.csv, the generated sweep,
+    2026-12-25). A sign before a name or after it, or a word in small letters before one, that some cells have and as many
+    have not is a mark of the column, and the name without it a column where cells of one name differ in it alone.
+    Contrastive: a word the names open with in capitals, one that every cell opens with and one among cells that open in
+    small letters are no marks. Negative: a figure's own sign, a mark of two cells, and one of a single name."""
+    def marked(cells, header="Opponent"):
+        table = _tab([["Game", header], *([f"g{at:02d}", cell] for at, cell in enumerate(cells))]).tables[0]
+        parts = [column for column in table.columns if column.col < 0]
+        return table.columns[1].marks, {column.name: [line.cells[column.position].raw for line in table.lines] for column in parts}
+    names_ = ["Elm", "Oak", "Elm", "Atlas", "Fir", "Oak", "Atlas", "Fir"]
+    home = {"Opponent #": names_}
+    away = (1, 2, 3, 5)
+    assert marked([f"@ {name}" if at in away else name for at, name in enumerate(names_)]) == (((("@", names.STARTS),)), home)
+    assert marked([f"at {name}" if at in away else name for at, name in enumerate(names_)]) == (((("at", names.OPENS),)), home)
+    assert marked([f"{name}*" if at in away else name for at, name in enumerate(names_)]) == (((("*", names.ENDS),)), home)
+    assert marked([f"vs. {name}" if at in away else f"at {name}" if at in (0, 4, 6) else name for at, name in enumerate(names_)])[0] == (("vs.", names.OPENS), ("at", names.OPENS))
+    assert marked(["c. 1850", 1862.0, "c. 1790", 1801.0, "c. 1810 BC", 1815.0], "Built")[0] == (("c.", names.OPENS),)
+    assert marked(["43*", 12.0, 7.0, "102*", 61.0, "9*", 0.0], "Runs") == ((("*", names.ENDS),), {}), "a figure keeps its sign, and is no name"
+    for cells in (["North Elm", "North Oak", "North Fir", "Elm", "Oak", "Fir"], ["at Elm", "at Oak", "at Fir", "at Ash", "at Yew", "at Rye"],
+                  ["the elm hall", "the oak hall", "the fir hall", "an ash hall", "a yew hall", "my rye hall"], ["+1:06", "+1:07", "+1:09", "1:02", "1:03", "1:04"],
+                  ["#14 Elm", "#15 Oak", "#16 Fir", "Ash", "Yew", "Rye"], ["@ Elm", "@ Oak", "Fir", "Ash", "Yew", "Rye"], ["Elm*", "Elm*", "Elm*", "Ash", "Yew", "Rye"],
+                  ["A+", "B+", "C+", "A", "B", "C"], ["65+", "70+", "75+", "0-64", "20-64", "18-64"]):
+        assert marked(cells)[0] == (), cells
+
+
+def test_a_table_of_lists_is_laid_out_by_its_items():
+    """"How many goals did Lee score?" of scorers written "Day, Lee (2)" counted the lines of some cells that hold him, 7
+    for 13, and "who has worked with Ann Lee?" gave the cells that name her (the generated sweep, 2026-12-25). Laid out by
+    item, each stands on a line of its own beside its line's other cells, with the number its bracket holds: 1 where a
+    tally leaves the single one unwritten, nothing where the brackets hold another fact. By pair, each stands beside each
+    other one of its cell. Contrastive: a table of plain cells is laid out by neither way."""
+    from engine.sheet.arranged import BY_ITEM, BY_PAIR, arranged
+
+    def laid(cells, header, way, more=()):
+        book = workbook_from_json({"name": "B", "tabs": [{"name": "Games", "rows": [["Case", header, "Crowd"], *([f"c{at:02d}", cell, 100.0 * (at + 1)] for at, cell in enumerate(cells))]}]})
+        out = arranged(compile_workbook(book), book, compile_workbook).get(way)
+        return None if out is None else [(tab.name, [list(row) for row in tab.rows]) for tab in out[0].tabs]
+    scorers = ["Day, Lee (2)", "Lee", "Fox (3), Day", None, "Day (2), Fox"]
+    [(name, rows)] = laid(scorers, "Scorers", BY_ITEM)
+    assert name == "Games by item of Scorers" and rows == [
+        ["Case", "Scorers", "Scorers: number in brackets", "Crowd"], ["c00", "Day", 1, 100.0], ["c00", "Lee", 2.0, 100.0], ["c01", "Lee", 1, 200.0], ["c02", "Fox", 3.0, 300.0], ["c02", "Day", 1, 300.0],
+        ["c04", "Day", 2.0, 500.0], ["c04", "Fox", 1, 500.0]], rows
+    [(name, rows)] = laid(scorers, "Scorers", BY_PAIR)
+    assert name == "Games by pair of Scorers" and rows == [
+        ["Case", "Scorers", "Other Scorers", "Crowd"], ["c00", "Day", "Lee", 100.0], ["c00", "Lee", "Day", 100.0], ["c01", "Lee", "", 200.0], ["c02", "Fox", "Day", 300.0], ["c02", "Day", "Fox", 300.0],
+        ["c04", "Day", "Fox", 500.0], ["c04", "Fox", "Day", 500.0]], rows
+    [(_name, rows)] = laid(["Day (31), Lee (28)", "Lee", "Fox (19), Day (31)", "Orr", "Lee (28), Fox (19)"], "Crew", BY_ITEM)
+    assert [row[1:3] for row in rows[1:]] == [["Day", 31.0], ["Lee", 28.0], ["Lee", ""], ["Fox", 19.0], ["Day", 31.0], ["Orr", ""], ["Lee", 28.0], ["Fox", 19.0]], "ages: none written is none known"
+    [(_name, rows)] = laid(["Ann Lee, Bo Day", "Bo Day", "Cy Fox, Ann Lee", "Di Orr", "Ann Lee, Cy Fox"], "Officers", BY_ITEM)
+    assert rows[0] == ["Case", "Officers", "Crowd"] and len(rows) == 9
+    assert laid(["Ann Lee", "Bo Day", "Cy Fox", "Di Orr", "Ann Lee"], "Officer", BY_ITEM) is None
+    # the table's first column, naming what each line is of: "housework, home maintenance" is one kind of help, and its
+    # two words, each a line of 59 hours, led the ranking of them (2026-12-25). An item on two lines is a thing of its own
+    lists = {"Help": {1: ","}}
+    def by_item(names):
+        book = workbook_from_json({"name": "B", "tabs": [{"name": "Help", "rows": [["Kind", "Hours"], *([name, 10.0 * (at + 1)] for at, name in enumerate(names))]}]})
+        read = lambda workbook: compile_workbook(workbook, lists=lists)     # noqa: E731
+        assert read(book).tabs[0].tables[0].columns[0].items is not None, "the loading reads the column as lists"
+        return arranged(read(book), book, compile_workbook).get(BY_ITEM)
+    kinds = ["housework, home maintenance", "care", "shopping, driving", "paperwork", "teaching, coaching", "other"]
+    assert by_item(kinds) is None and by_item([*kinds, "driving, care"]) is not None
+
+
+ROTA = [["Shift", "Hall", "Mon", "Tue", "Wed"], ["Early", "North", "Ann", "Bo", "Ann"], ["Late", "North", "Bo", "-", "Cy"], ["Night", "South", "-", "-", "-"], ["Early", "South", "Cy", "Cy", "Bo"],
+        ["Late", "South", "Di", None, "Ann"]]
+
+
+def _laid_out(rows, peers, tab="Rota"):
+    """{way: [(a tab laid out so, its rows, what it lays out: the tab, the table's place in it, the place its cells' own columns begin)]} of a sheet whose sheet
+    columns ``peers`` were read as peers."""
+    from engine.sheet.arranged import arranged
+    book = workbook_from_json({"name": "B", "tabs": [{"name": tab, "rows": rows}]})
+    held = arranged(compile_workbook(book), book, compile_workbook, {(tab, 0): frozenset(peers)})
+    return {way: [(laid.name, [list(row) for row in laid.rows], (of[laid.name].tab, of[laid.name].index, of[laid.name].own)) for laid in payload.tabs] for way, (payload, _model, of) in held.items()}
+
+
+def test_columns_of_one_sort_are_laid_out_by_their_cells():
+    """"On which days does Ann work?" of a rota with a column a day had no program: a column's heading is no value one can
+    list, count or keep, and the cells of several columns are no column ("in which cities did she win?" of a table with a
+    column a city was answered with one city's winners: WikiTableQuestions csv/204-csv/766.csv, 2026-12-25). Laid out by
+    cell, each cell that says something stands on a line beside its line's other cells and what its column is headed. A
+    dash says nothing, and a line of nothing but dashes stands once with neither, so that who is on no day is not lost.
+    What stands over all the headings names the heading and the cell; two levels of them are two columns; years are years.
+    Contrastive: with no column read as a peer, or with one, the sheet is laid out so by nothing."""
+    from engine.sheet.arranged import BY_CELL
+    [(name, rows, of)] = _laid_out(ROTA, (3, 4, 5))[BY_CELL]
+    assert (name, of) == ("Rota by cell", ("Rota", 0, 3)), "the headings and the cells stand from the third column on"
+    assert rows == [["Shift", "Hall", "Column heading", "Cell"], ["Early", "North", "Mon", "Ann"], ["Early", "North", "Tue", "Bo"], ["Early", "North", "Wed", "Ann"],
+                    ["Late", "North", "Mon", "Bo"], ["Late", "North", "Wed", "Cy"], ["Night", "South", "", ""], ["Early", "South", "Mon", "Cy"], ["Early", "South", "Tue", "Cy"], ["Early", "South", "Wed", "Bo"],
+                    ["Late", "South", "Mon", "Di"], ["Late", "South", "Wed", "Ann"]], rows
+    register = [["Name", "Date", None, None], [None, "3 Mar", "4 Mar", "5 Mar"], ["Ann", "P", "A", "P"], ["Bo", "P", "P", "L"], ["Cy", "A", "P", "P"]]
+    [(_name, rows, _of)] = _laid_out(register, (2, 3, 4))[BY_CELL]
+    assert rows[:3] == [["Name", "Date: heading", "Date: cell"], ["Ann", "3 Mar", "P"], ["Ann", "4 Mar", "A"]], rows[:3]
+    halves = [["Name", "Day 1", None, "Day 2", None], [None, "Morning", "Evening", "Morning", "Evening"], ["Ann", "In", "Out", "In", "In"], ["Bo", "Out", "In", "In", "Out"], ["Cy", "In", "In", "Out", "In"]]
+    [(_name, rows, of)] = _laid_out(halves, (2, 3, 4, 5))[BY_CELL]
+    assert of[2] == 2 and rows[:3] == [["Name", "Column heading 1", "Column heading 2", "Cell"], ["Ann", "Day 1", "Morning", "In"], ["Ann", "Day 1", "Evening", "Out"]], rows[:3]
+    cups = [["Race", 2001, 2002, 2003], ["Elm Cup", "Ann Lee", "Bo Day", "Ann Lee"], ["Oak Cup", "Bo Day", "Cy Fox", "Di Orr"], ["Fir Cup", "Di Orr", "Ann Lee", "Cy Fox"]]
+    assert _laid_out(cups, (2, 3, 4))[BY_CELL][0][1][:2] == [["Race", "Year", "Cell"], ["Elm Cup", "2001", "Ann Lee"]]
+    assert BY_CELL not in _laid_out(ROTA, ()) and BY_CELL not in _laid_out(ROTA, (3,))
+
+
+def test_the_peers_of_a_table_are_words_and_no_column_of_figures():
+    """What the cells alone show before the loading asks which columns are peers (engine/sheet/peers.py): words or marks,
+    in two columns or more. No figures whose words only say there is none, and no labels printed again beside a block of
+    their own; marks that agree by chance are no such labels. Of those read as peers, the words and the figures are laid out
+    apart ("Home" and "Away" beside the two legs' scores), unless one kind of cell stands in both ("A", "1R" and "QF")."""
+    from engine.sheet.peers import peer_candidates, peer_groups
+    of = lambda rows: _tab(rows).tables[0]     # noqa: E731
+    named = lambda columns: [column.name for column in columns]     # noqa: E731
+    assert named(peer_candidates(of([["Site", "Lead", "Zinc", "Note", "Crew"], ["a", 12, "ND", "dry", "Ann"], ["b", 40, 3, "wet", "Bo"], ["c", "ND", 9, "dry", "Ann"], ["d", 7, 11, "wet", "Cy"]]))) == ["Site", "Note", "Crew"]
+    assert named(peer_candidates(of([["Site", "Lead"], ["a", 12], ["b", 40], ["c", 9]]))) == [], "one column of words has no peer"
+    months = ["Jan", "Feb", "Mar", "Apr", "May"]
+    table = of([["Month", "Sold", "Month", "Lost"], *([month, 10 * at + 7, month, at + 1] for at, month in enumerate(months))])
+    assert len(peer_candidates(table)) < 2, named(peer_candidates(table))
+    marks = of([["Name", "Mon", "Tue"], ["Ann", "P", "P"], ["Bo", "A", "A"], ["Cy", "P", "P"], ["Di", "L", "L"]])
+    assert named(peer_candidates(marks)) == ["Name", "Mon", "Tue"]
+    ties = of([["Tie", "Home", "Away", "1st leg", "2nd leg"], ["A", "Elm", "Oak", "2-1", "0-0"], ["B", "Fir", "Ash", "1-3", "2-2"], ["C", "Yew", "Bay", "0-1", "4-1"]])
+    assert [named(group) for group in peer_groups(ties, {2, 3, 4, 5})] == [["Home", "Away"], ["1st leg", "2nd leg"]]
+    runs = of([["Player", "2001", "2002", "2003"], ["Ann", "A", "1R", "QF"], ["Bo", "2R", "A", "1R"], ["Cy", "QF", "2R", "A"]])
+    assert [named(group) for group in peer_groups(runs, {2, 3, 4})] == [["2001", "2002", "2003"]] and peer_groups(runs, {2}) == []
+
+
+def test_the_items_of_cells_of_one_sort_are_laid_out_together():
+    """A duty rota writes two people in a cell, and "how many slots does Ann have" asks of all the days: the items of
+    Monday's column stood in a tab of its own beside Tuesday's (made-up sheets, 2026-12-25). The items are now those of the
+    sheet laid out by its cells, each beside its day. Contrastive: read as no peers, each column's lists are its own."""
+    from engine.sheet.arranged import BY_ITEM
+    duty = [["Time", "Mon", "Tue"], ["9:00", "Ann, Bo", "Cy"], ["12:00", "Cy, Ann", "Bo, Cy"], ["15:00", "Bo", "Ann, Cy"], ["18:00", "Ann", "Bo"]]
+    [(name, rows, of)] = _laid_out(duty, (2, 3))[BY_ITEM]
+    assert name == "Rota by cell by item of Cell" and of == ("Rota", 0, 2)
+    assert rows[:5] == [["Time", "Column heading", "Cell"], ["9:00", "Mon", "Ann"], ["9:00", "Mon", "Bo"], ["9:00", "Tue", "Cy"], ["12:00", "Mon", "Cy"]] and len(rows) == 13, rows
+    crews = [["Day", "Crew", "Guests"], ["Mon", "Cy, Di", "Bo, Cy"], ["Tue", "Ann", "Di"], ["Wed", "Di, Bo", "Cy, Ann"], ["Thu", "Bo, Di", "Ann, Cy"]]
+    assert [(name, of) for name, _rows, of in _laid_out(crews, ())[BY_ITEM]] == [("Rota by item of Crew", ("Rota", 0, 0)), ("Rota by item of Guests", ("Rota", 0, 0))]
+
+
+def test_columns_of_one_sort_are_laid_out_by_column_together():
+    """A register of eight days had three of them laid out as lines, those whose marks differ enough to be read as peers,
+    and "how many days was he absent" was 1 of the three for 2, likely correct (made-up register, 2026-12-25). The columns
+    of one sort are lines together or not at all, and none of them names the lines. Contrastive: with none read as peers
+    the layout is what it was."""
+    from engine.sheet.arranged import BY_COLUMN
+    names_, marks = ["Ann", "Bo", "Cy", "Di", "Ed", "Flo", "Gus", "Hal"], ["PPPPALPP", "PPLPPPPP", "PPAPPAPP", "ASPPPPPA", "PPPPPPPP", "PPLPPPSP", "PPPPPPPP", "PSSPPPPA"]
+    register = [["Name", "Team", *(f"{3 + day} Mar" for day in range(8))], *([name, "Day" if at % 2 else "Night", *held] for at, (name, held) in enumerate(zip(names_, marks)))]
+    own = _laid_out(register, ())[BY_COLUMN][0][1]
+    [(_name, rows, _of)] = _laid_out(register, range(3, 11))[BY_COLUMN]
+    assert [row[0] for row in rows[-8:]] == [f"{3 + day} Mar" for day in range(8)] and [row[-1] for row in rows[-8:]] == list("PSSPPPPA"), rows
+    assert len(own) < len(rows), own
+
+
+HOUSED = [["Answer", "Married", None, "Single", None], [None, "No kids", "Kids", "No kids", "Kids"], ["Rent", 212, 145, 388, 97], ["Own", 431, 520, 160, 71], ["Other", 57, 34, 86, 23]]
+CROPS = [["Crop", 2021, None, 2022, None], [None, "Sown", "Cut", "Sown", "Cut"], ["Oats", 41, 37, 44, 29], ["Rye", 63, 52, 58, 55], ["Peas", 18, 9, 22, 16]]
+
+
+def test_each_level_of_a_header_stands_beside_the_name_of_its_column():
+    """A survey's columns stand under "Married" and "Single", each over "No kids" and "Kids". Laid out with its columns as
+    lines such a sheet had a line a group, both of its columns beside each other on it: "in how many of the eight groups
+    are more than half married" was 1 for 6, and nothing kept the men's lines from the women's (the generated sweep,
+    2026-12-26). Each column of figures is a line, and beside its name each level its header varies on has a column of its
+    own, "Year" where the level is years. What every column says alike is said in the names, once, and no column is lost
+    by it. Contrastive: columns that one level tells apart are named by it as before, a year among them, and have no
+    column of levels. Negative: a column no second level stands over is blank there, and two columns of one name are two
+    lines."""
+    from engine.sheet.arranged import BY_COLUMN
+
+    def turned(rows):
+        [(_name, laid, _of)] = _laid_out(rows, ())[BY_COLUMN]
+        return laid
+    assert turned(HOUSED) == [["", "Heading 1", "Heading 2", "Rent", "Own", "Other"], ["Married No kids", "Married", "No kids", 212, 431, 57], ["Married Kids", "Married", "Kids", 145, 520, 34],
+                              ["Single No kids", "Single", "No kids", 388, 160, 86], ["Single Kids", "Single", "Kids", 97, 71, 23]], turned(HOUSED)
+    assert [(line["Heading 1"], line["Heading 2"], line["Rent"]) for line in _laid(HOUSED, BY_COLUMN)] == [("Married", "No kids", 212), ("Married", "Kids", 145), ("Single", "No kids", 388), ("Single", "Kids", 97)]
+    # years over the others and under them: the headings are numbered without the years'
+    assert turned(CROPS)[:3] == [["", "Year", "Heading 1", "Oats", "Rye", "Peas"], ["2021 Sown", "2021", "Sown", 41, 63, 18], ["2021 Cut", "2021", "Cut", 37, 52, 9]], turned(CROPS)
+    under = [["Crop", "Sown", None, "Cut", None], [None, 2021, 2022, 2021, 2022], ["Oats", 41, 44, 37, 29], ["Rye", 63, 58, 52, 55]]
+    assert turned(under)[:3] == [["", "Heading 1", "Year", "Oats", "Rye"], ["Sown 2021", "Sown", "2021", 41, 63], ["Sown 2022", "Sown", "2022", 44, 58]], turned(under)
+    three = [["Answer", "Town", None, None, None, "Farm", None, None, None], [None, "Married", None, "Single", None, "Married", None, "Single", None], [None, *["Young", "Old"] * 4],
+             ["Rent", 212, 145, 388, 97, 61, 48, 133, 29], ["Own", 431, 520, 160, 71, 308, 417, 92, 55]]
+    assert turned(three)[0] == ["", "Heading 1", "Heading 2", "Heading 3", "Rent", "Own"] and turned(three)[6] == ["Farm Married Old", "Farm", "Married", "Old", 48, 417] and len(turned(three)) == 9, turned(three)
+    # a level every column says alike, over the others, between them and under them
+    for alike, header, names_ in (("over", [["Answer", "Survey of 2024", None, None, None], [None, "Men", None, "Women", None], [None, "Young", "Old", "Young", "Old"]], "Survey of 2024 {} {}"),
+                                  ("between", [["Answer", "Men", None, "Women", None], [None, *["share"] * 4], [None, "Young", "Old", "Young", "Old"]], "{} share {}"),
+                                  ("under", [["Answer", "Men", None, "Women", None], [None, "Young", "Old", "Young", "Old"], [None, *["%"] * 4]], "{} {} %")):
+        laid = turned([*header, ["Rent", 21, 14, 38, 9], ["Own", 43, 52, 16, 71]])
+        assert laid == [["", "Heading 1", "Heading 2", "Rent", "Own"], *([names_.format(one, other), one, other, *held] for (one, other), held in
+                                                                         zip((("Men", "Young"), ("Men", "Old"), ("Women", "Young"), ("Women", "Old")), ([21, 43], [14, 52], [38, 16], [9, 71])))], (alike, laid)
+    # contrastive: one level, alone, over a word they all say and under one, and years
+    for why, header, first in (("alone", [["Answer", "Men", "Women", "Boys"]], ["", "Men", "Women", "Boys"]), ("over a word", [["Answer", "Men", "Women", "Boys"], [None, *["share"] * 3]], ["", "Men", "Women", "Boys"]),
+                               ("under a word", [["Answer", "Share of", None, None], [None, "Men", "Women", "Boys"]], ["", "Share of Men", "Share of Women", "Share of Boys"]),
+                               ("years", [["Answer", 2016, 2017, 2018]], ["Year", "2016", "2017", "2018"]), ("years over a word", [["Answer", 2016, 2017, 2018], [None, *["share"] * 3]], ["Year", "2016", "2017", "2018"])):
+        laid = turned([*header, ["Rent", 21, 14, 38], ["Own", 43, 52, 16]])
+        assert laid[0] == [first[0], "Rent", "Own"] and [line[0] for line in laid[1:]] == first[1:] and laid[2][1:] == [14, 52], (why, laid)
+    # negative: a column that stands under one level alone, and two columns of one name
+    alone = [["Answer", "Married", "Married", "Single", "Single", "Widowed"], [None, "No kids", "Kids", "No kids", "Kids", None], ["Rent", 212, 145, 388, 97, 44], ["Own", 431, 520, 160, 71, 139]]
+    assert turned(alone)[-1] == ["Widowed", "Widowed", "", 44, 139] and turned(alone)[1:-1] == [line[:-1] for line in turned(HOUSED)[1:]], turned(alone)
+    twice = [["Answer", "Men", "Men", "Women", "Women"], [None, "Young", "Young", "Young", "Old"], ["Rent", 21, 14, 38, 9], ["Own", 43, 52, 16, 71]]
+    assert [line[0] for line in turned(twice)[1:]] == ["Men Young", "Men Young", "Women Young", "Women Old"] and [line[-1] for line in turned(twice)[1:]] == [43, 52, 16, 71], turned(twice)
+
+
+def test_equal_groups_of_columns_are_a_line_each():
+    """Of a survey that prints "Share", "Low" and "High" for each of three crews, "whose lowest and highest answer lie
+    furthest apart" takes a line a crew that holds all three, and by column each of the nine is a line of its own. Where
+    every group holds the same several columns the sheet is laid out by group too, a way of its own beside the one by
+    column (one took the other's place until 2026-12-26): each group a line, each of its columns under each line's name,
+    "Year" over groups that are years. Contrastive: columns under one level, or one column under each, are no groups, and
+    the sheet by column is all there is. Negative: so it is where the groups hold different columns or a different number
+    of them, where a group holds two of one name, and where the lines' names over the groups' columns make a sheet wider
+    than any laid out."""
+    from engine.sheet.arranged import ARRANGED_COLUMNS, BY_COLUMN, BY_GROUP
+    crews = [["Answer", "Day crew", None, None, "Night crew", None, None, "Office", None, None], [None, *["Share", "Low", "High"] * 3], ["Trust", 54, 50, 58, 41, 35, 46, 66, 61, 70], ["Safety", 71, 67, 75, 63, 60, 66, 88, 84, 93]]
+    [(name, laid, of)] = _laid_out(crews, ())[BY_GROUP]
+    assert (name, of) == ("Rota by group", ("Rota", 0, 0)) and laid == [
+        ["", "Trust: Share", "Trust: Low", "Trust: High", "Safety: Share", "Safety: Low", "Safety: High"], ["Day crew", 54, 50, 58, 71, 67, 75], ["Night crew", 41, 35, 46, 63, 60, 66], ["Office", 66, 61, 70, 88, 84, 93]], laid
+    assert len(_laid_out(crews, ())[BY_COLUMN][0][1]) == 10, "by column each of the nine is a line still"
+    assert [line["Trust: High"] - line["Trust: Low"] for line in _laid(crews, BY_GROUP)] == [8, 11, 9]
+    [(_name, laid, _of)] = _laid_out(CROPS, ())[BY_GROUP]
+    assert laid == [["Year", "Oats: Sown", "Oats: Cut", "Rye: Sown", "Rye: Cut", "Peas: Sown", "Peas: Cut"], ["2021", 41, 37, 63, 52, 18, 9], ["2022", 44, 29, 58, 55, 22, 16]], laid
+
+    def wide(lines):
+        return [*HOUSED[:2], *([f"Item {chr(65 + at // 26)}{chr(65 + at % 26)}", 100 + 7 * at, 300 + 11 * at, 900 + 13 * at, 40 + 17 * at] for at in range(lines))]
+    for why, rows in (("one level", [["Answer", "Men", "Women", "Boys"], ["Rent", 21, 14, 38], ["Own", 43, 52, 16]]), ("one column under each", [["Answer", "Men", "Women"], [None, "Young", "Old"], ["Rent", 21, 14], ["Own", 43, 52]]),
+                      ("a column more", [["Answer", "Married", None, None, "Single", None], [None, "No kids", "Kids", "Pets", "No kids", "Kids"], ["Rent", 212, 145, 360, 388, 97], ["Own", 431, 520, 960, 160, 71]]),
+                      ("another column", [["Answer", "Married", None, "Single", None], [None, "No kids", "Kids", "No kids", "Pets"], ["Rent", 212, 145, 388, 97], ["Own", 431, 520, 160, 71]]),
+                      ("two of one name", [["Answer", "Men", "Men", "Men", "Women", "Women", "Women"], [None, *["Young", "Young", "Old"] * 2], ["Rent", 21, 14, 33, 38, 9, 26], ["Own", 43, 52, 61, 16, 71, 19]]),
+                      ("too wide", wide(ARRANGED_COLUMNS // 2))):
+        assert BY_COLUMN in _laid_out(rows, ()) and BY_GROUP not in _laid_out(rows, ()), (why, sorted(_laid_out(rows, ())))
+    assert len(_laid_out(wide(ARRANGED_COLUMNS // 2 - 1), ())[BY_GROUP][0][1][0]) == ARRANGED_COLUMNS - 1
+
+
+def test_the_figures_of_one_cell_in_several_units_are_no_peers():
+    """"45 kW (60 hp) @ 6000 rpm" holds three figures, not three members of one group; set beside each other as peers
+    they were ranked and added. Contrastive: three figures in no unit, a score of three sets, are peers as before."""
+    rows = [["Car", "Power"], ["a", "45 kW (60 hp) @ 6000 rpm"], ["b", "50 kW (67 hp) @ 6100 rpm"], ["c", "61 kW (82 hp) @ 5900 rpm"], ["d", "70 kW (94 hp) @ 6400 rpm"]]
+    table = _tab(rows).tables[0]
+    assert [column.name for column in table.columns if column.col < 0] == ["Power kW", "Power hp", "Power rpm"] and not table.axes
+    rows = [["Pair", "Sets"], ["a", "25 21 25"], ["b", "20 25 15"], ["c", "25 18 11"], ["d", "19 25 12"]]
+    assert [axis.kind for axis in _tab(rows).tables[0].axes] == [AXIS_GROUP]
+
+
+def test_a_letters_part_holds_the_whole_name_before_the_figures():
+    """"How many of these are in Port Ann?" had only "Port" to ask for: the letters part held a cell's first word. It
+    holds the words before the first figure where the lines share them. Contrastive: "Lost to Reds 3–2" shares its first
+    word alone, and stays that; negative: names no two lines share give no part."""
+    def letters(cells: list) -> list | None:
+        table = _tab([["Key", "Place"]] + [[f"k{'abcdefghij'[at]}", cell] for at, cell in enumerate(cells)]).tables[0]
+        part = next((column for column in table.columns if column.name == "Place #"), None)
+        return part and [line.cells[part.position].value for line in table.lines]
+    names = ["Port Ann", "Elm", "Port Ann", "Elm", "Mary-le-Bow", "Mary-le-Bow"]
+    assert letters([f"{name}\n45°2{at}′19″N 73°3{at}′40″W" for at, name in enumerate(names)]) == names
+    assert letters(["Lost to Reds 113–112", "Won v Jays 114–111", "Lost to Bees 113–110", "Won v Owls 115–104"]) == ["Lost", "Won", "Lost", "Won"]
+    assert letters(["Elm 45°25′N", "Oak 44°12′N", "Fir 45°27′N", "Ash 44°10′N"]) is None
+
+
+def test_a_season_is_no_total_of_the_season_before_it():
+    """Starts numbered in the pitcher's cell: "Moore", then "Moore (2)" a season later. Read as a pivot's totals (the label
+    of the line above and words each such line has), 1991 "added up" 1990 within a whole number's rounding, and five starts
+    were printed totals no question counted (WikiTableQuestions csv/203-csv/281.csv, once its marked seasons read as
+    numbers, 2026-12-25). One line's own figure has no rounding of a sum in it. Contrastive: totals holding the very figure
+    of the one line over each are still printed."""
+    rows = [["Season", "Pitcher", "Result"], [1990, "Moore", "W"], [1991, "Moore (2)", "L"], [1992, "Reed", "W"], [1993, "Reed (2)", "W"], [1994, "Lane", "L"], [1995, "Lane (2)", "W"],
+            [1996, "Poole", "L"], [1997, "Poole (2)", "L"]]
+    table = _tab(rows).tables[0]
+    assert len(table.lines) == 8 and not table.printed, [(line.row, line.signals) for line in table.printed]
+    rows = [["Code", "Name", "Stays", "Days"], ["795", "Birth", 1990, 4022], ["795 Total", None, 1990, 4022], ["291", "Failure", 1441, 2876], ["291 Total", None, 1441, 2876], ["853", "Infection", 1335, 3171],
+            ["853 Total", None, 1335, 3171], ["470", "Joint", 1120, 2099], ["470 Total", None, 1120, 2099]]
+    table = _tab(rows).tables[0]
+    assert [line.label for line in table.printed] == ["795 Total", "291 Total", "853 Total", "470 Total"], [line.label for line in table.printed]
+
+
 def test_a_column_of_one_unit_reads_as_numbers():
     """"1,370 tons", "20 knots" (WikiTableQuestions: "which name has the largest displacement?" could not rank a text
     column): a column whose cells nearly all state a number with one unit reads as numbers of it, each cell showing what
-    the sheet wrote. Different words after numbers (addresses) or several units stay text."""
+    the sheet wrote. The unit in a word's forms is one unit, called as most cells write it: "5 goals", "2 goals" and "1 goal"
+    were a column of text (made-up scorers, 2026-12-26). Different words after numbers (addresses) or several units stay
+    text, "3 goals" beside "2 cards" among them."""
     from engine.program.catalog import Catalog
     from engine.program.semantics import cell_text
     rows = [["Name", "Displacement", "Address", "Result"], ["River", "1,370 tons", "10 Main St", "3 wins"], ["Kaibokan", "870 tons", "22 Oak Ave", "2 losses"],
@@ -935,6 +2478,71 @@ def test_a_column_of_one_unit_reads_as_numbers():
     # Fewer than 4 in 5 cells with the unit: the column stays text, the stated numbers its strays as before.
     mixed = _tab([["Name", "Speed"], ["a", "20 knots"], ["b", "fast"], ["c", "21 knots"], ["d", "slow"], ["e", "19 knots"]]).tables[0]
     assert mixed.columns[1].kind == V_TEXT
+    for cells, unit, figures in ((("5 goals", "1 goal", "2 goals", "1 goal", "4 goals"), "goals", [5, 1, 2, 1, 4]), (("1 Tag", "3 Tage", "1 Tag"), "tag", [1, 3, 1]), (("3 goals", "2 cards", "1 goal", "1 card", "4 goals"), "", None),
+                                 (("3 days", "1 hour", "2 days"), "", None)):
+        table = _tab([["Name", "Tally"], *([name, cell] for name, cell in zip("abcde", cells))]).tables[0]
+        assert (table.columns[1].kind, table.columns[1].unit) == ((V_TEXT, "") if figures is None else (V_NUMBER, unit)), (cells, table.columns[1])
+        assert [line.cells[1].value for line in table.lines] == (list(cells) if figures is None else figures), (cells, table.lines)
+
+
+def test_small_figures_under_a_header_that_states_percents_are_percents_as_written() -> None:
+    """A fund's fee of 0.5 under "Fee (%)" is half a percent, and "what percent does Birch charge" was answered 50%: with
+    no figure over 1 the column was taken for one of fractions (a made-up list of funds, 2026-12-26). A header that states
+    percents says that a whole is 100, whatever the size of its figures: the reply gives 0.5, and "above 0.4%" is held at
+    0.4. Contrastive: the same figures under a header that states none are fractions, and so are those the sheet formats
+    as percents, under "(%)" too, where 0.2 is shown as "20%". Negative: a column of counts holds no shares, and neither a
+    reply nor a stated share takes it for one."""
+    from engine.answer_presentation import readable_value
+    from engine.program.catalog import Catalog
+    from engine.program.decoder import Decoder
+    from engine.program.index import index_of
+    from engine.program.language import Col, Compare, Equals, Show
+    from engine.program.names import A_PERCENT, COUNT, coordinate
+    from engine.program.output import reply_unit
+    from engine.program.scoring import Reading
+
+    def read(header, figures, said, shown="General"):
+        """(What a whole is in the column, the reply to the percent Birch has, the bounds "above ``said`` percent" is held at)."""
+        rows = [["Fund", header], *([fund, figure] for fund, figure in zip(("Alder", "Birch", "Cedar", "Dell"), figures))]
+        catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Funds", "rows": rows, "columnFormats": [{"f": "General"}, {"f": shown}]}]})))
+        table = catalog.tables[0]
+        unit = reply_unit(Show(table.id, (Col(table.id, 1),), (Equals(Col(table.id, 0), "birch"),)), catalog, A_PERCENT)
+        asked = {coordinate("form", "agg"): 3.0, coordinate("aggregate", COUNT): 3.0, coordinate("comparison", ">"): 4.0, coordinate("filter", "t0.1"): 3.0, coordinate("stated_share", said): 6.0,
+                 **{coordinate("number", number): 6.0 for number in (said, f"{float(said) / 100:g}")}}
+        listed = Decoder(catalog).enumerate(Reading(asked), k=50, late=True)[0]
+        return index_of(table).share_scale(1), readable_value({"unit": unit}, figures[1]), {condition.number for program in listed for condition in getattr(program, "where", ()) if isinstance(condition, Compare)}
+    fees, taxes, counts = (0.25, 0.5, 0.1, 0.75), (0.08, 0.2, 0.05, 0.19), (12, 140, 3, 8)
+    for header, figures, said, shown, right in (("Fee (%)", fees, "0.4", "General", (100, "0.5", {0.4})), ("Fee", fees, "40", "General", (1, "50%", {0.4})), ("Tax", taxes, "10", "0%", (1, "20%", {0.1})),
+                                                ("Tax (%)", taxes, "10", "0%", (1, "20%", {0.1})), ("Units", counts, "10", "General", (None, "140", set()))):
+        assert read(header, figures, said, shown) == right, (header, figures, said, shown, read(header, figures, said, shown))
+
+
+def test_a_line_whose_figures_are_read_out_of_texts_is_named_by_its_name():
+    """The lines of a list that writes its weights as "1,370 tons" were called "Ann 1,370 tons" and its last one "All ships
+    3,725 tons": a line goes by its texts, and the weights were texts until the whole column was read (a made-up list,
+    2026-12-26). Once they are numbers the line goes by its name alone, in whichever way they were read: in their unit,
+    with decimals after a comma, or behind a currency's letters the loading reads; and a group's name written once stays
+    with the line that writes it. Contrastive: what is read as no number stays in the name, a remark, "not weighed" among
+    the weights, a room and an amount behind letters that nothing has read. Negative: numbers, dashes and a year beside
+    them are in no name, and a day is, as they were."""
+    def named(rows, **more):
+        (table,) = _tab(rows, **more).tables
+        return [line.label for line in table.lines], [line.label for line in table.printed]
+    ships = [["Name", "Weight"], ["Ann", "1,370 tons"], ["Bo", "2,000 tons"], ["Cy", "310 tons"], ["Di", "45 tons"]]
+    assert named([*ships, ["All ships", "3,725 tons"]]) == (["Ann", "Bo", "Cy", "Di"], ["All ships"]), named([*ships, ["All ships", "3,725 tons"]])
+    assert named([["Posten", "Preis"], ["Brot", "2,50"], ["Fisch", "11,25"], ["Milch", "7,40"], ["Obst", "3,35"], ["Summe", "24,50"]]) == (["Brot", "Fisch", "Milch", "Obst"], ["Summe"])
+    yards = [["Yard", *ships[0]], *([yard, *ship] for yard, ship in zip(("North", None, None, "South"), ships[1:])), [None, "Ed", "77 tons"], [None, "Flo", "90 tons"]]
+    assert named(yards) == (["North Ann", "Bo", "Cy", "South Di", "Ed", "Flo"], []), named(yards)
+    assert named([*ships, ["Ed", "not weighed"]])[0] == ["Ann", "Bo", "Cy", "Di", "Ed not weighed"], named([*ships, ["Ed", "not weighed"]])
+    remarks = [[*row, remark] for row, remark in zip(ships, ("Remark", "late", "on time", "late", "lost"))]
+    assert named(remarks)[0] == ["Ann late", "Bo on time", "Cy late", "Di lost"], named(remarks)
+    paid = [["Item", "Paid"], ["Desk", "Rs. 1,23,456"], ["Lamp", "Rs. 45,000"], ["Sofa", "Rs. 7,500"], ["Rug", "Rs. 9,12,000"]]
+    book = workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": paid}]})
+    for suffixes, labels in (({"Sheet1": {2: {"Rs.": 0}}}, ["Desk", "Lamp", "Sofa", "Rug"]), ({}, [f"{item} {amount}" for item, amount in paid[1:]])):
+        assert [line.label for line in compile_workbook(book, suffixes=suffixes).tabs[0].tables[0].lines] == labels, (suffixes, [line.label for line in compile_workbook(book, suffixes=suffixes).tabs[0].tables[0].lines])
+    assert named([["Name", "Room"], ["Ann", "Room 12"], ["Bo", "Room 14"], ["Cy", "Room 3"], ["Di", "Room 21"]])[0] == ["Ann Room 12", "Bo Room 14", "Cy Room 3", "Di Room 21"]
+    assert named([["Year", "Leeds", "York", "Bath"], [2001, 34, 19, 27], [2002, 41, 22, 25], [2003, "–", "–", "–"], [2004, 39, "—", 31], [2005, 44, 28, 36]]) == ([""] * 5, [])
+    assert named([["Name", "Joined"], ["Ann", "2019-03-04"], ["Bo", "2020-11-16"], ["Cy", "2018-07-02"], ["Di", "2021-01-11"]])[0] == ["Ann 2019-03-04", "Bo 2020-11-16", "Cy 2018-07-02", "Di 2021-01-11"]
 
 
 def test_hidden_lines_and_columns_are_kept_and_flagged():
@@ -1265,6 +2873,70 @@ def test_a_subtotal_names_the_lines_it_adds_up():
     assert {line.label: line.section for line in table.lines}["Ohio"] == ("Eastern",) and {line.label: line.section for line in table.lines}["Iowa"] == ("Central",)
 
 
+def test_the_total_that_closes_the_last_block_names_its_own_lines():
+    """"Fruit", 500 under the apples and the pears, below "Vegetables" under its two, was read as the total of them all, and "what
+    do the Fruit items cost in all" had no lines to add up (a made-up list, 2026-12-26): the last printed line under every
+    record was the table's total whatever it added. Where its figures add up a block of its own and another printed line's
+    another block, it is a subtotal, and the lines it adds up stand under its name. So is one whose own formula reads its
+    block, =SUM of the two lines over it, however little its figures say: with a formula it was the total of them all
+    again (2026-12-26). Contrastive: a line under them that adds up both blocks is the total and names no line, also where
+    the last block has no total of its own, and by its formula too, over the lines or over their totals. Negative: the
+    last line of a list of one block is the list's total, whether its figures or its formula say so, and blocks whose
+    totals share one name have no name to stand under."""
+    vegetables, fruit = [["Leeks", 120], ["Peas", 95], ["Vegetables", 215]], [["Apples", 260], ["Pears", 240]]
+    def read(*lines, formulas=(), **told):
+        """(the name each line stands under, the printed lines and what each is). formulas: {line of the sheet: its second cell's formula}."""
+        (table,) = compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": [["Item", "Cost"], *lines], "formulas": [[row - 1, 1, text] for row, text in dict(formulas).items()]}]}), **told).tabs[0].tables
+        return {line.label: line.section for line in table.lines}, [(line.label, line.role) for line in table.printed]
+    of_vegetables, of_fruit = dict.fromkeys(("Leeks", "Peas"), ("Vegetables",)), dict.fromkeys(("Apples", "Pears"), ("Fruit",))
+    own = [("Vegetables", names.SUBTOTAL), ("Fruit", names.SUBTOTAL)]
+    assert read(*vegetables, *fruit, ["Fruit", 500]) == ({**of_vegetables, **of_fruit}, own), read(*vegetables, *fruit, ["Fruit", 500])
+    assert read(*vegetables, *fruit, ["Fruit", 500], ["Everything", 715]) == ({**of_vegetables, **of_fruit}, [*own, ("Everything", names.TOTAL)]), read(*vegetables, *fruit, ["Fruit", 500], ["Everything", 715])
+    known = {"summed": {"Sheet1": {(4, 1): (2, 3)}}}
+    assert read(*vegetables, *fruit, ["Everything", 715], **known) == ({**of_vegetables, **dict.fromkeys(("Apples", "Pears"), ())}, [own[0], ("Everything", names.TOTAL)]), read(*vegetables, *fruit, ["Everything", 715], **known)
+    assert read(["Plums", 310], *fruit, ["Fruit", 810]) == (dict.fromkeys(("Plums", "Apples", "Pears"), ()), [("Fruit", names.TOTAL)]), read(["Plums", 310], *fruit, ["Fruit", 810])
+    alike = read(*vegetables[:2], ["Sum", 215], *fruit, ["Sum", 500])
+    assert alike == (dict.fromkeys(("Leeks", "Peas", "Apples", "Pears"), ()), [("Sum", names.SUBTOTAL)] * 2), alike
+    # small sums, which say nothing by themselves: what each line's own formula reads is its block
+    few, more = [["Leeks", 3], ["Peas", 4], ["Vegetables", 7]], [["Apples", 6], ["Pears", 2]]
+    first, last, everything, none = {4: "=SUM(B2:B3)"}, {7: "=SUM(B5:B6)"}, ("Everything", names.TOTAL), dict.fromkeys(("Apples", "Pears"), ())
+    by_formula = read(*few, *more, ["Fruit", 8], formulas={**first, **last})
+    assert by_formula == ({**of_vegetables, **of_fruit}, own), by_formula
+    assert read(*few, *more, ["Fruit", 8], formulas=last, **known) == by_formula, "one block known by its formula, the other by the loading's word"
+    for whole in ("=B4+B7", "=SUM(B2:B3,B5:B6)"):
+        closed = read(*few, *more, ["Fruit", 8], ["Everything", 15], formulas={**first, **last, 8: whole})
+        assert closed == ({**of_vegetables, **of_fruit}, [*own, everything]), (whole, closed)
+    for whole in ("=B4+B5+B6", "=SUM(B2:B3,B5:B6)"):
+        closed = read(*few, *more, ["Everything", 15], formulas={**first, 7: whole})
+        assert closed == ({**of_vegetables, **none}, [own[0], everything]), (whole, closed)
+    assert read(*more, ["Fruit", 8], formulas={4: "=SUM(B2:B3)"}) == (none, [("Fruit", names.TOTAL)]), read(*more, ["Fruit", 8], formulas={4: "=SUM(B2:B3)"})
+
+
+def test_of_two_blocks_that_add_up_the_same_a_total_is_of_the_one_on_its_sheets_side():
+    """"Team A", 11 under Ann's 7 and Bob's 4 and over Cy's 5 and Dee's 6, was given to be asked of with the lines under it, Cy and
+    Dee, for they come to 11 as well and were tried first (made-up lists, 2026-12-26). A line is the total of the lines on
+    the side where most of the table's other such lines have theirs: "Team B" stands under its two, and "All" under
+    everyone. Printed over their lines the same teams are read the other way about. The same of the totals the loading set
+    apart. Contrastive: where no other line tells the side it is of the lines over it. Negative: a line whose sum stands on
+    one side alone is of those lines, whatever the others say."""
+    from engine.sheet.tied import tied_lines
+
+    def adds(*lines, **told):
+        (table,) = compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": [["Name", "Size"], *map(list, lines)]}]}), **{key: {"Sheet1": held} for key, held in told.items()}).tabs[0].tables
+        return {tied.line.label: [line.label for line in tied.added] for tied in tied_lines(table)}
+    ann, bob, cy, dee, team_a, team_b, everyone = ("Ann", 7.0), ("Bob", 4.0), ("Cy", 5.0), ("Dee", 6.0), ("Team A", 11.0), ("Team B", 11.0), ("All", 22.0)
+    teams = {"Team A": ["Ann", "Bob"], "Team B": ["Cy", "Dee"]}
+    under, over = (ann, bob, team_a, cy, dee, team_b, everyone), (everyone, team_a, ann, bob, team_b, cy, dee)
+    assert adds(*under) == teams and adds(*over) == teams, (adds(*under), adds(*over))
+    whole = {**teams, "All": ["Ann", "Bob", "Cy", "Dee"]}
+    assert adds(*under, summed={(4, 1): (2, 3), (7, 1): (5, 6), (8, 1): (2, 6)}) == whole, adds(*under, summed={(4, 1): (2, 3), (7, 1): (5, 6), (8, 1): (2, 6)})
+    assert adds(*over, summed={(3, 1): (4, 5), (6, 1): (7, 8), (2, 1): (4, 8)}) == whole, adds(*over, summed={(3, 1): (4, 5), (6, 1): (7, 8), (2, 1): (4, 8)})
+    # contrastive: nothing else to tell the side by; negative: Staff adds up nothing over it, though the others stand under theirs
+    assert adds(ann, bob, team_a, cy, dee) == {"Team A": ["Ann", "Bob"]}, adds(ann, bob, team_a, cy, dee)
+    mixed = adds(ann, bob, team_a, cy, dee, team_b, ("Staff", 13.0), ("Ed", 5.0), ("Flo", 8.0))
+    assert mixed == {**teams, "Staff": ["Ed", "Flo"]}, mixed
+
+
 def test_a_subtotal_under_a_band_heads_its_lines_one_level_down():
     # Fresh dev FD-0380/FD-0381, 2026-12-02: the EIA's commercial buildings by census region and division, the regions
     # printed over their divisions inside the band "Census region and division". The subtotals named no lines, their
@@ -1490,6 +3162,25 @@ def test_a_lone_label_the_next_line_is_indented_under_is_a_band():
     assert long in {line.label for line in flat.lines}, "with no indent read, as before"
 
 
+def test_a_lone_number_over_a_text_indented_under_it_is_a_band():
+    """A survey's spending groups, each alone over the same sources (HiTab dev's cannabis table, the generated sweep,
+    2026-12-25): "$1 to $50" and "$51 to $250" were bands and the first, "$0", a record, since it reads as an amount;
+    "what percentage in each spending group" named its line by the heading over all the groups. The line under it begins
+    with a text indented under it, so it is a band as its siblings are; with no indent read, by the texts that begin the
+    lines under it (_a_number_over_texts). Negative: a lone number over a number set further right is a column's own
+    figures, no level."""
+    sources = [["the user", 32, 25], ["friends", 69, 58]]
+    rows = [["source", "before", "after"], ["$0"], *sources, ["$1 to $50"], *sources, ["$51 to $250"], *sources]
+    indented = [[at, 3] for at, row in enumerate(rows) if at and len(row) == 3]
+    table = _tab_heads(rows, {1}, rowIndents=indented).tables[0]
+    assert [(line.section, line.label) for line in table.lines] == [((group,), source) for group in ("$0", "$1 to $50", "$51 to $250") for source in ("the user", "friends")]
+    assert [text for _row, text in table.bands] == ["$0", "$1 to $50", "$51 to $250"]
+    assert [text for _row, text in _tab_heads(rows, {1}).tables[0].bands] == ["$0", "$1 to $50", "$51 to $250"], "with no indent read"
+    figures = [["Rank", "Points", "Games"], [100], [9, 40, 3], [8, 35, 3], [7, 30, 3]]
+    numbers = _tab_heads(figures, {1}, rowIndents=[[2, 4], [3, 4], [4, 4]]).tables[0]
+    assert not numbers.bands and len(numbers.lines) == 4, "a number flush right over shorter ones is no heading"
+
+
 def test_one_long_tie_is_a_total_among_figures_that_do_not_add():
     """The Economic Research Service prints, under thirty-one pathogens, a subtotal of their cases beside a mean total
     cost and a cost per case, which add up to nothing: one figure of three ties. "The three pathogens with the
@@ -1555,9 +3246,12 @@ def test_a_published_total_over_withheld_cells_is_a_total():
     assert [line.label for line in table.printed] == ["Total Foreign", "Total Purchases"], [line.label for line in table.printed]
     assert [line.row for line in table.lines] == [*range(2, 2 + len(countries)), 3 + len(countries)], "every country and the United States"
     shown_all = [[row[0], *(0 if cell == "W" else cell for cell in row[1:])] for row in countries]
-    assert not _tab(sheet([shown[0] + 120, shown[1] + 400], shown_all)).tables[0].printed, "no cell withheld: 120 short is no tie"
-    assert not _tab(sheet([round(shown[0] * 1.1), round(shown[1] * 1.1)])).tables[0].printed, "ten percent more than the shown figures is no total"
-    assert not _tab(sheet([shown[0] - 120, shown[1] - 400])).tables[0].printed, "withheld cells hold what the total lacks, never less"
+    # "Total Purchases" is the sum of the two lines right over it whatever "Total Foreign" is of the countries
+    def printed(table):
+        return [line.label for line in table.tables[0].printed]
+    assert printed(_tab(sheet([shown[0] + 120, shown[1] + 400], shown_all))) == ["Total Purchases"], "no cell withheld: 120 short is no tie"
+    assert printed(_tab(sheet([round(shown[0] * 1.1), round(shown[1] * 1.1)]))) == ["Total Purchases"], "ten percent more than the shown figures is no total"
+    assert printed(_tab(sheet([shown[0] - 120, shown[1] - 400]))) == ["Total Purchases"], "withheld cells hold what the total lacks, never less"
     plain = [["Country", "Purchases", "Shipments"], ["A", 6712, 3620], ["B", 6908, 11110], ["C", 16557, 10019], ["D", 3214, 1961],
              ["E", 1773, 1187], ["F", round((6712 + 6908 + 16557 + 3214 + 1773) * 1.01), round((3620 + 11110 + 10019 + 1961 + 1187) * 1.01)]]
     assert not _tab(plain).tables[0].printed, "a header over the figures holds no digit and withholds nothing"
@@ -1634,6 +3328,419 @@ def test_a_label_columns_leader_dots_are_the_pages():
     # a label that is a year under its leader is read as the year it is
     years = _tab([["Year", "Amount"], ["1990.....", 1], ["1991.....", 2], ["1992.....", 3]]).tables[0]
     assert [cell_text(line.cells.get(0)) for line in years.lines] == ["1990", "1991", "1992"]
+
+
+def test_the_first_of_a_tables_headings_is_no_header_line():
+    """A table sets "both sexes", "men" and "women" each alone over the same years (HiTab train, 2026-12-25), and an
+    international one "United States: | US", "Canada: | CA" over theirs. The first of them stands right under the header
+    and was read as its last line: it named the label column, and the figures of both sexes stood under no heading
+    beside the men's and the women's. A header's last line that stands over its lines as other lines of the table, with
+    other words, stand over theirs is the first of the headings. A stub's own name on its line is still a header line:
+    the lines under it are not indented under it, or no line like it stands over any."""
+    years = [1976, 1989, 2014]
+
+    def block(name, at):
+        return [[name], *[[year, round(at + i * 1.3, 1), round(at / 9 + i, 1)] for i, year in enumerate(years)]]
+    rows = [["", "employment rate", "unemployment rate"], ["", "percent", "percent"], *block("both sexes", 60.1), *block("men", 70.2), *block("women", 48.3)]
+    table = _tab(rows, rowIndents=[[at, 3] for at, row in enumerate(rows) if row[0] in years]).tables[0]
+    assert table.header_rows == (1, 2) and table.columns[1].name == "employment rate percent", (table.header_rows, [column.name for column in table.columns])
+    assert [line.section for line in table.lines] == [(name,) for name in ("both sexes", "men", "women") for _ in years], [line.section for line in table.lines]
+
+    def kept(rows, heads, **more):
+        grid = Grid(tab_from_json({"name": "S", "rows": rows, **more}))
+        return sorted(line_roles._first_of_the_headings({r: [] for r in heads}, grid, line_facts(grid)))
+    # a label and its code over the years, as the other countries stand over theirs
+    coded = [["Country", "FIPS code", "Unemployed", ""], ["", "", "Number", "Percent"], ["United States:", "US"], ["1980", "", 7637, 7.1], ["1990", "", 7047, 5.6],
+             ["Canada:", "CA"], ["1980", "", 865, 7.5], ["1990", "", 1164, 8.1]]
+    under = [[3, 2], [4, 2], [6, 2], [7, 2]]
+    assert kept(coded, (1, 2, 3), rowIndents=under) == [1, 2]
+    # near neighbour: the stub's name over a line of its own place, the regions after it over their states
+    stub = [["", "2019", "2020"], ["Region"], ["United States", 100, 110], ["Northeast"], ["Maine", 20, 21], ["Vermont", 30, 35], ["South"], ["Texas", 25, 28], ["Florida", 25, 26]]
+    assert kept(stub, (1, 2), rowIndents=[[4, 2], [5, 2], [7, 2], [8, 2]]) == [1, 2]
+    # negative: the stub's name over lines indented under it, and no other line stands so over any
+    assert kept([["", "2019", "2020"], ["Region"], ["Maine", 20, 21], ["Vermont", 30, 35], ["Texas", 25, 28]], (1, 2), rowIndents=[[2, 2], [3, 2], [4, 2]]) == [1, 2]
+
+
+def test_dots_before_a_label_that_begins_with_a_digit_say_its_level():
+    """The Statistical Abstract indents its labels with dots, two a level ("Age:" over "..Under 15 years", "..15 to 24
+    years"). A label that begins with a digit kept its dots and no level: "Under 15 years" stood under "Male" and "15 to
+    24 years" beside it; 114 of the 681 open tables that write dots have both kinds (2026-12-25). Two dots or more are no
+    figure's; the one dot of ".5" is."""
+    from engine.program.semantics import cell_text
+    rows = [["Characteristic", "Persons"], ["Male", 90], ["..Under 15 years old", 20], ["..15 to 24 years old", 40], ["..25 years old and over", 30],
+            ["Female", 80], ["..Under 15 years old", 10], ["..15 to 24 years old", 30], ["..25 years old and over", 40]]
+    table = _tab(rows).tables[0]
+    lines = sorted([*table.lines, *table.printed], key=lambda line: line.row)
+    ages = ["Under 15 years old", "15 to 24 years old", "25 years old and over"]
+    assert [cell_text(line.cells[0]) for line in lines] == ["Male", *ages, "Female", *ages], [cell_text(line.cells[0]) for line in lines]
+    assert [line.section for line in lines if line.row not in (2, 6)] == [("Male",)] * 3 + [("Female",)] * 3, [line.section for line in lines]
+    # near neighbour: a figure's own dot, and labels that begin with one dot, are read as they are written
+    doses = _tab([["Dose", "Note", "Patients"], [".5", "low", 4], [".25", "lower", 6], [".75 to 1", "high", 5], [".1", "least", 7]]).tables[0]
+    assert [line.cells[0].value for line in doses.lines] == [0.5, 0.25, ".75 to 1", 0.1] and all(line.section == () for line in doses.lines), [line.cells[0].value for line in doses.lines]
+
+
+def test_two_dots_before_a_label_say_its_level_wherever_they_stand():
+    """The Statistical Abstract's timber table (2026-12-25): "..Softwoods" and "..Hardwoods" under each source, four
+    labels among the notes' twenty-two, kept their dots and stood under no source, and "Total | 14,990" was a line like
+    them; so in 130 of the 674 published tables that write dots, where these are few. Two dots or four begin no name;
+    three do."""
+    from engine.program.semantics import cell_text
+
+    def read(rows):
+        table = _tab(rows).tables[0]
+        return {line.row: (cell_text(line.cells[0]), line.section, line.role) for line in [*table.lines, *table.printed]}
+    notes = [["Note: rounded."], ["Source: a survey of mills."], ["For more, see the report."], ["Released in May."], ["Units: thousand cords."]]
+    wood = [["Source", "Total", "Sawlogs", "Pulpwood"], ["Growing stock", 13002, 6781, 4105], ["..Softwoods", 8897, 5030, 2741], ["..Hardwoods", 4105, 1751, 1364],
+            ["Other sources", 1988, 397, 850], ["Imports", 730, 210, 95], ["Stumps", 415, 38, 61], ["Limbs", 377, 12, 40], ["Bark", 291, 7, 33], ["Dust", 118, 3, 9], ["Residue", 95, 2, 4]]
+    lines = read(wood + notes)
+    assert lines[3][:2] == ("Softwoods", ("Growing stock",)) and lines[4][:2] == ("Hardwoods", ("Growing stock",)) and lines[2][2] == "subtotal", lines
+    assert lines[5][:2] == ("Other sources", ()) and lines[6][:2] == ("Imports", ()), lines
+    # one such label is enough, and four dots stand a step further in
+    retail = [["Kind of store", "Sales", "Online"], ["Furniture", 77569, 90], ["Food", 417433, 27], ["Fuel", 191887, 4], ["Clothing", 149433, 12], ["Other", 134113, 4031],
+              ["..By mail or phone", 80366, 4010], ["....By phone", 20133, 0]]
+    lines = read(retail)
+    assert lines[7][:2] == ("By mail or phone", ("Other",)) and lines[8][:2] == ("By phone", ("Other", "By mail or phone")), lines
+    # a rate lies among its parts', and amounts may overlap, where a line comes back to its place after them; a heading
+    # has no figures to ask
+    research = [["Industry", "2008", "2009"], ["Food", 0.4, 0.5], ["Chemicals", 5.2, 5.9], ["Computers", 10.3, 9.0], ["..Semiconductors", 8.3, 7.9], ["..Instruments", 15.2, 12.0],
+                ["Machinery", 3.5, 3.9], ["Games:"], ["..College", 6.1, 6.6], ["Paper", 1.2, 1.4], ["Metals", 0.4, 0.5], ["Plastics", 1.9, 2.0]]
+    lines = read(research)
+    assert lines[5][:2] == ("Semiconductors", ("Computers",)) and lines[7][1] == () and lines[9][:2] == ("College", ("Games:",)), lines
+    rivers = [["Waterway", "2008", "2009"], ["Great Lakes", 148, 167], ["Gulf", 103, 115], ["Mississippi River system", 528, 659], ["..Main stem", 384, 475], ["..Ohio River system", 204, 260], ["Columbia River", 42, 51],
+              ["Snake River", 4, 5], ["Hudson", 17, 19], ["Delaware", 24, 26], ["Willamette", 6, 7], ["Sacramento", 9, 8]]
+    lines = read(rivers)
+    assert lines[5][:2] == ("Main stem", ("Mississippi River system",)) and lines[7][1] == (), lines
+    # near neighbours: no part of the line over it is a total set in under the lines it adds, a line beside a first one
+    # the printer left without dots, or the end of the list ("Puerto Rico" after the last of the states); the dots go
+    corn = [["Item", "2008", "2009"], ["Acreage", 86, 80], ["Beginning stocks", 1304, 1624], ["Production", 13038, 12092], ["Imports", 15, 14], ["..Total supply", 14357, 13731], ["Exports", 2437, 1858],
+            ["Ending stocks", 967, 1624], ["Yield", 160, 154], ["Price", 4, 3], ["Loans", 71, 64], ["Payments", 2, 2]]
+    assert read(corn)[6][:2] == ("Total supply", ()), read(corn)
+    incomes = [["Income", "Rate", "Theft"], ["Owned", 116, 81], ["Rented", 167, 120], ["Urban", 169, 117], ["Suburban", 121, 88], ["Rural", 114, 74], ["North", 98, 69], ["South", 130, 90],
+               ["Under $7,500", 204, 128], ["..$7,500 to $14,999", 167, 109], ["..$15,000 or more", 143, 105]]
+    lines = read(incomes)
+    assert [lines[r][:2] for r in (10, 11)] == [("$7,500 to $14,999", ()), ("$15,000 or more", ())], lines
+    states = [["State", "Permits", "Value", "Coastal", "Border"], ["Texas", 881, 9120, 12, 9], ["Utah", 104, 1310, 0, 0], ["Vermont", 21, 260, 0, 1], ["Virginia", 310, 4400, 7, 0], ["Washington", 333, 5100, 9, 2],
+              ["Wisconsin", 164, 2010, 0, 0], ["Wyoming", 19, 230, 0, 0], ["..Guam", 6, 71, 0, 0], ["..Puerto Rico", 72, 640, 0, 0]]
+    lines = read(states)
+    assert [lines[r][:2] for r in (9, 10)] == [("Guam", ()), ("Puerto Rico", ())], lines
+    # near neighbours: the three dots of a title, the ellipsis's one character, a path's two dots
+    albums = [["Title", "Year", "Sales"], ["Kill 'Em All", 1983, 412], ["Load", 1996, 875], ["...And Justice for All", 1988, 650], ["\u2026Baby One More Time", 1999, 1300], ["Reload", 1997, 480]]
+    lines = read(albums)
+    assert [lines[r][0] for r in (4, 5)] == ["...And Justice for All", "\u2026Baby One More Time"] and all(line[1] == () for line in lines.values()), lines
+    lines = read([["File", "Lines", "Size"], ["notes.txt", 41, 1830], ["../reports/may.csv", 212, 9400], ["../reports/june.csv", 230, 9900], ["..\\old.csv", 12, 310]])
+    assert [lines[r][0] for r in (3, 4, 5)] == ["../reports/may.csv", "../reports/june.csv", "..\\old.csv"] and all(line[1] == () for line in lines.values()), lines
+    # negative: one dot begins a name
+    lines = read([["Tool", "Teams", "Tickets"], ["Java", 14, 310], [".NET", 9, 122], [".htaccess", 2, 17], ["Python", 21, 455]])
+    assert [lines[r][:2] for r in (3, 4)] == [(".NET", ()), (".htaccess", ())], lines
+
+
+def test_a_heading_ends_where_the_lines_come_back_to_its_indent():
+    """The Statistical Abstract's vehicles in crashes (2026-12-25): "Light trucks:" over its four kinds, then "Large
+    truck" and "Bus" at the heading's own indent, kinds of vehicle beside it. Every line down to the next heading was
+    read under it, in 166 of 2,658 open tables: "how many kinds of light truck" counted buses. A heading the line under
+    it is indented under ends where a line comes back to its place."""
+    rows = [["Vehicle", "Crashes", "Deaths"], ["Passenger cars", 5200, 18], ["Light trucks:"], ["Pickup", 1380, 8], ["Van", 620, 2], ["Large truck", 290, 3], ["Bus", 57, 1],
+            ["Motorcycles:"], ["Touring", 33, 4], ["Sport", 21, 5]]
+    indents = [[3, 2], [4, 2], [8, 2], [9, 2]]
+
+    def sections(rows, indents, **more):
+        table = _tab_heads(rows, {1}, rowIndents=indents, **more).tables[0]
+        return {(line.row, line.label): line.section for line in [*table.lines, *table.printed]}
+    read = sections(rows, indents)
+    assert read[(4, "Pickup")] == read[(5, "Van")] == ("Light trucks:",) and read[(6, "Large truck")] == read[(7, "Bus")] == (), read
+    assert read[(9, "Touring")] == ("Motorcycles:",), read
+    # near neighbour: a label found so under several headings belongs to each, with the lines before it
+    court = [["Offence", "Cases", "Days"], ["Violent"], ["Homicide", 5, 40], ["Assault", 60, 21], ["Total", 72, 30], ["Property"], ["Theft", 90, 11], ["Fraud", 30, 13], ["Total", 131, 12]]
+    read = sections(court, [[2, 2], [3, 2], [6, 2], [7, 2]])
+    assert read[(5, "Total")] == ("Violent",) and read[(9, "Total")] == ("Property",), read
+    # a printed total over its own lines closes no heading whose name it says: it is the first line under it
+    oecd = [["Region", "2015", "2020"], ["OECD"], ["OECD Americas", 121, 124], ["United States", 97, 100], ["Mexico", 24, 24], ["OECD Europe", 79, 80], ["Other"], ["Africa", 22, 24], ["Asia", 47, 49]]
+    read = sections(oecd, [[2, 2], [3, 4], [4, 4], [5, 2], [7, 2], [8, 2]])
+    assert read[(4, "United States")] == ("OECD", "OECD Americas") and read[(6, "OECD Europe")] == ("OECD",), read
+    # nor does a line come back to its place before the total that says its name, set far right of both
+    costs = [["Expense", "Q1", "Q2", "Q3", "Q4"], ["Staff costs"], ["Wages", 110, 125, 131, 140], ["Training", 22, 25, 27, 29], ["Hiring", 0, 0, 0, 0], ["Notices", 7, 9, 12, 8],
+             ["Total staff costs", 139, 159, 170, 177], ["Rent", 31, 32, 35, 36], ["Power", 8, 7, 6, 9]]
+    read = sections(costs, [[2, 4], [3, 4], [5, 4], [6, 9]])
+    assert all(read[key][:1] == ("Staff costs",) for key in read if key[0] <= 7) and read[(8, "Rent")] == (), read
+    # a total of lines beside the heading is none of its block
+    airmen = [["Licence", "2023", "2024"], ["Airplane"], ["Private", 174155, 172012], ["Commercial", 118314, 109727], ["Rotorcraft", 13630, 13429], ["Mechanic", 3484, 3378], ["Repairer", 413, 400],
+              ["Dispatcher", 274, 265], ["Ground staff", 4171, 4043], ["Cabin crew", 3206, 2464]]
+    read = sections(airmen, [[2, 2], [3, 2]])
+    assert read[(4, "Commercial")] == ("Airplane",) and read[(5, "Rotorcraft")] == read[(9, "Ground staff")] == () and read[(7, "Repairer")] == ("Ground staff",), read
+    # negative: with no indent under it a heading says nothing of its end, and stands over every line to the next one
+    read = sections(rows, [], rowStyles=[[2, 1, 1, 0, 0], [7, 1, 1, 0, 0]])
+    assert read[(4, "Pickup")] == read[(7, "Bus")] == ("Light trucks:",), read
+
+
+def test_a_heading_closes_the_headings_set_further_in_right_above_it():
+    """A sheet of credit terms (18 of 1,500 office workbooks, 2026-12-25): "Counterparty" and "Guarantor", left blank,
+    under "Eligible parties", then "Collateral threshold" level with that one, over its own lines. The heading read each
+    heading right above it as one it stands under, whatever the indent: "Rated A" stood under all four."""
+    rows = [["Term", "Party A", "Party B"], ["Eligible parties"], ["Counterparty"], ["Guarantor"], ["Collateral threshold"], ["Rated A", 50, 40], ["Rated B", 10, 5]]
+
+    def sections(rows, indents):
+        table = _tab_heads(rows, {1}, rowIndents=indents, rowStyles=[[r, 1, 1, 0, 0] for r, row in enumerate(rows) if r and len(row) == 1]).tables[0]
+        return {line.label: line.section for line in [*table.lines, *table.printed]}
+    read = sections(rows, [[2, 2], [3, 2], [5, 2], [6, 2]])
+    assert read["Rated A"] == read["Rated B"] == ("Collateral threshold",), read
+    # near neighbour: a heading right under another of its level, or indented under it, stands under it still
+    read = sections([["Term", "Party A", "Party B"], ["Eligible parties"], ["Collateral threshold"], ["By rating"], ["Rated A", 50, 40], ["Rated B", 10, 5]], [[3, 2], [4, 4], [5, 4]])
+    assert read["Rated A"] == ("Eligible parties", "Collateral threshold", "By rating"), read
+    # negative: with no indent at all, the headings right above a line are all over it
+    read = sections(rows, [])
+    assert read["Rated B"] == ("Eligible parties", "Counterparty", "Guarantor", "Collateral threshold"), read
+
+
+def test_a_block_under_the_tables_own_header_again_stands_under_no_other_blocks_words():
+    """A tractor's tests by engine speed (sb_56953, 2026-12-25): the header is printed over each block, "Engine HS" in it,
+    then "Engine LS", then "Engine HS" again. The last block stood under "Engine LS" and was averaged with its lines; so
+    did every week of a calendar after the one whose weekdays stand beside a cell of another list."""
+    def sections(*blocks, **more):
+        rows, heads = [], set()
+        for header, lines in blocks:
+            heads |= {len(rows) + at for at in range(1, len(header) + 1)}
+            rows += [*header, *lines]
+        return {line.cells[0].value: line.section for table in _tab_heads(rows, heads, **more).tables for line in table.lines}
+    first, second, third = [["a1", 700, 468.1], ["a2", 800, 409.6]], [["b1", 1200, 482.3], ["b2", 1300, 445.2]], [["c1", 1300, 464.9], ["c2", 1400, 431.7]]
+    high, low, middle = ([["Test", f"Engine {speed}", "Torque"]] for speed in ("HS", "LS", "MS"))
+    got = sections((high, first), (low, second), (high, third))
+    assert got == {"a1": (), "a2": (), "b1": ("Engine LS",), "b2": ("Engine LS",), "c1": (), "c2": ()}, got
+    # the same with the words on a line of their own, printed again as over the first block
+    names = ["Test", "Speed", "Torque"]
+    high_over, low_over = ([[f"Engine {speed}"], names] for speed in ("HS", "LS"))
+    got = sections((high_over, first), (low_over, second), (high_over, third))
+    assert got["b2"] == ("Engine LS",) and got["a1"] == got["c1"] == got["c2"] == ("Engine HS",), got
+    # near neighbours: a header printed again as it was, at the top of a page, ends no heading, and the names alone printed
+    # again under a block's title do not end that title
+    got = sections((high, [["Diesel engines"], *first]), (high, third), rowIndents=[[2, 2], [3, 2], [5, 2], [6, 2]])
+    assert got["a1"] == got["c2"] == ("Diesel engines",), got
+    got = sections((high_over, first), (low_over, second), ([names], third))
+    assert got["a1"] == ("Engine HS",) and got["b1"] == got["c1"] == got["c2"] == ("Engine LS",), got
+    # negative: a block whose header says other words again stands under those
+    got = sections((high, first), (low, second), (middle, third))
+    assert got["b2"] == ("Engine LS",) and got["c1"] == ("Engine MS",), got
+
+
+def test_where_the_first_line_and_the_last_add_the_others_up_the_last_is_the_total():
+    """A trading desk's daily result (10 of 1,500 office workbooks, 2026-12-25): one line of figures, lines of zeros
+    under it, and their total. Each end adds up the others, and the first was read as the total: "Hedges" was left out
+    of the lines and "Result" counted with them."""
+    rows = [["Book", "Gas", "Power"], ["Trading:"], ["Hedges", 10, 12], ["Transport", 0, 0], ["Storage", 0, 0], ["Reserve", 0, 0], ["Fees", 0, 0], ["Result", 10, 12], ["Leasing:"], ["Rent", 4, 3], ["Repairs", 2, 7]]
+    indents = [[r, 2] for r in (2, 3, 4, 5, 6, 7, 9, 10)]
+
+    def printed(rows):
+        table = _tab_heads(rows, {1}, rowIndents=indents).tables[0]
+        return [line.label for line in table.printed], len(table.lines)
+    assert printed(rows) == (["Result"], 7), printed(rows)
+    # near neighbour: a total printed first, over lines that add up to it alone, is the first
+    first = [rows[0], rows[1], ["Result", 13, 14], ["Transport", 1, 2], ["Storage", 5, 4], ["Reserve", 4, 7], ["Fees", 2, 0], ["Hedges", 1, 1], *rows[8:]]
+    assert printed(first) == (["Result"], 7), printed(first)
+    # negative: lines that add up to neither end have no total
+    none = [rows[0], rows[1], ["Hedges", 100, 120], ["Transport", 10, 0], ["Storage", 0, 30], ["Reserve", 0, 0], ["Fees", 20, 0], ["Result", 45, 210], *rows[8:]]
+    assert printed(none) == ([], 8), printed(none)
+
+
+def test_labels_stepped_over_the_leading_columns_are_one_column():
+    """Illinois' tax collections by month (gv_il_dor, 2026-12-25; 48 layouts of 1,500 office workbooks): a heading in
+    column A, its lines' labels in column B, the lines under one of those in column C. Three label columns, each blank
+    on the others' lines, and a line back in column B stood under the heading of column B whose lines are in column C.
+    A label's column is its indent: one column of labels, each line under the ones it is set in from."""
+    rows = [["Collections", "", "", "July", "August"], ["By tax:"], ["", "Sales", "", 2209, 2101], ["", "Fuel", "", 254, 261], ["Deposits:"], ["", "Treasury", "", 60, 48], ["", "Comptroller:"],
+            ["", "", "Current month", "614", "588"], ["", "", "Prior month", 530, 614], ["", "Transit", "", 17, 11], ["Receipts", "", "", 2463, 2310], ["Refunds", "", "", 41, 60]]
+    model = _tab_heads(rows, {1})
+    table = model.tables[0]
+    read = {line.cells[0].raw: line.section for line in [*table.lines, *table.printed]}
+    assert [column.name for column in table.columns] == ["Collections", "July", "August"], [column.name for column in table.columns]
+    assert read == {"Sales": ("By tax:",), "Fuel": ("By tax:",), "Treasury": ("Deposits:",), "Current month": ("Deposits:", "Comptroller:"), "Prior month": ("Deposits:", "Comptroller:"),
+                    "Transit": ("Deposits:",), "Receipts": (), "Refunds": ()}, read
+    stands = {line.cells[0].raw: (line.cells[0].row, line.cells[0].col) for line in table.lines}
+    assert stands["Sales"] == (3, 2) and stands["Prior month"] == (9, 3) and stands["Refunds"] == (12, 1), stands      # each label where the sheet has it
+    # a line of figures is over the lines set in from it as a heading is, its name merged over the label columns
+    rows = [["Item", "", "2023", "2024", "2025"], ["", "", "est.", "est.", "plan"], ["Sales taxes", "", 150, 163, 170], ["", "Retail", 100, 109, 113], ["", "Use", 50, 54, 57],
+            ["Property taxes", "", 80, 84, 90], ["", "State", 47, 50, 52], ["", "Local", 33, 34, 38]]
+    table = _tab_heads(rows, {1, 2}, merges=[{"s": {"r": 0, "c": 0}, "e": {"r": 1, "c": 1}}]).tables[0]
+    read = {line.cells[0].raw: line.section for line in [*table.lines, *table.printed]}
+    assert [column.name for column in table.columns] == ["Item", "2023 est.", "2024 est.", "2025 plan"], [column.name for column in table.columns]
+    assert read["Use"] == ("Sales taxes",) and read["Local"] == ("Property taxes",) and read["Property taxes"] == () and [line.row for line in table.printed] == [3, 6], read
+    # near neighbours: totals set right of the lines over them are no lines of the last of those; two columns the header
+    # names, or a column written beside the other's labels, stay two
+    rows = [["", "", "Q1", "Q2"], ["Full time", "", 61, 64], ["Part time", "", 12, 11], ["", "On the books", 70, 77], ["Contractors", "", 8, 9], ["", "All workers", 79, 84], ["Vacancies", "", 3, 2]]
+    table = _tab_heads(rows, {1}).tables[0]
+    assert [column.kind for column in table.columns] == [V_TEXT, V_NUMBER, V_NUMBER] and all(line.section == () for line in table.lines), [(line.label, line.section) for line in table.lines]
+    rows = [["Region", "State", "Sales"], ["East", "", 100], ["", "New York", 61], ["", "Maine", 37], ["West", "", 200], ["", "Texas", 120], ["", "Ohio", 83]]
+    assert [column.name for column in _tab_heads(rows, {1}).tables[0].columns] == ["Region", "State", "Sales"]
+    rows = [["", "", "Sales"], ["East", "New York", 61], ["", "Maine", 37], ["West", "Texas", 120], ["", "Ohio", 83], ["North", "", 14], ["South", "", 15]]
+    assert [column.kind for column in _tab_heads(rows, {1}).tables[0].columns] == [V_TEXT, V_TEXT, V_NUMBER]
+    # where the first column holds headings alone the labels stand in one column as they are, and the headings are no lines
+    rows = [["", "", "Jan", "Feb"], ["Canada"], ["", "Gas", 139, 120], ["", "Power", 31, 45], ["Mexico"], ["", "Oil", 12, 15]]
+    table = _tab_heads(rows, {1}).tables[0]
+    assert [(line.row, line.section) for line in table.lines] == [(3, ("Canada",)), (4, ("Canada",)), (6, ("Mexico",))] and next(column for column in table.columns if column.role != "spacer").letter == "B", table.lines
+    # negative: a first column the header names is a column, its name filled down
+    rows = [["Region", "", "Jan", "Feb"], ["Canada"], ["", "Gas", 139, 120], ["", "Power", 31, 45], ["Mexico"], ["", "Oil", 12, 15]]
+    table = _tab_heads(rows, {1}).tables[0]
+    assert [line.cells[0].raw for line in table.lines] == ["Canada"] * 3 + ["Mexico"] * 2 and table.columns[0].name == "Region", table.lines
+
+
+def test_a_header_printed_again_is_a_header_wherever_one_of_them_is():
+    """A sheet prints its header over each of its blocks, and the line model read only the last as one (2026-12-25): the
+    others were records, and the blocks under them had columns called "A", "B", "C". The words are the header's own, in
+    its columns, so each is a header, and the lone label over it names its block, in a table of words alone too."""
+    names = ["Event", "Unit", "Expected impact", "Action", "Status"]
+    events = [["Rate cases"], names, ["Tariff filing", "Pipelines", "Higher rates in the north", "Comment", "Open"], ["Hearing", "Retail", "Delay to summer", "Attend", "Set"], [],
+              ["Rule makings"], names, ["Storage rule", "Pipelines", "More reporting", "Comment", "Open"], ["Metering", "Retail", "New meters by spring", "None", "Closed"], [],
+              ["Court cases"], names, ["Appeal", "Trading", "Refund possible", "Brief", "Filed"]]
+    model = _tab(events)
+    assert [line.row for line in model.lines if line.role == HEADER] == [2, 7, 12] and len(model.tables) == 1, [(line.row, line.role) for line in model.lines]
+    table = model.tables[0]
+    assert [column.name for column in table.columns] == names
+    assert [(line.row, line.section) for line in table.lines] == [(3, ("Rate cases",)), (4, ("Rate cases",)), (8, ("Rule makings",)), (9, ("Rule makings",)), (13, ("Court cases",))]
+    # one word of it may differ, and a block may hold no line
+    names = ["Line No", "Account", "Kind", "Reference", "Other"]
+    ledger = [names, [2, "BTY1", "Inv", 9814], [], [], names, [], [], ["Line No", "Subaccount", "Kind", "Reference", "Other"], [1, "ATY1", "CR", 9814], [], [], names]
+    assert {r: role for r, role in _roles(_tab(ledger)).items() if role != "blank"} == {1: HEADER, 2: "record", 5: HEADER, 8: HEADER, 9: "record", 12: HEADER}
+    # near neighbour: a line the model calls a header says words many records say in those columns, so they are values
+    homes = [["Alder House", "Jersey", "City", "NJ", 129, "Oil"], ["Birch House", "Jersey", "City", "NJ", 131, "Oil"], ["Cedar House", "Jersey", "City", "NJ", 88, "Gas"], ["Dogwood House", "Jersey", "Heights", "NJ", 45, "Oil"]]
+
+    def again(rows, heads):
+        found, grid = {r: ["line_model"] for r in heads}, Grid(tab_from_json({"name": "S", "rows": rows}))
+        line_roles._printed_again(found, grid, line_facts(grid), {})
+        return sorted(found)
+    assert again(homes, [2]) == [2] and again(events, [12]) == [2, 7, 12]
+    # nor do two records alike in all but their name begin a block, whether apart or one right under the other
+    apart = [["Alder House", "Jersey", "City", "NJ", 129, "Oil"], ["Birch House", "Troy", "Hills", "NY", 131, "Gas"], ["Cedar House", "Lodi", "Park", "PA", 88, "Coal"], ["Dogwood House", "Jersey", "City", "NJ", 45, "Oil"]]
+    assert again(apart, [1]) == [1] and again([apart[0], apart[3], apart[1]], [1]) == [1]
+    # negative: two words in common are two tables that both hold a name and a date; the same mark three times is one word
+    lists = [["Name", "Date", "Price"], ["Alder", 44392, 12], [], ["Name", "Date", "Height"], ["Birch", 44393, 31]]
+    marks = [["Alder", "NA", "NA", "NA"], ["Birch", "NA", "NA", "NA"], ["Cedar", 4, 5, 6]]
+    assert again(lists, [1]) == [1] and again(marks, [1]) == [1]
+
+
+def test_a_total_set_in_alone_says_nothing_of_its_headings_end():
+    """The border patrol's apprehensions (2026-12-25): "Border", then "..Total" set in over "Southwest", "Coastal" and
+    "Northern" at the heading's own place: the printer sets a total in, and the three are the borders."""
+    rows = [["Characteristic", "2009", "2010"], ["Border"], ["Total", 556041, 463382], ["Southwest", 540865, 447731], ["Coastal", 8370, 8220], ["Northern", 6806, 7431],
+            ["Gender"], ["Total", 556041, 463382], ["Male", 463040, 387190], ["Female", 93001, 76192]]
+
+    def sections(rows, indents):
+        table = _tab_heads(rows, {1}, rowIndents=indents).tables[0]
+        return {(line.row, line.label): line.section[:1] for line in [*table.lines, *table.printed]}
+    read = sections(rows, [[2, 2], [7, 2]])
+    assert all(read[key] == ("Border",) for key in [(4, "Southwest"), (5, "Coastal"), (6, "Northern")]) and read[(9, "Male")] == ("Gender",), read
+    # near neighbour: a line set in beside the total says it, and the lines come back to the heading's place are beside it
+    trucks = [["Vehicle", "Crashes", "Deaths"], ["Light trucks:"], ["Total", 2000, 104], ["Pickup", 1380, 81], ["Van", 620, 23], ["Large truck", 290, 13], ["Bus", 57, 1], ["Motorcycles:"], ["Touring", 33, 4], ["Sport", 21, 5]]
+    read = sections(trucks, [[2, 2], [3, 2], [4, 2], [8, 2], [9, 2]])
+    assert read[(5, "Van")] == ("Light trucks:",) and read[(6, "Large truck")] == read[(7, "Bus")] == (), read
+    # negative: no line is set in at all
+    read = sections(rows, [])
+    assert read[(4, "Southwest")] == ("Border",), read
+
+
+def test_a_line_stands_under_all_that_the_line_over_it_stands_under():
+    """The Census Bureau's construction spending (the generated sweep, 2026-12-25): "Total private" adds "Residential"
+    and "Nonresidential", set level with it, and the kinds of nonresidential building are indented under theirs.
+    "Office" stood under "Nonresidential" alone, the private one and the public one alike, so "private office
+    construction" found the two. A line stands under what the line over it stands under, by its indent or by the total
+    that adds it."""
+    rows = [["Type", "Jun", "Jul", "Aug", "Sep"], ["Total private", 1610, 1655, 1700, 1810], ["Residential", 850, 875, 900, 950], ["Nonresidential", 760, 780, 800, 860],
+            ["Office", 280, 290, 300, 330], ["Hotel", 190, 200, 200, 210], ["Factory", 270, 271, 280, 300],
+            ["Total public", 470, 486, 500, 529], ["Residential", 9, 11, 10, 11], ["Nonresidential", 461, 475, 490, 518], ["Office", 81, 85, 90, 97], ["School", 240, 245, 250, 261], ["Road", 120, 125, 130, 140]]
+    indents = [[r, 2] for r in (4, 5, 6, 10, 11, 12)]
+
+    def sections(rows, indents):
+        table = _tab_heads(rows, {1}, rowIndents=indents).tables[0]
+        return {(line.row, line.label): line.section for line in [*table.lines, *table.printed]}
+    read = sections(rows, indents)
+    assert read[(4, "Nonresidential")] == ("Total private",) and read[(5, "Office")] == ("Total private", "Nonresidential"), read
+    assert read[(10, "Nonresidential")] == ("Total public",) and read[(11, "Office")] == ("Total public", "Nonresidential"), read
+    # a total set right of the lines it adds is no part of the last of them, and a line with no label is over none
+    foot = [["Expense", "Q1", "Q2", "Q3", "Q4"], ["Rent", 31, 32, 35, 36], ["Wages", 110, 125, 131, 140], ["Benefits", 22, 25, 27, 29], ["Supplies", 7, 9, 12, 8], ["Total costs", 170, 191, 205, 213]]
+    read = sections(foot, [[3, 2], [5, 6]])
+    assert read[(4, "Benefits")] == ("Wages",) and read[(6, "Total costs")] == (), read
+    places = [["Place", "2019", "2020"], ["Residents", 910, 925], ["Visitors", 60, 71], ["", 5, 6], ["Canada", 21, 29], ["Mexico", 30, 31]]
+    read = sections(places, [[4, 2], [5, 2]])
+    assert read[(5, "Canada")] == read[(6, "Mexico")] == ("Visitors",), read
+    # near neighbour: one total adds "United States" and the islands typed a step right of it, so none is part of the other
+    trade = [["Partner", "Exports", "Imports"], ["North America", 640, 757], ["Canada", 280, 315], ["United States", 330, 410], ["Aruba", 10, 11], ["Bahamas", 20, 21]]
+    read = sections(trade, [[2, 2], [3, 2], [4, 4], [5, 4]])
+    assert set(read.values()) == {(), ("North America",)}, read
+    # nor of a line that total adds within a subtotal: the blunt instrument is counted beside the firearms, not among them
+    weapons = [["Weapon", "2001", "2002", "2003"], ["Killed on duty", 142, 156, 152], ["Firearms", 61, 71, 65], ["Handgun", 46, 48, 44], ["Rifle", 11, 17, 15], ["Type not reported", 4, 6, 6],
+               ["Blunt instrument", 9, 13, 11], ["Vehicle", 72, 72, 76], ["Killed by accident", 76, 75, 81]]
+    read = sections(weapons, [[2, 2], [3, 4], [4, 4], [6, 2], [7, 2]])
+    assert read[(7, "Blunt instrument")] == read[(8, "Vehicle")] == ("Killed on duty",) and read[(6, "Type not reported")] == ("Killed on duty", "Firearms"), read
+    # but a line that may be some of the subtotal's last line, printed under it with no figure of the sum, is of that line
+    born = [["Region", "2008", "2009"], ["Latin America", 20150, 20455], ["Caribbean", 3411, 3465], ["Central America", 14195, 14393], ["Mexico", 11410, 11478], ["Belize", 47, 51], ["Other", 2738, 2864],
+            ["El Salvador", 1078, 1149], ["South America", 2544, 2597], ["Asia", 10352, 10652]]
+    read = sections(born, [[2, 2], [3, 2], [4, 4], [5, 4], [6, 4], [7, 6], [8, 2]])
+    assert read[(8, "El Salvador")] == ("Latin America", "Central America", "Other") and read[(9, "South America")] == ("Latin America",), read
+    # negative: lines no total adds stand under the line they are indented under, and under nothing else
+    loose = [["Item", "Rate", "Change"], ["Food", 3.1, 0.2], ["Bread", 2.0, 0.4], ["Milk", 4.5, 0.1], ["Rent", 5.2, 0.3], ["Flat", 5.9, 0.6]]
+    read = sections(loose, [[2, 2], [3, 2], [5, 2]])
+    assert read[(3, "Bread")] == ("Food",) and read[(6, "Flat")] == ("Rent",) and read[(5, "Rent")] == (), read
+
+
+def test_a_label_printed_on_two_lines_is_one_label():
+    """The Census Bureau's retail sales (the generated sweep, 2026-12-25) print a long label on two lines, the figures on
+    the second: "444 | Building material & garden eq. &" over "supplies dealers | 45914". The first was a heading over
+    every kind of business to the next one, the second a line of half a name with no code, and four of the thirteen
+    kinds of business were lost. The two are one line, which holds the code; the code keeps its own address."""
+    rows = [["NAICS", "Kind of business", "Oct", "Sep"], [441, "Motor vehicle & parts dealers", 136152, 137375], [443, "Electronics stores", 7537, 7519],
+            [444, "Building material & garden eq. &"], ["", "supplies dealers", 45914, 43898], [445, "Food & beverage stores", 86408, 83208],
+            [448, "Clothing & clothing accessories"], ["", "stores", 25724, 23723], [452, "General merchandise stores", 83489, 77139], [454, "Nonstore retailers", 134622, 126105],
+            [722, "Food services & drinking places", 103511, 95236]]
+    table = _tab(rows, rowIndents=[[4, 2], [7, 2]]).tables[0]
+    lines = {line.row: line for line in table.lines}
+    assert not table.bands and sorted(lines) == [2, 3, 5, 6, 8, 9, 10, 11] and all(line.section == () for line in table.lines), (table.bands, sorted(lines))
+    assert lines[5].cells[1].value == "Building material & garden eq. & supplies dealers" and lines[5].cells[0].value == 444, lines[5].cells
+    assert lines[5].cells[0].address == "A4" and lines[5].cells[2].address == "C5", [cell.address for cell in lines[5].cells.values()]
+    assert lines[8].cells[1].value == "Clothing & clothing accessories stores", lines[8].cells
+
+    def labels(*body):
+        rows = [["Occupation", "Men", "Women"], ["Management", 41, 52], ["Sales", 19, 19], ["Law", 4, 5], *body, ["Armed forces", 8, 2], ["Farming", 3, 1], ["Teaching", 5, 9]]
+        return [str(next(iter(cells.values())).value) for _, cells in sorted(Grid(tab_from_json({"name": "S", "rows": rows})).rows.items())][4:-3]
+    # a comma, an open bracket, a hyphen, or a bracket the second line begins with; three lines are one label too
+    assert labels(["Professional, administrative,"], ["Technical", 7, 9]) == ["Professional, administrative, Technical"]
+    assert labels(["Repair (except cars and"], ["Trucks)", 7, 9]) == ["Repair (except cars and Trucks)"]
+    assert labels(["Production and material-"], ["moving", 7, 9]) == ["Production and material-moving"]
+    assert labels(["Machinery repair"], ["(except cars)", 7, 9]) == ["Machinery repair (except cars)"]
+    assert labels(["..Natural resources,"], ["construction, and"], ["maintenance", 7, 9]) == ["Natural resources, construction, and maintenance"]
+    # near neighbours: a heading over its lines, over a name written small, over a line with no figures, over the marked
+    # items of a list; a heading of one word, a form's field, and a grade that ends in a minus
+    assert labels(["Of these"], ["nurses", 7, 9], ["cooks", 4, 2]) == ["Of these", "nurses", "cooks"]
+    assert labels(["Repair and"], ["cleaning", 7, 9]) == ["Repair and cleaning"] and labels(["Drywall"], ["sheetrock", 7, 9]) == ["Drywall", "sheetrock"]
+    assert labels(["Three years to build"], ["est cost:", 7, 9]) == ["Three years to build", "est cost:"]
+    assert labels(["Payment"], ["(1) Lump sum or", 7, 9], ["(2) Annuity", 4, 2]) == ["Payment", "(1) Lump sum or", "(2) Annuity"]
+    assert labels(["B+ and BB-"], ["Below B-", 7, 9]) == ["B+ and BB-", "Below B-"]
+    assert labels(["Phones"], ["iPhone repair", 7, 9]) == ["Phones", "iPhone repair"]
+    assert labels(["Percent without work for--"], ["Fewer than 5 weeks", 7, 9]) == ["Percent without work for--", "Fewer than 5 weeks"]
+    assert labels(["Service, all"], ["of them"], ["Cleaning", 7, 9]) == ["Service, all", "of them", "Cleaning"]
+    # negative: where the labels are written small, a small letter says nothing
+    small = [["fruit", "2019", "2020"], ["citrus"], ["oranges", 5, 6], ["berries"], ["currants", 7, 8], ["melons", 3, 4], ["dates", 1, 2]]
+    assert len(Grid(tab_from_json({"name": "S", "rows": small})).rows) == 7
+
+
+def test_a_bracket_a_name_goes_on_after_begins_a_label_of_its_own():
+    """A cash flow's "(Increase) decrease in receivables | -90" under "Changes in working capital" alone on its line was the
+    rest of that heading, as any label that begins with a bracket was (a made-up statement, 2026-12-25). A bracket the
+    name goes on after ("(Increase) decrease ...", "(old) Mill Lane") begins a line of its own. Contrastive: a label that is
+    nothing but a bracket ("(excluding food)"), one that closes the bracket left open over it, and a word in small letters
+    where the labels begin with capitals still go on in the line above. Negative: a script without capitals writes no
+    word small, so its label joins none, in a column of its own script or among labels that begin with capitals."""
+    def labels(*body, head=("Occupation", "Men", "Women"), others=("Management", "Sales", "Law", "Armed forces", "Farming", "Teaching")):
+        beside = [[name, 40 + at, 9 * at + 2] for at, name in enumerate(others)]
+        rows = [list(head), *beside[:3], *body, *beside[3:]]
+        return [str(next(iter(cells.values())).value) for _, cells in sorted(Grid(tab_from_json({"name": "S", "rows": rows})).rows.items())][4:-3]
+    for over, under in (("Changes in working capital", "(Increase) decrease in receivables"), ("Lanes", "(old) Mill Lane"), ("東京 本社", "大阪 支店"), ("All of Asia", "大阪 支店"), ("Offices of the region", "بيروت")):
+        assert labels([over], [under, 7, 9]) == [over, under], labels([over], [under, 7, 9])
+    for over, under in (("All goods", "(excluding food)"), ("All goods (clothes and", "Shoes)"), ("Wholesale and retail", "trade")):
+        assert labels([over], [under, 7, 9]) == [f"{over} {under}"], labels([over], [under, 7, 9])
+    for head, others, over, under in ((("職業", "男", "女"), ("管理 職", "営業 職", "法務 職", "警備 員", "農業 従事者", "教育 職"), "東京 本社", "大阪 支店"),
+                                      (("المدينة", "رجال", "نساء"), ("مدينة جديدة", "مدينة كبيرة", "مدينة صغيرة", "مدينة قديمة", "مدينة سوداء", "مدينة بيضاء"), "كل البلاد", "بيروت")):
+        assert labels([over], [under, 7, 9], head=head, others=others) == [over, under], labels([over], [under, 7, 9], head=head, others=others)
+    table = _tab([["Cash flow", "2023", "2022"], ["Net income", 500, 410], ["Changes in working capital"], ["(Increase) decrease in receivables", -90, 40], ["Increase (decrease) in payables", 35, -20],
+                  ["Depreciation", 120, 110], ["Interest paid", 14, 9]]).tables[0]
+    named = {line.label: line.cells[1].value for line in table.lines if 1 in line.cells}
+    assert named == {"Net income": 500, "(Increase) decrease in receivables": -90, "Increase (decrease) in payables": 35, "Depreciation": 120, "Interest paid": 14}, named
 
 
 def test_no_header_inside_the_filter_range():
@@ -1853,9 +3960,9 @@ def test_a_tie_to_the_cent_holds_through_the_running_sums():
 def test_a_column_read_in_its_unit_reads_the_blocks_again():
     """The blocks a grid's figures tie (line_facts block_spans) are read once and kept on the grid, and read again once
     the compiler reads a column's cells as numbers of its unit: "Weight" is text when the lines' roles are read, and
-    "Group 2" ties the counts of every line above it; read as knots, its weight adds only the five lines over it, and the
-    block of counts is no block any line is summed in. Kept unread, every line above "Group 2" stood under it. Values
-    are the release commit's (6ea9e646). Negative: a column of plain numbers is retyped by nothing."""
+    "Group 2" ties the counts of every line above it; read as knots, its own weight among them, it adds only the five
+    lines over it, which stand under it, and the block of counts is no block any line is summed in. Kept unread, every
+    line above "Group 2" stood under it. Negative: a column of plain numbers is retyped by nothing."""
     from engine.sheet.compiler import _type_column
     from engine.sheet.model import Column
     rows = [["Item", "Weight", "Count"], ["Elm 00", "1,680 knots", None], ["Elm 01", "713 knots", 2], ["Yew 02", "6,810 knots", None], ["All", "9,203 knots", None],
@@ -1866,7 +3973,8 @@ def test_a_column_read_in_its_unit_reads_the_blocks_again():
     table = _tab(rows, "T").tables[0]
     assert [(c.name, c.kind, c.unit) for c in table.columns] == [("Item", V_TEXT, ""), ("Weight", V_NUMBER, "knots"), ("Count", V_NUMBER, "")], table.columns
     read = sorted((line.row, line.role, line.section, line.summed) for line in (*table.lines, *table.printed))
-    assert read == [(r, SUBTOTAL if r == 17 else names.RECORD, (), 0) for r in range(2, 24)], read
+    assert read == [(r, SUBTOTAL if r == 17 else names.RECORD, *((("Group 2",), 1) if 12 <= r <= 16 else ((), 0))) for r in range(2, 24)], read
+    assert [table.printed[0].cells[position].value for position in (0, 1, 2)] == ["Group 2", 23984.0, 14.0], "the total's own weight is a figure too"
     grid = Grid(tab_from_json({"name": "T", "rows": [["Count"], [1], [2], [3]]}))
     cells = [grid.rows[r][1] for r in (2, 3, 4)]
     assert not _type_column(Column(position=0, col=1, letter="A", name="Count"), cells, [], "T")
@@ -1964,6 +4072,95 @@ def test_a_lone_label_where_a_band_stands_is_its_sibling():
     assert 4 in {line.row for line in table.lines} and not table.bands
 
 
+def test_a_label_alone_over_figures_heads_them_where_the_loading_says_so():
+    """"What did the investing activities come to?" of a cash flow uploaded as plain text had no figure to give:
+    "Operating activities" and "Investing activities", each alone on its line over its figures, were two lines of the list
+    with nothing beside their names, for no style, gap or total sets them apart there (a made-up statement, 2026-12-25).
+    Such labels are found, for the loading to ask of, and in the tab compiled again with the lines it reads as headings what
+    follows each stands under it: the investing lines add up to -270, and "Marketing", "Office" and "Travel", 飲み物 and
+    お菓子 and a heading over a heading head theirs. Contrastive: a line not read as one stays a line of the list, "Mia
+    Roe" without a score and "prices include VAT" among prices. Negative: a label that a style, a gap or a total sets apart
+    already, one over a line without figures, the last one and a sheet without any leave nothing to ask, and a tab no
+    heading is read of is not compiled again."""
+    from engine.tables import table_grid
+    cash = table_grid("Cash", "Cash flow,2023\nOperating activities,\nNet income,500\nDepreciation,120\nChange in receivables,-90\nInvesting activities,\nPurchase of equipment,-400\nSale of land,130")["rows"]
+    costs = [["Item", "Cost"], ["Marketing"], ["Posters", 120], ["Radio", 340], ["Flyers", 75], ["Office"], ["Paper", 60], ["Pens", 25], ["Travel"], ["Trains", 410], ["Hotels", 520]]
+    shop = [["品名", "値段"], ["飲み物"], ["お茶", 150], ["コーヒー", 380], ["ジュース", 210], ["お菓子"], ["せんべい", 260], ["ようかん", 540]]
+    nested = [["Item", "Cost"], ["Spending"], ["Marketing"], ["Posters", 120], ["Radio", 340], ["Income"], ["Sales"], ["Shop", 900], ["Web", 415]]
+    def model(headings=None, before=None, **tabs):
+        return compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": name, **(held if isinstance(held, dict) else {"rows": held})} for name, held in tabs.items()]}), before=before, headings=headings or {})
+    def alone(rows, **more):
+        return [next(iter(line.cells.values())).value for line in lone_labels(model(S={"rows": rows, **more}).tabs[0])]
+    for rows, sections in ((cash, {"Operating activities": 530, "Investing activities": -270}), (costs, {"Marketing": 535, "Office": 85, "Travel": 930}), (shop, {"飲み物": 740, "お菓子": 800}),
+                           (nested, {"Spending / Marketing": 460, "Income / Sales": 1315})):
+        plain = model(S=rows)
+        labels = lone_labels(plain.tabs[0])
+        assert [next(iter(line.cells.values())).value for line in labels] == " / ".join(sections).split(" / "), (rows[0], [line.row for line in labels])
+        assert not any(line.section for line in plain.tabs[0].tables[0].lines) and len(plain.tabs[0].tables[0].lines) == len(rows) - 1, "each a line of the list"
+        read = model({"S": {(cell.row, cell.col) for line in labels for cell in line.cells.values()}}, S=rows).tabs[0]
+        added: dict[str, float] = {}
+        for line in read.tables[0].lines:
+            added[" / ".join(line.section)] = added.get(" / ".join(line.section), 0) + line.cells[1].value
+        assert added == sections and not read.tables[0].printed, added
+        heads = [(line.role, line.signals) for line in read.lines if line.row in {label.row for label in labels}]
+        assert heads == [(BAND, (S_ALONE_STATED,))] * len(labels), heads
+    scores, prices = [["Name", "Score"], ["Ann Lee", 71], ["Bo Day", 64], ["Mia Roe"], ["Cy Fox", 83], ["Di Orr", 58], ["Eve Ash", 90]], [["Item", "Price"], ["Pen", 2.5], ["prices include VAT"], ["Ink", 8.0], ["Cap", 4.75], ["Pad", 3.2]]
+    for rows, label in ((scores, "Mia Roe"), (prices, "prices include VAT")):
+        table = model({"Other": {(4, 1)}}, S=rows).tabs[0].tables[0]
+        assert alone(rows) == [label] and _cells(table, rows[0][0])[0] == [row[0] for row in rows[1:]] and not any(line.section for line in table.lines), label
+    styled = [[at, 1, 1, 0, 0] for at, row in enumerate(costs) if at and len(row) == 1]
+    gapped = [row for at, row in enumerate(costs) for row in ([[], row] if at and len(row) == 1 else [row])]
+    statement = [["Cash flow", "2023", "2022"], ["Operating activities"], ["Net income", 5210, 4870], ["Depreciation", 1240, 1195], ["Change in receivables", -935, 410], ["Net cash from operations", 5515, 6475],
+                 ["Investing activities"], ["Purchase of equipment", -4180, -2960], ["Sale of land", 1365, 0], ["Net cash used in investing", -2815, -2960]]
+    assert alone(costs) == ["Marketing", "Office", "Travel"] and alone(costs, rowStyles=styled) == alone(gapped) == alone(statement) == [], (alone(costs, rowStyles=styled), alone(gapped), alone(statement))
+    for rows in ([["Name", "Team", "Score"], ["Ann", "red", 5], ["Bo"], ["Cy", "blue"], ["Di", "red", 9], ["Ed", "blue", 4]], [*scores[:3], *scores[4:], ["Zed Low"]], [row for row in costs if len(row) > 1]):
+        assert alone(rows) == [], (rows, alone(rows))
+    first = model(Costs=costs, Scores=scores)
+    again = model({"Costs": {(2, 1), (6, 1), (9, 1)}}, first, Costs=costs, Scores=scores)
+    assert again.tabs[1] is first.tabs[1] and [line.section for line in again.tabs[0].tables[0].lines][:3] == [("Marketing",)] * 3, "the tab read again alone"
+
+
+def test_a_heading_is_told_by_its_cell_through_the_blocks_of_a_list():
+    """A list of bills laid out twice side by side has "Home" and "Travel" alone on their lines in the first block, each
+    over its bills. Read as headings, told by the numbers of their lines, they made headings of what stands on the same
+    lines in the second block too: the gym and the gifts stood under "Bus 85", the phone under "Rent 708", and headings of
+    the second block headed nothing (made-up lists, 2026-12-26). A heading is told by its cell, and heads what follows it
+    through the blocks, one after another, up to the next, though a bill of another block or a second heading shares its
+    line. Contrastive: of two labels on one line only the one told heads its lines, "Mia Roe", not told, is a line with
+    nothing beside its name, and a heading of the costs is none of the staff listed on the same lines beside them.
+    Negative: with nothing told, or the place of an empty cell, every label is a line."""
+    def read(rows, *headings):
+        """(The places of the labels the loading asks of, the list's lines under each heading once ``headings`` are told as such)."""
+        book = workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]})
+        first = compile_workbook(book)
+        (table,) = compile_workbook(book, before=first, headings={"Sheet1": frozenset(headings)}).tabs[0].tables
+        held: dict[str, list[str]] = {}
+        for line in table.lines:
+            held.setdefault(" / ".join(line.section), []).append(line.label)
+        return [(cell.row, cell.col) for line in lone_labels(first.tabs[0]) for cell in line.cells.values()], held
+    def twice(left, right):
+        return [["Bill", "Amount", None] * 2, *([*a, None, *b, None] for a, b in zip(left, right))]
+    home, away = [["Home", None], ["Power", 240.0], ["Water", 95.0]], [["Travel", None], ["Fuel", 1050.0], ["Trains", 60.0]]
+    more = [["Bus", 85.0], ["Gym", 145.0], ["Gifts", 33.0], ["Rent", 708.0], ["Phone", 61.0], ["Books", 47.0]]
+    names = [name for name, _amount in more]
+    assert read(twice([*home, *away], more), (2, 1), (5, 1)) == ([(2, 1), (5, 1)], {"Home": ["Power", "Water"], "Travel": ["Fuel", "Trains", *names]}), read(twice([*home, *away], more), (2, 1), (5, 1))
+    assert read(twice(more, [*home, *away]), (2, 4), (5, 4)) == ([(2, 4), (5, 4)], {"": names, "Home": ["Power", "Water"], "Travel": ["Fuel", "Trains"]}), read(twice(more, [*home, *away]), (2, 4), (5, 4))
+    level = twice([*home, *more[:2]], [*away, *more[2:4]])
+    lines = {"Home": ["Power", "Water", "Bus", "Gym"], "Travel": ["Fuel", "Trains", "Gifts", "Rent"]}
+    assert read(level, (2, 1), (2, 4)) == ([(2, 1), (2, 4)], lines), read(level, (2, 1), (2, 4))
+    assert read(level, (2, 4))[1] == {"": ["Home", *lines["Home"]], "Travel": lines["Travel"]}, read(level, (2, 4))
+    assert read(level, (2, 1))[1] == {"Home": [*lines["Home"], "Travel", *lines["Travel"]]}, read(level, (2, 1))
+    unscored = twice([*home, *away], [*more[:2], ["Mia Roe", None], *more[3:]])
+    assert read(unscored, (2, 1), (5, 1)) == ([(2, 1), (5, 1), (4, 4)], {"Home": ["Power", "Water"], "Travel": ["Fuel", "Trains", "Bus", "Gym", "Mia Roe", "Rent", "Phone", "Books"]}), read(unscored, (2, 1), (5, 1))
+    for told in ((), ((2, 3),)):
+        assert read(level, *told)[1] == {"": ["Home", *lines["Home"], "Travel", *lines["Travel"]]}, (told, read(level, *told))
+    costs = [["Item", "Cost"], ["Marketing", None], ["Posters", 120.0], ["Radio", 340.0], ["Office", None], ["Paper", 60.0], ["Pens", 25.0], ["Ink", 14.0], ["Stamps", 9.0], ["Tape", 7.0], ["Glue", 4.0]]
+    staff = [["Name", "Joined"], ["Ann Low", "2019-03-04"], ["Bo Ray", "2020-11-16"], ["Cy Fox", "2018-07-02"], ["Dee Pike", "2021-01-11"], *[[None, None]] * 6]
+    book = workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": [[*cost, None, *person] for cost, person in zip(costs, staff)]}]})
+    tables = compile_workbook(book, headings={"Sheet1": frozenset({(2, 1), (5, 1)})}).tabs[0].tables
+    assert [[(line.row, line.section) for line in table.lines] for table in tables] == [[(3, ("Marketing",)), (4, ("Marketing",)), *((row, ("Office",)) for row in range(6, 12))], [(row, ()) for row in range(2, 6)]], [[(line.row, line.section) for line in table.lines] for table in tables]
+
+
 def test_a_code_line_under_the_first_band_continues_the_header():
     # Fresh dev FD-0424..FD-0429, 2026-12-01: FHWA's traffic tables, as the Sheets sidebar sends them. The names
     # ("Vehicle-Miles (Millions)"), a blank line, the first region's band ("Northeast"), then a line of codes
@@ -2017,6 +4214,234 @@ def test_a_block_beside_a_line_or_two_across_a_gutter_is_its_own_table():
     rows = [["State", "Stations", "Miles"]] + [[f"State {i}", i, 100 + i, "", f"note {i}"] for i in range(1, 13)]
     model = _tab_heads(rows, {1})
     assert len(model.tables) == 1 and len(model.tables[0].columns) == 4
+
+
+def _beside(*lists, gap=1):
+    """Lists of rows set side by side on one tab, blank columns between them."""
+    widths = [max(map(len, held)) for held in lists]
+    rows = [[cell for held, width in zip(lists, widths) for cell in [*(held[r] if r < len(held) else []), *[""] * (width + gap)][:width + gap]] for r in range(max(map(len, lists)))]
+    return [row[:-gap] for row in rows]
+
+
+def _names(table):
+    return [column.name for column in table.columns]
+
+
+def test_a_list_that_goes_on_under_the_list_beside_it_is_its_own_table():
+    """A forum sheet lists the companies wanted beside a short count of each. Read as one table, the companies under
+    the count's last line were notes and stood in no table: thirteen of seventeen, and of 3,707 words beside 1,102
+    others, 2,605 (2026-12-25)."""
+    counts = [["Company", "Orders"], ["Acme", 5], ["Birch", 10], ["Cedar", 5], ["Dune", 25]]
+    wanted = ["Acme", "Acme", "Birch", "Acme", "Cedar", "Birch", "Acme", "Elm", "Elm", "Acme", "Cedar"]
+    rows = _beside(counts, [["Wanted"], *[[name] for name in wanted]])
+    model = _tab(rows)
+    left, right = model.tables
+    assert _names(left) == ["Company", "Orders"] and [line.row for line in left.lines] == [2, 3, 4, 5]
+    assert [(column.name, column.letter) for column in right.columns] == [("Wanted", "D")] and right.header_rows == (1,)
+    assert [line.cells[0].raw for line in right.lines] == wanted and right.lines[-1].cells[0].address == "D12" and not model.notes
+    # as an importer that found no header line sends it, each column named by its letter over the sheet's own header
+    left, right = _tab([["Column A", "Column B", "", "Column D"], *rows]).tables
+    assert _names(left) == ["Company", "Orders"] and _names(right) == ["Wanted"] and len(right.lines) == len(wanted)
+    assert [column.sent for column in (*left.columns, *right.columns)] == ["Column A", "Column B", "Column D"]
+    # two lists of words alone: neither shows a header by itself, the line that heads the tab heads both
+    left, right = _tab(_beside([["Winner"], ["Ann"], ["Bob"], ["Cal"]], [["Runner-up"], *[[name] for name in ("Dee", "Eve", "Fay", "Gus", "Hal", "Ida", "Jon")]])).tables
+    assert (_names(left), len(left.lines)) == (["Winner"], 3) and (_names(right), len(right.lines)) == (["Runner-up"], 7)
+    # the names' first line stands beside a header of two lines: it is the header, and the name under it the first record
+    years = [["Shop", "2024", "2025"], ["", "Sales", "Sales"], ["Harbour", 120, 130], ["Station", 80, 95], ["Market", 60, 40]]
+    left, right = _tab(_beside(years, [["Crew"], *[[name] for name in ("Dee", "Eve", "Fay", "Gus", "Hal", "Ida", "Jon")]])).tables
+    assert left.header_rows == (1, 2) and _names(right) == ["Crew"] and [line.cells[0].raw for line in right.lines][:2] == ["Dee", "Eve"]
+    # contrastive: columns that go on together are one table's, whatever blank columns stand between them
+    whole = _beside([["Job", "Hours"], *[[f"J{n}", 3 + n] for n in range(1, 13)]], [["Crew"], *[[name] for name in ("Ann", "Bob", "Cal") * 4]])
+    assert [_names(table) for table in _tab(whole).tables] == [["Job", "Hours", "Crew"]]
+    # negative: remarks under a table's right column are no records of a list, and a label written once over the lines
+    # it heads does not end where it stands
+    remarks = ["Waiting for the signed copy to come back before the work is booked", "The second visit was agreed on the phone with the site office",
+               "Paid by the insurer, not by the customer, see the letter of March"]
+    model = _tab([*whole, *[["", "", "", remark] for remark in remarks]])
+    assert len(model.tables) == 1 and [line.row for line in model.tables[0].lines] == list(range(2, 14))
+    zones = _beside([["Zone"], ["North"], [], [], [], ["South"]], [["Site", "Sales"], *[[f"S{n}", 10 * n] for n in range(1, 12)]])
+    assert [_names(table) for table in _tab(zones).tables] == [["Zone", "Site", "Sales"]]
+
+
+def _lettered(rows, first=1):
+    """The rows as the web app's importer sends a sheet whose header line it did not find: a line of the columns' letters
+    over them, the first the sheet's ``first`` column."""
+    width = max(map(len, rows))
+    held = [any(len(row) > c and row[c] != "" for row in rows) for c in range(width)]
+    return [[f"Column {column_letter(first + c)}" if held[c] else "" for c in range(width)], *rows]
+
+
+def _as_the_sheet(model, down=0):
+    """What a tab compiles to but for its columns' letters, its lines counted from the line ``down``."""
+    return ([([name.removeprefix("Column ") for name in _names(table)], [r - down for r in table.header_rows], [text for _at, text in table.context.titles], table.context.unit,
+              [(line.row - down, line.section, [cell.raw for _, cell in sorted(line.cells.items())]) for line in (*table.lines, *table.printed)]) for table in model.tables],
+            [(note.label, note.row - down) for note in model.notes])
+
+
+def test_an_importers_letters_over_a_sheets_own_header_are_no_line_of_the_sheet():
+    """The web app's importer writes "Column A | Column B" over a sheet whose header line it did not find, and that line
+    was taken for the header: the sheet's own ("Country | INR | USD", under a line of totals) was a record among them,
+    its title and its unit a table of their own, and a tax department's tabs named no month (30 of the generated sweep's
+    275 tabs as sent, 2026-12-25)."""
+    shops = [["Shop", "Town", "2024", "2025"], ["Harbour", "Leith", 120, 130], ["Station", "Perth", 80, 95], ["Market", "Crail", 60, 40], ["Quay", "Oban", 75, 88]]
+    titled = [["Takings by shop"], ["(in thousands of dollars)"], [""], *shops]
+    summed = [["", "TOTAL", 335, ""], ["Shop", "Town", "Sales", "Costs"], *shops[1:]]     # a line of figures over the header
+    stacked = [*shops, [""], ["Van", "Driver", "Miles", ""], ["Red", "Ann", 900, ""], ["Blue", "Bob", 700, ""], ["Grey", "Cal", 650, ""]]
+    broken = [["State", "Sales", "State", "Sales"], ["Ardale", 12, "Dunmere", 15], ["Bexford", 25, "Eastlin", 60], ["Corwen", 90, "Farrow", 35]]
+    paged = [*shops, shops[0], ["Mill", "Ayr", 33, 41], ["Forge", "Wick", 51, 57], ["Pier", "Tain", 70, 62]]     # its header printed again
+    beside = _beside([["No", "Customer", "Amount"], *[[n, f"Person {n % 5}", 40 + 7 * n] for n in range(1, 16)]], [[], [], ["Drawn"], [3], [9], [14]])
+    for rows in (shops, titled, summed, stacked, broken, paged, beside):
+        assert _as_the_sheet(_tab(_lettered(rows)), 1) == _as_the_sheet(_tab(rows)), rows[0]
+    assert [len(_tab(rows).tables) for rows in (shops, titled, summed, stacked, broken, paged, beside)] == [1, 1, 2, 2, 1, 1, 2]
+    # the line itself is kept as a spacer is, whichever of the tab's compiles reads it, and names nothing
+    tab, roles = tab_from_json({"name": "S", "rows": _lettered(titled), "units": {"Column D": "USD"}}), {}
+    model, again = compile_tab(tab, roles=roles), compile_tab(tab, roles=roles)
+    assert (model.lines[0].role, model.lines[0].signals) == (names.BLANK, (names.S_RULE_LINE,)) and 1 not in roles[0] and repr(model) == repr(again)
+    table, = model.tables
+    assert table.context.titles[0] == ("A2", "Takings by shop") and [(c.name, c.sent) for c in table.columns][2:] == [("2024", "Column C"), ("2025", "Column D")]
+    assert [c.unit for c in table.columns][3] == "USD", "a unit the conversation states for a column goes by the name it was sent under"
+    # the letters are the sheet's, whose cells may begin at a later column; a column no line names is called by its own
+    marked = [[*row, mark] for row, mark in zip(shops, ("", "x", "", "x", "x"))]
+    table, = _tab(_lettered(marked, first=4)).tables
+    assert _names(table) == ["Shop", "Town", "2024", "2025", "Column H"] and [c.sent for c in table.columns] == [f"Column {letter}" for letter in "DEFGH"]
+    # contrastive: a sheet that shows no header of its own is headed by the letters, every line of it a record
+    table, = _tab(_lettered(shops[1:])).tables
+    assert _names(table) == ["Column A", "Column B", "Column C", "Column D"] and table.header_rows == (1,) and len(table.lines) == 4
+    # a line that names a block of the sheet, and stands over each of its blocks with other words, heads none of the rest
+    heats = [line for n, day in enumerate(("Mon", "Tue", "Wed"), 1) for line in
+             (["NAME", f"HEAT {n}", f"Open {n}00", day], *[[f"{who} {n}", 10 * n + at, 20 * n + at, ""] for at, who in enumerate(("Ann", "Bob", "Cal", "Dee"))])]
+    held = _tab_heads(_lettered(heats), {2})
+    assert _names(held.tables[0]) == ["Column A", "Column B", "Column C", "Column D"], "the first block's line is no header of the sheet"
+    # a header under most of the records is that of a small table at the foot, not of the page
+    page = [*[[f"Line {n}", 100 + n, 3 * n, 7 * n] for n in range(1, 13)], *shops]
+    assert _as_the_sheet(_tab_heads(_lettered(page), {1, 14})) != _as_the_sheet(_tab_heads(page, {13}), -1)
+    assert _tab_heads(_lettered(page), {1, 14}).tables[0].header_rows == (1,)
+    # negative: a header a person wrote, one name of it like an importer's, or letters out of step with the columns
+    for head in (["Column A", "Town", "2024", "2025"], ["Column A", "Column B", "Column D", "Column C"]):
+        table, = _tab([head, *shops[1:]]).tables
+        assert _names(table) == head and table.header_rows == (1,) and not any(c.sent for c in table.columns)
+
+
+def test_a_list_that_ends_above_the_list_beside_it_is_its_own_by_what_it_holds():
+    """Beside a long table stand a box of totals, a second ledger, the people on duty, a table of rates. A table's own
+    right columns may end first as well, where the last lines have no figure yet, so the lines alone do not say
+    (2026-12-25: a forum sheet's staff, its jobs and their numbers side by side were one table of eight columns)."""
+    people = ["Ann", "Bob", "Cal", "Dee", "Eve"]
+    orders = [["No", "Customer", "Amount"], *[[n, people[n % 5], 40 + 7 * n] for n in range(1, 16)]]
+
+    def lists(*held, **more):
+        return [(_names(table), len(table.lines)) for table in _tab(_beside(orders, *held), **more).tables]
+    whole = (["No", "Customer", "Amount"], 15)
+    # it begins beside a record, its own header there: a box of totals, or one column of days under a word
+    box = [[], [], [], ["Lines", "Status"], [3, "Open"], [9, "Paid"], [3, "Late"]]
+    assert lists(box) == [whole, (["Lines", "Status"], 3)]
+    assert lists(box, autofilter={"s": {"r": 0, "c": 0}, "e": {"r": 15, "c": 2}}) == [whole, (["Lines", "Status"], 3)], "the filter's range is the left list's"
+    closed = [[], [], ["Closed on"], [45001], [45002], [45009]]
+    assert lists(closed, columnFormats=[{}, {}, {}, {}, {"f": "yyyy-mm-dd"}]) == [whole, (["Closed on"], 3)]
+    # it is named as the left list is: a second list numbered from 1
+    assert lists([["No", "Received"], *[[n, 5 * n] for n in range(1, 7)]]) == [whole, (["No", "Received"], 6)]
+    # it holds, no two alike, what a column of the left list holds on other lines
+    staff = [["Badge", "Name"], *[[8000 + 37 * n % 101, f"Person {n}"] for n in range(1, 16)]]
+    duty = [["On duty"], *[[staff[n][0]] for n in (9, 4, 12, 7)]]
+    assert [(_names(table), len(table.lines)) for table in _tab(_beside(staff, duty)).tables] == [(["Badge", "Name"], 15), (["On duty"], 4)]
+    # it names its own lines
+    rates = [["Job", "Rate"], ["weld", 31], ["paint", 27], ["wire", 40], ["haul", 22]]
+    assert lists(rates) == [whole, (["Job", "Rate"], 4)]
+    # contrastive: the table's own columns end first where its last orders are not paid, not shipped or not remarked on yet
+    assert lists([["Paid", "Days"], *[[50 + n, n] for n in range(9)]]) == [([*whole[0], "Paid", "Days"], 15)]
+    dated = [["Ordered", "Customer"], *[[45000 + n, people[n % 5]] for n in range(15)]]
+    shipped = [["Shipped", "Carrier"], *[[45002 + n, "post"] for n in range(9)]]
+    table, = _tab(_beside(dated, shipped), columnFormats=[{"f": "yyyy-mm-dd"}, {}, {}, {"f": "yyyy-mm-dd"}, {}]).tables
+    assert _names(table) == ["Ordered", "Customer", "Shipped", "Carrier"] and len(table.lines) == 15, "a day shipped is another order's day placed"
+    remarks = [["Remark", "By"], *[[f"Call {n}: the customer asks for the delivery to wait until the hall is painted", "Ann"] for n in range(9)]]
+    assert lists(remarks) == [([*whole[0], "Remark", "By"], 15)]
+    assert lists([[], [], *[[n % 2] for n in range(6)]]) == [([*whole[0], "E"], 15)], "a column the header leaves unnamed begins where its first figure is"
+    words = [[], [], *[[word] for word in ("late", "late", "paid", "late", "sent")]]
+    assert lists(words) == [([*whole[0], "E"], 15)], "nor is a word beside a record a list's header"
+    contacts = [["Contact", "Phone"], *[[f"Person {n}", 5550100 + n] for n in range(13)]]
+    assert lists(contacts) == [([*whole[0], "Contact", "Phone"], 15)], "two lines without a contact show no habit"
+    billed = [["Billed"], *[[40 + 7 * n] for n in range(1, 10)]]
+    assert lists(billed) == [([*whole[0], "Billed"], 15)], "a figure equal to its own line's is that line's"
+    boxes = [["No", "Boxes"], *[[n, 1 + n * n % 7] for n in range(1, 16)]]
+    table, = _tab(_beside(boxes, [["Tier"], [2], [5], [3], [1]])).tables
+    assert _names(table) == ["No", "Boxes", "Tier"], "a figure many lines hold names none of them"
+
+
+def test_a_list_beside_a_table_is_told_by_the_records_that_go_on_under_it():
+    """What stands under the shorter one must be the longer one's records, not another table, its notes or its totals."""
+    people = ["Ann", "Bob", "Cal", "Dee", "Eve"]
+    orders = [["No", "Customer", "Amount"], *[[n, people[n % 5], 40 + 7 * n] for n in range(1, 10)]]
+    contacts = [["Contact", "Phone"], *[[f"Person {n}", 5550100 + n] for n in range(1, 10)]]
+    both = ["No", "Customer", "Amount", "Contact", "Phone"]
+    # a blank line between two groups of records parts no list
+    grouped = [["No", "Customer", "Amount"], *orders[1:5], [], *orders[5:10], [], *orders[1:5]]
+    assert [_names(table) for table in _tab(_beside(grouped, contacts[:5])).tables] == [both[:3], both[3:]]
+    # contrastive: the contacts end with their table, and what stands under it is another table's
+    stock = [["Shelf", "Part", "Stock"], *[[100 + n, f"P{n}", 3 * n] for n in range(1, 9)]]
+    first = _tab(_beside([*orders, [], [], [], *stock], contacts)).tables[0]
+    assert _names(first) == both and len(first.lines) == 9
+    # the net, the tax and the sum printed under the amounts
+    sums = [["", "", 675], ["", "", 135], ["", "", 810]]
+    assert [_names(table) for table in _tab(_beside([*orders, *sums], contacts)).tables] == [both]
+    # its notes, some of them short
+    zones = [["Zone"], *[[f"Zone {n}"] for n in range(1, 10)]]
+    notes = [["Zones 1 to 4 were redrawn in the spring and are not those of last year"], ["Draft"], ["The contacts are on leave in the last week of each quarter, see the plan"],
+             ["See plan"], ["Zone 9 has no office of its own and is served from the harbour"], ["By Ann"], ["Send changes to the front desk before the end of the month, please"]]
+    assert [_names(table) for table in _tab(_beside([*zones, *notes], contacts)).tables] == [["Zone", "Contact", "Phone"]]
+
+
+def test_lists_of_one_schema_side_by_side_are_one_family():
+    """Money in beside money out under one header, twelve lines and five: each is a table, and together they are the
+    ledger, as blocks that end together are."""
+    def ledger(first, count):
+        return [["No", "Item", "Amount"], *[[n + 1, f"{first} {n % 3}", 5 * n + 1] for n in range(count)]]
+    book = compile_workbook(workbook_from_json({"name": "w", "tabs": [{"name": "Cash", "rows": _beside(ledger("in", 12), ledger("out", 5))}]}))
+    assert [(table.block, len(table.lines)) for table in book.tabs[0].tables] == [(1, 12), (2, 5)]
+    assert [(family.basis, len(family.table.lines)) for family in book.families] == [("repeated_blocks", 17)]
+
+
+def test_a_list_cut_from_its_tab_reads_as_the_tab_alone_does():
+    """Each list's lines are read as if it stood alone, the tab's title over all of them, and kept so across the
+    compiles of one loading."""
+    from engine.sheet import compiler
+    left = [["Region", "Sales"], *[[f"R{n}", 10 * n] for n in range(1, 13)], ["Mean", 65]]
+    right = [[], [], ["Status", "Orders"], ["Open", 3], ["Paid", 9], ["Late", 4], ["Mean", 5.33]]
+    rows = [["Orders of May"], [], *_beside(left, right)]
+    model = _tab(rows, name="May", formulas=[[15, 1, "=AVERAGE(B4:B15)"], [8, 4, "=AVERAGE(E6:E8)"]])
+    one, other = model.tables
+    alone = _tab([row[:2] for row in rows], name="May", formulas=[[15, 1, "=AVERAGE(B4:B15)"]])
+    assert [(line.row, line.role) for line in one.lines] == [(line.row, line.role) for line in alone.tables[0].lines] == [(r, names.RECORD) for r in range(4, 16)]
+    assert [line.row for line in one.printed] == [16] and [line.row for line in other.printed] == [9] and [line.row for line in other.lines] == [6, 7, 8]
+    assert one.context.titles == other.context.titles == (("A1", "Orders of May"),)
+    roles: dict = {}
+    tab = tab_from_json({"name": "May", "rows": rows})
+    first = compile_tab(tab, roles=roles)
+    assert sorted(roles) == [0, 1] and min(roles[1]) == 5
+    held, compiler.read_roles = compiler.read_roles, None
+    try:
+        again = compile_tab(tab, roles=roles)
+    finally:
+        compiler.read_roles = held
+    assert [[line.row for line in table.lines] for table in again.tables] == [[line.row for line in table.lines] for table in first.tables]
+
+
+def test_a_first_record_with_its_figures_missing_is_no_second_header_line():
+    """A census's flows open with the one from Alabama to Alabama, "N/A" twice, and it was read as the header's second
+    line ("Estimate N/A"), out of every count and list (2026-12-25)."""
+    places = ["Alabama", "Alaska", "Arizona", "Arkansas"]
+    flows = [["From", "To", "Estimate", "MOE"], *[[a, b, "N/A", "N/A"] if a == b else [a, b, 100 + 7 * len(a) + len(b), 9 + len(a)] for b in places for a in places]]
+    table = _tab_heads(flows, {1, 2}).tables[0]
+    assert table.header_rows == (1, 2), "the rule under test is the reading of the header lines, not of the table"
+
+    def heads(rows):
+        grid = Grid(tab_from_json({"name": "Sheet1", "rows": rows}))
+        facts = line_facts(grid)
+        return sorted(line_roles._records_under_the_header({1: [names.S_MODEL], 2: [names.S_MODEL]}, grid, facts, line_roles._printed_signals(facts)))
+    assert heads(flows) == [1] and _tab(flows).tables[0].header_rows == (1,) and len(_tab(flows).tables[0].lines) == 16
+    # contrastive: a units line says its words over the columns and nowhere else, and a header printed again repeats its names with them
+    units = [["From", "To", "Estimate", "MOE"], ["(state)", "(state)", "(persons)", "(persons)"], *[row for row in flows[2:] if row[2] != "N/A"]]
+    assert heads(units) == [1, 2]
+    assert heads([*units, *units]) == [1, 2]
 
 
 def test_a_total_over_two_lines_ties_its_sums_beside_its_means():
@@ -2326,6 +4751,45 @@ def test_header_decision_is_a_sum_over_named_features():
     assert abs(second["base"] + sum(parts.values()) - final_scores(facts, grid, every, model)[1]) < 1e-9
 
 
+def _laid(rows, way):
+    """One tab's table laid out ``way`` and compiled again: its columns' names, and each line's cells as written, by name."""
+    book = workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]})
+    held = arranged(compile_workbook(book), book, compile_workbook).get(way)
+    if held is None:
+        return None
+    (table,) = held[1].tabs[0].tables
+    return [{column.name: line.cells[column.position].raw for column in table.columns if column.position in line.cells and line.cells[column.position].raw is not None} for line in table.lines]
+
+
+def test_what_a_few_entities_changed_still_says_something_of_the_entity():
+    """8 of the 131 insurers of a sheet with a line an insurer and year moved their "Domicile State" in ten years, and laid
+    out with a line an insurer the sheet held no home state: "of the insurers based in Washington state, which one gained
+    the most members between 2015 and 2024" was answered with an insurer named after Washington (the generated sweep,
+    2026-12-25). Words that hold one value for 9 in 10 of the entities stand beside each by the latest of them, by period
+    and by change. Negative: words that change with most entities (the year's auditor) say nothing of the entity and
+    stay out, and so does a figure that changed for one alone, which is a figure of its periods."""
+    firms = [f"Firm {name}" for name in "ABCDEFGHIJ"]
+    state = {firm: "WA" if at % 3 == 0 else "OR" for at, firm in enumerate(firms)}
+    lines = [[firm, "ID" if firm == "Firm B" and year == 2015 else state[firm], f"Auditor {(at + year) % 4}", year, 7.0 if firm == "Firm C" and year == 2016 else 5.0, 100.0 * at + (year - 2015) * (at + 1)]
+             for year in (2015, 2016, 2017) for at, firm in enumerate(firms)]
+    rows = [["Company", "Home State", "Auditor", "Year", "Offices", "Members"], *lines]
+    by_period = _laid(rows, BY_PERIOD)
+    assert len(by_period) == 10 and set(by_period[0]) == {"Company", "Home State", *(f"{name} {year}" for name in ("Offices", "Members") for year in (2015, 2016, 2017))}, by_period[0]
+    assert {line["Company"]: line["Home State"] for line in by_period} == state     # Firm B's as of 2017
+    by_change = _laid(rows, BY_CHANGE)
+    assert len(by_change) == 20 and {line["Company"]: line["Home State"] for line in by_change} == state
+    assert "Auditor" not in {name for line in by_change for name in line} and [line["Members: change from the year before"] for line in by_change if line["Company"] == "Firm C"] == [3.0, 3.0]
+    # two of ten moved: no longer one home state each
+    moved = [[*line[:1], "ID" if line[0] in ("Firm B", "Firm E") and line[3] == 2015 else line[1], *line[2:]] for line in rows[1:]]
+    assert "Home State" not in _laid([rows[0], *moved], BY_PERIOD)[0] and "Home State" not in _laid([rows[0], *moved], BY_CHANGE)[0]
+    # one run of periods is of no entity among others: what every line says is no word of its own
+    alone = [[line[3], state["Firm C"], line[5]] for line in lines if line[0] == "Firm C"]
+    assert set(_laid([["Year", "Home State", "Members"], *alone], BY_CHANGE)[0]) == {"Year", "Members: change from the year before", "Members: percent change from the year before"}
+    # where one entity's last year leaves the words out, the latest written stand
+    blank = [[*line[:1], None if line[0] == "Firm D" and line[3] == 2017 else state[line[0]], *line[2:]] for line in rows[1:]]
+    assert {line["Company"]: line.get("Home State") for line in _laid([rows[0], *blank], BY_PERIOD)} == state
+
+
 def test_the_line_model_artifact_is_small_pinned_and_retrains_the_same():
     import hashlib
     import json
@@ -2421,6 +4885,75 @@ def test_a_doubled_mark_is_no_value():
     assert _tab([["Name", "Note"], ["a", "...."], ["b", "-?"]]).tables[0].lines[0].cells[1].kind == names.V_TEXT
 
 
+def test_a_numbered_line_of_marks_is_a_record_where_its_number_is_all_that_names_it():
+    """"How many weeks are listed?" was answered 3 for 4: "2 | - | -" between weeks 1 and 3 holds nothing but marks beside
+    its number, as a line a program prints between two counties does ("3 | . | . | ."), and was left out as that one is
+    (made-up sheets, 2026-12-25). Where the running number alone names a list's lines, such a line is a week nothing is
+    known of, whichever mark or dash it holds. Contrastive: in a list named by its texts or its days a line without one is
+    no record. Negative: a remark on a line here and there names no list, and a line with a figure beside its marks is a
+    record whatever names the others."""
+    def rows(table_rows):
+        tables = _tab(table_rows).tables
+        assert len(tables) == 1 and not tables[0].printed, [table.header_rows for table in tables]
+        return [line.cells[0].value for line in tables[0].lines]
+    for mark in ("-", "–", "—", ".", "..", "?"):
+        assert rows([["Week", "Planned", "Done"], [1, 5, 4], [2, mark, mark], [3, 6, 6], [4, 7, 5]]) == [1, 2, 3, 4], mark
+    counties = [["No", "County", "Votes", "Share"], [1, "Elm", 512, 44], [2, "Oak", 731, 39], [3, "-", "-", "-"], [4, "Fir", 268, 71], [5, "Ash", 905, 52]]
+    for mark in ("-", ".", ".."):
+        assert rows([[mark if cell == "-" else cell for cell in row] for row in counties]) == [1, 2, 4, 5], mark
+    for why, held, kept in (("two such weeks", [["Week", "Planned", "Done"], [1, 5, 4], [2, "-", "-"], [3, "-", "-"], [4, 7, 5], [5, 9, 8]], [1, 2, 3, 4, 5]),
+                            ("named by days", [["No", "Day", "Votes"], [1, "2024-03-05", 512], [2, "2024-03-06", 731], [3, "-", "-"], [4, "2024-03-08", 268]], [1, 2, 4]),
+                            ("a remark here and there", [["No", "Remark", "Votes"], [1, "late", 512], [2, "", 731], [3, "-", "-"], [4, "", 268], [5, "", 317]], [1, 2, 3, 4, 5]),
+                            ("a county whose name is missing", [[17 if cell == "-" and at == 2 else cell for at, cell in enumerate(row)] for row in counties], [1, 2, 3, 4, 5])):
+        assert rows(held) == kept, (why, rows(held))
+
+
+def test_a_typeset_dash_alone_in_a_cell_is_no_value():
+    """A list of towns that writes "—" where a figure is missing, in three lines of five, held no column of numbers to add
+    up: only the typewriter's "-" was a mark for no value (a made-up list, 2026-12-26). A dash of any length and the mark
+    "…", one to three times, say the same, in a column of names too. Contrastive: a dash inside a name ("Jean–Luc",
+    "Ann—Bo") and in a score ("3–2") is part of what the cell says. Negative: a rule of four dashes, two marks that differ
+    and a dot in the middle of the line are texts, and make a column of them one of texts, as they did."""
+    dashes = ("\N{HYPHEN}", "\N{NON-BREAKING HYPHEN}", "\N{FIGURE DASH}", "–", "—", "\N{HORIZONTAL BAR}", "\N{MINUS SIGN}")
+    def farms(mark):
+        return _tab([["Town", "Farms", "Acres"], ["Ash", 210, 5100], ["Birch", mark, 90], ["Cedar", mark, 2100], ["Dogwood", mark, 3300], ["Elm", 95, 100]]).tables[0]
+    for mark in ("-", *dashes, "––", "———", "…", "……"):
+        table = farms(mark)
+        assert [column.kind for column in table.columns] == [V_TEXT, V_NUMBER, V_NUMBER], (mark, [column.kind for column in table.columns])
+        assert [(line.cells[1].kind, line.cells[1].value) for line in table.lines] == [(V_NUMBER, 210.0), *[(names.V_MARKER, mark)] * 3, (V_NUMBER, 95.0)], (mark, [line.cells[1].kind for line in table.lines])
+    winners = _tab([["Cup", "Winner"], ["a", "Jean–Luc"], ["b", "—"], ["c", "Ann—Bo"], ["d", "Di… and Eve"], ["e", "3–2"]]).tables[0]
+    assert [(line.cells[1].kind, line.cells[1].value) for line in winners.lines] == [(V_TEXT, "Jean–Luc"), (names.V_MARKER, "—"), (V_TEXT, "Ann—Bo"), (V_TEXT, "Di… and Eve"), (V_TEXT, "3–2")], [line.cells[1].kind for line in winners.lines]
+    for text in ("————", "—–", "…-", "·"):
+        table = farms(text)
+        assert table.columns[1].kind == V_TEXT and {line.cells[1].kind for line in table.lines[1:4]} == {V_TEXT}, (text, table.columns[1].kind)
+
+
+def test_a_year_of_dashes_is_a_line_of_its_list():
+    """"How many years are listed?" was answered 4 for 5: "2020 | - | -", the year a cup was not held, was left out as the
+    line a program prints between two counties is ("3 | . | . | ."), since years go up by one as those lines' numbers do
+    (made-up sheets, 2026-12-26). A number says a line's place only where the first line has 1. From any other on it
+    numbers a thing, a year, a room or a ticket, and its line is a record nothing more is known of, whichever dash it
+    holds, two such lines and the list's last one too. Contrastive: the same list with its lines counted 1 to 5 beside the
+    winners' names holds a spacer there. Negative: a rule of dashes drawn across is no year in either."""
+    def cup(first, *without, mark="-"):
+        lines = [[first + at, *((mark, mark) if at in without else pair)] for at, pair in enumerate((("Elm", 3), ("Ash", 4), ("Oak", 2), ("Fir", 5), ("Elm", 1)))]
+        return [["Year", "Winner", "Goals"], *lines]
+
+    def listed(rows):
+        tables = _tab(rows).tables
+        assert len(tables) == 1 and not tables[0].printed and tables[0].header_rows == (1,), (rows, [table.header_rows for table in tables])
+        return [line.cells[0].value for line in tables[0].lines]
+    for first, without, mark in ((2019, (1,), "-"), (2019, (1,), "—"), (2019, (1, 2), "–"), (2019, (4,), "-"), (101, (1,), "-"), (5, (3,), "..."), (0, (1,), "-")):
+        assert listed(cup(first, *without, mark=mark)) == [first + at for at in range(5)], (first, without, mark, listed(cup(first, *without, mark=mark)))
+    for mark in ("-", "—", "."):
+        assert listed(cup(1, 1, mark=mark)) == [1, 3, 4, 5], (mark, listed(cup(1, 1, mark=mark)))
+    for first in (1, 2019):
+        header, *lines = cup(first)
+        assert listed([header, lines[0], ["-----", "------", "-----"], *lines[1:]]) == [first + at for at in range(5)], first
+    leeds = _tab([["Year", "Leeds", "York", "Bath"], [2001, 34, 19, 27], [2002, 41, 22, 25], [2003, "–", "–", "–"], [2004, 39, "—", 31], [2005, 44, 28, 36]]).tables[0]
+    assert [line.cells[0].value for line in leeds.lines] == [2001, 2002, 2003, 2004, 2005] and [column.kind for column in leeds.columns] == [V_NUMBER] * 4, [column.kind for column in leeds.columns]
+
+
 def test_a_line_that_repeats_one_word_across_the_figures_is_a_record():
     # A line under a band whose every figure is withheld ("f", too unreliable to publish) read as a header, and opened a
     # second table whose columns were named "f", "f [C]", ...: the rest of the table lost its header.
@@ -2511,28 +5044,1128 @@ def test_figures_add_left_to_right_under_every_interpreter():
     assert facts[3].bold_next is True
 
 
+def _cells_under(table, name):
+    """A column's cells, line by line, as the sheet's words; none where the table has no such column."""
+    at = next((column.position for column in table.columns if column.name == name), None)
+    return None if at is None else [line.cells[at].value if at in line.cells else None for line in (*table.lines, *table.printed)]
+
+
+def test_a_sign_that_a_note_explains_is_its_lines_note():
+    """The country column of a printed table holds "Belgium \\3" over "\\3 2004 data.", and "Which countries' numbers are
+    really from 2004?" named all 29 countries: the sign was no part of any column (sa_12s1345, the generated sweep,
+    2026-12-25). A sign counts only where a note opens with that very one."""
+    names_in = ["Arvenia", "Belmark", "Corvia", "Dunmoor", "Estland"]
+    for sign, note in (("\\3", "\\3 2004 data."), (" [6]", "[6] 2004 data."), (" (1)", "(1) 2004 data."), (" 3/", "3/ 2004 data."), ("*", "* 2004 data."), ("†", "† 2004 data."),
+                       ("²", "² 2004 data."), (" a", "a Estimated."), ("5", "5 State figure.")):
+        rows = [["Country", "Rate"], *[[f"{name}{sign}" if name in ("Belmark", "Estland") else name, 10.5 + at] for at, name in enumerate(names_in)], [], [note], ["All rates are for a hundred thousand people."]]
+        table = _tab(rows).tables[0]
+        words = note.split(" ", 1)[1]
+        assert [c.name for c in table.columns] == ["Country", "Rate", "Country note"], (sign, [c.name for c in table.columns])
+        assert _cells_under(table, "Country note") == [None, words, None, None, words], sign
+        assert [line.cells[2].address for line in table.lines if 2 in line.cells] == ["A3", "A6"], "a note traces to the cell that carries its sign"
+        # no note opens with it: the sign is the name's own
+        assert [c.name for c in _tab([*rows[:-2], ["Source: the ministry of health"]]).tables[0].columns] == ["Country", "Rate"], sign
+    # two signs on one name, and two notes in one cell
+    table = _tab([["Site", "Visits"], ["Ash (1) (2)", 4], ["Bay (2)", 5], ["Cove", 6], ["Dell", 7], [], ["(1) Closed in March. (2) Opened in June."]]).tables[0]
+    assert _cells_under(table, "Site note") == ["Closed in March. Opened in June.", "Opened in June.", None, None]
+
+
+def test_the_figures_of_a_name_are_no_sign():
+    """A digit a word ends in is a sign only where every such cell of its column has its note and no two cells differ in it
+    alone: "Store1" and "Store2" are two stores, whatever the notes under the table are numbered."""
+    notes = [[], ["1 Open on weekends."], ["2 Moved in May."]]
+    for names_in in (["Store1", "Store2", "Store3", "Annex"], ["Table 1", "Table 2", "Form 1065", "Annex"], ["Ann Lee (18)", "Bo Day (1)", "Cy Fox (22)", "Di Kay"]):
+        table = _tab([["Name", "Count"], *[[name, 10 + at] for at, name in enumerate(names_in)], *notes]).tables[0]
+        assert [c.name for c in table.columns if c.name.endswith("note")] == [], names_in
+    # one note on every line tells no line from another
+    table = _tab([["Name", "Count"], *[[f"{name}*", 10 + at] for at, name in enumerate(("Ash", "Bay", "Cove"))], [], ["* Estimated."]]).tables[0]
+    assert [c.name for c in table.columns] == ["Name", "Count"]
+
+
+def test_a_figure_under_a_notes_sign_is_that_figure():
+    """"13.1 e" over "e Estimated." was text: half a column of river heights was no number, and "which station had the
+    highest" was read of the other half (a made-up sheet, 2026-12-25). Two figures may differ in their letters alone."""
+    rows = [["Station", "2024", "2025"], ["Mill Creek", 12.5, "13.1 e"], ["Stone Brook", "8.4 e", 8.9], ["Pine River", 22.0, 21.7], ["Otter Creek", "6.3 p", "6.1p"], ["Long Fork", "15.2 e", "13.1 p"]]
+    table = _tab([*rows, [], ["e Estimated."], ["p = provisional"]]).tables[0]
+    assert [c.kind for c in table.columns[1:3]] == [V_NUMBER, V_NUMBER]
+    assert _cells_under(table, "2024") == [12.5, 8.4, 22.0, 6.3, 15.2] and _cells_under(table, "2025") == [13.1, 8.9, 21.7, 6.1, 13.1]
+    assert _cells_under(table, "2025 note") == ["Estimated.", None, None, "provisional", "provisional"]
+    assert table.lines[0].cells[2].raw == "13.1 e", "the cell still shows what the sheet wrote"
+    # no note says what the letters are: they stay as they were
+    assert _cells_under(_tab(rows).tables[0], "2024")[1] == "8.4 e"
+
+
+def test_what_titles_and_notes_say_is_kept_with_what_carries_their_signs():
+    model = _tab([["Wood by region, November 2025"], ["[Numbers in thousands. Excludes the islands]"], ["Region", "Growing stock (2)", "Price [1]"], ["East (1)", 4, 5.5], ["West", 6, 7.5], ["North (1)", 8, 9.5], [],
+                  ["(1) Only trees 5.0 inches across"], ["or larger, measured 4 1/2 feet up."], ["(2) Live trees."], ["[1] In dollars."], ["Release date: 9/30/2011"]])
+    said = {one.text: (one.role, one.sign, one.cell.address, one.of) for one in model.said}
+    assert said["Only trees 5.0 inches across or larger, measured 4 1/2 feet up."] == (NOTE, "1", "A8", ("East (1)", "North (1)")), "a sentence broken over two rows is one"
+    assert said["Live trees."][3] == ("Growing stock (2)",) and said["In dollars."][1:] == ("1", "A11", ("Price [1]",)), "a header carries a sign too, and [1] is not (1)"
+    assert said["Wood by region, November 2025"][0] == TITLE and "Release date: 9/30/2011" in said
+    told = [one.text for one in statements(model.said)]
+    assert "Numbers in thousands." in told and "Excludes the islands" in told, "each sentence by itself, without the bracket around them all"
+    assert [one.text for one in statements(_tab([["Name", "Count"], ["a", 1], ["b", 2], [], ["Draft"], ["7"], ["Z Less than half a unit."]]).said)] == ["Z Less than half a unit."], "a word or a figure alone states nothing; a letter stands before what it means"
+
+
+def test_the_things_a_note_states_are_its_dates_figures_and_words_after_a_label():
+    for text, pieces in (("The payment reflects enrollments accepted through September 4, 2026.", ["September 4, 2026", "2026"]),
+                         ("Includes only trees 5.0-inches in diameter or larger at 4 1/2 feet above the ground.", ["5.0", "5.0-inches", "4 1/2"]),
+                         ("Release date: November 2023", ["November 2023", "2023"]), ("ODK - WORK AT THE DOCKS", ["WORK AT THE DOCKS"]), ("Datos al 31 de diciembre de 2023", ["31 de diciembre de 2023", "2023"]),
+                         ("The levy raised $14 million in 2012 and 14.96% more later.", ["$14", "$14 million", "2012", "14.96%"]), ("Rates cover 1990 to 2009.", ["1990 to 2009", "1990", "2009"]),
+                         ("P = present, V = vacation", ["present", "vacation"]), ("NO2 is measured under FY26-003.", []), ("Closed on Sundays.", [])):
+        assert pieces_of(text) == pieces, (text, pieces_of(text))
+
+
+SURVEY = [["Person", "Region", "Safe", "Likes it"], *[[f"R{at}", region, safe, likes] for at, (region, safe, likes) in enumerate(
+    (("North", 1, 2), ("South", 4, 1), ("North", 2, 2), ("East", 5, 3), ("South", 1, 1), ("East", 3, 5), ("North", 1, 4)))]]
+
+
+def test_a_column_of_codes_has_the_words_its_legend_spells_out():
+    """"1 = strongly agree" stands under a survey, and "which region has the most people who strongly agree it is safe"
+    counted the lines of 5, those who strongly disagree, at likely correct (a made-up survey, 2026-12-25)."""
+    legend = [["1 = strongly agree"], ["2 = agree"], ["3 = neutral"], ["4 = disagree"], ["5 = strongly disagree"]]
+    table = _tab([*SURVEY, [], *legend]).tables[0]
+    assert [c.name for c in table.columns] == ["Person", "Region", "Safe", "Likes it", "Safe in words", "Likes it in words"]
+    assert _cells_under(table, "Safe in words") == ["strongly agree", "disagree", "agree", "strongly disagree", "strongly agree", "neutral", "strongly agree"]
+    assert [c.kind for c in table.columns[2:4]] == [V_NUMBER, V_NUMBER], "the codes stay the numbers they are"
+    # a column of one line's legend, and each of two legends for the column it names
+    members = [["ID", "Gender", "Plan", "Age"], ["a", 1, 2, 34], ["b", 2, 3, 51], ["c", 2, 1, 28], ["d", 1, 3, 45]]
+    table = _tab([*members, [], ["Gender: 1 = male, 2 = female"], ["Plan: 1 = basic, 2 = plus, 3 = family"]]).tables[0]
+    assert _cells_under(table, "Gender in words") == ["male", "female", "female", "male"] and _cells_under(table, "Plan in words") == ["plus", "family", "basic", "family"]
+    assert _cells_under(_tab([*members, [], ["Male = 1, Female = 2"]]).tables[0], "Gender in words") == ["Male", "Female", "Female", "Male"], "the words before their code"
+    assert [c.name for c in _tab([*members, [], ["1 = male, 2 = female"], ["1 = basic, 2 = plus, 3 = family"]]).tables[0].columns] == members[0], "a code spelled out two ways is spelled out neither way"
+    # the label of a total line is no value of the column
+    table = _tab([["Code", "Region", "Count"], ["M", "North", 5.0], ["F", "North", 7.0], ["M", "South", 3.0], ["F", "South", 9.0], ["Total", "", 24.0], [], ["M = male"], ["F = female"]]).tables[0]
+    assert [line.role for line in table.printed] == [TOTAL] and _cells_under(table, "Code in words") == ["male", "female", "male", "female", None]
+
+
+def test_a_count_is_no_code_for_being_one_of_the_legends_numbers():
+    legend = [[], ["1 = strongly agree"], ["2 = agree"], ["3 = neutral"]]
+    names_of = lambda rows: [c.name for c in _tab([*rows, *legend]).tables[0].columns]
+    assert names_of([["Person", "Children"], ["a", 1], ["b", 2], ["c", 0], ["d", 3]]) == ["Person", "Children"], "0 is none of the legend's"
+    assert names_of([["Person", "Score"], ["a", 1.5], ["b", 2], ["c", 3], ["d", 1]]) == ["Person", "Score"]
+    # notes numbered as footnotes are spell out no code
+    assert [c.name for c in _tab([["Person", "Children"], ["a", 1], ["b", 2], ["c", 1], [], ["1 Includes adopted children."], ["2 As of June."]]).tables[0].columns] == ["Person", "Children"]
+    # nor do the footnotes of headings, however they are written: the same lines spell out codes where nothing carries their signs
+    counts = [["a", 1, 2], ["b", 2, 1], ["c", 1, 1], [], ["1: Includes adopted children."], ["2: As of June."]]
+    assert [c.name for c in _tab([["Person", "Children (1)", "Pets (2)"], *counts]).tables[0].columns] == ["Person", "Children (1)", "Pets (2)"]
+    assert "Children in words" in [c.name for c in _tab([["Person", "Children", "Pets"], *counts]).tables[0].columns]
+    # a month's roster: more columns of codes than their words would help
+    days = [f"D{at}" for at in range(1, 15)]
+    rows = [["Name", *days], *[[name, *["P" if (at + k) % 3 else "V" for at in range(14)]] for k, name in enumerate(("Ash", "Bay", "Cove", "Dell"))], [], ["P = present, V = vacation"]]
+    assert [c.name for c in _tab(rows).tables[0].columns] == ["Name", *days]
+
+
+def test_the_lines_that_close_a_table_of_words_after_a_gap_are_its_notes():
+    """A roster of codes holds no figure, and the legend under it, "P = present, V = vacation", was one more person: 7 on a
+    roster of 6 (a made-up sheet, 2026-12-25). A table with figures ends where they do."""
+    people = [["Name", "Mon", "Tue", "Wed"], ["Ash", "P", "V", "P"], ["Bay", "P", "P", "P"], ["Cove", "V", "P", "P"], ["Dell", "P", "P", "V"]]
+    model = _tab([*people, [], ["P = present, V = vacation"], ["Ask the front desk for changes."]])
+    assert [line.row for line in model.tables[0].lines] == [2, 3, 4, 5] and _roles(model)[7] == NOTE and _roles(model)[8] == NOTE
+    assert _cells_under(model.tables[0], "Tue in words") == ["vacation", "present", "present", "present"]
+    # directly under the last line it may be a person of whom nothing else is known
+    assert [line.row for line in _tab([*people, ["Elm"]]).tables[0].lines] == [2, 3, 4, 5, 6]
+    # a list of one or two columns holds lines of one cell of its own
+    rows = [["Name", "Team"], ["Ash", "Red"], ["Bay", "Blue"], ["Cove", "Red"], [], ["Dell"]]
+    assert 6 in [line.row for table in _tab(rows).tables for line in table.lines]
+
+
+def _table(rows, *, typed=None, times=None, formats=None):
+    """The one table of a one-tab workbook; ``typed`` and ``times`` (by sheet column, counted from 1) as its loading read them."""
+    tab = {"name": "Sheet1", "rows": rows, **({"columnFormats": [{"f": form} for form in formats]} if formats else {})}
+    model = compile_workbook(workbook_from_json({"name": "book", "tabs": [tab]}), typed, times={"Sheet1": times} if times else None)
+    (table,) = model.tabs[0].tables
+    return table
+
+
+def _cells(table, name, lines=None):
+    """What a column's cells hold, line by line (None: an empty cell), and the column."""
+    column = next(column for column in table.columns if column.name == name)
+    return [line.cells[column.position].value if column.position in line.cells else None for line in (table.lines if lines is None else lines)], column
+
+
+SHIFTS = [["Date", "In", "Out", "Hours"], ["2/16/2023", "4:12", "8:02", "3:50"], ["2/20/2023", "4:15", "8:10", "3:55"], ["2/21/2023", "4:07", "8:20", "4:13"], ["3/1/2023", "4:10", "8:31", "4:21"]]
+
+
+def test_a_time_on_the_day_a_program_counts_from_is_that_time():
+    """A sheet's program keeps a time as a part of a day, so an importer writes 4:08 as "1899-12-31T04:08:00.000" and the
+    whole workbook as 0.1722 under a time format. Read as dates, a timesheet's clock-ins and its hours were one day of
+    1899 on every line: "how many shifts came in under 4 hours" was answered 74 for 10 (the generated sweep, 2026-12-25)."""
+    day = "1899-12-31T{}:00.000"
+    imported = _table([["Date", "In", "Hours"], ["2023-02-16", day.format("16:12"), day.format("03:50")], ["2023-02-20", day.format("16:15"), day.format("03:55")],
+                       ["2023-02-21", day.format("16:07"), "1899-12-31"], ["2023-03-01", day.format("16:10"), "1900-01-01T06:15:00.000"]])
+    assert _cells(imported, "In")[0] == ["16:12", "16:15", "16:07", "16:10"] and _cells(imported, "Hours")[0] == ["3:50", "3:55", "0:00", "30:15"], "a day alone is no time, a day later 24 hours more"
+    assert _cells(imported, "Date")[1].kind == DATE and _cells(imported, "Date")[0][0] == "2023-02-16", "the days themselves stay days"
+    whole = _table([["Date", "In", "Hours"], [44973, 0.675, 0.159722222222222], [44977, 0.677083333333333, 0.163194444444444], [44978, 0.671527777777778, 1.26041666666667], [44986, 0.673611111111111, 0]],
+                   formats=("m/d/yyyy", "h:mm", "[h]:mm"))
+    assert _cells(whole, "In")[0] == ["16:12", "16:15", "16:07", "16:10"] and _cells(whole, "Hours")[0] == ["3:50", "3:55", "30:15", "0:00"]
+    assert _cells(whole, "Hours")[1].times == names.IN_HOURS, "a format that counts hours past a day says a length"
+    # a 1904 workbook counts from another day; a column where one time has seconds writes them in every one
+    later = _table([["Run", "Took"], ["a", "1904-01-01T01:02:03.000"], ["b", "1904-01-01T01:02:00.000"], ["c", "1904-01-02T00:30:00.000"]])
+    assert _cells(later, "Took")[0] == ["1:02:03", "1:02:00", "24:30:00"]
+    # what is no time: days of those years a sheet of history writes, and a day and its time
+    history = _table([["Event", "Day"], ["a", "1899-12-31"], ["b", "1901-05-02"], ["c", "1899-11-03"]])
+    assert _cells(history, "Day")[0] == ["1899-12-31", "1901-05-02", "1899-11-03"] and _cells(history, "Day")[1].kind == DATE
+    moments = _table([["Call", "At"], ["a", "2023-02-16T04:12:00.000"], ["b", "2023-02-17T05:12:00.000"], ["c", "2023-02-18T00:00:00.000"]])
+    assert _cells(moments, "At")[1].kind == DATE
+
+
+def test_what_a_columns_times_say_is_its_clocks_mark_its_format_or_the_loadings_reading():
+    """"4:08" is an hour of the day, hours worked or a race's minutes: twelve-hour marks say the first, "[h]:mm" the second,
+    and of any other the workbook's loading reads it (closed.times_said); until it does, nothing is said."""
+    unsaid = _table(SHIFTS)
+    assert [column.times for column in unsaid.columns] == ["", "", "", ""] and [column.kind for column in unsaid.columns] == [DATE, "text", "text", "text"]
+    said = _table(SHIFTS, times={2: TimesRead(names.OF_DAY), 3: TimesRead(names.OF_DAY, since=2), 4: TimesRead(names.IN_HOURS)})
+    assert [column.times for column in said.columns] == ["", names.OF_DAY, names.OF_DAY, names.IN_HOURS], "and no column of lengths beside the one the sheet has"
+    marked = _table([["Client", "At"], ["a", "9:00 AM"], ["b", "1:30 PM"], ["c", "11:15 AM"]])
+    assert _cells(marked, "At")[1].times == names.OF_DAY
+    # a score or a ratio is no time, and neither is a column two of whose cells look like one
+    assert _table([["Game", "Score"], ["a", "3-2"], ["b", "4-1"], ["c", "2-2"]]).columns[1].times == ""
+    assert _table([["Item", "Code"], ["a", "4:08"], ["b", "7:10"], ["c", "x"], ["d", "y"], ["e", "z"]], times={2: TimesRead(names.OF_DAY)}).columns[1].times == ""
+
+
+def test_a_time_with_a_word_or_a_sign_behind_it_is_that_time_where_its_column_shows_it():
+    """"1:20:34 PB" among a walker's times was no time, and "how many times did they finish in under an hour and 25 minutes"
+    lost the fastest (WikiTableQuestions csv/203-csv/734.csv, 2026-12-25). A word behind a time may be the half of the day
+    in some language, so it is read past only where the sheet shows it is not."""
+    from engine.sheet.compiler import times_in
+    from engine.sheet.values import clock_seconds, column_times, duration_seconds, twelve_hours
+    walks = _table([["Year", "Time"], ["1999", "1:25:23"], ["2001", "1:22:10"], ["2002", "1:21:21"], ["2003", "1:20:34 PB"], ["2004", "1:24:42 (WR)"], ["2005", "1:28:01†"], ["2006", "DQ"]])
+    held = times_in(walks.columns[1], walks.lines)
+    assert [held.get(line.row) for line in walks.lines] == [5123.0, 4930.0, 4881.0, 4834.0, 5082.0, 5281.0, None]
+    assert _cells(walks, "Time")[0][3:6] == ["1:20:34 PB", "1:24:42 (WR)", "1:28:01†"], "the word says something of its line, and is still shown"
+    # by the twelve-hour clock the half of the day is told, whatever follows it; past 13:00 a word is no half of it
+    zoned = _table([["Game", "Start"], ["a", "7:00 pm EDT"], ["b", "12:30 p.m. EDT"], ["c", "8 pm EST"], ["d", "Bye"]])
+    assert _cells(zoned, "Start")[1].times == names.OF_DAY and times_in(zoned.columns[1], zoned.lines) == {2: 68400.0, 3: 45000.0, 4: 72000.0}
+    assert (twelve_hours("7:00 pm EDT"), twelve_hours("7:00 pm"), twelve_hours("7:00"), twelve_hours("7:00 h")) == ("7:00 pm", "7:00 pm", None, None)
+    assert column_times(["20:00 h", "9:30 h", "19:15 h"], clock_seconds) == [72000.0, 34200.0, 69300.0]
+    # what may tell the half of the day, an agenda's items, the clock's own "p", a second time, a time that is a part of a name
+    for unread in (["8:15 SA", "3:15 CH", "9:00 SA", "4:30 CH"], ["9:00 Break", "14:00 Talk", "15:00 Lunch", "16:00 End"], ["8:15a", "3:15p", "9:00 P"], ["17:24.4 17:17.3", "17:22.6 17:16.2"], ["7:15 to Leeds", "8:15 to York"]):
+        assert column_times(unread, clock_seconds) == [None] * len(unread) == column_times(unread, duration_seconds), unread
+    # and the start and end of a shift may have one
+    both = {2: TimesRead(names.OF_DAY), 3: TimesRead(names.OF_DAY, since=2)}
+    rota = _table([["Clerk", "In", "Out"], ["Ann", "9:00", "17:00*"], ["Bo", "8:30", "12:30"], ["Cy", "10:15 (late)", "18:15"]], times=both)
+    assert _cells(rota, "Out − In")[0] == ["8:00", "4:00", "8:00"]
+
+
+def test_seconds_alone_are_times_beside_minutes_and_seconds():
+    """A runner's times "57.73", "59.90" and "1:01.20" were figures with one stray text: the slowest was 59.90, and "how
+    many relay runs were under 3 minutes 5 seconds" had nothing to count (WikiTableQuestions csv/204-csv/622.csv,
+    2026-12-25). Where the longer times write a part of a second, the figures under sixty are seconds."""
+    from engine.sheet.compiler import times_in
+    runs = _table([["Skier", "Run 1"], ["Ann", "57.73"], ["Bo", "1:01.20"], ["Cy", "59.90"], ["Di", 58.5], ["Ed", "1:00.02"]])
+    texts, column = _cells(runs, "Run 1")
+    assert texts == ["57.73", "1:01.20", "59.90", "58.5", "1:00.02"] and column.kind == "text"
+    assert [round(times_in(column, runs.lines)[line.row], 2) for line in runs.lines] == [57.73, 61.2, 59.9, 58.5, 60.02]
+    # a time's figure is the time: no column of figures beside it ("Run 1 #1", WikiTableQuestions csv/204-csv/439.csv), as an amount with words behind it has
+    sled = _table([["Crew", "Run 1", "Fee"], ["Ann", "57.39", "12 paid"], ["Bo", "57.26 TR", "15 due"], ["Cy", "58.17", "11 paid"], ["Di", "1:00.09", "14 due"], ["Ed", "59.57", "19 paid"]])
+    assert [column.name for column in sled.columns if column.name.startswith("Run")] == ["Run 1"] and any(column.col < 0 for column in sled.columns), [column.name for column in sled.columns]
+    # minutes beside minutes and seconds, a figure of sixty or more, whole figures, and a column with no such time stay figures
+    for kept in ([44.0, "40:39", 41.5, "36:41", 12.0], [57.73, "1:01.20", 71.5, 58.5, 59.9], [44.0, "1:01.2", 41.0, 42.0, 12.0], [57.73, 59.9, 58.5, 57.1, 58.2], [57.73, "1:01.20", "DNF", "DNF", "DNS"]):
+        cells = [line.cells[1].kind for line in _table([["Name", "Value"], *([f"n{at}", value] for at, value in enumerate(kept))]).lines]
+        assert cells == [V_TEXT if isinstance(value, str) else V_NUMBER for value in kept], kept
+
+
+def test_a_long_list_of_times_is_read_line_by_line():
+    """The rule for a total line of times added up all the lines over each line: 30,000 calls took minutes to compile where
+    they had taken 13 seconds (a made-up call log, 2026-12-25). Each line's times are looked at once."""
+    from engine.sheet.compiler import _times_added_up
+
+    class Counted(dict):
+        looked = 0
+
+        def __contains__(self, key):
+            type(self).looked += 1
+            return super().__contains__(key)
+
+        def __getitem__(self, key):
+            type(self).looked += 1
+            return super().__getitem__(key)
+    calls = _table([["Agent", "Length"], *([f"Agent {at % 7}", f"{at % 9}:{at * 7 % 60:02d}"] for at in range(400))])
+    column = next(column for column in calls.columns if column.name == "Length")
+    lines = [line for line in calls.lines if column.position in line.cells]
+    held = Counted((line.row, 60.0 * (at % 9 + 1)) for at, line in enumerate(lines))
+    assert len(lines) == 400 and _times_added_up(calls.columns, lines, {column.position: held}) == set()
+    assert Counted.looked <= 3 * len(lines), Counted.looked
+    lines[-1].cells = {column.position: lines[-1].cells[column.position]}
+    held[lines[-1].row] = sum(seconds for row, seconds in held.items() if row != lines[-1].row)
+    assert _times_added_up(calls.columns, lines, {column.position: held}) == {lines[-1].row}, "the line that adds them up is still found"
+
+
+def test_the_time_between_a_start_and_an_end_is_a_column_of_lengths():
+    """"How long was the longest shift" of a rota that writes starts and ends asks for a figure no cell holds. An end
+    before its start is the next day's, "22:00" to "6:00" eight hours; where the clock counts twelve hours, so is "9:00"
+    to "5:00" (made-up rotas, 2026-12-25)."""
+    both = {2: TimesRead(names.OF_DAY), 3: TimesRead(names.OF_DAY, since=2)}
+    night = _table([["Nurse", "Start", "End"], ["Ann", "8:00", "16:30"], ["Bo", "22:00", "6:00"], ["Cy", "14:15", "22:15"]], times=both)
+    lengths, column = _cells(night, "End − Start")
+    assert lengths == ["8:30", "8:00", "8:00"] and (column.times, column.col) == (names.IN_HOURS, -1)
+    assert _cells(_table([["Clerk", "In", "Out"], ["Ann", "9:00", "5:00"], ["Bo", "8:30", "12:30"], ["Cy", "10:15", "6:15"]], times=both), "Out − In")[0] == ["8:00", "4:00", "8:00"]
+    # none where the sheet writes the length itself, as a time or as hours, nor where no end is said to follow a start
+    assert "Out − In" not in [column.name for column in _table(SHIFTS, times={**both, 4: TimesRead(names.IN_HOURS)}).columns]
+    hours = [["Clerk", "In", "Out", "Hours"], ["Ann", "9:00", "17:00", 8.0], ["Bo", "8:30", "12:45", 4.25], ["Cy", "10:15", "18:15", 8.0]]
+    assert "Out − In" not in [column.name for column in _table(hours, times=both).columns]
+    assert len(_table([["Clerk", "In", "Out"], ["Ann", "9:00", "17:00"], ["Bo", "8:30", "12:30"], ["Cy", "10:15", "18:15"]], times={2: TimesRead(names.OF_DAY), 3: TimesRead(names.OF_DAY)}).columns) == 3
+
+
+def test_the_time_between_two_moments_of_a_line_is_a_column_of_lengths():
+    """"Which job took the longest" over starts and ends that write their day ("2024-02-10 09:15") was counted in days, all 0
+    but the one that ran past midnight (made-up jobs, 2026-12-26). Two columns of moments have the length between them as a
+    column of its own, as two of times of day have: over midnight, over a leap day's month end and over two days and more,
+    to the second where a cell writes one, whichever way the sheet writes its days.
+    Contrastive: an end that writes its day is no other day's, so one typed before its start gives its line no length, where
+    "22:00" to "6:00" ends the next day; nor does a cell of a day alone. Negative: no such column without the loading's
+    word that one is the other's start, of fewer than three such lines, of a column of days alone, of midnights or mostly of
+    them, or where the sheet writes those lengths itself, as times or as hours (a column of other times is none of them)."""
+    from engine.sheet.values import stamp_seconds
+    since, head, name = {3: TimesRead(since=2)}, ["Job", "Started", "Ended"], "Ended − Started"
+    jobs = [head, ["j1", "2024-02-10 09:15", "2024-02-10 17:40"], ["j2", "2024-02-10 08:30", "2024-02-10 08:05"], ["j3", "2024-02-10 18:05", "2024-02-11 02:00"], ["j4", "2024-02-29 22:30", "2024-03-01 01:45"],
+            ["j5", "2024-02-12", "2024-02-12 10:00"], ["j6", "2024-02-13 07:00", ""], ["j7", "2024-02-14 09:00", "2024-02-16 10:45"]]
+    lengths, column = _cells(_table(jobs, times=since), name)
+    assert lengths == ["8:25", None, "7:55", "3:15", None, None, "49:45"] and (column.times, column.col, column.of) == (names.IN_HOURS, -1, (2, 1)), (lengths, column)
+    written = {"American": ("2/10/2024 9:15 AM", "2/10/2024 5:40 PM", "2/10/2024 11:30 PM", "2/11/2024 12:05 AM", "2/29/2024 12:00 PM", "3/1/2024 1:45 PM"),
+               "German": ("10.02.2024 09:15", "10.02.2024 17:40", "10.02.2024 23:30", "11.02.2024 00:05", "29.02.2024 12:00", "01.03.2024 13:45"),
+               "serial days": (45332.385416666664, 45332.73611111111, 45332.979166666664, 45333.00347222222, 45351.5, 45352.572916666664)}
+    for way, cells in written.items():
+        table = _table([head, *([f"j{at}", *cells[2 * at:2 * at + 2]] for at in range(3))], times=since, formats=["General", *["yyyy-mm-dd hh:mm"] * 2] if way == "serial days" else None)
+        assert _cells(table, name)[0] == ["8:25", "0:35", "25:45"], (way, _cells(table, name)[0])
+    seconds = [head, ["j1", "2024-02-10 09:15:30", "2024-02-10 17:40:00"], ["j2", "2024-02-10 08:30:00", "2024-02-10 08:30:09"], ["j3", "2024-02-10 18:05:00", "2024-02-11 02:00:00"]]
+    assert _cells(_table(seconds, times=since), name)[0] == ["8:24:30", "0:00:09", "7:55:00"]
+    legs = [["Job", "Asked", "Started", "Ended"], *([f"j{at}", asked, *row[1:]] for at, (asked, row) in enumerate(zip(("2024-02-09 16:00", "2024-02-10 17:35", "2024-02-29 22:25"), (jobs[1], jobs[3], jobs[4]))))]
+    legs = _table(legs, times={3: TimesRead(since=2), 4: TimesRead(since=3)})
+    assert _cells(legs, "Started − Asked")[0] == ["17:15", "0:30", "0:05"] and _cells(legs, name)[0] == ["8:25", "7:55", "3:15"], "each end after its own start"
+    # none: where nothing says so, of too few or too little, and where the sheet has them
+    cut = lambda places, end="": [[f"{cell[:10]}{end}" if line and at in places and cell else cell for at, cell in enumerate(row)] for line, row in enumerate(jobs)]     # noqa: E731
+    whole = [jobs[at] for at in (1, 3, 4, 7)]
+    dayed = [["a", "2024-03-02", "2024-03-02 09:00"], ["b", "2024-03-03", "2024-03-03 09:00"], ["c", "2024-03-04", "2024-03-04 09:00"], ["d", "2024-03-05", "2024-03-05 09:00"]]
+    took = lambda head_, cells: [[*head, head_], *([*row, cell] for row, cell in zip(whole, cells))]     # noqa: E731
+    for title, rows, times, held in (("nothing said", jobs, None, False), ("two lines", [head, *whole[:2], jobs[6]], since, False), ("days alone", cut((1, 2)), since, False), ("starts by the day", cut((1,)), since, False), ("midnights", cut((1, 2), " 00:00"), since, False),
+                                     ("half its days alone", [head, *whole[:3], *dayed[:3]], since, True), ("most of its days alone", [head, *whole[:3], *dayed], since, False),
+                                     ("as times", took("Took", ("8:25", "7:55", "3:15", "49:45")), {**since, 4: TimesRead(names.IN_HOURS)}, False), ("as hours", took("Hours", (8.42, 7.92, 3.25, 49.75)), since, False),
+                                     ("other times", took("Break", ("0:25", "0:55", "0:15", "1:45")), {**since, 4: TimesRead(names.IN_HOURS)}, True)):
+        assert (name in [column.name for column in _table(rows, times=times).columns]) is held, title
+    # the time a day's cell writes after it, in seconds after midnight; none of a day alone, or with a word after the time
+    for raw, read in {"2024-02-10 09:15": 33300, "2024-02-10T17:23:11": 62591, "2024-02-10T17:23:11.250Z": 62591, "1/7/2023 5:59 PM": 64740, "1/7/2023 12:05 am": 300, "2024-02-10 17:23 +02:00": 62580, 45332.385416666664: 33300, 45332.99999999: 86399,
+                      "2024-02-10": None, 45332: None, "2024-02-10 24:00": None, "2024-02-10 9:75": None, "2024-02-10 17:23 late": None, None: None, True: None}.items():
+        assert stamp_seconds(raw) == read, (raw, stamp_seconds(raw))
+
+
+def test_a_line_whose_times_are_those_over_it_added_up_is_a_total():
+    """Times are texts to the lines' own arithmetic, so "Total | | | 26:40" under a week's hours was one more shift: it
+    doubled every total and was the longest shift of all (made-up timesheets, 2026-12-25)."""
+    said = {2: TimesRead(names.IN_HOURS)}
+    week = [["Day", "Hours", "Note"], ["Mon", "8:05", "a"], ["Tue", "7:55", "b"], ["Wed", "9:25", "c"]]
+    summed = _table([*week, ["Total", "25:25"]], times=said)
+    assert [line.label for line in summed.lines] == ["Mon 8:05 a", "Tue 7:55 b", "Wed 9:25 c"] and [line.label for line in summed.printed] == ["Total"]
+    # one more shift, longer than any, is a record: 25:24 is not what the lines over it come to
+    assert len(_table([*week, ["Thu", "25:24", "d"]], times=said).lines) == 4
+
+
+def test_a_date_with_a_mark_on_it_is_that_date():
+    """"11/09/2013*" is a day a note speaks of. One such cell left its column's day a text, and a season's games that a note
+    marks were all of December's: "how many games in December 2013" was answered 0 for 6 (2026-12-25)."""
+    games = _table([["Date", "Opponent"], ["11/02/2013", "Leeds"], ["11/09/2013*", "York"], ["12/07/2013*", "Hull"], ["12/14/2013", "Bath"]])
+    column = games.columns[0]
+    assert column.kind == DATE and [line.cells[0].period.start for line in games.lines] == ["2013-11-02", "2013-11-09", "2013-12-07", "2013-12-14"]
+    assert games.lines[1].cells[0].raw == "11/09/2013*", "the mark is still shown"
+    # one dated remark in a column of others is no column of dates, and a year with a mark is a figure
+    notes = _table([["Item", "Remark"], ["a", "late"], ["b", "5/2/2014*"], ["c", "lost"], ["d", "ok"]])
+    assert notes.columns[1].kind == "text" and notes.lines[1].cells[1].kind == V_TEXT
+
+
+def test_a_columns_days_stand_in_the_order_its_cells_show():
+    """A list of May's orders held 16 May beside 5 April: each of "16/05/2026" and "04/05/2026" was read by itself, month
+    first wherever it could be, so "how many were placed in May" missed the month's first twelve days with no warning (13
+    of the 29 such columns of WikiTableQuestions' tables are day first, 2026-12-25)."""
+    def days(*columns, typed=None):
+        table = _table([[f"Day {at}" for at in range(len(columns))] + ["Order"], *([*line, f"order {at}"] for at, line in enumerate(zip(*columns)))], typed=typed)
+        return [[line.cells[at].period.start for line in table.lines] for at in range(len(columns))]
+    assert days(["16/05/2026", "04/05/2026", "11/06/2026"]) == [["2026-05-16", "2026-05-04", "2026-06-11"]]
+    assert days(["4.5.26 08:41", "16.5.26 9:05", "11.6.26 17:30"]) == [["2026-05-04", "2026-05-16", "2026-06-11"]], "whatever time follows the day"
+    marked = _table([["Day", "Order"], ["16/05/2026", "a"], ["04/05/2026*", "b"], ["11/06/2026", "c"]]).lines[1].cells[0]
+    assert marked.period.start == "2026-05-04" and marked.value == marked.raw == "04/05/2026*", "a mark is no part of the day, and stays shown"
+    # a column that shows no order takes the one its table's other days show; one cell typed the other way turns no column
+    assert days(["01/02/2026", "02/02/2026", "03/02/2026"], ["13/02/2026", "05/03/2026", "28/02/2026"]) == [["2026-02-01", "2026-02-02", "2026-02-03"], ["2026-02-13", "2026-03-05", "2026-02-28"]]
+    assert days(["16/05/2026", "04/05/2026", "05/25/2026", "28/05/2026"]) == [["2026-05-16", "2026-05-04", "2026-05-25", "2026-05-28"]]
+    # contrastive: a column that puts the month first stays; two columns that show two orders are each read in their own and tell a third none
+    assert days(["05/16/2026", "05/04/2026", "06/11/2026"]) == [["2026-05-16", "2026-05-04", "2026-06-11"]]
+    assert days(["16/05/2026", "04/05/2026"], ["05/16/2026", "05/04/2026"], ["04/05/2026", "05/05/2026"]) == [["2026-05-16", "2026-05-04"], ["2026-05-16", "2026-05-04"], ["2026-04-05", "2026-05-05"]]
+    # negative: with nothing to show it a day is month first, and what the loading read of a cell stands
+    assert days(["04/05/2026", "05/05/2026", "06/05/2026"]) == [["2026-04-05", "2026-05-05", "2026-06-05"]]
+    assert days(["04/05/2026", "05/05/2026", "06/05/2026"], typed={"04/05/2026": "2026-05-04", "06/05/2026": "2026-05-06"}) == [["2026-05-04", "2026-05-05", "2026-05-06"]]
+    assert days(["2026-05-04", "2026-05-16", "2026-06-11"]) == [["2026-05-04", "2026-05-16", "2026-06-11"]]
+
+
+def test_a_lines_own_name_follows_a_day_read_again():
+    """"05/03/2024 | bo" of a sheet that writes the day first stood on 5 March and was still called "2024-05-03 bo", the
+    name it had been given while its day was read month first, so a reading that names the line by its label named
+    another day's (2026-12-25). A line is called by its cells as they are read in the end. Contrastive: a sheet that writes
+    the month first, or shows no order, keeps the names it had. Negative: a total keeps its own word, a line under a day
+    filled down is called by its own cells alone, and a day with a mark or without a year by what the sheet wrote."""
+    def called(rows, names_, **more):
+        table = _table(rows, **more)
+        labels = [line.label for line in (*table.lines, *table.printed)]
+        assert labels == names_, (rows, labels)
+    head = ["Day", "Buyer", "Paid", "Due"]
+    called([head, ["05/03/2024", "bo", 1207, 315], ["16/03/2024", "ann", 3415, 270], ["04/04/2024", "cy", 752, 991], ["Total", "", 5374, 1576]], ["2024-03-05 bo", "2024-03-16 ann", "2024-04-04 cy", "Total"])
+    called([["Seen", "Guest"], ["05/03/2024 09:15", "bo"], ["16/03/2024 18:00", "ann"], ["04/04/2024 07:30", "cy"]], ["2024-03-05 bo", "2024-03-16 ann", "2024-04-04 cy"])
+    # the order one column shows is the other's too, and both its days are in the name
+    called([["Ordered", "Sent", "Buyer"], ["01/02/2026", "13/02/2026", "bo"], ["02/02/2026", "05/03/2026", "ann"]], ["2026-02-01 2026-02-13 bo", "2026-02-02 2026-03-05 ann"])
+    called([head[:3], ["05/03/2024", "bo", 12.5], ["05/16/2024", "ann", 8.0], ["04/04/2024", "cy", 31.0]], ["2024-05-03 bo", "2024-05-16 ann", "2024-04-04 cy"])
+    called([head[:3], ["05/03/2024", "bo", 12.5], ["06/03/2024", "ann", 8.0], ["04/04/2024", "cy", 31.0]], ["2024-05-03 bo", "2024-06-03 ann", "2024-04-04 cy"])
+    called([head[:3], ["05/03/2024", "bo", 12.5], ["", "ann", 8.0], ["", "di", 3.0], ["16/03/2024", "cy", 31.0], ["", "ed", 4.0], ["", "eve", 7.0]], ["2024-03-05 bo", "ann", "di", "2024-03-16 cy", "ed", "eve"])
+    called([head[:3], ["16/05/2026", "bo", 1.0], ["04/05/2026*", "ann", 2.0], ["11/06/2026", "cy", 4.0]], ["2026-05-16 bo", "04/05/2026* ann", "2026-06-11 cy"])
+    called([["Date", "Race"], ["February 21", "Elm"], ["May 9", "Oak"]], ["February 21 Elm", "May 9 Oak"], typed={"February 21": "--02-21", "May 9": "--05-09"})
+
+
+def test_a_stamp_by_the_twelve_hour_clock_is_a_day():
+    """"01/07/2023 05:59:00 PM", as open data and a spreadsheet of the United States export a stamp, was a text while
+    "01/07/2023 17:59" was a day, and the loading reads texts only: a counter's 122,675 hours had no days (2026-12-25)."""
+    for text in ("01/07/2023 05:59:00 PM", "1/7/2023 5:59 pm", "1/7/2023, 5:59:07 p.m.", "1/7/2023 17:59", "1/7/2023, 17:59", "1/7/23 17:59:07.250"):
+        assert parse_period(text).start == "2023-01-07", text
+    log = _table([["Received", "Calls"], ["1/7/2023 5:59 PM", 4.0], ["1/19/2023 8:05 AM", 2.0]])
+    assert log.columns[0].kind == DATE and log.lines[0].cells[0].raw == "1/7/2023 5:59 PM"
+    assert all(parse_period(text) is None for text in ("1/7/2023 5:59 PM, late", "1/7/2023 PM", "1/7/2023 5:59 sharp", "13/13/2023 5:59 PM"))
+
+
+def test_each_reading_of_a_tables_cells_is_made():
+    """A table with a marked date in one column and days of no year in another had the second left as texts: the reading of
+    days without a year was made only where no cell had been read again before it (2026-12-25)."""
+    both = _table([["Filed", "Race"], ["11/02/2013", "February 21"], ["11/09/2013*", "May 9"], ["12/14/2013", "August 16"]], typed={"February 21": "--02-21", "May 9": "--05-09", "August 16": "--08-16"})
+    assert [line.cells[0].period.start for line in both.lines] == ["2013-11-02", "2013-11-09", "2013-12-14"] and both.columns[1].no_year
+
+
+def _yearless(days, typed, beside=None):
+    rows = [["Date", "Race"], *([day, f"race {at}"] for at, day in enumerate(days))]
+    return _table(rows, typed=typed)
+
+
+def test_days_written_without_a_year_stand_in_one_of_no_meaning():
+    """"February 21" was a text, so a season's races had no months and no order: "how many races are run before July" was
+    answered 1 for 8 and the busiest month was a tie of every day (the generated sweep, 2026-12-25). The loading reads
+    which day each cell names (dates.typed_dates, "--02-21"); the year they stand in is none of the sheet's."""
+    typed = {"February 21": "--02-21", "March 30†": "--03-30", "May 9": "--05-09", "August 16": "--08-16", "September 5": "--09-05", "January 3": "--01-03", "February 29": "--02-29"}
+    days = lambda table: [line.cells[0].period.start for line in table.lines if line.cells[0].period is not None]     # noqa: E731
+    season = _yearless(["February 21", "March 30†", "May 9", "August 16"], typed)
+    assert season.columns[0].no_year and season.columns[0].kind == DATE and days(season) == ["2001-02-21", "2001-03-30", "2001-05-09", "2001-08-16"]
+    assert [line.cells[0].raw for line in season.lines] == ["February 21", "March 30†", "May 9", "August 16"], "each shown as the sheet writes it"
+    # a season that passes the new year once goes on in the next year, down the lines or up them
+    turned = ["August 16", "September 5", "January 3", "February 21"]
+    assert days(_yearless(turned, typed)) == ["2001-08-16", "2001-09-05", "2002-01-03", "2002-02-21"]
+    assert days(_yearless(turned[::-1], typed)) == ["2002-02-21", "2002-01-03", "2001-09-05", "2001-08-16"]
+    # lines in no order of the calendar stand in one year; one with a February 29 in a year that has it
+    assert days(_yearless(["May 9", "February 21", "August 16", "January 3"], typed)) == ["2001-05-09", "2001-02-21", "2001-08-16", "2001-01-03"]
+    assert days(_yearless(["February 21", "February 29", "May 9"], typed)) == ["2004-02-21", "2004-02-29", "2004-05-09"]
+    # under a heading that names a year, the days are that year's, and nothing is unsaid
+    headed = _table([["Date", "Race"], ["Season 2013", None], ["February 21", "a"], ["May 9", "b"], ["August 16", "c"]], typed=typed)
+    assert not headed.columns[0].no_year and days(headed) == ["2013-02-21", "2013-05-09", "2013-08-16"]
+    # no reading, no days: the column stays text
+    assert _yearless(["February 21", "May 9", "August 16"], {}).columns[0].kind == "text"
+
+
+def test_a_year_with_a_hyphen_after_it_is_a_span_with_no_end():
+    """"2003-" under "1990–2001" is a term still open. Read as the number -2003, its holder had come "after 1945" in no
+    list: 8 for 9 (WikiTableQuestions csv/201-csv/10.csv, 2026-12-25)."""
+    terms = _table([["Name", "Office"], ["Ole", "1886–1901"], ["Pia", "1902–1919"], ["Kai", "1990–2001"], ["Eli", "2003-"]])
+    assert _cells(terms, "Office")[0][-1] == "2003-" and _cells(terms, "Office #1")[0] == [1886.0, 1902.0, 1990.0, 2003.0]
+    since = _table([["Name", "Since"], ["Ole", "1995-"], ["Pia", "2003-"], ["Kai", "2010-"]])
+    assert _cells(since, "Since #1")[0] == [1995.0, 2003.0, 2010.0] and since.columns[1].kind == "text"
+    # beside other numbers the hyphen is the sign some exports write after a figure below zero
+    assert _cells(_table([["Account", "Balance"], ["a", "1250-"], ["b", "2010-"], ["c", "310"]]), "Balance")[0] == [-1250.0, -2010.0, 310.0]
+
+
+def test_a_column_read_out_of_others_says_which_on_a_family_of_tabs_too():
+    """The hp of "45 kW (60 hp)" stands in a column of its own that says it is read from Power (Column.of, 2026-12-25), and
+    an answer shows it beside that cell, as no cell of the upload and no lookup. Tabs of one schema read together hold the
+    tab's name first and may write their columns in another order, so the places move: a family that dropped them would
+    show 60 hp as the upload's own cell, one that copied them as read from the engine's name. Every column the compiler
+    reads out of others keeps them: a figure, a word or the opening letters of a cell, a person's first and last name as
+    one, a note's words, a code's words and a month of its heading's year. Contrastive: a column the later tab alone has,
+    its places that tab's own. Negative: the sheet's own columns and the tab's name are read from none."""
+    months = {"January": "--01", "February": "--02", "March": "--03"}
+    place = [["Town", "Place", "Stops"], *([f"t{at}", held, 3 ** at] for at, held in enumerate(("Leeds, UK", "Turin, IT", "York, UK", "Milan, IT", "Hull, UK", "Rome, IT")))]
+    result = [["Round", "Result"], *([f"round {word}", held] for word, held in zip(("one", "two", "three", "four", "five", "six"), ("W 13-7", "L 28-3", "W 21-10", "L 14-7", "W 7-3", "L 17-0")))]
+
+    def read_from(table):
+        """{a column: the columns it says it is read from} of a table's derived ones; its own are read from none."""
+        assert not any(column.of for column in table.columns if column.col >= 0), [(column.name, column.of) for column in table.columns]
+        return {column.name: [table.columns[at].name for at in column.of] for column in table.columns if column.col < 0}
+
+    for rows, more, right in (
+            ([["Engine", "Power", "Weight"], ["a", "45 kW (60 hp)", 10], ["b", "60 kW (80 hp)", 30], ["c", "75 kW (100 hp)", 90], ["d", "90 kW (120 hp)", 270]], {}, {"Power hp": ["Power"]}),
+            (place, {}, {"Place, #": ["Place"]}),
+            (result, {}, {"Result #1": ["Result"], "Result #2": ["Result"], "Result #": ["Result"]}),
+            ([["No", "First Name", "Last Name", "Pay"], ["p1", "Ann", "Lee", 5], ["p2", "Bo", "Day", 15], ["p3", "Ann", "Fox", 45], ["p4", "Cy", "Lee", 135]], {"people": {"North": [(2, 3)], "South": [(2, 3)]}},
+             {"First Name and Last Name": ["First Name", "Last Name"]}),
+            ([["Area", "Yield"], ["Elm (1)", 5], ["Oak", 15], ["Ash (1)", 45], ["Fir", 135], [], ["(1) Leased land."]], {}, {"Area note": ["Area"]}),
+            ([["Member", "Plan"], ["Ann", 1], ["Bo", 2], ["Cy", 2], ["Di", 3], [], ["Plan: 1 = basic, 2 = plus, 3 = family"]], {}, {"Plan in words": ["Plan"]}),
+            ([["Period", "Visits"], ["Year 2024"], ["January", 5], ["February", 15], ["March", 45], ["Year 2025"], ["January", 7], ["February", 21], ["March", 63]], {"typed": months}, {"Period #§": ["Period"]})):
+        model = compile_workbook(workbook_from_json({"name": "w", "tabs": [{"name": tab, "rows": rows} for tab in ("North", "South")]}), **more)
+        family, = model.families
+        assert [read_from(tab.tables[0]) for tab in model.tabs] == [right, right], (rows[0], [read_from(tab.tables[0]) for tab in model.tabs])
+        assert family.table.columns[0].role == TAB_NAME and read_from(family.table) == right, (rows[0], read_from(family.table))
+    # contrastive: the later tab alone has notes, and writes its columns the other way round
+    plain = [["Area", "Crop", "Yield"], ["Elm", "Rye", 5], ["Oak", "Oats", 15], ["Ash", "Rye", 45], ["Fir", "Oats", 135]]
+    turned = [["Yield", "Crop", "Area"], [7, "Rye", "Yew (1)"], [21, "Oats", "Bay"], [63, "Rye", "Box (1)"], [189, "Oats", "Gum"], [], ["(1) Leased land."]]
+    model = compile_workbook(workbook_from_json({"name": "w", "tabs": [{"name": "North", "rows": plain}, {"name": "South", "rows": turned}]}))
+    north, south = (tab.tables[0] for tab in model.tabs)
+    family = model.families[0].table
+    assert read_from(north) == {} and read_from(south) == {"Area note": ["Area"]} == read_from(family), (read_from(south), read_from(family))
+    assert south.columns[-1].of == (2,) and family.columns[-1].of == (1,) and [column.name for column in family.columns] == ["", "Area", "Crop", "Yield", "Area note"], family.columns[-1]
+    note = family.columns[-1].position
+    assert [(line.cells[1].value, line.cells[note].value) for line in family.lines if note in line.cells] == [("Yew (1)", "Leased land."), ("Box (1)", "Leased land.")]
+
+
+def test_a_line_that_marks_no_value_where_the_table_has_figures_is_no_header():
+    """A first record of dashes was read as the header's second line: "Ash | — | — | —" right under "Town | Farms |
+    Acres | Cows" called the columns "Farms —" and "Acres —", and Ash stood in no answer; so did "2019 | - | -" under
+    "Year | Winner | Goals" (a test's writer and the outside review, 2026-12-26). A header names its columns, and a mark
+    of no value names none: a line is a record where it marks one over a column of figures and names no such column, or is
+    a name and marks alone. Contrastive: a second header line that names the columns of figures, a stray mark or a
+    footnote's sign among them, is a header, and so are the units under the names. Negative: a line the sheet itself
+    freezes with its header, or filters by, is what the sheet says."""
+    def shown(rows, **more):
+        table = _tab(rows, **more).tables[0]
+        return [column.name for column in table.columns], [next(iter(line.cells.values())).value for line in table.lines]
+    towns = [["Birch", 340, 7200, 11], ["Cedar", 95, 2100, 40], ["Dogwood", 120, 3300, 25], ["Elm", 61, 1450, 8]]
+    for mark in ("—", "-", "–", "?", "…"):
+        assert shown([["Town", "Farms", "Acres", "Cows"], ["Ash", mark, mark, mark], *towns]) == (["Town", "Farms", "Acres", "Cows"], ["Ash", "Birch", "Cedar", "Dogwood", "Elm"]), mark
+        assert shown([["Year", "Winner", "Goals"], [2019, mark, mark], [2020, "Ash", 4], [2021, "Oak", 2], [2022, "Fir", 5]]) == (["Year", "Winner", "Goals"], [2019, 2020, 2021, 2022]), mark
+    # one figure written, the others marked; and two such lines
+    assert shown([["Town", "Farms", "Acres", "Cows"], ["Ash", "-", 500, "-"], *towns])[1][0] == "Ash"
+    assert shown([["Town", "Farms", "Acres", "Cows"], ["Ash", "-", "-", "-"], ["Beech", "-", "-", 3], *towns])[1][:3] == ["Ash", "Beech", "Birch"]
+    # contrastive: a second line of names, with marks among them, over the same figures
+    signed = [["Group", "Smith", "Jones", "Reed", "Union of", "Board of"], ["Initial", "***", "**", "*", "Carpenters", "Trade"], ["Homes", 14.2, 13.9, 14.4, 13.1, 14.0], ["Shops", 9.1, 9.4, 9.9, 8.7, 9.2], ["Farms", 11.0, 10.6, 11.9, 10.1, 11.3]]
+    names, lines = shown(signed)
+    assert lines == ["Homes", "Shops", "Farms"] and any("Carpenters" in name for name in names), (names, lines)
+    units = [["Item", "Length", "Weight", "Note"], ["-", "cm", "kg", "-"], ["Rail", 40, 12, "steel"], ["Board", 20, 7, "oak"], ["Tube", 35, 4, "zinc"], ["Rod", 60, 9, "brass"]]
+    names, lines = shown(units)
+    assert lines == ["Rail", "Board", "Tube", "Rod"], (names, lines)
+    # negative: what the sheet itself says is its header
+    first = [["Town", "Farms", "Acres", "Cows"], ["Ash", "-", "-", "-"], *towns]
+    assert shown(first, frozenRows=1)[1][0] == "Ash" and shown(first, frozenRows=2)[1][0] == "Birch"
+
+
+def test_a_list_its_lines_part_into_blocks_holds_their_totals():
+    """"Kim Shaw", 2,113, right over "Ann Low", 1,234, and "Bo Ray", 879, and "Lee Hart", 2,422, over two of her own, were
+    lines of the list like any other, so that "what is the total" was twice the team's (made-up lists, 2026-12-26; the
+    engine before it too): of one figure alone, a line that adds up two others says too little. Lines that between them
+    part the whole list into blocks, each the sum of those under it or over it and none left over, say it together. The
+    grand total at the list's top or foot is told with them. Contrastive: a list with one line left over, with small
+    numbers, with one block alone, or of which most figures are no sums keeps every line. Negative: figures below zero
+    part no list, and a line the workbook's loading keeps is kept."""
+    from engine.sheet.names import RECORD
+
+    def printed(rows, heads=("Rep", "Value"), **more):
+        model = _tab([list(heads), *rows], **more)
+        assert len(model.tables) == 1, [table.lines for table in model.tables]
+        return [line.label for line in model.tables[0].printed], [line.label for line in model.tables[0].lines if line.role == RECORD]
+    kim, lee, gus = [["Ann Low", 1234], ["Bo Ray", 879]], [["Cy Fox", 1457], ["Dee Pike", 965]], [["Ed Lane", 2018], ["Flo Moss", 733], ["Ida Poe", 412]]
+    over = [["Kim Shaw", 2113], *kim, ["Lee Hart", 2422], *lee]
+    under = [*kim, ["Kim Shaw", 2113], *lee, ["Lee Hart", 2422], *gus, ["Gus Wray", 3163]]
+    people = ["Ann Low", "Bo Ray", "Cy Fox", "Dee Pike"]
+    assert printed(over) == (["Kim Shaw", "Lee Hart"], people)
+    assert printed(under) == (["Kim Shaw", "Lee Hart", "Gus Wray"], people + ["Ed Lane", "Flo Moss", "Ida Poe"])
+    assert printed([["Gus Wray", 3163], *gus, *over]) == (["Gus Wray", "Kim Shaw", "Lee Hart"], ["Ed Lane", "Flo Moss", "Ida Poe"] + people)
+    # the total of them all, first and last; a line of nothing within a block; and blank lines between the blocks
+    assert printed([["Team", 4535], *over]) == (["Team", "Kim Shaw", "Lee Hart"], people) and printed([*over, ["Team", 4535]]) == (["Kim Shaw", "Lee Hart", "Team"], people)
+    assert printed([*over[:3], ["Joy Orr", 0], *over[3:]])[0] == ["Kim Shaw", "Lee Hart"] and printed([*over[:3], [], *over[3:]])[0] == ["Kim Shaw", "Lee Hart"]
+    # contrastive: something is left over, nothing much is said, or most of the figures are no sums
+    assert printed([*over, ["Joy Orr", 640]]) == ([], ["Kim Shaw", "Ann Low", "Bo Ray", "Lee Hart", "Cy Fox", "Dee Pike", "Joy Orr"])
+    assert printed([["Kim", 5], ["Ann", 3], ["Bo", 2], ["Lee", 7], ["Cy", 4], ["Dee", 3]])[0] == [] == printed(over[:3])[0]
+    ages = [[name, age, seniority, value] for (name, value), age, seniority in zip(over, (51, 34, 29, 47, 38, 26), (12, 4, 3, 15, 6, 1))]
+    assert printed(ages, heads=("Rep", "Age", "Years", "Value"))[0] == [], "one of its three figures is a sum"
+    # negative: figures below zero, and a line told to be of the list
+    assert printed([["Kim Shaw", -2113], ["Ann Low", -1234], ["Bo Ray", -879], ["Lee Hart", -2422], ["Cy Fox", -1457], ["Dee Pike", -965]])[0] == []
+    book = workbook_from_json({"name": "b", "tabs": [{"name": "S", "rows": [["Rep", "Value"], *over]}]})
+    table = compile_workbook(book, kept={"S": frozenset({(2, 1)})}).tabs[0].tables[0]
+    assert "Kim Shaw" not in [line.label for line in table.printed]
+
+
+def test_the_marks_of_a_figure_are_read_in_its_magnitude_and_a_columns_in_any_order():
+    """"Wer ist mehr als 1,5 Mio. wert?" kept its comma on a sheet of "1,2 Mio." and "850 Tsd.", since 1.2 is not the
+    1,200,000 the cell is held as, and whether a column writes its decimals after a comma turned on which cell stood
+    first (two of a test writer's findings, 2026-12-26). The figure a cell writes is its number less so many powers of ten,
+    and every cell of a column speaks. Contrastive: "1.2m" and "2.5 Mio." write their decimals after a point. Negative:
+    where both readings of a cell are its number in a magnitude, neither is told."""
+    from engine.sheet.values import decimals_after_comma, number_marks_of, prefixed_number
+    for text, number, marks in (("1,2 Mio.", 1.2e6, {","}), ("2,75 Mio.", 2.75e6, {","}), ("3,5 lakh", 350000.0, {","}), ("1.234,5 Mio.", 1.2345e9, {",", "."}), ("12,34%", 0.1234, {","}),
+                                ("1.200", 1200.0, {"."}), ("1.200", 1.2, set()), ("850 Tsd.", 850000.0, set()), ("1.2m", 1.2e6, set()), ("2.5 Mio.", 2.5e6, set()), ("1.234 Mio.", 1.234e9, set())):
+        assert number_marks_of(text, number) == marks, (text, number_marks_of(text, number))
+    sure, either = ["4,02", "3,9", "12,41"], ["1,234", "2,345", "3,456", "4,567"]
+    assert not decimals_after_comma(sure + either) and not decimals_after_comma(either + sure) and not decimals_after_comma([*sure[:1], *either, *sure[1:]])
+    assert decimals_after_comma(sure + either[:2]) and decimals_after_comma(either[:2] + sure) and decimals_after_comma([*sure[:1], *either[:2], *sure[1:]])
+    assert prefixed_number("USD 1,234.50") == (1234.5, "USD", True) and prefixed_number("May 5") == (5.0, "May", True) and prefixed_number("C4101") is None
+
+
+def test_a_list_set_under_another_has_a_header_of_its_own():
+    """"Part | Length" over "Rail | 4", a blank line under a stock of "Item | Qty", was one more thing in stock, so that the
+    total of either list held the other's figures (made-up sheets, 2026-12-26; the engine before it too): the line model
+    reads a line under figures and over figures as the list's own where no style says more, and no client sends one. A
+    line of names, each its own, right after a blank line, heads the lines right under it that fill its columns: where it
+    writes a text over figures alone in a column of figures alone, or in one of the first columns of longer lines, or
+    words over words alone where the lines over it hold figures. A list of words over another list is headed by its first
+    line, and the other's header takes in none of it. Contrastive: the header printed again goes on with its list, and a
+    line with a word in place of a figure is a record where the column writes such words elsewhere, or where the lines
+    under it go on past its last column. An upper level of a header over a blank line, on some of its columns or merged
+    down to the line under it, names them as before. Negative: one fact about the sheet or three over a table are no
+    names of its columns ("Orr Ltd Rent"), nor is one text merged across all of them, their title ("2024 Item"), and a
+    key to its signs under it heads nothing; titles over tables side by side, and lists with no blank line between them,
+    are read as before."""
+    def tables(*lists, gap=1):
+        rows = [row for n, one in enumerate(lists) for row in ([[]] * gap if n else []) + one]
+        return [([column.name for column in table.columns if column.col >= 0], [line.cells[0].value for line in table.lines if line.role == "record"]) for table in _tab(rows).tables]
+    stock = [["Item", "Qty"], ["Bolts", 12], ["Nuts", 900], ["Pins", 20], ["Hooks", 5]]
+    parts = [["Part", "Length"], ["Rail", 4], ["Board", 2], ["Tube", 3], ["Rod", 6]]
+    clients = [["Client", "City", "Owed", "Since"], ["Orr Ltd", "Hull", 120.5, 2019], ["Fox plc", "York", 88, 2021], ["Ash Co", "Leeds", 45.25, 2020]]
+    costs = [["Month", "Rent", "Food"], ["Jan", 900, 210], ["Feb", 900, 185], ["Mar", 900, 240]]
+    people = [["Name", "Phone", "Email"], ["Ann", "555 0101", "ann@x.org"], ["Bo", "555 0102", "bo@x.org"], ["Cy", "555 0103", "cy@x.org"]]
+    of = {id(one): (one[0], [row[0] for row in one[1:]]) for one in (stock, parts, clients, costs, people)}
+    for lists in ((stock, parts), (stock, clients), (clients, stock), (costs, people), (people, costs), (stock, parts, costs)):
+        for gap in (1, 2):
+            read = tables(*lists, gap=gap)
+            assert [names for _heads, names in read] == [of[id(one)][1] for one in lists], (gap, read)
+            assert all(set(heads) >= set(of[id(one)][0]) for (heads, _names), one in zip(read, lists)), (gap, read)
+    # each under a total of its own
+    assert [names for _heads, names in tables([*stock, ["Total", 937]], [*parts, ["Total", 15]])] == [["Bolts", "Nuts", "Pins", "Hooks"], ["Rail", "Board", "Tube", "Rod"]]
+    # contrastive: the list goes on under its header printed again, and under a record with a word for its figure
+    more = [["Apr", 900, 201], ["May", 950, 222], ["Jun", 950, 198]]
+    assert [names for _heads, names in tables(costs, [costs[0], *more])] == [["Jan", "Feb", "Mar", "Apr", "May", "Jun"]]
+    for later in ([["Clips", "pending"], ["Rings", 14], ["Studs", "pending"]], [["Clips", "pending"], ["Rings", 14, "new"], ["Studs", 7, "new"]]):
+        (one,) = tables(stock, later)
+        assert one[1] == ["Bolts", "Nuts", "Pins", "Hooks", "Clips", "Rings", "Studs"], one
+    levels = _tab([[None, None, "Paid"], [], ["Month", "Rent", "Food"], *costs[1:]]).tables
+    assert len(levels) == 1 and [line.cells[0].value for line in levels[0].lines] == ["Jan", "Feb", "Mar"] and levels[0].columns[1].name == "Rent", [column.name for column in levels[0].columns]
+    merged = _tab([["Month", "Paid"], [], [None, "Rent", "Food"], *costs[1:]], merges=[_merge(1, 1, 3, 1), _merge(1, 2, 1, 3)]).tables
+    assert [column.name for column in merged[0].columns] == ["Month", "Paid Rent", "Paid Food"], [column.name for column in merged[0].columns]
+    # negative: facts over a table, a key to its signs, titles over tables side by side, no blank line
+    facts = [["Company", "Orr Ltd"], ["Office", "Hull"], ["Prepared by", "Ann Low"]]
+    for many in (1, 2, 3):
+        for gap in (1, 2):
+            assert tables(facts[:many], costs, gap=gap) == [(costs[0], ["Jan", "Feb", "Mar"])], (many, gap, tables(facts[:many], costs, gap=gap))
+    spent = [["Item", "Cost"], ["Rent", 900], ["Food", 215], ["Fun", 120]]
+    for gap in (1, 2):
+        (one,) = _tab([["2024"], *([[]] * gap), *spent], merges=[_merge(1, 1, 1, 2)]).tables
+        assert [column.name for column in one.columns] == spent[0] and one.context.titles == (("A1", "2024"),), (gap, [column.name for column in one.columns], one.context.titles)
+    (keyed,) = tables(costs, [["a", "estimated"], ["b", "provisional"], ["c", "revised"]])
+    assert keyed[0] == costs[0] and keyed[1][:3] == ["Jan", "Feb", "Mar"], keyed
+    titled = [["Table 1", None, None, "Table 1"], ["Costs of the shop", None, None, "Costs of the store"], ["as of 2025", None, None, "as of 2024"], [],
+              *([*row, *row] for row in costs)]
+    assert not any("Table 1" in name for name, *_ in [(column.name,) for table in _tab(titled).tables for column in table.columns])
+    assert len(tables(stock, parts, gap=0)) == 1
+
+
+def test_a_joining_word_is_looked_for_in_the_cells_that_hold_it():
+    """Which word joins the last two parts of a column's cells ("Python, SQL and Excel") was asked by parting every cell
+    anew for each word any of them writes: 2,000 reviews took 317 of the 446 seconds their sheet took to load (DataBench
+    061_Disneyland, 2026-12-27). A word parts the cells it stands in alone, so twice the cells of new words are twice
+    the work. Contrastive: the words that join the parts of a column of lists are found as before, one written in two
+    languages' ways too. Negative: prose, whose words join nothing, is no list."""
+    from unittest.mock import patch
+
+    from engine.sheet import lists as path
+
+    def parted(count):
+        """How often a cell is parted for a column of ``count`` reviews of 30 words, one in three found in no other."""
+        texts = [" ".join(f"w{at * 30 + place}" if place % 3 == 0 else f"often{(at * 7 + place) % 40}" for place in range(30)) for at in range(count)]
+        told, real = [0], path._joined
+
+        def counted(*a):
+            told[0] += 1
+            return real(*a)
+        with patch.object(path, "_joined", counted):
+            assert path.unsettled_mark(texts) is None
+        return told[0]
+    fewer, more = parted(100), parted(200)
+    assert more <= 2.2 * fewer and more <= 200 * 30 * 3, (fewer, more)
+    skills = ["Python, SQL and Excel", "Excel and Word", "Python & R", "SQL, Python, Tableau"]
+    assert path.unsettled_mark(skills) == path.unsettled_mark(skills[::-1]) == ", and &", path.unsettled_mark(skills)
+
+
+def test_a_long_list_is_weighed_for_totals_only_as_far_as_a_line_may_be_one():
+    """Each line of a sheet was weighed against the sums of all the lines before it, down the sheet and up it, long after
+    those sums had passed any figure it holds: 1.4 of the 7.3 seconds that compiling 4,000 made-up lines took (2026-12-27).
+    The lines behind the last that comes near such a sum are not weighed. Contrastive: every total of a long list is found
+    as before: at its foot, in its middle, under a heading line of its own, over its block, and one that a second total
+    follows. Negative: a line the grid keeps is none, and what follows it is still read."""
+    from unittest.mock import patch
+
+    from engine.sheet import line_facts as path
+
+    def read(rows, kept=()):
+        """{line: its block} of the totals found, and how many lines were summed on the way."""
+        grid = Grid(tab_from_json({"name": "S", "rows": rows}))
+        grid.kept = frozenset(kept)
+        told, real = [0], path._marks
+
+        def counted(*a):
+            told[0] += 1
+            return real(*a)
+        with patch.object(path, "_marks", counted):
+            ties, spans, _small = path._read_blocks(grid)
+        return {row: spans.get(row) for row in ties}, told[0]
+    lines = [[f"Shop {at}", 100 + at * 37 % 91, 40 + at * 53 % 77] for at in range(900)]
+    whole = lambda name, held: [name, *(sum(line[at] for line in held) for at in (1, 2))]     # noqa: E731
+    plain, summed = read(lines)
+    assert plain == {} and summed < 100, (plain, summed)
+    # (a line of zeros comes near no sum, and the lines behind it none either)
+    assert read([*lines, ["Shop 900", 0, 0]])[0] == {}
+    foot = read([*lines, whole("All", lines)])
+    assert foot[0] == {901: (1, 900)}, foot
+    middle = read([*lines[:400], whole("East", lines[:400]), *lines[400:], whole("West", lines[400:]), whole("All", lines)])[0]
+    assert middle == {401: (1, 400), 902: (402, 901), 903: None}, middle
+    headed = read([["East"], *lines[:300], whole("All of them", lines[:300]), ["West"], *lines[300:640], ["North"], *lines[640:], whole("All of them", lines[640:])])[0]
+    assert headed == {302: (2, 301), 905: (645, 904)}, headed
+    over = read([whole("East", lines[:240]), *lines[:240], whole("West", lines[240:]), *lines[240:]])[0]
+    assert over == {1: (2, 241), 242: (243, 902)}, over
+    kept = read([*lines[:400], whole("East", lines[:400]), *lines[400:], whole("West", lines[400:])], kept=(401,))[0]
+    assert kept == {902: (402, 901)}, kept
+
+
+def test_the_lines_that_may_add_up_those_beside_them_are_the_same_side_by_side_as_one_by_one():
+    """Which lines cannot be the total of those after them is read for all of a sheet's lines at once (line_facts._none_near);
+    each alone took a tenth of a millisecond, 16 of the 72 seconds that compiling 42,656 reviews took (DataBench
+    061_Disneyland, 2026-12-27). A line it sets aside after so many lines is one for which the reading line by line
+    (_near_sums) finds no block among them; one it does not may be a total. Made-up lines: whole figures and decimals, below
+    zero, blank, with and without totals over their blocks."""
+    import random
+
+    import numpy as np
+
+    from engine.sheet import line_facts as path
+    draw, apart, may = random.Random(27), 0, 0
+    for _sheet in range(150):
+        width = draw.randint(1, 4)
+        rows = [[draw.choice([None, 0, *[draw.choice([draw.randint(1, 60), -draw.randint(1, 9), round(draw.random() * 40, 1)]) for _ in range(6)]]) for _column in range(width)]
+                for _line in range(draw.randint(3, 40))]
+        for _total in range(draw.randint(0, 3)):
+            at, many = draw.randrange(len(rows)), draw.randint(2, 6)
+            rows[at] = [round(sum(line[c] or 0 for line in rows[at + 1:at + 1 + many]), 1) for c in range(width)]
+        grid = Grid(tab_from_json({"name": "S", "rows": rows}))
+        read = path._figures_of(grid)
+        filled = [r for r in grid.filled if read.of[r]]
+        if not filled or not read.columns:
+            continue
+        figures, own, units, largest, fewest, room = path._side_by_side(grid, read, filled, (), ())
+        for place, none in enumerate(path._none_near(figures, own, units, largest, fewest, room)):
+            held = np.flatnonzero(own[place])
+            if held.size and room[place] >= 2:
+                found = path._near_sums(figures[place + 1:place + 1 + (none or room[place])][:, held], figures[place][held], units[place][held], fewest[place])
+                assert none == 0 or not len(found), (rows, place, none, found)
+                apart, may = apart + (none > 0), may + (len(found) > 0)
+    assert apart > 500 and may > 50, (apart, may)
+
+
+def test_a_cell_of_many_words_or_many_figures_is_no_one_figure():
+    """Every reader of a cell's figures went over the whole of each long cell, several times a load: 23 of the 72 seconds
+    of compiling 42,656 reviews (DataBench 061_Disneyland), and the pixels of 1,039 users' pictures, 500 figures to a cell
+    (063_Influencers; 2026-12-27). A text of more letters or of more figures than one figure and its unit write before a
+    bracket is none. Contrastive: what a cell says of its figure in a bracket behind it may be as long as it likes, and a
+    figure of many groups is one. Negative: a cell of numbers apart by spaces alone lists nothing Python or JSON writes."""
+    from engine.sheet.lists import list_items
+    from engine.sheet.values import comma_number, commas_read, lettered_number, marked_number, quantity_of
+    prose = "1,200 m from the gate we found the queue for the second of the two rides that were open to us that day"
+    pixels = "[ " + "  ".join(str(585 - at) for at in range(500)) + "]"
+    for text in (prose, pixels):
+        assert [read(text) for read in (marked_number, quantity_of, lettered_number, comma_number)] == [None] * 4, text[:40]
+    noted = "(as the four of them told the paper that asked for it the summer after{})"
+    assert quantity_of(f"1.90 m {noted.format(', 12 years on, in 1968')}") == (1.9, "m") and marked_number(f"18th {noted.format('')}").value == 18
+    assert marked_number("1 420 436 850 720 113 446 218*").value == 1420436850720113446218.0 and commas_read("1.234.567.890.123.456,5") == "1234567890123456.5"
+    assert comma_number("1.234.567.890.123,56").value == 1234567890123.56 and lettered_number("€110.5M") == (110.5, "M", True)
+    assert list_items(pixels) is None and list_items("[1.5 2.5]") is None and list_items("[1 +2]") is None
+    assert list_items("[585, 583, -4.5]") == ("585", "583", "-4.5") and list_items("[ 7 ]") == ("7",) and list_items("['1 2', '3 4']") == ("1 2", "3 4")
+    # A column of such cells has its first figures for places, as when each of the 500 was read.
+    model = _tab([["User", "Edge"], *([f"u{at}", "[ " + "  ".join(str(at * 7 + k) for k in range(60)) + "]"] for at in range(1, 9))])
+    parts = [column for column in model.tables[0].columns if column.of == (1,)]
+    assert [[line.cells[column.position].value for line in model.tables[0].lines[:2]] for column in parts] == [[7.0, 14.0], [8.0, 15.0], [9.0, 16.0]], [(column.name, column.of) for column in model.tables[0].columns]
+
+
+def test_a_column_is_let_go_once_too_few_of_its_cells_are_left_to_be_what_it_is_read_for():
+    """Whether a column of texts holds amounts, marked numbers or marked dates was asked of each of its cells to the last,
+    where four in five or half of them must (2026-12-27): 4,000 cells that name streets were read whole three times over. It
+    is left at the cell that settles it, and a text that comes again is read once. Contrastive: a column with as many of the
+    others as it may have is read to its end, wherever they stand. Negative: one more, and it is no column of amounts."""
+    from unittest.mock import patch
+
+    from engine.sheet import compiler as path
+
+    def read(cells):
+        """The unit the column's numbers are read in, and how many of its texts were asked for one."""
+        told, real = [], path.quantity_of
+
+        def counted(text):
+            told.append(text)
+            return real(text)
+        with patch.object(path, "quantity_of", counted):
+            column = _tab([["Item", "Load"], *([f"i{at}", cell] for at, cell in enumerate(cells))]).tables[0].columns[1]
+        return column.kind, column.unit, sum(text in cells for text in told)
+    named = [f"gate no {at} of the yard" for at in range(400)]
+    kind, unit, asked = read(named)
+    assert kind == V_TEXT and not unit and asked <= 200, (kind, unit, asked)      # 81 of the 400, each time the tab's lines are read
+    amounts = [f"{at + 3} tons" for at in range(80)]
+    for cells in ([*named[:20], *amounts], [*amounts, *named[:20]]):
+        assert read(cells)[:2] == (V_NUMBER, "tons"), read(cells)
+        assert read([*cells, "gate shut"])[0] == V_TEXT
+    assert read(["12 tons", "7 tons"] * 100) == (V_NUMBER, "tons", 2)
+
+
+def test_a_word_that_joins_long_cells_is_looked_for_by_what_stands_beside_it():
+    """Whether a word stands between two things that other cells list was asked by joining all the words before it and all
+    behind it, at every word of the cell: a column of long posts took minutes (a DataBench column of texts, 2026-12-27).
+    The words a cell begins and ends in settle nearly all of them. Contrastive: the word that joins two such things is
+    found in a long cell as in a short one, whatever case and letters they are written in; and of 3,000 made-up columns,
+    names of one word to six among them, it is the one that trying every place gives."""
+    import random
+    import time
+    from collections import Counter
+
+    from engine.sheet.lists import _JOINED, _joint, _parts
+
+    def joint(texts):
+        return _joint([_parts(text, ",") for text in texts])
+    crews = ["Ann Lee, Bo Day", "Cy Fox, Ann Lee", "Bo Day und Cy Fox", "Ann Lee und Bo Day", "Groß Weg, Bo Day", "GROSS WEG und Ann Lee"]
+    assert joint(crews) == "und"
+    long = " ".join(f"wort{at}" for at in range(400))
+    assert joint([*crews, long, f"{long}, Cy Fox", f"{long} und {long} x"]) == "und"
+
+    def every_place(texts):
+        lasts = [pieces[-1] for text in texts if (pieces := _parts(text, ","))]
+        things = {piece.casefold() for text in texts for piece in _parts(text, ",")}
+        between, inside = Counter(), Counter(word for last in lasts for word in last.split()[1:-1])
+        for words in map(str.split, lasts):
+            for at in range(1, len(words) - 1):
+                between[words[at]] += {" ".join(words[:at]).casefold(), " ".join(words[at + 1:]).casefold()} <= things
+        return {word for word, held in between.items() if held > _JOINED * inside[word] and word.islower()}
+    drawn, found = random.Random(7), 0
+    for _ in range(3_000):
+        names = [" ".join(drawn.choice("Ann Bo Cy Lee Day Fox Elm of the".split()) for _ in range(drawn.randint(1, 6))) for _ in range(6)]
+        texts = [", ".join(drawn.choices(names, k=drawn.randint(0, 1))) + (", " if drawn.random() < 0.4 else "") + drawn.choice(names) + (f" und {drawn.choice(names)}" if drawn.random() < 0.5 else "") for _ in range(8)]
+        if any(len(_parts(text, ",")) > 2 for text in texts):     # lists of three may show it by the word their last item opens with
+            continue
+        told, wanted = joint(texts), every_place(texts)
+        assert told in wanted if wanted else told == "", (texts, told, wanted)
+        found += bool(told)
+    assert found > 200, found
+
+    def seconds(count):
+        posts = [", ".join((f"post {at}", " ".join(f"w{(at * 31 + k) % 997}" for k in range(count)))) for at in range(6)]
+        begun = time.perf_counter()
+        assert joint(posts) == ""
+        return time.perf_counter() - begun
+    assert min(seconds(16_000) for _ in range(3)) <= 40 * max(min(seconds(2_000) for _ in range(3)), 0.001)
+
+
+def test_a_cells_parts_are_read_with_its_brackets_once():
+    """A mark inside a bracket parts nothing ("Ann (Elm, Oak), Bo"), and the bracket was looked for from every mark to the
+    text's end: a talk written out took a hundredth of a second for each mark a column was asked about, 4,005 of them two
+    minutes (DataBench 037_Ted, 2026-12-27). The brackets are read once. The parts are those of the rule as it was written,
+    on 40,000 made-up texts; and eight times the text takes no forty times the time."""
+    import random
+    import re
+    import time
+
+    from engine.sheet.lists import LIST_MARKS, _parts
+
+    def by_rule(text, mark):
+        between = r"(?:(?<!\d),|,(?!\d))" if mark == "," else re.escape(mark)
+        return tuple(piece for part in re.split(rf"{between}(?![^()\[\]]*[)\]])", text) if (piece := " ".join(part.split())))
+    assert _parts("Ann (Elm, Oak), Bo, 1,500 [a, b], c)", ",") == ("Ann (Elm, Oak)", "Bo", "1,500 [a, b], c)") and _parts("", ",") == () == _parts(" , ", ",")
+    drawn = random.Random(3)
+    for at in range(40_000):
+        mark = LIST_MARKS[at % len(LIST_MARKS)]
+        text = "".join(drawn.choice(("a", "1", " ", mark, mark, ",", "(", ")", "[", "]", "Bo")) for _ in range(drawn.randint(0, 14)))
+        assert _parts(text, mark) == by_rule(text, mark), (text, mark)
+
+    def seconds(count):
+        text = ", ".join(f"word {at}" for at in range(count)) + " (so)"
+        begun = time.perf_counter()
+        assert len(_parts(text, ",")) == count
+        return time.perf_counter() - begun
+    assert min(seconds(32_000) for _ in range(3)) <= 40 * max(min(seconds(4_000) for _ in range(3)), 0.0005)
+
+
+def test_a_list_in_quotes_is_read_as_python_reads_it():
+    """A cell written as a list of names in single quotes ("['Wifi', 'Kitchen']") is read by its quotes, as nearly every such
+    cell is written: 10,000 homes list 27 comforts each (DataBench 014_Airbnb, 2026-12-27). What it holds is what
+    Python reads there. Negative: a quote, a break or a sign of escape inside a name, two names with no comma between them,
+    a comma at the end, two lists in one cell, names in double quotes and what is no list are read as before."""
+    import ast
+    import random
+    import warnings
+
+    from engine.sheet.lists import list_items
+
+    def by_python(text):
+        try:
+            value = ast.literal_eval(text)
+        except (ValueError, SyntaxError):
+            return None
+        plain = isinstance(value, list) and all(isinstance(item, (str, int, float)) and not isinstance(item, bool) for item in value)
+        return tuple(" ".join(str(item).split()) for item in value) if plain else None
+    written = ["['Wifi', 'Kitchen']", "[ 'a' ,'b' ]", "[]", "[ ]", "['']", "['a',]", "['a' 'b']", "['a'], ['b']", """['it\\'s', "Bo's"]""", '["a", "b"]', "['a\\nb']", "['a\nb']", "['a  b ']", "[1, 'a']", "[True]", "['a', [1]]", "['a'", "['é', '東京']"]
+    assert [list_items(text) for text in written[:4]] == [("Wifi", "Kitchen"), ("a", "b"), (), ()]
+    drawn = random.Random(5)
+    written += ["[" + "".join(drawn.choice(("'", "'", ",", " ", "a", "\\", '"', "1", "]")) for _ in range(drawn.randint(0, 9))) + "]" for _ in range(20_000)]
+    read = 0
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", SyntaxWarning)      # Python says so of a sign of escape it does not know
+        for text in written:
+            assert list_items(text) == by_python(text), text
+            read += list_items(text) is not None
+    assert read > 100, read
+
+
+def test_the_codes_of_several_columns_are_one_number_a_line():
+    """Which lines of a list agree in the cells of several columns was found by comparing the columns side by side, a tenth of
+    the time a long list took to compile (2026-12-27). Their codes are one number a line: equal, and in order, as the
+    lines' codes are, below zero and beyond what one number holds too (each number's room is told by the columns')."""
+    import numpy as np
+
+    import engine.sheet.compiler as path
+    drawn = np.random.default_rng(11)
+    for at in range(400):
+        lines, wide = int(drawn.integers(1, 40)), (3, 1_000, 2 ** 40)[at % 3]
+        columns = [drawn.integers(-1, wide, size=lines) for _ in range(int(drawn.integers(1, 6)))]
+        told = path._as_one(columns)
+        _held, wanted = np.unique(np.stack(columns, axis=1), axis=0, return_inverse=True)
+        assert np.array_equal(np.unique(told, return_inverse=True)[1].reshape(-1), wanted.reshape(-1)), (at, columns)
+    assert path._as_one([np.array([], dtype=np.int64)]).tolist() == []
+
+
+def test_a_number_no_float_holds_is_a_cell_like_any_other():
+    """A whole number of 400 digits in one cell stopped the sheet from being read at all ("int too large to convert to float",
+    2026-12-27). It is compiled, and the figures beside it are what they are."""
+    table = _tab([["Item", "Code", "Units"], ["Elm", 10 ** 400, 3], ["Oak", 12, 4], ["Ash", 15, 9]]).tables[0]
+    assert [line.cells[2].value for line in table.lines] == [3, 4, 9] and [column.name for column in table.columns if column.col >= 0] == ["Item", "Code", "Units"]
+
+
+def test_a_tab_told_only_when_a_column_began_is_not_compiled_again():
+    """"How long" over 507,504 cells of shifts had three tabs read twice, 6 of the loading's 20 seconds (the messy questions,
+    2026-12-27): the loading said nothing of their times but which column the end's began in, and the lengths between the
+    two are a column more, which nothing else of a table reads. Such a tab is its first model with that column, and the
+    same model as one compiled with the times. Contrast: a column whose times are said to be hours is compiled again,
+    since a line may be their sum, and so is a list that wraps, whose cells stand on other rows than its lines. Negative: a
+    tab with nothing said of it is its first model as it stands, and one told twice has the column once."""
+    head, since, name = ["Job", "Started", "Ended"], {3: TimesRead(since=2)}, "Ended − Started"
+    jobs = [[f"j{at}", f"2024-02-{10 + at} 09:15", f"2024-02-{10 + at} {12 + at}:45"] for at in range(8)]
+    book = lambda rows: workbook_from_json({"name": "book", "tabs": [{"name": "Jobs", "rows": rows}, {"name": "Costs", "rows": [["Job", "Cost"], ["j0", 5.0], ["j1", 7.5]]}]})     # noqa: E731
+    lengths = lambda model: [line.cells[column.position].value for table in model.tabs[0].tables for column in table.columns if column.name == name for line in table.lines]     # noqa: E731
+
+    def both(rows, times):
+        first = compile_workbook(book(rows))
+        tabs = list(first.tabs)
+        again = compile_workbook(book(rows), before=first, times={"Jobs": times})
+        assert again.tabs == compile_workbook(book(rows), times={"Jobs": times}).tabs and again.tabs[1] is tabs[1], rows[:2]
+        return [new is old for new, old in zip(again.tabs, tabs)], lengths(again), again
+    kept, took, model = both([head, *jobs], since)
+    assert kept == [True, True] and took == [f"{3 + at}:30" for at in range(8)], (kept, took)
+    twice = compile_workbook(book([head, *jobs]), before=model, times={"Jobs": since})
+    assert lengths(twice) == took and [column.name for column in twice.tabs[0].tables[0].columns].count(name) == 1
+    # what a column's times are may make a line their sum
+    shifts = [["Day", "In", "Out", "Hours"], ["Mon", "9:00", "17:05", "8:05"], ["Tue", "9:00", "16:55", "7:55"], ["Wed", "9:00", "18:25", "9:25"], ["Total", None, None, "25:25"]]
+    said = {2: TimesRead(names.OF_DAY), 3: TimesRead(names.OF_DAY, since=2), 4: TimesRead(names.IN_HOURS)}
+    kept, _took, model = both(shifts, said)
+    assert kept == [False, True] and [line.label.split()[0] for line in model.tabs[0].tables[0].lines] == ["Mon", "Tue", "Wed"]
+    # a list that wraps into columns beside it: every line of it has its length
+    kept, took, model = both([[*head, *head], *([*one, *other] for one, other in zip(jobs[:4], jobs[4:]))], {**since, 6: TimesRead(since=5)})
+    assert model.tabs[0].tables[0].wrapped and kept == [False, True] and len(took) == 8, (kept, took)
+
+
+def test_a_price_lists_line_is_asked_of_where_it_costs_what_two_lighter_ones_do():
+    """A postage list by weight, eight lines whose three prices rise with the weight: 3 kg costs in every zone what 1 kg
+    and 2 kg cost together, so its line left the list as their total, on figures that say more than CERTAIN, and "how many
+    weights are listed" was answered 7 (made-up lists, 2026-12-27). Lines in one proportion in every column tie in all of
+    them or in none: that is one tie, and the line is asked of, by its first figure where it holds figures alone. The same
+    list with its weights as names is asked of by them. Contrastive: two shops' lines in no one proportion are their
+    total's on every column. Negative: a total whose name is left out, blank where its parts begin, is not taken for one
+    more line, and neither is a line of figures in no proportion to those over it."""
+    from engine.sheet.tied import tied_lines
+    def given(rows):
+        (table,) = _tab(rows).tables
+        return [([cell.value for cell in tied.names], [line.cells[0].value for line in tied.added]) for tied in tied_lines(table)], [line.row for line in table.printed]
+    postage = [["Weight (kg)", "Zone 1", "Zone 2", "Zone 3"]] + [[weight, 4.5 * weight, 6.25 * weight, 9.75 * weight] for weight in range(1, 9)]
+    assert given(postage) == ([([3.0], [1.0, 2.0])], [4]), given(postage)
+    named = [["Parcel", "Zone 1", "Zone 2", "Zone 3"]] + [[f"size {size}", 14.5 * weight, 16.25 * weight, 19.75 * weight] for size, weight in zip("ABCDEFGH", range(1, 9))]
+    asked, _printed = given(named)
+    assert ["size C"] in [names for names, _added in asked] and all(added for _names, added in asked), asked
+    shops = [["Shop", "Spring", "Summer", "Autumn"], ["Hull", 2310.9, 4002.1, 1811.3], ["York", 3641.3, 2105.3, 990.7], ["North", 5952.2, 6107.4, 2802.0], ["Bath", 812.5, 1990.1, 77.3], ["Wells", 1204.8, 713.6, 402.9]]
+    assert given(shops) == ([], [4]), given(shops)
+    funds = [["Source", "Fund", "July", "August"], [2421, 158, 2366.84, 2366.84], [2422, 384, 48.3, 48.3], [None, None, 2415.14, 2415.14]]
+    assert given(funds) == ([], [4]), given(funds)
+    amounts = [["Pieces", "Price", "Amount"], [2, 51.25, 102.5], [1, 33.4, 33.4], [3, 84.65, 135.9]]
+    assert given(amounts)[0] == [], given(amounts)
+
+
+def test_a_sheet_of_many_blocks_is_read_once_for_all_its_totals():
+    """1,600 groups of eight lines, each under its name and over its total, 2026-12-27: each group's sums were read
+    against each of the 1,600 totals, and each of 200 totals against all 16,000 lines added up again: 40 of 50 seconds
+    of the loading. What is weighed grows with the lines, no faster; and what the running sums say of a line is what
+    adding the list up for it says, on lists of whole numbers, cents, blanks and losses."""
+    import random
+
+    import engine.sheet.line_roles as roles
+    from engine.sheet.tied import _added_up, _Running
+
+    def weighed(blocks):
+        rows = [["Item", "Pieces", "Paid"]]
+        for block in range(blocks):
+            lines = [[f"thing {block}-{at}", 3 + block + 7 * at, 10.25 + 3.5 * block + 1.75 * at * at] for at in range(4)]
+            rows += [[f"Group {block}", None, None], *lines, [f"All {block}", sum(line[1] for line in lines), sum(line[2] for line in lines)]]
+        counted, real = [0], roles.sums_to
+        def count(*said):
+            counted[0] += 1
+            return real(*said)
+        roles.sums_to = count
+        try:
+            (table,) = _tab(rows).tables
+        finally:
+            roles.sums_to = real
+        assert len(table.printed) == blocks and len(table.lines) == 4 * blocks, (len(table.printed), len(table.lines))
+        return counted[0]
+    few, many = weighed(40), weighed(160)
+    assert 0 < many <= 6 * few, (few, many)
+
+    drawn = random.Random(11)
+    for turn in range(300):
+        kind = drawn.choice(("whole", "cents", "small", "either"))
+        def figure():
+            return {"whole": drawn.randint(0, 900), "cents": round(drawn.random() * 90, 2), "small": drawn.randint(0, 2), "either": drawn.randint(-40, 40)}[kind]
+        rows = [["Name", "One", "Two"]] + [[f"n{at}", *[figure() if drawn.random() < 0.9 else None for _ in range(2)]] for at in range(drawn.randint(3, 30))]
+        (table,), upto = _tab(rows).tables or (None,), drawn.randint(2, len(rows) - 1)
+        if table is None:
+            continue
+        lines = list(table.lines)
+        figures = {at: sum(line.cells[at].value for line in lines[:upto] if at in line.cells and line.cells[at].kind == V_NUMBER) for at in (1, 2)}
+        figures = {at: value + drawn.choice((0, 0, 0, 1, 0.01)) for at, value in figures.items() if value}
+        for alone in (False, True):
+            assert _Running(lines).added_up(figures, alone) == _added_up(figures, lines, alone), (turn, rows, figures, alone)
+
+
+def test_whole_numbers_with_a_mark_between_them_show_what_they_write_or_leave_it_open():
+    """"How many plates does c have?" over "12,5", "7,3" and "20,11" was 20.11, and "Which rooms does Olga clean on Monday?" of
+    "101,102" was 101102 (made-up sheets, 2026-12-28): the comma was read as the decimals' or the thousands' wherever it could
+    be. A column's cells tell which of them it is, or leave it open. Contrastive: thousands of which one opens with fewer than
+    three digits, repeats a group's size or falls ("12,500", "450,000", "871,157") and decimals that open with a zero ("4,02")
+    are one number each; a slip among sixty votes ("17, 624") does not make them lists. Negative: whole numbers alone, addresses,
+    figures with a unit, numbers under the zero, and two figures on two lines of a cell."""
+    open_ones = {("12,5", "7,3", "20,11", "9,2"): (",", True), ("12,50", "75,25", "8,99"): (",", True), ("342,669", "516,892", "128,157"): (",", True), ("101,102", "201", "103,104,105", "202"): (",", True)}
+    several = {("22,31,40", "4", "7,19"): (",", False), ("1965,1966,1968", "1972,1975", "1964"): (",", False), ("05, 06", "19, 20", "3", "4"): (",", False), ("1; 2", "3; 4; 5", "6"): (";", False),
+               ("43, 38", "37, 39", "6, 7, 9"): (",", False)}
+    for cells, told in {**open_ones, **several}.items():
+        assert numbers_apart(cells) == told, (cells, numbers_apart(cells))
+    votes = [f"{at},{at * 7 % 900 + 100}" for at in range(9, 69)]
+    for cells in (("12,500", "9,800", "101,000"), ("342,669", "871,157", "516,092"), ("450,000", "132,500", "141,750"), ("4,02", "3,92", "3,70"), ("1,234,567", "2,345,678"), [*votes, "17, 624"],
+                  ("3", "4", "5"), ("10 Main St, Elm", "3 Oak Rd, Day"), ("12,5 kg", "7,3 kg"), ("-3,1", "2,4", "1,1"), ("0\n3", "1\n1", "3\n0"), ("12,5", "7", "8", "9")):
+        assert numbers_apart(cells) is None, (cells, numbers_apart(cells))
+    assert split_items("101,102", ",") == ("101,102",) and split_items("101,102", ",", numbers=True) == ("101", "102") == split_items("101, 102", ",", numbers=True)
+
+
+def test_a_column_of_numbers_is_read_as_the_loading_says_its_cells_write():
+    """What the loading holds of a column of whole numbers with a mark between them (closed.number_records) is what its cells
+    are: several numbers, each an item, the cell a text; one thing they tell together, a text of its own; one number, its
+    decimals after the comma. Told nothing, the column is read as before. A list of numbers has no first and second figure of
+    a cell to add up, a score keeps none either, and the family the tab stands in reads its column alike."""
+    rooms = ["101,102", "201", "103,104,105", "202,203"]
+    sheet = tab_from_json({"name": "Sheet1", "rows": [["Case", "Rooms"], *([f"c{at:02d}", cell] for at, cell in enumerate(rooms))]})
+    told_nothing = compile_tab(sheet).tables[0]
+    assert told_nothing.columns[1].kind == V_NUMBER and told_nothing.columns[1].items is None and told_nothing.lines[0].cells[1].value == 101102.0, told_nothing.columns[1]
+    model = compile_tab(sheet, lists={2: NUMBERS + ","})
+    read = next(column for column in model.tables[0].columns if column.name == "Rooms")
+    assert read.items == ListForm(",", numbers=True) and read.numbers == NUMBERS + "," and read.kind == V_TEXT, read
+    assert [line.cells[read.position].raw for line in model.tables[0].lines] == rooms and [[item for item, _bracket in cell_items(text, read.items)] for text in rooms] == [["101", "102"], ["201"], ["103", "104", "105"], ["202", "203"]]
+    assert [column.name for column in model.tables[0].columns if column.name.startswith("Rooms")] == ["Rooms"], "no first and second figure of a cell"
+    sets, cells = _column(["6,4", "7,5", "6,2"], "Sets", lists={2: NUMBERS})
+    assert sets.kind == V_TEXT and sets.items is None and sets.numbers == NUMBERS and cells == ["6,4", "7,5", "6,2"], (sets, cells)
+    price = compile_tab(tab_from_json({"name": "Sheet1", "rows": [["Case", "Price"], ["a", "24,90"], ["b", "189,75"], ["c", "31,40"]]}), lists={2: NUMBERS + DECIMALS})
+    held = price.tables[0]
+    assert held.columns[1].kind == V_NUMBER and [line.cells[1].value for line in held.lines] == [24.9, 189.75, 31.4], [line.cells[1].value for line in held.lines]
+    book = workbook_from_json({"name": "Rota", "tabs": [{"name": day, "rows": [["Cleaner", "Rooms"], *([f"{day} {at}", cell] for at, cell in enumerate(rooms))]} for day in ("Mon", "Tue")]})
+    laid = compile_workbook(book, lists={"Mon": {2: NUMBERS + ","}, "Tue": {2: NUMBERS + ","}})
+    assert [tab.tables[0].columns[1].items for tab in laid.tabs] == [ListForm(",", numbers=True)] * 2
+
+
+def test_the_lines_of_a_sheet_laid_out_by_its_items_are_not_read_again():
+    """A sheet laid out by its items or its pairs holds the table's titles, one line of headers and a line for each record,
+    and says so of each (arranged.py known_roles): the compile reads no line of it for what it is, a third of its time over
+    the 16,767 lines DataBench's 057_Spain has by item (2026-12-28), and holds what reading them gave, over titles, a note
+    "Source: ...", dates, words alone and figures written in words' cells. Contrastive: a sheet laid out with its headings
+    holds lines of other kinds and is read."""
+    import engine.sheet.compiler as compiler
+    from engine.sheet.arranged import BY_ITEM, BY_PAIR, WITH_HEADINGS, lines_known
+    read, asked = compiler._roles_of, []
+    crews = [["Case", "Crew", "Hours", "On"], ["Elm", "Ann, Bo", 40.0, "2024-01-05"], ["Oak", "Ann", 90.0, "2024-01-09"], ["Fir", "Cy", 170.0, "2024-02-11"], ["Ash", "Di, Ann", 55.0, "2024-02-12"], ["Yew", "Bo", 70.0, "2024-03-01"], ["Box", "Ann, Cy", 30.0, "2024-03-02"]]
+    plain = [row[:2] for row in crews]
+    codes = [["Case", "Crew", "Room"], *([case, crew, room] for (case, crew, *_rest), room in zip(crews[1:], ("7", "12a", "n/a", "9", "10", "3b")))]
+    for rows in (crews, [["Duty in January"], ["Source: the office"], [None], *crews], plain, codes):
+        book = workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]})
+        ways = arranged(compile_workbook(book), book, compile_workbook)
+        compiler._roles_of = lambda *args: asked.append(args) or read(*args)
+        try:
+            for way in (BY_ITEM, BY_PAIR):
+                payload, known, of = ways[way]
+                assert not asked, (rows[0], way)
+                assert known == compile_workbook(payload, **lines_known(of)) and asked, (rows[0], way)
+                asked.clear()
+        finally:
+            compiler._roles_of = read
+    teams = [["Name", "Points"], ["Reds"], ["Ann", 7.0], ["Bob", 4.0], ["Total", 11.0], ["Blues"], ["Cy", 9.0], ["Dee", 3.0], ["Total", 12.0]]
+    book = workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": teams}]})
+    ways = arranged(compile_workbook(book, headings={"Sheet1": {(2, 1), (6, 1)}}), book, compile_workbook)
+    compiler._roles_of = lambda *args: asked.append(args) or read(*args)
+    try:
+        assert ways[WITH_HEADINGS][1].tabs[0].tables and asked
+    finally:
+        compiler._roles_of = read
+
+
 TESTS = [
-    test_a_texts_share_of_digits_is_counted_without_a_pass_over_each_mark,
+    test_of_two_blocks_that_add_up_the_same_a_total_is_of_the_one_on_its_sheets_side,
+    test_a_small_total_of_a_list_in_blocks_side_by_side_is_told_of_its_own_blocks_lines,
+    test_a_total_the_sheet_prints_stays_one_where_it_is_laid_out_with_its_headings,
+    test_a_total_written_as_its_lines_are_is_read_and_asked_of_as_they_are,
+    test_a_list_set_under_another_has_a_header_of_its_own,
+    test_a_list_its_lines_part_into_blocks_holds_their_totals,
+    test_the_marks_of_a_figure_are_read_in_its_magnitude_and_a_columns_in_any_order,
+    test_a_line_that_marks_no_value_where_the_table_has_figures_is_no_header,
+    test_a_column_read_out_of_others_says_which_on_a_family_of_tabs_too,
+    test_a_sign_that_a_note_explains_is_its_lines_note, test_the_figures_of_a_name_are_no_sign, test_a_figure_under_a_notes_sign_is_that_figure, test_what_titles_and_notes_say_is_kept_with_what_carries_their_signs,
+    test_the_things_a_note_states_are_its_dates_figures_and_words_after_a_label, test_a_column_of_codes_has_the_words_its_legend_spells_out, test_a_count_is_no_code_for_being_one_of_the_legends_numbers, test_the_lines_that_close_a_table_of_words_after_a_gap_are_its_notes,
+    test_a_texts_share_of_digits_is_counted_without_a_pass_over_each_mark, test_a_persons_name_in_two_columns_is_read_as_one_name_too,
     test_number_parser, test_a_minus_that_touches_a_figure_is_its_sign_where_nothing_touches_it_on_the_left, test_period_parser, test_format_kinds, test_formula_shapes, test_clean_table_comes_out_unchanged, test_title_lines_give_context, test_multi_row_header_joins_with_merges, test_a_label_carried_right_stops_where_the_group_above_it_ends,
-    test_total_lines_are_printed_and_never_records, test_total_word_inside_a_name_stays_a_record, test_total_word_in_prose_is_no_mark,
-    test_a_total_printed_over_its_block_is_printed, test_totals_over_their_blocks_above_a_total_at_the_foot_are_printed, test_a_total_over_its_block_is_read_by_the_lines_under_it, test_a_lone_label_over_repeated_labels_is_a_panels_name, test_a_total_over_subtotals_and_loose_lines_is_printed, test_published_whole_numbers_tie_within_their_rounding,
+    test_total_lines_are_printed_and_never_records, test_a_named_line_is_no_total_by_a_small_lucky_sum, test_total_word_inside_a_name_stays_a_record, test_total_word_in_prose_is_no_mark,
+    test_a_line_set_apart_by_a_sum_or_two_is_given_with_the_lines_it_adds_up, test_a_line_the_loading_keeps_in_its_list_is_a_record_whatever_it_adds_up_to, test_a_total_under_a_line_kept_in_its_list_adds_up_its_own_lines, test_a_small_sum_that_its_kind_sets_apart_is_a_total_the_loading_may_keep, test_a_line_that_adds_up_the_few_beside_it_is_one_of_the_list_until_the_loading_says_it_stands_for_them, test_a_sheet_laid_out_anew_is_told_which_of_its_lines_are_records,
+    test_a_total_printed_over_its_block_is_printed, test_totals_over_their_blocks_above_a_total_at_the_foot_are_printed, test_a_total_over_its_block_is_read_by_the_lines_under_it, test_a_lone_label_over_repeated_labels_is_a_panels_name, test_a_lone_figure_over_repeated_labels_is_a_panels_name, test_labels_over_the_middle_of_their_groups_name_the_whole_group, test_a_total_over_subtotals_and_loose_lines_is_printed, test_published_whole_numbers_tie_within_their_rounding,
+    test_a_figure_behind_a_bracket_or_under_a_name_is_a_column, test_columns_of_one_sort_are_laid_out_by_their_cells, test_the_peers_of_a_table_are_words_and_no_column_of_figures, test_the_items_of_cells_of_one_sort_are_laid_out_together,
+    test_columns_of_one_sort_are_laid_out_by_column_together, test_each_level_of_a_header_stands_beside_the_name_of_its_column, test_equal_groups_of_columns_are_a_line_each,
     test_a_key_left_of_repeated_names_goes_with_every_block, test_all_names_alike_are_a_peer_run_not_blocks, test_a_label_spanning_the_key_beside_a_figure_is_printed, test_a_column_beyond_the_named_blocks_stays_in_a_table,
     test_the_line_model_artifact_is_small_pinned_and_retrains_the_same, test_training_labels_hold_row_numbers_and_hashes_only, test_a_units_line_repeating_over_new_names_opens_a_table, test_a_total_word_naming_a_column_can_be_a_header,
     test_a_closing_total_ends_its_table_when_records_resume, test_closing_totals_split_where_they_split_before_their_sums_were_bounded, test_a_tie_to_the_cent_holds_through_the_running_sums,
     test_a_column_read_in_its_unit_reads_the_blocks_again,
-    test_the_columns_under_a_line_read_the_same_as_the_line_moves_down, test_a_total_of_plain_records_closes_its_table_over_a_summary_below_it, test_a_line_that_numbers_the_columns_names_none_of_them, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_titles_over_blocks_that_share_the_line_labels_are_a_header_level, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_a_lone_label_where_a_band_stands_is_its_sibling, test_a_code_line_under_the_first_band_continues_the_header, test_a_lone_label_inside_the_header_is_the_first_band, test_a_block_beside_a_line_or_two_across_a_gutter_is_its_own_table, test_a_total_over_two_lines_ties_its_sums_beside_its_means, test_axes_cross_spacers_and_totals_and_reach_flag_columns,
-    test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_a_lone_label_the_next_line_is_indented_under_is_a_band, test_one_long_tie_is_a_total_among_figures_that_do_not_add, test_a_published_total_need_not_be_the_exact_sum, test_a_published_total_over_withheld_cells_is_a_total, test_a_total_printed_at_both_ends_of_its_block, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_a_subtotal_under_a_band_heads_its_lines_one_level_down, test_a_label_indented_under_another_stands_under_it, test_a_total_over_a_total_and_loose_lines_names_them, test_a_total_under_blocks_their_totals_head_is_a_total, test_lines_indented_under_a_line_they_do_not_add_up_to_leave_it_a_record, test_of_which_lines_after_a_totals_breakdown_stand_under_nothing, test_numbers_set_flush_right_with_spaces_are_no_levels, test_a_line_printed_over_its_breakdown_and_its_parts_is_read_at_each_level, test_a_band_indented_under_a_band_stands_under_it, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table,
+    test_the_columns_under_a_line_read_the_same_as_the_line_moves_down, test_a_total_of_plain_records_closes_its_table_over_a_summary_below_it, test_a_line_that_numbers_the_columns_names_none_of_them, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_titles_over_blocks_that_share_the_line_labels_are_a_header_level, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_a_lone_label_where_a_band_stands_is_its_sibling, test_a_label_alone_over_figures_heads_them_where_the_loading_says_so, test_a_heading_is_told_by_its_cell_through_the_blocks_of_a_list, test_a_code_line_under_the_first_band_continues_the_header, test_a_lone_label_inside_the_header_is_the_first_band, test_a_block_beside_a_line_or_two_across_a_gutter_is_its_own_table, test_a_list_that_goes_on_under_the_list_beside_it_is_its_own_table, test_an_importers_letters_over_a_sheets_own_header_are_no_line_of_the_sheet, test_a_list_that_ends_above_the_list_beside_it_is_its_own_by_what_it_holds, test_a_list_beside_a_table_is_told_by_the_records_that_go_on_under_it, test_lists_of_one_schema_side_by_side_are_one_family, test_a_list_cut_from_its_tab_reads_as_the_tab_alone_does, test_a_first_record_with_its_figures_missing_is_no_second_header_line, test_a_total_over_two_lines_ties_its_sums_beside_its_means, test_axes_cross_spacers_and_totals_and_reach_flag_columns, test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_a_lone_label_the_next_line_is_indented_under_is_a_band, test_one_long_tie_is_a_total_among_figures_that_do_not_add, test_a_published_total_need_not_be_the_exact_sum, test_a_published_total_over_withheld_cells_is_a_total, test_a_total_printed_at_both_ends_of_its_block, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_the_total_that_closes_the_last_block_names_its_own_lines, test_a_subtotal_under_a_band_heads_its_lines_one_level_down, test_a_label_indented_under_another_stands_under_it, test_a_total_over_a_total_and_loose_lines_names_them, test_a_total_under_blocks_their_totals_head_is_a_total, test_lines_indented_under_a_line_they_do_not_add_up_to_leave_it_a_record, test_of_which_lines_after_a_totals_breakdown_stand_under_nothing, test_numbers_set_flush_right_with_spaces_are_no_levels, test_a_line_printed_over_its_breakdown_and_its_parts_is_read_at_each_level, test_a_band_indented_under_a_band_stands_under_it, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table, test_a_lone_number_over_a_text_indented_under_it_is_a_band,
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
     test_continuation_lines_take_no_label, test_a_family_says_how_much_its_members_repeat_each_other, test_a_date_from_the_clock_is_no_as_of, test_an_unchanged_sheet_keeps_its_hash_and_its_model,
-    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total, test_a_years_summary_line_adds_some_figures_and_averages_the_others, test_a_total_whose_figures_copy_other_cells_ties_its_blocks, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_groups_subtotal_within_its_rounding_is_weighed_after_the_screen, test_a_groups_subtotal_tying_by_the_cent_is_weighed_after_the_screen, test_a_total_printed_at_both_ends_of_a_later_block_is_its_twin, test_a_foot_total_under_a_block_printed_at_both_ends_adds_its_lines_once, test_the_line_models_digit_reading_is_each_texts_own, test_a_block_total_at_the_edge_of_each_rule_is_weighed_after_the_reach, test_a_leader_is_found_over_a_texts_tail_as_over_the_whole_text, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_value_read_as_standing_for_its_columns_others_is_printed_where_no_sum_shows_it, test_a_tab_compiled_again_for_its_groups_reads_its_lines_once, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
+    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total, test_digits_a_number_does_not_give_back_are_kept_as_written, test_a_years_summary_line_adds_some_figures_and_averages_the_others, test_a_total_whose_figures_copy_other_cells_ties_its_blocks, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_groups_subtotal_within_its_rounding_is_weighed_after_the_screen, test_a_groups_subtotal_tying_by_the_cent_is_weighed_after_the_screen, test_a_total_printed_at_both_ends_of_a_later_block_is_its_twin, test_a_foot_total_under_a_block_printed_at_both_ends_adds_its_lines_once, test_the_line_models_digit_reading_is_each_texts_own, test_a_block_total_at_the_edge_of_each_rule_is_weighed_after_the_reach, test_a_leader_is_found_over_a_texts_tail_as_over_the_whole_text, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_value_read_as_standing_for_its_columns_others_is_printed_where_no_sum_shows_it, test_a_tab_compiled_again_for_its_groups_reads_its_lines_once, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
     test_sparse_label_column_fills_down_and_traces_to_its_source, test_stacked_tables_split, test_repeated_header_continues_its_table, test_side_by_side_blocks_split, test_spacer_columns_do_not_split_one_table,
-    test_repeated_blocks_merge_into_one_family, test_months_across_are_an_axis, test_sequence_and_group_axes, test_stray_cells_are_set_apart_by_kind, test_a_number_with_a_bracketed_aside_reads_as_its_number, test_a_column_of_one_unit_reads_as_numbers, test_hidden_lines_and_columns_are_kept_and_flagged,
+    test_repeated_blocks_merge_into_one_family, test_a_list_broken_into_blocks_side_by_side_is_one_table, test_a_broken_list_goes_on_in_its_own_order, test_blocks_side_by_side_that_are_no_one_list_stay_tables, test_two_lists_side_by_side_are_one_only_where_their_figures_are_of_one_unit, test_months_across_are_an_axis, test_sequence_and_group_axes, test_stray_cells_are_set_apart_by_kind, test_a_number_with_a_bracketed_aside_reads_as_its_number, test_a_column_of_one_unit_reads_as_numbers, test_small_figures_under_a_header_that_states_percents_are_percents_as_written, test_a_line_whose_figures_are_read_out_of_texts_is_named_by_its_name, test_hidden_lines_and_columns_are_kept_and_flagged, test_halves_of_a_table_are_one_family_whatever_column_has_no_header, test_a_number_is_read_under_any_currency_mark, test_a_number_with_marks_set_on_it_is_read_in_a_column_of_numbers, test_a_cells_figures_are_columns_named_by_the_words_beside_them, test_a_figure_a_bracket_sets_beside_a_name_is_a_column, test_a_figures_word_is_its_own, test_digits_written_in_groups_hold_no_figures_of_their_own, test_a_columns_cells_show_that_they_list_things_and_by_which_mark, test_cells_that_each_hold_as_many_parts_may_write_one_thing_by_them, test_the_word_before_the_last_item_is_no_part_of_it, test_an_item_whose_own_name_holds_the_joining_word_stays_whole, test_lists_typed_with_several_signs_are_asked_of_by_all_of_them, test_a_bare_figure_among_percents_is_a_percent, test_an_item_to_a_line_of_a_cell_reads_set_apart, test_a_column_the_loading_reads_as_lists_is_one, test_the_words_a_name_ends_in_are_a_column_where_lines_share_them, test_a_mark_tells_some_of_a_columns_cells_from_the_others, test_a_table_of_lists_is_laid_out_by_its_items, test_the_figures_of_one_cell_in_several_units_are_no_peers, test_a_letters_part_holds_the_whole_name_before_the_figures, test_what_a_few_entities_changed_still_says_something_of_the_entity, test_a_season_is_no_total_of_the_season_before_it, test_a_column_of_places_written_as_ordinals_reads_as_numbers, test_a_column_says_how_it_sets_its_thousands_and_decimals_apart, test_thousands_parted_as_india_or_switzerland_part_them_are_read, test_thousands_parted_by_a_space_of_any_width_are_read, test_decimals_after_a_comma_are_read_through_to_the_closing_total, test_an_amount_with_letters_before_it_is_a_number_where_the_loading_says_what_they_are, test_a_cell_shows_which_marks_its_sheet_writes_numbers_with, test_a_sheet_that_writes_its_decimals_after_a_comma_sets_its_thousands_apart_by_dots, test_dots_are_read_column_by_column_over_every_table_of_a_tab, test_the_layout_of_changes_counts_no_years_between_whole_days, test_a_fraction_written_as_one_sign_is_part_of_its_number, test_a_column_of_magnitudes_reads_each_number_in_full,
     test_label_value_notes, test_tab_family_merges_with_the_tab_name_as_a_column, test_direct_markers_name_the_header, test_style_alone_never_moves_the_first_header, test_a_line_of_withheld_values_is_no_header, test_a_first_record_shaped_like_the_next_is_no_second_header_line, test_a_lone_year_after_a_gap_opens_a_section, test_a_month_under_its_headings_year_is_that_years_month, test_a_column_of_dates_written_in_digits_is_dates,
     test_a_label_and_value_the_records_hold_in_their_column_is_no_note, test_a_header_set_apart_from_its_units_line_by_blank_lines_is_one_header, test_a_value_spanning_columns_is_a_record_not_a_header, test_short_last_lines_under_their_records_are_records, test_a_chart_tab_and_empty_tabs_do_not_crash,
     test_origin_shifts_addresses, test_compile_is_deterministic, test_every_fact_traces_to_a_cell, test_header_decision_is_a_sum_over_named_features, test_xlsx_reader_builds_the_wire_payload,
-    test_a_doubled_mark_is_no_value, test_a_line_that_repeats_one_word_across_the_figures_is_a_record,
+    test_a_doubled_mark_is_no_value, test_a_numbered_line_of_marks_is_a_record_where_its_number_is_all_that_names_it, test_a_typeset_dash_alone_in_a_cell_is_no_value, test_a_year_of_dashes_is_a_line_of_its_list, test_a_line_that_repeats_one_word_across_the_figures_is_a_record,
     test_header_lines_one_merged_cell_joins_are_one_header, test_figures_add_left_to_right_under_every_interpreter,
+    test_a_time_on_the_day_a_program_counts_from_is_that_time, test_what_a_columns_times_say_is_its_clocks_mark_its_format_or_the_loadings_reading, test_the_time_between_two_moments_of_a_line_is_a_column_of_lengths, test_the_time_between_a_start_and_an_end_is_a_column_of_lengths, test_a_line_whose_times_are_those_over_it_added_up_is_a_total,
+    test_a_time_with_a_word_or_a_sign_behind_it_is_that_time_where_its_column_shows_it, test_seconds_alone_are_times_beside_minutes_and_seconds, test_a_long_list_of_times_is_read_line_by_line,
+    test_a_date_with_a_mark_on_it_is_that_date, test_a_columns_days_stand_in_the_order_its_cells_show, test_a_lines_own_name_follows_a_day_read_again, test_a_stamp_by_the_twelve_hour_clock_is_a_day, test_each_reading_of_a_tables_cells_is_made, test_days_written_without_a_year_stand_in_one_of_no_meaning, test_a_year_with_a_hyphen_after_it_is_a_span_with_no_end,
+    test_the_first_of_a_tables_headings_is_no_header_line, test_dots_before_a_label_that_begins_with_a_digit_say_its_level, test_two_dots_before_a_label_say_its_level_wherever_they_stand, test_a_heading_ends_where_the_lines_come_back_to_its_indent, test_a_total_set_in_alone_says_nothing_of_its_headings_end, test_a_header_printed_again_is_a_header_wherever_one_of_them_is, test_a_heading_closes_the_headings_set_further_in_right_above_it, test_where_the_first_line_and_the_last_add_the_others_up_the_last_is_the_total, test_a_block_under_the_tables_own_header_again_stands_under_no_other_blocks_words, test_a_total_under_its_lines_is_read_by_the_lines_right_over_it, test_labels_stepped_over_the_leading_columns_are_one_column, test_a_line_stands_under_all_that_the_line_over_it_stands_under, test_a_label_printed_on_two_lines_is_one_label, test_a_bracket_a_name_goes_on_after_begins_a_label_of_its_own,
+    test_a_joining_word_is_looked_for_in_the_cells_that_hold_it,
+    test_a_long_list_is_weighed_for_totals_only_as_far_as_a_line_may_be_one, test_the_lines_that_may_add_up_those_beside_them_are_the_same_side_by_side_as_one_by_one, test_a_cell_of_many_words_or_many_figures_is_no_one_figure, test_a_column_is_let_go_once_too_few_of_its_cells_are_left_to_be_what_it_is_read_for, test_a_word_that_joins_long_cells_is_looked_for_by_what_stands_beside_it,
+    test_a_cells_parts_are_read_with_its_brackets_once, test_a_list_in_quotes_is_read_as_python_reads_it, test_the_codes_of_several_columns_are_one_number_a_line, test_a_number_no_float_holds_is_a_cell_like_any_other,
+    test_a_tab_told_only_when_a_column_began_is_not_compiled_again,
+    test_a_price_lists_line_is_asked_of_where_it_costs_what_two_lighter_ones_do,
+    test_a_sheet_of_many_blocks_is_read_once_for_all_its_totals,
+    test_whole_numbers_with_a_mark_between_them_show_what_they_write_or_leave_it_open,
+    test_a_column_of_numbers_is_read_as_the_loading_says_its_cells_write,
+    test_the_lines_of_a_sheet_laid_out_by_its_items_are_not_read_again,
 ]
 
 if __name__ == "__main__":

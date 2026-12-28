@@ -61,6 +61,14 @@ def test_the_sheets_are_told_one_line_a_table():
         '- Plan *draft*: 1,500 rows. Columns: [x] (https://a.example)')
     assert reply(('Read me', [])) == 'Your sheet **Read me** has no table.'
 
+    def printing(rows, totals):
+        return terminal_reply({'status': 'described', 'sheets': [
+            {'sheet': 'Budget', 'tables': [{'title': None, 'rows': rows, 'totals': totals, 'columns': ['Line', '2025'], 'lines': None}]}]})
+
+    assert printing(2, 1) == 'Your sheet **Budget** has 2 rows and a total row. Columns: Line, 2025.'      # Rent, Power and Total: three lines to a person
+    assert printing(9, 3) == 'Your sheet **Budget** has 9 rows and 3 total rows. Columns: Line, 2025.'
+    assert printing(1, 0) == 'Your sheet **Budget** has 1 row. Columns: Line, 2025.'
+
     def headerless(rows, *lines):
         return terminal_reply({'status': 'described', 'sheets': [
             {'sheet': 'To do', 'tables': [{'title': None, 'rows': rows, 'columns': None, 'lines': list(lines)}]}]})
@@ -196,6 +204,32 @@ def test_a_blank_answer_or_a_link_in_a_cell_is_shown_as_data():
         assert '](' not in reply and 'Reset your password' in reply and 'https://example.com/login' in reply
 
 
+def test_nobody_and_a_blank_cell_are_said_where_the_answer_carries_its_mark():
+    """"Who earns more than 200k" is nobody, and "when is Pia's birthday" a blank cell; chosen so among the question's
+    readings, each was still answered with a question back, "I'm not confident I read this question right" (2026-12-26).
+    An own-data answer carries its mark's level, and at each of the four it is said as it is: no row is none, and rows
+    whose every cell is blank are not recorded, what was left out said after it. Contrastive: a result that carries no
+    mark, or one without a level, asks back as before, with how it was read. Negative: a row that holds anything, a zero
+    among them, is told as data, its blank cell beside it."""
+    from engine.answer_presentation import terminal_reply
+
+    def reply(rows, check=None, columns=('note',), **more):
+        return terminal_reply({'status': 'answered', 'answer': {'columns': list(columns), 'rows': rows}, 'check': check, **more})
+    blanks = ([['']], [['   ']], [[None]], [['', None], ['', '']])
+    for level in ('very_likely_correct', 'likely_correct', 'likely_wrong', 'very_likely_wrong'):
+        check = {'state': 'answered', 'level': level, 'confidence': 0.6, 'reason': 'I read this as: names where salary is above 200000.'}
+        assert reply([], check, read_as='names where salary is above 200000') == 'None: no row matches.', level
+        assert [reply(rows, check, read_as='birthday where name is Pia') for rows in blanks] == ['Not recorded'] * 4, level
+        assert reply([], check, unmatched={'rows': 2, 'of': 9}) == 'None: no row matches.\n\n2 of 9 source rows could not be matched and were excluded.'
+        # negative: a row that holds something
+        assert reply([['Ava', '']], check, ('customer', 'birthday')) == 'customer: Ava; birthday: Not recorded'
+        assert reply([[0]], check) == '0' and reply([['', 0]], check, ('customer', 'orders')) == 'customer: Not recorded; orders: 0'
+    for check in (None, {}, {'state': 'retried', 'level': None, 'reason': 'Retried.'}):
+        for rows in ([], *blanks):
+            assert reply(rows, check) == "I'm not confident I read this question right. Ask again with the column names as your sheet spells them.", (check, rows)
+            assert reply(rows, check, read_as='names where salary is above 200000').startswith('I read this as “names where salary is above 200000”, but'), (check, rows)
+
+
 def test_a_listed_answer_reads_as_a_one_number_answer_does():
     """"which country has the most deposits?" was answered "- country: Switzerland; sum: 1550" one
     line under Switzerland's total as "1,550", and the top US-dollar city as "total_usd: 3495"
@@ -226,6 +260,22 @@ def test_a_listed_answer_reads_as_a_one_number_answer_does():
     # Without a record for every column, nothing is taken for a computed number.
     bare = {'status': 'answered', 'answer': {'columns': ['order_year', 'count'], 'rows': [[2026, 1200]]}}
     assert terminal_reply(bare) == 'order year: 2026; count: 1200'
+    # A share of each row is written in percent as a one-number share is, where the engine says so (its ``unit``): the
+    # average growth of each region was "0.0825" and "0.21" (2026-12-26). What names the row and a blank stay as they are,
+    # and a list cut short to fit a reply is written so too; without the unit the same figures are numbers. Until the same
+    # evening one unit was said of every column: the growth beside the total sales of each region was 0.0825 still. The unit
+    # of several columns is a list, one a column; a list of another length is of no column, and writes nothing in percent.
+    grown = {'status': 'answered', 'unit': [None, 'percent'], 'answer': {
+        'columns': ['order_year', 'avg'], 'rows': [[2026, '0.0825'], [2025, '-0.21'], [2024, None], [2023, 1]], 'column_provenance': [year, average]}}
+    assert terminal_reply(grown) == '- order year: 2026; avg: 8.25%\n- order year: 2025; avg: -21%\n- order year: 2024; avg: Not recorded\n- order year: 2023; avg: 100%'
+    assert terminal_reply({**grown, 'unit': None}) == '- order year: 2026; avg: 0.0825\n- order year: 2025; avg: -0.21\n- order year: 2024; avg: Not recorded\n- order year: 2023; avg: 1'
+    long = {**grown, 'answer': {'columns': ['city', 'avg'], 'rows': [[f'{at} ' + 'x' * 400, '0.0825'] for at in range(12)], 'column_provenance': [{'kind': 'input', 'source': 'upload'}, average]}}
+    lines = terminal_reply(long).split('\n')
+    assert lines[4:] == ['', 'The first 4 of 12 rows.'] and all(line.endswith('; avg: 8.25%') for line in lines[:4]), lines
+    for wrong in (['percent'], ['percent', None, 'percent'], [], [None, None]):
+        assert terminal_reply({**grown, 'unit': wrong}) == terminal_reply({**grown, 'unit': None}), (wrong, terminal_reply({**grown, 'unit': wrong}))
+    beside = {'status': 'answered', 'unit': ['as written', 'percent', None], 'answer': {'columns': ['min', 'avg', 'sum'], 'rows': [[1987, '0.0825', 79500]], 'column_provenance': [average, average, total]}}
+    assert terminal_reply(beside) == 'min: 1987; avg: 8.25%; sum: 79,500' and terminal_reply({**beside, 'unit': None}) == 'min: 1,987; avg: 0.0825; sum: 79,500'
 
 
 def test_a_warned_answer_says_so_by_its_mark_not_its_reply():
@@ -248,7 +298,7 @@ def test_a_warned_answer_says_so_by_its_mark_not_its_reply():
 
 def test_a_malformed_converse_body_is_a_client_error_not_a_500():
     """`clarify: true`, `answer: "42"` and a row of 5 raised inside the renderer, and /api/converse
-    answered 500 (review, 2026-10-04)."""
+    answered 500 (review, 2026-10-04). A unit is a word or a list of one a column, some of them none, and no number."""
     import threading
     import urllib.error
     import urllib.request
@@ -273,10 +323,12 @@ def test_a_malformed_converse_body_is_a_client_error_not_a_500():
         with patch.object(server, "_verify_principal", lambda _token: ("sub-1", "uid-1")):
             for body in ({"clarify": True}, {"answer": "42"}, {"answer": {"rows": [5]}},
                          {"answer": {"columns": "n", "rows": [[5]]}}, {"error": ["boom"]},
-                         {"answer": {"rows": [[5]]}, "calculations": "currency"}, {"answer": None, "unit": 3}):
+                         {"answer": {"rows": [[5]]}, "calculations": "currency"}, {"answer": None, "unit": 3},
+                         {"answer": {"columns": ["region", "growth"], "rows": [["North", "0.0825"]]}, "unit": [None, 3]}, {"answer": None, "unit": [["percent"]]}, {"answer": None, "unit": {"growth": "percent"}}):
                 status, reply = post(body)
                 assert status == 400 and "wrong shape" in reply["error"], (body, status, reply)
             assert post({"answer": {"columns": ["n"], "rows": [[5000]]}}) == (200, {"reply": "5,000"})
+            assert post({"answer": {"columns": ["region", "growth"], "rows": [["North", "0.0825"]]}, "unit": [None, "percent"]}) == (200, {"reply": "region: North; growth: 8.25%"})
             assert post({"clarify": {"reason": "Which Amount column should I use?"}}) \
                 == (200, {"reply": "Which Amount column should I use?"})
     finally:
@@ -473,6 +525,7 @@ TESTS = [
     test_reply_presents_the_computed_answer_without_external_processing,
     test_an_engine_failure_is_one_sentence_the_user_can_act_on,
     test_a_blank_answer_or_a_link_in_a_cell_is_shown_as_data,
+    test_nobody_and_a_blank_cell_are_said_where_the_answer_carries_its_mark,
     test_a_listed_answer_reads_as_a_one_number_answer_does,
     test_a_warned_answer_says_so_by_its_mark_not_its_reply,
     test_a_malformed_converse_body_is_a_client_error_not_a_500,

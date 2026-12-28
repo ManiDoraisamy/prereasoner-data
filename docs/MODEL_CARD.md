@@ -214,8 +214,9 @@ resolve this source-label ambiguity.
   program. The deterministic decoder builds the reading's 50 most probable programs as typed ASTs, the
   verifier runs them, and one more closed question weighs those that returned rows, per answer. The answer
   is served at once with its mark, one of four levels of a fitted formula's probability that it is right
-  (`engine/program/mark.py`: a logistic over the reading call's and the choice's own probabilities, fitted on
-  the dev references, `training/marks/`): very likely correct, likely correct, likely wrong (also when two
+  (`engine/program/mark.py`: a logistic over the reading call's and the choice's own probabilities and how the
+  three lists' answers stand beside each other, fitted on the dev references and the sets read to find faults,
+  `training/marks/`): very likely correct, likely correct, likely wrong (also when two
   readings are worded alike), and very likely wrong, by the three cuts in `engine/data/mark.json`. No
   other model is asked about an answer (a second judge set the mark from 2026-11-26 to 2026-11-27). The
   engine never asks back for its own uncertainty.

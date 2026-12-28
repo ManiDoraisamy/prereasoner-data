@@ -67,7 +67,7 @@ class ScalarSubquery:
 
 
 ARITHMETIC_OPERATORS = frozenset({"+", "-", "*", "/"})
-ROUND_PLACES_MOST = 6      # a figure is rounded to this many decimal places at most (Rounded)
+ROUND_PLACES_MOST = 6      # a figure is rounded to this many decimal places at most, or to the ten, the hundred ... the million (-1 to -6) (Rounded)
 # A verdict compares two numbers and is 1 (true) or 0 (false): a program's yes or no (engine.program's Check).
 VERDICT_OPERATORS = frozenset({">", ">=", "<", "<=", "=", "<>"})
 
@@ -190,8 +190,10 @@ class Abs:
 @dataclass(frozen=True)
 class BlankAsZero:
     """A number whose blank counts 0: in row arithmetic of + and -, one blank side of a line still leaves the other side
-    (the sheet programs of engine/program; noted for the cut-over). A line blank on both sides is the caller's filter."""
-    operand: "ColumnRef"
+    (the sheet programs of engine/program; noted for the cut-over). A line blank on both sides is the caller's filter.
+    Or a column less a number, or less another column, how far its cell lies above it: a blank lies nowhere, and the
+    cells of a line average more than the number where all of these together come to more than 0."""
+    operand: "ColumnRef | BinaryExpr"
 
 
 @dataclass(frozen=True)
@@ -226,13 +228,26 @@ class Comparison:
         object.__setattr__(self, "operator", self.operator.upper())
 
 
+COUNTED = "COUNTED"     # a boolean expression that counts which of its terms hold (BooleanExpr.held)
+
+
 @dataclass(frozen=True)
 class BooleanExpr:
+    """Its terms joined by AND or OR; or, COUNTED, how many of them hold: from the first to the second of ``held``
+    ("90 or more in two subjects"). A term that is unknown, a blank cell's comparison, does not hold."""
     operator: str
     terms: tuple["Predicate", ...]
+    held: tuple[int, int] | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "operator", self.operator.upper())
+
+
+def counted_sql(terms: list[str], held: tuple[int, int]) -> str:
+    """How many of the rendered terms hold, against the bounds of ``held``: both renderers state it so."""
+    low, high = held
+    count = "(" + " + ".join(f"CASE WHEN {term} THEN 1 ELSE 0 END" for term in terms) + ")"
+    return f"{count} = {low}" if low == high else f"{count} >= {low}" if high == len(terms) else f"{count} BETWEEN {low} AND {high}"
 
 
 @dataclass(frozen=True)
@@ -357,6 +372,30 @@ TWO_ARGUMENT_AGGREGATES = frozenset({"PERCENTILE", "CORREL"})
 AGGREGATES = frozenset({"COUNT", "SUM", "AVG", "MIN", "MAX", "MEDIAN", "STDEV"}) | TWO_ARGUMENT_AGGREGATES
 COMPARISONS = frozenset({"=", "!=", "<>", ">", "<", ">=", "<=", "LIKE", "NOT LIKE", "IS", "IS NOT"})
 SET_OPERATORS = frozenset({"UNION", "INTERSECT", "EXCEPT"})
+LIKE_ESCAPE = "\\"      # before a character of a LIKE pattern, that character itself: '%a\_b%' holds a_b, never axb
+
+
+def like_literal(text: str) -> str:
+    """A text as a LIKE pattern holds it, each % and _ of it that character and no wildcard. Read as wildcards, "how many
+    handles contain an underscore" counted every filled line, and "a_b" was found in "axb" (review, 2026-12-25)."""
+    return "".join(LIKE_ESCAPE + character if character in "%_" + LIKE_ESCAPE else character for character in text)
+
+
+def like_parts(pattern: str) -> tuple[tuple[str, bool], ...]:
+    """A LIKE pattern's characters in order, each with whether it is a wildcard."""
+    out, escaped = [], False
+    for character in pattern:
+        if character == LIKE_ESCAPE and not escaped:
+            escaped = True
+            continue
+        out.append((character, character in "%_" and not escaped))
+        escaped = False
+    return tuple(out)
+
+
+def like_escape_sql(pattern: Any) -> str:
+    """What follows a LIKE's pattern in SQL: the escape it is read with, where it holds one."""
+    return f" ESCAPE '{LIKE_ESCAPE}'" if isinstance(pattern, str) and LIKE_ESCAPE in pattern else ""
 
 
 def column_refs(node: Any) -> Iterable["ColumnRef"]:
@@ -516,8 +555,8 @@ def _validate_query(query: Query, outer_scope: frozenset[str]) -> None:
         raise ASTValidationError("WITH TIES needs ORDER BY, a LIMIT and named projections")
     if type(query.offset) is not int or query.offset < 0:
         raise ASTValidationError("OFFSET must be a nonnegative integer")
-    if query.offset and (not query.order_by or query.limit is None or query.with_ties):
-        raise ASTValidationError("OFFSET needs ORDER BY and a LIMIT, without ties")
+    if query.offset and (not query.order_by or query.limit is None):
+        raise ASTValidationError("OFFSET needs ORDER BY and a LIMIT")
     if isinstance(query.from_table, SubquerySource) and query.from_alias is not None:
         raise ASTValidationError("derived-table aliases belong on SubquerySource")
 
@@ -683,7 +722,8 @@ def _render_longest_run(query: SelectQuery, dialect: str) -> str:
 
 def _render_with_ties(query: SelectQuery, dialect: str) -> str:
     """FETCH FIRST n ROWS WITH TIES, which SQLite lacks: rank the rows by the ORDER BY terms and keep
-    those ranked within the limit, in the same order."""
+    those ranked within the limit, in the same order. Under an offset the places are counted, not the rows: rows alike in
+    those terms share one place, so the third place is that of the third highest figure, and all who have it stand there."""
     labels = [item.alias or (item.expression.name if isinstance(item.expression, ColumnRef) else None)
               for item in query.select]
     names, taken = [], {"__rank"}
@@ -698,11 +738,12 @@ def _render_with_ties(query: SelectQuery, dialect: str) -> str:
         f"{_render_expr(item.expression, dialect)} AS {_qident(name)}" for item, name in zip(query.select, names)
     )
     inner = ("SELECT " + ("DISTINCT " if query.distinct else "") + inner
-             + f", RANK() OVER (ORDER BY {order}) AS {_qident('__rank')}"
-             + _render_rows(replace(query, order_by=(), limit=None, with_ties=False), dialect))
+             + f", {'DENSE_RANK' if query.offset else 'RANK'}() OVER (ORDER BY {order}) AS {_qident('__rank')}"
+             + _render_rows(replace(query, order_by=(), limit=None, with_ties=False, offset=0), dialect))
+    placed = f"{_qident('__rank')} <= {query.limit}" if not query.offset else f"{_qident('__rank')} > {query.offset} AND {_qident('__rank')} <= {query.offset + query.limit}"
     outer = ", ".join(_qident(name) if label in (None, name) else f"{_qident(name)} AS {_qident(label)}"
                       for name, label in zip(names, labels))
-    return (f"SELECT {outer} FROM ({inner}) AS {_qident('ranked')} WHERE {_qident('__rank')} <= {query.limit} "
+    return (f"SELECT {outer} FROM ({inner}) AS {_qident('ranked')} WHERE {placed} "
             f"ORDER BY {_qident('__rank')}, {', '.join(_qident(name) for name in names)}")
 
 
@@ -761,15 +802,16 @@ def _validate_expr(expr: ScalarExpr, visible: frozenset[str], *, allow_star: boo
         _validate_expr(expr.operand, visible)
         return
     if isinstance(expr, Rounded):
-        if not isinstance(expr.operand, (Aggregate, BinaryExpr, ScalarSubquery, Abs, ColumnRef)):
-            raise ASTValidationError("a rounding reads a figure: an aggregate, arithmetic, a scalar subquery, a size or a column")
-        if isinstance(expr.places, bool) or not isinstance(expr.places, int) or not 0 <= expr.places <= ROUND_PLACES_MOST:
-            raise ASTValidationError(f"a rounding keeps 0 to {ROUND_PLACES_MOST} decimal places")
+        if not isinstance(expr.operand, (Aggregate, BinaryExpr, ScalarSubquery, Abs, ColumnRef, DateSpan)):
+            raise ASTValidationError("a rounding reads a figure: an aggregate, arithmetic, a scalar subquery, a size, a column or a span between two days")
+        if isinstance(expr.places, bool) or not isinstance(expr.places, int) or not -ROUND_PLACES_MOST <= expr.places <= ROUND_PLACES_MOST:
+            raise ASTValidationError(f"a rounding keeps at most {ROUND_PLACES_MOST} decimal places, or a power of ten up to that one")
         _validate_expr(expr.operand, visible)
         return
     if isinstance(expr, BlankAsZero):
-        if not isinstance(expr.operand, ColumnRef):
-            raise ASTValidationError("a blank counts as zero only for a column")
+        held = expr.operand
+        if not isinstance(held, ColumnRef) and not (isinstance(held, BinaryExpr) and held.operator == "-" and isinstance(held.left, ColumnRef) and isinstance(held.right, (Literal, ColumnRef))):
+            raise ASTValidationError("a blank counts as zero only for a column, or a column less a number or another column")
         _validate_expr(expr.operand, visible)
         return
     if isinstance(expr, DatePart):
@@ -869,9 +911,9 @@ def _validate_expr(expr: ScalarExpr, visible: frozenset[str], *, allow_star: boo
         if expr.operator not in ARITHMETIC_OPERATORS | VERDICT_OPERATORS:
             raise ASTValidationError(f"unsupported arithmetic operator: {expr.operator}")
         for side in (expr.left, expr.right):
-            if not isinstance(side, (ColumnRef, Literal, Aggregate, BinaryExpr, ScalarSubquery, Abs, BlankAsZero)):
+            if not isinstance(side, (ColumnRef, Literal, Aggregate, BinaryExpr, ScalarSubquery, Abs, BlankAsZero, DatePart)):
                 raise ASTValidationError(
-                    "arithmetic operands must be a column, literal, aggregate, scalar subquery, or "
+                    "arithmetic operands must be a column, literal, aggregate, scalar subquery, part of a date, or "
                     "arithmetic expression"
                 )
             _validate_expr(side, visible)
@@ -901,8 +943,10 @@ def _validate_predicate(predicate: Predicate | None, visible: frozenset[str]) ->
     if predicate is None:
         return
     if isinstance(predicate, BooleanExpr):
-        if predicate.operator not in {"AND", "OR"} or len(predicate.terms) < 2:
+        if predicate.operator not in {"AND", "OR", COUNTED} or len(predicate.terms) < 2:
             raise ASTValidationError("boolean expressions require AND/OR and at least two terms")
+        if (predicate.held is not None) != (predicate.operator == COUNTED) or predicate.held is not None and not 0 <= predicate.held[0] <= predicate.held[1] <= len(predicate.terms):
+            raise ASTValidationError("a count of the terms that hold runs from none to all of them")
         for term in predicate.terms:
             _validate_predicate(term, visible)
         return
@@ -941,6 +985,25 @@ def _render_select(item: SelectItem, dialect: str = "standard") -> str:
     return value if item.alias is None else f"{value} AS {_qident(item.alias)}"
 
 
+# the most figures one call of the exact sum takes: SQLite before 3.47 allows a function 127 arguments
+_ADDED_AT_ONCE = 100
+
+
+def _added(expr: BinaryExpr, dialect: str) -> str:
+    """A sum as calls of the exact sum, each of as many of its figures as one takes: a sum over the 47 columns of a
+    survey's 9,000 lines called it 414,000 times, each time on the text of the sum so far, 4.5 seconds for one listed
+    program and a minute for the question (DataBench 057_Spain, 2026-12-27)."""
+    figures: list[ScalarExpr] = []
+    while isinstance(expr, BinaryExpr) and expr.operator == "+":
+        figures.append(expr.right)
+        expr = expr.left
+    figures = [expr, *reversed(figures)]
+    out = f"decimal_add({', '.join(_render_expr(figure, dialect) for figure in figures[:_ADDED_AT_ONCE])})"
+    for start in range(_ADDED_AT_ONCE, len(figures), _ADDED_AT_ONCE - 1):
+        out = f"decimal_add({', '.join((out, *(_render_expr(figure, dialect) for figure in figures[start:start + _ADDED_AT_ONCE - 1])))})"
+    return out
+
+
 def _render_expr(expr: ScalarExpr, dialect: str = "standard") -> str:
     if isinstance(expr, ColumnRef):
         return f"{_qident(expr.table)}.{_qident(expr.name)}"
@@ -963,13 +1026,13 @@ def _render_expr(expr: ScalarExpr, dialect: str = "standard") -> str:
     if isinstance(expr, BinaryExpr):
         if expr.operator in VERDICT_OPERATORS:
             left, right = _render_expr(expr.left, dialect), _render_expr(expr.right, dialect)
-            if dialect == "sqlite_decimal":
+            if _numeric_comparison(expr.left, expr.right, dialect):
                 return f"(decimal_cmp({left}, {right}) {expr.operator} 0)"
-            return f"({left} {expr.operator} {right})"
+            return f"({left} {expr.operator} {right})"     # two names too: "is the top region also the one with the most loans"
+        if dialect == "sqlite_decimal" and expr.operator == "+":
+            return _added(expr, dialect)
         if dialect == "sqlite_decimal":
-            function = {"+": "decimal_add", "-": "decimal_sub", "*": "decimal_mul", "/": "decimal_div"}[
-                expr.operator
-            ]
+            function = {"-": "decimal_sub", "*": "decimal_mul", "/": "decimal_div"}[expr.operator]
             return f"{function}({_render_expr(expr.left, dialect)}, {_render_expr(expr.right, dialect)})"
         if expr.operator == "/":
             # SQLite and PostgreSQL perform integer division for integer operands.
@@ -995,8 +1058,11 @@ def _render_expr(expr: ScalarExpr, dialect: str = "standard") -> str:
         function = "decimal_abs" if dialect == "sqlite_decimal" else "ABS"
         return f"{function}({_render_expr(expr.operand, dialect)})"
     if isinstance(expr, Rounded):
-        function = "decimal_round" if dialect == "sqlite_decimal" else "ROUND"
-        return f"{function}({_render_expr(expr.operand, dialect)}, {int(expr.places)})"
+        if dialect == "sqlite_decimal":
+            return f"decimal_round({_render_expr(expr.operand, dialect)}, {int(expr.places)})"
+        if expr.places < 0:     # ROUND takes no place before the point: the tens, the hundreds are rounded as ones
+            return f"(ROUND(({_render_expr(expr.operand, dialect)}) / {10 ** -expr.places}.0) * {10 ** -expr.places})"
+        return f"ROUND({_render_expr(expr.operand, dialect)}, {int(expr.places)})"
     if isinstance(expr, BlankAsZero):
         return f"COALESCE({_render_expr(expr.operand, dialect)}, 0)"
     if isinstance(expr, DateSpan):
@@ -1009,6 +1075,8 @@ def _render_expr(expr: ScalarExpr, dialect: str = "standard") -> str:
 
 
 def _render_predicate(predicate: Predicate, dialect: str = "standard") -> str:
+    if isinstance(predicate, BooleanExpr) and predicate.held is not None:
+        return counted_sql([_render_predicate(term, dialect) for term in predicate.terms], predicate.held)
     if isinstance(predicate, BooleanExpr):
         return "(" + f" {predicate.operator} ".join(
             _render_predicate(term, dialect) for term in predicate.terms
@@ -1090,12 +1158,73 @@ def _numeric_comparison(left: ScalarExpr, right: ScalarExpr, dialect: str) -> bo
             and (_decimal_text(left) or _decimal_text(right)))
 
 
+def _worked_out(expr: ScalarExpr, worked: frozenset[str]) -> bool:
+    """Whether an expression's number is worked out in fractions, where floats go wrong in their last digits: a total,
+    average or product of numbers with decimals. A stored number, and one written in a question, read as the same float;
+    whole numbers add up, and one divides another, to the float nearest the true figure. worked: the columns of a
+    subquery that hold such a number."""
+    if isinstance(expr, ColumnRef):
+        return expr.name in worked
+    if isinstance(expr, Aggregate):
+        if expr.function in {"COUNT", "MIN", "MAX"}:
+            return expr.function != "COUNT" and _worked_out(expr.operand, worked)
+        return expr.function in {"STDEV"} | TWO_ARGUMENT_AGGREGATES or value_type(expr.operand) == SQLType.REAL or _worked_out(expr.operand, worked)
+    if isinstance(expr, BinaryExpr):
+        if expr.operator in VERDICT_OPERATORS:
+            return False
+        whole = value_type(expr.left) == value_type(expr.right) == SQLType.INTEGER
+        return not whole or _worked_out(expr.left, worked) or _worked_out(expr.right, worked)
+    if isinstance(expr, (Abs, BlankAsZero)):
+        return _worked_out(expr.operand, worked)
+    if isinstance(expr, ScalarSubquery):
+        query = expr.query
+        while isinstance(query, SetQuery):
+            query = query.left
+        return len(query.select) == 1 and _worked_out(query.select[0].expression, worked)
+    return False
+
+
+def _nodes(node: Any) -> Iterable[Any]:
+    """Every AST node under ``node``, itself first, subqueries included."""
+    if is_dataclass(node):
+        yield node
+        for field in fields(node):
+            yield from _nodes(getattr(node, field.name))
+    elif isinstance(node, (tuple, list)):
+        for item in node:
+            yield from _nodes(item)
+
+
+def weighs_a_figure(query: Query) -> bool:
+    """Whether a query keeps, judges or orders by a number it works out in fractions (_worked_out). On floats three times
+    a cost of 9.99 is more than a price of 29.97, and 0.1 and 0.2 come to more than 0.3: such a query is right in the
+    ``sqlite_decimal`` dialect alone."""
+    nodes = list(_nodes(query))
+    worked: frozenset[str] = frozenset()
+    while True:     # a column of a subquery over a subquery's column
+        named = frozenset(node.alias for node in nodes if isinstance(node, SelectItem) and node.alias and _worked_out(node.expression, worked))
+        if named == worked:
+            break
+        worked = named
+    return any(_worked_out(side, worked) for node in nodes
+               for side in ((node.left, node.right) if isinstance(node, Comparison) or isinstance(node, BinaryExpr) and node.operator in VERDICT_OPERATORS
+                            else (node.expression,) if isinstance(node, OrderTerm) else (node.left,) if isinstance(node, InPredicate) else ()))
+
+
+def output_types(query: Query) -> tuple[SQLType, ...]:
+    """The type of each column a query returns."""
+    while isinstance(query, SetQuery):
+        query = query.left
+    return tuple(value_type(item.expression) for item in query.select)
+
+
 def _render_comparison(left: ScalarExpr, operator: str, right: ScalarExpr, dialect: str) -> str:
     rendered_left = _render_expr(left, dialect)
     rendered_right = _render_expr(right, dialect)
     if operator in {"=", "!=", "<>", ">", "<", ">=", "<="} and _numeric_comparison(left, right, dialect):
         return f"decimal_cmp({rendered_left}, {rendered_right}) {operator} 0"
-    return f"{rendered_left} {operator} {rendered_right}"
+    escape = like_escape_sql(right.value) if operator in {"LIKE", "NOT LIKE"} and isinstance(right, Literal) else ""
+    return f"{rendered_left} {operator} {rendered_right}{escape}"
 
 
 def _render_order_expr(expression: ScalarExpr, dialect: str) -> str:

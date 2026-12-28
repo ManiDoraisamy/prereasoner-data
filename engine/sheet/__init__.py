@@ -1,48 +1,92 @@
 """The sheet compiler: a host's payload (payload.py) to a SheetModel (model.py) of named coordinates (names.py). Nothing in production imports this package until the cut-over."""
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping, Sequence
 
-from engine.sheet.compiler import compile_tab
+from engine.sheet.compiler import add_lengths, compile_tab
 from engine.sheet.families import find_families
+from engine.sheet.full_names import add_full_names
 from engine.sheet.grid import reads_typed
-from engine.sheet.model import SheetModel, TabModel
+from engine.sheet.lists import NUMBERS
+from engine.sheet.model import SheetModel, TabModel, TimesRead
 from engine.sheet.payload import WorkbookPayload, workbook_from_json
+
+
+def _read_by_times(tab: TabModel, timed: Mapping[int, TimesRead]) -> bool:
+    """Whether a tab is to be compiled again for what the loading reads of its times: what a column's times are, which its
+    lines' sums are read by, or anything of a list that wraps, whose cells stand on other rows than its lines
+    (wrapped.at_home)."""
+    return any(read.say for read in timed.values()) or any(table.wrapped for table in tab.tables)
 
 
 def compile_workbook(workbook: WorkbookPayload, typed: Mapping[str, str] | None = None, before: SheetModel | None = None,
                      groups: Mapping[str, Mapping[int, Mapping[str, float]]] | None = None,
-                     roles: dict[int, dict] | None = None, release: bool = False) -> SheetModel:
+                     roles: dict[int, dict] | None = None, release: bool = False, lists: Mapping[str, Mapping[int, str]] | None = None,
+                     suffixes: Mapping[str, Mapping[int, Mapping[str, int]]] | None = None, times: Mapping[str, Mapping[int, TimesRead]] | None = None,
+                     people: Mapping[str, Sequence[tuple[int, int]]] | None = None, kept: Mapping[str, Collection[tuple[int, int]]] | None = None,
+                     headings: Mapping[str, Collection[tuple[int, int]]] | None = None, summed: Mapping[str, Mapping[tuple[int, int], tuple[int, int]]] | None = None) -> SheetModel:
     """Every tab's model, in workbook order, and the families across them. typed: text cells the workbook's loading read
     as days or months, cell text -> ISO day or month (engine/program/dates.py); a cell of that text in any tab is read as
     that period and keeps its own text. tab_hash does not hold it: a model compiled with it is not cached by tab.
-    before: this workbook's model compiled without typed; a tab holding no text typed reads (grid.reads_typed) compiles
-    the same either way, so its model is taken from before as it stands and only the other tabs are compiled again.
+    before: this workbook's model of an earlier compile; a tab of which this one is told nothing else than that one was
+    (TabModel.told: typed where a text of it is read so, and what the arguments below hold of it) compiles the same, so
+    its model is taken from before as it stands and only the other tabs are compiled again.
     groups: {tab: {sheet column: {value: probability}}} of the key columns whose reading at the workbook's loading says
     which of their values stand for several of the others (engine/program/closed.py group_values); a tab it names is compiled with
     them (compile_tab), every other as without.
-    roles: {tab's place: its line roles}, kept by the caller across the compiles of one workbook's loading: each tab
-    holding no text typed reads has its lines read once, by the first compile that reads them, and a compile again for
-    its groups takes them as read (compile_tab's roles).
+    roles: {tab's place: the line roles of its lists}, kept by the caller from the compile of ``before`` to this one: a tab
+    whose lines are read from what they were then (its cells, kept and summed) is compiled again for its groups with its
+    lines as read (compile_tab's roles). A survey of 9,000 lines laid out by the items of one column, 755,000 cells, was
+    compiled whole a second time for its groups (DataBench 057_Spain, 2026-12-27).
     release: the caller gives ``before`` up to this compile (engine/program/answer.py prepare, having let go of its
     catalog): a tab compiled again has its first model taken out of before.tabs (None in its place) before its compile
     again, and before's families, which hold the first compile's tables, go first, so a workbook's two compiles of a tab
     are never held at once. A tab of 2,236,755 cells held its first model (0.52 GiB) and the first catalog (0.25 GiB)
-    through its compile again (2026-12-20: DataBench test's 079_Coffee, traced)."""
-    groups = groups or {}
+    through its compile again (2026-12-20: DataBench test's 079_Coffee, traced).
+    lists: {tab: {sheet column: mark}} of the columns whose reading at the workbook's loading says each cell lists several
+    things (engine/program/closed.py listing_marks), or write whole numbers with a mark between them (number_marks: lists.NUMBERS), whose tabs have
+    their lines read again; a tab it names is compiled with them, as groups' are.
+    suffixes: {tab: {sheet column: {letters: power of ten}}} of the columns whose numbers have letters after them that this
+    reading says are a magnitude, or a unit at 0 (engine/program/closed.py suffix_powers), likewise.
+    times: {tab: {sheet column: what this reading says of its times}} (engine/program/closed.py times_said), likewise; a tab
+    of which it says only when what a column ends began is not compiled again, but gets the lengths between the two
+    (compiler.add_lengths). "How long" over 507,504 cells of shifts read three tabs twice, 6 of the loading's 20 seconds
+    (the messy questions, 2026-12-27).
+    people: {tab: ((the sheet column of a person's first name, that of the last name), ...)}, which each of its tables
+    holding both reads as one name too (full_names.py); a tab it names is not compiled again for them.
+    kept: {tab: (row, column) of cells whose lines are of the list, whatever their figures add up to} (tied.py), whose
+    tabs have their lines read again where before's were read without them.
+    headings: {tab: the places of the lone labels that head the lines under them} (compiler.lone_labels), as this reading
+    says (engine/program/closed.py heading_record).
+    summed: {tab: {(row, column) of a cell whose line stands for the lines beside it together: their first and last row}}
+    (tied.py), whose tabs have their lines read again as kept's are."""
+    groups, lists, suffixes, times, kept, headings, summed = groups or {}, lists or {}, suffixes or {}, times or {}, kept or {}, headings or {}, summed or {}
     if release and before is not None:
         before.families = []
 
     def compiled(at: int, tab) -> TabModel:
-        plain = not typed or not reads_typed(tab, typed)     # its grid is the one compiled without typed
-        if before is not None and plain and tab.name not in groups:
-            return before.tabs[at]
+        timed = times.get(tab.name, {})
+        of_lines = (typed if typed and reads_typed(tab, typed) else {}, frozenset(kept.get(tab.name, ())), summed.get(tab.name) or {},     # its lines are read from these and its cells
+                    {column: mark for column, mark in (lists.get(tab.name) or {}).items() if mark.startswith(NUMBERS)})
+        told = (*of_lines, groups.get(tab.name) or {}, lists.get(tab.name) or {}, suffixes.get(tab.name) or {}, frozenset(headings.get(tab.name, ())))
+        first = before.tabs[at] if before is not None else None
+        if first is not None and first.told == told and not (timed and _read_by_times(first, timed)):
+            for table in first.tables if timed else ():
+                add_lengths(table, timed)
+            return first
+        as_read = roles is not None and (first is None or first.told[:len(of_lines)] == of_lines)
         if release and before is not None:
-            before.tabs[at] = None
-        return compile_tab(tab, typed, groups.get(tab.name), roles.setdefault(at, {}) if roles is not None and plain else None)
+            before.tabs[at] = first = None
+        read = compile_tab(tab, typed, groups.get(tab.name), roles.setdefault(at, {}) if as_read else None, lists.get(tab.name),
+                           suffixes.get(tab.name), timed, kept.get(tab.name, ()), headings.get(tab.name, ()), summed.get(tab.name))
+        read.told = told
+        return read
 
     tabs = [compiled(at, tab) for at, tab in enumerate(workbook.tabs)]
+    for tab in tabs if people else ():
+        for table in tab.tables if tab.name in people else ():
+            add_full_names(table, people[tab.name])
     return SheetModel(workbook.name, tabs, find_families(tabs))
 
 
-__all__ = ["compile_tab", "compile_workbook", "workbook_from_json"]
+__all__ = ["TimesRead", "compile_tab", "compile_workbook", "workbook_from_json"]

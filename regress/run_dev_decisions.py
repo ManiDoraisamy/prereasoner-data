@@ -390,7 +390,7 @@ def decisions_hash(rows: list[dict]) -> str:
     decimals: a platform's last digit is none of it). None of it depends on the formula that marked the records, so a
     formula fitted on a replay's records names, by this hash, the references that replay keeps
     (training/marks/fit.py's ``fitted_on``; ``added_unfitted``)."""
-    held = sorted((row["id"], [[decision["list"], decision["right"], decision["alike"], decision["differs"], decision["fresh"], decision["another"],
+    held = sorted((row["id"], [[decision["list"], decision["right"], decision["alike"], decision["differs"], decision["fresh"], decision["another"], decision["apart"], decision["as_asked"],
                                 None if decision["facts"] is None else {name: round(value, 9) for name, value in sorted(decision["facts"].items())}]
                                for decision in row.get("decided") or ()])
                   for row in rows if row and not unmeasured(row))
@@ -478,7 +478,7 @@ def decided_rows(item, selection) -> list[dict]:
                     "right": graded(item, selection.decided_answer(at)) if program is not None else None,
                     "form": form_of(program) if program is not None else None,
                     "shape": list(shape_of(program)) if program is not None else None,
-                    "differs": held.differs, "fresh": held.fresh, "another": held.another, "alike": choice.alike is not None,
+                    "differs": held.differs, "fresh": held.fresh, "another": held.another, "apart": held.apart, "as_asked": list(held.as_asked), "alike": choice.alike is not None,
                     "facts": dict(choice.facts) if choice.facts is not None else None})
     return out
 

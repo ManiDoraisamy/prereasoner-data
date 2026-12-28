@@ -129,13 +129,13 @@ equal(grid.merges, [{s: {r: 0, c: 4}, e: {r: 0, c: 5}}]);
 equal(addon.readAll().grids[0].rows, [['note'], ['keep']]);
 
 // The sidebar imports these grids with the web upload importer: Sheets' serial days and formats read
-// back as the date and the duration, a failed formula is refused, and a data column without a header
+// back as the date and the duration as the sheet shows it, a failed formula is refused, and a data column without a header
 // is named.
 const {normalizeGrids} = require('../../tests/workbook_fixture.js');
 const clean = load(book([sheet(6, 'Hours', [
   ['order ID', 'placed', 'worked'], [101, new Date(Date.UTC(2024, 0, 1)), new Date(Date.UTC(1899, 11, 31, 3, 30))]
 ], {formats: [['General', 'General', 'General'], ['0', 'yyyy-mm-dd', '[h]:mm']]})])).readAll();
-equal(normalizeGrids(clean.grids)[0].csv, 'order ID,placed,worked\n101,2024-01-01,1.14583333333333');
+equal(normalizeGrids(clean.grids)[0].csv, 'order ID,placed,worked\n101,2024-01-01,27:30');
 assert(normalizeGrids(grids)[1].csv.includes('Column F')); checks++; // merged headers preserve positions
 const failed = load(book([sheet(8, 'Ratios', [['id', 'ratio'], [1, '#DIV/0!']])])).readAll();
 assert(normalizeGrids(failed.grids)[0].csv.includes('#DIV/0!')); checks++;
@@ -158,7 +158,7 @@ equal(mixed.errorCells, [[2, 2]]);
 const perCell = {name: mixed.name, rows: mixed.rows, formats: mixedFormats, merges: mixed.merges, date1904: false,
   errors: mixed.rows.map((row, r) => row.map((_, c) => r === 2 && c === 2))};
 equal(JSON.stringify(normalizeGrids([mixed])), JSON.stringify(normalizeGrids([perCell])), 'compact and per-cell grids import alike');
-check(normalizeGrids([mixed])[0].csv.startsWith('day,hours,ratio\n2024-01-01,1.5,0.25\n2024-01-02,1.14583333333333,#DIV/0!'),
+check(normalizeGrids([mixed])[0].csv.startsWith('day,hours,ratio\n2024-01-01,1.5,0.25\n2024-01-02,27:30,#DIV/0!'),
   'the column format reads the dates; the row format reads the duration');
 const shifted = load(book([sheet(7, 'sales', [['order ID', 'customer', 'amount'], [1, 101, 'Holmes', 118]])])).readAll();
 assert(normalizeGrids(shifted.grids)[0].csv.startsWith('Column A,Column B,Column C,Column D')); checks++;

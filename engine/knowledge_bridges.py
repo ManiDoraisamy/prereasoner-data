@@ -21,14 +21,10 @@ def dated_column(catalog, tab: str, columns) -> tuple[int | None, set[str]]:
     "02/07/2022", and a column of ISO days with one "TBD": every line then converted at the as-of day's rate (C1/C2,
     2026-12-14). Matched as ISO text, a date-time named no day (messy21, 2026-12-13: "how much did we make in rupees"
     summed 124,219 where its rupee lines alone hold 4.3 million)."""
-    from engine.program.catalog import KIND_TABLE
-    from engine.program.semantics import fold
-    table = next((table for table in catalog.tables if table.kind == KIND_TABLE and table.tab == tab), None)
-    if table is None:
-        return None, set()
-    for position, name in enumerate(columns):
-        if position < len(table.columns) and fold(table.columns[position].name) == fold(name) and table.is_date_column(position):
-            return position, {day for day in table.days[position] if day}
+    from engine.program.connected import compiled_columns
+    for position, (table, at) in enumerate(compiled_columns(catalog, tab, columns)):
+        if table is not None and table.is_date_column(at) and not table.columns[at].no_year:
+            return position, {day for day in table.days[at] if day}
     return None, set()
 
 
@@ -239,7 +235,7 @@ def _stated_code(table, column: str) -> str:
 
 def sheet_rates(norm, tab, keys, money_tab: str, currency: int) -> tuple:
     """The request's own exchange rates for the money table ``money_tab`` whose currency codes stand in column
-    ``currency``: each request table its currency column keys into (``keys``, engine/prepared.py KeyLink) that has a
+    ``currency``: each request table its currency column alone keys into (``keys``, engine/prepared.py KeyLink) that has a
     rate_to_<code> column (engine/currency_intent.py currency_rate_target), per target currency its codes (the key's
     cells, trimmed and upper-cased) and rates (canonical decimal text; a cell that is no number is left out). The
     first such table read for a target wins. A sheet that states its rates is read before the knowledgebase's."""
@@ -250,7 +246,7 @@ def sheet_rates(norm, tab, keys, money_tab: str, currency: int) -> tuple:
     out: dict[str, tuple[tuple[str, str], ...]] = {}
     for key in keys:
         other = named.get(key.other_tab)
-        if key.tab != money_tab or key.position != currency or other is None:
+        if key.tab != money_tab or key.position != currency or key.beside or other is None:
             continue
         for position, name in enumerate(other["columns"]):
             target = currency_rate_target(name)

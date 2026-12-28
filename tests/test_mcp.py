@@ -66,6 +66,9 @@ def test_shape():
     share = engine_client.shape_reason_response(
         {"question": "q", "result": {"columns": ["share"], "rows": [["0.3"]]}, "unit": "percent"}, "job3")
     ok(share.get("unit") == "percent", "answer carries the engine's unit (a share is stated as a percentage)")
+    grown = engine_client.shape_reason_response(
+        {"question": "q", "result": {"columns": ["region", "growth"], "rows": [["North", "0.0825"]]}, "unit": [None, "percent"]}, "job3")
+    ok(grown.get("unit") == [None, "percent"], "answer carries the unit of each of its columns as the engine gives them")
     # An answer that left out lines whose linked cell matched nothing says so (engine/program/connected.py
     # unmatched); the disclosure was never forwarded to the chat, so the reply could not say it.
     unmatched = {"table": "transfers", "column": "hospital", "entity": "hospital", "rows": 1, "of": 5,

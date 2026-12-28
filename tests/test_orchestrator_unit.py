@@ -2409,7 +2409,23 @@ def test_a_prefetch_the_engine_has_not_taken_never_holds_the_reply():
     print("PASS: a prefetch the engine has not taken never holds the reply")
 
 
+def test_a_reply_writes_a_figure_as_it_was_asked():
+    """"When was Acme founded?" was answered "1,987", the zip 02139 "2,139", an average asked to three places "2.68" and
+    0.9996 "1" (the review of 2026-12-25). The engine says how its one figure is written (output.reply_unit, the
+    response's ``unit``). Contrastive: an amount is grouped and written to two decimals as before, a share with no unit is
+    a number, and an amount the engine converted is written to the cent whatever its unit says. Negative: a text stays."""
+    def reply(value, unit=None, **more):
+        return orchestrator._terminal_fallback({"status": "answered", "answer": {"columns": ["x"], "rows": [[value]]}, **({"unit": unit} if unit else {}), **more})
+    assert reply(1987, "as written") == "1987" and reply("10251", "as written") == "10251" and reply("2.675", "as written") == "2.675"
+    assert reply("02139") == "02139" and reply("0.9996") == "0.9996" and reply("0.99996") == "0.99996" and reply("1.0") == "1.00"
+    assert reply("42.9", "in percent") == "42.9%" and reply(43, "in percent") == "43%" and reply("0.42857142857142855", "percent") == "42.86%"
+    assert reply("1234567.5") == "1,234,567.50" and reply(10251) == "10,251" and reply("0.42857142857142855") == "0.429" and reply("Leeds", "as written") == "Leeds"
+    converted = [{"specification": "currency", "status": "satisfied", "realization": "converted", "target": "USD"}]
+    assert reply("365.631", "as written", calculations=converted) == "365.63 USD"
+
+
 TESTS = [
+    test_a_reply_writes_a_figure_as_it_was_asked,
     test_a_question_about_the_sheets_is_answered_with_what_they_hold,
     test_a_prefetch_the_engine_has_not_taken_never_holds_the_reply,
     test_the_chat_waits_for_the_engine_as_long_as_an_engine_reply_takes,

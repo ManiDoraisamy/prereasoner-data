@@ -111,10 +111,10 @@ assert.equal(date1904Epoch.tables[0].data, 'date\n1904-01-01');
 const elapsedDuration = await runWorkbook([sheet('Durations', 'Visible', [
   ['elapsed'], [{value: 1.1458333333, format: '[h]:mm'}]
 ])]);
-// 27 hours 30 minutes, to the millisecond SheetJS reads an elapsed time at, as the day count Excel stores, at its
-// fifteen significant digits.
-assert.equal(elapsedDuration.tables[0].data, 'elapsed\n1.14583333333333',
-  'elapsed hours remain a day count instead of becoming an 1899 calendar timestamp');
+// 27 hours 30 minutes as the sheet shows them: neither the day count Excel stores, 1.1458, which nothing said was a time
+// (until 2026-12-25), nor an 1899 calendar timestamp.
+assert.equal(elapsedDuration.tables[0].data, 'elapsed\n27:30',
+  'elapsed hours are the time the sheet shows, no day count and no 1899 calendar timestamp');
 
 // Only real date/time codes make a date: colours, currencies, conditions, padding and escapes are
 // not codes, so these amounts stay numbers.
@@ -130,7 +130,7 @@ const formats = await runWorkbook([sheet('Formats', 'Visible', [
 ])]);
 assert.equal(formats.tables[0].data,
   'red,accounting,currency,condition,escaped,minutes,localeDate\n' +
-  '1234.5,1234.5,1234.5,150,12,0.00173611111111111,2024-01-01');
+  '1234.5,1234.5,1234.5,150,12,0:02:30,2024-01-01');
 
 // The same forgiving importer preserves malformed headers and errors across hosts.
 const shifted = await runWorkbook([sheet('sales', 'Visible', [

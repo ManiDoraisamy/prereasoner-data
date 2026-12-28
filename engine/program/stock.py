@@ -372,7 +372,7 @@ class StockReader:
             for c in classes:
                 if c != silent:
                     scores.setdefault(coordinate(head, coarse_type(c) if head == SLOT_ANSWER_TYPE else c), 0.0)
-        reading = Reading(scores)
+        reading = Reading(scores, question)
         return NamedReading(QuestionRead(question, closed), reading, table_reach(reading))
 
 

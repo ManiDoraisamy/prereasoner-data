@@ -1318,7 +1318,7 @@ def _converse_facts(req):
             or (clarify is not None and not isinstance(clarify, dict))
             or (error is not None and not isinstance(error, str))
             or not isinstance(calculations, list)
-            or (unit is not None and not isinstance(unit, str))):
+            or not all(held is None or isinstance(held, str) for held in (unit if isinstance(unit, list) else [unit]))):
         return None
     return {'status': 'answered' if answer is not None else 'error' if error else 'clarify',
             'answer': answer, 'clarify': clarify, 'error': error, 'calculations': calculations,

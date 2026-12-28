@@ -318,7 +318,9 @@ class PoolSelection:
     workbook it reads; ``tables`` the request's tables the programs
     run on (engine/program/store.py, on the request's database). ``converts``: the request's money columns could be
     read in another currency, so the path's own convert question read whether the question wants its answer in one
-    (engine/program/answer.py convert_target). ``sure``: the decided answer is very likely correct (its mark from the
+    (engine/program/answer.py convert_target). ``unheld``: what the sheet seems not to hold of what the question asks
+    for, where that alone lowered the answer's level (engine/program/answer.py _as_held): "thing", "whose" or "when".
+    ``thing``: the type of thing the question asks for ("percent", "code"; Answer.thing). ``sure``: the decided answer is very likely correct (its mark from the
     formula's cut ``sure`` up). ``listing`` names the list the pool is, the one the answer was chosen from
     (engine/program/answer.py STOCK, LATE or KINDS), and ``decided`` holds every list the choice was asked on with its
     decision (engine/program/answer.py Decided), the stock list first: what the evaluators' records keep of an answer
@@ -340,6 +342,8 @@ class PoolSelection:
     converts: bool = False
     alike: bool = False
     sure: bool = False
+    unheld: str = ""
+    thing: str = ""
     listing: str = "stock"
     decided: tuple = ()
 
@@ -385,6 +389,13 @@ class PoolSelection:
         from engine.program.execute import answered
 
         return answered(self.programs[index], self.rows[index], self.catalog)
+
+    def order(self, index: int) -> tuple[int, ...] | None:
+        """The place in pool member ``index``'s query of each of its answer's columns, None where they stand in the
+        query's own order (engine/program/execute.py answer_order)."""
+        from engine.program.execute import answer_order
+
+        return answer_order(self.programs[index]) if self.programs else None
 
     def decided_answer(self, at: int) -> tuple[tuple, ...]:
         """The rows the pick of the list at ``at`` of ``decided`` gives as its answer (engine/program/execute.py

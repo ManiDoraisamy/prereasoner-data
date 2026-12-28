@@ -633,12 +633,33 @@ def test_a_databench_list_cell_is_written_from_its_plain_values() -> None:
     assert eval_sets._databench_cell(np.array([42], dtype="uint32")) == 42, "one element is read as the element (contrast)"
 
 
+def test_a_databench_missing_date_is_a_blank_cell() -> None:
+    """A missing date is a blank cell, as a sheet sends it: pandas hands a missing timestamp over as NaT, which is no
+    Timestamp, and the loader wrote it as the text "NaT" (London's 18,693 missing last reviews were one value the
+    engine grouped and counted: the generated sweep, 2026-12-24). Contrast: a date is written as it was; a missing
+    number and a missing text stay blank. Negative: the text "NaT" in a cell is a text, as written."""
+    try:
+        import pandas as pd
+    except ImportError:
+        print("  SKIP  test_a_databench_missing_date_is_a_blank_cell: pandas absent (the evaluation installs it, the engine image does not)")
+        return
+    from regress import eval_sets
+
+    frame = pd.DataFrame({"when": pd.to_datetime(["2019-05-01", None], utc=True), "n": [1.5, None], "t": ["a", None]})
+    rows = [[eval_sets._databench_cell(value) for value in record] for record in frame.itertuples(index=False, name=None)]
+    assert rows[1] == [None, None, None], rows
+    assert rows[0] == ["2019-05-01 00:00:00+00:00", 1.5, "a"], rows
+    assert eval_sets._databench_cell(pd.NaT) is None
+    assert eval_sets._databench_cell("NaT") == "NaT", "a text is written as it stands"
+
+
 def test_the_pick_is_graded_as_a_served_request_gives_it() -> None:
     """The review of 2026-12-25 (class 1a): the candidates run on SQLite's floats and the served program in exact
     decimals, and the choice, the mark and every evaluator read the candidate's rows. Teams whose costs are 0.1 + 0.2
-    and 0.3: "how many teams' total cost is above 0.3" counts 3 on floats (0.30000000000000004 is above 0.3) and 2 as
-    served. The replay runs the pick as serving runs it (served_answer): another answer than the choice read is graded
-    as the person gets it and is a mismatch; a float's last digits apart is the answer the choice read."""
+    and 0.3: "how many teams' total cost is above 0.3" counted 3 on floats (0.30000000000000004 is above 0.3) and 2 as
+    served. The candidates add in exact decimals too, and count 2. The replay runs the pick as serving
+    runs it (served_answer): another answer than the choice read is graded as the person gets it and is a mismatch; a
+    float's last digits apart is the answer the choice read."""
     from engine.program.catalog import Catalog
     from engine.program.execute import answered, run
     from engine.program.language import Agg, Col, Groups
@@ -654,6 +675,8 @@ def test_the_pick_is_graded_as_a_served_request_gives_it() -> None:
     programs = (Groups(table.id, team, SUM, measure=cost, op=GT, number=0.3), Agg(SUM, cost, table.id), Agg("count", None, table.id))
     listed = tuple(run(program, tables).rows for program in programs)
     selection = SimpleNamespace(programs=programs, tables=tables, catalog=catalog, answer=lambda at: answered(programs[at], listed[at], catalog))
+    assert dev.served_answer(selection, 0) == (((2,),), "same"), "a candidate adds as the served program does"
+    listed = (((3,),), *listed[1:])     # what a run on floats gives
     served, stands = dev.served_answer(selection, 0)
     assert selection.answer(0) == ((3,),) and [tuple(map(str, row)) for row in served] == [("2",)] and stands == dev.DIFFERS, (selection.answer(0), served, stands)
     assert dev.served_answer(selection, 1)[1] in ("same", "close") and dev.served_answer(selection, 2) == (((6,),), "same")
@@ -717,7 +740,7 @@ def test_a_run_that_adds_unmarked_answers_is_kept_only_under_a_formula_fitted_on
 
     def record(key, level, right=True, mark=0.9, mass=2.0):
         return {"id": key, "level": level, "mark": mark, "pick": 0, "listed_right": [right], "miss": None, "error": None,
-                "decided": [{"list": "stock", "right": right, "alike": False, "differs": False, "fresh": False, "another": False,
+                "decided": [{"list": "stock", "right": right, "alike": False, "differs": False, "fresh": False, "another": False, "apart": False, "as_asked": [],
                              "mark": mark, "kind": "answered", "facts": {"mass": mass}}]}
 
     held = {"a": record("a", "likely_correct"), "b": record("b", "likely_wrong")}
@@ -748,7 +771,7 @@ def test_a_set_the_mark_formula_is_not_fitted_on_owes_no_refit() -> None:
 
     def record(key, level, right=True):
         return {"id": key, "level": level, "mark": 0.9, "pick": 0, "listed_right": [right], "miss": None, "error": None,
-                "decided": [{"list": "stock", "right": right, "alike": False, "differs": False, "fresh": False, "another": False,
+                "decided": [{"list": "stock", "right": right, "alike": False, "differs": False, "fresh": False, "another": False, "apart": False, "as_asked": [],
                              "mark": 0.9, "kind": "answered", "facts": {"mass": 2.0}}]}
 
     held = {"a": record("a", "likely_correct"), "b": record("b", "likely_wrong")}
@@ -767,8 +790,11 @@ def test_a_set_the_mark_formula_is_not_fitted_on_owes_no_refit() -> None:
     assert fitted == {"messy": None, "wtq": dev.decisions_hash(added)}, fitted
     assert dev.refit_owed("messy", added, held, fitted), "a set the formula names with no hash owes its refit"
     assert dev.refit_owed("wtq", added, held, fitted) is None
-    in_place = dev.fitted_on()     # the formula in place names the sets it was fitted on, every one a set of the replay
-    assert in_place and set(in_place) <= set(dev.SETS), in_place
+    # the formula in place names the sets it was fitted on, each a set of the replay or one read to find faults: a keep
+    # is asked only of the replay's, so a find set owes none
+    from regress.run_public import FIND
+    in_place = dev.fitted_on()
+    assert set(in_place) & set(dev.SETS) and set(in_place) <= {*dev.SETS, *FIND} and not set(FIND) & set(dev.SETS), in_place
 
 
 TESTS = [
@@ -793,6 +819,7 @@ TESTS = [
     test_a_retry_is_counted_owed_and_offered_apart,
     test_a_replay_refuses_a_sqlite_that_sums_otherwise_than_production,
     test_a_databench_list_cell_is_written_from_its_plain_values,
+    test_a_databench_missing_date_is_a_blank_cell,
 ]
 
 

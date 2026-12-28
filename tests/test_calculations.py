@@ -268,8 +268,8 @@ def test_an_empty_total_says_which_calculation_could_not_be_made():
     """The Community launch test (2026-10-08): with no exchange rate for the day, converting the France orders to
     US dollars dropped every row, and the reply was "No rows in your data match this question" though the rows
     matched. The unmet conversion is the reason the total is empty, so it is the reply (KnowledgeQuery.serve,
-    calculation_clarify). Contrast: an empty total with every calculation made says no rows matched
-    (engine/knowledge_query.py empty_answer), at once, in the engine's own words."""
+    calculation_clarify). Contrast: an empty total with every calculation made is served as the answer it is, whose
+    reply says that nothing is so or that it is not recorded (engine/answer_presentation.py terminal_reply)."""
     question = "total amount in France in US dollars"
     computation = {"verified": True, "branches": [{"outputs": [{"numeric": True, "aggregate_functions": ["SUM"]}]}]}
     gap = {"specification": "currency", "target": "USD", "status": "unmet", "realization": None,
@@ -286,8 +286,8 @@ def test_an_empty_total_says_which_calculation_could_not_be_made():
         "sql": 'SELECT SUM("orders"."amount") FROM "orders"',
         "result": {"columns": ["total_usd"], "rows": [[None]]}, "computation": computation,
         "calculations": [{**gap, "status": "satisfied"}]}, [ORDERS], question)
-    ok(matched_none.get("clarify") and matched_none["model"] == "engine - clarify (the query matched no rows)",
-       "an empty total with its calculations made says no rows matched")
+    ok(not matched_none.get("clarify") and matched_none["result"]["rows"] == [[None]],
+       "an empty total with its calculations made is served as the answer it is")
 
 
 def test_a_calculation_clarification_is_a_sentence_for_the_user():

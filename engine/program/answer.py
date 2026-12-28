@@ -1,18 +1,25 @@
 """A question over a workbook, answered or asked back: the program path with the Decisions API in its two places.
 
-  prepare   the workbook compiled (engine/sheet), its text dates typed by the API and the workbook compiled again with
-            them (engine/program/dates.py), the decoder warmed and each table's targets listed for the stock reading: once
-            per workbook content (engine/prepared.py prepared_workbook keeps it), so it holds nothing of one request. A
+  prepare   the workbook compiled (engine/sheet), what its cells do not show by themselves asked of the API in calls beside
+            one another (its text dates, engine/program/dates.py; the units, times, groups, lists, names, totals and
+            headings of closed.py's loading calls), the tabs their answers touch compiled again with them, the decoder warmed
+            and each table's targets listed for the stock reading: once per workbook content (engine/prepared.py
+            prepared_workbook keeps it), so it holds nothing of one request. The other ways a person reads each small table
+            are laid out where a question first reads them, and kept with it (ArrangedWays). A
             served request's links add the columns they reach (engine/program/connected.py), and the workbook so
             connected is prepared once per what it reaches (engine/prepared.py connected_workbook).
   convert   when the request's money columns can be read in other currencies, one closed question over the currencies:
             the one the question wants its answer in, if any, adds those columns converted.
-  answer    on the request's tables (store.py, on the request's database): the stock reading (stock.py) -> the reading
+  answer    how the question's own numbers are read (closed.digits_record) and the day it says it is asked on
+            (closed.asked_on_record), before all else; then over the sheet as it lies and, where that is not decided, over
+            its other layouts (_in_any_layout),
+            on the request's tables (store.py, on the request's database): the stock reading (stock.py) -> the reading
             record (closed.py) -> one decide call, and a second over the value sets when the value question has an answer; beside them the said call over the question's own words and the order call over
             the question alone (whether it takes the first or the last lines of a table), and the holds call when the reading
-            proposes that a column's cells hold some of the question's words (which of them the question keeps rows by);
-            after it the side call where it holds a day the question names both kept and left out (whether "since
-            December 14" keeps December 14) ->
+            proposes that a column's cells hold some of the question's words (which of them the question keeps rows by), and
+            the calls that each read one more thing for the late and the kinds lists (_answered); after it the side call
+            where it holds a day the question names both kept and left out (whether "since December 14" keeps December
+            14) ->
             the fused reading -> the typed k-best decoder, top DECODE_K,
             every program verified on the request's tables -> the candidate order of the engine's prior chooser -> the
             candidates that returned rows -> the choice record -> one decide call -> the per-answer decision
@@ -21,38 +28,49 @@
 
 No model writes SQL or a program here: the API returns probabilities over options the engine built, the decoder builds
 every program from the reading, and the verifier runs each one. Every external call goes through engine.llm.decide, and
-LLMUnavailable reaches the caller: a question is not answered from a reading the API did not make.
+LLMUnavailable reaches the caller: a question is not answered from a reading the API did not make. The calls that could
+only mark a finished answer again leave it where they fail (_heard).
 """
 from __future__ import annotations
 
 import contextvars
 import json
+import math
+import threading
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
+from functools import cached_property, partial
 
-from engine.llm import Decision, decide
+from engine.llm import Decision, LLMUnavailable, decide
 from engine.named.chooser import PRIOR, score_candidates
 from engine.named.names import NONE
 from engine.named.units import Target
-from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
-from engine.program.closed import (ANSWERED, ERRED, WARNED, AnswerChoice, AskedOn, asked_on, asked_on_record, answer_key, choice_record, choose_answer, convert_choice, convert_record, group_records, group_values,
-                                   fused_reading, holds_record, kinds_record, order_record, reading_record, said_record, scale_record, table_scales, tie_record, weekday_record, part_record, compared_record, COMPARED,
-                                   side_record, sided_fields, value_set_question, without_other_years)
+from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog, as_stored
+from engine.program.closed import WORDED, column_asked, digits_record, thousands_meant, years_meant
+from engine.program.closed import (ANSWERED, ERRED, KINDS_CLOCK, WARNED, AnswerChoice, AskedOn, asked_on, asked_on_record, answer_key, asked_rows, choice_record, clock_fields, clock_record, choose_answer, convert_choice, convert_record, cells_record, cells_way, figures_fields, figures_record, group_line_records, group_records, group_values, items_way, listing_marks, listing_records, number_marks, number_records, own_lines, peer_records, peers_read,
+                                   side_record, sided_fields, fused_reading, absence_record, amount_record, held_record, held_sheet, holds_record, unheld, kinds_record, lists_record, marked_beside, marked_fields, marks_record, names_read, names_record, none_record, note_line, note_record, says_note, stated_record, none_texts, order_record, reading_record, said_record, scale_record, suffix_powers, suffix_records, table_scales, column_units, unit_record, time_records, times_said, tie_record, weekday_record, part_record, compared_record, COMPARED,
+                                   left_record, left_text_record, left_texts, leftover_record, limited_record, added_record, meant_record, worked_record, formula_record, each_column, several_record, heading_record, headings_read, lines_of_the_list, lines_that_add_up, says_denied, settled_as_asked, settled_by_table, signed_record, sorted_record, tables_record, tied_record, together_record, twins_record, whole_record, yes_record, yes_said, line_step_read, lines_record, written_record, value_set_question, without_other_years)
 from engine.program.dates import typed_dates
-from engine.program.decoder import Decoded, Decoder
-from engine.program.execute import arranged
-from engine.program.index import stated_probability
-from engine.program.language import Program, coordinates
-from engine.program.names import SLOT_LINE
+from engine.program.decoder import NOTHING_MOST, Decoded, Decoder
+from engine.program.index import index_of, stated_probability, words_of
+from engine.program.execute import run
+from engine.program.language import Check, Groups, Program, Stated, columns_of, coordinates, is_sound, other_ways, turned
+from engine.program.mark import EDGE, mark_formula
+from engine.program.naming import with_names, with_times
+from engine.program.units import holds_two_units, in_full
+from engine.program.names import ANSWER_TYPES, NE, NO, OVER, SLOT_ANSWER_TYPE, SLOT_CALC_OP, SLOT_LINE, SLOT_QUANTIFIER, SLOT_SORTED, SLOT_STAMP, STAMP_TIME, VERSUS, coordinate, slot_of
 from engine.program.output import in_header_words, read_as
-from engine.program.scoring import DEFAULT_WEIGHTS, read_names
+from engine.program.scoring import DEFAULT_WEIGHTS, compares, read_names
+from engine.program.semantics import fold
 from engine.program.stock import question_phrases, stock_reader, workbook_targets
 from engine.program.store import RequestTables
-from engine.program.verifier import verify, verify_one
+from engine.program.verifier import takes_lines_for_cells, takes_one_of_several, verify, verify_one
 from engine.program.words import restated, without_day
 from engine.request_timing import count, span
-from engine.sheet import compile_workbook
-from engine.sheet.names import TAB_NAME
+from engine.sheet import TimesRead, compile_tab, compile_workbook
+from engine.sheet.arranged import ASKED_WAYS, BY_CELL, BY_CHANGE, BY_ITEM, BY_PAIR, LIST_WAYS, ORDER, Arranged, formats_of, tables_shown
+from engine.sheet.names import TAB_NAME, V_TEXT
 from engine.sheet.payload import WorkbookPayload
 
 DECODE_K = 50              # programs the decoder lists and the verifier runs
@@ -66,17 +84,49 @@ class Prepared:
     typed (cell text -> ISO day or month) and, for a workbook a request's links connect (engine/program/connected.py),
     the column pairs its keys link. Nothing in it belongs to one request: the request's tables are built on the
     request's database (RequestTables). scales: each table's power of ten, the unit of magnitude it writes its figures
-    in (closed.table_scales; 0 written in full), which a number the question states under a magnitude is read in.
+    in (closed.table_scales; 0 written in full), which a number the question states under a magnitude is read in; units:
+    {table id: {a number column's folded header: its own power of ten}} of the tables whose columns differ (closed.column_units).
     groups: {tab: {sheet column: {value: probability}}} of the key columns' values that stand for several of the others,
     each with the group question's probability (closed.group_values), whose lines the catalog holds as printed
-    subtotals beside the lines they stand for; an answer leaving them out carries that probability."""
+    subtotals beside the lines they stand for; an answer leaving them out carries that probability. nones: {a column's
+    folded header: its folded texts that say a line has none of what the column names} (closed.none_texts); leftovers:
+    {it: its folded texts of lines for what is left over beside the things it names} (closed.left_texts)."""
     catalog: Catalog
     decoder: Decoder
     targets: dict[str, tuple[list[Target], list[tuple[str, ...]]]]
     typed: dict[str, str] = field(default_factory=dict)
     linked: frozenset[tuple[str, str]] = frozenset()
     scales: dict[str, int] = field(default_factory=dict)
+    units: dict[str, dict[str, int]] = field(default_factory=dict)
     groups: dict[str, dict[int, dict[str, float]]] = field(default_factory=dict)
+    nones: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    leftovers: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    named: dict[str, int] = field(default_factory=dict)      # {table id: the position of the column that names its lines} (names_of)
+    # the workbook's small tables laid out other ways, a preparation a way (ArrangedWays), each made where a question first
+    # reads it (_in_any_layout); the tables of those it reads are then held in ``catalog`` by their ids
+    arranged: Mapping[str, "Prepared"] = field(default_factory=dict)
+    way: str = ""        # the way these tables are laid out anew (one of ``arranged``); none for a workbook as it lies
+
+    @cached_property
+    def powers(self) -> frozenset[int]:
+        """The powers of ten the workbook's figures are written in, a table's or one of its columns'."""
+        return frozenset({*self.scales.values(), *(power for held in self.units.values() for power in held.values())})
+
+    @cached_property
+    def holds(self) -> list[dict]:
+        """What the holding call is shown of the workbook (closed.held_sheet): the same for every question, built with
+        the first. Tables laid out anew are asked nothing of what they hold."""
+        return held_sheet(self.catalog)
+
+
+@dataclass(frozen=True)
+class Instead:
+    """The answer another list of the same reading chose instead of the one served, at its own mark (_instead_of)."""
+    mark: float
+    program: Program
+    read_as: str
+    rows: tuple[tuple, ...]
+    answer: str
 
 
 @dataclass(frozen=True)
@@ -93,8 +143,11 @@ class Answer:
     answer's first listing (None when nothing ran) and runner_up the next answer's; probabilities is the choice's answer
     (None when nothing ran); tokens are the input tokens the calls billed. The listed_* fields, pick and probabilities
     are of the list the answer was chosen from, which ``listing`` names (STOCK, LATE or KINDS); ``decided`` holds every
-    list the choice was asked on, the stock list first, each with its decision (Decided). The pick stands on its list
-    as it is served, without a printed line the question does not ask for (_as_asked)."""
+    list the choice was asked on of the sheet as it lies, the stock list first, each with its decision (Decided),
+    whichever layout's answer is served: the mark's formula is fitted on them (training/marks/fit.py), and which other
+    layouts are read hangs on the marks it gives (_in_any_layout), so with a served layout's in their place the formula
+    chose what it was fitted on, and of one dev question each of two fits undid the other (FD-0266, 2026-12-28). The pick
+    stands on its list as it is served, without a printed line the question does not ask for (_as_asked)."""
     kind: str
     program: Program | None
     rows: tuple[tuple, ...]
@@ -114,9 +167,17 @@ class Answer:
     mark: float | None = None
     listing: str = STOCK
     decided: tuple["Decided", ...] = ()
+    steps: bool = False                                  # the question asks how a figure moves from one line to the next (closed.line_step_read)
+    items: str | None = None                             # the way its tables are laid out by the items their cells list that the question is about (closed.items_way)
+    instead: tuple[Instead, ...] = ()                    # the other answers its lists chose, the likeliest first (_likeliest)
+    unheld: str = ""                                     # what the sheet seems not to hold, where that alone warns: "thing", "whose" or "when" (_as_held)
+    column: str = ""                                     # the column whose values its reading holds the question to ask for (closed.column_asked)
+    thing: str = ""                                      # the type of thing the question asks for, as its reading has it
+                                                         # (names.ANSWER_TYPES: "percent", "code"); "" where it has none
 
     def asked(self, name: str) -> "Decided | None":
-        """The list ``name`` (STOCK, LATE or KINDS) as the choice was asked on it, or None where it was not."""
+        """The list ``name`` (STOCK, LATE or KINDS) of the sheet as it lies, as the choice was asked on it, or None where it
+        was not."""
         return next((held for held in self.decided if held.listing == name), None)
 
     # What a later list held, read from ``decided``: the answer is that list's; the choice was asked on it too; its
@@ -140,7 +201,9 @@ class Decided:
     lines: its candidates in the choice's order, each one's rows as run, its answer's identity and its read-as line;
     probabilities: the choice's answer over them (None where nothing ran). How its pick stands beside the lists built
     before it, which decides whether it is the one served (serving): differs, another program than the stock list's
-    pick; fresh, a program no list built before it holds; another, another answer than the stock list's pick gives."""
+    pick; fresh, a program no list built before it holds; another, another answer than the stock list's pick gives; apart,
+    another answer than the late list's pick gives; as_asked, the earlier lists whose pick it gives in the unit or the
+    order the question asks for."""
     listing: str
     choice: AnswerChoice
     programs: tuple[Program, ...]
@@ -151,72 +214,346 @@ class Decided:
     differs: bool = False
     fresh: bool = False
     another: bool = False
+    apart: bool = False
+    as_asked: tuple[str, ...] = ()
 
 
 def prepare(workbook: WorkbookPayload) -> Prepared:
-    """A workbook ready for questions. Raises LLMUnavailable when the date-typing, the scale or a group call fails. The
-    scale call reads the tables' titles and headers and the group calls each a key column's values (by its tab and
-    sheet column), which typing dates does not move, so they run beside the date typing. Once dates are typed and the
-    values that stand for several of their column's others are read, only the tabs holding a typed text or such a
-    column are compiled again (compile_workbook's before), once, and a tab compiled again for its groups alone keeps
-    the line roles its first compile read (compile_workbook's roles)."""
+    """A workbook ready for questions. Raises LLMUnavailable when the date typing or a call beside it fails. Typing dates
+    moves nothing those calls read, so they run beside it, each a function of its own that says what it asks: the names
+    the lines go by (names_of), the units of the figures (scales_of), the texts that say there is none and those for what
+    is left over (nones_of, leftovers_of), the values that stand for several others (groups_of), the cells that list
+    several things (listings_of), the letters after numbers (suffixes_of), the headings that hold one sort of thing
+    (peers_of), the times (times_of), and the lines that may be totals or headings (lines_of). A sheet that holds nothing
+    of the kind asks nothing. Once all have answered, only the tabs of which something was read that the compile takes
+    are compiled again (compile_workbook's before), once, and a tab compiled again for its columns alone keeps the line
+    roles its first compile read (compile_workbook's roles). The other ways its tables are laid out are made where a
+    question reads them (ArrangedWays), but that by the cells of columns that hold one sort of thing each, whose headings
+    and cells a call of every question shows (closed.cells_record): it is made here."""
     roles: dict[int, dict] = {}
+    asked: dict[str, dict] = {}     # the group calls' answers by request body
     with span("program_compile"):
         model = compile_workbook(workbook, roles=roles)
         catalog = Catalog.from_model(model)
-    with ThreadPoolExecutor(max_workers=2) as beside:
+    with ThreadPoolExecutor(max_workers=8) as beside:
+        whose = beside.submit(contextvars.copy_context().run, names_of, catalog)
         scaled = beside.submit(contextvars.copy_context().run, scales_of, catalog)
-        grouped = beside.submit(contextvars.copy_context().run, groups_of, catalog)
+        unnamed = beside.submit(contextvars.copy_context().run, nones_of, catalog)
+        left_over = beside.submit(contextvars.copy_context().run, leftovers_of, catalog)
+        grouped = beside.submit(contextvars.copy_context().run, groups_of, catalog, asked)
+        listed = beside.submit(contextvars.copy_context().run, listings_of, catalog)
+        suffixed = beside.submit(contextvars.copy_context().run, suffixes_of, catalog)
+        headed = beside.submit(contextvars.copy_context().run, peers_of, model)
+        timed = beside.submit(contextvars.copy_context().run, times_of, catalog)
+        doubtful = beside.submit(contextvars.copy_context().run, lines_of, workbook, model)
         with span("decisions_dates"):
             typed = typed_dates(catalog)
-        scales, groups = scaled.result(), grouped.result()
-    if typed or groups:
+        (scales, units), groups, lists, suffixes, nones, leftovers, peers, times = (scaled.result(), grouped.result(), listed.result(), suffixed.result(), unnamed.result(),
+                                                                    left_over.result(), headed.result(), timed.result())
+        people, named = whose.result()
+        kept, summed, headings = doubtful.result()
+    if typed or groups or lists or suffixes or people or times or kept or summed or headings:
         # its own span, apart from the first compile's: the [timing] line tells the first compile from the one again,
-        # and counts the tabs compiled again and what made them (the texts typed as dates, the key columns grouped). The
-        # first catalog is read no more and the first model is given up to the compile again (compile_workbook's
-        # release), so a tab's first model goes before its second is built.
+        # and counts the tabs compiled again and what made them (the texts typed as dates, the key columns grouped, the
+        # columns read as lists, those whose numbers have letters after them, those of times). The first catalog is read
+        # no more and the first model is given up to the compile again (compile_workbook's release), so a tab's first
+        # model goes before its second is built.
         catalog = None
         with span("program_compile_again"):
-            again = compile_workbook(workbook, typed, before=model, groups=groups, roles=roles, release=True)
+            again = compile_workbook(workbook, typed, before=model, groups=groups, roles=roles, release=True, lists=lists, suffixes=suffixes, people=people, times=times, kept=kept, headings=headings, summed=summed)
             catalog = Catalog.from_model(again)
         count("program_compile_again_tabs", sum(1 for first in model.tabs if first is None))
         count("dates_typed", len(typed))
         count("group_columns", sum(len(columns) for columns in groups.values()))
-    return prepare_catalog(catalog, typed, scales=scales, groups=groups)
+        count("listing_columns", sum(len(columns) for columns in lists.values()))
+        count("suffix_columns", sum(len(columns) for columns in suffixes.values()))
+        count("full_names", sum(len(pairs) for pairs in people.values()))
+        count("time_columns", sum(len(columns) for columns in times.values()))
+        count("kept_line_tabs", len(kept))
+        count("summed_line_tabs", len(summed))
+        count("heading_tabs", len(headings))
+        model = again
+    ways = ArrangedWays(workbook, model, catalog, typed, scales, asked, nones, leftovers, peers, units)
+    if peers:
+        ways.get(BY_CELL)
+    return prepare_catalog(catalog, typed, scales=scales, groups=groups, nones=nones, leftovers=leftovers, lines_named=named, units=units, arranged=ways)
 
 
-def scales_of(catalog: Catalog) -> dict[str, int]:
-    """Each data table's unit of magnitude (closed.scale_record): one Decisions call, none when no table holds a
-    number column. Raises LLMUnavailable."""
+class ArrangedWays(Mapping):
+    """{way: a preparation of the workbook's tables laid out that way (engine/sheet/arranged.py)}, in the order they are
+    weighed in; a way no table takes is absent. Each is laid out, compiled and prepared when a question first reads it,
+    and kept with the workbook for every later one, whichever request asks: most questions read none, the sheet's own
+    layout deciding them, and none but one about the items its cells list reads those of the items. Made with the loading, the
+    pairs of accounts that 1,039 users' cells list took 26 of its 41 seconds (DataBench 063_Influencers, 2026-12-27).
+    A workbook is read by several questions at once, so one is made at a time (``_lock``); stored, it holds the ways
+    made so far and what the others are made from.
+
+    ``peers``: the columns that hold one sort of thing each (peers_of), laid out by their cells. A
+    column of a sheet so laid out is asked which of its values stand for several of the others as any sheet's is
+    (groups_of; ``asked``: the answers held already): the provinces' headings hold "All provinces" too, and stand in a column
+    only there. Its figures are in the unit of the table it lays out, or of its column of that name (``units``), and what
+    says there is none in one of the columns laid out by their cells (``nones``) says so in the column of the cells
+    (CatalogTable.gaps). ``catalog``: the workbook's own, whose tables' ids ``scales`` and ``units`` are by. Reading a way
+    raises LLMUnavailable where its groups call fails; the next question that reads it asks again."""
+
+    def __init__(self, workbook: WorkbookPayload, model, catalog: Catalog, typed: dict[str, str], scales: dict[str, int], asked: dict[str, dict],
+                 nones: dict[str, tuple[str, ...]], leftovers: dict[str, tuple[str, ...]], peers: dict[tuple[str, int], frozenset[int]], units: dict[str, dict[str, int]]):
+        self._shown, self._formats, self._name = tables_shown(model), formats_of(workbook), workbook.name
+        self._typed, self._scales, self._asked, self._nones, self._leftovers, self._peers, self._units = typed, scales, asked, nones, leftovers, peers, units
+        self._ids = {(table.table.tab, table.table.index): table.id for table in catalog.tables if table.kind == KIND_TABLE}
+        self._made: dict[str, Prepared] = {}
+        self._lock = threading.Lock()
+
+    def __getstate__(self) -> dict:
+        return {name: value for name, value in as_stored(self.__dict__).items() if name not in ("_lock", "_sheets")}
+
+    def __setstate__(self, state: dict) -> None:
+        self.__dict__.update(state)
+        self._lock = threading.Lock()
+
+    @cached_property
+    def _sheets(self) -> Arranged:
+        """The tables laid out anew and compiled, before they are prepared."""
+        apart = frozenset(place for place, table_id in self._ids.items() if len(set(self._units.get(table_id, {}).values())) > 1)
+        return Arranged(self._shown, self._formats, lambda payload, **known: compile_workbook(payload, self._typed, **known), self._peers, apart, self._name)
+
+    def __contains__(self, way: object) -> bool:
+        with self._lock:
+            return way in self._made or way in self._sheets
+
+    def __iter__(self) -> Iterator[str]:
+        return (way for way in ORDER if way in self)
+
+    def __len__(self) -> int:
+        return sum(1 for _way in self)
+
+    def __getitem__(self, way: str) -> Prepared:
+        with self._lock:
+            if way not in self._made:
+                with span("program_arranged"):
+                    self._made[way] = self._prepared(way)
+            return self._made[way]
+
+    def get(self, way: str, default=None):
+        return self[way] if way in self else default
+
+    def _prepared(self, way: str) -> Prepared:
+        _laid, read, of = self._sheets[way]
+        before = self._sheets.sheets_before(way)
+        catalog = Catalog.from_model(read, before, of)
+        groups = groups_of(catalog, self._asked)
+        if groups:
+            catalog = Catalog.from_model(self._sheets.grouped(way, groups), before, of)
+        unsaid = tuple(sorted({text for table in self._shown for column in table.columns if column.col in self._peers.get((table.tab, table.index), ())
+                               for text in self._nones.get(fold(column.name), ())}))
+        cells = {fold(table.columns[table.cell_column].name): unsaid for table in catalog.tables if unsaid and table.cell_column is not None}
+        of_table = {table.id: self._ids[(table.layout.tab, table.layout.index)] for table in catalog.tables}
+        return replace(prepare_catalog(catalog, self._typed, scales={at: self._scales.get(held, 0) for at, held in of_table.items()}, groups=groups, nones={**self._nones, **cells},
+                                       leftovers=self._leftovers, units={at: self._units[held] for at, held in of_table.items() if held in self._units}), way=way)
+
+
+def scales_of(catalog: Catalog) -> tuple[dict[str, int], dict[str, dict[str, int]]]:
+    """Each data table's unit of magnitude (closed.scale_record), and each number column's own where a table's columns
+    differ (closed.unit_record): one Decisions call, none when no table holds a number column, and one more where some
+    table's columns differ. Raises LLMUnavailable."""
     state, questions, keys = scale_record(catalog)
     if not questions:
-        return {}
+        return {}, {}
     with span("decisions_scales"):
-        return table_scales(decide(state, questions).fields, keys)
+        fields = decide(state, questions).fields
+        figures, apart, asked = unit_record(catalog, fields, keys)
+        return table_scales(fields, keys), column_units(decide(figures, apart).fields, asked) if apart else {}
+
+
+def nones_of(catalog: Catalog) -> dict[str, tuple[str, ...]]:
+    """The texts of each text column that say a line has none of what the column names, by the column's folded header
+    (closed.none_record): one Decisions call, none where no column holds a text to ask of. Raises LLMUnavailable."""
+    state, questions, keys = none_record(catalog)
+    if not questions:
+        return {}
+    with span("decisions_nones"):
+        return none_texts(decide(state, questions).fields, keys)
+
+
+def leftovers_of(catalog: Catalog) -> dict[str, tuple[str, ...]]:
+    """The texts of each text column that are of a line for what is left over beside the things it names, by the column's
+    folded header: one Decisions call of every column (closed.left_record) and one of each text it finds
+    (closed.left_text_record), none where there is nothing to ask of. Raises LLMUnavailable."""
+    state, questions, keys = left_record(catalog)
+    if not questions:
+        return {}
+    with span("decisions_leftovers"):
+        state, questions, texts = left_text_record(catalog, decide(state, questions).fields, keys)
+        return left_texts(decide(state, questions).fields, texts) if questions else {}
+
+
+TIED_ROUNDS = 3     # a line kept may leave another that now adds up the lines beside it: asked of again, at most so often
+
+
+def lines_of(workbook: WorkbookPayload, model) -> tuple[dict, dict, dict]:
+    """What the lines of a workbook's tabs are where their figures and places leave it open: (kept_of's two, headings_of's of the
+    tabs as those leave them). "Melon", 100 under apples, pears and plums that cost 100 together, was held for their total
+    when the labels were asked of, and "Dairy" after it for no label at all: what the fruit cost was 500, the whole list's
+    (a made-up list, 2026-12-26). Raises LLMUnavailable."""
+    kept, summed, tabs = kept_of(workbook, model)
+    headings, entries = headings_of(tabs)
+    return {tab: kept.get(tab, frozenset()) | entries.get(tab, frozenset()) for tab in {**kept, **entries}}, summed, headings
+
+
+def kept_of(workbook: WorkbookPayload, model) -> tuple[dict[str, frozenset[tuple[int, int]]], dict[str, dict[tuple[int, int], tuple[int, int]]], list]:
+    """({tab: the places of the cells of its lines that are one more thing of their list, though a figure of theirs or a few
+    add up the lines beside it}, {tab: those of its lines that stand for the few lines beside them, though the sheet lists
+    them among those}, the tabs so read) (closed.tied_record): one Decisions call where the workbook holds a line so doubtful, none else. A tab
+    with a line so read is compiled again and its other such lines are asked of, those seen aside: "Rent" kept, the four
+    bills may add up to a fifth, and the totals of two teams known, the line under them is the whole list's. Raises
+    LLMUnavailable."""
+    kept: dict[str, set[tuple[int, int]]] = {}
+    summed: dict[str, dict[tuple[int, int], tuple[int, int]]] = {}
+    seen: set[tuple[str, tuple[int, int]]] = set()
+    read = dict(enumerate(model.tabs))
+    tabs = read
+    for _round in range(TIED_ROUNDS):
+        state, questions, keys = tied_record([table for tab in tabs.values() for table in tab.tables], seen)
+        if not questions:
+            break
+        with span("decisions_tied"):
+            fields = decide(state, questions).fields
+        seen.update((tab, place) for tab, place, *_ in keys.values())
+        found, adding = lines_of_the_list(fields, keys), lines_that_add_up(fields, keys)
+        for tab, cells in found.items():
+            kept.setdefault(tab, set()).update(cells)
+        for tab, held in adding.items():
+            summed.setdefault(tab, {}).update(held)
+        tabs = {at: compile_tab(workbook.tabs[at], kept=kept.get(tab.name, ()), summed=summed.get(tab.name)) for at, tab in tabs.items() if tab.name in found or tab.name in adding}
+        read = {**read, **tabs}
+    return {tab: frozenset(cells) for tab, cells in kept.items()}, summed, list(read.values())
+
+
+def headings_of(tabs: list) -> tuple[dict[str, frozenset[tuple[int, int]]], dict[str, frozenset[tuple[int, int]]]]:
+    """({tab: the places of its lone labels that head the lines under them}, {tab: those of the texts right under a list that are
+    one more line of it}) (closed.heading_record): one Decisions call where a tab holds a label alone on its line over
+    figures, which nothing else sets apart, or right under its list; none where no tab does. Raises LLMUnavailable."""
+    state, questions, keys = heading_record(tabs)
+    if not questions:
+        return {}, {}
+    with span("decisions_headings"):
+        return headings_read(decide(state, questions).fields, keys)
 
 
 GROUP_CALLS = 4     # group calls sent at a time
 
 
-def groups_of(catalog: Catalog) -> dict[str, dict[int, dict[str, float]]]:
+def groups_of(catalog: Catalog, asked: dict[str, dict]) -> dict[str, dict[int, dict[str, float]]]:
     """{tab: {sheet column: {value that stands for several of the column's others: its probability}}} (closed.group_records,
     group_values): one Decisions call per column asked, GROUP_CALLS at a time; a column none of whose values does is
-    left out, and a workbook with no such column asks nothing. Raises LLMUnavailable."""
-    records = group_records(catalog)
-    if not records:
-        return {}
-    # one header and one value list make one request body: asked once, applied to each column (a district column on
-    # six year tabs: one call, not six)
-    bodies = {json.dumps([state, questions], sort_keys=True): (state, questions) for state, questions, _tab, _col, _keys in records}
-    with span("decisions_groups"), ThreadPoolExecutor(max_workers=min(GROUP_CALLS, len(bodies))) as pool:
-        calls = {body: pool.submit(contextvars.copy_context().run, decide, *asked) for body, asked in bodies.items()}
-        answers = {body: call.result() for body, call in calls.items()}
-    count("decisions_group_calls", len(bodies))
+    left out, and a workbook with no such column asks nothing. Where a value does, a line that holds it is asked of too,
+    one call per table: a value naming several on a line of the table's own is left out (closed.group_line_records).
+    asked: the answers held already, by request body, which takes the new ones: a sheet laid out anew holds the columns
+    of the sheet it is of. Raises LLMUnavailable."""
+    def fields_of(records: list[tuple]) -> list[Mapping[str, Mapping[str, float]]]:
+        """Each record's answer, one header and one value list making one request body: asked once, applied to each
+        column (a district column on six year tabs: one call, not six)."""
+        bodies = [json.dumps([state, questions], sort_keys=True) for state, questions, *_ in records]
+        new = {body: record[:2] for body, record in zip(bodies, records) if body not in asked}
+        if new:
+            with span("decisions_groups"), ThreadPoolExecutor(max_workers=min(GROUP_CALLS, len(new))) as pool:
+                calls = {body: pool.submit(contextvars.copy_context().run, decide, *record) for body, record in new.items()}
+                asked.update((body, call.result().fields) for body, call in calls.items())
+            count("decisions_group_calls", len(new))
+        return [asked[body] for body in bodies]
+
     out: dict[str, dict[int, dict[str, float]]] = {}
-    for state, questions, tab, col, keys in records:
-        values = group_values(answers[json.dumps([state, questions], sort_keys=True)].fields, keys)
+    standing: dict[tuple[str, int], list[tuple[str, ...]]] = {}
+    records = group_records(catalog)
+    for (_state, _questions, tab, col, keys), fields in zip(records, fields_of(records)):
+        values = group_values(fields, keys)
         if values:
-            out.setdefault(tab, {})[col] = values
+            out.setdefault(tab, {}).setdefault(col, {}).update(values)
+            standing.setdefault((tab, col), []).extend(held for held in keys.values() if held and held[0] in values)
+    # a value that stands for several others on a line that is one of the table's own marks no summary
+    records = group_line_records(catalog, standing)
+    own: dict[str, set[tuple[int, str]]] = {}
+    summed: dict[str, set[tuple[int, str]]] = {}
+    for (_state, _questions, tab, keys), fields in zip(records, fields_of(records)):
+        lines = own_lines(fields, keys)
+        own.setdefault(tab, set()).update(lines)
+        summed.setdefault(tab, set()).update({(col, value) for col, held in keys.values() for value in held} - lines)
+    for tab, lines in own.items():
+        for col, value in lines - summed[tab]:
+            out[tab][col].pop(value, None)
+    return {tab: kept for tab, columns in out.items() if (kept := {col: values for col, values in columns.items() if values})}
+
+
+def _columns_read(records: Sequence[tuple[dict, dict, Mapping]], name: str) -> list[tuple[Mapping, Mapping]]:
+    """What a loading's calls about its columns answer, each beside the columns its questions are of (``records``: (STATE,
+    questions, those columns)), GROUP_CALLS sent at a time; nothing where no column is in question."""
+    if not records:
+        return []
+    with span(f"decisions_{name}s"), ThreadPoolExecutor(max_workers=min(GROUP_CALLS, len(records))) as pool:
+        calls = [pool.submit(contextvars.copy_context().run, decide, state, questions) for state, questions, _keys in records]
+        answers = [call.result() for call in calls]
+    count(f"decisions_{name}_calls", len(records))
+    return [(answer_.fields, keys) for answer_, (_state, _questions, keys) in zip(answers, records)]
+
+
+def names_of(catalog: Catalog) -> tuple[dict[str, list[tuple[int, int]]], dict[str, int]]:
+    """({tab: the pairs of its sheet columns that hold a person's first and last name}, {table id: the position of the
+    column that names its lines}) (closed.names_record, names_read): one Decisions call, none where no column may hold a
+    part of a name and no other table may point at a line. Raises LLMUnavailable."""
+    state, questions, keys = names_record(catalog)
+    if not questions:
+        return {}, {}
+    with span("decisions_names"):
+        people, named = names_read(decide(state, questions).fields, keys)
+    tabs: dict[str, list[tuple[int, int]]] = {}
+    for table, pairs in people.items():
+        held = tabs.setdefault(catalog.table(table).tab, [])
+        held.extend(pair for pair in pairs if pair not in held)
+    return tabs, named
+
+
+def listings_of(catalog: Catalog) -> dict[str, dict[int, str]]:
+    """{tab: {sheet column: mark}} of the text columns whose cells list several things and do not show it themselves
+    (closed.listing_records, listing_marks), and what the columns of whole numbers with a mark between them write where it is
+    not what they are read as (number_records, number_marks); a workbook with no column in question asks nothing. Raises
+    LLMUnavailable."""
+    out: dict[str, dict[int, str]] = {}
+    lists, numbers = listing_records(catalog), number_records(catalog)
+    for at, (fields, keys) in enumerate(_columns_read([*lists, *numbers], "listing")):
+        for tab, col, mark in (listing_marks if at < len(lists) else number_marks)(fields, keys):
+            out.setdefault(tab, {})[col] = mark
+    return out
+
+
+def suffixes_of(catalog: Catalog) -> dict[str, dict[int, dict[str, int]]]:
+    """{tab: {sheet column: {letters: the power of ten they are, 0 for a unit}}} of the columns whose numbers have letters
+    after them that the cells do not explain ("€110.5M", "€565K": closed.suffix_records, suffix_powers); a workbook with
+    no such column asks nothing. Raises LLMUnavailable."""
+    out: dict[str, dict[int, dict[str, int]]] = {}
+    for fields, keys in _columns_read(suffix_records(catalog), "suffix"):
+        for tab, col, letters, power in suffix_powers(fields, keys):
+            out.setdefault(tab, {}).setdefault(col, {})[letters] = power
+    return out
+
+
+def peers_of(model) -> dict[tuple[str, int], frozenset[int]]:
+    """{(tab, a table's place in it): the sheet columns that hold one sort of thing each, under headings that say whose or
+    when it is} of the workbook's tables (closed.peer_records, peers_read); a workbook with no two columns of words in a
+    table asks nothing. Raises LLMUnavailable."""
+    out: dict[tuple[str, int], set[int]] = {}
+    for fields, keys in _columns_read(peer_records(tables_shown(model)), "peer"):
+        for tab, index, col in peers_read(fields, keys):
+            out.setdefault((tab, index), set()).add(col)
+    return {table: frozenset(columns) for table, columns in out.items()}
+
+
+def times_of(catalog: Catalog) -> dict[str, dict[int, TimesRead]]:
+    """{tab: {sheet column: what its times say, and the column they count from}} of the columns that write times whose
+    cells do not tell (closed.time_records, times_said); a workbook with none asks nothing. Raises LLMUnavailable."""
+    out: dict[str, dict[int, TimesRead]] = {}
+    for fields, tables in _columns_read(time_records(catalog), "time"):
+        for tab, columns in times_said(fields, tables).items():
+            out.setdefault(tab, {}).update(columns)
     return out
 
 
@@ -247,17 +584,36 @@ def family_columns(catalog: Catalog) -> frozenset[tuple[str, str]]:
 
 
 def prepare_catalog(catalog: Catalog, typed: dict[str, str] | None = None, linked: frozenset[tuple[str, str]] = frozenset(),
-                    scales: dict[str, int] | None = None, groups: dict[str, dict[int, dict[str, float]]] | None = None) -> Prepared:
+                    scales: dict[str, int] | None = None, groups: dict[str, dict[int, dict[str, float]]] | None = None,
+                    arranged: Mapping[str, Prepared] | None = None, nones: dict[str, tuple[str, ...]] | None = None,
+                    leftovers: dict[str, tuple[str, ...]] | None = None, lines_named: dict[str, int] | None = None,
+                    units: dict[str, dict[str, int]] | None = None) -> Prepared:
     """A compiled workbook's catalog ready for questions: the decoder warmed and each table's targets listed. typed: the
     text dates its compile read; linked: the column pairs its keys link (engine/program/connected.py), to which the
     pairs a family table shares with the tabs it merges are added (family_columns); scales: each table's unit of
-    magnitude (scales_of); groups: the values its compile set apart as standing for several of their column's others
-    (groups_of)."""
+    magnitude, and units each number column's own where they differ (scales_of); groups: the values its compile set apart as standing for several of their column's others
+    (groups_of); arranged: the ways its tables are laid out anew (ArrangedWays), the same of every request's form of it;
+    nones and leftovers: the texts that say there is none and those of what is left over, by their column's header
+    (nones_of, leftovers_of), told of every column so headed; lines_named: the column that names each table's lines (names_of)."""
+    for table in catalog.tables:
+        table.scale = (scales or {}).get(table.id, table.scale)
+        if own := (units or {}).get(table.id):
+            table.units = {position: own[fold(column.name)] for position, column in enumerate(table.columns) if fold(column.name) in own}
+        table.lines_named = (lines_named or {}).get(table.id, table.lines_named)
+        for texts, told in ((nones, table.none_texts), (leftovers, table.leftovers)):
+            for position, column in enumerate(table.columns) if texts and not told else ():
+                if column.kind == V_TEXT and (named := texts.get(fold(column.name))):
+                    held = set(table.folds[position])
+                    if there := tuple(sorted(text for text in named if text in held)):
+                        told[position] = there
+    for (table_id, position), (of, at) in catalog.identities.items() if any(table.scale or table.units for table in catalog.tables) else ():
+        if of in catalog.by_id and table_id in catalog.by_id and (table_id, position) != (of, at) and (power := catalog.table(of).scale_of(at)) != catalog.table(table_id).scale_of(position):
+            catalog.table(table_id).units[position] = power     # a column a key reaches stands in its own table's unit
     with span("program_prepare"):
         decoder = Decoder(catalog)
         decoder.warm()
         targets = workbook_targets(catalog)
-    return Prepared(catalog, decoder, targets, dict(typed or {}), linked | family_columns(catalog), dict(scales or {}), dict(groups or {}))
+    return Prepared(catalog, decoder, targets, dict(typed or {}), linked | family_columns(catalog), dict(scales or {}), dict(units or {}), dict(groups or {}), dict(nones or {}), dict(leftovers or {}), dict(lines_named or {}), {} if arranged is None else arranged)
 
 
 def convert_target(question: str, catalog: Catalog, targets: list[str], active_sheet: str | None = None) -> str | None:
@@ -287,21 +643,49 @@ class _Listing:
         return tuple(candidate.verified.scored.program for candidate in self.listed)
 
 
-def _listing(question: str, prepared: Prepared, tables: RequestTables, fused, in_view: str | None, decoded: Decoded, ran: dict) -> _Listing:
+def _says_nothing(candidate, decoder: Decoder) -> bool:
+    """Whether a candidate that ran says that nothing is so: no line, or no group, meets what it reads, or the cells it
+    shows or adds up are blank (execute.blank_cell_shown); or none of those that do lacks what an absence says it lacks
+    ("which customers have never ordered" where each has). One that failed says nothing at all."""
+    if candidate.verified.result is None:
+        return False
+    program = candidate.verified.scored.program
+    return bool(candidate.rows) or isinstance(program, Groups) and program.listing or getattr(program, "absent", None) is not None or decoder.reads_no_line(program)
+
+
+def _listing(question: str, prepared: Prepared, tables: RequestTables, fused, in_view: str | None, decoded: Decoded, ran: dict, late: bool = True) -> _Listing:
     """The list one reading builds of its decode: verified and scored. ran: each program's verification by its expected
-    answer type, shared by the lists of one question. A candidate's answer is its rows with their cells in the order
-    the answer gives them (execute.arranged), and candidates are one answer where those are the same rows: the top
-    group and the top group's figure run to the same rows and answer with them the other way round, so keyed by the
-    rows as run they were one answer and the choice's probabilities of the two added (0.50 for the year and 0.45 for
-    its count, served as decided: the review of 2026-12-25)."""
+    answer type, shared by the lists of one question. Of a sheet laid out by the items its cells list or by its cells,
+    where a line stands once for each, no read of one cell that takes the first of several: "who starred with Ann Lee in
+    Elm?" gave one of the two who did (2026-12-25); and by its cells, none that takes the sheet's lines for them
+    (verifier.takes_lines_for_cells). A candidate that says nothing is so (_says_nothing) stands on the late lists, the
+    NOTHING_MOST first of them; the stock list (``late`` False) holds those that returned something."""
     catalog = prepared.catalog
-    verified = verify(decoded.programs, tables, fused.expected, top=DECODE_K, ran=ran)
-    listed = tuple(candidate for candidate in score_candidates(verified, fused, catalog, PRIOR) if candidate.rows)
+    named, timed = {}, late and fused.reading.scores.get(coordinate(SLOT_STAMP, STAMP_TIME), 0.0) > 0
+    for scored in decoded.programs:     # a key with the name its own tab holds for it; two programs that then say one thing are one
+        program = in_full(with_names(scored.program, catalog), catalog)
+        program = with_times(program, catalog) if timed else program
+        if holds_two_units(program, catalog):
+            continue
+        named.setdefault(program, scored if program == scored.program else replace(scored, program=program))
+    verified = verify(tuple(named.values()), tables, fused.expected, top=DECODE_K, ran=ran)
+    listed, nothing = [], 0
+    for candidate in score_candidates(verified, fused, catalog, PRIOR):
+        program = candidate.verified.scored.program
+        if prepared.way in ASKED_WAYS and takes_one_of_several(program, catalog) or takes_lines_for_cells(program, catalog):
+            continue
+        if all(cell is None for row in candidate.rows for cell in row):
+            if not late or nothing == NOTHING_MOST or not _says_nothing(candidate, prepared.decoder):
+                continue
+            nothing += 1
+        listed.append(candidate)
+    listed = tuple(listed)
     lines = tuple(read_as(candidate.verified.scored.program, catalog) for candidate in listed)
-    answers = tuple(answer_key(arranged(candidate.verified.scored.program, candidate.rows)) for candidate in listed)
+    asked = [asked_rows(candidate.verified.scored.program, candidate.rows, catalog) for candidate in listed]
+    answers = tuple(map(answer_key, asked))
     state = questions = None
     if listed:
-        state, questions = choice_record(catalog, question, [(line, candidate.rows) for line, candidate in zip(lines, listed)], in_view,
+        state, questions = choice_record(catalog, question, list(zip(lines, asked)), in_view,
                                          [candidate.verified.scored.program for candidate in listed])
     return _Listing(listed, lines, answers, state, questions, decoded)
 
@@ -325,12 +709,12 @@ def _as_asked(chosen, prepared: Prepared, tables: RequestTables, record, fields)
     return plain if again is not None and again.rows == chosen.verified.result.rows else program
 
 
-def _asked_on(question: str, catalog: Catalog, reader) -> tuple[AskedOn | None, int]:
+def _asked_on(question: str, prepared: Prepared, reader) -> tuple[AskedOn | None, int]:
     """The day a question says it is asked on, with the periods it counts from that day (closed.asked_on), and the
     tokens of its call: one closed call before the reading, for a question that writes a day in digits alone. The
     question's phrases are read into vectors beside it, with the day and without, so the reading waits for one round
     and not for two. Raises LLMUnavailable."""
-    state, questions, mapping = asked_on_record(question, catalog)
+    state, questions, mapping = asked_on_record(question, prepared.catalog, _laid_out(prepared))
     if not questions:
         return None, 0
     phrases = sorted({phrase for said in (question, *(without_day(question, day) for day in mapping.values())) for phrase in question_phrases(said)})
@@ -342,14 +726,293 @@ def _asked_on(question: str, catalog: Catalog, reader) -> tuple[AskedOn | None, 
 
 
 def answer(question: str, prepared: Prepared, tables: RequestTables, active_sheet: str | None = None) -> Answer:
-    """One question over a prepared workbook, its programs run on tables (the request's, over prepared.catalog).
+    """One question over a prepared workbook: the answer its own layout gives (_answered), and where that is not decided,
+    the likeliest of what its tables laid out other ways give (Prepared.arranged) and what it gave itself (_likeliest),
+    each read as a workbook of its own on tables of its own, all at once. "In how many of the years did rifles kill more
+    than 400 people?" counts columns of a sheet whose lines are weapons: read as it lies it had no such count, and 1 was
+    served for 6; with each year a line it is a plain count. Of 371 questions over statistical tables asked of every
+    layout, 41 whose answer was wrong came right so and 5 of 49 warned right ones were lost (the generated sweep,
+    2026-12-25).
+
+    Whether the sheet holds what is asked at all is read beside, of the question and the sheet alone (_as_held). The day a
+    question says it is asked on is read before it, once for every layout (_asked_on).
+
+    A question about the steps from one line to the next ("did employment go up every single year?") is asked of the
+    tables laid out by change too, and no other question is: no program reads a line against the one before it, and the
+    sheet's own layout answered by whether every figure is above 0.
+
+    A question about the items the cells of a column list ("who has worked with Ann Lee?") is asked of the tables laid out
+    by them, and no other question is, the sheet's own layout decided or not: there a cell of several names is one value,
+    and "Ann Lee, Bo Day" was the answer at likely correct (2026-12-25)."""
+    question, spent = _in_points(question, prepared)
+    asked, asked_tokens = _asked_on(question, prepared, stock_reader())
+    spent += asked_tokens
+    state, questions = held_record(question, prepared.holds)
+    if not questions:
+        said = _in_any_layout(question, prepared, tables, active_sheet, asked)
+        return replace(said, tokens=said.tokens + spent) if spent else said
+    with ThreadPoolExecutor(max_workers=1) as aside:
+        held_call = aside.submit(contextvars.copy_context().run, decide, state, questions)
+        said = _in_any_layout(question, prepared, tables, active_sheet, asked)
+        held = _heard(held_call.result)
+    if held is None:
+        return replace(said, tokens=said.tokens + spent) if spent else said
+    return replace(said if _of_a_note(said.program, prepared.catalog) else _as_held(said, unheld(held.fields)), tokens=said.tokens + held.tokens + spent)
+
+
+def _in_points(question: str, prepared: Prepared) -> tuple[str, int]:
+    """The question with its numbers as the engine reads them (Catalog.in_points), and the tokens that took: a number with
+    one dot and three digits after it is asked about, before anything else is, where the sheets do not say how they write
+    theirs, and so is "the 80s" of a sheet that holds years (closed.digits_record). Left unanswered, its dot stands before
+    decimals, and the 80s are the figures 80 to 89."""
+    state, questions, written = digits_record(question, prepared.catalog, _laid_out(prepared))
+    if not questions:
+        return prepared.catalog.in_points(question), 0
+    with span("decisions_digits"):
+        said = _heard(lambda: decide(state, questions))
+    if said is None:
+        return prepared.catalog.in_points(question), 0
+    return prepared.catalog.in_points(years_meant(question, said.fields, written), thousands_meant(said.fields, written)), said.tokens
+
+
+def _laid_out(prepared: Prepared) -> Iterator[Catalog]:
+    """The catalog of each way the workbook's tables are laid out anew, made as it is reached: for what asks of them only
+    where the sheet as it lies does not say (closed.asked_on_record, digits_record)."""
+    return (way.catalog for name in ORDER if (way := _heard(partial(prepared.arranged.get, name))) is not None)
+
+
+def _heard(call: Callable):
+    """What a call says, or None where the API left it unanswered: of the calls asked beside or after an answer that
+    stands without them, the holding check's, another layout's and a yes or a no's, and those that follow another call
+    only where it reads a kind of question that needs them (which columns a limit is held in, which figures are asked
+    side by side, a figure's formula). A question whose own reading or choice the API did not make is not answered; one
+    it did is not lost to a call that could only have marked its answer again, or read one more form of it (the
+    reviews of 2026-12-25 and 26)."""
+    try:
+        return call()
+    except LLMUnavailable:
+        return None
+
+
+def _of_a_note(program: Program | None, catalog: Catalog) -> bool:
+    """Whether an answer gives what a title or a note says, or reads the notes a column's cells are signed with: the
+    holding call is shown a table's first titles alone, no note, and of a note column's cells the first words, so what it
+    finds missing the note may hold. "On what date was the replacement for" a senator who resigned "appointed?" is read
+    from the note "Appointed April 27, 2011, to fill vacancy due to resignation of" the one named, of whom it was shown
+    nothing, and the right answer was marked likely wrong for it (sa_12s0407, 2026-12-25)."""
+    return program is not None and (says_note(program, catalog) or any(catalog.table(column.table).holds_notes(column.position) for column in columns_of(program)))
+
+
+def _in_any_layout(question: str, prepared: Prepared, tables: RequestTables, active_sheet: str | None, asked: AskedOn | None) -> Answer:
+    """The sheet's own layout's answer, or where it is not decided the likeliest of every layout's (answer). Of a question
+    about the items its cells list, or about what stands under several of its headings, the likeliest of what the sheet's
+    own layout and the one by its items, or by its cells and by the items of those, decide, since the own one counts lines
+    by their items too; of who stands beside whom, which no program reads there, the laid out one's, undecided too where
+    the own answer is a cell that names the one asked about (_names_asked). A yes or a no the own layout settles is held
+    against the other's, not replaced by it ("did Ralph Bell ever share an investigation" was No at 0.99, and Yes, every
+    one of his lines has no other name on it, at 0.74), and a reading it lists and passes over for another is not brought
+    back: "which producers produced the majority of songs" chose the cell "I.N.F.O. & NOVA" over its two names
+    (2026-12-25). Of the sheet laid out by its cells the own layout lists no reading, and an answer alike there is
+    another question's: those who work every day are just the three names of the Wednesday."""
+    own = _answered(question, prepared, tables, active_sheet, asked)
+    decided = own.kind == ANSWERED
+    read = [way for way in ORDER if own.items == way or own.items == BY_CELL and way == BY_ITEM or not decided and way not in LIST_WAYS and (own.steps or not way.endswith(BY_CHANGE))]
+    ways = [laid for way in read if (laid := _heard(partial(prepared.arranged.get, way))) is not None and (way not in LIST_WAYS or own.items == way or any(table.first for table in laid.catalog.tables))]
+    if not ways:
+        return _likeliest(own, [])
+    for way in ways:
+        prepared.catalog.hold(way.catalog)
+    with span("program_arranged_read"), ThreadPoolExecutor(max_workers=len(ways)) as beside:
+        calls = [beside.submit(contextvars.copy_context().run, _answered, question, way, RequestTables(way.catalog), active_sheet, asked) for way in ways]
+        heard = [(way, other) for way, call in zip(ways, calls) if (other := _heard(call.result)) is not None]
+    count("arranged_reads", len(ways))
+    if not heard:
+        return _likeliest(own, [])
+    ways, others = map(list, zip(*heard))
+    tokens = own.tokens + sum(other.tokens for other in others)
+    beside = next((other for way, other in zip(ways, others) if way.way == BY_PAIR and other.pick is not None), None)
+    if beside is not None and not (decided and isinstance(own.program, Check)) and (beside.kind == ANSWERED or _names_asked(question, own.rows, prepared.catalog)):
+        return replace(beside, tokens=tokens, decided=own.decided)
+    kept = [way.way in ASKED_WAYS or not _of_another_column(own.column, other.rows, prepared.catalog) for way, other in zip(ways, others)]
+    ways, others = ([held for held, stands in zip(of, kept) if stands] for of in (ways, others))
+    if decided:
+        others = [other for way, other in zip(ways, others) if other.kind == ANSWERED and (_one_answer(own.rows, other.rows) or any(table.first for table in way.catalog.tables)
+                                                                                            or not any(_one_answer(rows, other.rows) for rows in own.listed_rows))]
+    return replace(_likeliest(own, others), tokens=tokens, decided=own.decided)
+
+
+def _of_another_column(asked: str, rows: tuple[tuple, ...], catalog: Catalog) -> bool:
+    """Whether a layout's answer names things of another column of the sheet than ``asked``, the one its own reading holds the
+    question to ask for: "which team has the best same-day solve rate" was answered by the agent Vic at very likely
+    correct, read off the sheet with a column an agent, where Team is a line like any other (made-up sheets, 2026-12-27).
+    None of them is a value of the column asked for, and one other column holds them all. Of a column of figures or of days
+    the names are whose they are: "employed men and employed women among white, Black, Asian and Hispanic workers" asks for
+    the numbers employed, and each group's two stand beside its name."""
+    table_id, _, position = asked.rpartition(".")
+    index = index_of(catalog.table(table_id)) if table_id else None
+    if index is None or not rows or int(position) not in index.text_columns:
+        return False
+    held = index.value_lines
+    named = [[fold(cell) for cell in row if isinstance(cell, str) and _as_number(cell) is None] for row in rows]
+    if not all(named) or any(name in held.get(int(position), {}) for names in named for name in names):
+        return False
+    return any(at != int(position) and all(any(name in cells for name in names) for names in named) for at, cells in held.items())
+
+
+def _names_asked(question: str, rows: tuple, catalog: Catalog) -> bool:
+    """Whether an answer's cell lists several items, one of them named by the question: "Ann Lee, Bo Day" of who has worked
+    with Ann Lee, the cell the sheet writes and no answer to who stands beside her."""
+    said = f" {' '.join(words_of(question))} "
+    listings = [cells for table in catalog.tables for cells in table.listings.values()]
+    return any(f" {' '.join(words_of(item))} " in said for row in rows for cell in row if isinstance(cell, str) for cells in listings for item in cells.get(fold(cell), ()))
+
+
+MISSING_HEARD = 0.5  # a probability of missing below it says nothing: at 0.1 it spoke against 44 of 1,171 generated questions
+#                      their sheets answer, at one half against 8, and of 67 they do not it named 62 and 60 (2026-12-25)
+
+
+def _marked(said: Answer, mark: float) -> Answer:
+    """The answer at another mark, and at the level the mark formula's cuts give it."""
+    formula = mark_formula()
+    kind = ERRED if mark < formula.erred else WARNED if mark < formula.flag or said.alike else ANSWERED
+    return replace(said, mark=mark, kind=kind, sure=kind == ANSWERED and mark >= formula.sure)
+
+
+def _as_held(said: Answer, missing: dict[str, float]) -> Answer:
+    """The answer marked by whether the sheet holds what is asked (closed.held_record): an answer to a question whose
+    thing, whose one or whose time the sheet does not hold is not right, however well it was read, so its probability is
+    the mark times the probability that each is held. ``unheld`` names the likeliest missing where that alone warns.
+    What every sheet is given is left out: counted, it took the highest level off 81 of 82 right answers that had it."""
+    missing = {name: p for name, p in missing.items() if p >= MISSING_HEARD}
+    if said.mark is None or not missing:
+        return said
+    marked = _marked(said, said.mark * math.prod(1.0 - p for p in missing.values()))
+    return replace(marked, unheld=max(missing, key=lambda name: (missing[name], name)) if marked.kind != said.kind else "")
+
+
+def _likeliest(own: Answer, others: list[Answer]) -> Answer:
+    """The likeliest of the answers a sheet's layouts give, marked by its probability among them. Each mark says how
+    likely that layout's answer is right read alone, and two answers that differ are not both right: against the others'
+    odds o the probability of one is its own odds over 1 + the sum of o, an answer several layouts give counted once, at
+    its best mark. Of "how many states produced more than 20 million short tons" three layouts counted 8, 6 and 7, each
+    marked three quarters sure, and 6 was served with no warning. The sheet's own layout is served where it gives the
+    answer too: what is shown of it is the sheet as it lies. It is not where it gives a figure alone and the other names
+    whose it is (_says_more), nor for a yes or a no, which two readings give alike by chance: "has the fertility rate
+    gone down every single year since 2008" was answered yes in the words of the undecided one, whether every line of the
+    lines kept also has Year at least 2008. The likeliest of the others is listed after the served
+    layout's own, as the reading the question may mean instead.
+
+    What the served layout's own lists chose instead (Answer.instead) stands against a decided answer the same way: asked
+    what share followed the "over three-quarters of all unincorporated businesses", the stock list chose 19.4 at 0.951
+    and the late one 0.1 at 0.959, which was served as likely correct. Counted on 3,148 readable questions, 11 of 143
+    wrong answers given with no warning get one so, and 21 of 2,555 right ones (2026-12-27). An answer that is not
+    decided keeps its own mark, so none is retried for it."""
+    held: list[tuple[float, Answer]] = []
+    for said in (own, *others):
+        if said.mark is None or said.program is None:
+            continue
+        same = next((at for at, (_mark, one) in enumerate(held) if _one_answer(one.rows, said.rows)), None)
+        if same is None:
+            held.append((said.mark, said))
+        else:
+            best, one = held[same]
+            likelier = said.mark > best
+            shown = said if _says_more(said.rows, one.rows) or likelier and (one is not own or isinstance(own.program, Check)) and not _says_more(one.rows, said.rows) else one
+            held[same] = (max(best, said.mark), shown)
+    if not held:
+        return own
+    held.sort(key=lambda one: -one[0])     # stable: of equal marks the earlier layout's, the sheet's own first
+    mark, said = held[0]
+    against = [Instead(other_mark, other.program, other.read_as, other.rows, other.listed_answers[other.pick]) for other_mark, other in held[1:]]
+    if _marked(said, mark).kind == ANSWERED:
+        against += [one for one in said.instead if all(_differ(one.rows, other.rows) for other in against)]
+    if against:
+        odds = [p / (1.0 - p) for p in (min(max(one, EDGE), 1.0 - EDGE) for one in (mark, *(other.mark for other in against)))]
+        mark = odds[0] / (1.0 + sum(odds))
+    elif not others:
+        return own
+    said = _marked(said, mark)
+    if said.kind == ANSWERED:
+        return replace(said, uncertain=())
+    if not against or said.alike:
+        return said
+    other = max(against, key=lambda one: one.mark)
+    return replace(said, runner_up=len(said.listed_answers), listed_programs=(*said.listed_programs, other.program), listed_read_as=(*said.listed_read_as, other.read_as),
+                   listed_rows=(*said.listed_rows, other.rows), listed_answers=(*said.listed_answers, other.answer))
+
+
+def _instead_of(program: Program, rows: tuple[tuple, ...], others: Iterable[Decided]) -> tuple[Instead, ...]:
+    """The other answers a layout's lists chose, of ``others`` (each list but the served one, as decided), the likeliest
+    first and each once: none that is very likely wrong, that is the answer served (_differ), or that answer in another
+    unit."""
+    out: list[Instead] = []
+    for held_so in sorted((held for held in others if held.choice.kind != ERRED), key=lambda held: -held.choice.mark):
+        at = held_so.choice.pick
+        theirs = Instead(held_so.choice.mark, held_so.programs[at], held_so.lines[at], held_so.rows[at], held_so.answers[at])
+        if (all(_differ(theirs.rows, held) for held in (rows, *(one.rows for one in out)))
+                and not _in_the_asked_unit(theirs.program, program) and not _in_the_asked_unit(program, theirs.program)):
+            out.append(theirs)
+    return tuple(out)
+
+
+def _differ(rows: tuple[tuple, ...], others: tuple[tuple, ...]) -> bool:
+    """Whether two lists' rows are two answers. They are one where they hold the same (_one_answer), a row given twice
+    counted once, where one names what its figures are of (_says_more), and where they hold the same figures, line by
+    line or side by side in one line: the hottest month is 2024-11 at 55.62 and November at 55.62."""
+    mine, theirs = (tuple(dict.fromkeys(map(tuple, held))) for held in (rows, others))
+    if _one_answer(mine, theirs) or _says_more(mine, theirs) or _says_more(theirs, mine):
+        return False
+    if len(mine) == len(theirs):
+        figures = [[_as_number(row[-1]) if row else None for row in held] for held in (mine, theirs)]
+        return None in figures[0] or not figures[0] or figures[0] != figures[1]
+    one, more = sorted((mine, theirs), key=len)
+    if len(one) != 1:
+        return True
+    beside = [number for number in map(_as_number, one[0]) if number is not None]
+    return sorted(beside) != sorted(number for number in (_as_number(row[-1]) if row else None for row in more) if number is not None) or len(beside) != len(more)
+
+
+def _says_more(rows: tuple[tuple, ...], others: tuple[tuple, ...]) -> bool:
+    """Whether one of two answers alike names what its figures are of and the other holds the figures alone: "which
+    outcome goes up instead of down?" is answered by "hours worked hours", 0.3, and not by 0.3; "in which fiscal year
+    did the total first exceed 3 billion" by 2018, 3,180,148 and not by 3,180,148. A row's figure is its last cell. One
+    figure among several is not the others' answer without the names: asked for the "average minutes per doctor", 35, the
+    minutes a doctor has in all on average, is not Ray 17.5 and Sue 35."""
+    return bool(rows) and len(rows) == len(others) and min(map(len, rows)) > max(map(len, others)) and _cells(others) <= _cells(tuple(row[-1:] for row in rows))
+
+
+def _as_number(cell) -> float | None:
+    try:
+        return float(cell)
+    except (TypeError, ValueError):
+        return None
+
+
+def _cells(rows: tuple[tuple, ...]) -> set[str]:
+    """What the rows' cells say, a figure by its value however it is written."""
+    out = set()
+    for cell in (cell for row in rows for cell in row):
+        number = _as_number(cell)
+        out.add(" ".join(str(cell).casefold().split()) if number is None else f"{number:.9g}")
+    return out
+
+
+def _one_answer(rows: tuple[tuple, ...], others: tuple[tuple, ...]) -> bool:
+    """Whether two layouts' rows give one answer: as many rows, and every cell of one among the other's; one may show
+    beside each name the figure it was ranked by."""
+    mine, theirs = _cells(rows), _cells(others)
+    return len(rows) == len(others) and (mine <= theirs or theirs <= mine)
+
+
+def _answered(question: str, prepared: Prepared, tables: RequestTables, active_sheet: str | None = None, asked: AskedOn | None = None) -> Answer:
+    """One question over a prepared workbook as its tables lie, its programs run on tables (the request's, over prepared.catalog).
     active_sheet: the tab the client has in view when the question is asked; on a workbook of several tabs both records
     name it. The answer comes back with its mark, from the reading's and the choice's own probabilities
     (closed.choose_answer, engine/program/mark.py): no other model is asked about it. Raises LLMUnavailable.
 
-    A question that says what day it is asked on ("Today is Saturday, 2026-12-26.") is read without that day, which is
-    no date of its rows, and with the periods it counts from it ("last month", the 7 days up to it), on every list
-    (_asked_on). It is no late form: without it the stock reading holds the day as a condition of the rows.
+    A question that says what day it is asked on ("Today is Saturday, 2026-12-26.", ``asked``: _asked_on) is read without
+    that day, which is no date of its rows, and with the periods it counts from it ("last month", the 7 days up to it),
+    on every list. It is no late form: without it the stock reading holds the day as a condition of the rows.
 
     Two lists, stock first and late second (owner, 2026-12-23). The stock list is built from the stock reading by the
     decoder without the late forms, and the choice is asked on it: no late form and no late evidence (the weekday, part
@@ -372,15 +1035,27 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
     The kinds list is the third, by the same rule one step on. It is built from the late reading with what the kinds
     call reads, the late list's programs with the forms of the kinds list among them (Decoder.decode_kinds: its own
     forms take at most KIND_PLACES places); where it holds such a form the choice is asked on it too, in the same
-    round. Its answer is served, with its own mark, only where neither the stock choice nor the late one decided and
-    its choice decides on a form of its own, a program neither earlier list held: so no form of it changes the stock
-    list or the late list by a program, a score, a place or a choice's body, nor an answer either of them decides.
-    Entered on the late list, a kind's forms took every place of it: "which three states each had more than one million
-    enrollees" lost the answer the late list had decided (fresh dev, 2026-12-23)."""
+    round. Its answer is served, with its own mark, where its choice decides on a form of its own, a program neither
+    earlier list held, and neither earlier choice decided, or the answer they decided is another and the engine marks
+    the kinds answer the likelier: so no form of it changes the stock list or the late list by a program, a score, a
+    place or a choice's body. Entered on the late list, a kind's forms took every place of it: "which three states each
+    had more than one million enrollees" lost the answer the late list had decided (fresh dev, 2026-12-23). Served only
+    where neither earlier choice decided, "are there any duplicate names" (Airbnb) was answered False, likely correct,
+    by whether every name is its own, where the kinds choice had decided at 0.996 whether any name is on more than one
+    line, True (the generated sweep, 2026-12-24: 11 of its 25 questions of whether any value repeats). An earlier choice
+    decided too where the late one did on the stock pick's own program: "How many inches across does a tree need to be to
+    count as growing stock?" kept the whole footnotes, at .63, over the 5.0 inches that the kinds choice had decided at
+    .95, the late one's .91 for the footnotes weighed by nobody (sa_12s0887, 2026-12-25).
+
+    Where no choice decides, the stock answer is served with its warning, unless a later list's is likelier and not very
+    likely wrong itself: then that one, the likelier of the two lists'. "In what year did per capita availability of
+    boneless chicken first exceed that of beef" was the stock list's 2005 at 0.03 over the late list's 2010 at 0.68, its
+    form no form of the stock list (fresh dev FD-0169), and "customers ranked by how many orders they placed" the stock
+    list's unordered counts at 0.19 over the kinds list's ranking at 0.56 (2026-12-25; of 240 generated questions that no
+    choice decides, a likely wrong stock answer giving its place too turns three right and one wrong)."""
     catalog = prepared.catalog
     in_view = active_sheet
     reader = stock_reader()
-    asked, asked_tokens = _asked_on(question, catalog, reader)
     # the day a question is asked on is no word of what it asks its rows for: the reading is given the rest of it
     said_of_rows = without_day(question, asked.day) if asked is not None else question
 
@@ -392,7 +1067,7 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
         named = stock_read()
         record = reading_record(question, named, catalog, in_view, asked)
         # the late reading's own words, where it reads a number another way: its reading call is its own too
-        late_named = stock_read(late=True) if restated(said_of_rows) else named
+        late_named = stock_read(late=True) if restated(said_of_rows, catalog) else named
         own_words = late_named.reading.scores != named.reading.scores
         late_record = reading_record(question, late_named, catalog, in_view, asked) if own_words else record
     said_state, said_questions, said_words = said_record(question)
@@ -402,29 +1077,102 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
     late_holds_state, late_holds_questions, late_held_texts = holds_record(question, late_named.reading.scores) if own_words else (holds_state, holds_questions, held_texts)
     weekday_state, weekday_questions = weekday_record(question, catalog)
     compared_state, compared_questions, compared_numbers = compared_record(question, late_named.reading.scores)
-    part_state, part_questions, part_spans = part_record(question)
+    part_state, part_questions, part_spans = part_record(question, catalog)
 
-    def read(asked_record):
-        """The reading call over one record and, beside each other, its side call and its value-set call; the reading's
-        answers are those the side call settled."""
-        reading = decide(asked_record.state, asked_record.questions)
+    def settled(asked_record, reading: Decision):
+        """A record's reading as its side call settled it and, beside that call, the value-set call, with the values each of
+        its options holds."""
         side_state, side_questions, sides = side_record(question, asked_record, reading.fields)
         side_call = beside_call(beside, side_state, side_questions)
-        set_question, set_names = value_set_question(asked_record, reading.fields)
+        set_question, asked_sets = value_set_question(asked_record, reading.fields)
         sets = decide(asked_record.state, {"value_set": set_question}) if set_question else None
         if side_call is not None:
             side = side_call.result()
             reading = Decision(sided_fields(reading.fields, sides, side.fields), reading.tokens + side.tokens)
-        return reading, set_names, sets
+        return reading, asked_sets, sets
 
-    kinds_state, kinds_questions = kinds_record(question, catalog)
+    def read(asked_record):
+        """The reading call over one record, with its side call and its value-set call."""
+        return settled(asked_record, decide(asked_record.state, asked_record.questions))
+
+    kinds_state, kinds_questions = kinds_record(question, catalog, prepared.way == BY_CELL)
+    lists_state, lists_questions, items_named = lists_record(question, catalog)
+    marks_state, marks_questions, marks_asked = marks_record(question, catalog)
+    figures_state, figures_questions, figures_asked = figures_record(question, catalog)
+    clock_state, clock_questions, clock_numbers = clock_record(question, catalog, late_named.reading.scores)
+    wrote = written_record(question, named.reading.scores, catalog, asked)
+    lined = lines_record(question, record, named.reading.scores)
+    by_cell = _heard(partial(prepared.arranged.get, BY_CELL))
+    cells_state, cells_questions = cells_record(question, by_cell.catalog) if by_cell else ({}, {})
+    absence_state, absence_questions, absence_tables = absence_record(question, catalog)
+    amount_state, amount_questions, amount_columns = amount_record(question, catalog)
+    whole_state, whole_questions, whole_columns = whole_record(question, catalog)
+    signed_state, signed_questions = signed_record(question, late_named.reading.scores, catalog)
+    leftover_state, leftover_questions, leftover_lines = leftover_record(question, catalog)
+    sorted_state, sorted_questions = sorted_record(question, catalog)
+    note_state, note_questions, notes = note_record(question, catalog)
+
+    def read_limits() -> tuple[Decision, Decision | None, dict]:
+        """The sorted call, and where it holds several figures of one thing to one limit the call that says which of the
+        sheet's columns they stand in, with the columns each of its questions is of."""
+        read = decide(sorted_state, sorted_questions)
+        limited_state, limited_questions, limited_columns = limited_record(question, catalog, read.fields)
+        return read, _heard(lambda: decide(limited_state, limited_questions)) if limited_questions else None, limited_columns
+
+    def read_several(sorts, lines) -> tuple[Decision | None, dict, float]:
+        """Which figures of which columns the question asks for side by side, asked once the sorted call reads several of
+        them or the lines call one of each of several items no column names, with the columns each of its questions is of."""
+        each = each_column(lines.result().fields)
+        several_state, several_questions, several_columns = several_record(question, catalog, sorts.result()[0].fields["several"], each)
+        return _heard(lambda: decide(several_state, several_questions)) if several_questions else None, several_columns, each
+
+    def read_note() -> tuple[tuple[str, int] | None, int]:
+        """The line of what the titles and notes state that the question asks for, if any, and the tokens its two calls
+        took: the note call, and of the note it names the stated call."""
+        named = decide(note_state, note_questions)
+        line = note_line(named.fields["note"], notes)
+        stated_state, stated_questions, things = stated_record(question, catalog, line) if line is not None else ({}, {}, {})
+        stated = _heard(lambda: decide(stated_state, stated_questions)) if stated_questions else None
+        if stated is None:
+            return line, named.tokens
+        return note_line(stated.fields["stated"], things) or line, named.tokens + stated.tokens
+
+    def read_worked(state, questions, columns) -> tuple[Mapping | None, Mapping | None, int]:
+        """The formula a figure no column holds is worked out by, over the columns the worked call says it is worked out
+        from: the formulas offered with what the question's is, and the tokens the two calls took."""
+        named = _heard(lambda: decide(state, questions))
+        formula_state, formula_question, formulas = formula_record(question, catalog, named.fields, columns) if named is not None else ({}, {}, {})
+        told = _heard(lambda: decide(formula_state, formula_question)) if formula_question else None
+        if told is None:
+            return None, None, named.tokens if named is not None else 0
+        return formulas, told.fields["formula"], named.tokens + told.tokens
 
     def beside_call(pool, state, questions):
         return pool.submit(contextvars.copy_context().run, decide, state, questions) if questions else None
 
-    with span("decisions_read"), ThreadPoolExecutor(max_workers=12) as beside:
-        # the said, order, tie, holds, weekday, part, compared and kinds calls read the question alone, so they run beside the reading call and the value-set call
+    with span("decisions_read"), ThreadPoolExecutor(max_workers=26) as beside:
+        # the said, order, tie, sorted, holds, weekday, part, compared, kinds, written and absence calls read the question alone,
+        # the lines call the state the reading call reads, and the others the columns they ask of beside the question: the
+        # amount call the number columns, the whole call those that hold a total, the signed call those with figures on
+        # both sides of zero, the leftover call those with a line for what is left over, the lists call those of lists, the
+        # marks call those of marked cells and the figures call those of joined figures, the cells call the
+        # headings of columns that hold one sort of thing each, the clock call the columns of times (the question
+        # alone on a workbook that holds days and no times), and the note call the titles and notes; so all of them run beside the reading call and its value-set call
+        note_call = beside.submit(contextvars.copy_context().run, read_note) if note_questions else None
+        lines_call = beside_call(beside, lined.state, lined.questions)
+        absence_call = beside_call(beside, absence_state, absence_questions)
+        amount_call = beside_call(beside, amount_state, amount_questions)
+        whole_call = beside_call(beside, whole_state, whole_questions)
+        signed_call = beside_call(beside, signed_state, signed_questions)
+        leftover_call = beside_call(beside, leftover_state, leftover_questions)
+        sorted_call = beside.submit(contextvars.copy_context().run, read_limits)
         kinds_call = beside_call(beside, kinds_state, kinds_questions)
+        lists_call = beside_call(beside, lists_state, lists_questions)
+        marks_call = beside_call(beside, marks_state, marks_questions)
+        figures_call = beside_call(beside, figures_state, figures_questions)
+        cells_call = beside_call(beside, cells_state, cells_questions)
+        clock_call = beside_call(beside, clock_state, clock_questions)
+        written_call = beside_call(beside, wrote.state, wrote.questions)
         part_call = beside_call(beside, part_state, part_questions)
         weekday_call = beside_call(beside, weekday_state, weekday_questions)
         compared_call = beside_call(beside, compared_state, compared_questions)
@@ -434,7 +1182,17 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
         late_read_call = beside.submit(contextvars.copy_context().run, read, late_record) if own_words else None
         order_call = beside.submit(contextvars.copy_context().run, decide, order_state, order_questions)
         tie_call = beside.submit(contextvars.copy_context().run, decide, tie_state, tie_questions)
-        reading, set_names, sets = read(record)
+        several_call = beside.submit(contextvars.copy_context().run, read_several, sorted_call, lines_call)     # waits for the two calls before it
+        reading = decide(record.state, record.questions)
+        together_state, together_questions, together_columns = together_record(question, catalog, record, reading.fields)
+        together_call = beside_call(beside, together_state, together_questions)     # beside the value-set call: both follow the reading, as the meant call does
+        added_state, added_questions, added_columns = added_record(question, catalog, record, reading.fields, sum(text != WORDED for text in compared_numbers.values()))
+        added_call = beside_call(beside, added_state, added_questions)
+        meant_state, meant_questions, meant_values = meant_record(question, catalog, record, reading.fields)
+        meant_call = beside_call(beside, meant_state, meant_questions)
+        worked_state, worked_questions, worked_columns = worked_record(question, catalog, record, reading.fields)
+        worked_call = beside.submit(contextvars.copy_context().run, read_worked, worked_state, worked_questions, worked_columns) if worked_questions else None
+        reading, asked_sets, sets = settled(record, reading)
         said = said_call.result() if said_call is not None else None
         order = order_call.result()
         tie = tie_call.result()
@@ -442,33 +1200,75 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
         weekday = weekday_call.result() if weekday_call is not None else None
         compared = compared_call.result() if compared_call is not None else None
         part = part_call.result() if part_call is not None else None
-        late_reading, late_set_names, late_sets = late_read_call.result() if late_read_call is not None else (reading, set_names, sets)
+        late_reading, late_asked_sets, late_sets = late_read_call.result() if late_read_call is not None else (reading, asked_sets, sets)
         late_holds = late_holds_call.result() if late_holds_call is not None else holds
         kinds = kinds_call.result()
-    tokens = (asked_tokens + reading.tokens + (sets.tokens if sets else 0) + (said.tokens if said else 0) + order.tokens + tie.tokens + (holds.tokens if holds else 0)
-              + (weekday.tokens if weekday else 0) + (part.tokens if part else 0) + (compared.tokens if compared else 0) + kinds.tokens)
+        lists = lists_call.result() if lists_call is not None else None
+        marks = marks_call.result() if marks_call is not None else None
+        figures = figures_call.result() if figures_call is not None else None
+        cells = cells_call.result() if cells_call is not None else None
+        clock = clock_call.result() if clock_call is not None else None
+        written = written_call.result()
+        lines_read = lines_call.result()
+        absence = absence_call.result() if absence_call is not None else None
+        amount = amount_call.result() if amount_call is not None else None
+        whole = whole_call.result() if whole_call is not None else None
+        signed = signed_call.result() if signed_call is not None else None
+        left_over = leftover_call.result() if leftover_call is not None else None
+        in_order, limited, limited_columns = sorted_call.result()
+        several, several_columns, each = several_call.result()
+        together = _heard(together_call.result) if together_call is not None else None
+        added = _heard(added_call.result) if added_call is not None else None
+        meant = _heard(meant_call.result) if meant_call is not None else None
+        formulas, formula, worked_tokens = worked_call.result() if worked_call is not None else (None, None, 0)
+        note, note_tokens = note_call.result() if note_call is not None else (None, 0)
+    tokens = (reading.tokens + (sets.tokens if sets else 0) + (said.tokens if said else 0) + order.tokens + tie.tokens + (holds.tokens if holds else 0)
+              + (weekday.tokens if weekday else 0) + (part.tokens if part else 0) + (compared.tokens if compared else 0) + kinds.tokens + written.tokens + lines_read.tokens
+              + (absence.tokens if absence else 0) + (amount.tokens if amount else 0) + (lists.tokens if lists else 0) + (marks.tokens if marks else 0)
+              + (figures.tokens if figures else 0) + (whole.tokens if whole else 0) + (signed.tokens if signed else 0)
+              + (left_over.tokens if left_over else 0) + in_order.tokens + (limited.tokens if limited else 0) + (several.tokens if several else 0) + (together.tokens if together else 0) + (added.tokens if added else 0) + (meant.tokens if meant else 0) + worked_tokens + note_tokens + (cells.tokens if cells else 0) + (clock.tokens if clock else 0))
     if own_words:
         tokens += late_reading.tokens + (late_sets.tokens if late_sets else 0) + (late_holds.tokens if late_holds is not None and late_holds is not holds else 0)
     ordered = {**order.fields, **tie.fields}
+    wholes = (whole_columns, whole.fields) if whole else None
+    leftover = (leftover_lines, left_over.fields) if left_over else None
     with span("program_pool"):
         ran: dict = {}
-        fused = fused_reading(named, record, reading.fields, set_names, sets.fields["value_set"] if sets else None,
-                              said_words, said.fields if said else None, prepared.linked, ordered, catalog,
-                              set(prepared.scales.values()), held_texts, holds.fields["holds"] if holds else None, asked=asked)
-        stock = _listing(question, prepared, tables, fused, in_view, prepared.decoder.decode(fused.reading, k=DECODE_K, weights=DEFAULT_WEIGHTS), ran)
+        # what each number the question states says there: its bounds are the late reading's, what bounds nothing every reading's
+        stated = {COMPARED + compared_numbers[field]: held for field, held in compared.fields.items() if field in compared_numbers} if compared else {}
+        fused = fused_reading(named, record, reading.fields, asked_sets, sets.fields["value_set"] if sets else None,
+                              said_words, said.fields if said else None, prepared.linked, {**ordered, **stated}, catalog,
+                              prepared.powers, held_texts, holds.fields["holds"] if holds else None, whole=wholes, leftover=leftover, shares=(lined, lines_read.fields), asked=asked)
+        stock = _listing(question, prepared, tables, fused, in_view, prepared.decoder.decode(fused.reading, k=DECODE_K, weights=DEFAULT_WEIGHTS), ran, late=False)
+
+        # the unit a length of time is asked in, the stretch of a year and what each stated number says as a time are the
+        # late reading's; the part of the day, as the hours it states are, and the time between two dates the kinds list's
+        clocked = clock_fields(clock.fields, clock_numbers) if clock else {}
+        timed = {field: held for field, held in clocked.items() if field not in KINDS_CLOCK}
 
         def late_fused_with(read: dict):
-            """The late reading, with what the kinds call reads where ``read`` holds it."""
-            return fused_reading(late_named, late_record, late_reading.fields, late_set_names, late_sets.fields["value_set"] if late_sets else None,
+            """The late reading, with what the kinds, the lists, the marks and the figures calls read where ``read`` holds
+            it, a line's two columns the lines call names, the table the absence call names, what a line comes to by the
+            amount call and the columns the limited call holds to one limit, or the added call together to one."""
+            return fused_reading(late_named, late_record, late_reading.fields, late_asked_sets, late_sets.fields["value_set"] if late_sets else None,
                                  said_words, said.fields if said else None, prepared.linked,
-                                 {**ordered, **read, **({COMPARED + compared_numbers[field]: held for field, held in compared.fields.items() if field in compared_numbers} if compared else {})},
-                                 catalog, set(prepared.scales.values()), late_held_texts, late_holds.fields["holds"] if late_holds else None,
-                                 weekday.fields["weekday"] if weekday else None, part_spans, part.fields if part else None, late=True, asked=asked)
+                                 {**ordered, **read, **timed, **stated},
+                                 catalog, prepared.powers, late_held_texts, late_holds.fields["holds"] if late_holds else None,
+                                 weekday.fields["weekday"] if weekday else None, part_spans, part.fields if part else None, late=True, written=(wrote, written.fields),
+                                 lines=(lined, lines_read.fields, bool(read)), absence=(absence_tables, absence.fields["absence"]) if read and absence else None,
+                                 amount=(amount_columns, amount.fields) if read and amount else None, worked=(formulas, formula) if read and formulas else None, limited=(limited.fields, limited_columns) if read and limited else None,
+                                 added=(added.fields, added_columns) if read and added else None,
+                                 several=(several.fields, several_columns, each) if read and several else None,
+                                 together=(together.fields, together_columns) if together else None, items=(items_named, lists.fields) if lists else None,
+                                 meant=(meant.fields, meant_values) if meant else None,
+                                 whole=wholes, leftover=leftover,
+                                 signed=signed.fields["signed"] if signed else None, asked=asked)
 
         late_fused = late_fused_with({})
         late = _listing(question, prepared, tables, late_fused, in_view, prepared.decoder.decode(late_fused.reading, k=DECODE_K, weights=DEFAULT_WEIGHTS, late=True), ran)
-        kinds_fused = late_fused_with(kinds.fields)
-        with_kinds = prepared.decoder.decode_kinds(kinds_fused.reading, late.decoded, k=DECODE_K, weights=DEFAULT_WEIGHTS, places=KIND_PLACES)
+        kinds_fused = late_fused_with({**kinds.fields, "whole_order": in_order.fields["whole_order"], "limit": in_order.fields["limit"], "comes_to": added.fields["comes_to"] if added else {}, "several": in_order.fields["several"], "time_groups": in_order.fields.get("time_groups") or {}, **(lists.fields if lists else {}), **(marked_fields(marks.fields, marks_asked) if marks else {}),
+                                       **(figures_fields(figures.fields, figures_asked) if figures else {}), **clocked})
+        with_kinds = prepared.decoder.decode_kinds(kinds_fused.reading, late.decoded, k=DECODE_K, weights=DEFAULT_WEIGHTS, places=KIND_PLACES, note=note)
         kinded = _listing(question, prepared, tables, kinds_fused, in_view, with_kinds, ran) if with_kinds is not None else late
     # a later list is asked about only where it is another list than those before it
     asked_of = lambda listing: (listing.state, listing.questions)     # noqa: E731
@@ -476,7 +1276,12 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
     ask_kinds = kinded is not late and kinded.questions is not None and asked_of(kinded) not in (asked_of(stock), asked_of(late))
     probabilities = late_probabilities = kinds_probabilities = None
     if stock.questions is not None or ask_late or ask_kinds:
-        with span("decisions_choose"), ThreadPoolExecutor(max_workers=2) as beside:
+        divides = any(held.reading.scores.get(coordinate(SLOT_CALC_OP, OVER), 0.0) > 0 for held in (fused, late_fused))
+        twins_state, twins_questions, pairs = twins_record(question, [(listing.programs, listing.lines) for listing in (stock, late, kinded)], divides)
+        tables_state, tables_questions, readings = tables_record(question, [listing.programs for listing in (stock, late, kinded)], catalog, in_view)
+        with span("decisions_choose"), ThreadPoolExecutor(max_workers=4) as beside:
+            twins_call = beside_call(beside, twins_state, twins_questions)
+            tables_call = beside_call(beside, tables_state, tables_questions)
             late_call = beside.submit(contextvars.copy_context().run, decide, late.state, late.questions) if ask_late else None
             kinds_call = beside.submit(contextvars.copy_context().run, decide, kinded.state, kinded.questions) if ask_kinds else None
             if stock.questions is not None:
@@ -488,36 +1293,122 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
             if kinds_call is not None:
                 kinds_choice = kinds_call.result()
                 kinds_probabilities, tokens = kinds_choice.fields["reading"], tokens + kinds_choice.tokens
+            if twins_call is not None:
+                twins = twins_call.result()
+                tokens += twins.tokens
+                for name, held_so in pairs.items():
+                    probabilities, late_probabilities, kinds_probabilities = (settled_as_asked(held, listing.programs, held_so, twins.fields[name])
+                                                                              for held, listing in ((probabilities, stock), (late_probabilities, late), (kinds_probabilities, kinded)))
+            if tables_call is not None:
+                whose = tables_call.result()
+                tokens += whose.tokens
+                probabilities, late_probabilities, kinds_probabilities = (settled_by_table(held, listing.programs, readings, whose.fields["whose_lines"])
+                                                                          for held, listing in ((probabilities, stock), (late_probabilities, late), (kinds_probabilities, kinded)))
         if ask_late:
             count("decisions_late_choices", 1)
         if ask_kinds:
             count("decisions_kinds_choices", 1)
-    lists = [(STOCK, stock, probabilities, reading.fields)]
+    built = [(STOCK, stock, probabilities, reading.fields)]
     if ask_late:
-        lists.append((LATE, late, late_probabilities, late_reading.fields))
+        built.append((LATE, late, late_probabilities, late_reading.fields))
     if ask_kinds:
-        lists.append((KINDS, kinded, kinds_probabilities, late_reading.fields))
-    decided = _decided(lists, {LATE: (stock,), KINDS: (stock, late)}, catalog)
+        built.append((KINDS, kinded, kinds_probabilities, late_reading.fields))
+    decided = _decided(built, {LATE: (stock,), KINDS: (stock, late)}, catalog)
     at = serving(decided)
     held = decided[at]
-    decision = held.choice
-    program = None
+    decision, chosen, program = held.choice, None, None
     if decision.pick is not None:
-        served, served_fields = lists[at][1], lists[at][3]
-        program = _as_asked(served.listed[decision.pick], prepared, tables, record if at == 0 else late_record, served_fields)
+        chosen = built[at][1].listed[decision.pick]
+        program = _as_asked(chosen, prepared, tables, record if at == 0 else late_record, built[at][3])
         if program != held.programs[decision.pick]:     # the pick stands on its list as it is served
             held = replace(held, programs=(*held.programs[:decision.pick], program, *held.programs[decision.pick + 1:]),
                            lines=(*held.lines[:decision.pick], read_as(program, catalog), *held.lines[decision.pick + 1:]))
             decided = (*decided[:at], held, *decided[at + 1:])
     uncertain: tuple[str, ...] = ()
     if decision.kind == WARNED and decision.runner_up is not None:
-        # a warned answer is the stock list's: its coordinates as the stock reading scores them (no kind's among them)
+        # its coordinates as the reading its list was built from scores them
         theirs = set(coordinates(held.programs[decision.runner_up]))
-        uncertain = tuple(name for name in read_names(program, fused.reading) if name not in theirs)
-    return Answer(decision.kind, program, held.rows[decision.pick] if program is not None else (),
-                  held.lines[decision.pick] if program is not None else "", decision.mass, uncertain, held.lines,
+        read_as_built = {STOCK: fused, LATE: late_fused}[held.listing].reading if held.listing != KINDS else kinds_fused.reading
+        uncertain = tuple(name for name in read_names(program, read_as_built) if name not in theirs)
+    mark, elsewhere = decision.mark, [other for other in decided if other is not held and other.choice.pick is not None]
+    instead = _instead_of(program, chosen.rows, elsewhere) if chosen else ()
+    if instead and decision.kind == ANSWERED:     # it stands against them at the best mark a list gave it, as one of several layouts does (_likeliest)
+        mark = max([mark, *(other.choice.mark for other in elsewhere if not _differ(other.rows[other.choice.pick], chosen.rows))])
+    said = Answer(decision.kind, program, chosen.rows if chosen else (),
+                  held.lines[decision.pick] if chosen else "", decision.mass, uncertain, held.lines,
                   held.rows, held.answers, held.probabilities, tokens, held.programs, decision.pick, decision.runner_up,
-                  decision.alike is not None, decision.sure, decision.mark, held.listing, decided)
+                  decision.alike is not None, decision.sure, mark, held.listing, decided,
+                  line_step_read(lines_read.fields), (items_way(lists.fields) if lists else None) or (cells_way(cells.fields) if cells else None), instead)
+    types = {kind: late_fused.reading.scores.get(coordinate(SLOT_ANSWER_TYPE, kind), 0.0) for kind in ANSWER_TYPES}
+    said = replace(said, thing=max(types, key=types.get) if max(types.values()) > 0 else "", column=column_asked(record, reading.fields))
+    none_asked = late_fused.reading.scores.get(coordinate(SLOT_QUANTIFIER, NO), 0.0) > 0
+    return _as_yes_says(question, said, says_denied(in_order.fields) or none_asked, not compares(late_fused.reading), catalog, tables)
+
+
+# the choice's share of a served check over its share of another way of it, from which the two are told apart: "did poor
+# fathers receive more child support on average than poor mothers did" was answered Yes, by whether theirs is below,
+# at 0.73 with whether it is above at 0.05 beside it (sa_12s0568, 2026-12-25). Of 190 yes/no questions of the
+# generated sweep the choice left more than a twentieth to the other way in five, the other four of them right, and
+# asked by itself (closed.yes_record) each of the five came out right
+WAY_SURE = 20.0
+
+
+def _as_yes_says(question: str, said: Answer, denies: bool, unread: bool, catalog: Catalog, tables: RequestTables) -> Answer:
+    """A yes or a no answered as the question puts it (closed.yes_record), asked only where the question may deny
+    something (``denies``): it asks by a denial, or the reading holds that it asks whether there is none; of a check of
+    whether there is none, of two figures the reading holds no way of comparing (``unread``: "did Oxford beat Cambridge"),
+    or of whether they differ ("do software publishers beat the rest" read so, ht_189_89_tab2); and where the choice did not tell the served check from another way of it (WAY_SURE). "Hasn't
+    anyone in IT taken time off?" was answered No by whether the days off are 0, very likely correct, and "Does anyone in
+    the MSA plans get drug coverage through them?" Yes by whether the enrollees are 0
+    (gv_cms_ma_part_d_monthly_contract_summary, 2026-12-25; on the live engine too). The answer its ways give that is
+    likelier is served, by the likeliest way to it, and the mark is the choice's times how likely that is."""
+    program = said.program
+    if not isinstance(program, Check) or said.mark is None:
+        return said
+    ways = (program, *(way for way in other_ways(program) if is_sound(way)))
+    choice = said.probabilities or {}
+    beside = [choice.get(f"r{at:02d}", 0.0) for at, listed in enumerate(said.listed_programs) if isinstance(listed, Check) and (listed in ways[1:] or turned(listed) in ways[1:])]
+    wavers = max(beside, default=0.0) * WAY_SURE > choice.get(f"r{said.pick:02d}", 0.0)
+    of_two = program.quantifier == VERSUS and program.right is not None
+    if len(ways) < 2 or not (denies or program.quantifier == NO or of_two and (unread or program.op == NE) or wavers):
+        return said
+    state, questions = yes_record(question, [read_as(way, catalog) for way in ways])
+    with span("decisions_yes"):
+        yes = _heard(lambda: decide(state, questions))
+    if yes is None:
+        return _marked(said, said.mark / 2)     # which way round it is asked is unheard: this one or the other
+    said = replace(said, tokens=said.tokens + yes.tokens)
+    if not (held := yes_said(yes.fields, len(ways))):
+        return said
+    given = {at: said.rows if at == 0 else tuple(map(tuple, run(ways[at], tables).rows)) for at, share in enumerate(held) if at == 0 or share * WAY_SURE > max(held)}
+    share = {at: sum(held[other] for other, rows in given.items() if rows == given[at]) for at in given}
+    at = max(given, key=lambda way: (share[way], held[way], -way))
+    if at:
+        rows, line = given[at], read_as(ways[at], catalog)
+        put = lambda listed, one: (*listed[:said.pick], one, *listed[said.pick + 1:])     # noqa: E731
+        said = replace(said, program=ways[at], rows=rows, read_as=line, listed_programs=put(said.listed_programs, ways[at]), listed_rows=put(said.listed_rows, rows),
+                       listed_read_as=put(said.listed_read_as, line), listed_answers=put(said.listed_answers, answer_key(asked_rows(ways[at], rows, catalog))))
+        # the list it stands on, among those the choice was asked on, holds it as it is served
+        said = replace(said, decided=tuple(replace(held_so, programs=said.listed_programs, rows=said.listed_rows, lines=said.listed_read_as, answers=said.listed_answers)
+                                           if held_so.listing == said.listing else held_so for held_so in said.decided))
+    return _marked(said, said.mark * share[at] / sum(held))
+
+
+def _in_the_asked_unit(later: Program, earlier: Program) -> bool:
+    """Whether a program is another's figure as a number of the unit of time the question asks for. The stock reading reads
+    no such unit, so its list holds the figure alone, as the cells write it, and the two marks say which list is surer
+    and nothing of the unit: "how many minutes of Pim's songs are there?" was answered 17:02 at 0.970, the late list's
+    17.03 minutes standing at 0.967 (made-up sheets, 2026-12-25)."""
+    return isinstance(later, Stated) and later.time is not None and later.figure == earlier
+
+
+def _in_the_asked_order(later: Program, rows, stood) -> bool:
+    """Whether a program's lines are another's, put in the order the question asks for (closed.SORTED_QUESTION: the program
+    says it). No earlier reading holds that order, so an earlier list has the names as the sheet does, and the two marks say
+    nothing of it: "list the workers of May 7 in the order they clocked in" was served Tess, Wes and Uma, as the sheet lists
+    them, at 0.957, Uma, Tess and Wes standing at 0.813 (made-up punches, 2026-12-26)."""
+    first = [[fold(row[0]) for row in lines if row] for lines in (rows, stood)]
+    return len(first[0]) > 1 and first[0] != first[1] and sorted(first[0]) == sorted(first[1]) and any(slot_of(name) == SLOT_SORTED for name in coordinates(later))
 
 
 def _decided(lists, before: dict, catalog: Catalog) -> tuple[Decided, ...]:
@@ -530,41 +1421,60 @@ def _decided(lists, before: dict, catalog: Catalog) -> tuple[Decided, ...]:
         stock_pick = stock.choice.pick if stock is not None else None
         stock_answer = stock.answers[stock_pick] if stock_pick is not None else None
         choice = _decision(listing, probabilities, reading_fields, catalog)
-        differs = fresh = another = False
+        differs = fresh = another = apart = False
+        as_asked: list[str] = []
         if stock is not None and choice.pick is not None:
-            program = listing.programs[choice.pick]
+            program, given = listing.programs[choice.pick], listing.answers[choice.pick]
             differs = stock_pick is None or program != stock.programs[stock_pick]
             fresh = not any(program in earlier.programs for earlier in before[name])
-            another = listing.answers[choice.pick] != stock_answer     # another answer than the stock pick's, or the stock list picked none
+            another = given != stock_answer     # another answer than the stock pick's, or the stock list picked none
+            for earlier in out:
+                picked = earlier.choice.pick
+                apart |= earlier.listing == LATE and (picked is None or given != earlier.answers[picked])
+                if picked is not None and (name == LATE and _in_the_asked_unit(program, earlier.programs[picked])
+                                           or _in_the_asked_order(program, listing.listed[choice.pick].rows, earlier.rows[picked])):
+                    as_asked.append(earlier.listing)
         out.append(Decided(name, choice, listing.programs, tuple(candidate.rows for candidate in listing.listed), listing.answers,
-                           listing.lines, probabilities, differs, fresh, another))
-    return tuple(out)
+                           listing.lines, probabilities, differs, fresh, another, apart, tuple(as_asked)))
+    given = {held.listing: held.answers[held.choice.pick] for held in out if held.choice.pick is not None}
+    agrees = lambda one, other: given[one.listing] == given[other.listing] or one.listing in other.as_asked or other.listing in one.as_asked     # noqa: E731
+    return tuple(replace(held, choice=marked_beside(held.choice, held.differs, any(not agrees(held, other) for other in out if other is not held and other.listing in given)))
+                 if held.listing in given else held for held in out)
 
 
 def serving(decided) -> int:
     """The place in ``decided`` (each list asked, the stock list first) of the list whose answer is served. The stock
-    list's, unless a later list's choice decides (ANSWERED) where that helps: where the stock choice decided too, the
-    late answer if it is another answer, of a program the stock list does not hold, and its mark is the higher; where
-    the stock choice did not decide, the late answer if it is another program than the stock pick, and, the late
-    choice not deciding either, the kinds answer if it is a program neither earlier list holds. It reads each list's
-    kind, mark, differs, fresh and another alone, so the mark's fit weighs a candidate formula by this very rule
-    (training/marks/fit.py)."""
-    stock = decided[0].choice
+    list's, unless a later list's choice helps:
+    the stock choice decided (ANSWERED): the late answer, decided too, if it is another answer, of a program the stock
+    list does not hold, and its mark is the higher or it is the stock one in the unit or the order asked for (as_asked);
+    the stock choice did not: a decided late answer of another program than the stock pick, else a decided kinds answer
+    of a program neither earlier list holds, and where no choice decided the likelier later answer that is not very
+    likely wrong, over a stock answer less likely;
+    then the kinds answer over an earlier decided one by the rule of the late answer over the stock one, held against
+    the best mark an earlier choice gave the served program: where both chose one program, the likelier of the two
+    ("average minutes per doctor": each doctor's own at 0.922 and 0.945, and what a doctor has in all on average at 0.937).
+    It reads each list's kind, mark and how its pick stands beside the earlier ones alone (Decided), so the mark's fit
+    weighs a candidate formula by this very rule (training/marks/fit.py)."""
     at = {held.listing: place for place, held in enumerate(decided)}
-    late = decided[at[LATE]] if LATE in at else None
-    kinds = decided[at[KINDS]] if KINDS in at else None
-    if stock.kind == ANSWERED:
-        # both choices decided: the late answer where it is another answer, of a form the stock list does not hold,
-        # and the engine marks it the likelier of the two
-        if late is not None and late.choice.kind == ANSWERED and late.fresh and late.another and late.choice.mark > stock.mark:
-            return at[LATE]
-        return 0
-    if late is not None and late.choice.kind == ANSWERED:
-        # decided on the late list: its answer where it is another program than the stock pick, and no later list's
-        return at[LATE] if late.differs else 0
-    if kinds is not None and kinds.choice.kind == ANSWERED and kinds.fresh:
-        return at[KINDS]
-    return 0
+    stock, late, kinds = (decided[at[name]] if name in at else None for name in (STOCK, LATE, KINDS))
+    late_decided, kinds_decided = (held is not None and held.choice.kind == ANSWERED for held in (late, kinds))
+    served = stock
+    if stock.choice.kind == ANSWERED:
+        if late_decided and late.fresh and late.another and (late.choice.mark > stock.choice.mark or STOCK in late.as_asked):
+            served = late
+    elif late_decided:
+        served = late if late.differs else stock
+    elif kinds_decided and kinds.fresh:
+        served = kinds
+    else:
+        for held in (late, kinds):
+            if held is not None and held.choice.kind == WARNED and held.choice.mark > (served.choice.mark or 0.0):
+                served = held
+    marks = [held.choice.mark for held in (served, late if late_decided and served is stock and not late.differs else None) if held is not None and held.choice.kind == ANSWERED]
+    if marks and kinds_decided and served is not kinds:
+        if kinds.fresh and (kinds.another if served is stock else kinds.apart) and (kinds.choice.mark > max(marks) or served.listing in kinds.as_asked):
+            served = kinds
+    return at[served.listing]
 
 
 def _decision(listing: _Listing, probabilities, reading_fields, catalog: Catalog):

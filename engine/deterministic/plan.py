@@ -15,7 +15,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TypeAlias
 
-from engine.sql_ast import DAYS_PER_UNIT, ISO_DAY, TWO_ARGUMENT_AGGREGATES, SQLType
+from engine.sql_ast import COUNTED, DAYS_PER_UNIT, ISO_DAY, TWO_ARGUMENT_AGGREGATES, SQLType
 
 _SCHEMAS = frozenset({"conversation", "knowledgebase", "public"})
 _AGGREGATES = frozenset({"SUM", "MAX", "MIN", "COUNT", "AVG", "MEDIAN", "STDEV"}) | TWO_ARGUMENT_AGGREGATES
@@ -194,7 +194,7 @@ class BinaryValue:
 class FunctionValue:
     """A scalar function of one value: LOWER and TEXT of any value, MONTH, YEAR and WEEKDAY (Monday 1 to Sunday 7) of a
     date (integers) and its YEAR_MONTH (the text '2026-08'), ABS of a number, BLANK_ZERO: a number whose blank counts 0, and ROUND: a number
-    rounded to ``places`` decimal places (0 to 6), which no other function states."""
+    rounded to ``places`` decimal places (0 to 6; below 0, to the ten, the hundred ... the million), which no other function states."""
 
     function: str
     operand: Value
@@ -205,8 +205,8 @@ class FunctionValue:
             raise ValueError(f"unsupported scalar function: {self.function}")
         if (self.function == "ROUND") != (self.places is not None):
             raise ValueError("only ROUND states decimal places, and always states them")
-        if self.places is not None and (isinstance(self.places, bool) or not isinstance(self.places, int) or not 0 <= self.places <= 6):
-            raise ValueError("ROUND keeps 0 to 6 decimal places")
+        if self.places is not None and (isinstance(self.places, bool) or not isinstance(self.places, int) or not -6 <= self.places <= 6):
+            raise ValueError("ROUND keeps at most 6 decimal places, or a power of ten up to the sixth")
 
 
 @dataclass(frozen=True)
@@ -232,13 +232,18 @@ class SpanValue:
 
 @dataclass(frozen=True)
 class JunctionValue:
+    """Predicates joined by AND or OR; or, COUNTED, how many of them hold, from the first to the second of ``held``
+    (sql_ast.BooleanExpr)."""
     operator: str
     predicates: tuple[PredicateValue | JunctionValue, ...]
+    held: tuple[int, int] | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "predicates", tuple(self.predicates))
-        if self.operator not in {"AND", "OR"} or not self.predicates:
+        if self.operator not in {"AND", "OR", COUNTED} or not self.predicates:
             raise ValueError("a junction requires AND/OR and nonempty predicates")
+        if (self.held is not None) != (self.operator == COUNTED):
+            raise ValueError("a count of the predicates that hold states its bounds")
 
 
 @dataclass(frozen=True)
@@ -299,9 +304,14 @@ class AggregateValue:
 
 @dataclass(frozen=True)
 class CombinedView:
+    """Each line of the first table, joined with the others. ``arranged``: the first is an uploaded table the engine laid
+    out anew before it computed (engine/sheet/arranged.py): a sheet nobody uploaded, so a stage of its own however few
+    tables it reads (docs/SHEETS_AS_REASONING.md SR22)."""
+
     name: str
     tables: tuple[str, ...]
     outer: bool = False
+    arranged: bool = False
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "tables", tuple(self.tables))
@@ -327,9 +337,11 @@ class Enrichment:
 
 @dataclass(frozen=True)
 class EnrichedView:
+    """``computed``: what it puts beside each line is read out of the line's own cells, not looked up in a reference."""
     name: str
     source: str
     enrichments: tuple[Enrichment, ...]
+    computed: bool = False
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "enrichments", tuple(self.enrichments))
@@ -409,7 +421,8 @@ class SortedView:
     The later terms only order the kept rows, so both programs show them alike. ``shown``, when given,
     names the values the sorted rows keep, in order: a query may rank by a value it does not show ("the
     customers' names, by total spend"), and the sort drops it in the same step, keeping the row order.
-    ``offset`` rows are skipped before the limit's ("the second highest": limit 1, offset 1), never with ties."""
+    ``offset`` rows are skipped before the limit's; with ``ties_on`` it is places that are skipped and kept, rows alike
+    on those terms sharing one ("the third largest departments": limit 1, offset 2, every department of that size)."""
 
     name: str
     source: str
@@ -431,8 +444,8 @@ class SortedView:
             self.ties_on and self.limit is None
         ):
             raise ValueError("ties rank by leading sort keys under a limit")
-        if type(self.offset) is not int or self.offset < 0 or (self.offset and (self.limit is None or self.ties_on)):
-            raise ValueError("an offset skips rows under a limit, without ties")
+        if type(self.offset) is not int or self.offset < 0 or (self.offset and self.limit is None):
+            raise ValueError("an offset skips rows under a limit")
         object.__setattr__(self, "shown", tuple(self.shown))
         for shown in self.shown:
             _require_identifier(shown, "shown value name")
@@ -1129,8 +1142,8 @@ class AnalysisPlan:
         uploaded table it adds no column and drops no row, so it is not a sheet. Its one consumer reads the
         upload itself: the SQL through the entry's own SELECT as an inline subquery, the Python by loading
         the ORM rows at the top of that stage. The trail then names no relation it does not show (rule 2).
-        A combined view that joins two or more sheets, is the declared output, or feeds more than one stage
-        stays a stage of its own.
+        A combined view that joins two or more sheets, is the declared output, feeds more than one stage, or
+        enters a table laid out anew stays a stage of its own.
         """
         consumers: dict[str, int] = {}
         for view in self.views:
@@ -1141,6 +1154,7 @@ class AnalysisPlan:
             for view in self.views
             if isinstance(view, CombinedView)
             and len(view.tables) == 1
+            and not view.arranged
             and view.name != self.output
             and consumers.get(view.name) == 1
         )
@@ -1203,6 +1217,10 @@ class AnalysisPlan:
             return view.function
         if isinstance(view, SortedView) and view.limit is not None:
             return "topn"
+        if isinstance(view, CombinedView) and view.arranged:
+            return "arrange"
+        if isinstance(view, EnrichedView) and view.computed:
+            return "convert"
         return operations[type(view)]
 
     def _validate_predicate(

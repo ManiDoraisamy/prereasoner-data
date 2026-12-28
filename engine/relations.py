@@ -19,7 +19,8 @@ that it is a key, from named features of the two columns:
 
 Each child column takes its most probable parent when that probability is the head's threshold or more. A key whose
 exact share is ``min_incl`` or more joins as the executed SQL compares it; one the format or meaning matches only is
-``mapped``: its join reads the child cell's parent value (``key_mapping``), never the cell itself.
+``mapped``: its join reads the child cell's parent value (``key_mapping``), never the cell itself. Where no column of the
+other table names its rows alone and no key relates the two, two columns may together (``paired_keys``).
 
 Table form: {"name": str, "columns": [str], "rows": [[val, ...], ...]} (rows aligned to columns).
 """
@@ -36,6 +37,7 @@ import threading
 import time
 from dataclasses import dataclass, field
 from decimal import Decimal
+from itertools import combinations
 from math import isfinite
 
 import numpy as np
@@ -253,6 +255,9 @@ STATE_ROWS = 8            # rows of each table the call's state shows
 MEMO_DECISIONS = 4096     # Decisions answers about keys the process keeps, by body
 KEY_QUESTION = ('Do the values of column "{column}" of table "{table}" name the rows of one of these columns of another '
                 "table, as a key (the same thing, identified by that column)? Choose none when they name none of them.")
+OWN_KEY_QUESTION = ('Does the column "{column}" say, on each row of this table, which other row of the same table the row is tied to '
+                    "(the row of its boss, its parent, the one it replaces or belongs to), naming that row by what stands in one of "
+                    "these columns? Choose none when it holds a count, a rank, a date, a place or a figure of its own that only happens to equal a value there.")
 _DECIDED: dict = {}
 _DECIDED_LOCK = threading.Lock()
 
@@ -611,8 +616,8 @@ def key_probabilities(tables) -> dict:
 def discover_fks(tables, min_incl=0.9):
     """The tables' many-to-one keys: each child column's most probable parent at the key head's threshold or more; for a
     child with none, the parent the Decisions API chooses among its candidates at ASK_FLOOR or more that hold VALUE_FLOOR
-    of its values (``decide_keys``). Where the bundle holds no key head, every child's parent is the API's, among its
-    candidates that hold VALUE_FLOOR of its values. A key is ``mapped`` when fewer than ``min_incl`` of the child's distinct values equal a
+    of its values or all but one (``decide_keys``). Where the bundle holds no key head, every child's parent is the API's,
+    among its candidates that hold as many. A key is ``mapped`` when fewer than ``min_incl`` of the child's distinct values equal a
     parent value as the executed join compares them (its join reads ``key_mapping``). No key is taken, and none asked
     about, between two tables of one schema (engine/sheet/families.py one_schema: the header names alike as the sheet
     compiler's family test reads them): they are one export kept again, a tab a year or the same measures by school
@@ -626,23 +631,30 @@ def _discover_fks(tables, min_incl):
     head = key_head()
     threshold = head.threshold if head is not None else math.inf
 
-    def asked(p, value):
-        return value >= VALUE_FLOOR and (p is None or p >= ASK_FLOOR)
+    def asked(p, value, slot):
+        if value < VALUE_FLOOR:
+            table, column = named[slot[0]], slot[1]
+            held = [key for key in map(format_key, cells(table, list(map(str, table["columns"])).index(column))) if key is not None]
+            distinct = len(set(held))
+            if len(held) == distinct or not _all_but_one(round(value * distinct), distinct):
+                return False     # a column of different cells is no list of who each line is of: the customers themselves
+        return p is None or p >= ASK_FLOOR
 
     best, asks = {}, {}
+    named = {str(table["name"]): table for table in tables}
     layouts = {table["name"]: layout(table["columns"]) for table in tables}
     # The head weighs every candidate as it was fitted (a tab of the same schema is a rival parent of a third table's
     # key); none between two tables of one schema is taken or asked about.
     # Nor is one between two tables that describe the same things side by side (``_side_by_side``).
     held = {pair: (p, exact, value) for pair, (p, exact, value) in key_probabilities(tables).items()
             if not one_schema(layouts[pair[0]], layouts[pair[2]])
-            and not (((p is not None and p >= threshold) or asked(p, value)) and _side_by_side(tables, *pair))}
+            and not (((p is not None and p >= threshold) or asked(p, value, pair)) and _side_by_side(tables, *pair))}
     for (child_table, child, parent_table, parent), (p, exact, _value) in held.items():
         slot = (child_table, child)
         if p is not None and p >= threshold and (slot not in best or (p, parent_table, parent) > (best[slot][0], best[slot][1], best[slot][2])):
             best[slot] = (p, parent_table, parent, exact)
     for (child_table, child, parent_table, parent), (p, _exact, value) in sorted(held.items()):
-        if (child_table, child) not in best and asked(p, value):
+        if (child_table, child) not in best and asked(p, value, (child_table, child)):
             asks.setdefault((child_table, child), []).append((parent_table, parent))
     for slot, (parent_table, parent, chosen) in decide_keys(tables, asks).items():
         best[slot] = (chosen, parent_table, parent, held[(*slot, parent_table, parent)][1])
@@ -653,6 +665,13 @@ def _discover_fks(tables, min_incl):
         fks.append({"from_table": child_table, "from_col": child, "to_table": parent_table, "to_col": parent,
                     "conf": round(p, 2), "inclusion": round(exact, 2), "mapped": exact < min_incl})
     return fks
+
+
+def _all_but_one(held: int, distinct: int) -> bool:
+    """Whether another column holds all of a column's different values but one, of five or more: an order of one customer
+    nobody listed, a boss who is "None". Of nine customers one unlisted left 8/9 of them held, under VALUE_FLOOR, and the
+    sales' tab was read with no names at all (2026-12-25)."""
+    return distinct >= 5 and held >= distinct - 1
 
 
 def _row_pairing(tables, child_table, child, parent_table, parent) -> set:
@@ -724,7 +743,10 @@ def _one_relation_per_pairing(tables, best: dict, order: dict) -> dict:
     is dropped. Tabs that describe the same things repeat their figures: a workbook's tabs of per-state statistics each
     hold the state's total consumers, unique in its tab, and the totals were read as keys between the tabs beside the
     state (fresh dev's CMS marketplace workbook, 2026-12-01; the Decisions API took them at 0.91 to 0.97): each pairs the
-    tabs' rows as the state does. Two keys pairing different rows (an origin and a destination) are two relations. A key
+    tabs' rows as the state does. Two keys pairing different rows (an origin and a destination) are two relations, and so
+    is a key that picks one of the several rows the other pairs with its own: each city names its country, and a country's
+    capital, one of its cities, is told by nothing else ("what is the capital of Tanzania" was answered "3306", the city's
+    number, 2026-12-25); a department's manager is one of its employees, a team's captain one of its players. A key
     and its own reverse (one column of each table, either way) are left to ``relate``, which keeps the first; a key that
     pairs rows only by meaning (none by format) is kept."""
     pairs: dict = {}
@@ -741,11 +763,85 @@ def _one_relation_per_pairing(tables, best: dict, order: dict) -> dict:
             pairing = _row_pairing(tables, slot[0], slot[1], parent_table, parent)
             pairing = pairing if slot[0] == first else {(y, x) for x, y in pairing}
             columns = frozenset((slot, (parent_table, parent)))
-            if pairing and any(pairing <= other for other, kept_columns in held if kept_columns != columns):
+            side = 0 if slot[0] == first else 1     # where a pair holds the key's own row
+            own = {pair[side] for pair in pairing}
+            if pairing and any(pairing <= other and sum(pair[side] in own for pair in other) == len(own) for other, kept_columns in held if kept_columns != columns):
                 del kept[slot]
             else:
                 held.append((pairing, columns))
     return kept
+
+
+def paired_keys(tables, keys) -> list[dict]:
+    """The many-to-one keys of two columns between the tables no key of ``keys`` relates, either way. A workbook of orders
+    by region keys its customers by id and region, a customer standing once a region they buy in, and its products
+    likewise: no column of those tabs names a line alone, so no key was found between any two of them, and "the names of
+    the 3 customers who spent the most in the West region" were their ids (the generated sweep over linked tabs,
+    2026-12-25). Read from the cells and the headers alone: two columns both tables hold under one header (its letters
+    and digits, on one column of each), which the parent fills on every row, no two of its rows alike in both and neither
+    column, no measure with decimals, telling them apart alone; the parent holds VALUE_FLOOR of the child's different
+    pairs, and the child names some of them on several rows. Tables that hold one row a pair each describe the same things
+    side by side (a tab a measure, a row a state and platform), and are left alone, as two tables of one schema are
+    (``discover_fks``). What a key reaches is called by its first column ("Customer ID -> Segment"): the one that tells
+    more of the parent's rows apart, or the other where the first is another key's, a column being one key's. Of several
+    keys that want a column or relate two tables, the one whose parent holds most of the child's pairs."""
+    ends = tuple((edge["from_table"], (edge.get("from_cols") or (edge["from_col"],))[0], edge["to_table"]) for edge in keys)
+    found = memoized("paired_keys", lambda: (ends, content_key(tables)), lambda: _paired_keys(tables, ends), table_cells(tables))
+    return [dict(edge) for edge in found]
+
+
+def _paired_keys(tables, keys):
+    """``keys``: each key as (its table, its first column, the table it names)."""
+    related = {frozenset((child, parent)) for child, _column, parent in keys}
+    taken = {(child, column) for child, column, _parent in keys}
+    layouts = [layout(table["columns"]) for table in tables]
+
+    def headed(table) -> dict:
+        names: dict = {}
+        for column in _profiles(table):
+            names.setdefault(_SQUASH.sub("", column.name.casefold()), []).append(column)
+        return {name: columns[0] for name, columns in names.items() if name and len(columns) == 1}
+
+    def apart(first: _Column, second: _Column) -> set | None:
+        """The parent's pairs, None as soon as two of its rows hold one."""
+        pairs: set = set()
+        if len(first.exact) * len(second.exact) < first.rows:
+            return None
+        for pair in zip(first.keys, second.keys):
+            if pair in pairs:
+                return None
+            pairs.add(pair)
+        return pairs
+
+    found = []
+    held = [headed(table) for table in tables]
+    for t, parent in enumerate(tables):
+        for c, child in enumerate(tables):
+            if c == t or one_schema(layouts[c], layouts[t]) or frozenset((child["name"], parent["name"])) in related:
+                continue
+            shared = [(held[c][name], column) for name, column in held[t].items()
+                      if name in held[c] and column.filled == column.rows and not column.unique and (column.integral or not column.numeric)]
+            for pair in combinations(shared, 2):
+                pair = tuple(sorted(pair, key=lambda ends: -len(ends[1].exact)))
+                (one, first), (two, second) = pair
+                rows = apart(first, second)
+                if rows is None:
+                    continue
+                named = [names for names in zip(one.keys, two.keys) if None not in names]
+                share = len(rows.intersection(named)) / len(set(named)) if named else 0.0
+                if share >= VALUE_FLOOR and len(set(named)) < len(named):
+                    found.append((-share, c, t, one.position, two.position, pair))
+    out = []
+    for share, c, t, _one, _two, pair in sorted(found, key=lambda key: key[:-1]):
+        child, parent = tables[c]["name"], tables[t]["name"]
+        ends = next((ends for ends in (pair, pair[::-1]) if (child, ends[0][0].name) not in taken), None)
+        if ends is None or frozenset((child, parent)) in related:
+            continue
+        related.add(frozenset((child, parent)))
+        taken.add((child, ends[0][0].name))
+        out.append({"from_table": child, "from_cols": tuple(own.name for own, _theirs in ends), "to_table": parent,
+                    "to_cols": tuple(theirs.name for _own, theirs in ends), "conf": round(-share, 2), "inclusion": round(-share, 2)})
+    return out
 
 
 def decide_keys(tables, asks: dict) -> dict:
@@ -762,9 +858,6 @@ def decide_keys(tables, asks: dict) -> dict:
     if not asks:
         return {}
     from concurrent.futures import ThreadPoolExecutor
-
-    import engine.llm as llm
-    from engine.llm import LLMUnavailable, decide, decision_hash, decisions_payload
     named = {str(table["name"]): table for table in tables}
 
     def cell(value):
@@ -817,18 +910,9 @@ def decide_keys(tables, asks: dict) -> dict:
 
     def ask(call):
         batch, state, questions = call
-        digest = (llm.DECISIONS_TRANSPORT, decision_hash(decisions_payload(state, questions)))
-        with _DECIDED_LOCK:
-            fields = _DECIDED.get(digest)
+        fields = _decided(state, questions)
         if fields is None:
-            try:
-                fields = decide(state, questions).fields
-            except LLMUnavailable:
-                return {}
-            with _DECIDED_LOCK:
-                _DECIDED[digest] = fields
-                while len(_DECIDED) > MEMO_DECISIONS:
-                    _DECIDED.pop(next(iter(_DECIDED)))
+            return {}
         out = {}
         for n, slot in enumerate(batch):
             probabilities = fields[f"k{n}"]
@@ -843,6 +927,80 @@ def decide_keys(tables, asks: dict) -> dict:
         for part in pool.map(ask, calls):
             found.update(part)
     return found
+
+
+def _decided(state, questions) -> dict | None:
+    """A Decisions call about keys, its answers kept in the process by its body and the transport that answered it
+    (MEMO_DECISIONS); None where it cannot be answered."""
+    import engine.llm as llm
+    from engine.llm import LLMUnavailable, decide, decision_hash, decisions_payload
+    digest = (llm.DECISIONS_TRANSPORT, decision_hash(decisions_payload(state, questions)))
+    with _DECIDED_LOCK:
+        fields = _DECIDED.get(digest)
+    if fields is None:
+        try:
+            fields = decide(state, questions).fields
+        except LLMUnavailable:
+            return None
+        with _DECIDED_LOCK:
+            _DECIDED[digest] = fields
+            while len(_DECIDED) > MEMO_DECISIONS:
+                _DECIDED.pop(next(iter(_DECIDED)))
+    return fields
+
+
+def own_keys(tables, keys) -> list[dict]:
+    """The keys of a table's lines into the table itself: "Reports to" holds the Staff ID of the person's boss, "Replaces"
+    the number of another part. "Who is Rosa Diaz's boss?" was answered "E11", the staff list's own line for him never
+    read (2026-12-25). A child column holds at least two different values, VALUE_FLOOR of them cells of another column whose
+    cells are all filled and different, or all but one, and seldom the one on its own line; the Decisions API says of each such column
+    which it names the table's rows by, if any, since a rank's small numbers hold every other small number too. None for a
+    column ``keys`` already relates to another table. Read on the cells' texts: a sheet writes its own numbers one way."""
+    related = frozenset((key["from_table"], str(column)) for key in keys for column in (key.get("from_cols") or (key.get("from_col"),)))
+    found = memoized("own_keys", lambda: (sorted(related), content_key(tables)), lambda: _own_keys(tables, related), table_cells(tables))
+    return [dict(key) for key in found]
+
+
+def _own_keys(tables, related: frozenset) -> list[dict]:
+    asks = []
+    for table in tables:
+        columns = [[None if value is None or str(value).strip() == "" else str(value).strip() for value in cells(table, at)] for at in range(len(table["columns"]))]
+        unique = {at: set(column) for at, column in enumerate(columns) if len(column) > 2 and None not in column and len(set(column)) == len(column)}
+        candidates = {}
+        for at, column in enumerate(columns) if unique else ():
+            held = set(column) - {None}
+            if len(held) < 2 or (table["name"], str(table["columns"][at])) in related:
+                continue
+            into = [other for other, values in unique.items() if other != at and (len(held & values) >= VALUE_FLOOR * len(held) or _all_but_one(len(held & values), len(held)))
+                    and 2 * sum(mine == theirs for mine, theirs in zip(column, columns[other])) < len(column)]
+            if into:
+                candidates[at] = into
+        if candidates:
+            asks.append((table, columns, candidates))
+
+    def ask(call):
+        table, columns, candidates = call
+        named = [str(column) for column in table["columns"]]
+        first = list(range(min(len(table["rows"]), STATE_ROWS)))
+        wanted = {columns[at][row] for at in candidates for row in first} - {None}
+        further = [row for row in range(len(first), len(table["rows"])) if any(columns[other][row] in wanted for into in candidates.values() for other in into)][:STATE_ROWS]
+        state = {"table": {"name": str(table["name"]), "columns": named, "rows": [[(column[row] or "")[:60] for column in columns] for row in (*first, *further)]}}
+        questions = {f"k{at}": {"instructions": OWN_KEY_QUESTION.format(column=named[at]),
+                                "criteria": {**{f"p{other}": f'column "{named[other]}"' for other in into}, "none": "none of them"}} for at, into in candidates.items()}
+        fields = _decided(state, questions) or {}
+        out = []
+        for at, into in candidates.items():
+            read = fields.get(f"k{at}", {})
+            other = max(into, key=lambda other: read.get(f"p{other}", 0.0))
+            if read.get(f"p{other}", 0.0) >= DECIDE_FLOOR:
+                out.append({"from_table": table["name"], "from_col": table["columns"][at], "to_table": table["name"], "to_col": table["columns"][other], "conf": round(read[f"p{other}"], 2)})
+        return out
+    if not asks:
+        return []
+    from concurrent.futures import ThreadPoolExecutor
+    from engine import request_timing
+    with request_timing.span("own_keys"), ThreadPoolExecutor(max_workers=min(8, len(asks))) as pool:
+        return [key for part in pool.map(ask, asks) for key in part]
 
 
 def key_mapping(tables, edge) -> list[tuple[str, str]]:

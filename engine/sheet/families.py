@@ -86,6 +86,7 @@ def merge_tables(tables: list[Table], member_names: list[str], key_name: str, ba
     axes: list[Axis] = []
     seen_axes: set[tuple[str, tuple[int, ...]]] = set()
     stated: dict[int, dict[str, float]] = {}
+    totals: dict[int, tuple[str, ...]] = {}
     member_lines: list[Counter] = []
     for table, member in zip(tables, member_names):
         mapping: dict[int, int] = {}
@@ -95,19 +96,27 @@ def merge_tables(tables: list[Table], member_names: list[str], key_name: str, ba
             if at is None or at in mapping.values():
                 at = len(columns)
                 columns.append(Column(position=at, col=column.col, letter=column.letter, name=column.name, path=column.path, header_cells=column.header_cells, role=column.role, kind=column.kind,
-                                      format_kind=column.format_kind, unit=column.unit, hidden=column.hidden, filled=0, distinct=0))
+                                      format_kind=column.format_kind, unit=column.unit, hidden=column.hidden, filled=0, distinct=0, items=column.items, marks=column.marks, times=column.times, no_year=column.no_year))
                 by_exact[exact] = at
                 by_mask[mask] = at
             mapping[column.position] = at
             columns[at].filled += column.filled
             columns[at].distinct = max(columns[at].distinct, column.distinct)
+            columns[at].items = columns[at].items or column.items     # a member with few such cells shows no list of its own
+            columns[at].times = columns[at].times or column.times
+            columns[at].no_year = columns[at].no_year or column.no_year
+            columns[at].marks = tuple(dict.fromkeys((*columns[at].marks, *column.marks)))
         for column in table.columns:     # what a member's row total adds up, at the family's positions: the first member's stands
             if column.adds and not columns[mapping[column.position]].adds:
                 columns[mapping[column.position]].adds = tuple(mapping[position] for position in column.adds)
+            if column.of and not columns[mapping[column.position]].of:     # and the columns whose cells one of it is read from
+                columns[mapping[column.position]].of = tuple(mapping[position] for position in column.of)
         for position, values in table.stated.items():     # a member's stated values, at the family's positions, each at its least probability
             held = stated.setdefault(mapping[position], {})
             for value, probability in values.items():
                 held[value] = min(probability, held.get(value, probability))
+        for position, marked in table.totals.items():
+            totals[mapping[position]] = tuple(dict.fromkeys((*totals.get(mapping[position], ()), *marked)))
         for source, target in ((table.lines, lines), (table.printed, printed)):
             for line in source:
                 cells = {0: _member_cell(line, member)}
@@ -123,19 +132,23 @@ def merge_tables(tables: list[Table], member_names: list[str], key_name: str, ba
                 axes.append(Axis(axis.kind, axis.name, key[1]))
     context = Context(tab=first.tab, titles=first.context.titles, unit=first.context.unit, unit_address=first.context.unit_address)
     merged = Table(tab=first.tab, index=first.index, name=first.name, columns=columns, lines=lines, printed=printed, header_rows=first.header_rows, first_row=first.first_row, last_row=first.last_row,
-                   context=context, axes=tuple(axes), strays=tuple(strays), stated=stated)
+                   context=context, axes=tuple(axes), strays=tuple(strays), stated=stated, totals=totals)
     overlap, twice = _overlaps(member_names, member_lines)
     return Family(name=first.name, basis=basis, members=tuple((t.tab, t.index) for t in tables), table=merged, overlap=overlap, adds_twice=twice)
 
 
 def find_families(tabs: list[TabModel]) -> list[Family]:
-    """Families across tabs and repeated blocks on a tab, in workbook order. A table joins the first family it matches; order of tabs decides, so the result does not depend on hashing."""
+    """Families across tabs and repeated blocks on a tab, in workbook order. A table joins the first family it matches; order of tabs decides, so the result does not depend on hashing.
+
+    Blocks are one table's by the headers they show: a column with none is passed over. A list of states ran down the left half of a page and on down the right, where a
+    column of footnote marks stood beside the figures; the halves were no family, and "which state spent the least" was read of one half (2026-12-25)."""
     families: list[Family] = []
     for tab in tabs:
         blocks: dict[tuple[str, ...], list[Table]] = {}
         for table in tab.tables:
-            if table.block:
-                blocks.setdefault(tuple(c.name.lower() for c in table.columns), []).append(table)
+            named = tuple(c.name.lower() for c in table.columns if c.path)
+            if table.block and named:
+                blocks.setdefault(named, []).append(table)
         for key in blocks:
             group = blocks[key]
             if len(group) >= 2:

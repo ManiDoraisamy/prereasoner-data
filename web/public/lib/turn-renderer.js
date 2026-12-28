@@ -225,7 +225,7 @@
   // Sheets add-on: a short name, a plain-English sentence, the live "working" line, the tables a step
   // was built from, and the backend that produced its rows. Every op has a name: a projection used the
   // engine's label, which carries the decomposition leaf's id, and read "purch result" (2026-10-01).
-  var STEP_NAMES = {join: 'combined', world_join: 'reference lookup', world_filter: 'filtered',
+  var STEP_NAMES = {arrange: 'rearranged', join: 'combined', world_join: 'reference lookup', world_filter: 'filtered',
     filter: 'filtered', cross: 'candidate pairs', anti_join: 'not yet matched', time_filter: 'date filter',
     having: 'filtered', group_agg: 'total', yoy: 'year-over-year', running: 'running total',
     divide: 'ratio', share: 'share', topn: 'top results', sort: 'sorted', select: 'selected columns'};
@@ -257,6 +257,9 @@
     // The own-data trail's lookup of each line's exchange rate is its own sheet beside the lookup of what the
     // request's links reach; both read "reference lookup" (owner, 2026-12-15: "and then the Forex lookup").
     if (op === 'world_join' && /(^|_)rates$/.test(String(view.logical_name || ''))) return 'exchange rates';
+    // Two tables laid out anew are two sheets, numbered as the trail numbers its stages (SR18): "rearranged 2".
+    var numbered = op === 'arrange' && /_(\d+)$/.exec(String(view.logical_name || ''));
+    if (numbered) return STEP_NAMES.arrange + ' ' + numbered[1];
     // A cross of one line onto each line of another sheet is no set of candidate pairs: the engine labels it by what
     // it puts beside them ("beside Amount where Customer = 'Bob'", engine/deterministic/service.py BESIDE), 2026-12-16
     if (op === 'cross' && /^beside /.test(String(view.label || ''))) return 'compared';
@@ -288,6 +291,9 @@
 
   function stepDescription(view) {
     var label = (view && view.label) || '', op = view && view.op, match;
+    // The upload laid out another way before anything is computed: its label says how (engine/sheet/arranged.py SAID,
+    // docs/SHEETS_AS_REASONING.md SR22).
+    if (op === 'arrange') return 'Rearranged the sheet: ' + label + '.';
     if (op === 'join') {
       // Only a "join a + b" label names the tables; the emitter's own label is just "combined", which
       // read "Combined combined into one table." on orders-tiers (2026-10-01).
@@ -344,6 +350,7 @@
 
   function stepStatus(view) {
     switch (view && view.op) {
+      case 'arrange': return 'Rearranging the sheet…';
       case 'join': return 'Combining your tables…';
       case 'world_join': return 'Looking up world facts…';
       case 'world_filter': case 'filter': case 'having': return 'Filtering the rows…';

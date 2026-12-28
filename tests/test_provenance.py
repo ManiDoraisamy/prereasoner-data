@@ -146,6 +146,44 @@ def test_a_computed_quantity_is_marked_and_a_derived_key_is_not():
     assert [record.get("measure", False) for record in view["column_provenance"]] == [False, True]
 
 
+def test_a_sheet_over_a_rearranged_one_keeps_what_its_columns_are_of():
+    """A sheet the engine laid out another way has columns no upload is headed by (docs/SHEETS_AS_REASONING.md SR22): with
+    each year of "Table 20" a line, "Year" and "Public" are the upload's cells. The Result of a trail that reads it, the one
+    sheet whose columns come without badges (engine/deterministic/service.py overlay_result), heads them so: the year
+    Private first came above 100 was badged as calculated (2026-12-25), or as another upload's Year, and a year grouped
+    there would have read "2,018" in the reply, which formats a measure (engine/answer_presentation.py). A change stays
+    computed. Contrast: a sheet that reads the other upload keeps its own Year."""
+    def of(column, table="Table 20"):
+        return {"kind": "input", "source": "upload", "table": table, "column": column}
+
+    change = {"kind": "derived", "source": "Prereasoner", "column": "change", "operation": "change"}
+    tables = [{"name": "Table 20", "columns": ["Kind", "2018", "2019"], "rows": []}, {"name": "visits", "columns": ["Year", "Visitors"], "rows": []}]
+    # the sheets as a run records them: the store's columns, each beside the badge that heads it
+    laid = {"columns": ["_a0__c0_t", "_a0__c1_t", "_a0__c2_t"], "rows": [], "column_provenance": [of("Year"), of("Public"), change]}
+    views = [
+        {"name": "a_rearranged", "op": "arrange", "inputs": ["Table 20"], **laid},
+        {"name": "a_filtered", "op": "filter", "inputs": ["a_rearranged"], **laid},
+        {"name": "a_total", "op": "group_agg", "inputs": ["a_filtered"], "columns": ["Year", "total Public"], "rows": []},
+        {"name": "b_filtered", "op": "filter", "inputs": ["visits"], "columns": ["_t1__c0_t"], "rows": [], "column_provenance": [of("Year", "visits")]},
+        {"name": "b_total", "op": "group_agg", "inputs": ["b_filtered"], "columns": ["Year", "total Visitors"], "rows": []},
+    ]
+    context = ProvenanceContext(tables, uploaded_count=2)
+    *_laid, total, _visited, visitors = context.decorate_response({"views": views})["views"]
+    assert total["column_provenance"][0] == of("Year") and total["column_provenance"][1]["measure"] is True, total["column_provenance"]
+    assert visitors["column_provenance"][0] == of("Year", "visits"), visitors["column_provenance"]
+
+    shown = {"columns": ["Year", "Public", "change"], "rows": [["2018", 90, -60]]}
+    response = {"views": [*views[:2], {"name": "a_top_results", "op": "topn", "inputs": ["a_filtered"], **shown}], "result": shown}
+    served = context.decorate_response(response)
+    assert served["views"][-1]["column_provenance"] == served["result"]["column_provenance"] == [of("Year"), of("Public"), change], served["result"]["column_provenance"]
+    emitted = []
+    emit = ProvenanceContext(tables, uploaded_count=2).wrap_emitter(lambda node, value, merge=False: emitted.append(value))
+    for at, view in enumerate(response["views"]):
+        emit(f"views/{at}", view)
+    emit("result", shown)
+    assert emitted[-1]["column_provenance"] == served["result"]["column_provenance"], "a streamed answer's badges are the served one's"
+
+
 def test_world_join_prefers_the_registered_publisher_over_a_wikidata_fallback():
     context = ProvenanceContext([
         {"name": "orders", "columns": ["country_code"], "rows": []},
@@ -478,6 +516,7 @@ TESTS = [
     test_http_and_stream_paths_emit_the_same_provenance_shape,
     test_result_uses_typed_expression_even_when_alias_matches_input_column,
     test_a_computed_quantity_is_marked_and_a_derived_key_is_not,
+    test_a_sheet_over_a_rearranged_one_keeps_what_its_columns_are_of,
     test_world_join_prefers_the_registered_publisher_over_a_wikidata_fallback,
     test_asserted_currency_column_is_conversation_provenance,
 ]

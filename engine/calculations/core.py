@@ -403,11 +403,13 @@ def compose_row_plans(plans: tuple[CalculationPlan, ...]) -> CalculationPlan | N
     )
 
 
-def describe_computation(query: Query) -> ComputationEvidence:
-    """Describe arithmetic and guaranteed predicates from typed AST nodes, never SQL text."""
+def describe_computation(query: Query, order: tuple[int, ...] | None = None) -> ComputationEvidence:
+    """Describe arithmetic and guaranteed predicates from typed AST nodes, never SQL text. The outputs stand as the
+    answer's columns do, which the Result's badges read by place (engine/provenance.py): ``order``, the place in the query
+    of each, where the answer gives them in another order (engine/program/execute.py answer_order)."""
     if isinstance(query, SetQuery):
-        left = describe_computation(query.left)
-        right = describe_computation(query.right)
+        left = describe_computation(query.left, order)
+        right = describe_computation(query.right, order)
         return ComputationEvidence(
             left.branches + right.branches,
             verified=left.verified and right.verified,
@@ -421,7 +423,7 @@ def describe_computation(query: Query) -> ComputationEvidence:
             aggregate_functions(item.expression),
             expression_columns(item.expression),
         )
-        for item in query.select
+        for item in (query.select if order is None else [query.select[at] for at in order])
     )
     joins = tuple(JoinFact(join.predicates) for join in query.joins)
     return ComputationEvidence((BranchEvidence(

@@ -11,7 +11,8 @@ holds at most 2,000 columns in a table, four of them a position, and a table the
 workbook's tab of flows, four keys into a table of 119 columns: 500 positions).
 
 A column of days whose cells write a time of day (CatalogTable.time_columns) also holds c{p}_h, its cell's hour of the day
-(0 to 23), once a query reads it (RequestTables.ensure_hours): a part of the day compares it and the hour groups group by it.
+(0 to 23), and c{p}_m, its day and that time ("2021-07-19 21:49:55"), each once a query reads it (RequestTables.ensure_times):
+a part of the day compares the hour and the hour groups group by it, and a rank of lines by the latest goes by the moment.
 
 Two views of the sheet itself, laid out as _t3_peers is, are loaded once a query reads them: _t3_columns holds one row per own
 column of the table (columns_table), and _t3_blanks one row per blank cell of an own column on a line (blanks_table).
@@ -23,7 +24,7 @@ import sqlite3
 
 from engine.prepared import connect
 from engine.program.catalog import Catalog, CatalogTable
-from engine.program.semantics import band_of, bands_name
+from engine.program.semantics import band_labels, bands_name, bands_named
 from engine.sql_ast import column_refs
 
 
@@ -74,6 +75,12 @@ def position_of(column: str) -> int | None:
     return int(stored.group(1)) if stored else None
 
 
+def key_column(position: int) -> str:
+    """On the side of a table (trail_table), the key of the line that a column of the table's own reaches in the same
+    table (Catalog.keys_again): the number of the one a rep reports to, beside the rep's own "reports to"."""
+    return f"c{position}_k"
+
+
 def words_column(position: int) -> str:
     """A text column's number of words per line: stored with the position for prose (CatalogTable.prose_columns), for
     any other text column once a query measures it (RequestTables.ensure_lengths)."""
@@ -88,9 +95,29 @@ def characters_column(position: int) -> str:
 
 def hour_column(position: int) -> str:
     """A time column's hour of the day per line, 0 to 23 (CatalogTable.time_columns: the whole hours of the line's
-    minutes after midnight), NULL where the cell holds no time. Stored once a query reads it (RequestTables.ensure_hours):
+    minutes after midnight), NULL where the cell holds no time. Stored once a query reads it (RequestTables.ensure_times):
     "how many respondents have a submitted at before 6 am" had no column to compare (2026-12-23)."""
     return f"c{position}_h"
+
+
+def moment_column(position: int) -> str:
+    """A time column's day and time of day per line, as text (CatalogTable.moments), NULL where the cell holds no day. Stored
+    once a query reads it (RequestTables.ensure_times): "who made the very latest entry in the log" went by the days
+    alone, and four lines of one day tied (2026-12-25)."""
+    return f"c{position}_m"
+
+
+def grain_column(position: int, grain: str) -> str:
+    """The week, quarter, half year or decade (names.STORED_GRAINS) the day of each line's cell stands in, as an answer
+    names it (CatalogTable.grains_held), NULL where the cell holds no day. Stored once a query reads it
+    (RequestTables.ensure_times): "what were sales per quarter" had only months and years to group by (2026-12-26)."""
+    return f"c{position}_g {grain}"
+
+
+def grain_of(column: str) -> str | None:
+    """The grain a grain_column is of, else None."""
+    match = _GRAINED.fullmatch(column)
+    return match.group(1) if match else None
 
 
 def peers_table(table_id: str) -> str:
@@ -125,15 +152,19 @@ def sheet_view_of(sql_name: str) -> str | None:
     return match.group(1) if match else None
 
 
-LOOKUP, RATES = "lookup", "rates"
-_TRAIL = re.compile(r"_([a-z]\d+)_(lookup|rates|[a-z]\d+)")
+LOOKUP, RATES, FIGURES, READ, RANGES = "lookup", "rates", "figures", "read", "ranges"
+_TRAIL = re.compile(r"_([a-z]\d+)_(lookup|rates|figures|read|ranges|[a-z]\d+)")
 _RATE = re.compile(r"c(\d+)_(rate|day)")
+_FIGURE = re.compile(r"c(\d+)_(now|was)")
 
 
 def trail_table(table_id: str, part: str) -> str:
     """A side of store table ``table_id`` that a decided reading's trail joins (engine/program/lowering.py trail): its
     ``lookup`` (a view of the columns the request's links reach in the knowledgebase), a catalog table's id (a view of
-    the columns a key holds from that table) or its ``rates`` (each converted column's rate and the rate's day)."""
+    the columns a key holds from that table), its ``read`` (a view of the columns the engine reads out of the upload's
+    cells: Catalog.read_out), its ``rates`` (each converted column's rate and the rate's day), its ``ranges`` (the range the
+    question states that each line's number is in: range_column) or, of a table laid out by change, its ``figures`` (the
+    two figures each change is computed from)."""
     return f"_{table_id}_{part}"
 
 
@@ -159,14 +190,52 @@ def rate_of(column: str) -> tuple[int, str] | None:
     return (int(match.group(1)), match.group(2)) if match else None
 
 
-def items_table(table_id: str) -> str:
-    """The melted view of a table's list columns: one row an item of a cell (CatalogTable.items)."""
-    return f"_{table_id}_items"
+def now_column(position: int) -> str:
+    """Each line's own figure, of the two the change at ``position`` is computed from, in its trail's figures table."""
+    return f"c{position}_now"
 
 
-def bands_table(table_id: str) -> str:
-    """A table's lines by the stated ranges of its number columns: one row a line in a range (RequestTables.ensure_bands)."""
-    return f"_{table_id}_bands"
+def was_column(position: int) -> str:
+    """The one before it, which the change is taken from."""
+    return f"c{position}_was"
+
+
+def figure_of(column: str) -> tuple[int, str] | None:
+    """(the change's position, "now" or "was") of a figures table's column, else None."""
+    match = _FIGURE.fullmatch(column)
+    return (int(match.group(1)), match.group(2)) if match else None
+
+
+def items_table(table_id: str, position: int) -> str:
+    """The items of a table's list column at ``position``: one row an item of a cell (CatalogTable.items), beside its line."""
+    return f"_{table_id}_items_{position}"
+
+
+_ITEMS = re.compile(r"_([a-z]\d+)_items_(\d+)")
+
+
+def items_of(sql_name: str) -> tuple[str, int] | None:
+    """(catalog table id, position of the list column) of an items_table name, else None."""
+    match = _ITEMS.fullmatch(sql_name)
+    return (match.group(1), int(match.group(2))) if match else None
+
+
+def range_column(position: int, bands: tuple[str, ...], unit: str = "") -> str:
+    """The range of each line's number at ``position`` among those a question states (CatalogTable.ranges_held), as an
+    answer names it, NULL where the number is in none. Its name says the ranges, and the unit they are stated in where the
+    column's figures are counted in another. Stored once a query reads it (RequestTables.ensure_ranges)."""
+    return f"c{position}_r {bands_name(bands)}" + (f" in {unit}" if unit else "")
+
+
+def _ranges_and_unit(column: str) -> tuple[tuple[str, ...], str] | None:
+    match = _RANGED.fullmatch(column)
+    return (bands_named(match.group(1)), match.group(2) or "") if match else None
+
+
+def ranges_of(column: str) -> tuple[str, ...] | None:
+    """The ranges a range_column names, as an answer does, else None."""
+    held = _ranges_and_unit(column)
+    return band_labels(*held) if held is not None else None
 
 
 ONE_ROW = "_one"
@@ -182,8 +251,6 @@ PEER_FOLD = "_f"
 PEER_NUMBER = "_n"
 POSITION = "position"     # a peer cell's column, by its place in the table
 ITEM = "_item"
-BANDS = "_bands"     # the stated ranges a row is of, by their edges (semantics.bands_name)
-BAND = "_band"       # the range the line's number is in, as written ("18-30")
 
 
 INTEGER, TEXT, REAL, DATE = "integer", "text", "real", "date"     # what a store column holds; a day is ISO text
@@ -191,11 +258,17 @@ INTEGER, TEXT, REAL, DATE = "integer", "text", "real", "date"     # what a store
 
 LINE_LAYOUT = ((LINE, INTEGER), (ROLE, TEXT), (LABEL, TEXT), (LABEL_LENGTH, INTEGER), (SECTION_FOLD, TEXT), (SECTION_TEXT, TEXT), (SECTION_PATH, TEXT))
 PEERS_LAYOUT = ((LINE, INTEGER), (ROLE, TEXT), (LABEL, TEXT), (SECTION_FOLD, TEXT), (SECTION_PATH, TEXT), (PEER_NAME, TEXT), (PEER_FOLD, TEXT), (PEER_NUMBER, REAL), (POSITION, INTEGER))
-ITEMS_LAYOUT = ((LINE, INTEGER), ("position", INTEGER), (ITEM, TEXT))
-BANDS_LAYOUT = ((LINE, INTEGER), ("position", INTEGER), (BANDS, TEXT), (BAND, TEXT))
-_STORED = re.compile(r"c(\d+)_[tfndwch]")
+ITEMS_LAYOUT = ((LINE, INTEGER), (ITEM, TEXT))
+_STORED = re.compile(r"c(\d+)_(?:[tfndwchkm]|g \w+|r .+)")
 _MEASURED = re.compile(r"c(\d+)_[cw]")
-_TIMED = re.compile(r"c(\d+)_h")
+_TIMED = re.compile(r"c(\d+)_(?:[hm]|g \w+)")
+_GRAINED = re.compile(r"c\d+_g (\w+)")
+_RANGED = re.compile(r"c\d+_r (.+?)(?: in (\S+))?")
+
+
+def _timed_kind(column: str) -> str:
+    """What an hour, a moment or a grain column holds: a whole number, or text."""
+    return INTEGER if column == hour_column(position_of(column)) else TEXT
 
 
 def counted_with_position(table: CatalogTable) -> frozenset[int]:
@@ -227,11 +300,12 @@ def _position_cells(table: CatalogTable, positions) -> list[list]:
     prose = set(table.prose_columns)
     words = {position: table.words(position) for position in positions if position in prose}
     characters = {position: table.characters(position) for position in positions if position in counted_with_position(table)}
+    printed = {position: table.printed(position) for position in positions}
     rows = []
     for i in range(len(table.lines)):
         row = []
         for position in positions:
-            row.extend((table.written[position][i], table.folds[position][i], table.numbers[position][i], table.days[position][i]))
+            row.extend((printed[position][i], table.folds[position][i], table.numbers[position][i], table.days[position][i]))
             if position in words:
                 row.append(words[position][i])
             if position in characters:
@@ -266,15 +340,25 @@ def measured_columns(query, catalog: Catalog) -> dict[str, set[str]]:
     return out
 
 
-def timed_positions(query, catalog: Catalog) -> dict[str, set[int]]:
-    """{catalog table id -> the positions whose hour column ``query`` reads}: the time columns it keeps lines by a part
-    of the day of, or groups by the hour of."""
-    out: dict[str, set[int]] = {}
+def timed_columns(query, catalog: Catalog) -> dict[str, set[str]]:
+    """{catalog table id -> the hour, the moment and the grain columns ``query`` reads}: of the time columns it keeps lines by
+    a part of the day of, groups by the hour of, or ranks or lists lines by the moment of, and of the columns of days or
+    years whose weeks, quarters, half years or decades are its groups."""
+    out: dict[str, set[str]] = {}
     for ref in column_refs(query):
         table_id = table_id_of(ref.table) if ref.table.startswith("_") else None
-        stored = _TIMED.fullmatch(ref.name)
-        if stored and table_id in catalog.by_id:
-            out.setdefault(table_id, set()).add(int(stored.group(1)))
+        if _TIMED.fullmatch(ref.name) and table_id in catalog.by_id:
+            out.setdefault(table_id, set()).add(ref.name)
+    return out
+
+
+def ranged_columns(query, catalog: Catalog) -> dict[str, set[str]]:
+    """{catalog table id -> the range columns ``query`` reads}: of the number columns it groups lines by the stated ranges of."""
+    out: dict[str, set[str]] = {}
+    for ref in column_refs(query):
+        table_id = table_id_of(ref.table) if ref.table.startswith("_") else None
+        if table_id in catalog.by_id and ranges_of(ref.name) is not None:
+            out.setdefault(table_id, set()).add(ref.name)
     return out
 
 
@@ -328,12 +412,13 @@ class RequestTables:
         self.connection.execute(f'INSERT INTO "{ONE_ROW}" VALUES (1)')
         self._held: dict[str, set[int]] = {}      # a loaded table -> the positions it stores
         self._measured: dict[str, set[str]] = {}  # a loaded table -> the count columns of text positions a query measured (ensure_lengths)
-        self._timed: dict[str, set[int]] = {}     # a loaded table -> the time positions whose hour a query read (ensure_hours)
+        self._timed: dict[str, set[str]] = {}     # a loaded table -> the hour and moment columns of time positions a query read (ensure_times)
         self._sides: dict[tuple[str, str], set[int]] = {}     # a trail side (table, part) -> the positions it shows
         self._peers_loaded: set[str] = set()
         self._items_loaded: set[str] = set()
-        self._bands_loaded: set[tuple] = set()
+        self._ranged: dict[str, set[str]] = {}    # a loaded table -> the range columns a query read (ensure_ranges)
         self._sheet_loaded: set[str] = set()     # each view of the sheet itself loaded (columns_table, blanks_table)
+        self._figures_loaded: set[str] = set()
 
     def ensure(self, table_id: str, positions=()) -> None:
         """The SQL table of ``table_id`` loaded, with the stored columns of ``positions``: its lines on first use, a
@@ -357,8 +442,10 @@ class RequestTables:
             self.ensure(table_id, positions)
         for table_id, columns in measured_columns(query, self.catalog).items():
             self.ensure_lengths(table_id, columns)
-        for table_id, positions in timed_positions(query, self.catalog).items():
-            self.ensure_hours(table_id, positions)
+        for table_id, columns in timed_columns(query, self.catalog).items():
+            self.ensure_times(table_id, columns)
+        for table_id, columns in ranged_columns(query, self.catalog).items():
+            self.ensure_ranges(table_id, columns)
 
     def ensure_lengths(self, table_id: str, columns) -> None:
         """The count columns (words_column, characters_column) a query reads of text positions that do not hold them
@@ -384,21 +471,24 @@ class RequestTables:
         held.update(column for column, _position, _words in missing)
         self.connection.commit()
 
-    def ensure_hours(self, table_id: str, positions) -> None:
-        """The hour column (hour_column) of the time ``positions`` a query reads: added to the table and filled line by
-        line, once, as a measured text's characters are."""
+    def ensure_times(self, table_id: str, columns) -> None:
+        """The hour and the moment columns (hour_column, moment_column) of time positions, and the grain columns
+        (grain_column), among ``columns``, those a query reads: added to the table and filled line by line, once, as a
+        measured text's characters are."""
         table = self.catalog.table(table_id)
         held = self._timed.setdefault(table_id, set())
-        missing = sorted((set(positions) & table.time_columns) - held)
+        missing = sorted(column for column in set(columns) - held if _TIMED.fullmatch(column) and (grain_of(column) is not None or position_of(column) in table.time_columns))
         if not missing:
             return
-        self.ensure(table_id, missing)
+        self.ensure(table_id, sorted({position_of(column) for column in missing}))
         name = sql_table(table_id)
-        for position in missing:
-            column = hour_column(position)
-            self.connection.execute(f'ALTER TABLE "{name}" ADD COLUMN "{column}" {_STORAGE[INTEGER]}')
-            self.connection.executemany(f'UPDATE "{name}" SET "{column}" = ? WHERE "{LINE}" = ?',
-                                        ((None if minutes is None else minutes // 60, i) for i, minutes in enumerate(table.times(position))))
+        for column in missing:
+            position = position_of(column)
+            grain = grain_of(column)
+            cells = (table.grains_held(position, grain) if grain is not None else
+                     [None if minutes is None else minutes // 60 for minutes in table.times(position)] if column == hour_column(position) else table.moments(position))
+            self.connection.execute(f'ALTER TABLE "{name}" ADD COLUMN "{column}" {_STORAGE[_timed_kind(column)]}')
+            self.connection.executemany(f'UPDATE "{name}" SET "{column}" = ? WHERE "{LINE}" = ?', ((cell, i) for i, cell in enumerate(cells)))
         held.update(missing)
         self.connection.commit()
 
@@ -441,25 +531,27 @@ class RequestTables:
         for part, positions in parts.items():
             name = trail_table(table_id, part)
             # the other table's own key of each line, a key of this table's or one a key holds (Catalog.parent)
-            keys = [position for position in positions if (self.catalog.parent(table_id, position) or (None,))[0] == part]
+            # (that of one of its own that keys it again, beside the column: key_column)
+            again = [position for position in positions if self.catalog.keys_again(table_id, position, part)]
+            keys = [position for position in positions if position not in again and (self.catalog.parent(table_id, position) or (None,))[0] == part]
             # an own column of the other table that restates one of this table's (Catalog.restates): its cells, on
             # that table's side only
             restated = [position for position in positions if position not in keys and self.catalog.restates(table_id, position, part)]
             layout = position_layout(table, [position for position in positions if position not in keys and position not in restated], self._measured.get(table_id, ()))
-            layout += [(hour_column(position), INTEGER) for position in positions if position not in keys and position not in restated and position in self._timed.get(table_id, ())]
+            layout += [(column, _timed_kind(column)) for column in sorted(self._timed.get(table_id, ())) if (position := position_of(column)) in positions and position not in keys and position not in restated]
             columns = ", ".join(f'"{column}"' for column, _kind in layout)
             if part not in self.catalog.by_id:
                 self.connection.execute(f'DROP VIEW IF EXISTS "{name}"')
                 self.connection.execute(f'CREATE VIEW "{name}" AS SELECT "{LINE}", {columns} FROM "{sql_table(table_id)}"')
                 continue
             rows = self.connection.execute(f'SELECT "{LINE}"{", " if columns else ""}{columns} FROM "{sql_table(table_id)}" ORDER BY "{LINE}"').fetchall()
-            parents = [self.catalog.parent(table_id, key) for key in keys]
+            parents = [self.catalog.parent(table_id, key) for key in (*keys, *again)]
             written = [(self.catalog.table(other).written[at], lines) for other, at, lines in parents]
             for position in restated:
                 key, at = self.catalog.restates(table_id, position, part)
                 other, _key, lines = self.catalog.parents[(table_id, key)]
                 written.append((self.catalog.table(other).written[at], lines))
-            layout += [(text_column(position), TEXT) for position in (*keys, *restated)]
+            layout += [(name, TEXT) for name in (*map(text_column, keys), *map(key_column, again), *map(text_column, restated))]
             definition = ", ".join(f'"{column}" {_STORAGE[kind]}' for column, kind in layout)
             self.connection.execute(f'DROP TABLE IF EXISTS "{name}"')
             self.connection.execute(f'CREATE TABLE "{name}" ("{LINE}" INTEGER PRIMARY KEY, {definition})')
@@ -478,36 +570,61 @@ class RequestTables:
                 ([i, *(cell for rates in read for cell in (rates.rates[i], rates.days[i]))] for i in range(len(table.lines))))
         self.connection.commit()
 
-    def ensure_items(self, table_id: str) -> None:
-        """A table's lines and the melted view of its list columns' items (items_table): a line, a column's position,
-        an item; a line holds an item as often as its cell lists it."""
-        if table_id in self._items_loaded:
+    def ensure_figures(self, table_id: str) -> None:
+        """The two figures of the upload each change of a table laid out by change is computed from, line by line
+        (CatalogTable.steps): the side its rearranged sheet shows beside the changes, loaded once."""
+        if table_id in self._figures_loaded:
+            return
+        table = self.catalog.table(table_id)
+        columns = [column for position in sorted(table.steps) for column in (now_column(position), was_column(position))]
+        name = trail_table(table_id, FIGURES)
+        self.connection.execute(f'CREATE TABLE "{name}" ("{LINE}" INTEGER PRIMARY KEY, {", ".join(f"{chr(34)}{column}{chr(34)} TEXT" for column in columns)})')
+        figures = [table.step_figures(position) for position in sorted(table.steps)]
+        self.connection.executemany(f'INSERT INTO "{name}" VALUES ({",".join("?" * (1 + len(columns)))})',
+                                    ([i, *(cell for held in figures for cell in held[i])] for i in range(len(table.lines))))
+        self.connection.commit()
+        self._figures_loaded.add(table_id)
+
+    def ensure_items(self, table_id: str, position: int) -> None:
+        """A table's lines and the items of its list column at ``position`` (items_table): a line, an item; a line holds an
+        item as often as its cell lists it."""
+        name = items_table(table_id, position)
+        if name in self._items_loaded:
             return
         self.ensure(table_id)
         table: CatalogTable = self.catalog.table(table_id)
-        name = items_table(table_id)
         definition = ", ".join(f'"{column}" {_STORAGE[kind]}' for column, kind in ITEMS_LAYOUT)
         self.connection.execute(f'CREATE TABLE "{name}" ({definition})')
-        rows = [(i, position, item) for position in table.list_columns for i, held in enumerate(table.items(position)) if held for item in held]
-        self.connection.executemany(f'INSERT INTO "{name}" VALUES (?,?,?)', rows)
+        self.connection.executemany(f'INSERT INTO "{name}" VALUES (?,?)', [(i, item) for i, held in enumerate(table.items(position)) if held for item in held])
         self.connection.commit()
-        self._items_loaded.add(table_id)
+        self._items_loaded.add(name)
 
-    def ensure_bands(self, table_id: str, position: int, bands: tuple[float, ...]) -> None:
-        """A table's lines and, in its bands view (bands_table), each line whose number in the column at ``position``
-        is in one of the stated ranges ``bands``: the line, the position, the ranges, the range it is in."""
-        if (table_id, position, bands) in self._bands_loaded:
+    def ensure_ranges(self, table_id: str, columns) -> None:
+        """The range columns (range_column) among ``columns``, those a query reads: added to the table and filled line by
+        line, once, as a time column's hours are."""
+        held = self._ranged.setdefault(table_id, set())
+        missing = sorted(column for column in set(columns) - held if ranges_of(column) is not None)
+        if not missing:
             return
-        self.ensure(table_id)
-        table: CatalogTable = self.catalog.table(table_id)
-        name = bands_table(table_id)
-        definition = ", ".join(f'"{column}" {_STORAGE[kind]}' for column, kind in BANDS_LAYOUT)
-        self.connection.execute(f'CREATE TABLE IF NOT EXISTS "{name}" ({definition})')
-        stated = bands_name(bands)
-        rows = [(i, position, stated, band) for i, number in enumerate(table.numbers[position]) if (band := band_of(number, bands)) is not None]
-        self.connection.executemany(f'INSERT INTO "{name}" VALUES (?,?,?,?)', rows)
+        table = self.catalog.table(table_id)
+        self.ensure(table_id, sorted({position_of(column) for column in missing}))
+        name = sql_table(table_id)
+        for column in missing:
+            self.connection.execute(f'ALTER TABLE "{name}" ADD COLUMN "{column}" {_STORAGE[TEXT]}')
+            self.connection.executemany(f'UPDATE "{name}" SET "{column}" = ? WHERE "{LINE}" = ?',
+                                        [(named, i) for i, named in enumerate(table.ranges_held(position_of(column), *_ranges_and_unit(column)))])
+        held.update(missing)
         self.connection.commit()
-        self._bands_loaded.add((table_id, position, bands))
+
+    def ensure_range_side(self, table_id: str, columns) -> None:
+        """The side of a decided reading's trail that holds each line's range (trail_table ``ranges``): a view of the range
+        columns every plan on this database asked of the table."""
+        self.ensure_ranges(table_id, columns)
+        name = trail_table(table_id, RANGES)
+        held = ", ".join(f'"{column}"' for column in sorted(self._ranged[table_id]))
+        self.connection.execute(f'DROP VIEW IF EXISTS "{name}"')
+        self.connection.execute(f'CREATE VIEW "{name}" AS SELECT "{LINE}", {held} FROM "{sql_table(table_id)}"')
+        self.connection.commit()
 
     def _sheet_view(self, name: str, rows) -> None:
         """A view of the sheet itself, laid out as the melted view is (PEERS_LAYOUT), so its sheets name its columns as

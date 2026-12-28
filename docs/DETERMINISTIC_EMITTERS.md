@@ -83,6 +83,7 @@ class OrdersCustomersProducts:
 
 | Stage | SQL form | Python operation |
 |---|---|---|
+| Rearranged | `SELECT` of the columns of one table laid out another way, joined to the figures its changes are computed from | `View.from_orm` over one ORM query |
 | Combined | Joins of two or more input tables | `View.from_orm` over one ORM query |
 | Enriched | Reference inner joins | `previous.for_each`, traversing object relationships |
 | Filtered | `WHERE` | `previous.filter`, with an explicit predicate |
@@ -99,7 +100,8 @@ Every plan enters the ORM through a combined view, but one table is not a combin
 entry when it has one consumer, and both emitters read it inside that consumer: the SQL stage selects from
 the entry's `SELECT` as an inline subquery, and the Python stage opens with the table's ORM load. Neither
 program materializes the entry, so both declare the same stages, and the consumer names the uploaded table
-as its input.
+as its input. An entry over a table the engine laid out another way (`CombinedView.arranged`) is never
+inlined: no upload shows it, so it is the `rearranged` stage of its own.
 
 The actual source includes the ORM query, row classes, transformation bodies, predicates, initial
 aggregate state, and operator calls. SQL `SUM(gross_amount)` corresponds to
@@ -336,9 +338,13 @@ two arguments (`PERCENTILE(column, level)`, a spreadsheet's interpolated percent
 and `CORREL(column, column)`, Pearson's correlation over the rows holding both numbers: `sql_ast.Aggregate.second`
 and `AggregateValue.second`, both programs from `decimal_percentile` and `decimal_correlation`; the Python program
 gathers a `SeriesState` or a `PairSeriesState` and finalizes it, `FINALIZE_PERCENTILE` with the level), grouped aggregates
-whose projected group columns precede aggregates, the month of a
+whose projected group columns precede aggregates, a column's different values counted, in all or of each group, beside
+the query's other figures and in its order, the month of a
 date column (`DatePart('month')`, lowered as `FunctionValue` `MONTH`), a grouping by its year-month
-(`DatePart('year_month')`, lowered as `FunctionValue` `YEAR_MONTH`, the text '2026-08'), a share of the whole for a
+(`DatePart('year_month')`, lowered as `FunctionValue` `YEAR_MONTH`, the text '2026-08'), a grouping by week, quarter,
+half year or decade, or by the ranges of a figure a question states, whose groups are a stored column of the request's
+database (`engine/program/store.py` `grain_column`, `range_column`), so that both programs group by a plain column, a
+share of the whole for a
 non-distinct column or `COUNT(*)` aggregate (`sql_ast.share_of`, a reduction crossed with the whole's
 reduction and divided), and deterministic ordering/limits over selected outputs, including a top 1 that keeps
 its ties. `FunctionValue` covers `LOWER`, `TEXT`, `MONTH`, and `YEAR_MONTH`. Unordered non-scalar limits, aliases,

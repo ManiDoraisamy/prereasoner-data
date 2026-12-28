@@ -111,23 +111,25 @@ for(const zone of ['UTC','America/Los_Angeles','Pacific/Auckland']){
     {encoding:'utf8',env:{...process.env,TZ:zone}});
   assert.equal(csv,original,'worksheet dates changed in '+zone);
 }
-// An elapsed duration ([h]:mm) keeps Excel's stored day count, as the Excel add-in keeps it; it
-// used to become a timestamp near 1900. Dates and [Red] amounts read as before, in both systems.
+// An elapsed duration ([h]:mm) is the time the sheet shows, its hours past a day and all, with its seconds where the
+// format shows them or the time has some; its day count (1.1458 for 27:30) said nothing of a time, and before that it
+// was a timestamp near 1900. Dates and [Red] amounts read as before, in both systems.
 const os=require('node:os'),fs=require('node:fs');
 for(const date1904 of [false,true]){
   const ws=XLSX.utils.aoa_to_sheet([['worked','day','amount']]);
   const put=(r,c,v,z)=>{ws[XLSX.utils.encode_cell({r,c})]={t:'n',v,z};};
   put(1,0,55/48,'[h]:mm');put(1,1,45292,'yyyy-mm-dd');put(1,2,-1234.5,'#,##0.00;[Red]-#,##0.00');
   put(2,0,0.75,'[mm]:ss');put(2,1,45293,'yyyy-mm-dd');put(2,2,20,'#,##0.00;[Red]-#,##0.00');
-  ws['!ref']='A1:C3';
+  put(3,0,29130/86400,'[h]:mm');put(3,1,45294,'yyyy-mm-dd');put(3,2,0,'0');
+  put(4,0,65,'[h]:mm:ss');put(4,1,45295,'yyyy-mm-dd');put(4,2,0,'0');
+  ws['!ref']='A1:C5';
   const book=XLSX.utils.book_new();XLSX.utils.book_append_sheet(book,ws,'Hours');
   if(date1904)book.Workbook={WBProps:{date1904:true}};
   const file=path.join(os.tmpdir(),`elapsed-${date1904?1904:1900}-${process.pid}.xlsx`);
   fs.writeFileSync(file,Buffer.from(XLSX.write(book,{type:'array',bookType:'xlsx'})));
   try{
-    const [worked,second]=readWorkbook(file)[0].csv.trim().split('\n').slice(1).map(line=>line.split(','));
-    assert.ok(Math.abs(Number(worked[0])-55/48)<1e-9,`elapsed hours stay a day count: ${worked[0]}`);
-    assert.ok(Math.abs(Number(second[0])-0.75)<1e-9,`elapsed minutes stay a day count: ${second[0]}`);
+    const [worked,second,exact,long]=readWorkbook(file)[0].csv.trim().split('\n').slice(1).map(line=>line.split(','));
+    assert.deepEqual([worked[0],second[0],exact[0],long[0]],['27:30','18:00:00','8:05:30','1560:00:00']);
     assert.equal(worked[1],date1904?'2028-01-02':'2024-01-01');
     assert.equal(worked[2],'-1234.5');
   }finally{fs.unlinkSync(file);}
@@ -202,6 +204,21 @@ assert.equal(sections[1].name,'sales summaries');
 const regional=normalize([['item','region','amount'],['A','FR',2],['Total','FR',3]]);
 assert.equal(regional.csv,'item,region,amount\nA,FR,2');
 assert.equal(regional.summaryCsv,'item,region,amount\nTotal,FR,3');
+// A total label beside names alone sums nothing. The IRS's collections by state name a group's columns on the header's
+// second line, "Total" first: lifted out as a total row, it left every column its letter for a name, and "Railroad
+// retirement tax" was served as "Column H" (2026-12-25). A total heading over lines of its own is no total row either.
+const taxes=normalizeGrids([{name:'taxes',rows:[['State','All taxes','Individual income tax',null,null],
+  [null,null,'Total','Withheld by employers [3]','Railroad retirement tax'],['Alabama',10,8,5,3],['Alaska',4,3,2,1]]}]);
+assert.equal(taxes.length,1);
+assert.equal(taxes[0].csv.split('\n')[2],',,Total,Withheld by employers [3],Railroad retirement tax');
+const headed=normalizeGrids([{name:'headed',rows:[['age','people'],['Men',null],['under 65',3],['Total',null],['under 65',7],['over 65',4]]}]);
+assert.equal(headed.length,1);
+assert.equal(headed[0].csv,'age,people\nMen,\nunder 65,3\nTotal,\nunder 65,7\nover 65,4');
+// Its near neighbour, a total whose figures are written as text, is still one.
+const written=normalizeGrids([{name:'written',rows:[['item','region','amount'],['A','FR','$1,000'],['B','FR','$234'],['Total','FR','$1,234']]}]);
+assert.equal(written.length,2);
+assert.equal(written[0].csv,'item,region,amount\nA,FR,"$1,000"\nB,FR,$234');
+assert.equal(written[1].csv,'item,region,amount\nTotal,FR,"$1,234"');
 // Exact source rows survive skipped blanks and separated totals. Compact runs
 // identify physical observations, including duplicate-looking source rows.
 const [lineageData,lineageTotals]=normalizeGrids([{name:'Ledger',rows:[['item','amount'],['A',2],[],['A',2],['Total',4]]}]);

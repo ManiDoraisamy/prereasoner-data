@@ -56,6 +56,11 @@ STRAY_NUMBER_WITH_WORD = "number_with_word"
 STRAY_NOTE = "note"
 STRAY_KINDS = (STRAY_ERROR, STRAY_LABEL, STRAY_TOTAL, STRAY_REPEATED_HEADER, STRAY_MARKER, STRAY_DATE, STRAY_NUMBER_WITH_WORD, STRAY_NOTE)
 
+# Where in its cell a part of a text stands.
+STARTS = "starts"          # the cell starts with it, whatever follows: "@ Elm"
+OPENS = "opens"            # the cell opens with it, a word of its own: "at Elm", not "Atlas"
+ENDS = "ends"              # the cell ends with it: "Ann Lee*"
+
 # What a number format says.
 F_GENERAL = "general"
 F_NUMBER = "number"
@@ -66,6 +71,13 @@ F_TIME = "time"
 F_DURATION = "duration"
 F_TEXT = "text"
 FORMAT_KINDS = (F_GENERAL, F_NUMBER, F_PERCENT, F_CURRENCY, F_DATE, F_TIME, F_DURATION, F_TEXT)
+
+# What the times a column writes say (model.Column.times): "4:08" is eight minutes past four in a column of clock times,
+# four hours and eight minutes in one of hours worked, four minutes and eight seconds in one of race times.
+OF_DAY = "of_day"          # a time of day
+IN_HOURS = "hours"         # a length of time, "4:08" its hours and minutes
+IN_MINUTES = "minutes"     # a length of time, "4:08" its minutes and seconds
+TIMES_SAY = (OF_DAY, IN_HOURS, IN_MINUTES)
 
 # What a period is.
 P_DAY = "day"
@@ -126,7 +138,12 @@ S_ARITHMETIC_TIE = "arithmetic_tie"            # adds up by arithmetic, set apar
 S_GROUP_TIE = "group_tie"                      # its figures are the sums of the other lines holding one of its texts in the same column: a group's subtotal
 S_KEY_TIE = "key_tie"                          # a long table's line whose figures are the sums of the lines agreeing with it on every other key: their subtotal
 S_KEY_STATED = "key_stated"                    # a long table's line holding a value its key column's reading says stands for several of the column's other values, beside the lines it stands for: their subtotal
+S_WRITTEN_TIE = "written_tie"                  # a pivot's total, one a group: its label is the group's own name and words every other's has, its figures the sums of the group's lines, one line or more
+S_PARTS_TIE = "parts_tie"                      # its figures are the sums of the lines after it, one line or more, each labelled as the parts of two other totals are
+S_KIND_TIE = "kind_tie"                        # a code beside it marks totals ("1" on 30 counties of 39 already set apart) and its figures add up its lines, or it adds up every line of one kind
 S_LEVEL_TIE = "level_tie"                      # its figures are the sums of the lines indented under it: their subtotal
+S_OF_THE_LIST = "of_the_list"                  # its name is one more of the things the list names, so no total whatever its figures add up to (tied.py, asked at the workbook's loading)
+S_MAY_ADD_UP = "may_add_up"                    # a line of the list whose figures are the sums of the few lines beside it, which says too little: its name is asked about (line_facts.small_sums, tied.py)
 S_AUTOFILTER_TOP = "autofilter_top"
 S_FROZEN_LAST = "frozen_last"
 S_JOINED_ABOVE = "joined_above"                # a name line joined to the header under it
@@ -142,7 +159,7 @@ S_FIGURES = "figures"
 S_TEXT_LINE = "text_line"
 S_NAMES_BODY = "names_body"                    # the name line directly above a body nothing else names
 S_MODEL = "line_model"                         # the learned line model called it a header
-S_RULE_LINE = "rule_line"                      # only rule characters, a spacer: never a name, a record or a band
+S_RULE_LINE = "rule_line"                      # only rule characters, a spacer, or an importer's letters over columns the sheet names itself: never a name, a record or a band
 S_TOTAL_WORD_IN_KEY = "total_word_in_key"      # on most lines the word sits inside the record's own key and ties to nothing: a record
 S_TOTAL_OTHER_BLOCK = "total_other_block"      # a side-by-side neighbour's total on this line; this block's own cells hold a record
 S_STRAY_KEY = "stray_key"                      # text where the key column holds dates, beside figures: a statistic printed under the data
@@ -152,12 +169,15 @@ S_REPEATED_HEADER = "repeated_header"          # repeats its table's header
 S_ALONE_AFTER_TOTAL = "alone_after_total"      # a lone label in the key column between a printed line and the next block's figures
 S_STYLE_OF_HEADER = "style_of_header"          # the marks of a header above, set off from the line under it, on the same columns
 S_KEY_OVER_KEYS = "key_over_keys"              # in a side-by-side list of keys, the key with a figure beside it heads the keys under it
+S_ANOTHER_LIST = "another_list"                # the line of names right after a blank one, over the figures of a list set under another
+S_LEVEL_WITH_HEADER = "level_with_header"      # the first line of a list with no header of its own, level with the header of a list set beside it
 S_SPANNED_KEY = "spanned_key"                  # its first text written across three or more of its first columns beside a figure: one label merged over the key, a printed line
 S_ALONE_OVER_REPEATS = "alone_over_repeats"    # a lone label over lines of figures whose labels repeat, in order, those under another lone label: a panel's name
 S_ALONE_OVER_PARTS = "alone_over_parts"        # a lone label over lines of figures that add up to a printed line of the table: the whole broken down by one characteristic
 S_ALONE_LIKE_BAND = "alone_like_band"          # a lone label over figures in the column where a lone label the sheet sets apart as a band stands: that band's sibling
+S_ALONE_STATED = "alone_stated"                # a lone label over figures that the loading reads as the heading of the lines under it
 S_ALONE_OVER_INDENTED = "alone_over_indented"  # a lone label the next line is indented under: the sheet's own statement that the lines after it stand under it
-LINE_SIGNALS =(S_TOTAL_WORD, S_FORMULA_TOTAL, S_FORMULA_COMPUTED, S_FORMULA_CLOSES_BLOCK, S_ARITHMETIC_TIE, S_GROUP_TIE, S_KEY_TIE, S_KEY_STATED, S_AUTOFILTER_TOP, S_FROZEN_LAST, S_JOINED_ABOVE, S_JOINED_BELOW, S_MERGED_OVER_COLUMNS, S_ALONE_STYLED,
+LINE_SIGNALS =(S_TOTAL_WORD, S_FORMULA_TOTAL, S_FORMULA_COMPUTED, S_FORMULA_CLOSES_BLOCK, S_ARITHMETIC_TIE, S_GROUP_TIE, S_KEY_TIE, S_KEY_STATED, S_WRITTEN_TIE, S_PARTS_TIE, S_KIND_TIE, S_AUTOFILTER_TOP, S_FROZEN_LAST, S_JOINED_ABOVE, S_JOINED_BELOW, S_MERGED_OVER_COLUMNS, S_ALONE_STYLED,
                 S_ALONE_BEFORE_HEADER, S_ALONE_AFTER_GAP, S_ABOVE_TABLE, S_BELOW_TABLE, S_LABEL_VALUE, S_FIGURES, S_TEXT_LINE, S_NAMES_BODY, S_MODEL, S_RULE_LINE, S_TOTAL_WORD_IN_KEY, S_TOTAL_OTHER_BLOCK, S_STRAY_KEY,
-                S_DATA_LINE, S_FILLED_DOWN, S_REPEATED_HEADER, S_ALONE_AFTER_TOTAL, S_KEY_OVER_KEYS, S_STYLE_OF_HEADER, S_SPANNED_KEY, S_ALONE_OVER_REPEATS, S_ALONE_OVER_PARTS, S_ALONE_LIKE_BAND,
-                S_LEVEL_TIE, S_ALONE_OVER_INDENTED)
+                S_DATA_LINE, S_FILLED_DOWN, S_REPEATED_HEADER, S_ALONE_AFTER_TOTAL, S_ALONE_STATED, S_KEY_OVER_KEYS, S_STYLE_OF_HEADER, S_ANOTHER_LIST, S_LEVEL_WITH_HEADER, S_SPANNED_KEY, S_ALONE_OVER_REPEATS, S_ALONE_OVER_PARTS, S_ALONE_LIKE_BAND,
+                S_LEVEL_TIE, S_OF_THE_LIST, S_MAY_ADD_UP, S_ALONE_OVER_INDENTED)

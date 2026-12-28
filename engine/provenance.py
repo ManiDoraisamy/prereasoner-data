@@ -255,6 +255,7 @@ class ProvenanceContext:
         self._by_column: dict[str, list[dict]] = {}
         self._by_location: dict[tuple[str, str], dict] = {}
         self._last: dict[str, dict] = {}
+        self._laid: dict[str, dict[str, dict]] = {}     # a sheet -> what each header of the rearranged sheets under it is of
         self._input_tables = {}
         self._input_lineage = {}
         enrichment_sources = {}
@@ -493,6 +494,13 @@ class ProvenanceContext:
                                    release_id=view.get("source_release_id"))
         return None
 
+    def _laid_out(self, view: dict) -> dict[str, dict]:
+        """{a header -> its column's record} of the rearranged sheets ``view`` reads, itself or through the sheets between
+        (docs/SHEETS_AS_REASONING.md SR22): their columns stand for an upload's, which names none of them. The Result of
+        "which year did Private first come above 100", over each column of a sheet a line, badged its Year, an uploaded
+        cell, as calculated (2026-12-25)."""
+        return {header: record for read in view.get("inputs") or () for header, record in self._laid.get(str(read), {}).items()}
+
     def _classify_view(self, view: dict, *, resolve: bool = False) -> list[dict]:
         columns = [str(column) for column in (view.get("columns") or [])]
         existing = view.get("column_provenance")
@@ -506,7 +514,7 @@ class ProvenanceContext:
                                     release_id=view.get("source_release_id")) for column in columns]
 
         op = str(view.get("op") or "")
-        previous = self._last
+        previous, laid = self._last, self._laid_out(view)
         records = []
         for column in columns:
             qualified = self._qualified_record(column, view)
@@ -514,7 +522,7 @@ class ProvenanceContext:
                 records.append(qualified)
                 continue
             carried = previous.get(column.casefold())
-            catalog = self._catalog_record(column)
+            catalog = deepcopy(laid.get(column.casefold())) or self._catalog_record(column)
             if op == "convert":
                 low = column.casefold()
                 if low == "converted":
@@ -558,6 +566,9 @@ class ProvenanceContext:
         decorated["column_provenance"] = records
         if not resolve:
             self._last = {column.casefold(): record for column, record in zip(columns, records)}
+            self._laid[str(view.get("name"))] = (
+                {str(record.get("column") or column).casefold(): record for column, record in zip(columns, records)}
+                if view.get("op") == "arrange" else self._laid_out(view))
         return decorated
 
     def decorate_result(self, result: dict | None, *, computation=None) -> dict | None:
@@ -593,7 +604,7 @@ class ProvenanceContext:
         if not isinstance(response, dict):
             return response
         decorated = deepcopy(response)
-        self._last = {}
+        self._last, self._laid = {}, {}
         world = decorated.get("provenance")
         if isinstance(world, dict):
             release_id = world.get("release_id")

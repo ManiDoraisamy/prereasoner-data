@@ -4,6 +4,7 @@ import re
 from typing import Any
 
 from engine.calculation_status import SERVED
+from engine.numeric import has_integer_padding
 
 
 UNAVAILABLE_REPLY = "Prereasoner couldn't answer that right now. Please ask again in a moment."
@@ -120,21 +121,29 @@ def answered_reason(read_as: Any, confidence: Any) -> str:
     return f"I am{_sure(confidence).replace(',', '', 1)} of this answer." if confidence is not None else "This is the answer I read from the sheet."
 
 
-def warned_reason(read_as: Any, also_read_as: Any, confidence: Any, alike: bool) -> str:
+_UNHELD = {"thing": "the sheet may not say what you asked for", "whose": "the sheet may not hold who or what you asked about",
+           "when": "the sheet's figures may be of another time than you asked about"}
+
+
+def warned_reason(read_as: Any, also_read_as: Any, confidence: Any, alike: bool, unheld: str = "") -> str:
     """Why a likely-wrong answer carries its mark (engine/tables.py answer_check): how it was read and how sure the
     choice was, and what else the question may mean. A reading another column reads word for word like says the
-    question does not tell the two apart; the read-as names each column by the sheet's letter."""
+    question does not tell the two apart; the read-as names each column by the sheet's letter. ``unheld``: what the
+    sheet seems not to hold (engine/program/answer.py _as_held)."""
     read = f"I read this as “{_data_text(read_as)}”{_sure(confidence)}" if read_as else f"I'm not sure of this answer{_sure(confidence)}"
     also = _data_text(also_read_as or "")
+    if unheld in _UNHELD:
+        return f"{read}, but {_UNHELD[unheld]}."
     if alike and also:
         return f"{read}, but “{also}” reads the same way and gives another answer; the question does not say which."
     return f"{read}; it may also mean “{also}”." if also else f"{read}."
 
 
-def erred_reason(read_as: Any, confidence: Any) -> str:
-    """Why an answer is marked very likely wrong: how it was read and how sure the choice was."""
+def erred_reason(read_as: Any, confidence: Any, unheld: str = "") -> str:
+    """Why an answer is marked very likely wrong: how it was read and how sure the choice was, or what the sheet seems
+    not to hold (_UNHELD)."""
     read = f"I read this as “{_data_text(read_as)}”{_sure(confidence)}" if read_as else "I could not read this question from the sheet"
-    return f"This answer is very likely wrong. {read}."
+    return f"This answer is very likely wrong. {read}{f', but {_UNHELD[unheld]}' if unheld in _UNHELD else ''}."
 
 
 def retried_reason(reason: Any) -> str:
@@ -148,8 +157,8 @@ CELL_SHOWN = 80          # the characters of one of them it shows
 
 def sheets_reply(sheets: list[dict[str, Any]]) -> str:
     """What the person's sheets hold (engine/tables.py sheets_held), as the reply to a message that asks about the
-    sheets themselves: every table with its rows and its columns' names, one line a table; one without a header by the
-    text of its first lines, which may name its columns or be records."""
+    sheets themselves: every table with its rows, the total rows it prints and its columns' names, one line a table; one
+    without a header by the text of its first lines, which may name its columns or be records."""
     def named(sheet, table=None):
         name = _data_text(sheet["sheet"])
         # a name holding the mark would show it: "**Q3 *draft***"
@@ -157,7 +166,8 @@ def sheets_reply(sheets: list[dict[str, Any]]) -> str:
         return name + (f" “{_data_text(table['title'])}”" if table and table["title"] else "")
 
     def size(table):
-        return f"{table['rows']:,} row" + ("" if table["rows"] == 1 else "s")
+        totals = table.get("totals", 0)
+        return f"{table['rows']:,} row" + ("" if table["rows"] == 1 else "s") + (f" and {totals:,} total rows" if totals > 1 else " and a total row" if totals else "")
 
     def listed(texts):
         shown = [_data_text(text) for text in texts[:COLUMNS_LISTED]]
@@ -208,10 +218,12 @@ def terminal_reply(shaped: dict[str, Any]) -> str:
     # appended to the answer, it was a second answer to read (2026-10-04).
     suffix = ("\n\n" + " ".join(notes)) if notes else ""
     # A result that holds nothing is a reading to question, never a statement that the data is absent: on real sheets
-    # 34 of 186 replies said so while the rows existed (2026-11-01). The own-data path lists only readings that return
-    # rows (engine/program/answer.py); an aggregate over no row says no row matches (engine/knowledge_query.py
-    # empty_answer), so a blank result here is the retry's.
+    # 34 of 186 replies said so while the rows existed (2026-11-01). The own-data path's is an answer the choice made
+    # among its readings, each beside what it returns, and carries its mark (engine/program/answer.py _listing): "who
+    # earns more than 200k" is nobody, and the total of cells left blank is not recorded (2026-12-26).
     if all(blank_cell(value) for row in rows for value in row):
+        if (shaped.get("check") or {}).get("level"):
+            return ("Not recorded" if rows else "None: no row matches.") + suffix
         return clarify_reply({"reason": unsure_reason(shaped.get("read_as"))}) + suffix
     if len(rows) == 1 and len(rows[0]) == 1:
         currency = output_currency(shaped)
@@ -223,10 +235,10 @@ def terminal_reply(shaped: dict[str, Any]) -> str:
         # shown in the workbook" pointed at nothing in the Sheets sidebar, which has no workbook: a total by
         # Plan and Currency over 160 rows showed no number at all (2026-10-05).
         shown = rows[:10]
-        preview = _listed(columns, shown, answer.get('column_provenance'), output_currency(shaped))
+        preview = _listed(columns, shown, answer.get('column_provenance'), output_currency(shaped), shaped.get('unit'))
         while len(preview) > 2000 and len(shown) > 1:
             shown = shown[:-1]
-            preview = _listed(columns, shown, answer.get('column_provenance'), output_currency(shaped))
+            preview = _listed(columns, shown, answer.get('column_provenance'), output_currency(shaped), shaped.get('unit'))
         if len(preview) <= 2000:
             if len(shown) < len(rows):
                 preview += f"\n\nThe first {len(shown)} of {len(rows):,} rows."
@@ -234,21 +246,26 @@ def terminal_reply(shaped: dict[str, Any]) -> str:
     return f"The answer has {len(rows):,} rows, each too long to show here." + suffix
 
 
-def _listed(columns: list, rows: list, provenance: Any, currency: str) -> str:
+def _listed(columns: list, rows: list, provenance: Any, currency: str, unit: str | list | None = None) -> str:
     """Rows as reply lines: one row is one line, several are a list, and a one-column answer lists
     its values without repeating the column's name. A quantity the engine computed (provenance
     `measure`) is written as a one-number answer writes it, to the cent in a column named for the
     verified currency; a value taken from the data (a year, an ID) is written as it is. "which
     country has the most deposits?" was answered "- country: Switzerland; sum: 1550" one line under
     Switzerland's total as "1,550", and "total_usd: 3495" named neither a reader's words nor cents
-    (Chrome gate, 2026-10-04)."""
+    (Chrome gate, 2026-10-04). ``unit``: how each column's figures are written (engine/program/output.py reply_unit), one for
+    them all of an answer of one column: "percent", a share read in percent (the average growth of each region was 0.0825
+    and 0.21, and 0.0825 stood beside its total sales, 2026-12-26); "as written", a year or a code."""
     measures = _measures(columns, provenance)
+    units = unit if isinstance(unit, list) and len(unit) == len(columns) else [unit if isinstance(unit, str) else None] * len(columns)
     labels = [_label(name, currency) for name in columns]
 
     def cell(index, value):
         if blank_cell(value):
             return 'Not recorded'
-        if index in measures:
+        if units[index] == "percent":     # a cell that writes its own sign stands as it is
+            value = readable_percent(value)
+        elif index in measures and units[index] != "as written":
             value = readable_scalar(value, bool(currency) and currency in labels[index].split())
         return _data_text(value)
 
@@ -292,10 +309,19 @@ def _data_text(value: Any) -> str:
 
 
 def readable_value(shaped: dict[str, Any], value: Any) -> str:
-    """The engine's one-number answer as a reply writes it: a share of a whole as a percentage (the
-    engine's `unit`), any other number by `readable_scalar`, to the cent in a verified currency."""
-    if shaped.get("unit") == "percent":
+    """The engine's one-number answer as a reply writes it: a share of a whole as a percentage (the engine's `unit`), a
+    number that only names something (a year, a code) as it is ("When was Acme founded?" was answered "1,987" and a zip
+    "2,139", 2026-12-25), one rounded as the question asks with its own decimals, which were "2.68" of three places, and its
+    thousands parted ("102000" to the nearest thousand, 2026-12-26), any other by `readable_scalar`, to the cent in a
+    verified currency."""
+    unit = shaped.get("unit")
+    if unit == "percent":
         return readable_percent(value)
+    if unit == "in percent":
+        return f"{str(value).strip()}%"
+    if unit in ("as written", "rounded") and not output_currency(shaped):
+        text = str(value).strip()
+        return f"{Decimal(text):,}" if unit == "rounded" and re.fullmatch(r"[-+]?\d+(?:\.\d+)?", text) else text
     return readable_scalar(value, bool(output_currency(shaped)))
 
 
@@ -317,7 +343,7 @@ def readable_scalar(value: Any, money: bool) -> str:
     wherever a dot groups thousands; the presentation model had read it that way itself, and wrote
     a whole-dollar total as "$70,401.50" after an earlier "$37,471.50" (2026-10-01)."""
     text = str(value).strip()
-    if not re.fullmatch(r"[-+]?\d+(?:\.\d+)?", text):
+    if not re.fullmatch(r"[-+]?\d+(?:\.\d+)?", text) or has_integer_padding(text):     # a code ("02139") is no number
         return text
     number = Decimal(text)
     if money or ("." in text and abs(number) >= 1):
@@ -326,7 +352,10 @@ def readable_scalar(value: Any, money: bool) -> str:
             return f"{number.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP):,}"
     if "." not in text:
         return f"{number:,}"
-    return f"{number:.3g}"
+    digits = 3
+    while digits < 28 and number != 1 and abs(Decimal(f"{number:.{digits}g}")) == 1:     # 0.9996 is not one
+        digits += 1
+    return f"{number:.{digits}g}"
 
 
 def output_currency(shaped: dict[str, Any]) -> str:

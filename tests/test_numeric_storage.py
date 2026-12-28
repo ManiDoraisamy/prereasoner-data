@@ -110,6 +110,21 @@ class NumericStorageTests(unittest.TestCase):
         self.assertEqual(Decimal(connection.execute("SELECT decimal_avg(v) FROM t").fetchone()[0]),
                          FINALIZE_AVG(state))
 
+    def test_the_whole_figures_of_a_line_add_up_to_what_its_decimals_do(self):
+        """A line's figures are added exactly (numeric._added), the whole ones as whole numbers: a candidate that adds 43
+        counts up over 20,000 lines took 40 microseconds a line as decimals (2026-12-28). One with decimals, one too large
+        for a float to hold every whole number, a text and an empty cell are added as before."""
+        from engine.numeric import _EXACT, _added, _decimal_arg, canonical_decimal
+        self.assertEqual(_added(3.0, 4, 5.0), "12")
+        self.assertEqual(_added(0.1, 0.2, 3.0), "3.3")
+        self.assertEqual(_added(1200.0, 0.1, 0.2), "1200.3")
+        self.assertIsNone(_added(1.0, None, 2.0))
+        for values in ((2.0 ** 53, 1.0), (1e23, 1.0), (-0.0,), ("4.50", 2.0), (10 ** 18, 1.0, 2), (-7.0, 7.0), (123456789.0, 0.000000007)):
+            total = _decimal_arg(values[0])
+            for value in values[1:]:
+                total = _EXACT.add(total, _decimal_arg(value))
+            self.assertEqual(_added(*values), canonical_decimal(total), values)
+
     def test_large_numeric_identifier_does_not_block_unrelated_measure(self):
         rows = [[str(10**30), "1e-3"], [str(10**30+1), "2e-3"]]
         schema = [{"table": "ledger", "name": name, "affinity": observed_numeric_affinity([r[i] for r in rows])}

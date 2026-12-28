@@ -320,11 +320,11 @@ def test_a_fused_answer_shows_the_sheets_spelling_of_a_folded_key():
     from engine.deterministic.plan import AnalysisPlan
 
     class Table:
-        columns = ("id", "name")
+        columns, layout, durations = (Mock(no_year=False), Mock(no_year=False)), None, frozenset()
         written_spelling = {1: {"delta": "Delta", "omega": "Omega"}}
 
         def column_name(self, position):
-            return self.columns[position]
+            return ("id", "name")[position]
 
     class Workbook:
         by_id = {"t0": Table()}

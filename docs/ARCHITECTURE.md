@@ -458,13 +458,14 @@ Only the retry (step 8 below) runs a query a model wrote.
 | `engine/prepared.py` | The workbook's preparation, once per content (`prepared_workbook`), and once per what a request's links reach (`connected_workbook`); the request's links (`RequestLinks`, built by the linker the world layer registers, `RequestDatabase.link_with` and `links`); the request database's program tables (`RequestDatabase.program_tables`), the request's answer to a question, once (`RequestDatabase.answered`) and the tab in view (`RequestDatabase.active_sheet`) |
 | `engine/program/connected.py` | The connected catalog: the request's links placed on the workbook (`links_on`), what each reaches on the request's database (`reach`) and the columns it adds (`connect`) |
 | `engine/knowledge_bridges.py` | The request's links (`request_links`: routes and their mappings, entity columns, keys and their mappings, money columns and their rates) and their registration per served request (`link_request`) |
-| `engine/sheet/` | The sheet compiler: tabs to tables (headers, sections, printed lines, a label indented under another as the level it stands under, families of copies, a text column's figures as number columns of their own: `Score #1`, `Score #2`), the wire form a host sends (`payload.py`: a tab's rows, and how far each line's first cell is indented, `rowIndents`) |
-| `engine/program/answer.py` | `prepare` and `answer`: the stock reading, the closed-question calls, the decoder, the verifier, the choice and the per-answer decision, over three lists asked in order: the stock list first; the late list (the late forms and their evidence), whose answer is served where the stock answer is not decided and the late one is, on another program, or where both are decided and the late one is another answer, of a program the stock list does not hold, at a higher mark; and the kinds list (the late list's programs with the forms the kinds call reads among them, at most `KIND_PLACES` of the places), whose answer is served only where neither earlier answer is decided and its own is, on a form neither earlier list held |
+| `engine/sheet/` | The sheet compiler: tabs to tables (lists set side by side that end apart, each read as a tab of its own: `beside.py`; a list broken into blocks side by side, read as one: `wrapped.py`; the lines set apart as totals on little arithmetic: `tied.py`; which columns list several things in a cell: `lists.py`, hold one kind of thing under several headings: `peers.py`, or a first and a last name: `full_names.py`; how a column's labels are written: `patterns.py`; a small table laid out the other ways a person reads it: `arranged.py`; headers, the importer's line of column letters, "Column A | Column B", standing for one only over a list that shows none (`Grid.letters`), sections, printed lines, a label indented under another as the level it stands under, families of copies, a text column's figures as number columns of their own: `Score #1`, `Score #2`; what the notes around a table say of its cells as text columns, read by `footnotes.py`: `Country note` where the cells carry the signs of notes, `Gender in words` where a legend spells out their codes), the wire form a host sends (`payload.py`: a tab's rows, and how far each line's first cell is indented, `rowIndents`) |
+| `engine/program/answer.py` | `prepare` and `answer`: the stock reading, the closed-question calls, the decoder, the verifier, the choice and the per-answer decision, over three lists asked in order: the stock list first; the late list (the late forms and their evidence), whose answer is served where the stock answer is not decided and the late one is, on another program, or where both are decided and the late one is another answer, of a program the stock list does not hold, at a higher mark or the stock figure in the unit of time the question asks for; and the kinds list (the late list's programs with the forms the kinds call reads among them, at most `KIND_PLACES` of the places, first of them the title or note that the note call names, where one says what the question asks or is said of the one row or column it asks for), whose answer is served where its own is decided, on a form neither earlier list held, and neither earlier answer is decided or the decided one is another the engine marks less likely. Where the lists choose two answers, the decided one served is marked by its probability among them, as it is among the answers of the sheet laid out other ways (`_likeliest`), and carries a warning where that falls below the cut |
 | `engine/program/closed.py` | The sheet's description, the closed questions per slot and the added ones, the fused reading, the choice record and the per-answer decision (`choose_answer`: the likeliest answer and its mark's level) |
 | `engine/program/mark.py` | The mark: the fitted formula's features over the reading call's and the choice call's probabilities, and its loader (`engine/data/mark.json`, the facts it names among them, its weights and three cuts; written only by `training/marks/promote.py`) |
 | `engine/program/stock.py` | The stock reading: the word reader plus the vector source's similarity, read on bge-m3's scale (the shortlist of options) |
-| `engine/program/dates.py` | Text dates typed by one Decisions call when a workbook is prepared, and the month words of lines under a heading that names a year (the compiler gives each its heading's year) |
-| `engine/program/catalog.py`, `language.py`, `decoder.py`, `verifier.py` | The workbook's tables, the program language, the typed k-best decoder (50 programs) and the verifier's named evidence |
+| `engine/program/dates.py` | Text dates typed by one Decisions call when a workbook is prepared (those of a column that writes no year stand in a year no answer names, `Column.no_year`; a stretch of days is the day it begins), the order of days in digits where no cell of the workbook shows whether the month or the day comes first, and the month words of lines under a heading that names a year (the compiler gives each its heading's year) |
+| `engine/program/catalog.py`, `language.py`, `decoder.py`, `verifier.py` | The workbook's tables, what each tab's titles and notes state (`Catalog.said`: a table a tab, read by its id alone, by no reading call, link or target), the program language, the typed k-best decoder (50 programs) and the verifier's named evidence |
+| `engine/program/naming.py`, `units.py` | What is done to a listed program before it runs: a thing answered by its key given the name beside it, and a day its time (`naming.py`); a figure of two units worked out in full and given in the unit asked (`units.py`) |
 | `engine/program/lowering.py`, `store.py`, `execute.py`, `output.py` | A program as a typed AST and one plan (`to_query`, `to_plan`) over the request's store tables (`_t0`, ... on the request database); its rows as the sheet spells them (`displayed`); its read-as line, answer column names and sheet formula |
 | `engine/named/` | The stock reading's backbone (`backbone.py`: bge-m3 by pinned revision), a table's targets (`units.py`), the closed heads (`names.py`), the reading the program path carries (`reader.py`) and the engine's prior candidate order (`chooser.py`) |
 | `engine/sql_ast.py` | Immutable query nodes, type/visibility validation, rendering |
@@ -483,9 +484,24 @@ Only the retry (step 8 below) runs a query a model wrote.
    the grid's unit for its column (`dataset_semantics.apply`; the compiler gives the column that unit), never a column
    the grid gains. The workbook is one tab per table, named as the
    table is, in the request's order.
-2. `prepared_workbook` compiles it, types its text dates (one Decisions call) and, beside them, asks the unit of
-   magnitude each table writes its figures in from its title and headers (one Decisions call: `closed.scale_record`;
-   "Fiscal Years 2020 to 2024 ($000)" counts thousands), warms the decoder and lists each table's targets, once per
+2. `prepared_workbook` compiles it and asks what its cells do not show by themselves, each in a call of its own beside the
+   others and only of a workbook that gives a reason (`engine/program/answer.py` `prepare`): which texts are dates
+   (`dates.typed_dates`); the unit of magnitude each table, and each of its number columns, writes its figures in
+   (`closed.scale_record`, `unit_record`; "Fiscal Years 2020 to 2024 ($000)" counts thousands); what the times of a column
+   say where neither the clock's mark nor the cells' format tells (a time of day, or a length in hours or in minutes:
+   `Column.times`, `time_records`); which values of a column stand for several of its others (`group_records`,
+   `group_line_records`); which columns list several things in a cell (`listing_records`), write several whole numbers or
+   one, its groups of digits apart, where a mark stands between them ("101,102": `number_records`), write a unit after their numbers
+   (`suffix_records`) or hold one kind of thing under several headings (`peer_records`); which column names a table's lines
+   and which two hold a person's name (`names_record`); which lines are totals on little arithmetic and which lone labels
+   are headings (`tied_record`, then `heading_record`); which texts say that there is none (`none_record`), and which lines
+   are for what is left over beside the things a column names (`left_record`, `left_text_record`). The tabs an answer
+   touches are compiled again, once, but one told only in which column the times another column ends at began: the lengths
+   between the two are a column more (`compiler.add_lengths`). Each small table is laid out the other ways a person reads it as well
+   (`engine/sheet/arranged.py`, a preparation a way: `Prepared.arranged`), a way when a question first reads it
+   (`answer.ArrangedWays`); only the cells of columns of one kind are laid out with the loading, since every question of
+   such a workbook asks beside its reading whether it is about them (`closed.cells_record`). It warms the decoder and
+   lists each table's targets, once per
    content, kept in the process (`WORKBOOK_CACHE_CELLS`, twice the cells an upload may hold: a workbook is kept with its
    connected forms and let go with them, the least recently read first, never the one a request is reading; a workbook
    past `LARGE_WORKBOOK_CELLS` is prepared while no other such one is); requests that find its preparation in progress
@@ -495,7 +511,8 @@ Only the retry (step 8 below) runs a query a model wrote.
    registers `link_request` on the request's database; the own-data path's first read of the workbook builds the
    request's links once (`request_links`): each routed place column's mapping (production's own pairing), each column
    of named entities its preparation types (on a table with no place column) with the mapping of its cells' matches,
-   the single-column keys between the request's tables with theirs (each cell's parent cell), and the money columns in
+   the keys between the request's tables with theirs (each cell's parent cell), of one column or, between tables no one
+   column relates, of two (`engine.relations.paired_keys`: a customer standing once a region it buys in), and the money columns in
    their rows' currencies with the rates of their days and of the as-of day. Each place or entity column whose mapping holds at least three of its
    distinct cells (a place column only where most of its cells route) gains the knowledgebase columns it reaches, read
    as joins on the request's database ("city → country", "city → country → continent", "city → population", "state →
@@ -509,7 +526,13 @@ Only the retry (step 8 below) runs a query a model wrote.
    and a value a key and its column both hold is read as one value in the value sets. A database with no linker (an
    evaluator's scratch database) reads its workbook unconnected. In the served chain the reader answers every
    question on the connected workbook; a place filter, a world column and a stated currency are columns of it.
-4. A question that writes a day in digits, over a workbook that holds days or years, is first asked whether that day is
+4. The sheet is read as it lies first; where that reading is not decided, every other layout of its small tables is read
+   too, at once, and the likeliest answer is served (`answer._in_any_layout`; a question about the change from line to
+   line, a list's items or cells of one kind asks its layout in any case; a layout whose answer names things of another
+   column than the one the question asks for is left out, `answer._of_another_column`). Beside it one call reads whether the sheet
+   holds what is asked at all (`closed.held_record`). Before everything a number the question writes that its words alone
+   tell how to read ("1.500") is asked about (`closed.digits_record`), and
+   a question that writes a day in digits, over a workbook that holds days or years, is asked whether that day is
    the one it is asked on ("Today is Saturday, 2026-12-26."), and which days it counts from it: a calendar unit or a
    weekend, a number of units up to today or from it, a day of the week, and which side of them it keeps
    (`closed.asked_on_record`, one Decisions call beside the encoding of the question's phrases). The engine works out
@@ -528,10 +551,26 @@ Only the retry (step 8 below) runs a query a model wrote.
    large it is ("by what percentage did the number of clerks decline": a cell, a total or a difference the sheet
    writes below zero is stated by its size, `Show.magnitude` beside `Agg.magnitude` and `Calc.magnitude`: where the
    reading holds it, every program of one number is stated so in place of the figure as written, `_by_its_size`), and whether it asks how many times one figure is another (one over the other):
-   what the reading call's questions do not offer). Where the reading call holds a day, a month or a year the question
-   names both kept and left out, each likelier than none ("since December 14": from it on, or after it), one call more,
-   over the question alone, asks which of the two it means (`closed.side_record`), and its answer shares out what the two
-   held (`sided_fields`); no other question makes this call. The shown and key questions offer a table's section among its columns where its lines
+   what the reading call's questions do not offer). Of a workbook that holds days or times, one call more beside them
+   reads what the question says of time (`closed.clock_record`): a half, a quarter or a run of months, a part of the day,
+   how long the dates of one line or of two lie apart, the unit it asks a length of time in, what each number it states
+   says as a time, which time it writes in words ("longer than a year", `closed.time_in_words`), and a length it states
+   in two parts ("5 and a half minutes"), which is one number (`closed.length_in_parts`). Other calls beside it, or after it
+   where its answer gives the reason, read one more thing each, for the late and the kinds lists alone: what each stated
+   number says there (`compared_record`), a text's part (`part_record`), days of the week (`weekday_record`), the kinds of
+   question (`kinds_record`), a list's items, a column's marks and joined figures (`lists_record`, `marks_record`,
+   `figures_record`), whether a whole list is asked in order, several figures side by side, several under one limit, or a
+   figure for each week, quarter, half year or decade (`sorted_record`) and which columns those are (`limited_record`,
+   `several_record`, `together_record`), what a figure no column holds is worked out from (`amount_record`,
+   `worked_record`, `formula_record`), what a value it names is meant as (`meant_record`), things that have no line
+   elsewhere (`absence_record`), a whole or its parts (`whole_record`), what is left over (`leftover_record`), and the title
+   or note that says it (`note_record`, `stated_record`). A call of these that fails leaves its list without it, no
+   more (`answer._heard`). After the choice a yes or no is read once more: what a Yes to the question says (`yes_record`).
+   Where the reading call holds a day, a month or a year the question names both kept and left out, each likelier
+   than none ("since December 14": from it on, or after it), one call more, over the question alone, asks which of
+   the two it means (`closed.side_record`), and its answer shares out what the two held (`sided_fields`); no other
+   question makes this call.
+   The shown and key questions offer a table's section among its columns where its lines
    stand under sections, and the fused reading names the peer sets the measure answer's columns stand for (the
    columns a row total adds up; three or more listed one by one; two or more that one cell of their header paths
    tells apart, "women" and "men" under one age group, `TableIndex.header_sets`: a rank across them answers with that
@@ -544,6 +583,8 @@ Only the retry (step 8 below) runs a query a model wrote.
    programs, each run by the verifier on the request's store tables. Lines taken by where they stand answer with
    their cells (a rank by `LineOrder`) or, where the question states how many and the reading holds a figure, with
    a total, an average, a lowest, a highest or a count of them (`Agg.taken`, "the average age of the first three").
+   A column whose every figure is one column's over another's on its line (`TableIndex.quotients`) is also taken over
+   several lines as the total of the one over the total of the other (`names.RATIO`).
 5. The programs that returned rows are listed. One Decisions call weighs them (each its read-as line and a preview
    of its answer, and "none of these"); per answer, a candidate's probability is summed over the candidates returning
    the same answer, and the likeliest answer is served: without a printed line that its other conditions keep alone
@@ -551,12 +592,13 @@ Only the retry (step 8 below) runs a query a model wrote.
    had read "... and on the line 'b10 ...'"), its rows the same. Its mark is one of four levels (owner, 2026-11-27: "show only
    icons for: Very likely correct, likely Correct, likely Wrong, Very likely Wrong") of one fitted formula's
    probability that it is right (`engine/program/mark.py`, `engine/data/mark.json`, fitted by `training/marks/` on
-   the decisions the dev references keep, each list asked with the facts read of it): a logistic over how firmly the reading call held each slot (its likeliest
+   the decisions the dev references and a run of the find sets keep, each list asked of the sheet as it lies, whichever
+   layout serves, with the facts read of it): a logistic over how firmly the reading call held each slot (its likeliest
    option's and none's probability) and over the choice's own (its likeliest reading, the next, none, its spread, the
-   answer's summed probability and the next answer's). Its three cuts give very likely correct from `sure`, likely
+   answer's summed probability and the next answer's), and over whether the answer is a later list's and another list's choice gives another. Its three cuts give very likely correct from `sure`, likely
    correct from `flag`, likely wrong below it (or when another answer's reading reads word for word like it), and very
-   likely wrong (`ERRED`) below `erred`; they hold the counts of each mark the choice's probability alone gave, so the
-   formula moves which answers carry a mark, not how many. It is never asked back for (owner, 2026-11-21). No other model is asked about the answer: the mark is known the moment the answer
+   likely wrong (`ERRED`) below `erred`; they hold as many answers warned or retried as the engine before the fit served,
+   so a refit moves which answers carry a mark, not how many, and no answer likelier right than wrong is retried. It is never asked back for (owner, 2026-11-21). No other model is asked about the answer: the mark is known the moment the answer
    is. From 2026-11-26 to 2026-11-27 a second judge (Gemini 4 Neon) also set the mark, after the answer, and the
    question box waited for it (a median 4.8 s, up to 15 s, at release b47c950e's gate); the owner removed it
    ("never ever wait for neon to show engine's answer"). How often each level is right is in
@@ -611,8 +653,10 @@ its icon opens on. Each level has its own icon (`web/public/lib/turn-renderer.js
 Sheets sidebar and the Excel pane); a likely-wrong, very-likely-wrong or retried answer offers the Retry; the reply
 is the answer alone. A total or average of a named column whose cells are not all
 numbers is refused naming them (`engine/query_contract.unreadable_operand`) before the reader reads it
-(`KnowledgeQuery.serve`). A total, average or other aggregate over no row says at once that no row matches
-(`engine/knowledge_query.py` `empty_answer`) instead of answering a blank. The lines an answer leaves out because the cell its link reads matched nothing are named in its reply
+(`KnowledgeQuery.serve`). That nobody or nothing is so, and that a cell is blank, are answers like any other: a reading no line meets
+returns no row and one whose cells are blank a row of blanks (`engine/program/execute.py` `_displayed`, `blank_cell_shown`), the late
+lists hold the three likeliest of them, worded so for the choice (`engine/program/closed.py` `NOTHING_SO`, `CELL_BLANK`), and the reply
+says "None: no row matches." or "Not recorded" (`engine/answer_presentation.py` `terminal_reply`). The lines an answer leaves out because the cell its link reads matched nothing are named in its reply
 (`engine/program/connected.py` `unmatched`).
 
 The response's `planner.selection` records the pool's size, the served member and its rank, the likeliest answer's
@@ -621,7 +665,7 @@ probability, whether it is warned or sure, and the likeliest member when its ans
 A request answers a question once (`RequestDatabase.answered`) although the decomposition probe and the reader each
 select. The program language reads one table at a time; what a served request's links
 reach (step 3) is a column of that table, so a question over a place's country, a key's other table or an amount in
-another currency reads one table. Two tables no single-column key with unique values links are not joined, nor is a
+another currency reads one table. Two tables no key of one or two columns with unique values links are not joined, nor is a
 Spider schema read through its foreign keys (the Spider evaluator registers no linker). A request answers on one
 connected workbook: a decomposition whose leaves want different currencies cannot share its database. A decomposition's leaves are programs over one workbook; an
 anti-join binds the leaves' keys by the column each reads holds (`_bind_merge_keys` with `store.column_lineage`): a key
@@ -986,7 +1030,8 @@ locally built knowledge database; hermetic planner, reference, MCP, and browser 
 The repository has one owner per decision:
 
 - the served entry (every question to the reader, or its decomposition): `engine.knowledge.KnowledgeReasoner`;
-- relationship discovery: `engine.relations.discover_fks()`;
+- relationship discovery: `engine.relations.discover_fks()`, and `paired_keys()` for a key of two columns, which the
+  own-data path's links alone read;
 - own-data SQL representation: the typed AST;
 - own-data query selection (the Decisions path's candidates and its per-answer decision):
   `engine.tables.TableQuery.select_query`;

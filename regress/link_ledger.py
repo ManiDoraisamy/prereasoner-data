@@ -15,8 +15,9 @@ builds them, and recorded:
   matched cells where it is one;
 * keys.jsonl: every key taken between the workbook's tables (engine/relations.py discover_fks through
   engine/prepared.py table_links), its probability, whether the key head took it (its probability at the head's
-  threshold or more) or the Decisions API chose it, and its two judges' verdict where they read it
-  (training/keys/features.py verdicts: fresh dev's workbooks);
+  threshold or more), the Decisions API chose it or its cells did (a key of two columns: relations.py paired_keys,
+  ``beside`` its second column), and its two judges' verdict where they read it (training/keys/features.py verdicts:
+  fresh dev's workbooks);
 * answers.jsonl: every served answer of the set's served records on a workbook whose links connect something, right or
   wrong (its first answer, whatever its mark), beside the same question replayed without links (``--linkless``: a
   regress.run_dev_decisions run of the same uploads with no links registered, its pick), with the links its read-as
@@ -193,7 +194,8 @@ def ledger_of(world, capture, recorded, book, tables, as_of, verdicts) -> tuple[
                 verdict = verdicts.get((workbook, child.lower(), link.column.lower(), parent.lower(), link.other_column.lower()))
                 keys.append({"book": str(book), "tab": link.tab, "column": link.column, "other_tab": link.other_tab,
                              "other_column": link.other_column, "head": None if p is None else round(p, 4),
-                             "by": "head" if p is not None and threshold is not None and p >= threshold else "decisions",
+                             "beside": [links.columns[link.tab][own] for own, _theirs in link.beside],
+                             "by": "cells" if link.beside else "head" if p is not None and threshold is not None and p >= threshold else "decisions",
                              "child_reference": referring.get((child, link.column, parent, link.other_column)),
                              "mapped": bool(link.mapping), "verdict": verdict})
             misses = recorded.misses - before

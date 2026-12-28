@@ -293,6 +293,11 @@ def lower_select_query(
             views.append(CrossView(f"{slug}_anchored_{at}", rows, views[-1].name))
             rows = views[-1].name
             bound[anchor] = f"anchor_{at}"
+        # the lines' own conditions first, then the key no line holds, as the reading says them ("where Tier is Gold, and
+        # whose Customer no line on orders holds"): kept after it, a condition over no line left showed no sheet (2026-12-25)
+        if absent and query.where is not None:
+            views.append(FilteredView(f"{slug}_filtered", rows, _predicate(query.where, bound)))
+            rows = views[-1].name
         for at, term in enumerate(absent, 1):
             if term.left not in bound:
                 raise UnsupportedDeterministicPlan("an absent key is a column the query reads")
@@ -307,7 +312,7 @@ def lower_select_query(
             views.append(AntiJoinView(f"{slug}_absent_{at}", rows, str(branch.output), (MergeKey(bound[term.left], outputs[0]),)))
             rows = views[-1].name
     views = shared_entries(views)
-    if query.where is not None:
+    if query.where is not None and not absent:
         views.append(
             FilteredView(
                 f"{slug}_filtered",
@@ -340,13 +345,22 @@ def lower_select_query(
         for index, item in enumerate(query.select)
         if isinstance(item.expression, Abs) and isinstance(item.expression.operand, Aggregate)
     }
+    # One total over another of the same rows ("the profit margin of each region"): both reduced with the rest, then divided.
+    ratios = {
+        index: (item.expression.left, item.expression.right)
+        for index, item in enumerate(query.select)
+        if index not in shares and isinstance(item.expression, BinaryExpr) and item.expression.operator == "/"
+        and isinstance(item.expression.left, Aggregate) and isinstance(item.expression.right, Aggregate)
+    }
+    if ratios and (shares or sizes):
+        raise UnsupportedDeterministicPlan("a ratio of two totals stands beside no share or size")
     aggregates = [
         item for index, item in enumerate(query.select)
-        if isinstance(item.expression, Aggregate) or index in shares or index in sizes
+        if isinstance(item.expression, Aggregate) or index in shares or index in sizes or index in ratios
     ]
     if aggregates:
         if any(
-            not isinstance(item.expression, (Aggregate, ColumnRef, DatePart)) and index not in shares and index not in sizes
+            not isinstance(item.expression, (Aggregate, ColumnRef, DatePart)) and index not in shares and index not in sizes and index not in ratios
             for index, item in enumerate(query.select)
         ):
             raise UnsupportedDeterministicPlan(
@@ -355,23 +369,28 @@ def lower_select_query(
         calculations = []
         aggregate_values = []
         output_names = _select_names(query.select)
+        reduced = []
         for index, (item, output_name) in enumerate(
-            zip(query.select, output_names, strict=True)
+            zip(query.select, output_names, strict=True), 1
         ):
-            expression = shares.get(index, sizes.get(index, item.expression))
-            if index in shares or index in sizes:
-                output_name = f"{output_name}_part"
+            if index - 1 in ratios:
+                part, whole = ratios[index - 1]
+                reduced += [(f"{index}", f"{output_name}_part", part), (f"{index}_whole", f"{output_name}_whole", whole)]
+            else:
+                held = shares.get(index - 1, sizes.get(index - 1))
+                reduced.append((f"{index}", output_name if held is None else f"{output_name}_part", item.expression if held is None else held))
+        for index, output_name, expression in reduced:
             if not isinstance(expression, Aggregate):
                 continue
             if expression.distinct:
                 # a column's different values, or the different years or months of a date column's days ("how many
-                # different years does the order date cover"): the period is a column of its own first
+                # different years does the order date cover"): the period is a column of its own first. Each group's own
+                # where the query groups ("who worked on every different day": the days of each name, 2026-12-25), beside
+                # its other figures and in its order ("different clients and orders for each region", 2026-12-26)
                 period = isinstance(expression.operand, DatePart) and isinstance(expression.operand.operand, ColumnRef)
-                if (expression.function != "COUNT" or not (isinstance(expression.operand, ColumnRef) or period)
-                        or len(query.select) != 1 or query.group_by or query.having is not None
-                        or query.order_by or query.limit is not None or shares):
+                if expression.function != "COUNT" or not (isinstance(expression.operand, ColumnRef) or period) or query.having is not None or shares:
                     raise UnsupportedDeterministicPlan(
-                        "only a scalar COUNT(DISTINCT column) is supported"
+                        "a COUNT(DISTINCT column) counts a column's values, or a date's periods, beside no share"
                     )
             # a figure of a date column's years or months, the different ones counted or the latest or the earliest
             # ("in the last year of the data"): the period is a column of its own first, which the figure then reads
@@ -383,7 +402,7 @@ def lower_select_query(
             if isinstance(expression.operand, Star):
                 operand = None
             elif isinstance(expression.operand, (BinaryExpr, Abs)) or of_period or of_span:
-                calculated_name = f"aggregate_operand_{index + 1}"
+                calculated_name = f"aggregate_operand_{index}"
                 calculations.append(
                     SelectedValue(calculated_name, _value(expression.operand, bound))
                 )
@@ -423,6 +442,24 @@ def lower_select_query(
                 tuple(grouped),
             )
         )
+        if ratios:
+            views.append(
+                CalculatedView(
+                    f"{slug}_ratios",
+                    views[-1].name,
+                    tuple(
+                        SelectedValue(output_names[index], BinaryValue(ViewValue(f"{output_names[index]}_part"), "/", ViewValue(f"{output_names[index]}_whole")))
+                        for index in ratios
+                    ),
+                )
+            )
+            views.append(
+                ProjectedView(
+                    f"{slug}_divided",
+                    views[-1].name,
+                    tuple(SelectedValue(name, ViewValue(name)) for name in output_names),
+                )
+            )
         if sizes:
             views.append(
                 CalculatedView(
@@ -567,8 +604,8 @@ def _lower_over_groups(
 
     def over(prefix: str, outer: SelectQuery, alias: str) -> tuple[str, tuple[str, ...]]:
         """The stages of one query over the groups, appended to the plan: its last view and that view's columns."""
-        if (outer.joins or outer.group_by or outer.having is not None or outer.distinct or outer.with_ties
-                or outer.from_alias is not None or (outer.limit is not None and not outer.order_by)):
+        if (outer.joins or outer.group_by or outer.having is not None or outer.distinct
+                or outer.from_alias is not None or ((outer.limit is not None or outer.with_ties) and not outer.order_by)):
             raise UnsupportedDeterministicPlan("a query over groups filters them, then counts or lists them")
         refs = tuple(dict.fromkeys(_outer_nodes((outer.select, outer.where, outer.order_by), ColumnRef)))
         if any(ref.table != alias or ref.name not in held for ref in refs):
@@ -627,7 +664,7 @@ def _lower_over_groups(
             ordered = {item.value.name for item in order}
             order.extend(SortValue(ViewValue(name), False) for name in names if name not in ordered)     # a stable tie order
             views.append(SortedView(f"{prefix}_top_results" if outer.limit is not None else f"{prefix}_sorted", views[-1].name,
-                                    tuple(order), outer.limit, 0, names if ranking else (), outer.offset))
+                                    tuple(order), outer.limit, len(outer.order_by) if outer.with_ties else 0, names if ranking else (), outer.offset))
         return views[-1].name, names
 
     over(slug, query, source.alias)
@@ -803,7 +840,7 @@ def _relationship_edges(query, foreign_keys, included):
 def _predicate(value, bound: Mapping = _UNBOUND) -> PredicateValue:
     if isinstance(value, BooleanExpr):
         return JunctionValue(
-            value.operator, tuple(_predicate(term, bound) for term in value.terms)
+            value.operator, tuple(_predicate(term, bound) for term in value.terms), value.held
         )
     if not isinstance(value, Comparison):
         raise UnsupportedDeterministicPlan(

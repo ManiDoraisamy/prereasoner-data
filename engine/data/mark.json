@@ -1,9 +1,9 @@
 {
- "bias": 0.00049109,
+ "bias": -0.93163952,
  "cuts": {
-  "erred": 0.13505757,
-  "flag": 0.7097836,
-  "sure": 0.98605704
+  "erred": 0.5,
+  "flag": 0.77054653,
+  "sure": 0.97393001
  },
  "features": [
   "form_likeliest",
@@ -62,135 +62,517 @@
   "choice_none",
   "choice_spread",
   "mass",
-  "runner_up"
+  "runner_up",
+  "later_list",
+  "contested"
  ],
  "model": "gemini-decision-2",
  "provenance": {
   "C": 0.05,
-  "answers": 1338,
+  "answers": 2582,
+  "decisions": 5309,
+  "find": "land-find",
   "fit": "training/marks/fit.py",
+  "fitted_decisions": 3166,
+  "fitted_on": {
+   "databench": "a36d4afd7881f96d18c49a2a97fb26d9298afafdc537b9fabc166672fe4b932e",
+   "databench-train": "53fa2fdffa82ef21734e6b645e219751020b490936a45b274ffb4cef4cb4e12b",
+   "freshdev": "77a6399486e08aab4ac123950061a9230bc9eaceed3ba79ac1d3e45b50e6f7a5",
+   "hitab-dev": "4ae20f756c170dd4aafbd5d5c56e8ed527250f3d9459c6ad21409b9dc606e3ff",
+   "messy": "3939c71d7c00ccda2a2973e83ed7f076af867a2689cc0e1674fc8808eccf2e3f",
+   "wtq": "0b4cfef1b3b1d95c536d0dd85f8573b534fa41db808754edf0bb5a035774617b",
+   "wtq-train": "f8d24e8527af1373a1b4eada4d4c17e9cdfbb92781fce84e3d6aecd33e17f271"
+  },
   "folds": 10,
   "held_out": {
    "auc": {
-    "formula": 0.9322,
-    "mass": 0.9274
+    "formula": 0.8552,
+    "mass": 0.8275
    },
    "bar": {
-    "retried": 109,
-    "right_retried": 7,
-    "right_warned": 65,
-    "unwarned_wrong": 52,
-    "wrong_very_likely_correct": 3
+    "retried": 110,
+    "right_retried": 31,
+    "right_warned": 160,
+    "unwarned_wrong": 148,
+    "wrong_very_likely_correct": 12
+   },
+   "flag": [
+    {
+     "flag": 0.7705,
+     "right_warned": 150,
+     "unmarked": 2286,
+     "unwarned_wrong": 143
+    },
+    {
+     "flag": 0.8,
+     "right_warned": 184,
+     "unmarked": 2244,
+     "unwarned_wrong": 135
+    },
+    {
+     "flag": 0.85,
+     "right_warned": 257,
+     "unmarked": 2146,
+     "unwarned_wrong": 110
+    },
+    {
+     "flag": 0.9,
+     "right_warned": 457,
+     "unmarked": 1919,
+     "unwarned_wrong": 83
+    },
+    {
+     "flag": 0.95,
+     "right_warned": 975,
+     "unmarked": 1355,
+     "unwarned_wrong": 37
+    }
+   ],
+   "forms": {
+    "agg": {
+     "likely_correct": [
+      430,
+      464
+     ],
+     "likely_wrong": [
+      30,
+      45
+     ],
+     "very_likely_correct": [
+      278,
+      282
+     ],
+     "very_likely_wrong": [
+      6,
+      37
+     ]
+    },
+    "breakdown": {
+     "likely_correct": [
+      11,
+      12
+     ],
+     "likely_wrong": [
+      1,
+      2
+     ],
+     "very_likely_correct": [
+      0,
+      0
+     ],
+     "very_likely_wrong": [
+      1,
+      2
+     ]
+    },
+    "calc": {
+     "likely_correct": [
+      41,
+      47
+     ],
+     "likely_wrong": [
+      8,
+      13
+     ],
+     "very_likely_correct": [
+      0,
+      0
+     ],
+     "very_likely_wrong": [
+      0,
+      9
+     ]
+    },
+    "check": {
+     "likely_correct": [
+      39,
+      45
+     ],
+     "likely_wrong": [
+      8,
+      13
+     ],
+     "very_likely_correct": [
+      144,
+      146
+     ],
+     "very_likely_wrong": [
+      5,
+      6
+     ]
+    },
+    "rank": {
+     "likely_correct": [
+      519,
+      562
+     ],
+     "likely_wrong": [
+      45,
+      64
+     ],
+     "very_likely_correct": [
+      214,
+      218
+     ],
+     "very_likely_wrong": [
+      6,
+      25
+     ]
+    },
+    "show": {
+     "likely_correct": [
+      416,
+      458
+     ],
+     "likely_wrong": [
+      30,
+      46
+     ],
+     "very_likely_correct": [
+      51,
+      52
+     ],
+     "very_likely_wrong": [
+      10,
+      34
+     ]
+    }
    },
    "formula": {
-    "retried": 109,
-    "right_retried": 7,
-    "right_warned": 65,
-    "unwarned_wrong": 52,
-    "wrong_very_likely_correct": 3
+    "retried": 113,
+    "right_retried": 28,
+    "right_warned": 150,
+    "unwarned_wrong": 143,
+    "wrong_very_likely_correct": 11
+   },
+   "later lists": {
+    "decisions": 585,
+    "log_loss": 0.3707,
+    "marked_0.7_and_over": {
+     "decisions": 437,
+     "mean_mark": 0.9032,
+     "right": 0.897
+    },
+    "mean_mark": 0.7731,
+    "right": 0.7709
+   },
+   "later lists, promoted features refitted": {
+    "decisions": 585,
+    "log_loss": 0.3914,
+    "marked_0.7_and_over": {
+     "decisions": 450,
+     "mean_mark": 0.9097,
+     "right": 0.88
+    },
+    "mean_mark": 0.7908,
+    "right": 0.7709
+   },
+   "lists": {
+    "kinds": {
+     "likely_correct": [
+      18,
+      23
+     ],
+     "likely_wrong": [
+      13,
+      22
+     ],
+     "very_likely_correct": [
+      4,
+      4
+     ],
+     "very_likely_wrong": [
+      0,
+      0
+     ]
+    },
+    "late": {
+     "likely_correct": [
+      30,
+      37
+     ],
+     "likely_wrong": [
+      40,
+      61
+     ],
+     "very_likely_correct": [
+      6,
+      6
+     ],
+     "very_likely_wrong": [
+      0,
+      0
+     ]
+    },
+    "stock": {
+     "likely_correct": [
+      1408,
+      1528
+     ],
+     "likely_wrong": [
+      69,
+      100
+     ],
+     "very_likely_correct": [
+      677,
+      688
+     ],
+     "very_likely_wrong": [
+      28,
+      113
+     ]
+    }
+   },
+   "promoted features refitted": {
+    "retried": 110,
+    "right_retried": 31,
+    "right_warned": 160,
+    "unwarned_wrong": 148,
+    "wrong_very_likely_correct": 12
    },
    "served": {
-    "retried": 252,
-    "right_retried": 74,
-    "right_warned": 133,
-    "unwarned_wrong": 29,
-    "wrong_very_likely_correct": 10
+    "retried": 37,
+    "right_retried": 8,
+    "right_warned": 99,
+    "unwarned_wrong": 166,
+    "wrong_very_likely_correct": 13
+   },
+   "served_lists": {
+    "kinds": {
+     "likely_correct": [
+      24,
+      30
+     ],
+     "likely_wrong": [
+      4,
+      11
+     ],
+     "very_likely_correct": [
+      6,
+      6
+     ],
+     "very_likely_wrong": [
+      1,
+      2
+     ]
+    },
+    "late": {
+     "likely_correct": [
+      23,
+      32
+     ],
+     "likely_wrong": [
+      30,
+      55
+     ],
+     "very_likely_correct": [
+      14,
+      15
+     ],
+     "very_likely_wrong": [
+      1,
+      2
+     ]
+    },
+    "stock": {
+     "likely_correct": [
+      1392,
+      1530
+     ],
+     "likely_wrong": [
+      57,
+      89
+     ],
+     "very_likely_correct": [
+      765,
+      777
+     ],
+     "very_likely_wrong": [
+      6,
+      33
+     ]
+    }
    },
    "sets": {
     "databench": {
      "answers": 300,
-     "auc_formula": 0.9235,
-     "auc_mass": 0.895
+     "auc_formula": 0.8869,
+     "auc_mass": 0.875
+    },
+    "databench-train": {
+     "answers": 340,
+     "auc_formula": 0.7687,
+     "auc_mass": 0.776
     },
     "freshdev": {
-     "answers": 618,
-     "auc_formula": 0.967,
-     "auc_mass": 0.97
+     "answers": 621,
+     "auc_formula": 0.9697,
+     "auc_mass": 0.9636
+    },
+    "hitab-dev": {
+     "answers": 300,
+     "auc_formula": 0.7757,
+     "auc_mass": 0.7304
     },
     "messy": {
      "answers": 120,
-     "auc_formula": 0.8363,
-     "auc_mass": 0.8377
+     "auc_formula": 0.8504,
+     "auc_mass": 0.8337
     },
     "wtq": {
      "answers": 300,
-     "auc_formula": 0.8597,
-     "auc_mass": 0.8531
+     "auc_formula": 0.8492,
+     "auc_mass": 0.8325
+    },
+    "wtq-train": {
+     "answers": 600,
+     "auc_formula": 0.8214,
+     "auc_mass": 0.7737
+    }
+   }
+  },
+  "hold_find": "main-find",
+  "in_sample": {
+   "formula": {
+    "retried": 113,
+    "right_retried": 24,
+    "right_warned": 143,
+    "unwarned_wrong": 138,
+    "wrong_very_likely_correct": 9
+   },
+   "lists": {
+    "kinds": {
+     "likely_correct": [
+      20,
+      25
+     ],
+     "likely_wrong": [
+      9,
+      18
+     ],
+     "very_likely_correct": [
+      4,
+      4
+     ],
+     "very_likely_wrong": [
+      0,
+      0
+     ]
+    },
+    "late": {
+     "likely_correct": [
+      30,
+      37
+     ],
+     "likely_wrong": [
+      41,
+      61
+     ],
+     "very_likely_correct": [
+      7,
+      7
+     ],
+     "very_likely_wrong": [
+      0,
+      0
+     ]
+    },
+    "stock": {
+     "likely_correct": [
+      1398,
+      1515
+     ],
+     "likely_wrong": [
+      69,
+      102
+     ],
+     "very_likely_correct": [
+      691,
+      700
+     ],
+     "very_likely_wrong": [
+      24,
+      113
+     ]
     }
    }
   },
   "marks_held": {
-   "likely_correct": 731,
-   "likely_wrong": 121,
-   "very_likely_correct": 380,
-   "very_likely_wrong": 109
+   "likely_correct": 1585,
+   "likely_wrong": 180,
+   "very_likely_correct": 698,
+   "very_likely_wrong": 116
   },
-  "probabilities": "fitted on gemini-decision-2-eap; at launch (2026-12-15) gemini-decision-2 returned the same probabilities on 300 of 300 recorded bodies (2312 closed questions, largest difference 0.0; regress/sets/model_checks)",
-  "right": 1121,
+  "right": 2323,
   "sets": [
    "freshdev",
    "messy",
    "databench",
-   "wtq"
+   "wtq",
+   "hitab-dev",
+   "databench-train",
+   "wtq-train"
   ]
  },
  "weights": [
-  -0.00046891,
-  0.00322453,
+  0.15783887,
+  -7.5e-07,
   0.0,
-  -0.02913422,
-  -0.04497232,
   0.0,
-  0.15610039,
-  0.00322453,
+  -0.00870223,
   0.0,
-  0.13239911,
-  -0.06628975,
+  0.15496248,
+  -7.5e-07,
   0.0,
-  0.11833513,
-  0.02094481,
-  0.00128264,
-  0.05003919,
-  0.00470758,
+  0.02952148,
+  0.02199327,
   0.0,
-  0.17450734,
-  0.11889713,
+  0.0882462,
+  -0.01156498,
+  -0.00083705,
   0.0,
-  -0.07201029,
-  -0.03036312,
+  -0.06179166,
   0.0,
-  -0.00702862,
-  -0.00922466,
+  0.07133811,
+  -0.02899084,
   0.0,
-  0.05930372,
-  0.02883305,
-  0.01000183,
-  0.02387491,
-  -0.04772312,
-  0.14757688,
-  0.0211947,
-  0.09934031,
-  0.1709052,
-  -0.03971655,
-  -0.23323208,
+  0.15959825,
+  0.03076064,
   0.0,
-  -0.18684292,
-  0.00584867,
   0.0,
-  0.12608868,
-  0.12739226,
+  -0.08088864,
   0.0,
-  -0.08994345,
-  0.17786928,
   0.0,
-  -0.00675844,
-  0.0506385,
+  0.06206484,
+  0.09111697,
+  0.02067372,
+  -0.00191263,
+  -0.12082652,
+  0.04876509,
+  0.00097247,
+  0.17631255,
   0.0,
-  -0.19491454,
-  0.09251674,
-  -0.46386512,
-  0.07174165,
-  0.29204157,
-  -0.10401984
+  -0.19725114,
+  0.0,
+  0.0,
+  0.03623841,
+  0.0,
+  0.16397199,
+  0.03309304,
+  0.0,
+  0.0,
+  0.06318282,
+  0.0,
+  0.0,
+  -0.04597455,
+  0.0,
+  0.0,
+  0.0,
+  -0.19674704,
+  0.0,
+  0.29805009,
+  0.0,
+  -0.03058239,
+  -0.71279014
  ]
 }
