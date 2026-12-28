@@ -1,0 +1,94 @@
+{
+ "id": "fm_qld_queensland_health_mnhhs_contract_disclosure",
+ "file": "fm_qld_queensland_health_mnhhs_contract_disclosure.xlsx",
+ "questions": [
+  {
+   "question": "How many disclosed contracts involved a variation?",
+   "sheet": "MNHHS FY2026-27",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "20",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_health_mnhhs_contract_disclosure.xlsx', sheet_name='MNHHS FY2026-27')\nresult = int((df['Variation to contract (Yes/No)'].str.strip().str.lower() == 'yes').sum())",
+   "qid": "fm_qld_queensland_health_mnhhs_contract_disclosure#1",
+   "pass1": true,
+   "result": 20,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total contract spend across all clinical consumables",
+   "sheet": "MNHHS FY2026-27",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "12984402",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_health_mnhhs_contract_disclosure.xlsx', sheet_name='MNHHS FY2026-27')\nsubset = df[df['Contract description/name'].str.strip() == 'Clinical Consumables']\nresult = float(subset['Contract value'].sum())",
+   "qid": "fm_qld_queensland_health_mnhhs_contract_disclosure#2",
+   "pass1": false,
+   "result": 18187404.6,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "average dollar value of information technology contracts",
+   "sheet": "MNHHS FY2026-27",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "122557.55",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_health_mnhhs_contract_disclosure.xlsx', sheet_name='MNHHS FY2026-27')\nsubset = df[df['Contract description/name'].str.strip() == 'Information Technology']\nresult = round(float(subset['Contract value'].mean()), 2)",
+   "qid": "fm_qld_queensland_health_mnhhs_contract_disclosure#3",
+   "pass1": false,
+   "result": 354353.13,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "What is the combined value of all contracts awarded to Medtronic Australasia Pty Ltd?",
+   "sheet": "MNHHS FY2026-27",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4395893.41",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_health_mnhhs_contract_disclosure.xlsx', sheet_name='MNHHS FY2026-27')\nsubset = df[df['Supplier name'].str.strip() == 'MEDTRONIC AUSTRALASIA PTY LTD']\nresult = round(float(subset['Contract value'].sum()), 2)",
+   "qid": "fm_qld_queensland_health_mnhhs_contract_disclosure#4",
+   "pass1": false,
+   "result": 5329605.3,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "top 3 suppliers by number of contracts awarded",
+   "sheet": "MNHHS FY2026-27",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"MEDTRONIC AUSTRALASIA PTY LTD\", \"EDWARDS LIFESCIENCES PTY LTD\", \"ABBOTT MEDICAL AUSTRALIA PTY LTD\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_health_mnhhs_contract_disclosure.xlsx', sheet_name='MNHHS FY2026-27')\nresult = df['Supplier name'].value_counts().head(3).index.tolist()",
+   "qid": "fm_qld_queensland_health_mnhhs_contract_disclosure#5",
+   "pass1": true,
+   "result": [
+    "MEDTRONIC AUSTRALASIA PTY LTD",
+    "EDWARDS LIFESCIENCES PTY LTD",
+    "ABBOTT MEDICAL AUSTRALIA PTY LTD"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which contract category accounts for the highest total value of awards?",
+   "sheet": "MNHHS FY2026-27",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Building Infrastructure and Maintenance Services",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_health_mnhhs_contract_disclosure.xlsx', sheet_name='MNHHS FY2026-27')\nresult = df.groupby('Contract description/name')['Contract value'].sum().idxmax()",
+   "qid": "fm_qld_queensland_health_mnhhs_contract_disclosure#6",
+   "pass1": true,
+   "result": "Building Infrastructure and Maintenance Services",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "fm_uk_national_institute_f_spend_over_25_000_in_nice",
+ "answers": [
+  {
+   "id": "fm_uk_national_institute_f_spend_over_25_000_in_nice#1",
+   "answer": "212836",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_national_institute_f_spend_over_25_000_in_nice.xlsx', sheet_name='Data')\nresult = float(df[df['Expense Type'] == 'Books, Journals & Subscr']['Amount'].sum())"
+  },
+  {
+   "id": "fm_uk_national_institute_f_spend_over_25_000_in_nice#2",
+   "answer": "51287.472",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_national_institute_f_spend_over_25_000_in_nice.xlsx', sheet_name='Data')\nresult = float(df[df['Expense Type'] == 'Contr Other External']['Amount'].mean())"
+  },
+  {
+   "id": "fm_uk_national_institute_f_spend_over_25_000_in_nice#3",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_national_institute_f_spend_over_25_000_in_nice.xlsx', sheet_name='Data')\nresult = int((df['Expense Type'] == 'Computer Software/License').sum())"
+  },
+  {
+   "id": "fm_uk_national_institute_f_spend_over_25_000_in_nice#4",
+   "answer": "397310.96",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_national_institute_f_spend_over_25_000_in_nice.xlsx', sheet_name='Data')\nresult = float(df[df['Supplier'] == 'TRUSTMARQUE SOLUTIONS LTD']['Amount'].sum())"
+  },
+  {
+   "id": "fm_uk_national_institute_f_spend_over_25_000_in_nice#5",
+   "answer": "TRUSTMARQUE SOLUTIONS LTD",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_national_institute_f_spend_over_25_000_in_nice.xlsx', sheet_name='Data')\nresult = str(df.groupby('Supplier')['Amount'].sum().idxmax())"
+  },
+  {
+   "id": "fm_uk_national_institute_f_spend_over_25_000_in_nice#6",
+   "answer": "[\"TRUSTMARQUE SOLUTIONS LTD\", \"JOHN WILEY & SONS LTD\", \"NEWCASTLE UPON TYNE HOSPITALS NHS FOUNDATION TRUST\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_national_institute_f_spend_over_25_000_in_nice.xlsx', sheet_name='Data')\nresult = df.groupby('Supplier')['Amount'].sum().nlargest(3).index.tolist()"
+  }
+ ]
+}

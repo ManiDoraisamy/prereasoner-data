@@ -1,0 +1,25 @@
+{
+ "id": "fm_data_energystar_gov_energy_star_certified_residential_dishwasher",
+ "answers": [
+  {
+   "id": "fm_data_energystar_gov_energy_star_certified_residential_dishwasher#1",
+   "answer": "31",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_energystar_gov_energy_star_certified_residential_dishwasher.csv')\nresult = int((df['type'] == 'Compact').sum())"
+  },
+  {
+   "id": "fm_data_energystar_gov_energy_star_certified_residential_dishwasher#2",
+   "answer": "15",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_energystar_gov_energy_star_certified_residential_dishwasher.csv')\nresult = int((df['connected_capable'].str.strip().str.lower() == 'yes').sum())"
+  },
+  {
+   "id": "fm_data_energystar_gov_energy_star_certified_residential_dishwasher#3",
+   "answer": "4522",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_energystar_gov_energy_star_certified_residential_dishwasher.csv')\nresult = int(df[df['type'] == 'Compact']['annual_energy_use_kwh_year'].sum())"
+  },
+  {
+   "id": "fm_data_energystar_gov_energy_star_certified_residential_dishwasher#6",
+   "answer": "Bosch",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_energystar_gov_energy_star_certified_residential_dishwasher.csv')\nresult = str(df['brand_name'].value_counts().index[0])"
+  }
+ ]
+}

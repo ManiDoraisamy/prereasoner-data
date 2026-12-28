@@ -1,0 +1,93 @@
+FILE fm_data_va_gov_fy_2021_disability_compensation_recipients_b.csv (CSV). pandas.read_csv gives 3146 data rows x 14 columns.
+Columns and pandas dtypes: fips_code (float64); state (str); county_name (str); total_disability_compensation (float64); scd_rating_0_to_20 (float64); scd_rating_30_to_40 (float64); scd_rating_50_to_60 (float64); scd_rating_70_to_90 (float64); scd_rating_100 (float64); age_17_44 (float64); age_45_64 (float64); age_65_or_older (float64); male (float64); female (float64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=fips_code | B=state | C=county_name | D=total_disability_compensation | E=scd_rating_0_to_20 | F=scd_rating_30_to_40 | G=scd_rating_50_to_60 | H=scd_rating_70_to_90 | I=scd_rating_100 | J=age_17_44 | K=age_45_64 | L=age_65_or_older | M=male | N=female
+r2: A=1001 | B=Alabama | C=Autauga | D=2077 | E=424 | F=262 | G=278 | H=650 | I=463 | J=499 | K=991 | L=587 | M=1743 | N=334
+r3: A=1003 | B=Alabama | C=Baldwin | D=5174 | E=1500 | F=766 | G=771 | H=1270 | I=867 | J=993 | K=1589 | L=2592 | M=4730 | N=444
+r4: A=1005 | B=Alabama | C=Barbour | D=616 | E=116 | F=73 | G=99 | H=198 | I=130 | J=97 | K=248 | L=271 | M=545 | N=71
+r5: A=1007 | B=Alabama | C=Bibb | D=281 | E=63 | F=45 | G=38 | H=81 | I=54 | J=57 | K=100 | L=124 | M=255 | N=26
+r6: A=1009 | B=Alabama | C=Blount | D=771 | E=190 | F=116 | G=110 | H=231 | I=124 | J=168 | K=220 | L=383 | M=722 | N=49
+r7: A=1011 | B=Alabama | C=Bullock | D=149 | E=26 | F=11 | G=22 | H=42 | I=48 | J=22 | K=60 | L=67 | M=130 | N=19
+r8: A=1013 | B=Alabama | C=Butler | D=417 | E=79 | F=49 | G=62 | H=124 | I=103 | J=82 | K=167 | L=168 | M=361 | N=56
+r9: A=1015 | B=Alabama | C=Calhoun | D=3256 | E=760 | F=462 | G=477 | H=885 | I=672 | J=550 | K=1182 | L=1524 | M=2871 | N=385
+r10: A=1017 | B=Alabama | C=Chambers | D=668 | E=117 | F=79 | G=98 | H=214 | I=160 | J=138 | K=205 | L=325 | M=602 | N=66
+r11: A=1019 | B=Alabama | C=Cherokee | D=419 | E=100 | F=59 | G=62 | H=114 | I=84 | J=62 | K=120 | L=237 | M=396 | N=23
+r12: A=1021 | B=Alabama | C=Chilton | D=753 | E=176 | F=108 | G=97 | H=216 | I=156 | J=162 | K=252 | L=339 | M=692 | N=61
+r13: A=1023 | B=Alabama | C=Choctaw | D=238 | E=44 | F=20 | G=35 | H=70 | I=69 | J=48 | K=89 | L=101 | M=206 | N=32
+r14: A=1025 | B=Alabama | C=Clarke | D=492 | E=114 | F=71 | G=86 | H=140 | I=81 | J=95 | K=191 | L=206 | M=439 | N=53
+r15: A=1027 | B=Alabama | C=Clay | D=265 | E=59 | F=34 | G=42 | H=73 | I=57 | J=50 | K=80 | L=135 | M=254 | N=11
+r16: A=1029 | B=Alabama | C=Cleburne | D=190 | E=51 | F=22 | G=25 | H=55 | I=37 | J=31 | K=53 | L=106 | M=178 | N=12
+r17: A=1031 | B=Alabama | C=Coffee | D=2985 | E=512 | F=389 | G=417 | H=907 | I=760 | J=836 | K=1298 | L=851 | M=2530 | N=455
+r18: A=1033 | B=Alabama | C=Colbert | D=1076 | E=265 | F=165 | G=150 | H=312 | I=184 | J=211 | K=343 | L=522 | M=984 | N=92
+r19: A=1035 | B=Alabama | C=Conecuh | D=286 | E=58 | F=38 | G=33 | H=95 | I=62 | J=49 | K=119 | L=118 | M=254 | N=32
+r20: A=1037 | B=Alabama | C=Coosa | D=241 | E=47 | F=22 | G=32 | H=78 | I=62 | J=30 | K=92 | L=119 | M=216 | N=25
+r21: A=1039 | B=Alabama | C=Covington | D=876 | E=215 | F=125 | G=125 | H=234 | I=177 | J=151 | K=278 | L=447 | M=800 | N=76
+r22: A=1041 | B=Alabama | C=Crenshaw | D=296 | E=56 | F=31 | G=46 | H=97 | I=66 | J=69 | K=110 | L=117 | M=252 | N=44
+r23: A=1043 | B=Alabama | C=Cullman | D=1357 | E=320 | F=233 | G=196 | H=374 | I=234 | J=331 | K=428 | L=598 | M=1233 | N=124
+r24: A=1045 | B=Alabama | C=Dale | D=2727 | E=520 | F=337 | G=388 | H=833 | I=649 | J=668 | K=1123 | L=936 | M=2342 | N=385
+r25: A=1047 | B=Alabama | C=Dallas | D=903 | E=186 | F=111 | G=113 | H=262 | I=231 | J=141 | K=388 | L=374 | M=773 | N=130
+r26: A=1049 | B=Alabama | C=Dekalb | D=838 | E=210 | F=113 | G=137 | H=229 | I=149 | J=197 | K=236 | L=405 | M=769 | N=69
+r27: A=1051 | B=Alabama | C=Elmore | D=2696 | E=559 | F=381 | G=377 | H=828 | I=551 | J=603 | K=1112 | L=981 | M=2305 | N=391
+r28: A=1053 | B=Alabama | C=Escambia | D=742 | E=167 | F=108 | G=115 | H=198 | I=154 | J=105 | K=273 | L=364 | M=678 | N=64
+r29: A=1055 | B=Alabama | C=Etowah | D=1863 | E=469 | F=242 | G=261 | H=549 | I=342 | J=378 | K=592 | L=893 | M=1720 | N=143
+r30: A=1057 | B=Alabama | C=Fayette | D=313 | E=53 | F=42 | G=45 | H=107 | I=66 | J=72 | K=110 | L=131 | M=285 | N=28
+r31: A=1059 | B=Alabama | C=Franklin | D=304 | E=60 | F=44 | G=42 | H=94 | I=64 | J=60 | K=81 | L=163 | M=288 | N=16
+r32: A=1061 | B=Alabama | C=Geneva | D=718 | E=146 | F=108 | G=102 | H=216 | I=146 | J=152 | K=255 | L=311 | M=664 | N=54
+r33: A=1063 | B=Alabama | C=Greene | D=161 | E=28 | F=14 | G=18 | H=51 | I=50 | J=14 | K=74 | L=73 | M=129 | N=32
+r34: A=1065 | B=Alabama | C=Hale | D=279 | E=51 | F=28 | G=47 | H=78 | I=75 | J=48 | K=118 | L=113 | M=245 | N=34
+r35: A=1067 | B=Alabama | C=Henry | D=419 | E=86 | F=46 | G=63 | H=124 | I=100 | J=78 | K=158 | L=183 | M=380 | N=39
+... sampled rows:
+r611: A=17027 | B=Illinois | C=Clinton | D=666 | E=189 | F=95 | G=83 | H=183 | I=116 | J=154 | K=265 | L=247 | M=575 | N=91
+r749: A=18097 | B=Indiana | C=Marion | D=13773 | E=4460 | F=2245 | G=1967 | H=3199 | I=1902 | J=3233 | K=4996 | L=5544 | M=12234 | N=1539
+r751: A=18101 | B=Indiana | C=Martin | D=232 | E=73 | F=44 | G=36 | H=46 | I=33 | J=40 | K=93 | L=99 | M=216 | N=16
+r773: A=18145 | B=Indiana | C=Shelby | D=631 | E=202 | F=106 | G=93 | H=156 | I=74 | J=161 | K=217 | L=253 | M=566 | N=65
+r948: A=20115 | B=Kansas | C=Marion | D=109 | E=36 | F=10 | G=15 | H=29 | I=19 | J=29 | K=27 | L=53
+r972: A=20163 | B=Kansas | C=Rooks | D=67 | E=18 | F=15 | H=14 | J=13 | K=14 | L=40
+r1261: A=26055 | B=Michigan | C=Grand Traverse | D=1419 | E=470 | F=214 | G=180 | H=358 | I=197 | J=350 | K=388 | L=681 | M=1316 | N=103
+r1343: A=27053 | B=Minnesota | C=Hennepin | D=13348 | E=6000 | F=2023 | G=1563 | H=2267 | I=1495 | J=2845 | K=3318 | L=7184 | M=12336 | N=1012
+r1376: A=27117 | B=Minnesota | C=Pipestone | D=103 | E=36 | F=21 | G=15 | H=18 | I=13 | J=14 | K=25 | L=64
+r1379: A=27123 | B=Minnesota | C=Ramsey | D=5893 | E=2521 | F=951 | G=710 | H=1030 | I=681 | J=1319 | K=1424 | L=3150 | M=5433 | N=460
+r1477: A=28143 | B=Mississippi | C=Tunica | D=160 | E=42 | F=16 | G=14 | H=53 | I=35 | J=25 | K=76 | L=59 | M=137 | N=23
+r1564: A=29153 | B=Missouri | C=Ozark | D=246 | E=76 | F=26 | G=38 | H=68 | I=38 | J=38 | K=63 | L=145 | M=231 | N=15
+r1677: A=31037 | B=Nebraska | C=Colfax | D=153 | E=80 | F=32 | H=17 | J=12 | K=18 | L=123
+r1684: A=31051 | B=Nebraska | C=Dixon | D=115 | E=52 | F=22 | G=18 | J=15 | K=21 | L=79
+r1870: A=36077 | B=New York | C=Otsego | D=792 | E=217 | F=129 | G=121 | H=194 | I=131 | J=160 | K=212 | L=420 | M=729 | N=63
+r1966: A=37145 | B=North Carolina | C=Person | D=562 | E=103 | F=70 | G=85 | H=198 | I=106 | J=116 | K=188 | L=258 | M=524 | N=38
+r2213: A=41003 | B=Oregon | C=Benton | D=1367 | E=408 | F=218 | G=217 | H=361 | I=163 | J=413 | K=372 | L=582 | M=1226 | N=141
+r2220: A=41017 | B=Oregon | C=Deschutes | D=3882 | E=1090 | F=608 | G=607 | H=1006 | I=571 | J=1050 | K=969 | L=1863 | M=3556 | N=326
+r2269: A=42043 | B=Pennsylvania | C=Dauphin | D=3714 | E=961 | F=625 | G=514 | H=1021 | I=593 | J=961 | K=1338 | L=1415 | M=3285 | N=429
+r2328: A=45017 | B=South Carolina | C=Calhoun | D=346 | E=77 | F=44 | G=34 | H=126 | I=65 | J=56 | K=137 | L=153 | M=316 | N=30
+r2355: A=45071 | B=South Carolina | C=Newberry | D=653 | E=120 | F=83 | G=85 | H=217 | I=148 | J=117 | K=206 | L=330 | M=601 | N=52
+r2466: A=47071 | B=Tennessee | C=Hardin | D=490 | E=146 | F=74 | G=61 | H=124 | I=85 | J=85 | K=106 | L=299 | M=453 | N=37
+r2676: A=48303 | B=Texas | C=Lubbock | D=4676 | E=1177 | F=645 | G=710 | H=1274 | I=870 | J=1475 | K=1438 | L=1763 | M=4211 | N=465
+r2744: A=48439 | B=Texas | C=Tarrant | D=33089 | E=7697 | F=4659 | G=4996 | H=9846 | I=5891 | J=11637 | K=11563 | L=9889 | M=28401 | N=4688
+r2903: A=51171 | B=Virginia | C=Shenandoah | D=723 | E=199 | F=115 | G=121 | H=188 | I=100 | J=165 | K=209 | L=349 | M=659 | N=64
+r2976: A=53043 | B=Washington | C=Lincoln | D=337 | E=101 | F=47 | G=48 | H=91 | I=50 | J=65 | K=102 | L=170 | M=302 | N=35
+r3002: A=54017 | B=West Virginia | C=Doddridge | D=167 | E=35 | F=23 | G=20 | H=51 | I=38 | J=21 | K=52 | L=94 | M=156 | N=11
+r3015: A=54043 | B=West Virginia | C=Lincoln | D=335 | E=76 | F=33 | G=53 | H=117 | I=56 | J=52 | K=109 | L=174 | M=311 | N=24
+r3020: A=54053 | B=West Virginia | C=Mason | D=476 | E=141 | F=74 | G=61 | H=132 | I=68 | J=87 | K=136 | L=253 | M=463 | N=13
+r3025: A=54063 | B=West Virginia | C=Monroe | D=381 | E=93 | F=57 | G=57 | H=103 | I=71 | J=46 | K=96 | L=239 | M=359 | N=22
+... last rows:
+r3140: A=56039 | B=Wyoming | C=Teton | D=159 | E=46 | F=33 | G=22 | H=38 | I=20 | J=33 | K=47 | L=79 | M=144 | N=15
+r3141: A=56041 | B=Wyoming | C=Uinta | D=315 | E=101 | F=57 | G=45 | H=70 | I=42 | J=70 | K=93 | L=152 | M=286 | N=29
+r3142: A=56043 | B=Wyoming | C=Washakie | D=136 | E=53 | F=12 | G=14 | H=38 | I=19 | J=40 | K=32 | L=64 | M=123 | N=13
+r3143: A=56045 | B=Wyoming | C=Weston | D=209 | E=93 | F=29 | G=29 | H=38 | I=20 | J=38 | K=48 | L=123 | M=197 | N=12
+r3144: A=72000 | B=Puerto Rico | C=All Counties | D=26648 | E=4589 | F=2848 | G=3339 | H=8428 | I=7444 | J=4692 | K=8989 | L=12967 | M=24969 | N=1679
+r3145: A=88888 | B=US Territories | C=US Territories | D=4755 | E=925 | F=627 | G=637 | H=1518 | I=1048 | J=1177 | K=2082 | L=1496 | M=4173 | N=582
+r3146: A=0 | B=Other Foreign Countries | C=Other Foreign Countries | D=21674 | E=3737 | F=3106 | G=3329 | H=6894 | I=4608 | J=6515 | K=11670 | L=3488 | M=18323 | N=3351
+r3147: B=Unknown US | C=Unknown US | D=49 | E=14 | H=15 | J=19 | K=14 | L=16
+... column profiles (data rows below Excel row 1):
+  A [fips_code]: {"non_empty": 3145, "numeric": 3145, "min": "0", "max": "88888", "sum": "95626314", "distinct": 3145, "top_values": {"0": 1, "10001": 1, "10003": 1, "10005": 1, "1001": 1, "1003": 1}}
+  B [state]: {"non_empty": 3146, "distinct": 55, "top_values": {"Texas": 254, "Georgia": 159, "Virginia": 133, "Kentucky": 120, "Missouri": 115, "Kansas": 105}}
+  C [county_name]: {"non_empty": 3146, "distinct": 1851, "top_values": {"Washington": 31, "Jefferson": 26, "Franklin": 25, "Jackson": 24, "Lincoln": 24, "Madison": 20}}
+  D [total_disability_compensation]: {"non_empty": 3130, "numeric": 3130, "min": "10", "max": "94181", "sum": "5225323", "distinct": 1629, "top_values": {"154": 10, "43": 10, "161": 9, "216": 9, "88": 9, "135": 8}}
+  E [scd_rating_0_to_20]: {"non_empty": 3027, "numeric": 3027, "min": "10", "max": "19735", "sum": "1313594", "distinct": 943, "top_values": {"26": 24, "32": 22, "65": 22, "28": 21, "35": 21, "60": 21}}
+  F [scd_rating_30_to_40]: {"non_empty": 2849, "numeric": 2849, "min": "10", "max": "12742", "sum": "739440", "distinct": 700, "top_values": {"15": 37, "26": 37, "44": 37, "22": 35, "24": 32, "38": 32}}
+  G [scd_rating_50_to_60]: {"non_empty": 2831, "numeric": 2831, "min": "10", "max": "13340", "sum": "733152", "distinct": 696, "top_values": {"25": 38, "32": 35, "22": 32, "47": 32, "15": 31, "16": 31}}
+  H [scd_rating_70_to_90]: {"non_empty": 2981, "numeric": 2981, "min": "10", "max": "27800", "sum": "1461071", "distinct": 942, "top_values": {"50": 27, "38": 23, "53": 22, "18": 21, "23": 21, "29": 21}}
+  I [scd_rating_100]: {"non_empty": 2866, "numeric": 2866, "min": "10", "max": "20564", "sum": "971434", "distinct": 784, "top_values": {"13": 31, "40": 31, "18": 28, "24": 28, "25": 28, "14": 27}}
+  J [age_17_44]: {"non_empty": 2919, "numeric": 2919, "min": "10", "max": "38881", "sum": "1426779", "distinct": 889, "top_values": {"18": 31, "22": 29, "25": 29, "48": 29, "14": 28, "17": 28}}
+  K [age_45_64]: {"non_empty": 2926, "numeric": 2926, "min": "10", "max": "31962", "sum": "1730023", "distinct": 986, "top_values": {"33": 22, "51": 22, "46": 21, "18": 20, "35": 20, "37": 20}}
+  L [age_65_or_older]: {"non_empty": 3099, "numeric": 3099, "min": "10", "max": "26997", "sum": "2065062", "distinct": 1184, "top_values": {"79": 19, "43": 15, "64": 15, "119": 14, "151": 14, "123": 13}}
+  M [male]: {"non_empty": 2553, "numeric": 2553, "min": "61", "max": "81036", "sum": "4574544", "distinct": 1500, "top_values": {"235": 11, "232": 8, "269": 8, "152": 7, "218": 7, "243": 7}}
+  N [female]: {"non_empty": 2553, "numeric": 2553, "min": "10", "max": "13145", "sum": "600582", "distinct": 595, "top_values": {"11": 71, "12": 58, "10": 53, "19": 53, "22": 51, "15": 50}}

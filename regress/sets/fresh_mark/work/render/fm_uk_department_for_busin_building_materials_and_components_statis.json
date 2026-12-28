@@ -1,0 +1,108 @@
+{
+ "file": "fm_uk_department_for_busin_building_materials_and_components_statis.xlsx",
+ "sheets": [
+  {
+   "name": "Contents",
+   "rows": 38,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Notes",
+   "rows": 68,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 1",
+   "rows": 85,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 2",
+   "rows": 74,
+   "cols": 28,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 3",
+   "rows": 62,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 4",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 5",
+   "rows": 74,
+   "cols": 33,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 6",
+   "rows": 68,
+   "cols": 33,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 7",
+   "rows": 71,
+   "cols": 23,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 8",
+   "rows": 39,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 9",
+   "rows": 62,
+   "cols": 32,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 10",
+   "rows": 178,
+   "cols": 33,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 11",
+   "rows": 81,
+   "cols": 32,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 12",
+   "rows": 261,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 13",
+   "rows": 78,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 14",
+   "rows": 421,
+   "cols": 26,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 15",
+   "rows": 426,
+   "cols": 33,
+   "shown_whole": null
+  }
+ ],
+ "chars": 154825
+}

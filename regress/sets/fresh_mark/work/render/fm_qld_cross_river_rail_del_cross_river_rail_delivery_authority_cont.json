@@ -1,0 +1,18 @@
+{
+ "file": "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont.xlsx",
+ "sheets": [
+  {
+   "name": "Contract Disclosure Template",
+   "rows": 75,
+   "cols": 25,
+   "shown_whole": true
+  },
+  {
+   "name": "Mandatory data fields",
+   "rows": 17,
+   "cols": 3,
+   "shown_whole": true
+  }
+ ],
+ "chars": 25967
+}

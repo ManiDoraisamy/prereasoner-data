@@ -1,0 +1,13 @@
+{
+ "file": "fm_www_occ_gov_enforcement_actions_search.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 6060,
+   "cols": 14,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 18681
+}

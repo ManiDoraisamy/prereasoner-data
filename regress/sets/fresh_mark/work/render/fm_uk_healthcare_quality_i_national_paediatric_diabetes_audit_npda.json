@@ -1,0 +1,78 @@
+{
+ "file": "fm_uk_healthcare_quality_i_national_paediatric_diabetes_audit_npda.xlsx",
+ "sheets": [
+  {
+   "name": "Cover Page",
+   "rows": 8,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Key metrics",
+   "rows": 162,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Section 2 Clinic Attendance",
+   "rows": 162,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Section 3 Additional Care Needs",
+   "rows": 163,
+   "cols": 20,
+   "shown_whole": true
+  },
+  {
+   "name": "Section 4 Safeguarding",
+   "rows": 163,
+   "cols": 30,
+   "shown_whole": true
+  },
+  {
+   "name": "Section 5 Out of hours support",
+   "rows": 163,
+   "cols": 22,
+   "shown_whole": null
+  },
+  {
+   "name": "Section 6 Transition",
+   "rows": 163,
+   "cols": 13,
+   "shown_whole": null
+  },
+  {
+   "name": "Section 7 Structured Education",
+   "rows": 163,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "Section 8 Psychology",
+   "rows": 163,
+   "cols": 26,
+   "shown_whole": null
+  },
+  {
+   "name": "Section 9 Funding",
+   "rows": 162,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "Section 10 Workforce",
+   "rows": 164,
+   "cols": 152,
+   "shown_whole": null
+  },
+  {
+   "name": "Section 11 Vacancies",
+   "rows": 163,
+   "cols": 13,
+   "shown_whole": null
+  }
+ ],
+ "chars": 192338
+}

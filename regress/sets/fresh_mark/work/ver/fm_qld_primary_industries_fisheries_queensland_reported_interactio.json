@@ -1,0 +1,35 @@
+{
+ "id": "fm_qld_primary_industries_fisheries_queensland_reported_interactio",
+ "answers": [
+  {
+   "id": "fm_qld_primary_industries_fisheries_queensland_reported_interactio#1",
+   "answer": "1169",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_primary_industries_fisheries_queensland_reported_interactio.xlsx', sheet_name='tep-interaction-data')\nresult = int((df['Region'] == 'EC').sum())"
+  },
+  {
+   "id": "fm_qld_primary_industries_fisheries_queensland_reported_interactio#2",
+   "answer": "2024",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_primary_industries_fisheries_queensland_reported_interactio.xlsx', sheet_name='tep-interaction-data')\nresult = int(df.loc[df['Injured'] > 0, 'Injured'].sum())"
+  },
+  {
+   "id": "fm_qld_primary_industries_fisheries_queensland_reported_interactio#3",
+   "answer": "3.78",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_primary_industries_fisheries_queensland_reported_interactio.xlsx', sheet_name='tep-interaction-data')\nresult = round(float(df['Dead'].mean()), 2)"
+  },
+  {
+   "id": "fm_qld_primary_industries_fisheries_queensland_reported_interactio#4",
+   "answer": "5687",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_primary_industries_fisheries_queensland_reported_interactio.xlsx', sheet_name='tep-interaction-data')\nresult = int(df.loc[df['Dead'] >= 1, 'Dead'].sum())"
+  },
+  {
+   "id": "fm_qld_primary_industries_fisheries_queensland_reported_interactio#5",
+   "answer": "Trawling",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_primary_industries_fisheries_queensland_reported_interactio.xlsx', sheet_name='tep-interaction-data')\nresult = str(df.groupby('FishingMethod')['TotalInteractions'].sum().idxmax())"
+  },
+  {
+   "id": "fm_qld_primary_industries_fisheries_queensland_reported_interactio#6",
+   "answer": "[\"Gillnetting\", \"Trawling\", \"Ring Netting\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_primary_industries_fisheries_queensland_reported_interactio.xlsx', sheet_name='tep-interaction-data')\nresult = df['FishingMethod'].value_counts().head(3).index.tolist()"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "fm_qld_natural_resources_an_transferred_resource_authorities_report",
+ "file": "fm_qld_natural_resources_an_transferred_resource_authorities_report.xlsx",
+ "questions": [
+  {
+   "question": "transfer requests received in october 2026",
+   "sheet": "Transfers Approved (12)",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_transferred_resource_authorities_report.xlsx', sheet_name='Transfers Approved (12)')\ndf.columns = df.columns.str.strip()\nreceived_dates = pd.to_datetime(df['Received Date'])\nresult = int(((received_dates.dt.year == 2026) & (received_dates.dt.month == 10)).sum())",
+   "qid": "fm_qld_natural_resources_an_transferred_resource_authorities_report#1"
+  },
+  {
+   "question": "total processing days for transfers in mareeba shire",
+   "sheet": "Transfers Approved (12)",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "232",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_transferred_resource_authorities_report.xlsx', sheet_name='Transfers Approved (12)')\ndf.columns = df.columns.str.strip()\nmareeba = df[df['LGA'].astype(str).str.strip().str.lower() == 'mareeba shire']\ndays = (pd.to_datetime(mareeba['Actual Completion Date']) - pd.to_datetime(mareeba['Received Date'])).dt.days\nresult = int(days.sum())",
+   "qid": "fm_qld_natural_resources_an_transferred_resource_authorities_report#2"
+  },
+  {
+   "question": "What was the average processing duration, in calendar days, for approved transfers of mining claims (MC)?",
+   "sheet": "Transfers Approved (12)",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "19.25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_transferred_resource_authorities_report.xlsx', sheet_name='Transfers Approved (12)')\ndf.columns = df.columns.str.strip()\nmc = df[df['Tenure Type'].astype(str).str.strip() == 'MC']\ndays = (pd.to_datetime(mc['Actual Completion Date']) - pd.to_datetime(mc['Received Date'])).dt.days\nresult = round(float(days.mean()), 2)",
+   "qid": "fm_qld_natural_resources_an_transferred_resource_authorities_report#3"
+  },
+  {
+   "question": "What was the average turnaround time in days from receipt to completion for transfers situated in Cloncurry Shire?",
+   "sheet": "Transfers Approved (12)",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "50",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_transferred_resource_authorities_report.xlsx', sheet_name='Transfers Approved (12)')\ndf.columns = df.columns.str.strip()\ncloncurry = df[df['LGA'].astype(str).str.strip().str.lower() == 'cloncurry shire']\ndays = (pd.to_datetime(cloncurry['Actual Completion Date']) - pd.to_datetime(cloncurry['Received Date'])).dt.days\nresult = int(days.mean())",
+   "qid": "fm_qld_natural_resources_an_transferred_resource_authorities_report#4"
+  },
+  {
+   "question": "lga with the most approved transfers",
+   "sheet": "Transfers Approved (12)",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Central Highlands Regional",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_transferred_resource_authorities_report.xlsx', sheet_name='Transfers Approved (12)')\ndf.columns = df.columns.str.strip()\nresult = str(df['LGA'].value_counts().index[0])",
+   "qid": "fm_qld_natural_resources_an_transferred_resource_authorities_report#5"
+  },
+  {
+   "question": "On which completion date was the highest number of resource authority transfers finalised?",
+   "sheet": "Transfers Approved (12)",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2026-11-18",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_transferred_resource_authorities_report.xlsx', sheet_name='Transfers Approved (12)')\ndf.columns = df.columns.str.strip()\ncompletion_dates = pd.to_datetime(df['Actual Completion Date'])\nresult = str(completion_dates.dt.strftime('%Y-%m-%d').value_counts().index[0])",
+   "qid": "fm_qld_natural_resources_an_transferred_resource_authorities_report#6"
+  }
+ ]
+}

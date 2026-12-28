@@ -1,0 +1,35 @@
+{
+ "id": "fm_qld_resources_safety_and_rshq_contract_disclosure",
+ "answers": [
+  {
+   "id": "fm_qld_resources_safety_and_rshq_contract_disclosure#1",
+   "answer": "890810.35",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_rshq_contract_disclosure.xlsx', sheet_name='Report', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('Contract Type').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['Contract'].notna() & (data['Contract'] != '*')]\ndata['Revised Value (inc)'] = pd.to_numeric(data['Revised Value (inc)'], errors='coerce')\n\nmou_contracts = data[data['Contract Type'].astype(str).str.strip().str.upper() == 'MOU']\nresult = float(mou_contracts['Revised Value (inc)'].sum())"
+  },
+  {
+   "id": "fm_qld_resources_safety_and_rshq_contract_disclosure#2",
+   "answer": "117131.24",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_rshq_contract_disclosure.xlsx', sheet_name='Report', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('Contract Type').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['Contract'].notna() & (data['Contract'] != '*')]\ndata['Revised Value (inc)'] = pd.to_numeric(data['Revised Value (inc)'], errors='coerce')\n\nuq_contracts = data[data['Party'].astype(str).str.strip().str.upper() == 'THE UNIVERSITY OF QUEENSLAND']\nresult = float(uq_contracts['Revised Value (inc)'].mean())"
+  },
+  {
+   "id": "fm_qld_resources_safety_and_rshq_contract_disclosure#3",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_rshq_contract_disclosure.xlsx', sheet_name='Report', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('Contract Type').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['Contract'].notna() & (data['Contract'] != '*')]\n\nrfq_contracts = data[data['Contract Type'].astype(str).str.strip().str.upper() == 'RFQ']\nresult = int(len(rfq_contracts))"
+  },
+  {
+   "id": "fm_qld_resources_safety_and_rshq_contract_disclosure#4",
+   "answer": "16806.19",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_rshq_contract_disclosure.xlsx', sheet_name='Report', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('Contract Type').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['Contract'].notna() & (data['Contract'] != '*')]\ndata['Revised Value (inc)'] = pd.to_numeric(data['Revised Value (inc)'], errors='coerce')\n\ndell_contracts = data[data['Party'].astype(str).str.strip().str.upper() == 'DELL AUSTRALIA PTY LTD']\nresult = float(dell_contracts['Revised Value (inc)'].sum())"
+  },
+  {
+   "id": "fm_qld_resources_safety_and_rshq_contract_disclosure#5",
+   "answer": "KPMG",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_rshq_contract_disclosure.xlsx', sheet_name='Report', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('Contract Type').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\n\nrow = data[data['Contract'].astype(str).str.strip() == 'RSHQ00018']\nresult = str(row['Party'].values[0]).strip()"
+  },
+  {
+   "id": "fm_qld_resources_safety_and_rshq_contract_disclosure#6",
+   "answer": "[\"RSHQ00080\", \"RSHQ00139\", \"RSHQ00096\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_rshq_contract_disclosure.xlsx', sheet_name='Report', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('Contract Type').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['Contract'].notna() & (data['Contract'] != '*')]\ndata['Revised Value (inc)'] = pd.to_numeric(data['Revised Value (inc)'], errors='coerce')\n\ntop_3 = data.sort_values(by='Revised Value (inc)', ascending=False).head(3)\nresult = top_3['Contract'].astype(str).str.strip().tolist()"
+  }
+ ]
+}

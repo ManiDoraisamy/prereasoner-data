@@ -1,0 +1,35 @@
+{
+ "id": "fm_www_archives_gov_presidential_proclamations_from_1994_present",
+ "answers": [
+  {
+   "id": "fm_www_archives_gov_presidential_proclamations_from_1994_present#1",
+   "answer": "2380",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_archives_gov_presidential_proclamations_from_1994_present.csv')\nresult = int((df['end_page'] - df['start_page'] + 1).sum())"
+  },
+  {
+   "id": "fm_www_archives_gov_presidential_proclamations_from_1994_present#2",
+   "answer": "3.09",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_archives_gov_presidential_proclamations_from_1994_present.csv')\nresult = round(float((df['end_page'] - df['start_page'] + 1).mean()), 2)"
+  },
+  {
+   "id": "fm_www_archives_gov_presidential_proclamations_from_1994_present#3",
+   "answer": "1.72",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_archives_gov_presidential_proclamations_from_1994_present.csv')\nresult = round(float(df['signing_date'].value_counts().mean()), 2)"
+  },
+  {
+   "id": "fm_www_archives_gov_presidential_proclamations_from_1994_present#4",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_archives_gov_presidential_proclamations_from_1994_present.csv')\nresult = int((df['title'] == 'Adjusting Imports of Steel Into the United States').sum())"
+  },
+  {
+   "id": "fm_www_archives_gov_presidential_proclamations_from_1994_present#5",
+   "answer": "2018-04-30",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_archives_gov_presidential_proclamations_from_1994_present.csv')\nresult = str(df['signing_date'].value_counts().idxmax())"
+  },
+  {
+   "id": "fm_www_archives_gov_presidential_proclamations_from_1994_present#6",
+   "answer": "Granting Pardon to Joe Louis",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_archives_gov_presidential_proclamations_from_1994_present.csv')\nresult = str(df.loc[df['proclamation_number'] == 11084, 'title'].iloc[0])"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "fm_www_archives_gov_presidential_proclamations_from_1994_present",
+ "file": "fm_www_archives_gov_presidential_proclamations_from_1994_present.csv",
+ "questions": [
+  {
+   "question": "total federal register pages across all proclamations",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2380",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_archives_gov_presidential_proclamations_from_1994_present.csv')\nresult = int((df['end_page'] - df['start_page'] + 1).sum())",
+   "qid": "fm_www_archives_gov_presidential_proclamations_from_1994_present#1"
+  },
+  {
+   "question": "What is the average page length of a presidential proclamation in the Federal Register, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3.09",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_archives_gov_presidential_proclamations_from_1994_present.csv')\nresult = round(float((df['end_page'] - df['start_page'] + 1).mean()), 2)",
+   "qid": "fm_www_archives_gov_presidential_proclamations_from_1994_present#2"
+  },
+  {
+   "question": "average proclamations signed per signing date rounded to two decimal places",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1.72",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_archives_gov_presidential_proclamations_from_1994_present.csv')\nresult = round(float(df.groupby('signing_date').size().mean()), 2)",
+   "qid": "fm_www_archives_gov_presidential_proclamations_from_1994_present#3"
+  },
+  {
+   "question": "How many presidential proclamations in the register are titled 'Adjusting Imports of Steel Into the United States'?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_archives_gov_presidential_proclamations_from_1994_present.csv')\nresult = int((df['title'] == 'Adjusting Imports of Steel Into the United States').sum())",
+   "qid": "fm_www_archives_gov_presidential_proclamations_from_1994_present#4"
+  },
+  {
+   "question": "On which date were the greatest number of presidential proclamations signed?",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2018-04-30",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_archives_gov_presidential_proclamations_from_1994_present.csv')\nresult = str(df['signing_date'].value_counts().idxmax())",
+   "qid": "fm_www_archives_gov_presidential_proclamations_from_1994_present#5"
+  },
+  {
+   "question": "title of proclamation 11084",
+   "sheet": "",
+   "kind": "lookup",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Granting Pardon to Joe Louis",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_archives_gov_presidential_proclamations_from_1994_present.csv')\nresult = str(df.loc[df['proclamation_number'] == 11084, 'title'].iloc[0])",
+   "qid": "fm_www_archives_gov_presidential_proclamations_from_1994_present#6"
+  }
+ ]
+}

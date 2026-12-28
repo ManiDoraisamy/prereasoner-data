@@ -1,0 +1,114 @@
+FILE fm_uk_national_institute_f_spend_over_25_000_in_nice.xlsx (Excel workbook) with 2 sheet(s): ["Data", "Macro1"]
+
+### Sheet "Data": 15 rows x 8 columns (Excel rows 1..15, columns A..H)
+(whole sheet shown; Excel row numbers)
+r1: A=Department Family | B=Entity | C=Date | D=Expense Type | E=Expense Area | F=Supplier | G=Amount | H=Description
+r2: A=Department of Health | B=National Institute For Health And Care Excellence | C=2025-05-31 | D=Contr Other External | E=HealthTech | F=NEWCASTLE UPON TYNE HOSPITALS NHS FOUNDATION TRUST | G=83143.43 | H=Variation to contract as part of EAC22-25
+r3: A=Department of Health | B=National Institute For Health And Care Excellence | C=2025-05-31 | D=Contr Other External | E=HealthTech | F=NEWCASTLE UPON TYNE HOSPITALS NHS FOUNDATION TRUST | G=36627.26 | H=External Assessment Centres Framework 24-25- Q4 Jan 2025 - Mar 2025
+r4: A=Department of Health | B=National Institute For Health And Care Excellence | C=2025-05-31 | D=Computer Software/License | E=DIT non pay | F=TRUSTMARQUE SOLUTIONS LTD | G=42158.01 | H=Annual software renewal and support 25/26
+r5: A=Department of Health | B=National Institute For Health And Care Excellence | C=2025-05-31 | D=Books, Journals & Subscr | E=Evidence Services - NP | F=JOHN WILEY & SONS LTD | G=78000 | H=Cochrane Enhanced Access Library License - Year 1 Q1 01/05/25 - 31/07/25
+r6: A=Department of Health | B=National Institute For Health And Care Excellence | C=2025-05-31 | D=Books, Journals & Subscr | E=Evidence Services - NP | F=JOHN WILEY & SONS LTD | G=78000 | H=Cochrane Enhanced Access Library License - Year 1 Q2 01/08/25 - 31/10/25
+r7: A=Department of Health | B=National Institute For Health And Care Excellence | C=2025-05-31 | D=Programme Support Costs | E=HTE Appraisals | F=NEWCASTLE UNIVERSITY | G=32445.77 | H=Secondment staff August-November 2024
+r8: A=Department of Health | B=National Institute For Health And Care Excellence | C=2025-05-31 | D=Computer Software/License | E=DIT non pay | F=TRUSTMARQUE SOLUTIONS LTD | G=355152.95 | H=Annual software renewal and support 25/26
+r9: A=Department of Health | B=National Institute For Health And Care Excellence | C=2025-05-31 | D=Travel & Subsistence | E=Workplace and FM - Manchester | F=CORPORATE TRAVEL MANAGEMENT NORTH LTD | G=64804.8 | H=Travel Expenses Apr-2025
+r10: A=Department of Health | B=National Institute For Health And Care Excellence | C=2025-05-31 | D=Contr Other External | E=Contracts, Commissioning and Licensing | F=CLARITY INFORMATICS LTD | G=36666.67 | H=NICE Clinical Knowledge Summaries (CKS) Contract - May 2025
+r11: A=Department of Health | B=National Institute For Health And Care Excellence | C=2025-05-31 | D=Computer Software/License | E=Contracts, Commissioning and Licensing | F=JISC SERVICES LTD | G=82500 | H=Open Athens Licence  - Period 01/02/25 - 31/04/25
+r12: A=Department of Health | B=National Institute For Health And Care Excellence | C=2025-05-31 | D=Books, Journals & Subscr | E=National Core Content | F=OXFORD UNIVERSITY PRESS | G=56836 | H=Library Service - access to Oxford Liabrary online - Q1 invoice for NHS (01/04/2025-30/06/...
+r13: A=Department of Health | B=National Institute For Health And Care Excellence | C=2025-05-31 | D=Computer Network Costs | E=DIT non pay | F=AMAZON WEB SERVICES EMEA SARL | G=27739.85146 | H=AWS Service Charges Apr - 2025
+r14: A=Department of Health | B=National Institute For Health And Care Excellence | C=2025-05-31 | D=Contr Other External | E=Programme Management Office | F=UNIVERSITY OF BRISTOL | G=50000 | H=Clinical Guidelines Technical Support Unit Q3 2024/25
+r15: A=Department of Health | B=National Institute For Health And Care Excellence | C=2025-05-31 | D=Contr Other External | E=Programme Management Office | F=UNIVERSITY OF BRISTOL | G=50000 | H=Clinical Guidelines Technical Support Unit Q4 2024/25
+
+### Sheet "Macro1": 92 rows x 2 columns (Excel rows 1..92, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Macro1 | B=Auto_Open
+r2: (blank)
+r3: (blank)
+r4: (blank)
+r5: (blank)
+r6: (blank)
+r7: (blank)
+r8: A=Macro10
+r9: (blank)
+r10: (blank)
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: (blank)
+r15: (blank)
+r16: (blank)
+r17: (blank)
+r18: (blank)
+r19: (blank)
+r20: (blank)
+r21: (blank)
+r22: (blank)
+r23: (blank)
+r24: (blank)
+r25: (blank)
+r26: (blank)
+r27: (blank)
+r28: (blank)
+r29: (blank)
+r30: (blank)
+r31: (blank)
+r32: (blank)
+r33: (blank)
+r34: (blank)
+r35: (blank)
+r36: A=Macro2
+r37: (blank)
+r38: (blank)
+r39: (blank)
+r40: (blank)
+r41: (blank)
+r42: (blank)
+r43: A=Macro3
+r44: (blank)
+r45: (blank)
+r46: (blank)
+r47: (blank)
+r48: (blank)
+r49: (blank)
+r50: A=Macro4
+r51: (blank)
+r52: (blank)
+r53: (blank)
+r54: (blank)
+r55: (blank)
+r56: (blank)
+r57: A=Macro5
+r58: (blank)
+r59: (blank)
+r60: (blank)
+r61: (blank)
+r62: (blank)
+r63: (blank)
+r64: A=Macro6
+r65: (blank)
+r66: (blank)
+r67: (blank)
+r68: (blank)
+r69: (blank)
+r70: (blank)
+r71: A=Macro7
+r72: (blank)
+r73: (blank)
+r74: (blank)
+r75: (blank)
+r76: (blank)
+r77: (blank)
+r78: A=Macro8
+r79: (blank)
+r80: (blank)
+r81: (blank)
+r82: (blank)
+r83: (blank)
+r84: (blank)
+r85: A=Macro9
+r86: (blank)
+r87: (blank)
+r88: (blank)
+r89: (blank)
+r90: (blank)
+r91: (blank)
+r92: A=Recover

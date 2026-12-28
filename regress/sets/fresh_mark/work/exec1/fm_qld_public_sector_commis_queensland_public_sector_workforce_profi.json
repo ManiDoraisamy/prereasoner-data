@@ -1,0 +1,94 @@
+{
+ "id": "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi",
+ "file": "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi.xlsx",
+ "questions": [
+  {
+   "question": "What is the overall rolling 4-quarter separation rate for the public sector as of September 2026?",
+   "sheet": "15. Hires and Separations",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "0.0627",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_public_sector_commis_queensland_public_sector_workforce_profi.xlsx', sheet_name='15. Hires and Separations', header=None)\nrow = df[df[0].astype(str).str.contains('Separation rate', case=False, na=False)]\nresult = float(row.iloc[0, 1])",
+   "qid": "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi#1",
+   "pass1": true,
+   "result": 0.0627,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many corporate areas have over 1500 fte?",
+   "sheet": "7. Corporate",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_public_sector_commis_queensland_public_sector_workforce_profi.xlsx', sheet_name='7. Corporate', header=None)\ndata = df.iloc[1:13].copy()\ndata[1] = pd.to_numeric(data[1])\nresult = int((data[1] > 1500).sum())",
+   "qid": "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi#2",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total fte for front-line roles with at least 10,000 fte",
+   "sheet": "6. Frontline",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "152324.17",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_public_sector_commis_queensland_public_sector_workforce_profi.xlsx', sheet_name='6. Frontline', header=None)\ndata = df.iloc[22:35].copy()\ndata[1] = pd.to_numeric(data[1])\nresult = float(data.loc[data[1] >= 10000, 1].sum())",
+   "qid": "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi#3",
+   "pass1": true,
+   "result": 152324.16999999763,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all 14 rest-of-state regions, what is the average corporate FTE count per region?",
+   "sheet": "8. Location",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "448.0135714285714",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_public_sector_commis_queensland_public_sector_workforce_profi.xlsx', sheet_name='8. Location', header=None)\ndata = df.iloc[38:52].copy()\ncorp = pd.to_numeric(data[1])\nresult = float(corp.mean())",
+   "qid": "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi#4",
+   "pass1": true,
+   "result": 448.01357142857154,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total permanent fte across all gender categories in education",
+   "sheet": "1. Public Sector",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "69532.3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_public_sector_commis_queensland_public_sector_workforce_profi.xlsx', sheet_name='1. Public Sector', header=None)\nrow = df[df[0].astype(str).str.strip() == 'Education Sector'].iloc[1]\nvals = pd.to_numeric(row[1:6])\nresult = float(vals.sum())",
+   "qid": "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi#5",
+   "pass1": false,
+   "result": 84135.12936566245,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "Which three primary frontline occupations have the largest full-time equivalent staffing in September 2026?",
+   "sheet": "6. Frontline",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Teachers\", \"Nurses and midwives\", \"Health practitioners/professional/technical\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_public_sector_commis_queensland_public_sector_workforce_profi.xlsx', sheet_name='6. Frontline', header=None)\ndata = df.iloc[22:35].copy()\ndata[1] = pd.to_numeric(data[1])\ntop3 = data.sort_values(by=1, ascending=False).head(3)\nresult = top3[0].tolist()",
+   "qid": "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi#6",
+   "pass1": true,
+   "result": [
+    "Teachers",
+    "Nurses and midwives",
+    "Health practitioners/professional/technical"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

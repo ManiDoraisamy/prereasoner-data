@@ -1,0 +1,35 @@
+{
+ "id": "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026",
+ "answers": [
+  {
+   "id": "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026#1",
+   "answer": "8209",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026.xlsx', sheet_name='Summary 3', header=None)\nyears = df.iloc[12].ffill()\nquarters = df.iloc[13]\n\ncol_2024 = [c for c in range(len(years)) if years[c] == 2024 and str(quarters[c]).strip() in ['Q1', 'Q2', 'Q3', 'Q4']]\n\nrow_idx = df[df[2].astype(str).str.strip().str.lower() == 'new possessions in quarter'].index[0]\nresult = int(df.iloc[row_idx, col_2024].sum())"
+  },
+  {
+   "id": "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026#2",
+   "answer": "74037.461",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026.xlsx', sheet_name='Summary 1', header=None)\nyears = df.iloc[12].ffill()\nquarters = df.iloc[13]\n\ncol_2025 = [c for c in range(len(years)) if years[c] == 2025 and str(quarters[c]).strip() in ['Q1', 'Q2', 'Q3', 'Q4']]\n\nrow_idx = df[df[2].astype(str).str.strip().str.lower() == 'gross advances'].index[0]\nresult = float(df.iloc[row_idx, col_2025].astype(float).mean())"
+  },
+  {
+   "id": "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026#3",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026.xlsx', sheet_name='Summary 1', header=None)\nyears = df.iloc[12].ffill()\nquarters = df.iloc[13]\n\ncol_2023 = [c for c in range(len(years)) if years[c] == 2023 and str(quarters[c]).strip() in ['Q1', 'Q2', 'Q3', 'Q4']]\n\nrow_idx = df[df[2].astype(str).str.strip().str.lower() == 'net advances'].index[0]\nvalues = df.iloc[row_idx, col_2023].astype(float)\nresult = int((values < 0).sum())"
+  },
+  {
+   "id": "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026#4",
+   "answer": "22.8155",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026.xlsx', sheet_name='Summary 1', header=None)\nyears = df.iloc[12].ffill()\nquarters = df.iloc[13]\n\ncol_2022 = [c for c in range(len(years)) if years[c] == 2022 and str(quarters[c]).strip() in ['Q1', 'Q2', 'Q3', 'Q4']]\n\nrow_idx = df[df[2].astype(str).str.contains('First time buyers', case=False, na=False)].index[0]\nresult = float(df.iloc[row_idx, col_2022].astype(float).mean())"
+  },
+  {
+   "id": "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026.xlsx', sheet_name='Summary 2', header=None)\nyears = df.iloc[12].ffill()\nquarters = df.iloc[13]\n\ncol_target = [c for c in range(len(years)) if years[c] == 2026 and str(quarters[c]).strip() == 'Q3'][0]\nrow_idx = df[df[2].astype(str).str.strip().str.lower() == 'unsecuritised'].index[0]\nval_millions = float(df.iloc[row_idx, col_target])\nresult = 'yes' if val_millions > 1.6e6 else 'no'"
+  },
+  {
+   "id": "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026#6",
+   "answer": "0.185",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026.xlsx', sheet_name='Summary 1', header=None)\nyears = df.iloc[12].ffill()\nquarters = df.iloc[13]\n\ncol_target = [c for c in range(len(years)) if years[c] == 2026 and str(quarters[c]).strip() == 'Q3'][0]\nrow_fixed = df[df[2].astype(str).str.strip().str.lower() == 'fixed rate loans'].index[0]\nrow_var = df[df[2].astype(str).str.strip().str.lower() == 'variable rate loans'].index[0]\n\nfixed_rate = float(df.iloc[row_fixed, col_target])\nvar_rate = float(df.iloc[row_var, col_target])\nresult = round(fixed_rate - var_rate, 5)"
+  }
+ ]
+}

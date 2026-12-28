@@ -1,0 +1,35 @@
+{
+ "id": "fm_data_marincounty_gov_delegated_contracts",
+ "answers": [
+  {
+   "id": "fm_data_marincounty_gov_delegated_contracts#1",
+   "answer": "437",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_delegated_contracts.csv')\nresult = int(df['contract_number'].isna().sum())"
+  },
+  {
+   "id": "fm_data_marincounty_gov_delegated_contracts#2",
+   "answer": "19700000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_delegated_contracts.csv')\nresult = float(df.loc[df['amount'] == 50000, 'amount'].sum())"
+  },
+  {
+   "id": "fm_data_marincounty_gov_delegated_contracts#3",
+   "answer": "HEALTH AND HUMAN SERVICES",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_delegated_contracts.csv')\nresult = df['department'].value_counts().idxmax()"
+  },
+  {
+   "id": "fm_data_marincounty_gov_delegated_contracts#4",
+   "answer": "20531.79",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_delegated_contracts.csv')\nresult = round(float(df['amount'].dropna().mean()), 2)"
+  },
+  {
+   "id": "fm_data_marincounty_gov_delegated_contracts#5",
+   "answer": "3760000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_delegated_contracts.csv')\nresult = float(df.loc[df['amount'] == 10000, 'amount'].sum())"
+  },
+  {
+   "id": "fm_data_marincounty_gov_delegated_contracts#6",
+   "answer": "[\"WEST MARIN SENIOR SERVICES\", \"MILLER PACIFIC ENGINEERING GROUP\", \"SPAHR CENTER\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_delegated_contracts.csv')\nresult = df['vendor_name'].value_counts().head(3).index.tolist()"
+  }
+ ]
+}

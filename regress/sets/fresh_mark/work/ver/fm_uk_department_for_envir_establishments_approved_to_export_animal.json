@@ -1,0 +1,25 @@
+{
+ "id": "fm_uk_department_for_envir_establishments_approved_to_export_animal",
+ "answers": [
+  {
+   "id": "fm_uk_department_for_envir_establishments_approved_to_export_animal#2",
+   "answer": "458",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_department_for_envir_establishments_approved_to_export_animal.xlsx', sheet_name='Sheet1')\nresult = int((df['Chapter'].str.strip().str.lower() != 'food').sum())"
+  },
+  {
+   "id": "fm_uk_department_for_envir_establishments_approved_to_export_animal#3",
+   "answer": "27.84",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_department_for_envir_establishments_approved_to_export_animal.xlsx', sheet_name='Sheet1')\nresult = round(float(df['Country'].value_counts().mean()), 2)"
+  },
+  {
+   "id": "fm_uk_department_for_envir_establishments_approved_to_export_animal#4",
+   "answer": "525",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_department_for_envir_establishments_approved_to_export_animal.xlsx', sheet_name='Sheet1')\nchap = df['Chapter'].str.strip().str.lower()\nresult = int(chap.isin(['food', 'germinal products']).sum())"
+  },
+  {
+   "id": "fm_uk_department_for_envir_establishments_approved_to_export_animal#5",
+   "answer": "Bulgaria (BG)",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_department_for_envir_establishments_approved_to_export_animal.xlsx', sheet_name='Sheet1')\nresult = str(df['Country'].value_counts().idxmax())"
+  }
+ ]
+}

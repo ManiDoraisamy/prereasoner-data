@@ -27,10 +27,11 @@ def _offline(event, args):
         raise RuntimeError("offline test")
 
 
-def _exercise(args, prior=(), sqlite=(3, 46, 1)):
-    """main() over two fake questions with every outside effect faked: (exit status, rows of each reference written,
-    printed output). Its SQLite reports ``sqlite``, production's version unless a test asks for another, so the suite
-    does not depend on the host's (Python 3.11.0's Windows build carries 3.38.4, which the runner refuses)."""
+def _exercise(args, prior=(), sqlite=(3, 46, 1), items=None):
+    """main() over two fake questions (``items``, where a test gives its own) with every outside effect faked: (exit
+    status, rows of each reference written, printed output). Its SQLite reports ``sqlite``, production's version unless
+    a test asks for another, so the suite does not depend on the host's (Python 3.11.0's Windows build carries 3.38.4,
+    which the runner refuses)."""
     from regress import run_dev_decisions as dev
     from regress import run_public as public
 
@@ -39,7 +40,7 @@ def _exercise(args, prior=(), sqlite=(3, 46, 1)):
     with contextlib.ExitStack() as stack:
         def mock(obj, name, **kwargs):
             return stack.enter_context(patch.object(obj, name, **kwargs))
-        mock(dev, "items_of", return_value=[SimpleNamespace(id="a"), SimpleNamespace(id="b")])
+        mock(dev, "items_of", return_value=items or [SimpleNamespace(id="a"), SimpleNamespace(id="b")])
         mock(dev, "reference", return_value={})
         mock(dev, "ServedEntry")
         mock(dev, "TableQuery")
@@ -797,7 +798,109 @@ def test_a_set_the_mark_formula_is_not_fitted_on_owes_no_refit() -> None:
     assert set(in_place) & set(dev.SETS) and set(in_place) <= {*dev.SETS, *FIND} and not set(FIND) & set(dev.SETS), in_place
 
 
+def test_the_marks_sample_is_read_whole_from_its_own_folder_and_refuses_another_file() -> None:
+    """The mark's sample (regress/sets/fresh_mark, 2026-12-28) is answered by the dev replay under the name freshmark,
+    its workbooks whole as fresh dev's are, so that the mark can be read, and a formula fitted, on answers no rule was
+    written from. Its loader reads the questions its manifest was built for, on the workbooks the manifest pins: a
+    questions file or a workbook changed after the build is refused, since a key was computed on that very file.
+    Contrast: fresh dev's questions are not the sample's, and an id of the sample is looked for in the sample's folder
+    alone."""
+    import hashlib
+
+    from regress import eval_sets
+    from regress import run_dev_decisions as dev
+
+    def digest(path: Path) -> str:
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        (root / "workbooks").mkdir()
+        book = root / "workbooks" / "fm_made_up.csv"
+        book.write_bytes(b"Ward,Beds\nNorth,12\nSouth,30\n")
+        questions = root / "questions.jsonl"
+        row = {"id": "FM-0001", "question": "How many beds are there in all?", "workbook_file": "workbooks/fm_made_up.csv", "sheet": "",
+               "domain": "health", "kind": "sum", "answer_type": "number", "gold": 42}
+        questions.write_bytes((json.dumps(row) + "\n").encode("utf-8"))
+
+        def manifest() -> None:
+            (root / "manifest.json").write_text(json.dumps({
+                "questions_file": {"path": "questions.jsonl", "sha256": digest(questions)},
+                "sources": [{"file": "workbooks/fm_made_up.csv", "sha256": digest(book)}]}), encoding="utf-8")
+
+        manifest()
+        with patch.object(eval_sets, "FRESH_MARK", root), patch.dict(eval_sets.FRESH_ROOTS, {"fm": root}):
+            eval_sets._fresh_tabs.cache_clear()
+            items = dev.items_of("freshmark", None)
+            assert [item.id for item in items] == ["fm/FM-0001"] and dev.UPLOADS["freshmark"] == "file"
+            assert eval_sets.fresh_file(items[0]) == book and items[0].grade([[42]]) and not items[0].grade([[41]])
+            assert {item.id for item in eval_sets.fresh_dev()}.isdisjoint(item.id for item in items)
+            questions.write_bytes((json.dumps({**row, "gold": 41}) + "\n").encode("utf-8"))
+            for restore in (lambda: questions.write_bytes((json.dumps(row) + "\n").encode("utf-8")), manifest):
+                try:
+                    eval_sets.fresh_mark()
+                except RuntimeError as refused:
+                    assert "manifest" in str(refused)
+                else:
+                    raise AssertionError("a file its manifest does not pin was read")
+                restore()
+                if restore is not manifest:
+                    book.write_bytes(b"Ward,Beds\nNorth,12\nSouth,31\n")     # the workbook, changed after the build
+            assert [item.id for item in eval_sets.fresh_mark()] == ["fm/FM-0001"]
+        eval_sets._fresh_tabs.cache_clear()
+
+
+def test_the_marks_sample_is_held_to_no_reference_and_its_run_names_no_question() -> None:
+    """The mark's sample is walled: a change is never held to its answers there, so no difference on it has to be
+    explained and nothing leads anyone to its questions. Its run compares with no reference, prints counts alone (a
+    miss is counted, never named), says whether it is whole and never "parity", and refuses what would keep it as a
+    reference or pick a question out: --keep, --ids, --stages, --served. It is answered only when named: the default
+    run is the parity sets'. Contrast: the same run of a parity set with no reference names each question as a
+    mismatch, and names its miss."""
+    from regress import run_dev_decisions as dev
+
+    assert "freshmark" in dev.WALLED and "freshmark" not in dev.SETS
+    measured = {"kind": "decided", "label": "right", "listed_answer": [[1]], "choose_p": [1.0], "pick": 0, "listed_right": [True],
+                "level": "likely_correct", "mark": 0.9, "list": "stock"}
+    row = {"id": "fm/FM-0001", "miss": None, "error": None, **measured}
+    dev.compare(row, {}, "freshmark")
+    assert row["differs"] == [] and "reference_label" not in row
+    dev.compare(row, {}, "freshdev")
+    assert row["differs"] == ["no reference outcome"]
+
+    def run(sets: str, **faked):
+        with contextlib.ExitStack() as stack:
+            for name, value in {"workbook_key": {"return_value": "book"}, "tables_of": {"return_value": {}}, "scratch_database": {},
+                                "in_view": {"return_value": None}, "selection_row": {"side_effect": lambda item, selection: dict(measured)},
+                                **faked}.items():
+                stack.enter_context(patch.object(dev, name, **value))
+            return _exercise(["--sets", sets], items=[SimpleNamespace(id="a", question="one"), SimpleNamespace(id="b", question="two")])
+
+    status, writes, output = run("freshmark")
+    assert status == 0 and not writes, output[-400:]
+    assert "MISMATCH" not in output and '"mismatches": 0' in output and '"right": 2' in output, output[-400:]
+    assert output.splitlines()[-1] == "answered whole (held to no reference)" and "parity" not in output, output[-200:]
+    status, _writes, output = run("freshdev")
+    assert status == 1 and "MISMATCH freshdev a: no reference outcome" in output and output.splitlines()[-1] == "NOT at parity", output[-400:]
+
+    missed = {"in_view": {"side_effect": dev.ReplayMiss("0123abcd")}}
+    status, _writes, output = run("freshmark", **missed)
+    assert status == 1 and '"misses": 2' in output and "MISS " not in output and "0123abcd" not in output, output[-400:]
+    assert output.splitlines()[-1] == "NOT whole", output[-200:]
+    status, _writes, output = run("freshdev", **missed)
+    assert "MISS freshdev a: 0123abcd" in output, output[-400:]
+
+    for option in (["--keep"], ["--stages"], ["--served"], ["--ids", "a"]):
+        status, writes, output = _exercise(["--sets", "freshmark", *option])
+        assert isinstance(status, str) and "held to no reference" in status and not writes and not output, (option, status, output[-200:])
+    status, _writes, _output = _exercise(["--sets", "messy,freshmark", "--keep"])
+    assert isinstance(status, str) and "freshmark is read for its counts alone" in status, status
+    print("  PASS  the mark's sample is held to no reference: its run counts, names no question, and is never kept")
+
+
 TESTS = [
+    test_the_marks_sample_is_read_whole_from_its_own_folder_and_refuses_another_file,
+    test_the_marks_sample_is_held_to_no_reference_and_its_run_names_no_question,
     test_the_pick_is_graded_as_a_served_request_gives_it, test_a_demo_pick_is_run_as_served_on_its_open_request_database,
     test_a_run_that_adds_unmarked_answers_is_kept_only_under_a_formula_fitted_on_it,
     test_a_set_the_mark_formula_is_not_fitted_on_owes_no_refit,

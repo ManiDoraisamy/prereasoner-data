@@ -1,0 +1,35 @@
+{
+ "id": "fm_datahub_transportation_g_weekly_traffic_volume",
+ "answers": [
+  {
+   "id": "fm_datahub_transportation_g_weekly_traffic_volume#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_datahub_transportation_g_weekly_traffic_volume.csv')\nresult = int((df[(df['calendar_year'] == 2023) & (df['_change_passenger'] < 0)]).shape[0])"
+  },
+  {
+   "id": "fm_datahub_transportation_g_weekly_traffic_volume#2",
+   "answer": "108",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_datahub_transportation_g_weekly_traffic_volume.csv')\nresult = int(df[df['calendar_year'] == 2023]['_change_truck'].sum())"
+  },
+  {
+   "id": "fm_datahub_transportation_g_weekly_traffic_volume#3",
+   "answer": "6.35",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_datahub_transportation_g_weekly_traffic_volume.csv')\nresult = round(float(df[df['calendar_year'] == 2023]['_change_truck'].mean()), 2)"
+  },
+  {
+   "id": "fm_datahub_transportation_g_weekly_traffic_volume#4",
+   "answer": "-245",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_datahub_transportation_g_weekly_traffic_volume.csv')\nresult = int(df[df['calendar_year'] == 2021]['_change_passenger'].sum())"
+  },
+  {
+   "id": "fm_datahub_transportation_g_weekly_traffic_volume#5",
+   "answer": "2020",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_datahub_transportation_g_weekly_traffic_volume.csv')\nmin_row = df.loc[df['_change_all_vehicles'].idxmin()]\nresult = str(int(min_row['calendar_year']))"
+  },
+  {
+   "id": "fm_datahub_transportation_g_weekly_traffic_volume#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_datahub_transportation_g_weekly_traffic_volume.csv')\nhas_neg = (df[(df['calendar_year'] == 2023) & (df['_change_truck'] < 0)]).shape[0] > 0\nresult = 'yes' if has_neg else 'no'"
+  }
+ ]
+}

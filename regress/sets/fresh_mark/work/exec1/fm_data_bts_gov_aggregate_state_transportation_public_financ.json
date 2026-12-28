@@ -1,0 +1,90 @@
+{
+ "id": "fm_data_bts_gov_aggregate_state_transportation_public_financ",
+ "file": "fm_data_bts_gov_aggregate_state_transportation_public_financ.csv",
+ "questions": [
+  {
+   "question": "What is the total nominal revenue recorded from general funds used for NTSB outlays across all years from 2010 to 2024?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1612000000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_aggregate_state_transportation_public_financ.csv')\nfiltered = df[(df['desccription'] == 'General funds used for NTSB outlays') & (df['year'] >= 2010) & (df['year'] <= 2024)]\nresult = int(filtered['value'].sum())",
+   "qid": "fm_data_bts_gov_aggregate_state_transportation_public_financ#1",
+   "pass1": true,
+   "result": 1612000000,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average annual nominal general funds used for ost nonmodal outlays between 2010 and 2024",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "201266666.66666666",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_aggregate_state_transportation_public_financ.csv')\nfiltered = df[df['desccription'] == 'General funds used for OST nonmodal outlays']\nresult = float(filtered['value'].mean())",
+   "qid": "fm_data_bts_gov_aggregate_state_transportation_public_financ#2",
+   "pass1": false,
+   "result": 196466666.66666666,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "how many entries are flagged as estimates rather than actual figures?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "26",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_aggregate_state_transportation_public_financ.csv')\nresult = int((df['estimate_actual'] == 'Estimate').sum())",
+   "qid": "fm_data_bts_gov_aggregate_state_transportation_public_financ#3",
+   "pass1": true,
+   "result": 26,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the sum of nominal general funds used for TSA ground transportation outlays for the years 2010 through 2013?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "431000000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_aggregate_state_transportation_public_financ.csv')\nfiltered = df[(df['desccription'] == 'General funds used for TSA ground transportation outlays') & (df['year'].between(2010, 2013))]\nresult = int(filtered['value'].sum())",
+   "qid": "fm_data_bts_gov_aggregate_state_transportation_public_financ#4",
+   "pass1": true,
+   "result": 431000000,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In 2020, was the chained value for general funds used for OST nonmodal outlays higher than that for NTSB outlays?",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_aggregate_state_transportation_public_financ.csv')\nost_val = df[(df['year'] == 2020) & (df['desccription'] == 'General funds used for OST nonmodal outlays')]['chained_value'].iloc[0]\nntsb_val = df[(df['year'] == 2020) & (df['desccription'] == 'General funds used for NTSB outlays')]['chained_value'].iloc[0]\nresult = \"yes\" if ost_val > ntsb_val else \"no\"",
+   "qid": "fm_data_bts_gov_aggregate_state_transportation_public_financ#5",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "year with highest general funds used for ost nonmodal outlays nominal value",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2024",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_aggregate_state_transportation_public_financ.csv')\nfiltered = df[df['desccription'] == 'General funds used for OST nonmodal outlays']\nmax_row = filtered.loc[filtered['value'].idxmax()]\nresult = str(int(max_row['year']))",
+   "qid": "fm_data_bts_gov_aggregate_state_transportation_public_financ#6",
+   "pass1": true,
+   "result": "2024",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

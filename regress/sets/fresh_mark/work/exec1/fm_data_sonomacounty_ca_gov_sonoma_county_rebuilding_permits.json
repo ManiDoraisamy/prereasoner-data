@@ -1,0 +1,90 @@
+{
+ "id": "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits",
+ "file": "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits.csv",
+ "questions": [
+  {
+   "question": "how many rebuilding permits were for the 2020 glass fire?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "108",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits.csv')\nresult = int((df['event_title'] == '2020 Glass Fire').sum())",
+   "qid": "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits#1",
+   "pass1": true,
+   "result": 108,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total housing units in permits with more than 1 unit",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "211",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits.csv')\nresult = int(df.loc[df['units'] > 1, 'units'].sum())",
+   "qid": "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits#2",
+   "pass1": true,
+   "result": 211,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average number of buildings per permit among projects that proposed more than one building?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits.csv')\nresult = float(df.loc[df['buildings'] > 1, 'buildings'].mean())",
+   "qid": "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits#3",
+   "pass1": true,
+   "result": 2.5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total number of buildings across all permits that include at least two buildings?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits.csv')\nresult = int(df.loc[df['buildings'] >= 2, 'buildings'].sum())",
+   "qid": "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits#4",
+   "pass1": true,
+   "result": 10,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "supervisorial district with the most rebuilding permits",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "District 1",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits.csv')\nresult = str(df['supervisors_district'].value_counts().idxmax())",
+   "qid": "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits#5",
+   "pass1": true,
+   "result": "District 1",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did any rebuilding permit authorize eight or more residential units?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits.csv')\nresult = \"yes\" if (df['units'] >= 8).any() else \"no\"",
+   "qid": "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

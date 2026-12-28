@@ -1,0 +1,32 @@
+FILE fm_sanantonio_311_city_services_311_service_calls.xlsx (Excel workbook) with 3 sheet(s): ["Sheet1", "Sheet2", "Sheet3"]
+
+### Sheet "Sheet1": 21 rows x 5 columns (Excel rows 1..21, columns A..E)
+(whole sheet shown; Excel row numbers)
+r1: B=311 Customer Service Intake System Data Extract Data Dictionary
+r2: (blank)
+r3: A=Field # | B=Field Name | C=Description | D=Data Type | E=Comment
+r4: A=1 | B=_id | C=The number for the respective case on the spreadsheet, automatically assisgned by the expo... | D=Text
+r5: A=2 | B=CATEGORY | C=This general category was developed to place 311 services in a high level category, differ... | D=Text | E=There are seven  categories with one or more departments in each category which include:  ...
+r6: A=3 | B=CASEID | C=The unique case reference number is assigned by the 311 Lagan customer relationship manage... | D=10 numeric characters
+r7: A=4 | B=OPENEDDATETIME | C=The date and time that a case was submitted. | D=mm/dd/yyyy hh:mm:ss AM/PM
+r8: A=5 | B=SLA_Date | C=Every service request type has a due date assigned to the request, based on the request ty... | D=mm/dd/yyyy hh:mm:ss AM/PM
+r9: A=6 | B=CLOSEDDATETIME | C=The date and time that the case/request was was closed.  If blank, the request has not bee... | D=mm/dd/yyyy hh:mm:ss AM/PM | E=If there is no closed date, the case is still open as of the Reporting Ending Date.
+r10: A=7 | B=Late (Yes/No) | C=This indicates whether the case has surpassed its Service Level Agreement due date for the... | D=YES/NO
+r11: A=8 | B=Dept | C=The City department to whom the case is assigned. | D=Text
+r12: A=9 | B=REASONNAME | C=The department division within the City deaprtment to whom the case is assigned. | D=Text | E=The 311 Customer Service Office facilitates services for various City departments includin...
+r13: A=10 | B=TYPENAME | C=The service request type name for the issue being reported.  Examples include stray animal... | D=Text
+r14: A=11 | B=CaseStatus | C=The status of a case which is either open or closed. | D=Open/Closed
+r15: A=12 | B=SOURCEID | C=The source id is the method of input from which the case was received. | D=Text | E=Souces for service requests/cases include Constituent Calls, Web Portal requests (includes...
+r16: A=13 | B=OBJECTDESC | C=The location address or intersection for the reported case/service requested. | D=Text | E=The
+r17: A=14 | B=Council District | C=The Council District number from where the issue was reported. | D=Numeric (0-10) | E=The City of San Antonio has ten council districts.  A City Council District map can be fou...
+r18: A=15 | B=XCOORD | C=The X coordinate of the case reported. | D=8 numeric character
+r19: A=16 | B=YCOORD | C=The Y coordinate of the case reported. | D=8 numeric character
+r20: A=17 | B=Report Starting Date | C=The start date range for the case open date for this extract file. | D=mm/dd/yyyy | E=The report starting date is 365 days prior to the date of the last report run.
+r21: A=18 | B=Report Ending Date | C=The end date range for the case open date for this extract file. | D=mm/dd/yyyy | E=The report ending date is the date the report was run.
+
+### Sheet "Sheet2": 0 rows x 0 columns (Excel rows 1..0, columns A..A)
+(whole sheet shown; Excel row numbers)
+
+
+### Sheet "Sheet3": 0 rows x 0 columns (Excel rows 1..0, columns A..A)
+(whole sheet shown; Excel row numbers)

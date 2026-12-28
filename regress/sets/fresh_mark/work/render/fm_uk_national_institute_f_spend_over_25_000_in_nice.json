@@ -1,0 +1,18 @@
+{
+ "file": "fm_uk_national_institute_f_spend_over_25_000_in_nice.xlsx",
+ "sheets": [
+  {
+   "name": "Data",
+   "rows": 15,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Macro1",
+   "rows": 92,
+   "cols": 2,
+   "shown_whole": true
+  }
+ ],
+ "chars": 5186
+}

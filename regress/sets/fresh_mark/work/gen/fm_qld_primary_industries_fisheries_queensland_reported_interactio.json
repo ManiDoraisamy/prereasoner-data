@@ -1,0 +1,66 @@
+{
+ "id": "fm_qld_primary_industries_fisheries_queensland_reported_interactio",
+ "file": "fm_qld_primary_industries_fisheries_queensland_reported_interactio.xlsx",
+ "questions": [
+  {
+   "question": "number of interaction records in east coast region",
+   "sheet": "tep-interaction-data",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1169",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_primary_industries_fisheries_queensland_reported_interactio.xlsx', sheet_name='tep-interaction-data')\nresult = int((df['Region'] == 'EC').sum())",
+   "qid": "fm_qld_primary_industries_fisheries_queensland_reported_interactio#1"
+  },
+  {
+   "question": "total injured animals across all records with at least one injury",
+   "sheet": "tep-interaction-data",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2024",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_primary_industries_fisheries_queensland_reported_interactio.xlsx', sheet_name='tep-interaction-data')\nresult = int(df[df['Injured'] > 0]['Injured'].sum())",
+   "qid": "fm_qld_primary_industries_fisheries_queensland_reported_interactio#2"
+  },
+  {
+   "question": "Across all reported fishery interaction records, what was the average number of deceased animals per incident, rounded to two decimal places?",
+   "sheet": "tep-interaction-data",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3.78",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_primary_industries_fisheries_queensland_reported_interactio.xlsx', sheet_name='tep-interaction-data')\nresult = round(float(df['Dead'].mean()), 2)",
+   "qid": "fm_qld_primary_industries_fisheries_queensland_reported_interactio#3"
+  },
+  {
+   "question": "What is the total number of deceased animals reported across all incidents that resulted in at least one fatality?",
+   "sheet": "tep-interaction-data",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5687",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_primary_industries_fisheries_queensland_reported_interactio.xlsx', sheet_name='tep-interaction-data')\nresult = int(df[df['Dead'] > 0]['Dead'].sum())",
+   "qid": "fm_qld_primary_industries_fisheries_queensland_reported_interactio#4"
+  },
+  {
+   "question": "Which fishing method was involved in the highest number of reported wildlife interactions?",
+   "sheet": "tep-interaction-data",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Gillnetting",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_primary_industries_fisheries_queensland_reported_interactio.xlsx', sheet_name='tep-interaction-data')\nresult = str(df['FishingMethod'].value_counts().index[0])",
+   "qid": "fm_qld_primary_industries_fisheries_queensland_reported_interactio#5"
+  },
+  {
+   "question": "top 3 fishing methods by number of interaction entries",
+   "sheet": "tep-interaction-data",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Gillnetting\", \"Trawling\", \"Ring Netting\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_primary_industries_fisheries_queensland_reported_interactio.xlsx', sheet_name='tep-interaction-data')\nresult = df['FishingMethod'].value_counts().head(3).index.tolist()",
+   "qid": "fm_qld_primary_industries_fisheries_queensland_reported_interactio#6"
+  }
+ ]
+}

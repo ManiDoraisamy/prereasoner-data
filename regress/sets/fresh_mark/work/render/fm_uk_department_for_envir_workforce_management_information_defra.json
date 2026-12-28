@@ -1,0 +1,42 @@
+{
+ "file": "fm_uk_department_for_envir_workforce_management_information_defra.xlsx",
+ "sheets": [
+  {
+   "name": "Contents",
+   "rows": 6,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Cover sheet",
+   "rows": 23,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "List of Organisations",
+   "rows": 196,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Data fields",
+   "rows": 44,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Data sheet",
+   "rows": 52,
+   "cols": 42,
+   "shown_whole": true
+  },
+  {
+   "name": "Drop down lists",
+   "rows": 195,
+   "cols": 4,
+   "shown_whole": true
+  }
+ ],
+ "chars": 49810
+}

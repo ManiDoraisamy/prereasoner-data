@@ -1,0 +1,528 @@
+FILE fm_data_marincounty_gov_code_enforcement.csv (CSV). pandas.read_csv gives 524 data rows x 9 columns.
+Columns and pandas dtypes: casenumber (int64); parcel (str); streetnumber (str); streetname (str); streetsuffix (str); city (str); zip (str); responsibledivision (str); divisionemail (str)
+(whole sheet shown; r1 is the CSV header line; r2 is pandas index 0)
+r1: A=casenumber | B=parcel | C=streetnumber | D=streetname | E=streetsuffix | F=city | G=zip | H=responsibledivision | I=divisionemail
+r2: A=1001 | B=000-000-00 | C=1 | D=TEST | E=WAY | F=TESTING | G=99999 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r3: A=17060 | B=011-277-01 | C=930 | D=TAMALPAIS | E=AVE | F=SAN RAFAEL | G=94901 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r4: A=17411 | B=013-185-11 | C=251 | D=BRET HARTE | E=RD | F=SAN RAFAEL | G=94901 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r5: A=17349 | B=015-241-12 | C=335 | D=HIGHLAND | E=AVE | F=SAN RAFAEL | G=94901 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r6: A=16267 | B=016-021-02 | C=240 | D=HIGHLAND | E=AVE | F=SAN RAFAEL | G=94901 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r7: A=15632 | B=016-021-50 | C=32 | D=FAIRWAY | E=DR | F=SAN RAFAEL | G=94901 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r8: A=15990 | B=016-054-08 | C=20 | D=MONTECITO | E=RD | F=SAN RAFAEL | G=94901 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r9: A=15727 | B=018-071-19 | C=112 | D=AUBURN | E=ST | F=SAN RAFAEL | G=94901 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r10: A=13135 | B=018-072-02 | C=10 | D=WOODLAND | E=AVE | F=SAN RAFAEL | G=94901 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r11: A=9620 | B=018-091-19 | C=134 | D=ORANGE | E=ST | F=SAN RAFAEL | G=94901 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r12: A=13530 | B=018-101-21 | C=105 | D=ORANGE | E=ST | F=SAN RAFAEL | G=94901 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r13: A=16550 | B=018-102-11 | C=26 | D=OAKHURST | E=RD | F=SAN RAFAEL | G=94901 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r14: A=6296 | B=022-131-28 | C=18 | D=LUCKY | E=DR | F=GREENBRAE | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r15: A=5519 | B=022-131-29 | C=14 | D=LUCKY | E=DR | F=GREENBRAE | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r16: A=15686 | B=023-013-05 | C=51 | D=GREENBRAE BOARDWALK | F=GREENBRAE | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r17: A=16710 | B=033-073-14 | C=13 | D=SHELL | E=RD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r18: A=15496 | B=034-082-14 | C=10 | D=EAGLE ROCK | E=RD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r19: A=17384 | B=034-141-09 | C=25 | D=KNOLL | E=RD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r20: A=16829 | B=034-142-03 | C=89 | D=BAY VISTA | E=DR | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r21: A=13785 | B=034-142-06 | C=81 | D=BAY VISTA | E=DR | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r22: A=11445 | B=034-143-11 | C=68 | D=BAY VISTA | E=DR | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r23: A=11445 | B=034-143-14 | C=68 | D=BAY VISTA | E=DR | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r24: A=6678 | B=038-171-82 | C=4138 | D=PARADISE | E=DR | F=TIBURON | G=94920 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r25: A=17220 | B=038-201-51 | C=158 | D=ST THOMAS | E=WAY | F=TIBURON | G=94920 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r26: A=16193 | B=038-215-12 | C=127 | D=ST THOMAS | E=WAY | F=TIBURON | G=94920 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r27: A=17026 | B=039-191-06 | C=1 | D=PLAYA VERDE | F=TIBURON | G=94920 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r28: A=16005 | B=043-083-08 | C=31 | D=STRAWBERRY | E=CIR | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r29: A=17486 | B=043-091-07 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r30: A=17401 | B=043-123-04 | C=118 | D=GREAT CIRCLE | E=DR | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r31: A=17389 | B=043-151-31 | C=690 | D=REDWOOD HWY FRONTAGE | E=RD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r32: A=17380 | B=043-165-05 | C=204 | D=RICHARDSON | E=DR | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r33: A=12140 | B=043-165-17 | C=207 | D=REED | E=BLVD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r34: A=17380 | B=043-165-22 | C=204 | D=RICHARDSON | E=DR | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r35: A=16248 | B=043-171-02 | C=224 | D=STRAWBERRY | E=DR | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r36: A=12336 | B=043-215-05 | C=239 | D=REED | E=BLVD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r37: A=13032 | B=043-261-25 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r38: A=17158 | B=043-284-48 | C=307 | D=REED | E=BLVD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r39: A=17374 | B=043-293-56 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r40: A=16293 | B=043-420-07 | C=74 | D=VISTA DEL SOL | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r41: A=17347 | B=045-041-10 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r42: A=17077 | B=045-122-05 | C=192 | D=ADAMS | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r43: A=17077 | B=045-122-09 | C=192 | D=ADAMS | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r44: A=12341 | B=045-131-19 | C=647 | D=EDGEWOOD | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r45: A=15360 | B=045-142-15 | C=90 | D=ADAMS | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r46: A=17354 | B=045-181-14 | C=1 | D=CHANTICLEER | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r47: A=11172 | B=045-192-04 | C=3 | D=SUNRISE | E=LN | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r48: A=13735 | B=045-193-16 | C=11 | D=BRIGHTON | E=BLVD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r49: A=7685 | B=045-221-03 | C=51 | D=MONTE CIMAS | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r50: A=17317 | B=045-241-19 | C=440 | D=PANORAMIC | E=HWY | F=MILL VALLEY | G=94941 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r51: A=17019 | B=045-253-22 | C=14 | D=BRIGHTON | E=BLVD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r52: A=16335 | B=045-272-12 | C=16 | D=MONTE CIMAS | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r53: A=7715 | B=046-142-20 | C=22 | D=RIDGE | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r54: A=4539 | B=046-151-25 | C=23 | D=RIDGE | E=LN | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r55: A=7571 | B=046-151-26 | C=35 | D=RIDGE | E=LN | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r56: A=12374 | B=046-192-06 | C=161 | D=BAYVIEW | E=DR | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r57: A=15601 | B=046-212-03 | C=49 | D=RIDGE | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r58: A=17483 | B=046-222-04 | C=15 | D=PALM | E=WAY | F=MILL VALLEY | G=94941 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r59: A=6932 | B=046-301-15 | C=226 | D=PANORAMIC | E=HWY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r60: A=13235 | B=047-011-16 | C=645 | D=SEQUOIA VALLEY | E=RD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r61: A=16301 | B=047-052-07 | C=49 | D=CASTLE ROCK | E=DR | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r62: A=7196 | B=047-071-15 | C=502 | D=PARK | E=WAY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r63: A=16006 | B=047-082-24 | C=518 | D=PARK | E=WAY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r64: A=12121 | B=047-082-25 | C=529 | D=CHARLES | E=LN | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r65: A=11991 | B=047-082-26 | C=512 | D=PARK | E=WAY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r66: A=17194 | B=047-132-32 | C=402 | D=LAVERNE | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r67: A=16501 | B=047-213-20 | C=303 | D=LAVERNE | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r68: A=15731 | B=047-221-27 | C=261 | D=EVERGREEN | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r69: A=15730 | B=047-221-28 | C=259 | D=EVERGREEN | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r70: A=17197 | B=048-025-13 | C=361 | D=FERNDALE | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r71: A=17423 | B=048-042-05 | C=127 | D=LAVERNE | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r72: A=6441 | B=048-052-12 | C=112 | D=HOMESTEAD | E=BLVD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r73: A=10960 | B=048-132-10 | C=59 | D=HOMESTEAD | E=BLVD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r74: A=5660 | B=048-155-13 | C=968 | D=GREENHILL | E=RD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r75: A=16349 | B=048-161-21 | C=934 | D=VERNAL | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r76: A=16696 | B=048-173-05 | C=28 | D=MORNING SUN | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r77: A=15466 | B=048-203-01 | C=916 | D=VALLEY VIEW | E=LN | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r78: A=7327 | B=048-211-52 | C=60 | D=MORNING SUN | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r79: A=16655 | B=048-212-09 | C=59 | D=MORNING SUN | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r80: A=17442 | B=049-051-17 | C=621 | D=EUCALYPTUS | E=WAY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r81: A=7414 | B=049-071-04 | C=608 | D=LAGUNA | E=RD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r82: A=12211 | B=049-074-31 | C=624 | D=GLENWOOD | E=CT | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r83: A=12207 | B=049-074-32 | C=626 | D=GLENWOOD | E=CT | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r84: A=12211 | B=049-074-34 | C=624 | D=GLENWOOD | E=CT | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r85: A=5813 | B=049-101-39 | C=507 | D=PINEO | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r86: A=16882 | B=049-101-42 | C=539 | D=NORTHERN | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r87: A=12001 | B=049-121-04 | C=568 | D=MARIN | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r88: A=13573 | B=049-141-04 | C=432 | D=LIVE OAK | E=DR | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r89: A=10802 | B=049-183-01 | C=736 | D=ALTA VISTA | E=RD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r90: A=16936 | B=049-226-06 | C=820 | D=MARIN | E=DR | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r91: A=15584 | B=050-054-11 | C=406 | D=HILLDALE | E=WAY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r92: A=6934 | B=050-061-33 | C=6 | D=HEAVENLY | E=WAY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r93: A=7181 | B=050-081-27 | C=508 | D=SHORELINE | E=HWY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r94: A=17485 | B=050-083-04 | C=384 | D=PINEHILL | E=RD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r95: A=7711 | B=050-094-30 | C=385 | D=PINEHILL | E=RD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r96: A=15600 | B=050-112-36 | C=307 | D=LOWELL | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r97: A=15530 | B=050-181-46 | C=334 | D=DOLAN | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r98: A=16221 | B=050-191-17 | C=316 | D=TENNESSEE | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r99: A=16221 | B=050-191-21 | C=316 | D=TENNESSEE | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r100: A=16503 | B=050-192-14 | C=321 | D=TENNESSEE | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r101: A=17208 | B=051-051-26 | C=100 | D=STADIUM | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r102: A=17468 | B=051-081-28 | C=147 | D=CALIFORNIA | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r103: A=17416 | B=051-091-11 | C=149 | D=MORNING SUN | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r104: A=17000 | B=051-103-36 | C=148 | D=HARVARD | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r105: A=17000 | B=051-103-45 | C=148 | D=HARVARD | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r106: A=17478 | B=051-152-09 | C=204 | D=MORNING SUN | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r107: A=6985 | B=051-172-01 | C=238 | D=CALIFORNIA | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r108: A=10015 | B=051-221-20 | C=240 | D=MORNING SUN | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r109: A=16671 | B=051-245-21 | C=256 | D=SHORELINE | E=HWY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r110: A=16287 | B=052-011-16 | C=356 | D=JEAN | E=ST | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r111: A=16934 | B=052-032-12 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r112: A=14219 | B=052-041-34 | C=315 | D=SHORELINE | E=HWY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r113: A=16670 | B=052-051-24 | C=251 | D=SHORELINE | E=HWY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r114: A=16309 | B=052-051-31 | C=227 | D=SHORELINE | E=HWY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r115: A=12833 | B=052-051-35 | C=237 | D=SHORELINE | E=HWY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r116: A=14250 | B=052-052-08 | C=240 | D=SHORELINE | E=HWY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r117: A=16669 | B=052-052-09 | C=242 | D=SHORELINE | E=HWY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r118: A=16194 | B=052-052-18 | C=226 | D=SHORELINE | E=HWY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r119: A=6468 | B=052-083-07 | C=40 | D=PARK | E=CIR | F=SAUSALITO | G=94965 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r120: A=16303 | B=052-121-08 | C=101 | D=WALDO | E=CT | F=SAUSALITO | G=94965 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r121: A=14082 | B=052-121-12 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r122: A=16303 | B=052-121-22 | C=101 | D=WALDO | E=CT | F=SAUSALITO | G=94965 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r123: A=7110 | B=052-140-29 | C=22 | D=PACHECO | E=ST | F=SAUSALITO | G=94965 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r124: A=13344 | B=052-140-38 | C=626 | D=DRAKE | E=AVE | F=SAUSALITO | G=94965 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r125: A=6474 | B=052-152-04 | C=24 | D=BUCKELEW | E=ST | F=SAUSALITO | G=94965 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r126: A=6046 | B=052-227-09 | C=260 | D=REDWOOD HWY FRONTAGE | E=RD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r127: A=17206 | B=052-247-01 | C=242 | D=REDWOOD HWY FRONTAGE | E=RD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r128: A=17230 | B=052-371-08 | C=152 | D=SHORELINE | E=HWY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r129: A=17230 | B=052-371-09 | C=152 | D=SHORELINE | E=HWY | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r130: A=13001 | B=052-421-01 | C=238 | D=DONAHUE | E=ST | F=SAUSALITO | G=94965 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r131: A=14164 | B=058-032-05 | C=3499 | D=PARADISE | E=DR | F=TIBURON | G=94920 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r132: A=5328 | B=059-241-02 | C=2960 | D=PARADISE | E=DR | F=TIBURON | G=94920 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r133: A=5565 | B=059-241-09 | C=3000 | D=PARADISE | E=DR | F=TIBURON | G=94920 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r134: A=17198 | B=065-082-01 | C=501 | D=TURNEY | E=ST | F=SAUSALITO | G=94965 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r135: A=17312 | B=070-051-02 | C=330 | D=VISTA GRANDE | F=GREENBRAE | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r136: A=17224 | B=070-081-11 | C=275 | D=VISTA GRANDE | F=GREENBRAE | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r137: A=17453 | B=070-093-05 | C=160 | D=TIOGA | E=LN | F=GREENBRAE | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r138: A=15863 | B=070-121-11 | C=105 | D=BRETANO | E=WAY | F=GREENBRAE | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r139: A=6136 | B=070-172-09 | C=128 | D=ALMENAR | E=DR | F=GREENBRAE | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r140: A=5441 | B=071-051-16 | C=261 | D=POPLAR | E=DR | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r141: A=6313 | B=071-121-26 | C=71 | D=TOUSSIN | E=AVE | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r142: A=6764 | B=071-144-14 | C=216 | D=FOSTER | E=AVE | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r143: A=16347 | B=071-161-50 | C=906 | D=SIR FRANCIS DRAKE | E=BLVD | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r144: A=11512 | B=071-191-54 | C=6 | D=LAUREL GROVE | E=AVE | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r145: A=17084 | B=074-042-30 | C=847 | D=SIR FRANCIS DRAKE | E=BLVD | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r146: A=15652 | B=074-051-09 | C=16 | D=MCALLISTER | E=AVE | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r147: A=17270 | B=074-063-08 | C=55 | D=REDWOOD | E=DR | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r148: A=16433 | B=074-064-09 | C=318 | D=KENT | E=AVE | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r149: A=16433 | B=074-064-42 | C=318 | D=KENT | E=AVE | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r150: A=9897 | B=074-082-16 | C=249 | D=HILLSIDE | E=AVE | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r151: A=15517 | B=074-082-43 | C=240 | D=HILLSIDE | E=AVE | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r152: A=9897 | B=074-082-72 | C=249 | D=HILLSIDE | E=AVE | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r153: A=10065 | B=074-092-05 | C=199 | D=KENT | E=AVE | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r154: A=12866 | B=074-101-02 | C=735 | D=COLLEGE | E=AVE | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r155: A=17140 | B=074-142-04 | C=11 | D=SPRING | E=RD | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r156: A=5267 | B=074-271-03 | C=651 | D=GOODHILL | E=RD | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r157: A=17473 | B=075-052-41 | C=605 | D=COLLEGE | E=AVE | F=KENTFIELD | G=94904 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r158: A=16643 | B=075-151-17 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r159: A=15499 | B=100-131-07 | C=11 | D=NORTH | E=ST | F=DILLON BEACH | G=94929 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r160: A=17431 | B=100-131-10 | C=138 | D=CYPRESS | E=AVE | F=DILLON BEACH | G=94929 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r161: A=16322 | B=100-131-19 | C=20 | D=SUMMER | E=ST | F=DILLON BEACH | G=94929 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r162: A=7355 | B=100-132-04 | C=59 | D=OCEAN VIEW | E=AVE | F=DILLON BEACH | G=94929 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r163: A=13831 | B=100-132-19 | C=42 | D=PARK | E=AVE | F=DILLON BEACH | G=94929 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r164: A=15832 | B=100-173-05 | C=6 | D=OCEAN VIEW | E=AVE | F=DILLON BEACH | G=94929 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r165: A=12710 | B=102-041-13 | C=280 | D=DILLON BEACH | E=RD | F=TOMALES | G=94971 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r166: A=15848 | B=102-052-26 | C=27120 | D=STATE ROUTE 1 | F=TOMALES | G=94971 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r167: A=10627 | B=102-080-02 | C=26825 | D=STATE ROUTE 1 | F=TOMALES | G=94971 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r168: A=10627 | B=102-080-23 | C=26825 | D=STATE ROUTE 1 | F=TOMALES | G=94971 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r169: A=15523 | B=104-050-09 | C=900 | D=CERINI | E=RD | F=TOMALES | G=94971 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r170: A=12531 | B=104-050-17 | C=3871 | D=TOMALES PETALUMA | E=RD | F=TOMALES | G=94971 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r171: A=17107 | B=104-150-11 | C=23099 | D=STATE ROUTE 1 | F=MARSHALL | G=94940 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r172: A=7623 | B=104-170-10 | C=22553 | D=STATE ROUTE 1 | F=MARSHALL | G=94940 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r173: A=13034 | B=104-190-52 | C=22285 | D=STATE ROUTE 1 | F=MARSHALL | G=94940 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r174: A=7529 | B=106-010-06 | C=20175 | D=STATE ROUTE 1 | F=MARSHALL | G=94940 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r175: A=7641 | B=106-050-12 | C=19145 | D=STATE ROUTE 1 | F=MARSHALL | G=94940 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r176: A=7628 | B=106-150-08 | C=480 | D=WILSON HILL | E=RD | F=PETALUMA | G=94952 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r177: A=17475 | B=106-170-02 | C=257 | D=WETMORE | E=LN | F=PETALUMA | G=94952 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r178: A=17460 | B=106-220-20 | C=17990 | D=SHORELINE | E=HWY | F=MARSHALL | G=94940 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r179: A=11327 | B=109-330-06 | C=1025 | D=VISION | E=RD | F=INVERNESS | G=94937 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r180: A=13727 | B=112-023-01 | C=150 | D=CAMINO DEL MAR | F=INVERNESS | G=94937 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r181: A=16323 | B=112-092-02 | C=15 | D=KEHOE | E=WAY | F=INVERNESS | G=94937 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r182: A=15833 | B=112-151-02 | C=12862 | D=SIR FRANCIS DRAKE | E=BLVD | F=INVERNESS | G=94937 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r183: A=17136 | B=112-151-03 | C=12860 | D=SIR FRANCIS DRAKE | E=BLVD | F=INVERNESS | G=94937 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r184: A=17085 | B=112-151-06 | C=12856 | D=SIR FRANCIS DRAKE | E=BLVD | F=INVERNESS | G=94937 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r185: A=16108 | B=112-182-18 | C=270 | D=ABERDEEN | E=WAY | F=INVERNESS | G=94937 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r186: A=16407 | B=112-191-14 | C=80 | D=PARK | E=AVE | F=INVERNESS | G=94937 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r187: A=16452 | B=112-234-20 | C=85 | D=DOUGLASS | E=ST | F=INVERNESS | G=94937 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r188: A=7524 | B=112-256-03 | C=12820 | D=SIR FRANCIS DRAKE | E=BLVD | F=INVERNESS | G=94937 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r189: A=9721 | B=112-300-40 | C=95 | D=HIGHLAND | E=WAY | F=INVERNESS | G=94937 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r190: A=11378 | B=112-310-19 | C=12784 | D=SIR FRANCIS DRAKE | E=BLVD | F=INVERNESS | G=94937 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r191: A=17449 | B=114-040-20 | C=128 | D=DREAM FARM | E=RD | F=INVERNESS | G=94937 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r192: A=17449 | B=114-040-79 | C=128 | D=DREAM FARM | E=RD | F=INVERNESS | G=94937 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r193: A=16049 | B=114-071-13 | C=11 | D=REDWOOD | E=AVE | F=POINT REYES STATION | G=94956 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r194: A=7314 | B=114-111-36 | C=15 | D=DRAKES VIEW | E=DR | F=POINT REYES STATION | G=94956 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r195: A=16325 | B=114-111-37 | C=23 | D=DRAKES VIEW | E=DR | F=POINT REYES STATION | G=94956 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r196: A=12495 | B=114-120-69 | C=20 | D=ELIZABETH | E=PL | F=POINT REYES STATION | G=94956 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r197: A=5433 | B=114-150-64 | C=200 | D=SUNNYSIDE | E=DR | F=POINT REYES STATION | G=94956 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r198: A=12329 | B=114-261-10 | C=12301 | D=SIR FRANCIS DRAKE | E=BLVD | F=POINT REYES STATION | G=94956 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r199: A=17336 | B=114-271-20 | C=155 | D=PORTOLA | E=AVE | F=POINT REYES STATION | G=94956 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r200: A=15866 | B=114-282-24 | C=28 | D=BUENA VISTA | E=AVE | F=POINT REYES STATION | G=94956 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r201: A=16957 | B=119-020-20 | C=12800 | D=STATE ROUTE 1 | F=POINT REYES STATION | G=94956 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r202: A=16957 | B=119-020-27 | C=12800 | D=STATE ROUTE 1 | F=POINT REYES STATION | G=94956 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r203: A=16957 | B=119-020-31 | C=12800 | D=STATE ROUTE 1 | F=POINT REYES STATION | G=94956 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r204: A=17169 | B=119-050-04 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r205: A=16788 | B=119-050-11 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r206: A=15726 | B=119-050-14 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r207: A=16789 | B=119-050-15 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r208: A=16790 | B=119-050-16 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r209: A=10761 | B=119-060-33 | C=15479 | D=STATE ROUTE 1 | F=MARSHALL | G=94940 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r210: A=13610 | B=119-082-11 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r211: A=15912 | B=119-184-12 | C=11750 | D=STATE ROUTE 1 | F=POINT REYES STATION | G=94956 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r212: A=16954 | B=119-240-70 | C=11170 | D=SIR FRANCIS DRAKE | E=BLVD | F=POINT REYES STATION | G=94956 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r213: A=16417 | B=119-240-74 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r214: A=17254 | B=121-010-02 | C=11500 | D=PT REYES PETALUMA | E=RD | F=NICASIO | G=94946 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r215: A=12392 | B=121-020-03 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r216: A=17378 | B=121-050-41 | C=5300 | D=NICASIO VALLEY | E=RD | F=NICASIO | G=94946 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r217: A=6973 | B=121-080-03 | C=4299 | D=NICASIO VALLEY | E=RD | F=NICASIO | G=94946 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r218: A=9816 | B=121-141-11 | C=7000 | D=LUCAS VALLEY | E=RD | F=NICASIO | G=94946 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r219: A=17424 | B=121-152-07 | C=6965 | D=LUCAS VALLEY | E=RD | F=NICASIO | G=94946 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r220: A=7443 | B=121-160-11 | C=2501 | D=NICASIO VALLEY | E=RD | F=NICASIO | G=94946 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r221: A=7811 | B=121-180-09 | C=5883 | D=LUCAS VALLEY | E=RD | F=NICASIO | G=94946 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r222: A=13107 | B=121-240-04 | C=6400 | D=LUCAS VALLEY | E=RD | F=NICASIO | G=94946 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r223: A=7567 | B=121-250-52 | C=1655 | D=OLD RANCHERIA | E=RD | F=NICASIO | G=94946 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r224: A=10729 | B=121-300-06 | C=15 | D=WOODSIDE | E=CT | F=NOVATO | G=94947 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r225: A=16634 | B=125-060-03 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r226: A=16451 | B=125-160-19 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r227: A=17110 | B=143-083-14 | C=672 | D=PLUM | E=ST | F=NOVATO | G=94945 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r228: A=12971 | B=143-101-12 | C=30 | D=BAY TREE HOLLOW | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r229: A=14048 | B=143-171-16 | C=665 | D=BUGEIA | E=LN | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r230: A=15583 | B=143-171-29 | C=171 | D=H | E=LN | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r231: A=16813 | B=143-200-29 | C=7 | D=GREEN POINT | E=LN | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r232: A=6292 | B=143-210-02 | C=56 | D=GLEN | E=RD | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r233: A=16441 | B=143-210-09 | C=8 | D=GLEN | E=LN | F=NOVATO | G=94945 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r234: A=16060 | B=143-210-09 | C=8 | D=GLEN | E=LN | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r235: A=16752 | B=143-220-09 | C=106 | D=ATHERTON | E=AVE | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r236: A=6550 | B=143-331-03 | C=126 | D=H | E=LN | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r237: A=4885 | B=143-350-16 | C=360 | D=SCHOOL | E=RD | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r238: A=4607 | B=143-350-36 | C=10 | D=SCHOOL | E=TER | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r239: A=11360 | B=143-360-36 | C=329 | D=SUNSET | E=TRL | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r240: A=11892 | B=143-370-01 | C=355 | D=SUNSET | E=TRL | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r241: A=16682 | B=143-370-05 | C=249 | D=CREST | E=RD | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r242: A=13031 | B=143-380-26 | C=29 | D=ANTON | E=WAY | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r243: A=16684 | B=143-471-01 | C=10 | D=ATHERTON OAKS | E=DR | F=NOVATO | G=94945 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r244: A=17118 | B=143-530-15 | C=75 | D=OAK SHADE | E=LN | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r245: A=15350 | B=143-580-08 | C=260 | D=SADDLE WOOD | E=DR | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r246: A=16350 | B=146-011-12 | C=2500 | D=VINEYARD | E=RD | F=NOVATO | G=94947 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r247: A=16350 | B=146-011-13 | C=2500 | D=VINEYARD | E=RD | F=NOVATO | G=94947 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r248: A=17456 | B=146-012-13 | C=2505 | D=VINEYARD | E=RD | F=NOVATO | G=94947 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r249: A=15860 | B=146-012-18 | C=2551 | D=VINEYARD | E=RD | F=NOVATO | G=94947 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r250: A=15860 | B=146-012-23 | C=2551 | D=VINEYARD | E=RD | F=NOVATO | G=94947 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r251: A=5919 | B=146-013-03 | C=2425 | D=VINEYARD | E=RD | F=NOVATO | G=94947 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r252: A=17209 | B=146-180-33 | C=590 | D=WILSON | E=AVE | F=NOVATO | G=94947 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r253: A=11629 | B=146-180-46 | C=571 | D=MCCLAY | E=RD | F=NOVATO | G=94947 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r254: A=15792 | B=146-301-27 | C=1754 | D=INDIAN VALLEY | E=RD | F=NOVATO | G=94947 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r255: A=16017 | B=146-310-02 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r256: A=6521 | B=146-322-03 | C=14 | D=SYOSSET | E=LN | F=NOVATO | G=94947 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r257: A=17299 | B=146-322-09 | C=1971 | D=INDIAN VALLEY | E=RD | F=NOVATO | G=94947 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r258: A=7323 | B=146-340-05 | C=489 | D=GAGE | E=LN | F=NOVATO | G=94947 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r259: A=17448 | B=146-350-31 | C=10 | D=TANGLEWOOD | E=LN | F=NOVATO | G=94947 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r260: A=16844 | B=157-051-14 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r261: A=17462 | B=157-061-32 | C=64 | D=HILLSIDE | E=TER | F=NOVATO | G=94945 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r262: A=6472 | B=157-061-50 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r263: A=7886 | B=157-091-08 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r264: A=13083 | B=157-102-10 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r265: A=11640 | B=157-102-18 | C=36 | D=MANZANITA | E=AVE | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r266: A=15908 | B=157-103-24 | C=206 | D=GRANDVIEW | E=AVE | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r267: A=12411 | B=157-104-15 | C=285 | D=GRANDVIEW | E=AVE | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r268: A=16199 | B=157-111-06 | C=111 | D=IOLANTHUS | E=AVE | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r269: A=11687 | B=157-116-06 | C=124 | D=IOLANTHUS | E=AVE | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r270: A=5910 | B=157-122-31 | C=50 | D=BAYVIEW | E=ST | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r271: A=5666 | B=157-126-16 | C=333 | D=LAUREL | E=AVE | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r272: A=12300 | B=157-127-05 | C=310 | D=NORTON | E=AVE | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r273: A=13448 | B=157-132-37 | C=355 | D=GRANDVIEW | E=AVE | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r274: A=13274 | B=157-132-49 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r275: A=7941 | B=157-132-51 | C=363 | D=GRANDVIEW | E=AVE | F=NOVATO | G=94945 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r276: A=17479 | B=157-212-05 | C=84 | D=MONTEGO KEY | F=NOVATO | G=94949 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r277: A=12059 | B=157-212-07 | C=76 | D=MONTEGO KEY | F=NOVATO | G=94949 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r278: A=17274 | B=157-242-17 | C=112 | D=MONTEGO KEY | F=NOVATO | G=94949 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r279: A=11388 | B=157-251-11 | C=217 | D=MONTEGO KEY | F=NOVATO | G=94949 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r280: A=12441 | B=157-260-33 | C=288 | D=MONTEGO KEY | F=NOVATO | G=94949 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r281: A=6929 | B=157-292-26 | C=1027 | D=BEL MARIN KEYS | E=BLVD | F=NOVATO | G=94949 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r282: A=16536 | B=157-302-13 | C=1062 | D=BEL MARIN KEYS | E=BLVD | F=NOVATO | G=94949 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r283: A=17167 | B=157-302-20 | C=1086 | D=BEL MARIN KEYS | E=BLVD | F=NOVATO | G=94949 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r284: A=17492 | B=157-310-12 | C=49 | D=CALYPSO SHORES | F=NOVATO | G=94949 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r285: A=17440 | B=157-310-15 | C=61 | D=CALYPSO SHORES | F=NOVATO | G=94949 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r286: A=17005 | B=157-550-18 | C=163 | D=DEL ORO LAGOON | F=NOVATO | G=94949 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r287: A=17373 | B=157-550-19 | C=159 | D=DEL ORO LAGOON | F=NOVATO | G=94949 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r288: A=16215 | B=160-051-23 | C=422 | D=CORTE ESCUELA | F=NOVATO | G=94949 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r289: A=17358 | B=160-083-03 | C=950 | D=CALLE PASEO | F=NOVATO | G=94949 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r290: A=17168 | B=160-150-63 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r291: A=17087 | B=164-013-28 | C=838 | D=GREENBERRY | E=LN | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r292: A=17452 | B=164-031-03 | C=821 | D=FLAXBERRY | E=LN | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r293: A=13608 | B=164-094-14 | C=573 | D=KERNBERRY | E=DR | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r294: A=16892 | B=164-203-19 | C=268 | D=EMERYSTONE | E=TER | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r295: A=16514 | B=164-221-38 | C=230 | D=BLACKSTONE | E=DR | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r296: A=15906 | B=164-231-12 | C=209 | D=EMERYSTONE | E=TER | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r297: A=17257 | B=164-290-80 | C=530 | D=BLACKSTONE | E=DR | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r298: A=5131 | B=164-412-04 | C=65 | D=MT TENAYA | E=DR | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r299: A=17429 | B=164-413-04 | C=70 | D=MT TENAYA | E=DR | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r300: A=5135 | B=164-421-14 | C=120 | D=MT LASSEN | E=DR | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r301: A=5137 | B=164-431-22 | C=8 | D=MT SUSITNA | E=CT | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r302: A=17464 | B=164-511-20 | C=138 | D=ROUNDTREE | E=BLVD | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r303: A=15644 | B=164-621-08 | C=71 | D=CREEKSIDE | E=DR | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r304: A=7611 | B=166-191-03 | C=10095 | D=STATE ROUTE 1 | F=OLEMA | G=94950 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r305: A=17469 | B=166-201-06 | C=10021 | D=STATE ROUTE 1 | F=OLEMA | G=94950 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r306: A=17315 | B=166-201-14 | C=10001 | D=STATE ROUTE 1 | F=OLEMA | G=94950 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r307: A=11162 | B=166-202-01 | C=10000 | D=SIR FRANCIS DRAKE | E=BLVD | F=OLEMA | G=94950 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r308: A=16633 | B=166-211-05 | C=9775 | D=STATE ROUTE 1 | F=OLEMA | G=94950 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r309: A=10828 | B=168-022-02 | C=50 | D=BARRANCA | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r310: A=5863 | B=168-031-08 | C=300 | D=ARROYO | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r311: A=13666 | B=168-034-08 | C=5 | D=BARRANCA | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r312: A=15310 | B=168-034-14 | C=21 | D=BARRANCA | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r313: A=17391 | B=168-034-16 | C=230 | D=ARROYO | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r314: A=6670 | B=168-041-40 | C=170 | D=ARROYO | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r315: A=15785 | B=168-071-13 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r316: A=15619 | B=168-071-15 | C=96 | D=ALTA | E=AVE | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r317: A=6263 | B=168-081-48 | C=90 | D=ARROYO | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r318: A=16263 | B=168-091-02 | C=5 | D=CHAPARRO | E=AVE | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r319: A=17450 | B=168-092-14 | C=71 | D=ALTA | E=AVE | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r320: A=7015 | B=168-111-03 | C=125 | D=ARROYO | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r321: A=15999 | B=168-121-06 | C=6956 | D=SIR FRANCIS DRAKE | E=BLVD | F=FOREST KNOLLS | G=94933 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r322: A=6362 | B=168-121-06 | C=6956 | D=SIR FRANCIS DRAKE | E=BLVD | F=FOREST KNOLLS | G=94933 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r323: A=7586 | B=168-131-09 | C=6840 | D=SIR FRANCIS DRAKE | E=BLVD | F=FOREST KNOLLS | G=94933 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r324: A=13650 | B=168-131-25 | C=56 | D=TAMAL | E=RD | F=FOREST KNOLLS | G=94933 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r325: A=6796 | B=168-142-17 | C=6880 | D=SIR FRANCIS DRAKE | E=BLVD | F=FOREST KNOLLS | G=94933 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r326: A=16002 | B=168-161-19 | C=271 | D=CINTURA | E=AVE | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r327: A=13152 | B=168-174-02 | C=7090 | D=SIR FRANCIS DRAKE | E=BLVD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r328: A=17217 | B=168-182-07 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r329: A=16521 | B=168-192-21 | C=121 | D=RODEO | E=AVE | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r330: A=11653 | B=168-222-02 | C=7425 | D=SIR FRANCIS DRAKE | E=BLVD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r331: A=15975 | B=168-231-04 | C=7456 | D=SIR FRANCIS DRAKE | E=BLVD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r332: A=16421 | B=168-231-05 | C=7460 | D=SIR FRANCIS DRAKE | E=BLVD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r333: A=12992 | B=168-231-20 | C=7550 | D=SIR FRANCIS DRAKE | E=BLVD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r334: A=16421 | B=168-231-27 | C=7460 | D=SIR FRANCIS DRAKE | E=BLVD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r335: A=15975 | B=168-231-27 | C=7456 | D=SIR FRANCIS DRAKE | E=BLVD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r336: A=17284 | B=168-240-20 | C=1 | D=MOUNTAIN KING | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r337: A=16324 | B=168-260-08 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r338: A=17125 | B=168-270-22 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r339: A=7974 | B=168-270-26 | C=300 | D=MOUNTAIN KING | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r340: A=9972 | B=168-280-05 | C=22 | D=SAGE | E=LN | F=SAN GERONIMO | G=94963 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r341: A=13616 | B=168-320-05 | C=80 | D=NICASIO | E=RD | F=SAN GERONIMO | G=94963 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r342: A=7658 | B=169-021-40 | C=17 | D=MORELOS | E=AVE | F=FOREST KNOLLS | G=94933 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r343: A=13074 | B=169-031-04 | C=6825 | D=SIR FRANCIS DRAKE | E=BLVD | F=FOREST KNOLLS | G=94933 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r344: A=10495 | B=169-032-02 | C=10 | D=JUAREZ | E=AVE | F=FOREST KNOLLS | G=94933 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r345: A=13868 | B=169-042-30 | C=65 | D=LINARES | E=AVE | F=FOREST KNOLLS | G=94933 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r346: A=17122 | B=169-051-02 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r347: A=16645 | B=169-081-24 | C=6275 | D=SIR FRANCIS DRAKE | E=BLVD | F=SAN GERONIMO | G=94963 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r348: A=14092 | B=169-091-12 | C=320 | D=MEADOW | E=WAY | F=SAN GERONIMO | G=94963 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r349: A=16448 | B=169-111-59 | C=485 | D=SAN GERONIMO VALLEY | E=DR | F=SAN GERONIMO | G=94963 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r350: A=14100 | B=169-141-18 | C=51 | D=AZTEC | E=AVE | F=FOREST KNOLLS | G=94933 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r351: A=6655 | B=169-141-21 | C=45 | D=AZTEC | E=AVE | F=FOREST KNOLLS | G=94933 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r352: A=6655 | B=169-141-51 | C=45 | D=AZTEC | E=AVE | F=FOREST KNOLLS | G=94933 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r353: A=16191 | B=169-151-30 | C=107 | D=MONTEZUMA | E=AVE | F=FOREST KNOLLS | G=94933 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r354: A=13868 | B=169-171-29 | C=65 | D=LINARES | E=AVE | F=FOREST KNOLLS | G=94933 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r355: A=17397 | B=169-191-13 | C=455 | D=SYLVESTRIS | E=DR | F=SAN GERONIMO | G=94963 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r356: A=11459 | B=169-221-33 | C=20 | D=CECIL | E=RD | F=SAN GERONIMO | G=94963 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r357: A=15675 | B=169-241-27 | C=36 | D=ROSARIO | E=RD | F=FOREST KNOLLS | G=94933 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r358: A=14158 | B=169-241-27 | C=36 | D=ROSARIO | E=RD | F=FOREST KNOLLS | G=94933 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r359: A=17490 | B=169-303-01 | C=11 | D=DEER CAMP | E=DR | F=SAN GERONIMO | G=94963 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r360: A=14226 | B=169-322-17 | C=335 | D=RESACA | E=AVE | F=FOREST KNOLLS | G=94933 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r361: A=10617 | B=169-322-28 | C=350 | D=MONTEZUMA | E=AVE | F=FOREST KNOLLS | G=94933 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r362: A=7809 | B=170-023-03 | C=5 | D=MOUNTAIN VIEW | E=AVE | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r363: A=17035 | B=170-041-09 | C=7349 | D=SIR FRANCIS DRAKE | E=BLVD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r364: A=17036 | B=170-071-02 | C=40 | D=LAGUNITAS | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r365: A=7408 | B=170-091-02 | C=100 | D=LAGUNITAS | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r366: A=7408 | B=170-091-17 | C=100 | D=LAGUNITAS | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r367: A=10757 | B=170-092-10 | C=86 | D=SPRING | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r368: A=9828 | B=170-102-09 | C=200 | D=LAGUNITAS | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r369: A=9828 | B=170-102-15 | C=200 | D=LAGUNITAS | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r370: A=9828 | B=170-102-23 | C=200 | D=LAGUNITAS | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r371: A=9828 | B=170-102-24 | C=200 | D=LAGUNITAS | E=RD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r372: A=16066 | B=170-111-02 | C=7485 | D=SIR FRANCIS DRAKE | E=BLVD | F=LAGUNITAS | G=94938 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r373: A=17139 | B=170-190-06 | C=16 | D=MEADOW VIEW | E=LN | F=SAN GERONIMO | G=94963 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r374: A=16827 | B=172-031-14 | C=39 | D=FIRE | E=RD | F=WOODACRE | G=94973 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r375: A=17443 | B=172-041-09 | C=21 | D=PINE | E=AVE | F=WOODACRE | G=94973 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r376: A=16504 | B=172-062-12 | C=25 | D=PARK | E=ST | F=WOODACRE | G=94973 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r377: A=16525 | B=172-062-12 | C=25 | D=PARK | E=ST | F=WOODACRE | G=94973 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r378: A=7891 | B=172-062-15 | C=169 | D=RAILROAD | E=AVE | F=WOODACRE | G=94973 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r379: A=4545 | B=172-091-07 | C=221 | D=REDWOOD | E=DR | F=WOODACRE | G=94973 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r380: A=6483 | B=172-102-02 | C=8 | D=OAK GROVE | E=AVE | F=WOODACRE | G=94973 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r381: A=11989 | B=172-104-08 | C=9 | D=CASTLE ROCK | E=AVE | F=WOODACRE | G=94973 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r382: A=5909 | B=172-161-24 | C=70 | D=CARSON | E=RD | F=WOODACRE | G=94973 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r383: A=15842 | B=172-181-14 | C=55 | D=OAK GROVE | E=AVE | F=WOODACRE | G=94973 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r384: A=9962 | B=172-181-27 | C=53 | D=ELM | E=AVE | F=WOODACRE | G=94973 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r385: A=7376 | B=172-191-30 | C=18 | D=IVY | E=LN | F=WOODACRE | G=94973 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r386: A=7771 | B=172-211-37 | C=10 | D=HOLLY | E=LN | F=WOODACRE | G=94973 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r387: A=15934 | B=172-231-43 | C=40 | D=OAK GROVE | E=AVE | F=WOODACRE | G=94973 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r388: A=15559 | B=172-251-15 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r389: A=7295 | B=172-360-62 | C=241 | D=CONIFER | E=WAY | F=WOODACRE | G=94973 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r390: A=7295 | B=172-360-68 | C=241 | D=CONIFER | E=WAY | F=WOODACRE | G=94973 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r391: A=7663 | B=172-372-23 | C=5001 | D=SIR FRANCIS DRAKE | E=BLVD | F=WOODACRE | G=94973 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r392: A=7745 | B=174-021-16 | C=327 | D=OAK MANOR | E=DR | F=FAIRFAX | G=94930 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r393: A=17046 | B=174-060-09 | C=3150 | D=SIR FRANCIS DRAKE | E=BLVD | F=FAIRFAX | G=94930 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r394: A=17046 | B=174-060-36 | C=3150 | D=SIR FRANCIS DRAKE | E=BLVD | F=FAIRFAX | G=94930 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r395: A=7390 | B=176-101-18 | C=101 | D=CRANE | E=DR | F=SAN ANSELMO | G=94960 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r396: A=7768 | B=176-241-09 | C=40 | D=DE BURGH | E=DR | F=SAN ANSELMO | G=94960 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r397: A=10870 | B=176-260-29 | C=36 | D=TIMOTHY | E=AVE | F=SAN ANSELMO | G=94960 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r398: A=6565 | B=177-071-17 | C=485 | D=FAWN | E=DR | F=SAN ANSELMO | G=94960 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r399: A=17003 | B=177-150-01 | C=760 | D=FAWN | E=DR | F=SAN ANSELMO | G=94960 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r400: A=17324 | B=177-203-09 | C=60 | D=SACRAMENTO | E=AVE | F=SAN ANSELMO | G=94960 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r401: A=17324 | B=177-203-15 | C=60 | D=SACRAMENTO | E=AVE | F=SAN ANSELMO | G=94960 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r402: A=16053 | B=177-240-21 | C=2416 | D=5TH | E=AVE | F=SAN RAFAEL | G=94901 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r403: A=16735 | B=177-240-22 | C=2432 | D=5TH | E=AVE | F=SAN RAFAEL | G=94901 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r404: A=17292 | B=179-241-10 | C=110 | D=CIRCLE | E=RD | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r405: A=13911 | B=179-243-04 | C=5 | D=OAK VIEW | E=DR | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r406: A=16092 | B=179-243-17 | C=65 | D=CIRCLE | E=RD | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r407: A=17459 | B=179-321-38 | C=164 | D=SAN PEDRO | E=RD | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r408: A=12457 | B=180-032-07 | C=27 | D=VENDOLA | E=DR | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r409: A=16569 | B=180-032-09 | C=23 | D=VENDOLA | E=DR | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r410: A=6249 | B=180-043-07 | C=120 | D=MABRY | E=WAY | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r411: A=13791 | B=180-044-02 | C=402 | D=VENDOLA | E=DR | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r412: A=16854 | B=180-045-02 | C=502 | D=VENDOLA | E=DR | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r413: A=13326 | B=180-056-08 | C=15 | D=LABREA | E=WAY | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r414: A=17408 | B=180-064-12 | C=53 | D=LABREA | E=WAY | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r415: A=13262 | B=180-065-12 | C=46 | D=LABREA | E=WAY | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r416: A=12218 | B=180-073-11 | C=809 | D=HACIENDA | E=WAY | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r417: A=17318 | B=180-102-05 | C=866 | D=ESTANCIA | E=WAY | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r418: A=16559 | B=180-133-52 | C=18 | D=VENETIA MEADOWS | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r419: A=7772 | B=180-141-09 | C=813 | D=PALMERA | E=WAY | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r420: A=12053 | B=180-145-07 | C=1625 | D=VENDOLA | E=DR | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r421: A=11319 | B=180-171-07 | C=800 | D=UPPER | E=RD | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r422: A=11306 | B=180-171-27 | C=500 | D=UPPER | E=RD | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r423: A=11319 | B=180-171-29 | C=800 | D=UPPER | E=RD | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r424: A=11730 | B=180-181-31 | C=269 | D=SAN PEDRO | E=RD | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r425: A=17053 | B=180-181-39 | C=25 | D=MEADOW | E=DR | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r426: A=13246 | B=180-184-03 | C=7 | D=OXFORD | E=DR | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r427: A=17488 | B=180-252-04 | C=90 | D=SIDNEY | E=CT | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r428: A=16220 | B=180-252-07 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r429: A=11362 | B=180-291-07 | C=27 | D=SUNNY OAKS | E=DR | F=SAN RAFAEL | G=94903 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r430: A=10463 | B=186-121-31 | C=811 | D=PT SAN PEDRO | E=RD | F=SAN RAFAEL | G=94901 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r431: A=17404 | B=186-141-03 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r432: A=16787 | B=186-153-04 | C=193 | D=OAK | E=DR | F=SAN RAFAEL | G=94901 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r433: A=12203 | B=188-100-04 | C=5855 | D=STATE ROUTE 1 | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r434: A=7243 | B=188-100-23 | C=5955 | D=STATE ROUTE 1 | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r435: A=12189 | B=188-100-35 | C=5959 | D=STATE ROUTE 1 | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r436: A=7705 | B=188-100-36 | C=5953 | D=STATE ROUTE 1 | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r437: A=16228 | B=188-140-19 | C=1015 | D=OLEMA BOLINAS | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r438: A=16228 | B=188-140-77 | C=1015 | D=OLEMA BOLINAS | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r439: A=12120 | B=188-150-64 | C=221 | D=HORSESHOE HILL | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r440: A=16326 | B=188-170-33 | C=250 | D=MESA | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r441: A=15706 | B=188-170-47 | C=20 | D=ROSE | E=LN | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r442: A=7132 | B=188-170-52 | C=270 | D=MESA | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r443: A=16326 | B=188-170-67 | C=250 | D=MESA | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r444: A=16983 | B=190-022-01 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r445: A=10077 | B=190-091-07 | C=415 | D=YUCCA | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r446: A=15702 | B=190-171-19 | C=373 | D=OCEAN | E=PKWY | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r447: A=7066 | B=190-191-26 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r448: A=17103 | B=190-241-05 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r449: A=17146 | B=190-241-06 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r450: A=7284 | B=191-011-29 | C=275 | D=KALE | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r451: A=7284 | B=191-011-38 | C=275 | D=KALE | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r452: A=7136 | B=191-031-01 | C=295 | D=GROVE | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r453: A=13790 | B=191-031-29 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r454: A=7136 | B=191-031-34 | C=295 | D=GROVE | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r455: A=16223 | B=191-032-10 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r456: A=5330 | B=191-051-19 | C=125 | D=ROSEWOOD | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r457: A=5330 | B=191-051-22 | C=125 | D=ROSEWOOD | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r458: A=17296 | B=191-151-19 | C=190 | D=MAPLE | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r459: A=7822 | B=191-241-27 | C=37 | D=OAK | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r460: A=9684 | B=191-241-28 | C=45 | D=OAK | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r461: A=9684 | B=191-241-30 | C=45 | D=OAK | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r462: A=16596 | B=191-251-14 | C=285 | D=CHERRY | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r463: A=13910 | B=191-251-20 | C=95 | D=NYMPH | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r464: A=13910 | B=191-251-23 | C=95 | D=NYMPH | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r465: A=16487 | B=191-261-21 | C=20 | D=OAK | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r466: A=9810 | B=191-261-21 | C=20 | D=OAK | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r467: A=14245 | B=191-261-25 | C=45 | D=NYMPH | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r468: A=14245 | B=191-261-28 | C=45 | D=NYMPH | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r469: A=7728 | B=192-052-33 | C=165 | D=MESA | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r470: A=5536 | B=192-082-01 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r471: A=16362 | B=192-082-34 | C=401 | D=DOGWOOD | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r472: A=7481 | B=192-092-30 | C=450 | D=CEDAR | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r473: A=13122 | B=192-102-22 | C=430 | D=ASPEN | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r474: A=12185 | B=192-132-31 | C=390 | D=CEDAR | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r475: A=12185 | B=192-132-33 | C=390 | D=CEDAR | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r476: A=6998 | B=192-151-25 | C=230 | D=FERN | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r477: A=16222 | B=192-161-11 | C=174 | D=ELM | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r478: A=16203 | B=192-161-30 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r479: A=17137 | B=193-020-25 | C=30 | D=MESA | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r480: A=16311 | B=193-074-07 | C=22 | D=BRIGHTON | E=AVE | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r481: A=5464 | B=193-081-08 | C=46 | D=WHARF | E=RD | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r482: A=11196 | B=193-081-22 | C=10 | D=CRESCENTE | E=AVE | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r483: A=15812 | B=193-143-04 | C=97 | D=BRIGHTON | E=AVE | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r484: A=7514 | B=193-162-16 | C=41 | D=OCEAN | E=AVE | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r485: A=7514 | B=193-162-26 | C=41 | D=OCEAN | E=AVE | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r486: A=13480 | B=193-172-17 | C=8 | D=OCEAN | E=AVE | F=BOLINAS | G=94924 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r487: A=13024 | B=195-102-16 | C=9 | D=JOSE PATIO | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r488: A=7541 | B=195-134-04 | C=8 | D=CALLE DEL RESACA | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r489: A=9898 | B=195-142-09 | C=340 | D=CALLE DEL MAR | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r490: A=9976 | B=195-142-24 | C=265 | D=BUENA VISTA | E=AVE | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r491: A=9898 | B=195-142-28 | C=340 | D=CALLE DEL MAR | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r492: A=16776 | B=195-162-26 | C=22 | D=CALLE DEL ONDA | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r493: A=12455 | B=195-163-15 | C=23 | D=CALLE DEL SIERRA | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r494: A=11889 | B=195-163-22 | C=22 | D=CALLE DEL PRADERO | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r495: A=12654 | B=195-163-24 | C=18 | D=CALLE DEL PRADERO | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r496: A=6844 | B=195-163-34 | C=32 | D=CALLE DEL PRADERO | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r497: A=15302 | B=195-164-01 | C=3605 | D=STATE ROUTE 1 | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r498: A=15844 | B=195-164-19 | C=19 | D=CALLE DEL PRADERO | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r499: A=6387 | B=195-193-05 | C=1 | D=BELVEDERE | E=AVE | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r500: A=6863 | B=195-193-18 | C=128 | D=CALLE DEL MAR | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r501: A=16413 | B=195-193-21 | C=55 | D=BUENA VISTA | E=AVE | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r502: A=13848 | B=195-194-03 | C=3465 | D=STATE ROUTE 1 | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r503: A=10685 | B=195-194-37 | C=6 | D=ARENAL | E=AVE | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r504: A=5472 | B=195-201-05 | C=11 | D=CALLE DEL PINOS | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r505: A=13029 | B=195-221-01 | C=43 | D=ARENAL | E=AVE | F=STINSON BEACH | G=94970 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r506: A=17300 | B=197-022-22 | C=77 | D=BOSQUE | E=AVE | F=FAIRFAX | G=94930 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r507: A=7712 | B=197-031-02 | C=850 | D=BOLINAS | E=RD | F=FAIRFAX | G=94930 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r508: A=6479 | B=197-033-15 | C=801 | D=BOLINAS | E=RD | F=FAIRFAX | G=94930 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r509: A=16233 | B=197-033-16 | C=24 | D=BUENA VISTA | E=AVE | F=FAIRFAX | G=94930 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r510: A=7026 | B=197-070-09 | C=40 | D=MEADOW | E=WAY | F=FAIRFAX | G=94930 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r511: A=17264 | B=199-181-01 | C=1801 | D=SHORELINE | E=HWY | F=SAUSALITO | G=94965 | H=Environmental Health Services | I=marinehs@marincounty.gov
+r512: A=17225 | B=199-181-01 | C=1801 | D=SHORELINE | E=HWY | F=SAUSALITO | G=94965 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r513: A=10160 | B=199-221-19 | C=50 | D=SUNSET | E=WAY | F=SAUSALITO | G=94965 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r514: A=15741 | B=199-235-63 | C=320 | D=PACIFIC | E=WAY | F=SAUSALITO | G=94965 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r515: A=16932 | B=200-200-02 | C=305 | D=BELL | E=LN | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r516: A=16933 | B=200-200-22 | C=203 | D=MARIN | E=AVE | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r517: A=11216 | B=200-200-23 | C=446 | D=TENNESSEE VALLEY | E=RD | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r518: A=17040 | B=200-262-04 | C=360 | D=CARRERA | E=DR | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r519: A=15628 | B=200-281-22 | C=310 | D=DEERTRAIL | E=LN | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r520: A=16272 | B=200-281-52 | C=414 | D=VIEWPARK | E=CT | F=MILL VALLEY | G=94941 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r521: A=16575 | B=901-030-06 | C=6 | D=MAIN DOCK | F=SAUSALITO | G=94965 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r522: A=17458 | B=901-030-21 | C=20 | D=MAIN DOCK | F=SAUSALITO | G=94965 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r523: A=16870 | B=901-080-02 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r524: A=16055 | B=980-020-06 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov
+r525: A=17210 | B=980-020-25 | C=2 | D=ISSAQUAH WEST | F=SAUSALITO | G=94965 | H=Code Enforcement | I=cda-codeenforcement@marincounty.gov

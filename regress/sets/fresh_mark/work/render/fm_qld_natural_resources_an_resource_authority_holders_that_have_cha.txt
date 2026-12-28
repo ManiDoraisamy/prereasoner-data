@@ -1,0 +1,55 @@
+FILE fm_qld_natural_resources_an_resource_authority_holders_that_have_cha.xlsx (Excel workbook) with 1 sheet(s): ["Chnage of name - updated 2024"]
+
+### Sheet "Chnage of name - updated 2024": 51 rows x 9 columns (Excel rows 1..51, columns A..I)
+(whole sheet shown; Excel row numbers)
+r1: A=Permit Number | B=Permit Type | C=ActivityID | D=Authorised Holder | E=Completion Date | F=Notes | G=LGA | H=LGA Type | I=Activity_Count
+r2: A=EPC 1807 | B=EPC | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r3: A=EPC 1807 | B=EPC | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r4: A=EPC 188 | B=EPC | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r5: A=EPC 188 | B=EPC | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r6: A=MDL 241 | B=MDL | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r7: A=MDL 241 | B=MDL | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r8: A=MDL 3032 | B=MDL | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r9: A=MDL 3032 | B=MDL | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r10: A=ML 5632 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r11: A=ML 5632 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r12: A=ML 5641 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r13: A=ML 5641 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r14: A=ML 5653 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r15: A=ML 5653 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r16: A=ML 5654 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r17: A=ML 5654 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r18: A=ML 5655 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r19: A=ML 5655 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r20: A=ML 5662 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r21: A=ML 5662 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r22: A=ML 6993 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r23: A=ML 6993 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r24: A=ML 6994 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r25: A=ML 6994 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r26: A=ML 700059 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r27: A=ML 700059 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r28: A=ML 700086 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r29: A=ML 700086 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r30: A=ML 700087 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r31: A=ML 700087 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r32: A=ML 80030 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r33: A=ML 80030 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r34: A=ML 80092 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r35: A=ML 80092 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r36: A=ML 80093 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r37: A=ML 80093 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r38: A=ML 80107 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r39: A=ML 80107 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r40: A=ML 80115 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r41: A=ML 80115 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r42: A=ML 80117 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r43: A=ML 80117 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r44: A=ML 80118 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r45: A=ML 80118 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r46: A=ML 80122 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r47: A=ML 80122 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r48: A=ML 80151 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r49: A=ML 80151 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1
+r50: A=ML 80186 | B=ML | C=512236 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512236. Changed name from Batchfire Callide Pty Ltd  to CALLIDE COAL NO. 1 ... | G=Banana | H=Shire | I=1
+r51: A=ML 80186 | B=ML | C=512237 | D=CALLIDE COAL NO. 1 PTY LTD | E=2026-11-25 | F=MMOL Reference:512237. Changed name from BATCHFIRE CALLIDE NO. 2 PTY LTD  to CALLIDE COAL ... | G=Banana | H=Shire | I=1

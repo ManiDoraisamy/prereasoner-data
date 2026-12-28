@@ -1,0 +1,66 @@
+{
+ "id": "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026",
+ "file": "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026.xlsx",
+ "questions": [
+  {
+   "question": "total repossessions across all four quarters of 2024",
+   "sheet": "Summary 3",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8209",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026.xlsx', sheet_name='Summary 3', header=None)\n\n# Identify row with years (row index 12, Excel row 13) and quarters (row index 13, Excel row 14)\nyears = df.iloc[12].ffill()\nquarters = df.iloc[13]\n\n# Find row for 'New possessions in quarter'\nrow_mask = df[2].astype(str).str.strip().str.startswith('New possessions in quarter')\npos_row = df[row_mask].index[0]\n\ncols_2024 = [c for c in range(4, len(df.columns)) if str(years[c]).split('.')[0] == '2024' and quarters[c] in ['Q1', 'Q2', 'Q3', 'Q4']]\nresult = int(df.iloc[pos_row, cols_2024].sum())",
+   "qid": "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026#1"
+  },
+  {
+   "question": "average quarterly gross mortgage lending in 2025 in millions of pounds",
+   "sheet": "Summary 1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "74037.461",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026.xlsx', sheet_name='Summary 1', header=None)\nyears = df.iloc[12].ffill()\nquarters = df.iloc[13]\n\nrow_mask = df[2].astype(str).str.strip() == 'Gross advances'\nadv_row = df[row_mask].index[0]\n\ncols_2025 = [c for c in range(4, len(df.columns)) if str(years[c]).split('.')[0] == '2025' and quarters[c] in ['Q1', 'Q2', 'Q3', 'Q4']]\nresult = round(float(df.iloc[adv_row, cols_2025].mean()), 3)",
+   "qid": "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026#2"
+  },
+  {
+   "question": "how many quarters in 2023 had negative net mortgage advances",
+   "sheet": "Summary 1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026.xlsx', sheet_name='Summary 1', header=None)\nyears = df.iloc[12].ffill()\nquarters = df.iloc[13]\n\nrow_mask = df[2].astype(str).str.strip() == 'Net advances'\nnet_row = df[row_mask].index[0]\n\ncols_2023 = [c for c in range(4, len(df.columns)) if str(years[c]).split('.')[0] == '2023' and quarters[c] in ['Q1', 'Q2', 'Q3', 'Q4']]\nvalues = df.iloc[net_row, cols_2023].astype(float)\nresult = int((values < 0).sum())",
+   "qid": "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026#3"
+  },
+  {
+   "question": "Across the four quarters of 2022, what was the mean share of gross residential mortgage lending going to first-time buyers?",
+   "sheet": "Summary 1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "22.8155",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026.xlsx', sheet_name='Summary 1', header=None)\nyears = df.iloc[12].ffill()\nquarters = df.iloc[13]\n\nrow_mask = df[2].astype(str).str.contains('First time buyers', case=False, na=False)\nftb_row = df[row_mask].index[0]\n\ncols_2022 = [c for c in range(4, len(df.columns)) if str(years[c]).split('.')[0] == '2022' and quarters[c] in ['Q1', 'Q2', 'Q3', 'Q4']]\nresult = float(df.iloc[ftb_row, cols_2022].mean())",
+   "qid": "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026#4"
+  },
+  {
+   "question": "In the third quarter of 2026, were outstanding unsecuritised residential loan balances greater than 1.6 trillion pounds?",
+   "sheet": "Summary 2",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026.xlsx', sheet_name='Summary 2', header=None)\nyears = df.iloc[12].ffill()\nquarters = df.iloc[13]\n\nrow_mask = df[2].astype(str).str.strip() == 'Unsecuritised'\nunsec_row = df[row_mask].index[0]\n\ncol_q3_2026 = [c for c in range(4, len(df.columns)) if str(years[c]).split('.')[0] == '2026' and quarters[c] == 'Q3'][0]\nval = float(df.iloc[unsec_row, col_q3_2026])\nresult = 'yes' if val > 1600000.0 else 'no'",
+   "qid": "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026#5"
+  },
+  {
+   "question": "What was the difference between the weighted average interest rate on fixed-rate loans and variable-rate loans in the third quarter of 2026?",
+   "sheet": "Summary 1",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "0.185",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026.xlsx', sheet_name='Summary 1', header=None)\nyears = df.iloc[12].ffill()\nquarters = df.iloc[13]\n\ncol_target = [c for c in range(4, len(df.columns)) if str(years[c]).split('.')[0] == '2026' and quarters[c] == 'Q3'][0]\n\nfixed_row = df[df[2].astype(str).str.strip() == 'Fixed rate loans'].index[0]\nvar_row = df[df[2].astype(str).str.strip() == 'Variable rate loans'].index[0]\n\nfixed_rate = float(df.iloc[fixed_row, col_target])\nvar_rate = float(df.iloc[var_row, col_target])\nresult = round(fixed_rate - var_rate, 3)",
+   "qid": "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026#6"
+  }
+ ]
+}

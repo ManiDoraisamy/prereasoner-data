@@ -1,0 +1,24 @@
+{
+ "file": "fm_sanantonio_311_city_services_311_service_calls.xlsx",
+ "sheets": [
+  {
+   "name": "Sheet1",
+   "rows": 21,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet2",
+   "rows": 0,
+   "cols": 0,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet3",
+   "rows": 0,
+   "cols": 0,
+   "shown_whole": true
+  }
+ ],
+ "chars": 3365
+}

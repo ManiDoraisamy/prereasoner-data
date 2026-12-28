@@ -1,0 +1,140 @@
+FILE fm_qld_resources_safety_and_upcoming_fireworks_displays.xlsx (Excel workbook) with 1 sheet(s): ["Upcoming fireworks displays 241"]
+
+### Sheet "Upcoming fireworks displays 241": 136 rows x 7 columns (Excel rows 1..136, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=Display Date | B=Times(s) | C=Suburb | D=PCode | E=Display Address | F=Event Type | G=Display Type
+r2: A=Thursday, 24 December 2026 | B=19:15:00 | C=Mooloolaba | D=4557 | E=1 Mooloolaba Esplanade | F=Public | G=Outdoor Display
+r3: A=Thursday, 24 December 2026 | B=20:00:00 | C=GOONDIWINDI | D=4390 | E=40-72 Lagoon Street | F=Public | G=Outdoor Display
+r4: A=Thursday, 24 December 2026 | B=20:00:00 | C=Inala | D=4077 | E=54 Flint Street | F=Public | G=Outdoor Display
+r5: A=Thursday, 24 December 2026 | B=20:00:00 | C=Hamilton Island | D=4803 | E=Catseye Beach | F=Public | G=Outdoor Display
+r6: A=Friday, 25 December 2026 | B=19:00:00 | C=Whitsunday Islands | D=4801 | E=Hayman Island | F=Private | G=Outdoor Display
+r7: A=Saturday, 26 December 2026 | B=19:00:00 | C=TALLAI | D=4213 | E=18 Alawara Drive | F=Private | G=Close Proximity
+r8: A=Saturday, 26 December 2026 | B=20:00:00 | C=CHARLTON | D=4350 | E=100 Wirth Road | F=Public | G=Outdoor Display
+r9: A=Sunday, 27 December 2026 | B=18:00:00 | C=CABOOLTURE | D=4510 | E=140 Beerburrum Road | F=Public | G=Outdoor Display
+r10: A=Sunday, 27 December 2026 | B=20:00:00 | C=Surfers Paradise | D=4217 | E=Cavill Avenue | F=Public | G=Outdoor Display
+r11: A=Monday, 28 December 2026 | B=18:15:00 | C=Wooloongabba | D=4102 | E=The Gabba | F=Public | G=Close Proximity
+r12: A=Thursday, 31 December 2026 | B=00:00:00 | C=CAIRNS CITY | D=4870 | E=Lot 113 Pier Point Road | F=Public | G=Outdoor Display
+r13: A=Thursday, 31 December 2026 | B=00:00:00 | C=Whitsunday Islands | D=4801 | E=Hayman Island | F=Public | G=Outdoor Display
+r14: A=Thursday, 31 December 2026 | B=00:00:00 | C=AIRLIE BEACH | D=4802 | E=11 Ocean Road | F=Public | G=Outdoor Display
+r15: A=Thursday, 31 December 2026 | B=00:00:00 | C=SANDSTONE POINT | D=4511 | E=1800 Bribie Island Road | F=Public | G=Outdoor Display
+r16: A=Thursday, 31 December 2026 | B=00:00:00 | C=COOLANGATTA | D=4225 | E=52-58 Marine Parade | F=Public | G=Outdoor Display
+r17: A=Thursday, 31 December 2026 | B=00:00:00 | C=PORT DOUGLAS | D=4877 | E=Anzac Park | F=Public | G=Outdoor Display
+r18: A=Thursday, 31 December 2026 | B=12:00:00 | C=Gununa | D=4892 | E=Kaiadilt & Marndatharrkan Streets | F=Public | G=Outdoor Display
+r19: A=Thursday, 31 December 2026 | B=16:00:00 | C=BOWEN HILLS | D=4006 | E=600 Gregory Terrace | F=Public | G=Close Proximity
+r20: A=Thursday, 31 December 2026 | B=16:19:00 | C=BONGAREE | D=4507 | E=63 Welsby Parade | F=Public | G=Outdoor Display
+r21: A=Thursday, 31 December 2026 | B=19:30:00 | C=Balinga | D=4225 | E=41 Pacific Parade | F=Public | G=Outdoor Display
+r22: A=Thursday, 31 December 2026 | B=19:30:00 | C=Carrara | D=4211 | E=3 Alabaster dr | F=Public | G=Outdoor Display
+r23: A=Thursday, 31 December 2026 | B=19:30:00 | C=THE COMMON | D=4701 | E=Fitzroy Pony Club | F=Public | G=Outdoor Display
+r24: A=Thursday, 31 December 2026 | B=19:45:00 | C=Brisbane | D=4101 | E=Southbank and City Reach + The Star Rooftop | F=Public | G=Outdoor Display
+r25: A=Thursday, 31 December 2026 | B=19:50:00 | C=COOMERA | D=4209 | E=53 Beattie Road | F=Public | G=Outdoor Display
+r26: A=Thursday, 31 December 2026 | B=20:00:00 | C=Gununa | D=4892 | E=Lardil & Kathan Kathan Streets | F=Public | G=Outdoor Display
+r27: A=Thursday, 31 December 2026 | B=20:00:00 | C=PALM BEACH | D=4221 | E=1505 Gold Coast Highway | F=Public | G=Outdoor Display
+r28: A=Thursday, 31 December 2026 | B=20:00:00 | C=THURSDAY ISLAND | D=4875 | E=Victoria Parade | F=Public | G=Outdoor Display
+r29: A=Thursday, 31 December 2026 | B=20:00:00 | C=PELICAN WATERS | D=4551 | E=7 Quayline Close | F=Public | G=Outdoor Display
+r30: A=Thursday, 31 December 2026 | B=20:00:00 | C=VICTORIA POINT | D=4165 | E=325 Colburn Avenue | F=Public | G=Outdoor Display
+r31: A=Thursday, 31 December 2026 | B=20:00:00 | C=Charters Towers | D=4820 | E=Towers Hill Lookout - Towers Hill Road | F=Public | G=Outdoor Display
+r32: A=Thursday, 31 December 2026 | B=20:00:00 | C=CARSELDINE | D=4034 | E=50 Graham Road | F=Public | G=Outdoor Display
+r33: A=Thursday, 31 December 2026 | B=20:00:00 | C=HELENSVALE | D=4212 | E=66-86 Siganto Drive | F=Private | G=Outdoor Display
+r34: A=Thursday, 31 December 2026 | B=20:00:00 | C=Surfers Paradise | D=4217 | E=Cavill Avenue | F=Public | G=Outdoor Display
+r35: A=Thursday, 31 December 2026 | B=20:00:00 | C=COOLANGATTA | D=4225 | E=52-58 Marine Parade | F=Public | G=Outdoor Display
+r36: A=Thursday, 31 December 2026 | B=20:00:00 | C=Carindale | D=4152 | E=420 Pine Mountain Rd | F=Public | G=Outdoor Display
+r37: A=Thursday, 31 December 2026 | B=20:00:00 | C=Tin Can Bay | D=4580 | E=Bream St | F=Public | G=Outdoor Display
+r38: A=Thursday, 31 December 2026 | B=20:00:00 | C=HOPE ISLAND | D=4212 | E=Manor Cir | F=Public | G=Close Proximity
+r39: A=Thursday, 31 December 2026 | B=20:00:00 | C=Amity | D=4183 | E=Claytons Rd | F=Public | G=Outdoor Display
+r40: A=Thursday, 31 December 2026 | B=20:00:00 | C=MIAMI | D=4220 | E=Thorn Park | F=Public | G=Outdoor Display
+r41: A=Thursday, 31 December 2026 | B=20:00:00 | C=GLADSTONE | D=4680 | E=CNR Bryan Jordan Drive and Christine Martin Place | F=Public | G=Outdoor Display
+r42: A=Thursday, 31 December 2026 | B=20:00:00 | C=PORT DOUGLAS | D=4877 | E=Anzac Park | F=Public | G=Outdoor Display
+r43: A=Thursday, 31 December 2026 | B=20:00:00 | C=Bundaberg | D=4670 | E=Burnett River Traffic Bridge | F=Public | G=Outdoor Display
+r44: A=Thursday, 31 December 2026 | B=20:00:00 | C=Southport | D=4215 | E=Broadwater Parklands | F=Public | G=Outdoor Display
+r45: A=Thursday, 31 December 2026 | B=20:00:00 | C=Robina | D=4226 | E=The Promenade | F=Public | G=Outdoor Display
+r46: A=Thursday, 31 December 2026 | B=20:00:00 | C=Broadbeach | D=4218 | E=Broadbeach | F=Public | G=Outdoor Display
+r47: A=Thursday, 31 December 2026 | B=20:00:00 | C=Thuringowa Central | D=4817 | E=Riverway Stadium | F=Public | G=Outdoor Display
+r48: A=Thursday, 31 December 2026 | B=20:00:00 | C=Townsville | D=4810 | E=The Strand - Strand Park | F=Public | G=Outdoor Display
+r49: A=Thursday, 31 December 2026 | B=20:15:00 | C=Toowoomba | D=4350 | E=Queens Park | F=Public | G=Outdoor Display
+r50: A=Thursday, 31 December 2026 | B=20:30:00 | C=Varsity Lakes | D=4227 | E=Lake Orr Varsity Lakes | F=Public | G=Outdoor Display
+r51: A=Thursday, 31 December 2026 | B=20:30:00 | C=Cleveland | D=4163 | E=172 Middle St, | F=Public | G=Outdoor Display
+r52: A=Thursday, 31 December 2026 | B=20:30:00 | C=CAIRNS CITY | D=4870 | E=Lot 113 Pier Point Road | F=Public | G=Outdoor Display
+r53: A=Thursday, 31 December 2026 | B=20:30:00 | C=Palm Cove | D=4879 | E=LOT 253 Williams Esplanade, | F=Public | G=Outdoor Display
+r54: A=Thursday, 31 December 2026 | B=20:30:00 | C=EDMONTON | D=4869 | E=10-20 Walker Road | F=Public | G=Outdoor Display
+r55: A=Thursday, 31 December 2026 | B=20:30:00 | C=AIRLIE BEACH | D=4802 | E=11 Ocean Road | F=Public | G=Outdoor Display
+r56: A=Thursday, 31 December 2026 | B=20:30:00 | C=Torquay | D=4655 | E=Torquay Pier | F=Public | G=Outdoor Display
+r57: A=Thursday, 31 December 2026 | B=20:30:00 | C=COOLUM BEACH | D=4573 | E=1775-1779 David Low Way | F=Public | G=Outdoor Display
+r58: A=Thursday, 31 December 2026 | B=20:30:00 | C=Mooloolaba | D=4557 | E=Alexandra Parade | F=Public | G=Outdoor Display
+r59: A=Thursday, 31 December 2026 | B=20:30:00 | C=Strathpine | D=4500 | E=125 Gympie Rd | F=Public | G=Outdoor Display
+r60: A=Thursday, 31 December 2026 | B=20:30:00 | C=Yarrabah | D=4871 | E=Gribble Point Jetty | F=Public | G=Outdoor Display
+r61: A=Thursday, 31 December 2026 | B=20:30:00 | C=Bowen | D=4805 | E=Bowen Jetty | F=Public | G=Outdoor Display
+r62: A=Thursday, 31 December 2026 | B=20:30:00 | C=MIAMI | D=4220 | E=Ed Hardy Park | F=Public | G=Close Proximity
+r63: A=Thursday, 31 December 2026 | B=20:30:00 | C=Hamilton Island | D=4803 | E=Catseye Beach | F=Public | G=Outdoor Display
+r64: A=Thursday, 31 December 2026 | B=21:00:00 | C=TWIN WATERS | D=4564 | E=270 Ocean Drive | F=Public | G=Outdoor Display
+r65: A=Thursday, 31 December 2026 | B=21:00:00 | C=WARWICK | D=4370 | E=18 Kingsford Street | F=Public | G=Outdoor Display
+r66: A=Thursday, 31 December 2026 | B=21:00:00 | C=WINTON | D=4735 | E=6 Vindex Street | F=Public | G=Outdoor Display
+r67: A=Thursday, 31 December 2026 | B=21:00:00 | C=Cleveland | D=4163 | E=GJ Walter Park | F=Public | G=Outdoor Display
+r68: A=Thursday, 31 December 2026 | B=21:00:00 | C=JACOBS WELL | D=4208 | E=Public Boat Ramp | F=Public | G=Outdoor Display
+r69: A=Thursday, 31 December 2026 | B=21:00:00 | C=Sunshine Beach | D=4567 | E=Duke St | F=Public | G=Outdoor Display
+r70: A=Thursday, 31 December 2026 | B=21:00:00 | C=GLENLYON | D=4380 | E=Glenlyon Dam Road | F=Private | G=Outdoor Display
+r71: A=Thursday, 31 December 2026 | B=21:00:00 | C=SOUTH TOOWOOMBA | D=4350 | E=254 South Street | F=Public | G=Outdoor Display
+r72: A=Thursday, 31 December 2026 | B=21:00:00 | C=DIDDILLIBAH | D=4559 | E=46 David Low Way | F=Public | G=Outdoor Display
+r73: A=Thursday, 31 December 2026 | B=21:00:00 | C=Whitsunday Islands | D=4801 | E=Hayman Island | F=Public | G=Outdoor Display
+r74: A=Thursday, 31 December 2026 | B=21:00:00 | C=NOOSAVILLE | D=4566 | E=194 Gympie Terrace | F=Public | G=Outdoor Display
+r75: A=Thursday, 31 December 2026 | B=21:00:00 | C=GYMPIE | D=4570 | E=18 Monkland Street | F=Public | G=Outdoor Display
+r76: A=Thursday, 31 December 2026 | B=21:00:00 | C=HAY POINT | D=4740 | E=1272 Hay Point Road | F=Public | G=Outdoor Display
+r77: A=Thursday, 31 December 2026 | B=21:00:00 | C=GOODNA | D=4300 | E=49 Woogaroo Street | F=Public | G=Outdoor Display
+r78: A=Thursday, 31 December 2026 | B=21:00:00 | C=GOODNA | D=4300 | E=49 Woogaroo Street | F=Public | G=Outdoor Display
+r79: A=Thursday, 31 December 2026 | B=21:00:00 | C=BONGAREE | D=4507 | E=63 Welsby Parade | F=Public | G=Outdoor Display
+r80: A=Thursday, 31 December 2026 | B=21:00:00 | C=ROSEWOOD | D=4340 | E=1 Railway Street | F=Public | G=Outdoor Display
+r81: A=Thursday, 31 December 2026 | B=21:00:00 | C=SOUTH RIPLEY | D=4306 | E=362 Providence Parade | F=Public | G=Outdoor Display
+r82: A=Thursday, 31 December 2026 | B=21:00:00 | C=IPSWICH | D=4305 | E=42 Chermside Road | F=Public | G=Outdoor Display
+r83: A=Thursday, 31 December 2026 | B=21:00:00 | C=SPRINGFIELD CENTRAL | D=4300 | E=126 Sportstar Drive | F=Public | G=Outdoor Display
+r84: A=Thursday, 31 December 2026 | B=21:00:00 | C=PARADISE POINT | D=4216 | E=27 Broadwater Precinct | F=Public | G=Outdoor Display
+r85: A=Thursday, 31 December 2026 | B=21:00:00 | C=Eight Mile Plains | D=4113 | E=24 Gaskell St | F=Public | G=Outdoor Display
+r86: A=Thursday, 31 December 2026 | B=21:00:00 | C=Labrador | D=4215 | E=Broadwater opp. Harley Park | F=Public | G=Outdoor Display
+r87: A=Thursday, 31 December 2026 | B=21:00:00 | C=CREMORNE | D=4740 | E=Pioneer River Bank | F=Public | G=Outdoor Display
+r88: A=Thursday, 31 December 2026 | B=21:00:00 | C=MAIN BEACH | D=4217 | E=Seaworld | F=Public | G=Outdoor Display
+r89: A=Thursday, 31 December 2026 | B=21:00:00 | C=Broadbeach | D=4207 | E=The Star Gold Coast | F=Public | G=Outdoor Display
+r90: A=Thursday, 31 December 2026 | B=21:00:00 | C=Townsville | D=4810 | E=The Ville Casino and Resort | F=Public | G=Outdoor Display
+r91: A=Thursday, 31 December 2026 | B=21:00:00 | C=Southport | D=4215 | E=Southport Sharks | F=Public | G=Outdoor Display
+r92: A=Thursday, 31 December 2026 | B=21:30:00 | C=Carindale | D=4152 | E=1390 Creek Road | F=Public | G=Outdoor Display
+r93: A=Thursday, 31 December 2026 | B=21:30:00 | C=PORT DOUGLAS | D=4877 | E=168-190 Port Douglas Road | F=Public | G=Outdoor Display
+r94: A=Thursday, 31 December 2026 | B=21:30:00 | C=Caloundra | D=4551 | E=Kings Beach | F=Public | G=Outdoor Display
+r95: A=Thursday, 31 December 2026 | B=22:00:00 | C=NOOSA HEADS | D=4567 | E=2 Quamby Place | F=Public | G=Outdoor Display
+r96: A=Thursday, 31 December 2026 | B=22:00:00 | C=WOODWARK | D=4802 | E=Lot 116 Pringle Road | F=Public | G=Outdoor Display
+r97: A=Thursday, 31 December 2026 | B=22:00:00 | C=BOWEN HILLS | D=4006 | E=600 Gregory Terrace | F=Public | G=Close Proximity
+r98: A=Thursday, 31 December 2026 | B=23:00:00 | C=TEWANTIN | D=4565 | E=2 Parkyn Court | F=Public | G=Outdoor Display
+r99: A=Thursday, 31 December 2026 | B=23:59:00 | C=WARWICK | D=4370 | E=18 Kingsford Street | F=Public | G=Outdoor Display
+r100: A=Thursday, 31 December 2026 | B=23:59:00 | C=Bowenville | D=4404 | E=Bowenville Moola Road | F=Public | G=Outdoor Display
+r101: A=Friday, 1 January 2027 | B=00:00:00 | C=WINTON | D=4735 | E=6 Vindex Street | F=Public | G=Outdoor Display
+r102: A=Friday, 1 January 2027 | B=00:00:00 | C=MIAMI | D=4220 | E=2137-2169 Gold Coast Highway | F=Private | G=Outdoor Display
+r103: A=Friday, 1 January 2027 | B=00:00:00 | C=THURSDAY ISLAND | D=4875 | E=Victoria Parade | F=Public | G=Outdoor Display
+r104: A=Friday, 1 January 2027 | B=00:00:00 | C=Sunshine Beach | D=4567 | E=Duke St | F=Public | G=Outdoor Display
+r105: A=Friday, 1 January 2027 | B=00:00:00 | C=SOUTH TOOWOOMBA | D=4350 | E=254 South Street | F=Public | G=Outdoor Display
+r106: A=Friday, 1 January 2027 | B=00:00:00 | C=Cleveland | D=4163 | E=172 Middle St, | F=Public | G=Outdoor Display
+r107: A=Friday, 1 January 2027 | B=00:00:00 | C=Carindale | D=4152 | E=1390 Creek Road | F=Public | G=Outdoor Display
+r108: A=Friday, 1 January 2027 | B=00:00:00 | C=VICTORIA POINT | D=4165 | E=325 Colburn Avenue | F=Public | G=Outdoor Display
+r109: A=Friday, 1 January 2027 | B=00:00:00 | C=MAIN BEACH | D=4217 | E=94 Seaworld Drive | F=Private | G=Close Proximity
+r110: A=Friday, 1 January 2027 | B=00:00:00 | C=Charters Towers | D=4820 | E=Towers Hill Lookout - Towers Hill Road | F=Public | G=Outdoor Display
+r111: A=Friday, 1 January 2027 | B=00:00:00 | C=WOODWARK | D=4802 | E=Lot 116 Pringle Road | F=Public | G=Outdoor Display
+r112: A=Friday, 1 January 2027 | B=00:00:00 | C=HAY POINT | D=4740 | E=1272 Hay Point Road | F=Public | G=Outdoor Display
+r113: A=Friday, 1 January 2027 | B=00:00:00 | C=Surfers Paradise | D=4217 | E=Cavill Avenue | F=Public | G=Outdoor Display
+r114: A=Friday, 1 January 2027 | B=00:00:00 | C=Mooloolaba | D=4557 | E=Alexandra Parade | F=Public | G=Outdoor Display
+r115: A=Friday, 1 January 2027 | B=00:00:00 | C=Brisbane | D=4101 | E=Southbank and City Reach + The Star Rooftop | F=Public | G=Outdoor Display
+r116: A=Friday, 1 January 2027 | B=00:00:00 | C=HOPE ISLAND | D=4212 | E=Manor Cir | F=Public | G=Outdoor Display
+r117: A=Friday, 1 January 2027 | B=00:00:00 | C=THE COMMON | D=4701 | E=Fitzroy Pony Club | F=Public | G=Outdoor Display
+r118: A=Friday, 1 January 2027 | B=00:00:00 | C=CREMORNE | D=4740 | E=Pioneer River Bank | F=Public | G=Outdoor Display
+r119: A=Friday, 1 January 2027 | B=00:00:00 | C=GLADSTONE | D=4680 | E=CNR Bryan Jordan Drive and Christine Martin Place | F=Public | G=Outdoor Display
+r120: A=Friday, 1 January 2027 | B=00:00:00 | C=SURAT | D=4417 | E=Waroo Sporting Complex | F=Public | G=Outdoor Display
+r121: A=Friday, 1 January 2027 | B=00:00:00 | C=Bundaberg | D=4670 | E=Burnett River Traffic Bridge | F=Public | G=Outdoor Display
+r122: A=Friday, 1 January 2027 | B=00:00:00 | C=MAIN BEACH | D=4217 | E=La Luna | F=Public | G=Outdoor Display
+r123: A=Friday, 1 January 2027 | B=00:00:00 | C=Broadbeach | D=4207 | E=The Star Gold Coast | F=Public | G=Outdoor Display
+r124: A=Friday, 1 January 2027 | B=00:00:00 | C=Broadbeach | D=4218 | E=Broadbeach | F=Public | G=Outdoor Display
+r125: A=Friday, 1 January 2027 | B=00:00:00 | C=Broadbeach | D=4218 | E=Broadbeach | F=Public | G=Outdoor Display
+r126: A=Friday, 1 January 2027 | B=00:00:00 | C=Hamilton Island | D=4803 | E=Qualia Resort | F=Public | G=Outdoor Display
+r127: A=Friday, 1 January 2027 | B=00:00:00 | C=Hamilton Island | D=4803 | E=The Marina | F=Public | G=Outdoor Display
+r128: A=Friday, 1 January 2027 | B=00:00:00 | C=Magnetic Island | D=4819 | E=The Rockwall | F=Public | G=Outdoor Display
+r129: A=Friday, 1 January 2027 | B=00:00:00 | C=Townsville | D=4810 | E=The Ville Casino and Resort | F=Public | G=Outdoor Display
+r130: A=Friday, 1 January 2027 | B=00:00:00 | C=Townsville | D=4810 | E=The Strand - Strand Park | F=Public | G=Outdoor Display
+r131: A=Friday, 1 January 2027 | B=00:00:00 | C=Toowong | D=4066 | E=The Regatta | F=Public | G=Outdoor Display
+r132: A=Friday, 1 January 2027 | B=00:00:00 | C=Southport | D=4215 | E=Southport Sharks | F=Public | G=Outdoor Display
+r133: A=Friday, 1 January 2027 | B=18:15:00 | C=Wooloongabba | D=4102 | E=The Gabba | F=Public | G=Close Proximity
+r134: A=Friday, 1 January 2027 | B=20:00:00 | C=CHARLTON | D=4350 | E=100 Wirth Road | F=Public | G=Outdoor Display
+r135: A=Friday, 1 January 2027 | B=20:45:00 | C=Woodford | D=4514 | E=Woodfordia | F=Public | G=Outdoor Display
+r136: A=Saturday, 2 January 2027 | B=20:30:00 | C=Aura Central | D=4551 | E=Whiteley Ave | F=Public | G=Outdoor Display

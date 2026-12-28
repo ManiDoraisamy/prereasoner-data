@@ -1,0 +1,66 @@
+{
+ "id": "fm_qld_resources_safety_and_rshq_contract_disclosure",
+ "file": "fm_qld_resources_safety_and_rshq_contract_disclosure.xlsx",
+ "questions": [
+  {
+   "question": "total revised value of all memorandum of understanding agreements",
+   "sheet": "Report",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "890810.35",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_rshq_contract_disclosure.xlsx', sheet_name='Report', header=None)\nheader_idx = df[df.iloc[:, 1] == 'Contract'].index[0]\ndata = df[df.iloc[:, 0] == 'LIST'].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\nmou_contracts = data[data['Contract Type'] == 'MOU']\nresult = float(pd.to_numeric(mou_contracts['Revised Value (inc)']).sum())",
+   "qid": "fm_qld_resources_safety_and_rshq_contract_disclosure#1"
+  },
+  {
+   "question": "What is the average revised value of contracts awarded to The University of Queensland?",
+   "sheet": "Report",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "117131.24",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_rshq_contract_disclosure.xlsx', sheet_name='Report', header=None)\nheader_idx = df[df.iloc[:, 1] == 'Contract'].index[0]\ndata = df[df.iloc[:, 0] == 'LIST'].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\nuq = data[data['Party'] == 'THE UNIVERSITY OF QUEENSLAND']\nresult = float(pd.to_numeric(uq['Revised Value (inc)']).mean())",
+   "qid": "fm_qld_resources_safety_and_rshq_contract_disclosure#2"
+  },
+  {
+   "question": "number of contracts with an rfq agreement type",
+   "sheet": "Report",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_rshq_contract_disclosure.xlsx', sheet_name='Report', header=None)\nheader_idx = df[df.iloc[:, 1] == 'Contract'].index[0]\ndata = df[df.iloc[:, 0] == 'LIST'].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\nresult = int((data['Contract Type'] == 'RFQ').sum())",
+   "qid": "fm_qld_resources_safety_and_rshq_contract_disclosure#3"
+  },
+  {
+   "question": "What is the total revised contract value for all agreements with Dell Australia Pty Ltd?",
+   "sheet": "Report",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "16806.19",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_rshq_contract_disclosure.xlsx', sheet_name='Report', header=None)\nheader_idx = df[df.iloc[:, 1] == 'Contract'].index[0]\ndata = df[df.iloc[:, 0] == 'LIST'].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndell = data[data['Party'] == 'DELL AUSTRALIA PTY LTD']\nresult = float(pd.to_numeric(dell['Revised Value (inc)']).sum())",
+   "qid": "fm_qld_resources_safety_and_rshq_contract_disclosure#4"
+  },
+  {
+   "question": "Which supplier was awarded contract RSHQ00018?",
+   "sheet": "Report",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "KPMG",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_rshq_contract_disclosure.xlsx', sheet_name='Report', header=None)\nheader_idx = df[df.iloc[:, 1] == 'Contract'].index[0]\ndata = df[df.iloc[:, 0] == 'LIST'].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\nmatch = data[data['Contract'] == 'RSHQ00018']\nresult = str(match['Party'].iloc[0])",
+   "qid": "fm_qld_resources_safety_and_rshq_contract_disclosure#5"
+  },
+  {
+   "question": "top 3 contract identifiers by revised value",
+   "sheet": "Report",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"RSHQ00080\", \"RSHQ00139\", \"RSHQ00096\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_rshq_contract_disclosure.xlsx', sheet_name='Report', header=None)\nheader_idx = df[df.iloc[:, 1] == 'Contract'].index[0]\ndata = df[df.iloc[:, 0] == 'LIST'].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata['Revised Value (inc)'] = pd.to_numeric(data['Revised Value (inc)'])\ntop3 = data.sort_values(by='Revised Value (inc)', ascending=False).head(3)\nresult = top3['Contract'].tolist()",
+   "qid": "fm_qld_resources_safety_and_rshq_contract_disclosure#6"
+  }
+ ]
+}

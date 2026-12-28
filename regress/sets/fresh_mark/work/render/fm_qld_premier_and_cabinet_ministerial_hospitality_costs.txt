@@ -1,0 +1,22 @@
+FILE fm_qld_premier_and_cabinet_ministerial_hospitality_costs.xlsx (Excel workbook) with 1 sheet(s): ["summary"]
+
+### Sheet "summary": 17 rows x 5 columns (Excel rows 1..17, columns A..E)
+merged cells: A2:E2
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: A=Ministerial Hospitality Costs January to March 2024
+r3: A=Office | B=Hospitality Domestic | C=Hospitality Overseas | D=Light Refreshments for Minor Meetings | E=Grand Total
+r4: A=Deputy Premier and Minister for State Development, Infrastructure, Local Government and Pl... | D=34.45 | E=34.45
+r5: A=Minister for Transport and Main Roads and Minister for Digital Services | D=14.5 | E=14.5
+r6: A=Attorney-General and Minister for Justice and Minister for the Prevention of Domestic and ... | D=26.07 | E=26.07
+r7: A=Minister for Police and Corrective Services and Minister for Fire and Emergency Services | B=136.36 | E=136.36
+r8: A=Minister for Resources | D=36 | E=36
+r9: A=Minister for Environment and the Great Barrier Reef and Minister for Science and Innovatio... | B=2381.67 | E=2381.67
+r10: A=Minister for Health, Mental Health and Ambulance Services and Minister for Women | D=34.69 | E=34.69
+r11: A=Assistant Minister for Tourism Industry Development | C=54.48 | E=54.48
+r12: (blank)
+r13: (blank)
+r14: (blank)
+r15: A=Grand Total | B=2518.03 | C=54.48 | D=145.71 | E=2718.22
+r16: (blank)
+r17: A=Note:  Expenses processed during this period may have been incurred before the Ministerial...

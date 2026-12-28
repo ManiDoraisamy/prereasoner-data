@@ -1,0 +1,66 @@
+{
+ "id": "fm_www_occ_gov_enforcement_actions_search",
+ "file": "fm_www_occ_gov_enforcement_actions_search.csv",
+ "questions": [
+  {
+   "question": "total penalties assessed against zions first national bank",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8004000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_enforcement_actions_search.csv')\nbank_df = df[df['Institution'] == 'Zions First National Bank']\nresult = int(pd.to_numeric(bank_df['Amount'], errors='coerce').sum())",
+   "qid": "fm_www_occ_gov_enforcement_actions_search#1"
+  },
+  {
+   "question": "average civil money penalty for zions first national bank",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4002000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_enforcement_actions_search.csv')\ncmp_df = df[(df['Institution'] == 'Zions First National Bank') & (df['TypeCode'] == 'CMP')]\nresult = int(pd.to_numeric(cmp_df['Amount'], errors='coerce').mean())",
+   "qid": "fm_www_occ_gov_enforcement_actions_search#2"
+  },
+  {
+   "question": "How many total civil money penalty enforcement actions are recorded in the database?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1900",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_enforcement_actions_search.csv')\nresult = int((df['TypeCode'] == 'CMP').sum())",
+   "qid": "fm_www_occ_gov_enforcement_actions_search#3"
+  },
+  {
+   "question": "Across all enforcement actions on record for 1st National Bank of Texas, what is the average penalty amount assessed?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "10000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_enforcement_actions_search.csv')\ntx_bank = df[df['Institution'] == '1st National Bank of Texas']\nresult = int(pd.to_numeric(tx_bank['Amount'], errors='coerce').mean())",
+   "qid": "fm_www_occ_gov_enforcement_actions_search#4"
+  },
+  {
+   "question": "date with the most enforcement action starts",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "1992-01-17",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_enforcement_actions_search.csv')\ntop_date = df['StartDate'].value_counts().index[0]\nresult = pd.to_datetime(top_date).strftime('%Y-%m-%d')",
+   "qid": "fm_www_occ_gov_enforcement_actions_search#5"
+  },
+  {
+   "question": "Which city and state accounts for the greatest number of enforcement actions in the registry?",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Sioux Falls, SD",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_enforcement_actions_search.csv')\nresult = df['Location'].value_counts().index[0]",
+   "qid": "fm_www_occ_gov_enforcement_actions_search#6"
+  }
+ ]
+}

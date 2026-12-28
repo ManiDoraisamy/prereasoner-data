@@ -1,0 +1,13 @@
+{
+ "file": "fm_data_va_gov_veterans_who_used_va_health_care.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 312,
+   "cols": 5,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 20261
+}

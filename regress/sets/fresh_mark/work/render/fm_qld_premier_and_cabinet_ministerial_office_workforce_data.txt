@@ -1,0 +1,28 @@
+FILE fm_qld_premier_and_cabinet_ministerial_office_workforce_data.xlsx (Excel workbook) with 1 sheet(s): ["Sheet1"]
+
+### Sheet "Sheet1": 23 rows x 2 columns (Excel rows 1..23, columns A..B)
+merged cells: A25:B25, A2:B2
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: A=Ministerial Office Establishment\n as at 30 September 2026
+r3: A=Office | B=Positions
+r4: A=Premier and Minister for Veterans | B=37
+r5: A=Deputy Premier, Minister for State Development, Infrastructure and Planning and Minister f... | B=18
+r6: A=Treasurer, Minister for Energy and Minister for Home Ownership | B=18
+r7: A=Minister for Finance, Trade, Employment and Training | B=16
+r8: A=Minister for Natural Resources and Mines, Minister for Manufacturing and Minister for Regi... | B=15
+r9: A=Minister for Health and Ambulance Services | B=15
+r10: A=Attorney-General and Minister for Justice and Minister for Integrity | B=15
+r11: A=Minister for Education and the Arts | B=15
+r12: A=Minister for Police and Emergency Services | B=14
+r13: A=Minister for Youth Justice and Victim Support and Minister for Corrective Services | B=11
+r14: A=Minister for Transport and Main Roads | B=11
+r15: A=Minister for Local Government and Water and Minister for Fire, Disaster Recovery and Volun... | B=11
+r16: A=Minister for Housing and Public Works and Minister for Youth | B=10
+r17: A=Minister for Primary Industries | B=10
+r18: A=Minister for Women and Women’s Economic Security, Minister for Aboriginal and Torres Strai... | B=10
+r19: A=Minister for the Environment and Tourism and Minister for Science and Innovation | B=10
+r20: A=Minister for Families, Seniors and Disability Services and Minister for Child Safety and t... | B=10
+r21: A=Minister for Sport and Racing and Minister for the Olympic and Paralympic Games | B=9
+r22: A=Minister for Customer Services and Open Data and Minister for Small and Family Business | B=9
+r23: A=TOTAL | B=264

@@ -1,0 +1,93 @@
+FILE fm_www_occ_gov_enforcement_actions_search.csv (CSV). pandas.read_csv gives 6060 data rows x 14 columns.
+Columns and pandas dtypes: Institution (str); CharterNumber (float64); Company (str); Individual (str); Location (str); TypeCode (str); Type (str); Amount (str); StartDate (str); StartDocuments (str); TerminationDate (str); TerminationDocuments (str); DocketNumber (str); SubjectMatters (str)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Institution | B=CharterNumber | C=Company | D=Individual | E=Location | F=TypeCode | G=Type | H=Amount | I=StartDate | J=StartDocuments | K=TerminationDate | L=TerminationDocuments | M=DocketNumber | N=SubjectMatters
+r2: C=DocX, LLC | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=4/13/2011 | J=2011-053 | K=1/12/2018 | L=2018-005 | M=AA-EC-11-46
+r3: C=Jack Henry & Associates | F=FA | G=Formal Agreement | H=0 | I=12/9/2013 | J=2013-181 | K=3/29/2016 | L=2016-042
+r4: C=Lender Processing Services, Inc. | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=4/13/2011 | J=2011-053 | K=1/12/2018 | L=2018-005 | M=AA-EC-11-46
+r5: C=LPS Default Solutions, Inc. | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=4/13/2011 | J=2011-053 | K=1/12/2018 | L=2018-005 | M=AA-EC-11-46
+r6: C=MERSCORP, Inc. | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=4/13/2011 | J=2011-044 | K=1/12/2018 | L=2018-007 | M=AA-EC-11-20
+r7: C=Mortgage Electronic Registration Systems, Inc. | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=4/13/2011 | J=2011-044 | K=1/12/2018 | L=2018-007 | M=AA-EC-11-20
+r8: C=ServiceLink Holdings, LLC | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=1/24/2017 | J=2017-004 | M=AA-EC-2017-004
+r9: C=ServiceLinkHoldings, LLC | F=CMP | G=Civil Money Penalty (CMP) | H=65000000 | I=1/24/2017 | J=2017-004 | M=AA-EC-2017-004
+r10: A=1st Century Bank, National Association | B=24442 | E=Los Angeles, CA | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=9/11/2013 | J=2013-144 | K=2/23/2015 | L=2015-020 | M=AA-WE-13-58 | N=BSA Independent Testing/Audit; BSA Internal Controls; BSA Officer; BSA Risk Assessment; BS...
+r11: A=1st National Bank | B=8709 | E=Lebanon, OH | F=FA | G=Formal Agreement | H=0 | I=7/25/2024 | J=AA-CE-2024-27 | K=2/23/2026 | L=AA-CE-2026-1 | M=AA-CE-2024-27 | N=Board / Management Oversight; Capital; Earnings; Liquidity; Sensitivity to Market Risk; St...
+r12: A=1st National Bank | B=8709 | E=Lebanon, OH | F=CMP | G=Civil Money Penalty (CMP) | H=1000 | I=8/18/2009 | J=2009-195 | M=AA-EC-09-51
+r13: A=1st National Bank of South Florida | B=13641 | E=Homestead, FL | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=6/29/2010 | J=2010-151 | K=11/8/2013 | L=2013-213
+r14: A=1st National Bank of Texas | B=20482 | E=Webster, TX | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=12/24/1990 | J=147 | K=7/23/1992
+r15: A=1st National Bank of Texas | B=20482 | D=McBee, Jim D. | E=Webster, TX | F=CMP | G=Civil Money Penalty (CMP) | H=20000 | I=12/22/1993 | J=93-312
+r16: A=42 North Private Bank | B=713964 | E=Canton, MA | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=1/30/2025 | J=AA-ENF-2024-110 | M=AA-ENF-2024-110 | N=Board / Management Oversight; Capital; Earnings; Liquidity; Noncompliance with Enforcement...
+r17: A=A J Smith Federal Savings Bank | B=700358 | E=Midlothian, IL | F=FA | G=Formal Agreement | H=0 | I=3/8/2012 | J=2012-166 | K=9/19/2013 | L=2013-151 | N=Allowance for Losses (ALLL / ACL); Asset Quality; Board / Management Oversight; Credit/Col...
+r18: A=AB & T National Bank | B=24515 | E=Dothan, AL | F=FA | G=Formal Agreement | H=0 | I=7/27/2006 | J=2006-87 | K=3/31/2009
+r19: A=Abacus Federal Savings Bank | B=708059 | E=New York, NY | F=FA | G=Formal Agreement | H=0 | I=4/28/2014 | J=2014-077 | K=2/16/2017 | L=2017-024 | N=Board / Management Oversight; Earnings; Strategic Planning
+r20: A=Abacus Federal Savings Bank | B=708059 | E=New York, NY | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=2/16/2011 | J=NE 11-08 | K=4/28/2014 | L=2014-081 | M=AA-NE-2014-54
+r21: A=Abacus Federal Savings Bank | B=708059 | D=Zhao, Yi Yi | E=New York, NY | F=Suspension | G=Suspension Order for Criminal Conduct | H=0 | I=6/8/2012 | J=2012-141 | K=1/8/2016 | L=2016-034 | M=AA-EC-12-67 | N=Inaccurate / Incomplete / False Books and Records; Insider Issues; Lending Issues; Violati...
+r22: A=Acacia Federal Savings Bank | B=708070 | E=Falls Church, VA | F=FA | G=Formal Agreement | H=0 | I=12/19/2012 | J=2012-274 | K=10/31/2013 | M=AA-NEDO-2013-2 | N=Affiliate Transactions (incl. Reg W); Allowance for Losses (ALLL / ACL); Appraisals; Asset...
+r23: A=Academy Bank, National Association | B=15592 | E=Colorado Springs, CO | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=5/11/2010 | J=2010-095 | K=1/22/2015 | L=2015-011 | M=AA-EC-10-45
+r24: A=Addison National Bank | B=20065 | E=Addison, TX | F=FA | G=Formal Agreement | H=0 | I=8/27/1992 | J=680 | K=4/15/1993 | L=93-106
+r25: A=Admirals Bank | B=713964 | E=Boston, MA | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=3/30/2017 | J=2017-027 | K=1/30/2025 | L=AA-ENF-2024-108 | M=OCC-AA-EC-2016-93 | N=Affiliate Transactions (incl. Reg W); Asset Quality; Audit; Board / Management Oversight; ...
+r26: A=Advance Bank | B=706824 | E=Baltimore, MD | F=FA | G=Formal Agreement | H=0 | I=2/21/2013 | J=2013-032 | K=3/31/2014 | N=Asset Quality; Audit; Board / Management Oversight; Capital; Concentration Risk Management...
+r27: A=Advanta National Bank | B=15033 | E=Wilmington, DE | F=FA | G=Formal Agreement | H=0 | I=2/28/2001 | J=2001-128 | K=5/3/2007
+r28: A=Advanta National Bank | B=15033 | E=Wilmington, DE | F=FA | G=Formal Agreement | H=0 | I=7/28/2000 | J=2000-76 | K=5/11/2001 | L=2001-37
+r29: A=Advanta National Bank | B=15033 | E=Wilmington, DE | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=5/31/2000 | J=2000-48 | K=5/3/2007 | M=AA-EC-2000-31
+r30: A=Aig Federal Savings Bank | B=714939 | E=Wilmington, DE | F=FA | G=Formal Agreement | H=0 | I=6/7/2007 | J=SA | K=4/25/2012 | L=2012-173
+r31: A=Aiken County National Bank | B=21561 | E=Aiken, SC | F=FA | G=Formal Agreement | H=0 | I=4/29/1992 | J=521 | K=8/31/1995 | L=95-46
+r32: A=Alabama Trust Bank, National Association | B=23896 | E=Sylacauga, AL | F=PCAD | G=Prompt Corrective Action (PCA) Directive | H=0 | I=4/12/2012 | J=2012-103 | K=5/18/2012 | M=AA-EC-12-44 | N=Capital; Prompt Corrective Action
+r33: A=Alabama Trust Bank, National Association | B=23896 | E=Sylacauga, AL | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=12/17/2010 | J=2010-240 | K=5/18/2012 | M=AA-EC-10-110
+r34: A=Alabama Trust Bank, National Association | B=23896 | E=Sylacauga, AL | F=FA | G=Formal Agreement | H=0 | I=6/5/2009 | J=2009-081 | K=12/17/2010 | L=2010-240
+r35: A=Alabama Trust Bank, National Association | B=23896 | D=Dickson, Harold A. | E=Sylacauga, AL | F=Prohibition | G=Prohibition/Removal Orders | H=0 | I=12/16/2010 | J=2010-246 | M=AA-EC-10-113
+... sampled rows:
+r1186: A=Cornerstone Bank And Trust, N.A. | B=14347 | E=Carrollton, IL | F=FA | G=Formal Agreement | H=0 | I=10/2/2001 | J=2001-87 | K=4/8/2004 | L=2004-40
+r1462: A=First American Bank, National Association | B=2038 | E=Washington, DC | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=4/18/1991 | J=218 | K=6/23/1993
+r1466: A=First American Capital Bank, N.A. | B=17118 | D=George, Ernest L. | E=Laguna Beach, CA | F=Prohibition | G=Prohibition/Removal Orders | H=0 | I=5/27/1994 | J=94-113 | M=AA-EC-93-146
+r1510: A=First Charter Bank N.A. | B=17731 | E=Beverly Hills, CA | F=PCAD | G=Prompt Corrective Action (PCA) Directive | H=0 | I=7/15/1993 | J=93-221 | K=6/3/1994 | L=94-116
+r1861: A=First National Bank In Garretson | B=12488 | E=Garretson, SD | F=FA | G=Formal Agreement | H=0 | I=5/6/1992 | J=522 | K=4/4/1995 | L=95-22
+r1909: A=First National Bank in Pawhuska | B=8313 | E=Pawhuska, OK | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=10/22/2009 | J=2009-168 | K=11/30/2012 | L=2012-283
+r2486: A=First-Taylor National Bank | B=3027 | D=Parker, Dr. Carlos Dale | E=Taylor, TX | F=Prohibition | G=Prohibition/Removal Orders | H=0 | I=6/25/1993 | J=93-220
+r2650: A=GN Bank | B=703395 | D=Brown, Jacqueline | E=Chicago, IL | F=Notice | G=Notice of Charges | H=0 | I=7/21/2021 | J=N21-003 | K=2/1/2022 | L=2022-007 | M=AA-EC-2021-04 | N=Breach of Fiduciary Duty; BSA Violation Cited; BSA/AML; Fraud/Forgery; Inaccurate / Incomp...
+r2716: A=Guardian Bank, N.A. | B=15966 | D=Bernstein, Louis B. | E=Hempstead, NY | F=Prohibition | G=Prohibition/Removal Orders | H=0 | I=5/8/1990 | J=67 | M=AA-EC-89-70
+r2722: A=Hamilton Bank, National Association | B=17675 | D=Arbulu, Antonio | E=Miami, FL | F=CMP | G=Civil Money Penalty (CMP) | H=10000 | I=5/15/2003 | J=2003-60 | M=AA-EC-02-25
+r2918: A=Independence Federal Savings Bank | B=707173 | E=Washington, DC | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=8/27/2012 | J=2012-214 | K=12/4/2013 | L=2013-192 | M=AA-EC-12-107 | N=Allowance for Losses (ALLL / ACL); Appraisals; Asset Quality; Board / Management Oversight...
+r3092: A=JPMorgan Chase Bank, National Association | B=8 | D=Smith, Gregg | E=Columbus, OH | F=Suspension | G=Suspension Order for Criminal Conduct | H=0 | I=11/7/2019 | J=N19-009 | M=AA-EC-2019-77 | N=Fraud/Forgery; Insider Issues; Trading & Securities; Trading Issues; Violation Cited (Crim...
+r3318: A=McAllen National Bank | B=18068 | E=McAllen, TX | F=FA | G=Formal Agreement | H=0 | I=6/20/1997 | J=97-57 | K=4/13/1998 | L=98-26
+r3333: A=Mellon Bank, N.A. | B=6301 | D=Luck, Jeffrey | E=Pittsburgh, PA | F=Prohibition | G=Prohibition/Removal Orders | H=0 | I=3/22/1999 | J=99-23
+r3704: A=Northfield Bank | B=718063 | D=Nicholson, Isaiah | E=Staten Island, NY | F=Prohibition | G=Prohibition/Removal Orders | H=0 | I=12/11/2024 | J=AA-NE-2024-74 | M=AA-NE-2024-74 | N=Fraud/Forgery; Insider Issues; Theft / Misappropriation of Funds; Violation Cited (Crimina...
+r3896: A=Pickens S & LA, Fa | B=706359 | E=Pickens, SC | F=FA | G=Formal Agreement | H=0 | I=5/7/2012 | J=2012-140 | K=7/3/2014 | L=2014-107 | N=Allowance for Losses (ALLL / ACL); Asset Quality; Audit; Board / Management Oversight; Cap...
+r4390: A=Summit National Bank | B=18668 | D=Nejaime, Norman | E=Torrington, CT | F=CMP | G=Civil Money Penalty (CMP) | H=3240 | I=12/15/1995 | J=95-87 | M=AA-EC-94-31 & 32
+r4404: A=Sunbank, National Association | B=24773 | E=Phoenix, AZ | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=5/11/2010 | J=2010-091 | K=1/22/2015 | L=2015-008 | M=AA-EC-10-47
+r4503: A=Terrabank, National Association | B=20157 | E=Miami, FL | F=FA | G=Formal Agreement | H=0 | I=5/7/1991 | J=271 | K=9/18/1997 | L=97-73
+r4620: A=The Columbian National Bank And Trust Company | B=17800 | E=Topeka, KS | F=FA | G=Formal Agreement | H=0 | I=11/25/1991 | J=428 | K=5/27/1994 | L=94-135
+r4675: A=The Federal Savings Bank | B=716195 | E=Chicago, IL | F=CMP | G=Civil Money Penalty (CMP) | H=193105.5 | I=1/8/2021 | J=2021-004 | N=Consumer Law; Flood Insurance
+r4897: A=The First National Bank of Jeffersonville | B=10456 | E=Jeffersonville, NY | F=FA | G=Formal Agreement | H=0 | I=11/28/2006 | J=2006-164 | K=12/9/2008 | L=2008-171
+r5316: A=The National Union Bank of Kinderhook | B=929 | D=Kline, Daniel R. | E=Kinderhook, NY | F=CMP | G=Civil Money Penalty (CMP) | H=2500 | I=3/28/2005 | J=2005-30 | M=AA-EC-04-56
+r5452: A=Trustmark National Bank | B=10523 | D=Walker, William O. | E=Jackson, MS | F=Prohibition | G=Prohibition/Removal Orders | H=0 | I=11/10/2011 | J=2011-203 | M=AA-EC-11-80
+r5770: A=Wawel Bank | B=708063 | D=Wlodarczyk, Jerry F. | E=Wallington, NJ | F=CMP | G=Civil Money Penalty (CMP) | H=3000 | I=1/30/2012 | J=2012-005 | M=AA-NE-11-108 | N=Lending Issues; Loans to Insiders (incl. Reg O); Overdrafts
+r5916: A=Wells Fargo Bank, National Association | B=1 | D=Stumpf, John | E=Sioux Falls, SD | F=Prohibition | G=Prohibition/Removal Orders | H=0 | I=1/22/2020 | J=2020-004 | M=AA-EC-2019-83 | N=Breach of Fiduciary Duty; Enterprise Governance / Internal Controls / General Risk Managem...
+r5968: A=Western National Bank | B=22906 | D=Bunten, Stephen D. | E=Lenexa, KS | F=CMP | G=Civil Money Penalty (CMP) | H=5000 | I=2/28/2005 | J=2005-21
+r5994: A=Whitaker Bank, National Association | B=22246 | D=Whitaker, Jack | E=Lexington, KY | F=REST | G=C&D or PC&D Requiring Restitution | H=See Order | I=4/1/2003 | J=2003-118
+r6005: A=Whitney National Bank | B=14977 | C=Chicago Title Insurance Company | E=New Orleans, LA | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=2/24/2005 | J=2005-12 | K=5/10/2011 | L=2011-093 | M=AA-EC-2004-84
+r6015: A=Wilmington Savings Fund Society, Federal Savings Bank | B=707938 | D=Kennedy, David | E=Wilmington, DE | F=1829 | G=1829 Prohibition Notification | H=0 | I=10/28/2025 | J=2025-12 | N=Violation Cited (Criminal Statute)
+... last rows:
+r6054: A=Zapata National Bank | B=14955 | D=Lauder, W.B. | E=Zapata, TX | F=CMP | G=Civil Money Penalty (CMP) | H=5000 | I=1/27/1993 | J=93-50
+r6055: A=Zapata National Bank | B=14955 | D=Ramirez, Jose M. | E=Zapata, TX | F=CMP | G=Civil Money Penalty (CMP) | H=1000 | I=1/27/1993 | J=93-47
+r6056: A=Zapata National Bank | B=14955 | D=Trevino, Anselmo | E=Zapata, TX | F=CMP | G=Civil Money Penalty (CMP) | H=1000 | I=1/27/1993 | J=93-48
+r6057: A=Zions Bancorporation, National Association | B=4341 | D=Vazquez, Valeria | E=Salt Lake City, UT | F=Prohibition | G=Prohibition/Removal Orders | H=0 | I=7/1/2024 | J=AA-WE-2024-23 | M=AA-WE-2024-23 | N=Insider Issues; Theft / Misappropriation of Funds
+r6058: A=Zions First National Bank | B=4341 | D=Tullis, R. Matthew | E=Salt Lake City, UT | F=Prohibition | G=Prohibition/Removal Orders | H=0 | I=2/21/2002 | J=2002-14 | M=AA-EC-01-14
+r6059: A=Zions First National Bank | B=4341 | D=Tullis, R. Matthew | E=Salt Lake City, UT | F=CMP | G=Civil Money Penalty (CMP) | H=4000 | I=2/21/2002 | J=2002-14
+r6060: A=Zions First National Bank | B=4341 | E=Salt Lake City, UT | F=CMP | G=Civil Money Penalty (CMP) | H=8000000 | I=2/10/2011 | J=2011-009
+r6061: A=Zions First National Bank | B=4341 | D=Cartright, Penelope Joy | E=Salt Lake City, UT | F=C&D | G=Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D) | H=0 | I=7/31/2003 | J=2003-146
+... column profiles (data rows below Excel row 1):
+  A [Institution]: {"non_empty": 6050, "distinct": 2134, "top_values": {"First National Bank": 130, "Wells Fargo Bank, National Association": 130, "JPMorgan Chase Bank, National Association": 102, "Bank of America, National Association": 88, "U.S. Bank National Association": 48, "PNC Bank, National Association": 40}}
+  B [CharterNumber]: {"non_empty": 6050, "numeric": 6050, "min": "1", "max": "718109", "sum": "434442830", "distinct": 1907, "top_values": {"1": 148, "13044": 122, "8": 115, "24": 41, "1316": 39, "1461": 38}}
+  C [Company]: {"non_empty": 61, "distinct": 46, "top_values": {"Chicago Title Insurance Company": 6, "ABN AMRO Mortgage Group, Inc.": 2, "Ace Cash Express, Inc.": 2, "Financial Management Consulting Group, LLC": 2, "First Franklin Financial Corporation (a subsidiary)": 2, "First Horizon Home Loan Corporation": 2}}
+  D [Individual]: {"non_empty": 3353, "distinct": 2432, "top_values": {"Brannan, David": 9, "Brannan, Ira Lee": 9, "Brannan, Stephen": 6, "Cook, Mark": 6, "Gunville, Robert": 6, "Lamb, R. Patrick": 6}}
+  E [Location]: {"non_empty": 6049, "distinct": 1395, "top_values": {"Sioux Falls, SD": 176, "Charlotte, NC": 137, "San Francisco, CA": 129, "Columbus, OH": 117, "Miami, FL": 114, "New York, NY": 114}}
+  F [TypeCode]: {"non_empty": 6060, "distinct": 13, "value_counts": {"CMP": 1900, "FA": 1282, "C&D": 1207, "Prohibition": 1106, "REST": 278, "1829": 93, "Notice": 63, "PCAD": 48, "SEC": 48, "CD": 12, "GLBA": 12, "Suspension": 8, "SASO": 3}}
+  G [Type]: {"non_empty": 6060, "distinct": 13, "value_counts": {"Civil Money Penalty (CMP)": 1900, "Formal Agreement": 1282, "Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D)": 1207, "Prohibition/Removal Orders": 1106, "C&D or PC&D Requiring Restitution": 278, "1829 Prohibition Notification": 93, "Notice of Charges": 63, "Prompt Corrective Action (PCA) Directive": 48, "Securities Enforcement Action": 48, "Capital Directive": 12, "GLBA Agreement": 12, "Suspension Order for Criminal Conduct": 8, "Safety and Soundness Order (issued under 12 CFR 30)": 3}}
+  H [Amount]: {"non_empty": 6060, "distinct": 349, "top_values": {"0": 3902, "5000": 240, "10000": 158, "1000": 151, "2000": 124, "3000": 97}}
+  I [StartDate]: {"non_empty": 6060, "distinct": 3043, "top_values": {"1/17/1992": 45, "12/3/1991": 42, "1/27/1993": 27, "2/28/2013": 22, "4/8/1992": 18, "4/13/2011": 16}}
+  J [StartDocuments]: {"non_empty": 6057, "distinct": 4940, "top_values": {"SA": 27, "56": 10, "122": 8, "132": 8, "25": 8, "403": 8}}
+  K [TerminationDate]: {"non_empty": 2344, "distinct": 1746, "top_values": {"2/8/2016": 7, "7/31/1992": 7, "1/4/2016": 6, "10/30/2009": 6, "6/16/2015": 6, "1/12/2018": 5}}
+  L [TerminationDocuments]: {"non_empty": 1737, "distinct": 1608, "top_values": {"633": 5, "2007-092": 4, "2016-006": 4, "2003-125": 3, "2005-126": 3, "2005-62": 3}}
+  M [DocketNumber]: {"non_empty": 3218, "distinct": 2334, "top_values": {"AA-SCP-92-04": 62, "AA-EC-90-73-75": 14, "AA-EC-91-203": 12, "AA-EC-86-15": 9, "AA-EC-91-179": 9, "AA-EC-94-31 & 32": 9}}
+  N [SubjectMatters]: {"non_empty": 1486, "distinct": 465, "top_values": {"Violation Cited (Criminal Statute)": 93, "Insider Issues; Theft / Misappropriation of Funds": 74, "Consumer Law; Flood Insurance": 58, "BSA Independent Testing/Audit; BSA Internal Controls; BSA Officer; BSA Program Violation /...": 30, "Inaccurate / Incomplete / False Books and Records; Insider Issues; Theft / Misappropriatio...": 26, "Consumer Law; Foreclosures; Lending Issues": 24}}

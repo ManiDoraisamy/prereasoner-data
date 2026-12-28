@@ -1,0 +1,13 @@
+{
+ "file": "fm_data_bts_gov_commercial_aviation_departures.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 2441,
+   "cols": 7,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 11353
+}

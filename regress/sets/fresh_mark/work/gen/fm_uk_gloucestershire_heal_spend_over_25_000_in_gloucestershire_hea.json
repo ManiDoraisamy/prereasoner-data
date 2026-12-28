@@ -1,0 +1,66 @@
+{
+ "id": "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea",
+ "file": "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea.xlsx",
+ "questions": [
+  {
+   "question": "What is the total expenditure across all payments made to Gloucestershire County Council?",
+   "sheet": "List_Frame",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "348476.75",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea.xlsx', sheet_name='List_Frame')\nfiltered = df[df['Supplier'] == 'Gloucestershire County Council']\nresult = float(filtered['Amount in sterling \u00a3s (Incl VAT)'].sum())",
+   "qid": "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea#1"
+  },
+  {
+   "question": "How many individual transactions had an amount of \u00a3100,000 or greater?",
+   "sheet": "List_Frame",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea.xlsx', sheet_name='List_Frame')\nresult = int((df['Amount in sterling \u00a3s (Incl VAT)'] >= 100000).sum())",
+   "qid": "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea#2"
+  },
+  {
+   "question": "average cost of transactions categorised as STAFFFlow",
+   "sheet": "List_Frame",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "55603.50333333333",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea.xlsx', sheet_name='List_Frame')\nstaffflow = df[df['Expense type'] == 'STAFFFlow']\nresult = float(staffflow['Amount in sterling \u00a3s (Incl VAT)'].mean())",
+   "qid": "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea#3"
+  },
+  {
+   "question": "What is the mean transaction value for records falling under the Capital Project Control area?",
+   "sheet": "List_Frame",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "51068.96",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea.xlsx', sheet_name='List_Frame')\ncap_proj = df[df['Expense area'] == 'Capital Project Control']\nresult = float(cap_proj['Amount in sterling \u00a3s (Incl VAT)'].mean())",
+   "qid": "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea#4"
+  },
+  {
+   "question": "Which supplier received the highest single payment?",
+   "sheet": "List_Frame",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "FAIRVIEW HEALTH LTD",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea.xlsx', sheet_name='List_Frame')\ntop_row = df.loc[df['Amount in sterling \u00a3s (Incl VAT)'].idxmax()]\nresult = str(top_row['Supplier'])",
+   "qid": "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea#5"
+  },
+  {
+   "question": "top 3 suppliers by total spend",
+   "sheet": "List_Frame",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Gloucestershire County Council\", \"90205 Glos Hospitals NHS Foundation Trust\", \"FAIRVIEW HEALTH LTD\"]",
+   "program": "import pandas as pd\nimport json\n\ndf = pd.read_excel('fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea.xlsx', sheet_name='List_Frame')\ntotals = df.groupby('Supplier')['Amount in sterling \u00a3s (Incl VAT)'].sum().sort_values(ascending=False)\nresult = totals.head(3).index.tolist()",
+   "qid": "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea#6"
+  }
+ ]
+}

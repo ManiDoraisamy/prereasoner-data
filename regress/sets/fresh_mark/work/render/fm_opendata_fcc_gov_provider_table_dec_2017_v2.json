@@ -1,0 +1,13 @@
+{
+ "file": "fm_opendata_fcc_gov_provider_table_dec_2017_v2.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 6630,
+   "cols": 19,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 15811
+}

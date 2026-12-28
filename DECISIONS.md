@@ -5,6 +5,37 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The mark is read on a sample no rule was written from, which is held to no reference (2026-12-28)
+
+The mark formula is fitted on dev's answers, and the rules are written from dev's questions. What the mark is worth off
+dev could be read only on the keep gate's never-read sets, on which nothing may be fitted or chosen. The owner bought a
+round of answers for it (2026-12-27, "Buy it"): `regress/sets/fresh_mark`, 246 questions on 46 public workbooks of
+publishers no earlier set draws on.
+
+**Decision.**
+
+- **The sample is a set of its own, walled.** Its questions, its pipeline's files and a run's per-question records are
+  read by programs and never opened. It is not part of fresh dev, which is read for development, and not one of the
+  keep gate's sets, which stay untouched by any fit.
+- **The dev replay answers it only when it is named, and holds it to no reference**
+  (`regress/run_dev_decisions.py` `WALLED`). A set held to a reference owes an explanation for every answer that moves,
+  and the explanation is in the question. Its run prints counts alone and refuses `--keep`, `--ids`, `--stages` and
+  `--served`. Its records keep each decision with its facts, as a dev set's do, so a fit can read them.
+- **The fit stays on the four dev references.** The formula's facts fitted on dev's decisions and the sample's served
+  10 answers wrong with no warning on the sample where the formula in place serves 11, of 213, and warned of 8 right
+  ones against 9; other fold splits of the same fit give 9 to 11. That is no gain a gate could show, so nothing was
+  promoted and no look at the never-read sets was spent (`spider/results/RESULTS.md`, this date). A build that fits the
+  sample in adds it to `training/marks/fit.py` in the change that promotes that formula.
+
+**Rejected.** Adding the questions to fresh dev: rules would be written from them, and the next sample would have to be
+bought again. Keeping a reference for the sample beside the seven: every engine change would then
+print which of its questions moved. Reading it only through the served entry (`regress/run_frozen.py`): that record
+keeps no decision's facts, which a fit needs.
+
+**Not covered.** Where "likely correct" begins. The sample holds ten answers between the cut in place and 0.90, six of
+them right; that is too few to move it on, and how many right answers may be warned of for each wrong one caught is the
+owner's choice.
+
 ## The mark is fitted on the development sets and on the sets read to find faults (2026-12-28)
 
 **Decision.** The mark formula is fitted on the decisions of dev's answers and of the find sets' (`run_public.FIND`: HiTab's

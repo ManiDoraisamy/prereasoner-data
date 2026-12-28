@@ -1,0 +1,35 @@
+{
+ "id": "fm_data_bts_gov_commercial_aviation_departures",
+ "answers": [
+  {
+   "id": "fm_data_bts_gov_commercial_aviation_departures#1",
+   "answer": "823",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_commercial_aviation_departures.csv')\nresult = int((df['indicator'] == 'U.S. Domestic Commercial Flights (Departures)').sum())"
+  },
+  {
+   "id": "fm_data_bts_gov_commercial_aviation_departures#2",
+   "answer": "167304",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_commercial_aviation_departures.csv')\ndf['date_dt'] = pd.to_datetime(df['date'])\nmask = (\n    (df['indicator'] == 'U.S. Domestic Commercial Flights (Departures)') &\n    (df['date_dt'] >= '2021-08-01') &\n    (df['date_dt'] <= '2021-08-07')\n)\nresult = int(df.loc[mask, 'current'].sum())"
+  },
+  {
+   "id": "fm_data_bts_gov_commercial_aviation_departures#3",
+   "answer": "23722",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_commercial_aviation_departures.csv')\ndf['date_dt'] = pd.to_datetime(df['date'])\nmask = (\n    (df['indicator'] == 'U.S. Domestic Commercial Flights (Departures)') &\n    (df['date_dt'] >= '2021-08-08') &\n    (df['date_dt'] <= '2021-08-14')\n)\nresult = float(df.loc[mask, 'current'].mean())"
+  },
+  {
+   "id": "fm_data_bts_gov_commercial_aviation_departures#4",
+   "answer": "13199113",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_commercial_aviation_departures.csv')\ndf['date_dt'] = pd.to_datetime(df['date'])\nmask = (\n    (df['indicator'] == 'People Screened at All Airports') &\n    (df['date_dt'] >= '2021-08-08') &\n    (df['date_dt'] <= '2021-08-14')\n)\nresult = int(df.loc[mask, 'current'].sum())"
+  },
+  {
+   "id": "fm_data_bts_gov_commercial_aviation_departures#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_commercial_aviation_departures.csv')\ndf['date_dt'] = pd.to_datetime(df['date'])\nmask = (\n    (df['indicator'] == 'People Screened at All Airports') &\n    (df['date_dt'] == '2021-08-15')\n)\ncount = df.loc[mask, 'current'].iloc[0]\nresult = 'yes' if count > 2000000 else 'no'"
+  },
+  {
+   "id": "fm_data_bts_gov_commercial_aviation_departures#6",
+   "answer": "2021-08-12",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_commercial_aviation_departures.csv')\ndf['date_dt'] = pd.to_datetime(df['date'])\nmask = (\n    (df['indicator'] == 'U.S. Domestic Commercial Flights (Departures)') &\n    (df['date_dt'] >= '2021-08-08') &\n    (df['date_dt'] <= '2021-08-14')\n)\nsubset = df.loc[mask]\nmax_row = subset.loc[subset['current'].idxmax()]\nresult = pd.to_datetime(max_row['date']).strftime('%Y-%m-%d')"
+  }
+ ]
+}

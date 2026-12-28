@@ -1,0 +1,35 @@
+{
+ "id": "fm_qld_resources_safety_and_upcoming_fireworks_displays",
+ "answers": [
+  {
+   "id": "fm_qld_resources_safety_and_upcoming_fireworks_displays#1",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_upcoming_fireworks_displays.xlsx', sheet_name='Upcoming fireworks displays 241')\nresult = int((df['Event Type'].astype(str).str.strip().str.lower() == 'private').sum())"
+  },
+  {
+   "id": "fm_qld_resources_safety_and_upcoming_fireworks_displays#2",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_upcoming_fireworks_displays.xlsx', sheet_name='Upcoming fireworks displays 241')\ndates = pd.to_datetime(df['Display Date'])\nresult = int(dates.dt.dayofweek.isin([5, 6]).sum())"
+  },
+  {
+   "id": "fm_qld_resources_safety_and_upcoming_fireworks_displays#3",
+   "answer": "16.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_upcoming_fireworks_displays.xlsx', sheet_name='Upcoming fireworks displays 241')\ndec_df = df[df['Display Date'].astype(str).str.contains('December 2026')]\nresult = float(dec_df.groupby('Display Date').size().mean())"
+  },
+  {
+   "id": "fm_qld_resources_safety_and_upcoming_fireworks_displays#4",
+   "answer": "18",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_upcoming_fireworks_displays.xlsx', sheet_name='Upcoming fireworks displays 241')\njan_df = df[df['Display Date'].astype(str).str.contains('January 2027')]\nresult = float(jan_df.groupby('Display Date').size().mean())"
+  },
+  {
+   "id": "fm_qld_resources_safety_and_upcoming_fireworks_displays#5",
+   "answer": "2026-12-31",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_upcoming_fireworks_displays.xlsx', sheet_name='Upcoming fireworks displays 241')\ndates = pd.to_datetime(df['Display Date'])\nresult = dates.value_counts().idxmax().strftime('%Y-%m-%d')"
+  },
+  {
+   "id": "fm_qld_resources_safety_and_upcoming_fireworks_displays#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_upcoming_fireworks_displays.xlsx', sheet_name='Upcoming fireworks displays 241')\nxmas_public = df[(df['Display Date'].astype(str).str.contains('25 December 2026')) & (df['Event Type'].astype(str).str.strip().str.lower() == 'public')]\nresult = 'yes' if len(xmas_public) > 0 else 'no'"
+  }
+ ]
+}

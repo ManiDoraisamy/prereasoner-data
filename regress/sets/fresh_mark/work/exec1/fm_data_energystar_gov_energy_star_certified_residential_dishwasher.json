@@ -1,0 +1,90 @@
+{
+ "id": "fm_data_energystar_gov_energy_star_certified_residential_dishwasher",
+ "file": "fm_data_energystar_gov_energy_star_certified_residential_dishwasher.csv",
+ "questions": [
+  {
+   "question": "How many certified dishwasher models in the dataset are classified as compact?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "31",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_energystar_gov_energy_star_certified_residential_dishwasher.csv')\nresult = int((df['type'] == 'Compact').sum())",
+   "qid": "fm_data_energystar_gov_energy_star_certified_residential_dishwasher#1",
+   "pass1": true,
+   "result": 31,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "connected dishwashers count",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "15",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_energystar_gov_energy_star_certified_residential_dishwasher.csv')\nresult = int((df['connected_capable'] == 'Yes').sum())",
+   "qid": "fm_data_energystar_gov_energy_star_certified_residential_dishwasher#2",
+   "pass1": true,
+   "result": 15,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total annual kwh for compact models",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4528",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_energystar_gov_energy_star_certified_residential_dishwasher.csv')\nresult = int(df[df['type'] == 'Compact']['annual_energy_use_kwh_year'].sum())",
+   "qid": "fm_data_energystar_gov_energy_star_certified_residential_dishwasher#3",
+   "pass1": true,
+   "result": 4522,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average place setting capacity for compact dishwashers in the dataset, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5.29",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_energystar_gov_energy_star_certified_residential_dishwasher.csv')\nresult = round(float(df[df['type'] == 'Compact']['capacity_maximum_number_of_place_settings'].mean()), 2)",
+   "qid": "fm_data_energystar_gov_energy_star_certified_residential_dishwasher#4",
+   "pass1": false,
+   "result": 6.03,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "avg water use per cycle for models meeting most efficient criteria",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2.79",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_energystar_gov_energy_star_certified_residential_dishwasher.csv')\nresult = round(float(df[df['meets_most_efficient_criteria'] == 'Yes']['water_use_gallons_cycle'].mean()), 2)",
+   "qid": "fm_data_energystar_gov_energy_star_certified_residential_dishwasher#5",
+   "pass1": false,
+   "result": 2.89,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "Which brand has the highest total number of certified dishwasher models listed?",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Bosch",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_energystar_gov_energy_star_certified_residential_dishwasher.csv')\nresult = str(df['brand_name'].value_counts().index[0])",
+   "qid": "fm_data_energystar_gov_energy_star_certified_residential_dishwasher#6",
+   "pass1": true,
+   "result": "Bosch",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

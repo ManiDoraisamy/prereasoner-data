@@ -1,0 +1,66 @@
+{
+ "id": "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha",
+ "file": "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha.xlsx",
+ "questions": [
+  {
+   "question": "How many name change entries in the registry are for mining leases?",
+   "sheet": "Chnage of name - updated 2024",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "42",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_resource_authority_holders_that_have_cha.xlsx', sheet_name='Chnage of name - updated 2024')\nresult = int((df['Permit Type'] == 'ML').sum())",
+   "qid": "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha#1"
+  },
+  {
+   "question": "total activity count for exploration permits for coal",
+   "sheet": "Chnage of name - updated 2024",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_resource_authority_holders_that_have_cha.xlsx', sheet_name='Chnage of name - updated 2024')\nresult = int(df[df['Permit Type'] == 'EPC']['Activity_Count'].sum())",
+   "qid": "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha#2"
+  },
+  {
+   "question": "mean activity count for mining lease records",
+   "sheet": "Chnage of name - updated 2024",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_resource_authority_holders_that_have_cha.xlsx', sheet_name='Chnage of name - updated 2024')\nresult = round(float(df[df['Permit Type'] == 'ML']['Activity_Count'].mean()), 2)\nif result.is_integer():\n    result = int(result)",
+   "qid": "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha#3"
+  },
+  {
+   "question": "What is the total activity count recorded across all mineral development licences?",
+   "sheet": "Chnage of name - updated 2024",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_resource_authority_holders_that_have_cha.xlsx', sheet_name='Chnage of name - updated 2024')\nresult = int(df[df['Permit Type'] == 'MDL']['Activity_Count'].sum())",
+   "qid": "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha#4"
+  },
+  {
+   "question": "Are all resource authorities in this list situated in the Shire of Banana?",
+   "sheet": "Chnage of name - updated 2024",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_resource_authority_holders_that_have_cha.xlsx', sheet_name='Chnage of name - updated 2024')\nall_banana = ((df['LGA'] == 'Banana') & (df['LGA Type'] == 'Shire')).all()\nresult = 'yes' if all_banana else 'no'",
+   "qid": "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha#5"
+  },
+  {
+   "question": "permit type with the highest record count",
+   "sheet": "Chnage of name - updated 2024",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "ML",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_resource_authority_holders_that_have_cha.xlsx', sheet_name='Chnage of name - updated 2024')\nresult = str(df.groupby('Permit Type').size().idxmax())",
+   "qid": "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha#6"
+  }
+ ]
+}

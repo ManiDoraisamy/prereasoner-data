@@ -1,0 +1,90 @@
+{
+ "id": "fm_data_bts_gov_commercial_aviation_departures",
+ "file": "fm_data_bts_gov_commercial_aviation_departures.csv",
+ "questions": [
+  {
+   "question": "how many total daily records are there for domestic commercial flight departures?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "823",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_commercial_aviation_departures.csv')\nresult = int((df['indicator'] == 'U.S. Domestic Commercial Flights (Departures)').sum())",
+   "qid": "fm_data_bts_gov_commercial_aviation_departures#1",
+   "pass1": true,
+   "result": 823,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total number of US domestic commercial flight departures recorded from August 1, 2021 through August 7, 2021?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "167304",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_commercial_aviation_departures.csv')\ndf['date_dt'] = pd.to_datetime(df['date'])\nmask = (\n    (df['indicator'] == 'U.S. Domestic Commercial Flights (Departures)')\n    & (df['date_dt'] >= '2021-08-01')\n    & (df['date_dt'] <= '2021-08-07')\n)\nresult = int(df.loc[mask, 'current'].sum())",
+   "qid": "fm_data_bts_gov_commercial_aviation_departures#2",
+   "pass1": true,
+   "result": 167304,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average daily domestic commercial departures from august 8 to august 14, 2021",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "23722",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_commercial_aviation_departures.csv')\ndf['date_dt'] = pd.to_datetime(df['date'])\nmask = (\n    (df['indicator'] == 'U.S. Domestic Commercial Flights (Departures)')\n    & (df['date_dt'] >= '2021-08-08')\n    & (df['date_dt'] <= '2021-08-14')\n)\nresult = float(df.loc[mask, 'current'].mean())",
+   "qid": "fm_data_bts_gov_commercial_aviation_departures#3",
+   "pass1": true,
+   "result": 23722.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total number of travelers screened at all airports between August 8, 2021 and August 14, 2021?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "13199113",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_commercial_aviation_departures.csv')\ndf['date_dt'] = pd.to_datetime(df['date'])\nmask = (\n    (df['indicator'] == 'People Screened at All Airports')\n    & (df['date_dt'] >= '2021-08-08')\n    & (df['date_dt'] <= '2021-08-14')\n)\nresult = int(df.loc[mask, 'current'].sum())",
+   "qid": "fm_data_bts_gov_commercial_aviation_departures#4",
+   "pass1": true,
+   "result": 13199113,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did the count of airport security screenings exceed two million on August 15, 2021?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_commercial_aviation_departures.csv')\ndf['date_dt'] = pd.to_datetime(df['date'])\nval = df.loc[\n    (df['indicator'] == 'People Screened at All Airports')\n    & (df['date_dt'] == '2021-08-15'),\n    'current'\n].values[0]\nresult = 'yes' if val > 2000000 else 'no'",
+   "qid": "fm_data_bts_gov_commercial_aviation_departures#5",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "date with the highest domestic departures between august 8, 2021 and august 14, 2021",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2021-08-12",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_bts_gov_commercial_aviation_departures.csv')\ndf['date_dt'] = pd.to_datetime(df['date'])\nmask = (\n    (df['indicator'] == 'U.S. Domestic Commercial Flights (Departures)')\n    & (df['date_dt'] >= '2021-08-08')\n    & (df['date_dt'] <= '2021-08-14')\n)\nsub = df[mask]\ntop_row = sub.loc[sub['current'].idxmax()]\nresult = pd.to_datetime(top_row['date']).strftime('%Y-%m-%d')",
+   "qid": "fm_data_bts_gov_commercial_aviation_departures#6",
+   "pass1": true,
+   "result": "2021-08-12",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

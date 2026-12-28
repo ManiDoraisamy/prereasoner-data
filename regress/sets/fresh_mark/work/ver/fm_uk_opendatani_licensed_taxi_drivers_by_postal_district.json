@@ -1,0 +1,35 @@
+{
+ "id": "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district",
+ "answers": [
+  {
+   "id": "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district#1",
+   "answer": "542",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_taxi_drivers_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = int((df['Postcode Area'].astype(str).str.strip() == 'BT48').sum())"
+  },
+  {
+   "id": "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district#2",
+   "answer": "965",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_taxi_drivers_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = int(df['Postcode Area'].astype(str).str.strip().isin(['BT48', 'BT17']).sum())"
+  },
+  {
+   "id": "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district#3",
+   "answer": "94.9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_taxi_drivers_by_postal_district.xlsx', sheet_name='Sheet1')\ncounts = df['Postcode Area'].astype(str).str.strip().value_counts()\nresult = round(float(counts.mean()), 1)"
+  },
+  {
+   "id": "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district#4",
+   "answer": "1084",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_taxi_drivers_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = int(df['Postcode Area'].astype(str).str.strip().isin(['BT11', 'BT12', 'BT14']).sum())"
+  },
+  {
+   "id": "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district#5",
+   "answer": "BT48",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_taxi_drivers_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = str(df['Postcode Area'].astype(str).str.strip().value_counts().index[0])"
+  },
+  {
+   "id": "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district#6",
+   "answer": "[\"BT48\", \"BT17\", \"BT14\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_taxi_drivers_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = df['Postcode Area'].astype(str).str.strip().value_counts().head(3).index.tolist()"
+  }
+ ]
+}

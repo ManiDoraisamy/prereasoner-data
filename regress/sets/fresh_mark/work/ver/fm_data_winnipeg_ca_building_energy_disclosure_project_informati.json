@@ -1,0 +1,15 @@
+{
+ "id": "fm_data_winnipeg_ca_building_energy_disclosure_project_informati",
+ "answers": [
+  {
+   "id": "fm_data_winnipeg_ca_building_energy_disclosure_project_informati#5",
+   "answer": "[\"Manitoba Hydro Place\", \"Canada Life\", \"Canadian Museum for Human Rights\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_winnipeg_ca_building_energy_disclosure_project_informati.csv')\ntop3 = df.nlargest(3, 'property_gfa_m')['property_name'].tolist()\nresult = top3\n"
+  },
+  {
+   "id": "fm_data_winnipeg_ca_building_energy_disclosure_project_informati#6",
+   "answer": "Others",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_winnipeg_ca_building_energy_disclosure_project_informati.csv')\navg_eui = df.groupby('building_category')['weather_normalized_site_eui_gj_m'].mean()\nresult = str(avg_eui.idxmax())\n"
+  }
+ ]
+}

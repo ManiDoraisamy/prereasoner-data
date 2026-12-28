@@ -1,0 +1,94 @@
+{
+ "id": "fm_www_occ_gov_community_reinvestment_act_cra_performance_e",
+ "file": "fm_www_occ_gov_community_reinvestment_act_cra_performance_e.csv",
+ "questions": [
+  {
+   "question": "total of all charter/docket numbers for records with a charter ID above 0",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1081768725",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_community_reinvestment_act_cra_performance_e.csv')\nresult = int(df[df['Chater/Docket'] > 0]['Chater/Docket'].sum())",
+   "qid": "fm_www_occ_gov_community_reinvestment_act_cra_performance_e#1",
+   "pass1": true,
+   "result": 1081768725,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average number of evaluations per bank charter, 2 decimals",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3.74",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_community_reinvestment_act_cra_performance_e.csv')\nresult = round(df.groupby('Chater/Docket').size().mean(), 2)",
+   "qid": "fm_www_occ_gov_community_reinvestment_act_cra_performance_e#2",
+   "pass1": true,
+   "result": 3.74,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many bank evaluations in the dataset received a rating of Substantial Noncompliance?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "73",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_community_reinvestment_act_cra_performance_e.csv')\nresult = int((df['Rating'] == 'Substantial Noncompliance').sum())",
+   "qid": "fm_www_occ_gov_community_reinvestment_act_cra_performance_e#3",
+   "pass1": true,
+   "result": 73,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all evaluations in the record, what is the mean charter or docket number, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "44155.63",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_community_reinvestment_act_cra_performance_e.csv')\nresult = round(df['Chater/Docket'].mean(), 2)",
+   "qid": "fm_www_occ_gov_community_reinvestment_act_cra_performance_e#4",
+   "pass1": true,
+   "result": 44155.63,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 states by evaluation count",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"TX\", \"IL\", \"OH\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_community_reinvestment_act_cra_performance_e.csv')\nresult = df['State'].value_counts().head(3).index.tolist()",
+   "qid": "fm_www_occ_gov_community_reinvestment_act_cra_performance_e#5",
+   "pass1": true,
+   "result": [
+    "TX",
+    "IL",
+    "OH"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which state had the highest total number of bank evaluations recorded?",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "TX",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_community_reinvestment_act_cra_performance_e.csv')\nresult = str(df['State'].value_counts().idxmax())",
+   "qid": "fm_www_occ_gov_community_reinvestment_act_cra_performance_e#6",
+   "pass1": true,
+   "result": "TX",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

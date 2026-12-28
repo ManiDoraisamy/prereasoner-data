@@ -1,0 +1,90 @@
+{
+ "id": "fm_data_marincounty_gov_job_classifications_and_pay_rates",
+ "file": "fm_data_marincounty_gov_job_classifications_and_pay_rates.csv",
+ "questions": [
+  {
+   "question": "total hours per period for jobs with over 80 hours scheduled",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1120",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_job_classifications_and_pay_rates.csv')\nresult = float(df.loc[df['hours_per_period'] > 80, 'hours_per_period'].sum())",
+   "qid": "fm_data_marincounty_gov_job_classifications_and_pay_rates#1",
+   "pass1": true,
+   "result": 1120.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average scheduled hours per pay period for job classifications with fewer than 80 hours per period?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "74.9825",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_job_classifications_and_pay_rates.csv')\nresult = float(df.loc[df['hours_per_period'] < 80, 'hours_per_period'].mean())",
+   "qid": "fm_data_marincounty_gov_job_classifications_and_pay_rates#2",
+   "pass1": true,
+   "result": 74.9825,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "number of classifications with exactly 3 pay steps",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "152",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_job_classifications_and_pay_rates.csv')\nresult = int((df['number_of_steps'] == 3).sum())",
+   "qid": "fm_data_marincounty_gov_job_classifications_and_pay_rates#3",
+   "pass1": true,
+   "result": 152,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the combined total number of pay steps across all job classifications that have fewer than 5 steps?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "503",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_job_classifications_and_pay_rates.csv')\nresult = int(df.loc[df['number_of_steps'] < 5, 'number_of_steps'].sum())",
+   "qid": "fm_data_marincounty_gov_job_classifications_and_pay_rates#4",
+   "pass1": true,
+   "result": 503,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "job title for class code 1168",
+   "sheet": "",
+   "kind": "lookup",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "AIRPORT MANAGER",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_job_classifications_and_pay_rates.csv')\nresult = str(df.loc[df['job_class_code'] == '1168', 'title'].iloc[0])",
+   "qid": "fm_data_marincounty_gov_job_classifications_and_pay_rates#5",
+   "pass1": true,
+   "result": "AIRPORT MANAGER",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Are there any job classifications where the starting hourly rate at step 1 exceeds $150?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_job_classifications_and_pay_rates.csv')\nresult = \"yes\" if (df['hourly_step_1'] > 150).any() else \"no\"",
+   "qid": "fm_data_marincounty_gov_job_classifications_and_pay_rates#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

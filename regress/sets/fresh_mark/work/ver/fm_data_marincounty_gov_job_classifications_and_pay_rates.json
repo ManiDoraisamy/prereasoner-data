@@ -1,0 +1,35 @@
+{
+ "id": "fm_data_marincounty_gov_job_classifications_and_pay_rates",
+ "answers": [
+  {
+   "id": "fm_data_marincounty_gov_job_classifications_and_pay_rates#1",
+   "answer": "1120",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_job_classifications_and_pay_rates.csv')\nresult = df[df['hours_per_period'] > 80]['hours_per_period'].sum()"
+  },
+  {
+   "id": "fm_data_marincounty_gov_job_classifications_and_pay_rates#2",
+   "answer": "74.9825",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_job_classifications_and_pay_rates.csv')\nresult = df[df['hours_per_period'] < 80]['hours_per_period'].mean()"
+  },
+  {
+   "id": "fm_data_marincounty_gov_job_classifications_and_pay_rates#3",
+   "answer": "152",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_job_classifications_and_pay_rates.csv')\nresult = int((df['number_of_steps'] == 3).sum())"
+  },
+  {
+   "id": "fm_data_marincounty_gov_job_classifications_and_pay_rates#4",
+   "answer": "503",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_job_classifications_and_pay_rates.csv')\nresult = int(df[df['number_of_steps'] < 5]['number_of_steps'].sum())"
+  },
+  {
+   "id": "fm_data_marincounty_gov_job_classifications_and_pay_rates#5",
+   "answer": "AIRPORT MANAGER",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_job_classifications_and_pay_rates.csv')\nresult = df[df['job_class_code'].astype(str) == '1168']['title'].iloc[0]"
+  },
+  {
+   "id": "fm_data_marincounty_gov_job_classifications_and_pay_rates#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_marincounty_gov_job_classifications_and_pay_rates.csv')\nresult = 'yes' if (df['hourly_step_1'] > 150).any() else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "fm_data_va_gov_fy_2021_disability_compensation_recipients_b",
+ "answers": [
+  {
+   "id": "fm_data_va_gov_fy_2021_disability_compensation_recipients_b#1",
+   "answer": "600582",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_fy_2021_disability_compensation_recipients_b.csv')\nresult = int(df['female'].sum())"
+  },
+  {
+   "id": "fm_data_va_gov_fy_2021_disability_compensation_recipients_b#2",
+   "answer": "254",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_fy_2021_disability_compensation_recipients_b.csv')\nresult = int((df['state'] == 'Texas').sum())"
+  },
+  {
+   "id": "fm_data_va_gov_fy_2021_disability_compensation_recipients_b#4",
+   "answer": "3450",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_fy_2021_disability_compensation_recipients_b.csv')\nal_counties = df[(df['state'] == 'Alabama') & (df['county_name'].isin(['Baldwin', 'Autauga', 'Barbour']))]\nresult = int(al_counties['age_65_or_older'].sum())"
+  },
+  {
+   "id": "fm_data_va_gov_fy_2021_disability_compensation_recipients_b#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_fy_2021_disability_compensation_recipients_b.csv')\nautauga = df[(df['state'] == 'Alabama') & (df['county_name'] == 'Autauga')].iloc[0]\nresult = 'yes' if autauga['age_45_64'] > autauga['age_65_or_older'] else 'no'"
+  },
+  {
+   "id": "fm_data_va_gov_fy_2021_disability_compensation_recipients_b#6",
+   "answer": "Baldwin",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_fy_2021_disability_compensation_recipients_b.csv')\nsub = df[(df['state'] == 'Alabama') & (df['county_name'].isin(['Baldwin', 'Autauga']))]\nresult = str(sub.sort_values(by='female', ascending=False).iloc[0]['county_name'])"
+  }
+ ]
+}

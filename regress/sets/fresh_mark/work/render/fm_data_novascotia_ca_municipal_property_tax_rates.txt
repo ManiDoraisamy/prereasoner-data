@@ -1,0 +1,1116 @@
+FILE fm_data_novascotia_ca_municipal_property_tax_rates.csv (CSV). pandas.read_csv gives 1112 data rows x 5 columns.
+Columns and pandas dtypes: area (str); area_type (str); year (str); residential (float64); commercial (float64)
+(whole sheet shown; r1 is the CSV header line; r2 is pandas index 0)
+r1: A=area | B=area_type | C=year | D=residential | E=commercial
+r2: A=CAPE BRETON MUN-Suburban | B=Cape Breton Regional | C=2025/2026 | D=1.5945 | E=4.7846
+r3: A=CITY OF SYDNEY | B=Cape Breton Regional | C=2025/2026 | D=1.936 | E=5.0733
+r4: A=DOMINION | B=Cape Breton Regional | C=2025/2026 | D=1.736 | E=4.9261
+r5: A=GLACE BAY | B=Cape Breton Regional | C=2025/2026 | D=1.7624 | E=4.9525
+r6: A=LOUISBOURG | B=Cape Breton Regional | C=2025/2026 | D=1.7919 | E=4.982
+r7: A=NEW WATERFORD | B=Cape Breton Regional | C=2025/2026 | D=1.7492 | E=4.9393
+r8: A=NORTH SYDNEY | B=Cape Breton Regional | C=2025/2026 | D=1.7746 | E=4.9647
+r9: A=SYDNEY MINES | B=Cape Breton Regional | C=2025/2026 | D=1.6596 | E=4.8497
+r10: A=BEDFORD | B=Halifax Regional | C=2025/2026 | D=1.115 | E=3.362
+r11: A=COUNTY RURAL | B=Halifax Regional | C=2025/2026 | D=0.965 | E=2.965
+r12: A=COUNTY SUBURBAN | B=Halifax Regional | C=2025/2026 | D=1.082 | E=3.362
+r13: A=COUNTY URBAN | B=Halifax Regional | C=2025/2026 | D=1.115 | E=3.362
+r14: A=DARTMOUTH | B=Halifax Regional | C=2025/2026 | D=1.115 | E=3.362
+r15: A=HALIFAX | B=Halifax Regional | C=2025/2026 | D=1.115 | E=3.362
+r16: A=LIVERPOOL | B=Region of Queens | C=2025/2026 | D=1.885 | E=2.995
+r17: A=QUEENS COUNTY | B=Region of Queens | C=2025/2026 | D=1.04 | E=2.14
+r18: A=WEST HANTS | B=West Hants Regional Municipality | C=2025/2026 | D=0.7831 | E=0.98
+r19: A=WINDSOR | B=West Hants Regional Municipality | C=2025/2026 | D=0.7831 | E=0.98
+r20: A=HANTSPORT | B=West Hants Regional Municipality | C=2025/2026 | D=0.7831 | E=0.98
+r21: A=ANNAPOLIS | B=Rural Municipality | C=2025/2026 | D=1.025 | E=1.8
+r22: A=ANTIGONISH | B=Rural Municipality | C=2025/2026 | D=0.85 | E=1.43
+r23: A=ARGYLE | B=Rural Municipality | C=2025/2026 | D=1.13 | E=2.29
+r24: A=BARRINGTON | B=Rural Municipality | C=2025/2026 | D=1.1 | E=2.61
+r25: A=CHESTER | B=Rural Municipality | C=2025/2026 | D=0.685 | E=1.5
+r26: A=CLARE | B=Rural Municipality | C=2025/2026 | D=1.1 | E=2.13
+r27: A=COLCHESTER | B=Rural Municipality | C=2025/2026 | D=0.885 | E=2.28
+r28: A=CUMBERLAND | B=Rural Municipality | C=2025/2026 | D=1.17 | E=2.74
+r29: A=DIGBY | B=Rural Municipality | C=2025/2026 | D=1.3 | E=1.85
+r30: A=EAST HANTS | B=Rural Municipality | C=2025/2026 | D=0.795 | E=2.57
+r31: A=GUYSBOROUGH | B=Rural Municipality | C=2025/2026 | D=0.77 | E=2.74
+r32: A=INVERNESS | B=Rural Municipality | C=2025/2026 | D=1.05 | E=1.91
+r33: A=KINGS | B=Rural Municipality | C=2025/2026 | D=0.853 | E=2.287
+r34: A=LUNENBURG | B=Rural Municipality | C=2025/2026 | D=0.81 | E=1.957
+r35: A=PICTOU | B=Rural Municipality | C=2025/2026 | D=0.815 | E=1.825
+r36: A=RICHMOND | B=Rural Municipality | C=2025/2026 | D=0.85 | E=2.15
+r37: A=SHELBURNE | B=Rural Municipality | C=2025/2026 | D=1.26 | E=1.82
+r38: A=ST. MARY'S | B=Rural Municipality | C=2025/2026 | D=0.98 | E=2.29
+r39: A=VICTORIA | B=Rural Municipality | C=2025/2026 | D=1.15 | E=2.09
+r40: A=YARMOUTH | B=Rural Municipality | C=2025/2026 | D=1.18 | E=2.17
+r41: A=AMHERST | B=Town | C=2025/2026 | D=1.67 | E=4.47
+r42: A=ANNAPOLIS ROYAL | B=Town | C=2025/2026 | D=1.76 | E=3.26
+r43: A=ANTIGONISH | B=Town | C=2025/2026 | D=1.3 | E=2.9
+r44: A=BERWICK | B=Town | C=2025/2026 | D=1.608 | E=3.92
+r45: A=BRIDGEWATER | B=Town | C=2025/2026 | D=1.85 | E=4.07
+r46: A=CLARK'S HARBOUR | B=Town | C=2025/2026 | D=1.68 | E=5.58
+r47: A=DIGBY | B=Town | C=2025/2026 | D=1.95 | E=4.28
+r48: A=KENTVILLE | B=Town | C=2025/2026 | D=1.4262 | E=3.2962
+r49: A=LOCKEPORT | B=Town | C=2025/2026 | D=2.4 | E=5.41
+r50: A=LUNENBURG | B=Town | C=2025/2026 | D=1.376 | E=3.358
+r51: A=MAHONE BAY | B=Town | C=2025/2026 | D=1.324 | E=3.264
+r52: A=MIDDLETON | B=Town | C=2025/2026 | D=1.82 | E=4.3
+r53: A=MULGRAVE | B=Town | C=2025/2026 | D=1.2375 | E=4.5257
+r54: A=NEW GLASGOW | B=Town | C=2025/2026 | D=1.84 | E=4.45
+r55: A=OXFORD | B=Town | C=2025/2026 | D=1.7874 | E=4.2804
+r56: A=PICTOU | B=Town | C=2025/2026 | D=1.69 | E=4.34
+r57: A=PORT HAWKESBURY | B=Town | C=2025/2026 | D=1.58 | E=4.16
+r58: A=SHELBURNE | B=Town | C=2025/2026 | D=1.99 | E=3.86
+r59: A=STELLARTON | B=Town | C=2025/2026 | D=1.88 | E=4.3
+r60: A=STEWIACKE | B=Town | C=2025/2026 | D=1.58 | E=3.45
+r61: A=TRENTON | B=Town | C=2025/2026 | D=2.04 | E=4.1
+r62: A=TRURO | B=Town | C=2025/2026 | D=1.9025 | E=4.5475
+r63: A=WESTVILLE | B=Town | C=2025/2026 | D=2.13 | E=3.95
+r64: A=WOLFVILLE | B=Town | C=2025/2026 | D=1.4655 | E=3.5655
+r65: A=YARMOUTH | B=Town | C=2025/2026 | D=1.71 | E=4.35
+r66: A=CAPE BRETON MUN-Suburban | B=Cape Breton Regional | C=2024/2025 | D=1.602 | E=4.4935
+r67: A=CITY OF SYDNEY | B=Cape Breton Regional | C=2024/2025 | D=1.9435 | E=5.0808
+r68: A=DOMINION | B=Cape Breton Regional | C=2024/2025 | D=1.7435 | E=4.9336
+r69: A=GLACE BAY | B=Cape Breton Regional | C=2024/2025 | D=1.7699 | E=4.96
+r70: A=LOUISBOURG | B=Cape Breton Regional | C=2024/2025 | D=1.7994 | E=4.8495
+r71: A=NEW WATERFORD | B=Cape Breton Regional | C=2024/2025 | D=1.7567 | E=4.9468
+r72: A=NORTH SYDNEY | B=Cape Breton Regional | C=2024/2025 | D=1.7821 | E=4.9722
+r73: A=SYDNEY MINES | B=Cape Breton Regional | C=2024/2025 | D=1.6671 | E=4.8572
+r74: A=BEDFORD | B=Halifax Regional | C=2024/2025 | D=1.11 | E=3.83
+r75: A=COUNTY RURAL | B=Halifax Regional | C=2024/2025 | D=0.971 | E=2.907
+r76: A=COUNTY SUBURBAN | B=Halifax Regional | C=2024/2025 | D=1.077 | E=3.83
+r77: A=COUNTY URBAN | B=Halifax Regional | C=2024/2025 | D=1.11 | E=3.83
+r78: A=DARTMOUTH | B=Halifax Regional | C=2024/2025 | D=1.11 | E=3.83
+r79: A=HALIFAX | B=Halifax Regional | C=2024/2025 | D=1.11 | E=3.83
+r80: A=LIVERPOOL | B=Region of Queens | C=2024/2025 | D=1.895 | E=2.995
+r81: A=QUEENS COUNTY | B=Region of Queens | C=2024/2025 | D=1.04 | E=2.14
+r82: A=WEST HANTS | B=West Hants Regional Municipality | C=2024/2025 | D=0.6972 | E=0.98
+r83: A=WINDSOR | B=West Hants Regional Municipality | C=2024/2025 | D=0.6972 | E=0.98
+r84: A=HANTSPORT | B=West Hants Regional Municipality | C=2024/2025 | D=0.6972 | E=0.98
+r85: A=ANNAPOLIS | B=Rural Municipality | C=2024/2025 | D=1.025 | E=1.8
+r86: A=ANTIGONISH | B=Rural Municipality | C=2024/2025 | D=0.85 | E=1.43
+r87: A=ARGYLE | B=Rural Municipality | C=2024/2025 | D=1.11 | E=2.29
+r88: A=BARRINGTON | B=Rural Municipality | C=2024/2025 | D=1.07 | E=2.56
+r89: A=CHESTER | B=Rural Municipality | C=2024/2025 | D=0.685 | E=1.5
+r90: A=CLARE | B=Rural Municipality | C=2024/2025 | D=1.04 | E=2.07
+r91: A=COLCHESTER | B=Rural Municipality | C=2024/2025 | D=0.885 | E=2.28
+r92: A=CUMBERLAND | B=Rural Municipality | C=2024/2025 | D=1.14 | E=2.71
+r93: A=DIGBY | B=Rural Municipality | C=2024/2025 | D=1.3 | E=1.85
+r94: A=EAST HANTS | B=Rural Municipality | C=2024/2025 | D=0.8 | E=2.57
+r95: A=GUYSBOROUGH | B=Rural Municipality | C=2024/2025 | D=0.77 | E=2.74
+r96: A=INVERNESS | B=Rural Municipality | C=2024/2025 | D=1.05 | E=1.91
+r97: A=KINGS | B=Rural Municipality | C=2024/2025 | D=0.853 | E=2.287
+r98: A=LUNENBURG | B=Rural Municipality | C=2024/2025 | D=0.81 | E=1.957
+r99: A=PICTOU | B=Rural Municipality | C=2024/2025 | D=0.815 | E=1.825
+r100: A=RICHMOND | B=Rural Municipality | C=2024/2025 | D=0.85 | E=2.15
+r101: A=SHELBURNE | B=Rural Municipality | C=2024/2025 | D=1.26 | E=1.82
+r102: A=ST. MARY'S | B=Rural Municipality | C=2024/2025 | D=0.96 | E=2.27
+r103: A=VICTORIA | B=Rural Municipality | C=2024/2025 | D=1.15 | E=2.09
+r104: A=YARMOUTH | B=Rural Municipality | C=2024/2025 | D=1.18 | E=2.17
+r105: A=AMHERST | B=Town | C=2024/2025 | D=1.67 | E=4.47
+r106: A=ANNAPOLIS ROYAL | B=Town | C=2024/2025 | D=1.7 | E=3.2
+r107: A=ANTIGONISH | B=Town | C=2024/2025 | D=1.13 | E=2.65
+r108: A=BERWICK | B=Town | C=2024/2025 | D=1.558 | E=3.87
+r109: A=BRIDGEWATER | B=Town | C=2024/2025 | D=1.85 | E=4.07
+r110: A=CLARK'S HARBOUR | B=Town | C=2024/2025 | D=1.68 | E=5.58
+r111: A=DIGBY | B=Town | C=2024/2025 | D=1.91 | E=4.2
+r112: A=KENTVILLE | B=Town | C=2024/2025 | D=1.4262 | E=3.2962
+r113: A=LOCKEPORT | B=Town | C=2024/2025 | D=2.4 | E=5.41
+r114: A=LUNENBURG | B=Town | C=2024/2025 | D=1.376 | E=3.358
+r115: A=MAHONE BAY | B=Town | C=2024/2025 | D=1.324 | E=3.264
+r116: A=MIDDLETON | B=Town | C=2024/2025 | D=1.82 | E=4.3
+r117: A=MULGRAVE | B=Town | C=2024/2025 | D=1.2375 | E=4.5257
+r118: A=NEW GLASGOW | B=Town | C=2024/2025 | D=1.84 | E=4.45
+r119: A=OXFORD | B=Town | C=2024/2025 | D=1.7874 | E=4.2804
+r120: A=PICTOU | B=Town | C=2024/2025 | D=1.69 | E=4.34
+r121: A=PORT HAWKESBURY | B=Town | C=2024/2025 | D=1.58 | E=4.16
+r122: A=SHELBURNE | B=Town | C=2024/2025 | D=1.99 | E=3.86
+r123: A=STELLARTON | B=Town | C=2024/2025 | D=1.88 | E=4.3
+r124: A=STEWIACKE | B=Town | C=2024/2025 | D=1.58 | E=3.45
+r125: A=TRENTON | B=Town | C=2024/2025 | D=2.04 | E=4.1
+r126: A=TRURO | B=Town | C=2024/2025 | D=1.9025 | E=4.5475
+r127: A=WESTVILLE | B=Town | C=2024/2025 | D=2.13 | E=3.95
+r128: A=WOLFVILLE | B=Town | C=2024/2025 | D=1.4655 | E=3.5655
+r129: A=YARMOUTH | B=Town | C=2024/2025 | D=1.69 | E=4.31
+r130: A=CAPE BRETON MUN-Suburban | B=Cape Breton Regional | C=2023/2024 | D=1.8739 | E=4.8729
+r131: A=CITY OF SYDNEY | B=Cape Breton Regional | C=2023/2024 | D=2.2154 | E=5.556
+r132: A=DOMINION | B=Cape Breton Regional | C=2023/2024 | D=2.0154 | E=5.084
+r133: A=GLACE BAY | B=Cape Breton Regional | C=2023/2024 | D=2.0418 | E=5.11
+r134: A=LOUISBOURG | B=Cape Breton Regional | C=2023/2024 | D=2.0713 | E=5.14
+r135: A=NEW WATERFORD | B=Cape Breton Regional | C=2023/2024 | D=2.0286 | E=5.097
+r136: A=NORTH SYDNEY | B=Cape Breton Regional | C=2023/2024 | D=2.054 | E=5.422
+r137: A=SYDNEY MINES | B=Cape Breton Regional | C=2023/2024 | D=1.939 | E=5.007
+r138: A=BEDFORD | B=Halifax Regional | C=2023/2024 | D=1.115 | E=3.553
+r139: A=COUNTY RURAL | B=Halifax Regional | C=2023/2024 | D=0.968 | E=3.108
+r140: A=COUNTY SUBURBAN | B=Halifax Regional | C=2023/2024 | D=0.979 | E=3.553
+r141: A=COUNTY URBAN | B=Halifax Regional | C=2023/2024 | D=1.115 | E=3.553
+r142: A=DARTMOUTH | B=Halifax Regional | C=2023/2024 | D=1.115 | E=3.533
+r143: A=HALIFAX | B=Halifax Regional | C=2023/2024 | D=1.115 | E=3.533
+r144: A=LIVERPOOL | B=Region of Queens | C=2023/2024 | D=1.93 | E=3
+r145: A=QUEENS COUNTY | B=Region of Queens | C=2023/2024 | D=1.04 | E=2.14
+r146: A=WEST HANTS | B=West Hants Regional Municipality | C=2023/2024 | D=0.5314 | E=0.98
+r147: A=WINDSOR | B=West Hants Regional Municipality | C=2023/2024 | D=0.5314 | E=0.98
+r148: A=HANTSPORT | B=West Hants Regional Municipality | C=2023/2024 | D=0.5314 | E=0.98
+r149: A=ANNAPOLIS | B=Rural Municipality | C=2023/2024 | D=1.025 | E=1.8
+r150: A=ANTIGONISH | B=Rural Municipality | C=2023/2024 | D=0.88 | E=1.44
+r151: A=ARGYLE | B=Rural Municipality | C=2023/2024 | D=1.11 | E=2.29
+r152: A=BARRINGTON | B=Rural Municipality | C=2023/2024 | D=1.07 | E=2.56
+r153: A=CHESTER | B=Rural Municipality | C=2023/2024 | D=0.695 | E=1.5
+r154: A=CLARE | B=Rural Municipality | C=2023/2024 | D=1.04 | E=2.07
+r155: A=COLCHESTER | B=Rural Municipality | C=2023/2024 | D=0.885 | E=2.28
+r156: A=CUMBERLAND | B=Rural Municipality | C=2023/2024 | D=1.14 | E=2.71
+r157: A=DIGBY | B=Rural Municipality | C=2023/2024 | D=1.3 | E=1.85
+r158: A=EAST HANTS | B=Rural Municipality | C=2023/2024 | D=0.81 | E=2.57
+r159: A=GUYSBOROUGH | B=Rural Municipality | C=2023/2024 | D=0.77 | E=2.74
+r160: A=INVERNESS | B=Rural Municipality | C=2023/2024 | D=1.05 | E=1.91
+r161: A=KINGS | B=Rural Municipality | C=2023/2024 | D=0.853 | E=2.287
+r162: A=LUNENBURG | B=Rural Municipality | C=2023/2024 | D=0.81 | E=1.957
+r163: A=PICTOU | B=Rural Municipality | C=2023/2024 | D=0.815 | E=1.825
+r164: A=RICHMOND | B=Rural Municipality | C=2023/2024 | D=0.85 | E=2.15
+r165: A=SHELBURNE | B=Rural Municipality | C=2023/2024 | D=1.28 | E=1.85
+r166: A=ST. MARY'S | B=Rural Municipality | C=2023/2024 | D=0.97 | E=2.28
+r167: A=VICTORIA | B=Rural Municipality | C=2023/2024 | D=1.22 | E=2.12
+r168: A=YARMOUTH | B=Rural Municipality | C=2023/2024 | D=1.18 | E=2.17
+r169: A=AMHERST | B=Town | C=2023/2024 | D=1.67 | E=4.47
+r170: A=ANNAPOLIS ROYAL | B=Town | C=2023/2024 | D=1.7 | E=3.2
+r171: A=ANTIGONISH | B=Town | C=2023/2024 | D=1.11 | E=2.63
+r172: A=BERWICK | B=Town | C=2023/2024 | D=1.578 | E=3.89
+r173: A=BRIDGEWATER | B=Town | C=2023/2024 | D=1.85 | E=4.07
+r174: A=CLARK'S HARBOUR | B=Town | C=2023/2024 | D=1.68 | E=5.58
+r175: A=DIGBY | B=Town | C=2023/2024 | D=1.91 | E=4.2
+r176: A=KENTVILLE | B=Town | C=2023/2024 | D=1.4262 | E=3.2962
+r177: A=LOCKEPORT | B=Town | C=2023/2024 | D=2.4 | E=5.41
+r178: A=LUNENBURG | B=Town | C=2023/2024 | D=1.376 | E=3.358
+r179: A=MAHONE BAY | B=Town | C=2023/2024 | D=1.324 | E=3.264
+r180: A=MIDDLETON | B=Town | C=2023/2024 | D=1.81 | E=4.29
+r181: A=MULGRAVE | B=Town | C=2023/2024 | D=1.2375 | E=4.5257
+r182: A=NEW GLASGOW | B=Town | C=2023/2024 | D=1.84 | E=4.45
+r183: A=OXFORD | B=Town | C=2023/2024 | D=1.7874 | E=4.2804
+r184: A=PICTOU | B=Town | C=2023/2024 | D=1.69 | E=4.34
+r185: A=PORT HAWKESBURY | B=Town | C=2023/2024 | D=1.58 | E=4.16
+r186: A=SHELBURNE | B=Town | C=2023/2024 | D=2.01 | E=3.88
+r187: A=STELLARTON | B=Town | C=2023/2024 | D=1.88 | E=4.3
+r188: A=STEWIACKE | B=Town | C=2023/2024 | D=1.58 | E=3.45
+r189: A=TRENTON | B=Town | C=2023/2024 | D=2.04 | E=4.1
+r190: A=TRURO | B=Town | C=2023/2024 | D=1.9025 | E=4.5475
+r191: A=WESTVILLE | B=Town | C=2023/2024 | D=2.13 | E=3.95
+r192: A=WOLFVILLE | B=Town | C=2023/2024 | D=1.475 | E=3.575
+r193: A=YARMOUTH | B=Town | C=2023/2024 | D=1.69 | E=4.31
+r194: A=CAPE BRETON MUN-Suburban | B=Cape Breton Regional | C=2022/2023 | D=1.58958 | E=4.61636
+r195: A=CITY OF SYDNEY | B=Cape Breton Regional | C=2022/2023 | D=2.19058 | E=5.21936
+r196: A=DOMINION | B=Cape Breton Regional | C=2022/2023 | D=1.99058 | E=4.96536
+r197: A=GLACE BAY | B=Cape Breton Regional | C=2022/2023 | D=2.01858 | E=4.96536
+r198: A=LOUISBOURG | B=Cape Breton Regional | C=2022/2023 | D=1.94058 | E=5.02136
+r199: A=NEW WATERFORD | B=Cape Breton Regional | C=2022/2023 | D=2.00458 | E=4.98836
+r200: A=NORTH SYDNEY | B=Cape Breton Regional | C=2022/2023 | D=2.03058 | E=5.00436
+r201: A=SYDNEY MINES | B=Cape Breton Regional | C=2022/2023 | D=1.91558 | E=4.88936
+r202: A=BEDFORD | B=Halifax Regional | C=2022/2023 | D=1.154 | E=3.53
+r203: A=COUNTY RURAL | B=Halifax Regional | C=2022/2023 | D=1.01 | E=3.137
+r204: A=COUNTY SUBURBAN | B=Halifax Regional | C=2022/2023 | D=1.121 | E=3.53
+r205: A=COUNTY URBAN | B=Halifax Regional | C=2022/2023 | D=1.154 | E=3.53
+r206: A=DARTMOUTH | B=Halifax Regional | C=2022/2023 | D=1.154 | E=3.53
+r207: A=HALIFAX | B=Halifax Regional | C=2022/2023 | D=1.154 | E=3.53
+r208: A=LIVERPOOL | B=Region of Queens | C=2022/2023 | D=1.93 | E=3
+r209: A=QUEENS COUNTY | B=Region of Queens | C=2022/2023 | D=1.04 | E=2.14
+r210: A=WEST HANTS | B=West Hants Regional Municipality | C=2022/2023 | D=0.467 | E=0.98
+r211: A=WINDSOR | B=West Hants Regional Municipality | C=2022/2023 | D=0.467 | E=0.98
+r212: A=HANTSPORT | B=West Hants Regional Municipality | C=2022/2023 | D=0.467 | E=0.98
+r213: A=ANNAPOLIS | B=Rural Municipality | C=2022/2023 | D=1.025 | E=1.8
+r214: A=ANTIGONISH | B=Rural Municipality | C=2022/2023 | D=0.88 | E=1.44
+r215: A=ARGYLE | B=Rural Municipality | C=2022/2023 | D=1.11 | E=2.29
+r216: A=BARRINGTON | B=Rural Municipality | C=2022/2023 | D=1.07 | E=2.56
+r217: A=CHESTER | B=Rural Municipality | C=2022/2023 | D=0.705 | E=1.53
+r218: A=CLARE | B=Rural Municipality | C=2022/2023 | D=1.04 | E=2.07
+r219: A=COLCHESTER | B=Rural Municipality | C=2022/2023 | D=0.885 | E=2.28
+r220: A=CUMBERLAND | B=Rural Municipality | C=2022/2023 | D=1.17 | E=2.76
+r221: A=DIGBY | B=Rural Municipality | C=2022/2023 | D=1.3 | E=1.85
+r222: A=EAST HANTS | B=Rural Municipality | C=2022/2023 | D=0.85 | E=2.6
+r223: A=GUYSBOROUGH | B=Rural Municipality | C=2022/2023 | D=0.77 | E=2.74
+r224: A=INVERNESS | B=Rural Municipality | C=2022/2023 | D=1.05 | E=1.91
+r225: A=KINGS | B=Rural Municipality | C=2022/2023 | D=0.853 | E=2.287
+r226: A=LUNENBURG | B=Rural Municipality | C=2022/2023 | D=0.81 | E=1.957
+r227: A=PICTOU | B=Rural Municipality | C=2022/2023 | D=0.815 | E=1.825
+r228: A=RICHMOND | B=Rural Municipality | C=2022/2023 | D=0.85 | E=2.15
+r229: A=SHELBURNE | B=Rural Municipality | C=2022/2023 | D=1.26 | E=1.82
+r230: A=ST. MARY'S | B=Rural Municipality | C=2022/2023 | D=0.95 | E=2.26
+r231: A=VICTORIA | B=Rural Municipality | C=2022/2023 | D=1.22 | E=2.12
+r232: A=YARMOUTH | B=Rural Municipality | C=2022/2023 | D=1.18 | E=2.17
+r233: A=AMHERST | B=Town | C=2022/2023 | D=1.67 | E=4.47
+r234: A=ANNAPOLIS ROYAL | B=Town | C=2022/2023 | D=1.7 | E=3.2
+r235: A=ANTIGONISH | B=Town | C=2022/2023 | D=1.11 | E=2.63
+r236: A=BERWICK | B=Town | C=2022/2023 | D=1.588 | E=3.9
+r237: A=BRIDGEWATER | B=Town | C=2022/2023 | D=1.75 | E=3.97
+r238: A=CLARK'S HARBOUR | B=Town | C=2022/2023 | D=1.68 | E=5.58
+r239: A=DIGBY | B=Town | C=2022/2023 | D=1.86 | E=4.15
+r240: A=KENTVILLE | B=Town | C=2022/2023 | D=1.4262 | E=3.2962
+r241: A=LOCKEPORT | B=Town | C=2022/2023 | D=2.4 | E=5.41
+r242: A=LUNENBURG | B=Town | C=2022/2023 | D=1.376 | E=3.358
+r243: A=MAHONE BAY | B=Town | C=2022/2023 | D=1.282 | E=3.222
+r244: A=MIDDLETON | B=Town | C=2022/2023 | D=1.81 | E=4.29
+r245: A=MULGRAVE | B=Town | C=2022/2023 | D=1.2375 | E=4.5257
+r246: A=NEW GLASGOW | B=Town | C=2022/2023 | D=1.84 | E=4.45
+r247: A=OXFORD | B=Town | C=2022/2023 | D=1.7874 | E=4.2804
+r248: A=PICTOU | B=Town | C=2022/2023 | D=1.69 | E=4.34
+r249: A=PORT HAWKESBURY | B=Town | C=2022/2023 | D=1.58 | E=4.16
+r250: A=SHELBURNE | B=Town | C=2022/2023 | D=2.03 | E=3.88
+r251: A=STELLARTON | B=Town | C=2022/2023 | D=1.82 | E=4.15
+r252: A=STEWIACKE | B=Town | C=2022/2023 | D=1.615 | E=3.45
+r253: A=TRENTON | B=Town | C=2022/2023 | D=2.04 | E=4.1
+r254: A=TRURO | B=Town | C=2022/2023 | D=1.9025 | E=4.5475
+r255: A=WESTVILLE | B=Town | C=2022/2023 | D=2.08 | E=3.69
+r256: A=WOLFVILLE | B=Town | C=2022/2023 | D=1.4575 | E=3.575
+r257: A=YARMOUTH | B=Town | C=2022/2023 | D=1.69 | E=4.31
+r258: A=CAPE BRETON MUN-Suburban | B=Cape Breton Regional | C=2021/2022 | D=1.665 | E=4.854
+r259: A=CITY OF SYDNEY | B=Cape Breton Regional | C=2021/2022 | D=2.266 | E=5.457
+r260: A=DOMINION | B=Cape Breton Regional | C=2021/2022 | D=2.066 | E=5.203
+r261: A=GLACE BAY | B=Cape Breton Regional | C=2021/2022 | D=2.094 | E=5.203
+r262: A=LOUISBOURG | B=Cape Breton Regional | C=2021/2022 | D=2.016 | E=5.259
+r263: A=NEW WATERFORD | B=Cape Breton Regional | C=2021/2022 | D=2.08 | E=5.226
+r264: A=NORTH SYDNEY | B=Cape Breton Regional | C=2021/2022 | D=2.106 | E=5.242
+r265: A=SYDNEY MINES | B=Cape Breton Regional | C=2021/2022 | D=1.991 | E=5.127
+r266: A=BEDFORD | B=Halifax Regional | C=2021/2022 | D=1.189 | E=3.394
+r267: A=COUNTY RURAL | B=Halifax Regional | C=2021/2022 | D=1.143 | E=3.057
+r268: A=COUNTY SUBURBAN | B=Halifax Regional | C=2021/2022 | D=1.156 | E=3.394
+r269: A=COUNTY URBAN | B=Halifax Regional | C=2021/2022 | D=1.189 | E=3.394
+r270: A=DARTMOUTH | B=Halifax Regional | C=2021/2022 | D=1.189 | E=3.394
+r271: A=HALIFAX | B=Halifax Regional | C=2021/2022 | D=1.189 | E=3.394
+r272: A=LIVERPOOL | B=Region of Queens | C=2021/2022 | D=1.96 | E=3.06
+r273: A=QUEENS COUNTY | B=Region of Queens | C=2021/2022 | D=1.07 | E=2.17
+r274: A=WEST HANTS | B=West Hants Regional Municipality | C=2021/2022 | D=0.4798 | E=0.98
+r275: A=WINDSOR | B=West Hants Regional Municipality | C=2021/2022 | D=0.4798 | E=0.98
+r276: A=HANTSPORT | B=West Hants Regional Municipality | C=2021/2022 | D=0.4798 | E=0.98
+r277: A=ANNAPOLIS | B=Rural Municipality | C=2021/2022 | D=1.025 | E=1.8
+r278: A=ANTIGONISH | B=Rural Municipality | C=2021/2022 | D=0.88 | E=1.44
+r279: A=ARGYLE | B=Rural Municipality | C=2021/2022 | D=1.11 | E=2.29
+r280: A=BARRINGTON | B=Rural Municipality | C=2021/2022 | D=1.07 | E=2.56
+r281: A=CHESTER | B=Rural Municipality | C=2021/2022 | D=0.705 | E=1.53
+r282: A=CLARE | B=Rural Municipality | C=2021/2022 | D=1.04 | E=2.07
+r283: A=COLCHESTER | B=Rural Municipality | C=2021/2022 | D=0.885 | E=2.28
+r284: A=CUMBERLAND | B=Rural Municipality | C=2021/2022 | D=1.19 | E=2.78
+r285: A=DIGBY | B=Rural Municipality | C=2021/2022 | D=1.3 | E=1.85
+r286: A=EAST HANTS | B=Rural Municipality | C=2021/2022 | D=0.8507 | E=2.6
+r287: A=GUYSBOROUGH | B=Rural Municipality | C=2021/2022 | D=0.77 | E=2.74
+r288: A=INVERNESS | B=Rural Municipality | C=2021/2022 | D=1.05 | E=1.91
+r289: A=KINGS | B=Rural Municipality | C=2021/2022 | D=0.853 | E=2.287
+r290: A=LUNENBURG | B=Rural Municipality | C=2021/2022 | D=0.81 | E=1.957
+r291: A=PICTOU | B=Rural Municipality | C=2021/2022 | D=0.8155 | E=1.8255
+r292: A=RICHMOND | B=Rural Municipality | C=2021/2022 | D=0.81 | E=2.11
+r293: A=SHELBURNE | B=Rural Municipality | C=2021/2022 | D=1.26 | E=1.82
+r294: A=ST. MARY'S | B=Rural Municipality | C=2021/2022 | D=0.95 | E=2.26
+r295: A=VICTORIA | B=Rural Municipality | C=2021/2022 | D=1.22 | E=2.12
+r296: A=YARMOUTH | B=Rural Municipality | C=2021/2022 | D=1.18 | E=2.17
+r297: A=AMHERST | B=Town | C=2021/2022 | D=1.67 | E=4.47
+r298: A=ANNAPOLIS ROYAL | B=Town | C=2021/2022 | D=1.7 | E=3.2
+r299: A=ANTIGONISH | B=Town | C=2021/2022 | D=1.1 | E=2.62
+r300: A=BERWICK | B=Town | C=2021/2022 | D=1.568 | E=3.88
+r301: A=BRIDGEWATER | B=Town | C=2021/2022 | D=1.75 | E=3.97
+r302: A=CLARK'S HARBOR | B=Town | C=2021/2022 | D=1.68 | E=5.58
+r303: A=DIGBY | B=Town | C=2021/2022 | D=1.86 | E=4.15
+r304: A=KENTVILLE | B=Town | C=2021/2022 | D=1.4081 | E=3.283
+r305: A=LOCKEPORT | B=Town | C=2021/2022 | D=2.38 | E=5.41
+r306: A=LUNENBURG | B=Town | C=2021/2022 | D=1.376 | E=3.318
+r307: A=MAHONE BAY | B=Town | C=2021/2022 | D=1.282 | E=3.192
+r308: A=MIDDLETON | B=Town | C=2021/2022 | D=1.79 | E=4.27
+r309: A=MULGRAVE | B=Town | C=2021/2022 | D=1.2375 | E=4.5257
+r310: A=NEW GLASGOW | B=Town | C=2021/2022 | D=1.84 | E=4.45
+r311: A=OXFORD | B=Town | C=2021/2022 | D=1.6874 | E=4.1557
+r312: A=PICTOU | B=Town | C=2021/2022 | D=1.64 | E=4.34
+r313: A=PORT HAWKESBURY | B=Town | C=2021/2022 | D=1.58 | E=4.16
+r314: A=SHELBURNE | B=Town | C=2021/2022 | D=2.06 | E=3.88
+r315: A=STELLARTON | B=Town | C=2021/2022 | D=1.82 | E=4.15
+r316: A=STEWIACKE | B=Town | C=2021/2022 | D=1.665 | E=3.46
+r317: A=TRENTON | B=Town | C=2021/2022 | D=1.99 | E=4.1
+r318: A=TRURO | B=Town | C=2021/2022 | D=1.9025 | E=4.5425
+r319: A=WESTVILLE | B=Town | C=2021/2022 | D=2.08 | E=3.69
+r320: A=WOLFVILLE | B=Town | C=2021/2022 | D=1.475 | E=3.585
+r321: A=YARMOUTH | B=Town | C=2021/2022 | D=1.67 | E=4.29
+r322: A=CAPE BRETON MUN-Suburban | B=Cape Breton Regional | C=2020/2021 | D=1.665 | E=4.854
+r323: A=CITY OF SYDNEY | B=Cape Breton Regional | C=2020/2021 | D=2.266 | E=5.457
+r324: A=DOMINION | B=Cape Breton Regional | C=2020/2021 | D=2.066 | E=5.203
+r325: A=GLACE BAY | B=Cape Breton Regional | C=2020/2021 | D=2.094 | E=5.203
+r326: A=LOUISBOURG | B=Cape Breton Regional | C=2020/2021 | D=2.016 | E=5.259
+r327: A=NEW WATERFORD | B=Cape Breton Regional | C=2020/2021 | D=2.08 | E=5.226
+r328: A=NORTH SYDNEY | B=Cape Breton Regional | C=2020/2021 | D=2.106 | E=5.242
+r329: A=SYDNEY MINES | B=Cape Breton Regional | C=2020/2021 | D=1.991 | E=5.127
+r330: A=BEDFORD | B=Halifax Regional | C=2020/2021 | D=1.196 | E=3.441
+r331: A=COUNTY RURAL | B=Halifax Regional | C=2020/2021 | D=1.051 | E=3.059
+r332: A=COUNTY SUBURBAN | B=Halifax Regional | C=2020/2021 | D=1.065 | E=3.441
+r333: A=COUNTY URBAN | B=Halifax Regional | C=2020/2021 | D=1.196 | E=3.441
+r334: A=DARTMOUTH | B=Halifax Regional | C=2020/2021 | D=1.196 | E=3.441
+r335: A=HALIFAX | B=Halifax Regional | C=2020/2021 | D=1.196 | E=3.441
+r336: A=LIVERPOOL | B=Region of Queens | C=2020/2021 | D=1.92 | E=3.02
+r337: A=QUEENS COUNTY | B=Region of Queens | C=2020/2021 | D=1.03 | E=2.13
+r338: A=WEST HANTS | B=West Hants Regional Municipality | C=2020/2021 | D=0.4318 | E=0.99
+r339: A=WINDSOR | B=West Hants Regional Municipality | C=2020/2021 | D=0.4318 | E=0.99
+r340: A=HANTSPORT | B=West Hants Regional Municipality | C=2020/2021 | D=0.4318 | E=0.99
+r341: A=ANNAPOLIS | B=Rural Municipality | C=2020/2021 | D=1.015 | E=1.8
+r342: A=ANTIGONISH | B=Rural Municipality | C=2020/2021 | D=0.88 | E=1.46
+r343: A=ARGYLE | B=Rural Municipality | C=2020/2021 | D=1.09 | E=2.27
+r344: A=BARRINGTON | B=Rural Municipality | C=2020/2021 | D=1.05 | E=2.56
+r345: A=CHESTER | B=Rural Municipality | C=2020/2021 | D=0.705 | E=1.53
+r346: A=CLARE | B=Rural Municipality | C=2020/2021 | D=1.04 | E=2.07
+r347: A=COLCHESTER | B=Rural Municipality | C=2020/2021 | D=0.885 | E=2.28
+r348: A=CUMBERLAND | B=Rural Municipality | C=2020/2021 | D=1.19 | E=2.78
+r349: A=DIGBY | B=Rural Municipality | C=2020/2021 | D=1.3 | E=1.85
+r350: A=EAST HANTS | B=Rural Municipality | C=2020/2021 | D=0.8507 | E=2.6
+r351: A=GUYSBOROUGH | B=Rural Municipality | C=2020/2021 | D=0.71 | E=2.68
+r352: A=INVERNESS | B=Rural Municipality | C=2020/2021 | D=1.05 | E=1.91
+r353: A=KINGS | B=Rural Municipality | C=2020/2021 | D=0.853 | E=2.287
+r354: A=LUNENBURG | B=Rural Municipality | C=2020/2021 | D=0.81 | E=1.957
+r355: A=PICTOU | B=Rural Municipality | C=2020/2021 | D=0.81 | E=1.82
+r356: A=RICHMOND | B=Rural Municipality | C=2020/2021 | D=0.8 | E=2.1
+r357: A=SHELBURNE | B=Rural Municipality | C=2020/2021 | D=1.26 | E=1.82
+r358: A=ST. MARY'S | B=Rural Municipality | C=2020/2021 | D=0.95 | E=2.26
+r359: A=VICTORIA | B=Rural Municipality | C=2020/2021 | D=1.22 | E=2.12
+r360: A=YARMOUTH | B=Rural Municipality | C=2020/2021 | D=1.18 | E=2.17
+r361: A=AMHERST | B=Town | C=2020/2021 | D=1.655 | E=4.455
+r362: A=ANNAPOLIS ROYAL | B=Town | C=2020/2021 | D=1.7 | E=3.2
+r363: A=ANTIGONISH | B=Town | C=2020/2021 | D=1.09 | E=2.61
+r364: A=BERWICK | B=Town | C=2020/2021 | D=1.548 | E=3.84
+r365: A=BRIDGEWATER | B=Town | C=2020/2021 | D=1.65 | E=3.97
+r366: A=CLARK'S HARBOR | B=Town | C=2020/2021 | D=1.68 | E=5.58
+r367: A=DIGBY | B=Town | C=2020/2021 | D=1.86 | E=4.15
+r368: A=KENTVILLE | B=Town | C=2020/2021 | D=1.4108 | E=3.285
+r369: A=LOCKEPORT | B=Town | C=2020/2021 | D=2.38 | E=5.41
+r370: A=LUNENBURG | B=Town | C=2020/2021 | D=1.346 | E=3.318
+r371: A=MAHONE BAY | B=Town | C=2020/2021 | D=1.25 | E=3.16
+r372: A=MIDDLETON | B=Town | C=2020/2021 | D=1.77 | E=4.25
+r373: A=MULGRAVE | B=Town | C=2020/2021 | D=1.2375 | E=4.5257
+r374: A=NEW GLASGOW | B=Town | C=2020/2021 | D=1.84 | E=4.45
+r375: A=OXFORD | B=Town | C=2020/2021 | D=1.6874 | E=4.1557
+r376: A=PICTOU | B=Town | C=2020/2021 | D=1.64 | E=4.34
+r377: A=PORT HAWKESBURY | B=Town | C=2020/2021 | D=1.58 | E=4.16
+r378: A=SHELBURNE | B=Town | C=2020/2021 | D=2.06 | E=3.88
+r379: A=STELLARTON | B=Town | C=2020/2021 | D=1.82 | E=4.15
+r380: A=STEWIACKE | B=Town | C=2020/2021 | D=1.665 | E=3.46
+r381: A=TRENTON | B=Town | C=2020/2021 | D=1.94 | E=4.1
+r382: A=TRURO | B=Town | C=2020/2021 | D=1.85 | E=4.5
+r383: A=WESTVILLE | B=Town | C=2020/2021 | D=2.08 | E=3.69
+r384: A=WOLFVILLE | B=Town | C=2020/2021 | D=1.475 | E=3.585
+r385: A=YARMOUTH | B=Town | C=2020/2021 | D=1.66 | E=4.28
+r386: A=CAPE BRETON MUN-Suburban | B=Cape Breton Regional | C=2019/2020 | D=1.665 | E=4.854
+r387: A=CITY OF SYDNEY | B=Cape Breton Regional | C=2019/2020 | D=2.266 | E=5.457
+r388: A=DOMINION | B=Cape Breton Regional | C=2019/2020 | D=2.066 | E=5.203
+r389: A=GLACE BAY | B=Cape Breton Regional | C=2019/2020 | D=2.094 | E=5.203
+r390: A=LOUISBOURG | B=Cape Breton Regional | C=2019/2020 | D=2.016 | E=5.259
+r391: A=NEW WATERFORD | B=Cape Breton Regional | C=2019/2020 | D=2.08 | E=5.226
+r392: A=NORTH SYDNEY | B=Cape Breton Regional | C=2019/2020 | D=2.106 | E=5.242
+r393: A=SYDNEY MINES | B=Cape Breton Regional | C=2019/2020 | D=1.991 | E=5.127
+r394: A=BEDFORD | B=Halifax Regional | C=2019/2020 | D=1.196 | E=3.432
+r395: A=COUNTY RURAL | B=Halifax Regional | C=2019/2020 | D=1.15 | E=3.054
+r396: A=COUNTY SUBURBAN | B=Halifax Regional | C=2019/2020 | D=1.163 | E=3.432
+r397: A=COUNTY URBAN | B=Halifax Regional | C=2019/2020 | D=1.196 | E=3.432
+r398: A=DARTMOUTH | B=Halifax Regional | C=2019/2020 | D=1.196 | E=3.432
+r399: A=HALIFAX | B=Halifax Regional | C=2019/2020 | D=1.196 | E=3.432
+r400: A=LIVERPOOL | B=Region of Queens | C=2019/2020 | D=1.92 | E=3.02
+r401: A=QUEENS COUNTY | B=Region of Queens | C=2019/2020 | D=1.03 | E=2.13
+r402: A=ANNAPOLIS | B=Rural Municipality | C=2019/2020 | D=1.015 | E=1.8
+r403: A=ANTIGONISH | B=Rural Municipality | C=2019/2020 | D=0.88 | E=1.46
+r404: A=ARGYLE | B=Rural Municipality | C=2019/2020 | D=1.09 | E=2.27
+r405: A=BARRINGTON | B=Rural Municipality | C=2019/2020 | D=1.05 | E=2.56
+r406: A=CHESTER | B=Rural Municipality | C=2019/2020 | D=0.705 | E=1.53
+r407: A=CLARE | B=Rural Municipality | C=2019/2020 | D=1.04 | E=2.07
+r408: A=COLCHESTER | B=Rural Municipality | C=2019/2020 | D=0.885 | E=2.28
+r409: A=CUMBERLAND | B=Rural Municipality | C=2019/2020 | D=1.19 | E=2.78
+r410: A=DIGBY | B=Rural Municipality | C=2019/2020 | D=1.3 | E=1.85
+r411: A=EAST HANTS | B=Rural Municipality | C=2019/2020 | D=0.8527 | E=2.6
+r412: A=GUYSBOROUGH | B=Rural Municipality | C=2019/2020 | D=0.71 | E=2.68
+r413: A=INVERNESS | B=Rural Municipality | C=2019/2020 | D=1.05 | E=1.91
+r414: A=KINGS | B=Rural Municipality | C=2019/2020 | D=0.853 | E=2.287
+r415: A=LUNENBURG | B=Rural Municipality | C=2019/2020 | D=0.81 | E=1.957
+r416: A=PICTOU | B=Rural Municipality | C=2019/2020 | D=0.81 | E=1.82
+r417: A=RICHMOND | B=Rural Municipality | C=2019/2020 | D=0.8 | E=2.1
+r418: A=SHELBURNE | B=Rural Municipality | C=2019/2020 | D=1.26 | E=1.82
+r419: A=ST. MARY'S | B=Rural Municipality | C=2019/2020 | D=0.95 | E=2.26
+r420: A=VICTORIA | B=Rural Municipality | C=2019/2020 | D=1.22 | E=2.12
+r421: A=WEST HANTS | B=Rural Municipality | C=2019/2020 | D=1.0323 | E=1.8
+r422: A=YARMOUTH | B=Rural Municipality | C=2019/2020 | D=1.18 | E=2.17
+r423: A=AMHERST | B=Town | C=2019/2020 | D=1.655 | E=4.455
+r424: A=ANNAPOLIS ROYAL | B=Town | C=2019/2020 | D=1.7 | E=3.2
+r425: A=ANTIGONISH | B=Town | C=2019/2020 | D=1.09 | E=2.61
+r426: A=BERWICK | B=Town | C=2019/2020 | D=1.189 | E=3.481
+r427: A=BRIDGEWATER | B=Town | C=2019/2020 | D=1.65 | E=3.97
+r428: A=CLARK'S HARBOR | B=Town | C=2019/2020 | D=1.68 | E=5.58
+r429: A=DIGBY | B=Town | C=2019/2020 | D=1.86 | E=4.15
+r430: A=KENTVILLE | B=Town | C=2019/2020 | D=1.4272 | E=3.3129
+r431: A=LOCKEPORT | B=Town | C=2019/2020 | D=2.38 | E=5.41
+r432: A=LUNENBURG | B=Town | C=2019/2020 | D=1.351 | E=3.358
+r433: A=MAHONE BAY | B=Town | C=2019/2020 | D=1.25 | E=3.16
+r434: A=MIDDLETON | B=Town | C=2019/2020 | D=1.77 | E=4.25
+r435: A=MULGRAVE | B=Town | C=2019/2020 | D=1.2375 | E=4.5257
+r436: A=NEW GLASGOW | B=Town | C=2019/2020 | D=1.84 | E=4.45
+r437: A=OXFORD | B=Town | C=2019/2020 | D=1.6874 | E=4.1557
+r438: A=PICTOU | B=Town | C=2019/2020 | D=1.64 | E=4.34
+r439: A=PORT HAWKESBURY | B=Town | C=2019/2020 | D=1.58 | E=4.16
+r440: A=SHELBURNE | B=Town | C=2019/2020 | D=2.06 | E=3.88
+r441: A=STELLARTON | B=Town | C=2019/2020 | D=1.82 | E=4.15
+r442: A=STEWIACKE | B=Town | C=2019/2020 | D=1.665 | E=3.46
+r443: A=TRENTON | B=Town | C=2019/2020 | D=1.62 | E=4.1
+r444: A=TRURO | B=Town | C=2019/2020 | D=1.85 | E=4.5
+r445: A=WESTVILLE | B=Town | C=2019/2020 | D=2.08 | E=3.69
+r446: A=WINDSOR | B=Town | C=2019/2020 | D=1.88 | E=3.95
+r447: A=WOLFVILLE | B=Town | C=2019/2020 | D=1.465 | E=3.575
+r448: A=YARMOUTH | B=Town | C=2019/2020 | D=1.66 | E=4.28
+r449: A=CAPE BRETON MUN-Suburban | B=Cape Breton Regional | C=2018/2019 | D=1.665 | E=4.854
+r450: A=CITY OF SYDNEY | B=Cape Breton Regional | C=2018/2019 | D=2.266 | E=5.457
+r451: A=DOMINION | B=Cape Breton Regional | C=2018/2019 | D=2.066 | E=5.203
+r452: A=GLACE BAY | B=Cape Breton Regional | C=2018/2019 | D=2.094 | E=5.203
+r453: A=LOUISBOURG | B=Cape Breton Regional | C=2018/2019 | D=2.016 | E=5.259
+r454: A=NEW WATERFORD | B=Cape Breton Regional | C=2018/2019 | D=2.08 | E=5.226
+r455: A=NORTH SYDNEY | B=Cape Breton Regional | C=2018/2019 | D=2.106 | E=5.242
+r456: A=SYDNEY MINES | B=Cape Breton Regional | C=2018/2019 | D=1.991 | E=5.127
+r457: A=BEDFORD | B=Halifax Regional | C=2018/2019 | D=1.2055 | E=3.3735
+r458: A=COUNTY RURAL | B=Halifax Regional | C=2018/2019 | D=1.1595 | E=3.004
+r459: A=COUNTY SUBURBAN | B=Halifax Regional | C=2018/2019 | D=1.1725 | E=3.3735
+r460: A=COUNTY URBAN | B=Halifax Regional | C=2018/2019 | D=1.2055 | E=3.3735
+r461: A=DARTMOUTH | B=Halifax Regional | C=2018/2019 | D=1.2055 | E=3.3735
+r462: A=HALIFAX | B=Halifax Regional | C=2018/2019 | D=1.2055 | E=3.3735
+r463: A=LIVERPOOL | B=Region of Queens | C=2018/2019 | D=1.92 | E=3.02
+r464: A=QUEENS COUNTY | B=Region of Queens | C=2018/2019 | D=1.04 | E=2.14
+r465: A=ANNAPOLIS | B=Rural Municipality | C=2018/2019 | D=1.015 | E=1.8
+r466: A=ANTIGONISH | B=Rural Municipality | C=2018/2019 | D=0.88 | E=1.46
+r467: A=ARGYLE | B=Rural Municipality | C=2018/2019 | D=1.07 | E=2.25
+r468: A=BARRINGTON | B=Rural Municipality | C=2018/2019 | D=1.01 | E=2.56
+r469: A=CHESTER | B=Rural Municipality | C=2018/2019 | D=0.705 | E=1.53
+r470: A=CLARE | B=Rural Municipality | C=2018/2019 | D=1.04 | E=2.07
+r471: A=COLCHESTER | B=Rural Municipality | C=2018/2019 | D=0.88 | E=2.28
+r472: A=CUMBERLAND | B=Rural Municipality | C=2018/2019 | D=1.17 | E=2.76
+r473: A=DIGBY | B=Rural Municipality | C=2018/2019 | D=1.3 | E=1.85
+r474: A=EAST HANTS | B=Rural Municipality | C=2018/2019 | D=0.8607 | E=2.61
+r475: A=GUYSBOROUGH | B=Rural Municipality | C=2018/2019 | D=0.66 | E=2.63
+r476: A=INVERNESS | B=Rural Municipality | C=2018/2019 | D=1.02 | E=1.85
+r477: A=KINGS | B=Rural Municipality | C=2018/2019 | D=0.853 | E=2.287
+r478: A=LUNENBURG | B=Rural Municipality | C=2018/2019 | D=0.81 | E=1.957
+r479: A=PICTOU | B=Rural Municipality | C=2018/2019 | D=0.81 | E=1.82
+r480: A=RICHMOND | B=Rural Municipality | C=2018/2019 | D=0.8 | E=2.1
+r481: A=SHELBURNE | B=Rural Municipality | C=2018/2019 | D=1.26 | E=1.82
+r482: A=ST. MARY'S | B=Rural Municipality | C=2018/2019 | D=0.94 | E=2.25
+r483: A=VICTORIA | B=Rural Municipality | C=2018/2019 | D=1.22 | E=2.12
+r484: A=WEST HANTS | B=Rural Municipality | C=2018/2019 | D=1.0163 | E=1.8
+r485: A=YARMOUTH | B=Rural Municipality | C=2018/2019 | D=1.17 | E=2.16
+r486: A=AMHERST | B=Town | C=2018/2019 | D=1.635 | E=4.435
+r487: A=ANNAPOLIS ROYAL | B=Town | C=2018/2019 | D=1.65 | E=3.15
+r488: A=ANTIGONISH | B=Town | C=2018/2019 | D=1.09 | E=2.61
+r489: A=BERWICK | B=Town | C=2018/2019 | D=1.189 | E=3.481
+r490: A=BRIDGEWATER | B=Town | C=2018/2019 | D=1.65 | E=3.97
+r491: A=CLARK'S HARBOR | B=Town | C=2018/2019 | D=1.68 | E=5.58
+r492: A=DIGBY | B=Town | C=2018/2019 | D=1.99 | E=4.24
+r493: A=KENTVILLE | B=Town | C=2018/2019 | D=1.4022 | E=3.3063
+r494: A=LOCKEPORT | B=Town | C=2018/2019 | D=2.36 | E=5.39
+r495: A=LUNENBURG | B=Town | C=2018/2019 | D=1.344 | E=3.32
+r496: A=MAHONE BAY | B=Town | C=2018/2019 | D=1.23 | E=3.02
+r497: A=MIDDLETON | B=Town | C=2018/2019 | D=1.84 | E=4.32
+r498: A=MULGRAVE | B=Town | C=2018/2019 | D=1.1786 | E=4.3116
+r499: A=NEW GLASGOW | B=Town | C=2018/2019 | D=1.82 | E=4.4
+r500: A=OXFORD | B=Town | C=2018/2019 | D=1.62 | E=4.035
+r501: A=PICTOU | B=Town | C=2018/2019 | D=1.64 | E=4.34
+r502: A=PORT HAWKESBURY | B=Town | C=2018/2019 | D=1.8 | E=4.38
+r503: A=SHELBURNE | B=Town | C=2018/2019 | D=2.04 | E=3.86
+r504: A=STELLARTON | B=Town | C=2018/2019 | D=1.82 | E=4.15
+r505: A=STEWIACKE | B=Town | C=2018/2019 | D=1.665 | E=3.46
+r506: A=TRENTON | B=Town | C=2018/2019 | D=1.38 | E=3.98
+r507: A=TRURO | B=Town | C=2018/2019 | D=1.83 | E=4.5
+r508: A=WESTVILLE | B=Town | C=2018/2019 | D=2.08 | E=3.69
+r509: A=WINDSOR | B=Town | C=2018/2019 | D=1.88 | E=3.95
+r510: A=WOLFVILLE | B=Town | C=2018/2019 | D=1.46 | E=3.57
+r511: A=YARMOUTH | B=Town | C=2018/2019 | D=1.66 | E=4.28
+r512: A=CAPE BRETON MUN-Suburban | B=Cape Breton Regional | C=2017/2018 | D=1.665 | E=4.854
+r513: A=CITY OF SYDNEY | B=Cape Breton Regional | C=2017/2018 | D=2.266 | E=5.457
+r514: A=DOMINION | B=Cape Breton Regional | C=2017/2018 | D=2.066 | E=5.203
+r515: A=GLACE BAY | B=Cape Breton Regional | C=2017/2018 | D=2.094 | E=5.23
+r516: A=LOUISBOURG | B=Cape Breton Regional | C=2017/2018 | D=2.016 | E=5.259
+r517: A=NEW WATERFORD | B=Cape Breton Regional | C=2017/2018 | D=2.08 | E=5.226
+r518: A=NORTH SYDNEY | B=Cape Breton Regional | C=2017/2018 | D=2.106 | E=5.242
+r519: A=SYDNEY MINES | B=Cape Breton Regional | C=2017/2018 | D=1.991 | E=5.127
+r520: A=BEDFORD | B=Halifax Regional | C=2017/2018 | D=1.198 | E=3.318
+r521: A=COUNTY RURAL | B=Halifax Regional | C=2017/2018 | D=1.152 | E=2.955
+r522: A=COUNTY SUBURBAN | B=Halifax Regional | C=2017/2018 | D=1.165 | E=3.318
+r523: A=COUNTY URBAN | B=Halifax Regional | C=2017/2018 | D=1.198 | E=3.318
+r524: A=DARTMOUTH | B=Halifax Regional | C=2017/2018 | D=1.198 | E=3.318
+r525: A=HALIFAX | B=Halifax Regional | C=2017/2018 | D=1.198 | E=3.318
+r526: A=LIVERPOOL | B=Region of Queens | C=2017/2018 | D=1.9 | E=3
+r527: A=QUEENS COUNTY | B=Region of Queens | C=2017/2018 | D=1.02 | E=2.12
+r528: A=ANNAPOLIS | B=Rural Municipality | C=2017/2018 | D=0.994 | E=1.8
+r529: A=ANTIGONISH | B=Rural Municipality | C=2017/2018 | D=0.88 | E=1.46
+r530: A=ARGYLE | B=Rural Municipality | C=2017/2018 | D=1.07 | E=2.25
+r531: A=BARRINGTON | B=Rural Municipality | C=2017/2018 | D=1.01 | E=2.56
+r532: A=CHESTER | B=Rural Municipality | C=2017/2018 | D=0.705 | E=1.53
+r533: A=CLARE | B=Rural Municipality | C=2017/2018 | D=1.04 | E=2.07
+r534: A=COLCHESTER | B=Rural Municipality | C=2017/2018 | D=0.88 | E=2.28
+r535: A=CUMBERLAND | B=Rural Municipality | C=2017/2018 | D=1.04 | E=2.63
+r536: A=DIGBY | B=Rural Municipality | C=2017/2018 | D=1.3 | E=1.85
+r537: A=EAST HANTS | B=Rural Municipality | C=2017/2018 | D=0.859 | E=2.66
+r538: A=GUYSBOROUGH | B=Rural Municipality | C=2017/2018 | D=0.61 | E=2.58
+r539: A=INVERNESS | B=Rural Municipality | C=2017/2018 | D=1.02 | E=1.85
+r540: A=KINGS | B=Rural Municipality | C=2017/2018 | D=0.853 | E=2.287
+r541: A=LUNENBURG | B=Rural Municipality | C=2017/2018 | D=0.81 | E=1.957
+r542: A=PICTOU | B=Rural Municipality | C=2017/2018 | D=0.81 | E=1.82
+r543: A=RICHMOND | B=Rural Municipality | C=2017/2018 | D=0.8 | E=2.1
+r544: A=SHELBURNE | B=Rural Municipality | C=2017/2018 | D=1.26 | E=1.82
+r545: A=ST. MARY'S | B=Rural Municipality | C=2017/2018 | D=0.92 | E=2.23
+r546: A=VICTORIA | B=Rural Municipality | C=2017/2018 | D=1.2 | E=2.1
+r547: A=WEST HANTS | B=Rural Municipality | C=2017/2018 | D=1.016 | E=1.8
+r548: A=YARMOUTH | B=Rural Municipality | C=2017/2018 | D=1.16 | E=2.15
+r549: A=AMHERST | B=Town | C=2017/2018 | D=1.63 | E=4.43
+r550: A=ANNAPOLIS ROYAL | B=Town | C=2017/2018 | D=1.65 | E=3.15
+r551: A=ANTIGONISH | B=Town | C=2017/2018 | D=1.06 | E=2.58
+r552: A=BERWICK | B=Town | C=2017/2018 | D=1.199 | E=3.491
+r553: A=BRIDGEWATER | B=Town | C=2017/2018 | D=1.65 | E=3.97
+r554: A=CLARK'S HARBOR | B=Town | C=2017/2018 | D=1.65 | E=5.58
+r555: A=DIGBY | B=Town | C=2017/2018 | D=1.99 | E=4.24
+r556: A=KENTVILLE | B=Town | C=2017/2018 | D=1.387 | E=3.341
+r557: A=LOCKEPORT | B=Town | C=2017/2018 | D=2.31 | E=5.39
+r558: A=LUNENBURG | B=Town | C=2017/2018 | D=1.333 | E=3.286
+r559: A=MAHONE BAY | B=Town | C=2017/2018 | D=1.19 | E=2.98
+r560: A=MIDDLETON | B=Town | C=2017/2018 | D=1.84 | E=4.32
+r561: A=MULGRAVE | B=Town | C=2017/2018 | D=1.188 | E=4.321
+r562: A=NEW GLASGOW | B=Town | C=2017/2018 | D=1.82 | E=4.4
+r563: A=OXFORD | B=Town | C=2017/2018 | D=1.59 | E=3.97
+r564: A=PICTOU | B=Town | C=2017/2018 | D=1.64 | E=4.34
+r565: A=PORT HAWKESBURY | B=Town | C=2017/2018 | D=1.8 | E=4.38
+r566: A=SHELBURNE | B=Town | C=2017/2018 | D=2.04 | E=3.86
+r567: A=STELLARTON | B=Town | C=2017/2018 | D=1.82 | E=4.15
+r568: A=STEWIACKE | B=Town | C=2017/2018 | D=1.665 | E=3.46
+r569: A=TRENTON | B=Town | C=2017/2018 | D=1.99 | E=5.44
+r570: A=TRURO | B=Town | C=2017/2018 | D=1.83 | E=4.48
+r571: A=WESTVILLE | B=Town | C=2017/2018 | D=2.08 | E=3.69
+r572: A=WINDSOR | B=Town | C=2017/2018 | D=1.9 | E=3.99
+r573: A=WOLFVILLE | B=Town | C=2017/2018 | D=1.45 | E=3.56
+r574: A=YARMOUTH | B=Town | C=2017/2018 | D=1.64 | E=4.26
+r575: A=CAPE BRETON MUN-Suburban | B=Cape Breton Regional | C=2016/2017 | D=1.67 | E=4.85
+r576: A=CITY OF SYDNEY | B=Cape Breton Regional | C=2016/2017 | D=2.256 | E=5.627
+r577: A=DOMINION | B=Cape Breton Regional | C=2016/2017 | D=2.07 | E=5.2
+r578: A=GLACE BAY | B=Cape Breton Regional | C=2016/2017 | D=2.09 | E=5.23
+r579: A=LOUISBOURG | B=Cape Breton Regional | C=2016/2017 | D=2.02 | E=5.26
+r580: A=NEW WATERFORD | B=Cape Breton Regional | C=2016/2017 | D=2.07 | E=5.216
+r581: A=NORTH SYDNEY | B=Cape Breton Regional | C=2016/2017 | D=2.096 | E=5.232
+r582: A=SYDNEY MINES | B=Cape Breton Regional | C=2016/2017 | D=1.981 | E=5.117
+r583: A=BEDFORD | B=Halifax Regional | C=2016/2017 | D=1.21 | E=3.29
+r584: A=COUNTY RURAL | B=Halifax Regional | C=2016/2017 | D=1.16 | E=2.93
+r585: A=COUNTY SUBURBAN | B=Halifax Regional | C=2016/2017 | D=1.18 | E=3.29
+r586: A=COUNTY URBAN | B=Halifax Regional | C=2016/2017 | D=1.21 | E=3.29
+r587: A=DARTMOUTH | B=Halifax Regional | C=2016/2017 | D=1.21 | E=3.29
+r588: A=HALIFAX URBAN CORE | B=Halifax Regional | C=2016/2017 | D=1.21 | E=3.29
+r589: A=LIVERPOOL | B=Region of Queens | C=2016/2017 | D=1.9 | E=3
+r590: A=QUEENS COUNTY | B=Region of Queens | C=2016/2017 | D=1.02 | E=2.12
+r591: A=ANNAPOLIS | B=Rural Municipality | C=2016/2017 | D=0.98 | E=1.8
+r592: A=ANTIGONISH | B=Rural Municipality | C=2016/2017 | D=0.88 | E=1.46
+r593: A=ARGYLE | B=Rural Municipality | C=2016/2017 | D=1.07 | E=2.25
+r594: A=BARRINGTON | B=Rural Municipality | C=2016/2017 | D=1 | E=2.55
+r595: A=CHESTER | B=Rural Municipality | C=2016/2017 | D=0.69 | E=1.53
+r596: A=CLARE | B=Rural Municipality | C=2016/2017 | D=1.04 | E=2.07
+r597: A=COLCHESTER | B=Rural Municipality | C=2016/2017 | D=0.87 | E=2.27
+r598: A=CUMBERLAND | B=Rural Municipality | C=2016/2017 | D=1.04 | E=2.63
+r599: A=DIGBY | B=Rural Municipality | C=2016/2017 | D=1.3 | E=1.85
+r600: A=EAST HANTS | B=Rural Municipality | C=2016/2017 | D=0.87 | E=2.71
+r601: A=GUYSBOROUGH | B=Rural Municipality | C=2016/2017 | D=0.61 | E=2.58
+r602: A=INVERNESS | B=Rural Municipality | C=2016/2017 | D=1.02 | E=1.85
+r603: A=KINGS | B=Rural Municipality | C=2016/2017 | D=0.85 | E=2.29
+r604: A=LUNENBURG | B=Rural Municipality | C=2016/2017 | D=0.81 | E=1.96
+r605: A=PICTOU | B=Rural Municipality | C=2016/2017 | D=0.81 | E=1.82
+r606: A=RICHMOND | B=Rural Municipality | C=2016/2017 | D=0.8 | E=2.1
+r607: A=SHELBURNE | B=Rural Municipality | C=2016/2017 | D=1.26 | E=1.82
+r608: A=ST. MARY'S | B=Rural Municipality | C=2016/2017 | D=0.89 | E=2.2
+r609: A=VICTORIA | B=Rural Municipality | C=2016/2017 | D=1.2 | E=2.1
+r610: A=WEST HANTS | B=Rural Municipality | C=2016/2017 | D=1.02 | E=1.8
+r611: A=YARMOUTH | B=Rural Municipality | C=2016/2017 | D=1.16 | E=2.15
+r612: A=AMHERST | B=Town | C=2016/2017 | D=1.63 | E=4.45
+r613: A=ANNAPOLIS ROYAL | B=Town | C=2016/2017 | D=1.65 | E=3.15
+r614: A=ANTIGONISH | B=Town | C=2016/2017 | D=1.06 | E=2.58
+r615: A=BERWICK | B=Town | C=2016/2017 | D=1.199 | E=3.491
+r616: A=BRIDGEWATER | B=Town | C=2016/2017 | D=1.65 | E=3.99
+r617: A=CLARK'S HARBOR | B=Town | C=2016/2017 | D=1.65 | E=5.58
+r618: A=DIGBY | B=Town | C=2016/2017 | D=1.99 | E=4.24
+r619: A=KENTVILLE | B=Town | C=2016/2017 | D=1.39 | E=3.33
+r620: A=LOCKEPORT | B=Town | C=2016/2017 | D=2.31 | E=5.39
+r621: A=LUNENBURG | B=Town | C=2016/2017 | D=1.31 | E=3.28
+r622: A=MAHONE BAY | B=Town | C=2016/2017 | D=1.16 | E=2.95
+r623: A=MIDDLETON | B=Town | C=2016/2017 | D=1.82 | E=4.3
+r624: A=MULGRAVE | B=Town | C=2016/2017 | D=1.24 | E=4.37
+r625: A=NEW GLASGOW | B=Town | C=2016/2017 | D=1.82 | E=4.4
+r626: A=OXFORD | B=Town | C=2016/2017 | D=1.59 | E=4.98
+r627: A=PARRSBORO | B=Town | C=2016/2017 | D=1.75 | E=3.85
+r628: A=PICTOU | B=Town | C=2016/2017 | D=1.64 | E=4.34
+r629: A=PORT HAWKESBURY | B=Town | C=2016/2017 | D=1.8 | E=4.38
+r630: A=SHELBURNE | B=Town | C=2016/2017 | D=2.04 | E=3.86
+r631: A=STELLARTON | B=Town | C=2016/2017 | D=1.82 | E=4.15
+r632: A=STEWIACKE | B=Town | C=2016/2017 | D=1.67 | E=3.46
+r633: A=TRENTON | B=Town | C=2016/2017 | D=1.99 | E=5.44
+r634: A=TRURO | B=Town | C=2016/2017 | D=1.82 | E=4.48
+r635: A=WESTVILLE | B=Town | C=2016/2017 | D=2.08 | E=3.69
+r636: A=WINDSOR | B=Town | C=2016/2017 | D=1.9 | E=3.99
+r637: A=WOLFVILLE | B=Town | C=2016/2017 | D=1.44 | E=3.56
+r638: A=YARMOUTH | B=Town | C=2016/2017 | D=1.67 | E=4.31
+r639: A=CAPE BRETON MUN-Suburban | B=Cape Breton Regional | C=2015/2016 | D=1.92 | E=5.05
+r640: A=CITY OF SYDNEY | B=Cape Breton Regional | C=2015/2016 | D=2.26 | E=5.63
+r641: A=DOMINION | B=Cape Breton Regional | C=2015/2016 | D=2.06 | E=5.19
+r642: A=GLACE BAY | B=Cape Breton Regional | C=2015/2016 | D=2.08 | E=5.22
+r643: A=LOUISBOURG | B=Cape Breton Regional | C=2015/2016 | D=2.01 | E=5.25
+r644: A=NEW WATERFORD | B=Cape Breton Regional | C=2015/2016 | D=2.07 | E=5.22
+r645: A=NORTH SYDNEY | B=Cape Breton Regional | C=2015/2016 | D=2.1 | E=5.23
+r646: A=SYDNEY MINES | B=Cape Breton Regional | C=2015/2016 | D=1.98 | E=5.12
+r647: A=BEDFORD | B=Halifax Regional | C=2015/2016 | D=1.21 | E=3.36
+r648: A=COUNTY RURAL | B=Halifax Regional | C=2015/2016 | D=1.16 | E=2.98
+r649: A=COUNTY SUBURBAN | B=Halifax Regional | C=2015/2016 | D=1.18 | E=3.36
+r650: A=COUNTY URBAN | B=Halifax Regional | C=2015/2016 | D=1.21 | E=3.36
+r651: A=DARTMOUTH | B=Halifax Regional | C=2015/2016 | D=1.21 | E=3.36
+r652: A=HALIFAX URBAN CORE | B=Halifax Regional | C=2015/2016 | D=1.21 | E=3.36
+r653: A=LIVERPOOL | B=Region of Queens | C=2015/2016 | D=1.87 | E=2.95
+r654: A=QUEENS COUNTY | B=Region of Queens | C=2015/2016 | D=0.99 | E=2.07
+r655: A=ANNAPOLIS | B=Rural Municipality | C=2015/2016 | D=0.98 | E=1.8
+r656: A=ANTIGONISH | B=Rural Municipality | C=2015/2016 | D=0.88 | E=1.46
+r657: A=ARGYLE | B=Rural Municipality | C=2015/2016 | D=1.07 | E=2.25
+r658: A=BARRINGTON | B=Rural Municipality | C=2015/2016 | D=1 | E=2.55
+r659: A=CHESTER | B=Rural Municipality | C=2015/2016 | D=0.69 | E=1.53
+r660: A=CLARE | B=Rural Municipality | C=2015/2016 | D=1.04 | E=2.07
+r661: A=COLCHESTER | B=Rural Municipality | C=2015/2016 | D=0.85 | E=2.25
+r662: A=CUMBERLAND | B=Rural Municipality | C=2015/2016 | D=1.04 | E=2.63
+r663: A=DIGBY | B=Rural Municipality | C=2015/2016 | D=1.3 | E=1.85
+r664: A=EAST HANTS | B=Rural Municipality | C=2015/2016 | D=0.86 | E=2.7
+r665: A=GUYSBOROUGH | B=Rural Municipality | C=2015/2016 | D=0.61 | E=2.58
+r666: A=INVERNESS | B=Rural Municipality | C=2015/2016 | D=1.02 | E=1.85
+r667: A=KINGS | B=Rural Municipality | C=2015/2016 | D=0.85 | E=2.29
+r668: A=LUNENBURG | B=Rural Municipality | C=2015/2016 | D=0.81 | E=1.96
+r669: A=PICTOU | B=Rural Municipality | C=2015/2016 | D=0.81 | E=1.82
+r670: A=RICHMOND | B=Rural Municipality | C=2015/2016 | D=0.78 | E=2.08
+r671: A=SHELBURNE | B=Rural Municipality | C=2015/2016 | D=1.26 | E=1.82
+r672: A=ST. MARY'S | B=Rural Municipality | C=2015/2016 | D=0.87 | E=2.18
+r673: A=VICTORIA | B=Rural Municipality | C=2015/2016 | D=1.2 | E=2.1
+r674: A=WEST HANTS | B=Rural Municipality | C=2015/2016 | D=1.01 | E=1.8
+r675: A=YARMOUTH | B=Rural Municipality | C=2015/2016 | D=1.16 | E=2.15
+r676: A=AMHERST | B=Town | C=2015/2016 | D=1.63 | E=4.45
+r677: A=ANNAPOLIS ROYAL | B=Town | C=2015/2016 | D=1.65 | E=3.15
+r678: A=ANTIGONISH | B=Town | C=2015/2016 | D=1.04 | E=2.57
+r679: A=BERWICK | B=Town | C=2015/2016 | D=1.21 | E=3.5
+r680: A=BRIDGEWATER | B=Town | C=2015/2016 | D=1.65 | E=3.99
+r681: A=CLARK'S HARBOR | B=Town | C=2015/2016 | D=1.65 | E=5.58
+r682: A=DIGBY | B=Town | C=2015/2016 | D=1.99 | E=4.18
+r683: A=HANTSPORT | B=Town | C=2015/2016 | D=1.66 | E=3.82
+r684: A=KENTVILLE | B=Town | C=2015/2016 | D=1.37 | E=3.33
+r685: A=LOCKEPORT | B=Town | C=2015/2016 | D=2.31 | E=5.39
+r686: A=LUNENBURG | B=Town | C=2015/2016 | D=1.31 | E=3.28
+r687: A=MAHONE BAY | B=Town | C=2015/2016 | D=1.11 | E=2.86
+r688: A=MIDDLETON | B=Town | C=2015/2016 | D=1.81 | E=4.29
+r689: A=MULGRAVE | B=Town | C=2015/2016 | D=1.29 | E=4.42
+r690: A=NEW GLASGOW | B=Town | C=2015/2016 | D=1.82 | E=4.4
+r691: A=OXFORD | B=Town | C=2015/2016 | D=1.59 | E=4.98
+r692: A=PARRSBORO | B=Town | C=2015/2016 | D=1.75 | E=3.85
+r693: A=PICTOU | B=Town | C=2015/2016 | D=1.63 | E=4.33
+r694: A=PORT HAWKESBURY | B=Town | C=2015/2016 | D=1.8 | E=4.38
+r695: A=SHELBURNE | B=Town | C=2015/2016 | D=2.04 | E=3.86
+r696: A=STELLARTON | B=Town | C=2015/2016 | D=1.82 | E=4.15
+r697: A=STEWIACKE | B=Town | C=2015/2016 | D=1.67 | E=3.46
+r698: A=TRENTON | B=Town | C=2015/2016 | D=1.99 | E=5.44
+r699: A=TRURO | B=Town | C=2015/2016 | D=1.8 | E=4.47
+r700: A=WESTVILLE | B=Town | C=2015/2016 | D=2.08 | E=3.69
+r701: A=WINDSOR | B=Town | C=2015/2016 | D=1.9 | E=3.99
+r702: A=WOLFVILLE | B=Town | C=2015/2016 | D=1.43 | E=3.55
+r703: A=YARMOUTH | B=Town | C=2015/2016 | D=1.71 | E=4.39
+r704: A=CAPE BRETON MUN-Suburban | B=Cape Breton Regional | C=2014/2015 | D=1.92 | E=5.05
+r705: A=CITY OF SYDNEY | B=Cape Breton Regional | C=2014/2015 | D=2.26 | E=5.63
+r706: A=DOMINION | B=Cape Breton Regional | C=2014/2015 | D=2.06 | E=5.19
+r707: A=GLACE BAY | B=Cape Breton Regional | C=2014/2015 | D=2.08 | E=5.22
+r708: A=LOUISBOURG | B=Cape Breton Regional | C=2014/2015 | D=2.01 | E=5.25
+r709: A=NEW WATERFORD | B=Cape Breton Regional | C=2014/2015 | D=2.07 | E=5.22
+r710: A=NORTH SYDNEY | B=Cape Breton Regional | C=2014/2015 | D=2.1 | E=5.23
+r711: A=SYDNEY MINES | B=Cape Breton Regional | C=2014/2015 | D=1.98 | E=5.12
+r712: A=BEDFORD | B=Halifax Regional | C=2014/2015 | D=1.21 | E=3.4
+r713: A=COUNTY RURAL | B=Halifax Regional | C=2014/2015 | D=1.15 | E=3
+r714: A=COUNTY SUBURBAN | B=Halifax Regional | C=2014/2015 | D=1.18 | E=3.4
+r715: A=COUNTY URBAN | B=Halifax Regional | C=2014/2015 | D=1.21 | E=3.4
+r716: A=DARTMOUTH | B=Halifax Regional | C=2014/2015 | D=1.21 | E=3.4
+r717: A=HALIFAX URBAN CORE | B=Halifax Regional | C=2014/2015 | D=1.21 | E=3.4
+r718: A=LIVERPOOL | B=Region of Queens | C=2014/2015 | D=1.85 | E=2.95
+r719: A=QUEENS COUNTY | B=Region of Queens | C=2014/2015 | D=0.97 | E=2.07
+r720: A=ANNAPOLIS | B=Rural Municipality | C=2014/2015 | D=0.98 | E=1.8
+r721: A=ANTIGONISH | B=Rural Municipality | C=2014/2015 | D=0.88 | E=1.46
+r722: A=ARGYLE | B=Rural Municipality | C=2014/2015 | D=1.07 | E=2.25
+r723: A=BARRINGTON | B=Rural Municipality | C=2014/2015 | D=1 | E=2.55
+r724: A=CHESTER | B=Rural Municipality | C=2014/2015 | D=0.69 | E=1.53
+r725: A=CLARE | B=Rural Municipality | C=2014/2015 | D=1.04 | E=2.07
+r726: A=COLCHESTER | B=Rural Municipality | C=2014/2015 | D=0.85 | E=2.25
+r727: A=CUMBERLAND | B=Rural Municipality | C=2014/2015 | D=1.04 | E=2.63
+r728: A=DIGBY | B=Rural Municipality | C=2014/2015 | D=1.3 | E=1.85
+r729: A=EAST HANTS | B=Rural Municipality | C=2014/2015 | D=0.87 | E=2.7
+r730: A=GUYSBOROUGH | B=Rural Municipality | C=2014/2015 | D=0.61 | E=2.58
+r731: A=INVERNESS | B=Rural Municipality | C=2014/2015 | D=1.02 | E=1.85
+r732: A=KINGS | B=Rural Municipality | C=2014/2015 | D=0.85 | E=2.29
+r733: A=LUNENBURG | B=Rural Municipality | C=2014/2015 | D=0.81 | E=1.96
+r734: A=PICTOU | B=Rural Municipality | C=2014/2015 | D=0.81 | E=1.82
+r735: A=RICHMOND | B=Rural Municipality | C=2014/2015 | D=0.77 | E=2.07
+r736: A=SHELBURNE | B=Rural Municipality | C=2014/2015 | D=1.26 | E=1.82
+r737: A=ST. MARY'S | B=Rural Municipality | C=2014/2015 | D=0.84 | E=2.15
+r738: A=VICTORIA | B=Rural Municipality | C=2014/2015 | D=1.2 | E=2.1
+r739: A=WEST HANTS | B=Rural Municipality | C=2014/2015 | D=0.97 | E=1.75
+r740: A=YARMOUTH | B=Rural Municipality | C=2014/2015 | D=1.16 | E=2.15
+r741: A=AMHERST | B=Town | C=2014/2015 | D=1.63 | E=4.45
+r742: A=ANNAPOLIS ROYAL | B=Town | C=2014/2015 | D=1.65 | E=3.15
+r743: A=ANTIGONISH | B=Town | C=2014/2015 | D=1.02 | E=2.55
+r744: A=BERWICK | B=Town | C=2014/2015 | D=1.2 | E=3.49
+r745: A=BRIDGETOWN | B=Town | C=2014/2015 | D=2.13 | E=3.93
+r746: A=BRIDGEWATER | B=Town | C=2014/2015 | D=1.65 | E=3.99
+r747: A=CLARK'S HARBOR | B=Town | C=2014/2015 | D=1.65 | E=5.58
+r748: A=DIGBY | B=Town | C=2014/2015 | D=1.99 | E=4.18
+r749: A=HANTSPORT | B=Town | C=2014/2015 | D=1.66 | E=3.82
+r750: A=KENTVILLE | B=Town | C=2014/2015 | D=1.38 | E=3.36
+r751: A=LOCKEPORT | B=Town | C=2014/2015 | D=2.28 | E=5.36
+r752: A=LUNENBURG | B=Town | C=2014/2015 | D=1.29 | E=3.28
+r753: A=MAHONE BAY | B=Town | C=2014/2015 | D=1.15 | E=2.91
+r754: A=MIDDLETON | B=Town | C=2014/2015 | D=1.79 | E=4.27
+r755: A=MULGRAVE | B=Town | C=2014/2015 | D=1.26 | E=4.39
+r756: A=NEW GLASGOW | B=Town | C=2014/2015 | D=1.82 | E=4.4
+r757: A=OXFORD | B=Town | C=2014/2015 | D=1.6 | E=4.99
+r758: A=PARRSBORO | B=Town | C=2014/2015 | D=1.8 | E=3.99
+r759: A=PICTOU | B=Town | C=2014/2015 | D=1.63 | E=4.33
+r760: A=PORT HAWKESBURY | B=Town | C=2014/2015 | D=1.8 | E=4.38
+r761: A=SHELBURNE | B=Town | C=2014/2015 | D=2.04 | E=3.86
+r762: A=SPRINGHILL | B=Town | C=2014/2015 | D=2.25 | E=5.53
+r763: A=STELLARTON | B=Town | C=2014/2015 | D=1.82 | E=4.15
+r764: A=STEWIACKE | B=Town | C=2014/2015 | D=1.7 | E=3.41
+r765: A=TRENTON | B=Town | C=2014/2015 | D=1.99 | E=5.49
+r766: A=TRURO | B=Town | C=2014/2015 | D=1.78 | E=4.46
+r767: A=WESTVILLE | B=Town | C=2014/2015 | D=2.08 | E=3.69
+r768: A=WINDSOR | B=Town | C=2014/2015 | D=1.9 | E=3.99
+r769: A=WOLFVILLE | B=Town | C=2014/2015 | D=1.43 | E=3.55
+r770: A=YARMOUTH | B=Town | C=2014/2015 | D=1.74 | E=4.45
+r771: A=CAPE BRETON MUN-Suburban | B=Cape Breton Regional | C=2013/2014 | D=1.66 | E=4.76
+r772: A=CITY OF SYDNEY | B=Cape Breton Regional | C=2013/2014 | D=2.28 | E=5.65
+r773: A=DOMINION | B=Cape Breton Regional | C=2013/2014 | D=2.08 | E=4.98
+r774: A=GLACE BAY | B=Cape Breton Regional | C=2013/2014 | D=2.1 | E=4.98
+r775: A=LOUISBOURG | B=Cape Breton Regional | C=2013/2014 | D=2.03 | E=4.98
+r776: A=NEW WATERFORD | B=Cape Breton Regional | C=2013/2014 | D=2.09 | E=4.98
+r777: A=NORTH SYDNEY | B=Cape Breton Regional | C=2013/2014 | D=2.12 | E=4.98
+r778: A=SYDNEY MINES | B=Cape Breton Regional | C=2013/2014 | D=2 | E=4.98
+r779: A=BEDFORD | B=Halifax Regional | C=2013/2014 | D=1.21 | E=3.55
+r780: A=COUNTY RURAL | B=Halifax Regional | C=2013/2014 | D=1.16 | E=3.2
+r781: A=COUNTY SUBURBAN | B=Halifax Regional | C=2013/2014
+r782: A=COUNTY URBAN | B=Halifax Regional | C=2013/2014 | D=1.21 | E=3.55
+r783: A=DARTMOUTH | B=Halifax Regional | C=2013/2014 | D=1.21 | E=3.55
+r784: A=HALIFAX URBAN CORE | B=Halifax Regional | C=2013/2014 | D=1.21 | E=3.55
+r785: A=LIVERPOOL | B=Region of Queens | C=2013/2014 | D=1.86 | E=2.96
+r786: A=QUEENS COUNTY | B=Region of Queens | C=2013/2014 | D=0.97 | E=2.07
+r787: A=ANNAPOLIS | B=Rural Municipality | C=2013/2014 | D=0.98 | E=1.8
+r788: A=ANTIGONISH | B=Rural Municipality | C=2013/2014 | D=0.88 | E=1.46
+r789: A=ARGYLE | B=Rural Municipality | C=2013/2014 | D=1.07 | E=2.25
+r790: A=BARRINGTON | B=Rural Municipality | C=2013/2014 | D=1.06 | E=2.62
+r791: A=CHESTER | B=Rural Municipality | C=2013/2014 | D=0.66 | E=1.53
+r792: A=CLARE | B=Rural Municipality | C=2013/2014 | D=1.02 | E=2.07
+r793: A=COLCHESTER | B=Rural Municipality | C=2013/2014 | D=0.84 | E=2.25
+r794: A=CUMBERLAND | B=Rural Municipality | C=2013/2014 | D=1.04 | E=2.63
+r795: A=DIGBY | B=Rural Municipality | C=2013/2014 | D=1.3 | E=1.85
+r796: A=EAST HANTS | B=Rural Municipality | C=2013/2014 | D=0.87 | E=2.7
+r797: A=GUYSBOROUGH | B=Rural Municipality | C=2013/2014 | D=0.61 | E=2.58
+r798: A=INVERNESS | B=Rural Municipality | C=2013/2014 | D=1.02 | E=1.85
+r799: A=KINGS | B=Rural Municipality | C=2013/2014 | D=0.85 | E=2.29
+r800: A=LUNENBURG | B=Rural Municipality | C=2013/2014 | D=0.81 | E=1.96
+r801: A=PICTOU | B=Rural Municipality | C=2013/2014 | D=0.81 | E=1.82
+r802: A=RICHMOND | B=Rural Municipality | C=2013/2014 | D=0.77 | E=2.07
+r803: A=SHELBURNE | B=Rural Municipality | C=2013/2014 | D=1.28 | E=1.82
+r804: A=ST. MARY'S | B=Rural Municipality | C=2013/2014 | D=0.82 | E=2.13
+r805: A=VICTORIA | B=Rural Municipality | C=2013/2014 | D=1.2 | E=2.1
+r806: A=WEST HANTS | B=Rural Municipality | C=2013/2014 | D=0.92 | E=1.68
+r807: A=YARMOUTH | B=Rural Municipality | C=2013/2014 | D=1.15 | E=2.15
+r808: A=AMHERST | B=Town | C=2013/2014 | D=1.63 | E=4.45
+r809: A=ANNAPOLIS ROYAL | B=Town | C=2013/2014 | D=1.65 | E=3.15
+r810: A=ANTIGONISH | B=Town | C=2013/2014 | D=1 | E=2.53
+r811: A=BERWICK | B=Town | C=2013/2014 | D=1.51 | E=3.8
+r812: A=BRIDGETOWN | B=Town | C=2013/2014 | D=2.13 | E=3.93
+r813: A=BRIDGEWATER | B=Town | C=2013/2014 | D=1.65 | E=3.99
+r814: A=CLARK'S HARBOR | B=Town | C=2013/2014 | D=1.65 | E=5.58
+r815: A=DIGBY | B=Town | C=2013/2014 | D=1.99 | E=4.18
+r816: A=HANTSPORT | B=Town | C=2013/2014 | D=1.69 | E=3.85
+r817: A=KENTVILLE | B=Town | C=2013/2014 | D=1.37 | E=3.38
+r818: A=LOCKEPORT | B=Town | C=2013/2014 | D=2.28 | E=5.36
+r819: A=LUNENBURG | B=Town | C=2013/2014 | D=1.28 | E=3.26
+r820: A=MAHONE BAY | B=Town | C=2013/2014 | D=1.15 | E=2.91
+r821: A=MIDDLETON | B=Town | C=2013/2014 | D=1.78 | E=4.26
+r822: A=MULGRAVE | B=Town | C=2013/2014 | D=1.29 | E=4.43
+r823: A=NEW GLASGOW | B=Town | C=2013/2014 | D=1.82 | E=4.4
+r824: A=OXFORD | B=Town | C=2013/2014 | D=1.59 | E=4.98
+r825: A=PARRSBORO | B=Town | C=2013/2014 | D=1.99 | E=4.13
+r826: A=PICTOU | B=Town | C=2013/2014 | D=1.86 | E=4.39
+r827: A=PORT HAWKESBURY | B=Town | C=2013/2014 | D=1.78 | E=4.38
+r828: A=SHELBURNE | B=Town | C=2013/2014 | D=2.04 | E=3.86
+r829: A=SPRINGHILL | B=Town | C=2013/2014 | D=2.25 | E=5.53
+r830: A=STELLARTON | B=Town | C=2013/2014 | D=1.82 | E=4.15
+r831: A=STEWIACKE | B=Town | C=2013/2014 | D=1.7 | E=3.41
+r832: A=TRENTON | B=Town | C=2013/2014 | D=1.99 | E=5.49
+r833: A=TRURO | B=Town | C=2013/2014 | D=1.77 | E=4.45
+r834: A=WESTVILLE | B=Town | C=2013/2014 | D=2.08 | E=3.69
+r835: A=WINDSOR | B=Town | C=2013/2014 | D=1.96 | E=4.08
+r836: A=WOLFVILLE | B=Town | C=2013/2014 | D=1.43 | E=3.55
+r837: A=YARMOUTH | B=Town | C=2013/2014 | D=1.74 | E=4.51
+r838: A=CAPE BRETON MUN-Suburban | B=Cape Breton Regional | C=2012/2013 | D=1.64 | E=4.74
+r839: A=CITY OF SYDNEY | B=Cape Breton Regional | C=2012/2013 | D=2.25 | E=5.62
+r840: A=DOMINION | B=Cape Breton Regional | C=2012/2013 | D=2.05 | E=4.95
+r841: A=GLACE BAY | B=Cape Breton Regional | C=2012/2013 | D=2.08 | E=4.95
+r842: A=LOUISBOURG | B=Cape Breton Regional | C=2012/2013 | D=2 | E=4.95
+r843: A=NEW WATERFORD | B=Cape Breton Regional | C=2012/2013 | D=2.06 | E=4.95
+r844: A=NORTH SYDNEY | B=Cape Breton Regional | C=2012/2013 | D=2.09 | E=4.95
+r845: A=SYDNEY MINES | B=Cape Breton Regional | C=2012/2013 | D=1.97 | E=4.95
+r846: A=BEDFORD | B=Halifax Regional | C=2012/2013 | D=1.24 | E=3.61
+r847: A=COUNTY RURAL | B=Halifax Regional | C=2012/2013 | D=1.17 | E=3.17
+r848: A=COUNTY SUBURBAN | B=Halifax Regional | C=2012/2013 | D=1.21 | E=3.6
+r849: A=COUNTY URBAN | B=Halifax Regional | C=2012/2013 | D=1.24 | E=3.61
+r850: A=DARTMOUTH | B=Halifax Regional | C=2012/2013 | D=1.24 | E=3.61
+r851: A=HALIFAX | B=Halifax Regional | C=2012/2013 | D=1.22 | E=3.6
+r852: A=HALIFAX URBAN CORE | B=Halifax Regional | C=2012/2013 | D=1.24 | E=3.61
+r853: A=LIVERPOOL | B=Region of Queens | C=2012/2013 | D=1.84 | E=2.98
+r854: A=QUEENS COUNTY | B=Region of Queens | C=2012/2013 | D=0.93 | E=2.07
+r855: A=ANNAPOLIS | B=Rural Municipality | C=2012/2013 | D=0.98 | E=1.8
+r856: A=ANTIGONISH | B=Rural Municipality | C=2012/2013 | D=0.88 | E=1.48
+r857: A=ARGYLE | B=Rural Municipality | C=2012/2013 | D=1.07 | E=2.25
+r858: A=BARRINGTON | B=Rural Municipality | C=2012/2013 | D=1.06 | E=2.63
+r859: A=CHESTER | B=Rural Municipality | C=2012/2013 | D=0.64 | E=1.54
+r860: A=CLARE | B=Rural Municipality | C=2012/2013 | D=1.02 | E=2.07
+r861: A=COLCHESTER | B=Rural Municipality | C=2012/2013 | D=0.84 | E=2.25
+r862: A=CUMBERLAND | B=Rural Municipality | C=2012/2013 | D=1.04 | E=2.63
+r863: A=DIGBY | B=Rural Municipality | C=2012/2013 | D=1.3 | E=1.85
+r864: A=EAST HANTS | B=Rural Municipality | C=2012/2013 | D=0.88 | E=2.71
+r865: A=GUYSBOROUGH | B=Rural Municipality | C=2012/2013 | D=0.61 | E=2.58
+r866: A=INVERNESS | B=Rural Municipality | C=2012/2013 | D=1.02 | E=1.85
+r867: A=KINGS | B=Rural Municipality | C=2012/2013 | D=0.85 | E=2.29
+r868: A=LUNENBURG | B=Rural Municipality | C=2012/2013 | D=0.84 | E=1.98
+r869: A=PICTOU | B=Rural Municipality | C=2012/2013 | D=0.81 | E=1.82
+r870: A=RICHMOND | B=Rural Municipality | C=2012/2013 | D=0.75 | E=2.01
+r871: A=SHELBURNE | B=Rural Municipality | C=2012/2013 | D=1.28 | E=1.82
+r872: A=ST. MARY'S | B=Rural Municipality | C=2012/2013 | D=0.82 | E=2.13
+r873: A=VICTORIA | B=Rural Municipality | C=2012/2013 | D=1.2 | E=2.15
+r874: A=WEST HANTS | B=Rural Municipality | C=2012/2013 | D=0.94 | E=1.68
+r875: A=YARMOUTH | B=Rural Municipality | C=2012/2013 | D=1.15 | E=2.15
+r876: A=AMHERST | B=Town | C=2012/2013 | D=1.66 | E=4.55
+r877: A=ANNAPOLIS ROYAL | B=Town | C=2012/2013 | D=1.7 | E=3.15
+r878: A=ANTIGONISH | B=Town | C=2012/2013 | D=1 | E=2.53
+r879: A=BERWICK | B=Town | C=2012/2013 | D=1.59 | E=3.88
+r880: A=BRIDGETOWN | B=Town | C=2012/2013 | D=2.1 | E=3.9
+r881: A=BRIDGEWATER | B=Town | C=2012/2013 | D=1.65 | E=3.99
+r882: A=CANSO | B=Town | C=2012/2013 | D=2.35 | E=4.08
+r883: A=CLARK'S HARBOR | B=Town | C=2012/2013 | D=1.65 | E=5.58
+r884: A=DIGBY | B=Town | C=2012/2013 | D=1.94 | E=3.99
+r885: A=HANTSPORT | B=Town | C=2012/2013 | D=1.69 | E=3.85
+r886: A=KENTVILLE | B=Town | C=2012/2013 | D=1.36 | E=3.47
+r887: A=LOCKEPORT | B=Town | C=2012/2013 | D=2.28 | E=5.36
+r888: A=LUNENBURG | B=Town | C=2012/2013 | D=1.21 | E=3.19
+r889: A=MAHONE BAY | B=Town | C=2012/2013 | D=1.15 | E=2.88
+r890: A=MIDDLETON | B=Town | C=2012/2013 | D=1.78 | E=4.26
+r891: A=MULGRAVE | B=Town | C=2012/2013 | D=1.28 | E=4.42
+r892: A=NEW GLASGOW | B=Town | C=2012/2013 | D=1.82 | E=4.4
+r893: A=OXFORD | B=Town | C=2012/2013 | D=1.59 | E=4.98
+r894: A=PARRSBORO | B=Town | C=2012/2013 | D=2 | E=4.15
+r895: A=PICTOU | B=Town | C=2012/2013 | D=1.86 | E=4.39
+r896: A=PORT HAWKESBURY | B=Town | C=2012/2013 | D=1.62 | E=4.27
+r897: A=SHELBURNE | B=Town | C=2012/2013 | D=2.06 | E=3.81
+r898: A=SPRINGHILL | B=Town | C=2012/2013 | D=2.25 | E=5.53
+r899: A=STELLARTON | B=Town | C=2012/2013 | D=1.82 | E=4.15
+r900: A=STEWIACKE | B=Town | C=2012/2013 | D=1.7 | E=3.41
+r901: A=TRENTON | B=Town | C=2012/2013 | D=1.99 | E=5.49
+r902: A=TRURO | B=Town | C=2012/2013 | D=1.76 | E=4.44
+r903: A=WESTVILLE | B=Town | C=2012/2013 | D=2.09 | E=3.8
+r904: A=WINDSOR | B=Town | C=2012/2013 | D=1.96 | E=4.08
+r905: A=WOLFVILLE | B=Town | C=2012/2013 | D=1.43 | E=3.55
+r906: A=YARMOUTH | B=Town | C=2012/2013 | D=1.75 | E=4.52
+r907: A=CAPE BRETON MUN-Suburban | B=Cape Breton Regional | C=2011/2012 | D=1.62 | E=4.72
+r908: A=CITY OF SYDNEY | B=Cape Breton Regional | C=2011/2012 | D=2.22 | E=5.59
+r909: A=DOMINION | B=Cape Breton Regional | C=2011/2012 | D=2.02 | E=4.92
+r910: A=GLACE BAY | B=Cape Breton Regional | C=2011/2012 | D=2.04 | E=4.92
+r911: A=LOUISBOURG | B=Cape Breton Regional | C=2011/2012 | D=1.97 | E=4.92
+r912: A=NEW WATERFORD | B=Cape Breton Regional | C=2011/2012 | D=2.03 | E=4.92
+r913: A=NORTH SYDNEY | B=Cape Breton Regional | C=2011/2012 | D=2.06 | E=4.92
+r914: A=SYDNEY MINES | B=Cape Breton Regional | C=2011/2012 | D=1.94 | E=4.92
+r915: A=BEDFORD | B=Halifax Regional | C=2011/2012 | D=1.28 | E=3.8
+r916: A=COUNTY RURAL | B=Halifax Regional | C=2011/2012 | D=1.22 | E=3.37
+r917: A=COUNTY SUBURBAN | B=Halifax Regional | C=2011/2012 | D=1.25 | E=3.78
+r918: A=COUNTY URBAN | B=Halifax Regional | C=2011/2012 | D=1.28 | E=3.8
+r919: A=DARTMOUTH | B=Halifax Regional | C=2011/2012 | D=1.28 | E=3.8
+r920: A=HALIFAX | B=Halifax Regional | C=2011/2012 | D=1.27 | E=3.78
+r921: A=HALIFAX URBAN CORE | B=Halifax Regional | C=2011/2012 | D=1.28 | E=3.8
+r922: A=LIVERPOOL | B=Region of Queens | C=2011/2012 | D=1.81 | E=2.95
+r923: A=QUEENS COUNTY | B=Region of Queens | C=2011/2012 | D=0.9 | E=2.04
+r924: A=ANNAPOLIS | B=Rural Municipality | C=2011/2012 | D=0.98 | E=1.8
+r925: A=ANTIGONISH | B=Rural Municipality | C=2011/2012 | D=0.88 | E=1.48
+r926: A=ARGYLE | B=Rural Municipality | C=2011/2012 | D=1.07 | E=2.25
+r927: A=BARRINGTON | B=Rural Municipality | C=2011/2012 | D=1.06 | E=2.63
+r928: A=CHESTER | B=Rural Municipality | C=2011/2012 | D=0.64 | E=1.54
+r929: A=CLARE | B=Rural Municipality | C=2011/2012 | D=1.02 | E=2.07
+r930: A=COLCHESTER | B=Rural Municipality | C=2011/2012 | D=0.83 | E=2.25
+r931: A=CUMBERLAND | B=Rural Municipality | C=2011/2012 | D=1.04 | E=2.63
+r932: A=DIGBY | B=Rural Municipality | C=2011/2012 | D=1.3 | E=1.85
+r933: A=EAST HANTS | B=Rural Municipality | C=2011/2012 | D=0.89 | E=2.7
+r934: A=GUYSBOROUGH | B=Rural Municipality | C=2011/2012 | D=0.61 | E=2.58
+r935: A=INVERNESS | B=Rural Municipality | C=2011/2012 | D=1.02 | E=1.85
+r936: A=KINGS | B=Rural Municipality | C=2011/2012 | D=0.85 | E=2.29
+r937: A=LUNENBURG | B=Rural Municipality | C=2011/2012 | D=0.84 | E=2.08
+r938: A=PICTOU | B=Rural Municipality | C=2011/2012 | D=0.81 | E=1.82
+r939: A=RICHMOND | B=Rural Municipality | C=2011/2012 | D=0.75 | E=2.01
+r940: A=SHELBURNE | B=Rural Municipality | C=2011/2012 | D=1.28 | E=1.82
+r941: A=ST. MARY'S | B=Rural Municipality | C=2011/2012 | D=0.82 | E=2.13
+r942: A=VICTORIA | B=Rural Municipality | C=2011/2012 | D=1.22 | E=2.19
+r943: A=WEST HANTS | B=Rural Municipality | C=2011/2012 | D=0.91 | E=1.6
+r944: A=YARMOUTH | B=Rural Municipality | C=2011/2012 | D=1.15 | E=2.15
+r945: A=AMHERST | B=Town | C=2011/2012 | D=1.67 | E=4.6
+r946: A=ANNAPOLIS ROYAL | B=Town | C=2011/2012 | D=1.7 | E=3.15
+r947: A=ANTIGONISH | B=Town | C=2011/2012 | D=0.97 | E=2.5
+r948: A=BERWICK | B=Town | C=2011/2012 | D=1.62 | E=3.91
+r949: A=BRIDGETOWN | B=Town | C=2011/2012 | D=2.01 | E=3.79
+r950: A=BRIDGEWATER | B=Town | C=2011/2012 | D=1.67 | E=4.06
+r951: A=CANSO | B=Town | C=2011/2012 | D=2.35 | E=4.08
+r952: A=CLARK'S HARBOR | B=Town | C=2011/2012 | D=1.65 | E=5.58
+r953: A=DIGBY | B=Town | C=2011/2012 | D=1.92 | E=3.89
+r954: A=HANTSPORT | B=Town | C=2011/2012 | D=1.66 | E=3.69
+r955: A=KENTVILLE | B=Town | C=2011/2012 | D=1.36 | E=3.48
+r956: A=LOCKEPORT | B=Town | C=2011/2012 | D=2.28 | E=5.36
+r957: A=LUNENBURG | B=Town | C=2011/2012 | D=1.28 | E=3.26
+r958: A=MAHONE BAY | B=Town | C=2011/2012 | D=1.18 | E=2.9
+r959: A=MIDDLETON | B=Town | C=2011/2012 | D=1.8 | E=4.3
+r960: A=MULGRAVE | B=Town | C=2011/2012 | D=1.3 | E=4.43
+r961: A=NEW GLASGOW | B=Town | C=2011/2012 | D=1.82 | E=4.4
+r962: A=OXFORD | B=Town | C=2011/2012 | D=1.59 | E=4.98
+r963: A=PARRSBORO | B=Town | C=2011/2012 | D=2.04 | E=4.17
+r964: A=PICTOU | B=Town | C=2011/2012 | D=1.88 | E=4.4
+r965: A=PORT HAWKESBURY | B=Town | C=2011/2012 | D=1.62 | E=4.25
+r966: A=SHELBURNE | B=Town | C=2011/2012 | D=2.06 | E=3.81
+r967: A=SPRINGHILL | B=Town | C=2011/2012 | D=2.25 | E=5.53
+r968: A=STELLARTON | B=Town | C=2011/2012 | D=1.82 | E=4.15
+r969: A=STEWIACKE | B=Town | C=2011/2012 | D=1.7 | E=3.41
+r970: A=TRENTON | B=Town | C=2011/2012 | D=1.99 | E=5.49
+r971: A=TRURO | B=Town | C=2011/2012 | D=1.76 | E=4.44
+r972: A=WESTVILLE | B=Town | C=2011/2012 | D=2.13 | E=3.8
+r973: A=WINDSOR | B=Town | C=2011/2012 | D=1.96 | E=4.08
+r974: A=WOLFVILLE | B=Town | C=2011/2012 | D=1.43 | E=3.55
+r975: A=YARMOUTH | B=Town | C=2011/2012 | D=1.75 | E=4.52
+r976: A=CAPE BRETON MUN-Suburban | B=Cape Breton Regional | C=2010/2011 | D=1.61 | E=4.7
+r977: A=CITY OF SYDNEY | B=Cape Breton Regional | C=2010/2011 | D=2.19 | E=5.56
+r978: A=DOMINION | B=Cape Breton Regional | C=2010/2011 | D=1.99 | E=4.89
+r979: A=GLACE BAY | B=Cape Breton Regional | C=2010/2011 | D=2.01 | E=4.89
+r980: A=LOUISBOURG | B=Cape Breton Regional | C=2010/2011 | D=1.94 | E=4.89
+r981: A=NEW WATERFORD | B=Cape Breton Regional | C=2010/2011 | D=2 | E=4.89
+r982: A=NORTH SYDNEY | B=Cape Breton Regional | C=2010/2011 | D=2.03 | E=4.89
+r983: A=SYDNEY MINES | B=Cape Breton Regional | C=2010/2011 | D=1.91 | E=4.89
+r984: A=BEDFORD | B=Halifax Regional | C=2010/2011 | D=1.31 | E=3.84
+r985: A=COUNTY RURAL | B=Halifax Regional | C=2010/2011 | D=1.24 | E=3.39
+r986: A=COUNTY SUBURBAN | B=Halifax Regional | C=2010/2011 | D=1.27 | E=3.83
+r987: A=COUNTY URBAN | B=Halifax Regional | C=2010/2011 | D=1.31 | E=3.84
+r988: A=DARTMOUTH | B=Halifax Regional | C=2010/2011 | D=1.31 | E=3.84
+r989: A=HALIFAX | B=Halifax Regional | C=2010/2011 | D=1.29 | E=3.83
+r990: A=HALIFAX URBAN CORE | B=Halifax Regional | C=2010/2011 | D=1.31 | E=3.84
+r991: A=LIVERPOOL | B=Region of Queens | C=2010/2011 | D=1.87 | E=3.01
+r992: A=QUEENS COUNTY | B=Region of Queens | C=2010/2011 | D=0.9 | E=2.04
+r993: A=ANNAPOLIS | B=Rural Municipality | C=2010/2011 | D=0.98 | E=1.8
+r994: A=ANTIGONISH | B=Rural Municipality | C=2010/2011 | D=0.88 | E=1.48
+r995: A=ARGYLE | B=Rural Municipality | C=2010/2011 | D=1.07 | E=2.25
+r996: A=BARRINGTON | B=Rural Municipality | C=2010/2011 | D=1.06 | E=2.63
+r997: A=CHESTER | B=Rural Municipality | C=2010/2011 | D=0.63 | E=1.53
+r998: A=CLARE | B=Rural Municipality | C=2010/2011 | D=1.02 | E=2.07
+r999: A=COLCHESTER | B=Rural Municipality | C=2010/2011 | D=0.82 | E=2.25
+r1000: A=CUMBERLAND | B=Rural Municipality | C=2010/2011 | D=1.04 | E=2.63
+r1001: A=DIGBY | B=Rural Municipality | C=2010/2011 | D=1.3 | E=1.85
+r1002: A=EAST HANTS | B=Rural Municipality | C=2010/2011 | D=0.9 | E=2.7
+r1003: A=GUYSBOROUGH | B=Rural Municipality | C=2010/2011 | D=0.59 | E=2.56
+r1004: A=INVERNESS | B=Rural Municipality | C=2010/2011 | D=1.02 | E=1.85
+r1005: A=KINGS | B=Rural Municipality | C=2010/2011 | D=0.85 | E=2.29
+r1006: A=LUNENBURG | B=Rural Municipality | C=2010/2011 | D=0.81 | E=2.06
+r1007: A=PICTOU | B=Rural Municipality | C=2010/2011 | D=0.81 | E=1.82
+r1008: A=RICHMOND | B=Rural Municipality | C=2010/2011 | D=0.75 | E=2.01
+r1009: A=SHELBURNE | B=Rural Municipality | C=2010/2011 | D=1.3 | E=1.82
+r1010: A=ST. MARY'S | B=Rural Municipality | C=2010/2011 | D=0.84 | E=2.15
+r1011: A=VICTORIA | B=Rural Municipality | C=2010/2011 | D=1.22 | E=2.19
+r1012: A=WEST HANTS | B=Rural Municipality | C=2010/2011 | D=0.9 | E=1.59
+r1013: A=YARMOUTH | B=Rural Municipality | C=2010/2011 | D=1.15 | E=2.15
+r1014: A=AMHERST | B=Town | C=2010/2011 | D=1.67 | E=4.6
+r1015: A=ANNAPOLIS ROYAL | B=Town | C=2010/2011 | D=1.7 | E=3.15
+r1016: A=ANTIGONISH | B=Town | C=2010/2011 | D=0.93 | E=2.47
+r1017: A=BERWICK | B=Town | C=2010/2011 | D=1.61 | E=3.88
+r1018: A=BRIDGETOWN | B=Town | C=2010/2011 | D=1.85 | E=3.63
+r1019: A=BRIDGEWATER | B=Town | C=2010/2011 | D=1.67 | E=4.06
+r1020: A=CANSO | B=Town | C=2010/2011 | D=2.35 | E=4.08
+r1021: A=CLARK'S HARBOR | B=Town | C=2010/2011 | D=1.66 | E=5.58
+r1022: A=DIGBY | B=Town | C=2010/2011 | D=1.92 | E=3.89
+r1023: A=HANTSPORT | B=Town | C=2010/2011 | D=1.66 | E=3.55
+r1024: A=KENTVILLE | B=Town | C=2010/2011 | D=1.36 | E=3.46
+r1025: A=LOCKEPORT | B=Town | C=2010/2011 | D=2.23 | E=5.31
+r1026: A=LUNENBURG | B=Town | C=2010/2011 | D=1.3 | E=3.3
+r1027: A=MAHONE BAY | B=Town | C=2010/2011 | D=1.19 | E=2.94
+r1028: A=MIDDLETON | B=Town | C=2010/2011 | D=1.8 | E=4.3
+r1029: A=MULGRAVE | B=Town | C=2010/2011 | D=1.27 | E=4.4
+r1030: A=NEW GLASGOW | B=Town | C=2010/2011 | D=1.8 | E=4.15
+r1031: A=OXFORD | B=Town | C=2010/2011 | D=1.56 | E=4.95
+r1032: A=PARRSBORO | B=Town | C=2010/2011 | D=2.04 | E=4.17
+r1033: A=PICTOU | B=Town | C=2010/2011 | D=1.99 | E=4.4
+r1034: A=PORT HAWKESBURY | B=Town | C=2010/2011 | D=1.78 | E=4.38
+r1035: A=SHELBURNE | B=Town | C=2010/2011 | D=2.06 | E=3.81
+r1036: A=SPRINGHILL | B=Town | C=2010/2011 | D=2.25 | E=5.53
+r1037: A=STELLARTON | B=Town | C=2010/2011 | D=1.82 | E=4.15
+r1038: A=STEWIACKE | B=Town | C=2010/2011 | D=1.7 | E=3.41
+r1039: A=TRENTON | B=Town | C=2010/2011 | D=1.99 | E=5.49
+r1040: A=TRURO | B=Town | C=2010/2011 | D=1.75 | E=4.44
+r1041: A=WESTVILLE | B=Town | C=2010/2011 | D=2.13 | E=3.75
+r1042: A=WINDSOR | B=Town | C=2010/2011 | D=1.96 | E=4.08
+r1043: A=WOLFVILLE | B=Town | C=2010/2011 | D=1.43 | E=3.57
+r1044: A=YARMOUTH | B=Town | C=2010/2011 | D=1.75 | E=4.52
+r1045: A=CAPE BRETON MUN-Suburban | B=Cape Breton Regional | C=2009/2010 | D=1.61 | E=4.49
+r1046: A=CITY OF SYDNEY | B=Cape Breton Regional | C=2009/2010 | D=2.19 | E=5.31
+r1047: A=DOMINION | B=Cape Breton Regional | C=2009/2010 | D=1.99 | E=4.67
+r1048: A=GLACE BAY | B=Cape Breton Regional | C=2009/2010 | D=2.01 | E=4.67
+r1049: A=LOUISBOURG | B=Cape Breton Regional | C=2009/2010 | D=1.94 | E=4.67
+r1050: A=NEW WATERFORD | B=Cape Breton Regional | C=2009/2010 | D=2 | E=4.67
+r1051: A=NORTH SYDNEY | B=Cape Breton Regional | C=2009/2010 | D=2.03 | E=4.67
+r1052: A=SYDNEY MINES | B=Cape Breton Regional | C=2009/2010 | D=1.91 | E=4.67
+r1053: A=BEDFORD | B=Halifax Regional | C=2009/2010 | D=1.28 | E=3.71
+r1054: A=COUNTY RURAL | B=Halifax Regional | C=2009/2010 | D=1.23 | E=3.22
+r1055: A=COUNTY SUBURBAN | B=Halifax Regional | C=2009/2010 | D=1.25 | E=3.67
+r1056: A=COUNTY URBAN | B=Halifax Regional | C=2009/2010 | D=1.28 | E=3.69
+r1057: A=DARTMOUTH | B=Halifax Regional | C=2009/2010 | D=1.29 | E=3.71
+r1058: A=HALIFAX | B=Halifax Regional | C=2009/2010 | D=1.27 | E=3.69
+r1059: A=HALIFAX URBAN CORE | B=Halifax Regional | C=2009/2010 | D=1.29 | E=3.71
+r1060: A=LIVERPOOL | B=Region of Queens | C=2009/2010 | D=1.85 | E=2.96
+r1061: A=QUEENS COUNTY | B=Region of Queens | C=2009/2010 | D=0.88 | E=1.99
+r1062: A=ANNAPOLIS | B=Rural Municipality | C=2009/2010 | D=0.98 | E=1.8
+r1063: A=ANTIGONISH | B=Rural Municipality | C=2009/2010 | D=0.88 | E=1.48
+r1064: A=ARGYLE | B=Rural Municipality | C=2009/2010 | D=1.07 | E=2.2
+r1065: A=BARRINGTON | B=Rural Municipality | C=2009/2010 | D=1.06 | E=2.63
+r1066: A=CHESTER | B=Rural Municipality | C=2009/2010 | D=0.61 | E=1.51
+r1067: A=CLARE | B=Rural Municipality | C=2009/2010 | D=1.02 | E=1.96
+r1068: A=COLCHESTER | B=Rural Municipality | C=2009/2010 | D=0.79 | E=2.1
+r1069: A=CUMBERLAND | B=Rural Municipality | C=2009/2010 | D=1.04 | E=2.47
+r1070: A=DIGBY | B=Rural Municipality | C=2009/2010 | D=1.3 | E=1.85
+r1071: A=EAST HANTS | B=Rural Municipality | C=2009/2010 | D=0.87 | E=2.67
+r1072: A=GUYSBOROUGH | B=Rural Municipality | C=2009/2010 | D=0.59 | E=2.35
+r1073: A=INVERNESS | B=Rural Municipality | C=2009/2010 | D=1.02 | E=1.85
+r1074: A=KINGS | B=Rural Municipality | C=2009/2010 | D=0.85 | E=2.16
+r1075: A=LUNENBURG | B=Rural Municipality | C=2009/2010 | D=0.79 | E=1.92
+r1076: A=PICTOU | B=Rural Municipality | C=2009/2010 | D=0.81 | E=1.71
+r1077: A=RICHMOND | B=Rural Municipality | C=2009/2010 | D=0.72 | E=1.9
+r1078: A=SHELBURNE | B=Rural Municipality | C=2009/2010 | D=1.3 | E=1.82
+r1079: A=ST. MARY'S | B=Rural Municipality | C=2009/2010 | D=0.81 | E=2.12
+r1080: A=VICTORIA | B=Rural Municipality | C=2009/2010 | D=1.22 | E=2.19
+r1081: A=WEST HANTS | B=Rural Municipality | C=2009/2010 | D=0.89 | E=1.57
+r1082: A=YARMOUTH | B=Rural Municipality | C=2009/2010 | D=1.15 | E=2.15
+r1083: A=AMHERST | B=Town | C=2009/2010 | D=1.67 | E=4.31
+r1084: A=ANNAPOLIS ROYAL | B=Town | C=2009/2010 | D=1.65 | E=3.05
+r1085: A=ANTIGONISH | B=Town | C=2009/2010 | D=0.9 | E=2.36
+r1086: A=BERWICK | B=Town | C=2009/2010 | D=1.59 | E=3.62
+r1087: A=BRIDGETOWN | B=Town | C=2009/2010 | D=1.85 | E=3.63
+r1088: A=BRIDGEWATER | B=Town | C=2009/2010 | D=1.63 | E=3.72
+r1089: A=CANSO | B=Town | C=2009/2010 | D=2.35 | E=4.08
+r1090: A=CLARK'S HARBOR | B=Town | C=2009/2010 | D=1.65 | E=5.14
+r1091: A=DIGBY | B=Town | C=2009/2010 | D=1.92 | E=3.89
+r1092: A=HANTSPORT | B=Town | C=2009/2010 | D=1.63 | E=3.35
+r1093: A=KENTVILLE | B=Town | C=2009/2010 | D=1.29 | E=3.23
+r1094: A=LOCKEPORT | B=Town | C=2009/2010 | D=2.21 | E=5.28
+r1095: A=LUNENBURG | B=Town | C=2009/2010 | D=1.3 | E=3.3
+r1096: A=MAHONE BAY | B=Town | C=2009/2010 | D=1.18 | E=2.83
+r1097: A=MIDDLETON | B=Town | C=2009/2010 | D=1.8 | E=4.17
+r1098: A=MULGRAVE | B=Town | C=2009/2010 | D=1.37 | E=4.5
+r1099: A=NEW GLASGOW | B=Town | C=2009/2010 | D=1.77 | E=4.02
+r1100: A=OXFORD | B=Town | C=2009/2010 | D=1.56 | E=4.55
+r1101: A=PARRSBORO | B=Town | C=2009/2010 | D=2.04 | E=3.93
+r1102: A=PICTOU | B=Town | C=2009/2010 | D=2.06 | E=4.4
+r1103: A=PORT HAWKESBURY | B=Town | C=2009/2010 | D=1.8 | E=4.26
+r1104: A=SHELBURNE | B=Town | C=2009/2010 | D=2.04 | E=3.81
+r1105: A=SPRINGHILL | B=Town | C=2009/2010 | D=2.25 | E=5.38
+r1106: A=STELLARTON | B=Town | C=2009/2010 | D=1.82 | E=3.55
+r1107: A=STEWIACKE | B=Town | C=2009/2010 | D=1.7 | E=3.24
+r1108: A=TRENTON | B=Town | C=2009/2010 | D=1.99 | E=5.49
+r1109: A=TRURO | B=Town | C=2009/2010 | D=1.73 | E=4.11
+r1110: A=WESTVILLE | B=Town | C=2009/2010 | D=2.13 | E=3.75
+r1111: A=WINDSOR | B=Town | C=2009/2010 | D=1.9 | E=3.9
+r1112: A=WOLFVILLE | B=Town | C=2009/2010 | D=1.4 | E=3.49
+r1113: A=YARMOUTH | B=Town | C=2009/2010 | D=1.75 | E=4.21

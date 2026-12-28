@@ -1,0 +1,30 @@
+{
+ "id": "fm_sanantonio_city_government_small_business_economic_development_advo",
+ "answers": [
+  {
+   "id": "fm_sanantonio_city_government_small_business_economic_development_advo#1",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_sanantonio_city_government_small_business_economic_development_advo.xlsx', sheet_name='ESBE Utilization', header=None)\n# Header is row 2 (index 1)\nheader = df.iloc[1].tolist()\ndf_data = df.iloc[2:].copy()\ndf_data.columns = header\n\n# Exclude total row\ndf_sectors = df_data[~df_data['Industry'].str.contains('All Industries', case=False, na=False)]\nresult = int((df_sectors['Percent of Dollars Paid to ESBEs'] >= 0.15).sum())"
+  },
+  {
+   "id": "fm_sanantonio_city_government_small_business_economic_development_advo#2",
+   "answer": "[\"Architecture & Engineering\", \"Other Services\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_sanantonio_city_government_small_business_economic_development_advo.xlsx', sheet_name='ESBE Utilization', header=None)\ndf_data = df.iloc[2:].copy()\ndf_data.columns = df.iloc[1].tolist()\n\ndf_sectors = df_data[~df_data['Industry'].str.contains('All Industries', case=False, na=False)].copy()\ndf_sectors['Percent of Dollars Paid to ESBEs'] = pd.to_numeric(df_sectors['Percent of Dollars Paid to ESBEs'])\ntop2 = df_sectors.sort_values(by='Percent of Dollars Paid to ESBEs', ascending=False).head(2)\nresult = top2['Industry'].tolist()"
+  },
+  {
+   "id": "fm_sanantonio_city_government_small_business_economic_development_advo#3",
+   "answer": "46484802.29",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_sanantonio_city_government_small_business_economic_development_advo.xlsx', sheet_name='WBE Utilization', header=None)\ndf_data = df.iloc[2:].copy()\ndf_data.columns = df.iloc[1].tolist()\n\ndf_industries = df_data[~df_data['Industry'].str.contains('All Industries', case=False, na=False)].copy()\ndf_industries['Dollars Paid to W/MBE'] = pd.to_numeric(df_industries['Dollars Paid to W/MBE'])\n\nfiltered = df_industries[df_industries['Dollars Paid to W/MBE'] > 5000000]\nresult = float(filtered['Dollars Paid to W/MBE'].sum())"
+  },
+  {
+   "id": "fm_sanantonio_city_government_small_business_economic_development_advo#4",
+   "answer": "17702021.392",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_sanantonio_city_government_small_business_economic_development_advo.xlsx', sheet_name='ESBE Utilization', header=None)\ndf_data = df.iloc[2:].copy()\ndf_data.columns = df.iloc[1].tolist()\n\ndf_sectors = df_data[~df_data['Industry'].str.contains('All Industries', case=False, na=False)].copy()\ndf_sectors['Dollars Paid to ESBEs'] = pd.to_numeric(df_sectors['Dollars Paid to ESBEs'])\nresult = float(df_sectors['Dollars Paid to ESBEs'].mean())"
+  },
+  {
+   "id": "fm_sanantonio_city_government_small_business_economic_development_advo#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_sanantonio_city_government_small_business_economic_development_advo.xlsx', sheet_name='S|M|WBE Utilization by Type', header=None)\ndf_data = df.iloc[2:].copy()\ndf_data.columns = df.iloc[1].tolist()\n\nrow = df_data[(df_data['Category'] == 'Prime') & (df_data['SBEDA Certification Type'] == 'HABE')].iloc[0]\nactual = float(row['Percent of Dollars Paid'])\ngoal = float(row['Aspirational Goal'])\nresult = 'yes' if actual > goal else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "id": "fm_sanantonio_city_government_small_business_economic_development_advo",
+ "file": "fm_sanantonio_city_government_small_business_economic_development_advo.xlsx",
+ "questions": [
+  {
+   "question": "how many sectors had emerging small business utilization at or above 15% in fy 2023?",
+   "sheet": "ESBE Utilization",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_sanantonio_city_government_small_business_economic_development_advo.xlsx', sheet_name='ESBE Utilization', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Industry').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip()\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[~data['Industry'].astype(str).str.contains('All Industries|Total', case=False, na=False)]\npct_col = [c for c in data.columns if 'Percent' in c][0]\nresult = int((pd.to_numeric(data[pct_col]) >= 0.15).sum())",
+   "qid": "fm_sanantonio_city_government_small_business_economic_development_advo#1",
+   "pass1": true,
+   "result": 3,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 2 industries by esbe utilization rate in fy 2023",
+   "sheet": "ESBE Utilization",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Architecture & Engineering\", \"Other Services\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_sanantonio_city_government_small_business_economic_development_advo.xlsx', sheet_name='ESBE Utilization', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Industry').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip()\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[~data['Industry'].astype(str).str.contains('All Industries|Total', case=False, na=False)]\npct_col = [c for c in data.columns if 'Percent' in c][0]\ndata[pct_col] = pd.to_numeric(data[pct_col])\ntop_df = data.sort_values(by=pct_col, ascending=False).head(2)\nresult = top_df['Industry'].str.strip().tolist()",
+   "qid": "fm_sanantonio_city_government_small_business_economic_development_advo#2",
+   "pass1": true,
+   "result": [
+    "Architecture & Engineering",
+    "Other Services"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total dollars paid to w/mbes in fy 2023 across industries where w/mbe payments exceeded 5 million dollars",
+   "sheet": "WBE Utilization",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "46484802.29",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_sanantonio_city_government_small_business_economic_development_advo.xlsx', sheet_name='WBE Utilization', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Industry').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip()\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[~data['Industry'].astype(str).str.contains('All Industries|Total', case=False, na=False)]\nwmbe_col = [c for c in data.columns if 'W/MBE' in c and 'Dollars' in c][0]\ndata[wmbe_col] = pd.to_numeric(data[wmbe_col])\nfiltered = data[data[wmbe_col] > 5000000]\nresult = float(filtered[wmbe_col].sum())",
+   "qid": "fm_sanantonio_city_government_small_business_economic_development_advo#3",
+   "pass1": true,
+   "result": 46484802.28999999,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average dollar amount paid to emerging small business enterprises across the five industry sectors in fiscal year 2023?",
+   "sheet": "ESBE Utilization",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "17702021.392",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_sanantonio_city_government_small_business_economic_development_advo.xlsx', sheet_name='ESBE Utilization', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Industry').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip()\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[~data['Industry'].astype(str).str.contains('All Industries|Total', case=False, na=False)]\ndollars_col = [c for c in data.columns if 'Dollars Paid' in c and 'Percent' not in c][0]\nresult = float(pd.to_numeric(data[dollars_col]).mean())",
+   "qid": "fm_sanantonio_city_government_small_business_economic_development_advo#4",
+   "pass1": true,
+   "result": 17702021.391999997,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In fiscal year 2023, what was the total dollar amount paid to small business enterprises across the industry sectors where payments to SBEs were under $5 million?",
+   "sheet": "S|M|WBE Utilization by Industry",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "7187627.11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_sanantonio_city_government_small_business_economic_development_advo.xlsx', sheet_name='S|M|WBE Utilization by Industry', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Industry').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip()\ndata = df.iloc[header_idx + 1:].copy()\ncert_col = [c for c in data.columns if 'Certification' in c][0]\npaid_col = [c for c in data.columns if 'Total Paid' in c][0]\ndata[paid_col] = pd.to_numeric(data[paid_col])\nsbe_data = data[data[cert_col].astype(str).str.strip() == 'SBE']\nfiltered = sbe_data[sbe_data[paid_col] < 5000000]\nresult = float(filtered[paid_col].sum())",
+   "qid": "fm_sanantonio_city_government_small_business_economic_development_advo#5",
+   "pass1": false,
+   "result": null,
+   "error": "TypeError: argument of type 'float' is not a container or iterable",
+   "reject1": "program failed"
+  },
+  {
+   "question": "Did the prime contractor share of payments to Hispanic American Business Enterprises exceed its aspirational goal in fiscal year 2023?",
+   "sheet": "S|M|WBE Utilization by Type",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_sanantonio_city_government_small_business_economic_development_advo.xlsx', sheet_name='S|M|WBE Utilization by Type', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Category').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip()\ndata = df.iloc[header_idx + 1:].copy()\ncat_col = [c for c in data.columns if 'Category' in c][0]\ncert_col = [c for c in data.columns if 'Certification' in c][0]\ngoal_col = [c for c in data.columns if 'Goal' in c][0]\npct_col = [c for c in data.columns if 'Percent' in c][0]\nhabe_prime = data[(data[cat_col].astype(str).str.strip() == 'Prime') & (data[cert_col].astype(str).str.strip() == 'HABE')].iloc[0]\nactual = float(habe_prime[pct_col])\ngoal = float(habe_prime[goal_col])\nresult = 'yes' if actual > goal else 'no'",
+   "qid": "fm_sanantonio_city_government_small_business_economic_development_advo#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

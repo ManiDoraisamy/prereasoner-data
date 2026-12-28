@@ -1,0 +1,24 @@
+{
+ "file": "fm_www_fmc_gov_full_2024_containerized_freight_statistics_m.xlsx",
+ "sheets": [
+  {
+   "name": "Info",
+   "rows": 6,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "US Ports",
+   "rows": 154,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Ocean Carriers",
+   "rows": 120,
+   "cols": 8,
+   "shown_whole": true
+  }
+ ],
+ "chars": 26849
+}

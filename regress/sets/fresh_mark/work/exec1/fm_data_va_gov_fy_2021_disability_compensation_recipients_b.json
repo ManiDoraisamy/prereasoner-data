@@ -1,0 +1,90 @@
+{
+ "id": "fm_data_va_gov_fy_2021_disability_compensation_recipients_b",
+ "file": "fm_data_va_gov_fy_2021_disability_compensation_recipients_b.csv",
+ "questions": [
+  {
+   "question": "What is the total number of female disability compensation recipients across all reported counties and jurisdictions?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "600582",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_fy_2021_disability_compensation_recipients_b.csv')\nresult = int(df['female'].sum())",
+   "qid": "fm_data_va_gov_fy_2021_disability_compensation_recipients_b#1",
+   "pass1": true,
+   "result": 600582,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many counties in texas are listed?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "254",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_fy_2021_disability_compensation_recipients_b.csv')\nresult = int((df['state'] == 'Texas').sum())",
+   "qid": "fm_data_va_gov_fy_2021_disability_compensation_recipients_b#2",
+   "pass1": true,
+   "result": 254,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average total disability compensation recipients across wyoming counties",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "304.3478260869565",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_fy_2021_disability_compensation_recipients_b.csv')\nwy = df[df['state'] == 'Wyoming']\nresult = float(wy['total_disability_compensation'].mean())",
+   "qid": "fm_data_va_gov_fy_2021_disability_compensation_recipients_b#3",
+   "pass1": false,
+   "result": 586.5217391304348,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "What is the combined count of veterans aged 65 or older receiving compensation in Baldwin, Autauga, and Barbour counties in Alabama?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3450",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_fy_2021_disability_compensation_recipients_b.csv')\ncounties = ['Autauga', 'Baldwin', 'Barbour']\nsubset = df[(df['state'] == 'Alabama') & (df['county_name'].isin(counties))]\nresult = int(subset['age_65_or_older'].sum())",
+   "qid": "fm_data_va_gov_fy_2021_disability_compensation_recipients_b#4",
+   "pass1": true,
+   "result": 3450,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In Autauga County, Alabama, were there more recipients aged 45 to 64 than recipients aged 65 and over?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_fy_2021_disability_compensation_recipients_b.csv')\nrow = df[(df['state'] == 'Alabama') & (df['county_name'] == 'Autauga')].iloc[0]\nresult = 'yes' if row['age_45_64'] > row['age_65_or_older'] else 'no'",
+   "qid": "fm_data_va_gov_fy_2021_disability_compensation_recipients_b#5",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "baldwin vs autauga in alabama: which has more female compensation recipients?",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Baldwin",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_fy_2021_disability_compensation_recipients_b.csv')\nal = df[df['state'] == 'Alabama']\nb_val = al[al['county_name'] == 'Baldwin']['female'].values[0]\na_val = al[al['county_name'] == 'Autauga']['female'].values[0]\nresult = 'Baldwin' if b_val > a_val else 'Autauga'",
+   "qid": "fm_data_va_gov_fy_2021_disability_compensation_recipients_b#6",
+   "pass1": true,
+   "result": "Baldwin",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

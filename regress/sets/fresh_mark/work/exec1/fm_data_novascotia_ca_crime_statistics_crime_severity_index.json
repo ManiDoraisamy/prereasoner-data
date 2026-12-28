@@ -1,0 +1,90 @@
+{
+ "id": "fm_data_novascotia_ca_crime_statistics_crime_severity_index",
+ "file": "fm_data_novascotia_ca_crime_statistics_crime_severity_index.csv",
+ "questions": [
+  {
+   "question": "count of records with youth crime severity index of at least 100",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_novascotia_ca_crime_statistics_crime_severity_index.csv')\nresult = int((df['youth_crime_severity_index'] >= 100).sum())",
+   "qid": "fm_data_novascotia_ca_crime_statistics_crime_severity_index#1",
+   "pass1": true,
+   "result": 3,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total youth violent crime severity index for records over 100",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "332.51",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_novascotia_ca_crime_statistics_crime_severity_index.csv')\nresult = round(float(df.loc[df['youth_violent_crime_severity_index'] > 100, 'youth_violent_crime_severity_index'].sum()), 2)",
+   "qid": "fm_data_novascotia_ca_crime_statistics_crime_severity_index#2",
+   "pass1": true,
+   "result": 332.51,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average youth non-violent crime severity index across all entries where that measure is below 50?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "32.58875",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_novascotia_ca_crime_statistics_crime_severity_index.csv')\nsub = df.loc[df['youth_non_violent_crime_severity_index'] < 50, 'youth_non_violent_crime_severity_index']\nresult = float(sub.mean())",
+   "qid": "fm_data_novascotia_ca_crime_statistics_crime_severity_index#3",
+   "pass1": true,
+   "result": 32.588750000000005,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the sum of youth non-violent crime severity index scores for all records where the score is greater than 100?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "372.61",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_novascotia_ca_crime_statistics_crime_severity_index.csv')\nresult = round(float(df.loc[df['youth_non_violent_crime_severity_index'] > 100, 'youth_non_violent_crime_severity_index'].sum()), 2)",
+   "qid": "fm_data_novascotia_ca_crime_statistics_crime_severity_index#4",
+   "pass1": true,
+   "result": 372.61,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "year with highest youth crime severity index",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2010",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_novascotia_ca_crime_statistics_crime_severity_index.csv')\nrow = df.loc[df['youth_crime_severity_index'].idxmax()]\nresult = str(int(row['year']))",
+   "qid": "fm_data_novascotia_ca_crime_statistics_crime_severity_index#5",
+   "pass1": true,
+   "result": "2010",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between the municipal police services of Amherst and Bridgewater, which one had the higher overall crime severity index in 2010?",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Amherst, Nova Scotia, municipal [12001]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_novascotia_ca_crime_statistics_crime_severity_index.csv')\ndf_2010 = df[df['year'] == 2010]\namherst = df_2010[df_2010['geography'].str.contains('Amherst')].iloc[0]\nbridgewater = df_2010[df_2010['geography'].str.contains('Bridgewater')].iloc[0]\nif amherst['total_crime_severity_index'] > bridgewater['total_crime_severity_index']:\n    result = str(amherst['geography'])\nelse:\n    result = str(bridgewater['geography'])",
+   "qid": "fm_data_novascotia_ca_crime_statistics_crime_severity_index#6",
+   "pass1": true,
+   "result": "Amherst, Nova Scotia, municipal [12001]",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "file": "fm_opendata_fcc_gov_csric_best_practices.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 1129,
+   "cols": 20,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 36711
+}

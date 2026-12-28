@@ -1,0 +1,35 @@
+{
+ "id": "fm_qld_environment_tourism_suitable_operator_register_sor_for_envir",
+ "answers": [
+  {
+   "id": "fm_qld_environment_tourism_suitable_operator_register_sor_for_envir#1",
+   "answer": "6783",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_environment_tourism_suitable_operator_register_sor_for_envir.xlsx', sheet_name='rso-register')\nresult = int((df['Entity Type'] == 'An individual or Sole trader').sum())"
+  },
+  {
+   "id": "fm_qld_environment_tourism_suitable_operator_register_sor_for_envir#2",
+   "answer": "114",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_environment_tourism_suitable_operator_register_sor_for_envir.xlsx', sheet_name='rso-register')\ntarget_types = ['Local Government Authority', 'State Government Department', 'Federal Government Department']\nresult = int(df['Entity Type'].isin(target_types).sum())"
+  },
+  {
+   "id": "fm_qld_environment_tourism_suitable_operator_register_sor_for_envir#3",
+   "answer": "38",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_environment_tourism_suitable_operator_register_sor_for_envir.xlsx', sheet_name='rso-register')\ntarget_types = ['Local Government Authority', 'State Government Department', 'Federal Government Department']\ncounts = df[df['Entity Type'].isin(target_types)]['Entity Type'].value_counts()\nresult = float(counts.sum() / len(target_types))"
+  },
+  {
+   "id": "fm_qld_environment_tourism_suitable_operator_register_sor_for_envir#4",
+   "answer": "92",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_environment_tourism_suitable_operator_register_sor_for_envir.xlsx', sheet_name='rso-register')\nresult = int(df['Entity Type'].isin(['Incorporated Association', 'Co-operative']).sum())"
+  },
+  {
+   "id": "fm_qld_environment_tourism_suitable_operator_register_sor_for_envir#5",
+   "answer": "[\"BRISBANE CITY, QLD, 4000\", \"SYDNEY, NSW, 2000\", \"EMERALD, QLD, 4720\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_environment_tourism_suitable_operator_register_sor_for_envir.xlsx', sheet_name='rso-register')\nresult = df['Location'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "fm_qld_environment_tourism_suitable_operator_register_sor_for_envir#6",
+   "answer": "2013-03-26",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_environment_tourism_suitable_operator_register_sor_for_envir.xlsx', sheet_name='rso-register')\ntop_date = pd.to_datetime(df['Registration Date']).value_counts().index[0]\nresult = top_date.strftime('%Y-%m-%d')"
+  }
+ ]
+}

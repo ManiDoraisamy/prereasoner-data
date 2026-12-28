@@ -1,0 +1,12 @@
+FILE fm_qld_public_sector_commis_contact_with_lobbyists_register_public_s.xlsx (Excel workbook) with 1 sheet(s): ["Lobbyist "]
+
+### Sheet "Lobbyist ": 7 rows x 6 columns (Excel rows 1..7, columns A..F)
+merged cells: A5:A6, B5:B6, C5:C6
+(whole sheet shown; Excel row numbers)
+r1: A=Public Sector Commission
+r2: A=Lobbyist Register
+r3: A=1 April to 30 June 2026
+r4: (blank)
+r5: A=Date of Contact | B=Lobbyist Name & Position Title | C=Company Name | D=Contact Details | E=Location of Contact | F=Reasons for contact
+r6: D=Email & Contact Number (If Known) | E=E.g. 1 William Street | F=How will this contact benefit Queensland?
+r7: A=Nil contact with lobbyists this quarter.

@@ -1,0 +1,13 @@
+{
+ "file": "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 2096,
+   "cols": 17,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 32227
+}

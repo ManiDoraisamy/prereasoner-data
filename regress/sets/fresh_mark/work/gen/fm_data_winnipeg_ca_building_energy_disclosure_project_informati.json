@@ -1,0 +1,66 @@
+{
+ "id": "fm_data_winnipeg_ca_building_energy_disclosure_project_informati",
+ "file": "fm_data_winnipeg_ca_building_energy_disclosure_project_informati.csv",
+ "questions": [
+  {
+   "question": "How many properties in the project report an ENERGY STAR score of at least 75?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "31",
+   "program": "import pandas as pd\ndf = pd.read_csv('fm_data_winnipeg_ca_building_energy_disclosure_project_informati.csv')\nresult = int((df['energy_star_score'] >= 75).sum())",
+   "qid": "fm_data_winnipeg_ca_building_energy_disclosure_project_informati#1"
+  },
+  {
+   "question": "total gross floor area for all fire stations",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "16757.0",
+   "program": "import pandas as pd\ndf = pd.read_csv('fm_data_winnipeg_ca_building_energy_disclosure_project_informati.csv')\nresult = float(df[df['property_type'] == 'Fire Station']['property_gfa_m'].sum())",
+   "qid": "fm_data_winnipeg_ca_building_energy_disclosure_project_informati#2"
+  },
+  {
+   "question": "average greenhouse gas emissions intensity for swimming pools",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "72.45",
+   "program": "import pandas as pd\ndf = pd.read_csv('fm_data_winnipeg_ca_building_energy_disclosure_project_informati.csv')\nresult = round(float(df[df['property_type'] == 'Swimming Pool']['ghg_emissions_intensity_kgco2e_m'].mean()), 2)",
+   "qid": "fm_data_winnipeg_ca_building_energy_disclosure_project_informati#3"
+  },
+  {
+   "question": "What is the total property gross floor area across all buildings classified as Entertainment/Public Assembly?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "104122.0",
+   "program": "import pandas as pd\ndf = pd.read_csv('fm_data_winnipeg_ca_building_energy_disclosure_project_informati.csv')\nresult = float(df[df['building_category'] == 'Entertainment/Public Assembly']['property_gfa_m'].sum())",
+   "qid": "fm_data_winnipeg_ca_building_energy_disclosure_project_informati#4"
+  },
+  {
+   "question": "top 3 properties by total gross floor area",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Manitoba Hydro Place\", \"Canada Life\", \"Canadian Museum for Human Rights\"]",
+   "program": "import pandas as pd\ndf = pd.read_csv('fm_data_winnipeg_ca_building_energy_disclosure_project_informati.csv')\nresult = df.sort_values(by='property_gfa_m', ascending=False).head(3)['property_name'].tolist()",
+   "qid": "fm_data_winnipeg_ca_building_energy_disclosure_project_informati#5"
+  },
+  {
+   "question": "Which building category has the highest average weather normalized site EUI?",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Others",
+   "program": "import pandas as pd\ndf = pd.read_csv('fm_data_winnipeg_ca_building_energy_disclosure_project_informati.csv')\nresult = str(df.groupby('building_category')['weather_normalized_site_eui_gj_m'].mean().idxmax())",
+   "qid": "fm_data_winnipeg_ca_building_energy_disclosure_project_informati#6"
+  }
+ ]
+}

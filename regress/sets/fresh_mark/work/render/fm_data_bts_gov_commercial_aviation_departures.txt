@@ -1,0 +1,86 @@
+FILE fm_data_bts_gov_commercial_aviation_departures.csv (CSV). pandas.read_csv gives 2441 data rows x 7 columns.
+Columns and pandas dtypes: mode (str); indicator (str); date (str); week_num (float64); lowest (float64); current (int64); baseline (int64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=mode | B=indicator | C=date | D=week_num | E=lowest | F=current | G=baseline
+r2: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-01T00:00:00.000 | D=32.21 | E=6679 | F=23553 | G=26791
+r3: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-02T00:00:00.000 | D=32.21 | E=6679 | F=23840 | G=28337
+r4: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-03T00:00:00.000 | D=32.21 | E=6679 | F=23705 | G=28660
+r5: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-04T00:00:00.000 | D=32.21 | E=6679 | F=24411 | G=27821
+r6: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-05T00:00:00.000 | D=32.21 | E=6679 | F=25241 | G=29244
+r7: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-06T00:00:00.000 | D=32.21 | E=6679 | F=24759 | G=29076
+r8: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-07T00:00:00.000 | D=32.21 | E=6679 | F=21795 | G=23453
+r9: A=Aviation | B=People Screened at All Airports | C=2021-08-08T00:00:00.000 | D=33.21 | E=88341 | F=2122272 | G=2573685
+r10: A=Aviation | B=People Screened at All Airports | C=2021-08-09T00:00:00.000 | D=33.21 | E=88341 | F=1970430 | G=2487862
+r11: A=Aviation | B=People Screened at All Airports | C=2021-08-10T00:00:00.000 | D=33.21 | E=88341 | F=1677108 | G=2232192
+r12: A=Aviation | B=People Screened at All Airports | C=2021-08-11T00:00:00.000 | D=33.21 | E=88341 | F=1718684 | G=2311471
+r13: A=Aviation | B=People Screened at All Airports | C=2021-08-12T00:00:00.000 | D=33.21 | E=88341 | F=1989360 | G=2523831
+r14: A=Aviation | B=People Screened at All Airports | C=2021-08-13T00:00:00.000 | D=33.21 | E=88341 | F=2001110 | G=2549874
+r15: A=Aviation | B=People Screened at All Airports | C=2021-08-14T00:00:00.000 | D=33.21 | E=88341 | F=1720149 | G=2103477
+r16: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-08T00:00:00.000 | D=33.21 | E=6679 | F=24034 | G=26717
+r17: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-09T00:00:00.000 | D=33.21 | E=6679 | F=24059 | G=27871
+r18: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-10T00:00:00.000 | D=33.21 | E=6679 | F=24062 | G=28491
+r19: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-11T00:00:00.000 | D=33.21 | E=6679 | F=24336 | G=28796
+r20: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-12T00:00:00.000 | D=33.21 | E=6679 | F=26055 | G=29182
+r21: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-13T00:00:00.000 | D=33.21 | E=6679 | F=24413 | G=28812
+r22: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-14T00:00:00.000 | D=33.21 | E=6679 | F=19095 | G=22968
+r23: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-15T00:00:00.000 | D=34.21 | E=6679 | F=23565 | G=25609
+r24: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-16T00:00:00.000 | D=34.21 | E=6679 | F=24555 | G=27553
+r25: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-17T00:00:00.000 | D=34.21 | E=6679 | F=23088 | G=27193
+r26: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-18T00:00:00.000 | D=34.21 | E=6679 | F=24011 | G=27969
+r27: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-19T00:00:00.000 | D=34.21 | E=6679 | F=25548 | G=29124
+r28: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-20T00:00:00.000 | D=34.21 | E=6679 | F=24872 | G=28606
+r29: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-08-21T00:00:00.000 | D=34.21 | E=6679 | F=21414 | G=22313
+r30: A=Aviation | B=People Screened at All Airports | C=2021-08-15T00:00:00.000 | D=34.21 | E=88341 | F=2061496 | G=2505842
+r31: A=Aviation | B=People Screened at All Airports | C=2021-08-16T00:00:00.000 | D=34.21 | E=88341 | F=1921852 | G=2495471
+r32: A=Aviation | B=People Screened at All Airports | C=2021-08-17T00:00:00.000 | D=34.21 | E=88341 | F=1555773 | G=2172117
+r33: A=Aviation | B=People Screened at All Airports | C=2021-08-18T00:00:00.000 | D=34.21 | E=88341 | F=1638970 | G=2230423
+r34: A=Aviation | B=People Screened at All Airports | C=2021-08-19T00:00:00.000 | D=34.21 | E=88341 | F=1888936 | G=2455433
+r35: A=Aviation | B=People Screened at All Airports | C=2021-08-20T00:00:00.000 | D=34.21 | E=88341 | F=1915610 | G=2481428
+... sampled rows:
+r307: A=Aviation | B=People Screened at All Airports | C=2020-10-28T00:00:00.000 | D=44 | E=88341 | F=669999 | G=1998846
+r611: A=Aviation | B=People Screened at All Airports | C=2021-12-23T00:00:00.000 | D=52.21 | E=88341 | F=2133709 | G=2552194
+r665: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2021-12-27T00:00:00.000 | D=53.21 | E=326 | F=3361 | G=4418
+r700: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2022-02-21T00:00:00.000 | D=9.22 | E=6679 | F=24234 | G=24898
+r749: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2022-03-22T00:00:00.000 | D=13.22 | F=23349 | G=27219
+r751: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2022-03-24T00:00:00.000 | D=13.22 | F=25258 | G=28209
+r773: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2022-03-04T00:00:00.000 | D=10.22 | F=3266 | G=4528
+r878: A=Aviation | B=People Screened at All Airports | C=2021-03-28T00:00:00.000 | D=14.21 | E=88341 | F=1528177 | G=2285774
+r881: A=Aviation | B=People Screened at All Airports | C=2021-03-31T00:00:00.000 | D=14.21 | E=88341 | F=1234346 | G=2338877
+r948: A=Aviation | B=People Screened at All Airports | C=2021-04-17T00:00:00.000 | D=16.21 | E=88341 | F=1216319 | G=1921183
+r972: A=Aviation | B=People Screened at All Airports | C=2021-05-04T00:00:00.000 | D=19.21 | E=88341 | F=1093051 | G=2035185
+r1119: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-05-20T00:00:00.000 | D=21.21 | E=6679 | F=23162 | G=28691
+r1261: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2021-06-04T00:00:00.000 | D=23.21 | E=326 | F=2363 | G=4661
+r1343: A=Aviation | B=People Screened at All Airports | C=2020-01-12T00:00:00.000 | D=3 | F=2206019 | G=1977133
+r1376: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-07-27T00:00:00.000 | D=31.21 | E=6679 | F=24615 | G=28767
+r1379: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-07-30T00:00:00.000 | D=31.21 | E=6679 | F=25221 | G=28930
+r1477: A=Aviation | B=People Screened at All Airports | C=2020-05-19T00:00:00.000 | D=21 | E=88341 | F=190206 | G=2239022
+r1564: A=Aviation | B=People Screened at All Airports | C=2022-03-17T00:00:00.000 | D=12.22 | E=88341 | F=2166240 | G=2439912
+r1677: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2020-05-18T00:00:00.000 | D=21 | E=6679 | F=8867 | G=27181
+r1684: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2020-05-25T00:00:00.000 | D=22 | E=6679 | F=8282 | G=24998
+r1870: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2020-11-27T00:00:00.000 | D=48 | E=6679 | F=15825 | G=20388
+r1966: A=Aviation | B=U.S. Domestic Commercial Flights (Departures) | C=2021-03-03T00:00:00.000 | D=10.21 | E=6679 | F=16829 | G=27124
+r2071: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2020-03-21T00:00:00.000 | D=12 | E=2786 | F=2899 | G=4834
+r2213: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2020-08-10T00:00:00.000 | D=33 | E=326 | F=1018 | G=4655
+r2220: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2020-08-17T00:00:00.000 | D=34 | E=326 | F=998 | G=4563
+r2254: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2020-09-20T00:00:00.000 | D=39 | E=326 | F=1188 | G=4158
+r2269: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2020-10-05T00:00:00.000 | D=41 | E=326 | F=1168 | G=4079
+r2328: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2020-12-03T00:00:00.000 | D=49 | E=326 | F=1750 | G=4072
+r2349: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2020-12-24T00:00:00.000 | D=52 | E=326 | F=1798 | G=4504
+r2355: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2020-12-30T00:00:00.000 | D=53 | E=326 | F=2128 | G=4709
+... last rows:
+r2435: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2021-03-20T00:00:00.000 | D=12.21 | E=326 | F=2264 | G=4834
+r2436: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2021-03-21T00:00:00.000 | D=13.21 | E=326 | F=2057 | G=4532
+r2437: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2021-03-22T00:00:00.000 | D=13.21 | E=326 | F=1812 | G=4404
+r2438: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2021-03-23T00:00:00.000 | D=13.21 | E=326 | F=1679 | G=4150
+r2439: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2021-03-24T00:00:00.000 | D=13.21 | E=326 | F=1824 | G=4347
+r2440: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2021-03-25T00:00:00.000 | D=13.21 | E=326 | F=1895 | G=4448
+r2441: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2021-03-26T00:00:00.000 | D=13.21 | E=326 | F=1970 | G=4517
+r2442: A=Aviation | B=U.S. International Commercial Flights (Departures) | C=2021-03-27T00:00:00.000 | D=13.21 | E=326 | F=2250 | G=4900
+... column profiles (data rows below Excel row 1):
+  A [mode]: {"non_empty": 2441, "distinct": 1, "value_counts": {"Aviation": 2441}}
+  B [indicator]: {"non_empty": 2441, "distinct": 3, "value_counts": {"U.S. Domestic Commercial Flights (Departures)": 823, "People Screened at All Airports": 809, "U.S. International Commercial Flights (Departures)": 809}}
+  C [date]: {"non_empty": 2441, "distinct": 816, "top_values": {"2021-03-28T00:00:00.000": 4, "2020-01-01T00:00:00.000": 3, "2020-01-02T00:00:00.000": 3, "2020-01-03T00:00:00.000": 3, "2020-01-04T00:00:00.000": 3, "2020-01-05T00:00:00.000": 3}}
+  D [week_num]: {"non_empty": 2441, "numeric": 2441, "min": "1", "max": "53.21", "sum": "62075.5", "distinct": 117, "top_values": {"14.21": 22, "10": 21, "10.21": 21, "10.22": 21, "11": 21, "11.21": 21}}
+  E [lowest]: {"non_empty": 2154, "numeric": 2154, "min": "326", "max": "1532822", "sum": "77788914", "distinct": 71, "top_values": {"88341": 706, "6679": 675, "326": 666, "6814": 7, "9625": 7, "362": 6}}
+  F [current]: {"non_empty": 2441, "numeric": 2441, "min": "326", "max": "2455408", "sum": "1037186772", "distinct": 2305, "top_values": {"2569": 4, "1130": 3, "1821": 3, "24034": 3, "394": 3, "1001": 2}}
+  G [baseline]: {"non_empty": 2441, "numeric": 2441, "min": "3446", "max": "2809889", "sum": "1829163223", "distinct": 1047, "top_values": {"4394": 7, "3912": 6, "4243": 6, "4308": 6, "4383": 6, "4476": 6}}

@@ -1,0 +1,35 @@
+{
+ "id": "fm_data_va_gov_veterans_who_used_va_health_care",
+ "answers": [
+  {
+   "id": "fm_data_va_gov_veterans_who_used_va_health_care#1",
+   "answer": "27",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_va_health_care.csv')\nresult = int((df[(df['year'] == 2015) & (df['percent_of_veterans_who_used'] > 0.30)]['state_name'].nunique()))"
+  },
+  {
+   "id": "fm_data_va_gov_veterans_who_used_va_health_care#2",
+   "answer": "2693064",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_va_health_care.csv')\nresult = int(df[(df['state_name'] == 'California') & (df['year'].between(2010, 2015))]['number_of_va_health_care'].sum())"
+  },
+  {
+   "id": "fm_data_va_gov_veterans_who_used_va_health_care#3",
+   "answer": "15016.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_va_health_care.csv')\nresult = float(df[(df['state_name'] == 'Delaware') & (df['year'].between(2010, 2015))]['number_of_va_health_care'].mean())"
+  },
+  {
+   "id": "fm_data_va_gov_veterans_who_used_va_health_care#4",
+   "answer": "0.3585",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_va_health_care.csv')\nresult = float(df[(df['state_name'] == 'Arkansas') & (df['year'].between(2010, 2015))]['percent_of_veterans_who_used'].mean())"
+  },
+  {
+   "id": "fm_data_va_gov_veterans_who_used_va_health_care#5",
+   "answer": "[\"Puerto Rico\", \"South Dakota\", \"Wyoming\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_va_health_care.csv')\ntop3 = df[df['year'] == 2015].nlargest(3, 'percent_of_veterans_who_used')\nresult = top3['state_name'].tolist()"
+  },
+  {
+   "id": "fm_data_va_gov_veterans_who_used_va_health_care#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_va_health_care.csv')\ntx = df[(df['state_name'] == 'Texas') & (df['year'] == 2015)]['number_of_va_health_care'].iloc[0]\nca = df[(df['state_name'] == 'California') & (df['year'] == 2015)]['number_of_va_health_care'].iloc[0]\nresult = 'yes' if tx > ca else 'no'"
+  }
+ ]
+}

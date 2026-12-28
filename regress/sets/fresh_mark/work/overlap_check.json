@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-28",
+ "sources": 64,
+ "downloaded": 64,
+ "earlier_sets": {
+  "fresh_dev": 393,
+  "fresh_unread": 933,
+  "fresh_frozen": 162,
+  "fresh_judge": 296,
+  "fresh_unseen": 526
+ },
+ "earlier": {
+  "hosts": 223,
+  "urls": 830,
+  "landing_pages": 523,
+  "views": 113,
+  "names": 654,
+  "sha256": 599
+ },
+ "collisions": {},
+ "by_catalog": {
+  "socrata:data.bts.gov": 2,
+  "socrata:data.energystar.gov": 1,
+  "socrata:data.marincounty.gov": 3,
+  "socrata:data.novascotia.ca": 2,
+  "socrata:data.smcgov.org": 2,
+  "socrata:data.sonomacounty.ca.gov": 1,
+  "socrata:data.va.gov": 3,
+  "socrata:data.winnipeg.ca": 2,
+  "socrata:datahub.transportation.gov": 3,
+  "socrata:opendata.fcc.gov": 3,
+  "ckan:uk": 14,
+  "ckan:ca": 3,
+  "ckan:qld": 14,
+  "ckan:sanantonio": 3,
+  "data.json:data.nasa.gov": 1,
+  "data.json:www.archives.gov": 2,
+  "data.json:www.fmc.gov": 1,
+  "data.json:www.imls.gov": 1,
+  "data.json:www.mspb.gov": 1,
+  "data.json:www.occ.gov": 2
+ },
+ "checked": "every source was checked against the records of fresh_dev, fresh_unread, fresh_frozen, fresh_judge, fresh_unseen (2310 source rows: 223 hosts, 830 urls, 523 landing pages, 113 Socrata views, 654 file-name patterns, 599 file hashes): none is on a host, at a url or a landing page, of a view or of a file-name pattern an earlier set holds, a federal file's agency catalog counted as its host, and no downloaded file has the hash of an earlier set's (scripts/check_overlap.py, work/overlap_check.json)",
+ "chosen": "listed by program on 2026-12-28, no title or content read before the choice (work/listed.json holds each source's catalog): Socrata's catalog directory for portals no earlier set draws on (tables by page views with 5-30 columns, an open licence named in the portal's metadata and 60-20,000 rows; at most 3 a portal); CKAN catalogs' XLSX resources, newest first (data.gov.uk under the Open Government Licence, open.canada.ca under the Open Government Licence - Canada in English, data.qld.gov.au under CC BY 4.0, data.sanantonio.gov; at most 14 a catalog); federal agencies' data.json catalogs (at most 3 a catalog); at most 2 a publisher; a CSV of 4 KB to 2.5 MB, an XLSX of 12 KB to 1.2 MB; then a rendering of 4,000 to 70,000 characters"
+}

@@ -1,0 +1,35 @@
+{
+ "id": "fm_sanantonio_city_government_economic_development_department_incentiv",
+ "answers": [
+  {
+   "id": "fm_sanantonio_city_government_economic_development_department_incentiv#1",
+   "answer": "12",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_sanantonio_city_government_economic_development_department_incentiv.xlsx', sheet_name='Open Data')\ndf = df.dropna(subset=['Company Name'])\ndf = df[~df['Company Name'].str.startswith('*')]\nresult = int((df['Civic Engagement in Agreement'].astype(str).str.strip().str.lower() == 'yes').sum())"
+  },
+  {
+   "id": "fm_sanantonio_city_government_economic_development_department_incentiv#2",
+   "answer": "641273113",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_sanantonio_city_government_economic_development_department_incentiv.xlsx', sheet_name='Open Data')\ndf = df.dropna(subset=['Company Name'])\ndf = df[~df['Company Name'].str.startswith('*')]\ndf['Ordinance Date'] = pd.to_datetime(df['Ordinance Date'], errors='coerce')\ndf_2019 = df[df['Ordinance Date'].dt.year == 2019]\ninv = pd.to_numeric(df_2019['Total Investment Required'], errors='coerce')\nresult = int(inv.sum())"
+  },
+  {
+   "id": "fm_sanantonio_city_government_economic_development_department_incentiv#3",
+   "answer": "904",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_sanantonio_city_government_economic_development_department_incentiv.xlsx', sheet_name='Open Data')\ndf = df.dropna(subset=['Company Name'])\ndf = df[~df['Company Name'].str.startswith('*')]\ndf['Total Investment Required'] = pd.to_numeric(df['Total Investment Required'], errors='coerce')\ndf['Total Jobs Required'] = pd.to_numeric(df['Total Jobs Required'], errors='coerce')\nfiltered = df[df['Total Investment Required'] > 200_000_000]\nresult = float(filtered['Total Jobs Required'].mean())"
+  },
+  {
+   "id": "fm_sanantonio_city_government_economic_development_department_incentiv#4",
+   "answer": "4915",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_sanantonio_city_government_economic_development_department_incentiv.xlsx', sheet_name='Open Data')\ndf = df.dropna(subset=['Company Name'])\ndf = df[~df['Company Name'].str.startswith('*')]\ndf['Monitoring Start Date'] = pd.to_datetime(df['Monitoring Start Date'], errors='coerce')\ndf_2010 = df[df['Monitoring Start Date'].dt.year == 2010]\njobs = pd.to_numeric(df_2010['Total Actual Jobs'], errors='coerce')\nresult = int(jobs.sum())"
+  },
+  {
+   "id": "fm_sanantonio_city_government_economic_development_department_incentiv#5",
+   "answer": "[\"JCB Texas LLC\", \"Marmaxx Operating Corp.\", \"Toyota Motor Manufacturing Texas, Inc. (2009)\", \"Toyota Motor Manufacturing Texas, Inc. (2019)\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_sanantonio_city_government_economic_development_department_incentiv.xlsx', sheet_name='Open Data')\ndf = df.dropna(subset=['Company Name'])\ndf = df[~df['Company Name'].str.startswith('*')]\ndf['Total Jobs Required'] = pd.to_numeric(df['Total Jobs Required'], errors='coerce')\nresult = df[df['Total Jobs Required'] >= 1000]['Company Name'].tolist()"
+  },
+  {
+   "id": "fm_sanantonio_city_government_economic_development_department_incentiv#6",
+   "answer": "Scorpius Biomanufacturing Inc. and Merchants Ice II LLC (Landlord)",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_sanantonio_city_government_economic_development_department_incentiv.xlsx', sheet_name='Open Data')\ndf = df.dropna(subset=['Company Name'])\ndf = df[~df['Company Name'].str.startswith('*')]\nnon_compliant = df[df['Investment In Compliance'].astype(str).str.strip().str.lower().str.startswith('no')]\nresult = str(non_compliant['Company Name'].iloc[0])"
+  }
+ ]
+}

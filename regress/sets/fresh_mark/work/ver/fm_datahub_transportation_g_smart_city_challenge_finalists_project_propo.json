@@ -1,0 +1,30 @@
+{
+ "id": "fm_datahub_transportation_g_smart_city_challenge_finalists_project_propo",
+ "answers": [
+  {
+   "id": "fm_datahub_transportation_g_smart_city_challenge_finalists_project_propo#1",
+   "answer": "353",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_datahub_transportation_g_smart_city_challenge_finalists_project_propo.csv')\nresult = int(df['environment'].dropna().count())"
+  },
+  {
+   "id": "fm_datahub_transportation_g_smart_city_challenge_finalists_project_propo#3",
+   "answer": "106.14285714285714",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_datahub_transportation_g_smart_city_challenge_finalists_project_propo.csv')\nresult = float(df.groupby('city').size().mean())"
+  },
+  {
+   "id": "fm_datahub_transportation_g_smart_city_challenge_finalists_project_propo#4",
+   "answer": "53.714285714285715",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_datahub_transportation_g_smart_city_challenge_finalists_project_propo.csv')\nmobility_counts = df[df['mobility'].notna() & (df['mobility'] != False)].groupby('city').size().reindex(df['city'].unique(), fill_value=0)\nresult = float(mobility_counts.mean())"
+  },
+  {
+   "id": "fm_datahub_transportation_g_smart_city_challenge_finalists_project_propo#5",
+   "answer": "Columbus",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_datahub_transportation_g_smart_city_challenge_finalists_project_propo.csv')\nresult = str(df['city'].value_counts().index[0])"
+  },
+  {
+   "id": "fm_datahub_transportation_g_smart_city_challenge_finalists_project_propo#6",
+   "answer": "[\"User-Focused Mobility Services and Choices\", \"Connected Vehicles\", \"Strategic Business Models and Partnering Opportunities\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_datahub_transportation_g_smart_city_challenge_finalists_project_propo.csv')\nresult = list(df['vision_element'].value_counts().head(3).index)"
+  }
+ ]
+}

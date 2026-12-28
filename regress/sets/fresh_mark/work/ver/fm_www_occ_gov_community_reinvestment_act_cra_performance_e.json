@@ -1,0 +1,35 @@
+{
+ "id": "fm_www_occ_gov_community_reinvestment_act_cra_performance_e",
+ "answers": [
+  {
+   "id": "fm_www_occ_gov_community_reinvestment_act_cra_performance_e#1",
+   "answer": "1081768725",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_community_reinvestment_act_cra_performance_e.csv')\nresult = int(df[df['Chater/Docket'] > 0]['Chater/Docket'].sum())"
+  },
+  {
+   "id": "fm_www_occ_gov_community_reinvestment_act_cra_performance_e#2",
+   "answer": "3.74",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_community_reinvestment_act_cra_performance_e.csv')\nresult = round(len(df) / df['Chater/Docket'].nunique(), 2)"
+  },
+  {
+   "id": "fm_www_occ_gov_community_reinvestment_act_cra_performance_e#3",
+   "answer": "73",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_community_reinvestment_act_cra_performance_e.csv')\nresult = int((df['Rating'] == 'Substantial Noncompliance').sum())"
+  },
+  {
+   "id": "fm_www_occ_gov_community_reinvestment_act_cra_performance_e#4",
+   "answer": "44155.63",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_community_reinvestment_act_cra_performance_e.csv')\nresult = round(float(df['Chater/Docket'].mean()), 2)"
+  },
+  {
+   "id": "fm_www_occ_gov_community_reinvestment_act_cra_performance_e#5",
+   "answer": "[\"TX\", \"IL\", \"OH\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_community_reinvestment_act_cra_performance_e.csv')\nresult = df['State'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "fm_www_occ_gov_community_reinvestment_act_cra_performance_e#6",
+   "answer": "TX",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_community_reinvestment_act_cra_performance_e.csv')\nresult = str(df['State'].value_counts().idxmax())"
+  }
+ ]
+}

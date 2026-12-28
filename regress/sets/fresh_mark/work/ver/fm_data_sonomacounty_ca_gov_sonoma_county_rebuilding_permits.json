@@ -1,0 +1,35 @@
+{
+ "id": "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits",
+ "answers": [
+  {
+   "id": "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits#1",
+   "answer": "108",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits.csv')\nresult = int((df['event_title'] == '2020 Glass Fire').sum())"
+  },
+  {
+   "id": "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits#2",
+   "answer": "211",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits.csv')\nresult = int(df.loc[df['units'] > 1, 'units'].sum())"
+  },
+  {
+   "id": "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits#3",
+   "answer": "2.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits.csv')\nresult = float(df.loc[df['buildings'] > 1, 'buildings'].mean())"
+  },
+  {
+   "id": "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits#4",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits.csv')\nresult = int(df.loc[df['buildings'] >= 2, 'buildings'].sum())"
+  },
+  {
+   "id": "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits#5",
+   "answer": "District 1",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits.csv')\nresult = str(df['supervisors_district'].value_counts().idxmax())"
+  },
+  {
+   "id": "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits.csv')\nresult = 'yes' if (df['units'] >= 8).any() else 'no'"
+  }
+ ]
+}

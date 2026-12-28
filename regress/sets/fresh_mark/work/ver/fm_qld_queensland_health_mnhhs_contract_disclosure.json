@@ -1,0 +1,20 @@
+{
+ "id": "fm_qld_queensland_health_mnhhs_contract_disclosure",
+ "answers": [
+  {
+   "id": "fm_qld_queensland_health_mnhhs_contract_disclosure#1",
+   "answer": "20",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_health_mnhhs_contract_disclosure.xlsx', sheet_name='MNHHS FY2026-27')\nvariation_col = [c for c in df.columns if 'variation' in str(c).lower()][0]\nresult = int((df[variation_col].astype(str).str.strip().str.lower() == 'yes').sum())"
+  },
+  {
+   "id": "fm_qld_queensland_health_mnhhs_contract_disclosure#5",
+   "answer": "[\"MEDTRONIC AUSTRALASIA PTY LTD\", \"EDWARDS LIFESCIENCES PTY LTD\", \"ABBOTT MEDICAL AUSTRALIA PTY LTD\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_health_mnhhs_contract_disclosure.xlsx', sheet_name='MNHHS FY2026-27')\nsupplier_col = [c for c in df.columns if 'supplier name' in str(c).lower()][0]\nresult = df[supplier_col].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "fm_qld_queensland_health_mnhhs_contract_disclosure#6",
+   "answer": "Building Infrastructure and Maintenance Services",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_health_mnhhs_contract_disclosure.xlsx', sheet_name='MNHHS FY2026-27')\ncat_col = [c for c in df.columns if 'contract description' in str(c).lower()][0]\nval_col = [c for c in df.columns if 'contract value' in str(c).lower()][0]\ndf[val_col] = pd.to_numeric(df[val_col], errors='coerce')\nresult = df.groupby(cat_col)[val_col].sum().idxmax()"
+  }
+ ]
+}

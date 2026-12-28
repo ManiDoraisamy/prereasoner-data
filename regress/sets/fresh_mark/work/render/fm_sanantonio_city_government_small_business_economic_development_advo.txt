@@ -1,0 +1,142 @@
+FILE fm_sanantonio_city_government_small_business_economic_development_advo.xlsx (Excel workbook) with 6 sheet(s): ["Definitions", "M|WBE Utilization Progress", "S|M|WBE Utilization by Type", "WBE Utilization", "ESBE Utilization", "S|M|WBE Utilization by Industry"]
+
+### Sheet "Definitions": 18 rows x 2 columns (Excel rows 1..18, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Term/Acronym | B=Definition
+r2: A=AABE | B=African American Business Enterprise
+r3: A=ABE | B=Asian American Business Enterprise
+r4: A=ESBE | B=Emerging Small Business Enterprise
+r5: A=HABE | B=Hispanic American Business Enterprise
+r6: A=MBE | B=Minority Business Enterprise
+r7: A=M/WBE | B=Minority and/or Woman Business Enterprise
+r8: A=M/WBE Segmented Goals | B=Utilization benchmark for specific ethnic and gender groups based on the availability of f...
+r9: A=NABE | B=Native American Business Enterprise
+r10: A=SBE | B=Small Business Enterprise (that is not also certified as M/WBE)
+r11: A=S/M/WBE | B=Small, Minority, and/or Woman Business Enterprise
+r12: A=WBE | B=Woman Business Enterprise (that is not also certified as MBE)
+r13: A=W/MBE | B=Woman Business Enterprise that is also a Minority  Business Enterprise
+r14: A=Construction | B=PROJECT EXAMPLES: Roads, Bridges, Fire and Police Stations, Libraries, Senior Centers, and...
+r15: A=Architecture & Engineering | B=PROJECT EXAMPLES: Designing Parks, City Buildings, Drainage, Infrastructure,  Utility Func...
+r16: A=Professional Services | B=PROJECT EXAMPLES: Finance, Consulting, Marketing, Advertising, Medical Services,  and Mana...
+r17: A=Other Services | B=PROJECT EXAMPLES: Janitorial, Landscaping, Mechanical, Electrical, Plumbing, and HVAC Serv...
+r18: A=Goods & Supplies | B=PROJECT EXAMPLES: Uniforms, Office Supplies, IT Software and Hardware, Furniture, and Auto...
+
+### Sheet "M|WBE Utilization Progress": 8 rows x 5 columns (Excel rows 1..8, columns A..E)
+merged cells: A1:E1
+(whole sheet shown; Excel row numbers)
+r1: A=Percent of Dollars Paid to M/WBEs
+r2: A=Industry | B=FY 2011 | C=FY 2014 | D=FY 2023 | E=Overall Increase Since FY 2011
+r3: A=Construction | B=0.22 | C=0.22 | D=0.5 | E=0.28
+r4: A=Other Services | B=0.02 | C=0.22 | D=0.56 | E=0.54
+r5: A=Goods and Supplies | B=0 | C=0.14 | D=0.6 | E=0.6
+r6: A=Professional Services | B=0.05 | C=0.23 | D=0.42 | E=0.37
+r7: A=Architecture & Engineering | B=0.17 | C=0.45 | D=0.48 | E=0.31
+r8: A=All Industries Combined | B=0.16 | C=0.18 | D=0.51 | E=0.35
+
+### Sheet "S|M|WBE Utilization by Type": 29 rows x 6 columns (Excel rows 1..29, columns A..F)
+merged cells: A1:F1
+(whole sheet shown; Excel row numbers)
+r1: A=Dollars Paid and Percent of Dollars Paid to S/M/WBEs by Overall, Prime Contractor, and Sub...
+r2: A=Year | B=Category | C=SBEDA Certification Type | D=Aspirational Goal | E=Percent of Dollars Paid | F=Total Paid
+r3: A=FY 2023 | B=Total | C=SBE | D=N/A | E=0.06474194893 | F=37280479.73
+r4: A=FY 2023 | B=Total | C=WBE | D=0.059 | E=0.06854757771 | F=39471882.2
+r5: A=FY 2023 | B=Total | C=AABE | D=0.031 | E=0.04220457247 | F=24302739.33
+r6: A=FY 2023 | B=Total | C=ABE | D=0.006 | E=0.03099694243 | F=17849028.38
+r7: A=FY 2023 | B=Total | C=HABE | D=0.148 | E=0.3585196185 | F=206447034.6
+r8: A=FY 2023 | B=Total | C=NABE | D=0.005 | E=0.008134499767 | F=4684104.49
+r9: A=FY 2023 | B=Total | C=M/WBE | D=0.249 | E=0.5084032109 | F=292754789
+r10: A=FY 2023 | B=Total | C=S/M/WBE | D=N/A | E=0.5731451598 | F=330035268.7
+r11: A=FY 2023 | B=Total | C=S/M/WBE and non-S/M/WBE Total | D=N/A | E=1 | F=575831904.2
+r12: A=FY 2023 | B=Prime | C=SBE | D=N/A | E=0.05771443881 | F=25107897.87
+r13: A=FY 2023 | B=Prime | C=WBE | D=0.059 | E=0.0493062365 | F=21450021.45
+r14: A=FY 2023 | B=Prime | C=AABE | D=0.031 | E=0.02856482591 | F=12426747.04
+r15: A=FY 2023 | B=Prime | C=ABE | D=0.006 | E=0.02875497107 | F=12509467.16
+r16: A=FY 2023 | B=Prime | C=HABE | D=0.148 | E=0.3769520031 | F=163987948.1
+r17: A=FY 2023 | B=Prime | C=NABE | D=0.005 | E=0.009899325745 | F=4306569.81
+r18: A=FY 2023 | B=Prime | C=M/WBE | D=0.249 | E=0.4934773624 | F=214680753.6
+r19: A=FY 2023 | B=Prime | C=S/M/WBE | D=N/A | E=0.5511918012 | F=239788651.4
+r20: A=FY 2023 | B=Prime | C=S/M/WBE and non-S/M/WBE Total | D=N/A | E=0.7554924922 | F=435036680.4
+r21: A=FY 2023 | B=Subcontractor | C=SBE | D=N/A | E=0.08645592892 | F=12172581.86
+r22: A=FY 2023 | B=Subcontractor | C=WBE | D=0.059 | E=0.1280005121 | F=18021860.75
+r23: A=FY 2023 | B=Subcontractor | C=AABE | D=0.031 | E=0.08434939745 | F=11875992.29
+r24: A=FY 2023 | B=Subcontractor | C=ABE | D=0.006 | E=0.0379243065 | F=5339561.22
+r25: A=FY 2023 | B=Subcontractor | C=HABE | D=0.148 | E=0.3015662417 | F=42459086.48
+r26: A=FY 2023 | B=Subcontractor | C=NABE | D=0.005 | E=0.002681445221 | F=377534.68
+r27: A=FY 2023 | B=Subcontractor | C=M/WBE | D=0.249 | E=0.554521903 | F=90246617.28
+r28: A=FY 2023 | B=Subcontractor | C=S/M/WBE | D=N/A | E=0.6409778319 | F=78074035
+r29: A=FY 2023 | B=Subcontractor | C=S/M/WBE and non-S/M/WBE Total | D=N/A | E=0.2445075078 | F=140795223.8
+
+### Sheet "WBE Utilization": 8 rows x 8 columns (Excel rows 1..8, columns A..H)
+merged cells: A1:H1
+(whole sheet shown; Excel row numbers)
+r1: A=Dollars Paid and Percent of Dollars Paid to All WBEs
+r2: A=Year | B=Industry | C=Dollars Paid to W/MBE | D=Dollars Paid to WBE Only | E=Dollars Paid to All WBE Total | F=Percent of Dollars Paid to W/MBE | G=Percent of Total Dollars Paid to WBE | H=Percent of Dollars Paid by Industry
+r3: A=FY 2023 | B=Construction | C=23363433.19 | D=13816293.65 | E=37179726.84 | F=0.06873649309 | G=0.04064828851 | H=0.1093847816
+r4: A=FY 2023 | B=Other Services | C=17991677.56 | D=5582760.46 | E=23574438.02 | F=0.1675055662 | G=0.0519764457 | H=0.2194820119
+r5: A=FY 2023 | B=Goods & Supplies | C=2245180.03 | D=10471330.98 | E=12716511.01 | F=0.06761869015 | G=0.3153678884 | H=0.3829865785
+r6: A=FY 2023 | B=Professional Services | C=5129691.54 | D=7284740.77 | E=12414432.31 | F=0.08009310669 | G=0.1177740136 | H=0.1938343551
+r7: A=FY 2023 | B=Architecture & Engineering | C=1500764.64 | D=2316756.34 | E=3817520.98 | F=0.04798793176 | G=0.07407980051 | H=0.1220677323
+r8: A=FY 2023 | B=All Industries Combined | C=50230746.96 | D=39471882.2 | E=89702629.16 | F=0.08723161499 | G=0.06854757771 | H=0.1557791927
+
+### Sheet "ESBE Utilization": 8 rows x 4 columns (Excel rows 1..8, columns A..D)
+merged cells: A1:D1
+(whole sheet shown; Excel row numbers)
+r1: A=Dollars Paid and Percent of Dollars Paid to ESBEs
+r2: A=Year | B=Industry | C=Dollars Paid to ESBEs | D=Percent of Dollars Paid to ESBEs
+r3: A=FY 2023 | B=Construction | C=42533978.75 | D=0.1251372824
+r4: A=FY 2023 | B=Other Services | C=22931914.66 | D=0.2135000105
+r5: A=FY 2023 | B=Goods & Supplies | C=2814138.26 | D=0.08475415802
+r6: A=FY 2023 | B=Professional Services | C=10267589.83 | D=0.1603143505
+r7: A=FY 2023 | B=Architecture & Engineering | C=9962485.46 | D=0.318556994
+r8: A=FY 2023 | B=All Industries Combined | C=88510106.96 | D=0.1537082373
+
+### Sheet "S|M|WBE Utilization by Industry": 47 rows x 6 columns (Excel rows 1..47, columns A..F)
+merged cells: A1:F1
+(whole sheet shown; Excel row numbers)
+r1: A=Dollars Paid and Percent of Dollars Paid to S/M/WBEs by Industry
+r2: A=Year | B=Industry | C=SBEDA Certification Type | D=Aspirational Goal | E=Percent of Dollars Paid | F=Total Paid
+r3: A=FY 2023 | B=Construction | C=SBE | D=N/A | E=0.07143964476 | F=24282230.48
+r4: A=FY 2023 | B=Construction | C=WBE | D=0.06 | E=0.04064828851 | F=13816293.65
+r5: A=FY 2023 | B=Construction | C=AABE | D=0.035 | E=0.03877905953 | F=13180945.46
+r6: A=FY 2023 | B=Construction | C=ABE | D=0.006 | E=0.0004873677105 | F=165655.57
+r7: A=FY 2023 | B=Construction | C=HABE | D=0.181 | E=0.407793039 | F=138608255.9
+r8: A=FY 2023 | B=Construction | C=NABE | D=0.006 | E=0.01352153081 | F=4595948.49
+r9: A=FY 2023 | B=Construction | C=M/WBE | D=0.288 | E=0.5012292856 | F=170367099.1
+r10: A=FY 2023 | B=Construction | C=S/M/WBE | D=N/A | E=0.5726689303 | F=194649329.5
+r11: A=FY 2023 | B=Construction | C=S/M/WBE and non-S/M/WBE Total | D=N/A | E=1 | F=339898533.4
+r12: A=FY 2023 | B=Other Services | C=SBE | D=N/A | E=0.05409787654 | F=5810622.14
+r13: A=FY 2023 | B=Other Services | C=WBE | D=0.062 | E=0.0519764457 | F=5582760.46
+r14: A=FY 2023 | B=Other Services | C=AABE | D=0.024 | E=0.0149921079 | F=1610293.78
+r15: A=FY 2023 | B=Other Services | C=ABE | D=0.004 | E=0.1523412831 | F=16362890.54
+r16: A=FY 2023 | B=Other Services | C=HABE | D=0.085 | E=0.3431258787 | F=36854955.41
+r17: A=FY 2023 | B=Other Services | C=NABE | D=0.001 | E=0 | F=0
+r18: A=FY 2023 | B=Other Services | C=M/WBE | D=0.176 | E=0.5624357154 | F=60410900.19
+r19: A=FY 2023 | B=Other Services | C=S/M/WBE | D=N/A | E=0.616533592 | F=66221522.33
+r20: A=FY 2023 | B=Other Services | C=S/M/WBE and non-S/M/WBE Total | D=N/A | E=1 | F=107409431
+r21: A=FY 2023 | B=Goods & Supplies | C=SBE | D=N/A | E=0.06150948141 | F=2042332.66
+r22: A=FY 2023 | B=Goods & Supplies | C=WBE | D=0.038 | E=0.3153678884 | F=10471330.98
+r23: A=FY 2023 | B=Goods & Supplies | C=AABE | D=0.007 | E=0.1735955995 | F=5763988.81
+r24: A=FY 2023 | B=Goods & Supplies | C=ABE | D=0.002 | E=6.344202643e-05 | F=2106.5
+r25: A=FY 2023 | B=Goods & Supplies | C=HABE | D=0.034 | E=0.1083912274 | F=3598972.69
+r26: A=FY 2023 | B=Goods & Supplies | C=NABE | D=0.002 | E=0 | F=0
+r27: A=FY 2023 | B=Goods & Supplies | C=M/WBE | D=0.083 | E=0.5974181573 | F=19836398.98
+r28: A=FY 2023 | B=Goods & Supplies | C=S/M/WBE | D=N/A | E=0.6589276387 | F=21878731.64
+r29: A=FY 2023 | B=Goods & Supplies | C=S/M/WBE and non-S/M/WBE Total | D=N/A | E=1 | F=33203542.17
+r30: A=FY 2023 | B=Professional Services | C=SBE | D=N/A | E=0.0317381585 | F=2032721.29
+r31: A=FY 2023 | B=Professional Services | C=WBE | D=0.081 | E=0.1137412484 | F=7284740.77
+r32: A=FY 2023 | B=Professional Services | C=AABE | D=0.03 | E=0.05013916002 | F=3211242.96
+r33: A=FY 2023 | B=Professional Services | C=ABE | D=0.003 | E=0.003706437543 | F=237384.74
+r34: A=FY 2023 | B=Professional Services | C=HABE | D=0.079 | E=0.2561649452 | F=16406494.97
+r35: A=FY 2023 | B=Professional Services | C=NABE | D=0.001 | E=0 | F=0
+r36: A=FY 2023 | B=Professional Services | C=M/WBE | D=0.193 | E=0.4237517911 | F=27139863.44
+r37: A=FY 2023 | B=Professional Services | C=S/M/WBE | D=N/A | E=0.4554899496 | F=29172584.73
+r38: A=FY 2023 | B=Professional Services | C=S/M/WBE and non-S/M/WBE Total | D=N/A | E=1 | F=64046604.66
+r39: A=FY 2023 | B=Architecture & Engineering | C=SBE | D=N/A | E=0.09952656427 | F=3112573.16
+r40: A=FY 2023 | B=Architecture & Engineering | C=WBE | D=0.053 | E=0.07407980051 | F=2316756.34
+r41: A=FY 2023 | B=Architecture & Engineering | C=AABE | D=0.025 | E=0.01714753057 | F=536268.32
+r42: A=FY 2023 | B=Architecture & Engineering | C=ABE | D=0.024 | E=0.0345653958 | F=1080991.03
+r43: A=FY 2023 | B=Architecture & Engineering | C=HABE | D=0.14 | E=0.351040108 | F=10978355.64
+r44: A=FY 2023 | B=Architecture & Engineering | C=NABE | D=0.01 | E=0.002818845807 | F=88156
+r45: A=FY 2023 | B=Architecture & Engineering | C=M/WBE | D=0.252 | E=0.4796516807 | F=15000527.33
+r46: A=FY 2023 | B=Architecture & Engineering | C=S/M/WBE | D=N/A | E=0.5791782449 | F=18113100.49
+r47: A=FY 2023 | B=Architecture & Engineering | C=S/M/WBE and non-S/M/WBE Total | D=N/A | E=1 | F=31273792.91

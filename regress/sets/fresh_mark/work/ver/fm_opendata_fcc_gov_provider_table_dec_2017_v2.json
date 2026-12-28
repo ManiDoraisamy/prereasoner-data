@@ -1,0 +1,35 @@
+{
+ "id": "fm_opendata_fcc_gov_provider_table_dec_2017_v2",
+ "answers": [
+  {
+   "id": "fm_opendata_fcc_gov_provider_table_dec_2017_v2#1",
+   "answer": "352",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_provider_table_dec_2017_v2.csv')\nresult = int((df['tech'] == 'cable').sum())"
+  },
+  {
+   "id": "fm_opendata_fcc_gov_provider_table_dec_2017_v2#2",
+   "answer": "180028559",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_provider_table_dec_2017_v2.csv')\nresult = int(df.loc[df['d_8'] > 0, 'd_8'].sum())"
+  },
+  {
+   "id": "fm_opendata_fcc_gov_provider_table_dec_2017_v2#3",
+   "answer": "27153.63",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_provider_table_dec_2017_v2.csv')\nresult = round(float(df['d_8'].mean()), 2)"
+  },
+  {
+   "id": "fm_opendata_fcc_gov_provider_table_dec_2017_v2#4",
+   "answer": "95025578",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_provider_table_dec_2017_v2.csv')\nresult = int(df.loc[df['u_9'] > 0, 'u_9'].sum())"
+  },
+  {
+   "id": "fm_opendata_fcc_gov_provider_table_dec_2017_v2#5",
+   "answer": "[\"all\", \"70\", \"50\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_provider_table_dec_2017_v2.csv')\nresult = df['tech'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "fm_opendata_fcc_gov_provider_table_dec_2017_v2#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_provider_table_dec_2017_v2.csv')\nresult = 'yes' if (df['tech'].astype(str) == '90').any() else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "id": "fm_uk_stockport_metropolit_purchase_card_transactions",
+ "file": "fm_uk_stockport_metropolit_purchase_card_transactions.xlsx",
+ "questions": [
+  {
+   "question": "number of transactions for services to place",
+   "sheet": "NOV 18",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "15",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_stockport_metropolit_purchase_card_transactions.xlsx', sheet_name='NOV 18')\ndept_col = [c for c in df.columns if 'department' in str(c).lower() or 'exp' in str(c).lower()][0]\nresult = int((df[dept_col].str.strip() == 'Services to Place').sum())",
+   "qid": "fm_uk_stockport_metropolit_purchase_card_transactions#1",
+   "pass1": true,
+   "result": 15,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total net spend for planning services",
+   "sheet": "NOV 18",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "338.46",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_stockport_metropolit_purchase_card_transactions.xlsx', sheet_name='NOV 18')\ncat_col = [c for c in df.columns if 'service category' in str(c).lower()][0]\namount_col = [c for c in df.columns if 'net amount' in str(c).lower()][0]\nresult = round(float(df[df[cat_col].str.strip() == 'Planning Services'][amount_col].sum()), 2)",
+   "qid": "fm_uk_stockport_metropolit_purchase_card_transactions#2",
+   "pass1": true,
+   "result": 338.46,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average net cost per transaction for Central Services to the public?",
+   "sheet": "NOV 18",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "159.38",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_stockport_metropolit_purchase_card_transactions.xlsx', sheet_name='NOV 18')\ncat_col = [c for c in df.columns if 'service category' in str(c).lower()][0]\namount_col = [c for c in df.columns if 'net amount' in str(c).lower()][0]\nsub = df[df[cat_col].str.strip() == 'Central Services to the public']\nresult = round(float(sub[amount_col].mean()), 2)",
+   "qid": "fm_uk_stockport_metropolit_purchase_card_transactions#3",
+   "pass1": true,
+   "result": 159.38,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all transactions categorized under Highways & Transport Services, what was the total net expenditure?",
+   "sheet": "NOV 18",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "723.06",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_stockport_metropolit_purchase_card_transactions.xlsx', sheet_name='NOV 18')\ncat_col = [c for c in df.columns if 'service category' in str(c).lower()][0]\namount_col = [c for c in df.columns if 'net amount' in str(c).lower()][0]\nsub = df[df[cat_col].str.strip() == 'Highways & Transport Services']\nresult = round(float(sub[amount_col].sum()), 2)",
+   "qid": "fm_uk_stockport_metropolit_purchase_card_transactions#4",
+   "pass1": true,
+   "result": 723.06,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which department was responsible for the largest total net expenditure in November 2018?",
+   "sheet": "NOV 18",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Services to People",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_stockport_metropolit_purchase_card_transactions.xlsx', sheet_name='NOV 18')\ndept_col = [c for c in df.columns if 'department' in str(c).lower() or 'exp' in str(c).lower()][0]\namount_col = [c for c in df.columns if 'net amount' in str(c).lower()][0]\ngrouped = df.groupby(df[dept_col].str.strip())[amount_col].sum()\nresult = str(grouped.idxmax())",
+   "qid": "fm_uk_stockport_metropolit_purchase_card_transactions#5",
+   "pass1": true,
+   "result": "Services to People",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "any transactions with a net amount of \u00a31,000 or more?",
+   "sheet": "NOV 18",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_stockport_metropolit_purchase_card_transactions.xlsx', sheet_name='NOV 18')\namount_col = [c for c in df.columns if 'net amount' in str(c).lower()][0]\nresult = 'yes' if (df[amount_col] >= 1000).any() else 'no'",
+   "qid": "fm_uk_stockport_metropolit_purchase_card_transactions#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}
