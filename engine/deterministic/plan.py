@@ -15,7 +15,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TypeAlias
 
-from engine.sql_ast import COUNTED, DAYS_PER_UNIT, ISO_DAY, TWO_ARGUMENT_AGGREGATES, SQLType
+from engine.sql_ast import COUNTED, DAYS_PER_UNIT, ISO_DAY, SECONDS_PER_UNIT, TWO_ARGUMENT_AGGREGATES, SQLType
 
 _SCHEMAS = frozenset({"conversation", "knowledgebase", "public"})
 _AGGREGATES = frozenset({"SUM", "MAX", "MIN", "COUNT", "AVG", "MEDIAN", "STDEV"}) | TWO_ARGUMENT_AGGREGATES
@@ -213,21 +213,38 @@ class FunctionValue:
 class SpanValue:
     """How long a row lasted in ``unit``s (engine.sql_ast.DateSpan): the days from ``start``'s date to ``end``'s,
     or to ``until`` when ``end`` is empty or not given, over the unit's length in days. A calculation's span runs
-    from one day to another and until no date (``until`` is None): it has no value where either day is missing."""
+    from one day to another and until no date (``until`` is None): it has no value where either day is missing.
+    ``timed``: a line's or a calculation's span to the second, from one moment to another."""
 
     start: Value
     end: Value | None
     unit: str
     until: str | None
+    timed: bool = False
 
     def __post_init__(self) -> None:
-        if self.unit not in DAYS_PER_UNIT:
+        if self.unit not in (SECONDS_PER_UNIT if self.until is None else DAYS_PER_UNIT):
             raise ValueError(f"unsupported span unit: {self.unit}")
+        if self.timed and self.until is not None:
+            raise ValueError("a span to the second runs from one moment to another")
         if self.until is None:
             if self.end is None:
                 raise ValueError("a span until no date runs to an end")
         elif not ISO_DAY.fullmatch(self.until):
             raise ValueError("a span runs until an ISO date")
+
+
+@dataclass(frozen=True)
+class AverageValue:
+    """The average of a row's numbers in several columns, those that are not blank; none where all are
+    (engine.sql_ast.RowAverage)."""
+
+    operands: tuple[Value, ...]
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "operands", tuple(self.operands))
+        if len(self.operands) < 2:
+            raise ValueError("a row's average is of two values or more")
 
 
 @dataclass(frozen=True)
@@ -259,7 +276,7 @@ class PredicateValue:
         object.__setattr__(self, "operator", operator)
 
 
-Value: TypeAlias = ColumnValue | LiteralValue | ViewValue | BinaryValue | FunctionValue | SpanValue
+Value: TypeAlias = ColumnValue | LiteralValue | ViewValue | BinaryValue | FunctionValue | SpanValue | AverageValue
 
 
 @dataclass(frozen=True)
@@ -275,13 +292,15 @@ class SelectedValue:
 class AggregateValue:
     """One figure of a reduced view's rows. ``second`` is the second argument of the two aggregates that take one
     (engine.sql_ast TWO_ARGUMENT_AGGREGATES): a PERCENTILE's level, a number literal above 0 and below 1 (0.9 is the
-    90th percentile), and the other value a CORREL reads of each row."""
+    90th percentile), and the other value a CORREL reads of each row. ``where`` keeps the rows this figure alone reads
+    of each group (engine.sql_ast Aggregate.where): each region's returned orders beside all of its orders."""
 
     name: str
     function: str
     operand: Value | None = None
     distinct: bool = False
     second: Value | None = None
+    where: "PredicateValue | JunctionValue | None" = None
 
     def __post_init__(self) -> None:
         function = self.function.upper()
@@ -306,12 +325,13 @@ class AggregateValue:
 class CombinedView:
     """Each line of the first table, joined with the others. ``arranged``: the first is an uploaded table the engine laid
     out anew before it computed (engine/sheet/arranged.py): a sheet nobody uploaded, so a stage of its own however few
-    tables it reads (docs/SHEETS_AS_REASONING.md SR22)."""
-
+    tables it reads (docs/SHEETS_AS_REASONING.md SR22). ``stacked``: the first holds the lines of several of the request's
+    own sheets, one under another (tabs of one layout), so it is a sheet of its own over one table too."""
     name: str
     tables: tuple[str, ...]
     outer: bool = False
     arranged: bool = False
+    stacked: bool = False
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "tables", tuple(self.tables))
@@ -422,7 +442,9 @@ class SortedView:
     names the values the sorted rows keep, in order: a query may rank by a value it does not show ("the
     customers' names, by total spend"), and the sort drops it in the same step, keeping the row order.
     ``offset`` rows are skipped before the limit's; with ``ties_on`` it is places that are skipped and kept, rows alike
-    on those terms sharing one ("the third largest departments": limit 1, offset 2, every department of that size)."""
+    on those terms sharing one ("the third largest departments": limit 1, offset 2, every department of that size).
+    ``within`` is the number of leading order terms that make groups of the rows, 0 for none: the limit, its ties and its
+    offset hold inside each group ("the latest order of each customer": by customer, then by day, one of each)."""
 
     name: str
     source: str
@@ -431,6 +453,7 @@ class SortedView:
     ties_on: int = 0
     shown: tuple[str, ...] = ()
     offset: int = 0
+    within: int = 0
 
     def __post_init__(self):
         _require_identifier(self.name, "view name")
@@ -446,6 +469,10 @@ class SortedView:
             raise ValueError("ties rank by leading sort keys under a limit")
         if type(self.offset) is not int or self.offset < 0 or (self.offset and self.limit is None):
             raise ValueError("an offset skips rows under a limit")
+        if type(self.within) is not int or not 0 <= self.within < len(self.order) or (
+            self.within and (self.limit is None or 0 < self.ties_on <= self.within)
+        ):
+            raise ValueError("a limit inside groups has sort keys that make them, and others that rank inside each")
         object.__setattr__(self, "shown", tuple(self.shown))
         for shown in self.shown:
             _require_identifier(shown, "shown value name")
@@ -835,6 +862,8 @@ class AnalysisPlan:
                     for item in view.group_by:
                         self._validate_value(item.value, stage_tables, stage_values)
                     for aggregate in view.aggregates:
+                        if aggregate.where is not None:
+                            self._validate_predicate(aggregate.where, stage_tables, stage_values)
                         for operand in (aggregate.operand, aggregate.second):
                             if operand is None:
                                 continue
@@ -1071,8 +1100,8 @@ class AnalysisPlan:
 
     def numeric(self, value: Value, numbers: frozenset[str] | set[str]) -> bool:
         """Is ``value`` a number, given the names ``numbers`` among the values of the stage it reads? A number
-        column, a number literal, arithmetic, a month (an integer) and a span are; text, a date and a boolean are
-        not."""
+        column, a number literal, arithmetic, an average, a month (an integer) and a span are; text, a date and a
+        boolean are not."""
         if isinstance(value, ColumnValue):
             return self.table(value.table).column(value.column).type in {SQLType.INTEGER, SQLType.REAL}
         if isinstance(value, ViewValue):
@@ -1081,7 +1110,7 @@ class AnalysisPlan:
             return type(value.value) in {int, Decimal}
         if isinstance(value, FunctionValue):
             return value.function in {"MONTH", "YEAR", "WEEKDAY", "DAY", "ABS", "BLANK_ZERO", "ROUND"}
-        return isinstance(value, (BinaryValue, SpanValue))
+        return isinstance(value, (BinaryValue, SpanValue, AverageValue))
 
     def numeric_values(self) -> dict[str, frozenset[str]]:
         """Each stage's columns that hold numbers. The SQL program computes them exactly through SQLite's decimal
@@ -1142,8 +1171,8 @@ class AnalysisPlan:
         uploaded table it adds no column and drops no row, so it is not a sheet. Its one consumer reads the
         upload itself: the SQL through the entry's own SELECT as an inline subquery, the Python by loading
         the ORM rows at the top of that stage. The trail then names no relation it does not show (rule 2).
-        A combined view that joins two or more sheets, is the declared output, feeds more than one stage, or
-        enters a table laid out anew stays a stage of its own.
+        A combined view that joins two or more sheets, or stacks them, is the declared output, feeds more
+        than one stage, or enters a table laid out anew stays a stage of its own.
         """
         consumers: dict[str, int] = {}
         for view in self.views:
@@ -1155,6 +1184,7 @@ class AnalysisPlan:
             if isinstance(view, CombinedView)
             and len(view.tables) == 1
             and not view.arranged
+            and not view.stacked
             and view.name != self.output
             and consumers.get(view.name) == 1
         )
@@ -1265,6 +1295,10 @@ class AnalysisPlan:
             return
         if isinstance(value, FunctionValue):
             self._validate_value(value.operand, tables, values)
+            return
+        if isinstance(value, AverageValue):
+            for operand in value.operands:
+                self._validate_value(operand, tables, values)
             return
         if isinstance(value, SpanValue):
             self._validate_value(value.start, tables, values)

@@ -56,6 +56,9 @@ class Aggregate:
     # The second argument of the two aggregates that take one (TWO_ARGUMENT_AGGREGATES): a PERCENTILE's level, a number
     # above 0 and below 1 (0.9 is the 90th percentile), and the other number column of a CORREL.
     second: "ColumnRef | Literal | None" = None
+    # The rows this figure alone reads of those its query keeps, COUNT(*) FILTER (WHERE ...): one grouped statement
+    # gives each region's returned orders beside all of its orders. None reads every row the query keeps.
+    where: "Predicate | None" = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "function", self.function.upper())
@@ -110,6 +113,7 @@ DATE_PARTS = frozenset({"month", "year", "year_month", "weekday"})
 DATE_PARTS |= {"day"}     # the day of the month, 1 to 31: '2026-08-04' -> 4 (day_of_date_sql)
 # The days of the week by DatePart's weekday, Monday 1 to Sunday 7, as an answer, a read-as line and a sheet name them.
 WEEKDAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+MONTH_NAMES = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 
 
 def weekday_name(value):
@@ -138,6 +142,9 @@ class Lower:
 
 # The length of each unit a span is read in, in days: a month is a twelfth of a year of 365.25 days.
 DAYS_PER_UNIT = {"day": 1.0, "week": 7.0, "month": 30.4375, "year": 365.25}
+SECONDS_PER_DAY = 86400.0
+# The same in seconds, with the parts of a day a timed span is read in, and a span of days may be told in.
+SECONDS_PER_UNIT = {"second": 1.0, "minute": 60.0, "hour": 3600.0, **{unit: days * SECONDS_PER_DAY for unit, days in DAYS_PER_UNIT.items()}}
 ISO_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
@@ -155,16 +162,22 @@ class DateSpan:
     group a query's comparisons by column.
 
     A calculation's span runs between two days that scalar queries read ("how many days between the earliest and the
-    latest order": the days from (SELECT MIN(day)) to (SELECT MAX(day))), as a spreadsheet subtracts two dates. It
-    names no column and runs until no date (``until`` is None): no day stands in for a day a query did not find.
+    latest order": the days from (SELECT MIN(day)) to (SELECT MAX(day))), as a spreadsheet subtracts two dates, or
+    between two moments ("how many hours between the first call and the last"). It names no column and runs until no
+    date (``until`` is None): no day stands in for a day a query did not find.
 
     A line's span between two of its own date columns runs until no date as well ("the days from order date to ship
     date": the end's day less the start's, as a spreadsheet's =B2-A2): a line with no day in either column has none,
-    and the lines' spans may be totalled, averaged or ranged over (SPAN_AGGREGATES)."""
+    and the lines' spans may be totalled, averaged or ranged over (SPAN_AGGREGATES).
+
+    timed: such a span to the second, a line's or a calculation's, from one moment to another, each ISO text of a day
+    and a time of day ("2023-01-05 17:23:45"): "how many trips took more than an hour", whose days from pickup to
+    dropoff are 0 or 1. The seconds come from the same integer arithmetic, a day being 86,400."""
     start: "ColumnRef | ScalarSubquery"
     end: "ColumnRef | ScalarSubquery | None"
     unit: str
     until: str | None
+    timed: bool = False
 
     @property
     def table(self) -> str:
@@ -177,23 +190,29 @@ class DateSpan:
 
 # The figures of the lines' spans between two of their date columns (a DateSpan of two columns until no date): each
 # span is a number of days.
-SPAN_AGGREGATES = frozenset({"SUM", "AVG", "MIN", "MAX"})
+SPAN_AGGREGATES = frozenset({"SUM", "AVG", "MIN", "MAX", "MEDIAN", "STDEV"})
 
 
 @dataclass(frozen=True)
 class Abs:
     """A number's size, its sign dropped: "the biggest driver" ranks |Change| and "biggest by size" ranks |SUM(x)|. It reads
     a row expression, or at aggregate scope an aggregate (the sheet programs of engine/program; noted for the cut-over)."""
-    operand: "ColumnRef | BinaryExpr | Aggregate | BlankAsZero"
+    operand: "ColumnRef | BinaryExpr | Aggregate | BlankAsZero | RowAverage"
 
 
 @dataclass(frozen=True)
 class BlankAsZero:
     """A number whose blank counts 0: in row arithmetic of + and -, one blank side of a line still leaves the other side
     (the sheet programs of engine/program; noted for the cut-over). A line blank on both sides is the caller's filter.
-    Or a column less a number, or less another column, how far its cell lies above it: a blank lies nowhere, and the
-    cells of a line average more than the number where all of these together come to more than 0."""
-    operand: "ColumnRef | BinaryExpr"
+    Of a total it is 0 where none of a group's lines meets the total's own condition (Aggregate.where)."""
+    operand: "ColumnRef | Aggregate"
+
+
+@dataclass(frozen=True)
+class RowAverage:
+    """The average of a row's cells in several of its number columns, each once: the blank ones are none of them, and a row
+    blank in all has none ("whose average over the four tests is below their goal"; the sheet programs of engine/program)."""
+    operands: tuple[ColumnRef, ...]
 
 
 @dataclass(frozen=True)
@@ -215,12 +234,12 @@ class Rounded:
 
 
 ScalarExpr: TypeAlias = (ColumnRef | Star | Literal | Aggregate | ScalarSubquery | BinaryExpr | DatePart | Lower
-                         | DateSpan | Abs | BlankAsZero | LongestRun | Rounded)
+                         | DateSpan | Abs | BlankAsZero | RowAverage | LongestRun | Rounded)
 
 
 @dataclass(frozen=True)
 class Comparison:
-    left: ColumnRef | Literal | Aggregate | ScalarSubquery | BinaryExpr | DatePart | Lower | DateSpan
+    left: ColumnRef | Literal | Aggregate | ScalarSubquery | BinaryExpr | DatePart | Lower | DateSpan | RowAverage
     operator: str
     right: ColumnRef | Literal | Aggregate | ScalarSubquery | BinaryExpr
 
@@ -326,6 +345,10 @@ class SelectQuery:
     # FETCH FIRST ``limit`` ROWS WITH TIES: the rows that sort equal to the last kept row on every ORDER BY
     # term are kept too: the program language's ranks keep their ties (engine/program/lowering.py).
     with_ties: bool = False
+    # How many leading ORDER BY terms make the groups the LIMIT holds inside, 0 for one over all the rows: "each
+    # customer's two largest orders" orders by the customer, then by the amount, and keeps two rows of each customer.
+    # The limit's ties and its offset are each group's too. Each such term is a selected column or period.
+    within: int = 0
 
     def referenced_tables(self) -> frozenset[str]:
         out = set()
@@ -482,12 +505,23 @@ def day_number_sql(operand: str) -> str:
 _SPAN_FROM, _SPAN_TO = '"span"."from_day"', '"span"."to_day"'
 
 
-def date_span_sql(start: str, end: str | None, unit: str, until: str | None) -> str:
+def time_of_day_sql(operand: str) -> str:
+    """The seconds after midnight of a moment, an ISO day and time of day ("2023-01-05 17:23:45": 62625), in integer
+    arithmetic over its digits; NULL for a missing one."""
+    hour, minute, second = (f"CAST(SUBSTR(CAST({operand} AS TEXT), {start}, 2) AS INTEGER)" for start in (12, 15, 18))
+    return f"({hour} * 3600 + {minute} * 60 + {second})"
+
+
+def date_span_sql(start: str, end: str | None, unit: str, until: str | None, timed: bool = False) -> str:
     """A DateSpan's SQL: the days from ``start``'s date to ``end``'s, or to ``until`` when ``end`` is empty or
     not given, over the unit's length in days; with no ``until``, from the one day to the other and nothing where
-    either is missing. The typed AST and the deterministic SQL emitter render a span with it."""
+    either is missing; ``timed``, the seconds from one moment to the other over the unit's length in seconds. The
+    typed AST and the deterministic SQL emitter render a span with it."""
     if until is None:
-        return f"(({day_number_sql(end)} - {day_number_sql(start)}) / {DAYS_PER_UNIT[unit]!r})"
+        days = f"({day_number_sql(end)} - {day_number_sql(start)})"
+        if timed:
+            return f"(({days} * {SECONDS_PER_DAY!r} + {time_of_day_sql(end)} - {time_of_day_sql(start)}) / {SECONDS_PER_UNIT[unit]!r})"
+        return f"({days} / {DAYS_PER_UNIT[unit]!r})" if unit in DAYS_PER_UNIT else f"({days} * {SECONDS_PER_DAY / SECONDS_PER_UNIT[unit]!r})"
     finish = str(day_number(until))
     if end is not None:
         finish = f"COALESCE({day_number_sql(end)}, {finish})"
@@ -505,7 +539,7 @@ def expression_type(expr: ScalarExpr) -> SQLType:
         return SQLType.REAL
     if isinstance(expr, (Abs, BlankAsZero)):
         return expression_type(expr.operand)
-    if isinstance(expr, Rounded):
+    if isinstance(expr, (Rounded, RowAverage)):
         return SQLType.REAL
     if isinstance(expr, Literal):
         return expr.type
@@ -557,6 +591,11 @@ def _validate_query(query: Query, outer_scope: frozenset[str]) -> None:
         raise ASTValidationError("OFFSET must be a nonnegative integer")
     if query.offset and (not query.order_by or query.limit is None):
         raise ASTValidationError("OFFSET needs ORDER BY and a LIMIT")
+    if type(query.within) is not int or query.within and (
+            not 0 < query.within < len(query.order_by) or query.limit is None or _has_star_projection(query)
+            or any(term.expression not in {item.expression for item in query.select} for term in query.order_by[:query.within])
+            or (query.distinct and any(item.expression not in {term.expression for term in query.order_by} for item in query.select))):
+        raise ASTValidationError("a limit inside groups needs selected ORDER BY terms that make them, another after them, and a LIMIT; of different rows, each ordered by all it selects")
     if isinstance(query.from_table, SubquerySource) and query.from_alias is not None:
         raise ASTValidationError("derived-table aliases belong on SubquerySource")
 
@@ -698,8 +737,8 @@ def _render_query(query: Query, dialect: str = "standard") -> str:
         return f"{_render_query(query.left, dialect)} {query.operator} {_render_query(query.right, dialect)}"
     if isinstance(query.select[0].expression, LongestRun):
         return _render_longest_run(query, dialect)
-    if query.with_ties:
-        return _render_with_ties(query, dialect)
+    if query.with_ties or query.within:
+        return _render_ranked(query, dialect)
 
     select = ", ".join(_render_select(item, dialect) for item in query.select)
     return "SELECT " + ("DISTINCT " if query.distinct else "") + select + _render_rows(query, dialect)
@@ -720,10 +759,11 @@ def _render_longest_run(query: SelectQuery, dialect: str) -> str:
             f"{_qident('__run')}) AS {_qident('__runs')}")
 
 
-def _render_with_ties(query: SelectQuery, dialect: str) -> str:
-    """FETCH FIRST n ROWS WITH TIES, which SQLite lacks: rank the rows by the ORDER BY terms and keep
-    those ranked within the limit, in the same order. Under an offset the places are counted, not the rows: rows alike in
-    those terms share one place, so the third place is that of the third highest figure, and all who have it stand there."""
+def _render_ranked(query: SelectQuery, dialect: str) -> str:
+    """FETCH FIRST n ROWS WITH TIES, which SQLite lacks, and a limit inside each group of rows (``within``): rank the
+    rows by the ORDER BY terms, each group's its own, and keep those ranked within the limit, in the same order. With ties
+    an offset counts the places, not the rows: rows alike in those terms share one place, so the third place is that of the
+    third highest figure, and all who have it stand there."""
     labels = [item.alias or (item.expression.name if isinstance(item.expression, ColumnRef) else None)
               for item in query.select]
     names, taken = [], {"__rank"}
@@ -732,19 +772,25 @@ def _render_with_ties(query: SelectQuery, dialect: str) -> str:
         taken.add(name.lower())
         names.append(name)
     order = ", ".join(
-        f"{_render_order_expr(term.expression, dialect)} {term.direction}" for term in query.order_by
+        f"{_render_order_expr(term.expression, dialect)} {term.direction}" for term in query.order_by[query.within:]
     )
     inner = ", ".join(
         f"{_render_expr(item.expression, dialect)} AS {_qident(name)}" for item, name in zip(query.select, names)
     )
+    groups = query.order_by[:query.within]
+    parted = f"PARTITION BY {', '.join(_render_expr(term.expression, dialect) for term in groups)} " if groups else ""
+    # different rows ordered by all they hold: one rank each
+    ranking = "RANK" if query.with_ties and not query.offset else "DENSE_RANK" if query.with_ties or query.distinct else "ROW_NUMBER"
     inner = ("SELECT " + ("DISTINCT " if query.distinct else "") + inner
-             + f", {'DENSE_RANK' if query.offset else 'RANK'}() OVER (ORDER BY {order}) AS {_qident('__rank')}"
-             + _render_rows(replace(query, order_by=(), limit=None, with_ties=False, offset=0), dialect))
-    placed = f"{_qident('__rank')} <= {query.limit}" if not query.offset else f"{_qident('__rank')} > {query.offset} AND {_qident('__rank')} <= {query.offset + query.limit}"
+             + f", {ranking}() OVER ({parted}ORDER BY {order}) AS {_qident('__rank')}"
+             + _render_rows(replace(query, order_by=(), limit=None, with_ties=False, offset=0, within=0), dialect))
     outer = ", ".join(_qident(name) if label in (None, name) else f"{_qident(name)} AS {_qident(label)}"
                       for name, label in zip(names, labels))
-    return (f"SELECT {outer} FROM ({inner}) AS {_qident('ranked')} WHERE {placed} "
-            f"ORDER BY {_qident('__rank')}, {', '.join(_qident(name) for name in names)}")
+    shown = {item.expression: name for item, name in zip(query.select, names)}
+    by_group = "".join(f"{_qident(shown[term.expression])}{' COLLATE decimal' if dialect == 'sqlite_decimal' and value_type(term.expression).numeric else ''} {term.direction}, " for term in groups)
+    skipped = f"{_qident('__rank')} > {query.offset} AND " if query.offset else ""
+    return (f"SELECT {outer} FROM ({inner}) AS {_qident('ranked')} WHERE {skipped}{_qident('__rank')} <= {query.offset + query.limit} "
+            f"ORDER BY {by_group}{_qident('__rank')}, {', '.join(_qident(name) for name in names)}")
 
 
 def _render_rows(query: SelectQuery, dialect: str) -> str:
@@ -797,8 +843,8 @@ def _validate_expr(expr: ScalarExpr, visible: frozenset[str], *, allow_star: boo
             raise ASTValidationError("a bare star is only valid as an unaliased SELECT item")
         return
     if isinstance(expr, Abs):
-        if not isinstance(expr.operand, (ColumnRef, BinaryExpr, Aggregate, BlankAsZero)):
-            raise ASTValidationError("a size reads a column, a row expression or an aggregate")
+        if not isinstance(expr.operand, (ColumnRef, BinaryExpr, Aggregate, BlankAsZero, RowAverage, DateSpan)):
+            raise ASTValidationError("a size reads a column, a row expression, an aggregate or a span")
         _validate_expr(expr.operand, visible)
         return
     if isinstance(expr, Rounded):
@@ -809,10 +855,16 @@ def _validate_expr(expr: ScalarExpr, visible: frozenset[str], *, allow_star: boo
         _validate_expr(expr.operand, visible)
         return
     if isinstance(expr, BlankAsZero):
-        held = expr.operand
-        if not isinstance(held, ColumnRef) and not (isinstance(held, BinaryExpr) and held.operator == "-" and isinstance(held.left, ColumnRef) and isinstance(held.right, (Literal, ColumnRef))):
-            raise ASTValidationError("a blank counts as zero only for a column, or a column less a number or another column")
+        if not isinstance(expr.operand, (ColumnRef, Aggregate)):     # a column's cell, or a group's figure of no row
+            raise ASTValidationError("a blank counts as zero only for a column or an aggregate")
         _validate_expr(expr.operand, visible)
+        return
+    if isinstance(expr, RowAverage):
+        columns = expr.operands
+        if len(columns) < 2 or len(set(columns)) != len(columns) or not all(isinstance(column, ColumnRef) and column.type.numeric for column in columns) or len({column.table for column in columns}) != 1:
+            raise ASTValidationError("a row's average reads two or more different number columns of one table")
+        for column in columns:
+            _validate_expr(column, visible)
         return
     if isinstance(expr, DatePart):
         if expr.part not in DATE_PARTS:
@@ -827,9 +879,12 @@ def _validate_expr(expr: ScalarExpr, visible: frozenset[str], *, allow_star: boo
         _validate_expr(expr.operand, visible)
         return
     if isinstance(expr, DateSpan):
-        if expr.unit not in DAYS_PER_UNIT:
+        between = expr.until is None and isinstance(expr.start, ColumnRef) and isinstance(expr.end, ColumnRef)
+        if expr.unit not in (SECONDS_PER_UNIT if expr.until is None else DAYS_PER_UNIT):
             raise ASTValidationError(f"unsupported span unit: {expr.unit}")
-        if expr.until is None and isinstance(expr.start, ColumnRef) and isinstance(expr.end, ColumnRef):
+        if expr.timed and expr.until is not None:
+            raise ASTValidationError("a span to the second runs from one moment to another")
+        if between:
             # a line's span from one of its date columns to another, until no other date ("the days from order date to
             # ship date", as a spreadsheet's =B2-A2): nothing where either day is missing
             if expr.start.type != SQLType.DATE or expr.end.type != SQLType.DATE or expr.start == expr.end:
@@ -873,6 +928,10 @@ def _validate_expr(expr: ScalarExpr, visible: frozenset[str], *, allow_star: boo
             raise ASTValidationError(f"unsupported aggregate: {expr.function}")
         if (expr.function in TWO_ARGUMENT_AGGREGATES) != (expr.second is not None):
             raise ASTValidationError("PERCENTILE and CORREL take a second argument, and no other aggregate does")
+        if expr.where is not None:
+            if _predicate_has_aggregate(expr.where) or _predicate_query_tables(expr.where):
+                raise ASTValidationError("the rows a figure alone reads are kept by their own cells")
+            _validate_predicate(expr.where, visible)
         if expr.function in TWO_ARGUMENT_AGGREGATES:
             if expr.distinct or not isinstance(expr.operand, ColumnRef) or not expr.operand.type.numeric:
                 raise ASTValidationError(f"{expr.function} requires a numeric column")
@@ -888,12 +947,13 @@ def _validate_expr(expr: ScalarExpr, visible: frozenset[str], *, allow_star: boo
         if period:
             _validate_expr(expr.operand, visible)
             return
-        # of each line's span between two of its date columns, a number of days, the total, the average, the lowest and
-        # the highest ("the average days from order date to ship date"); no other aggregate reads a span
+        # of each line's span between two of its date columns, a number of days, the total, the average, the lowest, the
+        # highest, the median and the standard deviation ("the average days from order date to ship date"); no other
+        # aggregate reads a span
         if isinstance(expr.operand, DateSpan) and expr.function in SPAN_AGGREGATES and not expr.distinct:
             _validate_expr(expr.operand, visible)
             return
-        if not isinstance(expr.operand, (ColumnRef, Star, BinaryExpr, Abs)):
+        if not isinstance(expr.operand, (ColumnRef, Star, BinaryExpr, Abs, RowAverage)):
             raise ASTValidationError("aggregate operands must be a column, star, or row expression")
         if isinstance(expr.operand, Star) and expr.function != "COUNT":
             raise ASTValidationError(f"{expr.function}(*) is not valid")
@@ -902,7 +962,7 @@ def _validate_expr(expr: ScalarExpr, visible: frozenset[str], *, allow_star: boo
         if (expr.function in {"SUM", "AVG", "MEDIAN", "STDEV"} and isinstance(expr.operand, ColumnRef)
                 and not expr.operand.type.numeric):
             raise ASTValidationError(f"{expr.function} requires a numeric column")
-        if isinstance(expr.operand, (BinaryExpr, Abs)):
+        if isinstance(expr.operand, (BinaryExpr, Abs, RowAverage)):
             if _expr_has_aggregate(expr.operand):
                 raise ASTValidationError("nested aggregates are not valid")
             _validate_expr(expr.operand, visible)               # e.g. SUM(amount * rate)
@@ -911,7 +971,7 @@ def _validate_expr(expr: ScalarExpr, visible: frozenset[str], *, allow_star: boo
         if expr.operator not in ARITHMETIC_OPERATORS | VERDICT_OPERATORS:
             raise ASTValidationError(f"unsupported arithmetic operator: {expr.operator}")
         for side in (expr.left, expr.right):
-            if not isinstance(side, (ColumnRef, Literal, Aggregate, BinaryExpr, ScalarSubquery, Abs, BlankAsZero, DatePart)):
+            if not isinstance(side, (ColumnRef, Literal, Aggregate, BinaryExpr, ScalarSubquery, Abs, BlankAsZero, RowAverage, DatePart)):
                 raise ASTValidationError(
                     "arithmetic operands must be a column, literal, aggregate, scalar subquery, part of a date, or "
                     "arithmetic expression"
@@ -997,11 +1057,24 @@ def _added(expr: BinaryExpr, dialect: str) -> str:
     while isinstance(expr, BinaryExpr) and expr.operator == "+":
         figures.append(expr.right)
         expr = expr.left
-    figures = [expr, *reversed(figures)]
-    out = f"decimal_add({', '.join(_render_expr(figure, dialect) for figure in figures[:_ADDED_AT_ONCE])})"
+    return _added_at_once([_render_expr(figure, dialect) for figure in (expr, *reversed(figures))])
+
+
+def _added_at_once(figures: list[str]) -> str:
+    """Rendered figures as one sum, by as few calls of the exact sum as take them."""
+    out = f"decimal_add({', '.join(figures[:_ADDED_AT_ONCE])})"
     for start in range(_ADDED_AT_ONCE, len(figures), _ADDED_AT_ONCE - 1):
-        out = f"decimal_add({', '.join((out, *(_render_expr(figure, dialect) for figure in figures[start:start + _ADDED_AT_ONCE - 1])))})"
+        out = f"decimal_add({', '.join((out, *figures[start:start + _ADDED_AT_ONCE - 1]))})"
     return out
+
+
+def row_average_sql(cells: list[str], exact: bool = False) -> str:
+    """A row's rendered cells averaged (RowAverage): their sum, a blank 0 in it, over how many of them are filled, and
+    nothing where none is. ``exact``: by the request database's decimal functions, which divide by nothing to nothing.
+    Both renderers state it so."""
+    filled = "(" + " + ".join(f"CASE WHEN {cell} IS NULL THEN 0 ELSE 1 END" for cell in cells) + ")"
+    figures = [f"COALESCE({cell}, 0)" for cell in cells]
+    return f"decimal_div({_added_at_once(figures)}, {filled})" if exact else f"(CAST(({' + '.join(figures)}) AS REAL) / NULLIF({filled}, 0))"
 
 
 def _render_expr(expr: ScalarExpr, dialect: str = "standard") -> str:
@@ -1022,7 +1095,8 @@ def _render_expr(expr: ScalarExpr, dialect: str = "standard") -> str:
                 "PERCENTILE": "decimal_percentile", "CORREL": "decimal_correl",
             }.get(function, function)
         second = "" if expr.second is None else f", {_render_expr(expr.second, dialect)}"
-        return f"{function}({distinct}{_render_expr(expr.operand, dialect)}{second})"
+        kept = "" if expr.where is None else f" FILTER (WHERE {_render_predicate(expr.where, dialect)})"
+        return f"{function}({distinct}{_render_expr(expr.operand, dialect)}{second}){kept}"
     if isinstance(expr, BinaryExpr):
         if expr.operator in VERDICT_OPERATORS:
             left, right = _render_expr(expr.left, dialect), _render_expr(expr.right, dialect)
@@ -1065,12 +1139,14 @@ def _render_expr(expr: ScalarExpr, dialect: str = "standard") -> str:
         return f"ROUND({_render_expr(expr.operand, dialect)}, {int(expr.places)})"
     if isinstance(expr, BlankAsZero):
         return f"COALESCE({_render_expr(expr.operand, dialect)}, 0)"
+    if isinstance(expr, RowAverage):
+        return row_average_sql([_render_expr(cell, dialect) for cell in expr.operands], dialect == "sqlite_decimal")
     if isinstance(expr, DateSpan):
         if isinstance(expr.start, ScalarSubquery):     # each scalar query once, its day read by name
             ends = f'{_render_expr(expr.start, dialect)} AS "from_day", {_render_expr(expr.end, dialect)} AS "to_day"'
-            return f'(SELECT {date_span_sql(_SPAN_FROM, _SPAN_TO, expr.unit, expr.until)} FROM (SELECT {ends}) AS "span")'
+            return f'(SELECT {date_span_sql(_SPAN_FROM, _SPAN_TO, expr.unit, expr.until, expr.timed)} FROM (SELECT {ends}) AS "span")'
         return date_span_sql(_render_expr(expr.start, dialect),
-                             None if expr.end is None else _render_expr(expr.end, dialect), expr.unit, expr.until)
+                             None if expr.end is None else _render_expr(expr.end, dialect), expr.unit, expr.until, expr.timed)
     raise TypeError(f"unsupported expression: {type(expr).__name__}")
 
 
@@ -1141,7 +1217,7 @@ def _decimal_text(expr: ScalarExpr) -> bool:
         return expr.type == SQLType.REAL
     if isinstance(expr, Aggregate):
         return expr.function != "COUNT" and value_type(expr.operand).numeric
-    if isinstance(expr, (BinaryExpr, Abs, BlankAsZero, Rounded)):
+    if isinstance(expr, (BinaryExpr, Abs, BlankAsZero, RowAverage, Rounded)):
         return True
     if isinstance(expr, ScalarSubquery):
         query = expr.query
@@ -1176,6 +1252,8 @@ def _worked_out(expr: ScalarExpr, worked: frozenset[str]) -> bool:
         return not whole or _worked_out(expr.left, worked) or _worked_out(expr.right, worked)
     if isinstance(expr, (Abs, BlankAsZero)):
         return _worked_out(expr.operand, worked)
+    if isinstance(expr, RowAverage):
+        return any(value_type(column) == SQLType.REAL or _worked_out(column, worked) for column in expr.operands)
     if isinstance(expr, ScalarSubquery):
         query = expr.query
         while isinstance(query, SetQuery):
@@ -1292,10 +1370,13 @@ def _expr_tables(expr: ScalarExpr) -> set[str]:
         return {expr.table}
     if isinstance(expr, LongestRun):
         return {expr.order.table} | _predicate_tables(expr.predicate)
-    if isinstance(expr, Aggregate) and isinstance(expr.second, ColumnRef):     # a correlation's two columns
-        return _expr_tables(expr.operand) | {expr.second.table}
-    if isinstance(expr, (Aggregate, DatePart, Lower, Abs, BlankAsZero, Rounded)):
+    if isinstance(expr, Aggregate):     # a correlation's two columns, and those that keep the rows a figure alone reads
+        second = {expr.second.table} if isinstance(expr.second, ColumnRef) else set()
+        return _expr_tables(expr.operand) | second | _predicate_tables(expr.where)
+    if isinstance(expr, (DatePart, Lower, Abs, BlankAsZero, Rounded)):
         return _expr_tables(expr.operand)
+    if isinstance(expr, RowAverage):
+        return {column.table for column in expr.operands}
     if isinstance(expr, BinaryExpr):
         return _expr_tables(expr.left) | _expr_tables(expr.right)
     if isinstance(expr, DateSpan):

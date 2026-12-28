@@ -11,7 +11,7 @@ from __future__ import annotations
 from dataclasses import replace
 
 from engine.program.catalog import Catalog
-from engine.program.language import COUNT_DISTINCT, ENTITY_GROUP, ENTITY_LINE, Agg, Breakdown, Col, DateOf, Groups, Program, Rank, Show
+from engine.program.language import COUNT_DISTINCT, ENTITY_GROUP, ENTITY_LINE, Agg, Breakdown, Col, Groups, Program, Rank, Show
 
 
 def with_names(program: Program, catalog: Catalog) -> Program:
@@ -53,11 +53,11 @@ def with_names(program: Program, catalog: Catalog) -> Program:
             key = key_of(program.key)
             named = beside(key) if program.listing and program.named is None else None
             return program if key == program.key and named is None else replace(program, key=key, named=named)
-        if isinstance(program, Breakdown) and len(program.keys) == 1 and program.grain is None and not program.bands:
+        if isinstance(program, Breakdown) and len(program.keys) == 1 and program.grain is None:
             key = key_of(program.keys[0])
             named = beside(key)
             return program if named is None else replace(program, keys=(key, named))
-        if isinstance(program, Rank) and program.entity == ENTITY_GROUP and program.also is None and program.place is None and program.grain is None and not (program.figure or program.bands):
+        if isinstance(program, Rank) and program.entity == ENTITY_GROUP and program.also is None and program.place is None and program.grain is None and not program.figure:
             key = key_of(program.key)
             named = beside(key)
             if named is None:
@@ -71,21 +71,4 @@ def with_names(program: Program, catalog: Catalog) -> Program:
     return program
 
 
-def with_times(program: Program, catalog: Catalog) -> Program:
-    """A list of days of a column that writes times, with the times told apart; the earliest or the latest of such a column,
-    of all lines or of each group, and the group it ranks first, by the moment; any other program itself. "When did Ann log
-    in" gave one day for two logins of it, and "when was the last login" the day alone (made-up sheets, 2026-12-26)."""
-    def stamped(measure):
-        return replace(measure, timed=True) if isinstance(measure, DateOf) and measure.column.position in catalog.table(measure.column.table).stamp_columns else measure
-    if isinstance(program, Show):
-        held = program.listing and not program.every and any(column.position in catalog.table(column.table).stamp_columns for column in program.shown)
-        return replace(program, timed=True) if held else program
-    if isinstance(program, Agg) or isinstance(program, Rank) and program.entity == ENTITY_GROUP:
-        return program if (measure := stamped(program.measure)) == program.measure else replace(program, measure=measure)
-    if isinstance(program, Breakdown):
-        measure, also = stamped(program.measure), tuple((function, stamped(of)) for function, of in program.also)
-        return program if (measure, also) == (program.measure, program.also) else replace(program, measure=measure, also=also)
-    return program
-
-
-__all__ = ["with_names", "with_times"]
+__all__ = ["with_names"]

@@ -19,6 +19,7 @@ from engine.deterministic.plan import (
     AggregateValue,
     AnalysisPlan,
     AntiJoinView,
+    AverageValue,
     BinaryValue,
     CalculatedView,
     ColumnValue,
@@ -42,7 +43,7 @@ from engine.deterministic.plan import (
 )
 from engine.numeric import canonical_decimal
 from engine.sql_ast import date_span_sql, month_of_date_sql, weekday_of_date_sql, year_month_of_date_sql, year_of_date_sql
-from engine.sql_ast import counted_sql, day_of_date_sql, like_escape_sql
+from engine.sql_ast import counted_sql, day_of_date_sql, like_escape_sql, row_average_sql
 
 
 def _function(function: str, operand: str, places: int | None = None) -> str:
@@ -247,15 +248,19 @@ class SQLEmitter:
                 # A sort that shows fewer values than it ranks by selects them in the same statement, so the
                 # ranking values order the rows and are dropped without a later step losing the order.
                 shown = ", ".join(_q(name) for name in view.shown) if view.shown else None
-                if view.ties_on:
-                    # FETCH FIRST n ROWS WITH TIES, which SQLite lacks: rank by the leading terms and keep
-                    # the rows ranked within the limit, in the full order. An offset skips places, not rows.
+                if view.ties_on or view.within:
+                    # FETCH FIRST n ROWS WITH TIES, which SQLite lacks, and a limit inside each group of rows: rank
+                    # by the leading terms, each group's rows apart, and keep those ranked within the limit, in the
+                    # full order. With ties an offset skips places, not rows.
                     columns = ", ".join(_q(name) for name in columns_by_view[view.source])
-                    placed = f"{_q('__rank')} <= {view.limit}" if not view.offset else f"{_q('__rank')} > {view.offset} AND {_q('__rank')} <= {view.offset + view.limit}"
+                    groups = ", ".join(self._value(item.value, available_tables, available_values) for item in view.order[:view.within])
+                    function = "ROW_NUMBER" if not view.ties_on else "DENSE_RANK" if view.offset else "RANK"
+                    ranking = f"{function}() OVER ({f'PARTITION BY {groups} ' if groups else ''}ORDER BY {', '.join(terms[view.within:view.ties_on or None])})"
+                    skipped = f"{_q('__rank')} > {view.offset} AND " if view.offset else ""
                     sql = (
-                        f"SELECT {shown or columns} FROM (SELECT *, {'DENSE_RANK' if view.offset else 'RANK'}() OVER (ORDER BY {', '.join(terms[:view.ties_on])}) "
+                        f"SELECT {shown or columns} FROM (SELECT *, {ranking} "
                         f"AS {_q('__rank')} FROM {relation(view.source)}) AS {_q(view.source)} "
-                        f"WHERE {placed} ORDER BY {order}"
+                        f"WHERE {skipped}{_q('__rank')} <= {view.offset + view.limit} ORDER BY {order}"
                     )
                 else:
                     sql = f"SELECT {shown or '*'} FROM {relation(view.source)} ORDER BY {order}"
@@ -477,7 +482,8 @@ class SQLEmitter:
             function = _DECIMAL_AGGREGATE[function]
         # the second argument of the two aggregates that take one: a percentile's level, a correlation's other column
         second = "" if aggregate.second is None else f", {self._value(aggregate.second, tables, values)}"
-        return f"{function}({'DISTINCT ' if aggregate.distinct else ''}{operand}{second})"
+        kept = "" if aggregate.where is None else f" FILTER (WHERE {self._predicate(aggregate.where, tables, values)})"
+        return f"{function}({'DISTINCT ' if aggregate.distinct else ''}{operand}{second}){kept}"
 
     def _window(self, view, tables, values, source):
         def scoped(value, alias):
@@ -562,7 +568,9 @@ class SQLEmitter:
             return _function(value.function, self._value(value.operand, tables, values), value.places)
         if isinstance(value, SpanValue):
             end = None if value.end is None else self._value(value.end, tables, values)
-            return date_span_sql(self._value(value.start, tables, values), end, value.unit, value.until)
+            return date_span_sql(self._value(value.start, tables, values), end, value.unit, value.until, value.timed)
+        if isinstance(value, AverageValue):
+            return row_average_sql([self._value(cell, tables, values) for cell in value.operands], exact=True)
         if isinstance(value, LiteralValue):
             return _literal(value.value)
         if isinstance(value, ViewValue):
@@ -593,6 +601,8 @@ class SQLEmitter:
                 return _function(item.function, value(item.operand), item.places)
             if isinstance(item, SpanValue):
                 raise TypeError("a span is not a join value")
+            if isinstance(item, AverageValue):
+                raise TypeError("a row's average is not a join value")
             if isinstance(item, BinaryValue):
                 return f"{_DECIMAL[item.operator]}({value(item.left)}, {value(item.right)})"
             return self._value(item, set(), set())

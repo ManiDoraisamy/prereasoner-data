@@ -262,17 +262,18 @@ _DECIDED: dict = {}
 _DECIDED_LOCK = threading.Lock()
 
 
-def format_key(value) -> str | None:
+def format_key(value, day_first: bool = False) -> str | None:
     """A cell as two keys compare once their format is set aside: a number by its value ('1,001', '$1001.00', '007' and
-    1001.0 are one number), a day by its ISO date ('2024-01-05', '1/5/2024'), any other text by its letters and digits
-    of any script, without case ('C-001 ' is 'c001'). None for a blank cell."""
+    1001.0 are one number), a day by its ISO date ('2024-01-05', '1/5/2024'; day_first: the cell's column writes its days
+    so, '5/1/2024', _days_lead), any other text by its letters and digits of any script, without case ('C-001 ' is
+    'c001'). None for a blank cell."""
     if value is None or isinstance(value, bool):
         return None if value is None else "t" + str(value).casefold()
     text = str(value).strip()
     if not text:
         return None
     from engine.sheet.names import P_DAY
-    from engine.sheet.values import parse_number, parse_period
+    from engine.sheet.values import day_first_period, parse_number, parse_period
     try:
         number = parse_decimal(value if isinstance(value, (int, float, Decimal)) else text, enforce_input_bounds=False)
     except (TypeError, ValueError, ArithmeticError):
@@ -282,11 +283,17 @@ def format_key(value) -> str | None:
     reading = parse_number(text) if number is None else None
     if reading is not None and abs(reading.value) < 10.0 ** NUMBER_DIGITS:
         return "n" + canonical_decimal(Decimal(repr(reading.value)))
-    period = parse_period(text)
+    period = day_first and day_first_period(text) or parse_period(text)
     if period is not None and period.kind == P_DAY and period.start:
         return "d" + period.start
     squashed = _SQUASH.sub("", text.casefold())
     return "t" + (squashed or text.casefold())
+
+
+def _days_lead(texts) -> bool:
+    """Whether a column writes its days in digits day first, as its own cells show (engine/sheet/values.py days_first)."""
+    from engine.sheet.values import day_figures, days_first
+    return days_first(figures for text in texts for figures in day_figures(text)) is True
 
 
 def _grams(text) -> frozenset:
@@ -340,6 +347,7 @@ class _Column:
     formats: dict                         # format_key -> the first of its cells' texts, sorted
     texts: list                           # the distinct texts of its filled cells, sorted
     filled: int
+    day_first: bool = False               # its days in digits are written day first (_days_lead)
     integral: bool = False
     low: float = math.nan
     high: float = math.nan
@@ -362,13 +370,14 @@ def _profile(table, position) -> _Column:
     keys = join_keys(values)
     filled = [value for value in values if value is not None and str(value).strip() != ""]
     texts = sorted({str(value).strip() for value in filled})
+    day_first = _days_lead(texts)
     formats: dict[str, str] = {}
     for text in texts:
-        formats.setdefault(format_key(text), text)
+        formats.setdefault(format_key(text, day_first), text)
     formats.pop(None, None)
     numeric = bool(filled) and all(isinstance(key, Decimal) for key in keys if key is not None)
     column = _Column(table["name"], position, str(table["columns"][position]), len(values), keys,
-                     frozenset(key for key in keys if key is not None), _unique(keys), numeric, formats, texts, len(filled),
+                     frozenset(key for key in keys if key is not None), _unique(keys), numeric, formats, texts, len(filled), day_first,
                      grams=_grams(table["columns"][position]))
     if numeric:
         numbers = [float(key) for key in column.exact]
@@ -394,7 +403,7 @@ def _meaning(child: _Column, parent: _Column) -> tuple[list[float], float, list[
     sample = _draw(child.texts, CHILD_CELLS)
     if not sample:
         return [0.0] * len(MEANING_FLOORS), math.nan, []
-    held = [format_key(text) in parent.formats for text in sample]
+    held = [format_key(text, child.day_first) in parent.formats for text in sample]
     share = sum(held) / len(sample)
     rest = [text for text, found in zip(sample, held) if not found]
     if child.numeric or parent.numeric or not rest or share < MEANING_GATE:
@@ -678,12 +687,17 @@ def _row_pairing(tables, child_table, child, parent_table, parent) -> set:
     """The rows a key pairs: (child row, parent row) for each child cell whose format a parent cell holds (format_key),
     the parent's cells being distinct."""
     named = {table["name"]: table for table in tables}
+
+    def keys(name, column):
+        held = cells(named[name], named[name]["columns"].index(column))
+        day_first = _days_lead({value for value in held if isinstance(value, str)})
+        return [format_key(cell, day_first) for cell in held]
+
     rows_of = {}
-    for y, cell in enumerate(cells(named[parent_table], named[parent_table]["columns"].index(parent))):
-        rows_of.setdefault(format_key(cell), y)
+    for y, key in enumerate(keys(parent_table, parent)):
+        rows_of.setdefault(key, y)
     rows_of.pop(None, None)
-    return {(x, rows_of[k]) for x, cell in enumerate(cells(named[child_table], named[child_table]["columns"].index(child)))
-            if (k := format_key(cell)) in rows_of}
+    return {(x, rows_of[key]) for x, key in enumerate(keys(child_table, child)) if key in rows_of}
 
 
 SIDE_BY_SIDE_FIRST = 16   # the paired rows every column is read on before the columns that agree there are read on all
@@ -1017,7 +1031,7 @@ def key_mapping(tables, edge) -> list[tuple[str, str]]:
     for text in child.texts:
         match = exact.get(text) if not child.numeric else None
         if match is None:
-            match = parent.formats.get(format_key(text))
+            match = parent.formats.get(format_key(text, child.day_first))
         if match is not None:
             out[text] = match
         else:

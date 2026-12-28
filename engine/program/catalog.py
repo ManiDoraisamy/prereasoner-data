@@ -6,40 +6,46 @@ so no second reading of a cell exists. Everything here is computed once per work
 from __future__ import annotations
 
 import copy
-from datetime import date
 import hashlib
 import math
 import re
 import statistics
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import replace
 from functools import cached_property
+from itertools import islice
 
 from engine.numeric import hundredth
 from engine.program.language import (Between, Col, Compare, CompareColumns, CompareLength, CompareLine, CompareOwn, Condition, LineOrder, Contains, Either, Equals, InPeriod, InPeriods, InYears, InSection, IsBlank, IsNumber, NotEquals, OnLine, OneOf, SECTION)
-from engine.program.language import Both, addresses_labels, addresses_printed
+from engine.program.language import Both, FigureBetween, addresses_labels, addresses_printed
 from engine.program.names import ANYWHERE, AVG, ENDS, EQ, FIRST, GE, GRAIN_CALENDAR_MONTH, GRAIN_MONTH, GRAIN_YEAR, GT, LE, LT, MAX, MEDIAN, MIN, NE, STARTS
-from engine.program.names import A_DATE, A_NAME, A_NUMBER, DAY_UNITS, ENTITY_LINE, ENTITY_PEER, HIGHEST, TIME_UNITS
+from engine.program.names import A_DATE, A_NAME, A_NUMBER, AMOUNT_PLUS, AMOUNT_SHARE, DAY_UNITS, ENTITY_LINE, ENTITY_PEER, MINUS, PLUS, TIMES
+from engine.program.names import CELL_DAYS, CELL_MOMENTS, CELL_TEXTS, HIGHEST, TIME_UNITS
 from engine.program.names import DEVIATION, NUMBER_AGGREGATES, PERCENTILE, SERIES_AGGREGATES, SUM
-from engine.program.names import ITEMS
-from engine.program.names import GRAIN_DECADE, GRAIN_HALF, GRAIN_QUARTER, GRAIN_WEEK
-from engine.program.language import BY_MOMENT, CompareDays, PeriodSpan, YearsBetween, counts_days
-from engine.program.language import SUM_PLACES, Across, Agg, Breakdown, Calc, CompareEach, CompareFigure, CompareTogether, DateOf, DaysBetween, LineAmount, Measure, PercentOf, Program, Rank, RowArithmetic, Show, Size, Words, figures_filled, measure_columns
-from engine.program.names import AMOUNT_PLUS, AMOUNT_SHARE, MINUS, PLUS, TIMES
-from engine.sql_ast import day_number
-from engine.program.semantics import band_labels, band_of, counted_in, digits_stated
-from engine.program.semantics import cell_day, cell_number, cell_text, cell_written, clock_hours, duration_numbers, fold, in_points, is_filled, number_text
-from engine.program.language import InHours, one_by_one, part_of_itself
+from engine.program.names import ITEMS, WORDS_AT
+from engine.program.names import DAY_GROUPS, GRAIN_HALF, GRAIN_QUARTER, GRAIN_RANGES, GRAIN_WEEK, GRAIN_WEEKDAY, GRAIN_WEEKEND
+from engine.program.language import Across, AverageAcross, CompareDays, PeriodSpan, YearsBetween, counts_days
+from engine.program.language import Agg, Breakdown, Calc, CompareEach, CompareFigure, DateOf, DaysBetween, InUnit, LineAmount, Measure, PercentOf, Program, Rank, RowArithmetic, Show, Size, Words, measure_columns
+from engine.sql_ast import SECONDS_PER_DAY, day_number
+from engine.program.semantics import cell_day, cell_number, cell_text, cell_written, clock_hours, digits_stated, duration_numbers, fold, is_filled, number_text
+from engine.program.language import InHours, needed_sides, one_by_one, part_of_itself
 from engine.program.semantics import cell_time
 from engine.program.semantics import cell_seconds
-from engine.program.semantics import lists_item, part_sought
+from engine.program.semantics import holds_words, lists_item, part_sought, spaced
 from engine.sheet.arranged import ARRANGED_SHEETS, Layout, Step
+from engine.program.semantics import band_of, bands_named, day_group, width_band
+from engine.program.quantities import DAYS, HOURS, MINUTES, SECONDS, span_seconds, steps
 from engine.sheet.compiler import NOTE_MARK, PART_MARK, SECTION_MARK
 from engine.sheet.footnotes import pieces_of, statements
 from engine.sheet.lists import ListForm, cell_items
+from engine.sheet.grid import clean
 from engine.sheet.model import Cell, Column, Context, Line, SheetModel, Table, TabModel
 from engine.sheet.names import F_PERCENT, IN_HOURS, LABEL, NOTE, OF_DAY, P_YEAR, PRINTED_ROLES, RECORD, S_KEY_STATED, TAB_NAME, V_DATE, V_NUMBER, V_PERIOD, V_TEXT
-from engine.sheet.values import HOUR_SECONDS, SECONDS_ALONE, digits_kept, number_marks_of, parse_number, time_written, twelve_hour_written, twelve_hours, unmarked, year_last
+from engine.sheet.values import COMMA, HOUR_SECONDS, POINT, SECONDS_ALONE, decimal_mark, digits_kept, parse_number, time_written, twelve_hour_written, twelve_hours, unmarked, year_last, year_number
+
+DAY_CELLS = 50      # the cells of one column of days read to see which way the sheet writes them (Catalog.day_first)
+NUMBER_CELLS = 50   # and of one column of numbers (Catalog.comma_numbers)
+NUMBERS_SHOWN = 3   # the numbers of the sheet a question's own is read beside
 
 KIND_TABLE = "table"
 KIND_FAMILY = "family"
@@ -48,6 +54,9 @@ KIND_SAID = "said"      # what a tab's titles and notes state, a sentence a line
 SAID, STATES, SAID_OF = 0, 1, 2      # its columns: the sentence, a thing it states that can be asked for by itself, and what carries its sign
 _STATES_MARK, _OF_MARK, _OF_MOST = "states", "said of", 3
 SECTION_NAME = SECTION_MARK      # the band column's shown name: a sign, not a word a question could hold
+TAB_HEADING = "Tab"              # the shown name of the column that names each line's tab, where a table merges tabs alike: it has no header on any of them
+FAMILY_TABS_NAMED = 3            # a table merging more tabs than these is named by its first and its last
+WORKED_PLACES = 9       # a figure worked out of two cells is held against a number at this many decimal places: the sum of two decimals, not of their binary halves
 PROSE_WORDS = 5         # a text column of prose: half its cells hold at least this many words
 PROSE_LINES = 5         # ... over at least this many filled text cells
 # two figures or three a cell writes with nothing but a dash between them: "W 27–21", "10–3–1", "1936–1967 (retired)"
@@ -58,6 +67,11 @@ TAB_HEADERS = ("Sheet", "Sheet tab")     # what an answer heads the column namin
 
 SPAN_ROUNDED = 0.005     # a printed total of the lines a span names is their sum but for this share of it: each figure is rounded
 SPANNED_LEAST = 3        # the fewest lines, each a number further on by the same step, that the line beside them can be a span of (CatalogTable.printed_spans)
+
+
+def tabs_named(tabs: Sequence[str]) -> str:
+    """Tabs as one name for them all: each of a few, more by the first and the last."""
+    return " + ".join(tabs) if len(tabs) <= FAMILY_TABS_NAMED else f"{tabs[0]} to {tabs[-1]} ({len(tabs)} tabs)"
 
 
 def as_stored(held: dict) -> dict:
@@ -95,7 +109,7 @@ class CatalogTable:
             order.setdefault(line.tab, len(order))
         self.lines: list[Line] = sorted((*table.lines, *table.printed), key=lambda line: (order[line.tab], line.row))
         self.texts: list[list[str | None]] = []
-        self.written: list[list[str | None]] = []      # each cell as the sheet wrote it, a date as its ISO day (cell_written); as an answer prints it: printed
+        self.written: list[list[str | None]] = []      # each cell as an answer prints it: as the sheet wrote it (cell_written)
         self.folds: list[list[str | None]] = []
         self.numbers: list[list[float | None]] = []
         self.days: list[list[str | None]] = []
@@ -104,6 +118,7 @@ class CatalogTable:
         self.durations: set[int] = set()
         self.none_texts: dict[int, tuple[str, ...]] = {}      # {position: the column's folded texts that say a line has none ("None", "N/A"; engine/program/answer.py nones_of)}
         self.leftovers: dict[int, tuple[str, ...]] = {}       # {position: the column's folded texts of lines for what is left over beside the things it names ("Undistributed"; engine/program/answer.py leftovers_of)}
+        self.members: dict[str, dict[int, int]] = {} if read is None else read.members     # of a family, {each table it merges: {a column's position there: its position here}}
         self.lines_named: int | None = None if read is None else read.lines_named      # the position of the column that names its lines, as the loading reads it (engine/program/answer.py names_of); named_by
         self.scale = 0      # the power of ten its figures are written in, 6 of a table in millions (engine/program/answer.py scales_of; 0 in full, or nothing says)
         self.units: dict[int, int] = {}      # {position: a number column's own power of ten} where the table's columns differ ("GDP (billion USD)" beside "Population (millions)"); scale_of
@@ -181,7 +196,7 @@ class CatalogTable:
         shown = copy.copy(self)
         shown.of, shown.names = self, names
         shown.layout = None if self.layout is None else self.layout.titled(names)
-        for held in ("tabs", "spelling", "written_spelling"):     # what a tab's name stands in
+        for held in ("tabs", "sheets", "spelling", "written_spelling"):     # what a tab's name stands in
             shown.__dict__.pop(held, None)
         if at is not None and not self.table.columns[at].name:
             held = {column.name.casefold() for column in self.table.columns}
@@ -236,12 +251,6 @@ class CatalogTable:
         return out
 
     @property
-    def upload(self) -> str:
-        """The upload's tab its cells stand on, as ``tab`` names one: its own, or, of a table laid out anew, the tab of
-        the table it lays out."""
-        return self.tab if self.layout is None else self.names.get(self.layout.tab, self.layout.tab)
-
-    @property
     def named_by(self) -> int | None:
         """The position of the column whose cells name the things its lines are: the one the loading reads as theirs, or,
         where that holds a person's first or last name alone, the column of the whole name (engine/sheet/full_names.py).
@@ -261,6 +270,19 @@ class CatalogTable:
         changes; None of any other table."""
         first = min(self.layout.steps, default=None) if self.layout is not None else None
         return None if first is None else next((column.position for column in self.columns if column.col == first - 1), None)
+
+    @cached_property
+    def steps_a_year(self) -> bool:
+        """Whether a table laid out by change has one line a year at most for each of whom its lines are of (a figure a year,
+        every country's too), so that the change into a year is one line. Changes from day to day, from month to month or
+        from quarter to quarter stand several to a year. False of any other table."""
+        position = self.stepped_by
+        if position is None:
+            return False
+        if not self.is_date_column(position):     # a column of years holds each of them once for each of whom; one of quarters, seasons or weeks several a year
+            return all(text.isdigit() and year_number(float(text)) for text in self.texts[position] if text)
+        held = [(tuple(self.texts[before][i] for before in range(position)), day[:4]) for i, day in enumerate(self.days[position]) if day]
+        return len(set(held)) == len(held)
 
     @cached_property
     def stepped(self) -> frozenset[int]:
@@ -331,15 +353,6 @@ class CatalogTable:
                               any("." in text and ":" in text for text in texts), next((time for text in texts if (time := twelve_hours(text)) is not None), None))
         return held[position]
 
-    def ranges_held(self, position: int, bands: tuple[str, ...], unit: str = "") -> list[str | None]:
-        """The range each line's number at ``position`` is in among those a question states, its figures counted in the unit
-        the question states them in (semantics.counted_in), as an answer names it (band_labels); None where it is in none."""
-        held = self.__dict__.setdefault("_ranges_held", {})
-        if (position, bands, unit) not in held:
-            named, hours = dict(zip(bands, band_labels(bands, unit))), self.in_hours(position)
-            held[position, bands, unit] = [named.get(band_of(counted_in(number, unit, hours), bands)) for number in self.numbers[position]]
-        return held[position, bands, unit]
-
     def in_percent(self, position: int) -> bool:
         """Whether a column's numbers are percents, every one of them: one that leaves its sign out among them is told
         with it (0.5 beside "45%" is 50%), and none is an amount, which has none."""
@@ -366,17 +379,41 @@ class CatalogTable:
                     held[number] = text if held.setdefault(number, text) == text else None
             ways[position] = held
         text = ways[position].get(value)
-        read = parse_number(text) if text else None
-        return text if read is not None and read.percent and read.value == value else None
+        reads = [parse_number(text, mark) for mark in (POINT, COMMA)] if text else []
+        return text if any(read is not None and read.percent and read.value == value for read in reads) else None
 
     def column_name(self, position: int) -> str:
-        """A column's name as an answer shows it. The two columns of a tab's notes have none in the sheet, and are named
-        by what they hold: nameless, "states ... where note is ..." read ' on "568" where  is "Internet release date"',
-        the note's label and its date in the same words, and "When was this table released on the internet?" was marked
-        likely wrong for it at 0.994 (sa_12s0568, 2026-12-25)."""
-        if self.kind == KIND_NOTES and position != SECTION:
+        """A column's name as an answer shows it: its header; of the one that names each line's tab, TAB_HEADING, and of the
+        headings its lines stand under, a section's or a merged block's, SECTION_NAME. "The highest of Amount for each  on the
+        4 tabs" named nothing, and its sheet's first column had no heading (2026-12-25). The two columns of a tab's notes
+        have none in the sheet, and are named by what they hold: nameless, "states ... where note is ..." read ' on "568"
+        where  is "Internet release date"', the note's label and its date in the same words, and "When was this table
+        released on the internet?" was marked likely wrong for it at 0.994 (sa_12s0568, 2026-12-25)."""
+        if position == SECTION:
+            return SECTION_NAME
+        if self.kind == KIND_NOTES:
             return (NOTE_MARK, _STATES_MARK)[position]
-        return SECTION_NAME if position == SECTION else self.table.columns[position].name
+        column = self.table.columns[position]
+        if column.name or column.role != TAB_NAME:
+            return column.name
+        return TAB_HEADING if self.merges_tabs else SECTION_NAME
+
+    @cached_property
+    def sheets(self) -> tuple[str, ...]:
+        """The request's sheets whose lines this table holds, in their order: its own tab, each of the tabs alike it
+        merges (engine/sheet/families.py), or, of a table laid out anew, the tab of the table it lays out."""
+        held = self.tabs if self.kind == KIND_FAMILY else ()
+        return held or (self.tab if self.layout is None else self.names.get(self.layout.tab, self.layout.tab),)
+
+    @property
+    def sheet_name(self) -> str:
+        """Those sheets as one name."""
+        return tabs_named(self.sheets)
+
+    @property
+    def merges_tabs(self) -> bool:
+        """Whether this table merges tabs alike, rather than the blocks of one."""
+        return len(self.sheets) > 1
 
     def holds_notes(self, position: int) -> bool:
         """Whether a column holds the notes that another's cells are signed with (compiler._notes_told)."""
@@ -741,40 +778,55 @@ class CatalogTable:
                                                  if self.columns[position].times == OF_DAY else [cell_time(line.cells.get(position)) for line in self.lines])
         return held
 
-    def moments(self, position: int) -> list[str | None]:
-        """Each line's day in a column of days that writes times, with the time of day after it, as text that sorts as they
-        follow one another: "2021-07-19 21:49:55", its seconds where any cell of the column writes some; a day alone
-        where the cell writes no time, before every time of it. None for a cell that holds no day."""
-        keys, lines = self.order_keys(position), self.lines
-        whole = any(key is not None and key[1] % 60 for key in keys)
-        return [None if key is None else key[0] if cell_seconds(line.cells.get(position)) is None else f"{key[0]} {time_written(key[1], whole).zfill(8 if whole else 5)}" for key, line in zip(keys, lines)]
-
     @cached_property
-    def stamp_columns(self) -> frozenset[int]:
-        """The columns of days whose cells write a time of day after them, and a year: "2024-02-10 10:00". A day written
-        without a year ("May 2 10:00") stands in no year of the sheet's, and is printed in its own words."""
-        return frozenset(position for position in self.time_columns if self.is_date_column(position) and not self.columns[position].no_year)
+    def _group_cells(self) -> dict[tuple[int, str], list[str | None]]:
+        return {}
 
-    def printed(self, position: int) -> list[str | None]:
-        """Each line's cell as an answer and its sheets print it: as the sheet wrote it (``written``), a day with the time of
-        day its cell writes after it (``moments``). "What time did j1 start?" of 2024-02-10 10:00 was answered 2024-02-10, and
-        "where Ended < Started" stood over two like days (2026-12-26)."""
-        if position not in self.stamp_columns:
-            return self.written[position]
-        return [text if moment is None else moment for moment, text in zip(self.moments(position), self.written[position])]
+    def groups(self, position: int, grain: str) -> list[str | None]:
+        """Each line's group of a column under a grain no column lists (names.GROUP_GRAINS), by its label: a date column's
+        days by their quarter, half-year, week, weekday or weekend (semantics.day_group) or run of years, a number
+        column's figures by equally wide ranges (width_band) or by those the question writes out (band_of). None for a
+        cell holding no day, or no number, and for a number in none of the ranges. Read when a program groups by them, as
+        hours are (the store holds them only where a query reads them: store.group_column)."""
+        held = self._group_cells.get((position, grain))
+        if held is None:
+            kind, _, spelled = grain.partition(":")
+            if kind in DAY_GROUPS:
+                held = [day_group(day, kind) for day in self.days[position]]
+            else:
+                numbers = [None if day is None else float(day[:4]) for day in self.days[position]] if self.is_date_column(position) else self.numbers[position]     # a date's year
+                if kind == GRAIN_RANGES:
+                    bands = bands_named(spelled)
+                    held = [band_of(number, bands) for number in numbers]
+                else:
+                    width = float(spelled)
+                    whole = width.is_integer() and all(number is None or float(number).is_integer() for number in numbers)
+                    held = [width_band(number, width, whole) for number in numbers]
+            self._group_cells[(position, grain)] = held
+        return held
 
     @cached_property
     def _own_figures(self) -> dict[tuple[int, str], float | None]:
         return {}
 
-    def own_figure(self, position: int, function: str) -> float | None:
-        """A figure of a column over its number cells on the data lines (CompareOwn): its average, median, highest or
-        lowest; None where no data line holds a number."""
-        key = (position, function)
+    def own_figure(self, measure: Measure, function: str) -> float | None:
+        """A figure of a column over its number cells on the data lines, or of what those lines' cells come to (CompareOwn):
+        its average, median, highest or lowest; None where no data line holds a number."""
+        key = (measure, function)
         if key not in self._own_figures:
-            held = [number for number, data in zip(self.numbers[position], self.is_data) if data and number is not None]
+            held = [number for number, data in zip(self.held_figures(measure), self.is_data) if data and number is not None]
             self._own_figures[key] = None if not held else {AVG: lambda: sum(held) / len(held), MEDIAN: lambda: statistics.median(held), MAX: lambda: max(held), MIN: lambda: min(held),
                                                             DEVIATION: lambda: statistics.stdev(held) if len(held) > 1 else None}[function]()
+        return self._own_figures[key]
+
+    def held_figures(self, measure: Measure) -> list[float | None]:
+        """What each line holds against a figure of its own (CompareOwn): a column's number, or what its cells come to
+        (line_value), as decimals are written: 30.1 less 20.1 is 10; None where it holds none."""
+        if isinstance(measure, Col):
+            return self.numbers[measure.position]
+        key = (measure, "lines")
+        if key not in self._own_figures:
+            self._own_figures[key] = [None if figure is None else round(figure, WORKED_PLACES) for figure in (self.line_value(measure, i) for i in range(len(self.lines)))]
         return self._own_figures[key]
 
     def own_bound(self, condition: CompareOwn) -> float | None:
@@ -782,22 +834,13 @@ class CatalogTable:
         condition's factor ("more than twice the average"), or the average and that many standard deviations above or
         below it ("more than two standard deviations above the average"); None where no data line holds a number, or,
         of standard deviations, fewer than two do."""
-        figure = self.own_figure(condition.column.position, condition.function)
+        figure = self.own_figure(condition.measure, condition.function)
         if figure is not None and condition.deviations is not None:
-            spread = self.own_figure(condition.column.position, DEVIATION)
-            return None if spread is None else figure + condition.deviations * spread if condition.op in (GT, GE) else figure - condition.deviations * spread
-        return figure if figure is None or condition.factor is None else condition.factor * figure
-
-    def own_total(self, condition: CompareTogether) -> float | None:
-        """The average or the median of what several columns come to on each data line that holds a number in any of them
-        (CompareTogether.own), their total or their average; None where no data line does."""
-        columns = tuple(column.position for column in condition.columns)
-        key = (columns, condition.how, condition.own)
-        if key not in self._own_figures:
-            lines = ([number for number in line if number is not None] for line, data in zip(zip(*(self.numbers[position] for position in columns)), self.is_data) if data)
-            totals = [sum(line) / (len(line) if condition.how == AVG else 1) for line in lines if line]
-            self._own_figures[key] = None if not totals else sum(totals) / len(totals) if condition.own == AVG else statistics.median(totals)
-        return self._own_figures[key]
+            spread = self.own_figure(condition.measure, DEVIATION)
+            figure = None if spread is None else figure + condition.deviations * spread if condition.op in (GT, GE) else figure - condition.deviations * spread
+        elif figure is not None and condition.factor is not None:
+            figure = condition.factor * figure
+        return figure if figure is None or isinstance(condition.measure, Col) else round(figure, WORKED_PLACES)
 
     def own_period(self, position: int, function: str, grain: str) -> str | None:
         """The latest or the earliest year ("2021") or year-month ("2021-12") a date column's days hold on the data
@@ -828,6 +871,70 @@ class CatalogTable:
             return None
         return float(day_number(last) - day_number(first))
 
+    @cached_property
+    def _moment_cells(self) -> dict[int, list[int | None]]:
+        return {}
+
+    @cached_property
+    def _timed_cells(self) -> dict[int, list[str | None]]:
+        return {}
+
+    def timed(self, position: int) -> list[str | None]:
+        """A time column's cells as days with the time each writes ("2024-02-02 17:23", its seconds where any cell of the
+        column writes some): what the kinds list's choice is shown (closed.choice_record), and a moment as its answers
+        show it. None for a line holding no day, and the day alone where a cell writes no time."""
+        held = self._timed_cells.get(position)
+        if held is None:
+            seconds = [cell_seconds(line.cells.get(position)) for line in self.lines]
+            whole = all(second is None or second % 60 == 0 for second in seconds)
+            clock = lambda second: f"{second // 3600:02d}:{second // 60 % 60:02d}" + ("" if whole else f":{second % 60:02d}")     # noqa: E731
+            held = self._timed_cells[position] = [None if day is None else day if second is None else f"{day} {clock(second)}" for day, second in zip(self.days[position], seconds)]
+        return held
+
+    def stored_moments(self, position: int) -> list[str | None]:
+        """Each line's moment as the store holds it (store.moment_column): ISO text to the second, a day alone its
+        start; None for a line holding no day."""
+        return [None if moment is None else f"{day} {moment // 3600 % 24:02d}:{moment // 60 % 60:02d}:{moment % 60:02d}"
+                for day, moment in zip(self.days[position], self.moments(position))]
+
+    def moment_texts(self, position: int) -> dict[str, str]:
+        """{a moment as the store holds it (stored_moments) -> as an answer shows it (timed)}, by the first line that
+        holds it."""
+        held: dict[str, str] = {}
+        for stored, shown in zip(self.stored_moments(position), self.timed(position)):
+            if stored is not None:
+                held.setdefault(stored, shown)
+        return held
+
+    def moments(self, position: int) -> list[int | None]:
+        """Each line's moment in a date column, in seconds: its day's number, 86,400 a day, and the time of day its cell
+        writes after it (semantics.cell_seconds), a day alone its start; None for a line holding no day. The store
+        holds it as ISO text, only where a query reads it (store.moment_column)."""
+        held = self._moment_cells.get(position)
+        if held is None:
+            held = self._moment_cells[position] = [None if day is None else day_number(day) * int(SECONDS_PER_DAY) + (cell_seconds(line.cells.get(position)) or 0)
+                                                   for day, line in zip(self.days[position], self.lines)]
+        return held
+
+    def cells_as(self, of: str | None, position: int) -> list:
+        """A column's cells line by line as two cells of a line are compared (language.CompareColumns.of): their
+        numbers, or their texts folded, their days or their moments; None for a cell that holds none."""
+        return {None: lambda at: self.numbers[at], CELL_TEXTS: lambda at: self.folds[at], CELL_DAYS: lambda at: self.days[at], CELL_MOMENTS: self.moments}[of](position)
+
+    def time_between(self, measure: DaysBetween, i: int) -> float | None:
+        """Line ``i``'s time from one of its dates to another as the measure counts it (language.DaysBetween): their
+        days, or the time in its unit, to the second where it is timed and by the days alone where it is not; None
+        where either cell holds no day."""
+        start, end = measure.start.position, measure.end.position
+        if measure.timed:
+            first, last = self.moments(start)[i], self.moments(end)[i]
+            return None if first is None or last is None else (last - first) / span_seconds(measure.unit)
+        days = self.days_between(start, end, i)
+        if days is None or measure.unit is None:
+            return days
+        length = span_seconds(measure.unit) / SECONDS_PER_DAY
+        return days / length if length >= 1 else days * (SECONDS_PER_DAY / span_seconds(measure.unit))
+
     def year_of(self, side: "Col | DateOf", i: int) -> float | None:
         """The year line ``i`` holds in a side of the years between two columns (language.YearsBetween): its day's, or the
         number a column of years writes."""
@@ -840,19 +947,29 @@ class CatalogTable:
         """The power of ten one column's figures are written in: its own where the table's columns differ, else the table's."""
         return self.units.get(position, self.scale)
 
+    @property
+    def powers(self) -> frozenset[int]:
+        """The powers of ten this table's figures are written in, those in full aside."""
+        return frozenset({self.scale, *self.units.values()} - {0})
+
     def line_value(self, measure: Measure, i: int):
-        """What a measure reads on line ``i``, as its query reads it: None where the line has none of it."""
+        """Line ``i``'s own figure of a measure, read as the query reads it: a number, or a date column's day, or its
+        moment where the measure is timed; None where the line has none."""
         if isinstance(measure, Col):
             return self.numbers[measure.position][i]
         if isinstance(measure, Words):
             return self.counted(measure.column.position, measure.characters)[i]
         if isinstance(measure, DateOf):
-            return (self.moments(measure.column.position) if measure.timed else self.days[measure.column.position])[i]
+            return (self.timed if measure.timed else self.days.__getitem__)(measure.column.position)[i]
         if isinstance(measure, DaysBetween):     # the line's later day less its earlier, as both programs compute it
-            return self.days_between(measure.start.position, measure.end.position, i)
+            return self.time_between(measure, i)
         if isinstance(measure, YearsBetween):
             first, last = self.year_of(measure.start, i), self.year_of(measure.end, i)
             return None if first is None or last is None else last - first
+        if isinstance(measure, InUnit):
+            figure = self.numbers[measure.column.position][i]
+            less, times, over, plus = steps(measure.held, measure.unit)
+            return None if figure is None else (figure - less) * times / over + plus
         if isinstance(measure, Size):
             inner = self.line_value(measure.measure, i)
             return None if inner is None else abs(inner)
@@ -867,20 +984,30 @@ class CatalogTable:
                 share = (share or 0.0) / (100.0 if measure.percent else 1.0)
                 amount *= share if measure.amount == AMOUNT_SHARE else 1.0 + share if measure.amount == AMOUNT_PLUS else 1.0 - share
             return (amount - (cost or 0.0)) * (1.0 if measure.units is None else units)
-        if isinstance(measure, Across):
-            held = [self.numbers[column.position][i] for column in measure.columns]
-            return None if all(value is None for value in held) else sum(value or 0.0 for value in held)
+        if isinstance(measure, (Across, AverageAcross)):     # added up, or their average: a blank cell is none of them
+            held = [value for column in measure.columns if (value := self.numbers[column.position][i]) is not None]
+            return None if not held else sum(held) if isinstance(measure, Across) else sum(held) / len(held)
         if not self.holds_both(measure, i):
             return None
         left, right = (value if value is None or not power else value * 10 ** power
                        for value, power in ((self.line_value(measure.left, i), measure.powers[0]), (self.line_value(measure.right, i), measure.powers[1])))
         if measure.op in (PLUS, MINUS):
-            if left is None and right is None or measure.both and (left is None or right is None) or any(side is None and isinstance(held, RowArithmetic) for held, side in ((measure.left, left), (measure.right, right))):
+            if left is None and right is None or measure.both and (left is None or right is None) or any(side is None and held in needed_sides(measure) for held, side in ((measure.left, left), (measure.right, right))):
                 return None
             return (left or 0.0) + (right or 0.0) if measure.op == PLUS else (left or 0.0) - (right or 0.0)
         if left is None or right is None:
             return None
         return left * right if measure.op == TIMES else (left / right if right else None)
+
+    def span_unit(self, start: int, end: int) -> str | None:
+        """The unit the time between two of a line's dates is told in where a question names none: of two columns that
+        write times of day, the largest of days, hours, minutes and seconds that half the data lines' times reach, a
+        trip in minutes and a ticket in days; None, their days, where either column writes no time."""
+        if not {start, end} <= self.time_columns:
+            return None
+        lengths = [abs(last - first) for first, last, data in zip(self.moments(start), self.moments(end), self.is_data) if data and first is not None and last is not None]
+        typical = statistics.median(lengths) if lengths else 0
+        return next((unit for unit in (DAYS, HOURS, MINUTES) if typical >= span_seconds(unit)), SECONDS)
 
     def holds_both(self, measure: Measure, i: int) -> bool:
         """Whether line ``i`` holds both columns of a margin or a change (language.part_of_itself): a difference alone
@@ -922,6 +1049,19 @@ class CatalogTable:
             held = self._worded_cells[position] = [None if self._uncounted(position, text, number) else float(len(text.split()))
                                                    for text, number in zip(self.texts[position], self.numbers[position])]
         return held
+
+    def spaced(self, position: int) -> list[str | None]:
+        """A column's cells as their words (semantics.spaced); None for a blank. Read once a condition asks for a text as
+        words of its own, as characters are."""
+        held = self._spaced_cells.get(position)
+        if held is None:
+            words = {text: spaced(text) for text in {self._fold_of(position, i) for i in range(len(self.lines))} if text is not None}
+            held = self._spaced_cells[position] = [words.get(self._fold_of(position, i)) for i in range(len(self.lines))]
+        return held
+
+    @cached_property
+    def _spaced_cells(self) -> dict[int, list[str | None]]:
+        return {}
 
     @cached_property
     def _worded_cells(self) -> dict[int, list[float | None]]:
@@ -1007,6 +1147,11 @@ class CatalogTable:
         """A column's place in column_order: what ties break on, so a tie never follows the sheet's order. The section sorts first."""
         return {SECTION: -1, **{position: at for at, position in enumerate(self.column_order)}}
 
+    def written_days(self, position: int) -> list[str | None]:
+        """A column's days as its cells write them. A plain number writes none, though a condition may read it as a
+        serial day (semantics.cell_day): a loan of 40,000 is no 2009-07-06."""
+        return [None if number is not None else day for day, number in zip(self.days[position], self.numbers[position])]
+
     def is_date_column(self, position: int) -> bool:
         """A column conditions read as days: the dates and periods the file types as such (a date format, a written
         date). A column of plain numbers is not read as days by its header's words."""
@@ -1040,25 +1185,35 @@ class CatalogTable:
         return out
 
     def tells_grain(self, position: int, grain: str) -> bool:
-        """Whether a date column's days say which year, month or day of the week they are in: days written without a year
-        (Column.no_year) their month alone, the year they stand in being none the sheet writes. Cells that write a month
-        ("Dec 2025") say no week, and cells that write a year no part of it."""
+        """Whether a date column's days say which year, month, week or day of the week they are in: days written without a year
+        (Column.no_year) their month alone, the year they stand in being none the sheet writes; cells that write a month
+        ("Dec 2025") no week and no day of one, and cells that write a year ("FY 2021") no part of it either."""
         if self.columns[position].no_year:
             return grain in (GRAIN_MONTH, GRAIN_CALENDAR_MONTH)
-        if grain not in (GRAIN_WEEK, GRAIN_QUARTER, GRAIN_HALF) or not self.writes_periods(position):
-            return True
-        return grain != GRAIN_WEEK and any(day[5:7] != "01" for day in self.days[position] if day)
+        finest = self._finest_written.get(position)
+        return finest is None or grain not in (GRAIN_WEEKDAY, GRAIN_WEEK, GRAIN_WEEKEND) and (finest == GRAIN_MONTH or grain not in (GRAIN_QUARTER, GRAIN_HALF))
 
-    def grains_held(self, position: int, grain: str) -> list[str | None]:
-        """The week, the quarter, the half year or the decade each line's day at ``position`` stands in, as an answer names
-        it: a week by its Monday and its Sunday ("2024-03-04 to 2024-03-10"), "2024-Q1", "2024-H1", "1980s". A column of
-        years (TableIndex.year_columns) holds the decades of its numbers. None for a line that holds no day."""
-        held = self.__dict__.setdefault("_grains_held", {})
-        if (position, grain) not in held:
-            days = [day if day is not None else None if number is None or grain != GRAIN_DECADE else f"{int(number):04d}" for day, number in zip(self.days[position], self.numbers[position])]
-            names = {day: _grain_named(day, grain) for day in set(days) if day is not None}
-            held[position, grain] = [names.get(day) for day in days]
-        return held[position, grain]
+    def says_part(self, position: int, part: str) -> bool:
+        """Whether a cell of a date column says that part of its day (names.DAY_SAID) and something beside it: one that writes
+        a year alone is no part of a day, and says no month; one that writes a month is itself the month asked, and says its
+        year. "Which month saw the steepest drop" of a line a month, "2022-07", was told as "July" (a made-up sheet, 2026-12-28)."""
+        finest = self._finest_written.get(position)
+        whole = finest == GRAIN_MONTH and part in (GRAIN_MONTH, GRAIN_CALENDAR_MONTH)
+        return self.is_date_column(position) and finest != GRAIN_YEAR and not whole and self.tells_grain(position, part)
+
+    @cached_property
+    def _finest_written(self) -> dict[int, str]:
+        """{a column of dates most of whose filled cells write a month, a quarter or a year and no day of it: the finest of
+        these they write}."""
+        out = {}
+        for position, column in enumerate(self.columns):
+            if column.kind not in (V_DATE, V_PERIOD):
+                continue
+            held = [(day, line.cells.get(position)) for line, day in zip(self.lines, self.days[position]) if day]
+            periods = [day for day, cell in held if cell is not None and cell.kind == V_PERIOD]
+            if len(periods) * 2 > len(held):
+                out[position] = GRAIN_MONTH if any(day[5:7] != "01" for day in periods) else GRAIN_YEAR
+        return out
 
     def tells_period(self, position: int, span: PeriodSpan) -> bool:
         """Whether a date column's days say if they fall in a period: days written without a year in none of a year the
@@ -1076,7 +1231,7 @@ class CatalogTable:
     def _holds(self, condition: Condition, i: int) -> bool:
         if isinstance(condition, Either):
             return self._holds(condition.first, i) or self._holds(condition.second, i)
-        if isinstance(condition, Both):     # the cell holds the first part, and the second too or not, as that side says
+        if isinstance(condition, (Both, FigureBetween)):     # the cell holds the first part, and the second too or not, as that side says; a figure's two ends
             return self._holds(condition.first, i) and self._holds(condition.second, i)
         if isinstance(condition, Equals):
             if isinstance(condition.value, (int, float)):
@@ -1098,7 +1253,8 @@ class CatalogTable:
             if text is None:
                 return False
             want, anchor = part_sought(condition.text, condition.anchor)
-            held = (lists_item(text, want, ITEMS[anchor]) if anchor in ITEMS
+            held = (holds_words(self.spaced(condition.column.position)[i], spaced(want), WORDS_AT[condition.anchor]) if condition.anchor in WORDS_AT
+                    else lists_item(text, want, ITEMS[anchor]) if anchor in ITEMS
                     else want in text if anchor == ANYWHERE else text.startswith(want) if anchor == STARTS else text.endswith(want) if anchor == ENDS else False)
             return held != condition.negated
         if isinstance(condition, InPeriods):
@@ -1125,40 +1281,30 @@ class CatalogTable:
             day, end = self.days[condition.column.position][i], self.own_period(condition.column.position, condition.function, condition.grain)
             return day is not None and end is not None and day.startswith(end)
         if isinstance(condition, CompareOwn) and condition.within is not None:     # between the average less and plus the percent of it, both ends kept
-            number, figure = self.numbers[condition.column.position][i], self.own_figure(condition.column.position, condition.function)
+            number, figure = self.held_figures(condition.measure)[i], self.own_figure(condition.measure, condition.function)
             ends = None if figure is None else (figure - hundredth(condition.within) * figure, figure + hundredth(condition.within) * figure)
             return number is not None and ends is not None and min(ends) <= number <= max(ends)
         if isinstance(condition, CompareOwn):
-            number, figure = self.numbers[condition.column.position][i], self.own_bound(condition)
+            number, figure = self.held_figures(condition.measure)[i], self.own_bound(condition)
             return number is not None and figure is not None and _compared(number, condition.op, figure)
-        if isinstance(condition, CompareColumns) and condition.dated is not None:     # two days; a line with no day in either column passes none
-            one, other = (self._dated(column.position, condition.dated)[i] for column in (condition.column, condition.other))
-            return one is not None and other is not None and _compared(one, condition.op, other)
-        if isinstance(condition, CompareColumns) and condition.texts:     # two texts, the same or not; a blank on either side passes neither
-            one, other = self._fold_of(condition.column.position, i), self._fold_of(condition.other.position, i)
-            return one is not None and other is not None and (one == other) == (condition.op == EQ)
         if isinstance(condition, CompareColumns):
-            a, b = self.numbers[condition.column.position][i], self.numbers[condition.other.position][i]
+            a, b = (self.cells_as(condition.of, column.position)[i] for column in (condition.column, condition.other))
             return a is not None and b is not None and _compared(a, condition.op, b if condition.factor is None else condition.factor * b)
         if isinstance(condition, CompareLength):
             length = self.counted(condition.column.position, condition.measure.characters)[i]
             return length is not None and _compared(length, condition.op, condition.number)
         if isinstance(condition, CompareDays):
             apart = self.line_value(condition.measure, i)
-            times, over = DAY_UNITS[condition.unit] if isinstance(condition.measure, DaysBetween) and condition.unit in DAY_UNITS else (1, 1)
+            times, over = DAY_UNITS[condition.unit] if isinstance(condition.apart, DaysBetween) and condition.unit in DAY_UNITS else (1, 1)
             return apart is not None and _compared(apart * times, condition.op, condition.number * over)
-        if isinstance(condition, CompareTogether):     # what its columns come to together, of the cells that hold a number
-            held = [number for number in (self.numbers[column.position][i] for column in condition.columns) if number is not None]
-            limit = self.numbers[condition.other.position][i] if condition.other is not None else condition.number if condition.own is None or not held else self.own_total(condition)
-            return bool(held) and limit is not None and _compared(round(sum(held) - limit * (len(held) if condition.how == AVG else 1), SUM_PLACES), condition.compared, 0.0)
-        if isinstance(condition, CompareFigure):     # a number in each column it is worked out from
-            figure = self.line_value(condition.measure, i) if all(self.line_value(held, i) is not None for held in figures_filled(condition.measure)) else None
-            return figure is not None and _compared(figure, condition.op, condition.number)
+        if isinstance(condition, CompareFigure):     # as decimals are written: 30.1 less 20.1 is 10, and no more than it
+            figure = self.line_value(condition.measure, i)
+            return figure is not None and _compared(round(figure, WORKED_PLACES), condition.op, condition.number)
         if isinstance(condition, CompareEach):     # so many of its cells meet the limit
             numbers = [self.numbers[column.position][i] for column in condition.columns]
             return condition.low <= sum(number is not None and _compared(number, condition.op, condition.number) for number in numbers) <= condition.high
         if isinstance(condition, CompareLine):
-            number = float(i) if isinstance(condition.column, LineOrder) else self._compared_cell(condition, i)
+            number = float(i) if isinstance(condition.column, LineOrder) else self.cells_as(condition.of, condition.column.position)[i]
             anchor = self.line_number(condition)
             return number is not None and anchor is not None and self._fold_of(condition.key.position, i) != fold(condition.value) and _compared(number, condition.op, anchor)
         if isinstance(condition, IsBlank):
@@ -1259,42 +1405,20 @@ class CatalogTable:
         lines.sort(key=lambda i: keys[i], reverse=taken.end == HIGHEST)     # a sort stays stable reversed: a tie as the sheet lists it
         return lines[:taken.count]
 
-    def _dated(self, position: int, by: str) -> list[str | None]:
-        """Each line's day in a column of days, or its day and time of day (moments): what two days are held against
-        each other by (CompareColumns.dated, CompareLine.dated)."""
-        return self.moments(position) if by == BY_MOMENT else self.days[position]
-
-    def _compared_cell(self, condition: CompareLine, i: int) -> float | str | None:
-        """What a line holds in the column a CompareLine reads: its number, or its day."""
-        position = condition.column.position
-        return self.numbers[position][i] if condition.dated is None else self._dated(position, condition.dated)[i]
-
-    def line_number(self, condition: CompareLine) -> float | str | None:
-        """The number a CompareLine compares with, or the day: its column's cell on the first data line whose key is its value, or the
-        one line holding a stated value (CompareLine.stated), of the lines under what it stands within, or a multiple of
-        it (CompareLine.factor); for a line's place, that line's place among the lines."""
+    def line_number(self, condition: CompareLine) -> float | int | str | None:
+        """What a CompareLine compares with, a number, a day or a moment (CompareLine.of): its column's cell on the first
+        data line whose key is its value, or the one line holding a stated value (CompareLine.stated), of the lines under
+        what it stands within, or a multiple of it (CompareLine.factor); for a line's place, that line's place among the
+        lines."""
         want = fold(condition.value)
         for i, data in enumerate(self.is_data):
             if (data or condition.stated) and self._fold_of(condition.key.position, i) == want and all(self._holds(held, i) for held in condition.within):
-                number = float(i) if isinstance(condition.column, LineOrder) else self._compared_cell(condition, i)
+                number = float(i) if isinstance(condition.column, LineOrder) else self.cells_as(condition.of, condition.column.position)[i]
                 return number if number is None or condition.factor is None else condition.factor * number
         return None
 
     def _fold_of(self, position: int, i: int) -> str | None:
         return self.section_folds[i] if position == SECTION else self.folds[position][i]
-
-
-def _grain_named(day: str, grain: str) -> str:
-    """The week, the quarter, the half year or the decade a day, or a year for its decade, stands in, as an answer names it
-    (CatalogTable.grains_held)."""
-    if grain == GRAIN_DECADE:
-        return f"{day[:3]}0s"
-    if grain != GRAIN_WEEK:
-        months, part = (3, "Q") if grain == GRAIN_QUARTER else (6, "H")
-        return f"{day[:4]}-{part}{(int(day[5:7]) - 1) // months + 1}"
-    stood = date.fromisoformat(day[:10])
-    monday = stood.toordinal() - stood.weekday()
-    return f"{date.fromordinal(monday)} to {date.fromordinal(min(monday + 6, date.max.toordinal()))}"
 
 
 def _compared(a: float, op: str, b: float) -> bool:
@@ -1401,29 +1525,6 @@ class Catalog:
                 and (figures := year_last(unmarked(raw))) is not None and figures[0] != figures[1]]
         return 2 * sum(read) > len(read) if read else None
 
-    def in_points(self, question: str, thousands: Collection[str] = ()) -> str:
-        """A question with its numbers as the engine reads them, by how these sheets write theirs, and those of
-        ``thousands`` as the question means them (semantics.in_points)."""
-        units = frozenset(fold(column.unit) for table in self.tables for column in table.columns if column.unit and column.unit.isalpha())
-        return in_points(question, self.number_marks, units, lambda figure: any(
-            fold(figure) in table.spelling[position] for table in self.tables for position, column in enumerate(table.columns) if column.kind == V_TEXT), thousands)
-
-    @cached_property
-    def number_marks(self) -> frozenset[str]:
-        """The marks the sheets write their numbers with that English writes otherwise: "," before the decimals, "." or " "
-        between the thousands. Each is one where a cell read as a number is written so ("2,50", "1.234,56" and "1.200" of a
-        sheet that parts its thousands by dots, "18 520"; engine/sheet/grid.py, compiler._read_marked)."""
-        out: set[str] = set()
-        for table in self.tables:
-            for position, column in enumerate(table.columns):
-                if column.kind != V_NUMBER or column.col < 0:
-                    continue
-                for line in table.lines:
-                    cell = line.cells.get(position)
-                    if cell is not None and isinstance(cell.raw, str) and cell.kind == V_NUMBER:
-                        out |= number_marks_of(cell.raw, cell.value)
-        return frozenset(out)
-
     @cached_property
     def _day_spans(self) -> list[tuple[str, str]]:
         held = [[day for day in table.days[position] if day] for table in self.tables for position, column in enumerate(table.columns) if column.kind == V_DATE and not column.no_year]
@@ -1443,6 +1544,21 @@ class Catalog:
     def reaches(self, day: str) -> bool:
         """Whether a day lies among those the sheets hold: from the first to the last day of one of their columns of days."""
         return any(first <= day <= last for first, last in self._day_spans)
+
+    @cached_property
+    def units_stated(self) -> frozenset[str]:
+        """The units the sheets' columns state in letters, folded: "rs" of "Price (Rs)" and of cells "Rs 500"."""
+        return frozenset(fold(column.unit) for table in self.tables for column in table.columns if column.unit.isalpha())
+
+    def holds_text(self, text: str) -> bool:
+        """Whether a column of texts holds a text as a cell of its own, whatever its case."""
+        folded = fold(text)
+        return any(folded in table.spelling.get(position, ()) for table in self.tables for position, column in enumerate(table.columns) if column.kind == V_TEXT)
+
+    def holds_in_text(self, text: str) -> bool:
+        """Whether a cell of a column of texts holds a text, whatever its case, with no letter or digit against it."""
+        whole = re.compile(rf"(?<!\w){re.escape(fold(text))}(?!\w)")
+        return any(whole.search(held) for table in self.tables for position, column in enumerate(table.columns) if column.kind == V_TEXT for held in table.spelling.get(position, ()))
 
     def hold(self, arranged: "Catalog") -> None:
         """The tables of ``arranged`` read by their ids beside this catalog's own: a program over a table laid out
@@ -1572,13 +1688,14 @@ class Catalog:
             return cls([CatalogTable(f"a{arranged_from + at + place * ARRANGED_SHEETS}", table, KIND_TABLE, layout=layouts[table.tab])
                         for at, tab in enumerate(model.tabs) for place, table in enumerate(tab.tables)], model.name)
         tables: list[CatalogTable] = []
-        count = 0
+        ids: dict[tuple[str, int], str] = {}
         for tab in model.tabs:
             for table in tab.tables:
-                tables.append(CatalogTable(f"t{count}", table, KIND_TABLE))
-                count += 1
+                ids[table.tab, table.index] = f"t{len(ids)}"
+                tables.append(CatalogTable(ids[table.tab, table.index], table, KIND_TABLE))
         for at, family in enumerate(model.families):
-            tables.append(CatalogTable(f"f{at}", family.table, KIND_FAMILY, bool(getattr(family, "adds_twice", False))))
+            tables.append(CatalogTable(f"f{at}", family.table, KIND_FAMILY, family.adds_twice))
+            tables[-1].members = {ids[member]: held for member, held in zip(family.members, family.held)}
         for at, tab in enumerate(model.tabs):
             notes = _notes_table(tab.name, tab.notes, 0)
             if notes is not None:
@@ -1601,6 +1718,45 @@ class Catalog:
                         self.held, [titled[table.id] for table in self.said])
         shown.by_id = titled
         return shown
+
+    def lay_clocks(self, clocks: Mapping[str, int]) -> None:
+        """Each day cell whose time of day takes a word to read ("5:20 PM") told that time, in seconds, by its text
+        (engine/program/dates.py TypedDates.clocks), when the workbook is loaded: its day stays, so no table of it is
+        compiled again."""
+        for table in self.tables:
+            for position in (position for position in range(len(table.columns)) if any(table.days[position])):
+                for line in table.lines:
+                    cell = line.cells.get(position)
+                    if cell is not None and cell.kind == V_DATE and isinstance(cell.raw, str) and (clock := clocks.get(clean(cell.raw))) is not None:
+                        cell.period = replace(cell.period, clock=clock)
+            for read in ("time_columns", "_time_cells", "_moment_cells", "_timed_cells"):     # what was read of the times before
+                table.__dict__.pop(read, None)
+
+    @cached_property
+    def tab_columns(self) -> frozenset[str]:
+        """The columns that name each line's tab, of the tables that merge tabs alike (CatalogTable.tab_position)."""
+        return frozenset(Col(table.id, table.tab_position).name for table in self.tables if table.tab_position is not None)
+
+    @cached_property
+    def unsure(self) -> dict[tuple[str, int], float]:
+        """(table id, position) -> how sure the reading of its numbers is (Column.sure), of the columns the loading asked it of."""
+        return {(table.id, column.position): column.sure for table in self.tables for column in table.columns if column.sure < 1.0}
+
+    @cached_property
+    def comma_numbers(self) -> tuple[str, ...]:
+        """Some of the sheet's numbers as its cells write them, where those are read by a comma before the decimals ("1.234,56 €",
+        "1.234" for 1234): what a question's own numbers are read beside (closed.numbers_record); () where no cell is. A
+        column's first NUMBER_CELLS written cells say how it writes them."""
+        shown: list[str] = []
+        for table in self.tables:
+            for position, column in enumerate(table.columns):
+                if column.kind != V_NUMBER or len(shown) >= NUMBERS_SHOWN:
+                    continue
+                cells = (cell for line in table.lines if (cell := line.cells.get(position)) is not None and cell.kind == V_NUMBER and isinstance(cell.raw, str))
+                written = next((clean(cell.raw) for cell in islice(cells, NUMBER_CELLS) if decimal_mark(cell.raw, cell.value) == COMMA), None)
+                if written is not None:
+                    shown.append(written)
+        return tuple(dict.fromkeys(shown))
 
     def column_kind(self, column: Col) -> str:
         if column.position == SECTION:
@@ -1652,14 +1808,14 @@ class Catalog:
         return (counted // TIME_UNITS[unit], 1) if counted >= TIME_UNITS[unit] else (1, TIME_UNITS[unit] // counted)
 
     def measure_times(self, measure) -> tuple[Col, bool] | None:
-        """The same of a measure, line by line: a column of times, its size, or several such columns added or subtracted,
-        all counted in one unit."""
+        """The same of a measure, line by line: a column of times, its size, or several such columns added, averaged or
+        subtracted, all counted in one unit."""
         if isinstance(measure, Size):
             held = self.measure_times(measure.measure)
             return held and (held[0], True)
         if isinstance(measure, Col):
             return (measure, False) if measure.position in self.table(measure.table).durations else None
-        if not (isinstance(measure, Across) or isinstance(measure, RowArithmetic) and measure.op in (PLUS, MINUS)):
+        if not (isinstance(measure, (Across, AverageAcross)) or isinstance(measure, RowArithmetic) and measure.op in (PLUS, MINUS)):
             return None
         columns = measure_columns(measure)
         if any(self.measure_times(column) is None for column in columns) or len({self.table(column.table).in_hours(column.position) for column in columns}) > 1:
@@ -1684,6 +1840,12 @@ class Catalog:
         table_id, position = self.identities.get((column.table, column.position), (column.table, column.position))
         table = self.by_id.get(table_id)
         return table.scale_of(position) if table is not None and position != SECTION and table.columns[position].kind == V_NUMBER else None
+
+    def writes_times(self, column: Col) -> bool:
+        """Whether a column of days writes a time of day beside them (CatalogTable.time_columns); one of times of day alone
+        holds no moment."""
+        table = self.table(column.table)
+        return column.position in table.time_columns and table.is_date_column(column.position)
 
     def reached(self, column: Col) -> bool:
         """Whether ``column`` is one the request's links reach in the knowledgebase ("city → country", "amount →

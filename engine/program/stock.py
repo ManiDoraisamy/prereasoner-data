@@ -31,6 +31,7 @@ from __future__ import annotations
 import contextvars
 import math
 import threading
+from collections.abc import Mapping
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -39,13 +40,14 @@ from engine import config, request_timing
 from engine.compute import QUESTION, priority, worker
 from engine.named.names import CLOSED_HEADS, NONE
 from engine.named.reader import NamedReading, QuestionRead
-from engine.named.units import T_BAND, T_LINE, T_TABLE, T_VALUE, Target, UnitsConfig, bounded_targets
+from engine.named.units import T_BAND, T_LINE, T_TABLE, T_VALUE, Target, UnitsConfig, bounded_targets, lists_values
 from engine.program.catalog import Catalog
 from engine.program.decoder import Decoder, table_reach
 from engine.program.index import question_words
-from engine.program.names import SIGNED, SLOT_ANSWER_TYPE, SLOT_CONDITIONS, SLOT_SIZE, coarse_type, coordinate
+from engine.program.language import Col
+from engine.program.names import SIGNED, SLOT_ANSWER_TYPE, SLOT_CONDITIONS, SLOT_SIZE, SLOT_VALUE, coarse_type, coordinate
 from engine.program.scoring import Reading
-from engine.program.words import read_question
+from engine.program.words import WRITTEN_WHOLE, read_question
 
 STOCK_BACKBONE = "bge-m3"   # the local source's backbone (engine/named/backbone.py BACKBONES)
 VALUE_TOP = 64             # a table's values, lines and bands a reading keeps, the most similar first
@@ -66,7 +68,7 @@ _READER_LOCK = threading.Lock()
 
 
 def question_phrases(question: str) -> list[str]:
-    """The texts the stock reading encodes for a question: the question and its phrases, sorted."""
+    """The texts of a question the reader embeds: every run of one to PHRASE_WORDS of its words, and the whole of it."""
     words = question_words(question)
     return sorted({" ".join(words[at:at + size]) for size in range(1, PHRASE_WORDS + 1) for at in range(len(words) - size + 1)} | {question})
 
@@ -94,6 +96,25 @@ def workbook_targets(catalog: Catalog) -> dict[str, tuple[list[Target], list[tup
     question encodes a bounded number of tokens however many values its text columns hold."""
     bounded = bounded_targets(catalog.tables, UnitsConfig(), stock_reader().text_tokens)
     return {table.id: (targets, [target.coordinates() for target in targets]) for table in catalog.tables for targets in (bounded[table.id],)}
+
+
+def stated_values(catalog: Catalog, floor: Mapping[str, float], targets: dict[str, tuple[list[Target], list[tuple[str, ...]]]]) -> dict[str, list[Target]]:
+    """The values a question writes whole, as the word reader finds them (``floor``), that are none of the workbook's
+    targets: by table, in the order of their columns and texts. A large workbook's values are held to a number of tokens
+    in an order that reads no word (bounded_targets), so one a question names outright can fall outside it, and scored by
+    the word reader alone it stood below values merely like it: of 2,000 films, "USA" stood behind longer lists of
+    countries and was never offered in "ratio of USA-only movies to UK-only movies", which was answered with the UK's
+    share of all films (the generated sweep, 2026-12-25)."""
+    columns = {Col(table.id, column.position).name: (table.id, column.position)
+               for table in catalog.tables if table.id in targets for column in table.columns if lists_values(table, column)}
+    held: dict[str, set[Target]] = {}
+    for name, score in floor.items():
+        slot, _, of = name.partition(":")
+        column, _, text = of.partition("=")
+        if slot == SLOT_VALUE and score >= WRITTEN_WHOLE and column in columns:
+            table, position = columns[column]
+            held.setdefault(table, set()).add(Target(table, T_VALUE, position, text))
+    return {table: more for table, stated in held.items() if (more := sorted(stated - set(targets[table][0]), key=lambda target: (target.position, target.text)))}
 
 
 STOCK_SCALE = "stock_scale.json"     # a source's similarity scale onto bge-m3's, in the bundle (training/vectors/scale.py)
@@ -343,17 +364,24 @@ class StockReader:
             for text, vector in zip(texts, vectors):
                 self.cache.setdefault(text, vector)
 
-    def read(self, question: str, catalog: Catalog, decoder: Decoder, targets: dict[str, tuple[list[Target], list[tuple[str, ...]]]], late: bool = False) -> NamedReading:
+    def read(self, question: str, catalog: Catalog, decoder: Decoder, targets: dict[str, tuple[list[Target], list[tuple[str, ...]]]], late: bool = False, digits: str | None = None) -> NamedReading:
         """The question's stock reading: the word reader's scores, each target's similarity (on bge-m3's scale: the
-        source's ``scaled``) added on the coordinates its link fills, and the closed heads at their uniform shares."""
-        floor = read_question(question, catalog, decoder, late).scores
+        source's ``scaled``) added on the coordinates its link fills, and the closed heads at their uniform shares. The
+        targets are the workbook's and the values the question writes whole (stated_values). digits: the question with
+        its numbers in plain digits (words.read_question)."""
+        read = read_question(question, catalog, decoder, late, digits)
+        floor = read.scores
         scores = dict(floor)
-        asked = self.encode(question_phrases(question))
+        phrases = question_phrases(question)
+        stated = stated_values(catalog, floor, targets)
+        asked = self.encode(phrases + [target.text for more in stated.values() for target in more])[:len(phrases)]
         for table in catalog.tables:
             held = targets.get(table.id)
             if held is None or not table.lines or not held[0]:
                 continue
             table_targets, filled = held
+            if table.id in stated:
+                table_targets, filled = table_targets + stated[table.id], filled + [target.coordinates() for target in stated[table.id]]
             texts = target_texts(table, table_targets)
             similarity = self.source.scaled((asked @ self.encode(texts).T).max(axis=0))
             value_rows = [at for at, target in enumerate(table_targets) if target.kind in (T_VALUE, T_LINE, T_BAND)]
@@ -372,7 +400,7 @@ class StockReader:
             for c in classes:
                 if c != silent:
                     scores.setdefault(coordinate(head, coarse_type(c) if head == SLOT_ANSWER_TYPE else c), 0.0)
-        reading = Reading(scores, question)
+        reading = Reading(scores, question, read.digits)
         return NamedReading(QuestionRead(question, closed), reading, table_reach(reading))
 
 

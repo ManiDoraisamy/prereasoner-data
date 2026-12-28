@@ -13,7 +13,6 @@ from collections import Counter
 from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from decimal import Decimal
-from functools import cache
 from typing import Any
 
 import numpy as np
@@ -25,7 +24,7 @@ from engine.sheet.formulas import column_letter
 from engine.sheet.grid import Grid, clean
 from engine.sheet.line_facts import block_spans, places, small_sums, sums_to, unit_of, widest_gap
 from engine.sheet.line_roles import read_roles, repeats_line, spanned_columns
-from engine.sheet.lists import DECIMALS, LINE, NUMBERS, QUOTES, ListForm, form_by, list_form, split_items
+from engine.sheet.lists import LINE, NUMBERS, QUOTES, ListForm, form_by, list_form, split_items
 from engine.sheet.model import Axis, Cell, Column, Context, Line, Note, Said, Stray, TabModel, Table, TimesRead
 from engine.sheet.names import (S_ALONE_STATED, S_TEXT_LINE, AXIS_FLAG, AXIS_GROUP, AXIS_PERIOD, AXIS_SEQUENCE, BAND, BLANK, DATE, DERIVED, F_CURRENCY, F_DATE, F_DURATION, F_GENERAL, F_NUMBER, F_PERCENT, FX_AGG_COLUMN, FX_AGG_ROW, FX_ROW_ARITH, FX_VOLATILE, HEADER, IN_HOURS, KEY, LABEL, MEASURE, MIXED, NOTE, OF_DAY,
                                 P_DAY, P_MONTH, P_YEAR, PEER, PERIOD, PRINTED_ROLES, RECORD, ROW_TOTAL, S_ALONE_OVER_INDENTED, S_ARITHMETIC_TIE, S_DATA_LINE, S_FILLED_DOWN, S_GROUP_TIE, S_KEY_STATED, S_KEY_TIE, S_KIND_TIE, S_LEVEL_TIE, S_MAY_ADD_UP, S_BELOW_TABLE, S_OF_THE_LIST, S_PARTS_TIE, S_REPEATED_HEADER, S_RULE_LINE, S_STRAY_KEY, S_TOTAL_OTHER_BLOCK, S_WRITTEN_TIE, SECTION_LABEL, SHEET_CHART, SPACER, STRAY_DATE,
@@ -33,9 +32,9 @@ from engine.sheet.names import (S_ALONE_STATED, S_TEXT_LINE, AXIS_FLAG, AXIS_GRO
 from engine.sheet.patterns import PATTERN_FEWEST, PLACE, written_with
 from engine.sheet.payload import INDENT_LEVEL, INDENT_STEP, TabPayload
 from engine.sheet.wrapped import LaidLine, at_home, laid_out
-from engine.sheet.values import (DAY_SECONDS, FIGURE_SHARE, HOUR_SECONDS, TIME_SIGN, Period, Place, cell_marks, cell_places, clock_seconds, column_times, commas_read, day_first_period, digits_in_groups, days_first, digit_period, duration_seconds, figure_share, holds_time, iso_month,
-                                 in_year, lettered_number, marked_number, marked_period, month_or_season, number_with_word, numbered_letters, parse_number, parse_period, quantity_of, same_unit, same_word, section_year, split_year,
-                                 stamp_seconds, sum_in_order, time_written, twelve_hours, typed_period, unmarked, without_marks, year_last, year_number)
+from engine.sheet.values import (DAY_DIGITS, DAY_SECONDS, FIGURE_SHARE, HOUR_SECONDS, POINT, TIME_SIGN, Period, Place, cell_marks, cell_places, clock_seconds, column_times, day_figures, day_first_period, days_first, digit_period, digits_in_groups, duration_seconds, figure_share, holds_time, iso_month,
+                                 in_year, led_quantity, lettered_number, marked_number, marked_period, month_or_season, number_with_word, numbered_letters, parse_number, parse_period, quantity_of, same_unit, same_word, section_year, split_year,
+                                 stamp_seconds, sum_in_order, time_written, twelve_hours, typed_period, unmarked, without_marks, year_number)
 
 _UNIT_IN_NAME = re.compile(r"\(([^()]{1,12})\)\s*$")
 _DATE_IN_TEXT = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b\d{4}-\d{2}-\d{2}\b")     # a date written in digits; a month in words is no date here
@@ -570,8 +569,8 @@ def _one_list(grid: Grid, cut: list[tuple[_Region, list[_Block]]], roles: dict[i
         body += lines
     columns = list(zip(*named))
     for held in columns:
-        written = [[grid.rows[r][c] for r in body if c in grid.rows[r]] for c in held]
-        if _units_apart([cells for cells in written if len(cells) >= _UNIT_CELLS]):
+        written = [(c, [grid.rows[r][c] for r in body if c in grid.rows[r]]) for c in held]
+        if _units_apart([(cells, grid.marks.get(c), grid.amounts(c)) for c, cells in written if len(cells) >= _UNIT_CELLS]):
             return None
     orders = [(_out_of_order([grid.rows[r][c] for c in held for r in body if c in grid.rows[r]]),
                _out_of_order([grid.rows[r][c] for r in body for c in held if c in grid.rows[r]])) for held in columns]
@@ -793,7 +792,7 @@ def _unique_names(paths: dict[int, tuple[list[str], list[str]]], columns: list[i
     return names
 
 
-def _stray_kind(cell: Cell, header_name: str) -> str | None:
+def _stray_kind(cell: Cell, header_name: str, mark: str) -> str | None:
     """What a cell is when it does not fit its column's type."""
     if cell.kind == V_ERROR:
         return STRAY_ERROR
@@ -808,7 +807,7 @@ def _stray_kind(cell: Cell, header_name: str) -> str | None:
     text = str(cell.value)
     if text.lower() == header_name.lower():
         return STRAY_REPEATED_HEADER
-    if number_with_word(text) is not None:
+    if number_with_word(text, mark) is not None:
         return STRAY_NUMBER_WITH_WORD
     if len(text) > 40 or len(text.split()) >= 6:
         return STRAY_NOTE
@@ -818,14 +817,15 @@ def _stray_kind(cell: Cell, header_name: str) -> str | None:
 _UNIT_CELLS = 3     # fewer cells state no unit of a column
 
 
-def _units_apart(blocks: list[list[Cell]]) -> bool:
+def _units_apart(blocks: list[tuple[list[Cell], str | None, bool]]) -> bool:
     """Whether the blocks' cells are of two kinds by their units: two of them state one unit throughout and not the same, or
     one does and another none at all. A block whose cells state theirs here and there tells nothing: "5 goals" and "3
-    goals" over eight scorers set in two blocks of four, the second's "2 goals" and "1 goal" (a made-up sheet, 2026-12-26)."""
-    units = [_quantity_unit(cells, sum(cell.kind not in (V_MARKER, V_ERROR) for cell in cells)) for cells in blocks]
+    goals" over eight scorers set in two blocks of four, the second's "2 goals" and "1 goal" (a made-up sheet, 2026-12-26).
+    Each block's cells beside its column's mark and whether its numbers are amounts (_quantities)."""
+    units = [None if read is None else read[0] for cells, mark, amounts in blocks for read in (_quantities(cells, sum(cell.kind not in (V_MARKER, V_ERROR) for cell in cells), mark, amounts),)]
     stated = [unit for unit in units if unit is not None]
     return any(not same_word(unit, stated[0]) for unit in stated) or bool(stated) and any(
-        unit is None and not any(cell.kind == V_TEXT and quantity_of(str(cell.value)) is not None for cell in cells) for unit, cells in zip(units, blocks))
+        unit is None and not any(cell.kind == V_TEXT and quantity_of(str(cell.value), mark or POINT) is not None for cell in cells) for unit, (cells, mark, _amounts) in zip(units, blocks))
 
 
 def _read_all(texts: list[str], read: Callable[[str], Any], fewest: int) -> list:
@@ -844,31 +844,49 @@ def _read_all(texts: list[str], read: Callable[[str], Any], fewest: int) -> list
     return out
 
 
-def _quantity_unit(cells: list[Cell], counted: int, amount: Callable[[str], tuple[float, str] | None] = quantity_of) -> str | None:
-    """The one unit at least 4 in 5 of a column's counted cells state after a number ("1,370 tons"), in a word's forms too
-    ("2 goals", "1 goal": values.same_word), as most cells write it, or None. Different words after numbers ("10 Main St",
-    "22 Oak Ave") are not a unit."""
+def _quantities(cells: list[Cell], counted: int, mark: str | None, amounts: bool) -> tuple[str, dict[str, float]] | None:
+    """The one unit at least 4 in 5 of a column's counted cells state beside a number, and each of those texts' number, or
+    None: after it ("1,370 tons"), in a word's forms too ("2 goals", "1 goal": values.same_word), as most cells write it, or
+    a few letters before it or against it ("kr 1 913,20", "1,234円"). Different words after numbers ("10 Main St", "22 Oak
+    Ave") are not a unit. Letters before a number name a thing as often ("T 12"), so they are a unit only where a cell of the
+    column writes an amount (values.led_quantity) or its mark is known; amounts: whether nothing leaves open that they are
+    (Grid.amounts)."""
     if len(cells) < _UNIT_CELLS:
         return None
-    read = _read_all([str(cell.value) for cell in cells if cell.kind == V_TEXT], amount, -(-counted * 4 // 5))
-    units = Counter(quantity[1] for quantity in read if quantity is not None)
+    texts = Counter(str(cell.value) for cell in cells if cell.kind == V_TEXT)
+    after, beside, left = {}, {}, texts.total()
+    for text, held in texts.items():
+        if left * 5 < counted * 4:      # too few are left that could be: a column of 40,000 names is none of amounts after its first fifth
+            return None
+        if (quantity := quantity_of(text, mark or POINT)) is not None:
+            after[text] = quantity
+        elif amounts and (led := led_quantity(text, mark or POINT)) is not None:
+            beside[text] = led
+        else:
+            left -= held
+    if mark is None and not any(amount for _, _, amount in beside.values()):
+        beside = {}
+    units: Counter[str] = Counter()
+    for text, (_, unit, *_) in (*after.items(), *beside.items()):
+        units[unit] += texts[text]
     if not units:
         return None
     unit = min(units, key=lambda one: (-units[one], one))
-    return unit if sum(held for one, held in units.items() if same_word(one, unit)) * 5 >= counted * 4 else None
+    numbers_of = {text: read[0] for text, read in (*after.items(), *beside.items()) if same_word(read[1], unit)}
+    return (unit, numbers_of) if sum(texts[text] for text in numbers_of) * 5 >= counted * 4 else None
 
 
-def _read_lettered(cells: list[Cell], numbers: int, counted: int, says: Mapping[str, int], written: Callable[[str], str] = str) -> str | None:
+def _read_lettered(cells: list[Cell], numbers: int, counted: int, says: Mapping[str, int], mark: str) -> str | None:
     """Reads the text cells of a column whose numbers have letters after or before them as numbers, by what the workbook's loading
     read the letters to say (``says``: letters -> the power of ten a magnitude is, 0 for a unit; closed.suffix_records):
     in full where they are magnitudes ("€110.5M" is 110,500,000 and "€565K" 565,000), as the number itself where they are
-    one unit ("2.4m", "CHF 1'200.00"). The unit, "" for none, or None where 4 in 5 of its counted cells are not numbers so, or are of
-    two units or of a unit and a magnitude, which stand on no one scale, or write one unit apart after every number, which
-    _quantity_unit reads by itself. Before 2026-12-25 a column of both "M" and "K"
-    was text, or its fewer kind was left out of every figure."""
-    held = [(cell, *found) for cell in cells if cell.kind == V_TEXT and (found := lettered_number(written(str(cell.value)))) is not None and found[1] in says]
+    one unit ("2.4m", "kr 40"). The unit, "" for none, or None where 4 in 5 of its counted cells are not numbers so, or are
+    of two units or of a unit and a magnitude, which stand on no one scale, or write one unit apart beside their numbers in 4
+    of 5, which _quantities reads by itself. mark: what stands before their decimals. Before
+    2026-12-25 a column of both "M" and "K" was text, or its fewer kind was left out of every figure."""
+    held = [(cell, *found) for cell in cells if cell.kind == V_TEXT and (found := lettered_number(str(cell.value), mark)) is not None and found[1] in says]
     units = Counter(suffix.casefold().rstrip(".") for _cell, _number, suffix, _touches in held if not says[suffix])
-    if not held or (numbers + len(held)) * 5 < counted * 4 or units and (units.total() < len(held) or not same_unit(units) or not any(touches for *_, touches in held)):
+    if not held or (numbers + len(held)) * 5 < counted * 4 or units and (units.total() < len(held) or not same_unit(units) or not any(touches for *_, touches in held) and len(held) * 5 >= counted * 4):
         return None
     for cell, number, suffix, _touches in held:
         cell.kind, cell.value = V_NUMBER, float(Decimal(repr(number)).scaleb(says[suffix]))
@@ -878,18 +896,17 @@ def _read_lettered(cells: list[Cell], numbers: int, counted: int, says: Mapping[
 _PLACES_UNDER = 1000     # "#14" is a place among fewer than this many; a larger number after "#" is a line's own name
 
 
-def _read_marked(cells: list[Cell], numbers: int, counted: int, notes: Mapping[str, str] | None, written: Callable[[str], str] = str) -> int:
-    """Reads the text cells of a column that write a number with marks set on it ("43*", "2=", "#14", "18th", "18 520":
-    values.marked_number) or with the sign of one of the tab's ``notes`` ("13.1 e" over "e Estimated.":
+def _read_marked(cells: list[Cell], numbers: int, counted: int, notes: Mapping[str, str] | None, mark: str) -> int:
+    """Reads the text cells of a column that write a number with marks set on it ("43*", "2=", "#14", "18th":
+    values.marked_number, its decimals after ``mark``) or with the sign of one of the tab's ``notes`` ("13.1 e" over "e Estimated.":
     footnotes.signed_number) as those numbers, each still showing what the sheet wrote, where the column is one of numbers:
     half its counted cells or more are plain ones, or 4 in 5, three or more, are plain or marked. How many were read.
-    Before 2026-12-25 each was a stray its column's figures left out: the two riders tied at "2=" had no place, a
-    chart's peaks written "#14" were text that nothing could rank, and a hundred years of births written "627 848" were
-    two figures, 627 and 848, that no question could add. A column written "#" throughout holds places only where none
+    Before 2026-12-25 each was a stray its column's figures left out: the two riders tied at "2=" had no place, and a
+    chart's peaks written "#14" were text that nothing could rank. A column written "#" throughout holds places only where none
     reaches _PLACES_UNDER: an order export's "#1001", "#1002" name its orders (messy "orders")."""
     texts = [cell for cell in cells if cell.kind == V_TEXT]
     signed = explained([str(cell.value) for cell in texts], notes)
-    read = _read_all([str(cell.value) for cell in texts], lambda text: marked_number(written(text)) or (signed_number(text, notes) if text in signed else None),
+    read = _read_all([str(cell.value) for cell in texts], lambda text: marked_number(text, mark) or (signed_number(text, notes, mark) if text in signed else None),
                      0 if numbers * 2 >= counted else -(-counted * 4 // 5) - numbers)
     marked = [(cell, reading) for cell, reading in zip(texts, read) if reading is not None]
     if not marked:
@@ -912,17 +929,17 @@ def _signs_left_out(numbers: list[Cell]) -> list[Cell]:
     return bare if signed >= max(2, len(bare)) and all(cell.value == 0 or 1 < cell.value <= 100 for cell in bare) else []
 
 
-def _type_column(column: Column, cells: list[Cell], strays: list[Stray], tab: str, says: Mapping[str, int] | None = None, notes: Mapping[str, str] | None = None, commas: bool = False,
+def _type_column(column: Column, cells: list[Cell], strays: list[Stray], tab: str, says: Mapping[str, int] | None = None, notes: Mapping[str, str] | None = None,
+                 mark: str | None = None, amounts: bool = True,
                  printed: Sequence[Cell] = ()) -> bool:
     """A column's type by its majority, markers aside; cells of a typed column that do not fit are set apart by kind and
     stay on their lines. ``says``: what the workbook's loading read the letters beside its numbers to say (_read_lettered);
-    ``notes``: what the signs that the tab's notes explain mean (_read_marked); ``commas``: whether it writes its decimals
-    after a comma or its thousands parted by dots (Grid.commas). ``printed``: the column's cells on its printed lines,
-    which write their figures as its lines do and are read so too, and say with them what unit it writes: "1115 kg" under
-    "900 kg" and "215 kg" is the figure 1115 (made-up lists, 2026-12-26).
+    ``notes``: what the signs that the tab's notes explain mean (_read_marked).
+    ``mark``, ``amounts``: how its numbers are written, where its cells or its workbook's say (_quantities). ``printed``: the
+    column's cells on its printed lines, which write their figures as its lines do and are read so too, and say with them
+    what unit it writes: "1115 kg" under "900 kg" and "215 kg" is the figure 1115 (made-up lists, 2026-12-26).
     Whether a cell was retyped: read as a number of the column's unit or in full, as the number under its marks, or as a
     date its digits write."""
-    written = (lambda text: commas_read(text) or text) if commas else str
     counts = Counter(cell.kind for cell in cells)
     column.filled = len(cells)
     column.distinct = len({str(cell.value) for cell in cells})
@@ -934,22 +951,21 @@ def _type_column(column: Column, cells: list[Cell], strays: list[Stray], tab: st
         column.kind, column.role = V_TEXT, LABEL
         return False
     top = V_NUMBER if counts[V_NUMBER] * 2 >= counted and counts[V_NUMBER] else V_DATE if counts[V_DATE] * 2 >= counted and counts[V_DATE] else V_PERIOD if counts[V_PERIOD] * 2 >= counted and counts[V_PERIOD] else None
-    scaled = _read_lettered(cells, counts[V_NUMBER], counted, says, written) if says and top in (None, V_NUMBER) else None
+    scaled = _read_lettered(cells, counts[V_NUMBER], counted, says, mark or POINT) if says and top in (None, V_NUMBER) else None
     if scaled is not None:
         top, column.unit = V_NUMBER, scaled
-    amount = cache(lambda text: quantity_of(written(text)))      # each different text read once
-    unit = _quantity_unit([*cells, *printed], counted + sum(cell.kind not in (V_MARKER, V_ERROR) for cell in printed), amount) if top is None else None
-    if unit is None and printed and top is None:      # the lines' own under a total written in another ("1.2 t" under kilograms)
-        unit = _quantity_unit(cells, counted, amount)
-    if unit is not None:     # "1,370 tons", "20 knots": numbers of one unit; each reads its number and shows the sheet's text
+    stated = _quantities([*cells, *printed], counted + sum(cell.kind not in (V_MARKER, V_ERROR) for cell in printed), mark, amounts) if top is None else None
+    if stated is None and printed and top is None:      # the lines' own under a total written in another ("1.2 t" under kilograms)
+        stated = _quantities(cells, counted, mark, amounts)
+    if stated is not None:     # "1,370 tons", "20 knots": numbers of one unit; each reads its number and shows the sheet's text
+        column.unit, numbers_of = stated
         for cell in (*cells, *printed):
-            quantity = amount(str(cell.value)) if cell.kind == V_TEXT else None
-            if quantity is not None and same_word(quantity[1], unit):
-                cell.kind, cell.value = V_NUMBER, quantity[0]
-        top, column.unit = V_NUMBER, unit
-    marked = _read_marked(cells, counts[V_NUMBER], counted, notes, written) if top in (None, V_NUMBER) and unit is None else 0
+            if cell.kind == V_TEXT and str(cell.value) in numbers_of:
+                cell.kind, cell.value = V_NUMBER, numbers_of[str(cell.value)]
+        top = V_NUMBER
+    marked = _read_marked(cells, counts[V_NUMBER], counted, notes, mark or POINT) if top in (None, V_NUMBER) and stated is None else 0
     for cell in printed if scaled is not None or marked else ():
-        if cell.kind == V_TEXT and (found := lettered_number(written(str(cell.value))) if scaled is not None else marked_number(written(str(cell.value)))) is not None:
+        if cell.kind == V_TEXT and (found := (lettered_number if scaled is not None else marked_number)(str(cell.value), mark or POINT)) is not None:
             if marked:
                 cell.kind, cell.value, cell.format_kind = V_NUMBER, found.value, F_PERCENT if found.percent else cell.format_kind
             elif found[1] in says:
@@ -965,7 +981,7 @@ def _type_column(column: Column, cells: list[Cell], strays: list[Stray], tab: st
     if top in (V_NUMBER, V_DATE, V_PERIOD) and len(cells) >= 3:
         for cell in cells:
             if cell.kind != top and not (top in (V_DATE, V_PERIOD) and cell.kind in (V_DATE, V_PERIOD)):
-                cell.stray = _stray_kind(cell, column.name)
+                cell.stray = _stray_kind(cell, column.name, mark or POINT)
                 strays.append(Stray(cell.address, tab, cell.row, column.position, cell.stray, cell.raw))
     bare = _signs_left_out([cell for cell in cells if cell.kind == V_NUMBER]) if top == V_NUMBER else []
     for cell in bare:
@@ -987,7 +1003,7 @@ def _type_column(column: Column, cells: list[Cell], strays: list[Stray], tab: st
         column.role = PERIOD
     else:
         column.role = KEY if column.distinct * 10 >= len(cells) * 9 else LABEL
-    return scaled is not None or unit is not None or marked > 0 or bool(dated) or bool(bare)
+    return scaled is not None or stated is not None or marked > 0 or bool(dated) or bool(bare)
 
 
 def _months_beside(cells: list[Cell]) -> bool:
@@ -1019,16 +1035,17 @@ def _marked_dates(cells: list[Cell]) -> bool:
 
 
 def _days_in_order(cells_of: list[list[Cell]], typed: Mapping[str, str]) -> bool:
-    """The days each column writes in digits with the year last ("16/05/2026", "04/05/2026") are read in one order, the one
-    its cells show (values.days_first), or, where none of them shows it, the one the table's other such columns show: a
+    """The days each column writes in digits with the year last ("16/05/2026", "04/05/2026"), with no year ("16/5") or as
+    the ends of a range are read in one order, the one its cells show (values.days_first), or, where none of them shows it, the one the table's other such columns show: a
     sheet writes its days one way. Each cell was read by itself, month first wherever it could be: a list of May's
     orders held 16 May beside 5 April, and "how many were placed in May" missed every one of the month's first twelve
     days, with no warning (13 of the 29 such columns of WikiTableQuestions' tables are day first, 2026-12-25). A cell the
     other order alone can read keeps it, and so does one the loading read (``typed``: engine/program/dates.py reads a
-    column by the same rule). Whether a cell was retyped."""
-    days = [[(cell, text, figures) for cell in cells if cell.kind == V_DATE and isinstance(cell.raw, str) and clean(cell.raw) not in typed
-             and (figures := year_last(text := unmarked(cell.raw))) is not None] for cells in cells_of]
-    orders = [days_first(figures for _cell, _text, figures in column) for column in days]
+    column by the same rule). A range is one only with its days read in the right order ("10/05/2022 -
+    16/05/2022" ends before it starts, month first). Whether a cell was retyped."""
+    days = [[(cell, text, figures) for cell in cells if cell.kind in (V_DATE, V_PERIOD, V_TEXT) and isinstance(cell.raw, str) and DAY_DIGITS.search(cell.raw) and clean(cell.raw) not in typed
+             and (figures := day_figures(text := unmarked(cell.raw))) and (cell.period is not None or len(figures) == 2)] for cells in cells_of]
+    orders = [days_first(each for _cell, _text, figures in column for each in figures) for column in days]
     shown = {order for order in orders if order is not None}
     retyped = False
     for column, order in zip(days, orders):
@@ -1036,7 +1053,10 @@ def _days_in_order(cells_of: list[list[Cell]], typed: Mapping[str, str]) -> bool
             continue
         for cell, text, _figures in column:
             if (period := day_first_period(text)) is not None and period != cell.period:
-                cell.value = period.start if cell.value == cell.period.start else cell.value     # a marked day shows its text
+                if cell.period is None:
+                    cell.kind, cell.format_kind = V_PERIOD, F_GENERAL
+                else:     # a marked day shows its text
+                    cell.value = period.start if cell.value == cell.period.start else cell.value
                 cell.period, retyped = period, True
     return retyped
 
@@ -1138,25 +1158,24 @@ def _digit_dates(cells: list[Cell]) -> str | None:
     return V_DATE if day else V_PERIOD
 
 
-def _read_lists(columns: list[Column], records: list[Line], printed: list[Line], read: Mapping[int, str]) -> None:
+def _read_lists(columns: list[Column], records: list[Line], printed: list[Line], read: Mapping[int, str], several: Mapping[int, str]) -> None:
     """How the cells of each text column list several things (Column.items): as they show it themselves (lists.list_form),
     or by the mark the workbook's loading read them to list by (``read``: sheet column -> mark; closed.py listing_records).
     An item to a line of the cell reads set apart by a mark the column writes nowhere: a line break reads as a space, and
     "Ann Lee", "Bo Day" on two lines of one cell were the one name "Ann Lee Bo Day" to the question, the answer and every
     count (WikiTableQuestions csv/202-csv/218.csv, 2026-12-25). A break between two facts of one thing ("2.7 in" over
     "230 kpixel", "Hall" over "(Elm)") lists nothing, and stays the sheet's layout. Of a column of whole numbers with a mark
-    between them the loading's reading alone says that they are several (lists.NUMBERS)."""
+    between them the loading's reading alone says that they are several (``several``: Grid.several)."""
     for column in columns:
-        told = read.get(column.col, "")
-        column.numbers = told if told.startswith(NUMBERS) else ""
+        column.numbers = several.get(column.col, "")
         if column.kind not in (V_TEXT, MIXED):
             continue
         cells = [cell for line in (*records, *printed) if (cell := line.cells.get(column.position)) is not None and cell.kind == V_TEXT and isinstance(cell.raw, str)]
         texts = [cell.raw for cell in cells]
-        several = column.numbers.removeprefix(NUMBERS).removeprefix(DECIMALS)
-        form = ListForm(several, numbers=True) if several else list_form(texts)
-        if form is None and told and not column.numbers:
-            form = form_by(texts, told)
+        between = column.numbers.removeprefix(NUMBERS)
+        form = ListForm(between, numbers=True) if between else list_form(texts)
+        if form is None and column.col in read:
+            form = form_by(texts, read[column.col])
         if form is not None and form.mark == LINE:
             mark = next((mark for mark in LINE_READS if not any(mark in text for text in texts)), None)
             if mark is None:
@@ -1269,7 +1288,7 @@ def _fixed_places(held: list[tuple[Place, ...]], figures: bool, own: bool) -> tu
     return [(word, k) for _at, word, k in sorted(out, key=lambda place: (place[0], place[1]))][:_PARTS_MOST + _ASIDES_MOST], reps
 
 
-def _part_columns(columns: list[Column], records: list[Line], printed: list[Line]) -> list[Column]:
+def _part_columns(columns: list[Column], records: list[Line], printed: list[Line], marks: Mapping[int, str]) -> list[Column]:
     """A column whose cells write figures in fixed places gets one number column per place (_fixed_places; what a cell's
     places are, engine/sheet/values.py cell_places: digits, marks and the words beside them). A place goes by the word the
     cells write beside it, "Length miles" and "Length km" of "3 miles (4.8 km)", and without one by its number: "Score
@@ -1279,7 +1298,9 @@ def _part_columns(columns: list[Column], records: list[Line], printed: list[Line
     Each part cell traces to the cell it was read from; the column itself is unchanged, and the parts are not the sheet's
     own columns (col -1). A column of prose that holds a figure ("Apollo 13", "10 Main St") gets none. Until 2026-12-25
     only cells of FIGURE_SHARE digits had parts: "What's the average length, in km" of "3 miles (4.8 km)" was served from
-    the coordinates (WikiTableQuestions csv/203-csv/41.csv)."""
+    the coordinates (WikiTableQuestions csv/203-csv/41.csv). marks: sheet column -> the mark before its numbers' decimals (Grid.marks);
+    in one the loading read as one thing told by several whole numbers (Column.numbers) none stands so: "3,1" is three goals
+    to one, and had the three alone."""
     parts: list[Column] = []
     names = {column.name for column in columns}
     shares: dict[str, float] = {}               # figure_share of each distinct text, read once
@@ -1295,7 +1316,7 @@ def _part_columns(columns: list[Column], records: list[Line], printed: list[Line
         return (Place(float(cell.value)), *held[1:]) if cell.kind == V_NUMBER and not isinstance(cell.value, bool) else held
     chosen: list[tuple[Column, list[Cell], bool, list[tuple[str, int]], dict[str, str], dict[str, tuple[Place, ...]]]] = []
     for column in columns:
-        own = column.kind == V_NUMBER
+        own, mark = column.kind == V_NUMBER, "" if column.numbers else marks.get(column.col, POINT)
         if not own and column.kind not in (V_TEXT, MIXED) or column.role == SECTION_LABEL or column.items is not None and column.items.numbers:     # "101,102": two rooms, no first and second figure of a cell
             continue
         cells = [cell for line in records if (cell := line.cells.get(column.position)) is not None and cell.row == line.row]
@@ -1314,7 +1335,7 @@ def _part_columns(columns: list[Column], records: list[Line], printed: list[Line
             continue
         distinct = dict.fromkeys(text for line in (*records, *printed) if (cell := line.cells.get(column.position)) is not None and cell.row == line.row and (text := written(cell)) is not None)
         numbered = numbered_letters(distinct)
-        read = {text: cell_places(_opening(text), numbered) for text in distinct}
+        read = {text: cell_places(_opening(text), numbered, mark) for text in distinct}
         # a cell of words that writes a time says nothing of where the others write their figure: "Ann Lee (USA) 8:33.95" among "Bo Day (USA) 11.03"
         held = [places_in(cell, read) for cell in counted if cell.kind == V_NUMBER or not own and (figures or not holds_time(str(cell.value)))]
         places, reps = _fixed_places(held, figures, own)
@@ -1350,10 +1371,10 @@ def _part_columns(columns: list[Column], records: list[Line], printed: list[Line
             path = (name,) if k < 0 else (*(column.path or (column.name,)), label)      # a bracket's figure is no peer of the figures before it
             parts.append(Column(position=position, col=-1, letter="", name=name, path=path, role=MEASURE, kind=V_NUMBER, of=(column.position,),
                                 format_kind=F_PERCENT if percent else F_GENERAL, unit=label if word else "", filled=len(seen), distinct=len(set(seen))))
-        mark = _mark_part(column, counted, records, printed, len(columns) + len(parts), names) if figures and any(places_in(cell, read) for cell in counted) else None
-        if mark is not None:
-            names.add(mark.name)
-            parts.append(mark)
+        marked = _mark_part(column, counted, records, printed, len(columns) + len(parts), names) if figures and any(places_in(cell, read) for cell in counted) else None
+        if marked is not None:
+            names.add(marked.name)
+            parts.append(marked)
     return parts
 
 
@@ -1827,11 +1848,17 @@ def _adds_up(total: Column, others: list[Column], records: list[Line]) -> list[C
     return []
 
 
-def _printed_row_totals(columns: list[Column], records: list[Line]) -> None:
+def _printed_row_totals(columns: list[Column], records: list[Line], told: Mapping[int, Sequence[int]]) -> None:
     """A figure column that prints the sum, or the mean, of the run of figure columns beside it, with no formula and
     whatever its header says: all of the run, or for a sum all but one of them ("United States (excludes Washington, DC)" before fifty states
     and Washington, DC; "which state collected the most" read the United States as the largest state, 2026-11-28). It
-    stands at an end of its run. It is marked ROW_TOTAL: it adds up its peers and is none of them."""
+    stands at an end of its run. It is marked ROW_TOTAL: it adds up its peers and is none of them. So is a column
+    ``told`` of (compile_tab's totals), however few it adds up: a team's lead laid out beside her three people was added
+    to them, and the deals came to 24 for 12 (the review of 2026-12-28)."""
+    place = {column.col: column.position for column in columns if column.col >= 0}
+    for column in columns:
+        if column.col in told and column.kind == V_NUMBER and column.role == MEASURE:
+            column.role, column.adds = ROW_TOTAL, tuple(place[col] for col in told[column.col] if col in place)
     runs: list[list[Column]] = []
     run: list[Column] = []
     for column in columns:
@@ -2823,7 +2850,8 @@ def _spacers(columns: list[Column], records: list[Line], printed: list[Line]) ->
     named by more than that number where such a line is one: of a list named by its number alone ("2 | - | -" between weeks
     1 and 3) it is a record nothing is known of, and "how many weeks are listed" counts it (made-up sheets, 2026-12-25).
     The number is a line's place, 1 on the first: from any other on it numbers things, and "2020 | - | -" is a year the
-    cup was not held (the review of 2026-12-26)."""
+    cup was not held (the review of 2026-12-26). Whether it numbers things or the lines of a print its header says, which
+    the loading asks (blank_lines): "4 | - | -" under "Lane" is a lane with no swimmer, and stays (S_OF_THE_LIST)."""
     lines = sorted((*records, *printed), key=lambda line: line.row)
     running = set()
     for column in columns:
@@ -2834,7 +2862,7 @@ def _spacers(columns: list[Column], records: list[Line], printed: list[Line]) ->
         return set()
     naming = [column.position for column in columns if column.position not in running
               and sum((cell := line.cells.get(column.position)) is not None and cell.kind in (V_TEXT, V_DATE, V_PERIOD) for line in lines) * 2 > len(lines)]
-    return {line.row for line in records if (held := [cell for position, cell in line.cells.items() if position not in running])
+    return {line.row for line in records if S_OF_THE_LIST not in line.signals and (held := [cell for position, cell in line.cells.items() if position not in running])
             and len(held) >= 2 and all(cell.kind == V_MARKER for cell in held) and any(position in line.cells for position in naming)}
 
 
@@ -3007,7 +3035,8 @@ def _keys_over_keys(grid: Grid, region: _Region, block: _Block, roles: dict) -> 
 
 def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Region, block: _Block, roles: dict, tab_titles: list[int],
               groups: Mapping[int, Mapping[str, float]] | None = None, lists: Mapping[int, str] | None = None,
-              suffixes: Mapping[int, Mapping[str, int]] | None = None, said: Sequence[Said] = (), times: Mapping[int, TimesRead] | None = None) -> Table | None:
+              suffixes: Mapping[int, Mapping[str, int]] | None = None, said: Sequence[Said] = (), times: Mapping[int, TimesRead] | None = None,
+              totals: Mapping[int, Sequence[int]] | None = None) -> Table | None:
     """One table: the region's lines cut to one block's columns."""
     holds = block.holds
     header_rows = [r for r in region.header_rows if any(holds(c) for c in grid.rows[r])]
@@ -3158,7 +3187,7 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
     for column in columns:
         held, foot = ([(line, cell) for line in lines if (cell := line.cells.get(column.position)) is not None and cell.row == line.row] for lines in (records, printed))
         texts = [(line, cell) for line, cell in (*held, *foot) if cell.kind == V_TEXT]
-        if _type_column(column, [cell for _line, cell in held], strays, tab, (suffixes or {}).get(column.col), notes, column.col in grid.commas, [cell for _line, cell in foot]):
+        if _type_column(column, [cell for _line, cell in held], strays, tab, (suffixes or {}).get(column.col), notes, grid.marks.get(column.col), grid.amounts(column.col), [cell for _line, cell in foot]):
             grid.blocks = None      # a retyped cell: line_facts reads the grid's blocks afresh
             for line, cell in texts:
                 if cell.kind != V_TEXT:
@@ -3205,9 +3234,9 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
     for line in (*records, *printed):
         if line.row in key_names and not line.section:
             line.section, line.summed = key_names[line.row], len(key_names[line.row])
-    _read_lists(columns, records, printed, lists or {})
+    _read_lists(columns, records, printed, lists or {}, grid.several)
     _read_marks(columns, records)
-    columns = columns + _part_columns(columns, records, printed)
+    columns = columns + _part_columns(columns, records, printed, grid.marks)
     columns = columns + _word_parts(columns, records, printed)
     columns = columns + _section_months(columns, records, printed, grid.typed)
     signed, carried = _signs_carried(columns, records, printed, bands, notes)
@@ -3222,7 +3251,7 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
             header_grain[column.position] = period.kind if period is not None else P_YEAR if year else None
             if cell.kind == V_NUMBER and float(cell.value).is_integer():
                 sequence[column.position] = cell.value
-    _printed_row_totals(columns, records)
+    _printed_row_totals(columns, records, totals or {})
     axes = _axes(columns, header_grain, sequence, records)
     last_record = records[-1].row if records else 0
     _printed_kinds(printed, last_record, block_spans(grid) if printed and len(printed) > 1 else {})
@@ -3240,7 +3269,7 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
     repeated = tuple(r for rows in region.repeats for r in rows)
     return Table(tab=tab, index=index, name=name, columns=columns, lines=records, printed=printed, header_rows=tuple(header_rows),
                  first_row=min(rows_seen) if rows_seen else (header_rows[-1] if header_rows else 0), last_row=max(rows_seen) if rows_seen else (header_rows[-1] if header_rows else 0),
-                 context=context, bands=tuple(sorted(bands)), axes=axes, strays=tuple(strays), repeated_header_rows=repeated, block=block_number,
+                 context=context, bands=tuple(sorted(bands)), axes=axes, strays=tuple(strays), repeated_header_rows=repeated, spacers=tuple(sorted(spacers)), block=block_number,
                  stated=stated if key_stated else {}, totals=marked, signed=carried)
 
 
@@ -3375,6 +3404,21 @@ def last_labels(tab: TabModel) -> list[Line]:
     return out
 
 
+def blank_lines(tab: TabModel) -> list[tuple[Table, list[tuple[Line, Column, Cell]]]]:
+    """The tables of a tab that leave out lines of marks beside their number (_spacers), each with those lines, the column
+    that numbers them and the cell of the number: the blank lines of a print, "9 | . | . | ." between two counties, or
+    things the list numbers with nothing entered beside them. Lanes 1 to 8 with nobody in lane 4 were 7 lanes, very likely
+    correct, and "which lane is empty" none (the review of 2026-12-28). One of 1,002 open workbooks holds such lines."""
+    at = {line.row: line for line in tab.lines if line.cells}
+    out = []
+    for table in tab.tables:
+        named = {column.col: column for column in table.columns if column.col >= 0}
+        held = [next(((at[row], named[c], cell) for c, cell in sorted(at[row].cells.items()) if c in named and cell.kind == V_NUMBER), None) for row in table.spacers if row in at]
+        if any(held):
+            out.append((table, [one for one in held if one is not None]))
+    return out
+
+
 def _summed_there(summed: Mapping[tuple[int, int], tuple[int, int]], stood: Mapping[tuple[int, int], tuple[int, int]]) -> dict[tuple[int, int], tuple[int, int]]:
     """``summed`` of a tab (compile_tab) on the sheet its wrapped list is laid out on (``stood``: each cell there -> its
     place on the tab): the same cells, each with the rows its own block's lines stand on there."""
@@ -3390,16 +3434,16 @@ def _summed_there(summed: Mapping[tuple[int, int], tuple[int, int]], stood: Mapp
 def compile_tab(tab: TabPayload, typed: Mapping[str, str] | None = None, groups: Mapping[int, Mapping[str, float]] | None = None,
                 roles: dict[int, dict[int, tuple[str, tuple[str, ...]]]] | None = None, lists: Mapping[int, str] | None = None,
                 suffixes: Mapping[int, Mapping[str, int]] | None = None, times: Mapping[int, TimesRead] | None = None, kept: Collection[tuple[int, int]] = (),
-                headings: Collection[tuple[int, int]] = (), summed: Mapping[tuple[int, int], tuple[int, int]] | None = None) -> TabModel:
+                headings: Collection[tuple[int, int]] = (), summed: Mapping[tuple[int, int], tuple[int, int]] | None = None, grid: Grid | None = None,
+                totals: Mapping[int, Sequence[int]] | None = None) -> TabModel:
     """One tab's model. typed: text cells read as days or months when the workbook was loaded (grid.read_cell). groups:
     {sheet column: {value: probability}} of the tab's key columns whose reading at the workbook's loading says they
     stand for several of the column's other values (_key_totals' stated), each with the reading's probability. lists:
-    {sheet column: mark} of the columns that reading says list several things to a cell (_read_lists), or write whole
-    numbers with a mark between them that are several, one thing or one number (lists.NUMBERS). suffixes: {sheet
-    column: {letters: power of ten}} of the columns whose numbers have letters after them that it reads as a magnitude,
+    {sheet column: mark} of the columns that reading says list several things to a cell (_read_lists). suffixes: {sheet
+    column: {letters: power of ten}} of the columns whose numbers have letters beside them that it reads as a magnitude,
     or as a unit at 0 (_read_lettered). times: {sheet column: what it read of the times the column writes} (_read_times,
     add_lengths). kept: (row, column) of cells whose lines it reads as lines of the list, whatever their figures add
-    up to (tied.py), or though they hold a name alone (last_labels): none is a total by its figures alone (S_OF_THE_LIST). headings: the places of the lone labels it
+    up to (tied.py), though they hold a name alone (last_labels), or nothing but marks beside their number (blank_lines): none is a total by its figures alone (S_OF_THE_LIST). headings: the places of the lone labels it
     reads as headings of the lines under them (lone_labels). summed: {(row, column) of a cell whose line it reads as standing
     for the lines beside it together: the first and the last row of those} (tied.py).
 
@@ -3408,12 +3452,17 @@ def compile_tab(tab: TabPayload, typed: Mapping[str, str] | None = None, groups:
     with the roles read here; filled, they are taken as read and the lines are not read again, as those of a sheet the
     engine laid out itself are (arranged.py known_roles). Reading the lines is most
     of a compile and reads no group, so a tab compiled again for its groups alone costs its tables, not a second compile
-    (2026-12-17: EPA's 324,392 cells compiled in 12.6 s, and again with a stated line in 25.4)."""
+    (2026-12-17: EPA's 324,392 cells compiled in 12.6 s, and again with a stated line in 25.4).
+
+    grid: the tab's cells, where the caller has read them (compile_workbook).
+
+    totals: {a sheet column that is a total of others: their sheet columns}, of a sheet the engine laid out with a table's
+    lines across, whose totals are the lines the table sets apart (arranged.py Layout.totals)."""
     if tab.sheet_type == SHEET_CHART:
         return TabModel(tab.name, tab.sheet_type, tab.hidden, [], [], [])
-    grid = Grid(tab, typed, kept, summed, lists)
+    grid = Grid(tab, typed, kept, summed=summed) if grid is None else grid
     columns = lists_beside(grid.without_letters())
-    apart = [Grid(alone(tab, first, last), typed, kept, summed, lists) for first, last in columns] if len(columns) > 1 else [grid]
+    apart = [Grid(alone(tab, first, last), typed, kept, grid.told, summed) for first, last in columns] if len(columns) > 1 else [grid]
     if roles and len(roles) == len(apart):
         read = [{r: role for r, role in roles[at].items() if r in part.rows} for at, part in enumerate(apart)]     # the regions below set lines' roles in place: the kept reading stays as read
     else:
@@ -3437,8 +3486,14 @@ def compile_tab(tab: TabPayload, typed: Mapping[str, str] | None = None, groups:
         listed = next(filter(None, (_one_list(part, cut[at:], held) for at in range(len(cut)))), None) if len(apart) == 1 else None
         if listed is not None:      # its lines are read afresh: one line of the sheet holds a line of each block
             laid, stood = laid_out(tab, listed)
-            return at_home(compile_tab(laid, typed, groups, lists=lists, suffixes=suffixes, times=times, kept={at for at, home in stood.items() if home in kept},
-                                       headings={at for at, home in stood.items() if home in headings}, summed=_summed_there(summed or {}, stood)), stood)
+            stays = {to for (_line, to), (_row, c) in stood.items() if to == c}      # the first block's columns, which the later ones go under
+            own, adds = {at for at, home in stood.items() if home in kept}, _summed_there(summed or {}, stood)
+            joined = Grid(laid, typed, own, {c: mark for c, mark in grid.told.items() if c in stays}, adds)
+            still = {to for (_line, to), (_row, c) in stood.items() if c in grid.open}      # of a column the workbook's cells settled (grid.read_alike) nothing is open here
+            for c in joined.open.keys() - still:
+                del joined.open[c]
+            return at_home(compile_tab(laid, typed, groups, lists=lists, suffixes=suffixes, times=times, kept=own,
+                                       headings={at for at, home in stood.items() if home in headings}, summed=adds, grid=joined), stood)
         tab_titles = regions[0].titles if regions else []
         around = [r for r in part.filled if held[r][0] in (TITLE, NOTE)]
         said.extend(said_around((held[r][0], [cell for _column, cell in sorted(part.rows[r].items())]) for r in around))
@@ -3446,7 +3501,7 @@ def compile_tab(tab: TabPayload, typed: Mapping[str, str] | None = None, groups:
             blocks, stood = _in_one_column(part, region, blocks, held)
             moved.update(stood)
             for number, block in enumerate(blocks, 1 if sum(not b.apart for b in blocks) > 1 else 0):
-                table = _table_of(part, tab.name, len(tables), number, region, block, held, tab_titles, groups, lists, suffixes, said, times)
+                table = _table_of(part, tab.name, len(tables), number, region, block, held, tab_titles, groups, lists, suffixes, said, times, totals)
                 if table is not None:
                     tables.append(table)
         own = tables[before:]
@@ -3491,5 +3546,6 @@ def compile_tab(tab: TabPayload, typed: Mapping[str, str] | None = None, groups:
         for cell, r in part.moved:
             cell.row = r
     said = [replace(one, of=tuple(dict.fromkeys(name for table in tables for name in table.signed.get(one.text, ())))) if one.sign else one for one in said]
-    model = TabModel(tab.name, tab.sheet_type, tab.hidden, lines, tables, notes, tuple(sorted(tab.hidden_columns)), tab.style_read, tuple(said))
+    model = TabModel(tab.name, tab.sheet_type, tab.hidden, lines, tables, notes, tuple(sorted(tab.hidden_columns)), tab.style_read, tuple(said),
+                     marks=grid.told, open=grid.open)
     return at_home(model, moved) if moved else model

@@ -25,11 +25,11 @@ pretend that unrelated branches form one linear pipeline.
 | # | op | sheet name (UI label) | appears when | must show |
 |---|----|----|----|----|
 | 1 | (upload) | the user's sheet names | always | the uploaded rows, untouched (green: the AI never writes here) |
-| 1a | `arrange` | `rearranged` | the program reads an uploaded table the engine laid out another way (its columns as lines, its headings beside their lines, each change from one year to the next, each item a cell lists a line of its own, each cell under headings of one kind a line: `engine/sheet/arranged.py`) | that table whole: every line and column, each cell the upload's, a computed change beside the two figures it is the difference of; the step label says what was done ("each column of Table 20 a line") |
-| 2 | `join` | `combined` | **two or more uploaded sheets are actually joined**, or one to itself by a key into its own lines ("Reports to"), or the items of a list column are counted apart | the joined row set with the columns of every participating sheet, a sheet reached twice headed by the key each side is reached through; of a list, each item its cells write on a line of its own beside the line it is of ("item of Languages"), the step's label "each item of Languages a line" |
+| 1a | `arrange` | `rearranged` | the program reads an uploaded table the engine laid out another way (its columns as lines, its headings beside their lines, each change from one step to the next, be they years, days, quarters, seasons or the grades of a ladder, each item a cell lists a line of its own, each cell under headings of one kind a line: `engine/sheet/arranged.py`) | that table whole: every line and column, each cell the upload's, a computed change beside the two figures it is the difference of; the step label says what was done ("each column of Table 20 a line") |
+| 2 | `join` | `combined` | **two or more uploaded sheets are actually joined**, or one to itself by a key into its own lines ("Reports to"), or sheets of one layout are read as one, or the items of a list column are counted apart | the joined row set with the columns of every participating sheet, a sheet reached twice headed by the key each side is reached through; of sheets alike, every line of each, one sheet under another, the tab it came from before its cells ("join Aston + Bexley"); of a list, each item its cells write on a line of its own beside the line it is of ("item of Languages"), the step's label "each item of Languages a line" |
 | 3 | `world_join` | `knowledgebase_lookup` (renders as "enriched") | a knowledgebase reference table is joined | the base rows **plus every reference column any later step uses** (e.g. `country`), badged with the reference source |
 | 4 | `filter` / `world_filter` / `time_filter` / `having` | `filtered` | rows are dropped | the kept rows; the step label names the human-readable condition |
-| 5 | `convert` | `calculated` | per-row arithmetic (e.g. currency), or a column the engine reads out of the upload's own cells (the 60 of "45 kW (60 hp)", a person's first and last name as one, what a footnote says of a cell: `engine/sheet/model.py` `Column.of`), which stands before any lookup; or lines are grouped by ranges the question states ("under 18, 18-30 or over 30") | each input value beside the exact factor used (rate + its publication date) and the derived column, so the Result is visibly that column aggregated; a column read out of cells beside those cells, badged as read from them, never as looked up; the range each line's number is in beside that number ("range of Age", blank where it is in none), the ranges in the step's label |
+| 5 | `convert` | `calculated` | per-row arithmetic (e.g. currency), or a column the engine reads out of the upload's own cells (the 60 of "45 kW (60 hp)", a person's first and last name as one, what a footnote says of a cell: `engine/sheet/model.py` `Column.of`), which stands before any lookup; or lines are grouped by what no column lists: ranges the question states ("under 18, 18-30 or over 30"), a quarter, half year, week or decade of a date | each input value beside the exact factor used (rate + its publication date) and the derived column, so the Result is visibly that column aggregated; a column read out of cells beside those cells, badged as read from them, never as looked up; the range each line's number is in beside that number ("range of Age", blank where it is in none), the ranges in the step's label |
 | 6 | `select` / `group_agg` / `topn` / `sort` / `yoy` / `running` / `divide` / `share` / `run` | `selected columns` / `total` / `top_results` / `run` / … | the final shaping | the aggregate the Result overlays, or the kept columns of each row; a top 1 keeps every row tied with the first; a run counts the most rows in a row its condition keeps |
 | 7 | `cross` | `candidate_pairs` | two independently bounded result sets form every candidate combination | both input rows flattened into one row; each input keeps a cutoff the question states, and their product is at most 10,000 |
 | 8 | `anti_join` | `not_yet_purchased` / … | candidates already present in an evidence branch must be removed | left rows with no SQL-equal key pair in the right branch, implemented as `NOT EXISTS` / `anti_join` |
@@ -61,7 +61,7 @@ strip remains a flat topological list because it is a workbook navigator, not a 
    (the knowledgebase table the lookup used). The reference-lookup sheet exists precisely so a
    later `WHERE "city"."country" = …` filters a column the user has already seen.
 3. **No no-op sheets.** A step that neither adds a visible column nor changes the row set is not
-   shown. Concretely: `combined` requires ≥2 uploaded sheets in a real join, or a key of one into its own lines — a world lookup is
+   shown. Concretely: `combined` requires ≥2 uploaded sheets in a real join or read as one, or a key of one into its own lines — a world lookup is
    NOT a combine; a single-sheet trail starts at the reference lookup (or at `filtered` when no
    reference is needed). `rearranged` is shown only where the program reads the table laid out so, for
    its columns stand on no sheet before it; a reading of the sheet as it lies has none.
@@ -125,6 +125,10 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   displays its actual Python/SQL execution badge. Chrome gate only.
 - SR3. No `combined` tab when only one sheet was uploaded and no key of it reaches its own lines. `tests/test_geo.py`
   (live: "fx+world single sheet"); `tests/test_connected.py` `test_a_key_into_its_own_tab_heads_its_lines_by_the_key`.
+  An answer over several sheets of one layout starts with one `combined` sheet that holds every line of each, and no
+  later sheet reads a tab past it: "the total of Amount on Aston and Bexley together" showed one sheet, 125, said to be
+  made from Aston, whose own amounts total 80, until 2026-12-25.
+  `test_an_answer_over_sheets_alike_starts_with_the_sheet_that_combines_them`.
 - SR4. Every column used by an emitted filter/join/projection is visible on an earlier sheet or in the Reference tab.
   `sheet_contract` (a filter's label reads only columns shown earlier).
 - SR5. Step labels are human-readable (no bare QIDs). Chrome gate only.
@@ -198,13 +202,15 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   badged the upload's until 2026-12-25: `tests/test_connected.py`
   `test_the_top_groups_figure_stands_before_it_on_the_result_alone`); a
   key a grouping computes from a date column is headed by what it computes in words ("month of order_date", "year
-  of Date", "calendar month of Date", "day of the week of Date": `engine/deterministic/service.py` `DATE_KEYS`; "week of
-  Date", its groups "2026-08-03 to 2026-08-09", "quarter of Date" "2026-Q3", "half year of Date" "2026-H2", "decade of
-  Date" "2020s": `engine/tables.py` `StoreNames.column`; it
+  of Date", "calendar month of Date", "day of the week of Date": `engine/deterministic/service.py` `DATE_KEYS`; "week
+  (from Monday) of Date", its groups by their Mondays, "2026-08-03", "quarter of Date" "2026-Q3", "half-year of Date"
+  "2026-H2", "decade of Date" "2020-2029", "range of Age" by the ranges the question states:
+  `engine/program/output.py` `grouped_name`; it
   showed `key_0`, then the plan's `year_month(order_date)`) and each total and the groups' order are recomputed from
   the days the sheet below holds; a day of the week is its name on every sheet (Monday, never 1:
   `ExecutionResult.displayed`, `engine/sql_ast.py` `weekday_name`), and its sheets are ordered as a week reads,
-  Monday first; a
+  Monday first, and so is a month of any year (August, never 8, as the column writes its months where it names them:
+  `engine/tables.py` `StoreNames.value`), in the year's order; a
   decomposed answer's columns are its output sheet's. A count of groups is headed by the key it counts
   ("COUNT(DISTINCT Currency)", `engine/program/lowering.py` `_groups_counted`), apart from each group's own "number
   of lines" beside it: counted as lines, the Result's name for the one ("rank", "number of different Currency")
@@ -234,7 +240,20 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   hour's total where the sheet below shows its cells' times, and counts the check not made where it shows only their
   days, as a sheet prints a date.
   A rounded figure says its place on its sheet, "round([SUM(Score)], -1)" over 30 where the total is 28 (the census of the
-  program forms). Two figures from two tables are each headed by the table they are of where they would read alike.
+  program forms). Two figures from two tables are each headed by the table they are of where they would read alike
+  ("members: number of lines" beside "bookings: number of lines": `tests/test_connected.py`
+  `test_figures_of_two_tabs_named_alike_are_headed_by_their_tabs`).
+  A list told in a size the question names ("total likes in thousands for each channel") heads each figure by it ("total
+  Likes (in thousands)"), its rows and their order those of the plain list and every other cell as it was: a rate beside
+  the total it is made of stays the rate of the two totals. The sheet that works it out says so ("each Score / 1000 once"), no
+  label holds a plan's own name for a branch ("anchor 1"), and a column computed only to order the lines by is not shown
+  beside the one it orders: `test_every_figure_told_in_a_size_is_the_plain_one_over_it` (each ranking, breakdown and
+  figure of the census) and `test_the_sheets_of_a_figure_in_a_size_say_what_they_hold`.
+  The average of a line's cells in several columns is one formula over them, "average(Maths, Physics, Art)", the cells
+  beside it and a blank none of them; the contract recomputes it by those words:
+  `test_a_lines_average_is_recomputed_from_the_sheet_that_shows_it`.
+  A date cell that writes a time of day shows it on every sheet of lines, and an order that ranks by such moments says so
+  in its record (`timed`): of three trips on one day the first is the first by the clock (`_ordered`).
 - SR18. No tab is named by the store: a sheet's tab is its stage's name, or for a step the client names by its label
   that label, so a second sheet of one step in one analysis is numbered ("rearranged", "rearranged 2"), never named by a
   table's id ("t0 calculated" showed on orders-tiers from 94eb71a6 until the Chrome gate on U1a, 2026-12-16). The numbers follow the tabs: where
@@ -307,7 +326,7 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   `year_month(Day)`, `_t0_peers_`, "value_1 = 'cy'", "1 top results", a count of words headed "Notes", SUM(Bonus)
   badged SUM(Score)), and 4 more of 104 once widened to every form of the language (a run headed "value", a median and
   a deviation the contract could not recompute, a total line's ordering recorded as line order).
-  `tests/test_connected.py` `test_every_program_form_reads_in_the_requests_words` (405 forms, each as run and as served; it
+  `tests/test_connected.py` `test_every_program_form_reads_in_the_requests_words` (804 forms, each as run and as served; it
   fails when a form of `engine/program/language.py`, or a kind of one, has no case, and refuses a trail damaged each way) and
   `test_a_percentile_and_a_correlation_are_headed_by_the_answers_words_once_served`, `web/tests/workbook_reference.test.js`.
 - SR22. A table the engine laid out another way before it computed is a sheet of the trail, the first of the sheets that
@@ -333,7 +352,12 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   brackets after an item stands beside it ("Scorers: number in brackets"), and 1 beside an item with none where the
   numbers written start at 2, as a tally leaves the single one unwritten: with such a 1 among them the column is badged
   computed (operation `tally`), and else the upload's. By period and by change a column that says something of whose the
-  figures are ("Domicile State" of an insurer) stands beside its name, the latest of it where a few changed theirs. A
+  figures are ("Domicile State" of an insurer) stands beside its name, the latest of it where a few changed theirs. The
+  steps of a sheet by change are its days, months and years, or quarters, seasons, weeks, month names, matchdays and grades
+  written as text or as numbers, in a column or over the figures, a larger step beside the smaller; they run in the order
+  of time whichever way the upload lists them, for a sheet that lists its latest line first had each rise as a fall
+  (2026-12-27). Each cell of a step is the upload's, and the contract holds each change to that step and the one before
+  it: `test_a_sheet_of_the_changes_between_named_steps_is_held_to_its_upload`. A
   change is badged computed (operation `change`), and stands
   beside the figure it is of and the one before it. Every later sheet reads this one, never the upload past it, and the
   Result heads its columns with this sheet's badges, not with another upload's of the same name (`engine/provenance.py`
@@ -352,7 +376,7 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   `test_a_number_with_letters_after_it_stands_in_full_on_a_rearranged_sheet`,
   `test_a_heading_named_by_a_figure_is_no_line_left_out`,
   `test_a_name_that_changed_over_the_periods_shows_the_latest_of_it`,
-  `test_every_program_form_reads_a_rearranged_sheet` (343 forms),
+  `test_every_program_form_reads_a_rearranged_sheet` (569 forms),
   `test_a_reading_of_the_sheet_as_it_lies_shows_no_rearranged_sheet`,
   `test_each_table_laid_out_anew_stands_on_a_sheet_of_its_own`,
   `test_a_compound_questions_part_keeps_its_rearranged_sheet`,

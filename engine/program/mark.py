@@ -4,8 +4,8 @@ The facts are the Decisions API's probabilities the path already holds when it c
 (how firmly it read the measure, the filter, the value, the form ...: the likeliest option's probability and none's),
 and the choice call's (its likeliest reading, the next one, none, how spread it is, the chosen answer's mass, summed
 over the readings returning it, and the next answer's); and how the answer stands beside the other lists the choice was
-asked on (LIST_FACTS). The mass alone ranks the stock list's right answers above its wrong ones with an AUC of 0.828 on
-2,582 answers of the dev and find sets; the formula, out of fold by workbook, 0.855 (2026-12-28). No other model is
+asked on (LIST_FACTS). The mass alone ranks the stock list's right answers above its wrong ones with an AUC of 0.824 on
+2,582 answers of the dev and find sets; the formula, out of fold by workbook, 0.854 (2026-12-28). No other model is
 asked about the answer, and nothing waits for one (owner, 2026-11-27).
 
 The formula and its three cuts live in engine/data/mark.json, fitted by training/marks/fit.py on the decisions the dev

@@ -1172,6 +1172,7 @@ def test_a_cells_sql_type_is_the_sheet_compilers_reading_of_it():
     typed = kb.sql_type
     assert [typed(t) for t in ("03/04/2005", "4/2019", "2026-02-03T12:00Z", "01/02/2024 10:30")] == ["DATE", "DATE", "TIMESTAMP", "TIMESTAMP"]
     assert [typed(t) for t in ("(1,234)", "€5", "45%", "1e5", "007")] == ["INTEGER", "INTEGER", "NUMERIC", "INTEGER", "INTEGER"]
+    assert [typed(t) for t in ("1.234,56 €", "1 234,50", "1'234.50", "1.234.567", "38,40,42", "3.0.800")] == ["NUMERIC", "NUMERIC", "NUMERIC", "INTEGER", "TEXT", "TEXT"]
     assert [typed(t) for t in ("Aug 1960", "Yes", "1/2", "12 kg", "2026-01-05 (Monday)")] == ["TEXT"] * 5
     assert not kb.names_entities(["03/04/2005", "04/04/2005", "05/04/2005"])
 

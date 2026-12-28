@@ -545,21 +545,23 @@ def test_a_lines_span_between_two_of_its_date_columns_runs_until_no_date():
     none of 6 such questions right): a line's days from one of its date columns to another, a DateSpan of two columns
     until no date, the end's day number less the start's from each date's digits, as a spreadsheet subtracts two dates
     and with no engine's calendar function; a line with no day in either column has none, a time of day is dropped,
-    and the lines' spans are totalled, averaged or ranged over (SPAN_AGGREGATES). Contrast: a span to the question's
-    date keeps its until. Negative: a column with itself, a number column, and a distinct count or a median of the
-    spans are refused."""
+    and the lines' spans are totalled, averaged or ranged over, or give a median or a standard deviation
+    (SPAN_AGGREGATES). Contrast: a span to the question's date keeps its until. Negative: a column with itself, a
+    number column, and a distinct count of the spans are refused."""
     import sqlite3
+    from engine.prepared import register_functions
     from engine.sql_ast import DateSpan
 
     day, shipped = ColumnRef("orders", "day", SQLType.DATE), ColumnRef("orders", "shipped", SQLType.DATE)
     amount = ColumnRef("orders", "amount", SQLType.INTEGER)
     connection = sqlite3.connect(":memory:")
+    register_functions(connection)
     connection.execute("CREATE TABLE orders (day TEXT, shipped TEXT, amount INTEGER)")
     # 2 days (the leap day inside), none (no shipping day), 0, none (no order day), -5 (shipped before, the time dropped)
     connection.executemany("INSERT INTO orders VALUES (?, ?, 1)", [("2024-02-28", "2024-03-01"), ("2025-12-27", None), ("2024-03-01", "2024-03-01"), (None, "2024-01-01"),
                                                                     ("2024-03-10 23:59", "2024-03-05")])
     span = DateSpan(day, shipped, "day", None)
-    for function, expected in (("AVG", -1.0), ("SUM", -3.0), ("MIN", -5.0), ("MAX", 2.0)):
+    for function, expected in (("AVG", -1.0), ("SUM", -3.0), ("MIN", -5.0), ("MAX", 2.0), ("MEDIAN", 0.0)):
         query = SelectQuery((SelectItem(Aggregate(function, span), "value"),), "orders")
         validate_query(query)
         sql = render_query(query)
@@ -574,12 +576,54 @@ def test_a_lines_span_between_two_of_its_date_columns_runs_until_no_date():
     validate_query(running)
     assert connection.execute(render_query(running)).fetchall() == [(2,)], "the 2 days and the running 2025-12-27"
     for bad in (SelectQuery((SelectItem(DateSpan(day, day, "day", None), "value"),), "orders"), SelectQuery((SelectItem(DateSpan(day, amount, "day", None), "value"),), "orders"),
-                SelectQuery((SelectItem(Aggregate("COUNT", span, distinct=True), "value"),), "orders"), SelectQuery((SelectItem(Aggregate("MEDIAN", span), "value"),), "orders")):
+                SelectQuery((SelectItem(Aggregate("COUNT", span, distinct=True), "value"),), "orders")):
         try:
             validate_query(bad)
         except ASTValidationError:
             continue
-        raise AssertionError("a span of a column with itself, of a number, or a distinct count or a median of spans validated")
+        raise AssertionError("a span of a column with itself, of a number, or a distinct count of spans validated")
+
+
+def test_a_lines_time_between_two_moments_is_read_to_the_second():
+    """"How many trips took more than an hour" over a sheet that writes when each began and ended was answered with every
+    trip (100,000, where 148 took longer), and the average trip in minutes with 2.05, for 13.37 (the natural questions
+    over DataBench's training tables, 2026-12-24): the days alone are 0 for every trip of an evening. A span between two
+    of a line's columns may be read to the second (DateSpan.timed) and told in seconds, minutes or hours, from the ISO
+    digits of a day and a time of day, a day alone its start. By hand: 30 minutes 30 seconds over midnight, 90 minutes,
+    a day and an hour, and from a day's start to 6:00. Contrast: the same columns by the days alone, in hours too, and a
+    unit of days. Negative: a span to a stated date is of whole days, neither timed nor told in a part of one."""
+    import sqlite3
+    from engine.prepared import register_functions
+    from engine.sql_ast import DateSpan
+
+    began, ended = ColumnRef("trips", "began", SQLType.DATE), ColumnRef("trips", "ended", SQLType.DATE)
+    connection = sqlite3.connect(":memory:")
+    register_functions(connection)
+    connection.execute("CREATE TABLE trips (began TEXT, ended TEXT)")
+    connection.executemany("INSERT INTO trips VALUES (?, ?)", [("2024-01-05 23:50:00", "2024-01-06 00:20:30"), ("2024-01-05 08:00:00", "2024-01-05 09:30:00"),
+                                                             ("2024-02-28 10:00:00", "2024-02-29 11:00:00"), ("2024-01-07", "2024-01-07 06:00:00"), ("2024-01-07 10:00:00", None)])
+
+    def told(span, function="SUM"):
+        query = SelectQuery((SelectItem(Aggregate(function, span), "value"),), "trips")
+        validate_query(query)
+        return connection.execute(render_query(query)).fetchall()[0][0]
+
+    timed = {unit: DateSpan(began, ended, unit, None, timed=True) for unit in ("second", "minute", "hour", "day")}
+    seconds = 1830 + 5400 + 90000 + 21600
+    assert [told(timed[unit]) for unit in ("second", "minute", "hour", "day")] == [seconds, seconds / 60, seconds / 3600, seconds / 86400]
+    assert told(timed["minute"], "MIN") == 30.5 and told(timed["hour"], "MAX") == 25.0 and told(timed["minute"], "MEDIAN") == (90 + 360) / 2
+    longer = SelectQuery((SelectItem(Aggregate("COUNT", Star())),), "trips", where=Comparison(timed["hour"], ">", Literal(1.0, SQLType.REAL)))
+    validate_query(longer)
+    assert connection.execute(render_query(longer)).fetchall() == [(3,)], "the 90 minutes, the 25 hours and the 6"
+    # contrast: by the days alone, as DateSpan reads them without a time of day: 1, 0, 1 and 0 days
+    assert told(DateSpan(began, ended, "day", None)) == 2.0 and told(DateSpan(began, ended, "hour", None)) == 48.0
+    assert "SUBSTR(CAST" in render_query(longer) and "SUBSTR" in render_query(longer) and "julianday" not in render_query(longer).lower()
+    for bad in (DateSpan(began, ended, "hour", "2024-02-01"), DateSpan(began, ended, "day", "2024-02-01", timed=True), DateSpan(began, None, "minute", "2024-02-01")):
+        try:
+            validate_query(SelectQuery((SelectItem(Aggregate("COUNT", Star())),), "trips", where=Comparison(bad, ">", Literal(1.0, SQLType.REAL))))
+        except ASTValidationError:
+            continue
+        raise AssertionError(f"a span to a stated date read to the second, or in a part of a day, validated: {bad}")
 
 
 def test_a_date_columns_day_of_the_month_is_read_from_its_digits():
@@ -2932,10 +2976,12 @@ def test_an_uploaded_sheets_grid_keeps_its_structure():
 
 def test_an_uploaded_sheets_numbers_stay_as_written_where_a_dot_parts_their_thousands():
     """The upload's reader gives a plain number as one and leaves other text to the sheet compiler, so "1.200" reached it
-    as 1.2 and nothing was left to read as 1,200 (a made-up price list, 2026-12-25). Of a sheet that writes its numbers
-    with a comma before the decimals, each cell whose thousands a dot may set apart stays as written, in the CSV of an
-    upload and in rows a host sends, and the compiler reads the sheet as it reads one it is given whole. Contrastive: a
-    sheet that writes "1.38" gives "1.200" as 1.2. Negative: pairs ("1,2", "3,4") say nothing of its dots."""
+    as 1.2 and nothing was left to read as 1,200 (a made-up price list, 2026-12-25). Each cell whose thousands a dot may
+    set apart stays as written, in the CSV of an upload and in rows a host sends, and the compiler reads the sheet as it
+    reads one it is given whole: at 1,200 where the sheet writes a comma before its decimals ("4,05"). Contrastive: at 1.2
+    where it writes "1.38" or "1,234.5". Negative: cells that may as well be two numbers each ("1,2", "3,4"; "2,50", "0,75")
+    say nothing of its dots, which the loading then asks of (closed.column_records), those cells beside them."""
+    from engine.program.closed import column_records
     from engine.sheet import compile_workbook, workbook_from_json
     from engine.tables import sheet_cell, table_grid
 
@@ -2946,15 +2992,18 @@ def test_an_uploaded_sheets_numbers_stay_as_written_where_a_dot_parts_their_thou
         csv = "\n".join([",".join(header), *(f'{name},{count},"{price}"' for name, count, price in rows(*prices))])
         uploaded, built = table_grid("Lager", csv), table_grid("Lager", header=header, rows=rows(*prices))
         assert uploaded["rows"] == built["rows"], (uploaded, built)
-        lines = compile_workbook(workbook_from_json({"name": "", "tabs": [uploaded]})).tabs[0].tables[0].lines
-        return [row[1] for row in uploaded["rows"][1:]], [line.cells[1].value for line in lines], [line.cells[2].value for line in lines]
-    assert given("2,50", "8,75", "6,20", "12,40") == (["1.200", 900, "2.000", 5], [1200, 900, 2000, 5], [2.5, 8.75, 6.2, 12.4]), given("2,50", "8,75", "6,20", "12,40")
-    for prices in (("1.38", "8.75", "6.20", "12.40"), ("1,2", "3,4", "5,6", "7,8")):
-        assert given(*prices)[:2] == ([1.2, 900, 2, 5], [1.2, 900, 2, 5]), (prices, given(*prices))
+        model = compile_workbook(workbook_from_json({"name": "", "tabs": [uploaded]}))
+        lines = model.tabs[0].tables[0].lines
+        asked = [question["header"] for record in column_records(model) for question in record.state["columns"].values()]
+        return [row[1] for row in uploaded["rows"][1:]], [line.cells[1].value for line in lines], [line.cells[2].value for line in lines], asked
+    assert given("2,50", "4,05", "6,20", "12,40") == (["1.200", 900, "2.000", 5], [1200, 900, 2000, 5], [2.5, 4.05, 6.2, 12.4], []), given("2,50", "4,05", "6,20", "12,40")
+    assert given("2,50", "0,75", "6,20", "12,40") == (["1.200", 900, "2.000", 5], [1.2, 900, 2, 5], [2.5, 0.75, 6.2, 12.4], ["Menge", "Preis"]), given("2,50", "0,75", "6,20", "12,40")
+    for prices, asked in ((("1.38", "8.75", "6.20", "12.40"), ["Menge"]), (("1,2", "3,4", "5,6", "7,8"), ["Menge", "Preis"])):
+        assert (*given(*prices)[:2], given(*prices)[3]) == (["1.200", 900, "2.000", 5], [1.2, 900, 2, 5], asked), (prices, given(*prices))
     cities = table_grid("Städte", "Stadt,Einwohner\nKöln,1.084.831\nEssen,582.415\nBonn,331.885\nBerlin,3.677.472\nHamburg,1.892.122")
     assert [row[1] for row in cities["rows"][1:]] == ["1.084.831", "582.415", "331.885", "3.677.472", "1.892.122"], cities["rows"]
-    for text, dotted, cell in (("1.200", False, 1.2), ("1.200", True, "1.200"), ("1.38", True, 1.38), ("2,50", False, "2,50")):
-        assert sheet_cell(text, dotted) == cell, (text, dotted, sheet_cell(text, dotted))
+    for text, cell in (("1.200", "1.200"), ("0.200", 0.2), ("1.38", 1.38), ("2,50", "2,50")):
+        assert sheet_cell(text) == cell, (text, sheet_cell(text))
 
 
 def test_an_uploaded_sheets_codes_keep_the_digits_they_are_written_with():
@@ -3164,6 +3213,7 @@ TESTS = [
     test_a_duration_is_how_long_rows_lasted_not_a_quantity_and_an_interval,
     test_a_span_between_two_scalar_days_reads_each_day_once,
     test_a_lines_span_between_two_of_its_date_columns_runs_until_no_date,
+    test_a_lines_time_between_two_moments_is_read_to_the_second,
     test_a_date_columns_day_of_the_month_is_read_from_its_digits,
     test_a_distinct_count_reads_a_date_columns_years,
     test_a_percentile_and_a_correlation_take_a_typed_second_argument,

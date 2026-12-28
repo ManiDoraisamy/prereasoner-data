@@ -396,11 +396,11 @@ def kind_of(selection) -> str:
 
 def decisions_hash(rows: list[dict]) -> str:
     """What the mark formula is fitted on of a set's records, as one hash: each question's decisions (decided_rows) by
-    their list, their pick's grade, how the pick stands beside the earlier lists and the facts the mark read (to nine
+    their list, their pick's grade, how the pick stands beside the other lists' and the facts the mark read (to nine
     decimals: a platform's last digit is none of it). None of it depends on the formula that marked the records, so a
     formula fitted on a replay's records names, by this hash, the references that replay keeps
     (training/marks/fit.py's ``fitted_on``; ``added_unfitted``)."""
-    held = sorted((row["id"], [[decision["list"], decision["right"], decision["alike"], decision["differs"], decision["fresh"], decision["another"], decision["apart"], decision["as_asked"],
+    held = sorted((row["id"], [[decision["list"], decision["right"], decision["alike"], decision["differs"], decision["unstated"], decision["over"],
                                 None if decision["facts"] is None else {name: round(value, 9) for name, value in sorted(decision["facts"].items())}]
                                for decision in row.get("decided") or ()])
                   for row in rows if row and not unmeasured(row))
@@ -476,8 +476,8 @@ def served_answer(selection, at: int) -> tuple[tuple, str]:
 def decided_rows(item, selection) -> list[dict]:
     """Each list the choice was asked on (engine/program/answer.py Decided), the stock list first, as a record keeps
     it: the list's name, its decision's kind, mark and mass, its pick's grade (None where it picked nothing), that
-    program's form and structure (engine/program/language.py form_of, shape_of), how the pick stands beside the lists
-    before it (differs, fresh, another: what answer.serving reads), whether another answer reads word for word like
+    program's form and structure (engine/program/language.py form_of, shape_of), how the pick stands beside the other
+    lists' (differs, unstated, over: answer.Decided), whether another answer reads word for word like
     it (alike), and the facts the mark read of it, each by its name. ``list`` on the record names the one of them that
     served. The mark is fitted on these rows (training/marks/fit.py): what serving read, rebuilt nowhere."""
     out = []
@@ -488,7 +488,7 @@ def decided_rows(item, selection) -> list[dict]:
                     "right": graded(item, selection.decided_answer(at)) if program is not None else None,
                     "form": form_of(program) if program is not None else None,
                     "shape": list(shape_of(program)) if program is not None else None,
-                    "differs": held.differs, "fresh": held.fresh, "another": held.another, "apart": held.apart, "as_asked": list(held.as_asked), "alike": choice.alike is not None,
+                    "differs": held.differs, "unstated": held.unstated, "over": list(held.over), "alike": choice.alike is not None,
                     "facts": dict(choice.facts) if choice.facts is not None else None})
     return out
 

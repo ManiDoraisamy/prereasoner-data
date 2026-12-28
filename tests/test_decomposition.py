@@ -505,6 +505,9 @@ def test_a_leaf_keeps_only_a_cutoff_the_question_states():
     assert unstated_cutoff_rejection("top_products", ranked, 3) is None
     assert unstated_cutoff_rejection("top_customers", ranked, 2) is None
     assert unstated_cutoff_rejection("top_customers", ranked, 5) is not None
+    # So does one written against letters of a script that sets no space, and each number a writing can mean.
+    assert unstated_cutoff_rejection("stores", "売上の上位3店舗と、その店舗の平均単価", 3) is None and unstated_cutoff_rejection("stores", "売上の上位3店舗と、その店舗の平均単価", 5) is not None
+    assert unstated_cutoff_rejection("orders", "les 1 500 premières commandes et leur total", 1500) is None
     # One row is a singular superlative's reading; an unlimited leaf has no cutoff at all.
     assert unstated_cutoff_rejection(
         "best", "customers who never bought the best-selling product", 1) is None

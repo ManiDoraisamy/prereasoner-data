@@ -173,7 +173,7 @@ def _record(key: str, level: str, decisions: list[dict], pick_right: bool = True
 
 def _decision(listing: str, mass: float, right: bool, **stands) -> dict:
     """One list's decision in a record: the facts the mark read of it (every fact at nothing but its mass)."""
-    return {"list": listing, "right": right, "alike": False, "differs": False, "fresh": False, "another": False, "apart": False, "as_asked": [], "form": "agg",
+    return {"list": listing, "right": right, "alike": False, "differs": False, "unstated": False, "over": [], "form": "agg",
             "facts": {**{name: 0.0 for name in FEATURES}, "mass": mass}, **stands}
 
 
@@ -189,36 +189,45 @@ def _references(folder: Path, records: list[dict]) -> None:
             sink.write("".join(json.dumps(row) + "\n" for row in rows))
 
 
-def test_a_refit_for_another_model_holds_the_counts_of_the_references_in_place() -> None:
-    """Records made on another Decisions model carry the marks the formula in place gave them on the wrong scale (252
-    very likely wrong among dev's answers on Decision 2, where the references in place hold 109): cuts holding the
-    records' own counts would send 252 answers to their retry at once. The fit counts each mark in the references in
-    place (--hold) and cuts the new model's out-of-fold probabilities to hold those, each answer read through the
-    engine's own serving rule."""
+def test_a_refit_holds_the_strictness_of_the_formula_in_place() -> None:
+    """A refit moves which answers carry each mark, not how many. The marks its records carry are not how many the formula
+    in place gives: it was fitted on them, and warns of fewer answers it has seen than of new ones. The merged build's
+    first refit held those (2026-12-28: 230 warned or retried of 2,582, where the formula in place was fitted to hold 296)
+    and served 157 wrong answers with no warning on the never-read questions, for 145. Nor are they where the records were
+    made on another Decisions model, whose probabilities the formula in place marks on the wrong scale (252 very likely
+    wrong among dev's answers on Decision 2, for 109). The fit holds the formula's own shares out of fold, each answer read
+    through the engine's own serving rule, whatever its records carry, and a candidate that holds others is refused."""
     from unittest.mock import patch
 
     from training.marks import fit
-    from training.marks.fit import LEVELS, cuts_holding, served, served_counts
+    from training.marks.fit import LEVELS, cuts_holding, held_counts, served
+    from training.marks.promote import gate
 
-    def records(levels: list[str]) -> list[dict]:
-        return [_record(f"q{n}", level, [_decision("stock", 0.0, True)]) for n, level in enumerate(levels)]
-
-    with tempfile.TemporaryDirectory() as folder, patch.object(fit, "workbooks", lambda: {}):
-        in_place, moved = Path(folder) / "in_place", Path(folder) / "records"
-        _references(in_place, records([LEVELS[0]] * 2 + [LEVELS[1]] + [LEVELS[2]] * 4 + [LEVELS[3]] * 3))
-        _references(moved, records([LEVELS[0]] * 6 + [LEVELS[2]] + [LEVELS[3]] * 3))
-        held, own = served_counts(in_place), served_counts(moved)
-        assert [held[at] for at in range(4)] == [2, 1, 4, 3], "a question that listed nothing has no mark to count"
-        assert own[0] == 6
-        asked = fit.questions(moved)
+    formula = {"provenance": {"marks_held": dict(zip(LEVELS, (116, 180, 1585, 701)))}}
+    assert [held_counts(formula, 2582)[at] for at in range(4)] == [116, 180, 1585, 701]
+    in_place = {"provenance": {"marks_held": dict(zip(LEVELS, (20, 10, 40, 30)))}}
+    seen = [LEVELS[1]] + [LEVELS[2]] * 5 + [LEVELS[3]] * 4                      # records the formula in place was fitted on: one warned
+    other = [LEVELS[0]] * 6 + [LEVELS[2]] + [LEVELS[3]] * 3                     # records of another model: six sent to their retry
+    for levels in (seen, other):
+        with tempfile.TemporaryDirectory() as folder, patch.object(fit, "workbooks", lambda: {}):
+            _references(Path(folder) / "records", [_record(f"q{n}", level, [_decision("stock", 0.0, True)]) for n, level in enumerate(levels)])
+            asked = fit.questions(Path(folder) / "records")
+        assert len(asked) == 10, "a question that listed nothing has no answer to mark"
         marks = {(at, 0): 0.05 + 0.1 * at for at in range(len(asked))}
-
-        def levels(counts):
-            given = served(asked, marks, cuts_holding(asked, marks, counts))
-            return [sum(answer[0] == at for answer in given) for at in range(4)]
-
-        assert levels(held) == [2, 1, 4, 3], "as many answers carry each mark as in the references in place"
-        assert levels(own) == [5, 1, 1, 3], "the records' own counts are the wrong scale's; the sixth is likelier right than wrong"
+        given = served(asked, marks, cuts_holding(asked, marks, held_counts(in_place, len(asked))))
+        assert [sum(answer[0] == at for answer in given) for at in range(4)] == [2, 1, 4, 3], "the formula's shares, whatever the records carry"
+    try:
+        held_counts({"provenance": {}}, 10)
+    except SystemExit as refused:
+        assert "marks_held" in str(refused)
+    else:
+        raise AssertionError("a formula that records no strictness was held")
+    committed = json.loads((Path(__file__).resolve().parents[1] / "engine" / "data" / "mark.json").read_text(encoding="utf-8"))
+    looser = json.loads(json.dumps(committed))
+    held = looser["provenance"]["marks_held"]
+    held["likely_correct"], held["likely_wrong"] = held["likely_correct"] + held["likely_wrong"] // 3, held["likely_wrong"] - held["likely_wrong"] // 3
+    assert gate(json.loads(json.dumps(committed)), committed) == []
+    assert any("not how many" in problem for problem in gate(looser, committed)), "a refit that warns of fewer answers is refused"
 
 
 def test_an_answer_likelier_right_than_wrong_is_warned_and_never_retried() -> None:
@@ -242,15 +251,15 @@ def test_the_fit_reads_what_serving_read_through_the_serving_rule() -> None:
     """Until 2026-12-25 the fit rebuilt each answer's features from its recorded calls and saved probabilities, which
     were not serving's on any question the group call weighs (46 of dev's on 2026-12-17) and named no list. A record
     keeps every list asked with the facts the mark read of its decision; the fit reads those, each decision a row (the
-    stock list's, a later list's of another program), and reads what is served through the engine's own rule: the late
-    list's answer where the stock choice does not decide and the late one does, on another program."""
+    stock list's, a later list's of another program), and reads what is served through the engine's own rule: the likeliest
+    of the decided answers, less those that give way to another, and none that keeps lines by a period nobody stated."""
     from types import SimpleNamespace
     from unittest.mock import patch
 
     from training.marks import fit
 
-    late = _decision("late", 3.0, False, differs=True, fresh=True, another=True)
-    same = _decision("late", 3.0, True)     # the stock pick's own program: never served as the late list's, and no row of the fit
+    late = _decision("late", 3.0, False, differs=True)
+    same = _decision("late", 3.0, True)     # the stock pick's own program: the same answer, and no row of the fit
     with tempfile.TemporaryDirectory() as folder, patch.object(fit, "workbooks", lambda: {}):
         _references(Path(folder) / "kept", [_record("a", "likely_correct", [_decision("stock", 2.0, True)]),
                                              _record("b", "likely_correct", [_decision("stock", -1.0, True), late]),
@@ -258,22 +267,23 @@ def test_the_fit_reads_what_serving_read_through_the_serving_rule() -> None:
         asked = fit.questions(Path(folder) / "kept")
         assert [len(question["decisions"]) for question in asked] == [1, 2, 2]
         assert fit.features_of(asked[1]["decisions"][1])[FEATURES.index("mass")] == 3.0 and len(fit.features_of(asked[0]["decisions"][0])) == len(FEATURES)
-        marks = {(0, 0): 0.9, (1, 0): 0.3, (1, 1): 0.95, (2, 0): 0.9, (2, 1): 0.95}
+        marks = {(0, 0): 0.9, (1, 0): 0.3, (1, 1): 0.95, (2, 0): 0.9, (2, 1): 0.85}
         cuts = SimpleNamespace(erred=0.1, flag=0.5, sure=0.99)
         given = fit.served(asked, marks, cuts)
         assert [(answer[2], answer[1]) for answer in given] == [("stock", True), ("late", False), ("stock", True)], given
         assert fit.served(asked, {**marks, (1, 1): 0.2}, cuts)[1][2] == "stock", "a late choice that does not decide and is no likelier serves nothing"
         assert fit.served(asked, {**marks, (1, 1): 0.4}, cuts)[1][2] == "late", "where no choice decides, the likelier warned answer"
-        # a decided later answer takes an earlier decided one's place at a higher mark, or where it is that one in the unit or the
-        # order the question asks for; the kinds list's beside the late one it is another answer than
-        beside = {"differs": True, "fresh": True, "another": True}
+        # a decided later answer takes an earlier decided one's place at a higher mark, an earlier one's among equals; it does
+        # at any mark where the earlier one gives way to it (the same figure in the unit asked for, what the kinds list alone
+        # reads), and never where it keeps lines by a period the question does not state
         stands = [_decision("stock", 2.0, True)]
-        for more, likelier, serves in ((beside, True, "late"), (beside, False, "stock"), ({**beside, "as_asked": ["stock"]}, False, "late")):
-            both = [{"decisions": [*stands, _decision("late", 2.0, True, **more)]}]
-            assert fit.served(both, {(0, 0): 0.9, (0, 1): 0.95 if likelier else 0.8}, cuts)[0][2] == serves, (more, likelier)
-        for more, serves in (({**beside, "apart": True}, "kinds"), (beside, "late")):
-            three = [{"decisions": [*stands, _decision("late", 2.0, True, **beside), _decision("kinds", 2.0, True, **more)]}]
-            assert fit.served(three, {(0, 0): 0.8, (0, 1): 0.9, (0, 2): 0.95}, cuts)[0][2] == serves, more
+        for more, mark, serves in (({}, 0.95, "late"), ({}, 0.9, "stock"), ({}, 0.8, "stock"), ({"over": ["stock"]}, 0.8, "late"), ({"over": ["kinds"]}, 0.8, "stock"), ({"unstated": True}, 0.95, "stock")):
+            both = [{"decisions": [*stands, _decision("late", 2.0, True, differs=True, **more)]}]
+            assert fit.served(both, {(0, 0): 0.9, (0, 1): mark}, cuts)[0][2] == serves, (more, mark)
+        # the last list's word first: the late answer that gives way to the kinds list's makes nothing give way itself
+        for of_late, of_kinds, serves in (([], [], "late"), ([], ["stock", "late"], "kinds"), (["stock"], ["late"], "stock"), (["stock"], [], "late")):
+            three = [{"decisions": [_decision("stock", 2.0, True), _decision("late", 2.0, True, differs=True, over=of_late), _decision("kinds", 2.0, True, differs=True, over=of_kinds)]}]
+            assert fit.served(three, {(0, 0): 0.9, (0, 1): 0.95, (0, 2): 0.8}, cuts)[0][2] == serves, (of_late, of_kinds)
         assert fit.tally("as served", given)["unwarned_wrong"] == 1
         _references(Path(folder) / "old", [{"id": "a", "level": "likely_correct", "pick": 0, "listed_right": [True]}])
         try:
@@ -288,8 +298,8 @@ def test_the_fit_reads_a_run_of_the_find_sets_beside_dev() -> None:
     """The engine's rules were written from dev, so a formula fitted there alone is surer than the engine is on a sheet it
     has not seen: of its answers with no warning 1 in 27 was wrong on dev and 1 in 10 on the find sets (2026-12-28). A
     run of the find sets keeps each question's decisions, and the fit reads them beside dev's, each workbook a fold of
-    its own set; the cuts hold another run's count of each mark there. Contrastive: a refused sheet has no answer to
-    count or to fit on, and a run that keeps no decision, or holds an error, is refused."""
+    its own set. Contrastive: a refused sheet has no answer to fit on, and a run that keeps no decision, or holds an
+    error, is refused."""
     from unittest.mock import patch
 
     import regress.run_public as public
@@ -305,13 +315,10 @@ def test_the_fit_reads_a_run_of_the_find_sets_beside_dev() -> None:
 
     assert not set(public.FIND) & set(public.GATE), "a set a change is judged on is never fitted on"
     with tempfile.TemporaryDirectory() as folder, patch.object(fit, "workbooks", lambda: {}), patch.object(public, "WORK", Path(folder)):
-        _references(Path(folder) / "kept", [_record("a", "likely_correct", [_decision("stock", 2.0, True)])])
         run(Path(folder), "now", "likely_correct")
-        run(Path(folder), "before", "likely_wrong")
         asked = fit.found_questions(fit.found("now"))
         assert len(asked) == 3 * len(public.FIND) and sum(question["right"] for question in asked) == 2 * len(public.FIND)
         assert {question["book"] for question in asked} == {f"{name}:book{at}" for name in public.FIND for at in (0, 1)}
-        assert [fit.served_counts(Path(folder) / "kept", held)[at] for held in ("now", "before") for at in (1, 2)] == [0, 1 + len(asked), len(asked), 1]
         run(Path(folder), "bare", "likely_correct", decided=None)
         run(Path(folder), "failed", "likely_correct", kind="error")
         for name, said in (("bare", "keeps no decisions"), ("failed", "holds errors")):
@@ -378,7 +385,7 @@ TESTS = [
     test_a_formula_fitted_on_other_features_is_refused,
     test_a_formula_fitted_on_another_models_probabilities_is_refused,
     test_the_engine_loads_the_formula_before_its_models,
-    test_a_refit_for_another_model_holds_the_counts_of_the_references_in_place,
+    test_a_refit_holds_the_strictness_of_the_formula_in_place,
     test_an_answer_likelier_right_than_wrong_is_warned_and_never_retried,
     test_the_committed_formula_is_pinned_and_passed_its_gate,
     test_a_refit_is_held_to_the_promoted_formulas_out_of_fold_marks,

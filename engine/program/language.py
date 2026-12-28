@@ -5,6 +5,7 @@ is a choice a program makes. coordinates() names what a program fills, one coord
 """
 from __future__ import annotations
 
+import json
 from collections import Counter
 from dataclasses import dataclass, fields, is_dataclass, replace
 from datetime import date, timedelta
@@ -14,15 +15,18 @@ from engine.numeric import hundredth
 from engine.program.names import (MIN, MAX, CELL_AGGREGATES, ORDER_ENDS, SUM, A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, BEFORE, BETWEEN, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, GT, LT, EVERY, EVERY_COLUMN, IS, NO, QUANTIFIERS, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_ORDER, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, FIRST, LAST, LOWEST, AGG, AGGREGATES, ANCHORS, ANYWHERE, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, LONGEST_RUN, RUN, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, HIGHEST,
                                   MINUS, NE, NUMBER_AGGREGATES, SERIES_AGGREGATES, OVER, PLUS, RANK, RANK_ENTITIES, ROW_OPS, SHOW, SLOT_AGGREGATE, SLOT_ANSWER_TYPE, SLOT_BLANK, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_COMPARISON, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_DIRECTION, SLOT_ENTITY, SLOT_FILTER, SLOT_FORM, SLOT_KEY, SLOT_LINE,
                                   SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION, SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, GRAINS, BREAKDOWN_GRAINS, PERCENT_OP, coordinate, SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_TIE, TIES)
-from engine.program.names import (AVG, EITHER_OR, GE, KEPT, KEPT_AVERAGE, KEPT_OVERALL, KEPT_OWN, KEPT_REPEATED, KEPT_SINGLE, KEPT_STATED, LE, LENGTH_CHARACTERS, LENGTH_WORDS, MEDIAN, PLACE_HELD, SLOT_BANDS, SLOT_EITHER, SLOT_GRAIN,
+from engine.program.names import (AVG, EITHER_OR, GE, GRAIN_WEEKDAY, KEPT, KEPT_AVERAGE, KEPT_OVERALL, KEPT_OWN, KEPT_REPEATED, KEPT_SINGLE, KEPT_STATED, LE, LENGTH_CHARACTERS, LENGTH_WORDS, MEDIAN, PLACE_HELD, SLOT_BANDS, SLOT_EITHER, SLOT_GRAIN,
                                   SLOT_GROUPS, SLOT_LENGTH, SLOT_OWN, SLOT_PLACE)
+from engine.program.names import CELL_DAYS, CELL_MOMENTS, CELL_TEXTS, SLOT_AMONG, SLOT_CELLS, SLOT_SAYS, SLOT_SHARED, WORKED_APART, WORKED_IN_HUNDREDTHS, WORKED_OF_BOTH
+from engine.program.names import SLOT_DIFFERENT
+from engine.program.names import DAY_SAID, SLOT_DAY_PART
 from engine.program.names import CHANGE_SHARE, EXTENT_DAYS, PAIRS_COUNTED, PAIRS_EACH, PAIRS_RANKED, SLOT_CHANGE, SLOT_EXTENT, SLOT_PAIRS, SLOT_PER
 from engine.program.names import CORRELATION, PERCENTILE, RELATION_CORRELATION, SLOT_PERCENTILE, SLOT_RELATION
 from engine.program.names import SLOT_TAKEN
 from engine.program.names import ACROSS_OP
 from engine.program.names import BELOW_ZERO, SLOT_BOUNDS
 from engine.program.names import PRODUCT_LINES, PRODUCT_WEIGHTED, SLOT_PRODUCT, TIMES
-from engine.program.names import GRAIN_HOUR, HOURS_BEFORE, HOURS_FROM, READ_GRAINS, SLOT_HOUR_BEFORE, SLOT_HOUR_FROM, STORED_GRAINS
+from engine.program.names import GRAIN_HOUR, HOURS_BEFORE, HOURS_FROM, SLOT_HOUR_BEFORE, SLOT_HOUR_FROM
 from engine.program.names import BOTH_AND, BOTH_WITHOUT, SLOT_BOTH
 from engine.program.names import SLOT_MULTIPLE
 from engine.program.names import SLOT_DEVIATIONS
@@ -31,21 +35,25 @@ from engine.program.names import APART_FIGURE, APART_LINES, APART_ROWS, SLOT_APA
 from engine.program.names import GAP_DIFFERENCE, GAP_RATIO, SLOT_GAP
 from engine.program.names import SLOT_TAKEN_BY
 from engine.program.names import COLUMN_COUNT, SHEET_BLANKS, SHEET_COLUMNS, SLOT_SHEET, SLOT_SORTED
-from engine.program.names import KIND_SLOTS, meant_name, slot_of
-from engine.program.names import LIMIT_ANY, LIMIT_EVERY, LIMIT_FEWER, LIMIT_HALF, LIMIT_JUST, LIMIT_LEAST, LIMIT_MORE, LIMIT_MOST, LIMIT_NONE, SLOT_ADDED, SLOT_COMES_TO, SLOT_HELD_TO, SLOT_LIMIT, SLOT_LIMITED
+from engine.program.names import DEVIATION, SLOT_ASKED_UNIT, SLOT_HELD_UNIT, SLOT_IN_UNIT
+from engine.program.names import KIND_SLOTS, SLOT_ORDERED, SLOT_SEVERAL_KEPT, SLOT_SPLIT, slot_of
+from engine.program.names import LIMIT_ANY, LIMIT_EVERY, LIMIT_FEWER, LIMIT_HALF, LIMIT_JUST, LIMIT_LEAST, LIMIT_MORE, LIMIT_MOST, LIMIT_NONE, SLOT_LIMIT, SLOT_LIMITED
 from engine.program.names import SEVERAL_EACH, SEVERAL_ENDS, SEVERAL_FIGURES, SLOT_OF_SEVERAL, SLOT_SEVERAL
-from engine.program.names import PAIR_HIGHER, PAIR_OPS, SLOT_PAIR
+from engine.program.names import PAIR_OPS, SLOT_PAIR
 from engine.program.names import OWN_FIRST, OWN_LAST, SLOT_ABSENT, SLOT_OWN_DAY
-from engine.program.names import AMOUNT_GROSS, AMOUNT_PROFIT, AMOUNT_SHARE, LINE_AMOUNTS, SLOT_LINE_AMOUNT
-from engine.program.names import RATIO, SLOT_WORKED
+from engine.program.names import AMOUNT_GROSS, AMOUNT_LESS, AMOUNT_PLUS, AMOUNT_PROFIT, AMOUNT_SHARE, LINE_AMOUNTS, SLOT_LINE_AMOUNT
+from engine.program.names import RATIO, SLOT_WORKED, WORKED_AVERAGE
 from engine.program.names import DAY_UNITS, FIGURE_BELOW, SIZE_BELOW, SLOT_RATE_PER, SLOT_TIME_UNIT, TIME_UNITS
-from engine.program.names import ITEMS
+from engine.program.names import ITEMS, SLOT_AS_WORDS, AS_WORD, WORDS_AT
+from engine.program.names import DAY_GROUPS, GRAIN_RANGES, GRAIN_WEEK, GRAIN_WEEKEND, GRAIN_WIDTH, GRAIN_YEAR, worked_group
+from engine.program.names import DAY_PARTS, GROUP_CALC, SLOT_EACH
 from engine.program.names import LISTED, SLOT_LISTED
 from engine.program.names import KEPT_STANDS, SLOT_STANDS, STANDS_EVERY, STANDS_NAMED
 from engine.program.names import ENDS, MARK_WITH, MARK_WITHOUT, OPENS, SLOT_MARKED, STARTS
 from engine.program.names import SLOT_STEP, STEP_FALLS, STEP_RISES
 from engine.program.names import FIGURES_APART, FIGURES_LINES, FIGURES_ONE, FIGURES_PART, SLOT_FIGURES
-from engine.program.semantics import band_ends, band_numbers, bands_name, fold, is_range_unit, number_text
+from engine.program.semantics import bands_named, fold, is_worded, number_text, stated_ranges
+from engine.program.quantities import SPANS, converted, kind_of, moved
 from engine.sheet.names import P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_WEEKDAY, P_YEAR, PERIOD_KINDS
 
 SECTION = -1     # the position of a table's section, which behaves as a text column
@@ -69,8 +77,11 @@ class RowArithmetic:
     """Two measures of one line under an operator. In + and - a blank side counts 0; in * and / it leaves the line out.
     powers: two figures written in two units of magnitude, worked out in full: each side times ten to its own, (3, 0) of
     billions over millions, (9, 6) of billions less millions (engine/program/units.py).
-    both: a side less the other leaves a line out too where either is blank. How far apart two figures are is of the lines
-    that hold both: a player of 9 goals whose assists no cell writes was 9 apart, the widest gap of the sheet.
+    both: a side less the other leaves a line out too where either is blank: "which state grew the most from 2010 to
+    2020" asks nothing of a state that holds no 2010, whose whole 2020 would be its growth. The formula call reads which
+    of the two a question means, where some line holds only one of them (closed.formula_record). How far apart two figures
+    are is of the lines that hold both: a player of 9 goals whose assists no cell writes was 9 apart, the widest gap of
+    the sheet.
     held: the column of the sheet whose figures one over the other are (TableIndex.quotients): the figure is that column,
     read by its name, and over several lines together the total of the one over the total of the other."""
     left: "Measure"
@@ -116,10 +127,11 @@ class Size:
 
 @dataclass(frozen=True, slots=True)
 class DateOf:
-    """A date column read as its day: "the latest fix" ranks by it. timed: read as the day and the time its cells write with
-    it, for a rank of lines ("who made the very latest entry in the log" listed everyone of that day, tied: the generated
-    sweep over spreadsheets, 2026-12-25), and for the earliest or the latest itself where the question asks when ("when did
-    Ann last log in": naming.with_times), of all the lines or of each group's."""
+    """A date column read as its day: "the latest fix" ranks by it.
+    timed: as its moment, the day and the time of day its cell writes (one that writes none, its day's start), to the
+    second: read so of a column whose cells write times (CatalogTable.time_columns), where "who made the last call"
+    named everyone who called on the last day, and "the last two badges scanned" the last two lines as listed (the
+    generated questions over sheets of times, 2026-12-25: 36 of 66 wrong, 19 of them with no warning)."""
     column: Col
     timed: bool = False
 
@@ -132,6 +144,21 @@ class Across:
     def __post_init__(self):
         if len(self.columns) < 2 or len({column.table for column in self.columns}) != 1:
             raise ValueError("across adds two or more columns of one table")
+
+
+@dataclass(frozen=True, slots=True)
+class AverageAcross:
+    """The average of a line's cells in several of its columns: "who averaged more than 75 over the four tests", "whose
+    average is below their goal", "the shop with the best quarterly average". A blank cell is none of them, and a line
+    blank in all has no average. Two or more columns of one table, in sheet order. The average of the cells of several
+    lines together is an aggregate's own (Agg.cells). Until 2026-12-28 a line had only the sum of its columns: of 50
+    questions about a line's average over nine made-up sheets 34 were right, eight of them by a sum that stands as the
+    average does where no cell is blank, and "above the class average" left out who missed a test, with no warning."""
+    columns: tuple[Col, ...]
+
+    def __post_init__(self):
+        if len(self.columns) < 2 or len({column.table for column in self.columns}) != 1:
+            raise ValueError("an average across is of two or more columns of one table")
 
 
 @dataclass(frozen=True, slots=True)
@@ -164,14 +191,38 @@ class DaysBetween:
     stands before its start, 0 where both are one day, and a line with no day in either column has none. Two different
     date columns of one table. "What is the average number of days between recorded date and published date" was
     answered 'the average of the cells in talk_id to duration' (the generated sweep, 2026-12-23: none of 6 such
-    questions right)."""
+    questions right).
+    unit: the time between the two in that unit of time ("how many weeks from order to delivery"), and None their days.
+    timed: to the second, each cell read with the time of day it writes (one that writes none, at its day's start), as a
+    spreadsheet subtracts two times, (B2-A2)*24 the hours; read so of two columns that write times, where the days alone
+    are 0 for every trip of an evening. "How many trips took more than an hour" was answered with every trip (100,000,
+    where 148 took longer), and the average trip in minutes with 2.05, for 13.37 (the natural questions over DataBench's
+    training tables, 2026-12-24)."""
     start: Col
     end: Col
+    unit: str | None = None
+    timed: bool = False
 
     def __post_init__(self):
         if (not isinstance(self.start, Col) or not isinstance(self.end, Col) or self.start.table != self.end.table or self.start == self.end
                 or min(self.start.position, self.end.position) < 0):
             raise ValueError("the days between two different date columns of one table")
+        if self.unit is not None and self.unit not in SPANS or self.timed and self.unit is None:
+            raise ValueError("the time between two dates is counted in a unit of time")
+
+
+@dataclass(frozen=True, slots=True)
+class InUnit:
+    """A number column's figures worked out in another unit than the column holds: "the average trip distance in
+    kilometres" over a column of miles is its average times 1.609344 (units.steps). ``held`` is the unit the column's
+    numbers count in and ``unit`` the one the question asks its answer in, two of one kind of figure."""
+    column: Col
+    held: str
+    unit: str
+
+    def __post_init__(self):
+        if not isinstance(self.column, Col) or self.column.position < 0 or self.held == self.unit or kind_of(self.held) != kind_of(self.unit):
+            raise ValueError("a column's figures are worked out in another unit of the kind it holds")
 
 
 @dataclass(frozen=True, slots=True)
@@ -227,7 +278,7 @@ class LineAmount:
         return tuple(column for column in (self.units, self.price, self.share, self.cost) if column is not None)
 
 
-Measure: TypeAlias = Col | RowArithmetic | PercentOf | Size | DateOf | Across | Words | LineOrder
+Measure: TypeAlias = Col | RowArithmetic | PercentOf | Size | DateOf | Across | AverageAcross | Words | LineOrder
 Measure: TypeAlias = Measure | DaysBetween     # a line's days between two of its date columns
 Measure: TypeAlias = Measure | LineAmount
 Measure: TypeAlias = Measure | YearsBetween    # a line's years from one of its columns to another
@@ -242,6 +293,34 @@ def amount_name(measure: "RowArithmetic | LineAmount") -> str:
     return coordinate(SLOT_LINE_AMOUNT, measure.amount, measure.price.table, f"{units},{price},{share}{PERCENT_OP if measure.percent else ''},{cost}")
 
 
+def amount_parts(measure: "LineAmount") -> tuple[str, ...]:
+    """The coordinates of what a line's amount is worked out of, as a reading names a figure of two columns: each of its
+    columns as one measured, that two are multiplied, that a share of one is taken, and the one less the other, a price
+    and its cost or its discount. Its own name (amount_name) is the amount call's; these are what the other calls read of
+    the same words (scoring.measure_names)."""
+    ops = (*((TIMES,) if measure.units is not None else ()), *((PERCENT_OP,) if measure.share is not None else ()),
+           *((MINUS,) if measure.amount in (AMOUNT_PROFIT, AMOUNT_LESS) else (PLUS,) if measure.amount == AMOUNT_PLUS else ()))
+    return (*(coordinate(SLOT_MEASURE, column.name) for column in measure.columns), *(coordinate(SLOT_ROW_OP, op) for op in ops),
+            *((coordinate(SLOT_CALC_LEFT, coordinate(SLOT_MEASURE, measure.price.name)),) if MINUS in ops else ()))
+
+
+def needed_sides(measure: "RowArithmetic") -> "tuple[Measure, ...]":
+    """The sides of a sum or a difference that a line must hold to have the figure: one that is itself worked out, for hours
+    without a rate are no pay, less deductions or not, and no test taken is no average. A column's blank counts 0 beside the other side. So does a product's
+    beside another product: the pay of a week without overtime is its hours at their rate. A ratio, and a difference of the
+    lines that hold both, count nothing where they are missing, so each is needed."""
+    worked = tuple(side for side in (measure.left, measure.right) if isinstance(side, (RowArithmetic, LineAmount, AverageAcross)))
+    return () if len(worked) == 2 and all(map(counts_blanks, worked)) else worked
+
+
+def counts_blanks(measure: "Measure") -> bool:
+    """Whether a figure of a line can count its columns' blanks as 0 and come to 0 where it has none: columns added, taken
+    from each other or multiplied."""
+    if isinstance(measure, RowArithmetic):
+        return measure.op != OVER and not measure.both and counts_blanks(measure.left) and counts_blanks(measure.right)
+    return isinstance(measure, (Col, Across))
+
+
 def amount_named(name: str) -> "RowArithmetic | LineAmount":
     """The amount a coordinate names (amount_name)."""
     amount, table, positions = name.split(":", 1)[1].split("=")
@@ -250,23 +329,33 @@ def amount_named(name: str) -> "RowArithmetic | LineAmount":
         return RowArithmetic(columns[0], TIMES, columns[1])
     units, price, share, cost = columns
     return LineAmount(amount, price, units, share, PERCENT_OP in positions, cost)
+Measure: TypeAlias = Measure | InUnit          # a column's figures in another unit than it holds
 
 
 def worked_name(measure) -> str | None:
     """The coordinate of a figure worked out on a line from two of its own columns or more, its columns by position and
-    each operator after what it takes: "worked:t0=1 2 * 3 -" is the first times the second less the third (worked_named
-    reads it back). None of any other measure."""
+    each operator after what it takes: "worked:t0=1 2 * 3 -" is the first times the second less the third, "-both" a
+    difference of the lines that hold both its sides, "-both%" one whose first side is a share told in so many hundredths,
+    "apart" after a difference how far apart its sides are, and "average" after columns added up the average of their cells
+    (worked_named reads it back); what a line comes to
+    (LineAmount) stands in it as its own name tells it, "less=2,1,3%,", beside a fourth column or on one side of two
+    figures held against each other. None of any other measure, an amount alone among them (amount_name)."""
     def told(held) -> list[str]:
         if isinstance(held, Col) and held.position >= 0:
             return [str(held.position)]
-        if isinstance(held, Across):
-            return [str(held.columns[0].position), *(token for column in held.columns[1:] for token in (str(column.position), ACROSS_OP))]
+        if isinstance(held, (Across, AverageAcross)):
+            return [str(held.columns[0].position), *(token for column in held.columns[1:] for token in (str(column.position), ACROSS_OP)), *((WORKED_AVERAGE,) if isinstance(held, AverageAcross) else ())]
         if isinstance(held, PercentOf) and held.whole == 100:
             return [*told(held.measure), str(held.rate.position), PERCENT_OP]
+        if isinstance(held, LineAmount):
+            amount, _table, positions = amount_name(held).split(":", 1)[1].split("=")
+            return [f"{amount}={positions}"]
         if isinstance(held, RowArithmetic):
-            return [*told(held.left), *told(held.right), held.op]
+            return [*told(held.left), *told(held.right), held.op + (WORKED_OF_BOTH if held.both else "") + (WORKED_IN_HUNDREDTHS if held.powers == (2, 0) else "")]
+        if isinstance(held, Size) and figures_apart(held) is not None:
+            return [*told(held.measure), WORKED_APART]
         raise ValueError("no formula over a line's columns")
-    if not isinstance(measure, (RowArithmetic, PercentOf, Across)) or len({column.table for column in measure_columns(measure)}) != 1 or getattr(measure, "held", None) is not None:
+    if not isinstance(measure, (RowArithmetic, PercentOf, Across, AverageAcross, Size)) or isinstance(measure, Size) and figures_apart(measure) is None or len({column.table for column in measure_columns(measure)}) != 1 or held_by(measure) is not None:
         return None
     try:
         return coordinate(SLOT_WORKED, measure_columns(measure)[0].table, " ".join(told(measure)))
@@ -274,7 +363,7 @@ def worked_name(measure) -> str | None:
         return None
 
 
-def worked_named(name: str) -> "RowArithmetic | PercentOf | Across":
+def worked_named(name: str) -> "RowArithmetic | PercentOf | Across | AverageAcross | Size":
     """The figure a coordinate names (worked_name)."""
     table, _, tokens = name.split(":", 1)[1].partition("=")
     held: list = []
@@ -282,18 +371,41 @@ def worked_named(name: str) -> "RowArithmetic | PercentOf | Across":
         if token.isdigit():
             held.append(Col(table, int(token)))
             continue
+        if "=" in token:
+            amount, _, positions = token.partition("=")
+            held.append(amount_named(coordinate(SLOT_LINE_AMOUNT, amount, table, positions)))
+            continue
+        if token == WORKED_APART:
+            held.append(Size(held.pop()))
+            continue
+        if token == WORKED_AVERAGE:
+            held.append(AverageAcross(measure_columns(held.pop())))
+            continue
         right, left = held.pop(), held.pop()
-        if token == TIMES and isinstance(left, RowArithmetic) and left.op == MINUS:     # so much for each of so many: a price whose cost no cell writes leaves nothing known
-            left = replace(left, both=True)
-        held.append(PercentOf(left, right) if token == PERCENT_OP else Across((*measure_columns(left), right)) if token == ACROSS_OP else RowArithmetic(left, token, right))
+        op = token.removesuffix(WORKED_IN_HUNDREDTHS)
+        held.append(PercentOf(left, right) if token == PERCENT_OP else Across((*measure_columns(left), right)) if token == ACROSS_OP
+                    else RowArithmetic(left, op.removesuffix(WORKED_OF_BOTH), right, (0, 0) if op == token else (2, 0), op.endswith(WORKED_OF_BOTH)))
     return held[0]
+
+
+def worked_out(measure) -> bool:
+    """Whether a measure is a figure worked out on a line from two of its columns or more, or how large such a one is."""
+    return worked_name(measure.measure if isinstance(measure, Size) else measure) is not None
 
 
 def worked_in_steps(measure) -> bool:
     """Whether a line's figure is worked out of another so worked out ("hours times rate, less deductions"): no reading
     names such a one by an operator over two columns, only the worked calls name it (worked_name)."""
     sides = (measure.left, measure.right) if isinstance(measure, RowArithmetic) else (measure.measure,) if isinstance(measure, PercentOf) else ()
-    return figures_share(measure) is None and any(isinstance(side, (RowArithmetic, Across)) for side in sides)
+    return figures_share(measure) is None and any(isinstance(side, (RowArithmetic, Across, AverageAcross)) for side in sides)
+
+
+def holds_an_average(measure) -> bool:
+    """Whether a line's figure is an average of several of its columns, or worked out of one (AverageAcross). Such figures
+    of several lines are averaged, never added up: the total of two shops' averages is no figure of either."""
+    if isinstance(measure, RowArithmetic):
+        return holds_an_average(measure.left) or holds_an_average(measure.right)
+    return holds_an_average(measure.measure) if isinstance(measure, (Size, PercentOf)) else isinstance(measure, AverageAcross)
 
 
 def one_over_another(measure) -> bool:
@@ -302,10 +414,24 @@ def one_over_another(measure) -> bool:
     return isinstance(measure, RowArithmetic) and measure.op == OVER
 
 
+def taken_together(measure) -> str:
+    """The function that says what a worked-out figure comes to over several lines: the lines' figures added; averaged, where
+    there is an average in them; or of one figure over another the total of the one over the total of the other."""
+    return RATIO if one_over_another(measure) else AVG if holds_an_average(measure) else SUM
+
+
 def part_of_itself(measure) -> bool:
     """Whether a line's figure is how far one of its columns stands from another as a share of one of the two: a margin,
     a change, a discount. Such a one is a percentage, where a cost over a number of units is a number."""
     return one_over_another(measure) and isinstance(measure.left, RowArithmetic) and measure.left.op == MINUS and measure.right in (measure.left.left, measure.left.right)
+
+
+def is_a_share(measure) -> bool:
+    """Whether a line's figure is a percentage by what it is: a part of itself, or one of a line's figures, or several of
+    them added up, as a share of them all ("what share of the year's sales came in the last quarter"). An average, a lowest
+    or a highest of such figures is one too, as a share of totals is."""
+    return part_of_itself(measure) or (one_over_another(measure) and isinstance(measure.left, (Col, Across)) and isinstance(measure.right, Across)
+                                       and set(measure_columns(measure.left)) < set(measure.right.columns))
 
 
 def measure_columns(measure: Measure) -> tuple[Col, ...]:
@@ -315,9 +441,9 @@ def measure_columns(measure: Measure) -> tuple[Col, ...]:
         return tuple(side.column if isinstance(side, DateOf) else side for side in (measure.start, measure.end))
     if isinstance(measure, LineOrder):
         return ()
-    if isinstance(measure, (DateOf, Words)):
+    if isinstance(measure, (DateOf, Words, InUnit)):
         return (measure.column,)
-    if isinstance(measure, Across):
+    if isinstance(measure, (Across, AverageAcross)):
         return measure.columns
     if isinstance(measure, Size):
         return measure_columns(measure.measure)
@@ -325,22 +451,9 @@ def measure_columns(measure: Measure) -> tuple[Col, ...]:
         return measure_columns(measure.measure) + (measure.rate,)
     if isinstance(measure, LineAmount):
         return measure.columns
+    if isinstance(measure, GroupCalc):     # what its two figures read, each column once
+        return tuple(dict.fromkeys(column for figure in measure.figures if figure.measure is not None for column in measure_columns(figure.measure)))
     return measure_columns(measure.left) + measure_columns(measure.right)
-
-
-def figures_filled(measure: Measure) -> tuple[Col | Across, ...]:
-    """What a line must hold for a figure worked out of it to be held against a number (CompareFigure): a number in every
-    column, since a blank there is no 0, but the rate of a share added or taken off. An item with no discount costs its
-    price ("which items cost less than 15 after the discount"). Of several columns added together inside the figure, a
-    number in any: a week's hours are those of the days worked ("who made more than 750 this week")."""
-    if isinstance(measure, Size):
-        return figures_filled(measure.measure)
-    if isinstance(measure, LineAmount):     # a blank share or cost takes nothing off, and the share itself needs its own cell
-        return tuple(column for column in (measure.units, measure.price, measure.share if measure.amount == AMOUNT_SHARE else None) if column is not None)
-    if isinstance(measure, RowArithmetic):
-        return tuple(dict.fromkeys(held for side in (measure.left, measure.right)
-                                   for held in ((side,) if isinstance(side, Across) else figures_filled(side.measure if isinstance(side, PercentOf) and measure.op in (PLUS, MINUS) else side))))
-    return measure_columns(measure)
 
 
 # ------------------------------------------------------------------------------------------------------- conditions
@@ -364,12 +477,10 @@ class OneOf:
     """A cell is one of these values ("Germany or France", "1994 or 2009"), each read as Equals reads it: texts case and
     spacing aside, numbers as numbers. Two or more different values of one kind, texts in their folded order and
     numbers in theirs, so one set of values is one condition. stated: one of the values is a stated summary, as
-    Equals reads one. meant: the question names none of them and keeps them by what they are ("the countries in Europe",
-    "the months after March"), which one coordinate reads (names.meant_name)."""
+    Equals reads one."""
     column: Col
     values: tuple[str, ...] | tuple[float, ...]
     stated: bool = False
-    meant: bool = False
 
     def __post_init__(self):
         texts = all(isinstance(value, str) for value in self.values)
@@ -389,12 +500,10 @@ class OneOf:
 class NotEquals:
     """A cell is some other value: "other than EES". A blank is no other value and never passes, as with a number's != (Compare).
     others: more values the cell is none of ("outside Manhattan and Brooklyn": other than either), all texts or all
-    numbers ("every store except 5 and 6"), in their order after value. meant: the question names none of them and
-    leaves them out by what they are, as OneOf keeps such values."""
+    numbers ("every store except 5 and 6"), in their order after value."""
     column: Col
     value: str | float
     others: tuple[str, ...] | tuple[float, ...] = ()
-    meant: bool = False
 
     @property
     def values(self) -> tuple[str, ...] | tuple[float, ...]:
@@ -408,6 +517,9 @@ class NotEquals:
 @dataclass(frozen=True, slots=True)
 class Contains:
     """A cell holds this text, the partial value match. An exact cell wins: see semantics.exact_wins.
+    anchor: where the text sits, anywhere in the cell, at an end of it, as an item of the list it writes (names.ITEMS), or
+    as words of its own, never inside a longer word (names.WORDS_AT): "titles with the word love" keeps "Crazy in Love"
+    and not "The Glove Maker".
     negated: a text cell that does not hold it ("names that do not mention james", "emails not ending in .org"); a
     blank holds no text and never passes, as with NotEquals."""
     column: Col
@@ -416,8 +528,10 @@ class Contains:
     negated: bool = False
 
     def __post_init__(self):
-        if self.anchor not in ANCHORS:
+        if self.anchor not in ANCHORS and self.anchor not in WORDS_AT:
             raise ValueError(f"unknown anchor: {self.anchor}")
+        if self.anchor in WORDS_AT and not is_worded(self.text):
+            raise ValueError(f"stands in no cell as words of its own: {self.text!r}")
 
     @property
     def marks(self) -> bool:
@@ -438,6 +552,8 @@ class PeriodSpan:
     end: str | None = None
     month: int | None = None
     weekdays: tuple[int, ...] | None = None
+    # several months of any year, ascending, two or more ("in spring": 3, 4, 5; "in winter": 1, 2, 12), named "m030405"
+    several: tuple[int, ...] | None = None
     # a day of any month of any year, 1 to 31 ("how many talks have a recorded date on day 15 of any month" was read as
     # the letters "15" in the date, the year 2015 too: the generated sweep, 2026-12-23), named "d15"
     monthday: int | None = None
@@ -454,6 +570,11 @@ class PeriodSpan:
                     or isinstance(self.monthday, bool) or not isinstance(self.monthday, int) or not 1 <= self.monthday <= 31):
                 raise ValueError("a day of the month is a whole number from 1 to 31, of any month of any year")
             return
+        if self.several is not None:
+            if (self.kind != P_MONTH or self.start is not None or self.end is not None or self.month is not None or self.weekdays is not None or self.through is not None
+                    or len(self.several) < 2 or tuple(sorted(set(self.several))) != self.several or not all(1 <= month <= 12 for month in self.several)):
+                raise ValueError("several months of any year are numbers 1 to 12, ascending, each once, two or more")
+            return
         if self.start is None and self.month is None and self.weekdays is None:
             raise ValueError("a period names days, a month or days of the week")
         if self.through is not None and (self.kind != P_RANGE or self.start is not None or self.month is None or self.month == self.through
@@ -469,6 +590,8 @@ class PeriodSpan:
             return f"d{self.monthday:02d}"
         if self.weekdays is not None:
             return "w" + "".join(str(day) for day in self.weekdays)
+        if self.several is not None:
+            return "m" + "".join(f"{month:02d}" for month in self.several)
         if self.start is None:
             return f"m{self.month:02d}" if self.through is None else f"m{self.month:02d}-{self.through:02d}"
         if self.kind == P_DAY:
@@ -495,6 +618,8 @@ class PeriodSpan:
     @property
     def months(self) -> tuple[int, ...]:
         """The months a period of any year holds, in their order, over the new year where it runs so; none of any other."""
+        if self.several is not None:
+            return self.several
         if self.month is None:
             return ()
         return tuple((self.month - 1 + at) % 12 + 1 for at in range(((self.through or self.month) - self.month) % 12 + 1))
@@ -518,14 +643,18 @@ def iso_weekday(day: str) -> int:
 
 def period_from_name(name: str) -> PeriodSpan:
     """The period a coordinate names: "2002", "2001-02", "2001-11-29", "m02" (a month of any year), "m07-12" (a run of
-    them), "w67" (days of the week of any week: Saturday and Sunday), "2001-q4", or "first..last"."""
+    them), "m030405" (several),
+    "w67" (days of the week of any week: Saturday and Sunday), "2001-q4", or "first..last"."""
     if name.startswith("w"):
         return PeriodSpan(P_WEEKDAY, weekdays=tuple(int(digit) for digit in name[1:]))
     if name.startswith("d"):     # "d15": the 15th of any month of any year
         return PeriodSpan(P_DAY, monthday=int(name[1:]))
     if name.startswith("m"):
         first, _, last = name[1:].partition("-")
-        return PeriodSpan(P_RANGE, month=int(first), through=int(last)) if last else PeriodSpan(P_MONTH, month=int(first))
+        if last:
+            return PeriodSpan(P_RANGE, month=int(first), through=int(last))
+        months = tuple(int(first[at:at + 2]) for at in range(0, len(first), 2))
+        return PeriodSpan(P_MONTH, month=months[0]) if len(months) == 1 else PeriodSpan(P_MONTH, several=months)
     if ".." in name:
         first, last = name.split("..")
         return PeriodSpan(P_RANGE, first, last)
@@ -573,19 +702,25 @@ class InPeriod:
     span: PeriodSpan
 
 
+def periods_apart(spans: tuple[PeriodSpan, ...]) -> bool:
+    """Whether no written day falls in two of several periods: "before 2024 or before April 2024" is the longer alone."""
+    held = sorted((span.start, span.end or span.start) for span in spans if span.start is not None)
+    return all(one[1] < other[0] for one, other in zip(held, held[1:]))
+
+
 @dataclass(frozen=True, slots=True)
 class InPeriods:
     """A date cell falls in any of several periods of one kind, named one by one: "how many sales were made in March, June
     and October" held the lines of two days of March, no condition holding more than one month (made-up sheets,
-    2026-12-25). In the order of their names, each once; days of the week and days of the month stand in a period of
-    their own."""
+    2026-12-25). In the order of their names, each once and no two of a day in common (periods_apart); days of the week
+    and days of the month stand in a period of their own."""
     column: Col
     spans: tuple[PeriodSpan, ...]
 
     def __post_init__(self):
         names = [span.name for span in self.spans]
-        if len(names) < 2 or names != sorted(set(names)) or len({span.kind for span in self.spans}) != 1 or any(span.weekdays is not None or span.monthday is not None for span in self.spans):
-            raise ValueError("several periods of one kind, each once, in the order of their names")
+        if len(names) < 2 or names != sorted(set(names)) or len({span.kind for span in self.spans}) != 1 or any(span.weekdays is not None or span.monthday is not None for span in self.spans) or not periods_apart(self.spans):
+            raise ValueError("several periods of one kind, each once and none of another's days, in the order of their names")
 
     @property
     def each(self) -> tuple[InPeriod, ...]:
@@ -616,7 +751,8 @@ class InYears:
 @dataclass(frozen=True, slots=True)
 class InHours:
     """A day cell's time of day falls in a part of the day, from one whole hour up to (not including) another: before
-    6:00 (``end`` 6), from 20:00 on (``start`` 20), from 9:00 up to 17:00. ``start`` is the hour the part starts at, 0
+    6:00 (``end`` 6), from 20:00 on (``start`` 20), from 9:00 up to 17:00, or over midnight, from 20:00 up to 6:00 (a
+    night: ``end`` below ``start``). ``start`` is the hour the part starts at, 0
     to 23, ``end`` the hour it ends before, 1 to 24 (24:00, the day's end), one of them or both. The column is a
     column of days whose cells write a time (catalog.CatalogTable.time_columns); a cell that holds no day never passes,
     and a day written with no time stands at midnight. Until 2026-12-23 a cell's time was not read: "how many
@@ -632,11 +768,18 @@ class InHours:
         if (self.start is not None and (not isinstance(self.start, int) or isinstance(self.start, bool) or self.start not in HOURS_FROM)) or \
                 (self.end is not None and (not isinstance(self.end, int) or isinstance(self.end, bool) or self.end not in HOURS_BEFORE)):
             raise ValueError("a part of the day starts at a whole hour, 0 to 23, and ends before one, 1 to 24")
-        if self.start is not None and self.end is not None and not self.start < self.end:
-            raise ValueError("a part of the day runs from an earlier hour up to a later one")
+        if self.start is not None and self.end is not None and self.start == self.end:
+            raise ValueError("a part of the day runs from one hour up to another")
+
+    @property
+    def over_midnight(self) -> bool:
+        """A part that starts on one day and ends on the next: the hours from its start on, and those before its end."""
+        return self.start is not None and self.end is not None and self.end < self.start
 
     def keeps(self, hour: int) -> bool:
         """Whether an hour of the day (0 to 23) falls in the part."""
+        if self.over_midnight:
+            return hour >= self.start or hour < self.end
         return (self.start is None or self.start <= hour) and (self.end is None or hour < self.end)
 
 
@@ -645,6 +788,26 @@ def held_bounds(op: str, number: float, below: str) -> tuple[tuple[str, float], 
     of an amount below it stays within a number ("lost fewer than 1,000" is above -1,000 and below 0)."""
     held = (op, float(number))
     return (held, (LT, 0.0)) if below and op in (GT, GE) else (held,)
+
+
+@dataclass(frozen=True, slots=True)
+class Quantity:
+    """What a question states in a unit: the numbers it writes (a bound's one, a range's two ends; the 1 of "over a
+    mile", which it does not write, and the 0 of the freezing point), the unit of each, and the unit the column's own
+    numbers count in. "Movies longer than 3 hours" over a column of minutes states 3 hours, and its condition compares
+    the column with 180; "between 500 KB and 2 MB" over kilobytes is between 500 and 2,000."""
+    numbers: tuple[float, ...]
+    units: tuple[str, ...]
+    held: str
+
+    def __post_init__(self):
+        if not self.numbers or len(self.units) != len(self.numbers) or any(kind_of(unit) != kind_of(self.held) for unit in self.units):
+            raise ValueError("a quantity is numbers, each in a unit of the kind its column holds")
+
+    @property
+    def converted(self) -> tuple[float, ...]:
+        """The numbers in the unit the column holds."""
+        return tuple(converted(number, unit, self.held) for number, unit in zip(self.numbers, self.units))
 
 
 @dataclass(frozen=True, slots=True)
@@ -658,12 +821,14 @@ class Compare:
     most 1, 4 lines for 3 (the generated sweep, 2026-12-25).
 
     stepped: the column holds what a figure changed by from the line before it (engine/sheet/arranged.py by_change), and
-    the question says which way it moves, with no number ("gone down every single year"): a change below zero, or above."""
+    the question says which way it moves, with no number ("gone down every single year"): a change below zero, or above. stated: the quantity the
+    question writes in a unit (Quantity); ``number`` is then that quantity in the unit the column holds."""
     column: Col
     op: str
     number: float
     below: str = ""
     stepped: bool = False
+    stated: Quantity | None = None
 
     def __post_init__(self):
         if self.op not in COMPARE_OPS:
@@ -672,11 +837,18 @@ class Compare:
             raise ValueError("a figure that moves changes by less than nothing or by more")
         if self.below and (self.number >= 0 or self.op not in {SIZE_BELOW: (GT, GE, LT, LE, EQ), FIGURE_BELOW: (LT, LE)}.get(self.below, ())):
             raise ValueError("an amount below zero is a number below it, and a figure compared itself is held from above alone")
+        if self.stated is not None and self.stated.converted != (self.number,):
+            raise ValueError("a bound is the quantity the question states, in the unit its column holds")
 
     @property
     def bounds(self) -> tuple[tuple[str, float], ...]:
         """The numbers a cell is held against, each under its comparison (held_bounds)."""
         return held_bounds(self.op, self.number, self.below)
+
+    @property
+    def written(self) -> float:
+        """The number as the question writes it."""
+        return self.number if self.stated is None else self.stated.numbers[0]
 
 
 @dataclass(frozen=True, slots=True)
@@ -690,15 +862,23 @@ class Between:
     open_low: bool = False
     open_high: bool = False
     below: str = ""         # both ends are stated as how far below zero the figure lies ("a deficit of 50 to 60 billion": SIZE_BELOW)
+    stated: Quantity | None = None     # its two ends as the question writes them, each in its unit (Compare.stated)
 
     @property
     def ops(self) -> tuple[str, str]:
         """The comparison each end reads: the low end's, then the high end's."""
         return (">" if self.open_low else ">=", "<" if self.open_high else "<=")
 
+    @property
+    def written(self) -> tuple[float, float]:
+        """Its two ends as the question writes them."""
+        return (self.low, self.high) if self.stated is None else self.stated.numbers
+
     def __post_init__(self):
         if not self.low < self.high:
             raise ValueError("a range runs from a lower number to a higher one")
+        if self.stated is not None and self.stated.converted != (self.low, self.high):
+            raise ValueError("a range is the quantity the question states, in the unit its column holds")
 
 
 @dataclass(frozen=True, slots=True)
@@ -727,8 +907,11 @@ class CompareDays:
     than 1600 days after the user created at" were each answered with the count of every line (the generated sweep,
     2026-12-23). A line with no day in either column never passes.
     unit: the number is one of weeks, months or years (names.DAY_UNITS), as the question writes it: "which projects ran
-    for more than 6 months" kept those of more than 6 days. Of the years between two columns (YearsBetween) it is years."""
-    measure: "DaysBetween | YearsBetween"
+    for more than 6 months" kept those of more than 6 days. Of the years between two columns (YearsBetween) it is years. In the unit of time the question writes its number in
+    where the measure counts one (DaysBetween.unit): "trips that took over an hour" is more than 1 hour. A Size of
+    either is how far apart the two are, whichever is first: "within 2 days of the promised date" kept every order that
+    came early (made-up sheets, 2026-12-27)."""
+    measure: "DaysBetween | YearsBetween | Size"
     op: str
     number: float
     unit: str = "days"
@@ -736,10 +919,15 @@ class CompareDays:
     def __post_init__(self):
         if self.op not in COMPARE_OPS:
             raise ValueError(f"unknown comparison: {self.op}")
-        if not isinstance(self.measure, (DaysBetween, YearsBetween)):
+        if not isinstance(self.apart, (DaysBetween, YearsBetween)):
             raise ValueError("the days between two date columns of one line, or its years between two of its columns")
-        if self.unit != "days" and self.unit not in DAY_UNITS or isinstance(self.measure, YearsBetween) and self.unit != "years":
+        if self.unit != "days" and self.unit not in DAY_UNITS or isinstance(self.apart, YearsBetween) and self.unit != "years":
             raise ValueError("days between two dates are held against a number of days, weeks, months or years")
+
+    @property
+    def apart(self) -> "DaysBetween | YearsBetween":
+        """The time between the two, their order aside."""
+        return self.measure.measure if isinstance(self.measure, Size) else self.measure
 
     @property
     def column(self) -> Col:
@@ -752,28 +940,39 @@ class CompareDays:
         return measure_columns(self.measure)[0]
 
 
+def _of_one_line(measure) -> bool:
+    """Whether a measure is a figure worked out on a line from the columns of its one table, or how large such a one is."""
+    worked = measure.measure if isinstance(measure, Size) else measure
+    return isinstance(worked, (RowArithmetic, PercentOf, Across, AverageAcross, LineAmount)) and len({column.table for column in measure_columns(worked)}) == 1
+
+
 @dataclass(frozen=True, slots=True)
 class CompareFigure:
     """A figure worked out on each line from two of its number columns, or more, compares with a number the question
     states: how far apart two are, whichever is the higher (a Size of the one less the other: "decided by three points
-    or less"), the one less the other ("sold at least 100 above its target"), all of them added, or the one over the other.
-    A line with no number in one of them never passes, a blank rate aside that takes nothing off (figures_filled). "How many of their wins were by three points or less" over
-    "W 27–24" was answered with the lines whose second figure is at most 3, and "decided by a single run" with those
-    where it is 1 (the generated sweep over WikiTableQuestions' training tables, 2026-12-25). What the line comes to
+    or less"), the one less the other ("sold at least 100 above its target"), all of them added, averaged, multiplied, or the one
+    over the other. It is the figure a program measures (CatalogTable.line_value), as decimals are written: 30.1 less 20.1
+    is 10, and no more than it. A line that has none never passes: neither cell, or either one where the figure is of the
+    lines holding both (RowArithmetic.both). "How many of their wins were by three points or less" over
+    "W 27–24" was answered with the lines whose second figure is at most 3, "decided by a single run" with those
+    where it is 1 (the generated sweep over WikiTableQuestions' training tables, 2026-12-25), and "how many days had a
+    difference of more than 10 degrees between high and low" with the lines of one day (made-up sheets, 2026-12-25). What the line comes to
     (LineAmount) is held so too: "which items cost less than 15 after the discount", the discount a fraction, kept the
-    items whose price is below 15 (made-up sheets, 2026-12-26)."""
-    measure: "RowArithmetic | PercentOf | Size | Across | LineAmount"
+    items whose price is below 15 (made-up sheets, 2026-12-26). And two figures of a line stand against each other so
+    where one of them is worked out itself (stands): "a profit above their target" is the revenue less the costs, less
+    the target, above nothing, of the lines that hold both."""
+    measure: "RowArithmetic | PercentOf | Size | Across | AverageAcross | LineAmount"
     op: str
     number: float
 
     def __post_init__(self):
         if self.op not in COMPARE_OPS:
             raise ValueError(f"unknown comparison: {self.op}")
-        if not isinstance(self.worked, (RowArithmetic, PercentOf, Across, LineAmount)) or len({column.table for column in measure_columns(self.worked)}) != 1:
+        if not _of_one_line(self.measure):
             raise ValueError("a figure worked out from the columns of one line")
 
     @property
-    def worked(self) -> "RowArithmetic | PercentOf | Across | LineAmount":
+    def worked(self) -> "RowArithmetic | PercentOf | Across | AverageAcross | LineAmount":
         """The figure, its size aside."""
         return self.measure.measure if isinstance(self.measure, Size) else self.measure
 
@@ -785,50 +984,49 @@ class CompareFigure:
     def other(self) -> Col:
         return measure_columns(self.measure)[-1]
 
-
-SUM_PLACES = 9      # a line's numbers added are held against a limit to this many decimal places: as floats 0.1 and 0.2 come to more than 0.3
+    @property
+    def stands(self) -> "str | None":
+        """How two figures of a line stand, at least one of them worked out from several of its columns, as the formula call
+        reads them whole (names.SLOT_CELLS, closed.stands_record); None of a figure held against a number, and of two
+        columns, whose cells CompareColumns holds against each other."""
+        held = self.measure
+        if self.number != 0 or not isinstance(held, RowArithmetic) or held.op != MINUS or not held.both or isinstance(held.left, Col) and isinstance(held.right, Col):
+            return None
+        name = worked_name(held)
+        return None if name is None else f"{name.split(':', 1)[1]}{self.op}0"
 
 
 @dataclass(frozen=True, slots=True)
-class CompareTogether:
-    """What several numbers of one line, each in a column of its own, come to together held to a limit: their total (SUM:
-    "which students scored more than 300 in total") or their average (AVG: "an average mark above 75"), of the cells
-    that hold a number, so a blank one counts nothing and only a line with none of them never passes. "Who worked more
-    than 40 hours this week", a column a day, was answered with a list of the days (made-up sheets, 2026-12-27). The limit
-    is one of three:
-
-    number  one the question states;
-    own     the average or the median of what every data line comes to, as a column's cells are against its own
-            (CompareOwn): "which students have a total above the average total"; an average of columns only every data
-            line fills;
-    other   another column's number on the line: "who worked more than their contract hours", "which departments are over
-            budget". turned: that column stands first: "more in Leeds than in York and Hull together"."""
-    columns: tuple[Col, ...]
-    how: str
-    op: str
-    number: float | None = None
-    own: str | None = None
-    other: Col | None = None
-    turned: bool = False
+class FigureBetween:
+    """A figure worked out on each line (CompareFigure), or the time between two of its dates (CompareDays), lies between
+    two numbers the question states, as a column's cell does (Between): "a profit between 50 and 100 million", "trips of 10
+    to 20 minutes", an end the question leaves out open ("over 50 but under 100"). One condition: as two, a bound each, the
+    one was held at another size than the other ("at least 50 and at most 100000000"), and neither had what a reading says
+    of a range (made-up sheets, 2026-12-27)."""
+    first: "CompareFigure | CompareDays"       # the lower end: at least, or above
+    second: "CompareFigure | CompareDays"      # the higher: at most, or below
 
     def __post_init__(self):
-        if self.op not in COMPARE_OPS or self.how not in (SUM, AVG):
-            raise ValueError("the total or the average of several columns, compared")
-        if len(self.columns) < 2 or len({column.table for column in (*self.columns, *((self.other,) if self.other else ()))}) != 1 or self.other in self.columns:
-            raise ValueError("several columns of one line, and another of it")
-        if sum(limit is not None for limit in (self.number, self.own, self.other)) != 1 or self.turned and self.other is None:
-            raise ValueError("one limit: a number, every line's own, or another column")
-        if self.own is not None and (self.own not in OWN_BOUNDS or self.op not in (GT, GE, LT, LE)):
-            raise ValueError("above or below the average or the median of every line's")
+        if not isinstance(self.first, (CompareFigure, CompareDays)) or type(self.first) is not type(self.second) or replace(self.second, op=self.first.op, number=self.first.number) != self.first:
+            raise ValueError("two ends of a range of one figure")
+        if self.first.op not in (GT, GE) or self.second.op not in (LT, LE) or not self.first.number < self.second.number:
+            raise ValueError("a range runs from a lower number to a higher one")
+
+    @property
+    def sides(self) -> "tuple[CompareFigure | CompareDays, ...]":
+        return (self.first, self.second)
+
+    @property
+    def measure(self) -> "Measure":
+        return self.first.measure
 
     @property
     def column(self) -> Col:
-        return self.columns[0]
+        return self.first.column
 
     @property
-    def compared(self) -> str:
-        """The comparison as what the columns come to stands first in it."""
-        return TURNED.get(self.op, self.op) if self.turned else self.op
+    def other(self) -> Col:
+        return self.first.other
 
 
 @dataclass(frozen=True, slots=True)
@@ -915,8 +1113,13 @@ class CompareOwn:
     many patients have an age within 10% of the average" (360) was answered 'Age is at least 0.1', and "how many
     tornadoes have a dy within 10 percent of the mean dy" (6,938) 'dy is equal to 10' (the generated sweep,
     2026-12-23). The reach is the percent of the average's size, so a negative average has a band as a positive
-    one does."""
-    column: Col
+    one does.
+    measure: the column, or a figure worked out on each line from several of them, held against the same figure of every
+    line that has one: "which shops made an above-average profit" over revenue and costs, "a total above the average
+    total" over a column a subject. The average of a margin is that of the lines' margins. None of 6 such questions over
+    five made-up sheets was answered (2026-12-27): the question was read, its average at 0.99 or more, and only a column
+    could be held against its own."""
+    measure: "Col | RowArithmetic | PercentOf | Size | Across | AverageAcross | LineAmount"
     op: str
     function: str
     grain: str | None = None
@@ -925,7 +1128,9 @@ class CompareOwn:
     within: float | None = None
 
     def __post_init__(self):
-        if self.grain is not None and (self.grain not in BREAKDOWN_GRAINS or self.function not in OWN_ENDS):
+        if not isinstance(self.measure, Col) and not _of_one_line(self.measure):
+            raise ValueError("a column, or a figure worked out from the columns of one line")
+        if self.grain is not None and (not isinstance(self.measure, Col) or self.grain not in BREAKDOWN_GRAINS or self.function not in OWN_ENDS):
             raise ValueError("a date column's lines are in the latest or the earliest of its years or months")
         if self.within is not None:
             if isinstance(self.within, bool) or not isinstance(self.within, (int, float)) or not 0 < self.within < 100:
@@ -952,39 +1157,57 @@ class CompareOwn:
         else:
             raise ValueError(f"unknown figure of a column: {self.function}")
 
-
-# How two days are held against each other: by the day alone, or by the day and the time of day both cells write
-BY_DAY, BY_MOMENT = "day", "moment"
+    @property
+    def column(self) -> Col:
+        """The column, or the first of those the figure is worked out from."""
+        return measure_columns(self.measure)[0]
 
 
 @dataclass(frozen=True, slots=True)
 class CompareColumns:
     """One number cell compares with another on the same line; a line blank on either side never passes.
+    of: what of the two cells is compared where not their numbers. CELL_TEXTS: their texts, the same or not ("how many
+    trips start and end in the same zone" was answered with every trip, 89,781 for 4,543, "loans from a bank in another
+    state" with every loan, 83,656 for 50,868). CELL_DAYS: their days, the same or not, before or after ("closed the
+    day they were opened"). CELL_MOMENTS: before or after to the second, of two columns that write times (the natural
+    questions over DataBench's training tables, 2026-12-24: none of 5 such questions right).
     factor: the bound is that many times the other column's number on the line ("for how many passengers is the age at
     least double the fare" was answered 'Age is at least Fare', 593 for 412, and "for how many tornadoes is the dy at
     least double the inj" 'dy is at least inj'; the generated sweep, 2026-12-23): a bound a cell stands above, below,
-    at least or at most.
-    texts: both are text columns and hold the same text, case and spacing aside, or not the same ("how many loans went
-    to a business in another state than its bank" counted every loan, 83,656 for 50,868, 2026-12-25).
-    dated: both are columns of days, one after, before or on the day of the other, by the day or by the moment (BY_DAY,
-    BY_MOMENT): "which invoices were paid after the due date" listed every invoice and "how many shipments arrived after
-    the promised date" gave 1 for 6, 31 of 36 such questions on three sheets (made-up sheets, 2026-12-26)."""
+    at least or at most."""
     column: Col
     op: str
     other: Col
     factor: float | None = None
-    texts: bool = False
-    dated: str | None = None
+    of: str | None = None
 
     def __post_init__(self):
         if self.op not in COMPARE_OPS:
             raise ValueError(f"unknown comparison: {self.op}")
+        if self.column == self.other:
+            raise ValueError("a cell is held against another one of its line")
         if self.factor is not None:
             _multiple_bound(self.factor, self.op)
-        if self.texts and (self.op not in (EQ, NE) or self.factor is not None):
-            raise ValueError("two texts are the same or not")
-        if self.dated is not None and (self.dated not in (BY_DAY, BY_MOMENT) or self.texts or self.factor is not None or self.column == self.other):
-            raise ValueError("two different columns of days, by the day or by the moment")
+        if self.of is not None:
+            if self.of not in (CELL_TEXTS, CELL_DAYS, CELL_MOMENTS) or self.factor is not None:
+                raise ValueError("two cells of a line are compared by their numbers, their texts, their days or their moments")
+            if self.of == CELL_TEXTS and self.op not in (EQ, NE) or self.of == CELL_MOMENTS and self.op in (EQ, NE):
+                raise ValueError("two texts are the same or not, and two moments before or after each other")
+
+    @property
+    def stands(self) -> str | None:
+        """How the two cells stand, as the cells call reads it (names.SLOT_CELLS): the same or not, the first in the
+        sheet's order named first; one number above the other, or no lower than it; one date before the other, or no
+        later. A bound that is a multiple says it only where every such line has the one above the other: at least
+        double it, at most half of it."""
+        if self.op in (EQ, NE):
+            first, second = sorted((self.column, self.other), key=lambda column: column.position)
+            return f"{first.name}{self.op}{second.name}"
+        rises, strict = self.op in (GT, GE), self.op in (GT, LT) or self.factor is not None
+        if self.factor is not None and (self.factor > 1) != rises:
+            return None
+        above, below = (self.column, self.other) if rises else (self.other, self.column)
+        return f"{above.name}{GT if strict else GE}{below.name}" if self.of is None else f"{below.name}{LT if strict else LE}{above.name}"
 
 
 @dataclass(frozen=True, slots=True)
@@ -1004,9 +1227,9 @@ class CompareLine:
     with the average's line of that year, where the table holds one for every year (the generated sweep, 2026-12-25: 6
     served for 32). factor: the bound is that many times that line's number, as a CompareOwn's is of its figure: "how
     many people earn less than half of what Gita earns" counted those below her salary (made-up sheets, 2026-12-25).
-    dated: the column is one of days, held against that line's day, or its moment (BY_DAY, BY_MOMENT): "who started
-    before Ben" (made-up sheets, 2026-12-26: "how many projects finished before Harbor" counted the lines listed before
-    it, 7 for 9)."""
+    of: the column is one of days, held against that line's day, or its moment (CELL_DAYS, CELL_MOMENTS, as of a
+    CompareColumns): "who started before Ben" (made-up sheets, 2026-12-26: "how many projects finished before Harbor"
+    counted the lines listed before it, 7 for 9)."""
     column: Col | LineOrder
     op: str
     key: Col
@@ -1015,13 +1238,13 @@ class CompareLine:
     labelled: bool = False
     within: "tuple[Equals | InPeriod | InSection, ...]" = ()
     factor: float | None = None
-    dated: str | None = None
+    of: str | None = None
 
     def __post_init__(self):
         if self.op not in COMPARE_OPS:
             raise ValueError(f"unknown comparison: {self.op}")
-        if self.dated is not None and (self.dated not in (BY_DAY, BY_MOMENT) or isinstance(self.column, LineOrder) or self.factor is not None):
-            raise ValueError("a column of days against a line's own, by the day or by the moment")
+        if self.of is not None and (self.of not in (CELL_DAYS, CELL_MOMENTS) or isinstance(self.column, LineOrder) or self.factor is not None or self.of == CELL_MOMENTS and self.op in (EQ, NE)):
+            raise ValueError("a column of days against a line's own, by the day, or before or after its moment")
         if isinstance(self.column, LineOrder) and self.op not in (LT, GT):
             raise ValueError("a line's place is listed before or after the line a value names")
         if self.key.table != self.column.table or self.key == self.column or self.key.position < 0:
@@ -1186,8 +1409,8 @@ Condition: TypeAlias = Condition | Both
 Condition: TypeAlias = Condition | CompareDays     # a line's days between two of its date columns, held against a stated number
 Condition: TypeAlias = Condition | InPeriods
 Condition: TypeAlias = Condition | CompareFigure     # a figure worked out from a line's number columns, held against a number
+Condition: TypeAlias = Condition | FigureBetween     # either of the last two between two numbers
 Condition: TypeAlias = Condition | CompareEach       # several numbers of a line, each in its own column, held to one limit
-Condition: TypeAlias = Condition | CompareTogether   # and what several come to together
 
 
 def condition_count(where: tuple) -> int:
@@ -1198,7 +1421,8 @@ def condition_count(where: tuple) -> int:
 def same_but_column(condition: Condition) -> tuple:
     """What a condition says of its column, the column aside: the value, the part, the bound or the period. Two of one
     kind that say the same of the copies of a column on two tables are one condition to the question."""
-    return (type(condition).__name__, *(getattr(condition, field.name) for field in fields(condition) if field.name != "column"))
+    said = {field.name: getattr(condition, field.name) for field in fields(condition)}
+    return (type(condition).__name__, *(held for name, held in said.items() if name != "column" and not (name == "measure" and isinstance(held, Col))))
 
 
 def addresses_labels(where: tuple[Condition, ...]) -> bool:
@@ -1226,14 +1450,146 @@ def stated_bound(op: str, number: float, below: str = "") -> tuple[str, ...]:
     return coordinate(SLOT_COMPARISON, TURNED.get(op, op) if below == SIZE_BELOW else op), coordinate(SLOT_NUMBER, number_text(-number)), coordinate(SLOT_BOUNDS, BELOW_ZERO)
 
 
-def condition_coordinates(condition: Condition) -> tuple[str, ...]:
+def _quantity_coordinates(column: Col, stated: Quantity | None) -> tuple[str, ...]:
+    """What a quantity stated in a unit fills beside its numbers: the unit of each and the unit the column holds, both
+    the units call's to read."""
+    if stated is None:
+        return ()
+    return (*(coordinate(SLOT_IN_UNIT, number_text(number), unit) for number, unit in zip(stated.numbers, stated.units)), coordinate(SLOT_HELD_UNIT, column.name, stated.held))
+
+
+def _span_number_coordinates(measure, number: float | None) -> tuple[str, ...]:
+    """The unit a number is stated in where the time between two dates is held against it, the unit the measure counts."""
+    return (coordinate(SLOT_IN_UNIT, number_text(number), measure.unit),) if isinstance(measure, DaysBetween) and measure.unit is not None and number is not None else ()
+
+
+def on_side(condition: Condition, side: str) -> Condition | None:
+    """A column held against a number the question states, of the lines on one ``side`` of zero alone (LT below it, GT
+    above it) and by how far from zero they stand: over the signed amounts of a bank statement "withdrawals over 1,000"
+    are the lines below -1,000, "under 50" those between -50 and 0, and "deposits under 50" those between 0 and 50, not
+    every withdrawal with them. None of a condition that states no number above zero, or one in a unit."""
+    if isinstance(condition, Compare) and condition.stated is None and condition.number > 0 and condition.op != NE:
+        number, kept = condition.number, condition.op == LE
+        if condition.op in (LT, LE):
+            return Between(condition.column, 0.0, number, open_low=True, open_high=not kept) if side == GT else Between(condition.column, -number, 0.0, open_low=not kept, open_high=True)
+        return condition if side == GT else Compare(condition.column, {GT: LT, GE: LE}.get(condition.op, condition.op), -number)
+    if isinstance(condition, Between) and condition.stated is None and condition.low > 0:
+        return condition if side == GT else Between(condition.column, -condition.high, -condition.low, open_low=condition.open_high, open_high=condition.open_low)
+    return None
+
+
+def side_stated(condition: Condition) -> tuple[str, Condition] | None:
+    """The side of zero a condition keeps alone, and what the question states of the lines there: on_side the other way."""
+    if isinstance(condition, Compare) and condition.stated is None and condition.number:
+        side = LT if condition.number < 0 else GT
+        op = condition.op if side == GT else {LT: GT, LE: GE, EQ: EQ}.get(condition.op)
+        return (side, Compare(condition.column, op, abs(condition.number))) if op in (GT, GE, EQ) else None
+    if isinstance(condition, Between) and condition.stated is None and (condition.low >= 0 or condition.high <= 0):
+        side, low, high = (GT, condition.low, condition.high) if condition.low >= 0 else (LT, -condition.high, -condition.low)
+        opened = (condition.open_low, condition.open_high) if side == GT else (condition.open_high, condition.open_low)
+        if low:
+            return side, Between(condition.column, low, high, *opened)
+        return (side, Compare(condition.column, LT if opened[1] else LE, high)) if opened[0] else None
+    return None
+
+
+def which_is_above(condition: Condition) -> "CompareColumns | None":
+    """That the one of two columns is above the other at all, or after it: what the one less the other held above nothing
+    says, or the time from the one to the other, or how far apart the two are beside which of them it is. None of any
+    other condition."""
+    less = condition.measure if isinstance(condition, (CompareFigure, CompareDays, FigureBetween)) else None
+    less = less.measure if isinstance(less, Size) else less
+    if isinstance(less, DaysBetween):
+        return CompareColumns(less.end, GT, less.start, of=CELL_MOMENTS if less.timed else CELL_DAYS)
+    return CompareColumns(less.left, GT, less.right) if isinstance(less, RowArithmetic) and less.op == MINUS and isinstance(less.left, Col) and isinstance(less.right, Col) and less.left != less.right else None
+
+
+def whole_coordinates(condition: Condition) -> tuple[str, ...]:
+    """The coordinates of a condition the cells call reads whole, the whole's name first: two cells of a line against
+    each other (names.SLOT_CELLS), two figures of a line of which one is worked out (the formula call's, under the same
+    slot), or what one column says of its line (names.SLOT_SAYS: the value it holds, a number
+    below zero, above zero or zero, a cell filled or blank), then what the question states beside it: a multiple of the
+    other cell, at least or at most it, and the number the lines on one side of zero are kept by (side_stated). Empty of
+    any other condition."""
+    if isinstance(condition, CompareColumns) and condition.stands is not None:
+        beside = () if condition.factor is None else (coordinate(SLOT_MULTIPLE, number_text(condition.factor)), *((coordinate(SLOT_COMPARISON, condition.op),) if condition.op in (GE, LE) else ()))
+        return (coordinate(SLOT_CELLS, condition.stands), *beside)
+    if isinstance(condition, CompareFigure) and condition.stands is not None:
+        return (coordinate(SLOT_CELLS, condition.stands),)
+    said = None
+    if isinstance(condition, Equals):
+        said = f"={number_text(condition.value) if isinstance(condition.value, (int, float)) else fold(condition.value)}"
+    elif isinstance(condition, Compare) and condition.stated is None and condition.number == 0 and condition.op in (LT, GT, EQ):
+        said = f"{condition.op}0"
+    elif isinstance(condition, IsBlank):
+        said = ":filled" if condition.filled else ":blank"
+    elif (kept := side_stated(condition)) is not None:
+        side, stated = kept
+        return (coordinate(SLOT_SAYS, f"{condition.column.name}{side}0"), *(name for name in condition_coordinates(stated) if slot_of(name) != SLOT_FILTER))
+    return () if said is None else (coordinate(SLOT_SAYS, f"{condition.column.name}{said}"),)
+
+
+def among_name(condition: Condition, slot: str = SLOT_AMONG) -> str | None:
+    """The one coordinate of a condition as the among call reads it whole (names.SLOT_AMONG): one column's values kept,
+    as texts or numbers each written out, as a run of numbers, one end of it open where it reaches the column's lowest or
+    highest, as a period or as a part of the day. None of a condition that call can not read. As the shared call does
+    (``slot`` names.SLOT_SHARED): the same, of the entries looked up on the line the question names, and besides the name
+    of that line, left out."""
+    kept = None
+    listed = lambda values: f"[{','.join(json.dumps(fold(value), ensure_ascii=False) if isinstance(value, str) else number_text(value) for value in values)}]"     # noqa: E731
+    if isinstance(condition, (Equals, OneOf)) and not condition.stated:
+        kept = listed(condition.values if isinstance(condition, OneOf) else (condition.value,))
+    elif isinstance(condition, NotEquals) and slot == SLOT_SHARED:
+        kept = f"!{listed(condition.values)}"
+    elif isinstance(condition, Compare) and condition.stated is None and condition.op in (GE, LE):
+        kept = f"{number_text(condition.number)}.." if condition.op == GE else f"..{number_text(condition.number)}"
+    elif isinstance(condition, Between) and condition.stated is None and not condition.open_low and not condition.open_high:
+        kept = f"{number_text(condition.low)}..{number_text(condition.high)}"
+    elif isinstance(condition, InPeriod):
+        kept = f"p{condition.span.name}"
+    elif isinstance(condition, InHours):
+        kept = f"h{'' if condition.start is None else condition.start}-{'' if condition.end is None else condition.end}"
+    return None if kept is None else coordinate(slot, condition.column.name, kept)
+
+
+def among_condition(name: str) -> Condition:
+    """The condition an among or a shared coordinate names (among_name, read back)."""
+    owner, _, kept = name.split(":", 1)[1].partition("=")
+    table, _, position = owner.rpartition(".")
+    column = Col(table, int(position))
+    if kept.startswith(("[", "!")):
+        values = tuple(value if isinstance(value, str) else float(value) for value in json.loads(kept.removeprefix("!")))
+        if kept.startswith("!"):
+            return NotEquals(column, values[0], values[1:])
+        return Equals(column, values[0]) if len(values) == 1 else OneOf(column, values)
+    if kept.startswith("p"):
+        return InPeriod(column, period_from_name(kept[1:]))
+    if kept.startswith("h"):
+        start, _, end = kept[1:].partition("-")
+        return InHours(column, int(start) if start else None, int(end) if end else None)
+    low, _, high = kept.partition("..")
+    if low and high:
+        return Between(column, float(low), float(high))
+    return Compare(column, GE, float(low)) if low else Compare(column, LE, float(high))
+
+
+def _held_names(measure) -> tuple[str, ...]:
+    """What a condition holds a line by: its column, or each column a figure is worked out from and the figure's own name."""
+    if isinstance(measure, LineAmount):
+        return (amount_name(measure), coordinate(SLOT_FILTER, measure.price.name))
+    own = worked_name(measure)
+    return (*(coordinate(SLOT_FILTER, column.name) for column in dict.fromkeys(measure_columns(measure))), *((own,) if own is not None else ()))
+
+
+def condition_coordinates(condition: Condition, read: "Callable[[Condition], tuple[str, ...]] | None" = None) -> tuple[str, ...]:
+    """What a condition fills, part by part. read: how a side of an either, or of two parts held together, is named
+    (scoring.condition_names); by its own parts where none is given."""
+    read = read or condition_coordinates
     if isinstance(condition, Equals):
         if condition.whole:
             return ()
         value = number_text(condition.value) if isinstance(condition.value, (int, float)) else fold(condition.value)
         return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_VALUE, condition.column.name, value))
-    if isinstance(condition, (OneOf, NotEquals)) and condition.meant:
-        return coordinate(SLOT_FILTER, condition.column.name), meant_name(condition.column.name, tuple(map(fold, condition.values)), isinstance(condition, NotEquals))
     if isinstance(condition, OneOf):
         return (coordinate(SLOT_FILTER, condition.column.name), *(coordinate(SLOT_VALUE, condition.column.name, number_text(value) if condition.numbers else fold(value)) for value in condition.values))
     if isinstance(condition, NotEquals):
@@ -1242,6 +1598,10 @@ def condition_coordinates(condition: Condition) -> tuple[str, ...]:
         return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_MARKED, condition.column.name, MARK_WITHOUT if condition.negated else MARK_WITH, fold(condition.text)))
     if isinstance(condition, Contains):
         negated = (coordinate(SLOT_COMPARISON, NE),) if condition.negated else ()
+        if condition.anchor in WORDS_AT:     # the text and where it sits, as a part of a text is read, and that it stands as words of its own
+            place = () if WORDS_AT[condition.anchor] == ANYWHERE else (WORDS_AT[condition.anchor],)
+            return (coordinate(SLOT_FILTER, condition.column.name), *negated, coordinate(SLOT_CONTAINS, condition.column.name, fold(condition.text), *place),
+                    coordinate(SLOT_AS_WORDS, AS_WORD))
         if condition.anchor != ANYWHERE and condition.anchor not in ITEMS:
             return (coordinate(SLOT_FILTER, condition.column.name), *negated, coordinate(SLOT_CONTAINS, condition.column.name, fold(condition.text), condition.anchor))
         return (coordinate(SLOT_FILTER, condition.column.name), *negated, coordinate(SLOT_CONTAINS, condition.column.name, fold(condition.text)))
@@ -1255,7 +1615,8 @@ def condition_coordinates(condition: Condition) -> tuple[str, ...]:
     if isinstance(condition, Compare) and condition.stepped:     # the figure the question asks of, and the way it says it moves
         return (coordinate(SLOT_MEASURE, condition.column.name), coordinate(SLOT_STEP, STEP_FALLS if condition.op == LT else STEP_RISES))
     if isinstance(condition, Compare):
-        return (coordinate(SLOT_FILTER, condition.column.name), *stated_bound(condition.op, condition.number, condition.below))
+        return (coordinate(SLOT_FILTER, condition.column.name), *stated_bound(condition.op, condition.written, condition.below),
+                *_quantity_coordinates(condition.column, condition.stated))
     if isinstance(condition, CompareLength):
         # one item alone, or several, is what the lists call reads of the question, whether or not it states the number
         listed = tuple(coordinate(SLOT_LISTED, how) for how, held in LISTED.items() if held == (condition.op, condition.number) and not condition.measure.characters)
@@ -1266,7 +1627,7 @@ def condition_coordinates(condition: Condition) -> tuple[str, ...]:
         # ends as cells the column holds ("grades 9 through 12" over the grades 1 to 12 beside PK and KG), the range
         # scores as the pair of them does and the range question's reading decides between the two; ends the column
         # does not hold as values score nothing more (a reading scores no such value).
-        ends = (number_text(condition.low), number_text(condition.high))
+        ends = tuple(map(number_text, condition.written))
         if condition.below:
             bounds = [stated_bound(op, end, condition.below) if end else (coordinate(SLOT_COMPARISON, op), coordinate(SLOT_NUMBER, number_text(0)))     # zero is the sign the question tests
                       for op, end in zip(condition.ops, (condition.low, condition.high))]
@@ -1275,25 +1636,26 @@ def condition_coordinates(condition: Condition) -> tuple[str, ...]:
             return (coordinate(SLOT_FILTER, condition.column.name), *dict.fromkeys(name for bound in bounds for name in bound))
         if condition.open_low or condition.open_high:     # two bounds of one column: each number under its own comparison
             return (coordinate(SLOT_FILTER, condition.column.name), *(coordinate(SLOT_NUMBER, end) for end in ends),
-                    *(coordinate(SLOT_COMPARISON, op) for op in dict.fromkeys(condition.ops)))
+                    *(coordinate(SLOT_COMPARISON, op) for op in dict.fromkeys(condition.ops)), *_quantity_coordinates(condition.column, condition.stated))
+        values = () if condition.stated is not None else tuple(coordinate(SLOT_VALUE, condition.column.name, end) for end in ends)     # a quantity's ends are no cells
         return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_COMPARISON, BETWEEN),
-                *(coordinate(SLOT_NUMBER, end) for end in ends), *(coordinate(SLOT_VALUE, condition.column.name, end) for end in ends))
+                *(coordinate(SLOT_NUMBER, end) for end in ends), *values, *_quantity_coordinates(condition.column, condition.stated))
     if isinstance(condition, CompareOwn) and condition.factor is not None:     # a multiple of the figure is a bound, of an end too
-        return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_COMPARISON, condition.op), coordinate(SLOT_OWN, condition.function),
+        return (*_held_names(condition.measure), coordinate(SLOT_COMPARISON, condition.op), coordinate(SLOT_OWN, condition.function),
                 coordinate(SLOT_MULTIPLE, number_text(condition.factor)))
     if isinstance(condition, CompareOwn) and condition.deviations is not None:     # standard deviations from the average
-        return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_COMPARISON, condition.op), coordinate(SLOT_OWN, condition.function),
+        return (*_held_names(condition.measure), coordinate(SLOT_COMPARISON, condition.op), coordinate(SLOT_OWN, condition.function),
                 coordinate(SLOT_DEVIATIONS, condition.deviations))
     if isinstance(condition, CompareOwn) and condition.within is not None:     # the percent as stated: 10 ("10 percent") or the share 10% is (0.1)
-        return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_OWN, condition.function), coordinate(SLOT_WITHIN, WITHIN_SHARE),
+        return (*_held_names(condition.measure), coordinate(SLOT_OWN, condition.function), coordinate(SLOT_WITHIN, WITHIN_SHARE),
                 *(coordinate(SLOT_NUMBER, stated) for stated in dict.fromkeys((number_text(condition.within), number_text(hundredth(condition.within))))))
     if isinstance(condition, CompareOwn):     # the lines at an end hold it: the question states no comparison
         compared = () if condition.function in OWN_ENDS else (coordinate(SLOT_COMPARISON, condition.op),)
-        return (coordinate(SLOT_FILTER, condition.column.name), *compared, coordinate(SLOT_OWN, condition.function))
+        return (*_held_names(condition.measure), *compared, coordinate(SLOT_OWN, condition.function))
+    if isinstance(condition, CompareColumns) and condition.of is not None:     # two texts or two dates: the columns, and how they stand, which no word of a comparison says
+        return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_FILTER, condition.other.name), *whole_coordinates(condition))
     if isinstance(condition, CompareColumns):
-        held = tuple(coordinate(SLOT_PAIR, kind) for kind, op in PAIR_OPS.items() if op == condition.op)     # the same, or not the same
-        if condition.dated is not None:     # of two days, one is the later: which, and whether the day itself counts, no word of comparison says ("paid late", "delivered by the promised date")
-            return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_FILTER, condition.other.name), *(held or (coordinate(SLOT_PAIR, PAIR_HIGHER),)))
+        held = (coordinate(SLOT_PAIR, PAIR_OPS[condition.op]),) if condition.op in PAIR_OPS else ()     # the two figures of one cell, level or not
         multiple = () if condition.factor is None else (coordinate(SLOT_MULTIPLE, number_text(condition.factor)),)     # "at least double the fare"
         return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_FILTER, condition.other.name), coordinate(SLOT_COMPARISON, condition.op), coordinate(SLOT_COMPARISON, f"{condition.op}@{condition.column.name}"), *multiple, *held)
     if isinstance(condition, CompareLine):
@@ -1306,29 +1668,36 @@ def condition_coordinates(condition: Condition) -> tuple[str, ...]:
     if isinstance(condition, IsNumber):
         return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_BLANK, "number"))
     if isinstance(condition, Either):
-        return (*condition_coordinates(condition.first), *condition_coordinates(condition.second), coordinate(SLOT_EITHER, EITHER_OR))
+        return (*read(condition.first), *read(condition.second), coordinate(SLOT_EITHER, EITHER_OR))
     if isinstance(condition, Both):     # its two parts, each as it reads alone (a part not held with the not it states), and which of the two the kinds call reads
-        return tuple(dict.fromkeys((*condition_coordinates(condition.first), *condition_coordinates(condition.second),
+        return tuple(dict.fromkeys((*read(condition.first), *read(condition.second),
                                     coordinate(SLOT_BOTH, BOTH_WITHOUT if condition.second.negated else BOTH_AND))))
+    if isinstance(condition, FigureBetween):     # its figure and its two numbers, as the range between them; an end left out, each under its own comparison
+        names = (*read(condition.first), *read(condition.second))
+        if (condition.first.op, condition.second.op) == (GE, LE):
+            higher = _higher(condition)
+            names = (*(coordinate(SLOT_COMPARISON, BETWEEN) if slot_of(name) == SLOT_COMPARISON else name for name in names if not (slot_of(name) == SLOT_COMPARISON and "@" in name)),
+                     *(() if higher is None else (coordinate(SLOT_COMPARISON, f"{GT}@{higher.name}"),)))
+        elif (condition.first.op, condition.first.number) == (GT, 0):     # that the one is above the other at all, or after it, for which the question need write no number
+            higher = _higher(condition)
+            names = (*(() if higher is None else (coordinate(SLOT_COMPARISON, f"{GT}@{higher.name}"),)), *read(condition.second))
+        return tuple(dict.fromkeys(names))
     if isinstance(condition, CompareDays):     # both dates, the comparison and its number, and the kind the kinds call reads
         return (coordinate(SLOT_FILTER, condition.other.name), coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_COMPARISON, condition.op),
-                coordinate(SLOT_NUMBER, number_text(condition.number)), coordinate(SLOT_APART, APART_LINES))
+                coordinate(SLOT_NUMBER, number_text(condition.number)), coordinate(SLOT_APART, APART_LINES), *_span_number_coordinates(condition.apart, condition.number))
     if isinstance(condition, CompareFigure) and isinstance(condition.worked, LineAmount):     # what a line comes to, held as its price would be
         return (amount_name(condition.worked), coordinate(SLOT_FILTER, condition.worked.price.name), coordinate(SLOT_COMPARISON, condition.op), coordinate(SLOT_NUMBER, number_text(condition.number)))
-    if isinstance(condition, CompareTogether):     # what the columns come to together, and which they are, the comparison and what it is with
-        limit = coordinate(SLOT_OWN, condition.own) if condition.own is not None else coordinate(SLOT_HELD_TO, condition.other.name) if condition.other is not None else coordinate(SLOT_NUMBER, number_text(condition.number))
-        return (coordinate(SLOT_COMES_TO, condition.how), added_name(condition.columns), coordinate(SLOT_COMPARISON, condition.op), limit)
     if isinstance(condition, CompareFigure):     # each column as a condition's, the comparison and its number, how the figure is worked out, and which of two is the first
         own = worked_name(condition.measure)
         if worked_in_steps(condition.measure):      # the figure's own name, or that of the one a column is held against; against 0 no comparison is stated
             other = worked_name(condition.measure.right)
             stated = (coordinate(SLOT_COMPARISON, condition.op), coordinate(SLOT_NUMBER, number_text(condition.number))) if condition.number != 0 else ()
             return (own, *((other,) if other is not None else ()), *(coordinate(SLOT_FILTER, column.name) for column in dict.fromkeys(measure_columns(condition.measure))), *stated)
-        apart, op = isinstance(condition.measure, Size), {Across: PLUS, PercentOf: PERCENT_OP}.get(type(condition.worked)) or condition.worked.op
+        apart, op = isinstance(condition.measure, Size), {Across: PLUS, PercentOf: PERCENT_OP, AverageAcross: WORKED_AVERAGE}.get(type(condition.worked)) or condition.worked.op
         first = (coordinate(SLOT_COMPARISON, f"{condition.op}@{condition.column.name}"),) if op in (MINUS, OVER) and not apart else ()     # neither of two so far apart is
         one = (coordinate(SLOT_FIGURES, FIGURES_ONE),) if apart and (condition.op, condition.number) == (EQ, 1) else ()     # what the figures call reads, stated or not
         return (*(coordinate(SLOT_FILTER, column.name) for column in dict.fromkeys(measure_columns(condition.worked))), coordinate(SLOT_COMPARISON, condition.op),
-                coordinate(SLOT_NUMBER, number_text(condition.number)), *(() if op == PERCENT_OP else (coordinate(SLOT_FIGURES, FIGURES_LINES, op),)), *first, *one, *((own,) if own is not None else ()))
+                coordinate(SLOT_NUMBER, number_text(condition.number)), *(() if op in (PERCENT_OP, WORKED_AVERAGE) else (coordinate(SLOT_FIGURES, FIGURES_LINES, op),)), *first, *one, *((own,) if own is not None else ()))
     if isinstance(condition, CompareEach):     # how many of them, which columns, the comparison and its number, and the number of them the question states
         counted = (coordinate(SLOT_NUMBER, number_text(condition.counted)),) if condition.counted is not None and condition.counted > 1 else ()
         return (coordinate(SLOT_LIMIT, condition.how), coordinate(SLOT_LIMITED, condition.column.table, peers_name(tuple(column.position for column in condition.columns))),
@@ -1371,6 +1740,36 @@ def says_enough(filled: Sequence[bool], naming: Sequence[bool] = ()) -> bool:
 
 
 # ------------------------------------------------------------------------------------------------------------ forms
+def _times_shown(timed: tuple[Col, ...], shown: tuple[Col, ...]) -> bool:
+    """Whether the columns read with their time of day are among those shown, each once."""
+    return len(set(timed)) == len(timed) and all(isinstance(column, Col) and column.position >= 0 and column in shown for column in timed)
+
+
+def _parts_shown(program: "Show | Rank") -> bool:
+    """Whether the parts of its days a program shows are one for each shown column, each of a column of the table's own
+    that is shown as its day alone."""
+    return not program.parts or (len(program.parts) == len(program.shown) and any(program.parts)
+                                 and all(part is None or part in DAY_SAID and isinstance(column, Col) and column.position >= 0 and column not in program.timed
+                                         for column, part in zip(program.shown, program.parts)))
+
+
+def end_of_days(program: "Program") -> "Agg | Breakdown | None":
+    """The first or the last day a ranking shows as a part of it (Rank.own_day), alone or of each group ("what year did
+    each label start"), as the figure that part is of: the earliest day of the same lines. None for any other program, and
+    for a place below the top."""
+    if not isinstance(program, Rank) or not program.own_day or program.several or program.nth > 1:
+        return None
+    function = MIN if program.direction == LOWEST else MAX
+    if program.each is None:
+        return Agg(function, program.measure, program.table, program.where)
+    return Breakdown(function, program.measure, program.table, (program.each,), program.where, grain=program.each_grain)
+
+
+def shown_as(program: "Show | Rank") -> tuple[tuple[Col, str | None], ...]:
+    """Each column a program shows with the part of its day it is said as, None for one shown as its cell."""
+    return tuple(zip(program.shown, program.parts or (None,) * len(program.shown)))
+
+
 @dataclass(frozen=True, slots=True)
 class Show:
     """The cell at a labelled line and named column (the first such line, printed lines included), or with listing=True the distinct values on the kept data lines: of one column, or of several shown columns their distinct combinations ("customer name and product name for each purchase"), each in the order its first line stands; a line blank in one of two is in none, and of three or more one that fills fewer than two of them (says_enough).
@@ -1389,8 +1788,14 @@ class Show:
     order  a listing in its own order and not the sheet's ("the customers in alphabetical order", "the dates, latest
            first"): its first shown column's numbers or days, or its texts A to Z, the lowest first (LOWEST) or the
            highest (HIGHEST). Of every line (``every``), in the order of the column ``by`` ("sort the table by price").
-    timed  a listing tells the days of a column that writes times apart by their times too, and shows each with its own:
-           "when did Ann log in?" of two logins on one day is two times, "on which days did Ann log in?" one day."""
+    timed  the shown date columns read with the time of day each cell writes, as DateOf.timed is: "when did order 1010
+           come in" is a day and a time, and the different values of such a column are its different moments ("list
+           all the times Di called"), where without it they are its different days ("on which days did Di call").
+    parts  the part of its day each shown column is said as (names.DAY_SAID), None for one shown as its cell, and none at
+           all where every column is: "what year was Paper Boats released" is 2008 and "what day of the week" Tuesday,
+           where the day itself, 2008-04-08, was served with no warning (made-up albums and staff, 2026-12-28: 1 of 13
+           such questions right). The different values of such a column are its different years ("in which years did Blue
+           release an album")."""
     table: str
     shown: tuple[Col, ...]
     where: tuple[Condition, ...] = ()
@@ -1402,17 +1807,20 @@ class Show:
     magnitude: bool = False
     order: str | None = None
     by: Col | None = None
-    timed: bool = False
+    timed: tuple[Col, ...] = ()
+    parts: tuple[str | None, ...] = ()
 
     def __post_init__(self):
         if not self.shown:
             raise ValueError("a show names a column")
-        if self.timed and (not self.listing or self.every):
-            raise ValueError("a list of different days tells their times apart; one line, and every line, shows its cells")
+        if not _parts_shown(self) or self.parts and (self.every or self.across or self.magnitude):
+            raise ValueError("a part of a day is one of a day the show shows")
         if self.order is not None and (self.order not in DIRECTIONS or not self.listing or self.shown[0].position < 0 or addresses_printed(self.where)):
             raise ValueError("a listing of a table's data lines stands in the order of one of its columns, the lowest first or the highest")
         if (self.by is not None) != (self.every and self.order is not None) or (self.by is not None and (self.by.table != self.table or self.by.position < 0)):
             raise ValueError("every line in order is in the order of a column of the table, and no other listing names one")
+        if not _times_shown(self.timed, self.shown) or (self.timed and self.magnitude):
+            raise ValueError("a cell read with its time of day is one the show shows")
         if self.listing and len(set(self.shown)) != len(self.shown):
             raise ValueError("a list shows each column once")
         if self.step is not None and (self.step not in (AFTER, BEFORE) or self.listing or not self.where):
@@ -1548,15 +1956,18 @@ class Agg:
                                       or min(self.also.position, self.measure.position) < 0 or self.items or self.grain is not None or self.magnitude or self.summaries
                                       or self.cells or self.taken is not None or addresses_labels(self.where)):
             raise ValueError("the pairs two columns of the table make on its lines are counted apart, and nothing else")
-        if self.grain is not None and (self.grain not in (*BREAKDOWN_GRAINS, *STORED_GRAINS) or self.function != COUNT_DISTINCT or self.items or self.magnitude or self.summaries):
-            raise ValueError("a date column's years, months, weeks, quarters, half years or decades are counted apart, and nothing else")
+        if self.grain is not None and (not (self.grain in BREAKDOWN_GRAINS or groups_held(self.grain)) or self.function != COUNT_DISTINCT or self.items or self.magnitude or self.summaries):
+            raise ValueError("a date column's years or months, or a column's groups no column lists, are counted apart, and nothing else")
         if self.summaries and (self.function not in SUMMED_IN or self.cells or self.taken is not None or addresses_printed(self.where)):
             raise ValueError("a figure of every line the conditions keep reads the summary lines beside the lines they stand for")
         if isinstance(self.measure, DateOf) and (self.function not in (MIN, MAX) or self.cells or self.magnitude or self.summaries or self.taken is not None):
             raise ValueError("of a date column's days a figure is the earliest or the latest")
-        if isinstance(self.measure, (DaysBetween, YearsBetween)) and (self.function not in NUMBER_AGGREGATES or measure_columns(self.measure)[0].table != self.table or self.cells or self.magnitude
+        if isinstance(self.measure, (DaysBetween, YearsBetween)) and (self.function not in (*NUMBER_AGGREGATES, *SERIES_AGGREGATES) or measure_columns(self.measure)[0].table != self.table or self.cells or self.magnitude
                                                       or self.summaries or self.taken is not None or addresses_labels(self.where)):
-            raise ValueError("of the days between a line's two dates a figure is their average, highest, lowest or total over the data lines kept")
+            raise ValueError("of the days between a line's two dates a figure is their average, highest, lowest, median, total or standard deviation over the data lines kept")
+        if isinstance(self.measure, InUnit) and (self.function not in (*NUMBER_AGGREGATES, *SERIES_AGGREGATES) or self.measure.column.table != self.table or self.cells
+                                                 or self.magnitude or self.taken is not None):
+            raise ValueError("of a column's figures in another unit a figure is their average, highest, lowest, median, total or standard deviation")
         if self.items and (self.function != COUNT_DISTINCT or self.cells or self.magnitude or self.taken is not None):
             raise ValueError("a list's items are counted apart, and nothing else")
         if self.cells and (self.function not in CELL_AGGREGATES or not isinstance(self.measure, Across) or self.magnitude or self.taken is not None):
@@ -1588,12 +1999,39 @@ class Agg:
             raise ValueError("a distinct count reads a column")
 
 
+def ranges_of_a_number(grain: str | None) -> bool:
+    """Whether a key's groups are ranges of its own numbers. A figure of those same numbers says something of them ("total
+    payroll for each salary band"), as it does of no group a column's own values make."""
+    return grain is not None and grain.partition(":")[0] in (GRAIN_WIDTH, GRAIN_RANGES)
+
+
+def groups_held(grain: str | None) -> bool:
+    """Whether a grain names groups no column lists (names.GROUP_GRAINS) as they must be spelled: a day's group by its
+    name alone, equally long runs of years and equally wide ranges by a width above 0, stated ranges by two or more in
+    ascending order, a number alone one of them ("0, 1-5, 6+")."""
+    if not worked_group(grain):
+        return False
+    kind, _, spelled = grain.partition(":")
+    if kind in DAY_GROUPS:
+        return not spelled
+    if kind != GRAIN_RANGES:
+        return float(spelled) > 0
+    bands = bands_named(spelled)
+    return len(bands) > 1 and all(band.low < band.high or band.held and band.low == band.high for band in bands) and all(before.high <= after.low for before, after in zip(bands, bands[1:]))
+
+
 @dataclass(frozen=True, slots=True)
 class Named:
     """The line or the group a value names: the group whose key is the value, or the first data line whose cell of the
     column is, among the lines a program's conditions keep."""
     column: Col
     value: str
+
+
+def _counted_beside(measure, table: str, keys: tuple[Col, ...]) -> bool:
+    """Whether a measure is a column of the table whose different values can be counted for each group of the keys: a
+    column of cells, and none of the keys."""
+    return isinstance(measure, Col) and measure.table == table and measure.position >= 0 and measure not in keys
 
 
 @dataclass(frozen=True, slots=True)
@@ -1611,7 +2049,10 @@ class Rank:
     grain  a group rank's key is a date column grouped by its year-month, its year or its month of any year (GRAINS:
            "which year had the most hires", "which month were the most games played"), the group's cell '2026-08', 2026,
            or the month as the column writes it ("October"; its number where the cells name it in digits alone, 10);
-           None groups by the key's values.
+           None groups by the key's values. Or the groups no column lists (names.GROUP_GRAINS): a date key's quarters,
+           half-years, weeks or runs of years ("which quarter had the highest total"), weekdays against weekends, a
+           number key's ranges, equally wide ("which ten-year age group gives the most") or as the question writes them
+           ("the most common age range (0-18, 18-30, 30-50, 50+)"), a line in none of them in no group.
     nth    the place of the ranking the answer stands at: 1, its top with every tied one; above 1, the one line or
            group that stands there alone ("the second highest rent", "the third most common category"), the places
            before it skipped, a tie broken by sheet order (a line) or by the key (a group). Up to NTH_MOST. Where the
@@ -1626,12 +2067,6 @@ class Rank:
     items  a group rank's key is a list column (CatalogTable.list_columns) whose cells' items are its groups, each line
            counted once for each item it holds ("the most mentioned user", "the top 4 mentioned names": the items of
            "['Alice', 'Bob']" are Alice and Bob, where its whole cell is one group without it); a count alone.
-    bands  the ranges the question states as a number key's groups ("the most common age range (0-18, 18-30, 30-50,
-           50+)"), each as it writes it, the lowest first: each line is in the range that holds its number
-           (semantics.band_of), a line outside them all in none; by a count, a total, an average, a lowest or a highest.
-           ``band_unit``: what the question counts them in where the column's figures stand in another unit
-           (semantics.counted_in): "%" of a column held out of one, "min" of lengths written "3:45", "e3" of a column in
-           thousands under ranges written in full.
     figure a group rank answers with the top group's figure, the group beside it ("how many songs were released in the
            year with the most releases" is 489, of 2020): the same ranking, the figure the answer where the question
            asks a number. One group, the top one.
@@ -1651,9 +2086,24 @@ class Rank:
            order, tied ones by sheet order (a line or a peer column) or by the key (a group), or as the question states
            (``tie``). "Rank the players by touchdowns", "list the shippers from most orders to fewest" and "products from
            cheapest to most expensive" had no form until 2026-12-25: the list in sheet order was answered, or the top one.
+    second the groups of the second key, as ``grain`` is of the first ("which month and region had the highest total",
+           "the busiest day of the week and hour"), as a breakdown's second grain (Breakdown).
+    each   the ranking is asked inside every group this column makes of the kept lines ("who is the highest paid
+           employee in each department", "each customer's latest order", "the best-selling product of every region"), not
+           over all of them: the number asked, the place and the ties hold inside each group, the answer gives the group's
+           cell before each of its rows, and the groups stand in the order of their cells. A line blank in it is in none.
+    each_grain  the groups of that column, as ``grain`` is of a key's ("the top seller of each month"); never ranges of a
+           number, whose texts do not stand in the order of their numbers.
+    timed  a line's shown date columns read with the time of day each cell writes, as Show.timed ("what time was the
+           longest call made").
+    parts  the part of its day each of a line's shown columns is said as, as Show.parts ("what year did the best-selling
+           album come out", "in what year was the first one released").
     ends   both ends of the ranking: every line, group or peer column whose figure is the highest, then every one whose
            figure is the lowest, each with its figure. "Which region had the most revenue and which had the least?" was
            answered with one of the two (2026-12-26).
+    power  its figures in the size the question names for them ("the five biggest deals, in thousands"), by the size's
+           power of ten (STATED_SIZES), and written, the power of ten the sheet writes them in (engine/program/units.py):
+           the same lines, groups or columns in the same order, each figure over that size. 0: as the sheet writes them.
     blanks a peer rank of the table's own columns (no peers named: each of them, no split part and no column a link
            reaches) by their blank cells over the data lines, the most first, every tied column kept ("which column
            has the most missing values"); a blank is what IsBlank reads. A column with no blank cell has none to
@@ -1663,7 +2113,7 @@ class Rank:
     table: str
     direction: str = HIGHEST
     where: tuple[Condition, ...] = ()
-    measure: Measure | None = None
+    measure: "Measure | GroupCalc | None" = None
     shown: tuple[Col, ...] = ()
     key: Col | None = None
     function: str | None = None
@@ -1676,7 +2126,6 @@ class Rank:
     tie: str | None = None
     items: bool = False
     figure: bool = False
-    bands: tuple[str, ...] = ()
     place: Named | None = None
     also: Col | None = None
     # the table's own columns ranked by their blank cells: "which column has the most missing values" was answered by
@@ -1687,8 +2136,14 @@ class Rank:
     # answered with the best cuisine of any size, over the restaurants whose id is at least 100 (2026-12-25)
     kept: "Groups | None" = None
     every: bool = False
+    second: str | None = None
+    each: Col | None = None
+    each_grain: str | None = None
+    timed: tuple[Col, ...] = ()
     ends: bool = False
-    band_unit: str = ""
+    power: int = 0
+    written: int = 0
+    parts: tuple[str | None, ...] = ()
 
     @property
     def several(self) -> bool:
@@ -1701,38 +2156,61 @@ class Rank:
         return None if self.every else self.count
 
     @property
+    def own_day(self) -> bool:
+        """Whether the day it ranks lines by is the day it shows, said as a part of it ("what year was the first album
+        released"): tied lines hold one day, so one of them stands for them."""
+        return bool(self.parts) and isinstance(self.measure, DateOf) and self.shown == (self.measure.column,)
+
+    @property
     def values(self) -> bool:
         """A place below the top asked of the column's own number (``nth``): its places are the column's different
         numbers, each once. A tie the question states an order for is among lines, and so is any line shown beside."""
         return self.entity == ENTITY_LINE and self.nth > 1 and self.tie is None and isinstance(self.measure, Col) and self.shown == (self.measure,)
 
     def __post_init__(self):
-        if self.also is not None and (self.entity != ENTITY_GROUP or self.key is None or self.also == self.key or self.also.table != self.table
-                                      or min(self.also.position, self.key.position) < 0 or self.grain is not None or self.items or self.bands or self.place is not None
+        if not _times_shown(self.timed, self.shown) or (self.timed and self.entity != ENTITY_LINE):
+            raise ValueError("a cell read with its time of day is one a ranking of lines shows")
+        if not _parts_shown(self) or self.parts and (self.entity != ENTITY_LINE or self.tie is not None and self.parts[0] is not None):
+            raise ValueError("a part of a day is one of a day a ranking of lines shows")
+        _in_a_size(self, self.place is None and not self.blanks and not isinstance(self.measure, (LineOrder, DateOf)))
+        if (self.function == GROUP_CALC) != isinstance(self.measure, GroupCalc):
+            raise ValueError("a figure worked out for each group is a calculation of two of the group's figures")
+        if self.function == GROUP_CALC and (self.entity != ENTITY_GROUP or self.also is not None or self.place is not None or self.items or self.measure.table != self.table
+                                            or addresses_printed(self.where)):
+            raise ValueError("a figure worked out for each group ranks one key's groups of data lines, and nothing else")
+        if self.second is not None and (self.also is None or not (self.second in GRAINS or groups_held(self.second))):
+            raise ValueError("a second grain is of a pair's second key, as the first is of its first")
+        if self.also is not None and (self.entity != ENTITY_GROUP or self.key is None or not makes_pairs(self.key, self.grain, self.also, self.second) or self.also.table != self.table
+                                      or min(self.also.position, self.key.position) < 0 or self.items or self.place is not None
                                       or self.tie is not None or self.figure or self.by_size or addresses_labels(self.where)):
             raise ValueError("a second key ranks the pairs two columns of the table make on its lines, by a count or a figure, and nothing else")
         if self.every and (self.count != 1 or self.nth != 1 or self.place is not None or self.figure or self.blanks or self.mark is not None or isinstance(self.measure, LineOrder)
-                           or (self.entity == ENTITY_LINE and not self.shown)):
+                           or (self.entity == ENTITY_LINE and not self.shown) or self.each is not None):
             raise ValueError("a whole ranking is every line, group or peer column in the order of a figure, and no place or number of it")
         if self.ends and (self.direction != HIGHEST or self.count != 1 or self.nth != 1 or self.every or self.place is not None or self.figure or self.blanks or self.mark is not None or self.tie is not None
-                          or self.items or self.bands or self.also is not None or self.kept is not None or self.by_size or isinstance(self.measure, LineOrder) or (self.entity == ENTITY_LINE and not self.shown)):
+                          or self.items or self.also is not None or self.kept is not None or self.by_size or self.each is not None or isinstance(self.measure, LineOrder) or (self.entity == ENTITY_LINE and not self.shown)):
             raise ValueError("both ends of a ranking are the lines, groups or peer columns of its highest and its lowest figure, the highest first, and no place or number of it")
         if self.kept is not None and (self.entity != ENTITY_GROUP or self.kept.listing or (self.kept.table, self.kept.key, self.kept.where) != (self.table, self.key, self.where)
                                       or self.function not in (COUNT, *NUMBER_AGGREGATES) or not (self.measure is None or isinstance(self.measure, Col)) or self.measure == self.key
-                                      or self.grain is not None or self.items or self.bands or self.place is not None or self.also is not None or self.by_size):
+                                      or self.grain is not None or self.items or self.place is not None or self.also is not None or self.by_size or self.each is not None):
             raise ValueError("the groups ranked are those of the ranking's own key and lines a figure of theirs keeps, by a count or a figure of one other column")
+        if self.each is None and self.each_grain is not None:
+            raise ValueError("a grain of the groups a ranking is asked inside is of a column that makes them")
+        if self.each is not None and (self.entity not in (ENTITY_LINE, ENTITY_GROUP) or self.each.table != self.table or (self.each.position == SECTION and self.each_grain is not None)
+                                      or self.also is not None or self.place is not None or self.figure or self.items or addresses_printed(self.where)
+                                      or not (self.each_grain is None or self.each_grain in (*BREAKDOWN_GRAINS, GRAIN_WEEKDAY, GRAIN_HOUR) or groups_held(self.each_grain))
+                                      or ranges_of_a_number(self.each_grain) or (self.each_grain is None and self.each in self.shown and self.each not in self.timed)
+                                      or (self.key is not None and not held_inside(self.each, self.each_grain, self.key, self.grain))):
+            raise ValueError("a ranking inside each group ranks the group's data lines, or another key's groups among them, and nothing else")
         if self.place is not None:
-            if (self.entity not in (ENTITY_LINE, ENTITY_GROUP) or self.count != 1 or self.nth != 1 or self.tie is not None or self.figure or self.items or self.bands
-                    or self.by_size or self.mark is not None or self.grain is not None or isinstance(self.measure, LineOrder) or self.shown
+            if (self.entity not in (ENTITY_LINE, ENTITY_GROUP) or self.count != 1 or self.nth != 1 or self.tie is not None or self.figure or self.items
+                    or self.by_size or self.mark is not None or not (self.grain is None or self.grain == GRAIN_YEAR or groups_held(self.grain))
+                    or isinstance(self.measure, LineOrder) or self.shown
                     or not isinstance(self.place.value, str) or self.place.column.table != self.table or self.place.column.position < 0
                     or addresses_labels(self.where)):
                 raise ValueError("a place is the one a named line or group holds among the lines ranked by a figure, and nothing is shown beside it")
             if self.entity == ENTITY_GROUP and self.place.column != self.key:
                 raise ValueError("a group's place names a value of the ranking's key")
-        if self.bands and (self.entity != ENTITY_GROUP or self.function not in (COUNT, *NUMBER_AGGREGATES) or self.grain is not None or self.items or self.by_size or not band_ends(self.bands)):
-            raise ValueError("stated ranges group a number key's lines, by a count or a figure of theirs")
-        if self.band_unit and not self.bands or not is_range_unit(self.band_unit):
-            raise ValueError(f"stated ranges are counted in percent, in a unit of time or at a power of ten: {self.band_unit}")
         if self.figure and (self.entity != ENTITY_GROUP or self.count != 1 or self.nth != 1):
             raise ValueError("the figure of a ranking is its top group's, and nothing else")
         if self.items and (self.entity != ENTITY_GROUP or self.function != COUNT or self.grain is not None or self.by_size):
@@ -1740,12 +2218,12 @@ class Rank:
         if self.tie is not None and (self.tie not in TIES or self.entity == ENTITY_PEER or self.mark is not None or isinstance(self.measure, LineOrder)
                                      or (self.entity == ENTITY_LINE and (not self.shown or self.shown[0].position < 0))):
             raise ValueError("a stated order for ties breaks a ranking of lines by a shown column of the table, or of groups by their key")
-        if self.grain is not None and (self.grain not in GRAINS or self.entity != ENTITY_GROUP):
-            raise ValueError("only a group rank groups a date key by its year-month, year, month of any year or day of the week")
+        if self.grain is not None and (not (self.grain in GRAINS or groups_held(self.grain)) or self.entity != ENTITY_GROUP):
+            raise ValueError("only a group rank groups a date key by its year-month, year, month of any year or day of the week, or a key by groups no column lists")
         if type(self.nth) is not int or not 1 <= self.nth <= NTH_MOST:
             raise ValueError("a rank's place is the first to the fifth")
-        if self.nth > 1 and (self.count != 1 or self.entity == ENTITY_PEER or isinstance(self.measure, LineOrder) or self.mark is not None):
-            raise ValueError("the nth of a ranking is one line or one group, ranked by a figure")
+        if self.nth > 1 and (self.count != 1 or self.entity == ENTITY_PEER or self.mark is not None):
+            raise ValueError("the nth of a ranking is one line or one group, ranked by a figure or by where the line stands")
         if not isinstance(self.count, int) or self.count < 1 or (self.count > 1 and self.entity == ENTITY_PEER and self.count >= len(self.peers)):
             raise ValueError("a rank keeps one or more lines or groups, or fewer peer columns than it compares")
         if self.entity not in RANK_ENTITIES:
@@ -1755,13 +2233,13 @@ class Rank:
         if self.entity == ENTITY_LINE and (self.measure is None or (not self.shown and self.place is None and not (self.count > 1 and isinstance(self.measure, Words)))):
             raise ValueError("a line rank shows a column and ranks a measure; only several lines ranked by words may show the words alone, and a place shows none")
         if self.entity == ENTITY_GROUP:
-            if self.key is None or self.function not in (*NUMBER_AGGREGATES, COUNT, COUNT_DISTINCT, RATIO, *SERIES_AGGREGATES) or (self.function == COUNT) != (self.measure is None):
+            if self.key is None or self.function not in (*NUMBER_AGGREGATES, COUNT, COUNT_DISTINCT, RATIO, *SERIES_AGGREGATES, GROUP_CALC) or (self.function == COUNT) != (self.measure is None):
                 raise ValueError("a group rank needs a key, and a function over a measure or a count")
-            if self.function == COUNT_DISTINCT and (not isinstance(self.measure, Col) or self.measure == self.key or self.by_size or self.figure or self.items or self.bands or self.also is not None or self.place is not None):
-                raise ValueError("the different values of another column rank a key's groups, and nothing else")
+            if self.function == COUNT_DISTINCT and (not _counted_beside(self.measure, self.table, (self.key,)) or self.by_size or self.also is not None or self.place is not None or addresses_printed(self.where)):
+                raise ValueError("a key's groups are ranked by how many different values of another column their data lines hold, and nothing else")
             if self.function == RATIO and (not one_over_another(self.measure) or self.by_size or self.also is not None):
                 raise ValueError("the totals of the two parts of one figure over another rank a key's groups, and nothing else")
-            if self.function in SERIES_AGGREGATES and (not isinstance(self.measure, Col) or self.by_size or self.figure or self.items or self.bands or self.also is not None or self.place is not None):
+            if self.function in SERIES_AGGREGATES and (not isinstance(self.measure, Col) or self.by_size or self.figure or self.items or self.also is not None or self.place is not None):
                 raise ValueError("a median or a standard deviation ranks a key's groups by a number column, and nothing else")
         if self.blanks:
             if (self.entity != ENTITY_PEER or self.peers or self.direction != HIGHEST or self.where or self.measure is not None or self.function is not None
@@ -1775,22 +2253,91 @@ class Rank:
 @dataclass(frozen=True, slots=True)
 class Calc:
     """The difference, sum or ratio of two programs that each give one number. magnitude states the result by its size.
-    powers: two figures written in two units of magnitude, worked out in full (RowArithmetic.powers)."""
+    powers: two figures written in two units of magnitude, worked out in full (RowArithmetic.powers).
+    unit: the time between a date column's two ends (day_spread) told in that unit of time, None in days; to the second
+    where its days are read with the time of day their cells write (DateOf.timed). "How many hours passed between the
+    first call and the last call" and "how many weeks are there between" the two were answered with the longest call
+    less the shortest one (the made-up sheets of times, 2026-12-25)."""
     left: "Program"
     op: str
     right: "Program"
     magnitude: bool = False
     powers: tuple[int, int] = (0, 0)
+    unit: str | None = None
 
     def __post_init__(self):
         if self.op not in CALC_OPS:
             raise ValueError(f"unknown calc operator: {self.op}")
         _powers_of_ten(self.powers)
+        spread = day_spread(self)
+        if self.unit is not None and (self.unit not in SPANS or not spread) or spread and self.unit is None and self.left.measure.timed:
+            raise ValueError("the time between a date column's two ends is told in a unit of time, and nothing else is")
         if group_gap(self) is not None:     # the two ends of one ranking of groups, each one number (group_gap)
             return
         for side in (self.left, self.right):
             if not isinstance(side, (Show, Agg, Calc)) or (isinstance(side, Show) and (side.listing or len(side.shown) != 1)):
                 raise ValueError("a calc reads two programs of one number each")
+
+
+@dataclass(frozen=True, slots=True)
+class GroupCalc:
+    """A figure worked out for each group of a key, out of two figures of the group's own lines: what a breakdown gives
+    each group, or a group rank ranks them by, in place of one aggregate. "What percentage of orders were returned in
+    each region" was answered with each region's count, "which region has the highest return rate" by the count too, and
+    "for each region, how much more was sold in march than in january" with one of the two months (the made-up sheets of
+    the review, 2026-12-25: 17 of 54 such questions right, 12 of them the controls that ask no calculation).
+
+    calc    one figure less or over another, each an aggregate of the group's lines (a count, a total, an average, a
+            lowest or a highest), or the change from one to the other as a share of the first (change_sides). Each
+            figure's ``where`` holds the conditions it alone reads: the lines both read are the program's own ``where``.
+              returned over all               COUNT where Status is Returned, over COUNT
+              March less January              SUM(Amount) where Date is in March, less SUM(Amount) where Date is in January
+              the gap within a group          MAX(Amount) less MIN(Amount)
+            Two totals of the same lines, the one over the other, are one figure over another of the group's lines
+            together, which has a form of its own (names.RATIO: "cost per signup by channel").
+    whole   the right figure is of every group's lines together, not of the group's own ("what percentage of total sales
+            came from each region", "each region's average less the overall average"): the kept lines, those with no key
+            among them.
+
+    A figure of no line is 0 where it counts or adds, so a region that returned nothing has a rate of 0, and none where
+    it is an average, a lowest or a highest: that group has no figure and is not shown, nor is one whose divisor is 0."""
+    calc: Calc
+    whole: bool = False
+
+    def __post_init__(self):
+        change = change_sides(self.calc)
+        if change is None and self.calc.op not in (MINUS, OVER) or self.calc.magnitude or self.whole and change is not None:
+            raise ValueError("a group's figure is one of its figures less or over another, or the change between them as a share of the first")
+        for figure in self.figures:
+            if (not isinstance(figure, Agg) or figure.function not in (COUNT, *NUMBER_AGGREGATES) or figure.taken is not None or figure.items or figure.cells or figure.summaries
+                    or figure.magnitude or figure.table != self.figures[0].table or isinstance(figure.measure, (DateOf, LineOrder)) or addresses_printed(figure.where)):
+                raise ValueError("a group's figure is worked out of two aggregates of its data lines")
+            if any(isinstance(part, (CompareOwn, CompareLine)) for condition in figure.where for part in getattr(condition, "sides", (condition,))):
+                raise ValueError("the lines one figure of a group reads alone are told by their own cells, not by another figure of the table")
+        left, right = self.figures
+        if self.whole and right.where or not self.whole and left == right or set(left.where) & set(right.where):
+            raise ValueError("a condition both figures read is the program's own, and the two figures differ")
+        if change is None and self.calc.op == OVER and left.function == right.function == SUM and not self.whole and not self.conditions:
+            raise ValueError("one total over another of the same lines is one figure over another (names.RATIO)")
+
+    @property
+    def figures(self) -> "tuple[Agg, Agg]":
+        """Its two figures, the one on the left first; of a change, what it came to, then where it started."""
+        return change_sides(self.calc) or (self.calc.left, self.calc.right)
+
+    @property
+    def table(self) -> str:
+        return self.figures[0].table
+
+    @property
+    def conditions(self) -> tuple[Condition, ...]:
+        """The conditions one of its figures alone reads, each once."""
+        return tuple(dict.fromkeys(condition for figure in self.figures for condition in figure.where))
+
+    @property
+    def divides(self) -> bool:
+        """Whether it is a share or a ratio, which a divisor of 0 leaves without a figure."""
+        return self.calc.op == OVER
 
 
 @dataclass(frozen=True, slots=True)
@@ -1814,7 +2361,10 @@ class Check:
 
     said    a versus answered in the question's own two words ("more or less than 2126", "before or after the 3S"): the
             first when left is above the number (or right's number), the second when below; equal, or a blank side, says
-            nothing. It states no comparison (op is None): which word holds is the answer."""
+            nothing. It states no comparison (op is None): which word holds is the answer.
+
+    stated  the quantity the question writes in a unit (Quantity) where a figure of a column is held against it: "is the
+            average call longer than 5 minutes" over a column of seconds holds the average against 300."""
     quantifier: str
     left: "Program"
     op: str | None = None
@@ -1823,10 +2373,19 @@ class Check:
     text: str | None = None
     said: tuple[str, str] | None = None
     below: str = ""         # the number is stated as how far below zero the figure lies (SIZE_BELOW, stated_bound)
+    stated: Quantity | None = None
+
+    @property
+    def written(self) -> float | None:
+        """The number as the question writes it."""
+        return self.number if self.stated is None else self.stated.numbers[0]
 
     def __post_init__(self):
         if self.quantifier not in QUANTIFIERS:
             raise ValueError(f"unknown quantifier: {self.quantifier}")
+        if self.stated is not None and (self.quantifier != VERSUS or self.stated.converted != (self.number,) or not isinstance(self.left, Agg) or not isinstance(self.left.measure, Col)
+                                        or self.left.function not in (*NUMBER_AGGREGATES, *SERIES_AGGREGATES)):
+            raise ValueError("a figure of a column is held against the quantity the question states, in the unit the column holds")
         if self.said is not None:
             if self.quantifier != VERSUS or self.op is not None or self.text is not None:
                 raise ValueError("said words answer a versus that states no comparison")
@@ -1912,12 +2471,13 @@ def _reads_a_column_twice(program: "Calc") -> bool:
     Two figures sharing a column are two where the calculation itself reads it twice: a difference as a share of one of
     its two sides (a percent change from one column to another, a margin), a product or a rate's share over one of its
     factors (an average weighted by it), a column over itself and another together (the games won of those won and lost),
-    and a set of peers less, or over, one of them ("everything but basic research"), the set being named by its heading
-    and the one by its own name."""
-    if not _one_figure_twice(program.left, program.right):
+    a set of peers less, or over, one of them ("everything but basic research"), the set being named by its heading
+    and the one by its own name, and the pairs two columns make over the different values of one of them (how many
+    different categories a customer buys from on average: group_average)."""
+    if not _one_figure_twice(program.left, program.right) or group_average(program) is not None:
         return False
     held, other = program.left.measure, program.right.measure
-    if isinstance(held, Across) or isinstance(other, Across):
+    if isinstance(held, (Across, AverageAcross)) or isinstance(other, (Across, AverageAcross)):
         return program.op == PLUS
     return not (program.op == OVER and (isinstance(held, PercentOf) or isinstance(held, RowArithmetic) and held.op in (MINUS, TIMES)
                                         or isinstance(held, Col) and isinstance(other, RowArithmetic) and other.op == PLUS))
@@ -1943,9 +2503,12 @@ class Breakdown:
            not add, so each group's figure is given per unit, the unit's cell after the keys'.
     grain  GRAIN_MONTH or GRAIN_YEAR: the first key is a date column whose lines group by their year-month ("orders per
            month") or year ("hires per year"), the group's cell '2026-08' or 2026; GRAIN_WEEKDAY by their day of the week
-           ("sales by day of the week"), the group's cell the day's name; None groups by the key's own values.
-    bands  the ranges the question states as the first key's groups ("how many people are in each age group: 12-17, 18-34,
-           35-54 and 55+"), as a rank's (Rank.bands), the lowest first, counted in ``band_unit`` as a rank's are.
+           ("sales by day of the week"), the group's cell the day's name; the first key's groups no column lists
+           ("sales by quarter", "donors by ten-year age group": names.GROUP_GRAINS, as a group rank's), lowest first;
+           None groups by the key's own values.
+    second the groups of the second key, as ``grain`` is of the first ("sales by month and region", "calls by day of the
+           week and hour"): None, its own values. One date column may be both keys, by two parts neither of which says
+           the other (_makes_pairs).
     also   the other figures asked beside the first, each a function and a column or none, in the order they are shown:
            "the total quantity and revenue of each region", "how many orders did Ann have and what did they come to",
            "the lowest and the highest price". One row a group, and one row in all where nothing groups the lines. The
@@ -1954,54 +2517,63 @@ class Breakdown:
     by_column   one row a column of the measure (Across), its name first, with the figure of its own cells: "the average
            score in each subject", the subjects a column each. The other figures are of the same cells.
     bounds the comparison and the number a cell is counted by, one row a column: "how many students scored below 50 in
-           each subject". A column none of whose cells meets it counts 0."""
+           each subject". A column none of whose cells meets it counts 0.
+    power  and written: its figures in the size the question names for them ("total likes in thousands for each channel"),
+           as a ranking's (Rank.power); of several side by side those a size is said of (engine/program/units.py sized_figures)."""
     function: str
-    measure: Measure | None
+    measure: "Measure | GroupCalc | None"
     table: str
     keys: tuple[Col, ...] = ()
     where: tuple[Condition, ...] = ()
     unit: Col | None = None
     grain: str | None = None
-    bands: tuple[str, ...] = ()
+    second: str | None = None
     also: tuple[tuple[str, "Col | DateOf | None"], ...] = ()
     by_column: bool = False
     bounds: tuple[str, float] | None = None
-    band_unit: str = ""
+    power: int = 0
+    written: int = 0
 
     def __post_init__(self):
+        _in_a_size(self, any(not isinstance(measure, DateOf) for _function, measure in self.figures))
         if self.also or self.by_column or self.bounds is not None:
             self._several()
-        if self.bands and (not self.keys or self.keys[0].position < 0 or self.grain is not None or not band_ends(self.bands)):
-            raise ValueError("stated ranges group the lines of a breakdown's first key, a column of numbers")
-        if self.band_unit and not self.bands or not is_range_unit(self.band_unit):
-            raise ValueError(f"stated ranges are counted in percent, in a unit of time or at a power of ten: {self.band_unit}")
-        if self.function not in (*NUMBER_AGGREGATES, COUNT, COUNT_DISTINCT, RATIO, *SERIES_AGGREGATES):
+        if self.function not in (*NUMBER_AGGREGATES, COUNT, COUNT_DISTINCT, RATIO, *SERIES_AGGREGATES, GROUP_CALC):
             raise ValueError(f"a breakdown sums, averages, takes the lowest, the highest, the median or the standard deviation, or counts: {self.function}")
+        # COUNT_DISTINCT: the different values of another column each group's lines hold ("how many different customers
+        # ordered in each region"), 0 where they hold none
         if self.function == RATIO and not one_over_another(self.measure):
             raise ValueError("the totals of the two parts of one figure over another for each group")
-        if any(function == COUNT_DISTINCT and (not isinstance(measure, Col) or measure in self.groups) for function, measure in self.figures):
+        if any(function == COUNT_DISTINCT and not _counted_beside(measure, self.table, self.groups) for function, measure in self.figures):
             raise ValueError("a breakdown counts the different values of a column its lines are not grouped by")
+        if addresses_printed(self.where) and any(function == COUNT_DISTINCT for function, _measure in self.figures):
+            raise ValueError("a group's different values are those of its data lines")
+        if (self.function == GROUP_CALC) != isinstance(self.measure, GroupCalc):
+            raise ValueError("a figure worked out for each group is a calculation of two of the group's figures")
+        if self.function == GROUP_CALC and (self.unit is not None or self.measure.table != self.table or addresses_printed(self.where)):
+            raise ValueError("a figure worked out for each group is of its data lines, in one unit")
         if (self.function == COUNT) != (self.measure is None) and not self.by_column:
             raise ValueError("count alone takes no measure")
         if not self.keys and self.unit is None and not self.also and not self.by_column:
             raise ValueError("a breakdown groups by a key or by a unit")
         if self.unit is not None and any(function in (COUNT, COUNT_DISTINCT) for function, _measure in self.figures) and (not self.also or len(self.keys) > 1):     # beside an amount, the count of the lines in its unit
             raise ValueError("a count is in no unit")
-        groups = (*self.keys, *((self.unit,) if self.unit is not None else ()))
-        if len(self.keys) > 2 or len(set(groups)) != len(groups) or any(column.table != self.table for column in groups):
+        if (len(self.keys) > 2 or self.unit in self.keys or any(column.table != self.table for column in self.groups)
+                or (len(self.keys) == 2 and not makes_pairs(self.keys[0], self.grain, self.keys[1], self.second))):
             raise ValueError("a breakdown groups by one or two distinct key columns of its table, its unit none of them")
         # GRAIN_HOUR: the first key's lines group by the hour of the day their cells write ("orders by hour of the
-        # day"), the group's cell the hour, 0 to 23; STORED_GRAINS: by the week, the quarter, the half year or the decade
-        # their days stand in, the group's cell its name ("2024-Q1")
-        if self.grain is not None and (self.grain not in (*BREAKDOWN_GRAINS, *READ_GRAINS) or not self.keys):
-            raise ValueError("a breakdown's grain is a stretch of the calendar, the day of the week or the hour of the day of its first key")
+        # day"), the group's cell the hour, 0 to 23
+        if self.grain is not None and (not (self.grain in (*BREAKDOWN_GRAINS, GRAIN_WEEKDAY, GRAIN_HOUR) or groups_held(self.grain)) or not self.keys):
+            raise ValueError("a breakdown's grain is the year-month, the year, the day of the week or the hour of the day of its first key, or groups of it no column lists")
+        if self.second is not None and (not (self.second in (*BREAKDOWN_GRAINS, GRAIN_WEEKDAY, GRAIN_HOUR) or groups_held(self.second)) or len(self.keys) != 2):
+            raise ValueError("a breakdown's second grain is of its second key, as its first is of its first")
 
     def _several(self) -> None:
         """What several figures side by side are: each once, of one column or a count of lines; or of the measure's columns, a row each."""
         if len(set(self.figures)) != len(self.figures):
             raise ValueError("a figure asked beside another is another figure")
         if self.by_column:
-            if self.keys or self.unit is not None or self.grain is not None or self.bands or not isinstance(self.measure, Across) or any(measure != self.measure for _function, measure in self.figures):
+            if self.keys or self.unit is not None or self.grain is not None or not isinstance(self.measure, Across) or any(measure != self.measure for _function, measure in self.figures):
                 raise ValueError("a figure of each of several columns groups by nothing else and is of those columns")
             if (self.bounds is None) != (self.function != COUNT) or self.also and any(function == COUNT for function, _measure in self.figures):
                 raise ValueError("the cells of each of several columns are counted by a limit, and alone")
@@ -2026,6 +2598,31 @@ class Breakdown:
         """The columns a row is grouped by, in the order its cells stand: the keys, then the unit."""
         return (*self.keys, *((self.unit,) if self.unit is not None else ()))
 
+    @property
+    def grains(self) -> tuple[str | None, ...]:
+        """How each of those columns groups its lines: by its own values (None), or by the grain of its key."""
+        return (*(self.grain, self.second)[:len(self.keys)], *((None,) if self.unit is not None else ()))
+
+
+def makes_pairs(first: Col, grain: str | None, other: Col, second: str | None) -> bool:
+    """Whether two keys make pairs of groups, neither saying the other: two columns; or one date column by the hour of
+    its day beside any other part of it ("calls by day of the week and hour"), or by its day of the week, or weekdays
+    against weekends, beside a part of the year: a month, or a quarter, says its own year."""
+    if first != other:
+        return True
+    parts = {None if held is None else held.partition(":")[0] for held in (grain, second)}
+    return None not in parts and len(parts) == 2 and (GRAIN_HOUR in parts or len(parts & {GRAIN_WEEKDAY, GRAIN_WEEKEND}) == 1)
+
+
+def held_inside(each: Col, grain: str | None, key: Col, own: str | None) -> bool:
+    """Whether a key's groups can be ranked inside each group of another: where the two make pairs (makes_pairs); or of
+    one date column, a part of it inside a longer one ("which month sold the most in each year", "the best day of every
+    month"), its days inside any part but an hour."""
+    if makes_pairs(each, grain, key, own):
+        return True
+    part = lambda held: DAY_PARTS.index(kind) if (kind := held.partition(":")[0]) in DAY_PARTS else len(DAY_PARTS)     # noqa: E731
+    return grain is not None and (part(grain) < part(own) if own is not None else grain != GRAIN_HOUR)
+
 
 @dataclass(frozen=True, slots=True)
 class Groups:
@@ -2037,7 +2634,9 @@ class Groups:
     kept    KEPT_REPEATED keeps the groups of more than one line and KEPT_SINGLE those of exactly one, the question
             stating no number; COUNT, SUM or AVG keeps the groups whose count of lines, or whose total or average of
             ``measure``, compares (``op``) with the ``number`` the question states. A blank cell of the measure is no
-            number of its group, and a group with none has no total or average and is not kept. KEPT_OVERALL keeps the
+            number of its group, and a group with none has no total or average and is not kept. The measure is a number
+            column, or the time between two dates in the unit the number is stated in ("which agents take more than 2
+            days on average to close a ticket"). KEPT_OVERALL keeps the
             groups whose average of ``measure`` is above or below (``op``) its average over every data line of the
             table, as a line's own figure is (CompareOwn): "how many seasons have an average temperature above the
             overall average", "which regions sell above the average"; no number. KEPT_AVERAGE keeps the groups whose
@@ -2050,14 +2649,20 @@ class Groups:
             one value and of another, and the names on any line of either were listed (2026-12-25).
     share   the number is a share, between 0 and 1, of that count or total over every line the conditions keep: "which
             vendors account for more than 15% of the spending" listed every vendor with an amount above 0.15 (made-up
-            sheets, 2026-12-25).
+            sheets, 2026-12-25). KEPT_REPEATED, KEPT_SINGLE or COUNT with
+            a ``measure``, another column, counts the different values of it each group's lines hold in place of the
+            lines: "how many customers ordered in more than one region", "which students came to only one class",
+            "customers who bought from at least 3 different categories".
     listing the kept groups' keys, the group of the largest figure first and tied ones by their key, in place of how
-            many they are.
+            many they are; the parts of a date and the ranges of a number (``grain``) as they follow one another.
     named   a second column shown beside a listed key, one value to each of its groups: the name another tab holds for
             the key (engine/program/naming.py). A line blank in it is in no group.
-    grain   the groups are the stretches of the calendar, or the hours of the day, a date key's cells stand in (GRAINS):
-            "which years had more than 5 orders" listed both years with their orders, "which quarters had fewer than 8
-            sales" no quarter (made-up orders, 2026-12-26). Listed, they stand as they follow one another."""
+    stated  the quantity the question writes in a unit (Quantity), where a total or an average is held against it:
+            "genres whose films average over 2 hours" holds the average of a column of minutes against 120.
+    grain   the key's groups are a part of a date column's days ("how many years had a total above 80", "in how many
+            months were there more than 10 orders", "on which weekdays did more than 20 people sign up"), the hours of its
+            times, or the groups no column lists (names.GROUP_GRAINS: "which weeks had fewer than 5 visits"), in place of
+            its values. Such a group is named by itself: no second column stands beside it."""
     table: str
     key: Col
     kept: str
@@ -2069,22 +2674,33 @@ class Groups:
     below: str = ""         # the number is stated as how far below zero the group's figure lies (SIZE_BELOW, stated_bound)
     share: bool = False
     named: Col | None = None
+    stated: Quantity | None = None
     grain: str | None = None
 
+    @property
+    def written(self) -> float | None:
+        """The number as the question writes it."""
+        return self.number if self.stated is None else self.stated.numbers[0]
+
     def __post_init__(self):
-        if self.grain is not None and (self.grain not in GRAINS or self.named is not None or self.kept == KEPT_STANDS):
-            raise ValueError("the groups of a date key are its months, its years or another stretch of the calendar, kept by a figure of their lines")
-        if self.named is not None and (not self.listing or self.named == self.key or self.named.table != self.table or self.named.position < 0):
+        if self.named is not None and (not self.listing or self.grain is not None or self.named == self.key or self.named.table != self.table or self.named.position < 0):
             raise ValueError("a name is shown beside the keys of listed groups, from another column of their table")
         if self.kept not in KEPT or self.key.table != self.table or self.key.position < 0 or addresses_labels(self.where):
             raise ValueError("groups are a key column's, of its table's lines, kept by a figure of their own")
+        if self.grain is not None and not (self.grain in GRAINS or groups_held(self.grain)):
+            raise ValueError("kept groups are a key's values, a part of a date key's days or times, or groups of it no column lists")
+        if self.kept in (KEPT_REPEATED, KEPT_SINGLE, COUNT) and self.measure is not None and not _counted_beside(self.measure, self.table, (self.key,)):
+            raise ValueError("groups kept by their different values count another column's")
+        if self.stated is not None and (self.kept not in (SUM, AVG) or self.measure is None or self.stated.converted != (self.number,)):
+            raise ValueError("a group's total or average is held against the quantity the question states, in the unit its measure holds")
         if self.kept in KEPT_STATED:
             if self.op not in COMPARE_OPS or self.number is None or isinstance(self.number, bool):
                 raise ValueError("groups kept by a stated number compare their figure with it")
-            if (self.kept == COUNT) != (self.measure is None):
-                raise ValueError("a count of lines takes no measure; a total or an average takes one")
-            if self.measure is not None and (not isinstance(self.measure, Col) or self.measure.table != self.table or self.measure.position < 0 or self.measure == self.key):
-                raise ValueError("a group's total or average is of another column of its table")
+            if self.kept != COUNT and self.measure is None:
+                raise ValueError("a total or an average takes a measure")
+            if self.measure is not None and (not (isinstance(self.measure, (Col, DaysBetween)) or worked_out(self.measure))
+                                             or any(column.table != self.table or column.position < 0 or column == self.key for column in measure_columns(self.measure))):
+                raise ValueError("a group's total or average is of another column of its table, of the time between two others, or of a figure worked out from two")
         elif self.kept in KEPT_OWN:
             counted = self.kept == KEPT_AVERAGE and self.measure is None
             if self.op not in (GT, GE, LT, LE) or self.number is not None or not counted and (not isinstance(self.measure, Col) or self.measure.table != self.table or self.measure.position < 0 or self.measure == self.key):
@@ -2092,8 +2708,8 @@ class Groups:
         elif self.kept == KEPT_STANDS:
             if not isinstance(self.measure, Col) or self.measure.table != self.table or self.measure.position < 0 or self.measure == self.key or self.op is not None or self.number is not None:
                 raise ValueError("groups standing with every value stand with those of another column of their table, and state no number")
-        elif self.measure is not None or self.op is not None or self.number is not None:
-            raise ValueError("groups of more than one line, or of exactly one, state no number")
+        elif self.op is not None or self.number is not None:
+            raise ValueError("groups of more than one line or value, or of exactly one, state no number")
         if self.share and (self.kept not in (COUNT, SUM) or not 0 < self.number < 1 or self.below):
             raise ValueError("a group's share is of the lines or of a total, and lies between 0 and 1")
 
@@ -2104,12 +2720,12 @@ class Groups:
 
     @property
     def function(self) -> str:
-        """Each group's figure: its count of lines, the total or the average of its measure, or how many different values of it stand with the group."""
+        """Each group's figure: its count of lines, the total or the average of its measure, or how many different values of it the group holds or stands with."""
         if self.kept == KEPT_STANDS:
             return COUNT_DISTINCT
         if self.kept == KEPT_AVERAGE:
             return COUNT if self.measure is None else SUM
-        return self.kept if self.kept in (SUM, AVG) else AVG if self.kept == KEPT_OVERALL else COUNT
+        return self.kept if self.kept in (SUM, AVG) else AVG if self.kept == KEPT_OVERALL else COUNT if self.measure is None else COUNT_DISTINCT
 
     @property
     def bounds(self) -> tuple[tuple[str, float | None], ...]:
@@ -2127,7 +2743,16 @@ class Groups:
 
 STATED_PLACES_MOST = 6              # a figure is stated rounded to this many decimal places at most, or to the ten, the hundred ... the million (-1 to -6)
 NTH_MOST = 5                        # a rank answers the place asked, down to the fifth (Rank.nth)
-STATED_POWERS = (9, 12)             # the units a figure is restated in: billions and trillions (Stated)
+STATED_SIZES = {2: "hundreds", 3: "thousands", 4: "ten thousands (万)", 5: "hundreds of thousands (lakh)", 6: "millions", 7: "ten millions (crore)", 8: "hundreds of millions (億)", 9: "billions",
+                12: "trillions"}     # the sizes a question asks its figures in, by their powers of ten (Stated.power, Rank.power, Breakdown.power)
+
+
+def _in_a_size(listed: "Rank | Breakdown", figured: bool) -> None:
+    """A list's figures given in a size (Rank.power): one a question names, over the power of ten the sheet writes them
+    in, of a list that gives a figure."""
+    power, written = listed.power, listed.written
+    if (power or written) and (not figured or power not in STATED_SIZES or isinstance(written, bool) or not isinstance(written, int) or written < 0):
+        raise ValueError("a list's figures are given in a size a question names, and only figures are")
 
 
 IN_PERCENT = 100     # a share for every hundred
@@ -2137,10 +2762,10 @@ IN_PERCENT = 100     # a share for every hundred
 class Stated:
     """One number as the question asks it stated: in a unit of magnitude ("in trillions of dollars": divided by ten to
     ``power``), then rounded to ``places`` decimal places ("rounded to two decimal places"; -2 is to the nearest hundred), halves away from zero. The
-    figure is a program of one number: an aggregate, a calc, or a show of one cell. A unit is a billion or a trillion
-    only: a sheet that writes its figures in thousands or millions holds figures of a thousand or a million and more,
-    so nothing in a figure says whether "in millions" is already how it stands; no sheet's own unit leaves a figure
-    of a billion.
+    figure is a program of one number: an aggregate, a calc, or a show of one cell. The sizes are those a question
+    names (STATED_SIZES), until 2026-12-28 a billion and a trillion only: nothing in a figure says whether "in millions" is
+    already how it stands. The loading reads what unit a sheet writes its figures in (``unit``), and the figure as it stands
+    is listed beside it.
 
     per: one figure over another given for so many of what it is divided by ("registered nurses per 1,000 people"): the
     ratio times that number, 12.2 where 0.0122 was served (the generated sweep, 2026-12-25). For every hundred it is in
@@ -2165,16 +2790,14 @@ class Stated:
         figure = self.figure
         if not isinstance(figure, (Show, Agg, Calc)) or (isinstance(figure, Show) and (figure.listing or len(figure.shown) != 1)):
             raise ValueError("a stated figure is a program of one number")
-        if isinstance(figure, Calc) and figure.magnitude:
-            raise ValueError("a stated figure reads a calc as it is, not its size")
         if isinstance(figure, Agg) and isinstance(figure.measure, DateOf):
             raise ValueError("a date is not rounded or restated in a unit")
-        if day_spread(figure) and self.time not in DAY_UNITS:     # its rounded twin answered 2 for 1,091 days, listed first (outside review, 2026-12-24)
+        if day_spread(figure) and self.time not in DAY_UNITS and figure.unit is None:     # its rounded twin answered 2 for 1,091 days, listed first (outside review, 2026-12-24)
             raise ValueError("the days between two days are a whole number: they are not rounded, or restated in a unit other than weeks, months or years")
         if isinstance(figure, Agg) and figure.function == COLUMN_COUNT:
             raise ValueError("the number of a sheet's columns is not rounded or restated in a unit")
-        if self.power not in (0, *STATED_POWERS):
-            raise ValueError("a figure is restated in billions or trillions")
+        if self.power and self.power not in STATED_SIZES:
+            raise ValueError("a figure is restated in a size a question names")
         if self.unit and not self.power:
             raise ValueError("the sheet's unit is read where the question asks for another")
         if self.places is not None and (isinstance(self.places, bool) or not isinstance(self.places, int) or not -STATED_PLACES_MOST <= self.places <= STATED_PLACES_MOST):
@@ -2203,18 +2826,29 @@ def _sides(program: "Check") -> tuple["Program", ...]:
 def compares_with(condition: Condition, number: float) -> bool:
     """Does the condition hold a column against this number: above or below it, equal to it, between it and another?"""
     if isinstance(condition, (Compare, CompareLength)):
-        return condition.number == number
+        return getattr(condition, "written", condition.number) == number
     if isinstance(condition, Equals):
         return isinstance(condition.value, (int, float)) and not isinstance(condition.value, bool) and condition.value == number
     if isinstance(condition, Between):
-        return number in (condition.low, condition.high)
+        return number in condition.written
     if isinstance(condition, OneOf):
         return any(not isinstance(value, str) and value == number for value in condition.values)
-    if isinstance(condition, (CompareDays, CompareFigure, CompareTogether)):
+    if isinstance(condition, (CompareDays, CompareFigure)):
         return condition.number == number
+    if isinstance(condition, FigureBetween):
+        return any(side.number == number for side in condition.sides)
     if isinstance(condition, CompareEach):
         return number == condition.number or number == condition.counted or condition.how == LIMIT_HALF and number in (0.5, 50)     # "more than half of the subjects" states the half
     return False
+
+
+def _higher(held: FigureBetween) -> Col | None:
+    """The column a range says is the higher of the two it holds the one less the other of: "a profit between 50 and 100"
+    says that the revenue is above the costs, and neither "a gap of 50 to 100" nor "within 5 either way" says of any."""
+    less = held.measure
+    if not (isinstance(less, RowArithmetic) and less.op == MINUS and isinstance(less.left, Col) and isinstance(less.right, Col)):
+        return None
+    return less.left if held.first.number >= 0 else less.right if held.second.number <= 0 else None
 
 
 def _is_size(figure) -> bool:
@@ -2229,8 +2863,7 @@ def _is_code(condition: Condition, number: float) -> bool:
 
 _SEVERAL = (Compare, Between, CompareLength, CompareOwn, CompareColumns, CompareLine, OneOf)
 _SEVERAL += (InHours,)
-_SEVERAL += (CompareDays,)
-_SEVERAL += (CompareFigure, CompareEach, CompareTogether)
+_SEVERAL += (CompareDays, CompareFigure, FigureBetween, CompareEach)
 
 
 def _ranges_one_line(where: tuple[Condition, ...]) -> bool:
@@ -2284,7 +2917,22 @@ def _keeps_what_it_compares(check: "Check") -> bool:
                for side in (check.left, check.right) for condition in getattr(side, "where", ()))
 
 
-def is_sound(program: Program, *, in_check: bool = False, own_length: bool = False, twice: Callable[..., bool] = lambda number, times=1: False) -> bool:
+def _figures_apart(program: "Breakdown | Rank", fixed: set[Col]) -> bool:
+    """Whether the two figures worked out for each group (GroupCalc) read what the question can state: neither keeps
+    lines by the groups' key, whose groups are of one value each (a month's groups hold days of every weekday and hour,
+    which a figure may keep: "the share of each month's sales made at the weekend"), nor by a column the program's own
+    conditions fix to one value; and each is sound as the figure of all the lines would be."""
+    keys = set(program.groups) if isinstance(program, Breakdown) else {program.key, program.each} - {None}
+
+    def decided(condition: Condition) -> set[Col]:
+        within = program.grain is not None and (isinstance(condition, InHours) or isinstance(condition, InPeriod) and condition.span.weekdays is not None)
+        return fixed if within else fixed | keys
+
+    return all(is_sound(figure) and not _read_twice_by_an_either((*program.where, *figure.where)) and not set(figure.where) & set(program.where)
+               and not any(columns_of(condition) & decided(condition) for condition in figure.where) for figure in program.measure.figures)
+
+
+def is_sound(program: Program, *, in_check: bool = False, own_length: bool = False, twice: Callable[[float], bool] = lambda number: False) -> bool:
     """A program that says something: a column does not rank or show under a condition fixing that same column to one value, nor group or rank by itself. Conditions are free otherwise: a measure may compare with a number (61.2), a list may hold a word (18.2).
     A total, an average or a count does not range over one line its label pins while a comparison keeps lines
     (_ranges_one_line); inside a check (in_check) it may: "did the line's figure pass" is the check's own question."""
@@ -2306,7 +2954,7 @@ def is_sound(program: Program, *, in_check: bool = False, own_length: bool = Fal
         # have an overall net job loss in 1978" was answered No by whether the total size of the changes below 0 is
         # below 0, and by thirty-seven more that read its one zero twice (fresh dev FD-0190, 2026-12-25)
         left = program.left
-        if program.number is not None and any(compares_with(condition, program.number) for condition in getattr(left, "where", ())) and not twice(program.number):
+        if program.number is not None and any(compares_with(condition, program.written) for condition in getattr(left, "where", ())) and not twice(program.written):
             return False
         # a size is never below zero, and always at least zero
         if program.number is not None and program.number <= 0 and program.op in (GT, GE, LT, LE) and _is_size(left):
@@ -2320,6 +2968,8 @@ def is_sound(program: Program, *, in_check: bool = False, own_length: bool = Fal
         return all(is_sound(part, in_check=in_check, own_length=own_length, twice=twice) for part in parts)
     if isinstance(program, (Agg, Breakdown)) and not in_check and _ranges_one_line(program.where):
         return False
+    if isinstance(program, (Agg, Breakdown)) and isinstance(program.measure, InUnit) and moved(program.measure.held) and program.function in (SUM, DEVIATION):
+        return False      # a temperature's total is a total of nothing, and its deviation in another unit no figure moved by 32
     if _read_twice_by_an_either(program.where):
         return False
     if any(isinstance(condition, CompareLine) and not set(condition.within) <= set(program.where) for condition in program.where):
@@ -2329,20 +2979,28 @@ def is_sound(program: Program, *, in_check: bool = False, own_length: bool = Fal
     absent = getattr(program, "absent", None)     # no key is absent from itself
     if absent is not None and any(isinstance(condition, Equals) and condition.column == absent.by for condition in absent.where):
         return False
+    if isinstance(program, (Breakdown, Rank)) and program.function == GROUP_CALC and not _figures_apart(program, fixed):
+        return False
     if isinstance(program, Show):           # the line after Bo's may show the column that names Bo
-        return program.step is not None or not fixed.intersection(program.shown)
+        return program.step is not None or not fixed.intersection(program.shown).difference(program.timed)
     if isinstance(program, Groups):         # a key fixed to one value is one group, asked only whether it stands with every value of another ("does Finn work every day"); the stated number is the groups', not a line's too
         # "more than once" and "exactly once" state the one of a group's own lines: a column held against 1 reads it
         # twice ("how many different names are used by more than one listing" kept the lines of a listing id above 1,
         # and "name values that appear exactly once" those of a dribbling of 1: the generated sweep, 2026-12-23)
-        number = program.number if program.kept in KEPT_STATED else None if program.kept in (*KEPT_OWN, KEPT_STANDS) else 1.0
+        number = program.written if program.kept in KEPT_STATED else None if program.kept in (*KEPT_OWN, KEPT_STANDS) else 1.0
         stated = number is not None and any(compares_with(condition, number) for condition in program.where)
-        return (program.key not in fixed or in_check and program.kept == KEPT_STANDS) and program.measure not in fixed and not stated and not _ranges_one_line(program.where)
+        added = program.kept == SUM and program.measure is not None and holds_an_average(program.measure)     # the lines' averages added are none
+        return (program.key not in fixed or in_check and program.kept == KEPT_STANDS) and program.measure not in fixed and not stated and not added and not _ranges_one_line(program.where)
     measured = set(measure_columns(program.measure)) if program.measure is not None else set()
+    # what a value or a group of the same column holds to one value: a column's moments are held by no day of it ("the
+    # last call on May 5", "the first call of each day")
+    held = set() if isinstance(program.measure, DateOf) and program.measure.timed else measured
     if isinstance(program.measure, RowArithmetic) and program.measure.op == TIMES and program.measure.left == program.measure.right:
         return False      # a column times itself is no product of two columns
     if getattr(program, "function", None) == SUM and (figures_share(program.measure) is not None or one_over_another(program.measure) and worked_in_steps(program.measure)):
         return False      # the lines' shares added are no share: the total of the one over the total of them all is (total_share), and of a margin the totals' (names.RATIO)
+    if holds_an_average(program.measure) and (getattr(program, "function", None) == SUM or isinstance(program, Agg) and program.function == AVG and isinstance(program.measure, AverageAcross)):
+        return False      # nor are the lines' averages added an average; and the one over all of them is of their cells (Agg.cells), a line with a blank counting by those it has
     if isinstance(program, Agg):
         # lines taken by place: the number says how many lines ("the top 15"), and no condition holds a column
         # against that same number ("... where Rank is at most 15" reads it twice)
@@ -2351,33 +3009,35 @@ def is_sound(program: Program, *, in_check: bool = False, own_length: bool = Fal
         # a column fixed to one value makes no pairs (the other's own values), and it rises or falls with nothing
         if program.also is not None and program.also in fixed:
             return False
-        return not fixed & measured
-    # the numbers stated ranges are written with bound nothing beside them: "over 50" of "30-50 or over 50" is a group.
-    # One the question writes apart from them too does ("of the people over 18, which age group has the most: under 18, 18-30 ...")
-    if getattr(program, "bands", ()) and any(compares_with(condition, number) and not twice(number, times) for condition in program.where for number, times in band_numbers(program.bands, program.band_unit).items()):
-        return False
-    if isinstance(program, Breakdown):      # a group fixed to one value is one figure, an agg; the unit too. A stated range holds many: "the total amount of orders of 0-99, 100-499 and 500 or more"
-        return not fixed & (measured | set(program.groups)) and not measured & set(program.groups[1:] if program.bands else program.groups)
+        return not fixed & held
+    if isinstance(program, Breakdown):      # a group fixed to one value is one figure, an agg; the unit too
+        return not fixed & (held | set(program.groups)) and not held & {column for column, grain in zip(program.groups, program.grains) if not ranges_of_a_number(grain)}
     # how many lines or groups a ranking keeps is no bound of a column too: "which three states had the most stations" kept
     # "the 3 lines with the highest Electric where Total is other than 3", a condition nobody asked, in 22 answers of the
     # benchmark's 1,342, 6 of them wrong by it ("which two states ...": the state numbered 2; 2026-12-25)
     if program.count > 1 and not twice(program.count) and (any(compares_with(condition, program.count) or _is_code(condition, program.count) for condition in program.where)
-                                                           or (program.kept is not None and program.kept.kept in KEPT_STATED and program.kept.number == program.count)):
+                                                           or (program.kept is not None and program.kept.kept in KEPT_STATED and program.kept.written == program.count)):
         return False
+    if program.each is not None and (program.each in fixed or (program.each_grain is None and program.each in held)):
+        return False      # a group fixed to one value is one, and the plain ranking; its own cell ranks nothing inside it
     if program.entity == ENTITY_LINE:      # "the 5 highest ages" shows the column it ranks; one line's own measure is an agg
         # the place asked below the top has no agg to be: "the second highest rent" shows the rent it ranks
         if program.place is not None:
-            return not fixed & measured and program.place.column not in fixed | measured
+            return not fixed & held and program.place.column not in fixed | measured
         # a text's length is no cell of its column: "which name is the longest" shows the name its length ranks
         # (own_length: a late form, sound for the late list alone; engine/program/decoder.py _best)
-        own = set() if own_length and isinstance(program.measure, Words) else measured
-        return not fixed & (measured | set(program.shown)) and (program.count > 1 or program.every or program.nth > 1 or not own & set(program.shown))     # both ends of a column's own numbers are its highest and its lowest, two figures
+        # nor is the time between two dates a cell of either ("when did the longest trip start" shows its first date)
+        # nor is a part of a day the day that ranks it ("what year was the first album released")
+        own = set() if own_length and isinstance(program.measure, Words) or isinstance(program.measure, DaysBetween) or program.own_day else measured
+        return not fixed & (held | set(program.shown).difference(program.timed)) and (program.count > 1 or program.every or program.nth > 1 or not own & set(program.shown))     # both ends of a column's own numbers are its highest and its lowest, two figures
     if program.place is not None and program.place.column in fixed | measured:     # the named one is named once, and not by its own figure
         return False
     if program.entity == ENTITY_GROUP and program.also is not None and (program.also in measured or program.also in fixed):
         return False      # a second key fixed to one value makes no pairs, and it is no figure of its own groups
     if program.entity == ENTITY_GROUP:
-        return (program.key not in measured or bool(program.bands)) and program.key not in fixed and not fixed & measured and (program.kept is None or is_sound(program.kept))
+        # the top range of a number by its highest or its average is the highest range, whatever the lines are: a total alone
+        of_itself = program.key in measured and not (program.function == SUM and ranges_of_a_number(program.grain))
+        return not of_itself and program.key not in fixed and not fixed & held and (program.kept is None or is_sound(program.kept))
     return True
 
 
@@ -2421,7 +3081,7 @@ def one_by_one(program: Program) -> "tuple[Agg | Breakdown, ...]":
         return tuple(Agg(COUNT, None, program.table, (*program.where, Compare(column, *program.bounds))) if program.bounds is not None else Agg(function, column, program.table, program.where)
                      for column in program.measure.columns for function, _measure in program.figures)
     if program.groups:     # a count is in no unit: the lines of each unit counted, it groups them as a key does
-        return tuple(replace(program, function=function, measure=measure, also=(), **({"keys": program.groups, "unit": None} if function in (COUNT, COUNT_DISTINCT) else {}))
+        return tuple(replace(program, function=function, measure=measure, also=(), power=0, written=0, **({"keys": program.groups, "unit": None} if function in (COUNT, COUNT_DISTINCT) else {}))
                      for function, measure in program.figures)
     return tuple(Agg(function, measure, program.table, program.where) for function, measure in program.figures)
 
@@ -2433,7 +3093,7 @@ def both_ends(program: Program) -> tuple[Rank, ...]:
 
 def held_by(measure: "Measure | None") -> "Col | None":
     """The column of the sheet that holds a figure worked out from others (RowArithmetic.held), None of any other measure."""
-    return getattr(measure, "held", None)
+    return measure.held if isinstance(measure, RowArithmetic) else None
 
 
 def figures_name(figures: "Iterable[tuple[str, int | None]]") -> str:
@@ -2455,13 +3115,30 @@ def form_of(program: Program) -> str:
     return SHOW if isinstance(program, Show) else AGG if isinstance(program, Agg) else RANK if isinstance(program, Rank) else CHECK if isinstance(program, Check) else CALC
 
 
+def grains_of(program: Program) -> frozenset[str]:
+    """Every grain a program, or a side or a part of it, groups a column's lines by: a month, a quarter, the ranges the
+    question states."""
+    found: set[str] = set()
+
+    def walk(node) -> None:
+        if isinstance(node, (tuple, list, frozenset)):
+            for item in node:
+                walk(item)
+        elif is_dataclass(node) and not isinstance(node, type):
+            for field in fields(node):
+                held = getattr(node, field.name)
+                if field.name in ("grain", "second", "each_grain") and isinstance(held, str):
+                    found.add(held)
+                else:
+                    walk(held)
+
+    walk(program)
+    return frozenset(found)
+
+
 def states_ranges(program: Program) -> bool:
     """Whether a program, or a side of it, groups by ranges the question states."""
-    if isinstance(program, Stated):
-        return states_ranges(program.figure)
-    if isinstance(program, (Calc, Check)):
-        return any(states_ranges(side) for side in (program.left, program.right) if side is not None)
-    return bool(getattr(program, "bands", ()))
+    return any(grain.partition(":")[0] == GRAIN_RANGES for grain in grains_of(program))
 
 
 def columns_of(program: Program, *, by_value: bool = False) -> frozenset[Col]:
@@ -2502,26 +3179,36 @@ def _grain_column(node) -> Col | None:
     """The column whose years, months, days of the week or hours are a part's groups (its grain), or None."""
     if getattr(node, "grain", None) is None:
         return None
-    return node.column if isinstance(node, CompareOwn) else node.key if isinstance(node, (Rank, Groups)) else node.groups[0] if isinstance(node, Breakdown) else node.measure
-
-
-def shown_of(program: Program) -> tuple[Col, ...]:
-    """The columns whose cells a program answers with as they stand: a line it shows or ranks, or the lines it lists."""
-    return program.shown if isinstance(program, (Show, Rank)) else ()
+    return node.column if isinstance(node, CompareOwn) else node.key if isinstance(node, Rank) else node.groups[0] if isinstance(node, Breakdown) else node.measure
 
 
 def times_of(program: Program) -> frozenset[Col]:
-    """The columns a program reads the time of day of: a part of the day keeps their lines, their hours are its groups, or
-    its lines are ranked by the moment they write (DateOf.timed). A list that tells times apart (Show.timed) says so itself:
-    which of its columns write any, the sheet knows."""
+    """The columns a program may read the time of day of: a part of the day keeps their lines, their hours are its groups
+    (a grain, a pair's second one, the one a ranking is asked inside), a figure, a rank or a shown cell of theirs is a
+    moment (DateOf.timed, DaysBetween.timed, Rank.timed, Show.timed), two of a line's or a line's and a named line's are
+    compared by it (CELL_MOMENTS), or lines are taken by it (Taken.by, by the day where their cells write no time: Catalog.writes_times)."""
     found: set[Col] = set()
 
     def walk(node) -> None:
         if isinstance(node, InHours) or isinstance(node, DateOf) and node.timed:
             found.add(node.column)
+        elif isinstance(node, DaysBetween) and node.timed:
+            found.update((node.start, node.end))
         elif is_dataclass(node) and not isinstance(node, type):
+            if isinstance(node, CompareColumns) and node.of == CELL_MOMENTS:
+                found.update((node.column, node.other))
+            elif isinstance(node, CompareLine) and node.of == CELL_MOMENTS:
+                found.add(node.column)
+            elif isinstance(node, Taken) and node.by is not None:
+                found.add(node.by)
+            elif isinstance(node, (Rank, Show)):
+                found.update(node.timed)
             if getattr(node, "grain", None) == GRAIN_HOUR:
                 found.add(_grain_column(node))
+            if getattr(node, "second", None) == GRAIN_HOUR:
+                found.add(node.also if isinstance(node, Rank) else node.keys[1])
+            if getattr(node, "each_grain", None) == GRAIN_HOUR:
+                found.add(node.each)
             for field in fields(node):
                 walk(getattr(node, field.name))
         elif isinstance(node, (tuple, list, frozenset)):
@@ -2545,6 +3232,8 @@ def days_of(program: Program) -> frozenset[Col]:
         elif is_dataclass(node) and not isinstance(node, type):
             if (grouped := _grain_column(node)) is not None:
                 found.add(grouped)
+            if isinstance(node, (Rank, Show)):
+                found.update(column for column, part in shown_as(node) if part is not None)
             for field in fields(node):
                 walk(getattr(node, field.name))
         elif isinstance(node, (tuple, list, frozenset)):
@@ -2553,6 +3242,77 @@ def days_of(program: Program) -> frozenset[Col]:
 
     walk(program)
     return frozenset(found)
+
+
+def worked_figures(program: Program) -> tuple[RowArithmetic, ...]:
+    """Every figure a program works out of two measures of a line, wherever it holds it: what it measures, what a
+    condition holds against a number, either side of a calc or a check. How two figures stand against each other
+    (CompareFigure.stands) is no figure of its own: each of the two is."""
+    found: list[RowArithmetic] = []
+
+    def walk(node) -> None:
+        if isinstance(node, CompareFigure) and node.stands is not None:
+            node = (node.measure.left, node.measure.right)
+        if isinstance(node, RowArithmetic):
+            found.append(node)
+        if is_dataclass(node) and not isinstance(node, type):
+            for field in fields(node):
+                walk(getattr(node, field.name))
+        elif isinstance(node, (tuple, list, frozenset)):
+            for item in node:
+                walk(item)
+
+    walk(program)
+    return tuple(found)
+
+
+def with_times(program: Program, writes: Callable[[Col], bool]) -> Program:
+    """The program with each day it ranks by, measures or shows of a line read as the moment the cell writes (DateOf.timed,
+    Show.timed, Rank.timed), of the date columns whose cells write a time of day (``writes``). A list of a column's
+    different values keeps its days, its moments being another list (moments_listed); so do the days between a column's
+    two ends (day_spread), a cell or a figure a check holds against a day, and a day said as a part of it."""
+    timed = lambda measure: replace(measure, timed=True) if isinstance(measure, DateOf) and writes(measure.column) else measure     # noqa: E731
+    shows = lambda shown: tuple(column for column, part in shown if part is None and writes(column))     # noqa: E731
+    if isinstance(program, Stated):
+        return replace(program, figure=with_times(program.figure, writes))
+    if isinstance(program, Calc):
+        return program if day_spread(program) else replace(program, left=with_times(program.left, writes), right=with_times(program.right, writes))
+    if isinstance(program, Check):
+        ranked = lambda side: replace(side, measure=timed(side.measure)) if isinstance(side, Rank) else side     # noqa: E731
+        return replace(program, left=ranked(program.left), right=ranked(program.right))
+    if isinstance(program, Agg):
+        return replace(program, measure=timed(program.measure))
+    if isinstance(program, Breakdown):     # the first and the last day of each group, side by side
+        return replace(program, measure=timed(program.measure), also=tuple((function, timed(measure)) for function, measure in program.also))
+    if isinstance(program, Rank):
+        return replace(program, measure=timed(program.measure), timed=shows(shown_as(program)) if program.entity == ENTITY_LINE else ())
+    if isinstance(program, Show) and not program.magnitude and (program.every or not program.listing):
+        return replace(program, timed=shows(shown_as(program)))
+    return program
+
+
+def moments_listed(program: Program, writes: Callable[[Col], bool]) -> Show | None:
+    """The list of a column's different moments beside that of its different days ("list all the times Di called"
+    beside "on which days did Di call"): the listing with its date columns whose cells write a time of day read with
+    it. None for any other program, and for a listing that shows no such column."""
+    if not isinstance(program, Show) or not program.listing or program.every or program.timed or program.parts:
+        return None
+    timed = tuple(column for column in program.shown if writes(column))
+    return replace(program, timed=timed) if timed else None
+
+
+def by_day(program: Program) -> Program:
+    """The program with every date column it ranks by, measures or shows read as its day alone (with_times, undone)."""
+    if isinstance(program, Stated):
+        return replace(program, figure=by_day(program.figure))
+    if isinstance(program, (Calc, Check)):
+        return replace(program, left=by_day(program.left), right=None if program.right is None else by_day(program.right))
+    dated = lambda measure: replace(measure, timed=False) if isinstance(measure, DateOf) else measure     # noqa: E731
+    if isinstance(program, (Agg, Breakdown, Rank)):
+        program = replace(program, measure=dated(program.measure))
+    if isinstance(program, Breakdown):
+        return replace(program, also=tuple((function, dated(measure)) for function, measure in program.also))
+    return replace(program, timed=()) if isinstance(program, (Rank, Show)) else program
 
 
 def tables_of(program: Program) -> tuple[str, ...]:
@@ -2568,9 +3328,10 @@ def tables_of(program: Program) -> tuple[str, ...]:
 
 
 def day_spread(program) -> bool:
-    """The days a date column's days span: its latest day less its earliest over the same kept lines, or the other way
+    """The time a date column's days span: its latest day less its earliest over the same kept lines, or the other way
     round, as a spreadsheet subtracts two dates ("how many days are there between the earliest and the latest order"
-    was answered with the number of different days, the generated sweep of 2026-12-23: 1 of 6 right). Or the days from
+    was answered with the number of different days, the generated sweep of 2026-12-23: 1 of 6 right), in days or in
+    the calc's own unit of time (Calc.unit). Or the days from
     one line's day to another's (rows_apart). Any other calc of a day is no number."""
     if rows_apart(program):
         return True
@@ -2617,17 +3378,21 @@ def group_average(program) -> "Col | None":
     A date key's groups may be its years or its months (the distinct count's grain): the lines that hold a day, which
     are those from the key's first day to its last, over the number of different years or months. "What is the average
     number of reviews per month, going by published date" was answered with the reviews of each month, or with the
-    average per different day (the generated sweep's second round, 2026-12-23: 1 of 9 right). The decoder builds no
+    average per different day (the generated sweep's second round, 2026-12-23: 1 of 9 right). A number key's groups may
+    be its equally wide ranges, and a key's of years its decades: the lines that hold one. The decoder builds no
     other calc of a count or a total over a grained distinct count (decoder._group_average is the one site), and the
     read-as line says "per month" only where the range is the key's own first and last day (output.read_as)."""
     if not (isinstance(program, Calc) and program.op == OVER and not program.magnitude and isinstance(program.left, Agg) and isinstance(program.right, Agg)):
         return None
     left, right = program.left, program.right
     key = right.measure
+    if left.function == COUNT_DISTINCT and left.also is not None:     # the different values of another column each group holds: the pairs the two columns make, over the number of groups ("how many different categories does a customer buy from on average")
+        return key if left.also != key and right == Agg(COUNT_DISTINCT, key, right.table, right.where) and left == Agg(COUNT_DISTINCT, key, right.table, right.where, also=left.also) else None
     if not (right.function == COUNT_DISTINCT and isinstance(key, Col) and left.function in (COUNT, SUM) and left.where):
         return None
     filled = left.where[-1]
-    if not (filled == IsBlank(key, True) if right.grain is None else isinstance(filled, InPeriod) and filled.column == key and filled.span.kind == P_RANGE):
+    if not (filled == IsBlank(key, True) and right.grain not in BREAKDOWN_GRAINS
+            or right.grain is not None and isinstance(filled, InPeriod) and filled.column == key and filled.span.kind == P_RANGE):
         return None
     if right == Agg(COUNT_DISTINCT, key, right.table, right.where, grain=right.grain) and left == Agg(left.function, left.measure, right.table, (*right.where, filled)):
         return key
@@ -2714,7 +3479,7 @@ def group_gap(program) -> "Rank | None":
     if not (high.entity == ENTITY_GROUP and high.direction == HIGHEST and low.direction == LOWEST and high.figure and high.function in (COUNT, SUM, AVG)
             and (high.measure is None or isinstance(high.measure, Col)) and high.key is not None and high.key.position >= 0):
         return None
-    if (high.by_size or high.grain is not None or high.items or high.bands or high.also is not None or high.place is not None or high.tie is not None
+    if (high.by_size or not (high.grain in (None, GRAIN_YEAR) or worked_group(high.grain)) or high.items or high.also is not None or high.place is not None or high.tie is not None
             or high.shown or high.peers or high.mark is not None or high.count != 1 or high.nth != 1):
         return None
     if any(getattr(low, field.name) != getattr(high, field.name) for field in fields(Rank) if field.name != "direction"):
@@ -2738,24 +3503,68 @@ def conditions_of(program: Program) -> tuple[Condition, ...]:
         return conditions_of(program.left) + conditions_of(program.right)
     if isinstance(program, Check):
         return tuple(condition for side in _sides(program) for condition in conditions_of(side))
+    if isinstance(program, (Breakdown, Rank)) and program.function == GROUP_CALC:     # those every line is kept by, then those one figure alone reads
+        return (*program.where, *program.measure.conditions)
     return program.where
 
 
-def measure_coordinates(measure: Measure) -> list[str]:
+def order_name(measure: Measure) -> str | None:
+    """The one coordinate the cells call reads a column by that orders the lines a program takes from an end of time
+    (names.SLOT_ORDERED): a column of years or of dates, by its days or its moments. None of any other measure."""
+    column = measure.column if isinstance(measure, DateOf) else measure
+    return coordinate(SLOT_ORDERED, column.name) if isinstance(column, Col) else None
+
+
+def measure_coordinates(measure: Measure, orders: bool = False, totals: bool = False) -> list[str]:
     """A measure's coordinates: its columns' and how it is made of them, and, where it is a figure worked out of a line's
     columns, that figure's own (worked_name). One worked out in steps has its columns' and its own alone: no reading names
-    its operators."""
+    its operators; one of an average has the average the reading holds too, which a question says once ("whose average is
+    above their goal"), whatever the program does with it. A reading may name it another way (scoring.measure_names): ``orders``, it orders the lines a program
+    takes from an end (order_name); ``totals``, it is one total over another (total_coordinates)."""
     own = worked_name(measure)
     if own is None:
         return _by_its_columns(measure)
-    return [*([coordinate(SLOT_MEASURE, column.name) for column in dict.fromkeys(measure_columns(measure))] if worked_in_steps(measure) else _by_its_columns(measure)), own]
+    return [*([coordinate(SLOT_MEASURE, column.name) for column in dict.fromkeys(measure_columns(measure))] if worked_in_steps(measure) else _by_its_columns(measure)),
+            *((coordinate(SLOT_AGGREGATE, AVG),) if holds_an_average(measure) else ()), own]
+
+
+def total_coordinates(measure: RowArithmetic) -> list[str]:
+    """One figure over another of several lines together (names.RATIO) as a reading names a calculation of two totals:
+    "what percentage of clicks turned into signups for each channel" is read as one figure over another, both added up,
+    and as no figure of a line. The one on the left is named as the left too."""
+    left, right = (measure_coordinates(side) for side in (measure.left, measure.right))
+    return list(dict.fromkeys((coordinate(SLOT_CALC_OP, OVER), coordinate(SLOT_AGGREGATE, SUM), *left, *right,
+                               *(coordinate(SLOT_CALC_LEFT, name) for name in left if name not in right and slot_of(name) not in KIND_SLOTS))))
+
+
+def calculation_coordinates(measure: Measure) -> tuple[tuple[str, ...], ...]:
+    """The ways a reading names a figure worked out on a line as a calculation the question asks: by one of the operators it
+    is worked out by, and a part of itself (part_of_itself) as the share it passed where it started by too. None of a
+    column. Two columns, one less the other, had none, as a calculation of two figures works their totals out (Calc): but
+    that one is not what the worked calls name, and the growth of Dhaka from 2010 to 2020, told in millions, stood 28th on
+    its list, under the differences of two cities' growths (made-up cities, 2026-12-28)."""
+    ways = [(coordinate(SLOT_FORM, CALC), coordinate(SLOT_CALC_OP, op)) for op in _operators(measure)]
+    return (*ways, (coordinate(SLOT_FORM, CALC), coordinate(SLOT_CHANGE, CHANGE_SHARE))) if part_of_itself(measure) else tuple(ways)
+
+
+def _operators(measure: Measure) -> tuple[str, ...]:
+    """The operators a line's figure is worked out by, the last step's first, each once."""
+    if isinstance(measure, Size):
+        return _operators(measure.measure)
+    if isinstance(measure, Across):
+        return (PLUS,)
+    if isinstance(measure, LineAmount):
+        return tuple(name.split(":", 1)[1] for name in amount_parts(measure) if slot_of(name) == SLOT_ROW_OP and name != coordinate(SLOT_ROW_OP, PERCENT_OP))
+    if isinstance(measure, PercentOf):
+        return tuple(dict.fromkeys((TIMES, *_operators(measure.measure))))
+    return tuple(dict.fromkeys((measure.op, *_operators(measure.left), *_operators(measure.right)))) if isinstance(measure, RowArithmetic) else ()
 
 
 def _by_its_columns(measure: Measure) -> list[str]:
     if isinstance(measure, Col):
         return [coordinate(SLOT_MEASURE, measure.name)]
-    if isinstance(measure, RowArithmetic) and measure.held is not None:     # the column the question names
-        return _by_its_columns(measure.held)
+    if held_by(measure) is not None:     # the column the question names
+        return _by_its_columns(held_by(measure))
     if isinstance(measure, LineOrder):     # where lines stand is read by the order slot, with the end it takes (_body_coordinates)
         return []
     if isinstance(measure, Words):     # a text by its length, in the unit it counts: what the kinds call reads of the question
@@ -2766,11 +3575,13 @@ def _by_its_columns(measure: Measure) -> list[str]:
         # both dates as measures and the kind the kinds call reads; the date the days run from as the side the question
         # names first (words.py LEFT_BY_WORD_ORDER): "from A to B" is B less A, where "a minus b" names its left first
         return [coordinate(SLOT_MEASURE, measure.start.name), coordinate(SLOT_MEASURE, measure.end.name), coordinate(SLOT_APART, APART_FIGURE),
-                coordinate(SLOT_CALC_LEFT, coordinate(SLOT_MEASURE, measure.start.name))]
+                coordinate(SLOT_CALC_LEFT, coordinate(SLOT_MEASURE, measure.start.name)), *(() if measure.unit is None else (coordinate(SLOT_ASKED_UNIT, measure.unit),))]
+    if isinstance(measure, InUnit):     # the column, the unit the question asks its answer in and the unit the column holds
+        return [coordinate(SLOT_MEASURE, measure.column.name), coordinate(SLOT_ASKED_UNIT, measure.unit), coordinate(SLOT_HELD_UNIT, measure.column.name, measure.held)]
     if isinstance(measure, YearsBetween):     # either column may be the one the question says little of ("how old was the bridge when it was listed")
         return [*(coordinate(SLOT_MEASURE, column.name) for column in measure_columns(measure)), coordinate(SLOT_APART, APART_FIGURE)]
-    if isinstance(measure, Across):
-        return [coordinate(SLOT_ROW_OP, ACROSS_OP), coordinate(SLOT_PEERS, measure.columns[0].table, peers_name(tuple(column.position for column in measure.columns)))]
+    if isinstance(measure, (Across, AverageAcross)):
+        return [*((coordinate(SLOT_ROW_OP, ACROSS_OP),) if isinstance(measure, Across) else ()), coordinate(SLOT_PEERS, measure.columns[0].table, peers_name(tuple(column.position for column in measure.columns)))]
     if isinstance(measure, Size):
         if figures_apart(measure) is not None:     # neither of the two is the first
             return [coordinate(SLOT_FIGURES, FIGURES_APART), *(name for name in _by_its_columns(measure.measure) if slot_of(name) != SLOT_CALC_LEFT)]
@@ -2807,26 +3618,27 @@ def peers_name(peers: tuple[int, ...]) -> str:
     return ",".join(str(position) for position in peers)
 
 
-def added_name(columns: Sequence[Col]) -> str:
-    """The coordinate of the columns a limit is on together (names.SLOT_ADDED)."""
-    return coordinate(SLOT_ADDED, columns[0].table, peers_name(tuple(column.position for column in columns)))
-
-
-def _kept_coordinates(groups: "Groups") -> list[str]:
-    """What groups kept by a figure of their own fill beside the key they are of: the kind the kinds call reads, and a
-    stated number as a comparison with it, on the measure where the figure reads one. Each group's total or count
-    against the average of them all is no kind of kept groups the kinds call asks: the question names the key as the
+def _kept_coordinates(groups: "Groups", measured=measure_coordinates) -> list[str]:
+    """What groups kept by a figure of their own fill beside the key they are of: the kind the kinds call reads (of the
+    different values of another column, one of its own), and a stated number as a
+    comparison with it, on the measure where the figure reads one, in the unit it is stated in. Each group's total or
+    count against the average of them all is no kind of kept groups the kinds call asks: the question names the key as the
     groups of that average too ("which vendors ... than the average vendor")."""
     if groups.kept == KEPT_STANDS:
         return [coordinate(SLOT_STANDS, STANDS_NAMED if groups.stood_with else STANDS_EVERY)]
     if groups.kept == KEPT_AVERAGE:
         filtered = () if groups.measure is None else (coordinate(SLOT_FILTER, groups.measure.name),)
         return [coordinate(SLOT_KEY, groups.key.name), coordinate(SLOT_AGGREGATE, groups.function), *filtered, coordinate(SLOT_COMPARISON, groups.op), coordinate(SLOT_OWN, AVG)]
-    names = [coordinate(SLOT_GROUPS, groups.kept)]
+    names = [coordinate(SLOT_DIFFERENT if groups.measure is not None and groups.kept in (KEPT_REPEATED, KEPT_SINGLE, COUNT) else SLOT_GROUPS, groups.kept)]
     if groups.kept in KEPT_STATED:
-        if groups.measure is not None:
+        if groups.measure is not None and not isinstance(groups.measure, Col):     # the kind the kinds call reads, with its two dates, or the figure of two columns
+            names.extend(measured(groups.measure))
+        elif groups.measure is not None:
             names.append(coordinate(SLOT_FILTER, groups.measure.name))
-        names.extend(stated_bound(groups.op, groups.number, groups.below))
+        names.extend(stated_bound(groups.op, groups.written, groups.below))
+        names.extend(_quantity_coordinates(groups.measure, groups.stated) if groups.stated is not None else _span_number_coordinates(groups.measure, groups.number))
+    elif groups.kept in (KEPT_REPEATED, KEPT_SINGLE) and groups.measure is not None:     # more than one, or only one, of another column's values
+        names.append(coordinate(SLOT_FILTER, groups.measure.name))
     elif groups.kept == KEPT_OVERALL:      # the measure's own average, no number: a figure of its own, as a line's is (CompareOwn)
         names.extend((coordinate(SLOT_FILTER, groups.measure.name), coordinate(SLOT_COMPARISON, groups.op), coordinate(SLOT_OWN, AVG)))
     return names
@@ -2852,7 +3664,7 @@ def own_day(program: Show | Agg) -> tuple[str, InPeriod] | None:
     return None
 
 
-def _absent_coordinates(program: Show | Agg) -> list[str]:
+def _absent_coordinates(program: Show | Agg, read=condition_coordinates) -> list[str]:
     """What an absence fills beside the program it keeps the lines of: no line holds them, the quantifier "no"; the table
     the lines are missing from, the kind the absence call reads; on another table, that table and how many conditions it
     holds; and each condition. Of a thing kept by its own first or last day (own_day), that kind alone, which the clock
@@ -2864,52 +3676,58 @@ def _absent_coordinates(program: Show | Agg) -> list[str]:
     if absent.by.table != table:
         names.extend((coordinate(SLOT_TABLE, absent.by.table), coordinate(SLOT_CONDITIONS, absent.by.table, len(set(absent.where)))))
     for condition in absent.where:
-        names.extend(condition_coordinates(condition))
+        names.extend(read(condition))
     return names
 
 
-def _body_coordinates(program: Program) -> list[str]:
+def _body_coordinates(program: Program, read=condition_coordinates, measured=measure_coordinates) -> list[str]:
     """What a program fills, its form aside."""
     names: list[str] = []
     if isinstance(program, Check):
         stated = [coordinate(SLOT_COMPARISON, program.op)] if program.op is not None else []
-        stated += [coordinate(SLOT_NUMBER, number_text(program.number))] if program.number is not None else []
+        stated += [coordinate(SLOT_NUMBER, number_text(program.written))] if program.number is not None else []
         if program.below:
             stated = list(stated_bound(program.op, program.number, program.below))
+        stated += _quantity_coordinates(program.left.measure, program.stated) if program.stated is not None else _span_number_coordinates(getattr(program.left, "measure", None), program.number)
         if program.said is not None:
             stated += [coordinate(SLOT_SAID, SAID_ABOVE, fold(program.said[0])), coordinate(SLOT_SAID, SAID_BELOW, fold(program.said[1]))]
         if program.text is not None:
             compared = program.left.shown[0] if isinstance(program.left, Show) or program.left.entity == ENTITY_LINE else program.left.key
             stated.append(coordinate(SLOT_VALUE, compared.name, fold(program.text)))
-        return [coordinate(SLOT_QUANTIFIER, program.quantifier), *stated, *(name for side in _sides(program) for name in _body_coordinates(side))]
+        return [coordinate(SLOT_QUANTIFIER, program.quantifier), *stated, *(name for side in _sides(program) for name in _body_coordinates(side, read, measured))]
     if isinstance(program, Calc):
         change, key = change_sides(program), group_average(program)
         if change is not None:      # the kind of calc the kinds call reads, then its two figures
-            return [coordinate(SLOT_CHANGE, CHANGE_SHARE), *_body_coordinates(change[0]), *_body_coordinates(change[1])]
+            return [coordinate(SLOT_CHANGE, CHANGE_SHARE), *_body_coordinates(change[0], read, measured), *_body_coordinates(change[1], read, measured)]
         if key is not None:         # each group's own figure, the key of the groups, and what the question keeps the lines by
-            figure = program.left
-            return [coordinate(SLOT_PER, figure.function), coordinate(SLOT_TABLE, figure.table), coordinate(SLOT_AGGREGATE, figure.function),
-                    *(measure_coordinates(figure.measure) if figure.measure is not None else ()), coordinate(SLOT_KEY, key.name),
-                    *((coordinate(SLOT_GRAIN, program.right.grain),) if program.right.grain in STORED_GRAINS else ()),
-                    *(name for condition in program.right.where for name in condition_coordinates(condition))]
+            figure, grain = program.left, program.right.grain
+            counted = figure.function if figure.also is None else COUNT      # a group's different values are counted, as its lines are
+            own = figure.measure if figure.also is None else figure.also
+            return [coordinate(SLOT_PER, counted), coordinate(SLOT_TABLE, figure.table), coordinate(SLOT_AGGREGATE, figure.function),
+                    *(measured(own) if own is not None else ()), coordinate(SLOT_KEY, key.name), *([_group_coordinate(grain)] if worked_group(grain) else []),
+                    *(name for condition in program.right.where for name in read(condition))]
         weighted = weighted_average(program)
         if weighted is not None:    # the kind the kinds call reads, an average, its figure and its weight each a column the measure names, and the lines' conditions
             return [coordinate(SLOT_PRODUCT, PRODUCT_WEIGHTED), coordinate(SLOT_TABLE, program.left.table), coordinate(SLOT_AGGREGATE, AVG),
                     *(coordinate(SLOT_MEASURE, column.name) for column in weighted),
-                    *(name for condition in program.left.where for name in condition_coordinates(condition))]
+                    *(name for condition in program.left.where for name in read(condition))]
         gap = group_gap(program)
         if gap is not None:         # the kind the kinds call reads and its calculation, each group's own figure, the key of the groups, and what the question keeps the lines by
             return [coordinate(SLOT_GAP, GAP_DIFFERENCE if program.op == MINUS else GAP_RATIO), coordinate(SLOT_CALC_OP, program.op), coordinate(SLOT_TABLE, gap.table),
-                    coordinate(SLOT_AGGREGATE, gap.function), *(measure_coordinates(gap.measure) if gap.measure is not None else ()), coordinate(SLOT_KEY, gap.key.name),
-                    *(name for condition in gap.where for name in condition_coordinates(condition))]
+                    coordinate(SLOT_AGGREGATE, gap.function), *(measured(gap.measure) if gap.measure is not None else ()), coordinate(SLOT_KEY, gap.key.name),
+                    *([_group_coordinate(gap.grain)] if worked_group(gap.grain) else []),
+                    *(name for condition in gap.where for name in read(condition))]
         if total_share(program) is not None:     # the same share of the kept lines' totals, its conditions stated once
-            return [coordinate(SLOT_CALC_OP, OVER), coordinate(SLOT_TABLE, program.left.table), *measure_coordinates(RowArithmetic(program.left.measure, OVER, program.right.measure)),
-                    *(name for condition in program.left.where for name in condition_coordinates(condition))]
+            return [coordinate(SLOT_CALC_OP, OVER), coordinate(SLOT_TABLE, program.left.table), *measured(RowArithmetic(program.left.measure, OVER, program.right.measure)),
+                    *(name for condition in program.left.where for name in read(condition))]
         if rows_apart(program):     # the kind the clock call reads, the column of dates, and what each side keeps its line by: no earliest is asked
-            return [coordinate(SLOT_CALC_OP, MINUS), coordinate(SLOT_APART, APART_ROWS), coordinate(SLOT_TABLE, program.left.table), *measure_coordinates(program.left.measure),
-                    *(name for side in (program.left, program.right) for condition in side.where for name in condition_coordinates(condition))]
-        spread = [coordinate(SLOT_EXTENT, EXTENT_DAYS)] if day_spread(program) else []     # the days a date column's two ends span, the kind the kinds call reads
-        return [coordinate(SLOT_CALC_OP, program.op), *spread, *([coordinate(SLOT_SIZE, STATED_BY_SIZE)] if program.magnitude else []), *_body_coordinates(program.left), *_body_coordinates(program.right)]
+            return [coordinate(SLOT_CALC_OP, MINUS), coordinate(SLOT_APART, APART_ROWS), coordinate(SLOT_TABLE, program.left.table), *measured(program.left.measure),
+                    *(name for side in (program.left, program.right) for condition in side.where for name in read(condition))]
+        spread = [coordinate(SLOT_EXTENT, EXTENT_DAYS)] if day_spread(program) else []     # the time a date column's two ends span, the kind the kinds call reads, and the unit it is asked in
+        if program.unit is not None:
+            spread.append(coordinate(SLOT_ASKED_UNIT, program.unit))
+        ends = (lambda measure, orders=False, totals=False: measured(measure, True)) if spread else measured     # the first and the last line by its dates
+        return [coordinate(SLOT_CALC_OP, program.op), *spread, *([coordinate(SLOT_SIZE, STATED_BY_SIZE)] if program.magnitude else []), *_body_coordinates(program.left, read, ends), *_body_coordinates(program.right, read, ends)]
     names.append(coordinate(SLOT_TABLE, program.table))
     if isinstance(program, Show):
         if program.every:     # every column, named as one: no column of it is one the question names
@@ -2919,6 +3737,7 @@ def _body_coordinates(program: Program) -> list[str]:
         else:
             names.extend(coordinate(SLOT_SHOWN, column.name) for column in program.shown)
             names.extend(shown_together(program.shown))
+        names.extend(coordinate(SLOT_DAY_PART, part) for part in program.parts if part is not None)
         if program.magnitude:
             names.append(coordinate(SLOT_SIZE, STATED_BY_SIZE))
         if program.listing:
@@ -2930,7 +3749,7 @@ def _body_coordinates(program: Program) -> list[str]:
         if program.step is not None:
             names.append(coordinate(SLOT_NEIGHBOUR, program.step))
         if program.absent is not None:
-            names.extend(_absent_coordinates(program))
+            names.extend(_absent_coordinates(program, read))
     elif isinstance(program, Agg):
         if program.function == LONGEST_RUN:     # a count of lines in a row: the count's aggregate, the run the order slot's
             names.extend((coordinate(SLOT_AGGREGATE, COUNT), coordinate(SLOT_ORDER, RUN)))
@@ -2940,46 +3759,52 @@ def _body_coordinates(program: Program) -> list[str]:
             names.append(coordinate(SLOT_RELATION, RELATION_CORRELATION))
         elif program.function == COLUMN_COUNT:  # nor the sheet's own columns counted: the kind the kinds call reads of the sheet itself
             names.append(coordinate(SLOT_SHEET, SHEET_COLUMNS))
-        elif program.function != RATIO:         # nor one figure over another: its measure says what it is
+        elif program.function != RATIO:         # nor one figure over another: its measure says what it is, or its two totals do
             names.append(coordinate(SLOT_AGGREGATE, program.function))
-        if program.cells:     # the peers themselves, not their sum on a line: no row operator is read
+        if program.cells and program.function == AVG:     # of one line it is the line's own average, and named as that is
+            names.extend(measured(AverageAcross(program.measure.columns)))
+        elif program.cells:     # the peers themselves, not their sum on a line: no row operator is read
             names.append(coordinate(SLOT_PEERS, program.table, peers_name(tuple(column.position for column in program.measure.columns))))
         elif program.measure is not None:
-            names.extend(measure_coordinates(program.measure))
+            names.extend(measured(program.measure, totals=program.function == RATIO))
         if program.function == CORRELATION:     # the other column of the two, read as the first is
             names.append(coordinate(SLOT_MEASURE, program.also.name))
         elif program.also is not None:    # the other column of the pairs counted, read as the first is, and the kind the kinds call reads
             names.extend((coordinate(SLOT_MEASURE, program.also.name), coordinate(SLOT_PAIRS, PAIRS_COUNTED)))
-        if program.grain is not None:     # a date column's different years or months, the kind the kinds call reads, or its weeks, quarters, half years or decades, the sorted call's
-            names.append(coordinate(SLOT_GRAIN if program.grain in STORED_GRAINS else SLOT_EXTENT, program.grain))
+        if worked_group(program.grain):
+            names.append(_group_coordinate(program.grain))
+        elif program.grain is not None:     # a date column's different years or months, the kind the kinds call reads
+            names.append(coordinate(SLOT_EXTENT, program.grain))
         if program.magnitude:
             names.append(coordinate(SLOT_SIZE, STATED_BY_SIZE))
         if program.taken is not None and program.taken.by_column:     # the lines of another column's highest or lowest values: the end the kinds call reads, that column read as a rank's measure is, how many a stated number
-            names.extend((coordinate(SLOT_TAKEN_BY, program.taken.end), coordinate(SLOT_MEASURE, program.taken.by.name), coordinate(SLOT_NUMBER, number_text(program.taken.count))))
+            names.extend((coordinate(SLOT_TAKEN_BY, program.taken.end), *measured(program.taken.by, True), coordinate(SLOT_NUMBER, number_text(program.taken.count))))
         elif program.taken is not None and program.taken.by_number:     # the lines of the measure's highest or lowest numbers: the end the kinds call reads, how many a stated number
             names.extend((coordinate(SLOT_TAKEN, program.taken.end), coordinate(SLOT_NUMBER, number_text(program.taken.count))))
         elif program.taken is not None:     # the lines taken by place: the end is the order slot's, how many a stated number
             names.extend((coordinate(SLOT_ORDER, program.taken.end), coordinate(SLOT_NUMBER, number_text(program.taken.count))))
         if program.absent is not None:
-            names.extend(_absent_coordinates(program))
+            names.extend(_absent_coordinates(program, read))
     elif isinstance(program, Breakdown):     # the unit is the sheet's, not the question's: it fills no coordinate
-        if program.also or program.by_column:     # the figures together, as the several call reads them of the sheet's columns
+        if program.function == GROUP_CALC:
+            names.extend(_group_calc_coordinates(program.measure, read, measured))
+        elif program.also or program.by_column:     # the figures together, as the several call reads them of the sheet's columns
             names.extend((coordinate(SLOT_SEVERAL, SEVERAL_EACH if program.by_column else SEVERAL_FIGURES), coordinate(SLOT_OF_SEVERAL, program.table, figures_name(
                 (function, held.position if held is not None else None) for function, measure in program.figures
                 for held in ((None,) if measure is None else (held_by(measure),) if held_by(measure) is not None else measure_columns(measure))))))
-        elif program.function != RATIO:
+        elif program.function == RATIO:
+            names.extend(measured(program.measure, totals=True))
+        else:
             names.append(coordinate(SLOT_AGGREGATE, program.function))
+            if program.measure is not None:
+                names.extend(measured(program.measure))
         if program.bounds is not None:
             names.extend((coordinate(SLOT_COMPARISON, program.bounds[0]), coordinate(SLOT_NUMBER, number_text(program.bounds[1]))))
-        if program.measure is not None and not program.also and not program.by_column:
-            names.extend(measure_coordinates(program.measure))
         names.extend(coordinate(SLOT_KEY, key.name) for key in program.keys)
-        if program.bands:
-            names.append(coordinate(SLOT_BANDS, bands_name(program.bands)))
+        names.extend(coordinate(SLOT_SPLIT, key.name) for key in program.keys)
         if len(program.keys) == 2:        # a figure for each pair two columns make, the kind the kinds call reads
             names.append(coordinate(SLOT_PAIRS, PAIRS_EACH))
-        if program.grain in READ_GRAINS:
-            names.append(coordinate(SLOT_GRAIN, program.grain))
+        names.extend(grain_coordinates(program.grain, program.second))
     elif isinstance(program, Groups):
         # the kept groups are what a distinct count of the key counts, or what a list of it lists: those coordinates,
         # and how they are kept (_kept_coordinates).
@@ -2991,9 +3816,7 @@ def _body_coordinates(program: Program) -> list[str]:
             names.extend((coordinate(SLOT_SHOWN, program.key.name), coordinate(SLOT_LISTING, "yes")))
         else:
             names.extend((coordinate(SLOT_AGGREGATE, COUNT_DISTINCT), coordinate(SLOT_MEASURE if program.measure is None and program.kept != KEPT_AVERAGE or program.kept == KEPT_STANDS else SLOT_KEY, program.key.name)))
-        names.extend(_kept_coordinates(program))
-        if program.grain in READ_GRAINS:
-            names.append(coordinate(SLOT_GRAIN, program.grain))
+        names.extend((*grain_coordinates(program.grain), *_kept_coordinates(program, measured)))
     else:
         names.append(coordinate(SLOT_ENTITY, program.entity))
         if isinstance(program.measure, LineOrder):     # the first or the last lines: which end is the order slot's, not a direction's
@@ -3004,21 +3827,23 @@ def _body_coordinates(program: Program) -> list[str]:
             names.append(coordinate(SLOT_SEVERAL, SEVERAL_ENDS))
         else:
             names.append(coordinate(SLOT_DIRECTION, program.direction))
-        if program.function not in (None, RATIO):
+        if program.function == GROUP_CALC:
+            names.extend(_group_calc_coordinates(program.measure, read, measured))
+        elif program.function not in (None, RATIO):
             names.append(coordinate(SLOT_AGGREGATE, program.function))
-        if program.measure is not None:
-            names.extend(measure_coordinates(program.measure))
+        if program.measure is not None and program.function != GROUP_CALC:
+            names.extend(measured(program.measure, program.entity == ENTITY_LINE, program.function == RATIO))
         if not shows_its_choice(program):     # "which of A or B": the choice says what is shown, no shown column is read
             names.extend(coordinate(SLOT_SHOWN, column.name) for column in program.shown)
             names.extend(shown_together(program.shown))
+        names.extend(coordinate(SLOT_DAY_PART, part) for part in program.parts if part is not None)
         if program.key is not None:
             names.append(coordinate(SLOT_KEY, program.key.name))
         if isinstance(program.measure, DateOf) and program.function in (MIN, MAX):     # by the first or the last day each group has, the kind the clock call reads
             names.append(coordinate(SLOT_OWN_DAY, OWN_FIRST if program.function == MIN else OWN_LAST))
         if program.also is not None:      # the second key of the pairs ranked, and the kind the kinds call reads
             names.extend((coordinate(SLOT_KEY, program.also.name), coordinate(SLOT_PAIRS, PAIRS_RANKED)))
-        if program.grain in READ_GRAINS:
-            names.append(coordinate(SLOT_GRAIN, program.grain))
+        names.extend(grain_coordinates(program.grain, program.second))
         if program.place is not None:     # the one named, as a condition on its column names a value, and that its place is asked
             names.extend((coordinate(SLOT_PLACE, PLACE_HELD), coordinate(SLOT_FILTER, program.place.column.name),
                           coordinate(SLOT_VALUE, program.place.column.name, fold(program.place.value))))
@@ -3030,37 +3855,73 @@ def _body_coordinates(program: Program) -> list[str]:
             names.append(coordinate(SLOT_VALUE, program.table, fold(program.mark)))
         if program.count > 1:
             names.append(coordinate(SLOT_NUMBER, number_text(program.count)))
+            if program.each is None:      # inside each group a list already (answer_type_of)
+                names.append(coordinate(SLOT_SEVERAL_KEPT, A_LIST))
         if program.nth > 1:
             names.append(coordinate(SLOT_NTH, str(program.nth)))
         if program.tie is not None:
             names.append(coordinate(SLOT_TIE, program.tie))
-        if program.bands:
-            names.append(coordinate(SLOT_BANDS, bands_name(program.bands)))
         if program.kept is not None:     # the groups ranked are those a figure of their own keeps
-            names.extend(_kept_coordinates(program.kept))
+            names.extend(_kept_coordinates(program.kept, measured))
         if program.blanks:     # the sheet's own columns by their blank cells: no peer set the question names, the kind the kinds call reads
             names.append(coordinate(SLOT_SHEET, SHEET_BLANKS))
+        if program.each is not None:
+            names.append(each_coordinate(program.each, program.each_grain))
+            if program.each_grain is None:
+                names.append(coordinate(SLOT_SPLIT, program.each.name))
     for condition in program.where:
-        names.extend(condition_coordinates(condition))
+        names.extend(read(condition))
+    if getattr(program, "power", 0):     # a list whose figures the question asks in a size (Rank.power, Breakdown.power)
+        names.append(coordinate(SLOT_UNIT, program.power))
     return names
 
 
-def filled_again(program: Program) -> dict[str, int]:
+def filled_again(program: Program, read=condition_coordinates, measured=measure_coordinates) -> dict[str, int]:
     """The coordinates more than one part of a program fills, each with how many parts beside the first: what a sum over
-    its parts counts again and its own score (coordinates) counts once."""
+    its parts counts again and its own score (coordinates) counts once. ``read``, ``measured``: how each condition and
+    each measure is named (coordinates)."""
     figure = program.figure if isinstance(program, Stated) else program
-    return {name: parts - 1 for name, parts in Counter(_body_coordinates(figure)).items() if parts > 1}
+    return {name: parts - 1 for name, parts in Counter(_body_coordinates(figure, read, measured)).items() if parts > 1}
 
 
-def coordinates(program: Program, column_kind=None) -> tuple[str, ...]:
-    """Every coordinate a program fills, each once, in a stable order: the form first, then its answer type when column_kind says what its columns hold. In a calc, the coordinates only the left side fills are also named as that side's, since a - b is not b - a."""
+def _group_calc_coordinates(held: GroupCalc, read, measured) -> list[str]:
+    """What a figure worked out for each group fills (GroupCalc): its calculation, as a calc of two numbers fills it, then
+    what each of its two figures does."""
+    calculated = coordinate(SLOT_CALC_OP, held.calc.op) if change_sides(held.calc) is None else coordinate(SLOT_CHANGE, CHANGE_SHARE)
+    return [calculated, *(name for figure in held.figures for name in _body_coordinates(figure, read, measured))]
+
+
+def each_coordinate(column: Col, grain: str | None) -> str:
+    """The groups a ranking is asked inside (Rank.each), as the cells call reads them: a column, or a stretch of its days."""
+    return coordinate(SLOT_EACH, column.name, *(() if grain is None else (grain,)))
+
+
+def grain_coordinates(*grains: str | None) -> list[str]:
+    """What the grains of a program's keys are read as: a day of the week, an hour of the day, or groups no column lists;
+    nothing for a date's own month or year, which the reading does not tell from its days."""
+    return [coordinate(SLOT_GRAIN, grain) if grain in (GRAIN_WEEKDAY, GRAIN_HOUR) else _group_coordinate(grain) for grain in grains if grain in (GRAIN_WEEKDAY, GRAIN_HOUR) or worked_group(grain)]
+
+
+def _group_coordinate(grain: str) -> str:
+    """What a program's groups no column lists are read as: the ranges the question writes out, or their kind and width."""
+    kind, _, spelled = grain.partition(":")
+    return coordinate(SLOT_BANDS, stated_ranges(spelled)) if kind == GRAIN_RANGES else coordinate(SLOT_GRAIN, grain)
+
+
+def coordinates(program: Program, column_kind=None, read=condition_coordinates, measured=measure_coordinates) -> tuple[str, ...]:
+    """Every coordinate a program fills, each once, in a stable order: the form first, then its answer type when column_kind says what its columns hold. In a calc, the coordinates only the left side fills are also named as that side's, since a - b is not b - a.
+    read: how each condition is named: by its parts, or as a reading reads it (scoring.condition_names); measured: the same of each measure (scoring.measure_names)."""
     if isinstance(program, Stated):     # the figure's own coordinates, then how the question asks it stated
         stated = [coordinate(slot, held) for slot, held in ((SLOT_UNIT, program.power or None), (SLOT_PLACES, program.places), (SLOT_RATE_PER, program.per), (SLOT_TIME_UNIT, program.time)) if held is not None]
-        return tuple(dict.fromkeys((*coordinates(program.figure, column_kind), *stated)))
-    names = [coordinate(SLOT_FORM, form_of(program))]
+        return tuple(dict.fromkeys((*coordinates(program.figure, column_kind, read, measured), *stated)))
+    if (day := end_of_days(program)) is not None:     # the first or the last day's own coordinates, then the part of it asked
+        kind = () if column_kind is None else (coordinate(SLOT_ANSWER_TYPE, answer_type_of(program if isinstance(day, Agg) else day, column_kind)),)
+        return tuple(dict.fromkeys((*coordinates(day, None, read, measured), *kind, coordinate(SLOT_DAY_PART, program.parts[0]))))
+    # the groups a ranking is asked inside name its form whole (names.SLOT_EACH)
+    names = [coordinate(SLOT_FORM, form_of(program))] if getattr(program, "each", None) is None else []
     if column_kind is not None:
         names.append(coordinate(SLOT_ANSWER_TYPE, answer_type_of(program, column_kind)))
-    names.extend(_body_coordinates(program))
+    names.extend(_body_coordinates(program, read, measured))
     names.append(coordinate(SLOT_CONDITIONS, tables_of(program)[0], stated_conditions(program)))
     if weighted_average(program) is not None:     # a figure and its weight, each named as what it is: no side of it is a left the question names
         return tuple(dict.fromkeys(names))
@@ -3068,13 +3929,24 @@ def coordinates(program: Program, column_kind=None) -> tuple[str, ...]:
         return tuple(dict.fromkeys(names))
     if total_share(program) is not None:     # the figure it is a share of is named already
         return tuple(dict.fromkeys(names))
+    sides = None
     if isinstance(program, Calc) and program.op != PLUS and group_average(program) is None:
-        first, second = change_sides(program) or (program.left, program.right)     # a change: what it came to, against where it started
-        left, right = list(dict.fromkeys(_body_coordinates(first))), set(_body_coordinates(second))
+        sides = change_sides(program) or (program.left, program.right)     # a change: what it came to, against where it started
+    elif isinstance(program, (Breakdown, Rank)) and program.function == GROUP_CALC and not program.measure.whole:     # the same figure of the group and of every line: no side is a left the question names
+        sides = program.measure.figures
+    if sides is not None:
+        first, second = sides
+
+        def parts(condition):
+            # the values a side keeps by what they are ("more adults than children") are read whole, and name that side whole
+            kept = read(condition)
+            return kept if kept and slot_of(kept[0]) == SLOT_AMONG else condition_coordinates(condition)
+
+        left, right = list(dict.fromkeys(_body_coordinates(first, parts))), set(_body_coordinates(second, parts))
         # a kind (names.KIND_SLOTS: a product, a text's length, ...) is read of the question, of no side of it: a calc
         # holding one names its left as it did. "calc_left:length:words" stood on the stock list's words-less-a-number
         # calcs, a name no stock reading asks, and moved them down the choice's options (outside review, 2026-12-24)
-        left = [name for name in left if slot_of(name) not in KIND_SLOTS]
+        left = [name for name in left if slot_of(name) not in KIND_SLOTS or slot_of(name) == SLOT_AMONG]
         only = [name for name in left if name not in right] or left      # a over a plus b: the left is all inside the right, and it is still a, not b
         names.extend(coordinate(SLOT_CALC_LEFT, name) for name in only)
     return tuple(dict.fromkeys(names))
@@ -3114,22 +3986,22 @@ def answer_type_of(program: Program, column_kind) -> str:
             return A_DATE
         if program.function == COLUMN_COUNT:       # the sheet's own columns, counted
             return A_COUNT
-        if figures_share(program.measure) is not None or part_of_itself(program.measure):     # an average of the lines' shares is one, as a share of their totals is
+        if is_a_share(program.measure):
             return A_PERCENT
         return A_COUNT if program.function in (COUNT, COUNT_DISTINCT, LONGEST_RUN) else A_NUMBER
-    if isinstance(program, Breakdown) and all(isinstance(measure, DateOf) for _function, measure in program.figures):     # each group's first or last day
-        return A_DATE
     if isinstance(program, Breakdown):      # a figure for each group: the figure's type
-        return A_COUNT if all(function in (COUNT, COUNT_DISTINCT) for function, _measure in program.figures) else A_NUMBER
+        return _type_of_figure(program)
     if isinstance(program, Groups):
         return A_LIST if program.listing else A_COUNT
     if isinstance(program, Show):
         if program.listing:
             return A_LIST
-        return _type_of_shown(program.shown, column_kind)
+        return type_of_groups(shown_as(program), column_kind)
     if program.place is not None:           # a place is a number
         return A_NUMBER
     if program.every or program.ends:       # each of them, in order, or what stands at each end
+        return A_LIST
+    if program.each is not None:            # a row for each group, whatever its cells
         return A_LIST
     if program.blanks:                      # a column of the sheet, by its name
         return A_NAME
@@ -3139,19 +4011,40 @@ def answer_type_of(program: Program, column_kind) -> str:
     if program.entity == ENTITY_LINE and not program.shown:      # the figures themselves
         return A_NUMBER
     if program.entity == ENTITY_GROUP and program.figure:        # the top group's figure
-        return A_COUNT if program.function == COUNT else A_NUMBER
-    if program.entity == ENTITY_GROUP and program.bands:         # a stated range, by its writing
-        return A_NAME
-    if program.entity == ENTITY_GROUP and program.also is not None:      # a pair of keys answers as two shown columns do
-        return _type_of_shown((program.key, program.also), column_kind)
-    if program.entity == ENTITY_GROUP and program.grain == GRAIN_HOUR:      # an hour of the day, 0 to 23
-        return A_NUMBER
-    return _type_of_column(program.key, column_kind) if program.entity == ENTITY_GROUP else _type_of_shown(program.shown, column_kind)
+        return _type_of_figure(program)
+    if program.entity == ENTITY_GROUP:
+        return type_of_groups(((program.key, program.grain), *(((program.also, program.second),) if program.also is not None else ())), column_kind)
+    return type_of_groups(shown_as(program), column_kind)
 
 
-def _type_of_shown(shown: tuple[Col, ...], column_kind) -> str:
-    """Several columns shown answer as their kinds together, whichever stands first on the sheet: a figure if any is one, else a date, else a name."""
-    kinds = {_type_of_column(column, column_kind) for column in shown}
+def type_of_groups(keys: tuple[tuple[Col, str | None], ...], column_kind) -> str:
+    """The type a group answers with, by its key and the key's grain, or a shown cell, by its column and the part of its
+    day it is said as (shown_as). Several together answer as their kinds do, whichever stands first on the sheet: a figure
+    if any is one, else a date, else a name."""
+    return _type_together({_type_of_group(key, grain, column_kind) for key, grain in keys})
+
+
+def _type_of_group(key: Col, grain: str | None, column_kind) -> str:
+    """A week answers by the Monday it begins on, any other group no column lists by its label, a day of the week by its
+    name, an hour of the day by its number, 0 to 23, and a key's own values, months and years as its cells do."""
+    if worked_group(grain) or grain == GRAIN_WEEKDAY:
+        return A_DATE if grain == GRAIN_WEEK else A_NAME
+    return A_NUMBER if grain == GRAIN_HOUR else _type_of_column(key, column_kind)
+
+
+def _type_of_figure(program: "Breakdown | Rank") -> str:
+    """The type of the figure each group has: lines counted, a share where one is worked out by a division, the first or
+    the last day of a date column, a number; of several side by side (Breakdown.also), counts or days where each is one.
+    One figure over another is a number, or a percentage as the question asks it (scoring.read_names)."""
+    if program.function == GROUP_CALC and program.measure.divides or is_a_share(program.measure):
+        return A_PERCENT
+    if getattr(program, "also", None) and isinstance(program, Breakdown):
+        return (A_COUNT if all(function in (COUNT, COUNT_DISTINCT) for function, _measure in program.figures)
+                else A_DATE if all(isinstance(measure, DateOf) for _function, measure in program.figures) else A_NUMBER)
+    return A_COUNT if program.function in (COUNT, COUNT_DISTINCT) else A_DATE if isinstance(program.measure, DateOf) else A_NUMBER
+
+
+def _type_together(kinds: set[str]) -> str:
     return A_NUMBER if A_NUMBER in kinds else A_DATE if A_DATE in kinds else A_NAME
 
 
@@ -3162,16 +4055,16 @@ def _type_of_column(column: Col, column_kind) -> str:
     return A_NUMBER if kind == "number" else A_DATE if kind in ("date", "period") else A_NAME
 
 
-__all__ = ["InPeriods", "Absent", "Across", "Agg", "CompareLength", "CompareOwn", "OWN_BOUNDS", "OWN_ENDS", "change_sides", "day_spread", "group_average", "Either", "Groups", "Named", "SUMMED_IN", "condition_count", "stated_conditions", "Stated", "STATED_POWERS", "STATED_PLACES_MOST", "IN_PERCENT", "Taken", "Between", "Breakdown", "Calc", "Check", "OneOf", "Col", "Compare", "CompareColumns", "CompareLine", "Condition", "Contains", "DateOf", "Equals", "InPeriod", "InYears", "InSection", "IsBlank", "IsNumber", "LineOrder", "Measure", "NotEquals", "OnLine", "PercentOf", "PeriodSpan", "Program", "Rank", "RowArithmetic", "SECTION", "Show", "Size", "Words",
+__all__ = ["InPeriods", "Absent", "Across", "AverageAcross", "Agg", "CompareLength", "CompareOwn", "OWN_BOUNDS", "OWN_ENDS", "change_sides", "day_spread", "group_average", "Either", "Groups", "Named", "SUMMED_IN", "condition_count", "stated_conditions", "Stated", "STATED_SIZES", "STATED_PLACES_MOST", "IN_PERCENT", "Taken", "Between", "Breakdown", "Calc", "Check", "OneOf", "Col", "Compare", "CompareColumns", "CompareLine", "Condition", "Contains", "DateOf", "Equals", "InPeriod", "InYears", "InSection", "IsBlank", "IsNumber", "LineOrder", "Measure", "NotEquals", "OnLine", "PercentOf", "PeriodSpan", "Program", "Rank", "RowArithmetic", "SECTION", "Show", "Size", "Words",
            "TOGETHER", "addresses_labels", "addresses_printed", "answer_type_of", "coordinates", "shown_together", "shows_its_choice", "conditions_of", "form_of", "measure_columns", "tables_of", "peers_name"]
 __all__.append("weighted_average")
 __all__ += ["InHours", "figures_name", "one_by_one"]
 __all__ += ["Both"]
-__all__ += ["CompareDays", "DaysBetween", "YearsBetween", "counts_days", "rows_apart"]
-__all__ += ["group_gap"]
+__all__ += ["CompareDays", "DaysBetween", "YearsBetween", "counts_days", "rows_apart", "InUnit", "Quantity", "worked_figures", "worked_name", "worked_out", "is_a_share"]
+__all__ += ["group_gap", "which_is_above"]
 __all__ += ["LineAmount", "amount_name", "amount_named", "same_but_column"]
-__all__ += ["CompareFigure", "CompareEach", "CompareTogether", "added_name", "figures_filled", "figures_apart", "figures_share", "states_ranges", "total_share"]
-__all__ += ["one_over_another", "part_of_itself", "worked_in_steps", "worked_name", "worked_named"]
+__all__ += ["CompareFigure", "FigureBetween", "CompareEach", "figures_apart", "figures_share", "grains_of", "states_ranges", "total_share"]
+__all__ += ["end_of_days", "shown_as", "amount_parts", "counts_blanks", "needed_sides", "one_over_another", "part_of_itself", "taken_together", "worked_in_steps", "worked_name", "worked_named"]
 
 
 def shape_of(program: Program) -> tuple[str, ...]:
@@ -3203,4 +4096,4 @@ def shape_of(program: Program) -> tuple[str, ...]:
     return tuple(sorted(names))
 
 
-__all__ += ["shape_of"]
+__all__ += ["held_by", "shape_of"]

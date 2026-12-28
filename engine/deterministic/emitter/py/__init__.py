@@ -19,6 +19,7 @@ from engine.deterministic.plan import (
     AggregateValue,
     AnalysisPlan,
     AntiJoinView,
+    AverageValue,
     BinaryValue,
     CalculatedView,
     ColumnValue,
@@ -699,6 +700,7 @@ class PythonEmitter:
                         f"            limit={view.limit!r},",
                         *([f"            ties_on={view.ties_on!r},"] if view.ties_on else []),
                         *([f"            offset={view.offset!r},"] if view.offset else []),
+                        *([f"            within={view.within!r},"] if view.within else []),
                         "        )",
                     ]
                 )
@@ -1187,8 +1189,15 @@ class PythonEmitter:
         source_tables: Mapping[str, str],
         source_values: set[str],
     ) -> str:
+        def kept(step: str) -> str:
+            # the rows the figure alone reads: any other leaves it as it stands
+            if aggregate.where is None:
+                return step
+            condition = self._python_predicate(plan, aggregate.where, "row", source_tables, source_values)
+            return f"({step} if {condition} else result.{aggregate.name})"
+
         if aggregate.function == "COUNT" and aggregate.operand is None:
-            return f"COUNT_STAR(result.{aggregate.name})"
+            return kept(f"COUNT_STAR(result.{aggregate.name})")
         operand = self._python_value(
             plan, aggregate.operand, "row", source_tables, source_values
         )
@@ -1199,7 +1208,7 @@ class PythonEmitter:
             "" if aggregate.second is None or isinstance(aggregate.second, LiteralValue)
             else ", " + self._python_value(plan, aggregate.second, "row", source_tables, source_values)
         )
-        return f"{function}(result.{aggregate.name}, {operand}{second})"
+        return kept(f"{function}(result.{aggregate.name}, {operand}{second})")
 
     @staticmethod
     def _aggregate_initial(aggregate: AggregateValue) -> str:
@@ -1248,7 +1257,9 @@ class PythonEmitter:
         if isinstance(value, SpanValue):
             end = "None" if value.end is None else self._python_value(plan, value.end, row, tables, values)
             start = self._python_value(plan, value.start, row, tables, values)
-            return f"SPAN({start}, {end}, {value.until!r}, {value.unit!r})"
+            return f"SPAN({start}, {end}, {value.until!r}, {value.unit!r}{', timed=True' if value.timed else ''})"
+        if isinstance(value, AverageValue):
+            return f"AVERAGE({', '.join(self._python_value(plan, cell, row, tables, values) for cell in value.operands)})"
         if isinstance(value, LiteralValue):
             return _python_literal(value.value)
         if isinstance(value, ViewValue):
@@ -1340,6 +1351,10 @@ def _operator_imports(plan: AnalysisPlan) -> tuple[str, ...]:
             add_value(value.start)
             if value.end is not None:
                 add_value(value.end)
+        if isinstance(value, AverageValue):
+            names.add("AVERAGE")
+            for cell in value.operands:
+                add_value(cell)
         if isinstance(value, BinaryValue):
             names.add(_BINARY_FUNCTION[value.operator])
             add_value(value.left)
@@ -1377,6 +1392,8 @@ def _operator_imports(plan: AnalysisPlan) -> tuple[str, ...]:
                 for operand in (aggregate.operand, aggregate.second):
                     if operand is not None:
                         add_value(operand)
+                if aggregate.where is not None:
+                    add_predicate(aggregate.where)
         elif isinstance(view, WindowView):
             names.update({"SUM", "EQ", "LE", "ADD", "SUBTRACT", "DIVIDE"})
         elif isinstance(view, RunView):
@@ -1391,6 +1408,8 @@ def _orm_value(plan, value):
         return f"{table.class_name}.{table.scalar_attribute(value.column)}"
     if isinstance(value, SpanValue):
         raise TypeError("a span is not a join value")
+    if isinstance(value, AverageValue):
+        raise TypeError("a row's average is not a join value")
     if isinstance(value, FunctionValue):
         operand = _orm_value(plan, value.operand)
         if value.function in {"MONTH", "YEAR", "YEAR_MONTH", "WEEKDAY", "DAY", "ABS", "BLANK_ZERO", "ROUND"}:
@@ -1438,6 +1457,8 @@ def _predicate_columns(predicate):
             return columns(value.operand)
         if isinstance(value, SpanValue):
             return columns(value.start) | (set() if value.end is None else columns(value.end))
+        if isinstance(value, AverageValue):
+            return set().union(*map(columns, value.operands))
         if isinstance(value, BinaryValue):
             return columns(value.left) | columns(value.right)
         return set()

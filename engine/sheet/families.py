@@ -9,7 +9,7 @@ from collections import Counter
 
 from engine.sheet.model import Axis, Cell, Column, Context, Family, Line, MemberOverlap, Stray, TabModel, Table
 from engine.sheet.names import P_DAY, TAB_NAME, V_DATE, V_PERIOD, V_TEXT
-from engine.sheet.values import parse_period
+from engine.sheet.values import day_figures, day_first_period, days_first, parse_period
 
 _MATCH = 0.8
 _REPEATED = 0.9
@@ -46,9 +46,10 @@ def one_schema(a, b) -> bool:
     return _alike({_mask(str(name)) for name in a}, {_mask(str(name)) for name in b})
 
 
-def _member_cell(line: Line, name: str) -> Cell:
-    """The member's name as a cell of the merged table; column 0 says it comes from the tab, not from a cell on it."""
-    period = parse_period(name)
+def _member_cell(line: Line, name: str, day_first: bool) -> Cell:
+    """The member's name as a cell of the merged table; column 0 says it comes from the tab, not from a cell on it.
+    day_first: the members' names write their days so (values.days_first)."""
+    period = day_first and day_first_period(name) or parse_period(name)
     if period is not None and period.start is not None:
         return Cell(line.row, 0, name, V_DATE if period.kind == P_DAY else V_PERIOD, period.start if period.kind == P_DAY else name, period)
     return Cell(line.row, 0, name, V_TEXT, name)
@@ -88,6 +89,8 @@ def merge_tables(tables: list[Table], member_names: list[str], key_name: str, ba
     stated: dict[int, dict[str, float]] = {}
     totals: dict[int, tuple[str, ...]] = {}
     member_lines: list[Counter] = []
+    placed: list[dict[int, int]] = []
+    day_first = days_first(figures for name in member_names for figures in day_figures(name)) is True
     for table, member in zip(tables, member_names):
         mapping: dict[int, int] = {}
         for column in table.columns:
@@ -106,6 +109,7 @@ def merge_tables(tables: list[Table], member_names: list[str], key_name: str, ba
             columns[at].times = columns[at].times or column.times
             columns[at].no_year = columns[at].no_year or column.no_year
             columns[at].marks = tuple(dict.fromkeys((*columns[at].marks, *column.marks)))
+            columns[at].sure = min(columns[at].sure, column.sure)
         for column in table.columns:     # what a member's row total adds up, at the family's positions: the first member's stands
             if column.adds and not columns[mapping[column.position]].adds:
                 columns[mapping[column.position]].adds = tuple(mapping[position] for position in column.adds)
@@ -119,9 +123,10 @@ def merge_tables(tables: list[Table], member_names: list[str], key_name: str, ba
             totals[mapping[position]] = tuple(dict.fromkeys((*totals.get(mapping[position], ()), *marked)))
         for source, target in ((table.lines, lines), (table.printed, printed)):
             for line in source:
-                cells = {0: _member_cell(line, member)}
+                cells = {0: _member_cell(line, member, day_first)}
                 cells.update((mapping[p], cell) for p, cell in line.cells.items())
                 target.append(Line(tab=line.tab, row=line.row, role=line.role, cells=cells, signals=line.signals, hidden=line.hidden, section=line.section, label=line.label, scope=line.scope, summed=line.summed))
+        placed.append(mapping)
         member_lines.append(Counter(tuple(sorted((mapping[p], str(cell.value)) for p, cell in line.cells.items())) for line in table.lines))
         columns[0].filled += len(table.lines)
         strays.extend(Stray(s.address, s.tab, s.row, mapping[s.position], s.kind, s.raw) for s in table.strays)
@@ -134,7 +139,7 @@ def merge_tables(tables: list[Table], member_names: list[str], key_name: str, ba
     merged = Table(tab=first.tab, index=first.index, name=first.name, columns=columns, lines=lines, printed=printed, header_rows=first.header_rows, first_row=first.first_row, last_row=first.last_row,
                    context=context, axes=tuple(axes), strays=tuple(strays), stated=stated, totals=totals)
     overlap, twice = _overlaps(member_names, member_lines)
-    return Family(name=first.name, basis=basis, members=tuple((t.tab, t.index) for t in tables), table=merged, overlap=overlap, adds_twice=twice)
+    return Family(name=first.name, basis=basis, members=tuple((t.tab, t.index) for t in tables), table=merged, overlap=overlap, adds_twice=twice, held=tuple(placed))
 
 
 def find_families(tabs: list[TabModel]) -> list[Family]:

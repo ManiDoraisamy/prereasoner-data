@@ -11,54 +11,63 @@ from datetime import date
 from decimal import Decimal
 
 from engine.numeric import hundredth
-from engine.program.catalog import Catalog, CatalogTable, KIND_FAMILY, KIND_SAID, KIND_TABLE, SAID, SAID_OF, STATES
+from engine.program.catalog import FAMILY_TABS_NAMED, Catalog, CatalogTable, KIND_FAMILY, KIND_SAID, KIND_TABLE, SAID, SAID_OF, STATES
 from engine.program.execute import answer_order, day_words, figure_written, month_names, sheet_columns
 from engine.program.index import index_of, names_its_lines
-from engine.program.language import (Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLength, CompareLine, CompareOwn, Condition, Contains, DateOf, Either, Equals, Groups, InPeriod, InPeriods, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_labels, answer_type_of, change_sides, columns_of, group_average, measure_columns, day_spread)
+from engine.program.language import (AverageAcross, Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLength, CompareLine, CompareOwn, Condition, Contains, DateOf, Either, Equals, Groups, InPeriod, InPeriods, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_labels, answer_type_of, change_sides, columns_of, group_average, measure_columns, day_spread)
 from engine.program.language import IN_PERCENT, weighted_average
 from engine.program.language import LineAmount
 from engine.program.names import (CELL_AGGREGATES, A_PERCENT, AFTER, ANY, FIRST, DEVIATION, MEDIAN, SAME, ANYWHERE, EQ, GRAIN_CALENDAR_MONTH, GRAIN_MONTH, GRAIN_WEEKDAY, GRAIN_YEAR, KEPT_AVERAGE, KEPT_REPEATED, KEPT_SINGLE, EVERY, IS, NO, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, OVER, PLUS, STARTS, SUM, TIMES, TIE_DOWN, TIE_UP)
-from engine.program.names import CORRELATION, PERCENTILE
-from engine.program.language import InHours, both_ends, one_by_one
-from engine.program.names import GRAIN_HOUR, GRAIN_QUARTER, RATIO, STORED_GRAIN_WORDS, STORED_GRAINS
-from engine.program.language import Both
-from engine.program.language import BY_DAY, CompareDays, DaysBetween, YearsBetween, rows_apart
+from engine.program.names import CELL_DAYS, CELL_TEXTS, CORRELATION, PERCENTILE
+from engine.program.language import InHours, both_ends, end_of_days, one_by_one, shown_as
+from engine.program.names import GRAIN_HOUR, RATIO
+from engine.program.language import Both, FigureBetween
+from engine.program.language import CompareDays, DaysBetween, YearsBetween, rows_apart
 from engine.program.language import PERIOD_FIRST, PERIOD_LAST, PeriodSpan, days_of, own_day
 from engine.program.names import OWN_FIRST, OWN_LAST
-from engine.program.language import CompareEach, CompareFigure, CompareTogether, figures_filled, figures_apart, figures_share, says_enough
+from engine.program.language import CompareEach, CompareFigure, figures_apart, held_by, InUnit, is_a_share, needed_sides, one_over_another, part_of_itself, Quantity, worked_figures, worked_out, says_enough
 from engine.program.names import LIMIT_ANY, LIMIT_EVERY, LIMIT_FEWER, LIMIT_HALF, LIMIT_JUST, LIMIT_LEAST, LIMIT_MORE, LIMIT_MOST, LIMIT_NONE
 from engine.program.language import group_gap
 from engine.program.names import A_CODE, A_COMPANY, A_DATE, A_NAME, A_NUMBER, A_PERSON, A_PLACE, COLUMN_COUNT, ENTITY_PEER, LOWEST
 from engine.program.names import ITEMS, KEPT_STANDS, OPENS
-from engine.program.names import AMOUNT_PLUS, AMOUNT_SHARE
+from engine.program.names import AMOUNT_PLUS, AMOUNT_SHARE, WORDS_AT
+from engine.program.names import GRAIN_HALF, GRAIN_QUARTER, GRAIN_RANGES, GRAIN_WEEK, GRAIN_WEEKEND, GRAIN_YEARS, worked_group
+from engine.program.language import GroupCalc
+from engine.program.names import GROUP_CALC
 from engine.program.scoring import ScoredProgram
-from engine.sql_ast import WEEKDAY_NAMES
-from engine.program.semantics import band_labels, fold, number_text, share_forms
+from engine.sql_ast import MONTH_NAMES, SECONDS_PER_DAY, WEEKDAY_NAMES
+from engine.program.semantics import band_labels, bands_named, fold, number_text, number_words, share_forms
 from engine.program.semantics import is_filled, item_forms, part_sought
 from engine.program.store import RequestTables
+from engine.program.quantities import DAYS, said, span_seconds, steps
 from engine.sheet.formulas import column_letter
 from engine.sheet.lists import QUOTES, split_items
 from engine.program.names import DAY_UNITS, TIME_UNITS
-from engine.program.units import read_in_percent
+from engine.program.language import STATED_SIZES
+from engine.program.units import power_of, read_in_percent, sized_figures
 from engine.sheet.names import OF_DAY, P_MONTH
 from engine.sheet.values import DAY_SECONDS, HOUR_SECONDS, ordinal_suffix, time_written, twelve_hours
 
 _GRAIN_WORDS = {GRAIN_MONTH: "month", GRAIN_YEAR: "year", GRAIN_CALENDAR_MONTH: "calendar month", GRAIN_WEEKDAY: "day of the week"}
 _GRAIN_WORDS[GRAIN_HOUR] = "hour of the day"
-_GRAIN_WORDS.update(STORED_GRAIN_WORDS)
 _GRAINS_WORDS = {grain: f"{word}s" for grain, word in _GRAIN_WORDS.items()} | {GRAIN_WEEKDAY: "days of the week", GRAIN_HOUR: "hours of the day"}     # more of them than one
+_GROUP_WORDS = {GRAIN_QUARTER: ("quarter", "quarters"), GRAIN_HALF: ("half-year", "half-years"), GRAIN_WEEK: (f"week (from {WEEKDAY_NAMES[0]})", f"weeks (from {WEEKDAY_NAMES[0]})"),
+                GRAIN_WEEKEND: ("weekday or weekend", "weekdays and weekends")}     # one, several of the groups no column lists (names.GROUP_GRAINS)
+_YEAR_RUNS = {"10": ("decade", "decades"), "100": ("century", "centuries")}     # runs of years that have a name, by how many years
 _AGG_WORDS = {SUM: "total", AVG: "average", MIN: "lowest", MAX: "highest", COUNT_DISTINCT: "number of different", MEDIAN: "median", DEVIATION: "standard deviation", PERCENTILE: "percentile", CORRELATION: "correlation"}
 _AGG_WORDS[COLUMN_COUNT] = "number of columns"
 BLANK_CELLS = "blank cells"     # the Result's head of the figure a rank of the sheet's columns by their blank cells counts (Rank.blanks)
 _COMPARE_WORDS = {EQ: "equal to", GE: "at least", GT: "above", LE: "at most", LT: "below", NE: "other than"}
-_DATED_WORDS = {EQ: "the same day as", GE: "on or after", GT: "after", LE: "on or before", LT: "before", NE: "not the same day as"}     # two days held against each other
-_APART_WORDS = {GE: "on the same day as or on a later day than", GT: "on a later day than", LE: "on the same day as or on an earlier day than", LT: "on an earlier day than"}     # the same by the day alone, where both columns write a time beside it
-_WITH_TIMES = ", each with its time of day"     # of a list of days that tells their times apart (Show.timed)
+# two days of a line held against each other by the day alone, where both columns write a time beside it
+_APART_WORDS = {LT: "is on an earlier day than", LE: "is on the same day as or on an earlier day than", GT: "is on a later day than", GE: "is on the same day as or on a later day than"}
 RANK_WORD = "rank"     # the Result's head of a place (Rank.place): the lines or groups that stand before the named one, and itself, counted
 _LINES_WORDS = {EQ: "exactly", GE: "at least", GT: "more than", LE: "at most", LT: "fewer than", NE: "other than"}     # how many lines a kept group has (Groups)
+# two cells of a line that are no numbers, against each other (CompareColumns.of): "pickup zone is the same as dropoff zone", "closed falls on the same day as opened", "closed is on or before due"
+_TEXTS_WORDS = {EQ: "is the same as", NE: "is not the same as"}
+_DAYS_WORDS = {EQ: "falls on the same day as", NE: "falls on another day than", LT: "is before", LE: "is on or before", GT: "is after", GE: "is on or after"}
+_MOMENTS_WORDS = {LT: "is before", LE: "is at or before", GT: "is after", GE: "is at or after"}
 _OP_WORDS = {PLUS: "plus", MINUS: "minus", TIMES: "times", OVER: "over"}
 _HOLDING_BOTH = " (where both are filled)"     # a difference of the lines holding both its cells (RowArithmetic.both)
-_UNIT_WORDS = {9: "billions", 12: "trillions"}     # a stated figure's unit, by its power of ten (language.py STATED_POWERS)
 _VERDICT_WORDS = {GT: "above", GE: "at least", LT: "below", LE: "at most", EQ: "equal to", NE: "different from"}
 _VERDICT_FORMULA = {GT: ">", GE: ">=", LT: "<", LE: "<=", EQ: "=", NE: "<>"}
 _DAY_WORDS = {MIN: "earliest", MAX: "latest"}     # a date column's lowest and highest day (Agg of a DateOf)
@@ -119,6 +128,28 @@ def _with_its_name(catalog: Catalog, key: Col, named: Col | None) -> str:
     return f"{_name(catalog, key)}, with {_its_name(catalog, named)}," if named is not None else _name(catalog, key)
 
 
+def grouped_name(name: str, grain: str | None, many: bool = False) -> str:
+    """A key by the groups its grain makes of it, as the read-as line, the answer's column and every sheet name it: "year
+    of Date", "quarter of Date", "decade of Released", "range of Age (10 wide)", "range of Age (18-34, 35-54, 55+)".
+    ``many``: several of them."""
+    if grain is None:
+        return name
+    if not worked_group(grain):
+        return f"{(_GRAINS_WORDS if many else _GRAIN_WORDS)[grain]} of {name}"
+    kind, _, spelled = grain.partition(":")
+    if kind == GRAIN_YEARS:
+        return f"{_YEAR_RUNS.get(spelled, (f'{spelled}-year period', f'{spelled}-year periods'))[many]} of {name}"
+    if kind in _GROUP_WORDS:
+        return f"{_GROUP_WORDS[kind][many]} of {name}"
+    said = ", ".join(band_labels(bands_named(spelled))) if kind == GRAIN_RANGES else f"{spelled} wide"
+    return f"range{'s' if many else ''} of {name} ({said})"
+
+
+def _keyed(catalog: Catalog, column: Col, grain: str | None, many: bool = False) -> str:
+    """A key by the groups its grain makes of it (grouped_name), as the read-as line says it."""
+    return grouped_name(_name(catalog, column), grain, many)
+
+
 def _headers(catalog: Catalog, columns) -> tuple[str, ...]:
     """header() of each column, a header another column already shows replaced by the column's own name."""
     names: list[str] = []
@@ -134,12 +165,49 @@ def _number_words(catalog: Catalog, column: Col, number: float) -> str:
     form: "{:g}" wrote 30,308,047 as 3.0308e+07 and 1,234,567.5 as 1.23457e+06, in the read-as line and the options
     the choice reads (2026-12-20)."""
     table = catalog.table(column.table)
-    return table.time_text(column.position, number) if column.position in table.durations and number >= 0 else number_text(number)
+    return table.time_text(column.position, number) if column.position in table.durations and number >= 0 else _in_its_unit(catalog, column, number, number_words(number))
+
+
+_POWER_WORDS = {1: "ten", 2: "hundred", 3: "thousand", 4: "ten thousand", 5: "hundred thousand", 6: "million", 7: "ten million", 8: "hundred million", 9: "billion", 12: "trillion"}
+
+
+def _in_its_unit(catalog: Catalog, figure, number: float, words: str) -> str:
+    """The ``words`` of a number a figure is held against, in the unit of magnitude the sheet writes the figure in: "2020
+    minus 2010 is above 120 thousand" of towns counted in thousands. Over them "which towns grew by over 120,000 people"
+    lists both "above 120" and "above 120000", and which of the two it asks only the sheet's unit tells: the choice was
+    told of none, and held neither likely (made-up sheets, 2026-12-27)."""
+    unit = _POWER_WORDS.get(_magnitude_of(catalog, figure)) if number else None
+    return words if unit is None else f"{words} (in {unit}s)" if " " in unit else f"{words} {unit}"
+
+
+def _magnitude_of(catalog: Catalog, figure) -> int:
+    """The power of ten a sheet writes a figure in, 0 in full (units.power_of). A column of years, of codes or of the lines'
+    own numbers (TableIndex.says_which), or of percents counts nothing in the unit its table's title names."""
+    power = power_of(figure, catalog)
+    if not power:
+        return 0
+    if isinstance(figure, Calc):
+        return power if all(_magnitude_of(catalog, side) for side in (figure.left, figure.right)) else 0
+    for column in measure_columns(figure.measure if isinstance(figure, Agg) else figure.shown[0] if isinstance(figure, Show) else figure):
+        table, position = catalog.table(column.table), column.position
+        if table.in_percent(position) or index_of(table).says_which(position):
+            return 0
+    return power
 
 
 def _figure_words(catalog: Catalog, times: tuple[Col, bool] | None, number: float) -> str:
     """A number a figure is held against, a figure of times (Catalog.figure_times) against a time: "above 100:00"."""
-    return number_text(number) if times is None else _number_words(catalog, times[0], number)
+    return number_words(number) if times is None else _number_words(catalog, times[0], number)
+
+
+def _held_words(catalog: Catalog, column: Col, number: float, stated: Quantity | None, at: int = 0) -> str:
+    """The number a condition holds a column's figure against: as its column writes it (_number_words), or, where the
+    question states it in a unit, that quantity and what it is in the unit the column holds, to six figures: "duration
+    is above 3 hours (180 minutes)", "trip_distance is above 10 kilometres (6.21371 miles)"."""
+    if stated is None:
+        return _number_words(catalog, column, number)
+    written = said(stated.numbers[at], stated.units[at])
+    return written if stated.units[at] == stated.held else f"{written} ({said(float(f'{number:.6g}'), stated.held)})"
 
 
 def _value_words(catalog: Catalog, column: Col, value: str | float) -> str:
@@ -162,10 +230,12 @@ def _times_formula(factor: float | None) -> str:
     return "" if factor is None else f"{number_text(factor)}*"
 
 
-def _own_words(name: str, condition: CompareOwn) -> str:
-    """The figure a CompareOwn holds a cell against, in words: "the average of Age", a multiple of it "2 times the
-    average of Age", or standard deviations from it "the average of Age plus 2 standard deviations"."""
-    figure = f"{_times_words(condition.factor)}the {_AGG_WORDS[condition.function]} of {name}"
+def _own_words(catalog: Catalog, condition: CompareOwn) -> str:
+    """The figure a CompareOwn holds a cell, or what a line comes to, against, in words: "the average of Age", "the average
+    of (Revenue minus Costs)", a multiple of it "2 times the average of Age", or standard deviations from it "the average
+    of Age plus 2 standard deviations"."""
+    own = "that over all the lines" if isinstance(condition.measure, AverageAcross) else _side_words(catalog, condition.measure)     # "the average across Test 1 to Test 4 is above the average of that over all the lines"
+    figure = f"{_times_words(condition.factor)}the {_AGG_WORDS[condition.function]} of {own}"
     if condition.deviations is None:
         return figure
     side = "plus" if condition.op in (GT, GE) else "minus"
@@ -198,6 +268,18 @@ def _yearless_words(table: CatalogTable, position: int, span: PeriodSpan) -> str
     return f"is on {first}" if span.start == (span.end or span.start) else f"is up to {last}" if span.start == PERIOD_FIRST else f"is from {first} on" if span.end == PERIOD_LAST else f"is from {first} to {last}"
 
 
+def _months_words(months: tuple[int, ...]) -> str:
+    """Several months of any year as a person says them, a run from its first month on, over the year's end too: "March,
+    April or May", "December, January or February", "July to December"."""
+    starts = [at for at, month in enumerate(months) if (month - 2) % 12 + 1 not in months]
+    if len(starts) == 1:
+        months = months[starts[0]:] + months[:starts[0]]
+        if len(months) > 4:
+            return f"{MONTH_NAMES[months[0] - 1]} to {MONTH_NAMES[months[-1] - 1]}"
+    names = [MONTH_NAMES[month - 1] for month in months]
+    return f"{', '.join(names[:-1])} or {names[-1]}"
+
+
 def _condition_words(catalog: Catalog, condition: Condition) -> str:
     if isinstance(condition, Either) and condition.unnamed:     # 'Email is blank or "N/A"': the column named once
         return f"{_condition_words(catalog, condition.first)} or {_condition_words(catalog, condition.second).removeprefix(_name(catalog, condition.first.column) + ' is ')}"
@@ -214,8 +296,9 @@ def _condition_words(catalog: Catalog, condition: Condition) -> str:
         return f'{_name(catalog, condition.column)} is other than ' + " or ".join(f'"{_value_words(catalog, condition.column, value)}"' for value in condition.values)
     if isinstance(condition, Contains):
         where = ({ANYWHERE: "does not hold", STARTS: "does not start with", OPENS: "does not open with", ENDS: "does not end with"} if condition.negated
-                 else {ANYWHERE: "holds", STARTS: "starts with", OPENS: "opens with", ENDS: "ends with"}).get(condition.anchor, "does not list" if condition.negated else "lists")
-        return f'{_name(catalog, condition.column)} {where} "{condition.text}"'
+                 else {ANYWHERE: "holds", STARTS: "starts with", OPENS: "opens with", ENDS: "ends with"}).get(WORDS_AT.get(condition.anchor, condition.anchor), "does not list" if condition.negated else "lists")
+        whole = "" if condition.anchor not in WORDS_AT else " the word" if len(condition.text.split()) == 1 else " the words"     # of its own, never inside a longer word
+        return f'{_name(catalog, condition.column)} {where}{whole} "{condition.text}"'
     if isinstance(condition, InPeriods):     # "Date falls in March, June or October"
         head, table = f"{_name(catalog, condition.column)} falls in ", catalog.table(condition.column.table)
         named = ([month_names(table, condition.column.position, span.month)[0] for span in condition.spans] if all(span.start is None and span.through is None for span in condition.spans)
@@ -230,6 +313,8 @@ def _condition_words(catalog: Catalog, condition: Condition) -> str:
         if condition.span.through is not None:     # "where Order Date falls in July to December"
             first, last = month_names(catalog.table(condition.column.table), condition.column.position, condition.span.month, condition.span.through)
             return f"{_name(catalog, condition.column)} falls in {first} to {last}"
+        if condition.span.several is not None:     # "where Date falls in March, April or May"
+            return f"{_name(catalog, condition.column)} falls in {_months_words(condition.span.several)}"
         if condition.span.start is None:     # "where Datum falls in March", of any year
             return f"{_name(catalog, condition.column)} falls in {month_names(catalog.table(condition.column.table), condition.column.position, condition.span.month)[0]}"
         if catalog.table(condition.column.table).columns[condition.column.position].no_year:
@@ -239,51 +324,37 @@ def _condition_words(catalog: Catalog, condition: Condition) -> str:
         return f"{_name(catalog, condition.column)} falls in {condition.span.name}"
     if isinstance(condition, InHours):     # "the time of Seen is before 6:00", "... is from 20:00 on", "... is from 9:00 up to 17:00"
         part = (f"before {condition.end}:00" if condition.start is None else f"from {condition.start}:00 on" if condition.end is None
-                else f"from {condition.start}:00 up to {condition.end}:00")
+                else f"from {condition.start}:00 up to {condition.end}:00{', over midnight' if condition.over_midnight else ''}")
         return f"the time of {_name(catalog, condition.column)} is {part}"
     if isinstance(condition, Between) and (condition.open_low or condition.open_high):
-        said = {">": "above", ">=": "at least", "<": "below", "<=": "at most"}
-        return (f"{_name(catalog, condition.column)} is {said[condition.ops[0]]} {_number_words(catalog, condition.column, condition.low)} and "
-                f"{said[condition.ops[1]]} {_number_words(catalog, condition.column, condition.high)}")
+        ends = {">": "above", ">=": "at least", "<": "below", "<=": "at most"}
+        return (f"{_name(catalog, condition.column)} is {ends[condition.ops[0]]} {_held_words(catalog, condition.column, condition.low, condition.stated)} and "
+                f"{ends[condition.ops[1]]} {_held_words(catalog, condition.column, condition.high, condition.stated, 1)}")
     if isinstance(condition, Between):
-        return f"{_name(catalog, condition.column)} is between {_number_words(catalog, condition.column, condition.low)} and {_number_words(catalog, condition.column, condition.high)}"
+        return (f"{_name(catalog, condition.column)} is between {_held_words(catalog, condition.column, condition.low, condition.stated)} and "
+                f"{_held_words(catalog, condition.column, condition.high, condition.stated, 1)}")
     if isinstance(condition, InYears):
         years = (f"{condition.first}" if condition.first == condition.last else f"at most {condition.last}" if condition.first <= 1
                  else f"at least {condition.first}" if condition.last >= 9999 else f"from {condition.first} to {condition.last}")
         return f"{_name(catalog, condition.column)} is {years}"
     if isinstance(condition, Compare):
-        return f"{_name(catalog, condition.column)} is " + " and ".join(f"{_COMPARE_WORDS[op]} {_number_words(catalog, condition.column, number)}" for op, number in condition.bounds)
+        return f"{_name(catalog, condition.column)} is " + " and ".join(f"{_COMPARE_WORDS[op]} {_held_words(catalog, condition.column, number, condition.stated)}" for op, number in condition.bounds)
     if isinstance(condition, CompareLength):
         return f"{_measure_words(catalog, condition.measure)} is {_COMPARE_WORDS[condition.op]} {number_text(condition.number)}"
     if isinstance(condition, CompareOwn) and condition.grain is not None:     # "Published is in the latest year of Published"
         name = _name(catalog, condition.column)
         return f"{name} is in the {_DAY_WORDS[condition.function]} {_GRAIN_WORDS[condition.grain]} of {name}"
-    if isinstance(condition, CompareOwn) and condition.within is not None:     # "Age is within 10% of the average of Age"
-        name = _name(catalog, condition.column)
-        return f"{name} is within {number_text(condition.within)}% of {_own_words(name, condition)}"
-    if isinstance(condition, CompareOwn):     # "Age is above the average of Age", "Fare is equal to the highest of Fare"
-        name = _name(catalog, condition.column)     # a multiple of it: "Age is above 2 times the average of Age"
-        return f"{name} is {_COMPARE_WORDS[condition.op]} {_own_words(name, condition)}"
-    if isinstance(condition, CompareColumns) and condition.dated is not None:     # "Paid is after Due"
-        words = _APART_WORDS if condition.dated == BY_DAY and condition.op in _APART_WORDS and catalog.table(condition.column.table).time_columns.issuperset((condition.column.position, condition.other.position)) else _DATED_WORDS
-        return f"{_name(catalog, condition.column)} is {words[condition.op]} {_name(catalog, condition.other)}"
-    if isinstance(condition, CompareColumns) and condition.texts:     # "BankState is not the same as BorrowerState"
-        return f"{_name(catalog, condition.column)} is {'not ' if condition.op == NE else ''}the same as {_name(catalog, condition.other)}"
+    if isinstance(condition, CompareOwn):     # "Age is above the average of Age", "Fare is equal to the highest of Fare", "Age is within 10% of the average of Age"
+        how = f"within {number_text(condition.within)}% of" if condition.within is not None else _COMPARE_WORDS[condition.op]
+        return f"{_measure_words(catalog, condition.measure)} is {how} {_own_words(catalog, condition)}"
+    if isinstance(condition, CompareColumns) and condition.of is not None:
+        by_day = condition.of == CELL_DAYS and condition.op in _APART_WORDS and catalog.table(condition.column.table).time_columns.issuperset((condition.column.position, condition.other.position))
+        words = _TEXTS_WORDS if condition.of == CELL_TEXTS else _APART_WORDS if by_day else _DAYS_WORDS if condition.of == CELL_DAYS else _MOMENTS_WORDS
+        return f"{_name(catalog, condition.column)} {words[condition.op]} {_name(catalog, condition.other)}"
     if isinstance(condition, CompareColumns):     # "Age is above Fare", a multiple of it: "Age is at least 2 times Fare"
         return f"{_name(catalog, condition.column)} is {_COMPARE_WORDS[condition.op]} {_times_words(condition.factor)}{_name(catalog, condition.other)}"
-    if isinstance(condition, CompareDays):     # "published_date is more than 104 days after recorded_date"
-        days = f"{number_text(condition.number)} {condition.unit.removesuffix('s') if condition.number == 1 else condition.unit}"
-        return f"{_name(catalog, condition.column)} is {_LINES_WORDS[condition.op]} {days} after {_name(catalog, condition.other)}"
-    if isinstance(condition, CompareFigure) and isinstance(condition.measure, Size):     # "Result #1 and Result #2 are at most 3 apart"
-        return f"{_name(catalog, condition.column)} and {_name(catalog, condition.other)} are {_LINES_WORDS[condition.op]} {_figure_words(catalog, catalog.measure_times(condition.measure), condition.number)} apart"
-    if isinstance(condition, CompareTogether):     # "the total of Math, English and Science is above 240", "Budget is below the total of Q1 to Q4"
-        together = f"the {_TOGETHER_WORDS[condition.how]} of {_several_words(catalog, condition.columns)}"
-        limit = (f"the {_AGG_WORDS[condition.own]} of every line's" if condition.own is not None else _name(catalog, condition.other) if condition.other is not None
-                 else _figure_words(catalog, catalog.measure_times(Across(condition.columns)), condition.number))
-        first, second = (limit, together) if condition.turned else (together, limit)
-        return f"{first} is {_COMPARE_WORDS[condition.op]} {second}"
-    if isinstance(condition, CompareFigure):     # "Sales minus Target is above 100"
-        return f"{_measure_words(catalog, condition.measure)} is {_COMPARE_WORDS[condition.op]} {_figure_words(catalog, catalog.measure_times(condition.measure), condition.number)}"
+    if isinstance(condition, (CompareDays, CompareFigure, FigureBetween)):
+        return _worked_words(catalog, *(condition.sides if isinstance(condition, FigureBetween) else (condition,)))
     if isinstance(condition, CompareEach):     # "each of Math, English and Science is above 80", "at least 2 of Jan to Dec are below 100"
         several = _several_words(catalog, condition.columns)
         many = {LIMIT_EVERY: "each", LIMIT_ANY: "any", LIMIT_NONE: "none", LIMIT_JUST: f"exactly {condition.counted}", LIMIT_LEAST: f"at least {condition.counted}", LIMIT_MORE: f"more than {condition.counted}",
@@ -296,8 +367,9 @@ def _condition_words(catalog: Catalog, condition: Condition) -> str:
         if isinstance(condition.column, LineOrder):
             return f"listed {'before' if condition.op == LT else 'after'} {named}"
         name = _name(catalog, condition.column)
-        words = _COMPARE_WORDS if condition.dated is None else _DATED_WORDS     # "Start is after the Start of the line where ..."
-        return f'{name} is {words[condition.op]} {_times_words(condition.factor)}the {name} of {named}'
+        if condition.of is not None:     # "Start is after the Start of the line where ..."
+            return f"{name} {(_DAYS_WORDS if condition.of == CELL_DAYS else _MOMENTS_WORDS)[condition.op]} the {name} of {named}"
+        return f'{name} is {_COMPARE_WORDS[condition.op]} {_times_words(condition.factor)}the {name} of {named}'
     if isinstance(condition, IsBlank):
         return f"{_name(catalog, condition.column)} is {'filled' if condition.filled else 'blank'}"
     if isinstance(condition, IsNumber):
@@ -310,6 +382,41 @@ def _condition_words(catalog: Catalog, condition: Condition) -> str:
     if condition.text:
         return f'on the line "{condition.text}"'
     return f"on the unlabelled {condition.role or 'printed'} line"
+
+
+def _worked_words(catalog: Catalog, held: CompareDays | CompareFigure, *more: CompareDays | CompareFigure) -> str:
+    """A figure worked out on a line, or the time between two of its dates, against a number: "Sales minus Target is above
+    100", "Result #1 and Result #2 are at most 3 apart", "dropoff is more than 1 hour after pickup"; between two (``more``: the
+    higher end): "dropoff is between 10 and 20 minutes after pickup", "Sales minus Target is above 50 and below 100". A time
+    held below a number alone keeps the lines whose second date stands before the first too, and the one less the other
+    those below zero: it says so where the table has such a line, "Delivered is fewer than 3 days after Promised (or before
+    it)", "Gross minus Budget is below 20 (or negative)" (of a profit of less than 20 million, 2026-12-27). Two figures of a
+    line held against each other, one of them worked out, say how they stand: "Revenue minus Costs is above Target"."""
+    if not more and isinstance(held, CompareFigure) and held.stands is not None:
+        one, other = held.measure.left, held.measure.right
+        if one_over_another(one) and any(held.measure.powers):     # a share against a column written in percent
+            return f"{_side_words(catalog, one.left)} as a percentage of {_side_words(catalog, one.right)} is {_COMPARE_WORDS[held.op]} {_measure_words(catalog, other)}"
+        return f"{_measure_words(catalog, one)} is {_COMPARE_WORDS[held.op]} {_measure_words(catalog, other)}{IN_FULL if any(held.measure.powers) else ''}"
+    ends, days = (held, *more), isinstance(held, CompareDays)
+    under = held.apart if days else held.measure
+    signed = (not more and held.op in (LT, LE) and held.number > 0 and (days or isinstance(under, RowArithmetic) and under.op == MINUS)
+              and index_of(catalog.table(held.column.table)).reach(under)[0] < 0)     # it keeps lines on the other side of nothing too
+    if days:
+        unit = held.apart.unit if isinstance(held.apart, DaysBetween) else None
+        numbers = [*(number_words(end.number) for end in ends[:-1]), said(ends[-1].number, unit or held.unit)]     # the unit once, after the last
+    else:
+        numbers = [_in_its_unit(catalog, held.measure, end.number, _figure_words(catalog, catalog.measure_times(held.measure), end.number)) for end in ends]
+    either = isinstance(held.measure, Size)
+    lines = days or either
+    words = {**_LINES_WORDS, LT: "less than"} if days and unit is not None else _LINES_WORDS if lines else _COMPARE_WORDS
+    amount = f"between {' and '.join(numbers)}" if [end.op for end in ends] == [GE, LE] else " and ".join(f"{words[end.op]} {number}" for end, number in zip(ends, numbers))
+    if days and either:
+        return f"{_name(catalog, held.other)} and {_name(catalog, held.column)} are {amount} apart"
+    if days:
+        return f"{_name(catalog, held.column)} is {amount} after {_name(catalog, held.other)}{' (or before it)' if signed else ''}"
+    if lines:
+        return f"{_name(catalog, held.column)} and {_name(catalog, held.other)}{_HOLDING_BOTH if getattr(held.worked, 'both', False) else ''} are {amount} apart"
+    return f"{_measure_words(catalog, held.measure)} is {amount}{' (or negative)' if signed else ''}"
 
 
 def _where_words(catalog: Catalog, where: tuple[Condition, ...]) -> str:
@@ -357,9 +464,6 @@ def _span_words(table: CatalogTable, positions: tuple[int, ...], names: list[str
     return span if between <= len(positions) else f"{len(positions)} of the {between} columns {span}"
 
 
-_TOGETHER_WORDS = {SUM: "total", AVG: "average"}     # what several columns of a line come to together (CompareTogether.how)
-
-
 def _several_words(catalog: Catalog, columns: Sequence[Col]) -> str:
     """Several of a line's columns held to a limit, by their names, more than LIMITED_NAMED of them by their two ends."""
     names = [_name(catalog, column) for column in columns]
@@ -377,52 +481,118 @@ def _measure_words(catalog: Catalog, measure: Measure) -> str:
         return f"the number of {counted} of {_name(catalog, measure.column)}"
     if isinstance(measure, DateOf):
         return _name(catalog, measure.column)
-    if isinstance(measure, DaysBetween):     # "the average of the days from recorded_date to published_date"
-        return f"the days from {_name(catalog, measure.start)} to {_name(catalog, measure.end)}"
+    if isinstance(measure, DaysBetween):     # "the average of the days from recorded_date to published_date", "of the minutes from pickup to dropoff"
+        return f"the {measure.unit or DAYS} from {_name(catalog, measure.start)} to {_name(catalog, measure.end)}"
     if isinstance(measure, YearsBetween):     # "the average of the years from Built to Listed"
         start, end = measure_columns(measure)
         return f"the years from {_name(catalog, start)} to {_name(catalog, end)}"
+    if isinstance(measure, InUnit):     # "the average of trip_distance in kilometres"
+        return f"{_name(catalog, measure.column)} in {measure.unit}"
     if isinstance(measure, Size):
-        if figures_apart(measure) is not None:     # "the average of the gap between Result #1 and Result #2"
+        if figures_apart(measure) is not None:     # one less the other, whichever is the higher: "the average of the gap between Result #1 and Result #2"
             return "the gap between " + " and ".join(_measure_words(catalog, figure) for figure in figures_apart(measure)) + (_HOLDING_BOTH if measure.measure.both else "")
         return f"the size of {_measure_words(catalog, measure.measure)}"
     if isinstance(measure, PercentOf):
         rate = _name(catalog, measure.rate)
-        return f"{rate if rate.rstrip().endswith('%') else f'{rate} %'} of {_side_words(catalog, measure.measure)}"
+        return f"{rate if rate.rstrip(' )').endswith('%') else f'{rate} %'} of {_side_words(catalog, measure.measure)}"
     if isinstance(measure, LineAmount):
         return _amount_words(catalog, measure)
     if isinstance(measure, Across):
-        names = [_name(catalog, column) for column in measure.columns]
-        if len(names) <= 3:
-            return " plus ".join(names)
-        return f"{_span_words(catalog.table(measure.columns[0].table), tuple(column.position for column in measure.columns), names)} added across"
-    if figures_share(measure) is not None:     # "Record #1 as a share of Record #1 plus Record #2"
+        return " plus ".join(_name(catalog, column) for column in measure.columns) if len(measure.columns) <= 3 else f"{_columns_together(catalog, measure.columns)} added across"
+    if isinstance(measure, AverageAcross):
+        return f"the average {'of' if len(measure.columns) <= 3 else 'across'} {_columns_together(catalog, measure.columns)}"
+    if is_a_share(measure) and not part_of_itself(measure):     # "Record #1 as a share of Record #1 plus Record #2"
         return f"{_measure_words(catalog, measure.left)} as a share of {_measure_words(catalog, measure.right)}"
     return f"{_side_words(catalog, measure.left)} {_OP_WORDS[measure.op]} {_side_words(catalog, measure.right)}{IN_FULL if any(measure.powers) else ''}{_HOLDING_BOTH if measure.both else ''}"
+
+
+def _columns_together(catalog: Catalog, columns: tuple[Col, ...]) -> str:
+    """Several columns of one table as the words of a figure of them all name them: each one of two or three, more by the
+    first and the last of them (_span_words)."""
+    names = [_name(catalog, column) for column in columns]
+    return f"{', '.join(names[:-1])} and {names[-1]}" if len(names) <= 3 else _span_words(catalog.table(columns[0].table), tuple(column.position for column in columns), names)
 
 
 def _side_words(catalog: Catalog, side: Measure) -> str:
     """One side of a figure worked out on a line, in brackets where it is itself worked out in a step of its own: "(Hours
     times Rate) minus Deductions", "(Revenue minus Costs) over Revenue"; a rate's share says its two columns without."""
-    words = _measure_words(catalog, side)
-    return f"({words})" if isinstance(side, (RowArithmetic, Across)) else words
-
-
-def _figure_of(catalog: Catalog, function: str, measure: Measure) -> str:
-    """A function's figure of a measure as a read-as line says it, after its "the": "total of Amount"; of one figure over
-    another, the totals of the two (names.RATIO): "total of Revenue minus Costs over the total of Revenue", behind the name of
-    the column that holds it where there is one: "Margin (total of Profit over total of Revenue)"."""
-    if function == RATIO:
-        one, other, full = _measure_words(catalog, measure.left), _measure_words(catalog, measure.right), IN_FULL if any(measure.powers) else ""
-        if measure.held is not None:
-            return f"{header(catalog, measure.held)} (total of {one} over total of {other}{full})"
-        return f"total of {one} over the total of {other}{full}"
-    return f"{_AGG_WORDS[function]} {'' if function == COUNT_DISTINCT else 'of '}{_measure_words(catalog, measure)}"
+    return _in_brackets(side, _measure_words(catalog, side))
 
 
 # two columns in two units of magnitude: "GDP (billion USD) over Population (millions) with both written out in full". Said as
 # "in full" alone, the choice doubted three right percentages of eleven such answers ("What is Quill's net margin?"), and none so
 IN_FULL = " with both written out in full"
+
+
+def _own_figure(catalog: Catalog, program: Agg | Breakdown | Rank) -> str:
+    """A figure in words, each group's own or one of several of the same lines, after its "the": the lines counted, the
+    different values of a column they hold, an aggregate of a measure, or one total over another (names.RATIO): "total of
+    (Revenue minus Costs) over the total of Revenue"."""
+    if program.function == COUNT:
+        return _count_words(program, catalog.table(program.table))
+    if program.function == COUNT_DISTINCT:
+        return f"{_AGG_WORDS[COUNT_DISTINCT]} {_name(catalog, program.measure)}"
+    if program.function == RATIO:
+        one, other = (_side_words(catalog, side) for side in (program.measure.left, program.measure.right))
+        full = IN_FULL if any(program.measure.powers) else ""
+        if held_by(program.measure) is not None:     # behind the name of the column that holds it: "Margin (total of Profit over total of Revenue)"
+            return f"{header(catalog, held_by(program.measure))} (total of {one} over total of {other}{full})"
+        return f"total of {one} over the total of {other}{full}"
+    if isinstance(program.measure, AverageAcross) and program.function in CELL_AGGREGATES:     # "the highest average across Jan to Dec", and of a group's lines "the average across Jan to Dec"
+        return f"{'' if program.function == AVG else f'{_AGG_WORDS[program.function]} '}{_measure_head(catalog, program.measure)}"
+    return f"{_function_words(program)} of {_measure_words(catalog, program.measure)}"
+
+
+def _function_words(program: Agg | Breakdown | Rank) -> str:
+    """An aggregate as it reads of its measure: a date column's lowest day is its earliest, its highest the latest."""
+    return (_DAY_WORDS if isinstance(program.measure, DateOf) else _AGG_WORDS)[program.function]
+
+
+def _aggregate_words(catalog: Catalog, figure: Agg, together: bool = False) -> str:
+    """One figure of a group in words, the conditions it alone reads in brackets: "total of Amount (where Status is
+    "Returned")"; ``together``, those of a share, which stand in it as they are."""
+    words = _count_words(figure, catalog.table(figure.table)) if figure.function == COUNT else f"{_AGG_WORDS[figure.function]} of {_in_brackets(figure.measure, _measure_words(catalog, figure.measure))}"
+    where = _where_words(catalog, figure.where)
+    return words + ((f" where {where}" if together else f" (where {where})") if where else "")
+
+
+def _in_brackets(measure: Measure, words: str) -> str:
+    """A measure among other figures: one worked out of two in brackets ("the total of (Revenue minus Cost) over the total of Revenue")."""
+    return f"({words})" if isinstance(measure, (RowArithmetic, Across, AverageAcross, LineAmount)) else words
+
+
+def _group_calc_words(catalog: Catalog, held: GroupCalc, ranked: bool = False) -> str:
+    """A figure worked out for each group in words, with no article before it, as "total of Revenue" is one aggregate
+    ("the highest total of Revenue"): a group's share of the whole, or of its own lines or total that a condition keeps,
+    its figure less or over another, the change between two as a share of the first. ``ranked``: groups stand by it, and
+    a difference or a ratio is one figure ("the highest result of the highest of Age minus the lowest of Age")."""
+    first, second = held.figures
+    if change_sides(held.calc) is not None:
+        return f"change from the {_aggregate_words(catalog, second)} to the {_aggregate_words(catalog, first)}, as a share of the first"
+    alone = replace(first, where=())
+    if held.whole and held.divides and alone == second:     # "share of the total of Revenue", "share of all lines that a condition keeps": the whole a figure of every kept line
+        if first.where:
+            return f"{_aggregate_words(catalog, first)} as a share of {'all lines' if first.function == COUNT else f'the {_aggregate_words(catalog, second)} on all lines'}"
+        return f"share of {'all lines' if first.function == COUNT else f'the {_aggregate_words(catalog, second)} on all lines'}"
+    if held.divides and not held.whole and alone == second and first.function in (COUNT, SUM):     # "share of its lines where Status is "Returned"", "share of its total of Amount where Status is "Returned""
+        words = f"lines where {_where_words(catalog, first.where)}" if first.function == COUNT else _aggregate_words(catalog, first, together=True)
+        return f"share of its {words}"
+    return f"{'result of the ' if ranked else ''}{_aggregate_words(catalog, first)} {_OP_WORDS[held.calc.op]} the {_aggregate_words(catalog, second)}{' on all lines' if held.whole else ''}"
+
+
+def _group_calc_head(catalog: Catalog, held: GroupCalc) -> str:
+    """A figure worked out for each group as the Result heads its column: each figure as a column of its own is headed
+    ("total Amount", "number of lines"), the lines it alone reads after it."""
+    def head(figure: Agg) -> str:
+        where = _where_words(catalog, figure.where)
+        return (_count_words(figure, catalog.table(figure.table)) if figure.function == COUNT else f"{_AGG_WORDS[figure.function]} {_in_brackets(figure.measure, _measure_head(catalog, figure.measure))}") + (f" where {where}" if where else "")
+
+    first, second = held.figures
+    if change_sides(held.calc) is not None:
+        return f"change from {head(second)} to {head(first)}"
+    if held.divides and replace(first, where=()) == second:
+        return f"share of {'lines' if first.function == COUNT else head(second)}" + (f" where {_where_words(catalog, first.where)}" if first.where else "")
+    return f"{head(first)} {_OP_WORDS[held.calc.op]} {head(second)}{' on all lines' if held.whole else ''}"
 
 
 def _amount_words(catalog: Catalog, measure: LineAmount) -> str:
@@ -438,7 +608,6 @@ def _amount_words(catalog: Catalog, measure: LineAmount) -> str:
     return amount if measure.units is None else f"{_name(catalog, measure.units)} times {amount}"
 
 
-FAMILY_TABS_NAMED = 3     # a family of more member tabs is named by its first and last
 LIMITED_NAMED = 4         # the columns held to one limit that are each named, more being told by their two ends
 
 
@@ -467,7 +636,7 @@ def _apart(table: CatalogTable, catalog: Catalog, program: Program | tuple[Condi
 def _in_tab(table: CatalogTable, catalog: Catalog, program: Program) -> str:
     """Where a program reads. A family merging several tabs reads all of them, and says so: named by its first tab
     alone it read as that one tab ("SI" for SI and FF together)."""
-    tabs = table.tabs if table.kind == KIND_FAMILY else ()
+    tabs = table.sheets
     if len(tabs) < 2:
         return f'on "{table.tab}"{_apart(table, catalog, program)}'
     if len(tabs) <= FAMILY_TABS_NAMED:
@@ -499,16 +668,26 @@ def _kept_words(program: Groups, catalog: Catalog) -> tuple[bool, str]:
         return False, f"{'both ' if len(held) == 2 else 'each of '}{', '.join(held[:-1])} and {held[-1]} as {name}" if held else f"every different {name}"
     if program.kept == KEPT_AVERAGE:        # against the average group's, as an average over groups reads (group_average)
         figure = f"number of {word}s" if program.measure is None else f"total of {_name(catalog, program.measure)}"
-        return False, f"a {figure} {_COMPARE_WORDS[op]} the average {figure} per {'different ' if program.grain is None else f'{_GRAIN_WORDS[program.grain]} of '}{_name(catalog, program.key)}"
+        groups = f"different {_name(catalog, program.key)}" if program.grain is None else _keyed(catalog, program.key, program.grain)
+        return False, f"a {figure} {_COMPARE_WORDS[op]} the average {figure} per {groups}"
     if number is None:      # against the measure's own average (KEPT_OVERALL), as "Age is above the average of Age" reads
         name = _name(catalog, program.measure)
         return False, f"an average of {name} {_COMPARE_WORDS[op]} the average of {name}"
     if program.share:
         return False, f"a share of the {f'number of {word}s' if program.function == COUNT else 'total of ' + _name(catalog, program.measure)} {_COMPARE_WORDS[op]} {number_text(number)}"
+    if program.function == COUNT_DISTINCT:     # "more than one different Region", "at least 3 different Category"
+        many = "more than one" if program.kept == KEPT_REPEATED else "only one" if program.kept == KEPT_SINGLE else f"{_LINES_WORDS[op]} {number_text(number)}"
+        return False, f"{many} different {_name(catalog, program.measure)}"
     if program.function == COUNT:
         return True, f"more than one {word}" if program.kept == KEPT_REPEATED else f"exactly one {word}" if program.kept == KEPT_SINGLE else f"{_LINES_WORDS[op]} {number_text(number)} {word}{'' if number == 1 else 's'}"
-    held = " and ".join(f"{_COMPARE_WORDS[op]} {_number_words(catalog, program.measure, number)}" for op, number in program.bounds)
-    return False, f"{'a total' if program.function == SUM else 'an average'} of {_name(catalog, program.measure)} {held}"
+    if not isinstance(program.measure, Col):     # the time between two dates, or a figure worked out from two columns
+        name, held = _measure_words(catalog, program.measure), [_in_its_unit(catalog, program.measure, number, number_text(number)) for _op, number in program.bounds]
+    else:
+        name, held = _name(catalog, program.measure), [_held_words(catalog, program.measure, number, program.stated) for _op, number in program.bounds]
+    kept = " and ".join(f"{_COMPARE_WORDS[op]} {number}" for (op, _number), number in zip(program.bounds, held))
+    if program.function == AVG and isinstance(program.measure, AverageAcross):     # "an average across Test 1 to Test 4 above 60"
+        return False, f"an {_measure_head(catalog, program.measure)} {kept}"
+    return False, f"{'a total' if program.function == SUM else 'an average'} of {name} {kept}"
 
 
 def _check_words(program: Check, catalog: Catalog) -> str:
@@ -522,7 +701,7 @@ def _check_words(program: Check, catalog: Catalog) -> str:
             held = _where_words(catalog, (one, *(condition for condition in groups.where if condition not in (one, *among))))
             return f"whether every different {_name(catalog, groups.measure)} {_in_tab(table, catalog, program)}" + (f" where {_where_words(catalog, among)}" if among else "") + f" has a {_line_word(table)} where {held}"
         where = _where_words(catalog, tuple(condition for condition in groups.where if condition not in (groups.stood_with, one)))
-        which = f"{'any' if program.quantifier == ANY else 'no'} {'' if groups.grain is None else f'{_GRAIN_WORDS[groups.grain]} of '}{_name(catalog, groups.key)}" if one is None else f'{_name(catalog, groups.key)} "{_value_words(catalog, groups.key, one.value)}"'
+        which = f"{'any' if program.quantifier == ANY else 'no'} {_keyed(catalog, groups.key, groups.grain)}" if one is None else f'{_name(catalog, groups.key)} "{_value_words(catalog, groups.key, one.value)}"'
         return (f"whether {which} {_in_tab(table, catalog, program)} {'is on' if lines else 'has'} {kept}"
                 + (f", among the lines where {where}" if where else ""))
     if program.quantifier in (ANY, NO, EVERY):
@@ -546,10 +725,24 @@ def _check_words(program: Check, catalog: Catalog) -> str:
         return f"whether {read_as(program.left, catalog)} is also {read_as(program.right, catalog)}"
     if program.quantifier == IS and program.text is not None:
         return f'whether {read_as(program.left, catalog)} is {"not " if program.op == NE else ""}"{program.text}"'
-    other = _figure_words(catalog, catalog.figure_times(program.left), program.number) if program.number is not None else read_as(program.right, catalog)
+    other = (read_as(program.right, catalog) if program.number is None
+             else _in_its_unit(catalog, program.left, program.number, _figure_words(catalog, catalog.figure_times(program.left), program.number)) if program.stated is None
+             else _held_words(catalog, program.left.measure, program.number, program.stated))
     if program.said is not None:
         return f"'{program.said[0]}' if {read_as(program.left, catalog)} is {_VERDICT_WORDS[GT]} {other}, '{program.said[1]}' if {_VERDICT_WORDS[LT]}"
     return f"whether {read_as(program.left, catalog)} is {_VERDICT_WORDS[program.op]} {other}"
+
+
+def _shown_words(program: Show | Rank, catalog: Catalog) -> tuple[str, ...]:
+    """Each column a program shows, by its name, one said as a part of its day by that part of it: "year of Released", and
+    of a list of them "years of Released"."""
+    alone = isinstance(program, Show) and program.listing and len(program.shown) == 1
+    return tuple(_keyed(catalog, column, part, many=alone) for column, part in shown_as(program))
+
+
+def _times_said(program: Show) -> str:
+    """What sets a list of a column's moments apart from the list of its days, which its columns' names do not."""
+    return ", each with its time of day," if program.timed else ""
 
 
 _OWN_DAY = {OWN_FIRST: "first", OWN_LAST: "last"}
@@ -614,7 +807,14 @@ def in_header_words(program: Program, catalog: Catalog) -> str:
     return line
 
 
-_TENS_WORDS = {1: "ten", 2: "hundred", 3: "thousand", 4: "ten thousand", 5: "hundred thousand", 6: "million"}
+def _size_told(program: Breakdown | Rank, catalog: Catalog) -> str:
+    """The size a list's figures are told in (Rank.power), and which of them where it is not said of all (units.sized_figures):
+    ", in thousands"; ", the total of Revenue in thousands"."""
+    said, size = sized_figures(program, catalog), STATED_SIZES[program.power]
+    if all(said):
+        return f", in {size}"
+    words = [_AGG_WORDS[function] for function, _measure in program.figures] if program.by_column else [_own_figure(catalog, part) for part in one_by_one(program)]
+    return f", {_joined([f'the {word}' for word, one in zip(words, said) if one])} in {size}"
 
 
 def read_as(program: Program, catalog: Catalog) -> str:
@@ -622,21 +822,26 @@ def read_as(program: Program, catalog: Catalog) -> str:
     if isinstance(program, Check):
         return _check_words(program, catalog)
     if isinstance(program, Stated):
-        unit = f", in {_UNIT_WORDS[program.power]}" if program.power else ", in percent" if program.per == IN_PERCENT else f", per {program.per:,}" if program.per is not None else f", in {program.time}" if program.time is not None else ""
-        rounded = "" if program.places is None else ", rounded to a whole number" if program.places == 0 else f", rounded to the nearest {_TENS_WORDS[-program.places]}" if program.places < 0 else f", rounded to {program.places} decimal place{'s' if program.places != 1 else ''}"
+        unit = f", in {STATED_SIZES[program.power]}" if program.power else ", in percent" if program.per == IN_PERCENT else f", per {program.per:,}" if program.per is not None else f", in {program.time}" if program.time is not None else ""
+        rounded = "" if program.places is None else ", rounded to a whole number" if program.places == 0 else f", rounded to the nearest {_POWER_WORDS[-program.places]}" if program.places < 0 else f", rounded to {program.places} decimal place{'s' if program.places != 1 else ''}"
         return f"{read_as(program.figure, catalog)}{unit}{rounded}"
+    if isinstance(program, (Breakdown, Rank)) and program.power:
+        return f"{read_as(replace(program, power=0, written=0), catalog)}{_size_told(program, catalog)}"
+    if (day := end_of_days(program)) is not None:     # "the year of the earliest of Released on "Albums""
+        return f"the {grouped_name(read_as(day, catalog), program.parts[0])}"
     if isinstance(program, Calc):
         change, key = change_sides(program), group_average(program)
         if change is not None:     # new less old, over old: "the change from A to B, as a share of the first"
             return f"the change from {read_as(change[1], catalog)} to {read_as(change[0], catalog)}, as a share of the first"
-        if key is not None and program.right.grain is not None:      # a date key's years or months: only where the lines counted are all that hold a day
-            span = program.left.where[-1].span
-            key = key if catalog.table(program.left.table).own_days(key.position) == (span.start, span.end) else None
+        if key is not None and program.right.grain is not None:      # a date key's years, months or weeks: only where the lines counted are all that hold a day
+            filled = program.left.where[-1]
+            key = key if isinstance(filled, IsBlank) or catalog.table(program.left.table).own_days(key.position) == (filled.span.start, filled.span.end) else None
         if key is not None:        # each group's lines or total, over the number of groups
             table = catalog.table(program.left.table)
             where = _where_words(catalog, program.right.where)
-            figure = _count_words(program.left, table) if program.left.function == COUNT else f"total of {_measure_words(catalog, program.left.measure)}"
-            groups = f"different {_name(catalog, key)}" if program.right.grain is None else f"{_GRAIN_WORDS[program.right.grain]} of {_name(catalog, key)}"
+            figure = (_count_words(program.left, table) if program.left.function == COUNT else f"{_AGG_WORDS[COUNT_DISTINCT]} {_name(catalog, program.left.also)}" if program.left.function == COUNT_DISTINCT
+                      else f"total of {_measure_words(catalog, program.left.measure)}")
+            groups = f"different {_name(catalog, key)}" if program.right.grain is None else _keyed(catalog, key, program.right.grain)
             return f"the average {figure} per {groups} {_in_tab(table, catalog, program)}" + (f" where {where}" if where else "")
         weighted = weighted_average(program)
         if weighted is not None:   # "the average of Age weighted by RestingBP": the kept lines are the product's
@@ -646,14 +851,14 @@ def read_as(program: Program, catalog: Catalog) -> str:
         gap = group_gap(program)
         if gap is not None:        # "the highest average of Tmin for each Season on "Climate", minus the lowest": one ranking's two ends
             where = _where_words(catalog, gap.where)
-            figure = _count_words(gap, catalog.table(gap.table)) if gap.function == COUNT else f"{_figure_of(catalog, gap.function, gap.measure)}"
-            return f"the highest {figure} for each {_name(catalog, gap.key)} {_in_tab(catalog.table(gap.table), catalog, program)}" + (f" where {where}" if where else "") + f", {_OP_WORDS[program.op]} the lowest"
+            figure = _own_figure(catalog, gap)
+            return f"the highest {figure} for each {_keyed(catalog, gap.key, gap.grain)} {_in_tab(catalog.table(gap.table), catalog, program)}" + (f" where {where}" if where else "") + f", {_OP_WORDS[program.op]} the lowest"
         if rows_apart(program):     # "the number of days from Date where Race is "Elm Vale" to Date where Race is "Stow Bank" on "Races""
             name, table = _name(catalog, program.left.measure.column), catalog.table(program.left.table)
             first, last = (f"{name} where {_where_words(catalog, side.where)}" for side in (program.right, program.left))
-            sentence = f"the number of days from {first} to {last} {_in_tab(table, catalog, program.left)}"
-        elif day_spread(program):     # day less day: "the number of days from the earliest of Day ... to the latest of Day ..."
-            sentence = f"the number of days from {read_as(program.right, catalog)} to {read_as(program.left, catalog)}"
+            sentence = f"the number of {program.unit or DAYS} from {first} to {last} {_in_tab(table, catalog, program.left)}"
+        elif day_spread(program):     # day less day: "the number of days from the earliest of Day ... to the latest of Day ...", "the number of hours from ..."
+            sentence = f"the number of {program.unit or DAYS} from {read_as(program.right, catalog)} to {read_as(program.left, catalog)}"
         else:
             sentence = f"{read_as(program.left, catalog)}, {_OP_WORDS[program.op]} {read_as(program.right, catalog)}{',' + IN_FULL if any(program.powers) else ''}"
         return f"the size of ({sentence})" if program.magnitude else sentence
@@ -662,7 +867,8 @@ def read_as(program: Program, catalog: Catalog) -> str:
     if isinstance(program, Groups):
         where = _where_words(catalog, tuple(condition for condition in program.where if condition != program.stood_with))
         lines, kept = _kept_words(program, catalog)
-        head = f"the different {_counted_apart(program)}{_with_its_name(catalog, program.key, program.named)}" if program.listing else f"the number of different {_counted_apart(program)}{_name(catalog, program.key)}"
+        key = _keyed(catalog, program.key, program.grain, many=True)
+        head = f"the different {key if program.named is None else _with_its_name(catalog, program.key, program.named)}" if program.listing else f"the number of different {key}"
         return f"{head} {place}, each {'on' if lines else 'with'} {kept}" + (f", among the lines where {where}" if where else "")
     if isinstance(program, Rank) and program.place is not None:
         where = _where_words(catalog, program.where)
@@ -670,22 +876,22 @@ def read_as(program: Program, catalog: Catalog) -> str:
         named = f'"{_value_words(catalog, program.place.column, program.place.value)}"'
         among = _ranked_among(program, table)
         if program.entity == ENTITY_GROUP:
-            by = _count_words(program, table) if program.function == COUNT else f"{_figure_of(catalog, program.function, program.measure)}"
-            return f"the rank of {named} among the {among} different {_name(catalog, program.key)} {place} by {by}, the {first} first" + (f", among the lines where {where}" if where else "")
+            by = _own_figure(catalog, program)
+            return f"the rank of {named} among the {among} different {_keyed(catalog, program.key, program.grain, many=True)} {place} by {by}, the {first} first" + (f", among the lines where {where}" if where else "")
         return (f"the rank of the line where {_name(catalog, program.place.column)} is {named} among the {among} line{'s' if among != 1 else ''} {place} by {_measure_words(catalog, program.measure)}, the {first} first"
                 + (f", among the lines where {where}" if where else ""))
     if table.kind == KIND_SAID:
         return _said_words(program, table)
     if isinstance(program, Show):
-        shown = ", ".join(_name(catalog, column) for column in program.shown)
+        shown = ", ".join(_shown_words(program, catalog))
         where = _where_words(catalog, program.where)
         if program.every:     # the wording the readers' ask-back used ("every column of subscriptions")
             return f"every column of {table.tab or table.id}{_apart(table, catalog, program.where)}, line by line" + (f" where {where}" if where else "") + _listing_order(program, catalog)
         if program.listing and len(program.shown) > 1:
-            pairs = " and ".join(_name(catalog, column) for column in program.shown) + (_WITH_TIMES if program.timed else "")
-            return f"the different combinations of {pairs} {place}" + _lines_words(program, catalog) + _listing_order(program, catalog)
+            pairs = " and ".join(_shown_words(program, catalog))
+            return f"the different combinations of {pairs}{_times_said(program)} {place}" + _lines_words(program, catalog) + _listing_order(program, catalog)
         if program.listing:
-            return f"the different {shown}{_WITH_TIMES if program.timed else ''} {place}" + _lines_words(program, catalog) + _listing_order(program, catalog)
+            return f"the different {shown}{_times_said(program)} {place}" + _lines_words(program, catalog) + _listing_order(program, catalog)
         if program.magnitude:
             shown = f"the size of {shown}"
         if program.step is not None:
@@ -699,11 +905,12 @@ def read_as(program: Program, catalog: Catalog) -> str:
             head = _joined([f"the {_AGG_WORDS[function]}" for function, _measure in program.figures]) if program.bounds is None else (
                 f"the {_count_words(program, table)} with a number {_COMPARE_WORDS[program.bounds[0]]} {_number_words(catalog, program.measure.columns[0], program.bounds[1])}")
             return f"{head} {'of' if program.bounds is None else 'in'} each of {span} {place}" + (f" where {where}" if where else "")
-        head = _joined([_figure_said(part, table, catalog) for part in one_by_one(program) or (program,)])
+        each = " and ".join(_keyed(catalog, column, grain) for column, grain in zip(program.groups, program.grains))
+        if program.function == GROUP_CALC:     # "for each Region on "Orders", the share of its lines where Status is "Returned""
+            return f"for each {each} {place}, the {_group_calc_words(catalog, program.measure)}" + (f", among the lines where {where}" if where else "")
+        head = _joined([f"the {_own_figure(catalog, part)}" for part in one_by_one(program) or (program,)])
         if not program.groups:     # several figures of the same lines, on one row
             return f"{head} {place}" + (f" where {where}" if where else "")
-        each = " and ".join(f"{_GRAIN_WORDS[program.grain]} of {_name(catalog, column)}" if program.grain is not None and at == 0 else
-                            f"range of {_name(catalog, column)} ({', '.join(band_labels(program.bands, program.band_unit))})" if program.bands and at == 0 else _name(catalog, column) for at, column in enumerate(program.groups))
         if len(program.groups) == 2 and catalog.names_key(*program.groups):
             each = _with_its_name(catalog, *program.groups)
         return f"{head} for each {each} {place}" + (f" where {where}" if where else "")
@@ -712,7 +919,7 @@ def read_as(program: Program, catalog: Catalog) -> str:
     if isinstance(program, Agg):
         where = _where_words(catalog, program.where)
         if program.taken is not None and program.taken.by_column:     # the lines holding another column's highest or lowest values, of those the conditions keep
-            return (f"the {_figure_of(catalog, program.function, program.measure)} of the {program.taken.count} lines with the "
+            return (f"the {_own_figure(catalog, program)} of the {program.taken.count} lines with the "
                     f"{_order_words(table, program.taken)} {_name(catalog, program.taken.by)} {place}" + (f" where {where}" if where else "")
                     + _lone_figure(program, table) + _units_added(program, table, catalog))
         if program.taken is not None and program.taken.by_number:     # the lines holding the measure's highest or lowest numbers, of those the conditions keep
@@ -722,15 +929,13 @@ def read_as(program: Program, catalog: Catalog) -> str:
             lines = f"the {program.taken.end} {program.taken.count} {word}s"
             if program.function == COUNT:
                 return f"the number of {lines} {place} where {where}"
-            return f"the {_figure_of(catalog, program.function, program.measure)} of {lines} {place}" + (f" where {where}" if where else "") + _lone_figure(program, table) + _units_added(program, table, catalog)
+            return f"the {_own_figure(catalog, program)} of {lines} {place}" + (f" where {where}" if where else "") + _lone_figure(program, table) + _units_added(program, table, catalog)
         if program.function in (COUNT, LONGEST_RUN):
             head = f"the {_count_words(program, table)} {place}"
         elif program.function == COUNT_DISTINCT:
-            head = f"the number of different {_counted_apart(program)}{_counted_columns(program, catalog)} {place}"
+            head = f"the number of different {_counted_different(program, catalog)} {place}"
         elif program.cells:     # cell by cell: said apart from the same columns added across each line
-            names = [_name(catalog, column) for column in program.measure.columns]
-            columns = _span_words(table, tuple(column.position for column in program.measure.columns), names) if len(names) > 3 else ", ".join(names[:-1]) + f" and {names[-1]}"
-            head = f"the {_AGG_WORDS[program.function]} of the cells in {columns} {place}"
+            head = f"the {_AGG_WORDS[program.function]} of the cells in {_columns_together(catalog, program.measure.columns)} {place}"
         elif program.function in CELL_AGGREGATES and isinstance(program.measure, Across):     # each line's sum one number: said so, as cell by cell it is another figure
             head = f"the {_AGG_WORDS[program.function]} per line of {_measure_words(catalog, program.measure)} {place}"
         elif program.function == PERCENTILE:      # "the 90th percentile of Age"
@@ -738,7 +943,7 @@ def read_as(program: Program, catalog: Catalog) -> str:
         elif program.function == CORRELATION:     # "the correlation of Age and Fare"
             head = f"the {_AGG_WORDS[CORRELATION]} of {_counted_columns(program, catalog)} {place}"
         else:
-            head = f"{_figure_said(program, table, catalog)} {place}"
+            head = f"the {_own_figure(catalog, program)} {place}"
         if program.magnitude:
             head = f"the size of {head}"
         return head + _lines_words(program, catalog) + _summary_clause(program, table) + _lone_figure(program, table) + _units_added(program, table, catalog)
@@ -747,39 +952,45 @@ def read_as(program: Program, catalog: Catalog) -> str:
         way = f"{ordinal(program.nth)} {way}"
     where = _where_words(catalog, program.where)
     tail = f" where {where}" if where else ""
+    if program.each is not None:     # the ranking of each group: "for each Department on "Staff", Employee of the line with the highest Salary, among the lines where ..."
+        ranking = read_as(replace(program, each=None, each_grain=None, where=()), catalog).replace(f" {place}", "", 1)
+        return f"for each {_keyed(catalog, program.each, program.each_grain)} {place}, {ranking}" + (f", among the lines where {where}" if where else "")
     if program.entity == ENTITY_LINE and not program.shown:
         return f"the {program.count} {way} of {_measure_words(catalog, program.measure)} {place}{tail}"
     if program.values:     # the column's own number at a place below the top: "the 2nd highest of the different Age"
         return f"the {way} of the different {_measure_words(catalog, program.measure)} {place}{tail}"
     if program.entity == ENTITY_LINE and isinstance(program.measure, LineOrder):     # the first or the last lines as the sheet lists them
         end = "first" if program.direction != HIGHEST else "last"
-        shown = ", ".join(_name(catalog, column) for column in program.shown)
+        shown = ", ".join(_shown_words(program, catalog))
         lines = f"the {end} {program.count} lines" if program.count > 1 else f"the {end} line"
+        if program.nth > 1:     # "the 2nd line", "the 2nd line from the end"
+            lines = f"the {ordinal(program.nth)} line" + (" from the end" if program.direction == HIGHEST else "")
         return f"{shown} of {lines} {place}{tail}"
     if program.every:     # the whole ranking: what stands in order, by what, and which end stands first
         first = f"the {(_FIRST_DAY if isinstance(program.measure, DateOf) else _FIRST)[program.direction]} first"
         if program.entity == ENTITY_LINE:
-            shown = ", ".join(_name(catalog, column) for column in program.shown)
+            shown = ", ".join(_shown_words(program, catalog))
             return f"{shown} of every line {place}{tail}, by {_measure_words(catalog, program.measure).removeprefix('the ')}, {first}{_tie_words(program, catalog)}"
         if program.entity == ENTITY_PEER:
             names = [table.columns[position].name for position in program.peers]
             span = _span_words(table, program.peers, names) if len(names) > 3 else ", ".join(names)
             return f"each of {span} {place}{tail}, {first}{' by size' if program.by_size else ''}"
-        keyed = f"{_GRAIN_WORDS[program.grain]} of {_name(catalog, program.key)}" if program.grain is not None else _name(catalog, program.key)
-        keyed = f"item of {keyed}" if program.items else f"range of {keyed} ({', '.join(band_labels(program.bands, program.band_unit))})" if program.bands else f"pair of {keyed} and {_name(catalog, program.also)}" if program.also is not None else keyed
+        keyed = _keyed(catalog, program.key, program.grain)
+        keyed = f"item of {keyed}" if program.items else f"pair of {keyed} and {_keyed(catalog, program.also, program.second)}" if program.also is not None else keyed
         if program.kept is not None:
             lines, kept = _kept_words(program.kept, catalog)
             tail = f" {'on' if lines else 'with'} {kept}" + (f", among the lines where {where}" if where else "")
         by = "how often it is listed, the most first" if program.items and program.direction == HIGHEST else "how often it is listed, the fewest first" if program.items \
-            else f"its number of lines, the {'most' if program.direction == HIGHEST else 'fewest'} first" if program.function == COUNT else f"its {_figure_of(catalog, program.function, program.measure)}, {first}"
+            else f"its {_count_words(program, table)}, the {'most' if program.direction == HIGHEST else 'fewest'} first" if program.function == COUNT \
+            else f"its {_group_calc_words(catalog, program.measure, ranked=True) if program.function == GROUP_CALC else _own_figure(catalog, program)}, {first}"
         return f"every {keyed} {place}{tail}, by {by}{' by size' if program.by_size else ''}{_tie_words(program, catalog)}"
     if program.entity == ENTITY_LINE:
-        shown = ", ".join(_name(catalog, column) for column in program.shown)
+        shown = ", ".join(_shown_words(program, catalog))
         lines = f"the {program.count} lines" if program.count > 1 else "the lines" if program.ends else "the line"
         measure = _measure_words(catalog, program.measure)
-        if isinstance(program.measure, Words) or figures_apart(program.measure) is not None:     # "with the highest number of characters of Name", "with the lowest gap between Result #1 and Result #2"
+        if isinstance(program.measure, (Words, Size)) or worked_out(program.measure):     # "with the highest number of characters of Name", "size of Amount", "gap between Result #1 and Result #2"
             measure = measure.removeprefix("the ")
-        elif isinstance(program.measure, (DaysBetween, YearsBetween)):     # "with the highest number of years from Built to Listed"
+        elif isinstance(program.measure, (DaysBetween, YearsBetween)):     # "with the highest number of years from Built to Listed", "with the highest number of hours from pickup to dropoff"
             measure = f"number of {measure.removeprefix('the ')}"
         return f"{shown} of {lines} with the {way}{_AND_LOWEST if program.ends else ''} {measure} {place}{tail}{_tie_words(program, catalog)}"
     if program.entity == ENTITY_GROUP and program.items:     # each item of the lists a group, counted as often as listed
@@ -791,7 +1002,8 @@ def read_as(program: Program, catalog: Catalog) -> str:
         return f"{which} listed {often} {place}{tail}{_tie_words(program, catalog)}"
     if program.entity == ENTITY_GROUP:
         nth = f"{ordinal(program.nth)} " if program.nth > 1 else ""
-        what = f"the most and with the fewest {word}s" if program.function == COUNT and program.ends else f"the {nth}most {word}s" if program.function == COUNT and program.direction == HIGHEST else f"the {nth}fewest {word}s" if program.function == COUNT else f"the {way}{_AND_LOWEST if program.ends else ''} {_figure_of(catalog, program.function, program.measure)}"
+        what = ("" if program.function == GROUP_CALC else f"the most and with the fewest {word}s" if program.function == COUNT and program.ends else f"the {nth}most {word}s" if program.function == COUNT and program.direction == HIGHEST
+                else f"the {nth}fewest {word}s" if program.function == COUNT else f"the {way}{_AND_LOWEST if program.ends else ''} {_own_figure(catalog, program)}")
         own = (_DAY_WORDS if isinstance(program.measure, DateOf) else _AGG_WORDS).get(program.function) if program.function in (MIN, MAX) and not (program.ends or program.by_size or program.figure) else None
         said = "with"
         if own is not None:     # by its own highest or lowest: "the Rep with the highest Amount", "the Rep whose lowest Amount is the highest"; "the highest highest of Amount" was said
@@ -802,22 +1014,26 @@ def read_as(program: Program, catalog: Catalog) -> str:
                 said, what = "whose", f"{own} {_measure_words(catalog, program.measure)} is the {nth}{end}"
         if program.by_size:
             what += " by size"
-        keyed = f"{_GRAIN_WORDS[program.grain]} of {_name(catalog, program.key)}" if program.grain is not None else _name(catalog, program.key)
+        keyed = _keyed(catalog, program.key, program.grain)
         which = f"the {program.count} values of the {keyed}" if program.count > 1 and program.grain is not None else f"the {program.count} values of {keyed}" if program.count > 1 else f"the values of {'the ' if program.grain is not None else ''}{keyed}" if program.ends else f"the {keyed}"
         if program.also is not None:     # "the pair of Sex and ChestPainType with the most lines"
-            pair = f"{keyed} and {_name(catalog, program.also)}"
+            pair = f"{keyed} and {_keyed(catalog, program.also, program.second)}"
             which = f"the {program.count} pairs of {pair}" if program.count > 1 else f"the pair of {pair}"
             if catalog.names_key(program.key, program.also):
                 which = f"the {program.count} values of {keyed}, with {_its_name(catalog, program.also)}," if program.count > 1 else f"the {_with_its_name(catalog, program.key, program.also)}"
-        if program.bands:      # "the range of Age (0-18, 18-30, 30-50, 50+) with the most lines"
-            ranges = f"{_name(catalog, program.key)} ({', '.join(band_labels(program.bands, program.band_unit))})"
-            which = f"the {program.count} ranges of {ranges}" if program.count > 1 else f"the range of {ranges}"
+        if program.count > 1 and worked_group(program.grain) and program.also is None:     # "the 2 quarters of Date with the most lines", "the 4 ranges of Age (0-18, 18-30, 30-50, 50+)"
+            which = f"the {program.count} {_keyed(catalog, program.key, program.grain, many=True)}"
+        if program.function == GROUP_CALC:     # "the Region on "Orders" with the highest share of its lines where Status is "Returned""
+            among = f", among the lines where {where}" if where else ""
+            figure = f"the {way} {_group_calc_words(catalog, program.measure, ranked=True)}{' by size' if program.by_size else ''}"
+            if program.figure:
+                return f"{figure}, of the different {_keyed(catalog, program.key, program.grain, many=True)} {place}{among}{_tie_words(program, catalog)}"
+            return f"{which} {place} with {figure}{among}{_tie_words(program, catalog)}"
         if program.kept is not None:      # of the groups a figure of their own keeps: "the Cuisine with the highest average of Review on "Sheet1", of those on at least 100 lines"
             lines, kept = _kept_words(program.kept, catalog)
             tail = f", of those {'on' if lines else 'with'} {kept}" + (f", among the lines where {where}" if where else "")
         if program.figure:     # the top group's figure the answer: "the number of lines of the release_year with the most lines"
-            figure = f"the {_count_words(program, table)}" if program.function == COUNT else f"the {_figure_of(catalog, program.function, program.measure)}"
-            return f"{figure} of {which} with {what} {place}{tail}{_tie_words(program, catalog)}"
+            return f"the {_own_figure(catalog, program)} of {which} with {what} {place}{tail}{_tie_words(program, catalog)}"
         return f"{which} {said} {what} {place}{tail}{_tie_words(program, catalog)}"
     if program.blanks:     # each of the sheet's own columns, by its blank cells over the data lines
         return f'which of the columns of "{table.tab}" holds the most {BLANK_CELLS}'
@@ -865,13 +1081,11 @@ def _tie_words(program: Rank, catalog: Catalog) -> str:
     return f", ties broken by {_name(catalog, column)} in {'ascending' if program.tie == TIE_UP else 'descending'} order"
 
 
-def _figure_said(program: Agg | Breakdown, table: CatalogTable, catalog: Catalog) -> str:
-    """A figure in the words a read-as line gives it: "the number of lines", "the total of Amount", "the latest of Date"."""
-    if program.function == COUNT:
-        return f"the {_count_words(program, table)}"
-    if program.function == COUNT_DISTINCT:
-        return f"the {_AGG_WORDS[COUNT_DISTINCT]} {_counted_columns(program, catalog)}"
-    return f"the {_DAY_WORDS[program.function]} of {_measure_words(catalog, program.measure)}" if isinstance(program.measure, DateOf) else f"the {_figure_of(catalog, program.function, program.measure)}"
+def _measure_head(catalog: Catalog, measure: Measure) -> str:
+    """A measure as the Result heads its column: its words with no article before them ("average minutes from Start to
+    End", never "average the minutes ..."), a column by its own name."""
+    words = _measure_words(catalog, measure)
+    return words if isinstance(measure, (Col, DateOf)) else words.removeprefix("the ")
 
 
 def _figure_name(program: Agg | Breakdown | Rank, catalog: Catalog) -> str:
@@ -879,30 +1093,29 @@ def _figure_name(program: Agg | Breakdown | Rank, catalog: Catalog) -> str:
         return "times listed"
     if program.function == COLUMN_COUNT:     # the sheet's own columns, counted: no measure
         return _AGG_WORDS[COLUMN_COUNT]
+    if program.function == GROUP_CALC:
+        return _group_calc_head(catalog, program.measure)
     if program.function in (COUNT, LONGEST_RUN):
         return _count_words(program, catalog.table(program.table))
     if program.function == COUNT_DISTINCT:
-        return f"{_AGG_WORDS[COUNT_DISTINCT]} {_counted_apart(program)}{_counted_columns(program, catalog)}"
+        return f"{_AGG_WORDS[COUNT_DISTINCT]} {_counted_different(program, catalog) if isinstance(program, Agg) else _name(catalog, program.measure)}"
     if program.function == PERCENTILE:      # "90th percentile Age"
-        return f"{ordinal(program.level)} {_AGG_WORDS[PERCENTILE]} {_measure_words(catalog, program.measure)}"
+        return f"{ordinal(program.level)} {_AGG_WORDS[PERCENTILE]} {_measure_head(catalog, program.measure)}"
     if program.function == CORRELATION:     # "correlation Age and Fare"
         return f"{_AGG_WORDS[CORRELATION]} {_counted_columns(program, catalog)}"
-    if isinstance(program.measure, DateOf) and program.function in _DAY_WORDS:     # a day is the earliest or the latest, no lowest
-        return f"{_DAY_WORDS[program.function]} {_measure_words(catalog, program.measure)}"
-    if program.function == RATIO:           # "(Revenue minus Costs) over Revenue", of each group or of all the lines together; the sheet's own name for it where a column holds it
-        return header(catalog, program.measure.held) if program.measure.held is not None else _measure_words(catalog, program.measure)
-    return f"{_AGG_WORDS[program.function]} {_measure_words(catalog, program.measure)}"
+    if program.function == RATIO or program.function == AVG and isinstance(program.measure, AverageAcross):     # "(Revenue minus Costs) over Revenue", of each group or of all the lines together; "average across Jan to Dec"
+        return header(catalog, held_by(program.measure)) if held_by(program.measure) is not None else _measure_head(catalog, program.measure)     # the sheet's own name for it where a column holds it
+    if isinstance(program, Agg) and program.cells:     # "average cell in Jan to Dec": not those columns added across
+        return f"{_AGG_WORDS[program.function]} cell in {_columns_together(catalog, program.measure.columns)}"
+    return f"{_function_words(program)} {_measure_head(catalog, program.measure)}"
 
 
-def _counted_apart(program) -> str:
-    """What a distinct count counts of its column, where not its cells: a list's items, a date's years or months, the
-    pairs it makes with another column."""
-    if getattr(program, "items", False):
-        return "items of "
-    if isinstance(program, Agg) and program.also is not None:
-        return "pairs of "
-    grain = getattr(program, "grain", None) if isinstance(program, (Agg, Groups)) else None
-    return f"{_GRAINS_WORDS[grain]} of " if grain is not None else ""
+def _counted_different(program: Agg, catalog: Catalog) -> str:
+    """What a distinct count counts of its column: its cells, or a list's items, the pairs it makes with another column,
+    a date's years or months, the groups of it no column lists ("quarters of Date")."""
+    if program.grain is not None:
+        return _keyed(catalog, program.measure, program.grain, many=True)
+    return f"{'items of ' if program.items else 'pairs of ' if program.also is not None else ''}{_counted_columns(program, catalog)}"
 
 
 def _counted_columns(program: Agg | Breakdown, catalog: Catalog) -> str:
@@ -960,26 +1173,20 @@ def _figure_unit(program: Program, catalog: Catalog, asked: str) -> str | None:
         return "percent"
     if answer_type_of(program, catalog.column_kind) == A_PERCENT:
         return None
-    if asked in _NAMES_ONE:
-        return "as written"
+    if asked in _NAMES_ONE or isinstance(program, Show) and program.parts:
+        return "as written"     # "2008", a year, is no 2,008
     cells = (program.shown if isinstance(program, Show) and len(program.shown) == 1
              else (program.measure,) if isinstance(program.measure, Col) and (program.function in (MIN, MAX) or isinstance(program, Rank) and program.entity == ENTITY_LINE and program.place is None) else ()
              ) if isinstance(program, (Show, Rank, Agg, Breakdown)) else ()
     for column in cells:
-        index = index_of(catalog.table(column.table))
-        if column.position in index.year_columns or column.position in index.running_columns or _holds_codes(catalog.table(column.table), column.position):
+        if index_of(catalog.table(column.table)).says_which(column.position):
             return "as written"
     return None
 
 
-def _holds_codes(table: CatalogTable, position: int) -> bool:
-    """Whether a column's whole numbers are codes: one is written as no number is ("02139" beside "94105"), or with more
-    digits than a sheet's number keeps (a card's sixteen). "What is Di's ZIP code" was "94,105" and a card's number
-    "4,716,108,999,716,531" (the outside review, 2026-12-26)."""
-    return position in table.codes or any(fold is not None and len(fold) > SHEET_DIGITS and fold.isdigit() for fold in table.folds[position])
-
-
-SHEET_DIGITS = 15          # a spreadsheet's number holds this many digits
+def _shown_heads(program: Show | Rank, catalog: Catalog) -> tuple[str, ...]:
+    """The name of each column a program shows (_headers), one said as a part of its day by that part of it."""
+    return tuple(grouped_name(name, part) for name, (_column, part) in zip(_headers(catalog, program.shown), shown_as(program)))
 
 
 def answer_columns(program: Program, catalog: Catalog) -> tuple[str, ...]:
@@ -987,13 +1194,17 @@ def answer_columns(program: Program, catalog: Catalog) -> tuple[str, ...]:
     sheet's own words: a shown or key column by its header, the figure by what it computes."""
     if isinstance(program, (Check, Calc, Stated)):
         return ("answer",)
+    if isinstance(program, (Breakdown, Rank)) and program.power:     # "total Likes (in thousands)"
+        names, said = answer_columns(replace(program, power=0, written=0), catalog), sized_figures(program, catalog)
+        first = 0 if isinstance(program, Rank) and program.figure else len(names) - len(said)     # the top group's figure asked stands before the group (execute.answer_order)
+        return tuple(f"{name} (in {STATED_SIZES[program.power]})" if 0 <= at - first < len(said) and said[at - first] else name for at, name in enumerate(names))
     if isinstance(program, Show):
-        return _headers(catalog, program.shown)
+        return _shown_heads(program, catalog)
     if isinstance(program, Groups):
-        if program.listing:
-            keyed = _headers(catalog, (program.key, *((program.named,) if program.named is not None else ())))
-            return keyed if program.grain is None else (f"{_GRAIN_WORDS[program.grain]} of {keyed[0]}",)
-        return (f"{_AGG_WORDS[COUNT_DISTINCT]} {_counted_apart(program)}{header(catalog, program.key)}",)
+        if program.listing and program.named is not None:
+            return _headers(catalog, (program.key, program.named))
+        key = header(catalog, program.key)
+        return (grouped_name(key, program.grain),) if program.listing else (f"{_AGG_WORDS[COUNT_DISTINCT]} {grouped_name(key, program.grain, many=True)}",)
     if isinstance(program, Rank) and program.place is not None:
         return (RANK_WORD,)
     if isinstance(program, Agg):
@@ -1001,20 +1212,23 @@ def answer_columns(program: Program, catalog: Catalog) -> tuple[str, ...]:
     if isinstance(program, Breakdown) and program.by_column:     # the column, then each figure of its cells
         return ("column", *((_AGG_WORDS[function] for function, _measure in program.figures) if program.bounds is None else (_count_words(program, catalog.table(program.table)),)))
     if isinstance(program, Breakdown):
-        keys = _headers(catalog, program.groups)
-        return tuple(f"{_GRAIN_WORDS[program.grain]} of {key}" if program.grain is not None and at == 0 else f"range of {key}" if program.bands and at == 0 else key
-                     for at, key in enumerate(keys)) + tuple(_figure_name(part, catalog) for part in one_by_one(program) or (program,))
+        return (*(grouped_name(name, grain) for name, grain in zip(_headers(catalog, program.groups), program.grains)), *(_figure_name(part, catalog) for part in one_by_one(program) or (program,)))
+    if program.each is not None:     # the group's cell, then the line's shown cells or the group it names, then the figure
+        shown = ((program.key, program.grain),) if program.entity == ENTITY_GROUP else () if program.values else shown_as(program)
+        named = ((program.each, program.each_grain), *shown)
+        figure = (_figure_name(program, catalog) if program.entity == ENTITY_GROUP else _measure_head(catalog, program.measure),) if not isinstance(program.measure, LineOrder) else ()
+        return (*(grouped_name(name, grain) for name, (_column, grain) in zip(_headers(catalog, [column for column, _grain in named]), named)), *figure)
     if program.entity == ENTITY_LINE:
         if isinstance(program.measure, LineOrder):     # where the lines stand picked them; no figure of it is shown
-            return _headers(catalog, program.shown)
+            return _shown_heads(program, catalog)
         if program.values:     # the column's own number at a place: the one number the query shows (lowering._rank_query); two names over it read "Age: 76 · Age: " (outside review, 2026-12-24)
-            return (_measure_words(catalog, program.measure),)
-        return _headers(catalog, program.shown) + (_measure_words(catalog, program.measure),)
+            return (_measure_head(catalog, program.measure),)
+        return _shown_heads(program, catalog) + (_measure_head(catalog, program.measure),)
     if program.entity == ENTITY_GROUP:
         key = header(catalog, program.key)
-        keyed = f"{_GRAIN_WORDS[program.grain]} of {key}" if program.grain is not None else f"item of {key}" if program.items else f"range of {key}" if program.bands else key
+        keyed = f"item of {key}" if program.items else grouped_name(key, program.grain)
         if program.also is not None:     # a pair's two cells, then its figure
-            return (keyed, header(catalog, program.also), _figure_name(program, catalog))
+            return (keyed, grouped_name(header(catalog, program.also), program.second), _figure_name(program, catalog))
         return (_figure_name(program, catalog), keyed) if program.figure else (keyed, _figure_name(program, catalog))     # execute.answer_order puts a figure first
     if program.blanks:     # the column, then how many blank cells it holds
         return ("column", BLANK_CELLS)
@@ -1028,7 +1242,7 @@ def _units_added(program: Agg, table: CatalogTable, catalog: Catalog) -> str:
     states its own currency (TableIndex.states_currency) adds none."""
     index = index_of(table)
     unit = index.currency_column
-    if unit is None or program.function not in _SHEET_FUNCTION:
+    if unit is None or program.function != RATIO and program.function not in _SHEET_FUNCTION:
         return ""
     if program.measure is not None and index.stated_currency(program.measure) is not None:
         return ""
@@ -1043,6 +1257,14 @@ def _kept_mask(program: Program, table: CatalogTable, index) -> int:
     mask = table.all_mask if every_line else table.lines_read(program.where)
     for condition in program.where:
         mask &= index.mask(condition)
+    if isinstance(program, (Breakdown, Rank)) and program.function == GROUP_CALC and all(figure.where for figure in program.measure.figures):     # a line neither of a group's two figures reads is in no group
+        either = 0
+        for figure in program.measure.figures:
+            held = mask
+            for condition in figure.where:
+                held &= index.mask(condition)
+            either |= held
+        return either
     return mask
 
 
@@ -1155,24 +1377,29 @@ def _cell_named(catalog: Catalog, table: CatalogTable, i: int, position: int) ->
     return _with_tab(table, i, address)
 
 
-def _grain_keys(program: Rank | Groups, table: CatalogTable) -> list[str | None]:
+def _grain_keys(key: Col, grain: str | None, table: CatalogTable) -> list[str | None]:
     """Each line's day as the group it falls in under a rank's grain, as the answer shows that group: its year, its
-    year-month, its month by name (execute.month_names) or its weekday's name; None for a line with
-    no day. A group rank by weekday showed no cells and the formula =NA(): its key "Monday" was matched with each
+    year-month, its month by name (execute.month_names), its weekday's name or its hour; None for a line
+    with no day. A group rank by weekday showed no cells and the formula =NA(): its key "Monday" was matched with each
     cell's fold, "2026-01-05", and so were a year's and a month's (outside review, 2026-12-24)."""
-    days = table.days[program.key.position]
-    if program.grain in STORED_GRAINS:
-        return table.grains_held(program.key.position, program.grain)
-    if program.grain == GRAIN_YEAR:
+    if worked_group(grain):
+        return table.groups(key.position, grain)
+    days = table.days[key.position]
+    if grain == GRAIN_YEAR:
         return [None if day is None else day[:4] for day in days]
-    if program.grain == GRAIN_MONTH:
-        named = table.columns[program.key.position].no_year
-        return [None if day is None else month_names(table, program.key.position, int(day[5:7]))[0] if named else day[:7] for day in days]
-    if program.grain == GRAIN_CALENDAR_MONTH:
-        return [None if day is None else month_names(table, program.key.position, int(day[5:7]))[0] for day in days]
-    if program.grain == GRAIN_WEEKDAY:
+    if grain == GRAIN_MONTH:
+        named = table.columns[key.position].no_year
+        return [None if day is None else month_names(table, key.position, int(day[5:7]))[0] if named else day[:7] for day in days]
+    if grain == GRAIN_CALENDAR_MONTH:
+        return [None if day is None else month_names(table, key.position, int(day[5:7]))[0] for day in days]
+    if grain == GRAIN_WEEKDAY:
         return [None if day is None else WEEKDAY_NAMES[date.fromisoformat(day[:10]).isoweekday() - 1] for day in days]
-    return [None] * len(days)
+    return [None if minutes is None else str(minutes // 60) for minutes in table.times(key.position)] if grain == GRAIN_HOUR else [None] * len(days)
+
+
+def _group_keys(key: Col, grain: str | None, table: CatalogTable) -> list[str | None]:
+    """Each line's group under a key of a pair, as _grain_keys names it, and by its fold where the key groups by its own values."""
+    return _grain_keys(key, grain, table) if grain is not None else table.section_folds if key.position == SECTION else table.folds[key.position]
 
 
 def _shown_key(value) -> str:
@@ -1198,6 +1425,8 @@ def cells_used(program: Program, tables: RequestTables, rows: tuple[tuple, ...])
     catalog = tables.catalog
     table = catalog.table(program.table)
     index = index_of(table)
+    if isinstance(program, Rank) and program.each is not None:
+        return _best_cells(program, tables, rows)
     kept = kept_lines(program, table, index)
     out: list[str] = []
 
@@ -1228,7 +1457,7 @@ def cells_used(program: Program, tables: RequestTables, rows: tuple[tuple, ...])
         columns = measure_columns(program.measure) if program.measure is not None else ()
         if isinstance(program, Groups) and program.named is not None:
             columns = (program.named, *columns)
-        folds = table.folds[program.key.position] if program.grain is None else _grain_keys(program, table)
+        folds = _group_keys(program.key, program.grain, table)
         whole = isinstance(program, Groups) and program.share
         for i in kept:
             if folds[i] is not None or whole:
@@ -1246,17 +1475,11 @@ def cells_used(program: Program, tables: RequestTables, rows: tuple[tuple, ...])
         out.extend(f"'{table.tab}'!{column.letter or column_letter(column.col)}{header}" for column in table.columns if column.col >= 0)
     elif isinstance(program, (Agg, Breakdown)):
         columns = measure_columns(program.measure) if program.measure is not None else ()
+        if isinstance(program.measure, (DaysBetween, YearsBetween)) or any(figure.both for figure in worked_figures(program.measure)):     # a line with no day in either column has no time between the two, nor a difference of lines holding both
+            kept = [i for i in kept if table.line_value(program.measure, i) is not None]
         if isinstance(program, Breakdown):      # a line with a blank key or unit is in no group
-            folds = [table.grains_held(column.position, program.grain) if program.grain in STORED_GRAINS and at == 0 else table.days[column.position] if program.grain is not None and at == 0
-                     else table.section_folds if column.position == SECTION else table.folds[column.position] for at, column in enumerate(program.groups)]
-            folds = [held for column, held in zip(program.groups, folds) if not _names_any(catalog, program.groups, column)]
-            kept = [i for i in kept if all(held[i] is not None for held in folds)]
-            if program.bands:     # a line outside the stated ranges is in none, and each other is by its number
-                held = table.ranges_held(program.keys[0].position, program.bands, program.band_unit)
-                kept = [i for i in kept if held[i] is not None]
-                columns = tuple(dict.fromkeys((program.keys[0], *columns)))
-            if program.grain == GRAIN_HOUR:     # a line whose cell writes no time is in no hour
-                kept = [i for i in kept if table.times(program.groups[0].position)[i] is not None]
+            groups = [_group_keys(column, grain, table) for column, grain in zip(program.groups, program.grains) if not _names_any(catalog, program.groups, column)]     # nor one whose cell writes no time, in an hour
+            kept = [i for i in kept if all(held[i] is not None for held in groups)]
         elif program.function == CORRELATION:   # both cells of each line the correlation pairs
             columns, kept = (program.measure, program.also), _paired_lines(program, table, kept)
         elif program.also is not None:          # the pairs counted: both cells of each line that holds one
@@ -1288,16 +1511,9 @@ def cells_used(program: Program, tables: RequestTables, rows: tuple[tuple, ...])
         for i in kept:
             if held[i] and winners.intersection(held[i]):
                 add(i, program.key.position)
-    elif program.entity == ENTITY_GROUP and program.bands:     # the key cells whose number a top range holds, and its figure's
-        winners = {str(row[0]) for row in rows}
-        held = table.ranges_held(program.key.position, program.bands, program.band_unit)
-        for i in kept:
-            if held[i] in winners:
-                for column in (program.key, *(measure_columns(program.measure) if program.measure is not None else ())):
-                    add(i, column.position)
     elif program.entity == ENTITY_GROUP and program.also is not None:     # the lines of a top pair: its figure's cells, or both key cells of a count
-        winners = {(fold(row[0]), None if row[1] is None else fold(row[1])) for row in rows}
-        first, second = table.folds[program.key.position], table.folds[program.also.position]
+        winners = {tuple(None if cell is None else fold(cell) if grain is None else _shown_key(cell) for cell, grain in zip(row, (program.grain, program.second))) for row in rows}
+        first, second = _group_keys(program.key, program.grain, table), _group_keys(program.also, program.second, table)
         columns = measure_columns(program.measure) if program.measure is not None else (program.key, program.also)
         for i in kept:
             if (first[i], second[i]) in winners:
@@ -1306,15 +1522,15 @@ def cells_used(program: Program, tables: RequestTables, rows: tuple[tuple, ...])
     elif program.entity == ENTITY_GROUP and program.grain == GRAIN_HOUR:     # the lines of a top hour: its figure's cells, or the key cell of a count
         winners = {int(float(row[0])) for row in rows if row and row[0] is not None}
         times = table.times(program.key.position)
-        columns = measure_columns(program.measure) if program.measure is not None else (program.key,)
+        columns = _figure_columns(program)
         for i in kept:
             if times[i] is not None and times[i] // 60 in winners:
                 for column in columns:
                     add(i, column.position)
     elif program.entity == ENTITY_GROUP and program.grain is not None:     # the lines of a top year, month or weekday: its figure's cells, or the key cell of a count
         winners = {_shown_key(row[0]) for row in rows if row}
-        shown = _grain_keys(program, table)
-        columns = measure_columns(program.measure) if program.measure is not None else (program.key,)
+        shown = _grain_keys(program.key, program.grain, table)
+        columns = _figure_columns(program)
         for i in kept:
             if shown[i] is not None and shown[i] in winners:
                 for column in columns:
@@ -1322,7 +1538,7 @@ def cells_used(program: Program, tables: RequestTables, rows: tuple[tuple, ...])
     elif program.entity == ENTITY_GROUP:
         winners = {fold(row[0]) for row in rows}
         folds = table.section_folds if program.key.position == SECTION else table.folds[program.key.position]
-        columns = measure_columns(program.measure) if program.measure is not None else (program.key,)
+        columns = _figure_columns(program)
         for i in kept:
             if folds[i] in winners:
                 for column in columns:
@@ -1341,6 +1557,41 @@ def cells_used(program: Program, tables: RequestTables, rows: tuple[tuple, ...])
                 for i in kept:
                     add(i, position)
     return tuple(dict.fromkeys(out))
+
+
+def _best_cells(program: Rank, tables: RequestTables, rows: tuple[tuple, ...]) -> tuple[str, ...]:
+    """The cells behind the best of each group (Rank.each): of each line the answer names, its group's cell, those it
+    shows and its figure's; of each group of lines it names, its figure's cells, or its key's where it counts lines."""
+    table = tables.catalog.table(program.table)
+    index, written = index_of(table), figure_written(program, tables.catalog)
+    groups = _group_keys(program.each, program.each_grain, table)
+    members = _group_keys(program.key, program.grain, table) if program.key is not None else None
+    said = lambda cell, grain: fold(cell) if grain is None else _shown_key(cell)     # noqa: E731
+    best: dict[str, set[str]] = {}
+    for row in rows:
+        best.setdefault(said(row[0], program.each_grain), set()).add(said(row[1], program.grain) if members is not None else str(row[-1]))
+    kept = [i for i in kept_lines(program, table, index) if groups[i] in best]
+    if isinstance(program.measure, LineOrder):     # the first or the last of each group's data lines, as listed
+        held: dict[str, list[int]] = {}
+        for i in kept:
+            if table.is_data[i]:
+                held.setdefault(groups[i], []).append(i)
+        lines = sorted(i for at in held.values() for i in (at[:program.count] if program.direction != HIGHEST else at[-program.count:]))
+    else:
+        lines = [i for i in kept if (members[i] in best[groups[i]] if members is not None else _line_is_top(program, table, i, best[groups[i]], written))]
+    figure = _figure_columns(program) if members is not None else () if isinstance(program.measure, LineOrder) else measure_columns(program.measure)
+    out = []
+    for i in lines:
+        for column in dict.fromkeys((program.each, *program.shown, *figure)):
+            address = _cell_address(table, i, column.position)
+            if address is not None:
+                out.append(_with_tab(table, i, address))
+    return tuple(dict.fromkeys(out))
+
+
+def _figure_columns(program: Rank) -> tuple[Col, ...]:
+    """The columns a group rank's figure reads; its key's where it counts lines alone."""
+    return (measure_columns(program.measure) if program.measure is not None else ()) or (program.key,)
 
 
 def _gap_cells(program: Rank, tables: RequestTables) -> tuple[str, ...]:
@@ -1385,7 +1636,7 @@ def _ranked_among(program: Rank, table: CatalogTable) -> int:
     ranked = [i for i in kept_lines(program, table, index_of(table)) if program.measure is None or table.line_value(program.measure, i) is not None]
     if program.entity == ENTITY_LINE:
         return len(ranked)
-    folds = table.section_folds if program.key.position == SECTION else table.folds[program.key.position]
+    folds = _group_keys(program.key, program.grain, table)
     return len({folds[i] for i in ranked if folds[i]})
 
 
@@ -1444,15 +1695,6 @@ def _range(table: CatalogTable, position: int) -> str:
     rows = [line.row for line in table.lines if line.tab == table.tab] or [table.table.first_row]
     first, last = min(rows), max(rows)
     return f"'{table.tab}'!{letter}{first}:{letter}{last}"
-
-
-def _side_by_side(table: CatalogTable, columns: Sequence[Col]) -> str:
-    """Several columns' whole ranges as one: the block they are where they stand side by side, else put side by side."""
-    first, last = (table.columns[columns[at].position] for at in (0, -1))
-    if last.col - first.col == len(columns) - 1:
-        (left, _end), (_start, right) = (_range(table, columns[at].position).rsplit(":", 1) for at in (0, -1))
-        return f"{left}:{right}"
-    return "HSTACK(" + ",".join(_range(table, column.position) for column in columns) + ")"
 
 
 def _has_printed_inside(table: CatalogTable) -> bool:
@@ -1535,8 +1777,8 @@ def _criteria(catalog: Catalog, where: tuple[Condition, ...]) -> list[str] | Non
             value = number_text(condition.value) if isinstance(condition.value, (int, float)) else f'"{_plainly(_value_words(catalog, condition.column, condition.value))}"'
             out.extend((range_, value))
         elif isinstance(condition, Contains):
-            if condition.negated or condition.anchor in ITEMS:
-                return None                      # a sheet's "<>*x*" also passes a blank, as with NotEquals; an item has several forms, no one criterion
+            if condition.negated or condition.anchor in ITEMS or condition.anchor in WORDS_AT:
+                return None                      # a sheet's "<>*x*" also passes a blank, as with NotEquals; an item has several forms, no one criterion; and no wildcard knows a word's end
             table = catalog.table(condition.column.table)
             text = _plainly(condition.text)
             pattern = {ANYWHERE: f"*{text}*", STARTS: f"{text}*", OPENS: f"{text} *", ENDS: f"*{text}"}[condition.anchor]
@@ -1544,7 +1786,7 @@ def _criteria(catalog: Catalog, where: tuple[Condition, ...]) -> list[str] | Non
         elif isinstance(condition, Both):
             # one range under two criteria. A sheet's "<>*x*" also passes a blank and a number, which is why a part not
             # held has no criterion of its own; beside the part held, which passes neither, it keeps the lines the query does
-            if any(side.anchor in ITEMS for side in condition.sides):
+            if any(side.anchor in ITEMS or side.anchor in WORDS_AT for side in condition.sides):
                 return None
             held = _criteria(catalog, (condition.first,))
             other = _criteria(catalog, (Contains(condition.second.column, condition.second.text, condition.second.anchor),))
@@ -1555,8 +1797,8 @@ def _criteria(catalog: Catalog, where: tuple[Condition, ...]) -> list[str] | Non
             table, position = catalog.table(condition.column.table), condition.column.position
             for op, number in condition.bounds:
                 out.extend((_range(table, position), f'"{"<>" if op == NE else op}{_bound_written(table, position, number)}"'))
-        elif isinstance(condition, CompareOwn) and condition.grain is not None:
-            return None                          # a date's year against the column's latest: an array's test, no plain criterion
+        elif isinstance(condition, CompareOwn) and (condition.grain is not None or not isinstance(condition.measure, Col)):
+            return None                          # a date's year against the column's latest, or what a line's cells come to: an array's test, no plain criterion
         elif isinstance(condition, CompareOwn) and condition.within is not None:     # a band about the average: its two ends
             range_ = _range(catalog.table(condition.column.table), condition.column.position)
             low, high = _within_formula(condition, range_)
@@ -1580,6 +1822,8 @@ def _criteria(catalog: Catalog, where: tuple[Condition, ...]) -> list[str] | Non
             out.extend((_range(table, condition.column.position), '"<>"' if condition.filled else '""'))
         elif isinstance(condition, CompareLine) and not isinstance(condition.column, LineOrder) and not condition.within:      # "<>X" passes a blank key, as the line kept out is only X's
             table = catalog.table(condition.column.table)
+            if condition.of == CELL_DAYS and condition.column.position in table.time_columns:     # a criterion reads a cell to the second
+                return None
             range_, keys = _range(table, condition.column.position), _range(table, condition.key.position)
             named = _plainly(_value_words(catalog, condition.key, condition.value))
             op = "<>" if condition.op == NE else condition.op
@@ -1587,6 +1831,11 @@ def _criteria(catalog: Catalog, where: tuple[Condition, ...]) -> list[str] | Non
         else:
             return None
     return out
+
+
+# a day said as a part of it (names.DAY_SAID), of the cell that holds it, as the answer writes that part
+_PART_FORMULA = {GRAIN_YEAR: "YEAR({})", GRAIN_MONTH: 'TEXT({},"yyyy-mm")', GRAIN_CALENDAR_MONTH: 'TEXT({},"mmmm")', GRAIN_WEEKDAY: 'TEXT({},"dddd")',
+                 GRAIN_QUARTER: 'YEAR({0})&"-Q"&ROUNDUP(MONTH({0})/3,0)', GRAIN_WEEK: 'TEXT({0}-WEEKDAY({0},3),"yyyy-mm-dd")'}
 
 
 def formula(program: Program, tables: RequestTables) -> str:
@@ -1606,7 +1855,7 @@ def _formula(program: Program, tables: RequestTables) -> str:
         times = catalog.figure_times(program.left)     # a figure of times is held against a part of a day
         if program.quantifier in (ANY, NO) or (program.quantifier == EVERY and program.right is None):     # every line is on one where none is absent
             return f"=({left}){'>' if program.quantifier == ANY else '='}0"
-        number = None if program.number is None else number_text(program.number) if times is None else _bound(catalog.table(times[0].table), times[0].position, program.number)
+        number = None if program.number is None else number_words(program.number) if times is None else _bound(catalog.table(times[0].table), times[0].position, program.number)
         right = number if number is not None else f'"{program.text}"' if program.text is not None else f"({_formula(program.right, tables).lstrip('=')})"
         if program.said is not None:
             return f'=IF(({left})>{right},"{program.said[0]}",IF(({left})<{right},"{program.said[1]}",""))'
@@ -1626,14 +1875,20 @@ def _formula(program: Program, tables: RequestTables) -> str:
             return weighted
         gap = group_gap(program)
         if gap is not None:     # the groups' figures (_group_figures), those of groups with lines that count, their highest against their lowest
-            figures = _group_figures(catalog.table(gap.table), catalog, gap.key, gap.function, gap.measure, gap.where)
+            figures = _group_figures(catalog.table(gap.table), catalog, gap)
             return "=NA()" if figures is None else f"=LET({figures},g,FILTER(f,n>0),MAX(g){program.op}MIN(g))"
         left, right = _formula(program.left, tables).lstrip("="), _formula(program.right, tables).lstrip("=")
-        body = f"({left}){_tens(program.powers[0])} {program.op} " + (f"(({right}){_tens(program.powers[1])})" if program.powers[1] else f"({right})")
+        body = _span_formula(right, left, program.unit, program.left.measure.timed) if day_spread(program) else f"({left}){_tens(program.powers[0])} {program.op} " + (f"(({right}){_tens(program.powers[1])})" if program.powers[1] else f"({right})")
         return f"=ABS({body})" if program.magnitude else f"={body}"
+    if getattr(program, "power", 0):     # a list told in a size: its read-as line and its cells state it
+        return "=NA()"
     table = catalog.table(program.table)
     if any(column.position != SECTION and catalog.table(column.table).columns[column.position].col < 1 for column in columns_of(program)):
         return "=NA()"     # a column no range of the sheet holds: a part of its cells ("Length km" of "3 miles (4.8 km)"), a tab's name, one a key reaches
+    if getattr(program, "parts", ()):     # a day, said as a part of it: of one cell alone, a list's stated by its read-as line and its cells
+        alone = len(program.shown) == 1 and not (program.listing if isinstance(program, Show) else program.several or program.each is not None)
+        cell = _formula(end_of_days(program) or replace(program, parts=()), tables) if alone else "=NA()"
+        return "=NA()" if cell == "=NA()" else "=" + _PART_FORMULA[program.parts[0]].format(cell.lstrip("="))
     if isinstance(program, Show):
         if not program.listing:
             cells = cells_used(program, tables, ())
@@ -1676,13 +1931,14 @@ def _formula(program: Program, tables: RequestTables) -> str:
     return _rank_formula(program, table, tables)
 
 
-def _group_figures(table: CatalogTable, catalog: Catalog, key: Col, function: str, measure, where: tuple[Condition, ...]) -> str | None:
+def _group_figures(table: CatalogTable, catalog: Catalog, program: "Groups | Rank") -> str | None:
     """A key's groups and their figures over whole ranges, as the names a LET binds: k the different filled keys, n each
     group's lines that count (the lines the conditions keep; with a measure, those holding a number), f its figure.
-    None where the lines have no plain criteria, the figure is no count, total or average of one column, or a cell of
-    that column holds text, which a sheet's count of filled cells would count as a number."""
-    criteria = _criteria(catalog, where)
-    if criteria is None or not _plain_range(table) or key.position == SECTION or function not in (COUNT, SUM, AVG):
+    None where the lines have no plain criteria, the figure is no count, total or average of one column, a cell of
+    that column holds text, which a sheet's count of filled cells would count as a number, or the groups are no values of
+    the key (a date's years, the groups no column lists)."""
+    key, function, measure, criteria = program.key, program.function, program.measure, _criteria(catalog, program.where)
+    if criteria is None or not _plain_range(table) or key.position == SECTION or function not in (COUNT, SUM, AVG) or program.grain is not None:
         return None
     keys = _range(table, key.position)
     groups = f'k,UNIQUE(FILTER({keys},{keys}<>""))'
@@ -1698,9 +1954,8 @@ def _group_figures(table: CatalogTable, catalog: Catalog, key: Col, function: st
 
 def _groups_test(program: Groups, table: CatalogTable, tables: RequestTables) -> tuple[str, str] | None:
     """The kept groups over whole ranges: the names of each different key's figure (_group_figures), and the test of the
-    groups with lines whose figure compares with the number. None where the figures have no plain ranges, and of the
-    months or other stretches of a date key."""
-    figures = None if program.grain is not None else _group_figures(table, tables.catalog, program.key, program.function, program.measure, program.where)
+    groups with lines whose figure compares with the number. None where the figures have no plain ranges."""
+    figures = _group_figures(table, tables.catalog, program)
     if figures is None:
         return None
 
@@ -1755,7 +2010,7 @@ def _place_formula(program: Rank, table: CatalogTable, tables: RequestTables) ->
     catalog = tables.catalog
     before = ">" if program.direction == HIGHEST else "<"
     if program.entity == ENTITY_GROUP:
-        figures = _group_figures(table, catalog, program.key, program.function, program.measure, program.where)
+        figures = _group_figures(table, catalog, program)
         if figures is None:
             return "=NA()"
         named = _plainly(_value_words(catalog, program.place.column, program.place.value))
@@ -1773,9 +2028,10 @@ def _hour_test(range_: str, condition: InHours) -> str:
     """A part of the day as one array's test of each cell (semantics.cell_time): the cell writes a time (a text that
     holds one, or a typed day's fraction), and its hour, read by HOUR or from the two digits before the text's first
     colon ("2023-01-09 18:00:35+00:00", which no sheet reads as a time), falls from the part's first hour up to its
-    last. A day alone writes no time and is no hour's."""
+    last, or, over midnight, from the first on or before the last. A day alone writes no time and is no hour's."""
     hour = f"IFERROR(HOUR({range_}),VALUE(MID({range_},SEARCH(\":\",{range_})-2,2)))"
-    bounds = "".join(f"*({hour}{op}{bound})" for op, bound in ((">=", condition.start), ("<", condition.end)) if bound is not None)
+    tests = [f"({hour}{op}{bound})" for op, bound in ((">=", condition.start), ("<", condition.end)) if bound is not None]
+    bounds = f"*(({'+'.join(tests)})>0)" if condition.over_midnight else "".join(f"*{test}" for test in tests)
     return f'(((ISNUMBER(SEARCH(":",{range_}))+(IFERROR(MOD({range_},1),0)>0))>0){bounds})'
 
 
@@ -1799,7 +2055,7 @@ def _filter_array(catalog: Catalog, where: tuple[Condition, ...]) -> str | None:
             range_ = _range(catalog.table(condition.column.table), condition.column.position)
             tests.append(_hour_test(range_, condition))
             continue
-        if isinstance(condition, Both):       # a line both tests pass: the two multiplied
+        if isinstance(condition, (Both, FigureBetween)):       # a line both tests pass: the two multiplied
             sides = [_filter_array(catalog, (side,)) for side in condition.sides]
             if None in sides:
                 return None
@@ -1818,20 +2074,28 @@ def _filter_array(catalog: Catalog, where: tuple[Condition, ...]) -> str | None:
         elif isinstance(condition, CompareOwn) and condition.grain is not None:     # a filled date's year, or year-month, against that of the column's latest or earliest day
             part = "YEAR({})" if condition.grain == GRAIN_YEAR else 'TEXT({},"yyyy-mm")'
             tests.append(f'(({range_}<>"")*({part.format(range_)}={part.format(f"{_SHEET_FUNCTION[condition.function]}({range_})")}))')
-        elif isinstance(condition, CompareOwn) and condition.within is not None:     # a number cell between the band's two ends
-            low, high = _within_formula(condition, range_)
-            tests.append(f"(ISNUMBER({range_})*({range_}>={low})*({range_}<={high}))")
-        elif isinstance(condition, CompareOwn):     # a number cell against the column's own figure, or a multiple of it
-            tests.append(f"(ISNUMBER({range_})*({range_}{_VERDICT_FORMULA[condition.op]}{_own_formula(condition, range_)}))")
+        elif isinstance(condition, CompareOwn):     # a number cell, or what a line comes to, against the same of the whole column: a multiple of it, or between a band's two ends
+            figure, held = (range_, f"ISNUMBER({range_})") if isinstance(condition.measure, Col) else _worked_ranges(condition.measure, table, hours=True)
+            own = range_ if isinstance(condition.measure, Col) else f"IF({held},{figure})"
+            if condition.within is not None:
+                low, high = _within_formula(condition, own)
+                met = f"({figure}>={low})*({figure}<={high})"
+            else:
+                met = f"({figure}{_VERDICT_FORMULA[condition.op]}{_own_formula(condition, own)})"
+            tests.append(f"({held}*{met})" if isinstance(condition.measure, Col) else f"({held}*IFERROR({met},0))")
         elif isinstance(condition, CompareLength):     # a filled cell's characters, items or words against the number
             counted = _count_formula(range_, catalog.table(condition.column.table), condition.column.position, condition.measure.characters)
             tests.append(f'(({counted}{_VERDICT_FORMULA[condition.op]}{number_text(condition.number)})*({range_}<>""))')
+        elif isinstance(condition, Contains) and condition.anchor in WORDS_AT:     # Excel and Sheets share no function that knows where a word ends
+            return None
         elif isinstance(condition, Contains) and condition.negated:     # a filled cell the part is not found in, or does not begin or end with
             tests.append(f'({_part_test(condition, range_, negated=True)}*({range_}<>""))')
         elif isinstance(condition, Contains):
             tests.append(_part_test(condition, range_))
         elif isinstance(condition, InPeriod) and condition.span.start is not None:
             tests.append("*".join(f'({range_}{op}DATEVALUE("{day}"))' for op, day in condition.span.bounds))
+        elif isinstance(condition, InPeriod) and condition.span.months:     # a day whose month is the one named, or one of several, of any year
+            tests.append(f"(ISNUMBER({range_})*(({'+'.join(f'(MONTH({range_})={month})' for month in condition.span.months)})>0))")
         elif isinstance(condition, InYears):
             tests.append(f"({range_}>={condition.first})*({range_}<={condition.last})")
         elif isinstance(condition, Between):
@@ -1842,43 +2106,26 @@ def _filter_array(catalog: Catalog, where: tuple[Condition, ...]) -> str | None:
         elif isinstance(condition, CompareDays):     # a line holding a day in both: its later day less its earlier against the number
             dated = catalog.table(condition.column.table)
             start, end = (_range(dated, column.position) for column in measure_columns(condition.measure))
-            times, over = DAY_UNITS[condition.unit] if isinstance(condition.measure, DaysBetween) and condition.unit in DAY_UNITS else (1, 1)
-            tests.append(f"(ISNUMBER({start})*ISNUMBER({end})*IFERROR(({_apart_formula(condition.measure, start, end)}){_VERDICT_FORMULA[condition.op]}{number_text(condition.number * over / times)},0))")
+            times, over = DAY_UNITS[condition.unit] if isinstance(condition.apart, DaysBetween) and condition.unit in DAY_UNITS else (1, 1)
+            whichever = "ABS" if isinstance(condition.measure, Size) else ""
+            tests.append(f"(ISNUMBER({start})*ISNUMBER({end})*IFERROR({whichever}({_apart_formula(condition.apart, start, end)}){_VERDICT_FORMULA[condition.op]}{number_text(condition.number * over / times)},0))")
         elif isinstance(condition, CompareEach):     # how many of the line's cells meet the limit
             table = catalog.table(condition.column.table)
             met = "+".join(f"ISNUMBER({cells})*({cells}{_VERDICT_FORMULA[condition.op]}{_bound(table, column.position, condition.number)})"
                            for column in condition.columns for cells in (_range(table, column.position),))
             tests.append(f"(({met}){'=' if condition.low == condition.high else '<=' if condition.low == 0 else '>='}{condition.low or condition.high})")
-        elif isinstance(condition, CompareTogether):     # a row holding a number in any of the columns: its total or its average against the limit
-            table = catalog.table(condition.column.table)
-            rows = f"BYROW({_side_by_side(table, condition.columns)},LAMBDA(r,IF(COUNT(r)=0,\"\",{_SHEET_FUNCTION[condition.how]}(r))))"
-            limit = f"{_SHEET_FUNCTION[condition.own]}(t)" if condition.own is not None else _range(table, condition.other.position) if condition.other is not None else number_text(condition.number)
-            there = f"ISNUMBER(t)*ISNUMBER({limit})" if condition.other is not None else "ISNUMBER(t)"
-            tests.append(f"LET(t,{rows},{there}*(t{_VERDICT_FORMULA[condition.compared]}{limit}))")
-        elif isinstance(condition, CompareFigure):     # a line holding a number in each column: the figure worked out from them against the number
-            table = catalog.table(condition.column.table)
-            held = "*".join(f"ISNUMBER({_range(table, one.position)})" if isinstance(one, Col) else f"BYROW({_side_by_side(table, one.columns)},LAMBDA(r,--(COUNT(r)>0)))"
-                            for one in figures_filled(condition.measure))
-            tests.append(f"({held}*IFERROR({_figure_formula(catalog, condition.measure)}{_VERDICT_FORMULA[condition.op]}{number_text(condition.number)},0))")
+        elif isinstance(condition, CompareFigure):     # a line that has the figure worked out from its cells, against the number
+            figure, held = _worked_ranges(condition.measure, catalog.table(condition.column.table), hours=True)
+            tests.append(f"({held}*IFERROR({figure}{_VERDICT_FORMULA[condition.op]}{number_text(condition.number)},0))")
+        elif isinstance(condition, CompareColumns):     # a line filled in both, the one cell against the other: numbers, texts, or dates, a time of day dropped where the days are compared
+            pair = catalog.table(condition.column.table)
+            left, right = (_range(pair, column.position) for column in (condition.column, condition.other))
+            filled = f'({left}<>"")*({right}<>"")' if condition.of == CELL_TEXTS else f"ISNUMBER({left})*ISNUMBER({right})"
+            sides = (f"INT({left})", f"INT({right})") if condition.of == CELL_DAYS else (left, _times_formula(condition.factor) + right)
+            tests.append(f"({filled}*IFERROR({sides[0]}{_VERDICT_FORMULA[condition.op]}{sides[1]},0))")
         else:
             return None
     return "*".join(tests)
-
-
-def _figure_formula(catalog: Catalog, measure: Measure) -> str:
-    """A figure worked out from a line's number columns (language.CompareFigure), as one array over their ranges."""
-    if isinstance(measure, Col):
-        table = catalog.table(measure.table)
-        return _beside(measure, table, _range(table, measure.position))
-    if isinstance(measure, Size):
-        return f"ABS({_figure_formula(catalog, measure.measure)})"
-    if isinstance(measure, Across):
-        return f"({'+'.join(_figure_formula(catalog, column) for column in measure.columns)})"
-    if isinstance(measure, PercentOf):
-        return f"({_figure_formula(catalog, measure.measure)}*{_figure_formula(catalog, measure.rate)}{'' if measure.whole == 1 else '/100'})"
-    if isinstance(measure, LineAmount):
-        return _amount_terms(measure, *(None if column is None else _figure_formula(catalog, column) for column in (measure.units, measure.price, measure.share, measure.cost)))
-    return f"({_figure_formula(catalog, measure.left)}{measure.op}{_figure_formula(catalog, measure.right)})"
 
 
 def _part_test(condition: Contains, range_: str, negated: bool = False) -> str:
@@ -1917,14 +2164,14 @@ def _breakdown_formula(program: Breakdown, table: CatalogTable, tables: RequestT
     """GROUPBY over the groups' ranges and the measure's, the kept lines as its filter; a band, a printed line inside the
     range or a measure computed line by line has no plain range, and is stated by its read-as and cells."""
     tests = _filter_array(tables.catalog, program.where)
-    if tests is None or not _plain_range(table) or any(column.position == SECTION for column in program.groups) or program.grain is not None or program.bands:
+    if tests is None or not _plain_range(table) or any(column.position == SECTION for column in program.groups) or any(program.grains) or program.function in (GROUP_CALC, RATIO):
         return "=NA()"
     if program.function == COUNT:
         values, function = _range(table, program.groups[0].position), "COUNTA"
     elif program.function == COUNT_DISTINCT:     # the different cells of each group that are not blank
         values, function = _range(table, program.measure.position), _SHEET_DIFFERENT
-    elif isinstance(program.measure, Col) or isinstance(program.measure, (DaysBetween, YearsBetween)) and _over_ranges(program.measure, table):
-        values, function = _range_terms(program.measure, table), _SHEET_FUNCTION[program.function]
+    elif isinstance(program.measure, Col) or worked_out(program.measure) or isinstance(program.measure, (DaysBetween, YearsBetween)) and _over_ranges(program.measure, table):
+        values, function = _range_terms(program.measure, table, program.function), _SHEET_FUNCTION[program.function]
     else:
         return "=NA()"
     ranges = [_range(table, column.position) for column in program.groups]
@@ -1936,32 +2183,34 @@ def _agg_formula(program: Agg, table: CatalogTable, tables: RequestTables) -> st
     catalog = tables.catalog
     if program.function == COLUMN_COUNT:     # the sheet's own columns: the headers from its first to its last
         return _columns_formula(table)
+    if isinstance(program.measure, InUnit):     # the column's own figure, then worked out in the unit asked
+        return "=" + _unit_formula(_formula(replace(program, measure=program.measure.column), tables).removeprefix("="), program.measure)
     if program.function == LONGEST_RUN:     # the longest run of kept lines: FREQUENCY counts the kept rows between misses
         tests = _filter_array(catalog, program.where)
         if not tests or not _plain_range(table):
             return "=NA()"
         rows = f"ROW({_range(table, 0)})"
         return f"=MAX(FREQUENCY(IF({tests},{rows}),IF(NOT({tests}),{rows})))"
-    if program.function == RATIO and not all(table.holds_both(program.measure, i) for i in kept_lines(program, table, index_of(table))):
-        return "=NA()"                # a line with one of the two is in neither total: stated by its read-as and cells
     if program.function == RATIO:     # the total of the one over the total of the other, each as its own formula writes it
-        one, other = (_agg_formula(replace(program, function=SUM, measure=side), table, tables).lstrip("=") + _tens(power)
-                      for side, power in zip((program.measure.left, program.measure.right), program.measure.powers))
-        return f"=({one})/({other})"
+        one, other = (_agg_formula(replace(program, function=SUM, measure=side), table, tables).removeprefix("=") for side in (program.measure.left, program.measure.right))
+        if "NA()" in (one, other) or not all(table.holds_both(program.measure, i) for i in kept_lines(program, table, index_of(table))):
+            return "=NA()"            # nor a margin where a line holds one of its two and is in neither total: stated by its read-as and cells
+        return f"=({one}{_tens(program.measure.powers[0])})/({other}{_tens(program.measure.powers[1])})"
     criteria = _criteria(catalog, program.where)
     whole = _plain_range(table) and program.absent is None     # an absence is no criterion: the cells of the lines it keeps are listed
     plain = criteria is not None and whole
     # either of two conditions is no COUNTIFS criterion, nor is any of several periods or a limit several cells of a line are
     # held to: the lines' tests as one array, counted or multiplied in
     either = _filter_array(catalog, program.where) if any(isinstance(condition, (Either, InPeriods, CompareEach)) for condition in program.where) and whole and program.taken is None and not program.summaries else None
-    if either is None and any(isinstance(condition, InHours) for condition in program.where) and whole and program.taken is None and not program.summaries:
-        either = _filter_array(catalog, program.where)     # a part of the day is no COUNTIFS criterion: each line's hour, tested in the one array
+    if (either is None and any(isinstance(condition, InHours) or isinstance(condition, InPeriod) and len(condition.span.months) > 1 for condition in program.where)
+            and whole and program.taken is None and not program.summaries):
+        either = _filter_array(catalog, program.where)     # a part of the day, or several months of any year, is no COUNTIFS criterion: each line's hour or month, tested in the one array
     if either and program.function == COUNT:
         return f"=SUMPRODUCT(--({either}))"
     if either and program.function == SUM and isinstance(program.measure, Col) and not program.magnitude:
         return f"=SUMPRODUCT({_range(table, program.measure.position)},--({either}))"
-    # nor is a line's days between two of its dates, nor a figure worked out from its columns: the lines' tests as one array, counted
-    apart = _filter_array(catalog, program.where) if any(isinstance(condition, (CompareDays, CompareFigure, CompareTogether)) for condition in program.where) and whole and program.taken is None and not program.summaries else None
+    # nor is a line's days between two of its dates, two of its cells against each other, or a figure worked out from its columns: the lines' tests as one array, counted
+    apart = _filter_array(catalog, program.where) if any(isinstance(condition, (CompareDays, CompareColumns, CompareFigure, FigureBetween)) for condition in program.where) and whole and program.taken is None and not program.summaries else None
     if apart and program.function == COUNT:
         return f"=SUMPRODUCT(--({apart}))"
     if program.function == COUNT:
@@ -1981,10 +2230,10 @@ def _agg_formula(program: Agg, table: CatalogTable, tables: RequestTables) -> st
         return f"=IFERROR(ROWS(UNIQUE(FILTER(HSTACK({first},{second}),{kept}))),0)"
     if program.function == COUNT_DISTINCT:
         cells = compress(cells_used(Show(program.table, (program.measure,), program.where, listing=True, absent=program.absent), tables, ()))
-        if program.grain in STORED_GRAINS and program.grain != GRAIN_QUARTER:     # its weeks, half years or decades: stated by its read-as and cells
-            return "=NA()" if cells else "=0"
-        if program.grain is not None:     # the years, the year-months or the quarters of the kept dates
-            part = "YEAR({0})" if program.grain == GRAIN_YEAR else 'YEAR({0})&"-Q"&ROUNDUP(MONTH({0})/3,0)' if program.grain == GRAIN_QUARTER else 'TEXT({0},"yyyy-mm")'
+        if worked_group(program.grain):     # its groups are in no cell: the read-as line and the cells state them
+            return "=NA()"
+        if program.grain is not None:     # the years, or the year-months, of the kept dates
+            part = "YEAR({})" if program.grain == GRAIN_YEAR else 'TEXT({},"yyyy-mm")'
             return "=COUNTA(UNIQUE(" + part.format("VSTACK(" + ",".join(cells) + ")") + "))" if cells else "=0"
         return "=COUNTA(UNIQUE(VSTACK(" + ",".join(cells) + ")))" if cells else "=0"
     if program.function in (PERCENTILE, CORRELATION):
@@ -2006,7 +2255,7 @@ def _agg_formula(program: Agg, table: CatalogTable, tables: RequestTables) -> st
         body = f"{_IFS[function]}({target},{','.join(criteria)})" if criteria else f"{_SHEET_FUNCTION[function]}({target})"
     elif isinstance(program.measure, (DaysBetween, YearsBetween)):     # each kept line's later day less its earlier
         body = _days_formula(program, table, tables)
-    elif isinstance(program.measure, (RowArithmetic, PercentOf, LineAmount, Size, Across, Words)) and not program.cells:     # cell by cell, the cells are listed
+    elif isinstance(program.measure, (RowArithmetic, PercentOf, LineAmount, Size, Across, AverageAcross, Words)) and not program.cells:     # cell by cell, the cells are listed
         body = _arithmetic_formula(program, table, tables)
     else:
         cells = compress(cells_used(program, tables, ()))
@@ -2147,10 +2396,55 @@ def _weighted_formula(program: Calc, catalog: Catalog) -> str | None:
     return f"=SUMPRODUCT({figures},{weights}{kept})/SUMPRODUCT(--ISNUMBER({figures}),{weights}{kept})"
 
 
+def _worked_ranges(measure: Measure, table: CatalogTable, hours: bool = False) -> tuple[str, str]:
+    """A figure worked out from a line's number columns (language.CompareFigure) over their whole ranges, and the test of
+    the lines that have it: a number in each of them, or in any where a blank side counts 0. A sheet's subtraction reads a
+    blank as 0 too but no text, so a column holding one ("n/a") counts 0 where its cell is no number. hours: a column of
+    hours and minutes as its hours (_beside), for a figure held against a number of them."""
+    if isinstance(measure, Col):
+        cells = _range(table, measure.position)
+        return _beside(measure, table, cells) if hours else cells, f"ISNUMBER({cells})"
+    if isinstance(measure, Size):
+        figure, held = _worked_ranges(measure.measure, table, hours)
+        return f"ABS{figure}", held
+    if isinstance(measure, PercentOf):
+        (figure, held), (rate, stated) = (_worked_ranges(side, table, hours) for side in (measure.measure, measure.rate))
+        return f"({figure}*{rate}{'' if measure.whole == 1 else '/100'})", f"{held}*{stated}"
+    if isinstance(measure, LineAmount):     # what a line comes to: the price it needs, and no share or cost where the cell is no number
+        needed = [column for column in (measure.units, measure.price, measure.share if measure.amount == AMOUNT_SHARE else None) if column is not None]
+        cells = [None if column is None else _worked_ranges(column, table, hours) for column in (measure.units, measure.price, measure.share, measure.cost)]
+        terms = [cell and (cell[0] if column in needed else f"IF({cell[1]},{cell[0]},0)") for column, cell in zip((measure.units, measure.price, measure.share, measure.cost), cells)]
+        return _amount_terms(measure, *terms), "*".join(_worked_ranges(column, table, hours)[1] for column in needed)
+    if isinstance(measure, AverageAcross):     # their sum over how many of them are numbers, a line of none out
+        cells = [_worked_ranges(column, table, hours) for column in measure.columns]
+        filled = "+".join(held for _figure, held in cells)
+        return f"(({'+'.join(f'IF({held},{figure},0)' for figure, held in cells)})/({filled}+(({filled})=0)))", f"(({filled})>0)"
+    op, sides, powers = (PLUS, measure.columns, (0,) * len(measure.columns)) if isinstance(measure, Across) else (measure.op, (measure.left, measure.right), measure.powers)
+    worked = [_worked_ranges(side, table, hours) for side in sides]
+    if op in (PLUS, MINUS) and not getattr(measure, "both", False):     # a side worked out itself leaves out the line that has none (language.needed_sides)
+        needed = needed_sides(measure) if isinstance(measure, RowArithmetic) else ()
+        held = "*".join(test for side, (_figure, test) in zip(sides, worked) if side in needed) or f"(({'+'.join(test for _figure, test in worked)})>0)"
+        texts = [side not in needed and not isinstance(side, Across) and any(folded is not None and number is None for column in measure_columns(side) for folded, number in zip(table.folds[column.position], table.numbers[column.position])) for side in sides]
+        figures = [f"IF({test},{figure},0)" if written else figure for (figure, test), written in zip(worked, texts)]
+    else:
+        figures = [figure for figure, _test in worked]
+        needed = [_worked_ranges(side, table, hours)[1] for side in (measure.left.left, measure.left.right)] if part_of_itself(measure) else [test for _figure, test in worked]
+        held = "*".join(needed) + (f"*({figures[1]}<>0)" if op == OVER else "")
+    return f"({op.join(figure + _tens(power) for figure, power in zip(figures, powers))})", held
+
+
 def _arithmetic_formula(program: Agg, table: CatalogTable, tables: RequestTables) -> str:
-    """Row arithmetic adds line by line: the kept lines written out, one term each, so it reads as the sheet does."""
+    """Row arithmetic adds line by line: a few kept lines written out, one term each, so it reads as the sheet does. Of
+    more, a figure worked out from two columns stands over their whole ranges, the lines that have it and pass the
+    conditions kept (_worked_ranges); written out it left out every line after the first 2,000, and a function takes
+    255 terms in a sheet."""
+    kept = kept_lines(program, table, index_of(table))
+    tests = _filter_array(tables.catalog, program.where) if len(kept) > _MAX_LINES_ADDED and worked_out(program.measure) and program.taken is None and not program.summaries and _plain_range(table) else None
+    if tests is not None:
+        figure, held = _worked_ranges(program.measure, table)
+        return f"{_SHEET_FUNCTION[program.function]}(FILTER({figure},{held}{'*' + tests if tests else ''}))"
     terms = []
-    for i in kept_lines(program, table, index_of(table))[:_MAX_CELLS]:
+    for i in kept[:_MAX_CELLS]:
         term = _line_term(program.measure, table, i)
         if term is not None:
             terms.append(term)
@@ -2159,25 +2453,43 @@ def _arithmetic_formula(program: Agg, table: CatalogTable, tables: RequestTables
 
 
 def _apart_formula(measure: "DaysBetween | YearsBetween", start: str, end: str) -> str:
-    """The end's cells less the start's: whole days, a time of day dropped, or the years they write or are dates of."""
+    """The end's cells less the start's: the time between two dates (_span_formula), or the years they write or are dates of."""
     if isinstance(measure, DaysBetween):
-        return f"INT({end})-INT({start})"
+        return _span_formula(start, end, measure.unit, measure.timed)
     first, last = (f"YEAR({cells})" if isinstance(side, DateOf) else cells for side, cells in ((measure.start, start), (measure.end, end)))
     return f"{last}-{first}"
 
 
 def _days_formula(program: Agg, table: CatalogTable, tables: RequestTables) -> str:
-    """A figure of each kept line's days between two of its dates (language.DaysBetween) as a sheet subtracts two dates,
-    INT of the end less INT of the start (a time of day dropped, as the engine's whole days drop it), or of its years
-    between two columns (language.YearsBetween), of the lines
-    holding a date in both: over whole ranges where the kept lines are one array of tests (_filter_array), else the
-    kept lines written out, one term each, as row arithmetic is."""
+    """A figure of each kept line's days between two of its dates (language.DaysBetween) as a sheet subtracts two dates, or
+    of its years between two columns (language.YearsBetween: _apart_formula), of the lines holding a date in both: over
+    whole ranges where the kept lines are one array of tests (_filter_array), else the kept lines written out, one term
+    each, as row arithmetic is."""
     tests = _filter_array(tables.catalog, program.where)
     if tests is None or not _plain_range(table):
         return _arithmetic_formula(program, table, tables)
     start, end = (_range(table, column.position) for column in measure_columns(program.measure))
     kept = "*".join([f"ISNUMBER({start})", f"ISNUMBER({end})", *([tests] if tests else [])])
     return f"{_SHEET_FUNCTION[program.function]}(FILTER({_apart_formula(program.measure, start, end)},{kept}))"
+
+
+def _span_formula(start: str, end: str, unit: str | None, timed: bool) -> str:
+    """The time from one date to another as a sheet subtracts them: INT of the end less INT of the start, a time of day
+    dropped as the engine's whole days drop it, or the one less the other where the span is timed; a sheet counts
+    days, so in another unit times how many of it a day is, or over how many days it is: (end-start)*24 in hours."""
+    days = f"{end}-{start}" if timed else f"INT({end})-INT({start})"
+    if unit in (None, DAYS):
+        return days
+    seconds = span_seconds(unit)
+    return f"({days})*{number_text(SECONDS_PER_DAY / seconds)}" if seconds < SECONDS_PER_DAY else f"({days})/{number_text(seconds / SECONDS_PER_DAY)}"
+
+
+def _unit_formula(figure: str, measure: InUnit) -> str:
+    """A figure of a column worked out in another unit (units.steps): AVERAGE(minutes)/60 in hours, (AVERAGE(degrees)-32)*5/9
+    from Fahrenheit in Celsius. The average, the highest or the total of the converted cells is the converted figure of the cells."""
+    less, times, over, plus = steps(measure.held, measure.unit)
+    body = f"({figure}-{number_text(less)})" if less else figure
+    return body + (f"*{number_text(times)}" if times != 1 else "") + (f"/{number_text(over)}" if over != 1 else "") + (f"+{number_text(plus)}" if plus else "")
 
 
 def _words_formula(cells: str) -> str:
@@ -2235,12 +2547,17 @@ def _line_term(measure: Measure, table: CatalogTable, i: int) -> str | None:
         if None in cells or table.line_value(measure, i) is None:
             return None
         return f"({_apart_formula(measure, *(_with_tab(table, i, cell) for cell in cells))})"
-    if isinstance(measure, Across):
+    if isinstance(measure, InUnit):
+        term = _line_term(measure.column, table, i)
+        return None if term is None else f"({_unit_formula(term, measure)})"
+    if isinstance(measure, (Across, AverageAcross)):
         terms = [term for term in (_line_term(column, table, i) for column in measure.columns) if term is not None]
-        return "(" + "+".join(terms) + ")" if terms else None
+        return None if not terms else f"({'+'.join(terms)})" if isinstance(measure, Across) else f"AVERAGE({','.join(terms)})"
+    if not table.holds_both(measure, i):
+        return None
     left, right = _line_term(measure.left, table, i), _line_term(measure.right, table, i)
     if measure.op in (PLUS, MINUS) and not measure.both:
-        if left is None and right is None or any(term is None and isinstance(side, RowArithmetic) for side, term in ((measure.left, left), (measure.right, right))):
+        if left is None and right is None or any(term is None and side in needed_sides(measure) for side, term in ((measure.left, left), (measure.right, right))):
             return None
         return f"({left or 0}{measure.op}{right or 0})"
     return None if left is None or right is None else f"({_beside(measure.left, table, left)}{measure.op}{_beside(measure.right, table, right)})"
@@ -2263,22 +2580,34 @@ def _tens(power: int) -> str:
     return "" if not power else f"{'*' if power > 0 else '/'}1{'0' * abs(power)}"
 
 
-def _range_terms(measure: Measure, table: CatalogTable) -> str:
-    """Row arithmetic over whole columns, for a rank's MATCH: the measure's columns as ranges under its operators."""
+def _range_terms(measure: Measure, table: CatalogTable, function: str | None = None) -> str:
+    """Row arithmetic over whole columns, for a rank's MATCH: the measure's columns as ranges under its operators. A line
+    without the figure is left out, but where ``function`` adds the lines up and the ranges say so themselves (_over_ranges)."""
     if isinstance(measure, (Col, DateOf)):
         return _range(table, measure_columns(measure)[0].position)
     if isinstance(measure, Words):
         return _count_formula(_range(table, measure.column.position), table, measure.column.position, measure.characters)
+    if worked_out(measure) and any(table.is_data[i] and table.line_value(measure, i) is None for i in range(len(table.lines))) and not _over_ranges(measure, table, function):
+        figure, held = _worked_ranges(measure, table)
+        return f'IF({held},{figure},"")'
     if isinstance(measure, Size):
         return f"ABS({_range_terms(measure.measure, table)})"
     if isinstance(measure, Across):
         return "(" + "+".join(_range(table, column.position) for column in measure.columns) + ")"
+    if isinstance(measure, AverageAcross):
+        return _worked_ranges(measure, table)[0]
     if isinstance(measure, PercentOf):
         return f"({_beside(measure.measure, table, _range_terms(measure.measure, table))}*{_range(table, measure.rate.position)}{'' if measure.whole == 1 else '/100'})"
     if isinstance(measure, LineAmount):
         return _amount_terms(measure, *(None if column is None else _beside(column, table, _range(table, column.position)) for column in (measure.units, measure.price, measure.share, measure.cost)))
+    if isinstance(measure, InUnit):
+        return f"({_unit_formula(_range(table, measure.column.position), measure)})"
     if isinstance(measure, (DaysBetween, YearsBetween)):
-        return f"({_apart_formula(measure, *(_range(table, column.position) for column in measure_columns(measure)))})"
+        start, end = (_range(table, column.position) for column in measure_columns(measure))
+        apart = _apart_formula(measure, start, end)
+        if _over_ranges(measure, table):
+            return f"({apart})"
+        return f'IF(ISNUMBER({start})*ISNUMBER({end}),{apart},"")'     # a line with no day in either has none
     left, right = _range_terms(measure.left, table), _range_terms(measure.right, table)
     if measure.op in (TIMES, OVER):
         left, right = _beside(measure.left, table, left), _beside(measure.right, table, right)
@@ -2296,8 +2625,8 @@ def _whole_ranking(program: Rank, table: CatalogTable, tables: RequestTables) ->
     conditions keep and that hold a number, sorted by it; or a key's groups and their figures (_group_figures). Where the
     kept lines or the figure have no plain range, the read-as and the cells state it."""
     order = -1 if program.direction == HIGHEST else 1
-    if program.entity == ENTITY_GROUP and program.kept is None and program.also is None and not (program.items or program.bands or program.by_size or program.grain is not None):
-        figures = _group_figures(table, tables.catalog, program.key, program.function, program.measure, program.where)
+    if program.entity == ENTITY_GROUP and program.kept is None and program.also is None and not (program.items or program.by_size or program.grain is not None):
+        figures = _group_figures(table, tables.catalog, program)
         return "=NA()" if figures is None else f"=LET({figures},SORT(FILTER(HSTACK(k,f),n>0),{{2,1}},{{{order},{-1 if program.tie == TIE_DOWN else 1}}}))"
     tests = _filter_array(tables.catalog, program.where)
     measured = program.measure.column if isinstance(program.measure, DateOf) else program.measure
@@ -2311,9 +2640,9 @@ def _whole_ranking(program: Rank, table: CatalogTable, tables: RequestTables) ->
 def _pairs_formula(program: Rank, table: CatalogTable, tables: RequestTables) -> str:
     """A rank of the pairs two keys make (Rank.also): GROUPBY over the two ranges side by side, a line blank in either
     left out, its rows ordered by the figure (the third column), the top ones taken or the one at the place asked.
-    Where the kept lines or the figure have no plain range, the read-as and the cells state it."""
+    Where the kept lines, the figure or a key's groups have no plain range, the read-as and the cells state it."""
     tests = _filter_array(tables.catalog, program.where)
-    if tests is None or not _plain_range(table) or (program.measure is not None and not isinstance(program.measure, Col)):
+    if tests is None or not _plain_range(table) or program.grain is not None or program.second is not None or (program.measure is not None and not isinstance(program.measure, Col)):
         return "=NA()"
     first, second = _range(table, program.key.position), _range(table, program.also.position)
     kept = f'({first}<>"")' + ("" if tables.catalog.names_key(program.key, program.also) else f'*({second}<>"")') + (f"*{tests}" if tests else "")
@@ -2333,6 +2662,8 @@ def _rank_formula(program: Rank, table: CatalogTable, tables: RequestTables) -> 
     if program.ends:       # the top of the ranking, and under it its other end, each as it is alone
         first, last = (_rank_formula(end, table, tables) for end in both_ends(program))
         return "=NA()" if "=NA()" in (first, last) else f"=VSTACK({first[1:]},{last[1:]})"
+    if program.each is not None or program.function in (GROUP_CALC, RATIO) or program.function == COUNT_DISTINCT and (program.also is not None or program.kept is not None):     # a ranking inside each group, each group's figure worked out of two, or the different values of pairs or of groups a figure keeps: stated by its read-as and cells
+        return "=NA()"
     if program.blanks:     # each own column's blank cells counted, the headers of those holding the most
         return _blanks_formula(table)
     if program.every and program.entity != ENTITY_PEER:
@@ -2341,6 +2672,10 @@ def _rank_formula(program: Rank, table: CatalogTable, tables: RequestTables) -> 
         return _pairs_formula(program, table, tables)
     if program.kept is not None:
         return _kept_rank_formula(program, table, tables)
+    if program.nth > 1 and isinstance(program.measure, LineOrder):     # the line at that place of the range, from either end
+        if program.where or program.shown[0].position == SECTION or not _plain_range(table):
+            return "=NA()"
+        return f"=CHOOSEROWS({_range(table, program.shown[0].position)},{program.nth if program.direction != HIGHEST else -program.nth})"
     if program.nth > 1:     # the nth largest or smallest of a column finds its line; any other is stated by its read-as and cells
         if program.values and not program.where:     # of its different numbers, a blank left out (UNIQUE reads one as 0), over a range of data lines alone (a total line inside it is a number too)
             if not _plain_range(table):
@@ -2379,14 +2714,13 @@ def _rank_formula(program: Rank, table: CatalogTable, tables: RequestTables) -> 
         if isinstance(program.measure, Across):
             added = "+".join(_range(table, column.position) for column in program.measure.columns)
             return f"=INDEX({shown},MATCH({way}({added}),{added},0))"
-        if isinstance(program.measure, RowArithmetic) and isinstance(program.measure.left, Col) and isinstance(program.measure.right, Col):
-            a, b = (_range(table, column.position) for column in measure_columns(program.measure)[:2])
-            return f"=INDEX({shown},MATCH({way}({a}{program.measure.op}{b}),{a}{program.measure.op}{b},0))"
-        if isinstance(program.measure, (LineAmount, DaysBetween, YearsBetween)) and (program.where or not _over_ranges(program.measure, table)):
+        if isinstance(program.measure, (LineAmount, YearsBetween)) and (program.where or not _over_ranges(program.measure, table)):
             return "=NA()"
         ranged = _range_terms(program.measure, table)
+        if isinstance(program.measure, RowArithmetic) and ranged.startswith("("):     # its own brackets are the function's
+            ranged = ranged[1:-1]
         return f"=INDEX({shown},MATCH({way}({ranged}),{ranged},0))"
-    if program.entity == ENTITY_GROUP and (program.grain is not None or program.items or program.bands):     # a date key's month or year, a list's items, stated ranges: stated by its read-as and cells
+    if program.entity == ENTITY_GROUP and (program.grain is not None or program.items):     # a date key's month or year, a list's items, groups no column lists: stated by its read-as and cells
         return "=NA()"
     if program.entity == ENTITY_GROUP:
         key = _range(table, program.key.position) if program.key.position != SECTION else "Section"
@@ -2397,15 +2731,15 @@ def _rank_formula(program: Rank, table: CatalogTable, tables: RequestTables) -> 
             inner = f"COUNTIFS({key},UNIQUE({key}){tail})"
         elif isinstance(program.measure, Words):
             return "=NA()"      # words have no range a MAXIFS reads: the read-as and the cells state it
-        elif program.function in (MEDIAN, DEVIATION, COUNT_DISTINCT) or isinstance(program.measure, (RowArithmetic, PercentOf, LineAmount, DaysBetween, YearsBetween)):
+        elif program.function in (MEDIAN, DEVIATION, COUNT_DISTINCT) or not isinstance(program.measure, Col):
             # no MEDIANIFS or STDEVIFS, and no SUMIFS of what a line's own columns come to: each group's figure from
             # GROUPBY, the kept lines its filter. "Which customer ordered the most, in money" was written as the
             # customers' totals of the first of the two columns multiplied (2026-12-25)
             tests = _filter_array(tables.catalog, program.where)
-            whole = _plain_range(table) if isinstance(program.measure, Col) else _over_ranges(program.measure, table, program.function)
+            whole = _plain_range(table) if isinstance(program.measure, (Col, DaysBetween)) or worked_out(program.measure) else _over_ranges(program.measure, table, program.function)
             if tests is None or not whole or program.key.position == SECTION:
                 return "=NA()"
-            groups = f"GROUPBY({key},{_range_terms(program.measure, table)},{_SHEET_DIFFERENT if program.function == COUNT_DISTINCT else _SHEET_FUNCTION[program.function]},0,0" + (f",,{tests})" if tests else ")")
+            groups = f"GROUPBY({key},{_range_terms(program.measure, table, program.function)},{_SHEET_DIFFERENT if program.function == COUNT_DISTINCT else _SHEET_FUNCTION[program.function]},0,0" + (f",,{tests})" if tests else ")")
             figures = "ABS(TAKE(g,,-1))" if program.by_size else "TAKE(g,,-1)"
             if program.figure:     # the top group's own figure
                 return f"=LET(g,{groups},{way}({figures}))"

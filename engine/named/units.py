@@ -59,6 +59,11 @@ def _digest(text: str) -> str:
     return hashlib.blake2b(text.encode("utf-8", "surrogatepass"), digest_size=8).hexdigest()
 
 
+def lists_values(table: CatalogTable, column) -> bool:
+    """Whether a column's values are targets: a text column's are, not a number's or a day's."""
+    return not (column.kind == V_NUMBER or table.is_date_column(column.position) or column.format_kind == F_DATE)
+
+
 def targets_of(table: CatalogTable, config: UnitsConfig) -> list[Target]:
     """Everything a word can link to on one table, in an order read from the words themselves: the table, its columns by position, the values of its text columns, its printed lines' labels, its bands. Over value_cap distinct values, a column keeps those with the lowest digests; rules still reach the rest."""
     out = [Target(table.id, T_TABLE, -1, "")]
@@ -67,7 +72,7 @@ def targets_of(table: CatalogTable, config: UnitsConfig) -> list[Target]:
         out.append(Target(table.id, T_COLUMN, column.position, column.name))
     for column in table.columns:
         position = column.position
-        if column.kind == V_NUMBER or table.is_date_column(position) or column.format_kind == F_DATE:
+        if not lists_values(table, column):
             continue
         values = sorted(index.value_lines[position])
         if len(values) > config.value_cap:
@@ -85,7 +90,9 @@ def bounded_targets(tables: list[CatalogTable], config: UnitsConfig, tokens, bou
     cost less than its share keeps them all and leaves the rest to the others, until every column left costs more than
     an equal share of what remains, and each of those keeps its values in value_cap's digest order while they fit that
     share. So the rule reads no word and no column's name, a column's values under a smaller bound are a prefix of
-    those under a larger, and a workbook under the bound reads every value; rules still reach the rest."""
+    those under a larger, and a workbook under the bound reads every value; a value beyond it that a question writes
+    whole is a target of that question's reading (engine/program/stock.py stated_values), and rules still reach the
+    rest."""
     held = {table.id: targets_of(table, config) for table in tables}
     costs: dict[tuple[str, int], list[tuple[str, str, int]]] = {}
     for table in tables:
@@ -118,4 +125,4 @@ def bounded_targets(tables: list[CatalogTable], config: UnitsConfig, tokens, bou
             for table_id, targets in held.items()}
 
 
-__all__ = ["T_BAND", "T_COLUMN", "T_LINE", "T_TABLE", "T_VALUE", "Target", "UnitsConfig", "VALUE_TOKENS", "bounded_targets", "targets_of"]
+__all__ = ["T_BAND", "T_COLUMN", "T_LINE", "T_TABLE", "T_VALUE", "Target", "UnitsConfig", "VALUE_TOKENS", "bounded_targets", "lists_values", "targets_of"]

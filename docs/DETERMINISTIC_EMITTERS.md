@@ -343,7 +343,9 @@ the query's other figures and in its order, the month of a
 date column (`DatePart('month')`, lowered as `FunctionValue` `MONTH`), a grouping by its year-month
 (`DatePart('year_month')`, lowered as `FunctionValue` `YEAR_MONTH`, the text '2026-08'), a grouping by week, quarter,
 half year or decade, or by the ranges of a figure a question states, whose groups are a stored column of the request's
-database (`engine/program/store.py` `grain_column`, `range_column`), so that both programs group by a plain column, a
+database (`engine/program/store.py` `group_column`), so that both programs group by a plain column, the average of a
+line's own cells in several columns, its blanks left out (`sql_ast.RowAverage`, lowered as `AverageValue`, written
+`AVERAGE(a, b, c)`), arithmetic over the outputs of a grouped or ranked query's own row (each total in thousands), a
 share of the whole for a
 non-distinct column or `COUNT(*)` aggregate (`sql_ast.share_of`, a reduction crossed with the whole's
 reduction and divided), and deterministic ordering/limits over selected outputs, including a top 1 that keeps

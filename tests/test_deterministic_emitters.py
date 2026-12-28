@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import statistics
 import tempfile
 from dataclasses import replace
 from datetime import UTC, date, datetime
@@ -1488,9 +1489,9 @@ def test_a_time_of_day_runs_in_both_programs():
         (Groups(t, at, COUNT, (), None, GT, 1.0, True, grain=GRAIN_HOUR), [(9,)]),
     )
     dated = (
-        (Breakdown(SUM, score, t, (at,), grain=GRAIN_WEEK), [("2023-01-02 to 2023-01-08", 10.0), ("2023-01-09 to 2023-01-15", 31.0)]),
-        (Rank(ENTITY_GROUP, t, HIGHEST, (), score, key=at, function=SUM, grain=GRAIN_WEEK), [("2023-01-09 to 2023-01-15", 31.0)]),
-        (Groups(t, at, SUM, (), score, GT, 20.0, True, grain=GRAIN_WEEK), [("2023-01-09 to 2023-01-15",)]),
+        (Breakdown(SUM, score, t, (at,), grain=GRAIN_WEEK), [("2023-01-02", 10.0), ("2023-01-09", 31.0)]),
+        (Rank(ENTITY_GROUP, t, HIGHEST, (), score, key=at, function=SUM, grain=GRAIN_WEEK), [("2023-01-09", 31.0)]),
+        (Groups(t, at, SUM, (), score, GT, 20.0, True, grain=GRAIN_WEEK), [("2023-01-09",)]),
         (Groups(t, at, SUM, (), score, GT, 20.0, grain=GRAIN_MONTH), [(1.0,)]),
     )
     for program, expected in dated:
@@ -1717,6 +1718,54 @@ def test_the_days_between_two_date_columns_of_a_row_run_in_both_programs():
         assert served == expected, (name, result.rows)
 
 
+def test_the_time_between_two_moments_of_a_row_runs_in_both_programs():
+    # "how many trips took more than an hour" (100,000 for 148) and "what's the average trip in minutes" (2.05 for 13.37;
+    # the natural questions over DataBench's training tables, 2026-12-24): a row's span between two of its date columns
+    # read to the second (DateSpan.timed, plan.SpanValue.timed, operators.SPAN), in seconds, minutes or hours, the SQL
+    # program and the Python program from the same ISO digits. By hand: 30.5 minutes over midnight, 90 minutes, 25 hours
+    # over a leap day, and a row with no end. Contrast: the same columns by their days alone (1, 0 and 1), told in hours.
+    # A median and a standard deviation of the spans run in both too. Negative: a span to a stated date is no timed one.
+    from engine.deterministic.plan import SpanValue, ViewValue
+    from engine.sql_ast import DateSpan
+
+    began, ended = ColumnRef("trips", "began", SQLType.DATE), ColumnRef("trips", "ended", SQLType.DATE)
+    zone = ColumnRef("trips", "zone", SQLType.TEXT)
+    schema = [{"table": "trips", "name": "zone", "affinity": "TEXT", "values": ["n", "s"]},
+              {"table": "trips", "name": "began", "affinity": "TEXT", "is_date": True, "values": ["2024-01-05 23:50:00", "2024-01-05 08:00:00"]},
+              {"table": "trips", "name": "ended", "affinity": "TEXT", "is_date": True, "values": ["2024-01-06 00:20:30", None]}]
+    rows = ["CREATE TABLE conversation.trips (zone TEXT, began TEXT, ended TEXT)",
+            "INSERT INTO conversation.trips VALUES "
+            "('n', '2024-01-05 23:50:00', '2024-01-06 00:20:30'), "
+            "('s', '2024-01-05 08:00:00', '2024-01-05 09:30:00'), "
+            "('s', '2024-02-28 10:00:00', '2024-02-29 11:00:00'), "
+            "('n', '2024-01-07 10:00:00', NULL)"]
+    minutes, hours, seconds = (DateSpan(began, ended, unit, None, timed=True) for unit in ("minute", "hour", "second"))
+    figure = lambda function, span: SelectQuery((SelectItem(Aggregate(function, span), "value"),), "trips")     # noqa: E731
+    counted = lambda op, number, span: SelectQuery((SelectItem(Aggregate("COUNT", Star()), "value"),), "trips", where=Comparison(span, op, Literal(number, SQLType.REAL)))  # noqa: E731
+    by_zone = SelectQuery((SelectItem(zone, "zone"), SelectItem(Aggregate("AVG", minutes), "average")), "trips", group_by=(zone,), order_by=(OrderTerm(zone),))
+    for name, query, expected in (
+            ("average", figure("AVG", minutes), [((30.5 + 90 + 1500) / 3,)]),
+            ("total", figure("SUM", seconds), [(1830 + 5400 + 90000,)]),
+            ("longest", figure("MAX", hours), [(25,)]),
+            ("median", figure("MEDIAN", minutes), [(90,)]),
+            ("spread", figure("STDEV", hours), [(statistics.stdev([30.5 / 60, 1.5, 25]),)]),
+            ("by_zone", by_zone, [("n", 30.5), ("s", 795)]),
+            ("over_an_hour", counted(">", 1.0, hours), [(2,)]),
+            ("under_an_hour", counted("<", 1.0, hours), [(1,)]),
+            ("days_alone", counted(">", 1.0, DateSpan(began, ended, "hour", None)), [(2,)]),      # 24 hours, 0 and 24
+            ("days_told", figure("SUM", DateSpan(began, ended, "hour", None)), [(48,)])):
+        result = _execute_fixture(lower_select_query(name, query, schema, ()), rows, estimated_rows=4)
+        assert result.mode.value == "verify", (name, result.mode)       # both programs ran and agreed
+        served = [tuple(row.values()) for row in result.rows]
+        assert len(served) == len(expected) and all((a == b) if isinstance(b, str) else abs(float(a) - b) < 1e-9 for got, want in zip(served, expected) for a, b in zip(got, want)), (name, served)
+    for bad in (lambda: SpanValue(ViewValue("began"), ViewValue("ended"), "day", "2024-02-01", timed=True), lambda: SpanValue(ViewValue("began"), ViewValue("ended"), "minute", "2024-02-01")):
+        try:
+            bad()
+        except ValueError:
+            continue
+        raise AssertionError("a span to a stated date read to the second, or in a part of a day, was planned")
+
+
 def test_a_total_by_month_groups_by_the_year_month_in_both_programs():
     # "total amount by month" was one ungrouped total (2026-10-02). The year-month of each date is the group key,
     # read from its ISO text by the SQL program and from the date by the Python program, and August 2025 and
@@ -1901,10 +1950,11 @@ def test_a_count_of_a_date_columns_different_years_runs_in_both_programs():
     # each year): COUNT(DISTINCT year of the date), which the lowering refused ("only a scalar COUNT(DISTINCT column)").
     # The period is a column of its own first (a calculated stage), then its different values are counted, in both
     # programs; a missing date is in no year. Contrast: the different year-months, and the column's own different
-    # values as before, with no calculated stage. Each city's own are counted beside it ("who worked on every different
-    # day" counts each name's days: a made-up register, 2026-12-25), another figure of the city's too, and rank them ("distinct
-    # clients per rep", "which region has the most different clients": made-up orders, 2026-12-26). Negative: a distinct count of any
-    # other expression, one that keeps groups by a bound on it and a distinct total stay refused.
+    # values as before, with no calculated stage. Each city's own are counted ("who worked on every different day" counts
+    # each name's days: a made-up register, 2026-12-25), another figure of the city's too, and rank them ("distinct
+    # clients per rep", "which region has the most different clients": made-up orders, 2026-12-26); and so does one beside
+    # another figure of all the lines ("how many different days were there, and what did they bring in"). Negative: a
+    # distinct count of any other expression, one that keeps groups by a bound on it and a distinct total stay refused.
     from engine.deterministic.lower import UnsupportedDeterministicPlan
     from engine.sql_ast import DatePart
 
@@ -1932,7 +1982,8 @@ def test_a_count_of_a_date_columns_different_years_runs_in_both_programs():
             ("days", counted(day), [(5,)], False),                                                               # the column's own values, as before
             ("city_days", of_each_city(day), [("Lyon", 3), ("Nice", 1), ("Paris", 2)], False),
             ("city_years", of_each_city(DatePart("year", day)), [("Lyon", 2), ("Nice", 1), ("Paris", 2)], True),
-            ("city_days_and_total", of_each_city(day, SelectItem(Aggregate("SUM", amount), "total")), [("Lyon", 3, 28), ("Nice", 1, 6), ("Paris", 2, 15)], False),
+            ("city_days_total", of_each_city(day, SelectItem(Aggregate("SUM", amount), "total")), [("Lyon", 3, 28), ("Nice", 1, 6), ("Paris", 2, 15)], False),
+            ("days_and_total", SelectQuery((SelectItem(Aggregate("COUNT", day, distinct=True), "value"), SelectItem(Aggregate("SUM", amount), "total")), "orders"), [(5, 49)], False),
             ("most_days", of_each_city(day, order_by=(OrderTerm(Aggregate("COUNT", day, distinct=True), "DESC"),), limit=1), [("Lyon", 3)], False)):
         plan = lower_select_query(name, query, schema, ())
         assert any(isinstance(view, CalculatedView) for view in plan.views) == calculated, (name, [view.name for view in plan.views])
@@ -2003,6 +2054,84 @@ def test_the_pairs_two_keys_make_are_counted_and_ranked_in_both_programs():
     except UnsupportedDeterministicPlan:
         return
     raise AssertionError("a derived table of plain lines was lowered")
+
+
+def test_a_limit_inside_each_group_runs_in_both_programs():
+    # "the latest order of each customer", "the two largest orders of each customer", "the best-selling product of every
+    # region" (2026-12-25): a limit, its ties and its offset held inside each group the leading ORDER BY terms make
+    # (SelectQuery.within, SortedView.within), as a window function partitioned by them. Contrast: the same query with
+    # no groups keeps the first over all the rows. Negative: groups no selected term makes, or no limit, are refused.
+    from dataclasses import replace
+
+    from engine.sql_ast import ASTValidationError, render_query, validate_query
+
+    order, customer, region, product = (ColumnRef("orders", name, SQLType.TEXT) for name in ("order_id", "customer", "region", "product"))
+    day, amount = ColumnRef("orders", "day", SQLType.DATE), ColumnRef("orders", "amount", SQLType.REAL)
+    schema = [{"table": "orders", "name": name, "affinity": kind} for name, kind in
+              (("order_id", "TEXT"), ("customer", "TEXT"), ("region", "TEXT"), ("product", "TEXT"), ("day", "DATE"), ("amount", "REAL"))]
+    statements = ["CREATE TABLE conversation.orders (order_id TEXT, customer TEXT, region TEXT, product TEXT, day TEXT, amount REAL)",
+                  "INSERT INTO conversation.orders VALUES ('o1', 'bo', 'north', 'tea', '2026-03-01', 10), ('o2', 'ann', 'north', 'milk', '2026-01-05', 40), "
+                  "('o3', 'ann', 'south', 'tea', '2026-04-09', 25), ('o4', 'bo', 'north', 'tea', '2026-03-01', 70), ('o5', 'cy', 'south', 'milk', '2026-02-02', 5), "
+                  "('o6', 'ann', 'north', 'tea', '2026-02-02', 40), ('o7', NULL, 'south', 'tea', '2026-05-05', 900), ('o8', 'bo', 'south', 'milk', '2025-12-31', 15)"]
+    held = Comparison(customer, "IS NOT", Literal(None))
+    figure = Aggregate("SUM", amount)
+    lines = lambda *ranked, select=(customer, order, amount), **rest: SelectQuery(     # noqa: E731
+        tuple(SelectItem(item, item.name) for item in select), "orders", where=held, order_by=(OrderTerm(customer), *ranked), within=1, **rest)
+    latest = lines(OrderTerm(day, "DESC"), select=(customer, order, day), limit=1, with_ties=True)
+    largest = lines(OrderTerm(amount, "DESC"), OrderTerm(order), limit=2)
+    second = lines(OrderTerm(amount, "DESC"), OrderTerm(order), limit=1, offset=1)
+    different = lines(OrderTerm(amount, "DESC"), select=(customer, amount), limit=1, offset=1, distinct=True)
+    sold = SelectQuery((SelectItem(region, "region"), SelectItem(product, "product"), SelectItem(figure, "total")), "orders", group_by=(region, product),
+                       order_by=(OrderTerm(region), OrderTerm(figure, "DESC")), limit=1, with_ties=True, within=1)
+    for name, query, expected in (
+            ("latest", latest, [("ann", "o3", "2026-04-09"), ("bo", "o1", "2026-03-01"), ("bo", "o4", "2026-03-01"), ("cy", "o5", "2026-02-02")]),     # bo's two orders of the day both kept
+            ("two_largest", largest, [("ann", "o2", 40), ("ann", "o6", 40), ("bo", "o4", 70), ("bo", "o8", 15), ("cy", "o5", 5)]),                      # cy has one
+            ("second", second, [("ann", "o6", 40), ("bo", "o8", 15)]),
+            ("second_different", different, [("ann", 25), ("bo", 15)]),                                                                              # ann's two of 40 are one figure
+            ("best_product", sold, [("north", "tea", 120), ("south", "tea", 925)]),
+            ("over_all", replace(largest, order_by=largest.order_by[1:], within=0), [("bo", "o4", 70), ("ann", "o2", 40)])):
+        validate_query(query)
+        plan = lower_select_query(name, query, schema, ())
+        result = _execute_fixture(plan, statements, estimated_rows=8)
+        assert result.mode.value == "verify", (name, result.mode)       # both programs ran and agreed
+        assert [tuple(row.values()) for row in result.rows] == expected, (name, result.rows)
+        assert plan.views[-1].within == query.within
+        assert _typed_rows(query, statements) == expected, (name, _typed_rows(query, statements))
+    unselected = replace(largest, select=largest.select[1:])
+    for bad in (replace(largest, limit=None), replace(largest, within=3), replace(largest, within=-1), unselected, replace(largest, distinct=True, order_by=largest.order_by[:2])):
+        try:
+            render_query(bad)
+        except ASTValidationError:
+            continue
+        raise AssertionError(f"a limit inside groups must refuse what makes none: {bad}")
+    sort = lower_select_query("two_largest", largest, schema, ()).views[-1]
+    for changed in ({"within": 4}, {"within": 1, "limit": None}, {"within": 1, "ties_on": 1}):
+        try:
+            replace(sort, **changed)
+        except ValueError:
+            continue
+        raise AssertionError(f"a sort must refuse groups with nothing to rank inside them: {changed}")
+
+
+def _typed_rows(query, statements) -> list[tuple]:
+    """The rows of a query rendered from its typed tree, in both dialects, which must agree."""
+    from engine.sql_ast import render_query
+
+    engine = _sqlite_engine()
+    try:
+        with engine.connect() as connection:
+            connection.exec_driver_sql("ATTACH DATABASE ':memory:' AS conversation")
+            for statement in statements:
+                connection.exec_driver_sql(statement)
+            plain, exact = ([tuple(row) for row in connection.exec_driver_sql(render_query(query, dialect=dialect))] for dialect in ("standard", "sqlite_decimal"))
+    finally:
+        engine.dispose()
+    assert [tuple(map(str, row)) for row in plain] == [tuple(str(float(cell)) if name in ("amount", "total") else str(cell) for cell, name in zip(row, _names(query))) for row in exact], (plain, exact)
+    return plain
+
+
+def _names(query) -> list[str]:
+    return [item.alias for item in query.select]
 
 
 def test_a_bound_that_is_a_multiple_or_standard_deviations_of_a_figure_runs_in_both_programs():
@@ -2526,6 +2655,52 @@ def test_the_days_between_two_days_a_calculation_reads_run_in_both_programs():
             raise AssertionError("a calculation's span of one scalar day lowered")
 
 
+def test_the_time_between_two_moments_a_calculation_reads_runs_in_both_programs_in_any_unit():
+    # "how many hours between the first call and the last" (2026-12-25: the third list offered days alone, or minutes
+    # added up): moment less moment, to the second, over a unit's seconds, each moment a scalar subquery and a branch of
+    # the one plan; a span told by the day drops the times first; its size and its rounding are worked out over it.
+    # Contrast: the same two ends the other way round, below zero and its size above. Negative: a span to the second
+    # that runs until a stated day, and one between a line's column and a scalar moment, are refused.
+    from engine.deterministic import lower_calculation
+    from engine.sql_ast import Abs, ASTValidationError, DateSpan, Rounded, ScalarSubquery, and_predicates, validate_query
+
+    called, caller = ColumnRef("calls", "called", SQLType.DATE), ColumnRef("calls", "caller", SQLType.TEXT)
+    schema = [{"table": "calls", "name": "caller", "affinity": "TEXT", "values": ["Ann", "Bob"]},
+              {"table": "calls", "name": "called", "affinity": "TEXT", "is_date": True, "values": ["2024-02-28 22:30:00", "2024-03-01 08:15:30"]}]
+    statements = ["CREATE TABLE conversation.calls (caller TEXT, called DATE)",
+                  "INSERT INTO conversation.calls VALUES ('Ann', '2024-02-28 22:30:00'), ('Bob', '2024-03-01 08:15:30'), ('Ann', '2024-02-29 00:00:00'), ('Bob', NULL)",
+                  "CREATE TABLE conversation.one (one INTEGER)", "INSERT INTO conversation.one VALUES (1)"]
+
+    def end(function, *kept):
+        return ScalarSubquery(SelectQuery((SelectItem(Aggregate(function, called), "value"),), "calls", where=and_predicates((Comparison(called, "IS NOT", Literal(None)), *kept))))
+
+    def span(start, finish, unit, timed=True, until=None):
+        return DateSpan(start, finish, unit, until, timed=timed)
+
+    ann, cy = Comparison(caller, "=", Literal("Ann")), Comparison(caller, "=", Literal("Cy"))
+    first, last = end("MIN"), end("MAX")
+    seconds = Decimal(33 * 3600 + 45 * 60 + 30)      # from 22:30:00 on 28 February to 08:15:30 on 1 March, a leap day between
+    for name, expression, expected in (
+            ("seconds", span(first, last, "second"), seconds), ("minutes", span(first, last, "minute"), seconds / 60), ("hours", span(first, last, "hour"), seconds / 3600),
+            ("days", span(first, last, "day"), seconds / 86400), ("weeks", span(first, last, "week"), seconds / 604800),
+            ("hours_by_the_day", span(first, last, "hour", timed=False), Decimal(48)), ("weeks_by_the_day", span(first, last, "week", timed=False), Decimal(2) / 7),
+            ("back", span(last, first, "hour"), -seconds / 3600), ("size", Abs(span(last, first, "hour")), seconds / 3600), ("rounded", Rounded(span(first, last, "hour"), 1), Decimal("33.8")),
+            ("kept", span(end("MIN", ann), end("MAX", ann), "hour"), Decimal("1.5")), ("none", span(end("MIN", cy), end("MAX", cy), "hour"), None)):
+        query = SelectQuery((SelectItem(expression, "value"),), "one")
+        validate_query(query)
+        result = _execute_fixture(lower_calculation(name, query, schema, ()), statements, estimated_rows=4)
+        assert result.mode.value == "verify", (name, result.mode)       # both programs ran and agreed
+        figure = next(iter(result.rows[0].values()))
+        assert (figure is None) if expected is None else abs(Decimal(str(figure)) - expected) < Decimal("1e-9"), (name, figure, expected)
+    for bad in (span(first, last, "hour", until="2024-03-05"), span(called, last, "hour"), span(first, None, "hour"), span(first, last, "score")):
+        try:
+            validate_query(SelectQuery((SelectItem(bad, "value"),), "one"))
+        except ASTValidationError:
+            pass
+        else:
+            raise AssertionError(f"a span between no two scalar moments validated: {bad}")
+
+
 def test_a_share_of_the_whole_runs_in_both_programs():
     # "what share of the total amount comes from Paris?" (2026-10-02): the kept rows' total, crossed with
     # the total of every row and divided, in both programs. The fractions are exact in binary, as SQLite's
@@ -2561,6 +2736,190 @@ def test_a_share_of_the_whole_runs_in_both_programs():
 
     assert share_output(paris)
     assert not share_output(filtered) and not share_output(by_city)
+
+
+def test_the_different_values_each_group_holds_run_in_both_programs():
+    # "How many different customers ordered in each region": a grouped COUNT(DISTINCT column), which the lowering refused
+    # until 2026-12-25 ("only a scalar COUNT(DISTINCT column) is supported"), so the question was answered with the one
+    # count of all customers. Beside another figure, ranked with ties, and as what groups are kept by.
+    import sqlite3
+    from contextlib import closing
+
+    from engine.deterministic.lower import UnsupportedDeterministicPlan
+    from engine.sql_ast import SubquerySource, render_query, validate_query
+
+    region = ColumnRef("orders", "region", SQLType.TEXT)
+    customer = ColumnRef("orders", "customer", SQLType.TEXT)
+    line = ColumnRef("orders", "line", SQLType.INTEGER)
+    rows = [("North", "ann"), ("South", "bo"), ("North", "cy"), ("North", "ann"), ("East", None), ("South", "bo"), ("West", "di"), ("West", "ann")]
+    schema = [{"table": "orders", "name": "line", "affinity": "INTEGER", "values": list(range(len(rows)))},
+              {"table": "orders", "name": "region", "affinity": "TEXT", "values": [row[0] for row in rows]},
+              {"table": "orders", "name": "customer", "affinity": "TEXT", "values": [row[1] for row in rows]}]
+    said = ", ".join(f"({at}, '{row[0]}', {'NULL' if row[1] is None else repr(row[1])})" for at, row in enumerate(rows))
+    statements = ["CREATE TABLE conversation.orders (line INTEGER PRIMARY KEY, region TEXT, customer TEXT)", f"INSERT INTO conversation.orders VALUES {said}"]
+    different = Aggregate("COUNT", customer, distinct=True)
+    first = OrderTerm(Aggregate("MIN", line))
+
+    def by_region(*figures, order=(first,), **more):
+        return SelectQuery((SelectItem(region, "region"), *(SelectItem(figure, f"value_{at}") for at, figure in enumerate(figures))), "orders", group_by=(region,), order_by=order, **more)
+
+    groups = SubquerySource(SelectQuery((SelectItem(region, "key"), SelectItem(different, "figure")), "orders", group_by=(region,)), "groups")
+    kept = SelectQuery((SelectItem(Aggregate("COUNT", ColumnRef("groups", "key", SQLType.TEXT), distinct=True), "value"),), groups, where=Comparison(ColumnRef("groups", "figure", SQLType.REAL), ">", Literal(1.0)))
+    for name, query, expected in (
+            ("each", by_region(different), [("North", 2), ("South", 1), ("East", 0), ("West", 2)]),       # a group whose lines hold none has 0 of them
+            ("beside", by_region(different, Aggregate("COUNT", Star())), [("North", 2, 3), ("South", 1, 2), ("East", 0, 1), ("West", 2, 2)]),
+            ("most", by_region(different, order=(OrderTerm(different, "DESC"),), limit=1, with_ties=True), [("North", 2), ("West", 2)]),
+            ("fewest", by_region(different, order=(OrderTerm(different), OrderTerm(region)), limit=1), [("East", 0)]),
+            ("kept", kept, [(2,)])):
+        validate_query(query)
+        plan = lower_select_query(name, query, schema, ())
+        result = _execute_fixture(plan, statements, estimated_rows=len(rows))
+        assert result.mode.value == "verify", (name, result.mode)       # both programs ran and agreed
+        got = [tuple(row[item.alias] for item in query.select) for row in result.rows]
+        with closing(sqlite3.connect(":memory:")) as connection:
+            for statement in statements:
+                connection.execute(statement.replace("conversation.", ""))
+            typed = connection.execute(render_query(query)).fetchall()
+        for shown in (got, typed):
+            assert [tuple(cell if isinstance(cell, str) else float(cell) for cell in row) for row in shown] == [tuple(cell if isinstance(cell, str) else float(cell) for cell in row) for row in expected], (name, shown)
+    # still refused: a kept group's different values beside a HAVING of them, which no program asks
+    try:
+        lower_select_query("having", by_region(different, having=Comparison(different, ">", Literal(1))), schema, ())
+    except UnsupportedDeterministicPlan:
+        pass
+    else:
+        raise AssertionError("a HAVING over different values lowered")
+
+
+def test_a_rows_average_leaves_its_blank_cells_out():
+    """"Who averaged more than 9.0" of five judges, one of whom gave no mark to one skater: the average of a row's cells is
+    over those that are filled (sql_ast.RowAverage), and a row of none has none, neither 0 nor a place in a ranking. Until
+    2026-12-28 the typed query had only their sum. By hand: 9, 9.5 and 9.1 average 9.2; 8.5 and 9.5, the middle one blank,
+    9; 9.25 alone itself; one third of 10 is 3.33333333333333333333 at the twenty places both programs divide to. Shown,
+    kept by, averaged over the rows, a side of a difference and its size: the two programs agree, and the typed query as
+    SQLite runs it gives the same. Negative: one column, one column twice, a text, two tables or an expression are none."""
+    import sqlite3
+    from contextlib import closing
+
+    from engine.sql_ast import Abs, ASTValidationError, BooleanExpr, RowAverage, render_query, validate_query
+
+    names = ("one", "two", "three")
+    cells = {"Ana": (9, 9.5, 9.1), "Bea": (8.5, None, 9.5), "Cay": (None, None, None), "Dot": (None, 9.25, None), "Eva": (10, 0, 0)}
+    schema = [{"table": "marks", "name": "line", "affinity": "INTEGER", "values": list(range(len(cells)))}, {"table": "marks", "name": "skater", "affinity": "TEXT", "values": list(cells)},
+              *({"table": "marks", "name": name, "affinity": "REAL", "values": [held[at] for held in cells.values()]} for at, name in enumerate(names)), {"table": "marks", "name": "aim", "affinity": "REAL", "values": [9] * 5}]
+    said = ", ".join(f"({at}, '{name}', {', '.join('NULL' if cell is None else str(cell) for cell in held)}, 9)" for at, (name, held) in enumerate(cells.items()))
+    statements = ["CREATE TABLE conversation.marks (line INTEGER PRIMARY KEY, skater TEXT, one NUMERIC, two NUMERIC, three NUMERIC, aim NUMERIC)", f"INSERT INTO conversation.marks VALUES {said}"]
+    skater, line, aim = ColumnRef("marks", "skater", SQLType.TEXT), ColumnRef("marks", "line", SQLType.INTEGER), ColumnRef("marks", "aim", SQLType.REAL)
+    marks = tuple(ColumnRef("marks", name, SQLType.REAL) for name in names)
+    own, zero = RowAverage(marks), Literal(0)
+    held, first = Comparison(own, "IS NOT", Literal(None)), (OrderTerm(line),)
+    a_third = "3.33333333333333333333"
+
+    def listed(value, *where, order=first, **more):
+        return SelectQuery((SelectItem(skater, "skater"), SelectItem(value, "value")), "marks", where=BooleanExpr("AND", (held, *where)) if where else held, order_by=order, **more)
+
+    for name, query, expected in (
+            ("each", listed(own), [("Ana", "9.2"), ("Bea", "9"), ("Dot", "9.25"), ("Eva", a_third)]),
+            ("above", listed(own, Comparison(own, ">", Literal(9))), [("Ana", "9.2"), ("Dot", "9.25")]),
+            ("apart", listed(BinaryExpr(own, "-", aim), Comparison(BinaryExpr(own, "-", aim), ">=", zero)), [("Ana", "0.2"), ("Bea", "0"), ("Dot", "0.25")]),
+            ("size", listed(Abs(BinaryExpr(own, "-", aim)), Comparison(skater, "=", Literal("Eva", SQLType.TEXT))), [("Eva", "5.66666666666666666667")]),
+            ("best", listed(own, order=(OrderTerm(own, "DESC"),), limit=1, with_ties=True), [("Dot", "9.25")])):
+        validate_query(query)
+        result = _execute_fixture(lower_select_query(name, query, schema, ()), statements, estimated_rows=len(cells))
+        assert result.mode.value == "verify" and [(row["skater"], str(row["value"])) for row in result.rows] == expected, (name, result.mode, result.rows)
+        with closing(sqlite3.connect(":memory:")) as connection:
+            for statement in statements:
+                connection.execute(statement.replace("conversation.", ""))
+            plain = connection.execute(render_query(query)).fetchall()
+        assert [key for key, _value in plain] == [key for key, _value in expected] and all(abs(value - float(by_hand)) < 1e-9 for (_key, value), (_same, by_hand) in zip(plain, expected)), (name, plain)
+    highest = SelectQuery((SelectItem(Aggregate("AVG", own), "value"),), "marks", where=held)
+    result = _execute_fixture(lower_select_query("all", highest, schema, ()), statements, estimated_rows=len(cells))
+    assert abs(float(result.rows[0]["value"]) - (9.2 + 9 + 9.25 + 10 / 3) / 4) < 1e-9, result.rows
+    text, other = ColumnRef("marks", "skater", SQLType.TEXT), ColumnRef("others", "one", SQLType.REAL)
+    for bad in (marks[:1], (marks[0], marks[0]), (marks[0], text), (marks[0], other), (marks[0], BinaryExpr(marks[1], "+", marks[2]))):
+        try:
+            validate_query(SelectQuery((SelectItem(RowAverage(bad)),), "marks"))
+        except ASTValidationError:
+            continue
+        raise AssertionError(f"no average of a row: {bad}")
+
+
+def test_a_figure_worked_out_for_each_group_runs_in_both_programs():
+    # "What percentage of orders were returned in each region": each region's returned orders over all of its orders,
+    # where one grouped statement gives both counts, the first with rows of its own (sql_ast Aggregate.where). Until
+    # 2026-12-25 no plan had a figure with rows of its own, nor a calculation of a group's own figures, and the
+    # question was answered with each region's count, or with one share of all the orders.
+    import sqlite3
+    from contextlib import closing
+
+    from engine.deterministic.lower import UnsupportedDeterministicPlan
+    from engine.sql_ast import ASTValidationError, BlankAsZero, ScalarSubquery, render_query, validate_query
+
+    region = ColumnRef("orders", "region", SQLType.TEXT)
+    status = ColumnRef("orders", "status", SQLType.TEXT)
+    amount = ColumnRef("orders", "amount", SQLType.REAL)
+    line = ColumnRef("orders", "line", SQLType.INTEGER)
+    rows = [("North", "returned", 10), ("South", "kept", 40), ("North", "kept", 30), ("East", "kept", 20), ("South", "returned", 10), ("West", "lost", None), ("East", "kept", 20)]
+    schema = [{"table": "orders", "name": "line", "affinity": "INTEGER", "values": list(range(len(rows)))},
+              {"table": "orders", "name": "region", "affinity": "TEXT", "values": [row[0] for row in rows]},
+              {"table": "orders", "name": "status", "affinity": "TEXT", "values": [row[1] for row in rows]},
+              {"table": "orders", "name": "amount", "affinity": "REAL", "values": [row[2] for row in rows]}]
+    said = ", ".join(f"({at}, '{row[0]}', '{row[1]}', {'NULL' if row[2] is None else row[2]})" for at, row in enumerate(rows))
+    statements = ["CREATE TABLE conversation.orders (line INTEGER PRIMARY KEY, region TEXT, status TEXT, amount NUMERIC)", f"INSERT INTO conversation.orders VALUES {said}"]
+    returned = Comparison(status, "=", Literal("returned", SQLType.TEXT))
+    count, total = Aggregate("COUNT", Star()), Aggregate("SUM", amount)
+    first = OrderTerm(Aggregate("MIN", line))
+
+    def by_region(value, *order, having=False, **more):
+        return SelectQuery((SelectItem(region, "region"), SelectItem(value, "value")), "orders", group_by=(region,), order_by=order or (first,),
+                           having=Comparison(value, "IS NOT", Literal(None)) if having else None, **more)
+
+    rate = BinaryExpr(replace(count, where=returned), "/", count)
+    lost = BinaryExpr(BlankAsZero(replace(total, where=returned)), "-", BlankAsZero(replace(total, where=Comparison(status, "=", Literal("kept", SQLType.TEXT)))))
+    share = BinaryExpr(total, "/", ScalarSubquery(SelectQuery((SelectItem(total, "value"),), "orders")))
+    average = Aggregate("AVG", amount, where=returned)
+    spread = BinaryExpr(Aggregate("MAX", amount), "-", Aggregate("MIN", amount))
+    for name, query, expected in (
+            ("rate", by_region(rate), [("North", 0.5), ("South", 0.5), ("East", 0), ("West", 0)]),       # none returned is a rate of 0, no group lost
+            ("less", by_region(lost), [("North", -20), ("South", -30), ("East", -40), ("West", 0)]),      # a total of no order is 0
+            ("share", by_region(share, having=True), [("North", 40 / 130), ("South", 50 / 130), ("East", 40 / 130)]),     # no amount, no share
+            ("spread", by_region(spread, having=True), [("North", 20), ("South", 30), ("East", 0)]),
+            ("returned", by_region(BinaryExpr(average, "-", Aggregate("AVG", amount)), having=True), [("North", -10), ("South", -15)]),
+            ("highest", by_region(rate, OrderTerm(rate, "DESC"), limit=1, with_ties=True), [("North", 0.5), ("South", 0.5)]),      # tied groups both answer
+            ("lowest", by_region(spread, OrderTerm(spread, "ASC"), having=True, limit=1, with_ties=True), [("East", 0)]),          # a group with no figure is no lowest
+            ("second", by_region(share, OrderTerm(share, "DESC"), OrderTerm(region), having=True, limit=1, offset=1), [("East", 40 / 130)])):
+        validate_query(query)
+        plan = lower_select_query(name, query, schema, ())
+        result = _execute_fixture(plan, statements, estimated_rows=len(rows))
+        assert result.mode.value == "verify", (name, result.mode)       # both programs ran and agreed
+        held = [(row["region"], float(row["value"])) for row in result.rows]
+        assert [key for key, _ in held] == [key for key, _ in expected] and all(abs(a - b) < 1e-9 for (_, a), (_, b) in zip(held, expected)), (name, held)
+        # the typed query itself, as SQLite runs it, gives the same rows
+        with closing(sqlite3.connect(":memory:")) as connection:
+            for statement in statements:
+                connection.execute(statement.replace("conversation.", ""))
+            plain = [(key, float(value)) for key, value in connection.execute(render_query(query))]
+        assert [key for key, _ in plain] == [key for key, _ in expected] and all(abs(a - b) < 1e-9 for (_, a), (_, b) in zip(plain, expected)), (name, plain)
+    # each figure is reduced once, however often the calculation reads it: the change as a share of where it started
+    change = BinaryExpr(BinaryExpr(total, "-", replace(total, where=returned)), "/", replace(total, where=returned))
+    plan = lower_select_query("change", by_region(change, having=True), schema, ())
+    assert [len(view.aggregates) for view in plan.views if isinstance(view, ReducedView)] == [3], plan.views       # the two totals and the first line
+    # a figure's own rows are kept by their cells: no aggregate and no query of its own stands in them
+    whole = ScalarSubquery(SelectQuery((SelectItem(Aggregate("AVG", amount), "value"),), "orders"))
+    for bad in (Comparison(count, ">", Literal(1)), Comparison(amount, ">", whole)):
+        try:
+            validate_query(by_region(replace(count, where=bad)))
+        except ASTValidationError:
+            pass
+        else:
+            raise AssertionError("a figure's own rows were kept by another figure")
+    # groups are kept by a figure worked out of their own, and by no other
+    try:
+        lower_select_query("kept", replace(by_region(total), having=Comparison(total, ">", Literal(10))), schema, ())
+    except UnsupportedDeterministicPlan:
+        pass
+    else:
+        raise AssertionError("a HAVING over a plain total lowered")
 
 
 def test_lowering_does_not_treat_a_repeated_foreign_id_as_row_identity():
@@ -2675,6 +3034,31 @@ def _execute_fixture(plan, statements, mode="verify", estimated_rows=3):
             return result
     finally:
         engine.dispose()
+
+
+def test_an_entry_that_stacks_sheets_alike_is_a_stage_of_both_programs():
+    """The lines of several sheets of one layout stand in one table, and the plan's entry over it says so
+    (CombinedView.stacked): it is a stage of its own in the SQL and in the Python, which agree on its lines, where an
+    entry over one plain table is read inside the next stage (rule 4 of docs/SHEETS_AS_REASONING.md: a sheet repeating
+    the upload). Two branches that read it share it, as they share a join. "The total of Amount on Aston and Bexley
+    together" showed a total said to be made from Aston alone (2026-12-25)."""
+    from engine.deterministic.lower import shared_entries
+
+    items = TableSpec("items", "Item", "items", "conversation",
+                      (ColumnSpec("id", "id", SQLType.INTEGER, primary_key=True, nullable=False), ColumnSpec("tab", "tab", SQLType.TEXT), ColumnSpec("amount", "amount", SQLType.INTEGER)))
+    statements = ["CREATE TABLE conversation.items (id INTEGER, tab TEXT, amount INTEGER)",
+                  "INSERT INTO conversation.items VALUES (1,'Aston',10), (2,'Aston',40), (3,'Aston',30), (4,'Bexley',25), (5,'Bexley',5), (6,'Bexley',15)"]
+    total = lambda source, name="amount_total": ReducedView(name, source, (AggregateValue("total", "SUM", ColumnValue("items", "amount")),))     # noqa: E731
+    for stacked, views in ((True, ["amount_combined", "amount_total"]), (False, ["amount_total"])):
+        result = _execute_fixture(AnalysisPlan("amount", (items,), (CombinedView("amount_combined", ("items",), stacked=stacked), total("amount_combined"))), statements, estimated_rows=6)
+        assert result.rows == ({"total": 125},) and result.emission.sql.manifest["views"] == views, (stacked, result.emission.sql.manifest["views"])
+        assert [len(rows) for rows in result.view_rows] == ([6, 1] if stacked else [1]), result.view_rows
+    kept = lambda name, source, tab: FilteredView(name, source, PredicateValue(ColumnValue("items", "tab"), "=", LiteralValue(tab)))     # noqa: E731
+    branches = lambda stacked: [CombinedView("aston_combined", ("items",), stacked=stacked), kept("aston_filtered", "aston_combined", "Aston"), total("aston_filtered", "aston_total"),     # noqa: E731
+                                CombinedView("bexley_combined", ("items",), stacked=stacked), kept("bexley_filtered", "bexley_combined", "Bexley"), total("bexley_filtered", "bexley_total")]
+    shared = shared_entries(branches(True))
+    assert [view.name for view in shared] == ["aston_combined", "aston_filtered", "aston_total", "bexley_filtered", "bexley_total"] and shared[3].source == "aston_combined", shared
+    assert [view.name for view in shared_entries(branches(False))] == [view.name for view in branches(False)], "an entry over one plain table is no sheet to share"
 
 
 def test_full_results_are_independent_of_trace_preview_limit():

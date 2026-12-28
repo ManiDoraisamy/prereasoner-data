@@ -10,7 +10,8 @@ very rows and folds (the fit records it: "promoted features refitted"), or, for 
 replaced formula's own out-of-fold scores (its provenance), or, where none is promoted, the served marks of the
 references it was fitted on. References replayed under a promoted formula hold its marks, which it was fitted on: held to
 them, a refit is held to an in-sample score no out-of-fold score meets; and a formula's own scores are of the answers it
-was fitted on, which a change that adds answers leaves behind.
+was fitted on, which a change that adds answers leaves behind. The candidate's cuts hold the share of answers each mark is
+given under the formula it replaces (strictness): how many answers are warned of is the owner's to move, never a refit's.
 
 Rollback: git checkout the previous engine/data/mark.json and weights_manifest.json together.
 
@@ -40,6 +41,13 @@ def bar(candidate: dict, promoted: dict | None = None) -> dict | None:
     return held.get("bar") or held.get("served")
 
 
+def strictness(formula: dict) -> dict[str, float]:
+    """The share of the answers ``formula`` was fitted on that its cuts give each mark, out of its folds (its provenance's
+    marks_held)."""
+    held = (formula.get("provenance") or {}).get("marks_held") or {}
+    return {level: count / sum(held.values()) for level, count in held.items()}
+
+
 def gate(candidate: dict, promoted: dict | None = None) -> list[str]:
     """What keeps ``candidate`` from replacing ``promoted``, the formula in place (None: no formula is promoted)."""
     problems = []
@@ -64,6 +72,11 @@ def gate(candidate: dict, promoted: dict | None = None) -> list[str]:
         for name in ("unwarned_wrong", "right_retried", "right_warned"):
             if formula[name] > before[name]:
                 problems.append(f"out of fold the formula's {name} is {formula[name]}, {against} {before[name]}")
+    if promoted is not None:
+        now, was = strictness(candidate), strictness(promoted)
+        # a share of the answers fitted on, each a whole count: two fits at one strictness differ by the rounding alone
+        problems += [f"the candidate holds {now.get(level, 0.0):.1%} of its answers {level.replace('_', ' ')}, the formula in place {share:.1%}: "
+                     "a refit moves which answers carry a mark, not how many" for level, share in was.items() if abs(now.get(level, 0.0) - share) > 0.002]
     return problems
 
 

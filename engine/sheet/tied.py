@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import math
 from bisect import bisect_left, bisect_right
+from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
 from itertools import accumulate
@@ -26,6 +27,8 @@ BY_FIGURES = frozenset((S_ARITHMETIC_TIE, S_GROUP_TIE, S_KEY_TIE, S_KIND_TIE, S_
 SAID_SO = frozenset((S_FORMULA_TOTAL, S_FORMULA_COMPUTED, S_FORMULA_CLOSES_BLOCK, S_KEY_STATED, S_WRITTEN_TIE, S_LEVEL_TIE))     # ...or by what the sheet itself says of it
 CERTAIN = 6.0       # figures that hold so many powers of ten between them are a sum by no accident: 5,952.2 and 6,107.4 beside their two
                     # parts are, 1,385 and 100,000, which says no more than 1, may be one
+WHOLE_CERTAIN = 3.0     # and half as many where every other line of the list is what is added up, in two columns or more: that is one sum
+                    # tried, not one of the many that lines beside one another make (_adds_all)
 READ_MOST = 200     # the lines of a table weighed, those of the fewest figures first
 RUN_MOST = 120      # the lines a line adds up are looked for within so many beside it, or are every other line
 PROPORTION = 1e-3   # two shares of a total are one share within what rounding a price to the cent moves it
@@ -102,6 +105,11 @@ class _Running:
                                 np.arange(1, len(held) + 1), np.array(list(accumulate(map(places, values), max)), dtype=int))
         return self.columns[at]
 
+    def all_within(self, hits: list[int], length: int) -> bool:
+        """Whether the first ``length`` records are all of those that hold a figure in the columns ``hits``: a line of
+        words under the list ("Created: 2025-03-27") adds nothing up and is none of what a total leaves out."""
+        return bool(hits) and all(self.column(at)[0][-1] <= length for at in hits)
+
     def added_up(self, figures: dict[int, float], alone: bool) -> tuple[list[int], int]:
         """What _added_up reads of the records as one run."""
         hit: dict[int, set[int]] = {}
@@ -144,20 +152,36 @@ def _says(figures: Iterable[float]) -> float:
     return said
 
 
+def _adds_all(line: Line, figures: dict[int, float], hits: list[int], added: tuple[Line, ...]) -> bool:
+    """Whether a line is the total of every other line of its list (``added``, all of them) whatever it is called: it stands
+    at an end of them, and its figures of two columns or more are their sums, in no one proportion and saying
+    WHOLE_CERTAIN between them. "Dana", 12 deals of 3,035 over the 3, 4 and 5 of Ann, Bob and Cy, leads the team, and
+    "Kim" is the unit the other two are of: by their names they were two more of the list, and the deals came to 24 and
+    6,070 (the review of 2026-12-28). "Rent", as much as the other bills together, is so in one column. "U.S." under
+    the states whose capacity and generation it adds up was asked of by the one figure in which five states' small
+    shares come to its own, and was one more state (fresh dev FD-0394)."""
+    return (len(hits) > 1 < len(added) and (added[0].row > line.row or added[-1].row < line.row) and _says(figures[at] for at in hits) >= WHOLE_CERTAIN
+            and not _in_proportion(figures, hits, added))
+
+
 def _over_the_whole_list(found: Iterable[Tied], records: list[Line]) -> tuple[Tied, ...]:
     """The lines that between them add up the whole list, each a block of its own, where their sums together say CERTAIN
     or more: they are its totals by no accident, whatever they are called. Two managers' lines, each over their own
     people, were told by their names to be two more of the list, and 6,070 was the total of 3,035 (the review of
-    2026-12-26). One line that adds up every other says no more than its own figures do, and is asked about."""
+    2026-12-26). One line that adds up every other says no more than its own figures do (_adds_all), and is asked about
+    where they say little."""
     blocks = [one for one in found if not one.every and all(line.role == RECORD for line in one.added)]
-    held = [id(line) for one in blocks for line in one.added]
-    whole = len(blocks) > 1 and len(held) == len(set(held)) == len(records)
-    return tuple(blocks) if whole and sum(one.said for one in blocks) >= CERTAIN else ()
+    held = Counter(id(line) for one in blocks for line in one.added)
+    if len(blocks) < 2 or sum(one.said for one in blocks) < CERTAIN or max(held.values()) > 1:
+        return ()
+    summed = {one.position for one in blocks}      # a line that holds no figure there is no part of what is summed (_Running.all_within)
+    whole = all(id(line) in held for line in records if any((cell := line.cells.get(at)) is not None and cell.kind == V_NUMBER and cell.value for at in summed))
+    return tuple(blocks) if whole else ()
 
 
 def tied_lines(table: Table) -> list[Tied]:
     """The lines of ``table`` set apart whose figures that are sums say less than CERTAIN between them, the least said first,
-    those aside that make up the whole list with others (_over_the_whole_list); then the lines of its list that add up a few
+    those aside that add up the whole list, alone (_adds_all) or with others (_over_the_whole_list); then the lines of its list that add up a few
     beside them (S_MAY_ADD_UP). Of two runs that add up as much of a line it is the total of the one on the side where most
     of the table's other such lines have theirs, or over it: "Team A" of 11 stands under Ann and Bob, not over Cy and Dee,
     who come to 11 as well, as "Team B" stands under them (made-up lists, 2026-12-26). A line of figures alone has no name
@@ -205,11 +229,13 @@ def tied_lines(table: Table) -> list[Tied]:
                 groups.append(holding.get(of, {}).get(own.value, []))
         hits, length = running.added_up(figures, alone)
         first = hits, tuple(records[:length])      # the whole list; or all of it down to the line, where that is more than RUN_MOST
-        tried.append((line, names, listed, figures, [first] if len(first[1]) == len(records) else [], [tuple(map(adds, side)) for side in sides],
+        tried.append((line, names, listed, figures, [first] if running.all_within(hits, length) else [], [tuple(map(adds, side)) for side in sides],
                       [*map(adds, groups), *([first] if len(first[1]) == near else [])]))
     over = sum((len(above[0]) > len(below[0])) - (len(below[0]) > len(above[0])) for *_line, sides, _groups in tried for below, above in sides[:1])
     out = []
     for line, names, listed, figures, whole, sides, groups in tried:
+        if whole and _adds_all(line, figures, *whole[0]):
+            continue
         beside = [one for below, above in sides for one in ((above, below) if over >= 0 else (below, above))]
         hits, added = max((*whole, *beside, *groups), key=lambda one: len(one[0]))      # the first of the most
         one_tie = len(hits) > 1 and _in_proportion(figures, hits, added)
@@ -220,7 +246,7 @@ def tied_lines(table: Table) -> list[Tied]:
         said = max(_says([figures[at]]) for at in hits) if one_tie else _says(figures[at] for at in hits)
         if hits:
             shown = max(hits, key=lambda at: (abs(figures[at]), -at))
-            every = len(added) == len(records) and all(one.role == RECORD for one in added)
+            every = bool(whole) and added is whole[0][1] or len(added) == len(records) and all(one.role == RECORD for one in added)
             out.append(Tied(line, names, shown, tuple(sorted(added, key=lambda one: one.row)), every, said, listed))
     all_of_it = _over_the_whole_list([one for one in out if not one.listed], records)
     return sorted((one for one in out if one.listed or one.said < CERTAIN and one not in all_of_it), key=lambda one: (one.listed, one.said, one.line.row))

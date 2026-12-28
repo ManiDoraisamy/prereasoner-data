@@ -327,7 +327,7 @@ def test_keys_compare_once_their_format_is_set_aside():
     from engine.relations import format_key
     assert format_key("1,001") == format_key(1001) == format_key("$1001.00") == format_key(Decimal("1001.0")) == "n1001"
     assert format_key("007") == format_key(7)
-    assert format_key("2024-01-05") == format_key("1/5/2024") == "d2024-01-05"
+    assert format_key("2024-01-05") == format_key("1/5/2024") == format_key("5/1/2024", day_first=True) == "d2024-01-05"
     assert format_key("C-001 ") == format_key("c001") == format_key(" C 001")
     assert format_key("東京") == "t東京" and format_key("Müller") == format_key("MÜLLER")
     assert format_key("C-001") != format_key("C-002") and format_key("Lyon") != format_key("Lyons")
@@ -335,6 +335,18 @@ def test_keys_compare_once_their_format_is_set_aside():
     # A cell that reads as a number with a million digits keys by its text: printing it exhausted memory (a BIRD
     # training database, 2026-11-30).
     assert format_key("1e999999") == "t1e999999" and format_key("1E-999999") == "t1e999999"
+
+
+def test_a_key_of_days_is_read_in_the_order_its_column_writes_them():
+    """Sales dated "12/05/2022" and "05/12/2022" beside a calendar of ISO days joined each to the other's: every cell was
+    read month first though "24/03/2022" of the same column shows the day first (2026-12-25)."""
+    from engine.relations import key_mapping
+    calendar = {"name": "days", "columns": ["Date", "Holiday"], "rows": [["2022-03-24", "no"], ["2022-05-12", "yes"], ["2022-12-05", "no"]]}
+    edge = {"from_table": "sales", "from_col": "Day", "to_table": "days", "to_col": "Date"}
+    for cells, mapping in ((("24/03/2022", "12/05/2022", "05/12/2022"), {"24/03/2022": "2022-03-24", "12/05/2022": "2022-05-12", "05/12/2022": "2022-12-05"}),
+                           (("3/24/2022", "12/5/2022", "5/12/2022"), {"3/24/2022": "2022-03-24", "12/5/2022": "2022-12-05", "5/12/2022": "2022-05-12"})):
+        sales = {"name": "sales", "columns": ["Day", "Amount"], "rows": [[cell, i] for i, cell in enumerate(cells)]}
+        assert dict(key_mapping([sales, calendar], edge)) == mapping, cells
 
 
 def test_a_keys_mapping_names_each_cells_parent_by_value_format_and_meaning():
@@ -718,6 +730,7 @@ TESTS = [
     test_a_declaration_naming_nothing_does_not_hide_the_named_parent_and_a_bridge_key_keeps_its_role,
     test_a_keys_role_naming_another_table_is_no_reference_to_a_third,
     test_keys_compare_once_their_format_is_set_aside,
+    test_a_key_of_days_is_read_in_the_order_its_column_writes_them,
     test_a_keys_mapping_names_each_cells_parent_by_value_format_and_meaning,
     test_keys_that_pair_the_same_rows_are_one_relation,
     test_a_figure_named_first_by_a_column_of_both_tabs_is_no_key,

@@ -19,8 +19,7 @@ QUOTES = "'"             # the mark of a list written in brackets, each item quo
 LINE = "\n"              # ... of one written an item to a line of the cell
 HYPHEN = "-"             # ... of codes one after another ("MN-WI")
 LIST_MARKS = (",", ";", LINE, "/", "|", "&", HYPHEN)
-NUMBERS = "#"            # opens what the loading read a column of whole numbers with a mark between them to write (numbers_apart): with the mark, several numbers a cell; alone, one thing they tell together
-DECIMALS = "."           # ... and with this, one number, the comma before its decimals
+NUMBERS = "#"            # opens what the loading read a column of whole numbers with a mark between them to write (numbers_apart), where that is no one number: with the mark, several numbers a cell; alone, one thing they tell together
 WRITTEN_FEWEST = 5       # a column of lists written in brackets: at least this many of its filled text cells are one ...
 WRITTEN_SHARE = 0.1      # ... and this share of them
 _EDGE = 3                # the words at either end of a piece that what stands there is looked up by
@@ -238,12 +237,12 @@ def unsettled_mark(texts: Iterable[str]) -> str | None:
     return chosen or _joining(different)
 
 
-def numbers_apart(texts: Iterable[str]) -> tuple[str, bool] | None:
-    """(the mark, whether such a cell may be one number) of a column whose cells write whole numbers with a mark between
-    them and do not show what they are: the rooms "101,102", the years "1965, 1966", a score "3,1", a price "12,50".
+def numbers_apart(texts: Iterable[str]) -> tuple[str, str] | None:
+    """(the mark, the one that stands before the decimals where such a cell is one number: the point of "101,102", the comma
+    of "12,50", none where it can be no one number) of a column whose cells write whole numbers with a mark between them and do not show what they are: the rooms "101,102", the years "1965, 1966", a score "3,1", a price "12,50".
     _NUMBERS_FEWEST different cells and _NUMBERS_SHARE of them are written so and nearly every other is one whole number.
     None where the cells show one number each: thousands parted by the comma, the first group of some cell short of three
-    digits, a group that begins with a zero or one no larger than the group before it ("12,500", "450,000", "871,157"), or
+    digits, a group no larger than the one before it ("12,500", "450,000", "871,157"), or
     decimals that begin with one ("4,05"); a slip or two ("17, 624" among sixty votes) shows nothing. Read as decimals the
     plates "12,5" and "20,11" were "How many plates does c have?" 20.11, and the rooms "101,102" one hundred and one thousand
     (made-up sheets, 2026-12-28). Lines of a cell are not read so: "50" over "20" are the figures of the two versions named
@@ -267,14 +266,14 @@ def numbers_apart(texts: Iterable[str]) -> tuple[str, bool] | None:
                 continue
             bare = [text.split(",") for text in several if not any(map(str.isspace, text))]
             if mark != "," or len(bare) < nearly * len(several):
-                return mark, False
+                return mark, ""
             grouped = [pieces for pieces in bare if len(pieces[0]) <= 3 and all(len(group) == 3 for group in pieces[1:])]
             if len(grouped) >= nearly * len(bare):
-                parted = any(len(pieces[0]) < 3 or any(piece[0] == "0" for piece in pieces) or any(int(one) >= int(other) for one, other in zip(pieces, pieces[1:])) for pieces in grouped)
-                return None if parted else (mark, True)
+                parted = any(len(pieces[0]) < 3 or any(int(one) >= int(other) for one, other in zip(pieces, pieces[1:])) for pieces in grouped)
+                return None if parted else (mark, ".")
             if sum(len(pieces) == 2 for pieces in bare) >= nearly * len(bare):
-                return None if any(len(piece) > 1 and piece[0] == "0" for pieces in bare for piece in pieces) else (mark, True)
-            return mark, False
+                return None if any(len(piece) > 1 and piece[0] == "0" for pieces in bare for piece in pieces) else (mark, ",")
+            return mark, ""
     return None
 
 
@@ -376,4 +375,4 @@ def _lists_by(texts: list[str], mark: str) -> int:
     return 0
 
 
-__all__ = ["DECIMALS", "HYPHEN", "LINE", "LIST_MARKS", "ListForm", "NUMBERS", "QUOTES", "cell_items", "form_by", "item_name", "list_form", "list_items", "numbers_apart", "split_items", "unsettled_mark"]
+__all__ = ["HYPHEN", "LINE", "LIST_MARKS", "ListForm", "NUMBERS", "QUOTES", "cell_items", "form_by", "item_name", "list_form", "list_items", "numbers_apart", "split_items", "unsettled_mark"]

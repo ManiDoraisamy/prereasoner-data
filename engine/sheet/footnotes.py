@@ -15,7 +15,7 @@ from dataclasses import replace
 
 from engine.sheet.model import Cell, Said
 from engine.sheet.names import V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT
-from engine.sheet.values import NumberReading, figures_of, parse_number, year_number
+from engine.sheet.values import POINT, NumberReading, figures_of, parse_number, year_number
 
 _MARK = "*†‡§¶#^~"
 _RAISED = "⁰¹²³⁴⁵⁶⁷⁸⁹"
@@ -186,10 +186,11 @@ def explained(texts: Iterable[str], notes: Mapping[str, str] | None) -> dict[str
     return out
 
 
-def signed_number(text: str, notes: Mapping[str, str]) -> NumberReading | None:
-    """The number a cell writes under signs that notes explain ("13.1 e" over "e Estimated.", "1,204 (2)"), or None."""
+def signed_number(text: str, notes: Mapping[str, str], mark: str = POINT) -> NumberReading | None:
+    """The number a cell writes under signs that notes explain ("13.1 e" over "e Estimated.", "1,204 (2)"), or None. mark:
+    what stands before its decimals, as its column writes them."""
     bare, signs = carried_signs(text, notes)
-    return parse_number(bare) if signs else None
+    return parse_number(bare, mark) if signs else None
 
 
 def _legend(text: str) -> tuple[str, dict[str, str]]:

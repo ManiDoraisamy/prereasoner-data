@@ -9,43 +9,49 @@ Closed questions to the Decisions API (engine/llm.py decide), at most two rounds
   2. per distinct word of such a column: which month does it name (01 to 12, or none)? Each cell is then parsed by rule:
      its one month word, its first four-digit group as the year, its first one- or two-digit group as the day.
 
-Days in digits the compiler did type are read again only where their table never shows whether the month or the day comes
-first (_days_turned).
-
 A cell written in digits alone (three groups, one a four-digit year, before any time of day; or two, "9/14") is parsed by
-rule; where its column never shows whether the month or the day comes first, the API is asked that once for the column. The
-cells of a column that write a month as a word are left as they are where more than VALUES_MOST of them are distinct.
+rule. Whether the month or the day comes first in one with its year last, or with none, is its column's own cells' to show
+(engine/sheet/values.py days_first), then its table's and its workbook's; where none does, the API is asked that once for
+the workbook, shown the column with its header and what stands beside it (_DayOrder). So are the days in digits the compiler
+did type, which it reads month first where their column shows no order.
+
+A time of day a word stands beside ("17:20 Uhr", "\uc624\ud6c4 5:20") takes the word to read: one call asks each such word of
+the workbook which half of the day it puts the time in, and each cell's time is read by rule (clock_times). The twelve-hour
+clock's own marks are read by rule alone (values.marked_seconds).
 
 ``typed_dates`` returns cell text -> the ISO day or month it names, a day no cell of its column gives a year written
-"--02-21"; engine/sheet compile_workbook(workbook, typed) then reads every cell of that text as that period, keeping its
-own text (engine/program/answer.py prepare).
+"--02-21", and the time of day a word tells; engine/sheet compile_workbook(workbook, days) then reads every cell of that text
+as that period, keeping its own text, and the times are laid on the cells (engine/program/answer.py prepare).
 """
 from __future__ import annotations
 
 import datetime as dt
 import re
+from collections.abc import Collection, Iterable, Iterator, Mapping
+from typing import NamedTuple
 
 from engine.llm import decide
 from engine.program.catalog import Catalog, CatalogTable
 from engine.sheet.compiler import MONTH_ALONE, heading_years
 from engine.sheet.grid import clean
 from engine.sheet.names import V_DATE
-from engine.sheet.values import day_first_period, days_first, full_year, unmarked, year_last
+from engine.sheet.values import TWELVE_HOURS, day_first_period, days_first, full_year, marked_seconds, unmarked, year_last
 
 COLUMN_QUESTION = ("Does this column hold calendar dates or date-times written as text (a day, or a month with its year)? other for "
                    "anything else: names, codes, amounts, plain years, durations.")
 COLUMN_OPTIONS = {"date": "calendar dates or date-times written as text", "other": "anything else"}
 COLUMNS_MOST = 60          # text columns asked about per workbook
-VALUES_MOST = 2000         # distinct cells of one column that name a month by a word; more and they are left as text
 EXAMPLES = 5               # a column's examples in the column question and the month question
 ORDER_EXAMPLES = 8         # a column's examples in the order question and the short-year question
+BESIDE_COLUMNS = 12        # the columns shown beside it in the order question, and each one's examples
+BESIDE_EXAMPLES = 3
 EXAMPLE_CHARS = 40
 HEADER_CHARS = 60
 YEARS = (1600, 2199)       # a column whose every figure is a whole number in this span is one of plain years
 
 LEAP_YEAR = 2004           # a year with every day of any year: "February 29" is a day of some year
 
-TIME_OF_DAY = re.compile(r"\d{1,2}:\d{2}(:\d{2})?")
+TIME_OF_DAY = re.compile(r"(?<![\d:])(\d{1,2}):(\d{2})(?::(\d{2})(?:[.,]\d+)?)?")
 DIGITS = re.compile(r"\d+")
 WORD = re.compile(r"[^\W\d_]+")      # a run of letters of any script
 DAY_AND_MONTH = re.compile(r"(\d{1,2})/(\d{1,2})")
@@ -53,11 +59,24 @@ DAYS_RUN = re.compile(r"(?<!\d)(\d{1,2})[^\W\d_]{0,2}\s*[-–—/]\s*(\d{1,2})(?
 SHORT_YEAR_LAST = re.compile(r"(?<!\d)\d{2}\W*$")      # "25-Sep-24", "Sep 5 '09"
 ORDER_QUESTION = "These dates are written in digits with {year}. Which comes first in them: the month or the day of the month?"
 ORDER_OPTIONS = {"month": "the month comes first", "day": "the day of the month comes first"}
-ORDER_SURE = 0.7           # days the compiler read month first are read day first only where the API is as sure as this: over a list
-                           # of any days that show no order it says 0.36 to 0.66, right or wrong; over a week of days it says 0.88 or more
-                           # (31 columns of a known order, asked of their undecided cells alone, 2026-12-25)
 
-WORDS_MOST = 80            # distinct words of one column asked which month they name
+# A time of day with a word beside it ("16.05.2024 21:48 Uhr", "2024. 5. 22. \uc624\ud6c4 5:20:00") was not read at all: "when
+# was badge V210 scanned" gave the day alone, and "which badge was scanned last" everyone of the last day (the generated
+# questions over sheets of times, 2026-12-25). Asked of each such word of the workbook, as each month's name is; a word
+# that names neither half (a zone's name, "Uhr") leaves the time as it is written.
+MARK_QUESTION = ("In these cells the mark stands beside a time of day. Which half of the day does it put that time in, as the marks of a "
+                 "twelve-hour clock do, in any language? none if it names neither half (a time zone, a word for hours).")
+MARK_OPTIONS = {"before": "the half before noon, from midnight on", "after": "the half from noon on, to midnight"}
+NO_HALF = "none"
+MARK_FLOOR = 0.9           # a mark read less firmly leaves its cells their day alone: the Swedish "fm" and "em" at 0.70 and 0.50, each the
+#                            wrong half, and the Vietnamese "SA" and "CH" as neither at 0.67 and 0.56; AM and PM, their Korean, Chinese,
+#                            Greek, Turkish, German and Spanish and the zones asked stood at 0.97 and above (2026-12-25)
+NOON = 12                  # the hour a twelve-hour clock writes first in either half: 12:30 before noon is 0:30
+MARK_DOTS = re.compile(r"(?<![^\W\d_])([^\W\d_])\.\s?(?=[^\W\d_](?![^\W\d_]))")     # "p. m." is the one mark "pm"
+WORD_BEFORE = re.compile(r"([^\W\d_]+)\W*$")
+ISO_MARKS = frozenset({"T", "Z"})     # the letters the date format itself writes around a time ("2024-05-22T08:30:00Z"), no words
+
+WORDS_MOST = 80            # distinct words of one column asked which month they name, and of a workbook which half of the day
 MONTH_QUESTION = "Which month of the year does this word name, in any language, in full or shortened? none if it names no month."
 SHORT_YEAR_QUESTION = ("In these dates one two-digit number stands beside the month. What is it? y20 = a year of this century (20xx); "
                        "y19 = a year of the last century (19xx); day = the day of the month.")
@@ -73,6 +92,20 @@ def _examples(table: CatalogTable, position: int, most: int = EXAMPLES) -> list[
         if len(out) >= most:
             break
     return out
+
+
+def _as_written(table: CatalogTable, position: int) -> list[str]:
+    """A column's examples as its cells write them: a cell typed as a day shows its own text, not the day read of it."""
+    if not any(table.days[position]):
+        return _examples(table, position)
+    raws = (cell.raw for line in table.lines if (cell := line.cells.get(position)) is not None)
+    out: list[str] = []
+    for text in (str(raw)[:EXAMPLE_CHARS] for raw in raws if isinstance(raw, str)):
+        if text not in out:
+            out.append(text)
+        if len(out) >= ORDER_EXAMPLES:
+            break
+    return out or _examples(table, position)
 
 
 def _mixed(text: str) -> bool:
@@ -118,10 +151,20 @@ def _read_as_dates(columns: list[tuple[CatalogTable, int, list[str]]]) -> list[t
     return [held[key][:2] for key, p in decide(state, questions).fields.items() if p["date"] > p["other"]]
 
 
-def _digit_parts(text: str) -> tuple[int, int, int, bool] | None:
-    """(first, second, year, year first) of a date written in digits alone before any time of day: three groups with one
-    four-digit year, or None. "01/02/1947 - 12:00" is (1, 2, 1947, False); "1999/07/01" is (7, 1, 1999, True)."""
-    date = text[:match.start()] if (match := TIME_OF_DAY.search(text)) else text
+def _day_of(text: str, marks: Collection[str] = ()) -> str:
+    """What a cell writes before its time of day, without the word beside the time where it is one of ``marks``."""
+    if (written := TIME_OF_DAY.search(text)) is None:
+        return text
+    date = text[:written.start()]
+    beside = WORD_BEFORE.search(MARK_DOTS.sub(r"\1", date)) if marks else None
+    return MARK_DOTS.sub(r"\1", date)[:beside.start()] if beside is not None and beside[1].casefold() in marks else date
+
+
+def _digit_parts(text: str, marks: Collection[str] = ()) -> tuple[int, int, int, bool] | None:
+    """(first, second, year, year first) of a date written in digits alone before any time of day and the word beside it
+    (``marks``): three groups with one four-digit year, or None. "01/02/1947 - 12:00" is (1, 2, 1947, False);
+    "1999/07/01" is (7, 1, 1999, True)."""
+    date = _day_of(text, marks)
     if any(ch.isalpha() for ch in date):
         return None
     groups = DIGITS.findall(date)
@@ -132,25 +175,26 @@ def _digit_parts(text: str) -> tuple[int, int, int, bool] | None:
     return a, b, int(groups[0] if first else groups[2]), first
 
 
-def digit_dates(texts: list[str], examples: list[str]) -> dict[str, str]:
-    """{cell text: ISO day} for the cells of one column written in digits alone, parsed by rule. With the year first the
-    month follows it. With the year last, the column's own cells decide the order where they show it (values.days_first),
-    and the API is asked once for the column where they do not. A column that writes every date as a month and a day
-    alone ("9/14") names days of a year it does not say, "--09-14"."""
-    parts = {text: held for text in texts if (held := _digit_parts(text)) is not None}
-    alone = {} if parts else {text: (int(held[1]), int(held[2]), None, False) for text in texts if (held := DAY_AND_MONTH.fullmatch(unmarked(text)))}
-    parts = parts or alone
-    if not parts:
-        return {}
-    last = [held[:2] for held in parts.values() if not held[3]]
-    day_first = days_first(last)
-    if last and day_first is None:
-        order = decide({"column examples": list(examples)[:ORDER_EXAMPLES]},
-                       {"order": {"instructions": ORDER_QUESTION.format(year="no year" if alone else "the year last"), "criteria": dict(ORDER_OPTIONS)}}).fields["order"]
-        day_first = order["day"] > order["month"]
+def _figures_alone(text: str) -> tuple[int, int, None, bool] | None:
+    """The two figures of a date written as a month and a day alone ("9/14"), as _digit_parts gives those of one with a year."""
+    return (int(held[1]), int(held[2]), None, False) if (held := DAY_AND_MONTH.fullmatch(unmarked(text))) else None
+
+
+def _in_digits(texts: Iterable[str], marks: Collection[str] = ()) -> dict[str, tuple[int, int, int | None, bool]]:
+    """{cell text: its figures} of the cells of one column written in digits alone (_digit_parts); a column that writes none
+    of them with a year writes days of a year it does not say (_figures_alone)."""
+    texts = list(texts)
+    return ({text: held for text in texts if (held := _digit_parts(text, marks)) is not None}
+            or {text: held for text in texts if (held := _figures_alone(text)) is not None})
+
+
+def digit_dates(parts: Mapping[str, tuple[int, int, int | None, bool]], day_first: bool) -> dict[str, str]:
+    """{cell text: ISO day} for the cells of one column written in digits alone (_in_digits), parsed by rule. With the year
+    first the month follows it; with the year last, or with none ("9/14", a day of a year the column does not say:
+    "--09-14"), a figure above 12 is the day, and day_first says which is where neither is."""
     out = {}
     for text, (a, b, year, first) in parts.items():
-        month, day = (b, a) if day_first and not first else (a, b)
+        month, day = (b, a) if not first and (a > 12 or (day_first and b <= 12)) else (a, b)
         if (named := _day_named(year, month, day)) is not None:
             out[text] = named
     return out
@@ -260,9 +304,7 @@ def _month_words(words: dict[str, str], examples: list[str]) -> dict[str, str]:
     per word, at most WORDS_MOST words."""
     listed = list(words.items())[:WORDS_MOST]
     months = {f"o{month:02d}": f"{month:02d}" for month in range(1, 13)}
-    # a question is named by letters and quotes its word: named "w05", the fifth word was read as month 05 whatever it
-    # said (August as 05 on 249 cells of one sheet)
-    keys = ["w" + chr(97 + at // 26) + chr(97 + at % 26) for at in range(len(listed))]
+    keys = list(_word_keys())[:len(listed)]
     questions = {key: {"instructions": f'The word "{shown}". {MONTH_QUESTION}', "criteria": {**months, "none": "no month"}}
                  for key, (_, shown) in zip(keys, listed)}
     fields = decide({"column examples": list(examples)[:EXAMPLES]}, questions).fields
@@ -311,44 +353,155 @@ def section_months(catalog: Catalog, typed: dict[str, str]) -> dict[str, str]:
     return out
 
 
-def _days_turned(catalog: Catalog) -> dict[str, str]:
-    """{cell text: ISO day} for the days in digits the compiler read month first in a table where no cell shows which comes
-    first ("04/05/2026" to "08/05/2026": five days of May, or the fifths of five months), where they are day first: as the
-    workbook's other days show (a rota with a tab a week shows it in most weeks), or, where none does, as the API is
-    asked once for the workbook and is sure of (ORDER_SURE)."""
-    shown: list[tuple[int, int]] = []
-    unsaid: list[str] = []
-    for table in catalog.tables:
-        figures = {}
-        for position, column in enumerate(table.columns):
-            if column.kind == V_DATE:
-                texts = (cell.raw for line in table.lines if (cell := line.cells.get(position)) is not None and cell.kind == V_DATE and isinstance(cell.raw, str))
-                figures.update({clean(text): held for text in dict.fromkeys(texts) if (held := year_last(unmarked(text))) is not None})
-        if days_first(figures.values()) is None:
-            unsaid.extend(text for text, (first, second) in figures.items() if first != second)
-        shown.extend(figures.values())
-    if not unsaid:
-        return {}
-    day_first = days_first(shown)
-    if day_first is None:
-        order = decide({"column examples": unsaid[:ORDER_EXAMPLES]}, {"order": {"instructions": ORDER_QUESTION.format(year="the year last"), "criteria": dict(ORDER_OPTIONS)}}).fields["order"]
-        day_first = order["day"] >= ORDER_SURE
-    return {text: period.start for text in unsaid if (period := day_first_period(unmarked(text))) is not None} if day_first else {}
+class _DayOrder:
+    """Which of the two figures before the year is the day, in each column of a workbook whose days are written in digits with
+    the year last or with none: what the column's own cells show (values.days_first), else its table's other days, else the
+    workbook's (a rota with a tab a week shows it in most weeks), else the API's answer to one question about the first
+    column that needs it, shown its header and what stands beside it: the language of a sheet, its currency and its places
+    say who wrote it. Shown the dates alone the API told the two orders apart no better than a coin (0.36 to 0.66, right or
+    wrong), and ten invoices of a German sheet and ten bookings in Leeds, Bath and York were read month first with no
+    warning; shown the rest it gave the day 0.71 to 0.96 where it comes first and 0.06 to 0.33 where it does not
+    (2026-12-25)."""
+
+    def __init__(self, catalog: Catalog, dated: Mapping[tuple[str, int], Mapping[str, tuple[int, int, int | None, bool]]]):
+        self.tables = {table.id: table for table in catalog.tables}
+        self.typed: dict[tuple[str, int], dict[str, tuple[int, int]]] = {}     # a column the compiler typed as days -> its cells so written, by their text
+        for table in catalog.tables:
+            for position, column in enumerate(table.columns):
+                if column.kind == V_DATE:
+                    texts = (cell.raw for line in table.lines if (cell := line.cells.get(position)) is not None and cell.kind == V_DATE and isinstance(cell.raw, str))
+                    self.typed[(table.id, position)] = {clean(text): held for text in dict.fromkeys(texts) if (held := year_last(unmarked(text))) is not None}
+        self.figures = {key: list(held.values()) for key, held in self.typed.items()} | {key: [part[:2] for part in parts.values() if not part[3]] for key, parts in dated.items()}
+        self.said: bool | None = None
+
+    def of(self, key: tuple[str, int]) -> bool:
+        """Whether the day comes first in a column."""
+        for figures in (self.figures[key], [pair for (table_id, _at), pairs in self.figures.items() if table_id == key[0] for pair in pairs], [pair for pairs in self.figures.values() for pair in pairs]):
+            if (shown := days_first(figures)) is not None:
+                return shown
+        if self.said is None:
+            self.said = self._asked(self.tables[key[0]], key[1])
+        return self.said
+
+    def _asked(self, table: CatalogTable, position: int) -> bool:
+        beside = [at for at in range(len(table.columns)) if at != position][:BESIDE_COLUMNS]
+        examples = _as_written(table, position)
+        state = {"sheet": table.tab[:HEADER_CHARS], "column": table.columns[position].name[:HEADER_CHARS], "column examples": examples,
+                 "beside it": {table.columns[at].name[:HEADER_CHARS]: _as_written(table, at)[:BESIDE_EXAMPLES] for at in beside}}
+        alone = any(DAY_AND_MONTH.fullmatch(unmarked(text)) for text in examples)
+        order = decide(state, {"order": {"instructions": ORDER_QUESTION.format(year="no year" if alone else "the year last"), "criteria": dict(ORDER_OPTIONS)}}).fields["order"]
+        return order["day"] > order["month"]
+
+    def turned(self) -> dict[str, str]:
+        """{cell text: ISO day} for the days in digits the compiler typed month first in a column no cell of which shows the
+        order ("04/05/2026" to "08/05/2026": five days of May, or the fifths of five months), where the day comes first."""
+        out = {}
+        for key, held in self.typed.items():
+            shows = any((first > 12) != (second > 12) for first, second in held.values())
+            unsaid = [] if shows else [text for text, (first, second) in held.items() if first != second]
+            if unsaid and self.of(key):
+                out.update({text: period.start for text in unsaid if (period := day_first_period(unmarked(text))) is not None})
+        return out
 
 
-def typed_dates(catalog: Catalog) -> dict[str, str]:
-    """Cell text -> the ISO day or month it names, for the columns the API reads as dates written as text, and for the days
-    the compiler read in the wrong order (_days_turned). Empty when the workbook writes none. Raises LLMUnavailable."""
+def _word_keys() -> Iterator[str]:
+    """The questions' names where each asks one word, in order: letters, for named "w05" the fifth word was read as month
+    05 whatever it said (August as 05 on 249 cells of one sheet)."""
+    return ("w" + chr(97 + at // 26) + chr(97 + at % 26) for at in range(WORDS_MOST))
+
+
+def _marked_half(word: str) -> str | None:
+    """The half of the day the twelve-hour clock's own mark names ("PM"), by the one rule that reads it (values.TWELVE_HOURS);
+    None for any other word, which is asked about."""
+    marked = TWELVE_HOURS.fullmatch(f"1 {word}")
+    return None if marked is None else "after" if marked[4] in "pP" else "before"
+
+
+def _beside_a_time(text: str) -> list[str]:
+    """The words that stand beside the time of day a cell writes: every one after it, and the one just before it, which a
+    time of digits alone may owe its half of the day to; none of a cell that closes with the twelve-hour clock's own mark,
+    whose time is read by rule (values.marked_seconds)."""
+    if ":" not in text or marked_seconds(text) is not None or ISO_MARKS.issuperset(WORD.findall(text)) or (written := TIME_OF_DAY.search(text)) is None:
+        return []
+    before = WORD_BEFORE.search(MARK_DOTS.sub(r"\1", text[:written.start()]))
+    return [word for word in (*([before[1]] if before else ()), *WORD.findall(MARK_DOTS.sub(r"\1", text[written.end():]))) if word not in ISO_MARKS]
+
+
+def clock_marks(beside: Mapping[str, list[str]]) -> dict[str, str]:
+    """{folded word: the half of the day it puts a time in, "before" noon or "after", or "none"} for the words standing
+    beside a time of day (``beside``: cell text -> its such words): the twelve-hour clock's own by rule (_marked_half), each
+    other as the API reads it firmly (MARK_QUESTION, MARK_FLOOR): one call, one question per word, at most WORDS_MOST words;
+    none where no such word stands beside a time."""
+    read: dict[str, str] = {}
+    held: dict[str, tuple[str, list[str]]] = {}
+    for text, words in beside.items():
+        for word in words:
+            if (half := _marked_half(word)) is not None:
+                read[word.casefold()] = half
+                continue
+            _shown, cells = held.setdefault(word.casefold(), (word, []))
+            if len(cells) < EXAMPLES:
+                cells.append(text[:EXAMPLE_CHARS])
+    if not held:
+        return read
+    asked = dict(zip(_word_keys(), list(held.items())[:WORDS_MOST]))
+    state = {"marks": {key: {"mark": shown, "cells": cells} for key, (_folded, (shown, cells)) in asked.items()}}
+    questions = {key: {"instructions": f'The mark "{shown}". {MARK_QUESTION}', "criteria": {**MARK_OPTIONS, NO_HALF: "neither half"}} for key, (_folded, (shown, _cells)) in asked.items()}
+    fields = decide(state, questions).fields
+    return read | {folded: half for key, (folded, _said) in asked.items() for half, p in fields[key].items() if p >= MARK_FLOOR}
+
+
+def clock_times(beside: Mapping[str, list[str]], halves: Mapping[str, str]) -> dict[str, int]:
+    """{cell text: its time of day in seconds} for the cells that write a time with words beside it (``beside``), by the
+    half of the day the words name (``halves``: clock_marks). A time past noon on the twenty-four-hour clock, or beside
+    words that name neither half, is as written; one no clock shows, or beside a word not read, is left out."""
+    out = {}
+    for text, words in beside.items():
+        read = {halves.get(word.casefold()) for word in words}
+        if None in read:
+            continue
+        written = TIME_OF_DAY.search(text)
+        hours, minutes, seconds = int(written[1]), int(written[2]), min(int(written[3] or 0), 59)
+        named = read - {NO_HALF}
+        if named and 1 <= hours <= NOON:
+            hours = hours % NOON + (NOON if named == {"after"} else 0)
+        if len(named) < 2 and hours <= 23 and minutes <= 59:
+            out[text] = (hours * 60 + minutes) * 60 + seconds
+    return out
+
+
+def _days_written(catalog: Catalog) -> dict[str, None]:
+    """The texts of the cells the compiler typed as days, each once, that write a time of day."""
+    return {clean(cell.raw): None for table in catalog.tables for position in range(len(table.columns)) if any(table.days[position])
+            for line in table.lines if (cell := line.cells.get(position)) is not None and isinstance(cell.raw, str) and ":" in cell.raw}
+
+
+class TypedDates(NamedTuple):
+    """What the loading of a workbook reads of its dates. days: cell text -> the ISO day or month it names, for the
+    columns the API reads as dates written as text and the days the compiler read in the wrong order (_DayOrder.turned);
+    clocks: cell text -> its time of day in seconds, where a word stands beside it (Catalog.lay_clocks)."""
+    days: dict[str, str]
+    clocks: dict[str, int]
+
+
+def typed_dates(catalog: Catalog) -> TypedDates:
+    """The days and the times of day of a workbook's cells that the sheet compiler does not read (TypedDates), both empty
+    when the workbook writes none. Raises LLMUnavailable."""
+    dated = {(table.id, position): list(dict.fromkeys(str(text) for text in table.texts[position] if text)) for table, position in date_columns(catalog)}
+    beside = {text: words for texts in (*dated.values(), _days_written(catalog)) for text in texts if (words := _beside_a_time(text))}
+    halves = clock_marks(beside)
+    parts = {key: _in_digits(texts, halves) for key, texts in dated.items()}
+    order = _DayOrder(catalog, parts)
     typed: dict[str, str] = {}
-    for table, position in date_columns(catalog):
-        distinct = [text for text in dict.fromkeys(str(text) for text in table.texts[position] if text) if text not in typed]
-        by_rule = digit_dates(distinct, _examples(table, position, ORDER_EXAMPLES))
-        typed.update(by_rule)
-        if len(worded := [text for text in distinct if text not in by_rule]) <= VALUES_MOST:
-            typed.update(worded_dates(worded, _examples(table, position)))
+    for key, texts in dated.items():
+        held = {text: part for text, part in parts[key].items() if text not in typed}
+        typed.update(digit_dates(held, any(not first for _a, _b, _year, first in held.values()) and order.of(key)))
+        if worded := [text for text in texts if text not in typed]:
+            table = order.tables[key[0]]
+            typed.update(worded_dates(worded, _examples(table, key[1])))
     typed.update(section_months(catalog, typed))
-    typed.update(_days_turned(catalog))
-    return typed
+    typed.update(order.turned())
+    return TypedDates(typed, clock_times(beside, halves))
 
 
 __all__ = ["typed_dates"]

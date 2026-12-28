@@ -13,12 +13,13 @@ from engine.sheet.formulas import classify, column_letter
 from engine.sheet.grid import Grid
 from engine.sheet.line_facts import line_facts
 from engine.sheet.line_model import FEATURES, SECOND_FEATURES, contributions, final_scores, header_score, line_features, load_model, second_features
-from engine.sheet.lists import DECIMALS, NUMBERS, ListForm, cell_items, form_by, numbers_apart, split_items, unsettled_mark
+from engine.sheet.lists import NUMBERS, ListForm, cell_items, form_by, numbers_apart, split_items, unsettled_mark
+from engine.sheet.names import S_ALONE_STATED
 from engine.sheet.names import (AXIS_GROUP, AXIS_PERIOD, AXIS_SEQUENCE, BAND, COLUMN_ROLES, DATE, F_CURRENCY, F_DATE, F_GENERAL, F_PERCENT, FX_AGG_COLUMN, FX_AGG_ROW, FX_LINK_COLUMN, FX_ROW_ARITH, HEADER, KEY, LABEL, LINE_ROLES,
-                                MEASURE, NOTE, P_MONTH, P_YEAR, PEER, ROW_TOTAL, S_ALONE_STATED, S_AUTOFILTER_TOP, S_FORMULA_TOTAL, S_FROZEN_LAST, S_SPANNED_KEY, SECTION_LABEL, SHEET_CHART, STRAY_ERROR,
+                                MEASURE, NOTE, P_DAY, P_MONTH, P_YEAR, PEER, ROW_TOTAL, S_AUTOFILTER_TOP, S_FORMULA_TOTAL, S_FROZEN_LAST, S_SPANNED_KEY, SECTION_LABEL, SHEET_CHART, STRAY_ERROR,
                                 STRAY_LABEL, STRAY_NUMBER_WITH_WORD, STRAY_REPEATED_HEADER, SUBTOTAL, TAB_NAME, TITLE, TOTAL, V_NUMBER, V_TEXT)
-from engine.sheet.payload import tab_from_json, workbook_from_json
-from engine.sheet.values import cell_places, figure_share, figures_of, format_kind, parse_number, parse_period, sum_in_order
+from engine.sheet.payload import WorkbookPayload, tab_from_json, workbook_from_json
+from engine.sheet.values import cell_places, day_figures, days_first, figure_share, figures_of, format_kind, parse_number, parse_period, sum_in_order
 
 
 def _tab(rows, name="Sheet1", **more):
@@ -143,6 +144,53 @@ def test_a_line_set_apart_by_a_sum_or_two_is_given_with_the_lines_it_adds_up():
     assert given(funds(120451.0, 221034.0, 98123.0, 439608.0)) == [(["North"], 439608.0, ["Ash", "Birch", "Cedar"], True)], "one that says 5.6"
 
 
+def test_a_line_that_adds_up_every_other_in_two_columns_is_their_total_whatever_it_is_called():
+    """"What is the total value of all deals" was 6,070 for 3,035: "Dana", 12 deals of 3,035 over the three people she
+    leads, was asked of by her name, which says nothing of a total, and stood as one more of them; so did "Kim" over the
+    two units under it (the review of 2026-12-28). One line that is, in two columns or more, the sum of every other line
+    of its list is their total by no accident, over them or under them, beside a column of their roles or not, and with a
+    note under the list, which adds nothing up. "U.S." under its states was asked of by two shares so small that those
+    of the three states over it come to them, while the capacity and the generation of all six are its own (fresh dev
+    FD-0394). Contrastive: a line as much as all the others in one column alone ("Rent"), one whose columns are one
+    price times a number ("Large"), one of figures so small that they may be as much by chance, and a lead of three with
+    a fourth beside them are asked of as before. Two managers over all their people are asked of by nothing either, with
+    a note under the list."""
+    from engine.sheet.tied import tied_lines
+    def read(rows):
+        """(the lines, the printed totals, what is asked of)."""
+        (table,) = _tab(rows).tables
+        return [line.label for line in table.lines], [line.label for line in table.printed], [tied.line.label for tied in tied_lines(table)]
+    head, people, lead = ["Rep", "Deals", "Value"], [["Ann", 3.0, 800.0], ["Bob", 4.0, 1120.0], ["Cy", 5.0, 1115.0]], ["Dana", 12.0, 3035.0]
+    names, note = ["Ann", "Bob", "Cy"], ["Created:", "2025-03-27"]
+    for rows in ([head, lead, *people], [head, *people, lead]):
+        assert read(rows) == (names, ["Dana"], []), read(rows)
+        assert read([*rows, note]) == ([*names, "Created: 2025-03-27"], ["Dana"], []), read([*rows, note])
+    roles = [["Name", "Role", "Deals", "Value"], *([name, "Rep", *figures] for name, *figures in people), ["Dana", "Lead", 12.0, 3035.0]]
+    assert read(roles) == (["Ann Rep", "Bob Rep", "Cy Rep"], ["Dana Lead"], []), read(roles)
+    units = [["Unit", "Headcount", "Revenue", "Costs"], ["Kim", 20.0, 4100.0, 310.0], ["Lee", 12.0, 2900.0, 200.0], ["Moe", 8.0, 1200.0, 110.0]]
+    assert read(units) == (["Lee", "Moe"], ["Kim"], []), read(units)
+    names_of = ["Ash", "Birch", "Cedar", "Dune", "Elm", "Fir", "Gum", "Hazel", "Iris", "Juniper", "Kapok", "Larch", "Maple", "Nettle", "Oak"]
+    held = [[name, round(2240.6 + 417.3 * at % 7001, 1), round(8004512.75 + 1310457.31 * at % 9900001, 2), round(0.1 + at * 0.037 % 0.3, 3), 0.01, 0.003] for at, name in enumerate(names_of)]
+    held[-3][4:], held[-2][4:], held[-1][4:] = [0.001, 0.002], [0.002, 0.001], [0.001, 0.002]
+    states = [["State", "Capacity", "Generation", "Coal", "Oil", "Other"], *held, ["U.S.", round(sum(row[1] for row in held), 1), round(sum(row[2] for row in held), 2), 0.208, 0.004, 0.005], note]
+    assert read(states) == ([*names_of, "Created: 2025-03-27"], ["U.S."], []), read(states)
+    managers = [head, ["Kim Shaw", 27.0, 2113.0], ["Ann Low", 15.0, 1234.0], ["Bo Ray", 12.0, 879.0], ["Lee Hart", 31.0, 2422.0], ["Cy Fox", 18.0, 1457.0], ["Dee Pike", 13.0, 965.0]]
+    for rows in (managers, [*managers, note]):
+        assert read(rows)[1:] == (["Kim Shaw", "Lee Hart"], []), read(rows)
+    # contrastive
+    bills = [["Bill", "Amount"], ["Rent", 1385.0], ["Power", 240.0], ["Water", 95.0], ["Food", 1050.0]]
+    assert read(bills) == (["Power", "Water", "Food"], ["Rent"], ["Rent"]), read(bills)
+    days = [["Ticket", "Child", "Adult", "Family"], ["Saturday", 125.0, 187.5, 312.5], ["Sunday", 103.0, 154.5, 257.5], ["Monday", 97.0, 145.5, 242.5], ["All days", 325.0, 487.5, 812.5]]
+    assert read(days) == (["Saturday", "Sunday", "Monday"], ["All days"], ["All days"]), read(days)
+    few = [head, ["Ann", 3.0, 8.0], ["Bob", 5.0, 12.0], ["Cy", 6.0, 15.0], ["Dana", 14.0, 35.0]]
+    assert read(few) == (names, ["Dana"], ["Dana"]), read(few)
+    parcels = [["Parcel", "Zone A", "Zone B", "Zone C"], ["Small", 4.5, 6.25, 9.75], ["Medium", 9.0, 12.5, 19.5], ["Large", 13.5, 18.75, 29.25]]
+    assert read(parcels) == (["Small", "Medium", "Large"], [], ["Large"]), read(parcels)
+    small = [head, ["Dana", 3.0, 12.0], ["Ann", 1.0, 5.0], ["Bob", 2.0, 7.0]]
+    assert read(small) == (["Dana", "Ann", "Bob"], [], ["Dana"]), read(small)
+    assert read([head, *people, lead, ["Eve", 2.0, 415.0]]) == ([*names, "Eve"], ["Dana"], ["Dana"]), read([head, *people, lead, ["Eve", 2.0, 415.0]])
+
+
 def test_a_line_the_loading_keeps_in_its_list_is_a_record_whatever_it_adds_up_to():
     """The loading reads "Rent" as one more bill and compiles the sheet again with the places of its cells (``kept``): it
     is a record beside the other three, though its 1,385 is their sum (made-up lists, 2026-12-25). Kept, it leaves
@@ -216,6 +264,10 @@ def test_a_line_that_adds_up_the_few_beside_it_is_one_of_the_list_until_the_load
     assert read(teams, summed={(4, 1): (2, 3), (7, 1): (5, 6)}) == (["Ann", "Bob", "Cy", "Dee"], ["Total", "Total"], []), read(teams, summed={(4, 1): (2, 3), (7, 1): (5, 6)})
     assert read(teams, summed={(4, 1): (2, 3)}) == (["Ann", "Bob", "Cy", "Dee", "Total"], ["Total"], [second]), read(teams, summed={(4, 1): (2, 3)})
     assert read(teams, kept=_filled(teams, 7)) == (names, [], [first]) and read(teams, "Sheet2", kept=_filled(teams, 7)) == (names, [], [first, second]), "one team's line kept, or another tab's"
+    # of a sheet whose sizes are read by the comma its prices show, compiled again for it, the same: the line stood in the
+    # list still, told or not, until 2026-12-26
+    commas = [["Name", "Size", "Rate"], ["Ann", "7,0", "1.234,50"], ["Bob", "4,0", "850,25"], ["Total", "11,0", None], ["Cy", "9,0", "99,75"], ["Dee", "3,0", "12,20"], ["Total", "12,0", None]]
+    assert read(commas) == (names, [], [first, second]) and read(commas, summed={(4, 1): (2, 3), (7, 1): (5, 6)}) == (["Ann", "Bob", "Cy", "Dee"], ["Total", "Total"], []), read(commas, summed={(4, 1): (2, 3), (7, 1): (5, 6)})
     over = [["Name", "Size"], ["Reds", 11.0], ["Ann", 7.0], ["Bob", 4.0], ["Blues", 12.0], ["Cy", 9.0], ["Dee", 3.0]]
     assert read(over)[2] == [("Reds", ["Ann", "Bob"]), ("Blues", ["Cy", "Dee"])], read(over)
     costs = [["Item", "2023", "2024"], ["Revenue"], ["Product", 10.0, 12.0], ["Service", 5.0, 6.0], ["Total revenue", 15.0, 18.0], ["Costs"], ["Wages", 7.0, 8.0], ["Rent", 2.0, 2.0], ["Total costs", 9.0, 10.0], ["Profit", 6.0, 8.0]]
@@ -318,7 +370,7 @@ def test_a_sheet_laid_out_anew_is_told_which_of_its_lines_are_records():
     untold = laid(cases, BY_ITEM, lambda payload, **_known: compile_workbook(payload))
     assert untold[:2] == ([line for line in lines if line != "Fir Cy"], ["Fir Cy"]), untold
     teams = [["Player", "Goals"], ["Reds"], ["Ann", 120.0], ["Bo", 230.0], ["Cy", 350.0], ["Di", 100.0], ["All Reds", 800.0], ["Blues"], ["Ed", 410.0], ["Flo", 275.0], ["Gus", 90.0], ["All Blues", 775.0]]
-    _lines, printed, kept = laid(teams, WITH_HEADINGS, headings={(2, 1), (8, 1)})
+    _lines, printed, kept = laid(teams, WITH_HEADINGS, headings=((2, 1), (8, 1)))
     assert printed == ["Reds All Reds", "Blues All Blues"] and kept == [2, 3, 4, 5, 7, 8, 9], (printed, kept)
 
 
@@ -338,7 +390,7 @@ def test_a_total_the_sheet_prints_stays_one_where_it_is_laid_out_with_its_headin
         book = workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]})
         _payload, model, of = arranged(compile_workbook(book, headings={"Sheet1": headings}, **{key: {"Sheet1": held} for key, held in told.items()}), book, compiled)[WITH_HEADINGS]
         table, ((tab, layout),) = model.tabs[0].tables[0], of.items()
-        assert lines_known(of) == {"kept": {tab: layout.kept}, "summed": {tab: layout.summed} if layout.summed else {}, "lists": {}}
+        assert lines_known(of) == {"kept": {tab: layout.kept}, "summed": {tab: layout.summed} if layout.summed else {}, "marks": {}, "totals": {}}
         return [line.label for line in table.lines], [line.label for line in table.printed], {row: span for (row, _col), span in layout.summed.items()}
     under = [["Name", "Points"], ["Reds"], ["Ann", 7.0], ["Bob", 4.0], ["Total", 11.0], ["Blues"], ["Cy", 9.0], ["Dee", 3.0], ["Total", 12.0]]
     over = [["Name", "Points"], ["Reds"], ["Total", 11.0], ["Ann", 7.0], ["Bob", 4.0], ["Blues"], ["Total", 12.0], ["Cy", 9.0], ["Dee", 3.0]]
@@ -357,6 +409,67 @@ def test_a_total_the_sheet_prints_stays_one_where_it_is_laid_out_with_its_headin
     assert [_stands_for(closing, at) for at in (2, 3)] == [(0, 1), None], "the second right under a total: no line of its own"
 
 
+def test_a_line_set_apart_is_a_total_where_its_sheet_is_laid_out_with_its_lines_across():
+    """"How many deals were closed in all?" was 24 for 12 with no warning: where the sheet of a team is laid out by its
+    columns, its lead "Dana", whom the sheet sets apart as the sum of the three people over her, was one more column to
+    add up (the review of 2026-12-28). A line the table holds as a total is one there too, a row total that adds up the
+    columns of the lines it stands for, one figure or several under each line, and so is a repeated label's column where
+    it is a total under every heading and a heading's own figure where the heading is a line set apart. Contrastive: a
+    line kept in its list is one more column; negative: a table that prints no total tells of none."""
+    from engine.program.catalog import Catalog
+    from engine.program.index import index_of
+    from engine.sheet.arranged import BY_COLUMN, BY_GROUP, BY_HEADING, lines_known
+    from engine.sheet.names import MEASURE, ROW_TOTAL
+
+    def laid(rows, way, **told):
+        """({a column that is a total: what it adds up}, the other columns of figures, the sets of columns read across)."""
+        book = workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]})
+        _payload, model, of = arranged(compile_workbook(book, **{key: {"Sheet1": held} for key, held in told.items()}), book, compile_workbook)[way]
+        (table,) = Catalog.from_model(model).tables
+        names = [column.name for column in table.columns]
+        totals = {column.name: [names[at] for at in column.adds] for column in table.columns if column.role == ROW_TOTAL}
+        assert bool(lines_known(of)["totals"]) == bool(totals), lines_known(of)
+        return totals, [column.name for column in table.columns if column.role == MEASURE and column.name != "Year"], [[names[at] for at in held if names[at] != "Year"] for held in index_of(table).peer_sets]
+    team = [["Rep", "Deals", "Value"], ["Ann", 3.0, 800.0], ["Bob", 4.0, 1120.0], ["Cy", 5.0, 1115.0], ["Dana", 12.0, 3035.0]]
+    people = ["Ann", "Bob", "Cy"]
+    assert laid(team, BY_COLUMN) == ({"Dana": people}, people, [people]), laid(team, BY_COLUMN)
+    assert laid([team[0], team[-1], *team[1:-1]], BY_COLUMN) == ({"Dana": people}, people, [people])
+    managers = [team[0], ["Kim Shaw", 27.0, 2113.0], ["Ann Low", 15.0, 1234.0], ["Bo Ray", 12.0, 879.0], ["Lee Hart", 31.0, 2422.0], ["Cy Fox", 18.0, 1457.0], ["Dee Pike", 13.0, 965.0]]
+    totals, others, across = laid(managers, BY_COLUMN)
+    assert totals == {"Kim Shaw": ["Kim Shaw: Ann Low", "Kim Shaw: Bo Ray"], "Lee Hart": ["Lee Hart: Cy Fox", "Lee Hart: Dee Pike"]} and across == [others] and len(others) == 4, (totals, others, across)
+    regions = [["Region", "2023", "2024"], ["North"], ["Hull", 1210.0, 1420.0], ["York", 3405.0, 3611.0], ["Goole", 977.0, 1015.0], ["Total", 5592.0, 6046.0], ["South"], ["Bath", 2218.0, 2030.0], ["Wells", 1099.0, 1187.0], ["Total", 3317.0, 3217.0]]
+    totals, others, across = laid(regions, BY_COLUMN)
+    assert totals == {"North: Total": ["North: Hull", "North: York", "North: Goole"], "South: Total": ["South: Bath", "South: Wells"]}, totals
+    assert others in across and ["North: Hull", "North: York", "North: Goole"] in across and not any({"North: Total", "South: Total"} & set(held) for held in across), across
+    halves = [["Rep", "Men", "", "Women", ""], ["", "Deals", "Value", "Deals", "Value"], *([name, *figures, *more] for (name, *figures), more in zip(team[1:], ([2.0, 410.0], [6.0, 905.0], [1.0, 215.0], [9.0, 1530.0])))]
+    totals, others, across = laid(halves, BY_GROUP)
+    assert totals == {f"Dana: {what}": [f"{name}: {what}" for name in people] for what in ("Deals", "Value")} and all([f"{name}: {what}" for name in people] in across for what in ("Deals", "Value")), (totals, across)
+    mines = [["State", "Mines", "Output"], ["Alabama", 41.0, 9120.0], ["Surface", 30.0, 5100.0], ["Underground", 11.0, 4020.0], ["Kentucky", 212.0, 39450.0], ["Surface", 120.0, 21300.0], ["Underground", 92.0, 18150.0],
+             ["Ohio", 33.0, 7755.0], ["Surface", 21.0, 4110.0], ["Underground", 12.0, 3645.0]]
+    assert laid(mines, BY_HEADING)[0] == {what: [f"Surface: {what}", f"Underground: {what}"] for what in ("Mines", "Output")}, laid(mines, BY_HEADING)
+    # contrastive: the loading held her one more of the list; negative: no total at all
+    assert laid(team, BY_COLUMN, kept={(5, 1)}) == ({}, [*people, "Dana"], [[*people, "Dana"]]), laid(team, BY_COLUMN, kept={(5, 1)})
+    assert laid(team[:-1], BY_COLUMN) == ({}, people, [people]), laid(team[:-1], BY_COLUMN)
+
+
+def test_a_total_printed_over_its_lines_stands_for_those_and_not_for_the_block_before():
+    """"Kim Shaw" over her two people and "Lee Hart" over his: laid out with a column for the headings, the sheet was told
+    that Lee Hart's 31 deals are those of Kim Shaw's people, who stand right over him, and held his own two under no one
+    (made-up lists, 2026-12-28). Each total is told of with the lines that are named as its own, over it or under it.
+    Contrastive: totals under their lines stand for those as before, and so does one whose lines name nothing."""
+    from engine.sheet.arranged import WITH_HEADINGS
+    def laid(rows):
+        """[(a line, the lines it stands under)] of the sheet laid out with its headings, the totals after a mark."""
+        book = workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]})
+        table = arranged(compile_workbook(book), book, compile_workbook)[WITH_HEADINGS][1].tabs[0].tables[0]
+        return [(line.label, line.section) for line in table.lines], [line.label for line in table.printed]
+    head, first, second = ["Rep", "Deals", "Value"], [["Ann Low", 15.0, 1234.0], ["Bo Ray", 12.0, 879.0]], [["Cy Fox", 18.0, 1457.0], ["Dee Pike", 13.0, 965.0]]
+    kim, lee = ["Kim Shaw", 27.0, 2113.0], ["Lee Hart", 31.0, 2422.0]
+    named = [("Kim Shaw Ann Low", ("Kim Shaw",)), ("Kim Shaw Bo Ray", ("Kim Shaw",)), ("Lee Hart Cy Fox", ("Lee Hart",)), ("Lee Hart Dee Pike", ("Lee Hart",))]
+    for rows in ([head, kim, *first, lee, *second], [head, *first, kim, *second, lee]):
+        assert laid(rows) == (named, ["Kim Shaw", "Lee Hart"]), laid(rows)
+
+
 def test_number_parser():
     assert parse_number("(1,234.50)").value == -1234.5
     assert parse_number("$1,234").value == 1234 and parse_number("$1,234").currency == "$"
@@ -368,6 +481,125 @@ def test_number_parser():
     assert parse_number("1.5e3").value == 1500
     for text in ("1,23", "12,34,5", "abc", "12 apples", "(5", "", "3-4", "1/2"):
         assert parse_number(text) is None, text
+
+
+FIGURES = [1234.56, 980.5, 12045.0, 7.25, 330.1, 15600.99, 48.0, 2210.4]
+
+
+def _uploaded(cells, header="Amount", beside=("Customer", "K"), name="Data"):
+    """One table as a client uploads it, its cells as text (engine/tables.py table_grid): (its model's tab, the column)."""
+    from engine.tables import table_grid
+    lines = [f"{beside[0]},{header}", *(f'{beside[1]}{at},"{cell}"' for at, cell in enumerate(cells))]
+    tab = compile_workbook(workbook_from_json({"name": "book", "tabs": [table_grid(name, "\n".join(lines) + "\n")]})).tabs[0]
+    return tab, tab.tables[0].columns[1]
+
+
+def _numbers(tab, position=1):
+    return [cell.value if (cell := line.cells.get(position)) is not None and cell.kind == V_NUMBER else None for line in tab.tables[0].lines]
+
+
+def test_a_columns_numbers_are_read_however_its_country_writes_them():
+    """A sheet whose numbers another country writes was read as text, or a thousand times too small: of 39 ways of writing an
+    amount 9 were read right, "1.234,56 €" as text and "1.250" as one and a quarter (2026-12-25; o6 of the outside set,
+    "Berapa total penjualan semua nota?", served with no warning). A column's cells show the mark that stands before its
+    decimals, and it is read by that mark; a unit or a currency beside the number stays the column's."""
+    def swapped(text):
+        return text.translate(str.maketrans(",.", ".,"))
+    thin, hard = "\u202f", "\u00a0"
+    ways = {"1,234.56": lambda v: f"{v:,.2f}", "$1,234.56": lambda v: f"${v:,.2f}", "1,234.56 USD": lambda v: f"{v:,.2f} USD", "Rs. 1,234.56": lambda v: f"Rs. {v:,.2f}",
+            "1.234,56": lambda v: swapped(f"{v:,.2f}"), "1.234,56 €": lambda v: swapped(f"{v:,.2f}") + " €", "€ 1.234,56": lambda v: "€ " + swapped(f"{v:,.2f}"), "R$ 1.234,56": lambda v: "R$ " + swapped(f"{v:,.2f}"),
+            "1234,56": lambda v: f"{v:.2f}".replace(".", ","), "1 234,56": lambda v: f"{v:,.2f}".replace(",", " ").replace(".", ","), "1 234,56 zł": lambda v: f"{v:,.2f}".replace(",", " ").replace(".", ",") + " zł",
+            "1 234,56 € (narrow)": lambda v: f"{v:,.2f}".replace(",", thin).replace(".", ",") + hard + "€", "kr 1 234,56": lambda v: "kr " + f"{v:,.2f}".replace(",", hard).replace(".", ","),
+            "1'234.56": lambda v: f"{v:,.2f}".replace(",", "'"), "CHF 1\u2019234.56": lambda v: "CHF " + f"{v:,.2f}".replace(",", "\u2019"), "１,２３４.５６": lambda v: "".join(chr(ord(c) + 0xfee0) if c.isdigit() else c for c in f"{v:,.2f}")}
+    for name, write in ways.items():
+        tab, column = _uploaded([write(v) for v in FIGURES])
+        assert column.kind == V_NUMBER and _numbers(tab) == FIGURES and not tab.open, (name, _numbers(tab), tab.open)
+    # India's groups, a percent, a dash for no decimals, a minus after the number, the Arabic digits
+    assert _numbers(_uploaded(["₹1,50,000.00", "₹2,75,500.50", "₹980.00"])[0]) == [150000.0, 275500.5, 980.0]
+    assert _numbers(_uploaded(["12,5 %", "7 %", "0,4 %"])[0]) == [0.125, 0.07, 0.004]
+    assert _numbers(_uploaded(["12,- €", "1.250,- €", "7,50 €"])[0]) == [12.0, 1250.0, 7.5]
+    assert _numbers(_uploaded(["1.234,56-", "980,50", "12.045,00-"])[0]) == [-1234.56, 980.5, -12045.0]
+    assert _numbers(_uploaded(["١٢٣٤٫٥", "٩٨٠٫٢٥", "٧٫٥"])[0]) == [1234.5, 980.25, 7.5]
+    # one cell shows the mark for its column: whole thousands beside it are thousands, by either mark
+    assert _numbers(_uploaded(["1.250", "980,50", "12.045"])[0]) == [1250.0, 980.5, 12045.0]
+    assert _numbers(_uploaded(["1,250", "980.50", "12,045"])[0]) == [1250.0, 980.5, 12045.0]
+    assert _numbers(_uploaded(["1.250", "980.5", "12.045"])[0]) == [1.25, 980.5, 12.045]
+    assert _numbers(_uploaded(["1.234.567", "2.345.678", "980.500"])[0]) == [1234567.0, 2345678.0, 980500.0]
+    assert _numbers(_uploaded(["1 234", "12,5", "980"])[0]) == [1234.0, 12.5, 980.0] and _numbers(_uploaded(["1.234.567", "980,50", "12,5"])[0]) == [1234567.0, 980.5, 12.5]
+    assert _uploaded(["1,234", "12,5", "980"])[0].open[2][0] == "12,5", "the comma between thousands in one cell, before a decimal in another: asked"
+    # a slip among many is none: one cell in twenty shows a mark, one in fifty does not, and it asks nothing
+    for slip in ("1,1024", "980,05"):
+        tab, _column = _uploaded([*(f"{at},{250 + at}" for at in range(10, 60)), slip])
+        assert _numbers(tab)[:2] == [10260.0, 11261.0] and _numbers(tab)[-1] is None and not tab.open, (slip, _numbers(tab)[:2], tab.open)
+    # an English sheet of whole thousands is read as it always was, and asks nothing
+    assert _numbers(_uploaded(["1,234", "12,345", "980"])[0]) == [1234.0, 12345.0, 980.0] and not _uploaded(["1,234", "12,345", "980"])[0].open
+
+
+def test_what_is_no_number_stays_as_the_sheet_writes_it():
+    """The other side of the same marks: sizes, versions, parts of a contract, telephone numbers, codes and names hold digits
+    with points, commas and spaces between them and are no amount."""
+    for cells in (["38,40,42", "36,38", "40,42,44"], ["3.0.800", "3.1.2", "2.9.14"], ["244 434 787", "244 434 981", "244 778 213"], ["+34 612 345 678", "+34 655 201 334", "+34 699 120 457"],
+                  ["Table 1", "Table 12", "Table 3"], ["District 18", "District 2", "District 7"], ["T00", "T12", "T3"], ["10.0.0.1", "10.0.0.12", "192.168.1.4"], ["Sec. 4.12", "Sec. 4.13", "Sec. 5.10"],
+                  ["2,1", "0,1", "3,0"], ["100.234.567", "100.234.981", "100.778.213"]):
+        tab, column = _uploaded(cells)
+        assert column.kind == V_TEXT and [line.cells[1].raw for line in tab.tables[0].lines] == cells and not any(_numbers(tab)), (cells, column.kind, _numbers(tab))
+    # neither a list beside its pairs nor a column of names that holds one such cell asks anything
+    assert not _uploaded(["38,40,42", "36,38", "40,42"])[0].open and not _uploaded(["Main St", "Sec. 4.12", "North Rd", "Oak Ln", "East Ave"])[0].open
+    # what nothing says is left open: the three that may be numbers or not, and "1.234", which is one either way
+    assert {cells[0]: _uploaded(cells)[0].open[2][0] for cells in (["244 434 787", "244 434 981"], ["Sec. 4.12", "Sec. 4.13"], ["2,1", "0,1"], ["100.234.567", "100.234.981"], ["2.632", "3.915"])} == {
+        "244 434 787": "1 234", "Sec. 4.12": "Rs. 12.50", "2,1": "12,5", "100.234.567": "1.234.567", "2.632": "1.234"}
+    tab, column = _uploaded(["2.632", "3", "3.915", "2.632", "4", "3.250", "2.875", "3.125", "3.375"])
+    assert column.kind == V_NUMBER and _numbers(tab)[:3] == [2.632, 3.0, 3.915] and tab.open == {2: ("1.234", ("2.632", "3.915", "3.250", "2.875", "3.125", "3", "4"))}, tab.open
+    # a real number, as every workbook's cells come, was read when it was typed: nothing is open
+    assert not _tab([["Student", "GPA"], ["Ann", 2.632], ["Bob", 3.915], ["Cid", 3.004]]).open
+
+
+def test_a_column_that_leaves_open_what_it_writes_is_read_as_the_workbooks_others_are():
+    """"12,5" and "9,8" are numbers on a sheet that writes "1.234,56 €" beside them, on another tab too; "1.250" is 1,250 there
+    and one and a quarter beside "$2,937.44". Nothing is taken from a workbook that shows both marks, or whose own numbers
+    come with fractions, and pairs that all ascend ("38,40", "39,41") may be sizes beside a price."""
+    from engine.tables import table_grid
+
+    def book(*tabs):
+        return compile_workbook(workbook_from_json({"name": "book", "tabs": [table_grid(name, "\n".join(",".join(f'"{cell}"' for cell in row) for row in rows) + "\n") if isinstance(rows[1][1], str) else {"name": name, "rows": rows} for name, rows in tabs]}))
+    areas = ("Areas", [["Store", "Area", "Visitors"], ["Ulm", "12,5", "1.250"], ["Kiel", "9,8", "3.400"], ["Bonn", "31,2", "980"]])
+    german = ("Sales", [["Store", "Sales"], ["Ulm", "1.234,56 €"], ["Kiel", "980,50 €"], ["Bonn", "2.210,40 €"]])
+    english = ("Sales", [["Store", "Sales"], ["Ulm", "$2,937.44"], ["Kiel", "$980.50"], ["Bonn", "$1,210.40"]])
+    typed = ("Sales", [["Store", "Sales"], ["Ulm", 1234.56], ["Kiel", 980.5], ["Bonn", 2210.4]])
+    alone = book(areas).tabs[0]
+    assert sorted(alone.open) == [2, 3] and alone.tables[0].columns[1].kind == V_TEXT and _numbers(alone, 2) == [1.25, 3.4, 980.0]
+    beside = book(areas, german).tabs[0]
+    assert not beside.open and _numbers(beside) == [12.5, 9.8, 31.2] and _numbers(beside, 2) == [1250.0, 3400.0, 980.0]
+    points = book(areas, english).tabs[0]
+    assert not points.open and points.tables[0].columns[1].kind == V_TEXT and _numbers(points, 2) == [1.25, 3.4, 980.0]
+    assert sorted(book(areas, german, english).tabs[0].open) == [2, 3], "both marks shown: asked"
+    assert sorted(book(areas, typed).tabs[0].open) == sorted(book(areas, german, typed).tabs[0].open) == [2, 3], "numbers typed as numbers, a point before their fractions: asked"
+    shoes = ("Shoes", [["Model", "Sizes", "Price"], ["Clog", "38,40", "48,50 €"], ["Boot", "39,41", "1.089,95 €"], ["Loafer", "42", "64,99 €"]])
+    assert book(shoes).tabs[0].open == {2: ("12,5", ("38,40", "39,41", "42"))} and _numbers(book(shoes).tabs[0], 2) == [48.5, 1089.95, 64.99]
+
+
+def test_a_mark_the_loading_asked_for_reads_its_column_again_and_stays_with_it():
+    """What the loading's question says of a column (engine/program/closed.py column_marks) is laid on the first compile: a tab
+    whose cells it reads otherwise is compiled again, one read so already is not, and how sure the reading is stands on the
+    column in this compile and in the next, on a family's column the least of its tabs'."""
+    from engine.tables import table_grid
+    months = [(name, "\n".join(["Store,Sales", *(f'{store},"{cell}"' for store, cell in zip(("Ulm", "Kiel", "Bonn"), cells))]) + "\n")
+              for name, cells in (("Januar", ("12.045", "18.230", "980")), ("Februar", ("13.150", "17.900", "875")))]
+    workbook = workbook_from_json({"name": "book", "tabs": [table_grid(name, text) for name, text in months] + [table_grid("Marks", 'Student,GPA\nAnn,"2.632"\nBob,"3.915"\nCid,"3.004"\n')]})
+    roles: dict[int, dict] = {}
+    before = compile_workbook(workbook, roles=roles)
+    first = list(before.tabs)
+    assert [sorted(tab.open) for tab in first] == [[2], [2], [2]] and _numbers(first[0]) == [12.045, 18.23, 980.0]
+    marks = {"Januar": {2: (",", 0.8)}, "Februar": {2: (",", 0.9)}, "Marks": {2: (".", 0.7)}}
+    after = compile_workbook(workbook, before=before, marks=marks, roles=roles, release=True)
+    assert before.tabs[:2] == [None, None] and after.tabs[2] is first[2], "read by the point already, its tab stands"
+    assert _numbers(after.tabs[0]) == [12045.0, 18230.0, 980.0] and _numbers(after.tabs[2]) == [2.632, 3.915, 3.004] and not after.tabs[0].open
+    assert [tab.tables[0].columns[1].sure for tab in after.tabs] == [0.8, 0.9, 0.7] and after.tabs[0].tables[0].columns[0].sure == 1.0
+    merged = after.families[0].table
+    assert [column.sure for column in merged.columns] == [1.0, 1.0, 0.8]
+    # compiled again for its dates or its groups, a tab keeps its marks and how sure they are
+    again = compile_workbook(workbook, before=after, groups={"Januar": {1: {}}}, roles=roles, release=True)
+    assert _numbers(again.tabs[0]) == [12045.0, 18230.0, 980.0] and again.tabs[0].tables[0].columns[1].sure == 0.8 and again.tabs[1].tables[0].columns[1].sure == 0.9
 
 
 def test_a_minus_that_touches_a_figure_is_its_sign_where_nothing_touches_it_on_the_left():
@@ -413,6 +645,22 @@ def test_period_parser():
     assert (parse_period("1/2/2019 - 3/4/2019").start, parse_period("1/2/2019 - 3/4/2019").end) == ("2019-01-02", "2019-03-04")
     for worded in ("04-MAY-2000", "March 4, 2001", "Q2", "2Q01", "Jul-Sep 02", "summer 2001", "YTD", "Monday", "week 3"):
         assert parse_period(worded) is None, worded
+
+
+def test_a_day_in_digits_is_read_whatever_words_stand_beside_its_time():
+    """A day written in digits with its year last is that day whatever short words stand beside its time of day, in any
+    language's letters, and whatever zone it names: "6/8/2024 5:20 PM" was no day to the first compile, so its sheet was
+    compiled again for it (a sheet of 122,676 lines took 32 seconds more, 2026-12-25). What the words say of the time is
+    read when the workbook is loaded (engine/program/dates.py), never here: the period gives its day alone. Contrast: a
+    line of text that opens with a day, a stretch of time, a day with a word and no time, a time alone and a day no
+    calendar holds are no such day; a time after the figures that are no date is none either."""
+    for text in ("6/8/2024 5:20 PM", "06/08/2024 05:20:11 PM", "6/8/2024 5:20PM", "6/8/2024 5:20 p. m.", "6/8/2024 5:20 p.m. EST", "6/8/2024 5:20 PM (UTC)", "6/8/2024, 17:20", "6/8/2024 17:20 -0500",
+                 "6/8/2024 5:20 PM +02:00", "6/8/2024 17:20:11.250", "6/8/2024 5:20 μ.μ.", "6/8/2024 5:20 오후", "6/8/24 5:20 PM", "6/8/2024 17:20"):
+        period = parse_period(text)
+        assert period is not None and (period.kind, period.start, period.end, period.clock) == (P_DAY, "2024-06-08", "2024-06-08", None), (text, period)
+    assert parse_period("16.05.2024 21:48 Uhr").start == "2024-05-16" and parse_period("16.05.2024, 21:48").start == "2024-05-16"
+    for text in ("6/8/2024 5:20 PM - 6:30 PM", "6/8/2024 5:20 PM meeting with John", "6/8/2024 5:20 PM on 3 floors", "6/8/2024 meeting at 5:20 PM", "6/8/2024 PM", "13/14/2024 5:20 PM", "5:20 PM"):
+        assert parse_period(text) is None, (text, parse_period(text))
 
 
 def test_format_kinds():
@@ -975,6 +1223,14 @@ def test_a_tab_compiled_again_for_its_groups_reads_its_lines_once():
         del reads[:]
         compile_workbook(book, typed, before, groups)
         assert reads == ["Rates", "Dated"], "without the kept roles each tab compiled again reads its lines"
+        # a tab told that a line of its is of the list reads its lines again, and what is kept is that reading: a compile
+        # after it for groups alone takes the lines as this one read them, not as the first did
+        bills, roles, said = workbook_from_json({"name": "book", "tabs": [{"name": "Bills", "rows": BILLS}]}), {}, {"kept": {"Bills": _filled(BILLS, 2)}}
+        first = compile_workbook(bills, roles=roles)
+        listed = compile_workbook(bills, before=first, roles=roles, **said)
+        again = compile_workbook(bills, before=listed, groups={"Bills": {1: {}}}, roles=roles, **said)
+        held = [[line.label for line in model.tabs[0].tables[0].lines] for model in (first, listed, again)]
+        assert held == [["Power", "Water", "Food"], *[["Rent", "Power", "Water", "Food"]] * 2], held
         # the regions set a line's role in place (a data line joined to a repeated header: read a header, set a
         # record): the kept reading is copied before they do, so a compile again takes it as read, not as the last
         # compile left it
@@ -1503,14 +1759,14 @@ def test_a_number_with_a_bracketed_aside_reads_as_its_number():
 
 def test_a_number_is_read_under_any_currency_mark():
     """A pay column written "US$57,500.00" was text (a staff workbook's three pay columns, 2026-12-25): no question could
-    add it, average it or set it beside another. Any currency sign is read, with up to three capital letters before it, on
-    either side of the figure. Contrastive: letters with no sign are words, a cent sign writes a hundredth, a mark on
-    both sides is no number, and "1.200 €" is 1,200 as often as 1.2. Negative: the figure alone reads as before."""
+    add it, average it or set it beside another. Any currency sign is read, with up to three letters before it, on either
+    side of the figure. Contrastive: letters with no sign are words, a cent sign writes a hundredth, a mark on both sides
+    is no number. "1.200 €" is 1.2 by the point and 1,200 by the comma: its column says which. Negative: the figure alone reads as before."""
     for text, value in (("US$57,500.00", 57500), ("A$728", 728), ("HK$ 1,200", 1200), ("R$12.50", 12.5), ("₹1,200", 1200), ("₩ 900", 900), ("-US$5.5", -5.5), ("(US$1,200)", -1200),
-                        ("500 €", 500), ("1,200.50€", 1200.5), ("0.5 €", 0.5), ("$1,234", 1234), ("1,234", 1234)):
+                        ("500 €", 500), ("1,200.50€", 1200.5), ("0.5 €", 0.5), ("$1,234", 1234), ("1,234", 1234), ("us$5", 5), ("Mex$ 1,200", 1200)):
         assert parse_number(text) is not None and parse_number(text).value == value, (text, parse_number(text))
     assert parse_number("US$5").currency == "US$" and parse_number("5 €").currency == "€"
-    for text in ("USD 500", "ABCD$5", "us$5", "50¢", "$5 €", "1.200 €", "5 € 6"):
+    for text in ("USD 500", "ABCD$5", "50¢", "$5 €", "5 € 6"):
         assert parse_number(text) is None, text
     rows = [["Name", "Pay", "Bonus", "Shift"], ["Ann", "US$57,500.00", "€5 million", "USD 4"], ["Bob", "US$19,500.00", "€2 million", "EUR 5"], ["Cal", "US$9,000.00", "−€3 million", "day"],
             ["Dee", "US$100,000.00", "€4 million", "night"]]
@@ -1591,215 +1847,23 @@ def test_a_column_says_how_it_sets_its_thousands_and_decimals_apart():
     order ("1,2", "3,4", the episodes of a disc) are no decimals, and one odd cell among grouped thousands turns none of
     them. Negative: a number spaced any other way, or a comma with no digit on one side, is no number."""
     from engine.program.semantics import cell_text
-    from engine.sheet.values import comma_number, marked_number
+    from engine.sheet.values import COMMA, marked_number, parse_number
     for text, value in (("18 520", 18520), ("1 420 436", 1420436), ("-12 500", -12500), ("12\u00a0500 €", 12500), ("2\u202f396\u202f447*", 2396447)):
-        assert marked_number(text) is not None and marked_number(text).value == value, (text, marked_number(text))
+        assert (parse_number(text) or marked_number(text)).value == value, (text, parse_number(text), marked_number(text))
     for text in ("555 1234", "3 12 500", "18 5200", "12 5", "1 234 56"):
-        assert marked_number(text) is None, (text, marked_number(text))
+        assert parse_number(text) is None and marked_number(text) is None, (text, parse_number(text), marked_number(text))
     for text, value in (("4,02", 4.02), ("39,6", 39.6), ("1.234,56", 1234.56), ("1.234.567", 1234567), ("-0,5%", -0.005), ("12,50 €", 12.5)):
-        assert comma_number(text) is not None and abs(comma_number(text).value - value) < 1e-9, (text, comma_number(text))
-    for text in ("1.38", "1,2,3", "4, 5", ",5", "5,", "4,5 km"):
-        assert comma_number(text) is None, (text, comma_number(text))
+        assert parse_number(text, COMMA) is not None and abs(parse_number(text, COMMA).value - value) < 1e-9, (text, parse_number(text, COMMA))
+    for text in ("1.38", "1,2,3", "4, 5", "5,", "4,5 km"):
+        assert parse_number(text, COMMA) is None, (text, parse_number(text, COMMA))
     rows = [["Town", "People", "Rate", "Discs", "Paid"], ["Elm", "1 420 436", "4,02", "1,2", "1,234"], ["Oak", "317 169", "3,9", "3,4", "2,500"], ["Fir", "850", "12,41", "5,6", "12,5"], ["Ash", "87 850", "1,385", "7,8", "9,750"],
             ["Yew", "1 586", "1.200", "9,10", "3,150"]]
     table = _tab(rows).tables[0]
     assert [c.kind for c in table.columns[:5]] == [V_TEXT, V_NUMBER, V_NUMBER, V_TEXT, V_NUMBER], table.columns
-    assert [line.cells[1].value for line in table.lines] == [1420436.0, 317169.0, 850.0, 87850.0, 1586.0] and cell_text(table.lines[0].cells[1]) == "1 420 436"
-    assert [line.cells[2].value for line in table.lines] == [4.02, 3.9, 12.41, 1.385, 1200.0] and [cell_text(line.cells[2]) for line in table.lines] == ["4,02", "3,9", "12,41", "1.385", "1200"]
+    assert [line.cells[1].value for line in table.lines] == [1420436.0, 317169.0, 850.0, 87850.0, 1586.0] and cell_text(table.lines[0].cells[1]) == "1420436", "as 1,420,436 is shown"
+    assert [line.cells[2].value for line in table.lines] == [4.02, 3.9, 12.41, 1.385, 1200.0] and [cell_text(line.cells[2]) for line in table.lines] == ["4.02", "3.9", "12.41", "1.385", "1200"]
     assert [line.cells[4].value for line in table.lines] == [1234.0, 2500.0, "12,5", 9750.0, 3150.0]
     assert not any(c.name.startswith(("People ", "Rate ")) for c in table.columns), table.columns
-
-
-def test_thousands_parted_as_india_or_switzerland_part_them_are_read():
-    """A ledger kept in India writes "1,23,456" and "₹2,50,463", one kept in Switzerland "1'234'567": each such cell was
-    text. The first shop's line was read into the header, "12,34,567" was a stray that every figure of its column left
-    out, the total was one more shop, and the Swiss column was words (made-up sheets, 2026-12-26). The last three digits
-    are one group, and India parts those before them by twos; an apostrophe, straight or typeset, parts by threes; and
-    a total written so adds the others up. Contrastive: "1,234.5", "1,234,567.89" and "$45,000" are what they were.
-    Negative: a comma that closes no group of three ("1,23", "1,23,45"), a first group of three before one of two, and
-    two kinds of marks in one figure write no number."""
-    for text, value in (("1,23,456", 123456), ("₹2,50,463", 250463), ("12,34,567.50", 1234567.5), ("1,00,00,000", 10_000_000), ("(1,23,456)", -123456), ("1'234'567", 1234567), ("1’234’567.50", 1234567.5), ("12'500", 12500),
-                        ("1,234.5", 1234.5), ("1,234,567.89", 1234567.89), ("$45,000", 45000)):
-        assert parse_number(text) is not None and parse_number(text).value == value, (text, parse_number(text))
-    for text in ("1,23", "1,23,45", "123,45,678", "1,2,345", "1,23,4567", "1,234,56", "1'23", "12'34'567", "1,234'567", "1'234,567"):
-        assert parse_number(text) is None, (text, parse_number(text))
-    rows = [["Shop", "Sales", "Rent", "Umsatz"], ["Pune", "1,23,456", "₹2,50,463", "1'234'567"], ["Agra", "45,000", "₹75,000.50", "45’000"], ["Kochi", "12,34,567", "₹9,500", "950"], ["Surat", "7,500", "₹1,10,000", "12'500.50"],
-            ["Total", "14,10,523", "₹4,44,963.50", "1'293'017.50"]]
-    table = _tab(rows).tables[0]
-    assert [column.kind for column in table.columns] == [V_TEXT, V_NUMBER, V_NUMBER, V_NUMBER] and not table.strays, (table.columns, table.strays)
-    assert [_cells(table, name)[0] for name in rows[0][1:]] == [[123456.0, 45000.0, 1234567.0, 7500.0], [250463.0, 75000.5, 9500.0, 110000.0], [1234567.0, 45000.0, 950.0, 12500.5]], table.lines
-    assert [line.label for line in table.printed] == ["Total"], "a total written as the others are"
-
-
-def test_thousands_parted_by_a_space_of_any_width_are_read():
-    """A French or a Swedish sheet sets its thousands apart by spaces, typed or typeset: no-break, narrow and thin ones,
-    and a unit or decimals after a comma may stand behind them ("12 400 kr", "1 234,50 €"; made-up sheets, 2026-12-26). A
-    column of them is one of numbers, each cell showing what the sheet wrote. Contrastive: two figures a space apart that
-    write no group of three ("18 52") are no number. Negative: one such cell among words is none either: "555 123" is a
-    telephone's as often."""
-    from engine.program.semantics import cell_text
-    from engine.sheet.values import quantity_of
-    for wide, space in (("typed", " "), ("no-break", "\N{NO-BREAK SPACE}"), ("narrow", "\N{NARROW NO-BREAK SPACE}"), ("thin", "\N{THIN SPACE}")):
-        rows = [["Ville", "Habitants", "Loyer", "Budget"], *([name, *(cell.replace(" ", space) for cell in cells)] for name, *cells in (
-            ("Alba", "18 520", "12 400 kr", "1 234,50 €"), ("Brea", "4 310", "9 750 kr", "12 345,00 €"), ("Cova", "950", "800 kr", "999,25 €"), ("Dora", "1 207 400", "1 050 kr", "45 000,75 €")))]
-        table = _tab(rows).tables[0]
-        assert [(column.kind, column.unit) for column in table.columns] == [(V_TEXT, ""), (V_NUMBER, ""), (V_NUMBER, "kr"), (V_NUMBER, "")], (wide, table.columns)
-        assert [_cells(table, name)[0] for name in rows[0][1:]] == [[18520.0, 4310.0, 950.0, 1207400.0], [12400.0, 9750.0, 800.0, 1050.0], [1234.5, 12345.0, 999.25, 45000.75]], (wide, table.lines)
-        assert " ".join(cell_text(table.lines[3].cells[1]).split()) == "1 207 400" and quantity_of(f"12{space}400 kr") == (12400.0, "kr"), (wide, cell_text(table.lines[3].cells[1]), quantity_of(f"12{space}400 kr"))
-    pairs = _tab([["Pair", "Points"], ["a", "18 52"], ["b", "43 10"], ["c", "95 7"], ["d", "12 74"]]).tables[0]
-    assert pairs.columns[1].kind == V_TEXT and [line.cells[1].value for line in pairs.lines] == ["18 52", "43 10", "95 7", "12 74"], pairs.columns
-    names_ = _tab([["Item", "Note"], ["a", "555 123"], ["b", "new"], ["c", "old"], ["d", "worn"], ["e", "lost"]]).tables[0]
-    assert names_.columns[1].kind == V_TEXT and names_.lines[0].cells[1].value == "555 123", names_.columns
-
-
-def test_decimals_after_a_comma_are_read_through_to_the_closing_total():
-    """A price list written "2,50", "11,25", "7,40", "3,35" and closed by "Summe 24,50" held five prices and no total, its
-    sum twice what it is: the commas were read of a table's lines alone, once it was settled which of them are records
-    (made-up, 2026-12-26). A column that writes its decimals so is read before its lines are, the total with the others. In
-    such a column "582.415" is 582,415, and a unit or a currency after the figure stays one. Contrastive: the list
-    written with points is the same table; figures that all read both ways ("1,234", "2,500") are thousands, as English
-    writes them. Negative: pairs in order ("1,2", "3,4"), two such cells, more cells that read both ways than cells that
-    do not, and words between the figures write no decimals after a comma."""
-    from engine.sheet.values import comma_number, decimals_after_comma
-    bills = [["Posten", "Preis"], ["Brot", "2,50"], ["Fisch", "11,25"], ["Milch", "7,40"], ["Obst", "3,35"], ["Summe", "24,50"]]
-    for why, rows in (("commas", bills), ("points", [[cell.replace(",", ".") for cell in row] for row in bills])):
-        table = _tab(rows).tables[0]
-        assert _cells(table, "Preis")[0] == [2.5, 11.25, 7.4, 3.35] and [(line.role, line.cells[1].value) for line in table.printed] == [(TOTAL, 24.5)], (why, table.lines, table.printed)
-    area = _tab([["Ort", "Fläche", "Gewicht"], ["Alt", "582.415", "2,10 kg"], ["Berg", "7,50", "1.250,00 kg"], ["Celle", "12,25", "12,5 kg"], ["Dorf", "3,10", "3 kg"]]).tables[0]
-    assert _cells(area, "Fläche")[0] == [582415.0, 7.5, 12.25, 3.1] and _cells(area, "Gewicht")[0] == [2.1, 1250.0, 12.5, 3.0] and area.columns[2].unit == "kg", (area.columns, area.lines)
-    both = _tab([["Item", "Paid"], ["a", "1,234"], ["b", "2,500"], ["c", "9,750"], ["d", "3,125"]]).tables[0]
-    assert _cells(both, "Paid")[0] == [1234.0, 2500.0, 9750.0, 3125.0], both.lines
-    for text, value in (("582.415", 582415), ("1.234,56", 1234.56), ("1 234,50 €", 1234.5), ("1'234,50", 1234.5), ("0,5", 0.5), ("€ 1.234,56", 1234.56)):
-        assert comma_number(text) is not None and comma_number(text).value == value, (text, comma_number(text))
-    for texts, read in ((("4,02", "3,9", "12,41"), True), (("2,50", "11,25", "7,40", "3,35", "24,50"), True), (("7,50", "12,25", "582.415", "3,10"), True), (("Preise", "4,02", "3,9", "12,41", "Stand Mai"), True),
-                        (("4,02", "1,234", "3,9", "12,41"), True), (("4,02", "3,9"), False), (("1,2", "3,4", "5,6"), False), (("1,234", "2,500", "9,750"), False), (("4,02", "Elm", "Oak", "3,9", "Fir", "12,41"), False),
-                        (("4,02", "1,234", "2,500", "3,750", "9,125", "3,9", "12,41"), False)):
-        assert decimals_after_comma(texts) is read, texts
-
-
-def test_an_amount_with_letters_before_it_is_a_number_where_the_loading_says_what_they_are():
-    """An invoice list writes "Rs. 1,23,456" or "CHF 1'200.00": such a column was text, and nothing could add, rank or
-    compare it (made-up sheets, 2026-12-26). The letters before a number are given beside it as those after one are, and
-    what they are the loading's reading says: a unit, or a power of ten, makes the column one of numbers, and a sheet
-    laid out anew holds the number itself. Contrastive: "Room 12", "Week 3" and "May 5" write a number behind letters too,
-    and with nothing read of these the column is one of names. Negative: letters that touch a plain whole number are a
-    code's ("C4101", "BU1032", "A-1200") and none are given; two currencies stand on no one scale, and a column mostly of
-    words holds no amounts."""
-    from engine.sheet.arranged import BY_COLUMN
-    from engine.sheet.values import lettered_number, prefixed_number, suffixed_number, unsettled_suffixes
-    for text, read in (("USD 1,234.50", (1234.5, "USD")), ("Rs. 1,23,456", (123456.0, "Rs.")), ("Rs.500", (500.0, "Rs.")), ("kr 40", (40.0, "kr")), ("(CHF 1'200.00)", (-1200.0, "CHF")), ("CHF1'200.00", (1200.0, "CHF")),
-                       ("-USD 5.50", (-5.5, "USD")), ("USD -5.50", (-5.5, "USD")), ("EUR 1 234.50", (1234.5, "EUR")), ("Room 12", (12.0, "Room")), ("Week 3", (3.0, "Week"))):
-        assert prefixed_number(text) == (*read, True) == lettered_number(text) and suffixed_number(text) is None, (text, prefixed_number(text))
-    for text in ("C4101", "BU1032", "A-1200", "FY24", "12 kr", "1,234.50", "Elm", "Rs.", "Net thirty 30", "USD 12,5", "(CHF 40"):
-        assert prefixed_number(text) is None, (text, prefixed_number(text))
-    assert lettered_number("€110.5M") == suffixed_number("€110.5M") == (110.5, "M", True)
-
-    def column(cells, says=None):
-        book = workbook_from_json({"name": "book", "tabs": [{"name": "Tab", "rows": [["Item", "Fee", "Kept"], *([f"Item {chr(65 + at)}", cell, 7 * at + 3] for at, cell in enumerate(cells))]}]})
-        model = compile_workbook(book, suffixes={"Tab": {2: says}} if says else None)
-        table = model.tabs[0].tables[0]
-        return table.columns[1].kind, table.columns[1].unit, _cells(table, "Fee")[0], arranged(model, book, compile_workbook)
-    for cells, letters, power, unit, numbers in ((["Rs. 1,23,456", "Rs. 45,000", "Rs. 7,500", "Rs. 12,34,567"], "Rs.", 0, "rs", [123456.0, 45000.0, 7500.0, 1234567.0]), (["CHF 1'200.00", "CHF 850.00", "CHF 12'400.50", "90"], "CHF", 0, "chf", [1200.0, 850.0, 12400.5, 90.0]),
-                                                 (["K 1.5", "K 12", "K 0.8", "K 2"], "K", 3, "", [1500.0, 12000.0, 800.0, 2000.0])):
-        assert unsettled_suffixes(cells) == {letters: [cell for cell in cells if cell != "90"]} and column(cells)[0] == V_TEXT, (cells, unsettled_suffixes(cells), column(cells)[:3])
-        kind, held, read, laid = column(cells, {letters: power})
-        assert (kind, held, read) == (V_NUMBER, unit, numbers), (cells, kind, held, read)
-        assert laid[BY_COLUMN][0].tabs[0].rows[1] == ["Fee", *(cell if cell == "90" else number for cell, number in zip(cells, numbers))], laid[BY_COLUMN][0].tabs[0].rows
-    for cells in (["Room 12", "Room 14", "Room 3", "Room 21"], ["Week 3", "Week 4", "Week 5", "Week 6"], ["May 5", "May 6", "May 7", "May 12"], ["C4101", "C4102", "C4103", "C4110"], ["BU1032", "BU1111", "BU2075", "BU1040"], ["A-1200", "A-1300", "A-1400", "A-1450"]):
-        assert column(cells)[:3] == (V_TEXT, "", cells), (cells, column(cells)[:3])
-    for cells, says in ((["USD 12.50", "EUR 9.00", "USD 8.75", "EUR 4.10"], {"USD": 0, "EUR": 0}), (["USD 12.50", "free", "USD 8.75", "sold", "lent"], {"USD": 0})):
-        assert column(cells, says)[:3] == (V_TEXT, "", cells), (cells, column(cells, says)[:3])
-
-
-def test_a_cell_shows_which_marks_its_sheet_writes_numbers_with():
-    """"Which items cost more than 7,50?" is asked of a sheet that writes "2,50", and its number is read by the marks the
-    sheet's own cells show (2026-12-26): a comma before the decimals, a dot or a space between the thousands, each only
-    where the cell read so is the number the engine holds. Contrastive: "1.200" read as 1.2 shows no such dot, and marks
-    that can be read one way whatever the sheet are none ("1,234.5", "1'234'567", "1,23,456"). Negative: a whole number
-    shows nothing, nor does a text whose figure is not the number read of it."""
-    from engine.sheet.values import number_marks_of
-    for text, number, marks in (("2,50", 2.5, {","}), ("-2,50", -2.5, {","}), ("12,5%", 0.125, {","}), ("2,10 kg", 2.1, {","}), ("1.234,56", 1234.56, {",", "."}), ("1.200", 1200.0, {"."}), ("1.234.567", 1234567.0, {"."}), ("18 520", 18520.0, {" "}),
-                                ("18\N{NO-BREAK SPACE}520", 18520.0, {" "}), ("1\N{NARROW NO-BREAK SPACE}234,50 €", 1234.5, {" ", ","}),
-                                ("1.200", 1.2, set()), ("1,234", 1234.0, set()), ("1,234.5", 1234.5, set()), ("1'234'567", 1234567.0, set()), ("1,23,456", 123456.0, set()), ("45", 45.0, set()), ("2,50", 250.5, set()), ("3-4", 3.0, set())):
-        assert number_marks_of(text, number) == marks, (text, number, number_marks_of(text, number))
-
-
-def test_a_sheet_that_writes_its_decimals_after_a_comma_sets_its_thousands_apart_by_dots():
-    """Quantities written "1.200", "900" and "2.000" beside prices written "2,50" were read as 1.2, 900 and 2, and added up
-    to 908.2 for 4,105 (a made-up price list, 2026-12-25). By itself "1.200" is 1.2, and where the quantities' own column
-    says nothing else, three cells or more of the sheet's other columns that can be read no other way tell: prices, all
-    below ten too ("2,50", "8,75", "6,20"). A column's own cells come first: cities of a million ("1.084.831" beside
-    "331.885"), and villages where every number from a thousand on has a dot and none below it has one ("1.200", "950",
-    "12.800"), of which 950 was the largest beside 12.8 (the review of 2026-12-26). Contrastive: a column that writes
-    decimals after a point ("0.875", "1.38") does so whatever the next column writes, places "3,1" or prices "2,50": a
-    mass of 0.875 was 875, very likely correct. Negative: pairs in order ("1,2", "3,4") and two prices alone say nothing,
-    nor do the numbers two players wore ("41,7", "35,12"), beside which an ERA of "3.125" was 3,125, and neither do an
-    outline's "1.1" and an address of four numbers."""
-    from engine.sheet.values import dotted_columns, pairs_in_order, thousands_dotted
-    def read(rows, name):
-        return _cells(_tab(rows).tables[0], name)[0]
-    names, counts = ["Schrauben", "Muttern", "Dübel", "Haken"], ["1.200", "900", "2.000", "5"]
-    def stock(*prices):
-        return [["Artikel", "Menge", "Preis"], *([name, count, price] for name, count, price in zip(names, counts, prices))]
-    sold = stock("2,50", "8,75", "6,20", "12,40")
-    assert read(sold, "Menge") == [1200.0, 900.0, 2000.0, 5.0] and read(sold, "Preis") == [2.5, 8.75, 6.2, 12.4], (read(sold, "Menge"), read(sold, "Preis"))
-    low = stock("2,50", "8,75", "6,20", "3,10")
-    assert read(low, "Menge") == [1200.0, 900.0, 2000.0, 5.0] and read(low, "Preis") == [2.5, 8.75, 6.2, 3.1], "prices below ten are no pairs"
-    cities = [["Stadt", "Einwohner"], ["Köln", "1.084.831"], ["Essen", "582.415"], ["Bonn", "331.885"], ["Berlin", "3.677.472"], ["Hamburg", "1.892.122"]]
-    assert read(cities, "Einwohner") == [1084831.0, 582415.0, 331885.0, 3677472.0, 1892122.0], read(cities, "Einwohner")
-    villages = [["Pueblo", "Habitantes", "Altura"], ["Alba", "1.200", 1.1], ["Brea", "950", 1.2], ["Cova", "12.800", 1.3], ["Dora", "2.340", 1.4], ["Ella", "780", 1.5]]
-    assert read(villages, "Habitantes") == [1200.0, 950.0, 12800.0, 2340.0, 780.0] and read(villages, "Altura") == [1.1, 1.2, 1.3, 1.4, 1.5], read(villages, "Habitantes")
-    for why, prices in (("a point before the decimals", ("1.38", "8.75", "6.20", "12.40")), ("pairs in order", ("1,2", "3,4", "5,6", "7,8")), ("two prices", ("2,50", "8,75", "", ""))):
-        assert read(stock(*prices), "Menge") == [1.2, 900.0, 2.0, 5.0], (why, read(stock(*prices), "Menge"))
-    for beside in (("3,1", "7,2", "1,4", "9,3"), ("2,50", "8,75", "6,20", "12,40")):
-        samples = [["Sample", "Position", "Mass"], *([name, place, mass] for name, place, mass in zip("abcd", beside, ("1.250", "0.875", "2.340", "12.285")))]
-        assert read(samples, "Mass") == [1.25, 0.875, 2.34, 12.285], (beside, read(samples, "Mass"))
-    for text, dotted in (("1.200", True), ("1.234.567", True), ("1.234,56", True), ("1.38", False), ("12.3456", False), ("2,50", False), ("1.200.5", False)):
-        assert thousands_dotted(text) is dotted, text
-    prices = ["2,50", "8,75", "6,20"]
-    for columns, dotted in (({1: ["1.200"], 2: prices}, {1}), ({1: prices}, set()), ({1: ["1.200", "2.500", "3.750"]}, set()), ({1: ["1.234.567"]}, {1}), ({1: ["1.234,56"]}, {1}),
-                            ({1: ["1.200 kg", "950 kg", "12.800 kg", "3.100 kg"]}, {1}), ({1: ["1.200", "95", "3.100", "4.200", "7"]}, set()), ({1: ["1.1", "1.2", "1.10"], 2: prices}, set()),
-                            ({1: ["0.875", "1.250"], 2: prices}, set()), ({1: ["10.0.0.1", "10.0.0.255"], 2: prices}, set()),
-                            ({1: ["3.125", "2.750"], 2: ["41,7", "22,5", "35,12", "8,3"]}, set()), ({1: ["3.125", "2.750"], 2: ["12,5", "3,1", "8,4"]}, {1}), ({1: ["3.125", "2.750"], 2: ["12,5", "0,25", "8,4"]}, {1})):
-        assert dotted_columns(columns) == dotted, (columns, dotted_columns(columns))
-    for texts, pairs in ((("1,2", "3,4"), True), (("1,2", "3,4", "9,10"), True), (("2,50", "8,75", "6,20"), False), (("4,02", "3,9"), False), (("7,4", "1,2"), False), ((), False)):
-        assert pairs_in_order(texts) is pairs, texts
-
-
-def test_dots_are_read_column_by_column_over_every_table_of_a_tab():
-    """What its dots do was read once for a whole tab: beside prices "3,10" a weight of "0.875" was 875, the heaviest of its
-    list, and a length "2.5" in the table beside it made a stock of "1.200" 1.2, the smallest (made-up lists, 2026-12-26).
-    Each column is read by its own cells, and one that says neither, as "1.200", "900", "2.000", "5" do, by the others of
-    its tab, whichever table they stand in: under it in the same column, or beside it. The upload's reader, which gives a
-    plain number as one before the compiler sees it, reads them the same way. Contrastive: a weight "1.250" beside "0.875"
-    and a length "4.125" beside "2.5" keep their decimals among prices with commas. Negative: beside prices written with
-    points, or two prices alone, or with no other table, the stock is 1.2 as it was."""
-    from engine.tables import table_grid
-
-    def read(rows):
-        """{a column of figures: its values}, over every table of the tab, given whole and as an upload's CSV."""
-        uploaded = table_grid("Lager", "\n".join(",".join(f'"{cell or ""}"' for cell in row) for row in rows))
-        [whole, sent] = [{column.name: _cells(table, column.name)[0] for table in compile_workbook(workbook_from_json({"name": "book", "tabs": [tab]})).tabs[0].tables for column in table.columns if column.kind == V_NUMBER}
-                         for tab in ({"name": "Lager", "rows": rows}, uploaded)]
-        assert whole == sent, (whole, sent)
-        return whole
-    items = ("Schrauben", "Muttern", "Dübel", "Haken")
-    def listed(name, header, cells):
-        return [[name, header], *([item, cell] for item, cell in zip(items, cells))]
-    def beside(*tables):
-        return [[cell for at, table in enumerate(tables) for cell in ([None] * (at > 0) + table[line])] for line in range(5)]
-    stock, prices, lengths = listed("Artikel", "Menge", ("1.200", "900", "2.000", "5")), listed("Ware", "Preis", ("2,50", "8,75", "6,20", "12,40")), listed("Teil", "Länge", ("4.125", "2.5", "3.25", "6.375"))
-    held = {"Menge": [1200.0, 900.0, 2000.0, 5.0], "Preis": [2.5, 8.75, 6.2, 12.4], "Länge": [4.125, 2.5, 3.25, 6.375]}
-    one = [["Teil", "Menge", "Länge", "Preis"], *([row[0], row[1], length[1], price[1]] for row, length, price in zip(stock[1:], lengths[1:], prices[1:]))]
-    assert read(one) == held, read(one)
-    assert read(beside(stock, lengths, prices)) == held, read(beside(stock, lengths, prices))
-    under = [*beside(stock, lengths), [None] * 5, [None] * 5, *([*row, None, None, None] for row in prices)]
-    assert read(under) == held, read(under)
-    weights = [["Teil", "Gewicht", "Preis"], *([item, weight, price] for item, weight, (_name, price) in zip(items, ("1.250", "0.875", "2.340", "12.285"), prices[1:]))]
-    assert read(weights) == {"Gewicht": [1.25, 0.875, 2.34, 12.285], "Preis": held["Preis"]}, read(weights)
-    plain = [1.2, 900.0, 2.0, 5.0]
-    for why, rows in (("prices with points", beside(stock, listed("Ware", "Preis", ("2.50", "8.75", "6.20", "12.40")))), ("two prices", beside(stock, listed("Ware", "Preis", ("2,50", "8,75", None, None)))), ("no other table", stock)):
-        assert read(rows)["Menge"] == plain, (why, read(rows))
 
 
 def test_a_fraction_written_as_one_sign_is_part_of_its_number():
@@ -2530,7 +2594,8 @@ def test_a_line_whose_figures_are_read_out_of_texts_is_named_by_its_name():
         return [line.label for line in table.lines], [line.label for line in table.printed]
     ships = [["Name", "Weight"], ["Ann", "1,370 tons"], ["Bo", "2,000 tons"], ["Cy", "310 tons"], ["Di", "45 tons"]]
     assert named([*ships, ["All ships", "3,725 tons"]]) == (["Ann", "Bo", "Cy", "Di"], ["All ships"]), named([*ships, ["All ships", "3,725 tons"]])
-    assert named([["Posten", "Preis"], ["Brot", "2,50"], ["Fisch", "11,25"], ["Milch", "7,40"], ["Obst", "3,35"], ["Summe", "24,50"]]) == (["Brot", "Fisch", "Milch", "Obst"], ["Summe"])
+    (bills,) = _read_by([["Posten", "Preis"], ["Brot", "2,50"], ["Fisch", "11,25"], ["Milch", "7,40"], ["Obst", "3,35"], ["Summe", "24,50"]], {2: ","}).tables
+    assert ([line.label for line in bills.lines], [line.label for line in bills.printed]) == (["Brot", "Fisch", "Milch", "Obst"], ["Summe"]), (bills.lines, bills.printed)
     yards = [["Yard", *ships[0]], *([yard, *ship] for yard, ship in zip(("North", None, None, "South"), ships[1:])), [None, "Ed", "77 tons"], [None, "Flo", "90 tons"]]
     assert named(yards) == (["North Ann", "Bo", "Cy", "South Di", "Ed", "Flo"], []), named(yards)
     assert named([*ships, ["Ed", "not weighed"]])[0] == ["Ann", "Bo", "Cy", "Di", "Ed not weighed"], named([*ships, ["Ed", "not weighed"]])
@@ -2538,7 +2603,10 @@ def test_a_line_whose_figures_are_read_out_of_texts_is_named_by_its_name():
     assert named(remarks)[0] == ["Ann late", "Bo on time", "Cy late", "Di lost"], named(remarks)
     paid = [["Item", "Paid"], ["Desk", "Rs. 1,23,456"], ["Lamp", "Rs. 45,000"], ["Sofa", "Rs. 7,500"], ["Rug", "Rs. 9,12,000"]]
     book = workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": paid}]})
-    for suffixes, labels in (({"Sheet1": {2: {"Rs.": 0}}}, ["Desk", "Lamp", "Sofa", "Rug"]), ({}, [f"{item} {amount}" for item, amount in paid[1:]])):
+    assert [line.label for line in compile_workbook(book).tabs[0].tables[0].lines] == ["Desk", "Lamp", "Sofa", "Rug"], "amounts, as the cells say"
+    paid = [["Item", "Paid"], ["Desk", "kr 40"], ["Lamp", "kr 25"], ["Sofa", "kr 310"], ["Rug", "kr 18"]]
+    book = workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": paid}]})
+    for suffixes, labels in (({"Sheet1": {2: {"kr": 0}}}, ["Desk", "Lamp", "Sofa", "Rug"]), ({}, [f"{item} {amount}" for item, amount in paid[1:]])):
         assert [line.label for line in compile_workbook(book, suffixes=suffixes).tabs[0].tables[0].lines] == labels, (suffixes, [line.label for line in compile_workbook(book, suffixes=suffixes).tabs[0].tables[0].lines])
     assert named([["Name", "Room"], ["Ann", "Room 12"], ["Bo", "Room 14"], ["Cy", "Room 3"], ["Di", "Room 21"]])[0] == ["Ann Room 12", "Bo Room 14", "Cy Room 3", "Di Room 21"]
     assert named([["Year", "Leeds", "York", "Bath"], [2001, 34, 19, 27], [2002, 41, 22, 25], [2003, "–", "–", "–"], [2004, 39, "—", 31], [2005, 44, 28, 36]]) == ([""] * 5, [])
@@ -2843,6 +2911,30 @@ def test_rule_lines_are_spacers_and_never_names():
     assert [c.name for c in table.columns] == ["Cnterparty", "Deal", "Volume"]
     assert [line.row for line in table.lines] == [3, 5, 6, 8, 9, 10, 11] and not table.printed      # one line's figure again is no total any arithmetic shows
     assert model.lines[1].role == names.BLANK and names.S_RULE_LINE in model.lines[1].signals
+
+
+def test_a_line_of_marks_beside_its_number_is_a_line_of_the_list_where_the_loading_says_so():
+    """"How many lanes are there?" was 7 for 8, very likely correct, and "which lane is empty" none: "4 | - | -", a lane
+    with no swimmer, was left out as the blank line a program prints between two counties, "9 | . | . | ." (the review of
+    2026-12-28). Which of the two it is only the header says ("Lane", "Line"), so the lines left out are told with the
+    column that numbers them, for the loading to ask, and stay where it holds them lines of the list, on the last line of
+    the list too. Contrastive: a line that writes anything beside its marks was never left out. Negative: a list with no
+    such line tells of none."""
+    from engine.sheet.compiler import blank_lines
+    def lanes(*lines):
+        return [["Lane", "Swimmer", "Time"], *([float(at), *line] for at, line in enumerate(lines, 1))]
+    def told(rows, **known):
+        """(the numbers of the table's records, [(the numbering column, the numbers of the lines left out)])."""
+        tab = compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Heat", "rows": rows}]}), **known).tabs[0]
+        return [line.cells[0].value for line in tab.tables[0].lines], [(marked[0][1].name, [cell.value for _line, _column, cell in marked]) for _table, marked in blank_lines(tab)]
+    ann, bob, cy, none = ("Ann", 61.2), ("Bob", 63.4), ("Cy", 60.8), ("-", "-")
+    heat = lanes(ann, bob, cy, none, ("Dee", 65.1), ("--", "–"), ("Eve", 62.0), none)
+    assert told(heat) == ([1, 2, 3, 5, 7], [("Lane", [4, 6, 8])]), told(heat)
+    assert told(heat, kept={"Heat": {(5, 1), (7, 1), (9, 1)}}) == ([1, 2, 3, 4, 5, 6, 7, 8], []), told(heat, kept={"Heat": {(5, 1), (7, 1), (9, 1)}})
+    # contrastive, negative
+    for beside in (("-", 64.0), ("n/a", "n/a"), ("free", "-")):
+        assert told(lanes(ann, bob, cy, beside, ("Dee", 65.1))) == ([1, 2, 3, 4, 5], []), told(lanes(ann, bob, cy, beside, ("Dee", 65.1)))
+    assert told(lanes(ann, bob, cy)) == ([1, 2, 3], []), told(lanes(ann, bob, cy))
 
 
 def test_a_subtotal_names_the_lines_it_adds_up():
@@ -4097,7 +4189,7 @@ def test_a_label_alone_over_figures_heads_them_where_the_loading_says_so():
         labels = lone_labels(plain.tabs[0])
         assert [next(iter(line.cells.values())).value for line in labels] == " / ".join(sections).split(" / "), (rows[0], [line.row for line in labels])
         assert not any(line.section for line in plain.tabs[0].tables[0].lines) and len(plain.tabs[0].tables[0].lines) == len(rows) - 1, "each a line of the list"
-        read = model({"S": {(cell.row, cell.col) for line in labels for cell in line.cells.values()}}, S=rows).tabs[0]
+        read = model({"S": {(line.row, next(iter(line.cells))) for line in labels}}, S=rows).tabs[0]
         added: dict[str, float] = {}
         for line in read.tables[0].lines:
             added[" / ".join(line.section)] = added.get(" / ".join(line.section), 0) + line.cells[1].value
@@ -4630,6 +4722,48 @@ def test_a_family_says_how_much_its_members_repeat_each_other():
     book = compile_workbook(workbook_from_json({"name": "w", "tabs": [day("Jan 01", 100), day("Jan 02", 200), day("Jan 03", 300)]}))
     assert len(book.families) == 1 and not book.families[0].adds_twice and book.families[0].overlap[0].repeated == 0.0
     assert len(book.families[0].table.lines) == 36
+
+
+def _days_of(texts, **more):
+    """The days a tab's column of these texts reads as, beside a column of names and one of numbers."""
+    table = _tab([["Order", "Placed", "Total"], *([f"o{i}", text, 10.0 + i] for i, text in enumerate(texts))], **more).tables[0]
+    return [line.cells[1].period and (line.cells[1].period.start, line.cells[1].period.end) for line in sorted((*table.lines, *table.printed), key=lambda line: line.row)]
+
+
+def test_a_columns_days_in_digits_are_read_in_the_one_order_its_cells_show():
+    """Each cell was read alone, month first unless its first number was above 12: of one German column "24.03.2022" was 24
+    March and "12.05.2022" 5 December, and a count of the spring's orders said 14 for 12, marked very likely correct. A
+    column where one cell can only be day first, and none only month first, writes them all so. 46 questions over nine
+    sheets of British, Indian, Brazilian, German and American dates: 23 right before (21 wrong with no warning), 46 after
+    (2026-12-25)."""
+    def single(texts):
+        return [held and held[0] for held in _days_of(texts)]
+    march, may = "2022-03-24", "2022-05-12"
+    for shows, quiet in (("24.03.2022", "12.05.2022"), ("24/03/2022", "12/05/2022"), ("24-03-2022", "12-05-2022"), ("24.3.22", "12.5.22"),
+                         ("24/03/2022 14:30", "12/05/2022 09:10:05")):
+        assert single([quiet, shows, quiet]) == [may, march, may], (shows, quiet)
+    assert single(["12/5/2022", "3/24/2022"]) == ["2022-12-05", march], "a column that shows the month first is read as before"
+    assert single(["12/05/2022", "08/09/2022"]) == ["2022-12-05", "2022-08-09"], "nothing shown: the month first, as before"
+    assert single(["12/05/2022", "24/03/2022", "3/24/2022"]) == ["2022-12-05", march, march], "both kinds shown: each alone"
+    assert single(["2022-05-12", "24/03/2022", "12/05/2022"]) == [may, march, may]
+    # the ends of a range too: read month first, "10/05/2022 - 16/05/2022" ends before it starts and named no period
+    assert _days_of(["03/05/2022 - 09/05/2022", "10/05/2022 - 16/05/2022"]) == [("2022-05-03", "2022-05-09"), ("2022-05-10", "2022-05-16")]
+    # a day with no year holds no ISO day, and its month and day all the same
+    table = _tab([["Order", "Placed", "Total"], ["a", "24/3", 1.0], ["b", "5/4", 2.0], ["c", "7/12", 3.0]]).tables[0]
+    assert [(line.cells[1].period.month, line.cells[1].period.day) for line in table.lines] == [(3, 24), (4, 5), (12, 7)]
+    # tabs named by day are one column of the family they make
+    def day(name, base):
+        return {"name": name, "rows": [["Deal", "Vol"]] + [[f"d{i}", base + i] for i in range(12)]}
+
+    def named(*names):
+        family = compile_workbook(workbook_from_json({"name": "w", "tabs": [day(name, 100 * (i + 1)) for i, name in enumerate(names)]})).families[0].table
+        return sorted({line.cells[0].period.start for line in family.lines})
+    assert named("01.02.2022", "12.02.2022", "24.02.2022") == ["2022-02-01", "2022-02-12", "2022-02-24"]
+    assert named("2-1-2022", "2-12-2022", "2-24-2022") == ["2022-02-01", "2022-02-12", "2022-02-24"]
+    # what is no day in digits says nothing: a fraction, a version, a score, a year first, a number alone
+    assert [day_figures(text) for text in ("24/03/2022 12:00:00 AM", "24.03.2022, 14:30", "3/4", "2022-05-12", "10.5", "3-1", "12", "", "24")] == [
+        ((24, 3),), ((24, 3),), ((3, 4),), (), (), (), (), (), ()]
+    assert (days_first([(24, 3), (5, 4)]), days_first([(3, 24), (5, 4)]), days_first([(5, 4)]), days_first([(24, 3), (3, 24)]), days_first([])) == (True, False, None, None, None)
 
 
 def test_a_date_from_the_clock_is_no_as_of():
@@ -5187,6 +5321,78 @@ def _cells(table, name, lines=None):
 SHIFTS = [["Date", "In", "Out", "Hours"], ["2/16/2023", "4:12", "8:02", "3:50"], ["2/20/2023", "4:15", "8:10", "3:55"], ["2/21/2023", "4:07", "8:20", "4:13"], ["3/1/2023", "4:10", "8:31", "4:21"]]
 
 
+def _set_apart(rows, groups=None):
+    """({a record's label: what it stands under}, {a total's label: what it stands under}) of a one-tab workbook's one table, by row."""
+    model = compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]}), groups={"Sheet1": groups} if groups else None)
+    (table,) = model.tabs[0].tables
+    return tuple([(line.label, line.section) for line in lines] for lines in (table.lines, table.printed))
+
+
+def test_a_december_among_months_is_a_month_and_among_seasons_a_season():
+    """"2011-12" is the month after "2011-11" and the season after "2010-11": a series of months read its December as a line
+    with a key of another kind, a total left out of every sum (2026-12-25). The other cells of its column say which."""
+    sales = [["Month", "Sales"], *([f"2011-{at:02d}", 5.0 + at] for at in range(9, 13)), ["2012-01", 6.0], ["2012-02", 4.0]]
+    held, column = _cells(_table(sales), "Month")
+    assert held == ["2011-09", "2011-10", "2011-11", "2011-12", "2012-01", "2012-02"]
+    assert [line.cells[0].period.start for line in _table(sales).lines] == ["2011-09-01", "2011-10-01", "2011-11-01", "2011-12-01", "2012-01-01", "2012-02-01"]
+    seasons = _table([["Season", "Goals"], ["2009-10", 5.0], ["2010-11", 7.0], ["2011-12", 9.0], ["2012-13", 11.0]])
+    assert [line.cells[0].period for line in seasons.lines] == [None] * 4
+
+
+def test_a_total_over_its_one_part_is_a_total_where_others_have_two():
+    """"Alaska" over its one kind of mine, "Surface", is that kind's total as "Alabama" is over two, and was a record beside
+    it, its tons twice in every sum: a line no arithmetic of its own tells from its neighbour. The parts are the labels
+    that stand under two totals or more. Contrastive: the same line over a label that is no such part, or over figures
+    that are not its own, is a record of the list."""
+    mines = [["Mine", "Mines", "Tons"], ["Alabama", 12, 7349.5], ["Underground", 8, 4210.2], ["Surface", 4, 3139.3], ["Alaska", 1, 1177.4], ["Surface", 1, 1177.4],
+             ["Colorado", 9, 9012.6], ["Underground", 6, 8011.4], ["Surface", 3, 1001.2]]
+    records, printed = _set_apart(mines)
+    assert printed == [("Alabama", ()), ("Alaska", ()), ("Colorado", ())]
+    assert records == [("Underground", ("Alabama",)), ("Surface", ("Alabama",)), ("Surface", ("Alaska",)), ("Underground", ("Colorado",)), ("Surface", ("Colorado",))]
+    for at, other in ((5, ["Placer", 1, 1177.4]), (5, ["Surface", 1, 1064.8])):
+        records, printed = _set_apart([other if row == at else line for row, line in enumerate(mines)])
+        assert ("Alaska", ()) in records and [label for label, _section in printed] == ["Alabama", "Colorado"], (records, printed)
+
+
+def test_a_county_over_its_two_parts_names_them_and_the_towns_of_one():
+    """A year's lines hold a county, its unincorporated and its incorporated part, and the towns of that ("Adams County",
+    a list of building permits): the names the loading reads as standing for others each name the lines they add up, the
+    towns both, a part the county alone. Contrastive: read of none, only what the arithmetic ties is set apart."""
+    rows = [["Year", "Place", "Permits", "Units"]]
+    for year, towns in ((2020, ((3, 5), (4, 7), (6, 11))), (2021, ((2, 4), (5, 9), (7, 12))), (2022, ((8, 13), (9, 17), (1, 2)))):
+        permits, units = (sum(town[at] for town in towns) for at in (0, 1))
+        rows += [[year, "Adams County", permits + 10, units + 21], [year, "Unincorporated Adams County", 10, 21], [year, "Incorporated Adams County", permits, units],
+                 *([year, name, *town] for name, town in zip(("Hull", "York", "Bern"), towns))]
+    records, printed = _set_apart(rows, {2: {f"{part}Adams County": 0.95 for part in ("", "Unincorporated ", "Incorporated ")}})
+    assert records == [(name, ("Adams County", "Incorporated Adams County")) for _year in range(3) for name in ("Hull", "York", "Bern")]
+    assert printed == [("Adams County", ()), ("Unincorporated Adams County", ("Adams County",)), ("Incorporated Adams County", ("Adams County",))] * 3
+    assert len(_set_apart(rows)[0]) > 9
+
+
+def test_a_total_whose_code_says_its_name_again_is_beside_the_lines_of_every_code():
+    """"COLORADO STATE" stands under county code 0, a code no other line has, so by its year and its code it is alone: the
+    code says the state again. Its lines stand beside those of its year, whether or not their births add up to its own.
+    Contrastive: a name the loading does not read so stays a record."""
+    rows = [["Year", "Code", "Name", "Births"]]
+    for year, births in ((2019, (31, 22, 17)), (2020, (33, 25, 14)), (2021, (36, 21, 19))):
+        rows += [[year, 0, "COLORADO STATE", sum(births) + 6], *([year, code, name, held] for (code, name), held in zip(((1, "HULL"), (5, "HULL"), (5, "YORK")), births))]     # one town's name under two codes
+    records, printed = _set_apart(rows, {3: {"COLORADO STATE": 0.95}})
+    assert [label for label, _section in records] == ["HULL", "HULL", "YORK"] * 3 and [label for label, _section in printed] == ["COLORADO STATE"] * 3
+    assert len(_set_apart(rows)[0]) == 12 and not _set_apart(rows)[1]
+
+
+def test_a_line_at_the_end_that_adds_up_every_record_of_one_kind_is_a_total():
+    """"Unincorporated State Total" closes a list whose kinds stand mixed, so it adds up no run of lines, and was a record of
+    its own: every place of one kind adds up to it. Contrastive: with one figure off by one it is a record."""
+    rows = [["Place", "Kind", "Permits", "Units"], ["Hull", "town", 132, 2415], ["Moor", "rural", 87, 1263], ["York", "town", 241, 3172], ["Fell", "rural", 64, 954], ["Bern", "town", 118, 2093],
+            ["Glen", "rural", 73, 1187], ["Cove", "town", 209, 2871], ["Dale", "rural", 52, 846]]
+    total = ["Outside any town", None, 87 + 64 + 73 + 52, 1263 + 954 + 1187 + 846]
+    records, printed = _set_apart([*rows, total])
+    assert [label for label, _section in printed] == ["Outside any town"] and len(records) == 8, (records, printed)
+    records, printed = _set_apart([*rows, [*total[:3], total[3] + 40]])
+    assert not printed and len(records) == 9, (records, printed)
+
+
 def test_a_time_on_the_day_a_program_counts_from_is_that_time():
     """A sheet's program keeps a time as a part of a day, so an importer writes 4:08 as "1899-12-31T04:08:00.000" and the
     whole workbook as 0.1722 under a time format. Read as dates, a timesheet's clock-ins and its hours were one day of
@@ -5425,7 +5631,9 @@ def test_a_stamp_by_the_twelve_hour_clock_is_a_day():
         assert parse_period(text).start == "2023-01-07", text
     log = _table([["Received", "Calls"], ["1/7/2023 5:59 PM", 4.0], ["1/19/2023 8:05 AM", 2.0]])
     assert log.columns[0].kind == DATE and log.lines[0].cells[0].raw == "1/7/2023 5:59 PM"
-    assert all(parse_period(text) is None for text in ("1/7/2023 5:59 PM, late", "1/7/2023 PM", "1/7/2023 5:59 sharp", "13/13/2023 5:59 PM"))
+    # contrastive: two short words beside the time leave the day read, whatever they say of the time; a sentence that opens with a day is none
+    assert all(parse_period(text).start == "2023-01-07" for text in ("1/7/2023 5:59 Uhr", "1/7/2023 5:59 PM EST", "1/7/2023 5:59 PM, late"))
+    assert all(parse_period(text) is None for text in ("1/7/2023 5:59 PM, late again that day", "1/7/2023 PM", "13/13/2023 5:59 PM"))
 
 
 def test_each_reading_of_a_tables_cells_is_made():
@@ -5582,20 +5790,165 @@ def test_a_list_its_lines_part_into_blocks_holds_their_totals():
     assert "Kim Shaw" not in [line.label for line in table.printed]
 
 
-def test_the_marks_of_a_figure_are_read_in_its_magnitude_and_a_columns_in_any_order():
-    """"Wer ist mehr als 1,5 Mio. wert?" kept its comma on a sheet of "1,2 Mio." and "850 Tsd.", since 1.2 is not the
-    1,200,000 the cell is held as, and whether a column writes its decimals after a comma turned on which cell stood
-    first (two of a test writer's findings, 2026-12-26). The figure a cell writes is its number less so many powers of ten,
-    and every cell of a column speaks. Contrastive: "1.2m" and "2.5 Mio." write their decimals after a point. Negative:
-    where both readings of a cell are its number in a magnitude, neither is told."""
-    from engine.sheet.values import decimals_after_comma, number_marks_of, prefixed_number
-    for text, number, marks in (("1,2 Mio.", 1.2e6, {","}), ("2,75 Mio.", 2.75e6, {","}), ("3,5 lakh", 350000.0, {","}), ("1.234,5 Mio.", 1.2345e9, {",", "."}), ("12,34%", 0.1234, {","}),
-                                ("1.200", 1200.0, {"."}), ("1.200", 1.2, set()), ("850 Tsd.", 850000.0, set()), ("1.2m", 1.2e6, set()), ("2.5 Mio.", 2.5e6, set()), ("1.234 Mio.", 1.234e9, set())):
-        assert number_marks_of(text, number) == marks, (text, number_marks_of(text, number))
+def test_thousands_parted_as_india_or_switzerland_part_them_are_read():
+    """A ledger kept in India writes "1,23,456" and "₹2,50,463", one kept in Switzerland "1'234'567": each such cell was
+    text. The first shop's line was read into the header, "12,34,567" was a stray that every figure of its column left
+    out, the total was one more shop, and the Swiss column was words (made-up sheets, 2026-12-26). The last three digits
+    are one group, and India parts those before them by twos; an apostrophe, straight or typeset, parts by threes; and
+    a total written so adds the others up. Contrastive: "1,234.5", "1,234,567.89" and "$45,000" are what they were.
+    Negative: a comma that closes no group of three ("1,23", "1,23,45"), a first group of three before one of two, and
+    two kinds of marks in one figure write no number."""
+    for text, value in (("1,23,456", 123456), ("₹2,50,463", 250463), ("12,34,567.50", 1234567.5), ("1,00,00,000", 10_000_000), ("(1,23,456)", -123456), ("1'234'567", 1234567), ("1’234’567.50", 1234567.5), ("12'500", 12500),
+                        ("1,234.5", 1234.5), ("1,234,567.89", 1234567.89), ("$45,000", 45000)):
+        assert parse_number(text) is not None and parse_number(text).value == value, (text, parse_number(text))
+    for text in ("1,23", "1,23,45", "123,45,678", "1,2,345", "1,23,4567", "1,234,56", "1'23", "12'34'567", "1,234'567", "1'234,567"):
+        assert parse_number(text) is None, (text, parse_number(text))
+    rows = [["Shop", "Sales", "Rent", "Umsatz"], ["Pune", "1,23,456", "₹2,50,463", "1'234'567"], ["Agra", "45,000", "₹75,000.50", "45’000"], ["Kochi", "12,34,567", "₹9,500", "950"], ["Surat", "7,500", "₹1,10,000", "12'500.50"],
+            ["Total", "14,10,523", "₹4,44,963.50", "1'293'017.50"]]
+    table = _tab(rows).tables[0]
+    assert [column.kind for column in table.columns] == [V_TEXT, V_NUMBER, V_NUMBER, V_NUMBER] and not table.strays, (table.columns, table.strays)
+    assert [_cells(table, name)[0] for name in rows[0][1:]] == [[123456.0, 45000.0, 1234567.0, 7500.0], [250463.0, 75000.5, 9500.0, 110000.0], [1234567.0, 45000.0, 950.0, 12500.5]], table.lines
+    assert [line.label for line in table.printed] == ["Total"], "a total written as the others are"
+
+
+def test_thousands_parted_by_a_space_of_any_width_are_read():
+    """A French or a Swedish sheet sets its thousands apart by spaces, typed or typeset: no-break, narrow and thin ones,
+    and a unit or decimals after a comma may stand behind them ("12 400 kr", "1 234,50 €"; made-up sheets, 2026-12-26). A
+    column of them is one of numbers, each cell the number it writes, in its unit as the sheet wrote it. Contrastive: two
+    figures a space apart that write no group of three ("18 52") are no number. Negative: one such cell among words is
+    none either: "555 123" is a telephone's as often."""
+    from engine.program.semantics import cell_text
+    from engine.sheet.values import quantity_of
+    for wide, space in (("typed", " "), ("no-break", "\N{NO-BREAK SPACE}"), ("narrow", "\N{NARROW NO-BREAK SPACE}"), ("thin", "\N{THIN SPACE}")):
+        rows = [["Ville", "Habitants", "Loyer", "Budget"], *([name, *(cell.replace(" ", space) for cell in cells)] for name, *cells in (
+            ("Alba", "18 520", "12 400 kr", "1 234,50 €"), ("Brea", "4 310", "9 750 kr", "12 345,00 €"), ("Cova", "950", "800 kr", "999,25 €"), ("Dora", "1 207 400", "1 050 kr", "45 000,75 €")))]
+        table = _tab(rows).tables[0]
+        assert [(column.kind, column.unit) for column in table.columns] == [(V_TEXT, ""), (V_NUMBER, ""), (V_NUMBER, "kr"), (V_NUMBER, "")], (wide, table.columns)
+        assert [_cells(table, name)[0] for name in rows[0][1:]] == [[18520.0, 4310.0, 950.0, 1207400.0], [12400.0, 9750.0, 800.0, 1050.0], [1234.5, 12345.0, 999.25, 45000.75]], (wide, table.lines)
+        assert [" ".join(cell_text(table.lines[3].cells[position]).split()) for position in (1, 2, 3)] == ["1207400", "1 050 kr", "45000.75"] and quantity_of(f"12{space}400 kr") == (12400.0, "kr"), (wide, table.lines[3])
+    pairs = _tab([["Pair", "Points"], ["a", "18 52"], ["b", "43 10"], ["c", "95 7"], ["d", "12 74"]]).tables[0]
+    assert pairs.columns[1].kind == V_TEXT and [line.cells[1].value for line in pairs.lines] == ["18 52", "43 10", "95 7", "12 74"], pairs.columns
+    names_ = _tab([["Item", "Note"], ["a", "555 123"], ["b", "new"], ["c", "old"], ["d", "worn"], ["e", "lost"]]).tables[0]
+    assert names_.columns[1].kind == V_TEXT and names_.lines[0].cells[1].value == "555 123", names_.columns
+
+
+def _read_by(rows, marks=None, suffixes=None):
+    """The one tab of a workbook as its loading reads it: ``marks`` {sheet column: what it was read to write before its
+    decimals}, ``suffixes`` {sheet column: {letters: the power of ten they are, 0 for a unit}}."""
+    book = workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]})
+    return compile_workbook(book, marks={"Sheet1": {column: (mark, 0.97) for column, mark in (marks or {}).items()}}, suffixes={"Sheet1": suffixes or {}}).tabs[0]
+
+
+def test_decimals_after_a_comma_are_read_through_to_the_closing_total():
+    """A price list written "2,50", "11,25", "7,40", "3,35" and closed by "Summe 24,50" held five prices and no total, its
+    sum twice what it is, where the commas were read of a table's lines alone, once it was settled which of them are
+    records (made-up, 2026-12-26). The column the loading reads so is read before its lines are, the total with the others.
+    Of a list with one cell that can be nothing else, "582.415" beside "7,50", nothing is asked, and a unit after the
+    figure stays one. Contrastive: the list written with points is the same table, with nothing to ask; figures that all
+    read both ways ("1,234", "2,500") are thousands, as English writes them. Negative: unasked, or read as two figures a
+    cell, the list has no total."""
+    bills = [["Posten", "Preis"], ["Brot", "2,50"], ["Fisch", "11,25"], ["Milch", "7,40"], ["Obst", "3,35"], ["Summe", "24,50"]]
+    for why, tab in (("commas", _read_by(bills, {2: ","})), ("points", _read_by([[cell.replace(",", ".") for cell in row] for row in bills]))):
+        (table,) = tab.tables
+        assert _cells(table, "Preis")[0] == [2.5, 11.25, 7.4, 3.35] and [(line.role, line.cells[1].value) for line in table.printed] == [(TOTAL, 24.5)] and not tab.open, (why, table.lines, table.printed)
+    area = _read_by([["Ort", "Fläche", "Gewicht"], ["Alt", "582.415", "2,10 kg"], ["Berg", "7,50", "1.250,00 kg"], ["Celle", "12,25", "12,5 kg"], ["Dorf", "3,10", "3 kg"]])
+    (table,) = area.tables
+    assert _cells(table, "Fläche")[0] == [582415.0, 7.5, 12.25, 3.1] and _cells(table, "Gewicht")[0] == [2.1, 1250.0, 12.5, 3.0] and table.columns[2].unit == "kg" and not area.open, (table.columns, table.lines)
+    both = _read_by([["Item", "Paid"], ["a", "1,234"], ["b", "2,500"], ["c", "9,750"], ["d", "3,125"]])
+    assert _cells(both.tables[0], "Paid")[0] == [1234.0, 2500.0, 9750.0, 3125.0], both.tables[0].lines
+    for why, marks in (("unasked", {}), ("two figures a cell", {2: "."})):
+        tab = _read_by(bills, marks)
+        assert not tab.tables[0].printed and _cells(tab.tables[0], "Preis")[0] == ["2,50", "11,25", "7,40", "3,35", "24,50"] and bool(tab.open) == (why == "unasked"), (why, tab.tables[0].lines, tab.open)
+
+
+def test_an_amount_with_letters_before_it_is_a_number_where_the_loading_says_what_they_are():
+    """An invoice list writes "Rs. 1,23,456" or "CHF 1'200.00": such a column was text, and nothing could add, rank or
+    compare it (made-up sheets, 2026-12-26). The letters before a number are given beside it as those after one are; what
+    they are the cells say where one of them writes an amount ("Rs. 1,23,456") or a currency's code, and else the
+    loading's reading: a unit, or a power of ten, makes the column one of numbers, and a sheet laid out anew holds the
+    number itself. A column that leaves the letters out of one cell in four ("90" among three of "CHF 850.00") is told by
+    that reading too, the compiler taking a unit by itself where 4 in 5 state it. Contrastive: "Room 12", "Week 3" and "May 5" write a
+    number behind letters too, and with nothing read of these the column is one of names. Negative: letters that touch a
+    plain whole number are a code's ("C4101", "BU1032", "A-1200") and none are given; two currencies stand on no one
+    scale, and a column mostly of words holds no amounts."""
+    from engine.sheet.arranged import BY_COLUMN
+    from engine.sheet.values import led_number, lettered_number, suffixed_number, unsettled_suffixes
+    for text, read in (("USD 1,234.50", (1234.5, "USD", False)), ("Rs. 1,23,456", (123456.0, "Rs.", False)), ("Rs.500", (500.0, "Rs.", True)), ("kr 40", (40.0, "kr", True)), ("(CHF 1'200.00)", (-1200.0, "CHF", True)),
+                       ("CHF1'200.00", (1200.0, "CHF", False)), ("-USD 5.50", (-5.5, "USD", True)), ("USD -5.50", (-5.5, "USD", False)), ("EUR 1 234.50", (1234.5, "EUR", False)), ("Room 12", (12.0, "Room", True)),
+                       ("Week 3", (3.0, "Week", True)), ("May 5", (5.0, "May", True))):
+        assert led_number(text) == read == lettered_number(text) and suffixed_number(text) is None, (text, led_number(text))
+    for text in ("C4101", "BU1032", "A-1200", "A–1200", "FY24", "12 kr", "1,234.50", "Elm", "Rs.", "Net thirty 30", "USD 12,5", "(CHF 40"):
+        assert led_number(text) is None, (text, led_number(text))
+    assert led_number("USD 12,5", ",") == (12.5, "USD", False) and lettered_number("€110.5M") == suffixed_number("€110.5M") == (110.5, "M", True)
+
+    def column(cells, says=None):
+        book = workbook_from_json({"name": "book", "tabs": [{"name": "Tab", "rows": [["Item", "Fee", "Kept"], *([f"Item {chr(65 + at)}", cell, 7 * at + 3] for at, cell in enumerate(cells))]}]})
+        model = compile_workbook(book, suffixes={"Tab": {2: says}} if says else None)
+        table = model.tabs[0].tables[0]
+        return table.columns[1].kind, table.columns[1].unit, _cells(table, "Fee")[0], arranged(model, book, compile_workbook)
+    for cells, letters, power, unit, numbers in ((["Rs. 1,23,456", "Rs. 45,000", "Rs. 7,500", "Rs. 12,34,567"], "Rs.", 0, "Rs", [123456.0, 45000.0, 7500.0, 1234567.0]), (["CHF 1'200.00", "CHF 850.00", "CHF 12'400.50", "90"], "CHF", 0, "chf", [1200.0, 850.0, 12400.5, 90.0]),
+                                                 (["K 1.5", "K 12", "K 0.8", "K 2"], "K", 3, "", [1500.0, 12000.0, 800.0, 2000.0])):
+        settled = letters == "Rs."     # its thousands' marks say that these are amounts
+        assert unsettled_suffixes(cells) == {letters: [cell for cell in cells if cell != "90"]} and column(cells)[0] == (V_NUMBER if settled else V_TEXT), (cells, unsettled_suffixes(cells), column(cells)[:3])
+        kind, held, read, laid = column(cells, None if settled else {letters: power})
+        assert (kind, held, read) == (V_NUMBER, unit, numbers), (cells, kind, held, read)
+        assert laid[BY_COLUMN][0].tabs[0].rows[1] == ["Fee", *(cell if cell == "90" else number for cell, number in zip(cells, numbers))], laid[BY_COLUMN][0].tabs[0].rows
+    for cells in (["Room 12", "Room 14", "Room 3", "Room 21"], ["Week 3", "Week 4", "Week 5", "Week 6"], ["May 5", "May 6", "May 7", "May 12"], ["C4101", "C4102", "C4103", "C4110"], ["BU1032", "BU1111", "BU2075", "BU1040"], ["A-1200", "A-1300", "A-1400", "A-1450"]):
+        assert column(cells)[:3] == (V_TEXT, "", cells) and bool(unsettled_suffixes(cells)) == (" " in cells[0]), (cells, column(cells)[:3], unsettled_suffixes(cells))
+    for cells, says in ((["USD 12.50", "EUR 9.00", "USD 8.75", "EUR 4.10"], {"USD": 0, "EUR": 0}), (["USD 12.50", "free", "USD 8.75", "sold", "lent"], {"USD": 0})):
+        assert column(cells, says)[:3] == (V_TEXT, "", cells), (cells, column(cells, says)[:3])
+    assert all(unsettled_suffixes([*(f"{number} tons" for number in ("1,370", "45", "310", "12")[:apart]), "90"]) for apart in (3, 4)), "one cell in four without them, one in five"
+
+
+def test_a_magnitude_is_read_by_the_mark_its_column_writes_whichever_cell_stands_first():
+    """"Wer ist mehr als 1,5 Mio. wert?" is asked of a sheet of "1,2 Mio." and "850 Tsd." (a test writer's finding,
+    2026-12-26): read with a comma before their decimals, and their letters as the powers of ten the loading reads them to
+    be, the cells are 1,200,000 and 850,000, in whichever order they stand. Contrastive: "2.5 Mio." writes its decimals
+    after a point. Negative: the loading's reading of the letters alone, or of the mark alone, makes no numbers of them."""
+    from engine.sheet.values import COMMA, POINT, column_mark
+    worth, powers = [["Ann", "1,2 Mio."], ["Bo", "850 Tsd."], ["Cy", "2,75 Mio."], ["Di", "1,6 Mio."]], {2: {"Mio.": 6, "Tsd.": 3}}
+    held = {"Ann": 1.2e6, "Bo": 8.5e5, "Cy": 2.75e6, "Di": 1.6e6}
+    for order in (worth, worth[::-1], [worth[1], *worth[2:], worth[0]]):
+        (table,) = _read_by([["Name", "Vermögen"], *order], {2: COMMA}, powers).tables
+        assert _cells(table, "Vermögen")[0] == [held[name] for name, _cell in order] and [line.label for line in table.lines] == [name for name, _cell in order], (order, table.lines)
+    assert _cells(_read_by([["Name", "Worth"], *([name, cell.replace(",", ".")] for name, cell in worth)], suffixes=powers).tables[0], "Worth")[0] == list(held.values())
+    for marks, letters in (({}, powers), ({2: COMMA}, {})):
+        assert _read_by([["Name", "Vermögen"], *worth], marks, letters).tables[0].columns[1].kind == V_TEXT, (marks, letters)
     sure, either = ["4,02", "3,9", "12,41"], ["1,234", "2,345", "3,456", "4,567"]
-    assert not decimals_after_comma(sure + either) and not decimals_after_comma(either + sure) and not decimals_after_comma([*sure[:1], *either, *sure[1:]])
-    assert decimals_after_comma(sure + either[:2]) and decimals_after_comma(either[:2] + sure) and decimals_after_comma([*sure[:1], *either[:2], *sure[1:]])
-    assert prefixed_number("USD 1,234.50") == (1234.5, "USD", True) and prefixed_number("May 5") == (5.0, "May", True) and prefixed_number("C4101") is None
+    assert {column_mark(texts) for texts in (sure + either, either + sure, [*sure[:1], *either, *sure[1:]])} == {COMMA} and column_mark(["1.2m", "2.5 Mio.", "850 Tsd."]) == POINT
+
+
+def test_each_columns_marks_are_its_own_over_every_table_of_a_tab():
+    """What its dots do was read once for a whole tab: beside prices "3,10" a weight of "0.875" was 875, the heaviest of its
+    list, and a length "2.5" in the table beside it made a stock of "1.200" 1.2, the smallest (made-up lists, 2026-12-26).
+    Each column is read by its own cells, and one that says neither, as "1.200", "900", "2.000", "5" and prices that could
+    be two figures a cell do, is asked of at the loading, in one list or in tables side by side; in one column of the
+    sheet, one table under the other, the two settle each other. Contrastive: a weight "1.250" beside "0.875" and a length "4.125" beside "2.5" keep their decimals among
+    prices with commas, and nothing is asked of them. Negative: prices written "€2.50" show the point, and the stock is
+    read by it with nothing asked; plain numbers show none, a workbook's own being sent with a point in any country."""
+    from engine.tables import table_grid
+
+    def read(rows, marks=None):
+        """({a column of figures: its values}, the sheet columns left to ask of), over every table of the tab an upload's CSV gives."""
+        sent = table_grid("Lager", "\n".join(",".join(f'"{cell or ""}"' for cell in row) for row in rows))
+        tab = compile_workbook(workbook_from_json({"name": "book", "tabs": [sent]}), marks={"Lager": {column: (mark, 0.97) for column, mark in (marks or {}).items()}}).tabs[0]
+        return {column.name: _cells(table, column.name)[0] for table in tab.tables for column in table.columns if column.kind == V_NUMBER}, sorted(tab.open)
+    items = ("Schrauben", "Muttern", "Dübel", "Haken")
+    def listed(name, header, cells):
+        return [[name, header], *([item, cell] for item, cell in zip(items, cells))]
+    def beside(*tables):
+        return [[cell for at, table in enumerate(tables) for cell in ([None] * (at > 0) + table[line])] for line in range(5)]
+    stock, prices, lengths = listed("Artikel", "Menge", ("1.200", "900", "2.000", "5")), listed("Ware", "Preis", ("2,50", "8,75", "6,20", "12,40")), listed("Teil", "Länge", ("4.125", "2.5", "3.25", "6.375"))
+    held = {"Menge": [1200.0, 900.0, 2000.0, 5.0], "Preis": [2.5, 8.75, 6.2, 12.4], "Länge": [4.125, 2.5, 3.25, 6.375]}
+    one = [["Teil", "Menge", "Länge", "Preis"], *([row[0], row[1], length[1], price[1]] for row, length, price in zip(stock[1:], lengths[1:], prices[1:]))]
+    under = [*beside(stock, lengths), [None] * 5, [None] * 5, *([*row, None, None, None] for row in prices)]
+    for rows, asked in ((one, [2, 4]), (beside(stock, lengths, prices), [2, 8]), (under, [])):
+        assert read(rows)[1] == asked and read(rows, dict.fromkeys(asked, ",")) == (held, []), (rows, read(rows), read(rows, dict.fromkeys(asked, ",")))
+    weights = [["Teil", "Gewicht", "Preis"], *([item, weight, price] for item, weight, (_name, price) in zip(items, ("1.250", "0.875", "2.340", "12.285"), prices[1:]))]
+    assert read(weights)[1] == [3] and read(weights, {3: ","}) == ({"Gewicht": [1.25, 0.875, 2.34, 12.285], "Preis": held["Preis"]}, []), read(weights)
+    for sign, asked in (("", [2]), ("€", [])):
+        pointed = read(beside(stock, listed("Ware", "Preis", (f"{sign}2.50", f"{sign}8.75", f"{sign}6.20", f"{sign}12.40"))))
+        assert pointed == ({"Menge": [1.2, 900.0, 2.0, 5.0], "Preis": held["Preis"]}, asked), (sign, pointed)
 
 
 def test_a_list_set_under_another_has_a_header_of_its_own():
@@ -5763,21 +6116,48 @@ def test_a_cell_of_many_words_or_many_figures_is_no_one_figure():
     bracket is none. Contrastive: what a cell says of its figure in a bracket behind it may be as long as it likes, and a
     figure of many groups is one. Negative: a cell of numbers apart by spaces alone lists nothing Python or JSON writes."""
     from engine.sheet.lists import list_items
-    from engine.sheet.values import comma_number, commas_read, lettered_number, marked_number, quantity_of
+    from engine.sheet.values import COMMA, led_quantity, lettered_number, marked_number, number_alone, parse_number, quantity_of
     prose = "1,200 m from the gate we found the queue for the second of the two rides that were open to us that day"
     pixels = "[ " + "  ".join(str(585 - at) for at in range(500)) + "]"
     for text in (prose, pixels):
-        assert [read(text) for read in (marked_number, quantity_of, lettered_number, comma_number)] == [None] * 4, text[:40]
+        assert [read(text) for read in (marked_number, quantity_of, lettered_number, led_quantity)] == [None] * 4 and number_alone(text) == (None, None), text[:40]
     noted = "(as the four of them told the paper that asked for it the summer after{})"
     assert quantity_of(f"1.90 m {noted.format(', 12 years on, in 1968')}") == (1.9, "m") and marked_number(f"18th {noted.format('')}").value == 18
-    assert marked_number("1 420 436 850 720 113 446 218*").value == 1420436850720113446218.0 and commas_read("1.234.567.890.123.456,5") == "1234567890123456.5"
-    assert comma_number("1.234.567.890.123,56").value == 1234567890123.56 and lettered_number("€110.5M") == (110.5, "M", True)
+    assert marked_number("1 420 436 850 720 113 446 218*").value == 1420436850720113446218.0 and parse_number("1.234.567.890.123.456,5", COMMA).value == 1234567890123456.5
+    assert parse_number("1.234.567.890.123,56", COMMA).value == 1234567890123.56 and lettered_number("€110.5M") == (110.5, "M", True)
     assert list_items(pixels) is None and list_items("[1.5 2.5]") is None and list_items("[1 +2]") is None
     assert list_items("[585, 583, -4.5]") == ("585", "583", "-4.5") and list_items("[ 7 ]") == ("7",) and list_items("['1 2', '3 4']") == ("1 2", "3 4")
     # A column of such cells has its first figures for places, as when each of the 500 was read.
     model = _tab([["User", "Edge"], *([f"u{at}", "[ " + "  ".join(str(at * 7 + k) for k in range(60)) + "]"] for at in range(1, 9))])
     parts = [column for column in model.tables[0].columns if column.of == (1,)]
     assert [[line.cells[column.position].value for line in model.tables[0].lines[:2]] for column in parts] == [[7.0, 14.0], [8.0, 15.0], [9.0, 16.0]], [(column.name, column.of) for column in model.tables[0].columns]
+
+
+def test_a_column_of_names_is_searched_for_no_decimals_and_no_days():
+    """Loading a sheet looked in every cell of every column of texts for the mark before its decimals, to read the letters
+    beside its numbers, and in every one for a day whose two figures might stand the other way round: a tenth of the
+    loading of 3,523 lines of 52 columns (DataBench 058_US, 2026-12-27). The mark is looked for where a column's first cells
+    are numbers by one mark or the other, and a day where digits stand on both sides of its mark. Contrastive: a column
+    whose first cells read by the comma alone, and one whose days show their order in one late cell, are read as before.
+    Negative: numbers with no letters beside them ask nothing."""
+    from unittest.mock import patch
+
+    from engine.sheet import compiler, values
+    from engine.sheet.names import V_DATE
+    names = [f"gate {at} of the yard" for at in range(300)]
+    amounts = [f"{at},{at % 10}5 Mio." for at in range(1, 40)]
+    days = [*(f"{1 + at % 12}/{1 + at % 11}/2024" for at in range(40)), "25/3/2024"]
+    looked, real = [], values.decimal_mark
+    with patch.object(values, "decimal_mark", lambda text, *a: looked.append(text) or real(text, *a)):
+        assert values.unsettled_suffixes(names) == {} and looked == []
+        assert values.unsettled_suffixes(amounts) == {"Mio.": amounts} and looked == amounts
+        assert values.unsettled_suffixes(["12", "3.5", "1,204"]) == {}
+    asked, read = [], compiler.day_figures
+    with patch.object(compiler, "day_figures", lambda text: asked.append(text) or read(text)):
+        column = _tab([["Gate", "Opened"], *([name, day] for name, day in zip(names, days))]).tables[0].columns[1]
+        lines = _tab([["Gate", "Opened"], *([name, day] for name, day in zip(names, days))]).tables[0].lines
+    assert set(asked) == set(days) and column.kind == V_DATE, set(asked) - set(days)
+    assert [line.cells[1].value for line in lines[:2]] == ["2024-01-01", "2024-02-02"] and lines[12].cells[1].value == "2024-02-01", "day first, as the last one shows: 1/2 is 1 February"
 
 
 def test_a_column_is_let_go_once_too_few_of_its_cells_are_left_to_be_what_it_is_read_for():
@@ -5793,9 +6173,9 @@ def test_a_column_is_let_go_once_too_few_of_its_cells_are_left_to_be_what_it_is_
         """The unit the column's numbers are read in, and how many of its texts were asked for one."""
         told, real = [], path.quantity_of
 
-        def counted(text):
+        def counted(text, mark):
             told.append(text)
-            return real(text)
+            return real(text, mark)
         with patch.object(path, "quantity_of", counted):
             column = _tab([["Item", "Load"], *([f"i{at}", cell] for at, cell in enumerate(cells))]).tables[0].columns[1]
         return column.kind, column.unit, sum(text in cells for text in told)
@@ -6048,9 +6428,9 @@ def test_whole_numbers_with_a_mark_between_them_show_what_they_write_or_leave_it
     three digits, repeats a group's size or falls ("12,500", "450,000", "871,157") and decimals that open with a zero ("4,02")
     are one number each; a slip among sixty votes ("17, 624") does not make them lists. Negative: whole numbers alone, addresses,
     figures with a unit, numbers under the zero, and two figures on two lines of a cell."""
-    open_ones = {("12,5", "7,3", "20,11", "9,2"): (",", True), ("12,50", "75,25", "8,99"): (",", True), ("342,669", "516,892", "128,157"): (",", True), ("101,102", "201", "103,104,105", "202"): (",", True)}
-    several = {("22,31,40", "4", "7,19"): (",", False), ("1965,1966,1968", "1972,1975", "1964"): (",", False), ("05, 06", "19, 20", "3", "4"): (",", False), ("1; 2", "3; 4; 5", "6"): (";", False),
-               ("43, 38", "37, 39", "6, 7, 9"): (",", False)}
+    open_ones = {("12,5", "7,3", "20,11", "9,2"): (",", ","), ("12,50", "75,25", "8,99"): (",", ","), ("342,669", "516,892", "128,157"): (",", "."), ("101,102", "201", "103,104,105", "202"): (",", ".")}
+    several = {("22,31,40", "4", "7,19"): (",", ""), ("1965,1966,1968", "1972,1975", "1964"): (",", ""), ("05, 06", "19, 20", "3", "4"): (",", ""), ("1; 2", "3; 4; 5", "6"): (";", ""),
+               ("43, 38", "37, 39", "6, 7, 9"): (",", "")}
     for cells, told in {**open_ones, **several}.items():
         assert numbers_apart(cells) == told, (cells, numbers_apart(cells))
     votes = [f"{at},{at * 7 % 900 + 100}" for at in range(9, 69)]
@@ -6061,27 +6441,52 @@ def test_whole_numbers_with_a_mark_between_them_show_what_they_write_or_leave_it
 
 
 def test_a_column_of_numbers_is_read_as_the_loading_says_its_cells_write():
-    """What the loading holds of a column of whole numbers with a mark between them (closed.number_records) is what its cells
+    """What the loading holds of a column of whole numbers with a mark between them (closed.column_records) is what its cells
     are: several numbers, each an item, the cell a text; one thing they tell together, a text of its own; one number, its
     decimals after the comma. Told nothing, the column is read as before. A list of numbers has no first and second figure of
-    a cell to add up, a score keeps none either, and the family the tab stands in reads its column alike."""
+    a cell to add up, a score has one for each side, and the family the tab stands in reads its column alike. It stays what
+    it was read to be wherever its cells come to stand: in a compile told of something else, in one of two tables beside
+    each other, in a list a page breaks into two blocks, and in the sheet laid out by the items of another column."""
     rooms = ["101,102", "201", "103,104,105", "202,203"]
     sheet = tab_from_json({"name": "Sheet1", "rows": [["Case", "Rooms"], *([f"c{at:02d}", cell] for at, cell in enumerate(rooms))]})
     told_nothing = compile_tab(sheet).tables[0]
     assert told_nothing.columns[1].kind == V_NUMBER and told_nothing.columns[1].items is None and told_nothing.lines[0].cells[1].value == 101102.0, told_nothing.columns[1]
-    model = compile_tab(sheet, lists={2: NUMBERS + ","})
+    told = lambda sheet, mark: compile_workbook(WorkbookPayload("book", [sheet]), marks={sheet.name: {2: (mark, 0.9)}}).tabs[0]     # noqa: E731
+    model = told(sheet, NUMBERS + ",")
     read = next(column for column in model.tables[0].columns if column.name == "Rooms")
     assert read.items == ListForm(",", numbers=True) and read.numbers == NUMBERS + "," and read.kind == V_TEXT, read
     assert [line.cells[read.position].raw for line in model.tables[0].lines] == rooms and [[item for item, _bracket in cell_items(text, read.items)] for text in rooms] == [["101", "102"], ["201"], ["103", "104", "105"], ["202", "203"]]
     assert [column.name for column in model.tables[0].columns if column.name.startswith("Rooms")] == ["Rooms"], "no first and second figure of a cell"
-    sets, cells = _column(["6,4", "7,5", "6,2"], "Sets", lists={2: NUMBERS})
+    sets = told(tab_from_json({"name": "Sheet1", "rows": [["Case", "Sets"], ["a", "6,4"], ["b", "7,5"], ["c", "6,2"]]}), NUMBERS).tables[0]
+    assert [(column.name, [line.cells[column.position].value for line in sets.lines]) for column in sets.columns[2:]] == [("Sets #1", [6.0, 7.0, 6.0]), ("Sets #2", [4.0, 5.0, 2.0])]
+    sets, cells = sets.columns[1], [line.cells[1].value for line in sets.lines]
     assert sets.kind == V_TEXT and sets.items is None and sets.numbers == NUMBERS and cells == ["6,4", "7,5", "6,2"], (sets, cells)
-    price = compile_tab(tab_from_json({"name": "Sheet1", "rows": [["Case", "Price"], ["a", "24,90"], ["b", "189,75"], ["c", "31,40"]]}), lists={2: NUMBERS + DECIMALS})
+    # by the semicolon, the lone room a number of the sheet's own
+    parted = told(tab_from_json({"name": "Sheet1", "rows": [["Case", "Rooms"], ["a", "12; 14"], ["b", 31], ["c", "21; 22; 23"], ["d", "32; 33"]]}), NUMBERS + ";").tables[0]
+    assert parted.columns[1].kind == V_TEXT and [line.cells[1].value for line in parted.lines] == ["12; 14", "31", "21; 22; 23", "32; 33"], parted.columns[1]
+    price = told(tab_from_json({"name": "Sheet1", "rows": [["Case", "Price"], ["a", "24,90"], ["b", "189,75"], ["c", "31,40"]]}), ",")
     held = price.tables[0]
     assert held.columns[1].kind == V_NUMBER and [line.cells[1].value for line in held.lines] == [24.9, 189.75, 31.4], [line.cells[1].value for line in held.lines]
     book = workbook_from_json({"name": "Rota", "tabs": [{"name": day, "rows": [["Cleaner", "Rooms"], *([f"{day} {at}", cell] for at, cell in enumerate(rooms))]} for day in ("Mon", "Tue")]})
-    laid = compile_workbook(book, lists={"Mon": {2: NUMBERS + ","}, "Tue": {2: NUMBERS + ","}})
+    laid = compile_workbook(book, marks={"Mon": {2: (NUMBERS + ",", 0.9)}, "Tue": {2: (NUMBERS + ",", 0.9)}})
     assert [tab.tables[0].columns[1].items for tab in laid.tabs] == [ListForm(",", numbers=True)] * 2
+    again = compile_workbook(book, before=laid, lists={"Tue": {1: ";"}})
+    assert again.tabs[0] is laid.tabs[0] and again.tabs[1] is not laid.tabs[1] and [again.tabs[1].tables[0].columns[1].items, again.tabs[1].tables[0].columns[1].sure] == [ListForm(",", numbers=True), 0.9]
+    # beside another table, and in a list the page breaks in two
+    guests, floors = ["Ivo", "Ada", "Kim", "Lou"], ["301,302", "205", "110,111", "407,408"]
+    lines = [[f"c{at}", room, "", guest, floor] for at, (room, guest, floor) in enumerate(zip(rooms, guests, floors))]
+    of = lambda rows, marks: compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]}), marks={"Sheet1": {col: (NUMBERS + ",", 0.9) for col in marks}}).tabs[0].tables     # noqa: E731
+    more = [["", "", "", "", f"{guest} L.", floor, 4 + at] for at, (guest, floor) in enumerate(zip(guests, floors))]
+    two = of([["Cleaner", "Rooms", "Hours", "", "Guest", "Keys", "Nights"], *([*line[:2], 3 + at, "", *line[3:], 7 - at] for at, line in enumerate(lines)), *more], (2, 6))
+    assert [[column.items for column in table.columns] for table in two] == [[None, ListForm(",", numbers=True), None]] * 2 and [len(table.lines) for table in two] == [4, 8], [table.columns for table in two]
+    (whole,) = of([["Cleaner", "Rooms", "", "Cleaner", "Rooms"], *lines], (2,))
+    assert len(whole.lines) == 8 and whole.columns[1].items == ListForm(",", numbers=True) and [line.cells[1].value for line in whole.lines] == [*rooms, *floors], whole
+    # laid out by the items of another column, the place each case stands at is no number there either
+    rows = [["Case", "Staff", "Place"], ["a", "Ann, Bo", "120,340"], ["b", "Bo, Cy", "215,480"], ["c", "Ann, Cy, Dee", "310,125"], ["d", "Dee, Eve", "505,770"]]
+    book = workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]})
+    (by_item,) = arranged(compile_workbook(book, marks={"Sheet1": {3: (NUMBERS, 0.8)}}), book, compile_workbook)["by item"][1].tabs[0].tables
+    place = next(column for column in by_item.columns if column.name == "Place")
+    assert (place.kind, place.numbers, place.sure) == (V_TEXT, NUMBERS, 0.8) and [line.cells[place.position].value for line in by_item.lines][:3] == ["120,340", "120,340", "215,480"], place
 
 
 def test_the_lines_of_a_sheet_laid_out_by_its_items_are_not_read_again():
@@ -6121,19 +6526,22 @@ def test_the_lines_of_a_sheet_laid_out_by_its_items_are_not_read_again():
 TESTS = [
     test_of_two_blocks_that_add_up_the_same_a_total_is_of_the_one_on_its_sheets_side,
     test_a_small_total_of_a_list_in_blocks_side_by_side_is_told_of_its_own_blocks_lines,
-    test_a_total_the_sheet_prints_stays_one_where_it_is_laid_out_with_its_headings,
+    test_a_total_the_sheet_prints_stays_one_where_it_is_laid_out_with_its_headings, test_a_line_set_apart_is_a_total_where_its_sheet_is_laid_out_with_its_lines_across, test_a_total_printed_over_its_lines_stands_for_those_and_not_for_the_block_before,
     test_a_total_written_as_its_lines_are_is_read_and_asked_of_as_they_are,
     test_a_list_set_under_another_has_a_header_of_its_own,
     test_a_list_its_lines_part_into_blocks_holds_their_totals,
-    test_the_marks_of_a_figure_are_read_in_its_magnitude_and_a_columns_in_any_order,
+    test_a_magnitude_is_read_by_the_mark_its_column_writes_whichever_cell_stands_first,
     test_a_line_that_marks_no_value_where_the_table_has_figures_is_no_header,
     test_a_column_read_out_of_others_says_which_on_a_family_of_tabs_too,
     test_a_sign_that_a_note_explains_is_its_lines_note, test_the_figures_of_a_name_are_no_sign, test_a_figure_under_a_notes_sign_is_that_figure, test_what_titles_and_notes_say_is_kept_with_what_carries_their_signs,
     test_the_things_a_note_states_are_its_dates_figures_and_words_after_a_label, test_a_column_of_codes_has_the_words_its_legend_spells_out, test_a_count_is_no_code_for_being_one_of_the_legends_numbers, test_the_lines_that_close_a_table_of_words_after_a_gap_are_its_notes,
+    test_a_columns_days_in_digits_are_read_in_the_one_order_its_cells_show,
     test_a_texts_share_of_digits_is_counted_without_a_pass_over_each_mark, test_a_persons_name_in_two_columns_is_read_as_one_name_too,
-    test_number_parser, test_a_minus_that_touches_a_figure_is_its_sign_where_nothing_touches_it_on_the_left, test_period_parser, test_format_kinds, test_formula_shapes, test_clean_table_comes_out_unchanged, test_title_lines_give_context, test_multi_row_header_joins_with_merges, test_a_label_carried_right_stops_where_the_group_above_it_ends,
+    test_a_columns_numbers_are_read_however_its_country_writes_them, test_what_is_no_number_stays_as_the_sheet_writes_it,
+    test_a_column_that_leaves_open_what_it_writes_is_read_as_the_workbooks_others_are, test_a_mark_the_loading_asked_for_reads_its_column_again_and_stays_with_it,
+    test_number_parser, test_a_minus_that_touches_a_figure_is_its_sign_where_nothing_touches_it_on_the_left, test_period_parser, test_a_day_in_digits_is_read_whatever_words_stand_beside_its_time, test_format_kinds, test_formula_shapes, test_clean_table_comes_out_unchanged, test_title_lines_give_context, test_multi_row_header_joins_with_merges, test_a_label_carried_right_stops_where_the_group_above_it_ends,
     test_total_lines_are_printed_and_never_records, test_a_named_line_is_no_total_by_a_small_lucky_sum, test_total_word_inside_a_name_stays_a_record, test_total_word_in_prose_is_no_mark,
-    test_a_line_set_apart_by_a_sum_or_two_is_given_with_the_lines_it_adds_up, test_a_line_the_loading_keeps_in_its_list_is_a_record_whatever_it_adds_up_to, test_a_total_under_a_line_kept_in_its_list_adds_up_its_own_lines, test_a_small_sum_that_its_kind_sets_apart_is_a_total_the_loading_may_keep, test_a_line_that_adds_up_the_few_beside_it_is_one_of_the_list_until_the_loading_says_it_stands_for_them, test_a_sheet_laid_out_anew_is_told_which_of_its_lines_are_records,
+    test_a_line_set_apart_by_a_sum_or_two_is_given_with_the_lines_it_adds_up, test_a_line_that_adds_up_every_other_in_two_columns_is_their_total_whatever_it_is_called, test_a_line_the_loading_keeps_in_its_list_is_a_record_whatever_it_adds_up_to, test_a_total_under_a_line_kept_in_its_list_adds_up_its_own_lines, test_a_small_sum_that_its_kind_sets_apart_is_a_total_the_loading_may_keep, test_a_line_that_adds_up_the_few_beside_it_is_one_of_the_list_until_the_loading_says_it_stands_for_them, test_a_sheet_laid_out_anew_is_told_which_of_its_lines_are_records,
     test_a_total_printed_over_its_block_is_printed, test_totals_over_their_blocks_above_a_total_at_the_foot_are_printed, test_a_total_over_its_block_is_read_by_the_lines_under_it, test_a_lone_label_over_repeated_labels_is_a_panels_name, test_a_lone_figure_over_repeated_labels_is_a_panels_name, test_labels_over_the_middle_of_their_groups_name_the_whole_group, test_a_total_over_subtotals_and_loose_lines_is_printed, test_published_whole_numbers_tie_within_their_rounding,
     test_a_figure_behind_a_bracket_or_under_a_name_is_a_column, test_columns_of_one_sort_are_laid_out_by_their_cells, test_the_peers_of_a_table_are_words_and_no_column_of_figures, test_the_items_of_cells_of_one_sort_are_laid_out_together,
     test_columns_of_one_sort_are_laid_out_by_column_together, test_each_level_of_a_header_stands_beside_the_name_of_its_column, test_equal_groups_of_columns_are_a_line_each,
@@ -6141,25 +6549,38 @@ TESTS = [
     test_the_line_model_artifact_is_small_pinned_and_retrains_the_same, test_training_labels_hold_row_numbers_and_hashes_only, test_a_units_line_repeating_over_new_names_opens_a_table, test_a_total_word_naming_a_column_can_be_a_header,
     test_a_closing_total_ends_its_table_when_records_resume, test_closing_totals_split_where_they_split_before_their_sums_were_bounded, test_a_tie_to_the_cent_holds_through_the_running_sums,
     test_a_column_read_in_its_unit_reads_the_blocks_again,
-    test_the_columns_under_a_line_read_the_same_as_the_line_moves_down, test_a_total_of_plain_records_closes_its_table_over_a_summary_below_it, test_a_line_that_numbers_the_columns_names_none_of_them, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_titles_over_blocks_that_share_the_line_labels_are_a_header_level, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_a_lone_label_where_a_band_stands_is_its_sibling, test_a_label_alone_over_figures_heads_them_where_the_loading_says_so, test_a_heading_is_told_by_its_cell_through_the_blocks_of_a_list, test_a_code_line_under_the_first_band_continues_the_header, test_a_lone_label_inside_the_header_is_the_first_band, test_a_block_beside_a_line_or_two_across_a_gutter_is_its_own_table, test_a_list_that_goes_on_under_the_list_beside_it_is_its_own_table, test_an_importers_letters_over_a_sheets_own_header_are_no_line_of_the_sheet, test_a_list_that_ends_above_the_list_beside_it_is_its_own_by_what_it_holds, test_a_list_beside_a_table_is_told_by_the_records_that_go_on_under_it, test_lists_of_one_schema_side_by_side_are_one_family, test_a_list_cut_from_its_tab_reads_as_the_tab_alone_does, test_a_first_record_with_its_figures_missing_is_no_second_header_line, test_a_total_over_two_lines_ties_its_sums_beside_its_means, test_axes_cross_spacers_and_totals_and_reach_flag_columns, test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_a_lone_label_the_next_line_is_indented_under_is_a_band, test_one_long_tie_is_a_total_among_figures_that_do_not_add, test_a_published_total_need_not_be_the_exact_sum, test_a_published_total_over_withheld_cells_is_a_total, test_a_total_printed_at_both_ends_of_its_block, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_the_total_that_closes_the_last_block_names_its_own_lines, test_a_subtotal_under_a_band_heads_its_lines_one_level_down, test_a_label_indented_under_another_stands_under_it, test_a_total_over_a_total_and_loose_lines_names_them, test_a_total_under_blocks_their_totals_head_is_a_total, test_lines_indented_under_a_line_they_do_not_add_up_to_leave_it_a_record, test_of_which_lines_after_a_totals_breakdown_stand_under_nothing, test_numbers_set_flush_right_with_spaces_are_no_levels, test_a_line_printed_over_its_breakdown_and_its_parts_is_read_at_each_level, test_a_band_indented_under_a_band_stands_under_it, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table, test_a_lone_number_over_a_text_indented_under_it_is_a_band,
+    test_the_columns_under_a_line_read_the_same_as_the_line_moves_down, test_a_total_of_plain_records_closes_its_table_over_a_summary_below_it, test_a_line_that_numbers_the_columns_names_none_of_them, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_titles_over_blocks_that_share_the_line_labels_are_a_header_level, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_a_lone_label_where_a_band_stands_is_its_sibling, test_a_label_alone_over_figures_heads_them_where_the_loading_says_so, test_a_heading_is_told_by_its_cell_through_the_blocks_of_a_list, test_a_code_line_under_the_first_band_continues_the_header, test_a_lone_label_inside_the_header_is_the_first_band, test_a_block_beside_a_line_or_two_across_a_gutter_is_its_own_table, test_a_list_that_goes_on_under_the_list_beside_it_is_its_own_table, test_an_importers_letters_over_a_sheets_own_header_are_no_line_of_the_sheet, test_a_list_that_ends_above_the_list_beside_it_is_its_own_by_what_it_holds, test_a_list_beside_a_table_is_told_by_the_records_that_go_on_under_it, test_lists_of_one_schema_side_by_side_are_one_family, test_a_list_cut_from_its_tab_reads_as_the_tab_alone_does, test_a_first_record_with_its_figures_missing_is_no_second_header_line, test_a_total_over_two_lines_ties_its_sums_beside_its_means, test_axes_cross_spacers_and_totals_and_reach_flag_columns, test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_line_of_marks_beside_its_number_is_a_line_of_the_list_where_the_loading_says_so, test_a_label_columns_leader_dots_are_the_pages, test_a_lone_label_the_next_line_is_indented_under_is_a_band, test_one_long_tie_is_a_total_among_figures_that_do_not_add, test_a_published_total_need_not_be_the_exact_sum, test_a_published_total_over_withheld_cells_is_a_total, test_a_total_printed_at_both_ends_of_its_block, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_the_total_that_closes_the_last_block_names_its_own_lines, test_a_subtotal_under_a_band_heads_its_lines_one_level_down, test_a_label_indented_under_another_stands_under_it, test_a_total_over_a_total_and_loose_lines_names_them, test_a_total_under_blocks_their_totals_head_is_a_total, test_lines_indented_under_a_line_they_do_not_add_up_to_leave_it_a_record, test_of_which_lines_after_a_totals_breakdown_stand_under_nothing, test_numbers_set_flush_right_with_spaces_are_no_levels, test_a_line_printed_over_its_breakdown_and_its_parts_is_read_at_each_level, test_a_band_indented_under_a_band_stands_under_it, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table, test_a_lone_number_over_a_text_indented_under_it_is_a_band,
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
     test_continuation_lines_take_no_label, test_a_family_says_how_much_its_members_repeat_each_other, test_a_date_from_the_clock_is_no_as_of, test_an_unchanged_sheet_keeps_its_hash_and_its_model,
     test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total, test_digits_a_number_does_not_give_back_are_kept_as_written, test_a_years_summary_line_adds_some_figures_and_averages_the_others, test_a_total_whose_figures_copy_other_cells_ties_its_blocks, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_groups_subtotal_within_its_rounding_is_weighed_after_the_screen, test_a_groups_subtotal_tying_by_the_cent_is_weighed_after_the_screen, test_a_total_printed_at_both_ends_of_a_later_block_is_its_twin, test_a_foot_total_under_a_block_printed_at_both_ends_adds_its_lines_once, test_the_line_models_digit_reading_is_each_texts_own, test_a_block_total_at_the_edge_of_each_rule_is_weighed_after_the_reach, test_a_leader_is_found_over_a_texts_tail_as_over_the_whole_text, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_value_read_as_standing_for_its_columns_others_is_printed_where_no_sum_shows_it, test_a_tab_compiled_again_for_its_groups_reads_its_lines_once, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
     test_sparse_label_column_fills_down_and_traces_to_its_source, test_stacked_tables_split, test_repeated_header_continues_its_table, test_side_by_side_blocks_split, test_spacer_columns_do_not_split_one_table,
-    test_repeated_blocks_merge_into_one_family, test_a_list_broken_into_blocks_side_by_side_is_one_table, test_a_broken_list_goes_on_in_its_own_order, test_blocks_side_by_side_that_are_no_one_list_stay_tables, test_two_lists_side_by_side_are_one_only_where_their_figures_are_of_one_unit, test_months_across_are_an_axis, test_sequence_and_group_axes, test_stray_cells_are_set_apart_by_kind, test_a_number_with_a_bracketed_aside_reads_as_its_number, test_a_column_of_one_unit_reads_as_numbers, test_small_figures_under_a_header_that_states_percents_are_percents_as_written, test_a_line_whose_figures_are_read_out_of_texts_is_named_by_its_name, test_hidden_lines_and_columns_are_kept_and_flagged, test_halves_of_a_table_are_one_family_whatever_column_has_no_header, test_a_number_is_read_under_any_currency_mark, test_a_number_with_marks_set_on_it_is_read_in_a_column_of_numbers, test_a_cells_figures_are_columns_named_by_the_words_beside_them, test_a_figure_a_bracket_sets_beside_a_name_is_a_column, test_a_figures_word_is_its_own, test_digits_written_in_groups_hold_no_figures_of_their_own, test_a_columns_cells_show_that_they_list_things_and_by_which_mark, test_cells_that_each_hold_as_many_parts_may_write_one_thing_by_them, test_the_word_before_the_last_item_is_no_part_of_it, test_an_item_whose_own_name_holds_the_joining_word_stays_whole, test_lists_typed_with_several_signs_are_asked_of_by_all_of_them, test_a_bare_figure_among_percents_is_a_percent, test_an_item_to_a_line_of_a_cell_reads_set_apart, test_a_column_the_loading_reads_as_lists_is_one, test_the_words_a_name_ends_in_are_a_column_where_lines_share_them, test_a_mark_tells_some_of_a_columns_cells_from_the_others, test_a_table_of_lists_is_laid_out_by_its_items, test_the_figures_of_one_cell_in_several_units_are_no_peers, test_a_letters_part_holds_the_whole_name_before_the_figures, test_what_a_few_entities_changed_still_says_something_of_the_entity, test_a_season_is_no_total_of_the_season_before_it, test_a_column_of_places_written_as_ordinals_reads_as_numbers, test_a_column_says_how_it_sets_its_thousands_and_decimals_apart, test_thousands_parted_as_india_or_switzerland_part_them_are_read, test_thousands_parted_by_a_space_of_any_width_are_read, test_decimals_after_a_comma_are_read_through_to_the_closing_total, test_an_amount_with_letters_before_it_is_a_number_where_the_loading_says_what_they_are, test_a_cell_shows_which_marks_its_sheet_writes_numbers_with, test_a_sheet_that_writes_its_decimals_after_a_comma_sets_its_thousands_apart_by_dots, test_dots_are_read_column_by_column_over_every_table_of_a_tab, test_the_layout_of_changes_counts_no_years_between_whole_days, test_a_fraction_written_as_one_sign_is_part_of_its_number, test_a_column_of_magnitudes_reads_each_number_in_full,
+    test_repeated_blocks_merge_into_one_family, test_a_list_broken_into_blocks_side_by_side_is_one_table, test_a_broken_list_goes_on_in_its_own_order, test_blocks_side_by_side_that_are_no_one_list_stay_tables, test_two_lists_side_by_side_are_one_only_where_their_figures_are_of_one_unit, test_months_across_are_an_axis, test_sequence_and_group_axes, test_stray_cells_are_set_apart_by_kind, test_a_number_with_a_bracketed_aside_reads_as_its_number, test_a_column_of_one_unit_reads_as_numbers, test_hidden_lines_and_columns_are_kept_and_flagged, test_halves_of_a_table_are_one_family_whatever_column_has_no_header, test_a_number_is_read_under_any_currency_mark, test_a_number_with_marks_set_on_it_is_read_in_a_column_of_numbers, test_a_cells_figures_are_columns_named_by_the_words_beside_them, test_a_figure_a_bracket_sets_beside_a_name_is_a_column, test_a_figures_word_is_its_own, test_a_columns_cells_show_that_they_list_things_and_by_which_mark, test_cells_that_each_hold_as_many_parts_may_write_one_thing_by_them, test_the_word_before_the_last_item_is_no_part_of_it, test_an_item_to_a_line_of_a_cell_reads_set_apart, test_a_column_the_loading_reads_as_lists_is_one, test_the_words_a_name_ends_in_are_a_column_where_lines_share_them, test_a_mark_tells_some_of_a_columns_cells_from_the_others, test_a_table_of_lists_is_laid_out_by_its_items, test_the_figures_of_one_cell_in_several_units_are_no_peers, test_a_letters_part_holds_the_whole_name_before_the_figures, test_what_a_few_entities_changed_still_says_something_of_the_entity, test_a_season_is_no_total_of_the_season_before_it, test_a_column_of_places_written_as_ordinals_reads_as_numbers, test_a_column_says_how_it_sets_its_thousands_and_decimals_apart, test_the_layout_of_changes_counts_no_years_between_whole_days, test_a_fraction_written_as_one_sign_is_part_of_its_number, test_a_column_of_magnitudes_reads_each_number_in_full,
+    test_an_item_whose_own_name_holds_the_joining_word_stays_whole,
+    test_lists_typed_with_several_signs_are_asked_of_by_all_of_them,
+    test_a_bare_figure_among_percents_is_a_percent,
     test_label_value_notes, test_tab_family_merges_with_the_tab_name_as_a_column, test_direct_markers_name_the_header, test_style_alone_never_moves_the_first_header, test_a_line_of_withheld_values_is_no_header, test_a_first_record_shaped_like_the_next_is_no_second_header_line, test_a_lone_year_after_a_gap_opens_a_section, test_a_month_under_its_headings_year_is_that_years_month, test_a_column_of_dates_written_in_digits_is_dates,
     test_a_label_and_value_the_records_hold_in_their_column_is_no_note, test_a_header_set_apart_from_its_units_line_by_blank_lines_is_one_header, test_a_value_spanning_columns_is_a_record_not_a_header, test_short_last_lines_under_their_records_are_records, test_a_chart_tab_and_empty_tabs_do_not_crash,
     test_origin_shifts_addresses, test_compile_is_deterministic, test_every_fact_traces_to_a_cell, test_header_decision_is_a_sum_over_named_features, test_xlsx_reader_builds_the_wire_payload,
     test_a_doubled_mark_is_no_value, test_a_numbered_line_of_marks_is_a_record_where_its_number_is_all_that_names_it, test_a_typeset_dash_alone_in_a_cell_is_no_value, test_a_year_of_dashes_is_a_line_of_its_list, test_a_line_that_repeats_one_word_across_the_figures_is_a_record,
     test_header_lines_one_merged_cell_joins_are_one_header, test_figures_add_left_to_right_under_every_interpreter,
-    test_a_time_on_the_day_a_program_counts_from_is_that_time, test_what_a_columns_times_say_is_its_clocks_mark_its_format_or_the_loadings_reading, test_the_time_between_two_moments_of_a_line_is_a_column_of_lengths, test_the_time_between_a_start_and_an_end_is_a_column_of_lengths, test_a_line_whose_times_are_those_over_it_added_up_is_a_total,
+    test_a_december_among_months_is_a_month_and_among_seasons_a_season, test_a_total_over_its_one_part_is_a_total_where_others_have_two,
+    test_a_county_over_its_two_parts_names_them_and_the_towns_of_one, test_a_total_whose_code_says_its_name_again_is_beside_the_lines_of_every_code,
+    test_a_line_at_the_end_that_adds_up_every_record_of_one_kind_is_a_total, test_a_time_on_the_day_a_program_counts_from_is_that_time, test_what_a_columns_times_say_is_its_clocks_mark_its_format_or_the_loadings_reading, test_the_time_between_two_moments_of_a_line_is_a_column_of_lengths, test_the_time_between_a_start_and_an_end_is_a_column_of_lengths, test_a_line_whose_times_are_those_over_it_added_up_is_a_total,
     test_a_time_with_a_word_or_a_sign_behind_it_is_that_time_where_its_column_shows_it, test_seconds_alone_are_times_beside_minutes_and_seconds, test_a_long_list_of_times_is_read_line_by_line,
     test_a_date_with_a_mark_on_it_is_that_date, test_a_columns_days_stand_in_the_order_its_cells_show, test_a_lines_own_name_follows_a_day_read_again, test_a_stamp_by_the_twelve_hour_clock_is_a_day, test_each_reading_of_a_tables_cells_is_made, test_days_written_without_a_year_stand_in_one_of_no_meaning, test_a_year_with_a_hyphen_after_it_is_a_span_with_no_end,
     test_the_first_of_a_tables_headings_is_no_header_line, test_dots_before_a_label_that_begins_with_a_digit_say_its_level, test_two_dots_before_a_label_say_its_level_wherever_they_stand, test_a_heading_ends_where_the_lines_come_back_to_its_indent, test_a_total_set_in_alone_says_nothing_of_its_headings_end, test_a_header_printed_again_is_a_header_wherever_one_of_them_is, test_a_heading_closes_the_headings_set_further_in_right_above_it, test_where_the_first_line_and_the_last_add_the_others_up_the_last_is_the_total, test_a_block_under_the_tables_own_header_again_stands_under_no_other_blocks_words, test_a_total_under_its_lines_is_read_by_the_lines_right_over_it, test_labels_stepped_over_the_leading_columns_are_one_column, test_a_line_stands_under_all_that_the_line_over_it_stands_under, test_a_label_printed_on_two_lines_is_one_label, test_a_bracket_a_name_goes_on_after_begins_a_label_of_its_own,
+    test_thousands_parted_as_india_or_switzerland_part_them_are_read,
+    test_thousands_parted_by_a_space_of_any_width_are_read,
+    test_decimals_after_a_comma_are_read_through_to_the_closing_total,
+    test_an_amount_with_letters_before_it_is_a_number_where_the_loading_says_what_they_are,
+    test_each_columns_marks_are_its_own_over_every_table_of_a_tab,
+    test_digits_written_in_groups_hold_no_figures_of_their_own,
+    test_small_figures_under_a_header_that_states_percents_are_percents_as_written,
+    test_a_line_whose_figures_are_read_out_of_texts_is_named_by_its_name,
     test_a_joining_word_is_looked_for_in_the_cells_that_hold_it,
     test_a_long_list_is_weighed_for_totals_only_as_far_as_a_line_may_be_one, test_the_lines_that_may_add_up_those_beside_them_are_the_same_side_by_side_as_one_by_one, test_a_cell_of_many_words_or_many_figures_is_no_one_figure, test_a_column_is_let_go_once_too_few_of_its_cells_are_left_to_be_what_it_is_read_for, test_a_word_that_joins_long_cells_is_looked_for_by_what_stands_beside_it,
-    test_a_cells_parts_are_read_with_its_brackets_once, test_a_list_in_quotes_is_read_as_python_reads_it, test_the_codes_of_several_columns_are_one_number_a_line, test_a_number_no_float_holds_is_a_cell_like_any_other,
+    test_a_column_of_names_is_searched_for_no_decimals_and_no_days, test_a_cells_parts_are_read_with_its_brackets_once, test_a_list_in_quotes_is_read_as_python_reads_it, test_the_codes_of_several_columns_are_one_number_a_line, test_a_number_no_float_holds_is_a_cell_like_any_other,
     test_a_tab_told_only_when_a_column_began_is_not_compiled_again,
     test_a_price_lists_line_is_asked_of_where_it_costs_what_two_lighter_ones_do,
     test_a_sheet_of_many_blocks_is_read_once_for_all_its_totals,

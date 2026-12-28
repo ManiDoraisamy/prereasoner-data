@@ -10,27 +10,32 @@ import math
 import operator
 import re
 from collections import Counter
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable
+from decimal import Decimal
 from dataclasses import dataclass, replace
 from functools import cached_property, reduce
 
 import numpy as np
 
-from engine.program.catalog import Catalog, CatalogTable, as_stored
+from engine.program.catalog import WORKED_PLACES, Catalog, CatalogTable, as_stored
 from engine.program.language import SECTION, SUMMED_IN, Agg, Between, Calc, Check, Col, Compare, CompareLength, CompareLine, CompareOwn, Condition, LineOrder, Contains, Either, Equals, InPeriod, InPeriods, InYears, InSection, IsBlank, IsNumber, OnLine, OneOf, PercentOf, RowArithmetic, Size, Stated, addresses_printed, condition_coordinates
-from engine.program.language import Both
+from engine.program.language import Both, DaysBetween, FigureBetween, InUnit, Measure, YearsBetween
 from engine.program.language import PeriodSpan, in_year
-from engine.program.language import SUM_PLACES, Across, CompareEach, CompareFigure, CompareTogether, LineAmount, measure_columns, part_of_itself
-from engine.program.names import AMOUNT_PLUS, AMOUNT_SHARE, AVG, ENDS, EQ, GE, GT, LE, LT, MINUS, NE, OVER, PLUS, STARTS
-from engine.program.names import ITEMS
-from engine.program.semantics import CURRENCY_CODES, fold, item_mark, items_listed, lists_item, part_sought
+from engine.program.language import Across, AverageAcross, CompareEach, CompareFigure, LineAmount, held_by, measure_columns, needed_sides, part_of_itself
+from engine.program.names import AMOUNT_PLUS, AMOUNT_SHARE, ENDS, EQ, GE, GT, LE, LT, MINUS, NE, OVER, PLUS, STARTS
+from engine.program.language import CompareColumns, columns_of
+from engine.program.names import CELL_DAYS, CELL_TEXTS, ITEMS, WORDS_AT
+from engine.program.semantics import fold, holds_words, item_mark, items_listed, lists_item, part_sought, spaced
 from engine.program.spelling import SHORTEST, edits_allowed, near_spellings
 from engine.sheet.compiler import PART_MARK
-from engine.sheet.values import parse_number
+from engine.sheet.line_facts import places
+from engine.sheet.values import CURRENCY_CODES, figures_of, parse_number
 from engine.sheet.names import AXIS_FLAG, AXIS_TOTALLED, F_DATE, F_PERCENT, PEER, RECORD, ROW_TOTAL, V_NUMBER, V_TEXT
 
 # A low-cardinality number column's values are values too, up to this many (design/program_language.txt, section 3).
 NUMBER_VALUES = 30
+SHEET_DIGITS = 15          # a spreadsheet's number holds this many digits
+OWN_RANGES_MOST = 7       # ranges of a width no question states: the middle nine tenths of a column's numbers fall into at most this many (own_width)
 WORD = re.compile(r"[^\W_]+")       # a word of any script: letters and digits, case folded before
 _LINE_GROUP = -2
 _SECTION_GROUP = -3
@@ -97,14 +102,15 @@ def index_of(table: CatalogTable) -> "TableIndex":
 
 
 def names_its_lines(column: Col, catalog: Catalog) -> bool:
-    """Does a column name each line of its table (TableIndex.names_lines): the ticket of a list of tickets?"""
-    return column.position >= 0 and index_of(catalog.table(column.table)).names_lines(column.position)
+    """Does a column name each line of its table (TableIndex.names_each): the ticket of a list of tickets?"""
+    table = catalog.table(column.table)
+    return column.position >= 0 and index_of(table).names_each(column.position, table.data_mask)
 
 
 SAID_ONCE = 0.9       # a number says something of the thing a line names where this share of the things on several lines hold one (said_again)
 SAID_ODDS = 1000      # ... and so many repeats would come by chance less than once in this many
 _RUN_OF_CODES = re.compile(r"\d+\s*[-–—]\s*\d+$")     # a cell that writes several codes as their first and their last ("31-33", "44-45")
-NAMES_LINES = 0.9     # a column names its table's lines where this share of them hold a text of their own (names_lines)
+NAMES_LINES = 0.9     # a column names its table's lines where this share of them hold a text of their own (names_each)
 LABEL_FIGURES = 5     # a text column's figures are names of its own only where fewer than one filled cell in five holds one
 
 
@@ -133,15 +139,19 @@ class TableIndex:
         self._listed_values: dict[int, frozenset[str]] = {}
         self._item_marks: dict[tuple[int, str], str | None] = {}
         self._item_lines: dict[int, dict[str, list[int]]] = {}
+        self._held_lines: dict[tuple[str | None, int], np.ndarray] = {}
 
     def __getstate__(self) -> dict:
-        return {**as_stored(self.__dict__), "_lengths": {}}     # arrays, which a stored workbook does not take
+        return {**as_stored(self.__dict__), "_lengths": {}, "_held_lines": {}}     # arrays, which a stored workbook does not take
 
     def period_held(self, condition: InPeriod) -> PeriodSpan | None:
         """The dated stretch a period stands for on this sheet: a dated one as it is, a month of any year the one of the only
-        year whose days of it the column holds. None where those are of several years, or of none."""
+        year whose days of it the column holds. None where those are of several years, or of none, and of several months
+        named apart, days of the week or a day of any month, which are no one stretch."""
         if condition.span.start is not None:
             return condition.span
+        if condition.span.month is None:
+            return None
         months, first = condition.span.months, condition.span.month
         years = {int(day[:4]) - (int(day[5:7]) < first) for day in self.table.days[condition.column.position] if day is not None and int(day[5:7]) in months}     # a run over the new year, by the year it begins in
         return in_year(condition.span, next(iter(years))) if len(years) == 1 else None
@@ -289,11 +299,6 @@ class TableIndex:
     def _named_each(self) -> dict[tuple[int, int], bool]:
         return {}
 
-    def names_lines(self, position: int) -> bool:
-        """Does a column name the table's lines, nearly each a thing of its own (the states of a list of states)?"""
-        held = [folded for folded, data in zip(self.table.folds[position], self.table.is_data) if data and folded is not None]
-        return len(held) >= 3 and len(set(held)) >= NAMES_LINES * len(held)
-
     @cached_property
     def number_columns(self) -> tuple[int, ...]:
         """The columns whose figures are numbers: a measure, a bound or a side of a comparison. Not a column the sheet
@@ -343,6 +348,35 @@ class TableIndex:
         return len(set(held)) < len(held)
 
     @cached_property
+    def own_widths(self) -> dict[int, float]:
+        """How wide the equal ranges of each number column are where a question sorts by them and states no width
+        ("average spend by age group", "listings per price range"): the least of 1, 2 or 5 times a power of ten that
+        parts the middle nine tenths of its numbers into at most OWN_RANGES_MOST, as the marks of a chart's axis stand:
+        ten for ages from 20 to 65, 20,000 for pay from 30,000 to 140,000. None for a column of years or of times, for
+        one whose nine tenths are one number, and where each whole number would be a range of its own."""
+        out = {}
+        for position in self.number_columns:
+            figures = np.array([number for number in self.table.numbers[position] if number is not None], dtype=float)
+            if position in self.year_columns or position in self.table.durations or not figures.size:
+                continue
+            cut = figures.size // 20
+            low, high = np.partition(figures, (cut, figures.size - 1 - cut))[[cut, figures.size - 1 - cut]]
+            step = (Decimal(str(high)) - Decimal(str(low))) / OWN_RANGES_MOST
+            if step > 0:
+                power = Decimal(1).scaleb(step.adjusted())
+                width = float(next(power * mark for mark in (1, 2, 5, 10) if power * mark >= step))
+                if width > 1 or not bool(np.all(figures == np.floor(figures))):
+                    out[position] = width
+        return out
+
+    @cached_property
+    def recurring_months(self) -> frozenset[int]:
+        """The date columns that hold one month of the year in more years than one: only there is a month of any year
+        ("March") another group than the month of one year ("2025-03")."""
+        held = {position: {day[:7] for day in self.table.days[position] if day} for position in self.date_columns}
+        return frozenset(position for position, months in held.items() if len({month[5:] for month in months}) < len(months))
+
+    @cached_property
     def year_columns(self) -> tuple[int, ...]:
         """Number columns of plain year numbers: at least two figures, every one a whole number 1000 to 2999. They hold
         no day a period could test, so a period of whole years tests their numbers (InYears). A time is no year, though
@@ -356,6 +390,120 @@ class TableIndex:
                 out.append(position)
         return tuple(out)
 
+    def cell_pair(self, a: int, b: int) -> CompareColumns | None:
+        """Two columns' cells the same on a line, the first in the sheet's order named first: what a question sets
+        against each other ("a bank in another state", "closed the day they were opened"), whichever way it holds them.
+        Of two date columns that both write their years, or both none, of two number columns whose figures overlap, and of
+        two columns of text that share a value; None of any others, and where no data line is filled in both."""
+        first, second = sorted((a, b))
+        if a == b or first < 0:
+            return None
+        dates, numbers, texts = ({first, second} <= set(columns) for columns in (self.date_columns, self.number_columns, self.text_columns))
+        if not (dates or numbers or texts) or dates and self.table.columns[first].no_year != self.table.columns[second].no_year:
+            return None
+        of = CELL_DAYS if dates else None if numbers else CELL_TEXTS
+        if of is None:
+            left, right = (self.number_arrays[position] for position in (first, second))
+            if max(np.nanmin(left), np.nanmin(right)) > min(np.nanmax(left), np.nanmax(right)):
+                return None
+        elif of == CELL_TEXTS and self.value_lines[first].keys().isdisjoint(self.value_lines[second]):
+            return None
+        both = self._holding(of, first) & self._holding(of, second)
+        return CompareColumns(Col(self.table.id, first), EQ, Col(self.table.id, second), of=of) if both.any() else None
+
+    def all_filled(self, columns: Iterable[Col]) -> bool:
+        """Whether every data line holds a number in each of these columns."""
+        return all(not self.table.data_mask & ~self.measured(column) for column in columns)
+
+    def sides(self, one: Measure, other: Measure) -> tuple[bool, bool, bool] | None:
+        """How two figures of a line stand on the data lines: whether some line holds only one of them, whether the first
+        is above the second on some line that holds both, and the second above the first. None where no line holds both."""
+        figures = [self.worked_array(measure) for measure in (one, other)]
+        held = [~np.isnan(figure) & np.array(self.table.is_data, dtype=bool) for figure in figures]
+        both = held[0] & held[1]
+        if not both.any():
+            return None
+        left, right = (figure[both] for figure in figures)
+        return bool((held[0] ^ held[1]).any()), bool((left > right).any()), bool((right > left).any())
+
+    def difference(self, one: Measure, other: Measure) -> RowArithmetic:
+        """One figure of a line less another, as a stated number is held against it: of the lines that hold both,
+        where some line holds only one of them. "Games won by more than 10" asks nothing of a game with no result yet."""
+        sides = self.sides(one, other)
+        return RowArithmetic(one, MINUS, other, both=sides is None or sides[0])
+
+    def worked_array(self, measure: Measure) -> np.ndarray:
+        """Each line's figure worked out from its number cells (language.CompareFigure), or the time between two of its dates
+        (language.CompareDays), nan where it has none: what CatalogTable.line_value reads line by line."""
+        if isinstance(measure, Col):
+            return self.number_arrays[measure.position]
+        if isinstance(measure, (DaysBetween, YearsBetween)):
+            return np.array([np.nan if span is None else span for span in (self.table.line_value(measure, i) for i in range(len(self.table.lines)))], dtype=float)
+        if isinstance(measure, Size):
+            return np.abs(self.worked_array(measure.measure))
+        if isinstance(measure, (Across, AverageAcross)):     # a blank counts 0 in the sum and is none of the cells averaged, on a line that holds another of them
+            held = np.array([self.number_arrays[column.position] for column in measure.columns])
+            filled = (~np.isnan(held)).sum(axis=0)
+            return np.where(filled == 0, np.nan, np.nansum(held, axis=0) / (np.maximum(filled, 1) if isinstance(measure, AverageAcross) else 1))
+        if isinstance(measure, PercentOf):
+            return self.worked_array(measure.measure) * self.number_arrays[measure.rate.position] / measure.whole
+        if isinstance(measure, LineAmount):     # a blank share or cost takes nothing off
+            units, amount, share, cost = (None if column is None else self.number_arrays[column.position] for column in (measure.units, measure.price, measure.share, measure.cost))
+            if share is not None:
+                share = share / (100.0 if measure.percent else 1.0)
+                amount = amount * (share if measure.amount == AMOUNT_SHARE else 1.0 + np.nan_to_num(share) if measure.amount == AMOUNT_PLUS else 1.0 - np.nan_to_num(share))
+            amount = amount if cost is None else amount - np.nan_to_num(cost)
+            return amount if units is None else units * amount
+        left, right = (self.worked_array(side) * 10.0 ** power if power else self.worked_array(side) for side, power in zip((measure.left, measure.right), measure.powers))
+        if measure.op in (PLUS, MINUS) and not measure.both:     # a blank side counts 0, on a line that holds the other; one worked out itself leaves the line out
+            neither, needed = np.isnan(left) & np.isnan(right), needed_sides(measure)
+            left, right = (side if of in needed else np.where(np.isnan(side) & ~neither, 0.0, side) for of, side in ((measure.left, left), (measure.right, right)))
+        if measure.op == OVER:
+            if part_of_itself(measure):     # a margin or a change needs both its columns (CatalogTable.holds_both)
+                left = np.where(np.isnan(self.worked_array(measure.left.left)) | np.isnan(self.worked_array(measure.left.right)), np.nan, left)
+            return np.divide(left, right, out=np.full(left.shape, np.nan), where=~np.isnan(right) & (right != 0))
+        return left + right if measure.op == PLUS else left - right if measure.op == MINUS else left * right
+
+    def _holding(self, of: str | None, position: int) -> np.ndarray:
+        """The data lines whose cell of a column holds what a comparison of it reads (CatalogTable.cells_as)."""
+        held = self._held_lines.get((of, position))
+        if held is None:
+            data = np.array(self.table.is_data, dtype=bool)
+            filled = ~np.isnan(self.number_arrays[position]) if of is None else np.array([cell is not None for cell in self.table.cells_as(of, position)], dtype=bool)
+            held = self._held_lines[(of, position)] = filled & data
+        return held
+
+    @cached_property
+    def says(self) -> tuple[Condition, ...]:
+        """What one column can say of a line by itself, where a question names the column and no value of it ("clients who
+        got a refund", "the VIPs", "tickets not yet closed"): each value of a column that holds two on the data lines,
+        a figure below zero, above zero or zero where a number column holds two of them, a cell filled or blank where a
+        column holds both. In the sheet's order."""
+        out: list[Condition] = []
+        numbers, dates, years, blank = (set(columns) for columns in (self.number_columns, self.date_columns, self.year_columns, self.blank_columns))
+        for position in range(len(self.table.columns)):
+            column = Col(self.table.id, position)
+            if position in numbers and position not in years:
+                figures = self.number_arrays[position][self._holding(None, position)]
+                held = np.unique(figures) if figures.size else figures
+                sides = [op for op, stand in ((LT, held < 0), (GT, held > 0), (EQ, held == 0)) if stand.any()]
+                if held.size == 2:
+                    out.extend(Equals(column, float(number)) for number in held)
+                elif len(sides) > 1:
+                    out.extend(Compare(column, op, 0.0) for op in sides)
+            elif position not in numbers and position not in dates and len(self.value_lines[position]) <= 3:
+                values = [value for value, lines in self.value_lines[position].items() if any(self.table.is_data[line] for line in lines)]     # a printed line's word is no value of its lines
+                out.extend(Equals(column, value) for value in values if len(values) == 2)
+            if position in blank:
+                out.extend((IsBlank(column, filled=True), IsBlank(column)))
+        return tuple(out)
+
+    def side_lines(self, condition: Compare, most: int) -> list[int]:
+        """The first data lines, ``most`` of them, whose figure stands on a side of zero (says)."""
+        figures = self.number_arrays[condition.column.position]
+        stand = {LT: figures < 0, GT: figures > 0, EQ: figures == 0}[condition.op]
+        return np.flatnonzero(stand & self._holding(None, condition.column.position))[:most].tolist()
+
     @cached_property
     def running_columns(self) -> frozenset[int]:
         """Number columns that number their lines: whole numbers, no two alike, that run on from one another with fewer
@@ -366,6 +514,17 @@ class TableIndex:
             if len(figures) >= 3 and len(set(figures)) == len(figures) and all(float(number).is_integer() for number in figures) and max(figures) - min(figures) < 2 * len(figures):
                 out.add(position)
         return frozenset(out)
+
+    def says_which(self, position: int) -> bool:
+        """Whether a column's numbers only say which one, never how much: its years, its lines' own numbers
+        (running_columns), or codes, one of them written as no number is ("02139" beside "94105") or with more digits than
+        a sheet's number keeps (a card's sixteen). "What is Di's ZIP code" was "94,105" and a card's number
+        "4,716,108,999,716,531" (the outside review, 2026-12-26)."""
+        held = self.__dict__.setdefault("_says_which", {})
+        if position not in held:
+            held[position] = position in self.year_columns or position in self.running_columns or position in self.table.codes or any(
+                fold is not None and len(fold) > SHEET_DIGITS and fold.isdigit() for fold in self.table.folds[position])
+        return held[position]
 
     @cached_property
     def few_numbers(self) -> dict[int, list[float]]:
@@ -392,8 +551,9 @@ class TableIndex:
 
     @cached_property
     def currency_column(self) -> int | None:
-        """The first text column whose every filled cell is an ISO 4217 code, holding at least two: it names the currency
-        of its line's amounts, and a figure over lines in different currencies is given per currency. Only the sheet
+        """The first text column whose every filled cell is an ISO 4217 code, holding at least two (a payments export's
+        "Currency": usd, inr, eur): it names the currency of its line's amounts, and a figure over lines in different
+        currencies, which do not add, is given per currency. Only the sheet
         states that: a currency the knowledgebase holds of a place a cell names (CatalogTable.knowledgebase: "Loc → country
         → currency") is that country's, not its line's. Read as the line's, it gave a roster's average salary and an order
         export's average total per currency where the sheets hold one (messy, served at 66348847: 109 -> 105 right)."""
@@ -426,7 +586,7 @@ class TableIndex:
 
     def shows_percent(self, measure) -> bool:
         """Whether a quotient column (``quotients``) is read in percent: its cells are written so, or in points of a hundred."""
-        held = getattr(measure, "held", None)
+        held = held_by(measure)
         return held is not None and (held.position in self.a_hundredfold or self.table.columns[held.position].format_kind == F_PERCENT)
 
     @property
@@ -559,6 +719,19 @@ class TableIndex:
     def _spans(self) -> dict[int, tuple[float, float]]:
         return {}
 
+    def reach(self, measure: Measure) -> tuple[float, float, int]:
+        """The lowest and the highest figure the lines hold of a number column, or of a figure worked out from several, and
+        the most decimal places its columns' figures are written with."""
+        if measure not in self._reaches:
+            figures = [] if isinstance(measure, Col) else [figure for figure in self.worked_array(measure).tolist() if math.isfinite(figure)]
+            low, high = self.span(measure.position) if isinstance(measure, Col) else (min(figures), max(figures)) if figures else (math.inf, -math.inf)
+            self._reaches[measure] = (low, high, max((places(number) for column in measure_columns(measure) for number in self.table.numbers[column.position] if number is not None), default=0))
+        return self._reaches[measure]
+
+    @cached_property
+    def _reaches(self) -> dict[Measure, tuple[float, float, int]]:
+        return {}
+
     def share_scale(self, position: int) -> int | None:
         """What a whole is in a number column that can hold shares (own_scale), 100 of one whose every figure is one column's
         over another's a hundredfold (a_hundredfold), whatever the figures' size: "how many Texas-based insurers had a loss
@@ -595,6 +768,8 @@ class TableIndex:
         otherwise, a product or a ratio included."""
         if isinstance(measure, Col):
             return fold(self.table.columns[measure.position].unit) if self.states_currency(measure.position) else None
+        if isinstance(measure, (DaysBetween, InUnit)):
+            return ""
         if isinstance(measure, (PercentOf, Size)):
             return self.stated_currency(measure.measure)
         if isinstance(measure, LineAmount):
@@ -612,6 +787,16 @@ class TableIndex:
     @cached_property
     def date_columns(self) -> tuple[int, ...]:
         return tuple(column.position for column in self.table.columns if self.table.is_date_column(column.position))
+
+    def by_number(self, position: int, folded: str) -> bool:
+        """Whether a condition holds a value of a column, by its fold, as the number it says: in a column of numbers, all
+        but its codes ("02139", CatalogTable.codes)."""
+        return position in self.number_columns and self.table.columns[position].kind == V_NUMBER and folded not in self.table.codes.get(position, ())
+
+    def entry(self, position: int, line: int) -> str | float | None:
+        """A line's entry in a column as a condition holds it (by_number): its number, or its fold. None of a blank."""
+        folded, number = self.table.folds[position][line], self.table.numbers[position][line]
+        return number if folded is not None and number is not None and self.by_number(position, folded) else folded
 
     @cached_property
     def untyped_days(self) -> tuple[int, ...]:
@@ -643,12 +828,28 @@ class TableIndex:
         return tuple(out)
 
     @cached_property
+    def range_ends(self) -> frozenset[int]:
+        """The columns of a cell's figures (_figure_places) where the cells are ranges and one writes one end alone:
+        ages "15-17" and "18-19" with "<15" or "45+" beside them. Every cell that writes two has the lower one first, which
+        a column of scores has not. An end left open is no cell left blank: "the average fertility rate across individual
+        age groups" kept the lines whose first figure "is filled in", every group but "<15" (41.06 for 36.5, likely
+        correct: fresh dev FD-0506, 2026-12-28)."""
+        out: set[int] = set()
+        for position, kth in self._figure_places.items():
+            written = [[value for value, _start, _end in figures_of(text)] for text in {text for text, data in zip(self.table.texts[position], self.table.is_data) if data and text and any(map(str.isdigit, text))}]
+            both = [figures for figures in written if len(figures) > 1]
+            if 0 < len(both) < len(written) and all(low < high for low, high, *_more in both):
+                out.update(kth.values())
+        return frozenset(out)
+
+    @cached_property
     def blank_columns(self) -> tuple[int, ...]:
-        """Columns filled on some data lines and blank on others, where "is blank" is a real condition."""
+        """Columns filled on some data lines and blank on others, where "is blank" is a real condition: not of the ends of
+        a range, some of which are open (range_ends)."""
         out = []
         for position, folds in enumerate(self.table.folds):
             data = [folded is None for folded, is_data in zip(folds, self.table.is_data) if is_data]
-            if any(data) and not all(data):
+            if any(data) and not all(data) and position not in self.range_ends:
                 out.append(position)
         return tuple(out)
 
@@ -790,8 +991,8 @@ class TableIndex:
 
     def measured(self, measure) -> int:
         """The lines a measure may read a figure on (CatalogTable.line_value): those that fill its columns; of two sides
-        added or taken from each other those that fill either, one that is itself worked out aside, and of columns added
-        across any."""
+        added or taken from each other those that fill either, one that is itself worked out aside and a difference of the
+        lines holding both, and of columns added or averaged across any."""
         filled = lambda column: self.mask(IsBlank(column, filled=True)) if column.position >= 0 else self.table.all_mask     # noqa: E731
         if measure is None:
             return self.table.all_mask
@@ -800,10 +1001,12 @@ class TableIndex:
         if isinstance(measure, RowArithmetic):
             left, right = self.measured(measure.left), self.measured(measure.right)
             if measure.op not in (PLUS, MINUS) or measure.both:
-                return left & right & (filled(measure.left.right) if part_of_itself(measure) else self.table.all_mask)
-            worked = [held for side, held in ((measure.left, left), (measure.right, right)) if isinstance(side, RowArithmetic)]
+                return left & right & (self.measured(measure.left.left) & self.measured(measure.left.right) if part_of_itself(measure) else self.table.all_mask)
+            worked = [held for side, held in ((measure.left, left), (measure.right, right)) if side in needed_sides(measure)]
             return reduce(operator.and_, worked, left | right)
-        if isinstance(measure, Across):
+        if isinstance(measure, PercentOf):
+            return self.measured(measure.measure) & filled(measure.rate)
+        if isinstance(measure, (Across, AverageAcross)):
             return reduce(operator.or_, map(filled, measure.columns), 0)
         read = tuple(column for column in (measure.units, measure.price) if column is not None) if isinstance(measure, LineAmount) else measure_columns(measure)
         return reduce(operator.and_, map(filled, read), self.table.all_mask)
@@ -825,7 +1028,7 @@ class TableIndex:
             for each in condition.each:
                 kept |= self.mask(each)
             return kept
-        if isinstance(condition, Both):
+        if isinstance(condition, (Both, FigureBetween)):
             return self.mask(condition.first) & self.mask(condition.second)
         if isinstance(condition, (Equals, Contains)) and condition.column.position >= 0:
             position = condition.column.position
@@ -834,6 +1037,11 @@ class TableIndex:
                     return bitmask(self.value_lines[position].get(fold(condition.value), []), size)
                 return _as_mask(self.number_arrays[position] == condition.value)
             want, anchor = part_sought(condition.text, condition.anchor)
+            if condition.anchor in WORDS_AT:     # of the cells that hold each of its words' letters, those that hold them as words
+                words, place = spaced(want), WORDS_AT[condition.anchor]
+                each = words.split()
+                holders = {text for text in self.value_lines[position] if all(word in text for word in each) and holds_words(spaced(text), words, place)}
+                return bitmask([line for text, lines in self.value_lines[position].items() if (text in holders) != condition.negated for line in lines], size)
             found = (lists_item(text, want, ITEMS[anchor]) if anchor in ITEMS
                      else text.startswith(want) if anchor == STARTS else text.endswith(want) if anchor == ENDS else want in text for text in self.value_lines[position])
             lines = [line for text, hit in zip(self.value_lines[position], found) if hit != condition.negated for line in self.value_lines[position][text]]
@@ -849,13 +1057,8 @@ class TableIndex:
         if isinstance(condition, CompareLength):
             lengths = self._length_array(condition.column.position, condition.measure.characters)
             return _as_mask(COMPARE_ARRAYS[condition.op](lengths, condition.number) & ~np.isnan(lengths))
-        if isinstance(condition, CompareTogether):     # what its columns come to together, of the cells that hold a number, less the limit
-            total, filled = self._together(condition.columns)
-            limit = self.table.own_total(condition) if condition.own is not None else self.number_arrays[condition.other.position] if condition.other is not None else condition.number
-            above = total - (0.0 if limit is None else limit) * (filled if condition.how == AVG else 1)
-            return _as_mask(COMPARE_ARRAYS[condition.compared](np.round(above, SUM_PLACES), 0.0) & ~np.isnan(above))
         if isinstance(condition, CompareFigure):
-            figures = self._figure_array(condition.measure)
+            figures = np.round(self.worked_array(condition.measure), WORKED_PLACES)
             return _as_mask(COMPARE_ARRAYS[condition.op](figures, condition.number) & ~np.isnan(figures))
         if isinstance(condition, CompareEach):     # a blank is nan, which meets no limit
             met = sum((COMPARE_ARRAYS[condition.op](numbers, condition.number) & ~np.isnan(numbers)).astype(int) for numbers in (self.number_arrays[column.position] for column in condition.columns))
@@ -868,7 +1071,8 @@ class TableIndex:
             figure = self.table.own_bound(condition)
             if figure is None:
                 return 0
-            return _as_mask(COMPARE_ARRAYS[condition.op](self.number_arrays[condition.column.position], figure) & ~np.isnan(self.number_arrays[condition.column.position]))
+            numbers = self.number_arrays[condition.column.position] if isinstance(condition.measure, Col) else np.round(self.worked_array(condition.measure), WORKED_PLACES)
+            return _as_mask(COMPARE_ARRAYS[condition.op](numbers, figure) & ~np.isnan(numbers))
         if isinstance(condition, InYears):
             years = self.number_arrays[condition.column.position]
             return _as_mask((years >= condition.first) & (years <= condition.last) & ~np.isnan(years))
@@ -877,7 +1081,7 @@ class TableIndex:
             return _as_mask(((numbers > condition.low) if condition.open_low else (numbers >= condition.low)) & ((numbers < condition.high) if condition.open_high else (numbers <= condition.high)) & ~np.isnan(numbers))
         if isinstance(condition, IsNumber):
             return _as_mask(~np.isnan(self.number_arrays[condition.column.position]))
-        if isinstance(condition, CompareLine) and condition.dated is None:
+        if isinstance(condition, CompareLine) and condition.of is None:
             anchor = self.table.line_number(condition)
             if anchor is None:
                 return 0
@@ -887,39 +1091,6 @@ class TableIndex:
         if isinstance(condition, InPeriod):
             return self._period_mask(condition)
         return self.table.condition_mask(condition)
-
-    def _together(self, columns: Sequence[Col]) -> tuple[np.ndarray, np.ndarray]:
-        """What several columns come to together line by line, nan on a line with a number in none, and how many hold one."""
-        held = np.array([self.number_arrays[column.position] for column in columns])
-        filled = (~np.isnan(held)).sum(axis=0)
-        return np.where(filled > 0, np.nansum(held, axis=0), np.nan), filled
-
-    def _figure_array(self, measure) -> np.ndarray:
-        """A figure worked out from a line's number columns, line by line (language.CompareFigure); nan on a line with no
-        number in one it needs (language.figures_filled), and where it divides by 0."""
-        if isinstance(measure, Col):
-            return self.number_arrays[measure.position]
-        if isinstance(measure, Size):
-            return np.abs(self._figure_array(measure.measure))
-        if isinstance(measure, Across):
-            return sum(self._figure_array(column) for column in measure.columns)
-        if isinstance(measure, PercentOf):
-            return self._figure_array(measure.measure) * self.number_arrays[measure.rate.position] / measure.whole
-        if isinstance(measure, LineAmount):     # a blank share or cost takes nothing off
-            units, amount, share, cost = (None if column is None else self.number_arrays[column.position] for column in (measure.units, measure.price, measure.share, measure.cost))
-            if share is not None:
-                share = share / (100.0 if measure.percent else 1.0)
-                amount = amount * (share if measure.amount == AMOUNT_SHARE else 1.0 + np.nan_to_num(share) if measure.amount == AMOUNT_PLUS else 1.0 - np.nan_to_num(share))
-            if cost is not None:
-                amount = amount - np.nan_to_num(cost)
-            return amount if units is None else units * amount
-        added = measure.op in (PLUS, MINUS)     # a share at a blank rate adds and takes nothing, nor does a blank cell among several added together
-        sides = (self._figure_array(side.measure) * np.nan_to_num(self.number_arrays[side.rate.position]) / side.whole if added and isinstance(side, PercentOf)
-                 else self._together(side.columns)[0] if isinstance(side, Across) else self._figure_array(side) for side in (measure.left, measure.right))
-        left, right = (side * 10 ** power if power else side for side, power in zip(sides, measure.powers))
-        if measure.op == OVER:
-            return np.divide(left, right, out=np.full(len(left), np.nan), where=right != 0)
-        return left + right if measure.op == PLUS else left - right if measure.op == MINUS else left * right
 
     def _length_array(self, position: int, characters: bool) -> np.ndarray:
         """A text column's number of characters, or of words, line by line (CatalogTable.counted); nan for a blank, and for a figure's words in a prose column (CatalogTable.word_counts)."""
@@ -939,6 +1110,11 @@ class TableIndex:
     @cached_property
     def number_arrays(self) -> dict[int, np.ndarray]:
         return _LazyArrays(self.table.numbers)
+
+    @cached_property
+    def largest(self) -> float:
+        """The table's largest figure, its sign aside and its years left out; 0 where it holds none."""
+        return max((float(np.nanmax(np.abs(self.number_arrays[position]))) for position in self.figure_columns if position not in self.year_columns), default=0.0)
 
     @cached_property
     def day_lines(self) -> dict[int, dict[str, list[int]]]:
@@ -1065,7 +1241,7 @@ class TableIndex:
 
     @cached_property
     def peer_sets(self) -> tuple[tuple[int, ...], ...]:
-        """The peer column sets a number is read across, stated ones first: each axis of figures; the columns one cell of their headers tells apart (header_sets); the number columns that are not row totals; each run of adjacent number columns, row totals and columns named total left out; and columns sharing a word of their names. An axis named only by a total beside it is read when a question asks for it (totalled_sets), and a flag axis counts marks (flag_sets)."""
+        """The peer column sets a number is read across, stated ones first: each axis of figures; the columns one cell of their headers tells apart (header_sets); the number columns that are not row totals; each run of adjacent number columns, row totals and columns named total left out; and columns sharing a word of their names, no row total among others. An axis named only by a total beside it is read when a question asks for it (totalled_sets), and a flag axis counts marks (flag_sets)."""
         return self._peer_sets[0]
 
     @cached_property
@@ -1101,9 +1277,10 @@ class TableIndex:
         for position in self.number_columns:
             for word in self.name_words[position]:
                 sharing.setdefault(word, []).append(position)
-        for word in sorted(sharing):
-            if len(sharing[word]) >= 3:
-                out.append(tuple(sharing[word]))
+        for word in sorted(sharing):        # "North: Hull", "North: York" and "North: Total" are two towns and what they come to
+            held = [position for position in sharing[word] if columns[position].role != ROW_TOTAL] or sharing[word]
+            if len(held) >= 3:
+                out.append(tuple(held))
         apart = {tuple(axis.positions) for axis in self.table.table.axes if axis.kind in (AXIS_FLAG, AXIS_TOTALLED)}
         apart.update(held for held in out if self.one_money(held))      # amount beside its conversion, as "amount" names both
         pairs = frozenset(held for held in self.header_sets if len(held) == 2 and held not in axes and held not in out)
@@ -1132,17 +1309,23 @@ class TableIndex:
         return frozenset(position for position in self.number_columns if any(number is not None and number < 0 for number in self.table.numbers[position]))
 
     @cached_property
-    def cell_figures(self) -> dict[int, tuple[int, ...]]:
-        """{a column's position -> the columns of the figures its cells set side by side}, where they are two or more, in
-        the order the cells write them (engine/sheet/compiler.py _part_columns): "97-43" is a record's two and "10-6-1"
-        its three, which make one thing together, the games played."""
+    def _figure_places(self) -> dict[int, dict[int, int]]:
+        """{a column's position -> {k: the column of its cells' k-th figure}} of the figures that go by their number
+        (engine/sheet/compiler.py _part_columns), in the order the cells write them."""
         at = {column.name: column.position for column in self.table.columns if column.col >= 0}
-        out: dict[int, list[int]] = {}
+        out: dict[int, dict[int, int]] = {}
         for column in self.table.columns:
             name, _, place = column.name.rpartition(f" {PART_MARK}")
             if column.col < 0 and place.isdigit() and column.path[-1] == f"{PART_MARK}{place}" and name in at:
-                out.setdefault(at[name], []).append(column.position)
-        return {position: tuple(held) for position, held in out.items() if len(held) > 1}
+                out.setdefault(at[name], {})[int(place)] = column.position
+        return out
+
+    @cached_property
+    def cell_figures(self) -> dict[int, tuple[int, ...]]:
+        """{a column's position -> the columns of the figures its cells set side by side}, where they are two or more, in
+        the order the cells write them (_figure_places): "97-43" is a record's two and "10-6-1"
+        its three, which make one thing together, the games played."""
+        return {position: tuple(kth.values()) for position, kth in self._figure_places.items() if len(kth) > 1}
 
     @cached_property
     def added_sets(self) -> dict[int, tuple[int, ...]]:
@@ -1197,12 +1380,16 @@ def stated_probability(program, catalog) -> float:
     keep (Agg summaries, a condition naming a stated or printed line) and on a table stating none. A calculation or a
     check whose two sides leave out lines holding one value rests on its reading once (the eleventh outside review,
     2026-12-17: "the total less the largest" read 0.9 twice, 0.81, and lost a choice it won at 0.9): each table's
-    left-out lines are joined first, and each value they hold is read once."""
+    left-out lines are joined first, and each value they hold is read once. Where it reads a column whose numbers the
+    loading asked how to read (Column.sure: "12.045" is 12,045 or 12.045), it rests on that reading too: on the least
+    sure of its columns', one sheet's columns being written by one hand."""
     left_out: dict[str, int] = {}
     _left_out_lines(program, catalog, left_out)
     probability = 1.0
     for table_id in sorted(left_out):
         probability *= catalog.table(table_id).stated_probability(left_out[table_id])
+    if catalog.unsure:
+        probability *= min((catalog.unsure.get((column.table, column.position), 1.0) for column in columns_of(program)), default=1.0)
     return probability
 
 

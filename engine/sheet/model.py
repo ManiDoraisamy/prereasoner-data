@@ -48,12 +48,13 @@ class Column:
     """One column of a table. letter is the sheet's column; name joins the header path, or is the column's letter when nothing names it; header_cells are the addresses the name came from.
     adds: the positions of the figure columns a row total prints the sum (or the mean) of, where its figures show which; empty for a total known only by its formula's shape.
     items: how its cells list several things each (engine/sheet/lists.py), None where a cell is one.
-    numbers: what the workbook's loading read its whole numbers with a mark between them to be (lists.NUMBERS), empty where it was not asked.
+    numbers: what the workbook's loading read its whole numbers with a mark between them to be (lists.NUMBERS), empty where they are one number or it was not asked.
     marks: each mark that tells some of its cells from the others, with where in the cell it stands (values.cell_marks).
     of: the positions of the columns whose cells it is read from: one for a figure or a word of that column's cells and for what a note says of them (engine/sheet/compiler.py), two for a person's first and last name as one (engine/sheet/full_names.py); empty for a column of the sheet's own.
     times: what the times it writes say ("4:08", "8:15 AM"; names.TIMES_SAY), empty where it writes none or nothing tells.
     no_year: whether its days are written without a year ("February 21"), and stand in one of no meaning (compiler._days_without_year).
-    sent: the name an importer gave it by its letter ("Column F", Grid.letters), which the request's table has for it whatever the sheet's own header says; empty where the importer found the header."""
+    sent: the name an importer gave it by its letter ("Column F", Grid.letters), which the request's table has for it whatever the sheet's own header says; empty where the importer found the header.
+    sure: the probability that its numbers are the ones its cells write, where nothing on the workbook showed it and the loading asked (TabModel.sure); 1.0 for every other column."""
     position: int
     col: int
     letter: str
@@ -75,6 +76,7 @@ class Column:
     times: str = ""
     no_year: bool = False
     of: tuple[int, ...] = ()
+    sure: float = 1.0
 
     @property
     def called(self) -> tuple[str, ...]:
@@ -161,6 +163,7 @@ class Table:
     axes: tuple[Axis, ...] = ()
     strays: tuple[Stray, ...] = ()
     repeated_header_rows: tuple[int, ...] = ()
+    spacers: tuple[int, ...] = ()                 # its lines that hold nothing beside their number but marks, left out as the blank lines of a print (compiler._spacers)
     block: int = 0                                # 0, or which side-by-side block of the rows
     wrapped: bool = False                         # some of its cells do not stand where their line and column say: a list the sheet breaks into blocks side by side, laid out as one, its lines' numbers those of the lines laid out (wrapped.py), or labels stepped over several columns, set in the first (compiler._in_one_column); its cells keep their addresses
     stated: dict[int, dict[str, float]] = field(default_factory=dict)     # {position: {value: probability}} the loading's group question holds summaries of a key column's others, where a line holding one was printed (S_KEY_STATED)
@@ -186,6 +189,7 @@ class Family:
     table: Table
     overlap: tuple[MemberOverlap, ...] = ()
     adds_twice: bool = False
+    held: tuple[dict[int, int], ...] = ()         # each member's columns, in the members' order: {position: its position in the merged table}
 
 
 @dataclass(slots=True)
@@ -200,6 +204,9 @@ class TabModel:
     hidden_columns: tuple[int, ...] = ()
     style_read: bool = True                       # the host read this tab's style whole; False: read none (payload.py)
     said: tuple[Said, ...] = ()                   # what its titles and notes say, each with what carries its sign (footnotes.py)
+    marks: dict[int, str] = field(default_factory=dict)       # sheet column -> the mark before its numbers' decimals, or what else its whole numbers with a mark between them are (grid.py Grid.told)
+    open: dict[int, tuple[str, tuple[str, ...]]] = field(default_factory=dict)     # -> what nothing on the workbook says of its numbers (Grid.open)
+    sure: dict[int, float] = field(default_factory=dict)      # -> the probability of a mark the loading asked for (engine/program/closed.py column_marks)
     told: tuple = field(default=(), repr=False, compare=False)     # what its compile was told of it beside its cells (compile_workbook)
 
 

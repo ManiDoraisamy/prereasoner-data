@@ -5,7 +5,6 @@ not a group. In + and - a blank side counts 0, and a line blank on both sides is
 """
 from __future__ import annotations
 
-import functools
 import re
 from dataclasses import fields, is_dataclass, replace
 
@@ -14,32 +13,37 @@ from engine.deterministic import AnalysisPlan, lower_calculation, lower_select_q
 from engine.deterministic.lower import rows_view, shared_entries
 from engine.program.catalog import Catalog
 from engine.program.index import names_its_lines
-from engine.program.language import (Absent, Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLength, CompareLine, CompareOwn, Condition, Contains, DateOf, Either, Equals, Groups, InPeriod, InPeriods, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_labels, addresses_printed, columns_of, day_spread, states_ranges, tables_of)
+from engine.program.language import (Absent, AverageAcross, Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLength, CompareLine, CompareOwn, Condition, Contains, DateOf, Either, Equals, Groups, InPeriod, InPeriods, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_labels, addresses_printed, columns_of, day_spread, grains_of, tables_of)
 from engine.program.names import AFTER, ANY, FIRST, DEVIATION, IS, MEDIAN, SAME, ANYWHERE, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, EQ, EVERY, GE, GRAIN_WEEKDAY, GT, HIGHEST, KEPT_AVERAGE, LE, LT, MAX, MIN, MINUS, NE, NO, OVER, PLUS, STARTS, SUM, TIMES, TIE_DOWN, TIE_UP
-from engine.program.names import CORRELATION, PERCENTILE
-from engine.program.language import InHours, one_by_one
-from engine.program.names import GRAIN_HOUR, GRAIN_MONTH, RATIO, STORED_GRAINS
-from engine.program.store import grain_column, hour_column, key_column, moment_column
-from engine.program.language import Both
-from engine.program.language import BY_MOMENT, CompareDays, DaysBetween, YearsBetween
-from engine.program.language import LineAmount
+from engine.program.names import CELL_DAYS, CELL_MOMENTS, CELL_TEXTS, CORRELATION, PERCENTILE
+from engine.program.language import InHours, one_by_one, shown_as
+from engine.program.names import GRAIN_HOUR, RATIO
+from engine.program.store import hour_column, key_column, moment_column, spaced_column
+from engine.program.units import sized_figures
+from engine.program.language import Both, FigureBetween
+from engine.program.language import CompareDays, DaysBetween, YearsBetween
+from engine.program.language import InUnit, LineAmount
+from engine.program.quantities import UNITS, steps
 from engine.program.names import AMOUNT_PLUS, AMOUNT_SHARE
-from engine.program.language import CompareEach, CompareFigure, CompareTogether, figures_filled, part_of_itself
+from engine.program.language import CompareEach, CompareFigure, needed_sides, part_of_itself
 from engine.program.names import LIMIT_ANY, LIMIT_EVERY
 from engine.sql_ast import COUNTED
 from engine.program.names import A_NAME, A_NUMBER, COLUMN_COUNT
-from engine.program.names import ITEMS, KEPT_STANDS, TIME_UNITS
+from engine.program.names import ITEMS, KEPT_STANDS, TIME_UNITS, WORDS_AT
 from engine.program.store import blanks_table, columns_table
-from engine.program.semantics import item_forms, part_sought
+from engine.program.semantics import exact, item_forms, part_sought, spaced
 from engine.program.semantics import fold as fold_text
-from engine.program.store import RANGES, range_column, ranges_of
+from engine.program.names import DAY_GROUPS, GRAIN_CALENDAR_MONTH, GRAIN_YEAR, worked_group
+from engine.program.language import GroupCalc, change_sides
+from engine.program.names import GROUP_CALC
+from engine.program.store import GROUPED, group_column, group_grain
 from engine.program.store import FIGURES, now_column, was_column
 from engine.program.store import (ITEM, LABEL, LABEL_LENGTH, LINE, LOOKUP, ONE_ROW, PEER_FOLD, PEER_NAME, PEER_NUMBER, POSITION, RATES, READ, ROLE, SECTION_FOLD, SECTION_PATH,
                                   SECTION_TEXT, characters_column, day_column, fold_column, items_table, number_column, peers_table, position_of, rate_column,
                                   rate_day_column, sql_table, table_id_of, text_column, trail_table, words_column)
 from engine.sheet.names import RECORD
-from engine.sql_ast import (Abs, Aggregate, BinaryExpr, BlankAsZero, BooleanExpr, ColumnRef, Comparison, DatePart, DateSpan, InPredicate, Join, Literal, LongestRun, OrderTerm, Rounded, ScalarSubquery, SelectItem, SelectQuery, SQLType, Star, SubquerySource, and_predicates,
-                            column_refs, like_literal)
+from engine.sql_ast import (Abs, Aggregate, BinaryExpr, BlankAsZero, BooleanExpr, ColumnRef, Comparison, DatePart, DateSpan, InPredicate, Join, Literal, LongestRun, OrderTerm, Rounded, RowAverage, ScalarSubquery, SelectItem, SelectQuery, SQLType, Star, SubquerySource, and_predicates,
+                            column_refs, expression_type, like_literal)
 
 _FUNCTIONS = {SUM: "SUM", AVG: "AVG", MIN: "MIN", MAX: "MAX", MEDIAN: "MEDIAN", DEVIATION: "STDEV"}
 VALUE = "value"
@@ -47,8 +51,10 @@ KEY = "key"
 GROUPS = "groups"           # the derived table of a key's groups, each with its figure (Groups, a group rank's place, a rank of kept groups)
 NAMED = "named"             # the same groups again, where a place reads the named group's own figure
 FIGURE = "figure"           # a group's figure in that table
+LOWEST_HELD = "lowest"     # the lowest number, or the earliest day, a group of a range holds, by which a list of such groups stands
 KEEPS = "keeps"             # the figure that keeps a group, where another ranks it (Rank.kept)
 ALSO = "key_2"             # a second key's cell beside the first, where the groups are the pairs two columns make
+EACH = "each"              # the cell of the group a row is the best of (Rank.each), first in the row
 TIED_LINE = "tied_line"     # the line number a line rank's tied lines are ordered by (execute drops it from the answer)
 # The places a time given in a unit of its own is worked out to: a cell's hours (8:05 is 8.08333...) are no exact number,
 # and 31:50 came to 1910.00000000000007 minutes (2026-12-25).
@@ -76,43 +82,53 @@ def _hour(column: Col) -> ColumnRef:
     return ColumnRef(sql_table(column.table), hour_column(column.position), SQLType.INTEGER)
 
 
-def _grouped(column: Col, grain: str | None):
-    """What the lines are grouped by of a key: its fold; under a grain, the hour of the day its cells write (the stored
-    hour, no part of its day), the stretch of the calendar its stored column names (store.grain_column), or a part of its
-    day."""
+def _spaced(column: Col) -> ColumnRef:
+    """A text column's cell as its words (store.spaced_column): NULL where it is blank."""
+    return ColumnRef(sql_table(column.table), spaced_column(column.position), SQLType.TEXT)
+
+
+def _key(column: Col, grain: str | None):
+    """What a group's lines share: a key's fold, the part of its day a grain names, the hour of the day its cell writes,
+    or its group no column lists (store.group_column): NULL where the cell is in none."""
     if grain is None:
         return _fold(column)
-    if grain == GRAIN_HOUR:
-        return _hour(column)
-    if grain in STORED_GRAINS:
-        return ColumnRef(sql_table(column.table), grain_column(column.position, grain), SQLType.TEXT)
-    return DatePart(grain, _day(column))
-
-
-def _grouped_type(grain: str | None) -> SQLType:
-    """What _grouped holds: a year, a month of any year, a day of the week and an hour are numbers."""
-    return SQLType.TEXT if grain is None or grain == GRAIN_MONTH or grain in STORED_GRAINS else SQLType.INTEGER
-
-
-def _dated(column: Col, by: str) -> ColumnRef:
-    """What two days are held against each other by: a cell's day, or its day and time of day (language.BY_MOMENT)."""
-    return _moment(column) if by == BY_MOMENT else _day(column)
-
-
-def _range(column: Col, program: "Breakdown | Rank") -> ColumnRef:
-    """The range a number column's cell is in among those a program states (store.range_column): NULL where it is in none."""
-    return ColumnRef(sql_table(column.table), range_column(column.position, program.bands, program.band_unit), SQLType.TEXT)
+    if worked_group(grain):
+        return ColumnRef(sql_table(column.table), group_column(column.position, grain), SQLType.TEXT)
+    return _hour(column) if grain == GRAIN_HOUR else DatePart(grain, _day(column))
 
 
 def _moment(column: Col) -> ColumnRef:
-    """A time column's day and time of day (store.moment_column): NULL where the cell holds no day."""
-    return ColumnRef(sql_table(column.table), moment_column(column.position), SQLType.TEXT)
+    """A date column's day and time of day (store.moment_column): NULL where the cell holds no day."""
+    return ColumnRef(sql_table(column.table), moment_column(column.position), SQLType.DATE)
 
 
+# what a comparison of two cells reads of each (CompareColumns.of, CompareLine.of)
+_COMPARED = {None: _number, CELL_TEXTS: _fold, CELL_DAYS: _day, CELL_MOMENTS: _moment}
+
+
+def _cell(column: Col, timed: tuple[Col, ...]) -> ColumnRef:
+    """A shown cell: its text, or the moment it writes where the program reads its time of day (Show.timed, Rank.timed)."""
+    return _moment(column) if column in timed else _shown(column)
+
+
+def _cells(program: Show | Rank) -> tuple:
+    """Each cell a program shows of a line: as _cell reads it, or the part of its day it is said as (Show.parts, Rank.parts)."""
+    return tuple(_cell(column, program.timed) if part is None else _key(column, part) for column, part in shown_as(program))
+
+
+def _when(measure: DateOf) -> ColumnRef:
+    """A date column's day, or its moment where the measure is timed."""
+    return (_moment if measure.timed else _day)(measure.column)
 def _like(text: str, anchor: str = ANYWHERE) -> Literal:
     body, anchor = part_sought(text, anchor)
     body = like_literal(body)
     return Literal(f"{body}%" if anchor == STARTS else f"%{body}" if anchor == ENDS else f"%{body}%", SQLType.TEXT)
+
+
+def _like_words(words: str, place: str) -> Literal:
+    """The pattern a cell written as its words (semantics.spaced) meets where it holds ``words``, spaced too: letters,
+    digits and spaces alone, so nothing in it is a wildcard."""
+    return Literal(f"{words}%" if place == STARTS else f"%{words}" if place == ENDS else f"%{words}%", SQLType.TEXT)
 
 
 def _is_null(column: ColumnRef, negated: bool = False) -> Comparison:
@@ -144,6 +160,8 @@ def _condition(condition: Condition):
                       else Comparison(_fold(condition.column), "NOT LIKE" if condition.negated else "LIKE", _like(piece, anchors[way]))
                       for way, piece in item_forms(fold_text(condition.text), ITEMS[condition.anchor]))
         return BooleanExpr("AND" if condition.negated else "OR", tests)
+    if isinstance(condition, Contains) and condition.anchor in WORDS_AT:     # its words within the cell's, each written with a space at either end
+        return Comparison(_spaced(condition.column), "NOT LIKE" if condition.negated else "LIKE", _like_words(spaced(condition.text), WORDS_AT[condition.anchor]))
     if isinstance(condition, Contains):     # a blank is NULL, which neither LIKE nor NOT LIKE passes
         return Comparison(_fold(condition.column), "NOT LIKE" if condition.negated else "LIKE", _like(condition.text, condition.anchor))
     if isinstance(condition, InPeriod):
@@ -156,14 +174,15 @@ def _condition(condition: Condition):
         if span.through is not None:     # a run of months of any year: from the first on and up to the last, either way over the new year
             ends = Comparison(DatePart("month", day), ">=", Literal(span.month)), Comparison(DatePart("month", day), "<=", Literal(span.through))
             return BooleanExpr("AND" if span.month < span.through else "OR", ends)
-        if span.start is None:
-            return Comparison(DatePart("month", day), "=", Literal(span.month))
+        if span.start is None:     # a month of any year, or several
+            on = tuple(Comparison(DatePart("month", day), "=", Literal(month)) for month in span.months)
+            return on[0] if len(on) == 1 else BooleanExpr("OR", on)
         sides = tuple(Comparison(day, op, Literal(bound, SQLType.DATE)) for op, bound in span.bounds)
         return sides[0] if len(sides) == 1 else BooleanExpr("AND", sides)
     if isinstance(condition, InHours):     # the stored hour against the part's whole hours; a cell with no time is NULL, which no comparison passes
         hour = _hour(condition.column)
         tests = tuple(Comparison(hour, op, Literal(bound, SQLType.INTEGER)) for op, bound in ((">=", condition.start), ("<", condition.end)) if bound is not None)
-        return tests[0] if len(tests) == 1 else BooleanExpr("AND", tests)
+        return tests[0] if len(tests) == 1 else BooleanExpr("OR" if condition.over_midnight else "AND", tests)
     if isinstance(condition, InYears):
         year = _number(condition.column)
         return BooleanExpr("AND", (Comparison(year, ">=", Literal(float(condition.first))), Comparison(year, "<=", Literal(float(condition.last)))))
@@ -179,47 +198,35 @@ def _condition(condition: Condition):
         period, table = DatePart(condition.grain, _day(condition.column)), sql_table(condition.column.table)
         end = ScalarSubquery(SelectQuery((SelectItem(Aggregate(_FUNCTIONS[condition.function], period), VALUE),), table, where=_data_lines(condition.column.table)))
         return Comparison(period, "=", end)
-    if isinstance(condition, CompareOwn):     # against the column's own figure over the table's data lines
-        number, table = _number(condition.column), sql_table(condition.column.table)
-        figure = ScalarSubquery(SelectQuery((SelectItem(Aggregate(_FUNCTIONS[condition.function], number), VALUE),), table, where=_data_lines(condition.column.table)))
+    if isinstance(condition, CompareOwn):     # against the column's own figure over the table's data lines, or that of what those that have the figure come to
+        number, table = _measure(condition.measure), sql_table(condition.column.table)
+        present = None if isinstance(condition.measure, Col) else _present(condition.measure)     # a blank cell is NULL, which no comparison passes; a figure of blanks counted 0 is none
+        own = lambda function: ScalarSubquery(SelectQuery((SelectItem(Aggregate(_FUNCTIONS[function], number), VALUE),), table, where=_where(_data_lines(condition.column.table), present)))     # noqa: E731
+        figure = own(condition.function)
         if condition.within is not None:     # between the average less and plus the percent of it, both ends kept, whichever is lower
             reach = BinaryExpr(Literal(hundredth(condition.within)), TIMES, figure)
             ends = (BinaryExpr(figure, MINUS, reach), BinaryExpr(figure, PLUS, reach))
-            return BooleanExpr("OR", tuple(BooleanExpr("AND", (Comparison(number, GE, low), Comparison(number, LE, high))) for low, high in (ends, ends[::-1])))
-        if condition.deviations is not None:     # the average and that many standard deviations above it, or below it
-            spread = ScalarSubquery(SelectQuery((SelectItem(Aggregate(_FUNCTIONS[DEVIATION], number), VALUE),), table, where=_data_lines(condition.column.table)))
-            return Comparison(number, condition.op, BinaryExpr(figure, PLUS if condition.op in (GT, GE) else MINUS, _multiple(condition.deviations, spread)))
-        return Comparison(number, condition.op, _multiple(condition.factor, figure))
-    if isinstance(condition, CompareColumns) and condition.dated is not None:     # a cell with no day is NULL, which no comparison passes
-        return Comparison(_dated(condition.column, condition.dated), "!=" if condition.op == NE else condition.op, _dated(condition.other, condition.dated))
-    if isinstance(condition, CompareColumns) and condition.texts:     # a blank is NULL, which no comparison passes
-        return Comparison(_fold(condition.column), "!=" if condition.op == NE else condition.op, _fold(condition.other))
-    if isinstance(condition, CompareColumns):
-        return Comparison(_number(condition.column), "!=" if condition.op == NE else condition.op, _multiple(condition.factor, _number(condition.other)))
-    if isinstance(condition, CompareDays):     # a line with no day in either column has no days between: NULL, which no comparison passes
-        return Comparison(_measure(condition.measure) if isinstance(condition.measure, YearsBetween) else _days(condition.measure, condition.unit.removesuffix("s")),
-                          "!=" if condition.op == NE else condition.op, Literal(float(condition.number)))
-    if isinstance(condition, CompareTogether):     # a number in any of the columns; their average is above 75 where what each lies above it comes to more than 0
-        table, there, total = condition.column.table, _present(Across(condition.columns)), _measure(Across(condition.columns))
-        if condition.own is not None:     # the average of what every data line comes to
-            limit = ScalarSubquery(SelectQuery((SelectItem(Aggregate(_FUNCTIONS[condition.own], total), VALUE),), sql_table(table), where=_where(_data_lines(table), there)))
+            held = BooleanExpr("OR", tuple(BooleanExpr("AND", (Comparison(number, GE, low), Comparison(number, LE, high))) for low, high in (ends, ends[::-1])))
+        elif condition.deviations is not None:     # the average and that many standard deviations above it, or below it
+            held = Comparison(number, condition.op, BinaryExpr(figure, PLUS if condition.op in (GT, GE) else MINUS, _multiple(condition.deviations, own(DEVIATION))))
         else:
-            limit = Literal(float(condition.number)) if condition.other is None else _number(condition.other)
-        if condition.how == AVG and condition.own is None:
-            total, limit = _added(BinaryExpr(_number(column), MINUS, limit) for column in condition.columns), Literal(0.0)
-        held = Comparison(total, "!=" if condition.compared == NE else condition.compared, limit)
-        return BooleanExpr("AND", (there, *(() if condition.other is None else (_present(condition.other),)), held))
-    if isinstance(condition, CompareFigure):     # a number in each column the figure is worked out from: a blank is no 0 here
-        filled = tuple(map(_present, figures_filled(condition.measure)))
-        return BooleanExpr("AND", (*filled, Comparison(_measure(condition.measure), "!=" if condition.op == NE else condition.op, Literal(float(condition.number)))))
+            held = Comparison(number, condition.op, _multiple(condition.factor, figure))
+        return held if present is None else BooleanExpr("AND", (present, held))
+    if isinstance(condition, CompareColumns):     # two cells of the line, as numbers, texts, days or moments: a cell that holds none is NULL, which no comparison passes
+        side = _COMPARED[condition.of]
+        return Comparison(side(condition.column), "!=" if condition.op == NE else condition.op, _multiple(condition.factor, side(condition.other)))
+    if isinstance(condition, CompareDays):     # a line with no day in either column has no days between: NULL, which no comparison passes
+        apart = _measure(condition.apart) if isinstance(condition.apart, YearsBetween) else _days(condition.apart, None if condition.unit == "days" else condition.unit.removesuffix("s"))
+        return Comparison(Abs(apart) if isinstance(condition.measure, Size) else apart, "!=" if condition.op == NE else condition.op, Literal(float(condition.number)))
+    if isinstance(condition, CompareFigure):     # of the lines that have the figure: a blank counted 0 on both sides makes none
+        return BooleanExpr("AND", (_present(condition.measure), Comparison(_measure(condition.measure), "!=" if condition.op == NE else condition.op, Literal(float(condition.number)))))
     if isinstance(condition, CompareEach):     # every one of the cells, any, or so many of them; a blank is NULL, which meets no limit
         met = tuple(Comparison(_number(column), condition.op, Literal(float(condition.number))) for column in condition.columns)
         return BooleanExpr("AND" if condition.how == LIMIT_EVERY else "OR", met) if condition.how in (LIMIT_EVERY, LIMIT_ANY) else BooleanExpr(COUNTED, met, (condition.low, condition.high))
     if isinstance(condition, CompareLine):     # against the first data line the value names; that line's key kept out
         table, key, named = sql_table(condition.column.table), _fold(condition.key), Literal(fold_text(condition.value), SQLType.TEXT)
-        # a line's place is its line as the sheet lists it; any other side is the column's number, or its day
-        figure = (ColumnRef(table, LINE, SQLType.INTEGER) if isinstance(condition.column, LineOrder)
-                  else _number(condition.column) if condition.dated is None else _dated(condition.column, condition.dated))
+        # a line's place is its line as the sheet lists it; any other side is the column's number, its day or its moment
+        figure = ColumnRef(table, LINE, SQLType.INTEGER) if isinstance(condition.column, LineOrder) else _COMPARED[condition.of](condition.column)
         anchor = ScalarSubquery(SelectQuery((SelectItem(figure, VALUE),), table, where=_where(None if condition.stated else _data_lines(condition.column.table), Comparison(key, "=", named), *map(_condition, condition.within)),
                                             order_by=(OrderTerm(ColumnRef(table, LINE, SQLType.INTEGER)),), limit=1))
         other = BooleanExpr("OR", (_is_null(key), Comparison(key, "!=", named)))
@@ -228,7 +235,7 @@ def _condition(condition: Condition):
         return BooleanExpr("OR", (_condition(condition.first), _condition(condition.second)))
     if isinstance(condition, InPeriods):
         return BooleanExpr("OR", tuple(map(_condition, condition.each)))
-    if isinstance(condition, Both):     # the two tests its parts lower to, both passed; a blank is NULL, which passes neither
+    if isinstance(condition, (Both, FigureBetween)):     # the two tests its parts lower to, both passed; a blank is NULL, which passes neither
         return BooleanExpr("AND", (_condition(condition.first), _condition(condition.second)))
     if isinstance(condition, IsBlank):
         return _is_null(_fold(condition.column), negated=condition.filled)
@@ -292,11 +299,13 @@ def _words(measure: Words) -> ColumnRef:
     return ColumnRef(sql_table(column.table), (characters_column if measure.characters else words_column)(column.position), SQLType.REAL)
 
 
-def _days(measure: DaysBetween, unit: str = "day") -> DateSpan:
+def _days(measure: DaysBetween, unit: str | None = None) -> DateSpan:
     """A line's days from one of its date columns to another: the end's day less the start's by the day number both
     programs compute alike (engine/sql_ast.py date_span_sql), until no other date, so a line with no day in either
-    column has none; or as so many weeks, months or years."""
-    return DateSpan(_day(measure.start), _day(measure.end), unit, None)
+    column has none; as so many weeks, months or years where a number of those is stated beside the days (CompareDays.unit);
+    in the measure's unit of time where it counts one, and to the second where it is timed."""
+    side = _moment if measure.timed else _day
+    return DateSpan(side(measure.start), side(measure.end), unit or ("day" if measure.unit is None else UNITS[measure.unit].one), None, measure.timed)
 
 
 def _year(side: "Col | DateOf"):
@@ -318,6 +327,15 @@ def _line_amount(measure: LineAmount):
     return amount if measure.units is None else BinaryExpr(_number(measure.units), TIMES, amount)
 
 
+def _in_unit(measure: InUnit) -> BinaryExpr:
+    """A number column's figure worked out in another unit (units.steps): over 60 for minutes in hours, times 1.609344
+    for miles in kilometres, less 32, over 1.8 for Fahrenheit in Celsius."""
+    figure = _number(measure.column)
+    for op, by, same in zip((MINUS, TIMES, OVER, PLUS), steps(measure.held, measure.unit), (0.0, 1.0, 1.0, 0.0)):
+        figure = figure if by == same else BinaryExpr(figure, op, Literal(by))
+    return figure
+
+
 def _measure(measure: Measure):
     if isinstance(measure, Col):
         return _number(measure)
@@ -325,12 +343,14 @@ def _measure(measure: Measure):
         return _days(measure)
     if isinstance(measure, YearsBetween):
         return BinaryExpr(_year(measure.end), MINUS, _year(measure.start))
+    if isinstance(measure, InUnit):
+        return _in_unit(measure)
     if isinstance(measure, LineOrder):
         return ColumnRef(sql_table(measure.table), LINE, SQLType.INTEGER)
     if isinstance(measure, Words):
         return _words(measure)
     if isinstance(measure, DateOf):
-        return _moment(measure.column) if measure.timed else _day(measure.column)
+        return _when(measure)
     if isinstance(measure, Size):
         return Abs(_measure(measure.measure))
     if isinstance(measure, PercentOf):
@@ -338,17 +358,27 @@ def _measure(measure: Measure):
     if isinstance(measure, LineAmount):
         return _line_amount(measure)
     if isinstance(measure, Across):
-        return _added(map(_number, measure.columns))
+        total = BlankAsZero(_number(measure.columns[0]))
+        for column in measure.columns[1:]:
+            total = BinaryExpr(total, PLUS, BlankAsZero(_number(column)))
+        return total
+    if isinstance(measure, AverageAcross):
+        return RowAverage(tuple(map(_number, measure.columns)))
     left, right = _measure(measure.left), _measure(measure.right)
     if measure.op in (PLUS, MINUS) and not measure.both:     # a column's blank adds and takes nothing, and so does a share at a blank rate
-        left, right = (BlankAsZero(side) if isinstance(side, ColumnRef) else _share_of(held) if isinstance(held, PercentOf) else side
-                       for held, side in ((measure.left, left), (measure.right, right)))
+        left, right = (side if held in needed_sides(measure) else _or_nothing(held) for held, side in ((measure.left, left), (measure.right, right)))
     return BinaryExpr(_times_ten(left, measure.powers[0]), measure.op, _times_ten(right, measure.powers[1]))
 
 
-def _added(numbers) -> BinaryExpr:
-    """Several numbers of a line added, a blank one counting 0."""
-    return functools.reduce(lambda total, number: BinaryExpr(total, PLUS, number), map(BlankAsZero, numbers))
+def _or_nothing(measure: Measure):
+    """A side of a sum or a difference that a line may lack (language.needed_sides): 0 there, each blank of its columns 0."""
+    if isinstance(measure, Col):
+        return BlankAsZero(_number(measure))
+    if isinstance(measure, PercentOf):
+        return _share_of(measure)
+    if isinstance(measure, RowArithmetic):
+        return BinaryExpr(_times_ten(_or_nothing(measure.left), measure.powers[0]), measure.op, _times_ten(_or_nothing(measure.right), measure.powers[1]))
+    return _measure(measure)
 
 
 def _share_of(measure: PercentOf):
@@ -364,10 +394,13 @@ def _of_a_whole(product: BinaryExpr, measure: PercentOf) -> BinaryExpr:
 
 
 def _of_the_totals(measure: RowArithmetic) -> tuple:
-    """One figure over another of the kept lines together (names.RATIO): the total of the one over the total of the
-    other, of the lines that hold either; of a share of itself, of those that hold both its columns."""
-    one, other = (Aggregate("SUM", _times_ten(_measure(side), power)) for side, power in zip((measure.left, measure.right), measure.powers))
-    return BinaryExpr(one, OVER, other), _both_there(measure) if part_of_itself(measure) else BooleanExpr("OR", (_present(measure.left), _present(measure.right)))
+    """One figure over another of the kept lines together (names.RATIO), and the lines read for it: the total of the one
+    over the total of the other, of the lines that hold either, a figure worked out itself of its own; of a share of
+    itself, of those that hold both its columns."""
+    itself = part_of_itself(measure)
+    one, other = (Aggregate("SUM", _times_ten(_measure(side), power), where=None if itself or isinstance(side, Col) else _present(side))
+                  for side, power in zip((measure.left, measure.right), measure.powers))
+    return BinaryExpr(one, OVER, other), _both_there(measure) if itself else BooleanExpr("OR", (_present(measure.left), _present(measure.right)))
 
 
 def _both_there(measure: RowArithmetic) -> BooleanExpr:
@@ -376,24 +409,28 @@ def _both_there(measure: RowArithmetic) -> BooleanExpr:
 
 
 def _times_ten(figure, power: int):
-    """A figure times ten to ``power``: one of two units of magnitude in full (RowArithmetic.powers), one of billions in trillions (Stated.unit)."""
+    """A figure times ten to ``power``: one of two units of magnitude in full (RowArithmetic.powers), one in the size the question names (Stated.power, Rank.power)."""
     return figure if not power else BinaryExpr(figure, TIMES if power > 0 else OVER, Literal(10 ** abs(power), SQLType.INTEGER))
 
 
 def _present(measure: Measure):
-    """The lines a measure reads: a blank is skipped, in + and - only when both sides are, and a zero denominator leaves its line out."""
+    """The lines a measure reads: a blank is skipped, in + and - only when both sides are (either side, where the figure
+    is of lines holding both: RowArithmetic.both), and a zero denominator leaves its line out."""
     if isinstance(measure, Col):
         return _is_null(_number(measure), negated=True)
     if isinstance(measure, DaysBetween):     # a day in both columns
-        return BooleanExpr("AND", (_is_null(_day(measure.start), negated=True), _is_null(_day(measure.end), negated=True)))
+        side = _moment if measure.timed else _day
+        return BooleanExpr("AND", (_is_null(side(measure.start), negated=True), _is_null(side(measure.end), negated=True)))
     if isinstance(measure, YearsBetween):     # a year in both
         return BooleanExpr("AND", tuple(_present(side) for side in (measure.start, measure.end)))
+    if isinstance(measure, InUnit):
+        return _is_null(_number(measure.column), negated=True)
     if isinstance(measure, LineOrder):     # every line stands somewhere
         return None
     if isinstance(measure, Words):
         return _is_null(_words(measure), negated=True)
     if isinstance(measure, DateOf):
-        return _is_null(_measure(measure), negated=True)
+        return _is_null(_when(measure), negated=True)
     if isinstance(measure, Size):
         return _present(measure.measure)
     if isinstance(measure, PercentOf):
@@ -401,21 +438,25 @@ def _present(measure: Measure):
     if isinstance(measure, LineAmount):     # a price, and the units and the share where the amount cannot be worked out without them
         needed = (measure.units, measure.price, measure.share if measure.amount == AMOUNT_SHARE else None)
         return and_predicates(_is_null(_number(column), negated=True) for column in needed if column is not None)
-    if isinstance(measure, Across):
+    if isinstance(measure, (Across, AverageAcross)):
         return BooleanExpr("OR", tuple(_is_null(_number(column), negated=True) for column in measure.columns))
     left, right = _present(measure.left), _present(measure.right)
     if measure.op in (PLUS, MINUS) and not measure.both:
         # what another figure is worked out of must be there: hours without a rate are no pay, less deductions or not
-        needed = tuple(held for side, held in ((measure.left, left), (measure.right, right)) if isinstance(side, RowArithmetic))
+        needed = tuple(held for side, held in ((measure.left, left), (measure.right, right)) if side in needed_sides(measure))
         return needed[0] if len(needed) == 1 else BooleanExpr("AND" if needed else "OR", (left, right))
     terms = [_both_there(measure)] if part_of_itself(measure) else [left, right]
-    if measure.op == OVER and isinstance(measure.right, (Col, Across, RowArithmetic)):
+    if measure.op == OVER and isinstance(measure.right, (Col, Across, AverageAcross, RowArithmetic)):
         terms.append(Comparison(_measure(measure.right), "!=", Literal(0)))
     return and_predicates(terms)
 
 
 def _where(*terms):
-    return and_predicates(term for term in terms if term is not None)
+    """The terms given, joined; one that a worked figure's condition holds already is not written again ("the average gap
+    of the days with a gap above 10" tests once that a day holds the figure)."""
+    held = [term for term in terms if term is not None]
+    within = [part for term in held if isinstance(term, BooleanExpr) and term.operator == "AND" for part in term.terms if isinstance(part, BooleanExpr)]
+    return and_predicates(term for term in held if term not in within)
 
 
 def _order(direction: str) -> str:
@@ -429,25 +470,26 @@ def _tie_terms(program: Rank) -> tuple[OrderTerm, ...]:
         return ()
     way = "ASC" if program.tie == TIE_UP else "DESC"
     if program.entity == ENTITY_LINE:
-        return (OrderTerm(_number(program.shown[0]), way), OrderTerm(_shown(program.shown[0]), way))
+        return (OrderTerm(_number(program.shown[0]), way), OrderTerm(_cell(program.shown[0], program.timed), way))
     return ()
 
 
 def _show_query(program: Show, catalog: Catalog, *, scalar: bool = False) -> SelectQuery:
     if program.every:     # every kept data line, its cells as the sheet wrote them, in sheet order or in a column's
-        select = tuple(SelectItem(_shown(column), f"shown_{at}") for at, column in enumerate(program.shown))
-        ordered = () if program.by is None else _own_order(program.by, program.order, catalog, timed=True)
+        select = tuple(SelectItem(cell, f"shown_{at}") for at, cell in enumerate(_cells(program)))
+        ordered = () if program.by is None else _own_order(program.by, program.order, catalog, (program.by,) if catalog.writes_times(program.by) else ())
         return SelectQuery(select, sql_table(program.table), where=_where(_data_lines(program.table), *map(_condition, program.where)),
                            order_by=(*ordered, OrderTerm(ColumnRef(sql_table(program.table), LINE, SQLType.INTEGER))))
     if program.listing:
-        keys = tuple(_moment(column) if program.timed and _writes_times(column, catalog) else _fold(column) for column in program.shown)
+        keys = tuple(_moment(column) if column in program.timed else _key(column, part) for column, part in shown_as(program))
         where = _where(None if addresses_printed(program.where) else _data_lines(program.table), *_other_totals(program.table, program.where, catalog), *map(_condition, program.where),
                        *_enough_filled(program.shown, keys, catalog), *_absent(program.absent))
         select = (SelectItem(keys[0], VALUE),) if len(keys) == 1 else tuple(SelectItem(key, f"{KEY}_{at}") for at, key in enumerate(keys))
-        ordered = () if program.order is None else _own_order(program.shown[0], program.order, catalog, grouped=True, timed=program.timed)
+        ordered = () if program.order is None else (OrderTerm(keys[0], _order(program.order)),) if program.parts and program.parts[0] is not None \
+            else _own_order(program.shown[0], program.order, catalog, program.timed, grouped=True)
         return SelectQuery(select, sql_table(program.table), where=where, group_by=keys,
                            order_by=(*ordered, OrderTerm(Aggregate("MIN", ColumnRef(sql_table(program.table), LINE, SQLType.INTEGER)))))
-    columns = [_number(program.shown[0])] if scalar or program.magnitude else [_shown(column) for column in program.shown]
+    columns = [_number(program.shown[0])] if scalar or program.magnitude else list(_cells(program))
     if program.magnitude:     # the cell's number, its sign dropped
         columns = [Abs(column) for column in columns]
     select = tuple(SelectItem(column, f"shown_{at}") for at, column in enumerate(columns))
@@ -465,21 +507,16 @@ def _show_query(program: Show, catalog: Catalog, *, scalar: bool = False) -> Sel
     return SelectQuery(select, sql_table(program.table), where=_where(*map(_condition, program.where)), order_by=tuple(order), limit=1)
 
 
-def _writes_times(column: Col, catalog: Catalog) -> bool:
-    """Whether a column holds days whose cells write a time of day after them (CatalogTable.stamp_columns)."""
-    return column.position in catalog.table(column.table).stamp_columns
-
-
-def _own_order(column: Col, order: str, catalog: Catalog, *, grouped: bool = False, timed: bool = False) -> tuple[OrderTerm, ...]:
+def _own_order(column: Col, order: str, catalog: Catalog, timed: tuple[Col, ...] = (), *, grouped: bool = False) -> tuple[OrderTerm, ...]:
     """A column's own order: by its numbers, or its days, where every filled cell of the data lines holds one, else by
-    its texts, A to Z; the lowest first, or the highest. Over the different values of a listing (``grouped``) a value's
-    number is its lines' lowest, which is the one they all hold. ``timed``: of days whose cells write a time of day, by
-    both: the messages of one day, the latest first, stood as the sheet lists them, 08:15 before 21:49 (made-up sheets,
-    2026-12-26)."""
+    its texts, A to Z; the lowest first, or the highest. By its moments (``timed``) where every line stands by a column whose
+    cells write a time of day, whether the list shows that column or not ("the messages of Monday, the latest first" stood
+    08:15 before 21:49, made-up messages, 2026-12-26), and where a list of different values shows each with its time. Over
+    the different values of a listing (``grouped``) a value's number is its lines' lowest, which is the one they all hold."""
     kind = catalog.table(column.table).own_kind(column.position)
     if kind == A_NAME:
         return (OrderTerm(_fold(column), _order(order)),)
-    value = _number(column) if kind == A_NUMBER else _moment(column) if timed and _writes_times(column, catalog) else _day(column)
+    value = _number(column) if kind == A_NUMBER else (_moment if column in timed else _day)(column)
     return (OrderTerm(Aggregate("MIN", value) if grouped else value, _order(order)),)
 
 
@@ -568,11 +605,17 @@ def _agg_query(program: Agg, catalog: Catalog) -> SelectQuery:
         where = _where(*_read(table, program.where, catalog), *(_is_null(key, negated=True) for key in keys))
         pairs = SelectQuery((SelectItem(keys[0], KEY), SelectItem(keys[1], ALSO), SelectItem(Aggregate("COUNT", Star()), FIGURE)), sql_table(table), where=where, group_by=keys)
         return SelectQuery((SelectItem(Aggregate("COUNT", Star()), VALUE),), SubquerySource(pairs, GROUPS))
+    if program.function == COUNT_DISTINCT and worked_group(program.grain):
+        # the groups no column lists, counted so too: no sheet but their own shows them ("in how many quarters did we sell")
+        key = _key(program.measure, program.grain)
+        groups = SelectQuery((SelectItem(key, KEY), SelectItem(Aggregate("COUNT", Star()), FIGURE)), sql_table(table),
+                             where=_where(*_read(table, program.where, catalog), _is_null(key, negated=True)), group_by=(key,))
+        return SelectQuery((SelectItem(_groups_counted(), VALUE),), SubquerySource(groups, GROUPS))
     guard = None
     if program.function == COUNT:
         value = Aggregate("COUNT", Star())
     elif program.function == COUNT_DISTINCT and program.grain is not None:     # the different years or months of its days; a blank day is in none
-        value = Aggregate("COUNT", _grouped(program.measure, program.grain), distinct=True)
+        value = Aggregate("COUNT", DatePart(program.grain, _day(program.measure)), distinct=True)
     elif program.function == COUNT_DISTINCT:
         value = Aggregate("COUNT", _fold(program.measure), distinct=True)
     elif program.function == PERCENTILE:     # its percent as the share of the way up the column's numbers, a spreadsheet's PERCENTILE(numbers, 0.9)
@@ -583,7 +626,7 @@ def _agg_query(program: Agg, catalog: Catalog) -> SelectQuery:
         value, guard = _of_the_totals(program.measure)
     else:
         value = Aggregate(_FUNCTIONS[program.function], _measure(program.measure))
-        if isinstance(program.measure, (RowArithmetic, PercentOf, LineAmount, Size, Across, Words)):
+        if isinstance(program.measure, (RowArithmetic, PercentOf, LineAmount, Size, Across, AverageAcross, Words, InUnit)):
             guard = _present(program.measure)
     if program.magnitude:
         value = Abs(value)
@@ -619,40 +662,87 @@ def _enough_filled(columns: tuple[Col, ...], read: tuple, catalog: Catalog) -> t
     return (BooleanExpr("OR", (*named, *enough)),) if len(named) + len(enough) > 1 else (*named, *enough)
 
 
-def _counted_or_measured(program: Agg | Breakdown | Rank) -> tuple:
-    """A group's figure, its count of lines or a figure of its measure, and the test that a line holds that measure."""
+def _figure_of_groups(program: "Agg | Breakdown | Rank", catalog: Catalog) -> tuple:
+    """(each group's figure, what a line must hold to be read for it, what a group must to have one) of a breakdown or a
+    group rank, or of one of the several figures a breakdown gives (language.one_by_one): its lines counted, an aggregate
+    of a measure over the lines that hold it, or a figure worked out of two (_group_calc)."""
     if program.function == COUNT:
-        return Aggregate("COUNT", Star()), None
-    if program.function == COUNT_DISTINCT:
-        return Aggregate("COUNT", _fold(program.measure), distinct=True), _is_null(_fold(program.measure), negated=True)
-    if program.function == RATIO:
-        return _of_the_totals(program.measure)
-    return Aggregate(_FUNCTIONS[program.function], _measure(program.measure)), _present(program.measure)
+        return Aggregate("COUNT", Star()), None, None
+    if program.function == GROUP_CALC:
+        return _group_calc(program.measure, program.where, catalog)
+    if program.function == COUNT_DISTINCT:     # a group whose lines hold no value of the column has 0 of them
+        return Aggregate("COUNT", _fold(program.measure), distinct=True), None, None
+    if program.function == RATIO:     # a group whose second total is nothing has no such figure
+        value, read = _of_the_totals(program.measure)
+        return value, read, Comparison(value, "IS NOT", Literal(None))
+    return Aggregate(_FUNCTIONS[program.function], _measure(program.measure)), _present(program.measure), None
+
+
+def _group_calc(held: GroupCalc, where: tuple[Condition, ...], catalog: Catalog) -> tuple:
+    """A figure worked out for each group (language.GroupCalc), as one grouped query a person can check: each of its two
+    figures an aggregate of the group's lines, the lines one figure alone reads its own (``FILTER``), and one less or
+    over the other. The whole a group is held against is the same figure of every kept line, read as a scalar. A group's
+    lines are those that hold a number either figure reads and, where each figure keeps lines of its own, that are one
+    of either's, so a region with a sale in neither month is in no row. A count or a total of no line is 0, where the
+    other figure may still have lines; a group with no average, or a divisor of 0, has no figure and is left out."""
+    figures = held.figures
+    measures = list(dict.fromkeys(figure.measure for figure in figures))
+    own = [_where(*map(_condition, figure.where)) for figure in figures]
+
+    def worked(figure: Agg, kept):
+        if figure.function == COUNT:
+            return Aggregate("COUNT", Star(), where=kept)
+        alone = _present(figure.measure) if len(measures) > 1 and not isinstance(figure.measure, Col) else None     # a line held for the other figure's number
+        value = Aggregate(_FUNCTIONS[figure.function], _measure(figure.measure), where=_where(kept, alone))
+        return BlankAsZero(value) if figure.function == SUM and (kept is not None or len(measures) > 1) else value
+
+    first = worked(figures[0], own[0])
+    second = ScalarSubquery(_agg_query(replace(figures[1], where=where), catalog)) if held.whole else worked(figures[1], own[1])
+    if change_sides(held.calc) is None:
+        value = BinaryExpr(first, held.calc.op, second)
+    else:
+        value = BinaryExpr(BinaryExpr(first, MINUS, second), OVER, second)
+    numbers = None if None in measures else [_present(measure) for measure in measures]
+    guard = None if numbers is None else numbers[0] if len(numbers) == 1 else BooleanExpr("OR", tuple(numbers))
+    either = BooleanExpr("OR", tuple(own)) if None not in own else None
+    without = held.divides or any(figure.function not in (COUNT, SUM) and (figure.where or len(measures) > 1) for figure in figures)
+    return value, _where(guard, either), Comparison(value, "IS NOT", Literal(None)) if without else None
 
 
 def _breakdown_query(program: Breakdown, catalog: Catalog) -> SelectQuery:
     """One row per group: its key cells (and its unit) by fold, then the figure; groups in the order they first appear,
-    the days of a week from Monday to Sunday."""
+    the days of a week from Monday to Sunday, the groups no column lists from the lowest: a range by the lowest number,
+    or the earliest day, it holds, since "100-199" stands before "20-29" by its text. Pairs of which a key has a grain
+    stand by their first key's groups, then by their second's, each from its lowest: every month its regions, A to Z."""
     table = program.table
     if program.by_column:
         return _each_column_query(program, catalog)
-    figures = [_counted_or_measured(part) for part in one_by_one(program) or (program,)]
-    tests = tuple(dict.fromkeys(test for _figure, test in figures))
+    figures = [_figure_of_groups(part, catalog) for part in one_by_one(program) or (program,)]
+    tests = tuple(dict.fromkeys(test for _figure, test, _group in figures))
     # a line that holds any of the figures' cells is one of the group's, and every line where lines are counted beside them
     guard = None if None in tests else tests[0] if len(tests) == 1 else BooleanExpr("OR", tests)
-    groups = tuple(_grouped(column, None if at else program.grain) for at, column in enumerate(program.groups))
-    if program.bands:     # each stated range of the first key's numbers a group
-        groups = (_range(program.groups[0], program), *groups[1:])
+    having = _where(*dict.fromkeys(group for _figure, _test, group in figures if group is not None))
+    groups = tuple(_key(column, grain) for column, grain in zip(program.groups, program.grains))
     printed = addresses_printed(program.where) or any(measure is not None and _reads_printed(measure, catalog.table(table)) for _function, measure in program.figures)
     where = _where(None if printed else _data_lines(table), *_other_totals(table, program.where, catalog), *map(_condition, program.where), *_filled(program.groups, groups, catalog), guard)
-    select = tuple(SelectItem(group, f"{KEY}_{at}") for at, group in enumerate(groups)) + _values(value for value, _test in figures)
+    select = tuple(SelectItem(group, f"{KEY}_{at}") for at, group in enumerate(groups)) + _values(value for value, _test, _group in figures)
     if not groups:     # several figures of all the lines kept: one row
         return SelectQuery(select, sql_table(table), where=where)
-    # the ranges stand lowest first, every other group as the lines first name it
-    first = OrderTerm(Aggregate("MIN", _number(program.keys[0]) if program.bands else ColumnRef(sql_table(table), LINE, SQLType.INTEGER)))
-    if program.grain in (GRAIN_WEEKDAY, GRAIN_HOUR, *STORED_GRAINS):     # the hours of a day from 0 to 23, as the days of a week from Monday, and weeks, quarters and decades as they follow one another
-        return SelectQuery(select, sql_table(table), where=where, group_by=groups, order_by=(*(OrderTerm(group) for group in groups), first))
-    return SelectQuery(select, sql_table(table), where=where, group_by=groups, order_by=(first, *(OrderTerm(group) for group in groups)))
+    first = OrderTerm(Aggregate("MIN", ColumnRef(sql_table(table), LINE, SQLType.INTEGER)))
+    paired = len(program.keys) == 2 and any(program.grains)
+    if paired or program.grain in (GRAIN_WEEKDAY, GRAIN_HOUR) or worked_group(program.grain):     # the hours of a day from 0 to 23, as the days of a week from Monday
+        lowest = [_lowest(column, grain, catalog) for column, grain in zip(program.groups, program.grains)]
+        order = tuple(term for low, group in zip(lowest, groups) for term in (*low, OrderTerm(group)))
+        return SelectQuery(select, sql_table(table), where=where, group_by=groups, having=having, order_by=(*order, first))
+    return SelectQuery(select, sql_table(table), where=where, group_by=groups, having=having, order_by=(first, *(OrderTerm(group) for group in groups)))
+
+
+def _lowest(key: Col, grain: str | None, catalog: Catalog) -> tuple[OrderTerm, ...]:
+    """What puts a key's ranges from their lowest: the lowest number, or the earliest day, each holds. Nothing for groups
+    whose own text or number is their order."""
+    if not worked_group(grain) or grain in DAY_GROUPS:
+        return ()
+    return (OrderTerm(Aggregate("MIN", _day(key) if catalog.table(key.table).is_date_column(key.position) else _number(key))),)
 
 
 def _values(figures) -> tuple[SelectItem, ...]:
@@ -677,17 +767,22 @@ def _each_column_query(program: Breakdown, catalog: Catalog) -> SelectQuery:
 
 
 def _rank_query(program: Rank, catalog: Catalog) -> SelectQuery:
+    """A ranking, its top, its first few or the one at a place. One asked inside each group (``each``) orders the rows by
+    the group's cell first, shows it first, and its limit, ties and offset hold inside each (SelectQuery.within)."""
     table = program.table
     printed = addresses_printed(program.where) or (program.measure is not None and _reads_printed(program.measure, catalog.table(table)))
     order = _order(program.direction)
     if program.blanks:     # the sheet's own columns by their blank cells
         return _blanks_query(program)
+    each = None if program.each is None else _key(program.each, program.each_grain)
+    held, inside, within = ((), (), 0) if each is None else ((SelectItem(each, EACH),), (OrderTerm(each),), 1)
+    grouped_line = None if each is None else _is_null(each, negated=True)     # a line in no group
     if program.entity == ENTITY_LINE:
         value = _measure(program.measure)
-        select = tuple(SelectItem(_shown(column), f"shown_{at}") for at, column in enumerate(program.shown))
+        select = (*held, *(SelectItem(cell, f"shown_{at}") for at, cell in enumerate(_cells(program))))
         if not isinstance(program.measure, LineOrder):     # where a line stands decides which it is; it is no figure of the answer
             select += (SelectItem(value, VALUE),)
-        where = _where(None if printed else _data_lines(table), *_other_totals(table, program.where, catalog), *map(_condition, program.where), _present(program.measure))
+        where = _where(None if printed else _data_lines(table), *_other_totals(table, program.where, catalog), *map(_condition, program.where), _present(program.measure), grouped_line)
         if program.place is not None:
             return _line_place_query(program, value, where)
         if program.ends:           # every line with the highest figure, then every one with the lowest, tied ones in sheet order
@@ -695,43 +790,42 @@ def _rank_query(program: Rank, catalog: Catalog) -> SelectQuery:
             return SelectQuery(select, sql_table(table), where=_where(where, BooleanExpr("OR", (end("MAX"), end("MIN")))),
                                order_by=(OrderTerm(value, "DESC"), OrderTerm(ColumnRef(sql_table(table), LINE, SQLType.INTEGER))))
         line = OrderTerm(ColumnRef(sql_table(table), LINE, SQLType.INTEGER))
-        broken = (OrderTerm(value, order), *_tie_terms(program), line)     # a tie broken as the question states, then by sheet order
+        broken = (*inside, OrderTerm(value, order), *_tie_terms(program), line)     # a tie broken as the question states, then by sheet order
         if program.values:         # the column's own number at that place: its different numbers, each once, the number the answer
-            return SelectQuery((SelectItem(value, VALUE),), sql_table(table), where=where, distinct=True, order_by=(OrderTerm(value, order),), limit=1, offset=program.nth - 1)
+            return SelectQuery((*held, SelectItem(value, VALUE)), sql_table(table), where=where, distinct=True, order_by=(*inside, OrderTerm(value, order)), limit=1, offset=program.nth - 1, within=within)
         if program.nth > 1 and program.tie is not None:        # the one line at that place, tied lines in the order the question states
-            return SelectQuery(select, sql_table(table), where=where, order_by=broken, limit=1, offset=program.nth - 1)
+            return SelectQuery(select, sql_table(table), where=where, order_by=broken, limit=1, offset=program.nth - 1, within=within)
         if program.several:        # exactly that many lines, or every one
-            return SelectQuery(select, sql_table(table), where=where, order_by=broken, limit=program.most)
+            return SelectQuery(select, sql_table(table), where=where, order_by=broken, limit=program.most, within=within)
+        if program.own_day:     # one day, however many lines hold it, as a number of the column is at its place
+            said = OrderTerm(select[len(held)].expression)     # the part it is said as, one for a day: different rows inside groups are ordered by all they select
+            return SelectQuery(select, sql_table(table), where=where, distinct=True, order_by=(*inside, OrderTerm(value, order), said), limit=1, offset=program.nth - 1, within=within)
         # every tied line, in sheet order: its line number leads the row, so both programs order tied lines by it; with
         # an order stated for ties, the one line first in it. A place below the top is a figure, the second highest or the
         # third, and every line that has it stands there: of two departments of two people each, "the third largest" was
         # the one the sheet names first (made-up sheets, 2026-12-25)
         tied = SelectItem(ColumnRef(sql_table(table), LINE, SQLType.INTEGER), TIED_LINE)
         if program.tie is not None:
-            return SelectQuery((tied, *select), sql_table(table), where=where, order_by=broken, limit=1)
-        return SelectQuery((tied, *select), sql_table(table), where=where, order_by=(OrderTerm(value, order),), limit=1, with_ties=True, offset=program.nth - 1)
+            return SelectQuery((tied, *select), sql_table(table), where=where, order_by=broken, limit=1, within=within)
+        return SelectQuery((tied, *select), sql_table(table), where=where, order_by=(*inside, OrderTerm(value, order)), limit=1, with_ties=True, offset=program.nth - 1, within=within)
     if program.kept is not None:     # the groups a figure of their own keeps, ranked by another
         return _kept_rank_query(program, catalog)
     if program.entity == ENTITY_GROUP:     # a date key may group by its year-month, year or month of any year (grain)
-        source, joins = sql_table(table), ()
+        source, joins, having = sql_table(table), (), None
         if program.items:     # each item of the key's lists a group, counted once for each time a kept line lists it
             source, joins, key, terms = _items_source(table, program.key.position, program.where, printed, catalog)
             value, where = Aggregate("COUNT", Star()), _where(*terms)
         else:
-            key = _grouped(program.key, program.grain)
-            if program.bands:     # each stated range of the key's numbers a group, of the lines whose number it holds
-                key = _range(program.key, program)
-            value, guard = _counted_or_measured(program)
-            where = _where(None if printed else _data_lines(table), *_other_totals(table, program.where, catalog), *map(_condition, program.where), _is_null(key, negated=True), guard)
+            key = _key(program.key, program.grain)
+            value, guard, having = _figure_of_groups(program, catalog)
+            where = _where(None if printed else _data_lines(table), *_other_totals(table, program.where, catalog), *map(_condition, program.where), grouped_line, _is_null(key, negated=True), guard)
         if program.place is not None:
             return _group_place_query(program, SelectQuery((SelectItem(key, KEY), SelectItem(value, FIGURE)), source, where=where, group_by=(key,)))
         if program.ends:
-            return _ends_query(SelectQuery((SelectItem(key, KEY), SelectItem(value, FIGURE)), source, joins=joins, where=where, group_by=(key,)), KEY, SQLType.TEXT)
-        if program.function == RATIO:     # a group whose second total is nothing has no such figure, and no place
-            return _top_groups(program, SubquerySource(SelectQuery((SelectItem(key, KEY), SelectItem(value, FIGURE)), source, joins=joins, where=where, group_by=(key,)), GROUPS))
+            return _ends_query(SelectQuery((SelectItem(key, KEY), SelectItem(value, FIGURE)), source, joins=joins, where=where, group_by=(key,), having=having), KEY, expression_type(key))
         ranked = OrderTerm(Abs(value) if program.by_size else value, order)
         if program.also is not None:     # the pairs the key's values make with a second key's: both cells shown, a tie broken by the key, then by the second
-            also = _fold(program.also)
+            also = _key(program.also, program.second)
             keys = (key, also)
             select = (SelectItem(key, KEY), SelectItem(also, ALSO), SelectItem(value, VALUE))
             where = _where(where, None if catalog.names_key(program.key, program.also) else _is_null(also, negated=True))
@@ -739,22 +833,26 @@ def _rank_query(program: Rank, catalog: Catalog) -> SelectQuery:
                 return SelectQuery(select, source, where=where, group_by=keys, order_by=(ranked, OrderTerm(key), OrderTerm(also)), limit=program.most)
             return SelectQuery(select, source, where=where, group_by=keys, order_by=(ranked,), limit=1, with_ties=True, offset=program.nth - 1)
         keyed = OrderTerm(key, "DESC" if program.tie == TIE_DOWN else "ASC")     # a tie broken by the key, A to Z unless the question states Z to A
+        grouped = SelectQuery((*held, SelectItem(key, KEY), SelectItem(value, VALUE)), source, joins=joins, where=where, group_by=(*(item.expression for item in held), key), having=having)
+        broken = (*inside, ranked, keyed)
         if program.several:        # exactly that many groups, or every one
-            return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), source, joins=joins, where=where, group_by=(key,), order_by=(ranked, keyed), limit=program.most)
+            return replace(grouped, order_by=broken, limit=program.most, within=within)
         if program.tie is not None or program.figure:     # an order stated for ties: the one group first in it; a figure asked is one figure, tied groups sharing it
-            return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), source, joins=joins, where=where, group_by=(key,), order_by=(ranked, keyed), limit=1, offset=program.nth - 1)
-        return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), source, joins=joins, where=where, group_by=(key,), order_by=(ranked,), limit=1, with_ties=True, offset=program.nth - 1)
+            return replace(grouped, order_by=broken, limit=1, offset=program.nth - 1, within=within)
+        return replace(grouped, order_by=(*inside, ranked), limit=1, with_ties=True, offset=program.nth - 1, within=within)
     return _peer_query(program, printed, order, catalog)
 
 
 def _ends_query(ranked: SelectQuery, then: str, kind: SQLType) -> SelectQuery:
     """What stands at both ends of a ranking of groups or of peer columns (Rank.ends): of those ranked, each with its
     figure (a derived table), every one whose figure is the highest of them, then every one whose is the lowest; tied ones
-    by ``then``, the groups' key or the columns' place on the sheet."""
+    by ``then``, the groups' key or the columns' place on the sheet, of ``kind``. A key is a text but for a year, an hour
+    or another part of a day, which is a number."""
     rows = SubquerySource(ranked, GROUPS)
     figure = ColumnRef(GROUPS, FIGURE, SQLType.REAL)
     end = lambda function: Comparison(figure, "=", ScalarSubquery(SelectQuery((SelectItem(Aggregate(function, figure), VALUE),), rows)))     # noqa: E731
-    return SelectQuery((SelectItem(ColumnRef(GROUPS, KEY, SQLType.TEXT), KEY), SelectItem(figure, VALUE)), rows, where=BooleanExpr("OR", (end("MAX"), end("MIN"))),
+    named = ColumnRef(GROUPS, KEY, kind if then == KEY else SQLType.TEXT)
+    return SelectQuery((SelectItem(named, KEY), SelectItem(figure, VALUE)), rows, where=BooleanExpr("OR", (end("MAX"), end("MIN"))),
                        order_by=(OrderTerm(figure, "DESC"), OrderTerm(ColumnRef(GROUPS, then, kind))))
 
 
@@ -780,13 +878,17 @@ def _line_place_query(program: Rank, value, where) -> SelectQuery:
 def _group_place_query(program: Rank, groups: SelectQuery) -> SelectQuery:
     """The place the named group holds among the groups ranked (Rank.place): over the groups and their figures, the
     groups whose figure stands before its own, and itself, counted. Its own figure is read from the same groups, so a
-    value that names no group among them gives no figure, no group is kept, and the count is 0: no answer."""
-    name = Literal(fold_text(program.place.value), SQLType.TEXT)
+    value that names no group among them gives no figure, no group is kept, and the count is 0: no answer. A date key's
+    years are named by their number ("where does 2022 rank among the years by total rain"), its other groups by their
+    label."""
+    numbered = program.grain == GRAIN_YEAR
+    name = Literal(int(program.place.value)) if numbered else Literal(fold_text(program.place.value) if program.grain is None else program.place.value, SQLType.TEXT)
+    held = SQLType.INTEGER if numbered else SQLType.TEXT
     own = ScalarSubquery(SelectQuery((SelectItem(ColumnRef(NAMED, FIGURE, SQLType.REAL), VALUE),), SubquerySource(groups, NAMED),
-                                     where=Comparison(ColumnRef(NAMED, KEY, SQLType.TEXT), "=", name)))
+                                     where=Comparison(ColumnRef(NAMED, KEY, held), "=", name)))
     kept = BooleanExpr("OR", (Comparison(ColumnRef(GROUPS, FIGURE, SQLType.REAL), _before(program.direction), own),
-                              Comparison(ColumnRef(GROUPS, KEY, SQLType.TEXT), "=", name)))
-    return SelectQuery((SelectItem(_groups_counted(), VALUE),), SubquerySource(groups, GROUPS), where=kept)
+                              Comparison(ColumnRef(GROUPS, KEY, held), "=", name)))
+    return SelectQuery((SelectItem(_groups_counted(held), VALUE),), SubquerySource(groups, GROUPS), where=kept)
 
 
 def _kept_rank_query(program: Rank, catalog: Catalog) -> SelectQuery:
@@ -799,14 +901,8 @@ def _kept_rank_query(program: Rank, catalog: Catalog) -> SelectQuery:
     figures = (SelectItem(ranks, FIGURE),) if keeps == ranks else (SelectItem(keeps, KEEPS), SelectItem(ranks, FIGURE))     # one figure may do both: "of the cities with at least 3 shops, the one with the fewest"
     where = _where(*_read(table, program.where, catalog), _is_null(key, negated=True))
     groups = SubquerySource(SelectQuery((SelectItem(key, KEY), *figures), sql_table(table), where=where, group_by=(key,)), GROUPS)
-    return _top_groups(program, groups, _kept_test(program.kept, ColumnRef(GROUPS, figures[0].alias, SQLType.REAL), groups, catalog))
-
-
-def _top_groups(program: Rank, groups: SubquerySource, test=None) -> SelectQuery:
-    """The top of a ranking's groups that stand with their figure as a derived table, of those ``test`` keeps where one
-    does: a group with no figure has no place."""
     named, figure = ColumnRef(GROUPS, KEY, SQLType.TEXT), ColumnRef(GROUPS, FIGURE, SQLType.REAL)
-    kept = _where(test, _is_null(figure, negated=True))
+    kept = _where(_kept_test(program.kept, ColumnRef(GROUPS, figures[0].alias, SQLType.REAL), groups, catalog), _is_null(figure, negated=True))
     select, ranked = (SelectItem(named, KEY), SelectItem(figure, VALUE)), OrderTerm(figure, _order(program.direction))
     if program.several or program.tie is not None or program.figure:     # exactly that many groups, every one, or the one first of those tied: a tie broken by the key, A to Z unless the question states Z to A
         keyed = OrderTerm(named, "DESC" if program.tie == TIE_DOWN else "ASC")
@@ -814,11 +910,12 @@ def _top_groups(program: Rank, groups: SubquerySource, test=None) -> SelectQuery
     return SelectQuery(select, groups, where=kept, order_by=(ranked,), limit=1, with_ties=True, offset=program.nth - 1)
 
 
-def _group_figure(function: str, measure: Col | None) -> Aggregate:
-    """A group's own figure: its count of lines, a figure of a number column, or how many different values of a column stand with it."""
+def _group_figure(function: str, measure: "Measure | None") -> Aggregate:
+    """A group's own figure: its count of lines, a figure of a number column or of what each line holds of one worked out,
+    or how many different values of a column stand with it."""
     if function == COUNT_DISTINCT:
         return Aggregate("COUNT", _fold(measure), distinct=True)
-    return Aggregate("COUNT", Star()) if function == COUNT else Aggregate(_FUNCTIONS[function], _number(measure))
+    return Aggregate("COUNT", Star()) if function == COUNT else Aggregate(_FUNCTIONS[function], _measure(measure))
 
 
 def _kept_test(program: Groups, figure: ColumnRef, groups: SubquerySource, catalog: Catalog) -> Comparison | BooleanExpr:
@@ -838,37 +935,40 @@ def _kept_test(program: Groups, figure: ColumnRef, groups: SubquerySource, catal
             held = [condition for condition in program.where if columns_of(condition) == {program.measure}]
             against = ScalarSubquery(SelectQuery((SelectItem(_group_figure(program.function, program.measure), VALUE),), sql_table(program.table), where=_where(_data_lines(program.table), *map(_condition, held))))
         elif number is None:
-            against = ScalarSubquery(SelectQuery((SelectItem(Aggregate("AVG", _number(program.measure)), VALUE),), sql_table(program.table), where=_data_lines(program.table)))
+            against = ScalarSubquery(SelectQuery((SelectItem(Aggregate("AVG", _measure(program.measure)), VALUE),), sql_table(program.table), where=_data_lines(program.table)))
         else:
             against = Literal(float(number))
         tests.append(Comparison(figure, "!=" if op == NE else op, against))
     return tests[0] if len(tests) == 1 else BooleanExpr("AND", tuple(tests))
 
 
-def _groups_counted(grain: str | None = None) -> Aggregate:
+def _groups_counted(held: SQLType = SQLType.TEXT) -> Aggregate:
     """How many groups a sheet of groups holds: its different keys counted, each group holding one. Its sheet heads the
     count by the key ("COUNT(DISTINCT State)"), apart from the groups' own count of lines beside it: counted as lines,
     both were headed "number of lines", and the Result's name for the one ("rank") headed the other too."""
-    return Aggregate("COUNT", ColumnRef(GROUPS, KEY, _grouped_type(grain)), distinct=True)
+    return Aggregate("COUNT", ColumnRef(GROUPS, KEY, held), distinct=True)
 
 
 def _groups_query(program: Groups, catalog: Catalog) -> SelectQuery:
     """The groups of a key kept by a figure of their own (Groups), counted or listed: the groups and their figures as a
     derived table, the kept ones those whose figure compares with the number; a list gives their keys, the largest
-    figure first and tied ones by the key, stretches of the calendar as they follow one another."""
-    table, key = program.table, _grouped(program.key, program.grain)
-    guard = None if program.function == COUNT else _is_null(_fold(program.measure) if program.function == COUNT_DISTINCT else _number(program.measure), negated=True)
+    figure first and tied ones by the key, parts of a date and ranges of a number as they follow one another (_lowest)."""
+    table, key = program.table, _key(program.key, program.grain)
+    named_by = SQLType.INTEGER if program.grain in (GRAIN_YEAR, GRAIN_CALENDAR_MONTH, GRAIN_WEEKDAY, GRAIN_HOUR) else SQLType.TEXT
+    guard = None if program.function in (COUNT, COUNT_DISTINCT) else _present(program.measure)
     beside = () if program.named is None else (_fold(program.named),)      # the name each key stands for, shown with it
     where = _where(*_read(table, program.where, catalog), _is_null(key, negated=True), guard)
     figure = SelectItem(_group_figure(program.function, program.measure), FIGURE)
-    groups = SubquerySource(SelectQuery((SelectItem(key, KEY), *(SelectItem(name, ALSO) for name in beside), figure), sql_table(table), where=where, group_by=(key, *beside)), GROUPS)
+    lowest = tuple(SelectItem(term.expression, LOWEST_HELD) for term in _lowest(program.key, program.grain, catalog)) if program.listing else ()
+    groups = SubquerySource(SelectQuery((SelectItem(key, KEY), *(SelectItem(name, ALSO) for name in beside), figure, *lowest), sql_table(table), where=where, group_by=(key, *beside)), GROUPS)
     held = ColumnRef(GROUPS, FIGURE, SQLType.REAL)
     kept = _kept_test(program, held, groups, catalog)
     if program.listing:
-        named = ColumnRef(GROUPS, KEY, _grouped_type(program.grain))
+        named = ColumnRef(GROUPS, KEY, named_by)
         shown = (SelectItem(named, VALUE), *(SelectItem(ColumnRef(GROUPS, ALSO, SQLType.TEXT), ALSO) for _name in beside))
-        return SelectQuery(shown, groups, where=kept, order_by=(*((OrderTerm(held, "DESC"),) if program.grain is None else ()), OrderTerm(named)))
-    return SelectQuery((SelectItem(_groups_counted(program.grain), VALUE),), groups, where=kept)
+        first = (OrderTerm(held, "DESC"),) if program.grain is None else tuple(OrderTerm(ColumnRef(GROUPS, LOWEST_HELD, SQLType.REAL)) for _low in lowest)
+        return SelectQuery(shown, groups, where=kept, order_by=(*first, OrderTerm(named)))
+    return SelectQuery((SelectItem(_groups_counted(named_by), VALUE),), groups, where=kept)
 
 
 def _peer_cells(table: str, positions, where: tuple[Condition, ...], printed: bool, catalog: Catalog) -> tuple[list, tuple]:
@@ -947,10 +1047,10 @@ def _blanks_query(program: Rank) -> SelectQuery:
 
 
 def _scalar(side: Program, catalog: Catalog):
-    if isinstance(side, Calc) and day_spread(side):     # day less day, at any depth: the days from the right side's day to the left's
+    if isinstance(side, Calc) and day_spread(side):     # day less day, at any depth: the time from the right side's day to the left's, in the calc's unit
         # a rounded span lowered as a plain minus subtracted two ISO texts: SQLite's floats answered 2 for 1,091 days
         # and the exact run raised a TypeError (outside review, 2026-12-24)
-        return DateSpan(_scalar(side.right, catalog), _scalar(side.left, catalog), "day", None)
+        return DateSpan(_scalar(side.right, catalog), _scalar(side.left, catalog), "day" if side.unit is None else UNITS[side.unit].one, None, side.left.measure.timed)
     if isinstance(side, Calc):
         return BinaryExpr(_times_ten(_scalar(side.left, catalog), side.powers[0]), side.op, _times_ten(_scalar(side.right, catalog), side.powers[1]))
     if isinstance(side, Show):
@@ -996,13 +1096,19 @@ def _top_value(program: Rank, catalog: Catalog, numeric: bool, line: bool = Fals
         return ScalarSubquery(SelectQuery((SelectItem(value, VALUE),), sql_table(table), where=where, order_by=(OrderTerm(measure, order), OrderTerm(ColumnRef(sql_table(table), LINE, SQLType.INTEGER))), limit=1))
     if program.items:     # the top item of a list column: the first by its text among tied ones
         source, joins, item, terms = _items_source(table, program.key.position, program.where, printed, catalog)
-        ranked, guard = _counted_or_measured(program)
-        return ScalarSubquery(SelectQuery((SelectItem(item, VALUE),), source, joins=joins, where=_where(*terms, guard), group_by=(item,),
+        ranked, guard, having = _figure_of_groups(program, catalog)
+        return ScalarSubquery(SelectQuery((SelectItem(item, VALUE),), source, joins=joins, where=_where(*terms, guard), group_by=(item,), having=having,
                                           order_by=(OrderTerm(ranked, order), OrderTerm(item)), limit=1))
-    key = _range(program.key, program) if program.bands else _fold(program.key)
-    ranked, guard = _counted_or_measured(program)
+    key = _key(program.key, program.grain)
+    ranked, guard, having = _figure_of_groups(program, catalog)
     where = _where(None if printed else _data_lines(table), *_other_totals(table, program.where, catalog), *map(_condition, program.where), _is_null(key, negated=True), guard)
-    return ScalarSubquery(SelectQuery((SelectItem(key, VALUE),), sql_table(table), where=where, group_by=(key,), order_by=(OrderTerm(Abs(ranked) if program.by_size else ranked, order), OrderTerm(key)), limit=1))
+    return ScalarSubquery(SelectQuery((SelectItem(key, VALUE),), sql_table(table), where=where, group_by=(key,), having=having, order_by=(OrderTerm(Abs(ranked) if program.by_size else ranked, order), OrderTerm(key)), limit=1))
+
+
+def _stated_number(number: float) -> Literal | BinaryExpr:
+    """The number a check compares with: a third as the division it is (semantics.exact)."""
+    held = exact(number)
+    return BinaryExpr(Literal(held.numerator), "/", Literal(held.denominator)) if held.denominator == 3 else Literal(number)
 
 
 def _check_query(program: Check, catalog: Catalog) -> SelectQuery:
@@ -1025,7 +1131,7 @@ def _check_query(program: Check, catalog: Catalog) -> SelectQuery:
     elif program.quantifier == EVERY:
         verdict = BinaryExpr(left, "=", _scalar(program.right, catalog))
     else:
-        right = Literal(program.number) if program.number is not None else _scalar(program.right, catalog)
+        right = _stated_number(program.number) if program.number is not None else _scalar(program.right, catalog)
         if program.said is not None:        # which of the question's two words holds: +1 above, -1 below, 0 equal
             verdict = BinaryExpr(BinaryExpr(left, ">", right), "-", BinaryExpr(left, "<", right))
         else:
@@ -1033,8 +1139,29 @@ def _check_query(program: Check, catalog: Catalog) -> SelectQuery:
     return SelectQuery((SelectItem(verdict, VALUE),), ONE_ROW)
 
 
+def _told_in_a_size(query: SelectQuery, said: tuple[bool, ...], power: int) -> SelectQuery:
+    """A list's query with those of its figures a size is ``said`` of (units.sized_figures) times ten to ``power``, where they
+    are shown and wherever its rows are put in order or kept by them; what keeps its lines reads the sheet's own figures, and
+    so does a figure beside them worked out of one of them (a total over another, beside that total)."""
+    named = {f"{VALUE}_{at}" if at else VALUE for at, one in enumerate(said) if one}
+    figures = {item.expression: item.expression for item in query.select} | {item.expression: _times_ten(item.expression, power) for item in query.select if item.alias in named}
+
+    def told(node):
+        if isinstance(node, tuple):
+            return tuple(map(told, node))
+        if not is_dataclass(node):
+            return node
+        if node in figures:
+            return figures[node]
+        changed = {held.name: new for held in fields(node) if (new := told(old := getattr(node, held.name))) != old}
+        return replace(node, **changed) if changed else node
+    return replace(query, select=told(query.select), order_by=told(query.order_by), having=told(query.having))
+
+
 def to_query(program: Program, catalog: Catalog) -> SelectQuery:
     """The typed query a program means."""
+    if isinstance(program, (Rank, Breakdown)) and program.power:     # the list's own rows in their own order, its figures in the size asked
+        return _told_in_a_size(to_query(replace(program, power=0, written=0), catalog), sized_figures(program, catalog), program.written - program.power)
     if isinstance(program, Stated):     # the figure as a scalar, for so many of what it is over, over its unit or in its unit of time, rounded: a calculation of one branch
         expression = _scalar(program.figure, catalog)
         if program.per is not None:
@@ -1047,6 +1174,8 @@ def to_query(program: Program, catalog: Catalog) -> SelectQuery:
             times, over = catalog.time_scale(program.figure, program.time)
             expression = expression if times == 1 else BinaryExpr(expression, "*", Literal(times, SQLType.INTEGER))
             expression = expression if over == 1 else BinaryExpr(expression, "/", Literal(over, SQLType.INTEGER))
+        if isinstance(program.figure, Calc) and program.figure.magnitude:     # "how far apart are they, in millions"
+            expression = Abs(expression)
         places = program.places if program.places is not None or program.time not in TIME_UNITS else _TIME_PLACES
         if places is not None:
             expression = Rounded(expression, places)
@@ -1063,7 +1192,7 @@ def to_query(program: Program, catalog: Catalog) -> SelectQuery:
         return _breakdown_query(program, catalog)
     if isinstance(program, Groups):
         return _groups_query(program, catalog)
-    expression = _scalar(program, catalog)     # a calc: day less day is the days between (day_spread), each day its own branch
+    expression = _scalar(program, catalog)     # a calc: day less day is the time between (day_spread), each day its own branch
     return SelectQuery((SelectItem(Abs(expression) if program.magnitude else expression, VALUE),), ONE_ROW)
 
 
@@ -1149,9 +1278,10 @@ def trail(program: Program, catalog: Catalog, tables, slug: str = "program") -> 
     """The plan serving runs for a decided reading (engine/tables.py TableQuery._run_member): to_plan's, with each store
     table it reads entered as the sheets a careful person builds by hand (docs/SHEETS_AS_REASONING.md). Every sheet of
     the table's lines carries the upload's own columns in the upload's order, each cell as the sheet writes it; the
-    columns a key holds from another request table join as one ``combined`` sheet of both tables' columns; the range the
-    question states that each line's number is in ("18-30" of "under 18, 18-30 or over 30") stands beside the number on a
-    ``calculated`` sheet, and each item of a list on a line of its own of a ``combined`` one; the columns
+    lines of several sheets alike stand on one ``combined`` sheet, each with the tab it came from; the
+    columns a key holds from another request table join as one ``combined`` sheet of both tables' columns; the group each
+    line's value is in that no column lists ("18-30" of "under 18, 18-30 or over 30", a date's quarter) stands beside the
+    value on a ``calculated`` sheet, and each item of a list on a line of its own of a ``combined`` one; the columns
     the request's links reach in the knowledgebase are a lookup sheet (``city → country`` beside ``city``); a converted
     amount is its amount times its rate, each line's rate and the rate's day looked up on a rates sheet and multiplied
     on a ``calculated`` sheet, whose column every later stage reads; a column the engine reads out of the upload's cells
@@ -1184,11 +1314,15 @@ def trail(program: Program, catalog: Catalog, tables, slug: str = "program") -> 
 def owed(program: Program, catalog: Catalog) -> dict:
     """The sheets a decided reading's trail owes the person, read from the program and the request's links alone, never
     from the views the trail emits: a column the links reach in the knowledgebase owes a lookup sheet, a converted amount
-    a rates sheet and a calculated one, a column read out of the upload's cells a calculated one beside those cells, the
-    ranges the question states a calculated one beside the numbers they hold, a
-    column a key holds from another request table a combined sheet that reads that table (docs/SHEETS_AS_REASONING.md). The record of the run carries it (engine/tables.py TableQuery._run_member), and
+    a rates sheet and a calculated one, a column read out of the upload's cells a calculated one beside those cells, a
+    group no column lists ("18-30", a date's quarter) a calculated one beside the values it is of, a column a key holds
+    from another request table a combined sheet that reads that table (docs/SHEETS_AS_REASONING.md). The record of the run
+    carries it (engine/tables.py TableQuery._run_member), and
     tests/test_datasets.py sheet_contract fails a trail that leaves one out: a contract that read the emitted views alone
     passed a trail of the total alone, its input re-pointed at the upload (the fourth outside review, 2026-12-15).
+
+    ``stacked`` lists the sheets of each table the program reads that merges sheets alike (CatalogTable.sheets): a
+    combined sheet reads every one of them.
 
     ``filters`` counts the parts of the program that keep lines by a condition the person stated or by their place
     (_selections): each runs as a filtered sheet, or, where it keeps every line, is recorded by the run as kept whole
@@ -1217,11 +1351,12 @@ def owed(program: Program, catalog: Catalog) -> dict:
             stages.add("lookup")
         elif catalog.read_out(column) is not None:
             stages.add("calculated")
-    if states_ranges(program):
-        stages.add("calculated")                        # the range each line's number is in, beside the number
+    if any(map(worked_group, grains_of(program))):
+        stages.add("calculated")                        # the group each line's value is in, beside the value
     arranged = [layout.said for layout in (catalog.table(table_id).layout for table_id in tables_of(program)) if layout is not None]
+    stacked = [list(table.sheets) for table in map(catalog.table, tables_of(program)) if table.merges_tabs]
     return {"stages": [stage for stage in ("lookup", "rates", "calculated") if stage in stages], "combined": sorted(combined),
-            "arranged": arranged, "filters": _selections(program)}
+            **({"stacked": stacked} if stacked else {}), "arranged": arranged, "filters": _selections(program)}
 
 
 def _selections(node) -> int:
@@ -1230,9 +1365,16 @@ def _selections(node) -> int:
     The lines an anti-join leaves out (``absent``) are its own sheet. A longest run keeps no line: its conditions mark
     the lines of a run among every line, and its sheet heads its figure by them (engine/deterministic/service.py RUN).
     A rank of kept groups (Rank.kept) keeps its lines once, and then the groups.
-    A figure a calculation states twice (a change over where it started) is derived once, and counted once."""
+    A figure a calculation states twice (a change over where it started) is derived once, and counted once. Of a figure
+    worked out for each group (GroupCalc), the lines one of its two figures alone reads are no sheet of their own: its
+    sheet heads the figure by them ("number of lines where Status = 'Returned'"); where each figure keeps lines of its
+    own, the lines of either are one filtered sheet with those of the program's own conditions, and the whole a group is
+    held against reads the kept lines again."""
     from engine.program.language import Agg, Breakdown, Calc, Rank, Show
 
+    if isinstance(node, (Breakdown, Rank)) and node.function == GROUP_CALC:
+        filtered = int(bool(node.where) or all(figure.where for figure in node.measure.figures))
+        return filtered + int(node.measure.whole and bool(node.where))
     if isinstance(node, Calc):
         def figures(calc):
             for side in (calc.left, calc.right):
@@ -1300,15 +1442,22 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
     table_id = table_id_of(store)
     table = catalog.table(table_id)
     read: dict[int, set[str]] = {}
-    ranged: set[str] = set()              # the range columns read, which stand on a side of their own
+    grouped: dict[str, tuple[int, str]] = {}      # the group columns read (store.group_column), which stand on a side of their own -> the position and the grain each is of
     for value in _column_values(plan.views):
         position = position_of(value.column) if value.table == store else None
         if position is not None and position < len(table.columns):
             read.setdefault(position, set())
-            if ranges_of(value.column) is not None:
-                ranged.add(value.column)
+            if (grain := group_grain(value.column)) is not None:
+                grouped[value.column] = (position, grain)
             else:
                 read[position].add(value.column)
+    # a date column whose cells write a time of day shows each cell with its time on every sheet of its lines, whatever the
+    # answer reads of it: "the last call of the 5th", 23:50, was picked from a sheet that showed 2024-01-05 for each
+    # (2026-12-25), and "where Ended < Started" stood over two like days (2026-12-26)
+    own = [position for position, column in enumerate(table.columns) if column.col != -1][:TRAIL_SHOWN_MOST]
+    timed = [position for position in sorted({*own, *read}) if catalog.writes_times(Col(table_id, position))]
+    for position in read.keys() & set(timed):
+        read[position].add(moment_column(position))
     parts: dict[str, list[int]] = {}      # a side -> the positions read from it, which move there
     converted: list[int] = []
     keyed: dict[str, int] = {}            # the request tables a key holds a read column from or through -> how many keys away
@@ -1361,17 +1510,18 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
         restated = [position for (held_id, position, part) in sorted(catalog.restated) if held_id == table_id and part == other]
         shown[other] = sorted(set(shown.get(other, ())) | set(held[:TRAIL_SHOWN_MOST]) | set(restated))
         parts.setdefault(other, [])
-    own = [position for position, column in enumerate(table.columns) if column.col != -1][:TRAIL_SHOWN_MOST]
     amounts = [catalog.conversions[(table_id, position)].amount for position in converted]
     tables.ensure(table_id, sorted(set(own) | set(amounts)))
-    tables.ensure_times(table_id, [name for names in read.values() for name in names])     # before a side takes its columns
+    tables.ensure_hours(table_id, [position for position, names in read.items() if hour_column(position) in names])     # before a side takes its columns
+    tables.ensure_moments(table_id, timed)
+    tables.ensure_spaced(table_id, [position for position, names in read.items() if spaced_column(position) in names])
     tables.ensure_trail(table_id, {part: tuple(positions) for part, positions in shown.items()}, tuple(converted))
-    if ranged:
-        tables.ensure_range_side(table_id, ranged)
+    if grouped:
+        tables.ensure_group_side(table_id, grouped.values())
 
     spec = plan.table(store)
     moved = set(converted).union(*parts.values())
-    columns = [column for column in spec.columns if position_of(column.name) not in moved and column.name not in ranged]
+    columns = [column for column in spec.columns if position_of(column.name) not in moved and column.name not in grouped]
     used = {column.attribute for column in columns}
 
     def add(held: list, name: str, kind, attributes: set[str], *, binary: bool = False, key: bool = False) -> None:
@@ -1381,6 +1531,8 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
     add(columns, LINE, SQLType.INTEGER, used)
     for position in own:
         add(columns, text_column(position), SQLType.TEXT, used)
+        if position in timed:
+            add(columns, moment_column(position), SQLType.DATE, used)
     for amount in amounts:
         add(columns, number_column(amount), SQLType.REAL, used, binary=True)
     relationships = list(spec.relationships)
@@ -1408,23 +1560,23 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
                 if name in known:
                     side_columns.append(replace(known[name], attribute=_attribute(name, side_used)))
                 else:
-                    add(side_columns, name, SQLType.TEXT, side_used)
+                    add(side_columns, name, SQLType.DATE if name == moment_column(position) else SQLType.TEXT, side_used)
         label = "".join(word.title() for word in ("trail", part, table_id))
         sides.append(TableSpec(side, label, f"trail_{part}_{table_id}", spec.schema, tuple(side_columns)))
         relationships.append(RelationshipSpec(f"trail_{part}", side, (LINE,), (LINE,),
                                               condition=PredicateValue(ColumnValue(store, LINE), "=", ColumnValue(side, LINE))))
-    if ranged:
-        side, side_columns, side_used = trail_table(table_id, RANGES), [], set()
+    if grouped:
+        side, side_columns, side_used = trail_table(table_id, GROUPED), [], set()
         add(side_columns, LINE, SQLType.INTEGER, side_used, key=True)
-        for name in sorted(ranged):
+        for name in sorted(grouped):
             add(side_columns, name, SQLType.TEXT, side_used)
-        sides.append(TableSpec(side, f"TrailRanges{table_id.title()}", f"trail_ranges_{table_id}", spec.schema, tuple(side_columns)))
-        relationships.append(RelationshipSpec("trail_ranges", side, (LINE,), (LINE,), condition=PredicateValue(ColumnValue(store, LINE), "=", ColumnValue(side, LINE))))
+        sides.append(TableSpec(side, f"TrailGroups{table_id.title()}", f"trail_groups_{table_id}", spec.schema, tuple(side_columns)))
+        relationships.append(RelationshipSpec("trail_groups", side, (LINE,), (LINE,), condition=PredicateValue(ColumnValue(store, LINE), "=", ColumnValue(side, LINE))))
     specs = tuple(replace(spec, columns=tuple(columns), relationships=tuple(relationships)) if held.name == store else held for held in plan.tables)
 
     def moved_to(value):
-        if value.table == store and value.column in ranged:
-            return ColumnValue(trail_table(table_id, RANGES), value.column)
+        if value.table == store and value.column in grouped:
+            return ColumnValue(trail_table(table_id, GROUPED), value.column)
         position = position_of(value.column) if value.table == store else None
         if position is None or position not in moved:
             return value
@@ -1453,9 +1605,11 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
         taken.add(name)
         return name
 
-    if held_parts:
-        views = shared_entries([replace(view, tables=(*view.tables, *held_parts)) if isinstance(view, CombinedView) and store in view.tables
-                                else view for view in views])
+    # sheets alike read together are combined first: "the total of Amount on Aston and Bexley together" showed one sheet,
+    # 125, said to be made from Aston, whose own total is 80, and Bexley on none (2026-12-25)
+    if held_parts or table.merges_tabs:
+        views = shared_entries([replace(view, tables=(*view.tables, *held_parts), stacked=table.merges_tabs)
+                                if isinstance(view, CombinedView) and store in view.tables else view for view in views])
     for entry in [view for view in views if isinstance(view, CombinedView) and store in view.tables]:
         base = entry.name.removesuffix("_combined")
         stages, last = [], entry.name
@@ -1469,8 +1623,8 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
             stages.append(EnrichedView(named(base, RATES), last, (Enrichment(trail_table(table_id, RATES), store, ("trail_rates",)),)))
             last = stages[-1].name
         consumers = [view for view in views if entry.name in AnalysisPlan.inputs(view)]
-        after = None      # the filter a conversion's calculated sheet follows: one that reads no converted amount, and no range beside it
-        if converted and not ranged and len(consumers) == 1 and isinstance(consumers[0], FilteredView):
+        after = None      # the filter a conversion's calculated sheet follows: one that reads no converted amount, and no group beside it
+        if converted and not grouped and len(consumers) == 1 and isinstance(consumers[0], FilteredView):
             reads = {value.name for value in _view_values(consumers[0])}
             if not any(f"{store}__{number_column(position)}" in reads for position in converted):
                 after = consumers[0]
@@ -1484,8 +1638,8 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
             if after is None:
                 stages.append(calculated)
                 last = calculated.name
-        if ranged:      # each line's range beside the number it is of, a looked-up or a converted one too
-            stages.append(EnrichedView(named(base, CALCULATED), last, (Enrichment(trail_table(table_id, RANGES), store, ("trail_ranges",)),), computed=True))
+        if grouped:     # each line's group beside the value it is of, a looked-up or a converted one's too
+            stages.append(EnrichedView(named(base, CALCULATED), last, (Enrichment(trail_table(table_id, GROUPED), store, ("trail_groups",)),), computed=True))
             last = stages[-1].name
 
         def fed(view, old, new):
@@ -1495,9 +1649,9 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
         views = [fed(view, entry.name, last) if view in consumers else view for view in views]
         # the lines a filter on another line's value or an absence reads hold every column this sheet shows, not only
         # those the question reads: the anchored reading's sheets dropped the upload's City and Currency (2026-12-16)
-        shown_columns = [*((store, text_column(position)) for position in own),
+        shown_columns = [*((store, text_column(position)) for position in own), *((store, moment_column(position)) for position in own if position in timed),
                          *((trail_table(table_id, part), text_column(position)) for part, positions in shown.items() for position in positions), *keyed_again,
-                         *((trail_table(table_id, RANGES), name) for name in sorted(ranged)),
+                         *((trail_table(table_id, GROUPED), name) for name in sorted(grouped)),
                          *((trail_table(table_id, RATES), name) for position in converted for name in (rate_column(position), rate_day_column(position)))]
         views = [_holding(view, shown_columns, [f"{store}__{number_column(position)}" for position in converted])
                  if view.name == rows_view(base) and isinstance(view, ProjectedView) else view for view in views]

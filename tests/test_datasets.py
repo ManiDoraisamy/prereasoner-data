@@ -27,10 +27,10 @@ from collections import Counter, defaultdict
 from contextlib import contextmanager
 from copy import deepcopy
 from unittest.mock import patch
-from datetime import date, datetime
-from decimal import Decimal
+from datetime import date, datetime, timedelta
+from decimal import ROUND_FLOOR, Decimal
 from functools import lru_cache, partial
-from itertools import combinations
+from itertools import combinations, product
 from pathlib import Path
 from typing import NamedTuple
 
@@ -323,15 +323,21 @@ _AGGREGATE = re.compile(r"(?P<function>SUM|AVERAGE|MIN|MAX|COUNT|MEDIAN|STDEV)\(
 _PAIRED = re.compile(r"(?P<function>PERCENTILE|CORREL)\((?P<arguments>.+)\)")
 _LEVEL = re.compile(r"0\.\d+")
 # a key a grouping computes from a date column, headed in words (engine/deterministic/service.py DATE_KEYS): "orders
-# per month" by "month of order_date" ('2026-08'), "year of order_date" (2026), "calendar month of order_date" (8),
-# "day of the week of order_date" (the day's name, which its sheets show; in order Monday to Sunday)
-# "week of", "quarter of", "half year of" and "decade of order_date" by the names of those stretches ("2026-08-03 to 2026-08-09",
-# "2026-Q3", "2026-H2", "2020s")
-_DATE_PART = re.compile(r"(?P<part>calendar month|month|half year|year|day of the week|hour of the day|week|quarter|decade) of (?P<column>.+)")
+# per month" by "month of order_date" ('2026-08'), "year of order_date" (2026), "calendar month of order_date" (the
+# month's name, and its place in the year where it is ranked), "day of the week of order_date" (the day's name, which its sheets show; in order Monday to Sunday), "day of order_date"
+# (the day alone of a cell that writes a time beside it, which two columns are held by); or from a date or a
+# number column by groups no column lists (engine/program/output.py grouped_name, 2026-12-25): "quarter of order_date"
+# ('2026-Q3'), "decade of released" ('1990-1999'), "range of age (10 wide)" ('20-29'), "range of age (<30, 30-50, 50+)"
+_DATE_PART = re.compile(r"(?P<part>calendar month|month|year|day of the week|day|hour of the day|quarter|half-year|week \(from Monday\)|weekday or weekend|decade|\d+-year period) of (?P<column>.+)"
+                        r"|range of (?P<ranged>.+) \((?P<ends>[^()]+)\)")
+_RANGE = re.compile(r"(?P<sign><=?|>)?(?P<low>-?\d+(?:(?::\d{2}){1,2}|(?:\.\d+)?%?))(?:(?P<open>\+)|(?:-| to )(?P<high>-?\d+(?:(?::\d{2}){1,2}|(?:\.\d+)?%?)))?")
+_LASTED = re.compile(r"(?P<sign>-?)(?P<parts>\d+(?::\d{2}){1,2})(?P<rest>\.\d+)?")
 # an ISO day with a time of day after it, a zone in marks and digits at most ("2023-01-09 18:00:35+00:00"): the
 # contract's own reading, apart from the engine's (engine/program/semantics.py cell_time)
 _TIMED_DAY = re.compile(r"(?P<day>\d{4}-\d{2}-\d{2})[T ](?P<hour>\d{1,2}):\d{2}(?::\d{2}(?:[.,]\d+)?)?(?:[Zz]|[+-]\d{1,2}(?::?\d{2})?)?")
 _DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")     # the contract's own, by date.weekday()
+_MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+_MONTH_AT = {name[:3].casefold(): at for at, name in enumerate(_MONTHS)}     # a month's place in the year by the letters every way of writing it begins with
 # a figure counted from a text column's cells, headed in words (engine/tables.py StoreNames.column): "the average length
 # of a name" totals "number of characters of Name", which no sheet shows as a column of its own; the contract counts it
 # from the column the sheet does show (2026-12-23: a total of lengths was a figure it could not name)
@@ -414,14 +420,83 @@ class RequestTruth:
         return None if name is None else name[0]
 
 
-def _date_part(part, cell):
-    """A date cell's month ('2026-01'), year (2026), calendar month (1) or day of the week ('Monday'), as the engine's
+def _key_part(head, there):
+    """(its place, the part of it) of the shown column a key is worked out of by its header (_DATE_PART): None for a
+    header that says no such key, or one of a column not ``there``."""
+    said = _DATE_PART.fullmatch(head)
+    column = said and (said.group("column") or said.group("ranged"))
+    return (there[column], said.group("part") or said.group("ends")) if column in there else None
+
+
+def _range_end(text, hours=False):
+    """One end of a range, or a cell held against one, as the contract reads it: a number, a percent the fraction it is, a
+    length of time in seconds, written h:mm:ss, or m:ss, or h:mm where ``hours`` says that the ranges are of hours, and a
+    time that says its half of the day ("8:15 AM")."""
+    clock = _LASTED.fullmatch(text)
+    if clock is None:
+        half = _CLOCK.fullmatch(text)
+        return _time(text) if half is not None and half[4] else _number(text)
+    parts = [int(part) for part in clock.group("parts").split(":")]
+    first, second, third = parts if len(parts) == 3 else (*parts, 0) if hours else (0, *parts)
+    return (Decimal(first * 3600 + second * 60 + third) + Decimal(clock.group("rest") or 0)) * (-1 if clock.group("sign") else 1)
+
+
+def _in_range(part, number, labels):
+    """The range a number is in, as its sheet labels it: of those written in the header ("<30, 30-50, 50+", an end two
+    share the lower one's, "<30" without 30, "<=30" and "30+" with it and ">30" without; a number between one range and
+    the next the lower one's where the next begins one on, "12-17, 18-34", and in neither where they stand further
+    apart; a number alone, "0" before "1-5", holds only itself; UNKNOWN where the zeros they are written with leave open which it is, "0-99000, 100000-199000", or the whole
+    minutes of "0:05:00-0:14:00, 0:15:00-0:29:00"), or of equally wide ones counted from 0 ("10 wide"), 20-29 of whole
+    numbers and "20 to <30" of others, whichever the sheet writes."""
+    if part.endswith(" wide"):
+        width = Decimal(part[:-len(" wide")])
+        low = (number / width).to_integral_value(ROUND_FLOOR) * width
+        spelled = [f"{low.normalize():f}-{(low + width - 1).normalize():f}" if width != 1 else f"{low.normalize():f}", f"{low.normalize():f} to <{(low + width).normalize():f}"]
+        return next((label for label in spelled if label in labels), spelled[0])
+    ranges = [_RANGE.fullmatch(label) for label in part.split(", ")]
+    hours = part.count(":") == sum(bool(end) and ":" in end for said in ranges for end in (said.group("low"), said.group("high")))     # written h:mm
+    for said, after in zip(ranges, [*ranges[1:], None]):
+        first, sign = _range_end(said.group("low"), hours), said.group("sign") or ""
+        alone = not (said.group("high") or sign or said.group("open"))
+        last = _range_end(said.group("high"), hours) if said.group("high") else first if alone or sign.startswith("<") else None
+        inside = {"<": number < first, "<=": number <= first, ">": number > first}.get(sign, first <= number and (last is None or number <= last))
+        if not (inside or alone) and last is not None and after is not None and last < number < (begins := _range_end(after.group("low"), hours)):
+            if ":" in part:
+                least, most = Decimal(60 if hours else 1), Decimal(next(size for size in (3600, 60, 1) if not last % size and not begins % size))
+            else:
+                least = Decimal(1).scaleb(min(end.as_tuple().exponent for end in (last, begins)))
+                most = Decimal(1).scaleb(min(end.normalize().as_tuple().exponent for end in (last, begins)))
+            if least < begins - last <= most:
+                return UNKNOWN
+            inside = begins - last <= least
+        if inside:
+            return said.group(0)
+    return None
+
+
+def _date_part(part, cell, labels=()):
+    """A date cell's month ('2026-01'), year (2026), calendar month ('January', or as the sheet's ``labels`` write it:
+    'Jan') or day of the week ('Monday'), as the engine's
     DatePart reads an ISO day and its sheets show it (``part`` as _DATE_PART reads a header): None for a blank, UNKNOWN
     for a cell the contract reads no ISO day in. Its hour of the day (0 to 23) where the cell shows a time after its
-    day, UNKNOWN where it shows none (a sheet prints a date as its day)."""
+    day, UNKNOWN where it shows none (a sheet prints a date as its day). And the group no column lists it is in: its
+    quarter, half-year, week by its Monday, weekday or weekend; its year's run of years, a plain year's too; the range
+    its number is in (``labels``: those the sheet shows)."""
     text = "" if cell is None else str(cell).strip()
     if not text:
         return None
+    if part[0] == "<" or part[0] in "-0123456789" and not part.endswith("-year period"):
+        hours = ":" in part and not re.search(r":\d{2}:", part)
+        number = _range_end(text, hours) if (":" in text) == (":" in part) else None
+        return UNKNOWN if number is None else _in_range(part, number, labels)
+    if part == "decade" or part.endswith("-year period"):
+        years = 10 if part == "decade" else int(part.partition("-")[0])
+        number = _number(cell)
+        try:
+            year = int(number) if number is not None else date.fromisoformat(text[:10]).year
+        except ValueError:
+            return UNKNOWN
+        return f"{year // years * years}-{year // years * years + years - 1}"
     if part == "hour of the day":
         timed = _TIMED_DAY.fullmatch(text)
         return Decimal(int(timed.group("hour"))) if timed is not None else UNKNOWN
@@ -431,18 +506,25 @@ def _date_part(part, cell):
         day = date.fromisoformat(text[:10])
     except ValueError:
         return UNKNOWN
-    if part == "week":
-        monday = date.fromisocalendar(*day.isocalendar()[:2], 1)
-        return f"{monday.isoformat()} to {date.fromisocalendar(*day.isocalendar()[:2], 7).isoformat()}"
-    if part in ("quarter", "half year"):
-        return f"{day.year:04d}-Q{(day.month + 2) // 3}" if part == "quarter" else f"{day.year:04d}-H{1 if day.month < 7 else 2}"
-    if part == "decade":
-        return f"{day.year // 10 * 10}s"
+    if part == "day":
+        return day.isoformat()
     if part == "month":
         return f"{day.year:04d}-{day.month:02d}"
     if part == "day of the week":
         return _DAYS[day.weekday()]
-    return Decimal(day.year if part == "year" else day.month)
+    if part == "quarter":
+        return f"{day.year}-Q{(day.month + 2) // 3}"
+    if part == "half-year":
+        return f"{day.year}-H{1 if day.month < 7 else 2}"
+    if part == "week (from Monday)":
+        return _cell((day - timedelta(days=day.weekday())).isoformat())
+    if part == "weekday or weekend":
+        return "Weekend" if day.weekday() > 4 else "Weekday"
+    if part == "calendar month":
+        if any(label != "None" and label.casefold()[:3] not in _MONTH_AT for label in labels):     # a month named in other words than the contract's
+            return UNKNOWN
+        return next((label for label in sorted(labels) if _MONTH_AT.get(label.casefold()[:3]) == day.month - 1), _MONTHS[day.month - 1])
+    return Decimal(day.year)
 
 
 _CODE = re.compile(r"0\d+")     # a code written in digits: "007"
@@ -537,6 +619,26 @@ def _upload(table, headless=0):
     return [(table["name"], column) for column in table["columns"]], rows, len(rows)
 
 
+HEADING = "§"     # the header of the column a sheet shows each line's heading in
+
+
+def _under_headings(table):
+    """An upload for a trail that shows the heading each line stands under: of a sheet that has any, that heading before its
+    columns, the last row above the line that fills its first cell alone, read here apart from the engine; a heading is no
+    line. Any other as it lies (_upload)."""
+    headers, rows, lines = _upload(table)
+    alone = [[at for at, cell in enumerate(row) if _cell(cell) is not None] == [0] for row in rows]
+    if not any(alone):
+        return headers, rows, lines
+    held, under = [], None
+    for row, heads in zip(rows, alone):
+        if heads:
+            under = row[0]
+        else:
+            held.append([under, *row])
+    return [(table["name"], HEADING), *headers], held, len(held)
+
+
 def _said_by(table):
     """(an upload's lines that hold any cell, but its header said again; what each line of one cell alone may be, _LEFT_OUT)."""
     rows = [list(row) for row in table["rows"] if any(str(cell).strip() for cell in row if cell is not None)]
@@ -594,6 +696,56 @@ def _places(rows, said=(), headless=0, beside=()) -> list[_Place]:
         elif heads[at]:
             deepest, over, farther = max(deepest, len(over)), tuple(words), (*farther, *over[:-1])
     return out
+
+
+def _stack(view):
+    """(the place of the column naming the sheet each line came from, those sheets) of a sheet that holds the lines of
+    several of the request's own one under another, by that column's badge; (None, []) of any other."""
+    for at, badge in enumerate(view.get("column_provenance") or []):
+        if isinstance(badge, dict) and badge.get("operation") == "tab":
+            return at, [str(name) for name in badge.get("inputs") or []]
+    return None, []
+
+
+def _masked(head) -> str:
+    """A header as two sheets of one layout compare: "Sales 2023" and "Sales 2024" head one column."""
+    return re.sub(r"\d+", "#", _folded(head))
+
+
+def _stacked(view, sheet, sources) -> list[str]:
+    """What a combined sheet of sheets alike breaks of them: it reads each, and holds as many lines as they do
+    together, each under the name of its own sheet and that sheet's line, cell for cell on the columns both show ("the
+    total of Amount on Aston and Bexley together", 125, was shown as made from Aston, whose own total is 80, and Bexley
+    on no sheet: 2026-12-25)."""
+    name, (headers, rows, lines), (place, stack) = view.get("name"), sheet, _stack(view)
+    held = dict(sources)
+    unread = [read for read in stack if read not in held]
+    if unread or len(stack) < 2:
+        return [f"{name}: combines {stack}, and reads no {unread or 'other sheet'}"]
+    broken = []
+    together = sum(held[read][2] for read in stack)
+    if lines != together:
+        broken.append(f"{name}: {lines} lines from the {together} of {stack}")
+    strays = sorted({str(row[place]) for row in rows} - set(stack))
+    if strays:
+        broken.append(f"{name}: a line from {strays[0]!r}, no sheet it combines")
+    for read in stack:
+        read_headers, read_rows, read_lines = held[read]
+        there = {_masked(head): at for at, (_chip, head) in reversed(list(enumerate(read_headers)))}
+        pairs = [(at, there[_masked(head)]) for at, (_chip, head) in enumerate(headers) if at != place and _masked(head) in there]
+        unshown = [head for _chip, head in read_headers if _masked(head) not in {_masked(own) for _own_chip, own in headers}]
+        if unshown:
+            broken.append(f"{name}: {read!r}'s columns {unshown} are not on the sheet")
+        if read_lines > len(read_rows):
+            CHECKED["not made: a combined sheet past 50 lines"] += 1
+            continue
+        CHECKED["sheets alike combined"] += 1
+        own = [row for row in rows if str(row[place]) == read]
+        mine, theirs = _both(own, read_rows, pairs)
+        extra = Counter(mine) - Counter(theirs)
+        if extra or (lines <= len(rows) and Counter(mine) != Counter(theirs)):
+            broken.append(f"{name}: not {read!r}'s lines: {_first_difference(mine, theirs)}")
+    return broken
 
 
 def _by_head(headers):
@@ -688,12 +840,14 @@ class _Told(NamedTuple):
 
 
 _SEVERAL = re.compile(r"(?:none|exactly (?P<exactly>\d+)|at least (?P<least>\d+)|at most (?P<most>\d+)) of ")
-_SOUGHT = re.compile(r"(?P<column>.+?) (?P<no>does not )?(?P<how>contain|start|end)s?(?: with)? (?P<text>'.*'|\".*\")")
+_SOUGHT = re.compile(r"(?P<column>.+?) (?P<no>does not )?(?P<how>contain|start|end)s?(?: with)?(?P<words> the words?)? (?P<text>'.*'|\".*\")")
+_UNSPACED = re.compile("[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]")     # a letter of a script that sets no space between its words
 _RECORDS_ONLY = " (the sheet's total and heading lines left out)"
 _MARKS = (("<=", ">=", "!=", "=", "<", ">"), ("+", "-"), ("*", "/"))      # the marks of a formula, those that part it first before
 _CALLED = re.compile(r"(?P<function>abs|month|day|weekday)\((?P<inner>.+)\)")
-_SPAN = re.compile(r"(?P<unit>day|week|month|year)s from (?P<days>.+)")
-_DAYS_IN = {"day": Decimal(1), "week": Decimal(7), "month": Decimal("30.4375"), "year": Decimal("365.25")}
+_AVERAGED = re.compile(r"average\((?P<cells>.+)\)")
+_SPAN = re.compile(r"(?P<unit>second|minute|hour|day|week|month|year)s from (?P<days>.+)")
+_SECONDS_IN = {"second": 1, "minute": 60, "hour": 3600, "day": 86400, "week": 604800, "month": 2629800, "year": 31557600}     # a month and a year the average ones
 _CLOCK = re.compile(r"(?=\d+:|.*[ap]\.?m\.?$)(\d+)(?::(\d{2}(?:\.\d+)?)(?::(\d{2}(?:\.\d+)?))?)?(?: ?([ap])\.?m\.?)?", re.IGNORECASE)     # "4:55", "0:48:10", "8:15 AM", "9 pm"
 _ISO_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 _ISO_MONTH = re.compile(r"\d{4}-\d{2}")
@@ -911,13 +1065,20 @@ def _compared(mark, a, b):
     return {"=": a == b, "!=": a != b, "<>": a != b, "<": a < b, "<=": a <= b, ">": a > b, ">=": a >= b}[mark]
 
 
-def _worked(mark, a, b):
-    """Two values of a formula worked together: a number, 1 or 0 where they are compared, None where a blank leaves none;
-    UNKNOWN where the contract cannot say, as beside a blank a sheet's + and - may read as 0."""
+def _worked(mark, a, b, columns=(True, True)):
+    """Two values of a formula worked together: a number, 1 or 0 where they are compared, None where a blank leaves none.
+    A blank cell added to a figure or taken off it counts 0, as a sheet counts an empty cell ("Score + Bonus" of a line with
+    no bonus is its score), an earlier sheet's figure that is not there leaves none ("[SUM(Amount) where Order = 'o2'] -
+    [SUM(Amount) where Order = 'o3']" of an order with no amount); UNKNOWN where the blank is itself worked out
+    (``columns``: whether each of the two is a line's cell, None of an earlier sheet's figure)."""
     if a is UNKNOWN or b is UNKNOWN:
         return UNKNOWN
     if a is None or b is None:
-        return UNKNOWN if mark in _MARKS[1] else None
+        if mark not in _MARKS[1] or a is b:
+            return None
+        if not (cell := columns[a is not None]):
+            return None if cell is None else UNKNOWN
+        a, b = (Decimal(0) if value is None else value for value in (a, b))
     if mark in _MARKS[0]:
         verdict = _compared(mark, a, b)
         return UNKNOWN if verdict is None else Decimal(int(verdict))
@@ -936,12 +1097,25 @@ def _called(function, value):
     return UNKNOWN if day is None else Decimal({"month": lambda held: held.month, "day": lambda held: held.day, "weekday": date.isoweekday}[function](date.fromisoformat(day[0])))
 
 
+def _averaged(cells):
+    """What "average(...)" of a formula gives of a line's cells: a blank is none of them, and a line of blanks has none."""
+    filled = [cell for cell in cells if cell is not None]
+    if not all(isinstance(cell, Decimal) for cell in filled):
+        return UNKNOWN
+    return sum(filled) / len(filled) if filled else None
+
+
 def _span(unit, first, last):
-    """How many ``unit``s lie from one day to another, UNKNOWN where a cell writes no ISO day."""
+    """How many ``unit``s lie from one moment to another, by the time of day each cell shows. Where one is a day alone, days
+    and what is longer count by the two days and what is shorter from the day's start; UNKNOWN where a cell writes no ISO day."""
     if None in (first, last):
         return None
-    days = [None if value is UNKNOWN or isinstance(value, Decimal) else _moment(value) for value in (first, last)]
-    return UNKNOWN if None in days else (date.fromisoformat(days[1][0]) - date.fromisoformat(days[0][0])).days / _DAYS_IN[unit]
+    moments = [None if value is UNKNOWN or isinstance(value, Decimal) else _moment(value) for value in (first, last)]
+    if None in moments:
+        return UNKNOWN
+    days = (date.fromisoformat(moments[1][0]) - date.fromisoformat(moments[0][0])).days
+    timed = [time or 0 for _day, time in moments] if _SECONDS_IN[unit] < _SECONDS_IN["day"] or None not in (moments[0][1], moments[1][1]) else (0, 0)
+    return (Decimal(days) * 86400 + timed[1] - timed[0]) / _SECONDS_IN[unit]
 
 
 @lru_cache(maxsize=1 << 14)
@@ -949,7 +1123,8 @@ def _formula(text, heads):
     """What a formula of a label or a header gives on a line, as a function of the line's cells (``heads``: the headers they
     stand under, the first of two alike), read apart from the engine: a column by its header, an earlier sheet's figure by
     its header in brackets, a number, a day, a time, a text in quotes; "year of Day", "number of words of Notes", "days from
-    Opened to Closed", "abs(...)"; two of them added, multiplied or compared, 1 where the comparison holds and 0 where not.
+    Opened to Closed", "abs(...)", "average(Q1, Q2, Q3)"; two of them added, multiplied or compared, 1 where the comparison
+    holds and 0 where not.
     None where the contract cannot read it."""
     text = text.strip()
     depth = _depth(text)
@@ -958,7 +1133,10 @@ def _formula(text, heads):
     closed = text[0] + text[-1] if min(depth) else ""
     named = text[1:-1] if closed == "[]" else text
     if named in heads:
-        return lambda row, at=heads.index(named): _told(row[at] if at < len(row) else None)
+        # the total of a group's lines that meet a condition none of them does counts 0; two totals held against each other
+        # with no group beside them ("[SUM(Amount) where Order = 'o2'] - [SUM(Amount) where Order = 'o3']") have none
+        none = Decimal(0) if closed == "[]" and named.startswith("SUM(") and _own_lines(named) is not None and any(head and "[" not in head and _figure_head(head) is None for head in heads) else None
+        return lambda row, at=heads.index(named): none if (told := _told(row[at] if at < len(row) else None)) is None else told
     if closed == "[]":
         return None
     if closed == "()":
@@ -976,14 +1154,19 @@ def _formula(text, heads):
         for left, mark, right in _around(text, marks):
             first, second = _formula(left, heads), _formula(right, heads)
             if first is not None and second is not None:
-                return lambda row: _worked(mark, first(row), second(row))
-    part, length, called, span = (form.fullmatch(text) for form in (_DATE_PART, _LENGTH, _CALLED, _SPAN))
-    if part and part["column"] in heads:
-        return lambda row, at=heads.index(part["column"]): _date_part(part["part"], row[at] if at < len(row) else None)
+                columns = tuple(True if side.strip() in heads else None if side.strip()[0] == "[" and side.strip()[1:-1] in heads else False for side in (left, right))
+                return lambda row: _worked(mark, first(row), second(row), columns)
+    keyed, (length, called, span) = _key_part(text, {head: heads.index(head) for head in heads}), (form.fullmatch(text) for form in (_LENGTH, _CALLED, _SPAN))
+    if keyed is not None:
+        return lambda row: _date_part(keyed[1], row[keyed[0]] if keyed[0] < len(row) else None)
     if length and length["column"] in heads:
         return lambda row, at=heads.index(length["column"]): _length(length["unit"], row[at] if at < len(row) else None)
     if called and (inner := _formula(called["inner"], heads)) is not None:
         return lambda row: _called(called["function"], inner(row))
+    if averaged := _AVERAGED.fullmatch(text):
+        cells = [_formula(cell, heads) for cell in _apart(averaged["cells"], ", ", names=tuple(sorted((head for head in heads if ", " in head), key=lambda head: (-len(head), head))))]
+        if len(cells) > 1 and None not in cells:
+            return lambda row: _averaged([cell(row) for cell in cells])
     days = _apart(span["days"], " to ") if span else []
     for cut in range(1, len(days)):
         first, last = (_formula(" to ".join(side), heads) for side in (days[:cut], days[cut:]))
@@ -992,11 +1175,39 @@ def _formula(text, heads):
     return None
 
 
+def _figure_head(head):
+    """The figure a header names, with its own lines' conditions or without; None of a header that names no figure of lines."""
+    figure = (_own_lines(head) or (head,))[0]
+    return figure if figure == "number of lines" or _AGGREGATE.fullmatch(figure) or _PAIRED.fullmatch(figure) else None
+
+
+def _own_lines(head):
+    """(the figure, the conditions of the lines it alone reads) of a total's header that states some ("SUM(Amount) where
+    Status = 'Returned'"), the conditions as _conditions reads them, or as none the contract can tell; None of any other header."""
+    for at, depth in enumerate(_depth(head)):
+        if not depth and head.startswith(" where ", at):
+            figure, said = head[:at], head[at + len(" where "):]
+            if figure == "number of lines" or _AGGREGATE.fullmatch(figure) or _PAIRED.fullmatch(figure):
+                return figure, _conditions(said) or (_Told(said),)
+    return None
+
+
+class _Blank:
+    """A line of no cells, and whether a formula has asked it for one."""
+    asked = False
+
+    def __len__(self):
+        self.asked = True
+        return 0
+
+
 def _works(text, heads):
     """_formula's function where it reads a column, None where it works figures alone together: "2019 - 2017", of two columns
     so named, is 2 on a sheet that shows neither."""
-    read = _formula(text, heads)
-    return read if read is not None and read(()) in (None, UNKNOWN) else None
+    read, line = _formula(text, heads), _Blank()
+    if read is not None:
+        read(line)
+    return read if line.asked else None
 
 
 def _quoted(value):
@@ -1029,8 +1240,12 @@ def _holds(atom, row, headers):
         if isinstance(value, Decimal):     # a number: as its cell writes it and by its digits, told where both say one
             cell = row[heads.index(atom["column"])]
             held = [getattr(cell, "written", str(cell)), f"{value:f}"]
-        found = {{"contain": part in words, "start": words.startswith(part), "end": words.endswith(part)}[atom["how"]]
-                 for words in (" ".join(text.split()).casefold() for text in held)}
+        shown = [" ".join(text.split()).casefold() for text in held]
+        if atom["words"]:     # as words of their own: "contains the word 'one'" of "one, two", not of "no one's"
+            if any(map(_UNSPACED.search, (part, *shown))):
+                return None
+            part, *shown = map(_as_words, (part, *shown))
+        found = {{"contain": part in words, "start": words.startswith(part), "end": words.endswith(part)}[atom["how"]] for words in shown}
         return found.pop() != bool(atom["no"]) if len(found) == 1 else None
     at = heads.index(atom.group("column")) if atom.group("column") in heads else None
     if at is None:       # a calculation, a year, a text's length: worked out from the columns the sheet shows
@@ -1056,6 +1271,11 @@ def _holds(atom, row, headers):
     if verdict is None and isinstance(cell, Decimal) and said is not None and atom.group("op") in ("!=", "<>"):
         return True     # a number of a column of codes is another than the words a label names
     return verdict
+
+
+def _as_words(text) -> str:
+    """A text as its words, one space before and after each: whatever is no letter, digit or mark on a letter parts them."""
+    return f" {' '.join(''.join(sign if sign.isalnum() or unicodedata.category(sign)[0] == 'M' else ' ' for sign in text).split())} "
 
 
 def _meets(atoms, row, headers):
@@ -1314,74 +1534,6 @@ def _items_beside_lines(view, sheet, read) -> list[str]:
     return []
 
 
-_END = r"-?\d+(?:\.\d+)?k?"
-_RANGE = re.compile(rf"(?P<sign><=?|>)?(?P<low>{_END})(?:(?: to |-)(?P<high>{_END}))?(?P<percent>%)?(?P<on>\+)?(?: (?P<clock>h|min|s))?")
-_SECONDS_IN = {"h": 3600, "min": 60, "s": 1}
-
-
-def _end(text) -> tuple[Decimal, Decimal]:
-    """(the number an end of a range writes, how far the next number as it is written lies from it): 50,000 and 1,000 of "50k"."""
-    digits, thousands = text.removesuffix("k"), 1000 if text.endswith("k") else 1
-    return Decimal(digits) * thousands, Decimal(thousands).scaleb(-len(digits.partition(".")[2]))
-
-
-def _range_of(figure, ranges):
-    """The first of a question's ranges, lowest first, that holds a number: its ends its own but where a sign leaves one
-    out; a number past its highest its own too up to where the next begins, where that is the next number as the two are
-    written (17.5 of "12-17, 18-34"). None where none does, as in the gap of "25-34, 45-54": 35 was held to be of the first
-    until 2026-12-26."""
-    for which, read in enumerate(ranges if figure is not None else ()):
-        (low, _step), (top, step) = _end(read["low"]), _end(read["high"] or read["low"])
-        if read["on"] or read["sign"] == ">":
-            if figure > low or read["on"] and figure == low:
-                return read.group()
-            continue
-        begins, next_step = _end(ranges[which + 1]["low"]) if which + 1 < len(ranges) else (top, step)
-        if (read["sign"] or figure >= low) and (figure < top or figure == top and read["sign"] != "<" or 0 < begins - top <= min(step, next_step) and figure < begins):
-            return read.group()
-    return None
-
-
-def _in_ranges(view, sheet) -> list[str]:
-    """What a sheet breaks of the ranges its question states ("under 18, 18-30 or over 30"), lowest first: beside each
-    number stands the one that holds it (_range_of), and nothing beside a number none holds. The ranges count what their
-    marks say: a "%" hundredths of a column held out of one (0.14 is in "10-20%"), "h", "min" and "s" the time a cell writes
-    (4:55 is in "2-5 min"), read one way down the column, as minutes and seconds or as hours and minutes; and over times
-    with no mark, the hours those are held in (8:15 is in "<9"). Until 2026-12-26 the contract read ranges of plain
-    numbers above zero alone, and refused each right sheet of these."""
-    name, (headers, rows, _lines) = view.get("name"), sheet
-    broken = []
-    for at, badge in enumerate(view.get("column_provenance") or []):
-        if at >= len(headers) or not (isinstance(badge, dict) and badge.get("kind") == "derived" and badge.get("operation") == "range"):
-            continue
-        head, source = headers[at][1], (badge.get("inputs") or [None])[0]
-        place = next((i for i, (_chip, other) in enumerate(headers) if other == source and i != at), None)
-        ranges = [_RANGE.fullmatch(text) for text in badge.get("ranges") or ()]
-        if place is None or len(ranges) < 2 or None in ranges or len({(read["percent"], read["clock"]) for read in ranges}) > 1:
-            broken.append(f"{name}: {head!r} has no number beside it, or no ranges")
-            continue
-        label = view.get("label") or ""
-        if label.startswith(f"{head}: ") and label != f"{head}: {', '.join(read.group() for read in ranges)}":
-            broken.append(f"{name}: {label!r} names other ranges than {head!r} holds")
-        clock = ranges[0]["clock"]
-
-        def figure_of(cell, minutes):
-            time = _CLOCK.fullmatch(str(cell or "").strip())
-            if time is None:
-                figure = _number(cell) if clock is None else None
-                return figure if figure is None or not ranges[0]["percent"] else figure.scaleb(2)
-            return _time(time.group()) * (60 if time[3] is None and time[4] is None and (clock is None or not minutes) else 1) / _SECONDS_IN[clock or "h"]
-
-        CHECKED["ranges beside their numbers"] += 1
-        wrong = []     # the first line wrong under each way the column's times may be read
-        for minutes in (True, False) if clock else (True,):
-            wrong.append(next(((line, right) for line, row in enumerate(rows) if (row[at] or None) != (right := _range_of(figure_of(row[place], minutes), ranges))), None))
-        if None not in wrong:     # of the way that reads most of them right
-            line, right = max(wrong, key=lambda held: held[0])
-            broken.append(f"{name}: {head!r} reads {rows[line][at]!r} beside {rows[line][place]!r}, which is in {right!r}")
-    return broken
-
-
 def _cells_of(view, sheet, sources) -> list[str]:
     """What a sheet of an upload's cells breaks of that upload: each column it names one the upload shows, each cell a
     number of a cell of the column it names there (of any of its columns where the sheet shows only the cells). Its lines
@@ -1440,7 +1592,8 @@ def _calculated(view, sheet, read) -> list[str]:
     """What a sheet breaks of the columns it works out: each is headed by its formula over the columns beside it, or over
     those of the sheet it reads where it shows them no more ("Score + Bonus", "[SUM(Score)] / [SUM(Bonus)]", "abs(Score)",
     "cell < 5": 1 where it holds and 0 where not), and holds on each line what the formula gives there. No rule read them
-    until 2026-12-26: a difference of 99 on a line of 7 and 2, totalled as 99, passed."""
+    until 2026-12-26: a difference of 99 on a line of 7 and 2, totalled as 99, passed. A group no column lists stands beside
+    the value it is of ("18-30" beside 24, "2024-Q1" beside 2024-02-11; _date_part)."""
     name, (headers, rows, _lines), provenance = view.get("name"), sheet, view.get("column_provenance") or []
     read_headers, read_rows, read_lines = read
     heads, there, broken = [head for _chip, head in headers], tuple(head for _chip, head in read_headers), []
@@ -1451,7 +1604,16 @@ def _calculated(view, sheet, read) -> list[str]:
         of_line[line].append(row)
     for at, head in enumerate(heads):
         badge = provenance[at] if at < len(provenance) else None
-        if head in there or not isinstance(badge, dict) or badge.get("kind") != "derived" or badge.get("operation") not in ("convert", "select"):
+        if head in there or not isinstance(badge, dict) or badge.get("kind") != "derived" or badge.get("operation") not in ("convert", "select", "group"):
+            continue
+        keyed = _key_part(head, {other: place for place, other in enumerate(heads) if other in there})
+        if keyed is not None:
+            labels = {str(row[at]) for row in rows}
+            groups = [_date_part(keyed[1], row[keyed[0]], labels) for row in rows]
+            CHECKED["not made: a group beside a value it cannot read" if UNKNOWN in groups else "groups beside their values"] += 1
+            wrong = next(((row, group) for row, group in zip(rows, groups) if group is not UNKNOWN and _key(row[at]) != _key(group)), None)
+            if wrong is not None:
+                broken.append(f"{name}: {head!r} reads {wrong[0][at]!r} beside {wrong[0][keyed[0]]!r}, which is in {wrong[1]!r}")
             continue
         rounded = _ROUNDED.fullmatch(head)
         formula, place = (rounded["inner"], Decimal(1).scaleb(-int(rounded["places"] or 0))) if rounded else (head, None)
@@ -1618,7 +1780,10 @@ def _recomputed(view, sheet, sources, decided=False, places=None) -> list[str]:
     elif op == "join" and _own_items(view):
         return _items_beside_lines(view, sheet, sources[0])
     elif op == "join":
-        if lines != read_lines:
+        stack = _stack(view)[1]      # the sheets alike it holds one under another
+        if stack:
+            broken += _stacked(view, sheet, sources)
+        elif lines != read_lines:
             broken.append(f"{name}: {lines} lines from {read_name!r}'s {read_lines}")
         # a table a key reaches twice is two sides, each headed by its key ("Discount (Plan)": engine/tables.py
         # StoreNames._sides_through), and each side's columns are a line of that table by its own key: read as one,
@@ -1627,6 +1792,8 @@ def _recomputed(view, sheet, sources, decided=False, places=None) -> list[str]:
         through = [(provenance[at] or {}).get("through") if at < len(provenance) else None for at in range(len(headers))]
         drawn = [(chip, head.removesuffix(f" ({key})") if key else head) for (chip, head), key in zip(headers, through)]
         for source_name, (source_headers, source_rows, source_lines) in sources:
+            if source_name in stack:
+                continue
             there = {header: at for at, header in reversed(list(enumerate(source_headers)))}
             for key in sorted({key for at, key in enumerate(through) if drawn[at] in there}, key=lambda key: key or ""):
                 pairs = [(at, there[header]) for at, header in enumerate(drawn) if header in there and through[at] == key]
@@ -1719,26 +1886,28 @@ def _recomputed(view, sheet, sources, decided=False, places=None) -> list[str]:
         there = _by_head(read_headers)
         keys, figures = [], []
         for at, (_chip, head) in enumerate(headers):
+            # a figure that alone reads some of its group's lines says which after it ("SUM(Amount) where Status = 'Returned'")
+            stated, (head, own) = head, _own_lines(head) or (head, None)
             match = _AGGREGATE.fullmatch(head)
             counted = _LENGTH.fullmatch(match.group("column")) if match else None
             dated = _DATE_PART.fullmatch(match.group("column")) if match and match.group("distinct") else None
             paired = _two_arguments(head, there)
             if head == "number of lines":
-                figures.append((at, "LINES", None, False, None, None))
+                figures.append((at, "LINES", None, False, None, None, own))
             elif paired is not None:     # a percentile with its level, a correlation with its other column
-                figures.append((at, paired[0], paired[1], False, None, paired[2]))
+                figures.append((at, paired[0], paired[1], False, None, paired[2], own))
             elif match and match.group("column") in there:
-                figures.append((at, match.group("function"), there[match.group("column")], bool(match.group("distinct")), None, None))
+                figures.append((at, match.group("function"), there[match.group("column")], bool(match.group("distinct")), None, None, own))
             elif counted is not None and counted.group("column") in there:     # a total of a text column's lengths
-                figures.append((at, match.group("function"), there[counted.group("column")], bool(match.group("distinct")), counted.group("unit"), None))
-            elif dated is not None and dated.group("column") in there:     # how many different months, or quarters, its days are of
-                figures.append((at, match.group("function"), there[dated.group("column")], True, dated.group("part"), None))
-            elif head in there:
+                figures.append((at, match.group("function"), there[counted.group("column")], bool(match.group("distinct")), counted.group("unit"), None, own))
+            elif dated is not None and dated.group("column") in there:     # how many different months its days are of
+                figures.append((at, match.group("function"), there[dated.group("column")], True, dated.group("part"), None, own))
+            elif own is None and head in there:
                 keys.append((at, there[head], None))
-            elif (part := _DATE_PART.fullmatch(head)) and part.group("column") in there:
-                keys.append((at, there[part.group("column")], part.group("part")))
+            elif own is None and (keyed := _key_part(head, there)) is not None:
+                keys.append((at, *keyed))
             else:
-                UNNAMED.append(f"{name}: {head}")
+                UNNAMED.append(f"{name}: {stated}")
                 figures = keys = None
                 break
         if figures is None:
@@ -1759,8 +1928,10 @@ def _recomputed(view, sheet, sources, decided=False, places=None) -> list[str]:
             shown, held = ({_key(row[at]) for row in lines_of} - {None} for lines_of, at in ((rows, a), (read_rows, b)))
             spelled.append(_as_written(shown, held - shown) if part is None else {})
 
+        labels = {at: {str(row[at]) for row in rows} for at, _b, part in keys if part is not None}
+
         def key_of(row):
-            return tuple(as_shown.get(key := _key(row[b]), key) if part is None else _date_part(part, row[b]) for (_, b, part), as_shown in zip(keys, spelled))
+            return tuple(as_shown.get(key := _key(row[b]), key) if part is None else _date_part(part, row[b], labels[at]) for (at, b, part), as_shown in zip(keys, spelled))
 
         def cells_of(members, b, distinct, unit):
             column = [member[b] for member in members]
@@ -1778,11 +1949,24 @@ def _recomputed(view, sheet, sources, decided=False, places=None) -> list[str]:
             groups.setdefault(key_of(row), []).append(row)
         if not keys:
             groups.setdefault((), [])
-        expected = {key: [Decimal(len(members)) if function == "LINES"
-                          else _figure(function, cells_of(members, b, distinct, unit), [_cell(member[second]) for member in members] if function == "CORREL" else second)
-                          for _at, function, b, distinct, unit, second in figures] for key, members in groups.items()}
+
+        def figure_of(members, function, b, distinct, unit, second, own):
+            """One figure over a group's lines, over those that meet its own conditions where it states some; UNKNOWN where the
+            contract cannot say of one whether it does."""
+            if own is not None:
+                met = [_meets(own, member, read_headers) for member in members]
+                CHECKED["not made: a figure over lines it cannot tell" if None in met else "figures over their own lines"] += 1
+                if None in met:
+                    return UNKNOWN
+                members = [member for member, held in zip(members, met) if held]
+            if function == "LINES":
+                return Decimal(len(members))
+            return _figure(function, cells_of(members, b, distinct, unit), [_cell(member[second]) for member in members] if function == "CORREL" else second)
+
+        expected = {key: [figure_of(members, *figure) for _at, *figure in figures] for key, members in groups.items()}
         if not keys and _says_nothing(view, lines, [*expected.values()]):
             return broken
+        written = [{" ".join(str(row[b]).split()) for row in read_rows} for _a, b, _part in keys]
         actual_keys = Counter(tuple(_key(row[a]) if part is None else _cell(row[a]) for a, _, part in keys) for row in rows)
         if actual_keys != Counter(expected.keys()):
             broken.append(f"{name}: group keys or multiplicities differ from {read_name!r}")
@@ -1793,12 +1977,17 @@ def _recomputed(view, sheet, sources, decided=False, places=None) -> list[str]:
             if key not in expected:
                 broken.append(f"{name}: {[row[a] for a, _, _ in keys]} is no group of {read_name!r}")
                 continue
-            for (at, function, b, _distinct, _unit, _second), figure in zip(figures, expected[key]):
+            # a group stands under a name the sheet writes: "NORTH" of lines that write "north" is nobody's (a day may stand as its ISO day)
+            renamed = [row[a] for (a, _b, part), as_shown, texts in zip(keys, spelled, written) if part is None and isinstance(row[a], str) and not _ISO_DAY.fullmatch(row[a].strip())
+                       and _key(row[a]) not in as_shown.values() and " ".join(row[a].split()) not in texts]
+            if renamed:
+                broken.append(f"{name}: no line of {read_name!r} writes {renamed[0]!r}")
+            for (at, function, b, _distinct, _unit, _second, own), figure in zip(figures, expected[key]):
                 if figure is UNKNOWN:
                     CHECKED["not made: a total of cells it does not read"] += 1
                 if figure is not UNKNOWN and not _shows(row[at], figure):
                     broken.append(f"{name}: {headers[at][1]} reads {row[at]} where {read_name!r} gives {figure}")
-                elif isinstance(figure, str) and _TIMED_DAY.fullmatch(str(row[at]).strip()):     # the first or the last by its time
+                elif own is None and isinstance(figure, str) and _TIMED_DAY.fullmatch(str(row[at]).strip()):     # the first or the last by its time
                     moments = [_moment(cell) for member in groups[key] if isinstance(cell := _told(member[b]), str)]
                     if any(time is None for _day, time in moments):
                         CHECKED["not made: a first or a last time the sheet it reads does not show"] += 1
@@ -1841,34 +2030,31 @@ def _ordered(view, sheet, read, grouped=False, grouped_from=None) -> list[str]:
         below = _by_head(below_headers)
         keys = []     # (its column on the grouped sheet, on the sheet below, the date part it groups that column by)
         for at, (_chip, head) in enumerate(read_headers):
-            part = _DATE_PART.fullmatch(head)
+            keyed = _key_part(head, below)
             if head in below and not _AGGREGATE.fullmatch(head):
                 keys.append((at, below[head], None))
-            elif part and part.group("column") in below:
-                keys.append((at, below[part.group("column")], part.group("part")))
+            elif keyed is not None:
+                keys.append((at, *keyed))
         if below_lines > len(below_rows) or not keys:
             CHECKED["not made: a group's first line past 50 lines"] += 1
             return []
+        labels = {a: {str(row[a]) for row in read_rows} for a, _b, part in keys if part is not None}
         firsts: dict[tuple, int] = {}
         grouped_rows, below_rows = _at_their_times(read_rows, below_rows, [(a, b) for a, b, part in keys if part is None])     # a list of moments stands in the order of each one's first line
         shown = [{_key(row[a]) for row in grouped_rows} - {None} for a, _, _ in keys]
         spelled = [_as_written(there, {_key(row[b]) for row in below_rows if b < len(row)} - there - {None}) if part is None else {} for there, (_, b, part) in zip(shown, keys)]     # "7/9/2021" below, 2021-07-09 on the grouping's sheet
         for at, row in enumerate(below_rows):
             cells = [row[b] if b < len(row) else None for _, b, _ in keys]
-            firsts.setdefault(tuple(as_shown.get(_key(cell), _key(cell)) if part is None else _date_part(part, cell) for cell, (_, _, part), as_shown in zip(cells, keys, spelled)), at)
+            firsts.setdefault(tuple(as_shown.get(_key(cell), _key(cell)) if part is None else _date_part(part, cell, labels[a]) for cell, (a, _, part), as_shown in zip(cells, keys, spelled)), at)
         if any(UNKNOWN in key for key in firsts):     # a month of days it does not read
             CHECKED["not made: a group's first line it cannot tell"] += 1
             return []
         first_line = [firsts.get(tuple(_key(row[a]) if part is None else _cell(row[a]) for a, _, part in keys)) for row in grouped_rows]
 
-    # a column of days whose times the ordering itself shows ranks its lines by them: the first of three of one morning. So
-    # does each moment of a list by the first or the last of its own lines: "MIN(Placed)" beside "Placed" (2026-12-26)
-    timed = {head for at, (_chip, head) in enumerate(headers) if any(at < len(row) and _TIMED_DAY.fullmatch(str(row[at]).strip()) for row in rows)}
-    timed |= {f"{end}({head})" for head in timed for end in ("MIN", "MAX")}
-
     def ranked(term, row):
-        """What a term ranks a line by: a cell, a day of the week by its place in the week, as its ordering reads it, a
-        length by its seconds ("2:00" before "11:41"), a day by the time after it too where the ordering shows one."""
+        """What a term ranks a line by: a cell, a day of the week by its place in the week, as its ordering reads it, a month of any year by its place in the year, a
+        length by its seconds ("2:00" before "11:41"), a day by the time after it too where the record says it orders by
+        moments ("timed"): the first of three trips of one day, and the day itself alone where the trips stand by it."""
         value, part = reads[str(term["by"])](row), _DATE_PART.fullmatch(term["by"])
         if isinstance(value, _Unread):
             return UNKNOWN
@@ -1877,8 +2063,10 @@ def _ordered(view, sheet, read, grouped=False, grouped_from=None) -> list[str]:
         if _CLOCK.fullmatch(value):
             return _time(value)
         moment = _moment(value)
-        if moment is not None and term["by"] in timed:
+        if moment is not None and term.get("timed"):
             return moment if moment[1] is not None else UNKNOWN
+        if part and part.group("part") == "calendar month":
+            return _MONTH_AT.get(value.casefold()[:3], UNKNOWN)
         return _DAYS.index(value) if part and part.group("part") == "day of the week" and value in _DAYS else moment[0] if moment else value
 
     def key(at):
@@ -1924,23 +2112,25 @@ def _ordered(view, sheet, read, grouped=False, grouped_from=None) -> list[str]:
             return broken
         CHECKED["top results recomputed"] += 1
         everyone = {at: key(at) for at in range(len(read_rows))}
-        limit, offset, ties = int(view["limit"]), int(view.get("offset") or 0), int(view.get("ties") or 0)
+        limit, offset, ties, within = int(view["limit"]), int(view.get("offset") or 0), int(view.get("ties") or 0), int(view.get("within") or 0)
         ranking = order[:ties] if ties else order
+        together = lambda at: tuple(everyone[at][:within])     # noqa: E731  # a limit inside groups: each line is ranked among its group's own
 
         def better(at, terms):
-            return sum(1 for other in everyone if other != at and compare(everyone[other][:len(terms)], everyone[at][:len(terms)], terms) < 0)
+            return sum(1 for other in everyone if other != at and together(other) == together(at) and compare(everyone[other][:len(terms)], everyone[at][:len(terms)], terms) < 0)
 
-        if ties and offset:     # places, each of the lines alike in what ranks them
-            places = {at: len({tuple(repr(cell) for cell in everyone[other][:ties]) for other in everyone if compare(everyone[other][:ties], everyone[at][:ties], ranking) < 0}) for at in everyone}
+        if ties and offset:     # places, each of the lines alike in what ranks them, among its group's own
+            places = {at: len({tuple(repr(cell) for cell in everyone[other][:ties]) for other in everyone if together(other) == together(at) and compare(everyone[other][:ties], everyone[at][:ties], ranking) < 0}) for at in everyone}
             expected = [at for at in everyone if offset <= places[at] < offset + limit]
         elif ties:
             expected = [at for at in everyone if better(at, ranking) < limit]
         else:
             expected = None
-            if len(matched) != min(limit, max(0, len(read_rows) - offset)):
-                broken.append(f"{name}: keeps {len(matched)} lines where its order keeps {min(limit, max(0, len(read_rows) - offset))}")
+            kept = sum(min(limit, max(0, held - offset)) for held in Counter(map(together, everyone)).values())
+            if len(matched) != kept:
+                broken.append(f"{name}: keeps {len(matched)} lines where its order keeps {kept}")
             for at in matched:
-                level = sum(1 for other in everyone if other != at and compare(everyone[other], everyone[at], order) <= 0)
+                level = sum(1 for other in everyone if other != at and together(other) == together(at) and compare(everyone[other], everyone[at], order) <= 0)
                 if better(at, order) >= offset + limit or level < offset:
                     broken.append(f"{name}: keeps {read_rows[at]}, which its order does not put among lines {offset + 1} to {offset + limit}")
                     break
@@ -2111,7 +2301,8 @@ _LETTERED = re.compile(rf"(?P<number>{_PRICED}?[^a-z]*\d) ?[^\W\d_]+\.?(?: ?{_MO
 _LEADING = re.compile(r"[-+]?\d[\d,]*(?:\.\d+)?")     # the number a cell begins with: "3,240 (4,200)", "60.76 m"
 _HEADING = re.compile(r"Heading \d+")                 # a column of the headings the lines stand under, a level each
 _LETTER = re.compile(r"(Column )?[A-Z]{1,2}")         # the letter a column with no header is called by
-_STEPPED = re.compile(r"(?P<figure>.+): change from the (?P<before>year|line) before")
+_STEPPED = re.compile(r"(?P<figure>.+): change from the (?P<before>.+) before")
+_STEP_HEADING = re.compile(r"Column heading(?: [1-9]\d*)?")     # a column of the headings over the figures that name steps in time, a level each
 _UNDER = re.compile(r"(?P<name>(?P<over>.+): heading|Column heading|Year)(?: (?P<nth>[1-9]\d*))?")     # a column of the words over each cell of a sheet laid out by its cells, a level each
 
 
@@ -2429,8 +2620,10 @@ def _line_readings(name, held, nth=1) -> list[tuple[tuple[str, ...], str, int]]:
 
 
 def _heads_names(head, cells, held) -> bool:
-    """Whether ``head`` can head the names in ``cells``: a column of the upload, or "Year" over years that stood in none."""
-    return bool(_columns_named(head, held)) or head == "Year" and all(re.fullmatch(r"[12]\d{3}", _spoken(cell)) for cell in cells)
+    """Whether ``head`` can head the names in ``cells``: a column of the upload, "Year" over years that stood in none, or
+    "Column heading" over headings of its columns."""
+    return (bool(_columns_named(head, held)) or head == "Year" and all(re.fullmatch(r"[12]\d{3}", _spoken(cell)) for cell in cells)
+            or _STEP_HEADING.fullmatch(head) is not None and all(_over(cell, held) for cell in cells))
 
 
 def _columns_as_lines(heads, rows, held, whole, by_group) -> list[str]:
@@ -2690,8 +2883,11 @@ def _led_by(cell) -> tuple[Decimal, ...]:
 
 
 def _steps_as_lines(heads, rows, held, below) -> list[str]:
-    """By change: each line names a period of what the upload's figures are of, and shows each figure there, the one of the
-    year or the line before it, their difference and, where the sheet has it, that as a share of the one before."""
+    """By change: each line names a step in time of what the upload's figures are of, and shows each figure there, the one of
+    the step before it, their difference and, where the sheet has it, that as a share of the one before. A step is a year or
+    another period, or what a cell or a heading over the figures calls one ("Q1 2021", matchday 3, "Jan"), the last column's
+    alone, each of what stands before it having a run of its own, or a larger step's and a smaller's together (January of
+    2022 after December of 2021)."""
     steps = [(match["figure"], match["before"], at) for at, head in enumerate(heads) if (match := _STEPPED.fullmatch(head))]
     first = steps[0][2] - 2 if steps else 0
     shares = len(heads) == first + 4 * len(steps)
@@ -2699,6 +2895,9 @@ def _steps_as_lines(heads, rows, held, below) -> list[str]:
         of, f"{of}, the {before} before", f"{of}: change from the {before} before", *([f"{of}: percent change from the {before} before"] if shares else []))]
     if first < 1 or told != heads or not _heads_names(heads[first - 1], [row[first - 1] for row in rows], held):
         return ["its columns are not whose each figure is, its period, and each figure beside the one before it and their change"]
+    before_it = {before for _of, before, _at in steps}
+    if len(before_it) > 1 or not before_it <= {"year", "line", "column", heads[first - 1]}:
+        return [f"its steps are of no one size: {sorted(before_it)}"]
     broken = ["a line has no period"] * any(not _spoken(row[first - 1]) for row in rows)
     for row in rows:
         for of, _before, at in steps:
@@ -2715,30 +2914,50 @@ def _steps_as_lines(heads, rows, held, below) -> list[str]:
                 broken.append(f"{of!r} changes by {row[at]!r}{f' ({row[at + 1]!r})' if shares else ''} from {row[at - 1]!r} to {row[at - 2]!r}")
     if broken:
         return broken
-    whose = _entities(heads[:first - 1], [row[:first - 1] for row in rows], held, below)
-    on = _rows_of_names(heads[first - 1:first], [row[first - 1:first] for row in rows], held, below)
-    names, last, earlier = {str(row[first - 1]) for row in rows}, {}, []     # each line's period before: the year before, or that of its line before
+    best = None
+    for count in range(1, first + 1):     # the step is the last column's alone, or the columns' before it too
+        if count > 1 and (steps[0][1] == "year" or not _heads_names(heads[first - count], [row[first - count] for row in rows], held)):
+            break
+        broken = _steps_of(heads, rows, held, below, steps, first, first - count)
+        best = broken if best is None or len(broken) < len(best) else best
+        if not best:
+            break
+    return best
+
+
+def _steps_of(heads, rows, held, below, steps, first, start) -> list[str]:
+    """What is wrong with a sheet by change whose lines' steps the columns from ``start`` up to ``first`` name, those before
+    them whose they are: each figure, and the one before it, is the upload's at its step, which stands in a column of the
+    upload or over its figures, a larger one in the one and a smaller in the other too."""
+    whose = _entities(heads[:start], [row[:start] for row in rows], held, below)
+    broken, last, earlier = [], {}, []     # each line's step before: the year before, or that of its line before
     for row in rows:
-        period, key = str(row[first - 1]), tuple(map(_spoken, row[:first - 1]))
-        before_it = str(int(period) - 1) if steps[0][1] == "year" and period.isdigit() else last.get(key)
+        step, key = tuple(str(cell) for cell in row[start:first]), tuple(map(_spoken, row[:start]))
+        before_it = (str(int(step[0]) - 1),) if steps[0][1] == "year" and step[0].isdigit() else last.get(key)
         if last.get(key, before_it) != before_it:
-            broken.append(f"{', '.join(str(cell) for cell in row[:first] if _spoken(cell))!r} follows {last[key]}, and {before_it} is left out")
+            broken.append(f"{', '.join(str(cell) for cell in row[:first] if _spoken(cell))!r} follows {last[key][0]}, and {before_it[0]} is left out")
         earlier.append(before_it)
-        last[key] = period
+        last[key] = step
     if broken:
         return broken
-    before = {period: _rows_under(period, names | {period}, held, (), below).union(_rows_named(period, held)) for period in {*earlier} - {None}}
-    columns, best = _period_columns([*names, *before], held), None
+    names = [sorted({str(row[start + at]) for row in rows} | {step[at] for step in earlier if step is not None}) for at in range(first - start)]
+    on = [dict(zip(own, _rows_of_names([heads[start + at]], [[name] for name in own], held, below))) for at, own in enumerate(names)]     # the rows each step's name stands on
+    columns, best = _period_columns(names[-1], held), None
     column = next((place for place in _over(heads[first - 1], held) if place in columns), next(iter(columns), None))
 
-    def step_of(row, here, prior, across, taken, stand):
-        """(what is wrong, its place) of a line whose period stands on the rows ``here`` and whose entity's rows are ``stand``."""
-        wrongs, own = [], None
-        for back, period in enumerate((str(row[first - 1]), prior)):
-            places = stand if across or period is None else stand & (before[period] if back else here)
-            over = _over(period, held) if across and period is not None else dict.fromkeys(range(held["width"]), -1)
+    def step_of(line_at, across, taken, stand):
+        """(what is wrong, its place) of a line whose entity's rows are ``stand``, the steps that stand ``across`` the upload being headings of its figures."""
+        wrongs, own, row, prior = [], None, rows[line_at], earlier[line_at]
+        for back, step in enumerate((tuple(str(cell) for cell in row[start:first]), prior)):
+            places, over = stand, dict.fromkeys(range(held["width"]), -1)
+            for at, name in enumerate(step or ()):
+                if across[at]:
+                    named = _over(name, held)
+                    over = {place: max(top, named[place]) for place, top in over.items() if place in named}
+                else:
+                    places = places & on[at][name]
             line = [(of, row[at - 2 + back], {place: max(top, _over(of, held).get(place, -1)) for place, top in over.items()
-                                              if place in _over(of, held) or across and not _over(of, held)}) for of, _before, at in steps]
+                                              if place in _over(of, held) or any(across) and not _over(of, held)}) for of, _before, at in steps]
             place, wrong = _line_at(", ".join(str(cell) for cell in row[:first] if _spoken(cell)) + (f", the {steps[0][1]} before" if back else ""), sorted(places), line, held,
                                     () if back else taken)
             if wrong:
@@ -2747,10 +2966,10 @@ def _steps_as_lines(heads, rows, held, below) -> list[str]:
                 own = place
         return wrongs, own
 
-    for across in (False, True):     # the periods stand in a column or over the lines, else over the figures' own columns
+    for across in product((False, True), repeat=first - start):     # each step stands in a column or over the lines, else over the figures' own columns
         broken, taken = [], set()
-        for at, (row, here, prior) in enumerate(zip(rows, on, earlier)):
-            wrongs, place = _first_right(whose(at, None if across else column), partial(step_of, row, here, prior, across, taken))
+        for at in range(len(rows)):
+            wrongs, place = _first_right(whose(at, None if across[-1] else column), partial(step_of, at, across, taken))
             broken += wrongs
             taken.add(place)
         best = broken if best is None or len(broken) < len(best) else best
@@ -2973,7 +3192,7 @@ def _rearranged(view, sheet, table) -> list[str]:
         return [f"{name}: shows no figure of {table['name']!r} beside what it is of"]
     tallied = False
     for (chip, head), badge in zip(headers, view.get("column_provenance") or [{}] * len(headers)):
-        computed = way == BY_CHANGE and re.search(r": (percent )?change from the (year|line) before$", head)
+        computed = way == BY_CHANGE and re.search(r": (percent )?change from the .+ before$", head)
         if way == BY_ITEM and head == f"{listed}: number in brackets" and badge.get("kind") == "derived" and badge.get("operation") == "tally":
             tallied = True
         elif not (badge.get("kind") == "derived" and badge.get("operation") == "change" if computed else badge.get("kind") == "input" and chip == table["name"]):
@@ -3214,6 +3433,9 @@ def sheet_contract(response, tables, truth=None, *, evidence=None, headless=0) -
     elif owed is None and not response.get("decomposition"):
         broken.append("the run's record declares no sheets its reading owes")
     logical = [str(view.get("logical_name") or "") for view in views]
+    for sheets in (owed or {}).get("stacked") or ():
+        if not any(view.get("op") == "join" and _stack(view)[1] == list(sheets) for view in views):
+            broken.append(f"the reading reads {sheets} together; no combined sheet reads each")
     for stage in (owed or {}).get("stages") or ():
         if not any(name == stage or name.endswith("_" + stage) for name in logical):
             broken.append(f"the reading owes a {stage} sheet; none is shown")
@@ -3255,23 +3477,33 @@ def sheet_contract(response, tables, truth=None, *, evidence=None, headless=0) -
     uploads = {table["name"]: list(table["columns"]) for table in tables}
     seen = {column for columns in uploads.values() for column in columns}
     rowed: dict[str, tuple[str, float]] = {}     # {a sheet of the upload's lines, each branch's own: (its step, its rank)}
-    drawn = {table["name"]: _upload(table, headless) for table in tables}
+    headed = any(head == HEADING for view in views for _chip, head in _sheet(view)[0])
+    drawn = {table["name"]: _under_headings(table) if headed else _upload(table, headless) for table in tables}
+    for name, (headers, _rows, _lines) in drawn.items():
+        if headers[0][1] == HEADING:     # its heading rows: a sheet that shows a heading of an upload with none is refused
+            uploads[name] = [HEADING, *uploads[name]]
+            seen.add(HEADING)
     written = {header: read for headers, rows, _lines in drawn.values() for header, read in _columns_read(headers, rows).items()}
     told = {name: _as_read(sheet, written) for name, sheet in drawn.items()}     # each sheet with its cells the numbers and the days they write
     # every text the uploads say, their titles and notes with their cells
     said = " ".join(" ".join(str(cell).split()) for table in tables for row in [*((table.get("grid") or {}).get("rows") or []), table["columns"], *table["rows"]]
                     for cell in row if cell is not None).casefold()
     views_by: dict[str, dict] = {}
-    places = {table["name"]: _places(*_said_by(table), headless) for table in tables}     # where each line of a sheet stands on its table
+    places = {table["name"]: _places(*_said_by(table), 2 if headed else headless) for table in tables}     # where each line of a sheet stands on its table
     whole = {table["name"]: table for table in tables}
     # {sheet: {upload: its columns there, (chip, header)}}: of an upload its own, and of a sheet over one laid out anew the
     # rearranged sheet's, where a line of the upload is a column
-    as_uploaded = {table["name"]: [(table["name"], column) for column in table["columns"]] for table in tables}
+    as_uploaded = {upload: [(upload, column) for column in columns] for upload, columns in uploads.items()}
     stands = {upload: {upload: columns} for upload, columns in as_uploaded.items()}
     for view in views:
         op, name = view.get("op"), view.get("name")
         sheet = _sheet(view)
         read = list(view.get("inputs") or [])
+        for chip in {str(badge.get("table")) for badge in view.get("column_provenance") or () if isinstance(badge, dict) and badge.get("kind") == "input"} - set(as_uploaded):
+            # several sheets alike go by one name on the sheet that combines them and on each after it: together they hold every column of each
+            stack = _stack(view)[1]
+            as_uploaded[chip] = [(chip, column) for own_chip, column in sheet[0] if own_chip == chip
+                                 and any(_masked(column) in map(_masked, uploads.get(one, ())) for one in stack)] if op == "join" else []
         stands[name] = {}
         for upload, columns in (item for one in read for item in stands.get(one, {}).items()):
             stands[name][upload] = list(dict.fromkeys([*stands[name].get(upload, ()), *columns]))
@@ -3290,7 +3522,7 @@ def sheet_contract(response, tables, truth=None, *, evidence=None, headless=0) -
             broken.append(f"{name}: incomplete calculation headers")
         if len(sheet[1]) != min(sheet[2], RECORD_LINES):
             broken.append(f"{name}: shows {len(sheet[1])} lines where it holds {sheet[2]}")
-        if op == "arrange":
+        if op == "arrange" or _stack(view)[1]:
             written.update(_columns_read(*sheet[:2]))
         told[name] = _as_read(sheet, written)
         alone = _melted(view) or _own_cells(view) or _own_items(view)     # a sheet of single cells: as the upload writes each
@@ -3300,14 +3532,14 @@ def sheet_contract(response, tables, truth=None, *, evidence=None, headless=0) -
             places[name] = _places(sheet[1], beside=[at for at, (_chip, head) in enumerate(sheet[0]) if re.fullmatch(r"Heading \d+", head)]) if op == "arrange" else places[read[0]]
         broken += _looked_up(view, sheet, held, truth)
         if op == "convert":
-            broken += _read_out(view, sheet, said) + _in_ranges(view, told[name])
+            broken += _read_out(view, sheet, said)
         if op in ("sort", "topn") and (view.get("inputs") or [None])[0] in drawn:
             ordered = view["inputs"][0]
             grouping = views_by.get(ordered)
-            while grouping is not None and grouping.get("op") == "convert":     # a figure worked out of each group's own stands on a sheet between: its lines are the groups still
-                grouping = views_by.get((grouping.get("inputs") or [None])[0])
-            grouped = grouping is not None and grouping.get("op") == "group_agg"
-            broken += _ordered(view, told[name], (ordered, told[ordered]), grouped, told.get((grouping.get("inputs") or [None])[0]) if grouped else None)
+            while grouping is not None and grouping.get("op") in ("convert", "filter", "cross") and (grouping.get("inputs") or [None])[0] in views_by:
+                grouping = views_by[grouping["inputs"][0]]      # a figure worked out for each group, the groups that hold one kept
+            below = (grouping.get("inputs") or [None])[0] if grouping is not None and grouping.get("op") == "group_agg" else None
+            broken += _ordered(view, told[name], (ordered, told[ordered]), grouping is not None and grouping.get("op") == "group_agg", told.get(below))
         drawn[name] = sheet
         views_by[name] = view
         columns, provenance = view.get("columns") or [], view.get("column_provenance") or []
@@ -3367,7 +3599,7 @@ def sheet_contract(response, tables, truth=None, *, evidence=None, headless=0) -
                      for (chip, head), badge in zip(headers, badges)}
             for upload, upload_columns in columns_of.items():
                 if any(chip == upload for chip, _head in headers):
-                    missing = [header[1] for header in upload_columns if header not in shown]
+                    missing = [header[1] for header in upload_columns if header not in shown and header[1] != HEADING]
                     if missing:
                         broken.append(f"{name}: the upload {upload!r}'s columns {missing} are not on the sheet")
         label = view.get("label") or ""

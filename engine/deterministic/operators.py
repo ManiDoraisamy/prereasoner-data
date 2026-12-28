@@ -11,7 +11,7 @@ import re
 from typing import Generic, TypeVar
 
 from engine.numeric import decimal_correlation, decimal_deviation, decimal_divide, decimal_median, decimal_percentile, decimal_round, wire_document
-from engine.sql_ast import DAYS_PER_UNIT, day_number, like_parts
+from engine.sql_ast import DAYS_PER_UNIT, SECONDS_PER_DAY, SECONDS_PER_UNIT, day_number, like_parts
 
 T = TypeVar("T")
 U = TypeVar("U")
@@ -142,11 +142,12 @@ class View(Generic[T]):
                 origins.append(origin)
         return View(name, tuple(materialized), self.row_limit, tuple(origins))
 
-    def sort(self, name, keys, descending, limit=None, ties_on=0, offset=0):
+    def sort(self, name, keys, descending, limit=None, ties_on=0, offset=0, within=0):
         """ORDER BY with explicit NULLS LAST; emitters supply deterministic tie keys. With ``ties_on``,
         a row equal to the last kept row on the first ``ties_on`` keys is kept too (FETCH FIRST n ROWS
         WITH TIES). ``offset`` rows are skipped before the limit's (LIMIT n OFFSET k); with ``ties_on`` the places
-        are skipped and kept, rows equal on those keys sharing one."""
+        are skipped and kept, rows equal on those keys sharing one. With ``within``, all three hold inside each group of
+        rows equal on the first ``within`` keys, as a window function partitioned by them ranks each group's rows apart."""
 
         def compare(left, right, terms=None):
             pairs = zip(keys(left), keys(right), descending, strict=True)
@@ -163,15 +164,21 @@ class View(Generic[T]):
 
         indices = sorted(range(len(self.rows)), key=cmp_to_key(lambda i, j: compare(self.rows[i], self.rows[j])))
         ordered = [self.rows[i] for i in indices]
-        if offset and ties_on:
-            starts = [at for at in range(len(ordered)) if at == 0 or compare(ordered[at], ordered[at - 1], ties_on) != 0] + [len(ordered)]
-            first, last = (starts[min(place, len(starts) - 1)] for place in (offset, offset + limit))
-            return View(name, tuple(ordered[first:last]), self.row_limit, tuple(self.source_rows[i] for i in indices[first:last]))
-        end = limit if limit is None else offset + limit
-        if limit is not None and ties_on and limit > 0:
-            while end < len(ordered) and compare(ordered[end], ordered[limit - 1], ties_on) == 0:
-                end += 1
-        return View(name, tuple(ordered[offset:end]), self.row_limit, tuple(self.source_rows[i] for i in indices[offset:end]))
+        kept, start = [], 0
+        for stop in range(1, len(ordered) + 1):
+            if stop < len(ordered) and compare(ordered[stop], ordered[start], within) == 0:
+                continue                        # the same group; without ``within`` every row is
+            if offset and ties_on:
+                starts = [at for at in range(start, stop) if at == start or compare(ordered[at], ordered[at - 1], ties_on) != 0] + [stop]
+                first, end = (starts[min(place, len(starts) - 1)] for place in (offset, offset + limit))
+            else:
+                first, end = start + offset, stop if limit is None else min(start + offset + limit, stop)
+                if limit and ties_on:
+                    while end < stop and compare(ordered[end], ordered[start + limit - 1], ties_on) == 0:
+                        end += 1
+            kept.extend(range(first, end))
+            start = stop
+        return View(name, tuple(ordered[at] for at in kept), self.row_limit, tuple(self.source_rows[indices[at]] for at in kept))
 
     def cross(
         self,
@@ -419,6 +426,12 @@ def DIVIDE(left, right):
     return decimal_divide(Decimal(str(left)), Decimal(str(right)))
 
 
+def AVERAGE(*cells):
+    """The average of a row's cells, the blank ones left out; None where all are."""
+    filled = [Decimal(str(cell)) for cell in cells if cell is not None]
+    return decimal_divide(sum(filled, Decimal(0)), Decimal(len(filled))) if filled else None
+
+
 def _comparable(left, right):
     def date_text(value):
         return str(value) if isinstance(value, datetime) else value.isoformat()
@@ -527,17 +540,27 @@ def YEAR_MONTH(value):
     return text[:7]
 
 
-def SPAN(start, end, until, unit):
+def SPAN(start, end, until, unit, timed=False):
     """How long a row lasted in ``unit``s, as the SQL program computes it (engine.sql_ast.date_span_sql): the
     days from ``start``'s date to ``end``'s, or to ``until`` when ``end`` is empty or missing, over the unit's
-    length in days; None when the start is empty or missing, or the end is and no ``until`` stands in for it."""
+    length in days; None when the start is empty or missing, or the end is and no ``until`` stands in for it.
+    ``timed``: the seconds from one moment to the other, over the unit's length in seconds."""
     first = _day(start)
     if first is None:
         return None
     last = _day(end)
     if last is None and until is None:
         return None
-    return ((day_number(until) if last is None else last) - first) / DAYS_PER_UNIT[unit]
+    days = (day_number(until) if last is None else last) - first
+    if timed:
+        return (days * SECONDS_PER_DAY + _time_of_day(end) - _time_of_day(start)) / SECONDS_PER_UNIT[unit]
+    return days / DAYS_PER_UNIT[unit] if unit in DAYS_PER_UNIT else days * (SECONDS_PER_DAY / SECONDS_PER_UNIT[unit])
+
+
+def _time_of_day(moment):
+    """The seconds after midnight of a moment's ISO text ("2023-01-05 17:23:45": 62625), a day alone its start."""
+    text = str(moment)
+    return int(text[11:13] or 0) * 3600 + int(text[14:16] or 0) * 60 + int(text[17:19] or 0)
 
 
 def _day(value):

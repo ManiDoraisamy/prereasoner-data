@@ -4,17 +4,19 @@ from __future__ import annotations
 import datetime as dt
 import math
 import re
-from collections.abc import Collection, Mapping
+from collections import Counter
+from collections.abc import Collection, Iterable, Mapping
 from copy import copy
 from functools import lru_cache
 
 from engine.sheet.formulas import FormulaShape, classify, column_number, mark_runs
-from engine.sheet.lists import DECIMALS, NUMBERS
+from engine.sheet.lists import NUMBERS, numbers_apart
 from engine.sheet.model import Cell
 from engine.sheet.names import F_DATE, F_DURATION, F_GENERAL, F_PERCENT, F_TIME, P_DAY, V_BOOL, V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT
 from engine.sheet.payload import TabPayload
-from engine.sheet.values import (DAY_SECONDS, DAYS_ZERO, aside_number, comma_number, decimals_after_comma, digits_kept, dotted_columns, format_kind, is_error, is_marker, parse_number, parse_period, period_of_serial,
-                                 seconds_after_day, time_written, typed_period, without_day_zero)
+from engine.sheet.values import (BY_COMMA, BY_POINT, COMMA, COMMA_PAIR, COMMA_THREE, COMMA_ZERO, DAY_SECONDS, DAYS_ZERO, LED_POINT, POINT, POINT_THREE, POINTED, SEVERAL_BY_COMMA,
+                                 SEVERAL_BY_POINT, SEVERAL_SPACED, SPACED, aside_number, digits_kept, format_kind, is_error, is_marker, number_alone, parse_number, parse_period, period_of_serial,
+                                 seconds_after_day, time_written, typed_period, unit_way, with_unit, without_day_zero, written_digits)
 
 
 _RULE = re.compile(r"^(?:[-=_~]\s*){2,}$|^(?:[*.]\s*){3,}$")
@@ -94,27 +96,46 @@ def _without_leader(text: str) -> str:
     return text if at is None else text[:at]
 
 
+_DIGIT = re.compile(r"\d")
+_PLAIN = re.compile(r"-?\d+(?:\.\d+)?")
+
+
 @lru_cache(maxsize=131072)
 def _read_text(text: str, typed: str | None = None) -> tuple:
-    """(kind, value, period, format kind) of a text cell. typed: the day or month (ISO text) the workbook's loading read
-    this text as (engine/program/dates.py), parsed in the text's place; the cell keeps its own text."""
+    """(kind, value, period, format kind, way) of a text cell, as far as the cell alone says it. typed: the day or month
+    (ISO text) the workbook's loading read this text as (engine/program/dates.py), parsed in the text's place; the cell
+    keeps its own text. way: what the number in it says of how its column's are written (engine/sheet/values.py), None for
+    most texts."""
     stripped = clean(text)
     if is_error(stripped):
-        return (V_ERROR, stripped, None, F_GENERAL)
+        return (V_ERROR, stripped, None, F_GENERAL, None)
     if is_marker(stripped):
-        return (V_MARKER, stripped, None, F_GENERAL)
-    reading = parse_number(stripped) or aside_number(stripped)     # "41(11)", "38 (100)": a number and its bracketed aside
-    if reading is not None:
-        return (V_NUMBER, reading.value, None, F_PERCENT if reading.percent else F_GENERAL)
+        return (V_MARKER, stripped, None, F_GENERAL, None)
+    way = None
+    if _DIGIT.search(stripped):
+        reading, way = number_alone(stripped)
+        reading = reading or aside_number(stripped)     # "41(11)", "38 (100)": a number and its bracketed aside
+        way = way or unit_way(stripped)
+        if reading is not None:
+            return (V_NUMBER, reading.value, None, F_PERCENT if reading.percent else F_GENERAL, way)
     period = parse_period(stripped) if typed is None else typed_period(typed)
     if period is not None:
-        return ((V_DATE, period.start or stripped, period, F_DATE) if period.kind == P_DAY else (V_PERIOD, stripped, period, F_GENERAL))
-    return (V_TEXT, stripped, None, F_GENERAL)
+        return (V_DATE, period.start or stripped, period, F_DATE, None) if period.kind == P_DAY else (V_PERIOD, stripped, period, F_GENERAL, None)
+    return (V_TEXT, stripped, None, F_GENERAL, way)
 
 
-def read_cell(row: int, col: int, raw: object, number_format: str | None, date1904: bool, typed: Mapping[str, str] | None = None) -> Cell | None:
+@lru_cache(maxsize=131072)
+def _number_by(text: str, mark: str) -> tuple[float, str] | None:
+    """(value, format kind) of a cell's text as the number it writes by one mark, or None."""
+    reading = parse_number(text, mark) or aside_number(text, mark)
+    return None if reading is None else (reading.value, F_PERCENT if reading.percent else F_GENERAL)
+
+
+def read_cell(row: int, col: int, raw: object, number_format: str | None, date1904: bool, typed: Mapping[str, str] | None = None,
+              ways: dict[int, dict[str, list[Cell]]] | None = None) -> Cell | None:
     """The typed cell, or None when the cell is blank. typed: text cells read as days or months when the workbook was
-    loaded, by their text (engine/program/dates.py)."""
+    loaded, by their text (engine/program/dates.py). ways: grid column -> what a cell says of how its column's numbers are
+    written -> the cells that say it, this one added where it says anything."""
     if raw is None or raw == "":
         return None
     if isinstance(raw, bool):
@@ -134,8 +155,12 @@ def read_cell(row: int, col: int, raw: object, number_format: str | None, date19
     text = str(raw)
     if not text.strip():
         return None
-    kind, value, period, fmt = _read_text(text, typed.get(clean(text)) if typed else None)
-    return Cell(row, col, raw, kind, value, period, fmt)
+    kind, value, period, fmt, way = _read_text(text, typed.get(clean(text)) if typed else None)
+    # "1.234" comes as text, since its column may write 1,234 so (engine/tables.py sheet_cell); until it does, it is a number like any other
+    cell = Cell(row, col, value if way == POINT_THREE and _PLAIN.fullmatch(text.strip()) else raw, kind, value, period, fmt)
+    if way is not None and ways is not None:
+        ways.setdefault(col, {}).setdefault(way, []).append(cell)
+    return cell
 
 
 def reads_typed(tab: TabPayload, typed: Mapping[str, str]) -> bool:
@@ -150,8 +175,28 @@ def reads_typed(tab: TabPayload, typed: Mapping[str, str]) -> bool:
     return False
 
 
+# What a column's text cells say of how its numbers are written (engine/sheet/values.py): the writings that show each mark,
+# the writings a mark reads otherwise than the cell alone does, and, for each writing that is one number or several, the
+# writing that is always several: where a column holds one of those, the other is several too.
+_SHOW = {POINT: (BY_POINT,), COMMA: (BY_COMMA, COMMA_ZERO, POINTED)}
+_READ_OTHERWISE = {POINT: (SPACED,), COMMA: (POINT_THREE, COMMA_THREE, COMMA_ZERO, COMMA_PAIR, SPACED, POINTED)}
+_LISTED = {COMMA_ZERO: SEVERAL_BY_COMMA, COMMA_PAIR: SEVERAL_BY_COMMA, SPACED: SEVERAL_SPACED, POINTED: SEVERAL_BY_POINT, LED_POINT: SEVERAL_BY_POINT}
+MARK_OPEN = (POINT_THREE, COMMA_PAIR, COMMA_THREE)     # what the workbook's other columns settle by their mark (read_alike)
+_ASKED_TEXTS, _ASKED_BESIDE = 5, 3     # the cells a column left open is asked by: so many written the way that leaves it open, and of its other numbers
+_SHOWN_LEAST = 20     # a column shows a mark where at least 1 in 20 of the cells the other one reads as thousands do: fewer are slips
+_CODE_DIGITS = 6      # digits set apart by threes that are a code hold this many or more ("612 345 678")
+
+
 class Grid:
-    """A tab's filled cells by row, 1-based, each row's cells in column order."""
+    """A tab's filled cells by row, 1-based, each row's cells in column order.
+
+    marks: grid column -> the mark that stands before its numbers' decimals (engine/sheet/values.py POINT or COMMA), where
+    its cells show it, the workbook's other columns do (read_alike) or the caller says it. several: grid column -> what the
+    caller says its whole numbers with a mark between them are, where that is no one number (lists.NUMBERS): each of its
+    cells is the text the sheet writes. told: both, as another grid of these cells is told them. open: grid column -> (how its
+    cells are written, some of its numbers as the sheet writes them, one written so first), where nothing says yet which
+    number they write, or whether they write one."""
+
 
     def _drop_leaders(self, typed: Mapping[str, str] | None) -> None:
         """A column of labels a printed table fills with leader dots is read without them: the dots are the page's, as
@@ -168,7 +213,7 @@ class Grid:
             if len(led) < _LEADERS_FEWEST or len(led) * 2 < len(cells):
                 continue
             for cell in led:
-                read = read_cell(cell.row, cell.col, _without_leader(cell.raw.rstrip()), None, self.tab.date1904, typed)
+                read = read_cell(cell.row, cell.col, _without_leader(cell.raw.rstrip()), None, self.tab.date1904, typed, self._ways)
                 if read is not None:
                     cell.raw, cell.kind, cell.value, cell.period, cell.format_kind = read.raw, read.kind, read.value, read.period, read.format_kind
 
@@ -287,11 +332,113 @@ class Grid:
                 out.update(dict.fromkeys(lines, out.get(head, 0)))
         return out
 
-    def __init__(self, tab: TabPayload, typed: Mapping[str, str] | None = None, kept: Collection[tuple[int, int]] = (), summed: Mapping[tuple[int, int], tuple[int, int]] | None = None,
-                 lists: Mapping[int, str] | None = None):
+    def _text(self, cell: Cell) -> str:
+        """A cell as its sheet writes it: a plain number written as text is held as the number it is (read_cell), one of a
+        line whose label goes on in the next stands with it there (_join_labels)."""
+        row = next((line for held, line in self.moved if held is cell), cell.row)
+        raw = cell.raw if isinstance(cell.raw, str) else self.tab.rows[row - 1][cell.col - 1]
+        return clean(raw) if isinstance(raw, str) else str(int(raw) if float(raw).is_integer() else raw)
+
+    def _written(self, c: int, way: str) -> list[Cell]:
+        """A column's cells written in one way, none where the column writes several numbers in a cell so (_LISTED)."""
+        ways = self._ways[c]
+        return ways.get(way, []) if _LISTED.get(way) not in ways else []
+
+    def _like_codes(self, c: int, way: str) -> bool:
+        """Whether a column's digits set apart by threes ("612 345 678", "12.345.678") may be codes: at least 4 in 5 of its
+        numbers hold one count of digits, _CODE_DIGITS or more, and fewer than half end in 0, as telephone numbers do.
+        Amounts differ in size, or carry a sign."""
+        texts = [self._text(cell) for cell in (*self._written(c, way), *(self._written(c, POINT_THREE) if way == POINTED else ()), *self._written(c, COMMA_PAIR))]
+        if any(text[0] in "-(\u2212\u2013" for text in texts):
+            return False
+        held = ["".join(character for character in text if character.isdigit()) for text in texts]
+        held += [f"{abs(raw):.0f}" for row in self.tab.rows if len(row) >= c and isinstance(raw := row[c - 1], (int, float)) and not isinstance(raw, bool)]
+        sizes = Counter(map(len, held))
+        size, most = max(sizes.items(), key=lambda item: (item[1], item[0]))
+        return size >= _CODE_DIGITS and most * 5 >= len(held) * 4 and sum(digits.endswith("0") for digits in held) * 2 < len(held)
+
+    def _shown(self, c: int) -> str | None:
+        """The mark a column's own cells show before their decimals, or None: the one more of them show, where at least 1
+        in _SHOWN_LEAST of the cells the other mark reads as thousands do. A cell the sheet gives as a number with a
+        fraction was written with a point. A text whose digits points set apart by threes shows the comma, a code aside; so
+        does "980,50" beside "1.250", "1.234.567" or "1 234", one number each: no list of pairs holds those."""
+        held = {way: len(self._written(c, way)) for way in self._ways[c]}
+        apart = [way for way in (POINTED, SPACED) if held.get(way) and not self._like_codes(c, way)]
+        commas = held.get(BY_COMMA, 0) + held.get(COMMA_ZERO, 0) + (held[POINTED] if POINTED in apart else 0)
+        if apart or held.get(POINT_THREE):
+            commas += held.get(COMMA_PAIR, 0)
+        points = held.get(BY_POINT, 0)
+        if commas or held.get(POINT_THREE) or held.get(COMMA_PAIR):
+            points += sum(1 for r, line in self.rows.items() if (cell := line.get(c)) is not None and cell.kind == V_NUMBER and _fraction(self.tab.rows[r - 1][c - 1]))
+        if commas > points and commas * _SHOWN_LEAST >= held.get(COMMA_THREE, 0):
+            return COMMA
+        return POINT if points > commas and points * _SHOWN_LEAST >= held.get(POINT_THREE, 0) else None
+
+    def read_column(self, c: int, mark: str) -> None:
+        """A column's text cells read as the numbers they write by one mark. A cell that writes none by it stays as it is, as
+        "12,5 kg" does: its number is read with its column's unit (compiler._type_column). Of one whose whole numbers with a
+        mark between them are several, or one thing they tell together (lists.NUMBERS), every cell is a text."""
+        self.open.pop(c, None)
+        if mark.startswith(NUMBERS):
+            self.several[c] = mark
+            for cell in (cell for line in self.rows.values() if (cell := line.get(c)) is not None and cell.kind == V_NUMBER):
+                text = self._text(cell)
+                cell.raw, cell.kind, cell.value, cell.period, cell.format_kind = text, V_TEXT, text, None, F_GENERAL
+            return
+        self.marks[c] = mark
+        for way in _READ_OTHERWISE[mark]:
+            for cell in self._written(c, way):
+                read = _number_by(text := self._text(cell), mark)
+                if read is not None:
+                    cell.raw, cell.kind, cell.value, cell.period, cell.format_kind = text, V_NUMBER, read[0], None, read[1]
+
+    def _leave_open(self, c: int) -> None:
+        """What no cell of a column settles: which number "1.234" or "12,5" writes, whether "612 345 678" is one, whether
+        "Rs. 12.50" is an amount. Asked of a column mostly of numbers alone. Digits set apart by threes that do not look
+        like codes are numbers by either mark, and a "1,1024" among many written "16,416" is a slip (_SHOWN_LEAST)."""
+        apart = self._written(c, SPACED)
+        if apart and not self._like_codes(c, SPACED):
+            self.read_column(c, POINT)
+            del self.marks[c]
+            apart = []
+        left = [(way, cells) for way in (POINT_THREE, COMMA_PAIR, SPACED, POINTED, LED_POINT, COMMA_THREE) if (cells := apart if way == SPACED else self._written(c, way))
+                and (way != COMMA_PAIR or len(cells) * _SHOWN_LEAST >= len(self._written(c, COMMA_THREE)))]
+        if left and self.holds_numbers(c, {id(cell) for _, cells in left for cell in cells}):
+            way, cells = left[0]
+            written = {id(cell) for cell in cells}
+            others = (cell for line in self.rows.values() if (cell := line.get(c)) is not None and id(cell) not in written and _writes_a_number(cell))
+            self.open[c] = (way, (*_first(map(self._text, cells), _ASKED_TEXTS), *_first(map(self._text, others), _ASKED_BESIDE)))
+
+    def holds_numbers(self, c: int, may_be: Iterable[int] = ()) -> bool:
+        """Whether at least half of a column's filled cells are numbers, write one with its unit, or may be one (their ids)."""
+        cells = [cell for line in self.rows.values() if (cell := line.get(c)) is not None and cell.kind not in (V_ERROR, V_MARKER)]
+        return sum(id(cell) in may_be or _writes_a_number(cell) for cell in cells) * 2 >= len(cells)
+
+    @property
+    def told(self) -> dict[int, str]:
+        return {**self.marks, **self.several}
+
+    def marks_shown(self) -> set[str]:
+        """The marks the tab's columns of numbers show in their texts. One whose cells leave open whether they hold one number
+        or several (lists.numbers_apart) shows none: "103,104,105" may be three rooms."""
+        return {mark for c, mark in self.marks.items() if any(self._written(c, way) for way in _SHOW[mark]) and self.holds_numbers(c)
+                and numbers_apart(self._text(cell) for line in self.rows.values() if (cell := line.get(c)) is not None and cell.kind in (V_NUMBER, V_TEXT)) is None}
+
+    def amounts(self, c: int) -> bool:
+        """Whether nothing leaves open that a column's numbers are amounts: what is open of it, if anything, is their mark
+        alone, never whether they are numbers at all."""
+        return c not in self.open or self.open[c][0] in MARK_OPEN
+
+    def __init__(self, tab: TabPayload, typed: Mapping[str, str] | None = None, kept: Collection[tuple[int, int]] = (), marks: Mapping[int, str] | None = None,
+                 summed: Mapping[tuple[int, int], tuple[int, int]] | None = None):
         self.tab = tab
         self.typed: Mapping[str, str] = typed or {}     # what the workbook's loading read text cells as (engine/program/dates.py)
         self.rows: dict[int, dict[int, Cell]] = {}
+        self.moved: list[tuple[Cell, int]] = []
+        self.marks: dict[int, str] = {}
+        self.several: dict[int, str] = {}
+        self.open: dict[int, tuple[str, tuple[str, ...]]] = {}
+        self._ways: dict[int, dict[str, list[Cell]]] = {}     # what each column's text cells say of its numbers (read_cell)
         formats, exceptions = tab.formats, tab.format_exceptions
         date1904 = tab.date1904
         shapes: dict[tuple[int, int], FormulaShape] = {}
@@ -304,7 +451,7 @@ class Grid:
                 if raw is None or raw == "":
                     continue
                 fmt = exceptions.get((r, c), formats.get(c)) if isinstance(raw, (int, float)) else None
-                cell = read_cell(r, c, raw, fmt, date1904, typed)
+                cell = read_cell(r, c, raw, fmt, date1904, typed, self._ways)
                 if cell is None:
                     continue
                 if (r, c) in tab.error_cells:
@@ -316,9 +463,15 @@ class Grid:
                 if line is None:
                     line = self.rows[r] = {}
                 line[c] = cell
-        self.commas = self._read_commas({c: mark.removeprefix(NUMBERS) for c, mark in (lists or {}).items() if mark.startswith(NUMBERS)})     # the columns that write their decimals after a comma, or their thousands parted by dots
         self._read_times()
         self._drop_leaders(typed)
+        said = marks or {}
+        for c in dict.fromkeys((*self._ways, *(c for c, mark in said.items() if mark.startswith(NUMBERS)))):     # before anything asks which cells are figures
+            mark = said.get(c) or self._shown(c)
+            if mark is None:
+                self._leave_open(c)
+            else:
+                self.read_column(c, mark)
         self.begins, self.moved = self._join_labels()
         self.indents: dict[int, int] = self._read_leading_dots(typed)     # row -> how far its first filled cell is indented, in characters
         # A line of rule characters is a spacer, decided before anything reads the lines: it names nothing, holds nothing, and its neighbours see a gap.
@@ -342,30 +495,6 @@ class Grid:
                         self.spans[(r, c)] = (r1, c1)
             if c2 > c1 and (r1 not in self.wide_merge or c2 - c1 > self.wide_merge[r1][1] - self.wide_merge[r1][0]):
                 self.wide_merge[r1] = (c1, c2)
-
-    def _read_commas(self, said: Mapping[int, str]) -> frozenset[int]:
-        """Reads the cells of each column that writes its decimals after a comma ("4,02", "12,41", "1.234,56", "1 234,50 €":
-        values.decimals_after_comma) or its thousands parted by dots ("1.200": values.dotted_columns) as those numbers
-        (comma_number), each still showing what the sheet wrote, and gives those
-        columns: beside a unit ("2,10 kg", "1,5 Mio."), the figure is read with it (compiler._type_column). Before 2026-12-25
-        a country's hundred fertility rates written "4,02" were two figures each, 4 and 2; and read of a table's lines alone,
-        after their roles, a price list's closing "24,50" was one more price and no total (2026-12-26). ``said``: {column:
-        what the workbook's loading read its whole numbers with a comma between them to be} (lists.NUMBERS): one number with
-        its decimals (DECIMALS), or several or one thing, whose cells then stay the texts the sheet wrote."""
-        columns: dict[int, list[Cell]] = {}
-        for line in self.rows.values():
-            for c, cell in line.items():
-                if cell.kind == V_NUMBER or cell.kind == V_TEXT and isinstance(cell.raw, str):
-                    columns.setdefault(c, []).append(cell)
-        for cell in (cell for c, mark in said.items() if mark != DECIMALS for cell in columns.pop(c, ()) if cell.kind == V_NUMBER):
-            cell.kind, cell.value, cell.format_kind = V_TEXT, clean(cell.raw if isinstance(cell.raw, str) else f"{cell.raw:.15g}"), F_GENERAL
-        texts = {c: [cell.raw if isinstance(cell.raw, str) else f"{cell.raw:.15g}" for cell in cells] for c, cells in columns.items()
-                 if any(isinstance(cell.raw, str) and ("," in cell.raw or "." in cell.raw) for cell in cells)}
-        out = dotted_columns(texts).union(c for c, held in texts.items() if said.get(c) == DECIMALS or decimals_after_comma(held))
-        for cell in (cell for c in out for cell in columns[c] if isinstance(cell.raw, str)):
-            if (read := comma_number(cell.raw)) is not None:
-                cell.kind, cell.value, cell.format_kind = V_NUMBER, read.value, F_PERCENT if read.percent else cell.format_kind
-        return out
 
     def _read_times(self) -> None:
         """Each cell that holds a time and no day, read as the time it shows ("4:08", "27:30"), its raw text too. A sheet's
@@ -437,3 +566,60 @@ def _letter_names(line: Mapping[int, Cell]) -> dict[int, str]:
     if not all(named.values()) or len({column_number(name[1]) - c for c, name in named.items()}) != 1:
         return {}
     return {c: name[0] for c, name in named.items()}
+
+
+def _writes_a_number(cell: Cell) -> bool:
+    """Whether a cell is a number, or writes one with its unit."""
+    return cell.kind == V_NUMBER or cell.kind == V_TEXT and with_unit(str(cell.value))
+
+
+def _first(texts: Iterable[str], most: int) -> list[str]:
+    """The first different texts, at most ``most``."""
+    held: dict[str, None] = {}
+    for text in texts:
+        held.setdefault(text)
+        if len(held) == most:
+            break
+    return list(held)
+
+
+def _pairs_ascend(texts: Iterable[str]) -> bool:
+    """Whether every pair of numbers the texts write with a comma between ascends, as the ends of a range or the sizes a shoe
+    comes in do ("38,40", "39,41", "42")."""
+    pairs = [written_digits(text).split(COMMA) for text in texts if COMMA in text]
+    return all(len(pair) == 2 and pair[0].isdigit() and pair[1].isdigit() and int(pair[0]) < int(pair[1]) for pair in pairs)
+
+
+def as_read(way: str | None, mark: str) -> bool:
+    """Whether a column's cells written one way (Grid.open; None: a column of which nothing is open) are read by the mark as
+    they stand: "1.234" and "1,234" are read by the point until their column shows the comma."""
+    return mark == POINT and way in (POINT_THREE, None)
+
+
+def _fraction(raw: object) -> bool:
+    """Whether the sheet gives a cell as a number with a fraction: written with a point, or no text at all."""
+    return isinstance(raw, float) and not raw.is_integer()
+
+
+def read_alike(grids: list[Grid]) -> list[Grid]:
+    """The columns whose own cells leave open which number "1.234", "12,5" or "1,234" writes, read as the workbook's other
+    columns write theirs: by the comma where the texts that show a mark all show that one and no number comes with a
+    fraction, which a point wrote; as they stand where all show the point. What is left open is asked
+    (engine/program/answer.py), but for "1,234" alone: thousands, unless the workbook shows the comma. Whether "612 345
+    678" or "Sec. 4.12" is a number at all, no other column says; nor whether pairs that all ascend ("38,40", "39,41") are
+    sizes or numbers with decimals. A tab with a column so read has its cells read again, since what else its lines say
+    goes by which of them are figures (Grid._join_labels, _few_levels)."""
+    if not any(grid.open for grid in grids):
+        return grids
+    shown = set().union(*(grid.marks_shown() for grid in grids))
+    by_comma = shown == {COMMA} and not any(_fraction(raw) for grid in grids for row in grid.tab.rows for raw in row)
+    out = []
+    for grid in grids:
+        alike = [c for c, (way, texts) in grid.open.items() if way in MARK_OPEN and by_comma and not (way == COMMA_PAIR and _pairs_ascend(texts))]
+        if alike:
+            grid = Grid(grid.tab, grid.typed, {(r, c) for r in grid.kept for c in grid.rows[r]}, {**grid.told, **dict.fromkeys(alike, COMMA)}, {(r, c): run for r, run in grid.summed.items() for c in grid.rows[r]})
+        for c, (way, _texts) in list(grid.open.items()):
+            if way == COMMA_THREE or way in MARK_OPEN and shown == {POINT}:
+                del grid.open[c]
+        out.append(grid)
+    return out

@@ -15,12 +15,14 @@ from engine.program.index import index_of
 from engine.program.language import (Agg, Breakdown, Calc, Check, Col, Contains, Equals, InPeriod, InPeriods, InYears, InSection, OnLine, Program, Rank, Stated, Show, addresses_printed, answer_type_of, columns_of,
                                      conditions_of, measure_columns, one_by_one)
 from engine.program.names import ANY, EVERY, LONGEST_RUN, MAX, MIN, NO
+from engine.program.names import GROUP_CALC
 from engine.program.names import (A_CODE, A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, COUNT, COUNT_DISTINCT, ENTITY_LINE, EV_ADDS_TWICE, EV_BARE_ZERO, EV_EMPTY, EV_FAILED, EV_FILTER_DID_NOTHING, EV_FRACTION_FOR_COUNT, EV_MANY_ROWS, EV_PRINTED_TIE, EV_RAN, EV_REPEATED_LINES, EV_ROW_COUNT_FOR_AMOUNT, EV_ROW_DUMP, EV_SHAPE_AGREES,
                                   EV_TOO_LARGE_FOR_SHARE, EV_TYPE_AGREES, EV_WRONG_KIND, SUM, coarse_type)
 from engine.program.output import kept_lines
 from engine.program.scoring import ScoredProgram
 from engine.program.semantics import fold
 from engine.program.store import RequestTables
+from engine.program.units import sized_figures
 from engine.sheet.names import PRINTED_ROLES, TOTAL
 
 _ISO = re.compile(r"^\d{4}-\d{2}(-\d{2})?")
@@ -92,14 +94,15 @@ def shape_evidence(rows: tuple[tuple, ...], program: Program, expected: str | No
     numbers = [number for number in map(_number, first) if number is not None]
     if len(rows) == 1 and len(first) == 1 and numbers and numbers[0] == 0:
         out.append(Evidence(EV_BARE_ZERO, True))
-    if len(first) >= 4 and not one_by_one(program):     # several figures asked side by side are no line written out
+    inside = isinstance(program, Rank) and program.each is not None     # the first few of every group: rows of each, its cell before them
+    if len(first) - inside >= 4 and not one_by_one(program):     # several figures asked side by side are no line written out
         out.append(Evidence(EV_ROW_DUMP, True))
     if expected is None:
         return out
     if isinstance(program, Check):           # a yes or no answers a yes-or-no question and nothing else
         out.append(Evidence(EV_SHAPE_AGREES, coarse_type(expected) == A_YES_NO))
         return out
-    if isinstance(program, Breakdown):       # a row per group, or per unit: its shape is the question's or the sheet's own
+    if isinstance(program, Breakdown) or inside:       # a row per group, or per unit: its shape is the question's or the sheet's own
         out.append(Evidence(EV_SHAPE_AGREES, True))
         return out
     if isinstance(program, Rank) and program.count > 1:     # "the 5 oldest" asks for that many rows, whatever their kind
@@ -119,7 +122,7 @@ def shape_evidence(rows: tuple[tuple, ...], program: Program, expected: str | No
             bad = EV_WRONG_KIND
         elif wants in (A_NUMBER, A_PERCENT) and isinstance(program, Agg) and program.function == COUNT:
             bad = EV_ROW_COUNT_FOR_AMOUNT
-        elif wants == A_COUNT and numbers and abs(numbers[0] - round(numbers[0])) > 1e-9:
+        elif wants == A_COUNT and numbers and abs(numbers[0] - round(numbers[0])) > 1e-9 and not getattr(program, "power", 0):     # "how many million people" is 30.291
             bad = EV_FRACTION_FOR_COUNT
         elif wants == A_PERCENT and numbers and abs(numbers[0]) > 100:
             bad = EV_TOO_LARGE_FOR_SHARE
@@ -270,14 +273,19 @@ def adds_across_members(program: Program, catalog) -> bool:
         return False
     if parts := one_by_one(program):
         return any(adds_across_members(part, catalog) for part in parts)
-    if isinstance(program, (Agg, Breakdown)) and program.function not in (SUM, COUNT, COUNT_DISTINCT):
+    if isinstance(program, (Agg, Breakdown)) and program.function not in (SUM, COUNT, COUNT_DISTINCT, GROUP_CALC):
+        return False
+    if isinstance(program, (Breakdown, Rank)) and program.function == GROUP_CALC and not any(figure.function in (SUM, COUNT) for figure in program.measure.figures):     # averages, highest and lowest alone
         return False
     if isinstance(program, Breakdown) and Col(table.id, 0) in program.groups:      # each member is its own group
+        return False
+    if isinstance(program, Rank) and program.each == Col(table.id, 0) and program.each_grain is None:      # and here, one is ranked in at a time
         return False
     if isinstance(program, Rank) and program.entity == ENTITY_LINE:
         return False
     member = Col(table.id, 0)
-    return not any(isinstance(condition, (Equals, Contains, InPeriod, InPeriods, InYears)) and not getattr(condition, "negated", False) and condition.column == member for condition in program.where)
+    one_member = lambda condition: isinstance(condition, (Equals, Contains, InPeriod, InPeriods, InYears)) and not getattr(condition, "negated", False) and not (isinstance(condition, InPeriod) and len(condition.span.months) > 1)     # noqa: E731
+    return not any(one_member(condition) and condition.column == member for condition in program.where)
 
 
 # How many lines a question's candidates may read in all. The first MIN_RUN always run. A hard, deterministic stop: time depends on the machine and so may not decide what runs.
@@ -298,6 +306,16 @@ def _lines_of(program: Program, catalog) -> int:
 UNIT_FLOOR = 0.001     # a figure stated in a unit holds at least this much of it
 
 
+def _below_its_unit(program: Program, rows, catalog) -> bool:
+    """Whether a figure told in a size, or the largest of a list's, holds no thousandth of one (UNIT_FLOOR): it was not
+    asked so, the sheet already writes it in that unit, and the figure as it stands is the answer."""
+    if not getattr(program, "power", 0):
+        return False
+    said = (True,) if isinstance(program, Stated) else sized_figures(program, catalog)     # the figures stand last in their row
+    held = [abs(value) for row in rows for cell, one in zip(row[-len(said):], said) if one and (value := _number(cell)) is not None]
+    return bool(held) and max(held) < UNIT_FLOOR
+
+
 def verify_one(scored: ScoredProgram, tables: RequestTables, expected: str | None) -> Verified:
     program = scored.program
     try:
@@ -306,9 +324,7 @@ def verify_one(scored: ScoredProgram, tables: RequestTables, expected: str | Non
         return Verified(scored, None, (Evidence(EV_FAILED, True, type(exc).__name__),))
     evidence = [Evidence(EV_RAN, True)]
     rows = result.rows
-    if isinstance(program, Stated) and program.power and rows and (value := _number(rows[0][0])) is not None and abs(value) < UNIT_FLOOR:
-        # a figure restated in billions or trillions that holds no thousandth of one was not asked so: the sheet already
-        # writes it in that unit, and the figure as it stands is the answer
+    if _below_its_unit(program, rows, tables.catalog):
         return Verified(scored, None, (Evidence(EV_FAILED, True, "below its unit"),))
     evidence.extend(shape_evidence(rows, program, expected))
     if expected is not None and rows:
@@ -328,12 +344,15 @@ def verify_one(scored: ScoredProgram, tables: RequestTables, expected: str | Non
 def verify(programs, tables: RequestTables, expected: str | None = None, *, top: int = 50, ran: dict | None = None) -> tuple[Verified, ...]:
     """The first top programs, in order, each with its result and evidence, as far as the budget of lines read goes.
     ran: the verifications of one question's other list, by program and expected type; a program both lists hold is
-    run once (engine/program/answer.py)."""
+    run once (engine/program/answer.py) and reads no line again, so it takes nothing of this list's budget and is listed
+    past its end. Until 2026-12-25 it was charged again: over a table of 60,000 lines or more a later list ended at its
+    tenth program even where an earlier one had run all ten, and what it alone held was never run."""
     listed, read = [], 0
     for scored in list(programs)[:top]:
-        read += _lines_of(scored.program, tables.catalog)
-        if read > LINES_READ and len(listed) >= MIN_RUN:
-            break
+        if ran is None or (scored.program, expected) not in ran:
+            read += _lines_of(scored.program, tables.catalog)
+            if read > LINES_READ and len(listed) >= MIN_RUN:
+                continue
         listed.append(scored)
     hold([scored.program for scored in listed if ran is None or (scored.program, expected) not in ran], tables)
     out = []

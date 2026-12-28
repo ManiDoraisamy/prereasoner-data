@@ -7,6 +7,7 @@ request_links) holds them; engine.llm.DECISIONS_TRANSPORT is a fake and the stoc
 usage: python -X utf8 -m tests.test_connected"""
 from __future__ import annotations
 
+import copy
 import dataclasses
 import json
 import re
@@ -22,6 +23,7 @@ from engine.program.store import RequestTables, sql_table, text_column
 from engine.tables import TableQuery, normalize_tables
 from tests.test_answer import FakeTransport, _option, _use_fake_reader, _with_transport
 from tests.test_deterministic_emitters import assert_one_query
+from tests.test_program import _same
 
 ORDERS = {"name": "orders", "columns": ["Customer", "City", "Amount", "Currency"],
           "rows": [["Ann", "Paris", "100", "EUR"], ["Bob", "Lyon", "50", "EUR"], ["Cy", "Tokyo", "2000", "JPY"],
@@ -178,6 +180,10 @@ def test_a_key_and_what_it_reaches_hold_the_other_tables_values() -> None:
     assert identities[("t0", tier)] == ("t1", 1), identities
     assert not any(key[1] == names.index(f"City{ARROW}country") for key in identities if key[0] == "t0"), identities
     assert plain.catalog.identities == {}
+    # what it reaches stands in the other table's own unit: that table's figures in thousands, this one's in full
+    from engine.program.answer import prepare_catalog
+    held = prepare_catalog(_connected()[3].catalog, scales={"t1": 3}).catalog.table("t0")
+    assert (held.scale_of(tier), held.scale_of(names.index("Amount")), held.powers) == (3, 0, frozenset({3})), held.units
     lineage = column_lineage(connected.catalog)
     assert lineage[("_t0", fold_column(tier))] == ("_t1", fold_column(1))
     assert lineage[("_t0", text_column(0))] == ("_t1", text_column(0))
@@ -244,6 +250,36 @@ def test_a_column_a_key_reaches_stands_in_its_own_tables_unit() -> None:
     prepare_catalog(catalog, units={"t0": {"pay ($000)": 3, "desks": 0}})
     assert [catalog.table("t0").scale_of(position) for position in (2, 3, pay)] == [3, 0, 3]
     print("  PASS  a column a key reaches stands in its own table's unit")
+
+
+def test_a_converted_amount_stands_in_the_unit_its_amount_is_written_in() -> None:
+    """Orders with "Amount (thousands)" beside a number written in full, read in dollars: the column of the converted amounts
+    stood in no unit, so "total amount in millions of dollars" was a thousandth of it, and an amount asked "above 2 million"
+    was held against the figures as if they were full (read in the code, 2026-12-28). It stands in its amount's unit, the
+    orders' own and the one a key reaches at the customers alike. Contrast: a column of the other unit beside it keeps its
+    own, a unit the whole table is in covers the converted column as every other, and no unit is told where none is read."""
+    from engine.program import names as N
+    from engine.program.answer import prepare_catalog
+    from engine.program.execute import run
+    from engine.program.language import Agg, Col, Stated
+    from engine.program.units import in_full
+    credited = {"name": "customers", "columns": ["Customer", "Tier", "Credit", "Cur"],
+                "rows": [["Ann", "Gold", "500", "EUR"], ["Bob", "Silver", "200", "EUR"], ["Cy", "Gold", "90000", "JPY"], ["Di", "Bronze", "10000", "JPY"], ["Ed", "Gold", "50", "EUR"]]}
+    links = RequestLinks({"orders": tuple(ORDERS["columns"]), "customers": tuple(credited["columns"])}, (PLACE,), (), (KEY,),
+                         (MONEY, MoneyLink("customers", 3, None, (2,), ("rate_to_gbp", "rate_to_usd"), AS_OF)))
+    own, reached = f"Amount{ARROW}USD", f"Customer{ARROW}Credit{ARROW}USD"
+    for units, scales, want in (({"t0": {"amount": 3}, "t1": {"credit": 6}}, {}, (3, 6)), ({"t0": {"amount": 3}}, {}, (3, 0)), ({"t1": {"credit": 6}}, {}, (0, 6)), ({}, {"t0": 3, "t1": 6}, (3, 6)), ({}, {}, (0, 0))):
+        _key, _plain, _connected_key, connected = _connected("USD", customers=credited, links=links)
+        catalog, names = connected.catalog, _names(connected.catalog)
+        for table in catalog.tables:     # the workbook is kept between the readings of this test
+            table.scale, table.units = 0, {}
+        prepare_catalog(catalog, units=units, scales=scales)
+        orders = catalog.table("t0")
+        assert (orders.scale_of(names.index(own)), orders.scale_of(names.index(reached))) == want, (units, scales, orders.units)
+        assert (orders.scale_of(names.index("Amount")), orders.scale_of(names.index(f"Customer{ARROW}Credit"))) == want
+        assert scales or all(orders.scale_of(position) == 0 for position, held in enumerate(names) if "Amount" not in held and "Credit" not in held), "every other column in full"
+        told = in_full(Stated(Agg(N.SUM, Col("t0", names.index(own)), "t0"), power=6), catalog)
+        assert told.unit == want[0] and abs(float(run(told, RequestTables(catalog)).rows[0][0]) - 209.5 * 10 ** (want[0] - 6)) < 1e-12, told     # 110 + 55 + 13.4 + 20.1 + 11 dollars
 
 
 def test_a_key_reaches_the_other_tables_columns() -> None:
@@ -718,6 +754,30 @@ def test_a_reached_number_the_sheet_measures_itself_is_not_added() -> None:
     assert reached in connected_names("population growth %", ["0.4", "1.1", "0.2", "-0.3", "2"]), "another order: not its measure"
     assert reached in connected_names("Sales", own), "a name that does not hold the reached name measures something else"
     print("  PASS  a reached number the sheet measures in its own column is not added; another order or another name keeps it")
+
+
+def test_a_column_the_loading_was_asked_of_is_as_sure_where_a_key_or_a_rate_brings_it() -> None:
+    """How sure the loading's question was of what a column writes ("12.045" for 12,045; Column.sure) goes with its cells:
+    another table that reads the column through a key, and the same amounts converted at a rate, rest on that reading as the
+    column does (index.stated_probability). A column that says its numbers itself stays sure on both sides."""
+    from engine.program.index import stated_probability
+    from engine.program.language import Agg, Col
+    from engine.program.names import SUM
+    customers = {"name": "customers", "columns": ["Customer", "Tier", "Credit"], "rows": [[*row, cell] for row, cell in zip(CUSTOMERS["rows"], ("12.045", "18.230", "9.310", "11.900", "8.440"))]}
+    orders = {**ORDERS, "rows": [[*row[:2], cell, row[3]] for row, cell in zip(ORDERS["rows"], ("1.100", "2.350", "200.000", "300.500", "1.010"))]}
+    links = dataclasses.replace(_links(), columns={"orders": tuple(orders["columns"]), "customers": tuple(customers["columns"])})
+    _use_fake_reader()
+    transport = FakeTransport(lambda name, question, state: {"a": 0.9 if state["sheet"] == "orders" else 0.8} if "beside them" in state else {})
+    with scratch_database() as database:
+        _knowledgebase(database)
+        key, plain = _with_transport(transport, lambda: prepared_workbook(_tables(customers, orders)))
+        _key, connected = connected_workbook(key, plain, links, database.connection, "USD")
+    catalog = connected.catalog
+    names = _names(catalog)
+    credit, amount, converted = (names.index(name) for name in (f"Customer{ARROW}Credit", "Amount", f"Amount{ARROW}USD"))
+    assert catalog.table("t0").numbers[credit][:2] == [12045.0, 18230.0] and catalog.table("t0").numbers[amount][:2] == [1100.0, 2350.0], names
+    assert catalog.unsure == {("t0", amount): 0.9, ("t0", credit): 0.8, ("t0", converted): 0.9, ("t1", 2): 0.8}, (names, catalog.unsure)
+    assert [stated_probability(Agg(SUM, Col("t0", at), "t0"), catalog) for at in (credit, amount, converted)] == [0.8, 0.9, 0.9]
 
 
 def test_a_reached_number_a_key_brings_that_the_sheet_measures_itself_is_not_added() -> None:
@@ -1243,19 +1303,20 @@ def _trail_run(catalog, program):
     return result, tables
 
 
-def _served_record(catalog, program):
-    """A decided reading's record as serving leaves it (engine/tables.py _run_member): its trail run, and the Result
-    overlaid with the answer's own columns and rows (engine/sql_rank.py PoolSelection.shown and columns)."""
+def _served_record(catalog, program, ran=None):
+    """A decided reading's record as serving leaves it (engine/tables.py _run_member): its trail run (``ran``, where it
+    has run), and the Result overlaid with the answer's own columns and rows (engine/sql_rank.py PoolSelection.shown,
+    columns and order)."""
     from engine.deterministic.service import overlay_result
     from engine.numeric import wire_rows
     from engine.program.execute import answer_order, answered, displayed
     from engine.program.output import answer_columns
 
-    result, tables = _trail_run(catalog, program)
+    result, tables = ran or _trail_run(catalog, program)
     shown = result.output_rows()
     columns = list(shown[0]) if shown else []
     rows = answered(program, displayed(program, [tuple(row.get(column) for column in columns) for row in shown], tables), catalog)
-    record = result.record()
+    record = copy.deepcopy(result.record())
     overlay_result(record, list(answer_columns(program, catalog)), wire_rows(rows), answer_order(program))
     return record
 
@@ -2819,7 +2880,7 @@ def test_an_anchored_reading_and_an_absence_keep_the_uploads_columns_in_the_requ
 
 # The engine's own words a sheet must never show a person: a store column (`_t0__c3_f`, `_a0__c1_t`, `c6_w`, `c2_was`), a
 # plan's name (`value`, `value_1`, `key_0`, "1 top results"), an anchor's (`anchor_1`), a function only the plan calls, SQL's spelling
-_ENGINE_WORDS = re.compile(r"\b[at]\d+_|_c\d+|\bc\d+_[a-z]+\b|LIKE|%|\bvalue_\d|\b\d+ (value|result|results|top results|crossed)\b"
+_ENGINE_WORDS = re.compile(r"\b[at]\d+_|_c\d+|\bc\d+_[a-z]+\b|LIKE|(?<!\d)%(?! of\b)|\bvalue_\d|\b\d+ (value|result|results|top results|crossed)\b"
                            r"|anchor|held_|_role|IS (NOT )?NULL|\bkey_\d|year_month\(|blank_zero|__|\bNULL\b|\bvalue\b")
 
 
@@ -2830,7 +2891,8 @@ def _census():
     from engine.program import names as N
     from engine.program.language import (Absent, Across, Agg, Between, Breakdown, Calc, Check, Col, Compare, CompareColumns, CompareLength, CompareLine, CompareOwn,
                                          Contains, DateOf, Either, Equals, Groups, InPeriod, InSection, InYears, IsBlank, IsNumber, LineOrder,
-                                         Named, NotEquals, OneOf, OnLine, PercentOf, PeriodSpan, Rank, RowArithmetic, Show, Size, Stated, Taken, Words)
+                                         Named, NotEquals, OneOf, OnLine, PercentOf, PeriodSpan, Rank, RowArithmetic, SECTION, Show, Size, Stated, Taken, Words)
+    from engine.program.index import index_of
     from engine.program.language import InHours
     from engine.program.language import Both
     from engine.sheet.names import P_MONTH, P_YEAR
@@ -2853,9 +2915,20 @@ def _census():
              "rows": [["Ed", "English, French", "Red", "31"], ["Fay", "English", "Blue", "45"], ["Gil", "French, German and English", "Red", "28"], ["Hal", "German", "Blue", "39"],
                       ["Ida", "", "Red", "50"], ["Jo", "Spanish, French", "Red", "24"], ["Kim", "English, German", "Blue", "61"]]}
     _use_fake_reader()
-    _key, plain = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(normalize_tables([events, desks, tickets, staff])))
+    # trips by their moments and their miles: a time between two moments of a line, a quantity and a figure in a unit the column does not count in (2026-12-25)
+    trips = {"name": "trips", "columns": ["Trip", "Start", "End", "Miles", "Zone", "End zone"],
+             "rows": [["a", "2024-01-05 23:50:00", "2024-01-06 00:20:30", "2.5", "north", "north"], ["b", "2024-01-05 08:00:00", "2024-01-05 09:30:00", "10", "south", "north"],
+                      ["c", "2024-01-06 08:00:00", "2024-01-06 08:12:00", "3", "north", "south"], ["d", "2024-01-07 10:00:00", "2024-01-09 11:00:00", "100", "south", "South"], ["e", "2024-01-07 10:00:00", "", "7", "south", ""]]}
+    # shares in percent and lengths of time (2026-12-26)
+    calls = {"name": "calls", "columns": ["Call", "Agent", "Took", "Discount"],
+             "rows": [["k1", "Dana", "0:04:00", "5%"], ["k2", "Ravi", "0:05:00", "10%"], ["k3", "Dana", "0:12:30", "12.5%"], ["k4", "Ravi", "0:31:10", "30%"], ["k5", "Dana", "1:10:00", "41%"], ["k6", "Ravi", "", ""]]}
+    # rates a column holds, one column's over another's on each line (2026-12-28)
+    sends = {"name": "sends", "columns": ["Send", "List", "Sent", "Opened", "Open rate", "Clicked", "Click rate"],
+             "rows": [["Jan", "Members", "8200", "3280", "40.0%", "410", "5.0%"], ["Nudge", "Members", "640", "448", "70.0%", "160", "25.0%"], ["Intro", "Leads", "15200", "2736", "18.0%", "456", "3.0%"],
+                      ["Beta", "Leads", "300", "171", "57.0%", "54", "18.0%"], ["Launch", "Partners", "1240", "682", "55.0%", "124", "10.0%"], ["Holiday", "Partners", "1200", "384", "32.0%", "24", "2.0%"]]}
+    _key, plain = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(normalize_tables([events, desks, tickets, trips, staff, calls, sends])))
     catalog = plain.catalog
-    assert [len(held or ()) for held in catalog.table("t3").items(1)] == [2, 1, 3, 1, 0, 2, 2], catalog.table("t3").items(1)
+    assert [len(held or ()) for held in catalog.table("t4").items(1)] == [2, 1, 3, 1, 0, 2, 2], catalog.table("t4").items(1)
     assert catalog.table("t1").table.bands == ((2, "Steel"), (6, "Concrete")), catalog.table("t1").table.bands
     C = {name: Col("t0", _names(catalog).index(name)) for name in events["columns"]}
     D = {name: Col("t1", _names(catalog, "t1").index(name)) for name in desks["columns"]}
@@ -2892,6 +2965,16 @@ def _census():
         "more than 1 below zero": Compare(score, N.LT, -1.0, N.SIZE_BELOW), "less than 1 below zero": Compare(score, N.GT, -1.0, N.SIZE_BELOW),
         "lower by 1 or more": Compare(score, N.LE, -1.0, N.FIGURE_BELOW), "1 to 5 below zero": Between(score, -5.0, -1.0, below=N.SIZE_BELOW),
     }
+    conditions["in a night"] = InHours(C["Seen"], start=18, end=9)     # over midnight (2026-12-25)
+    conditions["in months of any year"] = InPeriod(C["Day"], PeriodSpan(P_MONTH, several=(1, 2, 12)))
+    conditions["one of several numbers"] = OneOf(C["Score"], (2.0, 6.0, 9.0))
+    notes = C["Notes"]     # a text as words of its own, never inside a longer word (2026-12-25)
+    conditions |= {
+        "a word": Contains(notes, "one", "word"), "two words": Contains(notes, "longer note", "word"), "a first word": Contains(notes, "a", "first word"),
+        "a last word": Contains(notes, "here", "last word"), "not a word": Contains(notes, "here", "word", negated=True),
+        "not a first word": Contains(notes, "a", "first word", negated=True), "not a last word": Contains(notes, "one", "last word", negated=True),
+        "either word": Either(Contains(notes, "enough", "word"), Contains(notes, "short", "word")),
+        "a word without another": Both(Contains(notes, "note", "word"), Contains(notes, "a", "word", negated=True))}
     cases = []
     for title, condition in conditions.items():
         cases += [(f"count where {title}", Agg(N.COUNT, None, "t0", (condition,))),
@@ -2980,8 +3063,8 @@ def _census():
         ("each of score and bonus by its total", Rank(N.ENTITY_PEER, "t0", peers=(score.position, bonus.position), every=True)),
         ("the names, a to z", Show("t0", (name,), listing=True, order=N.LOWEST)),
         ("the days, the latest first", Show("t0", (C["Day"],), listing=True, order=N.HIGHEST)),
-        ("the times seen", Show("t0", (C["Seen"],), listing=True, timed=True)),     # a list that tells its days' times (2026-12-26)
-        ("names and the times seen in 2024, the latest first", Show("t0", (C["Seen"], name), (in_2024,), listing=True, timed=True, order=N.HIGHEST)),
+        ("the times seen", Show("t0", (C["Seen"],), listing=True, timed=(C["Seen"],))),     # a list that tells its days' times (2026-12-26)
+        ("names and the times seen in 2024, the latest first", Show("t0", (C["Seen"], name), (in_2024,), listing=True, timed=(C["Seen"],), order=N.HIGHEST)),
         ("every column by score", Show("t0", tuple(C.values()), listing=True, every=True, order=N.HIGHEST, by=score)),
         ("two lowest by score", Rank(N.ENTITY_LINE, "t0", N.LOWEST, measure=score, shown=(name,), count=2)),
         ("second highest score", Rank(N.ENTITY_LINE, "t0", measure=score, shown=(name,), nth=2)),
@@ -3058,6 +3141,14 @@ def _census():
         ("hour with most events", Rank(N.ENTITY_GROUP, "t0", key=C["Seen"], function=N.COUNT, grain=N.GRAIN_HOUR)),
         ("score by hour", Breakdown(N.SUM, score, "t0", keys=(C["Seen"],), grain=N.GRAIN_HOUR)),
     ]
+    # by the heading a line stands under (2026-12-25), which no column of the sheet holds: the desks' two
+    heading, dollars = Col("t1", SECTION), (Equals(D["Currency"], "usd"),)
+    cases += [("highest amount under each heading", Breakdown(N.MAX, amount, "t1", keys=(heading,))), ("dollar desks under each heading", Breakdown(N.COUNT, None, "t1", keys=(heading,), where=dollars)),
+              ("different currencies under each heading", Breakdown(N.COUNT_DISTINCT, D["Currency"], "t1", keys=(heading,))),
+              ("heading with the highest dollar total", Rank(N.ENTITY_GROUP, "t1", N.HIGHEST, dollars, amount, key=heading, function=N.SUM)),
+              ("top dollar desk under each heading", Rank(N.ENTITY_LINE, "t1", N.HIGHEST, dollars, amount, (D["Desk"],), each=heading)),
+              ("top currency under each heading", Rank(N.ENTITY_GROUP, "t1", N.HIGHEST, (), amount, key=D["Currency"], function=N.SUM, each=heading)),
+              ("dollar desks with their heading", Show("t1", (heading, D["Desk"]), dollars, listing=True))]
     from engine.program.language import CompareDays, DaysBetween
     T = {name: Col("t2", _names(catalog, "t2").index(name)) for name in tickets["columns"]}
     apart = DaysBetween(T["Opened"], T["Closed"])
@@ -3079,14 +3170,26 @@ def _census():
               ("count in the first half of any year", Agg(N.COUNT, None, "t0", (InPeriod(C["Day"], PeriodSpan("range", month=1, through=6)),))),
               ("list from december through february", Show("t0", (name,), (InPeriod(C["Day"], PeriodSpan("range", month=12, through=2)),), listing=True))]
     # a figure worked out from a line's columns against a number (language.CompareFigure, 2026-12-25)
-    from engine.program.language import CompareFigure
-    cases += [("count where score and bonus are at most 2 apart", Agg(N.COUNT, None, "t0", (CompareFigure(Size(RowArithmetic(score, "-", bonus)), N.LE, 2),))),
+    from engine.program.language import CompareFigure, FigureBetween
+    cases += [("count where score is 1 to 4 above bonus", Agg(N.COUNT, None, "t0", (FigureBetween(CompareFigure(RowArithmetic(score, "-", bonus), N.GE, 1), CompareFigure(RowArithmetic(score, "-", bonus), N.LE, 4)),))),
+              ("list where score and bonus are more than 1 and fewer than 5 apart", Show("t0", (name,), (FigureBetween(CompareFigure(Size(RowArithmetic(score, "-", bonus)), N.GT, 1), CompareFigure(Size(RowArithmetic(score, "-", bonus)), N.LT, 5)),), listing=True)),
+              ("count where score and bonus are at most 2 apart", Agg(N.COUNT, None, "t0", (CompareFigure(Size(RowArithmetic(score, "-", bonus)), N.LE, 2),))),
               ("list where score is at least 1 above bonus", Show("t0", (name,), (CompareFigure(RowArithmetic(score, "-", bonus), N.GE, 1),), listing=True)),
               ("count where score and bonus together are above 6", Agg(N.COUNT, None, "t0", (CompareFigure(RowArithmetic(score, N.PLUS, bonus), N.GT, 6),))),
               ("total of score where bonus is under half of the two", Agg(N.SUM, score, "t0", (CompareFigure(RowArithmetic(bonus, N.OVER, Across((score, bonus))), N.LT, 0.5),))),
               ("name with score and bonus furthest apart", Rank(N.ENTITY_LINE, "t0", measure=Size(RowArithmetic(score, "-", bonus)), shown=(name,))),
               ("score as a share of the two in 2024", Calc(Agg(N.SUM, score, "t0", (in_2024,)), N.OVER, Agg(N.SUM, Across((score, bonus)), "t0", (in_2024,)))),
               ("average of each line's score as a share of the two", Agg(N.AVG, RowArithmetic(score, N.OVER, Across((score, bonus))), "t0"))]
+    from engine.program.language import AverageAcross     # a line's own average over several of its columns (2026-12-27)
+    of_two = AverageAcross((score, bonus))
+    cases += [("highest average of a line's score and bonus", Agg(N.MAX, of_two, "t0")),
+              ("name with the best average of the two", Rank(N.ENTITY_LINE, "t0", measure=of_two, shown=(name,))),
+              ("average of the two for each name", Breakdown(N.AVG, of_two, "t0", (name,))),
+              ("name with the highest average of the two over its lines", Rank(N.ENTITY_GROUP, "t0", key=name, function=N.AVG, measure=of_two)),
+              ("list where the average of the two is above 5", Show("t0", (name,), (CompareFigure(of_two, N.GT, 5),), listing=True)),
+              ("count where the average of the two is above everyone's", Agg(N.COUNT, None, "t0", (CompareOwn(of_two, N.GT, N.AVG),))),
+              ("count where score is above the average of the two", Agg(N.COUNT, None, "t0", (CompareFigure(RowArithmetic(score, "-", of_two), N.GT, 0),))),
+              ("highest score as a multiple of the average of the two", Agg(N.MAX, RowArithmetic(score, N.OVER, of_two), "t0"))]
     from engine.program.language import InPeriod, PeriodSpan
     cases += [("count where opened falls on day 1 of a month", Agg(N.COUNT, None, "t2", (InPeriod(T["Opened"], PeriodSpan("day", monthday=1)),)))]     # a day of any month (2026-12-23)
     # the highest group's figure against the lowest's (language.group_gap, 2026-12-23): each end over the groups' own sheet
@@ -3115,36 +3218,232 @@ def _census():
               ("top line by profit", Rank(N.ENTITY_LINE, "t0", measure=profit, shown=(name,))),
               ("total score less total amount", Calc(Agg(N.SUM, score, "t0"), N.MINUS, Agg(N.SUM, amount, "t1"))),
               ("events in 2024 over tickets", Calc(Agg(N.COUNT, None, "t0", (in_2024,)), N.OVER, Agg(N.COUNT, None, "t2")))]
+    from engine.program.language import InUnit, Quantity
+    R = {name: Col("t3", _names(catalog, "t3").index(name)) for name in trips["columns"]}
+    minutes, hours = (DaysBetween(R["Start"], R["End"], unit, True) for unit in ("minutes", "hours"))
+    ten, spread, twenty = (Quantity(numbers, ("kilometres",) * len(numbers), "miles") for numbers in ((10.0,), (4.0, 20.0), (20.0,)))
+    metric = InUnit(R["Miles"], "miles", "kilometres")
+    cases += [("average trip in minutes", Agg(N.AVG, minutes, "t3")), ("average trip in weeks", Agg(N.AVG, DaysBetween(R["Start"], R["End"], "weeks"), "t3")),
+              ("trips of 10 to 100 minutes", Agg(N.COUNT, None, "t3", (FigureBetween(CompareDays(minutes, N.GE, 10.0), CompareDays(minutes, N.LE, 100.0)),))),
+              ("trips that ended less than 100 minutes after they began, and after it at all", Agg(N.COUNT, None, "t3", (FigureBetween(CompareDays(minutes, N.GT, 0.0), CompareDays(minutes, N.LT, 100.0)),))),
+              ("trips whose two times are at most 2 hours apart", Agg(N.COUNT, None, "t3", (CompareDays(Size(hours), N.LE, 2.0),))),
+              ("which trips have two times at most 2 hours apart", Show("t3", (R["Trip"],), (CompareDays(Size(hours), N.LE, 2.0),), listing=True)),
+              ("trips of more than an hour", Agg(N.COUNT, None, "t3", (CompareDays(hours, N.GT, 1.0),))), ("which trips took more than an hour", Show("t3", (R["Trip"],), (CompareDays(hours, N.GT, 1.0),), listing=True)),
+              ("longest trip", Rank(N.ENTITY_LINE, "t3", N.HIGHEST, (), minutes, (R["Trip"],))), ("average trip by zone", Breakdown(N.AVG, minutes, "t3", (R["Zone"],))),
+              ("slowest zone", Rank(N.ENTITY_GROUP, "t3", N.HIGHEST, (), minutes, key=R["Zone"], function=N.AVG)), ("zones averaging above 30 minutes", Groups("t3", R["Zone"], N.AVG, (), minutes, N.GT, 30.0, True)),
+              ("trips over 10 kilometres", Agg(N.COUNT, None, "t3", (Compare(R["Miles"], N.GT, ten.converted[0], stated=ten),))), ("trips of 4 to 20 kilometres", Agg(N.COUNT, None, "t3", (Between(R["Miles"], *spread.converted, stated=spread),))),
+              ("average kilometres", Agg(N.AVG, metric, "t3")), ("kilometres by zone", Breakdown(N.SUM, metric, "t3", (R["Zone"],))),
+              ("zones averaging over 20 kilometres", Groups("t3", R["Zone"], N.AVG, (), R["Miles"], N.GT, twenty.converted[0], True, stated=twenty)),
+              ("whether the average is over 20 kilometres", Check(N.VERSUS, Agg(N.AVG, R["Miles"], "t3"), op=N.GT, number=twenty.converted[0], stated=twenty))]
+    # two cells of a line set against each other (2026-12-25)
+    kept = {name: CompareColumns(R[a], op, R[b], of=of) for name, a, op, b, of in (
+        ("in one zone", "Zone", N.EQ, "End zone", N.CELL_TEXTS), ("to another zone", "Zone", N.NE, "End zone", N.CELL_TEXTS), ("within a day", "Start", N.EQ, "End", N.CELL_DAYS),
+        ("over midnight", "Start", N.NE, "End", N.CELL_DAYS), ("ended after they began", "End", N.GT, "Start", N.CELL_MOMENTS))}
+    # and a line's day or moment against a named line's (2026-12-26)
+    kept |= {name: CompareLine(R["Start"], op, R["Trip"], "b", of=of) for name, op, of in (
+        ("starting after b", N.GT, N.CELL_MOMENTS), ("starting on b's day", N.EQ, N.CELL_DAYS), ("starting on b's day or before", N.LE, N.CELL_DAYS))}
+    cases += [(f"trips {name}", Agg(N.COUNT, None, "t3", (condition,))) for name, condition in kept.items()]
+    cases += [("events before Bob's", Agg(N.COUNT, None, "t0", (CompareLine(C["Day"], N.LT, name, "bob", of=N.CELL_DAYS),))), ("who came after Bob", Show("t0", (name,), (CompareLine(C["Day"], N.GT, name, "bob", of=N.CELL_DAYS),), listing=True))]
+    cases += [("which trips stayed in one zone", Show("t3", (R["Trip"],), (kept["in one zone"],), listing=True)), ("average miles of the trips in one zone", Agg(N.AVG, R["Miles"], "t3", (kept["in one zone"],))),
+              ("share of the trips in one zone", Calc(Agg(N.COUNT, None, "t3", (kept["in one zone"],)), N.OVER, Agg(N.COUNT, None, "t3")))]
+    # a figure worked out from two cells of a line: measured, ranked, grouped, and held against a number (2026-12-25)
+    E = {name: Col("t0", _names(catalog, "t0").index(name)) for name in events["columns"]}
+    ahead, apart, both = RowArithmetic(E["Score"], N.MINUS, E["Bonus"]), Size(RowArithmetic(E["Score"], N.MINUS, E["Bonus"])), RowArithmetic(E["Score"], N.MINUS, E["Mixed"], both=True)
+    cases += [("lines whose score is more than 4 above their bonus", Agg(N.COUNT, None, "t0", (CompareFigure(ahead, N.GT, 4.0),))),
+              ("whose score and bonus are at least 5 apart", Show("t0", (E["Name"],), (CompareFigure(apart, N.GE, 5.0),), listing=True)),
+              ("average gap between score and bonus", Agg(N.AVG, apart, "t0")), ("average gap of those at least 5 apart", Agg(N.AVG, apart, "t0", (CompareFigure(apart, N.GE, 5.0),))),
+              ("whose score is furthest above their bonus", Rank(N.ENTITY_LINE, "t0", N.HIGHEST, (), ahead, (E["Name"],))),
+              ("average score less mixed where both are filled", Agg(N.AVG, both, "t0")), ("lines below 0 where both are filled", Agg(N.COUNT, None, "t0", (CompareFigure(both, N.LT, 0.0),)))]
+    # groups no column lists (names.GROUP_GRAINS, 2026-12-25): each kind for each form a key has, and groups kept, placed and averaged over a date's own months and years
+    from engine.program.names import GROUP_GRAINS
+    busiest_week = Rank(N.ENTITY_GROUP, "t0", key=C["Day"], function=N.COUNT, grain="week")
+    by = {"quarter": C["Day"], "half_year": C["Day"], "week": C["Day"], "weekend": C["Day"], "years:10": C["Year"], "width:5": score, "ranges:..<4|4..8|8..": score}
+    assert {grain.partition(":")[0] for grain in by} == set(GROUP_GRAINS), GROUP_GRAINS
+    for grain, column in by.items():
+        cases += [(f"count by {grain}", Breakdown(N.COUNT, None, "t0", keys=(column,), grain=grain)), (f"bonus above 1 by {grain}", Breakdown(N.SUM, bonus, "t0", keys=(column,), grain=grain, where=(Compare(bonus, N.GT, 1),))),
+                  (f"{grain} with the most bonus", Rank(N.ENTITY_GROUP, "t0", key=column, function=N.SUM, measure=bonus, grain=grain)), (f"number of {grain}", Agg(N.COUNT_DISTINCT, column, "t0", grain=grain))]
+    ranged = Rank(N.ENTITY_GROUP, "t0", key=score, function=N.SUM, measure=score, grain="width:5")     # a number over ranges of itself
+    cases += [("points of each range of 5 points", Breakdown(N.SUM, score, "t0", keys=(score,), grain="width:5")), ("average points of each range of points", Breakdown(N.AVG, score, "t0", keys=(score,), grain="ranges:..<4|4..8|8..")),
+              ("range of 5 points with the most points", ranged), ("points of that range", dataclasses.replace(ranged, figure=True))]
+    cases += [("two busiest weeks", dataclasses.replace(busiest_week, count=2)), ("lines of the busiest week", dataclasses.replace(busiest_week, figure=True)),
+              ("place of a quarter", Rank(N.ENTITY_GROUP, "t0", key=C["Day"], function=N.SUM, measure=score, grain="quarter", place=Named(C["Day"], "2024-Q1"))),
+              ("place of a year", Rank(N.ENTITY_GROUP, "t0", key=C["Day"], function=N.SUM, measure=score, grain=N.GRAIN_YEAR, place=Named(C["Day"], "2024"))),
+              ("months with more than one event", Groups("t0", C["Day"], N.COUNT, op=N.GT, number=1, grain=N.GRAIN_MONTH)),
+              ("quarters scoring above 5", Groups("t0", C["Day"], N.SUM, measure=score, op=N.GT, number=5, listing=True, grain="quarter")),
+              ("years with one event", Groups("t0", C["Day"], N.KEPT_SINGLE, grain=N.GRAIN_YEAR)),
+              ("any week with more than one event", Check(N.ANY, Groups("t0", C["Day"], N.COUNT, op=N.GT, number=1, grain="week"))),
+              ("gap between the best and the worst quarter", Calc(Rank(N.ENTITY_GROUP, "t0", key=C["Day"], function=N.SUM, measure=score, grain="quarter", figure=True), N.MINUS,
+                                                                   Rank(N.ENTITY_GROUP, "t0", N.LOWEST, key=C["Day"], function=N.SUM, measure=score, grain="quarter", figure=True))),
+              ("average events per week", Calc(Agg(N.COUNT, None, "t0", (InPeriod(C["Day"], PeriodSpan("range", "2024-01-05", "2025-03-15")),)), N.OVER, Agg(N.COUNT_DISTINCT, C["Day"], "t0", grain="week"))),
+              ("average events per range of 5 points", Calc(Agg(N.COUNT, None, "t0", (IsBlank(score, True),)), N.OVER, Agg(N.COUNT_DISTINCT, score, "t0", grain="width:5")))]
+    # how many different values of another column each group holds (2026-12-25), and groups ranked, kept and averaged by it
+    zone, end, short = R["Zone"], R["End zone"], (Compare(R["Miles"], N.LT, 50),)
+    most = Rank(N.ENTITY_GROUP, "t3", N.HIGHEST, short, end, key=zone, function=N.COUNT_DISTINCT)
+    cases += [("different end zones of each zone", Breakdown(N.COUNT_DISTINCT, end, "t3", (zone,), short)), ("different names of each month", Breakdown(N.COUNT_DISTINCT, name, "t0", (C["Day"],), grain=N.GRAIN_MONTH)),
+              ("different scores of each quarter", Breakdown(N.COUNT_DISTINCT, score, "t0", (C["Day"],), grain="quarter")),
+              ("zone with the most different end zones", most), ("zone with the fewest different end zones", dataclasses.replace(most, direction=N.LOWEST)), ("how many end zones that zone has", dataclasses.replace(most, figure=True)),
+              ("two zones with the most different end zones", dataclasses.replace(most, count=2)), ("zones of more than one end zone", Groups("t3", zone, N.KEPT_REPEATED, short, end)),
+              ("which zones have one end zone", Groups("t3", zone, N.KEPT_SINGLE, short, end, listing=True)), ("zones of at least 2 end zones", Groups("t3", zone, N.COUNT, (), end, N.GE, 2)),
+              ("any zone of more than 2 end zones", Check(N.ANY, Groups("t3", zone, N.COUNT, (), end, N.GT, 2))),
+              ("average different end zones of a zone", Calc(Agg(N.COUNT_DISTINCT, zone, "t3", also=end), N.OVER, Agg(N.COUNT_DISTINCT, zone, "t3")))]
+    # a figure worked out of two for each group (2026-12-25): each kind of calculation, for each group and as the group it is highest or lowest for
+    from engine.program.language import GroupCalc
+    from engine.program.names import GROUP_CALC
+    # pairs of which a key is a part of a date or a range of a number (2026-12-25): broken down by, ranked, counted apart and worked out for
+    each = Breakdown(N.SUM, score, "t0", (C["Day"], name), grain="quarter")
+    busiest = Rank(N.ENTITY_GROUP, "t3", key=R["Start"], function=N.COUNT, grain=N.GRAIN_WEEKDAY, also=R["Start"], second=N.GRAIN_HOUR)
+    cases += [("points by quarter and name", each), ("points by quarter and name above 1", dataclasses.replace(each, where=(Compare(score, N.GT, 1),))), ("events by month and name", Breakdown(N.COUNT, None, "t0", (C["Day"], name), grain=N.GRAIN_MONTH)),
+              ("trips by weekday and hour", Breakdown(N.COUNT, None, "t3", (R["Start"], R["Start"]), grain=N.GRAIN_WEEKDAY, second=N.GRAIN_HOUR)),
+              ("points by year and range of 5 of the bonus", Breakdown(N.SUM, score, "t0", (C["Day"], bonus), grain=N.GRAIN_YEAR, second="width:5")),
+              ("different names by year and mixed", Breakdown(N.COUNT_DISTINCT, name, "t0", (C["Day"], C["Mixed"]), grain=N.GRAIN_YEAR)),
+              ("quarter and name with the most points", Rank(N.ENTITY_GROUP, "t0", key=C["Day"], function=N.SUM, measure=score, grain="quarter", also=name)),
+              ("busiest weekday and hour", busiest), ("two quietest weekdays and hours", dataclasses.replace(busiest, direction=N.LOWEST, count=2)),
+              ("share scoring above 4, by year and name", Breakdown(GROUP_CALC, GroupCalc(Calc(Agg(N.COUNT, None, "t0", (Compare(score, N.GT, 4),)), N.OVER, Agg(N.COUNT, None, "t0"))), "t0", (C["Day"], name), grain=N.GRAIN_YEAR))]
+    trip, miles = Agg(N.COUNT, None, "t3"), R["Miles"]
+    # a ranking inside every group (2026-12-25): its lines by a figure, a day and their place as listed, one, some, at a
+    # place and with its ties broken; its groups by their lines, their miles and a part of the date; and each group's own first and last day
+    longest = Rank(N.ENTITY_LINE, "t3", measure=miles, shown=(R["Trip"],), each=zone)
+    common = Rank(N.ENTITY_GROUP, "t3", key=end, function=N.COUNT, each=zone)
+    cases += [("longest trip of each zone", longest), ("shortest trip of each zone", dataclasses.replace(longest, direction=N.LOWEST)), ("longest trip of each zone above 2 miles", dataclasses.replace(longest, where=(Compare(miles, N.GT, 2.5),))),
+              ("two longest trips of each zone", dataclasses.replace(longest, count=2)), ("second longest trip of each zone", dataclasses.replace(longest, nth=2)), ("second most miles of each zone", dataclasses.replace(longest, nth=2, shown=(miles,))),
+              ("latest trip of each zone", dataclasses.replace(longest, measure=DateOf(R["Start"]))), ("latest trip of each zone, Z to A", dataclasses.replace(longest, measure=DateOf(R["Start"]), tie=N.TIE_DOWN)),
+              ("first trip of each zone as listed", dataclasses.replace(longest, direction=N.LOWEST, measure=LineOrder("t3"))), ("last two trips of each zone as listed", dataclasses.replace(longest, measure=LineOrder("t3"), count=2)),
+              ("longest trip of each weekday", dataclasses.replace(longest, each=R["Start"], each_grain=N.GRAIN_WEEKDAY)), ("longest trip of each hour", dataclasses.replace(longest, each=R["Start"], each_grain=N.GRAIN_HOUR)),
+              ("longest trip of each week and where it was to", dataclasses.replace(longest, each=R["Start"], each_grain="week", shown=(R["Trip"], end))),
+              ("most common end of each zone", common), ("two most common ends of each zone", dataclasses.replace(common, count=2)), ("second most common end of each zone", dataclasses.replace(common, nth=2)),
+              ("end of the fewest miles of each zone", dataclasses.replace(common, direction=N.LOWEST, function=N.SUM, measure=miles)), ("busiest hour of each weekday", dataclasses.replace(common, key=R["Start"], grain=N.GRAIN_HOUR, each=R["Start"], each_grain=N.GRAIN_WEEKDAY)),
+              ("month of the most points in each year", Rank(N.ENTITY_GROUP, "t0", key=C["Day"], grain=N.GRAIN_MONTH, function=N.SUM, measure=score, each=C["Day"], each_grain=N.GRAIN_YEAR)),
+              ("best scorer of each year", Rank(N.ENTITY_LINE, "t0", measure=score, shown=(name,), each=C["Day"], each_grain=N.GRAIN_YEAR)),
+              ("last day of each zone", Breakdown(N.MAX, DateOf(R["Start"]), "t3", (zone,))), ("first day of each zone above 2 miles", Breakdown(N.MIN, DateOf(R["Start"]), "t3", (zone,), (Compare(miles, N.GT, 2.5),)))]
+    # lines by the moments their cells write (2026-12-25): ranked by them, shown with them, their first and last over the
+    # table, a day and a group; the time between a column's ends in each unit; and a line at a place from either end
+    start, on_the_fifth = R["Start"], Equals(R["Start"], "2024-01-05")
+    began = Rank(N.ENTITY_LINE, "t3", measure=DateOf(start, True), shown=(R["Trip"],))
+    ends = lambda unit, timed=True, where=(), **more: Calc(Agg(N.MAX, DateOf(start, timed), "t3", where), N.MINUS, Agg(N.MIN, DateOf(start, timed), "t3", where), unit=unit, **more)     # noqa: E731
+    row = Rank(N.ENTITY_LINE, "t3", measure=LineOrder("t3"), shown=(R["Trip"],), nth=2)
+    cases += [("last trip to start", began), ("first trip to start", dataclasses.replace(began, direction=N.LOWEST)), ("first trip to start and when", dataclasses.replace(began, direction=N.LOWEST, shown=(R["Trip"], zone))),
+              ("last two trips to start", dataclasses.replace(began, count=2)), ("second trip to start", dataclasses.replace(began, direction=N.LOWEST, nth=2)), ("last trip of the 5th", dataclasses.replace(began, where=(on_the_fifth,))),
+              ("last trip from the south", dataclasses.replace(began, where=(Equals(zone, "south"),))), ("start of the longest trip", dataclasses.replace(began, measure=miles, shown=(start,), timed=(start,))),
+              ("trip and start of the shortest trip", dataclasses.replace(began, direction=N.LOWEST, measure=miles, shown=(R["Trip"], start), timed=(start,))), ("start of the last line", dataclasses.replace(row, nth=1, shown=(start,), timed=(start,))),
+              ("when trip a started", Show("t3", (start,), (Equals(R["Trip"], "a"),), timed=(start,))), ("when trip a started and ended", Show("t3", (start, R["End"]), (Equals(R["Trip"], "a"),), timed=(start, R["End"]))),
+              ("different starts in the north", Show("t3", (start,), (Equals(zone, "north"),), listing=True, timed=(start,))), ("different zones and starts", Show("t3", (zone, start), listing=True, timed=(start,))),
+              ("every trip by its moments", Show("t3", (R["Trip"], start, miles), listing=True, every=True, timed=(start,))),
+              ("latest start", Agg(N.MAX, DateOf(start, True), "t3")), ("earliest start in the north", Agg(N.MIN, DateOf(start, True), "t3", (Equals(zone, "north"),))),
+              ("latest start of each zone", Breakdown(N.MAX, DateOf(start, True), "t3", (zone,))), ("first start of each day", Breakdown(N.MIN, DateOf(start, True), "t3", (start,))), ("last start of each month", Breakdown(N.MAX, DateOf(start, True), "t3", (start,), grain=N.GRAIN_MONTH)),
+              ("last trip of each zone to start", dataclasses.replace(began, each=zone)), ("first trip of each day to start", dataclasses.replace(began, direction=N.LOWEST, each=start)), ("start of the longest trip of each zone", dataclasses.replace(began, measure=miles, shown=(start,), timed=(start,), each=zone)),
+              ("whether the first trip was b", Check(N.IS, dataclasses.replace(began, direction=N.LOWEST), op=N.EQ, text="b")), ("whether the last trip was the longest", Check(N.SAME, began, right=dataclasses.replace(began, measure=miles))),
+              *((f"{unit} from the first start to the last", ends(unit)) for unit in ("hours", "minutes", "weeks")), ("weeks from the first start to the last, by the day", ends("weeks", False)), ("days from the first start to the last", ends(None, False)),
+              ("hours from the first start in the south to the last", ends("hours", where=(Equals(zone, "south"),))), ("hours from the first start to the last, rounded", Stated(ends("hours"), places=1)),
+              ("size of the hours from the last start to the first", Calc(ends("hours").right, N.MINUS, ends("hours").left, magnitude=True, unit="hours")),
+              ("second to last trip as listed", row), ("third trip as listed", dataclasses.replace(row, direction=N.LOWEST, nth=3)), ("second to last trip in the north as listed", dataclasses.replace(row, where=(Equals(zone, "north"),))),
+              ("second to last trip of each zone as listed", dataclasses.replace(row, each=zone)), ("second trip of each zone to start", dataclasses.replace(began, direction=N.LOWEST, nth=2, each=zone))]
+    figure = lambda function, *where, measure=miles: Agg(function, measure, "t3", tuple(where))     # noqa: E731
+    first, second = (InPeriod(R["Start"], PeriodSpan("day", f"2024-01-{day:02d}", f"2024-01-{day:02d}")) for day in (5, 6))
+    long = Compare(miles, N.GT, 9)
+    worked = {"share of all trips": GroupCalc(Calc(trip, N.OVER, trip), True), "share of all miles": GroupCalc(Calc(figure(N.SUM), N.OVER, figure(N.SUM)), True),
+              "share of its trips over 9 miles": GroupCalc(Calc(dataclasses.replace(trip, where=(long,)), N.OVER, trip)), "share of its miles on trips over 9": GroupCalc(Calc(figure(N.SUM, long), N.OVER, figure(N.SUM))),
+              "longest less shortest": GroupCalc(Calc(figure(N.MAX), N.MINUS, figure(N.MIN))), "average less the overall one": GroupCalc(Calc(figure(N.AVG), N.MINUS, figure(N.AVG)), True),
+              "miles of the 5th less the 6th": GroupCalc(Calc(figure(N.SUM, first), N.MINUS, figure(N.SUM, second))),
+              "trips of the 5th less the 6th": GroupCalc(Calc(dataclasses.replace(trip, where=(first,)), N.MINUS, dataclasses.replace(trip, where=(second,)))),
+              "change from the 5th to the 6th": GroupCalc(Calc(Calc(figure(N.SUM, second), N.MINUS, figure(N.SUM, first)), N.OVER, figure(N.SUM, first)))}
+    for title, held in worked.items():
+        cases += [(f"{title}, by zone", Breakdown(GROUP_CALC, held, "t3", (zone,))), (f"zone of the highest {title}", Rank(N.ENTITY_GROUP, "t3", key=zone, function=GROUP_CALC, measure=held))]
+    # one figure over another of several lines, the total of the one over the total of the other (names.RATIO, 2026-12-26)
+    margin = RowArithmetic(RowArithmetic(score, N.MINUS, bonus), N.OVER, score)
+    points = {"bonus over score": RowArithmetic(bonus, N.OVER, score), "margin of score on bonus": margin, "score and bonus over mixed": RowArithmetic(RowArithmetic(score, N.PLUS, bonus), N.OVER, C["Mixed"])}
+    for title, held in points.items():
+        ranked = Rank(N.ENTITY_GROUP, "t0", key=name, function=N.RATIO, measure=held)
+        cases += [(title, Agg(N.RATIO, held, "t0")), (f"{title}, in 2024", Agg(N.RATIO, held, "t0", (in_2024,))), (f"{title}, by name", Breakdown(N.RATIO, held, "t0", (name,))),
+                  (f"{title}, by year", Breakdown(N.RATIO, held, "t0", (C["Day"],), grain=N.GRAIN_YEAR)), (f"{title}, by year and name", Breakdown(N.RATIO, held, "t0", (C["Day"], name), grain=N.GRAIN_YEAR)),
+                  (f"{title}, by quarter above 1", Breakdown(N.RATIO, held, "t0", (C["Day"],), (Compare(score, N.GT, 1),), grain="quarter")),
+                  (f"lowest {title} of a year", Rank(N.ENTITY_GROUP, "t0", N.LOWEST, key=C["Day"], function=N.RATIO, measure=held, grain=N.GRAIN_YEAR, figure=True)),
+                  (f"name of the highest {title}", ranked), (f"two names of the highest {title}", dataclasses.replace(ranked, count=2)), (f"names in the order of {title}", dataclasses.replace(ranked, every=True)),
+                  (f"average {title} of a line", Agg(N.AVG, held, "t0")), (f"name of the line with the highest {title}", Rank(N.ENTITY_LINE, "t0", measure=held, shown=(name,))),
+                  (f"lines whose {title} is above a half", Agg(N.COUNT, None, "t0", (CompareFigure(held, N.GT, 0.5),)))]
+    all_of, of_2024 = Agg(N.RATIO, margin, "t0"), Agg(N.RATIO, margin, "t0", (in_2024,))
+    cases += [("whether the margin is above a fifth", Check(N.VERSUS, all_of, op=N.GT, number=0.2)), ("margin of 2024 less the whole one", Calc(of_2024, N.MINUS, all_of)), ("whether 2024 had the higher margin", Check(N.VERSUS, of_2024, op=N.GT, right=all_of))]
+    # one name or period of two columns set against itself, and two names one way round against the other (2026-12-25)
+    north, to_north = Equals(zone, "north"), Equals(end, "north")
+    south, to_south = Equals(zone, "south"), Equals(end, "south")
+    started, ended = (InPeriod(R[column], PeriodSpan("day", "2024-01-06", "2024-01-06")) for column in ("Start", "End"))
+    for title, function, measure, left, right in (("miles from the north less miles to it", N.SUM, miles, (north,), (to_north,)), ("average miles from the north less those to it", N.AVG, miles, (north,), (to_north,)),
+                                                  ("trips from north to south less those back", N.COUNT, None, (north, to_south), (south, to_north)), ("trips started less trips ended on the 6th", N.COUNT, None, (started,), (ended,)),
+                                                  ("trips over 2 miles from the north less those to it", N.COUNT, None, (Compare(miles, N.GT, 2), north), (Compare(miles, N.GT, 2), to_north))):
+        first, second = Agg(function, measure, "t3", left), Agg(function, measure, "t3", right)
+        cases += [(title, Calc(first, N.MINUS, second)), (f"ratio of {title}", Calc(first, N.OVER, second)), (f"size of {title}", Calc(first, N.MINUS, second, magnitude=True)), (f"whether more: {title}", Check(N.VERSUS, first, op=N.GT, right=second))]
+    cases += [("the scores of 2024 with the bonuses of days seen in 2024", Calc(Agg(N.SUM, score, "t0", (in_2024,)), N.PLUS, Agg(N.SUM, bonus, "t0", (InPeriod(C["Seen"], PeriodSpan(P_YEAR, "2024-01-01", "2024-12-31")),)))),
+              ("trips from the north or to it", Agg(N.COUNT, None, "t3", (Either(north, to_north),)))]
+    # a share against a third, which no decimal writes (semantics.exact), 2026-12-25
+    share = Calc(Agg(N.COUNT, None, "t3", (north,)), N.OVER, Agg(N.COUNT, None, "t3"))
+    cases += [(f"whether the share from the north is {op} {parts} of 3", Check(N.VERSUS, share, op=op, number=parts / 3)) for op in (N.GT, N.GE, N.LT) for parts in (1, 2)]
+    # a name, a number and a year no line holds, alone and beside another condition: a count of 0, a check answered no (2026-12-25)
+    for title, unheld in (("zed", Equals(name, "zed")), ("a score of 3", Equals(C["Score"], 3.0)), ("the year 2011", Equals(C["Year"], 2011.0))):
+        for beside, where in (("", (unheld,)), (" in 2024", (unheld, in_2024))):
+            none = Agg(N.COUNT, None, "t0", where)
+            cases += [(f"count of {title}{beside}", none), (f"any {title}{beside}", Check(N.ANY, none)), (f"no {title}{beside}", Check(N.NO, none))]
+    cases += [("share of its trips over 9 miles, from the south", Breakdown(GROUP_CALC, worked["share of its trips over 9 miles"], "t3", (zone,), (Equals(end, "south"),))),
+              ("two zones of the longest less shortest", Rank(N.ENTITY_GROUP, "t3", key=zone, function=GROUP_CALC, measure=worked["longest less shortest"], count=2))]
     # a number's groups the ranges a question states, a list's items counted apart, periods named one by one, and several
     # columns of a line under one limit (2026-12-25)
     from engine.program.language import CompareEach, InPeriods
-    bands = ("<3", "3-6", "7+")
-    P = {name: Col("t3", _names(catalog, "t3").index(name)) for name in staff["columns"]}
+    bands = "ranges:..<3|3..6|7.."
+    P = {name: Col("t4", _names(catalog, "t4").index(name)) for name in staff["columns"]}
+    L = {name: Col("t5", _names(catalog, "t5").index(name)) for name in calls["columns"]}
+    shares, lengths = "ranges:..<10%|10%..25%|25%<..", "ranges:..<0:05:00|0:05:00..0:15:00|0:15:00<..=..<5|5..15|15<.. minutes"
     winter = InPeriods(C["Day"], (PeriodSpan(P_MONTH, "2024-01-01", "2024-01-31"), PeriodSpan(P_MONTH, "2024-02-01", "2024-02-29")))
-    cases += [("events by range of score", Breakdown(N.COUNT, None, "t0", (score,), bands=bands)),
-              ("average bonus by range of score in 2024", Breakdown(N.AVG, bonus, "t0", (score,), (in_2024,), bands=bands)),
-              ("range of score with the most events", Rank(N.ENTITY_GROUP, "t0", key=score, function=N.COUNT, bands=bands)),
-              ("two ranges of score with the lowest total bonus", Rank(N.ENTITY_GROUP, "t0", N.LOWEST, key=score, function=N.SUM, measure=bonus, bands=bands, count=2)),
-              ("most spoken language", Rank(N.ENTITY_GROUP, "t3", key=P["Languages"], function=N.COUNT, items=True)),
-              ("two languages the fewest on the red team speak", Rank(N.ENTITY_GROUP, "t3", N.LOWEST, (Equals(P["Team"], "red"),), key=P["Languages"], function=N.COUNT, items=True, count=2)),
-              ("different languages", Agg(N.COUNT_DISTINCT, P["Languages"], "t3", items=True)),
+    cases += [("events by range of score", Breakdown(N.COUNT, None, "t0", (score,), grain=bands)),
+              ("events up to 3, of 4 to 5 and over 5", Breakdown(N.COUNT, None, "t0", (score,), grain="ranges:..3|4..5|5<..")),
+              ("events of 1 to 3 and of 7 to 9", Breakdown(N.SUM, bonus, "t0", (score,), grain="ranges:1..3||7..9")),
+              ("events of 3, of 4 to 7 and of 8 and more", Breakdown(N.COUNT, None, "t0", (score,), grain="ranges:3..3|4..7|8..")),
+              ("events under 4 and events over 6", Breakdown(N.COUNT, None, "t0", (score,), grain="ranges:..<4||6<..")),
+              ("average bonus by range of score in 2024", Breakdown(N.AVG, bonus, "t0", (score,), (in_2024,), grain=bands)),
+              ("calls by range of discount", Breakdown(N.COUNT, None, "t5", (L["Discount"],), grain=shares)), ("calls by how long they took", Breakdown(N.COUNT, None, "t5", (L["Took"],), grain=lengths)),
+              ("average length by range of discount", Breakdown(N.AVG, L["Took"], "t5", (L["Discount"],), grain=shares)), ("Dana's calls by length", Breakdown(N.COUNT, None, "t5", (L["Took"],), (Equals(L["Agent"], "dana"),), grain=lengths)),
+              ("range of discount with the longest call", Rank(N.ENTITY_GROUP, "t5", key=L["Discount"], function=N.MAX, measure=L["Took"], grain=shares)),
+              ("range of length with the most calls", Rank(N.ENTITY_GROUP, "t5", key=L["Took"], function=N.COUNT, grain=lengths)),
+              ("range of score with the most events", Rank(N.ENTITY_GROUP, "t0", key=score, function=N.COUNT, grain=bands)),
+              ("two ranges of score with the lowest total bonus", Rank(N.ENTITY_GROUP, "t0", N.LOWEST, key=score, function=N.SUM, measure=bonus, grain=bands, count=2)),
+              ("most spoken language", Rank(N.ENTITY_GROUP, "t4", key=P["Languages"], function=N.COUNT, items=True)),
+              ("two languages the fewest on the red team speak", Rank(N.ENTITY_GROUP, "t4", N.LOWEST, (Equals(P["Team"], "red"),), key=P["Languages"], function=N.COUNT, items=True, count=2)),
+              ("different languages", Agg(N.COUNT_DISTINCT, P["Languages"], "t4", items=True)),
               ("count in january or february 2024", Agg(N.COUNT, None, "t0", (winter,))),
               ("list in january or february 2024", Show("t0", (name,), (winter,), listing=True))]
     for title, (low, high) in {"each of the two above 1": (2, 2), "either of the two above 1": (1, 2), "exactly one of the two above 1": (1, 1), "neither of the two above 1": (0, 0)}.items():
         cases.append((f"list with {title}", Show("t0", (name,), (CompareEach((score, bonus), N.GT, 1, low, high),), listing=True)))
-    # what several columns of a line come to together against a number, every line's own and another column, either first (2026-12-27)
-    from engine.program.language import CompareTogether
-    pair = (score, bonus)
-    for title, condition in {"the two come to more than 9": CompareTogether(pair, N.SUM, N.GT, 9), "the two average at most 4.5": CompareTogether(pair, N.AVG, N.LE, 4.5),
-                             "their total is above the average one": CompareTogether(pair, N.SUM, N.GT, own=N.AVG), "their average is below the median one": CompareTogether(pair, N.AVG, N.LT, own=N.MEDIAN),
-                             "the two come to less than the year": CompareTogether(pair, N.SUM, N.LT, other=C["Year"]), "mixed is above their average": CompareTogether(pair, N.AVG, N.GT, other=C["Mixed"], turned=True)}.items():
-        cases += [(f"count where {title}", Agg(N.COUNT, None, "t0", (condition,))), (f"list where {title}", Show("t0", (name,), (condition,), listing=True))]
+    for title, (columns, bound, low, high, said) in {"at most one of the two above 1": ((score, bonus), 1, 0, 1, N.LIMIT_MOST), "fewer than two of the two above 1": ((score, bonus), 1, 0, 1, N.LIMIT_FEWER),
+                                                     "more than one of the three above 5": ((C["Year"], score, bonus), 5, 2, 3, N.LIMIT_MORE), "more than half of the three above 5": ((C["Year"], score, bonus), 5, 2, 3, N.LIMIT_HALF)}.items():
+        limit = CompareEach(columns, N.GT, bound, low, high, said)
+        cases += [(f"list with {title}", Show("t0", (name,), (limit,), listing=True)), (f"count with {title}", Agg(N.COUNT, None, "t0", (limit,)))]
+    # several figures side by side, of all the lines and of each group, a figure of each of several columns, a row each,
+    # and both ends of one ranking (2026-12-26)
+    marks = Across((score, bonus))
+    opened, clicked = (index_of(catalog.table("t6")).quotients[position] for position in (4, 6))
+    to, mailed = Col("t6", 1), Col("t6", 2)
+    cases += [("the open rate of all the sends", Agg(N.RATIO, opened, "t6")), ("the open rate of the leads", Agg(N.RATIO, opened, "t6", (Equals(to, "leads"),))),
+              ("whether the open rate is above a fifth", Check(N.VERSUS, Agg(N.RATIO, opened, "t6"), op=N.GT, number=0.2)), ("open rate by list", Breakdown(N.RATIO, opened, "t6", (to,))),
+              ("the list with the best click rate", Rank(N.ENTITY_GROUP, "t6", N.HIGHEST, (), clicked, key=to, function=N.RATIO)),
+              ("open rate and click rate by list", Breakdown(N.RATIO, opened, "t6", (to,), also=((N.RATIO, clicked),))), ("sends, how many went out and the open rate, by list", Breakdown(N.COUNT, None, "t6", (to,), also=((N.SUM, mailed), (N.RATIO, opened)))),
+              ("how many went to the leads and their open rate", Breakdown(N.SUM, mailed, "t6", (), (Equals(to, "leads"),), also=((N.RATIO, opened),)))]
+    cases += [("how many events and their total score", Breakdown(N.COUNT, None, "t0", also=((N.SUM, score),))),
+              ("the lowest and the highest score in 2024", Breakdown(N.MIN, score, "t0", where=(in_2024,), also=((N.MAX, score),))),
+              ("the first and the last day", Breakdown(N.MIN, DateOf(C["Day"]), "t0", also=((N.MAX, DateOf(C["Day"])),))),
+              ("events and different names of each year", Breakdown(N.COUNT, None, "t0", (C["Day"],), grain=N.GRAIN_YEAR, also=((N.COUNT_DISTINCT, name),))),
+              ("total score and average bonus of each quarter", Breakdown(N.SUM, score, "t0", (C["Day"],), grain="quarter", also=((N.AVG, bonus),))),
+              ("events and total bonus of each range of score", Breakdown(N.COUNT, None, "t0", (score,), grain=bands, also=((N.SUM, bonus),))),
+              ("median and spread of the score for each name", Breakdown(N.MEDIAN, score, "t0", (name,), also=((N.DEVIATION, score),))),
+              ("total of each desk in its currency and how many", Breakdown(N.SUM, amount, "t1", (D["Desk"],), unit=D["Currency"], also=((N.COUNT, None),))),
+              ("average of the score and of the bonus", Breakdown(N.AVG, marks, "t0", by_column=True)),
+              ("lowest and highest of the score and of the bonus in 2024", Breakdown(N.MIN, marks, "t0", where=(in_2024,), by_column=True, also=((N.MAX, marks),))),
+              ("how many are above 5 in the score and in the bonus", Breakdown(N.COUNT, marks, "t0", by_column=True, bounds=(N.GT, 5.0))),
+              ("the highest and the lowest score", Rank(N.ENTITY_LINE, "t0", N.HIGHEST, (), score, (name,), ends=True)),
+              ("the names with the most and the fewest points", Rank(N.ENTITY_GROUP, "t0", N.HIGHEST, (), score, key=name, function=N.SUM, ends=True)),
+              ("the years with the most and the fewest events", Rank(N.ENTITY_GROUP, "t0", key=C["Day"], function=N.COUNT, grain=N.GRAIN_YEAR, ends=True)),
+              ("the zones with the longest and the shortest gap", Rank(N.ENTITY_GROUP, "t3", key=zone, function=GROUP_CALC, measure=worked["longest less shortest"], ends=True))]
     # several figures side by side, of each group, of each of several columns and of all the lines; both ends of a ranking;
-    # ranges stated in thousands over figures in thousands; either of two ranges, and what lies outside one; two days of a
+    # ranges stated in thousands over figures in full; either of two ranges, and what lies outside one; two days of a
     # line held against each other, and a line's own against a named line's (2026-12-26)
-    from engine.program.language import BY_DAY, BY_MOMENT
-    both, day, pay, in_thousands = Across((score, bonus)), DateOf(C["Day"]), P["Pay"], {"bands": ("<30k", "30k-50k", ">50k"), "band_unit": "e3"}
-    cases += [("lines, total and average pay for each team", Breakdown(N.COUNT, None, "t3", (P["Team"],), also=((N.SUM, pay), (N.AVG, pay)))),
+    both, day, pay, in_thousands = Across((score, bonus)), DateOf(C["Day"]), P["Pay"], {"grain": "ranges:..<30|30..50|50<..=..<30000|30000..50000|50000<.."}
+    cases += [("lines, total and average pay for each team", Breakdown(N.COUNT, None, "t4", (P["Team"],), also=((N.SUM, pay), (N.AVG, pay)))),
               ("lowest and highest score", Breakdown(N.MIN, score, "t0", also=((N.MAX, score),))),
               ("lines and highest score in 2024", Breakdown(N.COUNT, None, "t0", (), (in_2024,), also=((N.MAX, score),))),
               ("first and last day", Breakdown(N.MIN, day, "t0", also=((N.MAX, day),))),
@@ -3154,9 +3453,9 @@ def _census():
               ("lowest and highest of each of score and bonus in 2024", Breakdown(N.MIN, both, "t0", (), (in_2024,), also=((N.MAX, both),), by_column=True)),
               ("lines below 5 in each of score and bonus", Breakdown(N.COUNT, both, "t0", by_column=True, bounds=(N.LT, 5))),
               ("lines of at least 6 in each of score and bonus in 2024", Breakdown(N.COUNT, both, "t0", (), (in_2024,), by_column=True, bounds=(N.GE, 6))),
-              ("staff by range of pay in thousands", Breakdown(N.COUNT, None, "t3", (pay,), **in_thousands)),
-              ("average pay by range of pay in thousands", Breakdown(N.AVG, pay, "t3", (pay,), **in_thousands)),
-              ("range of pay in thousands with the most staff", Rank(N.ENTITY_GROUP, "t3", key=pay, function=N.COUNT, **in_thousands)),
+              ("staff by range of pay in thousands", Breakdown(N.COUNT, None, "t4", (pay,), **in_thousands)),
+              ("average pay by range of pay in thousands", Breakdown(N.AVG, pay, "t4", (pay,), **in_thousands)),
+              ("range of pay in thousands with the most staff", Rank(N.ENTITY_GROUP, "t4", key=pay, function=N.COUNT, **in_thousands)),
               ("highest and lowest score", Rank(N.ENTITY_LINE, "t0", measure=score, shown=(name,), ends=True)),
               ("highest and lowest bonus in 2024", Rank(N.ENTITY_LINE, "t0", where=(in_2024,), measure=bonus, shown=(name, C["Day"]), ends=True)),
               ("names of the last and the first day", Rank(N.ENTITY_LINE, "t0", measure=day, shown=(name,), ends=True)),
@@ -3166,11 +3465,11 @@ def _census():
               ("which of score and bonus is highest and which lowest", Rank(N.ENTITY_PEER, "t0", peers=(score.position, bonus.position), ends=True)),
               ("which of score and bonus is highest and which lowest for bob", Rank(N.ENTITY_PEER, "t0", where=(Equals(name, "bob"),), peers=(score.position, bonus.position), ends=True))]
     ways = {"in either of two ranges": Either(Between(score, 2, 4), Between(score, 7, 9)), "in a range or above a number": Either(Between(score, 2, 4), Compare(score, N.GT, 6)),
-            "below a number or in a range": Either(Compare(score, N.LT, 3), Between(score, 6, 7)), "seen before bob": CompareLine(C["Seen"], N.LT, name, "bob", dated=BY_MOMENT),
-            "seen after its day": CompareColumns(C["Seen"], N.GT, C["Day"], dated=BY_DAY), "seen on its day": CompareColumns(C["Seen"], N.EQ, C["Day"], dated=BY_DAY)}
+            "below a number or in a range": Either(Compare(score, N.LT, 3), Between(score, 6, 7)), "seen before bob": CompareLine(C["Seen"], N.LT, name, "bob", of=N.CELL_MOMENTS),
+            "seen after its day": CompareColumns(C["Seen"], N.GT, C["Day"], of=N.CELL_DAYS), "seen on its day": CompareColumns(C["Seen"], N.EQ, C["Day"], of=N.CELL_DAYS)}
     for said, op in (("after", N.GT), ("on or after", N.GE), ("before", N.LT), ("on or before", N.LE), ("on", N.EQ), ("on another day than", N.NE)):
-        ways[f"{said} bob's day"] = CompareLine(C["Day"], op, name, "bob", dated=BY_DAY)
-        ways[f"closed {said} the day it opened"] = CompareColumns(T["Closed"], op, T["Opened"], dated=BY_DAY)
+        ways[f"{said} bob's day"] = CompareLine(C["Day"], op, name, "bob", of=N.CELL_DAYS)
+        ways[f"closed {said} the day it opened"] = CompareColumns(T["Closed"], op, T["Opened"], of=N.CELL_DAYS)
     for title, condition in ways.items():
         table, shown = ("t2", T["Ticket"]) if title.startswith("closed") else ("t0", name)
         cases += [(f"count where {title}", Agg(N.COUNT, None, table, (condition,))), (f"list where {title}", Show(table, (shown,), (condition,), listing=True))]
@@ -3185,11 +3484,11 @@ def _census():
               ("name with the highest score over bonus", Rank(N.ENTITY_GROUP, "t0", key=name, function=N.RATIO, measure=over)),
               ("year with the lowest score over bonus", Rank(N.ENTITY_GROUP, "t0", N.LOWEST, key=C["Day"], function=N.RATIO, measure=over, **by_year)),
               ("different names by year", Breakdown(N.COUNT_DISTINCT, name, "t0", (C["Day"],), **by_year)),
-              ("staff, different languages and lowest pay for each team", Breakdown(N.COUNT, None, "t3", (P["Team"],), also=((N.COUNT_DISTINCT, languages), (N.MIN, pay)))),
-              ("staff, different teams and highest pay", Breakdown(N.COUNT, None, "t3", also=((N.COUNT_DISTINCT, P["Team"]), (N.MAX, pay)))),
-              ("teams with the most different languages", Rank(N.ENTITY_GROUP, "t3", key=P["Team"], function=N.COUNT_DISTINCT, measure=languages)),
+              ("staff, different languages and lowest pay for each team", Breakdown(N.COUNT, None, "t4", (P["Team"],), also=((N.COUNT_DISTINCT, languages), (N.MIN, pay)))),
+              ("staff, different teams and highest pay", Breakdown(N.COUNT, None, "t4", also=((N.COUNT_DISTINCT, P["Team"]), (N.MAX, pay)))),
+              ("teams with the most different languages", Rank(N.ENTITY_GROUP, "t4", key=P["Team"], function=N.COUNT_DISTINCT, measure=languages)),
               ("year with the highest lowest bonus", Rank(N.ENTITY_GROUP, "t0", key=C["Day"], function=N.MIN, measure=bonus, **by_year)),
-              ("team with the lowest highest pay", Rank(N.ENTITY_GROUP, "t3", N.LOWEST, key=P["Team"], function=N.MAX, measure=pay)),
+              ("team with the lowest highest pay", Rank(N.ENTITY_GROUP, "t4", N.LOWEST, key=P["Team"], function=N.MAX, measure=pay)),
               ("larger of score in millions and bonus in thousands", larger((6, 3), ("Score", "Bonus"))),
               ("smaller of score in thousands and bonus in millions in 2024", larger((3, 6), ("Bonus", "Score"), in_2024)),
               ("score in millions is above bonus in thousands", Check(N.VERSUS, Calc(total(score), N.MINUS, total(bonus), powers=(6, 3)), N.GT, 0.0))]
@@ -3201,7 +3500,6 @@ def _census():
     # of a stretch, what a line comes to against a number, a share by a rate whose cells write a percent, a list in the order
     # of its moments, and whose first or last day it is (2026-12-26). Two tables' figures of one name, "are there more events
     # than tickets", and the months of any year stand under heads the contract refuses, and are no case here yet
-    from engine.program.index import index_of
     from engine.program.language import period_from_name, rest_of
     few = lambda key, grain, **more: Rank(N.ENTITY_GROUP, "t0", more.pop("direction", N.HIGHEST), key=key, grain=grain, count=2, **{"function": N.COUNT, **more})     # noqa: E731
     within = lambda text: (InPeriod(C["Day"], period_from_name(text)),)     # noqa: E731
@@ -3217,12 +3515,43 @@ def _census():
               ("list where bonus times score less its mixed percent is at most 12", Show("t0", (name,), (CompareFigure(net, N.LE, 12.0),), listing=True)),
               ("total of score times bonus, a rate written as a percent", Agg(N.SUM, PercentOf(score, bonus, whole=1), "t0")),
               ("every line by the moment seen, the latest first", Show("t0", tuple(C.values()), listing=True, every=True, order=N.HIGHEST, by=C["Seen"])),
-              ("the moments seen, the latest first", Show("t0", (C["Seen"],), listing=True, timed=True, order=N.HIGHEST))]
+              ("the moments seen, the latest first", Show("t0", (C["Seen"],), listing=True, timed=(C["Seen"],), order=N.HIGHEST))]
     for quantifier, end, said, period in ((N.ANY, N.OWN_FIRST, "first", "2025-03"), (N.NO, N.OWN_LAST, "last", "2024-02")):
         days = within(period)
         whose = Absent(name, name, (InPeriod(C["Day"], rest_of(index_of(catalog.table("t0")).period_held(days[0]), end)),))
         cases.append((f"{quantifier} line whose name's {said} day falls in {period}", Check(quantifier, Agg(N.COUNT, None, "t0", days, absent=whose))))
-    return catalog, [events, desks, tickets, staff], cases
+    # the figures of a list or one figure told in the size a question names for its answer, over the unit its sheet writes
+    # them in: one over 10 to the ``power`` of what is written in 10 to the ``written`` (2026-12-28)
+    plain = dict(cases)
+    cases += [(f"{title}, in 10^{power}" + (f" of 10^{written}" if written else ""), dataclasses.replace(plain[title], power=power, written=written)) for title, power, written in (
+        ("total by name", 3, 0), ("total by desk and currency", 7, 5), ("total score and average bonus of each quarter", 2, 0), ("how many events and their total score", 3, 3), ("average of the score and of the bonus", 2, 0),
+        ("open rate by list", 3, 0), ("score by hour", 6, 3), ("line with the highest ratio of two units", 2, 0), ("every line of 2024 by bonus, the lowest first", 3, 0), ("every month by its events", 2, 0),
+        ("second highest of the scores", 3, 0), ("group with most score", 3, 0), ("peer with most", 2, 0), ("top scorer, a tie Z to A", 3, 0), ("best scorer of each year", 3, 0), ("highest and lowest score", 2, 0),
+        ("top by size", 3, 0), ("the names with the most and the fewest points", 6, 5), ("name with the fewest lines in 2024 of those on at least 1", 2, 0))]
+    by = lambda who: Show("t0", (score,), (Equals(name, who),))     # noqa: E731
+    cases += [("total in thousands", Stated(Agg(N.SUM, score, "t0"), power=3)), ("total of lakhs in crore, rounded", Stated(Agg(N.SUM, score, "t0"), power=7, unit=5, places=2)),
+              ("how far apart two scores are, in hundreds", Stated(Calc(by("bob"), N.MINUS, by("cy"), magnitude=True), power=2)),
+              ("how far apart two scores are, rounded", Stated(Calc(by("bob"), N.MINUS, by("cy"), magnitude=True), places=0)),
+              ("count where in its latest year, in hundreds", Stated(Agg(N.COUNT, None, "t0", (conditions["in its latest year"],)), power=2)),
+              ("top line by profit, a tie Z to A", dataclasses.replace(plain["top line by profit"], tie=N.TIE_DOWN))]
+    # an answer that is a day, said as the part of it the question asks for ("what year was it released", 2026-12-28)
+    day, opened = C["Day"], T["Opened"]
+    cases += [(f"bob's day as its {part}", Show("t0", (day,), (Equals(name, "bob"),), parts=(part,))) for part in N.DAY_SAID]
+    cases += [("the different years of the days", Show("t0", (day,), listing=True, parts=(N.GRAIN_YEAR,))), ("the different months of 2024's days, the latest first", Show("t0", (day,), (in_2024,), listing=True, order=N.HIGHEST, parts=(N.GRAIN_CALENDAR_MONTH,))),
+              ("each name with the weekday of its day", Show("t0", (name, day), listing=True, parts=(None, N.GRAIN_WEEKDAY))),
+              ("the quarter of the best score's day", Rank(N.ENTITY_LINE, "t0", N.HIGHEST, (), score, shown=(day,), parts=(N.GRAIN_QUARTER,))),
+              ("name and week of the second best score's day", Rank(N.ENTITY_LINE, "t0", N.HIGHEST, (), score, shown=(name, day), nth=2, parts=(None, N.GRAIN_WEEK))),
+              ("the months of the two best scores' days", Rank(N.ENTITY_LINE, "t0", N.HIGHEST, (), score, shown=(name, day), count=2, parts=(None, N.GRAIN_MONTH))),
+              ("the years of the best and the worst score's days", Rank(N.ENTITY_LINE, "t0", N.HIGHEST, (), score, shown=(day,), ends=True, parts=(N.GRAIN_YEAR,))),
+              ("the year each ticket was first opened", Rank(N.ENTITY_LINE, "t2", N.LOWEST, (), DateOf(opened), shown=(opened,), each=T["Ticket"], parts=(N.GRAIN_YEAR,))),
+              ("the year of the first day", Rank(N.ENTITY_LINE, "t0", N.LOWEST, (), DateOf(day), shown=(day,), parts=(N.GRAIN_YEAR,))),
+              ("the weekday of 2024's last day", Rank(N.ENTITY_LINE, "t0", N.HIGHEST, (in_2024,), DateOf(day), shown=(day,), parts=(N.GRAIN_WEEKDAY,))),
+              ("the month of the second day", Rank(N.ENTITY_LINE, "t0", N.LOWEST, (), DateOf(day), shown=(day,), nth=2, parts=(N.GRAIN_MONTH,))),
+              ("the month of any year with the most events", Rank(N.ENTITY_GROUP, "t0", N.HIGHEST, key=day, function=N.COUNT, grain=N.GRAIN_CALENDAR_MONTH)),
+              ("months of any year scoring above 6 on average", Groups("t0", day, N.AVG, (), score, N.GT, 6, listing=True, grain=N.GRAIN_CALENDAR_MONTH)),
+              ("every month of any year by its average score", Rank(N.ENTITY_GROUP, "t0", N.LOWEST, (), score, key=day, function=N.AVG, grain=N.GRAIN_CALENDAR_MONTH, every=True)),
+              ("the first month of each year", Rank(N.ENTITY_LINE, "t0", N.LOWEST, (), DateOf(day), shown=(day,), each=day, each_grain=N.GRAIN_YEAR, parts=(N.GRAIN_CALENDAR_MONTH,)))]
+    return catalog, [events, desks, tickets, trips, staff, calls, sends], cases
 
 
 def _parts(node) -> list:
@@ -3280,20 +3609,25 @@ def test_every_program_form_reads_in_the_requests_words() -> None:
     and a condition on a share or on two units in full, and the contract refused a ratio for each group in the sheet's own
     order; a figure that a form works out with no case fails it too. So had the few months, years, weekdays or hours at the
     top, a figure of one table held against another's, what a line comes to against a number and a first or a last day asked
-    about by yes or no, which read right from the start."""
+    about by yes or no, which read right from the start. The figures told in a size (2026-12-28) found three more, one of
+    them alone: the different scores in thousands stood under no record of what they are; a rounded count of the latest
+    year's lines read "anchor 1 calculated"; and the top line by a worked-out figure, ties Z to A, showed Name twice, blank
+    the second time."""
     import typing
 
     from engine.program import language
     from engine.program import names as N
+    from engine.program.execute import run
     from engine.program.lowering import owed
-    from tests.test_datasets import CHECKED, sheet_contract
+    from engine.program.output import cells_used, formula
+    from tests.test_datasets import CHECKED
 
     catalog, uploads, cases = _census()
-    forms = {form for alias in (language.Measure, language.Condition, language.Program) for form in typing.get_args(alias)} | {language.Absent, language.Taken}
+    forms = {form for alias in (language.Measure, language.Condition, language.Program) for form in typing.get_args(alias)} | {language.Absent, language.Taken, language.GroupCalc}
     parts = [part for _title, program in cases for part in _parts(program)]
     covered = {type(part) for part in parts}
     assert forms <= covered, f"forms with no census case: {sorted(form.__name__ for form in forms - covered)}"
-    kinds = {"kept": set(N.KEPT), "anchor": {N.ANYWHERE, N.STARTS, N.OPENS, N.ENDS}, "below": {"", N.SIZE_BELOW, N.FIGURE_BELOW}, "amount": set(N.LINE_AMOUNTS)}
+    kinds = {"kept": set(N.KEPT), "anchor": {N.ANYWHERE, N.STARTS, N.OPENS, N.ENDS, *N.WORDS_AT}, "below": {"", N.SIZE_BELOW, N.FIGURE_BELOW}, "amount": set(N.LINE_AMOUNTS)}
     missing = {field: ways - {getattr(part, field) for part in parts if isinstance(getattr(part, field, None), str)} for field, ways in kinds.items()}
     assert not any(missing.values()), f"kinds of a form with no census case: {missing}"
     switches = {(form, field.name): field.default for form in typing.get_args(language.Program) for field in dataclasses.fields(form) if field.default is not dataclasses.MISSING}
@@ -3303,16 +3637,25 @@ def test_every_program_form_reads_in_the_requests_words() -> None:
     worked = {(type(part).__name__, part.function) for part in parts if type(part) in (language.Agg, language.Breakdown) or type(part) is language.Rank and part.entity == N.ENTITY_GROUP} | beside
     unworked = {(form, function) for form in ("Agg", "Breakdown", "Rank", "beside others") for function in (*N.AGGREGATES, N.RATIO)} - {("beside others", N.COUNT), ("beside others", N.RATIO)} - worked
     assert not unworked, f"figures of a form with no census case: {sorted(unworked)}"
-    records = {}
+    records, shown = {}, {}
     failures = []
     CHECKED.clear()
     for title, program in cases:
-        record = _trail_record(catalog, program)
+        result, tables = _trail_run(catalog, program)
+        record = result.record()
         views = record["views"]
+        # its cells and its formula too, for every form (one with no plain formula states "=NA()")
+        written = formula(program, tables)
+        failures += [f"{title}: {written!r} is no formula"] if not written.startswith("=") else []
+        cells_used(program, tables, run(program, tables).rows)
         served = {"views": views, "deterministic": {"owed": owed(program, catalog), "kept_whole": record["kept_whole"]}}
         records[title] = (views, served)
         failures += [f"{title}: {line}" for line in _census_breaks(views, served, uploads)]
-        failures += [f"{title}, served: {line}" for line in sheet_contract(_response(catalog, program, _served_record(catalog, program)), uploads)]
+        # and with the Result as served: until 2026-12-25 no form was read so, and "the highest average Score of any
+        # Name" headed its averages "Name" on the sheet that groups them, in production too
+        response = _response(catalog, program, _served_record(catalog, program, (result, tables)))
+        shown[title] = response["views"][-1]
+        failures += [f"{title}, served: {line}" for line in _census_breaks(response["views"], response, uploads)]
     assert not failures, failures
     unread = {key for key in CHECKED if key.startswith("not made: a ") and any(what in key for what in ("label it cannot read", "formula it cannot read", "it cannot name", "neither sheet shows", "not shown"))}
     assert not unread, f"the contract read no words of some sheet: {unread}"
@@ -3377,6 +3720,33 @@ def test_every_program_form_reads_in_the_requests_words() -> None:
     assert [(view["op"], view["label"]) for view in days] == [("group_agg", "lowest"), ("group_agg", "highest"), ("cross", "beside MAX(Day)"), ("convert", "calculated"),
                                                               ("select", "result")], days
     assert heads(days[3]) == ["MIN(Day)", "MAX(Day)", "days from [MIN(Day)] to [MAX(Day)]"] and days[-1]["rows"] == [[435]], "2024-01-05 to 2025-03-15, a leap day inside"
+    # the time between two moments of a line: worked out in its unit on a sheet, blank for the trip with no end, then its
+    # figure, its groups or the lines it keeps; a figure in another unit is the column times what one of it is worth
+    trip = records["average trip in minutes"][0]
+    assert [(view["op"], view["label"]) for view in trip] == [("convert", "calculated"), ("group_agg", "average")] and heads(trip[0])[-1] == "minutes from Start to End", trip
+    assert [row[-1] for row in trip[0]["rows"]] == [30.5, 90, 12, 2940, None] and heads(trip[1]) == ["AVERAGE(minutes from Start to End)"] and trip[1]["rows"] == [[768.125]], trip
+    assert sheet("trips of more than an hour", "filter")["label"] == "where hours from Start to End > 1" and sheet("trips of more than an hour", "filter")["lines"] == 2, "b and d"
+    assert sheet("longest trip", "topn")["rows"] == [["d", 2940]] and sheet("average trip by zone", "sort")["rows"] == [["north", 21.25], ["south", 1515]] and sheet("slowest zone", "topn")["rows"] == [["south", 1515]]
+    assert sheet("zones averaging above 30 minutes", "filter", 1)["label"] == "where [AVERAGE(minutes from Start to End)] > 30"
+    assert heads(sheet("average kilometres", "convert"))[-1] == "Miles * 1.609344" and records["average kilometres"][0][-1]["rows"] == [["39.428928"]], records["average kilometres"][0][-1]
+    assert sheet("trips over 10 kilometres", "filter")["lines"] == 3 and sheet("trips of 4 to 20 kilometres", "filter")["lines"] == 4
+    # two cells of a line set against each other: the lines they keep on a sheet, headed by the comparison
+    zones = {name: sheet(f"trips {name}", "filter") for name in ("in one zone", "to another zone", "within a day", "over midnight", "ended after they began")}
+    assert {name: view["lines"] for name, view in zones.items()} == {"in one zone": 2, "to another zone": 2, "within a day": 2, "over midnight": 2, "ended after they began": 4}, {name: view["lines"] for name, view in zones.items()}
+    assert records["average miles of the trips in one zone"][0][-1]["rows"] == [[51.25]], ("a's 2.5 and d's 100", records["average miles of the trips in one zone"][0][-1]["rows"])
+    # a figure worked out from two cells of a line: a column of its own on a sheet, the lines a number keeps by it, and
+    # the test that a line holds it written once
+    ahead = sheet("lines whose score is more than 4 above their bonus", "filter")
+    assert ahead["label"] == "where (Score is a number or Bonus is a number) and (Score - Bonus) > 4" and ahead["lines"] == 2, "Ann's 5 and Cy's 8"
+    assert sheet("average gap between score and bonus", "convert")["columns"][-1] and heads(sheet("average gap between score and bonus", "convert"))[-1] == "abs((Score - Bonus))"
+    assert [row[-1] for row in sheet("average gap between score and bonus", "convert")["rows"]] == [5, 1, 8, 6, 0] and records["average gap between score and bonus"][0][-1]["rows"] == [[4]]
+    assert sheet("average gap of those at least 5 apart", "filter")["label"] == "where (Score is a number or Bonus is a number) and abs((Score - Bonus)) >= 5", sheet("average gap of those at least 5 apart", "filter")["label"]
+    assert sheet("whose score is furthest above their bonus", "topn")["rows"] == [["Cy", 8]] and sheet("whose score and bonus are at least 5 apart", "sort")["rows"] == [["Ann"], ["Cy"], ["Di"]]
+    assert sheet("average score less mixed where both are filled", "filter")["label"] == "where Score is a number and Mixed is a number" and records["average score less mixed where both are filled"][0][-1]["rows"] == [[-16.5]], "Ann's -5 and Di's -28"
+    assert sheet("lines below 0 where both are filled", "filter")["label"] == "where Score is a number and Mixed is a number and (Score - Mixed) < 0"
+    views, served = records["average trip in minutes"]
+    views[-1]["rows"] = [[614.5]]
+    assert _census_breaks(views, served, uploads), "614.5 minutes, the five trips' share, passed for the 768.125 the four that ended average"
     # a date column's different years: each line's year a column of its own, headed as a grouping's key is, then the
     # count of the different ones; its months the same, of the lines a condition keeps
     covered = records["different years of the days"][0]
@@ -3417,7 +3787,38 @@ def test_every_program_form_reads_in_the_requests_words() -> None:
     days = sheet("weekday with most events", "group_agg")
     assert heads(days) == ["day of the week of Day", "number of lines"] and days["rows"] == [["Tuesday", 1], ["Friday", 1], ["Saturday", 3]], days
     assert sheet("weekday with most events", "topn")["rows"] == [["Saturday", 3]]
+    months = sheet("the month of any year with the most events", "group_agg")
+    assert heads(months) == ["calendar month of Day", "number of lines"] and months["rows"] == [["January", 1], ["February", 2], ["March", 2]], "a month by its name on every sheet, as the Result says it, in the year's order"
     assert sheet("score by weekday", "sort")["rows"] == [["Tuesday", 9], ["Friday", 7], ["Saturday", 12]], "the days in a week's order, not the alphabet's"
+    # groups no column lists: a calculated sheet first, each line's group beside the value it is of, then each group under
+    # its own words, by hand; counted, they are listed first; and the contract works each line's group out for itself, so
+    # a group moved to a neighbour is refused, on either sheet
+    grouped = {"quarter": ("quarter of Day", [["2024-Q1", 3], ["2025-Q1", 2]]), "half_year": ("half-year of Day", [["2024-H1", 3], ["2025-H1", 2]]),
+               "week": ("week (from Monday) of Day", [["2024-01-01", 1], ["2024-02-05", 1], ["2024-02-19", 1], ["2025-02-24", 1], ["2025-03-10", 1]]),
+               "weekend": ("weekday or weekend of Day", [["Weekday", 2], ["Weekend", 3]]), "years:10": ("decade of Year", [["2010-2019", 1], ["2020-2029", 4]]),
+               "width:5": ("range of Score (5 wide)", [["0-4", 2], ["5-9", 3]]), "ranges:..<4|4..8|8..": ("range of Score (<4, 4-8, 8+)", [["<4", 1], ["4-8", 3], ["8+", 1]])}
+    for grain, (head, rows) in grouped.items():
+        view = sheet(f"count by {grain}", "group_agg")
+        lowest = [] if grain in ("quarter", "half_year", "week", "weekend") else ["MIN(Year)" if grain == "years:10" else "MIN(Score)"]     # ranges stand by the lowest number each holds, on their sheet: "110-119" after "20-29"
+        assert heads(view) == [head, "number of lines", *lowest] and sorted(row[:2] for row in view["rows"]) == sorted(rows), (grain, heads(view), view["rows"])
+        counted = records[f"number of {grain}"][0]
+        assert [op["op"] for op in counted] == ["convert", "group_agg", "group_agg"] and heads(counted[1]) == [head, "number of lines"] and heads(counted[2]) == [f"COUNT(DISTINCT {head})"] and counted[2]["rows"] == [[len(rows)]], counted
+        views, served = records[f"count by {grain}"]
+        beside = views[0]
+        assert beside["op"] == "convert" and beside["label"] == head, (grain, beside["op"], beside["label"])
+        at = heads(beside).index(head)
+        assert heads(beside)[at - 1] == head[head.index(" of ") + len(" of "):].partition(" (")[0], (grain, heads(beside))
+        groups = [row[at] for row in beside["rows"]]
+        assert sorted([group, groups.count(group)] for group in set(groups)) == sorted(rows), (grain, beside["rows"])
+        moved = {"2024-Q1": "2024-Q2", "2024-H1": "2024-H2", "2024-01-01": "2023-12-25", "Weekday": "Holiday", "2010-2019": "2000-2009", "0-4": "10-14", "<4": "<5"}
+        held, beside["rows"][0][at] = beside["rows"][0][at], "2030"
+        assert any("which is in" in line for line in _census_breaks(views, served, uploads)), (grain, beside["rows"], "a wrong group beside its value passed")
+        beside["rows"][0][at] = held
+        table = next(shown for shown in views if shown["op"] == "group_agg")
+        table["rows"][0][0] = moved.get(table["rows"][0][0], "2030")
+        assert any("is no group" in line or "group keys" in line for line in _census_breaks(views, served, uploads)), (grain, table["rows"], "a wrong group passed")
+    assert sheet("months with more than one event", "filter")["rows"] == [["2024-02", 2], ["2025-03", 2]] and records["years with one event"][0][-1]["rows"] == [[0]]
+    assert records["place of a quarter"][0][-1]["rows"] == [[1]] and records["place of a year"][0][-1]["rows"] == [[1]], "20 points in 2024, 8 in 2025"
     # a percentile and a correlation: one sheet of the figure, headed with both its arguments as a spreadsheet writes
     # them, below the filtered sheet where a condition keeps lines
     ninetieth = records["90th percentile of score"][0]
@@ -3452,7 +3853,7 @@ def test_every_program_form_reads_in_the_requests_words() -> None:
     assert records["currencies with the most and the fewest lines"][0][-1]["rows"] == [["USD", 3], ["EUR", 1]] and records["which of score and bonus is highest and which lowest"][0][-1]["rows"] == [["Score", 28], ["Bonus", 22]]
     # ranges stated in thousands over figures in thousands are named in the column's own figures
     ranged = records["staff by range of pay in thousands"][0]
-    assert ranged[0]["label"] == "range of Pay: <30, 30-50, >50" and [row[-1] for row in ranged[0]["rows"]] == ["30-50", "30-50", "<30", "30-50", "30-50", "<30", ">50"], ranged[0]
+    assert ranged[0]["label"] == "range of Pay (<30, 30-50, >50)" and [row[-1] for row in ranged[0]["rows"]] == ["30-50", "30-50", "<30", "30-50", "30-50", "<30", ">50"], ranged[0]
     assert ranged[-1]["rows"] == [["<30", 2], ["30-50", 4], [">50", 1]] and [row[0] for row in records["average pay by range of pay in thousands"][0][-1]["rows"]] == ["<30", "30-50", ">50"]
     # either of two ranges, two days of a line, and a line's day against a named line's
     kept = sheet("count where in either of two ranges", "filter")
@@ -3466,7 +3867,7 @@ def test_every_program_form_reads_in_the_requests_words() -> None:
     # order, or the top one alone; the different values of a group under a head of their own; the larger of two totals in
     # two units, each in full, 1 where the first is above, which the Result says by its name; a condition's own figure
     ratio = records["score over bonus for each name"][0]
-    assert [(view["op"], view["label"]) for view in ratio] == [("group_agg", "total"), ("convert", "ratios"), ("sort", "sorted")] and heads(ratio[1]) == ["Name", "SUM(Score)", "SUM(Bonus)", "[SUM(Score)] / [SUM(Bonus)]"], ratio
+    assert [(view["op"], view["label"]) for view in ratio] == [("group_agg", "total"), ("convert", "calculated"), ("sort", "sorted")] and heads(ratio[1]) == ["Name", "SUM(Score)", "SUM(Bonus)", "[SUM(Score)] / [SUM(Bonus)]"], ratio
     assert ratio[2]["rows"] == [["Ann", 3.5], ["Bob", "0.8"], ["Cy", 9], ["Di", 0.25], ["Bo", 1]], ratio[2]
     last = {title: records[title][0][-1]["rows"] for title in ("score over bonus in 2024", "name with the highest score over bonus", "different names by year", "staff, different languages and lowest pay for each team", "staff, different teams and highest pay",
                                                                "teams with the most different languages", "year with the highest lowest bonus", "team with the lowest highest pay")}
@@ -3477,10 +3878,11 @@ def test_every_program_form_reads_in_the_requests_words() -> None:
     assert heads(records[larger][0][-1]) == [f"(({in_full}) > 0) - (({in_full}) < 0)"] and [records[title][0][-1]["rows"] for title in (larger, smaller)] == [[[1]], [[-1]]], records[larger][0][-1]
     named = [_response(catalog, program, _served_record(catalog, program))["result"]["rows"] for title, program in cases if title in (larger, smaller)]
     assert named == [[["Score"]], [["Score"]]], named
-    for title, figure, lines in (("bonus percent of score is above 0.1", "((Score * Bonus) / 100) > 0.1", 4), ("score less bonus is over half of score", "((Score - Bonus) / Score) > 0.5", 2),
-                                 ("score in thousands less bonus is below 5000", "((Score * 1000) - Bonus) < 5000", 2), ("score in thousands is above bonus in millions", "((Score * 1000) - (Bonus * 1000000)) > 0", 0)):
+    both, either = "Score is a number and Bonus is a number", "(Score is a number or Bonus is a number)"     # a product and a share need both cells, a difference one of them
+    for title, held, figure, lines in (("bonus percent of score is above 0.1", both, "((Score * Bonus) / 100) > 0.1", 4), ("score less bonus is over half of score", f"{both} and Score != 0", "((Score - Bonus) / Score) > 0.5", 2),
+                                       ("score in thousands less bonus is below 5000", either, "((Score * 1000) - Bonus) < 5000", 2), ("score in thousands is above bonus in millions", either, "((Score * 1000) - (Bonus * 1000000)) > 0", 0)):
         kept = sheet(f"count where {title}", "filter")
-        assert (kept["label"], kept["lines"]) == (f"where Score is a number and Bonus is a number and {figure}", lines) and records[f"count where {title}"][0][-1]["rows"] == [[lines]], kept
+        assert (kept["label"], kept["lines"]) == (f"where {held} and {figure}", lines) and records[f"count where {title}"][0][-1]["rows"] == [[lines]], kept
     # the checks can fail: each damage is refused
     views, served = records["bob's score is 4"]
     views[-1]["columns"] = ["value_1 = 4"]
@@ -3511,6 +3913,10 @@ def test_every_program_form_reads_in_the_requests_words() -> None:
     views, served = records["weekday with most events"]
     views[0]["rows"][2][0] = "Sunday"     # March 1 and 15 of 2025 and February 10 of 2024 are Saturdays
     assert any("is no group" in line for line in _census_breaks(views, served, uploads)), _census_breaks(views, served, uploads)
+    for wrong in ("April", 3):     # March 2025 has two days, April none; the month's number is no name of it
+        views, served = copy.deepcopy(records["the month of any year with the most events"])
+        views[0]["rows"][2][0] = wrong
+        assert _census_breaks(views, served, uploads), f"a month shown as {wrong} passed"
     views, served = records["score by weekday"]
     views[-1]["rows"].reverse()
     assert any("against its order" in line for line in _census_breaks(views, served, uploads)), _census_breaks(views, served, uploads)
@@ -3547,6 +3953,88 @@ def test_every_program_form_reads_in_the_requests_words() -> None:
     views, served = records["count where in its latest year"]
     views[1]["rows"] = [[2024]]
     assert _census_breaks(views, served, uploads), "2024 passed for the latest year of days that reach 2025"
+    # how many different values of another column each group holds, by hand over the trips below 50 miles: a and c start
+    # north and end north and south; b starts south and ends north, e ends nowhere
+    by_hand = {"different end zones of each zone": [["north", 2], ["south", 1]], "different names of each month": [["2024-01", 1], ["2024-02", 2], ["2025-03", 2]], "different scores of each quarter": [["2024-Q1", 3], ["2025-Q1", 2]],
+               "zone with the most different end zones": [["north", 2]], "zone with the fewest different end zones": [["south", 1]], "how many end zones that zone has": [[2, "north"]],
+               "two zones with the most different end zones": [["north", 2], ["south", 1]], "zones of more than one end zone": [[1]], "which zones have one end zone": [["south"]], "zones of at least 2 end zones": [[2]],
+               "any zone of more than 2 end zones": [["No"]], "average different end zones of a zone": [[2]]}
+    # and a figure worked out of two: 2 of the 5 trips and 5.5 of the 122.5 miles start north, 3 and 117 south; b's 10 and
+    # d's 100 are over 9; on the 5th a drove 2.5 and b 10, on the 6th c drove 3
+    north_south = lambda north, south: [["north", north], ["south", south]]     # noqa: E731
+    by_hand |= {"share of all trips, by zone": north_south(0.4, 0.6), "share of all miles, by zone": north_south(5.5 / 122.5, 117 / 122.5), "share of its trips over 9 miles, by zone": north_south(0, 2 / 3),
+                "share of its miles on trips over 9, by zone": north_south(0, 110 / 117), "longest less shortest, by zone": north_south(0.5, 93), "average less the overall one, by zone": north_south(-21.75, 14.5),
+                "miles of the 5th less the 6th, by zone": north_south(-0.5, 10), "change from the 5th to the 6th, by zone": north_south(0.2, -1), "zone of the highest change from the 5th to the 6th": [["north", 0.2]],
+                "zone of the highest share of its trips over 9 miles": [["south", 2 / 3]], "bonus over score, by year": [["2024", 0.4], ["2025", 1.75]], "margin of score on bonus, by year": [["2024", 0.6], ["2025", -0.75]],
+                "lowest margin of score on bonus of a year": [[-0.75, "2025"]], "share of its trips over 9 miles, from the south": north_south(0, 1), "two zones of the longest less shortest": [["south", 93], ["north", 0.5]]}
+    # one total over another: 28 points and 22 of bonus in all, 20 and 8 in 2024, 8 and 14 in 2025; Cy's 8 of 9 the best; and a line's own, of which 5/7, -1/4, 8/9, -3 and 0 average
+    by_hand |= {"bonus over score": [[22 / 28]], "margin of score on bonus": [[6 / 28]], "margin of score on bonus, in 2024": [[0.6]], "name of the highest margin of score on bonus": [["Cy", 8 / 9]], "margin of 2024 less the whole one": [[0.6 - 6 / 28]],
+                "average margin of score on bonus of a line": [[(5 / 7 - 1 / 4 + 8 / 9 - 3) / 5]], "score and bonus over mixed": [[50 / 42]], "score and bonus over mixed, by year": [["2024", 28 / 12], ["2025", 22 / 30]]}
+    # and by the moments the trips' cells write: b, then a, started on the 5th, c on the 6th, d and e together at ten on the 7th
+    fifth, tenth = "2024-01-05 23:50:00", "2024-01-07 10:00:00"
+    by_hand |= {"last trip to start": [["d", tenth], ["e", tenth]], "first trip to start": [["b", "2024-01-05 08:00:00"]], "second trip to start": [["a", fifth]], "last trip of the 5th": [["a", fifth]],
+                "start of the longest trip": [[tenth, 100]], "when trip a started": [[fifth]], "when trip a started and ended": [[fifth, "2024-01-06 00:20:30"]], "different starts in the north": [[fifth], ["2024-01-06 08:00:00"]],
+                "latest start": [[tenth]], "earliest start in the north": [[fifth]], "latest start of each zone": north_south("2024-01-06 08:00:00", tenth),
+                "first start of each day": [["2024-01-05", "2024-01-05 08:00:00"], ["2024-01-06", "2024-01-06 08:00:00"], ["2024-01-07", tenth]], "last trip of each zone to start": [["north", "c", "2024-01-06 08:00:00"], ["south", "d", tenth], ["south", "e", tenth]],
+                "whether the first trip was b": [["Yes"]], "hours from the first start to the last": [[50]], "minutes from the first start to the last": [[3000]], "weeks from the first start to the last": [[50 / 168]],
+                "weeks from the first start to the last, by the day": [[2 / 7]], "days from the first start to the last": [[2]], "size of the hours from the last start to the first": [[50]],
+                "second to last trip as listed": [["d"]], "third trip as listed": [["c"]], "second to last trip in the north as listed": [["a"]], "second to last trip of each zone as listed": north_south("a", "d")}
+    # and by heading, each over its lines as this sheet's compile reads them, its subtotals among them: East 1 USD,
+    # West 2 EUR and 3 under Steel; North 4 USD, South 5 USD, 9 and 12 under Concrete
+    steel_concrete = lambda steel, concrete: [["Steel", *steel], ["Concrete", *concrete]]     # noqa: E731
+    by_hand |= {"highest amount under each heading": steel_concrete([3], [12]), "dollar desks under each heading": steel_concrete([1], [2]), "different currencies under each heading": steel_concrete([2], [1]),
+                "heading with the highest dollar total": [["Concrete", 9]], "top dollar desk under each heading": [["Concrete", "South", 5], ["Steel", "East", 1]],
+                "top currency under each heading": [["Concrete", "USD", 9], ["Steel", "EUR", 2]], "dollar desks with their heading": [["Steel", "East"], ["Concrete", "North"], ["Concrete", "South"]]}
+    # and by the ranges a question states on a column's own scale: discounts of 5, 10, 12.5, 30 and 41%, calls of 4:00,
+    # 5:00, 12:30, 31:10 and 1:10:00, and one of neither
+    by_hand |= {"calls by range of discount": [["<10%", 1], ["10%-25%", 2], [">25%", 2]], "calls by how long they took": [["<0:05:00", 1], ["0:05:00-0:15:00", 2], [">0:15:00", 2]],
+                "Dana's calls by length": [["<0:05:00", 1], ["0:05:00-0:15:00", 1], [">0:15:00", 1]], "average length by range of discount": [["<10%", "4:00"], ["10%-25%", "8:45"], [">25%", "50:35"]],
+                "range of discount with the longest call": [[">25%", "1:10:00"]], "range of length with the most calls": [["0:05:00-0:15:00", 2], [">0:15:00", 2]]}
+    for title, expected in by_hand.items():
+        assert _same(shown[title]["rows"], expected), (title, shown[title]["rows"])
+    # a sheet of lines read by their heading shows it before the table's own columns, and a total's sheet names each:
+    # production showed the totals alone, "MAX(Amount)" over 12 and 3, until 2026-12-25
+    assert heads(sheet("top dollar desk under each heading", "filter")) == ["§", "Desk", "Amount", "Currency"] and heads(sheet("highest amount under each heading", "group_agg")) == ["§", "MAX(Amount)"]
+    assert all("§" not in heads(view) for title in ("sum where on line", "total by currency", "count where equals") for view in records[title][0]), "a sheet no heading is read on"
+    # a sheet of lines shows each day with the time its cell writes: two trips "2024-01-05" stood under the last of the
+    # 5th, and 9 to 17 kept lines whose hour no sheet held
+    column = lambda title, op, head: [row[heads(sheet(title, op)).index(head)] for row in sheet(title, op)["rows"]]     # noqa: E731
+    assert column("last trip of the 5th", "filter", "Start") == ["2024-01-05 23:50", "2024-01-05 08:00"] and column("last trip of the 5th", "filter", "End") == ["2024-01-06 00:20:30", "2024-01-05 09:30:00"], sheet("last trip of the 5th", "filter")
+    assert column("count where in a part of the day", "filter", "Seen") == ["2024-02-10 09:15", "2025-03-01 09:40"] and column("count where equals", "filter", "Seen") == ["2024-02-10 09:15"]
+    assert column("trips of more than an hour", "filter", "End") == ["2024-01-05 09:30:00", "2024-01-09 11:00:00"], "a column that writes seconds shows them"
+    # the top group's figure stands first on the Result, and every sheet still heads each column by what it holds
+    figures, overlaid = _served_record(catalog, dict(cases)["how many end zones that zone has"])["views"][-2:]
+    assert heads(figures) == ["Zone", "number of different End zone"] and overlaid["columns"] == ["number of different End zone", "Zone"] and overlaid["sheet_columns"][0] == "COUNT(DISTINCT End zone)", (figures, overlaid)
+    # each rule of these sheets refuses its own damage: a calculated figure and the Result changed together, a figure over
+    # lines its heading leaves out, a group's different values counted one too many, and a group under another's spelling
+    def damaged(title, change):
+        views, served = copy.deepcopy(records[title])
+        change({view["op"]: view for view in views}, views[-1])
+        return _census_breaks(views, served, uploads)
+
+    def set_cell(view, row, column, value):
+        view["rows"][row][column] = value
+
+    ranged = lambda by, row, value: set_cell(by["convert"], row, [at for at, head in enumerate(heads(by["convert"])) if head.startswith("range of ")][0], value)     # noqa: E731
+    refused = {"a discount of 12.5% among those over a quarter": ("calls by range of discount", lambda by, last: ranged(by, 2, ">25%")), "a call of 12:30 among those under five minutes": ("calls by how long they took", lambda by, last: ranged(by, 2, "<0:05:00")),
+               "the shortest calls for the longest": ("range of discount with the longest call", lambda by, last: (set_cell(by["topn"], 0, 0, "<10%"), last.update(rows=[["<10%", "4:00"]]))),
+               "a share of 0.9 on the calculated sheet and the Result": ("share of its trips over 9 miles, by zone", lambda by, last: (set_cell(by["convert"], 1, -1, 0.9), set_cell(last, 1, -1, 0.9))),
+               "3 trips over 9 miles of the south's 2": ("share of its trips over 9 miles, by zone", lambda by, last: set_cell(by["group_agg"], 1, [at for at, head in enumerate(heads(by["group_agg"])) if " where " in head][0], 3)),
+               "two different end zones of the south's one": ("different end zones of each zone", lambda by, last: (set_cell(by["group_agg"], 1, -1, 2), set_cell(last, 1, -1, 2))),
+               "a zone no line writes so": ("different end zones of each zone", lambda by, last: (set_cell(by["group_agg"], 0, 0, "NORTH"), set_cell(last, 0, 0, "NORTH"))),
+               "eight in the morning for the last trip of a day": ("last trip of the 5th", lambda by, last: last.update(rows=[["b", "2024-01-05 08:00"]])),
+               "another time of the same day": ("last trip of the 5th", lambda by, last: set_cell(last, 0, 1, "2024-01-05 23:51")),
+               "a kept line at another time": ("last trip of the 5th", lambda by, last: set_cell(by["filter"], 1, 1, "2024-01-05 09:00")),
+               "a zone's last start an hour early": ("latest start of each zone", lambda by, last: (set_cell(by["group_agg"], 0, 1, "2024-01-06 07:00"), set_cell(last, 0, 1, "2024-01-06 07:00"))),
+               "51 hours of the sheet's 50": ("hours from the first start to the last", lambda by, last: (set_cell(by["convert"], 0, -1, 51), set_cell(last, 0, 0, 51))),
+               "hours told as days": ("size of the hours from the last start to the first", lambda by, last: (set_cell(by["convert"], 0, -1, 2), set_cell(last, 0, 0, 2))),
+               "the last line for the second to last": ("second to last trip in the north as listed", lambda by, last: last.update(rows=[["c"]])),
+               "two headings' figures the other way round": ("highest amount under each heading", lambda by, last: (by["group_agg"]["rows"].reverse(), set_cell(by["group_agg"], 0, 0, "Steel"), set_cell(by["group_agg"], 1, 0, "Concrete"), last.update(rows=[["Steel", 12], ["Concrete", 3]]))),
+               "a desk kept under the other heading": ("top dollar desk under each heading", lambda by, last: set_cell(by["filter"], 0, 0, "Concrete")),
+               "the best desk of a heading named for another": ("top dollar desk under each heading", lambda by, last: last.update(rows=[["Concrete", "South", 5], ["Steel", "South", 5]])),
+               "a heading no row of the sheet writes": ("heading with the highest dollar total", lambda by, last: (set_cell(by["topn"], 0, 0, "Timber"), last.update(rows=[["Timber", 9]])))}
+    for title, (form, change) in refused.items():
+        assert not damaged(form, lambda by, last: None) and damaged(form, change), title
     # the pairs two columns make: the lines that hold both, each pair with its lines, then the pairs counted; ranked, the
     # pairs with their figure and the top one, both cells shown
     counted = records["different pairs of name and mixed"][0]
@@ -3574,7 +4062,191 @@ def test_every_program_form_reads_in_the_requests_words() -> None:
     assert [row[0] for row in kept] == ["Ann", "Bob"], kept
     kept[1] = next(list(row) for row in records["count where compare"][0][0]["rows"] if row[0] == "Cy")     # the upload's own line, of two letters
     assert any("not the lines of" in line for line in _census_breaks(views, served, uploads)), _census_breaks(views, served, uploads)
+    views, served = records["how many are above 5 in the score and in the bonus"]
+    calculated = next(view for view in views if view["op"] == "convert")
+    assert heads(calculated)[-1] == "cell > 5" and calculated["rows"][0][-2:] == [7, 1], calculated["rows"][0]
+    calculated["rows"][0][-1] = 0
+    assert any("'cell > 5' reads 0 where its line gives 1" in line for line in _census_breaks(views, served, uploads)), _census_breaks(views, served, uploads)
     print(f"  PASS  all {len(cases)} program forms read in the request's words, and the census refuses a trail damaged each way")
+
+
+def test_every_figure_told_in_a_size_is_the_plain_one_over_it() -> None:
+    """Every ranking and breakdown of the census, and every program of one number, told in millions of a sheet in thousands,
+    against the same program as the sheet writes it: the same rows in the same order, each figure a size is said of
+    (units.sized_figures) a thousandth of it, every other cell and figure as it was, by the database and by the program the
+    person can run, and as the answer gives them; the heads name the size over those figures alone. A rate beside the total
+    it is made of was worked out of the total in the size until this read them all (2026-12-28). Negative: a program no size
+    is said of refuses one or has no such figure."""
+    from engine.program.execute import answered, run, run_dual
+    from engine.program.language import Agg, Breakdown, Calc, Rank, Show, Stated
+    from engine.program.output import answer_columns
+    from engine.program.units import sized_figures
+    catalog, _uploads, cases = _census()
+    tables = RequestTables(catalog)
+    told, untold, broken = 0, 0, []
+
+    def same(cell, other, factor) -> bool:
+        try:
+            return abs(float(cell) * factor - float(other)) <= 1e-9 * max(1.0, abs(float(other)))
+        except (TypeError, ValueError):
+            return cell == other
+    for title, program in cases:
+        if not isinstance(program, (Rank, Breakdown, Agg, Show, Calc)) or getattr(program, "power", 0):
+            continue
+        said = sized_figures(program, catalog)
+        if not any(said):
+            untold += 1
+            continue
+        told += 1
+        lists = isinstance(program, (Rank, Breakdown))
+        sized = dataclasses.replace(program, power=6, written=3) if lists else Stated(program, power=6, unit=3)
+        plain = run(program, tables).rows
+        ways = [("by the database", plain, run(sized, tables).rows), ("by the program", plain, run_dual(sized, tables).rows)]
+        if lists:
+            turned = lambda rows: [row[::-1] for row in rows] if isinstance(program, Rank) and program.figure else rows     # noqa: B023, E731
+            ways.append(("as answered", turned(answered(program, plain, catalog)), turned(answered(sized, ways[0][2], catalog))))
+            heads = [f"{head} (in millions)" for head in answer_columns(program, catalog)]
+            kept = [head for head, over in zip(answer_columns(sized, catalog), heads) if head == over]
+            broken += [f"{title}: heads {answer_columns(sized, catalog)}"] if len(kept) != sum(said) else []
+        for way, rows, others in ways:
+            first = len(rows[0]) - len(said) if rows else 0
+            if len(rows) != len(others) or any(len(row) != len(other) or not all(same(cell, held, 0.001 if at >= first and said[at - first] else 1) for at, (cell, held) in enumerate(zip(row, other))) for row, other in zip(rows, others)):
+                broken.append(f"{title}, {way}: {rows[:3]} {others[:3]}"[:300])
+    assert not broken and told > 400 and untold > 40, (told, untold, broken[:6])
+
+
+def test_the_sheets_of_a_figure_in_a_size_say_what_they_hold() -> None:
+    """Three sheets the census of the forms found once lists were told in a size (2026-12-28), by hand from the events'
+    scores 7, 4, 9, 2 and 6: the different scores in thousands stand on a sheet that says what they are, where it had a
+    column of no record; the branch of a count of the latest year's lines is no "anchor 1"; and the top line by a worked-out
+    figure, ties Z to A, shows Name once, where a second one stood blank. Contrast: Bob's score beside each line's own is a
+    column of its own, though both are the scores."""
+    catalog, uploads, cases = _census()
+    held = dict(cases)
+
+    def sheets(title) -> dict:
+        trail = _trail_run(catalog, held[title])
+        response = _response(catalog, held[title], _served_record(catalog, held[title], trail))
+        assert not _census_breaks(response["views"], response, uploads), title
+        return {view["label"]: view for view in response["views"]}
+    second = sheets("second highest of the scores, in 10^3")
+    once = second["each Score / 1000 once"]
+    assert sorted(float(row[0]) for row in once["rows"]) == [0.002, 0.004, 0.006, 0.007, 0.009] and once["columns"] == ["Score (in thousands)"], once
+    assert [float(row[0]) for row in second["top results"]["rows"]] == [0.007] and all(badge["kind"] == "derived" for badge in once["column_provenance"])
+    assert not any("anchor" in label for label in sheets("count where in its latest year, in hundreds"))
+    tied = sheets("top line by profit, a tie Z to A")["result"]
+    assert tied["columns"].count("Name") == 1 and all(None not in row for row in tied["rows"]), tied["columns"]
+    beside = next(view for view in sheets("place of bob by score").values() if view["op"] == "cross")
+    assert len(beside["rows"]) == 5 and {str(row[-1]) for row in beside["rows"]} == {"4"} and "Bob" in beside["columns"][-1], (beside["columns"], beside["rows"])
+
+
+def _alike(tabs, name="book"):
+    """(catalog, the uploads) of a workbook of ``tabs`` ({name: rows, the header first}), compiled with no API."""
+    from engine.program.answer import prepare
+    from engine.sheet import workbook_from_json
+
+    _use_fake_reader()
+    prepared = _with_transport(FakeTransport(lambda *a: {}), lambda: prepare(workbook_from_json({"name": name, "tabs": [{"name": tab, "rows": rows} for tab, rows in tabs.items()]})))
+    return prepared.catalog, [{"name": tab, "columns": [str(cell) for cell in rows[0]], "rows": [["" if cell is None else str(cell) for cell in row] for row in rows[1:]]} for tab, rows in tabs.items()]
+
+
+def test_an_answer_over_sheets_alike_starts_with_the_sheet_that_combines_them() -> None:
+    """An answer read over several sheets of one layout starts with one ``combined`` sheet: every line of each, one under
+    another, the tab it came from before its cells, and the later sheets read that one. Until 2026-12-25 "the total of
+    Amount on Aston and Bexley together" showed one sheet, 125, said to be made from Aston, whose own amounts total 80,
+    and Bexley on no sheet at all; 13 of the 1,342 readable benchmark questions are answered over sheets alike. Here a
+    total, a kept total, a figure for each tab, the best line and the best clerk of each, and one tab's total less the
+    other's, each by hand; the two sides of that calculation read one combined sheet. Contrast: an answer read off one
+    of the tabs reads that tab and nothing combined, as does one over two blocks of a single tab; and the contract
+    refuses a line under the other tab's name, one left out, one no tab holds, and a trail that reads one tab alone."""
+    from engine.program.language import Agg, Breakdown, Calc, Col, Compare, DateOf, Equals, Rank, Show
+    from engine.program.names import ENTITY_GROUP, ENTITY_LINE, GE, HIGHEST, MAX, MINUS, SUM
+
+    head = ["Sale", "Sold", "Clerk", "Amount"]
+    tabs = {"Aston": [head, ["s1", "2024-01-05", "Ann", 10.0], ["s2", "2024-02-06", "Bo", 40.0], ["s3", "2024-01-09", "Ann", 30.0]],
+            "Bexley": [["Clerk", "Sale", "Sold", "Amount"], ["Cy", "s4", "2024-03-05", 25.0], ["Bo", "s5", "2024-02-16", 5.0], ["Cy", "s6", "2024-03-01", 15.0]]}
+    catalog, uploads = _alike(tabs)
+    both = next(table for table in catalog.tables if table.merges_tabs)
+    assert both.sheets == ("Aston", "Bexley") and both.sheet_name == "Aston + Bexley", both.sheets
+    tab, sale, sold, clerk, amount = (Col(both.id, position) for position in range(5))
+    assert [both.column_name(position) for position in range(5)] == ["Tab", *head], "the second tab's columns, in another order, joined to the first's"
+    at_least_10 = (Compare(amount, GE, 10.0),)
+    branch = lambda name: Agg(SUM, amount, both.id, (Equals(tab, name),))     # noqa: E731
+    cases = {"total": (Agg(SUM, amount, both.id), ["join", "group_agg"], [[125]]), "total of 10 or more": (Agg(SUM, amount, both.id, at_least_10), ["join", "filter", "group_agg"], [[120]]),
+             "highest of each tab": (Breakdown(MAX, amount, both.id, (tab,)), ["join", "group_agg", "sort"], [["Aston", 40], ["Bexley", 25]]),
+             "latest sale of each tab": (Rank(ENTITY_LINE, both.id, HIGHEST, (), DateOf(sold), (sale,), each=tab), ["join", "topn"], [["Aston", "s2", "2024-02-06"], ["Bexley", "s4", "2024-03-05"]]),
+             "best clerk of each tab, by sales of 10 or more": (Rank(ENTITY_GROUP, both.id, HIGHEST, at_least_10, amount, key=clerk, function=SUM, each=tab), ["join", "filter", "group_agg", "topn"],
+                                                                 [["Aston", "Ann", 40], ["Aston", "Bo", 40], ["Bexley", "Cy", 40]]),
+             "sales of 10 or more": (Show(both.id, (sale,), at_least_10, listing=True), ["join", "filter", "group_agg", "sort"], [["s1"], ["s2"], ["s3"], ["s4"], ["s6"]])}
+    records = {}
+    for title, (program, ops, rows) in cases.items():
+        served = _served_record(catalog, program)
+        assert not _census_breaks(served["views"], served | {"deterministic": _owed_of(program, catalog, served)}, uploads), (title, _census_breaks(served["views"], served | {"deterministic": _owed_of(program, catalog, served)}, uploads))
+        combined, *later = served["views"]
+        assert [view["op"] for view in served["views"]] == ops and _same(served["views"][-1]["rows"], rows), (title, [view["op"] for view in served["views"]], served["views"][-1]["rows"])
+        headers, lines = _sheet(combined)
+        assert combined["inputs"] == ["Aston", "Bexley"] and headers == [("", "Tab"), *(("Aston + Bexley", name) for name in head)] and combined["label"] == "join Aston + Bexley", (title, combined["inputs"], headers, combined["label"])
+        assert [row[:2] for row in lines] == [["Aston", "s1"], ["Aston", "s2"], ["Aston", "s3"], ["Bexley", "s4"], ["Bexley", "s5"], ["Bexley", "s6"]], lines
+        assert not {name for view in later for name in view["inputs"]} & {"Aston", "Bexley"}, (title, [view["inputs"] for view in later])
+        records[title] = (program, served)
+    less = Calc(branch("aston"), MINUS, branch("bexley"))
+    served = _served_record(catalog, less)
+    assert not _census_breaks(served["views"], served | {"deterministic": _owed_of(less, catalog, served)}, uploads), _census_breaks(served["views"], served | {"deterministic": _owed_of(less, catalog, served)}, uploads)
+    assert [view["op"] for view in served["views"]].count("join") == 1 and _same(served["views"][-1]["rows"], [[35]]), "80 less 45, both sides off one combined sheet"
+
+    # one tab's own answer, and two blocks of one tab, combine nothing
+    aston = next(table for table in catalog.tables if not table.merges_tabs and table.tab == "Aston")
+    own = Agg(SUM, Col(aston.id, 3), aston.id)
+    served = _served_record(catalog, own)
+    assert [view["op"] for view in served["views"]] == ["group_agg"] and served["views"][0]["inputs"] == ["Aston"] and _same(served["views"][0]["rows"], [[80]]), served["views"]
+    assert not _census_breaks(served["views"], served | {"deterministic": _owed_of(own, catalog, served)}, uploads)
+    blocks, _uploads = _alike({"Sales": [["Item", "Sold", "", "Item", "Sold"], ["pen", 3.0, None, "pen", 7.0], ["cup", 4.0, None, "cup", 1.0], ["map", 5.0, None, "map", 2.0]]})
+    merged = next(table for table in blocks.tables if table.kind == "family")
+    assert not merged.merges_tabs and merged.column_name(0) == "§" and merged.sheet_name == "Sales", (merged.sheets, merged.column_name(0))
+    assert "join" not in [view["op"] for view in _trail_record(blocks, Agg(SUM, Col(merged.id, 2), merged.id))["views"]]
+
+    # the contract refuses each damage of the combined sheet
+    def damaged(title, change):
+        program, served = records[title]
+        views = copy.deepcopy(served["views"])
+        change(views)
+        return _census_breaks(views, {**served, "views": views, "deterministic": _owed_of(program, catalog, served)}, uploads)
+
+    def moved(views):
+        views[0]["rows"][0][0] = "Bexley"
+
+    def dropped(views):
+        views[0]["rows"].pop()
+        views[0]["lines"] -= 1
+
+    def elsewhere(views):
+        views[0]["rows"][0][0] = "Camden"
+
+    def alone(views):
+        views[0]["inputs"] = ["Aston"]
+        views[0]["column_provenance"][0]["inputs"] = ["Aston"]
+
+    def another(views):
+        views[0]["rows"][5][4] = "16"
+
+    def without(views):
+        views.pop(0)
+        views[0]["inputs"] = ["Aston"]
+
+    for name, change in (("a line under the other tab's name", moved), ("a line left out", dropped), ("a line of no tab", elsewhere), ("one tab alone", alone), ("another amount", another), ("no combined sheet", without)):
+        assert not damaged("total", lambda views: None) and damaged("total", change), name
+    # a trail of one tab alone, sound in itself, under a reading that reads both: only what the reading owes refuses it
+    served = _served_record(catalog, own)
+    breaks = _census_breaks(served["views"], served | {"deterministic": _owed_of(records["total"][0], catalog, served)}, uploads)
+    assert breaks == ["the reading reads ['Aston', 'Bexley'] together; no combined sheet reads each"], breaks
+    print("  PASS  an answer over sheets alike starts with the sheet that combines them, each line under its tab, and one tab's own combines nothing")
+
+
+def _owed_of(program, catalog, record):
+    """What the served record says a trail owes and keeps whole, as serving records it (engine/tables.py _run_member)."""
+    from engine.program.lowering import owed
+
+    return {"owed": owed(program, catalog), "kept_whole": record["kept_whole"]}
 
 
 def _sheet_of(name, rows, times="", typed=None, bold=()):
@@ -3616,8 +4288,9 @@ def test_the_sheet_contract_holds_every_label_and_formula_to_the_lines_of_its_sh
     A rounding says its place on its sheet ("round([SUM(Score)], -1)": 30 stood under "round([SUM(Score)])", whose line gives
     28, 2026-12-26), and a cell under it is a whole number of tens and the nearest one: neither 31, 28 nor 20.
     Contrastive: the sheets as they are break nothing, and "where 2019 > 2017" over two columns so named is read by them.
+    A blank added to a figure counts 0, as a sheet counts an empty cell.
     Negative: what the contract cannot tell it does not refuse: words of no grammar, a column no sheet shows, a sum beside
-    a blank, a moment where a sheet prints the day alone."""
+    a blank that is itself worked out, a moment where a sheet prints the day alone."""
     import copy
     from decimal import Decimal
 
@@ -3629,11 +4302,12 @@ def test_the_sheet_contract_holds_every_label_and_formula_to_the_lines_of_its_sh
     for label, right in {
             "Score > 5 and Name = 'Bo Day'": True, "Score > 5 and Name = 'Ann'": False, "(Score < 3 or Score > 6)": True, "(Score < 3 or Score > 8)": False, "Score > Bonus": False, "(Score > Bonus or Score > 6)": True,
             "Name = 'Ann' or (Score >= 2 and Score <= 8)": True, "none of Score > 5 and Bonus > 5": False, "none of Score > 9 and Bonus > 5": True, "at least 1 of Score > 5, Bonus > 5 and Length > 9:00": True,
-            "exactly 1 of Score > 5 and Bonus > 5": True, "exactly 2 of Score > 5 and Bonus > 5": False, "at most 1 of Score > 5 and Bonus > 5": True, "at most 1 of Score > 5, Score > 6 and Bonus > 5": False, "Start < End": True, "Start > End": False, "Start >= 2024-02-10 and Start <= 2024-02-10": True, "Start < 2024-02-10": False,
+            "exactly 1 of Score > 5 and Bonus > 5": True, "exactly 2 of Score > 5 and Bonus > 5": False, "Start < End": True, "Start > End": False, "Start >= 2024-02-10 and Start <= 2024-02-10": True, "Start < 2024-02-10": False,
             "Length < 11:41": True, "Name contains 'o d'": True, "Name does not contain 'o d'": False, "Name starts with 'bo '": True, "Name ends with 'y'": True, "Name starts with 'day'": False, "Score > [AVERAGE(Score)]": True,
+            "Name contains the word 'day'": True, "Name contains the word 'da'": False, "Name starts with the word 'bo'": True, "Name starts with the word 'day'": False, "Name ends with the words 'bo day'": True, "Name does not contain the word 'o'": True, "Name does not end with the word 'day'": False,
             "Score > (2 * [AVERAGE(Score)])": False, "(Score - 5) >= 2": True, "abs((5 - Score)) = 2": True, "2019 > 2017": False, "2019 < 2017": True, "Men's size = 9 and Score = 7": True, "Name = \"Bo's\"": False,
             "month(Start) = 2": True, "weekday(Start) = 6": True, "days from Start to 2024-03-01 = 20": True, "year of Start = 2024": True, "Name contains 'or' and Score = 7": False, "Name = 'x or y'": False, "Score = 7 (the sheet's total and heading lines left out)": None,
-            "Score = 8 (the sheet's total and heading lines left out)": False, "Region = 'North'": None, "Score > [MAX(Score)]": None, "(Bonus + Score) > 5": None, "row position > 3": None, "2018 > 2017": None, "Start = End": False,
+            "Score = 8 (the sheet's total and heading lines left out)": False, "Region = 'North'": None, "Score > [MAX(Score)]": None, "(Bonus + Score) > 5": True, "((Bonus * Score) + Score) > 5": None, "at most 1 of Score > 5 and Bonus > 5": True, "at most 1 of Score > 5, Score < 9 and Bonus > 5": False, "row position > 3": None, "2018 > 2017": None, "Start = End": False,
             "(Region = 'North' or Score > 5)": True, "(Region = 'North' or Score > 8)": None}.items():
         assert _conditions("where " + label) is not None and _meets(_conditions("where " + label), row, headers) is right, (label, _conditions("where " + label) and _meets(_conditions("where " + label), row, headers), right)
     assert _meets(_conditions("where Start < End"), [*row[:3], "2024-02-10", *row[4:]], headers) is None, "a day alone beside a moment of it: which came first no cell says"
@@ -3642,7 +4316,8 @@ def test_the_sheet_contract_holds_every_label_and_formula_to_the_lines_of_its_sh
         assert _conditions(unread) is None, unread
     heads = tuple(head for _chip, head in headers)
     assert _works("Score - [AVERAGE(Score)]", heads)(row) == Decimal("1.4") and _works("(Score * 2) / 2017", heads)(row) == Decimal("1.75") and _works("Bonus * Score", heads)(row) is None, "a blank times a number is blank"
-    assert _works("Score + Bonus", heads)(row) is UNKNOWN and _works("2018 - 2016", heads) is None and _formula("2018 - 2016", heads)(row) == 2, "figures alone name no column of the sheet"
+    assert _works("Score + Bonus", heads)(row) == 7 and _works("(Bonus * Score) + Score", heads)(row) is UNKNOWN, "a blank added counts 0, one worked out no sheet tells"
+    assert _works("2018 - 2016", heads) is None and _formula("2018 - 2016", heads)(row) == 2 and _works("2019 - 2017", heads)(row) == -5, "figures alone name no column of the sheet"
 
     catalog, uploads, cases = _census()
     programs = dict(cases)
@@ -3677,7 +4352,7 @@ def test_the_sheet_contract_holds_every_label_and_formula_to_the_lines_of_its_sh
                ("sum of first three", "filter", 0, keep("Di"), "shows ['Di'"), ("sum of first three", "filter", 0, drop, "leaves out ['Cy'"), ("count of last three above 5", "filter", 0, keep("Ann"), "shows ['Ann'"),
                ("count where in its earliest month", "group_agg", 0, write(0, "2024-02"), "MIN(month of Day) reads 2024-02"),
                ("score over bonus for each name", "sort", 0, lambda view: view["rows"].sort(key=lambda row: str(row[0])), "follows ['Bo', 6, 6, 1], against its order"), ("score over bonus for each name", "convert", 0, write(-1, 99), "'[SUM(Score)] / [SUM(Bonus)]' reads 99 where its line gives 3.5"),
-               ("score over bonus in 2024", "filter", 0, keep("Di"), "does not meet 'Day <= 2024-12-31'"), ("score over bonus in 2024", "select", 0, write(-1, 9), "t_divided: not 't_ratios''s lines"),
+               ("score over bonus in 2024", "filter", 0, keep("Di"), "does not meet 'Day <= 2024-12-31'"), ("score over bonus in 2024", "select", 0, write(-1, 9), "t_result: not 't_calculated''s lines"),
                ("name with the highest score over bonus", "topn", 0, lambda view: view["rows"].__setitem__(0, ["Ann", 3.5]), "not the lines its order puts first"),
                ("teams with the most different languages", "group_agg", 0, write(1, 9), "COUNT(DISTINCT Languages) reads 9"), ("teams with the most different languages", "topn", 0, drop, "leaves out ['Red'"),
                ("staff, different languages and lowest pay for each team", "group_agg", 0, write(2, 9), "COUNT(DISTINCT Languages) reads 9"), ("larger of score in millions and bonus in thousands", "group_agg", 1, write(0, 99), "SUM(Bonus) reads 99"),
@@ -3700,46 +4375,109 @@ def test_the_sheet_contract_holds_every_label_and_formula_to_the_lines_of_its_sh
 def test_the_sheet_contract_reads_ranges_in_the_unit_their_question_states_them_in() -> None:
     """Ranges stated in percent over a column of fractions, in minutes over "4:55", in thousands over full figures, below
     zero, of hours over "8:15 AM", or with a gap between them were right on their sheets and refused by the contract, which
-    read ranges of plain numbers alone: "'range of Margin' has no number beside it, or no ranges", and 35 "is in '25-34'" of
-    "25-34, 45-54" (2026-12-26). The number beside each is read as the range's mark says, a column of times one way down the
-    column, "1:10" of shifts an hour and ten minutes where that is what they write.
+    read ranges of plain numbers alone, and 35 was "in '25-34'" of "25-34, 45-54" (2026-12-26). Each line's range stands
+    beside its number, both as the column writes them, a column of times one way down the column, "1:10" of shifts an hour
+    and ten minutes where that is what they write.
     Contrastive: a number between one range and the next as written is the lower one's still (17.5 of "12-17, 18-34").
-    Negative: a number under another range, one in the gap given a range, and a sheet named by other ranges than it holds
-    are refused."""
+    Negative: a number under another range, one in the gap given a range, a sheet headed by other ranges than it holds, and
+    ranges that do not stand lowest first are refused."""
+    from engine.program.decoder import DEFAULT_WEIGHTS, Decoder, _Search
+    from engine.program.index import index_of
     from engine.program.language import Breakdown, Col
     from engine.program.names import COUNT
+    from engine.program.scoring import Reading
+    from engine.program.semantics import band_labels, bands_named
+    from engine.program.words import WrittenNumbers, ranges_read
     from engine.sheet.names import IN_HOURS
 
-    sheets = {
-        "percent": (["Margin", "6%", "14%", "10%", "41%", "20.5%"], ("<10", "10-20", ">20"), "%", ["<10%", "10-20%", "10-20%", ">20%", ">20%"]),
-        "out of one": (["Margin", "0.06", "0.14", "0.1", "0.41", "0.205"], ("<10", "10-20", "20-30", "30+"), "%", ["<10%", "10-20%", "10-20%", "30%+", "20-30%"]),
-        "minutes": (["Length", "0:48", "2:00", "4:55", "5:00", "14:12", "11:41"], ("<2", "2-5", "5-10", ">10"), "min", ["<2 min", "2-5 min", "2-5 min", "2-5 min", ">10 min", ">10 min"]),
-        "hours": (["Time", "0:48:10", "2:00:00", "4:55:30", "5:00:00", "1:12:09"], ("<1", "1-3", "3-5"), "h", ["<1 h", "1-3 h", "3-5 h", "3-5 h", "1-3 h"]),
-        "thousands": (["Salary ($k)", "42", "50", "47.5", "75", "96"], ("<50k", "50k-75k", ">75k"), "e3", ["<50", "50-75", "<50", "50-75", ">75"]),
-        "in full": (["Salary", "42000", "50000", "47500", "75000", "96000"], ("30k-50k", "50k-75k", ">75k"), "", ["30k-50k", "30k-50k", "30k-50k", "50k-75k", ">75k"]),
-        "below zero": (["Temperature", "-11", "-5", "0", "4", "-20"], ("-20 to -10", "-10 to 0", "0-10"), "", ["-20 to -10", "-10 to 0", "-10 to 0", "0-10", "-20 to -10"]),
-        "numbers alone": (["Bathrooms", "0", "1", "2", "5", "3", "1.5"], ("0", "1-2", "3-4", "5+"), "", ["0", "1-2", "1-2", "5+", "3-4", "1-2"]),
-        "a gap": (["Age", "25", "34", "35", "44", "45", "54"], ("25-34", "45-54"), "", ["25-34", "25-34", None, None, "45-54", "45-54"]),
-        "the next number": (["Age", "12", "17.5", "18", "44", "55", "54.5"], ("12-17", "18-34", "35-54", "55+"), "", ["12-17", "12-17", "18-34", "35-54", "55+", "35-54"]),
-        "shifts in minutes": (["Worked", "0:20", "0:45", "1:10", "2:05", "0:30"], ("<30", "30-60", ">60"), "min", ["<30 min", "30-60 min", ">60 min", ">60 min", "30-60 min"], IN_HOURS),
-        "shifts in hours": (["Worked", "0:20", "1:45", "2:10", "30:05", "2:00"], ("<1", "1-2", ">2"), "", ["<1", "1-2", ">2", ">2", "1-2"], IN_HOURS),
-        "times of day": (["Start", "8:15 AM", "9:00 AM", "12:20 AM", "12:00 PM", "5:45 PM"], ("<9", "9-12", ">12"), "", ["<9", "9-12", "<9", "9-12", ">12"])}
-    for title, ((head, *cells), bands, unit, right, *times) in sheets.items():
-        catalog, upload = _sheet_of("sheet", [["Item", head], *([f"item {at}", cell] for at, cell in enumerate(cells))], *times)
-        program = Breakdown(COUNT, None, "t0", (Col("t0", 1),), bands=bands, band_unit=unit)
+    sheets = {  # the column, the question's ranges, the unit the units call reads of them, each line's range
+        "percent": (["Margin", "6%", "14%", "10%", "41%", "20.5%"], "under 10%, 10-20% and over 20%", "", ["<10%", "10%-20%", "10%-20%", ">20%", ">20%"]),
+        "out of one": (["Margin", "0.06", "0.14", "0.1", "0.41", "0.205"], "under 10%, 10-20%, 20-30% and 30%+", "", ["<10%", "10%-20%", "10%-20%", "30%+", "20%-30%"]),
+        "minutes": (["Length", "0:48", "2:00", "4:55", "5:00", "14:12", "11:41"], "under 2, 2-5, 5-10 and over 10", "minutes", ["<0:02:00", "0:02:00-0:05:00", "0:02:00-0:05:00", "0:02:00-0:05:00", ">0:10:00", ">0:10:00"]),
+        "hours": (["Time", "0:48:10", "2:00:00", "4:55:30", "5:00:00", "1:12:09"], "under 1, 1-3 and 3-5", "hours", ["<1:00:00", "1:00:00-3:00:00", "3:00:00-5:00:00", "3:00:00-5:00:00", "1:00:00-3:00:00"]),
+        "thousands": (["Salary ($k)", "42", "50", "47.5", "75", "96"], "under 50k, 50k-75k and over 75k", "", ["<50", "50-75", "<50", "50-75", ">75"], "", 3),
+        "in full": (["Salary", "42000", "50000", "47500", "75000", "96000"], "30k-50k, 50k-75k and over 75k", "", ["30000-50000", "30000-50000", "30000-50000", "50000-75000", ">75000"]),
+        "below zero": (["Temperature", "-11", "-5", "0", "4", "-20"], "-20 to -10, -10 to 0 and 0-10", "", ["-20 to -10", "-10 to 0", "-10 to 0", "0-10", "-20 to -10"]),
+        "numbers alone": (["Bathrooms", "0", "1", "2", "5", "3", "1.5"], "0, 1-2, 3-4 or 5+ bathrooms", "", ["0", "1-2", "1-2", "5+", "3-4", "1-2"]),
+        "a gap": (["Age", "25", "34", "35", "44", "45", "54"], "25-34 and 45-54", "", ["25-34", "25-34", None, None, "45-54", "45-54"]),
+        "the next number": (["Age", "12", "17.5", "18", "44", "55", "54.5"], "12-17, 18-34, 35-54 and 55+", "", ["12-17", "12-17", "18-34", "35-54", "55+", "35-54"]),
+        "shifts in minutes": (["Worked", "0:20", "0:45", "1:10", "2:05", "0:30"], "under 30, 30-60 and over 60", "minutes", ["<0:30", "0:30-1:00", ">1:00", ">1:00", "0:30-1:00"], IN_HOURS),
+        "shifts in hours": (["Worked", "0:20", "1:45", "2:10", "30:05", "2:00"], "under 1, 1-2 and over 2", "", ["<1:00", "1:00-2:00", ">2:00", ">2:00", "1:00-2:00"], IN_HOURS),
+        "times of day": (["Start", "8:15 AM", "9:00 AM", "12:20 AM", "12:00 PM", "5:45 PM"], "before 9, 9-12 and after 12", "", ["<9:00", "9:00-12:00", "<9:00", "9:00-12:00", ">12:00"])}
+    for title, ((head, *cells), question, unit, right, *read) in sheets.items():
+        catalog, upload = _sheet_of("sheet", [["Item", head], *([f"item {at}", cell] for at, cell in enumerate(cells))], *read[:1])
+        table = catalog.tables[0]
+        table.units = {1: read[1]} if read[1:] else {}
+        stated = ranges_read(WrittenNumbers(question).plain())[0].name.removeprefix("bands:") + (f" {unit}" if unit else "")
+        grain = _Search(Decoder(catalog), Reading({f"bands:{stated}": 3.0}, question), DEFAULT_WEIGHTS, True, True).ranges_on(table, index_of(table), 1, stated)
+        ranges = band_labels(bands_named(grain.partition(":")[2].partition("=")[0]))
+        program = Breakdown(COUNT, None, "t0", (Col("t0", 1),), grain=grain)
         broken, views, checked = _told_of(catalog, program, [upload])
-        assert not broken and checked.get("ranges beside their numbers") == 1, (title, broken, checked)
+        assert not broken and checked.get("groups beside their values") == 1, (title, broken, checked)
         assert views[0]["op"] == "convert" and [row[-1] for row in views[0]["rows"]] == right, (title, views[0]["rows"], right)
-        assert views[-1]["op"] == "sort" and [row[0] for row in views[-1]["rows"]] == [band for band in views[0]["column_provenance"][-1]["ranges"] if band in right], (title, views[-1]["rows"])
-        other = next(band for band in views[0]["column_provenance"][-1]["ranges"] if band != right[2])
+        assert views[-1]["op"] == "sort" and [row[0] for row in views[-1]["rows"]] == [band for band in ranges if band in right], (title, views[-1]["rows"])
+        other = next(band for band in ranges if band != right[2])
         broken = _told_of(catalog, program, [upload], lambda views: views[0]["rows"][2].__setitem__(-1, other))[0]      # noqa: B023
         assert any(f"reads {other!r} beside" in line for line in broken), (title, other, broken)
-        broken = _told_of(catalog, program, [upload], lambda views: views[0].__setitem__("label", views[0]["label"].rsplit(", ", 1)[0]))[0]
-        assert any("names other ranges than" in line for line in broken), (title, broken)
+        said = views[0]["column_provenance"][-1]["column"]
+        fewer = said.rsplit(", ", 1)[0] + ")"
+
+        def headed(views):
+            """Every sheet that shows the ranges headed by one range fewer."""
+            for view in views:
+                view["columns"] = [column.replace(said, fewer) for column in view["columns"]]      # noqa: B023
+                view["label"] = (view["label"] or "").replace(said, fewer)      # noqa: B023
+                for badge in view.get("column_provenance") or ():
+                    badge["column"] = badge.get("column", "").replace(said, fewer)      # noqa: B023
+        if ranges[-1] in right:
+            broken = _told_of(catalog, program, [upload], headed)[0]
+            assert any("beside" in line and "which is in" in line for line in broken), (title, fewer, broken)
         if len(views[-1]["rows"]) > 2:     # lowest first, by the numbers: a length of 2:00 before one of 11:41
             broken = _told_of(catalog, program, [upload], lambda views: views[-1]["rows"].reverse())[0]
             assert any("against its order" in line for line in broken), (title, broken)
     print(f"  PASS  the sheet contract reads ranges in {len(sheets)} ways a question states them, and refuses a number under another")
+
+
+def test_a_lines_average_is_recomputed_from_the_sheet_that_shows_it() -> None:
+    """The average of a line's cells in several columns is one formula of its sheet, "average(Test 1, Test 2, Test 3, Test
+    4)", the cells it is worked out from beside it, and the contract that recomputes an answer's sheets reads it by its own
+    words: a blank is none of them. By hand: Ann's 80, 70, 90 and 60 average 75, Ben's 50 and 70 60, Dan's three 95, Eve's
+    four 55, and Cat, who sat none, has none. As a figure of each line and of a class, a condition against a number, a goal
+    and the average of them all (71.25), a ranking and a difference; a column whose name holds a comma is one of them.
+    Contrastive: the average of the cells of several lines says so in its heading, no column added across. Negative:
+    another average on the sheet, or a line kept that does not pass, is refused."""
+    from engine.program.language import Across, Agg, AverageAcross, Breakdown, Col, CompareFigure, CompareOwn, Equals, Rank, RowArithmetic, Show
+    from engine.program.names import AVG, COUNT, ENTITY_LINE, GT, HIGHEST, LT, MINUS
+    from engine.program.output import answer_columns
+
+    rows = [["Student", "Class", "Test 1", "Test 2, oral", "Test 3", "Test 4", "Goal"], ["Ann", "A", "80", "70", "90", "60", "74"], ["Ben", "A", "50", "", "70", "", "65"], ["Cat", "B", "", "", "", "", "50"],
+            ["Dan", "B", "90", "95", "", "100", ""], ["Eve", "B", "40", "50", "60", "70", "55"]]
+    catalog, upload = _sheet_of("Grades", rows)
+    t = catalog.tables[0].id
+    student, tests = Col(t, 0), tuple(Col(t, at) for at in range(2, 6))
+    own = AverageAcross(tests)
+    missed = RowArithmetic(own, MINUS, Col(t, 6), both=True)
+    for program, held in ((Breakdown(AVG, own, t, (student,)), [["Ann", 75], ["Ben", 60], ["Dan", 95], ["Eve", 55]]),
+                          (Breakdown(AVG, own, t, (Col(t, 1),)), [["A", 67.5], ["B", 75]]),
+                          (Breakdown(AVG, missed, t, (student,)), [["Ann", 1], ["Ben", -5], ["Eve", 0]]),
+                          (Show(t, (student,), (CompareFigure(own, GT, 60.0),), listing=True), [["Ann"], ["Dan"]]),
+                          (Show(t, (student,), (CompareFigure(missed, LT, 0.0),), listing=True), [["Ben"]]),
+                          (Show(t, (student,), (CompareOwn(own, GT, AVG),), listing=True), [["Ann"], ["Dan"]]),
+                          (Rank(ENTITY_LINE, t, HIGHEST, (), own, (student,)), [["Dan", 95]]),
+                          (Agg(COUNT, None, t, (CompareFigure(own, GT, 60.0),)), [[2]])):
+        broken, views, checked = _told_of(catalog, program, [upload])
+        assert not broken and views[-1]["rows"] == held and not any(what.startswith("not made") for what in checked), (program, broken, views[-1]["rows"], checked)
+    formula = "average(Test 1, Test 2, oral, Test 3, Test 4)"
+    each = Breakdown(AVG, own, t, (student,))
+    _broken, views, checked = _told_of(catalog, each, [upload])
+    assert views[1]["columns"][-1] == formula and checked["calculated columns"] == 1, (views[1]["columns"], checked)
+    assert any(formula in line for line in _told_of(catalog, each, [upload], lambda views: views[1]["rows"][1].__setitem__(-1, 30))[0]), "the two cells over four"
+    kept = Show(t, (student,), (CompareFigure(own, GT, 60.0),), listing=True)
+    assert _told_of(catalog, kept, [upload], lambda views: views[0]["rows"].append(["Ben", "A", "50", None, "70", None, "65"]))[0], "60 is not above 60"
+    of_cells = Agg(AVG, Across(tests), t, (Equals(student, "ben"),), cells=True)
+    broken, views, _checked = _told_of(catalog, of_cells, [upload])
+    assert not broken and views[-1]["rows"] == [[60]] and answer_columns(of_cells, catalog) == ("average cell in Test 1 to Test 4",), (broken, views[-1], answer_columns(of_cells, catalog))
+    print("  PASS  a line's average is read back from its sheet, a blank none of its cells")
 
 
 def test_the_sheet_contract_orders_lines_by_the_time_of_a_day() -> None:
@@ -3771,8 +4509,8 @@ def test_the_sheet_contract_orders_lines_by_the_time_of_a_day() -> None:
         assert any("not the lines its order puts first" in line for line in broken), broken
     of_a_day = ["j1", "j2", "j3"]     # as the sheet writes them: 09:15, 08:30, 18:05
     for order, jobs in ((HIGHEST, ["j4", "j3", "j1", "j2"]), (LOWEST, ["j2", "j1", "j3", "j4"])):
-        moments, days = Show("t0", (started,), listing=True, order=order, timed=True), Show("t0", (started,), listing=True, order=order)
-        lines = Show("t0", (job, started), listing=True, every=True, order=order, by=started)
+        moments, days = Show("t0", (started,), listing=True, order=order, timed=(started,)), Show("t0", (started,), listing=True, order=order)
+        lines = Show("t0", (job, started), listing=True, every=True, order=order, by=started, timed=(started,))
         began = dict(upload["rows"])
         broken, views, checked = _told_of(catalog, moments, [upload])
         assert not broken and [row[0] for row in views[-1]["rows"]] == [began[name] for name in jobs] and checked.get("ordering, line after line"), (order, broken, views[-1]["rows"], checked)
@@ -3823,7 +4561,7 @@ def test_the_sheet_contract_tells_two_moments_of_one_day_apart() -> None:
     for way, days in {"American": ("7/19/2021", "7/20/2021", "7/22/2021"), "German": ("19.07.2021", "20.07.2021", "22.07.2021"), "ISO": ("2021-07-19", "2021-07-20", "2021-07-22"), "either way round": ("7/9/2021", "7/10/2021", "7/12/2021")}.items():
         catalog, upload = _sheet_of("log", [["Name", "Sent at"], ["Ann", f"{days[0]} 21:49"], ["Bo", f"{days[1]} 09:02"], ["Ann", f"{days[0]} 08:15"], ["Cy", days[2]], ["Bo", f"{days[1]} 09:02"]])
         name, sent = Col("t0", 0), Col("t0", 1)
-        times, hers = Show("t0", (sent,), listing=True, timed=True), Show("t0", (sent,), (Equals(name, "ann"),), listing=True, timed=True)
+        times, hers = Show("t0", (sent,), listing=True, timed=(sent,)), Show("t0", (sent,), (Equals(name, "ann"),), listing=True, timed=(sent,))
         broken, views, _checked = _told_of(catalog, times, [upload])
         assert not broken and len(views[-1]["rows"]) == 4 and [str(row[0]).split(" ")[1:] for row in views[-1]["rows"]] == [["21:49"], ["09:02"], ["08:15"], []], (way, broken, views[-1]["rows"])
         broken, views, _checked = _told_of(catalog, Show("t0", (sent,), listing=True), [upload])
@@ -4336,18 +5074,20 @@ def test_a_count_of_groups_and_a_day_of_the_week_read_alike_on_every_sheet_once_
                                   ("currencies on more than one line", ["number of different Currency"], [[1]]),
                                   ("names by average score above 5", ["number of different Name"], [[2]]),
                                   ("weekday with most events", ["day of the week of Day", "number of lines"], [["Saturday", 3]]),
-                                  ("score by weekday", ["day of the week of Day", "total Score"], [["Tuesday", 9], ["Friday", 7], ["Saturday", 12]])):
+                                  ("score by weekday", ["day of the week of Day", "total Score"], [["Tuesday", 9], ["Friday", 7], ["Saturday", 12]]),
+                                  ("the month of any year with the most events", ["calendar month of Day", "number of lines"], [["February", 2], ["March", 2]]),
+                                  ("bob's day as its month", ["calendar month of Day"], [["February"]])):
         program = programs[title]
         record = _served_record(catalog, program)
         output = next(view for view in record["views"] if view.get("is_output"))
         assert output["columns"] == result and output["rows"] == figure, (title, output["columns"], output["rows"])
         assert sheet_contract(served(record, program), uploads) == [], (title, sheet_contract(served(record, program), uploads))
         for view in record["views"]:
-            if view is not output and "weekday" not in title:
+            if view is not output and "weekday" not in title and "month" not in title:
                 assert not set(heads(view)) & set(result), f"{title}: {view['name']} is headed {heads(view)}, the Result's own name"
-        if "weekday" in title:
+        if "weekday" in title or "events" in title:     # its groups, as a week or a year reads
             grouped = next(view for view in record["views"] if view["op"] == "group_agg")
-            assert [row[0] for row in grouped["rows"]] == ["Tuesday", "Friday", "Saturday"], grouped["rows"]
+            assert [row[0] for row in grouped["rows"]] == (["January", "February", "March"] if "month" in title else ["Tuesday", "Friday", "Saturday"]), grouped["rows"]
     groups = next(view for view in _served_record(catalog, programs["place of eur by count"])["views"] if view["op"] == "group_agg")
     assert heads(groups) == ["Currency", "number of lines"] and groups["rows"] == [["EUR", 1], ["USD", 3]], groups
     # the checks can fail
@@ -4613,6 +5353,8 @@ VISITS = _upload_of("Visits", [["Shop", "Year", "Visits"], ["Ann's", 2021, 40], 
                                ["Bo's", 2023, 30], ["Cy's", 2021, 10], ["Cy's", 2022, 12], ["Cy's", 2023, 11]])
 CASES = _upload_of("Cases", [["Case", "Officers", "Days"], ["A-1", "Ann Lee; Bo Day", 5], ["A-2", "Bo Day", 3], ["A-3", "Cy Fox; Ann Lee", 14], ["A-4", "Di Orr; Bo Day; Cy Fox", 2]])
 MATCHES = _upload_of("Matches", [["Match", "Scorers", "Crowd"], ["M1", "Day, Lee (2)", 500], ["M2", "Lee", 420], ["M3", "Fox (3), Day", 610], ["M4", "Orr", 380], ["M5", "Day (2), Fox", 455]])
+SHARES = _upload_of("Shares", [["Country", "Men", "Men", "Men", "Women", "Women", "Women", "Children", "Children", "Children"], [None, "share", "from", "to", "share", "from", "to", "share", "from", "to"],
+                               ["Norway", 40, 35, 45, 38, 33, 43, 22, 18, 27], ["Chile", 51, 44, 58, 47, 41, 54, 30, 25, 36], ["Ghana", 33, 28, 39, 35, 30, 41, 19, 15, 24]])
 CLINICS = _upload_of("Clinics", [["Clinic", 2021, 2022, 2023], ["Ash", "21.9%", "33.3%", "12%"], ["Birch", "7.5%", "8.1%", "9%"], ["Cedar", "40%", "38.5%", "41.2%"]])
 # headers of two levels: each group of columns under a merged cell, and the same columns under every one of them
 HOMES = _upload_of("Homes", [["Answer", "Married", None, "Single", None], [None, "No kids", "Kids", "No kids", "Kids"], ["Rent", 212, 145, 388, 97], ["Own", 431, 520, 160, 71], ["Other", 57, 34, 86, 23]],
@@ -4626,15 +5368,27 @@ ROTA = _upload_of("Rota", [["Shift", "Hall", "Mon", "Tue", "Wed"], ["Early", "No
 DUTY = _upload_of("Duty", [["Time", "Day 1", "Day 1", "Day 2"], [None, "Desk", "Door", "Desk"], ["9:00", "Ann, Bo", "Cy", "Di"], ["12:00", "Cy, Ann", None, "Bo, Cy"], ["15:00", "Bo", "Ann, Cy", "Cy"], ["18:00", "Di", "Bo", "Ann"]])
 
 
-def _laid_out(*uploads, peers=()):
-    """(the preparation of ``uploads``, {(way, tab): its table laid out that way}); ``peers``: the headings of the columns the loading reads as of one sort."""
+def _laid_out(*uploads, peers=(), steps=None, more=None):
+    """(the preparation of ``uploads``, {(way, a tab laid out): its table there}, by the upload's own tab where the way lays it
+    out once); ``peers``: the headings of the columns the loading reads as of one sort; ``steps``: {a column's heading, or a
+    question of the call on steps in time: the option it reads there, or that option's text}, none of any other; ``more``: a
+    rule that answers every question else."""
     def rule(key, question, state):
-        return {"peer" if state["columns"][key]["heading"] in peers else "own": 0.97} if set(question["criteria"]) == {"peer", "own"} else {}
+        if key.startswith("step_") and steps is not None:
+            said = steps.get(state["columns"][key.removeprefix("step_")]["heading"] if key.startswith("step_c") else key, "none")
+            return {said if said in question["criteria"] else next(option for option, text in question["criteria"].items() if text == json.dumps(said)): 0.97}
+        if set(question["criteria"]) == {"peer", "own"}:
+            return {"peer" if state["columns"][key]["heading"] in peers else "own": 0.97}
+        return more(key, question, state) if more is not None else {}
+
+    def laid():
+        _key, prepared = prepared_workbook(normalize_tables([dict(table) for table in uploads]))
+        ways = list(prepared.arranged.values())      # by change they are laid out as a call of their own reads their steps
+        for way in ways:
+            prepared.catalog.hold(way.catalog)      # as a question that reads it does
+        return prepared, {(way.way, name): table for way in ways for table in reversed(way.catalog.tables) for name in (table.tab, table.layout.tab)}
     _use_fake_reader()
-    _key, prepared = _with_transport(FakeTransport(rule), lambda: prepared_workbook(normalize_tables([dict(table) for table in uploads])))
-    for way in prepared.arranged.values():
-        prepared.catalog.hold(way.catalog)      # as a question that reads it does
-    return prepared, {(way.way, table.layout.tab): table for way in prepared.arranged.values() for table in way.catalog.tables}
+    return _with_transport(FakeTransport(rule), laid)
 
 
 def _ways():
@@ -4658,6 +5412,16 @@ def _ways():
     return [
         dict(asked="which year did Private first come above 100", **years, steps=["filter", "topn"], conditions=1, answer=[["130", 2018]],
              program=lambda a, c: line(a, N.LOWEST, (Compare(c["Private"], N.GT, 100),), c["Year"], c["Private"])),
+        # columns that stand in groups: each group of them a line, or each column, its group and what it is of beside its name
+        dict(asked="which group had the highest share in Chile", upload=SHARES, way="by group", label="each group of columns of Shares a line",
+             heads=["A", "Norway: share", "Norway: from", "Norway: to", "Chile: share", "Chile: from", "Chile: to", "Ghana: share", "Ghana: from", "Ghana: to"],
+             lines=[["Men", "40", "35", "45", "51", "44", "58", "33", "28", "39"], ["Women", "38", "33", "43", "47", "41", "54", "35", "30", "41"], ["Children", "22", "18", "27", "30", "25", "36", "19", "15", "24"]],
+             steps=["topn"], conditions=0, answer=[["Men", 51]], program=lambda a, c: line(a, N.HIGHEST, (), c["Chile: share"], c["A"])),
+        dict(asked="which group had the lowest upper end in Ghana", upload=SHARES, way="by column", label="each column of Shares a line", heads=["A", "Heading 1", "Heading 2", "Norway", "Chile", "Ghana"],
+             lines=[["Men share", "Men", "share", "40", "51", "33"], ["Men from", "Men", "from", "35", "44", "28"], ["Men to", "Men", "to", "45", "58", "39"],
+                    ["Women share", "Women", "share", "38", "47", "35"], ["Women from", "Women", "from", "33", "41", "30"], ["Women to", "Women", "to", "43", "54", "41"],
+                    ["Children share", "Children", "share", "22", "30", "19"], ["Children from", "Children", "from", "18", "25", "15"], ["Children to", "Children", "to", "27", "36", "24"]],
+             steps=["filter", "topn"], conditions=1, answer=[["Children", 24]], program=lambda a, c: line(a, N.LOWEST, (Equals(c["Heading 2"], "to"),), c["Ghana"], c["Heading 1"])),
         dict(asked="which office had the most Applied in 2019", upload=OFFICES, way="by heading", label="each heading of Offices a line",
              heads=["Office", "2017", "2018", "2019", "Basic: 2017", "Basic: 2018", "Basic: 2019", "Applied: 2017", "Applied: 2018", "Applied: 2019"],
              lines=[["North", "12", "14", "11", "4", "5", "7", "8", "9", "4"], ["South", "10", "9", "19", "7", "6", "8", "3", "3", "11"],
@@ -4812,6 +5576,73 @@ def test_a_sheet_laid_out_another_way_is_the_trails_first_sheet() -> None:
     print(f"  PASS  a sheet laid out another way is the trail's first sheet, in each of {len(SAID)} ways")
 
 
+def test_a_sheet_of_the_changes_between_named_steps_is_held_to_its_upload() -> None:
+    """The figures of a sheet by change run through quarters, seasons, weeks, months by name or matchdays, in a column listed
+    either way or over the figures, a larger step beside the smaller (engine/sheet/arranged.py by_change, 2026-12-27). The
+    contract knew changes from the year or the line before alone, in one column of periods. Here each such sheet, its
+    lines worked out from the upload's own rows, stands on the trail and is held to the upload; a figure of another step, two
+    lines' exchanged, another step's name and a step left out between two others are refused. Made-up rows."""
+    from engine.program import names as N
+    from engine.program.language import Agg
+    from tests.test_datasets import _rearranged, _sheet
+
+    held = (52, 61, 48, 70, 66, 59, 83, 77)
+    quarters = [f"Q{at % 4 + 1} {2021 + at // 4}" for at in range(8)]
+    months, seasons, years = ("Jan", "Feb", "Mar", "Apr"), ("2021-22", "2022-23", "2023-24"), (2021, 2022, 2023, 2024)
+    points = {(season, day): 100 * at + 7 * day - (at * day) % 5 for at, season in enumerate(seasons) for day in (1, 2, 3, 4)}
+    grid = {(year, month): 10 * (year - 2020) + (at * 7 + year) % 9 for year in years for at, month in enumerate(months)}
+    shops = {"Leith": (14, 11, 17, 12), "Ayr": (6, 9, 5, 8), "Elgin": (21, 26, 24, 31)}
+    down = [["Quarter", "Revenue"], *map(list, zip(quarters, held))]
+
+    def stepped(*runs) -> list[tuple]:
+        """[(whose and step, the figure, the one before it)] of each run of (step, figure)."""
+        return [(names, now, was) for run in runs for (_names, was), (names, now) in zip(run, run[1:])]
+    in_order = lambda figures: [(tuple(map(str, names)), figure) for names, figure in figures.items()]     # noqa: E731
+    by_season = [in_order({name: figure for name, figure in points.items() if name[0] == season}) for season in seasons]
+    cases = [
+        # what is uploaded, what of it is read as steps, the tab, its own headings, its lines
+        (down, {"Quarter": "early"}, "Sales by change", ["Quarter"], stepped([((name,), figure) for name, figure in zip(quarters, held)])),
+        ([down[0], *down[:0:-1]], {"Quarter": "late"}, "Sales by change", ["Quarter"], stepped([((name,), figure) for name, figure in zip(quarters, held)])),
+        ([["Season", "Matchday", "Points"], *([*name, figure] for name, figure in points.items())], {"Season": "early", "Matchday": "early", "step_run": "anew"}, "Sales by change", ["Season", "Matchday"], stepped(*by_season)),
+        ([["Year", "Month", "Orders"], *([*name, figure] for name, figure in grid.items())], {"Year": "early", "Month": "early", "step_run": "on"}, "Sales by change", ["Year", "Month"], stepped(in_order(grid))),
+        ([["Year", "Month", "Orders"], *([*name, figure] for name, figure in grid.items())], {"Year": "early", "Month": "early", "step_run": "on"}, "Sales by change of Year", ["Month", "Year"],
+         stepped(*([((month, str(year)), grid[year, month]) for year in years] for month in months))),
+        ([["Shop", *months, "Total"], *([shop, *figures, sum(figures)] for shop, figures in shops.items())], {"step_first_0": "Jan", "step_last_0": "Apr", "step_way_0": "early"}, "Sales by change", ["Shop", "Column heading"],
+         stepped(*([((shop, month), figure) for month, figure in zip(months, figures)] for shop, figures in shops.items()))),
+        ([["Year", *months], *([year, *(grid[year, month] for month in months)] for year in years)],
+         {"Year": "early", "step_first_0": "Jan", "step_last_0": "Apr", "step_way_0": "early", "step_larger": "lines"}, "Sales by change", ["Year", "Column heading"], stepped(in_order(grid))),
+        ([["Month", *years], *([month, *(grid[year, month] for year in years)] for month in months)], {"Month": "early", "step_larger": "heads"}, "Sales by change", ["Year", "Month"], stepped(in_order(grid))),
+    ]
+    for rows, read, tab, heads, expected in cases:
+        upload = _upload_of("Sales", rows)
+        prepared, laid = _laid_out(upload, steps=read)
+        table = laid["by change", tab]
+        view = _trail_record(prepared.catalog, Agg(N.COUNT, None, table.id))["views"][0]
+        headers, shown, count = _sheet(view)
+        assert view["label"] == "each figure of Sales less the one before it" and [head for _chip, head in headers][:len(heads)] == heads, (tab, headers)
+        assert [(tuple(row[:len(heads)]), *map(float, row[len(heads):len(heads) + 3])) for row in shown] == [(names, now, was, now - was) for names, now, was in expected], (tab, rows[0], shown)
+        assert _rearranged(view, (headers, shown, count), upload) == [], (tab, rows[0], _rearranged(view, (headers, shown, count), upload))
+        at = len(heads)
+
+        def broken(change):
+            damaged = [list(row) for row in shown]
+            change(damaged)
+            return _rearranged(view, (headers, damaged, len(damaged)), upload)
+
+        def exchanged(damaged):
+            damaged[1][at:], damaged[2][at:] = shown[2][at:], shown[1][at:]
+
+        def another(damaged):
+            damaged[1][at - 1] = shown[2][at - 1]
+
+        def of_another(damaged):      # a figure of a step further back, and the change from it
+            was = float(shown[1][at + 1])
+            damaged[2][at + 1:at + 4] = [f"{was:g}", f"{float(shown[2][at]) - was:g}", f"{100 * (float(shown[2][at]) - was) / was:.6g}%"]
+        for how, change in {"two lines' figures": exchanged, "another step's name": another, "the figure two steps before": of_another, "a step left out": lambda damaged: damaged.pop(1)}.items():
+            assert broken(change), (tab, rows[0], how)
+    print("  PASS  a sheet of the changes between named steps is held to its upload, down the lines, over the figures and both")
+
+
 def test_a_number_with_letters_after_it_stands_in_full_on_a_rearranged_sheet() -> None:
     """A sheet laid out anew holds "€110.5M" as 110500000, what the workbook's loading read its letters to say, and the
     contract, which reads no letters, holds it to that number times a power of a thousand; by change the two figures stand
@@ -4832,16 +5663,13 @@ def test_a_number_with_letters_after_it_stands_in_full_on_a_rearranged_sheet() -
 
     def says(_name, question, _state):
         return next(({option: 0.99} for letters, option in (("M", "g06"), ("K", "g03")) if f'"{letters}"' in question["instructions"] and option in question["criteria"]), {})
-    _use_fake_reader()
-    _key, prepared = _with_transport(FakeTransport(says), lambda: prepared_workbook(normalize_tables([dict(clubs)])))
-    laid = {way.way: table for way in prepared.arranged.values() for table in way.catalog.tables}
-    for way in prepared.arranged.values():
-        prepared.catalog.hold(way.catalog)      # as a question that reads it does
+    prepared, laid = _laid_out(clubs, more=says)
     lines = {"by column": [["2019", "110500000", "2000000", "45000000", "9000000"], ["2020", "900000", "640000", "1200000", "12000000"], ["2021", "77000000", "3500000", "800000", "20000000"]],
              "by change": [["Reds", "2020", "€900K", "€110.5M", "-109600000", "-99.1855%"], ["Reds", "2021", "€77M", "€900K", "76100000", "8455.56%"]]}
     for way, shown in lines.items():
-        names = _names(prepared.catalog, laid[way].id)
-        response = _response(prepared.catalog, program := Agg(N.MAX, Col(laid[way].id, len(names) - 2 if way == "by change" else 1), laid[way].id), _trail_record(prepared.catalog, program))
+        table = laid[way, "Clubs"]
+        names = _names(prepared.catalog, table.id)
+        response = _response(prepared.catalog, program := Agg(N.MAX, Col(table.id, len(names) - 2 if way == "by change" else 1), table.id), _trail_record(prepared.catalog, program))
         view = response["views"][0]
         headers, rows, count = _sheet(view)
         assert view["op"] == "arrange" and rows[:len(shown)] == shown, (way, rows)
@@ -5266,8 +6094,8 @@ def test_every_program_form_reads_a_rearranged_sheet() -> None:
     assert names == ["Heading 1", *events["columns"]], names
     failures, read = [], 0
     for title, program in cases:
-        if any(f"'{other}'" in repr(program) for other in ("t1", "t2", "t3")):
-            continue     # a form of the desks, the tickets or the staff
+        if any(f"'t{other}'" in repr(program) for other in range(1, len(uploads))):
+            continue     # a form of another upload: the desks, the tickets, the trips, the staff or the calls
         moved = _moved(program, table, {at: names.index(name) for at, name in enumerate(events["columns"])})
         run, served = (_response(catalog, moved, record(catalog, moved)) for record in (_trail_record, _served_record))
         if [view["op"] for view in run["views"]].index("arrange") or [view["op"] for view in run["views"]].count("arrange") != 1:
@@ -5495,7 +6323,7 @@ def _served_given(upload, asked, readings, undecided, loading=None):
     from engine.provenance import ProvenanceContext
     from tests.test_sql_ast import _hermetic_planner
 
-    real, path._answered = path._answered, lambda question, prepared, tables, active_sheet=None, asked=None: readings.get(prepared.way, undecided)
+    real, path._answered = path._answered, lambda question, prepared, tables, active_sheet=None, asked=None, told=None: readings.get(prepared.way, undecided)
     try:
         with analysis_execution_context({"slug": "answer", "revision": 1}, "c_" + "0" * 32, execution_mode="verify"):
             response = _with_transport(FakeTransport(loading or (lambda *a: {})), lambda: _hermetic_planner().serve([dict(upload)], asked))
@@ -5731,7 +6559,7 @@ def test_amounts_written_in_millions_are_added_in_full_and_told_as_the_sheet_wri
         """The reply to ``program`` over the amounts written with ``sign`` and ``word``, the loading reading the word as ``says``."""
         upload = _upload_of(tab, [["Name", "Region", "Amount"], *([one, place, f"{sign}{number} {word}"] for one, (place, number) in amounts.items())])
         given = _given(path.ANSWERED, program, (("x",),), "x", 0.97)
-        return terminal_reply(shape_reason_response(_served_given(upload, "x", {"": given}, given, lambda _name, question, _state: {says: 0.97} if says and "g07" in question["criteria"] else {}), None))
+        return terminal_reply(shape_reason_response(_served_given(upload, "x", {"": given}, given, lambda name, question, _state: {says: 0.97} if says and "g07" in question["criteria"] and name.startswith("c") else {}), None))
 
     above = lambda limit: Agg(N.COUNT, None, t, (Compare(amount, N.GT, limit),))     # noqa: E731
     total, top = Agg(N.SUM, amount, t), Rank(N.ENTITY_GROUP, t, N.HIGHEST, (), amount, key=region, function=N.SUM)
@@ -5803,6 +6631,12 @@ def test_a_table_is_not_counted_by_the_name_each_of_its_own_lines_has() -> None:
         search = _Search(decoder, Reading({}), DEFAULT_WEIGHTS, late, late)
         assert not any(search.stands(program) for program in count(owned)) and all(search.stands(program) for program in (*count(held), *count(tier)))
         assert search.stands(Rank(ENTITY_GROUP, "t0", HIGHEST, (), Col("t0", 2), key=held, function=SUM)) and search.stands(Agg(COUNT, None, "t1"))
+    # a table with one day a line: its lines by the day are one of each, by a part of the day they are not
+    from engine.program.names import GRAIN_WEEKDAY
+    decoder.__dict__["once_each"] = frozenset({owned, tier})
+    search = _Search(decoder, Reading({}), DEFAULT_WEIGHTS, True, True)
+    kept = Groups("t1", tier, COUNT, op=GT, number=2.0, listing=True)
+    assert not search.stands(kept) and search.stands(dataclasses.replace(kept, grain=GRAIN_WEEKDAY)) and search.stands(dataclasses.replace(count(tier)[0], grain=GRAIN_WEEKDAY)) and search.stands(dataclasses.replace(count(tier)[1], grain=GRAIN_WEEKDAY))
     alone = _Search(Decoder(plain.catalog), Reading({}), DEFAULT_WEIGHTS, True, True)
     assert not alone.decoder.once_each and all(alone.stands(program) for program in count(owned))
 
@@ -6504,9 +7338,12 @@ def test_a_figure_read_out_of_a_cell_says_so_over_tabs_read_together() -> None:
             response = asked(kind, make)
             assert response["read_as"] == line and response["result"]["rows"] == rows, (line, response["read_as"], response["result"]["rows"])
             assert response["deterministic"]["owed"]["stages"] == ["calculated"], (line, response["deterministic"]["owed"])
-            first = response["views"][0]
+            read_together = [view["label"] for view in response["views"] if view["op"] == "join"]
+            assert read_together == (["join North + South"] if kind == "family" else []), (line, [view["label"] for view in response["views"]])
+            first = response["views"][len(read_together)]
             assert (first["op"], first["label"]) == ("convert", "calculated") and not any(view["op"] == "world_join" for view in response["views"]), (line, [view["label"] for view in response["views"]])
-            assert first["column_provenance"][-1] == read and [badge["kind"] for badge in first["column_provenance"][:-1]] == ["input"] * (len(first["columns"]) - 1), (line, first["column_provenance"])
+            assert first["column_provenance"][-1] == read, (line, first["column_provenance"])
+            assert [badge.get("operation", badge["kind"]) for badge in first["column_provenance"][:-1]] == (["tab"] if kind == "family" else []) + ["input"] * 3, (line, first["column_provenance"])
             at = [badge["column"] for badge in first["column_provenance"]].index("Power")
             assert all(f"({cells[-1]} hp)" in cells[at] for cells in first["rows"]) and len(first["rows"]) == (8 if kind == "family" else 4), (line, first["rows"])
         for make in (lambda table, at: Agg(N.MAX, at["Weight"], table), lambda table, at: Agg(N.COUNT, None, table)):     # negative
@@ -6550,9 +7387,13 @@ TESTS = [
     test_the_sheet_contract_reads_a_list_without_the_headings_over_its_lines,
     test_the_sheet_contract_holds_a_filter_by_a_heading_to_the_lines_under_it,
     test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them,
+         test_an_answer_over_sheets_alike_starts_with_the_sheet_that_combines_them,
          test_an_anchored_reading_and_an_absence_keep_the_uploads_columns_in_the_requests_words,
     test_every_program_form_reads_in_the_requests_words,
+    test_every_figure_told_in_a_size_is_the_plain_one_over_it,
+    test_the_sheets_of_a_figure_in_a_size_say_what_they_hold,
     test_a_sheet_laid_out_another_way_is_the_trails_first_sheet,
+    test_a_sheet_of_the_changes_between_named_steps_is_held_to_its_upload,
     test_the_sheet_contract_rejects_a_rearranged_sheet_broken_each_way,
     test_a_number_with_letters_after_it_stands_in_full_on_a_rearranged_sheet,
     test_a_heading_named_by_a_figure_is_no_line_left_out,
@@ -6588,6 +7429,7 @@ TESTS = [
     test_a_state_reaches_its_population_and_an_element_its_symbol_atomic_number_and_mass,
     test_a_currency_the_knowledgebase_holds_of_a_place_is_not_its_lines_currency,
     test_a_column_a_key_reaches_stands_in_its_own_tables_unit,
+    test_a_converted_amount_stands_in_the_unit_its_amount_is_written_in,
     test_a_key_reaches_the_other_tables_columns,
     test_a_money_column_reads_in_the_target_currency_on_the_as_of_day,
     test_a_date_columns_rates_are_loaded_for_the_days_its_cells_are_read_as,
@@ -6603,6 +7445,7 @@ TESTS = [
     test_a_reached_column_that_restates_the_lines_own_column_is_not_added,
     test_a_figure_met_by_chance_restates_no_column,
     test_a_reached_number_the_sheet_measures_itself_is_not_added,
+    test_a_column_the_loading_was_asked_of_is_as_sure_where_a_key_or_a_rate_brings_it,
     test_a_reached_number_a_key_brings_that_the_sheet_measures_itself_is_not_added,
     test_a_link_on_another_column_at_that_place_is_not_placed, test_a_link_is_placed_on_the_list_its_column_stands_in,
     test_a_link_finds_a_column_by_the_name_it_was_sent_under,
@@ -6623,6 +7466,7 @@ TESTS = [
     test_the_sheet_contract_reads_a_cell_as_a_sheet_writes_it_and_each_branch_in_its_own_order,
     test_the_sheet_contract_holds_every_label_and_formula_to_the_lines_of_its_sheet,
     test_the_sheet_contract_reads_ranges_in_the_unit_their_question_states_them_in,
+    test_a_lines_average_is_recomputed_from_the_sheet_that_shows_it,
     test_the_sheet_contract_orders_lines_by_the_time_of_a_day,
     test_the_sheet_contract_tells_two_moments_of_one_day_apart,
     test_the_sheet_contract_works_out_the_time_between_two_columns,

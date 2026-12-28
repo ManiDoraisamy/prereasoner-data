@@ -2,7 +2,7 @@
   "committed_artifacts": {
     "mark.json": {
       "note": "tracked in git; the mark formula's weights, cuts and provenance (engine/program/mark.py, training/marks)",
-      "sha256": "45163611c4c4598b2889839a538c0b718c9f9459ba834058a59ce7aa3ebe4267"
+      "sha256": "9e61618c4a16a6d29b770b93ab9d6ab84ac7471cb969b7993757a204939ecf82"
     },
     "sheet_line_model.json": {
       "note": "tracked in git (not fetched); the sheet compiler's header decision, installed only by training/sheet/promote.py",

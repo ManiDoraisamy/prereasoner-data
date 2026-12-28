@@ -444,7 +444,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                 placed[q] = position
                 path = (name, *(column.path if column.path and column.col == -1 else (column.name,)))
                 table.columns.append(Column(position, -1, "", ARROW.join(path), path=path, role=column.role, kind=column.kind, format_kind=column.format_kind,
-                                            unit=column.unit, filled=filled, distinct=len(seen), items=column.items, marks=column.marks, times=column.times, no_year=column.no_year))
+                                            unit=column.unit, filled=filled, distinct=len(seen), items=column.items, marks=column.marks, times=column.times, no_year=column.no_year, sure=column.sure))
             # a converted amount of the other table is read through the key at its line's rate: each line shows the
             # amount, its currency, the rate, the rate's day and the product, as for an amount of its own (the Accuracy
             # review of U1a.1, F4: "customer → credit amount → USD" was a lookup, with no rate and no product)
@@ -482,7 +482,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                                                                tuple(None if day is None else str(day) for _rate, day in factors))
             table.columns.append(Column(position, -1, "", ARROW.join((name, *column.path)), path=(name, *column.path),
                                         role="measure" if column.kind == V_NUMBER else "label", kind=column.kind, filled=filled, distinct=len(seen),
-                                        unit=link.unit()))
+                                        unit=link.unit(), sure=table.columns[link.position].sure if isinstance(link, Conversion) else 1.0))
     _name_reached_keys(plain, parents, through, restating, holds, known)
     identities = {column: _root(holds, column) for column in holds}
     # a column the other table's side holds already (a key, or a column a key reaches, read from the side of the table

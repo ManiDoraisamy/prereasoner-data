@@ -16,12 +16,12 @@ from engine.numeric import DecimalText
 from engine.prepared import SharedConnection
 from engine.program.catalog import Catalog, CatalogTable
 from engine.program.index import index_of
-from engine.program.language import Agg, Breakdown, Calc, Check, Col, Groups, Program, Rank, Show, Stated, one_by_one, tables_of
+from engine.program.language import Agg, Breakdown, Calc, Check, Col, DateOf, Groups, Program, Rank, Show, Stated, one_by_one, shown_as, tables_of
 from engine.program.lowering import to_plan, to_query
 from engine.program.names import ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, GRAIN_CALENDAR_MONTH, GRAIN_MONTH, GRAIN_WEEKDAY, MAX, MIN
 from engine.program.names import COLUMN_COUNT
 from engine.program.store import RequestTables, stored_positions
-from engine.sheet.values import digits_kept, parse_period, without_time
+from engine.sheet.values import digits_kept, APOSTROPHES, parse_period, without_time
 from engine.sql_ast import output_types, render_query, weekday_name, weighs_a_figure
 
 # The digits of a decimal number a float holds: a figure is shown at these, so 1.0000000000000002 is the 1 the answer gives,
@@ -195,15 +195,6 @@ def day_words(table: CatalogTable, position: int, day: str) -> str:
     return f"{month_names(table, position, month)[0]} {number}"
 
 
-def _without_year(program: Breakdown | Rank | Groups, key: Col, rows, tables: RequestTables) -> list:
-    """The rows of a figure by month, or of the months a figure keeps, each month of a column written without a year (Column.no_year) by its name alone:
-    "2001-08" was no month of the races' sheet, which writes "August 9"."""
-    table = tables.catalog.table(key.table)
-    if program.grain != GRAIN_MONTH or not table.columns[key.position].no_year:
-        return list(rows)
-    return [(*month_names(table, key.position, int(row[0][5:7])), *row[1:]) if row[0] is not None else row for row in rows]
-
-
 def figure_written(program: Program, catalog: Catalog) -> Callable[[object], str] | None:
     """How an answer writes the program's figure where the sheet's cells write it in a way of their own: a time (the hours
     worked in February are 81:04: Catalog.figure_times), a day with no year or one of a column that writes months, quarters
@@ -259,7 +250,7 @@ def _displayed(program: Program, rows, tables: RequestTables) -> tuple[tuple, ..
         # the place the named line or group holds: no line or group counted says it is not among those ranked, and has none
         rows = [tuple(row) for row in rows]
         return tuple(rows) if rows and rows[0][0] is not None and float(rows[0][0]) > 0 else ()
-    if isinstance(program, Rank) and program.entity == ENTITY_LINE and not program.several and (program.nth == 1 or (program.tie is None and not program.values)):
+    if isinstance(program, Rank) and program.entity == ENTITY_LINE and not program.several and not program.own_day and (program.nth == 1 or (program.tie is None and not program.values)):
         rows = [tuple(row[1:]) for row in rows]      # the line number that put tied lines in sheet order (lowering.TIED_LINE)
     if not rows or all(all(cell is None for cell in row) for row in rows):
         return tuple(tuple(row) for row in rows) if rows and blank_cell_shown(program, tables.catalog) else ()
@@ -273,50 +264,90 @@ def _displayed(program: Program, rows, tables: RequestTables) -> tuple[tuple, ..
     if program_columns:          # each column by the sheet's column it stands in, where it is a part of its cells
         stood = tables.catalog.table(program.table).stands_in(tuple(column.position for column in program.measure.columns))
         return tuple((stood.get(row[0], row[0]), *row[1:]) for row in rows)
-    if isinstance(program, Groups) and (program.grain is None or not program.listing):          # how many groups are kept, or their keys in the sheet's spelling
+    if isinstance(program, Rank) and program.each is not None:     # the group each row is the best of, then the group it names, back in the sheet's spelling
+        named = ((program.key, program.grain),) if program.entity == ENTITY_GROUP else ()
+        rows = _spelled(rows, *zip((program.each, program.each_grain), *named), tables)
+        return _parts_said(program, rows, tables) if program.parts else rows
+    if isinstance(program, Groups):          # how many groups are kept, or their keys in the sheet's spelling
         if not program.listing:
             return tuple(tuple(row) for row in rows)
-        spellings = [tables.catalog.table(program.table).written_spelling[column.position] for column in (program.key, program.named) if column is not None]
-        return tuple(tuple(words.get(cell, cell) for words, cell in zip(spellings, row)) for row in rows)
+        named = () if program.named is None else ((program.named, None),)
+        return _spelled(rows, *zip((program.key, program.grain), *named), tables)
     if isinstance(program, Check) and program.said is not None:     # the question's word that holds; equal says neither
         verdict = float(rows[0][0])
         return ((program.said[0],),) if verdict > 0 else ((program.said[1],),) if verdict < 0 else ()
     if isinstance(program, Check):          # a verdict, 1 or 0 from either program, reads as the yes or no it is
         return (("True" if rows[0][0] else "False",),)
     if isinstance(program, Breakdown):      # each group's cells by their fold, back in the sheet's spelling
-        spellings = [tables.catalog.table(column.table).written_spelling[column.position] if at or not program.bands else {} for at, column in enumerate(program.groups)]     # a stated range is its own text
-        width = len(spellings)
-        if program.grain == GRAIN_WEEKDAY:      # the first key's day of the week, by its name
-            rows = [(weekday_name(row[0]), *row[1:]) for row in rows]
-        rows = _without_year(program, program.groups[0], rows, tables) if width else rows
-        return tuple(tuple(words.get(cell, cell) for words, cell in zip(spellings, row[:width])) + tuple(row[width:]) for row in rows)
-    if isinstance(program, (Rank, Groups)) and program.grain == GRAIN_WEEKDAY:
-        return tuple((weekday_name(row[0]), *row[1:]) for row in rows)
-    if isinstance(program, (Rank, Groups)) and program.grain == GRAIN_MONTH:
-        return tuple(tuple(row) for row in _without_year(program, program.key, rows, tables))
-    if isinstance(program, (Rank, Groups)) and program.grain == GRAIN_CALENDAR_MONTH:     # the month by name, as the column writes it where it does
-        table = tables.catalog.table(program.key.table)
-        return tuple((month_names(table, program.key.position, int(row[0]))[0] if row[0] is not None else None, *row[1:]) for row in rows)
+        return _spelled(rows, program.groups, program.grains, tables)
+    if isinstance(program, Rank) and program.also is not None:     # a pair of keys: each cell back in its column's spelling
+        return _spelled(rows, (program.key, program.also), (program.grain, program.second), tables)
+    if isinstance(program, Rank) and program.entity == ENTITY_GROUP and not program.items:     # an item is its own text
+        return _spelled(rows, (program.key,), (program.grain,), tables)
     if isinstance(program, Rank) and program.entity == ENTITY_PEER and program.peers:     # one part of several columns' cells by the sheet's column it stands in
         stood = tables.catalog.table(program.table).stands_in(program.peers)
         return tuple((stood.get(row[0], row[0]), *row[1:]) for row in rows)
-    keyed: Col | None = None
-    if isinstance(program, Rank) and program.also is not None:     # a pair of keys: each cell back in its column's spelling
-        spellings = [tables.catalog.table(column.table).written_spelling[column.position] for column in (program.key, program.also)]
-        return tuple(tuple(words.get(cell, cell) for words, cell in zip(spellings, row[:2])) + tuple(row[2:]) for row in rows)
-    if isinstance(program, Show) and program.every:     # the lines' own text, as stored
-        return tuple(tuple(row) for row in rows)
-    if isinstance(program, Show) and program.listing and len(program.shown) > 1:     # each column's folds back in its spelling
-        spellings = [tables.catalog.table(column.table).written_spelling[column.position] for column in program.shown]
-        return tuple(tuple(words.get(cell, cell) for words, cell in zip(spellings, row)) for row in rows)
-    if isinstance(program, Show) and program.listing:
-        keyed = program.shown[0]
-    elif isinstance(program, Rank) and program.entity == ENTITY_GROUP and program.grain is None and not program.items and not program.bands:     # a month, a quarter or a year, an item, a stated range, is its own text
-        keyed = program.key
-    if keyed is None:
-        return tuple(tuple(row) for row in rows)
-    words = tables.catalog.table(keyed.table).written_spelling[keyed.position]
-    return tuple((words.get(row[0], row[0]), *row[1:]) for row in rows)
+    if isinstance(program, Show) and program.listing and not program.every:     # each column's folds back in its spelling; every column's lines are their own text, as stored
+        return _spelled(rows, program.shown, tuple(part for _column, part in shown_as(program)), tables)
+    if getattr(program, "parts", ()):
+        return _parts_said(program, rows, tables)
+    return tuple(tuple(row) for row in rows)
+
+
+def _parts_said(program: Show | Rank, rows, tables: RequestTables) -> tuple[tuple, ...]:
+    """The rows of a program that shows a line's cells, each shown day said as a part of it (Show.parts, Rank.parts) in
+    the words a group of that part is named in (_spelling)."""
+    before = int(getattr(program, "each", None) is not None)     # the group's cell stands first (Rank.each)
+    said = {before + at: _spelling(column, part, tables) for at, (column, part) in enumerate(shown_as(program)) if part is not None}
+    return tuple(tuple(said[at](cell) if at in said else cell for at, cell in enumerate(row)) for row in rows)
+
+
+def _spelled(rows, keys: tuple[Col, ...], grains: tuple[str | None, ...], tables: RequestTables) -> tuple[tuple, ...]:
+    """Rows whose first cells are the groups of ``keys``, each cell as the sheet writes it (_spelling)."""
+    said = [_spelling(key, grain, tables) for key, grain in zip(keys, grains)]
+    return tuple((*(say(cell) for say, cell in zip(said, row)), *row[len(said):]) for row in rows)
+
+
+def _spelling(key: Col, grain: str | None, tables: RequestTables):
+    """How a cell that holds a group of ``key`` is written: a value in its column's spelling, a day of the week by its
+    name, a month of any year by its name as the column writes it where it writes one (month_names), and so a month of
+    days written without a year (Column.no_year): "2001-08" was no month of the races' sheet, which writes "August 9".
+    Any other group a grain makes is its own text: a week's Monday is no cell of the column, though one may write that
+    day."""
+    table = tables.catalog.table(key.table)
+    if grain is None:
+        words = table.written_spelling[key.position]
+        return lambda cell: words.get(cell, cell)
+    if grain == GRAIN_WEEKDAY:
+        return weekday_name
+    if grain == GRAIN_CALENDAR_MONTH:
+        return lambda cell: month_names(table, key.position, int(cell))[0] if cell is not None else None
+    if grain == GRAIN_MONTH and table.columns[key.position].no_year:
+        return lambda cell: month_names(table, key.position, int(cell[5:7]))[0] if cell is not None else None
+    return lambda cell: cell
+
+
+def _moments_held(program: Program) -> dict[int, Col]:
+    """{the place in a program's rows of each cell that holds a moment (DateOf.timed, Show.timed, Rank.timed) -> its
+    column}, a figure's place from the end: -1 for one, and the last of several side by side (Breakdown.also)."""
+    held: dict[int, Col] = {}
+    if isinstance(program, (Show, Rank)):
+        before = int(getattr(program, "each", None) is not None)     # the group's cell stands first (Rank.each)
+        held.update({before + at: column for at, column in enumerate(program.shown) if column in program.timed})
+    measures = [getattr(program, "measure", None), *(measure for _function, measure in getattr(program, "also", None) or ())] if isinstance(program, Breakdown) else [getattr(program, "measure", None)]
+    if getattr(program, "place", None) is None:     # a place is a number
+        held.update({at - len(measures): measure.column for at, measure in enumerate(measures) if isinstance(measure, DateOf) and measure.timed})
+    return held
+
+
+def _as_shown(program: Program, rows, tables: RequestTables) -> tuple[tuple, ...]:
+    """The rows of a program as its answer's choice reads them (_displayed), each moment as the column writes it, a day
+    and its time to the minute, with its seconds where the column writes some (CatalogTable.timed)."""
+    rows, held = _displayed(program, rows, tables), _moments_held(program)
+    if not held or not rows:
+        return rows
+    texts = {at: tables.catalog.table(column.table).moment_texts(column.position) for at, column in held.items()}
+    return tuple(tuple(texts[place].get(cell, cell) if (place := at if at in texts else at - len(row)) in texts else cell for at, cell in enumerate(row)) for row in rows)
 
 
 def run(program: Program, tables: RequestTables) -> Result:
@@ -327,7 +358,7 @@ def run(program: Program, tables: RequestTables) -> Result:
     query = prepare(program, tables)
     numeric = [kind.numeric for kind in output_types(query)]
     rows = tables.execute(render_query(query, dialect="sqlite_decimal" if weighs_a_figure(query) else "standard"))
-    return Result(_displayed(program, [tuple(_figure(cell) if number else cell for cell, number in zip(row, numeric)) for row in rows], tables))
+    return Result(_as_shown(program, [tuple(_figure(cell) if number else cell for cell, number in zip(row, numeric)) for row in rows], tables))
 
 
 def _figure(cell):
@@ -351,8 +382,8 @@ def _plain(cell):
 
 def displayed(program: Program, rows, tables: RequestTables) -> tuple[tuple, ...]:
     """The rows a deterministic run of the program returned (each a sequence of cells), as the program shows them: exact
-    numbers as their canonical decimal text, days as ISO text, and the sheet's own spelling restored (_displayed)."""
-    return _displayed(program, [tuple(_plain(cell) for cell in row) for row in rows], tables)
+    numbers as their canonical decimal text, days as ISO text, and the sheet's own spelling restored (_as_shown)."""
+    return _as_shown(program, [tuple(_plain(cell) for cell in row) for row in rows], tables)
 
 
 def period_apart(table: CatalogTable, positions) -> dict[str, str]:
@@ -392,15 +423,20 @@ def answer_order(program: Program) -> tuple[int, ...] | None:
 
 def sheet_columns(program: Program) -> tuple[Col | None, ...]:
     """The column whose cells stand at each place of a program's rows, as its query shows them (_displayed): a shown
-    column, a group's key; None for a key read by its day, its month or its year. Places past them hold figures."""
-    if isinstance(program, Show) or (isinstance(program, Rank) and program.entity == ENTITY_LINE and program.place is None):
-        return program.shown
+    column, a group's key; None for a key read by a part of it (a grain). Places past them hold figures."""
+    whole = lambda column, grain: column if grain is None else None     # noqa: E731
+    if isinstance(program, Show):
+        return tuple(whole(column, part) for column, part in shown_as(program))
     if isinstance(program, Groups):
-        return (program.key,) if program.listing and program.grain is None else ()
+        return (whole(program.key, program.grain),) if program.listing else ()
     if isinstance(program, Breakdown):
-        return program.groups if program.grain is None and not program.bands else (None, *program.groups[1:])
-    if isinstance(program, Rank) and program.entity == ENTITY_GROUP and program.place is None and program.grain is None and not program.items and not program.bands:
-        return (program.key,) if program.also is None else (program.key, program.also)
+        return tuple(map(whole, program.groups, program.grains))
+    if isinstance(program, Rank) and program.place is None and not program.items:
+        outer = () if program.each is None else (whole(program.each, program.each_grain),)     # the best of each group: its cell leads
+        if program.entity == ENTITY_LINE:
+            return (*outer, *(whole(column, part) for column, part in shown_as(program)))
+        if program.entity == ENTITY_GROUP:
+            return (*outer, whole(program.key, program.grain), *(() if program.also is None else (whole(program.also, program.second),)))
     return ()
 
 
@@ -434,16 +470,23 @@ def answered(program: Program, rows, catalog) -> tuple[tuple, ...]:
     if isinstance(program, Check) and program.said is None:
         return tuple((("Yes" if row[0] == "True" else "No" if row[0] == "False" else row[0]), *row[1:]) for row in rows)
     sources: tuple = ()
+    before = int(getattr(program, "each", None) is not None)     # the group's cell stands first (Rank.each), spelled already
     if isinstance(program, Show) and not program.every and not program.magnitude:     # a size is a number, in no cell's writing
         sources = program.shown
     elif isinstance(program, Rank) and program.entity == ENTITY_LINE and program.place is None:     # a place is a number, in no cell's writing
-        sources = program.shown + ((program.measure,) if isinstance(program.measure, Col) else ())
+        sources = (() if program.values else program.shown) + ((program.measure,) if isinstance(program.measure, Col) and not program.power else ())     # a figure told in a size is in no cell's writing
     elif isinstance(program, Agg) and program.function in (MIN, MAX) and isinstance(program.measure, Col):
         sources = (program.measure,)
-    if not sources:
+    moments = _moments_held(program)
+    if not sources and not moments:
         return rows
-    writings = [_writings(catalog.table(column.table), column.position, isinstance(program, Show) and program.listing) for column in sources]
-    return tuple(tuple(writings[at].get(_cell_key(cell), cell) if at < len(writings) and cell is not None else cell
+    # of the different days a list gives none is one cell's writing, time and all: "on which days" gave "2024-02-10" and
+    # "2024-02-11 07:00", one job alone having begun on the second (2026-12-26)
+    days = lambda column: isinstance(program, Show) and program.listing and column.position in catalog.table(column.table).time_columns     # noqa: E731
+    apart = {at for at, part in enumerate(getattr(program, "parts", ())) if part is not None}     # a part of a day is in no cell's writing
+    writings = {at + before: _writings(catalog.table(column.table), column.position) for at, column in enumerate(sources) if not days(column) and at not in apart}
+    writings.update({at: _writings(catalog.table(column.table), column.position, timed=True) for at, column in moments.items()})
+    return tuple(tuple(writings[place].get(_cell_key(cell), cell) if cell is not None and (place := at if at in writings else at - len(row)) in writings else cell
                        for at, cell in enumerate(row)) for row in rows)
 
 
@@ -457,30 +500,28 @@ def _cell_key(cell) -> tuple:
         return ("day", text)
 
 
-_PLAIN_WRITING = re.compile(r"^[\d\s.,+\-−]*$")     # digits, separators and signs: a number written plainly
+_PLAIN_WRITING = re.compile(rf"^[\d\s.,+\-−{APOSTROPHES}]*$")     # digits, separators and signs: a number written plainly
 # a day written as a timestamp at its first instant, at no offset ("1936-07-09 00:00:00+00:00", "2011-07-22T00:00Z"):
 # the day itself, as a system exports a column of days, and the answer gives the day (DataBench's find set, Central/14:
 # "the dates of the top 4 highest maximum temperatures" are 1936-07-09 ...)
 _MIDNIGHT = re.compile(r"\d{4}-\d{2}-\d{2}[ T]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00:?00)?")
 
 
-def _writings(table, position: int, listed: bool) -> dict[tuple, str]:
+def _writings(table, position: int, timed: bool = False) -> dict[tuple, str]:
     """{a number or day of the column's cells -> how the sheet writes it}, for the values every line holding them
     writes one way and writes with more than digits, separators and signs ("£3.00", "April 27, 1966", "12%"), or with
     digits a number does not give back ("02139", values.digits_kept): a number written plainly ("18,123") or a day as ISO
-    keeps its stored value. A cell that writes a time after its day is that moment (CatalogTable.printed), and that day where
-    no other cell of the day writes another; but of the different days a program lists (``listed``) none is one cell's
-    writing: "on which days" gave "2024-02-10" and "2024-02-11 07:00", one job alone having begun on the second."""
+    keeps its stored value. timed: by the moments its cells write
+    ("06/08/2024 05:20 PM"), as an answer holds them (CatalogTable.timed)."""
+    days = table.timed(position) if timed else table.days[position]
     held: dict[tuple, set[str]] = {}
-    printed = table.printed(position)
     for at, line in enumerate(table.lines):
         cell = line.cells.get(position)
         raw = table.tab_name(position, cell.raw) if cell is not None else None
         written = " ".join(raw.split()) if isinstance(raw, str) else table.written[position][at]
-        number, day = table.numbers[position][at], table.days[position][at]
-        stamped = position in table.stamp_columns
-        keys = [("number", float(number))] if number is not None else [] if day is None else [("day", printed[at]), *([] if listed else [("day", day)])] if stamped else [("day", day)]
-        for key in keys if written not in (None, "") else ():
+        number, day = table.numbers[position][at], days[at]
+        key = ("number", float(number)) if number is not None else ("day", day) if day is not None else None
+        if key is not None and written not in (None, ""):
             held.setdefault(key, set()).add(str(written))
     return {key: next(iter(texts)) for key, texts in held.items()
             if len(texts) == 1 and (not _PLAIN_WRITING.match(text := next(iter(texts))) or digits_kept(text)) and not _MIDNIGHT.fullmatch(text)}

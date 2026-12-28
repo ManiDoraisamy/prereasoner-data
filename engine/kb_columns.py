@@ -68,7 +68,7 @@ import numpy as np
 from engine.config import DATA_DIR
 from engine.embeddings import normalize_surface, same_name
 from engine.sheet.names import P_DAY, P_MONTH
-from engine.sheet.values import _TIME_MARK, parse_number, parse_period
+from engine.sheet.values import _TIME_MARK, COMMA, parse_number, parse_period
 from engine.type_order import LIKELY, fires_at, most_specific
 
 HEAD_TOKENS = 128          # tokens of a column's text the head reads (as it was fitted: training/kb_tables/typed_head.py)
@@ -114,11 +114,11 @@ def column_text(header, cells) -> str:
 def sql_type(text: str) -> str:
     """A cell's SQL type, read as the sheet compiler reads a cell's value (engine/sheet/values.py, the one reading of
     it): INTEGER or NUMERIC (``parse_number``: a figure with its sign, grouping, currency mark, brackets or percent,
-    whole or not: "(1,234)" INTEGER, "45%" NUMERIC), DATE (``parse_period``: a day or a month written in digits with
+    its decimals after a point or a comma, whole or not: "(1,234)" INTEGER, "45%" and "1.234,56 €" NUMERIC), DATE (``parse_period``: a day or a month written in digits with
     its year: "2005-03-04", "03/04/2005", "4/2019"), TIMESTAMP (such a day with its time of day: "2026-01-07 10:30:00"),
     BOOLEAN (SQL's literals TRUE and FALSE), and TEXT, any other. A month written as a word ("Aug 1960") is TEXT here:
     a month's name is the model's to read when the workbook is loaded (engine/program/dates.py), never a list."""
-    number = parse_number(text)
+    number = parse_number(text) or parse_number(text, COMMA)
     if number is not None:
         return "INTEGER" if float(number.value).is_integer() else "NUMERIC"
     period = parse_period(text)

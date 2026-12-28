@@ -15,6 +15,7 @@ from engine.deterministic.plan import (
     AggregateValue,
     AnalysisPlan,
     AntiJoinView,
+    AverageValue,
     BinaryValue,
     CalculatedView,
     ColumnSpec,
@@ -55,6 +56,7 @@ from engine.sql_ast import (
     Literal,
     LongestRun,
     Rounded,
+    RowAverage,
     ScalarSubquery,
     SelectItem,
     SelectQuery,
@@ -118,13 +120,8 @@ def lower_select_query(
     harmless_scalar_order = scalar_aggregate and (
         not query.order_by or query.limit in (None, 1)
     )
-    if (
-        query.having is not None
-        or (query.limit is not None and not query.order_by and not harmless_scalar_order)
-    ):
-        raise UnsupportedDeterministicPlan(
-            "HAVING and unordered LIMIT are not supported"
-        )
+    if query.limit is not None and not query.order_by and not harmless_scalar_order:
+        raise UnsupportedDeterministicPlan("unordered LIMIT is not supported")
     if any(join.alias is not None or join.kind != "INNER" for join in query.joins):
         raise UnsupportedDeterministicPlan("only unaliased inner joins are supported")
     # A query may rank by a value it does not show ("the customers' names, by total spend"): each such term is
@@ -281,18 +278,9 @@ def lower_select_query(
             if not isinstance(anchor.query, SelectQuery):
                 raise UnsupportedDeterministicPlan("a filter compares with a scalar SELECT")
             branch = lower_select_query(f"{slug}_anchor_{at}", anchor.query, schema, foreign_keys)
-            outputs = branch.view_columns()[str(branch.output)]
-            if len(outputs) != 1:
-                raise UnsupportedDeterministicPlan("a scalar subquery has one output")
-            for table in branch.tables:     # a table the query reads keeps its own spec
-                if table.name not in {spec.name for spec in table_specs}:
-                    table_specs += (table,)
+            table_specs = _with_tables(table_specs, branch)
             views.extend(branch.views)
-            views.append(ProjectedView(f"{slug}_anchor_{at}_value", str(branch.output),
-                                       (SelectedValue(f"anchor_{at}", ViewValue(outputs[0])),)))
-            views.append(CrossView(f"{slug}_anchored_{at}", rows, views[-1].name))
-            rows = views[-1].name
-            bound[anchor] = f"anchor_{at}"
+            rows, bound[anchor] = _beside(views, slug, at, rows, str(branch.output), branch.view_columns()[str(branch.output)])
         # the lines' own conditions first, then the key no line holds, as the reading says them ("where Tier is Gold, and
         # whose Customer no line on orders holds"): kept after it, a condition over no line left showed no sheet (2026-12-25)
         if absent and query.where is not None:
@@ -305,9 +293,7 @@ def lower_select_query(
             outputs = branch.view_columns()[str(branch.output)]
             if len(outputs) != 1:
                 raise UnsupportedDeterministicPlan("a NOT IN subquery has one output")
-            for table in branch.tables:     # a table the query reads keeps its own spec
-                if table.name not in {spec.name for spec in table_specs}:
-                    table_specs += (table,)
+            table_specs = _with_tables(table_specs, branch)
             views.extend(branch.views)
             views.append(AntiJoinView(f"{slug}_absent_{at}", rows, str(branch.output), (MergeKey(bound[term.left], outputs[0]),)))
             rows = views[-1].name
@@ -345,22 +331,28 @@ def lower_select_query(
         for index, item in enumerate(query.select)
         if isinstance(item.expression, Abs) and isinstance(item.expression.operand, Aggregate)
     }
-    # One total over another of the same rows ("the profit margin of each region"): both reduced with the rest, then divided.
-    ratios = {
-        index: (item.expression.left, item.expression.right)
+    # A figure worked out of the groups' own ("each region's returned orders over all of its orders", its March total
+    # less its January total, its share of the total of every region): its aggregates are reduced with the rest, each
+    # once, and the arithmetic is a column beside them; a value of its own query in it (the total of every region) is
+    # crossed in before it.
+    worked = {
+        index: item.expression
         for index, item in enumerate(query.select)
-        if index not in shares and isinstance(item.expression, BinaryExpr) and item.expression.operator == "/"
-        and isinstance(item.expression.left, Aggregate) and isinstance(item.expression.right, Aggregate)
+        if index not in shares and index not in sizes and not isinstance(item.expression, Aggregate)
+        and next(_outer_nodes(item.expression, Aggregate), None) is not None
     }
-    if ratios and (shares or sizes):
-        raise UnsupportedDeterministicPlan("a ratio of two totals stands beside no share or size")
+    parts: dict[Aggregate, str] = {}
+    for aggregate in _outer_nodes(tuple(worked.values()), Aggregate):
+        parts.setdefault(aggregate, f"figure_{len(parts) + 1}")
+    if query.having is not None and not worked:
+        raise UnsupportedDeterministicPlan("groups are kept only by a figure worked out of their own")
     aggregates = [
         item for index, item in enumerate(query.select)
-        if isinstance(item.expression, Aggregate) or index in shares or index in sizes or index in ratios
+        if isinstance(item.expression, Aggregate) or index in shares or index in sizes or index in worked
     ]
     if aggregates:
         if any(
-            not isinstance(item.expression, (Aggregate, ColumnRef, DatePart)) and index not in shares and index not in sizes and index not in ratios
+            not isinstance(item.expression, (Aggregate, ColumnRef, DatePart)) and index not in shares and index not in sizes and index not in worked
             for index, item in enumerate(query.select)
         ):
             raise UnsupportedDeterministicPlan(
@@ -369,17 +361,13 @@ def lower_select_query(
         calculations = []
         aggregate_values = []
         output_names = _select_names(query.select)
-        reduced = []
-        for index, (item, output_name) in enumerate(
-            zip(query.select, output_names, strict=True), 1
-        ):
-            if index - 1 in ratios:
-                part, whole = ratios[index - 1]
-                reduced += [(f"{index}", f"{output_name}_part", part), (f"{index}_whole", f"{output_name}_whole", whole)]
-            else:
-                held = shares.get(index - 1, sizes.get(index - 1))
-                reduced.append((f"{index}", output_name if held is None else f"{output_name}_part", item.expression if held is None else held))
-        for index, output_name, expression in reduced:
+        for index, (item, output_name) in enumerate((
+            *zip(query.select, output_names, strict=True),
+            *((SelectItem(aggregate), name) for aggregate, name in parts.items()),
+        )):
+            expression = shares.get(index, sizes.get(index, item.expression))
+            if index in shares or index in sizes:
+                output_name = f"{output_name}_part"
             if not isinstance(expression, Aggregate):
                 continue
             if expression.distinct:
@@ -401,8 +389,8 @@ def lower_select_query(
             of_span = isinstance(expression.operand, DateSpan)
             if isinstance(expression.operand, Star):
                 operand = None
-            elif isinstance(expression.operand, (BinaryExpr, Abs)) or of_period or of_span:
-                calculated_name = f"aggregate_operand_{index}"
+            elif isinstance(expression.operand, (BinaryExpr, Abs, RowAverage)) or of_period or of_span:
+                calculated_name = f"aggregate_operand_{index + 1}"
                 calculations.append(
                     SelectedValue(calculated_name, _value(expression.operand, bound))
                 )
@@ -410,7 +398,8 @@ def lower_select_query(
             else:
                 operand = _value(expression.operand, bound)
             aggregate_values.append(
-                AggregateValue(output_name, expression.function, operand, distinct=expression.distinct, second=_second(expression, bound))
+                AggregateValue(output_name, expression.function, operand, distinct=expression.distinct, second=_second(expression, bound),
+                               where=None if expression.where is None else _predicate(expression.where, bound))
             )
         if calculations:
             views.append(
@@ -442,24 +431,20 @@ def lower_select_query(
                 tuple(grouped),
             )
         )
-        if ratios:
-            views.append(
-                CalculatedView(
-                    f"{slug}_ratios",
-                    views[-1].name,
-                    tuple(
-                        SelectedValue(output_names[index], BinaryValue(ViewValue(f"{output_names[index]}_part"), "/", ViewValue(f"{output_names[index]}_whole")))
-                        for index in ratios
-                    ),
-                )
-            )
-            views.append(
-                ProjectedView(
-                    f"{slug}_divided",
-                    views[-1].name,
-                    tuple(SelectedValue(name, ViewValue(name)) for name in output_names),
-                )
-            )
+        if worked:
+            figures: dict[object, str] = dict(parts)
+            rows = views[-1].name
+            for at, whole in enumerate(dict.fromkeys(_outer_nodes(tuple(worked.values()), ScalarSubquery)), len(anchors) + 1):
+                branch = lower_select_query(f"{slug}_anchor_{at}", whole.query, schema, foreign_keys)
+                table_specs = _with_tables(table_specs, branch)
+                views.extend(branch.views)
+                rows, figures[whole] = _beside(views, slug, at, rows, str(branch.output), branch.view_columns()[str(branch.output)])
+            views.append(CalculatedView(f"{slug}_calculated" + ("_2" if calculations else ""), rows, tuple(     # numbered after the one that works a line's own out
+                SelectedValue(output_names[index], _value(expression, figures)) for index, expression in worked.items())))
+            if query.having is not None:     # the groups the figure cannot be worked out for are in no answer
+                views.append(FilteredView(f"{slug}_kept", views[-1].name, _predicate(query.having, {
+                    item.expression: name for item, name in zip(query.select, output_names, strict=True)})))
+            views.append(ProjectedView(f"{slug}_result", views[-1].name, tuple(SelectedValue(name, ViewValue(name)) for name in output_names)))
         if sizes:
             views.append(
                 CalculatedView(
@@ -573,12 +558,30 @@ def lower_select_query(
                 len(query.order_by) if query.with_ties else 0,
                 shown_names if ranking_only else (),
                 query.offset,
+                query.within,
             )
         )
     try:
         return AnalysisPlan(slug, table_specs, tuple(views))
     except (ValueError, TypeError) as exc:
         raise UnsupportedDeterministicPlan(str(exc)) from exc
+
+
+def _with_tables(specs: tuple[TableSpec, ...], branch: AnalysisPlan) -> tuple[TableSpec, ...]:
+    """The plan's tables with those a branch reads; a table the query reads keeps its own spec."""
+    held = {spec.name for spec in specs}
+    return (*specs, *(table for table in branch.tables if table.name not in held))
+
+
+def _beside(views: list, prefix: str, at: int, rows: str, last: str, outputs: Sequence[str]) -> tuple[str, str]:
+    """A scalar subquery's one value beside every row of a stage: its branch's last view named, then crossed in. The
+    stage that holds both, and the value's name there."""
+    if len(outputs) != 1:
+        raise UnsupportedDeterministicPlan("a scalar subquery has one output")
+    name = f"anchor_{at}"
+    views.append(ProjectedView(f"{prefix}_{name}_value", last, (SelectedValue(name, ViewValue(outputs[0])),)))
+    views.append(CrossView(f"{prefix}_anchored_{at}", rows, views[-1].name))
+    return views[-1].name, name
 
 
 def _lower_over_groups(
@@ -604,7 +607,7 @@ def _lower_over_groups(
 
     def over(prefix: str, outer: SelectQuery, alias: str) -> tuple[str, tuple[str, ...]]:
         """The stages of one query over the groups, appended to the plan: its last view and that view's columns."""
-        if (outer.joins or outer.group_by or outer.having is not None or outer.distinct
+        if (outer.joins or outer.group_by or outer.having is not None or outer.distinct or outer.within
                 or outer.from_alias is not None or ((outer.limit is not None or outer.with_ties) and not outer.order_by)):
             raise UnsupportedDeterministicPlan("a query over groups filters them, then counts or lists them")
         refs = tuple(dict.fromkeys(_outer_nodes((outer.select, outer.where, outer.order_by), ColumnRef)))
@@ -626,12 +629,7 @@ def _lower_over_groups(
                     tables.setdefault(table.name, table)
                 views.extend(branch.views)
                 last, outputs = str(branch.output), branch.view_columns()[str(branch.output)]
-            if len(outputs) != 1:
-                raise UnsupportedDeterministicPlan("a scalar subquery has one output")
-            views.append(ProjectedView(f"{prefix}_anchor_{at}_value", last, (SelectedValue(f"anchor_{at}", ViewValue(outputs[0])),)))
-            views.append(CrossView(f"{prefix}_anchored_{at}", rows, views[-1].name))
-            rows = views[-1].name
-            bound[anchor] = f"anchor_{at}"
+            rows, bound[anchor] = _beside(views, prefix, at, rows, last, outputs)
         if outer.where is not None:
             views.append(FilteredView(f"{prefix}_filtered", rows, _predicate(outer.where, bound)))
             rows = views[-1].name
@@ -645,7 +643,8 @@ def _lower_over_groups(
                                distinct=item.expression.distinct, second=_second(item.expression, bound))
                 for item, name in zip(outer.select, names, strict=True))))
             return views[-1].name, names
-        if not all(isinstance(item.expression, ColumnRef) for item in outer.select):
+        # an output as it stands, or arithmetic on the outputs of its own row (a figure told in millions)
+        if any(not isinstance(item.expression, (ColumnRef, BinaryExpr)) or next(_outer_nodes(item.expression, (Aggregate, ScalarSubquery)), None) is not None for item in outer.select):
             raise UnsupportedDeterministicPlan("a query over groups shows their outputs or aggregates them")
         # A list of groups may be ordered by an output it does not show ("which countries have more than 10", the
         # largest first): it is projected beside the shown ones and the sort keeps only those.
@@ -711,7 +710,7 @@ def lower_calculation(
             if not isinstance(node.start, ScalarSubquery) or not isinstance(node.end, ScalarSubquery):
                 raise UnsupportedDeterministicPlan("a calculation's span runs between two scalar subqueries' days")
             start = read(node.start)
-            return SpanValue(start, read(node.end), node.unit, node.until)
+            return SpanValue(start, read(node.end), node.unit, node.until, node.timed)
         if not isinstance(node, ScalarSubquery) or not isinstance(node.query, SelectQuery):
             raise UnsupportedDeterministicPlan("a calculation reads scalar subqueries")
         if node.query not in read_as:
@@ -880,7 +879,7 @@ def _compared(value, other, bound: Mapping = _UNBOUND) -> Value:
 def _value(value, bound: Mapping = _UNBOUND) -> Value:
     """An AST value as a plan value. `bound` names the values a stage reads in place of columns and scalar subqueries
     (lower_select_query's filter on a scalar subquery); without it a column is its table's column."""
-    if isinstance(value, (ColumnRef, ScalarSubquery)) and value in bound:
+    if isinstance(value, (ColumnRef, ScalarSubquery, Aggregate, BinaryExpr)) and value in bound:
         return ViewValue(bound[value])
     if isinstance(value, ColumnRef):
         return ColumnValue(value.table, value.name)
@@ -908,9 +907,11 @@ def _value(value, bound: Mapping = _UNBOUND) -> Value:
         return FunctionValue("ABS", _value(value.operand, bound))
     if isinstance(value, BlankAsZero):
         return FunctionValue("BLANK_ZERO", _value(value.operand, bound))
+    if isinstance(value, RowAverage):
+        return AverageValue(tuple(_value(cell, bound) for cell in value.operands))
     if isinstance(value, DateSpan):
         return SpanValue(_value(value.start, bound), None if value.end is None else _value(value.end, bound), value.unit,
-                         value.until)
+                         value.until, value.timed)
     raise UnsupportedDeterministicPlan(
         f"expression {type(value).__name__} is not supported"
     )
@@ -1044,7 +1045,7 @@ def rows_view(slug: str) -> str:
 
 
 def shared_entries(views) -> list:
-    """``views`` with each join of two or more tables that an earlier view joins alike left out, its readers reading
+    """``views`` with each join of two or more tables, or stack of sheets, that an earlier view makes alike left out, its readers reading
     that one: a subquery's branch (an anchored reading, an absence) joins the query's tables again, and its sheets
     showed the one join twice, "combined" and "anchor 1 combined" (2026-12-16). An entry over one table is read by each
     as it is (AnalysisPlan.inlined_entries): shared, it would be a sheet repeating the upload. Called where a plan's
@@ -1052,7 +1053,7 @@ def shared_entries(views) -> list:
     kept: dict[object, str] = {}
     renamed: dict[str, str] = {}
     for view in views:
-        if isinstance(view, CombinedView) and len(view.tables) > 1:
+        if isinstance(view, CombinedView) and (len(view.tables) > 1 or view.stacked):
             renamed.setdefault(view.name, kept.setdefault(replace(view, name="entry"), view.name))
     renamed = {old: new for old, new in renamed.items() if old != new}
     if not renamed:

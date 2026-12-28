@@ -235,6 +235,17 @@ def ranked_leaf_grain_rejection(node_id: str, selected, feeds_cross: bool) -> st
     )
 
 
+def stated_numbers(question: str) -> set:
+    """The numbers a question writes in digits or in words, however its language writes them (words.WrittenNumbers): "上位3店舗"
+    states 3, and a writing that says more than one number ("1.000") states each of them."""
+    from engine.program.words import WrittenNumbers
+    from engine.sql_expansion import parse_number, tokens
+
+    written = WrittenNumbers(question)
+    said = [{}, *({number.text: plain} for number in written.numbers for _told, plain in number.readings[1:])]
+    return {parse_number(token) for one in said for token in tokens(written.plain(one))} - {None}
+
+
 def unstated_cutoff_rejection(node_id: str, question: str, limit: int | None) -> str | None:
     """Model-facing rejection when a leaf keeps a row cutoff the question never states.
 
@@ -245,11 +256,9 @@ def unstated_cutoff_rejection(node_id: str, question: str, limit: int | None) ->
     in digits or in words. One row is the planner's reading of a singular superlative ("the
     best-selling product") and needs no number.
     """
-    from engine.sql_expansion import parse_number, tokens
-
     if limit is None or limit == 1:
         return None
-    if limit in {parse_number(token) for token in tokens(question)}:
+    if limit in stated_numbers(question):
         return None
     return (
         f"subquestion {node_id!r} keeps only {limit} rows, a cutoff the question does not "
@@ -598,7 +607,7 @@ def _row_bound(plan, output: str) -> int | None:
     if plan is None:
         return None
     view = next(item for item in plan.views if item.name == output)
-    return view.limit if isinstance(view, SortedView) else None
+    return view.limit if isinstance(view, SortedView) and not view.within else None     # a limit inside groups bounds no whole
 
 
 def _inherited_order(views, source: str):

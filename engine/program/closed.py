@@ -33,6 +33,7 @@ W is the CLEF path's own, fixed before the Decisions measurement (decisions-prob
 """
 from __future__ import annotations
 
+import ast
 import calendar
 import datetime as dt
 import hashlib
@@ -41,34 +42,35 @@ import json
 import math
 import re
 from collections import Counter
-from collections.abc import Collection, Iterable, Mapping, Sequence
+from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from decimal import Decimal
-from itertools import combinations, permutations, product
+from fractions import Fraction
+from itertools import combinations, islice, permutations, product
 
 from engine.numeric import hundredth
 from engine.named.names import CLOSED_HEADS, NONE
 from engine.named.reader import NamedReading
-from engine.program.catalog import KIND_FAMILY, KIND_SAID, KIND_TABLE, SAID, SAID_OF, STATES, Catalog, CatalogTable
-from engine.program.decoder import NAMED_LISTED_MOST, NAMED_VALUES_MOST, table_reach
+from engine.program.catalog import KIND_FAMILY, KIND_SAID, KIND_TABLE, SAID, SAID_OF, STATES, Catalog, CatalogTable, tabs_named
+from engine.program.decoder import NAMED_LISTED_MOST, NAMED_VALUES_MOST, in_versions_read, table_reach, versions_read
 from engine.program.execute import answer_order
 from engine.program.index import WORD, TableIndex, bitmask, index_of, question_words, words_of
-from engine.program.language import OWN_BOUNDS, PERIOD_FIRST, PERIOD_LAST, SECTION, Col, PeriodSpan, Program, columns_of, of_any_table, peers_name, period_from_name, tables_of, times_of
+from engine.program.language import PERIOD_FIRST, PERIOD_LAST, SECTION, Col, PeriodSpan, Program, columns_of, of_any_table, peers_name, period_from_name, tables_of, times_of
 from engine.program.names import (SLOT_STATES, STATES_ABOVE, STATES_BELOW, STATES_COUNT, STATES_LEAST, STATES_MOST, STATES_OTHER, STATES_RANGE, STATES_TIME, STATES_VALUE, SLOT_WORDED, SLOT_VALUE, LE, GE, SLOT_SETTLED, SLOT_BOUNDS, EACH_BOUND, BELOW_ZERO, OVER, ANYWHERE, STARTS, ENDS, SLOT_CONTAINS, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
                                   SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, contains_parts, coordinate, SLOT_TIE, TIE_DOWN, TIE_UP)
-from engine.program.names import MINUS, PLUS, TIMES
-from engine.program.names import NO, SLOT_ABSENT, SLOT_LEFTOVER, SLOT_QUANTIFIER, SLOT_WHOLE
-from engine.program.names import BREAKDOWN, CALC, CHECK, SLOT_FORM, meant_name
-from engine.program.language import Across, LineAmount, PercentOf, RowArithmetic, amount_name, measure_columns, worked_in_steps, worked_name
+from engine.program.names import EQ, MINUS, PLUS, TIMES
+from engine.program.names import NO, SLOT_ABSENT, SLOT_LEFTOVER, SLOT_LINE, SLOT_QUANTIFIER, SLOT_SECTION, SLOT_TABLE, SLOT_WHOLE
+from engine.program.names import CALC, CHECK, SLOT_FORM
+from engine.program.language import TURNED, Across, AverageAcross, CompareFigure, holds_an_average, LineAmount, Measure, PercentOf, RowArithmetic, Size, amount_name, measure_columns, one_over_another, part_of_itself, worked_in_steps, worked_name
 from engine.program.names import AMOUNT_GROSS, AMOUNT_LESS, AMOUNT_PLUS, AMOUNT_PROFIT, AMOUNT_SHARE
 from engine.program.names import (AVG, COUNT, EITHER_OR, GRAIN_WEEKDAY, KEPT_OVERALL, KEPT_REPEATED, KEPT_SINGLE, LENGTH_CHARACTERS, LENGTH_WORDS, MAX, MIN, PLACE_HELD, SLOT_EITHER, SLOT_GRAIN,
-                                  SLOT_GROUPS, SLOT_LENGTH, SLOT_OWN, SLOT_PLACE, SUM)
+                                  SLOT_DIFFERENT, SLOT_GROUPS, SLOT_LENGTH, SLOT_OWN, SLOT_PLACE, SLOT_AS_WORDS, AS_WORD, SUM)
 from engine.program.names import (CHANGE_SHARE, EXTENT_DAYS, GRAIN_MONTH, GRAIN_YEAR, PAIRS_COUNTED, PAIRS_EACH, PAIRS_RANKED, SLOT_CHANGE, SLOT_EXTENT, SLOT_PAIRS,
                                   SLOT_PER)
 from engine.program.names import PERCENTILE_LEVELS, RELATION_CORRELATION, SLOT_PERCENTILE, SLOT_RELATION
-from engine.program.names import HIGHEST, LOWEST, SLOT_TAKEN
+from engine.program.names import HIGHEST, LOWEST, SLOT_DIRECTION, SLOT_TAKEN
 from engine.program.names import PRODUCT_LINES, PRODUCT_WEIGHTED, SLOT_PRODUCT
-from engine.program.names import GRAIN_DECADE, GRAIN_HALF, GRAIN_HOUR, GRAIN_QUARTER, GRAIN_WEEK, HOURS_BEFORE, HOURS_FROM, SLOT_HOUR_BEFORE, SLOT_HOUR_FROM
+from engine.program.names import GRAIN_HOUR, HOURS_BEFORE, HOURS_FROM, SLOT_HOUR_BEFORE, SLOT_HOUR_FROM
 from engine.program.names import SLOT_SIZED, SLOT_TIME_UNIT, SLOT_TIMED, TIMED_AM, TIMED_NONE, TIMED_PM
 from engine.program.names import BOTH_AND, BOTH_WITHOUT, SLOT_BOTH
 from engine.program.names import MULTIPLES, SLOT_MULTIPLE
@@ -78,40 +80,47 @@ from engine.program.names import APART_FIGURE, APART_LINES, APART_RANKED, APART_
 from engine.program.names import OWN_DAYS, OWN_FIRST, OWN_LAST, SLOT_OWN_DAY
 from engine.program.names import GAP_DIFFERENCE, GAP_RATIO, SLOT_GAP
 from engine.program.names import SLOT_TAKEN_BY
-from engine.program.names import LIMIT_HALF, LIMITS, SLOT_ADDED, SLOT_COMES_TO, SLOT_HELD_TO, SLOT_LIMIT, SLOT_LIMITED
+from engine.program.names import LIMIT_HALF, LIMITS, SLOT_LIMIT, SLOT_LIMITED
 from engine.program.names import COUNT_DISTINCT, ENTITY_PEER, SEVERAL_EACH, SEVERAL_ENDS, SEVERAL_FIGURES, SLOT_ENTITY, SLOT_OF_SEVERAL, SLOT_SEVERAL
-from engine.program.language import figures_name, shown_of
+from engine.program.language import STATED_SIZES, figures_name
 from engine.program.names import SHEET_BLANKS, SHEET_COLUMNS, SLOT_SHEET, SLOT_SORTED
-from engine.program.names import PAIR_BY_DAY, PAIR_DIFFER, PAIR_HIGHER, PAIR_SAME, SLOT_PAIR, SLOT_STAMP, SLOT_STATED_SHARE, STAMP_TIME
+from engine.program.names import PAIR_BY_DAY, PAIR_DIFFER, PAIR_SAME, SLOT_PAIR, SLOT_STATED_SHARE
 from engine.program.names import AGG, RATIO
 from engine.program.names import LISTED_ONE, LISTED_SEVERAL, SLOT_LISTED
 from engine.program.names import SLOT_STANDS, STANDS_EVERY, STANDS_NAMED
 from engine.program.names import MARK_WITH, MARK_WITHOUT, SLOT_MARKED
 from engine.program.names import ACROSS_OP, COMPARE_OPS, FIGURES_APART, FIGURES_LINES, FIGURES_ONE, FIGURES_PART, SLOT_FIGURES
-from engine.program.names import EQ, NE, SLOT_CALC_LEFT, SLOT_FILTER, SLOT_KEY
+from engine.program.names import NE, SLOT_CALC_LEFT, SLOT_CELLS, SLOT_FILTER, SLOT_KEY
 from engine.program.language import TOGETHER
+from engine.program.names import CELL_TEXTS, SLOT_ASKED_UNIT, SLOT_HELD_UNIT, SLOT_IN_UNIT
 from engine.program.output import ordinal
 from engine.program.scoring import Reading
 from engine.program.names import SLOT_RATE_PER
-from engine.program.semantics import band_ends, band_numbers, bands_name, bands_named, digits_stated, dotted_once, fold, number_text, times_stated, times_written, two_sides, written_whole
-from engine.program.language import Calc, Contains, Either, InPeriod, NotEquals, Rank, group_gap
-from engine.program.words import BANDS_STATED, TENS_GLUED, WRITTEN_YEAR, YEARS_FROM, written_days
-from engine.program.names import SLOT_BANDS
-from engine.program.names import SLOT_STEP, STEP_FALLS, STEP_RISES
-from engine.program.names import SLOT_BLANK
-from engine.sheet.arranged import BY_CELL, BY_COLUMN, BY_GROUP, BY_ITEM, BY_PAIR
-from engine.sheet.compiler import key_values, last_labels, lone_labels, stamps_in, times_in
-from engine.sheet.lists import DECIMALS, LINE, NUMBERS, numbers_apart, split_items, unsettled_mark
+from engine.program.semantics import band_labels, bands_name, bands_named, cell_text, digits_stated, fold, number_text, times_stated, times_written, written_whole
+from engine.program.language import Between, Calc, Compare, CompareColumns, Condition, Contains, Either, Equals, InHours, InPeriod, IsBlank, NotEquals, OneOf, Rank, among_name, each_coordinate, group_gap, order_name, whole_coordinates
+from engine.program.quantities import KINDS_SAID, OPTIONS, SECONDS, TEMPERATURE, options_of
+from engine.program.words import YEARS_FROM, WRITTEN_YEAR, WrittenNumber, WrittenNumbers, ranges_read, written_days
+from engine.program.names import BREAKDOWN, SLOT_STEP, STEP_FALLS, STEP_RISES
+from engine.program.names import A_DATE, A_LIST, A_NAME, A_NUMBER, EACH_GRAINS, SLOT_BLANK, SLOT_ORDERED, SLOT_SEVERAL_KEPT, SLOT_SPLIT
+from engine.program.names import GRAIN_HALF, GRAIN_QUARTER, GRAIN_WEEK, GRAIN_WEEKEND, GRAIN_WIDTH, GRAIN_YEARS, SLOT_AMONG, SLOT_BANDS, SLOT_SHARED, SLOT_WORKED, slot_of
+from engine.program.names import GRAIN_CALENDAR_MONTH, SLOT_DAY_PART
+from engine.sheet.arranged import BY_CELL, BY_COLUMN, BY_GROUP, BY_HEADINGS, BY_ITEM, BY_LINES, BY_PAIR, EARLIEST, LATEST, Steps, may_step
+from engine.sheet.compiler import blank_lines, key_values, last_labels, lone_labels, stamps_in, times_in
+from engine.sheet.lists import LINE, NUMBERS, numbers_apart, split_items, unsettled_mark
 from engine.sheet.full_names import name_parts, paired
-from engine.sheet.model import Table
-from engine.sheet.values import commas_read, decimals_after_comma, unsettled_suffixes
+from engine.sheet.model import Column, Table
+from engine.sheet.values import unsettled_suffixes
 from engine.sheet.patterns import far_above, label_patterns
 from engine.sheet.peers import peer_candidates, says_something
 from engine.sheet.tied import first_figure, names_of_line, tied_lines
 from engine.sheet.values import DAY_SECONDS, HOUR_SECONDS, clock_seconds, time_written, without_marks
 from engine.sheet.model import TimesRead
 from engine.sheet.names import F_PERCENT, IN_HOURS, IN_MINUTES, OF_DAY
-from engine.sheet.names import AXIS_PERIOD, AXIS_SEQUENCE, MIXED, P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_WEEKDAY, P_YEAR, RECORD, ROW_TOTAL, V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT
+from engine.sheet.families import one_schema
+from engine.sheet.names import AXIS_PERIOD, AXIS_SEQUENCE, MIXED, P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_WEEKDAY, P_YEAR, RECORD, ROW_TOTAL, TAB_NAME, V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT
+from engine.sheet.model import SheetModel
+from engine.sheet.values import COMMA, COMMA_PAIR, LED_POINT, POINT, POINT_THREE, POINTED, SPACED, decimal_mark, written_digits
+from engine.sql_ast import MONTH_NAMES
 
 W = 2.0                    # an API probability's weight on the decoder's reading
 CHOOSE_K = 50              # candidates the choice offers
@@ -122,8 +131,8 @@ ANSWERED, WARNED, ERRED = "answered", "warned", "erred"
 # ------------------------------------------------------------------------------------------- the sheet's description
 EXAMPLES, CELL_CHARS, MAX_COLUMNS = 3, 30, 60
 TITLE_CHARS = 160          # a table's title in the scale call, its unit with it ("Fiscal Years 2020 to 2024 ($000)"), clipped
-FAMILY_TABS_NAMED = 3      # a family table merging more tabs is named by its first and last
 FAMILY_TABS_LISTED = 12
+TOTAL_OF_LISTED = 8        # the columns a total's column adds up that a laid-out sheet names, of more the first and the last
 # The one rule for which of a workbook's tabs a question asks about: the reading and the choice are told it (sheet_state),
 # and the retry (engine/retry.py SYSTEM). Until 2026-12-25 it spoke of a question that names no tab alone, so one that
 # writes a column of another tab was answered from a column of like meaning on the open one: "What is the total amount?"
@@ -135,10 +144,10 @@ TAB_IN_VIEW_CONVENTION = ("A question asks about the tab it names, or the only t
 
 def _with_times(table, position: int, times: frozenset[Col], cells: Sequence[str | None]) -> Sequence[str | None]:
     """The cells of a table's column as a record shows them: ``cells``, or, in a column of ``times``, each day with the
-    time of day the cell writes after it; a cell that holds no day ("n/a") as it stands in ``cells``."""
+    time of day the cell writes after it (CatalogTable.timed); a cell that holds no day ("n/a") as it stands in ``cells``."""
     if Col(table.id, position) not in times:
         return cells
-    return [cell if moment is None else moment for moment, cell in zip(table.moments(position), cells)]
+    return [cell if moment is None else moment for moment, cell in zip(table.timed(position), cells)]
 
 
 def sheet_state(catalog: Catalog, question: str, active_sheet: str | None = None, times: frozenset[Col] = frozenset()) -> dict:
@@ -147,10 +156,14 @@ def sheet_state(catalog: Catalog, question: str, active_sheet: str | None = None
     tables sit on two tabs or more also names the tab in view (the client's active sheet when it is one of them, else the
     tab of the first data table) and which tab a question asks about (TAB_IN_VIEW_CONVENTION); a workbook on one tab
     is described without them. The request carries the tab in view (engine/prepared.py RequestDatabase.active_sheet).
-    times: the columns of days whose examples show their times (_with_times)."""
+    times: the columns of days whose examples show their times (_with_times). Of a table laid out anew a column that is a
+    total of others says which (Layout.totals): beside "Lee" and "Moe" a column "Kim" was one more unit, and "the total
+    headcount" Kim, Lee and Moe together, 40 for 20, held 0.87 likely (the review of 2026-12-28)."""
     tables = []
     for table in catalog.tables:
         columns = []
+        totals = {} if table.layout is None else table.layout.totals
+        header_at = {column.col: column.name for column in table.columns} if totals else {}
         for position, column in enumerate(table.columns[:MAX_COLUMNS]):
             seen: list[str] = []
             for text in _with_times(table, position, times, table.texts[position]):
@@ -159,24 +172,47 @@ def sheet_state(catalog: Catalog, question: str, active_sheet: str | None = None
                 if len(seen) >= EXAMPLES:
                     break
             columns.append({"id": f"{table.id}.{position}", "header": column.name, "kind": getattr(column, "kind", ""), "examples": seen})
+            if getattr(column, "col", -1) in totals:
+                added = [header_at[col] for col in totals[column.col] if col in header_at]
+                columns[-1]["total of"] = [*added[:TOTAL_OF_LISTED - 1], f"… {len(added) - TOTAL_OF_LISTED} more …", added[-1]] if len(added) > TOTAL_OF_LISTED else added or "other columns"
         entry = {"table": table.id, "tab": table.tab, "lines": len(table.lines), "columns": columns}
-        tabs = list(dict.fromkeys(line.tab for line in table.lines)) if table.kind == KIND_FAMILY else []
-        if len(tabs) > 1:
-            entry["tab"] = " + ".join(tabs) if len(tabs) <= FAMILY_TABS_NAMED else f"{tabs[0]} to {tabs[-1]} ({len(tabs)} tabs)"
-            entry["merges tabs"] = tabs[:FAMILY_TABS_LISTED]
+        if table.merges_tabs:
+            entry["tab"] = table.sheet_name
+            entry["merges tabs"] = list(table.sheets[:FAMILY_TABS_LISTED])
         tables.append(entry)
     state = {"question": question, "workbook": tables}
     in_view = tab_in_view(catalog, active_sheet)
     return {**state, "tab in view": in_view, "convention": TAB_IN_VIEW_CONVENTION} if in_view else state
 
 
+def _data_tabs(catalog: Catalog) -> list[str]:
+    """The tabs the workbook's data tables sit on, in their order."""
+    return list(dict.fromkeys(line.tab for table in catalog.tables if table.kind in (KIND_TABLE, KIND_FAMILY) for line in table.lines))
+
+
 def tab_in_view(catalog: Catalog, active_sheet: str | None) -> str | None:
     """The tab a question that names none asks about, on a workbook whose data tables sit on two tabs or more."""
-    data = [table for table in catalog.tables if table.kind in (KIND_TABLE, KIND_FAMILY) and table.lines]
-    tabs = list(dict.fromkeys(line.tab for table in data for line in table.lines))
+    tabs = _data_tabs(catalog)
     if len(tabs) < 2:
         return None
-    return active_sheet if active_sheet in tabs else data[0].tab
+    return active_sheet if active_sheet in tabs else tabs[0]
+
+
+# A question may name the sheet it reads by a period: "total amount of the April invoices", of a workbook with a sheet a
+# month. The calls that see the question alone read April in it as well, and the total left out the invoices of the April
+# sheet issued in March, with no warning (made-up workbooks, 2026-12-26). Told the names of the sheets and this rule, they
+# read no period in such a question, and still the one it states besides: "how many January invoices were paid in February".
+SHEETS_HELD = "sheets of the workbook"
+SHEETS_TOLD = "what a sheet's name says"      # the rule's name in STATE
+SHEETS_RULE = ("Where words of the question say which of these sheets it reads ('the May orders' or 'in May, how many orders were late' of a sheet May), they state no period. "
+               "The time a question says something was done, paid, due or sent in is a period it states, whether or not a sheet has the same name.")
+
+
+def sheets_told(catalog: Catalog) -> dict:
+    """What the kinds list's calls of the question alone are told of a workbook whose data tables sit on two tabs or more: the
+    sheets' names, and that the words which name one state no period. Empty for any other, whose calls stand as they were."""
+    tabs = _data_tabs(catalog)
+    return {SHEETS_HELD: tabs, SHEETS_TOLD: SHEETS_RULE} if len(tabs) > 1 else {}
 
 
 # ------------------------------------------------------------------------------------------------- the reading record
@@ -219,6 +255,7 @@ CONDITION_FIELDS = {
               "month was highest). none if it asks for no top or bottom one.",
 }
 READ_FIELDS = {**FIELDS, **CONDITION_FIELDS}
+COLUMN_SLOTS = ("measure", "key", "shown", "filter")     # the slots that offer columns
 WITH_NONE = {"measure", "key", "shown", "filter", "value", "line", "section", "direction", "aggregate", "quantifier", "neighbour", *CONDITION_FIELDS}
 # The closed lists only the API reads, each offered whole after every option the stock reading scored: a condition's
 # comparison, filled or blank, the calculation and the entity ranked; the yes-or-no form, its quantifier and answer type;
@@ -237,7 +274,7 @@ QUANTIFIER_INSTRUCTION = FIELDS["quantifier"].replace(
     "versus = a number against a stated number;", "versus = a number against a stated number or another number of the sheet;").replace(
     " none if it does not ask", " same = the top one by one measure (the highest, the most) is also the top one by another. none if it does not ask")
 OPTION_CHARS = 160         # an option names a cell value or a printed line by its text, clipped
-OPTIONS_MOST = 80          # options of every slot but the value slot
+OPTIONS_MOST = 80          # options of every slot but the value slot; what it has no room for is asked beside it (_further_questions)
 VALUE_OPTIONS_MOST = 160
 WRITTEN_VALUES_MOST = 24   # and as many more of the values past those that hold the question's own words (_written_values)
 OFFERED_SCORE = -50.0      # an option the stock reading did not score sorts after every one it did
@@ -252,23 +289,24 @@ def _clipped(text: str) -> str:
     return text if len(text) <= OPTION_CHARS else text[:OPTION_CHARS] + "..."
 
 
-def _describe(slot: str, rest: str, columns: Mapping[str, dict]) -> str:
+def _describe(slot: str, rest: str, columns: Mapping[str, dict], alike: Sequence[str] = ()) -> str:
     """How an option reads: a column by id and header, a value by its column's header and its text, a line or section by
     its label and table. Every column of the workbook is named, past the MAX_COLUMNS of a wide table that STATE lists
     too: an option "column t0.122" said nothing, and the API read "air carrier fatalities" as the one air safety
-    fatalities column it could see (2026-11-29)."""
-    if slot in {"measure", "key", "shown", "filter"}:
+    fatalities column it could see (2026-11-29). alike: what else the option stands for (_further_questions)."""
+    if slot in COLUMN_SLOTS:
         column = columns.get(rest)
         if column and "section" in column:
             return column["section"]
-        return f"column {rest}: {column['header']}" if column else f"column {rest}"
+        named = ", ".join((rest, *alike))
+        return f"column {named}: {column['header']}" if column else f"column {named}"
     if slot == "value" and "=" in rest:
         target, value = rest.split("=", 1)
         column = columns.get(target)
         return f"{column['header'] if column else target} = {_clipped(value)!r}"
     if slot in {"line", "section"} and "=" in rest:
         table, label = rest.split("=", 1)
-        return f"{slot} {_clipped(label)!r} on {table}"
+        return f"{slot} {_clipped(label)!r} on {', '.join((table, *(one.split('=', 1)[0] for one in alike)))}"
     return rest
 
 
@@ -406,6 +444,114 @@ def _one_value_each(questions: dict, options: dict) -> None:
         merged[NONE] = criteria[NONE]
     options["value"] = {f"o{at:02d}": canonical for at, canonical in enumerate(order)}
     questions["value"] = {**questions["value"], "criteria": merged}
+
+
+@dataclass(frozen=True)
+class FurtherQuestion:
+    """A question of the options a slot's own question has no room for: its name, the slot, what it asks and offers, and
+    the coordinates each option stands for."""
+    name: str
+    slot: str
+    asked: dict
+    names: dict[str, tuple[str, ...]]
+
+
+def _further_questions(slot: str, left: Sequence[str], columns: Mapping[str, dict], merged: Mapping[str, str]) -> list[FurtherQuestion]:
+    """A slot's question again, of the options past OPTIONS_MOST (``left``, likeliest first), as many as one takes in each,
+    sent beside the reading call. A workbook can hold a thousand columns: of the 1,078 of a utilization report the
+    facility administrator's came 174th by its likeness to "who was reported as the facility administrator" and the
+    facility's name 257th to "which three healthcare facilities"; neither was offered, and both questions were answered
+    wrongly (fresh dev, 2026-12-28). A column, or a line of one label, of a table that merges tabs and of those tabs'
+    own tables (``merged``: {the table of a tab: the one it is merged into}) is one option, which stands for each."""
+    alike: dict[tuple, list[str]] = {}
+    for rest in left:
+        table, _, part = rest.partition("." if slot in COLUMN_SLOTS else "=")
+        told = columns.get(rest, {}).get("header") if slot in COLUMN_SLOTS else part     # one column of a table by each header
+        alike.setdefault((merged.get(table, table), told) if told else (rest,), []).append(rest)
+    groups, out = list(alike.values()), []
+    for at in range(0, len(groups), SAID_OPTIONS_MOST):
+        offered = {f"o{place:02d}": group for place, group in enumerate(groups[at:at + SAID_OPTIONS_MOST])}
+        criteria = {option: _describe(slot, first, columns, rest) for option, (first, *rest) in offered.items()}
+        out.append(FurtherQuestion(f"{slot}_{len(out) + 1}", slot, {"instructions": READ_FIELDS[slot], "criteria": {**criteria, NONE: "none of these"}},
+                                   {option: tuple(coordinate(slot, rest) for rest in group) for option, group in offered.items()}))
+    return out
+
+
+def with_further_options(record: ReadingRecord, fields: Mapping[str, Mapping[str, float]], further: Mapping[str, Mapping[str, float]]) -> tuple[ReadingRecord, dict]:
+    """The reading record and its answers with the options its questions had no room for among theirs (``further``: the
+    answers to record.further), as one question over all of them would say: each option as likely against none as its own
+    question holds it, none as likely as the first holds it."""
+    questions, options, said = dict(record.questions), dict(record.options), dict(fields)
+    for slot in dict.fromkeys(one.slot for one in record.further):
+        held = fields.get(slot) or {}
+        if NONE not in held:
+            continue
+        none = max(held[NONE], P_FLOOR)
+        odds = [(one, option, none * answers.get(option, 0.0) / max(answers.get(NONE, 0.0), P_FLOOR))
+                for one in record.further if one.slot == slot and (answers := further.get(one.name)) for option in one.names]
+        whole = sum(held.values()) + sum(odd for _one, _option, odd in odds)
+        names, criteria, shares = dict(options[slot]), dict(questions[slot]["criteria"]), {option: p / whole for option, p in held.items()}
+        for one, option, odd in odds:
+            for name in one.names[option]:
+                place = f"o{len(names):02d}"
+                names[place], criteria[place], shares[place] = name, one.asked["criteria"][option], odd / whole
+        questions[slot], options[slot], said[slot] = {**questions[slot], "criteria": criteria}, names, shares
+    return replace(record, questions=questions, options=options, further=()), said
+
+
+# ------------------------------------------------------------------------------------------------ the numbers call
+# What a writing means that says more than one number: "1.000" is a thousand in German and one to three decimals in English,
+# "12,5" a decimal or two numbers, "1 500" one number or two. The digits cannot say; the question's language and what it asks
+# can: of 63 such writings in 16 languages the API read 62 right (2026-12-25), and until then every one was read as English
+# writes it.
+TENS_QUESTION = ("The question writes '{text}', with no century. What does it name there? Of ten years of the calendar it names the latest such ten, unless the question itself speaks "
+                 "of an older time.")
+NUMBERS_QUESTION = ('The question writes "{text}". Which number does it write there, going by the language the question is written in, by what it asks and compares, and by how the sheet writes its own '
+                    "numbers where they are shown?")
+
+
+@dataclass(frozen=True)
+class NumbersRecord:
+    """The numbers call's record: STATE, its questions, and what each asks and offers ({question: (the number as the question
+    writes it, {option: its plain digits})})."""
+    state: dict
+    questions: dict
+    readings: dict
+
+
+def numbers_record(question: str, written: WrittenNumbers, catalog: Catalog) -> NumbersRecord | None:
+    """The numbers call: which number the question writes, for each of its writings that say more than one
+    (words.WrittenNumbers), over the question alone and, where the sheet's own cells write a comma before their decimals,
+    some of those; None where every writing says one number, as an English question's do. A number written as English
+    groups it ("1,000") is that number, and is asked only where something shows that it may be another: the sheet's
+    cells write the comma so, another number of the question is asked or reads so, or the number lies beyond every
+    figure of the workbook and read another way does not ("1,025" over densities, "101,102" over orders 1 to 500). Of two
+    digits that may begin ten years ("the 80s") it asks what they name, beside the sheets."""
+    counted = [number for number in written.numbers if not number.tens]
+    shown = catalog.comma_numbers if counted else ()
+    other = bool(shown) or any(not number.thousands and (len(number.readings) > 1 or decimal_mark(number.text) == COMMA) for number in counted)
+    asked = {number.text: number for number in written.numbers if len(number.readings) > 1 and (not number.thousands or other or _beyond(number, catalog))}
+    if not asked:
+        return None
+    questions, readings = {}, {}
+    for at, (text, number) in enumerate(asked.items()):
+        options = {f"n{place:02d}": reading for place, reading in enumerate(number.readings)}
+        questions[f"number_{at}"] = {"instructions": (TENS_QUESTION if number.tens else NUMBERS_QUESTION).format(text=text), "criteria": {option: told for option, (told, _plain) in options.items()}}
+        readings[f"number_{at}"] = (text, {option: plain for option, (_told, plain) in options.items()})
+    state = sheet_state(catalog, question) if any(number.tens for number in asked.values()) else {"question": question}
+    return NumbersRecord({**state, **({"numbers in the sheet": list(shown)} if shown else {})}, questions, readings)
+
+
+def _beyond(number: WrittenNumber, catalog: Catalog) -> bool:
+    """Whether a number, as English groups it, lies beyond every figure of the workbook, and read another way does not."""
+    whole, *others = (max(float(part.replace(",", "")) for part in plain.split(", ")) for _told, plain in number.readings)
+    return min(others) <= max((index_of(table).largest for table in catalog.tables), default=0.0) < whole
+
+
+def numbers_said(record: NumbersRecord, fields: Mapping[str, Mapping[str, float]]) -> dict[str, str]:
+    """{a number as the question writes it: its plain digits}, by the option the API holds likeliest of each."""
+    return {text: options[max(sorted(options), key=lambda option: probabilities.get(option, 0.0))]
+            for field, (text, options) in record.readings.items() if (probabilities := fields.get(field))}
 
 
 # ---------------------------------------------------------------------------------------------- the added questions
@@ -1012,15 +1158,17 @@ class ReadingRecord:
     percent: tuple
     year: str = ""      # the year a month or a day written without one is read in (written_record)
     lists: tuple[tuple[tuple[str, tuple[str, ...]], ...], ...] = ()     # the lists of values the question writes out (_written_lists)
+    further: tuple[FurtherQuestion, ...] = ()     # the questions of what its own have no room for, asked in a request beside it (_further_questions)
 
 
-def reading_record(question: str, named: NamedReading, catalog: Catalog, active_sheet: str | None = None, asked: AskedOn | None = None) -> ReadingRecord:
+def reading_record(question: str, named: NamedReading, catalog: Catalog, active_sheet: str | None = None, asked: AskedOn | None = None, told: Mapping[str, str] | None = None) -> ReadingRecord:
     """The reading record of a question over the stock reading (engine/program/stock.py): one question per slot with two
     options or more, the stock reading's best first (at most OPTIONS_MOST; VALUE_OPTIONS_MOST for the value slot), then the
     added questions. Options are keyed o00, o01, ... in that order. active_sheet: the client's tab in view (sheet_state).
     asked: the day the question is asked on and the periods it counts from it (asked_on), where it writes one.
+    told: what STATE says besides, on a sheet laid out anew, of how the question was read (changes_told).
     A small workbook is shown whole, line by line (whole_tables), as the choice is shown it."""
-    state = sheet_state(catalog, question, active_sheet)
+    state = {**sheet_state(catalog, question, active_sheet), **(told or {})}
     whole = whole_tables(catalog)
     if whole:
         state = {**state, "lines": whole}
@@ -1029,9 +1177,15 @@ def reading_record(question: str, named: NamedReading, catalog: Catalog, active_
                **{c["id"]: c for t in state["workbook"] for c in t["columns"]}, **_section_columns(catalog)}
     questions: dict[str, dict] = {}
     options: dict[str, dict[str, str]] = {}
+    further: list[FurtherQuestion] = []
+    merged = {table.id: family.id for family in reversed(catalog.tables) if family.merges_tabs for table in catalog.tables if not table.merges_tabs and table.tab in family.sheets}
     for slot, scored in sorted(_slot_options(named, catalog).items()):
         ids = sorted(scored, key=lambda rest: (-scored[rest], rest))
-        ids = ids[:VALUE_OPTIONS_MOST] + _written_values(question, ids[:VALUE_OPTIONS_MOST], ids[VALUE_OPTIONS_MOST:], catalog) if slot == "value" else ids[:OPTIONS_MOST]
+        if slot == "value":
+            ids = ids[:VALUE_OPTIONS_MOST] + _written_values(question, ids[:VALUE_OPTIONS_MOST], ids[VALUE_OPTIONS_MOST:], catalog)
+        elif slot in WITH_NONE:
+            further += _further_questions(slot, ids[OPTIONS_MOST:], columns, merged)
+        ids = ids if slot == "value" else ids[:OPTIONS_MOST]
         criteria = {f"o{at:02d}": _describe(slot, rest, columns) for at, rest in enumerate(ids)}
         if slot in WITH_NONE:
             criteria[NONE] = "none of these"
@@ -1043,12 +1197,12 @@ def reading_record(question: str, named: NamedReading, catalog: Catalog, active_
     _one_value_each(questions, options)
     scores = named.reading.scores
     numbers = stated_number_question(questions)
-    periods = stated_period_question(questions, scores, catalog, question, asked)
-    days = written_day_questions(questions, question, scores, catalog, asked)
+    periods = stated_period_question(questions, scores, catalog, named.reading.plain, asked)
+    days = written_day_questions(questions, named.reading.plain, scores, catalog, asked)
     years = stated_year_question(questions, scores, catalog)
     counted = value_count_question(questions, options)
     percent = row_formula_question(questions)
-    return ReadingRecord(state, questions, options, numbers, periods, days, years, counted, percent, lists=_written_lists(question, catalog, columns))
+    return ReadingRecord(state, questions, options, numbers, periods, days, years, counted, percent, lists=_written_lists(question, catalog, columns), further=tuple(further))
 
 
 WRITTEN_RELATION_QUESTION = ("How does the question restrict a date to the day or month it names? on = on that day or within that month; "
@@ -1123,7 +1277,7 @@ class WrittenRecord:
     amounts: dict
 
 
-def written_record(question: str, scores: Mapping[str, float], catalog: Catalog, asked: AskedOn | None = None) -> WrittenRecord:
+def written_record(question: str, scores: Mapping[str, float], catalog: Catalog, digits: str | None = None, asked: AskedOn | None = None) -> WrittenRecord:
     """What the question writes that the reading call leaves unread, in a call of its own beside it, so that the reading
     call's body, and with it every answer the stock list gives, is the one it was: worded into that body, such questions
     moved the lists of 338 of 446 dev questions, most of which name no month and no amount. Of the question alone, as
@@ -1133,7 +1287,7 @@ def written_record(question: str, scores: Mapping[str, float], catalog: Catalog,
     amount of zero among it ("left no tip" kept the blank tips and none of the zeros); and the number a rate is given per.
     A question that says what day it is asked on (``asked``) means the months and days nearest to that day, which the
     reading call offers (AskedOn), and is asked of no other year.
-    Its answers join the late and the kinds lists' reading alone (fused_reading)."""
+    Its answers join the late and the kinds lists' reading alone (fused_reading). digits: the question with its numbers in plain digits (Reading.plain); as asked where None."""
     questions = {"written_blank": {"instructions": WRITTEN_BLANK_QUESTION, "criteria": {**WRITTEN_BLANK, NONE: "no such condition"}},
                  "written_magnitude": {"instructions": WRITTEN_MAGNITUDE_QUESTION, "criteria": {**WRITTEN_MAGNITUDES, NONE: "no amount is written under a magnitude"}},
                  "magnitude_alone": {"instructions": MAGNITUDE_ALONE_QUESTION, "criteria": {"alone": "one stands alone, meaning one of it", NONE: "none stands alone"}}}
@@ -1141,7 +1295,7 @@ def written_record(question: str, scores: Mapping[str, float], catalog: Catalog,
     amounts = {f"magnitude_{at}": text for at, text in enumerate(stated[:WRITTEN_NUMBERS_MOST])} if len(stated) > 1 else {}
     questions.update({field: {"instructions": EACH_MAGNITUDE_QUESTION.format(number=text), "criteria": {**WRITTEN_MAGNITUDES, NONE: "that number is written out in full"}}
                       for field, text in amounts.items()})
-    if not set(RATES_PER.values()).isdisjoint(digits_stated(question)):
+    if not set(RATES_PER.values()).isdisjoint(digits_stated(digits or question)):
         questions["rate_per"] = {"instructions": RATE_QUESTION, "criteria": {**{option: f"for every {number:,}" for option, number in RATES_PER.items()}, NONE: "no rate per so many"}}
     years = () if asked is not None or _stated_periods(scores, P_YEAR) or _stated_periods(scores, P_DAY) else sheet_years(catalog)
     days: dict[str, str] = {}
@@ -1152,7 +1306,7 @@ def written_record(question: str, scores: Mapping[str, float], catalog: Catalog,
         questions["run_last"] = {"instructions": RUN_LAST_QUESTION, "criteria": {**months, NONE: "no such run"}}
         questions["period_count"] = {"instructions": PERIOD_COUNT_QUESTION, "criteria": {**{f"k{chr(97 + at)}": text for at, text in enumerate(VALUE_COUNTS)}, NONE: "none"}}
         questions["date_relation"] = {"instructions": WRITTEN_RELATION_QUESTION, "criteria": {**{relation: relation for relation in DATE_RELATIONS}, NONE: "no date is restricted that way"}}
-        numbers = sorted({int(text) for text in DAY_NUMBER.findall(question) if 1 <= int(text) <= 31})[:DAY_NUMBERS_MOST]
+        numbers = sorted({int(text) for text in DAY_NUMBER.findall(digits or question) if 1 <= int(text) <= 31})[:DAY_NUMBERS_MOST]
         named = dict.fromkeys([*_days_in_digits(question, catalog.day_first), *((month, day) for month in held for day in numbers)])
         written = [f"{held[month]}-{day:02d}" for month, day in named if day <= calendar.monthrange(int(held[month][:4]), month)[1]][:DAY_OPTIONS_MOST]
         if written:
@@ -1162,24 +1316,22 @@ def written_record(question: str, scores: Mapping[str, float], catalog: Catalog,
 
 
 # The lines call: what the question makes of a line's own figures. The reading call asks each slot once, so it names one
-# column where a question holds two of a line against each other: "in how many counties are there fewer vocational nurses
-# than needed in 2025" was answered with every county (58 for 27), "which county lost the most residents between 2010
-# and 2022" with the smallest county, "lung cancer rate for each age group from 45 up" with the bare rates, and "more than
-# half" of a column of percents was read as above 0.5 (16 for 5): the generated sweep over HiTab's, WikiTableQuestions' and
-# DataBench's training tables, 2026-12-25. Its answers raise the coordinates the reading holds for one column at a time,
-# for the late and the kinds lists alone (lines_scores), so the decoder's own forms read them.
+# column where a question works a figure out from two of a line: "which county lost the most residents between 2010 and
+# 2022" was answered with the smallest county, "lung cancer rate for each age group from 45 up" with the bare rates, and
+# "more than half" of a column of percents was read as above 0.5 (16 for 5): the generated sweep over HiTab's,
+# WikiTableQuestions' and DataBench's training tables, 2026-12-25. Its answers raise the coordinates the reading holds
+# for one column at a time, for the late and the kinds lists alone (lines_scores), so the decoder's own forms read them.
+# How two cells of a line stand to each other is the cells call's (line_cells_record).
 LINE_PAIR_QUESTION = (
-    "What does the question make of two columns of figures of the same line? "
-    "higher = it looks for, counts or checks the lines where one column's figure is above the other's (spent more than it took in; "
-    "fewer teachers than needed; more members this year than last; women outnumber men); "
-    "same = the lines where the two columns hold the same; differ = the lines where they do not (the shipping city is not the billing city); "
+    "What figure does the question work out from two columns of figures of the same line? "
     "gap = the difference between the two on each line, to rank, average or keep the lines by it (grew the most between two years; the "
     "widest gap between men's and women's pay); "
     "share = one as a share, a percent, a rate or a multiple of the other on each line, to rank, average or keep the lines by it (the "
     "biggest share of its workers in a union; revenue per employee; grew the fastest in percentage terms). "
-    "none if it reads one column of each line, compares figures of two different lines or groups, compares a column with "
-    "a number or a value it states, or asks that of one single line it names.")
-LINE_PAIRS = {"pa": "higher", "pb": "same", "pc": "differ", "pd": "gap", "pe": "share"}
+    "none if it only looks for, counts or checks the lines where one of the two is above the other, or where they hold the same or do "
+    "not (spent more than it took in; fewer teachers than needed), reads one column of each line, compares figures of two different lines "
+    "or groups, compares a column with a number or a value it states, or asks that of one single line it names.")
+LINE_PAIRS = {"pd": "gap", "pe": "share"}
 PAIR_FIRST_QUESTION = (
     "The question holds two columns of the same line against each other. Which is the first: the one that has to be the higher, the "
     "later one a change ends at, or the one taken as a share of the other? none if it holds no two columns against each other.")
@@ -1192,12 +1344,44 @@ LINE_KEPT_QUESTION = (
     "share = the one as a share, a percent or a multiple of the other (a profit of more than a fifth of its sales; under half of its budget spent). "
     "none if the number is held against one column as it stands, says how many lines are asked for or is a year or a name, or if the question asks for the figure itself.")
 LINE_KEPT = {"ka": "gap", "kb": "share"}
+# Whether what the question is about takes several columns of a line, asked once and of any part of it: the figure it asks
+# for, or one it keeps the lines by. The reading's own formula question asks of the figure alone and of two columns, and a
+# question of its own asked whether a number is held against columns added up; "by how much is Legal over budget", over a
+# budget and four quarters, was opened by neither. Of 318 questions over 45 made-up sheets heard both ways, this one
+# closes none that the two opened and opens 24 more, every one of several columns (2026-12-27).
+LINE_WORKED_QUESTION = (
+    "To answer the question, do the figures of two or more columns of the same line have to be put together (added up, taken from each other, multiplied or divided), because no one column of the sheet holds what they make? "
+    "none if each figure the question is about stands in one column.")
+LINE_WORKED = {"y": "yes, worked out from several columns"}
+# And against what the sheet itself holds: "which shops made an above-average profit", "a profit above their target", "more
+# in the second half of the year than in the first" keep the lines by a figure no column holds, and of 23 such questions
+# over nine made-up sheets three were right: the reading named the figure and its columns, and nothing asked what it is
+# held against. Of 464 questions over twelve sets of made-up sheets 449 are read as they mean so, and the others are of two
+# columns as they stand, of which the worked call then names no third (2026-12-27).
+LINE_AGAINST_QUESTION = (
+    "Does the question keep, count, check or look for lines by a figure that no one column holds, and that several columns of the line make together (their sum, the one less the other, a price times a quantity)? "
+    "If so, what is that figure held against? average = its own average over all the lines (a total score above the average total; an above-average profit, over revenue and costs); "
+    "line = another figure of the same line, a column or made of columns too (a profit above its target, over revenue, costs and target; more in one store than in two others together; whether each total is the sum of its parts). "
+    "none if one column holds the figure (a price above the average price; spent more than planned, over a column of each), if it is held against a number the question states, or if the question keeps no lines by such a figure.")
+LINE_AGAINST = {"aa": "average", "ab": "line"}
+# By the number and not by what is better: "on which matchday did the team drop the most places" was read as falls at 0.78
+# and "how many times did the song climb the chart" as rises at 0.88, each the other way than the places written in the
+# sheet go; of 21 such questions over six made-up sheets 12 were read right, and 20 so (2026-12-27).
 LINE_STEP_QUESTION = (
     "Does the question ask how a figure moves from one line to the next, each line against the one before it (up every single year; the biggest "
-    "drop from the year before; how many months it fell; the first year it went down)? rises = that it goes up, by how much or where the most; "
-    "falls = that it goes down, by how much or where the most; moves = by how much it changes either way. none if it compares two periods or "
-    "lines it names, or asks for the figure itself.")
-LINE_STEPS = {"sa": STEP_RISES, "sb": STEP_FALLS, "sc": "moves"}
+    "drop from the year before; how many months it fell; the first year it went down)? rises = that the number in the sheet gets higher, by how much "
+    "or where the most; falls = that the number in the sheet gets lower, by how much or where the most; moves = by how much it changes either way. "
+    "Go by the number and not by what is better: a team that climbs from 9th place to 5th, or a runner who gets faster, is a number that falls. "
+    "none if it compares two periods or lines it names, or asks for the figure itself.")
+STEP_MOVES = "moves"
+LINE_STEPS = {"sa": STEP_RISES, "sb": STEP_FALLS, "sc": STEP_MOVES}
+# What the sheet as it lies read of the question's step, told to every call that is shown the sheet of its changes
+# (changes_told). Read anew over the changes, "on which matchday did the team drop the most places" rose at 0.54 and fell
+# at 0.38, for 0.96 and 0.02 over the places themselves, and its end of a ranking was the lowest at 0.83, for the highest
+# at 0.91: the matchday the team climbed the most was served, likely correct. Of 142 questions about steps over five sets
+# of made-up sheets that one is right so, and none is lost (2026-12-27).
+CHANGES_TOLD = "the changes the question asks of"
+CHANGES_RULES = {STEP_RISES: "the number gets higher: the changes above zero", STEP_FALLS: "the number gets lower: the changes below zero"}
 EACH_ITEM_QUESTION = (
     "Does the question ask for a figure of each of several items, so that its answer sets every item beside its own figure (the population of each "
     "city; the rate for whites, blacks and Asians; sales by region)? none if it asks for one figure, for the items alone, or for one column's "
@@ -1229,8 +1413,8 @@ class LinesRecord:
 def lines_record(question: str, record: ReadingRecord, scores: Mapping[str, float]) -> LinesRecord:
     """What the question makes of a line's own figures, in a call of its own beside the reading call, over the same state:
     two columns held against each other and which is which, whether the figure of the two keeps the lines against a number
-    it states, a line against the one before it, a figure for each of several items and the column naming them, and a share
-    it states as a bound."""
+    it states, whether it is about a figure several columns make, and one held against its average or another of its line, a line against the one
+    before it, a figure for each of several items and the column naming them, and a share it states as a bound."""
     offered = {option: name.split(":", 1)[1] for option, name in record.options.get("shown", {}).items()}
     criteria = {option: text for option, text in record.questions.get("shown", {}).get("criteria", {}).items() if option in offered}
     digits = sorted({float(name.split(":", 1)[1]) for name, score in scores.items() if name.startswith(f"{SLOT_NUMBER}:") and score > 0 and 0 < float(name.split(":", 1)[1]) <= 100})
@@ -1244,10 +1428,12 @@ def lines_record(question: str, record: ReadingRecord, scores: Mapping[str, floa
     if len(offered) > 1:
         questions.update({"line_pair": {"instructions": LINE_PAIR_QUESTION, "criteria": {**LINE_PAIRS, NONE: "no two columns of one line"}},
                           "line_kept": {"instructions": LINE_KEPT_QUESTION, "criteria": {**LINE_KEPT, NONE: "no lines kept so"}},
+                          "line_worked": {"instructions": LINE_WORKED_QUESTION, "criteria": {**LINE_WORKED, NONE: "no"}},
                           "pair_first": {"instructions": PAIR_FIRST_QUESTION, "criteria": {**criteria, NONE: "none"}},
                           "pair_second": {"instructions": PAIR_SECOND_QUESTION, "criteria": {**criteria, NONE: "none"}},
                           "each_item": {"instructions": EACH_ITEM_QUESTION, "criteria": {**EACH_ITEM, NONE: "no figure of each of several items"}},
-                          "each_by": {"instructions": EACH_BY_QUESTION, "criteria": {**criteria, NONE: "none"}}})
+                          "each_by": {"instructions": EACH_BY_QUESTION, "criteria": {**criteria, NONE: "none"}},
+                          "line_against": {"instructions": LINE_AGAINST_QUESTION, "criteria": {**LINE_AGAINST, NONE: "none of the two"}}})
     return LinesRecord(record.state, questions, offered, shares)
 
 
@@ -1307,11 +1493,34 @@ def _over_none(probabilities: Mapping[str, float], option: str) -> float:
     return round(W * (_log(probabilities.get(option, 0.0)) - math.log(max(probabilities.get(NONE, 0.0), P_FLOOR))), SCORE_DIGITS)
 
 
-def line_step_read(fields: Mapping[str, Mapping[str, float]]) -> bool:
-    """Whether the lines call reads the question as asking how a figure moves from one line to the next: every way it can
-    move together likelier than none."""
+def takes_several_columns(fields: Mapping[str, Mapping[str, float]]) -> bool:
+    """Whether the lines call holds likelier than none that the question is about a figure several columns of a line make
+    together: the worked call then asks which (worked_record), and the formula call how."""
+    return _over_none(fields.get("line_worked") or {}, "y") > 0
+
+
+def two_figures_stand(fields: Mapping[str, Mapping[str, float]]) -> bool:
+    """Whether the lines call holds likelier than none, and than against its own average, that the question holds a figure
+    several columns of a line make against another figure of the same line."""
+    read = fields.get("line_against") or {}
+    return _over_none(read, "ab") > 0 and read["ab"] > read.get("aa", 0.0)
+
+
+def line_step_read(fields: Mapping[str, Mapping[str, float]]) -> str:
+    """How the lines call reads the question as asking a figure to move from one line to the next: up or down, where it
+    holds the one likelier than not, else either way; nothing where it does not hold every way together likelier than
+    none."""
     step = fields.get("line_step") or {}
-    return sum(step.get(option, 0.0) for option in LINE_STEPS) > step.get(NONE, 1.0)
+    if sum(step.get(option, 0.0) for option in LINE_STEPS) <= step.get(NONE, 1.0):
+        return ""
+    best = max(LINE_STEPS, key=lambda option: (step.get(option, 0.0), option))
+    return LINE_STEPS[best] if step[best] >= READ_ALONE else STEP_MOVES
+
+
+def changes_told(moves: str) -> dict[str, str]:
+    """What the calls over the sheet of changes are told of the way the question's figure moves (line_step_read), by its name
+    in STATE."""
+    return {CHANGES_TOLD: CHANGES_RULES[moves]} if moves in CHANGES_RULES else {}
 
 
 def stated_shares(record: LinesRecord, fields: Mapping[str, Mapping[str, float]]) -> tuple[tuple[float, tuple[float, ...], float], ...]:
@@ -1350,27 +1559,16 @@ APART_BESIDE = 1.0     # how far apart two columns are, beside the one less the 
 
 
 def pair_scores(scores: dict[str, float], kind: str, asked: float, sides: Mapping[str, tuple[float, float]]) -> None:
-    """What a question makes of two columns of one line, on the coordinates the decoder reads them by: held against each
-    other, both as conditions' columns under the comparison (which one stands above in the comparison's own side
-    coordinate); one less or over the other, both as measures under the row operator, the first as its left, and beside
-    them how far apart the two are, whichever is the higher: at the whole of ``asked`` it left no signed difference on the
-    list, and "which community lost the most people from 2011 to 2012" was the one that changed the least (2026-12-25).
-    ``kind``: one of LINE_PAIRS, at the score ``asked``; ``sides``: each column with its scores as the first and as the
-    second."""
-    if kind in ("gap", "share"):
-        _raise(scores, coordinate(SLOT_ROW_OP, MINUS if kind == "gap" else OVER), asked)
-        _raise(scores, coordinate(SLOT_FIGURES, FIGURES_APART), min(asked, APART_BESIDE) if kind == "gap" else 0.0)
-        for column, (first, second) in sides.items():
-            _raise(scores, coordinate(SLOT_MEASURE, column), max(first, second))
-            _raise(scores, coordinate(SLOT_CALC_LEFT, coordinate(SLOT_MEASURE, column)), first)
-        return
-    _raise(scores, coordinate(SLOT_PAIR, kind), asked if kind in (PAIR_SAME, PAIR_DIFFER, PAIR_HIGHER) else 0.0)
-    ops = [EQ] if kind == "same" else [NE] if kind == "differ" else [op for op in (GT, GE, LT, LE) if scores.get(coordinate(SLOT_COMPARISON, op), 0.0) > 0] or [GT]
-    for op in ops:
-        _raise(scores, coordinate(SLOT_COMPARISON, op), asked)
-        for column, terms in sides.items():
-            _raise(scores, coordinate(SLOT_FILTER, column), max(terms))
-            _raise(scores, coordinate(SLOT_COMPARISON, f"{op}@{column}"), terms[1 if op in (LT, LE) else 0])
+    """The figure a question works out from two columns of one line, one less or over the other, on the coordinates the
+    decoder reads it by: both as measures under the row operator, the first as its left, and beside them how far apart
+    the two are, whichever is the higher: at the whole of ``asked`` it left no signed difference on the list, and "which
+    community lost the most people from 2011 to 2012" was the one that changed the least (2026-12-25). ``kind``: one of
+    LINE_PAIRS, at the score ``asked``; ``sides``: each column with its scores as the first and as the second."""
+    _raise(scores, coordinate(SLOT_ROW_OP, MINUS if kind == "gap" else OVER), asked)
+    _raise(scores, coordinate(SLOT_FIGURES, FIGURES_APART), min(asked, APART_BESIDE) if kind == "gap" else 0.0)
+    for column, (first, second) in sides.items():
+        _raise(scores, coordinate(SLOT_MEASURE, column), max(first, second))
+        _raise(scores, coordinate(SLOT_CALC_LEFT, coordinate(SLOT_MEASURE, column)), first)
 
 
 def _states_number(scores: Mapping[str, float]) -> bool:
@@ -1394,9 +1592,12 @@ def kept_scores(scores: dict[str, float], op: str, asked: float, sides: Mapping[
 
 def lines_scores(scores: Mapping[str, float], record: LinesRecord, fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
     """The reading with the columns the lines call names raised to its log odds against none, on the coordinates the decoder
-    reads them by: a line's two columns (pair_scores), or the lines kept by the figure of the two ("sold at least 100
+    reads them by: the figure of a line's two columns (pair_scores), or the lines kept by it ("sold at least 100
     above its target": kept_scores), which the figures call may have read already of the two one cell writes; a figure
-    for each of several items, the items' column and the figures shown together. And which way the question says a figure
+    for each of several items, the items' column and the figures shown together, or an answer for each group of that
+    column (split:<column>): the lines call asks for "each item with its own figure", and read as a list of two columns
+    alone "when did each user last log in" had fifty lines that name users and log-ins together, and none that gives a
+    user's last (made-up sheets, 2026-12-26). And which way the question says a figure
     moves from line to line, which the sheet of its changes reads (language.Compare ``stepped``)."""
     out = dict(scores)
     for option, moves in LINE_STEPS.items():
@@ -1427,6 +1628,7 @@ def lines_scores(scores: Mapping[str, float], record: LinesRecord, fields: Mappi
             _raise(out, coordinate(SLOT_SHOWN, TOGETHER, 2), each)
             _raise(out, coordinate(SLOT_LISTING, "yes"), each)
             _raise(out, coordinate(SLOT_KEY, record.columns[items]), term)
+            _raise(out, coordinate(SLOT_SPLIT, record.columns[items]), each)
     return out
 
 
@@ -1551,14 +1753,15 @@ def api_scores(scores: Mapping[str, float], record: ReadingRecord, fields: Mappi
         probabilities = fields.get(slot)
         if not probabilities:
             continue
-        base = _log(probabilities[NONE]) if slot == "value" and NONE in probabilities else math.log(1.0 / len(probabilities))
+        uniform = math.log(1.0 / min(len(probabilities), OPTIONS_MOST + 1))     # of a wide workbook's columns too, each asked of beside the first ones
+        base = _log(probabilities[NONE]) if slot == "value" and NONE in probabilities else uniform
         terms = {name: W * (_log(probabilities.get(option, 0.0)) - base) for option, name in mapping.items()}
         floor = min(terms.values()) - 1.0
         for name in [name for name in out if name.split(":", 1)[0] == slot and name not in terms]:
             out[name] = floor
         out.update(terms)
         if slot == SLOT_SHOWN and NONE in probabilities:     # no column named: the listing of every column, against the uniform share
-            out[coordinate(SLOT_LISTING, EVERY_COLUMN)] = W * (_log(probabilities[NONE]) - math.log(1.0 / len(probabilities)))
+            out[coordinate(SLOT_LISTING, EVERY_COLUMN)] = W * (_log(probabilities[NONE]) - uniform)
     return out
 
 
@@ -1961,7 +2164,8 @@ def _against_none(p: Mapping[str, float], option: str) -> float:
 def _named_periods(record: ReadingRecord, fields: Mapping[str, Mapping[str, float]], scores: Mapping[str, float] | None = None) -> list[tuple[float, PeriodSpan]]:
     """What the relation question's answer is about, the likeliest first, each at its log odds against none: the days read
     as written in words or, with none, the months and quarters the period question read, or the count of months did
-    (``scores``, counted_period_scores). A day of a sheet of one year is written so where it is read likelier than not,
+    (``scores``, counted_period_scores), of those the reading at hand holds: the kinds list's are the ones the question
+    alone states (stated_period_scores). A day of a sheet of one year is written so where it is read likelier than not,
     and a month of any year is that year's (ReadingRecord.year)."""
     day_p, span_p = fields.get("written_day") or {}, fields.get("stated_period") or {}
     share = DAY_SHARE * min(1.0, DAYS_SHARED / max(1, len({day[8:] for day in record.days.values()})))
@@ -1972,16 +2176,18 @@ def _named_periods(record: ReadingRecord, fields: Mapping[str, Mapping[str, floa
             span = period_from_name(name.split(":", 1)[1])
             if span.kind == P_MONTH and not span.start and record.year:
                 span = period_from_name(months_of(record.year)[span.month])
-            if span.kind in (P_MONTH, P_QUARTER) and span.start:
+            if span.kind in (P_MONTH, P_QUARTER) and span.start and (scores is None or name in scores):
                 named.append((max(_against_none(span_p, option), (scores or {}).get(name, 0.0)), span))
     return sorted(((term, span) for term, span in named if term > 0), key=lambda item: (-item[0], item[1].start))
 
 
 def composed_period_scores(scores: Mapping[str, float], record: ReadingRecord, fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
     """The period the three date questions say together, as a coordinate the reading does not already hold. With no
-    relation (or "on") each named day (_named_periods) is a period of its own; with a relation likelier than none the period is
-    everything before, up to, from or after the likeliest named one, or the range between the two likeliest, its term the
-    smaller of the relation's and the named one's log odds against none. A run of months the two run questions name
+    relation (or "on") each named day (_named_periods) is a period of its own; with a relation likelier than none the period
+    is everything before, up to, from or after the likeliest named day, or each month or quarter read, or the range between
+    the two likeliest, its term the smaller of the relation's and the named one's log odds against none: "due before
+    April 2024" over a sheet that begins in January was read as the first quarter (0.59) before April (0.27), and the days
+    before that quarter alone were offered (2026-12-26). A run of months the two run questions name
     (_run_of_months), under the relation between, is that range, unless the question names two days: "between March 5 and
     June 15" was read as March through June (1,335 for 1,155: made-up sheets, 2026-12-25)."""
     relation_p, named = fields.get("date_relation") or {}, _named_periods(record, fields, scores)
@@ -2012,8 +2218,7 @@ def composed_period_scores(scores: Mapping[str, float], record: ReadingRecord, f
         if len(named) >= 2:
             first, last = sorted(named[:2], key=lambda item: item[1].start)
             added[PeriodSpan(P_RANGE, first[1].start, last[1].end or last[1].start).name] = min(held, first[0], last[0])
-    else:
-        t, span = named[0]
+    for t, span in () if held <= 0 or relation in ("on", "between") else named[:1] if named[0][1].kind == P_DAY else named:
         added[_beside(span, relation).name] = min(held, t)
     out = dict(scores)
     for name, t in added.items():
@@ -2287,15 +2492,18 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
                   amount: tuple[Mapping[str, tuple[str, int]], Mapping[str, Mapping[str, float]]] | None = None,
                   worked: tuple[Mapping[str, Sequence], Mapping[str, float]] | None = None,
                   limited: tuple[Mapping[str, Mapping[str, float]], Mapping[str, Sequence[tuple[str, int]]]] | None = None,
-                  added: tuple[Mapping[str, Mapping[str, float]], Mapping[str, Sequence[tuple[str, int]]]] | None = None,
                   whole: tuple[Mapping[str, tuple[str, ...]], Mapping[str, Mapping[str, float]]] | None = None,
                   leftover: tuple[Mapping[str, tuple[str, ...]], Mapping[str, Mapping[str, float]]] | None = None,
-                  signed: Mapping[str, float] | None = None, shares: tuple[LinesRecord, Mapping[str, Mapping[str, float]]] | None = None,
+                  signed: Mapping[str, float] | None = None, units: tuple | None = None,
+                  cells: tuple[LineCellsRecord, Mapping[str, Mapping[str, float]]] | None = None,
+                  among: tuple[AmongRecord, Mapping[str, Mapping[str, float]]] | None = None, shares: tuple[LinesRecord, Mapping[str, Mapping[str, float]]] | None = None,
                   several: tuple[Mapping[str, Mapping[str, float]], Mapping[str, Sequence[tuple[str, int]]], float] | None = None,
                   together: tuple[Mapping[str, Mapping[str, float]], Mapping[str, Sequence[tuple[str, int]]]] | None = None,
                   items: tuple[Mapping[str, tuple[str, tuple[str, ...], str]], Mapping[str, Mapping[str, float]]] | None = None,
-                  meant: tuple[Mapping[str, Mapping[str, float]], Mapping[str, tuple[str, str, tuple[str, ...]]]] | None = None,
-                  asked: AskedOn | None = None) -> NamedReading:
+                  asked: AskedOn | None = None,
+                  stands: tuple[Mapping[str, Sequence[CompareFigure]], Mapping[str, float]] | None = None,
+                  size: Mapping[str, float] | None = None, shared: tuple[SharedRecord, Mapping[str, Mapping[str, float]]] | None = None,
+                  day_part: Mapping[str, float] | None = None) -> NamedReading:
     """The stock reading with the API's answers in it, applied in order: the slots' terms, the row operators, the
     stated number, period and year, the periods the question counts from the day it is asked on (``asked``), the value
     set (a value read as one across the columns a key links), the counted
@@ -2316,16 +2524,27 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
     share it reads joins both as a number (share_scores), a line's two columns the kinds list's alone (lines_scores), as
     the copies of a column on two tables do on every late list (copies_alike). ``absence``: the absence call's options and answer, given to
     the kinds list's reading alone (absence_scores), ``amount`` the amount call's options and answers (amount_scores),
-    ``worked`` the formulas over a line's columns the formula call offers and its answer (worked_scores),
-    ``limited`` the limited call's answers and the columns each is of (limited_scores), ``added`` the added call's
-    (comes_to_scores), and ``several`` the several call's
+    ``worked`` the formulas over a line's columns the formula call offers and its answer (worked_scores), ``stands`` the
+    ways it offers two figures of a line to stand and its answer (stands_scores),
+    ``limited`` the limited call's answers and the columns each is of (limited_scores), and ``several`` the several call's
     with how far a figure of each column is asked (several_scores). ``together``: the together call's answers and the column
-    each is of, ``items`` the items the lists call offers and its answers, ``meant`` the meant call's answers and the value
-    each is of, for the late reading and the kinds list's (together_scores, item_scores, meant_scores).
+    each is of, ``items`` the items the lists call offers and its answers, for the late reading and the kinds list's
+    (together_scores, item_scores).
     ``whole``: the whole call's columns and answers, the same for every reading (whole_scores). ``signed``: the signed
     call's answer, for the late reading and the kinds list's (signed_scores). ``shares``: the lines call's record and
     answers for the stock reading, which takes of them that a number it reads is a share, and no number or column: "half"
-    is no 0.5 of a column of percents (decoder.on_scale)."""
+    is no 0.5 of a column of percents (decoder.on_scale).
+    ``units``: the units call's two records and their answers, for the kinds list's reading alone: the period the question
+    alone states, which holds down the one the reading call reads (stated_period_scores), the number the question
+    writes in words, in place of the reading call's where it reads one (number_words_scores), the size each number is written in
+    (sized_scores), the units the question writes and asks for, and the units the columns count in (unit_scores), read of the numbers at their magnitudes, the groups no
+    column lists it sorts the rows into (group_scores), how a text it keeps rows by stands in them (as_words_scores), and
+    what it asks of the two ends of an order (ends_scores).
+    ``cells``: the cells call's record and its answers, for the same reading alone (line_cells_scores); where they ask an
+    answer for each of the sheets alike, what is read of one of those is read of all (merged_scores).
+    ``among``: the among call's, for the same (among_scores). ``size``: the asked-size call's answer, for the same, in
+    place of the unit the order call reads (asked_size_scores). ``shared``: the shared call's record and answers, for the
+    same (shared_scores). ``day_part``: the asked-part call's answer, for the same (asked_part_scores)."""
     if written is not None:
         wrote, seen = written
         dated = {name: seen[name] for name in ("run_first", "run_last", "period_count", "date_relation", "written_day") if name in seen and name not in fields}
@@ -2333,8 +2552,8 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
         record = replace(record, questions={**record.questions, **{name: wrote.questions[name] for name in dated}}, days=record.days or wrote.days, year=wrote.years[-1] if wrote.years and dated else "")
     scores = api_scores(named.reading.scores, record, fields)
     scores = row_formula_scores(scores, record.percent, fields.get("row_formula"))
-    scores = worded_scores(added_scores(scores, record.numbers, fields.get("stated_number")), record.numbers, fields.get("stated_number"))
-    scores = added_scores(scores, record.periods, likelier_side(fields.get("stated_period") or {}, [(kept, left) for kept, left, *_ in _side_pairs(record.periods)]))
+    scores = (number_words_scores(scores, units) if units is not None else {}) or worded_scores(added_scores(scores, record.numbers, fields.get("stated_number")), record.numbers, fields.get("stated_number"))
+    scores = stated_period_scores(scores, record, fields, units)
     scores = added_scores(scores, record.years, fields.get("stated_year"))
     scores = value_set_scores(scores, asked_sets, set_probabilities, linked)
     if record.counted:
@@ -2355,7 +2574,7 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
         scores = {name: score for name, score in scores.items() if name not in {coordinate(SLOT_BLANK, held) for held in WRITTEN_BLANK.values()}}
         scores = added_scores(scores, {option: coordinate(SLOT_BLANK, held) for option, held in WRITTEN_BLANK.items()}, written[1].get("written_blank"))
     if written is not None:
-        scores = rate_scores(scores, named.read.question, written[1].get("rate_per"))
+        scores = rate_scores(scores, named.reading.plain, written[1].get("rate_per"))
         scores = signed_scores(scores, signed)
     if late:
         scores = weekday_scores(scores, weekdays)
@@ -2370,13 +2589,13 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
     if order_fields:
         scores = order_scores(scores, order_fields)
         if late:
-            scores, order_fields = time_in_words(*length_in_parts(scores, order_fields, named.read.question))
-            scores = compared_scores(scores, order_fields, named.read.question)
+            scores, order_fields = time_in_words(*length_in_parts(scores, order_fields, named.reading.plain))
+            scores = compared_scores(scores, order_fields, named.reading.plain)
             scores = clock_scores(scores, order_fields)
             scores = kinds_scores(scores, order_fields)
             scores = marked_scores(scores, order_fields)
         else:
-            scores = states_scores(scores, order_fields, named.read.question)
+            scores = states_scores(scores, order_fields, named.reading.plain)
         magnitude = order_fields.get("number_magnitude")
         scores = magnitude_scores(scores, magnitude, scales, late) if written is None else written_magnitude_scores(scores, magnitude, written, scales)
     if lines is not None:
@@ -2388,21 +2607,32 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
         scores = figures_scores(scores, order_fields)     # once every number the question states is read, a share in words too
     if lines is not None:
         scores = lines_scores(scores, lined, seen) if paired else scores
+    if units is not None:
+        scores = ends_scores(as_words_scores(sized_scores(scores, units, scales), units[1]), units[1])
+        scores = group_scores(unit_scores(scores, units), units, catalog)
+    if cells is not None:
+        scores = line_cells_scores(scores, cells, catalog)
+    if among is not None:
+        scores = among_scores(scores, among)
+    if shared is not None:
+        scores = shared_scores(scores, shared, catalog)
     if catalog is not None:
         scores = section_scores(scores, record, fields, catalog)
         scores = peer_set_scores(scores, record, fields, catalog, written is not None)
         scores = together_scores(scores, *together) if together is not None else scores
-        scores = meant_scores(scores, *meant, catalog) if meant is not None else scores
         scores = copies_alike(scores, catalog) if late else scores
-        scores = absence_scores(scores, *absence, named.read.question, catalog) if absence is not None else scores
+        scores = absence_scores(scores, *absence, named.reading.plain, catalog) if absence is not None else scores
         scores = amount_scores(scores, *amount, catalog) if amount is not None else scores
         scores = worked_scores(scores, *worked) if worked is not None else scores
+        scores = stands_scores(scores, *stands) if stands is not None else scores
         scores = limited_scores(scores, *limited, named.reading.scores) if limited is not None else scores
-        scores = comes_to_scores(scores, *added) if added is not None else scores
         scores = several_scores(scores, *several, catalog) if several is not None else scores
     scores = whole_scores(scores, *whole) if whole is not None else scores
     scores = leftover_scores(scores, *leftover) if leftover is not None else scores
-    reading = Reading(scores, named.read.question)
+    scores = merged_scores(scores, catalog) if cells is not None and catalog is not None else scores     # once all that is read of a column stands
+    scores = asked_size_scores(scores, size) if size is not None else scores
+    scores = asked_part_scores(scores, day_part) if day_part is not None else scores
+    reading = Reading(scores, named.read.question, named.reading.digits)
     read = replace(named.read, closed=api_closed(record, fields, named.read.closed))
     return replace(named, read=read, reading=reading, reach=table_reach(reading))
 
@@ -2437,7 +2667,8 @@ SIGNS_OF = {"s00": LT, "s01": GT}
 # A figure asked rounded, or in a unit of magnitude: "the average price, rounded to two decimal places" was answered
 # 1.63545888594164456233, and "in trillions of dollars" 4241235792784.94 (fresh dev's second round: seven questions
 # ask a rounding, two were right). The API says how many decimal places and which unit; the decoder states its
-# one-number programs so (engine/program/language.py Stated). A unit is a billion or a trillion only (Stated).
+# one-number programs so (engine/program/language.py Stated). Of units this call reads billions and trillions alone; the
+# size a question asks its figures in, whichever it is, is the asked-size call's (asked_size_record).
 # The question must say to round: a count is a whole number without being asked rounded, and a wording that offered "a
 # whole number" was chosen for "how many drivers were retired", whose stated twins took the choice's mass from the count.
 PLACES_QUESTION = ("Does the question itself say to round its answer (rounded to two decimal places, to the nearest whole "
@@ -2538,7 +2769,9 @@ def magnitude_scores(scores: Mapping[str, float], probabilities: Mapping[str, fl
             continue
         if 0 < abs(number) < MAGNITUDE_UNDER:
             # the number's own comparison (compared_scores: bounds:<number>=<comparison>) is its comparison at each size
-            own = [(bound.rpartition("=")[2], held) for bound, held in scores.items() if bound.startswith(f"{SLOT_BOUNDS}:{number_text(number)}=")]
+            # (its first "=" ends the number: the comparison may hold one itself, and "at least 1 million but under 2 million"
+            # carried no comparison to its sizes, so no list held the range)
+            own = [(bound.partition("=")[2], held) for bound, held in scores.items() if bound.startswith(f"{SLOT_BOUNDS}:{number_text(number)}=")]
             for power in powers:
                 sized = number_text(number * Decimal(10) ** power)
                 out.setdefault(coordinate(SLOT_NUMBER, sized), score)
@@ -2597,6 +2830,20 @@ SCALE_QUESTION = ("In what unit of magnitude does this table write its figures, 
                   "thousands, $000, (000s), in millions, $ billions)? none if they are written in full or nothing says.")
 SCALE_OPTIONS = {"g03": "thousands: each figure counts thousands", "g06": "millions: each figure counts millions",
                  "g09": "billions: each figure counts billions", "g12": "trillions: each figure counts trillions"}
+# Chinese, Japanese and Korean sheets count in ten thousands and hundreds of millions, Indian ones in lakhs and crores. With no
+# option for them "(₹ lakh)" and "单位：万元" stood for figures in full, and exports of "more than 50 crore" were those above 500 of a
+# sheet in lakhs, 5,000; and "miles de millones", billions, was read as millions (made-up sheets, 2026-12-27; of 86 headings in many
+# languages 63 were read right, with these all). They are asked of in a request of its own beside the first (answer.scales_of):
+# among that one's options they moved what it reads of 13 of 692 workbooks that write none of them, the number of mines of a table
+# in "thousand short tons" to thousands of mines; asked by itself, of none.
+OTHER_SCALE_QUESTION = ("Does this table write its figures in ten thousands (万), in lakhs, in crores, in hundreds of millions (億) or in thousands of millions "
+                        "(miles de millones), as its title or its headers say in any language? none if it writes them in another unit (thousands, millions, "
+                        "billions), in full, or nothing says.")
+OTHER_SCALE_OPTIONS = {"g04": "ten thousands: each figure counts ten thousands (万)", "g05": "hundreds of thousands: each figure counts hundreds of thousands (lakh)",
+                       "g07": "ten millions: each figure counts ten millions (crore)", "g08": "hundreds of millions: each figure counts hundreds of millions (億)",
+                       "g09": "thousands of millions: each figure counts thousands of millions (miles de millones)"}
+OTHER_SCALE = "other_"     # ... under the name of the table's question in the first
+COLUMN_SCALES = dict(sorted({**OTHER_SCALE_OPTIONS, **SCALE_OPTIONS}.items()))     # every unit a column is asked of (unit_record)
 # One table may write its columns in several units: "GDP (billion USD)" beside "Population (millions)", "thousands of dollars"
 # under the police services and "number" under the residents. Its one unit was then a guess for every column, and GDP over
 # people came to 88.27 dollars a head for 88,273. Such a table says so, and each number column is asked by itself (unit_record).
@@ -2648,16 +2895,24 @@ def _titled(table: CatalogTable) -> dict:
     return {"tab": table.tab, **({"title": title[:TITLE_CHARS]} if title and title != table.tab else {}), **({"lines over it": over[:SCALE_LINES_MOST]} if over else {})}
 
 
+def other_scale_questions(keys: Mapping[str, str]) -> dict[str, dict]:
+    """The questions of the scale call's second request, over the first's STATE: of each table that one asks of (``keys``), does
+    it write its figures in a unit the first has no option for?"""
+    return {f"{OTHER_SCALE}{key}": {"instructions": f"Table {key}. {OTHER_SCALE_QUESTION}", "criteria": {**OTHER_SCALE_OPTIONS, NONE: "none of these"}} for key in keys}
+
+
 def table_scales(fields: Mapping[str, Mapping[str, float]], keys: Mapping[str, str]) -> dict[str, int]:
     """Each asked table's power of ten: the magnitude the API holds likelier than none, than every other and than several
-    units side by side (SCALE_MIXED), else 0."""
-    return {table_id: _unit_said(fields.get(key) or {}) for key, table_id in keys.items()}
+    units side by side (SCALE_MIXED), else 0. ``fields``: the answers of both requests."""
+    return {table_id: _unit_said(fields.get(key) or {}, fields.get(f"{OTHER_SCALE}{key}") or {}) for key, table_id in keys.items()}
 
 
-def _unit_said(probabilities: Mapping[str, float]) -> int:
-    """The power of ten of the unit the API holds likeliest; 0 where none or several units are as likely."""
-    best = max(sorted(SCALE_OPTIONS), key=lambda option: probabilities.get(option, 0.0))
-    return MAGNITUDES[best] if probabilities.get(best, 0.0) > max(probabilities.get(NONE, 0.0), probabilities.get(SCALE_MIXED, 0.0), P_FLOOR) else 0
+def _unit_said(*answers: Mapping[str, float]) -> int:
+    """The power of ten of the unit the API holds likeliest, of the answers on one table or column, each unit likelier than its own
+    answer's none; 0 where there is none or the columns' units are likelier to differ."""
+    read = {(answer[option], option) for answer in answers for option in answer if option in COLUMN_SCALES and answer[option] > max(answer.get(NONE, 0.0), P_FLOOR)}
+    held, best = max(read, key=lambda one: (one[0], -MAGNITUDES[one[1]]), default=(0.0, None))
+    return MAGNITUDES[best] if best is not None and held > max(answer.get(SCALE_MIXED, 0.0) for answer in answers) else 0
 
 
 def unit_record(catalog: Catalog, fields: Mapping[str, Mapping[str, float]], keys: Mapping[str, str]) -> tuple[dict, dict, dict[str, tuple[str, str]]]:
@@ -2679,7 +2934,7 @@ def unit_record(catalog: Catalog, fields: Mapping[str, Mapping[str, float]], key
         for header in shown:
             option = f"m{len(asked):02d}"
             questions[option] = {"instructions": f"Table {key}. {UNIT_QUESTION_OF.format(header=header[:OPTION_CHARS])}",
-                                 "criteria": {**SCALE_OPTIONS, NONE: "written in full, a share, a rate or a year, or nothing says"}}
+                                 "criteria": {**COLUMN_SCALES, NONE: "written in full, a share, a rate or a year, or nothing says"}}
             asked[option] = (table_id, fold(header))
     return {"tables": tables}, questions, asked
 
@@ -2894,6 +3149,156 @@ def leftover_scores(scores: Mapping[str, float], coordinates: Mapping[str, tuple
             only = max(fields[name].get("out", 0.0), P_FLOOR)
             also = max(fields[name].get("in", 0.0) + fields[name].get(NONE, 0.0), P_FLOOR)
             out.update(dict.fromkeys(held, W * (math.log(only) - math.log(also))))
+    return out
+
+
+# What a column's cells write where nothing on the workbook says it (engine/sheet/grid.py Grid.open): "1.234" is 1,234 where the
+# point sets the thousands apart, "12,5" is one number or two, "612 345 678" how many or a telephone number. The sheet's language
+# and what the column holds say it, so each such column is asked once, when the workbook is prepared (engine/program/answer.py
+# marks_of). Each way of writing with its two readings, and the mark its numbers are read by under each (None: no numbers to
+# work with, the cells stay the names or the lists they are). {digits}: the digits of one of its cells, {number}: with the marks
+# among them, {first} and {second}: what stands on either side of its comma ("12,5 kg").
+COLUMN_QUESTION = 'What does "{text}" in column {key} write, going by what the column holds, the language of the sheet and what stands beside it?'
+_HOW_MUCH = "the number {digits}: how many or how much, which could be added up"
+_NAMES_IT = "a number that names or identifies something, which is never added up"
+COLUMN_READINGS = {
+    POINT_THREE: ((COMMA, "the number {digits}: the point sets the thousands apart"), (POINT, "the number {number}: the point stands before the decimals")),
+    COMMA_PAIR: ((COMMA, "the number {first}.{second}: the comma stands before the decimals"), (None, "two numbers, one after the other: {first} and {second}")),
+    SPACED: ((POINT, _HOW_MUCH), (None, _NAMES_IT)),
+    POINTED: ((COMMA, _HOW_MUCH), (None, _NAMES_IT)),
+    LED_POINT: ((POINT, "an amount or a measure: {number} of a currency or a unit, which could be added up"), (None, "a label that names something, its number never added up"))}
+COLUMNS_ASKED = 24         # the columns of a table one call asks about
+COLUMNS_BESIDE = 12        # the columns shown beside them, and each one's cells
+CELLS_BESIDE = 3
+COLUMN_HEADER_CHARS = 80
+# Of a column of whole numbers with a mark between them and nothing beside them (lists.numbers_apart) it is asked what those
+# are: "101,102" is two rooms under "Rooms" and one number under "Visitors", "3,1" a score, a price or two plates. The cells
+# were numbers wherever they could be, and "How many plates does c have?" was 20.11 (made-up sheets, 2026-12-28).
+PARTED_OTHERS = 8          # the table's other headers shown beside the column's
+PARTED_QUESTION = ("The cells of column {key} write whole numbers with {mark} between them. Does such a cell hold one number, several numbers of the same kind, "
+                   "or one thing told by several numbers?")
+PARTED_OPTIONS = {"number": "one number, an amount or a measure: {mark} parts its decimals or its thousands",
+                  "list": "several numbers, each one more of what the header names (rooms, tickets, years, pages)",
+                  "one": "one thing told by several numbers together (the score of a match, coordinates, a width and a height, a version)"}
+
+
+@dataclass(frozen=True)
+class ColumnRecord:
+    """One call about how some columns write their numbers: STATE, its questions, and {question: ({option: what a column so
+    read is told (engine/sheet/grid.py Grid.told); None: its cells stand as they are}, the (tab, sheet column) of every
+    column it is asked for)}."""
+    state: dict
+    questions: dict
+    asked: dict[str, tuple[dict[str, str | None], list[tuple[str, int]]]]
+
+
+def column_records(model: SheetModel) -> list[ColumnRecord]:
+    """The column calls of a workbook's loading: a question for each table column whose own cells and the workbook's others
+    leave open what they write (TabModel.open), over the sheet's name and title, the column's header and some of its
+    numbers, and the first cells of the columns beside it; and one, in calls of their own, for each of whole numbers with a
+    mark between them (PARTED_QUESTION), over the headers of its table and its cells of the most numbers. A column of one name
+    written the same way on several tabs (twelve months) is asked once and read alike on each; none is left out by its place
+    in the workbook. None where every column says it, as on nearly every sheet."""
+    out: list[ColumnRecord] = []
+    alike: dict[tuple[str, str], list[tuple[str, int]]] = {}
+    numbers: dict[tuple, list[tuple[str, int]]] = {}
+    for tab in model.tabs:
+        held: set[int] = set()
+        for table in tab.tables:
+            columns = []
+            for column in table.columns:
+                if column.col in held:
+                    continue
+                if (asked := _numbers_between(table, column, tab.marks.get(column.col))) is not None:
+                    held.add(column.col)
+                    numbers.setdefault(asked, []).append((tab.name, column.col))
+                    continue
+                if column.col not in tab.open:
+                    continue
+                held.add(column.col)
+                way, texts = tab.open[column.col]
+                known = alike.get((fold(column.name), way)) if column.path else None
+                if known is not None:
+                    known.append((tab.name, column.col))
+                    continue
+                places = [(tab.name, column.col)]
+                if column.path:
+                    alike[(fold(column.name), way)] = places
+                columns.append((column, way, texts, places))
+            title = table.name
+            sheet = {"sheet": tab.name, **({"title": title[:TITLE_CHARS]} if title and title != tab.name else {})}
+            for at in range(0, len(columns), COLUMNS_ASKED):
+                keys = {f"c{place:02d}": asked for place, asked in enumerate(columns[at:at + COLUMNS_ASKED])}
+                shown = {column.position for column, *_ in keys.values()}
+                beside = {column.name[:COLUMN_HEADER_CHARS]: cells for column in table.columns
+                          if column.position not in shown and column.col != -1 and (cells := _cells_written(table, column.position))}
+                out.append(ColumnRecord({**sheet, "columns": {key: {"header": column.name[:COLUMN_HEADER_CHARS], "cells": list(texts)} for key, (column, _way, texts, _places) in keys.items()},
+                                         "beside them": dict(islice(beside.items(), COLUMNS_BESIDE))},
+                                        {key: {"instructions": COLUMN_QUESTION.format(text=texts[0], key=key), "criteria": _column_options(way, texts[0])} for key, (_column, way, texts, _places) in keys.items()},
+                                        {key: ({option: mark for option, (mark, _told) in zip("ab", COLUMN_READINGS[way])}, places) for key, (_column, way, _texts, places) in keys.items()}))
+    asked_of = list(numbers.items())
+    for at in range(0, len(asked_of), LISTING_COLUMNS):
+        keys = {f"c{place:02d}": asked for place, asked in enumerate(asked_of[at:at + LISTING_COLUMNS])}
+        out.append(ColumnRecord({"columns": {key: {"header": header, "other columns": list(others), "cells": list(cells)} for key, ((header, others, cells, _mark, _told), _places) in keys.items()}},
+                                {key: {"instructions": PARTED_QUESTION.format(key=key, mark=LISTING_MARKS[mark]), "criteria": {option: PARTED_OPTIONS[option].format(mark=LISTING_MARKS[mark]) for option, _said in told}}
+                                 for key, ((_header, _others, _cells, mark, told), _places) in keys.items()},
+                                {key: (dict(told), places) for key, ((*_shown, told), places) in keys.items()}))
+    return out
+
+
+def _numbers_between(table: Table, column: Column, read_by: str | None) -> tuple | None:
+    """What a column whose cells write whole numbers with a mark between them is asked by, where they leave open what those
+    are (lists.numbers_apart): (its header, the table's others, its cells of the most numbers first, the mark, ((option, what
+    the column is told of it), ...)). None of any other column. ``read_by``: the mark its numbers are read by already."""
+    if column.col < 0 or column.items is not None:
+        return None
+    cells = [cell for line in table.lines if (cell := line.cells.get(column.position)) is not None and cell.row == line.row and cell.kind not in (V_MARKER, V_ERROR)]
+    if not any(isinstance(cell.raw, str) and ("," in cell.raw or ";" in cell.raw) for cell in cells):
+        return None
+    texts = [cell.raw if isinstance(cell.raw, str) else number_text(cell.raw) if isinstance(cell.raw, (int, float)) else str(cell.raw) for cell in cells]
+    found = numbers_apart(texts)
+    if found is None:
+        return None
+    mark, decimals = found
+    told = (*((("number", read_by or decimals),) if decimals else ()), ("list", NUMBERS + mark), ("one", NUMBERS))
+    several = sorted((text for text in dict.fromkeys(texts) if mark in text), key=lambda text: -text.count(mark))      # those of the most numbers say the most
+    others = [_both_ends(other.name, GROUP_HEADER_CHARS) for other in table.columns if other.col >= 0 and other is not column]
+    return _both_ends(column.name, GROUP_HEADER_CHARS), tuple(others[:PARTED_OTHERS]), tuple(text.strip()[:LISTING_CHARS] for text in several[:LISTING_CELLS]), mark, told
+
+
+def _cells_written(table: Table, position: int) -> list[str]:
+    """A column's first different cells as the sheet writes them, not as the engine reads them: how another column writes its
+    figures says how this one does."""
+    held: dict[str, None] = {}
+    for line in table.lines:
+        cell = line.cells.get(position)
+        text = None if cell is None else " ".join(cell.raw.split()) if isinstance(cell.raw, str) else cell_text(cell)
+        if text:
+            held.setdefault(text[:CELL_CHARS])
+        if len(held) == CELLS_BESIDE:
+            break
+    return list(held)
+
+
+def _column_options(way: str, text: str) -> dict[str, str]:
+    """The two readings of a column written one way, each telling what one of its cells then writes."""
+    number = written_digits(text)
+    first, _, second = number.partition(COMMA)
+    digits = "".join(character for character in number if character.isdigit())
+    return {option: told.format(digits=digits, number=number, first=first, second=second) for option, (_mark, told) in zip("ab", COLUMN_READINGS[way])}
+
+
+def column_marks(records: Sequence[ColumnRecord], answers: Sequence[Mapping[str, Mapping[str, float]]]) -> dict[str, dict[int, tuple[str, float]]]:
+    """{tab: {sheet column: (what it is told, the API's probability of that reading)}} of the asked columns whose likeliest
+    reading tells them something. One read as names, or as likely another way, stands as it is."""
+    out: dict[str, dict[int, tuple[str, float]]] = {}
+    for record, fields in zip(records, answers):
+        for key, (told, places) in record.asked.items():
+            said = [((fields.get(key) or {}).get(option, 0.0), mark) for option, mark in told.items()]
+            (sure, mark), (other, _mark) = sorted(said, key=lambda read: -read[0])[:2]
+            if mark is not None and sure > other:
+                for tab, column in places:
+                    out.setdefault(tab, {})[column] = (mark, sure)
     return out
 
 
@@ -3165,39 +3570,51 @@ HEADING_QUESTION = ('On the sheet "{tab}", line {row} holds nothing but "{text}"
 HEADING_OPTIONS = {"heading": "a heading: the lines under it, up to the next such line, are its items, parts, people, places or days",
                    "entry": "a line of the list: one more of the same kind of thing as the lines around it, its other cells left empty",
                    "text": "neither: a note, a title, a unit, or words that run on from the line above or into the line below"}
+BLANK_QUESTION = ('On the sheet "{tab}" the lines are numbered one after another under "{head}", and line {row}, "{text}", holds nothing beside its number but marks. Does "{head}" number the things that are listed, '
+                  "so that this is number {number} of them with nothing entered beside it? Or does it only count the lines of a print-out, this one left blank between the lines over it and those under it?")
+BLANK_OPTIONS = {"entry": "one of the things that are numbered (a lane, a week, a seat, a room, a person's number), nothing entered beside it",
+                 "blank": "a blank line of a print-out: its number only counts lines"}
 
 
-def heading_record(tabs: Iterable) -> tuple[dict, dict, dict[str, tuple[str, tuple[int, int], bool]]]:
-    """The call about the lone labels of a workbook's tabs that stand over figures and that nothing the sheet shows sets
-    apart, and about those right under a list (engine/sheet/compiler.py lone_labels, last_labels): (STATE, questions, question
-    key -> its tab and its place there); no question where there is none. STATE shows each such line with the lines around it."""
+def heading_record(tabs: Iterable) -> tuple[dict, dict, dict[str, tuple[str, tuple[tuple[int, int], ...], bool]]]:
+    """The call about the lines of a workbook's tabs whose own words alone say what they are: the lone labels that stand
+    over figures and that nothing the sheet shows sets apart, those right under a list, and, one question a table, the
+    lines of marks beside their number (engine/sheet/compiler.py lone_labels, last_labels, blank_lines): (STATE, questions,
+    question key -> its tab, the places of its lines there and whether they may be lines of the list); no question where
+    there is none. STATE shows each such line, the first of a table's lines of marks, with the lines around it."""
     sheets, questions, keys = {}, {}, {}
     for tab in tabs:
-        labels, last = lone_labels(tab), last_labels(tab)
+        labels, last, blanks = lone_labels(tab), last_labels(tab), blank_lines(tab)
         labels = [*(labels if len(labels) <= HEADINGS_MOST else ()), *last]
-        if not labels:
+        if not labels and not blanks:
             continue
         lines = [line for line in tab.lines if line.cells]
         at = {line.row: i for i, line in enumerate(lines)}
-        shown = sorted({i for line in labels for i in range(max(0, at[line.row] - HEADING_ABOVE), min(len(lines), at[line.row] + HEADING_BELOW + 1))})
-        sheets[tab.name] = {f"line {lines[i].row}": " | ".join(str(cell.raw).strip()[:HEADING_CHARS] for _at, cell in sorted(lines[i].cells.items())[:HEADING_CELLS]) for i in shown}
+        about = [*(line.row for line in labels), *(marked[0][0].row for _table, marked in blanks)]
+        shown = sorted({i for row in about for i in range(max(0, at[row] - HEADING_ABOVE), min(len(lines), at[row] + HEADING_BELOW + 1))} | {at[row] for table, _marked in blanks for row in table.header_rows[-1:]})
+        written = {line.row: " | ".join(str(cell.raw).strip()[:HEADING_CHARS] for _at, cell in sorted(line.cells.items())[:HEADING_CELLS]) for line in (lines[i] for i in shown)}
+        sheets[tab.name] = {f"line {row}": text for row, text in written.items()}
         for line in labels:
             key = f"u{len(questions):02d}"
             cell = next(iter(line.cells.values()))
             text = str(cell.raw).strip()[:GROUP_VALUE_CHARS]
             questions[key] = {"instructions": HEADING_QUESTION.format(tab=tab.name, row=line.row, text=text), "criteria": dict(HEADING_OPTIONS)}
-            keys[key] = (tab.name, (cell.row, cell.col), line in last)
+            keys[key] = (tab.name, ((cell.row, cell.col),), line in last)
+        for _table, marked in blanks:
+            key, (line, column, number) = f"u{len(questions):02d}", marked[0]
+            questions[key] = {"instructions": BLANK_QUESTION.format(tab=tab.name, head=_both_ends(column.name, GROUP_VALUE_CHARS), row=line.row, text=written[line.row], number=number_text(number.value)), "criteria": dict(BLANK_OPTIONS)}
+            keys[key] = (tab.name, tuple((cell.row, cell.col) for _line, _column, cell in marked), True)
     return {"sheets": sheets}, questions, keys
 
 
-def headings_read(fields: Mapping[str, Mapping[str, float]], keys: Mapping[str, tuple[str, tuple[int, int], bool]]) -> tuple[dict[str, frozenset[tuple[int, int]]], dict[str, frozenset[tuple[int, int]]]]:
+def headings_read(fields: Mapping[str, Mapping[str, float]], keys: Mapping[str, tuple[str, tuple[tuple[int, int], ...], bool]]) -> tuple[dict[str, frozenset[tuple[int, int]]], dict[str, frozenset[tuple[int, int]]]]:
     """({tab: the places of the lone labels the API holds likelier headings of the lines under them than not}, {tab: those of
-    the texts right under a list that it holds likelier one more line of it})."""
+    the texts right under a list, and of the numbers of lines of marks, that it holds likelier lines of the list})."""
     headings: dict[str, set[tuple[int, int]]] = {}
     entries: dict[str, set[tuple[int, int]]] = {}
-    for key, (tab, place, last) in keys.items():
-        if (fields.get(key) or {}).get("entry" if last else "heading", 0.0) > 0.5:
-            (entries if last else headings).setdefault(tab, set()).add(place)
+    for key, (tab, places, listed) in keys.items():
+        if (fields.get(key) or {}).get("entry" if listed else "heading", 0.0) > 0.5:
+            (entries if listed else headings).setdefault(tab, set()).update(places)
     return {tab: frozenset(places) for tab, places in headings.items()}, {tab: frozenset(places) for tab, places in entries.items()}
 
 
@@ -3258,66 +3675,6 @@ def listing_marks(fields: Mapping[str, Mapping[str, float]], keys: Mapping[str, 
     return [column for key, columns in keys.items() if (fields.get(key) or {}).get("list", 0.0) >= LISTING_FLOOR for column in columns]
 
 
-# What a column of whole numbers with a mark between them writes, read once at a workbook's loading: "101,102" is two
-# rooms under "Rooms" and one number under "Visitors", "3,1" a score, a price or two plates. The cells were numbers wherever
-# they could be, and "How many plates does c have?" was 20.11 (made-up sheets, 2026-12-28).
-NUMBERS_OTHERS = 8         # the table's other headers shown beside the column's
-NUMBERS_QUESTION = ("The cells of column {key} write whole numbers with {mark} between them. Does such a cell hold one number, several numbers of the same kind, "
-                    "or one thing told by several numbers?")
-NUMBERS_OPTIONS = {"number": "one number, an amount or a measure: {mark} parts its decimals or its thousands",
-                   "list": "several numbers, each one more of what the header names (rooms, tickets, years, pages)",
-                   "one": "one thing told by several numbers together (the score of a match, coordinates, a width and a height, a version)"}
-
-
-def number_records(catalog: Catalog) -> list[tuple[dict, dict, dict[str, list[tuple[str, int, dict[str, str]]]]]]:
-    """The calls of a workbook's loading about its columns of whole numbers with a mark between them: (STATE, questions,
-    question key -> the columns its answer is of, each (tab, sheet column, {option: what the compile is told of it},
-    lists.NUMBERS; empty where its cells are read so already)), LISTING_COLUMNS columns a call. One question for each column
-    whose cells leave open what they are (lists.numbers_apart); columns of one header beside the same others and the same first
-    cells are asked of once."""
-    asked: dict[tuple[str, tuple[str, ...], str, bool, tuple[str, ...]], list[tuple[str, int, dict[str, str]]]] = {}
-    for table in catalog.tables:
-        if table.kind != KIND_TABLE:
-            continue
-        for column in table.table.columns:
-            if column.col < 0 or column.items is not None:
-                continue
-            cells = [cell for line in table.table.lines if (cell := line.cells.get(column.position)) is not None and cell.row == line.row and cell.kind not in (V_MARKER, V_ERROR)]
-            if not any(isinstance(cell.raw, str) and ("," in cell.raw or ";" in cell.raw) for cell in cells):
-                continue
-            texts = [cell.raw if isinstance(cell.raw, str) else number_text(cell.raw) if isinstance(cell.raw, (int, float)) else str(cell.raw) for cell in cells]
-            found = numbers_apart(texts)
-            if found is None:
-                continue
-            mark, one_number = found
-            read = any(cell.kind == V_NUMBER for cell, text in zip(cells, texts) if mark in text)      # as numbers now
-            told = {"list": NUMBERS + mark, "one": NUMBERS if read else "", "number": "" if read or not one_number else NUMBERS + DECIMALS}
-            others = tuple(_both_ends(other.name, GROUP_HEADER_CHARS) for other in table.table.columns if other.col >= 0 and other is not column)[:NUMBERS_OTHERS]
-            several = [text.strip()[:LISTING_CHARS] for text in sorted((text for text in dict.fromkeys(texts) if mark in text), key=lambda text: -text.count(mark))]      # those of the most numbers say the most
-            asked.setdefault((_both_ends(column.name, GROUP_HEADER_CHARS), others, mark, one_number, tuple(several[:LISTING_CELLS])), []).append((table.tab, column.col, told))
-    out: list[tuple[dict, dict, dict[str, list[tuple[str, int, dict[str, str]]]]]] = []
-    columns = list(asked.items())
-    for first in range(0, len(columns), LISTING_COLUMNS):
-        named = {f"c{at:02d}": held for at, held in enumerate(columns[first:first + LISTING_COLUMNS])}
-        out.append(({"columns": {key: {"header": header, "other columns": list(others), "cells": list(cells)} for key, ((header, others, _mark, _one, cells), _of) in named.items()}},
-                    {key: {"instructions": NUMBERS_QUESTION.format(key=key, mark=LISTING_MARKS[mark]),
-                           "criteria": {option: said.format(mark=LISTING_MARKS[mark]) for option, said in NUMBERS_OPTIONS.items() if one_number or option != "number"}}
-                     for key, ((_header, _others, mark, one_number, _cells), _of) in named.items()},
-                    {key: of for key, (_body, of) in named.items()}))
-    return out
-
-
-def number_marks(fields: Mapping[str, Mapping[str, float]], keys: Mapping[str, Sequence[tuple[str, int, dict[str, str]]]]) -> list[tuple[str, int, str]]:
-    """(tab, sheet column, what the compile is told of it) of each asked column whose cells the API holds likeliest to be
-    something else than they are read as."""
-    out = []
-    for key, columns in keys.items():
-        if held := fields.get(key):
-            likeliest = max(NUMBERS_OPTIONS, key=lambda option: held.get(option, 0.0))
-            out.extend((tab, col, told[likeliest]) for tab, col, told in columns if told[likeliest])
-    return out
-
-
 # What the letters after a column's numbers say, or before them, read once at a workbook's loading: "€110.5M" and "€565K"
 # stand in one column of players' values, a thousand times apart, "2.4m" is metres under "Height" and millions under
 # "Viewers", and "CHF 1'200.00" is an amount where "Room 12" is a name. The column was text, or its fewer kind a stray, so
@@ -3352,7 +3709,7 @@ def suffix_records(catalog: Catalog) -> list[tuple[dict, dict, dict[str, tuple[s
             if not column.unit and not any(cell.kind == V_TEXT for cell in cells):     # numbers alone
                 continue
             texts = [cell.raw if isinstance(cell.raw, str) else str(cell.value) for cell in cells]
-            suffixes = unsettled_suffixes([commas_read(text) or text for text in texts] if decimals_after_comma(texts) else texts)
+            suffixes = unsettled_suffixes(texts)
             if suffixes:
                 shown = tuple((suffix, tuple(text[:SUFFIX_CHARS] for text in texts[:SUFFIX_CELLS])) for suffix, texts in suffixes.items())
                 asked.setdefault((_both_ends(column.name, GROUP_HEADER_CHARS), shown), []).append((table.tab, column.col))
@@ -3520,6 +3877,122 @@ def peers_read(fields: Mapping[str, Mapping[str, float]], keys: Mapping[str, Seq
     return [column for key, columns in keys.items() if (fields.get(key) or {}).get("peer", 0.0) > PEER_FLOOR for column in columns]
 
 
+# What of a table names the steps its figures follow one another by, in time or up a ladder, read once a workbook, when a
+# question about the change from one step to the next first lays its tables out by change (engine/sheet/arranged.py Steps).
+# Only days, months and years were steps, read by their form: of a sheet of quarters ("Q1 2021", "1. Quartal 2022"),
+# seasons ("2019-20"), weeks ("KW 12"), months by name or a matchday's number no question of "how often did it fall from the
+# one before" was answered (made-up sheets, 18 of 60 questions, 2026-12-27). What a column is of tells a step from a rank, a
+# size or the year a shop was founded, and the sheet's own listing, which way it runs being asked too, is their order. Of
+# 82 such sheets in eight languages 81 were read as a person reads them (an order's day of sending, beside the day it came
+# in, was read as none), and of 24 of steps in two columns whether the smaller ones run on into the next larger one of each.
+# The steps of a ladder are asked of beside those in time: "in how many grades is the number of pupils lower than in the grade before", "at
+# which stage do we lose the most customers". Of 15 sheets of such, and of things that are none, 14 were read right, and 5
+# where the question spoke of time alone (2026-12-27).
+STEP_COLUMNS = 40        # the columns of a table shown, and asked of, in one call
+STEP_CHARS = 50          # of a cell shown
+STEP_CELLS = 12          # the different cells of a column shown, of more its first ones and its last
+STEP_CELLS_FIRST, STEP_CELLS_LAST = 9, 3
+STEP_COLUMN_QUESTION = (
+    "Do the cells of column {key}, {heading}, name steps that this table's lines follow one another by, in time (days, weeks, months, quarters, years, seasons, terms, rounds, matchdays, laps, episodes) "
+    "or up a ladder (the grades of a school, the stages of a sale, the floors of a house, age groups), "
+    "by themselves or together with a column of larger steps (the months of several years, the rounds of several seasons)? If they do, which way does the sheet list them, from its first line down?")
+STEP_COLUMN_OPTIONS = {EARLIEST: "the earliest or lowest step stands first, and what follows is later or further up", LATEST: "the latest or highest step stands first, and what follows is earlier or further down",
+                       NONE: "they name no such steps (names, places, ranks, sizes, ages, codes, a year or a day that says something of each line's own thing), or stand in neither order"}
+STEP_HEADING_QUESTION = ("Some of these headings of figures may name steps that follow one another across the sheet, in time (days, weeks, months, quarters, seasons, rounds) or up a ladder (the grades of a school, the stages of a sale). "
+                         "Which heading is the one farthest to the {side} of them?")
+STEP_ENDS = {"first": "left", "last": "right"}
+STEP_HEADINGS_WAY = "Which way do the headings of figures that name steps in time, or of a ladder, run from left to right?"
+STEP_SEVERAL = "several"
+STEP_HEADINGS_OPTIONS = {EARLIEST: "the earliest or lowest step stands first, a heading for each step", LATEST: "the latest or highest step stands first, a heading for each step",
+                         STEP_SEVERAL: "two or more of the headings name one and the same step (its sales and its costs)"}
+STEP_HEADINGS_NONE = "none of them names a step in time or of a ladder"
+STEP_LARGER_QUESTION = "If the lines of the table and its headings of figures both name steps in time, which step comes right after the last one of a line, or of a column of figures?"
+STEP_LARGER_OPTIONS = {
+    BY_LINES: "after a line's last heading comes the next line's first (a year a line: December, then January of the next line's year)",
+    BY_HEADINGS: "after a column's last line comes the next column's first (a year a column: December, then January of the next column's year)",
+    NONE: "only one of the two names steps in time, or each line or column is a run of steps of its own, that the next one's do not follow"}
+STEP_RUN_QUESTION = "If one column's cells name smaller steps in time and another column's the larger steps they are parts of, what comes next in time after the last smaller step of a larger one?"
+STEP_RUN_ON, STEP_RUN_ANEW = "on", "anew"
+STEP_RUN_OPTIONS = {
+    STEP_RUN_ON: "the first smaller step of the next larger one, with no break (January after the December of the year before, the first quarter after the fourth of the year before, Monday after the week before)",
+    STEP_RUN_ANEW: "nothing: the smaller steps are counted anew in each larger one, which is a run of its own (the rounds of a season, the weeks of a course)",
+    NONE: "no two columns name smaller and larger steps"}
+
+
+@dataclass(frozen=True, slots=True)
+class StepsAsked:
+    """What a step call's questions are of: ``headings``, {a level of the headings over the figures: its texts, as the options
+    of its questions stand}, and ``tables``, [((tab, a table's place in it), {question: sheet column})] of the tables that ask alike."""
+    headings: Mapping[int, tuple[str, ...]]
+    tables: list[tuple[tuple[str, int], dict[str, int]]]
+
+
+def step_records(tables: Iterable[Table]) -> list[tuple[dict, dict, StepsAsked]]:
+    """The calls that read what of each of ``tables`` names steps, one a table with a figure beside a column or
+    headings that may (engine/sheet/arranged.py may_step): (STATE, questions, what they are of). The state shows the
+    table's columns with their first and last different cells. Tables with the same headings, and the same cells in the
+    columns asked about, a tab a shop, are asked of once."""
+    out: dict[str, tuple[dict, dict, StepsAsked]] = {}
+    for table in tables:
+        may = may_step(table)
+        own = [column for column in table.columns if column.col >= 0 and column.filled][:STEP_COLUMNS]
+        shown, questions, of, told = {}, {}, {}, {}
+        for at, column in enumerate(own):
+            key, heading = f"c{at:02d}", _both_ends(" / ".join(column.path or (column.name,)), GROUP_HEADER_CHARS)
+            cells = list(dict.fromkeys(" ".join(str(line.cells[column.position].raw).split())[:STEP_CHARS] for line in table.lines if column.position in line.cells))
+            shown[key] = {"heading": heading, "cells": cells if len(cells) <= STEP_CELLS else [*cells[:STEP_CELLS_FIRST], "…", *cells[-STEP_CELLS_LAST:]]}
+            if any(column is one for one in may.columns):
+                of[f"step_{key}"], told[key] = column.col, cells
+                questions[f"step_{key}"] = {"instructions": STEP_COLUMN_QUESTION.format(key=key, heading=json.dumps(heading, ensure_ascii=False)), "criteria": dict(STEP_COLUMN_OPTIONS)}
+        headings = {at: texts for at, texts in may.headings.items() if len(texts) <= SAID_OPTIONS_MOST}
+        for at, texts in headings.items():
+            options = {f"h{place:03d}": json.dumps(_both_ends(text, GROUP_HEADER_CHARS), ensure_ascii=False) for place, text in enumerate(texts)}
+            for end, side in STEP_ENDS.items():
+                questions[f"step_{end}_{at}"] = {"instructions": STEP_HEADING_QUESTION.format(side=side), "criteria": {**options, NONE: STEP_HEADINGS_NONE}}
+            ways = {way: text for way, text in STEP_HEADINGS_OPTIONS.items() if way != STEP_SEVERAL or may.depth == 1}     # under headings of their own two may well name one step: the first quarter of each year
+            questions[f"step_way_{at}"] = {"instructions": STEP_HEADINGS_WAY if may.depth == 1 else f"{STEP_HEADINGS_WAY} Of {', '.join(list(options.values())[:STEP_CELLS])}.",
+                                           "criteria": {**ways, NONE: STEP_HEADINGS_NONE}}
+        if len(of) > 1:
+            questions["step_run"] = {"instructions": STEP_RUN_QUESTION, "criteria": dict(STEP_RUN_OPTIONS)}
+        if of and (headings or may.years):
+            questions["step_larger"] = {"instructions": STEP_LARGER_QUESTION, "criteria": dict(STEP_LARGER_OPTIONS)}
+        if not questions:
+            continue
+        alike = json.dumps([[held["heading"] for held in shown.values()], told, list(headings.items())], ensure_ascii=False)
+        if alike not in out:
+            title = table.context.titles[0][1] if table.context.titles else table.tab
+            out[alike] = {"table": _both_ends(title, GROUP_HEADER_CHARS), "columns": shown}, questions, StepsAsked(headings, [])
+        out[alike][2].tables.append(((table.tab, table.index), of))
+    return list(out.values())
+
+
+def steps_read(fields: Mapping[str, Mapping[str, float]], asked: StepsAsked) -> dict[tuple[str, int], Steps]:
+    """{(tab, a table's place in it): its steps as a step call's answers read them}: a column's by the likelier way
+    it lists them, where that is likelier than none; "" of one likelier than not to name none; and nothing of one no
+    answer settles, whose days, months or years are steps as they stand unasked. Of the headings, the run from the first
+    to the last of them, the earliest first."""
+    def likeliest(key: str) -> str:
+        best = max((option for option in fields[key] if option != NONE), key=lambda option: fields[key][option])
+        return best if fields[key][best] > fields[key][NONE] else NONE
+    headings = {}
+    for at, texts in asked.headings.items():
+        first, last, way = (likeliest(f"step_{end}_{at}") for end in (*STEP_ENDS, "way"))
+        run = texts[int(first[1:]):int(last[1:]) + 1] if NONE not in (first, last) and way in (EARLIEST, LATEST) else ()
+        if len(run) > 1:
+            headings[at] = run if way == EARLIEST else run[::-1]
+    larger = likeliest("step_larger") if "step_larger" in fields else NONE
+    apart = "step_run" in fields and fields["step_run"][STEP_RUN_ANEW] > fields["step_run"][STEP_RUN_ON]
+    out = {}
+    for table, columns in asked.tables:
+        said = {}
+        for key, col in columns.items():
+            way = likeliest(key)
+            if way != NONE or fields[key][NONE] > 0.5:
+                said[col] = way if way != NONE else ""
+        out[table] = Steps(said, headings, apart, larger if larger != NONE else "")
+    return out
+
+
 # What the times a column writes say, read once at a workbook's loading: "4:08" is eight minutes past four under "Clock
 # In", four hours and eight minutes under "Hours worked" and four minutes and eight seconds under "Finish time", and the
 # cells alone do not tell. Read as one number whatever they said, no question of a timesheet could compare its hours with
@@ -3577,7 +4050,7 @@ def time_records(catalog: Catalog) -> list[tuple[dict, dict, list[tuple[str, dic
                 if column.times == OF_DAY or OF_DAY in said.get(column.position, ("", {}))[1]:
                     moments.append(column)
             elif len(stamped) > 1 and column in stamped:
-                texts = sorted({text for text, data in zip(table.moments(column.position), table.is_data) if text is not None and data})
+                texts = sorted({text for text, data in zip(table.timed(column.position), table.is_data) if text is not None and data})
                 shown[column.position] = {"header": _both_ends(column.name, GROUP_HEADER_CHARS), "cells": texts[:TIMES_CELLS], "lowest": texts[0], "highest": texts[-1]}
         if not shown:
             continue
@@ -3649,56 +4122,6 @@ def tie_record(question: str) -> tuple[dict, dict]:
     return {"question": question}, {"tie_rule": {"instructions": TIE_QUESTION, "criteria": {**TIE_OPTIONS, NONE: "no rule for ties"}}}
 
 
-# ------------------------------------------------------------------------------------------------ a number with one dot
-DOTS_QUESTION = ('The question writes the number "{figure}", one dot and three digits after it. Some languages part thousands so, others write decimals so. Which number does the question mean? '
-                 "Judge by the language it is written in, by what the number counts or measures, and by the size of the figures the sheets hold of it.")
-
-
-TENS_QUESTION = ("The question writes '{written}', with no century. What does it name there? Of ten years of the calendar it names the latest such ten, unless the question itself speaks "
-                 "of an older time.")
-TENS = "tens_"
-
-
-def digits_record(question: str, catalog: Catalog, layouts: Iterable[Catalog] = ()) -> tuple[dict, dict, dict[str, str]]:
-    """The call about the numbers a question writes that its words alone say how to read, asked before anything else is:
-    (STATE, questions, question key -> the number as written); no question where it writes none.
-    One with one dot and three digits after it, where the sheets write none of their own so (semantics.dotted_once): "How
-    many samples weigh more than 1.000 kg?" is of one kilogram and "Welche Artikel haben mehr als 1.000 Stück?" of a
-    thousand pieces: read as a thousand by its three noughts, none of five samples weighed so much, very likely correct
-    (the review of 2026-12-26).
-    One of two digits with letters glued on, where the sheet, or its tables laid out another way (``layouts``, read only
-    of such a question), holds years it can begin ten of (Catalog.years_from): "Did he make more films in the 80s than in the
-    90s?" was read of the figures 80 to 89 and 90 to 99, and no film is of such a year (the generated sweep, 2026-12-26);
-    "patients in their 50s" are of the ages, which the question alone tells."""
-    keys = {f"dots_{at}": figure for at, figure in enumerate(dotted_once(question, catalog.number_marks)[:COMPARED_MOST])}
-    questions = {key: {"instructions": DOTS_QUESTION.format(figure=figure), "criteria": {
-        "thousands": f"{figure.replace('.', '')}: the dot parts the thousands", "decimals": f"{number_text(float(figure))}: the dot stands before the decimals"}} for key, figure in keys.items()}
-    glued = list(TENS_GLUED.finditer(question))[:COMPARED_MOST]
-    held = [catalog, *layouts] if glued else []
-    for at, match in enumerate(glued):
-        years = sorted({year for sheet in held for year in sheet.years_from(int(match.group(1)))})
-        if years:
-            keys[f"{TENS}{at}"] = match.group(0)
-            questions[f"{TENS}{at}"] = {"instructions": TENS_QUESTION.format(written=match.group(0)), "criteria": {
-                **{f"y{year}": f"the ten years {year} to {year + 9}" for year in years}, NONE: "no ten years of the calendar: ages, an amount, a time, a place in an order or a name"}}
-    return (sheet_state(catalog, question), questions, keys) if questions else ({}, {}, {})
-
-
-def years_meant(question: str, fields: Mapping[str, Mapping[str, float]], keys: Mapping[str, str]) -> str:
-    """The question with the ten years that the API holds likelier than not to be meant by two digits written in full:
-    "the 80s" as "the 1980s", which every later reading takes for the ten years."""
-    for at, match in reversed(list(enumerate(TENS_GLUED.finditer(question)))):      # from the last, so that each before it stands where it stood
-        option, share = max((fields.get(f"{TENS}{at}") or {}).items(), key=lambda item: item[1], default=(NONE, 0.0)) if f"{TENS}{at}" in keys else (NONE, 0.0)
-        if option != NONE and share > 0.5:
-            question = question[:match.start()] + option[1:] + match.group(0).lstrip("'’")[2:] + question[match.end():]
-    return question
-
-
-def thousands_meant(fields: Mapping[str, Mapping[str, float]], keys: Mapping[str, str]) -> frozenset[str]:
-    """The numbers whose dot the API holds likelier to part thousands."""
-    return frozenset(figure for key, figure in keys.items() if (fields.get(key) or {}).get("thousands", 0.0) > 0.5)
-
-
 # ------------------------------------------------------------------------------------------------ the compared call
 COMPARED_QUESTION = "The question states the number {number}. What does that number say there?"
 WORDED_QUESTION = "Does the question write a number as a word (two, three, a dozen, one million), and what does that number say there?"
@@ -3726,7 +4149,7 @@ COMPARED = "compared:"
 WORDED = "word"     # the field of the number written as a word: compared:word
 
 
-def compared_record(question: str, scores: Mapping[str, float]) -> tuple[dict, dict, dict[str, str]]:
+def compared_record(question: str, scores: Mapping[str, float], digits: str | None = None) -> tuple[dict, dict, dict[str, str]]:
     """The compared call: what each number the question states says there (the first COMPARED_MOST, as the question writes
     them), and what one it writes as a word says, over the question alone: (STATE, questions, {field: the number's text, or
     WORDED}). A call of its own beside the reading call, as the tie call is. The reading's comparison question names one
@@ -3737,14 +4160,15 @@ def compared_record(question: str, scores: Mapping[str, float]) -> tuple[dict, d
     asked of, one alone too: until 2026-12-25 a number that bounded nothing kept the conditions the reading built for it,
     so "which three states had the largest veteran populations as of September 30" was answered of the states whose total
     is other than 3, and its list held no line showing a state once those were left out, forty of its fifty places taken
-    by bounds of 30 (fresh dev FD-0141)."""
+    by bounds of 30 (fresh dev FD-0141). digits: the question with its numbers in
+    plain digits (Reading.plain); as asked where None."""
     prefix = f"{SLOT_NUMBER}:"
     held = {float(name[len(prefix):]) for name, score in scores.items() if name.startswith(prefix) and score > 0}
-    digits = digits_stated(question)
-    best = [number_text(number) for number in dict.fromkeys(digits) if number in held or hundredth(number) in held]     # "35%" is read as 0.35
+    written = digits_stated(digits or question)
+    best = [number_text(number) for number in dict.fromkeys(written) if number in held or hundredth(number) in held]     # "35%" is read as 0.35
     # a number the reading holds and the question does not write is another's form, and is not asked: "after 6 pm" is held
     # as 18 and as 1080, "in their 50s" as 50 and as 59. One written below zero is written ("colder than -5").
-    best += [number_text(number) for number in sorted(held) if number < 0 and -number in digits and number_text(number) not in best]
+    best += [number_text(number) for number in sorted(held) if number < 0 and -number in written and number_text(number) not in best]
     # a number from 1900 to 2099 is read as a year and never as a number (words._YEAR): "how many products cost more
     # than 2000" built no condition and counted every line. Each such number is asked too, alone as well: a bound
     # joins as the number it is (compared_scores), a year stays the period it was read as.
@@ -3784,28 +4208,29 @@ def states_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str,
 
 
 def _with_sides_said(scores: dict[str, float], fields: Mapping[str, Mapping[str, float]], question: str) -> dict[str, float]:
-    """The ranges a question's writing states as groups (bands:, semantics.bands_stated, which reads no word) without an
-    open side whose number the call reads as a bound the other way, and none where one range is left: "won 3 to 5 games,
-    lost at most 5 and drew fewer than 3" was read as under 3, 3 to 5 and over 5, and no condition took its numbers. A
-    number the question writes more often than its ranges do has a place for each: "of the people over 18, which town has
-    the most, and by age group: under 18, 18-30, 30-50 or over 50"."""
-    for name in [name for name in scores if name.startswith(f"{SLOT_BANDS}:")]:
-        bands, score = bands_named(name.split(":", 1)[1]), scores.pop(name)
-        for at, ours, others in ((0, ("c01", "c03"), ("c00", "c02")), (-1, ("c00", "c02"), ("c01", "c03"))):
-            low, high, _, _ = band_ends(bands)[at]
-            if math.isfinite(low) and math.isfinite(high):
+    """The ranges a question's writing alone states as groups (bands:, words.ranges_read, which reads no word) without an
+    open one whose number the call reads as a bound the other way, and none where fewer than two closed ones are left: "won
+    3 to 5 games, lost at most 5 and drew fewer than 3" was read as under 3, 3 to 5 and over 5, and no condition took its
+    numbers (made-up sheets, 2026-12-26). A number the question writes more often than its ranges do has a place for each:
+    "of the people over 18, which town has the most, and by age group: under 18, 18-30, 30-50 or over 50"."""
+    below, above = (tuple(option for option, op in COMPARED_OF.items() if op in ops) for ops in ((LT, LE), (GT, GE)))
+    for name in [name for name in scores if slot_of(name) == SLOT_BANDS]:
+        spelled, _, unit = name.split(":", 1)[1].partition(" ")
+        bands, score = bands_named(spelled), scores.pop(name)
+        written = Counter(end for band in bands for end in dict.fromkeys(band[:2]) if math.isfinite(end))
+        for at, ours, others in ((0, below, above), (-1, above, below)):
+            low, high = bands[at][:2]
+            end = low if math.isinf(high) else high
+            if math.isfinite(low) and math.isfinite(high) or times_stated(question, end) > written[end]:
                 continue
-            number = high if at == 0 else low
-            if times_stated(question, number) > band_numbers(bands).get(number, 0):
-                continue
-            said = fields.get(f"{COMPARED}{number_text(number)}") or {}
-            share = lambda options, said=said: max(said.get(option, 0.0) for option in options)     # noqa: E731
-            if share(others) >= STATES_SHARE > share(ours):
-                bands = bands[1:] if at == 0 else bands[:-1]
-                if sum(math.isfinite(one) and math.isfinite(other) for one, other, _, _ in (band_ends(bands) if len(bands) > 1 else ())) < 2:
+            asked = [field for field in fields if field.startswith(COMPARED) and field != COMPARED + WORDED and times_stated(field[len(COMPARED):], end)]
+            said = fields[min(asked, key=lambda field, end=end: float(field[len(COMPARED):]) != end)] if asked else {}
+            if max(said.get(option, 0.0) for option in others) >= STATES_SHARE > max(said.get(option, 0.0) for option in ours):
+                bands = bands[1:] if at == 0 else (*bands[:-2], *(band._replace(apart=False) for band in bands[-2:-1]))
+                if sum(math.isfinite(one) and math.isfinite(other) for one, other, *_ in bands) < 2:
                     break
         else:
-            scores[coordinate(SLOT_BANDS, bands_name(bands))] = score
+            scores[coordinate(SLOT_BANDS, bands_name(bands) + (f" {unit}" if unit else ""))] = score
     return scores
 
 
@@ -3880,49 +4305,7 @@ def compared_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[st
         out[coordinate(SLOT_BOUNDS, number, op)] = round(min(term, W), SCORE_DIGITS)
     if bound >= 2 or max(ends, times) >= 4:
         out[coordinate(SLOT_BOUNDS, EACH_BOUND)] = round(W, SCORE_DIGITS)
-    parted, several = coordinate(SLOT_FORM, BREAKDOWN), (fields.get("several") or {}).get("q00", 0.0) >= 0.5
-    if not any(name.startswith(f"{SLOT_BANDS}:") for name in out) and (out.get(parted, 0.0) > 0 or several):
-        groups = groups_said(fields, question)
-        if groups:
-            out[coordinate(SLOT_BANDS, bands_name(groups))] = BANDS_STATED
-    if several and any(name.startswith(f"{SLOT_BANDS}:") for name in out):     # "how many are under 30 and how many over 50": a figure for each group stated, of the column they are a condition of
-        out[parted] = max(held for name, held in out.items() if name.startswith(f"{SLOT_FORM}:"))
-        for name in [name for name in out if name.startswith(f"{SLOT_FILTER}:")]:
-            key = coordinate(SLOT_KEY, name.split(":", 1)[1])
-            out[key] = max(out.get(key, out[name]), out[name])
-    return _alone_by_what_it_says(out, fields)
-
-
-def _alone_by_what_it_says(scores: dict[str, float], fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
-    """The ranges a question states (bands:, read from its writing) with a number alone at their foot read as the call
-    reads it: "up to 17, 18-34" begins with everyone to 17, and "1, 2-3 or 4+ bedrooms" with the homes of 1."""
-    for name in [name for name in scores if name.startswith(f"{SLOT_BANDS}:<=")]:
-        first, *rest = bands_named(name.split(":", 1)[1])
-        said = fields.get(f"{COMPARED}{first[2:]}") or {}
-        if rest and max(said.get("c01", 0.0), said.get("c03", 0.0)) < max(said.get("c05", 0.0), said.get(RANGE_END, 0.0)):
-            scores[coordinate(SLOT_BANDS, bands_name((first[2:], *rest)))] = scores.pop(name)
-    return scores
-
-
-def groups_said(fields: Mapping[str, Mapping[str, float]], question: str) -> tuple[str, ...]:
-    """The ranges a question states as groups by what its numbers say there, where its writing alone shows none
-    (semantics.bands_stated): those below a number and those above it, or above a higher one ("members under 60 and
-    members aged 60 and over", "how many are under 30 and how many over 50"), and numbers one by one, the last with all
-    above it ("homes with 1, 2, 3 and 4 or more bedrooms"). The two sides of a number are its own where the question
-    writes it twice, which the call is asked of once and parts its probability between: 60 read below at 0.51 and "that
-    number or more" at 0.41, and the total of both sides was served as one (the review of 2026-12-26). Only of a question
-    of a figure for each of its groups, or of several figures (compared_scores)."""
-    said = {float(field[len(COMPARED):]): held for field, held in fields.items() if field.startswith(COMPARED) and held and field[len(COMPARED):] != WORDED}
-    likelier = lambda number, options: max((said[number].get(option, 0.0), option) for option in options)     # noqa: E731
-    low = [(number, COMPARED_OF[option]) for number in sorted(said) for share, option in (likelier(number, ("c01", "c03")),) if share >= STATES_SHARE]
-    high = [(number, COMPARED_OF[option]) for number in sorted(said) for share, option in (likelier(number, ("c00", "c02")),) if share >= STATES_SHARE]
-    if len(low) == len(high) == 1 and (low[0][0] < high[0][0] or low[0][0] == high[0][0] and times_stated(question, low[0][0]) > 1):
-        return two_sides(low[0], high[0])
-    numbers = sorted(said)
-    if (len(numbers) > 2 and all(second - first == 1 for first, second in zip(numbers, numbers[1:]))
-            and all(said[number].get("c05", 0.0) >= 0.5 for number in numbers[:-1]) and said[numbers[-1]].get("c02", 0.0) >= 0.5):
-        return (*map(number_text, numbers[:-1]), f"{number_text(numbers[-1])}+")
-    return ()
+    return out
 
 
 # --------------------------------------------------------------------------------------------------- the kinds call
@@ -4376,24 +4759,6 @@ LIMIT_OF = dict(zip(LIMIT_OPTIONS, LIMITS))
 KINDS += (("limit", SLOT_LIMIT, LIMIT_OF),)
 LIMITED_QUESTION = 'Where the question holds several numbers of one row to one limit, each in a column of its own, is the column "{header}" one of these columns?'
 LIMITED_MOST = 60           # the columns asked of
-# A limit on what several columns of a line come to together. "Which students scored more than 300 in total", a column a
-# subject, was answered with every mark, and "who worked more than 40 hours this week", a column a day, with a list of the
-# days, by the live engine and by this one: a condition held one column to a number, or each of several by itself (made-up
-# sheets, 2026-12-27). Asked of the sheet's columns where the reading holds a comparison and names no number column as the
-# one it is on (added_record).
-COMES_TO_QUESTION = (
-    "Does the question hold what several columns of one row come to together to a limit: a student's marks in all subjects (more than 300 in total, an average mark "
-    "above 75, a total above the average total), the hours of a person's week (worked more than 40 hours, more than their contract says), an item's stock in every shop "
-    "(fewer than 15 left altogether)? Choose which figure of them the limit is on. none if the limit is on the number one column holds, on each of several columns by "
-    "itself (above 80 in every subject, over 100 in any month), on how many rows there are, or if the question sets no limit.")
-COMES_TO_OPTIONS = {"total": "their total", "average": "their average"}
-COMES_TO_OF = {"total": SUM, "average": AVG}
-KINDS += (("comes_to", SLOT_COMES_TO, COMES_TO_OF),)
-ADDED_QUESTION = 'Where the question holds what several columns of one row come to together to a limit, is the column "{header}" one of these columns?'
-HELD_TO_QUESTION = (
-    "Where the question compares what several columns of one row come to together with another column of the same row (worked more hours than their contract says, spent "
-    "more than the budget, more in Leeds than in York and Hull together), which column is that other one? none if they are compared with a number the question states, with "
-    "an average, or with nothing.")
 # Which number columns a question reads as one kind of figure, asked of each where the reading holds that no one column is
 # what it asks. Nothing in a sheet says that Jan to Jun are months and "Altitude m" before them is not: read as one run of
 # number columns, "which was the wettest month" was a rank of seven columns that the altitudes led, "which station had the
@@ -4422,18 +4787,6 @@ SEVERAL_OPTIONS = {"q00": "two or more figures, each to be given",
                    "q01": "who, what, which or when stands at both ends of one ranking: the oldest and the youngest, the best and the worst month"}
 SEVERAL_OF = {"q00": SEVERAL_FIGURES, "q01": SEVERAL_ENDS}
 KINDS += (("several", SLOT_SEVERAL, SEVERAL_OF),)
-# The stretches of the calendar a question groups by beside its months and years. "What were sales per quarter", "sales by
-# quarter", "which week had the most orders" and "how many films came out in each decade" of a sheet of dates or years were
-# all warned wrong, by the live engine and by this one: no form held them (made-up orders and films, 2026-12-26). Asked of a
-# workbook that holds a column of days, and of its decades alone where it holds only years.
-TIME_GROUPS_QUESTION = (
-    "Does the question take whole weeks, quarters, half years or decades as the groups it compares, lists or counts: a figure for each of them (orders per week, sales by "
-    "quarter), which of them comes first (the busiest week, was the first or the second half of the year better, did more films come out in the 80s or the 90s), how many of "
-    "them there are, or an average over them (the average per decade)? Choose which. none if its groups are months, years, days or the days of the week, if it only keeps "
-    "the rows of one such stretch (the sales of the first quarter, films of the 80s), or if it speaks of none.")
-TIME_GROUPS_OPTIONS = {"weeks": "weeks", "quarters": "the quarters of a year", "halves": "the two halves of a year", "decades": "decades, ten years each"}
-TIME_GROUPS_OF = {"weeks": GRAIN_WEEK, "quarters": GRAIN_QUARTER, "halves": GRAIN_HALF, "decades": GRAIN_DECADE}
-KINDS += (("time_groups", SLOT_GRAIN, TIME_GROUPS_OF),)
 # Which figures of which columns, asked of the sheet's columns in a call of its own (several_record): of a column that
 # several of them are asked of, the reader splits its probability evenly between them (_asked_of).
 OF_SEVERAL_QUESTION = (
@@ -4454,18 +4807,15 @@ SEVERAL_MOST = 60           # the columns asked of: those of numbers first, then
 SEVERAL_SETS_MOST = 6       # the sets of figures a table offers: the likeliest, and those that differ from it by one figure the reading is not sure of
 
 
-def sorted_record(question: str, catalog: Catalog) -> tuple[dict, dict]:
+def sorted_record(question: str) -> tuple[dict, dict]:
     """The sorted call, over the question alone: whether it asks for the whole of a list in order, and which end of it
-    comes first; whether it asks by denying what it asks after (says_denied); whether it holds several figures of one
-    thing to one limit, and whether it asks for several figures side by side; and, of a workbook that holds days or years,
-    whether weeks, quarters, half years or decades are its groups. A call of its own beside the kinds call, so that every
-    body recorded before it is the same."""
-    stretches = TIME_GROUPS_OPTIONS if _has_written_days(catalog) else {"decades": TIME_GROUPS_OPTIONS["decades"]} if any(index_of(table).year_columns for table in catalog.tables) else {}
-    grouped = {"time_groups": {"instructions": TIME_GROUPS_QUESTION, "criteria": {**stretches, NONE: "none of these is its groups"}}} if stretches else {}
+    comes first; whether it asks by denying what it asks after (says_denied); and whether it holds several figures of one
+    thing to one limit, and whether it asks for several figures side by side. A call of its own beside the kinds call, so
+    that every body recorded before it is the same."""
     return {"question": question}, {"whole_order": {"instructions": SORTED_QUESTION, "criteria": {**SORTED_OPTIONS, NONE: "no whole list in order"}},
                                     "denied": {"instructions": DENIED_QUESTION, "criteria": {**DENIED_OPTIONS, NONE: "it does not"}},
                                     "limit": {"instructions": LIMIT_QUESTION, "criteria": {**LIMIT_OPTIONS, NONE: "no several figures of one thing held to one limit"}},
-                                    "several": {"instructions": SEVERAL_QUESTION, "criteria": {**SEVERAL_OPTIONS, NONE: "one figure, or none"}}, **grouped}
+                                    "several": {"instructions": SEVERAL_QUESTION, "criteria": {**SEVERAL_OPTIONS, NONE: "one figure, or none"}}}
 
 
 def _asked_once(columns_of: Iterable[tuple[CatalogTable, Sequence[int]]]) -> list[tuple[CatalogTable, int, list[tuple[str, int]]]]:
@@ -4514,54 +4864,6 @@ def limited_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str
     return out
 
 
-def added_record(question: str, catalog: Catalog, record: ReadingRecord, fields: Mapping[str, Mapping[str, float]], stated: int) -> tuple[dict, dict, dict[str, list[tuple[str, int]]]]:
-    """The call beside the value-set call, where the reading (``record``, answered ``fields``) holds a comparison and no
-    number column that it is on, or a column for one of several limits (``stated`` numbers of the question and the average
-    as a bound): (STATE, questions, {question or option: the columns it is of}), what several columns of a line come to
-    together that is held to a limit, whether each number column is one of those, and which one is the limit, of the tables
-    the reading holds likely to answer, and only of a table whose every number column is asked of."""
-    if sum(_slot_read(record, fields, "comparison").values()) < READ_ALONE:
-        return {}, {}, {}
-    averaged = sum((fields.get("own_figure") or {}).get(option, 0.0) for option, function in OWN_OF.items() if function in OWN_BOUNDS) >= READ_ALONE
-    held = _slot_read(record, fields, "filter")
-    likely = [(table, tuple(position for position in index_of(table).number_columns if position >= 0 and table.columns[position].role != ROW_TOTAL)) for table in _likely_tables(catalog, record, fields)]
-    on = sum(held.get(coordinate(SLOT_FILTER, Col(table.id, position).name), 0.0) for table, positions in likely for position in index_of(table).number_columns)
-    if stated + averaged <= 1 and on >= READ_ALONE:
-        return {}, {}, {}
-    asked: list[tuple[CatalogTable, int, list[tuple[str, int]]]] = []
-    for _table_id, columns in itertools.groupby(_asked_once((table, positions) for table, positions in likely if len(positions) >= 2), key=lambda column: column[0].id):
-        columns = list(columns)
-        asked.extend(columns if len(asked) + len(columns) <= LIMITED_MOST else ())
-    if not asked:
-        return {}, {}, {}
-    headers = [table.columns[position].name[:OPTION_CHARS] for table, position, _of in asked]
-    of_field = {f"{kind}_{at:02d}": of for kind in ("add", "col") for at, (_table, _position, of) in enumerate(asked)}
-    questions = {"comes_to": {"instructions": COMES_TO_QUESTION, "criteria": {**COMES_TO_OPTIONS, NONE: "neither"}},
-                 "held_to": {"instructions": HELD_TO_QUESTION, "criteria": {**{f"col_{at:02d}": header for at, header in enumerate(headers)}, NONE: "none of them"}}}
-    questions.update({f"add_{at:02d}": {"instructions": ADDED_QUESTION.format(header=header), "criteria": {"y": "yes", NONE: "no"}} for at, header in enumerate(headers)})
-    return {"question": question, "columns": headers}, questions, of_field
-
-
-def comes_to_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]], named: Mapping[str, Sequence[tuple[str, int]]]) -> dict[str, float]:
-    """The reading with the columns of each table the added call holds likelier than not to be held to the limit together,
-    two or more of them and the one that is the limit aside, as added:<table>=<columns> at the log odds of the least sure of
-    them, and with that one as held_to:<column>."""
-    out, held, limits = dict(scores), {}, {}
-    for option in fields.get("held_to") or {}:
-        term = _over_none(fields["held_to"], option) if option in named else 0.0
-        limits.update({column: term for column in named[option]} if term > 0 else {})
-    for field in fields:
-        term = _over_none(fields[field] or {}, "y") if field in named else 0.0
-        for table, position in named[field] if term > 0 else ():
-            if (table, position) not in limits:
-                held.setdefault(table, []).append((position, term))
-    for table, of in held.items():
-        if len(of) >= 2:
-            out[coordinate(SLOT_ADDED, table, peers_name(tuple(sorted(position for position, _term in of))))] = min(term for _position, term in of)
-    out.update({coordinate(SLOT_HELD_TO, Col(table, position).name): term for (table, position), term in limits.items() if len(held.get(table, ())) >= 2})
-    return out
-
-
 def _slot_read(record: ReadingRecord, fields: Mapping[str, Mapping[str, float]], slot: str) -> dict[str, float]:
     """What a slot's question was answered, by the coordinates its options stand for; the rest is none."""
     held, mapping = fields.get(slot) or {}, record.options.get(slot) or {}
@@ -4607,24 +4909,73 @@ WORKED_RULE = (
     "The question asks for a figure that no one column holds: it is worked out on each line of the sheet from figures several of the columns hold there. "
     "Each of the questions names a column: answer yes where that figure cannot be worked out without the column's own figure.")
 WORKED_QUESTION = 'Is "{header}" one of the columns the figure is worked out from?'
+# The same of a question that holds two figures of a line against each other, one of them or both worked out: asked for one
+# figure, "a profit above their target" named the revenue and the costs and left the target out.
+AGAINST_RULE = (
+    "The question holds two figures of each line of the sheet against each other. One of them, or both, no one column holds: it is worked out on the line from figures several of the columns hold there; "
+    "the other may be a column as it stands. Each of the questions names a column: answer yes where it is one of the two figures, or one that either of the two is worked out from.")
+AGAINST_QUESTION = 'Is "{header}" one of the two figures, or a column that either of them is worked out from?'
+# Beside it, which of the two is a column as it stands. With it the other is asked for like any figure the columns of a line
+# make, and how it stands to that column in a question of six options: offered as one statement each ("Revenue − Costs is above
+# Target"), three columns made 156 of them and four 240, and no formula of three columns beside a target had room. Of 28
+# such questions over eighteen made-up sheets in English, Spanish and French it names the column of each of the 23 that hold a
+# figure against one, and none in the 5 others (2026-12-27).
+ALONE_QUESTION = (
+    "One of the two figures may stand in a column of its own (a target, a budget, a quota, the total a bill states), the other being worked out from the other columns. "
+    "Which column holds that one? none if neither of the two stands in a column of its own.")
 WORKED_COLUMN = 0.3              # a column read this likely as one of them stands in the formulas
-WORKED_COLUMNS_MOST = 4          # of each table, the likeliest
-ADDED_NAMED = 6                  # columns added together as one figure are named each, of more than so many the first ones and the last
-WORKED_ALONE = 0.95              # the reading's formula question asks of two columns: read as none of its formulas likelier than this, no figure is worked out
+WORKED_COLUMNS_MOST = 4          # of each table, the likeliest, of which any two or more may be those of the formula; of more columns read, all of them
+WORKED_SURE = 0.9                # and this likely, one the figure is hardly worked out without
+# Asked for a figure alone, "How many employees worked less than 35 hours in the week?" was given none of the formulas at
+# 0.74, for it asks for a number of employees: the lines may be kept by the figure too. Of 143 formula calls over five made-up
+# workbooks' sets 21 moved so, each but one of two columns as they stand to the figure its question means (2026-12-27).
 WORKED_FORMULA_QUESTION = (
-    "The question asks for a figure that no one column holds. Which of these, worked out on each line of the sheet, is it? none if it is none of them.")
-MEANT_VALUES_MOST = 160    # the values of a column asked one by one, of all the columns together
-MEANT_LISTED_MOST = 12     # a condition states as many values it keeps; of more, those it leaves out where they are fewer
-MEANT_NAMED = 0.1          # a column whose value the reading holds this likely is named by it
-MEANT_ASKED = 0.2          # a column the reading holds this likely to be restricted
-MEANT_UNSURE = math.log(3.0)       # a value nearer to even odds than this is kept in one set of the two offered, and left out in the other
-MEANT_RULE = ("Does the question keep the rows whose {header} is this value, by what it says of {header} (the months after March; the countries in Europe; codes starting with 0)? "
-              "no if it leaves them out, or if it keeps the rows of every {header}.")
-MEANT_SIDES_RULE = ("Which rows does the question ask about, by what it says of {header}: is this value one it keeps? yes: among the rows it asks about, or, of two kinds it sets against "
-                    "each other, of the one it names first (weekends more than weekdays: Saturday). the second kind: of the second of two kinds it sets against each other (weekends more "
-                    "than weekdays: Monday). no: it leaves the value out, or says nothing of {header}.")
-MEANT_OPTIONS = {"y": "yes", NONE: "no"}
-MEANT_SIDES_OPTIONS = {"y": "yes", "z": "the second kind", NONE: "no"}
+    "The question asks for a figure that no one column holds, or it keeps, counts or looks for lines by such a figure (more than 40 in total; an above-average profit). "
+    "Which of these, worked out on each line of the sheet, is that figure? none if it is none of them.")
+EACH_ALONE_MOST = 6              # the columns of which any one may stand beside the others added up, times them or over them; of more the first or the last, as a price or a rate stands beside a week's days
+WRITTEN_OUT_MOST = 14            # the columns added up that an option writes out: a year's months and a figure or two beside them; of more the first two and the last
+HELD_QUESTION = (
+    'The question holds what "{header}" says on each line of the sheet against another figure of the line, one that no one column holds. '
+    "Which of these, worked out on each line of the sheet, is that other figure? none if it is none of them.")
+HELD_STANDS_QUESTION = (
+    'The question holds what "{header}" says on each line of the sheet against another figure of the line, worked out from the other columns. '
+    "On the lines the question keeps, counts, looks for or asks about, how does that other figure stand to it? none if the question does not say.")
+TWO_STAND_QUESTION = (
+    "The question holds two figures of a line of the sheet against each other, and at least one of the two no one column holds. Which of these says how they stand on the lines the question keeps, counts, looks for or asks about? "
+    "none if none of them does.")
+TWO_STAND_WORDS = {GT: "is above", GE: "is at least", LT: "is below", LE: "is at most", EQ: "is equal to", NE: "is not equal to"}
+_SIGNS = {ast.Add: PLUS, ast.Sub: MINUS, ast.Mult: TIMES, ast.Div: OVER}
+
+
+def _in_steps(formula: str) -> tuple:
+    """A formula in letters with its steps: (operator, left, right), a letter standing for itself."""
+    def step(node):
+        return node.id if isinstance(node, ast.Name) else (_SIGNS[type(node.op)], step(node.left), step(node.right))
+    return formula, step(ast.parse(formula.translate(str.maketrans("×÷−", "*/-")), mode="eval").body)
+
+
+# What a line's figure can be over every one of two to six of its columns, each letter a column, as a person writes it in a
+# sheet; what adds columns up or takes them off alone, and a share by a rate, _formulas puts together itself. "Ann's pay
+# including overtime", hours and their rate, overtime hours and theirs, and "what do we owe Bo for the distance and the tolls",
+# two readings of a meter, a rate and the tolls, had no formula to be among: 28 of 35 such questions over seven made-up sheets
+# were right, the others wrong with a warning (2026-12-27).
+_FORMULAS = {many: tuple(map(_in_steps, formulas)) for many, formulas in {
+    2: ("a × b", "a ÷ b", "(a − b) ÷ a", "(a − b) ÷ b"),
+    3: ("a × b × c", "(a × b) + c", "(a × b) − c", "c − (a × b)", "(a × b) ÷ c", "(a − b) × c", "(a − b) ÷ c", "c ÷ (a − b)"),
+    4: ("(a × b) + c + d", "(a × b) − c − d", "(a × b) + c − d", "(a × b) + (c × d)", "(a × b) − (c × d)", "(a − b) × c + d", "(a − b) × c − d",
+        "(a + b) × c + d", "(a + b) × c − d", "(a − b) × (c + d)", "(a − b) − (c − d)", "((a − b) − (c − d)) ÷ (c − d)", "(a ÷ b) − (c ÷ d)",
+        "((a − b) ÷ a) − ((c − d) ÷ c)"),
+    5: ("(a × b) + (c × d) + e", "(a × b) + (c × d) − e"),
+    6: ("(a × b) + (c × d) + (e × f)",)}.items()}
+# And over several of them added up, s, beside one other or two: a price times what three stores hold, by what share the
+# quarters pass the budget, what a product leaves times its units in every shop; and over two parts of them, s and t, each of
+# several: how many times the first half of a year the second is, and by what share it passed it.
+_FORMULAS_OF_A_SUM = {many: tuple(map(_in_steps, formulas)) for many, formulas in {
+    1: ("a × (s)", "(s) ÷ a", "a ÷ (s)", "(s − a) ÷ a", "(a − (s)) ÷ a", "(a − (s)) ÷ (s)"),
+    2: ("(a − b) × (s)", "(s) × a + b", "(s) × a − b", "(s − a) × b", "(a − (s)) × b", "(s − a) ÷ b", "(a × b) − (s)", "s − (a × b)")}.items()}
+_FORMULAS_OF_TWO_SUMS = tuple(map(_in_steps, ("(s) ÷ (t)", "((s) − (t)) ÷ (t)")))
+# Two figures of a line put together alike, each over two of four columns: this year's profit and last year's, two unit prices.
+_TWO_ALIKE = tuple((_in_steps(one), _in_steps(other)) for one, other in (("a − b", "c − d"), ("a × b", "c × d"), ("a ÷ b", "c ÷ d"), ("(a − b) ÷ a", "(c − d) ÷ c"), ("(a − b) ÷ b", "(c − d) ÷ d")))
 
 
 def _likely_tables(catalog: Catalog, record: ReadingRecord, fields: Mapping[str, Mapping[str, float]]) -> list[CatalogTable]:
@@ -4639,15 +4990,21 @@ def _shown_with(table: CatalogTable, position: int) -> list[str]:
     return [text[:CELL_CHARS] for text in itertools.islice((text for text in table.texts[position] if text is not None), EXAMPLES)]
 
 
-def worked_record(question: str, catalog: Catalog, record: ReadingRecord, fields: Mapping[str, Mapping[str, float]]) -> tuple[dict, dict, dict[str, list[tuple[str, int]]]]:
-    """The call beside the value-set call, where the reading (``record``, answered ``fields``) holds that a figure may be
-    worked out on each line from two of its columns: (STATE, questions, {question: the columns it is of}), whether each
-    number column of the tables the reading holds likely to answer is one of those it is worked out from. The reading asks
-    of two columns, and of a figure worked out from more is unsure ("what is the stock of chairs worth", a price and a
-    column a shop: none of its formulas at 0.52)."""
-    formula = fields.get("row_formula") or {}
-    if not formula or formula.get(NONE, 0.0) >= WORKED_ALONE:
-        return {}, {}, {}
+def _stands_alone(fields: Mapping[str, Mapping[str, float]], columns: Mapping[str, Sequence[tuple[str, int]]]) -> tuple[Col, ...]:
+    """The column, of each table that holds it, the worked call reads as one of the two figures as it stands (ALONE_QUESTION),
+    where that is its likeliest answer; none where each is worked out."""
+    read = fields.get("alone") or {NONE: 1.0}
+    best = max(read, key=lambda option: (read[option], option == NONE))
+    return () if best == NONE else tuple(Col(*of) for of in columns.get(f"from_{best[1:]}", ()))
+
+
+def worked_record(question: str, catalog: Catalog, record: ReadingRecord, fields: Mapping[str, Mapping[str, float]], two: bool = False) -> tuple[dict, dict, dict[str, list[tuple[str, int]]]]:
+    """The call beside the value-set call, where the lines call holds that the question is about a figure several columns of
+    a line make (takes_several_columns) or holds one against another figure of its line (two_figures_stand): (STATE,
+    questions, {question: the columns it is of}), whether each number column of the tables the reading (``record``, answered
+    ``fields``) holds likely to answer is one of those it is worked out from; ``two``: that it, or either of two figures of
+    a line held against each other, is, and which column is one of the two as it stands."""
+    rule, ask = (AGAINST_RULE, AGAINST_QUESTION) if two else (WORKED_RULE, WORKED_QUESTION)
     numbers = [(table, tuple(position for position in index_of(table).number_columns if position >= 0)) for table in _likely_tables(catalog, record, fields)]
     asked: list[tuple[CatalogTable, int, list[tuple[str, int]]]] = []
     for _table_id, held in itertools.groupby(_asked_once((table, held) for table, held in numbers if len(held) >= 2), key=lambda column: column[0].id):
@@ -4657,167 +5014,470 @@ def worked_record(question: str, catalog: Catalog, record: ReadingRecord, fields
     headers = [table.columns[position].name[:OPTION_CHARS] + (f' on "{table.tab}"' if several else "") for table, position, _of in asked]
     if not asked:
         return {}, {}, {}
-    state = {"rule": WORKED_RULE, "question": question, "columns": [{"column": header, "examples": _shown_with(table, position)} for header, (table, position, _of) in zip(headers, asked)]}
-    questions = {f"from_{at:02d}": {"instructions": WORKED_QUESTION.format(header=header), "criteria": {"y": "yes", NONE: "no"}} for at, header in enumerate(headers)}
+    state = {"rule": rule, "question": question, "columns": [{"column": header, "examples": _shown_with(table, position)} for header, (table, position, _of) in zip(headers, asked)]}
+    questions = {f"from_{at:02d}": {"instructions": ask.format(header=header), "criteria": {"y": "yes", NONE: "no"}} for at, header in enumerate(headers)}
+    if two:
+        questions["alone"] = {"instructions": ALONE_QUESTION, "criteria": {**{f"c{at:02d}": header for at, header in enumerate(headers)}, NONE: "none of them"}}
     return state, questions, {f"from_{at:02d}": of for at, (_table, _position, of) in enumerate(asked)}
 
 
-def _added_together(columns: Sequence[Col], names: Mapping[Col, str]) -> Iterable[tuple[str, RowArithmetic | Across]]:
-    """What a line's figure can be over more columns than a formula holds (``columns``, in the sheet's order): all of them
-    added together, all but one with that one, and all but two that stand before or after them with these: "how much does
-    Cy earn this week" is five days' hours together times the hourly rate."""
-    def told(together: Sequence[Col]) -> str:
-        said = [names[column] for column in together]
-        return " + ".join(said if len(said) <= ADDED_NAMED else (*said[:ADDED_NAMED - 2], "…", said[-1]))
-    yield told(columns), Across(tuple(columns))
-    apart = [(column,) for column in columns] + [(columns[0], columns[1]), (columns[0], columns[-1]), (columns[-2], columns[-1])]
-    for others in apart:
-        together = tuple(column for column in columns if column not in others)
-        for words, measure in _formulas((Across(together), *others), (f"({told(together)})", *(names[column] for column in others))):
-            if isinstance(measure, RowArithmetic) and Across(together) in _figures_of(measure) and not _adds_to(measure, Across(together)):
-                yield words, measure
+def _in_percents(index: TableIndex, column: Col) -> bool:
+    """Whether the sheet writes a column's figures in percent: in its cells or its heading."""
+    written = index.table.columns[column.position]
+    return written.format_kind == F_PERCENT or "%" in written.unit or "%" in written.name
 
 
-def _adds_to(measure, together: Across) -> bool:
-    """Whether a formula adds a column to several added together: those with it are together a set of their own."""
+def _worked_over(steps, held: Mapping[str, Measure], index: TableIndex, divides: bool = False) -> Measure | None:
+    """The measure a formula's steps make of the figures its letters stand for. A difference that is multiplied, divided or
+    divides (``divides``), or that another one is taken from, is of the lines that hold both its sides, and is asked for the
+    way round that is above nothing on some line: None the other way round. "The distance driven times the rate" of a meter
+    read before and after is no loss."""
+    if isinstance(steps, str):
+        return held[steps]
+    op, left, right = steps
+    of_itself = op == OVER and isinstance(left, tuple) and left[0] == MINUS and right in left[1:]     # a margin or a change, asked of either way round
+    apart = _two_differences(steps)
+    one, other = _worked_over(left, held, index, apart or op in (TIMES, OVER) and not of_itself), _worked_over(right, held, index, apart or op in (TIMES, OVER))
+    if one is None or other is None:
+        return None
+    if apart:
+        return index.difference(one, other)
+    if op == MINUS and divides:
+        return index.difference(one, other) if (index.sides(one, other) or (False, False))[1] else None
+    if op == PLUS and isinstance(one, Col) and isinstance(other, Col):     # two columns added up inside a formula are what more of them are
+        return Across((one, other))
+    return RowArithmetic(one, op, other)
+
+
+def _two_differences(steps) -> bool:
+    """Whether a formula's steps are one difference less another: "(a − b) − (c − d)"."""
+    return steps[0] == MINUS and all(isinstance(side, tuple) and side[0] == MINUS for side in steps[1:])
+
+
+def _terms(measure: Measure, times: int = 1) -> Counter:
+    """What a line's figure adds up and takes off, each a column or a figure multiplied or divided, with how often: below
+    nothing where it is taken off."""
+    if isinstance(measure, Across):
+        return Counter({column: times for column in measure.columns})
+    if not isinstance(measure, RowArithmetic) or measure.op not in (PLUS, MINUS):
+        return Counter({measure: times})
+    out = _terms(measure.left, times)
+    for term, count in _terms(measure.right, times if measure.op == PLUS else -times).items():
+        out[term] += count
+    return out
+
+
+def _alike(measure: Measure):
+    """What the ways of writing one figure share: "a × b" is "b × a", and "a + b − c" is "b − c + a"."""
+    if isinstance(measure, Across) or isinstance(measure, RowArithmetic) and measure.op in (PLUS, MINUS):
+        return PLUS, frozenset((_alike(term), count) for term, count in _terms(measure).items())
     if not isinstance(measure, RowArithmetic):
-        return False
-    return measure.op == PLUS and together in (measure.left, measure.right) and any(isinstance(side, Col) for side in (measure.left, measure.right)) or _adds_to(measure.left, together) or _adds_to(measure.right, together)
+        return measure
+    sides = _alike(measure.left), _alike(measure.right)
+    if measure.op == OVER:
+        return OVER, *sides
+    return TIMES, frozenset(itertools.chain.from_iterable(side[1] if isinstance(side, tuple) and side[0] == TIMES else (side,) for side in sides))
 
 
-def _figures_of(measure) -> set:
-    """The figures a formula is made of: its columns, and what several of them come to together."""
-    if isinstance(measure, RowArithmetic):
-        return _figures_of(measure.left) | _figures_of(measure.right)
-    if isinstance(measure, PercentOf):
-        return _figures_of(measure.measure) | {measure.rate}
-    return {measure, *measure_columns(measure)}
+def _added(columns: Sequence[Col]) -> Col | Across:
+    """Columns of a line added up, one of them as it stands."""
+    return columns[0] if len(columns) == 1 else Across(tuple(columns))
 
 
-def _formulas(columns: Sequence[Col | Across], names: Sequence[str], index: TableIndex | None = None) -> Iterable[tuple[str, RowArithmetic | PercentOf | Across | LineAmount]]:
-    """What a line's figure can be over two to four of its columns, or of several of them added together as one, each in
-    letters as a person writes it, with the measure it is. Given the table's index, a share is taken of the columns written
-    in percent, or where none is of any that can be a rate: over 100 of a rate of so many in a hundred, and as it is of
-    one written as a fraction."""
-    singles = [column for column in columns if isinstance(column, Col)] if index is not None else []
-    said = dict(zip(columns, names))
-    written = [column for column in singles if index.table.columns[column.position].unit == "%" or index.table.columns[column.position].format_kind == F_PERCENT]
-    rates = written or [column for column in singles if column.position in index.rate_columns]
-    scales = {column: index.share_scale(column.position) if column in rates else None for column in columns}
-    across = lambda *held: Across(tuple(column for figure in held for column in measure_columns(figure)))     # noqa: E731
-    over = lambda left, right: RowArithmetic(left, OVER, right)     # noqa: E731
-    for a, b in combinations(columns, 2):
-        yield f"{said[a]} × {said[b]}", RowArithmetic(a, TIMES, b)
-        yield f"{said[a]} + {said[b]}", RowArithmetic(a, PLUS, b)
-    for a, b in permutations(columns, 2):
-        A, B, less = said[a], said[b], RowArithmetic(a, MINUS, b)
-        yield f"{A} − {B}", less
-        yield f"{A} ÷ {B}", over(a, b)
-        yield f"({A} − {B}) ÷ {A}", over(less, a)
-        yield f"({A} − {B}) ÷ {B}", over(less, b)
-        if scales[b] == 100:
-            yield f"{A} × {B} ÷ 100", PercentOf(a, b)
-            yield f"{A} − {A} × {B} ÷ 100", RowArithmetic(a, MINUS, PercentOf(a, b))
-            yield f"{A} + {A} × {B} ÷ 100", RowArithmetic(a, PLUS, PercentOf(a, b))
-        elif scales[b] == 1 and isinstance(a, Col):
-            yield f"{A} − {A} × {B}", LineAmount(AMOUNT_LESS, a, share=b)
-            yield f"{A} + {A} × {B}", LineAmount(AMOUNT_PLUS, a, share=b)
-    for held in combinations(columns, 3):
-        yield " + ".join(said[column] for column in held), across(*held)
-        yield " × ".join(said[column] for column in held), RowArithmetic(RowArithmetic(held[0], TIMES, held[1]), TIMES, held[2])
-        for c in held:
-            a, b = (column for column in held if column != c)
-            A, B, C, product_of = said[a], said[b], said[c], RowArithmetic(a, TIMES, b)
-            yield f"({A} × {B}) − {C}", RowArithmetic(product_of, MINUS, c)
-            yield f"({A} × {B}) + {C}", RowArithmetic(product_of, PLUS, c)
-            yield f"({A} × {B}) ÷ {C}", over(product_of, c)
-            yield f"{C} − ({A} × {B})", RowArithmetic(c, MINUS, product_of)
-            yield f"{A} + {B} − {C}", RowArithmetic(RowArithmetic(a, PLUS, b), MINUS, c)
-            yield f"{C} − {A} − {B}", RowArithmetic(RowArithmetic(c, MINUS, a), MINUS, b)
-            yield f"({A} + {B}) ÷ {C}", over(RowArithmetic(a, PLUS, b), c)
-            yield f"({A} − {B}) ÷ {C}", over(RowArithmetic(a, MINUS, b), c)
-            yield f"({B} − {A}) ÷ {C}", over(RowArithmetic(b, MINUS, a), c)
-            yield f"({A} + {B}) × {C}", RowArithmetic(across(a, b), TIMES, c)
-            yield f"({A} − {B}) × {C}", RowArithmetic(RowArithmetic(a, MINUS, b, both=True), TIMES, c)
-            yield f"({B} − {A}) × {C}", RowArithmetic(RowArithmetic(b, MINUS, a, both=True), TIMES, c)
-            if scales[c] in (1, 100) and isinstance(a, Col) and isinstance(b, Col):
-                percent, share = scales[c] == 100, f"{C} ÷ 100" if scales[c] == 100 else C
-                yield f"{A} × {B} × {share}", LineAmount(AMOUNT_SHARE, b, a, c, percent)
-                yield f"({A} × {B}) − ({A} × {B} × {share})", LineAmount(AMOUNT_LESS, b, a, c, percent)
-                yield f"({A} × {B}) + ({A} × {B} × {share})", LineAmount(AMOUNT_PLUS, b, a, c, percent)
-    for held in combinations(columns, 4):
-        yield " + ".join(said[column] for column in held), across(*held)
-        for d in held:
-            rest = [column for column in held if column != d]
-            total = " + ".join(said[column] for column in rest)
-            yield f"{total} − {said[d]}", RowArithmetic(across(*rest), MINUS, d)
-            yield f"{said[d]} − " + " − ".join(said[column] for column in rest), RowArithmetic(d, MINUS, across(*rest))
-            yield f"({total}) × {said[d]}", RowArithmetic(across(*rest), TIMES, d)
-            yield f"({total}) ÷ {said[d]}", over(across(*rest), d)
-            for a, b, c in ((rest[at], *rest[:at], *rest[at + 1:]) for at in range(3)):     # what each of so many leaves, less or more a sum of its own
-                for more, less in ((b, c), (c, b)):
-                    each = RowArithmetic(RowArithmetic(more, MINUS, less, both=True), TIMES, a)
-                    yield f"({said[more]} − {said[less]}) × {said[a]} + {said[d]}", RowArithmetic(each, PLUS, d)
-                    yield f"({said[more]} − {said[less]}) × {said[a]} − {said[d]}", RowArithmetic(each, MINUS, d)
-        for c in held[1:]:     # two products together, or one less the other: the hours at their rate and the overtime at its own
-            a, (b, d) = held[0], (column for column in held[1:] if column != c)
-            one, other = f"({said[a]} × {said[c]})", f"({said[b]} × {said[d]})"
-            first, second = RowArithmetic(a, TIMES, c), RowArithmetic(b, TIMES, d)
-            yield f"{one} + {other}", RowArithmetic(first, PLUS, second)
-            yield f"{one} − {other}", RowArithmetic(first, MINUS, second)
-            yield f"{other} − {one}", RowArithmetic(second, MINUS, first)
-        for c, d in combinations(held, 2):
-            a, b = (column for column in held if column not in (c, d))
-            yield f"{said[a]} + {said[b]} − {said[c]} − {said[d]}", RowArithmetic(RowArithmetic(RowArithmetic(a, PLUS, b), MINUS, c), MINUS, d)
-        for a, b in combinations(held, 2):
-            c, d = (column for column in held if column not in (a, b))
-            product_of, shown = RowArithmetic(a, TIMES, b), f"({said[a]} × {said[b]})"
-            yield f"{shown} + {said[c]} + {said[d]}", RowArithmetic(RowArithmetic(product_of, PLUS, c), PLUS, d)
-            yield f"{shown} − {said[c]} − {said[d]}", RowArithmetic(RowArithmetic(product_of, MINUS, c), MINUS, d)
-            for more, less in ((c, d), (d, c)):
-                yield f"{shown} + {said[more]} − {said[less]}", RowArithmetic(RowArithmetic(product_of, PLUS, more), MINUS, less)
+def _sum_words(names: Sequence[str]) -> str:
+    """Columns added up, each written out; of more than WRITTEN_OUT_MOST the first two and the last."""
+    return " + ".join(names if len(names) <= WRITTEN_OUT_MOST else (*names[:2], "…", f"{names[-1]} ({len(names)} columns)"))
+
+
+def _average_words(names: Sequence[str]) -> str:
+    """The average of a line's columns, written out as _sum_words writes their sum."""
+    return f"the average of {', '.join(names if len(names) <= WRITTEN_OUT_MOST else (*names[:2], '…', f'{names[-1]} ({len(names)} columns)'))}"
+
+
+def _parted(columns: Sequence[Col]) -> Iterable[tuple[tuple[Col, ...], tuple[Col, ...]]]:
+    """The ways a line's columns part in two, each part added up: one of them from the others; of four each two from the
+    other two; of more the first of them from the rest as the sheet lists them (the second half of a year against the
+    first), and every other one from those between (a plan and an actual for each month). Of more than WRITTEN_OUT_MOST the
+    one is the first or the last, as a target stands beside a year's weeks, and the parts are the two halves."""
+    long = len(columns) > WRITTEN_OUT_MOST
+    apart = lambda some: (tuple(column for column in columns if column not in some), tuple(some))     # noqa: E731
+    for one in (columns[0], columns[-1]) if long else columns:
+        yield apart((one,))
+    if len(columns) == 4:
+        yield from (apart((columns[0], other)) for other in columns[1:])
+        return
+    for at in (len(columns) // 2,) if long else range(2, len(columns) - 1):
+        yield apart(columns[:at])
+    if len(columns) > 4 and len(columns) % 2 == 0:
+        yield apart(columns[::2])
+
+
+def _beside_a_sum(columns: Sequence[Col]) -> Iterable[tuple[tuple[Col, ...], tuple[Col, ...]]]:
+    """The ways most of three columns of a line or more stand as one figure, added up, beside one or two others: any one of
+    them, of more than EACH_ALONE_MOST the first or the last, and of more than four two that stand before the rest, after
+    it or on either side."""
+    beside = [(one,) for one in (columns if len(columns) <= EACH_ALONE_MOST else (columns[0], columns[-1]))]
+    if len(columns) > WORKED_COLUMNS_MOST:
+        beside += [tuple(columns[:2]), (columns[0], columns[-1]), tuple(columns[-2:])]
+    for others in beside:
+        yield tuple(column for column in columns if column not in others), others
+
+
+def _averages_apart(index: TableIndex, columns: Sequence[Col], names: Mapping[Col, str]) -> Iterable[tuple[str, Measure]]:
+    """How an average of most of three columns of a line or more and another of its figures stand to each other: the one
+    less the other, that as a share of what is taken off, and how many times the other the one is. Any one column, of more
+    than EACH_ALONE_MOST the first or the last, against the average of the others ("by how many points does Tess's average
+    miss her goal", "by what percentage did Q4 beat the average of the quarters before it") and against that of them all
+    ("how far above its half-year average was January"); and the averages of two parts of them against each other
+    (_parted), a weekend day's and a weekday's: of two parts of as many columns their totals tell the share, and how many
+    times."""
+    averaged = lambda held: (f"({_average_words([names[column] for column in held])})", AverageAcross(tuple(held)))     # noqa: E731
+
+    def against(one, other, shared: bool = True) -> Iterable[tuple[str, Measure]]:
+        (words, first), (others, second) = one, other
+        less = index.difference(first, second)
+        yield f"{words} − {others}", less
+        if shared:
+            yield f"({words} − {others}) ÷ {others}", RowArithmetic(less, OVER, second)
+            yield f"{words} ÷ {others}", RowArithmetic(first, OVER, second)
+    for column in columns if len(columns) <= EACH_ALONE_MOST else (columns[0], columns[-1]):
+        alone, others = (names[column], column), averaged([other for other in columns if other != column])
+        yield from against(alone, others)
+        yield from against(others, alone)
+        yield from against(alone, averaged(columns))
+        yield from against(averaged(columns), alone, False)
+    for part, rest in _parted(columns):
+        if min(len(part), len(rest)) > 1:
+            for one, other in ((part, rest), (rest, part)):
+                yield from against(averaged(one), averaged(other), len(part) != len(rest))
+
+
+def _rated(index: TableIndex, columns: Sequence[Col], names: Mapping[Col, str]) -> Iterable[tuple[str, Measure]]:
+    """The shares of a line's figure by a rate it holds, the figure less them and with them: of one column, of two
+    multiplied, of several added up, and of two multiplied with a fourth added or taken off ("the order with its discount
+    and the shipping"). A rate is a column written in percent, or where none of those read (``names``) is any that can be one; beside three others only
+    one that says so by its figures, a fraction each. Over 100 of so many in a hundred, as it is of a fraction."""
+    written = [column for column in names if _in_percents(index, column)]
+    for rate in columns:
+        if rate not in written if written else rate.position not in index.rate_columns:
+            continue
+        scale, rest = index.share_scale(rate.position), [column for column in columns if column != rate]
+        if scale not in (1, 100) or len(rest) > 2 and not (written or scale == 1):
+            continue
+        percent, share = scale == 100, f"{names[rate]} ÷ 100" if scale == 100 else names[rate]
+        if percent:
+            of, words = _added(rest), names[rest[0]] if len(rest) == 1 else f"({_sum_words([names[column] for column in rest])})"
+            yield f"{words} × {share}", PercentOf(of, rate)
+            yield f"{words} − {words} × {share}", RowArithmetic(of, MINUS, PercentOf(of, rate))
+            yield f"{words} + {words} × {share}", RowArithmetic(of, PLUS, PercentOf(of, rate))
+        elif len(rest) == 1:
+            yield f"{names[rest[0]]} − {names[rest[0]]} × {share}", LineAmount(AMOUNT_LESS, rest[0], share=rate)
+            yield f"{names[rest[0]]} + {names[rest[0]]} × {share}", LineAmount(AMOUNT_PLUS, rest[0], share=rate)
+        for held in combinations(rest, 2) if len(rest) in (2, 3) else ():
+            one, price = held
+            gross, beside = f"({names[one]} × {names[price]})", [column for column in rest if column not in held]
+            part = f"({names[one]} × {names[price]} × {share})"
+            less, plus = (LineAmount(amount, price, one, rate, percent) for amount in (AMOUNT_LESS, AMOUNT_PLUS))
+            if not beside:
+                yield part[1:-1] if percent else " × ".join(names[column] for column in columns), LineAmount(AMOUNT_SHARE, price, one, rate, percent)
+                yield f"{gross} − {part}", less
+                yield f"{gross} + {part}", plus
+            for other in beside:
+                for sign, op in (("+", PLUS), ("−", MINUS)):
+                    yield f"{gross} − {part} {sign} {names[other]}", RowArithmetic(less, op, other)
+                    yield f"{gross} + {part} {sign} {names[other]}", RowArithmetic(plus, op, other)
+
+
+def _formulas(index: TableIndex, columns: Sequence[Col], names: Mapping[Col, str], partial: Collection[tuple[str, str]]) -> Iterable[tuple[str, Measure]]:
+    """What a line's figure can be over every one of these columns, two or more, each in letters as a person writes it,
+    with the measure it is: all of them added up, their average, one part of them less the rest (_parted), each as a share of them all,
+    the formulas of so many figures (_FORMULAS) and those of most of them added up beside one or two others
+    (_FORMULAS_OF_A_SUM), the shares by a rate (_rated), and how an average of most of them and another figure stand to
+    each other (_averages_apart). Two columns of which some line holds only one (``partial``,
+    the one it holds and the other, by their names) differ by two figures: of the lines that hold both, or with a blank
+    counted 0 as every sum of two cells counts it (language.RowArithmetic). And how far apart two are, whichever is the higher, of the lines that hold both: with the
+    differences alone offered, "the average winning margin in games decided by at least 2 goals" was none of them at 0.85,
+    and of 147 questions over ten made-up workbooks the 18 that ask for a gap either way ("within 5 of their quota") were
+    given none of them (11) or one of the two differences (7). Each is this one now, at 0.48 to 0.97, and of the 129 others
+    three moved, two from none to the difference they mean (2026-12-27)."""
+    said = lambda held: _sum_words([names[column] for column in held])     # noqa: E731
+    pair = len(columns) == 2
+    yield said(columns), RowArithmetic(*columns[:1], PLUS, *columns[1:]) if pair else Across(tuple(columns))
+    yield _average_words([names[column] for column in columns]), AverageAcross(tuple(columns))
+    versions = lambda words, blank, both, nothing: ((f"{words}, on the rows that hold both", both), (f"{words}, a blank {blank} counted as 0", nothing))     # noqa: E731
+    for one, other in permutations(columns) if pair else ():
+        words, less = f"{names[one]} − {names[other]}", RowArithmetic(one, MINUS, other)
+        yield from versions(words, "cell", index.difference(one, other), less) if (names[one], names[other]) in partial or (names[other], names[one]) in partial else ((words, less),)
+    for part, rest in () if pair else _parted(columns):
+        for one, other in ((part, rest), (rest, part)):
+            off = f"({said(other)})" if len(other) > 1 and len(columns) > WORKED_COLUMNS_MOST else " − ".join(names[column] for column in other)
+            yield f"{said(one)} − {off}", RowArithmetic(_added(one), MINUS, _added(other))
+    seen: set = set()
+
+    def over(formulas, letters: str, figures: Sequence[Measure], words: Sequence[str], fixed: int = 0) -> Iterable[tuple[str, Measure]]:
+        for text, steps in formulas:
+            whole = steps[1] if steps[0] == OVER and isinstance(steps[1], tuple) and _two_differences(steps[1]) else steps     # by what share one difference passes another
+            apart = _two_differences(whole)
+            paired = apart or steps[0] == MINUS and all(isinstance(side, tuple) and side[0] == OVER for side in steps[1:])
+            for order in permutations(range(fixed, len(figures))):
+                if paired and not _run_alike(order):
+                    continue
+                held = dict(zip(letters, (*range(fixed), *order)))
+                measure = _worked_over(steps, {letter: figures[at] for letter, at in held.items()}, index)
+                told = re.sub(r"[a-fst]", lambda letter: words[held[letter[0]]], text)     # noqa: B023
+                if measure is None or (own := told if apart else _alike(measure)) in seen:     # last year's profit off this year's, or how much more the price rose than the cost: one figure, asked for in either's words
+                    continue
+                seen.add(own)
+                less = measure.left if isinstance(measure, RowArithmetic) and measure.op == TIMES else None
+                if isinstance(less, RowArithmetic) and less.op == MINUS and len(columns) == 3:     # what each unit leaves times the units, which the amount call names too
+                    amount = LineAmount(AMOUNT_PROFIT, less.left, measure.right, cost=less.right)
+                    yield from versions(told, names[less.right], measure, amount) if (names[less.left], names[less.right]) in partial else ((told, amount),)
+                    continue
+                yield told, measure
+    yield from over(_FORMULAS.get(len(columns), ()), "abcdef", columns, [names[column] for column in columns])
+    if len(columns) <= WRITTEN_OUT_MOST:
+        yield from ((f"{names[one]} ÷ ({said(columns)})", RowArithmetic(one, OVER, Across(tuple(columns)))) for one in columns)
+    for part, others in _beside_a_sum(columns) if len(columns) > 2 else ():
+        yield from over(_FORMULAS_OF_A_SUM[len(others)], "sab", (_added(part), *others), [said(part), *(names[column] for column in others)], fixed=1)
+    for part, rest in _parted(columns):
+        if len(rest) > 1:
+            for one, other in ((part, rest), (rest, part)):
+                yield from over(_FORMULAS_OF_TWO_SUMS, "st", (_added(one), _added(other)), (said(one), said(other)), fixed=2)
+                yield f"({said(one)}) ÷ ({said(columns)})", RowArithmetic(_added(one), OVER, Across(tuple(columns)))
+    yield from _rated(index, columns, names)
+    if not pair:
+        yield from _averages_apart(index, columns, names)
+    if pair:
+        yield f"|{said(columns[:1])} − {said(columns[1:])}|, how far apart the two are, whichever is the higher", Size(index.difference(*columns))
+
+
+def _run_alike(order: Sequence[int]) -> bool:
+    """Whether two pairs of a line's columns stand alike in the sheet: side by side, or one pair's columns each before or
+    after the other's, and each pair's own in one order."""
+    a, b, c, d = order
+    return (a < b) == (c < d) and (a < c) == (b < d)
+
+
+@dataclass(frozen=True)
+class WorkedColumns:
+    """The number columns of one table the worked call reads as those a line's figure is worked out from, in the sheet's
+    order: each with its name, and how likely it is one."""
+    table: CatalogTable
+    names: dict[Col, str]
+    read: dict[Col, float]
+
+    @property
+    def likeliest(self) -> tuple[Col, ...]:
+        kept = sorted(self.read, key=lambda column: (-self.read[column], column.position))[:WORKED_COLUMNS_MOST]
+        return tuple(column for column in self.names if column in kept)
+
+    @property
+    def sure(self) -> tuple[Col, ...]:
+        return tuple(column for column in self.names if self.read[column] >= WORKED_SURE)
+
+    def without(self, column: Col) -> "WorkedColumns":
+        return replace(self, names={held: name for held, name in self.names.items() if held != column}, read={held: share for held, share in self.read.items() if held != column})
+
+    @property
+    def wholes(self) -> tuple[tuple[Col, ...], ...]:
+        """All of them, and those read surely alone where some are not, the likelier first."""
+        doubted = [share for share in self.read.values() if share < WORKED_SURE]
+        both = (tuple(self.names), self.sure)
+        return tuple(dict.fromkeys(held for held in (both if math.prod(doubted) >= math.prod(1 - share for share in doubted) else both[::-1]) if len(held) > 2))
+
+
+def _worked_from(question: str, catalog: Catalog, fields: Mapping[str, Mapping[str, float]], columns: Mapping[str, Sequence[tuple[str, int]]]) -> tuple[dict, list[WorkedColumns]]:
+    """What the worked call (``fields``, each of whose questions is of ``columns``) reads, two columns of a table or more: the
+    STATE of the questions over them, one for both (formula_record, stands_record), and each table's."""
+    held: dict[str, dict[int, float]] = {}
+    for name, of in columns.items():
+        read = (fields.get(name) or {}).get("y", 0.0)
+        for table, position in of if read >= WORKED_COLUMN else ():
+            held.setdefault(table, {})[position] = read
+    worked = [WorkedColumns(table := catalog.table(table_id), {Col(table_id, at): table.columns[at].name[:OPTION_CHARS] for at in sorted(read)}, {Col(table_id, at): share for at, share in read.items()})
+              for table_id, read in held.items() if len(read) > 1]
+    shown: dict[str, list[str]] = {}
+    for of in worked:
+        for column, name in of.names.items():
+            shown.setdefault(name, _shown_with(of.table, column.position))
+    return {"question": question, "columns": [{"column": name, "examples": cells} for name, cells in shown.items()]}, worked
+
+
+def _made_over(worked: Iterable[WorkedColumns], made: Callable[[TableIndex, WorkedColumns, tuple[Col, ...]], Iterable[tuple[str, object]]]) -> list[dict[str, list]]:
+    """What ``made`` makes of the columns the worked call reads of each table, two to four of the likeliest or all of more, by
+    the words of each, in parts of as many as a question may hold: first those over the likeliest columns, that is over each
+    column as likely as it is read and without each as likely as it is not. One read surely may still be no part of the figure ("how
+    much does Cy still owe" read the interest rate too), so of more than four such none that leaves out two is offered:
+    over a column a day, "who worked more than 40 hours this week" was given the sum of four days (2026-12-27)."""
+    held: dict[str, list] = {}
+    likely: dict[str, float] = {}
+    for of in worked:
+        index, few = index_of(of.table), of.likeliest
+        sets = [columns for many in range(2, len(few) + 1) for columns in combinations(few, many)]
+        for columns in (*sets, *(whole for whole in of.wholes if len(whole) > len(few))):
+            left = [column for column in of.names if column not in columns]
+            if index.one_money(tuple(column.position for column in columns)) or len(of.sure) > WORKED_COLUMNS_MOST and len(set(of.sure).difference(columns)) > 1:
+                continue
+            read = round(sum(_log(of.read[column]) for column in columns) + sum(_log(1 - of.read[column]) for column in left), SCORE_DIGITS)
+            for words, one in made(index, of, columns):
+                likely[words] = max(likely.get(words, -math.inf), read)
+                if one not in held.setdefault(words, []):
+                    held[words].append(one)
+    ranked = sorted(held, key=lambda words: -likely[words])
+    parts = [set(ranked[at:at + SAID_OPTIONS_MOST]) for at in range(0, len(ranked), SAID_OPTIONS_MOST)]
+    return [{words: ones for words, ones in held.items() if words in part} for part in parts]
+
+
+def _held_in_part(worked: Iterable[WorkedColumns]) -> set[tuple[str, str]]:
+    """The pairs of columns, by their names, that some line of a table holds both of and some line the first alone."""
+    return {(of.names[one], of.names[other]) for of in worked for index in (index_of(of.table),) for one, other in permutations(of.likeliest, 2)
+            if index.sides(one, other) is not None and index.measured(one) & ~index.measured(other)}
+
+
+def _formula_questions(question: str, catalog: Catalog, fields: Mapping[str, Mapping[str, float]], columns: Mapping[str, Sequence[tuple[str, int]]]) -> tuple[dict, list[tuple[dict, dict[str, list]]]]:
+    """What the figure is over the columns of each table it is worked out from (_formulas, _made_over): the STATE, and each
+    question it takes to offer them all, the likeliest formulas first, with {option: the measures it is}."""
+    state, worked = _worked_from(question, catalog, fields, columns)
+    partial = _held_in_part(worked)
+    asked = []
+    for offered in _made_over(worked, lambda index, of, held: _formulas(index, held, of.names, partial)):
+        options = {f"f{at:03d}": words for at, words in enumerate(offered)}
+        asked.append(({"instructions": WORKED_FORMULA_QUESTION, "criteria": {**options, NONE: "none of these"}}, dict(zip(options, offered.values()))))
+    return state, asked
 
 
 def formula_record(question: str, catalog: Catalog, fields: Mapping[str, Mapping[str, float]], columns: Mapping[str, Sequence[tuple[str, int]]]) -> tuple[dict, dict, dict[str, list]]:
     """The call after the worked call (``fields``, each of whose questions is of ``columns``): (STATE, questions, {option:
-    the measures it is}), what the figure is over the likeliest two to four of each table's columns it is worked out from,
-    and of more with most of them added together (_added_together).
-    Tables whose columns are the same are asked of once. Of more formulas than a question may hold, those are kept whose
-    columns are likeliest the ones read, those left out among them: one that is read surely may still be no part of it
-    ("how much does Cy still owe" read the interest rate too)."""
-    held: dict[str, list[tuple[float, int]]] = {}
-    likely: dict[Col, float] = {}
-    for name, of in columns.items():
-        read = (fields.get(name) or {}).get("y", 0.0)
-        for table, position in of if read >= WORKED_COLUMN else ():
-            held.setdefault(table, []).append((read, position))
-            likely[Col(table, position)] = min(max(read, 0.01), 0.99)
-    offered: dict[str, list] = {}
-    shown: dict[str, list[str]] = {}
-    for table_id, read in held.items():
-        table = catalog.table(table_id)
-        every = [Col(table_id, position) for _read, position in sorted(read, key=lambda one: (-one[0], one[1]))]
-        kept = sorted(every[:WORKED_COLUMNS_MOST], key=lambda column: column.position)
-        if len(kept) < 2:
+    the measures it is}), which of the likeliest formulas over those columns the figure is, as many as a question may hold.
+    Tables whose columns are the same are asked of once."""
+    state, asked = _formula_questions(question, catalog, fields, columns)
+    return (state, {"formula": asked[0][0]}, asked[0][1]) if asked else ({}, {}, {})
+
+
+def other_formulas_record(question: str, catalog: Catalog, fields: Mapping[str, Mapping[str, float]], columns: Mapping[str, Sequence[tuple[str, int]]]) -> tuple[dict, dict, dict[str, dict[str, list]]]:
+    """The call after the formula call (formula_record, of the same arguments) where none of those it offers is the figure, of
+    the formulas its question had no room for: (STATE, questions, {question: {option: the measures it is}}), nothing asked
+    where it held them all. Four columns read surely make 726, of which those of all four stand first: "what were the
+    average takings on trips with fewer than 12 people on board" read the adults, the children, the infants and the
+    takings, was never offered the first three together, and was given none at 0.88 (made-up trips, 2026-12-28)."""
+    state, asked = _formula_questions(question, catalog, fields, columns)
+    left = {f"formula_{at}": one for at, one in enumerate(asked) if at}
+    return (state, {name: said for name, (said, _formulas_of) in left.items()}, {name: formulas for name, (_said, formulas) in left.items()}) if left else ({}, {}, {})
+
+
+def _held_against(index: TableIndex, words: str, measure: Measure, column: Col) -> Iterable[tuple[str, RowArithmetic]]:
+    """A figure of a line held against a column of it, in its words: the one less the other, of the lines that hold both. One
+    figure over another is held against a column written in percent in so many hundredths, a margin of 0.4 above a target
+    of 35; where no sign says that such a column (TableIndex.share_scale) is in percent, as it stands too, a part of itself
+    aside, which is a share by what it is and held against no column that can hold none."""
+    scale, written = index.share_scale(column.position), _in_percents(index, column)
+    itself = part_of_itself(measure)
+    if itself and scale is None:
+        return
+    if not (one_over_another(measure) and scale == 100 and (written or itself)):
+        yield words, RowArithmetic(measure, MINUS, column, both=True)
+    if one_over_another(measure) and scale == 100:
+        yield words + ("" if written else " × 100"), RowArithmetic(measure, MINUS, column, (2, 0), both=True)
+
+
+def _two_alike(index: TableIndex, columns: Sequence[Col], names: Mapping[Col, str]) -> Iterable[tuple[str, Measure, str, Measure]]:
+    """Two figures of a line, neither a column as it stands, that every one of these columns is in: each in letters as a
+    person writes it, with the measure it is. Of four columns two put together alike (_TWO_ALIKE), of any number each part of
+    them added up (_parted), and averaged where that says another thing: the parts are not of as many columns, or a line
+    has a blank among them. One less another is of the lines that hold both, where some line holds one alone."""
+    said = lambda held: _sum_words([names[column] for column in held])     # noqa: E731
+    for (one, first), (other, second) in _TWO_ALIKE if len(columns) == 4 else ():
+        for order in permutations(range(4)):
+            if 0 not in order[:2] or not (_run_alike(order) if first[0] != TIMES else order[0] < order[1] and order[2] < order[3]):
+                continue
+            held = dict(zip("abcd", (columns[at] for at in order)))
+            told = [re.sub(r"[a-d]", lambda letter: names[held[letter[0]]], text) for text in (one, other)]     # noqa: B023
+            left, right = (index.difference(held[steps[1]], held[steps[2]]) if steps[0] == MINUS else _worked_over(steps, held, index) for steps in (first, second))
+            yield told[0], left, told[1], right
+    for part, rest in _parted(columns):
+        if len(rest) > 1:
+            yield said(part), _added(part), said(rest), _added(rest)
+            if len(part) > 1 and (len(part) != len(rest) or not index.all_filled(columns)):
+                yield (_average_words([names[column] for column in part]), AverageAcross(part), _average_words([names[column] for column in rest]), AverageAcross(rest))
+
+
+def stands_record(question: str, catalog: Catalog, fields: Mapping[str, Mapping[str, float]], columns: Mapping[str, Sequence[tuple[str, int]]]) -> tuple[dict, dict, dict[tuple[tuple[str, str], ...], list[CompareFigure]]]:
+    """Asked with formula_record, over the same STATE, where the lines call holds two figures of a line against each other of
+    which one is worked out (two_figures_stand): (STATE, questions, {the questions and the options that say it: the
+    conditions it is}), how the two stand. "Which shops made a profit above their target" keeps the shops by one thing, the
+    revenue less the costs above the target; read a column, an operator and a comparison at a time, it was each two of the three
+    against each other (3 of 17 such questions over nine made-up sheets right, 2026-12-27). Where one of the two is a
+    column as it stands (_stands_alone), the other is asked for like any figure the other columns make, and how it stands to
+    that column beside it; where neither is, the two as one statement."""
+    state, worked = _worked_from(question, catalog, fields, columns)
+    alone = _stands_alone(fields, columns)
+    held = {of.table.id: column for of in worked for column in of.names if column in alone}
+    if held:
+        name, partial = next(of.names[held[of.table.id]] for of in worked if of.table.id in held), _held_in_part(worked)
+
+        def beside(index: TableIndex, of: WorkedColumns, some: tuple[Col, ...]) -> Iterable[tuple[str, RowArithmetic]]:
+            column = held[of.table.id]
+            for words, measure in _formulas(index, some, of.names, partial):
+                yield from _held_against(index, words, measure, column)
+            if some in (tuple(of.names), of.sure):     # and the average of all that are read, itself among them: "sold more in Q4 than their own quarterly average"
+                together = {**of.names, column: name}
+                every = tuple(sorted((*some, column), key=lambda one: one.position))
+                yield from _held_against(index, _average_words([together[one] for one in every]), AverageAcross(every), column)
+
+        offered = next(iter(_made_over((of.without(held[of.table.id]) for of in worked if of.table.id in held), beside)), {})
+        figures, ways = ({f"{key}{at:03d}": one for at, one in enumerate(ones)} for key, ones in (("h", offered), ("w", TWO_STAND_WORDS)))
+        return (state, {"held": {"instructions": HELD_QUESTION.format(header=name), "criteria": {**figures, NONE: "none of these"}},
+                        "stands": {"instructions": HELD_STANDS_QUESTION.format(header=name), "criteria": {**{key: f'it {TWO_STAND_WORDS[op]} "{name}"' for key, op in ways.items()}, NONE: "the question does not say"}}},
+                {(("held", figure), ("stands", way)): [CompareFigure(difference, op, 0.0) for difference in offered[words]]
+                 for figure, words in figures.items() for way, op in ways.items()}) if offered else ({}, {}, {})
+    two: dict[str, list[CompareFigure]] = {}
+    for of in worked:
+        index = index_of(of.table)
+        for some in of.wholes if not index.one_money(tuple(column.position for column in of.names)) else ():
+            for left_words, left, right_words, right in _two_alike(index, some, of.names):
+                for op, words in TWO_STAND_WORDS.items():
+                    condition = CompareFigure(RowArithmetic(left, MINUS, right, both=True), op, 0.0)
+                    if condition not in two.setdefault(f"{left_words} {words} {right_words}", []):
+                        two[f"{left_words} {words} {right_words}"].append(condition)
+    options = {f"h{at:03d}": words for at, words in enumerate(itertools.islice(two, SAID_OPTIONS_MOST))}
+    return (state, {"stands": {"instructions": TWO_STAND_QUESTION, "criteria": {**options, NONE: "none of these"}}}, {(("stands", option),): two[words] for option, words in options.items()}) if two else ({}, {}, {})
+
+
+def _one_condition(condition: CompareFigure) -> tuple:
+    """What two wordings of how two figures of a line stand share where they are one condition: "a − b is above c" is "b + c
+    is below a"."""
+    terms, powers = _terms(condition.measure), condition.measure.powers
+    turned = terms[min(terms, key=lambda term: [column.position for column in measure_columns(term)])] < 0
+    return frozenset((_alike(term), -count if turned else count) for term, count in terms.items()), TURNED.get(condition.op, condition.op) if turned else condition.op, powers
+
+
+def stands_scores(scores: Mapping[str, float], offered: Mapping[tuple[tuple[str, str], ...], Sequence[CompareFigure]], fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
+    """The reading with how two figures of a line stand, each way the formula call (``fields``, its answers) holds likelier
+    than none on the coordinate that names it whole (names.SLOT_CELLS), at the shares of all the wordings that are that one
+    condition and in the likeliest's; and what the reading said against its columns taken back, as worked_scores takes it
+    back of a figure's. Which figure it is and how it stands, where they are asked apart, hold together as likely as both
+    do. A difference in it is of the lines the formula call reads that difference of, where it reads one (versions_read)."""
+    out = dict(scores)
+    none = 1 - math.prod(1 - fields[question].get(NONE, 0.0) for question in dict.fromkeys(question for way in offered for question, _option in way))
+    ways: dict[tuple, dict[CompareFigure, float]] = {}
+    for way, conditions in offered.items():
+        share = math.prod(fields[question].get(option, 0.0) for question, option in way)
+        for condition in conditions if share > P_FLOOR else ():
+            shares = ways.setdefault((condition.column.table, *_one_condition(condition)), {})
+            shares[condition] = shares.get(condition, 0.0) + share
+    versions = versions_read(scores)
+    for shares in ways.values():
+        term = _over_none({"stands": sum(shares.values()), NONE: none}, "stands")
+        if term <= 0:
             continue
-        names = {column: table.columns[column.position].name[:OPTION_CHARS] for column in every}
-        for column in sorted(every, key=lambda column: column.position):
-            shown.setdefault(names[column], _shown_with(table, column.position))
-        more = _added_together(sorted(every, key=lambda column: column.position), names) if len(every) > len(kept) else ()
-        for words, measure in itertools.chain(_formulas(kept, [names[column] for column in kept], index_of(table)), more):
-            offered.setdefault(words, []).append(measure)
-    if not offered:
-        return {}, {}, {}
-    if len(offered) > SAID_OPTIONS_MOST:
-        def of_its_columns(measure) -> float:     # how likely its columns, and no others of its table, are the ones the figure is worked out from
-            of = set(measure_columns(measure))
-            return sum(math.log(read if column in of else 1.0 - read) for column, read in likely.items() if column.table == measure_columns(measure)[0].table)
-        ranked = {words: max(map(of_its_columns, measures)) for words, measures in offered.items()}
-        kept_words = set(sorted(offered, key=lambda words: -ranked[words])[:SAID_OPTIONS_MOST])
-        offered = {words: measures for words, measures in offered.items() if words in kept_words}
-    options = {f"f{at:03d}": words for at, words in enumerate(offered)}
-    question_of = {"instructions": WORKED_FORMULA_QUESTION, "criteria": {**options, NONE: "none of these"}}
-    return {"question": question, "columns": [{"column": name, "examples": cells} for name, cells in shown.items()]}, {"formula": question_of}, dict(zip(options, offered.values()))
+        said = in_versions_read(max(shares, key=shares.get), versions)
+        _raise(out, coordinate(SLOT_CELLS, said.stands), term)
+        if holds_an_average(said.measure):
+            _at_least_nothing(out, coordinate(SLOT_AGGREGATE, AVG))
+        for column in dict.fromkeys(measure_columns(said.measure)):
+            _at_least_nothing(out, coordinate(SLOT_MEASURE, column.name))
+            _at_least_nothing(out, coordinate(SLOT_FILTER, column.name))
+    return out
 
 
 def worked_scores(scores: Mapping[str, float], offered: Mapping[str, Sequence], probabilities: Mapping[str, float]) -> dict[str, float]:
@@ -4826,23 +5486,35 @@ def worked_scores(scores: Mapping[str, float], offered: Mapping[str, Sequence], 
     against its columns and its operator taken back: it asked for a column that is what the question asks, and none is."""
     out = dict(scores)
     compares = any(name.startswith(f"{SLOT_COMPARISON}:") and score > 0 for name, score in scores.items())
+    ways: dict[tuple, dict[RowArithmetic | PercentOf | Across | AverageAcross | LineAmount | Size, float]] = {}
     for option, measures in offered.items():
-        term = _over_none(probabilities, option)
-        for measure in measures if term > 0 else ():
-            _raise(out, amount_name(measure) if isinstance(measure, LineAmount) else worked_name(measure), term)
-            for column in dict.fromkeys(measure_columns(measure)):
-                _at_least_nothing(out, coordinate(SLOT_MEASURE, column.name))
-                if compares:
-                    _at_least_nothing(out, coordinate(SLOT_FILTER, column.name))
+        for measure in measures:
+            held = ways.setdefault((measure_columns(measure)[0].table, _alike(measure)), {})
+            held[measure] = held.get(measure, 0.0) + probabilities.get(option, 0.0)
+    for held in ways.values():     # the ways one figure is asked for, a difference's two versions among them: their shares together, on the likeliest's name
+        measure = max(held, key=held.get)
+        term = _over_none({"figure": sum(held.values()), NONE: probabilities.get(NONE, 0.0)}, "figure")
+        if term <= 0:
+            continue
+        _raise(out, amount_name(measure) if isinstance(measure, LineAmount) else worked_name(measure), term)
+        for column in dict.fromkeys(measure_columns(measure)):
+            _at_least_nothing(out, coordinate(SLOT_MEASURE, column.name))
+            if compares:
+                _at_least_nothing(out, coordinate(SLOT_FILTER, column.name))
+        if holds_an_average(measure):     # the reading's no to an average was of a figure of the lines
+            _at_least_nothing(out, coordinate(SLOT_AGGREGATE, AVG))
+        if isinstance(measure, Size):     # how far apart two are: neither is the first
+            _raise(out, coordinate(SLOT_ROW_OP, MINUS), term)
+        elif isinstance(measure, (Across, AverageAcross)):
             if isinstance(measure, Across):
                 _raise(out, coordinate(SLOT_ROW_OP, ACROSS_OP), term)
-                _raise(out, coordinate(SLOT_PEERS, measure.columns[0].table, peers_name(tuple(column.position for column in measure.columns))), term)
-            elif isinstance(measure, (RowArithmetic, PercentOf)) and not worked_in_steps(measure):
-                rated = isinstance(measure, PercentOf) or isinstance(measure.right, PercentOf)
-                for op in ((PERCENT_OP,) if rated else ()) + ((measure.op,) if isinstance(measure, RowArithmetic) else ()):
-                    _raise(out, coordinate(SLOT_ROW_OP, op), term)
-                if isinstance(measure, RowArithmetic) and measure.op in (MINUS, OVER):
-                    _raise(out, coordinate(SLOT_CALC_LEFT, coordinate(SLOT_MEASURE, measure.left.name)), term)
+            _raise(out, coordinate(SLOT_PEERS, measure.columns[0].table, peers_name(tuple(column.position for column in measure.columns))), term)
+        elif isinstance(measure, (RowArithmetic, PercentOf)) and not worked_in_steps(measure):
+            rated = isinstance(measure, PercentOf) or isinstance(measure.right, PercentOf)
+            for op in ((PERCENT_OP,) if rated else ()) + ((measure.op,) if isinstance(measure, RowArithmetic) else ()):
+                _raise(out, coordinate(SLOT_ROW_OP, op), term)
+            if isinstance(measure, RowArithmetic) and measure.op in (MINUS, OVER):
+                _raise(out, coordinate(SLOT_CALC_LEFT, coordinate(SLOT_MEASURE, measure.left.name)), term)
     return out
 
 
@@ -4850,96 +5522,6 @@ def _at_least_nothing(scores: dict[str, float], name: str) -> None:
     """What the reading holds against a coordinate, taken back."""
     if scores.get(name, 0.0) < 0:
         scores[name] = 0.0
-
-
-def meant_columns(catalog: Catalog, record: ReadingRecord, fields: Mapping[str, Mapping[str, float]]) -> list[tuple[str, list[tuple[CatalogTable, int]], dict[str, str]]]:
-    """The columns of texts the reading holds the question restricts though it names none of their values, or holds it to
-    compare them in some order ("a B or better"): each header with the columns under it and their values as the sheet
-    writes and lists them, by their folds. The likeliest first, at most MEANT_VALUES_MOST values together."""
-    named: dict[str, float] = {}
-    for name, held in _slot_read(record, fields, "value").items():
-        named[name.split(":", 1)[1].partition("=")[0]] = named.get(name.split(":", 1)[1].partition("=")[0], 0.0) + held
-    compared = _slot_read(record, fields, "comparison")
-    in_order = sum(compared.get(coordinate(SLOT_COMPARISON, op), 0.0) for op in (GT, GE, LT, LE)) > (fields.get("comparison") or {}).get(NONE, 1.0)
-    by_header: dict[str, list] = {}
-    for name, held in _slot_read(record, fields, "filter").items():
-        table_id, _, position = name.split(":", 1)[1].rpartition(".")
-        table, at = catalog.table(table_id), int(position)
-        if held <= 0 or not 0 <= at < len(table.columns) or not table.columns[at].name:
-            continue
-        held_so = by_header.setdefault(fold(table.columns[at].name), [table.columns[at].name, 0.0, 0.0, []])
-        held_so[1] += held
-        held_so[2] += named.get(f"{table_id}.{position}", 0.0)
-        held_so[3].append((table, at))
-    out, asked = [], 0
-    for header, restricted, value, columns in sorted(by_header.values(), key=lambda each: -each[1]):
-        if restricted < MEANT_ASKED or value >= max(MEANT_NAMED, restricted / 2) and not in_order:
-            continue
-        columns = [(table, at) for table, at in columns if table.columns[at].kind != V_NUMBER and at not in index_of(table).date_columns and at not in table.list_columns and not table.in_hours(at)]
-        values: dict[str, str] = {}
-        for table, at in columns:
-            for i, folded in enumerate(table.folds[at]):
-                if folded is not None and folded not in values and table.data_mask >> i & 1:
-                    values[folded] = table.texts[at][i]
-                    if len(values) > MEANT_VALUES_MOST:
-                        break
-        if len(values) >= 2 and asked + len(values) <= MEANT_VALUES_MOST:
-            out.append((header, columns, values))
-            asked += len(values)
-    return out
-
-
-def meant_record(question: str, catalog: Catalog, record: ReadingRecord, fields: Mapping[str, Mapping[str, float]]) -> tuple[dict, dict, dict[str, tuple[str, str, tuple[str, ...]]]]:
-    """The call beside the value-set call, over each column the question restricts by none of its values (meant_columns):
-    (STATE, questions, {question: the column's header, the value folded, the columns that hold it}), whether the question
-    keeps each value by what it is. Where the reading holds that the question sets two things against each other, of two
-    kinds the second too ("do we get more visitors on weekends than on weekdays")."""
-    columns = meant_columns(catalog, record, fields)
-    if not columns:
-        return {}, {}, {}
-    form = _slot_read(record, fields, "form")
-    sides = form.get(coordinate(SLOT_FORM, CALC), 0.0) + form.get(coordinate(SLOT_FORM, CHECK), 0.0) >= 0.5
-    shown = [{**_titled(held[0][0]), "column": header, "its values": list(values.values()), "asked of each value": (MEANT_SIDES_RULE if sides else MEANT_RULE).format(header=header)} for header, held, values in columns]
-    questions, asked = {}, {}
-    for header, held, values in columns:
-        for folded, text in values.items():
-            key = f"v{len(asked):03d}"
-            questions[key] = {"instructions": f'{header} "{text[:OPTION_CHARS]}"?' if len(columns) > 1 else f'"{text[:OPTION_CHARS]}"?', "criteria": dict(MEANT_SIDES_OPTIONS if sides else MEANT_OPTIONS)}
-            asked[key] = (header, folded, tuple(Col(table.id, at).name for table, at in held))
-    return {"question": question, "columns": shown} if len(shown) > 1 else {"question": question, **shown[0]}, questions, asked
-
-
-def meant_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]], asked: Mapping[str, tuple[str, str, tuple[str, ...]]], catalog: Catalog) -> dict[str, float]:
-    """The reading with the values the meant call holds the question to keep, of each column asked of, as one condition
-    (names.meant_name) on every table that holds two of them or more, at W * the log odds of the least sure of the
-    column's values, in or out; one value alone joins as the value it is. Of two kinds set against each other each is a
-    condition, the first named on a calculation's left. Where one value is nearly even, the values without it too, or
-    with it. None where the question keeps every value, or none."""
-    out = dict(scores)
-    by_column: dict[tuple[str, ...], dict[str, Mapping[str, float]]] = {}
-    for key, (_header, folded, columns) in asked.items():
-        by_column.setdefault(columns, {})[folded] = fields.get(key) or {}
-    for columns, values in by_column.items():
-        for side in ("y", "z"):
-            odds = {folded: _log(held.get(side, 0.0)) - _log(max((p for option, p in held.items() if option != side), default=0.0)) for folded, held in values.items()}
-            kept = frozenset(folded for folded, odd in odds.items() if odd > 0)
-            if not kept or len(kept) == len(values):
-                continue
-            unsure = min(odds, key=lambda folded: (abs(odds[folded]), folded))
-            term = round(W * max(abs(odds[unsure]), MEANT_UNSURE), SCORE_DIGITS)
-            for held_so in dict.fromkeys((kept, kept ^ {unsure} if abs(odds[unsure]) < MEANT_UNSURE else kept)):
-                for name in columns if held_so else ():
-                    table_id, _, position = name.rpartition(".")
-                    here = index_of(catalog.table(table_id)).value_lines[int(position)]
-                    inside, left_out = (tuple(sorted(value for value in values if value in here and (value in held_so) == keeps)) for keeps in (True, False))
-                    if not inside:
-                        continue
-                    apart = len(inside) > MEANT_LISTED_MOST and 0 < len(left_out) < len(inside)
-                    states = coordinate(SLOT_VALUE, name, inside[0]) if len(inside) == 1 else meant_name(name, left_out if apart else inside, apart)
-                    _raise(out, states, term)
-                    if side == "y":
-                        _raise(out, coordinate(SLOT_CALC_LEFT, states), term / 2)
-    return out
 
 
 def together_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]], named: Mapping[str, Sequence[tuple[str, int]]]) -> dict[str, float]:
@@ -5197,8 +5779,15 @@ def kinds_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, 
     And taken_by:<end>, the rows another column's highest or lowest values pick.
     A question about the sheet itself joins as sheet:<columns or blanks>. And listed:<one or several>, the lines told
     apart by how many items a cell lists, which the lists call reads beside the kinds call (lists_record); and
-    sorted:<which end first>, the whole of a list in order, which the sorted call reads (sorted_record)."""
+    sorted:<which end first>, the whole of a list in order, which the sorted call reads (sorted_record).
+    And beside them that a ranking of several lines or groups answers with a list, whatever its cells hold: several_kept:list,
+    how much likelier the reading holds a list than any one thing. A ranking's answer is typed by its cells, so the five
+    newest logs, a column of names, stood ten points under every listing of the same cells (answer type list 0.98)."""
     out = dict(scores)
+    if any(field in fields for field, _slot, _read in KINDS):
+        listed, one = scores.get(coordinate(SLOT_ANSWER_TYPE, A_LIST), 0.0), max(scores.get(coordinate(SLOT_ANSWER_TYPE, kind), 0.0) for kind in (A_NAME, A_NUMBER, A_DATE))
+        if listed > one:
+            out[coordinate(SLOT_SEVERAL_KEPT, A_LIST)] = round(listed - one, SCORE_DIGITS)
     for field, slot, read in KINDS:
         probabilities = fields.get(field) or {}
         if not probabilities:
@@ -5282,13 +5871,6 @@ HELD_DAYS_QUESTION = ("Rows of this workbook hold two dates, each with a time of
                       "count? days = only the day counts, whatever the hour (on a later day than, the next day, the same day, a day early). moments = the hour counts too "
                       "(before, after, earlier or later than). none if it holds no two dates of a row against each other.")
 HELD_DAYS_OPTIONS = {"days": "by the day alone", "moments": "by the day and the hour"}
-# Whether an answer that lists days is to tell their times: "list the jobs with their start times" gave each job its day and
-# no time, and "when did Ann log in" one day for two logins (made-up sheets, 2026-12-26).
-STAMPS = "stamps"
-STAMPS_QUESTION = ("The dates in this workbook are written with a time of day beside them. Is the question answered with dates or times of rows, the first or the last of them included, and with which? time = it asks "
-                   "when something was, what time it was, or for the times or the timestamps, so that the hour belongs in the answer. day = it asks for the day or the date alone "
-                   "(on which days, on what date). none if its answer holds no date and no time of a row: a count, a name, an amount, how long something took.")
-STAMPS_OPTIONS = {STAMP_TIME: "the date with its time, or the time", "day": "the day alone"}
 # A thing with several dated rows is taken by the first or by the last of them: "which customers placed their first order in
 # 2025" listed every customer with an order in 2025, "who is our newest customer" the one of the latest order, "who hasn't
 # ordered for the longest time" the one of the earliest (a made-up order book, 2026-12-26)
@@ -5487,15 +6069,17 @@ def _stretch_questions(scores: Mapping[str, float], own: Sequence[str] = ()) -> 
     return questions, {YEAR_PART: parts, STRETCH_FIRST: months, STRETCH_LAST: months}
 
 
-def clock_record(question: str, catalog: Catalog, scores: Mapping[str, float]) -> tuple[dict, dict, dict[str, "str | dict[str, str]"]]:
+def clock_record(question: str, catalog: Catalog, scores: Mapping[str, float], digits: str | None = None) -> tuple[dict, dict, dict[str, "str | dict[str, str]"]]:
     """The clock call: (STATE, questions, {field: the stated number it is of, or what each of its options names}), all empty
     of a workbook that holds no day and no time. Of one that writes days, the stretches of a year, unless the question
     writes a day itself, and whether it asks how long lies between two rows' dates; of one whose lines hold two dates,
-    how long those lie apart, and whether the hour counts where both write one; of one whose cells write a time, the part of the day, and whether days it is answered with are to tell theirs; the unit its answer is asked in;
+    how long those lie apart, and whether the hour counts where both write one; of one whose cells write a time, the part of the day; the unit its answer is asked in;
     and, where a line holds two dates or a column times (CatalogTable.durations), which the state shows, what each
     number it states says (the first CLOCK_NUMBERS the late reading holds), one it writes as a word too, and a length of
     time it states in two parts; and of one with columns of figures side by side, which stretch of them it names. A call of
-    its own beside the reading call, as the tie call is."""
+    its own beside the reading call, as the tie call is. digits: the question with
+    its numbers in plain digits (Reading.plain); as asked where None."""
+    digits = digits or question
     held = [(table, position) for table in catalog.tables for position in sorted(table.durations)]
     dated, lengths = _has_written_days(catalog), _holds_lengths(catalog)
     own = _own_years(catalog) if dated and not _stated_periods(scores, P_DAY) else []
@@ -5510,27 +6094,25 @@ def clock_record(question: str, catalog: Catalog, scores: Mapping[str, float]) -
         questions[ROW_LENGTH] = {"instructions": ROW_LENGTH_QUESTION, "criteria": {**ROW_LENGTH_OPTIONS, NONE: "no length of time from one date of a row to another"}}
     if any(sum(table.is_date_column(position) for position in table.time_columns) > 1 for table in catalog.tables):
         questions[HELD_DAYS] = {"instructions": HELD_DAYS_QUESTION, "criteria": {**HELD_DAYS_OPTIONS, NONE: "no two dates held against each other"}}
-    if any(table.stamp_columns for table in catalog.tables):
-        questions[STAMPS] = {"instructions": STAMPS_QUESTION, "criteria": {**STAMPS_OPTIONS, NONE: "no date and no time of a row"}}
     if held or _has_times(catalog):
         questions[DAY_PART] = {"instructions": DAY_PART_QUESTION, "criteria": {**DAY_PART_OPTIONS, NONE: "no part of the day"}}
     if held or dated:
         questions["time_unit"] = {"instructions": TIME_UNIT_QUESTION, "criteria": {**(TIME_UNIT_OPTIONS if held else {}), **(DAY_UNIT_OPTIONS if dated else {}), NONE: "no unit named for its answer"}}
     if held or lengths:
         of_day = any(table.columns[position].times == OF_DAY for table, position in held)
-        times = times_written(question) if held else {}
+        times = times_written(digits) if held else {}
         stated = {number: (text, hours) for number, (text, hours, marked) in times.items() if not marked and of_day}
-        stated.update({number: (number_text(number), number) for number in digits_stated(question) if number not in times})
+        stated.update({number: (number_text(number), number) for number in digits_stated(digits) if number not in times})
         for at, number in enumerate([number for number in stated if scores.get(coordinate(SLOT_NUMBER, number_text(number)), 0.0) > 0][:CLOCK_NUMBERS]):
             text, hours = stated[number]
             questions[f"timed_{at}"] = {"instructions": (TIMED_QUESTION if held else APART_NUMBER_QUESTION).format(number=text),
                                         "criteria": {**(_timed_options(text, hours, of_day) if held else {}), **(_apart_options(text) if lengths else {}), TIMED_NONE: TIMED_NOTHING}}
             named[f"timed_{at}"] = number_text(number)
         for asked, names in (_word_questions(bool(held), of_day, lengths),
-                             _length_questions(question, (*(("hours", "minutes") if held else ()), *(("years", "months", "weeks", "days") if lengths else ())))):
+                             _length_questions(digits, (*(("hours", "minutes") if held else ()), *(("years", "months", "weeks", "days") if lengths else ())))):
             questions.update(asked)
             named.update(names)
-    state = {"question": question} if questions else {}
+    state = {"question": question, **sheets_told(catalog)} if questions else {}
     if own:
         state["sheets"] = [{**_titled(table), "days": f"{table.columns[position].name[:OPTION_CHARS]}: {min(day for day in table.days[position] if day)} to {max(day for day in table.days[position] if day)}"}
                            for _year, table, position in own]
@@ -5640,9 +6222,6 @@ def clock_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, 
     out = added_scores(out, {end: coordinate(SLOT_OWN_DAY, end) for end in OWN_DAYS}, fields.get(OWN_DAY))
     if (fields.get(HELD_DAYS) or {}).get("days", 0.0) > 0.5:
         out[coordinate(SLOT_PAIR, PAIR_BY_DAY)] = W
-    stamps = fields.get(STAMPS) or {}
-    if stamps.get(STAMP_TIME, 0.0) > stamps.get("day", 0.0):     # none says the answer holds no moment at all: of one that does, whether its hour belongs is which of the two is likelier
-        out[coordinate(SLOT_STAMP, STAMP_TIME)] = W
     parts = fields.get(DAY_PART) or {}
     for part in sorted(DAY_PART_OF, key=lambda part: (-parts.get(part, 0.0), part)):     # an hour two parts share, by the likelier
         for slot, hour in zip((SLOT_HOUR_FROM, SLOT_HOUR_BEFORE), DAY_PART_OF[part]):
@@ -5682,6 +6261,59 @@ def absence_record(question: str, catalog: Catalog) -> tuple[dict, dict, dict[st
     if not tables:
         return {}, {}, {}
     return {"question": question}, {"absence": {"instructions": ABSENCE_QUESTION, "criteria": {**criteria, NONE: "no such absence"}}}, tables
+
+
+# --------------------------------------------------------------------------------------------- the size an answer is asked in
+# "What is the total deal value in millions", "average exports per state in 2022, in crore", "全部城市的销售总额是多少亿元" and
+# "how many million people lived in Delhi" were answered with the figure as the sheet writes it: the order call's question
+# reads billions and trillions alone, since nothing in a figure says whether it already stands in thousands (2 of 20 such
+# made-up questions right, 2026-12-28). What unit a sheet writes its figures in is read at its loading since 2026-12-25.
+ASKED_SIZE_QUESTION = ("In which size does the question want the numbers of its answer written, so many thousands, millions and so on "
+                       "(total sales in millions; how many million people live there; in any language)? none if it names no size for its "
+                       "answer, if the size belongs to a number it states (which shops sold more than 2 million), or if it only says how "
+                       "far to round (to the nearest thousand).")
+ASKED_SIZE_OPTIONS = {f"g{power:02d}": words for power, words in STATED_SIZES.items()}
+
+
+def asked_size_record(question: str) -> tuple[dict, dict]:
+    """The asked-size call, over the question alone: the size it wants the numbers of its answer in: (STATE, questions). A
+    call of its own: asked inside the units call it moved 17 of the 2,882 other answers of 274 recorded calls ("across all
+    six subjects" was then read as a number to hold against, 2026-12-28)."""
+    return {"question": question}, {"asked_size": {"instructions": ASKED_SIZE_QUESTION, "criteria": {**ASKED_SIZE_OPTIONS, NONE: "no size is named for the answer"}}}
+
+
+def asked_size_scores(scores: Mapping[str, float], probabilities: Mapping[str, float] | None) -> dict[str, float]:
+    """unit:<power of ten> for each size the asked-size call holds likelier than none (_units_read), in place of the unit
+    the order call reads, which offers billions and trillions alone; the scores as they are where the call gave no answer."""
+    if not probabilities:
+        return dict(scores)
+    return {**{name: score for name, score in scores.items() if slot_of(name) != SLOT_UNIT},
+            **{coordinate(SLOT_UNIT, MAGNITUDES[option]): score for option, score in _units_read(probabilities).items()}}
+
+
+# ----------------------------------------------------------------------------------- the part of its day an answer is asked as
+# "What year was Paper Boats released?" was answered 2008-04-08, with no warning, and so were a month, a quarter and a day of
+# the week (made-up albums and staff, 2026-12-28): an answer's type says it is a date, and nothing said which part of one.
+ASKED_PART_QUESTION = ("If the answer is a date, which part of that date alone does the question ask for? none if it asks for the date "
+                       "itself, whole (when was it sold, on which day), if its answer is no date, or if the part of a date it names is no "
+                       "answer but says which lines it is about or how they are grouped (how many were sold in March, sales for each month).")
+ASKED_PART_OPTIONS = {"y": "its year alone (what year was she hired; in any language)", "m": "its month together with its year (in which month and year)",
+                      "n": "its month alone (which month was it)", "q": "its quarter", "w": "its week", "d": "its day of the week (which weekday was it)"}
+ASKED_PARTS = {"y": GRAIN_YEAR, "m": GRAIN_MONTH, "n": GRAIN_CALENDAR_MONTH, "q": GRAIN_QUARTER, "w": GRAIN_WEEK, "d": GRAIN_WEEKDAY}
+
+
+def asked_part_record(question: str, catalog: Catalog) -> tuple[dict, dict]:
+    """The asked-part call, over the question alone: the part of its day an answer that is a day is asked as: (STATE,
+    questions), both empty where no table holds a column whose days say one (CatalogTable.says_part). A call of its own, as
+    the asked-size call is."""
+    if not any(table.says_part(position, part) for table in catalog.tables for position in range(len(table.columns)) for part in ASKED_PARTS.values()):
+        return {}, {}
+    return {"question": question}, {"asked_part": {"instructions": ASKED_PART_QUESTION, "criteria": {**ASKED_PART_OPTIONS, NONE: "the whole date, or no part of a date"}}}
+
+
+def asked_part_scores(scores: Mapping[str, float], probabilities: Mapping[str, float] | None) -> dict[str, float]:
+    """day_part:<part> for each part of a day the asked-part call holds likelier than none (_units_read)."""
+    return {**scores, **{coordinate(SLOT_DAY_PART, ASKED_PARTS[option]): score for option, score in _units_read(probabilities).items()}}
 
 
 WHOLE_QUESTION = ('A sheet\'s column "{header}" holds "{total}" on the lines that are of all of them together, beside lines for each: '
@@ -6142,11 +6774,11 @@ TOGETHER_QUESTION = (
 TOGETHER_OPTIONS = {"fa": "apart", "fb": "part", "fc": "both"}
 TOGETHER_KEPT_QUESTION = (
     "Each cell of the column {header} writes two figures with a dash between them, as the state shows. Does the question keep, count or look for rows by what the two say together? "
-    "equal = the rows whose two figures are the same (a draw; the scores level); one = the rows whose two figures are exactly one apart (by a single goal; by one vote); number = the rows whose two "
+    "equal = the rows whose two figures are the same (a draw; the scores level); unequal = the rows whose two figures are not the same, whichever is the higher (no draw; somebody won); one = the rows whose two figures are exactly one apart (by a single goal; by one vote); number = the rows whose two "
     "figures are another number apart that the question states, or more or less than it (by three or fewer; by more than 20); sum = the rows whose two figures added up come to a number the question states, or to more or less "
     "than it (at least 60 points between the two teams; over 100 games played); share = the rows where one of the two is above or below a share of both that the question states (won more than 60 percent of its games). "
     "none if it keeps rows by which of the two is the higher, by one of them alone or by anything else.")
-TOGETHER_KEPT_OPTIONS = {"ka": "equal", "kb": "one", "kc": "number", "kd": "sum", "ke": "share"}
+TOGETHER_KEPT_OPTIONS = {"ka": "equal", "kb": "one", "kc": "number", "kd": "sum", "ke": "share", "kf": "unequal"}
 JOINED_MOST = 4            # the columns one call asks about, in table and column order
 JOINED = "joined:"
 
@@ -6187,8 +6819,8 @@ def figures_fields(fields: Mapping[str, Mapping[str, float]], mapping: Mapping[s
 
 def figures_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
     """What the question makes of the figures one cell joins, where the API holds it likelier than none, at W * (log p -
-    log p(none)). Lines kept by what the two say, each figure a condition's column: level, as two columns that hold the
-    same (pair_scores); one apart, figures:one; another number apart, their sum or one's share of them, held against a
+    log p(none)). Lines kept by what the two say, each figure a condition's column: level or not, as one figure equal to
+    the other or another than it (pair:same, pair:differ); one apart, figures:one; another number apart, their sum or one's share of them, held against a
     number the question states (kept_scores). Otherwise a figure of the two is asked for, each a measure: how far apart
     they are (pair_scores), both added, the sum of the two or all three across, or one's share of them all
     (figures:part). A question that keeps its lines by a figure asks it as well only where it is another one ("the goals
@@ -6206,8 +6838,10 @@ def figures_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str
     for (table, positions), terms in read.items():
         figures = [Col(table, int(position)).name for position in positions.split(",")]
         neither = lambda term, held=figures: {figure: (0.0, term) for figure in held}     # noqa: E731
-        if "equal" in terms:
-            pair_scores(out, PAIR_SAME, terms["equal"], {figures[0]: (terms["equal"], 0.0), figures[1]: (0.0, terms["equal"])})
+        for said, kind, op in (("equal", PAIR_SAME, EQ), ("unequal", PAIR_DIFFER, NE)):
+            if said in terms:
+                for name in (coordinate(SLOT_PAIR, kind), coordinate(SLOT_COMPARISON, op), *(coordinate(SLOT_FILTER, figure) for figure in figures[:2]), coordinate(SLOT_COMPARISON, f"{op}@{figures[0]}")):
+                    _raise(out, name, terms[said])
         if "one" in terms:
             _raise(out, coordinate(SLOT_FIGURES, FIGURES_ONE), terms["one"])
             for figure in figures[:2]:
@@ -6215,7 +6849,7 @@ def figures_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str
         for name, op, held in (("number", MINUS, figures[:2]), ("sum", PLUS, figures), ("share", OVER, figures)):
             if name in terms:
                 kept_scores(out, op, terms[name], neither(terms[name], held))
-        if "apart" in terms and not {"equal", "one", "number"} & set(terms):
+        if "apart" in terms and not {"equal", "unequal", "one", "number"} & set(terms):
             pair_scores(out, "gap", terms["apart"], neither(terms["apart"], figures[:2]))
         for name, kept, asked in (("both", "sum", coordinate(SLOT_ROW_OP, PLUS if len(figures) == 2 else ACROSS_OP)), ("part", "share", coordinate(SLOT_FIGURES, FIGURES_PART))):
             if name in terms and kept not in terms:
@@ -6224,6 +6858,1357 @@ def figures_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str
                 for figure in figures:
                     _raise(out, coordinate(SLOT_MEASURE, figure), terms[name])
     return out
+
+
+# ------------------------------------------------------------------------------------------------- the units call
+# A quantity a question states in a unit, and a figure it asks for in one (2026-12-25). No reading held a unit: "how many
+# trips took more than an hour" counted every trip of a sheet that writes when each began and ended (100,000 for 148),
+# "how many movies are longer than 3 hours" every movie of a column of minutes (85,855 for 489), "more than a mile wide"
+# every tornado of a column of yards (67,035 for 98), and "what's the average trip in minutes" was answered with 2.05
+# for 13.37 (the natural questions over DataBench's training tables, 2026-12-24: none of 8 right, and none of 20 over
+# sheets made up for them). The API names the units, in any language; what one is worth in another is arithmetic
+# (engine/program/quantities.py).
+# The number a question writes in words. The reading call's own question (STATED_NUMBER_QUESTION) offers the whole numbers to
+# twenty and three fractions, in the body every recorded answer rests on, so "longer than two and a half hours" was read
+# at 0.5, "more than fifty kilometres" at no number, and "more than a third" at none (six made-up sheets: 48 of 60 such
+# questions right, 2026-12-25). Here every whole number under a hundred, the common fractions, and one after a small whole
+# number; a magnitude after it (forty thousand) is the written call's to read.
+WORDED_FRACTIONS = (Fraction(1, 4), Fraction(1, 3), Fraction(1, 2), Fraction(2, 3), Fraction(3, 4))
+WORDED_NUMBERS = (*range(100), *WORDED_FRACTIONS, *(whole + part for whole in range(1, 11) for part in (Fraction(1, 4), Fraction(1, 2), Fraction(3, 4))))
+WORDED_NUMBER_QUESTION = (
+    "Which number does the question write in words rather than in digits: how many it asks to list, or a number it compares a count, an amount, a measure or a share "
+    "with (thirty: 30; a dozen: 12; half a kilo: 0.5; three and a half weeks: 3.5; in any language)? A fraction said with a whole number is part of it, and a magnitude word "
+    "after it is not (forty thousand: 40; five hundred: 5). none if it writes no such number in words.")
+WORDED_UNIT_QUESTION = (
+    "In which unit of measure does the question write the number it writes in words (two weeks; half a kilometre; three and a half kilos; a quarter of a litre; in any "
+    "language): the unit that number, whole or a fraction, counts? none if it writes no number in words, or that number counts rows, things or people, or is an amount of "
+    "money, a percent, a score, a date, a year, a place in an order, or a stretch of the calendar (the last two weeks).")
+UNIT_ALONE_QUESTION = (
+    "Which unit of measure stands in the question with no number before it, so that it means one of it, to compare a figure of the rows with (parcels over a "
+    "kilo; hikes under a kilometre; a course of at least a week; in any language)? ice = it compares a temperature with the point water freezes at, naming no "
+    "number. none if each unit of the question follows its number (30 kilos, two weeks, half a kilometre, a quarter of a litre), only names what a figure is counted in or counted "
+    "per (the weight in kilos, how many weeks, the price per metre, twice a year), or no unit is written.")
+ASKED_UNIT_QUESTION = (
+    "In which unit of measure does the question ask for its answer (the average weight in kilos; how many weeks did the longest course last; the total "
+    "distance in km; in any language)? none if it names no unit for its answer, or the unit belongs to a number it states (how many parcels weigh over 30 "
+    "kilos).")
+EACH_UNIT_QUESTION = (
+    "In which unit of measure does the question write its number {number} (written in digits or as a word: 0.5 is half, 2 is two): the unit after that "
+    "number, or one written after another end of the same range that both ends share (between 2 and 5 kilos)? none if that number counts rows, things or "
+    "people, or is an amount of money, a percent, a score, a date, a year, a place in an order, or a stretch of the calendar (the last 30 days).")
+# The size a number is written in, every one a language counts by an option of its own: the live calls offer thousands,
+# millions, billions and trillions, and "5만원" (fifty thousand won) was read as 5, "3 crore" (thirty million) as 3
+# (2026-12-25). Of 78 numbers in fifteen languages the API read all, and 60 of 61 where the sizes not asked about were told
+# of none ("80 lakh" as ten thousands). Digits before a sign with a value of its own (万, 億) are multiplied by rule
+# (words.WrittenNumbers).
+NUMBER_SIZES = {"g02": "hundreds: the number times 100", "g03": "thousands: the number times 1,000", "g04": "ten thousands: the number times 10,000",
+                "g05": "hundreds of thousands: the number times 100,000", "g06": "millions: the number times 1,000,000", "g07": "ten millions: the number times 10,000,000",
+                "g08": "hundred millions: the number times 100,000,000", "g09": "billions: the number times 1,000,000,000", "g12": "trillions: the number times 1,000,000,000,000"}
+EACH_SIZE_QUESTION = (
+    "In which size does the question write its number {number}: with a word or a letter after it that makes it that many thousands, ten thousands, millions and so on, "
+    "in whatever language? none if that number is written in full, counts something, or is a place, a date or a part of a name.")
+WORDED_SIZE_QUESTION = (
+    "The question may write a number as a word (two, twenty, half). In which size does it write that number: with a word after it that makes it that many thousands, "
+    "ten thousands, millions and so on, in whatever language? none if it writes no number as a word, or writes that number in full.")
+HELD_UNIT_QUESTION = (
+    'In the table "{table}", the column "{header}" holds numbers. Does each number state {kind}, and in which unit: the one its header or its table names, or, '
+    "where neither names one, the one its figures can only be in? none if the column states no {bare} (a count, an amount of money, a score, a code, a year, a "
+    "place in a ranking), or nothing tells the unit.")
+# The groups a question sorts rows into that no column of a sheet lists (names.GROUP_GRAINS), read of the question alone
+# in the same call (2026-12-25): "total amount by quarter" was answered by month, "which week had the most orders" by
+# day, "how many albums came out in each decade" with a count for every year and "donors in each ten-year age band" with
+# one for every age, none of 25 such questions right over sheets made up for them. The API names the groups, in any
+# language; how wide each is, where the question says so; the ranges it writes out one by one are read off its own
+# numbers (words.ranges_read), and which of them it means where they read more than one way.
+SORTED_GROUPS_QUESTION = (
+    "Into which groups that no column of a sheet lists does the question sort the rows: to give a figure for each group (sales by quarter; films per "
+    "decade; donors by ten-year age group), to say which group has the most or the least (our busiest week), to count or keep groups by their figure (how "
+    "many weeks had over 20 visits), or to average over them (visits per week on average)? none if it sorts them by a column's own values (by region, by "
+    "age), by single days, months or years, sorts them into no groups, or names such a stretch only to keep rows (sales in the third quarter, orders last "
+    "week, films of the 1980s).")
+SORTED_GROUPS = {
+    "g00": "quarters: three months of a year each", "g01": "weeks: seven days each", "g02": "half-years: six months each", "g03": "decades: ten years each",
+    "g04": "weekdays against weekends",
+    "g05": "ranges of a number, or runs of years, all equally wide, of a width the question states (ages in tens, prices in steps of 100, five-year periods)",
+    "g06": "ranges of a number that the question writes out one by one (18-34, 35-54, 55 and over)",
+    "g07": "ranges of a number whose width the question does not state: a group, band, bracket, class or tier of an amount, an age or a size (by age group, by price range)"}
+GROUPS_READ = {"g00": GRAIN_QUARTER, "g01": GRAIN_WEEK, "g02": GRAIN_HALF, "g03": f"{GRAIN_YEARS}:10", "g04": GRAIN_WEEKEND}     # an option of one kind of groups -> the grain
+GROUPS_WIDE, GROUPS_WRITTEN, GROUPS_UNSTATED = "g05", "g06", "g07"
+RANGES_QUESTION = (
+    "Which ranges of a number does the question list, one after another, to sort rows into: a figure for each of them, or the best of them? A number that only limits which rows count at all (of the "
+    "members over 18; with at least 10 visits) ends none of the ranges it lists. none if it lists no such ranges, or keeps the rows of any of them together in one figure.")
+GROUP_WIDTH_QUESTION = (
+    "If the question sorts the rows into equally wide ranges of a number or runs of years (ages in tens, price buckets of 500, five-year periods), how wide "
+    "is each? none if it states no width, or sorts them into no such ranges.")
+GROUP_WIDTHS = (1, 2, 5, 10, 15, 20, 25, 50, 100, 200, 250, 500, 1000, 5000, 10000, 100000, 1000000)     # offered beside the numbers the question writes
+WIDTH_MAGNITUDES = (1, 1000, 10000, 100000, 1000000)     # and those at the sizes a width is written in ("bands of 20k", "de 20 mille", "5만원 단위")
+YEARS_WIDE = 1000     # a run of years is of whole years, and of fewer than this
+UNSTATED_WIDTH = coordinate(SLOT_GRAIN, GRAIN_WIDTH)     # read where the question sorts by ranges and states no width (group_scores)
+RANGES_TOLD = "how it may group rows"     # the rule's name in the STATE of the choice over such readings (choice_told)
+RANGES_RULE = ("A question may name ranges of a number without their width: an age group, a price band. Where no column of the sheet holds such groups, a "
+               "reading gives the ranges a round width that suits the column's numbers, and any such width answers the question.")
+# Groups kept by how many different members of another group each goes with, not by its rows (2026-12-25). The kinds
+# call's question asks how many rows a group has, and "how many students came to only one class" was answered with 1,
+# likely correct, the students of one row, where four came to one class (five made-up sheets: 4 of 18 such questions
+# wrong, 2 of them unwarned).
+DIFFERENT_QUESTION = (
+    "Does the question keep the members of one group (customers, shops, products) by how many different members of another each of them goes with: customers who bought in more than one shop, "
+    "teachers who teach only one subject, parts that come from at least three suppliers? Choose how it states that number of different ones. none if it keeps them by how many rows, orders or "
+    "events they have (customers with more than 3 orders), by an amount, or keeps nothing by such a number: it asks how many different ones each has, or which has the most.")
+DIFFERENT_OPTIONS = {"k00": "more than one different one", "k01": "only one: a single one, or always the same one",
+                     "k02": "another number of different ones, which it states (at least 3, exactly 2, more than 5)"}
+DIFFERENT_OF = {"k00": KEPT_REPEATED, "k01": KEPT_SINGLE, "k02": COUNT}
+FREEZING = "ice"               # the option of the point water freezes at: 0 degrees Celsius
+FREEZING_UNIT = "degrees Celsius"
+AS_WORDS_QUESTION = ("Does the question keep the rows of a table by a word, a name or letters that it states of their text? If so, how must what "
+                   "it states stand in the text of a row?")
+AS_A_WORD, AS_LETTERS = "w00", "w01"
+AS_WORDS_OPTIONS = {AS_A_WORD: "as a word or name of its own somewhere in the text, so that a longer word that merely holds the same letters does not count "
+                                   "(titles with the word love, the surname Smith, reviews that mention Paris)",
+                  AS_LETTERS: "as letters anywhere in the text, inside longer words too (names containing 'ann', the letters 'ove', words that begin with th)",
+                  "w02": "alone, with nothing else beside it, where other rows list it beside others (made only in France, drama and no other genre)",
+                  "w03": "as the value or category a row has (people in York, paid by card, students of law, red cars)"}
+# The two ends of an order, read of the question alone in the same call (2026-12-25). The order call's place question asks
+# for the second to the fifth "when the items are ranked by a figure or a count", and read none of "who made the second to
+# last call", "which order came right before the latest one" and "which badge was the second one ever scanned" as one
+# (none at 0.95 and above). The kinds call asks for "the number of days" between a column's earliest and latest date, and
+# read hours, minutes or weeks between them as no such thing (0.93, 0.92, 0.43). Each of the two below read 45 phrases of
+# 45 right in four languages, at 0.92 and above.
+ROW_PLACE_QUESTION = (
+    "When rows stand in an order, of time or as the sheet lists them, a question may want the one that stands at a place counted from an end, other than the very first or the very last: the second to last call, "
+    "the order just before the latest one, the third badge ever scanned, the second row. If this question does, which place is it? none if it wants the first or the last one, several of them at once (the last "
+    "two, the first five), the one before or after an item it names (the call after Ann's), or a place or rank that a column of the sheet holds (who finished second, the second quarter, the third grade).")
+ROW_PLACES = {"p02": "the second from the start: the second one, the one right after the first", "p03": "the third from the start", "p04": "the fourth from the start", "p05": "the fifth from the start",
+              "q02": "the second from the end: second to last, last but one, the one right before the last or the latest, the second most recent", "q03": "the third from the end",
+              "q04": "the fourth from the end", "q05": "the fifth from the end"}
+ROW_PLACES_OF = {option: (LAST if option.startswith("q") else FIRST, int(option[1:])) for option in ROW_PLACES}     # an option -> the end it counts from and the place
+SPAN_QUESTION = (
+    "Does the question ask how much time passes from the earliest to the latest of the dates or times in one column of a sheet, in any unit: how many hours between the first call and the last one, how many weeks the "
+    "sales run, how long from the first order to the most recent? none if it asks for a date or a time itself, for the time between two different columns' dates on a row (from order to delivery), for a total or an "
+    "average of durations, or how many different days, weeks or months there were.")
+SPAN_OPTIONS = {"s00": "yes, the time from its earliest to its latest"}
+LEAST_READ = 10.0 ** -SCORE_DIGITS     # the least a coordinate the reading holds can score
+UNIT_FIELDS, UNIT_OF = ("worded_unit", "unit_alone", "asked_unit"), "unit_of_"     # the call's questions that name a unit: these, and each number's own
+UNIT_FLOOR = 0.1               # a question can state quantities in two units, and a column's be told by two: each held likelier than none and at least this
+HELD_COLUMNS_MOST = 12         # the likeliest number columns asked which unit they count in
+UNIT_CELLS = 12                # the cells of each it shows, at even steps down the column
+UNIT_HEADERS_MOST = 40         # the headers of a table it names
+CERTAIN = round(W * -math.log(P_FLOOR), SCORE_DIGITS)     # what the sheet itself says, no probability of it: a clock column's figures are seconds
+
+
+@dataclass(frozen=True)
+class UnitsRecord:
+    """The units call's record: STATE, its questions, the numbers the question writes in digits, each asked which unit
+    it is written in ({question: number}), those asked which size each is written in (likewise), the widths its groups can
+    have ({option: width}), the number it writes in words and the period it states ({option: coordinate}, both), the ways
+    its numbers read as ranges ({option: the places of their ends}, words.ranges_read), and the question with its numbers
+    in plain digits."""
+    state: dict
+    questions: dict
+    numbers: dict
+    sizes: dict
+    widths: dict
+    words: dict
+    periods: dict
+    ranges: dict
+    digits: str
+
+
+@dataclass(frozen=True)
+class HeldUnitsRecord:
+    """Its second round: STATE, its questions, the number columns each asks the unit of ({question: columns}: one, or
+    that column on each of the tabs alike), and the columns whose unit the sheet itself says ({column: unit})."""
+    state: dict
+    questions: dict
+    columns: dict
+    known: dict
+
+
+def units_record(question: str, scores: Mapping[str, float], catalog: Catalog, digits: str | None = None, asked: AskedOn | None = None) -> UnitsRecord | None:
+    """The units call, of the question alone: the number it writes in words and the unit of that number, a unit that
+    stands alone in it, meaning one of it, the unit it asks its answer in, the unit of each number it writes in
+    digits, and the size each number is written in (thousands, ten thousands, millions); into which groups no column
+    lists it sorts the rows, how wide they are, and which ranges it lists where its numbers read as such in more ways than
+    one; whether it keeps groups by how many different values of another column they hold; how a text it keeps rows by stands in theirs, as a word or as
+    letters; which place counted from an end it asks for; whether it asks the time from a column's first date to its
+    last; and which period it states, the reading call's own question (stated_period_question), which that call answers
+    with the sheet before it. Its units are asked of a workbook holding a column of numbers or of dates, its groups no column lists of the
+    same, the time between two ends of one holding a column of dates, and the number in words, the kept groups, the
+    standing of a text and the place of one holding a table of two columns, in a call of its own beside the others, so
+    that every body they send is the one it was; its answers join the kinds list's reading alone
+    (engine/program/answer.py). digits: the question with its numbers in plain digits (Reading.plain); as asked where
+    None. asked: the day the question says it is asked on, and the periods it counts from it (asked_on)."""
+    counted, dated = _number_columns_most(catalog), _date_columns_most(catalog)
+    if all(len(table.columns) < 2 for table in catalog.tables):
+        return None
+    prefix = f"{SLOT_NUMBER}:"     # at its start: a cell's own text may say "approval number: ..." too
+    written = sorted((name[len(prefix):] for name, score in scores.items() if name.startswith(prefix) and score > 0), key=float)[:WRITTEN_NUMBERS_MOST]
+    wide = sorted({*GROUP_WIDTHS, *(float(text) * size for text in written if float(text) > 0 for size in WIDTH_MAGNITUDES)})
+    widths = {f"w{at:02d}": width for at, width in enumerate(wide)}
+    words = {f"n{at:03d}": number for at, number in enumerate(WORDED_NUMBERS)}
+    said = lambda number: str(number) if isinstance(number, int) or number.denominator == 3 else number_text(float(number))     # noqa: E731
+    questions = {"worded_number": {"instructions": WORDED_NUMBER_QUESTION, "criteria": {**{option: said(number) for option, number in words.items()}, NONE: "no number is written in words"}},
+                 "kept_different": {"instructions": DIFFERENT_QUESTION, "criteria": {**DIFFERENT_OPTIONS, NONE: "none"}},
+                 "text_stands": {"instructions": AS_WORDS_QUESTION, "criteria": {**AS_WORDS_OPTIONS, NONE: "it keeps no rows by a text"}},
+                 "row_place": {"instructions": ROW_PLACE_QUESTION, "criteria": {**ROW_PLACES, NONE: "no such place"}}}
+    if dated:
+        questions["span"] = {"instructions": SPAN_QUESTION, "criteria": {**SPAN_OPTIONS, NONE: "no"}}
+    if counted or dated:
+        questions |= {"groups": {"instructions": SORTED_GROUPS_QUESTION, "criteria": {**SORTED_GROUPS, NONE: "no such groups"}},
+                      "group_width": {"instructions": GROUP_WIDTH_QUESTION, "criteria": {**{option: f"{width:,.10g}" for option, width in widths.items()}, NONE: "no width"}}}
+    ways = ranges_read(digits or question) if counted or dated else ()
+    ranges = {f"r{at:02d}": way.ends for at, way in enumerate(ways)} if len(ways) > 1 or not all(way.written for way in ways) else {}
+    if ranges:
+        questions["listed_ranges"] = {"instructions": RANGES_QUESTION, "criteria": {**{option: ", ".join(band_labels(way.bands)) for option, way in zip(ranges, ways)}, NONE: "none of these"}}
+    numbers = {f"{UNIT_OF}{at}": text for at, text in enumerate(written)} if counted or dated else {}
+    sized = {f"size_of_{at}": text for at, text in enumerate(written) if 0 < abs(float(text)) < MAGNITUDE_UNDER} if counted else {}
+    if counted:
+        questions |= {field: {"instructions": asked, "criteria": {**NUMBER_SIZES, NONE: "none of these"}}
+                      for field, asked in (("worded_size", WORDED_SIZE_QUESTION), *((field, EACH_SIZE_QUESTION.format(number=text)) for field, text in sized.items()))}
+    if counted or dated:
+        units = options_of(KINDS_SAID)
+        questions |= {"worded_unit": {"instructions": WORDED_UNIT_QUESTION, "criteria": {**units, NONE: "no number in words is in a unit"}},
+                      "unit_alone": {"instructions": UNIT_ALONE_QUESTION, "criteria": {**units, FREEZING: "the freezing point of water", NONE: "none stands alone"}},
+                      "asked_unit": {"instructions": ASKED_UNIT_QUESTION, "criteria": {**units, NONE: "no unit is named for the answer"}},
+                      **{field: {"instructions": EACH_UNIT_QUESTION.format(number=text), "criteria": {**units, NONE: "that number is in no unit"}} for field, text in numbers.items()}}
+    dates: dict = {}
+    periods = stated_period_question(dates, scores, catalog, digits or question, asked)
+    questions |= {field: asked for field, asked in dates.items() if field == "stated_period"}
+    return UnitsRecord({"question": question, **sheets_told(catalog)}, questions, numbers, sized, widths, {option: coordinate(SLOT_NUMBER, number_text(float(number))) for option, number in words.items()}, periods, ranges, digits or question)
+
+
+def _units_read(probabilities: Mapping[str, float] | None, floor: float = UNIT_FLOOR) -> dict[str, float]:
+    """The options of one of the units call's questions the API holds likelier than none, and at least ``floor``, each
+    at W * (log p - log p(none)), likeliest first."""
+    probabilities = probabilities or {}
+    none = probabilities.get(NONE, 0.0)
+    held = [option for option, p in probabilities.items() if option != NONE and p > none and p >= floor]
+    return {option: _over_none(probabilities, option) for option in sorted(held, key=lambda option: (-probabilities[option], option))}
+
+
+def _worded_read(fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
+    """The numbers the question writes in words, as _units_read reads the options of their question; where it reads none
+    and the call names the unit of such a number, each against that question's none. "One to two weeks" shares the one
+    question between its two ends, 0.23 and 0.22, and no number has 0.53, while the number written in words counts weeks
+    at 0.91: ten loans of two weeks or more, for the nine of one to two (a made-up sheet, 2026-12-27)."""
+    numbers, unit = fields.get("worded_number") or {}, fields.get("worded_unit") or {}
+    return _units_read(numbers) or (_units_read({**numbers, NONE: unit.get(NONE, 0.0)}) if _units_read(unit) else {})
+
+
+def held_units_record(question: str, scores: Mapping[str, float], catalog: Catalog, fields: Mapping[str, Mapping[str, float]]) -> HeldUnitsRecord | None:
+    """The units call's second round, over the sheet, where its first read a unit of some kind (a time, a length): which
+    unit of that kind each of the likeliest number columns (HELD_COLUMNS_MOST, by the stock reading's filter and
+    measure) counts in, going by its header, its table's name and headers, and some of its cells. A column the tabs
+    alike all hold is one (_columns_said), asked of the likeliest of them: a year of monthly tabs spent every place on
+    copies of three, and "over all twelve months, how many deliveries took more than two hours" held minutes against 2.
+    A clock column's figures are seconds by the sheet's own reading (CatalogTable.durations) and are not asked. None
+    where no unit is read."""
+    kinds = {TEMPERATURE if option == FREEZING else OPTIONS[option].kind
+             for field, probabilities in fields.items() if field in UNIT_FIELDS or field.startswith(UNIT_OF) for option in _units_read(probabilities)}
+    if not kinds:
+        return None
+    columns, known, places = [], {}, {table.id: at for at, table in enumerate(catalog.tables)}
+    for one in _columns_said(scores, catalog):
+        schemas: list[tuple[list[str], list]] = []     # the tables of one schema, not one that only stands beside them
+        for table_id, position in one.held.items():
+            table, name = catalog.table(table_id), Col(table_id, position).name
+            index, headers = index_of(table), [column.name for column in table.columns if column.name]
+            if position in index.number_columns and position in table.durations:
+                known[name] = SECONDS
+            elif position in index.number_columns and position not in index.year_columns:
+                held = next((held for names, held in schemas if one_schema(names, headers)), None)
+                if held is None:
+                    schemas.append((headers, held := []))
+                held.append((-max(scores.get(coordinate(slot, name), -math.inf) for slot in (SLOT_FILTER, SLOT_MEASURE)), places[table_id], position))
+        columns.extend(sorted(held) for _headers, held in schemas)
+    asked = sorted(columns)[:HELD_COLUMNS_MOST]     # each led by the likeliest of the columns alike, the one it is asked of
+    tables = []
+    for at, table in enumerate(catalog.tables):
+        held = sorted(position for (_likely, of, position), *_alike in asked if of == at)
+        if held:
+            tables.append({"table": table.tab, "columns": [column.name for column in table.columns[:UNIT_HEADERS_MOST]],
+                           "cells": {table.columns[position].name: _unit_cells(table, position) for position in held}})
+    questions, of = {}, {}
+    for kind in (kind for kind in KINDS_SAID if kind in kinds):
+        bare = KINDS_SAID[kind].split(" ", 1)[1]
+        for alike in sorted(asked, key=lambda alike: alike[0][1:]):
+            (_likely, at, position), table, field = alike[0], catalog.tables[alike[0][1]], f"held_{len(questions):02d}"
+            of[field] = tuple(Col(catalog.tables[where].id, there).name for _likely, where, there in sorted(alike, key=lambda item: item[1:]))
+            questions[field] = {"instructions": HELD_UNIT_QUESTION.format(table=table.tab, header=table.columns[position].name, kind=KINDS_SAID[kind], bare=bare),
+                                "criteria": {**options_of((kind,)), NONE: f"no {bare}"}}
+    return HeldUnitsRecord({"question": question, "tables": tables}, questions, of, known)
+
+
+def _unit_cells(table, position: int) -> list:
+    """Some of a number column's cells, at even steps down its data lines (UNIT_CELLS): a plain number to six digits, a
+    figure the sheet writes with words as written ("12 km")."""
+    held = [i for i, number in enumerate(table.numbers[position]) if number is not None and table.is_data[i]]
+    shown = []
+    for i in held[::max(1, len(held) // UNIT_CELLS)][:UNIT_CELLS]:
+        number, text = table.numbers[position][i], table.texts[position][i]
+        shown.append(float(f"{number:.6g}") if text is None or text == number_text(number) else text[:CELL_CHARS])
+    return shown
+
+
+def unit_scores(scores: Mapping[str, float], units: tuple[UnitsRecord, Mapping[str, Mapping[str, float]], HeldUnitsRecord | None, Mapping[str, Mapping[str, float]]]) -> dict[str, float]:
+    """What the units call reads, in the kinds list's reading: in_unit:<number>=<unit> for each number the question
+    states in a unit, in_unit:1=<unit> for a unit that stands alone and 0 degrees Celsius for the freezing point,
+    asked_unit:<unit> for the unit of the answer, and held_unit:<column>=<unit> for the unit a column counts in. A number
+    written in digits is in the unit its own question reads, and so is that number at a magnitude ("1.5 thousand km" is
+    1,500 of them); any other the reading holds, one written in words ("two hours"), in the unit that one is read in."""
+    record, fields, second, held_fields = units
+    out = dict(scores)
+    own = {text: _units_read(fields.get(field)) for field, text in record.numbers.items()}
+    sizes = {Fraction(10) ** power for power in MAGNITUDES.values()}
+
+    def read(text: str) -> dict[str, float]:
+        written = text if text in own else next((asked for asked in own if float(asked) and Fraction(text) / Fraction(asked) in sizes), None)
+        return worded if written is None else own[written]
+    alone, worded = _units_read(fields.get("unit_alone")), _units_read(fields.get("worded_unit"))
+    for name, score in scores.items():
+        text = name.partition(f"{SLOT_NUMBER}:")[2] if name.startswith(f"{SLOT_NUMBER}:") and score > 0 else ""
+        for option, term in read(text).items() if text else ():
+            out[coordinate(SLOT_IN_UNIT, text, OPTIONS[option].name)] = term
+    for option, term in alone.items():
+        name = coordinate(SLOT_IN_UNIT, 0, FREEZING_UNIT) if option == FREEZING else coordinate(SLOT_IN_UNIT, 1, OPTIONS[option].name)
+        out[name] = max(out.get(name, 0.0), term)
+    for option, term in _units_read(fields.get("asked_unit")).items():
+        out[coordinate(SLOT_ASKED_UNIT, OPTIONS[option].name)] = term
+    if second is not None:
+        for field, columns in second.columns.items():
+            for option, term in _units_read(held_fields.get(field)).items():
+                out.update({coordinate(SLOT_HELD_UNIT, column, OPTIONS[option].name): term for column in columns})
+        for column, unit in second.known.items():
+            out[coordinate(SLOT_HELD_UNIT, column, unit)] = CERTAIN
+    return out
+
+
+def stated_period_scores(scores: Mapping[str, float], record: ReadingRecord, fields: Mapping[str, Mapping[str, float]], units: tuple | None = None) -> dict[str, float]:
+    """The period the question states, as the reading call reads it (added_scores), of the two sides of a day or a year it
+    writes in digits the likelier alone (likelier_side). In the kinds list's reading, at no more than the question alone
+    states it (``units``: the units call's answer to the same question; which side of a day it states is the reading
+    call's and the side call's to say), and not at all where it states none: a workbook with a sheet for each month tells the reading call which month is in view, and
+    "which invoice was issued first" was read as March's own (0.985) and answered with the first of that month, over the
+    February invoice that stands on the March sheet (made-up workbooks, 2026-12-25: such a month in 17 of 125 questions;
+    asked of the question alone, over 47 phrases in seven languages, it was read right in all)."""
+    sides = lambda periods: [(kept, left) for kept, left, *_ in _side_pairs(periods)]     # noqa: E731
+    out = added_scores(scores, record.periods, likelier_side(fields.get("stated_period") or {}, sides(record.periods)))
+    if units is None:
+        return out
+    stated = dict(units[1].get("stated_period") or {})
+    for pair in sides(units[0].periods) if stated else ():
+        stated.update(dict.fromkeys(pair, sum(stated.get(option, 0.0) for option in pair)))
+    alone = added_scores({}, units[0].periods, stated)
+    return {name: score if name in scores else min(score, alone[name]) for name, score in out.items() if name in scores or name in alone}
+
+
+def number_words_scores(scores: Mapping[str, float], units: tuple[UnitsRecord, Mapping[str, Mapping[str, float]], HeldUnitsRecord | None, Mapping[str, Mapping[str, float]]]) -> dict[str, float]:
+    """The number the question writes in words, as the units call reads it, in the reading that holds those it writes in
+    digits; nothing where it reads none."""
+    record, fields = units[0], units[1]
+    read = {record.words[option]: term for option, term in _worded_read(fields).items()}
+    return {**read, **scores} if read else {}
+
+
+def sized_scores(scores: Mapping[str, float], units: tuple[UnitsRecord, Mapping[str, Mapping[str, float]], HeldUnitsRecord | None, Mapping[str, Mapping[str, float]]], scales: Collection[int]) -> dict[str, float]:
+    """Each number the question writes at the size its own question reads it in (EACH_SIZE_QUESTION; the one written in
+    words, WORDED_SIZE_QUESTION), beside the number as written, as a magnitude joins (magnitude_scores). At the likeliest
+    alone, but of one the question writes more than once ("between 1 lakh and 1 crore"), which stands at each: one number
+    is written in one size, and a list holds a column against it at one (decoder.numbers_on), the largest its cells reach.
+    "More than fifty thousand people" was read in thousands at 0.63 and in ten thousands at 0.19, and listed above 500,000
+    and not above 50,000 (made-up sheets, 2026-12-26)."""
+    record, fields = units[0], units[1]
+    numbers, out = f"{SLOT_NUMBER}:", dict(scores)
+    asked = {field: {coordinate(SLOT_NUMBER, text)} for field, text in record.sizes.items()}
+    asked["worded_size"] = {record.words[option] for option in _worded_read(fields)}
+    said = digits_stated(record.digits)
+    for field, held in asked.items():
+        own = {name: score for name, score in scores.items() if not name.startswith(numbers) or name in held}
+        read = list(_units_read(fields.get(field)))
+        for option in read if field in record.sizes and said.count(float(record.sizes[field])) > 1 else read[:1]:
+            for name, score in magnitude_scores(own, {option: 1.0}, scales, True).items():
+                out.setdefault(name, score)
+    return out
+
+
+def as_words_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
+    """as_words:word, where the units call holds likelier than none that a text the question states stands in the cells it
+    keeps as words of its own: at as much as that is likelier than letters inside a longer word, and the least a
+    coordinate scores where it is not, so that both readings stand on the list ("titles that start with 'The '")."""
+    probabilities = fields.get("text_stands") or {}
+    if AS_A_WORD not in _units_read(probabilities):
+        return dict(scores)
+    others = max(probabilities.get(AS_LETTERS, 0.0), probabilities.get(NONE, 0.0))
+    return {**scores, coordinate(SLOT_AS_WORDS, AS_WORD): max(LEAST_READ, round(W * (_log(probabilities[AS_A_WORD]) - _log(others)), SCORE_DIGITS))}
+
+
+def ends_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
+    """What the units call reads of the two ends of an order. A place counted from an end, as the likeliest one it holds:
+    nth:<place>, with the end it counts from (order:last and direction:highest from the end, order:first and
+    direction:lowest from the start), each at least as likely as the place is. And extent:days, where the question asks
+    the time from a column's first date to its last, in whichever unit."""
+    out = dict(scores)
+    placed = _units_read(fields.get("row_place"))
+    if placed:
+        option, term = next(iter(placed.items()))
+        end, place = ROW_PLACES_OF[option]
+        for name in (coordinate(SLOT_NTH, str(place)), coordinate(SLOT_ORDER, end), coordinate(SLOT_DIRECTION, HIGHEST if end == LAST else LOWEST)):
+            out[name] = max(out.get(name, 0.0), term)
+    for term in _units_read(fields.get("span")).values():
+        name = coordinate(SLOT_EXTENT, EXTENT_DAYS)
+        out[name] = max(out.get(name, 0.0), term)
+    return out
+
+
+def _spent_on_width(scores: Mapping[str, float], width: float, term: float, question: str, worded: Collection[float]) -> dict[str, float]:
+    """A reading of a question whose groups it states to be ``width`` wide, read at ``term``: the number that says so,
+    written once, in digits or in words (``worded``), is as much less likely a condition's or a count (number:<width>,
+    in_unit:<width>=<unit>) as it is likelier than none a width. Read as both, "average minutes for each gender in each
+    10-year age group" kept the lines "where Minutes is other than 10 years", at a higher score than the figure with no
+    condition (2026-12-25). Written twice, each has its own."""
+    out = dict(scores)
+    for text in [name.partition(":")[2] for name, score in scores.items() if name.startswith(f"{SLOT_NUMBER}:") and score > 0]:
+        if width in {float(text) * size for size in WIDTH_MAGNITUDES} and times_stated(question, float(text)) + (float(text) in worded) < 2:
+            for name in scores:
+                if name == coordinate(SLOT_NUMBER, text) or name.startswith(f"{SLOT_IN_UNIT}:{text}="):
+                    out[name] = round(out[name] - term, SCORE_DIGITS)
+    return out
+
+
+def _stated_in(record: UnitsRecord, fields: Mapping[str, Mapping[str, float]]) -> dict[str, tuple[float, str]]:
+    """What the units call reads each number the question writes in digits to be multiplied by, 0 where it is written in
+    full, and the unit it is stated in, "" for none: the likeliest of each question."""
+    likeliest = lambda field: next(iter(_units_read(fields.get(field))), None)     # noqa: E731
+    sizes = {text: 10.0 ** MAGNITUDES[option] for field, text in record.sizes.items() if (option := likeliest(field)) is not None}
+    units = {text: OPTIONS[option].name for field, text in record.numbers.items() if (option := likeliest(field)) is not None}
+    return {text: (sizes.get(text, 0.0), units.get(text, "")) for text in {**sizes, **units}}
+
+
+def group_scores(scores: Mapping[str, float], units: tuple[UnitsRecord, Mapping[str, Mapping[str, float]], HeldUnitsRecord | None, Mapping[str, Mapping[str, float]]], catalog: Catalog | None = None) -> dict[str, float]:
+    """What the units call reads of a question's groups, in the kinds list's reading. Of those no column lists:
+    grain:<groups> for each kind it holds; for ranges or runs of years of a stated width, grain:width:<width> and
+    grain:years:<width>, read as surely as the less sure of the two answers; for ranges whose width it does not state,
+    grain:width beside the grain:width:<width> of each number column of ``catalog`` at its own (index.own_widths); and
+    bands:<ranges> for those the question writes out, by its own numbers (words.ranges_read), each in the size and the
+    unit its own questions read: where it was asked which it lists those the API picks, unless in those sizes and units
+    its numbers alone read as more ranges than any it was asked of. Whether they are its groups at all is then what the
+    two questions say between them, the mean of their terms over none: of "how many are under 30 and how many are over
+    50" the one said no groups (0.73) and the other these two ranges (0.96). One figure asked of rows so sorted is one of
+    each range, by the column the question keeps rows by: "how many are under 30 and how many are over 50" is read as a
+    count of rows kept by their age, and a count for each range stood low on its list. A number stated as their width is
+    a condition's no more (_spent_on_width). Of those kept by how many different values of another column they hold: different:<how>, and
+    what the kinds call reads of the same groups by their rows (groups:<how>) is as much less likely as this is likelier
+    than none, since a question that keeps them by their rows is none here."""
+    record, fields, _second, _held = units
+    out = dict(scores)
+    different = {DIFFERENT_OF[option]: term for option, term in _units_read(fields.get("kept_different")).items()}
+    for kept, term in different.items():
+        out[coordinate(SLOT_DIFFERENT, kept)] = term
+    for name in [coordinate(SLOT_GROUPS, kept) for kept in DIFFERENT_OF.values()] if different else ():
+        if name in out:
+            out[name] = round(out[name] - max(different.values()), SCORE_DIGITS)
+    read = _units_read(fields.get("groups"))
+    for option, grain in GROUPS_READ.items():
+        if option in read:
+            out[coordinate(SLOT_GRAIN, grain)] = read[option]
+    stated = _units_read(fields.get("group_width")) if GROUPS_WIDE in read else {}
+    for option, term in stated.items():
+        width, term = float(record.widths[option]), min(term, read[GROUPS_WIDE])
+        for grain in (GRAIN_WIDTH, *((GRAIN_YEARS,) if width.is_integer() and width < YEARS_WIDE else ())):
+            out[coordinate(SLOT_GRAIN, f"{grain}:{number_text(width)}")] = term
+        out = _spent_on_width(out, width, term, record.digits, {float(record.words[worded].partition(":")[2]) for worded in _worded_read(fields)})
+    if GROUPS_UNSTATED in read and not stated and catalog is not None:
+        own = {width for table in _data_tables(catalog) for width in index_of(table).own_widths.values()}
+        for name in (UNSTATED_WIDTH, *(f"{UNSTATED_WIDTH}:{number_text(width)}" for width in sorted(own))):
+            out[name] = max(out.get(name, 0.0), read[GROUPS_UNSTATED])
+    told = fields.get("listed_ranges") if record.ranges else None
+    way = max((option for option in told or () if option != NONE), key=lambda option: (told[option], option), default=None)
+    sure = (_over_none(fields.get("groups") or {}, GROUPS_WRITTEN) + _over_none(told, way)) / 2 if way is not None and told[way] >= UNIT_FLOOR else 0.0
+    if GROUPS_WRITTEN in read or sure > 0:
+        ways = {one.ends: one for one in ranges_read(record.digits, stated=_stated_in(record, fields))}
+        picked = ways.get(record.ranges[way]) if sure > 0 else None
+        unasked = next((one for one in ways.values() if one.written and not (told and one.ends in record.ranges.values())), None)
+        if GROUPS_WRITTEN in read and unasked is not None and (picked is None or len(unasked.bands) > len(picked.bands)):
+            picked, sure = unasked, read[GROUPS_WRITTEN]
+        if told or picked is not None:     # what its writing alone reads as (words.read_question) is one of these ways
+            out = {name: term for name, term in out.items() if slot_of(name) != SLOT_BANDS}
+        if picked is not None:
+            name = coordinate(SLOT_BANDS, picked.name)
+            out[name] = max(round(sure, SCORE_DIGITS), 0.0 if told else scores.get(name, 0.0))
+            if (figure := out.get(coordinate(SLOT_FORM, AGG), 0.0)) > out.get(coordinate(SLOT_FORM, BREAKDOWN), 0.0):
+                out[coordinate(SLOT_FORM, BREAKDOWN)] = figure
+                for key, kept in [(coordinate(SLOT_KEY, name.split(":", 1)[1]), term) for name, term in out.items() if slot_of(name) == SLOT_FILTER]:
+                    out[key] = max(out.get(key, kept), kept)
+    return out
+
+
+# --------------------------------------------------------------------------------------------------- the cells call
+# How the cells of one line stand (2026-12-25). The reading asks which column a question filters by and which value: "how
+# many trips start and end in the same zone" names two columns and no value, and was answered with every trip (89,781
+# for 4,543), "loans from a bank in another state" with every loan (83,656 for 50,868), "in how many counties are there
+# fewer vocational nurses than needed in 2025" with every county (58 for 27); "retail loans in New York that
+# defaulted" names a column of amounts by none of its cells, and the condition was dropped (1,140 for 336), as was "she
+# said yes but her partner said no" of two columns of 1 and 0 (3,518 for 2,138): the natural questions over DataBench's
+# training tables, 2026-12-24.
+LINE_CELLS_QUESTION = (
+    "Does the question keep, count or take a share of rows by how two cells of the same row stand to each other: both hold the same, they hold different things, one number is above the other, or one "
+    "of two dates comes before the other? Pick the two columns and how their cells stand. None if it compares no two cells of one row: a question that keeps rows by a value it names, ranks or totals "
+    "rows, or compares groups, does not.")
+SAYS_QUESTION = (
+    "Which rows does the question keep, count or take a share of by what one column says of them, without writing what the cell holds: the rows a yes or no column says yes (or no) of, the rows with any "
+    "of what a column counts (or with none of it), or the rows where a column is filled in (or left blank)? Pick each such column with the side the question means; there may be more than one. None if no "
+    "rows are kept so. A question that holds a column against a number it writes (more than 3 of them, over 100, at least 2) keeps rows by that number, not so; a question that asks a column's total, "
+    "average, highest, or its figure for each group keeps no rows by it.")
+# The side of zero a question takes, where one column of figures holds both: "how many withdrawals were there" over the
+# signed amounts of a bank statement was answered with every line of it (96 for 58), "total of all deposits" with what
+# was left over, and as many of German, French and Japanese ("Einnahmen", "sorties", "入金"): of 97 questions over ten
+# sheets 23 were wrong, three with no warning, and the order call's own question of a sign (SIGN_QUESTION), which sees no
+# column, read "fell" and "lost money" but no such name (made-up sheets, 2026-12-25). What stands below zero is the
+# sheet's to say and no word's: on a card statement the purchases are the amounts above it. So each side is offered with
+# two of its rows as the sheet writes them: of 55 questions over twelve sheets whose signs run either way 54 were read
+# right so, and 44 by the side alone.
+SIDE_QUESTION = (
+    "A column of figures can hold some below zero and some above, the sign telling two kinds of row apart: money taken out and paid in, a loss and a profit, a fall and a rise, goods sent back and sold, "
+    "early and late. Does the question keep, count, add up or rank only the rows of one such kind? Pick the column with the side of zero that kind stands on. none if it takes the rows of both kinds "
+    "together (a net total, a balance, an average over all rows, the highest or lowest of the column), or if nothing in the question says which kind.")
+SIDE_NONE = "no: rows of either sign, or told apart by something else"
+SIDE_COLUMNS_MOST = 4          # the likeliest columns on both sides of zero that are offered
+SIDE_ROWS = 2                  # the rows shown of each side
+SIDE_LINES = 50                # the lines of a side they are chosen among
+SIDE_CELLS = 8                 # the most cells shown of a row
+# The best, the latest or the first few of every group of rows. The reading holds the question's figure, its direction and
+# whether it names rows or a group of them, and asks the form of its answer as one choice, which it fills with a figure
+# of each group (0.86 of "who is the highest paid employee in each department"): each department's highest salary was
+# the answer, and nobody was named (made-up sheets of five kinds in three languages, 2026-12-25: none of 28 such
+# questions right, three of the wrong ones with no warning). What makes the groups is asked here, of the columns that sort
+# the rows into fewer groups than there are rows, and of the stretches of a column of days.
+EACH_QUESTION = (
+    "A question may want a winner, or a few, picked inside every group separately: the highest-paid employee of each department, each customer's latest order, the best-selling product in every region, the "
+    "top three students per class. If this question does, which column or stretch of time makes those groups (the department, the customer, the region, the class), not what is picked inside them (the "
+    "employee, the order)? none if it picks a winner over all the rows, or wants only a number for each group and not who or what it belongs to (the highest salary in each department, orders per customer).")
+# The rows a question takes from an end of time. The reading asks what a question filters by and what it measures, and holds
+# the date of "entries of the 5 newest logs" for the first (0.92) and nothing for the second (0.94), as it does "les 3
+# dernières sessions" and "第一筆訂單" (the first order): the rows of one date were listed, or the first rows of the sheet
+# in the order they stand in, which in an export with the newest on top are its last (made-up sheets of seven kinds in six
+# languages, 2026-12-25: 8 of 72 such questions wrong, five of them with no warning). Asked of the columns that date a
+# row, a day or a year.
+ORDERED_QUESTION = (
+    "Rows can be put in the order they came in time, by a column that dates them. Does the question pick rows from an end of that order: the latest, newest, most recent, first, earliest, oldest or last "
+    "ones, one or a few, or the next to last? If it does, by which column's dates? none if it does not: it names a day or a period itself (orders on May 5, sales in the last quarter), wants a count, a "
+    "total or an average, ranks by a number (the longest call, the top score), or points at a place on the sheet (the first row, the last line of the sheet).")
+ORDERED_TOLD = "which rows come first or last"     # the rule's name in the STATE of the choice over such readings (choice_told)
+ORDERED_RULE = ("Things that came one after another in time (orders, visits, log entries, posts) are the first, the last, the newest or the next to last by their dates, not by where their rows stand on "
+                "the sheet: a sheet's rows can stand in any order.")
+# The sheets alike a question asks an answer for each of. The reading call reads "average science mark of each class" of the
+# class in view, as it is told that a question that names no tab asks about that one, and offers the column that names the
+# tabs with no name (none 0.75, that column 0.17); and the choice, told the same, held the open sheet's one figure at 0.45
+# and every sheet's at 0.30 (made-up workbooks of six kinds, 2026-12-25: three of 13 such questions over the four sheets of
+# a school answered for the one in view, none with a warning). Of the question alone, 88 phrases of 88 were read right in
+# six languages. Asked where a table merges tabs alike (engine/sheet/families.py), of those tabs as one option.
+TABS_QUESTION = (
+    "The rows of a workbook can stand on several sheets alike, one sheet for each month, branch, class or person. Does the question ask for an answer for each of those sheets apart: a figure, a name or a few rows for "
+    "each of them (the total of each month, sales per branch, how many in every class)? none if it asks for one answer, about one sheet or about all of them together, for the one sheet that is highest or lowest, or "
+    "for an answer for each of something else (per customer, for each product).")
+TABS_TOLD = "which sheets it asks about"     # the rule's name in the STATE of the choice over such readings (choice_told)
+TABS_RULE = ("A question for each of what the sheets are (each class, where every class has a sheet of its own; per month, where every month has) names no one sheet: it asks for an answer for every one of them, "
+             "and not for the one in view.")
+EACH_PARTS = {None: "each day", GRAIN_WEEK: "each week", GRAIN_MONTH: "each month", GRAIN_QUARTER: "each quarter", GRAIN_YEAR: "each year", GRAIN_WEEKDAY: "each day of the week", GRAIN_HOUR: "each hour of the day"}
+LINE_CELLS_FIELDS = ("line_cells", "says", "each", "ordered", "tabs", "side")
+CELL_PAIRS_MOST = 8            # the likeliest pairs of columns offered as two cells against each other
+CELL_COLUMNS_MOST = 12         # the likeliest columns of a table those pairs are made of
+SAYS_COLUMNS_MOST = 8          # the likeliest columns offered as saying something of a line by themselves
+EACH_COLUMNS_MOST = 12         # the likeliest columns offered as making the groups a question asks the best of
+ORDERED_COLUMNS_MOST = 12      # the likeliest columns of days or years offered as the order a question takes rows from an end of
+CELLS_FLOOR = 0.05             # a question can keep rows by two such conditions at once: each held likelier than none and at least this
+
+
+@dataclass(frozen=True)
+class LineCellsRecord:
+    """The cells call's record: STATE, its questions, and what each option joins the reading as ({question: {option:
+    coordinates}}: one, or one of each table that holds the columns it names, on tabs alike)."""
+    state: dict
+    questions: dict
+    joins: dict
+
+
+@dataclass(frozen=True)
+class _Said:
+    """One column as a call that sees the question alone can say it: by its header, and by the tabs it stands on where
+    the workbook's tables stand on unlike ones (``within``). held: the columns so said, {table: position} in the
+    workbook's order; score: the likeliest of them, as the reading call reads them; place: where the first of them
+    stands, its table's place and its own."""
+    header: str
+    within: str
+    score: float
+    place: tuple[int, int]
+    held: dict[str, int]
+
+
+def _tabs_alike(catalog: Catalog) -> dict[str, tuple[str, ...]]:
+    """Each tab -> the tabs alike with it, itself among them, in the workbook's order: those one table merges
+    (engine/sheet/families.py), and those another merges with one of them. A tab no table merges is alone."""
+    order = list(dict.fromkeys(table.tab for table in catalog.tables))
+    held = {tab: (tab,) for tab in order}
+    for family in catalog.tables:
+        if family.kind == KIND_FAMILY:
+            merged = {alike for tab in family.sheets for alike in held[tab]}
+            held.update(dict.fromkeys(merged, tuple(tab for tab in order if tab in merged)))
+    return held
+
+
+def _columns_said(scores: Mapping[str, float], catalog: Catalog) -> list[_Said]:
+    """The workbook's columns, likeliest first as the reading call reads them (what the question filters by, measures,
+    groups by or shows), equal ones in the sheet's order; each header once for all the tables on tabs alike, the one
+    that merges them among them. A call of the question alone knows a column by its header: offered for each month's tab
+    and once more for the year, one answer was split over all of them, and "over all the weeks, how many classes were
+    fully booked" lost its condition (7 of 125 questions over sheets alike, one of them with no warning, 2026-12-25).
+    Which of the tables is meant is the reading call's to say. A column with no header is one of its own, but for the
+    one that names each line's tab, and the headings a table's lines stand under are one more (_unheaded)."""
+    slots = (SLOT_FILTER, SLOT_MEASURE, SLOT_KEY, SLOT_SHOWN)
+    alike, found = _tabs_alike(catalog), {}
+    several = len({alike[table.tab] for table in _data_tables(catalog)}) > 1
+    for at, table in enumerate(catalog.tables):
+        within = f' in "{tabs_named(alike[table.tab])}"' if several else ""
+        for position in (*range(len(table.columns)), *([SECTION] if any(table.section_texts) else [])):
+            header = "" if position == SECTION else table.columns[position].name
+            unheaded = position == SECTION or not header and table.columns[position].role == TAB_NAME
+            key = (within, (position,) if unheaded else header.casefold())
+            if not (header or unheaded) or table.id in found.get(key, (None, None, {}))[2]:
+                key = (within, table.id, position)
+            score = max(scores.get(coordinate(slot, Col(table.id, position).name), -math.inf) for slot in slots)
+            said = found.setdefault(key, [header, (at, position), {}, score])
+            said[2][table.id], said[3] = position, max(said[3], score)
+    columns = [_Said(header, key[0], score, place, held) for key, (header, place, held, score) in found.items()]
+    return sorted(columns, key=lambda one: (-one.score, one.place))
+
+
+def _holders(catalog: Catalog, columns: tuple[_Said, ...]) -> list[tuple]:
+    """The tables that hold all of those columns, each with their positions there."""
+    return [(catalog.table(table_id), *(one.held[table_id] for one in columns)) for table_id in columns[0].held if all(table_id in one.held for one in columns)]
+
+
+def _offered(catalog: Catalog, columns: tuple[_Said, ...], options) -> list[tuple[str, tuple[str, ...]]]:
+    """What the tables that hold those columns offer of them (``options`` of a table and their positions there:
+    (coordinate, text)), a text that reads the same once, joined to each table's coordinate."""
+    out: dict[str, tuple[str, list[str]]] = {}
+    for table, *positions in _holders(catalog, columns):
+        for name, text in options(table, *positions):
+            out.setdefault(text.casefold(), (text + columns[0].within, []))[1].append(name)
+    return [(text, tuple(names)) for text, names in out.values()]
+
+
+def _pairs_said(catalog: Catalog, columns: Sequence[_Said]) -> list[tuple[_Said, _Said]]:
+    """The pairs of columns some table holds, of its likeliest CELL_COLUMNS_MOST, likeliest first; the two of a pair in the
+    sheet's order."""
+    out = {}
+    for table in catalog.tables:
+        chosen = [one for one in columns if table.id in one.held][:CELL_COLUMNS_MOST]
+        for pair in combinations(chosen, 2):
+            first, second = sorted(pair, key=lambda one: one.place)
+            out[first.place, second.place] = (first, second)
+    return sorted(out.values(), key=lambda pair: (-(pair[0].score + pair[1].score), pair[0].place, pair[1].place))
+
+
+def _pair_options(pair: CompareColumns, first: str, second: str) -> list[tuple[CompareColumns, str]]:
+    """The ways two cells of a line can stand (TableIndex.cell_pair), each as its condition and what its option says:
+    the same or not; one number above the other, or no lower; one date before the other, or no later, by the moment
+    where both columns write one."""
+    named = f'"{first}" and "{second}"'
+    turned = replace(pair, column=pair.other, other=pair.column)
+    if pair.of == CELL_TEXTS:
+        return [(pair, f"{named} hold the same"), (replace(pair, op=NE), f"{named} hold different things")]
+    if pair.of is None:
+        return [(pair, f"{named} hold the same number"), (replace(pair, op=NE), f"{named} hold different numbers"),
+                (replace(pair, op=GT), f'"{first}" is above "{second}"'), (replace(turned, op=GT), f'"{second}" is above "{first}"'),
+                (replace(pair, op=GE), f'"{first}" is "{second}" or more'), (replace(turned, op=GE), f'"{second}" is "{first}" or more')]
+    return [(pair, f"{named} fall on the same day"), (replace(pair, op=NE), f"{named} fall on different days"),
+            (replace(pair, op=LT), f'"{first}" comes before "{second}"'), (replace(turned, op=LT), f'"{second}" comes before "{first}"'),
+            (replace(pair, op=LE), f'"{first}" comes on or before "{second}"'), (replace(turned, op=LE), f'"{second}" comes on or before "{first}"')]
+
+
+def _says_option(condition, header: str, table) -> str:
+    """What one column says of a line by itself (TableIndex.says), as its option says it: a value as the sheet spells it."""
+    if isinstance(condition, IsBlank):
+        return f'"{header}" is {"filled in" if condition.filled else "left blank"}'
+    if isinstance(condition, Equals):
+        value = condition.value if isinstance(condition.value, str) else number_text(condition.value)
+        return f'"{header}" is {table.spelling[condition.column.position].get(value, value)[:CELL_CHARS]}'
+    return f'"{header}" is {SIDES_OF_ZERO[condition.op]}'
+
+
+SIDES_OF_ZERO = {LT: "below zero", GT: "above zero", EQ: "zero"}
+
+
+def _side_rows(condition: Compare, table) -> str:
+    """Two rows of one side of zero as the sheet writes them (SIDE_ROWS), for the option that offers the side: its first,
+    and of the lines after it (SIDE_LINES) the one that repeats the fewest of its texts. Of each the cells nearest the
+    figure, texts before numbers (SIDE_CELLS), in the sheet's order, every cell under its header."""
+    own, texts = condition.column.position, [position for position, column in enumerate(table.columns) if column.kind == V_TEXT]
+    first, *later = index_of(table).side_lines(condition, SIDE_LINES)
+    repeats = lambda line: sum(table.texts[position][line] == table.texts[position][first] for position in texts)     # noqa: E731
+    beside = sorted((position for position, column in enumerate(table.columns) if column.name and position != own), key=lambda position: (position not in texts, abs(position - own), position))
+    row = lambda line: ", ".join(f"{table.columns[position].name}: {table.texts[position][line][:CELL_CHARS]}"     # noqa: E731
+                                 for position in sorted([own, *[position for position in beside if table.texts[position][line]][:SIDE_CELLS - 1]]))
+    return "; ".join(map(row, [first, *sorted(later, key=lambda line: (repeats(line), line))[:SIDE_ROWS - 1]]))
+
+
+def _cells_shared(table, position: int) -> bool:
+    """Whether some cell of a column, or some heading, stands on two data lines at least."""
+    if position == SECTION:
+        return max(Counter(text for i, text in enumerate(table.section_folds) if text and table.is_data[i]).values(), default=0) > 1
+    return any(sum(table.is_data[i] for i in lines) > 1 for lines in index_of(table).value_lines[position].values() if len(lines) > 1)
+
+
+def _unheaded(catalog: Catalog, one: _Said) -> str:
+    """What a column no header names is, with the first of its cells: the tab each line of a table that merges tabs
+    alike stands on, or the heading its lines stand under, as the blocks of one tab do. "The latest sale of each
+    branch", each branch a tab, was offered nothing to group by (none of 4 such questions right, 2026-12-25). Empty for
+    any other."""
+    held = [(catalog.table(table_id), position) for table_id, position in one.held.items()]
+    if not all(position == SECTION or table.columns[position].role == TAB_NAME for table, position in held):
+        return ""
+    seen = list(dict.fromkeys(text for table, position in held for text in (table.section_texts if position == SECTION else table.texts[position]) if text))
+    tabs = any(position != SECTION and table.merges_tabs for table, position in held)
+    return f"the {'tab each row stands on' if tabs else 'heading each row stands under'} ({', '.join(repr(_clipped(text)) for text in seen[:EXAMPLES])}{', ...' if len(seen) > EXAMPLES else ''})" if seen else ""
+
+
+def _each_options(table, position: int, name: str, shared: bool) -> list[tuple[str, str]]:
+    """The groups one column sorts a table's data lines into, each as its coordinate (SLOT_EACH) and what its option
+    says of the column (``name``): its own cells, where one of them stands on two lines at least (``shared``, here or
+    on a tab alike), the stretches of a column of days, and the hours of one of times. Empty for a column no two lines
+    share a cell of: every line would be a group of its own."""
+    column, dated = Col(table.id, position), position != SECTION and table.is_date_column(position)
+    grains = [None] * shared + [grain for grain in EACH_GRAINS if (position in table.time_columns if grain == GRAIN_HOUR else dated)]
+    return [(each_coordinate(column, grain), name if grain is None and not dated else f"{name}: {EACH_PARTS[grain]}") for grain in grains]
+
+
+def _tabs_options(catalog: Catalog) -> list[tuple[str, tuple[str, ...]]]:
+    """The tabs alike whose lines some table merges, each such tabs as one option by the first of their names, and the
+    column that names a line's tab of every table that merges them (names.SLOT_SPLIT)."""
+    alike, held = _tabs_alike(catalog), {}
+    for table in catalog.tables:
+        if table.merges_tabs:
+            held.setdefault(alike[table.tab], []).extend(coordinate(SLOT_SPLIT, Col(table.id, column.position).name) for column in table.columns if column.role == TAB_NAME)
+    return [(f"each of the sheets {', '.join(repr(_clipped(tab)) for tab in tabs[:EXAMPLES])}{', ...' if len(tabs) > EXAMPLES else ''}", tuple(names)) for tabs, names in held.items()]
+
+
+def line_cells_record(question: str, scores: Mapping[str, float], catalog: Catalog) -> LineCellsRecord | None:
+    """The cells call, of the question alone: how two cells of a line stand to each other, over the likeliest pairs of
+    columns that can be compared (CELL_PAIRS_MOST); what one column says of a line, over the likeliest columns that
+    can say something (SAYS_COLUMNS_MOST); which groups it asks the best of, over the likeliest columns that make some
+    (EACH_COLUMNS_MOST); which column's dates order the lines it takes from an end of time, over the likeliest
+    columns of days or years (ORDERED_COLUMNS_MOST); and whether it asks an answer for each of the tabs alike a table
+    merges. A column of tabs alike is offered once and joined to each of them
+    (_columns_said). It is sent once the reading call has answered, beside its value-set call, for ``scores`` rank the
+    columns as that call reads them: the vectors alone did not know a "PULocationID" for a zone, and the pair was not
+    offered. None where the workbook holds nothing to offer. A call of its own, so every body the others send is the one
+    it was; its answers join the kinds list's reading alone (engine/program/answer.py)."""
+    every = _columns_said(scores, catalog)
+    columns = [one for one in every if one.header]
+    alone = [(one,) for one in columns]
+    told: dict[str, dict[int, list]] = {table.id: {} for table in catalog.tables}
+    for table in catalog.tables:
+        for condition in index_of(table).says:
+            told[table.id].setdefault(condition.column.position, []).append(condition)
+    signed = lambda table, position: any(isinstance(condition, Compare) and condition.op == LT for condition in told[table.id].get(position, ()))     # noqa: E731
+
+    def stands(table, a: int, b: int) -> list[tuple[str, str]]:
+        pair = index_of(table).cell_pair(a, b)
+        if pair is not None and pair.column.position != a:     # the two stand the other way round on this tab
+            pair = replace(pair, column=pair.other, other=pair.column)
+        return [] if pair is None else [(whole_coordinates(condition)[0], text) for condition, text in _pair_options(pair, table.columns[a].name, table.columns[b].name)]
+
+    def tells(table, position: int) -> list[tuple[str, str]]:
+        return [(whole_coordinates(condition)[0], _says_option(condition, table.columns[position].name, table)) for condition in told[table.id].get(position, ())
+                if not (isinstance(condition, Compare) and signed(table, position))]
+
+    def sides(one: tuple[_Said]) -> list[tuple[str, tuple[str, ...]]]:
+        """Each side of zero a column stands on, once for all the tables on tabs alike that hold it, with rows of the first."""
+        found: dict[str, tuple[str, list[str]]] = {}
+        for table, position in _holders(catalog, one):
+            for condition in told[table.id].get(position, ()) if signed(table, position) else ():
+                if isinstance(condition, Compare):
+                    text = f"{_says_option(condition, table.columns[position].name, table)}{one[0].within}, as on the rows {_side_rows(condition, table)}"
+                    found.setdefault(condition.op, (text, []))[1].append(whole_coordinates(condition)[0])
+        return [(text, tuple(names)) for text, names in found.values()]
+
+    def groups(one: tuple[_Said]) -> list[tuple[str, tuple[str, ...]]]:
+        name, shared = one[0].header or _unheaded(catalog, one[0]), any(_cells_shared(table, position) for table, position in _holders(catalog, one))
+        return _offered(catalog, one, lambda table, position: _each_options(table, position, name, shared)) if name else []
+
+    def dates(table, position: int) -> list[tuple[str, str]]:
+        index = index_of(table)
+        return [(order_name(Col(table.id, position)), table.columns[position].name)] if position in index.date_columns or position in index.year_columns else []
+    first = lambda held, options, most: list(islice(((held_by, offered) for held_by in held if (offered := options(held_by))), most))     # noqa: E731
+    chosen = ((LINE_CELLS_QUESTION, first(_pairs_said(catalog, columns), lambda pair: _offered(catalog, pair, stands), CELL_PAIRS_MOST), "no two cells of one row are compared"),
+              (SAYS_QUESTION, first(alone, lambda one: _offered(catalog, one, tells), SAYS_COLUMNS_MOST), "no rows are kept by what a column says of them"),
+              (EACH_QUESTION, first([(one,) for one in every], groups, EACH_COLUMNS_MOST), "it picks nothing inside each group"),
+              (ORDERED_QUESTION, first(alone, lambda one: _offered(catalog, one, dates), ORDERED_COLUMNS_MOST), "it takes no rows from an end of time"))
+    listed = [[option for _columns, offered in sorted(held, key=lambda item: [one.place for one in item[0]]) for option in offered] for _instruction, held, _none in chosen]     # as the sheet lists its columns
+    held = first(alone, sides, SIDE_COLUMNS_MOST)
+    asked = [*((instruction, options, none) for (instruction, _held, none), options in zip(chosen, listed)), (TABS_QUESTION, _tabs_options(catalog), "no: one answer, or an answer for each of something else"),
+             (SIDE_QUESTION, [option for _columns, offered in sorted(held, key=lambda item: item[0][0].place) for option in offered], SIDE_NONE)]
+    questions, joins = {}, {}
+    for field, (instruction, options, none) in zip(LINE_CELLS_FIELDS, asked):
+        if options:
+            joins[field] = {f"c{number:02d}": names for number, (_text, names) in enumerate(options)}
+            questions[field] = {"instructions": instruction, "criteria": {**{f"c{number:02d}": text for number, (text, _names) in enumerate(options)}, NONE: none}}
+    return LineCellsRecord({"question": question}, questions, joins) if questions else None
+
+
+def line_cells_scores(scores: Mapping[str, float], cells: tuple[LineCellsRecord, Mapping[str, Mapping[str, float]]], catalog: Catalog) -> dict[str, float]:
+    """What the cells call reads, in the kinds list's reading: cells:<how two cells of a line stand>, says:<what one
+    column says of it>, each:<the groups the best is asked of>, ordered:<the column whose dates order the lines taken from
+    an end of time> and split:<the column that names the tab of a line, of the tabs an answer is asked for each of>, each
+    likelier than none and at least CELLS_FLOOR, options that say one thing together. And a set of columns that holds none of the columns the question measures, at the best of its own columns' terms: read by
+    nothing, it cost nothing, and "what percent of the dates were a match" had 49 of its 50 programs average a set of a
+    sheet's 233 columns on the lines of a match, which left no place for the share of them (the speed dates of
+    DataBench's training tables, 2026-12-25). The none of the question of a side of zero joins two answers, rows of
+    either sign and no such kind named, so a side is held against half of it: "how many shipments went out of Hull" was
+    read at 0.46 as those below zero and 0.50 as none, and the choice, shown both, held the shipments out at 0.87."""
+    record, fields = cells
+    out = dict(scores)
+    for field, joins in record.joins.items():
+        shares: dict[str, float] = {}
+        for option, p in (fields.get(field) or {}).items():
+            for name in joins.get(option, (option,)):
+                shares[name] = shares.get(name, 0.0) + p
+        if field == "side":
+            shares[NONE] = shares.get(NONE, 0.0) / 2
+        for name, term in _units_read(shares, CELLS_FLOOR).items():
+            _raise(out, name, term)
+    for table in catalog.tables:
+        index = index_of(table)
+        terms = {position: scores.get(coordinate(SLOT_MEASURE, Col(table.id, position).name), 0.0) for position in index.number_columns}
+        measured = {position for position, term in terms.items() if term > 0}
+        for held in index.peer_sets if measured else ():
+            name = coordinate(SLOT_PEERS, table.id, peers_name(held))
+            if measured.isdisjoint(held) and scores.get(name, 0.0) == 0.0:
+                out[name] = min(0.0, max(terms.get(position, 0.0) for position in held))
+    return out
+
+
+_COLUMN_NAMED = re.compile(r"(?<![\w.])([a-z]\d+)\.(-?\d+)(?![\w.])")     # a column in a coordinate: "filter:t0.4", "comparison:>=@t0.4", "key:t0.-1"
+_CELL_NAMED = (SLOT_VALUE, SLOT_CONTAINS, SLOT_MARKED, SLOT_AMONG, SLOT_LEFTOVER)     # the slots a cell's text, or part of one, follows the column in: "value:t0.3=ana"
+
+
+def _as_merged(name: str, table: CatalogTable) -> str | None:
+    """A coordinate of one of the tables ``table`` merges (CatalogTable.members), of its lines or of one or several of its
+    columns, as it reads of the merged ones; None of any other coordinate, and of a column the merged table lacks (one a
+    link added to that table alone)."""
+    slot, _, rest = name.partition(":")
+    owner, said, text = rest.partition("=")
+    if owner in table.members:
+        if slot in (SLOT_PEERS, SLOT_LIMITED):
+            held = [table.members[owner].get(int(position)) for position in text.split(",")]
+            return None if None in held else coordinate(slot, table.id, peers_name(tuple(held)))
+        if slot in (SLOT_WORKED, SLOT_CELLS):     # its columns by position, its operators as they are (language.worked_name), how two figures of a line stand too (CompareFigure.stands)
+            held = [table.members[owner].get(int(token)) if token.isdigit() else token for token in text.split(" ")]
+            return None if None in held else coordinate(slot, table.id, " ".join(map(str, held)))
+        return coordinate(slot, table.id, *([text] if said else [])) if slot in (SLOT_TABLE, SLOT_LINE, SLOT_SECTION) else None
+    head, said, text = name.partition("=") if slot in (*_CELL_NAMED, SLOT_CALC_LEFT) else (name, "", "")
+    columns = {one: {SECTION: SECTION, **table.members[one[0]]}.get(int(one[1])) for one in _COLUMN_NAMED.findall(head) if one[0] in table.members}
+    if not columns or None in columns.values():
+        return None
+    return _COLUMN_NAMED.sub(lambda found: Col(table.id, columns[found.groups()]).name if found.groups() in columns else found[0], head) + said + text
+
+
+def merged_scores(scores: Mapping[str, float], catalog: Catalog) -> dict[str, float]:
+    """The reading of a question that asks an answer for each of the tables another merges (split:<the column that names
+    each line's>: the sheets of a year's months, the blocks of one tab): what it says of one of them, its lines and its
+    columns, it says of every one, so the merged table's take the highest term of theirs. The calls that see the sheet
+    are told that a question that names no tab asks about the one in view, and read its columns: "how many students in
+    each class scored more in science than in maths", a sheet a class, was read of the open sheet's two columns at 10.6
+    and 10.1 and of the merged ones at 2.7 and -2.8, and no line of the list compared the two for each class (made-up
+    sheets, 2026-12-26)."""
+    out = dict(scores)
+    for table in catalog.tables:
+        if table.members and scores.get(coordinate(SLOT_SPLIT, Col(table.id, 0).name), 0.0) > 0:
+            for name, term in scores.items():
+                merged = _as_merged(name, table)
+                if merged is not None:
+                    out[merged] = max(out.get(merged, term), term)
+    return out
+
+
+# --------------------------------------------------------------------------------------------------- the among call
+# The rows a question keeps by one column, described in words and not named: "how many storms in spring" over a month's
+# number was answered with March alone, "how many respondents are teenagers" with the one aged 13, "how many clients are
+# in europe" with two countries of the four, "how many calls came in the morning" with every call (made-up sheets of nine
+# kinds, 2026-12-25: 11 of 43 such questions right, two of the wrong ones marked likely correct). The value question is
+# one choice of one value, and the value set holds the few it ranks highest; no question asked which values a word stands
+# for. Here each value the column holds is asked by itself whether the question keeps its rows: a text, a number, and of a
+# date its month and its year, of a clock time its hour. The words are the model's to understand, whatever the language
+# and the subject; no word of a question is looked up anywhere.
+AMONG_RULE = ("A question may name the values it keeps, or describe them in words: a season for its months, a continent for its countries, an "
+              "age group for its ages, a kind of product for the products of that kind.")
+AMONG_TOLD = "how it may keep rows"        # the rule's name in STATE, in this call and in the choice over the readings it adds (choice_record)
+AMONG_QUESTION = "Does the question keep only some rows by {by}, and are the rows whose {held} among those it keeps?"
+AMONG_YES = "yes"
+# Two kinds set against each other, where the reading holds that the question asks for a figure worked out of two or
+# whether something is so. Asked only whether a value is kept, both kinds were kept as one, or neither: "did the Asian
+# countries win more medals than the European ones" had no list that compared the two (made-up sheets, 2026-12-26).
+AMONG_SECOND = "second"
+AMONG_SIDES = {AMONG_YES: "yes", AMONG_SECOND: "the second kind", NONE: "no"}
+AMONG_SIDES_TOLD = "of two kinds set against each other"
+AMONG_SIDES_RULE = ("Where the question sets two kinds of rows against each other (more on weekends than on weekdays), yes: of the kind it names first (Saturday). "
+                    "the second kind: of the kind it names second (Monday). no: of neither. Where it asks about one kind alone, yes or no.")
+# The words that name a heading of the sheet, read once more as a kind of what stands under it: "which three states in the
+# Central Region had the most active pilots" keeps the rows the sheet lists under "Central Region--Total", and of each state
+# asked whether the question keeps it the call kept twelve by what it knows of the world, Iowa to Oklahoma, where the sheet lists
+# Tennessee and Kentucky there: the three of both were served, likely correct (fresh dev FD-0174, 2026-12-28; of 760 dev questions the
+# kinds list's pick kept lines by such a kind beside a heading in nine, five of them wrong, and with no heading named in 16, two of
+# them wrong). A kind beside a heading can be meant ("fruit sold in the North region"), and the call kept what it kept when it was
+# told the sheet's headings or its columns; so it is asked outright. Over 77 questions in five languages, 21 of them of dev, those
+# whose words name the heading alone hold yes at 0.23 or less, and those with other words for the rows at 0.34 or more, but for one
+# of each (2026-12-28).
+AMONG_HEADING_QUESTION = ("The question keeps the rows that the sheet lists under its heading \"{heading}\". Beside the words that name this heading, do other words of the question say which \"{by}\" it keeps: by their names, "
+                          "by a range of them (ages 20 to 39), or by the kind they are (fruit, for the products that are fruit)? A figure, a date or a rank its rows must have (more than 50, the three highest) says nothing of which \"{by}\".")
+AMONG_HEADING_WAYS = {AMONG_YES: "yes, other words name or describe some of the \"{by}\"", NONE: "no: only the words that name the heading, or a figure, a date or a rank"}
+AMONG_COLUMNS_MOST = 2         # the likeliest columns a question filters by that are asked value by value
+AMONG_FILTER_SHARE = 0.05      # each at least this share of the filter question: "how many morning calls did Ana take" filters by the agent, and the time has a tenth
+AMONG_VALUES_MOST = 200        # the values asked in one question of a sheet, of every column together: the countries of the world
+AMONG_WHOLE_MOST = 150         # a column whose whole numbers lie within this many is asked every one between its lowest and its highest, those no cell holds too: the ages of a teenager are 13 to 19
+AMONG_PERIOD_SHARE = 0.95      # a month, a quarter, a day or a span of days the reading call is this sure of is the period meant: "march 2023" at 1.00, "spring 2023" read as its second quarter at 0.91
+AMONG_DOUBT = 1.4              # the log odds within which a value kept or left out is in doubt, from a fifth to four fifths
+AMONG_RUN_LOSS = 3.5           # on a scale with an order, the likeliest run of neighbours stands for the likeliest values where it costs at most this in log odds: one value against a clear answer
+A_TEXT, A_WHOLE, A_MONTH, A_YEAR, A_CLOCK = "text", "whole", "month", "year", "clock"
+# A value the question names that the sheet holds nowhere. The value question offers the values the sheet holds, and its
+# none says only that the question names none of those: "is there a respondent from Peru" was answered yes, likely
+# correct, of the lines whose Country is "Other", and "how many orders did Lakeside Gym place" with every order (made-up
+# sheets of four kinds, 2026-12-25: 25 of 27 such questions wrong, none of 21 controls). The question's own words are the
+# options, as it writes them, and what is named is read in any language.
+NAMED_QUESTION = ("Does the question name one \"{by}\" whose rows it keeps, or asks about? Choose the words that are that \"{by}\" itself, whole and "
+                  "as the question writes them, and no other word. none if it keeps no rows by their \"{by}\", or says which ones without naming any "
+                  "(a group of them, a kind of them, all but one, the most common one).")
+NAMED_WORDS = 5                # a name is a run of at most this many of the question's words
+
+
+@dataclass(frozen=True)
+class AmongName:
+    """One column of texts none of whose values the reading call reads: the field that asks which words of the question
+    name its value, and by how much that call holds none likelier than the likeliest of them, in log odds."""
+    column: Col
+    field: str
+    unread: float
+
+
+@dataclass(frozen=True)
+class AmongScale:
+    """One column asked value by value: what of its cells the values are (their texts, whole numbers, months, years or
+    hours of the day), the values in their order, the field each is asked in, of whole numbers those its cells hold, and,
+    where the question names a heading its lines stand under, the field that asks whether other words of it say which are kept."""
+    column: Col
+    kind: str
+    values: tuple
+    fields: tuple[str, ...]
+    held: frozenset = frozenset()
+    beside: str = ""
+
+
+@dataclass(frozen=True)
+class AmongRecord:
+    state: dict
+    questions: dict
+    scales: tuple[AmongScale, ...]
+    names: tuple[AmongName, ...] = ()
+    spans: tuple[str, ...] = ()        # the question's own words, each an option of a naming question by its place (_span_options)
+
+
+def _written_spans(question: str) -> list[str]:
+    """The question's runs of one to NAMED_WORDS words, cut out as it writes them ("A-9999", "Miller & Sons"), each once
+    whatever its case, the shortest first; at most SAID_OPTIONS_MOST."""
+    words, seen, out = [found.span() for found in WORD.finditer(question)], set(), []
+    for size in range(1, NAMED_WORDS + 1):
+        for at in range(len(words) - size + 1):
+            span = question[words[at][0]:words[at + size - 1][1]]
+            if fold(span) not in seen:
+                seen.add(fold(span))
+                out.append(span)
+    return out[:SAID_OPTIONS_MOST]
+
+
+def _span_options(spans: Sequence[str]) -> dict[str, str]:
+    return {f"w{at:03d}": span for at, span in enumerate(spans)}
+
+
+def _names_its_days(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]]) -> bool:
+    """Whether the question itself names the days it keeps, a month, a quarter, a day or a span of them, as the reading
+    call is sure of it (AMONG_PERIOD_SHARE): a day written in digits, a period, or both ends of a run of months."""
+    def sure(field: str) -> bool:
+        return max((p for option, p in (fields.get(field) or {}).items() if option != NONE), default=0.0) >= AMONG_PERIOD_SHARE
+    return bool(_stated_periods(scores, P_DAY)) or sure("stated_period") or sure("written_day") or sure("run_first") and sure("run_last")
+
+
+def _among_scales(table, position: int, months: bool, years: bool) -> list[tuple[str, tuple]]:
+    """The scales a column can be asked on, each with its values in order. A column of days: its months, all twelve
+    (where ``months``), its years (where ``years``), and its hours where its cells write a time. A column of whole
+    numbers: every one from its lowest to its highest where they are few (AMONG_WHOLE_MOST), else those it holds. A
+    column of texts: its different cells, unless they list several items. All of the lines that are the sheet's own: a
+    printed total's 195 stood above the ages 28 to 52, and its "Total" among the runners (2026-12-26)."""
+    index, column = index_of(table), table.table.columns[position]
+    own = lambda cells: [cell for cell, data in zip(cells, table.is_data) if data]     # noqa: E731
+    if position in index.date_columns:
+        days = {day for day in own(table.days[position]) if day}
+        held = tuple(sorted({int(day[:4]) for day in days}))
+        return ([(A_MONTH, tuple(range(1, 13)))] if months and len({day[5:7] for day in days}) > 1 else []) + ([(A_YEAR, held)] if years and len(held) > 2 else []) + (
+            [(A_CLOCK, tuple(range(24)))] if position in table.time_columns else [])
+    if position in index.number_columns:
+        figures = sorted({number for number in own(table.numbers[position]) if number is not None})
+        if len(figures) < 2 or not all(float(number).is_integer() for number in figures):
+            return []
+        low, high = int(figures[0]), int(figures[-1])
+        return [(A_WHOLE, tuple(range(low, high + 1)) if high - low < AMONG_WHOLE_MOST else tuple(int(number) for number in figures))]
+    if column.kind != V_TEXT or position in table.list_columns:
+        return []
+    texts = {}
+    for folded, text in zip(own(table.folds[position]), own(table.texts[position])):
+        if folded:
+            texts.setdefault(folded, text)
+    return [(A_TEXT, tuple(texts.values()))] if len(texts) > 1 else []
+
+
+def _among_words(kind: str, header: str, value) -> str:
+    """One value's question: what of the column the question would keep its rows by, and the rows that hold this value."""
+    if kind == A_CLOCK:
+        by, held = "the time of day of their", f"falls in the hour from {value % 12 or 12} {'am' if value < 12 else 'pm'} ({value:02d}:00 to {value:02d}:59)"
+    elif kind == A_MONTH:
+        by, held = "the month of their", f"falls in {MONTH_NAMES[value - 1]}"
+    elif kind == A_YEAR:
+        by, held = "the year of their", f"falls in {value}"
+    else:
+        by, held = "their", f'is "{number_text(value) if kind == A_WHOLE else " ".join(value.split())[:WHOLE_CELL_CHARS]}"'
+    return AMONG_QUESTION.format(by=f'{by} "{header}"', held=f'"{header}" {held}')
+
+
+def _heading_read(scores: Mapping[str, float], table: CatalogTable) -> str | None:
+    """The heading a table's lines stand under that the reading reads, the likeliest, as the sheet writes it; None where it
+    reads none."""
+    named = coordinate(SLOT_SECTION, table.id, "")
+    score, name = max(((score, name) for name, score in scores.items() if name.startswith(named)), key=lambda held: held[0], default=(0.0, ""))
+    text = name[len(named):]
+    return next((" ".join(band.split()) for line in table.lines for band in line.section if fold(band) == text), text) if score > 0 else None
+
+
+def among_record(question: str, scores: Mapping[str, float], record: ReadingRecord, fields: Mapping[str, Mapping[str, float]], catalog: Catalog) -> AmongRecord | None:
+    """The among call, of the question alone: of the likeliest columns the reading call filters by (AMONG_COLUMNS_MOST,
+    each at AMONG_FILTER_SHARE or more), each value they hold, whether the question keeps its rows. It is sent once the
+    reading call has answered, beside its value-set call. A scale that would take the values asked past
+    AMONG_VALUES_MOST is not asked; nor a date's months where the question names its days (_names_its_days), nor its
+    years where it writes one. And of each such column of texts, however many, none of whose values that call reads:
+    which words of the question name its value (NAMED_QUESTION). Both know a column by its header alone, so the columns
+    of one header are one, at their shares of the filter together: a value of it is asked once, and its answer joins
+    each table that holds it, the likeliest first where the values are more than are asked. None where nothing is
+    asked. ``scores``: the reading with that call's answers. Its answers join the kinds list's reading alone. Where the
+    reading call holds that the question sets one figure against another, or asks whether something is so, each value may
+    also be of the second of two kinds (AMONG_SIDES). And where it reads a heading that lines of such a column of texts stand
+    under: whether the question says which of its values are kept in other words than the heading's (AMONG_HEADING_QUESTION);
+    not of a column no header names, whose letter says nothing of its values."""
+    shares = fields.get(SLOT_FILTER) or {}
+    form = _slot_read(record, fields, SLOT_FORM)
+    against = form.get(coordinate(SLOT_FORM, CALC), 0.0) + form.get(coordinate(SLOT_FORM, CHECK), 0.0) >= 0.5
+    ways = AMONG_SIDES if against else {AMONG_YES: "yes", NONE: "no"}
+    filtered = {name: shares.get(option, 0.0) for option, name in (record.options.get(SLOT_FILTER) or {}).items()}
+    dated = _names_its_days(scores, fields)
+    months, years = not dated, not dated and not _stated_periods(scores, P_YEAR)
+    headers: dict[str, list[tuple[float, int, int]]] = {}
+    for at, table in enumerate(catalog.tables):
+        for position, held in enumerate(table.columns):
+            headers.setdefault(" ".join(held.name.split()).casefold(), []).append((-filtered.get(coordinate(SLOT_FILTER, Col(table.id, position).name), 0.0), at, position))
+    ranked = sorted((sum(share for share, _at, _position in held), min(held, key=lambda item: item[1:])[1:], sorted(held)) for held in headers.values())
+    read = {name: (fields.get(SLOT_VALUE) or {}).get(option, 0.0) for option, name in (record.options.get(SLOT_VALUE) or {}).items()}
+    none, spans = _log((fields.get(SLOT_VALUE) or {}).get(NONE, 0.0)), tuple(_written_spans(question))
+    questions, asked, scales, names = {}, {}, [], []
+    for share, (at, position), held in ranked[:AMONG_COLUMNS_MOST]:
+        if -share < AMONG_FILTER_SHARE:
+            continue
+        header, columns = catalog.tables[at].columns[position].name, tuple(Col(catalog.tables[where].id, there) for _share, where, there in held)
+        unread = none - _log(max((p for name, p in read.items() if name.startswith(tuple(coordinate(SLOT_VALUE, column.name, "") for column in columns))), default=0.0))
+        texts = [column for column in columns if catalog.table(column.table).columns[column.position].kind == V_TEXT and column.position not in index_of(catalog.table(column.table)).date_columns]
+        if unread > 0 and spans and texts:
+            field = f"n{sum(name.startswith('n') for name in questions):03d}"
+            names.extend(AmongName(column, field, unread) for column in texts)
+            questions[field] = {"instructions": NAMED_QUESTION.format(by=" ".join(header.split())), "criteria": {**_span_options(spans), NONE: "none"}}
+        for column in columns:
+            table = catalog.table(column.table)
+            for kind, values in _among_scales(table, column.position, months, years):
+                said = [_among_words(kind, header, value) for value in values]
+                if len(asked.keys() | {text.casefold() for text in said}) <= AMONG_VALUES_MOST:
+                    for text in said:
+                        if text.casefold() not in asked:
+                            asked[text.casefold()] = f"v{len(asked):03d}"
+                            questions[asked[text.casefold()]] = {"instructions": text, "criteria": dict(ways)}
+                    scales.append(AmongScale(column, kind, values, tuple(asked[text.casefold()] for text in said), frozenset(table.numbers[column.position]) if kind == A_WHOLE else frozenset()))
+    under: dict[str, str] = {}
+    for at, scale in enumerate(scales):
+        table = catalog.table(scale.column.table)
+        heading, column = _heading_read(scores, table) if scale.kind == A_TEXT else None, table.columns[scale.column.position]
+        if heading and column.path:
+            by = " ".join(column.name.split())
+            text = AMONG_HEADING_QUESTION.format(heading=_clipped(heading), by=by)
+            if text not in under:
+                under[text] = f"h{len(under):03d}"
+                questions[under[text]] = {"instructions": text, "criteria": {option: words.format(by=by) for option, words in AMONG_HEADING_WAYS.items()}}
+            scales[at] = replace(scale, beside=under[text])
+    told = {AMONG_TOLD: AMONG_RULE, **({AMONG_SIDES_TOLD: AMONG_SIDES_RULE} if against and scales else {}), **sheets_told(catalog)}
+    return AmongRecord({"question": question, **told}, questions, tuple(scales), tuple(names), spans if names else ()) if questions else None
+
+
+def _likeliest_run(odds: Sequence[float]) -> tuple[float, int, int]:
+    """The run of neighbours whose log odds add up to the most: that sum, its first place and the one after its last."""
+    best, total, start = (-math.inf, 0, 0), 0.0, 0
+    for at, odd in enumerate(odds):
+        if total <= 0:
+            total, start = 0.0, at
+        total += odd
+        if total > best[0]:
+            best = (total, start, at + 1)
+    return best
+
+
+def _kept_values(odds: Sequence[float], kind: str) -> list[int]:
+    """The places of the values a question keeps, by the log odds of each: those likelier kept than not; on a scale with
+    an order (numbers, months, years, hours) the likeliest run of neighbours in their place where it costs little
+    (AMONG_RUN_LOSS: "in the morning" held the hours from 6 to 11 and, alone, 1), in the run's order. A part of the day and
+    a span of years are always one run. A run of numbers, months or hours may pass the scale's end ("in winter": December to
+    February). Empty where none is kept, or all are: the question does not keep rows by them."""
+    likeliest = [at for at, odd in enumerate(odds) if odd > 0]
+    if not likeliest or len(likeliest) == len(odds) or kind == A_TEXT:
+        return likeliest if len(likeliest) < len(odds) else []
+    total, first, stop = _likeliest_run(odds)
+    run = list(range(first, stop))
+    if kind != A_YEAR:
+        left_out, start, end = _likeliest_run([-odd for odd in odds])
+        if 0 < start and end < len(odds) and sum(odds) + left_out > total:
+            total, run = sum(odds) + left_out, [*range(end, len(odds)), *range(start)]
+    if kind in (A_CLOCK, A_YEAR) or sum(odds[at] for at in likeliest) - total <= AMONG_RUN_LOSS:
+        return run if len(run) < len(odds) else []
+    return likeliest
+
+
+def _among_condition(scale: AmongScale, kept: Sequence[int]) -> Condition | None:
+    """The condition that keeps the rows of those values: a run of numbers by its ends, an end at the column's lowest or
+    highest left open ("adults": 18 and up), other numbers one by one, those its cells hold. Of numbers no cell holds,
+    the one kept by itself ("exactly 7 pieces" of orders of 6 and of 8): no line's. None of several."""
+    column, values = scale.column, [scale.values[at] for at in kept]
+    if scale.kind == A_CLOCK:
+        start, end = values[0], values[-1] + 1
+        return InHours(column, start or None, None if end == 24 else end)
+    if scale.kind == A_MONTH:
+        return InPeriod(column, PeriodSpan(P_MONTH, month=values[0]) if len(values) == 1 else PeriodSpan(P_MONTH, several=tuple(sorted(values))))
+    if scale.kind == A_YEAR:
+        return InPeriod(column, period_from_name(str(values[0]) if len(values) == 1 else f"{values[0]}-01-01..{values[-1]}-12-31"))
+    if scale.kind == A_WHOLE and len(values) > 1 and list(kept) == list(range(kept[0], kept[-1] + 1)):
+        low, high = float(values[0]), float(values[-1])
+        return Compare(column, LE, high) if kept[0] == 0 else Compare(column, GE, low) if kept[-1] == len(scale.values) - 1 else Between(column, low, high)
+    if scale.kind == A_WHOLE and len(values) == 1:
+        return Equals(column, float(values[0]))
+    values = tuple(sorted(fold(value) for value in values) if scale.kind == A_TEXT else sorted(float(value) for value in values if value in scale.held))
+    return Equals(column, values[0]) if len(values) == 1 else OneOf(column, values) if values else None
+
+
+def _among_sets(scale: AmongScale, shares: Sequence[float], odds: Sequence[float], doubt: float = 0.0) -> dict[str, float]:
+    """The sets of values of a column kept at those shares, each by its name with its term (among_scores): the likeliest,
+    and with the values in doubt and without them. ``doubt``: the log odds against any of them being meant, 0 at most."""
+    kept = _kept_values(odds, scale.kind)
+    share = sum(shares[at] for at in kept) / len(kept) if kept else 0.0
+    out: dict[str, float] = {}
+    for lean in (0.0, AMONG_DOUBT, -AMONG_DOUBT) if share > 0.5 else ():
+        other = _kept_values([odd + lean for odd in odds], scale.kind)
+        score = W * (_log(share) - _log(1.0 - share) - max((abs(odds[at]) for at in set(kept) ^ set(other)), default=0.0) + doubt)
+        condition = _among_condition(scale, other) if other and score > 0 else None
+        if condition is not None:
+            out.setdefault(among_name(condition), round(score, SCORE_DIGITS))
+    return out
+
+
+def among_scores(scores: Mapping[str, float], among: tuple[AmongRecord, Mapping[str, Mapping[str, float]]]) -> dict[str, float]:
+    """What the among call reads, in the kinds list's reading: among:<the values of a column kept> (language.among_name),
+    at W times the log odds of the average share of the values it keeps. Nothing of a column whose every value is kept, or
+    none: the question does not keep rows by it. Where some of its values are in doubt (AMONG_DOUBT), the set that keeps
+    them too and the set that leaves them all out stand beside the likeliest, each lower by W times the highest log odds
+    among the values it turns, which are in doubt together: "how many children were admitted" is the patients up to 15,
+    or up to 17, and the choice decides between them, or its mark says that it could not. Of two kinds set against each
+    other (AMONG_SIDES) each is such a set, and the first is what the figure is worked out from: named on a calculation's
+    left at half its term. Of a column whose lines stand under a heading the question names, a set is held no likelier than
+    that other words than the heading's say which are kept (AMONG_HEADING_QUESTION): W times the log odds against it is
+    taken off, and a set left with nothing is none. Of a column whose value the question names in words no value was read
+    by, and none of whose values is kept: the words themselves as its value, at W times the lesser of the two log odds,
+    that they name it and that no value of the column was read."""
+    record, fields = among
+    out, keeps = dict(scores), set()
+    for scale in record.scales:
+        kinds, said = [], fields.get(scale.beside) or {}
+        doubt = min(0.0, _log(said.get(AMONG_YES, 0.0)) - _log(said.get(NONE, 0.0))) if said else 0.0
+        for side in (AMONG_YES, AMONG_SECOND):
+            shares = [(fields.get(field) or {}).get(side, 0.0) for field in scale.fields]
+            odds = [_log(share) - _log(1.0 - share) for share in shares]
+            if any(odd > 0 for odd in odds):
+                keeps.add(scale.column)
+            kinds.append(_among_sets(scale, shares, odds, doubt))
+        for name, term in (*kinds[0].items(), *kinds[1].items()):
+            out.setdefault(name, term)
+        for name, term in kinds[0].items() if kinds[1] else ():
+            out.setdefault(coordinate(SLOT_CALC_LEFT, name), round(term / 2, SCORE_DIGITS))
+    for name in record.names:
+        named = fields.get(name.field) or {}
+        option, words = max(_span_options(record.spans).items(), key=lambda item: named.get(item[0], 0.0))      # the first of equals, the shortest
+        score = W * min(_log(named.get(option, 0.0)) - _log(named.get(NONE, 0.0)), name.unread)
+        if score > 0 and name.column not in keeps:
+            out.setdefault(among_name(Equals(name.column, words)), round(score, SCORE_DIGITS))
+    return out
+
+
+# -------------------------------------------------------------------------------------------------- the shared call
+# The rows kept by what they share with one the question names: "who has the same manager as Ana", "what else did the
+# customer of order 10057 buy", "which people joined in the same year as Hugo". The entry they share is no word of the
+# question. A small sheet is shown whole, so the calls read it off the named row, and that row was served among the
+# others: "which countries won as many silver medals as Norway" was Norway, Japan and Poland, likely correct. Of a large
+# one no row is shown: the list held each manager of the sheet in turn, and "in the same year" kept every row. Of 46 such
+# questions and their like over eight made-up sheets 35 were right and six of the others marked likely correct
+# (2026-12-28). So the question is asked in which column the entry stands and which value names the row, and the entry
+# is looked up in the sheet (_row_named, _entries_shared). Whether the named row is one of those meant is asked beside it.
+# How people mean it: of the 11,276 annotated training questions of WikiTableQuestions, one that says "the same ... as"
+# leaves the named row out in 135 of 138, one that says "other" or "else" in 32 of 35, and one that says neither in 1 of 148.
+# Of 88 made-up questions in seven languages the 64 that keep rows so named their column and their row, and the 24 others
+# none, as did 791 questions of 19 other sets, none at 0.95 or more (2026-12-28).
+SHARED_QUESTION = (
+    "Does the question look for the lines whose entry in some column is the same as that of a line it names, without saying the entry itself? Which column is it, whose entry they have to share with the named line? "
+    "Who has the same manager as Ana: the manager. What else did the maker of the oat bar make: the maker. Which orders came in on the day of order 17: the day. How many people work in Ben's department: the department. "
+    "none if the question says the entry itself (the people whose manager is Ana), asks what a line it names holds (who is Ana's manager), asks whether two lines it names hold the same, compares by more or less, or names no line.")
+SHARED_NONE = "no entry shared with a line it names"
+# Of a column of days, what of the day is shared: its year, its month in that year, or its month of any year. "Who has their
+# birthday in the same month as Cleo" is of any year, "which invoices were issued in the same month as INV-100" of one:
+# without the examples in their words the two stood level for the invoices (0.55 against 0.44; with them 0.85, 2026-12-28).
+SHARED_PARTS = {"y": "the year of its day", "m": "the month of its day (March 2021)", "n": "the month of its day whatever the year (any March), as birthdays are"}
+SHARED_WITH_QUESTION = (
+    "The question looks for the lines whose entry in some column is the same as that of a line it names. Which of these names that line (Ana in \"who has the same manager as Ana\"; the oat bar in \"what else did the maker of the oat bar make\")? "
+    "none if the question looks for no lines so.")
+SHARED_ALONE_QUESTION = (
+    "Nothing is said to be the same as itself: who has the same manager as Ana asks for the others, and so does how many shops stand in the same town as the bakery, whatever else the question asks of them. "
+    "The average pay in Ana's department, or how many films the studio behind Jaws made, is asked of a whole group, Ana and Jaws in it. Which of the two is this question? "
+    "others = it asks for lines that are like the named one, or that go with it, and the named one itself is left out; none if it asks of the whole group the named line belongs to, or names no line so.")
+SHARED_ALONE = {"xo": "others"}
+SHARED_FLOOR = 0.2             # "who shares a shift and an office with Ana" names two columns, each with half of the question's share
+SHARED_TOLD = "what the line it names holds"      # the look-up's name in STATE, in the choice over the readings it adds (choice_record)
+
+
+@dataclass(frozen=True)
+class SharedRecord:
+    """The shared call's record: STATE (the reading call's), its questions, the column each option is of with the part of
+    its day that is shared ("" for the entry whole), and the column and the value by which each option names a line."""
+    state: dict
+    questions: dict
+    columns: Mapping[str, tuple[Col, str]]
+    rows: Mapping[str, tuple[Col, str]]
+
+
+def _named_column(name: str) -> tuple[Col, str]:
+    """The column a filter or a value coordinate names, and the value."""
+    owner, _, value = name.split(":", 1)[1].partition("=")
+    table, _, position = owner.rpartition(".")
+    return Col(table, int(position)), value
+
+
+def shared_record(record: ReadingRecord, catalog: Catalog) -> SharedRecord | None:
+    """The shared call beside the reading call, over the same state: the columns that call offers a filter by, the values
+    of the sheet it offers, and whether the named line is meant too. None where it offers no value or no column."""
+    values = {option: _named_column(name) for option, name in record.options.get("value", {}).items()}
+    held = {option: _named_column(name)[0] for option, name in record.options.get("filter", {}).items()}
+    if not values or not held:
+        return None
+    told, columns, criteria = record.questions["filter"]["criteria"], {}, {}
+    for option, column in held.items():
+        if column.position < 0:
+            continue
+        columns[option], criteria[option] = (column, ""), told[option]
+        for part, words in SHARED_PARTS.items() if catalog.table(column.table).is_date_column(column.position) else ():
+            columns[option + part], criteria[option + part] = (column, part), f"{told[option]}, {words}"
+    criteria = dict(islice(criteria.items(), SAID_OPTIONS_MOST))
+    questions = {"shared": {"instructions": SHARED_QUESTION, "criteria": {**criteria, NONE: SHARED_NONE}},
+                 "shared_with": {"instructions": SHARED_WITH_QUESTION, "criteria": {**{option: record.questions["value"]["criteria"][option] for option in values}, NONE: "none"}},
+                 "shared_alone": {"instructions": SHARED_ALONE_QUESTION, "criteria": {**SHARED_ALONE, NONE: "no"}}}
+    return SharedRecord(record.state, questions, {option: columns[option] for option in criteria}, values)
+
+
+def _row_named(catalog: Catalog, key: Col, value: str, owner: str) -> tuple[NotEquals, list[int]] | None:
+    """The data lines of a table a value names, and the condition that keeps every other: in the column the value is of,
+    or, where the table is another one, in its first column of texts that holds it."""
+    table = catalog.table(owner)
+    index = index_of(table)
+    for position in (key.position,) if key.table == owner else index.text_columns:
+        lines = [i for i, data in enumerate(table.is_data) if data and (held := index.entry(position, i)) is not None and value == (held if isinstance(held, str) else number_text(held))]
+        if lines:
+            return NotEquals(Col(owner, position), index.entry(position, lines[0])), lines
+    return None
+
+
+def _entries_shared(catalog: Catalog, lines: Sequence[int], column: Col, part: str) -> Condition | None:
+    """The condition that keeps the lines whose entry in a column is one that these lines hold: the values they hold, or the
+    one day, month or year theirs is of. None where they hold none, more than AMONG_VALUES_MOST, numbers beside texts, or
+    days of several."""
+    table = catalog.table(column.table)
+    index = index_of(table)
+    if table.is_date_column(column.position):
+        days = {day for i in lines if (day := table.days[column.position][i])}
+        spans = {day[:4] if part == "y" else day[:7] if part == "m" else f"m{day[5:7]}" if part == "n" else day for day in days}
+        return InPeriod(column, period_from_name(spans.pop())) if len(spans) == 1 else None
+    held = {entry for i in lines if (entry := index.entry(column.position, i)) is not None}
+    if not held or len(held) > AMONG_VALUES_MOST or len({isinstance(entry, str) for entry in held}) > 1:
+        return None
+    return Equals(column, held.pop()) if len(held) == 1 else OneOf(column, tuple(sorted(held)))
+
+
+def _shared(record: SharedRecord, fields: Mapping[str, Mapping[str, float]], catalog: Catalog) -> list[tuple[Condition, float, NotEquals, list[int]]]:
+    """What the shared call reads: of each column it names likelier than none, by the likeliest part of its day, and at
+    SHARED_FLOOR at least, the condition that keeps the lines that share the named line's entry in it, by how much the
+    column is likelier than none, the condition that keeps every line but that one, and its lines."""
+    columns, rows = fields.get("shared") or {}, fields.get("shared_with") or {}
+    row = max(record.rows, key=lambda option: rows.get(option, 0.0))      # the first of equals, the likeliest of the reading call's
+    if rows.get(row, 0.0) <= rows.get(NONE, 0.0):
+        return []
+    key, value = record.rows[row]
+    likeliest: dict[Col, str] = {}
+    for option, (column, _part) in record.columns.items():
+        if columns.get(option, 0.0) > columns.get(likeliest.get(column), 0.0):
+            likeliest[column] = option
+    out = []
+    for column, option in likeliest.items():
+        part = record.columns[option][1]
+        if columns[option] <= max(columns.get(NONE, 0.0), SHARED_FLOOR) or column == key:
+            continue
+        named = _row_named(catalog, key, value, column.table)
+        shares = _entries_shared(catalog, named[1], column, part) if named is not None else None
+        if shares is not None:
+            out.append((shares, W * (_log(columns[option]) - _log(columns.get(NONE, 0.0))), *named))
+    return out
+
+
+def shared_scores(scores: Mapping[str, float], shared: tuple[SharedRecord, Mapping[str, Mapping[str, float]]], catalog: Catalog) -> dict[str, float]:
+    """What the shared call reads, in the kinds list's reading: shared:<the entry looked up on the named line>
+    (language.among_name), at W times the log odds of its column against none, and that line left out, shared:!<its name>,
+    at W times the log odds that the question means the others alone, where it does. Nothing where the sheet holds no
+    such entry."""
+    out = dict(scores)
+    alone = shared[1].get("shared_alone") or {}
+    apart = W * (_log(alone.get("xo", 0.0)) - _log(alone.get(NONE, 0.0)))
+    for shares, term, others, _lines in _shared(*shared, catalog):
+        out[among_name(shares, SLOT_SHARED)] = round(term, SCORE_DIGITS)
+        if apart > 0:
+            out[among_name(others, SLOT_SHARED)] = round(apart, SCORE_DIGITS)
+    return out
+
+
+def shared_told(shared: tuple[SharedRecord, Mapping[str, Mapping[str, float]]] | None, catalog: Catalog) -> dict[str, str]:
+    """What the choice over the kinds list is told of the line the question names, by its name in STATE: its entry in each
+    column it shares, as the sheet writes it. A large sheet's choice is shown the columns its readings read and not that
+    line: "who has the same manager as Kira Abbott" had her manager's people at 0.33 and none of the readings at 0.66."""
+    said = []
+    for shares, _term, others, lines in _shared(*shared, catalog) if shared is not None else ():
+        table, held, key = catalog.table(others.column.table), shares.column.position, others.column.position
+        entries = dict.fromkeys(text for i in lines if (text := table.written[held][i]))
+        said.append(f"{table.columns[key].name} {table.written[key][lines[0]]}: {table.columns[held].name} {', '.join(islice(entries, EXAMPLES))}")
+    return {SHARED_TOLD: "; ".join(said)} if said else {}
 
 
 # ------------------------------------------------------------------------------------------------- the weekday call
@@ -6456,21 +8441,41 @@ def preview(rows: Sequence[Sequence]) -> str:
     return text[:PREVIEW_CHARS]
 
 
+def choice_told(filled: Collection[str], scores: Mapping[str, float], catalog: Catalog) -> dict[str, str]:
+    """What the choice over a list is told of how the list's readings read the question, each rule by its name in STATE.
+    filled: the coordinates its programs fill; scores: the reading they were built from. Where one keeps rows by values
+    the question describes in words, what the among call was told of such words: the choice held "how many kids were
+    admitted" to be none of the readings at 0.79 beside "Age is at most 17", and at 0.24 told so. Where one groups by
+    ranges whose width the question does not state, that a width is the reading's to take: "the total of Umsatz for each
+    range of Preis (50 wide)" had 0.25 for "Umsatz nach Preisklasse" and none 0.68, and 0.96 told so (over 18 such
+    questions the right answers' share 0.74, and 0.93; 2026-12-25). Where one takes its lines from an end of time, that
+    first and last are by the dates: over a sheet in no order of time "第一筆訂單的訂單編號" (the first order's number) had
+    0.35 for the earliest order and 0.54 for the sheet's first line, and 0.98 told so (over 40 such questions the least
+    share of a right answer that stood on the list 0.35, and 0.92). Where one answers for each of the sheets alike the
+    question asks an answer for each of, that such a question names no one sheet: STATE says that a question that names
+    none asks about the one in view (TAB_IN_VIEW_CONVENTION)."""
+    ranges = scores.get(UNSTATED_WIDTH, 0.0) > 0 and any(name.startswith(f"{UNSTATED_WIDTH}:") for name in filled)
+    sheets = any(coordinate(SLOT_SPLIT, column) in filled for column in catalog.tab_columns)
+    read = {slot_of(name) for name in filled}
+    return {**({AMONG_TOLD: AMONG_RULE} if SLOT_AMONG in read else {}), **({RANGES_TOLD: RANGES_RULE} if ranges else {}), **({ORDERED_TOLD: ORDERED_RULE} if SLOT_ORDERED in read else {}),
+            **({TABS_TOLD: TABS_RULE} if sheets else {})}
+
+
 def choice_record(catalog: Catalog, question: str, listed: Sequence[tuple[str, Sequence[Sequence]]], active_sheet: str | None = None,
-                  programs: Sequence[Program] = ()) -> tuple[dict, dict]:
+                  programs: Sequence[Program] = (), told: Mapping[str, str] | None = None) -> tuple[dict, dict]:
     """(STATE, questions) of the choice over listed candidates, each (read-as sentence, rows), in decoder order: option
     r00 is the first, at most CHOOSE_K, and none. active_sheet: the client's tab in view (sheet_state). programs: the
     listed candidates' programs, in the same order; a workbook too large to show whole is shown in the columns they read
-    (read_tables), and a list that holds what a title or a note says is told as such (CHOICE_SAID). A column
-    of stamps is shown with its times where one of them reads the time of day, or answers with its cells: checked against
-    lines that showed the days alone, "how many responses came in before 9 am" found its right answer 0.07 likely and none
-    of them 0.91 (2026-12-25)."""
+    (read_tables), and a list that holds what a title or a note says is told as such (CHOICE_SAID). A column of days whose
+    cells write a time of day is shown with its times where one of the listed programs reads them (language.times_of): checked
+    against lines that showed the days alone, "how many responses came in before 9 am" found its right answer 0.07 likely
+    and none of them 0.91, and "how many calls came after 5 pm" none at 0.92 where the right one stood first on the list
+    (2026-12-25). told: what STATE says besides of how the list's readings read the question (choice_told)."""
     shown = told_apart([read_as for read_as, _rows in listed[:CHOOSE_K]])
     criteria = {f"r{at:02d}": f"{read_as} -> answer: {preview(rows)}" for at, (read_as, (_read_as, rows)) in enumerate(zip(shown, listed))}
     criteria[NONE] = CHOICE_NONE
-    times = frozenset(column for program in programs[:CHOOSE_K] for column in (*times_of(program), *(shown for shown in shown_of(program) if shown.position in catalog.table(shown.table).time_columns))
-                      if catalog.table(column.table).is_date_column(column.position))
-    state = sheet_state(catalog, question, active_sheet, times)
+    times = frozenset(column for program in programs[:CHOOSE_K] for column in times_of(program) if catalog.writes_times(column))
+    state = {**sheet_state(catalog, question, active_sheet, times), **(told or {})}
     whole = whole_tables(catalog, times=times)
     read = {} if whole else read_tables(catalog, programs[:CHOOSE_K], times)
     instruction = CHOICE_INSTRUCTION_WHOLE if whole else CHOICE_INSTRUCTION_READ if read else CHOICE_INSTRUCTION
@@ -7014,8 +9019,8 @@ def marked_kind(formula, mark: float, alike: bool) -> str:
     return WARNED if alike or mark < formula.flag else ANSWERED
 
 
-__all__ = ["AskedOn", "asked_on", "asked_on_record", "counted_period", "without_other_years", "ORDER_QUESTION", "order_record", "order_scores", "tie_record", "kinds_record", "kinds_scores", "absence_record", "whole_record", "signed_record", "compared_record", "COMPARED", "weekday_record", "part_record", "ANSWERED", "CHOOSE_K", "ERRED", "W", "WARNED",
+__all__ = ["AskedOn", "asked_on", "asked_on_record", "counted_period", "without_other_years", "ORDER_QUESTION", "order_record", "order_scores", "tie_record", "kinds_record", "kinds_scores", "absence_record", "asked_part_record", "asked_part_scores", "asked_size_record", "asked_size_scores", "whole_record", "signed_record", "compared_record", "COMPARED", "weekday_record", "part_record", "ANSWERED", "CHOOSE_K", "ERRED", "W", "WARNED",
            "AnswerChoice", "ReadingRecord", "answer_key", "answer_masses", "marked_beside", "marked_kind",
            "choice_record", "choose_answer", "convert_choice", "convert_record", "fused_reading", "reading_record", "said_record", "sheet_state", "side_record", "sided_fields",
-           "value_set_question", "value_set_scores", "note_record", "stated_record", "note_line", "says_note", "asked_rows", "none_record", "none_texts", "left_record", "left_text_record", "left_texts", "leftover_record", "scale_record", "table_scales", "group_records", "group_values", "group_line_records", "own_lines", "listing_marks", "listing_records", "number_marks", "number_records",
-           "cells_record", "cells_way", "peer_records", "peers_read", "thousands_meant", "digits_record", "years_meant"]
+           "value_set_question", "value_set_scores", "note_record", "stated_record", "note_line", "says_note", "asked_rows", "none_record", "none_texts", "left_record", "left_text_record", "left_texts", "leftover_record", "scale_record", "other_scale_questions", "table_scales", "group_records", "group_values", "group_line_records", "own_lines", "listing_marks", "listing_records",
+           "cells_record", "cells_way", "peer_records", "peers_read", "StepsAsked", "step_records", "steps_read"]

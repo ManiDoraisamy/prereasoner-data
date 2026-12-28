@@ -741,7 +741,7 @@ def test_a_run_that_adds_unmarked_answers_is_kept_only_under_a_formula_fitted_on
 
     def record(key, level, right=True, mark=0.9, mass=2.0):
         return {"id": key, "level": level, "mark": mark, "pick": 0, "listed_right": [right], "miss": None, "error": None,
-                "decided": [{"list": "stock", "right": right, "alike": False, "differs": False, "fresh": False, "another": False, "apart": False, "as_asked": [],
+                "decided": [{"list": "stock", "right": right, "alike": False, "differs": False, "unstated": False, "over": [],
                              "mark": mark, "kind": "answered", "facts": {"mass": mass}}]}
 
     held = {"a": record("a", "likely_correct"), "b": record("b", "likely_wrong")}
@@ -772,7 +772,7 @@ def test_a_set_the_mark_formula_is_not_fitted_on_owes_no_refit() -> None:
 
     def record(key, level, right=True):
         return {"id": key, "level": level, "mark": 0.9, "pick": 0, "listed_right": [right], "miss": None, "error": None,
-                "decided": [{"list": "stock", "right": right, "alike": False, "differs": False, "fresh": False, "another": False, "apart": False, "as_asked": [],
+                "decided": [{"list": "stock", "right": right, "alike": False, "differs": False, "unstated": False, "over": [],
                              "mark": 0.9, "kind": "answered", "facts": {"mass": 2.0}}]}
 
     held = {"a": record("a", "likely_correct"), "b": record("b", "likely_wrong")}

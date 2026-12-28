@@ -19,8 +19,10 @@ becomes the lines, or the columns, of a sheet of its own, compiled as any sheet 
                 town and year, each county's own line adding up its towns)
   by period     each entity of a long table a line, each period its lines are of a column for each figure ("which insurer
                 gained the most members between 2015 and 2024?" of a line an insurer and year)
-  by change     each figure's change from the period before, a line a period, of a question about the steps themselves
-                ("did employment go up every single year?", "which year saw the biggest drop from the year before?")
+  by change     each figure's change from the step in time before, a line a step, of a question about the steps themselves
+                ("did employment go up every single year?", "which year saw the biggest drop from the year before?"): the
+                days, months or years its cells or its headings write, or what a call of its own reads to name steps
+                (Steps: "Q1 2021", "2011-12", "KW 12", "March", a matchday's number), a sheet for each size of them
   by item       each item a column's cells list a line, with the number its bracket holds ("how many goals did Lee score?" of
                 scorers written "Day, Lee (2)"), of a question about the items themselves
   by pair       each two items of one cell a line, of a question who stands beside whom ("who has worked with Ann Lee?")
@@ -44,7 +46,7 @@ from engine.sheet.names import (HEADER, KEY, LABEL, MEASURE, NOTE, PEER, RECORD,
                                 TITLE, TOTAL, V_DATE, V_NUMBER, V_TEXT)
 from engine.sheet.payload import TabPayload, WorkbookPayload
 from engine.sheet.peers import peer_groups, says_something
-from engine.sheet.values import lettered_number, parse_number, year_number
+from engine.sheet.values import COMMA, by_point, decimal_mark, lettered_number, parse_number, stamp_seconds, suffixed_number, year_number
 
 BY_COLUMN = "by column"
 BY_GROUP = "by group"
@@ -64,8 +66,14 @@ HEADING_TOTALS = 0.8      # headings are lines of their own by their totals wher
 PERIOD_COLUMNS = 160      # and the most columns of figures it may then have, each figure one a period
 ARRANGED_TABLES = 12      # the most tables of a workbook laid out anew
 LISTS_MOST = 6            # and the most columns of lists laid out by their items, the first ones; of groups of columns by their cells
-ARRANGED_SHEETS = 1_000   # more than the sheets one workbook is ever laid out in (at most 468 by the limits above)
+CHANGES_MOST = 8          # and the most sizes of steps in time a table's figures are laid out by change between, the smallest first
+ARRANGED_SHEETS = 1_000   # more than the sheets one workbook is ever laid out in (at most 636 by the limits above)
 CHANGED_SHARES = 12       # the most figures whose changes stand as a percent of the period before too
+STEPS_FEWEST = 3          # a figure runs through at least so many steps in time
+EARLIEST = "early"        # which of a column's or the headings' steps in time stands first on the sheet, as a call of its own
+LATEST = "late"           # reads it (Steps)
+BY_LINES = "lines"        # whose steps are the larger where the lines and the headings over them both name some: a line's (a
+BY_HEADINGS = "heads"     # year a line, its months over the columns), or a heading's
 STEADY = 0.9              # words say something of the entity itself where this share of the entities hold one value of them
 REPEATED = 0.6            # headings hold the same lines where this share of each one's labels stands under others too
 
@@ -88,6 +96,23 @@ class Step:
 
 
 @dataclass(frozen=True, slots=True)
+class Steps:
+    """What of a table names the steps its figures follow one another by, in time or up a ladder, as a call of its own read it
+    (engine/program/closed.py step_records, steps_read). The days, months and years that cells and headings write name some
+    unasked; what a person writes as a text or a number, "Q1 2021", "2011-12", "KW 12", "March" or matchday 3, is a step by
+    what the column is of, and the sheet's own listing is all that orders it. ``columns``: {a sheet column whose cells were
+    asked about: EARLIEST or LATEST, whichever step stands first there, "" where they name none (the year a shop was
+    founded)}. ``headings``: {a level of the headings over the figures: its steps in the order of time}. ``apart``: of two
+    columns, the smaller steps start anew in each of the larger (the rounds of a season), and none follows the last one of
+    the larger before it, as January does December. ``larger``: whose are the larger steps, of a table whose lines and
+    headings both name some (BY_LINES, BY_HEADINGS), "" where no line's or column's run on into the next one's."""
+    columns: Mapping[int, str] = field(default_factory=dict)
+    headings: Mapping[int, tuple[str, ...]] = field(default_factory=dict)
+    apart: bool = False
+    larger: str = ""
+
+
+@dataclass(frozen=True, slots=True)
 class Layout:
     """What a sheet laid out anew is of: the table, by its tab and its place in it, as its step's label calls it
     (``table``: "Table 20", "table 2 of Table 20" where the tab holds several, "the main lines of Table 20" laid out again,
@@ -102,8 +127,10 @@ class Layout:
     cell's own, the headings it stands under and the cell, and not its line's; 0 of any other. ``kept``: a cell of each of
     the sheet's lines that is of a record of the table, no total there and none here, whatever its figures add up to
     (compile_tab's kept). ``summed``: a cell of each line that is a total of the table, with the first and the last row of
-    the lines it stands for (compile_tab's summed). ``lists``: what the whole numbers with a mark between them that its
-    columns write were read to be in the table (compile_tab's lists; Column.numbers)."""
+    the lines it stands for (compile_tab's summed). ``marks``: what the whole numbers with a mark between them that its
+    columns write were read to be in the table, and how surely (compile_workbook's marks; Column.numbers, Column.sure).
+    ``totals``: each of its columns that is a line, or of lines, the table sets apart as a total, by its place on the
+    sheet, with the places of the columns of the lines it stands for (compile_tab's totals)."""
     tab: str
     index: int
     table: str
@@ -117,7 +144,8 @@ class Layout:
     own: int = 0
     kept: frozenset[tuple[int, int]] = frozenset()
     summed: Mapping[tuple[int, int], tuple[int, int]] = field(default_factory=dict)
-    lists: Mapping[int, str] = field(default_factory=dict)
+    marks: Mapping[int, tuple[str, float]] = field(default_factory=dict)
+    totals: Mapping[int, tuple[int, ...]] = field(default_factory=dict)
 
     @property
     def said(self) -> str:
@@ -153,7 +181,7 @@ def _label(table: Table, lines: list[Line], apart: Collection[Column] = ()) -> C
     return first if cells and all(cell.kind == V_NUMBER and year_number(cell.value) for cell in cells) else None
 
 
-def _figures(table: Table, label: Column) -> list[Column]:
+def _figures(table: Table, label: Column | None) -> list[Column]:
     return [column for column in table.columns if column is not label and column.col >= 0 and column.filled
             and (column.role in (MEASURE, PEER, ROW_TOTAL) or column.kind == V_NUMBER)]
 
@@ -178,11 +206,15 @@ def _years(names) -> bool:
 
 
 def _in_full(cell: Cell):
-    """A cell as the sheet writes it, but a number whose letters only the workbook's loading reads ("€110.5M", "2.4m":
-    "CHF 1'200.00": compiler._read_lettered) as the number itself: the laid out sheet is compiled by its cells alone, where those would
-    be text."""
-    read = lettered_number(cell.raw) if cell.kind == V_NUMBER and isinstance(cell.raw, str) else None
-    return cell.value if read is not None and (read[2] or read[0] != cell.value) else cell.raw
+    """A cell as the sheet writes it, but a number whose letters stand before it ("Rs. 45,000") or are read only by the
+    workbook's loading ("€110.5M", "2.4m", "kr 40": compiler._read_lettered) as the number itself, and one its column reads
+    by a comma before the decimals ("1.234,50 €") as the point reads it ("1,234.50 €"): the laid out sheet is compiled by
+    its cells alone, where those would be text, or another number."""
+    if cell.kind != V_NUMBER or not isinstance(cell.raw, str):
+        return cell.raw
+    written = by_point(cell.raw) if decimal_mark(cell.raw, cell.value) == COMMA else cell.raw
+    read = lettered_number(written)
+    return cell.value if read is not None and (read[2] or read[0] != cell.value or suffixed_number(written) is None) else written
 
 
 class _Sheet:
@@ -203,8 +235,9 @@ class _Sheet:
                                                  # of the first heading it stands under, 0 where all stand under one
         self.kept: set[tuple[int, int]] = set()  # a cell of each line of the sheet that is of records of the table alone
         self.summed: dict[tuple[int, int], tuple[int, int]] = {}     # and of each that is a total of the table: its lines' first and last row
-        self.numbers = {column.col: column.numbers for column in table.columns if column.numbers}
-        self.lists: dict[int, str] = {}          # what the numbers of its columns were read to be there (Layout.lists)
+        self.numbers = {column.col: (column.numbers, column.sure) for column in table.columns if column.numbers}
+        self.marks: dict[int, tuple[str, float]] = {}     # what the numbers of its columns were read to be there (Layout.marks)
+        self.totals: dict[int, tuple[int, ...]] = {}     # its columns that are totals there, and those of the lines each stands for (Layout.totals)
 
     def row(self, cells, *lines: Line) -> None:
         """The next line of the sheet; ``lines``: the table's lines it is of, where it is of any."""
@@ -216,7 +249,7 @@ class _Sheet:
                 if written:
                     self.formats[(len(self.rows) + 1, at)] = written
                 if cell.col in self.numbers:
-                    self.lists.setdefault(at, self.numbers[cell.col])
+                    self.marks.setdefault(at, self.numbers[cell.col])
                 cell = _in_full(cell)
             out.append("" if cell is None else cell)
         self.rows.append(out)
@@ -285,6 +318,7 @@ def by_column(table: Table, tab: TabPayload, alike: Collection[tuple[Column, ...
     heads = ["Year" if held is years else "" for held in levels]
     sheet = _Sheet(table, tab)
     sheet.row(["Year" if _years(called) else "", *(head or f"Heading {at + 1 - sum(map(bool, heads[:at]))}" for at, head in enumerate(heads)), *names])
+    sheet.totals = {len(heads) + 2 + at: tuple(len(heads) + 2 + one for one in added) for at, added in _totals_among(lines).items()}
     for at, (column, name) in enumerate(zip(figures, called)):
         sheet.row([name, *(held[at] for held in levels), *(line.cells.get(column.position) for line in lines)])
     return sheet
@@ -306,6 +340,7 @@ def by_group(table: Table, tab: TabPayload, alike: Collection[tuple[Column, ...]
         return None
     sheet = _Sheet(table, tab)
     sheet.row(["Year" if _years(groups) else "", *(f"{name}: {' '.join(part)}" for name in names for part in under)])
+    sheet.totals = {2 + at * len(under) + part: tuple(2 + one * len(under) + part for one in added) for at, added in _totals_among(lines).items() for part in range(len(under))}
     for group in groups:
         sheet.row([group, *(line.cells.get(paths[(group, *part)].position) for line in lines for part in under)])
     return sheet
@@ -340,6 +375,14 @@ def by_heading(table: Table, tab: TabPayload) -> _Sheet | None:
     called = [" ".join(_path(column)) for column in figures]
     sheet = _Sheet(table, tab)
     sheet.row([*("" if at != levels[-1] else _clean(label.name) for at in levels), *(called if own else ()), *(f"{name}: {figure}" for name in repeated for figure in called)])
+    # a repeated label is a total where it is one under each of its headings, and a heading's own figures are where it is a line set apart
+    first = {name: len(sheet.rows[-1]) - (len(repeated) - at) * len(figures) + 1 for at, name in enumerate(repeated)}
+    stands = {id(lines[at]): {_written(lines[one], label.position) for one in added} for at, added in _totals_among(lines).items()}
+    named = {name: [under[heading][name] for heading in headings if name in under[heading]] for name in repeated}
+    for start, held in ([(len(levels) + 1, [own[heading] for heading in headings if heading in own])] if own else []) + [(first[name], named[name]) for name in repeated]:
+        if all(id(line) in stands for line in held):
+            members = [first[name] for name in repeated if first[name] != start and any(name in stands[id(line)] for line in held)]
+            sheet.totals.update((start + at, tuple(one + at for one in members)) for at in range(len(figures)))
     for heading in headings:
         cells = [heading[at] if at < len(heading) else "" for at in levels]
         if own:
@@ -353,8 +396,11 @@ def by_heading(table: Table, tab: TabPayload) -> _Sheet | None:
 
 def _stands_for(lines: list[Line], at: int) -> tuple[int, int] | None:
     """The first and the last place in ``lines`` of those a printed total stands for: the lines under its headings right over
-    it, back to the total before it there; or right under it where none stand over it. None where there are none."""
+    it, back to the total before it there, or right under it, whichever are named as its own (Line.summed); where neither
+    are, those over it, or under it where none stand over it. None where there are none. "Lee Hart", printed over his two
+    people as "Kim Shaw" is over hers, was told of as hers (made-up lists, 2026-12-28)."""
     bands = lines[at].section[:len(lines[at].section) - lines[at].summed]
+    runs = []
     for step in (-1, 1):
         run = []
         for place in range(at + step, len(lines) if step > 0 else -1, step):
@@ -364,8 +410,19 @@ def _stands_for(lines: list[Line], at: int) -> tuple[int, int] | None:
                 break
             run.append(place)
         if any(lines[place].role == RECORD for place in run):
-            return min(run), max(run)
-    return None
+            runs.append(run)
+    own = [run for run in runs if any(lines[at].label in lines[place].section[len(lines[place].section) - lines[place].summed:] for place in run)]
+    return next(((min(run), max(run)) for run in own or runs), None)
+
+
+def _totals_among(lines: list[Line]) -> dict[int, tuple[int, ...]]:
+    """{the place in ``lines`` of each printed total: the places of the records it stands for (_stands_for)}, none of a total of totals."""
+    out = {}
+    for at, line in enumerate(lines):
+        if line.role in (SUBTOTAL, TOTAL):
+            run = _stands_for(lines, at)
+            out[at] = tuple(place for place in range(run[0], run[1] + 1) if lines[place].role == RECORD) if run is not None else ()
+    return out
 
 
 def with_headings(table: Table, tab: TabPayload) -> _Sheet | None:
@@ -451,6 +508,32 @@ def _period_of(cell: Cell | None) -> str | None:
     return None
 
 
+def _moment(cell: Cell) -> tuple[str, int]:
+    """When a period column's cell is: the first day it names (of a day of no year its month and day alone) and the time of
+    day it writes beside it, in seconds."""
+    if cell.kind == V_NUMBER:
+        return f"{int(cell.value):04d}-01-01", 0
+    clock = cell.period.clock if cell.period.clock is not None else stamp_seconds(cell.raw)
+    return cell.period.start or f"{cell.period.month or 0:02d}-{cell.period.day or 0:02d}", clock or 0
+
+
+def _in_time(cells: Sequence[Cell]) -> list[int]:
+    """The place in time of each cell of a period column, the earliest first. A download of share prices, a bank's statement
+    and many a register list the latest line first, and each figure was taken from the line above it, the one after it in
+    time: "on how many days did the price go up" was the days it fell, with no warning (made-up sheets, 2026-12-27: ten
+    of eighteen questions). Cells of one moment stand as the sheet lists them, from its last line up where it lists the
+    latest first, and so do all of a column whose cells name no year."""
+    moments = [_moment(cell) for cell in cells]
+    earlier = sum((above > below) - (above < below) for above, below in zip(moments, moments[1:]))
+    order = list(range(len(cells)))[::-1 if earlier > 0 else 1]
+    if all(len(day) == 10 for day, _clock in moments):
+        order.sort(key=moments.__getitem__)
+    places = [0] * len(cells)
+    for place, at in enumerate(order):
+        places[at] = place
+    return places
+
+
 def _entity(table: Table, periods: list[str], named: dict[int, list[str]], text: list[Column], codes: list[Column]) -> list[Column] | None:
     """The fewest columns that with the period name one line each: the text columns, then the codes where those do not,
     each left out again where the others name the lines without it."""
@@ -518,7 +601,8 @@ def by_period(table: Table, tab: TabPayload) -> _Sheet | None:
         if not figures or len(held) * len(figures) >= PERIOD_COLUMNS:
             return None
         first = [*sorted(entity, key=lambda key: key.position), *beside]
-        order = sorted(held, key=lambda name: (float(name) if name.isdigit() else 0.0, periods.index(name)))
+        place = _in_time([line.cells[column.position] for line in lines])
+        order = sorted(held, key=lambda name: place[periods.index(name)])
         sheet = _Sheet(table, tab)
         if len(figures) > 1:
             sheet.row([*("" for _label in first), *(" ".join(_path(figure)) if at == 0 else "" for figure in figures for at in range(len(order)))])
@@ -539,97 +623,292 @@ def by_period(table: Table, tab: TabPayload) -> _Sheet | None:
     return None
 
 
-def _series(table: Table) -> tuple[list[str], str, list[tuple[tuple, list[tuple[str, dict[str, Cell]]]]]] | None:
-    """A table's figures as they run through its periods: (the names of the columns that say whose they are and what is
-    said of the entity itself (_of_the_entity), the periods' own name, [(whose, [(period, {figure: cell}) in order])]). The
-    periods stand in a column ("Year"), whose lines that name none are no step, or over the figure columns ("Operating
-    revenue" over 2005 to 2009)."""
+@dataclass(frozen=True, slots=True)
+class MayStep:
+    """What of a table may name steps in time its figures follow one another by, for a call of its own to say (Steps).
+    ``columns``: those of days, months or years, of words that name or sort the lines, and of whole numbers that only rise
+    or only fall from one different one to the next. ``headings``: {a level of the headings over the figures: its different
+    texts, left to right}, but one of years, which are steps unasked (``years``: there is such a level). ``depth``: how many
+    levels of headings stand over them. All empty of a table with no figure beside what may name one."""
+    columns: tuple[Column, ...] = ()
+    headings: Mapping[int, tuple[str, ...]] = field(default_factory=dict)
+    years: bool = False
+    depth: int = 0
+
+
+def may_step(table: Table) -> MayStep:
+    own = [column for column in table.columns if column.col >= 0 and column.filled]
+    columns = tuple(column for column in own if _dated(table.lines, column) or column.kind == V_TEXT and column.role in (KEY, LABEL) and len({_written(line, column.position) for line in table.lines}) > 1
+                    or column.kind == V_NUMBER and _runs_one_way(table, column))
+    figures = [column for column in _figures(table, None) if not _dated(table.lines, column)]
+    paths = [_path(column) for column in figures]
+    depth = max(map(len, paths), default=0)
+    texts = {at: tuple(dict.fromkeys(path[at] for path in paths if len(path) > at)) for at in range(depth)}
+    of_years = {at for at, held in texts.items() if _years(held) or sum(_years([text]) for text in held) >= STEPS_FEWEST}
+    headings = {at: held for at, held in texts.items() if at not in of_years and len(held) >= (STEPS_FEWEST if depth == 1 else 2)}
+    return MayStep(columns, headings, bool(of_years), depth) if headings or any(column is not figure for figure in figures for column in columns) else MayStep()
+
+
+def _dated(lines: Sequence[Line], column: Column) -> dict[int, str]:
+    """{a line's id: the period its cell names} of a column of days, months or years; empty of any other."""
+    held = {id(line): period for line in lines if (period := _period_of(line.cells.get(column.position))) is not None}
+    return held if len(held) >= STEPS_FEWEST and len(held) * 2 >= len(lines) else {}
+
+
+def _runs_one_way(table: Table, column: Column) -> bool:
+    """Whether a column holds whole numbers that only rise, or only fall, from one different one to the next down the lines:
+    a week's, a matchday's or a lap's number, the ones of each season again."""
+    held = [line.cells[column.position].value for line in table.lines if column.position in line.cells and line.cells[column.position].kind == V_NUMBER]
+    order = list(dict.fromkeys(held))
+    return len(order) >= STEPS_FEWEST and all(float(value).is_integer() for value in order) and order in (sorted(order), sorted(order, reverse=True))
+
+
+@dataclass(frozen=True, slots=True)
+class _Level:
+    """The steps in time a column's cells name: of each line, by its id, the step as the cell writes it and the line's place
+    in time by them. ``dated``: they are days, months or years; ``read``: a call read them as steps (Steps.columns)."""
+    column: Column
+    names: Mapping[int, str]
+    places: Mapping[int, int]
+    dated: bool
+    read: bool
+
+    @property
+    def called(self) -> str:
+        return "Year" if _years(self.names.values()) else _clean(self.column.name)
+
+    def shown(self, line: Line) -> str | Cell:
+        cell = line.cells[self.column.position]
+        return cell if cell.kind == V_NUMBER and not self.dated else self.names[id(line)]
+
+
+@dataclass(frozen=True, slots=True)
+class _Series:
+    """A table's figures as they run through steps in time of one size: ``whose``, the columns that say whose they are and
+    what is said of the entity itself (_of_the_entity); ``steps``, those that name a line's step, the larger ones it is of
+    before it; ``runs``, [(whose, [(the step's names, {figure: cell}) in the order of time])]; ``of``: what a step before this one
+    is called where smaller steps run through a sheet of their own ("Week", "column"), "line" of the smallest."""
+    whose: list[str]
+    steps: list[str]
+    runs: list[tuple[tuple, list[tuple[tuple, dict[str, Cell]]]]]
+    of: str = "line"
+
+
+def _levels(table: Table, lines: list[Line], read: Steps) -> list[_Level]:
+    """The columns whose cells name steps in time, the larger steps first: years, then the ones that change least often from
+    one line to the next, as a sheet lists the months under their year. What a call read as a step and no cell writes as a
+    day, a month or a year is ordered by the sheet's own listing; a cell none of the table's records holds ("Total") is no step."""
+    out = []
+    for column in table.columns:
+        said = read.columns.get(column.col)
+        if column.col < 0 or not column.filled or said == "":
+            continue
+        names = _dated(lines, column)
+        if names:
+            held = [line for line in lines if id(line) in names]
+            out.append(_Level(column, names, dict(zip(map(id, held), _in_time([line.cells[column.position] for line in held]))), True, said is not None))
+        elif said:
+            records = {_written(line, column.position) for line in table.lines} - {""}
+            names = {id(line): text for line in lines if (text := _written(line, column.position)) in records}
+            if len(names) >= STEPS_FEWEST and len(names) * 2 >= len(lines):
+                out.append(_Level(column, names, {line: at if said == EARLIEST else -at for at, line in enumerate(names)}, False, True))
+
+    def size(level: _Level) -> tuple:
+        held = [level.names[id(line)] for line in lines if id(line) in level.names]
+        return not _years(held), sum(one != other for one, other in zip(held, held[1:])), level.dated, -level.column.position
+    return sorted(out, key=size)
+
+
+def _told_apart(table: Table, lines: list[Line], levels: list[_Level], under: Mapping[int, tuple]) -> tuple[list[_Level], list[Line], list[Column]] | None:
+    """(the steps, the larger first; the lines that name one; the columns that say whose they are) that name one line each
+    together: the smallest steps alone where they do ("2024-03-05"), the fewest of the larger ones a call read beside them
+    ("March" of 2023 and of 2024), or whose the line is too (_entity)."""
+    own = [column for column in table.columns if column.col >= 0 and column.filled]
+    for at in reversed(range(len(levels))):
+        smallest = levels[at]
+        held = [line for line in lines if id(line) in smallest.names]
+        used = [level for level in levels[:at] if level.read and all(id(line) in level.names for line in held)]
+        named = {column.position: [_written(line, column.position) for line in held] for column in own}
+
+        def stands(larger: Sequence[_Level], keys: Sequence[Column] = ()) -> list[str]:
+            return ["|".join((*under[id(line)], *(level.names[id(line)] for level in (*larger, smallest)), *(named[key.position][place] for key in keys))) for place, line in enumerate(held)]
+        keys: list[Column] | None = []
+        if len(set(stands(()))) == len(held):
+            used = []
+        elif len(set(stands(used))) < len(held):
+            steps = {level.column.position for level in levels if level is smallest or level.read}
+            others = [column for column in own if column.position not in steps]
+            text = [column for column in others if column.kind == V_TEXT and column.role in (KEY, LABEL)]
+            keys = _entity(table, stands(used), named, text, [column for column in others if column.kind == V_NUMBER and len(set(named[column.position])) * 2 <= len(held)])
+            if keys is None:
+                continue
+        for level in reversed(used[:]):
+            fewer = [other for other in used if other is not level]
+            if len(set(stands(fewer, keys))) == len(held):
+                used = fewer
+        if len({tuple(level.names[id(line)] for level in (*used, smallest)) for line in held}) >= STEPS_FEWEST:
+            return [*used, smallest], held, keys
+    return None
+
+
+def _in_order(run: list[Line], larger: Sequence[_Level], level: _Level) -> list[Line]:
+    """An entity's lines, as the sheet lists them, in the order of time: by their own steps, and those by the larger steps
+    they are of, each of which stands where its first line does. The months of a year that starts in April run on from
+    December into the next one's January by the sheet's own listing, not by the first year's."""
+    places = [(line, level.places[id(line)]) for line in run]
+    out = [line for line, _place in sorted(places, key=lambda one: one[1])]
+    for at in reversed(range(len(larger))):
+        first: dict[tuple, int] = {}
+        within = lambda line, upto=at + 1: tuple(one.names[id(line)] for one in larger[:upto])     # noqa: E731
+        for line in run:
+            first.setdefault(within(line), larger[at].places[id(line)])
+        out.sort(key=lambda line: first[within(line)])
+    return out
+
+
+def _under_steps(column: Column, years: bool, levels: Mapping[int, tuple[str, ...]]) -> tuple[tuple[int, ...], tuple[str, ...], str] | None:
+    """(the place in time, the names, what is left of the headings) of the step a figure column stands under: the one year
+    among its headings, where ``years`` are read, and its heading at each of the ``levels`` read as steps; None of a column
+    under none of one of them ("Total" beside "Jan" to "Dec")."""
+    path = _path(column)
+    year = [at for at, part in enumerate(path) if at not in levels and _years([part])] if years else []
+    if len(year) != years or any(at >= len(path) or path[at] not in names for at, names in levels.items()):
+        return None
+    called = [path[at].removesuffix(".0") for at in year]
+    return ((*map(int, called), *(names.index(path[at]) for at, names in levels.items())), (*called, *(path[at] for at in levels)),
+            " ".join(part for at, part in enumerate(path) if at not in year and at not in levels))
+
+
+def _across(table: Table, figures: list[Column], levels: Mapping[int, tuple[str, ...]]) -> tuple[list[str], list[tuple[tuple[str, ...], dict[str, Column]]]] | None:
+    """The steps the headings over the figures name: (what each level of them is called, [(a step's names, {figure: its
+    column}) in the order of time]), by the years they write and the ``levels`` read as steps; None where no figure stands
+    under STEPS_FEWEST of them."""
+    years = any(len([part for at, part in enumerate(_path(column)) if at not in levels and _years([part])]) == 1 for column in figures)
+    if not years and not levels:
+        return None
+    held = [(column, step) for column in figures if (step := _under_steps(column, years, levels)) is not None]
+    stands: dict[str, list[tuple[tuple[int, ...], Column]]] = {}
+    for column, (place, _names, rest) in held:
+        stands.setdefault(rest, []).append((place, column))
+    runs = {name: run for name, cells in stands.items() if len(run := dict(cells)) == len(cells) >= STEPS_FEWEST}     # none of a figure that stands twice under one step
+    if not runs:
+        return None
+    titles = table.context.titles
+    called = {name: name or (titles[0][1] if len(titles) == 1 else "") or "figure" for name in runs}
+    names = {place: names for _column, (place, names, _rest) in held}
+    return ([*(["Year"] if years else []), *(f"Column heading {at}" if len(levels) > 1 else "Column heading" for at in range(1, len(levels) + 1))],
+            [(names[place], {called[name]: run[place] for name, run in runs.items() if place in run}) for place in sorted({place for run in runs.values() for place in run})])
+
+
+def _series(table: Table, read: Steps = Steps()) -> list[_Series]:
+    """A table's figures as they run through the steps in time its cells and its headings name, the smallest steps first: a
+    line a day; the months of several years, each after the one before it, over the new year too, and each month from year to
+    year; a line a year with its months over the columns, both ways. A step stands in a column ("Year", "Quarter"), whose
+    lines that name none are no step, or over the figure columns ("Operating revenue" over 2005 to 2009, "Jan" to "Dec")."""
     lines = _lines(table)
     own = [column for column in table.columns if column.col >= 0 and column.filled]
     depth = max((len(line.section) for line in lines), default=0)
     heads = [f"Heading {at + 1}" for at in range(depth)] if depth > 1 else [""] * depth
     under = {id(line): tuple(_clean(line.section[at]) if at < len(line.section) else "" for at in range(depth)) for line in lines}
-    for column in own:
-        held = [(line, period) for line in lines if (period := _period_of(line.cells.get(column.position))) is not None]
-        if len(held) < 3 or len(held) * 2 < len(lines) or len({period for _line, period in held}) < 3:
-            continue
-        others = [other for other in own if other is not column]
-        named = {other.position: [_written(line, other.position) for line, _period in held] for other in others}
-        text = [other for other in others if other.kind == V_TEXT and other.role in (KEY, LABEL)]
-        codes = [other for other in others if other.kind == V_NUMBER and len(set(named[other.position])) * 2 <= len(held)]
-        periods = [period for _line, period in held]
-        stands = [f"{'|'.join(under[id(line)])}|{period}" for line, period in held]     # a heading's lines are its own
-        keys = [] if len(set(stands)) == len(stands) else _entity(table, stands, named, text, codes)
-        if keys is None:
-            continue
-        figures = [other for other in others if other.kind == V_NUMBER and other not in keys]
-        if not figures:
-            continue
-        entities = [(*under[id(line)], *(named[key.position][at] for key in keys)) for at, (line, _period) in enumerate(held)]
-        beside = [other for other in text if other not in keys and _of_the_entity(other, _values_of(named[other.position], entities))] if len(set(entities)) > 1 else []
-        of: dict[tuple, list[tuple[str, Line]]] = {}
-        for entity, (line, period) in zip(entities, held):
-            of.setdefault(entity, []).append((period, line))
-        if all(period.isdigit() for period in periods):
-            for run in of.values():
-                run.sort(key=lambda step: int(step[0]))
-        return [*heads, *(_clean(name.name) for name in (*keys, *beside))], _clean(column.name) if not _years(periods) else "Year", [
-            ((*entity, *(_latest([line for _period, line in run], other.position) for other in beside)),
-             [(period, {" ".join(_path(figure)): line.cells[figure.position] for figure in figures if figure.position in line.cells}) for period, line in run])
-            for entity, run in of.items()]
+    levels = _levels(table, lines, read)
+    stepped = [level for level in levels if level.read]
+    told = _told_apart(table, lines, levels, under)
+    out: list[_Series] = []
+    chained: tuple[list[str], list[str], list[tuple[tuple, list[tuple[tuple, Line]]]]] | None = None     # the lines as they run through their smallest steps: whose, their steps, the runs
+    if told is not None:
+        steps, held, keys = told
+        held_by = {level.column.position for level in (*stepped, steps[-1])}
+        text = [column for column in own if column.kind == V_TEXT and column.role in (KEY, LABEL) and column.position not in held_by and column not in keys]
+        figures = [column for column in own if column.kind == V_NUMBER and column not in keys and column.position not in held_by]
+        for at in reversed(range(len(steps))) if figures else ():
+            level, smaller, larger = steps[at], steps[at + 1:], steps[:at]
+            if smaller and len(set(level.names.values())) < STEPS_FEWEST:
+                continue
+            whose, larger = [*smaller, *(larger if read.apart else ())], [] if read.apart else larger
+            beside_it = [one for one in stepped if one not in (*whose, level) and levels.index(one) < levels.index(level) and all(id(line) in one.names for line in held)] if not smaller else larger
+            entities = [(*under[id(line)], *(_written(line, key.position) for key in keys), *(one.names[id(line)] for one in whose)) for line in held]
+            beside = [column for column in text if _of_the_entity(column, _values_of([_written(line, column.position) for line in held], entities))] if len(set(entities)) > 1 else []
+            of: dict[tuple, list[Line]] = {}
+            for entity, line in zip(entities, held):
+                of.setdefault(entity, []).append(line)
+            runs = []
+            for entity, run in of.items():
+                run = _in_order(run, larger, level)
+                said = (*entity[:depth + len(keys)], *(one.shown(run[0]) for one in whose), *(_latest(run, column.position) for column in beside))
+                runs.append((said, [((*(one.shown(line) for one in beside_it), level.shown(line)), line) for line in run]))
+            names = [*heads, *(_clean(key.name) for key in keys), *(one.called for one in whose), *(_clean(column.name) for column in beside)]
+            named = [*(one.called for one in beside_it), level.called]
+            if not smaller:
+                chained = names, named, runs
+            out.append(_Series(names, named, [(said, [(step, {" ".join(_path(figure)): line.cells[figure.position] for figure in figures if figure.position in line.cells}) for step, line in run]) for said, run in runs],
+                               "line" if not smaller else level.called))
     label = _label(table, lines)
-    if label is None:
-        return None
-    runs: dict[str, dict[str, Column]] = {}
-    for column in _figures(table, label):
-        path = _path(column)
-        years = [part for part in path if _years([part])]
-        if len(years) == 1:
-            runs.setdefault(" ".join(part for part in path if part != years[0]), {}).setdefault(years[0].removesuffix(".0"), column)
-    runs = {name: run for name, run in runs.items() if len(run) >= 3}
-    if not runs:
-        return None
-    order = sorted({year for run in runs.values() for year in run}, key=int)
-    called = {name: name or (table.context.titles[0][1] if len(table.context.titles) == 1 else "") or "figure" for name in runs}
-    return [*heads, _clean(label.name)], "Year", [((*under[id(line)], _written(line, label.position)), [
-        (year, {called[name]: line.cells[run[year].position] for name, run in runs.items() if year in run and run[year].position in line.cells}) for year in order]) for line in lines]
+    naming = [column for column in own if column.kind == V_TEXT and column.role in (KEY, LABEL) or column.position in {level.column.position for level in stepped}] or ([label] if label is not None else [])
+    figures = [column for column in _figures(table, label) if column not in naming]
+    over = [found for found in (_across(table, figures, read.headings) if read.headings else None, _across(table, figures, {})) if found is not None]
+    if not naming or not over or out and not (read.columns or read.headings):
+        return out
+
+    def run_through(runs, steps, lines_first: bool) -> list:
+        """Each run's figures under each of the headings' ``steps`` in turn, of one line after another or of one step after another."""
+        cells = lambda line, by: {figure: line.cells[column.position] for figure, column in by.items() if column.position in line.cells}     # noqa: E731
+        return [(said, [((*own_step, *names), cells(line, by)) for own_step, line in run for names, by in steps] if lines_first
+                 else [((*names, *own_step), cells(line, by)) for names, by in steps for own_step, line in run]) for said, run in runs]
+    alone = [((*under[id(line)], *(_written(line, column.position) for column in naming)), [((), line)]) for line in lines]
+    whose = [*heads, *(_clean(column.name) for column in naming)]
+    by_heading = [_Series(whose, called, run_through(alone, steps, True), "line" if at == 0 and not (chained and read.larger == BY_HEADINGS) else "column") for at, (called, steps) in enumerate(over)]
+    if chained is None or not read.larger:
+        return [*out, *by_heading]
+    names, own_steps, runs = chained
+    called, steps = over[0]
+    if read.larger == BY_LINES:
+        return [_Series(names, [*own_steps, *called], run_through(runs, steps, True)), *(replace(one, of=own_steps[-1]) if one.of == "line" else one for one in out)]
+    return [_Series(names, [*called, *own_steps], run_through(runs, steps, False)), *by_heading]
 
 
-def by_change(table: Table, tab: TabPayload) -> _Sheet | None:
-    """Each figure less the same figure of the period before it, a line a period, beside whose it is; the first period of
-    each has none and is no line. The percent of it the change is stands beside it where the figures are few."""
-    held = _series(table)
-    if held is None:
-        return None
-    names, period, series = held
+def by_change(table: Table, tab: TabPayload, read: Steps = Steps()) -> list[tuple[str, _Sheet]]:
+    """Each figure less the same figure of the step in time before it, a line a step, beside whose it is; the first step of
+    each has none and is no line. The percent of it the change is stands beside it where the figures are few. A sheet for
+    each size of the steps (_series), the smallest first, each beside what it is called after the way's name."""
+    out: dict[str, _Sheet] = {}
     of_cell = {id(cell): line for line in _lines(table) for cell in line.cells.values()}
-    figures = list(dict.fromkeys(name for _whose, run in series for _period, cells in run for name in cells))
+    for series in _series(table, read):
+        sheet = _changes(table, tab, series, of_cell)
+        if sheet is not None:
+            out.setdefault(f" of {series.steps[-1]}" if out else "", sheet)
+    return list(out.items())[:CHANGES_MOST]
+
+
+def _changes(table: Table, tab: TabPayload, series: _Series, of_cell: Mapping[int, Line]) -> _Sheet | None:
+    figures = list(dict.fromkeys(name for _whose, run in series.runs for _step, cells in run for name in cells))
     shares = len(figures) <= CHANGED_SHARES
-    if len(names) + 1 + len(figures) * (2 if shares else 1) > ARRANGED_COLUMNS or sum(len(run) for _whose, run in series) > PERIOD_LINES:
+    names = [*series.whose, *series.steps]
+    if len(names) + len(figures) * (2 if shares else 1) > ARRANGED_COLUMNS or sum(len(run) for _whose, run in series.runs) > PERIOD_LINES:
         return None
-    years = _years([at for _whose, run in series for at, _cells in run])
-    each_year = years and all(int(after[0]) - int(before[0]) == 1 for _whose, run in series for before, after in zip(run, run[1:]))
-    before_it = "the year before" if each_year else "the line before"
+    at_last = [[step[-1] for step, _cells in run] for _whose, run in series.runs]
+    years = _years([_clean(at.raw) if isinstance(at, Cell) else at for run in at_last for at in run])
+    each_year = years and all(int(after) - int(before) == 1 for run in at_last for before, after in zip(run, run[1:]))
+    before_it = "the year before" if each_year else f"the {series.of} before"
     sheet = _Sheet(table, tab)
-    sheet.row([*names, period, *(text for name in figures for text in ((f"{name}: change from {before_it}", f"{name}: percent change from {before_it}") if shares else (f"{name}: change from {before_it}",)))])
+    sheet.row([*names, *(text for name in figures for text in ((f"{name}: change from {before_it}", f"{name}: percent change from {before_it}") if shares else (f"{name}: change from {before_it}",)))])
     sheet.first = len(sheet.rows) + 1
     filled = 0
     stands: dict[str, tuple[list, list]] = {name: ([], []) for name in figures}     # each line's own figure, and the one before it
-    for whose, run in series:
-        for (_earlier, was), (at, now) in zip(run, run[1:]):
+    for whose, run in series.runs:
+        for (_earlier, was), (step, now) in zip(run, run[1:]):
             cells: list = []
             for name in figures:
                 one, other = was.get(name), now.get(name)
                 stands[name][0].append(other)
                 stands[name][1].append(one)
                 stepped = one is not None and other is not None and one.kind == V_NUMBER and other.kind == V_NUMBER
-                step = float(f"{other.value - one.value:.12g}") if stepped else None
-                cells.append(replace(other, raw=step, value=step) if stepped else None)
+                change = float(f"{other.value - one.value:.12g}") if stepped else None
+                cells.append(replace(other, raw=change, value=change) if stepped else None)
                 if shares:
-                    cells.append(f"{100 * step / abs(one.value):.6g}%" if stepped and one.value else None)
+                    cells.append(f"{100 * change / abs(one.value):.6g}%" if stepped and one.value else None)
                 filled += stepped
-            sheet.row([*whose, at, *cells], *{id(line): line for cell in now.values() if (line := of_cell.get(id(cell))) is not None}.values())
-    sheet.steps = {len(names) + 2 + at * (2 if shares else 1): Step(name, before_it, tuple(stands[name][0]), tuple(stands[name][1]), shares) for at, name in enumerate(figures)}
+            sheet.row([*whose, *step, *cells], *{id(line): line for cell in now.values() if (line := of_cell.get(id(cell))) is not None}.values())
+    sheet.steps = {len(names) + 1 + at * (2 if shares else 1): Step(name, before_it, tuple(stands[name][0]), tuple(stands[name][1]), shares) for at, name in enumerate(figures)}
     return sheet if filled >= 2 else None
 
 
@@ -732,12 +1011,14 @@ WAYS = {BY_HEADING: by_heading, MAIN_LINES: main_lines, WITH_HEADINGS: with_head
 LIST_WAYS = {BY_ITEM: by_item, BY_PAIR: by_pair}      # laid out once for each column of lists
 ASKED_WAYS = (*LIST_WAYS, BY_CELL)     # read of a question about what they lay out, and of no other (engine/program/answer.py _in_any_layout)
 MAIN_WAYS = {f"{MAIN_LINES} {way}": way for way in (BY_PERIOD, BY_CHANGE)}     # the main lines, laid out again
-ORDER = (*WAYS, *LIST_WAYS, *MAIN_WAYS, BY_CELL)     # every way, the likelier to be asked of first: the order their sheets are numbered and their answers weighed in
+_EVERY = (*WAYS, *LIST_WAYS, *MAIN_WAYS, BY_CELL)
+ORDER = tuple(sorted(_EVERY, key=lambda way: way.endswith(BY_CHANGE)))     # every way, the likelier to be asked of first: the order their sheets are numbered and
+#                                                                            their answers weighed in; by change last, so that no other way waits for its steps to be read
 
 
 def lines_known(of: Mapping[str, Layout]) -> dict[str, dict]:
-    """What the sheets of a way know of their lines and columns, for their compile: {"kept", "summed", "lists"} by tab (compile_workbook)."""
-    return {held: {tab: getattr(layout, held) for tab, layout in of.items() if getattr(layout, held)} for held in ("kept", "summed", "lists")}
+    """What the sheets of a way know of their lines and columns, for their compile: {"kept", "summed", "marks", "totals"} by tab (compile_workbook)."""
+    return {held: {tab: getattr(layout, held) for tab, layout in of.items() if getattr(layout, held)} for held in ("kept", "summed", "marks", "totals")}
 
 
 def tables_shown(model: SheetModel) -> list[Table]:
@@ -758,11 +1039,13 @@ class Arranged(Mapping):
     stood in a tab of its own (made-up sheets, 2026-12-25). ``units``: the tables, by tab and place, whose columns are
     written in units of their own: none is laid out by column, where a line of thousands stood above one of millions
     ("which is larger in total, revenue or costs"; the outside review, 2026-12-26). ``formats``: {tab: how its cells are
-    written} (formats_of)."""
+    written} (formats_of). ``steps``: what of each of the tables given it names steps in time ({(tab, a table's place in it):
+    Steps}), asked when they are laid out by change; without it the days, months and years they write do."""
 
     def __init__(self, tables: Sequence[Table], formats: Mapping[str, TabPayload], compiled: Callable[..., SheetModel],
-                 peers: Mapping[tuple[str, int], Collection[int]] | None = None, units: Collection[tuple[str, int]] = (), name: str = ""):
-        self.tables, self.formats, self.compiled, self.peers, self.units, self.name = tables, formats, compiled, peers or {}, units, name
+                 peers: Mapping[tuple[str, int], Collection[int]] | None = None, units: Collection[tuple[str, int]] = (), name: str = "",
+                 steps: Callable[[Sequence[Table]], Mapping[tuple[str, int], Steps]] | None = None):
+        self.tables, self.formats, self.compiled, self.peers, self.units, self.name, self.steps = tables, formats, compiled, peers or {}, units, name, steps
         self._laid: dict[str, tuple[WorkbookPayload, dict[str, Layout]] | None] = {}
         self._read: dict[str, SheetModel] = {}
         self._roles: dict[str, dict[int, dict]] = {}     # the line roles of each way's sheets, as compiled read them (compile_workbook's roles)
@@ -831,7 +1114,9 @@ class Arranged(Mapping):
         for shown, formats, source, lists in held:
             called = {id(table): table.tab if sum(other.tab == table.tab for other in shown) == 1 else f"{table.tab} {table.index + 1}" for table in shown}
             tables = [table for table in shown if way != BY_CELL or self.peers.get((table.tab, table.index))]
-            for table in tables if len(tables) <= ARRANGED_TABLES else ():
+            tables = tables if len(tables) <= ARRANGED_TABLES else []
+            steps = self.steps([table for table in tables if len(table.lines) + len(table.printed) <= PERIOD_LINES]) if way == BY_CHANGE and tables and self.steps is not None else {}
+            for table in tables:
                 if way in LIST_WAYS:
                     sheets = [(f"{way} of {' '.join(_path(column))}", LIST_WAYS[way](table, formats[table.tab], column)) for column in lists(table)]
                 elif way == BY_CELL:
@@ -839,6 +1124,8 @@ class Arranged(Mapping):
                     sheets = [(way if len(groups) == 1 else f"{way} of {' '.join(_path(group[0]))}", by_cell(table, formats[table.tab], group)) for group in groups]
                 elif len(table.lines) + len(table.printed) > (PERIOD_LINES if way in (BY_PERIOD, BY_CHANGE, MAIN_LINES) else ARRANGED_LINES) or way == BY_COLUMN and (table.tab, table.index) in self.units:
                     continue
+                elif way == BY_CHANGE:
+                    sheets = [(f"{way}{named}", sheet) for named, sheet in by_change(table, formats[table.tab], steps.get((table.tab, table.index), Steps()))]
                 else:
                     sheets = [(way, WAYS[way](table, formats[table.tab], *((self._groups(table),) if way in (BY_COLUMN, BY_GROUP) else ())))]
                 for named, sheet in sheets:
@@ -848,7 +1135,8 @@ class Arranged(Mapping):
                     if way in LIST_WAYS and (roles := sheet.known_roles()) is not None:
                         self._roles.setdefault(way, {})[len(laid) - 1] = {0: roles}
                     tab, place, said, own = source(table, called[id(table)] == table.tab)
-                    layout = Layout(tab, place, f"{sheet.listed} in {said}" if sheet.listed and not own else said, way, sheet.figure, sheet.first, sheet.steps, own=own, kept=frozenset(sheet.kept), summed=dict(sheet.summed), lists=dict(sheet.lists))
+                    layout = Layout(tab, place, f"{sheet.listed} in {said}" if sheet.listed and not own else said, way, sheet.figure, sheet.first, sheet.steps, own=own, kept=frozenset(sheet.kept), summed=dict(sheet.summed), marks=dict(sheet.marks),
+                                    totals=dict(sheet.totals))
                     of[laid[-1].name] = (replace(layout, own=sheet.beside or sheet.item) if way == BY_CELL
                                          else replace(layout, item=sheet.item, beside=sheet.beside, tallied=sheet.tallied))
         return (WorkbookPayload(self.name, laid), of) if laid else None
@@ -860,10 +1148,11 @@ def formats_of(workbook: WorkbookPayload) -> dict[str, TabPayload]:
 
 
 def arranged(model: SheetModel, workbook: WorkbookPayload, compiled: Callable[..., SheetModel],
-             peers: Mapping[tuple[str, int], Collection[int]] | None = None, units: Collection[tuple[str, int]] = ()) -> Arranged:
+             peers: Mapping[tuple[str, int], Collection[int]] | None = None, units: Collection[tuple[str, int]] = (),
+             steps: Callable[[Sequence[Table]], Mapping[tuple[str, int], Steps]] | None = None) -> Arranged:
     """The other ways the tables of a compiled workbook's shown tabs are laid out (Arranged)."""
-    return Arranged(tables_shown(model), formats_of(workbook), compiled, peers, units, workbook.name)
+    return Arranged(tables_shown(model), formats_of(workbook), compiled, peers, units, workbook.name, steps)
 
 
-__all__ = ["Arranged", "ARRANGED_COLUMNS", "ARRANGED_LINES", "ARRANGED_SHEETS", "ARRANGED_TABLES", "ASKED_WAYS", "BY_CELL", "BY_CHANGE", "BY_COLUMN", "BY_GROUP", "BY_HEADING", "BY_ITEM", "BY_PAIR", "BY_PERIOD", "LIST_WAYS", "Layout", "MAIN_LINES", "ORDER", "Step",
-           "WITH_HEADINGS", "arranged", "formats_of", "lines_known", "tables_shown"]
+__all__ = ["Arranged", "ARRANGED_COLUMNS", "ARRANGED_LINES", "ARRANGED_SHEETS", "ARRANGED_TABLES", "ASKED_WAYS", "BY_CELL", "BY_CHANGE", "BY_COLUMN", "BY_GROUP", "BY_HEADING", "BY_HEADINGS", "BY_ITEM", "BY_LINES", "BY_PAIR", "BY_PERIOD", "CHANGES_MOST",
+           "EARLIEST", "LATEST", "LIST_WAYS", "Layout", "MAIN_LINES", "MayStep", "ORDER", "Step", "Steps", "WITH_HEADINGS", "arranged", "formats_of", "lines_known", "may_step", "tables_shown"]

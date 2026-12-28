@@ -458,14 +458,14 @@ Only the retry (step 8 below) runs a query a model wrote.
 | `engine/prepared.py` | The workbook's preparation, once per content (`prepared_workbook`), and once per what a request's links reach (`connected_workbook`); the request's links (`RequestLinks`, built by the linker the world layer registers, `RequestDatabase.link_with` and `links`); the request database's program tables (`RequestDatabase.program_tables`), the request's answer to a question, once (`RequestDatabase.answered`) and the tab in view (`RequestDatabase.active_sheet`) |
 | `engine/program/connected.py` | The connected catalog: the request's links placed on the workbook (`links_on`), what each reaches on the request's database (`reach`) and the columns it adds (`connect`) |
 | `engine/knowledge_bridges.py` | The request's links (`request_links`: routes and their mappings, entity columns, keys and their mappings, money columns and their rates) and their registration per served request (`link_request`) |
-| `engine/sheet/` | The sheet compiler: tabs to tables (lists set side by side that end apart, each read as a tab of its own: `beside.py`; a list broken into blocks side by side, read as one: `wrapped.py`; the lines set apart as totals on little arithmetic: `tied.py`; which columns list several things in a cell: `lists.py`, hold one kind of thing under several headings: `peers.py`, or a first and a last name: `full_names.py`; how a column's labels are written: `patterns.py`; a small table laid out the other ways a person reads it: `arranged.py`; headers, the importer's line of column letters, "Column A | Column B", standing for one only over a list that shows none (`Grid.letters`), sections, printed lines, a label indented under another as the level it stands under, families of copies, a text column's figures as number columns of their own: `Score #1`, `Score #2`; what the notes around a table say of its cells as text columns, read by `footnotes.py`: `Country note` where the cells carry the signs of notes, `Gender in words` where a legend spells out their codes), the wire form a host sends (`payload.py`: a tab's rows, and how far each line's first cell is indented, `rowIndents`) |
-| `engine/program/answer.py` | `prepare` and `answer`: the stock reading, the closed-question calls, the decoder, the verifier, the choice and the per-answer decision, over three lists asked in order: the stock list first; the late list (the late forms and their evidence), whose answer is served where the stock answer is not decided and the late one is, on another program, or where both are decided and the late one is another answer, of a program the stock list does not hold, at a higher mark or the stock figure in the unit of time the question asks for; and the kinds list (the late list's programs with the forms the kinds call reads among them, at most `KIND_PLACES` of the places, first of them the title or note that the note call names, where one says what the question asks or is said of the one row or column it asks for), whose answer is served where its own is decided, on a form neither earlier list held, and neither earlier answer is decided or the decided one is another the engine marks less likely. Where the lists choose two answers, the decided one served is marked by its probability among them, as it is among the answers of the sheet laid out other ways (`_likeliest`), and carries a warning where that falls below the cut |
+| `engine/sheet/` | The sheet compiler: tabs to tables (lists set side by side that end apart, each read as a tab of its own: `beside.py`; a list broken into blocks side by side, read as one: `wrapped.py`; the lines set apart as totals on little arithmetic: `tied.py`; which columns list several things in a cell: `lists.py`, hold one kind of thing under several headings: `peers.py`, or a first and a last name: `full_names.py`; how a column's labels are written: `patterns.py`; what a column's cells and the workbook's other columns show of how it writes its numbers: `grid.py`; a small table laid out the other ways a person reads it, its changes along the steps its lines or headings name: `arranged.py`; headers, the importer's line of column letters, "Column A | Column B", standing for one only over a list that shows none (`Grid.letters`), sections, printed lines, a label indented under another as the level it stands under, families of copies, a text column's figures as number columns of their own: `Score #1`, `Score #2`; what the notes around a table say of its cells as text columns, read by `footnotes.py`: `Country note` where the cells carry the signs of notes, `Gender in words` where a legend spells out their codes), the wire form a host sends (`payload.py`: a tab's rows, and how far each line's first cell is indented, `rowIndents`) |
+| `engine/program/answer.py` | `prepare` and `answer`: the stock reading, the closed-question calls, the decoder, the verifier, the choice and the per-answer decision, over three lists: the stock list; the late list (the late forms and their evidence); and the kinds list (the late list's programs with the forms the kinds call and the calls beside it read among them, at most `KIND_PLACES` of the places, first of them the title or note that the note call names, where one says what the question asks or is said of the one row or column it asks for). Of the lists whose choice decided the likeliest answer is served, an earlier list's among equals (`serving`); before the marks two facts are read of each (`standing`): an answer that keeps lines by a period the question alone does not state stands aside (`Decided.unstated`), and one gives way (`Decided.over`) to its own figure in the unit, the size or the order the question asks for, and to the kinds list's where that list's choice had it beside its own and passed it over for what the kinds list alone reads. Where no choice decided the stock list's is served with its warning, unless a later one is likelier and not very likely wrong itself. Where the lists choose two answers, the decided one served is marked by its probability among them, as it is among the answers of the sheet laid out other ways (`_likeliest`), and carries a warning where that falls below the cut |
 | `engine/program/closed.py` | The sheet's description, the closed questions per slot and the added ones, the fused reading, the choice record and the per-answer decision (`choose_answer`: the likeliest answer and its mark's level) |
 | `engine/program/mark.py` | The mark: the fitted formula's features over the reading call's and the choice call's probabilities, and its loader (`engine/data/mark.json`, the facts it names among them, its weights and three cuts; written only by `training/marks/promote.py`) |
 | `engine/program/stock.py` | The stock reading: the word reader plus the vector source's similarity, read on bge-m3's scale (the shortlist of options) |
 | `engine/program/dates.py` | Text dates typed by one Decisions call when a workbook is prepared (those of a column that writes no year stand in a year no answer names, `Column.no_year`; a stretch of days is the day it begins), the order of days in digits where no cell of the workbook shows whether the month or the day comes first, and the month words of lines under a heading that names a year (the compiler gives each its heading's year) |
 | `engine/program/catalog.py`, `language.py`, `decoder.py`, `verifier.py` | The workbook's tables, what each tab's titles and notes state (`Catalog.said`: a table a tab, read by its id alone, by no reading call, link or target), the program language, the typed k-best decoder (50 programs) and the verifier's named evidence |
-| `engine/program/naming.py`, `units.py` | What is done to a listed program before it runs: a thing answered by its key given the name beside it, and a day its time (`naming.py`); a figure of two units worked out in full and given in the unit asked (`units.py`) |
+| `engine/program/naming.py`, `units.py` | What is done to a listed program before it runs: a thing answered by its key given the name beside it, and a day its time (`naming.py`); a figure of two units worked out in full, and one asked in a size ("in millions") taken from the unit its sheet writes (`units.py`) |
 | `engine/program/lowering.py`, `store.py`, `execute.py`, `output.py` | A program as a typed AST and one plan (`to_query`, `to_plan`) over the request's store tables (`_t0`, ... on the request database); its rows as the sheet spells them (`displayed`); its read-as line, answer column names and sheet formula |
 | `engine/named/` | The stock reading's backbone (`backbone.py`: bge-m3 by pinned revision), a table's targets (`units.py`), the closed heads (`names.py`), the reading the program path carries (`reader.py`) and the engine's prior candidate order (`chooser.py`) |
 | `engine/sql_ast.py` | Immutable query nodes, type/visibility validation, rendering |
@@ -485,16 +485,20 @@ Only the retry (step 8 below) runs a query a model wrote.
    the grid gains. The workbook is one tab per table, named as the
    table is, in the request's order.
 2. `prepared_workbook` compiles it and asks what its cells do not show by themselves, each in a call of its own beside the
-   others and only of a workbook that gives a reason (`engine/program/answer.py` `prepare`): which texts are dates
+   others and only of a workbook that gives a reason (`engine/program/answer.py` `prepare`). First, for every other call
+   reads the columns it makes numbers, what a column's numbers write where neither its cells nor the workbook's other
+   columns show it (`marks_of`, `closed.column_records`): whether "1.234" is over a thousand or a little over one, and
+   whether whole numbers with a mark between them ("101,102", "3,1") are one number, several, or one thing they tell
+   together. Then which texts are dates
    (`dates.typed_dates`); the unit of magnitude each table, and each of its number columns, writes its figures in
-   (`closed.scale_record`, `unit_record`; "Fiscal Years 2020 to 2024 ($000)" counts thousands); what the times of a column
+   (`closed.scale_record`, with 万, lakh, crore, 億 and thousands of millions in a second request beside it,
+   `other_scale_questions`; `unit_record`; "Fiscal Years 2020 to 2024 ($000)" counts thousands); what the times of a column
    say where neither the clock's mark nor the cells' format tells (a time of day, or a length in hours or in minutes:
    `Column.times`, `time_records`); which values of a column stand for several of its others (`group_records`,
-   `group_line_records`); which columns list several things in a cell (`listing_records`), write several whole numbers or
-   one, its groups of digits apart, where a mark stands between them ("101,102": `number_records`), write a unit after their numbers
+   `group_line_records`); which columns list several things in a cell (`listing_records`), write a unit beside their numbers
    (`suffix_records`) or hold one kind of thing under several headings (`peer_records`); which column names a table's lines
-   and which two hold a person's name (`names_record`); which lines are totals on little arithmetic and which lone labels
-   are headings (`tied_record`, then `heading_record`); which texts say that there is none (`none_record`), and which lines
+   and which two hold a person's name (`names_record`); which lines are totals on little arithmetic, which lone labels
+   are headings and which lines of marks beside a number are lines of the list (`tied_record`, then `heading_record`); which texts say that there is none (`none_record`), and which lines
    are for what is left over beside the things a column names (`left_record`, `left_text_record`). The tabs an answer
    touches are compiled again, once, but one told only in which column the times another column ends at began: the lengths
    between the two are a column more (`compiler.add_lengths`). Each small table is laid out the other ways a person reads it as well
@@ -529,9 +533,15 @@ Only the retry (step 8 below) runs a query a model wrote.
 4. The sheet is read as it lies first; where that reading is not decided, every other layout of its small tables is read
    too, at once, and the likeliest answer is served (`answer._in_any_layout`; a question about the change from line to
    line, a list's items or cells of one kind asks its layout in any case; a layout whose answer names things of another
-   column than the one the question asks for is left out, `answer._of_another_column`). Beside it one call reads whether the sheet
+   column than the one the question asks for is left out, `answer._of_another_column`). A sheet of changes runs along its
+   steps: the days, months and years its lines or headings write, and steps written as text or as numbers (quarters,
+   seasons, weeks, matchdays, the grades of a ladder), which one call a table reads, and which way they run
+   (`answer.steps_of`, `closed.step_records`), once a workbook and only for a question about the change from step to step
+   that the sheet as it lies has not decided; its reading is told which way that question's figure moves
+   (`closed.changes_told`). Beside the reading one call reads whether the sheet
    holds what is asked at all (`closed.held_record`). Before everything a number the question writes that its words alone
-   tell how to read ("1.500") is asked about (`closed.digits_record`), and
+   tell how to read ("1.500") is asked about (`closed.numbers_record`), and every later call and reading goes by the one
+   plain form of the question's numbers (`words.WrittenNumbers`); and
    a question that writes a day in digits, over a workbook that holds days or years, is asked whether that day is
    the one it is asked on ("Today is Saturday, 2026-12-26."), and which days it counts from it: a calendar unit or a
    weekend, a number of units up to today or from it, a day of the week, and which side of them it keeps
@@ -542,7 +552,9 @@ Only the retry (step 8 below) runs a query a model wrote.
    it and from it on, or as the one of a year it counts ("in November last year"; `AskedOn.months`, `days_of`), and the
    same day of another year is no cell it names (`closed.without_other_years`). No other question makes this call.
    The stock reading scores the program language's coordinates; the reading record offers each slot its options and
-   one Decisions call answers it (a second answers the value sets, and a third, beside them, reads which of the
+   one Decisions call answers it. The columns, printed lines and headings a question has no room for, past the eighty
+   most similar, are asked in a request beside it, and the two answers are joined by what each gives to none of its own
+   (`closed.FurtherQuestion`, `with_further_options`). A second call answers the value sets, and a third, beside them, reads which of the
    question's own words name a comparison's two outcomes; a fourth, beside them too, whether the question takes lines
    by where they stand in a table, the first ones or the last, whether it counts the most lines in a row, whether it
    asks for a median or a standard deviation, whether it keeps rows whose number lies between two numbers it
@@ -551,7 +563,7 @@ Only the retry (step 8 below) runs a query a model wrote.
    large it is ("by what percentage did the number of clerks decline": a cell, a total or a difference the sheet
    writes below zero is stated by its size, `Show.magnitude` beside `Agg.magnitude` and `Calc.magnitude`: where the
    reading holds it, every program of one number is stated so in place of the figure as written, `_by_its_size`), and whether it asks how many times one figure is another (one over the other):
-   what the reading call's questions do not offer). Of a workbook that holds days or times, one call more beside them
+   what the reading call's questions do not offer. Of a workbook that holds days or times, one call more beside them
    reads what the question says of time (`closed.clock_record`): a half, a quarter or a run of months, a part of the day,
    how long the dates of one line or of two lie apart, the unit it asks a length of time in, what each number it states
    says as a time, which time it writes in words ("longer than a year", `closed.time_in_words`), and a length it states
@@ -559,13 +571,26 @@ Only the retry (step 8 below) runs a query a model wrote.
    where its answer gives the reason, read one more thing each, for the late and the kinds lists alone: what each stated
    number says there (`compared_record`), a text's part (`part_record`), days of the week (`weekday_record`), the kinds of
    question (`kinds_record`), a list's items, a column's marks and joined figures (`lists_record`, `marks_record`,
-   `figures_record`), whether a whole list is asked in order, several figures side by side, several under one limit, or a
-   figure for each week, quarter, half year or decade (`sorted_record`) and which columns those are (`limited_record`,
-   `several_record`, `together_record`), what a figure no column holds is worked out from (`amount_record`,
-   `worked_record`, `formula_record`), what a value it names is meant as (`meant_record`), things that have no line
+   `figures_record`), whether a whole list is asked in order, several figures side by side or several under one limit
+   (`sorted_record`) and which columns those are (`limited_record`, `several_record`, `together_record`), what it writes
+   that the reading call leaves unread (`written_record`: a month without its year, an amount's magnitude, a blank, the
+   number a rate is given per), the numbers and ranges it writes in words, their units and the unit its answer is asked in,
+   and a figure for each week, quarter, half year, decade or range (`units_record`, then `held_units_record`), whether an
+   amount is one the sheet writes with a minus (`signed_record`), what it makes of a line's own figures (`lines_record`:
+   two of them held against each other, one against its average, a line against the one before it, and whether it is about a
+   figure several columns make), what that figure is worked out from and how it stands to what it is held against
+   (`amount_record`, `worked_record`, `formula_record`, `stands_record`), how two cells of a line stand to each other
+   (`line_cells_record`), which of a column's values it keeps (`among_record`), the column whose entry its lines share with
+   a line it names, by which the entry is looked up in the sheet (`shared_record`, `shared_scores`), things that have no line
    elsewhere (`absence_record`), a whole or its parts (`whole_record`), what is left over (`leftover_record`), and the title
    or note that says it (`note_record`, `stated_record`). A call of these that fails leaves its list without it, no
-   more (`answer._heard`). After the choice a yes or no is read once more: what a Yes to the question says (`yes_record`).
+   more (`answer._heard`). The size a question asks its answer in ("in thousands", "in crore") is one small request over the
+   question alone (`asked_size_record`), for asked beside other questions it moved their answers: the kinds list holds
+   each figure a size is said of (`units.sized_figures`) as it stands and in that size, one figure or each of a list's
+   (`Stated.power`, `Rank.power`, `Breakdown.power`). So is the part of its day an answer that is a date is asked as ("what
+   year was it released"), wherever a column holds days (`asked_part_record`): that list holds each program that shows a
+   line's day, or the first or the last of them, as the day and as that part of it (`Show.parts`, `Rank.parts`,
+   `language.end_of_days`). After the choice a yes or no is read once more: what a Yes to the question says (`yes_record`).
    Where the reading call holds a day, a month or a year the question names both kept and left out, each likelier
    than none ("since December 14": from it on, or after it), one call more, over the question alone, asks which of
    the two it means (`closed.side_record`), and its answer shares out what the two held (`sided_fields`); no other
@@ -597,8 +622,9 @@ Only the retry (step 8 below) runs a query a model wrote.
    option's and none's probability) and over the choice's own (its likeliest reading, the next, none, its spread, the
    answer's summed probability and the next answer's), and over whether the answer is a later list's and another list's choice gives another. Its three cuts give very likely correct from `sure`, likely
    correct from `flag`, likely wrong below it (or when another answer's reading reads word for word like it), and very
-   likely wrong (`ERRED`) below `erred`; they hold as many answers warned or retried as the engine before the fit served,
-   so a refit moves which answers carry a mark, not how many, and no answer likelier right than wrong is retried. It is never asked back for (owner, 2026-11-21). No other model is asked about the answer: the mark is known the moment the answer
+   likely wrong (`ERRED`) below `erred`; a refit's hold, out of its folds, the share of answers the formula before it was
+   fitted to give each mark, so it moves which answers carry a mark, not how many, and no answer likelier right than wrong
+   is retried. It is never asked back for (owner, 2026-11-21). No other model is asked about the answer: the mark is known the moment the answer
    is. From 2026-11-26 to 2026-11-27 a second judge (Gemini 4 Neon) also set the mark, after the answer, and the
    question box waited for it (a median 4.8 s, up to 15 s, at release b47c950e's gate); the owner removed it
    ("never ever wait for neon to show engine's answer"). How often each level is right is in

@@ -11,10 +11,12 @@ from __future__ import annotations
 from dataclasses import fields, is_dataclass, replace
 
 from engine.program.catalog import Catalog
-from engine.program.language import (AVG, COUNT, MAX, MEDIAN, MIN, MINUS, OVER, PLUS, SUM, TIMES, Across, Agg, Breakdown, Calc, Check, Col, CompareColumns, CompareEach, CompareFigure, CompareTogether, PercentOf,
+from engine.program.language import DateOf, DaysBetween, LineOrder, Words, YearsBetween, change_sides, day_spread, group_average, group_gap, is_a_share, one_over_another, total_share
+from engine.program.language import (held_by, AVG, COUNT, MAX, MEDIAN, MIN, MINUS, OVER, PLUS, SUM, TIMES, Across, Agg, AverageAcross, Breakdown, Calc, Check, Col, CompareColumns, CompareEach, CompareFigure, PercentOf,
                                      Program, Rank, RowArithmetic, Show, Size, Stated, answer_type_of, measure_columns, part_of_itself, weighted_average)
 from engine.program.index import index_of
-from engine.program.names import A_PERCENT, DEVIATION, ENTITY_LINE, ENTITY_PEER, HIGHEST, NUMBER_AGGREGATES, PERCENTILE, RATIO, VERSUS
+from engine.program.names import COLUMN_COUNT, CORRELATION, COUNT_DISTINCT, GROUP_CALC, LONGEST_RUN
+from engine.program.names import A_PERCENT, DEVIATION, ENTITY_LINE, ENTITY_PEER, HIGHEST, NUMBER_AGGREGATES, RATIO, PERCENTILE, VERSUS
 from engine.program.semantics import fold
 from engine.sheet.names import F_PERCENT
 
@@ -25,7 +27,7 @@ _READ_AS_ITS_COLUMN = frozenset({*NUMBER_AGGREGATES, MEDIAN, DEVIATION, PERCENTI
 def in_full(program: Program, catalog: Catalog) -> Program:
     """The program with each calculation over two columns whose figures stand in two units of magnitude worked out in full
     (Calc.powers, RowArithmetic.powers): a ratio, a difference, a sum, and a price times units counted in thousands; and a
-    figure asked in billions or trillions taken from the unit its column is in (Stated.unit), and one rounded to a power
+    figure asked in a size ("in crore") taken from the unit its column is in (Stated.unit, Rank.written), and one rounded to a power
     of ten no smaller than that unit rounded to it as the column writes its figures. The program itself where
     every table writes its figures in full, and for what stands in one unit: a ratio of two columns in millions, "the
     average revenue of a branch" in the sheet's thousands, a column's average weighted by another. Two figures of two units
@@ -45,10 +47,7 @@ def _by_difference(node, catalog: Catalog):
     if not is_dataclass(node):
         return node
     if isinstance(node, CompareColumns) and node.factor is None and _two_units(node, catalog):
-        return CompareFigure(RowArithmetic(node.column, MINUS, node.other), node.op, 0.0)
-    if isinstance(node, CompareTogether) and node.other is not None and node.how == SUM and _two_units(node, catalog) and not _two_units(Across(node.columns), catalog):
-        together, other = Across(node.columns), node.other
-        return CompareFigure(RowArithmetic(other, MINUS, together) if node.turned else RowArithmetic(together, MINUS, other), node.op, 0.0)
+        return CompareFigure(RowArithmetic(node.column, MINUS, node.other, both=True), node.op, 0.0)     # a cell is held against another only where both are filled
     if isinstance(node, Check) and node.quantifier == VERSUS and node.op is not None and _two_units(node, catalog):
         return Check(VERSUS, Calc(node.left, MINUS, node.right), node.op, 0.0)
     if isinstance(node, Rank) and len(node.peers) == 2 and node == Rank(ENTITY_PEER, node.table, node.direction, node.where, function=node.function, peers=node.peers) and _two_units(node, catalog):
@@ -63,26 +62,28 @@ def _by_difference(node, catalog: Catalog):
 
 def _two_units(node, catalog: Catalog) -> bool:
     """Whether what a comparison or a ranking of columns holds against each other stands in more units than one."""
-    sides = ((node.column, node.other) if isinstance(node, CompareColumns) and not node.texts and node.dated is None
+    sides = ((node.column, node.other) if isinstance(node, CompareColumns) and node.of is None
              else (node.left, node.right) if isinstance(node, Check) and node.right is not None and node.quantifier == VERSUS
-             else (*node.columns, *((node.other,) if node.other is not None else ())) if isinstance(node, CompareTogether)
-             else node.columns if isinstance(node, (CompareEach, Across))     # one limit over columns of several units is none; nor is their total: 18.3 and 17 billion and 625 million are no 660.3
+             else node.columns if isinstance(node, (CompareEach, Across, AverageAcross))     # one limit over columns of several units is none; nor is their total, or their average: 18.3 and 17 billion and 625 million are no 660.3
              else tuple(Col(node.table, position) for position in node.peers) if isinstance(node, Rank) and node.entity == ENTITY_PEER and node.function != COUNT else ())
-    units = [_unit(side, catalog) for side in sides]
+    units = [power_of(side, catalog) for side in sides]
     return bool(sides) and None not in units and len(set(units)) > 1
 
 
 def holds_two_units(node, catalog: Catalog) -> bool:
     """Whether a program, once worked out in full (in_full), still holds a figure of one unit against a figure of another as
-    they are written: 1.2 of "Revenue ($bn)" is not below 130 of "Net income ($m)". No such comparison is listed."""
+    they are written: 1.2 of "Revenue ($bn)" is not below 130 of "Net income ($m)"; or a figure told in a size whose own
+    unit nothing tells, a price times pieces under one unit for the whole table. No such program is listed."""
     if isinstance(node, tuple):
         return any(holds_two_units(held, catalog) for held in node)
     if not is_dataclass(node) or not _writes_units(catalog):
         return False
     if _two_units(node, catalog):
         return True
+    if getattr(node, "power", 0) and (_stands_in(node.figure, catalog) if isinstance(node, Stated) else _listed_in(node, catalog)) is None:     # nothing tells what unit it is of: no size of it can be told
+        return True
     if isinstance(node, Breakdown) and node.by_column:     # a figure of each column, under its own name, but no limit they share
-        return bool(node.bounds) and len({_unit(column, catalog) for column in measure_columns(node.measure)}) > 1 or holds_two_units(node.where, catalog)
+        return bool(node.bounds) and len({power_of(column, catalog) for column in measure_columns(node.measure)}) > 1 or holds_two_units(node.where, catalog)
     return any(holds_two_units(getattr(node, held.name), catalog) for held in fields(node))
 
 
@@ -94,18 +95,20 @@ def _worked(node, catalog: Catalog):
     if isinstance(node, tuple):
         out = tuple(_worked(held, catalog) for held in node)
         return node if all(new is old for new, old in zip(out, node)) else out
-    if not is_dataclass(node) or isinstance(node, Calc) and weighted_average(node) is not None:
+    if not is_dataclass(node) or isinstance(node, Calc) and weighted_average(node) is not None or held_by(node) is not None:     # a column's own figures say how they are worked out, and its unit is theirs
         return node
     changed = {held.name: new for held in fields(node) if (new := _worked(old := getattr(node, held.name), catalog)) is not old}
     node = replace(node, **changed) if changed else node
     if isinstance(node, (Calc, RowArithmetic)) and not any(node.powers):
-        left, right = _unit(node.left, catalog), _unit(node.right, catalog)
+        left, right = power_of(node.left, catalog), power_of(node.right, catalog)
         powers = (0, 0) if left is None or right is None else _powers(node, left, right, catalog)
         return replace(node, powers=powers) if any(powers) else node
-    if isinstance(node, Stated) and node.power and not node.unit and (unit := _unit(node.figure, catalog)):
+    if isinstance(node, Stated) and node.power and not node.unit and (unit := _stands_in(node.figure, catalog)):
         return replace(node, unit=unit)
-    if isinstance(node, Stated) and not node.power and node.per is None and node.time is None and node.places is not None and 0 < (_unit(node.figure, catalog) or 0) <= -node.places:
-        return replace(node, places=node.places + _unit(node.figure, catalog))     # "to the nearest thousand" of 1,120 thousand is 1,120 thousand, not 1,000 (round 4, 2026-12-27)
+    if isinstance(node, (Rank, Breakdown)) and node.power and not node.written and (unit := _listed_in(node, catalog)):
+        return replace(node, written=unit)
+    if isinstance(node, Stated) and not node.power and node.per is None and node.time is None and node.places is not None and 0 < (unit := power_of(node.figure, catalog) or 0) <= -node.places:
+        return replace(node, places=node.places + unit)     # "to the nearest thousand" of 1,120 thousand is 1,120 thousand, not 1,000 (round 4, 2026-12-27)
     return node
 
 
@@ -128,25 +131,152 @@ def _own_product(node, catalog: Catalog) -> bool:
     return isinstance(node, RowArithmetic) and node.op == TIMES and all(isinstance(side, Col) and asked(side) for side in (node.left, node.right))
 
 
-def _unit(figure, catalog: Catalog) -> int | None:
+def power_of(figure, catalog: Catalog) -> int | None:
     """The power of ten a figure stands in, 0 in full; None where it has no unit of its own."""
     if isinstance(figure, Col):
         return catalog.unit_of(figure)
+    if held_by(figure) is not None:
+        return power_of(held_by(figure), catalog)
     if isinstance(figure, (Size, PercentOf)):
-        return _unit(figure.measure, catalog)
+        return power_of(figure.measure, catalog)
     if isinstance(figure, Agg):
-        return _unit(figure.measure, catalog) if figure.function in _OF_ITS_UNIT else None
+        return power_of(figure.measure, catalog) if figure.function in _OF_ITS_UNIT or held_by(figure.measure) is not None else None
     if isinstance(figure, Show):
-        return _unit(figure.shown[0], catalog) if len(figure.shown) == 1 and not figure.listing else None
+        return power_of(figure.shown[0], catalog) if len(figure.shown) == 1 and not figure.listing else None
     if isinstance(figure, (Calc, RowArithmetic)) and figure.op != OVER and (any(figure.powers) or _own_product(figure, catalog)):
         return 0
-    if isinstance(figure, Across) or isinstance(figure, (Calc, RowArithmetic)) and figure.op in (PLUS, MINUS):
-        units = {_unit(held, catalog) for held in (figure.columns if isinstance(figure, Across) else (figure.left, figure.right))}
+    if isinstance(figure, (Across, AverageAcross)) or isinstance(figure, (Calc, RowArithmetic)) and figure.op in (PLUS, MINUS):
+        units = {power_of(held, catalog) for held in (figure.columns if isinstance(figure, (Across, AverageAcross)) else (figure.left, figure.right))}
         return units.pop() if len(units) == 1 else None
     return None
 
 
-__all__ = ["holds_two_units", "in_full"]
+def _says(function: str | None, measure, catalog: Catalog) -> int:
+    """How much a size a question names ("in thousands") says of a figure: 3 of an amount, 2 of one figure over another,
+    1 of how many there are and of a number that may only say which one (a code, a year neither added nor averaged), 0 of
+    what no size is said of: a share, a percentage, a time, a day, a run of lines, how far two columns go together."""
+    if function in (COUNT, COUNT_DISTINCT):
+        return 1
+    if function in (CORRELATION, LONGEST_RUN, COLUMN_COUNT):
+        return 0
+    if function == GROUP_CALC:
+        return 0 if measure.divides else min(_says(figure.function, figure.measure, catalog) for figure in measure.figures)
+    if held_by(measure) is not None:     # a rate a column holds: that column's own figure
+        return _says(MAX, held_by(measure), catalog)
+    if isinstance(measure, (DateOf, DaysBetween, LineOrder, Words, YearsBetween)) or is_a_share(measure) or _of_percents(measure, catalog, False) or catalog.measure_times(measure) is not None:
+        return 0
+    if isinstance(measure, Size):
+        return _says(function, measure.measure, catalog)
+    if isinstance(measure, Col):
+        index = index_of(catalog.table(measure.table))
+        which = measure.position in index.table.codes or measure.position in index.year_columns and function not in (SUM, AVG)
+        return 0 if catalog.unit_of(measure) is None else 1 if which else 3
+    return 2 if one_over_another(measure) else 3
+
+
+def _figures_said(program: Program, catalog: Catalog) -> tuple[int, ...]:
+    """The same of each figure a program gives: a breakdown's Breakdown.figures, one of any other."""
+    if isinstance(program, Breakdown) and program.by_column:     # a row a column: said of a figure where it is said of every column's
+        return tuple(min(_says(function, column, catalog) for column in program.measure.columns) for function, _measure in program.figures)
+    if isinstance(program, Breakdown):
+        return tuple(_says(function, measure, catalog) for function, measure in program.figures)
+    if isinstance(program, Rank):
+        if program.place is not None or program.blanks or isinstance(program.measure, LineOrder):
+            return (0,)
+        if program.peers:
+            return (1 if program.mark is not None else min(_says(MAX, Col(program.table, position), catalog) for position in program.peers),)
+        return (_says(program.function, program.measure, catalog),)
+    if isinstance(program, Show):
+        return (_says(MAX, program.shown[0], catalog) if len(program.shown) == 1 and not program.listing else 0,)
+    if isinstance(program, Agg):
+        return (_says(program.function, program.measure, catalog),)
+    return (_calc_said(program, catalog) if isinstance(program, Calc) else 0,)
+
+
+def _calc_said(calc: Calc, catalog: Catalog) -> int:
+    """The same of a calculation of two numbers: what a size says of both, added or taken from each other; nothing of a
+    change, a share, the time between two days, one figure over the same of other lines, or a count over a count."""
+    if change_sides(calc) is not None or day_spread(calc) or total_share(calc) is not None:
+        return 0
+    if (weighted := weighted_average(calc)) is not None:
+        return _says(AVG, weighted[0], catalog)
+    if (gap := group_gap(calc)) is not None:
+        return _says(gap.function, gap.measure, catalog) if calc.op == MINUS else 0
+    left, right = (_figures_said(side, catalog)[0] for side in (calc.left, calc.right))
+    if group_average(calc) is not None:
+        return left
+    if calc.op != OVER or not left or not right:
+        return min(left, right)
+    one, other = ((side.function, side.measure) if isinstance(side, Agg) else side.shown if isinstance(side, Show) else side for side in (calc.left, calc.right))
+    return 0 if one == other or left == right == 1 else 2
+
+
+def sized_figures(program: Program, catalog: Catalog) -> tuple[bool, ...]:
+    """Which of a program's figures a size the question names is said of, in their order: those it says most of (_says),
+    "total revenue and number of orders of each region, in thousands" the revenue alone; none where it says nothing of any."""
+    said = _figures_said(program, catalog)
+    return tuple(0 < much == max(said) for much in said)
+
+
+def _one_unit(units) -> int | None:
+    held = set(units)
+    return held.pop() if len(held) == 1 else None
+
+
+def _measured_in(measure, catalog: Catalog) -> int | None:
+    """The power of ten a measure a size is said of stands in, as power_of says it; 0 of whatever is worked out of figures
+    in full, and of one figure over another of its own unit or brought to it (powers); None where nothing tells."""
+    if (unit := power_of(measure, catalog)) is not None:
+        return unit
+    if all(catalog.unit_of(column) == 0 for column in measure_columns(measure)):
+        return 0
+    if isinstance(measure, Size):
+        return _measured_in(measure.measure, catalog)
+    if one_over_another(measure) and (any(measure.powers) or _one_unit(_measured_in(side, catalog) for side in (measure.left, measure.right)) is not None):
+        return 0
+    return None
+
+
+def _unit_of(function: str | None, measure, catalog: Catalog) -> int | None:
+    """The same of an aggregate of a measure: a count is in full."""
+    if function in (COUNT, COUNT_DISTINCT):
+        return 0
+    if function == GROUP_CALC:
+        return 0 if any(measure.calc.powers) else _one_unit(_unit_of(figure.function, figure.measure, catalog) for figure in measure.figures)
+    return _measured_in(measure, catalog)
+
+
+def _stands_in(figure: Program, catalog: Catalog) -> int | None:
+    """The same of a program of one number."""
+    if isinstance(figure, Agg):
+        return _unit_of(figure.function, figure.measure, catalog)
+    if isinstance(figure, Show):
+        return power_of(figure, catalog)
+    if any(figure.powers):     # worked out in full
+        return 0
+    if (weighted := weighted_average(figure)) is not None:
+        return power_of(weighted[0], catalog)
+    if (gap := group_gap(figure)) is not None:
+        return _unit_of(gap.function, gap.measure, catalog)
+    left, right = _stands_in(figure.left, catalog), _stands_in(figure.right, catalog)
+    if figure.op == OVER and isinstance(figure.right, Agg) and figure.right.function in (COUNT, COUNT_DISTINCT):     # so much for each of so many ("average exports per state, in crore")
+        return left
+    return None if left is None or left != right else 0 if figure.op == OVER else left
+
+
+def _listed_in(program: "Rank | Breakdown", catalog: Catalog) -> int | None:
+    """The one unit those of a list's figures stand in that a size is said of (sized_figures); None where nothing tells it, or they
+    stand in several."""
+    said = sized_figures(program, catalog)
+    if isinstance(program, Rank) and program.peers:
+        return 0 if program.mark is not None else _one_unit(power_of(Col(program.table, position), catalog) for position in program.peers)
+    if isinstance(program, Rank):
+        return _unit_of(program.function, program.measure, catalog)
+    columns = program.measure.columns if program.by_column else None
+    return _one_unit(_unit_of(function, held, catalog) for one, (function, measure) in zip(said, program.figures) if one for held in (columns or (measure,)))
+
+
+__all__ = ["holds_two_units", "in_full", "power_of", "sized_figures"]
 
 
 def read_in_percent(program: Program, catalog: Catalog, asked: bool) -> bool:
@@ -159,10 +289,10 @@ def read_in_percent(program: Program, catalog: Catalog, asked: bool) -> bool:
     measure = getattr(program, "measure", None)
     if part_of_itself(measure):           # a margin, a change, a discount: a percentage by what it is
         return True
-    if getattr(measure, "held", None) is not None and program.function == RATIO:     # a column's figure over several lines together, as the column writes it
-        return asked or index_of(catalog.table(measure.held.table)).shows_percent(measure)
-    if answer_type_of(program, catalog.column_kind) == A_PERCENT:
-        return asked
+    if (held := held_by(measure)) is not None and program.function == RATIO:     # a column's figure over several lines together, as the column writes it
+        return asked or index_of(catalog.table(held.table)).shows_percent(measure)
+    if answer_type_of(program, catalog.column_kind) == A_PERCENT or isinstance(program, (Agg, Breakdown)) and program.function == RATIO or isinstance(program, Rank) and program.function == RATIO and program.figure:
+        return asked        # one total over another is asked as a percentage or as a number (scoring.read_names)
     if isinstance(program, Calc) and program.op in (PLUS, MINUS):
         return all(isinstance(side, (Show, Agg)) and read_in_percent(side, catalog, False) for side in (program.left, program.right))
     if isinstance(program, Show):
@@ -179,8 +309,8 @@ def _of_percents(figure, catalog: Catalog, asked: bool) -> bool:
     growth less its margin" was 0.445 for 44.5%, 2026-12-26); of a column of shares too, where a percentage is asked for."""
     if isinstance(figure, Size):
         return _of_percents(figure.measure, catalog, asked)
-    if isinstance(figure, Across) or isinstance(figure, RowArithmetic) and figure.op in (PLUS, MINUS):
-        return all(_of_percents(held, catalog, False) for held in (figure.columns if isinstance(figure, Across) else (figure.left, figure.right)))
+    if isinstance(figure, (Across, AverageAcross)) or isinstance(figure, RowArithmetic) and figure.op in (PLUS, MINUS):
+        return all(_of_percents(held, catalog, False) for held in (figure.columns if isinstance(figure, (Across, AverageAcross)) else (figure.left, figure.right)))
     if not isinstance(figure, Col) or figure.position < 0:
         return False
     table = catalog.table(figure.table)

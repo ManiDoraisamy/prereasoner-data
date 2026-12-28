@@ -52,6 +52,10 @@ PERCENTILE_LEVELS = (1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 7
 # The number of a table's own columns ("how many columns does the sheet have"): a count of no line and no measure, a
 # fact of the sheet itself. No reading's aggregate slot names it; only the kinds call reads it (SLOT_SHEET below).
 COLUMN_COUNT = "columns"
+# A figure of a breakdown or of a group rank worked out of two figures of the group's own lines (language.GroupCalc:
+# "what percentage of orders were returned in each region", "which region has the highest return rate"). No reading's
+# aggregate slot names it: the calculation and its two figures fill their own coordinates.
+GROUP_CALC = "group calc"
 
 # Which way a rank runs.
 HIGHEST = "highest"
@@ -132,13 +136,20 @@ GRAINS = (GRAIN_MONTH, GRAIN_YEAR, GRAIN_CALENDAR_MONTH, GRAIN_WEEKDAY)
 BREAKDOWN_GRAINS = (GRAIN_MONTH, GRAIN_YEAR)     # a breakdown's: "orders per month" runs month by month
 GRAIN_HOUR = "hour"     # a date key grouped by the hour of the day its cells write, every 9 o'clock hour together (the stored hour, 0 to 23: store.hour_column)
 GRAINS += (GRAIN_HOUR,)
-# A date key grouped by the stretch of the calendar each day stands in, by the name the line's own stored column gives it
-# (store.grain_column): "2024-03-04 to 2024-03-10", "2024-Q1", "2024-H1", "1980s"
-GRAIN_WEEK, GRAIN_QUARTER, GRAIN_HALF, GRAIN_DECADE = "week", "quarter", "half", "decade"
-STORED_GRAINS = (GRAIN_WEEK, GRAIN_QUARTER, GRAIN_HALF, GRAIN_DECADE)
-GRAINS += STORED_GRAINS
-READ_GRAINS = (GRAIN_WEEKDAY, GRAIN_HOUR, *STORED_GRAINS)     # those a closed question reads, each a coordinate of its own (grain:quarter)
-STORED_GRAIN_WORDS = {GRAIN_WEEK: "week", GRAIN_QUARTER: "quarter", GRAIN_HALF: "half year", GRAIN_DECADE: "decade"}
+# The groups no column of a sheet lists (2026-12-25): each line's is worked out from the day or the number its key's cell
+# holds, and stored beside it (store.group_column), so a program groups by it as by a column's own values. "Which quarter
+# had the highest total amount" was answered with one day and its amount, "how many albums came out in each decade" with
+# each year's count: of 25 questions made up for them, none right.
+GRAIN_QUARTER = "quarter"      # three months of a year: "2023-Q1"
+GRAIN_HALF = "half_year"       # six months of a year: "2023-H1"
+GRAIN_WEEK = "week"            # seven days from a Monday, by that Monday's day: "2023-04-17"
+GRAIN_WEEKEND = "weekend"      # Monday to Friday against Saturday and Sunday: "Weekday", "Weekend"
+GRAIN_YEARS = "years"          # runs of a date's years, or of a column of years, all equally long: years:10 is "1990-1999"
+GRAIN_WIDTH = "width"          # ranges of a number, all equally wide: width:10 is "20-29"
+GRAIN_RANGES = "ranges"        # the ranges of a number a question writes out (semantics.bands_name), on the column's own scale (own_ranges): ranges:0..18|18..30|30..50|50..
+DAY_GROUPS = (GRAIN_QUARTER, GRAIN_HALF, GRAIN_WEEK, GRAIN_WEEKEND)     # worked out from a day alone
+GROUP_GRAINS = (*DAY_GROUPS, GRAIN_YEARS, GRAIN_WIDTH, GRAIN_RANGES)
+DAY_PARTS = (GRAIN_YEARS, GRAIN_YEAR, GRAIN_HALF, GRAIN_QUARTER, GRAIN_MONTH, GRAIN_CALENDAR_MONTH, GRAIN_WEEK, GRAIN_WEEKEND, GRAIN_WEEKDAY, GRAIN_HOUR)     # the parts of one date, the longest first
 CALC_OPS = (MINUS, PLUS, OVER)
 
 # What the answer is. The fine list is what the question reads as (answer_location.txt); a program states a coarse type, since a sheet does not say whether a name is a person's or a company's.
@@ -185,6 +196,9 @@ ANYWHERE = "anywhere"
 # (semantics.item_mark); a "(" after it: where a bracket may follow an item and is none of its name ("Lee (2), Day").
 ITEMS = {f"item{mark}": mark for mark in (*(each + bracket for bracket in ("", "(") for each in (",", ";", "|", "/", "&", "-")), "'")}
 ANCHORS = (ANYWHERE, STARTS, OPENS, ENDS, *ITEMS)
+# where a stated text stands in a cell as words of its own, never inside a longer word (semantics.spaced): anywhere, first or
+# last ("titles with the word love", "titles that start with the word the", "players with the surname Smith")
+WORDS_AT = {"word": ANYWHERE, "first word": STARTS, "last word": ENDS}
 
 # What a measure is.
 M_COLUMN = "column"
@@ -232,7 +246,7 @@ SLOT_TIE = "tie"           # the order a question states for ties of a ranking: 
 TIE_UP, TIE_DOWN = "up", "down"
 TIES = (TIE_UP, TIE_DOWN)
 MANY_NAMED = "many"
-SLOT_BANDS = "bands"       # the ranges a question states for a number column's groups, by their edges: bands:0|18|30|50|+
+SLOT_BANDS = "bands"       # the ranges a question states for a number column's groups (semantics.bands_name): bands:0..18|18..30|30..50|50..
 SLOT_SETTLED = "settled"   # the day, month or year the side call settled the side of (closed.side_record), a time and no line: settled:2026-12-14
 SLOT_BOUNDS = "bounds"     # how many of its stated numbers a question compares: bounds:each is two or more, each with its own figure
 EACH_BOUND = "each"
@@ -335,6 +349,12 @@ SHEET_BLANKS = "blanks"       # which of its own columns holds the most blank ce
 KIND_SLOTS |= {SLOT_SHEET}
 SLOTS += (SLOT_SHEET,)
 # The times a question speaks of, read by the clock call (closed.clock_record) of a workbook whose times are hours and
+# The part of its day an answer that is a day is asked as (day_part:year, language.Show.parts, Rank.parts), read by the
+# asked-part call (closed.asked_part_record): "what year was it released" of a cell that writes 1998-08-06.
+SLOT_DAY_PART = "day_part"
+DAY_SAID = (GRAIN_YEAR, GRAIN_MONTH, GRAIN_CALENDAR_MONTH, GRAIN_QUARTER, GRAIN_WEEK, GRAIN_WEEKDAY)
+KIND_SLOTS |= {SLOT_DAY_PART}
+SLOTS += (SLOT_DAY_PART,)
 # minutes: the unit a length of time is asked in (time_unit:minutes, language.Stated.time), and what a number the question
 # states says there (timed:<number>=<what>), which no program fills: "90" is 1.5 hours, "after 5" 17:00.
 SLOT_TIME_UNIT = "time_unit"
@@ -349,23 +369,19 @@ SLOTS += (SLOT_TIME_UNIT, SLOT_TIMED, SLOT_SIZED)
 # holds against a column in that column's own scale (TableIndex.share_scale).
 SLOT_STATED_SHARE = "stated_share"
 SLOTS += (SLOT_STATED_SHARE,)
-# Two columns of a line that hold the same, or do not ("the shipping city is not the billing city"), read by the lines
-# call (closed.LINE_PAIR_QUESTION): pair:same, pair:differ (language.CompareColumns under = and !=); and two columns of
-# days of which one is the later ("paid after it was due"): pair:higher
+# The two figures one cell sets side by side are the same, or are not ("finished as a draw", "had a winner", of results
+# 1-1 and 2-1), read by the figures call (closed.figures_scores): pair:same, pair:differ (language.CompareColumns under =
+# and !=). Two columns' cells: SLOT_CELLS
 SLOT_PAIR = "pair"
-PAIR_SAME, PAIR_DIFFER, PAIR_HIGHER = "same", "differ", "higher"
+PAIR_SAME, PAIR_DIFFER = "same", "differ"
 PAIR_BY_DAY = "by_day"        # two days with a time beside them held by the day alone
-# What a question that is answered with days of a column that writes times wants of them, read by the clock call
-# (closed.STAMPS): stamp:time, the times too. No program is scored by it: a list is told apart by it (naming.with_times).
-SLOT_STAMP, STAMP_TIME = "stamp", "time"
-SLOTS += (SLOT_STAMP,)
 # A thing taken by the first or the last of the days its own lines hold, read by the clock call (closed.OWN_DAY): the
 # customers who are new, or have not ordered since a day
 SLOT_OWN_DAY, OWN_FIRST, OWN_LAST = "own_day", "first", "last"
 OWN_DAYS = {OWN_FIRST: MIN, OWN_LAST: MAX}
 KIND_SLOTS |= {SLOT_OWN_DAY}
 SLOTS += (SLOT_OWN_DAY,)
-PAIR_OPS = {PAIR_SAME: EQ, PAIR_DIFFER: NE}
+PAIR_OPS = {EQ: PAIR_SAME, NE: PAIR_DIFFER}
 KIND_SLOTS |= {SLOT_PAIR}
 SLOTS += (SLOT_PAIR,)
 # The table the things a question turns on have no line in, read by the absence call (closed.ABSENCE_QUESTION):
@@ -399,16 +415,10 @@ STEP_FALLS, STEP_RISES = "falls", "rises"
 # them must meet it>, which the sorted call reads of the question ("above 80 in every subject", "a loss in any quarter"),
 # and limited:<table>=<their columns>, which a call after it reads of the sheet's (closed.limited_record)
 SLOT_LIMIT, SLOT_LIMITED = "limit", "limited"
-# What several numbers of one line, each in a column of its own, come to together held to a limit
-# (language.CompareTogether): comes_to:sum, their total ("more than 300 marks in total"), or comes_to:avg, their average,
-# added:<table>=<their columns>, and held_to:<column>, the other column of the line they are held against ("worked more
-# than their contract hours"), all read by a call after the reading call (closed.added_record)
-SLOT_COMES_TO, SLOT_ADDED, SLOT_HELD_TO = "comes_to", "added", "held_to"
-SLOTS += (SLOT_COMES_TO, SLOT_ADDED, SLOT_HELD_TO)
 LIMIT_EVERY, LIMIT_ANY, LIMIT_LEAST, LIMIT_JUST, LIMIT_NONE, LIMIT_MORE, LIMIT_MOST, LIMIT_FEWER, LIMIT_HALF = LIMITS = (
     "every", "any", "least", "just", "none", "more", "most", "fewer", "half")
 SLOTS += (SLOT_LIMIT, SLOT_LIMITED)
-KIND_SLOTS |= {SLOT_LIMIT, SLOT_LIMITED, SLOT_COMES_TO, SLOT_ADDED, SLOT_HELD_TO}
+KIND_SLOTS |= {SLOT_LIMIT, SLOT_LIMITED}
 # Two or more figures asked for side by side: several:figures ("the lowest and the highest price", "how many orders and how
 # much revenue did each region have") and several:ends (which stands first and which last of one ranking), which the sorted
 # call reads of the question, several:each, a figure of each of several items that are columns of the sheet ("the average
@@ -429,33 +439,6 @@ AMOUNT_PROFIT = "profit"    # the price, after its share where one is taken off,
 LINE_AMOUNTS = (AMOUNT_LESS, AMOUNT_PLUS, AMOUNT_SHARE, AMOUNT_PROFIT)     # the amounts no two columns make
 KIND_SLOTS |= {SLOT_LINE_AMOUNT}
 SLOTS += (SLOT_LINE_AMOUNT,)
-# A figure no column holds, worked out on each line from two of its columns or more, as the worked calls read it
-# (closed.worked_record, closed.formula_record): worked:<table>=<its columns by their positions, each operator after what
-# it takes>, "1 2 * 3 -" for the first times the second less the third (language.worked_name).
-SLOT_WORKED = "worked"
-KIND_SLOTS |= {SLOT_WORKED}
-SLOTS += (SLOT_WORKED,)
-# The values of a column a question keeps by what they are and names none of ("the countries in Europe", "on the West
-# Coast", "the months after March", "a B or better"), read value by value by a call after the reading (closed.meant_record):
-# meant:<column>=<those values, folded>, or meant:<column>=<MEANT_NOT><the values left out>, whichever a condition states
-# (language.OneOf meant, NotEquals meant)
-SLOT_MEANT = "meant"
-MEANT_BESIDE, MEANT_NOT = "\x1f", "\x1e"      # separators of text no fold holds, which keeps no space of any kind but its own
-SLOTS += (SLOT_MEANT,)
-
-
-def meant_name(column: str, values: tuple[str, ...], left_out: bool = False) -> str:
-    """The coordinate of the values a question keeps by what they are, or of those it leaves out."""
-    return coordinate(SLOT_MEANT, column, (MEANT_NOT if left_out else "") + MEANT_BESIDE.join(values))
-
-
-def meant_parts(name: str) -> tuple[str, tuple[str, ...], bool]:
-    """What a coordinate of meant_name names: its column, the values, and whether they are the ones left out."""
-    column, _, held = name.split(":", 1)[1].partition("=")
-    left_out = held.startswith(MEANT_NOT)     # one of them too: "how many offices do the European countries have" of thirteen and Japan had no answer, an error (2026-12-26)
-    return column, tuple(held[len(MEANT_NOT) if left_out else 0:].split(MEANT_BESIDE)), left_out
-
-
 # How the question states an amount below zero (language.Compare below, bounds:below): by its size ("a deficit over 60"), or
 # by a comparison of the figure itself ("lower by a dollar or more")
 SIZE_BELOW, FIGURE_BELOW = "size", "figure"
@@ -503,6 +486,84 @@ SLOT_FIGURES = "figures"
 FIGURES_PART, FIGURES_ONE, FIGURES_APART, FIGURES_LINES = "part", "one", "apart", "lines"
 KIND_SLOTS |= {SLOT_FIGURES}
 SLOTS += (SLOT_FIGURES,)
+# The units of measure the units call reads (closed.units_record, held_units_record), each by its name (units.UNITS): the
+# unit the question writes a number in, the unit it asks its answer in, and the unit a column's numbers count in. Evidence
+# of the kinds list alone, as the kinds call's slots are.
+SLOT_IN_UNIT = "in_unit"         # in_unit:3=hours, "longer than 3 hours"; in_unit:1=hours, "more than an hour"
+SLOT_ASKED_UNIT = "asked_unit"   # asked_unit:minutes, "the average trip in minutes"
+SLOT_HELD_UNIT = "held_unit"     # held_unit:t0.5=minutes, a column whose numbers count minutes
+KIND_SLOTS |= {SLOT_IN_UNIT, SLOT_ASKED_UNIT, SLOT_HELD_UNIT}
+SLOTS += (SLOT_IN_UNIT, SLOT_ASKED_UNIT, SLOT_HELD_UNIT)
+# Groups kept by how many different values of another column they hold, not by their lines (language.Groups under
+# KEPT_REPEATED, KEPT_SINGLE or COUNT with a measure), as the units call's question on them reads it. Evidence of the
+# kinds list alone.
+SLOT_DIFFERENT = "different"     # different:repeated (more than one of them), different:single, different:count (a number the question states)
+KIND_SLOTS |= {SLOT_DIFFERENT}
+SLOTS += (SLOT_DIFFERENT,)
+# How a text the question states stands in the cells it keeps, as the units call reads it (closed.AS_WORDS_QUESTION): as
+# words of its own (language.Contains at one of WORDS_AT), never inside a longer word. Evidence of the kinds list alone.
+SLOT_AS_WORDS = "as_words"     # as_words:word
+AS_WORD = "word"
+KIND_SLOTS |= {SLOT_AS_WORDS}
+SLOTS += (SLOT_AS_WORDS,)
+# How the cells of one line stand, as the cells call reads it (closed.line_cells_record): two of them against each other
+# (language.CompareColumns), and what one column says of its line where the question names no value of it (a yes or no
+# column's side, a count above zero or none, a cell filled or blank). Each names a whole condition, in place of the
+# parts it is made of (language.whole_coordinates, scoring.condition_names). Evidence of the kinds list alone too.
+SLOT_CELLS = "cells"     # cells:t0.2=t0.5, cells:t0.2!=t0.5 (the first in the sheet's order), cells:t0.4>t0.3 (a number above another), cells:t0.4>=t0.3 (above it or the same), cells:t0.6<t0.7 (a date before another), cells:t0.6<=t0.7 (on or before it), cells:t0=1 2 - 3 -both>0 (two figures of a line, one of them worked out: the first column less the second above the third, closed.stands_record)
+SLOT_SAYS = "says"       # says:t0.3=yes, says:t0.4<0, says:t0.4>0, says:t0.4=0, says:t0.6:filled, says:t0.6:blank
+KIND_SLOTS |= {SLOT_CELLS, SLOT_SAYS}
+SLOTS += (SLOT_CELLS, SLOT_SAYS)
+# The values of one column a question keeps rows by, whole as the among call reads them (closed.among_record): a season's
+# months, an age group's ages, a part of the day, a continent's countries, a kind of product's products.
+SLOT_AMONG = "among"     # among:t0.1=["june","july"], among:t0.6=[1,2,12], among:t0.6=3..5, among:t0.2=18.. (18 and up), among:t0.2=..17, among:t0.3=pm030405 (a period), among:t0.3=h19-6 (hours)
+KIND_SLOTS |= {SLOT_AMONG}
+SLOTS += (SLOT_AMONG,)
+# The entries a line the question names holds in a column, by which the question keeps the lines that share them, and that
+# line's own name, where it means the others alone, after a "!" (closed.shared_record): "who has the same manager as Ana".
+SLOT_SHARED = "shared"     # shared:t0.2=["priya shah"], shared:t0.4=p2012, shared:t0.0=!["ana bell"]; written as an among coordinate is
+KIND_SLOTS |= {SLOT_SHARED}
+SLOTS += (SLOT_SHARED,)
+# A figure no column holds, worked out on each line from two of its columns or more, as the worked calls read it
+# (closed.worked_record, closed.formula_record): worked:<table>=<its columns by their positions, each operator after what
+# it takes>, "1 2 * 3 -" for the first times the second less the third, "1 2 -both" for one less the other of the lines
+# that hold both, "1 2 - apart" for how far apart the two are, "1 2 across 3 across average" for the average of the three
+# (language.worked_name).
+SLOT_WORKED = "worked"
+WORKED_OF_BOTH = "both"
+WORKED_IN_HUNDREDTHS = "%"
+WORKED_APART = "apart"
+WORKED_AVERAGE = "average"
+KIND_SLOTS |= {SLOT_WORKED}
+SLOTS += (SLOT_WORKED,)
+# The groups inside which a question asks for the best, the latest or the first few (language.Rank.each), as the cells
+# call reads them (closed.EACH_QUESTION): a column, or a stretch of a date column. It names the form of the answer whole,
+# which the reading takes for a figure of each group as often as for a ranking. Evidence of the kinds list alone.
+SLOT_EACH = "each"     # each:t0.1, each:t0.2=month
+EACH_GRAINS = (GRAIN_WEEK, GRAIN_MONTH, GRAIN_QUARTER, GRAIN_YEAR, GRAIN_WEEKDAY, GRAIN_HOUR)     # the stretches of a column of days, and the hours of one of times, offered as such groups
+KIND_SLOTS |= {SLOT_EACH}
+SLOTS += (SLOT_EACH,)
+# The column whose dates put the rows in the order a question takes them from an end of (the latest, the first, the five
+# newest, the last but one, or the time between the two ends), as the cells call reads it (closed.ORDERED_QUESTION). The
+# reading call takes such a date for what the question filters by and names no measure. It stands beside the measure of a
+# ranking of lines, of the few lines a figure is taken from and of the time a column's dates span. And that a ranking
+# keeps several lines or groups, which answers with a list, whatever its cells hold: how much likelier the reading holds a
+# list than one of them (closed.kinds_scores). Evidence of the kinds list alone, both.
+SLOT_ORDERED = "ordered"     # ordered:t0.2
+SLOT_SEVERAL_KEPT = "several_kept"     # several_kept:list
+KIND_SLOTS |= {SLOT_ORDERED, SLOT_SEVERAL_KEPT}
+SLOTS += (SLOT_ORDERED, SLOT_SEVERAL_KEPT)
+# The column whose groups a question asks an answer for each of: a figure of each group (a breakdown's key), or the best
+# inside each (language.Rank.each). Of the sheets alike, the column of the table that merges them which names each line's
+# tab, as the cells call reads it (closed.TABS_QUESTION): the reading call is told that a question that names no tab asks
+# about the one in view (closed.TAB_IN_VIEW_CONVENTION) and offers that column with no name. Of any other, the items the
+# lines call reads a figure asked for each of (closed.lines_scores). Evidence of the kinds list alone.
+SLOT_SPLIT = "split"     # split:f0.0, split:t0.1
+KIND_SLOTS |= {SLOT_SPLIT}
+SLOTS += (SLOT_SPLIT,)
+# What of two cells a condition compares, two of one line (language.CompareColumns.of) or a line's and a named line's
+# (language.CompareLine.of), where not their numbers.
+CELL_TEXTS, CELL_DAYS, CELL_MOMENTS = "texts", "days", "moments"
 
 # The fixed semantics, each named so a read-as line or a test can cite one.
 SEM_SIGNS = "signs"
@@ -557,6 +618,11 @@ def coordinate(slot: str, *parts: object) -> str:
     if slot not in SLOTS:
         raise ValueError(f"unknown slot: {slot}")
     return f"{slot}:" + "=".join(str(part) for part in parts)
+
+
+def worked_group(grain: str | None) -> bool:
+    """Whether a key's lines fall under a grain into groups no column lists (GROUP_GRAINS), which the store holds."""
+    return grain is not None and grain.partition(":")[0] in GROUP_GRAINS
 
 
 def slot_of(name: str) -> str:
