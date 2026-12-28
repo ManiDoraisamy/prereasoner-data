@@ -9,6 +9,150 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The mark's sample on the engine main holds now: 223 of 246 first answers right where the engine before it had 211 (16 won, 4 lost), 7 of the 225 served with no warning wrong (3.1%) where it had 11 of 213 (5.2%); the sample's rows added to the fit do not lower that, so nothing is fitted on it
+
+Commits 9363db42 (the sample's 8c3c1123 merged with main's 43e861ce, no code conflict), ddd6e8a0 (one recorded answer
+the tabs reference was kept on: Checks, below) and this entry's, which adds the calls recorded here and corrects what
+the merge made untrue in `DECISIONS.md` and `regress/sets/README.md`. Engine `5b9e0142`, `engine/data/mark.json`
+`45163611` (fitted on dev and the find sets), gemini-decision-2, Gemini Embedding 2 at 768. None of the three changes
+an engine file, a grading rule, a key, a reference or the formula; nothing promoted, nothing deployed. Bought, landed
+and pushed on the owner's words, typed in the review session (2026-12-27 "Buy it", "Yes, do it. Dont ask me again.";
+2026-12-28 "Take over and make right decisions and get the improvements, commit, push and deploy").
+
+**Why it is read again.** The entry below read the sample on the engine of fdfe2d16. Main has since taken the
+sheet-question build (the entry after it): rules written from questions generated on training tables, and a formula
+fitted on dev and the find sets. The sample's 46 workbooks are in none of those, and nobody has read its questions.
+Apart from the keep gate's sets, on which nothing may be chosen, it is the one place where the new rules and the new
+formula are read on sheets neither was made from.
+
+| First answers | The sample, engine of fdfe2d16 | The sample, engine on main | Dev's four sets, engine on main | The keep gate's never-read sets, engine on main | Of them, fresh dev's never-read half |
+|---|---|---|---|---|---|
+| Questions answered | 246 | 246 | 1,342 | 1,899 of 1,960 | 295 of 296 |
+| First answer right | 211 (85.8%) | 223 (90.7%) | 1,244 (92.7%) | 1,602 (81.7% of 1,960) | 259 (87.5% of 296) |
+| Served with no warning | 213 | 225 | 1,220 | 1,618 | 262 |
+| Served with no warning and wrong | 11 (5.2%) | 7 (3.1%) | 43 (3.5%) | 145 (9.0%) | 18 (6.9%) |
+| Right, but warned of or retried | 9 | 5 | 67 | not in the gate's record | |
+| Wrong first answers warned of or retried | 24 of 35 | 16 of 23 | 55 of 98 | not in the gate's record | |
+| Very likely correct, right | 114 of 115 | 95 of 95 | 440 of 443 | | |
+| Likely correct, right | 88 of 98 | 123 of 130 | 737 of 777 | | |
+| Likely wrong, right | 8 of 20 | 4 of 11 | 48 of 69 | | |
+| Very likely wrong, right | 1 of 13 | 1 of 10 | 19 of 53 | | |
+| The four levels order right above wrong (AUC, a level's answers tied) | 0.898 | 0.904 | 0.822 | | |
+
+The share wrong is of the answers served with no warning; of all answered it is 4.5%, 2.8%, 3.2% and 7.6% (the keep
+gate's figure). The dev column is the references kept at 43e861ce, counted by program; the never-read columns are the
+totals of that commit's gate record (`regress/sets/gates/2026-12-28-s34-land.json`), no new look. The same two engines
+on those sets, from the entry below: dev 44 of 1,171 -> 43 of 1,220 served with no warning and wrong, the never-read
+sets 168 of 1,593 -> 145 of 1,618. The sample moves the same way, on sheets no rule and no formula was made from.
+
+**Engine against engine on the same 246 questions**: 16 won, 4 lost, 207 right on both, 19 wrong on both (sign test
+p = 0.012). Of the 11 answers the engine before served wrong with no warning, 4 are now right with no warning, 1 is
+right and warned of, 3 are wrong and warned of, 3 stand. The 7 of now are those 3, 3 that were wrong and warned of, and
+1 that was right. They stand on 7 workbooks, one each (4 stood on one before), all at "likely correct". By file type:
+CSV 105 -> 106 right of 114, wrong with no warning 3 of 102 -> 4 of 108; XLSX 106 -> 117 right of 132, 8 of 111 -> 3
+of 117. A question makes 22.6 closed calls where it made 10.7.
+
+**Beside the other sets.** The sample's 3.1% has a 95% interval of 1.5% to 6.3%. It is not told apart from dev's 3.5%
+(Fisher's exact test over the questions, p = 1.0) and is below the never-read sets' 9.0% (p = 0.002; against each
+alone: WikiTableQuestions 74 of 845, p = 0.003; DataBench 30 of 272, p = 0.0009; HiTab 23 of 239, p = 0.004), with
+fresh dev's never-read half between (p = 0.07). First answers right, 90.7%, stand with dev's 92.7% (p = 0.29) and that
+half's 87.5% (p = 0.27), above the never-read sets' 81.7% (p = 0.0003). A workbook's questions are not independent, so
+each p understates the doubt. As on the engine before, government workbooks listed from catalogs read like dev, and
+Wikipedia's tables, DataBench's files and HiTab's statistical reports do not: the sample tells what the mark is worth
+on sheets of dev's kind that nothing was made from, and nothing about those.
+
+**The fit tried on it again** (experiment `2026-12-28-off-dev-sample`, `arms_with_find.py`, on
+`training/marks/fit.py` as main holds it: the bounded regression, C 0.05, folds by workbook, the serving rule, cuts
+holding each set's own count of each mark). The formula in place is fitted on dev's 1,342 answers and the find sets'
+1,240 (run `land-find`), so the question is what the sample's 246 add. The harness's fit on dev and find gives that
+formula again (largest weight difference 0.00001, the same 25 weights at zero), so the first two rows are one formula
+on the sample. Each row reads a sheet's own decisions, as the fit does; on 6 of the 246 questions another layout of
+the sheet serves, whose mark is not among them, which is why the first row has 3 right answers warned of where 5 are
+served so.
+
+| At the records' count of each mark | The sample: no warning and wrong, of 225 | The sample: right, warned of or retried | Dev and find: no warning and wrong, of 2,369 | Dev and find: right, warned of or retried | AUC of the stock list's decisions, sample; dev and find |
+|---|---|---|---|---|---|
+| The formula in place (fitted on dev and find: in sample there) | 7 | 3 | 162 | 91 | 0.980; 0.871 |
+| Its facts refitted on dev and find, those two out of fold | 7 | 3 | 164 | 93 | 0.980; 0.855 |
+| Refitted on dev, find and the sample, all out of fold | 9 | 4 | 168 | 98 | 0.984; 0.858 |
+
+With the workbooks divided into 5, 8, 12, 15, 20 and 30 folds in place of ten, the last row gives 8, 8, 9, 7, 9 and 6
+on the sample (right answers warned of, 2 to 5) and 165 to 169 on dev and find, where the second row gives 164 to 168.
+**Decision: nothing promoted, no look at the never-read sets.** The sample's rows do not lower what is served wrong
+with no warning on the sample: on five splits of seven they raise it, on one they lower it by one answer. So no fit
+reads the sample, and it stays what it was bought to be, a reading of each formula on sheets it has not seen.
+
+**What other cuts would give** (the formula in place, where "likely correct" begins moved, its other two cuts as they
+are; each sheet's own decisions through the serving rule, where the cut in place gives 8 of 227 for the 7 of 225
+served; dev and find are in sample for this formula, which out of fold serves 143 of 2,286 at the cut in place).
+Reported and not acted on: where the level begins is a choice of how many right answers may be warned of for each
+wrong one caught, which the fit leaves alone by holding the counts.
+
+| "Likely correct" begins at | The sample: no warning and wrong | The sample: right, warned of or retried | Dev and find: no warning and wrong | Dev and find: right, warned of or retried |
+|---|---|---|---|---|
+| 0.7705 (in place) | 8 of 227 | 2 | 138 of 2,288 | 143 |
+| 0.80 | 6 of 222 | 5 | 128 of 2,246 | 175 |
+| 0.85 | 2 of 211 | 12 | 100 of 2,138 | 255 |
+| 0.90 | 1 of 202 | 20 | 71 of 1,922 | 442 |
+| 0.93 | 1 of 180 | 42 | 50 of 1,673 | 670 |
+| 0.95 | 0 of 163 | 58 | 28 of 1,369 | 952 |
+
+Moving the cut to 0.85 warns of 16 more of the sample's answers, 10 of them right, and of 150 more on dev and the find
+sets, 112 right: an answer marked between the two is right five times in eight on the sample and three times in four
+on the others.
+
+**How it was read.** `python -m regress.run_dev_decisions --sets freshmark --record --tag fm-43e861ce` on the clean
+merge: 246 answered, no miss, no error. Then from the recorded calls with every model transport cut off: the same
+counts, 246 of 246 records the same in pick, level, mark, decisions and calls, no call sent, no vector read. The run
+names 5,471 bodies; the 4,002 this engine asks that the engine before did not are in
+`regress/sets/calls/2026-12-28-fm-43e861ce-freshmark-47624.jsonl.gz`, the other 1,469 in the batch of the entry below.
+Each of the run's 516 recorded marks is the tree's formula on the recorded facts.
+
+**A fault in this read's setup, mended before these figures.** The replay environment points the engine at a scratch
+copy of `engine/data` beside a link to the knowledgebase words, which a worktree lacks. The copy equalled the tree at
+fdfe2d16 and at every measurement before this one (each file compared), and still held fdfe2d16's formula after
+main's was merged: the first run of this read marked this engine's answers with the formula before it. Nothing fails
+on that, since a formula naming fewer facts loads; it showed when the fit harness printed the loaded formula's cut,
+0.7098 for 0.7705. The environment now copies any bundle file that differs from the tree before a run, every file the
+manifest pins was hashed against `weights_manifest.json`, and the read was made again. The first run stands only as
+what it is, this engine under the formula before it: the same 223 right, 9 of 229 served with no warning wrong, 3
+right answers warned of. Read so, the rules account for 12 more right answers and 11 -> 9 wrong with no warning, and
+the formula for 9 -> 7 with two more right answers warned of (3 -> 5). The checks below were run after the mend.
+
+**Checks.** On ddd6e8a0 with this entry's call batch in place (this commit's tree, its three documents apart), with no
+key and the tree's own bundle: `tests.test_dev_runner` 25, `tests.test_keep_gate` 37, `tests.test_mark` 13,
+`tests.test_answer` 251, `tests.test_program` 425 and `tests.test_sql_ast` 108 pass, and the hermetic `tests.run_all`:
+50 suites, none failed, 11 tests skipped (a worktree holds no knowledgebase words and no key head: 6 of the complex
+datasets, 3 of relations, 2 of enrichment). On 9363db42, to which the commits after it add recorded calls and
+documents only: ruff (F, E9), bandit, the dependency locks and compileall on Python 3.14 and 3.11 pass. The seven dev
+sets replayed from the recorded calls with no key on 9363db42, 1,910 questions: demo 91, databench 300, dated 343, wtq
+300, messy 120 and fresh dev 622 at parity, and tabs 133 of 134, one mark off in its tenth decimal (tabs85:
+0.98660509579 for the reference's 0.98660509614; the pick, the level and the read-as line the same). The cause is in
+the reference, not in the tree: the keep of 43e861ce read that question's reading call from a sweep's batch that was
+not committed (2026-12-27), while the committed batch of 2026-12-25 holds another answer to the same body, 12
+probabilities apart by at most 1.3e-08; the API does not answer one body bit for bit alike on two days, and the store
+reads the batch whose name sorts last. The answer the keep read is added (ddd6e8a0,
+`regress/sets/calls/2026-12-28-tabs85-as-kept-from-h24-tabs-1.jsonl.gz`): with it tabs replays at parity, 134 of 134,
+and no other record under `regress/sets` names that body. 2,940 text vectors the references' replay asks that this
+thread's store lacked were read from the stores the build's runs wrote, read-only; the texts both hold have the same
+bytes (122,162 compared).
+
+**Spend.** This read: 4,035 Decisions calls of 10,512,907 tokens, $1.05 at $0.10 a million (4,029 bodies, of which
+the 27 only the first run asked are not kept); 1,149 text vectors, not priced. With the entry below: $6.53 priced
+($4.78 the generation, at the pipeline's assumed prices, and $1.75 the two engines' calls), under the owner's bound of
+about $10, and 31,073 text vectors.
+
+**Not done, not verified.** The keep gate was not read for these commits. No answer's grade changes, but three of the
+measure's four hashes move against the stamp the references were kept on (`regress/eval_sets.py` and the new set's
+`scripts/common.py`, `regress/run_dev_decisions.py`, the new set's manifest and questions), so the next change that
+keeps a reference reads both sides of its gate on these files. The sample was not read through the served entry, so
+the retry an answer very likely wrong owes was not run (ten such answers, one of them right). Its text vectors are in
+this machine's store only. The live suites, the browser suite and `python -m regress.run_regression --offline` were
+not run: no engine file changed. Nothing yet stops a keep from reading an answer out of a batch that is not
+committed, as the keep of 43e861ce did for one question (Checks). The committed calls hold 53 other bodies under
+more than one answer (36 across batches, 17 inside one), of which a replay reads the last by file name and line; the
+public runs' records list no bodies, so the find and gate runs were not checked for it. Named here, not changed.
+
 ## The mark's sample: on 246 questions on 46 public workbooks no rule was written from, 211 first answers are right and 11 of the 213 served with no warning are wrong (5.2%); a formula fitted on dev's answers and the sample's serves one fewer of them wrong, inside the fit's own noise, and is not promoted
 
 Branch `claude/mark-and-measurement-45c87b`, on main's fdfe2d16 (engine `2bbc8572353c`, `engine/data/mark.json`
