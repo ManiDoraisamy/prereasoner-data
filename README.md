@@ -10,6 +10,36 @@ fact your sheet doesn't have, such as a city's country, the query joins that tab
 
 [Website](https://prereasoner.com/) | [Try it](https://chat.prereasoner.com/)
 
+## How an answer is made
+
+```text
+your sheets and your question
+        |
+        v
+sheet compiler        each tab becomes a typed table: its header, data rows, total rows, units and dates
+        |
+        v
+links                 columns are joined to the knowledgebase and to exchange rates
+        |
+        v
+reading               the engine lists what the question could mean and the Decisions API picks
+        |
+        v
+typed candidates      rules build each reading as a typed SQL query, up to 50 of them
+        |
+        v
+verification          each candidate runs and its result is checked against what the question asks for
+        |
+        v
+choice and mark       one more closed question picks the answer and its probability gives the mark
+        |
+        v
+SQL or Python         one plan, run as SQL or as readable Python
+        |
+        v
+the answer with its sheets: the rows it used, the lookups, the rates and the calculation
+```
+
 ## An example
 
 Your `orders.csv` has a `City`, an `Amount` and a `Currency` column. It has no country column:
@@ -86,6 +116,7 @@ The project is open source so this vocabulary can grow the way the periodic tabl
 
 Each step below makes one more part of the reasoning interpretable. Under each step is its accuracy on 500 HiTab
 test questions, asked of real report tables from Statistics Canada and the US National Science Foundation.
+[Current results](docs/CURRENT_RESULTS.md) gives each figure's revision, date and record.
 
 ### 1. Black box on GPU farm
 
@@ -355,8 +386,9 @@ python -m tests.test_app_migrations
 python -m tests.test_request_limits
 python -m tests.test_conversations
 python -m tests.test_provenance
-node web/tests/workbook_reference.test.js
 npm ci
+npx playwright install chromium
+npm run test:web
 npm run test:browser
 python -m ruff check engine db deploy training tests orchestrator mcp_server regress spider world_eval --select F,E9
 python -m compileall -q engine db deploy training tests orchestrator mcp_server regress spider world_eval
@@ -412,7 +444,8 @@ Typing has limits too:
 - A type needs public data. A kind of thing with no public source has no table yet. The sources are listed in
   [docs/SOURCE_DATA.md](docs/SOURCE_DATA.md).
 
-The [benchmark counts and retry definitions](docs/TESTING.md#reading-the-benchmark-results) explain each evaluation
+[Current results](docs/CURRENT_RESULTS.md) lists today's figures with their revisions and records. The
+[benchmark counts and retry definitions](docs/TESTING.md#reading-the-benchmark-results) explain each evaluation
 set. Past results, Spider included, are in [spider/results/RESULTS.md](spider/results/RESULTS.md). Spider results
 labelled `gold_tables` were given the right tables up front, so they can't be compared with other Spider systems
 (see [docs/SQL_AST.md](docs/SQL_AST.md)). [docs/RESEARCH.md](docs/RESEARCH.md) gives the research position and its

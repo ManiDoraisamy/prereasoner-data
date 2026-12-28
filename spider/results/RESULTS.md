@@ -9,6 +9,27 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The README's HiTab figures now have their records in the repository: Option 2 at 9c7ad641 423 of 500 served, Claude Fable 5.2 409 of 500; no new run (2026-12-29)
+
+The README's roadmap shows three HiTab test figures. Two of them rested on records outside the repository. Both are
+now committed as they were written, and `docs/CURRENT_RESULTS.md` names each figure's revision, date and record.
+
+- Option 2 (`VECTORS=bge-m3`), run `k-9c7ad641-o2` of 2026-12-21: 423 of 500 served, 416 first answers. Its stamp
+  (`regress/sets/public/records/k-9c7ad641-o2/hitab-test/stamp.json`) names commit 9c7ad641 with a dirty checkout and
+  engine hash ec3937c4. Option 1's run of the same commit, `k-9c7ad641-o1`, was committed before: 424 served, 420
+  first answers.
+- Claude Fable 5.2, run in a Claude Code session on 2026-12-22. For each question it tried SQL queries on that
+  question's tables (`regress/run_public.py` `raw_tables`, typed as `engine/retry.py` types them) and recorded one
+  query as its answer. The first column of its result was graded by `regress/run_dev_decisions.py` `graded`, and
+  graded again at 7126487b with the same total: 409 right, 91 wrong. The record
+  (`regress/sets/public/records/2026-12-22-fable-agent/hitab-test/fable-agent.jsonl.gz`) holds each question's query
+  and grade. The harness that drove the session is not in the repository. A rerun of a query needs its question's
+  tables, as `raw_tables` builds them.
+- On the README's step 1, Claude Fable 5.2 takes the place of Claude Opus 5.5 (390 of 500, one query per question,
+  run `2026-12-08-hitab-frontier`), at the owner's word on 2026-12-25.
+
+The public test sets are read in totals only.
+
 ## Questions the generated sweep still got wrong: an amount asked in millions, a figure made of several columns, the change from one line to the next, a part of a date, the lines that share an entry with a named one, a total under a name of its own: nine sets of questions no rule was written from, 358 of 373 right at the first asking; the keep gate 20 won, 13 lost on 1,960 never-read questions, right 1,602 -> 1,609, no accuracy gain claimed, wrong with no warning 145 -> 137 of 1,899, on its second look (2026-12-28)
 
 The owner's orders: find every class of failure by generating the questions a person may ask of each training table, and
