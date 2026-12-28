@@ -42,11 +42,12 @@ computed from the cells, and asked once; what it missed was read afterwards, so 
 | An answer asked in a size, "in millions", "en milliers", "in crore" | 56 | 13 -> 56 (2026-12-26's) | 6 -> 0 |
 | The lines that share an entry with a named one | 33 | 18 -> 29 (the engine live now) | 7 -> 0 |
 | A date asked for as its year, month, week or weekday | 33 | 14 -> 33 (the engine live now) | 1 -> 0 |
-| A total under a name of its own, lines of marks, numbers that name a line, whole months | 36 | not asked -> 36 | -> 0 |
+| A total under a name of its own, lines of marks, numbers that name a line, whole months | 36 | 27 -> 36 (the engine live now) | 2 -> 0 |
 
 What these first askings showed was then mended, so what follows is no measurement: on the engine that lands 365 of the 373
 are right and the other eight are served with a warning. One of the eight was right at its first asking: "En quelle année
-est sorti le dernier film ?" gets the whole date, since the refitted mark serves another list's answer.
+est sorti le dernier film ?" gets the whole date, since the refitted mark serves another list's answer. The questions, their
+sheets, their expected answers and what each engine said of them: `regress/sets/asked/2026-12-28.jsonl`.
 
 **The keep gate** (`python -m regress.run_public --gate b1228 c1228h --judge b1228j c1228hj`; record
 `regress/sets/gates/2026-12-28-c1228h.json`, reports `regress/sets/frozen_reads/2026-12-28-b1228j.json` and
@@ -93,7 +94,9 @@ on: 149 of 2,352 out of fold, and the gate's first look above. A refit now holds
 hold (`fit.held_counts`), and the promotion refuses another count.
 
 On the find sets, which are read to find faults and are no gate, first answers right go 1,077 -> 1,087 of 1,300 (20 won, 10
-lost) under main's formula both.
+lost) under main's formula both. As released, under the formula promoted (`x40mfind`, kept beside the other): 1,083 (16 won,
+10 lost); wrong with no warning 119 of 1,149 answers -> 88 of 1,080, and right with no warning 1,030 -> 992. Most of both is
+on HiTab's tables: 37 -> 24 and 236 -> 216.
 
 **Development sets** (`python -m regress.run_dev_decisions`, the demo set with `--demo-maps`), first answers whatever their
 mark, main's kept references against this engine under the refitted mark:
