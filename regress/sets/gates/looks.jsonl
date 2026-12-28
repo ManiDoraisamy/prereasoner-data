@@ -4,3 +4,5 @@
 {"base_engine_hash": "f67375dd554e458482cfe786f59dac904f43decc7cc03ffce2d14e92e3716a70", "candidate": "mm-land", "date": "2026-12-28", "engine_hash": "2bbc8572353c2399818452ced51ce0c961df8a44aba7d0189553929a9565cef7"}
 {"base_engine_hash": "2bbc8572353c2399818452ced51ce0c961df8a44aba7d0189553929a9565cef7", "candidate": "s32-land", "date": "2026-12-28", "engine_hash": "f1cc55e523ddea8e5a410a47628471bc309ab30ebafac8089a4261aa7ba90941"}
 {"base_engine_hash": "2bbc8572353c2399818452ced51ce0c961df8a44aba7d0189553929a9565cef7", "candidate": "s34-land", "date": "2026-12-28", "engine_hash": "5b9e014290c24d81bb7173ffb24347c52d0828c358c9027bab1849d55b9ae88e"}
+{"base_engine_hash": "5b9e014290c24d81bb7173ffb24347c52d0828c358c9027bab1849d55b9ae88e", "candidate": "c1228", "date": "2026-12-28", "engine_hash": "bde17419a8280f746daaeda5e8736874fa2ac6a1e6f5f30f6f541a0cecad9626"}
+{"base_engine_hash": "5b9e014290c24d81bb7173ffb24347c52d0828c358c9027bab1849d55b9ae88e", "candidate": "c1228h", "date": "2026-12-28", "engine_hash": "1d0fd107e30500230e6a4f5fccd5872332507338285fff764668f3791ce2bcd2"}

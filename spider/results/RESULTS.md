@@ -9,6 +9,136 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Questions the generated sweep still got wrong: an amount asked in millions, a figure made of several columns, the change from one line to the next, a part of a date, the lines that share an entry with a named one, a total under a name of its own: nine sets of questions no rule was written from, 358 of 373 right at the first asking; the keep gate 20 won, 13 lost on 1,960 never-read questions, right 1,602 -> 1,609, no accuracy gain claimed, wrong with no warning 145 -> 137 of 1,899, on its second look (2026-12-28)
+
+The owner's orders: find every class of failure by generating the questions a person may ask of each training table, and
+mend each where it arises (2026-12-24); "Finish fixes first" (2026-12-28), before other sheets are swept. The entry of
+43e861ce below measured the first nine classes. These are the ones it left, and what a review of its release found. What
+answers them now are the entries of `DECISIONS.md` this change adds. "Before" is main's 0eac8563 (engine 5b9e0142,
+live since 2026-12-28 06:35 UTC), but where it says 2026-12-26 (a7810038's engine).
+
+**What a person sees**, each a question of a made-up sheet, the answer of the engine before beside the right one.
+With no warning, on the engine live now: "How many beds are there on the ward?" 7 for 9, the two without a patient left
+out (so too in the web chat, asked today); "total hours spent on the product T-1090 is about" 6.5 for 315.5, the ticket's
+own hours for the product's (the web chat gave it a warning). On 2026-12-26's: of a sheet that says its sales are in
+thousands, "¿Cuántos millones de euros vendimos en total en el T1?" 5,805 for 5.805; of a bank statement printed latest
+first, "¿cuál es el saldo actual?" 195.65, its oldest line, for 1,518.95. With a warning, in the web chat today: "How much
+was awarded in total, in millions of dollars?" 16,460,000 for 16.46; "what year was Biscuit born?" a full date. On the
+engine live now: "how many open tickets does the person handling T-1013 have?" 14 for 5, which the retry mends. On
+2026-12-26's: "in how many months did visitor numbers drop versus the previous month" 0 for 10; "how many trips carried
+more than 20 passengers" of a sheet with adults and children apart, 1 for 3; "who reached their quota", over a month of
+days, one of the four. Each is right now.
+
+**Questions no rule was written from.** Each set was written after its class was built, on new sheets, its answers
+computed from the cells, and asked once; what it missed was read afterwards, so only this first asking is a measurement.
+
+| Asked for the first time of this change | Questions | Right: engine before -> this change | Wrong with no warning |
+|---|---:|---:|---:|
+| A figure made of several columns, one set | 49 | 20 -> 45 (2026-12-26's engine) | 0 -> 0 |
+| The same over any number of columns, held against anything of the line | 50 | 10 -> 48 (2026-12-26's; the rules main took on 2026-12-28 read 34) | 0 -> 0 |
+| Steps in time written as text, the change from one line to the next | 47 | 30 -> 45 (2026-12-26's) | 1 -> 0 |
+| Steps up a ladder: stages of a sale, grades, floors | 17 | not asked -> 17 | -> 0 |
+| Changes over a stretch, groups by weekday, hour, month of any year | 52 | not asked -> 49 | -> 1 |
+| An answer asked in a size, "in millions", "en milliers", "in crore" | 56 | 13 -> 56 (2026-12-26's) | 6 -> 0 |
+| The lines that share an entry with a named one | 33 | 18 -> 29 (the engine live now) | 7 -> 0 |
+| A date asked for as its year, month, week or weekday | 33 | 14 -> 33 (the engine live now) | 1 -> 0 |
+| A total under a name of its own, lines of marks, numbers that name a line, whole months | 36 | not asked -> 36 | -> 0 |
+
+What these first askings showed was then mended, so what follows is no measurement: on the engine that lands 365 of the 373
+are right and the other eight are served with a warning. One of the eight was right at its first asking: "En quelle année
+est sorti le dernier film ?" gets the whole date, since the refitted mark serves another list's answer.
+
+**The keep gate** (`python -m regress.run_public --gate b1228 c1228h --judge b1228j c1228hj`; record
+`regress/sets/gates/2026-12-28-c1228h.json`, reports `regress/sets/frozen_reads/2026-12-28-b1228j.json` and
+`2026-12-28-c1228hj.json`, both runs kept under `regress/sets/public/records`). Base: main's 0eac8563 (engine 5b9e0142).
+Candidate: this change with its promoted mark (engine 1d0fd107). First answers, totals only:
+
+| Set | Questions (answered) | Right, base -> candidate | Won | Lost | Wrong with no warning |
+|---|---|---|---|---|---|
+| WikiTableQuestions (`wtq-fresh3`) | 1,000 (1,000) | 845 -> 848 | 9 | 6 | 74 -> 63 |
+| DataBench (`databench-unread`) | 368 (308) | 258 -> 258 | 2 | 2 | 30 -> 31 |
+| HiTab's judge half (`hitab-judge`) | 296 (296) | 240 -> 241 | 3 | 2 | 23 -> 24 |
+| Fresh dev round three, judge half | 296 (295) | 259 -> 262 | 6 | 3 | 18 -> 19 |
+| **all** | **1,960 (1,899)** | **1,602 -> 1,609** | **20** | **13** | **145 -> 137** |
+
+Verdict by the rule: kept, no accuracy gain claimed: 20 won and 13 lost (sign test p 0.30), wrong with no warning 7.64% ->
+7.21% of the answered. The judge half as served, after the retry an answer very likely wrong owes: 260 -> 265; after a
+clicked Retry: 266 -> 264. The record says the engines read a number otherwise, and the graders share that reading, so a
+grade may have moved with it. Sixty of DataBench's 368 ask of files past the product's upload limit, which both sides
+refuse. The record names 0eac8563 with uncommitted files: the change was read before it was committed, its engine's hash
+the one above.
+
+**The first look refused it** (`regress/sets/gates/2026-12-28-c1228.json`, engine bde17419: the same code under another fit of
+its mark): 20 won, 13 lost, but 157 wrong with no warning for 145. That fit warned of fewer answers than the formula it
+replaced; what a refit holds was mended on the development and find sets, and written into the experiment's contract
+before the second fit (the mark, below). No cut was chosen from the first look's totals. The ledger counts two looks at
+this base.
+
+**The mark** is fitted again on this engine's decisions (`python -m training.marks.fit --reference RECORDS --find x39find`,
+RECORDS a replay of dev by this engine under main's formula; `x39find` the find sets' run, kept under
+`regress/sets/public/records`): dev's 1,342 answers and the find sets' 1,240, the features, bounds, folds and sets as main
+holds them. Both columns are out of fold (ten folds by workbook), of each sheet's own reading, at the count of each mark
+that main's formula was fitted to hold (296 warned or retried):
+
+| On 2,582 answers, out of fold | main's formula, main's answers | the formula promoted, this engine's answers |
+|---|---:|---:|
+| Right with no warning | 2,143 | 2,154 |
+| Wrong with no warning | 143 of 2,286 | 132 of 2,286 |
+| Right but warned of | 122 | 144 |
+| Right but sent to the retry | 28 | 18 |
+
+With each of the seven sets left out of the fit in turn, 160 of 2,309 against 147 of 2,307 are wrong with no warning. The first
+refit of this build held the marks its records carried instead (230 warned or retried), which main's formula had been fitted
+on: 149 of 2,352 out of fold, and the gate's first look above. A refit now holds what the formula in place was fitted to
+hold (`fit.held_counts`), and the promotion refuses another count.
+
+On the find sets, which are read to find faults and are no gate, first answers right go 1,077 -> 1,087 of 1,300 (20 won, 10
+lost) under main's formula both.
+
+**Development sets** (`python -m regress.run_dev_decisions`, the demo set with `--demo-maps`), first answers whatever their
+mark, main's kept references against this engine under the refitted mark:
+
+| Set | Questions | Right | Won | Lost | Wrong with no warning | Right but warned or retried |
+|---|---:|---|---:|---:|---|---|
+| Fresh dev | 622 | 593 -> 605 | 14 | 2 | 6 of 578 -> 6 of 591 | 21 -> 20 |
+| DataBench dev | 300 | 280 -> 279 | 0 | 1 | 12 of 281 -> 12 of 278 | 11 -> 13 |
+| WikiTableQuestions dev | 300 | 257 -> 258 | 4 | 3 | 21 of 258 -> 17 of 247 | 20 -> 28 |
+| Messy | 120 | 114 -> 113 | 1 | 2 | 4 of 103 -> 4 of 101 | 15 -> 16 |
+| **the four** | **1,342** | **1,244 -> 1,255** | **19** | **8** | **43 of 1,220 -> 39 of 1,217** | **67 -> 77** |
+
+By level, right of answers: very likely correct 440 of 443 -> 451 of 452, likely correct 737 of 777 -> 727 of 765, likely
+wrong 48 of 69 -> 58 of 80, very likely wrong 19 of 53 -> 19 of 45. The tabs set 133 -> 132 right of 134 (0 won, 1 lost;
+wrong with no warning 1 -> 2: "average minutes per doctor" is answered with the average of the doctors' totals); the dated
+set 339 -> 339 of 343 (3 -> 3); the demo set 87 -> 87 of 91 (0 -> 0). The gain on dev is what the rules were tried on, not a
+measurement of them: that is the never-read table above.
+
+**Cost.** A question of dev makes 30.3 closed calls for 24.2 and reads 89,104 tokens for 63,372, its workbook's loading
+counted each time. Eighteen made-up questions on six small sheets, asked one at a time of both engines with every call sent
+anew: a sheet's first question takes 2.5 s for 2.1 (medians of six), a later one 1.2 s for 1.0 (medians of twelve), and the
+longest chain of calls that wait for each other is as long (four, then three): what is new is asked beside the reading
+call. On 137 questions of dev from recorded calls, both engines side by side on the workstation, the engine's own work adds up
+to 450 s for 414: fresh dev's median is 1.5 s for 1.7 and nine in ten are under 10.0 s for 9.9, DataBench's 0.9 s for 0.7 and
+3.5 s for 2.7, the longest 58 s for 55. One question goes from 1.9 s to between 9 and 19 s in three runs (fresh dev FD-0151,
+eleven columns of prices): its answer is warned of, so the list of the other kinds of answer is searched in each layout of the
+sheet, and that search is the longest part of it.
+
+**Still wrong**, each seen in the runs above and left. A question that asks "in thousands" of a column that is in
+thousands already, where nothing on the sheet says so, is divided a second time (fresh dev FD-0415). "How many X", where
+X fills several lines, counts the different X or the lines, and the key wants the other (eight of the find sets'
+questions). An average "per X" is the average for each X or the average of each X's total. Not built: whether two named
+lines share a value ("do LK-204 and LK-207 share a depot?"); a time between two days "between 2 and 5 days apart"; what a
+figure is over a number the question states ("how far over 40 hours"); numbers that name a line as text ("after B-24");
+the items one cell lists, counted. A dated question that counts from today, an age, a birthday, several figures for each
+group and ranges told in words are the next build's (the accuracy thread's).
+
+**Checks.** The 50 hermetic suites of `tests.run_all`; ruff, bandit, a compile under Python 3.11 and the dependency locks; 16
+web and add-on suites; `regress.run_regression --offline` (11 of 11, two known limits); five suites without torch, as CI runs
+them; the seven live-database suites (world, other knowledge, places, the wiring of routes, question families, the demo sets'
+prompts and follow-ups, 30,000 lines). The seven references were replayed twice, the rows the same both times. The image's first build
+stopped at one test of this change, an exact comparison of two shares: Python 3.11's sum of 80 small shares leaves 0.94 at
+0.9399999999999966, where 3.12 and later correct it. The test compares within rounding now, and the second build passed its own
+suites whole. Not run: the Sheets sidebar and the Excel pane in their hosts, whose code did not change, and the browser suite.
+
 ## The mark's sample on the engine main holds now: 223 of 246 first answers right where the engine before it had 211 (16 won, 4 lost), 7 of the 225 served with no warning wrong (3.1%) where it had 11 of 213 (5.2%); the sample's rows added to the fit do not lower that, so nothing is fitted on it
 
 Commits 9363db42 (the sample's 8c3c1123 merged with main's 43e861ce, no code conflict), ddd6e8a0 (one recorded answer
