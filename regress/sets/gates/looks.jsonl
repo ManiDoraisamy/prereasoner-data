@@ -2,3 +2,5 @@
 {"base_engine_hash": "6f2449a145dfd17ff6db0b1b632b590754d1dcd2af851c00f87860050e6c3aec", "candidate": "mm-formula", "date": "2026-12-26", "engine_hash": "7963987b553dac9c8ff912f5e7468e22116c765540f1edc7c7f2a0ea83b42873"}
 {"base_engine_hash": "5ca82316e7d796d1f997d8e09b8cb9eb7a5ad66af5e1ccaf003990f2070a0f13", "candidate": "mm-merged", "date": "2026-12-26", "engine_hash": "6f1b2d1fa1c7141eeb723921addea898fd1be99511e8d3fec0fbd339ae16e4ae"}
 {"base_engine_hash": "f67375dd554e458482cfe786f59dac904f43decc7cc03ffce2d14e92e3716a70", "candidate": "mm-land", "date": "2026-12-28", "engine_hash": "2bbc8572353c2399818452ced51ce0c961df8a44aba7d0189553929a9565cef7"}
+{"base_engine_hash": "2bbc8572353c2399818452ced51ce0c961df8a44aba7d0189553929a9565cef7", "candidate": "s32-land", "date": "2026-12-28", "engine_hash": "f1cc55e523ddea8e5a410a47628471bc309ab30ebafac8089a4261aa7ba90941"}
+{"base_engine_hash": "2bbc8572353c2399818452ced51ce0c961df8a44aba7d0189553929a9565cef7", "candidate": "s34-land", "date": "2026-12-28", "engine_hash": "5b9e014290c24d81bb7173ffb24347c52d0828c358c9027bab1849d55b9ae88e"}

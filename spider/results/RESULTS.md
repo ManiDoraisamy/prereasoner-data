@@ -9,6 +9,134 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Questions a person asks of a sheet, generated table by table and asked of a frozen build first: 748 -> 1,135 right of the last round's 1,442; the keep gate 117 won, 31 lost on 1,960 never-read questions, first answers right 1,516 -> 1,602, wrong with no warning 168 -> 145: an accuracy gain; the development sets' first answers 1,179 -> 1,244 right of 1,342; the mark is fitted on the find sets beside dev (2026-12-28)
+
+The owner's order (2026-12-24): look at each training table, generate every kind of question a person may ask of its
+columns and cells, not only the ones the dataset ships, try them, and fix each class of failure where it arises. The
+classes, and what answers them now, are the nine entries of `DECISIONS.md` dated 2026-12-27 and 2026-12-28 of this
+change. "Before" is main's fdfe2d16, whose answers are those of the release 0bf544d0, but where it says 2026-12-25 (the
+engine live then). Landed, promoted and released on the owner's word (2026-12-27 "If you completed it, launch it";
+2026-12-28 "Take over and make right decisions and get the improvements, commit, push and deploy").
+
+**What a person sees**, on made-up sheets of the kinds the generated questions asked of. With no warning before: "Who
+placed the largest order?" Cy for Di; "How many orders were placed in February?" 2 for 4; "What do all orders add up to?"
+595 for 1,095; "How much does Cy earn this week?" one day's 18 for 810; "How many plates does c have?" "20,11" for 2;
+"What was the pass rate across Hill, Mead and Oak?" the mean of three rates, 74.6, for 68.3; a parcel number of 18 digits
+rounded, a postcode 07030 without its zero. With a warning: "What were total sales in 2021?" of a sheet with a column a
+region gave one region's 150 for 615; "Which team has the best same-day solve rate?" a person; "sales per quarter" and
+"which week had the most orders" had no reading. Each is right now.
+
+**The generated questions.** Written table by table from the columns and cells, each answer computed from the rows,
+before any engine was asked. Each round is new tables, asked once of a frozen build and of the engine live on 2026-12-25;
+its misses were then read and repaired, so only a round's first asking is a measurement. The first round's tables were
+also the ones the first repairs were written from, and are left out.
+
+| Round, first asking | Tables | Questions | Right, 2026-12-25 -> the frozen build | Wrong with no warning |
+|---|---:|---:|---:|---:|
+| Two | 86 | 1,204 | 882 -> 1,016 (84.4%) | 39 -> 50 |
+| Three | 86 | 1,190 | 929 -> 1,069 (89.8%) | 41 -> 32 |
+| Four, harder by design | 103 | 1,442 | 748 -> 1,135 (78.7%) | 64 -> 47 |
+
+Round four's writers were told to ask at least 8 of 14 questions from kinds asked too little before; 14 of its tables are
+fresh-dev files the engine had been developed on with other questions. After it, small made-up sheets were asked by kind.
+Of the last three modules' 136 questions, each asked first of a frozen build, 114 are right and 12 wrong with no warning,
+where the engine of 2026-12-25 has 90 and 10.
+
+**The keep gate** (`python -m regress.run_public --gate s32-base s34-land --judge s32-base-judge s34-land-judge`; record
+`regress/sets/gates/2026-12-28-s34-land.json`, reports `regress/sets/frozen_reads/2026-12-28-s32-base-judge.json` and
+`2026-12-28-s34-land-judge.json`, both runs kept under `regress/sets/public/records`). Base: main's fdfe2d16 (engine
+2bbc8572) under this change's five measured files (the importer's two, the evaluation sets' loader, the two runners); on
+the three public sets it reads main's own totals of 2026-12-28 again, and on the judge half 218 first answers right for
+its 219. Candidate: this change with its promoted mark (engine 5b9e0142). First answers, totals only:
+
+| Set | Questions (answered) | Right, base -> candidate | Won | Lost | Wrong with no warning |
+|---|---|---|---|---|---|
+| WikiTableQuestions (`wtq-fresh3`) | 1,000 (1,000) | 804 -> 845 | 52 | 11 | 83 -> 74 |
+| DataBench (`databench-unread`) | 368 (308) | 252 -> 258 | 9 | 3 | 38 -> 30 |
+| HiTab's judge half (`hitab-judge`) | 296 (296) | 242 -> 240 | 9 | 11 | 21 -> 23 |
+| Fresh dev round three, judge half | 296 (292, 295) | 218 -> 259 | 47 | 6 | 26 -> 18 |
+| **all** | **1,960 (1,896, 1,899)** | **1,516 -> 1,602** | **117** | **31** | **168 -> 145** |
+
+Verdict by the rule: an accuracy gain, 117 won and 31 lost (sign test p < 0.0001, of the second look at this base and
+not corrected for it), wrong with no warning 8.86% -> 7.64% of the answered. The judge half as served, after the retry
+an answer very likely wrong owes: 236 -> 260; after a clicked Retry: 250 -> 266. The record says the engines read a
+number otherwise, and the graders share that reading, so a grade may have moved with it. Sixty of DataBench's 368 ask of
+files past the product's upload limit, which both sides refuse. The record names the commit it was read on, a local one
+never pushed: this change before two of its hermetic tests and two of its live ones were restated, its engine's hash the
+one above.
+
+**These sets had been read in totals for three earlier builds of this change.** Two on 2026-12-27, the three public sets
+alone: the second won 71 questions and lost 21 and was not kept, since it served 157 wrong answers with no warning for
+144, eleven of the thirteen on HiTab's half. Their class was read on HiTab's own find set (300 questions, never on the
+judge half): an answer two lists disagreed on carried the mark of its own list alone, and the mark formula, fitted on
+dev, was surer of a new sheet's answers than they deserve. The first is mended in the engine (an answer is weighed
+against every list's choice), the second by the fit below. The third, on 2026-12-28, all four sets
+(`regress/sets/gates/2026-12-28-s32-land.json`): 117 won, 31 lost, wrong with no warning 168 -> 144. What changed after
+it is which decisions an answer keeps for the mark's fit, so that a formula never chooses what it is fitted on
+(`DECISIONS.md`), and the fit on those: as many answers are won and lost, and one more is wrong with no warning. Nothing
+was chosen by looking at a never-read set: the formula's data, its two facts, its bounds and its cap were settled before
+the third read's first question. The ledger counts two looks at this base.
+
+**The mark** (`python -m training.marks.fit --reference RECORDS --hold regress/sets/dev_decisions/reference --find
+land-find --hold-find main-find`, RECORDS a replay of dev by this engine under main's formula, whose decisions the kept
+references hold; `land-find` and `main-find`, the find sets' runs, kept under `regress/sets/public/records`). Fitted on
+the decisions of 2,582 answers: dev's 1,342 and the find sets' 1,240 (HiTab's find sample 300, DataBench training 340
+answered of 400, WikiTableQuestions training 600), where it was dev's alone. The two columns out of fold (ten folds by
+workbook) count each sheet's own reading, with as many answers warned or retried and as many very likely correct as main
+serves:
+
+| On 2,582 answers | main, as served | this engine, main's formula, as served | main's features refitted, out of fold | the formula promoted, out of fold |
+|---|---:|---:|---:|---:|
+| Right with no warning | 2,129 | 2,224 | 2,138 | 2,143 |
+| Wrong with no warning | 154 of 2,283 | 166 of 2,390 | 148 of 2,286 | 143 of 2,286 |
+| Right but warned of | 90 | 91 | 129 | 122 |
+| Right but sent to the retry | 10 | 8 | 31 | 28 |
+
+So about as many answers carry a warning as before, more of those are right, and somewhat more right answers carry none.
+An answer the formula holds likelier right than wrong is no longer sent to its retry, and no fact that says the engine
+is surer lowers a mark. The promotion's bar, main's own features refitted on the same rows and folds, is met on all
+three counts.
+
+**The references are kept on these files** (`python -m regress.run_dev_decisions --sets ... --keep --gate
+regress/sets/gates/2026-12-28-s34-land.json`, the demo set with `--demo-maps`): all seven sets, each whole, no miss, no
+error. Dev's 1,342 by them, first answers whatever their mark, main's references against the ones kept here:
+
+| Set | Questions | Right | Won | Lost | Wrong with no warning | Right but warned or retried |
+|---|---:|---|---:|---:|---|---|
+| Fresh dev | 622 | 542 -> 593 | 55 | 4 | 8 of 528 -> 6 of 578 | 22 -> 21 |
+| DataBench dev | 300 | 279 -> 280 | 3 | 2 | 12 of 279 -> 12 of 281 | 12 -> 11 |
+| WikiTableQuestions dev | 300 | 248 -> 257 | 13 | 4 | 19 of 255 -> 21 of 258 | 12 -> 20 |
+| Messy | 120 | 110 -> 114 | 6 | 2 | 5 of 109 -> 4 of 103 | 6 -> 15 |
+| **the four** | **1,342** | **1,179 -> 1,244** | **77** | **12** | **44 of 1,171 -> 43 of 1,220** | **52 -> 67** |
+
+By level, right of answers: very likely correct 382 of 383 -> 440 of 443, likely correct 745 of 788 -> 737 of 777,
+likely wrong 47 of 103 -> 48 of 69, very likely wrong 5 of 68 -> 19 of 53. The tabs set 133 -> 133 right of 134 (0 won,
+0 lost; wrong with no warning 1 -> 1); the dated set 339 -> 339 right of 343 (1 won, 1 lost; wrong with no warning 2 ->
+3); the demo set 87 -> 87 right of 91 (0 won, 0 lost; wrong with no warning 0 -> 0).
+
+**Cost.** A question of dev makes 23.8 closed calls for 10.9 and reads 62,454 tokens for 32,526, its workbook's loading
+counted each time. By processor seconds a made-up sheet of 25 columns loads in 1.7 times the time of the engine live on
+2026-12-25 at 1,000 lines and 2.0 at 4,000; a ledger of 16,000 lines in a seventh of it. In the release image's own
+scale suite, against the last release's image: 30,000 lines load in 26.9 s for 19.5 and are asked in 2.7 to 2.8 s for
+2.2 to 2.3; six tabs of 34,536 lines load in 31.3 s for 27.6 and are asked in 22.1 s for 16.0. Two questions of the
+1,342 take about 40 s for 4, both about the items a cell lists, on files of 20,000 and 16,800 lines, whose items are
+laid out line by line at the first such question; that layout is then kept.
+
+**Still wrong**, by weight in round four: the best of each group with its name, figures worked out with a stated
+constant, ranges over figures that lie across columns, two conditions of one column side by side, a limit on what a
+line's own figures come to; on statistical reports, which way a percentage runs and a whole named beside its parts; on
+the judge half's health sheets the base has four more right.
+
+**Checks on this commit's code** (its parent): the 50 suites of the hermetic `tests.run_all`, ruff F,E9, bandit -lll,
+compileall under Python 3.11, the web and add-on tests, `git diff --check`, `python -m regress.run_regression --offline`
+(11 passed, 0 failed, 2 known limitations). The live suites in the release image's first build: all pass, the 24 demo
+sheets with their follow-ups among them, but for five expectations of `tests.test_world` and `tests.test_nongeo`;
+restated, both suites pass against the live knowledgebase: "average atomic mass" and "total atomic mass" of 2 hydrogen,
+1 oxygen and 3 carbon now count the atoms (9.008 and 54.048 for 9.673 and 29.018, both warned of, the other reading
+named); "What is the total currency?" gets the retry's word that a currency has no total, where the sales per currency
+stood; "total deposits for banks in Asia" gets the retry's 0, where all banks' 4,500 stood marked wrong; and a hospital
+the knowledgebase lacks may be shown as found in no country. **Not run here**: the browser suite.
+
 ## The mark and measurement branch on main: no answer's grade and no mark's level moves on 1,960 never-read questions, no pick, level or read-as line on 1,910 dev and demo questions; the keep gate on the landing files 0 won, 0 lost, unwarned wrong 168 = 168 of 1,896, kept, no accuracy gain claimed; the one answer reader counts 168 where main's grader counted 171 on the same answers (2026-12-28)
 
 Commit d40ac875 with this entry's commit: main's 0bf544d0 and the branch `claude/mark-and-measurement-45c87b`, whose
