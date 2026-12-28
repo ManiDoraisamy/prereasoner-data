@@ -1,0 +1,200 @@
+{
+ "date": "2026-12-28",
+ "base": "mm-land-base",
+ "candidate": "mm-land",
+ "judge": [
+  "mm-land-base-judge",
+  "mm-land-judge"
+ ],
+ "commit": "d40ac87538c063f491b957504670f43fc51e178c",
+ "dirty": false,
+ "engine_hash": "2bbc8572353c2399818452ced51ce0c961df8a44aba7d0189553929a9565cef7",
+ "base_engine_hash": "f67375dd554e458482cfe786f59dac904f43decc7cc03ffce2d14e92e3716a70",
+ "measure": {
+  "grader": "3ec3484229255275e1d26e5f45a29be1ec534767c6c0c95ed29de91701d8d01a",
+  "importer": "6b43edae6bfb068d3c2620fa55e73cd1ac5d5102d33564c7b672b15d160957dd",
+  "loaders": "887bb89aedd0c481570a6d3377067da336934132611f86484115f86978795110",
+  "set files": "3258c7dccf137013c59b0b8d5de8b9a85188e2435106845da599fc0bf05fad8f"
+ },
+ "settings": {
+  "DECISIONS_MODEL": "gemini-decision-2",
+  "DETERMINISTIC_EXECUTION_MODE": "auto",
+  "QUERY_MODEL": "gemini-4-neon",
+  "VECTORS": "gemini-embedding-2",
+  "VECTORS_DIMENSIONS": 768,
+  "numpy": "1.26.4",
+  "openpyxl": "3.1.5",
+  "pandas": "3.0.3",
+  "pyarrow": "24.0.0",
+  "python": "3.14",
+  "sqlalchemy": "2.0.52",
+  "sqlite": "3.50.4"
+ },
+ "sets": {
+  "wtq-fresh3": {
+   "questions": 1000,
+   "expected": 1000,
+   "right": [
+    804,
+    804
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    83,
+    83
+   ],
+   "unmarked": [
+    830,
+    830
+   ],
+   "added": [
+    0,
+    0
+   ],
+   "answered": [
+    1000,
+    1000
+   ],
+   "errors": [
+    0,
+    0
+   ]
+  },
+  "databench-unread": {
+   "questions": 368,
+   "expected": 368,
+   "right": [
+    252,
+    252
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    38,
+    38
+   ],
+   "unmarked": [
+    279,
+    279
+   ],
+   "added": [
+    0,
+    0
+   ],
+   "answered": [
+    308,
+    308
+   ],
+   "errors": [
+    0,
+    0
+   ]
+  },
+  "hitab-judge": {
+   "questions": 296,
+   "expected": 296,
+   "right": [
+    242,
+    242
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    21,
+    21
+   ],
+   "unmarked": [
+    248,
+    248
+   ],
+   "added": [
+    0,
+    0
+   ],
+   "answered": [
+    296,
+    296
+   ],
+   "errors": [
+    0,
+    0
+   ]
+  },
+  "judge half": {
+   "questions": 296,
+   "read": [
+    296,
+    296
+   ],
+   "right": [
+    219,
+    219
+   ],
+   "unmarked": [
+    237,
+    237
+   ],
+   "added": [
+    0,
+    0
+   ],
+   "served right": [
+    237,
+    237
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    26,
+    26
+   ],
+   "answered": [
+    292,
+    292
+   ],
+   "errors": [
+    0,
+    0
+   ],
+   "expected": 296
+  }
+ },
+ "wins": 0,
+ "losses": 0,
+ "sign_test_p": 1.0,
+ "unmarked wrong": [
+  168,
+  168
+ ],
+ "answered": [
+  1896,
+  1896
+ ],
+ "unmarked wrong share": [
+  0.0886,
+  0.0886
+ ],
+ "served right": [
+  237,
+  237
+ ],
+ "every set whole": true,
+ "verdict": "kept, no accuracy gain claimed",
+ "unmarked": [
+  1594,
+  1594
+ ],
+ "added": {
+  "answers": 0,
+  "unmarked wrong": 0,
+  "share": null
+ },
+ "the candidate's other unmarked answers": {
+  "answers": 1594,
+  "unmarked wrong": 168,
+  "share": 0.1054
+ },
+ "numbers read": "alike on both sides",
+ "looks": 1
+}

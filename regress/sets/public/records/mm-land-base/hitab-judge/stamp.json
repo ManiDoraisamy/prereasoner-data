@@ -1,0 +1,26 @@
+{
+ "commit": "79433f73f3ab04687d70d6e4569619e5a84ae57b",
+ "dirty": false,
+ "engine_hash": "f67375dd554e458482cfe786f59dac904f43decc7cc03ffce2d14e92e3716a70",
+ "measure": {
+  "grader": "3ec3484229255275e1d26e5f45a29be1ec534767c6c0c95ed29de91701d8d01a",
+  "importer": "6b43edae6bfb068d3c2620fa55e73cd1ac5d5102d33564c7b672b15d160957dd",
+  "loaders": "887bb89aedd0c481570a6d3377067da336934132611f86484115f86978795110",
+  "set files": "3258c7dccf137013c59b0b8d5de8b9a85188e2435106845da599fc0bf05fad8f"
+ },
+ "numbers read": "0a81ce355d51c74c754be942b9290ea81d969f6a67ae11fa6dd2f2f596dedbbd",
+ "settings": {
+  "DECISIONS_MODEL": "gemini-decision-2",
+  "DETERMINISTIC_EXECUTION_MODE": "auto",
+  "QUERY_MODEL": "gemini-4-neon",
+  "VECTORS": "gemini-embedding-2",
+  "VECTORS_DIMENSIONS": 768,
+  "numpy": "1.26.4",
+  "openpyxl": "3.1.5",
+  "pandas": "3.0.3",
+  "pyarrow": "24.0.0",
+  "python": "3.14",
+  "sqlalchemy": "2.0.52",
+  "sqlite": "3.50.4"
+ }
+}

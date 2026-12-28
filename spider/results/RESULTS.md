@@ -9,6 +9,85 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The mark and measurement branch on main: no answer's grade and no mark's level moves on 1,960 never-read questions, no pick, level or read-as line on 1,910 dev and demo questions; the keep gate on the landing files 0 won, 0 lost, unwarned wrong 168 = 168 of 1,896, kept, no accuracy gain claimed; the one answer reader counts 168 where main's grader counted 171 on the same answers (2026-12-28)
+
+Commit d40ac875 with this entry's commit: main's 0bf544d0 and the branch `claude/mark-and-measurement-45c87b`, whose
+eight entries below (from "On this project's own questions ..." to "The mark and the keep gate against the answers
+served") say what it builds and what each step measured. Landed on the owner's word (2026-12-27, to whether this
+branch lands on main: "Yes, do it. Dont ask me again."). Nothing is promoted: `engine/data/mark.json` is main's file.
+Nothing is deployed: main's engine now differs from the release of 0bf544d0 in seven files (`engine/program/answer.py`,
+`closed.py`, `execute.py`, `language.py`, `mark.py`, `engine/sql_rank.py`, `engine/tables.py`). Every figure is from
+recorded calls with no key set; nothing was sent or paid.
+
+**What lands.** The product effect on an answer is none. What moves is what the records say and what a keep is asked
+to show. A dev record names the list that served and keeps each list's decision, and the mark's fit reads the decision
+that was served. A keep counts the gate's figures again from the runs its record names, refuses a record measured on
+other graders, loaders, set files or settings than the tree's, asks the refit rule of the sets the formula is fitted
+on, and the ledger `regress/sets/gates/looks.jsonl` holds a line for each pair of engines the never-read sets were
+read for. One answer reader (`regress/answers.py`) grades every set. A listed candidate is keyed by its rows as
+arranged (`engine/program/answer.py` `_listing`), the one engine change that can move an answer.
+
+**The keep gate on the files that land** (`python -m regress.run_public --gate mm-land-base mm-land --judge
+mm-land-base-judge mm-land-judge`; record `regress/sets/gates/2026-12-28-mm-land.json`, reports
+`regress/sets/frozen_reads/2026-12-28-mm-land-base-judge.json` and `2026-12-28-mm-land-judge.json`, both runs kept
+under `regress/sets/public/records`). Candidate: d40ac875, a clean tree (engine 2bbc8572). Base: the same commit with
+a listed candidate keyed by its rows as run, as on main (engine f67375dd), every other file the candidate's, so one
+measure and settings stamp. The base's answers are main's: on all 1,664 public questions the pick, level, list length
+and mark of main's own gate run on 0bf544d0 (`merged-gate`, which the repository does not keep; read from the folder
+of the session that ran it), and on the judge half the totals of main's report `2026-12-27-merged-gate-judge.json`
+(219 first right, 237 as served, 251 after a clicked Retry, each level's count). Its grades differ from that run's by
+this branch's answer reader alone: WikiTableQuestions 802 -> 804 (three graded right, one wrong), DataBench 250 -> 252
+(two graded right), HiTab 243 -> 242 (one graded wrong). So the answers main's record counts 171 wrong with no warning
+(`regress/sets/gates/2026-12-27-merged-gate.json`) count 168 here: wtq-fresh3 85 -> 83, databench-unread 39 -> 38, by
+the grade alone. No Decisions body, retry body or vector was missing on any of the eight reads. Totals only.
+
+| Set | Questions (answered) | Right, base -> candidate | Won | Lost | Unwarned and wrong |
+|---|---|---|---|---|---|
+| wtq-fresh3 | 1,000 (1,000) | 804 -> 804 | 0 | 0 | 83 = 83 |
+| databench-unread | 368 (308) | 252 -> 252 | 0 | 0 | 38 = 38 |
+| hitab-judge | 296 (296) | 242 -> 242 | 0 | 0 | 21 = 21 |
+| judge half, first answer | 296 (292) | 219 -> 219 | 0 | 0 | 26 = 26 |
+| all | 1,960 (1,896) | 1,517 -> 1,517 | 0 | 0 | 168 = 168 (8.86% of the answered) |
+
+No pick, list length, level or mark differs on any of the 1,664 public questions, and on the judge half each of the
+296 questions holds the same first answer's kind, level and grade, the same retry and the same served grade. The judge
+half as served, after the retry an answer very likely wrong owes: 237 = 237, and 251 = 251 after a clicked Retry.
+Verdict by the rule: kept, no accuracy gain claimed. The live database: each judge read took and closed its own lease;
+91 live-test leases stand, as before these reads, none of them made since they began. This is the fourth time these
+sets were read for this branch (36a83314, the candidate formula, the merged files of 2026-12-26, the files that land).
+
+**The references are kept on these files** (`python -m regress.run_dev_decisions --sets ... --keep --gate
+regress/sets/gates/2026-12-28-mm-land.json`, the demo set with `--demo-maps`): all seven sets, each whole, with no miss
+and no error, the refit rule owing nothing, and `kept.json` names for each the engine (2bbc8572), the measure, the
+settings and this record. Against the references they replace (main's, of 0bf544d0) no pick, level or read-as line
+differs; the differences are this branch's own, on 138 questions of six sets (WikiTableQuestions 9, DataBench 39,
+messy 6, fresh dev 36, tabs 7, the dated set 41): the grades the one answer reader gives listed answers, three first
+answers it grades right, ten marks that differ after their second decimal. The demo set is at parity, and the keep's
+records are the last replay's (8fedb6f4, `m7`) field for field on all 1,910 questions. The replay after the keep
+reads parity on all seven sets (tags `land-parity-demo`, `land-parity-b`, `land-parity-a`: 1,910 questions, no
+miss, no mismatch, no error, no body or vector missing).
+
+Dev's 1,342 (fresh dev, messy, DataBench dev, the WikiTableQuestions sample) by the references, main's against the
+ones kept here: first answer right 1,176 -> 1,179 (three answers the one reader grades right; no pick and no level
+differs), served with no warning 1,171 = 1,171, of them wrong 47 -> 44, right but warned of or retried 52 = 52. By
+level, right of answers: very likely correct 382 of 383, likely correct 742 -> 745 of 788, likely wrong 47 of 103,
+very likely wrong 5 of 68. The references now name the list that served: of the answers served with no warning the
+stock list's are wrong 39 of 1,156, the late list's 3 of 7, the kinds list's 2 of 8.
+
+**Checks on this entry's commit.** `tests.test_answer` 109, `tests.test_program` 219, `tests.test_sql_ast` 102,
+`tests.test_keep_gate` 37, `tests.test_mark` 10, `tests.test_dev_runner` 22, the hermetic `tests.run_all`, ruff,
+bandit, the dependency locks, and compileall on Python 3.11 and 3.14. CI's own environment was built here for the
+first time for this branch (Python 3.11, the packages of `requirements-ci.lock.txt`): the dependency locks, ruff,
+bandit and compileall pass, and the hermetic `tests.run_all` passes but for one test of `tests.test_sql_ast`, which
+this branch does not touch and which fails on that environment's SQLite alone
+(`test_the_retrys_query_reads_the_requests_tables_and_nothing_else`: "vtable constructor failed: json_each" on the
+SQLite 3.38.4 that Python 3.11.0 for Windows carries; the same tree passes it on Python 3.14's SQLite 3.50.4, and
+main's CI passes it on its own).
+
+**Not run.** `python -m regress.run_regression --offline` (it needs Vertex and the Decisions API, which are paid), the
+live suites (`tests.test_datasets` and the served-entry suites on a live Postgres), and the browser pass of a release:
+no release is made here.
+
 ## "Since December 14" keeps December 14: 62 questions fixed before the change was measured, 51 -> 62 right; 178 more on one-sided dates, 145 -> 175; none lost, and no other development answer moves; the keep gate 0 won, 0 lost, unwarned wrong 170 -> 171 of 1,896: not kept by the rule, kept by the owner's word (2026-12-27)
 
 The change is one closed call beside the second round of calls, for a question whose reading holds a day, a month or a
