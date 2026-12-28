@@ -1,0 +1,94 @@
+{
+ "id": "fm_uk_national_institute_f_spend_over_25_000_in_nice",
+ "file": "fm_uk_national_institute_f_spend_over_25_000_in_nice.xlsx",
+ "questions": [
+  {
+   "question": "total spend on books, journals and subscriptions",
+   "sheet": "Data",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "212836",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_national_institute_f_spend_over_25_000_in_nice.xlsx', sheet_name='Data')\nresult = float(df[df['Expense Type'] == 'Books, Journals & Subscr']['Amount'].sum())",
+   "qid": "fm_uk_national_institute_f_spend_over_25_000_in_nice#1",
+   "pass1": true,
+   "result": 212836.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average transaction amount for external contract services?",
+   "sheet": "Data",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "51287.472",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_national_institute_f_spend_over_25_000_in_nice.xlsx', sheet_name='Data')\nresult = float(df[df['Expense Type'] == 'Contr Other External']['Amount'].mean())",
+   "qid": "fm_uk_national_institute_f_spend_over_25_000_in_nice#2",
+   "pass1": true,
+   "result": 51287.471999999994,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many payments were for computer software or licenses?",
+   "sheet": "Data",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_national_institute_f_spend_over_25_000_in_nice.xlsx', sheet_name='Data')\nresult = int((df['Expense Type'] == 'Computer Software/License').sum())",
+   "qid": "fm_uk_national_institute_f_spend_over_25_000_in_nice#3",
+   "pass1": true,
+   "result": 3,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total amount paid to Trustmarque Solutions Ltd across all transactions?",
+   "sheet": "Data",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "397310.96",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_national_institute_f_spend_over_25_000_in_nice.xlsx', sheet_name='Data')\nresult = float(round(df[df['Supplier'] == 'TRUSTMARQUE SOLUTIONS LTD']['Amount'].sum(), 2))",
+   "qid": "fm_uk_national_institute_f_spend_over_25_000_in_nice#4",
+   "pass1": true,
+   "result": 397310.96,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "vendor with the highest total spend",
+   "sheet": "Data",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "TRUSTMARQUE SOLUTIONS LTD",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_national_institute_f_spend_over_25_000_in_nice.xlsx', sheet_name='Data')\nresult = str(df.groupby('Supplier')['Amount'].sum().idxmax())",
+   "qid": "fm_uk_national_institute_f_spend_over_25_000_in_nice#5",
+   "pass1": true,
+   "result": "TRUSTMARQUE SOLUTIONS LTD",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three suppliers received the highest total expenditure from NICE during this period?",
+   "sheet": "Data",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"TRUSTMARQUE SOLUTIONS LTD\", \"JOHN WILEY & SONS LTD\", \"NEWCASTLE UPON TYNE HOSPITALS NHS FOUNDATION TRUST\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_national_institute_f_spend_over_25_000_in_nice.xlsx', sheet_name='Data')\nresult = df.groupby('Supplier')['Amount'].sum().nlargest(3).index.tolist()",
+   "qid": "fm_uk_national_institute_f_spend_over_25_000_in_nice#6",
+   "pass1": true,
+   "result": [
+    "TRUSTMARQUE SOLUTIONS LTD",
+    "JOHN WILEY & SONS LTD",
+    "NEWCASTLE UPON TYNE HOSPITALS NHS FOUNDATION TRUST"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

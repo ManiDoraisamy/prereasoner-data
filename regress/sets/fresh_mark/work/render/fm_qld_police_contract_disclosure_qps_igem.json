@@ -1,0 +1,18 @@
+{
+ "file": "fm_qld_police_contract_disclosure_qps_igem.xlsx",
+ "sheets": [
+  {
+   "name": "Contract Disclosure Template",
+   "rows": 2994,
+   "cols": 25,
+   "shown_whole": false
+  },
+  {
+   "name": "Mandatory data fields",
+   "rows": 17,
+   "cols": 3,
+   "shown_whole": true
+  }
+ ],
+ "chars": 18754
+}

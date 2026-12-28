@@ -1,0 +1,42 @@
+{
+ "file": "fm_uk_department_for_trans_gb_driving_licence_data.xlsx",
+ "sheets": [
+  {
+   "name": "DRL0101-March 2019",
+   "rows": 115,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "DRL0102- March 2019",
+   "rows": 3221,
+   "cols": 7,
+   "shown_whole": false
+  },
+  {
+   "name": "DRL0110- March 2019",
+   "rows": 94,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "DRL0131 - March 2019",
+   "rows": 201,
+   "cols": 42,
+   "shown_whole": true
+  },
+  {
+   "name": "DRL0132- March 2019",
+   "rows": 2839,
+   "cols": 41,
+   "shown_whole": false
+  },
+  {
+   "name": "DRL0133-March 2019",
+   "rows": 98,
+   "cols": 185,
+   "shown_whole": false
+  }
+ ],
+ "chars": 207222
+}

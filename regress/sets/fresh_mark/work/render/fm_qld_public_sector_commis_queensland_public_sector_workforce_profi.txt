@@ -1,0 +1,1160 @@
+FILE fm_qld_public_sector_commis_queensland_public_sector_workforce_profi.xlsx (Excel workbook) with 16 sheet(s): ["1. Public Sector", "2. Education Sector", "3. Health Sector", "4. Rest of Sector", "5. Agency", "6. Frontline", "7. Corporate", "8. Location", "9. Appointment Type", "10. Employment status", "11. Equity Diversity & Gender", "12. Age and tenure", "13. Executives", "14. Absenteeism", "15. Hires and Separations", "16. Earning"]
+
+### Sheet "1. Public Sector": 212 rows x 6 columns (Excel rows 1..212, columns A..F)
+merged cells: B10:C10
+(whole sheet shown; Excel row numbers)
+r1: A=Number of FTE by Sector | B=2026-09-01
+r2: A=Education Sector | B=84134.83
+r3: A=Health Sector | B=120914.18
+r4: A=Rest of Sector | B=75994.68
+r5: A=Whole of sector | B=281043.69
+r6: (blank)
+r7: (blank)
+r8: (blank)
+r9: B=FTE | C=Proportion
+r10: B=2026-09-01
+r11: A=Education Sector | B=84134.83 | C=0.2993656609
+r12: A=Health Sector | B=120914.18 | C=0.4302326802
+r13: A=Rest of Sector | B=75994.68 | C=0.2704016589
+r14: A=Whole of sector | B=281043.69 | C=1
+r15: (blank)
+r16: (blank)
+r17: (blank)
+r18: A=Permanent | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r19: A=Number of FTE by Sector & Gender - Permanent | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r20: A=Education Sector | B=52445.46 | C=16072.16 | D=179.86 | E=0 | F=834.82
+r21: A=Health Sector | B=69856.9 | C=25207.5 | D=96.75 | E=0 | F=0
+r22: A=Rest of Sector | B=32882.76 | C=33834.29 | D=153.87 | E=20.4 | F=502.26
+r23: A=Grand Total | B=155185.12 | C=75113.95 | D=430.48 | E=20.4 | F=1337.08
+r24: (blank)
+r25: (blank)
+r26: (blank)
+r27: B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r28: A=Proportion percentage FTE by Sector & Gender - Permanent | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r29: A=Education Sector | B=0.3379541801 | C=0.2139703743 | D=0.4178126742 | E=0 | F=0.6243605469
+r30: A=Health Sector | B=0.4501520507 | C=0.3355901267 | D=0.2247491173 | E=0 | F=0
+r31: A=Rest of Sector | B=0.2118937692 | C=0.4504394989 | D=0.3574382085 | E=1 | F=0.3756394531
+r32: A=Grand Total | B=1 | C=1 | D=1 | E=1 | F=1
+r33: (blank)
+r34: (blank)
+r35: (blank)
+r36: A=Temporary | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r37: A=Number of FTE by Sector & Gender - Temporary | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r38: A=Education Sector | B=8506.28 | C=2684.57 | D=43.65 | E=0 | F=63.99
+r39: A=Health Sector | B=14416.54 | C=7238.99 | D=130.55 | E=0 | F=0
+r40: A=Rest of Sector | B=3753.03 | C=2232.47 | D=19.6 | E=11.23 | F=22.35
+r41: A=Grand Total | B=26675.85 | C=12156.03 | D=193.8 | E=11.23 | F=86.34
+r42: (blank)
+r43: (blank)
+r44: (blank)
+r45: B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r46: A=Proportion percentage FTE by Sector & Gender - Temporary | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r47: A=Education Sector | B=0.3188756872 | C=0.22084266 | D=0.2252321981 | E=0 | F=0.7411396803
+r48: A=Health Sector | B=0.540434138 | C=0.5955060986 | D=0.6736326109 | E=0 | F=0
+r49: A=Rest of Sector | B=0.1406901748 | C=0.1836512414 | D=0.1011351909 | E=1 | F=0.2588603197
+r50: A=Grand Total | B=1 | C=1 | D=1 | E=1 | F=1
+r51: (blank)
+r52: (blank)
+r53: (blank)
+r54: A=Casual | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r55: A=Number of FTE by Sector & Gender - Casual | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r56: A=Education Sector | B=2292.52 | C=786.42 | D=5.93 | E=0 | F=20.97
+r57: A=Health Sector | B=2503.07 | C=1125.74 | D=6.24 | E=0 | F=0
+r58: A=Rest of Sector | B=526.49 | C=574.59 | D=2.29 | E=0.38 | F=4.73
+r59: A=Grand Total | B=5322.08 | C=2486.75 | D=14.46 | E=0.38 | F=25.7
+r60: (blank)
+r61: (blank)
+r62: (blank)
+r63: B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r64: A=Proportion percentage FTE by Sector & Gender - Casual | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r65: A=Education Sector | B=0.430756396 | C=0.3162440937 | D=0.4100968188 | E=0 | F=0.8159533074
+r66: A=Health Sector | B=0.470317996 | C=0.452695285 | D=0.4315352697 | E=0 | F=0
+r67: A=Rest of Sector | B=0.09892560803 | C=0.2310606213 | D=0.1583679115 | E=1 | F=0.1840466926
+r68: A=Grand Total | B=1 | C=1 | D=1 | E=1 | F=1
+r69: (blank)
+r70: (blank)
+r71: (blank)
+r72: A=Contract | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r73: A=Number of FTE by Sector & Gender - Contract | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r74: A=Education Sector | B=119.25 | C=77.95 | D=0 | E=0 | F=1
+r75: A=Health Sector | B=181 | C=149.9 | D=1 | E=0 | F=0
+r76: A=Rest of Sector | B=573.7 | C=875.24 | D=1 | E=0 | F=4
+r77: A=Grand Total | B=873.95 | C=1103.09 | D=2 | E=0 | F=5
+r78: (blank)
+r79: (blank)
+r80: (blank)
+r81: B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r82: A=Proportion percentage FTE by Sector & Gender - Contract | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r83: A=Education Sector | B=0.1364494536 | C=0.07066513158 | D=0 | E=0 | F=0.2
+r84: A=Health Sector | B=0.2071056697 | C=0.1358909971 | D=0.5 | E=0 | F=0
+r85: A=Rest of Sector | B=0.6564448767 | C=0.7934438713 | D=0.5 | E=0 | F=0.8
+r86: A=Grand Total | B=1 | C=1 | D=1 | E=0 | F=1
+r87: (blank)
+r88: (blank)
+r89: (blank)
+r90: A=Permanent | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r91: A=Headcount by Sector & Gender - Permanent | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r92: A=Education Sector | B=63041 | C=17338 | D=205 | E=0 | F=978
+r93: A=Health Sector | B=84522 | C=28307 | D=124 | E=0 | F=0
+r94: A=Rest of Sector | B=35245 | C=34353 | D=161 | E=21 | F=518
+r95: A=Grand Total | B=182808 | C=79998 | D=490 | E=21 | F=1496
+r96: (blank)
+r97: (blank)
+r98: (blank)
+r99: B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r100: A=Proportion percentage Headcount by Sector & Gender - Permanent | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r101: A=Education Sector | B=0.3448481467 | C=0.2167304183 | D=0.4183673469 | E=0 | F=0.6537433155
+r102: A=Health Sector | B=0.4623539451 | C=0.3538463462 | D=0.2530612245 | E=0 | F=0
+r103: A=Rest of Sector | B=0.1927979082 | C=0.4294232356 | D=0.3285714286 | E=1 | F=0.3462566845
+r104: A=Grand Total | B=1 | C=1 | D=1 | E=1 | F=1
+r105: (blank)
+r106: (blank)
+r107: (blank)
+r108: A=Temporary | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r109: A=Headcount by Sector & Gender - Temporary | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r110: A=Education Sector | B=12072 | C=3412 | D=56 | E=0 | F=80
+r111: A=Health Sector | B=17588 | C=8052 | D=145 | E=0 | F=0
+r112: A=Rest of Sector | B=4001 | C=2317 | D=21 | E=12 | F=23
+r113: A=Grand Total | B=33661 | C=13781 | D=222 | E=12 | F=103
+r114: (blank)
+r115: (blank)
+r116: (blank)
+r117: B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r118: A=Proportion percentage Headcount by Sector & Gender - Temporary | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r119: A=Education Sector | B=0.3586346217 | C=0.2475872578 | D=0.2522522523 | E=0 | F=0.7766990291
+r120: A=Health Sector | B=0.5225037878 | C=0.5842827081 | D=0.6531531532 | E=0 | F=0
+r121: A=Rest of Sector | B=0.1188615906 | C=0.1681300341 | D=0.09459459459 | E=1 | F=0.2233009709
+r122: A=Grand Total | B=1 | C=1 | D=1 | E=1 | F=1
+r123: (blank)
+r124: (blank)
+r125: (blank)
+r126: A=Casual | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r127: A=Headcount by Sector & Gender  - Casual | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r128: A=Education Sector | B=6254 | C=1932 | D=18 | E=0 | F=45
+r129: A=Health Sector | B=6191 | C=2335 | D=16 | E=0 | F=0
+r130: A=Rest of Sector | B=2367 | C=2772 | D=7 | E=3 | F=20
+r131: A=Grand Total | B=14812 | C=7039 | D=41 | E=3 | F=65
+r132: (blank)
+r133: (blank)
+r134: (blank)
+r135: B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r136: A=Proportion percentage Headcount by Sector & Gender  - Casual | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r137: A=Education Sector | B=0.4222252228 | C=0.2744708055 | D=0.4390243902 | E=0 | F=0.6923076923
+r138: A=Health Sector | B=0.4179719147 | C=0.3317232561 | D=0.3902439024 | E=0 | F=0
+r139: A=Rest of Sector | B=0.1598028625 | C=0.3938059383 | D=0.1707317073 | E=1 | F=0.3076923077
+r140: A=Grand Total | B=1 | C=1 | D=1 | E=1 | F=1
+r141: (blank)
+r142: (blank)
+r143: (blank)
+r144: A=Contract | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r145: A=Headcount by Sector & Gender  - Contract | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r146: A=Education Sector | B=120 | C=78 | D=0 | E=0 | F=1
+r147: A=Health Sector | B=182 | C=150 | D=1 | E=0 | F=0
+r148: A=Rest of Sector | B=588 | C=881 | D=1 | E=0 | F=4
+r149: A=Grand Total | B=890 | C=1109 | D=2 | E=0 | F=5
+r150: (blank)
+r151: (blank)
+r152: (blank)
+r153: B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r154: A=Proportion percentage Headcount by Sector & Gender  - Contract | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r155: A=Education Sector | B=0.1348314607 | C=0.0703336339 | D=0 | E=0 | F=0.2
+r156: A=Health Sector | B=0.204494382 | C=0.1352569883 | D=0.5 | E=0 | F=0
+r157: A=Rest of Sector | B=0.6606741573 | C=0.7944093778 | D=0.5 | E=0 | F=0.8
+r158: A=Grand Total | B=1 | C=1 | D=1 | E=0 | F=1
+r159: (blank)
+r160: (blank)
+r161: (blank)
+r162: A=Full-time | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r163: A=Headcount by Sector & Gender - Full-time | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r164: A=Education Sector | B=40569 | C=16335 | D=172 | E=0 | F=649
+r165: A=Health Sector | B=48897 | C=25643 | D=172 | E=0 | F=0
+r166: A=Rest of Sector | B=33451 | C=36539 | D=165 | E=31 | F=506
+r167: A=Grand Total | B=122917 | C=78517 | D=509 | E=31 | F=1155
+r168: (blank)
+r169: (blank)
+r170: (blank)
+r171: A=Part-time | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r172: A=Headcount by Sector & Gender - Part-time | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r173: A=Education Sector | B=34664 | C=4493 | D=89 | E=0 | F=410
+r174: A=Health Sector | B=53395 | C=10866 | D=98 | E=0 | F=0
+r175: A=Rest of Sector | B=6383 | C=1012 | D=18 | E=2 | F=39
+r176: A=Grand Total | B=94442 | C=16371 | D=205 | E=2 | F=449
+r177: (blank)
+r178: (blank)
+r179: (blank)
+r180: A=Casual | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r181: A=Headcount by Sector & Gender - Casual | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r182: A=Education Sector | B=6254 | C=1932 | D=18 | E=0 | F=45
+r183: A=Health Sector | B=6191 | C=2335 | D=16 | E=0 | F=0
+r184: A=Rest of Sector | B=2367 | C=2772 | D=7 | E=3 | F=20
+r185: A=Grand Total | B=14812 | C=7039 | D=41 | E=3 | F=65
+r186: (blank)
+r187: (blank)
+r188: (blank)
+r189: B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r190: A=Proportion percentage Headcount by Sector & Gender - Full-time | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r191: A=Education Sector | B=0.3300519863 | C=0.2080441178 | D=0.3379174853 | E=0 | F=0.5619047619
+r192: A=Health Sector | B=0.3978050229 | C=0.3265916935 | D=0.3379174853 | E=0 | F=0
+r193: A=Rest of Sector | B=0.2721429908 | C=0.4653641886 | D=0.3241650295 | E=1 | F=0.4380952381
+r194: A=Grand Total | B=1 | C=1 | D=1 | E=1 | F=1
+r195: (blank)
+r196: (blank)
+r197: (blank)
+r198: B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r199: A=Proportion percentage Headcount by Sector & Gender - Part-time | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r200: A=Education Sector | B=0.3670400881 | C=0.2744487203 | D=0.4341463415 | E=0 | F=0.9131403118
+r201: A=Health Sector | B=0.5653734567 | C=0.6637346527 | D=0.4780487805 | E=0 | F=0
+r202: A=Rest of Sector | B=0.06758645518 | C=0.06181662696 | D=0.08780487805 | E=1 | F=0.0868596882
+r203: A=Grand Total | B=1 | C=1 | D=1 | E=1 | F=1
+r204: (blank)
+r205: (blank)
+r206: (blank)
+r207: B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r208: A=Proportion percentage Headcount by Sector & Gender - Casual | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r209: A=Education Sector | B=0.4222252228 | C=0.2744708055 | D=0.4390243902 | E=0 | F=0.6923076923
+r210: A=Health Sector | B=0.4179719147 | C=0.3317232561 | D=0.3902439024 | E=0 | F=0
+r211: A=Rest of Sector | B=0.1598028625 | C=0.3938059383 | D=0.1707317073 | E=1 | F=0.3076923077
+r212: A=Grand Total | B=1 | C=1 | D=1 | E=1 | F=1
+
+### Sheet "2. Education Sector": 35 rows x 2 columns (Excel rows 1..35, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Education Sector | B=2026-09-01
+r2: A=Brisbane and surrounding suburbs - corporate | B=2414.42
+r3: A=Brisbane and surrounding suburbs - key frontline, frontline and frontline support | B=19837.18
+r4: A=Rest of state - corporate | B=819.56
+r5: A=Rest of state - key frontline, frontline and frontline support | B=61010.9
+r6: (blank)
+r7: (blank)
+r8: (blank)
+r9: A=Education workforce -Appointment type FTE | B=2026-09-01
+r10: A=Permanent | B=69532.3
+r11: A=Temporary | B=11298.49
+r12: A=Contract | B=198.2
+r13: A=Casual | B=3105.84
+r14: (blank)
+r15: (blank)
+r16: (blank)
+r17: A=Appointment type in Education by %FTE | B=2026-09-01
+r18: A=Permanent | B=0.8264389433
+r19: A=Temporary | B=0.1342902814
+r20: A=Contract | B=0.002355742562
+r21: A=Casual | B=0.03691503269
+r22: (blank)
+r23: (blank)
+r24: (blank)
+r25: A=Education workforce -Employment status headcount | B=2026-09-01
+r26: A=Full-time | B=57725
+r27: A=Part-time | B=39656
+r28: A=Casual | B=8249
+r29: (blank)
+r30: (blank)
+r31: (blank)
+r32: A=Employment status in Education by % headcount | B=2026-09-01
+r33: A=Full-time | B=0.5464830067
+r34: A=Part-time | B=0.3754236486
+r35: A=Casual | B=0.07809334469
+
+### Sheet "3. Health Sector": 35 rows x 2 columns (Excel rows 1..35, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Health Sector FTE | B=2026-09-01
+r2: A=Brisbane and surrounding suburbs - corporate | B=6464.67
+r3: A=Brisbane and surrounding suburbs - key frontline, frontline and frontline support | B=36427.49
+r4: A=Rest of state - corporate | B=4751.64
+r5: A=Rest of state - key frontline, frontline and frontline support | B=73270.38
+r6: (blank)
+r7: (blank)
+r8: (blank)
+r9: A=Health workforce -Appointment type FTE | B=2026-09-01
+r10: A=Permanent | B=95161.15
+r11: A=Temporary | B=21786.08
+r12: A=Contract | B=331.9
+r13: A=Casual | B=3635.05
+r14: (blank)
+r15: (blank)
+r16: (blank)
+r17: A=Appointment type in Health by %FTE | B=2026-09-01
+r18: A=Permanent | B=0.7870139797
+r19: A=Temporary | B=0.1801780403
+r20: A=Contract | B=0.00274492206
+r21: A=Casual | B=0.03006305795
+r22: (blank)
+r23: (blank)
+r24: (blank)
+r25: A=Health workforce -Employment status headcount | B=2026-09-01
+r26: A=Full-time | B=74712
+r27: A=Part-time | B=64359
+r28: A=Casual | B=8542
+r29: (blank)
+r30: (blank)
+r31: (blank)
+r32: A=Employment status in Health by % headcount | B=2026-09-01
+r33: A=Full-time | B=0.5061342836
+r34: A=Part-time | B=0.4359981844
+r35: A=Casual | B=0.05786753199
+
+### Sheet "4. Rest of Sector": 35 rows x 2 columns (Excel rows 1..35, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Rest of Sector FTE | B=2026-09-01
+r2: A=Brisbane and surrounding suburbs - corporate | B=9443.19
+r3: A=Brisbane and surrounding suburbs - key frontline, frontline and frontline support | B=26192.3
+r4: A=Rest of state - corporate | B=700.99
+r5: A=Rest of state - key frontline, frontline and frontline support | B=39655.54
+r6: (blank)
+r7: (blank)
+r8: (blank)
+r9: A=Rest of workforce - Appointment type FTE | B=2026-09-01
+r10: A=Permanent | B=67393.58
+r11: A=Temporary | B=6038.68
+r12: A=Contract | B=1453.94
+r13: A=Casual | B=1108.48
+r14: (blank)
+r15: (blank)
+r16: (blank)
+r17: A=Proportion percentage - Appointment Type FTE by Rest of Sector | B=2026-09-01
+r18: A=Permanent | B=0.886819709
+r19: A=Temporary | B=0.07946187812
+r20: A=Contract | B=0.01913212872
+r21: A=Casual | B=0.0145862842
+r22: (blank)
+r23: (blank)
+r24: (blank)
+r25: A=Rest of workforce - Employment status headcount | B=2026-09-01
+r26: A=Full-time | B=70692
+r27: A=Part-time | B=7454
+r28: A=Casual | B=5169
+r29: (blank)
+r30: (blank)
+r31: (blank)
+r32: A=Proportion percentage - Employment Status Headcount by Rest of Sector | B=2026-09-01
+r33: A=Full-time | B=0.8484906679
+r34: A=Part-time | B=0.08946768289
+r35: A=Casual | B=0.06204164916
+
+### Sheet "5. Agency": 362 rows x 6 columns (Excel rows 1..362, columns A..F)
+merged cells: A44:E44, A47:E47
+(whole sheet shown; Excel row numbers)
+r1: A=Total FTE by agency | B=2026-09-01
+r2: A=Department of Customer Services Open Data and Small and Family Business | B=3186.83
+r3: A=Department of Education | B=79933.46
+r4: A=Department of Families Seniors Disability Services and Child Safety | B=5834.42
+r5: A=Department of Housing and Public Works | B=4358.68
+r6: A=Department of Justice | B=4404.19
+r7: A=Department of Local Government Water and Volunteers | B=804.45
+r8: A=Department of Natural Resources and Mines Manufacturing and Regional and Rural Development | B=1428.49
+r9: A=Department of Primary Industries | B=2685.33
+r10: A=Department of Sport Racing and Olympic and Paralympic Games | B=365.66
+r11: A=Department of state Development Infrastructure and Planning | B=1833.57
+r12: A=Department of the Environment Tourism Science and Innovation | B=3061.84
+r13: A=Department of the Premier and Cabinet | B=522.56
+r14: A=Department of Trade Employment and Training | B=500.16
+r15: A=Department of Transport and Main Roads | B=6470.51
+r16: A=Department of Women Aboriginal and Torres Strait Islander Partnerships and Multiculturalis... | B=340.89
+r17: A=Department of Youth Justice and Victim Support | B=2513.1
+r18: A=Electoral Commission Queensland | B=87.32
+r19: A=Office of the Inspector-General of Emergency Management | B=23.43
+r20: A=Public Sector Commission | B=67.51
+r21: A=Public Trustee | B=603.76
+r22: A=Queensland Corrective Services | B=8823.04
+r23: A=Queensland Fire Department | B=4211.76
+r24: A=Queensland Health | B=120906.5
+r25: A=Queensland Police Service | B=19106.87
+r26: A=Queensland Treasury | B=1874.62
+r27: A=TAFE Queensland | B=4197.57
+r28: A=Sector sub-total: Budget paper 2 agencies | B=278146.52
+r29: (blank)
+r30: A=Economic Development Queensland | B=200.02
+r31: A=Legal Aid Queensland | B=806.13
+r32: A=Office of the Health Ombudsman | B=156.06
+r33: A=Office of the Queensland Integrity Commissioner | B=18.73
+r34: A=Queensland Academy of Sport | B=139.62
+r35: A=Queensland Art Gallery | B=320.54
+r36: A=Queensland Family and Child Commission | B=77.67
+r37: A=Queensland Human Rights Commission | B=67
+r38: A=Queensland Museum | B=242.16
+r39: A=Queensland Pharmacy Business Ownership Council | B=15
+r40: A=Resources Safety and Health Queensland | B=372.7
+r41: A=state Library of Queensland | B=282.93
+r42: A=Trade and Investment Queensland | B=180.13
+r43: A=Sector sub-total: Other entities | B=2878.69
+r44: (blank)
+r45: A=Norfolk Island Taskforce | B=18.48
+r46: A=Norfolk Island Taskforce sub-total | B=18.48
+r47: (blank)
+r48: A=Whole of sector total | B=281043.69
+r49: (blank)
+r50: (blank)
+r51: (blank)
+r52: A=Number of FTE by Gender and Agency BP2 | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r53: A=Agency | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r54: A=Department of Customer Services Open Data and Small and Family Business | B=2035.89 | C=1114.8 | D=5.6 | E=1 | F=29.54
+r55: A=Department of Education | B=60811.17 | C=17980.96 | D=220.55 | E=0 | F=920.78
+r56: A=Department of Families Seniors Disability Services and Child Safety | B=4496.75 | C=1291.53 | D=15.55 | E=3.8 | F=26.79
+r57: A=Department of Housing and Public Works | B=2134.65 | C=2127.83 | D=10 | E=1 | F=85.2
+r58: A=Department of Justice | B=3024.06 | C=1355.88 | D=8.75 | E=1.9 | F=13.6
+r59: A=Department of Local Government Water and Volunteers | B=443.72 | C=324.46 | D=4 | E=0 | F=32.27
+r60: A=Department of Natural Resources and Mines Manufacturing and Regional and Rural Development | B=809.69 | C=577.69 | D=5.8 | E=0 | F=35.31
+r61: A=Department of Primary Industries | B=1207.29 | C=1463.04 | D=3 | E=3 | F=9
+r62: A=Department of Sport Racing and Olympic and Paralympic Games | B=223.75 | C=139.91 | D=0 | E=0 | F=2
+r63: A=Department of state Development Infrastructure and Planning | B=1049.4 | C=779.57 | D=0 | E=0.6 | F=4
+r64: A=Department of the Environment Tourism Science and Innovation | B=1576.84 | C=1451.9 | D=11.6 | E=5 | F=16.5
+r65: A=Department of the Premier and Cabinet | B=349.05 | C=168.81 | D=2.7 | E=1 | F=1
+r66: A=Department of Trade Employment and Training | B=345 | C=153.16 | D=1 | E=0 | F=1
+r67: A=Department of Transport and Main Roads | B=2759.68 | C=3644.89 | D=8.45 | E=5.78 | F=51.71
+r68: A=Department of Women Aboriginal and Torres Strait Islander Partnerships and Multiculturalis... | B=248.79 | C=89.1 | D=0 | E=1 | F=2
+r69: A=Department of Youth Justice and Victim Support | B=1463.96 | C=1038.6 | D=5.88 | E=1 | F=3.66
+r70: A=Electoral Commission Queensland | B=46.32 | C=41 | D=0 | E=0 | F=0
+r71: A=Office of the Inspector-General of Emergency Management | B=16.45 | C=6.98 | D=0 | E=0 | F=0
+r72: A=Public Sector Commission | B=53.36 | C=14.15 | D=0 | E=0 | F=0
+r73: A=Public Trustee | B=450.81 | C=151.45 | D=1.5 | E=0 | F=0
+r74: A=Queensland Corrective Services | B=4092.7 | C=4685.92 | D=20.59 | E=2 | F=21.83
+r75: A=Queensland Fire Department | B=842.84 | C=3324.42 | D=15.2 | E=0 | F=29.3
+r76: A=Queensland Health | B=86949.83 | C=33722.13 | D=234.54 | E=0 | F=0
+r77: A=Queensland Police Service | B=7108.76 | C=11810.6 | D=39.35 | E=1.94 | F=146.22
+r78: A=Queensland Treasury | B=1085.23 | C=758.98 | D=8.8 | E=2 | F=19.61
+r79: A=TAFE Queensland | B=2549.54 | C=1639.14 | D=8.89 | E=0 | F=0
+r80: A=Grand Total | B=186175.53 | C=89856.9 | D=631.75 | E=31.02 | F=1451.32
+r81: (blank)
+r82: (blank)
+r83: (blank)
+r84: A=Percentage of FTE by Gender and Agency BP2 | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r85: A=Agency | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r86: A=Department of Customer Services Open Data and Small and Family Business | B=0.6388 | C=0.3498 | D=0.0018 | E=0.0003 | F=0.0093
+r87: A=Department of Education | B=0.7608 | C=0.2249 | D=0.0028 | E=0 | F=0.0115
+r88: A=Department of Families Seniors Disability Services and Child Safety | B=0.7707 | C=0.2214 | D=0.0027 | E=0.0007 | F=0.0046
+r89: A=Department of Housing and Public Works | B=0.4897 | C=0.4882 | D=0.0023 | E=0.0002 | F=0.0195
+r90: A=Department of Justice | B=0.6866 | C=0.3079 | D=0.002 | E=0.0004 | F=0.0031
+r91: A=Department of Local Government Water and Volunteers | B=0.5516 | C=0.4033 | D=0.005 | E=0 | F=0.0401
+r92: A=Department of Natural Resources and Mines Manufacturing and Regional and Rural Development | B=0.5668 | C=0.4044 | D=0.0041 | E=0 | F=0.0247
+r93: A=Department of Primary Industries | B=0.4496 | C=0.5448 | D=0.0011 | E=0.0011 | F=0.0034
+r94: A=Department of Sport Racing and Olympic and Paralympic Games | B=0.6119 | C=0.3826 | D=0 | E=0 | F=0.0055
+r95: A=Department of state Development Infrastructure and Planning | B=0.5723 | C=0.4252 | D=0 | E=0.0003 | F=0.0022
+r96: A=Department of the Environment Tourism Science and Innovation | B=0.515 | C=0.4742 | D=0.0038 | E=0.0016 | F=0.0054
+r97: A=Department of the Premier and Cabinet | B=0.668 | C=0.323 | D=0.0052 | E=0.0019 | F=0.0019
+r98: A=Department of Trade Employment and Training | B=0.6898 | C=0.3062 | D=0.002 | E=0 | F=0.002
+r99: A=Department of Transport and Main Roads | B=0.4265 | C=0.5633 | D=0.0013 | E=0.0009 | F=0.008
+r100: A=Department of Women Aboriginal and Torres Strait Islander Partnerships and Multiculturalis... | B=0.7298 | C=0.2614 | D=0 | E=0.0029 | F=0.0059
+r101: A=Department of Youth Justice and Victim Support | B=0.5825 | C=0.4133 | D=0.0023 | E=0.0004 | F=0.0015
+r102: A=Electoral Commission Queensland | B=0.5305 | C=0.4695 | D=0 | E=0 | F=0
+r103: A=Office of the Inspector-General of Emergency Management | B=0.7021 | C=0.2979 | D=0 | E=0 | F=0
+r104: A=Public Sector Commission | B=0.7904 | C=0.2096 | D=0 | E=0 | F=0
+r105: A=Public Trustee | B=0.7467 | C=0.2508 | D=0.0025 | E=0 | F=0
+r106: A=Queensland Corrective Services | B=0.4639 | C=0.5311 | D=0.0023 | E=0.0002 | F=0.0025
+r107: A=Queensland Fire Department | B=0.2001 | C=0.7893 | D=0.0036 | E=0 | F=0.007
+r108: A=Queensland Health | B=0.7191 | C=0.2789 | D=0.0019 | E=0 | F=0
+r109: A=Queensland Police Service | B=0.3721 | C=0.6181 | D=0.0021 | E=0.0001 | F=0.0077
+r110: A=Queensland Treasury | B=0.5789 | C=0.4049 | D=0.0047 | E=0.0011 | F=0.0105
+r111: A=TAFE Queensland | B=0.6074 | C=0.3905 | D=0.0021 | E=0 | F=0
+r112: A=Grand Total | B=0.6693433734 | C=0.3230559922 | D=0.002271284933 | E=0.0001115239551 | F=0.005217825483
+r113: (blank)
+r114: (blank)
+r115: (blank)
+r116: A=Number of FTE by Gender and Agency - Other Entities | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r117: A=Agency | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r118: A=Economic Development Queensland | B=117.16 | C=82.86 | D=0 | E=0 | F=0
+r119: A=Legal Aid Queensland | B=610.66 | C=188.68 | D=3 | E=0.99 | F=2.8
+r120: A=Office of the Health Ombudsman | B=100.61 | C=55.45 | D=0 | E=0 | F=0
+r121: A=Office of the Queensland Integrity Commissioner | B=13.73 | C=5 | D=0 | E=0 | F=0
+r122: A=Queensland Academy of Sport | B=76.87 | C=62.75 | D=0 | E=0 | F=0
+r123: A=Queensland Art Gallery | B=196.47 | C=120.79 | D=3.28 | E=0 | F=0
+r124: A=Queensland Family and Child Commission | B=60.17 | C=17.5 | D=0 | E=0 | F=0
+r125: A=Queensland Human Rights Commission | B=47.4 | C=19.6 | D=0 | E=0 | F=0
+r126: A=Queensland Museum | B=158.15 | C=83.71 | D=0.3 | E=0 | F=0
+r127: A=Queensland Pharmacy Business Ownership Council | B=9.4 | C=5.6 | D=0 | E=0 | F=0
+r128: A=Resources Safety and Health Queensland | B=170.9 | C=201.8 | D=0 | E=0 | F=0
+r129: A=state Library of Queensland | B=193.24 | C=87.28 | D=2.41 | E=0 | F=0
+r130: A=Trade and Investment Queensland | B=110.73 | C=69.4 | D=0 | E=0 | F=0
+r131: A=Grand Total | B=1865.49 | C=1000.42 | D=8.99 | E=0.99 | F=2.8
+r132: (blank)
+r133: A=Norfolk Island Taskforce | B=15.98 | C=2.5 | D=0 | E=0 | F=0
+r134: A=Grand Total | B=15.98 | C=2.5 | D=0 | E=0 | F=0
+r135: (blank)
+r136: A=Percentage of FTE by Gender and Agency - Other Entities | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r137: A=Agency | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r138: A=Economic Development Queensland | B=0.5857414259 | C=0.4142585741 | D=0 | E=0 | F=0
+r139: A=Legal Aid Queensland | B=0.7575204992 | C=0.2340565417 | D=0.003721484128 | E=0.001228089762 | F=0.003473385186
+r140: A=Office of the Health Ombudsman | B=0.6446879405 | C=0.3553120595 | D=0 | E=0 | F=0
+r141: A=Office of the Queensland Integrity Commissioner | B=0.7330485852 | C=0.2669514148 | D=0 | E=0 | F=0
+r142: A=Queensland Academy of Sport | B=0.5505658215 | C=0.4494341785 | D=0 | E=0 | F=0
+r143: A=Queensland Art Gallery | B=0.6129344232 | C=0.3768328446 | D=0.01023273226 | E=0 | F=0
+r144: A=Queensland Family and Child Commission | B=0.7746877816 | C=0.2253122184 | D=0 | E=0 | F=0
+r145: A=Queensland Human Rights Commission | B=0.7074626866 | C=0.2925373134 | D=0 | E=0 | F=0
+r146: A=Queensland Museum | B=0.6530806079 | C=0.3456805418 | D=0.001238850347 | E=0 | F=0
+r147: A=Queensland Pharmacy Business Ownership Council | B=0.6266666667 | C=0.3733333333 | D=0 | E=0 | F=0
+r148: A=Resources Safety and Health Queensland | B=0.4585457472 | C=0.5414542528 | D=0 | E=0 | F=0
+r149: A=state Library of Queensland | B=0.682995794 | C=0.308486198 | D=0.008518007988 | E=0 | F=0
+r150: A=Trade and Investment Queensland | B=0.6147227003 | C=0.3852772997 | D=0 | E=0 | F=0
+r151: A=Grand Total | B=0.6463585138 | C=0.3514559054 | D=0.001823928825 | E=9.446844325e-05 | F=0.0002671834758
+r152: (blank)
+r153: A=Norfolk Island Taskforce | B=0.8647186147 | C=0.1352813853 | D=0 | E=0 | F=0
+r154: A=Grand Total | B=0.8647186147 | C=0.1352813853 | D=0 | E=0 | F=0
+r155: (blank)
+r156: A=Headcount by Gender and Agency BP2 | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r157: A=Agency | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r158: A=Department of Customer Services Open Data and Small and Family Business | B=2280 | C=1166 | D=6 | E=1 | F=32
+r159: A=Department of Education | B=78502 | C=20971 | D=268 | E=0 | F=1104
+r160: A=Department of Families Seniors Disability Services and Child Safety | B=4902 | C=1389 | D=16 | E=4 | F=30
+r161: A=Department of Housing and Public Works | B=2262 | C=2166 | D=10 | E=1 | F=88
+r162: A=Department of Justice | B=3308 | C=1409 | D=10 | E=2 | F=14
+r163: A=Department of Local Government Water and Volunteers | B=473 | C=334 | D=4 | E=0 | F=34
+r164: A=Department of Natural Resources and Mines Manufacturing and Regional and Rural Development | B=873 | C=596 | D=6 | E=0 | F=37
+r165: A=Department of Primary Industries | B=1290 | C=1488 | D=3 | E=3 | F=9
+r166: A=Department of Sport Racing and Olympic and Paralympic Games | B=245 | C=146 | D=0 | E=0 | F=2
+r167: A=Department of state Development Infrastructure and Planning | B=1123 | C=793 | D=0 | E=1 | F=4
+r168: A=Department of the Environment Tourism Science and Innovation | B=1737 | C=1492 | D=13 | E=5 | F=18
+r169: A=Department of the Premier and Cabinet | B=370 | C=173 | D=3 | E=1 | F=1
+r170: A=Department of Trade Employment and Training | B=374 | C=158 | D=1 | E=0 | F=1
+r171: A=Department of Transport and Main Roads | B=4179 | C=4230 | D=9 | E=9 | F=54
+r172: A=Department of Women Aboriginal and Torres Strait Islander Partnerships and Multiculturalis... | B=265 | C=90 | D=0 | E=1 | F=2
+r173: A=Department of Youth Justice and Victim Support | B=1582 | C=1093 | D=6 | E=1 | F=4
+r174: A=Electoral Commission Queensland | B=50 | C=41 | D=0 | E=0 | F=0
+r175: A=Office of the Inspector-General of Emergency Management | B=18 | C=7 | D=0 | E=0 | F=0
+r176: A=Public Sector Commission | B=58 | C=15 | D=0 | E=0 | F=0
+r177: A=Public Trustee | B=487 | C=154 | D=2 | E=0 | F=0
+r178: A=Queensland Corrective Services | B=4348 | C=4835 | D=21 | E=2 | F=22
+r179: A=Queensland Fire Department | B=1117 | C=4720 | D=17 | E=0 | F=41
+r180: A=Queensland Health | B=108475 | C=38844 | D=286 | E=0 | F=0
+r181: A=Queensland Police Service | B=7503 | C=11953 | D=41 | E=2 | F=148
+r182: A=Queensland Treasury | B=1157 | C=777 | D=9 | E=2 | F=21
+r183: A=TAFE Queensland | B=2982 | C=1788 | D=11 | E=0 | F=0
+r184: A=Grand Total | B=229960 | C=100828 | D=742 | E=35 | F=1666
+r185: (blank)
+r186: (blank)
+r187: (blank)
+r188: A=Percentage of Headcount by Gender and Agency BP2 | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r189: A=Agency | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r190: A=Department of Customer Services Open Data and Small and Family Business | B=0.6542324247 | C=0.3345767575 | D=0.001721664275 | E=0.0002869440459 | F=0.009182209469
+r191: A=Department of Education | B=0.7784421637 | C=0.2079527988 | D=0.002657543755 | E=0 | F=0.01094749368
+r192: A=Department of Families Seniors Disability Services and Child Safety | B=0.7730641855 | C=0.2190506229 | D=0.002523261315 | E=0.0006308153288 | F=0.004731114966
+r193: A=Department of Housing and Public Works | B=0.4996686547 | C=0.478462558 | D=0.002208968412 | E=0.0002208968412 | F=0.01943892202
+r194: A=Department of Justice | B=0.697448872 | C=0.2970693654 | D=0.00210837023 | E=0.000421674046 | F=0.002951718322
+r195: A=Department of Local Government Water and Volunteers | B=0.5597633136 | C=0.3952662722 | D=0.004733727811 | E=0 | F=0.04023668639
+r196: A=Department of Natural Resources and Mines Manufacturing and Regional and Rural Development | B=0.5773809524 | C=0.3941798942 | D=0.003968253968 | E=0 | F=0.02447089947
+r197: A=Department of Primary Industries | B=0.4618689581 | C=0.5327604726 | D=0.001074113856 | E=0.001074113856 | F=0.003222341568
+r198: A=Department of Sport Racing and Olympic and Paralympic Games | B=0.6234096692 | C=0.3715012723 | D=0 | E=0 | F=0.005089058524
+r199: A=Department of state Development Infrastructure and Planning | B=0.5845913587 | C=0.4128058303 | D=0 | E=0.0005205622072 | F=0.002082248829
+r200: A=Department of the Environment Tourism Science and Innovation | B=0.5320061256 | C=0.4569678407 | D=0.003981623277 | E=0.001531393568 | F=0.005513016845
+r201: A=Department of the Premier and Cabinet | B=0.6751824818 | C=0.3156934307 | D=0.005474452555 | E=0.001824817518 | F=0.001824817518
+r202: A=Department of Trade Employment and Training | B=0.7003745318 | C=0.2958801498 | D=0.001872659176 | E=0 | F=0.001872659176
+r203: A=Department of Transport and Main Roads | B=0.4927484966 | C=0.4987619385 | D=0.001061195614 | E=0.001061195614 | F=0.006367173682
+r204: A=Department of Women Aboriginal and Torres Strait Islander Partnerships and Multiculturalis... | B=0.7402234637 | C=0.251396648 | D=0 | E=0.002793296089 | F=0.005586592179
+r205: A=Department of Youth Justice and Victim Support | B=0.5889798958 | C=0.4069247952 | D=0.002233804914 | E=0.0003723008191 | F=0.001489203276
+r206: A=Electoral Commission Queensland | B=0.5494505495 | C=0.4505494505 | D=0 | E=0 | F=0
+r207: A=Office of the Inspector-General of Emergency Management | B=0.72 | C=0.28 | D=0 | E=0 | F=0
+r208: A=Public Sector Commission | B=0.7945205479 | C=0.2054794521 | D=0 | E=0 | F=0
+r209: A=Public Trustee | B=0.7573872473 | C=0.2395023328 | D=0.003110419907 | E=0 | F=0
+r210: A=Queensland Corrective Services | B=0.4711746857 | C=0.5239488513 | D=0.002275682705 | E=0.0002167316862 | F=0.002384048548
+r211: A=Queensland Fire Department | B=0.1894826124 | C=0.8006785411 | D=0.00288379983 | E=0 | F=0.00695504665
+r212: A=Queensland Health | B=0.7349005792 | C=0.263161817 | D=0.00193760374 | E=0 | F=0
+r213: A=Queensland Police Service | B=0.3818903649 | C=0.6083880491 | D=0.002086832595 | E=0.000101796712 | F=0.007532956685
+r214: A=Queensland Treasury | B=0.5885045778 | C=0.3952187182 | D=0.004577822991 | E=0.001017293998 | F=0.01068158698
+r215: A=TAFE Queensland | B=0.6237188873 | C=0.3739803388 | D=0.002300773897 | E=0 | F=0
+r216: A=Grand Total | B=0.6900918582 | C=0.3025768911 | D=0.002226683592 | E=0.0001050322449 | F=0.004999534857
+r217: (blank)
+r218: (blank)
+r219: (blank)
+r220: A=Headcount by Gender and Agency - Other Entities | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r221: A=Agency | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r222: A=Economic Development Queensland | B=124 | C=86 | D=0 | E=0 | F=0
+r223: A=Legal Aid Queensland | B=672 | C=198 | D=3 | E=1 | F=3
+r224: A=Office of the Health Ombudsman | B=111 | C=58 | D=0 | E=0 | F=0
+r225: A=Office of the Queensland Integrity Commissioner | B=15 | C=5 | D=0 | E=0 | F=0
+r226: A=Queensland Academy of Sport | B=85 | C=64 | D=0 | E=0 | F=0
+r227: A=Queensland Art Gallery | B=290 | C=155 | D=4 | E=0 | F=0
+r228: A=Queensland Family and Child Commission | B=65 | C=18 | D=0 | E=0 | F=0
+r229: A=Queensland Human Rights Commission | B=56 | C=20 | D=0 | E=0 | F=0
+r230: A=Queensland Museum | B=225 | C=106 | D=1 | E=0 | F=0
+r231: A=Queensland Pharmacy Business Ownership Council | B=10 | C=6 | D=0 | E=0 | F=0
+r232: A=Resources Safety and Health Queensland | B=179 | C=207 | D=0 | E=0 | F=0
+r233: A=state Library of Queensland | B=249 | C=102 | D=5 | E=0 | F=0
+r234: A=Trade and Investment Queensland | B=113 | C=71 | D=0 | E=0 | F=0
+r235: A=Grand Total | B=2194 | C=1096 | D=13 | E=1 | F=3
+r236: (blank)
+r237: A=Norfolk Island Taskforce | B=17 | C=3 | D=0 | E=0 | F=0
+r238: A=Grand Total | B=17 | C=3 | D=0 | E=0 | F=0
+r239: (blank)
+r240: A=Percentage of Headcount by Gender and Agency - Other Entities | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01
+r241: A=Agency | B=Woman | C=Man | D=Non-binary | E=Another term | F=Not disclosed
+r242: A=Economic Development Queensland | B=0.5904761905 | C=0.4095238095 | D=0 | E=0 | F=0
+r243: A=Legal Aid Queensland | B=0.7662485747 | C=0.2257696693 | D=0.003420752566 | E=0.001140250855 | F=0.003420752566
+r244: A=Office of the Health Ombudsman | B=0.6568047337 | C=0.3431952663 | D=0 | E=0 | F=0
+r245: A=Office of the Queensland Integrity Commissioner | B=0.75 | C=0.25 | D=0 | E=0 | F=0
+r246: A=Queensland Academy of Sport | B=0.5704697987 | C=0.4295302013 | D=0 | E=0 | F=0
+r247: A=Queensland Art Gallery | B=0.6458797327 | C=0.3452115813 | D=0.008908685969 | E=0 | F=0
+r248: A=Queensland Family and Child Commission | B=0.7831325301 | C=0.2168674699 | D=0 | E=0 | F=0
+r249: A=Queensland Human Rights Commission | B=0.7368421053 | C=0.2631578947 | D=0 | E=0 | F=0
+r250: A=Queensland Museum | B=0.6777108434 | C=0.3192771084 | D=0.003012048193 | E=0 | F=0
+r251: A=Queensland Pharmacy Business Ownership Council | B=0.625 | C=0.375 | D=0 | E=0 | F=0
+r252: A=Resources Safety and Health Queensland | B=0.4637305699 | C=0.5362694301 | D=0 | E=0 | F=0
+r253: A=state Library of Queensland | B=0.6994382022 | C=0.2865168539 | D=0.01404494382 | E=0 | F=0
+r254: A=Trade and Investment Queensland | B=0.6141304348 | C=0.3858695652 | D=0 | E=0 | F=0
+r255: A=Grand Total | B=0.6599895166 | C=0.3373991423 | D=0.002260494657 | E=8.771160425e-05 | F=0.0002631348127
+r256: (blank)
+r257: A=Norfolk Island Taskforce | B=0.85 | C=0.15 | D=0 | E=0 | F=0
+r258: A=Grand Total | B=0.85 | C=0.15 | D=0 | E=0 | F=0
+r259: (blank)
+r260: A=Number of FTE by appointment type and Agency - BP2 | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01
+r261: A=Agency | B=Permanent | C=Temporary | D=Casual | E=Contract
+r262: A=Office of the Inspector-General of Emergency Management | B=12.92 | C=9.51 | D=0 | E=1
+r263: A=Public Sector Commission | B=53.71 | C=8 | D=0 | E=5.8
+r264: A=Electoral Commission Queensland | B=65.32 | C=16 | D=1 | E=5
+r265: A=Department of Women Aboriginal and Torres Strait Islander Partnerships and Multiculturalis... | B=312.89 | C=14 | D=0 | E=14
+r266: A=Department of Sport Racing and Olympic and Paralympic Games | B=322.41 | C=30.84 | D=3.41 | E=9
+r267: A=Department of the Premier and Cabinet | B=330.65 | C=162.3 | D=0.11 | E=29.5
+r268: A=Department of Trade Employment and Training | B=440.36 | C=44 | D=0 | E=15.8
+r269: A=Public Trustee | B=538.04 | C=59.72 | D=0 | E=6
+r270: A=Department of Local Government Water and Volunteers | B=705.09 | C=81.76 | D=0 | E=17.6
+r271: A=Department of Natural Resources and Mines Manufacturing and Regional and Rural Development | B=1351.93 | C=51.33 | D=0.78 | E=24.45
+r272: A=Department of state Development Infrastructure and Planning | B=1644.09 | C=142.72 | D=1.76 | E=45
+r273: A=Queensland Treasury | B=1761.46 | C=47.19 | D=0 | E=65.97
+r274: A=Department of Primary Industries | B=1892.25 | C=767.88 | D=1.2 | E=24
+r275: A=Department of Youth Justice and Victim Support | B=2050.99 | C=329.96 | D=113.15 | E=19
+r276: A=Department of the Environment Tourism Science and Innovation | B=2816.49 | C=196.2 | D=9.45 | E=39.7
+r277: A=Department of Customer Services Open Data and Small and Family Business | B=2890.41 | C=205.64 | D=64.08 | E=26.7
+r278: A=TAFE Queensland | B=3493.06 | C=483.63 | D=116.28 | E=104.6
+r279: A=Department of Justice | B=3515.22 | C=780.59 | D=38.38 | E=70
+r280: A=Department of Housing and Public Works | B=3789.64 | C=513.19 | D=3.8 | E=52.05
+r281: A=Queensland Fire Department | B=3949.34 | C=59.16 | D=182.26 | E=21
+r282: A=Department of Families Seniors Disability Services and Child Safety | B=5011.44 | C=663.45 | D=120.53 | E=39
+r283: A=Department of Transport and Main Roads | B=5876.73 | C=217.35 | D=280.95 | E=95.48
+r284: A=Queensland Corrective Services | B=8118.57 | C=520.13 | D=124.24 | E=60.1
+r285: A=Queensland Police Service | B=17775.51 | C=732.23 | D=44.06 | E=555.07
+r286: A=Department of Education | B=66035.44 | C=10814.86 | D=2989.56 | E=93.6
+r287: A=Queensland Health | B=95153.47 | C=21786.08 | D=3635.05 | E=331.9
+r288: A=Grand Total | B=229907.43 | C=38737.72 | D=7730.05 | E=1771.32
+r289: (blank)
+r290: (blank)
+r291: (blank)
+r292: A=Number of FTE by appointment type and Agency - Other Entities | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01
+r293: A=Agency | B=Permanent | C=Temporary | D=Casual | E=Contract
+r294: A=Economic Development Queensland | B=171.24 | C=9.8 | D=6.98 | E=12
+r295: A=Legal Aid Queensland | B=645.72 | C=142.46 | D=0 | E=17.95
+r296: A=Office of the Health Ombudsman | B=126.76 | C=22.3 | D=0 | E=7
+r297: A=Office of the Queensland Integrity Commissioner | B=14.78 | C=2 | D=0 | E=1.95
+r298: A=Queensland Academy of Sport | B=35.7 | C=17.45 | D=0.87 | E=85.6
+r299: A=Queensland Art Gallery | B=197.19 | C=47.9 | D=70.23 | E=5.22
+r300: A=Queensland Family and Child Commission | B=73.67 | C=2 | D=0 | E=2
+r301: A=Queensland Human Rights Commission | B=43.04 | C=22.1 | D=0.06 | E=1.8
+r302: A=Queensland Museum | B=167.53 | C=46.22 | D=24.21 | E=4.2
+r303: A=Queensland Pharmacy Business Ownership Council | B=12.4 | C=1.6 | D=0 | E=1
+r304: A=Resources Safety and Health Queensland | B=293.21 | C=25.8 | D=0.29 | E=53.4
+r305: A=state Library of Queensland | B=239.35 | C=20.7 | D=16.68 | E=6.2
+r306: A=Trade and Investment Queensland | B=144.03 | C=22.7 | D=0 | E=13.4
+r307: A=Grand Total | B=2164.62 | C=383.03 | D=119.32 | E=211.72
+r308: (blank)
+r309: A=Norfolk Island Taskforce | B=14.98 | C=2.5 | D=0 | E=1
+r310: A=Grand Total | B=14.98 | C=2.5 | D=0 | E=1
+r311: (blank)
+r312: A=Headcount by appointment type and Agency - BP2 | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01
+r313: A=Agency | B=Permanent | C=Temporary | D=Casual | E=Contract
+r314: A=Department of Customer Services Open Data and Small and Family Business | B=3138 | C=220 | D=98 | E=29
+r315: A=Department of Education | B=77775 | C=15047 | D=7929 | E=94
+r316: A=Department of Families Seniors Disability Services and Child Safety | B=5333 | C=708 | D=261 | E=39
+r317: A=Department of Housing and Public Works | B=3936 | C=529 | D=8 | E=54
+r318: A=Department of Justice | B=3757 | C=826 | D=89 | E=71
+r319: A=Department of Local Government Water and Volunteers | B=743 | C=84 | D=0 | E=18
+r320: A=Department of Natural Resources and Mines Manufacturing and Regional and Rural Development | B=1431 | C=55 | D=1 | E=25
+r321: A=Department of Primary Industries | B=1973 | C=789 | D=7 | E=24
+r322: A=Department of Sport Racing and Olympic and Paralympic Games | B=341 | C=33 | D=10 | E=9
+r323: A=Department of state Development Infrastructure and Planning | B=1722 | C=151 | D=3 | E=45
+r324: A=Department of the Environment Tourism Science and Innovation | B=2987 | C=214 | D=24 | E=40
+r325: A=Department of the Premier and Cabinet | B=348 | C=168 | D=1 | E=31
+r326: A=Department of Trade Employment and Training | B=469 | C=49 | D=0 | E=16
+r327: A=Department of Transport and Main Roads | B=6098 | C=226 | D=2060 | E=97
+r328: A=Department of Women Aboriginal and Torres Strait Islander Partnerships and Multiculturalis... | B=330 | C=14 | D=0 | E=14
+r329: A=Department of Youth Justice and Victim Support | B=2152 | C=341 | D=174 | E=19
+r330: A=Electoral Commission Queensland | B=69 | C=16 | D=1 | E=5
+r331: A=Office of the Inspector-General of Emergency Management | B=14 | C=10 | D=0 | E=1
+r332: A=Public Sector Commission | B=59 | C=8 | D=0 | E=6
+r333: A=Public Trustee | B=571 | C=66 | D=0 | E=6
+r334: A=Queensland Corrective Services | B=8380 | C=545 | D=242 | E=61
+r335: A=Queensland Fire Department | B=4003 | C=60 | D=1811 | E=21
+r336: A=Queensland Health | B=112945 | C=25785 | D=8542 | E=333
+r337: A=Queensland Police Service | B=18227 | C=774 | D=90 | E=556
+r338: A=Queensland Treasury | B=1850 | C=49 | D=0 | E=67
+r339: A=TAFE Queensland | B=3783 | C=573 | D=320 | E=105
+r340: A=Grand Total | B=262434 | C=47340 | D=21671 | E=1786
+r341: (blank)
+r342: (blank)
+r343: (blank)
+r344: A=Headcount by appointment type and Agency - Other Entities | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01
+r345: A=Agency | B=Permanent | C=Temporary | D=Casual | E=Contract
+r346: A=Economic Development Queensland | B=178 | C=10 | D=10 | E=12
+r347: A=Legal Aid Queensland | B=700 | C=159 | D=0 | E=18
+r348: A=Office of the Health Ombudsman | B=137 | C=25 | D=0 | E=7
+r349: A=Office of the Queensland Integrity Commissioner | B=16 | C=2 | D=0 | E=2
+r350: A=Queensland Academy of Sport | B=38 | C=19 | D=4 | E=88
+r351: A=Queensland Art Gallery | B=231 | C=61 | D=151 | E=6
+r352: A=Queensland Family and Child Commission | B=79 | C=2 | D=0 | E=2
+r353: A=Queensland Human Rights Commission | B=50 | C=23 | D=1 | E=2
+r354: A=Queensland Museum | B=196 | C=55 | D=76 | E=5
+r355: A=Queensland Pharmacy Business Ownership Council | B=13 | C=2 | D=0 | E=1
+r356: A=Resources Safety and Health Queensland | B=303 | C=27 | D=1 | E=55
+r357: A=state Library of Queensland | B=276 | C=27 | D=46 | E=7
+r358: A=Trade and Investment Queensland | B=146 | C=24 | D=0 | E=14
+r359: A=Grand Total | B=2363 | C=436 | D=289 | E=219
+r360: (blank)
+r361: A=Norfolk Island Taskforce | B=16 | C=3 | D=0 | E=1
+r362: A=Grand Total | B=16 | C=3 | D=0 | E=1
+
+### Sheet "6. Frontline": 67 rows x 2 columns (Excel rows 1..67, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Occupation type FTE | B=2026-09-01
+r2: A=Frontline (including key frontline roles) and frontline support roles | B=0.9124793373
+r3: A=Corporate | B=0.08752066271
+r4: (blank)
+r5: (blank)
+r6: (blank)
+r7: A=Key frontline, frontline/frontline support and corporate - % FTE | B=2026-09-01
+r8: A=Key frontline role | B=0.6179808912
+r9: A=Frontline and frontline support | B=0.2944984461
+r10: A=Corporate | B=0.08752066271
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: A=Key frontline, frontline/frontline support and corporate - FTE | B=2026-09-01
+r15: A=Key frontline role | B=173679.63
+r16: A=Frontline and frontline support | B=82766.93
+r17: A=Corporate | B=24597.13
+r18: A=Total | B=281043.69
+r19: (blank)
+r20: (blank)
+r21: (blank)
+r22: A=Key frontline roles FTE | B=2026-09-01
+r23: A=Ambulance officers | B=6138.94
+r24: A=Child safety case workers | B=2196.52
+r25: A=Correction officers | B=5724.32
+r26: A=Disability support workers | B=844.81
+r27: A=Doctors | B=13656.39
+r28: A=Firefighters | B=3215.03
+r29: A=Health practitioners/professional/technical | B=18147.36
+r30: A=Nurses and midwives | B=46049.39
+r31: A=Police | B=12886.15
+r32: A=Tafe teachers and tutors | B=1977.96
+r33: A=Teacher aides | B=11820.7
+r34: A=Teachers | B=49764.18
+r35: A=Youth and case workers | B=1257.88
+r36: A=Total | B=173679.63
+r37: (blank)
+r38: (blank)
+r39: (blank)
+r40: A=Key frontline, frontline/frontline support FTE | B=2026-09-01
+r41: A=Ambulance officers | B=6138.94
+r42: A=Child safety case workers | B=2196.52
+r43: A=Commercial cleaner | B=4797.56
+r44: A=Correction officers | B=5724.32
+r45: A=Disability support workers | B=844.81
+r46: A=Doctors | B=13656.39
+r47: A=Firefighters | B=3215.03
+r48: A=Gardener (general) | B=1225.09
+r49: A=General clerk | B=17800.36
+r50: A=Health practitioners/professional/technical | B=18147.36
+r51: A=Information officer | B=1225.28
+r52: A=Labourers nec | B=3974.21
+r53: A=Nurses and midwives | B=46049.39
+r54: A=Office manager | B=2454.44
+r55: A=Police | B=12886.15
+r56: A=Policy analyst | B=1398.57
+r57: A=Policy and planning manager | B=1645.7
+r58: A=Program or project administrator | B=5596.56
+r59: A=Security officer | B=1408.03
+r60: A=Patient care assistant | B=1006.25
+r61: A=Tafe teachers and tutors | B=1977.96
+r62: A=Teacher aides | B=11820.7
+r63: A=Teachers | B=49764.18
+r64: A=Waiter | B=1247.7
+r65: A=Youth and case workers | B=1257.88
+r66: A=Role category with less than 1000 fte in role category | B=38987.18
+r67: A=Total FTE | B=256446.56
+
+### Sheet "7. Corporate": 14 rows x 2 columns (Excel rows 1..14, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Corporate FTE | B=2026-09-01
+r2: A=Accounting and finance | B=3185.39
+r3: A=Audit services | B=132.85
+r4: A=Communication, media and marketing | B=1217.82
+r5: A=Corporate services management | B=627.86
+r6: A=Executive services and support | B=1403.48
+r7: A=Governance and strategy | B=1526.14
+r8: A=Human resources | B=5133.82
+r9: A=Information and communications technology | B=6788.78
+r10: A=Information management | B=956.34
+r11: A=Legal services | B=401.11
+r12: A=Procurement and contract management | B=1384.6
+r13: A=Property and facilities | B=1838.94
+r14: A=Total | B=24597.13
+
+### Sheet "8. Location": 93 rows x 7 columns (Excel rows 1..93, columns A..G)
+merged cells: B72:C72, J55:K55, D72:E72
+(whole sheet shown; Excel row numbers)
+r1: A=Location | B=2026-09-01 | C=2026-09-01
+r2: A=*SA4 Region | B=Total FTE | C=% FTE
+r3: A=Brisbane - East | B=6470.09 | C=0.02302619334
+r4: A=Brisbane - North | B=11562.71 | C=0.04115015339
+r5: A=Brisbane - South | B=21769.52 | C=0.07747483827
+r6: A=Brisbane - West | B=3948.71 | C=0.01405293588
+r7: A=Brisbane Inner City | B=57028.22 | C=0.2029558815
+r8: A=Cairns | B=16260.66 | C=0.05786953519
+r9: A=Central Queensland | B=11807.67 | C=0.04202193359
+r10: A=Darling Downs - Maranoa | B=5382.31 | C=0.01915492839
+r11: A=Gold Coast | B=24266.23 | C=0.08636029847
+r12: A=Ipswich | B=22343.13 | C=0.07951624029
+r13: A=Logan - Beaudesert | B=14516.58 | C=0.05166258548
+r14: A=Mackay - Isaac - Whitsunday | B=7741.8 | C=0.02755204079
+r15: A=Moreton Bay - North | B=11823.99 | C=0.0420800143
+r16: A=Moreton Bay - South | B=4334.95 | C=0.01542751288
+r17: A=Queensland - Outback | B=6795.58 | C=0.02418456913
+r18: A=Sunshine Coast | B=16504.31 | C=0.05873665327
+r19: A=Toowoomba | B=9485.23 | C=0.03375667724
+r20: A=Townsville | B=15349.58 | C=0.05462712214
+r21: A=Wide Bay | B=13596.99 | C=0.04838988647
+r22: (blank)
+r23: (blank)
+r24: (blank)
+r25: B=2026-09-01 | C=2026-09-01
+r26: A=*SA4 Region | B=Corporate FTE | C=Key frontline, frontline and frontline support FTE
+r27: A=Brisbane - East | B=48.54 | C=6421.55
+r28: A=Brisbane - North | B=772.04 | C=10790.67
+r29: A=Brisbane - South | B=1345.8 | C=20423.72
+r30: A=Brisbane - West | B=38.2 | C=3910.51
+r31: A=Brisbane Inner City | B=16117.7 | C=40910.52
+r32: A=Total Brisbane and surrounding suburbs | B=18322.28 | C=82456.97
+r33: A=Total Brisbane and surrounding suburbs % | B=0.1818060762 | C=0.8181939238
+r34: (blank)
+r35: (blank)
+r36: (blank)
+r37: B=2026-09-01 | C=2026-09-01
+r38: A=*SA4 Region | B=Corporate FTE | C=Key frontline, frontline and frontline support FTE
+r39: A=Cairns | B=756.32 | C=15504.34
+r40: A=Central Queensland | B=475.73 | C=11331.94
+r41: A=Darling Downs - Maranoa | B=143.11 | C=5239.2
+r42: A=Gold Coast | B=841.94 | C=23424.29
+r43: A=Ipswich | B=569.84 | C=21773.29
+r44: A=Logan - Beaudesert | B=288.6 | C=14227.98
+r45: A=Mackay - Isaac - Whitsunday | B=267.24 | C=7474.56
+r46: A=Moreton Bay - North | B=205.87 | C=11618.12
+r47: A=Moreton Bay - South | B=34.5 | C=4300.45
+r48: A=Queensland - Outback | B=232.79 | C=6562.79
+r49: A=Sunshine Coast | B=706.96 | C=15797.35
+r50: A=Toowoomba | B=548.97 | C=8936.26
+r51: A=Townsville | B=749.26 | C=14600.32
+r52: A=Wide Bay | B=451.06 | C=13145.93
+r53: A=Total rest of state | B=6272.19 | C=173936.82
+r54: A=Total rest of state % | B=0.03480508549 | C=0.9651949145
+r55: (blank)
+r56: (blank)
+r57: (blank)
+r58: A=Reporting Period | B=2026-09-01
+r59: A=Brisbane and surrounding suburbs | B=100779.25
+r60: A=Rest of state | B=180209.01
+r61: (blank)
+r62: (blank)
+r63: A=*Reporting Period | B=2026-09-01 | C=% of QLD-based public sector workforce
+r64: A=Brisbane and surrounding suburbs - corporate | B=18322.28 | C=0.0652065677
+r65: A=Brisbane and surrounding suburbs - key frontline, frontline and frontline support | B=82456.97 | C=0.2934534347
+r66: A=Rest of state - corporate | B=6272.19 | C=0.02232189345
+r67: A=Rest of state - key frontline, frontline and frontline support | B=173936.82 | C=0.6190181042
+r68: (blank)
+r69: (blank)
+r70: (blank)
+r71: A=2026-09-01
+r72: A=*Location of key frontline/frontline/frontline support and corporate FTE plus total workfo... | B=Frontline (including key frontline roles) and frontline support roles | D=Corporate roles | F=Total | G=% of QLD-based public sector workforce
+r73: A=Brisbane - East | B=6421.55 | C=0.992497786 | D=48.54 | E=0.007502214034 | F=6470.09 | G=0.02302619334
+r74: A=Brisbane - North | B=10790.67 | C=0.9332301857 | D=772.04 | E=0.06676981434 | F=11562.71 | G=0.04115015339
+r75: A=Brisbane - South | B=20423.72 | C=0.9381796199 | D=1345.8 | E=0.06182038005 | F=21769.52 | G=0.07747483827
+r76: A=Brisbane - West | B=3910.51 | C=0.9903259546 | D=38.2 | E=0.009674045448 | F=3948.71 | G=0.01405293588
+r77: A=Brisbane Inner City | B=40910.52 | C=0.7173732584 | D=16117.7 | E=0.2826267416 | F=57028.22 | G=0.2029558815
+r78: A=Cairns | B=15504.34 | C=0.9534877428 | D=756.32 | E=0.04651225719 | F=16260.66 | G=0.05786953519
+r79: A=Central Queensland | B=11331.94 | C=0.9597100867 | D=475.73 | E=0.04028991325 | F=11807.67 | G=0.04202193359
+r80: A=Darling Downs - Maranoa | B=5239.2 | C=0.9734110447 | D=143.11 | E=0.0265889553 | F=5382.31 | G=0.01915492839
+r81: A=Gold Coast | B=23424.29 | C=0.965304046 | D=841.94 | E=0.03469595401 | F=24266.23 | G=0.08636029847
+r82: A=Ipswich | B=21773.29 | C=0.9744959636 | D=569.84 | E=0.02550403636 | F=22343.13 | G=0.07951624029
+r83: A=Logan - Beaudesert | B=14227.98 | C=0.9801192843 | D=288.6 | E=0.01988071571 | F=14516.58 | G=0.05166258548
+r84: A=Mackay - Isaac - Whitsunday | B=7474.56 | C=0.9654808959 | D=267.24 | E=0.03451910408 | F=7741.8 | G=0.02755204079
+r85: A=Moreton Bay - North | B=11618.12 | C=0.9825887877 | D=205.87 | E=0.01741121229 | F=11823.99 | G=0.0420800143
+r86: A=Moreton Bay - South | B=4300.45 | C=0.9920414307 | D=34.5 | E=0.007958569303 | F=4334.95 | G=0.01542751288
+r87: A=Queensland - Outback | B=6562.79 | C=0.96574391 | D=232.79 | E=0.03425608999 | F=6795.58 | G=0.02418456913
+r88: A=Sunshine Coast | B=15797.35 | C=0.9571651284 | D=706.96 | E=0.04283487162 | F=16504.31 | G=0.05873665327
+r89: A=Toowoomba | B=8936.26 | C=0.9421237018 | D=548.97 | E=0.0578762982 | F=9485.23 | G=0.03375667724
+r90: A=Townsville | B=14600.32 | C=0.951186938 | D=749.26 | E=0.04881306199 | F=15349.58 | G=0.05462712214
+r91: A=Wide Bay | B=13145.93 | C=0.9668264814 | D=451.06 | E=0.03317351855 | F=13596.99 | G=0.04838988647
+r92: (blank)
+r93: A=*Note: figures in this worksheet exclude any interstate or overseas FTE
+
+### Sheet "9. Appointment Type": 42 rows x 3 columns (Excel rows 1..42, columns A..C)
+merged cells: A19:A21, A40:A42, A33:A35, A26:A28
+(whole sheet shown; Excel row numbers)
+r1: A=Appointment type FTE | B=2026-09-01
+r2: A=Permanent | B=232087.03
+r3: A=Temporary | B=39123.25
+r4: A=Contract | B=1984.04
+r5: A=Casual | B=7849.37
+r6: A=Total | B=281043.69
+r7: (blank)
+r8: (blank)
+r9: (blank)
+r10: A=Appointment type % | B=2026-09-01
+r11: A=Permanent | B=0.8258040947
+r12: A=Temporary | B=0.1392070037
+r13: A=Contract | B=0.007059542949
+r14: A=Casual | B=0.0279293586
+r15: (blank)
+r16: (blank)
+r17: (blank)
+r18: A=Appointment type % | B=Sector | C=2026-09-01
+r19: A=Permanent | B=Education Sector | C=0.2995958025
+r20: B=Health Sector | C=0.4100235588
+r21: B=Rest of Sector | C=0.2903806387
+r22: (blank)
+r23: (blank)
+r24: (blank)
+r25: A=Appointment type % | B=Sector | C=2026-09-01
+r26: A=Temporary | B=Education Sector | C=0.2887922143
+r27: B=Health Sector | C=0.556857623
+r28: B=Rest of Sector | C=0.1543501626
+r29: (blank)
+r30: (blank)
+r31: (blank)
+r32: A=Appointment type % | B=Sector | C=2026-09-01
+r33: A=Casual | B=Education Sector | C=0.3956801629
+r34: B=Health Sector | C=0.4631008603
+r35: B=Rest of Sector | C=0.1412189768
+r36: (blank)
+r37: (blank)
+r38: (blank)
+r39: A=Appointment type % | B=Sector | C=2026-09-01
+r40: A=Contract | B=Education Sector | C=0.09989717949
+r41: B=Health Sector | C=0.1672849338
+r42: B=Rest of Sector | C=0.7328178867
+
+### Sheet "10. Employment status": 33 rows x 3 columns (Excel rows 1..33, columns A..C)
+merged cells: A31:A33, A17:A19, A24:A26
+(whole sheet shown; Excel row numbers)
+r1: A=Employment Status Headcount | B=2026-09-01
+r2: A=Full-time | B=203129
+r3: A=Part-time | B=111469
+r4: A=Casual | B=21960
+r5: A=Total | B=336558
+r6: (blank)
+r7: (blank)
+r8: (blank)
+r9: A=Employment Status % | B=2026-09-01
+r10: A=Full-time | B=0.603548274
+r11: A=Part-time | B=0.3312029427
+r12: A=Casual | B=0.06524878327
+r13: (blank)
+r14: (blank)
+r15: (blank)
+r16: A=Employment Status % | B=Sector | C=2026-09-01
+r17: A=Full-time | B=Education Sector | C=0.2841790192
+r18: B=Health Sector | C=0.3678056801
+r19: B=Rest of Sector | C=0.3480153006
+r20: (blank)
+r21: (blank)
+r22: (blank)
+r23: A=Employment Status % | B=Sector | C=2026-09-01
+r24: A=Part-time | B=Education Sector | C=0.3557581031
+r25: B=Health Sector | C=0.5773712871
+r26: B=Rest of Sector | C=0.06687060977
+r27: (blank)
+r28: (blank)
+r29: (blank)
+r30: A=Employment Status % | B=Sector | C=2026-09-01
+r31: A=Casual | B=Education Sector | C=0.3756375228
+r32: B=Health Sector | C=0.3889799636
+r33: B=Rest of Sector | C=0.2353825137
+
+### Sheet "11. Equity Diversity & Gender": 73 rows x 12 columns (Excel rows 1..73, columns A..L)
+(whole sheet shown; Excel row numbers)
+r1: A=Number of FTE by age distribution and gender | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01 | G=2026-09-01 | H=2026-09-01 | I=2026-09-01 | J=2026-09-01 | K=2026-09-01 | L=2026-09-01
+r2: B=19 years and less | C=20 to 24 years | D=25 to 29 years | E=30 to 34 years | F=35 to 39 years | G=40 to 44 years | H=45 to 49 years | I=50 to 54 years | J=55 to 59 years | K=60 to 64 years | L=65 years and over
+r3: A=Woman | B=815.47 | C=9702.02 | D=20467.24 | E=21900.16 | F=22783.51 | G=24974.8 | H=23756.58 | I=23485.77 | J=20690.46 | K=12352.68 | L=7128.31
+r4: A=Man | B=431.11 | C=3630.96 | D=9237.44 | E=11873.84 | F=12000.74 | G=11869.7 | H=10892.26 | I=10891.91 | J=10258.54 | K=6015.9 | L=3757.42
+r5: A=Non-binary | B=3.01 | C=45.59 | D=145.19 | E=153.17 | F=83.17 | G=69.33 | H=46.4 | I=48.46 | J=30.67 | K=11.95 | L=3.8
+r6: A=Another term | B=0 | C=0.94 | D=3.4 | E=8.89 | F=5.8 | G=7 | H=4.74 | I=0 | J=1 | K=0 | L=0.24
+r7: A=Not disclosed | B=2.24 | C=15.54 | D=52.68 | E=100.91 | F=135 | G=205.23 | H=221.31 | I=254.82 | J=236.03 | K=150.93 | L=79.43
+r8: A=Grand Total | B=1251.83 | C=13395.05 | D=29905.95 | E=34036.97 | F=35008.22 | G=37126.06 | H=34921.29 | I=34680.96 | J=31216.7 | K=18531.46 | L=10969.2
+r9: (blank)
+r10: (blank)
+r11: (blank)
+r12: A=Percentage of FTE by age distribution and gender | B=2026-09-01 | C=2026-09-01 | D=2026-09-01 | E=2026-09-01 | F=2026-09-01 | G=2026-09-01 | H=2026-09-01 | I=2026-09-01 | J=2026-09-01 | K=2026-09-01 | L=2026-09-01
+r13: B=19 years and less | C=20 to 24 years | D=25 to 29 years | E=30 to 34 years | F=35 to 39 years | G=40 to 44 years | H=45 to 49 years | I=50 to 54 years | J=55 to 59 years | K=60 to 64 years | L=65 years and over
+r14: A=Woman | B=0.6514223177 | C=0.7242989015 | D=0.6843868862 | E=0.6434227253 | F=0.6508045825 | G=0.6727026784 | H=0.680289302 | I=0.6771949219 | J=0.6628010007 | K=0.666578888 | L=0.6498477555
+r15: A=Man | B=0.3443838221 | C=0.2710672972 | D=0.3088830149 | E=0.3488512638 | F=0.3427977772 | G=0.3197134304 | H=0.3119088671 | I=0.3140602221 | J=0.3286234612 | K=0.3246317344 | L=0.3425427561
+r16: A=Non-binary | B=0.002404479842 | C=0.003403496068 | D=0.004854886737 | E=0.004500106796 | F=0.002375727758 | G=0.001867421429 | H=0.001328702347 | I=0.001397308494 | J=0.0009824869381 | K=0.0006448493535 | L=0.0003464245342
+r17: A=Another term | B=0 | C=7.017517665e-05 | D=0.0001136897507 | E=0.0002611865862 | F=0.0001656753757 | G=0.0001885468051 | H=0.0001357338174 | I=0 | J=3.203413557e-05 | K=0 | L=2.187944426e-05
+r18: A=Not disclosed | B=0.001789380347 | C=0.001160130048 | D=0.001761522373 | E=0.002964717482 | F=0.003856237192 | G=0.005527922974 | H=0.006337394753 | I=0.007347547473 | J=0.00756101702 | K=0.008144528278 | L=0.007241184407
+r19: A=Grand Total | B=1 | C=1 | D=1 | E=1 | F=1 | G=1 | H=1 | I=1 | J=1 | K=1 | L=1
+r20: (blank)
+r21: (blank)
+r22: (blank)
+r23: A=Representation Aboriginal and Torres Strait Islander Peoples (Headcount) | B=2026-09-01
+r24: A=Aboriginal and Torres Strait Islander Peoples (Headcount) | B=9295
+r25: (blank)
+r26: (blank)
+r27: (blank)
+r28: A=% Representation Aboriginal and Torres Strait Islander Peoples (Headcount) | B=2026-09-01
+r29: A=% Aboriginal and Torres Strait Islander Peoples (Headcount) | B=0.02761782516
+r30: A=% Target | B=0.04
+r31: (blank)
+r32: (blank)
+r33: (blank)
+r34: A=Representation people living with disability (Headcount) | B=2026-09-01
+r35: A=Representation people living with disability  (Headcount) | B=12566
+r36: (blank)
+r37: (blank)
+r38: (blank)
+r39: A=% Representation people living with disability (Headcount) | B=2026-09-01
+r40: A=% Representation people living with disability | B=0.03733680376
+r41: A=% Target | B=0.12
+r42: (blank)
+r43: (blank)
+r44: (blank)
+r45: A=Representation people who speak a language at home other than English (Headcount) | B=2026-09-01
+r46: A=Representation people who speak a language at home other than English (Headcount) | B=32467
+r47: (blank)
+r48: (blank)
+r49: (blank)
+r50: A=% Representation people who speak a language at home other than English (Headcount) | B=2026-09-01
+r51: A=% Representation people who speak a language at home other than English | B=0.09646777079
+r52: A=% Target | B=0.12
+r53: (blank)
+r54: (blank)
+r55: (blank)
+r56: A=Representation Australian South Sea Islander Peoples (Headcount) | B=2026-09-01
+r57: A=Australian South Sea Islander Peoples (Headcount) | B=1074
+r58: (blank)
+r59: (blank)
+r60: (blank)
+r61: A=% Representation Australian South Sea Islander Peoples (Headcount) | B=2026-09-01
+r62: A=% Australian South Sea Islander Peoples (Headcount) | B=0.003191129018
+r63: (blank)
+r64: (blank)
+r65: (blank)
+r66: A=Women in leadership (Headcount) | B=2026-09-01
+r67: A=Women in leadership (Headcount) | B=2667
+r68: (blank)
+r69: (blank)
+r70: (blank)
+r71: A=% of Women in leadership (Headcount) | B=2026-09-01
+r72: A=% of Women in leadership (Headcount) | B=0.5702373316
+r73: A=% Target | B=0.5
+
+### Sheet "12. Age and tenure": 43 rows x 7 columns (Excel rows 1..43, columns A..G)
+merged cells: A36:B36, A11:B11
+(whole sheet shown; Excel row numbers)
+r1: A=Tenure in years - Headcount | B=Less than 1 | C=1 to less than 3 | D=3 to less than 5 | E=5 to less than 10 | F=10 to less than 20 | G=20 and greater
+r2: A=2026-09-01 | B=32582 | C=55379 | D=39745 | E=62575 | F=83293 | G=62984
+r3: (blank)
+r4: (blank)
+r5: (blank)
+r6: A=Tenure in years - % Headcount | B=Less than 1 | C=1 to less than 3 | D=3 to less than 5 | E=5 to less than 10 | F=10 to less than 20 | G=20 and greater
+r7: A=2026-09-01 | B=0.09680946523 | C=0.1645451898 | D=0.1180925725 | E=0.1859263485 | F=0.2474848317 | G=0.1871415922
+r8: (blank)
+r9: (blank)
+r10: (blank)
+r11: A=Average age by location
+r12: A=Location | B=2026-09-01
+r13: A=Brisbane - East | B=44.1310025
+r14: A=Brisbane - North | B=43.94700048
+r15: A=Brisbane - South | B=43.49393629
+r16: A=Brisbane - West | B=45.73586753
+r17: A=Brisbane Inner City | B=43.96654665
+r18: A=Cairns | B=45.03794601
+r19: A=Central Queensland | B=43.62660323
+r20: A=Darling Downs - Maranoa | B=45.305115
+r21: A=Gold Coast | B=43.99377277
+r22: A=Ipswich | B=42.53455761
+r23: A=Logan - Beaudesert | B=42.09776662
+r24: A=Mackay - Isaac - Whitsunday | B=43.45278723
+r25: A=Moreton Bay - North | B=43.23422236
+r26: A=Moreton Bay - South | B=44.95212901
+r27: A=Queensland - Outback | B=42.97876131
+r28: A=Sunshine Coast | B=45.43564208
+r29: A=Toowoomba | B=43.89591116
+r30: A=Townsville | B=43.40597481
+r31: A=Wide Bay | B=46.01985133
+r32: A=Queensland Public Sector | B=43.93728761
+r33: (blank)
+r34: (blank)
+r35: (blank)
+r36: A=Average age by gender
+r37: A=Gender | B=2026-09-01
+r38: A=Woman | B=43.83370151
+r39: A=Man | B=44.14162388
+r40: A=Non-binary | B=36.42904887
+r41: A=Another term | B=39.89868889
+r42: A=Not disclosed | B=49.35155746
+r43: A=Total | B=43.93728761
+
+### Sheet "13. Executives": 25 rows x 2 columns (Excel rows 1..25, columns A..B)
+merged cells: A25:E30
+(whole sheet shown; Excel row numbers)
+r1: A=Executive officers (FTE)
+r2: A=Reporting Period | B=2026-09-01
+r3: A=Executive officers | B=4588.73
+r4: A=Other | B=276454.96
+r5: A=Whole of Sector total | B=281043.69
+r6: (blank)
+r7: (blank)
+r8: A=Executive officers (proportion of FTE)
+r9: A=Reporting Period | B=2026-09-01
+r10: A=Executive officers | B=0.0163274614
+r11: (blank)
+r12: (blank)
+r13: A=Executive officers (headcount)
+r14: A=Reporting Period | B=2026-09-01
+r15: A=Executive officers | B=4677
+r16: A=Other | B=331881
+r17: A=Whole of Sector total | B=336558
+r18: (blank)
+r19: (blank)
+r20: A=Executive officers (proportion of headcount)
+r21: A=Reporting Period | B=2026-09-01
+r22: A=Executive officers | B=0.01389656463
+r23: (blank)
+r24: (blank)
+r25: A=Executive officers refers to employees with the following classifications Senior Officer (...
+
+### Sheet "14. Absenteeism": 7 rows x 2 columns (Excel rows 1..7, columns A..B)
+merged cells: A1:B1
+(whole sheet shown; Excel row numbers)
+r1: A=Average absent full-time equivalent days taken
+r2: A=Reporting Period | B=2026-09-01
+r3: A=Unscheduled* | B=3.326475854
+r4: A=Sick | B=2.273853268
+r5: A=Carers | B=0.530925705
+r6: (blank)
+r7: A=*Unscheduled leave includes sick leave, carers leave, miscellaneous special leave, industr...
+
+### Sheet "15. Hires and Separations": 3 rows x 2 columns (Excel rows 1..3, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Reporting year | B=2026-09-01
+r2: A=Hire rate (rolling 4 qtr average) | B=0.0316
+r3: A=Separation rate (rolling 4 qtr average) | B=0.0627
+
+### Sheet "16. Earning": 23 rows x 2 columns (Excel rows 1..23, columns A..B)
+merged cells: A23:D28
+(whole sheet shown; Excel row numbers)
+r1: A=Actual % of employees by earnings bracket: Sept 2026
+r2: A=Reporting year | B=2026-09-01
+r3: A=Up to $49,999 | B=0.1239608032
+r4: A=$50,000 to $99,999 | B=0.3819757664
+r5: A=$100,000 to $119,999 | B=0.1672222916
+r6: A=$120,000 to $149,999 | B=0.2154368638
+r7: A=$150,000 to $179,999 | B=0.08139458875
+r8: A=$180,000.00 and above | B=0.03000968629
+r9: (blank)
+r10: (blank)
+r11: (blank)
+r12: A=Number of employees by earnings bracket: Sept 2026
+r13: A=Earning bracket | B=2026-09-01
+r14: A=Up to $49,999 | B=41720
+r15: A=$50,000 to $99,999 | B=128557
+r16: A=$100,000 to $119,999 | B=56280
+r17: A=$120,000 to $149,999 | B=72507
+r18: A=$150,000 to $179,999 | B=27394
+r19: A=$180,000.00 and above | B=10100
+r20: A=Whole of sector total | B=336558
+r21: (blank)
+r22: (blank)
+r23: A=These figures are based on annualised actual earnings. These are defined as the employee's...

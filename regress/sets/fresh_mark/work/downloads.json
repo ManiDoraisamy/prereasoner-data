@@ -1,0 +1,386 @@
+{
+ "fm_data_bts_gov_commercial_aviation_departures": {
+  "file": "fm_data_bts_gov_commercial_aviation_departures.csv",
+  "bytes": 271579,
+  "sha256": "e918ff8986a8e85d7212ae4fcc361ff1f94d0fd958a946887b9e709a9778c73f",
+  "retrieved_utc": "2026-12-28T03:08:59Z"
+ },
+ "fm_data_bts_gov_aggregate_state_transportation_public_financ": {
+  "file": "fm_data_bts_gov_aggregate_state_transportation_public_financ.csv",
+  "bytes": 498884,
+  "sha256": "f41a69032b5c8de6f5f35583bd394d1384a4c75ac52e1cec200b59ca393de9ed",
+  "retrieved_utc": "2026-12-28T03:09:01Z"
+ },
+ "fm_data_energystar_gov_energy_star_certified_residential_dishwasher": {
+  "file": "fm_data_energystar_gov_energy_star_certified_residential_dishwasher.csv",
+  "bytes": 251856,
+  "sha256": "a8a7ecd7b17d1f6a70949313ed21e9953d4f84b779fce2f0a9e91161e996656d",
+  "retrieved_utc": "2026-12-28T03:09:03Z"
+ },
+ "fm_data_marincounty_gov_job_classifications_and_pay_rates": {
+  "file": "fm_data_marincounty_gov_job_classifications_and_pay_rates.csv",
+  "bytes": 105651,
+  "sha256": "bcb521fc97589b6d2ccf03f83e17197f001ef2aeed4f242ffe5e2dac57d72d74",
+  "retrieved_utc": "2026-12-28T03:09:04Z"
+ },
+ "fm_data_marincounty_gov_code_enforcement": {
+  "file": "fm_data_marincounty_gov_code_enforcement.csv",
+  "bytes": 62655,
+  "sha256": "274a31db3e69819209547fd5a11805929a93e845f8daf4ff7ec3f80db88e8835",
+  "retrieved_utc": "2026-12-28T03:09:06Z"
+ },
+ "fm_data_marincounty_gov_delegated_contracts": {
+  "file": "fm_data_marincounty_gov_delegated_contracts.csv",
+  "bytes": 1437692,
+  "sha256": "a72efab1a2732b820b95e6ff3f6eeabb3846596d97d4ef56931521415c5ccbdc",
+  "retrieved_utc": "2026-12-28T03:09:09Z"
+ },
+ "fm_data_novascotia_ca_municipal_property_tax_rates": {
+  "file": "fm_data_novascotia_ca_municipal_property_tax_rates.csv",
+  "bytes": 60276,
+  "sha256": "52f8f17915c0c72cf859fae0c8d8b41c9254bf1338592eb7a66cba944cec4444",
+  "retrieved_utc": "2026-12-28T03:09:11Z"
+ },
+ "fm_data_novascotia_ca_crime_statistics_crime_severity_index": {
+  "file": "fm_data_novascotia_ca_crime_statistics_crime_severity_index.csv",
+  "bytes": 127400,
+  "sha256": "5682424cac3f66c373b5bb77104b3f5198c0f821da4d1496ebd3de0fec1ebcbf",
+  "retrieved_utc": "2026-12-28T03:09:12Z"
+ },
+ "fm_data_smcgov_org_caltrain_stops_09042014": {
+  "file": "fm_data_smcgov_org_caltrain_stops_09042014.csv",
+  "bytes": 13192,
+  "sha256": "588851ae741a352a5bfaae158cbd1afe0587fe7d38bd202e6914e01abfb7e67b",
+  "retrieved_utc": "2026-12-28T03:09:16Z"
+ },
+ "fm_data_smcgov_org_smc_parks_beaches_open_spaces": {
+  "file": "fm_data_smcgov_org_smc_parks_beaches_open_spaces.csv",
+  "bytes": 1946968,
+  "sha256": "c8adf7fb92fc9edd8765648535834eb5c3d1d6f7f5356408cacb45e1c04a63da",
+  "retrieved_utc": "2026-12-28T03:09:28Z"
+ },
+ "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits": {
+  "file": "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits.csv",
+  "bytes": 723327,
+  "sha256": "4d4025fe4d6d243267a7f487fca6d0b965b51c206c408e3025d6ce72648cc8a4",
+  "retrieved_utc": "2026-12-28T03:09:30Z"
+ },
+ "fm_data_va_gov_veterans_who_used_va_health_care": {
+  "file": "fm_data_va_gov_veterans_who_used_va_health_care.csv",
+  "bytes": 15644,
+  "sha256": "197737d14f5115a3feee98d533274e30dd06dc8ad0d2e8b0601d7e9ae574d5d8",
+  "retrieved_utc": "2026-12-28T03:09:32Z"
+ },
+ "fm_data_va_gov_fy_2021_disability_compensation_recipients_b": {
+  "file": "fm_data_va_gov_fy_2021_disability_compensation_recipients_b.csv",
+  "bytes": 277013,
+  "sha256": "e4f0bd03c89db06117c21115e044d4e3d47b4200a9705597775d5f0ba87ee551",
+  "retrieved_utc": "2026-12-28T03:09:35Z"
+ },
+ "fm_data_va_gov_veterans_who_used_gi_bill_education_benefits": {
+  "file": "fm_data_va_gov_veterans_who_used_gi_bill_education_benefits.csv",
+  "bytes": 15331,
+  "sha256": "3213a67fa3cdfdb605c65ad13824fd62e1b52cbfa650ddec315c62e2137eee28",
+  "retrieved_utc": "2026-12-28T03:09:36Z"
+ },
+ "fm_data_winnipeg_ca_adjudication_results": {
+  "file": "fm_data_winnipeg_ca_adjudication_results.csv",
+  "bytes": 260101,
+  "sha256": "11965798bbeb8a459d1e656e97aa227dd9d6b791bb1bb8f34b922c6659cd0830",
+  "retrieved_utc": "2026-12-28T03:09:37Z"
+ },
+ "fm_data_winnipeg_ca_building_energy_disclosure_project_informati": {
+  "file": "fm_data_winnipeg_ca_building_energy_disclosure_project_informati.csv",
+  "bytes": 32098,
+  "sha256": "9378e9a9619b3233b3585cc0e75475598db8403248d995a8fbd241d311dce39e",
+  "retrieved_utc": "2026-12-28T03:09:39Z"
+ },
+ "fm_datahub_transportation_g_smart_city_challenge_finalists_project_propo": {
+  "file": "fm_datahub_transportation_g_smart_city_challenge_finalists_project_propo.csv",
+  "bytes": 188801,
+  "sha256": "83d2aafef3a4eebb965f92960a384a959db85f415bad2970f690a80d4ab7c563",
+  "retrieved_utc": "2026-12-28T03:09:41Z"
+ },
+ "fm_datahub_transportation_g_weekly_traffic_volume": {
+  "file": "fm_datahub_transportation_g_weekly_traffic_volume.csv",
+  "bytes": 4630,
+  "sha256": "dad97d49c9b3741e32f6a2bdba67fb04e15ee713305519dc3dd21b6cb1ad595c",
+  "retrieved_utc": "2026-12-28T03:09:44Z"
+ },
+ "fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve": {
+  "file": "fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve.csv",
+  "bytes": 42018,
+  "sha256": "6d2154d86d08741b280f41f4d2e3efb9ec3f2fd64fad1a436ec9aece1ba7e75b",
+  "retrieved_utc": "2026-12-28T03:09:46Z"
+ },
+ "fm_opendata_fcc_gov_csric_best_practices": {
+  "file": "fm_opendata_fcc_gov_csric_best_practices.csv",
+  "bytes": 729859,
+  "sha256": "b6a1e65fc6d9ba4b8997de1cc1aa6027e6da823b5e839a8d6b26d27878882997",
+  "retrieved_utc": "2026-12-28T03:09:49Z"
+ },
+ "fm_opendata_fcc_gov_provider_table_dec_2017_v2": {
+  "file": "fm_opendata_fcc_gov_provider_table_dec_2017_v2.csv",
+  "bytes": 734891,
+  "sha256": "dda95b86ce0b3d3df4a69d9424d08c538a66abb2cf94a05a2ce4c4ced87aea65",
+  "retrieved_utc": "2026-12-28T03:09:51Z"
+ },
+ "fm_opendata_fcc_gov_911_master_psap_registry": {
+  "file": "fm_opendata_fcc_gov_911_master_psap_registry.csv",
+  "bytes": 1576594,
+  "sha256": "d09fee00269e2604a25b9b012b3cf1b6c4fd17c59f7532cc6a24e71f4849dfcf",
+  "retrieved_utc": "2026-12-28T03:09:56Z"
+ },
+ "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district": {
+  "file": "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district.xlsx",
+  "bytes": 160650,
+  "sha256": "482017edac4808ebb42e62157657d7f2fa1f1ba008dd6668e7913dc922f27b0b",
+  "retrieved_utc": "2026-12-28T03:09:58Z"
+ },
+ "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district": {
+  "file": "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district.xlsx",
+  "bytes": 242360,
+  "sha256": "dc183263d755252f574e607b9179b5fac44b615f5fbe6a3cae4865795859bab1",
+  "retrieved_utc": "2026-12-28T03:10:01Z"
+ },
+ "fm_uk_food_standards_agenc_food_standards_agency_non_consolidated_p": {
+  "file": "fm_uk_food_standards_agenc_food_standards_agency_non_consolidated_p.xlsx",
+  "bytes": 24184,
+  "sha256": "41c2bfdbe02a9860df07d34f811c2cba4156924a0b3b976074364b74e9615e63",
+  "retrieved_utc": "2026-12-28T03:10:01Z"
+ },
+ "fm_uk_department_for_envir_establishments_approved_to_export_animal": {
+  "file": "fm_uk_department_for_envir_establishments_approved_to_export_animal.xlsx",
+  "bytes": 81293,
+  "sha256": "6fc7f66e0c3df3bb6105387ae53e35562a584fae5dc52db8db7c67601f2d4e96",
+  "retrieved_utc": "2026-12-28T03:10:04Z"
+ },
+ "fm_uk_healthcare_quality_i_national_paediatric_diabetes_audit_npda": {
+  "file": "fm_uk_healthcare_quality_i_national_paediatric_diabetes_audit_npda.xlsx",
+  "bytes": 292667,
+  "sha256": "9517093a135588257fd424da3353a7250553e2c61e457c2b2f2a70aed7dd13c3",
+  "retrieved_utc": "2026-12-28T03:10:06Z"
+ },
+ "fm_uk_department_for_envir_workforce_management_information_defra": {
+  "file": "fm_uk_department_for_envir_workforce_management_information_defra.xlsx",
+  "bytes": 103981,
+  "sha256": "db21f56980ee00f4fba41107fe9a0ede1fb202b10eed7f7553306e34867331ff",
+  "retrieved_utc": "2026-12-28T03:10:06Z"
+ },
+ "fm_uk_national_institute_f_spend_over_25_000_in_nice": {
+  "file": "fm_uk_national_institute_f_spend_over_25_000_in_nice.xlsx",
+  "bytes": 24008,
+  "sha256": "76fe1de389e29c9eff27a3abf9ad5178b0f51b141558f956792b891c46614b53",
+  "retrieved_utc": "2026-12-28T03:10:07Z"
+ },
+ "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp": {
+  "file": "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp.xlsx",
+  "bytes": 55929,
+  "sha256": "64567935c3f4e499485350df3f6bdac715d2bf5b895a1a41eecb6b3e0b3a1b0b",
+  "retrieved_utc": "2026-12-28T03:10:08Z"
+ },
+ "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea": {
+  "file": "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea.xlsx",
+  "bytes": 12383,
+  "sha256": "46456d4d58838fd7b2e854f53a89a0b025b33d85afaaa7c51dcb093337bd54a7",
+  "retrieved_utc": "2026-12-28T03:10:09Z"
+ },
+ "fm_uk_department_for_trans_gb_driving_licence_data": {
+  "file": "fm_uk_department_for_trans_gb_driving_licence_data.xlsx",
+  "bytes": 786932,
+  "sha256": "d0707bb8b42a7ea2d9a7121c3a5c307306c9c3257c4269fbb4921c090bcfaa41",
+  "retrieved_utc": "2026-12-28T03:10:11Z"
+ },
+ "fm_uk_department_for_busin_building_materials_and_components_statis": {
+  "file": "fm_uk_department_for_busin_building_materials_and_components_statis.xlsx",
+  "bytes": 344539,
+  "sha256": "a523fecc5a6ccf44736cba6e8be948c5c70033757cf49059ef7c7777c3da571e",
+  "retrieved_utc": "2026-12-28T03:10:14Z"
+ },
+ "fm_uk_stockport_metropolit_purchase_card_transactions": {
+  "file": "fm_uk_stockport_metropolit_purchase_card_transactions.xlsx",
+  "bytes": 27032,
+  "sha256": "f6dd611e919890e9bffc2fc8e873c72ab6152798c9a2fda1a8a8a01ac4ff3990",
+  "retrieved_utc": "2026-12-28T03:10:15Z"
+ },
+ "fm_uk_food_standards_agenc_biotoxin_official_control_sampling_sched": {
+  "file": "fm_uk_food_standards_agenc_biotoxin_official_control_sampling_sched.xlsx",
+  "bytes": 25621,
+  "sha256": "72d1bc9d96fcc0df8ae5a723fa42e677676bb3ce649e62c7cd09a185ce224461",
+  "retrieved_utc": "2026-12-28T03:10:16Z"
+ },
+ "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026": {
+  "file": "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026.xlsx",
+  "bytes": 305413,
+  "sha256": "07fbbfea8015a7df4375f74666112fdf25138d50944f51dc2b83979c0124e878",
+  "retrieved_utc": "2026-12-28T03:10:18Z"
+ },
+ "fm_ca_fisheries_and_oceans_current_valid_british_columbia_aquacultu": {
+  "file": "fm_ca_fisheries_and_oceans_current_valid_british_columbia_aquacultu.xlsx",
+  "bytes": 82437,
+  "sha256": "0e32ed05b1c7d34cf415c15f4a948149f49c0201587056a126a85f0c916d4162",
+  "retrieved_utc": "2026-12-28T03:10:21Z"
+ },
+ "fm_ca_immigration_refugees_asylum_claimants_monthly_ircc_updates": {
+  "file": "fm_ca_immigration_refugees_asylum_claimants_monthly_ircc_updates.xlsx",
+  "bytes": 35309,
+  "sha256": "9c1d1df853e39afc311b13e56665afa4939a5ecebd8a77427189a289877ca9cf",
+  "retrieved_utc": "2026-12-28T03:10:30Z"
+ },
+ "fm_ca_immigration_refugees_operational_processing_monthly_ircc_upda": {
+  "file": "fm_ca_immigration_refugees_operational_processing_monthly_ircc_upda.xlsx",
+  "bytes": 66900,
+  "sha256": "418a80f0b62fadffec4e6de4470c076d7ba290c7be69e2756620c893a8374a02",
+  "retrieved_utc": "2026-12-28T03:10:32Z"
+ },
+ "fm_qld_environment_tourism_suitable_operator_register_sor_for_envir": {
+  "file": "fm_qld_environment_tourism_suitable_operator_register_sor_for_envir.xlsx",
+  "bytes": 875179,
+  "sha256": "20c51af281eef697cc73fda0802e9f400d0556a8a53a6a7308cba6f874964166",
+  "retrieved_utc": "2026-12-28T03:10:49Z"
+ },
+ "fm_qld_resources_safety_and_upcoming_fireworks_displays": {
+  "file": "fm_qld_resources_safety_and_upcoming_fireworks_displays.xlsx",
+  "bytes": 16985,
+  "sha256": "af2e2d87708e37ef4d80fe6ca7a8bb6e6a787feb2d4ab4db6bf7515efd0f0f7e",
+  "retrieved_utc": "2026-12-28T03:10:50Z"
+ },
+ "fm_qld_public_sector_commis_contact_with_lobbyists_register_public_s": {
+  "file": "fm_qld_public_sector_commis_contact_with_lobbyists_register_public_s.xlsx",
+  "bytes": 18630,
+  "sha256": "03c1e954f316a6bdeb6981e6ddd3bbbc9094bb3706d457425d11e41be5aeb931",
+  "retrieved_utc": "2026-12-28T03:10:50Z"
+ },
+ "fm_qld_premier_and_cabinet_ministerial_office_workforce_data": {
+  "file": "fm_qld_premier_and_cabinet_ministerial_office_workforce_data.xlsx",
+  "bytes": 19440,
+  "sha256": "3ab0007bad42e3c373445b91a8bd275beae14add2fee2d63187381fc59517a25",
+  "retrieved_utc": "2026-12-28T03:10:51Z"
+ },
+ "fm_qld_premier_and_cabinet_ministerial_hospitality_costs": {
+  "file": "fm_qld_premier_and_cabinet_ministerial_hospitality_costs.xlsx",
+  "bytes": 20441,
+  "sha256": "581b2104f28846a3330124402d18b762e3e95dca852a144837a551c25e0b8098",
+  "retrieved_utc": "2026-12-28T03:10:52Z"
+ },
+ "fm_qld_police_contract_disclosure_qps_igem": {
+  "file": "fm_qld_police_contract_disclosure_qps_igem.xlsx",
+  "bytes": 208792,
+  "sha256": "eaadbadd33e38accd8ff69971e0038954b656ba778f019cd826d57ed1d183ab6",
+  "retrieved_utc": "2026-12-28T03:10:54Z"
+ },
+ "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont": {
+  "file": "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont.xlsx",
+  "bytes": 92937,
+  "sha256": "69b02ce1521b78a798d29752cb4c8496203c6c98195d49447960eb16b8061958",
+  "retrieved_utc": "2026-12-28T03:10:55Z"
+ },
+ "fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre": {
+  "file": "fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre.xlsx",
+  "bytes": 50629,
+  "sha256": "7e409d821859a6adb224a712ea28be8fbf01ab5fba92efce9aa9c19d75ca7429",
+  "retrieved_utc": "2026-12-28T03:10:57Z"
+ },
+ "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi": {
+  "file": "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi.xlsx",
+  "bytes": 111939,
+  "sha256": "5fa843820c515b067c4b8f4cf55c90a03042b90e92f0d45153490a55a8420eb1",
+  "retrieved_utc": "2026-12-28T03:10:58Z"
+ },
+ "fm_qld_resources_safety_and_rshq_contract_disclosure": {
+  "file": "fm_qld_resources_safety_and_rshq_contract_disclosure.xlsx",
+  "bytes": 70098,
+  "sha256": "8de265cc39a9cd5f67ad46d1c04ece7c92c74cbe135e94625870e90e3da225fa",
+  "retrieved_utc": "2026-12-28T03:10:59Z"
+ },
+ "fm_qld_natural_resources_an_transferred_resource_authorities_report": {
+  "file": "fm_qld_natural_resources_an_transferred_resource_authorities_report.xlsx",
+  "bytes": 16356,
+  "sha256": "d1463caedcc50b733ecf441822a7b61cf60c44696d12b88d2b8428cda312eddb",
+  "retrieved_utc": "2026-12-28T03:10:59Z"
+ },
+ "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha": {
+  "file": "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha.xlsx",
+  "bytes": 12983,
+  "sha256": "57415312a29aab6de9e0f5a81b8538c065c97bbd97dac123a25b6fdc60dc8449",
+  "retrieved_utc": "2026-12-28T03:11:00Z"
+ },
+ "fm_qld_queensland_health_mnhhs_contract_disclosure": {
+  "file": "fm_qld_queensland_health_mnhhs_contract_disclosure.xlsx",
+  "bytes": 1020827,
+  "sha256": "e7bf3701189ac51e9906bd32bd30110b6834d76f757e54495d138dd596184e85",
+  "retrieved_utc": "2026-12-28T03:11:03Z"
+ },
+ "fm_qld_primary_industries_fisheries_queensland_reported_interactio": {
+  "file": "fm_qld_primary_industries_fisheries_queensland_reported_interactio.xlsx",
+  "bytes": 72583,
+  "sha256": "0d69a0466814b9c9727340608f5087cbeadf9341272ea99adc2068da1390eb06",
+  "retrieved_utc": "2026-12-28T03:11:03Z"
+ },
+ "fm_sanantonio_311_city_services_311_service_calls": {
+  "file": "fm_sanantonio_311_city_services_311_service_calls.xlsx",
+  "bytes": 17346,
+  "sha256": "4e9495444f09e60ef256501e0746f228ebb5e6e99fbf1b7961e316dcb2b0a1fa",
+  "retrieved_utc": "2026-12-28T03:11:06Z"
+ },
+ "fm_sanantonio_city_government_economic_development_department_incentiv": {
+  "file": "fm_sanantonio_city_government_economic_development_department_incentiv.xlsx",
+  "bytes": 32035,
+  "sha256": "bb471cdd964bf634c208718a1981a34153c0a2cd81e0377a8dcfb56107ee6d2d",
+  "retrieved_utc": "2026-12-28T03:11:08Z"
+ },
+ "fm_sanantonio_city_government_small_business_economic_development_advo": {
+  "file": "fm_sanantonio_city_government_small_business_economic_development_advo.xlsx",
+  "bytes": 41445,
+  "sha256": "b3bcd70120661d825e75a340bb539c60cb83ac04476b2d70d46cac99cbc17e4f",
+  "retrieved_utc": "2026-12-28T03:11:10Z"
+ },
+ "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c": {
+  "file": "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c.csv",
+  "bytes": 14456,
+  "sha256": "cf51b9ec52e0285db8a0123dbacdffe3451226636952cb1875f921b924c0b228",
+  "retrieved_utc": "2026-12-28T03:11:12Z"
+ },
+ "fm_www_archives_gov_executive_orders_from_1994_present": {
+  "file": "fm_www_archives_gov_executive_orders_from_1994_present.csv",
+  "bytes": 457573,
+  "sha256": "d2335e0b13dd7ab6143131f8374e5b2c7c76e4f795060da04ccc488340c40b8b",
+  "retrieved_utc": "2026-12-28T03:11:14Z"
+ },
+ "fm_www_archives_gov_presidential_proclamations_from_1994_present": {
+  "file": "fm_www_archives_gov_presidential_proclamations_from_1994_present.csv",
+  "bytes": 255410,
+  "sha256": "2046d078f24fd7cf0d523b3af7d08182cbb8c568e0cccb3a85ac132b489d713b",
+  "retrieved_utc": "2026-12-28T03:11:15Z"
+ },
+ "fm_www_fmc_gov_full_2024_containerized_freight_statistics_m": {
+  "file": "fm_www_fmc_gov_full_2024_containerized_freight_statistics_m.xlsx",
+  "bytes": 27406,
+  "sha256": "4c302fc40538e9ff3cbac7d79de84f40f318703c98ab43d697c206c2242053ed",
+  "retrieved_utc": "2026-12-28T03:11:19Z"
+ },
+ "fm_www_imls_gov_state_library_administrative_agencies_survey": {
+  "file": "fm_www_imls_gov_state_library_administrative_agencies_survey.csv",
+  "bytes": 124673,
+  "sha256": "b161f0aa878c034a55bb77c0e69f8399e864f0eab9096ecc85fc9252bb2ad0d4",
+  "retrieved_utc": "2026-12-28T03:11:21Z"
+ },
+ "fm_www_mspb_gov_merit_principles_survey_data": {
+  "file": "fm_www_mspb_gov_merit_principles_survey_data.xlsx",
+  "bytes": 35850,
+  "sha256": "d41f64ff428f1e3b7dc7895106f4416822964622ca669e42d54a3ad6653ca384",
+  "retrieved_utc": "2026-12-28T03:11:22Z"
+ },
+ "fm_www_occ_gov_enforcement_actions_search": {
+  "file": "fm_www_occ_gov_enforcement_actions_search.csv",
+  "bytes": 1080999,
+  "sha256": "295d6ee004e4e13af3bc9f442cf8ef7de9cd5d20645a63260cb54a468f0d9315",
+  "retrieved_utc": "2026-12-28T03:11:32Z"
+ },
+ "fm_www_occ_gov_community_reinvestment_act_cra_performance_e": {
+  "file": "fm_www_occ_gov_community_reinvestment_act_cra_performance_e.csv",
+  "bytes": 2130178,
+  "sha256": "c9c7d3fe2bf9f9075ed0336c2ff77664897d92cbaef61e1d5c1406ebd9ff305d",
+  "retrieved_utc": "2026-12-28T03:12:03Z"
+ }
+}

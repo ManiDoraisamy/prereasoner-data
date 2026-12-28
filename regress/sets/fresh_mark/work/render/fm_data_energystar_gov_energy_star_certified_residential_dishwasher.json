@@ -1,0 +1,13 @@
+{
+ "file": "fm_data_energystar_gov_energy_star_certified_residential_dishwasher.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 754,
+   "cols": 29,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 35971
+}

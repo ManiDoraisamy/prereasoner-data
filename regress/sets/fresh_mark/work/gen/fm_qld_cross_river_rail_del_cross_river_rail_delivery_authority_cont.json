@@ -1,0 +1,66 @@
+{
+ "id": "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont",
+ "file": "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont.xlsx",
+ "questions": [
+  {
+   "question": "number of contracts using limited procurement",
+   "sheet": "Contract Disclosure Template",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "16",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont.xlsx', sheet_name='Contract Disclosure Template', header=None)\nheader_row = 9\ndf_data = df.iloc[10:].copy()\ndf_data.columns = df.iloc[header_row]\nproc_col = [c for c in df_data.columns if 'Procurement method' in str(c)][0]\nresult = int((df_data[proc_col].astype(str).str.strip() == 'Limited').sum())",
+   "qid": "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont#1"
+  },
+  {
+   "question": "total value of contracts awarded to AtkinsR\u00e9alis Australasia Pty Ltd",
+   "sheet": "Contract Disclosure Template",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "23760813.1",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont.xlsx', sheet_name='Contract Disclosure Template', header=None)\nheader_row = 9\ndf_data = df.iloc[10:].copy()\ndf_data.columns = df.iloc[header_row]\nsupplier_col = [c for c in df_data.columns if 'Supplier name' in str(c)][0]\nval_col = [c for c in df_data.columns if 'Contract value' in str(c)][0]\nmask = df_data[supplier_col].astype(str).str.strip() == 'AtkinsR\u00e9alis Australasia Pty Ltd'\nresult = float(pd.to_numeric(df_data.loc[mask, val_col]).sum())",
+   "qid": "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont#2"
+  },
+  {
+   "question": "What is the average value of contracts awarded in 2025, rounded to the nearest whole dollar?",
+   "sheet": "Contract Disclosure Template",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "811613",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont.xlsx', sheet_name='Contract Disclosure Template', header=None)\nheader_row = 9\ndf_data = df.iloc[10:].copy()\ndf_data.columns = df.iloc[header_row]\ndate_col = [c for c in df_data.columns if 'Award contract date' in str(c)][0]\nval_col = [c for c in df_data.columns if 'Contract value' in str(c)][0]\ndates = pd.to_datetime(df_data[date_col], errors='coerce')\nmask = dates.dt.year == 2025\nresult = round(float(pd.to_numeric(df_data.loc[mask, val_col]).mean()))",
+   "qid": "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont#3"
+  },
+  {
+   "question": "What is the total value of all contracts awarded to RGB Assurance Pty Ltd?",
+   "sheet": "Contract Disclosure Template",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "22010526.23",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont.xlsx', sheet_name='Contract Disclosure Template', header=None)\nheader_row = 9\ndf_data = df.iloc[10:].copy()\ndf_data.columns = df.iloc[header_row]\nsupplier_col = [c for c in df_data.columns if 'Supplier name' in str(c)][0]\nval_col = [c for c in df_data.columns if 'Contract value' in str(c)][0]\nmask = df_data[supplier_col].astype(str).str.strip() == 'RGB Assurance Pty Ltd'\nresult = float(pd.to_numeric(df_data.loc[mask, val_col]).sum())",
+   "qid": "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont#4"
+  },
+  {
+   "question": "Which supplier was awarded the contract with the single highest value?",
+   "sheet": "Contract Disclosure Template",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "RGB Assurance Pty Ltd",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont.xlsx', sheet_name='Contract Disclosure Template', header=None)\nheader_row = 9\ndf_data = df.iloc[10:].copy()\ndf_data.columns = df.iloc[header_row]\nsupplier_col = [c for c in df_data.columns if 'Supplier name' in str(c)][0]\nval_col = [c for c in df_data.columns if 'Contract value' in str(c)][0]\nvals = pd.to_numeric(df_data[val_col], errors='coerce')\nidx_max = vals.idxmax()\nresult = str(df_data.loc[idx_max, supplier_col]).strip()",
+   "qid": "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont#5"
+  },
+  {
+   "question": "year with the most contract awards",
+   "sheet": "Contract Disclosure Template",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2024",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont.xlsx', sheet_name='Contract Disclosure Template', header=None)\nheader_row = 9\ndf_data = df.iloc[10:].copy()\ndf_data.columns = df.iloc[header_row]\ndate_col = [c for c in df_data.columns if 'Award contract date' in str(c)][0]\ndates = pd.to_datetime(df_data[date_col], errors='coerce')\nresult = str(dates.dt.year.value_counts().idxmax())",
+   "qid": "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont#6"
+  }
+ ]
+}

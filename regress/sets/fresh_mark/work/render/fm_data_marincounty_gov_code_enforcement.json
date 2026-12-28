@@ -1,0 +1,13 @@
+{
+ "file": "fm_data_marincounty_gov_code_enforcement.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 524,
+   "cols": 9,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 72913
+}

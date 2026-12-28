@@ -1,0 +1,35 @@
+{
+ "id": "fm_data_smcgov_org_caltrain_stops_09042014",
+ "answers": [
+  {
+   "id": "fm_data_smcgov_org_caltrain_stops_09042014#1",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_caltrain_stops_09042014.csv')\nresult = int(((df['platform_c'] == 'NB') & (df['zone_id'] == 2)).sum())"
+  },
+  {
+   "id": "fm_data_smcgov_org_caltrain_stops_09042014#2",
+   "answer": "92",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_caltrain_stops_09042014.csv')\nresult = int(df[df['platform_c'] == 'NB']['zone_id'].sum())"
+  },
+  {
+   "id": "fm_data_smcgov_org_caltrain_stops_09042014#3",
+   "answer": "37.26824125",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_caltrain_stops_09042014.csv')\nresult = float(df[df['zone_id'] == 5]['stop_lat'].mean())"
+  },
+  {
+   "id": "fm_data_smcgov_org_caltrain_stops_09042014#4",
+   "answer": "37.7061088",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_caltrain_stops_09042014.csv')\nresult = float(df[(df['platform_c'] == 'NB') & (df['zone_id'] == 1)]['stop_lat'].mean())"
+  },
+  {
+   "id": "fm_data_smcgov_org_caltrain_stops_09042014#5",
+   "answer": "southbound",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_caltrain_stops_09042014.csv')\nnb = (df['platform_c'] == 'NB').sum()\nsb = (df['platform_c'] == 'SB').sum()\nresult = 'southbound' if sb > nb else 'northbound'"
+  },
+  {
+   "id": "fm_data_smcgov_org_caltrain_stops_09042014#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_caltrain_stops_09042014.csv')\nresult = 'yes' if (df['zone_id'] == 7).any() else 'no'"
+  }
+ ]
+}

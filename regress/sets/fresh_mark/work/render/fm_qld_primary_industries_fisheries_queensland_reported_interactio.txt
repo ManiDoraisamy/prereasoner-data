@@ -1,0 +1,89 @@
+FILE fm_qld_primary_industries_fisheries_queensland_reported_interactio.xlsx (Excel workbook) with 1 sheet(s): ["tep-interaction-data"]
+
+### Sheet "tep-interaction-data": 1507 rows x 9 columns (Excel rows 1..1507, columns A..I)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Year | B=Quarter | C=Region | D=FishingMethod | E=SpeciesCommonName | F=Alive | G=Injured | H=Dead | I=TotalInteractions
+r2: A=2006 | B=Q1 | C=EC | D=Trawling | E=Gull - unspecified | F=0 | G=0 | H=1 | I=1
+r3: A=2006 | B=Q1 | C=EC | D=Trawling | E=Marine Turtle - Flatback | F=1 | G=0 | H=0 | I=1
+r4: A=2006 | B=Q1 | C=EC | D=Gillnetting | E=Marine Turtle - Green | F=38 | G=0 | H=0 | I=38
+r5: A=2006 | B=Q1 | C=EC | D=Trawling | E=Marine Turtle - Green | F=6 | G=0 | H=0 | I=6
+r6: A=2006 | B=Q1 | C=EC | D=Gillnetting | E=Marine Turtle - Loggerhead | F=1 | G=0 | H=0 | I=1
+r7: A=2006 | B=Q1 | C=EC | D=Gillnetting | E=Marine Turtle - unspecified | F=2 | G=0 | H=0 | I=2
+r8: A=2006 | B=Q1 | C=EC | D=Trawling | E=Marine Turtle - unspecified | F=4 | G=0 | H=0 | I=4
+r9: A=2006 | B=Q1 | C=EC | D=Trawling | E=Sawfish - Dwarf | F=1 | G=0 | H=0 | I=1
+r10: A=2006 | B=Q1 | C=EC | D=Beam trawling | E=Sea Snake | F=40 | G=0 | H=0 | I=40
+r11: A=2006 | B=Q1 | C=EC | D=Gillnetting | E=Sea Snake | F=2 | G=0 | H=0 | I=2
+r12: A=2006 | B=Q1 | C=EC | D=Trawling | E=Sea Snake | F=226 | G=11 | H=18 | I=255
+r13: A=2006 | B=Q2 | C=EC | D=Gillnetting | E=Marine Turtle - Green | F=80 | G=0 | H=0 | I=80
+r14: A=2006 | B=Q2 | C=GOC | D=Gillnetting | E=Marine Turtle - Hawksbill | F=1 | G=0 | H=0 | I=1
+r15: A=2006 | B=Q2 | C=EC | D=Gillnetting | E=Marine Turtle - unspecified | F=2 | G=0 | H=0 | I=2
+r16: A=2006 | B=Q2 | C=EC | D=Trawling | E=Marine Turtle - unspecified | F=1 | G=0 | H=0 | I=1
+r17: A=2006 | B=Q2 | C=EC | D=Trawling | E=Sawfish - Green | F=1 | G=0 | H=0 | I=1
+r18: A=2006 | B=Q2 | C=EC | D=Trawling | E=Sawfish - Narrow | F=3 | G=0 | H=1 | I=4
+r19: A=2006 | B=Q2 | C=EC | D=Gillnetting | E=Sea Snake | F=1 | G=0 | H=0 | I=1
+r20: A=2006 | B=Q2 | C=EC | D=Trawling | E=Sea Snake | F=542 | G=15 | H=50 | I=607
+r21: A=2006 | B=Q2 | C=EC | D=Line fishing | E=Whale - Minke | F=4 | G=0 | H=0 | I=4
+r22: A=2006 | B=Q3 | C=EC | D=Gillnetting | E=Dugong | F=0 | G=0 | H=1 | I=1
+r23: A=2006 | B=Q3 | C=EC | D=Trawling | E=Marine Turtle - Flatback | F=1 | G=0 | H=0 | I=1
+r24: A=2006 | B=Q3 | C=EC | D=Gillnetting | E=Marine Turtle - Green | F=28 | G=0 | H=0 | I=28
+r25: A=2006 | B=Q3 | C=GOC | D=Gillnetting | E=Marine Turtle - Hawksbill | F=1 | G=0 | H=0 | I=1
+r26: A=2006 | B=Q3 | C=EC | D=Gillnetting | E=Marine Turtle - Loggerhead | F=4 | G=0 | H=1 | I=5
+r27: A=2006 | B=Q3 | C=EC | D=Gillnetting | E=Marine Turtle - unspecified | F=14 | G=0 | H=0 | I=14
+r28: A=2006 | B=Q3 | C=EC | D=Trawling | E=Sea Snake | F=251 | G=0 | H=24 | I=275
+r29: A=2006 | B=Q3 | C=EC | D=Gillnetting | E=Whale - Humpback | F=1 | G=0 | H=0 | I=1
+r30: A=2006 | B=Q4 | C=EC | D=Gillnetting | E=Cormorant - Unspecified | F=1 | G=0 | H=0 | I=1
+r31: A=2006 | B=Q4 | C=EC | D=Eel Trap | E=Freshwater Turtle - unspecified | F=949 | G=0 | H=40 | I=989
+r32: A=2006 | B=Q4 | C=EC | D=Trawling | E=Gannets And Boobies | F=1 | G=0 | H=0 | I=1
+r33: A=2006 | B=Q4 | C=EC | D=Gillnetting | E=Marine Turtle - Green | F=21 | G=0 | H=0 | I=21
+r34: A=2006 | B=Q4 | C=EC | D=Trawling | E=Marine Turtle - Green | F=1 | G=0 | H=0 | I=1
+r35: A=2006 | B=Q4 | C=EC | D=Gillnetting | E=Marine Turtle - Loggerhead | F=17 | G=0 | H=0 | I=17
+... sampled rows:
+r323: A=2013 | B=Q2 | C=EC | D=Eel Trap | E=Freshwater Turtle - Saw-shelled | F=9 | G=0 | H=0 | I=9
+r392: A=2015 | B=Q1 | C=GOC | D=Gillnetting | E=Sea Snake | F=2 | G=0 | H=0 | I=2
+r393: A=2015 | B=Q1 | C=EC | D=Trawling | E=Sea Snake | F=51 | G=4 | H=3 | I=58
+r404: A=2015 | B=Q3 | C=EC | D=Eel Trap | E=Freshwater Turtle - Kreffts River | F=2493 | G=0 | H=19 | I=2512
+r457: A=2016 | B=Q2 | C=EC | D=Gillnetting | E=Sawfish - Narrow | F=1 | G=0 | H=0 | I=1
+r492: A=2016 | B=Q4 | C=EC | D=Trawling | E=Marine Turtle - Flatback | F=1 | G=0 | H=0 | I=1
+r504: A=2016 | B=Q4 | C=EC | D=Ring Netting | E=Sea Snake | F=2 | G=0 | H=0 | I=2
+r648: A=2018 | B=Q3 | C=EC | D=Trawling | E=Sea Snake | F=374 | G=41 | H=31 | I=446
+r689: A=2019 | B=Q2 | C=EC | D=Gillnetting | E=Sawfish - Narrow | F=23 | G=0 | H=4 | I=27
+r706: A=2019 | B=Q3 | C=EC | D=Ring Netting | E=Marine Turtle - Loggerhead | F=4 | G=0 | H=0 | I=4
+r707: A=2019 | B=Q3 | C=EC | D=Gillnetting | E=Ray - Pygmy Devilray | F=3 | G=0 | H=3 | I=6
+r756: A=2020 | B=Q2 | C=EC | D=Trawling | E=Sea Snake | F=90 | G=4 | H=4 | I=98
+r800: A=2021 | B=Q1 | C=EC | D=Fish trawling | E=Sea Snake | F=3 | G=0 | H=0 | I=3
+r856: A=2021 | B=Q4 | C=EC | D=Ring Netting | E=Marine Turtle - Loggerhead | F=2 | G=0 | H=0 | I=2
+r860: A=2021 | B=Q4 | C=EC | D=Gillnetting | E=Ray - Bentfin Devilray | F=3 | G=0 | H=0 | I=3
+r953: A=2023 | B=Q1 | C=EC | D=Ring Netting | E=Cormorant - Unspecified | F=18 | G=0 | H=0 | I=18
+r1001: A=2023 | B=Q2 | C=GOC | D=Fish trawling | E=Sea Snake | F=1 | G=0 | H=0 | I=1
+r1053: A=2023 | B=Q4 | C=GOC | D=Gillnetting | E=Sawfish - Narrow | F=0 | G=1 | H=0 | I=1
+r1124: A=2024 | B=Q2 | C=GOC | D=Gillnetting | E=Sawfish - Narrow | F=54 | G=5 | H=7 | I=66
+r1128: A=2024 | B=Q2 | C=EC | D=Danish Seine | E=Sea Snake | F=2 | G=0 | H=0 | I=2
+r1145: A=2024 | B=Q3 | C=GOC | D=Gillnetting | E=Dolphin - Bottlenose | F=2 | G=0 | H=6 | I=8
+r1152: A=2024 | B=Q3 | C=EC | D=Trawling | E=Marine Turtle - Green | F=2 | G=0 | H=0 | I=2
+r1182: A=2024 | B=Q3 | C=EC | D=Trawling | E=Sea Snake | F=964 | G=4 | H=108 | I=1076
+r1192: A=2024 | B=Q4 | C=EC | D=Danish Seine | E=Dolphin - unspecified | F=0 | G=0 | H=2 | I=2
+r1195: A=2024 | B=Q4 | C=EC | D=Gillnetting | E=Marine Turtle - Green | F=8 | G=0 | H=0 | I=8
+r1251: A=2025 | B=Q1 | C=EC | D=Trawling | E=Sawfish - Narrow | F=1 | G=0 | H=1 | I=2
+r1356: A=2025 | B=Q3 | C=EC | D=Gillnetting | E=Shark - Scalloped Hammerhead | F=137 | G=1 | H=14 | I=152
+r1390: A=2026 | B=Q1 | C=EC | D=Tunnel Netting | E=Australian Pelican | F=16 | G=0 | H=0 | I=16
+r1438: A=2026 | B=Q2 | C=EC | D=Haul Netting | E=Marine Turtle - Hawksbill | F=2 | G=0 | H=0 | I=2
+r1469: A=2026 | B=Q3 | C=EC | D=Potting (Crab) | E=Dolphin - Australian Snubfin | F=1 | G=0 | H=0 | I=1
+... last rows:
+r1500: A=2026 | B=Q3 | C=EC | D=Danish Seine | E=Sea Snake | F=3 | G=0 | H=0 | I=3
+r1501: A=2026 | B=Q3 | C=GOC | D=Fish trawling | E=Sea Snake | F=16 | G=2 | H=4 | I=22
+r1502: A=2026 | B=Q3 | C=EC | D=Trawling | E=Sea Snake | F=2336 | G=172 | H=260 | I=2768
+r1503: A=2026 | B=Q3 | C=EC | D=Danish Seine | E=Shark - Scalloped Hammerhead | F=0 | G=0 | H=2 | I=2
+r1504: A=2026 | B=Q3 | C=GOC | D=Fish trawling | E=Shark - Scalloped Hammerhead | F=0 | G=0 | H=1 | I=1
+r1505: A=2026 | B=Q3 | C=EC | D=Gillnetting | E=Shark - Scalloped Hammerhead | F=201 | G=1 | H=11 | I=213
+r1506: A=2026 | B=Q3 | C=EC | D=Trawling | E=Shark - Scalloped Hammerhead | F=5 | G=1 | H=1 | I=7
+r1507: A=2026 | B=Q3 | C=EC | D=Dilly fishing | E=Whale - Humpback | F=2 | G=0 | H=0 | I=2
+... column profiles (data rows below Excel row 1):
+  A [Year]: {"non_empty": 1506, "numeric": 1506, "min": "2006", "max": "2026", "sum": "3040024", "distinct": 21, "value_counts": {"2025": 168, "2024": 163, "2026": 118, "2023": 106, "2017": 88, "2022": 86, "2016": 82, "2021": 82, "2018": 71, "2019": 62, "2020": 58, "2007": 51, "2010": 50, "2012": 47, "2011": 46, "2013": 41, "2006": 40, "2008": 39, "2009": 39, "2015": 39, "2014": 30}}
+  B [Quarter]: {"non_empty": 1506, "distinct": 4, "value_counts": {"Q3": 433, "Q2": 419, "Q1": 356, "Q4": 298}}
+  C [Region]: {"non_empty": 1506, "distinct": 3, "value_counts": {"EC": 1169, "GOC": 335, "No Region": 2}}
+  D [FishingMethod]: {"non_empty": 1506, "distinct": 18, "value_counts": {"Gillnetting": 647, "Trawling": 272, "Ring Netting": 114, "Eel Trap": 111, "Tunnel Netting": 97, "Potting (Crab)": 69, "Beam trawling": 49, "Fish trawling": 40, "Danish Seine": 32, "Haul Netting": 17, "Handline": 12, "Ocean Beach Netting": 12, "Line fishing": 11, "Stripe Netting/Set Pocket Net": 10, "Dilly fishing": 9, "Trolling": 2, "Dropline (Demersal longline)": 1, "Fish trapping": 1}}
+  E [SpeciesCommonName]: {"non_empty": 1506, "distinct": 68, "top_values": {"Sea Snake": 218, "Marine Turtle - Green": 210, "Sawfish - Narrow": 130, "Crocodile - Saltwater": 93, "Marine Turtle - Loggerhead": 88, "Sawfish - Green": 72}}
+  F [Alive]: {"non_empty": 1506, "numeric": 1506, "min": "0", "max": "8127", "sum": "104335", "distinct": 227, "top_values": {"1": 391, "2": 152, "0": 147, "3": 110, "4": 68, "5": 68}}
+  G [Injured]: {"non_empty": 1506, "numeric": 1506, "min": "0", "max": "172", "sum": "2024", "distinct": 41, "top_values": {"0": 1313, "1": 74, "2": 25, "4": 13, "3": 8, "10": 5}}
+  H [Dead]: {"non_empty": 1506, "numeric": 1506, "min": "0", "max": "273", "sum": "5687", "distinct": 62, "top_values": {"0": 1085, "1": 160, "2": 64, "3": 24, "4": 15, "11": 12}}
+  I [TotalInteractions]: {"non_empty": 1506, "numeric": 1506, "min": "1", "max": "8213", "sum": "112046", "distinct": 233, "top_values": {"1": 465, "2": 175, "3": 123, "5": 68, "4": 65, "6": 37}}

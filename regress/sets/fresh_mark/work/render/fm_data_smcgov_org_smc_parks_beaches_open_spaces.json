@@ -1,0 +1,13 @@
+{
+ "file": "fm_data_smcgov_org_smc_parks_beaches_open_spaces.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 279,
+   "cols": 13,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 68452
+}

@@ -1,0 +1,35 @@
+{
+ "id": "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont",
+ "answers": [
+  {
+   "id": "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont#1",
+   "answer": "16",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont.xlsx', sheet_name='Contract Disclosure Template', header=None)\nheader_row_idx = df[df.apply(lambda r: r.astype(str).str.contains('Procurement method', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row_idx]\ndata = df.iloc[header_row_idx + 1:].copy()\n\ncol_proc = [c for c in data.columns if 'procurement method' in str(c).lower()][0]\nresult = int((data[col_proc].astype(str).str.strip().str.lower() == 'limited').sum())"
+  },
+  {
+   "id": "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont#2",
+   "answer": "23760813.1",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont.xlsx', sheet_name='Contract Disclosure Template', header=None)\nheader_row_idx = df[df.apply(lambda r: r.astype(str).str.contains('Supplier name', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row_idx]\ndata = df.iloc[header_row_idx + 1:].copy()\n\ncol_supplier = [c for c in data.columns if 'supplier name' in str(c).lower()][0]\ncol_value = [c for c in data.columns if 'contract value' in str(c).lower()][0]\n\nmatched = data[data[col_supplier].astype(str).str.strip() == 'AtkinsR\u00e9alis Australasia Pty Ltd']\nresult = float(pd.to_numeric(matched[col_value], errors='coerce').sum())"
+  },
+  {
+   "id": "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont#3",
+   "answer": "811613",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont.xlsx', sheet_name='Contract Disclosure Template', header=None)\nheader_row_idx = df[df.apply(lambda r: r.astype(str).str.contains('Award contract date', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row_idx]\ndata = df.iloc[header_row_idx + 1:].copy()\n\ncol_date = [c for c in data.columns if 'award contract date' in str(c).lower()][0]\ncol_value = [c for c in data.columns if 'contract value' in str(c).lower()][0]\n\ndata['year'] = pd.to_datetime(data[col_date], errors='coerce').dt.year\ncontracts_2025 = data[data['year'] == 2025]\nresult = int(round(pd.to_numeric(contracts_2025[col_value], errors='coerce').mean()))"
+  },
+  {
+   "id": "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont#4",
+   "answer": "22010526.23",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont.xlsx', sheet_name='Contract Disclosure Template', header=None)\nheader_row_idx = df[df.apply(lambda r: r.astype(str).str.contains('Supplier name', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row_idx]\ndata = df.iloc[header_row_idx + 1:].copy()\n\ncol_supplier = [c for c in data.columns if 'supplier name' in str(c).lower()][0]\ncol_value = [c for c in data.columns if 'contract value' in str(c).lower()][0]\n\nmatched = data[data[col_supplier].astype(str).str.strip() == 'RGB Assurance Pty Ltd']\nresult = float(pd.to_numeric(matched[col_value], errors='coerce').sum())"
+  },
+  {
+   "id": "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont#5",
+   "answer": "RGB Assurance Pty Ltd",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont.xlsx', sheet_name='Contract Disclosure Template', header=None)\nheader_row_idx = df[df.apply(lambda r: r.astype(str).str.contains('Supplier name', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row_idx]\ndata = df.iloc[header_row_idx + 1:].copy()\n\ncol_supplier = [c for c in data.columns if 'supplier name' in str(c).lower()][0]\ncol_value = [c for c in data.columns if 'contract value' in str(c).lower()][0]\n\ndata['val_num'] = pd.to_numeric(data[col_value], errors='coerce')\ntop_row = data.loc[data['val_num'].idxmax()]\nresult = str(top_row[col_supplier]).strip()"
+  },
+  {
+   "id": "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont#6",
+   "answer": "2024",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont.xlsx', sheet_name='Contract Disclosure Template', header=None)\nheader_row_idx = df[df.apply(lambda r: r.astype(str).str.contains('Award contract date', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row_idx]\ndata = df.iloc[header_row_idx + 1:].copy()\n\ncol_date = [c for c in data.columns if 'award contract date' in str(c).lower()][0]\ndata['year'] = pd.to_datetime(data[col_date], errors='coerce').dt.year\nresult = str(int(data['year'].value_counts().idxmax()))"
+  }
+ ]
+}

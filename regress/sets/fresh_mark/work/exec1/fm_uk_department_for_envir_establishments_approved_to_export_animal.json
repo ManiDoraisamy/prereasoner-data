@@ -1,0 +1,90 @@
+{
+ "id": "fm_uk_department_for_envir_establishments_approved_to_export_animal",
+ "file": "fm_uk_department_for_envir_establishments_approved_to_export_animal.xlsx",
+ "questions": [
+  {
+   "question": "how many entries are missing a traces nt establishment list?",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_department_for_envir_establishments_approved_to_export_animal.xlsx', sheet_name='Sheet1')\nresult = int((df['Link'] == 'No EL found').sum())",
+   "qid": "fm_uk_department_for_envir_establishments_approved_to_export_animal#1",
+   "pass1": false,
+   "result": 0,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "What is the total number of section listings that fall under non-food chapters?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "458",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_department_for_envir_establishments_approved_to_export_animal.xlsx', sheet_name='Sheet1')\nresult = int(df['Chapter'].str.strip().str.lower().ne('food').sum())",
+   "qid": "fm_uk_department_for_envir_establishments_approved_to_export_animal#2",
+   "pass1": true,
+   "result": 458,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "mean number of approved export sections per country rounded to 2 decimal places",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "27.84",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_department_for_envir_establishments_approved_to_export_animal.xlsx', sheet_name='Sheet1')\nresult = round(float(df['Country'].value_counts().mean()), 2)",
+   "qid": "fm_uk_department_for_envir_establishments_approved_to_export_animal#3",
+   "pass1": true,
+   "result": 27.84,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many total entries in the register belong to either food or germinal products?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "525",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_department_for_envir_establishments_approved_to_export_animal.xlsx', sheet_name='Sheet1')\nnorm_chapter = df['Chapter'].str.strip().str.lower()\nresult = int(norm_chapter.isin(['food', 'germinal products']).sum())",
+   "qid": "fm_uk_department_for_envir_establishments_approved_to_export_animal#4",
+   "pass1": true,
+   "result": 525,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "country with the most approved export sections",
+   "sheet": "Sheet1",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Bulgaria (BG)",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_department_for_envir_establishments_approved_to_export_animal.xlsx', sheet_name='Sheet1')\nresult = str(df['Country'].value_counts().idxmax())",
+   "qid": "fm_uk_department_for_envir_establishments_approved_to_export_animal#5",
+   "pass1": true,
+   "result": "Bulgaria (BG)",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Are there any establishments in the register where no establishment list link was found?",
+   "sheet": "Sheet1",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_department_for_envir_establishments_approved_to_export_animal.xlsx', sheet_name='Sheet1')\nresult = 'yes' if (df['Link'] == 'No EL found').any() else 'no'",
+   "qid": "fm_uk_department_for_envir_establishments_approved_to_export_animal#6",
+   "pass1": false,
+   "result": "no",
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  }
+ ]
+}

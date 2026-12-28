@@ -1,0 +1,87 @@
+FILE fm_www_occ_gov_community_reinvestment_act_cra_performance_e.csv (CSV). pandas.read_csv gives 24499 data rows x 8 columns.
+Columns and pandas dtypes: Chater/Docket (int64); Bank (str); City (str); State (str); Evaluation Date (str); Public Date (str); Rating (str); Examination (str)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Chater/Docket | B=Bank | C=City | D=State | E=Evaluation Date | F=Public Date | G=Rating | H=Examination
+r2: A=25272 | B=Carthage Savings and Loan, National Association | C=Carthage | D=NY | E=5/4/2026 | F=9/1/2026 | G=Satisfactory | H=Small Bank
+r3: A=9771 | B=The First National Bank of Fairfax | C=Fairfax | D=MN | E=4/27/2026 | F=9/1/2026 | G=Outstanding | H=Small Bank
+r4: A=15980 | B=Dallas Capital Bank, National Association | C=Dallas | D=TX | E=4/27/2026 | F=9/1/2026 | G=Satisfactory | H=Intermediate Small Bank
+r5: A=7087 | B=First National Bank of River Falls | C=River Falls | D=WI | E=4/13/2026 | F=9/1/2026 | G=Satisfactory | H=Small Bank
+r6: A=3962 | B=The First National Bank of Litchfield | C=Litchfield | D=IL | E=4/13/2026 | F=9/1/2026 | G=Outstanding | H=Small Bank
+r7: A=16320 | B=American Bank, National Association | C=Dallas | D=TX | E=4/6/2026 | F=9/1/2026 | G=Satisfactory | H=Small Bank
+r8: A=17001 | B=First National Bank of Burleson | C=Burleson | D=TX | E=4/6/2026 | F=9/1/2026 | G=Satisfactory | H=Small Bank
+r9: A=705957 | B=First FS & LA | C=Pascagoula | D=MS | E=4/6/2026 | F=9/1/2026 | G=Satisfactory | H=Small Bank
+r10: A=17456 | B=Citizens National Bank | C=Crockett | D=TX | E=3/23/2026 | F=9/1/2026 | G=Satisfactory | H=Small Bank
+r11: A=23981 | B=United National Bank | C=Cairo | D=GA | E=3/16/2026 | F=9/1/2026 | G=Outstanding | H=Small Bank
+r12: A=703193 | B=Eureka Homestead | C=Metairie | D=LA | E=3/16/2026 | F=9/1/2026 | G=Satisfactory | H=Small Bank
+r13: A=7045 | B=First Texas National Bank | C=Floydada | D=TX | E=3/10/2026 | F=9/1/2026 | G=Satisfactory | H=Small Bank
+r14: A=5203 | B=The Waggoner National Bank of Vernon | C=Vernon | D=TX | E=3/10/2026 | F=9/1/2026 | G=Satisfactory | H=Small Bank
+r15: A=715685 | B=John Deere Financial, f.s.b. | C=Madison | D=WI | E=3/9/2026 | F=7/30/2026 | G=Satisfactory | H=Limited Purpose Bank
+r16: A=23692 | B=First National Bank of Hereford | C=Hereford | D=TX | E=3/9/2026 | F=9/1/2026 | G=Satisfactory | H=Small Bank
+r17: A=702253 | B=Golden Belt Bank, FSA | C=Hays | D=KS | E=3/2/2026 | F=9/1/2026 | G=Outstanding | H=Small Bank
+r18: A=5276 | B=The City National Bank of Colorado City | C=Colorado City | D=TX | E=3/2/2026 | F=9/1/2026 | G=Satisfactory | H=Small Bank
+r19: A=24397 | B=Trinity Bank, National Association | C=Fort Worth | D=TX | E=3/2/2026 | F=7/30/2026 | G=Satisfactory | H=Intermediate Small Bank
+r20: A=704475 | B=Midland FS & LA | C=Bridgeview | D=IL | E=3/2/2026 | F=7/30/2026 | G=Needs to Improve | H=Small Bank
+r21: A=23457 | B=VersaBank USA National Association | C=Holdingford | D=MN | E=3/2/2026 | F=7/1/2026 | G=Outstanding | H=Small Bank
+r22: A=23852 | B=Desjardins Bank, National Association | C=Hallandale Beach | D=FL | E=2/26/2026 | F=7/30/2026 | G=Satisfactory | H=Small Bank
+r23: A=14488 | B=Merchants Bank, National Association | C=Winona | D=MN | E=2/23/2026 | F=7/30/2026 | G=Satisfactory | H=Large Bank
+r24: A=25279 | B=The Bancorp Bank, National Association | C=Sioux Falls | D=SD | E=2/23/2026 | F=7/1/2026 | G=Outstanding | H=Strategic Plan
+r25: A=25333 | B=Macatawa Bank, National Association | C=Holland | D=MI | E=2/23/2026 | F=9/1/2026 | G=Outstanding | H=Large Bank
+r26: A=21008 | B=Unity National Bank of Houston | C=Houston | D=TX | E=2/23/2026 | F=9/1/2026 | G=Satisfactory | H=Small Bank
+r27: A=8575 | B=Lone Oak Bank, National Association | C=Eldorado | D=TX | E=2/23/2026 | F=6/1/2026 | G=Outstanding | H=Small Bank
+r28: A=10051 | B=The Peoples National Bank of Checotah | C=Checotah | D=OK | E=2/17/2026 | F=7/1/2026 | G=Outstanding | H=Small Bank
+r29: A=23329 | B=Edison National Bank | C=Fort Myers | D=FL | E=2/17/2026 | F=9/1/2026 | G=Satisfactory | H=Intermediate Small Bank
+r30: A=704194 | B=Eaton Community Bank | C=Charlotte | D=MI | E=2/17/2026 | F=9/1/2026 | G=Satisfactory | H=Intermediate Small Bank
+r31: A=13443 | B=VeraBank, National Association | C=Henderson | D=TX | E=2/17/2026 | F=9/1/2026 | G=Outstanding | H=Large Bank
+r32: A=6906 | B=My Kind of Bank, National Association | C=Ottertail | D=MN | E=2/9/2026 | F=7/30/2026 | G=Outstanding | H=Small Bank
+r33: A=13692 | B=The Citizens National Bank of Park Rapids | C=Park Rapids | D=MN | E=2/9/2026 | F=7/30/2026 | G=Outstanding | H=Small Bank
+r34: A=6417 | B=Minnesota National Bank | C=Sauk Centre | D=MN | E=2/9/2026 | F=7/1/2026 | G=Outstanding | H=Small Bank
+r35: A=3533 | B=The First National Bank of Ballinger | C=Ballinger | D=TX | E=2/9/2026 | F=7/1/2026 | G=Outstanding | H=Small Bank
+... sampled rows:
+r4639: A=24737 | B=Solera National Bank | C=Lakewood | D=CO | E=9/27/2010 | G=Satisfactory | H=Small Bank
+r5740: A=7266 | B=The Citizens National Bank of Meridian | C=Meridian | D=MS | E=6/30/2008 | G=Satisfactory | H=Intermediate Small Bank
+r5757: A=4434 | B=Family Federal Savings, F.A. | C=Fitchburg | D=MA | E=6/18/2008 | G=Satisfactory | H=Small Bank
+r5934: A=1638 | B=GreenChoice Bank, fsb | C=Chicago | D=IL | E=3/4/2008 | G=Satisfactory | H=Small Bank
+r7337: A=10253 | B=Marshall National Bank and Trust Company | C=Marshall | D=VA | E=4/22/2005 | G=Satisfactory | H=Large Bank
+r7529: A=18008 | B=Stone County National Bank | C=Crane | D=MO | E=11/10/2004 | G=Satisfactory | H=Small Bank
+r9839: A=1275 | B=Quaker City Bank | C=Whittier | D=CA | E=6/4/2001 | G=Outstanding | H=Large Bank
+r10493: A=13417 | B=The Continental N. B of Harlowton | C=Harlowton | D=MT | E=10/19/1999 | G=Satisfactory | H=Small Bank
+r10757: A=15109 | B=American National Bankj | C=Parma | D=OH | E=8/2/1999 | G=Satisfactory | H=Small Bank
+r10780: A=14912 | B=Ebank | C=Atlanta | D=GA | E=7/26/1999 | G=Satisfactory | H=Small Bank
+r11567: A=13139 | B=The Commercial National Bank of Ainsworth | C=Ainsworth | D=NE | E=11/30/1998 | G=Satisfactory | H=Small Bank
+r12262: A=21686 | B=Marathon National Bank of New York | C=Astoria | D=NY | E=4/27/1998 | G=Satisfactory | H=Small Bank
+r13166: A=5275 | B=Tecumseh Federal Bank | C=Tecumseh | D=NE | E=9/15/1997 | G=Satisfactory | H=Small Bank
+r13227: A=6565 | B=The Strongsville Savings Bank | C=Strongsville | D=OH | E=8/26/1997 | G=Satisfactory | H=Large Bank
+r14709: A=17198 | B=Wood County National Bank | C=Quitman | D=TX | E=7/31/1996 | G=Satisfactory
+r15477: A=6681 | B=Shore Bank | C=Onley | D=VA | E=2/21/1996 | G=Outstanding | H=Small Bank
+r17455: A=16567 | B=First National Bank of Haralson County | C=Buchanan | D=GA | E=12/31/1994 | G=Satisfactory
+r17509: A=22675 | B=Household Bank (SB), N.A. | C=Las Vegas | D=NV | E=12/21/1994 | G=Outstanding
+r17906: A=15124 | B=First National Bank of Boliver County | C=Cleveland | D=MS | E=9/29/1994 | G=Satisfactory
+r18375: A=22229 | B=Santander National Bank | C=Bayamon | D=PR | E=6/7/1994 | G=Satisfactory
+r18592: A=16941 | B=National Bank of Arkansas | C=N. Little Rock | D=AR | E=4/25/1994 | G=Satisfactory
+r19480: A=4267 | B=Home Federal Savings Bank | C=Hagerstown | D=MD | E=10/25/1993 | G=Satisfactory | H=Assessment Factor
+r21159: A=6167 | B=Fidelity S & LA of Bucks Co | C=Bristol | D=PA | E=1/4/1993 | G=Outstanding | H=Assessment Factor
+r21703: A=3767 | B=United Community Bank | C=Lawrenceburg | D=IN | E=9/8/1992 | G=Satisfactory | H=Assessment Factor
+r22973: A=17306 | B=Liberty National Bank | C=Huntington Beach | D=CA | E=10/18/1991 | G=Satisfactory
+r23556: A=4912 | B=Bank One, Stevens Point, N.A. | C=Stevens Point | D=WI | E=5/6/1991 | G=Outstanding
+r23766: A=3232 | B=Union Planters Bank of Alabama | C=Sheffield | D=AL | E=3/4/1991 | G=Satisfactory | H=Assessment Factor
+r23870: A=4532 | B=California Savings Bank | C=San Francisco | D=CA | E=2/4/1991 | G=Satisfactory | H=Assessment Factor
+r23914: A=4369 | B=Union S & LA | C=Connersville | D=IN | E=1/22/1991 | G=Satisfactory | H=Assessment Factor
+r23954: A=5551 | B=BankAtlantic | C=Fort Lauderdale | D=FL | E=1/7/1991 | G=Needs To Improve | H=Assessment Factor
+... last rows:
+r24493: A=3817 | B=First FS & LA | C=Morgantown | D=WV | E=7/2/1990 | G=Needs To Improve | H=Assessment Factor
+r24494: A=4395 | B=First Federal Savings Bank | C=Monessen | D=PA | E=7/2/1990 | G=Satisfactory | H=Assessment Factor
+r24495: A=64 | B=New Age FS & LA of St Louis | C=St Louis | D=MO | E=7/2/1990 | G=Satisfactory | H=Assessment Factor
+r24496: A=6128 | B=Lake Federal Bank, FSB | C=Hammond | D=IN | E=7/2/1990 | G=Needs To Improve | H=Assessment Factor
+r24497: A=2195 | B=Gsl Savings Bank | C=Guttenberg | D=NJ | E=7/2/1990 | G=Needs To Improve | H=Assessment Factor
+r24498: A=1728 | B=Harrington Bank, FSB | C=Richmond | D=IN | E=7/2/1990 | G=Satisfactory | H=Assessment Factor
+r24499: A=17108 | B=First Colorado Bank of Pueblo, N.A. | C=Pueblo | D=CO | E=7/1/1990 | G=Satisfactory
+r24500: A=2841 | B=Hawkeye Bank and Trust, N.A. | C=Centerville | D=IA | E=6/30/1990 | G=Satisfactory
+... column profiles (data rows below Excel row 1):
+  A [Chater/Docket]: {"non_empty": 24499, "numeric": 24499, "min": "1", "max": "718164", "sum": "1081768725", "distinct": 6550, "top_values": {"2311": 19, "2449": 18, "4410": 18, "1997": 17, "1195": 16, "249": 16}}
+  B [Bank]: {"non_empty": 24499, "distinct": 8178, "top_values": {"First National Bank": 327, "Citizens National Bank": 110, "First Federal Savings Bank": 93, "Community National Bank": 86, "First FS & LA": 83, "First Federal Bank": 73}}
+  C [City]: {"non_empty": 24499, "distinct": 2975, "top_values": {"Chicago": 273, "Baltimore": 232, "Houston": 192, "New York": 170, "Cincinnati": 154, "Miami": 151}}
+  D [State]: {"non_empty": 24499, "distinct": 62, "top_values": {"TX": 2761, "IL": 1914, "OH": 1492, "CA": 1078, "PA": 1040, "FL": 1012}}
+  E [Evaluation Date]: {"non_empty": 24499, "distinct": 5108, "top_values": {"1/4/1999": 44, "9/30/1993": 41, "11/30/1998": 40, "12/31/1994": 40, "9/30/1991": 39, "6/30/1995": 38}}
+  F [Public Date]: {"non_empty": 1589, "distinct": 670, "top_values": {"3/22/2023": 36, "1/5/2026": 33, "12/1/2025": 32, "2/2/2026": 29, "3/3/2025": 26, "11/30/2023": 24}}
+  G [Rating]: {"non_empty": 24404, "distinct": 5, "value_counts": {"Satisfactory": 19064, "Outstanding": 4336, "Needs To Improve": 768, "Needs to Improve": 163, "Substantial Noncompliance": 73}}
+  H [Examination]: {"non_empty": 18267, "distinct": 9, "value_counts": {"Small Bank": 8473, "Assessment Factor": 4793, "Large Bank": 2762, "Intermediate Small Bank": 1944, "Limited Purpose Bank": 141, "Wholesale Bank": 94, "Strategic Plan": 58, "WHOLESALE OR LIMITED PURPOSE BANK": 1, "Wholesale": 1}}

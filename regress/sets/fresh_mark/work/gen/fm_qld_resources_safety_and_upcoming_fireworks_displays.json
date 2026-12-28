@@ -1,0 +1,66 @@
+{
+ "id": "fm_qld_resources_safety_and_upcoming_fireworks_displays",
+ "file": "fm_qld_resources_safety_and_upcoming_fireworks_displays.xlsx",
+ "questions": [
+  {
+   "question": "private fireworks displays count",
+   "sheet": "Upcoming fireworks displays 241",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_upcoming_fireworks_displays.xlsx', sheet_name='Upcoming fireworks displays 241')\nresult = int((df['Event Type'] == 'Private').sum())",
+   "qid": "fm_qld_resources_safety_and_upcoming_fireworks_displays#1"
+  },
+  {
+   "question": "How many total fireworks displays are scheduled across all weekend dates (Saturdays and Sundays) in the upcoming schedule?",
+   "sheet": "Upcoming fireworks displays 241",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_upcoming_fireworks_displays.xlsx', sheet_name='Upcoming fireworks displays 241')\nweekend = df[df['Display Date'].str.startswith(('Saturday', 'Sunday'))]\nresult = int(len(weekend))",
+   "qid": "fm_qld_resources_safety_and_upcoming_fireworks_displays#2"
+  },
+  {
+   "question": "average fireworks displays per day across december 2026 dates",
+   "sheet": "Upcoming fireworks displays 241",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "16.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_upcoming_fireworks_displays.xlsx', sheet_name='Upcoming fireworks displays 241')\ndec = df[df['Display Date'].str.contains('December 2026')]\nresult = float(dec.groupby('Display Date').size().mean())",
+   "qid": "fm_qld_resources_safety_and_upcoming_fireworks_displays#3"
+  },
+  {
+   "question": "Across the scheduled dates in January 2027, what is the mean number of fireworks displays per day?",
+   "sheet": "Upcoming fireworks displays 241",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "18",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_upcoming_fireworks_displays.xlsx', sheet_name='Upcoming fireworks displays 241')\njan = df[df['Display Date'].str.contains('January 2027')]\nres = float(jan.groupby('Display Date').size().mean())\nresult = int(res) if res.is_integer() else res",
+   "qid": "fm_qld_resources_safety_and_upcoming_fireworks_displays#4"
+  },
+  {
+   "question": "Which specific date has the largest number of scheduled fireworks displays?",
+   "sheet": "Upcoming fireworks displays 241",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2026-12-31",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_upcoming_fireworks_displays.xlsx', sheet_name='Upcoming fireworks displays 241')\ntop_date = df['Display Date'].value_counts().idxmax()\nresult = pd.to_datetime(top_date).strftime('%Y-%m-%d')",
+   "qid": "fm_qld_resources_safety_and_upcoming_fireworks_displays#5"
+  },
+  {
+   "question": "any public fireworks displays on christmas day 2026?",
+   "sheet": "Upcoming fireworks displays 241",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_resources_safety_and_upcoming_fireworks_displays.xlsx', sheet_name='Upcoming fireworks displays 241')\nxmas_public = df[df['Display Date'].str.contains('25 December 2026') & (df['Event Type'] == 'Public')]\nresult = 'yes' if len(xmas_public) > 0 else 'no'",
+   "qid": "fm_qld_resources_safety_and_upcoming_fireworks_displays#6"
+  }
+ ]
+}

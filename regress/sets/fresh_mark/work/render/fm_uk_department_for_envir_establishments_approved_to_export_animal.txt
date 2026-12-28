@@ -1,0 +1,84 @@
+FILE fm_uk_department_for_envir_establishments_approved_to_export_animal.xlsx (Excel workbook) with 1 sheet(s): ["Sheet1"]
+
+### Sheet "Sheet1": 864 rows x 4 columns (Excel rows 1..864, columns A..D)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Country | B=Chapter | C=SectorSection | D=Link
+r2: A=Austria (AT) | B=Food | C=Eggs and egg products (EEP) | D=Establishment list - TRACES NT
+r3: A=Austria (AT) | B=Food | C=Frogs' legs and snails (FLS) | D=Establishment list - TRACES NT
+r4: A=Austria (AT) | B=Food | C=General activity establishment - EU (GEN) | D=Establishment list - TRACES NT
+r5: A=Austria (AT) | B=Food | C=Meat of domestic ungulates (RM) | D=Establishment list - TRACES NT
+r6: A=Austria (AT) | B=Food | C=Meat from poultry and lagomorphs (PM) | D=Establishment list - TRACES NT
+r7: A=Austria (AT) | B=Food | C=Meat of farmed game (GM) | D=Establishment list - TRACES NT
+r8: A=Austria (AT) | B=Food | C=Wild game meat (WM) | D=Establishment list - TRACES NT
+r9: A=Austria (AT) | B=Food | C=Minced meat, meat preperations and mechanically seperated meat - MM, MP, MSM (MM) | D=Establishment list - TRACES NT
+r10: A=Austria (AT) | B=Food | C=Meat products (RMP) | D=Establishment list - TRACES NT
+r11: A=Austria (AT) | B=Food | C=Fishery products - EU (FFP) | D=Establishment list - TRACES NT
+r12: A=Austria (AT) | B=Food | C=Raw milk, dairy products, colostrum and colostrum-based products (MMP) | D=Establishment list - TRACES NT
+r13: A=Austria (AT) | B=Food | C=Treated stomachs, bladders and intestines: casings only (CAS) | D=Establishment list - TRACES NT
+r14: A=Austria (AT) | B=Food | C=Gelatine (GEL) | D=Establishment list - TRACES NT
+r15: A=Austria (AT) | B=Food | C=Collagen (COL) | D=Establishment list - TRACES NT
+r16: A=Austria (AT) | B=Germinal Products | C=Semen Collection Centres (SEM-COL) | D=Establishment list - TRACES NT
+r17: A=Austria (AT) | B=Germinal Products | C=Embryo Collection Teams (EMB-COL) | D=Establishment list - TRACES NT
+r18: A=Austria (AT) | B=Germinal Products | C=Embryo Production Teams (EMB-PRO) | D=Establishment list - TRACES NT
+r19: A=Austria (AT) | B=Germinal Products | C=Germinal product processing establishments (GERM-PRO) | D=Establishment list - TRACES NT
+r20: A=Austria (AT) | B=Germinal Products | C=Germinal Product Storage Centres (GERM-STO) | D=Establishment list - TRACES NT
+r21: A=Austria (AT) | B=Germinal Products | C=Germinal product establishments - confined animals  (GERM-CONF) | D=Establishment list - TRACES NT
+r22: A=Austria (AT) | B=Animal By-Products | C=Establishments or plants carrying out intermediate activities and plants storing animal by... | D=Establishment list - TRACES NT
+r23: A=Austria (AT) | B=Animal By-Products | C=Establishments or plants for the storage of derived products (ABP-STORP) | D=Establishment list - TRACES NT
+r24: A=Austria (AT) | B=Animal By-Products | C=Incineration/ co-incineration/ combustion plants (ABP-INCP) | D=Establishment list - TRACES NT
+r25: A=Austria (AT) | B=Animal By-Products | C=Processing Plants (ABP-PROCP) | D=Establishment list - TRACES NT
+r26: A=Austria (AT) | B=Animal By-Products | C=Oleo-Chemical Plants (ABP-OLCP) | D=Establishment list - TRACES NT
+r27: A=Austria (AT) | B=Animal By-Products | C=Biogas Plants (ABP-BIOGP) | D=Establishment list - TRACES NT
+r28: A=Austria (AT) | B=Animal By-Products | C=Composting Plants (ABP-COMP) | D=Establishment list - TRACES NT
+r29: A=Austria (AT) | B=Animal By-Products | C=Petfood Plants (ABP-PET) | D=Establishment list - TRACES NT
+r30: A=Austria (AT) | B=Animal By-Products | C=Establishments or plants handling animal by-products or derived products for purposes outs... | D=Establishment list - TRACES NT
+r31: A=Austria (AT) | B=Animal By-Products | C=Registered users of animal by-products and derived product for specific purposes (ABP-SPU) | D=Establishment list - TRACES NT
+r32: A=Austria (AT) | B=Animal By-Products | C=Collection centres (ABP-COL) | D=Establishment list - TRACES NT
+r33: A=Austria (AT) | B=Animal By-Products | C=Establishments or plants manufacturing organic fertilisers or soil improvers (ABP-FERT) | D=Establishment list - TRACES NT
+r34: A=Austria (AT) | B=Animal By-Products | C=Other Registered Operators (ABP-OTH) | D=Establishment list - TRACES NT
+r35: A=Belgium (BE) | B=Food | C=General activity establishment - EU (GEN) | D=Establishment list - TRACES NT
+... sampled rows:
+r179: A=Czechia (CZ) | B=Animal By-Products | C=Establishments or plants manufacturing organic fertilisers or soil improvers (ABP-FERT) | D=Establishment list - TRACES NT
+r214: A=Estonia (EE) | B=Food | C=Meat from poultry and lagomorphs (PM) | D=Establishment list - TRACES NT
+r220: A=Estonia (EE) | B=Food | C=Raw milk, dairy products, colostrum and colostrum-based products (MMP) | D=Establishment list - TRACES NT
+r264: A=Finland (FI) | B=Animal By-Products | C=Other registered operators (ABP-OTH) | D=Establishment list - TRACES NT
+r270: A=France (FR) | B=Food | C=Minced meat, meat preperations and mechanically seperated meat - MM, MP, MSM (MM) | D=Establishment list - TRACES NT
+r342: A=Greece (GR) | B=Food | C=Frogs' legs and snails (FLS) | D=Establishment list - TRACES NT
+r362: A=Hungary (HU) | B=Food | C=Fishery products - EU (FFP) | D=Establishment list - TRACES NT
+r371: A=Hungary (HU) | B=Germinal Products | C=Germinal product processing establishments (GERM-PRO) | D=Establishment list - TRACES NT
+r396: A=Iceland (IS) | B=Food | C=Gelatine (GEL) | D=Establishment list - TRACES NT
+r418: A=Ireland ROI (IE) | B=Food | C=Raw milk, dairy products, colostrum and colostrum-based products (MMP) | D=Establishment list - TRACES NT
+r446: A=Italy (IT) | B=Food | C=Meat products (RMP) | D=Establishment list - TRACES NT
+r448: A=Italy (IT) | B=Food | C=Fishery products - EU (FFP) | D=Establishment list - TRACES NT
+r494: A=Liechtenstein (LI) | B=Food | C=General activity establishment - EU (GEN) | D=Establishment list - TRACES NT
+r518: A=Lithuania (LT) | B=Germinal products | C=Semen collection centres (SEM-COL) | D=Establishment list - TRACES NT
+r580: A=Netherlands (NL) | B=Animal By-Products | C=Biogas plants (ABP-BIOGP) | D=Establishment list - TRACES NT
+r582: A=Netherlands (NL) | B=Animal By-Products | C=Petfood plants (ABP-PET) | D=Establishment list - TRACES NT
+r594: A=Norway (NO) | B=Food | C=Meat products (RMP) | D=Establishment list - TRACES NT
+r609: A=Norway (NO) | B=Animal By-Products | C=Processing plants (ABP-PROCP) | D=Establishment list - TRACES NT
+r614: A=Norway (NO) | B=Animal By-Products | C=Establishments or plants handling animal by-products or derived products for purposes outs... | D=Establishment list - TRACES NT
+r615: A=Norway (NO) | B=Animal By-Products | C=Registered users of animal by-products and derived product for specific purposes (ABP-SPU) | D=Establishment list - TRACES NT
+r643: A=Poland (PL) | B=Animal By-Products | C=Oleo-Chemical Plants (ABP-OLCP) | D=Establishment list - TRACES NT
+r696: A=Romania (RO) | B=Germinal products | C=Semen collection centres (SEM-COL) | D=Establishment list - TRACES NT
+r713: A=Slovakia (SK) | B=Food | C=Minced meat, meat preperations and mechanically seperated meat - MM, MP, MSM (MM) | D=Establishment list - TRACES NT
+r737: A=Slovenia (SL) | B=Food | C=Meat of domestic ungulates (RM) | D=Establishment list - TRACES NT
+r752: A=Slovenia (SL) | B=Germinal products | C=Semen collection centres (SEM-COL) | D=Establishment list - TRACES NT
+r771: A=Spain (ES) | B=Food | C=Meat of farmed game (GM) | D=Establishment list - TRACES NT
+r777: A=Spain (ES) | B=Food | C=Raw milk, dairy products, colostrum and colostrum-based products (MMP) | D=Establishment list - TRACES NT
+r780: A=Spain (ES) | B=Food | C=Rendered animal fats and greaves (FAT) | D=Establishment list - TRACES NT
+r782: A=Spain (ES) | B=Food | C=Gelatine (GEL) | D=Establishment list - TRACES NT
+r783: A=Spain (ES) | B=Food | C=Collagen (COL) | D=Establishment list - TRACES NT
+... last rows:
+r857: A=Switzerland (CH) | B=Animal By-Products | C=Oleo-Chemical Plants (ABP-OLCP) | D=Establishment list - TRACES NT
+r858: A=Switzerland (CH) | B=Animal By-Products | C=Biogas plants (ABP-BIOGP) | D=Establishment list - TRACES NT
+r859: A=Switzerland (CH) | B=Animal By-Products | C=Petfood plants (ABP-PET) | D=Establishment list - TRACES NT
+r860: A=Switzerland (CH) | B=Animal By-Products | C=Establishments or plants handling animal by-products or derived products for purposes outs... | D=Establishment list - TRACES NT
+r861: A=Switzerland (CH) | B=Animal By-Products | C=Registered users of animal by-products and derived product for specific purposes (ABP-SPU) | D=Establishment list - TRACES NT
+r862: A=Switzerland (CH) | B=Animal By-Products | C=Collection centres (ABP-COL) | D=Establishment list - TRACES NT
+r863: A=Switzerland (CH) | B=Animal By-Products | C=Establishments or plants manufacturing organic fertilisers or soil improvers (ABP-FERT) | D=Establishment list - TRACES NT
+r864: A=Switzerland (CH) | B=Animal By-Products | C=Other registered operators (ABP-OTH) | D=Establishment list - TRACES NT
+... column profiles (data rows below Excel row 1):
+  A [Country]: {"non_empty": 863, "distinct": 31, "top_values": {"Bulgaria (BG)": 35, "Germany (DE)": 34, "Italy (IT)": 34, "Spain (ES)": 34, "Austria (AT)": 33, "Belgium (BE)": 33}}
+  B [Chapter]: {"non_empty": 863, "distinct": 6, "value_counts": {"Food": 405, "Animal By-Products": 283, "Germinal products": 69, "Germinal Products": 51, "Animal by-products": 32, "Animal By-products": 23}}
+  C [SectorSection]: {"non_empty": 863, "distinct": 45, "top_values": {"General activity establishment - EU (GEN)": 31, "Meat of domestic ungulates (RM)": 31, "Fishery products - EU (FFP)": 30, "Meat products (RMP)": 30, "Raw milk, dairy products, colostrum and colostrum-based products (MMP)": 30, "Establishments or plants carrying out intermediate activities and plants storing animal by...": 29}}
+  D [Link]: {"non_empty": 863, "distinct": 2, "value_counts": {"Establishment list - TRACES NT": 858, "No EL found": 5}}

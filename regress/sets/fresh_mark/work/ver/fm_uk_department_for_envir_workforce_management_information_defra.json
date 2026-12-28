@@ -1,0 +1,30 @@
+{
+ "id": "fm_uk_department_for_envir_workforce_management_information_defra",
+ "answers": [
+  {
+   "id": "fm_uk_department_for_envir_workforce_management_information_defra#1",
+   "answer": "11575665.33",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_department_for_envir_workforce_management_information_defra.xlsx', sheet_name='Data sheet', header=None)\n# Col 1 (B) is Organisation type, Col 29 (AD) is Salary\norg_type_col = 1\nsalary_col = 29\n\nmask = df[org_type_col].astype(str).str.strip() == 'Executive Agency'\nresult = float(df.loc[mask, salary_col].sum())"
+  },
+  {
+   "id": "fm_uk_department_for_envir_workforce_management_information_defra#2",
+   "answer": "106887.92125",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_department_for_envir_workforce_management_information_defra.xlsx', sheet_name='Data sheet', header=None)\n# Row 6 is data start (index 6)\n# Col 1 (B): Organisation type\n# Col 15 (P): Total Employees Headcount\n# Col 32 (AG): Overtime\ndata = df.iloc[6:].copy()\nmask = (data[1].astype(str).str.strip() == 'Executive Non-Departmental Public Body') & (pd.to_numeric(data[15], errors='coerce') > 0)\nresult = float(pd.to_numeric(data.loc[mask, 32], errors='coerce').mean())"
+  },
+  {
+   "id": "fm_uk_department_for_envir_workforce_management_information_defra#4",
+   "answer": "1333",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_department_for_envir_workforce_management_information_defra.xlsx', sheet_name='Data sheet', header=None)\n# Col 17 (R) is Agency staff (clerical/admin) Headcount\ndata = df.iloc[6:]\nresult = int(pd.to_numeric(data[17], errors='coerce').sum())"
+  },
+  {
+   "id": "fm_uk_department_for_envir_workforce_management_information_defra#5",
+   "answer": "[\"Environment Agency\", \"Department for Environment, Food and Rural Affairs\", \"Animal and Plant Health Agency\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_department_for_envir_workforce_management_information_defra.xlsx', sheet_name='Data sheet', header=None)\n# Col 0 (A): Organisation name, Col 27 (AB): Grand Total workforce headcount\ndata = df.iloc[6:].copy()\ndata = data[data[0].notna()]\ndata[27] = pd.to_numeric(data[27], errors='coerce')\ntop3 = data.sort_values(by=27, ascending=False).head(3)\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "fm_uk_department_for_envir_workforce_management_information_defra#6",
+   "answer": "2019-03",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_department_for_envir_workforce_management_information_defra.xlsx', sheet_name='Cover sheet', header=None)\n# Locate 'Reference month:'\nmask = df[1].astype(str).str.contains('Reference month', case=False, na=False)\nval = df.loc[mask, 2].values[0]\nresult = pd.to_datetime(val).strftime('%Y-%m')"
+  }
+ ]
+}

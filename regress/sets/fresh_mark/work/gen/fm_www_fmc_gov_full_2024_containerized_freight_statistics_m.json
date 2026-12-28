@@ -1,0 +1,66 @@
+{
+ "id": "fm_www_fmc_gov_full_2024_containerized_freight_statistics_m",
+ "file": "fm_www_fmc_gov_full_2024_containerized_freight_statistics_m.xlsx",
+ "questions": [
+  {
+   "question": "What is the total number of loaded export containers shipped through the Port of Houston across all four quarters of 2024?",
+   "sheet": "US Ports",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1489649",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_www_fmc_gov_full_2024_containerized_freight_statistics_m.xlsx', sheet_name='US Ports')\nresult = int(df[df['Port Name'] == 'Houston, Texas']['Laden Exports'].sum())",
+   "qid": "fm_www_fmc_gov_full_2024_containerized_freight_statistics_m#1"
+  },
+  {
+   "question": "In Q1 2024, how many ocean carriers handled more than 500,000 laden import containers?",
+   "sheet": "Ocean Carriers",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_www_fmc_gov_full_2024_containerized_freight_statistics_m.xlsx', sheet_name='Ocean Carriers')\nq1_df = df[df['Quarter, Year'] == 'Q1 2024']\nresult = int((q1_df['Laden Imports'] > 500000).sum())",
+   "qid": "fm_www_fmc_gov_full_2024_containerized_freight_statistics_m#2"
+  },
+  {
+   "question": "average empty export containers per quarter for savannah in 2024",
+   "sheet": "US Ports",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "314790.75",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_www_fmc_gov_full_2024_containerized_freight_statistics_m.xlsx', sheet_name='US Ports')\nsavannah_df = df[df['Port Name'] == 'Savannah, Georgia']\nresult = float(savannah_df['Empty Exports'].mean())",
+   "qid": "fm_www_fmc_gov_full_2024_containerized_freight_statistics_m#3"
+  },
+  {
+   "question": "q4 2024 total laden import volume across all carriers",
+   "sheet": "Ocean Carriers",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8604321",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_www_fmc_gov_full_2024_containerized_freight_statistics_m.xlsx', sheet_name='Ocean Carriers')\nq4_df = df[df['Quarter, Year'] == 'Q4 2024']\nresult = int(q4_df['Laden Imports'].sum())",
+   "qid": "fm_www_fmc_gov_full_2024_containerized_freight_statistics_m#4"
+  },
+  {
+   "question": "top 3 ocean carriers by full export container count in quarter 1 of 2024",
+   "sheet": "Ocean Carriers",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"CMACGM\", \"MSC\", \"MAERSK\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_www_fmc_gov_full_2024_containerized_freight_statistics_m.xlsx', sheet_name='Ocean Carriers')\nq1_df = df[df['Quarter, Year'] == 'Q1 2024']\ntop3 = q1_df.sort_values(by='Laden Exports', ascending=False).head(3)['Carrier Name'].tolist()\nresult = top3",
+   "qid": "fm_www_fmc_gov_full_2024_containerized_freight_statistics_m#5"
+  },
+  {
+   "question": "Did the Port of Los Angeles receive more full import containers than Long Beach across the entirety of 2024?",
+   "sheet": "US Ports",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_www_fmc_gov_full_2024_containerized_freight_statistics_m.xlsx', sheet_name='US Ports')\nla_imports = df[df['Port Name'] == 'Los Angeles, California']['Laden Imports'].sum()\nlb_imports = df[df['Port Name'] == 'Long Beach, California']['Laden Imports'].sum()\nresult = \"yes\" if la_imports > lb_imports else \"no\"",
+   "qid": "fm_www_fmc_gov_full_2024_containerized_freight_statistics_m#6"
+  }
+ ]
+}

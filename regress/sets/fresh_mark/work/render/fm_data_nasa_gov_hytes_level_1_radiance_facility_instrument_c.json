@@ -1,0 +1,13 @@
+{
+ "file": "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 257,
+   "cols": 8,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 23896
+}

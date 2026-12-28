@@ -1,0 +1,66 @@
+{
+ "id": "fm_data_va_gov_veterans_who_used_gi_bill_education_benefits",
+ "file": "fm_data_va_gov_veterans_who_used_gi_bill_education_benefits.csv",
+ "questions": [
+  {
+   "question": "total education benefit recipients across all states and territories in 2015",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "680063",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_gi_bill_education_benefits.csv')\nresult = int(df[df['year'] == 2015]['number_of_education_benefit'].sum())",
+   "qid": "fm_data_va_gov_veterans_who_used_gi_bill_education_benefits#1"
+  },
+  {
+   "question": "average number of education benefit recipients per state in 2010, rounded to the nearest integer",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "10497",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_gi_bill_education_benefits.csv')\nresult = int(round(df[df['year'] == 2010]['number_of_education_benefit'].mean()))",
+   "qid": "fm_data_va_gov_veterans_who_used_gi_bill_education_benefits#2"
+  },
+  {
+   "question": "In 2013, how many states or territories had more than 5 percent of their veteran population using GI Bill education benefits?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_gi_bill_education_benefits.csv')\nresult = int(len(df[(df['year'] == 2013) & (df['percent_of_veterans_who_used'] > 0.05)]))",
+   "qid": "fm_data_va_gov_veterans_who_used_gi_bill_education_benefits#3"
+  },
+  {
+   "question": "total education benefit users in 2010 for states with under 100k veterans",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "11816",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_gi_bill_education_benefits.csv')\nresult = int(df[(df['year'] == 2010) & (df['veteran_population'] < 100000)]['number_of_education_benefit'].sum())",
+   "qid": "fm_data_va_gov_veterans_who_used_gi_bill_education_benefits#4"
+  },
+  {
+   "question": "Which three states had the largest numbers of veterans receiving education benefits in 2015?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"California\", \"Texas\", \"Florida\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_gi_bill_education_benefits.csv')\ntop3 = df[df['year'] == 2015].nlargest(3, 'number_of_education_benefit')\nresult = top3['state_name'].tolist()",
+   "qid": "fm_data_va_gov_veterans_who_used_gi_bill_education_benefits#5"
+  },
+  {
+   "question": "In which year between 2010 and 2015 did Texas record its highest number of education benefit recipients?",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2013",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_gi_bill_education_benefits.csv')\ntx = df[df['state_name'] == 'Texas']\nresult = str(tx.loc[tx['number_of_education_benefit'].idxmax(), 'year'])",
+   "qid": "fm_data_va_gov_veterans_who_used_gi_bill_education_benefits#6"
+  }
+ ]
+}

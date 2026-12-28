@@ -1,0 +1,66 @@
+{
+ "id": "fm_opendata_fcc_gov_911_master_psap_registry",
+ "file": "fm_opendata_fcc_gov_911_master_psap_registry.csv",
+ "questions": [
+  {
+   "question": "How many emergency call centers in the registry are recorded without any changes since the original listing?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4194",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_911_master_psap_registry.csv')\nresult = int((df['type_of_change_full_text'] == 'No Changes have been made.').sum())",
+   "qid": "fm_opendata_fcc_gov_911_master_psap_registry#1"
+  },
+  {
+   "question": "average psap id for call centers in cook county il",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2525.757575757576",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_911_master_psap_registry.csv')\ncook_psaps = df[(df['county'] == 'Cook') & (df['state'] == 'IL')]\nresult = float(cook_psaps['psap_id'].mean())",
+   "qid": "fm_opendata_fcc_gov_911_master_psap_registry#2"
+  },
+  {
+   "question": "total of psap ids for secondary dispatch centers",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2609971",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_911_master_psap_registry.csv')\nsecondary = df[df['type_of_change_full_text'].str.startswith('Secondary PSAP', na=False)]\nresult = int(secondary['psap_id'].sum())",
+   "qid": "fm_opendata_fcc_gov_911_master_psap_registry#3"
+  },
+  {
+   "question": "What is the sum of the PSAP ID numbers for all emergency answering points located in Wyoming?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "321356",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_911_master_psap_registry.csv')\nwy_psaps = df[df['state'] == 'WY']\nresult = int(wy_psaps['psap_id'].sum())",
+   "qid": "fm_opendata_fcc_gov_911_master_psap_registry#4"
+  },
+  {
+   "question": "Which state has the largest number of registered 911 public safety answering points?",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "TX",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_911_master_psap_registry.csv')\nresult = str(df['state'].value_counts().index[0])",
+   "qid": "fm_opendata_fcc_gov_911_master_psap_registry#5"
+  },
+  {
+   "question": "top 3 states by psap count",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"TX\", \"CA\", \"IL\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_911_master_psap_registry.csv')\nresult = df['state'].value_counts().head(3).index.tolist()",
+   "qid": "fm_opendata_fcc_gov_911_master_psap_registry#6"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "file": "fm_datahub_transportation_g_weekly_traffic_volume.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 174,
+   "cols": 5,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 7300
+}

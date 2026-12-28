@@ -1,0 +1,13 @@
+{
+ "file": "fm_data_novascotia_ca_municipal_property_tax_rates.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 1112,
+   "cols": 5,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 76155
+}

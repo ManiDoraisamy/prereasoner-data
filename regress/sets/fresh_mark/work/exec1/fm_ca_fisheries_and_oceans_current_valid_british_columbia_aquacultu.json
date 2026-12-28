@@ -1,0 +1,90 @@
+{
+ "id": "fm_ca_fisheries_and_oceans_current_valid_british_columbia_aquacultu",
+ "file": "fm_ca_fisheries_and_oceans_current_valid_british_columbia_aquacultu.xlsx",
+ "questions": [
+  {
+   "question": "how many licensed sites are located in management area 14?",
+   "sheet": "English",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "137",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_ca_fisheries_and_oceans_current_valid_british_columbia_aquacultu.xlsx', sheet_name='English', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Facility Reference Number').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip()\ndata = df.iloc[header_idx + 1:].copy()\narea_col = [c for c in data.columns if 'Management Area' in c and 'Sub' not in c][0]\ndata[area_col] = pd.to_numeric(data[area_col], errors='coerce')\nresult = int((data[area_col] == 14).sum())",
+   "qid": "fm_ca_fisheries_and_oceans_current_valid_british_columbia_aquacultu#1",
+   "pass1": true,
+   "result": 137,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total of fishery management area numbers for sites in areas 20 and above",
+   "sheet": "English",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1577",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_ca_fisheries_and_oceans_current_valid_british_columbia_aquacultu.xlsx', sheet_name='English', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Facility Reference Number').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip()\ndata = df.iloc[header_idx + 1:].copy()\narea_col = [c for c in data.columns if 'Management Area' in c and 'Sub' not in c][0]\ndata[area_col] = pd.to_numeric(data[area_col], errors='coerce')\nresult = int(data.loc[data[area_col] >= 20, area_col].sum())",
+   "qid": "fm_ca_fisheries_and_oceans_current_valid_british_columbia_aquacultu#2",
+   "pass1": true,
+   "result": 1577,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average Pacific Fishery Management Area number among facilities located in management areas below 10?",
+   "sheet": "English",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3.25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_ca_fisheries_and_oceans_current_valid_british_columbia_aquacultu.xlsx', sheet_name='English', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Facility Reference Number').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip()\ndata = df.iloc[header_idx + 1:].copy()\narea_col = [c for c in data.columns if 'Management Area' in c and 'Sub' not in c][0]\ndata[area_col] = pd.to_numeric(data[area_col], errors='coerce')\nresult = float(data.loc[data[area_col] < 10, area_col].mean())",
+   "qid": "fm_ca_fisheries_and_oceans_current_valid_british_columbia_aquacultu#3",
+   "pass1": true,
+   "result": 3.25,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the combined sum of the management sub-area numbers for all aquaculture sites located in sub-areas greater than 15?",
+   "sheet": "English",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "886",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_ca_fisheries_and_oceans_current_valid_british_columbia_aquacultu.xlsx', sheet_name='English', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Facility Reference Number').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip()\ndata = df.iloc[header_idx + 1:].copy()\nsub_col = [c for c in data.columns if 'Sub-Area' in c][0]\ndata[sub_col] = pd.to_numeric(data[sub_col], errors='coerce')\nresult = int(data.loc[data[sub_col] > 15, sub_col].sum())",
+   "qid": "fm_ca_fisheries_and_oceans_current_valid_british_columbia_aquacultu#4",
+   "pass1": true,
+   "result": 886,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "licence holder with the most aquaculture sites",
+   "sheet": "English",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Taylor Shellfish Canada ULC",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_ca_fisheries_and_oceans_current_valid_british_columbia_aquacultu.xlsx', sheet_name='English', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Facility Reference Number').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip()\ndata = df.iloc[header_idx + 1:].copy()\nholder_col = [c for c in data.columns if 'Licence Holder' in c][0]\nresult = str(data[holder_col].dropna().value_counts().index[0])",
+   "qid": "fm_ca_fisheries_and_oceans_current_valid_british_columbia_aquacultu#5",
+   "pass1": true,
+   "result": "Taylor Shellfish Canada ULC",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Do all valid shellfish aquaculture licences in the registry share the exact same expiry date?",
+   "sheet": "English",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_ca_fisheries_and_oceans_current_valid_british_columbia_aquacultu.xlsx', sheet_name='English', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Facility Reference Number').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip()\ndata = df.iloc[header_idx + 1:].copy()\nexpiry_col = [c for c in data.columns if 'Expiry Date' in c][0]\nvalid_dates = data[expiry_col].dropna()\nresult = 'yes' if valid_dates.nunique() == 1 else 'no'",
+   "qid": "fm_ca_fisheries_and_oceans_current_valid_british_columbia_aquacultu#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

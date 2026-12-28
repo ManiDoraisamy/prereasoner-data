@@ -1,0 +1,20 @@
+{
+ "id": "fm_www_archives_gov_executive_orders_from_1994_present",
+ "answers": [
+  {
+   "id": "fm_www_archives_gov_executive_orders_from_1994_present#1",
+   "answer": "1000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_archives_gov_executive_orders_from_1994_present.csv')\nresult = len(df)"
+  },
+  {
+   "id": "fm_www_archives_gov_executive_orders_from_1994_present#4",
+   "answer": "722",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_archives_gov_executive_orders_from_1994_present.csv')\nresult = int(df['disposition_notes'].notna().sum())"
+  },
+  {
+   "id": "fm_www_archives_gov_executive_orders_from_1994_present#5",
+   "answer": "2025-01-20",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_archives_gov_executive_orders_from_1994_present.csv')\nresult = str(df['signing_date'].value_counts().idxmax())"
+  }
+ ]
+}

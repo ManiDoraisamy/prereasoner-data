@@ -1,0 +1,13 @@
+{
+ "file": "fm_data_smcgov_org_caltrain_stops_09042014.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 95,
+   "cols": 12,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 14938
+}

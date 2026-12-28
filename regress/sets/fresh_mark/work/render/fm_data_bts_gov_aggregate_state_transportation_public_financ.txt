@@ -1,0 +1,95 @@
+FILE fm_data_bts_gov_aggregate_state_transportation_public_financ.csv (CSV). pandas.read_csv gives 2985 data rows x 16 columns.
+Columns and pandas dtypes: cash_flow (str); own_supporting (str); user_other (str); trust_fund (str); exp_type (str); gov_level (str); desccription (str); year (int64); value (int64); mode (str); chained_value (float64); estimate_actual (str); deflator (float64); gov_level_sort_order (int64); mode_sort_order (int64); user_other_grp (str)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=cash_flow | B=own_supporting | C=user_other | D=trust_fund | E=exp_type | F=gov_level | G=desccription | H=year | I=value | J=mode | K=chained_value | L=estimate_actual | M=deflator | N=gov_level_sort_order | O=mode_sort_order | P=user_other_grp
+r2: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for OST nonmodal outlays | H=2010 | I=190000000 | J=General | K=211685013 | L=Actual | M=89.756 | N=0 | O=6 | P=Other
+r3: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for OST nonmodal outlays | H=2011 | I=105000000 | J=General | K=113893981 | L=Actual | M=92.191 | N=0 | O=6 | P=Other
+r4: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for OST nonmodal outlays | H=2012 | I=99000000 | J=General | K=106515751 | L=Actual | M=92.944 | N=0 | O=6 | P=Other
+r5: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for OST nonmodal outlays | H=2013 | I=168000000 | J=General | K=178052865 | L=Actual | M=94.354 | N=0 | O=6 | P=Other
+r6: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for OST nonmodal outlays | H=2014 | I=158000000 | J=General | K=164246286 | L=Actual | M=96.197 | N=0 | O=6 | P=Other
+r7: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for OST nonmodal outlays | H=2015 | I=141000000 | J=General | K=145302404 | L=Actual | M=97.039 | N=0 | O=6 | P=Other
+r8: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for OST nonmodal outlays | H=2016 | I=148000000 | J=General | K=151026573 | L=Actual | M=97.996 | N=0 | O=6 | P=Other
+r9: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for OST nonmodal outlays | H=2017 | I=122000000 | J=General | K=122000000 | L=Actual | M=100 | N=0 | O=6 | P=Other
+r10: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for OST nonmodal outlays | H=2018 | I=241000000 | J=General | K=234060118 | L=Actual | M=102.965 | N=0 | O=6 | P=Other
+r11: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for OST nonmodal outlays | H=2019 | I=132000000 | J=General | K=126080520 | L=Actual | M=104.695 | N=0 | O=6 | P=Other
+r12: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for OST nonmodal outlays | H=2020 | I=136000000 | J=General | K=129362415 | L=Actual | M=105.131 | N=0 | O=6 | P=Other
+r13: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for OST nonmodal outlays | H=2021 | I=183000000 | J=General | K=168797388 | L=Actual | M=108.414 | N=0 | O=6 | P=Other
+r14: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for OST nonmodal outlays | H=2022 | I=93000000 | J=General | K=81258191 | L=Actual | M=114.45 | N=0 | O=6 | P=Other
+r15: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for OST nonmodal outlays | H=2023 | I=404000000 | J=General | K=339074093 | L=Actual | M=119.148 | N=0 | O=6 | P=Other
+r16: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for OST nonmodal outlays | H=2024 | I=627000000 | J=General | K=511281629 | L=Actual | M=122.633 | N=0 | O=6 | P=Other
+r17: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for NTSB outlays | H=2010 | I=86000000 | J=General | K=95815322 | L=Actual | M=89.756 | N=0 | O=6 | P=Other
+r18: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for NTSB outlays | H=2011 | I=96000000 | J=General | K=104131640 | L=Actual | M=92.191 | N=0 | O=6 | P=Other
+r19: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for NTSB outlays | H=2012 | I=97000000 | J=General | K=104363918 | L=Actual | M=92.944 | N=0 | O=6 | P=Other
+r20: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for NTSB outlays | H=2013 | I=101000000 | J=General | K=107043687 | L=Actual | M=94.354 | N=0 | O=6 | P=Other
+r21: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for NTSB outlays | H=2014 | I=97000000 | J=General | K=100834745 | L=Actual | M=96.197 | N=0 | O=6 | P=Other
+r22: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for NTSB outlays | H=2015 | I=99000000 | J=General | K=102020837 | L=Actual | M=97.039 | N=0 | O=6 | P=Other
+r23: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for NTSB outlays | H=2016 | I=104000000 | J=General | K=106126781 | L=Actual | M=97.996 | N=0 | O=6 | P=Other
+r24: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for NTSB outlays | H=2017 | I=106000000 | J=General | K=106000000 | L=Actual | M=100 | N=0 | O=6 | P=Other
+r25: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for NTSB outlays | H=2018 | I=103000000 | J=General | K=100033992 | L=Actual | M=102.965 | N=0 | O=6 | P=Other
+r26: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for NTSB outlays | H=2019 | I=105000000 | J=General | K=100291322 | L=Actual | M=104.695 | N=0 | O=6 | P=Other
+r27: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for NTSB outlays | H=2020 | I=111000000 | J=General | K=105582559 | L=Actual | M=105.131 | N=0 | O=6 | P=Other
+r28: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for NTSB outlays | H=2021 | I=111000000 | J=General | K=102385301 | L=Actual | M=108.414 | N=0 | O=6 | P=Other
+r29: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for NTSB outlays | H=2022 | I=122000000 | J=General | K=106596767 | L=Actual | M=114.45 | N=0 | O=6 | P=Other
+r30: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for NTSB outlays | H=2023 | I=129000000 | J=General | K=108268708 | L=Actual | M=119.148 | N=0 | O=6 | P=Other
+r31: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for NTSB outlays | H=2024 | I=145000000 | J=General | K=118238973 | L=Actual | M=122.633 | N=0 | O=6 | P=Other
+r32: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for TSA ground transportation outlays | H=2010 | I=97000000 | J=General | K=108070770 | L=Actual | M=89.756 | N=0 | O=6 | P=Other
+r33: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for TSA ground transportation outlays | H=2011 | I=129000000 | J=General | K=139926891 | L=Actual | M=92.191 | N=0 | O=6 | P=Other
+r34: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for TSA ground transportation outlays | H=2012 | I=101000000 | J=General | K=108667585 | L=Actual | M=92.944 | N=0 | O=6 | P=Other
+r35: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=General funds used for TSA ground transportation outlays | H=2013 | I=104000000 | J=General | K=110223202 | L=Actual | M=94.354 | N=0 | O=6 | P=Other
+... sampled rows:
+r611: A=Expenditure | B=- | C=- | D=Non-Trust Fund | E=Non-capital | F=State and Local | G=Local non-capital expenditures - interest | H=2018 | I=3045961000 | J=Highways | K=2907672114 | L=Actual | M=104.756 | N=1 | O=0 | P=-
+r749: A=Revenue | B=Own-Source | C=User-Based | D=Trust Fund | E=- | F=Federal | G=HTF receipts from fines and penalties and other sources | H=2022 | I=18666040 | J=Highways | K=16309340 | L=Actual | M=114.45 | N=0 | O=0 | P=User-Based
+r751: A=Revenue | B=Own-Source | C=User-Based | D=Trust Fund | E=- | F=Federal | G=HTF receipts from fines and penalties and other sources | H=2024 | I=17572229 | J=Highways | K=14329120 | L=Actual | M=122.633 | N=0 | O=0 | P=User-Based
+r773: A=Expenditure | B=- | C=- | D=Trust Fund | E=Non-capital | F=Federal | G=HTF direct non-capital outlays | H=2016 | I=5512400000 | J=Highways | K=5625127556 | L=Actual | M=97.996 | N=0 | O=0 | P=-
+r948: A=Revenue | B=Own-Source | C=Other | D=Non-Trust Fund | E=- | F=State and Local | G=Agency income tax revenues | H=2011 | I=479321614 | J=Transit | K=526692321 | L=Actual | M=91.006 | N=1 | O=1 | P=Other
+r972: A=Revenue | B=Own-Source | C=Other | D=Non-Trust Fund | E=- | F=State and Local | G=Agency sales tax revenues | H=2020 | I=13266952187 | J=Transit | K=12455477808 | L=Actual | M=106.515 | N=1 | O=1 | P=Other
+r1261: A=Revenue | B=Supporting | C=Other | D=Trust Fund | E=- | F=Federal | G=HTF MTA receipts, including general fund transfers | H=2024 | I=6623315507 | J=Transit | K=5400924308 | L=Actual | M=122.633 | N=0 | O=1 | P=Other
+r1343: A=Revenue | B=Supporting | C=Other | D=Non-Trust Fund | E=- | F=Federal | G=FAA general fund outlays for grant programs | H=2016 | I=0 | J=Air | K=0 | L=Actual | M=97.996 | N=0 | O=2 | P=Other
+r1376: A=Transfer | B=- | C=- | D=Non-Trust Fund | E=- | F=Federal | G=FAA general fund outlays for grant programs | H=2019 | I=336184931 | J=Air | K=321108870 | L=Actual | M=104.695 | N=0 | O=2 | P=-
+r1379: A=Transfer | B=- | C=- | D=Non-Trust Fund | E=- | F=Federal | G=FAA general fund outlays for grant programs | H=2022 | I=5293360000 | J=Air | K=4625041503 | L=Actual | M=114.45 | N=0 | O=2 | P=-
+r1477: A=Expenditure | B=- | C=- | D=Non-Trust Fund | E=Non-capital | F=State and Local | G=Subtotal operating expenses, excluding depreciation, plus interest expense | H=2015 | I=16356170466 | J=Air | K=16812115025 | L=Actual | M=97.288 | N=1 | O=2 | P=-
+r1564: A=Revenue | B=Own-Source | C=User-Based | D=Trust Fund | E=- | F=Federal | G=Interest Earnings on AATF | H=2012 | I=220627896 | J=Air | K=237377234 | L=Actual | M=92.944 | N=0 | O=2 | P=User-Based
+r1677: A=Transfer | B=- | C=- | D=Non-Trust Fund | E=- | F=Federal | G=Federal funds to Amtrak | H=2020 | I=3001000000 | J=Railroads | K=2854533867 | L=Actual | M=105.131 | N=0 | O=4 | P=-
+r1684: A=Transfer | B=- | C=- | D=Non-Trust Fund | E=- | F=Federal | G=Federal grants to state and local entities | H=2012 | I=536000000 | J=Railroads | K=576691341 | L=Actual | M=92.944 | N=0 | O=4 | P=-
+r1870: A=Expenditure | B=- | C=- | D=Non-Trust Fund | E=Non-capital | F=State and Local | G=Estimated S&L non-capital expenditure for sea and inland port facilities | H=2018 | I=3177715000 | J=Water | K=3033444385 | L=Actual | M=104.756 | N=1 | O=3 | P=-
+r1966: A=Expenditure | B=- | C=- | D=Trust Fund | E=Capital | F=Federal | G=Harbor Maintenance Trust Funded Army Corps expenditures for capital | H=2024 | I=2706727167 | J=Water | K=2207176834 | L=Actual | M=122.633 | N=0 | O=3 | P=-
+r2071: A=Revenue | B=Own-Source | C=User-Based | D=Trust Fund | E=- | F=Federal | G=Trust funded transfer to PHMSA | H=2024 | I=30000000 | J=Pipeline | K=24463236 | L=Actual | M=122.633 | N=0 | O=5 | P=User-Based
+r2213: A=Transfer | B=- | C=- | D=Total | E=- | F=Total | G=- | H=2016 | I=60000000 | J=Pipeline | K=61226989 | L=Actual | N=9999 | O=5 | P=-
+r2220: A=Transfer | B=- | C=- | D=Total | E=- | F=Total | G=- | H=2023 | I=78000000 | J=Pipeline | K=65464800 | L=Actual | N=9999 | O=5 | P=-
+r2254: A=Expenditure | B=- | C=- | D=Total | E=Total | F=Total | G=- | H=2012 | I=42437376350 | J=Air | K=45102510665 | L=Actual | N=9999 | O=2 | P=-
+r2269: A=Expenditure | B=- | C=- | D=Total | E=Total | F=Total | G=- | H=2012 | I=205481629000 | J=Highways | K=216573889018 | L=Actual | N=9999 | O=0 | P=-
+r2328: A=Expenditure | B=- | C=- | D=Total | E=Total | F=Total | G=- | H=2011 | I=183000000 | J=Pipeline | K=198579223 | L=Actual | N=9999 | O=5 | P=-
+r2349: A=Expenditure | B=- | C=- | D=Total | E=Total | F=Total | G=- | H=2017 | I=346000000 | J=General | K=346000000 | L=Actual | N=9999 | O=6 | P=-
+r2355: A=Expenditure | B=- | C=- | D=Total | E=Total | F=Total | G=- | H=2023 | I=689000000 | J=General | K=578272401 | L=Actual | N=9999 | O=6 | P=-
+r2466: A=Expenditure | B=- | C=- | D=Total | E=Capital | F=Total | G=- | H=2014 | I=106420504000 | J=Highways | K=108148888014 | L=Actual | N=9999 | O=0 | P=-
+r2676: A=Expenditure | B=- | C=- | D=Trust Fund | E=Total | F=Total | G=- | H=2014 | I=1111142992 | J=Water | K=1155070316 | L=Actual | N=9999 | O=3 | P=-
+r2744: A=Expenditure | B=- | C=- | D=Non-Trust Fund | E=Total | F=Total | G=- | H=2022 | I=6569500000 | J=Railroads | K=5199164351 | L=Actual | N=9999 | O=4 | P=-
+r2840: A=Revenue | B=Total | C=Total | D=Total | E=- | F=Total | G=- | H=2013 | I=223190429809 | J=Highways | K=2.311872278e+11 | L=Actual | N=9999 | O=0 | P=Total
+r2903: A=Revenue | B=Total | C=Total | D=Total | E=- | F=Total | G=- | H=2016 | I=260573000 | J=Pipeline | K=265901669.5 | L=Actual | N=9999 | O=5 | P=Total
+r2976: A=Revenue | B=Total | C=User-Based-Transit | D=Total | E=Total | F=Total | G=- | H=2014 | I=15317039903 | J=Total | K=1.568521667e+10 | L=Actual | N=9999 | O=9999 | P=User-Based
+... last rows:
+r2979: A=Revenue | B=Total | C=User-Based-Transit | D=Total | E=Total | F=Total | G=- | H=2017 | I=17962140727 | J=Total | K=1.796214073e+10 | L=Actual | N=9999 | O=9999 | P=User-Based
+r2980: A=Revenue | B=Total | C=User-Based-Transit | D=Total | E=Total | F=Total | G=- | H=2018 | I=17805365061 | J=Total | K=1.708414385e+10 | L=Actual | N=9999 | O=9999 | P=User-Based
+r2981: A=Revenue | B=Total | C=User-Based-Transit | D=Total | E=Total | F=Total | G=- | H=2019 | I=15914818269 | J=Total | K=1.502963048e+10 | L=Actual | N=9999 | O=9999 | P=User-Based
+r2982: A=Revenue | B=Total | C=User-Based-Transit | D=Total | E=Total | F=Total | G=- | H=2020 | I=17483188888 | J=Total | K=1.647631392e+10 | L=Actual | N=9999 | O=9999 | P=User-Based
+r2983: A=Revenue | B=Total | C=User-Based-Transit | D=Total | E=Total | F=Total | G=- | H=2021 | I=19296192904 | J=Total | K=1.688761345e+10 | L=Actual | N=9999 | O=9999 | P=User-Based
+r2984: A=Revenue | B=Total | C=User-Based-Transit | D=Total | E=Total | F=Total | G=- | H=2022 | I=18404430380 | J=Total | K=1.478124676e+10 | L=Actual | N=9999 | O=9999 | P=User-Based
+r2985: A=Revenue | B=Total | C=User-Based-Transit | D=Total | E=Total | F=Total | G=- | H=2023 | I=16241897136 | J=Total | K=1.276081245e+10 | L=Estimate | N=9999 | O=9999 | P=User-Based
+r2986: A=Revenue | B=Total | C=User-Based-Transit | D=Total | E=Total | F=Total | G=- | H=2024 | I=17594219917 | J=Total | K=1.355721387e+10 | L=Actual | N=9999 | O=9999 | P=User-Based
+... column profiles (data rows below Excel row 1):
+  A [cash_flow]: {"non_empty": 2985, "distinct": 3, "value_counts": {"Revenue": 1335, "Expenditure": 1230, "Transfer": 420}}
+  B [own_supporting]: {"non_empty": 2985, "distinct": 4, "value_counts": {"-": 1650, "Own-Source": 695, "Supporting": 475, "Total": 165}}
+  C [user_other]: {"non_empty": 2985, "distinct": 5, "value_counts": {"-": 1650, "Other": 690, "User-Based": 405, "Total": 150, "User-Based-Transit": 90}}
+  D [trust_fund]: {"non_empty": 2985, "distinct": 3, "value_counts": {"Non-Trust Fund": 1800, "Total": 705, "Trust Fund": 480}}
+  E [exp_type]: {"non_empty": 2985, "distinct": 4, "value_counts": {"-": 1620, "Non-capital": 615, "Total": 420, "Capital": 330}}
+  F [gov_level]: {"non_empty": 2985, "distinct": 4, "value_counts": {"Federal": 1065, "State and Local": 945, "Total": 900, "Amtrak": 75}}
+  G [desccription]: {"non_empty": 2985, "distinct": 131, "top_values": {"-": 900, "FAA general fund nongrant outlays": 30, "FAA general fund outlays for grant programs": 30, "Federal  funds transferred to S&L, excluding HTF amounts": 30, "HTF HA excise taxes, excluding transfers which approximate revenues derived from users of ...": 30, "Maritime Administration, US Coast Guard, Federal Maritime Commission general fund outlays ...": 30}}
+  H [year]: {"non_empty": 2985, "numeric": 2985, "min": "2010", "max": "2024", "sum": "6020820", "distinct": 15, "value_counts": {"2015": 200, "2016": 200, "2017": 200, "2018": 200, "2019": 200, "2020": 200, "2021": 200, "2022": 200, "2023": 200, "2024": 200, "2010": 197, "2011": 197, "2012": 197, "2013": 197, "2014": 197}}
+  I [value]: {"non_empty": 2985, "numeric": 2985, "min": "-23100000", "max": "558314711754", "sum": "63929549234768", "distinct": 2353, "top_values": {"0": 81, "30000000": 9, "105000000": 8, "373000000": 8, "104000000": 7, "108000000": 7}}
+  J [mode]: {"non_empty": 2985, "distinct": 8, "value_counts": {"Highways": 840, "Transit": 555, "Air": 450, "Water": 330, "Railroads": 270, "Pipeline": 210, "General": 180, "Total": 150}}
+  K [chained_value]: {"non_empty": 2974, "numeric": 2974, "min": "-19979415", "max": "4.506549305e+11", "sum": "6.066003238e+13", "distinct": 2545, "top_values": {"0": 70, "106000000": 5, "103051350": 4, "110208580": 4, "322914713": 4, "112269613": 3}}
+  L [estimate_actual]: {"non_empty": 2985, "distinct": 2, "value_counts": {"Actual": 2959, "Estimate": 26}}
+  M [deflator]: {"non_empty": 2085, "numeric": 2085, "min": "86.838", "max": "132.802", "sum": "217441.48", "distinct": 43, "top_values": {"100": 140, "102.965": 71, "104.695": 71, "105.131": 71, "108.414": 71, "114.45": 71}}
+  N [gov_level_sort_order]: {"non_empty": 2985, "numeric": 2985, "min": "0", "max": "9999", "sum": "9000270", "distinct": 4, "value_counts": {"0": 1065, "1": 945, "9999": 900, "3": 75}}
+  O [mode_sort_order]: {"non_empty": 2985, "numeric": 2985, "min": "0", "max": "9999", "sum": "1505505", "distinct": 8, "value_counts": {"0": 840, "1": 555, "2": 450, "3": 330, "4": 270, "5": 210, "6": 180, "9999": 150}}
+  P [user_other_grp]: {"non_empty": 2985, "distinct": 4, "value_counts": {"-": 1650, "Other": 690, "User-Based": 495, "Total": 150}}

@@ -1,0 +1,261 @@
+{
+ "rule": "a workbook is given to the generator when its rendering is 4,000 to 70,000 characters (smaller: too little to ask an aggregate of; larger: left out to hold the round near its budget); chars null: the rendering failed",
+ "sources": {
+  "fm_data_bts_gov_commercial_aviation_departures": {
+   "chars": 11353,
+   "generated": true
+  },
+  "fm_data_bts_gov_aggregate_state_transportation_public_financ": {
+   "chars": 18663,
+   "generated": true
+  },
+  "fm_data_energystar_gov_energy_star_certified_residential_dishwasher": {
+   "chars": 35971,
+   "generated": true
+  },
+  "fm_data_marincounty_gov_job_classifications_and_pay_rates": {
+   "chars": 17425,
+   "generated": true
+  },
+  "fm_data_marincounty_gov_code_enforcement": {
+   "chars": 72913,
+   "generated": false
+  },
+  "fm_data_marincounty_gov_delegated_contracts": {
+   "chars": 16702,
+   "generated": true
+  },
+  "fm_data_novascotia_ca_municipal_property_tax_rates": {
+   "chars": 76155,
+   "generated": false
+  },
+  "fm_data_novascotia_ca_crime_statistics_crime_severity_index": {
+   "chars": 10146,
+   "generated": true
+  },
+  "fm_data_smcgov_org_caltrain_stops_09042014": {
+   "chars": 14938,
+   "generated": true
+  },
+  "fm_data_smcgov_org_smc_parks_beaches_open_spaces": {
+   "chars": 68452,
+   "generated": true
+  },
+  "fm_data_sonomacounty_ca_gov_sonoma_county_rebuilding_permits": {
+   "chars": 32227,
+   "generated": true
+  },
+  "fm_data_va_gov_veterans_who_used_va_health_care": {
+   "chars": 20261,
+   "generated": true
+  },
+  "fm_data_va_gov_fy_2021_disability_compensation_recipients_b": {
+   "chars": 12537,
+   "generated": true
+  },
+  "fm_data_va_gov_veterans_who_used_gi_bill_education_benefits": {
+   "chars": 19963,
+   "generated": true
+  },
+  "fm_data_winnipeg_ca_adjudication_results": {
+   "chars": 14018,
+   "generated": true
+  },
+  "fm_data_winnipeg_ca_building_energy_disclosure_project_informati": {
+   "chars": 36420,
+   "generated": true
+  },
+  "fm_datahub_transportation_g_smart_city_challenge_finalists_project_propo": {
+   "chars": 21289,
+   "generated": true
+  },
+  "fm_datahub_transportation_g_weekly_traffic_volume": {
+   "chars": 7300,
+   "generated": true
+  },
+  "fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve": {
+   "chars": 55818,
+   "generated": true
+  },
+  "fm_opendata_fcc_gov_csric_best_practices": {
+   "chars": 36711,
+   "generated": true
+  },
+  "fm_opendata_fcc_gov_provider_table_dec_2017_v2": {
+   "chars": 15811,
+   "generated": true
+  },
+  "fm_opendata_fcc_gov_911_master_psap_registry": {
+   "chars": 15287,
+   "generated": true
+  },
+  "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district": {
+   "chars": 7411,
+   "generated": true
+  },
+  "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district": {
+   "chars": 5364,
+   "generated": true
+  },
+  "fm_uk_food_standards_agenc_food_standards_agency_non_consolidated_p": {
+   "chars": 2814,
+   "generated": false
+  },
+  "fm_uk_department_for_envir_establishments_approved_to_export_animal": {
+   "chars": 10137,
+   "generated": true
+  },
+  "fm_uk_healthcare_quality_i_national_paediatric_diabetes_audit_npda": {
+   "chars": 192338,
+   "generated": false
+  },
+  "fm_uk_department_for_envir_workforce_management_information_defra": {
+   "chars": 49810,
+   "generated": true
+  },
+  "fm_uk_national_institute_f_spend_over_25_000_in_nice": {
+   "chars": 5186,
+   "generated": true
+  },
+  "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp": {
+   "chars": 31163,
+   "generated": true
+  },
+  "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea": {
+   "chars": 5273,
+   "generated": true
+  },
+  "fm_uk_department_for_trans_gb_driving_licence_data": {
+   "chars": 207222,
+   "generated": false
+  },
+  "fm_uk_department_for_busin_building_materials_and_components_statis": {
+   "chars": 154825,
+   "generated": false
+  },
+  "fm_uk_stockport_metropolit_purchase_card_transactions": {
+   "chars": 66176,
+   "generated": true
+  },
+  "fm_uk_food_standards_agenc_biotoxin_official_control_sampling_sched": {
+   "chars": 3560,
+   "generated": false
+  },
+  "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026": {
+   "chars": 60498,
+   "generated": true
+  },
+  "fm_ca_fisheries_and_oceans_current_valid_british_columbia_aquacultu": {
+   "chars": 27061,
+   "generated": true
+  },
+  "fm_ca_immigration_refugees_asylum_claimants_monthly_ircc_updates": {
+   "chars": 51229,
+   "generated": true
+  },
+  "fm_ca_immigration_refugees_operational_processing_monthly_ircc_upda": {
+   "chars": 84641,
+   "generated": false
+  },
+  "fm_qld_environment_tourism_suitable_operator_register_sor_for_envir": {
+   "chars": 12193,
+   "generated": true
+  },
+  "fm_qld_resources_safety_and_upcoming_fireworks_displays": {
+   "chars": 17135,
+   "generated": true
+  },
+  "fm_qld_public_sector_commis_contact_with_lobbyists_register_public_s": {
+   "chars": 672,
+   "generated": false
+  },
+  "fm_qld_premier_and_cabinet_ministerial_office_workforce_data": {
+   "chars": 1914,
+   "generated": false
+  },
+  "fm_qld_premier_and_cabinet_ministerial_hospitality_costs": {
+   "chars": 1461,
+   "generated": false
+  },
+  "fm_qld_police_contract_disclosure_qps_igem": {
+   "chars": 18754,
+   "generated": true
+  },
+  "fm_qld_cross_river_rail_del_cross_river_rail_delivery_authority_cont": {
+   "chars": 25967,
+   "generated": true
+  },
+  "fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre": {
+   "chars": 38096,
+   "generated": true
+  },
+  "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi": {
+   "chars": 67154,
+   "generated": true
+  },
+  "fm_qld_resources_safety_and_rshq_contract_disclosure": {
+   "chars": 55382,
+   "generated": true
+  },
+  "fm_qld_natural_resources_an_transferred_resource_authorities_report": {
+   "chars": 8688,
+   "generated": true
+  },
+  "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha": {
+   "chars": 10661,
+   "generated": true
+  },
+  "fm_qld_queensland_health_mnhhs_contract_disclosure": {
+   "chars": 27552,
+   "generated": true
+  },
+  "fm_qld_primary_industries_fisheries_queensland_reported_interactio": {
+   "chars": 9209,
+   "generated": true
+  },
+  "fm_sanantonio_311_city_services_311_service_calls": {
+   "chars": 3365,
+   "generated": false
+  },
+  "fm_sanantonio_city_government_economic_development_department_incentiv": {
+   "chars": 11104,
+   "generated": true
+  },
+  "fm_sanantonio_city_government_small_business_economic_development_advo": {
+   "chars": 11342,
+   "generated": true
+  },
+  "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c": {
+   "chars": 23896,
+   "generated": true
+  },
+  "fm_www_archives_gov_executive_orders_from_1994_present": {
+   "chars": 34579,
+   "generated": true
+  },
+  "fm_www_archives_gov_presidential_proclamations_from_1994_present": {
+   "chars": 29921,
+   "generated": true
+  },
+  "fm_www_fmc_gov_full_2024_containerized_freight_statistics_m": {
+   "chars": 26849,
+   "generated": true
+  },
+  "fm_www_imls_gov_state_library_administrative_agencies_survey": {
+   "chars": null,
+   "generated": false
+  },
+  "fm_www_mspb_gov_merit_principles_survey_data": {
+   "chars": 82193,
+   "generated": false
+  },
+  "fm_www_occ_gov_enforcement_actions_search": {
+   "chars": 18681,
+   "generated": true
+  },
+  "fm_www_occ_gov_community_reinvestment_act_cra_performance_e": {
+   "chars": 10883,
+   "generated": true
+  }
+ }
+}

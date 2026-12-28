@@ -1,0 +1,42 @@
+{
+ "file": "fm_sanantonio_city_government_small_business_economic_development_advo.xlsx",
+ "sheets": [
+  {
+   "name": "Definitions",
+   "rows": 18,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "M|WBE Utilization Progress",
+   "rows": 8,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "S|M|WBE Utilization by Type",
+   "rows": 29,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "WBE Utilization",
+   "rows": 8,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "ESBE Utilization",
+   "rows": 8,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "S|M|WBE Utilization by Industry",
+   "rows": 47,
+   "cols": 6,
+   "shown_whole": true
+  }
+ ],
+ "chars": 11342
+}

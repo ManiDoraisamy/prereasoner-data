@@ -9,6 +9,132 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The mark's sample: on 246 questions on 46 public workbooks no rule was written from, 211 first answers are right and 11 of the 213 served with no warning are wrong (5.2%); a formula fitted on dev's answers and the sample's serves one fewer of them wrong, inside the fit's own noise, and is not promoted
+
+Branch `claude/mark-and-measurement-45c87b`, on main's fdfe2d16 (engine `2bbc8572353c`, `engine/data/mark.json`
+`4b1de5cf`, gemini-decision-2, Gemini Embedding 2 at 768). One new set with its loader, one new way the dev replay
+reads a set, two tests. No engine file, grader, key, reference or formula changed; nothing promoted, nothing deployed.
+The set was bought on the owner's word (2026-12-27, "Buy it": a new round of answers to set the mark's cuts on answers
+it has not seen, about $5 and the engine's calls, a stop near $10).
+
+**Why it was bought.** The mark formula is fitted on dev's answers and the rules are written from dev's questions, so
+dev flatters the mark twice. The entry "On this project's own questions" below measured by how much on one pair of
+halves: served with no warning and wrong, 2.7% on the halves of fresh dev that are read and 11.0% on the halves that
+are not. Those never-read halves are the keep gate's, so nothing may be fitted or chosen on them. A formula can be
+fitted, or a cut set, on answers off dev only if such answers exist apart from the gate.
+
+**The set** (`regress/sets/fresh_mark`; `manifest.json` `fa00c89a`, `questions.jsonl` `aa2d4d8a`). 246 questions on 46
+public government workbooks (21 CSV, 25 XLSX; US federal and local, UK, Canadian, Queensland), made by fresh dev's
+third-round pipeline: a model writes six questions a workbook with a program each, a key is the program's result where
+it matches the stated answer, and a second pass shown no answer must reach it with a program of its own. The sources
+were listed by program from catalogs (Socrata's directory, CKAN catalogs' XLSX resources, federal agencies'
+data.json), two a publisher at most, and none stands on a host, url, landing page, view, file-name pattern or file
+hash of an earlier fresh set (`scripts/check_overlap.py`). Of 64 sources 50 rendered within the generator's bounds;
+of 288 candidates 254 matched their stated answer and 250 passed the second pass; 246 were kept, on the 46 workbooks
+with three or more (two workbooks under a share-alike licence were left out). It is walled: its questions, its
+pipeline's files and a run's per-question records are read by programs and never opened.
+
+**How it is read.** `python -m regress.run_dev_decisions --sets freshmark`: the one selection on each workbook whole,
+fresh dev's parity form. The set is answered only when named and is held to no reference, so no change has a
+difference on it to explain; the run prints counts and no line for a question, and refuses `--keep`, `--ids`,
+`--stages` and `--served` (`tests/test_dev_runner.py`). It was answered with recording on (tag `fm-main`, the tree
+dirty with this change's `regress/` and `tests/` files only: 246 answered, no miss, no error, 2,639 Decisions calls
+kept in `regress/sets/calls/2026-12-28-fm-main-freshmark-48840.jsonl.gz`), then twice from those calls with no key:
+the same counts, no call sent, no vector read.
+
+| First answers, the formula in place | The sample | Dev (the four sets the formula is fitted on) | Fresh dev's find halves, each workbook whole | Their never-read halves, as the sidebar sends them |
+|---|---|---|---|---|
+| Questions answered | 246 | 1,339 | 301 | 296 |
+| First answer right | 211 (85.8%) | 1,179 (88.1%) | 255 (84.7%) | 219 (74.0%) |
+| Served with no warning | 213 | 1,171 | 252 | 237 |
+| Served with no warning and wrong | 11 (5.2%) | 44 (3.8%) | 7 (2.8%) | 26 (11.0%) |
+| Very likely correct, right | 114 of 115 | 382 of 383 | 90 of 90 | 102 of 102 |
+| Likely correct, right | 88 of 98 | 745 of 788 | 155 of 162 | 109 of 135 |
+| Likely wrong, right | 8 of 20 | 47 of 103 | 9 of 28 | 5 of 30 |
+| Very likely wrong, right | 1 of 13 | 5 of 65 | 1 of 21 | 3 of 28 |
+| Wrong first answers warned of or retried | 24 of 35 | 116 of 160 | 39 of 46 | 50 of 76 |
+| The four levels order right above wrong (AUC, a level's answers tied) | 0.898 | 0.889 | 0.938 | 0.892 |
+
+The dev columns are the references kept at fdfe2d16; the never-read halves are the keep gate's read of that commit
+(`mm-land-judge`, through the served entry), counted by program, no new look. The sample's share served with no
+warning and wrong, 5.2%, has a 95% interval of 2.9% to 9.0%. It is not told apart from dev's 3.8% (Fisher's exact
+test over the questions, p = 0.34) or the find halves' 2.8% (p = 0.23), and it is below the never-read halves' 11.0%
+(p = 0.026); first answers right, 85.8%, stand with the find halves' (p = 0.72) and above the never-read halves'
+(p = 0.0009). A workbook's questions are not independent, so each p understates the doubt. The 11 answers stand on 7 of
+the 46 workbooks, 4 of them on one, and 10 of the 11 carry "likely correct".
+
+The file type is not what parts the sample from the never-read halves. There an answer served with no warning is wrong
+as often on a CSV as on an XLSX (6 of 49 and 20 of 188, 54 and 242 questions); on the sample 3 of 102 and 8 of 111
+(114 and 132 questions, first answers right 105 and 106). What is known to differ is where the workbooks come from:
+the never-read halves were split by workbook out of fresh dev's own source lists, the sample's are other publishers'
+tables listed from catalogs, and it was read whole through the one selection where the halves were read as the sidebar
+sends them through the served entry (on the find halves the two forms read alike, the entry below). Which of these
+makes the difference is not measured here.
+
+**The fit tried on it** (experiment `2026-12-28-off-dev-sample`, its contract written before the sample was answered;
+`training/marks/data/experiments/`, not in git). Hypothesis: the formula's 57 facts fitted on dev's decisions and the
+sample's rank answers off dev better than fitted on dev's alone. One variable, the rows. `training/marks/fit.py`'s own
+functions throughout: C 0.05, ten folds by workbook, the serving rule, and cuts that hold each set's own count of each
+mark, so an arm is judged by which answers it warns of and never by how many.
+
+| Out of fold, at the records' count of each mark | The sample: no warning and wrong, of 213 | The sample: right, warned of or retried | Dev: no warning and wrong, of 1,171 | Dev: right, warned of or retried | AUC of the stock list's decisions, sample and dev |
+|---|---|---|---|---|---|
+| The formula in place (fitted on dev: in sample there) | 11 | 9 | 44 | 52 | 0.960, 0.946 |
+| Its facts refitted on dev (the sample by the formula of all of dev) | 13 | 10 | 52 | 59 | 0.958, 0.933 |
+| Refitted on dev and the sample | 10 | 8 | 52 | 59 | 0.961, 0.930 |
+
+By their letter the contract's two offline gates pass: on the sample the candidate serves fewer answers wrong with no
+warning than the formula in place and warns of no more right ones (10 against 11, 8 against 9), and on dev it is no
+worse than the same facts refitted on dev alone (52 and 59, both). The difference is one answer. With the workbooks
+divided into 5, 8, 12, 15, 20 and 30 folds in place of ten, the same arm gives 9 to 11 on the sample (right answers
+warned of, 7 to 9) and 50 to 53 on dev: how the folds fall moves it as far as the sample's rows do. Dev's own figure
+owes 8 answers to being fitted on: out of fold the same facts serve 52 wrong with no warning where the formula in
+place shows 44.
+
+**Decision: not promoted, and the look at the never-read sets the contract allows next was not taken.** A candidate
+whose whole measured difference is one answer of 213 cannot show a fall on the never-read sets that their own noise
+would not also give; a look is spent whatever it shows; and the engine it would be promoted for is replaced by the
+next build, whose formula is fitted on that build's own records. `engine/data/mark.json` stands, and the fit reads the
+four dev references alone (`training/marks/fit.py` is unchanged).
+
+**What other cuts would give** (the formula in place, where "likely correct" begins moved, its other two cuts as they
+are). Reported and not acted on: where the level begins is a choice of how many right answers may be warned of for
+each wrong one caught, which the fit leaves alone by holding the counts.
+
+| "Likely correct" begins at | The sample: no warning and wrong | The sample: right, warned of or retried | Dev: no warning and wrong | Dev: right, warned of or retried |
+|---|---|---|---|---|
+| 0.710 (in place) | 11 of 213 | 9 | 44 of 1,171 | 52 |
+| 0.75 | 9 of 207 | 11 | 42 of 1,163 | 58 |
+| 0.80 | 8 of 205 | 12 | 39 of 1,148 | 69 |
+| 0.90 | 7 of 203 | 12 | 32 of 1,079 | 130 |
+| 0.93 | 5 of 193 | 17 | 17 of 988 | 204 |
+| 0.95 | 5 of 187 | 21 | 12 of 901 | 286 |
+
+Between 0.71 and 0.90 the sample holds ten answers, six of them right; dev holds 93, 80 right. Ten answers are too few
+to move a cut on.
+
+**What it tells.**
+
+- On other publishers' workbooks, none ever used for a rule, the levels mean about what they mean on dev: "very
+  likely correct" is right 114 times of 115, and an answer served with no warning is wrong about one time in twenty.
+- The one in nine of the never-read halves is not what every workbook off dev gives. Both readings stand; the sample
+  does not explain the halves.
+- More answers of this kind do not make the formula rank better. Its 57 facts fitted on 18% more rows, from workbooks
+  it had never seen, order the sample's answers as the formula in place does (AUC 0.961 and 0.960).
+
+**Spend.** Generation: 100 calls to gemini-3.8-flash on Vertex (50 to write, 50 to check, none failed), 1,551,664
+prompt tokens and 537,858 output and thinking tokens, $4.78 at the pipeline's assumed prices ($1 and $6 a million,
+above list; an estimate, not a billing figure; `manifest.json` `gemini_usage`). The engine: 2,639 Decisions calls of
+7,048,870 tokens, $0.70 at $0.10 a million (`regress/run_public.py` `PRICES`), and 29,924 text vectors read once from
+the embedding endpoint (cells of at most 512 characters; not priced here). $5.48 priced, under the bound.
+
+**Not done, not verified.** The sample was not read through the served entry (`regress/run_frozen.py` does not read
+it). Its text vectors are in this machine's store only (the archive's vectors group was not packed): a replay
+elsewhere reads them from the endpoint again under `--record`. The keep gate was not read for this change. It changes
+how no answer is graded, but three of the measure's four hashes move with it (`regress/eval_sets.py`,
+`regress/run_dev_decisions.py`, the new set's files), so the next change that keeps a reference reads both sides of
+its gate on these files. The dev references replay at parity on it (the seven sets, recorded calls).
+
 ## The mark and measurement branch on main: no answer's grade and no mark's level moves on 1,960 never-read questions, no pick, level or read-as line on 1,910 dev and demo questions; the keep gate on the landing files 0 won, 0 lost, unwarned wrong 168 = 168 of 1,896, kept, no accuracy gain claimed; the one answer reader counts 168 where main's grader counted 171 on the same answers (2026-12-28)
 
 Commit d40ac875 with this entry's commit: main's 0bf544d0 and the branch `claude/mark-and-measurement-45c87b`, whose

@@ -1,0 +1,13 @@
+{
+ "file": "fm_data_bts_gov_aggregate_state_transportation_public_financ.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 2985,
+   "cols": 16,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 18663
+}

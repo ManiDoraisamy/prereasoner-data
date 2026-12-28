@@ -1,0 +1,35 @@
+{
+ "id": "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea",
+ "answers": [
+  {
+   "id": "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea#1",
+   "answer": "348476.75",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea.xlsx', sheet_name='List_Frame')\namount_col = [c for c in df.columns if 'Amount' in str(c)][0]\nsupplier_col = [c for c in df.columns if 'Supplier' in str(c) and 'VAT' not in str(c)][0]\n\ngcc_df = df[df[supplier_col].astype(str).str.strip() == 'Gloucestershire County Council']\nresult = float(gcc_df[amount_col].sum())"
+  },
+  {
+   "id": "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea#2",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea.xlsx', sheet_name='List_Frame')\namount_col = [c for c in df.columns if 'Amount' in str(c)][0]\nresult = int((pd.to_numeric(df[amount_col], errors='coerce') >= 100000).sum())"
+  },
+  {
+   "id": "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea#3",
+   "answer": "55603.50333333333",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea.xlsx', sheet_name='List_Frame')\namount_col = [c for c in df.columns if 'Amount' in str(c)][0]\nexpense_type_col = [c for c in df.columns if 'Expense type' in str(c)][0]\n\nsub = df[df[expense_type_col].astype(str).str.strip() == 'STAFFFlow']\nresult = float(pd.to_numeric(sub[amount_col], errors='coerce').mean())"
+  },
+  {
+   "id": "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea#4",
+   "answer": "51068.96",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea.xlsx', sheet_name='List_Frame')\namount_col = [c for c in df.columns if 'Amount' in str(c)][0]\narea_col = [c for c in df.columns if 'Expense area' in str(c)][0]\n\nsub = df[df[area_col].astype(str).str.strip() == 'Capital Project Control']\nresult = float(pd.to_numeric(sub[amount_col], errors='coerce').mean())"
+  },
+  {
+   "id": "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea#5",
+   "answer": "FAIRVIEW HEALTH LTD",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea.xlsx', sheet_name='List_Frame')\namount_col = [c for c in df.columns if 'Amount' in str(c)][0]\nsupplier_col = [c for c in df.columns if 'Supplier' in str(c) and 'VAT' not in str(c)][0]\n\ndf[amount_col] = pd.to_numeric(df[amount_col], errors='coerce')\nidx = df[amount_col].idxmax()\nresult = str(df.loc[idx, supplier_col]).strip()"
+  },
+  {
+   "id": "fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea#6",
+   "answer": "[\"Gloucestershire County Council\", \"90205 Glos Hospitals NHS Foundation Trust\", \"FAIRVIEW HEALTH LTD\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea.xlsx', sheet_name='List_Frame')\namount_col = [c for c in df.columns if 'Amount' in str(c)][0]\nsupplier_col = [c for c in df.columns if 'Supplier' in str(c) and 'VAT' not in str(c)][0]\n\ndf[amount_col] = pd.to_numeric(df[amount_col], errors='coerce')\ndf = df.dropna(subset=[supplier_col, amount_col])\ntop3 = df.groupby(supplier_col)[amount_col].sum().nlargest(3)\nresult = list(top3.index)"
+  }
+ ]
+}

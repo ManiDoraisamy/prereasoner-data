@@ -1,0 +1,32 @@
+FILE fm_uk_gloucestershire_heal_spend_over_25_000_in_gloucestershire_hea.xlsx (Excel workbook) with 1 sheet(s): ["List_Frame"]
+
+### Sheet "List_Frame": 28 rows x 9 columns (Excel rows 1..28, columns A..I)
+(whole sheet shown; Excel row numbers)
+r1: A=Department Family | B=Entity | C=Date | D=Expense type | E=Expense area | F=Supplier | G=Transaction number | H=Amount in sterling £s (Incl VAT) | I=Supplier VAT registration number
+r2: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-03 | D=Computer Software / License  Fees | E=RIO | F=Servelec Healthcare Limited | G=473735 | H=25492.8
+r3: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-07 | D=Building - Equipment & Materials | E=Capital Project Control | F=Keitone Building Services | G=473945 | H=90630
+r4: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-07 | D=NHS FT Clinical Tests Recharge | E=CW - W/Lwn Treatment Suite | F=90205 Glos Hospitals NHS Foundation Trust | G=474034 | H=28733.33
+r5: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-07 | D=Non - Healthcare NHS Foundation Trust | E=Pharmacy - Inpatient | F=90205 Glos Hospitals NHS Foundation Trust | G=474035 | H=61173
+r6: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-07 | D=NHS FT Finance Serv | E=Finance and Commerce Management | F=90205 Glos Hospitals NHS Foundation Trust | G=474036 | H=30578
+r7: A=NHS | B=Gloucestershire Health and Care NHSFT | D=Professional Fees | E=Finance and Commerce Management
+r8: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-10 | D=Contractual Clinical Services | E=CYPS Subcontracting | F=Teens in Crisis | G=474403 | H=27679
+r9: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-10 | D=Non - Healthcare NHS Foundation Trust | E=Pharmacy - Inpatient | F=90205 Glos Hospitals NHS Foundation Trust | G=474452 | H=61173
+r10: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-10 | D=NHS FT Clinical Tests Recharge | E=CW - W/Lwn Treatment Suite | F=90205 Glos Hospitals NHS Foundation Trust | G=474453 | H=28733.33
+r11: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-14 | D=Building - External Contracts | E=Capital Project Control | F=King Builders Gloucester Limited | G=474746 | H=36025.68
+r12: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-17 | D=Contract : Estates Service | E=Maintenance - Acorn House | F=Lorne Stewart Plc | G=474843 | H=43485.41
+r13: A=NHS | B=Gloucestershire Health and Care NHSFT | D=Merger Transfer Costs | E=Payables - Manual
+r14: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-17 | D=STAFFFlow | E=Payables - Manual | F=Liaison Financial SVS Clients A/C | G=475257 | H=90390.92
+r15: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-17 | D=STAFFFlow | E=Payables - Manual | F=Liaison Financial SVS Clients A/C | G=475259 | H=42826.34
+r16: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-24 | D=External Data Contracts | E=Datix costs | F=Datix Limited | G=475422 | H=67160.09
+r17: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-24 | D=Social Services: Clients Placement Costs | E=Community Care Placements 18/19 | F=Gloucestershire County Council | G=475511 | H=129478.4
+r18: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-24 | D=Social Services: Clients Placement Costs | E=Community Care Placements 19/20 | F=Gloucestershire County Council | G=475543 | H=124844.41
+r19: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-24 | D=Free Nurse/Continuing Care | E=Payables - Manual | F=Medacs Healthcare Services PLC | G=475647 | H=29333.63
+r20: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-24 | D=Building - Equipment & Materials | E=Capital Project Control | F=Keitone Building Services | G=475717 | H=26551.2
+r21: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-28 | D=Social Services: Clients Placement Costs | E=Community Care Placements 18/19 | F=Gloucestershire County Council | G=475800 | H=94153.94
+r22: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-28 | D=VAT Recovered | E=VAT | F=Gloucestershire Health and Care NHS FT Pr GCS | G=475835 | H=80945.35
+r23: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-31 | D=Building  Contracts | E=Maintenance - Avon House | F=Lorne Stewart Plc | G=476057 | H=85508
+r24: A=NHS | B=Gloucestershire Health and Care NHSFT | C=2020-01-31 | D=STAFFFlow | E=Payables - Manual | F=Liaison Financial SVS Clients A/C | G=476124 | H=33593.25
+r25: A=Department of Health | B=Gloucestershire Health & Care NHS FT | C=13-JAN-2020 | D=Med & Surg Maint Contract | E=Endoscopy - Stroud | F=NHS SUPPLY CHAIN (SCCL) MAINTENANCE | G=0010061929 | H=114747.52 | I=290885854
+r26: A=Department of Health | B=Gloucestershire Health & Care NHS FT | C=27-JAN-2020 | D=Drugs | E=HIV | F=LLOYDS PHARMACY CLINICAL HOMECARE | G=0010062660 | H=38841.98
+r27: A=Department of Health | B=Gloucestershire Health & Care NHS FT | C=20-JAN-2020 | D=Gross Redundancy Payments | E=GCS Senior Executives | F=NHS BUSINESS SERVICES AUTHORITY | G=0010063407 | H=80267.19
+r28: A=Department of Health | B=Gloucestershire Health & Care NHS FT | C=27-JAN-2020 | D=Drugs | E=Pharmacy | F=FAIRVIEW HEALTH LTD | G=0010064154 | H=207143.46 | I=979684434

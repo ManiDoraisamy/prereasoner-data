@@ -1,0 +1,13 @@
+{
+ "file": "fm_data_marincounty_gov_job_classifications_and_pay_rates.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 644,
+   "cols": 16,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 17425
+}

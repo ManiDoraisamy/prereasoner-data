@@ -2,7 +2,12 @@
 WikiTableQuestions dev sample, DataBench dev, our fresh dev set, the tabs set, 134 questions each asked with one tab
 of several open, and the dated set, 343 questions of which most say what day they are asked on; regress/eval_sets.py
 loads them) and the demo gate's
-91 questions, each held to its measured reference. No frozen set is read.
+91 questions, each held to its measured reference. No frozen set is read. One set more is answered only when it is
+named (--sets freshmark): the mark's sample (regress/sets/fresh_mark, 246 questions on 46 public workbooks no rule was
+written from), whole files as fresh dev's. It is walled: held to no reference, so that no change has a difference on
+it to explain; its run prints counts alone, never a line for a question; its records (the run's own file, each
+decision with its facts, as a dev set's) are read by programs, for the mark's fit and for totals, and neither they
+nor its questions are opened for development.
 
 Every question runs through engine/tables.py TableQuery.select_query (no active sheet) on the request tables of its
 workbook, each table's grid the tab its loader built; engine.llm.DECISIONS_TRANSPORT is replaced by a replay of the
@@ -82,6 +87,8 @@ usage: python -X utf8 -m regress.run_dev_decisions [--sets messy,freshdev] [--li
        no question. These sets are kept at parity; they decide no keep. A replay without --record never calls a model:
        a body the recorded answers lack, the retry's too, is a miss; --resume asks every miss and error again.
                                                    [--served]
+       python -X utf8 -m regress.run_dev_decisions --sets freshmark [--record] [--tag NAME] [--limit N] [--resume]
+       the mark's sample, counts alone: no --keep, --ids, --stages or --served.
 """
 from __future__ import annotations
 
@@ -125,6 +132,9 @@ SERVED_UPLOAD = {way: eval_sets.SETS / "dev_decisions" / f"served_upload_{way}" 
 DEMO_MAPS = eval_sets.SETS / "demo_maps"
 RETRY_CALLS = eval_sets.SETS / "retry_calls"
 SETS = ("messy", "wtq", "databench", "freshdev", "tabs", "dated", "demo")
+# The mark's sample (regress/sets/fresh_mark): answered only when named, and held to no reference, so that no change
+# has a difference on it to explain and nothing leads anyone to its questions. Its run prints counts alone.
+WALLED = ("freshmark",)
 # The fields of a record that the reference keeps (its timing and comparison are the run's own)
 KEPT = ("id", "set", "kind", "label", "mark", "listed", "listed_answer", "listed_right", "choose_p", "pick", "read_as", "error", "miss", "convert_to", "calls", "level",
         "list", "form", "shape", "decided", "as_served", "served_right")
@@ -251,7 +261,7 @@ def csv_text(rows) -> str:
 # How each dev set's workbooks reach a client that uploads them (--upload): a workbook file, a live host's cells, a CSV.
 # Two sets are sent so in every run: the tabs set, which asks each question with one tab open, as the sidebar alone names
 # one, and the dated set, whose questions a caller of the API asks, with its tables as CSV text.
-UPLOADS = {"freshdev": "file", "messy": "grids", "wtq": "csv", "databench": "csv", "tabs": "sidebar", "dated": "csv"}
+UPLOADS = {"freshdev": "file", "messy": "grids", "wtq": "csv", "databench": "csv", "tabs": "sidebar", "dated": "csv", "freshmark": "file"}
 ALWAYS_SENT = ("tabs", "dated")
 # --upload sidebar: a workbook file as the Google Sheets sidebar sends it, read by the add-on's own code
 # (sheets-addon/Code.js, run by regress/upload_sheets.js): its visible tabs that hold rows, the tab in view first, as many
@@ -488,7 +498,8 @@ def items_of(name, limit):
     with capturing():
         source = (eval_sets.messy() if name == "messy" else eval_sets.wtq_dev_sample() if name == "wtq"
                   else eval_sets.fresh_dev() if name == "freshdev" else eval_sets.tabs() if name == "tabs"
-                  else eval_sets.dated() if name == "dated" else eval_sets.databench("dev", max_rows=60000))
+                  else eval_sets.dated() if name == "dated" else eval_sets.fresh_mark() if name == "freshmark"
+                  else eval_sets.databench("dev", max_rows=60000))
     return [item for item in source if item.label == "gold"][:limit]
 
 
@@ -1389,7 +1400,7 @@ def compare(row: dict, held: dict, name: str) -> None:
     theirs = held.get(row["id"])
     differs = []
     row.pop("reference_label", None)
-    if unmeasured(row):
+    if unmeasured(row) or name in WALLED:     # a walled set is held to no reference: nothing of it differs
         row["differs"] = []
         return
     if theirs is None or unmeasured(theirs):
@@ -1772,8 +1783,12 @@ def main() -> int:
     args = parser.parse_args()
     check_sqlite()
     names = args.sets.split(",")
-    if any(name not in SETS for name in names):
-        raise SystemExit(f"sets are {SETS}")
+    if any(name not in SETS + WALLED for name in names):
+        raise SystemExit(f"sets are {SETS + WALLED}")
+    walled = [name for name in names if name in WALLED]
+    if walled and (args.keep or args.ids or args.stages or args.served):
+        raise SystemExit(f"{', '.join(walled)} is read for its counts alone: it is held to no reference (no --keep), and no question of it "
+                         "is chosen (--ids), diagnosed (--stages) or asked through the served entry (--served)")
     if args.keep and (args.limit or args.resume or args.ids):
         raise SystemExit("a reference is a whole set measured in one run: --keep takes no --limit, --ids or --resume")
     args.kept_on = (None, None)
@@ -1820,7 +1835,7 @@ def main() -> int:
         stack_observed.enter_context(observed)
     for name in names:
         items = chosen(demo_items(args.limit) if name == "demo" else items_of(name, args.limit), args.ids)
-        held = reference(name)
+        held = {} if name in WALLED else reference(name)
         target = out / f"{name}.jsonl"
         measured = []
         if args.resume and target.exists():     # what a resumed read keeps, as --served's (asked_again): a miss or an error is asked again
@@ -1892,7 +1907,7 @@ def main() -> int:
                 sink.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
                 sink.flush()
                 measured.append(row)
-                if row["miss"] is not None:
+                if row["miss"] is not None and name not in WALLED:     # a walled set's misses are counted, none named
                     print(f"MISS {name} {item.id}: {row['miss']} (body in {out / 'misses'})", flush=True)
                 elif differs:
                     print(f"MISMATCH {name} {item.id}: {'; '.join(differs)}", flush=True)
@@ -1937,7 +1952,10 @@ def main() -> int:
     if vectors is not None:
         print(f"vectors read live: {vectors.read_live}", flush=True)
     clean = all(counts["misses"] == 0 and counts["mismatches"] == 0 and counts["errors"] == 0 and counts["whole"] for counts in totals.values())
-    print("parity" if clean else "NOT at parity", flush=True)
+    if len(walled) == len(names):     # nothing here was held to a reference: the run says whether it is whole, never parity
+        print("answered whole (held to no reference)" if clean else "NOT whole", flush=True)
+    else:
+        print("parity" if clean else "NOT at parity", flush=True)
     return 0 if clean else 1
 
 

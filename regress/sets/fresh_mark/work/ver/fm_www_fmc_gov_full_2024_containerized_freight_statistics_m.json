@@ -1,0 +1,25 @@
+{
+ "id": "fm_www_fmc_gov_full_2024_containerized_freight_statistics_m",
+ "answers": [
+  {
+   "id": "fm_www_fmc_gov_full_2024_containerized_freight_statistics_m#1",
+   "answer": "1489649",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_www_fmc_gov_full_2024_containerized_freight_statistics_m.xlsx', sheet_name='US Ports')\nhouston_exports = df[df['Port Name'].str.contains('Houston', case=False, na=False)]['Laden Exports'].sum()\nresult = int(houston_exports)"
+  },
+  {
+   "id": "fm_www_fmc_gov_full_2024_containerized_freight_statistics_m#3",
+   "answer": "314790.75",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_www_fmc_gov_full_2024_containerized_freight_statistics_m.xlsx', sheet_name='US Ports')\nsavannah_empty_exports = df[df['Port Name'].str.contains('Savannah', case=False, na=False)]['Empty Exports']\nresult = float(savannah_empty_exports.mean())"
+  },
+  {
+   "id": "fm_www_fmc_gov_full_2024_containerized_freight_statistics_m#5",
+   "answer": "[\"CMACGM\", \"MSC\", \"MAERSK\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_www_fmc_gov_full_2024_containerized_freight_statistics_m.xlsx', sheet_name='Ocean Carriers')\nq1_df = df[df['Quarter, Year'] == 'Q1 2024']\ntop_3 = q1_df.sort_values(by='Laden Exports', ascending=False).head(3)['Carrier Name'].tolist()\nresult = top_3"
+  },
+  {
+   "id": "fm_www_fmc_gov_full_2024_containerized_freight_statistics_m#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_www_fmc_gov_full_2024_containerized_freight_statistics_m.xlsx', sheet_name='US Ports')\nla_imports = df[df['Port Name'].str.contains('Los Angeles', case=False, na=False)]['Laden Imports'].sum()\nlb_imports = df[df['Port Name'].str.contains('Long Beach', case=False, na=False)]['Laden Imports'].sum()\nresult = 'yes' if la_imports > lb_imports else 'no'"
+  }
+ ]
+}

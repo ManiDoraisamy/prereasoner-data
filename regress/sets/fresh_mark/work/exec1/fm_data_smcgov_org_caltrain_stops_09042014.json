@@ -1,0 +1,90 @@
+{
+ "id": "fm_data_smcgov_org_caltrain_stops_09042014",
+ "file": "fm_data_smcgov_org_caltrain_stops_09042014.csv",
+ "questions": [
+  {
+   "question": "how many northbound platforms are in fare zone 2",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_caltrain_stops_09042014.csv')\nresult = int(len(df[(df['zone_id'] == 2) & (df['platform_c'] == 'NB')]))",
+   "qid": "fm_data_smcgov_org_caltrain_stops_09042014#1",
+   "pass1": true,
+   "result": 9,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "sum of zone ids for all northbound platforms",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "92",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_caltrain_stops_09042014.csv')\nresult = int(df[df['platform_c'] == 'NB']['zone_id'].sum())",
+   "qid": "fm_data_smcgov_org_caltrain_stops_09042014#2",
+   "pass1": true,
+   "result": 92,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average latitude across all stops located in fare zone 5?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "37.26824125",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_caltrain_stops_09042014.csv')\nresult = float(df[df['zone_id'] == 5]['stop_lat'].mean())",
+   "qid": "fm_data_smcgov_org_caltrain_stops_09042014#3",
+   "pass1": true,
+   "result": 37.268241249999996,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average latitude of northbound platforms in zone 1",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "37.7061088",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_caltrain_stops_09042014.csv')\nresult = float(df[(df['zone_id'] == 1) & (df['platform_c'] == 'NB')]['stop_lat'].mean())",
+   "qid": "fm_data_smcgov_org_caltrain_stops_09042014#4",
+   "pass1": true,
+   "result": 37.706108799999996,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between northbound and southbound platforms, which direction has more stops recorded in the dataset?",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "SB",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_caltrain_stops_09042014.csv')\ncounts = df['platform_c'].value_counts()\nresult = 'SB' if counts.get('SB', 0) > counts.get('NB', 0) else 'NB'",
+   "qid": "fm_data_smcgov_org_caltrain_stops_09042014#5",
+   "pass1": true,
+   "result": "SB",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Are there any passenger stops in the dataset assigned to fare zone 7?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_caltrain_stops_09042014.csv')\nresult = 'yes' if (df['zone_id'] == 7).any() else 'no'",
+   "qid": "fm_data_smcgov_org_caltrain_stops_09042014#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "fm_opendata_fcc_gov_csric_best_practices",
+ "answers": [
+  {
+   "id": "fm_opendata_fcc_gov_csric_best_practices#1",
+   "answer": "60",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_csric_best_practices.csv')\nresult = int(df['government'].sum())"
+  },
+  {
+   "id": "fm_opendata_fcc_gov_csric_best_practices#2",
+   "answer": "573",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_csric_best_practices.csv')\nresult = int(df[df['priority'] == 'Critical']['priority_1_2_3'].sum())"
+  },
+  {
+   "id": "fm_opendata_fcc_gov_csric_best_practices#3",
+   "answer": "1.73",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_csric_best_practices.csv')\nresult = round(float(df['priority_1_2_3'].mean()), 2)"
+  },
+  {
+   "id": "fm_opendata_fcc_gov_csric_best_practices#4",
+   "answer": "700",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_csric_best_practices.csv')\nresult = int(df[df['priority'] == 'Highly Important']['priority_1_2_3'].sum())"
+  },
+  {
+   "id": "fm_opendata_fcc_gov_csric_best_practices#5",
+   "answer": "Important",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_csric_best_practices.csv')\nresult = str(df['priority'].value_counts().idxmax())"
+  },
+  {
+   "id": "fm_opendata_fcc_gov_csric_best_practices#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_csric_best_practices.csv')\nresult = 'yes' if df['internet_data'].sum() > df['cable'].sum() else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+FILE fm_qld_police_contract_disclosure_qps_igem.xlsx (Excel workbook) with 2 sheet(s): ["Contract Disclosure Template", "Mandatory data fields"]
+
+### Sheet "Contract Disclosure Template": 2994 rows x 25 columns (Excel rows 1..2994, columns A..Y)
+merged cells: F3:G3, A4:C4, I9:L9, A5:C5, A8:C8, A6:C6, A3:C3, A7:C7
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=CONTRACT DISCLOSURE PUBLISHING TEMPLATE
+r2: (blank)
+r3: A=Legend | F=Terminology/Acronyms
+r4: A=Mandatory for all contracts over $10,000 | F=OCDS | G=Open Contracting Data Standard
+r5: A=Mandatory for contracts over $500,000 additional field to complete | F=KDS | G=Key Data Set
+r6: A=Mandatory for goods and services contracts over $500,000 and construction services contrac... | F=FTA | G=Free-trade Agreement
+r7: A=Mandatory for contracts over $10 million additional fields to complete | F=Chapter | G=Article 15.10 (CPTPP)
+r8: A=Optional fields recommended for comprehensive recordkeeping
+r9: I=DROP DOWN LISTS FOR THESE (4) FIELDS REPRESENT MANDATORY COMPLIANT RESPONSES AND ARE NOT T...
+r10: A=Description | B=Agency (Dept or Stat Body) | C=Agency address | D=Contract description/name | E=Award contract date | F=Contract value | G=Supplier name | H=Supplier address | I=Variation to contract (Yes/No) | J=Specific confidentiality provision used | K=Procurement method | L=Reason for use of limited tendering | M=Form of contract | N=Number of offers sought | O=Evaluation criteria and weightings | P=Deliverables | Q=Contract milestones | R=Contract performance management | S=Contract reference number | T=Contract category group | U=Parent contract number/SOA | V=Variation comments | W=Commence date | X=Supplier ABN | Y=Finish date
+r11: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=CONTINGENT LABOUR | E=2021-07-31 | F=73920 | G=AREIVIR CONSULTING PTY LTD | H=77 VARDON ST,WILSTON,4051 | I=YES | J=NO
+r12: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=GPS TRACKING | E=2021-07-31 | F=1058622.4 | G=VENTIA AUSTRALIA PTY LTD | H=L 8  80 PACIFIC HWY,NORTH SYDNEY,2060 | I=YES | J=NO | K=Selective
+r13: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=SUPPLY OF SECURITY SERVICES | E=2021-07-31 | F=5654999.999 | G=RRMC PTY LIMITED | H=2  23 SCOTT ST,CAIRNS,4870 | I=YES | J=NO | K=Selective
+r14: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=SUPPLY OF SECURITY SERVICES | E=2021-07-31 | F=8111589.596 | G=SECURECORP (QLD) PTY LTD | H=11 COMPARK CCT,MULGRAVE,3170 | I=YES | J=NO | K=Selective
+r15: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=SUPPLY OF SECURITY SERVICES | E=2021-07-31 | F=11636858.8 | G=AUSTRALIAN INDIGENOUS SECURITY | H=6/258 ROSS RIVER RD,AITKENVALE,4814 | I=YES | J=NO | K=Selective | M=Purchase Order | N=1 | O=N/A | P=N/A | Q=N/A | R=Annual
+r16: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=SUPPLY OF REFERRAL MANAGEMENT BUSINESS SYSTEM | E=2021-07-31 | F=309513.776 | G=INFOXCHANGE | H=33 ELIZABETH ST,RICHMOND,3121 | I=YES | J=NO
+r17: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=VEHICLE ANCILLARIES SERVICES | E=2021-07-31 | F=12885.268 | G=VEHIQA AUSTRALIA PTY LTD | H=41B CHARLES ULM PL,EAGLE FARM,4009 | I=YES | J=NO
+r18: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=ICT SERVICES | E=2021-07-31 | F=85800 | G=M & T RESOURCES PTY LTD | H=L 8  140 WILLIAM ST,MELBOURNE,3000 | I=YES | J=NO
+r19: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=ICT SERVICES | E=2021-07-31 | F=75900 | G=M & T RESOURCES PTY LTD | H=L 8  140 WILLIAM ST,MELBOURNE,3000 | I=YES | J=NO
+r20: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=ICT SERVICES | E=2021-07-31 | F=47685 | G=VIRTECH.COM.AU PTY LTD | H=U 1  52 NEWHEATH DR,ARUNDEL,4214 | I=YES | J=NO
+r21: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=CONTINGENT LABOUR | E=2021-07-31 | F=38500 | G=PM CONSULTING (QLD) PTY LTD | H=PO BOX 339,4051,GRANGE | I=YES | J=NO
+r22: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=CONTINGENT LABOUR | E=2021-07-31 | F=41630.16 | G=HAYS SPECIALIST RECRUITMENT | H=PO BOX GP 3868,2001,SYDNEY | I=YES | J=NO
+r23: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=CONTINGENT LABOUR | E=2021-07-31 | F=20882.939 | G=HAYS SPECIALIST RECRUITMENT | H=PO BOX GP 3868,2001,SYDNEY | I=YES | J=NO
+r24: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=SUPPLY AND INSTALLATION OF AIR CONDITIONING UNITS TO PRISONER CONTAINMENT MODULES | E=2021-07-31 | F=39174.894 | G=MR COOL PTY LTD | H=41 BLACK ST,MILTON,4064 | I=YES | J=NO
+r25: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=AMMUNITION | E=2021-07-31 | F=31020 | G=OUTDOOR SPORTING AGENCIES PTY LTD | H=PO BOX 966,2577,MOSS VALE | I=YES | J=NO
+r26: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=OFFICE REFURBISHMENT | E=2021-07-31 | F=59886.2 | G=PREMIS SOLUTIONS PTY LTD | H=PO BOX 2478,4006,FORTITUDE VALLEY | I=YES | J=NO
+r27: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=ALTERATIONS | E=2021-07-31 | F=44000 | G=ELIZABETH ATKINS | H=26 WAITE ST,NORMAN PARK,4170 | I=NO | J=NO
+r28: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=SHIRTS AND CAPS | E=2021-07-31 | F=24047.716 | G=TRADE IMPORT SERVICES | H=40-46 NESTOR DR,MEADOWBROOK,4131 | I=NO | J=NO
+r29: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=OPERATIONS MANUAL UPDATE | E=2021-07-31 | F=29700 | G=JW AVIATION | H=3306  79 ALBERT ST,BRISBANE,4000 | I=NO | J=NO
+r30: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=SUPPLY OF REFLECTORISED SAFETY VESTS | E=2021-07-31 | F=62063.54 | G=REFLECTIVE FABRICATIONS OF AUSTRALI | H=34 MURDOCK ST,CLAYTON SOUTH,3169 | I=NO | J=NO
+r31: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=CAD SOLUTION SUPPORT AND MAINTENANCE | E=2021-07-31 | F=918558.212 | G=FUJITSU AUSTRALIA LTD | H=118 TALAVERA RD,MACQUARIE,2113 | I=NO | J=NO | K=Selective
+r32: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=PRINT MANAGEMENT, WAREHOUSING AND DISTRIBUTION | E=2021-07-31 | F=46396.009 | G=KONICA MINOLTA MARKETING | H=L 2  383 GEORGE ST,SYDNEY,2000 | I=NO | J=NO
+r33: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=EVIDENCE MANAGEMENT SYSTEM AND RELATED PRODUCTS AND SERVICES | E=2021-07-31 | F=11148.06 | G=AXON PUBLIC SAFETY AUSTRALIA PTY LT | H=15 LIME ST,SYDNEY,2000 | I=NO | J=NO
+r34: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=FREIGHT | E=2021-07-31 | F=264000 | G=STARTRACK EXPRESS PTY LIMITED | H=PO BOX GP 2137,3001,MELBOURNE | I=NO | J=NO
+r35: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=FREIGHT | E=2021-07-31 | F=13200 | G=AUSTRALIA POST | H=PO BOX GP 2137,2137,MELBOURNE | I=NO | J=NO
+... sampled rows:
+r611: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=CISCO NETWORK HARDWARE & RELATED SERVICES | E=2021-09-30 | F=25143.129 | G=DATA#3 | H=PO BOX 551,4068,INDOOROOPILLY | I=NO | J=NO
+r749: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=HELICOPTER PARTS | E=2021-10-31 | F=27558.179 | G=LEONARDO AUSTRALIA PTY LTD | H=HANGAR 19 CHALLENGER CT,ESSENDON FIELDS,3041 | I=NO | J=NO
+r751: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=HELICOPTER PARTS | E=2021-10-31 | F=45734.832 | G=LEONARDO AUSTRALIA PTY LTD | H=HANGAR 19 CHALLENGER CT,ESSENDON FIELDS,3041 | I=NO | J=NO
+r773: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=MOTOR VEHICLES | E=2021-10-31 | F=55400.004 | G=EAGERS MD PTY LTD | H=PO BOX 2241,4006,FORTITUDE VALLEY MAC | I=NO | J=NO
+r948: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=MOTOR VEHICLES | E=2021-11-30 | F=60057.602 | G=TOYOTA MOTOR CORPORATION | H=PO BOX 165,4110,ACACIA RIDGE | I=NO | J=NO
+r972: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=MOTOR VEHICLES | E=2021-11-30 | F=31976.351 | G=TOYOTA MOTOR CORPORATION | H=PO BOX 165,4110,ACACIA RIDGE | I=NO | J=NO
+r1261: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=MOTOR VEHICLES | E=2021-11-30 | F=60177.348 | G=TOYOTA MOTOR CORPORATION | H=PO BOX 165,4110,ACACIA RIDGE | I=NO | J=NO
+r1343: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=SUPPLY OF FOOTWEAR (OPERATIONAL BOOTS) | E=2021-12-31 | F=216819.405 | G=DENSTOCK AUSTRALIA PTY LTD | H=PO BOX 1005,2099,DEE WHY | I=NO | J=NO
+r1376: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=HELICOPTER PARTS | E=2021-12-31 | F=39521.68 | G=LEONARDO AUSTRALIA PTY LTD | H=HANGAR 19 CHALLENGER CT,ESSENDON FIELDS,3041 | I=NO | J=NO
+r1379: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=CONTINGENT LABOUR | E=2021-12-31 | F=93417.632 | G=LIME RECRUITMENT PTY LTD | H=37 BRISBANE CORSO,FAIRFIELD,4103 | I=NO | J=NO
+r1477: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=CONTINGENT LABOUR | E=2022-01-31 | F=60575.306 | G=ALLEGIS GLOBAL SOLUTIONS | H=L 19  99 WALKER ST,NORTH SYDNEY,2060 | I=YES
+r1564: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=SUPPLY OF AUDIO-VISUAL EQUIPMENT & SERVICES | E=2022-01-31 | F=14744.29 | G=PRO AV SOLUTIONS | H=U 1  8 CAMFORD ST,MILTON,4064 | I=NO
+r1677: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=MOTOR VEHICLES | E=2022-02-28 | F=38181.759 | G=TOYOTA MOTOR CORPORATION | H=PO BOX 165,4110,ACACIA RIDGE | I=NO | J=NO
+r1684: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=MOTOR VEHICLES | E=2022-02-28 | F=45969.253 | G=KIA MOTORS AUSTRALIA | H=67 EPPING RD,MACQUARIE PARK,2113 | I=NO | J=NO
+r1870: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=MOTOR VEHICLES | E=2022-02-28 | F=60177.348 | G=TOYOTA MOTOR CORPORATION | H=PO BOX 165,4110,ACACIA RIDGE | I=NO | J=NO
+r1966: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=MOTOR VEHICLES | E=2022-02-28 | F=51236.339 | G=KIA MOTORS AUSTRALIA | H=67 EPPING RD,MACQUARIE PARK,2113 | I=NO | J=NO
+r2071: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=CONTINGENT LABOUR | E=2022-03-31 | F=171139.408 | G=ALLEGIS GLOBAL SOLUTIONS | H=L 19  99 WALKER ST,NORTH SYDNEY,2060 | I=YES | J=NO
+r2213: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=SUPPLY AND INSTALL AWNING | E=2022-03-31 | F=51370 | G=QLD ROOF REPLACEMENTS PTY LTD | H=PO BOX 606,4163,CLEVELAND | I=NO | J=NO
+r2220: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=RENOVATIONS | E=2022-03-31 | F=39714.4 | G=INDESIGN INTERIOR ARCHITECTURE | H=33A LOGAN RD,WOOLLOONGABBA,4102 | I=NO | J=NO
+r2254: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=MOTOR VEHICLES | E=2022-03-31 | F=38181.759 | G=TOYOTA MOTOR CORPORATION | H=PO BOX 165,4110,ACACIA RIDGE | I=NO | J=NO
+r2269: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=HELICOPTER PARTS | E=2022-03-31 | F=42677.756 | G=LEONARDO AUSTRALIA PTY LTD | H=HANGAR 19 CHALLENGER CT,ESSENDON FIELDS,3041 | I=NO | J=NO
+r2328: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=MOTOR VEHICLES | E=2022-03-31 | F=73351.707 | G=TOYOTA MOTOR CORPORATION | H=PO BOX 165,4110,ACACIA RIDGE | I=NO | J=NO
+r2349: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=BLOOD ALCOHOL COLLECTION KITS | E=2022-03-31 | F=18414 | G=HAZPAK PTY LTD | H=44 STEPHEN RD,DANDENONG SOUTH,3175 | I=NO | J=NO
+r2355: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=ICT SOFTWARE | E=2022-04-30 | F=116428.367 | G=INFORMATICA AUSTRALIA PTY LTD | H=L 5  255 GEORGE ST,SYDNEY,2000 | I=YES | J=NO
+r2466: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=END USER COMPUTING | E=2022-04-30 | F=13827 | G=DELL AUSTRALIA PTY LTD | H=U 3  14 AQUATIC DR,FRENCHS FOREST,2086 | I=NO | J=NO
+r2676: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=MOTOR VEHICLES | E=2022-05-31 | F=51236.339 | G=KIA MOTORS AUSTRALIA | H=67 EPPING RD,MACQUARIE PARK,2113 | I=NO | J=NO
+r2744: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=NETWORK HARDWARE AND RELATED SERVICES | E=2022-06-30 | F=20410.632 | G=COMMUNICATIONS DESIGN & MANAGEMENT | H=L 2  62 ASTOR TCE,SPRING HILL,4000 | I=YES | J=NO
+r2840: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=SPECIALISED EQUIPMENT | E=2022-06-30 | F=76820 | G=GRAYSHIFT LLC | H=931,MONROE DR NE,ATLANTA,30308,US | I=NO | J=NO
+r2903: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=ELECTRONIC RUST PROOFING | E=2022-06-30 | F=16300.02 | G=COUPLERTEC ELECTRONIC RUSTPROOFING | H=1  5 CALABRO WAY,BURLEIGH HEADS,4220 | I=NO | J=NO
+r2976: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=MOTOR VEHICLES | E=2022-06-30 | F=41098.002 | G=TOYOTA MOTOR CORPORATION | H=PO BOX 165,4110,ACACIA RIDGE | I=NO | J=NO
+... last rows:
+r2987: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=MOTOR VEHICLES | E=2022-06-30 | F=41098.002 | G=TOYOTA MOTOR CORPORATION | H=PO BOX 165,4110,ACACIA RIDGE | I=NO | J=NO
+r2988: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=MOTOR VEHICLES | E=2022-06-30 | F=41098.002 | G=TOYOTA MOTOR CORPORATION | H=PO BOX 165,4110,ACACIA RIDGE | I=NO | J=NO
+r2989: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=APPLE IPHONES | E=2022-06-30 | F=15876.575 | G=ENTAG COMMUNICATION PTY LTD | H=407  5 DISCOVERY CCT,BIRTINYA,4575 | I=NO | J=NO
+r2990: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=APPLE IPHONES | E=2022-06-30 | F=19325.823 | G=ENTAG COMMUNICATION PTY LTD | H=407  5 DISCOVERY CCT,BIRTINYA,4575 | I=NO | J=NO
+r2991: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=SPECIALISED EQUIPMENT | E=2022-06-30 | F=20614 | G=SECURIFIED PTY LTD | H=11/21 SHEARWATER DRIVE TAYLORS BEACH NSW 2316 | I=NO | J=NO
+r2992: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=CISCO NETWORK HARDWARE & RELATED SERVICES | E=2022-06-30 | F=15526.357 | G=DATA#3 | H=PO BOX 551,4068,INDOOROOPILLY | I=NO | J=NO
+r2993: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=CISCO NETWORK HARDWARE & RELATED SERVICES | E=2022-06-30 | F=12217.282 | G=DATA#3 | H=PO BOX 551,4068,INDOOROOPILLY | I=NO | J=NO
+r2994: B=QPS | C=GPO BOX 1440, BRISBANE, 4000 | D=SOFTWARE SUPPORT SERVICES | E=2022-06-30 | F=2034069.62 | G=CELLEBRITE AUSTRALIA PTY LIMITED | H=L 9  2 PHILLIP LAW ST,CANBERRA,2601 | I=NO | J=NO | K=Limited | L=The absence of competition for technical reasons which can only be supplied by a particula...
+... column profiles (data rows below Excel row 10):
+  A [Description]: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  B [Agency (Dept or Stat Body)]: {"non_empty": 2984, "distinct": 2, "value_counts": {"QPS": 2976, "IGEM": 8}}
+  C [Agency address]: {"non_empty": 2984, "distinct": 2, "value_counts": {"GPO BOX 1440, BRISBANE, 4000": 2976, "GPO BOX 1425, BRISBANE, 4001": 8}}
+  D [Contract description/name]: {"non_empty": 2984, "distinct": 362, "top_values": {"MOTOR VEHICLES": 1320, "CONTINGENT LABOUR": 218, "SUPPLY OF RADIO & FRONTLINE COMMUNICATIONS EQUIPMENT & BUILD SERVICES": 76, "END USER COMPUTING": 62, "HELICOPTER PARTS": 61, "NETWORK HARDWARE AND RELATED SERVICES": 55}}
+  E [Award contract date]: {"non_empty": 2984, "date_min": "2021-07-31", "date_max": "2022-06-30", "distinct": 12, "value_counts": {"2021-11-30": 487, "2022-02-28": 453, "2021-08-31": 317, "2022-03-31": 297, "2022-06-30": 270, "2022-05-31": 217, "2021-10-31": 194, "2021-12-31": 173, "2022-04-30": 156, "2021-07-31": 146, "2021-09-30": 140, "2022-01-31": 134}}
+  F [Contract value]: {"non_empty": 2984, "numeric": 2984, "min": "10010", "max": "177612156.8", "sum": "500108428", "distinct": 1676, "top_values": {"31976.351": 227, "32551.354": 121, "41098.002": 78, "60177.348": 62, "38181.759": 61, "31066.86": 57}}
+  G [Supplier name]: {"non_empty": 2984, "distinct": 539, "top_values": {"TOYOTA MOTOR CORPORATION": 875, "KIA MOTORS AUSTRALIA": 183, "ALLEGIS GLOBAL SOLUTIONS": 176, "ISUZU UTE AUSTRALIA PTY LTD": 94, "MILES ELECTRONICS PTY LTD": 65, "YAMAHA MOTOR AUSTRALIA PTY LTD": 60}}
+  H [Supplier address]: {"non_empty": 2984, "distinct": 553, "top_values": {"PO BOX 165,4110,ACACIA RIDGE": 875, "67 EPPING RD,MACQUARIE PARK,2113": 183, "L 19  99 WALKER ST,NORTH SYDNEY,2060": 176, "1000 WYNNUM RD,CANNON HILL,4170": 94, "22 PONZO ST,CAIRNS,4870": 65, "69 RIVERGATE PL,MURARRIE,4172": 60}}
+  I [Variation to contract (Yes/No)]: {"non_empty": 2984, "distinct": 2, "value_counts": {"NO": 2675, "YES": 309}}
+  J [Specific confidentiality provision used]: {"non_empty": 2850, "distinct": 1, "value_counts": {"NO": 2850}}
+  K [Procurement method]: {"non_empty": 61, "distinct": 4, "value_counts": {"Selective": 36, "Open": 13, "Limited": 10, "OPEN": 2}}
+  L [Reason for use of limited tendering]: {"non_empty": 10, "distinct": 2, "value_counts": {"The absence of competition for technical reasons which can only be supplied by a particula...": 9, "Strictly necessary for reasons of extreme urgency brought about by events unforeseeable by...": 1}}
+  M [Form of contract]: {"non_empty": 4, "distinct": 1, "value_counts": {"Purchase Order": 4}}
+  N [Number of offers sought]: {"non_empty": 4, "numeric": 4, "min": "1", "max": "9", "sum": "12", "distinct": 2, "value_counts": {"1": 3, "9": 1}}
+  O [Evaluation criteria and weightings]: {"non_empty": 4, "distinct": 1, "value_counts": {"N/A": 4}}
+  P [Deliverables]: {"non_empty": 4, "distinct": 1, "value_counts": {"N/A": 4}}
+  Q [Contract milestones]: {"non_empty": 4, "distinct": 1, "value_counts": {"N/A": 4}}
+  R [Contract performance management]: {"non_empty": 4, "distinct": 1, "value_counts": {"Annual": 4}}
+  S [Contract reference number]: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  T [Contract category group]: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  U [Parent contract number/SOA]: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  V [Variation comments]: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  W [Commence date]: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  X [Supplier ABN]: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  Y [Finish date]: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+
+### Sheet "Mandatory data fields": 17 rows x 3 columns (Excel rows 1..17, columns A..C)
+(whole sheet shown; Excel row numbers)
+r1: A=Q | B=Procurement method | C=Reason for use of limited tendering
+r2: A=Yes | B=Open | C=a - (i) No tenders were submitted or no suppliers requested participation
+r3: A=No | B=Limited | C=a - (ii) No tenders were submitted that conform to the essential requirements in the tende...
+r4: B=Selective | C=a - (iii) No suppliers satisfied the conditions for participation
+r5: C=a - (iv )The tenders submitted were collusive
+r6: C=b - (i) The requirement is a work of art which can only be supplied by a particular suppli...
+r7: C=b - (ii) For the protection of patents, copyrights or other exclusive rights which can onl...
+r8: C=b - (iii) The absence of competition for technical reasons which can only be supplied by a...
+r9: C=c - (i) Cannot be made for technical reasons such as requirements of interchangeability or...
+r10: C=c - (ii) Would cause significant inconvenience or substantial duplication of costs for the...
+r11: C=d - A good purchased on a commodity market or exchange
+r12: C=e - Procuring a prototype or a first good or service that is intended for limited trial or...
+r13: C=f -  If additional construction services that were not included in the initial contract bu...
+r14: C=g - For purchases made under exceptionally advantageous conditions that only arise in the ...
+r15: C=h - (i) Winner of a design contest which has been organised in a manner that is consistent...
+r16: C=h - (ii) Winner of a design contest which is judged by an independent jury with a view to ...
+r17: C=i - Strictly necessary for reasons of extreme urgency brought about by events unforeseeabl...

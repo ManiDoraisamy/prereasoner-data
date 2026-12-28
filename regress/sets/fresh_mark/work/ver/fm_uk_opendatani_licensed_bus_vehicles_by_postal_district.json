@@ -1,0 +1,35 @@
+{
+ "id": "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district",
+ "answers": [
+  {
+   "id": "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district#1",
+   "answer": "220",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_bus_vehicles_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = int((df['Make and Model'] == 'VOLVO').sum())"
+  },
+  {
+   "id": "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district#2",
+   "answer": "582",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_bus_vehicles_by_postal_district.xlsx', sheet_name='Sheet1')\ntop3 = df['Make and Model'].value_counts().head(3)\nresult = int(top3.sum())"
+  },
+  {
+   "id": "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district#3",
+   "answer": "194",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_bus_vehicles_by_postal_district.xlsx', sheet_name='Sheet1')\ntop3 = df['Make and Model'].value_counts().head(3)\nresult = float(top3.mean())"
+  },
+  {
+   "id": "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district#4",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_bus_vehicles_by_postal_district.xlsx', sheet_name='Sheet1')\nvrn_counts = df['VRN'].value_counts()\ndup_vrns = vrn_counts[vrn_counts > 1].index\nresult = int(df['VRN'].isin(dup_vrns).sum())"
+  },
+  {
+   "id": "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district#5",
+   "answer": "2026-08-27",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_bus_vehicles_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = pd.to_datetime(df['Issue Date']).value_counts().idxmax().strftime('%Y-%m-%d')"
+  },
+  {
+   "id": "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district#6",
+   "answer": "[\"VOLVO\", \"WRIGHTBUS STREETDECK 4DC\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_bus_vehicles_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = df['Make and Model'].value_counts().head(2).index.tolist()"
+  }
+ ]
+}

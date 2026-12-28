@@ -1,0 +1,20 @@
+{
+ "id": "fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre",
+ "answers": [
+  {
+   "id": "fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre#1",
+   "answer": "56",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre.xlsx', sheet_name='UPLOAD')\ncol = [c for c in df.columns if 'consultancy' in str(c).lower()][0]\nresult = int((df[col].astype(str).str.strip().str.lower() == 'yes').sum())"
+  },
+  {
+   "id": "fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre#5",
+   "answer": "CyberCX Pty Ltd",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre.xlsx', sheet_name='UPLOAD')\ncol = [c for c in df.columns if 'supplier name' in str(c).lower()][0]\nresult = str(df[col].dropna().value_counts().index[0])"
+  },
+  {
+   "id": "fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre.xlsx', sheet_name='UPLOAD')\ncol = [c for c in df.columns if 'confidentiality' in str(c).lower()][0]\nany_yes = (df[col].astype(str).str.strip().str.lower() == 'yes').any()\nresult = 'yes' if any_yes else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "fm_opendata_fcc_gov_911_master_psap_registry",
+ "answers": [
+  {
+   "id": "fm_opendata_fcc_gov_911_master_psap_registry#1",
+   "answer": "4194",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_911_master_psap_registry.csv')\nresult = int((df['type_of_change_full_text'] == 'No Changes have been made.').sum())"
+  },
+  {
+   "id": "fm_opendata_fcc_gov_911_master_psap_registry#5",
+   "answer": "TX",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_911_master_psap_registry.csv')\nresult = str(df['state'].value_counts().index[0])"
+  },
+  {
+   "id": "fm_opendata_fcc_gov_911_master_psap_registry#6",
+   "answer": "[\"TX\", \"CA\", \"IL\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_opendata_fcc_gov_911_master_psap_registry.csv')\nresult = df['state'].value_counts().head(3).index.tolist()"
+  }
+ ]
+}

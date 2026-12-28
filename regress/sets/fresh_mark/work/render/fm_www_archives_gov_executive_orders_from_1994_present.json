@@ -1,0 +1,13 @@
+{
+ "file": "fm_www_archives_gov_executive_orders_from_1994_present.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 1000,
+   "cols": 13,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 34579
+}

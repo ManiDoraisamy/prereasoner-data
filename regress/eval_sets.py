@@ -23,6 +23,11 @@ Our own sets and records are tracked under regress/sets/ (sets/README.md); the p
   fresh_unread()              the never-read set (sets/fresh_unread, 2026-12-08): fresh dev's fifth round on public
                               federal, state, county and city workbooks, moved there whole before any question was read;
                               read for totals only by regress/run_frozen.py --set unread, never for development
+  fresh_mark()                the mark's sample (sets/fresh_mark, 2026-12-28): 246 questions on 46 public workbooks no
+                              earlier set draws on, one more round of that pipeline, answered by the dev replay only
+                              when named (--sets freshmark) and held to no reference there, so that the mark is read,
+                              and a formula can be fitted, on answers no rule was written from; its questions and its
+                              records are read by programs, for counts and for a fit, and never opened for development
   messy()                     regress/messy_cases.py's dev split on its seeded workbooks
   tabs()                      regress/tab_cases.py's questions on workbooks of several tabs, each asked with one open
   dated()                     regress/dated_cases.py's questions that say what day they are asked on, as a caller of the
@@ -598,7 +603,8 @@ FRESH_FROZEN = SETS / "fresh_frozen"
 FRESH_UNSEEN = SETS / "fresh_unseen"
 FRESH_JUDGE = SETS / "fresh_judge"
 FRESH_UNREAD = SETS / "fresh_unread"
-FRESH_ROOTS = {"fd": FRESH_DEV, "ff": FRESH_FROZEN, "fu": FRESH_UNSEEN, "fj": FRESH_JUDGE, "fn": FRESH_UNREAD}     # a fresh item's id prefix -> its set's folder
+FRESH_MARK = SETS / "fresh_mark"
+FRESH_ROOTS = {"fd": FRESH_DEV, "ff": FRESH_FROZEN, "fu": FRESH_UNSEEN, "fj": FRESH_JUDGE, "fn": FRESH_UNREAD, "fm": FRESH_MARK}     # a fresh item's id prefix -> its set's folder
 RELATIVE = 1e-4
 SERIAL_FIRST, SERIAL_LAST = 1, 2958465     # Excel's serial days (1900-01-01 .. 9999-12-31)
 
@@ -901,6 +907,32 @@ def fresh_unread() -> list[Item]:
             answer_type, gold = row["answer_type"], row["gold"]
             items.append(Item(f"fn/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
                               _fresh_loader(row["workbook_file"], FRESH_UNREAD),
+                              lambda rows, t=answer_type, g=gold, q=row["question"]: fresh_grade(rows, t, g, q), None, []))
+    return items
+
+
+def fresh_mark() -> list[Item]:
+    """The mark's sample (sets/fresh_mark, 2026-12-28): 246 questions on 46 public government workbooks (US federal and
+    local, UK, Canadian, Queensland) no earlier set draws on, built as fresh dev's third round was (six candidates a
+    workbook, each kept key a program's result reached again by a second pass), each workbook kept with three or more
+    questions that passed both checks. Graded by the fresh sets' rules, by the key alone. The dev replay answers it
+    only when it is named (regress/run_dev_decisions.py --sets freshmark) and holds it to no reference, so that the
+    mark is read, and a formula can be fitted, on answers no rule was written from: its questions and its per-question
+    records are read by programs, for counts and for a fit, and never opened for development. The manifest pins its
+    questions file and every workbook by hash."""
+    manifest = json.loads((FRESH_MARK / "manifest.json").read_text(encoding="utf-8"))
+    if _sha256(FRESH_MARK / "questions.jsonl") != manifest["questions_file"]["sha256"]:
+        raise RuntimeError("fresh_mark/questions.jsonl is not the file its manifest was built for")
+    changed = [source["file"] for source in manifest["sources"] if _sha256(FRESH_MARK / source["file"]) != source["sha256"]]
+    if changed:
+        raise RuntimeError(f"{len(changed)} of fresh_mark's workbooks are not the files its manifest pins")
+    items = []
+    with open(FRESH_MARK / "questions.jsonl", encoding="utf-8") as source:
+        for line in source:
+            row = json.loads(line)
+            answer_type, gold = row["answer_type"], row["gold"]
+            items.append(Item(f"fm/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
+                              _fresh_loader(row["workbook_file"], FRESH_MARK),
                               lambda rows, t=answer_type, g=gold, q=row["question"]: fresh_grade(rows, t, g, q), None, []))
     return items
 

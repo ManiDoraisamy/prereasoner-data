@@ -1,0 +1,66 @@
+{
+ "id": "fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve",
+ "file": "fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve.csv",
+ "questions": [
+  {
+   "question": "How many instances took place on urban road sections?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "100",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve.csv')\nresult = int((df['rural_urban'] == 'u').sum())",
+   "qid": "fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve#1"
+  },
+  {
+   "question": "total number of traffic lanes across all instances with congested conditions",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "146",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve.csv')\nresult = int(df[df['congestion'] == 'c']['num_lanes'].sum())",
+   "qid": "fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve#2"
+  },
+  {
+   "question": "mean speed limit for rural instances",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "51.85053380782918",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve.csv')\nresult = float(df[df['rural_urban'] == 'r']['speed_limit'].mean())",
+   "qid": "fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve#3"
+  },
+  {
+   "question": "What is the average posted speed limit across all recorded instances that occurred within interstate work zone section 1?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "41.904761904761905",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve.csv')\nresult = float(df[df['road_type'] == 'wz1is']['speed_limit'].mean())",
+   "qid": "fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve#4"
+  },
+  {
+   "question": "Are there any recorded instances where the following vehicle was classified as a heavy vehicle?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve.csv')\nresult = 'yes' if (df['follower_veh_type'] == 'hv').any() else 'no'",
+   "qid": "fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve#5"
+  },
+  {
+   "question": "simulation run id with most instances",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "702",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve.csv')\nresult = int(df['run_id'].value_counts().idxmax())",
+   "qid": "fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve#6"
+  }
+ ]
+}

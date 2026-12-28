@@ -1,0 +1,35 @@
+{
+ "id": "fm_www_occ_gov_enforcement_actions_search",
+ "answers": [
+  {
+   "id": "fm_www_occ_gov_enforcement_actions_search#1",
+   "answer": "8004000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_enforcement_actions_search.csv')\nsub = df[df['Institution'].str.strip().str.lower() == 'zions first national bank']\nresult = int(pd.to_numeric(sub['Amount'], errors='coerce').sum())"
+  },
+  {
+   "id": "fm_www_occ_gov_enforcement_actions_search#2",
+   "answer": "4002000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_enforcement_actions_search.csv')\nsub = df[(df['Institution'].str.strip().str.lower() == 'zions first national bank') & (df['TypeCode'] == 'CMP')]\nresult = float(pd.to_numeric(sub['Amount'], errors='coerce').mean())"
+  },
+  {
+   "id": "fm_www_occ_gov_enforcement_actions_search#3",
+   "answer": "1900",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_enforcement_actions_search.csv')\nresult = int((df['TypeCode'] == 'CMP').sum())"
+  },
+  {
+   "id": "fm_www_occ_gov_enforcement_actions_search#4",
+   "answer": "10000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_enforcement_actions_search.csv')\nsub = df[df['Institution'].str.strip() == '1st National Bank of Texas']\nresult = float(pd.to_numeric(sub['Amount'], errors='coerce').mean())"
+  },
+  {
+   "id": "fm_www_occ_gov_enforcement_actions_search#5",
+   "answer": "1992-01-17",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_enforcement_actions_search.csv')\ntop_date_str = df['StartDate'].value_counts().idxmax()\nresult = pd.to_datetime(top_date_str).strftime('%Y-%m-%d')"
+  },
+  {
+   "id": "fm_www_occ_gov_enforcement_actions_search#6",
+   "answer": "Sioux Falls, SD",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_www_occ_gov_enforcement_actions_search.csv')\nresult = df['Location'].value_counts().idxmax()"
+  }
+ ]
+}

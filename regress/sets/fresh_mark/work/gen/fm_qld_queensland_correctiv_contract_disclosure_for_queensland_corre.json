@@ -1,0 +1,66 @@
+{
+ "id": "fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre",
+ "file": "fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre.xlsx",
+ "questions": [
+  {
+   "question": "How many disclosed contracts or agreements represent consultancies?",
+   "sheet": "UPLOAD",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "56",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre.xlsx', sheet_name='UPLOAD')\nresult = int((df['Consultancy (Yes/No)'].astype(str).str.strip().str.lower() == 'yes').sum())",
+   "qid": "fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre#1"
+  },
+  {
+   "question": "consultancy contracts total spend",
+   "sheet": "UPLOAD",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "16999201.76",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre.xlsx', sheet_name='UPLOAD')\nmask = df['Consultancy (Yes/No)'].astype(str).str.strip().str.lower() == 'yes'\nresult = float(df.loc[mask, 'Contract value'].sum())",
+   "qid": "fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre#2"
+  },
+  {
+   "question": "mean value of ict contracts",
+   "sheet": "UPLOAD",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3045330.1086842106",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre.xlsx', sheet_name='UPLOAD')\nmask = df['Contract category group'].astype(str).str.strip() == 'Information and Communication Technology'\nresult = float(df.loc[mask, 'Contract value'].mean())",
+   "qid": "fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre#3"
+  },
+  {
+   "question": "total value of non-variation contracts",
+   "sheet": "UPLOAD",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "27042060.03",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre.xlsx', sheet_name='UPLOAD')\nmask = df['Variation to contract (Yes/No)'].astype(str).str.strip().str.lower() == 'no'\nresult = float(df.loc[mask, 'Contract value'].sum())",
+   "qid": "fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre#4"
+  },
+  {
+   "question": "Which supplier received the most distinct contract disclosures in this register?",
+   "sheet": "UPLOAD",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "CyberCX Pty Ltd",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre.xlsx', sheet_name='UPLOAD')\nresult = str(df['Supplier name'].dropna().value_counts().index[0])",
+   "qid": "fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre#5"
+  },
+  {
+   "question": "Did any contract disclosure employ a specific confidentiality provision?",
+   "sheet": "UPLOAD",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre.xlsx', sheet_name='UPLOAD')\nhas_confidentiality = (df['Specific confidentiality provision used'].astype(str).str.strip().str.lower() == 'yes').any()\nresult = 'yes' if has_confidentiality else 'no'",
+   "qid": "fm_qld_queensland_correctiv_contract_disclosure_for_queensland_corre#6"
+  }
+ ]
+}

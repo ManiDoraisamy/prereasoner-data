@@ -1,0 +1,94 @@
+{
+ "id": "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district",
+ "file": "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district.xlsx",
+ "questions": [
+  {
+   "question": "how many licensed taxi drivers are in bt48",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "542",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_taxi_drivers_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = int((df['Postcode Area'] == 'BT48').sum())",
+   "qid": "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district#1",
+   "pass1": true,
+   "result": 542,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total number of licensed taxi drivers registered in the BT48 and BT17 postal areas combined?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "965",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_taxi_drivers_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = int(df['Postcode Area'].isin(['BT48', 'BT17']).sum())",
+   "qid": "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district#2",
+   "pass1": true,
+   "result": 965,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average number of licensed taxi drivers per postcode area, rounded to one decimal place",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "94.9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_taxi_drivers_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = round(float(df['Postcode Area'].value_counts().mean()), 1)",
+   "qid": "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district#3",
+   "pass1": true,
+   "result": 94.9,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many total taxi drivers are licensed across the BT11, BT12, and BT14 postal districts?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1084",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_taxi_drivers_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = int(df['Postcode Area'].isin(['BT11', 'BT12', 'BT14']).sum())",
+   "qid": "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district#4",
+   "pass1": true,
+   "result": 1084,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which postal district has the highest number of licensed taxi drivers?",
+   "sheet": "Sheet1",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "BT48",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_taxi_drivers_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = str(df['Postcode Area'].value_counts().idxmax())",
+   "qid": "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district#5",
+   "pass1": true,
+   "result": "BT48",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 postal districts with the most licensed taxi drivers",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"BT48\", \"BT17\", \"BT14\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_taxi_drivers_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = df['Postcode Area'].value_counts().head(3).index.tolist()",
+   "qid": "fm_uk_opendatani_licensed_taxi_drivers_by_postal_district#6",
+   "pass1": true,
+   "result": [
+    "BT48",
+    "BT17",
+    "BT14"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

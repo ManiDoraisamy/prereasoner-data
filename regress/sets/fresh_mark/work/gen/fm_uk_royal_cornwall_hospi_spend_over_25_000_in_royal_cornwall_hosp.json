@@ -1,0 +1,66 @@
+{
+ "id": "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp",
+ "file": "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp.xlsx",
+ "questions": [
+  {
+   "question": "number of transactions for roche products ltd",
+   "sheet": "JULY 2025",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp.xlsx',\n    sheet_name='JULY 2025',\n    header=None\n)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('SUPPLIER NAME').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\nsupplier_col = [c for c in data.columns if 'SUPPLIER NAME' in str(c)][0]\nsubset = data[data[supplier_col].astype(str).str.strip().str.lower() == 'roche products ltd']\nresult = len(subset)",
+   "qid": "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp#1"
+  },
+  {
+   "question": "total spending on enteral feeds service",
+   "sheet": "JULY 2025",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "89340.15",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp.xlsx',\n    sheet_name='JULY 2025',\n    header=None\n)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('EXPENSE AREA').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\narea_col = [c for c in data.columns if 'EXPENSE AREA' in str(c)][0]\namount_col = [c for c in data.columns if 'AMOUNT' in str(c)][0]\nsubset = data[data[area_col].astype(str).str.strip().str.lower() == 'enteral feeds service']\nresult = round(float(pd.to_numeric(subset[amount_col], errors='coerce').sum()), 2)",
+   "qid": "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp#2"
+  },
+  {
+   "question": "average invoice amount for edf energy",
+   "sheet": "JULY 2025",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "88186.97",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp.xlsx',\n    sheet_name='JULY 2025',\n    header=None\n)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('SUPPLIER NAME').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\nsupplier_col = [c for c in data.columns if 'SUPPLIER NAME' in str(c)][0]\namount_col = [c for c in data.columns if 'AMOUNT' in str(c)][0]\nsubset = data[data[supplier_col].astype(str).str.strip().str.lower() == 'edf energy']\nresult = round(float(pd.to_numeric(subset[amount_col], errors='coerce').mean()), 2)",
+   "qid": "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp#3"
+  },
+  {
+   "question": "What was the total expenditure on electricity across all listed invoices?",
+   "sheet": "JULY 2025",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "264560.91",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp.xlsx',\n    sheet_name='JULY 2025',\n    header=None\n)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('EXPENSE TYPE').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ntype_col = [c for c in data.columns if 'EXPENSE TYPE' in str(c)][0]\namount_col = [c for c in data.columns if 'AMOUNT' in str(c)][0]\nsubset = data[data[type_col].astype(str).str.strip().str.lower() == 'electricity']\nresult = round(float(pd.to_numeric(subset[amount_col], errors='coerce').sum()), 2)",
+   "qid": "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp#4"
+  },
+  {
+   "question": "Which supplier received the single largest individual payment listed in the July 2025 report?",
+   "sheet": "JULY 2025",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "NHS RESOLUTION",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp.xlsx',\n    sheet_name='JULY 2025',\n    header=None\n)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('SUPPLIER NAME').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\nsupplier_col = [c for c in data.columns if 'SUPPLIER NAME' in str(c)][0]\namount_col = [c for c in data.columns if 'AMOUNT' in str(c)][0]\ndata['amount_num'] = pd.to_numeric(data[amount_col], errors='coerce')\nmax_row = data.loc[data['amount_num'].idxmax()]\nresult = str(max_row[supplier_col]).strip()",
+   "qid": "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp#5"
+  },
+  {
+   "question": "Are there any credit notes or negative payment values recorded in the expenditure log?",
+   "sheet": "JULY 2025",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp.xlsx',\n    sheet_name='JULY 2025',\n    header=None\n)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('AMOUNT').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\namount_col = [c for c in data.columns if 'AMOUNT' in str(c)][0]\namounts = pd.to_numeric(data[amount_col], errors='coerce')\nresult = 'yes' if (amounts < 0).any() else 'no'",
+   "qid": "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp#6"
+  }
+ ]
+}

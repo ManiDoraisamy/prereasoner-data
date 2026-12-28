@@ -1,0 +1,102 @@
+{
+ "file": "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi.xlsx",
+ "sheets": [
+  {
+   "name": "1. Public Sector",
+   "rows": 212,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "2. Education Sector",
+   "rows": 35,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "3. Health Sector",
+   "rows": 35,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "4. Rest of Sector",
+   "rows": 35,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "5. Agency",
+   "rows": 362,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "6. Frontline",
+   "rows": 67,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "7. Corporate",
+   "rows": 14,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "8. Location",
+   "rows": 93,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "9. Appointment Type",
+   "rows": 42,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "10. Employment status",
+   "rows": 33,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "11. Equity Diversity & Gender",
+   "rows": 73,
+   "cols": 12,
+   "shown_whole": true
+  },
+  {
+   "name": "12. Age and tenure",
+   "rows": 43,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "13. Executives",
+   "rows": 25,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "14. Absenteeism",
+   "rows": 7,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "15. Hires and Separations",
+   "rows": 3,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "16. Earning",
+   "rows": 23,
+   "cols": 2,
+   "shown_whole": true
+  }
+ ],
+ "chars": 67154
+}

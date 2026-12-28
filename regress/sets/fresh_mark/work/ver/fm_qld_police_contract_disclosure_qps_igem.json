@@ -1,0 +1,25 @@
+{
+ "id": "fm_qld_police_contract_disclosure_qps_igem",
+ "answers": [
+  {
+   "id": "fm_qld_police_contract_disclosure_qps_igem#1",
+   "answer": "309",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_police_contract_disclosure_qps_igem.xlsx', sheet_name='Contract Disclosure Template', header=None)\nheader_row_idx = df[df.apply(lambda r: r.astype(str).str.contains('Variation to contract', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row_idx]\ndata = df.iloc[header_row_idx + 1:].copy()\nvar_col = [c for c in data.columns if 'Variation to contract' in str(c)][0]\nresult = int((data[var_col].astype(str).str.strip().str.upper() == 'YES').sum())"
+  },
+  {
+   "id": "fm_qld_police_contract_disclosure_qps_igem#4",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_police_contract_disclosure_qps_igem.xlsx', sheet_name='Contract Disclosure Template', header=None)\nheader_row_idx = df[df.apply(lambda r: r.astype(str).str.contains('Agency', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row_idx]\ndata = df.iloc[header_row_idx + 1:].copy()\nagency_col = [c for c in data.columns if 'Agency' in str(c)][0]\nresult = int((data[agency_col].astype(str).str.strip().str.upper() == 'IGEM').sum())"
+  },
+  {
+   "id": "fm_qld_police_contract_disclosure_qps_igem#5",
+   "answer": "2021-11-30",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_police_contract_disclosure_qps_igem.xlsx', sheet_name='Contract Disclosure Template', header=None)\nheader_row_idx = df[df.apply(lambda r: r.astype(str).str.contains('Award contract date', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row_idx]\ndata = df.iloc[header_row_idx + 1:].copy()\ndate_col = [c for c in data.columns if 'Award contract date' in str(c)][0]\ndates = pd.to_datetime(data[date_col], errors='coerce').dropna()\ntop_date = dates.value_counts().index[0]\nresult = top_date.strftime('%Y-%m-%d')"
+  },
+  {
+   "id": "fm_qld_police_contract_disclosure_qps_igem#6",
+   "answer": "[\"TOYOTA MOTOR CORPORATION\", \"KIA MOTORS AUSTRALIA\", \"ALLEGIS GLOBAL SOLUTIONS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_police_contract_disclosure_qps_igem.xlsx', sheet_name='Contract Disclosure Template', header=None)\nheader_row_idx = df[df.apply(lambda r: r.astype(str).str.contains('Supplier name', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row_idx]\ndata = df.iloc[header_row_idx + 1:].copy()\nsupplier_col = [c for c in data.columns if 'Supplier name' in str(c)][0]\ncounts = data[supplier_col].dropna().astype(str).str.strip().value_counts()\nresult = counts.head(3).index.tolist()"
+  }
+ ]
+}

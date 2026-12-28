@@ -1,0 +1,94 @@
+{
+ "id": "fm_data_va_gov_veterans_who_used_va_health_care",
+ "file": "fm_data_va_gov_veterans_who_used_va_health_care.csv",
+ "questions": [
+  {
+   "question": "how many states and territories had over 30% of veterans using va health care in 2015",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "27",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_va_health_care.csv')\nresult = int(len(df[(df['year'] == 2015) & (df['percent_of_veterans_who_used'] > 0.30)]))",
+   "qid": "fm_data_va_gov_veterans_who_used_va_health_care#1",
+   "pass1": true,
+   "result": 27,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total va healthcare patients in california from 2010 through 2015",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2693064",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_va_health_care.csv')\nresult = int(df[df['state_name'] == 'California']['number_of_va_health_care'].sum())",
+   "qid": "fm_data_va_gov_veterans_who_used_va_health_care#2",
+   "pass1": true,
+   "result": 2693064,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across the 2010 to 2015 period, what was the average annual number of veterans receiving VA health care in Delaware?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "15016.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_va_health_care.csv')\nresult = float(df[df['state_name'] == 'Delaware']['number_of_va_health_care'].mean())",
+   "qid": "fm_data_va_gov_veterans_who_used_va_health_care#3",
+   "pass1": true,
+   "result": 15016.5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average va health care utilization rate among veterans in arkansas between 2010 and 2015",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "0.3585",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_va_health_care.csv')\nresult = round(float(df[df['state_name'] == 'Arkansas']['percent_of_veterans_who_used'].mean()), 4)",
+   "qid": "fm_data_va_gov_veterans_who_used_va_health_care#4",
+   "pass1": true,
+   "result": 0.3585,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three states or territories had the highest percentage of veterans using VA health care in 2015?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Puerto Rico\", \"South Dakota\", \"Wyoming\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_va_health_care.csv')\nresult = df[df['year'] == 2015].nlargest(3, 'percent_of_veterans_who_used')['state_name'].tolist()",
+   "qid": "fm_data_va_gov_veterans_who_used_va_health_care#5",
+   "pass1": true,
+   "result": [
+    "Puerto Rico",
+    "South Dakota",
+    "Wyoming"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did Texas have more veterans enrolled in VA health care than California in 2015?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_va_gov_veterans_who_used_va_health_care.csv')\ntx = df[(df['state_name'] == 'Texas') & (df['year'] == 2015)]['number_of_va_health_care'].iloc[0]\nca = df[(df['state_name'] == 'California') & (df['year'] == 2015)]['number_of_va_health_care'].iloc[0]\nresult = 'yes' if tx > ca else 'no'",
+   "qid": "fm_data_va_gov_veterans_who_used_va_health_care#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "fm_data_winnipeg_ca_adjudication_results",
+ "file": "fm_data_winnipeg_ca_adjudication_results.csv",
+ "questions": [
+  {
+   "question": "how many penalties were completely cancelled",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "214",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_winnipeg_ca_adjudication_results.csv')\nresult = int((df['result'] == 'Penalty CANCELLED').sum())",
+   "qid": "fm_data_winnipeg_ca_adjudication_results#1"
+  },
+  {
+   "question": "total tickets under bylaw 76/2011 6(3) or 86/2016 s.18(1)",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "469",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_winnipeg_ca_adjudication_results.csv')\nresult = int(df['by_law'].isin(['76/2011 6(3)', '86/2016 s.18(1)']).sum())",
+   "qid": "fm_data_winnipeg_ca_adjudication_results#2"
+  },
+  {
+   "question": "What percentage of adjudication hearings resulted in a successful outcome for the applicant, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "32.26",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_winnipeg_ca_adjudication_results.csv')\nresult = round((df['successful_unsuccessful'] == 'SUCCESSFUL').mean() * 100, 2)",
+   "qid": "fm_data_winnipeg_ca_adjudication_results#3"
+  },
+  {
+   "question": "Across all hearings, what is the combined number of penalty notices that were either reduced or cancelled?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1263",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_winnipeg_ca_adjudication_results.csv')\nresult = int(df['result'].isin(['Penalty REDUCED', 'Penalty CANCELLED']).sum())",
+   "qid": "fm_data_winnipeg_ca_adjudication_results#4"
+  },
+  {
+   "question": "top 3 bylaws by dispute count",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"76/2011 6(3)\", \"86/2016 s.18(1)\", \"86/2016 s.10(1)\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_winnipeg_ca_adjudication_results.csv')\nresult = df['by_law'].value_counts().head(3).index.tolist()",
+   "qid": "fm_data_winnipeg_ca_adjudication_results#5"
+  },
+  {
+   "question": "Did more than half of all adjudicated disputes conclude with an unsuccessful outcome?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_winnipeg_ca_adjudication_results.csv')\nresult = \"yes\" if (df['successful_unsuccessful'] == 'UNSUCCESSFUL').sum() > len(df) / 2 else \"no\"",
+   "qid": "fm_data_winnipeg_ca_adjudication_results#6"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha",
+ "answers": [
+  {
+   "id": "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha#1",
+   "answer": "42",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_resource_authority_holders_that_have_cha.xlsx', sheet_name='Chnage of name - updated 2024')\nresult = int((df['Permit Type'] == 'ML').sum())"
+  },
+  {
+   "id": "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha#2",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_resource_authority_holders_that_have_cha.xlsx', sheet_name='Chnage of name - updated 2024')\nresult = int(df[df['Permit Type'] == 'EPC']['Activity_Count'].sum())"
+  },
+  {
+   "id": "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha#3",
+   "answer": "1",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_resource_authority_holders_that_have_cha.xlsx', sheet_name='Chnage of name - updated 2024')\nresult = float(df[df['Permit Type'] == 'ML']['Activity_Count'].mean())"
+  },
+  {
+   "id": "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha#4",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_resource_authority_holders_that_have_cha.xlsx', sheet_name='Chnage of name - updated 2024')\nresult = int(df[df['Permit Type'] == 'MDL']['Activity_Count'].sum())"
+  },
+  {
+   "id": "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_resource_authority_holders_that_have_cha.xlsx', sheet_name='Chnage of name - updated 2024')\nall_banana_shire = ((df['LGA'] == 'Banana') & (df['LGA Type'] == 'Shire')).all()\nresult = 'yes' if all_banana_shire else 'no'"
+  },
+  {
+   "id": "fm_qld_natural_resources_an_resource_authority_holders_that_have_cha#6",
+   "answer": "ML",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_resource_authority_holders_that_have_cha.xlsx', sheet_name='Chnage of name - updated 2024')\nresult = str(df['Permit Type'].value_counts().idxmax())"
+  }
+ ]
+}

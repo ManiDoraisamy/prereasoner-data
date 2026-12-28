@@ -1,0 +1,87 @@
+FILE fm_data_novascotia_ca_crime_statistics_crime_severity_index.csv (CSV). pandas.read_csv gives 1456 data rows x 8 columns.
+Columns and pandas dtypes: geography (str); year (int64); total_crime_severity_index (float64); violent_crime_severity_index (float64); non_violent_crime_severity_index (float64); youth_crime_severity_index (float64); youth_violent_crime_severity_index (float64); youth_non_violent_crime_severity_index (float64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=geography | B=year | C=total_crime_severity_index | D=violent_crime_severity_index | E=non_violent_crime_severity_index | F=youth_crime_severity_index | G=youth_violent_crime_severity_index | H=youth_non_violent_crime_severity_index
+r2: A=Nova Scotia [12] | B=2010 | C=83.62 | D=84.59 | E=83.24 | F=124.25 | G=114.78 | H=131.47
+r3: A=Amherst, Nova Scotia, municipal [12001] | B=2010 | C=109.85 | D=123.07 | E=104.77
+r4: A=Annapolis County, Nova Scotia, Royal Canadian Mounted Police, rural [12703] | B=2010 | C=82.12 | D=66.76 | E=88.03
+r5: A=Annapolis Royal, Nova Scotia, municipal [12002] | B=2010
+r6: A=Antigonish County, Nova Scotia, Royal Canadian Mounted Police, rural [12751] | B=2010 | C=38.8 | D=35.46 | E=40.08
+r7: A=Antigonish, Nova Scotia, Royal Canadian Mounted Police, municipal [12752] | B=2010 | C=149.42 | D=220.74 | E=121.99
+r8: A=Arichat, Nova Scotia, Royal Canadian Mounted Police, rural [12800] | B=2010
+r9: A=Barrington, Nova Scotia, Royal Canadian Mounted Police, rural [12702] | B=2010 | C=57.85 | D=53.4 | E=59.56
+r10: A=Berwick, Nova Scotia, municipal [12004] | B=2010
+r11: A=Bible Hill, Nova Scotia, Royal Canadian Mounted Police, rural [12786] | B=2010
+r12: A=Bridgewater, Nova Scotia, municipal [12006] | B=2010 | C=85.43 | D=95.92 | E=81.39
+r13: A=Canadian National Railway Police, Nova Scotia [12990] | B=2010
+r14: A=Canso, Nova Scotia, Royal Canadian Mounted Police, rural [12835] | B=2010
+r15: A=Cape Breton Region, Nova Scotia, municipal [12018] | B=2010 | C=66.75 | D=57.63 | E=70.26
+r16: A=Cape Breton, Nova Scotia, Royal Canadian Mounted Police, rural [12705] | B=2010
+r17: A=Chester, Nova Scotia, Royal Canadian Mounted Police, rural [12706] | B=2010
+r18: A=Chéticamp, Nova Scotia, Royal Canadian Mounted Police, rural [12805] | B=2010
+r19: A=Clark's Harbour, Nova Scotia, municipal [12008] | B=2010
+r20: A=Colchester County, Nova Scotia, Royal Canadian Mounted Police, rural [12009] | B=2010 | C=54.59 | D=27.79 | E=64.89
+r21: A=Cole Harbour, Nova Scotia, Royal Canadian Mounted Police, rural [12708] | B=2010
+r22: A=Cumberland County, Nova Scotia, Royal Canadian Mounted Police, rural [12750] | B=2010 | C=26.18 | D=18.17 | E=29.25
+r23: A=Digby, Nova Scotia, municipal [12012] | B=2010
+r24: A=Digby, Nova Scotia, Royal Canadian Mounted Police, municipal [12711] | B=2010 | C=95.9 | D=67.55 | E=106.79
+r25: A=Digby, Nova Scotia, Royal Canadian Mounted Police, rural [12709] | B=2010 | C=60.08 | D=62.76 | E=59.05
+r26: A=Elmsdale Hants Co., Nova Scotia, Royal Canadian Mounted Police, rural [12844] | B=2010
+r27: A=Enfield (East Hants), Nova Scotia, Royal Canadian Mounted Police, rural [12782] | B=2010 | C=79.45 | D=112.53 | E=66.73
+r28: A=Eskasoni, Nova Scotia, municipal [12065] | B=2010
+r29: A=Eskasoni, Nova Scotia, Royal Canadian Mounted Police, rural [12007] | B=2010 | C=245.2 | D=285.12 | E=229.86
+r30: A=Glace Bay, Nova Scotia, municipal [12014] | B=2010
+r31: A=Guysborough County, Nova Scotia, Royal Canadian Mounted Police, rural [12760] | B=2010 | C=53.2 | D=46.94 | E=55.61
+r32: A=Halifax (Division Headquarters 1), Nova Scotia, Royal Canadian Mounted Police [12959] | B=2010
+r33: A=Halifax (Division Headquarters 2), Nova Scotia, Royal Canadian Mounted Police [12970] | B=2010
+r34: A=Halifax (offshore), Nova Scotia, Royal Canadian Mounted Police, rural [12700] | B=2010
+r35: A=Halifax County, Nova Scotia, Royal Canadian Mounted Police, rural [12003] | B=2010
+... sampled rows:
+r323: A=Membertou, Nova Scotia, Royal Canadian Mounted Police, rural [12017] | B=2013
+r350: A=Stellarton, Nova Scotia, Royal Canadian Mounted Police, rural [12770] | B=2013
+r392: A=Eskasoni, Nova Scotia, municipal [12065] | B=2014
+r393: A=Eskasoni, Nova Scotia, Royal Canadian Mounted Police, rural [12007] | B=2014 | C=238.69 | D=197.51 | E=253.18
+r404: A=Indian Brook, Nova Scotia, Royal Canadian Mounted Police, rural [12849] | B=2014 | C=340.14 | D=522.28 | E=273.15
+r457: A=Nova Scotia [12] | B=2015 | C=63.26 | D=70.93 | E=60.33 | F=71.34 | G=67.34 | H=73.86
+r492: A=Halifax, Nova Scotia, municipal [12020] | B=2015
+r504: A=Lunenburg, Nova Scotia, Royal Canadian Mounted Police, rural [12724] | B=2015
+r648: A=Bible Hill, Nova Scotia, Royal Canadian Mounted Police, rural [12786] | B=2017
+r689: A=Middleton, Nova Scotia, municipal [12031] | B=2017
+r706: A=Richmond County, Nova Scotia, Royal Canadian Mounted Police, rural [12016] | B=2017 | C=60 | D=62.34 | E=59.02
+r707: A=Sheet Harbour, Nova Scotia, Royal Canadian Mounted Police, rural [12735] | B=2017
+r756: A=Eskasoni, Nova Scotia, municipal [12065] | B=2018
+r800: A=Shelburne, Nova Scotia, Royal Canadian Mounted Police, rural [12836] | B=2018 | C=167.95 | D=258.73 | E=134.91
+r856: A=Halifax, Nova Scotia, municipal [12020] | B=2019
+r860: A=Ingonish Beach, Nova Scotia, Royal Canadian Mounted Police, rural [12812] | B=2019
+r953: A=Kentville, Nova Scotia, municipal [12023] | B=2020 | C=92.39 | D=121.52 | E=81.69
+r1001: A=Yarmouth, Nova Scotia, Royal Canadian Mounted Police, municipal [12834] | B=2020 | C=169.27 | D=278.29 | E=129.66
+r1053: A=Middleton, Nova Scotia, municipal [12031] | B=2021
+r1124: A=Halifax (Division Headquarters 1), Nova Scotia, Royal Canadian Mounted Police [12959] | B=2022
+r1128: A=Halifax Metropolitan Area, Nova Scotia, municipal [12099] | B=2022 | C=73.48 | D=106.28 | E=60.99
+r1145: A=Millbrook, Nova Scotia, Royal Canadian Mounted Police, rural [12850] | B=2022
+r1152: A=Parrsboro, Nova Scotia, Royal Canadian Mounted Police, rural [12775] | B=2022
+r1182: A=Yarmouth, Nova Scotia, municipal [12057] | B=2022
+r1192: A=Barrington, Nova Scotia, Royal Canadian Mounted Police, rural [12702] | B=2023 | C=78.46 | D=114.99 | E=64.52
+r1195: A=Bridgewater, Nova Scotia, municipal [12006] | B=2023 | C=82.82 | D=93.9 | E=79.09
+r1251: A=Queens County, Nova Scotia, Royal Canadian Mounted Police, rural [12723] | B=2023 | C=83.83 | D=138.73 | E=62.6
+r1356: A=Trenton, Nova Scotia, municipal [12059] | B=2024
+r1390: A=Digby, Nova Scotia, Royal Canadian Mounted Police, rural [12709] | B=2025 | C=158.54 | D=194.1 | E=145.66
+r1438: A=Sherbrooke, Nova Scotia, Royal Canadian Mounted Police, rural [12780] | B=2025
+... last rows:
+r1450: A=Victoria County, Nova Scotia, Royal Canadian Mounted Police, rural [12802] | B=2025 | C=83.72 | D=99.59 | E=78.08
+r1451: A=West Hants, Nova Scotia, Royal Canadian Mounted Police, municipal [12745] | B=2025 | C=79.04 | D=90.59 | E=75.1
+r1452: A=Westville, Nova Scotia, municipal [12054] | B=2025 | C=101.52 | D=72.18 | E=114.11
+r1453: A=Windsor, Nova Scotia, Royal Canadian Mounted Police, municipal [12744] | B=2025
+r1454: A=Wolfville, Nova Scotia, municipal [12056] | B=2025
+r1455: A=Yarmouth, Nova Scotia, municipal [12057] | B=2025
+r1456: A=Yarmouth, Nova Scotia, Royal Canadian Mounted Police, municipal [12834] | B=2025 | C=135.12 | D=190.89 | E=113.98
+r1457: A=Yarmouth, Nova Scotia, Royal Canadian Mounted Police, rural [12747] | B=2025 | C=45.22 | D=62.15 | E=38.84
+... column profiles (data rows below Excel row 1):
+  A [geography]: {"non_empty": 1456, "distinct": 91, "top_values": {"Amherst, Nova Scotia, municipal [12001]": 16, "Annapolis County, Nova Scotia, Royal Canadian Mounted Police, rural [12703]": 16, "Annapolis Royal, Nova Scotia, municipal [12002]": 16, "Antigonish County, Nova Scotia, Royal Canadian Mounted Police, rural [12751]": 16, "Antigonish, Nova Scotia, Royal Canadian Mounted Police, municipal [12752]": 16, "Arichat, Nova Scotia, Royal Canadian Mounted Police, rural [12800]": 16}}
+  B [year]: {"non_empty": 1456, "numeric": 1456, "min": "2010", "max": "2025", "sum": "2937480", "distinct": 16, "value_counts": {"2010": 91, "2011": 91, "2012": 91, "2013": 91, "2014": 91, "2015": 91, "2016": 91, "2017": 91, "2018": 91, "2019": 91, "2020": 91, "2021": 91, "2022": 91, "2023": 91, "2024": 91, "2025": 91}}
+  C [total_crime_severity_index]: {"non_empty": 595, "numeric": 595, "min": "26.18", "max": "669.18", "sum": "56737.24", "distinct": 575, "top_values": {"42.09": 3, "49.49": 3, "64.06": 3, "44.44": 2, "44.99": 2, "46.05": 2}}
+  D [violent_crime_severity_index]: {"non_empty": 595, "numeric": 595, "min": "16.14", "max": "1140.74", "sum": "65635.04", "distinct": 587, "top_values": {"47.76": 2, "56.44": 2, "57.28": 2, "58.55": 2, "59.02": 2, "82.74": 2}}
+  E [non_violent_crime_severity_index]: {"non_empty": 595, "numeric": 595, "min": "17.14", "max": "490.89", "sum": "53418.36", "distinct": 580, "top_values": {"129.66": 2, "32.07": 2, "38.88": 2, "46.51": 2, "47.38": 2, "53.48": 2}}
+  F [youth_crime_severity_index]: {"non_empty": 16, "numeric": 16, "min": "35", "max": "124.25", "sum": "1115.22", "distinct": 16, "value_counts": {"111.75": 1, "120.28": 1, "124.25": 1, "35": 1, "39.01": 1, "39.66": 1, "43.39": 1, "47.48": 1, "49.31": 1, "51.73": 1, "58.98": 1, "69.39": 1, "71.34": 1, "80.65": 1, "84.77": 1, "88.23": 1}}
+  G [youth_violent_crime_severity_index]: {"non_empty": 16, "numeric": 16, "min": "48.56", "max": "117.2", "sum": "1253.55", "distinct": 16, "value_counts": {"100.53": 1, "114.78": 1, "117.2": 1, "48.56": 1, "52.55": 1, "55.83": 1, "60.06": 1, "65": 1, "67.34": 1, "73.82": 1, "74.11": 1, "82.13": 1, "82.36": 1, "82.65": 1, "87.76": 1, "88.87": 1}}
+  H [youth_non_violent_crime_severity_index]: {"non_empty": 16, "numeric": 16, "min": "25.42", "max": "131.47", "sum": "1015.47", "distinct": 16, "value_counts": {"119.21": 1, "121.93": 1, "131.47": 1, "25.42": 1, "26.41": 1, "27.24": 1, "28.27": 1, "29.08": 1, "30.61": 1, "45.57": 1, "48.11": 1, "59.71": 1, "73.86": 1, "74.3": 1, "82.28": 1, "92": 1}}

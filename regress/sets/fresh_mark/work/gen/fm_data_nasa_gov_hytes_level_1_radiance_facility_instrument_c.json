@@ -1,0 +1,66 @@
+{
+ "id": "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c",
+ "file": "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c.csv",
+ "questions": [
+  {
+   "question": "What is the wavelength value for channel 1 in the seventh wavelength profile?",
+   "sheet": "",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "7.5467",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c.csv', skiprows=1)\ndf.columns = [c.strip() for c in df.columns]\nval = df.loc[df['BND'].astype(str) == '1', 'wvl7'].values[0]\nresult = float(val)",
+   "qid": "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c#1"
+  },
+  {
+   "question": "how many bands have a wvl1 value of 10 microns or higher?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "110",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c.csv', skiprows=1)\ndf.columns = [c.strip() for c in df.columns]\ndf['wvl1'] = pd.to_numeric(df['wvl1'], errors='coerce')\nresult = int((df['wvl1'] >= 10.0).sum())",
+   "qid": "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c#2"
+  },
+  {
+   "question": "average wvl4 across bands 1 to 5",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7.52825",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c.csv', skiprows=1)\ndf.columns = [c.strip() for c in df.columns]\ndf['BND'] = pd.to_numeric(df['BND'], errors='coerce')\ndf['wvl4'] = pd.to_numeric(df['wvl4'], errors='coerce')\nsubset = df[df['BND'].between(1, 5)]\nresult = float(round(subset['wvl4'].mean(), 5))",
+   "qid": "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c#3"
+  },
+  {
+   "question": "What is the sum of the first wavelength position across bands 250 through 256?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "83.1599",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c.csv', skiprows=1)\ndf.columns = [c.strip() for c in df.columns]\ndf['BND'] = pd.to_numeric(df['BND'], errors='coerce')\ndf['wvl1'] = pd.to_numeric(df['wvl1'], errors='coerce')\nsubset = df[df['BND'].between(250, 256)]\nresult = float(round(subset['wvl1'].sum(), 4))",
+   "qid": "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c#4"
+  },
+  {
+   "question": "mean wvl7 for bands 252 to 256",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "12.0148",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c.csv', skiprows=1)\ndf.columns = [c.strip() for c in df.columns]\ndf['BND'] = pd.to_numeric(df['BND'], errors='coerce')\ndf['wvl7'] = pd.to_numeric(df['wvl7'], errors='coerce')\nsubset = df[df['BND'].between(252, 256)]\nresult = float(round(subset['wvl7'].mean(), 5))",
+   "qid": "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c#5"
+  },
+  {
+   "question": "For spectral band 100, is the wavelength recorded in the seventh column greater than the wavelength in the first column?",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c.csv', skiprows=1)\ndf.columns = [c.strip() for c in df.columns]\nrow = df[df['BND'].astype(str) == '100'].iloc[0]\nwvl7 = float(row['wvl7'])\nwvl1 = float(row['wvl1'])\nresult = 'yes' if wvl7 > wvl1 else 'no'",
+   "qid": "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c#6"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "fm_qld_natural_resources_an_transferred_resource_authorities_report",
+ "answers": [
+  {
+   "id": "fm_qld_natural_resources_an_transferred_resource_authorities_report#1",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_transferred_resource_authorities_report.xlsx', sheet_name='Transfers Approved (12)')\nreceived = pd.to_datetime(df['Received Date'])\nresult = int(((received.dt.year == 2026) & (received.dt.month == 10)).sum())"
+  },
+  {
+   "id": "fm_qld_natural_resources_an_transferred_resource_authorities_report#2",
+   "answer": "232",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_transferred_resource_authorities_report.xlsx', sheet_name='Transfers Approved (12)')\nmareeba = df[df['LGA'].astype(str).str.strip().str.lower() == 'mareeba shire']\ndurations = (pd.to_datetime(mareeba['Actual Completion Date']) - pd.to_datetime(mareeba['Received Date'])).dt.days\nresult = int(durations.sum())"
+  },
+  {
+   "id": "fm_qld_natural_resources_an_transferred_resource_authorities_report#3",
+   "answer": "19.25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_transferred_resource_authorities_report.xlsx', sheet_name='Transfers Approved (12)')\nmc = df[df['Tenure Type'].astype(str).str.strip() == 'MC']\ndurations = (pd.to_datetime(mc['Actual Completion Date']) - pd.to_datetime(mc['Received Date'])).dt.days\nresult = float(durations.mean())"
+  },
+  {
+   "id": "fm_qld_natural_resources_an_transferred_resource_authorities_report#4",
+   "answer": "50",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_transferred_resource_authorities_report.xlsx', sheet_name='Transfers Approved (12)')\ncloncurry = df[df['LGA'].astype(str).str.strip().str.lower() == 'cloncurry shire']\ndurations = (pd.to_datetime(cloncurry['Actual Completion Date']) - pd.to_datetime(cloncurry['Received Date'])).dt.days\nresult = float(durations.mean())"
+  },
+  {
+   "id": "fm_qld_natural_resources_an_transferred_resource_authorities_report#5",
+   "answer": "Central Highlands Regional",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_transferred_resource_authorities_report.xlsx', sheet_name='Transfers Approved (12)')\nresult = str(df['LGA'].value_counts().index[0])"
+  },
+  {
+   "id": "fm_qld_natural_resources_an_transferred_resource_authorities_report#6",
+   "answer": "2026-11-18",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_natural_resources_an_transferred_resource_authorities_report.xlsx', sheet_name='Transfers Approved (12)')\ntop_date = pd.to_datetime(df['Actual Completion Date']).value_counts().index[0]\nresult = top_date.strftime('%Y-%m-%d')"
+  }
+ ]
+}

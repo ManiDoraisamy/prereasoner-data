@@ -1,0 +1,35 @@
+{
+ "id": "fm_data_smcgov_org_smc_parks_beaches_open_spaces",
+ "answers": [
+  {
+   "id": "fm_data_smcgov_org_smc_parks_beaches_open_spaces#1",
+   "answer": "20",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_smc_parks_beaches_open_spaces.csv')\nresult = int((df['ldmk_type'].str.strip().str.upper() == 'BEACH').sum())"
+  },
+  {
+   "id": "fm_data_smcgov_org_smc_parks_beaches_open_spaces#2",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_smc_parks_beaches_open_spaces.csv')\nepa = df[df['city'].str.strip().str.upper() == 'EAST PALO ALTO']\nresult = int((epa['category'].str.strip().str.upper() == 'PARK').sum())"
+  },
+  {
+   "id": "fm_data_smcgov_org_smc_parks_beaches_open_spaces#3",
+   "answer": "95",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_smc_parks_beaches_open_spaces.csv')\nbeaches = df[df['ldmk_type'].str.strip().str.upper() == 'BEACH']\nstate_beaches = beaches[beaches['category'].str.strip().str.upper() == 'STATE BEACH']\nresult = len(state_beaches) / len(beaches) * 100"
+  },
+  {
+   "id": "fm_data_smcgov_org_smc_parks_beaches_open_spaces#4",
+   "answer": "50",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_smc_parks_beaches_open_spaces.csv')\nbrisbane = df[df['city'].str.strip().str.upper() == 'BRISBANE']\nhas_address = brisbane['address'].notna() & (brisbane['address'].str.strip() != '')\nresult = has_address.sum() / len(brisbane) * 100"
+  },
+  {
+   "id": "fm_data_smcgov_org_smc_parks_beaches_open_spaces#5",
+   "answer": "STATE RECREATION AREA",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_smc_parks_beaches_open_spaces.csv')\nrow = df[df['name'].str.upper().str.contains('CANDLESTICK POINT SRA', na=False)]\nresult = str(row['category'].iloc[0])"
+  },
+  {
+   "id": "fm_data_smcgov_org_smc_parks_beaches_open_spaces#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_smcgov_org_smc_parks_beaches_open_spaces.csv')\nhas_sites = (df['city'].str.strip().str.upper() == 'PORTOLA VALLEY').any()\nresult = 'yes' if has_sites else 'no'"
+  }
+ ]
+}

@@ -421,6 +421,18 @@ answers, all on formesign-hospital-transfers: today's knowledgebase links its ho
 A kept change re-measures them with `--record --keep` (new Decisions bodies are sent and kept), then
 `python -m regress.eval_sets pack`, and commits the references and calls with the change.
 
+The mark's sample (`freshmark`, 246 questions on 46 public workbooks no rule was written from,
+`regress/sets/fresh_mark`) is no parity set. It is answered only when named, and held to no reference, so no change
+has a difference on it to explain:
+
+```powershell
+python -m regress.run_dev_decisions --sets freshmark --tag mark_sample
+```
+
+The run prints counts alone (right, each mark's answers and how many of them are right) and no line for a question.
+Its questions and the run's records are read by programs only, never opened. A build whose Decisions bodies are not
+the recorded ones answers it with `--record`; `--keep`, `--ids`, `--stages` and `--served` are refused.
+
 `--stages` (with `--taught RUN`, the taught readings that class an unbuilt question) takes each question at the first
 stage that loses it, its first answer and the answer it holds by default (`regress/run_dev_decisions.py` `STAGES`:
 right, ambiguous gold, reading, language, builder, pruned, executed wrong, listed not picked, wrong program, retry

@@ -1,0 +1,95 @@
+FILE fm_data_marincounty_gov_job_classifications_and_pay_rates.csv (CSV). pandas.read_csv gives 644 data rows x 16 columns.
+Columns and pandas dtypes: title (str); job_class_code (str); hours_per_period (float64); number_of_steps (int64); min_yearly (float64); max_yearly (float64); hourly_step_1 (float64); hourly_step_2 (float64); hourly_step_3 (float64); hourly_step_4 (float64); hourly_step_5 (float64); yearly_step_1 (float64); yearly_step_2 (float64); yearly_step_3 (float64); yearly_step_4 (float64); yearly_step_5 (float64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=title | B=job_class_code | C=hours_per_period | D=number_of_steps | E=min_yearly | F=max_yearly | G=hourly_step_1 | H=hourly_step_2 | I=hourly_step_3 | J=hourly_step_4 | K=hourly_step_5 | L=yearly_step_1 | M=yearly_step_2 | N=yearly_step_3 | O=yearly_step_4 | P=yearly_step_5
+r2: A=ACCOUNTANT I | B=037A | C=75 | D=5 | E=80125.5 | F=95355 | G=41.09 | H=42.96 | I=44.81 | J=46.84 | K=48.9 | L=80125.5 | M=83772 | N=87379.5 | O=91338 | P=95355
+r3: A=ACCOUNTANT II | B=0370 | C=75 | D=5 | E=93073.5 | F=111325.5 | G=47.73 | H=49.92 | I=52.16 | J=54.57 | K=57.09 | L=93073.5 | M=97344 | N=101712 | O=106411.5 | P=111325.5
+r4: A=ACCOUNTING ASSISTANT | B=1409 | C=75 | D=5 | E=63804 | F=75465 | G=32.72 | H=34.13 | I=35.63 | J=37.14 | K=38.7 | L=63804 | M=66553.5 | N=69478.5 | O=72423 | P=75465
+r5: A=ACCOUNTING TECHNICIAN | B=1404 | C=75 | D=5 | E=76362 | F=92098.5 | G=39.16 | H=41.19 | I=43.19 | J=45.25 | K=47.23 | L=76362 | M=80320.5 | N=84220.5 | O=88237.5 | P=92098.5
+r6: A=ACCOUNTING UNIT MANAGER | B=0379 | C=80 | D=5 | E=138840 | F=168750.4 | G=66.75 | H=70.08 | I=73.59 | J=77.26 | K=81.13 | L=138840 | M=145766.4 | N=153067.2 | O=160700.8 | P=168750.4
+r7: A=ADMINISTRATIVE ANALYST I | B=030A | C=80 | D=5 | E=101296 | F=122948.8 | G=48.7 | H=51.14 | I=53.68 | J=56.36 | K=59.11 | L=101296 | M=106371.2 | N=111654.4 | O=117228.8 | P=122948.8
+r8: A=ADMINISTRATIVE ANALYST II | B=0302 | C=80 | D=5 | E=116875.2 | F=141356.8 | G=56.19 | H=58.92 | I=61.83 | J=64.76 | K=67.96 | L=116875.2 | M=122553.6 | N=128606.4 | O=134700.8 | P=141356.8
+r9: A=ADMINISTRATIVE ANALYST III | B=0300 | C=80 | D=5 | E=130936 | F=158225.6 | G=62.95 | H=65.94 | I=69.19 | J=72.56 | K=76.07 | L=130936 | M=137155.2 | N=143915.2 | O=150924.8 | P=158225.6
+r10: A=ADMINISTRATIVE ASSISTANT I | B=1507 | C=75 | D=5 | E=67801.5 | F=80203.5 | G=34.77 | H=36.13 | I=37.8 | J=39.4 | K=41.13 | L=67801.5 | M=70453.5 | N=73710 | O=76830 | P=80203.5
+r11: A=ADMINISTRATIVE ASSISTANT II | B=1506 | C=75 | D=5 | E=79501.5 | F=95101.5 | G=40.77 | H=42.6 | I=44.46 | J=46.62 | K=48.77 | L=79501.5 | M=83070 | N=86697 | O=90909 | P=95101.5
+r12: A=ADMINISTRATIVE ASSISTANT III | B=1502 | C=75 | D=5 | E=86521.5 | F=103350 | G=44.37 | H=46.33 | I=48.32 | J=50.76 | K=53 | L=86521.5 | M=90343.5 | N=94224 | O=98982 | P=103350
+r13: A=ADMINISTRATIVE ASST I CONF | B=1508 | C=75 | D=5 | E=67782 | F=83148 | G=34.76 | H=36.59 | I=38.52 | J=40.5 | K=42.64 | L=67782 | M=71350.5 | N=75114 | O=78975 | P=83148
+r14: A=ADMINISTRATIVE SECRETARY LEGAL | B=1501 | C=75 | D=5 | E=88725 | F=106002 | G=45.5 | H=47.53 | I=49.61 | J=52.03 | K=54.36 | L=88725 | M=92683.5 | N=96739.5 | O=101458.5 | P=106002
+r15: A=ADMIN SERVICES ASSOCIATE | B=0319 | C=75 | D=5 | E=97012.5 | F=117214.5 | G=49.75 | H=52.18 | I=54.7 | J=57.32 | K=60.11 | L=97012.5 | M=101751 | N=106665 | O=111774 | P=117214.5
+r16: A=ADMIN SERVICES ASSOCIATE CONF | B=0297 | C=75 | D=5 | E=98923.5 | F=119574 | G=50.73 | H=53.23 | I=55.83 | J=58.47 | K=61.32 | L=98923.5 | M=103798.5 | N=108868.5 | O=114016.5 | P=119574
+r17: A=ADMIN SERVICES DIRECTOR | B=0396 | C=80 | D=5 | E=149510.4 | F=181688 | G=71.88 | H=75.46 | I=79.26 | J=83.19 | K=87.35 | L=149510.4 | M=156956.8 | N=164860.8 | O=173035.2 | P=181688
+r18: A=ADMIN SERVICES MANAGER | B=0313 | C=80 | D=5 | E=132724.8 | F=160576 | G=63.81 | H=66.9 | I=70.18 | J=73.68 | K=77.2 | L=132724.8 | M=139152 | N=145974.4 | O=153254.4 | P=160576
+r19: A=ADMIN SERVICES OFFICER | B=0309 | C=80 | D=5 | E=116126.4 | F=140296 | G=55.83 | H=58.5 | I=61.36 | J=64.4 | K=67.45 | L=116126.4 | M=121680 | N=127628.8 | O=133952 | P=140296
+r20: A=ADMIN SERVICES OFFICER CONF | B=0317 | C=80 | D=5 | E=116126.4 | F=140296 | G=55.83 | H=58.5 | I=61.36 | J=64.4 | K=67.45 | L=116126.4 | M=121680 | N=127628.8 | O=133952 | P=140296
+r21: A=ADMIN SERVICES SPECIALIST CONF | B=1366 | C=75 | D=5 | E=75543 | F=89719.5 | G=38.74 | H=40.45 | I=42.13 | J=44.15 | K=46.01 | L=75543 | M=78877.5 | N=82153.5 | O=86092.5 | P=89719.5
+r22: A=ADMIN SERVICES TECHNICIAN | B=0318 | C=75 | D=5 | E=80301 | F=96856.5 | G=41.18 | H=43.18 | I=45.22 | J=47.38 | K=49.67 | L=80301 | M=84201 | N=88179 | O=92391 | P=96856.5
+r23: A=ADMIN SERVICES TECHNICIAN CONF | B=0320 | C=75 | D=5 | E=81958.5 | F=98787 | G=42.03 | H=44.09 | I=46.13 | J=48.4 | K=50.66 | L=81958.5 | M=85975.5 | N=89953.5 | O=94380 | P=98787
+r24: A=ADULT OFFENDER WORK PROG COORD | B=1281 | C=75 | D=5 | E=84025.5 | F=100054.5 | G=43.09 | H=44.97 | I=46.94 | J=49.14 | K=51.31 | L=84025.5 | M=87691.5 | N=91533 | O=95823 | P=100054.5
+r25: A=ADVANCED SYSTEMS ENGINEER | B=0962 | C=75 | D=5 | E=117468 | F=140673 | G=60.24 | H=62.86 | I=65.8 | J=68.88 | K=72.14 | L=117468 | M=122577 | N=128310 | O=134316 | P=140673
+r26: A=AG COMM/DIRECTOR OF W&M | B=0241 | C=80 | D=3 | E=214780.8 | F=236849.6 | G=0 | H=0 | I=103.26 | J=108.44 | K=113.87 | L=0 | M=0 | N=214780.8 | O=225555.2 | P=236849.6
+r27: A=AG W&M INSPECTOR I | B=0826 | C=75 | D=5 | E=80106 | F=95413.5 | G=41.08 | H=42.97 | I=44.94 | J=46.88 | K=48.93 | L=80106 | M=83791.5 | N=87633 | O=91416 | P=95413.5
+r28: A=AG W&M INSPECTOR II | B=0827 | C=75 | D=5 | E=91416 | F=109083 | G=46.88 | H=48.93 | I=51.3 | J=53.49 | K=55.94 | L=91416 | M=95413.5 | N=100035 | O=104305.5 | P=109083
+r29: A=AG W&M INSPECTOR III | B=0828 | C=75 | D=5 | E=103974 | F=125638.5 | G=53.32 | H=55.94 | I=58.59 | J=61.43 | K=64.43 | L=103974 | M=109083 | N=114250.5 | O=119788.5 | P=125638.5
+r30: A=AG W&M INSPECTOR TRAINEE | B=0825 | C=75 | D=5 | E=70395 | F=83694 | G=36.1 | H=37.72 | I=39.33 | J=41.08 | K=42.92 | L=70395 | M=73554 | N=76693.5 | O=80106 | P=83694
+r31: A=AIRPORT ATTENDANT | B=1169 | C=75 | D=5 | E=67587 | F=81939 | G=34.66 | H=36.37 | I=38.16 | J=40.06 | K=42.02 | L=67587 | M=70921.5 | N=74412 | O=78117 | P=81939
+r32: A=AIRPORT MANAGER | B=1168 | C=80 | D=5 | E=115398.4 | F=140296 | G=55.48 | H=58.26 | I=61.18 | J=64.25 | K=67.45 | L=115398.4 | M=121180.8 | N=127254.4 | O=133640 | P=140296
+r33: A=APPRAISER AIDE | B=0423 | C=75 | D=5 | E=68952 | F=83811 | G=35.36 | H=37.13 | I=38.99 | J=40.94 | K=42.98 | L=68952 | M=72403.5 | N=76030.5 | O=79833 | P=83811
+r34: A=APPRAISER I | B=035A | C=75 | D=3 | E=88140 | F=97168.5 | G=0 | H=0 | I=45.2 | J=47.48 | K=49.83 | L=0 | M=0 | N=88140 | O=92586 | P=97168.5
+r35: A=APPRAISER II | B=0358 | C=75 | D=5 | E=93561 | F=111774 | G=47.98 | H=50.06 | I=52.45 | J=54.81 | K=57.32 | L=93561 | M=97617 | N=102277.5 | O=106879.5 | P=111774
+... sampled rows:
+r103: A=BUILDING PERMIT TECHNICIAN I | B=083A | C=75 | D=5 | E=71974.5 | F=87477 | G=36.91 | H=38.75 | I=40.68 | J=42.72 | K=44.86 | L=71974.5 | M=75562.5 | N=79326 | O=83304 | P=87477
+r110: A=CADASTRAL MAPPING TECHNICAN II | B=0619 | C=75 | D=5 | E=85156.5 | F=101185.5 | G=43.67 | H=45.46 | I=47.47 | J=49.78 | K=51.89 | L=85156.5 | M=88647 | N=92566.5 | O=97071 | P=101185.5
+r179: A=COUNTY COUNSEL I | B=254A | C=80 | D=3 | E=130748.8 | F=144830.4 | G=0 | H=0 | I=62.86 | J=66.16 | K=69.63 | L=0 | M=0 | N=130748.8 | O=137612.8 | P=144830.4
+r193: A=CUSTODIAN | B=1140 | C=75 | D=3 | E=63453 | F=68913 | G=0 | H=0 | I=32.54 | J=33.87 | K=35.34 | L=0 | M=0 | N=63453 | O=66046.5 | P=68913
+r202: A=DEP DIRECTOR BUILDING & SAFETY | B=0140 | C=80 | D=3 | E=192587.2 | F=212347.2 | G=0 | H=0 | I=92.59 | J=97.22 | K=102.09 | L=0 | M=0 | N=192587.2 | O=202217.6 | P=212347.2
+r214: A=DEP PROBATION OFFICER II BIL | B=1296 | C=80 | D=5 | E=110988.8 | F=134804.8 | G=53.36 | H=56 | I=58.81 | J=61.76 | K=64.81 | L=110988.8 | M=116480 | N=122324.8 | O=128460.8 | P=134804.8
+r220: A=DEPUTY CLERK TO BOS III | B=1521 | C=75 | D=5 | E=88237.5 | F=105397.5 | G=45.25 | H=47.26 | I=49.28 | J=51.77 | K=54.05 | L=88237.5 | M=92157 | N=96096 | O=100951.5 | P=105397.5
+r246: A=DIRECTOR HUMAN RESOURCES | B=0204 | C=80 | D=3 | E=252366.4 | F=278262.4 | G=0 | H=0 | I=121.33 | J=127.4 | K=133.78 | L=0 | M=0 | N=252366.4 | O=264992 | P=278262.4
+r247: A=DIRECTOR PARKS & OPEN SPACE | B=0227 | C=80 | D=3 | E=238617.6 | F=263078.4 | G=0 | H=0 | I=114.72 | J=120.43 | K=126.48 | L=0 | M=0 | N=238617.6 | O=250494.4 | P=263078.4
+r264: A=ELIGIBILITY SPECIALIST | B=1399 | C=80 | D=5 | E=90958.4 | F=109803.2 | G=43.73 | H=45.8 | I=47.98 | J=50.23 | K=52.79 | L=90958.4 | M=95264 | N=99798.4 | O=104478.4 | P=109803.2
+r270: A=ELIGIBILITY WORKER III | B=1385 | C=80 | D=5 | E=86715.2 | F=104499.2 | G=41.69 | H=43.62 | I=45.65 | J=47.9 | K=50.24 | L=86715.2 | M=90729.6 | N=94952 | O=99632 | P=104499.2
+r306: A=EVENT SYSTEMS SUPERVISOR | B=1193 | C=75 | D=5 | E=75036 | F=90480 | G=38.48 | H=40.34 | I=42.23 | J=44.26 | K=46.4 | L=75036 | M=78663 | N=82348.5 | O=86307 | P=90480
+r342: A=FLEET SUPERVISOR | B=1114 | C=80 | D=5 | E=110302.4 | F=134097.6 | G=53.03 | H=55.68 | I=58.47 | J=61.39 | K=64.47 | L=110302.4 | M=115814.4 | N=121617.6 | O=127691.2 | P=134097.6
+r349: A=HARBORMASTER | B=0130 | C=80 | D=5 | E=117915.2 | F=143270.4 | G=56.69 | H=59.5 | I=62.47 | J=65.62 | K=68.88 | L=117915.2 | M=123760 | N=129937.6 | O=136489.6 | P=143270.4
+r362: A=HUMAN RESOURCES TECHNICIAN | B=0386 | C=75 | D=5 | E=79248 | F=95608.5 | G=40.64 | H=42.66 | I=44.74 | J=46.72 | K=49.03 | L=79248 | M=83187 | N=87243 | O=91104 | P=95608.5
+r371: A=JUVENILE CORR OFFICER II BIL | B=1683 | C=80 | D=5 | E=93662.4 | F=113672 | G=45.03 | H=47.2 | I=49.55 | J=52.1 | K=54.65 | L=93662.4 | M=98176 | N=103064 | O=108368 | P=113672
+r396: A=LIBRARY ASSISTANT II | B=1375 | C=75 | D=5 | E=71448 | F=84454.5 | G=36.64 | H=38.04 | I=39.67 | J=41.39 | K=43.31 | L=71448 | M=74178 | N=77356.5 | O=80710.5 | P=84454.5
+r418: A=MEDIATION CASE DEVELOPER BIL | B=1272 | C=75 | D=5 | E=78117 | F=94926 | G=40.06 | H=42.06 | I=44.15 | J=46.91 | K=48.68 | L=78117 | M=82017 | N=86092.5 | O=91474.5 | P=94926
+r446: A=PAYROLL ACCOUNTING TECHNICIAN | B=0365 | C=75 | D=5 | E=79248 | F=95608.5 | G=40.64 | H=42.66 | I=44.74 | J=46.72 | K=49.03 | L=79248 | M=83187 | N=87243 | O=91104 | P=95608.5
+r448: A=PAYROLL MANAGER | B=0387 | C=80 | D=5 | E=138840 | F=168750.4 | G=66.75 | H=70.08 | I=73.59 | J=77.26 | K=81.13 | L=138840 | M=145766.4 | N=153067.2 | O=160700.8 | P=168750.4
+r494: A=REAL PROPERTY AGENT I | B=040A | C=75 | D=5 | E=93307.5 | F=111130.5 | G=47.85 | H=49.82 | I=52.06 | J=54.46 | K=56.99 | L=93307.5 | M=97149 | N=101517 | O=106197 | P=111130.5
+r518: A=SENIOR AGRICULTURAL PROG ASST | B=0824 | C=75 | D=5 | E=55984.5 | F=65949 | G=28.71 | H=30 | I=31.14 | J=32.46 | K=33.82 | L=55984.5 | M=58500 | N=60723 | O=63297 | P=65949
+r544: A=SENIOR MAINTENANCE ELECTRICIAN | B=1127 | C=75 | D=3 | E=125931 | F=137553 | G=0 | H=0 | I=64.58 | J=67.48 | K=70.54 | L=0 | M=0 | N=125931 | O=131586 | P=137553
+r580: A=SOCIAL SERVICE WORKER II | B=1239 | C=80 | D=5 | E=103500.8 | F=124571.2 | G=49.76 | H=52.07 | I=54.49 | J=57.18 | K=59.89 | L=103500.8 | M=108305.6 | N=113339.2 | O=118934.4 | P=124571.2
+r582: A=SPECIAL APPOINTMENT | B=3001 | C=80 | D=1 | E=29536 | F=29536 | G=0 | H=0 | I=0 | J=0 | K=14.2 | L=0 | M=0 | N=0 | O=0 | P=29536
+r590: A=SPVG DA INVESTIGATOR | B=0521 | C=80 | D=5 | E=154856 | F=187740.8 | G=74.45 | H=78.13 | I=82.06 | J=86 | K=90.26 | L=154856 | M=162510.4 | N=170684.8 | O=178880 | P=187740.8
+r594: A=SPVG LIBRARY TECHNICAL ASST | B=1374 | C=75 | D=5 | E=77376 | F=91864.5 | G=39.68 | H=41.33 | I=43.15 | J=45.1 | K=47.11 | L=77376 | M=80593.5 | N=84142.5 | O=87945 | P=91864.5
+r609: A=STUDENT INTERN - SPECIAL ASSGN | B=3006 | C=80 | D=5 | E=57886.4 | F=70345.6 | G=27.83 | H=29.21 | I=30.66 | J=32.21 | K=33.82 | L=57886.4 | M=60756.8 | N=63772.8 | O=66996.8 | P=70345.6
+r614: A=SUPPORT SERVICE WORKER II | B=1227 | C=80 | D=5 | E=72280 | F=87006.4 | G=34.75 | H=36.45 | I=38.14 | J=39.88 | K=41.83 | L=72280 | M=75816 | N=79331.2 | O=82950.4 | P=87006.4
+r615: A=SUPPORT SERVICE WORKER II BIL | B=1229 | C=80 | D=5 | E=78291.2 | F=92726.4 | G=37.64 | H=38.86 | I=40.62 | J=42.44 | K=44.58 | L=78291.2 | M=80828.8 | N=84489.6 | O=88275.2 | P=92726.4
+... last rows:
+r638: A=WATER & IRRIGATION SPECIALIST | B=1170 | C=75 | D=5 | E=75426 | F=91786.5 | G=38.68 | H=40.65 | I=42.69 | J=44.83 | K=47.07 | L=75426 | M=79267.5 | N=83245.5 | O=87418.5 | P=91786.5
+r639: A=WATER RESOURCES MANAGER | B=0689 | C=80 | D=3 | E=182208 | F=201968 | G=0 | H=0 | I=87.6 | J=92.24 | K=97.1 | L=0 | M=0 | N=182208 | O=191859.2 | P=201968
+r640: A=WELFARE FRAUD INVESTIGATOR | B=1384 | C=80 | D=5 | E=109428.8 | F=132995.2 | G=52.61 | H=55.24 | I=58.02 | J=61.5 | K=63.94 | L=109428.8 | M=114899.2 | N=120681.6 | O=127920 | P=132995.2
+r641: A=WIC BREASTFEED PEER COUNSELOR | B=0997 | C=75 | D=5 | E=46371 | F=56374.5 | G=23.78 | H=24.98 | I=26.22 | J=27.5 | K=28.91 | L=46371 | M=48711 | N=51129 | O=53625 | P=56374.5
+r642: A=WIC LACTATION COUNSELOR | B=0996 | C=80 | D=5 | E=99403.2 | F=119329.6 | G=47.79 | H=50.04 | I=52.34 | J=54.74 | K=57.37 | L=99403.2 | M=104083.2 | N=108867.2 | O=113859.2 | P=119329.6
+r643: A=WILDFIRE DEF SPACE INSPECTOR | B=0751 | C=80 | D=3 | E=62212.8 | F=68619.2 | G=0 | H=0 | I=29.91 | J=31.42 | K=32.99 | L=0 | M=0 | N=62212.8 | O=65353.6 | P=68619.2
+r644: A=WORKER'S COMPENSATION ANALYST | B=0337 | C=80 | D=5 | E=128024 | F=154689.6 | G=61.55 | H=64.46 | I=67.64 | J=70.94 | K=74.37 | L=128024 | M=134076.8 | N=140691.2 | O=147555.2 | P=154689.6
+r645: A=ZWM EXECUTIVE DIRECTOR | B=0424 | C=80 | D=3 | E=183123.2 | F=201884.8 | G=0 | H=0 | I=88.04 | J=92.44 | K=97.06 | L=0 | M=0 | N=183123.2 | O=192275.2 | P=201884.8
+... column profiles (data rows below Excel row 1):
+  A [title]: {"non_empty": 644, "distinct": 644, "top_values": {"ACCOUNTANT I": 1, "ACCOUNTANT II": 1, "ACCOUNTING ASSISTANT": 1, "ACCOUNTING TECHNICIAN": 1, "ACCOUNTING UNIT MANAGER": 1, "ADMIN SERVICES ASSOCIATE": 1}}
+  B [job_class_code]: {"non_empty": 644, "distinct": 644, "top_values": {"0104": 1, "0105": 1, "0106": 1, "0110": 1, "0114": 1, "0115": 1}}
+  C [hours_per_period]: {"non_empty": 644, "numeric": 644, "min": "73.6", "max": "112", "sum": "50635.8", "distinct": 4, "value_counts": {"80": 394, "75": 237, "112": 10, "73.6": 3}}
+  D [number_of_steps]: {"non_empty": 644, "numeric": 644, "min": "0", "max": "5", "sum": "2863", "distinct": 6, "value_counts": {"5": 472, "3": 152, "1": 9, "4": 9, "0": 1, "2": 1}}
+  E [min_yearly]: {"non_empty": 644, "numeric": 644, "min": "0", "max": "371488", "sum": "79751217.2", "distinct": 537, "top_values": {"130748.8": 5, "158392": 5, "181625.6": 5, "101419.5": 4, "115381.5": 4, "117468": 4}}
+  F [max_yearly]: {"non_empty": 644, "numeric": 644, "min": "0", "max": "409552", "sum": "93219184.65", "distinct": 528, "top_values": {"194292.8": 5, "201801.6": 5, "121192.5": 4, "134804.8": 4, "138060": 4, "140673": 4}}
+  G [hourly_step_1]: {"non_empty": 644, "numeric": 644, "min": "0", "max": "143", "sum": "25280.19", "distinct": 387, "top_values": {"0": 172, "52.01": 5, "76.15": 5, "40.64": 4, "59.17": 4, "60.24": 4}}
+  H [hourly_step_2]: {"non_empty": 644, "numeric": 644, "min": "0", "max": "150.14", "sum": "26989.61", "distinct": 402, "top_values": {"0": 163, "54.32": 5, "80.11": 5, "42.66": 4, "61.8": 4, "62.86": 4}}
+  I [hourly_step_3]: {"non_empty": 644, "numeric": 644, "min": "0", "max": "178.6", "sum": "40345.01", "distinct": 517, "top_values": {"0": 11, "56.88": 5, "84.33": 5, "87.32": 5, "102.72": 4, "112.32": 4}}
+  J [hourly_step_4]: {"non_empty": 644, "numeric": 644, "min": "0", "max": "187.52", "sum": "42406.07", "distinct": 520, "top_values": {"0": 10, "59.46": 5, "88.76": 5, "92.23": 5, "107.83": 4, "118.21": 4}}
+  K [hourly_step_5]: {"non_empty": 644, "numeric": 644, "min": "0", "max": "196.9", "sum": "45361.58", "distinct": 516, "top_values": {"62.15": 5, "93.41": 5, "97.02": 5, "102.09": 4, "113.21": 4, "124.46": 4}}
+  L [yearly_step_1]: {"non_empty": 644, "numeric": 644, "min": "0", "max": "297440", "sum": "51511868.66", "distinct": 397, "top_values": {"0": 172, "158392": 5, "101419.5": 4, "115381.5": 4, "117468": 4, "128024": 4}}
+  M [yearly_step_2]: {"non_empty": 644, "numeric": 644, "min": "0", "max": "312291.2", "sum": "55030226.48", "distinct": 408, "top_values": {"0": 163, "166628.8": 5, "105924": 4, "120510": 4, "122577": 4, "134076.8": 4}}
+  N [yearly_step_3]: {"non_empty": 644, "numeric": 644, "min": "0", "max": "371488", "sum": "82882093.06", "distinct": 531, "top_values": {"0": 11, "175406.4": 5, "181625.6": 5, "110916": 4, "126009": 4, "128310": 4}}
+  O [yearly_step_4]: {"non_empty": 644, "numeric": 644, "min": "0", "max": "390041.6", "sum": "87120535.12", "distinct": 530, "top_values": {"0": 10, "184620.8": 5, "191838.4": 5, "115947": 4, "132112.5": 4, "134316": 4}}
+  P [yearly_step_5]: {"non_empty": 644, "numeric": 644, "min": "0", "max": "409552", "sum": "93219184.65", "distinct": 528, "top_values": {"194292.8": 5, "201801.6": 5, "121192.5": 4, "134804.8": 4, "138060": 4, "140673": 4}}

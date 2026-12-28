@@ -1,0 +1,13 @@
+{
+ "file": "fm_data_winnipeg_ca_building_energy_disclosure_project_informati.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 160,
+   "cols": 11,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 36420
+}

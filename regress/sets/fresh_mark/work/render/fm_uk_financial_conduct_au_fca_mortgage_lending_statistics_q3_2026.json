@@ -1,0 +1,36 @@
+{
+ "file": "fm_uk_financial_conduct_au_fca_mortgage_lending_statistics_q3_2026.xlsx",
+ "sheets": [
+  {
+   "name": "Summary Contents",
+   "rows": 15,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "Summary 1",
+   "rows": 52,
+   "cols": 83,
+   "shown_whole": true
+  },
+  {
+   "name": "Summary 2",
+   "rows": 45,
+   "cols": 83,
+   "shown_whole": true
+  },
+  {
+   "name": "Summary 3",
+   "rows": 65,
+   "cols": 83,
+   "shown_whole": true
+  },
+  {
+   "name": "Notes",
+   "rows": 59,
+   "cols": 1,
+   "shown_whole": true
+  }
+ ],
+ "chars": 60498
+}

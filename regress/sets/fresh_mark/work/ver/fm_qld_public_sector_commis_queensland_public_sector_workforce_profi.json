@@ -1,0 +1,30 @@
+{
+ "id": "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi",
+ "answers": [
+  {
+   "id": "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi#1",
+   "answer": "0.0627",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_public_sector_commis_queensland_public_sector_workforce_profi.xlsx', sheet_name='15. Hires and Separations', header=None)\nsep_row = df[df[0].astype(str).str.contains('Separation rate', case=False, na=False)]\nresult = float(sep_row.iloc[0, 1])"
+  },
+  {
+   "id": "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi#2",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_public_sector_commis_queensland_public_sector_workforce_profi.xlsx', sheet_name='7. Corporate', header=None)\ndata = df.iloc[1:13] # rows 2 to 13 (exclude header and total)\nresult = int((pd.to_numeric(data[1], errors='coerce') > 1500).sum())"
+  },
+  {
+   "id": "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi#3",
+   "answer": "152324.17",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_public_sector_commis_queensland_public_sector_workforce_profi.xlsx', sheet_name='6. Frontline', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Key frontline roles FTE'].index[0] + 1\nend_idx = df.iloc[start_idx:][df.iloc[start_idx:, 0].astype(str).str.strip() == 'Total'].index[0]\ntable = df.iloc[start_idx:end_idx].copy()\ntable[1] = pd.to_numeric(table[1], errors='coerce')\nresult = float(table[table[1] >= 10000][1].sum())"
+  },
+  {
+   "id": "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi#4",
+   "answer": "448.0135714285714",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_public_sector_commis_queensland_public_sector_workforce_profi.xlsx', sheet_name='8. Location', header=None)\n# Rest of state regions are in rows 39 to 52 (indices 38 to 51)\nrest_of_state = df.iloc[38:52, [0, 1]].copy()\nrest_of_state[1] = pd.to_numeric(rest_of_state[1], errors='coerce')\nresult = float(rest_of_state[1].mean())"
+  },
+  {
+   "id": "fm_qld_public_sector_commis_queensland_public_sector_workforce_profi#6",
+   "answer": "[\"Teachers\", \"Nurses and midwives\", \"Health practitioners/professional/technical\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_qld_public_sector_commis_queensland_public_sector_workforce_profi.xlsx', sheet_name='6. Frontline', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Key frontline roles FTE'].index[0] + 1\nend_idx = df.iloc[start_idx:][df.iloc[start_idx:, 0].astype(str).str.strip() == 'Total'].index[0]\ntable = df.iloc[start_idx:end_idx].copy()\ntable[1] = pd.to_numeric(table[1], errors='coerce')\ntop3 = table.sort_values(by=1, ascending=False).head(3)\nresult = top3[0].tolist()"
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+FILE fm_qld_environment_tourism_suitable_operator_register_sor_for_envir.xlsx (Excel workbook) with 1 sheet(s): ["rso-register"]
+
+### Sheet "rso-register": 15246 rows x 7 columns (Excel rows 1..15246, columns A..G)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Entity Type | B=Customer Name | C=Business Number | D=Registration Date | E=RSO Number | F=Registration Status | G=Location
+r2: A=Corporation (Company) | C=ACN 000064835 | D=2014-07-25 | F=Registered | G=South Brisbane, QLD, 4101
+r3: A=Corporation (Company) | B="OVER THE TOP" ROOF RESTORATIONS PTY. LTD | C=ACN 090444714 | D=2013-03-26 | E=649054 | F=Registered | G=BIRTINYA, QLD, 4575
+r4: A=Corporation (Company) | B=$Uccess Pty Ltd | C=ACN 600137942 | D=2014-12-18 | E=735094 | F=Registered | G=KELSO, QLD, 4815
+r5: A=Corporation (Company) | B=111 TRADING GROUP PTY LTD | C=ACN 688234362 | D=2026-03-27 | E=101064497 | F=Registered | G=ROCKLEA, QLD, 4106
+r6: A=Corporation (Company) | B=1205 PTY LTD | C=ACN 669387562 | D=2024-10-15 | E=100740901 | F=Registered | G=ORMOND, VIC, 3204
+r7: A=Corporation (Company) | B=1300 DEMOLITION PTY LTD | C=ACN 621895690 | D=2025-11-12 | E=100977166 | F=Registered | G=DECEPTION BAY, QLD, 4508
+r8: A=Corporation (Company) | B=1300LOCATE PTY LTD | C=ACN 120503442 | D=2013-06-13 | E=708792 | F=Registered | G=CABOOLTURE, QLD, 4510
+r9: A=Corporation (Company) | B=167 EAGLE STREET PTY LTD | C=ACN 096451017 | D=2013-03-26 | E=704071 | F=Registered | G=BRISBANE, QLD, 4001
+r10: A=Corporation (Company) | B=1749 QLD PTY LIMITED | C=ACN 150715405 | D=2013-05-13 | E=707494 | F=Registered | G=SYDNEY, NSW, 2000
+r11: A=Corporation (Company) | B=1770 CASTAWAY SURVIVOR PTY LTD | C=ACN 619147116 | D=2024-10-04 | E=100735182 | F=Registered | G=Geebung, QLD, 4034
+r12: A=Corporation (Company) | B=1873 CO PTY LTD | C=ACN 601079949 | D=2014-08-20 | E=729864 | F=Registered | G=BROMELTON, QLD, 4285
+r13: A=Corporation (Company) | B=1ONEGROUP PTY LTD | C=ACN 667551019 | D=2024-07-09 | E=100683760 | F=Registered | G=BARLOWS HILL, QLD, 4703
+r14: A=Corporation (Company) | B=1ST FLEET PTY. LIMITED | C=ACN 003475214 | D=2013-03-26 | E=704072 | F=Registered | G=SMITHFIELD, NSW, 2164
+r15: A=Corporation (Company) | B=21 GROUP AU PTY LTD | C=ACN 655562762 | D=2022-11-17 | E=100347233 | F=Registered | G=UNDERWOOD, QLD, 4119
+r16: A=Corporation (Company) | B=23A PTY LTD | C=ACN 603880440 | D=2015-07-30 | E=RSO000243 | F=Registered | G=HEMMANT, QLD, 4174
+r17: A=Corporation (Company) | B=2DE PROPERTY PTY LTD | C=ACN 660397857 | D=2022-08-04 | E=100293503 | F=Registered | G=TOOWOOMBA, QLD, 4350
+r18: A=Corporation (Company) | B=2DE PTY LTD | C=ACN 640156636 | D=2022-08-09 | E=100295397 | F=Registered | G=TOOWOOMBA, QLD, 4350
+r19: A=Corporation (Company) | B=343 Bowhill Pty Ltd | C=ACN 697246665 | D=2026-05-08 | E=101096447 | F=Registered | G=KEILOR EAST, VIC, 3033
+r20: A=Corporation (Company) | B=3D DEMOLITION QLD PTY LTD | C=ACN 608316025 | D=2021-10-18 | E=100144135 | F=Registered | G=Kurwongbah, QLD, 4514
+r21: A=Corporation (Company) | B=3D SITE CLEAN PTY LTD | C=ACN 145319624 | D=2013-03-26 | E=691069 | F=Registered | G=KURWONGBAH, QLD, 4503
+r22: A=Corporation (Company) | B=3JL WATER TRANS PTY LTD | C=ACN 158155876 | D=2013-03-26 | E=694179 | F=Registered | G=TOOWOOMBA, QLD, 4350
+r23: A=Corporation (Company) | B=3RG RECYCLING PTY LTD | C=ACN 667029021 | D=2024-09-16 | E=100723927 | F=Registered | G=ROCKHAMPTON, QLD, 4700
+r24: A=Corporation (Company) | B=4 AUSSIE HEROES FOUNDATION LIMITED | C=ACN 611681648 | D=2023-06-09 | E=100443520 | F=Registered | G=CORINDA, QLD, 4075
+r25: A=Corporation (Company) | B=4 SEVEN ZERO PTY. LTD. (in Liquidation) | C=ACN 601119546 | D=2014-08-22 | E=729954 | F=Registered | G=NORTHGATE, QLD, 4013
+r26: A=Corporation (Company) | B=4JS PTY LTD | C=ACN 106567211 | D=2013-09-26 | E=712785 | F=Registered | G=MOUNT GARNET, QLD, 4872
+r27: A=Corporation (Company) | B=50 In Deep Pty Ltd | C=ACN 690336415 | D=2026-08-06 | E=101159491 | F=Registered | G=MOUNT LOW, QLD, 4818
+r28: A=Corporation (Company) | B=5TH STAR PTY LTD | C=ACN 115398911 | D=2022-11-17 | E=100347236 | F=Registered | G=SPRINGWOOD, QLD, 4127
+r29: A=Corporation (Company) | B=7-ELEVEN STORES PTY LTD | C=ACN 005299427 | D=2013-03-26 | E=704073 | F=Registered | G=MOUNT WAVERLEY, VIC, 3149
+r30: A=Corporation (Company) | B=710 MOTORSPORTS PTY LTD | C=ACN 093612750 | D=2013-03-26 | E=684919 | F=Registered | G=PIALBA, QLD, 4655
+r31: A=Corporation (Company) | B=81PLUMB PTY LTD | C=ACN 660498715 | D=2025-04-15 | E=100853546 | F=Registered | G=TOOWOOMBA, QLD, 4350
+r32: A=Corporation (Company) | B=A & B MULLINS EXCAVATIONS PTY LTD | C=ACN 159073917 | D=2024-11-19 | E=100761901 | F=Registered | G=BUNGADOO, QLD, 4671
+r33: A=Corporation (Company) | B=A & C PACKERS PTY LTD | C=ACN 121818997 | D=2013-03-26 | E=704074 | F=Registered | G=GEEBUNG, QLD, 4034
+r34: A=Corporation (Company) | B=A & G FABRICATIONS PTY LTD | C=ACN 106473090 | D=2013-03-26 | E=704075 | F=Registered | G=ACACIA RIDGE, QLD, 4110
+r35: A=Corporation (Company) | B=A & K SCHEFE PTY LTD | C=ACN 087348490 | D=2013-03-26 | E=633974 | F=Registered | G=TOOWOOMBA, QLD, 4350
+... sampled rows:
+r2337: A=Corporation (Company) | B=Byvq Operations Pty Ltd | C=ACN 696957276 | D=2026-05-13 | E=101099475 | F=Registered | G=CABOOLTURE, QLD, 4510
+r2888: A=An individual or Sole trader | B=Christopher Laurence Brazier | D=2016-10-21 | E=RSO000959 | F=Registered | G=EMERALD, QLD, 4720
+r2985: A=An individual or Sole trader | B=Clayton Paul Long | D=2023-11-13 | E=100536324 | F=Registered | G=East Trinity, QLD, 4871
+r3782: A=An individual or Sole trader | B=David Leslie Littlejohn | D=2013-03-26 | E=RSO002703 | F=Registered | G=BRISBANE CITY, QLD, 4000
+r4937: A=Corporation (Company) | B=FONLEE GROUP PTY LTD | C=ACN 629829992 | D=2022-02-03 | E=100201144 | F=Registered | G=FRENCHVILLE, QLD, 4701
+r5264: A=Corporation (Company) | B=GEIGER CIVIL PTY LTD | C=ACN 127632713 | D=2013-03-26 | E=653545 | F=Registered | G=TOOWOOMBA BC, QLD, 4350
+r5396: A=Corporation (Company) | B=Gibson Island Alliance | C=ACN 54994635400 | D=2013-03-26 | E=610357 | F=Registered | G=MURARRIE, QLD, 4172
+r5408: A=An individual or Sole trader | B=Gillian Lisa Johnston | D=2013-03-26 | E=RSO002814 | F=Registered | G=BRISBANE CITY, QLD, 4000
+r5801: A=An individual or Sole trader | B=Gregory Rex Harris | D=2013-03-26 | E=RSO002556 | F=Registered | G=BRISBANE CITY, QLD, 4000
+r6149: A=Incorporated Association | B=HINCHINBROOK COMMUNITY SUPPORT CENTRE INC | C=ABN 24290176179 | D=2013-03-26 | E=694855 | F=Registered | G=INGHAM, QLD, 4850
+r6601: A=An individual or Sole trader | B=Jacob Connelly | D=2025-01-06 | E=100787298 | F=Registered | G=MARIAN, QLD, 4753
+r6631: A=Corporation (Company) | B=JAKASPA PTY LTD | C=ACN 606865981 | D=2016-05-31 | E=RSO000698 | F=Registered | G=BUNDALL, QLD, 4217
+r7372: A=Corporation (Company) | B=JSA MARINE PTY LTD | C=ACN 084811932 | D=2019-03-27 | E=RSO003217 | F=Registered | G=MANLY, QLD, 4179
+r7756: A=An individual or Sole trader | B=Kerrie Powell | D=2021-06-02 | E=RSO004551 | F=Registered | G=MANLY WEST, QLD, 4179
+r8745: A=An individual or Sole trader | B=Marcel Eugene Ringuet | D=2014-03-18 | E=722615 | F=Registered | G=GLADSTONE, QLD, 4680
+r8772: A=An individual or Sole trader | B=Marenus Adriaan van Moolenbroek | D=2013-03-26 | E=RSO002449 | F=Registered | G=BRISBANE CITY, QLD, 4000
+r8971: A=Corporation (Company) | B=Marxcraft Pty Ltd | C=ACN 116900684 | D=2026-10-19 | E=101272339 | F=Registered | G=HEMMANT, QLD, 4174
+r9205: A=Corporation (Company) | B=Mendi Constructions Pty Ltd | C=ACN 064722327 | D=2018-08-14 | E=RSO002044 | F=Registered | G=BOHLE, QLD, 4818
+r9314: A=An individual or Sole trader | B=Michael Graham Williams | D=2013-09-20 | E=712564 | F=Registered | G=THE GEMFIELDS, QLD, 4702
+r9758: A=Corporation (Company) | B=MUNHOLME PTY LTD | C=ACN 667459592 | D=2024-04-10 | E=100633973 | F=Registered | G=BRISBANE CITY, QLD, 4000
+r10597: A=An individual or Sole trader | B=Patrick Barnby Welburn | D=2013-03-26 | E=RSO002287 | F=Registered | G=BRISBANE CITY, QLD, 4000
+r10869: A=An individual or Sole trader | B=Peter James Goos | D=2013-03-26 | E=RSO002686 | F=Registered | G=BRISBANE CITY, QLD, 4000
+r11504: A=An individual or Sole trader | B=Raeleen Gehrke | D=2025-01-20 | E=100797039 | F=Registered | G=WESTCOURT, QLD, 4870
+r11796: A=Corporation (Company) | B=RHUMB RESOURCES PTY LTD | C=ACN 650249924 | D=2021-06-08 | E=RSO004564 | F=Registered | G=BOWEN HILLS, QLD, 4006
+r11901: A=Corporation (Company) | B=RMC SERVICE QLD PTY LTD | C=ACN 621649214 | D=2019-02-14 | E=RSO003143 | F=Registered | G=HOLLYWELL, QLD, 4216
+r11953: A=An individual or Sole trader | B=Robert Davidson | D=2013-12-21 | E=717984 | F=Registered | G=GRACEMERE, QLD, 4702
+r11995: A=An individual or Sole trader | B=Robert Jones | D=2020-05-25 | E=RSO003891 | F=Registered | G=EATONS HILL, QLD, 4037
+r13237: A=Corporation (Company) | B=Stella Marine Group Pty Ltd | C=ACN 104112281 | D=2013-03-26 | E=704531 | F=Registered | G=NERANG, QLD, 4211
+r13348: A=An individual or Sole trader | B=Steven Davis | D=2013-03-26 | E=705830 | F=Registered | G=BRENDALE, QLD, 4500
+r13781: A=Corporation (Company) | B=TELGROVE PTY. LTD. | C=ACN 010626034 | D=2013-03-26 | E=676821 | F=Registered | G=SOUTH BRISBANE, QLD, 4101
+... last rows:
+r15239: A=An individual or Sole trader | B=Zoe White | D=2025-01-06 | E=100787290 | F=Registered | G=WOOLGOOLGA, NSW, 2456
+r15240: A=Corporation (Company) | B=ZT Mining Australia Pty Ltd | C=ACN 616871302 | D=2020-06-25 | E=RSO003953 | F=Registered | G=SYDNEY, NSW, 2000
+r15241: A=Corporation (Company) | B=ZULU GOLD MINING PTY LTD | C=ACN 093353005 | D=2013-03-26 | E=659636 | F=Registered | G=NEDLANDS, WA, 6009
+r15242: A=Corporation (Company) | B=Zupps Southside Pty Ltd | C=ACN 009839187 | D=2013-03-26 | E=703993 | F=Registered | G=WEST PERTH, WA, 6005
+r15243: A=An individual or Sole trader | B=Zuriel Hamilton | D=2015-04-22 | E=RSO000057 | F=Registered | G=ROCKHAMPTON, QLD, 4700
+r15244: A=Corporation (Company) | B=ZWAAR RESOURCES PTY LTD | C=ACN 608857521 | D=2015-11-30 | E=RSO000445 | F=Registered | G=EMERALD, QLD, 4720
+r15245: A=Corporation (Company) | B=Zybock Pty Ltd | C=ACN 010410803 | D=2013-03-26 | E=348770 | F=Registered | G=EMERALD, QLD, 4720
+r15246: A=Corporation (Company) | B=ZYZUT CORPORATION PTY LTD | C=ACN 109359211 | D=2018-07-18 | E=RSO002006 | F=Registered | G=GORDON PARK, QLD, 4031
+... column profiles (data rows below Excel row 1):
+  A [Entity Type]: {"non_empty": 15245, "distinct": 11, "value_counts": {"Corporation (Company)": 8188, "An individual or Sole trader": 6783, "Local Government Authority": 100, "Incorporated Association": 70, "Australian Registered (Foreign) Body": 49, "Co-operative": 22, "State Government Department": 11, "Body Corporate": 9, "Government Owned Corporation": 8, "Federal Government Department": 3, "Indigenous Corporation": 2}}
+  B [Customer Name]: {"non_empty": 15244, "distinct": 15217, "top_values": {"Aaron Sweeney": 2, "Alan Jones": 2, "CEMENT AUSTRALIA (QUEENSLAND) PTY LIMITED": 2, "Christopher Kelly": 2, "David Atkinson": 2, "David Blade": 2}}
+  C [Business Number]: {"non_empty": 8477, "distinct": 8470, "top_values": {"ACN 000064835": 2, "ACN 009707859": 2, "ACN 009761308": 2, "ACN 010756706": 2, "ACN 095047920": 2, "ACN 118788846": 2}}
+  D [Registration Date]: {"non_empty": 15245, "date_min": "2013-03-26", "date_max": "2026-12-23", "distinct": 2309, "top_values": {"2013-03-26": 6640, "2014-12-05": 31, "2019-07-09": 31, "2021-06-02": 19, "2015-01-15": 18, "2021-03-19": 17}}
+  E [RSO Number]: {"non_empty": 15244, "distinct": 15244, "top_values": {"100115598": 1, "100115607": 1, "100115616": 1, "100115633": 1, "100115643": 1, "100115825": 1}}
+  F [Registration Status]: {"non_empty": 15245, "distinct": 1, "value_counts": {"Registered": 15245}}
+  G [Location]: {"non_empty": 15231, "distinct": 3132, "top_values": {"BRISBANE CITY, QLD, 4000": 1434, "SYDNEY, NSW, 2000": 299, "EMERALD, QLD, 4720": 146, "RUBYVALE, QLD, 4702": 134, "SAPPHIRE, QLD, 4702": 125, "TOOWOOMBA, QLD, 4350": 102}}

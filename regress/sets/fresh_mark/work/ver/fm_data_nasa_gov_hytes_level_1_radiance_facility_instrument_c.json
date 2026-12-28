@@ -1,0 +1,35 @@
+{
+ "id": "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c",
+ "answers": [
+  {
+   "id": "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c#1",
+   "answer": "7.5467",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c.csv', skiprows=1)\nresult = float(df.loc[df['BND'] == 1, 'wvl7'].values[0])"
+  },
+  {
+   "id": "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c#2",
+   "answer": "110",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c.csv', skiprows=1)\nresult = int((df['wvl1'] >= 10.0).sum())"
+  },
+  {
+   "id": "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c#3",
+   "answer": "7.52824",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c.csv', skiprows=1)\nresult = float(df.loc[df['BND'].between(1, 5), 'wvl4'].mean())"
+  },
+  {
+   "id": "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c#4",
+   "answer": "83.1571",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c.csv', skiprows=1)\nresult = float(df.loc[df['BND'].between(250, 256), 'wvl1'].sum())"
+  },
+  {
+   "id": "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c#5",
+   "answer": "12.00472",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c.csv', skiprows=1)\nresult = float(df.loc[df['BND'].between(252, 256), 'wvl7'].mean())"
+  },
+  {
+   "id": "fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_nasa_gov_hytes_level_1_radiance_facility_instrument_c.csv', skiprows=1)\nrow = df[df['BND'] == 100]\nresult = 'yes' if float(row['wvl7'].values[0]) > float(row['wvl1'].values[0]) else 'no'"
+  }
+ ]
+}

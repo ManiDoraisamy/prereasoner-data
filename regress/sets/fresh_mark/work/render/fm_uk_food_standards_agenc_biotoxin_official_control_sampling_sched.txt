@@ -1,0 +1,60 @@
+FILE fm_uk_food_standards_agenc_biotoxin_official_control_sampling_sched.xlsx (Excel workbook) with 1 sheet(s): ["Biotoxin Jan -June 2024"]
+
+### Sheet "Biotoxin Jan -June 2024": 56 rows x 4 columns (Excel rows 1..56, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=WeekBeginning | B=Location | C=DateOfSample | D=NoOfSamples
+r2: A=2024-01-01 | B=Dundrum N (APL) | C=2024-01-03 | D=1
+r3: A=2024-01-01 | B=Carlingford (L) | C=2024-01-03 | D=2
+r4: A=2024-01-01 | B=Killough (APL) | C=2024-01-03 | D=1
+r5: A=2024-01-08 | B=Foyle (APL) | C=2024-01-09 | D=2
+r6: A=2024-01-08 | B=Carlingford (L) | C=2024-01-10 | D=4
+r7: A=2024-01-15 | B=Belfast (APL) | C=2024-01-15 | D=4
+r8: A=2024-01-15 | B=Skate Rock (APL) | C=2024-01-15 | D=1
+r9: A=2024-01-15 | B=Larne (APL) | C=2024-01-16 | D=1
+r10: A=2024-01-15 | B=Paddy's Point (APL) | C=2024-01-16 | D=1
+r11: A=2024-01-15 | B=Carlingford (APL) | C=2024-01-17 | D=4
+r12: A=2024-01-22 | B=Carlingford (L) | C=2024-01-23 | D=4
+r13: A=2024-01-29 | B=Carlingford (L) | C=2024-01-31 | D=4
+r14: A=2024-02-05 | B=Dundrum N (APL) | C=2024-02-05 | D=1
+r15: A=2024-02-05 | B=Killough (APL) | C=2024-02-05 | D=1
+r16: A=2024-02-05 | B=Larne (APL) | C=2024-02-06 | D=1
+r17: A=2024-02-05 | B=Foyle (APL) | C=2024-02-06 | D=2
+r18: A=2024-02-05 | B=Carlingford (L) | C=2024-02-07 | D=4
+r19: A=2024-02-12 | B=Skate Rock (APL) | C=2024-02-12 | D=1
+r20: A=2024-02-12 | B=Belfast (APL) | C=2024-02-12 | D=4
+r21: A=2024-02-12 | B=Paddy's Point (APL) | C=2024-02-13 | D=1
+r22: A=2024-02-12 | B=Carlingford (APL) | C=2024-02-14 | D=4
+r23: A=2024-02-19 | B=Carlingford (L) | C=2024-02-21 | D=4
+r24: A=2024-02-26 | B=Carlingford (L) | C=2024-02-27 | D=4
+r25: A=2024-03-04 | B=Dundrum N (APL) | C=2024-03-04 | D=1
+r26: A=2024-03-04 | B=Killough (APL) | C=2024-03-04 | D=1
+r27: A=2024-03-04 | B=Larne (APL) | C=2024-03-05 | D=1
+r28: A=2024-03-04 | B=Foyle (APL) | C=2024-03-05 | D=2
+r29: A=2024-03-05 | B=Carlingford (L) | C=2024-03-06 | D=4
+r30: A=2024-03-11 | B=Skate Rock (APL) | C=2024-03-11 | D=1
+r31: A=2024-03-11 | B=Belfast (APL) | C=2024-03-11 | D=4
+r32: A=2024-03-11 | B=Paddy's Point (APL) | C=2023-03-12 | D=1
+r33: A=2024-03-11 | B=Carlingford (APL) | C=2024-03-12 | D=4
+r34: A=2024-03-18 | B=Carlingford (L) | C=2024-03-20 | D=4
+r35: A=2024-03-25 | B=Carlingford (L) | C=2024-03-26 | D=4
+r36: A=2024-04-01 | B=Larne (APL) | C=2024-04-03 | D=1
+r37: A=2024-04-08 | B=Skate Rock (APL) | C=2024-04-08 | D=1
+r38: A=2024-04-08 | B=Paddy's Point (APL) | C=2024-04-09 | D=1
+r39: A=2024-04-08 | B=Dundrum N (APL) | C=2024-04-09 | D=1
+r40: A=2024-04-08 | B=Killough (APL) | C=2024-04-09 | D=1
+r41: A=2024-04-08 | B=Carlingford (APL) | C=2024-04-10 | D=4
+r42: A=2024-04-15 | B=Belfast (APL) | C=2024-04-15 | D=4
+r43: A=2024-05-06 | B=Skate Rock (APL) | C=2024-05-07 | D=1
+r44: A=2024-05-06 | B=Larne (APL) | C=2024-05-08 | D=1
+r45: A=2024-05-06 | B=Carlingford (APL) | C=2024-05-08 | D=4
+r46: A=2024-05-13 | B=Belfast (APL) | C=2024-05-13 | D=4
+r47: A=2024-05-13 | B=Dundrum N (APL) | C=2024-05-13 | D=1
+r48: A=2024-05-13 | B=Killough (APL) | C=2024-05-13 | D=1
+r49: A=2024-05-13 | B=Paddy's Point (APL) | C=2024-05-13 | D=1
+r50: A=2024-06-03 | B=Skate Rock (APL) | C=2024-06-03 | D=1
+r51: A=2024-06-03 | B=Paddy's Point (APL) | C=2024-06-04 | D=1
+r52: A=2024-06-03 | B=Larne (APL) | C=2024-06-04 | D=1
+r53: A=2024-06-03 | B=Carlingford (APL) | C=2024-06-05 | D=4
+r54: A=2024-06-10 | B=Belfast (APL) | C=2024-06-10 | D=4
+r55: A=2024-06-10 | B=Dundrum N (APL) | C=2024-06-10 | D=1
+r56: A=2024-06-10 | B=Killough (APL) | C=2024-06-10 | D=1

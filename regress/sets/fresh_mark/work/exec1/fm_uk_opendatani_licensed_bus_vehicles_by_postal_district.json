@@ -1,0 +1,93 @@
+{
+ "id": "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district",
+ "file": "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district.xlsx",
+ "questions": [
+  {
+   "question": "how many buses are listed just as VOLVO",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "220",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_bus_vehicles_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = int((df['Make and Model'] == 'VOLVO').sum())",
+   "qid": "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district#1",
+   "pass1": true,
+   "result": 220,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total vehicles across the 3 most frequent vehicle models",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "582",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_bus_vehicles_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = int(df['Make and Model'].value_counts().head(3).sum())",
+   "qid": "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district#2",
+   "pass1": true,
+   "result": 582,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average number of licensed vehicles across the three most frequently recorded bus models?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "194",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_bus_vehicles_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = float(df['Make and Model'].value_counts().head(3).mean())",
+   "qid": "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district#3",
+   "pass1": true,
+   "result": 194.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many total license entries are associated with vehicle registration marks that appear more than once in the register?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_bus_vehicles_by_postal_district.xlsx', sheet_name='Sheet1')\ncounts = df['VRN'].value_counts()\nresult = int(counts[counts > 1].sum())",
+   "qid": "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district#4",
+   "pass1": true,
+   "result": 8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "On which date were the highest number of bus licenses issued?",
+   "sheet": "Sheet1",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2026-08-27",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_bus_vehicles_by_postal_district.xlsx', sheet_name='Sheet1')\ntop_date = pd.to_datetime(df['Issue Date']).dt.strftime('%Y-%m-%d').mode()[0]\nresult = str(top_date)",
+   "qid": "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district#5",
+   "pass1": true,
+   "result": "2026-08-27",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 2 most frequent vehicle models",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"VOLVO\", \"WRIGHTBUS STREETDECK 4DC\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_opendatani_licensed_bus_vehicles_by_postal_district.xlsx', sheet_name='Sheet1')\nresult = list(df['Make and Model'].value_counts().head(2).index)",
+   "qid": "fm_uk_opendatani_licensed_bus_vehicles_by_postal_district#6",
+   "pass1": true,
+   "result": [
+    "VOLVO",
+    "WRIGHTBUS STREETDECK 4DC"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

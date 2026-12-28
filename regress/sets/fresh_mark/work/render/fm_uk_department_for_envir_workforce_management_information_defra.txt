@@ -1,0 +1,538 @@
+FILE fm_uk_department_for_envir_workforce_management_information_defra.xlsx (Excel workbook) with 6 sheet(s): ["Contents", "Cover sheet", "List of Organisations", "Data fields", "Data sheet", "Drop down lists"]
+
+### Sheet "Contents": 6 rows x 4 columns (Excel rows 1..6, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=Sheet no. | B=Sheet title | C=Detail | D=Sheet to be returned to Cabinet Office by main department
+r2: A=1 | B=Contents | C=Provides summary detail of contents of workbook and each separate sheet. | D=No
+r3: A=2 | B=Cover sheet | C=Requests main department contact information and confirmation of coverage and sign-off. Ad... | D=YES
+r4: A=3 | B=Data fields | C=Provides detailed descriptions on the information required for each field in the data shee... | D=No
+r5: A=4 | B=Data sheet | C=To be populated with the management information relating to this exercise. \nA row of info... | D=YES
+r6: A=5 | B=List of organisations | C=Provides an up-to-date list (as at 31 October 2017) of all organisations in scope for this... | D=No
+
+### Sheet "Cover sheet": 23 rows x 8 columns (Excel rows 1..23, columns A..H)
+merged cells: C15:K15, C11:K11, B23:B38, C5:D5, C13:K13, C19:D19, C9:K9, C21:F21, C23:K38, H21:K21, C7:E7, C3:D3
+(whole sheet shown; Excel row numbers)
+r1: B=Main departments must return this 'Cover sheet' together with their fully completed 'Data ...
+r2: (blank)
+r3: B=Reference month: | C=2019-03-01
+r4: (blank)
+r5: B=All organisations' information received?: | C=Yes
+r6: (blank)
+r7: C=Department contact details
+r8: (blank)
+r9: B=Department: | C=Defra
+r10: (blank)
+r11: B=Contact name: | C=Bethan Rowlands
+r12: (blank)
+r13: B=Phone number: | C=2078955402
+r14: (blank)
+r15: B=Email address: | C=bethan.rowlands@defra.gov.uk
+r16: (blank)
+r17: C=Sign off
+r18: (blank)
+r19: B=Return signed off at senior level? | C=Yes
+r20: (blank)
+r21: B=Name: | C=Chris Udall | G=Position: | H=Head of Workforce Planning
+r22: (blank)
+r23: B=Additional commentary:\n(to include comments where organisations \nhave not returned infor...
+
+### Sheet "List of Organisations": 196 rows x 4 columns (Excel rows 1..196, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: B=Main, parent or sponsoring department | C=Organisation name | D=Organisation type
+r2: B=Attorney General's Departments | C=Attorney General's Office | D=Ministerial Department
+r3: B=Attorney General's Departments | C=Crown Prosecution Service | D=Non-Ministerial Department
+r4: B=Attorney General's Departments | C=Crown Prosecution Service Inspectorate | D=Non-Ministerial Department
+r5: B=Attorney General's Departments | C=Government Legal Department | D=Non-Ministerial Department
+r6: B=Attorney General's Departments | C=Serious Fraud Office | D=Non-Ministerial Department
+r7: B=Cabinet Office | C=Big Lottery Fund | D=Executive Non-Departmental Public Body
+r8: B=Cabinet Office | C=Cabinet Office | D=Ministerial Department
+r9: B=Cabinet Office | C=Civil Service Commission | D=Executive Non-Departmental Public Body
+r10: B=Cabinet Office | C=Crown Commercial Service | D=Executive Agency
+r11: B=Charity Commission | C=Charity Commission | D=Non-Ministerial Department
+r12: B=Competition and Markets Authority | C=Competition and Markets Authority | D=Non-Ministerial Department
+r13: B=Department for Business, Energy and Industrial Strategy | C=Advisory Conciliation and Arbitration Service | D=Crown Non Departmental Public Body
+r14: B=Department for Business, Energy and Industrial Strategy | C=Arts and Humanities Research Council | D=Executive Non-Departmental Public Body
+r15: B=Department for Business, Energy and Industrial Strategy | C=Biotechnology and Biological Sciences Research Council | D=Executive Non-Departmental Public Body
+r16: B=Department for Business, Energy and Industrial Strategy | C=British Hallmarking Council | D=Executive Non-Departmental Public Body
+r17: B=Department for Business, Energy and Industrial Strategy | C=Department for Business, Energy and Industrial Strategy | D=Ministerial Department
+r18: B=Department for Business, Energy and Industrial Strategy | C=Civil Nuclear Police Authority | D=Executive Non-Departmental Public Body
+r19: B=Department for Business, Energy and Industrial Strategy | C=Coal Authority | D=Executive Non-Departmental Public Body
+r20: B=Department for Business, Energy and Industrial Strategy | C=Committee on Climate Change | D=Executive Non-Departmental Public Body
+r21: B=Department for Business, Energy and Industrial Strategy | C=Companies House | D=Executive Agency
+r22: B=Department for Business, Energy and Industrial Strategy | C=Competition Service | D=Executive Non-Departmental Public Body
+r23: B=Department for Business, Energy and Industrial Strategy | C=Economic and Social Research Council | D=Executive Non-Departmental Public Body
+r24: B=Department for Business, Energy and Industrial Strategy | C=Engineering and Physical Sciences Research Council | D=Executive Non-Departmental Public Body
+r25: B=Department for Business, Energy and Industrial Strategy | C=Film Industry Training Board | D=Executive Non-Departmental Public Body
+r26: B=Department for Business, Energy and Industrial Strategy | C=Insolvency Service | D=Executive Agency
+r27: B=Department for Business, Energy and Industrial Strategy | C=Land Registry | D=Non-Ministerial Department
+r28: B=Department for Business, Energy and Industrial Strategy | C=Medical Research Council | D=Executive Non-Departmental Public Body
+r29: B=Department for Business, Energy and Industrial Strategy | C=Met Office | D=Executive Agency
+r30: B=Department for Business, Energy and Industrial Strategy | C=Natural Environment Research Council | D=Executive Non-Departmental Public Body
+r31: B=Department for Business, Energy and Industrial Strategy | C=Nuclear Decommissioning Authority | D=Executive Non-Departmental Public Body
+r32: B=Department for Business, Energy and Industrial Strategy | C=Oil and Gas Authority | D=Executive Agency
+r33: B=Department for Business, Energy and Industrial Strategy | C=Science and Technology Facilities Council | D=Executive Non-Departmental Public Body
+r34: B=Department for Business, Energy and Industrial Strategy | C=Technology Strategy Board (Innovate UK) | D=Executive Non-Departmental Public Body
+r35: B=Department for Business, Energy and Industrial Strategy | C=UK Intellectual Property Office | D=Executive Agency
+r36: B=Department for Business, Energy and Industrial Strategy | C=UK Space Agency | D=Executive Agency
+r37: B=Department for Business, Energy and Industrial Strategy | C=United Kingdom Atomic Energy Authority | D=Executive Non-Departmental Public Body
+r38: B=Department for Communities and Local Government | C=Department for Communities and Local Government | D=Ministerial Department
+r39: B=Department for Communities and Local Government | C=Ebbsfleet Development Corporation | D=Executive Non-Departmental Public Body
+r40: B=Department for Communities and Local Government | C=Homes and Communities Agency | D=Executive Non-Departmental Public Body
+r41: B=Department for Communities and Local Government | C=Housing Ombudsman Service | D=Executive Non-Departmental Public Body
+r42: B=Department for Communities and Local Government | C=Leasehold Advisory Service | D=Executive Non-Departmental Public Body
+r43: B=Department for Communities and Local Government | C=Planning Inspectorate | D=Executive Agency
+r44: B=Department for Communities and Local Government | C=Queen Elizabeth II Conference Centre | D=Executive Agency
+r45: B=Department for Communities and Local Government | C=Valuation Tribunal Service | D=Executive Non-Departmental Public Body
+r46: B=Department for Culture, Media and Sport | C=Arts Council England | D=Executive Non-Departmental Public Body
+r47: B=Department for Culture, Media and Sport | C=British Film Institute | D=Executive Non-Departmental Public Body
+r48: B=Department for Culture, Media and Sport | C=British Library | D=Executive Non-Departmental Public Body
+r49: B=Department for Culture, Media and Sport | C=British Museum | D=Executive Non-Departmental Public Body
+r50: B=Department for Culture, Media and Sport | C=Department for Culture, Media and Sport | D=Ministerial Department
+r51: B=Department for Culture, Media and Sport | C=Gambling Commission | D=Executive Non-Departmental Public Body
+r52: B=Department for Culture, Media and Sport | C=Geffrye Museum | D=Executive Non-Departmental Public Body
+r53: B=Department for Culture, Media and Sport | C=Historic England | D=Executive Non-Departmental Public Body
+r54: B=Department for Culture, Media and Sport | C=Horniman Public Museum and Public Park Trust | D=Executive Non-Departmental Public Body
+r55: B=Department for Culture, Media and Sport | C=Horserace Betting Levy Board | D=Executive Non-Departmental Public Body
+r56: B=Department for Culture, Media and Sport | C=Imperial War Museum | D=Executive Non-Departmental Public Body
+r57: B=Department for Culture, Media and Sport | C=Information Commissioner's Office | D=Executive Non-Departmental Public Body
+r58: B=Department for Culture, Media and Sport | C=National Archives | D=Executive Agency
+r59: B=Department for Culture, Media and Sport | C=National Gallery | D=Executive Non-Departmental Public Body
+r60: B=Department for Culture, Media and Sport | C=National Heritage Memorial Fund | D=Executive Non-Departmental Public Body
+r61: B=Department for Culture, Media and Sport | C=National Museums Liverpool | D=Executive Non-Departmental Public Body
+r62: B=Department for Culture, Media and Sport | C=National Portrait Gallery | D=Executive Non-Departmental Public Body
+r63: B=Department for Culture, Media and Sport | C=Natural History Museum | D=Executive Non-Departmental Public Body
+r64: B=Department for Culture, Media and Sport | C=Royal Armouries | D=Executive Non-Departmental Public Body
+r65: B=Department for Culture, Media and Sport | C=Royal Museums Greenwich | D=Executive Non-Departmental Public Body
+r66: B=Department for Culture, Media and Sport | C=Royal Parks | D=Executive Agency
+r67: B=Department for Culture, Media and Sport | C=Science Museum Group | D=Executive Non-Departmental Public Body
+r68: B=Department for Culture, Media and Sport | C=Sir John Soane's Museum | D=Executive Non-Departmental Public Body
+r69: B=Department for Culture, Media and Sport | C=Sport England | D=Executive Non-Departmental Public Body
+r70: B=Department for Culture, Media and Sport | C=Sports Ground Safety Authority | D=Executive Non-Departmental Public Body
+r71: B=Department for Culture, Media and Sport | C=Tate Gallery | D=Executive Non-Departmental Public Body
+r72: B=Department for Culture, Media and Sport | C=UK Anti-Doping | D=Executive Non-Departmental Public Body
+r73: B=Department for Culture, Media and Sport | C=UK Sport | D=Executive Non-Departmental Public Body
+r74: B=Department for Culture, Media and Sport | C=Victoria and Albert Museum | D=Executive Non-Departmental Public Body
+r75: B=Department for Culture, Media and Sport | C=Visit Britain | D=Executive Non-Departmental Public Body
+r76: B=Department for Culture, Media and Sport | C=Wallace Collection | D=Executive Non-Departmental Public Body
+r77: B=Department for Education | C=Construction Industry Training Board | D=Executive Non-Departmental Public Body
+r78: B=Department for Education | C=Department for Education | D=Ministerial Department
+r79: B=Department for Education | C=Education Funding Agency | D=Executive Agency
+r80: B=Department for Education | C=Engineering Construction Industry Training Board | D=Executive Non-Departmental Public Body
+r81: B=Department for Education | C=Equality and Human Rights Commission | D=Executive Non-Departmental Public Body
+r82: B=Department for Education | C=Higher Education Funding Council for England | D=Executive Non-Departmental Public Body
+r83: B=Department for Education | C=National College for Teaching and Leadership | D=Executive Agency
+r84: B=Department for Education | C=Office for Fair Access | D=Executive Non-Departmental Public Body
+r85: B=Department for Education | C=Skills Funding Agency | D=Executive Agency
+r86: B=Department for Education | C=Standards and Testing Agency | D=Executive Agency
+r87: B=Department for Education | C=Student Loans Company Ltd | D=Executive Non-Departmental Public Body
+r88: B=Department for Education | C=The Office of the Children's Commissioner | D=Executive Non-Departmental Public Body
+r89: B=Department for Education | C=UK Commission for Employment and Skills | D=Executive Non-Departmental Public Body
+r90: B=Department for Environment, Food and Rural Affairs | C=Agricultural Wages Board for England and Wales | D=Executive Non-Departmental Public Body
+r91: B=Department for Environment, Food and Rural Affairs | C=Agricultural Wages Committee x 15 | D=Executive Non-Departmental Public Body
+r92: B=Department for Environment, Food and Rural Affairs | C=Agriculture and Horticulture Development Board | D=Executive Non-Departmental Public Body
+r93: B=Department for Environment, Food and Rural Affairs | C=Animal and Plant Health Agency | D=Executive Agency
+r94: B=Department for Environment, Food and Rural Affairs | C=Centre for Environment, Fisheries and Aquaculture Science | D=Executive Agency
+r95: B=Department for Environment, Food and Rural Affairs | C=Consumer Council for Water | D=Executive Non-Departmental Public Body
+r96: B=Department for Environment, Food and Rural Affairs | C=Department for Environment, Food and Rural Affairs | D=Ministerial Department
+r97: B=Department for Environment, Food and Rural Affairs | C=Environment Agency | D=Executive Non-Departmental Public Body
+r98: B=Department for Environment, Food and Rural Affairs | C=Joint Nature Conservation Committee | D=Executive Non-Departmental Public Body
+r99: B=Department for Environment, Food and Rural Affairs | C=Marine Management Organisation | D=Executive Non-Departmental Public Body
+r100: B=Department for Environment, Food and Rural Affairs | C=National Forest Company | D=Executive Non-Departmental Public Body
+r101: B=Department for Environment, Food and Rural Affairs | C=Natural England | D=Executive Non-Departmental Public Body
+r102: B=Department for Environment, Food and Rural Affairs | C=Royal Botanic Gardens, Kew | D=Executive Non-Departmental Public Body
+r103: B=Department for Environment, Food and Rural Affairs | C=Rural Payments Agency | D=Executive Agency
+r104: B=Department for Environment, Food and Rural Affairs | C=Sea Fish Industry Authority | D=Executive Non-Departmental Public Body
+r105: B=Department for Environment, Food and Rural Affairs | C=Veterinary Medicines Directorate | D=Executive Agency
+r106: B=Department for Environment, Food and Rural Affairs | C=Water Services Regulation Authority | D=Non-Ministerial Department
+r107: B=Department for Exiting the European Union | C=Department for Exiting the European Union | D=Ministerial Department
+r108: B=Department for International Development | C=Commonwealth Scholarship Commission | D=Executive Non-Departmental Public Body
+r109: B=Department for International Development | C=Department for International Development | D=Ministerial Department
+r110: B=Department for International Development | C=Independent Commission for Aid Impact | D=Executive Non-Departmental Public Body
+r111: B=Department for International Trade | C=Department for International Trade | D=Ministerial Department
+r112: B=Department for International Trade | C=UK Export Finance | D=Executive Agency
+r113: B=Department for Transport | C=British Transport Police Authority | D=Executive Non-Departmental Public Body
+r114: B=Department for Transport | C=Department for Transport | D=Ministerial Department
+r115: B=Department for Transport | C=Directly Operated Railways Ltd | D=Executive Non-Departmental Public Body
+r116: B=Department for Transport | C=Driver and Vehicle Licensing Agency | D=Executive Agency
+r117: B=Department for Transport | C=Driver and Vehicle Standards Agency | D=Executive Agency
+r118: B=Department for Transport | C=High Speed 2 | D=Executive Non-Departmental Public Body
+r119: B=Department for Transport | C=Maritime and Coastguard Agency | D=Executive Agency
+r120: B=Department for Transport | C=Northern Lighthouse Board | D=Executive Non-Departmental Public Body
+r121: B=Department for Transport | C=Office of Rail and Road | D=Non-Ministerial Department
+r122: B=Department for Transport | C=Transport Focus | D=Executive Non-Departmental Public Body
+r123: B=Department for Transport | C=Trinity House | D=Executive Non-Departmental Public Body
+r124: B=Department for Transport | C=Vehicle Certification Agency | D=Executive Agency
+r125: B=Department for Work and Pensions | C=Department for Work and Pensions | D=Ministerial Department
+r126: B=Department for Work and Pensions | C=Disabled Peoples Employment Corporation | D=Executive Non-Departmental Public Body
+r127: B=Department for Work and Pensions | C=Health and Safety Executive | D=Crown Non Departmental Public Body
+r128: B=Department for Work and Pensions | C=Independent Living Fund | D=Executive Non-Departmental Public Body
+r129: B=Department for Work and Pensions | C=National Employment Savings Trust Corporation | D=Executive Non-Departmental Public Body
+r130: B=Department for Work and Pensions | C=The Pensions Advisory Service | D=Executive Non-Departmental Public Body
+r131: B=Department for Work and Pensions | C=The Pensions Regulator | D=Executive Non-Departmental Public Body
+r132: B=Department of Health | C=Care Quality Commission | D=Executive Non-Departmental Public Body
+r133: B=Department of Health | C=Department of Health (excl agencies) | D=Ministerial Department
+r134: B=Department of Health | C=Health and Social Care Information Centre | D=Executive Non-Departmental Public Body
+r135: B=Department of Health | C=Health Education England | D=Executive Non-Departmental Public Body
+r136: B=Department of Health | C=Health Research Authority | D=Executive Non-Departmental Public Body
+r137: B=Department of Health | C=Human Fertilisation and Embryology Authority | D=Executive Non-Departmental Public Body
+r138: B=Department of Health | C=Human Tissue Authority | D=Executive Non-Departmental Public Body
+r139: B=Department of Health | C=Medicines and Healthcare Products Regulatory Agency | D=Executive Agency
+r140: B=Department of Health | C=Monitor | D=Executive Non-Departmental Public Body
+r141: B=Department of Health | C=National Institute for Health and Care Excellence | D=Executive Non-Departmental Public Body
+r142: B=Department of Health | C=NHS England | D=Executive Non-Departmental Public Body
+r143: B=Department of Health | C=Public Health England | D=Executive Agency
+r144: B=Food Standards Agency | C=Food Standards Agency | D=Non-Ministerial Department
+r145: B=Foreign and Commonwealth Office | C=British Council | D=Executive Non-Departmental Public Body
+r146: B=Foreign and Commonwealth Office | C=FCO Services | D=Executive Agency
+r147: B=Foreign and Commonwealth Office | C=Foreign and Commonwealth Office | D=Ministerial Department
+r148: B=Foreign and Commonwealth Office | C=Great Britain - China Centre | D=Executive Non-Departmental Public Body
+r149: B=Foreign and Commonwealth Office | C=Marshall Aid Commemoration Commission | D=Executive Non-Departmental Public Body
+r150: B=Foreign and Commonwealth Office | C=Westminster Foundation for Democracy | D=Executive Non-Departmental Public Body
+r151: B=Foreign and Commonwealth Office | C=Wilton Park Executive Agency | D=Executive Agency
+r152: B=Government Actuary's Department | C=Government Actuary's Department | D=Non-Ministerial Department
+r153: B=HM Revenue and Customs | C=HM Revenue and Customs | D=Non-Ministerial Department
+r154: B=HM Revenue and Customs | C=Valuation Office | D=Executive Agency
+r155: B=HM Treasury | C=Debt Management Office | D=Executive Agency
+r156: B=HM Treasury | C=Government Internal Audit Agency | D=Executive Agency
+r157: B=HM Treasury | C=HM Treasury | D=Ministerial Department
+r158: B=HM Treasury | C=National Savings and Investments | D=Non-Ministerial Department
+r159: B=HM Treasury | C=Office for Budget Responsibility | D=Executive Non-Departmental Public Body
+r160: B=Home Office | C=Disclosure and Barring Service | D=Executive Non-Departmental Public Body
+r161: B=Home Office | C=Gangmasters Licensing Authority | D=Executive Non-Departmental Public Body
+r162: B=Home Office | C=Home Office (excl agencies) | D=Ministerial Department
+r163: B=Home Office | C=Independent Police Complaints Commission | D=Executive Non-Departmental Public Body
+r164: B=Home Office | C=Office of the Immigration Services Commissioner | D=Executive Non-Departmental Public Body
+r165: B=Home Office | C=Security Industry Authority | D=Executive Non-Departmental Public Body
+r166: B=Ministry of Defence | C=Defence Electronics and Components Agency | D=Executive Agency
+r167: B=Ministry of Defence | C=Defence Equipment and Support | D=Ministerial Department
+r168: B=Ministry of Defence | C=Defence Science and Technology Laboratory | D=Executive Agency
+r169: B=Ministry of Defence | C=Ministry of Defence | D=Ministerial Department
+r170: B=Ministry of Defence | C=National Army Museum | D=Executive Non-Departmental Public Body
+r171: B=Ministry of Defence | C=National Museum of the Royal Navy | D=Executive Non-Departmental Public Body
+r172: B=Ministry of Defence | C=Royal Air Force Museum | D=Executive Non-Departmental Public Body
+r173: B=Ministry of Defence | C=UK Hydrographic Office | D=Executive Agency
+r174: B=Ministry of Justice | C=Children and Family Court Advisory and Support Services | D=Executive Non-Departmental Public Body
+r175: B=Ministry of Justice | C=Criminal Cases Review Commission | D=Executive Non-Departmental Public Body
+r176: B=Ministry of Justice | C=Criminal Injuries Compensation Authority | D=Executive Agency
+r177: B=Ministry of Justice | C=HM Courts and Tribunals Service | D=Executive Agency
+r178: B=Ministry of Justice | C=Judicial Appointments Commission | D=Executive Non-Departmental Public Body
+r179: B=Ministry of Justice | C=Legal Aid Agency | D=Executive Agency
+r180: B=Ministry of Justice | C=Legal Services Board | D=Executive Non-Departmental Public Body
+r181: B=Ministry of Justice | C=Ministry of Justice | D=Ministerial Department
+r182: B=Ministry of Justice | C=National Offender Management Service | D=Executive Agency
+r183: B=Ministry of Justice | C=Parole Board | D=Executive Non-Departmental Public Body
+r184: B=Ministry of Justice | C=The Office of the Public Guardian | D=Executive Agency
+r185: B=Ministry of Justice | C=Youth Justice Board for England and Wales | D=Executive Non-Departmental Public Body
+r186: B=National Crime Agency | C=National Crime Agency | D=Non-Ministerial Department
+r187: B=Northern Ireland Office | C=Northern Ireland Human Rights Commission | D=Executive Non-Departmental Public Body
+r188: B=Northern Ireland Office | C=Northern Ireland Office | D=Ministerial Department
+r189: B=Office for Standards in Education, Children's Services and Skills | C=Office for Standards in Education, Children's Services and Skills | D=Non-Ministerial Department
+r190: B=Office of Gas and Electricity Market | C=Office of Gas and Electricity Market | D=Non-Ministerial Department
+r191: B=Office of Qualifications and Examinations Regulation | C=Office of Qualifications and Examinations Regulation | D=Non-Ministerial Department
+r192: B=Scotland Office | C=Scotland Office | D=Ministerial Department
+r193: B=Security and Intelligence Services | C=Security and Intelligence Services | D=Non-Ministerial Department
+r194: B=UK Supreme Court | C=UK Supreme Court | D=Non-Ministerial Department
+r195: B=United Kingdom Statistics Authority | C=United Kingdom Statistics Authority | D=Non-Ministerial Department
+r196: B=Wales Office | C=Wales Office | D=Ministerial Department
+
+### Sheet "Data fields": 44 rows x 4 columns (Excel rows 1..44, columns A..D)
+merged cells: B12:B13, B18:B19, A20:A29, B8:B9, A3:C3, B14:B15, A2:C2, B39:C39, A32:A38, A42:C42, A5:C5, B28:B29, B10:B11, A4:C4, B24:B25, B6:B7, A43:C43, D32:D37, A1:D1, A39:A41, B38:C38, A44:C44, B37:C37, B34:C34, B20:B21, A30:B31, B40:C40, A6:A19, B33:C33, B22:B23, B36:C36, B32:C32, B16:B17, B41:C41, B26:B27, B35:C35
+(whole sheet shown; Excel row numbers)
+r1: A=This sheet contains details of what information is required in each data field
+r2: A=Field | D=Information required
+r3: A=Organisation name | D=Select from the dropdown list. If your organisation is not shown, please select 'OTHER' an...
+r4: A=Organisation \ntype | D=Select from the dropdown list. If your organisation type is not shown, please select 'OTHE...
+r5: A=Main, parent or \nsponsoring department: | D=Please use the drop down list to select the name of your organisation's Main/Parent/Sponso...
+r6: A=Payroll staff | B=AA/AO | C=Headcount | D=Please enter the number of payroll AO/AA staff (or equivalents) working in your organisati...
+r7: C=Full-time \nequivalent | D=Please enter the number of payroll full-time equivalent (FTE) AO/AA (or equivalents) worki...
+r8: B=EO | C=Headcount | D=Please enter the number of payroll EO staff (or equivalents) working in your organisation ...
+r9: C=Full-time \nequivalent | D=Please enter the number of payroll full-time equivalent (FTE) EO staff (or equivalents) wo...
+r10: B=SEO/HEO | C=Headcount | D=Please enter the number of payroll SEO/HEO staff (or equivalents) working in your organisa...
+r11: C=Full-time \nequivalent | D=Please enter the number of payroll full-time equivalent (FTE) SEO/HEO staff (or equivalent...
+r12: B=Grade 6/7 | C=Headcount | D=Please enter the number of payroll Grade 6/7 staff (or equivalents) working in your organi...
+r13: C=Full-time \nequivalent | D=Please enter the number of payroll full-time equivalent (FTE) Grade 6/7 staff (or equivale...
+r14: B=SCS level | C=Headcount | D=Please enter the number of payroll Senior Civil Servants (or equivalents) working in your ...
+r15: C=Full-time \nequivalent | D=Please enter the number of payroll full-time equivalent (FTE) Senior Civil Servants (or eq...
+r16: B=Other, unknown, or unspecified | C=Headcount | D=Please enter the number of payroll unspecified grade staff (or equivalents) working in you...
+r17: C=Full-time \nequivalent | D=Please enter the number of payroll full-time equivalent (FTE) unspecified grade staff (or ...
+r18: B=Total\nEmployees | C=Headcount | D=These cells have formula - please do not enter data
+r19: C=Full-time \nequivalent | D=These cells have formula - please do not enter data
+r20: A=Number of non-payroll staff \n(contingent labour and consultants/consultancy) | B=Agency staff \n(clerical/admin) | C=Headcount | D=Please enter the number of non-payroll agency (clerical/admin) staff working in your organ...
+r21: C=Full-time \nequivalent | D=Please enter the FTE number of non-payroll agency (clerical/admin) staff working in your o...
+r22: B=Interim managers | C=Headcount | D=Please enter the number of interim managers working in your organisation as at the referen...
+r23: C=Full-time \nequivalent | D=Please enter the FTE number of interim managers working in your organisation as at the ref...
+r24: B=Specialist Contractors | C=Headcount | D=Please enter the number of specialist contractors working in your organisation as at the r...
+r25: C=Full-time \nequivalent | D=Please enter the FTE number of specialist contractors working in your organisation as at t...
+r26: B=Consultants/\nconsultancy | C=Headcount | D=Please enter the number of consultants working in your organisation as at the reference da...
+r27: C=Full-time \nequivalent | D=Please enter the FTE number of consultants working in your organisation as at the referenc...
+r28: B=Total | C=Headcount | D=These cells have formulae - please do not enter data
+r29: C=Full-time \nequivalent | D=These cells have formulae - please do not enter data
+r30: A=Grand Total \n(workforce numbers) | C=Headcount | D=These cells have formulae - please do not enter data
+r31: C=Full-time \nequivalent | D=These cells have formulae - please do not enter data
+r32: A=Payroll staff costs | B=Salary | D=Please refer to the HMT Guidance provided separately. NB: Whilst the basic methodology is ...
+r33: B=Allowances
+r34: B=Non-consolidated performance payments
+r35: B=Overtime
+r36: B=Employer pension contributions
+r37: B=Employer national insurance contributions
+r38: B=Total Pay Bill of Payroll Staff | D=These cells have formulae - please do not enter data
+r39: A=Non-Payroll staff (contingent labour/consultancy) costs | B=Total monthly cost of contingent labour: agency (clerical and admin) staff, interim manage... | D=Please provide the monthly spend for your agency staff, interim managers and specialist co...
+r40: B=Total monthly cost of consultants/\nconsultancy | D=Please provide the monthly spend for your consultants/consultancy services. This figure sh...
+r41: B=Total non-payroll (CCL) staff costs | D=These cells have formulae - please do not enter data
+r42: A=Grand Total paybill/staffing (payroll and non-payroll) costs | D=These cells have formulae - please do not enter data
+r43: A=Comments\n(NB: These will be published alongside your row of data) | D=Please enter any clarifying notes that you wish to include alongside your published data
+r44: A=Notes for Cabinet Office\n(Not for publication) | D=Please enter notes for Cabinet Office in respect of the data supplied (will not be publish...
+
+### Sheet "Data sheet": 52 rows x 42 columns (Excel rows 1..52, columns A..AP)
+merged cells: AH5:AH6, J5:K5, AO4:AO6, T5:U5, V5:W5, AK5:AK6, A4:A6, AM5:AM6, B4:B6, AD4:AJ4, AF5:AF6, F5:G5, AP4:AP6, L5:M5, N5:O5, AJ5:AJ6, AL5:AL6, R4:AA4, A2:H2, X5:Y5, Z5:AA5, C4:C6, AE5:AE6, AB4:AC5, D4:Q4, AG5:AG6, AI5:AI6, AN4:AN6, D5:E5, AK4:AM4, H5:I5, P5:Q5, R5:S5, AD5:AD6
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: A=Please read the additional data fields descriptions before entering information into this ...
+r3: (blank)
+r4: A=Organisation name | B=Organisation \ntype | C=Main, parent or \nsponsoring department: | D=Payroll staff | R=Number of non-payroll staff (contingent labour and consultants/consultancy) | AB=Grand Total \n(workforce numbers) | AD=Payroll staff costs | AK=Non-Payroll staff (contingent labour/consultancy) costs | AN=Grand Total paybill/staffing (payroll and non-payroll) costs | AO=Comments\n(NB: These will be published alongside your row of information) | AP=Notes for Cabinet Office\n(Not for publication)
+r5: D=AO/AA | F=EO | H=SEO/HEO | J=Grade 6/7 | L=SCS | N=Other, unknown, or unspecified | P=Total\nEmployees | R=Agency staff \n(clerical/admin) | T=Interim managers | V=Specialist Contractors | X=Consultants/consultancy | Z=Total | AD=Salary | AE=Allowances | AF=Non-consolidated performance payments | AG=Overtime | AH=Employer pension contributions | AI=Employer national insurance contributions | AJ=Total paybill for payroll staff | AK=Total monthly cost of contingent labour: agency (clerical and admin) staff, interim manage... | AL=Total monthly cost of consultants/\nconsultancy | AM=Total non-payroll (CCL) staff costs
+r6: D=Headcount | E=Full-time \nequivalent | F=Headcount | G=Full-time \nequivalent | H=Headcount | I=Full-time \nequivalent | J=Headcount | K=Full-time \nequivalent | L=Headcount | M=Full-time \nequivalent | N=Headcount | O=Full-time \nequivalent | P=Headcount | Q=Full-time \nequivalent | R=Headcount | S=Full-time \nequivalent | T=Headcount | U=Full-time \nequivalent | V=Headcount | W=Full-time \nequivalent | X=Headcount | Y=Full-time \nequivalent | Z=Headcount | AA=Full-time \nequivalent | AB=Headcount | AC=Full-time \nequivalent
+r7: A=Department for Environment, Food and Rural Affairs | B=Ministerial Department | C=Department for Environment, Food and Rural Affairs | D=200 | E=183.36 | F=640 | G=615.81 | H=2063 | I=1982.4 | J=1262 | K=1211.22 | L=165 | M=159.02 | N=36 | O=36 | P=4366 | Q=4187.81 | R=150 | S=102.54 | T=778 | U=618.27 | V=5 | W=4.95 | X=60 | Y=28.93 | Z=993 | AA=754.69 | AB=5359 | AC=4942.5 | AD=15178236 | AE=136506 | AF=528498 | AG=68479 | AH=2844678 | AI=1481847 | AJ=20238244 | AK=4633090 | AL=6772651 | AM=11405741 | AN=31643985
+r8: A=Animal and Plant Health Agency | B=Executive Agency | C=Department for Environment, Food and Rural Affairs | D=913 | E=852.79884 | F=638 | G=593.55691 | H=804 | I=766.35196 | J=180 | K=176.49189 | L=4 | M=4 | N=0 | O=0 | P=2539 | Q=2393.1996 | R=70 | S=70 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=70 | AA=70 | AB=2609 | AC=2463.1996 | AD=5744219.78 | AE=119196.1 | AF=85506 | AG=128359.61 | AH=1212525.97 | AI=597307.15 | AJ=7887114.61 | AK=553797.48 | AL=0 | AM=553797.48 | AN=8440912.09
+r9: A=Centre for Environment, Fisheries and Aquaculture Science | B=Executive Agency | C=Department for Environment, Food and Rural Affairs | D=86 | E=82.15 | F=138 | G=125.95 | H=324 | I=309.54 | J=114 | K=108.47 | L=3 | M=3 | N=0 | O=0 | P=665 | Q=629.11 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=665 | AC=629.11 | AD=1678457.68 | AE=185815.96 | AF=0 | AG=92764.72 | AH=350025.83 | AI=190920.98 | AJ=2497985.17 | AK=0 | AL=0 | AM=0 | AN=2497985.17
+r10: A=Rural Payments Agency | B=Executive Agency | C=Department for Environment, Food and Rural Affairs | D=679 | E=579.95 | F=541 | G=489.86 | H=489 | I=461.81 | J=97 | K=96.04 | L=5 | M=5 | N=0 | O=0 | P=1811 | Q=1632.66 | R=754 | S=754 | T=10 | U=10 | V=0 | W=0 | X=0 | Y=0 | Z=764 | AA=764 | AB=2575 | AC=2396.66 | AD=3666386.44 | AE=3742.17 | AF=56293.69 | AG=105470.02 | AH=741227.05 | AI=362839.14 | AJ=4935958.51 | AK=1340808.55 | AL=103875.8 | AM=1444684.35 | AN=6380642.86
+r11: A=Veterinary Medicines Directorate | B=Executive Agency | C=Department for Environment, Food and Rural Affairs | D=25 | E=23.85 | F=21 | G=20.18 | H=54 | I=52.69 | J=53 | K=52.19 | L=3 | M=3 | N=0 | O=0 | P=156 | Q=151.91 | R=16 | S=15.4 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=16 | AA=15.4 | AB=172 | AC=167.31 | AD=486601.43 | AE=29312.78 | AF=0 | AG=2562.27 | AH=107998.32 | AI=57273.24 | AJ=683748.04 | AK=59027.8 | AL=0 | AM=59027.8 | AN=742775.84
+r12: A=Agricultural Wages Board for England and Wales | B=Executive Non-Departmental Public Body | C=Department for Environment, Food and Rural Affairs | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0 | AG=0 | AH=0 | AI=0 | AJ=0 | AK=0 | AL=0 | AM=0 | AN=0
+r13: A=Agricultural Wages Committee x 15 | B=Executive Non-Departmental Public Body | C=Department for Environment, Food and Rural Affairs | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0 | AG=0 | AH=0 | AI=0 | AJ=0 | AK=0 | AL=0 | AM=0 | AN=0
+r14: A=Agriculture and Horticulture Development Board | B=Executive Non-Departmental Public Body | C=Department for Environment, Food and Rural Affairs | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=495 | O=480.44 | P=495 | Q=480.44 | R=7 | S=7 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=7 | AA=7 | AB=502 | AC=487.44 | AD=1479994.47 | AE=62017.52 | AF=0 | AG=0 | AH=130401.96 | AI=167771.78 | AJ=1840185.73 | AK=31832.8 | AL=0 | AM=31832.8 | AN=1872018.53 | AO=AHDB is funded through a levy paid by farmers and others in the agricultural supply chain....
+r15: A=Consumer Council for Water | B=Executive Non-Departmental Public Body | C=Department for Environment, Food and Rural Affairs | D=10 | E=9.19 | F=28 | G=27.57 | H=21 | I=19.73 | J=11 | K=10.81 | L=6 | M=5.6 | N=0 | O=0 | P=76 | Q=72.9 | R=5 | S=5 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=5 | AA=5 | AB=81 | AC=77.9 | AD=206342 | AE=2076 | AF=0 | AG=566 | AH=42122 | AI=21501 | AJ=272607 | AK=24374 | AL=0 | AM=24374 | AN=296981
+r16: A=Environment Agency | B=Executive Non-Departmental Public Body | C=Department for Environment, Food and Rural Affairs | D=1658 | E=1562.111892 | F=2584 | G=2436.736757 | H=3204 | I=3004.95 | J=1996 | K=1907.12 | L=83 | M=82.18 | N=892 | O=879.44 | P=10417 | Q=9872.538649 | R=271 | S=263.36 | T=35 | U=33.41 | V=8 | W=4.3 | X=295 | Y=255.61 | Z=609 | AA=556.68 | AB=11026 | AC=10429.21865 | AD=26836879.45 | AE=275560.3 | AF=5130 | AG=795240.94 | AH=3918843.51 | AI=2843618.1 | AJ=34675272.3 | AK=400627.75 | AL=5879286.86 | AM=6279914.61 | AN=40955186.91
+r17: A=Joint Nature Conservation Committee | B=Executive Non-Departmental Public Body | C=Department for Environment, Food and Rural Affairs | D=11 | E=10.3 | F=20 | G=19.6 | H=145 | I=139.47 | J=28 | K=26.8 | L=3 | M=3 | N=7 | O=1.08 | P=214 | Q=200.25 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=214 | AC=200.25 | AD=528131.03 | AE=17804.18 | AF=800 | AG=16038.05 | AH=108364.81 | AI=57570.14 | AJ=728708.21 | AK=0 | AL=0 | AM=0 | AN=728708.21
+r18: A=Marine Management Organisation | B=Executive Non-Departmental Public Body | C=Department for Environment, Food and Rural Affairs | D=27 | E=24.2 | F=154 | G=150.6 | H=131 | I=123.19 | J=48 | K=47.51 | L=7 | M=6.2 | N=0 | O=0 | P=367 | Q=351.7 | R=18 | S=17.5 | T=0 | U=0 | V=19 | W=18.4 | X=0 | Y=0 | Z=37 | AA=35.9 | AB=404 | AC=387.6 | AD=1133140 | AE=0 | AF=0 | AG=20119 | AH=185897 | AI=112107 | AJ=1451263 | AK=207416 | AL=0 | AM=207416 | AN=1658679
+r19: A=National Forest Company | B=Executive Non-Departmental Public Body | C=Department for Environment, Food and Rural Affairs | D=1 | E=1 | F=3 | G=2.2 | H=18 | I=16.3 | J=3 | K=2.72 | L=1 | M=1 | N=0 | O=0 | P=26 | Q=23.22 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=26 | AC=23.22 | AD=71026.08 | AE=0 | AF=0 | AG=1801.9 | AH=15016.88 | AI=7574.26 | AJ=95419.12 | AK=0 | AL=0 | AM=0 | AN=95419.12
+r20: A=Natural England | B=Crown Non Departmental Public Body | C=Department for Environment, Food and Rural Affairs | D=82 | E=74.31 | F=312 | G=295.11 | H=1285 | I=1194.87 | J=172 | K=165.41 | L=16 | M=15.9 | N=9 | O=9 | P=1876 | Q=1754.6 | R=33 | S=30.7 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=33 | AA=30.7 | AB=1909 | AC=1785.3 | AD=4535002.16 | AE=116647.29 | AF=3830 | AG=18578.19 | AH=960859.57 | AI=453996.93 | AJ=6088914.14 | AK=59947 | AL=0 | AM=59947 | AN=6148861.14
+r21: A=Royal Botanic Gardens, Kew | B=Executive Non-Departmental Public Body | C=Department for Environment, Food and Rural Affairs | D=288 | E=228.73 | F=196 | G=152.98 | H=225 | I=215.59 | J=78 | K=75.54 | L=11 | M=11 | N=58 | O=58 | P=856 | Q=741.84 | R=9 | S=9 | T=3 | U=3 | V=5 | W=5 | X=0 | Y=0 | Z=17 | AA=17 | AB=873 | AC=758.84 | AD=2007163.51 | AE=9032.31 | AF=0 | AG=21337.48 | AH=404426.98 | AI=201479.39 | AJ=2643439.67 | AK=208439.92 | AL=115753.48 | AM=324193.4 | AN=2967633.07
+r22: A=Sea Fish Industry Authority | B=Executive Non-Departmental Public Body | C=Department for Environment, Food and Rural Affairs | D=28 | E=27.76 | F=42 | G=41.35 | H=24 | I=24 | J=4 | K=4 | L=1 | M=1 | N=0 | O=0 | P=99 | Q=98.11 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=99 | AC=98.11 | AD=309502.13 | AE=4442.87 | AF=0 | AG=0 | AH=42434.59 | AI=33111.91 | AJ=389491.5 | AK=0 | AL=0 | AM=0 | AN=389491.5
+r23: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r24: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r25: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r26: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r27: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r28: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r29: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r30: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r31: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r32: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r33: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r34: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r35: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r36: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r37: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r38: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r39: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r40: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r41: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r42: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r43: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r44: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r45: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r46: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r47: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r48: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r49: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r50: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r51: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+r52: P=0 | Q=0 | Z=0 | AA=0 | AB=0 | AC=0 | AJ=0 | AM=0 | AN=0
+
+### Sheet "Drop down lists": 195 rows x 4 columns (Excel rows 1..195, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=Main, parent or sponsoring department | B=Organisation name | C=Organisation type | D=Yes_No
+r2: A=Attorney General's Departments | B=Advisory Conciliation and Arbitration Service | C=Crown Non Departmental Public Body | D=Yes
+r3: A=Cabinet Office | B=Agricultural Wages Board for England and Wales | C=Executive Agency | D=No - please add a comment
+r4: A=Charity Commission | B=Agricultural Wages Committee x 15 | C=Executive Non-Departmental Public Body
+r5: A=Competition and Markets Authority | B=Agriculture and Horticulture Development Board | C=Ministerial Department
+r6: A=Department for Business, Energy and Industrial Strategy | B=Animal and Plant Health Agency | C=Non-Ministerial Department
+r7: A=Department for Communities and Local Government | B=Arts and Humanities Research Council | C=OTHER
+r8: A=Department for Culture, Media and Sport | B=Arts Council England
+r9: A=Department for Education | B=Attorney General's Office
+r10: A=Department for Environment, Food and Rural Affairs | B=Big Lottery Fund
+r11: A=Department for Exiting the European Union | B=Biotechnology and Biological Sciences Research Council
+r12: A=Department for International Development | B=British Council
+r13: A=Department for International Trade | B=British Film Institute
+r14: A=Department for Transport | B=British Hallmarking Council
+r15: A=Department for Work and Pensions | B=British Library
+r16: A=Department of Energy and Climate Change | B=British Museum
+r17: A=Department of Health | B=British Transport Police Authority
+r18: A=Food Standards Agency | B=Cabinet Office
+r19: A=Foreign and Commonwealth Office | B=Care Quality Commission
+r20: A=Government Actuary's Department | B=Centre for Environment, Fisheries and Aquaculture Science
+r21: A=HM Revenue and Customs | B=Charity Commission
+r22: A=HM Treasury | B=Children and Family Court Advisory and Support Services
+r23: A=Home Office | B=Civil Nuclear Police Authority
+r24: A=Ministry of Defence | B=Civil Service Commission
+r25: A=Ministry of Justice | B=Coal Authority
+r26: A=National Crime Agency | B=Committee on Climate Change
+r27: A=Northern Ireland Office | B=Commonwealth Scholarship Commission
+r28: A=Office for Standards in Education, Children's Services and Skills | B=Companies House
+r29: A=Office of Gas and Electricity Market | B=Competition and Markets Authority
+r30: A=Office of Qualifications and Examinations Regulation | B=Competition Service
+r31: A=OTHER | B=Construction Industry Training Board
+r32: A=Scotland Office | B=Consumer Council for Water
+r33: A=Security and Intelligence Services | B=Criminal Cases Review Commission
+r34: A=UK Export Finance | B=Criminal Injuries Compensation Authority
+r35: A=UK Supreme Court | B=Crown Commercial Service
+r36: A=United Kingdom Statistics Authority | B=Crown Prosecution Service
+r37: A=Wales Office | B=Crown Prosecution Service Inspectorate
+r38: B=Debt Management Office
+r39: B=Defence Electronics and Components Agency
+r40: B=Defence Science and Technology Laboratory
+r41: B=Department for Business, Energy and Industrial Strategy
+r42: B=Department for Communities and Local Government
+r43: B=Department for Culture, Media and Sport
+r44: B=Department for Education
+r45: B=Department for Environment, Food and Rural Affairs
+r46: B=Department for Exiting the European Union
+r47: B=Department for International Development
+r48: B=Department for International Trade
+r49: B=Department for Transport
+r50: B=Department for Work and Pensions
+r51: B=Department of Energy and Climate Change
+r52: B=Department of Health (excl agencies)
+r53: B=Directly Operated Railways Ltd
+r54: B=Disclosure and Barring Service
+r55: B=Driver and Vehicle Licensing Agency
+r56: B=Driver and Vehicle Standards Agency
+r57: B=Ebbsfleet Development Corporation
+r58: B=Economic and Social Research Council
+r59: B=Education Funding Agency
+r60: B=Engineering and Physical Sciences Research Council
+r61: B=Engineering Construction Industry Training Board
+r62: B=Environment Agency
+r63: B=Equality and Human Rights Commission
+r64: B=FCO Services
+r65: B=Film Industry Training Board
+r66: B=Food Standards Agency
+r67: B=Foreign and Commonwealth Office
+r68: B=Gambling Commission
+r69: B=Gangmasters Licensing Authority
+r70: B=Geffrye Museum
+r71: B=Government Actuary's Department
+r72: B=Government Internal Audit Agency
+r73: B=Government Legal Department
+r74: B=Great Britain - China Centre
+r75: B=Health and Safety Executive
+r76: B=Health and Social Care Information Centre
+r77: B=High Speed 2
+r78: B=Higher Education Funding Council for England
+r79: B=Historic England
+r80: B=HM Courts and Tribunals Service
+r81: B=HM Revenue and Customs
+r82: B=HM Treasury
+r83: B=Home Office (excl agencies)
+r84: B=Homes and Communities Agency
+r85: B=Horniman Public Museum and Public Park Trust
+r86: B=Horserace Betting Levy Board
+r87: B=Housing Ombudsman Service
+r88: B=Human Fertilisation and Embryology Authority
+r89: B=Human Tissue Authority
+r90: B=Imperial War Museum
+r91: B=Independent Commission for Aid Impact
+r92: B=Independent Living Fund
+r93: B=Independent Police Complaints Commission
+r94: B=Information Commissioner's Office
+r95: B=Innovate UK
+r96: B=Insolvency Service
+r97: B=Joint Nature Conservation Committee
+r98: B=Judicial Appointments Commission
+r99: B=Land Registry
+r100: B=Leasehold Advisory Service
+r101: B=Legal Aid Agency
+r102: B=Legal Services Board
+r103: B=Marine Management Organisation
+r104: B=Maritime and Coastguard Agency
+r105: B=Marshall Aid Commemoration Commission
+r106: B=Medical Research Council
+r107: B=Medicines and Healthcare Products Regulatory Agency
+r108: B=Met Office
+r109: B=Ministry of Defence
+r110: B=Ministry of Justice
+r111: B=Monitor
+r112: B=National Archives
+r113: B=National Army Museum
+r114: B=National College for Teaching and Leadership
+r115: B=National Crime Agency
+r116: B=National Employment Savings Trust Corporation
+r117: B=National Forest Company
+r118: B=National Gallery
+r119: B=National Heritage Memorial Fund
+r120: B=National Institute for Health and Care Excellence
+r121: B=National Museum of the Royal Navy
+r122: B=National Museums Liverpool
+r123: B=National Offender Management Service
+r124: B=National Portrait Gallery
+r125: B=National Savings and Investments
+r126: B=Natural England
+r127: B=Natural Environment Research Council
+r128: B=Natural History Museum
+r129: B=NHS England
+r130: B=Northern Ireland Human Rights Commission
+r131: B=Northern Ireland Office
+r132: B=Northern Lighthouse Board
+r133: B=Nuclear Decommissioning Authority
+r134: B=Office for Budget Responsibility
+r135: B=Office for Fair Access
+r136: B=Office for Standards in Education, Children's Services and Skills
+r137: B=Office of Gas and Electricity Market
+r138: B=Office of Qualifications and Examinations Regulation
+r139: B=Office of Rail and Road
+r140: B=Office of the Immigration Services Commissioner
+r141: B=Oil and Gas Authority
+r142: B=OTHER
+r143: B=Parole Board
+r144: B=Planning Inspectorate
+r145: B=Public Health England
+r146: B=Queen Elizabeth II Conference Centre
+r147: B=Royal Air Force Museum
+r148: B=Royal Armouries
+r149: B=Royal Botanic Gardens, Kew
+r150: B=Royal Museums Greenwich
+r151: B=Royal Parks
+r152: B=Rural Payments Agency
+r153: B=Science and Technology Facilities Council
+r154: B=Science Museum Group
+r155: B=Scotland Office
+r156: B=Sea Fish Industry Authority
+r157: B=Security and Intelligence Services
+r158: B=Security Industry Authority
+r159: B=Serious Fraud Office
+r160: B=Sir John Soane's Museum
+r161: B=Skills Funding Agency
+r162: B=Sport England
+r163: B=Sports Ground Safety Authority
+r164: B=Standards and Testing Agency
+r165: B=Student Loans Company Ltd
+r166: B=Tate Gallery
+r167: B=The Office of the Children's Commissioner
+r168: B=The Office of the Public Guardian
+r169: B=The Pensions Advisory Service
+r170: B=The Pensions Regulator
+r171: B=Transport Focus
+r172: B=Trinity House
+r173: B=UK Anti-Doping
+r174: B=UK Commission for Employment and Skills
+r175: B=UK Hydrographic Office
+r176: B=UK Intellectual Property Office
+r177: B=UK Space Agency
+r178: B=UK Sport
+r179: B=UK Supreme Court
+r180: B=UK Trade and Investment (BIS)
+r181: B=UK Trade and Investment (FCO)
+r182: B=United Kingdom Atomic Energy Authority
+r183: B=United Kingdom Statistics Authority
+r184: B=Valuation Office
+r185: B=Valuation Tribunal Service
+r186: B=Vehicle Certification Agency
+r187: B=Veterinary Medicines Directorate
+r188: B=Victoria and Albert Museum
+r189: B=Visit Britain
+r190: B=Wales Office
+r191: B=Wallace Collection
+r192: B=Water Services Regulation Authority
+r193: B=Westminster Foundation for Democracy
+r194: B=Wilton Park Executive Agency
+r195: B=Youth Justice Board for England and Wales

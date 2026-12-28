@@ -1,0 +1,1778 @@
+FILE fm_uk_department_for_busin_building_materials_and_components_statis.xlsx (Excel workbook) with 17 sheet(s): ["Contents", "Notes", "Table 1", "Table 2", "Table 3", "Table 4", "Table 5", "Table 6", "Table 7", "Table 8", "Table 9", "Table 10", "Table 11", "Table 12", "Table 13", "Table 14", "Table 15"]
+
+### Sheet "Contents": 38 rows x 2 columns (Excel rows 1..38, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: B=Monthly Bulletin of Building Materials and Components - October 2022
+r4: B=No. 572
+r5: (blank)
+r6: (blank)
+r7: (blank)
+r8: (blank)
+r9: B=To access data tables, select the table headings or tabs.
+r10: A=Notes
+r11: (blank)
+r12: A=Table | B=Title
+r13: (blank)
+r14: A=Table 1: | B=Construction Material Price Indices
+r15: A=Table 2: | B=Price Indices of Construction Materials – monthly
+r16: A=Table 3: | B=Price Indices of Construction Materials – annual averages
+r17: A=Table 4: | B=Sales of Sand and Gravel in Great Britain (including seasonally adjusted sales)
+r18: A=Table 5: | B=Sales of Sand and Gravel by English Regions, Wales and Scotland
+r19: A=Table 6: | B=Sales of Sand and Gravel by English and Welsh Counties and
+r20: A=Table 7: | B=Slate : Production, Deliveries and Stocks
+r21: A=Table 8: | B=Cement and Clinker : Production, Deliveries and Stocks
+r22: A=Table 9: | B=Bricks : Production, Deliveries and Stocks for Great Britain (including seasonally adjuste...
+r23: A=Table 10: | B=Bricks : Production, Deliveries and Stocks by English Regions, Wales and Scotland (includi...
+r24: A=Table 11: | B=Concrete Building Blocks : Production, Deliveries and Stocks for Great Britain
+r25: A=Table 12: | B=Concrete Building Blocks : Production, Deliveries and Stocks by English Regions, Wales and...
+r26: A=Table 13: | B=Concrete Roofing Tiles and Ready-Mixed Concrete (including seasonally adjusted sales of re...
+r27: A=Table 14: | B=Value of Overseas Trade in Selected Materials and Components for Constructional Use : Impo...
+r28: A=Table 15: | B=Value of EU and Non-EU Trade in Selected Materials and Components for Constructional Use :...
+r29: (blank)
+r30: (blank)
+r31: A=Date of publication: | B=2nd November 2022
+r32: A=Next publication: | B=7th Decmber 2022
+r33: (blank)
+r34: (blank)
+r35: A=Lead Statistician: | B=Pio Francesco Medolla
+r36: A=Enquiries: | B=email:  materialstats@beis.gov.uk
+r37: B=Tel:      0207 215 28 20
+r38: B=Business Statistics, Level 5, Victoria 3, 1 Victoria Street, London, SW1H 0ET
+
+### Sheet "Notes": 68 rows x 5 columns (Excel rows 1..68, columns A..E)
+(whole sheet shown; Excel row numbers)
+r1: A=Back to Contents
+r2: (blank)
+r3: A=In tables where figures have been rounded to the nearest final digit, there may be an appa...
+r4: (blank)
+r5: A=Symbols
+r6: A=The following standard Government Statistical Service symbols have been used throughout:
+r7: (blank)
+r8: (blank)
+r9: C=Not available | E=:
+r10: (blank)
+r11: C=Provisional | E=p
+r12: (blank)
+r13: C=Revised | E=r
+r14: (blank)
+r15: C=Confidential | E=c
+r16: (blank)
+r17: (blank)
+r18: A=Revisions
+r19: A=Data can be revised for a number of reasons, including:
+r20: A=•   receipt of more data
+r21: A=•   methodology changes
+r22: A=•   corrections
+r23: (blank)
+r24: A=Changes to published data occur either when BEIS receives either:
+r25: A=•   more accurate information
+r26: A=•   complete data for a reference period following more detailed validation of source data...
+r27: (blank)
+r28: A=A review of all seasonally adjusted data series is carried out once a year, in which the p...
+r29: A=This may mean that the most recent yearly seasonally adjusted total may not match the non-...
+r30: (blank)
+r31: A=Data subject to scheduled revisions are published as provisional,  indicated by a 'p' mark...
+r32: A=scheduled date, provisional data are finalised and 'p' markers are removed. For scheduled ...
+r33: A=no 'r' marker is added even if the value has changed. When a value changes due to an unsch...
+r34: A=revision, an 'r' marker is used.
+r35: (blank)
+r36: A=For more information on BEIS’ revisions policy, see
+r37: A=https://www.gov.uk/government/publications/building-materials-statistics-revisions-policy
+r38: (blank)
+r39: A=National Statistics
+r40: A=National Statistics status means that our statistics meet the highest standards of trustwo...
+r41: A=quality and public value, and it is our responsibility to maintain compliance with these s...
+r42: A=These statistics last underwent a full assessment against the Code of Practice for Statist...
+r43: A=Since the latest review by the Office for Statistics Regulation, we have continued to comp...
+r44: A=Code of Practice for Statistics, and have made the following improvements:
+r45: A=•	 carried out a public consultation and introduced publication of seasonally adjusted dat...
+r46: A=sand and gravel, concrete blocks, bricks, and ready-mixed concrete
+r47: A=•	 in response to the cessation of MHCLG’s Annual Minerals Raised Inquiry, which previousl...
+r48: A=the sampling frame for the land-won sand and gravel survey, we have:
+r49: A=―changed the survey from sample survey to a census, increasing the panel from 200 sites to...
+r50: A=sites
+r51: A=― refreshed the panel of sites annually using information from the British Geological Surv...
+r52: A=― made the survey statutory under the Statistics of Trade Act 1947, bringing it into line ...
+r53: A=marine-dredged sand and gravel survey
+r54: A=•	 improved the design of the blocks survey, making it fully monthly instead of a mixture ...
+r55: A=quarterly data collection
+r56: A=•	 introduced the publication of the tables in an OpenDocument (ODS) spreadsheet, in addit...
+r57: A=Excel and PDF
+r58: A=•	 all prices indices series were rebased to 2015 = 100 for the November 2020 release of t...
+r59: A=(published 4th December 2020)
+r60: A=Unless otherwise stated, the statistics published in this volume have been collected by th...
+r61: A=Statistics on behalf of the Department for Business, Energy and Industrial Strategy.
+r62: (blank)
+r63: A=For enquiries or further information about the contents of this publication please contact...
+r64: A=Lead Statistician: Pio Francesco Medolla
+r65: A=Business Statistics, Level 5, Victoria 3, 1 Victoria Street, London, SW1H 0ET
+r66: A=London, SW1H 0ET;
+r67: A=Telephone : 020 7215 2820
+r68: A=E-mail : materialstats@beis.gov.uk.
+
+### Sheet "Table 1": 85 rows x 13 columns (Excel rows 1..85, columns A..M)
+(whole sheet shown; Excel row numbers)
+r1: M=PRICES
+r2: (blank)
+r3: A=Table 1: Construction Material Price Indices
+r4: (blank)
+r5: A=United Kingdom | M=2015=100
+r6: B=2017 | D=2018 | F=2019 | H=2020 | J=2021 | L=2022
+r7: (blank)
+r8: A=(a)  New Housing
+r9: (blank)
+r10: A=January | B=102.8 | D=107.7 | F=111.7 | H=110.9 | J=116.7 | L=139.6
+r11: A=February | B=103.9 | D=109.3 | F=112.4 | H=111.4 | J=118.9 | L=139.1
+r12: A=March | B=104.3 | D=109.3 | F=113.4 | H=111.7 | J=120 | L=139.3
+r13: A=April | B=104.8 | D=109.7 | F=113.1 | H=111.7 | J=121 | L=142.5
+r14: A=May | B=105.2 | D=110.1 | F=112.8 | H=112.5 | J=123 | L=148.9
+r15: A=June | B=105.3 | D=110.5 | F=113.3 | H=111.9 | J=124.8 | L=154.7
+r16: A=July | B=105.4 | D=111 | F=113.3 | H=112.2 | J=126.9 | L=153.8 | M=p
+r17: A=August | B=105.6 | D=111.1 | F=112.8 | H=112.3 | J=134.1 | L=152.2 | M=p
+r18: A=September | B=106.4 | D=111.6 | F=112.5 | H=112.9 | J=137.1 | L=152.1 | M=p
+r19: A=October | B=106.9 | D=111.3 | F=112.8 | H=113.5 | J=138.4
+r20: A=November | B=107.1 | D=111.7 | F=112 | H=114.5 | J=139.9
+r21: A=December | B=108.1 | D=111.8 | F=111.5 | H=116.3 | J=140.9
+r22: (blank)
+r23: A=Annual Average | B=105.4833333 | D=110.425 | F=112.6333333 | H=112.65 | J=128.475
+r24: (blank)
+r25: A=(b)  Other New Work
+r26: (blank)
+r27: A=January | B=102.4 | D=107 | F=111.8 | H=110.6 | J=116.7 | L=142.6
+r28: A=February | B=103 | D=107.5 | F=113 | H=110.7 | J=118.9 | L=143.9
+r29: A=March | B=103.4 | D=108.4 | F=113.4 | H=111.1 | J=121.5 | L=149.7
+r30: A=April | B=103.5 | D=108.5 | F=113.1 | H=112.4 | J=123.7 | L=158.7
+r31: A=May | B=103.5 | D=109.1 | F=113.3 | H=112.8 | J=126.5 | L=165.3
+r32: A=June | B=103.5 | D=109.6 | F=112 | H=111.5 | J=129.3 | L=168.7
+r33: A=July | B=103.5 | D=109.7 | F=112.4 | H=111.4 | J=132.5 | L=169.2 | M=p
+r34: A=August | B=103.6 | D=110 | F=111.7 | H=111.5 | J=135.7 | L=165.4 | M=p
+r35: A=September | B=104.6 | D=110.8 | F=112.2 | H=111.4 | J=137 | L=167 | M=p
+r36: A=October | B=105.7 | D=111 | F=111.7 | H=111.7 | J=137.9
+r37: A=November | B=106.5 | D=111 | F=110.2 | H=113.6 | J=140.2
+r38: A=December | B=106.8 | D=110.8 | F=109.4 | H=115.2 | J=141.2
+r39: (blank)
+r40: A=Annual Average | B=104.1666667 | D=109.45 | F=112.0166667 | H=111.9916667 | J=130.0916667
+r41: (blank)
+r42: A=(c)  Repair and Maintenance
+r43: (blank)
+r44: A=January | B=103 | D=108 | F=113 | H=111.3 | J=117.1 | L=143.5
+r45: A=February | B=104.2 | D=109.4 | F=113.5 | H=111.7 | J=119.4 | L=142.2
+r46: A=March | B=104.5 | D=109.6 | F=114.2 | H=111.7 | J=120.8 | L=142.1
+r47: A=April | B=104.9 | D=110.2 | F=114.3 | H=111.7 | J=122.4 | L=146.6
+r48: A=May | B=105.4 | D=110.6 | F=114 | H=112.2 | J=124.6 | L=154
+r49: A=June | B=105.4 | D=111.5 | F=114.2 | H=111.8 | J=126.5 | L=157.8
+r50: A=July | B=105.5 | D=112 | F=114 | H=112 | J=129.2 | L=157.5 | M=p
+r51: A=August | B=105.8 | D=112.3 | F=113.7 | H=112.3 | J=137.4 | L=155.3 | M=p
+r52: A=September | B=106.5 | D=112.9 | F=113.4 | H=112.9 | J=140.8 | L=155.4 | M=p
+r53: A=October | B=107 | D=112.9 | F=113.4 | H=113.4 | J=142.3
+r54: A=November | B=107.5 | D=113.3 | F=112.6 | H=114.6 | J=144
+r55: A=December | B=108.2 | D=113.3 | F=111.8 | H=116 | J=144.5
+r56: (blank)
+r57: A=Annual Average | B=105.6583333 | D=111.3333333 | F=113.5083333 | H=112.6333333 | J=130.75
+r58: (blank)
+r59: A=(d)  All Work
+r60: (blank)
+r61: A=January | B=102.6 | D=107.1 | F=111.8 | H=110.7 | J=116.5 | L=141.3
+r62: A=February | B=103.3 | D=108 | F=112.6 | H=111 | J=118.7 | L=141.6
+r63: A=March | B=103.6 | D=108.5 | F=113.1 | H=111.2 | J=120.3 | L=144.6
+r64: A=April | B=103.9 | D=108.7 | F=112.9 | H=113.5 | J=122.4 | L=151.3
+r65: A=May | B=104 | D=109.3 | F=112.9 | H=113.9 | J=124.8 | L=157.8
+r66: A=June | B=103.9 | D=109.7 | F=112.3 | H=111.8 | J=127.2 | L=161.3
+r67: A=July | B=104.1 | D=110.1 | F=112.7 | H=111.6 | J=130.4 | L=161.8 | M=p
+r68: A=August | B=104.4 | D=110.4 | F=112.2 | H=111.6 | J=135.4 | L=159.5 | M=p
+r69: A=September | B=105.1 | D=111 | F=112.3 | H=111.6 | J=137.3 | L=160.2 | M=p
+r70: A=October | B=106 | D=111 | F=111.9 | H=111.9 | J=138.4
+r71: A=November | B=106.3 | D=111.1 | F=110.8 | H=113.5 | J=140.3
+r72: A=December | B=107 | D=111.2 | F=110.1 | H=115.1 | J=141
+r73: (blank)
+r74: A=Annual Average | B=104.5166667 | D=109.675 | F=112.1333333 | H=112.2833333 | J=129.3916667
+r75: (blank)
+r76: (blank)
+r77: A=Notes: 1. These indices are weighted averages of Producer Price Indices. They do not inclu... | M=Source ONS/BEIS
+r78: A=electrical or mechanical engineering materials.
+r79: A=2. All series have been rebased to 2015 = 100 for the November 2020 release of this public...
+r80: A=3. ONS made changes to several price indices in the November 2020 release of this publicat...
+r81: A=on the aggregate indices in this table. For details please see footnotes 4 and 5 in Table ...
+r82: A=4. From 1st April 2022 most users of red diesel have been taxed at the standard rate for d...
+r83: A=entitlement to use red diesel and rebated biodiesel from most sectors. This will result in...
+r84: A=indices values in this publication. For more information, see:
+r85: A=Published news item from BCIS describing the changes and their impacts on price indices.
+
+### Sheet "Table 2": 74 rows x 28 columns (Excel rows 1..74, columns A..AB)
+(whole sheet shown; Excel row numbers)
+r1: A=PRICES | AB=PRICES
+r2: (blank)
+r3: A=Table 2: Price Indices of Construction Materials
+r4: (blank)
+r5: A=United Kingdom | N=2015=100 | AB=2015=100
+r6: B=2021 | J=2022
+r7: B=Sep | D=Oct | F=Nov | H=Dec | J=Jan | L=Feb | N=Mar | P=Apr | R=May | T=Jun | V=Jul | X=Aug | Z=Sept
+r8: (blank)
+r9: A=AGGREGATES | X=p | Z=p | AB=AGGREGATES
+r10: A=Gravel, Sand, Clays & Kaolin  - exc Aggregate Levy | B=115 | D=115.0 | F=114.6 | H=113.6 | J=118.4 | L=123.3 | N=123.8 | P=132.7 | R=153.9 | T=154.1 | V=151.6 | X=151.0 | Z=152.0 | AB=Gravel, Sand, Clays & Kaolin  - exc Aggregate Levy
+r11: A=- incl Aggregate Levy | B=124.5 | D=127.0 | F=127.0 | H=127.0 | J=128.9 | L=129.4 | N=130.4 | P=137.3 | R=206.1 | T=205.2 | V=200.4 | X=199.0 | Z=199.0 | AB=- incl Aggregate Levy
+r12: A=Bituminous Mixtures based on Natural & Artificial Stone | B=108.8 | D=109.2 | F=115.8 | H=118.4 | J=120.1 | L=122.2 | N=122.3 | P=126.4 | R=127.9 | T=128.8 | V=135.8 | X=137.7 | Z=142.5 | AB=Bituminous Mixtures based on Natural & Artificial Stone
+r13: (blank)
+r14: A=CEMENT AND CONCRETE | AB=CEMENT AND CONCRETE
+r15: A=Cement | B=111.3 | D=113.1 | F=113.9 | H=113.9 | J=115.1 | L=119.9 | N=121.7 | P=124.3 | R=124.3 | T=127.2 | V=130.7 | X=131.1 | Z=131.1 | AB=Cement
+r16: A=Ready-mixed concrete ** | B=113 | D=113.0 | F=113.0 | H=113.2 | J=116.6 | L=117.2 | N=120.2 | P=120.9 | R=127.3 | S=r | T=129.6 | U=r | V=129.8 | X=130.4 | Z=132.7 | AB=Ready-mixed concrete **
+r17: A=Pre-cast concrete products | B=130.7 | D=135.0 | F=135.5 | H=136.1 | J=146.2 | L=148.0 | N=148.5 | P=150.5 | R=161.6 | T=162.2 | V=163.2 | X=163.3 | Z=165.6 | AB=Pre-cast concrete products
+r18: A=of which : Blocks, bricks, tiles  & flagstones | B=118.9 | D=123.5 | F=124.1 | H=123.7 | J=135.5 | L=138.2 | N=138.5 | P=140.6 | R=148.3 | S=r | T=147.7 | V=149.0 | X=148.9 | Z=149.9 | AB=of which : Blocks, bricks, tiles  & flagstones
+r19: A=Concrete reinforcing bars (steel) | B=167.6 | D=167.2 | F=167.4 | H=167.6 | J=168.7 | L=169.7 | N=213.8 | P=240.7 | R=242.2 | S=r | T=239.8 | V=228.9 | W=p | X=217.7 | Y=p | Z=217.2 | AA=p | AB=Concrete reinforcing bars (steel)
+r20: (blank)
+r21: A=CLAY PRODUCTS | AB=CLAY PRODUCTS
+r22: A=All Bricks | B=c | D=c | F=c | H=c | J=c | L=c | N=c | P=c | R=c | T=c | V=c | X=c | Z=c | AB=All Bricks
+r23: A=Ceramic tiles * | B=c | D=c | F=c | H=c | J=c | L=c | N=c | P=c | R=c | T=c | V=c | X=c | Z=c | AB=Ceramic tiles *
+r24: A=Ceramic sanitaryware | B=c | D=c | F=c | H=c | J=c | L=c | N=c | P=c | R=c | T=c | V=c | X=c | Z=c | AB=Ceramic sanitaryware
+r25: (blank)
+r26: A=TIMBER AND JOINERY | AB=TIMBER AND JOINERY
+r27: A=Imported sawn or planed wood | B=229 | D=228.6 | F=216.3 | H=212.6 | J=199.3 | L=191.9 | N=196.7 | P=213.2 | R=218.3 | T=221.5 | V=207.1 | X=193.7 | Z=188.8 | AB=Imported sawn or planed wood
+r28: A=Imported plywood | B=158.6 | D=154.7 | F=156.0 | H=148.4 | J=140.2 | L=143.1 | N=147.2 | P=161.8 | R=164.1 | T=166.0 | V=163.5 | X=150.9 | Z=153.2 | AB=Imported plywood
+r29: A=Sawn wood ** | B=c | D=c | F=c | H=c | J=c | L=c | N=c | P=c | R=c | T=c | V=c | X=c | Z=c | AB=Sawn wood **/***
+r30: A=Particle Board ** | B=173.9 | D=184.9 | F=182.1 | H=173.9 | J=173.4 | L=173.7 | N=170.4 | P=171.0 | R=168.0 | T=170.3 | V=162.2 | X=160.0 | Z=159.6 | AB=Particle Board **
+r31: A=Builders woodwork ** | B=133.9 | D=137.2 | F=138.8 | H=143.0 | J=144.1 | L=143.8 | N=144.9 | P=148.6 | R=149.0 | T=153.1 | V=155.9 | X=158.1 | Z=158.3 | AB=Builders woodwork **
+r32: A=of which : Doors & windows ** | B=118.9 | D=119.5 | F=119.8 | H=120.5 | J=121.0 | L=121.2 | N=122.1 | P=125.4 | R=125.2 | T=130.9 | U=r | V=141.7 | X=145.3 | Z=143.5 | AB=of which : Doors & windows **
+r33: (blank)
+r34: A=METAL PRODUCTS | AB=METAL PRODUCTS
+r35: A=Fabricated structural steel | B=197.9 | D=196.3 | F=194.4 | H=191.2 | J=189.7 | L=190.1 | N=215.9 | P=243.6 | R=255.7 | S=r | T=253 | V=244.7 | W=p | X=228.6 | Y=p | Z=222.8 | AA=p | AB=Fabricated structural steel
+r36: A=Doors & windows ** | B=124.9 | D=130.7 | F=130.7 | H=132.6 | J=132.7 | L=132.9 | N=135.7 | P=135.8 | R=138.4 | T=139.9 | V=140.6 | X=142.9 | Z=145.3 | AB=Doors & windows **
+r37: A=Screws etc * | B=94.5 | D=100.2 | F=101.0 | H=101.3 | J=106.5 | L=106.7 | N=106.7 | P=107.2 | R=107.7 | T=107.7 | V=107.7 | X=108.2 | Z=108.3 | AB=Screws etc *
+r38: A=Other builders' ironmongery** | B=111.1 | D=111.6 | F=112.5 | H=115.4 | J=115.8 | L=116.2 | N=116.6 | P=117.1 | R=123.9 | T=124.0 | V=126.6 | X=127.2 | Z=129.6 | AB=Other builders' ironmongery**
+r39: A=Central heating boilers * | B=120.5 | D=120.5 | F=120.5 | H=120.5 | J=120.5 | L=124.6 | N=125.1 | P=125.1 | R=125.7 | T=128.9 | V=129.4 | X=134.6 | Z=134.6 | AB=Central heating boilers *
+r40: A=Taps and Valves for sanitaryware | B=133.3 | D=133.7 | F=133.7 | H=133.7 | J=136.5 | L=137.8 | N=137.8 | P=137.8 | R=145.4 | T=145.4 | V=146.0 | X=146.1 | Z=146.0 | AB=Taps and Valves for sanitaryware
+r41: A=Metal Sanitaryware* | B=106.9 | D=107.1 | F=107.1 | H=107.1 | J=109.6 | L=109.7 | N=109.7 | P=111.2 | R=111.2 | T=111.2 | V=111.2 | X=118.6 | Z=119.1 | AB=Metal Sanitaryware*
+r42: (blank)
+r43: A=PLASTIC PRODUCTS | AB=PLASTIC PRODUCTS
+r44: A=Pipes and fittings (rigid) ** | B=119 | D=121.2 | F=121.9 | H=124.6 | J=121.7 | L=120.5 | N=122.1 | P=126.3 | R=132.4 | T=134.9 | V=139.1 | X=139.7 | Z=137.7 | AB=Pipes and fittings (rigid) **
+r45: A=Pipes and fittings (flexible) ** | B=123.7 | D=124.5 | F=124.4 | H=124.4 | J=124.4 | L=125.1 | N=128.6 | P=128.7 | R=133.7 | T=134.5 | V=134.9 | X=135.2 | Z=136.5 | AB=Pipes and fittings (flexible) **
+r46: A=Sanitaryware ** | B=120.4 | D=120.6 | F=120.1 | H=120.1 | J=121.6 | L=123.3 | N=123.3 | P=123.3 | R=127.3 | T=127.6 | V=128.1 | X=133.6 | Z=133.6 | AB=Sanitaryware **
+r47: A=Doors & windows ** | B=128.5 | D=130.2 | E=r | F=133.5 | G=r | H=135 | I=r | J=136.4 | L=137.6 | N=138.3 | O=r | P=146.2 | R=150.8 | T=151.2 | U=r | V=156.3 | X=157.3 | Z=157.9 | AB=Doors & windows **
+r48: (blank)
+r49: A=OTHER BUILDING MATERIALS | AB=OTHER BUILDING MATERIALS
+r50: A=Asphalt products * | B=c | D=c | F=c | H=c | J=c | L=c | N=c | P=c | R=c | T=c | V=c | X=c | Z=c | AB=Asphalt products *
+r51: A=Insulating materials (thermal or acoustic) | B=128.3 | D=127.7 | F=132.3 | H=131.2 | J=134.2 | L=140.2 | N=146.5 | P=153.5 | R=155.2 | T=155.9 | V=165.9 | X=171.9 | Z=184.0 | AB=Insulating materials (thermal or acoustic)
+r52: A=Paint (aqueous) | B=114.2 | D=115.4 | F=115.4 | H=115.8 | J=119.5 | L=119.6 | N=124.9 | P=125.1 | R=125.1 | T=125.1 | V=125.3 | X=125.5 | Z=126.1 | AB=Paint (aqueous)
+r53: A=Paint (non-aqueous) | B=108.5 | D=108.7 | F=109.3 | H=110.5 | J=112.3 | L=112.3 | N=112.8 | P=125.8 | R=126.9 | T=128.3 | V=129.9 | X=130.5 | Z=132.0 | AB=Paint (non-aqueous)
+r54: A=Lighting equipment for buildings | B=c | D=c | F=c | H=c | J=c | L=c | N=c | P=c | R=c | T=c | V=c | X=c | Z=c | AB=Lighting equipment for buildings
+r55: A=Lighting equipment for roads ** | B=c | D=c | F=c | H=c | J=c | L=c | N=c | P=c | R=c | T=c | V=c | X=c | Z=c | AB=Lighting equipment for roads **
+r56: A=Electric heating apparatus | B=c | D=c | F=c | H=c | J=c | L=c | N=c | P=c | R=c | T=c | V=c | X=c | Z=c | AB=Electric heating apparatus*
+r57: A=Electric water heaters * | B=97.2 | D=97.2 | F=97.1 | H=97.1 | J=97.4 | L=99.6 | N=98.8 | P=98.6 | R=101.0 | T=102.3 | V=101.5 | X=106.9 | Z=108.0 | AB=Electric water heaters *
+r58: A=Kitchen furniture | B=120.4 | D=120.6 | F=121.2 | H=121.2 | J=121.1 | L=132.2 | N=130.6 | P=130.7 | R=134.3 | T=135 | U=r | V=136.3 | X=136.9 | Z=140.5 | AB=Kitchen furniture
+r59: (blank)
+r60: A=Notes: | AB=Source : ONS
+r61: A=1. Most of these indices, which are compiled by the Office for National Statistics, are a ... | P=* The Office for National Statistics state that these Indices are based on relatively few ...
+r62: A=Complete list available online at: https://www.ons.gov.uk/economy/inflationandpriceindices... | P=should not be relied upon for contractual purposes.
+r63: A=2. The latest release of Tables 2 and 3 incorporates changes in the methodology used to ca... | P=** These index values are considered less reliable mainly due to lack of market coverage.
+r64: A=https://www.ons.gov.uk/economy/inflationandpriceindices/articles/impactofmethodologicalimp... | P=*** Index K2WY (Wood, sawn or chipped lengthwise, sliced or peeled,  of a thickness > 6mm;...
+r65: A=3. All series were rebased to 2015 = 100 in the November 2020 release of this publication ... | P=impregnated) is no longer a live index. Index is retained in Tables 2 and 3 as it may be r...
+r66: A=4. ONS made the following changes to the indices in the November 2020 release of this publ...
+r67: A=EVNU (Gravel, sand, clays & kaolin excluding aggregate levy replaces both KFH7 (Sand & gra... | P=7. A back series of both the previous and replacement indices was published alongside the ...
+r68: A=rock excluding levy), EVNT (Gravel, Sand, Clays & Kaolin including Aggregate Levy) replace... | P=on 4th December 2020.
+r69: A=and KFI2 (Crushed rock including levy), HMRU (Bituminous mixtures based on natural & Artif...
+r70: A=5. A back series of both the previous and replacement indices was published alongside the ...
+r71: A=on 4th December 2020.
+r72: A=6. Large upward changes to previously published Gravel, Sand, Clays & Kaolin series (exclu...
+r73: A=May and June 2022 have occurred. The increase in May was caused by late receipt of price d...
+r74: A=reflect a reduction in demand and an increase in gas and fuel prices.
+
+### Sheet "Table 3": 62 rows x 8 columns (Excel rows 1..62, columns A..H)
+(whole sheet shown; Excel row numbers)
+r1: A=PRICES
+r2: A=Table 3: Price Indices of Construction Materials - Annual Averages
+r3: A=Due to a processing error, the indices for 2021 in the October, November and December 2022...
+r4: A=United Kingdom | H=2015=100
+r5: C=2017 | D=2018 | E=2019 | F=2020 | G=2021
+r6: (blank)
+r7: A=AGGREGATES
+r8: A=Gravel, Sand, Clays & Kaolin  - exc Aggregate Levy | C=c | D=c | E=c | F=c | G=114.3916667
+r9: A=- incl Aggregate Levy | C=c | D=c | E=116.125 | F=119.3416667 | G=126.3833333
+r10: A=Bituminous Mixtures based on Natural & Artificial Stone | C=99.6 | D=101.5333333 | E=105.7833333 | F=107.3416667 | G=109.8333333
+r11: (blank)
+r12: A=CEMENT AND CONCRETE
+r13: A=Cement | C=100.8333333 | D=101.7416667 | E=104.8 | F=107.3583333 | G=111.1333333
+r14: A=Ready-mixed concrete | C=101.3333333 | D=102.6833333 | E=103.4666667 | F=101.15 | G=107.2166667
+r15: A=Pre-cast concrete products | C=106.4916667 | D=109.7666667 | E=114.3833333 | F=116.8333333 | G=126.6916667
+r16: A=of which: Blocks, bricks, tiles  & flagstones | C=108.4916667 | D=111 | E=114.275 | F=115.8166667 | G=119.0333333
+r17: A=Concrete re-inforcing bars | C=108.575 | D=117.625 | E=112.1666667 | F=104.1916667 | G=152.525
+r18: (blank)
+r19: A=CLAY PRODUCTS
+r20: A=All  Bricks | C=101.3583333 | D=c | E=c | F=c | G=c
+r21: A=Ceramic tiles | C=c | D=c | E=c | F=c | G=c
+r22: A=Ceramic sanitaryware | C=c | D=c | E=c | F=c | G=c
+r23: (blank)
+r24: A=TIMBER AND JOINERY
+r25: A=Imported sawn or planed wood | C=124.9166667 | D=134.4 | E=134.5333333 | F=132.0166667 | G=188.6583333
+r26: A=Imported plywood | C=97 | D=114.2916667 | E=104.3166667 | F=97.25833333 | G=144.075
+r27: A=Sawn Wood | C=102.5856203 | D=c | E=0 | F=c | G=c
+r28: A=Particle Board | C=104.7083333 | D=119.4333333 | E=114.7583333 | F=107.9166667 | G=151.275
+r29: A=Builders woodwork | C=104.8416667 | D=111.1416667 | E=114.7916667 | F=117.2833333 | G=129.7083333
+r30: A=of which: Doors & windows | C=105.6 | D=109.9166667 | E=113.4666667 | F=116.2083333 | G=118.1583333
+r31: (blank)
+r32: A=METAL PRODUCTS
+r33: A=Fabricated structural steel | C=110.0416667 | D=119.9416667 | E=120.6083333 | F=113.3666667 | G=173
+r34: A=Doors & windows | C=106.9333333 | D=111.3333333 | E=113.95 | F=115.2916667 | G=122.6916667
+r35: A=Screws etc | C=c | D=102.7416667 | E=106.3083333 | F=106.6416667 | G=94.275
+r36: A=Other builders' ironmongery | C=104.3083333 | D=103.9666667 | E=105.9916667 | F=108.8166667 | G=111.1
+r37: A=Central heating boilers | C=110.5 | D=114.5583333 | E=117.1666667 | F=118.8833333 | G=120.425
+r38: A=Taps & valves for sanitaryware | C=103.9083333 | D=107.575 | E=119.3166667 | F=124.475 | G=131.625
+r39: A=Metal sanitaryware | C=99.66666667 | D=100.9583333 | E=103.1 | F=102 | G=104.5666667
+r40: (blank)
+r41: A=PLASTIC PRODUCTS
+r42: A=Pipes and fittings (rigid) | C=102.5083333 | D=107.3916667 | E=110.5833333 | F=111.775 | G=116.7416667
+r43: A=Pipes and fittings (flexible) | C=99.84166667 | D=104 | E=107.6 | F=113.5833333 | G=119.25
+r44: A=Sanitaryware | C=105.2833333 | D=106.6083333 | E=109.1583333 | F=111.0083333 | G=118.525
+r45: A=Doors & windows | C=103.6833333 | D=105.6083333 | E=108.8166667 | F=112.4 | G=123.9583333
+r46: (blank)
+r47: A=OTHER BUILDING MATERIALS
+r48: A=Asphalt products | C=c | D=c | E=c | F=c | G=c
+r49: A=Insulating materials (thermal or acoustic) | C=103.625 | D=109.4416667 | E=120.375 | F=126.475 | G=129.8333333
+r50: A=Paint (aqueous) | C=99.25 | D=104.525 | E=109.5 | F=111.2083333 | G=114.375
+r51: A=Paint (non-aqueous) | C=102.7333333 | D=106.3 | E=103.0333333 | F=102.2666667 | G=108.6083333
+r52: A=Lighting equipment for buildings | C=c | D=c | E=c | F=c | G=c
+r53: A=Lighting equipment for roads | C=97.01203263 | D=c | E=c | F=0 | G=c
+r54: A=Electric water heaters | C=108.9416667 | D=110.3583333 | E=99.36666667 | F=96.9 | G=96.83333333
+r55: A=Kitchen furniture | C=104.3 | D=114.55 | E=117.15 | F=119.0916667 | G=120.1083333
+r56: (blank)
+r57: H=Source : ONS
+r58: A=Notes:
+r59: A=1. These indices, which are compiled by the Office for National Statistics, are a selectio...
+r60: A=is published monthly by the ONS in the Business Monitor MM22.
+r61: A=2. See notes 2 to 5 in Table 2 for details of rebasing, changes in the methodology used to...
+r62: A=indices included in this table.
+
+### Sheet "Table 4": 60 rows x 19 columns (Excel rows 1..60, columns A..S)
+(whole sheet shown; Excel row numbers)
+r1: S=MINING AND QUARRYING
+r2: (blank)
+r3: A=Table 4 : Sales of Sand and Gravel in Great Britain
+r4: (blank)
+r5: A=Great Britain | N='Thousand  tonnes | S=Thousand tonnes
+r6: (blank)
+r7: C=Seasonally | F=Sand | K=Gravel | M=Sand & | O=Sand, | Q=Sand &
+r8: C=Adjusted | M=Gravel | O=Gravel | Q=Gravel | S=of which
+r9: C=Sand & Gravel | K=for | O=& Hoggin
+r10: F=for | I=for | K=Concreting | M=for | S=Marine-
+r11: C=Total | F=Building | I=Concreting | K=& other uses | M=Coating | O=for Fill | Q=Total | S=Dredged
+r12: (blank)
+r13: (blank)
+r14: A=2011 | C=57062 | F=6041 | I=23489 | K=c | M=c | O=c | Q=57062 | S=11169
+r15: A=2012 | C=57972 | F=6499 | I=21994 | K=23077 | M=c | O=c | Q=57972 | S=10320
+r16: A=2013 | C=52591 | F=5722 | I=19036 | K=18890 | M=c | O=c | Q=52591 | S=10489
+r17: A=2014 | C=52430 | F=5803 | I=19217 | K=20356 | M=1416 | O=5640 | Q=52430 | S=11713
+r18: A=2015 | C=52721 | F=5814 | I=20529 | K=19315 | M=1412 | O=5650 | Q=52721 | S=11737
+r19: A=2016 | C=57014 | F=6312 | I=22422 | K=21435 | M=1791 | O=5056 | Q=57014 | S=11770
+r20: A=2017 | C=60325 | F=6309 | I=24632 | K=24038 | M=1498 | O=3848 | Q=60325 | S=13664
+r21: A=2018 | C=58264 | F=6372 | I=23329 | K=23196 | M=1676 | O=3692 | Q=58264 | S=11599
+r22: A=2019 | C=58493 | F=7103 | I=23043 | K=23030 | M=1494 | O=3828 | Q=58493 | S=11810
+r23: A=2020 | C=49982 | F=5507 | I=19596 | K=20185 | M=1271 | O=3423 | Q=49982 | S=10396
+r24: A=2021 | C=53866.92797 | D=p | F=5889 | I=21671 | K=21382 | M=1113 | O=3710 | Q=53767 | S=10093
+r25: (blank)
+r26: A=2016 | B=Q3 | C=14362.29189 | F=1661 | I=6042 | K=5912 | M=449 | O=1312 | Q=15376 | S=3245
+r27: B=Q4 | C=14432.55583 | F=1449 | I=5392 | K=5043 | M=393 | O=1169 | Q=13446 | S=2816
+r28: (blank)
+r29: A=2017 | B=Q1 | C=15611.26349 | F=1478 | I=5978 | K=5867 | M=354 | O=1101 | Q=14778 | S=2982
+r30: B=Q2 | C=15112.92562 | F=1703 | I=6515 | K=6345 | M=390 | O=950 | Q=15903 | S=4045
+r31: B=Q3 | C=14519.00707 | F=1666 | I=6376 | K=6397 | M=413 | O=828 | Q=15679 | S=3520
+r32: B=Q4 | C=15081.80383 | F=1462 | I=5763 | K=5429 | M=341 | O=969 | Q=13965 | S=3117
+r33: (blank)
+r34: A=2018 | B=Q1 | C=13596.56775 | F=1366 | I=5043 | K=4741 | M=387 | O=876 | Q=12414 | S=2608
+r35: B=Q2 | C=14523.68237 | F=1782 | I=6276 | K=6190 | M=393 | O=1041 | Q=15681 | S=3140
+r36: B=Q3 | C=15537.94924 | F=1691 | I=6393 | K=7176 | M=527 | O=935 | Q=16721 | S=3121
+r37: B=Q4 | C=14605.80064 | F=1533 | I=5617 | K=5089 | M=369 | O=840 | Q=13448 | S=2730
+r38: (blank)
+r39: A=2019 | B=Q1 | C=14613.57355 | F=1657 | I=5454 | K=5435 | M=371 | O=781 | Q=13699 | S=2895
+r40: B=Q2 | C=14795.15319 | F=2043 | I=5863 | K=6252 | M=390 | O=1077 | Q=15619 | S=3154
+r41: B=Q3 | C=14443.42997 | F=1910 | I=6224 | K=6118 | M=384 | O=1040 | Q=15677 | S=3008
+r42: B=Q4 | C=14640.84329 | F=1493 | I=5502 | K=5225 | M=349 | O=930 | Q=13498 | S=2753
+r43: (blank)
+r44: A=2020 | B=Q1 | C=13603.27987 | F=1486 | I=4980 | K=5115 | M=337 | O=897 | Q=12815 | S=2612
+r45: B=Q2 | C=9952.439026 | F=1235 | I=3993 | K=4397 | M=244 | O=707 | Q=10575 | S=2318
+r46: B=Q3 | C=13696.54211 | F=1604 | I=5914 | K=6007 | M=337 | O=988 | Q=14850 | S=3101
+r47: B=Q4 | C=12729.73899 | F=1182 | I=4709 | K=4666 | M=353 | O=831 | Q=11742 | S=2365
+r48: (blank)
+r49: A=2021 | B=Q1 | C=13361.27118 | F=1341 | I=5018 | K=4991 | M=254 | O=776 | Q=12381 | S=2220
+r50: B=Q2 | C=13522.36978 | F=1614 | I=5782 | K=5936 | M=324 | O=937 | Q=14593 | S=2683
+r51: B=Q3 | C=13249.659 | D=p | F=1551 | I=5683 | K=5577 | M=262 | O=1101 | Q=14174 | S=2955
+r52: B=Q4 | C=13733.628 | D=p | F=1383 | I=5188 | K=4878 | M=273 | O=896 | Q=12619 | S=2235
+r53: (blank)
+r54: A=2022 | B=Q1 | C=14020.268 | D=p | F=1459 | I=5419 | K=5088 | M=259 | O=1058 | Q=13283 | S=2497
+r55: B=Q2 | C=13492.643 | D=p | F=1604 | I=6136 | K=5373 | M=328 | O=991 | Q=14431 | S=2778
+r56: B=Q3 | C=12916.573 | D=p | F=1580 | I=5532 | K=5406 | M=273 | O=958 | Q=13750 | S=2771
+r57: (blank)
+r58: (blank)
+r59: A=Notes: 1. From Quarter 1 2019, sand and gravel data reported in this publication includes ...
+r60: A=2. An annual review of seasonal adjustment was carried out in July 2022. Data in the serie...
+
+### Sheet "Table 5": 74 rows x 33 columns (Excel rows 1..74, columns A..AG)
+(whole sheet shown; Excel row numbers)
+r1: A=MINING AND QUARRYING | AG=MINING AND QUARRYING
+r2: (blank)
+r3: A=Table 5 : Sales of Sand and Gravel by Standard region, Wales and Scotland
+r4: (blank)
+r5: P=Thousand tonnes | AG=Thousand tonnes
+r6: (blank)
+r7: C=Sand | G=Gravel | I=Sand & | K=Sand, Gravel | M=Sand & | T=Sand | X=Gravel | Z=Sand & | AB=Sand, Gravel | AD=Sand &
+r8: I=Gravel | K=& Hoggin | M=Gravel | O=of which | Z=Gravel | AB=& Hoggin | AD=Gravel | AF=of which
+r9: C=for | E=for | G=for | T=for | V=for | X=for
+r10: C=Building | E=Concreting | G=Concreting | I=for | O=Marine- | T=Building | V=Concreting | X=Concreting | Z=for | AF=Marine-
+r11: G=&  other uses | I=Coating | K=for Fill | M=Total | O=Dredged | X=&  other uses | Z=Coating | AB=for Fill | AD=Total | AF=Dredged
+r12: (blank)
+r13: (blank)
+r14: A=(a) Q3 2022 (p) | R=(c) Annual 2021
+r15: (blank)
+r16: B=North East | C=157 | E=280 | G=104 | I=16 | K=46 | M=603 | O=180 | S=North East | T=532 | V=953 | X=459 | Z=86 | AB=215 | AD=2247 | AF=709
+r17: (blank)
+r18: B=Yorkshire & | C=46 | E=193 | G=208 | I=8 | K=35 | M=491 | O=38 | S=Yorkshire & | T=179 | V=591 | X=761 | Z=0 | AB=81 | AD=1615 | AF=101
+r19: B=the Humber | S=the Humber
+r20: (blank)
+r21: B=North West | C=107 | E=124 | G=52 | I=55 | K=36 | M=374 | O=4 | S=North West | T=410 | V=610 | X=145 | Z=200 | AB=143 | AD=1507 | AF=6
+r22: (blank)
+r23: B=West Midlands | C=128 | E=720 | G=744 | I=11 | K=39 | M=1640 | O=0 | S=West Midlands | T=510 | V=2920 | X=2748 | Z=57 | AB=115 | AD=6350 | AF=0
+r24: (blank)
+r25: B=East Midlands | C=89 | E=713 | G=578 | I=25 | K=60 | M=1465 | O=0 | S=East Midlands | T=271 | V=2676 | X=2677 | Z=133 | AB=228 | AD=5985 | AF=0
+r26: (blank)
+r27: B=East of England | C=340 | E=1181 | G=1067 | I=69 | K=197 | M=2854 | O=157 | S=East of England | T=1064 | V=4169 | X=4540 | Z=293 | AB=649 | AD=10714 | AF=448
+r28: (blank)
+r29: B=South East | C=309 | E=1132 | G=1713 | I=12 | K=173 | M=3339 | O=2135 | S=South East | T=1457 | V=4788 | X=6367 | Z=48 | AB=795 | AD=13457 | AF=7945
+r30: (blank)
+r31: B=South West | C=194 | E=492 | G=316 | I=5 | K=275 | M=1282 | O=120 | S=South West | T=870 | V=2213 | X=1426 | Z=20 | AB=937 | AD=5466 | AF=551
+r32: (blank)
+r33: B=Wales | C=99 | E=242 | G=59 | I=0 | K=22 | M=422 | O=136 | S=Wales | T=219 | V=1294 | X=357 | Z=1 | AB=230 | AD=2100 | AF=335
+r34: (blank)
+r35: B=Scotland | C=111 | E=456 | G=565 | I=72 | K=75 | M=1279 | O=0 | S=Scotland | T=375 | V=1460 | X=1899 | Z=274 | AB=317 | AD=4326 | AF=0
+r36: (blank)
+r37: B=Great Britain | C=1580 | E=5532 | G=5406 | I=273 | K=958 | M=13750 | O=2771 | S=Great Britain | T=5889 | V=21671 | X=21382 | Z=1113 | AB=3710 | AD=53767 | AF=10093
+r38: (blank)
+r39: B=of which | S=of which | T=448 | V=4633 | X=4480 | Z=15 | AB=517 | AD=10093
+r40: B=marine-dredged | C=148 | E=1082 | G=1385 | I=4 | K=153 | M=2771 | S=marine-dredged
+r41: (blank)
+r42: A=(b) Q3 2021 | R=(d) Annual 2020
+r43: (blank)
+r44: B=North East | C=140 | E=253 | G=97 | I=26 | K=60 | M=577 | O=192 | S=North East | T=429 | V=822 | X=401 | Z=74 | AB=106 | AD=1831 | AF=559
+r45: (blank)
+r46: B=Yorkshire & | C=52 | E=158 | G=216 | I=0 | K=32 | M=459 | O=31 | S=Yorkshire & | T=115 | V=668 | X=636 | Z=19 | AB=109 | AD=1547 | AF=56
+r47: B=the Humber | S=the Humber
+r48: (blank)
+r49: B=North West | C=121 | E=162 | G=31 | I=47 | K=42 | M=403 | O=2 | S=North West | T=471 | V=737 | X=59 | Z=170 | AB=218 | AD=1653 | AF=8
+r50: (blank)
+r51: B=West Midlands | C=135 | E=740 | G=668 | I=15 | K=21 | M=1579 | O=0 | S=West Midlands | T=506 | V=2509 | X=2739 | Z=94 | AB=199 | AD=6049 | AF=0
+r52: (blank)
+r53: B=East Midlands | C=73 | E=719 | G=749 | I=16 | K=68 | M=1625 | O=0 | S=East Midlands | T=273 | V=2238 | X=2302 | Z=199 | AB=352 | AD=5362 | AF=0
+r54: (blank)
+r55: B=East of England | C=271 | E=1090 | G=1115 | I=72 | K=239 | M=2786 | O=118 | S=East of England | T=949 | V=3541 | X=4321 | Z=286 | AB=416 | AD=9513 | AF=468
+r56: (blank)
+r57: B=South East | C=374 | E=1349 | G=1767 | I=16 | K=219 | M=3726 | O=2336 | S=South East | T=1653 | V=4713 | X=6633 | Z=98 | AB=1057 | AD=14154 | AF=8484
+r58: (blank)
+r59: B=South West | C=210 | E=564 | G=359 | I=4 | K=250 | M=1387 | O=143 | S=South West | T=641 | V=2187 | X=1195 | Z=94 | AB=495 | AD=4613 | AF=549
+r60: (blank)
+r61: B=Wales | C=96 | E=278 | G=113 | I=0 | K=48 | M=536 | O=134 | S=Wales | T=181 | V=817 | X=306 | Z=0 | AB=212 | AD=1516 | AF=273
+r62: (blank)
+r63: B=Scotland | C=79 | E=371 | G=461 | I=65 | K=121 | M=1097 | O=0 | S=Scotland | T=290 | V=1364 | X=1595 | Z=236 | AB=260 | AD=3745 | AF=0
+r64: (blank)
+r65: B=Great Britain | C=1551 | E=5683 | G=5577 | I=262 | K=1101 | M=14174 | O=2955 | S=Great Britain | T=5507 | V=19596 | X=20185 | Z=1271 | AB=3423 | AD=49982 | AF=10396
+r66: (blank)
+r67: B=of which | S=of which | T=327 | V=4594 | X=4679 | Z=68 | AB=728 | AD=10396
+r68: B=marine-dredged | C=148 | E=1357 | G=1302 | I=4 | K=144 | M=2955 | S=marine-dredged
+r69: (blank)
+r70: (blank)
+r71: A=Notes: 1. Regions refer to Government Office Regions. | R=4. From May 2014, values for each quarter will no longer be adjusted to ensure that rounde...
+r72: A=2. From Quarter 1 2019, sand and gravel data reported in this publication includes recycle... | R=in any given quarter, the sum of all sub-categories of sand and gravel may not exactly mat...
+r73: A=3. The methodology for the sand and gravel estimates has changed since Q1 2017. Please see... | R=see the 'Pre-Announcements and Summary of Revisions to Monthly Statistics of Building Mate...
+r74: R=document on our website for further details.
+
+### Sheet "Table 6": 68 rows x 33 columns (Excel rows 1..68, columns A..AG)
+(whole sheet shown; Excel row numbers)
+r1: A=MINING AND QUARRYING | AB=MINING AND QUARRYING
+r2: (blank)
+r3: A=Table 6 : Sales of Sand and Gravel by English & Welsh County and Scottish Region
+r4: (blank)
+r5: O=Thousand tonnes | AG=Thousand tonnes
+r6: (blank)
+r7: D=2021 | J=2022 | V=2021 | AB=2022
+r8: N=p | AF=p
+r9: D=Quarter 2 | F=Quarter 3 | H=Quarter 4 | J=Quarter 1 | L=Quarter 2 | N=Quarter 3 | V=Quarter 2 | X=Quarter 3 | Z=Quarter 4 | AB=Quarter 1 | AD=Quarter 2 | AF=Quarter 3
+r10: (blank)
+r11: A=NORTH EAST | D=650 | F=577 | H=503 | J=527 | L=538 | N=603 | S=SOUTH WEST | V=1437 | X=1387 | Z=1310 | AB=1473 | AD=1369 | AF=1282
+r12: (blank)
+r13: B=Northumberland | D=83 | F=84 | H=83 | J=80 | L=88 | N=85 | T=Gloucestershire | V=c | X=c | Z=c | AB=c | AD=c | AF=c
+r14: B=Tyne and Wear * | D=c | F=c | H=c | J=c | L=c | N=c | T=Wiltshire | V=c | X=c | Z=c | AB=c | AD=c | AF=c
+r15: B=Durham | D=c | F=c | H=c | J=c | L=c | N=c | T=Avon * | V=c | X=c | Z=c | AB=c | AD=c | AF=c
+r16: B=Cleveland * | D=c | F=c | H=c | J=c | L=c | N=c | T=Somerset * | V=c | X=c | Z=c | AB=c | AD=c | AF=c
+r17: T=Dorset * | V=c | X=c | Z=c | AB=c | AD=c | AF=c
+r18: A=YORKSHIRE & THE HUMBER | D=413 | F=459 | H=420 | J=379 | L=475 | N=491 | T=Devon * | V=176 | X=171 | Z=152 | AB=142 | AD=158 | AF=151
+r19: (blank)
+r20: B=North Yorkshire | D=c | F=c | H=c | J=c | L=c | N=c | T=Cornwall | V=c | X=c | Z=c | AB=c | AD=c | AF=c
+r21: B=West Yorkshire | D=0 | F=0 | H=0 | J=0 | L=0 | N=0
+r22: B=South Yorkshire | D=c | F=c | H=c | J=c | L=c | N=c | S=ENGLAND | V=12975 | X=12542 | Z=10728 | AB=11397 | AD=12286 | AF=12048
+r23: B=Humberside * | D=c | F=c | H=c | J=c | L=c | N=c
+r24: (blank)
+r25: A=NORTH WEST | D=399 | F=403 | H=346 | J=351 | L=378 | N=374 | S=WALES | V=468 | X=536 | Z=649 | AB=658 | AD=811 | AF=422
+r26: (blank)
+r27: B=Cumbria | D=c | F=70 | H=62 | J=64 | L=83 | N=97 | T=Clwyd | V=c | X=c | Z=c | AB=c | AD=c | AF=c
+r28: B=Lancashire | D=67 | F=71 | H=62 | J=c | L=72 | N=52 | T=Gwynedd * | V=c | X=c | Z=c | AB=c | AD=c | AF=c
+r29: B=Merseyside * | D=c | F=c | H=c | J=c | L=c | N=c | T=Powys | V=0 | X=0 | Z=0 | AB=0 | AD=0 | AF=0
+r30: B=Greater Manchester | D=c | F=c | H=c | J=c | L=c | N=c | T=Dyfed * | V=c | X=c | Z=c | AB=c | AD=c | AF=c
+r31: B=Cheshire | D=216 | F=220 | H=174 | J=199 | L=199 | N=200 | T=Glamorgan West * | V=0 | X=0 | Z=2 | AB=2 | AD=0 | AF=0
+r32: T=Glamorgan Mid | V=0 | X=0 | Z=0 | AB=0 | AD=0 | AF=0
+r33: A=WEST MIDLANDS | D=1772 | F=1579 | H=1383 | J=1406 | L=1736 | N=1640 | T=Glamorgan South * | V=c | X=c | Z=c | AB=c | AD=c | AF=c
+r34: (blank)
+r35: B=Shropshire | D=c | F=c | H=c | J=c | L=c | N=c | T=Gwent * | V=c | X=c | Z=c | AB=c | AD=c | AF=c
+r36: B=Staffordshire | D=c | F=c | H=c | J=c | L=c | N=c
+r37: B=West Midlands | D=c | F=c | H=c | J=c | L=c | N=c | S=SCOTLAND | V=1150 | X=1097 | Z=1241 | AB=1228 | AD=1337 | AF=1279
+r38: B=Warwickshire | D=0 | F=0 | H=0 | J=0 | L=0 | N=0 | T=South of Scotland | V=c | X=c | Z=c | AB=c | AD=c | AF=c
+r39: B=Hereford & Worcester | D=c | F=c | H=c | J=c | L=c | N=c | T=North East Scotland | V=c | X=117 | Z=107 | AB=110 | AD=c | AF=c
+r40: T=Highlands | V=c | X=c | Z=c | AB=c | AD=c | AF=c
+r41: A=EAST MIDLANDS | D=1672 | F=1625 | H=1250 | J=1417 | L=1533 | N=1465 | T=Island Areas | V=c | X=c | Z=c | AB=c | AD=c | AF=c
+r42: B=Derbyshire | D=c | F=c | H=c | J=c | L=c | N=c | T=East Central Scotland | V=c | X=c | Z=c | AB=c | AD=c | AF=c
+r43: B=Nottinghamshire | D=c | F=c | H=c | J=c | L=c | N=c | T=West Central Scotland | V=c | X=c | Z=c | AB=c | AD=c | AF=c
+r44: B=Leicestershire | D=c | F=c | H=c | J=c | L=c | N=c | T=Tayside and Fife | V=c | X=c | Z=c | AB=c | AD=c | AF=c
+r45: B=Northamptonshire | D=c | F=c | H=c | J=c | L=c | N=c
+r46: B=Lincolnshire | D=c | F=c | H=c | J=c | L=c | N=c | S=GREAT BRITAIN | V=14593 | X=14174 | Z=12619 | AB=13283 | AD=14431 | AF=13750
+r47: (blank)
+r48: A=EAST OF ENGLAND | D=2931 | F=2786 | H=2611 | J=2609 | L=2752 | N=2854 | S=* Includes marine-dredged.
+r49: B=Cambridgeshire | D=505 | F=453 | H=477 | J=439 | L=565 | N=595 | S=Notes: 1. Regions refer to Government Office Regions.
+r50: B=Norfolk | D=397 | F=385 | H=410 | J=499 | L=479 | N=508 | S=2. From Quarter 1 2019, sand and gravel data reported in this publication includes recycle...
+r51: B=Suffolk * | D=527 | F=516 | H=544 | J=c | L=558 | N=608 | S=3. The methodology for the sand and gravel estimates has changed since Q1 2017. Please see...
+r52: B=Essex * | D=c | F=c | H=c | J=c | L=c | N=c
+r53: B=Bedfordshire | D=c | F=c | H=c | J=c | L=c | N=c
+r54: B=Hertfordshire | D=c | F=c | H=c | J=c | L=c | N=c
+r55: (blank)
+r56: A=SOUTH EAST | D=3701 | F=3726 | H=2905 | J=3235 | L=3505 | N=3339
+r57: B=Buckinghamshire | D=c | F=80 | H=86 | J=76 | L=80 | N=88
+r58: B=Oxfordshire | D=271 | F=219 | H=168 | J=238 | L=237 | N=c
+r59: B=Berkshire | D=179 | F=184 | H=138 | J=165 | L=172 | N=159
+r60: B=Greater London * | D=763 | F=731 | H=619 | J=628 | L=630 | N=662
+r61: B=Surrey | D=220 | F=211 | H=192 | J=176 | L=201 | N=157
+r62: B=Kent * | D=710 | F=1067 | H=564 | J=806 | L=956 | N=651
+r63: B=Sussex East * | D=c | F=c | H=c | J=c | L=c | N=c
+r64: B=Sussex West * | D=c | F=c | H=c | J=c | L=c | N=c
+r65: B=Hampshire * | D=717 | F=529 | H=524 | J=480 | L=527 | N=749
+r66: B=Isle of Wight | D=c | F=c | H=c | J=c | L=c | N=c
+r67: (blank)
+r68: B=* Includes marine-dredged.
+
+### Sheet "Table 7": 71 rows x 23 columns (Excel rows 1..71, columns A..W)
+(whole sheet shown; Excel row numbers)
+r1: A=MINING AND QUARRYING
+r2: (blank)
+r3: A=Table 7 : Slate - Production, Deliveries and Stocks
+r4: (blank)
+r5: A=Great Britain | W=Tonnes
+r6: (blank)
+r7: F=Production | L=Deliveries | R=Stocks 1 | V=Deliveries
+r8: F=Cladding, | L=Cladding, | R=Cladding,
+r9: F=decorative & | H=Powder & | L=decorative & | N=Powder & | R=decorative & | T=Powder & | V=Fill &
+r10: D=Roofing 2 | F=crude blocks | H=Granules | J=Roofing 2 | L=crude blocks | N=Granules | P=Roofing 2 | R=crude blocks | T=Granules | V=Other Uses
+r11: (blank)
+r12: A=2010 | D=c | F=28001 | H=c | J=c | L=27355 | N=c | P=c | R=3063 | T=c | V=582111
+r13: A=2011 | D=c | F=30665 | H=c | J=c | L=30437 | N=c | P=c | R=3245 | T=c | V=662003
+r14: A=2012 | D=c | F=29634 | H=c | J=c | L=28083 | N=c | P=c | R=1351 | T=c | V=607126.72
+r15: A=2013 | D=c | F=32419 | H=c | J=c | L=31375 | N=c | P=c | R=c | T=665 | V=692318.5
+r16: A=2014 | D=19358 | F=30900 | H=15467 | J=18596 | L=31268 | N=15393 | P=2925 | R=1076 | T=739 | V=620887
+r17: A=2015 | D=c | F=29990 | H=c | J=c | L=29996 | N=c | P=2130 | R=605 | T=794 | V=534879
+r18: A=2016 | D=14705 | F=28628 | H=13565 | J=14902 | L=28403 | N=13874 | P=1821 | R=814 | T=1109 | V=559713
+r19: A=2017 | D=13877 | F=25962 | H=11847 | J=14212 | L=26005 | N=11671 | P=1379 | R=559 | T=1285 | V=594954
+r20: A=2018 | D=13518 | F=27922 | H=10661 | J=13965 | L=25578 | N=10616 | P=326 | R=998 | T=1330 | V=593769
+r21: A=2019 | D=12129 | F=c | H=c | J=12251 | L=c | N=c | P=807 | R=c | T=c | V=79567
+r22: A=2020 | D=c | F=26401 | H=c | J=c | L=c | N=c | P=c | R=c | T=c | V=c
+r23: A=2021 | D=c | F=33134 | H=c | J=c | L=33985 | N=c | P=c | R=c | T=c | V=c
+r24: (blank)
+r25: A=2014 | B=Q3 | D=5141 | F=8533 | H=3837 | J=4996 | L=8145 | N=4054 | P=3034 | R=988 | T=564 | V=152155
+r26: B=Q4 | D=4854 | F=9315 | H=3648 | J=4964 | L=10058 | N=3473 | P=2925 | R=1076 | T=739 | V=129518
+r27: (blank)
+r28: A=2015 | B=Q1 | D=c | F=7488 | H=c | J=c | L=7564 | N=c | P=c | R=833 | T=c | V=156704
+r29: B=Q2 | D=3575 | F=8461 | H=3421 | J=4075 | L=8443 | N=3692 | P=2143 | R=583 | T=366 | V=148002
+r30: B=Q3 | D=4115 | F=7209 | H=3636 | J=3940 | L=7177 | N=3667 | P=2318 | R=615 | T=335 | V=130949
+r31: B=Q4 | D=3519 | F=6832 | H=3380 | J=3713 | L=6812 | N=2921 | P=2130 | R=605 | T=794 | V=99224
+r32: (blank)
+r33: A=2016 | B=Q1 | D=4276 | F=6533 | H=3341 | J=4046 | L=6541 | N=3618 | P=2360 | R=587 | T=517 | V=111123
+r34: B=Q2 | D=3538 | F=7062 | H=3419 | J=3865 | L=7120 | N=3419 | P=2033 | R=529 | T=517 | V=168008
+r35: B=Q3 | D=3655 | F=7996 | H=3465 | J=3786 | L=7836 | N=3870 | P=1902 | R=689 | T=112 | V=167602
+r36: B=Q4 | D=3236 | F=7037 | H=3340 | J=3205 | L=6906 | N=2967 | P=1821 | R=814 | T=1109 | V=112980
+r37: (blank)
+r38: A=2017 | B=Q1 | D=3499 | F=5667 | H=3431 | J=3552 | L=5767 | N=3261 | P=1750 | R=422 | T=1279 | V=188449
+r39: B=Q2 | D=3486 | F=6347 | H=2880 | J=3712 | L=6246 | N=2702 | P=1435 | R=553 | T=1457 | V=163538
+r40: B=Q3 | D=3842 | F=7638 | H=2680 | J=3625 | L=7788 | N=2977 | P=1652 | R=403 | T=1160 | V=143548
+r41: B=Q4 | D=3050 | F=6310 | H=2856 | J=3323 | L=6204 | N=2731 | P=1379 | R=559 | T=1285 | V=99419
+r42: (blank)
+r43: A=2018 | B=Q1 | D=3441 | F=7908 | H=3321 | J=3428 | L=5893 | N=3095 | P=1392 | R=674 | T=1511 | V=112797
+r44: B=Q2 | D=3272 | F=7554 | H=3202 | J=3350 | L=7550 | N=3271 | P=1314 | R=678 | T=1442 | V=342237
+r45: B=Q3 | D=3691 | F=6839 | H=1452 | J=3802 | L=6537 | N=1426 | P=1203 | R=975 | T=1468 | V=129654
+r46: B=Q4 | D=3114 | F=5621 | H=2686 | J=3385 | L=5598 | N=2824 | P=326 | R=998 | T=1330 | V=9081
+r47: (blank)
+r48: A=2019 | B=Q1 | D=3077 | F=7586 | H=3755 | J=3201 | L=7542 | N=3865 | P=808 | R=1042 | T=1220 | V=12945
+r49: B=Q2 | D=2983 | F=c | H=c | J=3197 | L=c | N=c | P=594 | R=c | T=c | V=25532
+r50: B=Q3 | D=3110 | F=c | H=c | J=3202 | L=c | N=c | P=499 | R=c | T=c | V=24014
+r51: B=Q4 | D=2959 | F=c | H=c | J=2651 | L=c | N=c | P=807 | R=c | T=c | V=17076
+r52: (blank)
+r53: A=2020 | B=Q1 | D=c | F=7159 | H=c | J=2219 | L=c | N=c | P=c | R=c | T=c | V=c
+r54: B=Q2 | D=c | F=4972 | H=c | J=c | L=5183 | N=c | P=c | R=c | T=c | V=9954
+r55: B=Q3 | D=c | F=7779 | H=c | J=c | L=7750 | N=c | P=c | R=c | T=c | V=c
+r56: B=Q4 | D=c | F=6491 | H=c | J=c | L=6471 | N=c | P=c | R=c | T=c | V=c
+r57: (blank)
+r58: A=2021 | B=Q1 | D=c | F=7467 | H=c | J=c | L=7257 | N=c | P=c | R=c | T=c | V=c
+r59: B=Q2 | D=c | F=9651 | H=c | J=c | L=10307 | N=c | P=c | R=c | T=c | V=c
+r60: B=Q3 | D=c | F=7425 | H=c | J=c | L=7568 | N=c | P=c | R=c | T=c | V=c
+r61: B=Q4 | D=c | F=8591 | H=c | J=c | L=8853 | N=c | P=c | R=c | T=c | V=c
+r62: (blank)
+r63: A=2022 | B=Q1 | D=c | F=7570 | H=c | J=c | L=7571 | N=c | P=c | R=c | T=c | V=c
+r64: B=Q2 | D=c | F=6201 | H=c | J=c | L=6286 | N=c | P=c | R=c | T=c | V=c
+r65: B=Q3 | C=p | D=c | F=6647 | H=c | J=c | L=6613 | N=c | P=c | R=c | T=c | V=c
+r66: (blank)
+r67: A=1 Refers to stocks at the end of the period.
+r68: A=2 Consists of all slate tiles which could be used as roofing tiles.
+r69: (blank)
+r70: A=Note: Response for 2020 are lower than normal due to sites and/or site offices being close...
+r71: A=majority of figures required suppression.
+
+### Sheet "Table 8": 39 rows x 18 columns (Excel rows 1..39, columns A..R)
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: A=Table 8 : Cement & Clinker -  Production and Deliveries
+r3: (blank)
+r4: (blank)
+r5: A=Great Britain | R=Thousand tonnes
+r6: (blank)
+r7: C=Cement | Q=Clinker
+r8: (blank)
+r9: C=Production | G=Deliveries | I=Imports | J=(into GB) | M=Cementitious Material | Q=Production
+r10: C=of which : | E=Exports | G=(into GB from | I=by | K=by
+r11: E=(from GB) | G=GB production) | I='Manuf. | K=Others* | M=other | O=total
+r12: (blank)
+r13: A=2003 | C=11215 | E=164 | G=11072 | I=576 | K=646 | M=2328.7 | O=14622.7 | Q=10146
+r14: A=2004 | C=11405 | E=141 | G=11074 | I=609 | K=825 | M=2443 | O=14951 | Q=10402
+r15: A=2005 | C=11216 | E=110 | G=11004 | I=306 | K=971 | M=2385 | O=14666 | Q=10074
+r16: A=2006 | C=11469 | E=127 | G=11221 | I=124 | K=1089 | M=2648 | O=15082 | Q=10069
+r17: A=2007 | C=11887 | E=74 | G=11638 | I=255 | K=1120.8 | M=2769.2 | O=15783 | Q=10227
+r18: A=2008 | C=10071 | E=61 | G=9937 | I=283 | K=1083.849 | M=2432.062 | O=13660.058 | Q=8700
+r19: A=2009 | C=7622.731 | E=20.58 | G=7473.935 | I=98.809 | K=1085.0475 | M=1680.25343 | O=10338.04493 | Q=6420.567
+r20: A=2010 | C=7882.96339 | E=0 | G=7766.594399 | I=61.32 | K=1152.51 | M=1534.86693 | O=10515.29133 | Q=6598.468
+r21: A=2011 | C=8529.2296 | E=0 | G=8317.55423 | I=85.8 | K=1172.7195 | M=1736.11952 | O=11312.19325 | Q=7096.343
+r22: A=2012 | C=7951.52382 | E=0 | G=7727.6752 | I=61.1 | K=1121.69 | M=1604.51592 | O=10514.98112 | Q=6554.75552
+r23: A=2013 | C=8203.226 | E=0 | G=8204.277 | I=116.7 | K=1322.094 | M=1892.05233 | O=11535.12333 | Q=6711.881
+r24: A=2014 | C=8958.1 | E=3.1 | G=8751.4 | I=227.3 | K=1589.7 | M=1864.13 | O=12432.53 | Q=7196.8
+r25: A=2015 | C=9235.35 | E=0 | G=9525.51 | I=635.3 | K=1424.5 | M=2381.62 | O=13966.93 | Q=7804
+r26: A=2016 | C=9369.78 | E=: | G=: | I=: | K=1502.9 | M=3002.67 | O=15004.13 | Q=8056
+r27: A=2017 | C=9359.06 | E=: | G=9063.48 | I=1113.94 | K=1619 | L=r | M=3159 | N=r | O=14955 | P=r | Q=7823.75
+r28: A=2018 | C=9197.16 | E=: | G=9140.87 | I=935.11 | K=1662.9 | M=3449.29 | O=15188.17 | Q=7734.26
+r29: A=2019 | C=9079.06 | E=: | G=9077.54 | I=800.82 | K=1726.5 | M=3613.48 | O=15218.34 | Q=7829.86
+r30: A=2020 | C=8046.18 | E=: | G=8030.492 | I=559.85 | K=1790.7 | M=2841.1 | O=13222.142 | Q=6940.79
+r31: A=2021 | C=9008.3 | E=: | G=9077.1 | I=1083 | K=2207.066667 | M=3262.05 | O=15629.21667 | Q=7366.9
+r32: A=Notes:
+r33: A=1. Arrangements for publication of the cementitious data have been revised following discu...
+r34: A=Products Association (MPA) Cement members. Data are now provided on an annual basis. For q...
+r35: A=September 2013, please refer to earlier editions of this publication.
+r36: A=2. Where the coverage is for Great Britain, the figures for imports & exports are defined ...
+r37: A=Cementitious material covers cement itself, fly ash to EN 450 Part 1 where used as part of...
+r38: A=(previously known as pulverised fuel ash (pfa) to BS 3892 Part 1) and ground granulated bl...
+r39: A=EN 15167 Part 1 (previously BS 6699)
+
+### Sheet "Table 9": 62 rows x 32 columns (Excel rows 1..62, columns A..AF)
+(whole sheet shown; Excel row numbers)
+r1: A=BRICKS | AF=BRICKS
+r2: (blank)
+r3: A=Table 9 : Bricks -  Production, Deliveries and Stocks
+r4: (blank)
+r5: (blank)
+r6: A=Great Britain | Q=Millions of Bricks | AF=Millions of Bricks
+r7: (blank)
+r8: C=Seasonally | F=Production | H=Deliveries | J=Stocks* | L=Production | N=Deliveries | P=Stocks* | S=Production | U=Deliveries | W=Stocks* | Y=Production | AA=Deliveries | AC=Stocks*
+r9: C=Adjusted | H=(from) | N=(from) | U=(from) | AA=(from)
+r10: C=Deliveries
+r11: AE=(a) Brick Type
+r12: (blank)
+r13: A=Brick Type | C=All Types | H=All Types | N=Commons | U=Facings | AA=Engineerings
+r14: (blank)
+r15: A=2017 | C=2036.784 | F=1877067000 | H=2036784000 | J=371117000 | L=177942000 | N=178010000 | P=34902000 | S=1566826000 | U=1679271000 | W=317911000 | Y=132299000 | AA=179503000 | AC=18304000 | AE=2017
+r16: A=2018 | C=2049.675 | F=2024669000 | H=2049675000 | J=346108000 | L=140131000 | N=127952000 | P=33204000 | S=1737751000 | U=1769848000 | W=302308000 | Y=146787000 | AA=151875000 | AC=10596000 | AE=2018
+r17: A=2019 | C=1998.198 | F=c | H=1998198000 | J=424370000 | L=109069000 | N=107665000 | P=38778000 | S=1808031000 | U=1743462000 | W=366877000 | Y=c | AA=147071000 | AC=18715000 | AE=2019
+r18: A=2020 | C=1543.048 | F=1426654000 | H=1543048000 | J=307967000 | L=86350000 | N=97483000 | P=27645000 | S=1226858000 | U=1324210000 | W=269516000 | Y=113446000 | AA=121355000 | AC=10806000 | AE=2020
+r19: A=2021 | C=1932.009122 | D=p | F=1909366000 | H=1935639000 | J=281727000 | L=106248000 | N=115706000 | P=18170000 | S=1656109000 | U=1675248000 | W=250216000 | Y=147009000 | AA=144685000 | AC=13341000 | AE=2021
+r20: (blank)
+r21: A=2020 | B=Q4 | C=488.3979064 | F=433755000 | H=463444000 | J=307967000 | L=23468000 | N=31019000 | P=27645000 | S=373029000 | U=392774000 | W=269516000 | Y=37258000 | AA=39651000 | AC=10806000 | AE=2020 | AF=Q4
+r22: A=2021 | B=Q1 | C=475.1221086 | F=454450000 | H=440330000 | J=321981000 | L=26069000 | N=26921000 | P=26776000 | S=394676000 | U=381170000 | W=282933000 | Y=33705000 | AA=32239000 | AC=12272000 | AE=2021 | AF=Q1
+r23: B=Q2 | C=483.0153187 | F=494828000 | H=526373000 | J=290436000 | L=28987000 | N=33146000 | P=22617000 | S=430214000 | U=453521000 | W=259626000 | Y=35627000 | AA=39706000 | AC=8193000 | AF=Q2
+r24: B=Q3 | C=492.3515363 | F=490369000 | H=512359000 | J=268566000 | L=26718000 | N=30595000 | P=18740000 | S=422024000 | U=443931000 | W=237648000 | Y=41627000 | AA=37833000 | AC=12178000 | AF=Q3
+r25: B=Q4 | C=481.520158 | D=p | F=469719000 | H=456577000 | J=281727000 | L=24474000 | N=25044000 | P=18170000 | S=409195000 | U=396626000 | W=250216000 | Y=36050000 | AA=34907000 | AC=13341000 | AF=Q4
+r26: A=2022 | B=Q1 | C=521.2255693 | D=p | F=483890000 | H=488294000 | J=277551000 | L=25914000 | N=29775000 | P=14309000 | S=422737000 | U=424998000 | W=247947000 | Y=35239000 | AA=33521000 | AC=15295000 | AE=2022 | AF=Q1
+r27: B=Q2 | C=483.5211726 | D=p | F=524809000 | H=520082000 | J=281811000 | L=29511000 | N=28820000 | P=15000000 | S=460778000 | U=456728000 | W=252081000 | Y=34520000 | AA=34534000 | AC=14730000 | AF=Q2
+r28: B=Q3 | C=494.8138875 | D=p | F=489097000 | H=519440000 | J=251383000 | L=29641000 | N=28192000 | P=16790000 | S=423877000 | U=452403000 | W=223598000 | Y=35579000 | AA=38845000 | AC=10995000
+r29: (blank)
+r30: F=0 | H=0 | J=0 | L=0 | N=0 | P=0 | S=0 | U=0 | W=0 | Y=0 | AA=0 | AC=0
+r31: A=2020 | B=September | C=151.7008437 | F=149280000 | H=165275000 | J=337663000 | L=9977000 | N=9754000 | P=35196000 | S=127521000 | U=143237000 | W=289268000 | Y=11782000 | AA=12284000 | AC=13199000 | AE=2020 | AF=September
+r32: B=October | C=153.0518905 | F=156575000 | H=167009000 | J=327229000 | L=c | N=9229000 | P=34922000 | S=136386000 | U=144703000 | W=280951000 | Y=c | AA=13077000 | AC=11356000 | AF=October
+r33: B=November | C=159.2327726 | F=163511000 | H=163941000 | J=326799000 | L=c | N=9269000 | P=34107000 | S=140616000 | U=140697000 | W=280870000 | Y=c | AA=13975000 | AC=11822000 | AF=November
+r34: B=December | C=176.1132433 | F=113669000 | H=132494000 | J=307967000 | L=6059000 | N=12521000 | P=27645000 | S=96027000 | U=107374000 | W=269516000 | Y=11583000 | AA=12599000 | AC=10806000 | AF=December
+r35: A=2021 | B=January | C=157.2413646 | F=124668000 | H=122469000 | J=310166000 | L=8166000 | N=7169000 | P=28642000 | S=105999000 | U=107275000 | W=268240000 | Y=10503000 | AA=8025000 | AC=13284000 | AE=2021 | AF=January
+r36: B=February | C=149.842085 | F=152019000 | H=135238000 | J=326851000 | L=9405000 | N=7499000 | P=30531000 | S=131158000 | U=118027000 | W=281292000 | Y=11456000 | AA=9712000 | AC=15028000 | AF=February
+r37: B=March | C=168.038659 | F=177763000 | H=182623000 | J=321981000 | L=8498000 | N=12253000 | P=26776000 | S=157519000 | U=155868000 | W=282933000 | Y=11746000 | AA=14502000 | AC=12272000 | AF=March
+r38: B=April | C=158.3364037 | F=158910000 | H=170986000 | J=309905000 | L=9306000 | N=11745000 | P=24337000 | S=138911000 | U=146243000 | W=275601000 | Y=10693000 | AA=12998000 | AC=9967000 | AF=April
+r39: B=May | C=160.9770684 | F=168727000 | H=168741000 | J=309891000 | L=10345000 | N=10475000 | P=24207000 | S=145355000 | U=144316000 | W=276640000 | Y=13027000 | AA=13950000 | AC=9044000 | AF=May
+r40: B=June | C=163.7018467 | F=167191000 | H=186646000 | J=290436000 | L=9336000 | N=10926000 | P=22617000 | S=145948000 | U=162962000 | W=259626000 | Y=11907000 | AA=12758000 | AC=8193000 | AF=June
+r41: B=July | C=168.4800912 | F=160040000 | H=177660000 | J=272936000 | L=9772000 | N=10733000 | P=21656000 | S=135533000 | U=152504000 | W=242584000 | Y=14735000 | AA=14423000 | AC=8696000 | AF=July
+r42: B=August | C=162.249811 | F=162849000 | H=161091000 | J=274694000 | L=8092000 | N=9689000 | P=20059000 | S=140098000 | U=141832000 | W=240850000 | Y=14659000 | AA=9570000 | AC=13785000 | AF=August
+r43: B=September | C=161.6216341 | F=167480000 | H=173608000 | J=268566000 | L=8854000 | N=10173000 | P=18740000 | S=146393000 | U=149595000 | W=237648000 | Y=12233000 | AA=13840000 | AC=12178000 | AF=September
+r44: B=October | C=164.6001577 | D=p | F=174537000 | H=170384000 | J=272718000 | L=9285000 | N=9691000 | P=18334000 | S=150970000 | U=146936000 | W=241681000 | Y=14282000 | AA=13757000 | AC=12703000 | AF=October
+r45: B=November | C=159.8202557 | D=p | F=170022000 | H=168574000 | J=274166000 | L=8409000 | N=9309000 | P=17434000 | S=149640000 | U=146717000 | W=244604000 | Y=11973000 | AA=12548000 | AC=12128000 | AF=November
+r46: B=December | C=157.0997446 | D=p | F=125160000 | H=117619000 | J=281727000 | L=6780000 | N=6044000 | P=18170000 | S=108585000 | U=102973000 | W=250216000 | Y=9795000 | AA=8602000 | AC=13341000 | AF=December
+r47: A=2022 | B=January | C=181.1946313 | D=p | F=148675000 | H=141359000 | J=289271000 | L=9024000 | N=8682000 | P=18512000 | S=124952000 | U=122044000 | W=253116000 | Y=14699000 | AA=10633000 | AC=17643000 | AE=2022 | AF=January
+r48: B=February | C=172.2123649 | D=p | F=163227000 | H=155509000 | J=296989000 | L=8685000 | N=9592000 | P=17605000 | S=144977000 | U=135913000 | W=262180000 | Y=9565000 | AA=10004000 | AC=17204000 | AF=February
+r49: B=March | C=167.8185731 | D=p | F=171988000 | H=191426000 | J=277551000 | L=8205000 | N=11501000 | P=14309000 | S=152808000 | U=167041000 | W=247947000 | Y=10975000 | AA=12884000 | AC=15295000 | AF=March
+r50: B=April | C=166.4559335 | D=p | F=176301000 | H=165960000 | J=287425000 | L=10168000 | N=9162000 | P=15315000 | S=152944000 | U=145260000 | W=255715000 | Y=13189000 | AA=11538000 | AC=16395000 | AF=April
+r51: B=May | C=166.2802067 | D=p | F=181140000 | H=181621000 | J=286944000 | L=11885000 | N=9788000 | P=17412000 | S=158254000 | U=159325000 | W=254644000 | Y=11001000 | AA=12508000 | AC=14888000 | AF=May
+r52: B=June | C=150.7850324 | D=p | F=167368000 | H=172501000 | J=281811000 | L=7458000 | N=9870000 | P=15000000 | S=149580000 | U=152143000 | W=252081000 | Y=10330000 | AA=10488000 | AC=14730000 | AF=June
+r53: B=July | C=165.660305 | D=p | F=153374000 | H=170168000 | J=265017000 | L=9611000 | N=9817000 | P=14794000 | S=131220000 | U=147982000 | W=235319000 | Y=12543000 | AA=12369000 | AC=14904000 | AF=July
+r54: B=August | C=163.363437 | D=p | F=165989000 | H=169435000 | J=261222000 | L=10723000 | N=8668000 | P=16983000 | S=144263000 | U=147762000 | W=231855000 | Y=11003000 | AA=13005000 | AC=12384000 | AF=August
+r55: B=September | C=165.7901454 | D=p | F=169734000 | H=179837000 | J=251383000 | L=9307000 | N=9707000 | P=16790000 | S=148394000 | U=156659000 | W=223598000 | Y=12033000 | AA=13471000 | AC=10995000 | AF=September
+r56: (blank)
+r57: A=* Refers to stocks at end of period | S=* Refers to stocks at end of period
+r58: A=Notes:
+r59: A=1. From March 2015, seasonally adjusted figures for deliveries of bricks have been include...
+r60: A=to January 1983 have been seasonally adjusted. This long run data series is available on r...
+r61: A=2. An annual review of seasonal adjustment was carried out in July 2022. Data in the serie...
+r62: A=sizable revisions due to the effects of Covid-19, which may also affect future revisions.
+
+### Sheet "Table 10": 178 rows x 33 columns (Excel rows 1..178, columns A..AG)
+(whole sheet shown; Excel row numbers)
+r1: A=BRICKS | AG=BRICKS
+r2: (blank)
+r3: A=Table 10 : Brick Production, Deliveries and Stocks by English region, Wales and Scotland | P=Thousands | AG=Thousands
+r4: AG=Thousands
+r5: E=North | G=Yorks & | I=North | K=West | M=East | O=East of | R=South | T=South | V=England | X=Wales | Z=Scotland | AB=Great
+r6: E=East | G=Humber | I=West | K=Midlands | M=Midlands | O=England | R=East | T=West | AB=Britain
+r7: (blank)
+r8: A=(a) Commons | K=# | O=# | R=# | T=# | AD=(a) Commons
+r9: B=Production | AE=Production
+r10: C=2021 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=106248 | AF=2021
+r11: D=Q4 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=24474 | AG=Q4
+r12: C=2022 | D=Q1 | E=c | G=0 | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=25914 | AF=2022 | AG=Q1
+r13: D=Q2 | E=c | G=0 | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=29511 | AG=Q2
+r14: D=Q3 | E=c | G=0 | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=29641 | AG=Q3
+r15: C=2022 | D=September | E=c | G=0 | I=261 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=9307 | AF=2022 | AG=September
+r16: (blank)
+r17: B=Deliveries (from) | AE=Deliveries (from)
+r18: C=2021 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=115706 | AF=2021
+r19: D=Q4 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=25044 | AG=Q4
+r20: C=2022 | D=Q1 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=29775 | AF=2022 | AG=Q1
+r21: D=Q2 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=28820 | AG=Q2
+r22: D=Q3 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=28192 | AG=Q3
+r23: C=2022 | D=September | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=9707 | AF=2022 | AG=September
+r24: (blank)
+r25: B=Stocks * | AE=Stocks *
+r26: C=2021 | E=c | G=c | I=493 | K=c | M=7278 | O=c | R=c | T=1385 | V=c | X=c | Z=0 | AB=18170 | AF=2021
+r27: D=Q4 | E=c | G=c | I=493 | K=c | M=7278 | O=c | R=c | T=1385 | V=c | X=c | Z=0 | AB=18170 | AG=Q4
+r28: C=2022 | D=Q1 | E=c | G=c | I=c | K=c | M=6229 | O=c | R=c | T=1108 | V=c | X=c | Z=0 | AB=14309 | AF=2022 | AG=Q1
+r29: D=Q2 | E=c | G=c | I=c | K=c | M=5976 | O=c | R=c | T=1325 | V=c | X=c | Z=0 | AB=15000 | AG=Q2
+r30: D=Q3 | E=c | G=c | I=c | K=c | M=5049 | O=c | R=926 | T=1720 | V=c | X=c | Z=0 | AB=16790 | AG=Q3
+r31: C=2022 | D=September | E=c | G=c | I=c | K=c | M=5049 | O=c | R=926 | T=1720 | V=c | X=c | Z=0 | AB=16790 | AF=2022 | AG=September
+r32: (blank)
+r33: A=(b) Facings | AD=(b) Facings
+r34: B=Production | AE=Production
+r35: C=2021 | E=c | G=c | I=177211 | K=389495 | M=c | O=c | R=257135 | T=c | V=c | X=c | Z=0 | AB=1656109 | AF=2021
+r36: D=Q4 | E=c | G=c | I=45387 | K=96731 | M=125501 | O=c | R=63590 | T=c | V=c | X=c | Z=0 | AB=409195 | AG=Q4
+r37: C=2022 | D=Q1 | E=c | G=c | I=44427 | K=104146 | M=122656 | O=c | R=68578 | T=c | V=c | X=c | Z=0 | AB=422737 | AF=2022 | AG=Q1
+r38: D=Q2 | E=c | G=c | I=48936 | K=110095 | M=138898 | O=c | R=73750 | T=c | V=c | X=c | Z=0 | AB=460778 | AG=Q2
+r39: D=Q3 | E=c | G=c | I=40083 | K=92689 | M=137833 | O=c | R=64267 | T=c | V=c | X=c | Z=0 | AB=423877 | AG=Q3
+r40: C=2022 | D=September | E=c | G=c | I=14558 | K=33101 | M=44276 | O=c | R=24467 | T=c | V=c | X=c | Z=0 | AB=148394 | AF=2022 | AG=September
+r41: (blank)
+r42: B=Deliveries (from) | AE=Deliveries (from)
+r43: C=2021 | E=c | G=c | I=170703 | K=381223 | M=536881 | O=c | R=263179 | T=c | V=c | X=c | Z=0 | AB=1675248 | AF=2021
+r44: D=Q4 | E=c | G=c | I=40176 | K=92594 | M=129414 | O=c | R=61014 | T=c | V=c | X=c | Z=0 | AB=396626 | AG=Q4
+r45: C=2022 | D=Q1 | E=c | G=c | I=44817 | K=95126 | M=134070 | O=c | R=70900 | T=c | V=c | X=c | Z=0 | AB=424998 | AF=2022 | AG=Q1
+r46: D=Q2 | E=c | G=c | I=48633 | K=101569 | M=138674 | O=c | R=72953 | T=c | V=c | X=c | Z=0 | AB=456728 | AG=Q2
+r47: D=Q3 | E=c | G=c | I=45637 | K=99782 | M=147716 | O=c | R=67522 | T=c | V=c | X=c | Z=0 | AB=452403 | AG=Q3
+r48: C=2022 | D=September | E=c | G=c | I=15912 | K=33124 | M=52444 | O=c | R=23101 | T=c | V=c | X=c | Z=0 | AB=156659 | AF=2022 | AG=September
+r49: (blank)
+r50: B=Stocks * | AE=Stocks *
+r51: C=2021 | E=c | G=2255 | I=24380 | K=58089 | M=c | O=c | R=37959 | T=c | V=c | X=c | Z=0 | AB=250216 | AF=2021
+r52: D=Q4 | E=c | G=2255 | I=24380 | K=58089 | M=c | O=c | R=37959 | T=c | V=c | X=c | Z=0 | AB=250216 | AG=Q4
+r53: C=2022 | D=Q1 | E=c | G=c | I=23990 | K=67101 | M=c | O=c | R=35637 | T=c | V=c | X=c | Z=0 | AB=247947 | AF=2022 | AG=Q1
+r54: D=Q2 | E=c | G=c | I=24293 | K=75711 | M=67036 | O=c | R=c | T=6741 | V=c | X=c | Z=0 | AB=252081 | AG=Q2
+r55: D=Q3 | E=c | G=c | I=18739 | K=68618 | M=57153 | O=c | R=33179 | T=c | V=c | X=c | Z=0 | AB=223598 | AG=Q3
+r56: C=2022 | D=September | E=c | G=c | I=18739 | K=68618 | M=57153 | O=c | R=33179 | T=c | V=c | X=c | Z=0 | AB=223598 | AF=2022 | AG=September
+r57: (blank)
+r58: A=(c) Engineering # | AD=(c) Engineering #
+r59: B=Production | AE=Production
+r60: C=2021 | E=c | G=c | I=33645 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=147009 | AF=2021
+r61: D=Q4 | E=c | G=0 | I=9628 | K=c | M=0 | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=36050 | AG=Q4
+r62: C=2022 | D=Q1 | E=c | G=c | I=7861 | K=c | M=c | O=c | R=c | T=c | V=c | X=0 | Z=c | AB=35239 | AF=2022 | AG=Q1
+r63: D=Q2 | E=c | G=0 | I=7978 | K=c | M=c | O=c | R=c | T=c | V=c | X=0 | Z=0 | AB=34520 | AG=Q2
+r64: D=Q3 | E=c | G=c | I=6949 | K=c | M=c | O=c | R=c | T=c | V=c | X=0 | Z=0 | AB=5186 | AG=Q3
+r65: C=2022 | D=September | E=0 | G=c | I=2331 | K=c | M=c | O=c | R=c | T=c | V=c | X=0 | Z=c | AB=12033 | AF=2022 | AG=September
+r66: (blank)
+r67: B=Deliveries (from) | AE=Deliveries (from)
+r68: C=2021 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=144685 | AF=2021
+r69: D=Q4 | E=c | G=c | I=8776 | K=c | M=0 | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=34907 | AG=Q4
+r70: C=2022 | D=Q1 | E=c | G=c | I=6897 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=33521 | AF=2022 | AG=Q1
+r71: D=Q2 | E=c | G=0 | I=9053 | K=c | M=c | O=c | R=c | T=c | V=c | X=0 | Z=0 | AB=34534 | AG=Q2
+r72: D=Q3 | E=c | G=0 | I=8841 | K=22225 | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=38845 | AG=Q3
+r73: C=2022 | D=September | E=c | G=0 | I=2890 | K=7948 | M=c | O=c | R=c | T=c | V=c | X=0 | Z=c | AB=13471 | AF=2022 | AG=September
+r74: (blank)
+r75: B=Stocks * | AE=Stocks *
+r76: C=2021 | E=c | G=c | I=4320 | K=6587 | M=c | O=c | R=c | T=c | V=c | X=c | Z=c | AB=13341 | AF=2021
+r77: D=Q4 | E=c | G=c | I=4320 | K=6587 | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=13341 | AG=Q4
+r78: C=2022 | D=Q1 | E=c | G=c | I=5284 | K=7778 | M=c | O=c | R=c | T=c | V=c | X=c | Z=c | AB=15295 | AF=2022 | AG=Q1
+r79: D=Q2 | E=c | G=c | I=4209 | K=7560 | M=c | O=c | R=c | T=c | V=c | X=c | Z=c | AB=14730 | AG=Q2
+r80: D=Q3 | E=c | G=c | I=2317 | K=5636 | M=c | O=c | R=c | T=c | V=c | X=c | Z=c | AB=10995 | AG=Q3
+r81: C=2022 | D=September | E=c | G=c | I=2317 | K=5636 | M=c | O=c | R=c | T=c | V=c | X=c | Z=c | AB=10995 | AF=2022 | AG=September
+r82: (blank)
+r83: (blank)
+r84: (blank)
+r85: A=Note: Regions now use Government Office boundaries.
+r86: A=* Refers to stocks at end of period.
+r87: A=#  Engineering bricks : South West are included with West Midlands and East of England are...
+r88: (blank)
+r89: (blank)
+r90: (blank)
+r91: (blank)
+r92: (blank)
+r93: (blank)
+r94: A=BRICKS | AG=BRICKS
+r95: (blank)
+r96: A=Table 10 (cont'd) : Brick Production, Deliveries and Stocks by English region, Wales and S...
+r97: P=Thousands | AG=Thousands
+r98: (blank)
+r99: E=North | G=Yorks & | I=North | K=West | M=East | O=East of | R=South | T=South | V=England | X=Wales | Z=Scotland | AB=Great
+r100: E=East | G=Humber | I=West | K=Midlands | M=Midlands | O=England | R=East | T=West | AB=Britain
+r101: (blank)
+r102: A=(d) All Bricks | AD=(d) All Bricks
+r103: (blank)
+r104: B=Production | AE=Production
+r105: (blank)
+r106: C=2020 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=c | AB=1426647 | AF=2020
+r107: C=2021 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=1909366 | AF=2021
+r108: C=2021 | D=Q3 | E=c | G=c | I=52115 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=490369 | AF=2021 | AG=Q3
+r109: D=Q4 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=469719 | AG=Q4
+r110: C=2022 | D=Q1 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=483890 | AF=2022 | AG=Q1
+r111: D=Q2 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=524809 | AG=Q2
+r112: D=Q3 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=489097 | AG=Q3
+r113: (blank)
+r114: C=2021 | D=September | E=c | G=c | I=19063 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=167480 | AF=2021 | AG=September
+r115: D=October | E=c | G=c | I=19992 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=174537 | AG=October
+r116: D=November | E=c | G=c | I=19335 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=170022 | AG=November
+r117: D=December | E=c | G=c | I=c | K=c | M=35603 | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=125160 | AG=December
+r118: C=2022 | D=January | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=148675 | AF=2022 | AG=January
+r119: D=February | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=163227 | AG=February
+r120: D=March | E=c | G=c | I=17843 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=171988 | AG=March
+r121: D=April | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=176301 | AG=April
+r122: D=May | E=c | G=c | I=19986 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=181140 | AG=May
+r123: D=June | E=c | G=c | I=19939 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=167368 | AG=June
+r124: D=July | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=153374 | AG=July
+r125: D=August | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=165989 | AG=August
+r126: D=September | E=c | G=c | I=17150 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=169734 | AG=September
+r127: (blank)
+r128: B=Deliveries (from) | AE=Deliveries (from)
+r129: (blank)
+r130: C=2020 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=c | AB=1543048 | AF=2020
+r131: C=2021 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=1935639 | AF=2021
+r132: C=2021 | D=Q3 | E=c | G=c | I=55155 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=512359 | AF=2021 | AG=Q3
+r133: D=Q4 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=456577 | AG=Q4
+r134: C=2022 | D=Q1 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=488294 | AF=2022 | AG=Q1
+r135: D=Q2 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=520082 | AG=Q2
+r136: D=Q3 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=519440 | AG=Q3
+r137: (blank)
+r138: C=2021 | D=September | E=c | G=c | I=18385 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=173608 | AF=2021 | AG=September
+r139: D=October | E=c | G=c | I=19133 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=170384 | AG=October
+r140: D=November | E=c | G=c | I=19146 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=168574 | AG=November
+r141: D=December | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=117619 | AG=December
+r142: C=2022 | D=January | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=141359 | AF=2022 | AG=January
+r143: D=February | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=155509 | AG=February
+r144: D=March | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=191426 | AG=March
+r145: D=April | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=165960 | AG=April
+r146: D=May | E=c | G=c | I=19665 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=181621 | AG=May
+r147: D=June | E=c | G=c | I=20903 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=172501 | AG=June
+r148: D=July | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=170168 | AG=July
+r149: D=August | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=169435 | AG=August
+r150: D=September | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=179837 | AG=September
+r151: (blank)
+r152: B=Stocks * | AE=Stocks *
+r153: (blank)
+r154: C=2020 | E=c | G=c | I=22291 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=307967 | AF=2020
+r155: C=2021 | E=c | G=c | I=29193 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=281727 | AF=2021
+r156: C=2021 | D=Q3 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=268566 | AF=2021 | AG=Q3
+r157: D=Q4 | E=c | G=c | I=29193 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=281727 | AG=Q4
+r158: C=2022 | D=Q1 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=277551 | AF=2022 | AG=Q1
+r159: D=Q2 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=281811 | AG=Q2
+r160: D=Q3 | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=251383 | AG=Q3
+r161: (blank)
+r162: C=2021 | D=September | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=268566 | AF=2021 | AG=September
+r163: D=October | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=272718 | AG=October
+r164: D=November | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=274166 | AG=November
+r165: D=December | E=c | G=c | I=29193 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=281727 | AG=December
+r166: C=2022 | D=January | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=289271 | AF=2022 | AG=January
+r167: D=February | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=296989 | AG=February
+r168: D=March | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=277551 | AG=March
+r169: D=April | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=287425 | AG=April
+r170: D=May | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=286944 | AG=May
+r171: D=June | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=281811 | AG=June
+r172: D=July | E=c | G=c | I=25100 | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=265017 | AG=July
+r173: D=August | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=261222 | AG=August
+r174: D=September | E=c | G=c | I=c | K=c | M=c | O=c | R=c | T=c | V=c | X=c | Z=0 | AB=251383 | AG=September
+r175: (blank)
+r176: (blank)
+r177: A=Note: Regions now use Government Office boundaries.
+r178: A=* Refers to stocks at end of period.
+
+### Sheet "Table 11": 81 rows x 32 columns (Excel rows 1..81, columns A..AF)
+(whole sheet shown; Excel row numbers)
+r1: A=CONCRETE PRODUCTS | AC=CONCRETE PRODUCTS
+r2: (blank)
+r3: A=Table 11 : Concrete Blocks - Production, Deliveries and Stocks
+r4: (blank)
+r5: A=Great Britain | Q=Thousand square metres | AF=Thousand square metres
+r6: (blank)
+r7: C=All Types | H=All Types | N=Dense | U=Lightweight | AA=Aerated
+r8: (blank)
+r9: C=Seasonally
+r10: C=Adjusted | F=Production | H=Deliveries | J=Stocks* | L=Production | N=Deliveries | P=Stocks* | S=Production | U=Deliveries | W=Stocks* | Y=Production | AA=Deliveries | AC=Stocks*
+r11: C=Deliveries | H=(from) | N=(from) | U=(from) | AA=(from)
+r12: (blank)
+r13: A=2011 | C=52900.52788 | F=54583.162 | H=52900.528 | J=10809.912 | L=22940.314 | N=22101.027 | P=4486.068 | S=15152.618 | U=14821.221 | W=1727.634 | Y=16490.23 | AA=15978.28 | AC=4596.21 | AE=2011
+r14: A=2012 | C=52020.688 | F=51693.362 | H=52020.688 | J=10699.749 | L=21551.113 | N=22322.94 | P=3808.141 | S=14382.909 | U=14102.868 | W=2023.558 | Y=15759.34 | AA=15594.88 | AC=4868.05 | AE=2012
+r15: A=2013 | C=57994.788 | F=56031.001 | H=57994.788 | J=4171.178 | L=23598.791 | N=24340.297 | P=1894.154 | S=17055.28 | U=17507.731 | W=1207.794 | Y=15376.93 | AA=16146.76 | AC=1069.23 | AE=2013
+r16: A=2014 | C=56953.365 | F=57943.481 | H=56953.365 | J=5413.164 | L=25088.394 | N=24943.215 | P=2147.449 | S=17499.247 | U=17447.23 | W=1402.145 | Y=15355.84 | AA=14562.92 | AC=1863.57 | AE=2014
+r17: A=2015 | C=64919.981 | F=64717.729 | H=64919.981 | J=6281.52 | L=25828.499 | N=25474.061 | P=2392.563 | S=19035.92 | U=18726.65 | W=1711.967 | Y=19853.31 | AA=20719.27 | AC=2176.99 | AE=2015
+r18: A=2016 | C=70893.457 | F=70536.672 | H=70893.457 | J=5838.372 | L=26987.156 | N=26994.919 | P=2314.922 | S=20453.186 | U=20820.128 | W=1328.54 | Y=23096.33 | AA=23078.41 | AC=2194.91 | AE=2016
+r19: A=2017 | C=71929.052 | F=73545.079 | H=71929.052 | J=6807.704 | L=26625.899 | N=26324.373 | P=2539.669 | S=22105.36 | U=20990.509 | W=1905.135 | Y=24813.82 | AA=24614.17 | AC=2362.9 | AE=2017
+r20: A=2018 | C=71307.689 | F=70631.619 | H=71307.689 | J=6251.76 | L=26241.17 | N=25946.255 | P=2716.379 | S=21479.099 | U=21433.944 | W=2066.931 | Y=22911.35 | AA=23927.49 | AC=1468.45 | AE=2018
+r21: A=2019 | C=70080.951 | F=73554.447 | H=70080.951 | J=9144.337 | L=24576.545 | N=24076.351 | P=2944.675 | S=21070.552 | U=20625.42 | W=2251.922 | Y=27907.35 | AA=25379.18 | AC=3947.74 | AE=2019
+r22: A=2020 | C=62052.488 | F=60256.129 | H=62052.488 | J=5961.865 | L=21379.092 | N=21256.039 | P=2472.724 | S=17169.347 | U=16858.699 | W=1650.131 | Y=21707.69 | AA=23937.75 | AC=1839.01 | AE=2020
+r23: A=2021 | C=75211.37194 | F=74187.764 | H=74998.995 | J=5295.004 | L=25929.092 | N=26030.907 | P=2400.783 | S=19948.112 | U=20199.328 | W=1507.661 | Y=28310.56 | AA=28768.76 | AC=1386.56 | AE=2021
+r24: (blank)
+r25: A=2017 | B=Q3 | C=17961.78015 | F=18532.651 | H=19372.459 | J=6466.775 | L=6880.178 | N=6901.676 | P=2449.558 | S=5748.593 | U=5583.123 | W=1790.517 | Y=5903.88 | AA=6887.66 | AC=2226.7 | AE=2017 | AF=Q3
+r26: B=Q4 | C=17889.77385 | F=17601.064 | H=16589.041 | J=6807.704 | L=6198.656 | N=5912.681 | P=2539.669 | S=5554.048 | U=4973.45 | W=1905.135 | Y=5848.36 | AA=5702.91 | AC=2362.9 | AF=Q4
+r27: A=2018 | B=Q1 | C=16941.91406 | F=15539.444 | H=15070.489 | J=7235.065 | L=5874.265 | N=5640.649 | P=2711.541 | S=4921.089 | U=4488.18 | W=2358.194 | Y=4744.09 | AA=4941.66 | AC=2165.33 | AE=2018 | AF=Q1
+r28: B=Q2 | C=17994.89328 | F=18663.654 | H=19510.498 | J=6459.066 | L=6854.515 | N=7141.557 | P=2360.143 | S=5473.169 | U=5813.331 | W=2031.543 | Y=6335.97 | AA=6555.61 | AC=2067.38 | AF=Q2
+r29: B=Q3 | C=18323.67504 | F=19244.094 | H=19758.701 | J=6020.461 | L=7080.805 | N=7081.512 | P=2352.262 | S=5897.389 | U=5977.849 | W=2034.259 | Y=6265.9 | AA=6699.34 | AC=1633.94 | AF=Q3
+r30: B=Q4 | C=18047.20662 | F=17184.427 | H=16968.001 | J=6251.76 | L=6431.585 | N=6082.537 | P=2716.379 | S=5187.452 | U=5154.584 | W=2066.931 | Y=5565.39 | AA=5730.88 | AC=1468.45 | AF=Q4
+r31: A=2019 | B=Q1 | C=18312.41639 | F=18630.524 | H=16652.5 | J=7940.513 | L=6110.065 | N=5793.36 | P=2904.416 | S=5421.979 | U=5034.67 | W=2293.637 | Y=7098.48 | AA=5824.47 | AC=2742.46 | AE=2019 | AF=Q1
+r32: B=Q2 | C=17851.17428 | F=18631.1 | H=18895.75 | J=7662.822 | L=6477.345 | N=6615.22 | P=2753.5 | S=5638.315 | U=5585.28 | W=2346.672 | Y=6515.44 | AA=6695.25 | AC=2562.65 | AF=Q2
+r33: B=Q3 | C=17166.94785 | F=18604.245 | H=18886.879 | J=7198.638 | L=6526.947 | N=6558.965 | P=2672.901 | S=5568.868 | U=5587.244 | W=2244.207 | Y=6508.43 | AA=6740.67 | AC=2281.53 | AF=Q3
+r34: B=Q4 | C=16750.41249 | F=17688.578 | H=15645.822 | J=9144.337 | L=5462.188 | N=5108.806 | P=2944.675 | S=4441.39 | U=4418.226 | W=2251.922 | Y=7785 | AA=6118.79 | AC=3947.74 | AF=Q4
+r35: A=2020 | B=Q1 | C=17793.16955 | F=16766.859 | H=16520.33 | J=9366.976 | L=5101.093 | N=5191.996 | P=2852.903 | S=4451.706 | U=4502.354 | W=2178.253 | Y=7214.06 | AA=6825.98 | AC=4335.82 | AE=2020 | AF=Q1
+r36: B=Q2 | C=9531.333235 | F=8746.557 | H=10276.002 | J=7982.72 | L=4192.341 | N=4375.38 | P=2562.227 | S=3037.236 | U=2832.062 | W=2372.983 | Y=1516.98 | AA=3068.56 | AC=3047.51 | AF=Q2
+r37: B=Q3 | C=17171.58145 | F=17700.71 | H=18988.788 | J=5228.731 | L=6533.495 | N=6460.316 | P=2147.679 | S=5014.825 | U=5130.472 | W=1421.092 | Y=6152.39 | AA=7398 | AC=1659.96 | AF=Q3
+r38: B=Q4 | C=17556.40376 | F=17042.003 | H=16267.368 | J=5961.865 | L=5552.163 | N=5228.347 | P=2472.724 | S=4665.58 | U=4393.811 | W=1650.131 | Y=6824.26 | AA=6645.21 | AC=1839.01 | AF=Q4
+r39: A=2021 | B=Q1 | C=17966.72815 | F=17280.185 | H=16342.655 | J=6911.965 | L=5631.019 | N=5546.386 | P=2564.944 | S=4315.636 | U=4218.709 | W=1752.041 | Y=7333.53 | AA=6577.56 | AC=2594.98 | AE=2021 | AF=Q1
+r40: B=Q2 | C=19188.86388 | F=19181.53 | H=20613.07 | J=5569.284 | L=6726.842 | N=7210.182 | P=2116.582 | S=5193.628 | U=5515.708 | W=1521.412 | Y=7261.06 | AA=7887.18 | AC=1931.29 | AF=Q2
+r41: B=Q3 | C=18826.92384 | F=19806.964 | H=20385.391 | J=5036.777 | L=7390.374 | N=7275.61 | P=2162.427 | S=5515.1 | U=5496.741 | W=1518.88 | Y=6901.49 | AA=7613.04 | AC=1355.47 | AF=Q3
+r42: B=Q4 | C=19228.85607 | D=p | F=17919.085 | H=17657.879 | J=5295.004 | L=6180.857 | N=5998.729 | P=2400.783 | S=4923.748 | U=4968.17 | W=1507.661 | Y=6814.48 | AA=6690.98 | AC=1386.56 | AF=Q4
+r43: A=2022 | B=Q1 | C=19018.7048 | D=p | F=18806.344 | H=17601.64 | J=6500.662 | L=6272.486 | N=6004.22 | P=2670.003 | S=5189.108 | U=4737.61 | W=1959.159 | Y=7344.75 | AA=6859.81 | AC=1871.5 | AE=2022 | AF=Q1
+r44: B=Q2 | C=18308.76901 | D=p | F=18747.893 | H=19606.336 | J=5630.824 | L=6619.11 | N=6965.347 | P=2312.884 | S=4960.443 | U=5061.369 | W=1857.72 | Y=7168.34 | AA=7579.62 | AC=1460.22 | AF=Q2
+r45: B=Q3 | C=17605.76703 | D=p | F=18752.197 | H=19158.73 | J=5207.98 | L=6957.518 | N=6742.34 | P=2527.697 | S=4956.529 | U=5124.52 | W=1673.783 | Y=6838.15 | AA=7291.87 | AC=1006.5 | AF=Q3
+r46: (blank)
+r47: A=2020 | B=September | C=5851.66815 | F=6453.485 | H=6567.152 | J=5228.731 | L=2141.843 | N=2162.767 | P=2147.679 | S=1778.172 | U=1746.295 | W=1421.092 | Y=2533.47 | AA=2658.09 | AC=1659.96 | AE=2020 | AF=September
+r48: B=October | C=5859.121747 | F=6438.248 | H=6328.508 | J=5338.471 | L=2141.589 | N=2054.225 | P=2235.043 | S=1753.269 | U=1673.213 | W=1501.148 | Y=2543.39 | AA=2601.07 | AC=1602.28 | AF=October
+r49: B=November | C=5839.383176 | F=6260.19 | H=5929.781 | J=5662.108 | L=1930.335 | N=1926.122 | P=2238.851 | S=1731.055 | U=1635.179 | W=1590.657 | Y=2598.8 | AA=2368.48 | AC=1832.6 | AF=November
+r50: B=December | C=5857.898834 | F=4343.565 | H=4009.079 | J=5961.865 | L=1480.239 | N=1248 | P=2472.724 | S=1181.256 | U=1085.419 | W=1650.131 | Y=1682.07 | AA=1675.66 | AC=1839.01 | AF=December
+r51: A=2021 | B=January | C=5822.572904 | F=5267.645 | H=4683.871 | J=6542.223 | L=1626.901 | N=1458.004 | P=2639.203 | S=1173.034 | U=1267.397 | W=1554.77 | Y=2467.71 | AA=1958.47 | AC=2348.25 | AE=2021 | AF=January
+r52: B=February | C=5215.814773 | F=5269.681 | H=4628.874 | J=7183.03 | L=1711.524 | N=1600.009 | P=2750.718 | S=1395.997 | U=1164.715 | W=1786.052 | Y=2162.16 | AA=1864.15 | AC=2646.26 | AF=February
+r53: B=March | C=6928.340471 | F=6742.859 | H=7029.91 | J=6911.965 | L=2292.594 | N=2488.373 | P=2564.944 | S=1746.605 | U=1786.597 | W=1752.041 | Y=2703.66 | AA=2754.94 | AC=2594.98 | AF=March
+r54: B=April | C=6268.690696 | F=6021.62 | H=6887.927 | J=6146.953 | L=2154.773 | N=2418.72 | P=2324.82 | S=1549.377 | U=1835.457 | W=1543.433 | Y=2317.47 | AA=2633.75 | AC=2278.7 | AF=April
+r55: B=May | C=6206.341937 | F=6373.341 | H=6474.832 | J=6060.882 | L=2161.038 | N=2233.255 | P=2268.257 | S=1750.513 | U=1796.097 | W=1497.615 | Y=2461.79 | AA=2445.48 | AC=2295.01 | AF=May
+r56: B=June | C=6713.831247 | F=6786.569 | H=7250.311 | J=5569.284 | L=2411.031 | N=2558.207 | P=2116.582 | S=1893.738 | U=1884.154 | W=1521.412 | Y=2481.8 | AA=2807.95 | AC=1931.29 | AF=June
+r57: B=July | C=6273.875498 | F=6617.501 | H=7014.877 | J=5217.828 | L=2564.15 | N=2573.111 | P=2038.702 | S=1867.521 | U=1896.556 | W=1471.486 | Y=2185.83 | AA=2545.21 | AC=1707.64 | AF=July
+r58: B=August | C=6142.930331 | F=6341.319 | H=6301.083 | J=5258.064 | L=2371.458 | N=2203.385 | P=2206.775 | S=1799.791 | U=1727.848 | W=1543.429 | Y=2170.07 | AA=2369.85 | AC=1507.86 | AF=August
+r59: B=September | C=6410.118009 | F=6848.144 | H=7069.431 | J=5036.777 | L=2454.766 | N=2499.114 | P=2162.427 | S=1847.788 | U=1872.337 | W=1518.88 | Y=2545.59 | AA=2697.98 | AC=1355.47 | AF=September
+r60: B=October | C=6182.77982 | D=p | F=6419.751 | H=6364.797 | J=5091.731 | L=2162.27 | N=2175.118 | P=2149.579 | S=1707.841 | U=1747.549 | W=1479.172 | Y=2549.64 | AA=2442.13 | AC=1462.98 | AF=October
+r61: B=November | C=6497.69011 | D=p | F=6865.735 | H=6768.65 | J=5182.966 | L=2360.771 | N=2287.465 | P=2275.696 | S=1941.504 | U=1889.075 | W=1565.35 | Y=2563.46 | AA=2592.11 | AC=1341.92 | AF=November
+r62: B=December | C=6548.386141 | D=p | F=4633.599 | H=4524.432 | J=5295.004 | L=1657.816 | N=1536.146 | P=2400.783 | S=1274.403 | U=1331.546 | W=1507.661 | Y=1701.38 | AA=1656.74 | AC=1386.56 | AF=December
+r63: A=2022 | B=January | C=6445.417505 | D=p | F=5660.746 | H=5189.312 | J=5766.438 | L=1850.802 | N=1759.036 | P=2492.549 | S=1540.894 | U=1409.206 | W=1639.349 | Y=2269.05 | AA=2021.07 | AC=1634.54 | AE=2022 | AF=January
+r64: B=February | C=6321.520551 | D=p | F=6145.038 | H=5608.758 | J=6303.672 | L=2127.3 | N=1884.277 | P=2736.526 | S=1726.998 | U=1532.171 | W=1834.176 | Y=2290.74 | AA=2192.31 | AC=1732.97 | AF=February
+r65: B=March | C=6251.766748 | D=p | F=7000.56 | H=6803.57 | J=6500.662 | L=2294.384 | N=2360.907 | P=2670.003 | S=1921.216 | U=1796.233 | W=1959.159 | Y=2784.96 | AA=2646.43 | AC=1871.5 | AF=March
+r66: B=April | C=6071.436957 | D=p | F=5717.019 | H=6120.186 | J=6086.1 | L=2091.847 | N=2127.857 | P=2623.111 | S=1625.452 | U=1629.359 | W=1954.739 | Y=1999.72 | AA=2362.97 | AC=1508.25 | AF=April
+r67: B=May | C=6212.836107 | D=p | F=6462.862 | H=6782.125 | J=5766.837 | L=2246.66 | N=2442.753 | P=2427.018 | S=1749.072 | U=1778.652 | W=1925.159 | Y=2467.13 | AA=2560.72 | AC=1414.66 | AF=May
+r68: B=June | C=6024.495944 | D=p | F=6568.012 | H=6704.025 | J=5630.824 | L=2280.603 | N=2394.737 | P=2312.884 | S=1585.919 | U=1653.358 | W=1857.72 | Y=2701.49 | AA=2655.93 | AC=1460.22 | AF=June
+r69: B=July | C=5923.607624 | D=p | F=6027.058 | H=6406.614 | J=5250.555 | L=2340.065 | N=2282.288 | P=2370.697 | S=1519.713 | U=1718.146 | W=1658.538 | Y=2167.28 | AA=2406.18 | AC=1221.32 | AF=July
+r70: B=August | C=5893.08666 | D=p | F=6375.701 | H=6316.013 | J=5307.815 | L=2331.21 | N=2243.114 | P=2456.365 | S=1751.121 | U=1723.149 | W=1686.51 | Y=2293.37 | AA=2349.75 | AC=1164.94 | AF=August
+r71: B=September (p) | C=5789.072746 | D=p | F=6349.438 | H=6436.103 | J=5207.98 | L=2286.243 | N=2216.938 | P=2527.697 | S=1685.695 | U=1683.225 | W=1673.783 | Y=2377.5 | AA=2535.94 | AC=1006.5 | AF=September (p)
+r72: (blank)
+r73: (blank)
+r74: A=* Refers to stocks at end of period.
+r75: A=Notes:
+r76: A=1. From March 2015, seasonally adjusted figures for deliveries of concrete blocks have bee...
+r77: A=deliveries data back to January 1983 have been seasonally adjusted. This long run data ser...
+r78: A=2. An annual review of seasonal adjustment was carried out in July 2022. Data in the serie...
+r79: A=sizable revisions due to the effects of Covid-19, which may also affect future revisions.
+r80: A=3. Concrete blocks in this table have an average depth of 10cm. Dividing the figures in th...
+r81: A=in thousands of cubic metres.
+
+### Sheet "Table 12": 261 rows x 15 columns (Excel rows 1..261, columns A..O)
+(whole sheet shown; Excel row numbers)
+r1: A=CONCRETE PRODUCTS
+r2: (blank)
+r3: A=Table 12 : Concrete Blocks :  Production, Deliveries and Stocks by English Region, Wales a...
+r4: O=Thousand square metres
+r5: E=North | F=Midlands | G=Southern | H=England | I=Scotland | J=Great
+r6: I=& Wales | J=Britain
+r7: (blank)
+r8: A=(a) Dense aggregate | L=(a) Dense aggregate
+r9: A=Monthly | N=Monthly
+r10: B=Production | M=Production
+r11: C=2021 | D=Oct | E=421613 | F=737248 | G=581046 | H=1739907 | I=422363 | J=2162270 | N=2021 | O=Oct
+r12: D=Nov | E=443956 | F=809519 | G=615821 | H=1869296 | I=491475 | J=2360771 | O=Nov
+r13: D=Dec | E=337270 | F=555439 | G=444041 | H=1336750 | I=321066 | J=1657816 | O=Dec
+r14: C=2022 | D=Jan | E=337065 | F=554273 | G=559175 | H=1450513 | I=400289 | J=1850802 | N=2022 | O=Jan
+r15: D=Feb | E=366632 | F=753021 | G=596971 | H=1716624 | I=410676 | J=2127300 | O=Feb
+r16: D=Mar | E=398504 | F=793130 | G=649210 | H=1840844 | I=453540 | J=2294384 | O=Mar
+r17: D=Apr | E=359500 | F=677442 | G=572619 | H=1609561 | I=482286 | J=2091847 | O=Apr
+r18: D=May | E=359091 | F=731550 | G=663660 | H=1754301 | I=492359 | J=2246660 | O=May
+r19: D=Jun | E=416737 | F=703487 | G=665204 | H=1785428 | I=495175 | J=2280603 | O=Jun
+r20: D=Jul | E=450260 | F=692378 | G=666147 | H=1808785 | I=531280 | J=2340065 | O=Jul
+r21: D=Aug | E=402676 | F=746540 | G=688596 | H=1837812 | I=493398 | J=2331210 | O=Aug
+r22: D=Sep | E=395442 | F=727287 | G=681249 | H=1803978 | I=482265 | J=2286243 | K=p | O=Sep
+r23: (blank)
+r24: B=Deliveries (from) | M=Deliveries (from)
+r25: C=2021 | D=Oct | E=421490 | F=739608 | G=597934 | H=1759032 | I=416086 | J=2175118 | N=2021 | O=Oct
+r26: D=Nov | E=413594 | F=753333 | G=637109 | H=1804036 | I=483429 | J=2287465 | O=Nov
+r27: D=Dec | E=298491 | F=497982 | G=421714 | H=1218187 | I=317959 | J=1536146 | O=Dec
+r28: C=2022 | D=Jan | E=276721 | F=605483 | G=490344 | H=1372548 | I=386488 | J=1759036 | N=2022 | O=Jan
+r29: D=Feb | E=322412 | F=615316 | G=552180 | H=1489908 | I=394369 | J=1884277 | O=Feb
+r30: D=Mar | E=397456 | F=780189 | G=681743 | H=1859388 | I=501519 | J=2360907 | O=Mar
+r31: D=Apr | E=341912 | F=683580 | G=586641 | H=1612133 | I=515724 | J=2127857 | O=Apr
+r32: D=May | E=406686 | F=797937 | G=704674 | H=1909297 | I=533456 | J=2442753 | O=May
+r33: D=Jun | E=436964 | F=749735 | G=709750 | H=1896449 | I=498288 | J=2394737 | O=Jun
+r34: D=Jul | E=402339 | F=726399 | G=654861 | H=1783599 | I=498689 | J=2282288 | O=Jul
+r35: D=Aug | E=385976 | F=697618 | G=651973 | H=1735567 | I=507547 | J=2243114 | O=Aug
+r36: D=Sep | E=429241 | F=653848 | G=636733 | H=1719822 | I=497116 | J=2216938 | K=p | O=Sep
+r37: (blank)
+r38: B=Stocks * | M=Stocks *
+r39: C=2021 | D=Oct | E=313129 | F=553716 | G=619891 | H=1486736 | I=662843 | J=2149579 | N=2021 | O=Oct
+r40: D=Nov | E=346189 | F=604785 | G=598603 | H=1549577 | I=726119 | J=2275696 | O=Nov
+r41: D=Dec | E=385589 | F=662242 | G=620967 | H=1668798 | I=731985 | J=2400783 | O=Dec
+r42: C=2022 | D=Jan | E=445933 | F=611032 | G=689798 | H=1746763 | I=745786 | J=2492549 | N=2022 | O=Jan
+r43: D=Feb | E=490153 | F=748737 | G=734589 | H=1973479 | I=763047 | J=2736526 | O=Feb
+r44: D=Mar | E=491201 | F=761678 | G=702056 | H=1954935 | I=715068 | J=2670003 | O=Mar
+r45: D=Apr | E=508789 | F=755540 | G=688034 | H=1952363 | I=670748 | J=2623111 | O=Apr
+r46: D=May | E=461194 | F=689153 | G=647020 | H=1797367 | I=629651 | J=2427018 | O=May
+r47: D=Jun | E=440967 | F=642905 | G=602474 | H=1686346 | I=626538 | J=2312884 | O=Jun
+r48: D=Jul | E=489750 | F=608884 | G=613760 | H=1712394 | I=658303 | J=2370697 | O=Jul
+r49: D=Aug | E=506450 | F=657806 | G=650383 | H=1814639 | I=641726 | J=2456365 | O=Aug
+r50: D=Sep | E=468588 | F=731245 | G=694890 | H=1894723 | I=632974 | J=2527697 | K=p | O=Sep
+r51: (blank)
+r52: A=Quarterly | N=Quarterly
+r53: B=Production | M=Production
+r54: C=2021 | D=Q1 | E=1081750 | F=1937623 | G=1512206 | H=4531579 | I=1099440 | J=5631019 | N=2021 | O=Q1
+r55: D=Q2 | E=1230482 | F=2209251 | G=1946983 | H=5386716 | I=1340126 | J=6726842 | O=Q2
+r56: D=Q3 | E=1380073 | F=2462912 | G=1983162 | H=5826147 | I=1564227 | J=7390374 | O=Q3
+r57: D=Q4 | E=1202839 | F=2102206 | G=1640908 | H=4945953 | I=1234904 | J=6180857 | O=Q4
+r58: C=2022 | D=Q1 | E=1102201 | F=2100424 | G=1805356 | H=5007981 | I=1264505 | J=6272486 | N=2022 | O=Q1
+r59: D=Q2 | E=1135328 | F=2112479 | G=1901483 | H=5149290 | I=1469820 | J=6619110 | O=Q2
+r60: D=Q3 | E=1028445 | F=1839465 | G=1527146 | H=4395056 | I=1137822 | J=5532878 | K=p | O=Q3
+r61: (blank)
+r62: B=Deliveries (from) | M=Deliveries (from)
+r63: C=2021 | D=Q1 | E=1005705 | F=1802796 | G=1630081 | H=4438582 | I=1107804 | J=5546386 | N=2021 | O=Q1
+r64: D=Q2 | E=1286143 | F=2436348 | G=2015670 | H=5738161 | I=1472021 | J=7210182 | O=Q2
+r65: D=Q3 | E=1347724 | F=2496870 | G=1915782 | H=5760376 | I=1515234 | J=7275610 | O=Q3
+r66: D=Q4 | E=1133575 | F=1990923 | G=1656757 | H=4781255 | I=1217474 | J=5998729 | O=Q4
+r67: C=2022 | D=Q1 | E=996589 | F=2000988 | G=1724267 | H=4721844 | I=1282376 | J=6004220 | N=2022 | O=Q1
+r68: D=Q2 | E=1185562 | F=2231252 | G=2001065 | H=5417879 | I=1547468 | J=6965347 | O=Q2
+r69: D=Q3 | E=1217556 | F=2077865 | G=1943567 | H=5238988 | I=1503352 | J=6742340 | K=p | O=Q3
+r70: (blank)
+r71: A=Annual | N=Annual
+r72: B=Production | M=Production
+r73: C=2019 | E=4972009 | F=7514953 | G=7430330 | H=19917292 | I=4659253 | J=24576545 | N=2019
+r74: C=2020 | E=c | F=c | G=6050481 | H=c | I=c | J=21379092 | N=2020
+r75: C=2021 | E=4895144 | F=8711992 | G=7083259 | H=20690395 | I=5238697 | J=25929092 | N=2021
+r76: (blank)
+r77: B=Deliveries (from) | M=Deliveries (from)
+r78: C=2019 | E=4812000 | F=7240000 | G=7434000 | H=19486000 | I=4590000 | J=24076351 | N=2019
+r79: C=2020 | E=4293273 | F=6399848 | G=6127189 | H=16820310 | I=4435729 | J=21256039 | N=2020
+r80: C=2021 | E=4773147 | F=8726937 | G=7218290 | H=20718374 | I=5312533 | J=26030907 | N=2021
+r81: (blank)
+r82: B=Stocks * | M=Stocks *
+r83: C=2019 | E=580650 | F=687125 | G=832568 | H=2100343 | I=844332 | J=2944675 | N=2019
+r84: C=2020 | E=358365 | F=675502 | G=723663 | H=1757530 | I=715194 | J=2472724 | N=2020
+r85: C=2021 | E=385589 | F=662242 | G=620967 | H=1668798 | I=731985 | J=2400783 | N=2021
+r86: (blank)
+r87: B=* Refers to stocks at end of period.
+r88: A=Notes: 1. Regions refer to Government Office Regions
+r89: B=2. Concrete blocks in this table have an average depth of 10cm. Dividing the figures in th...
+r90: B=hence gives the amount of concrete blocks in thousands of cubic metres.
+r91: (blank)
+r92: A=Table 12 : Concrete Blocks :  Production, Deliveries and Stocks by English Region, Wales a...
+r93: O=Thousand square metres
+r94: E=North | F=Midlands | G=Southern | H=England | I=Scotland | J=Great
+r95: I=& Wales | J=Britain
+r96: (blank)
+r97: A=(b) Other (1) | L=(b) Other (1)
+r98: A=Monthly | N=Monthly
+r99: B=Production | M=Production
+r100: C=2021 | D=Oct | E=2169442 | F=1307374 | G=710475 | H=4187291 | I=70190 | J=4257481 | N=2021 | O=Oct
+r101: D=Nov | E=2466325 | F=1239840 | G=705903 | H=4412068 | I=92896 | J=4504964 | O=Nov
+r102: D=Dec | E=1512904 | F=914625 | G=487051 | H=2914580 | I=61203 | J=2975783 | O=Dec
+r103: C=2022 | D=Jan | E=2030450 | F=1075083 | G=631867 | H=3737400 | I=72544 | J=3809944 | N=2022 | O=Jan
+r104: D=Feb | E=2235145 | F=1085696 | G=610708 | H=3931549 | I=86189 | J=4017738 | O=Feb
+r105: D=Mar | E=2462076 | F=1391720 | G=745261 | H=4599057 | I=107119 | J=4706176 | O=Mar
+r106: D=Apr | E=1838024 | F=1028059 | G=676970 | H=3543053 | I=82119 | J=3625172 | O=Apr
+r107: D=May | E=2225380 | F=1219987 | G=683005 | H=4128372 | I=87830 | J=4216202 | O=May
+r108: D=Jun | E=2282453 | F=1288830 | G=615204 | H=4186487 | I=100922 | J=4287409 | O=Jun
+r109: D=Jul | E=1768274 | F=1143501 | G=678186 | H=3589961 | I=97032 | J=3686993 | O=Jul
+r110: D=Aug | E=2107062 | F=1142605 | G=688131 | H=3937798 | I=106693 | J=4044491 | O=Aug
+r111: D=Sep | E=2077958 | F=1265352 | G=606129 | H=3949439 | I=113756 | J=4063195 | K=p | O=Sep
+r112: (blank)
+r113: B=Deliveries (from) | M=Deliveries (from)
+r114: C=2020 | D=Oct | E=2070368 | F=1300355 | G=717805 | H=4088528 | I=101151 | J=4189679 | N=2021 | O=Oct
+r115: D=Nov | E=2396209 | F=1278277 | G=712358 | H=4386844 | I=94341 | J=4481185 | O=Nov
+r116: D=Dec | E=1649848 | F=837156 | G=421171 | H=2908175 | I=80111 | J=2988286 | O=Dec
+r117: C=2022 | D=Jan | E=1867214 | F=989281 | G=501187 | H=3357682 | I=72594 | J=3430276 | N=2022 | O=Jan
+r118: D=Feb | E=1996677 | F=1024197 | G=614742 | H=3635616 | I=88865 | J=3724481 | O=Feb
+r119: D=Mar | E=2351727 | F=1285207 | G=707413 | H=4344347 | I=98316 | J=4442663 | O=Mar
+r120: D=Apr | E=2053310 | F=1186891 | G=658600 | H=3898801 | I=93528 | J=3992329 | O=Apr
+r121: D=May | E=2212563 | F=1261436 | G=760734 | H=4234733 | I=104639 | J=4339372 | O=May
+r122: D=Jun | E=2313597 | F=1164567 | G=741625 | H=4219789 | I=89499 | J=4309288 | O=Jun
+r123: D=Jul | E=2090920 | F=1222237 | G=715278 | H=4028435 | I=95891 | J=4124326 | O=Jul
+r124: D=Aug | E=2154818 | F=1110098 | G=701062 | H=3965978 | I=106921 | J=4072899 | O=Aug
+r125: D=Sep | E=2166826 | F=1282513 | G=662596 | H=4111935 | I=107230 | J=4219165 | K=p | O=Sep
+r126: (blank)
+r127: B=Stocks * | M=Stocks *
+r128: C=2021 | D=Oct | E=1738813 | F=701229 | G=315099 | H=2755141 | I=187011 | J=2942152 | N=2021 | O=Oct
+r129: D=Nov | E=1710186 | F=662792 | G=308644 | H=2681622 | I=225648 | J=2907270 | O=Nov
+r130: D=Dec | E=1572338 | F=740261 | G=374524 | H=2687123 | I=207098 | J=2894221 | O=Dec
+r131: C=2022 | D=Jan | E=1735574 | F=826063 | G=505204 | H=3066841 | I=207048 | J=3273889 | N=2022 | O=Jan
+r132: D=Feb | E=1974042 | F=887562 | G=501170 | H=3362774 | I=204372 | J=3567146 | O=Feb
+r133: D=Mar | E=2084391 | F=994075 | G=539018 | H=3617484 | I=213175 | J=3830659 | O=Mar
+r134: D=Apr | E=1869105 | F=835243 | G=557388 | H=3261736 | I=201253 | J=3462989 | O=Apr
+r135: D=May | E=1881922 | F=793794 | G=479659 | H=3155375 | I=184444 | J=3339819 | O=May
+r136: D=Jun | E=1850778 | F=918057 | G=353238 | H=3122073 | I=195867 | J=3317940 | O=Jun
+r137: D=Jul | E=1528132 | F=839321 | G=316146 | H=2683599 | I=196259 | J=2879858 | O=Jul
+r138: D=Aug | E=1480376 | F=871828 | G=303215 | H=2655419 | I=196031 | J=2851450 | O=Aug
+r139: D=Sep | E=1381489 | F=854667 | G=246748 | H=2482904 | I=197379 | J=2680283 | K=p | O=Sep
+r140: (blank)
+r141: A=Quarterly | N=Quarterly
+r142: B=Production | M=Production
+r143: C=2021 | D=Q1 | E=6586830 | F=3235426 | G=1615332 | H=11437588 | I=211578 | J=11649166 | N=2021 | O=Q1
+r144: D=Q2 | E=6957404 | F=3291692 | G=1958766 | H=12207862 | I=246826 | J=12454688 | O=Q2
+r145: D=Q3 | E=6409044 | F=3644353 | G=2094513 | H=12147910 | I=268680 | J=12416590 | O=Q3
+r146: D=Q4 | E=6148671 | F=3461839 | G=1903429 | H=11513939 | I=224289 | J=11738228 | O=Q4
+r147: C=2022 | D=Q1 | E=6727671 | F=3552499 | G=1987836 | H=12268006 | I=265852 | J=12533858 | N=2022 | O=Q1
+r148: D=Q2 | E=6345857 | F=3536876 | G=1975179 | H=11857912 | I=270871 | J=12128783 | O=Q2
+r149: D=Q3 | E=5852251 | F=3150479 | G=1769211 | H=10771941 | I=249967 | J=11021908 | K=p | O=Q3
+r150: (blank)
+r151: B=Deliveries (from) | M=Deliveries (from)
+r152: C=2021 | D=Q1 | E=6097951 | F=2933085 | G=1568890 | H=10599926 | I=196343 | J=10796269 | N=2021 | O=Q1
+r153: D=Q2 | E=7272361 | F=3744626 | G=2132856 | H=13149843 | I=253045 | J=13402888 | O=Q2
+r154: D=Q3 | E=6691915 | F=3948751 | G=2193057 | H=12833723 | I=276058 | J=13109781 | O=Q3
+r155: D=Q4 | E=6116425 | F=3415788 | G=1851334 | H=11383547 | I=275603 | J=11659150 | O=Q4
+r156: C=2022 | D=Q1 | E=6215618 | F=3298685 | G=1823342 | H=11337645 | I=259775 | J=11597420 | N=2022 | O=Q1
+r157: D=Q2 | E=6579470 | F=3612894 | G=2160959 | H=12353323 | I=287666 | J=12640989 | O=Q2
+r158: D=Q3 | E=6412564 | F=3614848 | G=2078936 | H=12106348 | I=310042 | J=12416390 | K=p | O=Q3
+r159: (blank)
+r160: A=Annual | N=Annual
+r161: B=Production | M=Production
+r162: C=2019 | E=24806819 | F=15030162 | G=8176833 | H=48013814 | I=964088 | J=48977902 | N=2019
+r163: C=2020 | E=21568120 | F=10574583 | G=5968376 | H=38111079 | I=765958 | J=38877037 | N=2020
+r164: C=2021 | E=26101949 | F=13633310 | G=7572040 | H=47307299 | I=951373 | J=48258672 | N=2021
+r165: (blank)
+r166: B=Deliveries (from) | M=Deliveries (from)
+r167: C=2019 | E=23572000 | F=13802000 | G=7710000 | H=45084000 | I=921000 | J=46004600 | N=2019
+r168: C=2020 | E=21801724 | F=c | G=6209763 | H=c | I=c | J=40796449 | N=2020
+r169: C=2021 | E=26178652 | F=14042250 | G=7746137 | H=47967039 | I=1001049 | J=48968088 | N=2021
+r170: (blank)
+r171: B=Stocks * | M=Stocks *
+r172: C=2019 | E=2888221 | F=2390998 | G=703090 | H=5982309 | I=217353 | J=6199662 | N=2019
+r173: C=2020 | E=1617237 | F=1188771 | G=463168 | H=3269176 | I=219965 | J=3489141 | N=2020
+r174: C=2021 | E=1572338 | F=740261 | G=374524 | H=2687123 | I=207098 | J=2894221 | N=2021
+r175: (blank)
+r176: A=(1) Lightweight aggregate including aerated concrete blocks where appropriate.
+r177: A=* Refers to stocks at end of period.
+r178: (blank)
+r179: A=Table 12 : Concrete Blocks :  Production, Deliveries and Stocks by English Region, Wales a...
+r180: O=Thousand square metres
+r181: E=North | F=Midlands | G=Southern | H=England | I=Scotland | J=Great
+r182: I=& Wales | J=Britain
+r183: (blank)
+r184: A=(c) Total | L=(c) Total
+r185: A=Monthly | N=Monthly
+r186: B=Production | M=Production
+r187: C=2021 | D=Oct | E=2591055 | F=2044622 | G=1291521 | H=5927198 | I=492553 | J=6419751 | N=2021 | O=Oct
+r188: D=Nov | E=2910281 | F=2049359 | G=1321724 | H=6281364 | I=584371 | J=6865735 | O=Nov
+r189: D=Dec | E=1850174 | F=1470064 | G=931092 | H=4251330 | I=382269 | J=4633599 | O=Dec
+r190: C=2022 | D=Jan | E=2367515 | F=1629356 | G=1191042 | H=5187913 | I=472833 | J=5660746 | N=2022 | O=Jan
+r191: D=Feb | E=2601777 | F=1838717 | G=1207679 | H=5648173 | I=496865 | J=6145038 | O=Feb
+r192: D=Mar | E=2860580 | F=2184850 | G=1394471 | H=6439901 | I=560659 | J=7000560 | O=Mar
+r193: D=Apr | E=2197524 | F=1705501 | G=1249589 | H=5152614 | I=564405 | J=5717019 | O=Apr
+r194: D=May | E=2584471 | F=1951537 | G=1346665 | H=5882673 | I=580189 | J=6462862 | O=May
+r195: D=Jun | E=2699190 | F=1992317 | G=1280408 | H=5971915 | I=596097 | J=6568012 | O=Jun
+r196: D=Jul | E=2218534 | F=1835879 | G=1344333 | H=5398746 | I=628312 | J=6027058 | O=Jul
+r197: D=Aug | E=2509738 | F=1889145 | G=1376727 | H=5775610 | I=600091 | J=6375701 | O=Aug
+r198: D=Sep | E=2473400 | F=1992639 | G=1287378 | H=5753417 | I=596021 | J=6349438 | K=p | O=Sep
+r199: (blank)
+r200: B=Deliveries (from) | M=Deliveries (from)
+r201: C=2021 | D=Oct | E=2491858 | F=2039963 | G=1315739 | H=5847560 | I=517237 | J=6364797 | N=2021 | O=Oct
+r202: D=Nov | E=2809803 | F=2031610 | G=1349467 | H=6190880 | I=577770 | J=6768650 | O=Nov
+r203: D=Dec | E=1948339 | F=1335138 | G=842885 | H=4126362 | I=398070 | J=4524432 | O=Dec
+r204: C=2022 | D=Jan | E=2143935 | F=1594764 | G=991531 | H=4730230 | I=459082 | J=5189312 | N=2022 | O=Jan
+r205: D=Feb | E=2319089 | F=1639513 | G=1166922 | H=5125524 | I=483234 | J=5608758 | O=Feb
+r206: D=Mar | E=2749183 | F=2065396 | G=1389156 | H=6203735 | I=599835 | J=6803570 | O=Mar
+r207: D=Apr | E=2395222 | F=1870471 | G=1245241 | H=5510934 | I=609252 | J=6120186 | O=Apr
+r208: D=May | E=2619249 | F=2059373 | G=1465408 | H=6144030 | I=638095 | J=6782125 | O=May
+r209: D=Jun | E=2750561 | F=1914302 | G=1451375 | H=6116238 | I=587787 | J=6704025 | O=Jun
+r210: D=Jul | E=2493259 | F=1948636 | G=1370139 | H=5812034 | I=594580 | J=6406614 | O=Jul
+r211: D=Aug | E=2540794 | F=1807716 | G=1353035 | H=5701545 | I=614468 | J=6316013 | O=Aug
+r212: D=Sep | E=2596067 | F=1936361 | G=1299329 | H=5831757 | I=604346 | J=6436103 | K=p | O=Sep
+r213: (blank)
+r214: B=Stocks * | M=Stocks *
+r215: C=2021 | D=Oct | E=2051942 | F=1254945 | G=934990 | H=4241877 | I=849854 | J=5091731 | N=2021 | O=Oct
+r216: D=Nov | E=2056375 | F=1267577 | G=907247 | H=4231199 | I=951767 | J=5182966 | O=Nov
+r217: D=Dec | E=1957927 | F=1402503 | G=995491 | H=4355921 | I=939083 | J=5295004 | O=Dec
+r218: C=2022 | D=Jan | E=2181507 | F=1437095 | G=1195002 | H=4813604 | I=952834 | J=5766438 | N=2022 | O=Jan
+r219: D=Feb | E=2464195 | F=1636299 | G=1235759 | H=5336253 | I=967419 | J=6303672 | O=Feb
+r220: D=Mar | E=2575592 | F=1755753 | G=1241074 | H=5572419 | I=928243 | J=6500662 | O=Mar
+r221: D=Apr | E=2377894 | F=1590783 | G=1245422 | H=5214099 | I=872001 | J=6086100 | O=Apr
+r222: D=May | E=2343116 | F=1482947 | G=1126679 | H=4952742 | I=814095 | J=5766837 | O=May
+r223: D=Jun | E=2291745 | F=1560962 | G=955712 | H=4808419 | I=822405 | J=5630824 | O=Jun
+r224: D=Jul | E=2017882 | F=1448205 | G=929906 | H=4395993 | I=854562 | J=5250555 | O=Jul
+r225: D=Aug | E=1986826 | F=1529634 | G=953598 | H=4470058 | I=837757 | J=5307815 | O=Aug
+r226: D=Sep | E=1850077 | F=1585912 | G=941638 | H=4377627 | I=830353 | J=5207980 | K=p | O=Sep
+r227: (blank)
+r228: A=Quarterly | N=Quarterly
+r229: B=Production | M=Production
+r230: C=2021 | D=Q1 | E=7668580 | F=5173049 | G=3127538 | H=15969167 | I=1311018 | J=17280185 | N=2021 | O=Q1
+r231: D=Q2 | E=8187886 | F=5500943 | G=3905749 | H=17594578 | I=1586952 | J=19181530 | O=Q2
+r232: D=Q3 | E=7789117 | F=6107265 | G=4077675 | H=17974057 | I=1832907 | J=19806964 | O=Q3
+r233: D=Q4 | E=7351510 | F=5564045 | G=3544337 | H=16459892 | I=1459193 | J=17919085 | O=Q4
+r234: C=2022 | D=Q1 | E=7829872 | F=5652923 | G=3793192 | H=17275987 | I=1530357 | J=18806344 | N=2022 | O=Q1
+r235: D=Q2 | E=7481185 | F=5649355 | G=3876662 | H=17007202 | I=1740691 | J=18747893 | O=Q2
+r236: D=Q3 | E=6880696 | F=4989944 | G=3296357 | H=15166997 | I=1387789 | J=16554786 | K=p | O=Q3
+r237: (blank)
+r238: B=Deliveries (from) | M=Deliveries (from)
+r239: C=2021 | D=Q1 | E=7103656 | F=4735881 | G=3198971 | H=15038508 | I=1304147 | J=16342655 | N=2021 | O=Q1
+r240: D=Q2 | E=8558504 | F=6180974 | G=4148526 | H=18888004 | I=1725066 | J=20613070 | O=Q2
+r241: D=Q3 | E=8039639 | F=6445621 | G=4108839 | H=18594099 | I=1791292 | J=20385391 | O=Q3
+r242: D=Q4 | E=7250000 | F=5406711 | G=3508091 | H=16164802 | I=1493077 | J=17657879 | O=Q4
+r243: C=2022 | D=Q1 | E=7212207 | F=5299673 | G=3547609 | H=16059489 | I=1542151 | J=17601640 | N=2022 | O=Q1
+r244: D=Q2 | E=7765032 | F=5844146 | G=4162024 | H=17771202 | I=1835134 | J=19606336 | O=Q2
+r245: D=Q3 | E=7630120 | F=5692713 | G=4022503 | H=17345336 | I=1813394 | J=19158730 | K=p | O=Q3
+r246: (blank)
+r247: A=Annual | N=Annual
+r248: B=Production | M=Production
+r249: C=2019 | E=29778828 | F=22545115 | G=15607163 | H=67931106 | I=5623341 | J=73554447 | N=2019
+r250: C=2020 | E=c | F=c | G=12018857 | H=c | I=c | J=60256129 | N=2020
+r251: C=2021 | E=30997093 | F=22345302 | G=14655299 | H=67997694 | I=6190070 | J=74187764 | N=2021
+r252: (blank)
+r253: B=Deliveries (from) | M=Deliveries (from)
+r254: C=2019 | E=28384000 | F=21042000 | G=15144000 | H=64570000 | I=5511000 | J=70080951 | N=2019
+r255: C=2020 | E=26094997 | F=c | G=12336952 | H=c | I=c | J=62052488 | N=2020
+r256: C=2021 | E=30951799 | F=22769187 | G=14964427 | H=68685413 | I=6313582 | J=74998995 | N=2021
+r257: B=Stocks * | M=Stocks *
+r258: C=2020 | E=1975602 | F=1864273 | G=1186831 | H=5026706 | I=935159 | J=5961865 | N=2019
+r259: C=2021 | E=1957927 | F=1402503 | G=995491 | H=4355921 | I=939083 | J=5295004 | N=2020
+r260: C=2022 | E=2238952 | F=2032387 | G=1210513 | H=5481852 | I=929480 | J=6411332 | N=2021
+r261: B=* Refers to stocks at end of period.
+
+### Sheet "Table 13": 78 rows x 17 columns (Excel rows 1..78, columns A..Q)
+(whole sheet shown; Excel row numbers)
+r1: A=OTHER BUILDING MATERIALS
+r2: (blank)
+r3: A=Table 13 : Concrete Roofing Tiles and Ready-Mixed Concrete
+r4: (blank)
+r5: (blank)
+r6: (blank)
+r7: G=Great Britain | L=United Kingdom | P=United Kingdom
+r8: (blank)
+r9: (blank)
+r10: P=Seasonally Adjusted
+r11: F=Concrete Roofing Tiles | L=Ready-Mixed | P=Ready-Mixed
+r12: F=(Th.sq.m. of roof area covered) | L=Concrete # | P=Concrete
+r13: L=(Th.cu.m.) | P=(Th.cu.m.)
+r14: (blank)
+r15: C=Production | G=Deliveries | J=Stocks * | L=Deliveries | P=Deliveries
+r16: (blank)
+r17: A=2011 | C=17711.815 | G=17683.54 | J=3125.876 | L=15120.837 | P=15120.837
+r18: A=2012 | C=17475.832 | G=17578.103 | J=3060.996 | L=13758 | P=13758
+r19: A=2013 | C=18744.564 | G=19580.289 | J=2214.339 | L=15089 | P=15089
+r20: A=2014 | C=24086.151 | G=23058.04 | J=3274.68 | L=15348 | P=15348
+r21: A=2015 | C=25105.141 | G=24475.428 | J=3904.393 | L=16294 | P=16294
+r22: A=2016 | C=24614.723 | G=25832.723 | J=2689.393 | L=17669.6875 | P=17669.6875
+r23: A=2017 | C=26110.838 | G=25741.111 | J=2492.339 | L=17208.536 | P=17208.536
+r24: A=2018 | C=26930.734 | G=26108.912 | J=5903.048 | L=17059.91964 | P=17059.91964
+r25: A=2019 | C=25927.365 | G=27831.897 | J=3998.515 | L=16426.11175 | P=16426.11175
+r26: A=2020 | C=16232.265 | G=17832.093 | J=1840.7 | L=13439.93157 | P=13439.93157
+r27: A=2021 | C=17443.56 | G=17289.263 | J=1076.829 | L=15328.6019 | P=15328.6019 | Q=p
+r28: (blank)
+r29: A=2013 | B=Q3 | C=4550.463 | G=5467.966 | J=2213.933 | L=3972 | P=3786.256781
+r30: B=Q4 | C=5470.75 | G=5459.412 | J=2214.339 | L=3684 | P=3871.59435
+r31: A=2014 | B=Q1 | C=6150.771 | G=5413.645 | J=2931.758 | L=3475 | P=3579.647085
+r32: B=Q2 | C=6194.998 | G=5491.496 | J=3687.197 | L=3977 | P=3916.309421
+r33: B=Q3 | C=5815.308 | G=6237.918 | J=3260.905 | L=4183 | P=3970.274826
+r34: B=Q4 | C=5925.074 | G=5914.981 | J=3274.68 | L=3713 | P=3881.768667
+r35: A=2015 | B=Q1 | C=6547.313 | G=5399.887 | J=4422.106 | L=4035 | P=4157.078399
+r36: B=Q2 | C=6296.391 | G=5843.296 | J=4875.201 | L=3992 | P=3931.705511
+r37: B=Q3 | C=5696.54 | G=6419.925 | J=4151.816 | L=4225 | P=3988.406379
+r38: B=Q4 | C=6564.897 | G=6812.32 | J=3904.393 | L=4042 | P=4216.809711
+r39: A=2016 | B=Q1 | C=6323.44 | G=5836.536 | J=4391.296 | L=4045.1825 | P=4440.693016
+r40: B=Q2 | C=6082.018 | G=6291.621 | J=4184.694 | L=4661.8925 | P=4353.339007
+r41: B=Q3 | C=5857.045 | G=6912.414 | J=3129.325 | L=4739.38 | P=4476.490821
+r42: B=Q4 | C=6352.22 | G=6792.152 | J=2689.393 | L=4223.2325 | P=4399.164655
+r43: A=2017 | B=Q1 | C=7050.329 | G=6771.708 | J=2967.948 | L=4217.455 | P=4398.352282
+r44: B=Q2 | C=6753.629 | G=6862.075 | J=2859.502 | L=4461.1845 | P=4394.174552
+r45: B=Q3 | C=6546.219 | G=6665.461 | J=2740.26 | L=4516.744 | P=4250.92236
+r46: B=Q4 | C=5760.661 | G=5441.867 | J=2492.339 | L=4013.1525 | P=4165.086806
+r47: A=2018 | B=Q1 | C=7816.79 | G=5741.954 | J=5143.458 | L=3652.3265 | P=4071.969253
+r48: B=Q2 | C=4827.778 | G=6221.409 | J=4444.426 | L=4546.410175 | P=4222.875113
+r49: B=Q3 | C=6884.454 | G=7279.994 | J=5366.891 | L=4616.025468 | P=4364.966824
+r50: B=Q4 | C=7401.712 | G=6865.555 | J=5903.048 | L=4245.1575 | P=4400.108452
+r51: A=2019 | B=Q1 | C=6963.015 | G=6960.969 | J=5905.094 | L=4011.004 | P=4244.482402
+r52: B=Q2 | C=5363.859 | G=5511.739 | J=4239.145 | L=4199.6125 | P=4091.737293
+r53: B=Q3 | C=5999.983 | G=7843.534 | J=3913.663 | L=4380.7005 | P=4134.199367
+r54: B=Q4 | C=7600.508 | G=7515.655 | J=3998.515 | L=3834.79475 | P=3955.692689
+r55: A=2020 | B=Q1 | C=4023.898 | G=3636.801 | J=2674.925 | L=3540.108 | P=3731.212626
+r56: B=Q2 | C=2240.032 | G=3382.187 | J=2685.77 | L=2490.491 | P=2400.589892
+r57: B=Q3 | C=5211.941 | G=5398.7 | J=2498.711 | L=3823.079776 | P=3604.531392
+r58: B=Q4 | C=4756.394 | G=5414.405 | J=1840.7 | L=3586.25279 | P=3703.597656
+r59: A=2021 | B=Q1 | C=6080.321 | G=5917.631 | J=2003.39 | L=3584.668682 | P=3777.170815
+r60: B=Q2 | C=3930.05 | G=3990.325 | J=1657.545 | L=4111.434791 | P=3981.120929
+r61: B=Q3 | C=3662.013 | G=3687.034 | J=1632.494 | L=3986.76893 | P=3782.142182
+r62: B=Q4 | C=3771.176 | G=3694.273 | J=1076.829 | L=3645.729494 | P=3788.16797 | Q=p
+r63: A=2022 | B=Q1 | C=4142.663 | G=3989.84 | J=1861.652 | L=3707.47875 | P=3895.087898 | Q=p
+r64: B=Q2 | C=3783.567 | G=3868.489 | J=1756.024 | L=3893.64025 | P=3765.685068 | Q=p
+r65: B=Q3 | C=c | G=c | J=c | L=: | P=: | Q=p
+r66: (blank)
+r67: (blank)
+r68: A=* Refers to stocks at the end of the period.
+r69: A=# In April 2012, the Mineral Products Association (who provide these figures), estimated t...
+r70: A=Previously, they had estimated that figures understate UK deliveries by 14-18%.
+r71: A=Notes:
+r72: A=1. From March 2015, seasonally adjusted figures for deliveries of ready-mixed concrete hav...
+r73: A=ready-mixed concrete deliveries data back to Q1 1983 have been seasonally adjusted. This l...
+r74: A=2. An annual review of seasonal adjustment was carried out in June 2021. Data in the serie...
+r75: A=subject to sizable revisions due to the effects of Covid-19, which may also affect future ...
+r76: A=3. Data for concrete roofing tile production, deliveries and stocks have been incomplete s...
+r77: A=missing data. Published data therefore underestimates production, delivery and stock level...
+r78: A=4. Suppressed concrete roofing tile values for Q3 2022 reflect low survey response rates.
+
+### Sheet "Table 14": 421 rows x 26 columns (Excel rows 1..421, columns A..Z)
+merged cells: M82:Z82, M83:S83
+(whole sheet shown; Excel row numbers)
+r1: A=EXTERNAL TRADE | Z=EXTERNAL TRADE
+r2: (blank)
+r3: A=Table 14 : Value of Overseas Trade in Selected Materials and Components | M=HMRC have changed the way UK trade data are collected. See footnote 1 for more details.
+r4: C=for Constructional Use : Imports (cif) & Exports (fob)
+r5: (blank)
+r6: (blank)
+r7: A=United Kingdom | J=Current Prices (£'000) | Z=Current Prices (£'000)
+r8: (blank)
+r9: E=2016 | F=2017 | G=2018 | H=2019 | I=2020 | J=2021 | M=2021 | S=2022
+r10: M=Q2 | O=Q3 | Q=Q4 | S=Q1 | U=Q2
+r11: (blank)
+r12: A=All Building Materials & Components | D=Imports | E=15514230 | F=17086843 | G=18163028 | H=18143938 | I=16144149 | J=18621167 | K=r | M=4596902 | N=r | O=5079711 | P=r | Q=4727629 | R=r | S=6059612 | U=6270541 | W=Imports | X=All Building Materials & Components
+r13: D=Exports | E=6424195 | F=7161919 | G=7588958 | H=7722625 | I=6916080 | J=7029250 | K=r | M=1804936 | N=r | O=1760836 | P=r | Q=1860274 | R=r | S=1950308 | U=2060322 | W=Exports
+r14: D=Balance | E=-9090035 | F=-9924924 | G=-10574070 | H=-10421313 | I=-9228069 | J=-11591917 | K=r | M=-2791966 | N=r | O=-3318875 | P=r | Q=-2867355 | R=r | S=-4109304 | U=-4210219 | W=Balance
+r15: (blank)
+r16: B=All Raw Materials | D=Imports | E=240357 | F=273572 | G=268161 | H=290544 | I=292782 | J=351336 | K=r | M=109070 | N=r | O=87568 | P=r | Q=70036 | R=r | S=88920 | U=96453 | W=Imports | Y=All Raw Materials
+r17: D=Exports | E=72695 | F=78549 | G=88360 | H=95171 | I=81864 | J=70485 | K=r | M=19788 | O=21876 | Q=16637 | R=r | S=19656 | U=19991 | W=Exports
+r18: D=Balance | E=-167662 | F=-195023 | G=-179801 | H=-195373 | I=-210918 | J=-280851 | K=r | M=-89282 | N=r | O=-65692 | P=r | Q=-53399 | R=r | S=-69264 | U=-76462 | W=Balance
+r19: (blank)
+r20: C=Sand for construction | D=Imports | E=15437 | F=13603 | G=15559 | H=15346 | I=13087 | J=3481 | K=r | M=805 | N=r | O=790 | P=r | Q=1143 | R=r | S=2174 | U=2794 | W=Imports | Z=Sand for construction
+r21: D=Exports | E=11342 | F=7767 | G=9248 | H=13748 | I=7305 | J=6268 | M=1423 | O=1677 | Q=1817 | S=934 | U=1310 | W=Exports
+r22: (blank)
+r23: C=Crushed Rock : uncoated | D=Imports | E=34361 | F=35912 | G=30735 | H=32078 | I=28005 | J=55805 | K=r | M=25436 | N=r | O=11349 | P=r | Q=8163 | R=r | S=9150 | U=10870 | W=Imports | Z=Crushed Rock : uncoated
+r24: D=Exports | E=50281 | F=57082 | G=61076 | H=64402 | I=60288 | J=52845 | K=r | M=15419 | O=16951 | Q=11765 | S=16058 | U=14798 | W=Exports
+r25: (blank)
+r26: C=Crushed Rock : coated | D=Imports | E=2 | F=12 | G=105 | H=89 | I=1005 | J=23 | K=r | M=1 | O=18 | Q=0 | S=7 | U=2 | W=Imports | Z=Crushed Rock : coated
+r27: D=Exports | E=4451 | F=4919 | G=6150 | H=4539 | I=7123 | J=4122 | M=1192 | O=1456 | Q=966 | S=454 | U=2035 | W=Exports
+r28: (blank)
+r29: C=Building Stone : unprocessed | D=Imports | E=151816 | F=176711 | G=180697 | H=184172 | I=198744 | J=257254 | K=r | M=73445 | N=r | O=66805 | P=r | Q=52489 | R=r | S=61725 | U=68404 | W=Imports | Z=Building Stone : unprocessed
+r30: D=Exports | E=1976 | F=3128 | G=4094 | H=4409 | I=1918 | J=3286 | M=791 | O=957 | Q=1042 | S=679 | U=752 | W=Exports
+r31: (blank)
+r32: C=Slate : unprocessed | D=Imports | E=13574 | F=19851 | G=15487 | H=23247 | I=24214 | J=18259 | K=r | M=5627 | N=r | O=4368 | P=r | Q=3938 | R=r | S=1678 | U=2339 | W=Imports | Z=Slate : unprocessed
+r33: D=Exports | E=1286 | F=1367 | G=2490 | H=2205 | I=521 | J=568 | M=224 | O=68 | Q=71 | S=129 | U=221 | W=Exports
+r34: (blank)
+r35: C=Gypsum & Anhydrite | D=Imports | E=20822 | F=21173 | G=20958 | H=30185 | I=26193 | J=15390 | K=r | M=3344 | N=r | O=3911 | P=r | Q=4010 | R=r | S=14054 | U=11695 | W=Imports | Z=Gypsum & Anhydrite
+r36: D=Exports | E=1467 | F=2110 | G=2672 | H=2235 | I=2359 | J=2553 | M=658 | O=642 | Q=574 | S=1116 | U=665 | W=Exports
+r37: (blank)
+r38: C=Bituminous Shale | D=Imports | E=4345 | F=6310 | G=4620 | H=5427 | I=1534 | J=1124 | M=412 | O=327 | Q=293 | S=132 | U=349 | W=Imports | Z=Bituminous Shale
+r39: D=Exports | E=1892 | F=2176 | G=2630 | H=3633 | I=2350 | J=843 | K=r | M=81 | O=125 | Q=402 | R=r | S=286 | U=210 | W=Exports
+r40: (blank)
+r41: B=All Semi-Manufactures | D=Imports | E=2191569 | F=2478234 | G=2600761 | H=2392013 | I=1954542 | J=2898960 | K=r | M=687321 | N=r | O=916289 | P=r | Q=699924 | R=r | S=860039 | U=1041533 | W=Imports | Y=All Semi-Manufactures
+r42: D=Exports | E=479667 | F=525067 | G=574199 | H=513671 | I=476495 | J=461441 | K=r | M=124527 | N=r | O=115318 | P=r | Q=121708 | R=r | S=159600 | U=179197 | W=Exports
+r43: D=Balance | E=-1711902 | F=-1953167 | G=-2026562 | H=-1878342 | I=-1478047 | J=-2437519 | K=r | M=-562794 | N=r | O=-800971 | P=r | Q=-578216 | R=r | S=-700439 | U=-862336 | W=Balance
+r44: (blank)
+r45: C=Clinker | D=Imports | E=49305 | F=51769 | G=65055 | H=39541 | I=20880 | J=38601 | K=r | M=5765 | N=r | O=13365 | P=r | Q=14038 | R=r | S=7320 | U=16785 | W=Imports | Z=Clinker
+r46: D=Exports | E=3303 | F=1646 | G=1016 | H=774 | I=966 | J=1022 | M=215 | O=253 | Q=337 | S=1490 | U=257 | W=Exports
+r47: (blank)
+r48: C=Sawn Wood > 6mm thick | D=Imports | E=838098 | F=859243 | G=883365 | H=798895 | I=832663 | J=1540827 | K=r | M=377138 | N=r | O=536898 | P=r | Q=326018 | R=r | S=340322 | U=483185 | W=Imports | Z=Sawn Wood > 6mm thick
+r49: D=Exports | E=20373 | F=26705 | G=32062 | H=27762 | I=30980 | J=53562 | K=r | M=14911 | N=r | O=16046 | P=r | Q=12400 | R=r | S=15006 | U=11378 | W=Exports
+r50: (blank)
+r51: C=Densified Wood | D=Imports | E=1507 | F=1400 | G=1662 | H=1742 | I=2905 | J=3204 | K=r | M=1036 | N=r | O=749 | P=r | Q=797 | R=r | S=1100 | U=707 | W=Imports | Z=Densified Wood
+r52: D=Exports | E=588 | F=807 | G=680 | H=821 | I=731 | J=872 | M=224 | O=277 | Q=177 | S=197 | U=172 | W=Exports
+r53: (blank)
+r54: C=Particle Board | D=Imports | E=52261 | F=60441 | G=65575 | H=56980 | I=39228 | J=61673 | K=r | M=15010 | N=r | O=16303 | P=r | Q=16841 | R=r | S=16032 | U=16961 | W=Imports | Z=Particle Board
+r55: D=Exports | E=6476 | F=9815 | G=7151 | H=8663 | I=8029 | J=8361 | M=2097 | O=2480 | Q=1907 | S=2100 | U=2223 | W=Exports
+r56: (blank)
+r57: C=Laminated Wood | D=Imports | E=283492 | F=359909 | G=360362 | H=356181 | I=302791 | J=213750 | K=r | M=49988 | N=r | O=62026 | P=r | Q=49321 | R=r | S=147166 | U=134092 | W=Imports | Z=Laminated Wood
+r58: D=Exports | E=17098 | F=21840 | G=24447 | H=27670 | I=24709 | J=16325 | K=r | M=5084 | N=r | O=3347 | P=r | Q=4458 | R=r | S=8289 | U=8690 | W=Exports
+r59: (blank)
+r60: C=Fibreboard | D=Imports | E=74385 | F=90128 | G=103904 | H=127511 | I=100821 | J=61880 | K=r | M=18658 | N=r | O=14952 | P=r | Q=13653 | R=r | S=29351 | U=28967 | W=Imports | Z=Fibreboard
+r61: D=Exports | E=6954 | F=8230 | G=8883 | H=8380 | I=8727 | J=5470 | K=r | M=1158 | N=r | O=1374 | P=r | Q=1786 | R=r | S=2981 | U=2776 | W=Exports
+r62: (blank)
+r63: C=Steel for Fabrication | D=Imports | E=312919 | F=378863 | G=434401 | H=413562 | I=238691 | J=514065 | K=r | M=113822 | N=r | O=153415 | P=r | Q=149259 | R=r | S=145185 | U=177710 | W=Imports | Z=Steel for Fabrication
+r64: D=Exports | E=187788 | F=191432 | G=214804 | H=179575 | I=198936 | J=161438 | K=r | M=44918 | O=37737 | P=r | Q=43699 | R=r | S=64219 | U=79636 | W=Exports
+r65: (blank)
+r66: C=Aluminium for Fabrication | D=Imports | E=498713 | F=581060 | G=578279 | H=489297 | I=336260 | J=361648 | K=r | M=83456 | N=r | O=87085 | P=r | Q=104305 | R=r | S=133026 | U=131599 | W=Imports | Z=Aluminium for Fabrication
+r67: D=Exports | E=167325 | F=190146 | G=208494 | H=182048 | I=133360 | J=142753 | M=37518 | O=34880 | Q=40725 | S=45581 | U=53218 | W=Exports
+r68: (blank)
+r69: C=Profiles of  Vinyl Chloride | D=Imports | E=36600 | F=35921 | G=38240 | H=37069 | I=45021 | J=37287 | K=r | M=9562 | N=r | O=9607 | P=r | Q=8306 | R=r | S=11191 | U=13559 | W=Imports | Z=Profiles of  Vinyl Chloride
+r70: D=Exports | E=21331 | F=24666 | G=27777 | H=27552 | I=30613 | J=27922 | M=7016 | O=8227 | Q=6984 | S=8014 | U=7789 | W=Exports
+r71: (blank)
+r72: C=Slag for Construction | D=Imports | E=20782 | F=37847 | G=33776 | H=39019 | I=15023 | J=32001 | K=r | M=5713 | N=r | O=11535 | P=r | Q=7524 | R=r | S=21886 | U=29395 | W=Imports | Z=Slag for Construction
+r73: D=Exports | E=1202 | F=1463 | G=950 | H=1222 | I=1262 | J=1185 | M=378 | O=321 | Q=304 | S=376 | U=325 | W=Exports
+r74: (blank)
+r75: C=Tar & Bituminous Mixtures | D=Imports | E=22105 | F=19661 | G=34211 | H=30075 | I=18428 | J=31458 | K=r | M=6655 | N=r | O=9899 | P=r | Q=9083 | R=r | S=5972 | U=6953 | W=Imports | Z=Tar & Bituminous Mixtures
+r76: D=Exports | E=22778 | F=20914 | G=25029 | H=24690 | I=18472 | J=19590 | K=r | M=4400 | O=4455 | Q=4384 | S=5094 | U=4725 | W=Exports
+r77: (blank)
+r78: C=Lime | D=Imports | E=1402 | F=1992 | G=1931 | H=2141 | I=1831 | J=2566 | K=r | M=518 | N=r | O=455 | P=r | Q=779 | R=r | S=1488 | U=1620 | W=Imports | Z=Lime
+r79: D=Exports | E=24451 | F=27403 | G=22906 | H=24514 | I=19710 | J=22941 | M=6608 | O=5921 | Q=4547 | S=6253 | U=8008 | W=Exports
+r80: (blank)
+r81: A=1. As of January 2022, goods imports from EU to GB are being collected using custom declar... | M=2. For more information on the 2022 data collection changes, see the following four pages:
+r82: A=rather than using the Intrastat survey. We advise caution when interpreting 2022 EU import... | M=i) HMRC release describing methodology changes to trade in good statistics
+r83: A=an improvement in coverage, as trade below the Intrastat value threshold (estimated at aro... | M=ii) HMRC release describing impact of changes in methodology
+r84: A=estimated). Additionally, customs declarations include trade by non-VAT-registered busines... | M=iii) article from ONS
+r85: A=not previously captured. Goods imports from EU to Northern Ireland continue to be collecte... | M=iv) blog post from ONS.
+r86: (blank)
+r87: A=EXTERNAL TRADE | Z=EXTERNAL TRADE
+r88: (blank)
+r89: A=Table 14 : Value of Overseas Trade in Selected Materials and Components
+r90: C=for Constructional Use : Imports (cif) & Exports (fob)
+r91: (blank)
+r92: (blank)
+r93: A=United Kingdom | J=Current Prices (£'000) | Z=Current Prices (£'000)
+r94: (blank)
+r95: E=2016 | F=2017 | G=2018 | H=2019 | I=2020 | J=2021 | M=2021 | S=2022
+r96: M=Q2 | O=Q3 | Q=Q4 | S=Q1 | U=Q2
+r97: (blank)
+r98: (blank)
+r99: B=All Products & Components | D=Imports | E=13082304 | F=14335037 | G=15294106 | H=15461381 | I=13896825 | J=15370871 | K=r | M=3800511 | N=r | O=4075854 | P=r | Q=3957669 | R=r | S=5110653 | U=5132555 | W=Imports | Y=All Products & Components
+r100: D=Exports | E=5871833 | F=6558303 | G=6926399 | H=7113783 | I=6357721 | J=6497324 | K=r | M=1660621 | N=r | O=1623642 | P=r | Q=1721929 | R=r | S=1771052 | U=1861134 | W=Exports
+r101: D=Balance | E=-7210471 | F=-7776734 | G=-8367707 | H=-8347598 | I=-7539104 | J=-8873547 | K=r | M=-2139890 | N=r | O=-2452212 | P=r | Q=-2235740 | R=r | S=-3339601 | U=-3271421 | W=Balance
+r102: (blank)
+r103: (blank)
+r104: C=Wood sleepers (rail & tram) | D=Imports | E=11493 | F=24023 | G=27715 | H=23639 | I=34095 | J=32865 | K=r | M=10012 | N=r | O=9168 | P=r | Q=5836 | R=r | S=2538 | U=2765 | W=Imports | Z=Wood sleepers (rail & tram)
+r105: D=Exports | E=406 | F=437 | G=564 | H=332 | I=1232 | J=273 | M=54 | O=151 | Q=18 | S=292 | U=233 | W=Exports
+r106: (blank)
+r107: C=Building Stone : processed | D=Imports | E=202159 | F=227589 | G=214407 | H=238954 | I=189267 | J=290419 | K=r | M=69821 | N=r | O=83662 | P=r | Q=76718 | R=r | S=83272 | U=84824 | W=Imports | Z=Building Stone : processed
+r108: D=Exports | E=8911 | F=10738 | G=10152 | H=14148 | I=12136 | J=12603 | K=r | M=2974 | N=r | O=3287 | Q=3554 | S=2931 | U=2904 | W=Exports
+r109: (blank)
+r110: C=Slate Roofing Tiles* | D=Imports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Imports | Z=Slate Roofing Tiles*
+r111: D=Exports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Exports
+r112: (blank)
+r113: C=Other Slate Products* | D=Imports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Imports | Z=Other Slate Products*
+r114: D=Exports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Exports
+r115: (blank)
+r116: C=Slate Products* | D=Imports | E=82174 | F=90155 | G=98277 | H=102115 | I=100085 | J=112704 | K=r | M=30680 | N=r | O=28406 | P=r | Q=25628 | R=r | S=38064 | U=40355 | W=Imports | Z=Slate Products*
+r117: D=Exports | E=8507 | F=7531 | G=7272 | H=6472 | I=5802 | J=7714 | M=2060 | O=2112 | Q=1785 | S=1711 | U=2315 | W=Exports
+r118: (blank)
+r119: C=Portland Cement | D=Imports | E=101182 | F=103551 | G=103451 | H=113464 | I=112042 | J=336081 | K=r | M=85581 | N=r | O=93453 | P=r | Q=78018 | R=r | S=82197 | U=91756 | W=Imports | Z=Portland Cement
+r120: D=Exports | E=7226 | F=10963 | G=13776 | H=13390 | I=9616 | J=8782 | K=r | M=2311 | O=2610 | Q=1882 | S=1552 | U=1587 | W=Exports
+r121: (blank)
+r122: C=Other Cements | D=Imports | E=61573 | F=62630 | G=71723 | H=87441 | I=78881 | J=177655 | K=r | M=41594 | N=r | O=56909 | P=r | Q=44793 | R=r | S=21004 | U=23705 | W=Imports | Z=Other Cements
+r123: D=Exports | E=33352 | F=38927 | G=42432 | H=36701 | I=31958 | J=38608 | M=10998 | O=9783 | Q=9727 | S=8799 | U=11317 | W=Exports
+r124: (blank)
+r125: C=Steel Sheet Piling | D=Imports | E=67072 | F=68240 | G=69611 | H=69863 | I=77109 | J=70088 | K=r | M=16066 | N=r | O=25208 | P=r | Q=13815 | R=r | S=34795 | U=31509 | W=Imports | Z=Steel Sheet Piling
+r126: D=Exports | E=33725 | F=31848 | G=40553 | H=32828 | I=31446 | J=26863 | K=r | M=6393 | O=6799 | Q=8737 | R=r | S=6282 | U=6742 | W=Exports
+r127: (blank)
+r128: C=Ready-Mixed Concrete | D=Imports | E=5 | F=23 | G=28 | H=38 | I=62 | J=40 | K=r | M=28 | N=r | O=0 | Q=3 | S=48 | U=62 | W=Imports | Z=Ready-Mixed Concrete
+r129: D=Exports | E=2281 | F=1750 | G=2334 | H=2694 | I=2677 | J=4018 | M=1042 | O=1204 | Q=959 | S=511 | U=500 | W=Exports
+r130: (blank)
+r131: C=Concrete Reinforcing Bars | D=Imports | E=157560 | F=201187 | G=268593 | H=237789 | I=177122 | J=268272 | K=r | M=53808 | N=r | O=79199 | P=r | Q=95033 | R=r | S=108020 | U=113218 | W=Imports | Z=Concrete Reinforcing Bars
+r132: D=Exports | E=24476 | F=22390 | G=32244 | H=46668 | I=47990 | J=34838 | M=15883 | O=8063 | Q=5252 | S=10629 | U=5562 | W=Exports
+r133: (blank)
+r134: C=Mortars | D=Imports | E=11812 | F=9477 | G=12901 | H=11862 | I=24649 | J=19866 | K=r | M=5185 | N=r | O=5074 | P=r | Q=4779 | R=r | S=8305 | U=8899 | W=Imports | Z=Mortars
+r135: D=Exports | E=8483 | F=9301 | G=10356 | H=11454 | I=9751 | J=14587 | M=3913 | O=4256 | Q=4160 | S=4311 | U=4826 | W=Exports
+r136: (blank)
+r137: C=Clay Bricks | D=Imports | E=66966 | F=85248 | G=116032 | H=137431 | I=106521 | J=144606 | K=r | M=36143 | N=r | O=41383 | P=r | Q=38306 | R=r | S=71111 | U=71667 | W=Imports | Z=Clay Bricks
+r138: D=Exports | E=7435 | F=9037 | G=9158 | H=7421 | I=8488 | J=7629 | K=r | M=2120 | N=r | O=2197 | P=r | Q=2348 | R=r | S=7321 | U=2849 | W=Exports
+r139: (blank)
+r140: C=Clay Roofing Tiles | D=Imports | E=25998 | F=35085 | G=35139 | H=30592 | I=35191 | J=45378 | K=r | M=11717 | N=r | O=10061 | P=r | Q=11007 | R=r | S=12460 | U=14003 | W=Imports | Z=Clay Roofing Tiles
+r141: D=Exports | E=300 | F=401 | G=419 | H=453 | I=788 | J=1007 | M=274 | O=304 | Q=226 | S=378 | U=451 | W=Exports
+r142: (blank)
+r143: C=Clay Pipes | D=Imports | E=1548 | F=1579 | G=1567 | H=1886 | I=743 | J=348 | K=r | M=20 | O=89 | P=r | Q=43 | R=r | S=27 | U=61 | W=Imports | Z=Clay Pipes
+r144: D=Exports | E=4485 | F=3743 | G=4356 | H=5064 | I=2467 | J=1882 | M=336 | O=573 | Q=412 | S=574 | U=907 | W=Exports
+r145: (blank)
+r146: C=Other Clay Products | D=Imports | E=15961 | F=15209 | G=13453 | H=7621 | I=8814 | J=9401 | K=r | M=2266 | N=r | O=2710 | P=r | Q=2834 | R=r | S=1343 | U=1525 | W=Imports | Z=Other Clay Products
+r147: D=Exports | E=2897 | F=2605 | G=2236 | H=2660 | I=2183 | J=709 | K=r | M=114 | O=203 | Q=244 | R=r | S=237 | U=337 | W=Exports
+r148: (blank)
+r149: C=Concrete Blocks & Bricks | D=Imports | E=30327 | F=31847 | G=32542 | H=29954 | I=35571 | J=40935 | K=r | M=10451 | N=r | O=7474 | P=r | Q=10321 | R=r | S=11200 | U=10990 | W=Imports | Z=Concrete Blocks & Bricks
+r150: D=Exports | E=7474 | F=7184 | G=10273 | H=9793 | I=8849 | J=8707 | M=2784 | O=2279 | Q=2317 | S=2673 | U=2811 | W=Exports
+r151: (blank)
+r152: C=Concrete Roofing Tiles* | D=Imports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Imports | Z=Concrete Roofing Tiles*
+r153: D=Exports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Exports
+r154: (blank)
+r155: C=Other Concrete Tiles & Paving* | D=Imports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Imports | Z=Other Concrete Tiles & Paving*
+r156: D=Exports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Exports
+r157: (blank)
+r158: C=Concrete Tiles and Pavings* | D=Imports | E=29353 | F=36770 | G=47933 | H=46713 | I=32153 | J=62527 | K=r | M=13496 | N=r | O=19659 | P=r | Q=17650 | R=r | S=29761 | U=28564 | W=Imports | Z=Concrete Tiles and Pavings*
+r159: D=Exports | E=15311 | F=16560 | G=47933 | H=19414 | I=19606 | J=19471 | M=5428 | O=5545 | Q=4949 | S=5333 | U=5653 | W=Exports
+r160: (blank)
+r161: C=Prefabricated Concrete Products | D=Imports | E=138716 | F=116266 | G=106837 | H=86939 | I=60925 | J=90224 | K=r | M=22610 | N=r | O=20646 | P=r | Q=24238 | R=r | S=31022 | U=39868 | W=Imports | Z=Prefabricated Concrete Products
+r162: D=Exports | E=2239 | F=4758 | G=7393 | H=9062 | I=7766 | J=7707 | M=2180 | O=2456 | Q=2118 | S=2631 | U=5572 | W=Exports
+r163: (blank)
+r164: C=Concrete Pipes | D=Imports | E=124946 | F=142585 | G=147565 | H=162552 | I=110550 | J=213017 | K=r | M=52152 | N=r | O=57788 | P=r | Q=54318 | R=r | S=58056 | U=54158 | W=Imports | Z=Concrete Pipes
+r165: D=Exports | E=47342 | F=46733 | G=37531 | H=30513 | I=27285 | J=30991 | M=7672 | O=7516 | Q=9725 | S=9223 | U=8081 | W=Exports
+r166: (blank)
+r167: M=* Due to changes to in European Commission product classifications Slate Roofing Tiles and...
+r168: M=Similarly, Concrete Roofing Tiles and Other Concrete Tiles and Pavings have been combined.
+r169: (blank)
+r170: (blank)
+r171: (blank)
+r172: (blank)
+r173: (blank)
+r174: A=EXTERNAL TRADE | Z=EXTERNAL TRADE
+r175: (blank)
+r176: A=Table 14 : Value of Overseas Trade in Selected Materials and Components
+r177: C=for Constructional Use : Imports (cif) & Exports (fob)
+r178: (blank)
+r179: (blank)
+r180: A=United Kingdom | J=Current Prices (£'000) | Z=Current Prices (£'000)
+r181: (blank)
+r182: E=2016 | F=2017 | G=2018 | H=2019 | I=2020 | J=2021 | M=2021 | S=2022
+r183: M=Q2 | O=Q3 | Q=Q4 | S=Q1 | U=Q2
+r184: (blank)
+r185: B=Products & Components (continued) | X=Products & Components (continued)
+r186: (blank)
+r187: (blank)
+r188: C=Structural Units (steel) | D=Imports | E=314887 | F=179194 | G=784912 | H=468356 | I=430791 | J=460839 | K=r | M=73533 | N=r | O=154135 | P=r | Q=167300 | R=r | S=224132 | U=201847 | W=Imports | Z=Structural Units (steel)
+r189: D=Exports | E=184667 | F=192728 | G=190175 | H=247791 | I=153455 | J=291831 | M=60291 | O=68314 | Q=75419 | S=68041 | U=92703 | W=Exports
+r190: (blank)
+r191: C=Structural Units (aluminium) | D=Imports | E=355628 | F=308660 | G=412373 | H=506197 | I=437048 | J=331566 | K=r | M=78763 | N=r | O=89886 | P=r | Q=99856 | R=r | S=93351 | U=110666 | W=Imports | Z=Structural Units (aluminium)
+r192: D=Exports | E=62573 | F=76696 | G=98808 | H=77947 | I=72532 | J=74830 | M=18534 | O=18008 | Q=21570 | S=19280 | U=18636 | W=Exports
+r193: (blank)
+r194: C=Steel Tubes & Hollow Sections | D=Imports | E=145661 | F=182169 | G=165142 | H=167081 | I=116711 | J=167487 | K=r | M=42305 | N=r | O=45066 | P=r | Q=44868 | R=r | S=61094 | U=54144 | W=Imports | Z=Steel Tubes & Hollow Sections
+r195: D=Exports | E=68814 | F=88760 | G=93565 | H=102217 | I=89886 | J=119533 | K=r | M=30210 | N=r | O=34840 | P=r | Q=33307 | R=r | S=40659 | U=43076 | W=Exports
+r196: (blank)
+r197: C=Bituminous Roofing Felt* | D=Imports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Imports | Z=Bituminous Roofing Felt*
+r198: D=Exports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Exports
+r199: (blank)
+r200: C=Other Asphalt products* | D=Imports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Imports | Z=Other Asphalt products*
+r201: D=Exports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Exports
+r202: (blank)
+r203: C=Asphalt Products* | D=Imports | E=64877 | F=73520 | G=77035 | H=94287 | I=90544 | J=75962 | K=r | M=21833 | N=r | O=19674 | P=r | Q=16798 | R=r | S=20476 | U=23484 | W=Imports | Z=Asphalt Products*
+r204: D=Exports | E=11516 | F=9589 | G=10359 | H=13771 | I=12262 | J=9936 | M=2894 | O=2438 | Q=2434 | S=2288 | U=3032 | W=Exports
+r205: (blank)
+r206: C=Mineral Insulating Materials | D=Imports | E=106547 | F=124026 | G=143407 | H=135688 | I=109779 | J=131711 | K=r | M=33153 | N=r | O=36068 | P=r | Q=30837 | R=r | S=38699 | U=38982 | W=Imports | Z=Mineral Insulating Materials
+r207: D=Exports | E=162242 | F=190839 | G=196774 | H=211036 | I=178989 | J=214258 | K=r | M=57376 | O=52929 | Q=54892 | R=r | S=57574 | U=69906 | W=Exports
+r208: (blank)
+r209: C=Glass Fibre** | D=Imports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Imports | Z=Glass Fibre**
+r210: D=Exports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Exports
+r211: (blank)
+r212: C=Fibre Cement Products | D=Imports | E=72723 | F=83967 | G=80024 | H=86056 | I=86423 | J=110782 | K=r | M=30159 | N=r | O=27392 | P=r | Q=30652 | R=r | S=31522 | U=28032 | W=Imports | Z=Fibre Cement Products
+r213: D=Exports | E=10836 | F=11831 | G=9282 | H=11405 | I=4819 | J=5561 | M=1162 | O=1472 | Q=1480 | S=2308 | U=2148 | W=Exports
+r214: (blank)
+r215: C=Building Plasters1 | D=Imports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Imports | Z=Building Plasters1
+r216: D=Exports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Exports
+r217: (blank)
+r218: C=Plasters1 | D=Imports | E=11498 | F=24626 | G=25268 | H=20252 | I=28101 | J=28755 | K=r | M=7563 | N=r | O=6732 | P=r | Q=5898 | R=r | S=20211 | U=9799 | W=Imports | Z=Plasters1
+r219: D=Exports | E=9345 | F=12458 | G=15254 | H=15128 | I=12046 | J=15831 | M=4030 | O=4227 | Q=4216 | S=4341 | U=3800 | W=Exports
+r220: (blank)
+r221: C=Plasterboard | D=Imports | E=33957 | F=47639 | G=47489 | H=60433 | I=52268 | J=53843 | K=r | M=12805 | N=r | O=16914 | P=r | Q=14453 | R=r | S=20706 | U=22458 | W=Imports | Z=Plasterboard
+r222: D=Exports | E=12884 | F=15477 | G=16789 | H=21222 | I=14377 | J=16451 | M=3757 | O=4792 | Q=4305 | S=4898 | U=6150 | W=Exports
+r223: (blank)
+r224: C=Copper Pipes | D=Imports | E=243618 | F=303881 | G=319449 | H=329345 | I=264305 | J=185848 | K=r | M=46189 | N=r | O=50722 | P=r | Q=44845 | R=r | S=47673 | U=43595 | W=Imports | Z=Copper Pipes
+r225: D=Exports | E=89153 | F=128700 | G=128890 | H=103153 | I=97577 | J=69130 | M=18236 | O=17144 | Q=17952 | S=15885 | U=16610 | W=Exports
+r226: (blank)
+r227: C=Lead Pipes & Fittings** | D=Imports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Imports | Z=Lead Pipes & Fittings**
+r228: D=Exports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Exports
+r229: (blank)
+r230: C=Zinc Pipes & Fittings* | D=Imports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Imports | Z=Zinc Pipes & Fittings*
+r231: D=Exports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Exports
+r232: (blank)
+r233: C=Other Zinc Building Products* | D=Imports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Imports | Z=Other Zinc Building Products*
+r234: D=Exports | E=: | F=: | G=: | H=: | I=: | J=: | M=: | O=: | Q=: | S=: | U=: | W=Exports
+r235: (blank)
+r236: C=Zinc Building Products* | D=Imports | E=21071 | F=23385 | G=28284 | H=20236 | I=12149 | J=17230 | K=r | M=4705 | N=r | O=4374 | P=r | Q=4459 | R=r | S=5916 | U=5167 | W=Imports | Z=Zinc Building Products*
+r237: D=Exports | E=36537 | F=43660 | G=50190 | H=46846 | I=12149 | J=43447 | M=8710 | O=11255 | Q=11349 | S=10648 | U=10693 | W=Exports
+r238: (blank)
+r239: C=Plastic Pipes | D=Imports | E=135985 | F=153533 | G=180619 | H=199580 | I=205136 | J=286311 | K=r | M=72809 | N=r | O=74914 | P=r | Q=71555 | R=r | S=84272 | U=90434 | W=Imports | Z=Plastic Pipes
+r240: D=Exports | E=169877 | F=179551 | G=200815 | H=208114 | I=206508 | J=345700 | K=r | M=86656 | O=91453 | Q=92434 | R=r | S=98203 | U=111889 | W=Exports
+r241: (blank)
+r242: C=Other Plastic Building Products | D=Imports | E=236608 | F=278267 | G=281008 | H=292647 | I=296469 | J=394405 | K=r | M=97988 | N=r | O=105273 | P=r | Q=98471 | R=r | S=108008 | U=103402 | W=Imports | Z=Other Plastic Building Products
+r243: D=Exports | E=136731 | F=158179 | G=177535 | H=183960 | I=167035 | J=188585 | K=r | M=48325 | O=46760 | P=r | Q=52877 | R=r | S=53983 | U=57784 | W=Exports
+r244: (blank)
+r245: C=Builders Ironmongery | D=Imports | E=386506 | F=451700 | G=493945 | H=529226 | I=445034 | J=553654 | K=r | M=131688 | N=r | O=142383 | P=r | Q=139010 | R=r | S=162560 | U=141105 | W=Imports | Z=Builders Ironmongery
+r246: D=Exports | E=164424 | F=225751 | G=231937 | H=264240 | I=211737 | J=217246 | K=r | M=57300 | N=r | O=46113 | P=r | Q=59560 | R=r | S=58087 | U=56141 | W=Exports
+r247: (blank)
+r248: C=Nails & Screws | D=Imports | E=80506 | F=86634 | G=92634 | H=94145 | I=77724 | J=102739 | K=r | M=25410 | N=r | O=26948 | P=r | Q=27866 | R=r | S=42392 | U=40548 | W=Imports | Z=Nails & Screws
+r249: D=Exports | E=8752 | F=10051 | G=11408 | H=10566 | I=11278 | J=11654 | M=2545 | O=3476 | Q=3816 | S=3953 | U=5039 | W=Exports
+r250: (blank)
+r251: C=Mastics, Putty | D=Imports | E=210808 | F=222507 | G=246691 | H=235684 | I=220029 | J=255702 | K=r | M=65555 | N=r | O=67200 | P=r | Q=60055 | R=r | S=88750 | U=89274 | W=Imports | Z=Mastics, Putty
+r252: D=Exports | E=161286 | F=178310 | G=202546 | H=219136 | I=211525 | J=234120 | M=61759 | O=60183 | Q=57628 | S=58266 | U=62916 | W=Exports
+r253: (blank)
+r254: C=Paints & Varnishes | D=Imports | E=477875 | F=545870 | G=539296 | H=522156 | I=490170 | J=471871 | K=r | M=124335 | N=r | O=121921 | P=r | Q=112944 | R=r | S=144573 | U=145394 | W=Imports | Z=Paints & Varnishes
+r255: D=Exports | E=608147 | F=669195 | G=716884 | H=751684 | I=687935 | J=768444 | K=r | M=205190 | N=r | O=198610 | P=r | Q=190591 | R=r | S=204439 | U=211585 | W=Exports
+r256: (blank)
+r257: M=* Due to changes to in European Commission product classifications Bituminous Roofing Felt...
+r258: A=1 From Q1 2010 onwards the Plasters category will contain Building Plaster and Other Plast... | M=Similarly, Zinc Pipes & Fittings and Other Zinc Building Products have been combined.
+r259: A=collected. | M=** Data for Lead Pipes and Fittings and Glass Fibre are no longer collected.
+r260: (blank)
+r261: (blank)
+r262: (blank)
+r263: (blank)
+r264: (blank)
+r265: A=EXTERNAL TRADE | Z=EXTERNAL TRADE
+r266: (blank)
+r267: A=Table 14 : Value of Overseas Trade in Selected Materials and Components
+r268: C=for Constructional Use : Imports (cif) & Exports (fob)
+r269: (blank)
+r270: (blank)
+r271: A=United Kingdom | J=Current Prices (£'000) | Z=Current Prices (£'000)
+r272: (blank)
+r273: E=2016 | F=2017 | G=2018 | H=2019 | I=2020 | J=2021 | M=2021 | S=2022
+r274: M=Q2 | O=Q3 | Q=Q4 | S=Q1 | U=Q2
+r275: (blank)
+r276: B=Products & Components (continued) | X=Products & Components (continued)
+r277: (blank)
+r278: (blank)
+r279: C=Unglazed Ceramic Tiles | D=Imports | E=76768 | F=359291 | G=328391 | H=365387 | I=339715 | J=443694 | K=r | M=127476 | N=r | O=117174 | P=r | Q=99678 | R=r | S=190722 | U=225358 | W=Imports | Z=Unglazed Ceramic Tiles
+r280: D=Exports | E=4726 | F=22498 | G=20862 | H=15871 | I=18722 | J=12106 | K=r | M=3376 | N=r | O=3284 | P=r | Q=3041 | R=r | S=3419 | U=3551 | W=Exports
+r281: (blank)
+r282: C=Glazed Ceramic Tiles | D=Imports | E=229910 | F=0 | G=0 | H=0 | I=0 | J=0 | M=0 | O=0 | Q=0 | S=0 | U=0 | W=Imports | Z=Glazed Ceramic Tiles2
+r283: D=Exports | E=15967 | F=0 | G=0 | H=0 | I=0 | J=0 | M=0 | O=0 | Q=0 | S=0 | U=0 | W=Exports
+r284: (blank)
+r285: C=Ceramic Sanitaryware | D=Imports | E=211761 | F=223463 | G=215855 | H=239905 | I=188398 | J=261340 | K=r | M=63267 | N=r | O=66683 | P=r | Q=62202 | R=r | S=67940 | U=64706 | W=Imports | Z=Ceramic Sanitaryware
+r286: D=Exports | E=31926 | F=36163 | G=40118 | H=41436 | I=33416 | J=41668 | K=r | M=9430 | O=15806 | Q=8851 | R=r | S=9627 | U=9274 | W=Exports
+r287: (blank)
+r288: C=Plastic Sanitaryware | D=Imports | E=147671 | F=163898 | G=168461 | H=173206 | I=157997 | J=209312 | K=r | M=51286 | N=r | O=54452 | P=r | Q=53077 | R=r | S=61319 | U=58463 | W=Imports | Z=Plastic Sanitaryware
+r289: D=Exports | E=54262 | F=61389 | G=65988 | H=66016 | I=55157 | J=47808 | M=12954 | O=11359 | Q=11439 | S=13605 | U=13471 | W=Exports
+r290: (blank)
+r291: C=Metal Sanitaryware | D=Imports | E=144313 | F=171007 | G=157017 | H=152477 | I=129026 | J=174935 | K=r | M=42613 | N=r | O=46007 | P=r | Q=44865 | R=r | S=50560 | U=48219 | W=Imports | Z=Metal Sanitaryware
+r292: D=Exports | E=44020 | F=45863 | G=45732 | H=41637 | I=40933 | J=36140 | M=9322 | O=9582 | Q=9382 | S=10156 | U=10343 | W=Exports
+r293: (blank)
+r294: C=Flat Glass | D=Imports | E=69236 | F=63909 | G=71916 | H=56990 | I=48341 | J=106023 | K=r | M=31776 | N=r | O=29588 | P=r | Q=28067 | R=r | S=19368 | U=17264 | W=Imports | Z=Flat Glass
+r295: D=Exports | E=24907 | F=30738 | G=30631 | H=27942 | I=30322 | J=35591 | M=9731 | O=7520 | Q=9921 | S=11279 | U=12742 | W=Exports
+r296: (blank)
+r297: C=Other Glass Products | D=Imports | E=92256 | F=106388 | G=122532 | H=134212 | I=124397 | J=118546 | K=r | M=29048 | N=r | O=29638 | P=r | Q=30009 | R=r | S=43952 | U=45227 | W=Imports | Z=Other Glass Products
+r298: D=Exports | E=33141 | F=37574 | G=43421 | H=52960 | I=54145 | J=39314 | M=9417 | O=9875 | Q=9964 | S=9971 | U=9956 | W=Exports
+r299: (blank)
+r300: C=Wood Veneers | D=Imports | E=34648 | F=26450 | G=29312 | H=20093 | I=21538 | J=17646 | K=r | M=4429 | N=r | O=3863 | P=r | Q=4514 | R=r | S=6849 | U=8155 | W=Imports | Z=Wood Veneers
+r301: D=Exports | E=5783 | F=4814 | G=3581 | H=3461 | I=3067 | J=3330 | M=1247 | O=924 | Q=610 | S=498 | U=833 | W=Exports
+r302: (blank)
+r303: C=Wood Mouldings | D=Imports | E=67647 | F=64155 | G=64276 | H=55240 | I=53237 | J=100284 | K=r | M=26406 | N=r | O=26820 | P=r | Q=25221 | R=r | S=40778 | U=43799 | W=Imports | Z=Wood Mouldings
+r304: D=Exports | E=9545 | F=12038 | G=17062 | H=17452 | I=17210 | J=21601 | M=5860 | O=6007 | Q=5579 | S=5649 | U=5844 | W=Exports
+r305: (blank)
+r306: C=Wood Block Flooring | D=Imports | E=182219 | F=220274 | G=180494 | H=193649 | I=152672 | J=232965 | K=r | M=56242 | N=r | O=61110 | P=r | Q=58340 | R=r | S=69279 | U=73166 | W=Imports | Z=Wood Block Flooring
+r307: D=Exports | E=9981 | F=10318 | G=12675 | H=10383 | I=9975 | J=17761 | K=r | M=4343 | O=5030 | Q=3953 | R=r | S=3965 | U=3747 | W=Exports
+r308: (blank)
+r309: C=Other Builder's Woodwork | D=Imports | E=130673 | F=153461 | G=134493 | H=152560 | I=146653 | J=12872 | K=r | M=3034 | N=r | O=3562 | P=r | Q=3891 | R=r | S=72298 | U=77336 | W=Imports | Z=Other Builder's Woodwork
+r310: D=Exports | E=13128 | F=17039 | G=15782 | H=16536 | I=14418 | J=1370 | K=r | M=426 | N=r | O=306 | P=r | Q=424 | R=r | S=9602 | U=8889 | W=Exports
+r311: (blank)
+r312: C=Windows (wood) | D=Imports | E=176592 | F=198835 | G=204034 | H=207409 | I=187431 | J=0 | K=r | M=0 | N=r | O=0 | P=r | Q=0 | R=r | S=60504 | U=65327 | W=Imports | Z=Windows (wood)
+r313: D=Exports | E=12168 | F=12041 | G=13075 | H=10737 | I=12005 | J=0 | K=r | M=0 | N=r | O=0 | P=r | Q=0 | R=r | S=637 | U=555 | W=Exports
+r314: (blank)
+r315: C=Doors (wood) | D=Imports | E=253717 | F=260881 | G=260979 | H=272113 | I=237836 | J=0 | K=r | M=0 | N=r | O=0 | P=r | Q=0 | R=r | S=98591 | U=103890 | W=Imports | Z=Doors (wood)
+r316: D=Exports | E=19948 | F=20203 | G=32963 | H=30966 | I=25958 | J=0 | K=r | M=0 | N=r | O=0 | P=r | Q=0 | R=r | S=3061 | U=3974 | W=Exports
+r317: (blank)
+r318: C=Doors & Windows (steel) | D=Imports | E=54702 | F=63021 | G=66576 | H=77091 | I=67687 | J=95753 | K=r | M=23952 | N=r | O=25953 | P=r | Q=23623 | R=r | S=33569 | U=29084 | W=Imports | Z=Doors & Windows (steel)
+r319: D=Exports | E=32971 | F=34182 | G=34326 | H=38987 | I=39516 | J=48934 | M=11078 | O=10775 | Q=14418 | S=12307 | U=14434 | W=Exports
+r320: (blank)
+r321: C=Doors & Windows (aluminium) | D=Imports | E=92369 | F=128564 | G=155043 | H=137473 | I=134988 | J=164975 | K=r | M=45810 | N=r | O=41870 | P=r | Q=40935 | R=r | S=60340 | U=64432 | W=Imports | Z=Doors & Windows (aluminium)
+r322: D=Exports | E=24770 | F=31516 | G=35900 | H=40377 | I=25743 | J=34972 | K=r | M=8802 | O=8521 | Q=10633 | R=r | S=8949 | U=10021 | W=Exports
+r323: (blank)
+r324: C=Doors & Windows (plastic) | D=Imports | E=70187 | F=79104 | G=93544 | H=104088 | I=81994 | J=119062 | K=r | M=26012 | N=r | O=37685 | P=r | Q=27152 | R=r | S=25053 | U=25776 | W=Imports | Z=Doors & Windows (plastic)
+r325: D=Exports | E=35657 | F=37585 | G=39599 | H=41187 | I=38342 | J=51714 | K=r | M=12710 | O=14922 | Q=15838 | R=r | S=12888 | U=15593 | W=Exports
+r326: (blank)
+r327: C=Cork Tiles | D=Imports | E=1061 | F=1082 | G=1111 | H=1500 | I=1213 | J=725 | K=r | M=131 | N=r | O=98 | P=r | Q=249 | R=r | S=1362 | U=1511 | W=Imports | Z=Cork Tiles
+r328: D=Exports | E=2075 | F=2445 | G=2099 | H=2696 | I=2135 | J=2024 | M=572 | O=431 | Q=594 | S=517 | U=566 | W=Exports
+r329: (blank)
+r330: C=Linoleum Floor Coverings | D=Imports | E=405910 | F=472668 | G=485706 | H=545328 | I=560019 | J=672092 | K=r | M=179624 | N=r | O=184340 | P=r | Q=163803 | R=r | S=186676 | U=190007 | W=Imports | Z=Linoleum Floor Coverings
+r331: D=Exports | E=254686 | F=298418 | G=321021 | H=317504 | I=277659 | J=305371 | K=r | M=78493 | O=74771 | Q=79763 | R=r | S=86527 | U=94448 | W=Exports
+r332: (blank)
+r333: C=Wallpaper | D=Imports | E=65756 | F=74965 | G=84113 | H=93189 | I=91375 | J=63367 | K=r | M=15715 | N=r | O=14958 | P=r | Q=13869 | R=r | S=12391 | U=12119 | W=Imports | Z=Wallpaper
+r334: D=Exports | E=84422 | F=81229 | G=77000 | H=85069 | I=75252 | J=74448 | M=19102 | O=17571 | Q=19644 | S=18319 | U=19758 | W=Exports
+r335: (blank)
+r336: C=Textile Wall Coverings | D=Imports | E=6559 | F=7728 | G=6531 | H=6123 | I=4297 | J=5128 | K=r | M=1199 | N=r | O=1734 | P=r | Q=1182 | R=r | S=1829 | U=2202 | W=Imports | Z=Textile Wall Coverings
+r337: D=Exports | E=984 | F=1499 | G=1474 | H=3146 | I=3952 | J=6385 | M=1391 | O=1632 | Q=1649 | S=1721 | U=1911 | W=Exports
+r338: (blank)
+r339: M=2 From Q1 2017 there is no breakdown between glazed and unglazed tiles. The total figures ...
+r340: (blank)
+r341: (blank)
+r342: (blank)
+r343: (blank)
+r344: (blank)
+r345: (blank)
+r346: A=EXTERNAL TRADE | Z=EXTERNAL TRADE
+r347: (blank)
+r348: A=Table 14 : Value of Overseas Trade in Selected Materials and Components
+r349: C=for Constructional Use : Imports (cif) & Exports (fob)
+r350: (blank)
+r351: A=United Kingdom | J=Current Prices (£'000) | Z=Current Prices (£'000)
+r352: (blank)
+r353: E=2016 | F=2017 | G=2018 | H=2019 | I=2020 | J=2021 | M=2021 | S=2022
+r354: M=Q2 | O=Q3 | Q=Q4 | S=Q1 | U=Q2
+r355: B=Products & Components (continued) | X=Products & Components (continued)
+r356: (blank)
+r357: C=Fitted Kitchens (assembled) | D=Imports | E=73920 | F=86086 | G=68062 | H=76419 | I=83002 | J=136719 | K=r | M=31568 | N=r | O=36504 | P=r | Q=38359 | R=r | S=63749 | U=67121 | W=Imports | Z=Fitted Kitchens (assembled)
+r358: D=Exports | E=17903 | F=30396 | G=33435 | H=25195 | I=23303 | J=23877 | K=r | M=4480 | N=r | O=6325 | P=r | Q=5334 | R=r | S=7504 | U=8760 | W=Exports
+r359: (blank)
+r360: C=Prefabricated Buildings (wood) | D=Imports | E=58783 | F=43658 | G=60042 | H=59176 | I=61971 | J=70020 | K=r | M=17500 | N=r | O=21445 | P=r | Q=17815 | R=r | S=38123 | U=37176 | W=Imports | Z=Prefabricated Buildings (wood)
+r361: D=Exports | E=4403 | F=7618 | G=7712 | H=10862 | I=11324 | J=19446 | M=3850 | O=6357 | Q=6883 | S=4874 | U=8041 | W=Exports
+r362: (blank)
+r363: C=Prefabricated Buildings (steel) | D=Imports | E=73410 | F=66669 | G=79487 | H=55949 | I=90745 | J=98564 | K=r | M=37962 | N=r | O=14280 | P=r | Q=17444 | R=r | S=33430 | U=36578 | W=Imports | Z=Prefabricated Buildings (steel)
+r364: D=Exports | E=61390 | F=62002 | G=84749 | H=58334 | I=44655 | J=67654 | M=20187 | O=15756 | Q=17483 | S=20480 | U=18201 | W=Exports
+r365: (blank)
+r366: C=Prefabricated Buildings (other) | D=Imports | E=47148 | F=48805 | G=74862 | H=63104 | I=91975 | J=109983 | K=r | M=23154 | N=r | O=37066 | P=r | Q=31258 | R=r | S=45083 | U=54678 | W=Imports | Z=Prefabricated Buildings (other)
+r367: D=Exports | E=11994 | F=21591 | G=15448 | H=23670 | I=25049 | J=36138 | M=10901 | O=10117 | Q=9129 | S=8363 | U=11203 | W=Exports
+r368: (blank)
+r369: C=Mobile Homes | D=Imports | E=1404 | F=36497 | G=3830 | H=2107 | I=1515 | J=4054 | M=2761 | O=569 | Q=429 | S=1199 | U=1914 | W=Imports | Z=Mobile Homes
+r370: D=Exports | E=10702 | F=5658 | G=10736 | H=14017 | I=10088 | J=13929 | M=2905 | O=3742 | Q=5002 | S=5798 | U=5533 | W=Exports
+r371: (blank)
+r372: C=Taps & Valves | D=Imports | E=410262 | F=443229 | G=425027 | H=443400 | I=367152 | J=451538 | K=r | M=99847 | N=r | O=124801 | P=r | Q=115421 | R=r | S=135352 | U=115628 | W=Imports | Z=Taps & Valves
+r373: D=Exports | E=106143 | F=119412 | G=104025 | H=124395 | I=102398 | J=105749 | M=25983 | O=29281 | Q=29792 | S=29360 | U=31518 | W=Exports
+r374: (blank)
+r375: C=Pumps (circulating) | D=Imports | E=47261 | F=38761 | G=65214 | H=76338 | I=64092 | J=71135 | K=r | M=15903 | N=r | O=14862 | P=r | Q=16959 | R=r | S=27810 | U=20792 | W=Imports | Z=Pumps (circulating)
+r376: D=Exports | E=10483 | F=13573 | G=8978 | H=9494 | I=4068 | J=2958 | M=1170 | O=718 | Q=408 | S=297 | U=542 | W=Exports
+r377: (blank)
+r378: C=Central Heating Boilers | D=Imports | E=624423 | F=640815 | G=664916 | H=622362 | I=550581 | J=576611 | K=r | M=146399 | N=r | O=138989 | P=r | Q=120464 | R=r | S=135163 | U=117331 | W=Imports | Z=Central Heating Boilers
+r379: D=Exports | E=110656 | F=152292 | G=180696 | H=171280 | I=159651 | J=188508 | M=43287 | O=46039 | Q=53114 | S=33896 | U=23181 | W=Exports
+r380: (blank)
+r381: C=Radiators | D=Imports | E=191200 | F=210206 | G=213025 | H=240469 | I=225483 | J=344747 | K=r | M=83155 | N=r | O=88387 | P=r | Q=91245 | R=r | S=81651 | U=77100 | W=Imports | Z=Radiators
+r382: D=Exports | E=45208 | F=49243 | G=50045 | H=40377 | I=33733 | J=19498 | M=5822 | O=4497 | Q=5645 | S=6404 | U=7238 | W=Exports
+r383: (blank)
+r384: C=Water Heaters | D=Imports | E=139385 | F=148614 | G=153555 | H=182645 | I=195521 | J=223827 | K=r | M=51133 | N=r | O=61127 | P=r | Q=55029 | R=r | S=49858 | U=52519 | W=Imports | Z=Water Heaters
+r385: D=Exports | E=65569 | F=71045 | G=73064 | H=68379 | I=70439 | J=64745 | M=17688 | O=16467 | Q=15695 | S=36030 | U=37488 | W=Exports
+r386: (blank)
+r387: C=Space Heaters | D=Imports | E=140966 | F=150464 | G=165358 | H=166675 | I=141695 | J=232779 | K=r | M=39766 | N=r | O=57595 | P=r | Q=89145 | R=r | S=72489 | U=43659 | W=Imports | Z=Space Heaters
+r388: D=Exports | E=32277 | F=40711 | G=47546 | H=56996 | I=57719 | J=54684 | M=13364 | O=11712 | Q=16424 | S=15305 | U=13390 | W=Exports
+r389: (blank)
+r390: C=Fan Systems | D=Imports | E=291210 | F=205348 | G=237937 | H=273399 | I=259549 | J=316365 | K=r | M=99369 | N=r | O=77620 | P=r | Q=60562 | R=r | S=93873 | U=126915 | W=Imports | Z=Fan Systems
+r391: D=Exports | E=129268 | F=84271 | G=106124 | H=140893 | I=129924 | J=123541 | K=r | M=29964 | O=34974 | P=r | Q=32057 | R=r | S=33773 | U=34578 | W=Exports
+r392: (blank)
+r393: C=Air Conditioning Equipment | D=Imports | E=585067 | F=663142 | G=659164 | H=665685 | I=551145 | J=737909 | K=r | M=172276 | N=r | O=168965 | P=r | Q=224691 | R=r | S=186508 | U=223714 | W=Imports | Z=Air Conditioning Equipment
+r394: D=Exports | E=340891 | F=374499 | G=412136 | H=403255 | I=330377 | J=388367 | K=r | M=112242 | O=91643 | Q=88155 | S=73900 | U=88713 | W=Exports
+r395: (blank)
+r396: C=Air Purifying Equipment | D=Imports | E=97383 | F=104833 | G=128375 | H=159602 | I=157560 | J=167454 | K=r | M=38289 | N=r | O=43998 | P=r | Q=41997 | R=r | S=64040 | U=56767 | W=Imports | Z=Air Purifying Equipment
+r397: D=Exports | E=280094 | F=253924 | G=277036 | H=284424 | I=260912 | J=287418 | M=67248 | O=75438 | Q=83204 | S=75260 | U=76799 | W=Exports
+r398: (blank)
+r399: C=Hand Driers | D=Imports | E=11919 | F=12887 | G=11929 | H=14341 | I=11707 | J=12583 | K=r | M=2810 | N=r | O=2954 | P=r | Q=3760 | R=r | S=3880 | U=3187 | W=Imports | Z=Hand Driers
+r400: D=Exports | E=2004 | F=2106 | G=1954 | H=2086 | I=1461 | J=1657 | M=313 | O=574 | Q=358 | S=350 | U=482 | W=Exports
+r401: (blank)
+r402: C=Meters | D=Imports | E=170651 | F=308905 | G=224724 | H=196336 | I=143352 | J=173788 | K=r | M=49401 | N=r | O=34204 | P=r | Q=48168 | R=r | S=47326 | U=47172 | W=Imports | Z=Meters
+r403: D=Exports | E=68224 | F=65336 | G=41624 | H=26543 | I=29795 | J=13626 | M=3215 | O=3254 | Q=4151 | S=2991 | U=3727 | W=Exports
+r404: (blank)
+r405: C=Plugs & Sockets | D=Imports | E=500148 | F=587447 | G=618573 | H=601923 | I=455745 | J=460249 | K=r | M=111396 | N=r | O=121707 | P=r | Q=122491 | R=r | S=138775 | U=133796 | W=Imports | Z=Plugs & Sockets
+r406: D=Exports | E=360391 | F=429684 | G=455606 | H=476377 | I=355998 | J=313885 | K=r | M=69232 | O=83388 | Q=101463 | S=101160 | U=74855 | W=Exports
+r407: (blank)
+r408: C=Electrical Wires | D=Imports | E=1722019 | F=1927463 | G=1902786 | H=1936389 | I=1862726 | J=2340775 | K=r | M=595545 | N=r | O=633224 | P=r | Q=571311 | R=r | S=675456 | U=693406 | W=Imports | Z=Electrical Wires
+r409: D=Exports | E=711411 | F=855361 | G=866414 | H=878601 | I=930027 | J=906850 | K=r | M=239806 | O=207054 | P=r | Q=240843 | R=r | S=213390 | U=225635 | W=Exports
+r410: (blank)
+r411: C=Electrical Insulators | D=Imports | E=42682 | F=50524 | G=40384 | H=44061 | I=28801 | J=26937 | K=r | M=6339 | N=r | O=6439 | P=r | Q=8641 | R=r | S=11079 | U=11347 | W=Imports | Z=Electrical Insulators
+r412: D=Exports | E=25494 | F=28415 | G=32638 | H=32033 | I=33562 | J=26507 | M=6138 | O=4985 | Q=7138 | S=5206 | U=6308 | W=Exports
+r413: (blank)
+r414: C=Lamps & Fittings | D=Imports | E=972629 | F=990825 | G=912344 | H=982957 | I=871286 | J=0 | K=r | M=0 | N=r | O=0 | P=r | Q=0 | R=r | S=179475 | U=155152 | W=Imports | Z=Lamps & Fittings
+r415: D=Exports | E=364805 | F=381091 | G=386994 | H=384563 | I=325571 | J=0 | K=r | M=0 | N=r | O=0 | P=r | Q=0 | R=r | S=53683 | U=55730 | W=Exports
+r416: (blank)
+r417: C=Fire & Security Alarms | D=Imports | E=199177 | F=214030 | G=294986 | H=307678 | I=245628 | J=272037 | K=r | M=65181 | N=r | O=62317 | P=r | Q=78092 | R=r | S=79805 | U=82616 | W=Imports | Z=Fire & Security Alarms
+r418: D=Exports | E=259129 | F=268974 | G=248992 | H=249645 | I=192386 | J=168390 | M=41772 | O=43678 | Q=42943 | S=41836 | U=44934 | W=Exports
+r419: (blank)
+r420: C=Lifts & Escalators | D=Imports | E=139702 | F=175643 | G=173792 | H=152111 | I=160319 | J=200947 | K=r | M=52314 | N=r | O=52775 | P=r | Q=50504 | R=r | S=55591 | U=51686 | W=Imports | Z=Lifts & Escalators
+r421: D=Exports | E=25693 | F=26868 | G=26693 | H=30718 | I=40289 | J=36414 | M=9289 | O=7975 | Q=8762 | S=10254 | U=9613 | W=Exports
+
+### Sheet "Table 15": 426 rows x 33 columns (Excel rows 1..426, columns A..AG)
+merged cells: Q84:W84, Q83:AD83
+(not shown in detail: do NOT ask about this sheet)
+r1: A=EXTERNAL TRADE | AG=EXTERNAL TRADE
+r2: (blank)
+r3: A=Table 15 : Value of EU* and Non-EU Trade in Selected Materials and Components
+r4: B=for Constructional Use : Imports (cif) & Exports (fob)

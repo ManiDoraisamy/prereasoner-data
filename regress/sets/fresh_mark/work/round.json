@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-28",
+ "rule": "every source downloaded and rendered with 3 or more questions that passed both checks; no split: the whole round is the mark's sample",
+ "sources": 64,
+ "survivors": 46,
+ "dropped": {
+  "fm_data_winnipeg_ca_building_energy_disclosure_project_informati": 2,
+  "fm_datahub_transportation_g_enhancing_microsimulation_models_for_improve": 2
+ },
+ "not_downloaded": [],
+ "not_generated": {
+  "fm_data_marincounty_gov_code_enforcement": 72913,
+  "fm_data_novascotia_ca_municipal_property_tax_rates": 76155,
+  "fm_uk_food_standards_agenc_food_standards_agency_non_consolidated_p": 2814,
+  "fm_uk_healthcare_quality_i_national_paediatric_diabetes_audit_npda": 192338,
+  "fm_uk_department_for_trans_gb_driving_licence_data": 207222,
+  "fm_uk_department_for_busin_building_materials_and_components_statis": 154825,
+  "fm_uk_food_standards_agenc_biotoxin_official_control_sampling_sched": 3560,
+  "fm_ca_immigration_refugees_operational_processing_monthly_ircc_upda": 84641,
+  "fm_qld_public_sector_commis_contact_with_lobbyists_register_public_s": 672,
+  "fm_qld_premier_and_cabinet_ministerial_office_workforce_data": 1914,
+  "fm_qld_premier_and_cabinet_ministerial_hospitality_costs": 1461,
+  "fm_sanantonio_311_city_services_311_service_calls": 3365,
+  "fm_www_imls_gov_state_library_administrative_agencies_survey": null,
+  "fm_www_mspb_gov_merit_principles_survey_data": 82193
+ },
+ "not_generated_rule": "a workbook is given to the generator when its rendering is 4,000 to 70,000 characters (smaller: too little to ask an aggregate of; larger: left out to hold the round near its budget); chars null: the rendering failed",
+ "left_out_for_licence": {
+  "fm_data_marincounty_gov_job_classifications_and_pay_rates": "Open Data Commons Open Database License (portal metadata)",
+  "fm_data_marincounty_gov_delegated_contracts": "Open Data Commons Open Database License (portal metadata)"
+ },
+ "left_out_for_licence_rule": "a file under a share-alike database licence is not copied here: every kept file is public domain or under an attribution-only open licence"
+}

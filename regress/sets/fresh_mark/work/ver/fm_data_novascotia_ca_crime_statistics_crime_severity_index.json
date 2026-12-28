@@ -1,0 +1,35 @@
+{
+ "id": "fm_data_novascotia_ca_crime_statistics_crime_severity_index",
+ "answers": [
+  {
+   "id": "fm_data_novascotia_ca_crime_statistics_crime_severity_index#1",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_novascotia_ca_crime_statistics_crime_severity_index.csv')\nresult = int((df['youth_crime_severity_index'] >= 100).sum())"
+  },
+  {
+   "id": "fm_data_novascotia_ca_crime_statistics_crime_severity_index#2",
+   "answer": "332.51",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_novascotia_ca_crime_statistics_crime_severity_index.csv')\nresult = float(df.loc[df['youth_violent_crime_severity_index'] > 100, 'youth_violent_crime_severity_index'].sum())"
+  },
+  {
+   "id": "fm_data_novascotia_ca_crime_statistics_crime_severity_index#3",
+   "answer": "32.58875",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_novascotia_ca_crime_statistics_crime_severity_index.csv')\nresult = float(df.loc[df['youth_non_violent_crime_severity_index'] < 50, 'youth_non_violent_crime_severity_index'].mean())"
+  },
+  {
+   "id": "fm_data_novascotia_ca_crime_statistics_crime_severity_index#4",
+   "answer": "372.61",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_novascotia_ca_crime_statistics_crime_severity_index.csv')\nresult = float(df.loc[df['youth_non_violent_crime_severity_index'] > 100, 'youth_non_violent_crime_severity_index'].sum())"
+  },
+  {
+   "id": "fm_data_novascotia_ca_crime_statistics_crime_severity_index#5",
+   "answer": "2010",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_novascotia_ca_crime_statistics_crime_severity_index.csv')\nmax_row = df.loc[df['youth_crime_severity_index'].idxmax()]\nresult = str(int(max_row['year']))"
+  },
+  {
+   "id": "fm_data_novascotia_ca_crime_statistics_crime_severity_index#6",
+   "answer": "Amherst, Nova Scotia, municipal [12001]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fm_data_novascotia_ca_crime_statistics_crime_severity_index.csv')\nfiltered = df[(df['year'] == 2010) & (df['geography'].str.contains('Amherst.*municipal|Bridgewater.*municipal', regex=True))]\nresult = str(filtered.loc[filtered['total_crime_severity_index'].idxmax(), 'geography'])"
+  }
+ ]
+}

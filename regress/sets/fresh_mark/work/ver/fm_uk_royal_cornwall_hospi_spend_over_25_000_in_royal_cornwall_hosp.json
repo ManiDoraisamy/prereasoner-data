@@ -1,0 +1,35 @@
+{
+ "id": "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp",
+ "answers": [
+  {
+   "id": "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp#1",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp.xlsx', sheet_name='JULY 2025', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('SUPPLIER NAME', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].dropna(subset=['SUPPLIER NAME'])\n\nresult = int((df['SUPPLIER NAME'].astype(str).str.strip().str.lower() == 'roche products ltd').sum())"
+  },
+  {
+   "id": "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp#2",
+   "answer": "89340.15",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp.xlsx', sheet_name='JULY 2025', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('EXPENSE AREA', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].dropna(subset=['EXPENSE AREA'])\n\nmask = df['EXPENSE AREA'].astype(str).str.strip().str.lower() == 'enteral feeds service'\nresult = float(pd.to_numeric(df.loc[mask, 'AMOUNT'], errors='coerce').sum())"
+  },
+  {
+   "id": "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp#3",
+   "answer": "88186.97",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp.xlsx', sheet_name='JULY 2025', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('SUPPLIER NAME', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].dropna(subset=['SUPPLIER NAME'])\n\nmask = df['SUPPLIER NAME'].astype(str).str.strip().str.lower() == 'edf energy'\nresult = float(pd.to_numeric(df.loc[mask, 'AMOUNT'], errors='coerce').mean())"
+  },
+  {
+   "id": "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp#4",
+   "answer": "264560.91",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp.xlsx', sheet_name='JULY 2025', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('EXPENSE TYPE', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].dropna(subset=['EXPENSE TYPE'])\n\nmask = df['EXPENSE TYPE'].astype(str).str.strip().str.lower() == 'electricity'\nresult = float(pd.to_numeric(df.loc[mask, 'AMOUNT'], errors='coerce').sum())"
+  },
+  {
+   "id": "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp#5",
+   "answer": "NHS RESOLUTION",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp.xlsx', sheet_name='JULY 2025', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('SUPPLIER NAME', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].dropna(subset=['AMOUNT', 'SUPPLIER NAME'])\n\ndf['AMOUNT_NUM'] = pd.to_numeric(df['AMOUNT'], errors='coerce')\nmax_row = df.loc[df['AMOUNT_NUM'].idxmax()]\nresult = str(max_row['SUPPLIER NAME']).strip()"
+  },
+  {
+   "id": "fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_royal_cornwall_hospi_spend_over_25_000_in_royal_cornwall_hosp.xlsx', sheet_name='JULY 2025', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('AMOUNT', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].dropna(subset=['AMOUNT'])\n\namounts = pd.to_numeric(df['AMOUNT'], errors='coerce')\nresult = 'yes' if (amounts < 0).any() else 'no'"
+  }
+ ]
+}

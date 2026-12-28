@@ -1,0 +1,35 @@
+{
+ "id": "fm_uk_stockport_metropolit_purchase_card_transactions",
+ "answers": [
+  {
+   "id": "fm_uk_stockport_metropolit_purchase_card_transactions#1",
+   "answer": "14",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_stockport_metropolit_purchase_card_transactions.xlsx', sheet_name='NOV 18')\nresult = int((df['Department where exp. Incurred'].str.strip().str.lower() == 'services to place').sum())"
+  },
+  {
+   "id": "fm_uk_stockport_metropolit_purchase_card_transactions#2",
+   "answer": "338.46",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_stockport_metropolit_purchase_card_transactions.xlsx', sheet_name='NOV 18')\nplanning_df = df[df['Service Category Label'].str.strip().str.lower() == 'planning services']\nresult = float(round(planning_df['Net Amount (\u00a3)'].sum(), 2))"
+  },
+  {
+   "id": "fm_uk_stockport_metropolit_purchase_card_transactions#3",
+   "answer": "159.38",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_stockport_metropolit_purchase_card_transactions.xlsx', sheet_name='NOV 18')\nsubset = df[df['Service Category Label'].str.strip().str.lower() == 'central services to the public']\nresult = float(round(subset['Net Amount (\u00a3)'].mean(), 2))"
+  },
+  {
+   "id": "fm_uk_stockport_metropolit_purchase_card_transactions#4",
+   "answer": "683.06",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_stockport_metropolit_purchase_card_transactions.xlsx', sheet_name='NOV 18')\nsubset = df[df['Service Category Label'].str.strip().str.lower() == 'highways & transport services']\nresult = float(round(subset['Net Amount (\u00a3)'].sum(), 2))"
+  },
+  {
+   "id": "fm_uk_stockport_metropolit_purchase_card_transactions#5",
+   "answer": "Services to People",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_stockport_metropolit_purchase_card_transactions.xlsx', sheet_name='NOV 18')\nresult = df.groupby('Department where exp. Incurred')['Net Amount (\u00a3)'].sum().idxmax()"
+  },
+  {
+   "id": "fm_uk_stockport_metropolit_purchase_card_transactions#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fm_uk_stockport_metropolit_purchase_card_transactions.xlsx', sheet_name='NOV 18')\nresult = 'yes' if (df['Net Amount (\u00a3)'] >= 1000).any() else 'no'"
+  }
+ ]
+}
