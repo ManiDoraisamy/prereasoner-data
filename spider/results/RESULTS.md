@@ -9,6 +9,54 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The launch engine on the public tests, Neon and Opus on the same questions: as served 1,204 of 1,439, Neon 1,189, Opus 1,210; HiTab's served answers fall below its first answers, 426 -> 410; WikiTableQuestions stopped at 489 of 1,000 by the spend cap (2026-12-29)
+
+The engine released on 2026-12-29 at 03:33 UTC (commit a268e99a, engine e2b87384, revisions `prereasoner-api-00649-rik` and
+`prereasoner-chat-00358-tuc`), Option 1 (`VECTORS=gemini-embedding-2`, `DECISIONS_MODEL=gemini-decision-2`, the retry by
+`gemini-4-neon`), read on the development machine from a clean checkout of 12367052, whose `engine/` is a268e99a's. The
+revision live since 04:33 UTC (9d0f9362, `prereasoner-api-00652-tis`) differs in `engine/` by the embedded page's sign-in,
+server and conversation files alone, none of which answers a question.
+
+Right answers, every column on the same questions under this commit's graders:
+
+| Set | Questions | Engine alone | Very likely wrong retried (production) | Likely wrong retried too | Gemini 4 Neon | Claude Opus 5.5 |
+|---|---:|---:|---:|---:|---:|---:|
+| DataBench test, files within the upload limit | 450 | 386 (85.8%) | 395 (87.8%) | 403 (89.6%) | 400 (88.9%) | 406 (90.2%) |
+| WikiTableQuestions test sample, **489 of its 1,000** | 489 | 390 (79.8%) | 399 (81.6%) | 407 (83.2%) | 414 (84.7%) | 414 (84.7%) |
+| HiTab test sample | 500 | 426 (85.2%) | 410 (82.0%) | 396 (79.2%) | 375 (75.0%) | 390 (78.0%) |
+| **The three, 1,439 questions** | **1,439** | **1,202 (83.5%)** | **1,204 (83.7%)** | **1,206 (83.8%)** | **1,189 (82.6%)** | **1,210 (84.1%)** |
+| Fresh dev round three, judge half (totals only) | 296 | 262 (88.5%) | 265 (89.5%) | 264 (89.2%) | not read | not read |
+
+- **WikiTableQuestions is not finished.** The run's API cap, $11.50, stopped it after 489 questions, in the sample's own
+  order; its row is those 489 for every column and is not the test's score. On all 1,000 Neon is right on 858 and Opus on 849.
+- **DataBench test** has 522 questions; 72 are on two files past the product's upload limit and are left out of every column.
+  Two of the 450 ended in an engine error and count as wrong: `db/070_OpenFoodFacts/10` (a closed question with 257 options)
+  and `db/070_OpenFoodFacts/13` (a date outside Python's range).
+- **Neon and Opus** each write one SQL query, asked on 2026-11-22 (DataBench, WikiTableQuestions) and 2026-12-08 (HiTab). Their
+  recorded queries were run again and graded here, with no new call (`<system>-regraded.jsonl.gz`).
+- **The judge half** is the keep gate's read of the same engine, `regress/sets/frozen_reads/2026-12-29-f40-judge.json`.
+
+**HiTab: the mark sends right answers to the retry, and the retry loses them.** Against 9a6eb2db (2026-12-25) on the same questions:
+
+| Set | Engine alone | Production | Likely wrong retried too | Very likely wrong, right at first | The retry won / lost |
+|---|---|---|---|---|---|
+| DataBench test (450) | 374 -> 386 | 391 -> 395 | 398 -> 403 | 3 of 34 -> 12 of 40 | 18 / 1 -> 16 / 7 |
+| WikiTableQuestions (489) | 378 -> 390 | 397 -> 399 | 408 -> 407 | 6 of 35 -> 8 of 25 | 22 / 3 -> 11 / 2 |
+| HiTab test (500) | 420 -> 426 | 423 -> 410 | 412 -> 396 | 5 of 20 -> 21 of 32 | 6 / 3 -> 0 / 16 |
+
+First answers rose on all three, 1,172 -> 1,202, and production fell, 1,211 -> 1,204: what the engine gained the marks gave back.
+9a6eb2db's DataBench counts are its record's (373, 390, 397) and one more in each, `db/074_Lift/25`, which its reader then graded
+wrong. The mark's formula file is the same at e47f0d2c, the release before, which this run did not read: which change
+did it is not shown here.
+
+**Spend**: $11.50 of API calls at list prices: 35,890 Decisions calls ($7.84) and 260 retry calls ($3.66); HiTab $5.06, DataBench
+$2.95, WikiTableQuestions $3.48. 9a6eb2db's paid WikiTableQuestions calls were put in the store after the first 46 questions, and a
+request equal to one of them was answered from it. The other 511 questions need about $3.70 to $4.70 more.
+
+Records: `regress/sets/public/records/launch-12367052/` with each set's stamp; calls `regress/sets/calls/launch-12367052-*`,
+`regress/sets/calls/kl-9a6eb2db-o1-wtq-test-*` and the same names under `regress/sets/public/calls/retry/`. Command:
+`python -m regress.run_public --run launch-12367052 --set hitab-test|databench-test|wtq-test --system prereasoner --cap 11.5`.
+
 ## Questions that name a currency are answered, and an average told of groups is each group's own: none of 1,960 never-read first answers moved, right 1,609 -> 1,609, wrong with no warning 137 -> 137: kept, no accuracy gain claimed (2026-12-29)
 
 Three changes on the engine as released on 2026-12-28 (main's 6fd307a6, engine 1d0fd107):
