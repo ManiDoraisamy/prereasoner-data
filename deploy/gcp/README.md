@@ -57,7 +57,8 @@ to that secret and Cloud SQL only for the initialization job, then removed.
 ## Run Directly
 
 Prerequisites are `gcloud`, Terraform 1.5 or newer, Python 3, Git, curl, a billing-enabled GCP
-project, and sufficient IAM permissions.
+project, and sufficient IAM permissions. A Linux x86-64 shell without Terraform, such as Cloud Shell, gets
+Terraform 1.15.8 from releases.hashicorp.com, checked against its published SHA-256.
 
 ```bash
 gcloud auth login --update-adc

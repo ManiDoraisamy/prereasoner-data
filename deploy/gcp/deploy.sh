@@ -48,6 +48,41 @@ need() {
   command -v "$1" >/dev/null 2>&1 || die "$1 is required"
 }
 
+readonly TERRAFORM_VERSION="1.15.8"     # the version CI's terraform job pins (.github/workflows/ci.yml)
+readonly TERRAFORM_ZIP_SHA256="d25ce7b6902013ad905db3d2eab0be4cd905887fe88b81a6171b8d5503c31f3d"     # HashiCorp's SHA256SUMS line for terraform_1.15.8_linux_amd64.zip
+
+# Cloud Shell no longer ships Terraform (found 2026-12-29), so the README's button stopped at "terraform is required".
+# Where none is installed, a Linux x86-64 shell fetches the pinned release, checks it against its published SHA-256
+# and uses it for this run; any other shell is asked to install Terraform.
+ensure_terraform() {
+  command -v terraform >/dev/null 2>&1 && return 0
+  [[ "$(uname -s)/$(uname -m)" == "Linux/x86_64" ]] || die "terraform is required: install Terraform ${TERRAFORM_VERSION} or newer"
+  local dir="${HOME}/.prereasoner/terraform-${TERRAFORM_VERSION}"
+  if [[ ! -x "${dir}/terraform" ]]; then
+    local zip
+    zip="$(mktemp)"
+    printf 'Terraform is not installed: fetching Terraform %s from releases.hashicorp.com\n' "$TERRAFORM_VERSION"
+    curl -fsSL -o "$zip" "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_amd64.zip" \
+      || { rm -f "$zip"; die "could not download Terraform ${TERRAFORM_VERSION}"; }
+    python3 - "$zip" "$dir" "$TERRAFORM_ZIP_SHA256" <<'PY' || { rm -f "$zip"; die "Terraform ${TERRAFORM_VERSION} does not match its published SHA-256"; }
+import hashlib
+import os
+import sys
+import zipfile
+
+path, folder, expected = sys.argv[1:]
+with open(path, "rb") as handle:
+    if hashlib.sha256(handle.read()).hexdigest() != expected:
+        sys.exit(1)
+os.makedirs(folder, exist_ok=True)
+zipfile.ZipFile(path).extract("terraform", folder)
+os.chmod(os.path.join(folder, "terraform"), 0o755)
+PY
+    rm -f "$zip"
+  fi
+  export PATH="${dir}:${PATH}"
+}
+
 while (($#)); do
   case "$1" in
     --project) PROJECT_ID="${2:-}"; shift 2 ;;
@@ -61,7 +96,8 @@ while (($#)); do
   esac
 done
 
-for command in gcloud terraform python3 curl git; do need "$command"; done
+for command in gcloud python3 curl git; do need "$command"; done
+ensure_terraform
 
 if [[ -z "$PROJECT_ID" ]]; then
   PROJECT_ID="$(gcloud config get-value project 2>/dev/null || true)"

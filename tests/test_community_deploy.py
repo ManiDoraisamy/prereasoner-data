@@ -1060,6 +1060,44 @@ def test_marketing_button_opens_the_pinned_public_walkthrough():
     assert href in _text("README.md")
 
 
+def test_a_shell_without_terraform_gets_the_pinned_release_checked_by_its_hash():
+    """Cloud Shell no longer ships Terraform (2026-12-29): the README's button stopped at "terraform is required". The
+    deployer fetches the version CI pins where none is installed and runs it only when its SHA-256 is HashiCorp's.
+    Negative: a download of other bytes stops the install and leaves no terraform behind."""
+    import shutil
+    import stat
+    import subprocess
+
+    deploy = _text("deploy/gcp/deploy.sh")
+    ci = _text(".github/workflows/ci.yml")
+    version = re.search(r'readonly TERRAFORM_VERSION="([0-9.]+)"', deploy).group(1)
+    assert f'terraform_version: "{version}"' in ci, "the deployer's Terraform is the one CI checks infra/ with"
+    assert re.search(r'readonly TERRAFORM_ZIP_SHA256="[0-9a-f]{64}"', deploy)
+    assert 'need "terraform"' not in deploy and "gcloud terraform python3" not in deploy
+    assert deploy.index("\nensure_terraform\n") < deploy.index('terraform -chdir="$ROOT/infra" init')
+
+    bash = shutil.which("bash")
+    if sys.platform == "win32" or not bash or not shutil.which("python3"):
+        print("  SKIP the download check needs a POSIX bash with python3")
+        return
+    start = deploy.index("die() {")
+    end = deploy.index("\n}\n", deploy.index("ensure_terraform() {")) + 3
+    with tempfile.TemporaryDirectory() as folder:
+        tools = Path(folder) / "bin"
+        tools.mkdir()
+        for name, body in (("curl", 'while [ "$1" != "-o" ]; do shift; done; printf "not terraform" > "$2"\n'),
+                           ("uname", '[ "$1" = "-s" ] && echo Linux || echo x86_64\n')):
+            (tools / name).write_text("#!/bin/sh\n" + body, encoding="utf-8")
+            (tools / name).chmod(stat.S_IRWXU)
+        python_dir = str(Path(shutil.which("python3")).parent)
+        script = deploy[start:end] + "\nensure_terraform\necho reached\n"
+        run = subprocess.run([bash, "-c", script], capture_output=True, text=True,
+                             env={"HOME": folder, "PATH": f"{tools}:{python_dir}:/usr/bin:/bin"})
+        assert run.returncode != 0 and "reached" not in run.stdout, run
+        assert "does not match its published SHA-256" in run.stderr, run.stderr
+        assert not list(Path(folder).rglob("terraform")), "a download that failed its hash left a terraform behind"
+
+
 TESTS = [
     test_bootstrap_plan_is_minimal_deterministic_and_non_shell,
     test_qid_world_projection_is_an_offline_atomic_transform,
@@ -1093,6 +1131,7 @@ TESTS = [
     test_cloud_build_steps_stay_within_the_argument_limit,
     test_a_first_install_selects_the_web_app_it_just_created,
     test_marketing_button_opens_the_pinned_public_walkthrough,
+    test_a_shell_without_terraform_gets_the_pinned_release_checked_by_its_hash,
 ]
 
 
