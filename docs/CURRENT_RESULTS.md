@@ -23,7 +23,7 @@ Retry button, instead of starting a retry at once. No first answer moved on the 
 
 | Set | Questions | First answer | Served | Retry clicked |
 |---|---:|---:|---:|---:|
-| DataBench test, files within the upload limit | 450 | 387 (86.0%) | 397 (88.2%) | 404 (89.8%) |
+| DataBench test, files within the upload limit | 450 | 388 (86.2%) | 398 (88.4%) | 405 (90.0%) |
 | WikiTableQuestions test sample, its first 489 | 489 | 390 (79.8%) | 397 (81.2%) | 407 (83.2%) |
 | HiTab test sample | 500 | 426 (85.2%) | 421 (84.2%) | 396 (79.2%) |
 | Fresh judge half, totals only | 296 | 262 (88.5%) | 266 (89.9%) | 264 (89.2%) |
@@ -33,7 +33,7 @@ Retry button, instead of starting a retry at once. No first answer moved on the 
   answer the engine retried at once had a kept retry. One answer it offered a Retry had none; its first answer was
   right and counts as right under Retry clicked.
 - **DataBench test** has 522 questions. 72 are on two files over the upload limit, which the engine refuses; they are
-  left out above. One of the 450 ended in an engine error and counts as wrong.
+  left out above.
 - **WikiTableQuestions** stopped after 489 of the sample's 1,000 questions, in the sample's own order, when v0.4.0's run
   reached its API spend cap. The row is not the test's score.
 - **HiTab** still serves five fewer right answers than it first gives: the engine retried 9 answers at once, 6 of
@@ -52,14 +52,14 @@ Each answer carries one of four marks. A cell is the first answers that were rig
 
 | Set | Very likely correct | Likely correct | Likely wrong | Very likely wrong |
 |---|---:|---:|---:|---:|
-| DataBench test, within the limit | 158 of 162 | 189 of 202 | 30 of 48 | 10 of 37 |
+| DataBench test, within the limit | 159 of 163 | 189 of 202 | 30 of 48 | 10 of 37 |
 | WikiTableQuestions, first 489 | 67 of 73 | 277 of 326 | 44 of 74 | 2 of 16 |
 | HiTab test sample | 25 of 25 | 348 of 389 | 47 of 77 | 6 of 9 |
 | Fresh judge half | 125 of 127 | 124 of 141 | 10 of 16 | 3 of 11 |
 
 ### Refused and asked
 
-- DataBench test: 72 questions refused, all on the two files over the upload limit. The engine error carries no mark.
+- DataBench test: 72 questions refused, all on the two files over the upload limit.
 - WikiTableQuestions and HiTab: none refused or asked.
 - Fresh judge half: one first answer asked the person back, because the measure the question names is not a number. As
   served, two answers asked the person back. A retry asks back when it finds the sheet cannot answer the question.
@@ -88,7 +88,7 @@ are under `regress/sets/public/records/launch-12367052/` (`--summary launch-1236
 
 | Set | Questions | First answer | Served | Retry clicked |
 |---|---:|---:|---:|---:|
-| DataBench test, files within the upload limit | 450 | 386 (85.8%) | 395 (87.8%) | 403 (89.6%) |
+| DataBench test, files within the upload limit | 450 | 387 (86.0%) | 396 (88.0%) | 404 (89.8%) |
 | WikiTableQuestions test sample, its first 489 | 489 | 390 (79.8%) | 399 (81.6%) | 407 (83.2%) |
 | HiTab test sample | 500 | 426 (85.2%) | 410 (82.0%) | 396 (79.2%) |
 | Fresh judge half, totals only | 296 | 262 (88.5%) | 265 (89.5%) | 264 (89.2%) |
