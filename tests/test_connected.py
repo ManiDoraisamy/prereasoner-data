@@ -3609,6 +3609,19 @@ def _census():
               ("name with the highest total score, a tie A to Z", dataclasses.replace(most, figure=False, tie=N.TIE_UP)),
               ("lines per 1,000 of score", Stated(Calc(Agg(N.COUNT, None, "t0"), N.OVER, Agg(N.SUM, score, "t0")), per=1000)),
               ("total score with the summary lines", Agg(N.SUM, score, "t0", summaries=True))]
+    # answers worked out whose sheets could not be laid out, so an error stood in their place: a figure told by its size
+    # beside a figure of other lines, a count of every line the sheet prints, and a longest run held against other lines (2026-12-29)
+    change, above_bob = RowArithmetic(bonus, "-", score), conditions["compare line"]
+    cases += [("size of the change of those above bob", Agg(N.SUM, change, "t0", (above_bob,), magnitude=True)),
+              ("largest change of those above the average", Rank(N.ENTITY_LINE, "t0", where=(conditions["above its average"],), measure=Size(change), shown=(name,))),
+              ("the change after bob by its size", Show("t0", (bonus,), (Equals(name, "bob"),), step=N.AFTER, magnitude=True)),
+              ("name with the largest change by size in the latest year", Rank(N.ENTITY_GROUP, "t0", where=(conditions["in its latest year"],), key=name, function=N.SUM, measure=change, by_size=True)),
+              ("top scorer by size of those above bob, a tie Z to A", Rank(N.ENTITY_LINE, "t0", where=(above_bob,), measure=Size(score), shown=(name,), tie=N.TIE_DOWN)),
+              ("every line of the sheet, its summary lines among them", Agg(N.COUNT, None, "t0", summaries=True)),
+              ("longest run in the latest year", Agg(N.LONGEST_RUN, None, "t0", (conditions["in its latest year"],))),
+              ("longest run above di", Agg(N.LONGEST_RUN, None, "t0", (CompareLine(score, N.GT, name, "di"),))),
+              ("lines after bob that score above di", Agg(N.COUNT, None, "t0", (conditions["line order"], CompareLine(score, N.GT, name, "di")))),
+              ("the line after the first one above the average", Show("t0", (name,), (conditions["above its average"],), step=N.AFTER))]
     # the sheet itself (2026-12-24): its own columns listed, then counted; its blank cells listed, then counted by column
     cases += [("number of columns", Agg(N.COLUMN_COUNT, None, "t0")),
               ("column with the most blank cells", Rank(N.ENTITY_PEER, "t0", blanks=True))]
@@ -4544,6 +4557,109 @@ def test_the_sheets_of_a_figure_in_a_size_say_what_they_hold() -> None:
     assert len(beside["rows"]) == 5 and {str(row[-1]) for row in beside["rows"]} == {"4"} and "Bob" in beside["columns"][-1], (beside["columns"], beside["rows"])
 
 
+def test_an_answer_held_against_other_lines_comes_with_its_sheets() -> None:
+    """"After April, which month had the biggest change?", "how many records are in the dataset" on a sheet with lines for the
+    whole state, "the longest streak above the average": each was worked out and then shown as an error, its sheets being
+    refused (a size beside another line's figure, a table no column is read of, a run held against other lines); until
+    2026-12-29, live too. By hand from the events: scores 7, 4, 9, 2 and 6, each bonus less its score -5, 1, -8, 6 and 0,
+    their average score 5.6, Di and Bo the latest year's. And what those sheets say: a figure beside two other lines' is
+    headed by its own line alone, a condition named inside another is named whole, the months of the lines before Bob's day
+    are months of Day, and a tie read Z to A shows each name once."""
+    catalog, uploads, cases = _census()
+    held = dict(cases) | {title: dataclasses.replace(dict(cases)["month with most events"], where=dict(cases)["events before Bob's"].where) for title in ("month with most events before bob",)}
+
+    def sheets(title) -> list:
+        trail = _trail_run(catalog, held[title])
+        response = _response(catalog, held[title], _served_record(catalog, held[title], trail))
+        assert not (broken := _census_breaks(response["views"], response, uploads)), (title, broken)
+        return response["views"]
+    for title, answer in (("size of the change of those above bob", 13), ("largest change of those above the average", "Cy"), ("the change after bob by its size", 1),
+                          ("name with the largest change by size in the latest year", "Di"), ("top scorer by size of those above bob, a tie Z to A", "Cy"), ("every line of the sheet, its summary lines among them", 5),
+                          ("longest run in the latest year", 2), ("longest run above di", 3), ("lines after bob that score above di", 2), ("the line after the first one above the average", "Bob"),
+                          ("month with most events before bob", "2024-01")):
+        last = sheets(title)[-1]
+        assert len(last["rows"]) == 1 and str(last["rows"][0][0]) == str(answer), (title, last["columns"], last["rows"])
+    tied = sheets("top scorer by size of those above bob, a tie Z to A")[-1]
+    assert tied["columns"].count("Name") == 1 and None not in tied["rows"][0], (tied["columns"], tied["rows"])
+    run = sheets("longest run above di")[-1]
+    assert (run.get("sheet_columns") or run["columns"]) == ["most lines in a row where Score > [Score where Name = 'Di'] and (Name is empty or Name != 'Di')"], run
+    placed = sheets("lines after bob that score above di")
+    after = [view["label"] for view in placed]
+    assert after[-2] == ("where row position > [row position where Name = 'Bob'] and (Name is empty or Name != 'Bob') and Score > [Score where Name = 'Di'] "
+                         "and (Name is empty or Name != 'Di')"), after
+    # Di's score stands beside each line, and Bob's place nowhere: another figure there is refused, and so is his name over hers
+    [beside] = [view for view in placed if view["op"] == "cross"]
+    title, owed_of = "lines after bob that score above di", _served_record(catalog, held["lines after bob that score above di"])
+    said = beside.get("sheet_columns") or beside["columns"]
+    assert said[-1] == "Score where Name = 'Di'" and {row[-1] for row in beside["rows"]} == {2}, (said, beside["rows"])
+    for wrong in ({"rows": [[*row[:-1], 4] for row in beside["rows"]]}, {"sheet_columns": [*said[:-1], "Score where Name = 'Bob'"]}, {"rows": beside["rows"][:-1]}):
+        damaged = [{**view, **wrong} if view is beside else view for view in placed]
+        assert any(beside["name"] in line for line in _census_breaks(damaged, _response(catalog, held[title], owed_of) | {"views": damaged}, uploads)), wrong
+    first = [view["label"] for view in sheets("the line after the first one above the average")]
+    assert "where row position > [row position where Score > [AVERAGE(Score)]]" in first and not any("anchor" in label for label in first), first
+    months = next(view for view in sheets("month with most events before bob") if view["op"] == "group_agg")
+    assert "month of Day" in (months.get("sheet_columns") or months["columns"]), months["columns"]
+
+
+def test_every_form_can_be_laid_out_beside_every_condition() -> None:
+    """Each kind of program planned as sheets beside a condition of each form and an absence, and each kind of condition beside
+    a program of each form: the census runs each alone, or a condition under a count and a listing, so a size, a count of
+    every line and a longest run that could not be laid out beside a figure of other lines were an error for the person and
+    seen by no suite (241 of these pairs, 2026-12-29). A kind: a form, its figure and its switches; a condition,
+    how it compares and what with."""
+    from engine.program import names as N
+    from engine.program.language import Agg, Breakdown, Col, Groups, Rank, Show, Size
+    from engine.program.lowering import to_plan
+
+    catalog, _uploads, cases = _census()
+
+    def kind(node, *left_out) -> tuple:
+        held = [type(node).__name__]
+        for field in dataclasses.fields(node):
+            value = getattr(node, field.name)
+            if field.name not in left_out:
+                held.append((field.name, type(value).__name__ if dataclasses.is_dataclass(value) or not isinstance(value, (str, bool)) else value if field.name in SAID or isinstance(value, bool) else "text"))
+        return tuple(held)
+    SAID = {"function", "entity", "op", "way", "own", "of", "anchor", "grain", "step", "tie", "end", "quantifier"}
+    forms = [part for _title, program in cases for part in _parts(program) if isinstance(part, (Agg, Rank, Show, Breakdown, Groups))]
+    bases, conditions, absences = {}, {}, {}
+    for one in forms:
+        variants = [one]
+        for switch in ("magnitude", "by_size", "summaries"):
+            if any(field.name == switch for field in dataclasses.fields(one)):
+                try:
+                    variants.append(dataclasses.replace(one, **{switch: True}))
+                except (ValueError, TypeError):
+                    pass
+        if isinstance(one, (Agg, Rank, Breakdown)) and isinstance(one.measure, Col):
+            try:
+                variants.append(dataclasses.replace(one, measure=Size(one.measure)))
+            except (ValueError, TypeError):
+                pass
+        for variant in variants:
+            bases.setdefault((variant.table, kind(variant, "table", "where", "level", "count", "nth", "places", "power", "written", "per", "threshold", "value")), variant)
+        for condition in one.where:
+            conditions.setdefault(one.table, {}).setdefault(kind(condition), condition)
+        if getattr(one, "absent", None) is not None:
+            absences.setdefault(kind(one.absent), one.absent)
+    pairs = [(one, dict(where=(*one.where, condition))) for one in bases.values() for condition in {type(held): held for held in reversed(conditions.get(one.table, {}).values())}.values()]
+    pairs += [(one, dict(where=(*one.where, condition))) for one in {(held.table, type(held)): held for held in reversed(bases.values())}.values() for condition in conditions.get(one.table, {}).values()]
+    pairs += [(one, more) for one in bases.values() for more in ({}, *(dict(absent=absent) for absent in absences.values() if getattr(one, "absent", one) is None))]
+    laid, refused = 0, []
+    for one, more in pairs:
+        try:
+            program = dataclasses.replace(one, **more)
+        except (ValueError, TypeError):
+            continue
+        try:
+            to_plan(program, catalog, "t")
+            laid += 1
+        except Exception as error:      # noqa: BLE001 - every form that cannot be laid out, and why
+            refused.append((type(error).__name__, str(error)[:90], program))
+    assert not refused, (len(refused), laid, refused[:3])
+    assert laid > 5000 and N.LONGEST_RUN in {getattr(one, "function", None) for one in bases.values()}, laid
+
+
 def _alike(tabs, name="book"):
     """(catalog, the uploads) of a workbook of ``tabs`` ({name: rows, the header first}), compiled with no API."""
     from engine.program.answer import prepare
@@ -4608,6 +4724,16 @@ def test_an_answer_over_sheets_alike_starts_with_the_sheet_that_combines_them() 
     merged = next(table for table in blocks.tables if table.kind == "family")
     assert not merged.merges_tabs and merged.column_name(0) == "§" and merged.sheet_name == "Sales", (merged.sheets, merged.column_name(0))
     assert "join" not in [view["op"] for view in _trail_record(blocks, Agg(SUM, Col(merged.id, 2), merged.id))["views"]]
+
+    # columns headed alike but for a number are each their own: the contract held a line's three quarters against its first (2026-12-29)
+    quarters, sent = _alike({"Budget": [["Team", "Q1", "Q2", "Q3"], ["Sales", 20.0, 22.0, 24.0], ["Ads", 12.0, 15.0, 9.0]], "Actual": [["Team", "Q1", "Q2", "Q3"], ["Sales", 19.0, 21.0, 25.0], ["Ads", 13.0, 14.0, 11.0]]})
+    third = Agg(SUM, Col(next(table.id for table in quarters.tables if table.merges_tabs), 4), next(table.id for table in quarters.tables if table.merges_tabs))
+    served = _served_record(quarters, third)
+    held = served | {"deterministic": _owed_of(third, quarters, served)}
+    assert _same(served["views"][-1]["rows"], [[69]]) and not _census_breaks(served["views"], held, sent), _census_breaks(served["views"], held, sent)
+    swapped = copy.deepcopy(served["views"])
+    swapped[0]["rows"][0][2:4] = reversed(swapped[0]["rows"][0][2:4])
+    assert _census_breaks(swapped, held | {"views": swapped}, sent), "a line's first quarter passed for its second"
 
     # the contract refuses each damage of the combined sheet
     def damaged(title, change):
@@ -7986,6 +8112,8 @@ TESTS = [
     test_the_sheet_contract_tells_two_moments_of_one_day_apart,
     test_the_sheet_contract_works_out_the_time_between_two_columns,
     test_a_reply_writes_percents_codes_and_places_as_a_person_does, test_amounts_written_in_millions_are_added_in_full_and_told_as_the_sheet_writes_them,
+    test_an_answer_held_against_other_lines_comes_with_its_sheets,
+    test_every_form_can_be_laid_out_beside_every_condition,
 ]
 
 

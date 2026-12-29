@@ -732,7 +732,8 @@ def _stacked(view, sheet, sources) -> list[str]:
     for read in stack:
         read_headers, read_rows, read_lines = held[read]
         there = {_masked(head): at for at, (_chip, head) in reversed(list(enumerate(read_headers)))}
-        pairs = [(at, there[_masked(head)]) for at, (_chip, head) in enumerate(headers) if at != place and _masked(head) in there]
+        there |= {_folded(head): at for at, (_chip, head) in reversed(list(enumerate(read_headers)))}     # its own header first: Q1, Q2 and Q3 are three columns
+        pairs = [(at, there.get(_folded(head), there[_masked(head)])) for at, (_chip, head) in enumerate(headers) if at != place and _masked(head) in there]
         unshown = [head for _chip, head in read_headers if _masked(head) not in {_masked(own) for _own_chip, own in headers}]
         if unshown:
             broken.append(f"{name}: {read!r}'s columns {unshown} are not on the sheet")
@@ -1646,8 +1647,10 @@ def _beside(view, sheet, sources) -> list[str]:
     """What a sheet that stands a second sheet's figures beside each line of a first ("beside AVERAGE(Score)") breaks of the
     two: its lines are the first's, each once beside the one line the second stands by, or once for each of the second's
     lines, each with that line's own cells. No rule read such a sheet until 2026-12-26: an average of 6.5 for 5.6 stood
-    beside every line, and the lines above 6.5 were kept."""
+    beside every line, and the lines above 6.5 were kept. Figures of several other sheets' one line each: _beside_several."""
     name, (headers, rows, lines) = view.get("name"), sheet
+    if len(sources) > 2 and lines <= len(rows) and len(sources[0][1][1]) == sources[0][1][2] and all(len(shown) == held == 1 for _name, (_headers, shown, held) in sources[1:]):
+        return _beside_several(name, sheet, sources)
     if len(sources) != 2 or lines > len(rows) or any(held > len(shown) for _name, (_headers, shown, held) in sources):
         CHECKED["not made: a sheet beside another past 50 lines, or of one not shown"] += 1
         return []
@@ -1687,6 +1690,34 @@ def _beside(view, sheet, sources) -> list[str]:
     if not found:
         CHECKED["not made: a column beside lines that neither sheet shows"] += 1
     return found[0] if found else []
+
+
+def _beside_several(name, sheet, sources) -> list[str]:
+    """What a sheet that stands figures of several other sheets' one line each beside the lines of a first ("beside Score
+    where Name = 'Di'", with the line Bob's place is held against) breaks of them: its lines are the first's, its first
+    columns that sheet's own, and each of the others the cell of the one line its heading names; a sheet whose line is only
+    held against by its place shows none. Until 2026-12-29 no sheet of the census stood beside two."""
+    (first, (first_headers, first_rows, first_lines)), others = sources[0], sources[1:]
+    headers, rows, lines = sheet
+    if lines != first_lines:
+        return [f"{name}: {lines} lines from {first!r}'s {first_lines}"]
+    own = next((at for at, head in enumerate(headers) if at >= len(first_headers) or not _heads_as(head[1], first_headers[at][1])), len(headers))
+    mine, held = _both(rows, first_rows, [(at, at) for at in range(own)])
+    broken = [f"{name}: {list(next(iter(extra)))} is no line of {first!r}" for extra in (Counter(mine) - Counter(held),) if extra]
+    for at, (_chip, head) in enumerate(headers[own:], own):
+        cells = []
+        for _other, (heads, (line,), _lines) in others:
+            for place, (_its_chip, its) in enumerate(heads):
+                if _heads_as(head, its):
+                    atoms = _conditions(head[len(its) + 1:], heads) if head[len(its):].startswith(" where ") else None
+                    if atoms is None or all(_holds(atom, line, heads) is True for atom in atoms):
+                        cells.append((line, place))
+        if not cells:
+            broken.append(f"{name}: {head!r} is a figure of no line beside it")
+        elif not any(set(shown) <= set(right) for line, place in cells for shown, right in (_both(rows, [line], [(at, place)]),)):
+            broken.append(f"{name}: {head!r} reads {rows[0][at] if rows else None!r} where its line holds {cells[0][0][cells[0][1]]!r}")
+    CHECKED["figures of several lines beside lines"] += 1
+    return broken
 
 
 _ABSENT = re.compile(r"whose (?P<keys>.+?) (?:is|are) on no line .+")

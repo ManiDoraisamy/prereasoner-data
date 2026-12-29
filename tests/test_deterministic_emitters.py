@@ -2705,7 +2705,7 @@ def test_a_share_of_the_whole_runs_in_both_programs():
     # "what share of the total amount comes from Paris?" (2026-10-02): the kept rows' total, crossed with
     # the total of every row and divided, in both programs. The fractions are exact in binary, as SQLite's
     # REAL arithmetic computes them; production divides PostgreSQL NUMERIC.
-    from engine.sql_ast import share_of
+    from engine.sql_ast import Abs, ScalarSubquery, share_of
 
     amount = ColumnRef("orders", "amount", SQLType.INTEGER)
     city = ColumnRef("orders", "city", SQLType.TEXT)
@@ -2730,6 +2730,13 @@ def test_a_share_of_the_whole_runs_in_both_programs():
     assert result.mode.value == "verify"
     assert sorted((row["city"], Decimal(str(row["share"]))) for row in result.rows) == [
         ("Lyon", Decimal("0.6")), ("Paris", Decimal("0.4"))], result.rows
+    # beside a figure of other lines: the orders above the average one, 300 of all 500, and by how much they fall short of
+    # 1,000 (refused until 2026-12-29: "a share or a size beside a filter on a scalar subquery")
+    average = ScalarSubquery(SelectQuery((SelectItem(Aggregate("AVG", amount)),), "orders"))
+    above = replace(filtered, where=Comparison(amount, ">", average))
+    for name, figure, expected in (("share_above", share_of(total, above), Decimal("0.6")), ("size_above", Abs(Aggregate("SUM", BinaryExpr(amount, "-", Literal(1000)))), Decimal(700))):
+        result = _execute_fixture(lower_select_query(name, replace(above, select=(SelectItem(figure, "value"),)), schema, ()), statements)
+        assert result.mode.value == "verify" and [Decimal(str(row["value"])) for row in result.rows] == [expected], (name, result.mode, result.rows)
     # A one-output share is stated as a percentage ("0.3" answered "What percentage of orders are from
     # Lyon?", Chrome gate 2026-10-02); the filtered total it divides is not a share, nor is a grouped one.
     from engine.sql_ast import share_output

@@ -298,8 +298,13 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   brackets: "where Amount > [Amount where Customer = 'Bob'] and (Customer is empty or Customer != 'Bob')". The sheets
   showed "anchor 1 result", "anchor 1 top results", "anchor 1 value", the one join twice, the lines without City and
   Currency, two columns headed "Amount" and "where t0___role = 'record' and (t0__c2_n > anchor_1 and ...)" until
-  2026-12-16. `tests/test_connected.py`
+  2026-12-16. Of several figures crossed onto each line, one after another, each is headed by the conditions its own
+  lines were kept by, and the line's own by none of theirs ("Amount" beside "Amount where Customer = 'Bob'" and "Amount
+  where Customer = 'Ann'"); a condition named inside another reads in these words at every depth. Every reading has its
+  sheets, whatever its lines are held against (DECISIONS.md, 2026-12-29). `tests/test_connected.py`
   `test_an_anchored_reading_and_an_absence_keep_the_uploads_columns_in_the_requests_words`,
+  `test_an_answer_held_against_other_lines_comes_with_its_sheets`,
+  `test_every_form_can_be_laid_out_beside_every_condition`,
   `web/tests/workbook_reference.test.js`.
 - SR21. Every program form reads in the request's words, on its sheets and in its labels. A line's place is its "row
   position", counted from 1 ("where row position > [row position where Name = 'Bob']" for the line after Bob's, or a

@@ -1204,40 +1204,32 @@ def plan_schema(query: SelectQuery, catalog: Catalog) -> list[dict]:
     """The columns a query reads, as the deterministic lowering wants them: only those, a plan's generated classes need no
     more, and the store holds those (engine/program/store.py stores a position once read). A decomposition fuses its
     leaves' plans over one table by the columns each declares (engine/decomposition.py _merge_table). A join's target
-    lists its line numbers, which prove it one line per value."""
+    lists its line numbers, which prove it one line per value. A table whose lines are only counted, every one of them, is
+    read by their numbers: "how many records are in the dataset", its summary lines too, ended in an error (2026-12-29)."""
     seen: dict[tuple[str, str], dict] = {}
-    derived = {source.alias for source in _derived(query)}     # a derived table's outputs are no stored columns
+    derived = {source.alias for source in _nodes(query, SubquerySource)}     # a derived table's outputs are no stored columns
     for column in column_refs(query):
         if column.table in derived:
             continue
         seen.setdefault((column.table, column.name), {"table": column.table, "name": column.name, "affinity": _affinity(column), "is_date": column.type == SQLType.DATE})
-    for join in _joins(query):     # a calculation's sides too: one may read a table's melted view beside its lines
+    for join in _nodes(query, Join):     # a calculation's sides too: one may read a table's melted view beside its lines
         seen[(join.table, LINE)]["values"] = list(range(len(catalog.table(table_id_of(join.table)).lines)))
+    read = {table for table, _name in seen} | {ONE_ROW}
+    for table in dict.fromkeys(one.from_table for one in _nodes(query, SelectQuery) if isinstance(one.from_table, str) and one.from_table not in read):
+        seen[(table, LINE)] = {"table": table, "name": LINE, "affinity": "INTEGER", "is_date": False}
     return [seen[key] for key in sorted(seen)]
 
 
-def _derived(node):
-    """Every derived table of a query (SubquerySource), its subqueries' included, in tree order."""
-    if isinstance(node, SubquerySource):
+def _nodes(node, kind):
+    """Every node of a kind in a query, its subqueries' included, in tree order: its derived tables, its joins, its reads."""
+    if isinstance(node, kind):
         yield node
     if is_dataclass(node):
         for field in fields(node):
-            yield from _derived(getattr(node, field.name))
+            yield from _nodes(getattr(node, field.name), kind)
     elif isinstance(node, (tuple, list)):
         for item in node:
-            yield from _derived(item)
-
-
-def _joins(node):
-    """Every join of a query, its subqueries' included, in tree order."""
-    if isinstance(node, Join):
-        yield node
-    elif is_dataclass(node):
-        for field in fields(node):
-            yield from _joins(getattr(node, field.name))
-    elif isinstance(node, (tuple, list)):
-        for item in node:
-            yield from _joins(item)
+            yield from _nodes(item, kind)
 
 
 def to_plan(program: Program, catalog: Catalog, slug: str = "program") -> AnalysisPlan:

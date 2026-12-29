@@ -261,13 +261,12 @@ def lower_select_query(
     # A row filter may compare with a scalar subquery ("the line after the first line a condition keeps": a line
     # number above the MIN of the kept lines' numbers). Each subquery lowers as its own branch, as a calculation's do;
     # the merge stages take value relations, so the columns the query reads are projected into named values first,
-    # crossed with each branch's one value, and every later stage reads those names (`bound`).
-    anchors = tuple(dict.fromkeys(_outer_nodes(query.where, ScalarSubquery)))
+    # crossed with each branch's one value, and every later stage reads those names (`bound`). A longest run holds its lines
+    # to a condition of its own, which may compare so too ("the longest streak of days above the average", 2026-12-29).
+    anchors = tuple(dict.fromkeys(_outer_nodes(
+        (query.where, *(item.expression.predicate for item in query.select if isinstance(item.expression, LongestRun))), ScalarSubquery)))
     bound: dict[object, str] = {}
     if anchors or absent:
-        if any(isinstance(item.expression, Abs) or share_aggregate(item.expression, query) is not None
-               for item in query.select):
-            raise UnsupportedDeterministicPlan("a share or a size beside a filter on a scalar subquery")
         refs = tuple(dict.fromkeys(_outer_nodes(query, ColumnRef)))
         names = _bound_names(refs)
         bound.update(zip(refs, names, strict=True))
@@ -309,10 +308,10 @@ def lower_select_query(
     # The longest run of the rows the filter keeps, in order (engine/sql_ast.py LongestRun): one value, selected alone.
     if any(isinstance(item.expression, LongestRun) for item in query.select):
         run = query.select[0].expression
-        if len(query.select) != 1 or not isinstance(run, LongestRun) or bound or query.group_by or query.order_by or query.distinct:
+        if len(query.select) != 1 or not isinstance(run, LongestRun) or query.group_by or query.order_by or query.distinct:
             raise UnsupportedDeterministicPlan("a longest run is selected alone")
         views.append(RunView(f"{slug}_run", views[-1].name, _select_names(query.select)[0],
-                             _predicate(run.predicate), _value(run.order)))
+                             _predicate(run.predicate, bound), _value(run.order, bound)))
         try:
             return AnalysisPlan(slug, table_specs, tuple(views))
         except (ValueError, TypeError) as exc:

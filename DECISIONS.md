@@ -74,6 +74,26 @@ engine then live; workbooks of such tabs asked at random did.
 **Rejected.** Offering the amounts in the currency from a higher share on: whoever wants an answer in it, and is held to at 0.3, then has none to choose.
 A further question for each such pair: the closed question has said it already.
 
+## Every answer worked out has its sheets, whatever its lines are held against (2026-12-29)
+
+"By how much did we fall in the month after May?" ended in an error, though its answer had been worked out: the sheets and the Python program behind
+an answer are laid out from its query (`engine/deterministic/lower.py`), and one that could not be laid out was shown as no answer. Three kinds were
+refused, each beside a condition that reads another figure (another line's, the average, the latest year): a figure stated by its size; a longest run
+("the longest run of days above the average"); and, by itself, a count of every line of a sheet with its summary lines. The engine's own query
+answered each, so no accuracy figure showed them: the dev replay and the public benchmark run that query and lay out no sheet.
+
+**Decision.** The refusals are gone. A longest run's own condition is held against other figures as a filter's is, and a table whose lines are only
+counted is read by their numbers (`engine/program/lowering.py` `plan_schema`). Every plan that could be built is built as it was.
+
+The sheets of such answers name what they show (`engine/deterministic/service.py`). A figure beside two other lines' figures is headed by the
+conditions its own lines were kept by (`_kept_by`): each month's sales beside April's place and June's sales read "Sales where Month = 'April'". A
+condition named inside another reads in the sheet's words at every depth, where it read "anchor_1". The months of the lines held against a day are
+headed "month of Day", not "month of [Day]", as if a sheet had worked the days out. A top line whose tie is settled by its name shows the name once.
+
+**Tested.** `tests/test_connected.py` `test_an_answer_held_against_other_lines_comes_with_its_sheets` (ten answers by hand, with their sheets) and
+`test_every_form_can_be_laid_out_beside_every_condition`: each kind of program the engine can write beside each kind of condition, some 9,500 pairs,
+of which 241 were refused before.
+
 ## What is read beside an answer warns of it and does not send it to its retry (2026-12-29)
 
 An answer under the mark's lowest cut is retried at once, and the retry's answer takes its place unasked. Since 63a825df
