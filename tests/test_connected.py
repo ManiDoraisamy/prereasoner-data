@@ -7270,7 +7270,7 @@ def _served_as_sent(sheets, programs, kind="answered", links=None):
     sent = validate_tables([{"name": name, "data": "\n".join(",".join(str(cell) for cell in row) for row in rows)} for name, rows in sheets])
     tables, held, seen = _parsed_tables(sent), path.answer, {}
 
-    def stood_in(question, prepared, store, active_sheet=None):
+    def stood_in(question, prepared, store, active_sheet=None, currency=None):
         for way in prepared.arranged.values():
             prepared.catalog.hold(way.catalog)      # as a question that reads each layout does
         listed = tuple(programs(prepared.catalog))
