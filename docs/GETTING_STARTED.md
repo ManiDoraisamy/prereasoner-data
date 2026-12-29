@@ -29,7 +29,9 @@ Start with hermetic tests. Add infrastructure only when the owner you are changi
 ## 2. Install
 
 Use Python 3.11, which is the shared development, CI, and container target. Newer
-interpreters are not a substitute for the 3.11 compatibility gate.
+interpreters are not a substitute for the 3.11 compatibility gate. Use a recent 3.11 patch release (CI runs
+3.11.18): on 3.11.0 two tests fail, because its regular expressions and its bundled SQLite read some text
+differently.
 
 ```powershell
 git clone https://github.com/ManiDoraisamy/prereasoner-data.git

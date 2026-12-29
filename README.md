@@ -322,14 +322,15 @@ Put `GOOGLE_CLOUD_PROJECT` and `GOOGLE_API_KEY` in your `.env` file. The offline
 
 Requirements:
 
-- Python 3.11, the version used locally, in CI and in the container
+- Python 3.11, a recent patch release: CI runs 3.11.18. On 3.11.0 two tests fail, because its regular expressions and
+  its bundled SQLite read some text differently
 - PostgreSQL 16 with `vector` and `pg_trgm` (Docker Compose runs one for you)
 - the runtime files in `engine/data/`
 
 **Tests only.** For work on the planner, enrichment, source sync or migrations, the CI dependencies are enough:
 
 ```powershell
-python -m venv .venv
+py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install --require-hashes -r requirements-ci-windows.lock.txt
@@ -371,9 +372,11 @@ Firebase emulator and database seeding, see [docs/GETTING_STARTED.md](docs/GETTI
 
 ## Tests
 
-These run without model files or PostgreSQL:
+These run without model files or PostgreSQL. `PREREASONER_HERMETIC` makes them read the model answers they need
+from the repository's records, as `tests.run_all` does:
 
 ```powershell
+$env:PREREASONER_HERMETIC = "1"
 python -m tests.test_answer
 python -m tests.test_sql_ast
 python -m tests.test_deterministic_emitters
