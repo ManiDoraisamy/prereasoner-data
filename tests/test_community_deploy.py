@@ -548,7 +548,7 @@ def test_public_deployer_has_isolated_state_and_cost_safe_defaults():
         "roles/firebase.admin",
         "HOSTING_SITE_ID",
         "_HOSTING_SITE=${HOSTING_SITE}",
-        "firebasehosting.googleapis.com/v1beta1/projects/${PROJECT_ID}/sites/${HOSTING_SITE}",
+        "firebasehosting.googleapis.com/v1beta1/projects/${PROJECT_ID}/sites/${HOSTING_SITE_ID}",
     ):
         assert required in deploy
     assert "prompt_and_store_chat_key" not in deploy
@@ -1098,6 +1098,51 @@ def test_a_shell_without_terraform_gets_the_pinned_release_checked_by_its_hash()
         assert not list(Path(folder).rglob("terraform")), "a download that failed its hash left a terraform behind"
 
 
+def test_the_uninstall_removes_its_hosting_site_and_says_when_it_cannot():
+    """CE-GCP-001 (2026-12-29): every uninstall left the deployment's Firebase Hosting site serving. Its DELETE carried a
+    user's gcloud token without the project as its quota project, the Hosting API answered 403 "requires a quota
+    project", and `|| true` hid it. Negative: a refused delete is reported, and a failed run never removes the site,
+    since the same run upgrades a working deployment."""
+    import shutil
+    import stat
+    import subprocess
+
+    deploy = _text("deploy/gcp/deploy.sh")
+    start = deploy.index("remove_hosting_site() {")
+    function = deploy[start:deploy.index("\n}\n", start) + 3]
+    assert '--header "x-goog-user-project: ${PROJECT_ID}"' in function
+    destroy = deploy.split("destroy_deployment() {", 1)[1].split("\n}", 1)[0]
+    assert destroy.index('destroy -auto-approve') < destroy.index("remove_hosting_site")
+    cleanup = deploy.split("cleanup_release() {", 1)[1].split("\n}", 1)[0]
+    assert "remove_hosting_site" not in cleanup and "firebasehosting" not in cleanup, "a failed upgrade took the site down"
+
+    bash = shutil.which("bash")
+    if sys.platform == "win32" or not bash:
+        print("  SKIP the delete check needs a POSIX bash")
+        return
+    with tempfile.TemporaryDirectory() as folder:
+        tools = Path(folder)
+        (tools / "gcloud").write_text("#!/bin/sh\necho user-token\n", encoding="utf-8")
+        for name in ("gcloud",):
+            (tools / name).chmod(stat.S_IRWXU)
+
+        def run(curl_body):
+            (tools / "curl").write_text("#!/bin/sh\n" + curl_body, encoding="utf-8")
+            (tools / "curl").chmod(stat.S_IRWXU)
+            script = function + "\nPROJECT_ID=pr-test\nHOSTING_SITE_ID=ce-site\nremove_hosting_site\necho done\n"
+            return subprocess.run([bash, "-c", script], capture_output=True, text=True,
+                                  env={"PATH": f"{tools}:/usr/bin:/bin"})
+
+        hosting_api = 'case "$*" in *"x-goog-user-project: pr-test"*) printf 200 ;; *) printf 403 ;; esac\n'
+        removed = run(hosting_api)
+        assert removed.returncode == 0 and "done" in removed.stdout and not removed.stderr, removed
+        refused = run("printf 403\n")
+        assert "done" in refused.stdout, "a refused delete must not stop the uninstall"
+        assert "ce-site was not removed (HTTP 403)" in refused.stderr, refused.stderr
+        gone = run("printf 404\n")
+        assert not gone.stderr, "a site already gone is not a failure"
+
+
 TESTS = [
     test_bootstrap_plan_is_minimal_deterministic_and_non_shell,
     test_qid_world_projection_is_an_offline_atomic_transform,
@@ -1131,6 +1176,7 @@ TESTS = [
     test_cloud_build_steps_stay_within_the_argument_limit,
     test_a_first_install_selects_the_web_app_it_just_created,
     test_marketing_button_opens_the_pinned_public_walkthrough,
+    test_the_uninstall_removes_its_hosting_site_and_says_when_it_cannot,
     test_a_shell_without_terraform_gets_the_pinned_release_checked_by_its_hash,
 ]
 
