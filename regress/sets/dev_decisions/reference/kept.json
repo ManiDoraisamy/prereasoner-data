@@ -1,11 +1,11 @@
 {
  "databench": {
-  "engine_hash": "e2b87384bab1e6e1287be42654cb67b7b16784f15cc1918a1871a43d77d5499c",
-  "gate": "regress/sets/gates/2026-12-29-f40.json",
+  "engine_hash": "53907e5c9bc6b0fe7ec92a1c4806322eb600490efa89f146b4049acc7e8aa35d",
+  "gate": "regress/sets/gates/2026-12-29-m41-cand.json",
   "measure": {
    "grader": "d2f045e105f83908a220ed99f63c90cf8ceba72aff597859da16c82fdca79032",
    "importer": "a4881769b4e0e3b6b758d5f25ba552961aaec0162710152139b03459ed50f4f5",
-   "loaders": "83d28ca3fd610affc20c3d9eeb2fb84f4db48617438075a9299c732a3233029c",
+   "loaders": "d668e6d906d90bee2b26123ab9fda014558ad61842c2149f4985ddd3026cbfea",
    "set files": "0cd51d34330d78e42dab2f1b8b369d2d9e71c4235c39b13bfa234644a097dfd8"
   },
   "settings": {
@@ -24,12 +24,12 @@
   }
  },
  "dated": {
-  "engine_hash": "e2b87384bab1e6e1287be42654cb67b7b16784f15cc1918a1871a43d77d5499c",
-  "gate": "regress/sets/gates/2026-12-29-f40.json",
+  "engine_hash": "53907e5c9bc6b0fe7ec92a1c4806322eb600490efa89f146b4049acc7e8aa35d",
+  "gate": "regress/sets/gates/2026-12-29-m41-cand.json",
   "measure": {
    "grader": "d2f045e105f83908a220ed99f63c90cf8ceba72aff597859da16c82fdca79032",
    "importer": "a4881769b4e0e3b6b758d5f25ba552961aaec0162710152139b03459ed50f4f5",
-   "loaders": "83d28ca3fd610affc20c3d9eeb2fb84f4db48617438075a9299c732a3233029c",
+   "loaders": "d668e6d906d90bee2b26123ab9fda014558ad61842c2149f4985ddd3026cbfea",
    "set files": "0cd51d34330d78e42dab2f1b8b369d2d9e71c4235c39b13bfa234644a097dfd8"
   },
   "settings": {
@@ -48,12 +48,12 @@
   }
  },
  "demo": {
-  "engine_hash": "e2b87384bab1e6e1287be42654cb67b7b16784f15cc1918a1871a43d77d5499c",
-  "gate": "regress/sets/gates/2026-12-29-f40.json",
+  "engine_hash": "53907e5c9bc6b0fe7ec92a1c4806322eb600490efa89f146b4049acc7e8aa35d",
+  "gate": "regress/sets/gates/2026-12-29-m41-cand.json",
   "measure": {
    "grader": "d2f045e105f83908a220ed99f63c90cf8ceba72aff597859da16c82fdca79032",
    "importer": "a4881769b4e0e3b6b758d5f25ba552961aaec0162710152139b03459ed50f4f5",
-   "loaders": "83d28ca3fd610affc20c3d9eeb2fb84f4db48617438075a9299c732a3233029c",
+   "loaders": "d668e6d906d90bee2b26123ab9fda014558ad61842c2149f4985ddd3026cbfea",
    "set files": "0cd51d34330d78e42dab2f1b8b369d2d9e71c4235c39b13bfa234644a097dfd8"
   },
   "settings": {
@@ -72,12 +72,12 @@
   }
  },
  "freshdev": {
-  "engine_hash": "e2b87384bab1e6e1287be42654cb67b7b16784f15cc1918a1871a43d77d5499c",
-  "gate": "regress/sets/gates/2026-12-29-f40.json",
+  "engine_hash": "53907e5c9bc6b0fe7ec92a1c4806322eb600490efa89f146b4049acc7e8aa35d",
+  "gate": "regress/sets/gates/2026-12-29-m41-cand.json",
   "measure": {
    "grader": "d2f045e105f83908a220ed99f63c90cf8ceba72aff597859da16c82fdca79032",
    "importer": "a4881769b4e0e3b6b758d5f25ba552961aaec0162710152139b03459ed50f4f5",
-   "loaders": "83d28ca3fd610affc20c3d9eeb2fb84f4db48617438075a9299c732a3233029c",
+   "loaders": "d668e6d906d90bee2b26123ab9fda014558ad61842c2149f4985ddd3026cbfea",
    "set files": "0cd51d34330d78e42dab2f1b8b369d2d9e71c4235c39b13bfa234644a097dfd8"
   },
   "settings": {
@@ -96,12 +96,12 @@
   }
  },
  "messy": {
-  "engine_hash": "e2b87384bab1e6e1287be42654cb67b7b16784f15cc1918a1871a43d77d5499c",
-  "gate": "regress/sets/gates/2026-12-29-f40.json",
+  "engine_hash": "53907e5c9bc6b0fe7ec92a1c4806322eb600490efa89f146b4049acc7e8aa35d",
+  "gate": "regress/sets/gates/2026-12-29-m41-cand.json",
   "measure": {
    "grader": "d2f045e105f83908a220ed99f63c90cf8ceba72aff597859da16c82fdca79032",
    "importer": "a4881769b4e0e3b6b758d5f25ba552961aaec0162710152139b03459ed50f4f5",
-   "loaders": "83d28ca3fd610affc20c3d9eeb2fb84f4db48617438075a9299c732a3233029c",
+   "loaders": "d668e6d906d90bee2b26123ab9fda014558ad61842c2149f4985ddd3026cbfea",
    "set files": "0cd51d34330d78e42dab2f1b8b369d2d9e71c4235c39b13bfa234644a097dfd8"
   },
   "settings": {
@@ -120,12 +120,12 @@
   }
  },
  "tabs": {
-  "engine_hash": "e2b87384bab1e6e1287be42654cb67b7b16784f15cc1918a1871a43d77d5499c",
-  "gate": "regress/sets/gates/2026-12-29-f40.json",
+  "engine_hash": "53907e5c9bc6b0fe7ec92a1c4806322eb600490efa89f146b4049acc7e8aa35d",
+  "gate": "regress/sets/gates/2026-12-29-m41-cand.json",
   "measure": {
    "grader": "d2f045e105f83908a220ed99f63c90cf8ceba72aff597859da16c82fdca79032",
    "importer": "a4881769b4e0e3b6b758d5f25ba552961aaec0162710152139b03459ed50f4f5",
-   "loaders": "83d28ca3fd610affc20c3d9eeb2fb84f4db48617438075a9299c732a3233029c",
+   "loaders": "d668e6d906d90bee2b26123ab9fda014558ad61842c2149f4985ddd3026cbfea",
    "set files": "0cd51d34330d78e42dab2f1b8b369d2d9e71c4235c39b13bfa234644a097dfd8"
   },
   "settings": {
@@ -144,12 +144,12 @@
   }
  },
  "wtq": {
-  "engine_hash": "e2b87384bab1e6e1287be42654cb67b7b16784f15cc1918a1871a43d77d5499c",
-  "gate": "regress/sets/gates/2026-12-29-f40.json",
+  "engine_hash": "53907e5c9bc6b0fe7ec92a1c4806322eb600490efa89f146b4049acc7e8aa35d",
+  "gate": "regress/sets/gates/2026-12-29-m41-cand.json",
   "measure": {
    "grader": "d2f045e105f83908a220ed99f63c90cf8ceba72aff597859da16c82fdca79032",
    "importer": "a4881769b4e0e3b6b758d5f25ba552961aaec0162710152139b03459ed50f4f5",
-   "loaders": "83d28ca3fd610affc20c3d9eeb2fb84f4db48617438075a9299c732a3233029c",
+   "loaders": "d668e6d906d90bee2b26123ab9fda014558ad61842c2149f4985ddd3026cbfea",
    "set files": "0cd51d34330d78e42dab2f1b8b369d2d9e71c4235c39b13bfa234644a097dfd8"
   },
   "settings": {

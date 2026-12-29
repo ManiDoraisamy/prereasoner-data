@@ -9,6 +9,74 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A right answer is no longer replaced by its own retry, and no question ends in an error over what its sheet holds: `d081964f` (2026-12-29)
+
+Two changes on the engine as launched on 2026-12-29 (a268e99a, engine e2b87384); `DECISIONS.md` holds both, "What is read beside
+an answer warns of it and does not send it to its retry" and "No question ends in an error over what its sheet holds".
+
+- **The retry took right answers away.** The launch entry below shows it on HiTab's test questions: 426 of 500 first answers
+  right, 410 as served. Since 63a825df what is read beside an answer, once its lists had decided, could send it to its retry
+  however sure its lists were. It now warns at the most, and the holding call sends an answer there alone only where it is sure
+  (0.9). No first answer moves by it. As it is one rule over what each record keeps (`Stood`), its effect on the 2,576 readable
+  answers is counted from the records, with the retry's own answers to the 94 it was asked:
+
+| Readable set | Answers | Retried at once | of these right first | right after the retry | Right as served |
+|---|---:|---|---|---|---|
+| Fresh dev | 622 | 11 -> 5 | 5 -> 0 | 8 -> 4 | 608 -> 609 |
+| Messy | 120 | 4 -> 1 | 4 -> 1 | 2 -> 1 | 111 -> 113 |
+| WikiTableQuestions dev | 300 | 25 -> 17 | 8 -> 4 | 12 -> 8 | 262 -> 262 |
+| DataBench dev | 300 | 5 -> 3 | 2 -> 0 | 4 -> 2 | 281 -> 281 |
+| HiTab dev | 297 | 19 -> 7 | 6 -> 0 | 4 -> 1 | 246 -> 249 |
+| WikiTableQuestions training | 597 | 21 -> 13 | 7 -> 1 | 9 -> 5 | 532 -> 534 |
+| DataBench training | 340 | 9 -> 7 | 3 -> 2 | 5 -> 5 | 302 -> 303 |
+| **all** | **2,576** | **94 -> 53** | **35 -> 8** | **44 -> 26** | **2,342 -> 2,351** |
+
+- **Eight ways a question ended in an error, no answer at all.** The launch run met two of them on DataBench's test questions;
+  the other six came of a made-up answerer choosing at random over made-up sheets. Eight invented sheets with 36 ordinary
+  questions, written once the errors were known (an illustration, no measurement;
+  `regress/sets/asked/2026-12-29-no-answer.jsonl`): on the launch engine 20 ended in an error, 13 were right and 3 wrong with a
+  warning; now none ends in an error, 32 are right and 4 wrong with a warning. Two of the 20: "How many contracts end in the
+  year 9999?" (9999-12-31 for a contract with no end) and "In how many hours of the day did we get more than 2 calls?".
+
+**The keep gate** (`python -m regress.run_public --gate m41-base m41-cand --judge m41-basej m41-candj`; record
+`regress/sets/gates/2026-12-29-m41-cand.json`, reports `regress/sets/frozen_reads/2026-12-29-m41-basej.json` and
+`2026-12-29-m41-candj.json`, both runs kept under `regress/sets/public/records`). Base: the launch engine (e2b87384), read again
+with today's measured files. Candidate: this change (engine 53907e5c). First answers, totals only:
+
+| Set | Questions (answered) | Right, base -> candidate | Won | Lost | Wrong with no warning |
+|---|---|---|---|---|---|
+| WikiTableQuestions (`wtq-fresh3`) | 1,000 (1,000) | 848 -> 848 | 0 | 0 | 63 -> 63 |
+| DataBench (`databench-unread`) | 368 (308) | 258 -> 258 | 0 | 0 | 31 -> 31 |
+| HiTab's judge half (`hitab-judge`) | 296 (296) | 241 -> 241 | 0 | 0 | 24 -> 24 |
+| Fresh dev round three, judge half | 296 (295) | 262 -> 262 | 0 | 0 | 19 -> 19 |
+| **all** | **1,960 (1,899)** | **1,609 -> 1,609** | **0** | **0** | **137 -> 137** |
+
+Verdict by the rule: kept, no accuracy gain claimed: no first answer moved, and 137 of 1,899 answered questions wrong with no
+warning before, 137 of 1,899 now. Right but warned of 100 -> 120; right but sent to its own retry at once 46 -> 26 (25 -> 16, 3
+-> 2, 14 -> 5 and 4 -> 3 in the order of the table). As served, after the retry an answer very likely wrong owes, the judge half
+stands at 265 -> 266; after a clicked Retry at 264 -> 264. The public three are read by their first answers alone here, so what
+the retry then gives on them is not measured. The record notes that numbers were read by another file: `engine/sheet/values.py`
+changed in how it steps from one day to another; no reading of a number changed.
+
+**The mark.** Its formula and cuts are as they were. Of the 2,576 readable answers right with no warning 2,168 -> 2,168, wrong
+with no warning 127 -> 127, right but warned of 130 -> 157, right but retried at once 35 -> 8. Right but warned of rises because
+those 27 answers now stay on screen with a Retry button; it is no looser mark.
+
+**The references are kept on these files** (`python -m regress.run_dev_decisions --sets ... --keep --gate
+regress/sets/gates/2026-12-29-m41-cand.json`, the demo set with `--demo-maps`): all seven sets, each whole, no miss, no error.
+Of dev's 1,342 first answers 1,255 -> 1,255 right (0 won, 0 lost); the tabs set 133 -> 133 of 134 (0 won, 0 lost); the dated set
+339 -> 339 of 343 (0 won, 0 lost); the demo set 87 -> 87 of 91 (0 won, 0 lost).
+
+**What it costs.** Three wrong answers the retry put right are now only warned of. Of the 105 questions that name a currency
+(`regress/sets/asked/2026-12-28-currency.jsonl`) 102 are right as served, 103 on the launch engine; 2 say nothing, as before,
+and none is wrong with no warning. The one that moved, "how many orders are above 500 KWD?", keeps its answer 0, marked likely
+wrong, where the retry used to say that the sheet holds no KWD.
+
+**Checks on this commit's code**: all 52 hermetic suites exit 0, ruff and bandit are clean, the live suites passed in the image
+build's own test step, and every recorded answer the kept references need is in the repository. It has served production since
+07:44 UTC (engine revision 00655-pol, chat 00365-yur); the API's response shapes held on it, 10 of 10. **Not run here**: the
+browser suite.
+
 ## The mark's fit and the keep gate count every answer as it is served: no answer, pick or mark moves on 1,910 development and demo questions; the fit had read 16 right answers retried at once where 35 are served so (2026-12-29)
 
 Commit 131584ff, on ba0ad2bf, a clean checkout. Everything below is read from recorded calls with every model
