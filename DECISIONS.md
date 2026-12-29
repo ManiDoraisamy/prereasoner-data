@@ -66,7 +66,7 @@ between the engine before that step and the released one, the change was kept, a
 went from 19 to 46 and the right ones warned of from 72 to 100, which the record did not show. A retry takes the
 answer's place unasked.
 
-**Measured before deciding** (the 255 dev and find answers whose mark the step moves, read again from recorded calls;
+**Measured before deciding** (the dev and find answers read again from recorded calls on this engine;
 `spider/results/RESULTS.md`, this date).
 
 - *The answers set against one.* 161 answers had another layout's answer or their own lists' other choice against
@@ -77,7 +77,7 @@ answer's place unasked.
   and the formula gains no share.
 - *The holding call.* It is heard on 30 of the 2,582 answers, and every one of them is retried at once, since a
   probability of one half or more that the sheet does not hold what is asked puts any mark below one half. 21 of the
-  30 are right; where nothing else stood against the answer, 17 of 21, at lists' marks of 0.67 on average. But every
+  30 are right. Of the 17 answers that it alone sends to their retry, 16 are right. But every
   question of dev and of the find sets has its answer in its sheet, so on them the call can only be wrong. A fit on
   these sets takes its word at nothing (measured: a share of 0.00, and at most 0.04 in a fold), which would unlearn it for the
   questions a sheet does not answer, the ones it is asked for. It is not fitted.

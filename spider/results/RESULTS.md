@@ -9,6 +9,71 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The mark's fit and the keep gate count every answer as it is served: no answer, pick or mark moves on 1,910 development and demo questions; the fit had read 16 right answers retried at once where 35 are served so (2026-12-29)
+
+Commit 131584ff, on ba0ad2bf, a clean checkout. Everything below is read from recorded calls with every model
+transport cut off: nothing was sent, no never-read set was read, and no formula was promoted (`DECISIONS.md`, this
+date: what was built and why).
+
+**Nothing served moves.** `python -m regress.run_dev_decisions` on the seven reference sets is at parity on 1,910 of
+1,910 questions (demo 91, databench 300, dated 343, wtq 300, messy 120, freshdev 622, tabs 134): no listed answer,
+choice probability, pick, mark, grade, label or list differs, and no question is a miss or an error. Every record now
+keeps how its answer stood once its lists had decided. The three find sets (1,300 questions, `regress/run_public.py
+--system engine`) were read against run x40mfind, the find sets under the formula in place: 1,294 records are the
+same; 5 answers differ and 1 is an error, all in the two sets where this store lacks recorded calls (8 bodies; the
+set that lacks none is the same throughout). Those 6 are left out below.
+
+**The four counts of the answers the mark is fitted on** (2,576: development 1,342, find sets 1,234), under the
+formula in place (`engine/data/mark.json` 9e61618c):
+
+| | Right, no warning | Wrong, no warning | Right, warned of | Right, retried at once | Wrong, warned of | Wrong, retried at once | First answers right |
+|---|---|---|---|---|---|---|---|
+| As served (the records) | 2,168 | 127 | 130 | 35 | 57 | 59 | 2,333 |
+| As the fit reads them now | 2,168 | 127 | 130 | 35 | 57 | 59 | 2,333 |
+| As the fit read them before (each answer at its list's mark) | 2,152 | 127 | 141 | 16 | 65 | 75 | 2,309 |
+| Development alone, as served | 1,178 | 39 | 58 | 19 | 22 | 26 | 1,255 |
+| Development alone, as read before | 1,166 | 37 | 68 | 6 | 27 | 38 | 1,240 |
+| Find sets alone, as served | 990 | 88 | 72 | 16 | 35 | 33 | 1,078 |
+| Find sets alone, as read before | 986 | 90 | 73 | 10 | 38 | 37 | 1,069 |
+
+The fit gives every one of the 2,576 answers its record's own mark, level and list (`fit.unlike`: none). Before, 122
+answers were served at another level or with another grade than it read.
+
+**Out of fold** (ten folds by workbook; the formula's 59 features fitted on these records, experiment
+`stood-2026-12-29`, not a candidate):
+
+| | Retried at once | Right, retried at once | Wrong, no warning | Right, warned of or retried | Wrong at "very likely correct" |
+|---|---|---|---|---|---|
+| The records, under the formula in place | 94 | 35 | 127 | 165 | 7 |
+| Refit out of fold, as served | 97 | 37 | 129 | 171 | 10 |
+| Refit out of fold, each answer at its list's mark: what a promotion was held to | 91 | 19 | 132 | 160 | 10 |
+
+Its cuts come out at 0.5, 0.8126 and 0.9771 (in place: 0.5, 0.8154, 0.9770): they hold the strictness of the lists'
+marks, as before.
+
+**What the step after the lists does to these answers** (as served against each answer's own lists):
+
+- It serves another layout's answer where that is likelier: 33 answers wrong by their lists are right as served, 9
+  right by their lists are wrong: 24 more first answers right.
+- Of the 94 answers retried at once, 61 are retried by their lists' own mark (13 right), 16 by the answers set against
+  them (6 right, 10 wrong), and 17 by the holding call alone (16 right, 1 wrong). The holding call is heard on 30
+  answers, 21 of them right; the other 13 would be retried without it.
+- The answers set against one are marked as they turn out: 161 answers, marked 0.58 on average as served, 0.60 of them
+  right; a share of the others' word fitted by maximum likelihood is worse out of fold (log loss 0.5828 with one
+  share, 0.5962 with two, against 0.5800 as it stands).
+
+**Not measured: what is served after the retry.** A retry's answer is recorded by the body it is sent. Of the 45
+development answers retried at once on this engine, 2 have a recorded answer (a right first answer that the retry
+called unanswerable, a wrong one that it put right). The rest cost retry calls, which were not made. On the public
+tests of 2026-12-21 a retry at once lost 6 of 18 right first answers and put right 60 of 102 wrong ones.
+
+**Not measured: what the holding call is worth.** Every question of these sets has its answer in its sheet, so here
+the call can only be wrong when it speaks. No set holds questions a sheet does not answer.
+
+Tests on this commit, hermetic: test_answer 325, test_program 526, test_sql_ast 109, test_mark 14, test_keep_gate 38,
+test_dev_runner 26 passed, none failed. The replay's records and the fit's output are scratch
+(`regress/results/`, `training/marks/data/experiments/stood-2026-12-29/`) and are not committed.
+
 ## The launch engine on the public tests, Neon and Opus on the same questions: as served 1,204 of 1,439, Neon 1,189, Opus 1,210; HiTab's served answers fall below its first answers, 426 -> 410; WikiTableQuestions stopped at 489 of 1,000 by the spend cap (2026-12-29)
 
 The engine released on 2026-12-29 at 03:33 UTC (commit a268e99a, engine e2b87384, revisions `prereasoner-api-00649-rik` and
