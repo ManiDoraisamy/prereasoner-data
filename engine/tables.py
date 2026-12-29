@@ -636,14 +636,17 @@ class TableQuery:
         with scratch_database() as database:
             _key, prepared, _wanted = self.workbook(question, norm, database)
             names = tab_names(norm)
-            retried = retry(question, workbook_tables(prepared.catalog.titled(names)), self.guard,
-                            names.get(database.active_sheet, database.active_sheet))
+            read = workbook_tables(prepared.catalog.titled(names))
+            retried = retry(question, read, self.guard, names.get(database.active_sheet, database.active_sheet))
         response = {"question": question, "sql": retried.sql or None, "valid": retried.answered, "error": None,
                     "result": None, "read_as": retried.reason or None, "model": retried_model(),
                     "tables": [{"name": table["name"], "columns": table["columns"], "n_rows": len(table["rows"])}
                                for table in norm]}
         if retried.becomes == STANDS_IN:
             response.update(result=retried_result(retried), check=retried_check(retried), coverage=Coverage(True).record())
+            unit = retried_unit(retried, read)
+            if unit is not None:
+                response["unit"] = unit
         elif retried.becomes == WITHDRAWS:
             # The one question back. Its check says the retry ran and what it found, so a client that shows the
             # answer the retry was owed for can tell this from a retry that did not come back (no mark is drawn).
@@ -1661,6 +1664,25 @@ def retried_model():
 def retried_result(retried):
     """A retry's rows as the response's result."""
     return {"columns": list(retried.columns), "rows": [["" if value is None else value for value in row] for row in retried.rows]}
+
+
+def retried_unit(retried, tables):
+    """How a reply writes each column of a retry's rows (the response's ``unit``, engine/answer_presentation.py), or None: one
+    its query worked out, which holds a fraction no cell of ``tables``, the workbook it read, holds, as a figure told alone is,
+    or with the decimals the query rounds it to; the sheet's own numbers as they stand, and whole ones too, which may say
+    years or codes. Every question whose retry gives a list was told its cells: what is left of each budget was "390.502025697"
+    (2026-12-29)."""
+    fractions = [{row[at] for row in retried.rows if isinstance(row[at], float)} for at in range(len(retried.columns))]
+    if not any(fractions):
+        return None
+    from engine.program.language import STATED_PLACES_MOST
+    from engine.retry import shown
+
+    held = {shown(cell) for table in tables for row in table["rows"] for cell in row if isinstance(cell, float)}
+    rounds = re.search(r"(?i)\bround\s*\(", bare_sql(retried.sql) or "") is not None
+    units = [None if not told - held else
+             "rounded" if rounds and all(len(str(value).partition(".")[2]) <= STATED_PLACES_MOST for value in told) else "figure" for told in fractions]
+    return units if any(units) else None
 
 
 def retried_check(retried):

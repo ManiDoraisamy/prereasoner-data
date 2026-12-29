@@ -256,7 +256,8 @@ def _listed(columns: list, rows: list, provenance: Any, currency: str, unit: str
     Switzerland's total as "1,550", and "total_usd: 3495" named neither a reader's words nor cents
     (Chrome gate, 2026-10-04). ``unit``: how each column's figures are written (engine/program/output.py reply_unit), one for
     them all of an answer of one column: "percent", a share read in percent (the average growth of each region was 0.0825
-    and 0.21, and 0.0825 stood beside its total sales, 2026-12-26); "as written", a year or a code."""
+    and 0.21, and 0.0825 stood beside its total sales, 2026-12-26); "as written", a year or a code; "figure", one the
+    retry's query worked out (engine/tables.py retried_unit), whose averages were told "33.3333333333"."""
     measures = _measures(columns, provenance)
     units = unit if isinstance(unit, list) and len(unit) == len(columns) else [unit if isinstance(unit, str) else None] * len(columns)
     labels = [_label(name, currency) for name in columns]
@@ -265,10 +266,8 @@ def _listed(columns: list, rows: list, provenance: Any, currency: str, unit: str
     def cell(index, value):
         if blank_cell(value):
             return 'Not recorded'
-        if units[index] == "percent":     # a cell that writes its own sign stands as it is
-            value = readable_percent(value)
-        elif (index in measures or money[index]) and units[index] != "as written":
-            value = readable_scalar(value, money[index])
+        if units[index] or index in measures or money[index]:     # else a cell, which stands as it is
+            value = _figure(value, units[index], money[index])
         return _data_text(value)
 
     if len(columns) == 1:
@@ -317,14 +316,20 @@ def readable_value(shaped: dict[str, Any], value: Any) -> str:
     thousands parted ("102000" to the nearest thousand, 2026-12-26), any other by `readable_scalar`, to the cent in a
     verified currency."""
     unit = shaped.get("unit")
-    if unit == "percent":
+    return _figure(value, unit if isinstance(unit, str) else None, bool(figure_currency(shaped)))
+
+
+def _figure(value: Any, unit: str | None, money: bool) -> str:
+    """One figure of a reply, alone (`readable_value`) or in a list (`_listed`): each had its own writer until 2026-12-29."""
+    if unit == "percent":     # a cell that writes its own sign stands as it is
         return readable_percent(value)
+    text = str(value).strip()
+    plain = re.fullmatch(r"[-+]?\d+(?:\.\d+)?", text) is not None
     if unit == "in percent":
-        return f"{str(value).strip()}%"
-    if unit in ("as written", "rounded") and not figure_currency(shaped):
-        text = str(value).strip()
-        return f"{Decimal(text):,}" if unit == "rounded" and re.fullmatch(r"[-+]?\d+(?:\.\d+)?", text) else text
-    return readable_scalar(value, bool(figure_currency(shaped)))
+        return f"{text}%" if plain else text
+    if unit in ("as written", "rounded") and not money:
+        return f"{Decimal(text):,}" if unit == "rounded" and plain else text
+    return readable_scalar(value, money)
 
 
 def readable_percent(value: Any) -> str:

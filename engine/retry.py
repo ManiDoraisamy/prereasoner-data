@@ -378,10 +378,10 @@ def _run(connection, sql: str, names) -> tuple[tuple[str, ...], tuple[tuple, ...
         connection.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, longest)
         connection.execute("PRAGMA query_only = OFF")
         arm_deadline(connection)             # the request's own deadline again: a connection holds one handler
-    return columns, tuple(tuple(_value(value) for value in row) for row in rows)
+    return columns, tuple(tuple(shown(value) for value in row) for row in rows)
 
 
-def _value(value):
+def shown(value):
     """A cell as the answer shows it: a float printed to its 12 significant digits (a sum of money read as floats is
     not 0.30000000000000004), a whole float as an integer."""
     if isinstance(value, float) and math.isfinite(value):
@@ -390,4 +390,4 @@ def _value(value):
     return value
 
 
-__all__ = ["ANSWER_FIRST", "LEAVES", "Retried", "retry", "STANDS_IN", "SYSTEM", "WITHDRAWS", "workbook_tables"]
+__all__ = ["ANSWER_FIRST", "LEAVES", "Retried", "retry", "shown", "STANDS_IN", "SYSTEM", "WITHDRAWS", "workbook_tables"]

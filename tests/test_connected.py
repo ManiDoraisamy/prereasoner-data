@@ -7829,6 +7829,50 @@ def test_the_retry_is_asked_about_the_sheets_by_the_names_on_their_tabs() -> Non
     assert asked == {"tables": ["Sales (US)", "Q3 Customers"], "in_view": "Q3 Customers"}, asked
 
 
+def test_the_figures_of_a_list_the_retry_worked_out_are_rounded_as_one_alone_is() -> None:
+    """What is left of each budget was told "-8.14551595875", "390.502025697" and "832.693317511", where one such figure alone
+    is told to two decimals (the currency questions' run on the served entry, 2026-12-29). A column of the retry's rows that
+    holds a fraction no cell of the workbook holds is one its query worked out, and the reply writes its numbers as a figure's:
+    thousands parted, two decimals, or those the query rounds to. The rows themselves stay exact. Contrastive: one figure alone
+    reads as it did, and so does a list of whole numbers. Negative: the sheet's own numbers stand as it writes them beside a
+    figure worked out, a place's six decimals and a year."""
+    from unittest.mock import patch
+
+    from engine import retry as module
+    from engine.answer_presentation import terminal_reply
+    from engine.llm import WrittenQuery
+    from engine.request_validation import validate_tables
+    from engine.server import _parsed_tables
+    from mcp_server.engine_client import shape_reason_response
+
+    tables = _parsed_tables(validate_tables([{"name": "Depots", "data": "Depot,Team,Opened,Latitude,Km\nAsh,Red,1987,52.520008,10\n"
+                                              "Birch,Red,1999,48.137154,20.5\nCedar,Red,2004,53.551086,4000\nDell,Blue,2011,50.110924,7\nElm,Blue,2015,51.227741,8"}]))
+
+    def retried(sql):
+        """The answer of the retry whose writer gives ``sql``, as served, and its reply."""
+        _use_fake_reader()
+        with scratch_database(), patch.object(module, "write_query", return_value=WrittenQuery(True, sql, "as asked", 0, 0)):
+            response = _with_transport(FakeTransport(lambda *a: {}), lambda: TableQuery.__new__(TableQuery).retry_answer(tables, "as asked"))
+        assert response["valid"] and response["check"]["state"] == "retried", response
+        return response["result"]["rows"], terminal_reply(shape_reason_response(response, None))
+
+    each = 'SELECT "Team", AVG("Km") AS "Average", COUNT(*) AS "Depots" FROM "Depots" GROUP BY "Team" ORDER BY "Team"'
+    assert retried(each) == ([["Blue", 7.5, 2], ["Red", 1343.5, 3]], "- Team: Blue; Average: 7.50; Depots: 2\n- Team: Red; Average: 1,343.50; Depots: 3"), retried(each)
+    rows, reply = retried('SELECT "Team", SUM("Km") / 3 AS "A third" FROM "Depots" GROUP BY "Team" ORDER BY "Team"')
+    assert rows == [["Blue", 5], ["Red", 1343.5]] and reply == "- Team: Blue; A third: 5\n- Team: Red; A third: 1,343.50", (rows, reply)
+    rows, reply = retried('SELECT "Depot", "Opened", "Latitude", "Km" / 7.0 AS "A day" FROM "Depots" WHERE "Team" = \'Red\' ORDER BY "Depot"')
+    assert [row[3] for row in rows] == [1.42857142857, 2.92857142857, 571.428571429], rows
+    assert reply == ("- Depot: Ash; Opened: 1987; Latitude: 52.520008; A day: 1.43\n- Depot: Birch; Opened: 1999; Latitude: 48.137154; A day: 2.93\n"
+                     "- Depot: Cedar; Opened: 2004; Latitude: 53.551086; A day: 571.43"), reply
+    rounded = 'SELECT "Team", ROUND(AVG("Km"), 3) AS "Average", ROUND(AVG("Km") * 1.0 / 7, 1) AS "A day" FROM "Depots" GROUP BY "Team" ORDER BY "Team"'
+    assert retried(rounded)[1] == "- Team: Blue; Average: 7.5; A day: 1.1\n- Team: Red; Average: 1,343.5; A day: 191.9", retried(rounded)
+    assert retried('SELECT AVG("Latitude") AS "Middle" FROM "Depots"')[1] == "51.11"
+    assert retried('SELECT "Latitude" FROM "Depots" WHERE "Team" = \'Blue\' ORDER BY "Depot"')[1] == "- 50.110924\n- 51.227741"
+    assert retried('SELECT AVG("Km") AS "Average" FROM "Depots" GROUP BY "Team" ORDER BY "Team"')[1] == "- 7.50\n- 1,343.50"
+    assert retried('SELECT "Team", MAX("Opened") AS "Newest" FROM "Depots" GROUP BY "Team" ORDER BY "Team"')[1] == "- Team: Blue; Newest: 2015\n- Team: Red; Newest: 2004"
+    print("  PASS  the figures of a list the retry worked out are rounded as one alone is")
+
+
 def test_a_limit_over_several_columns_and_several_periods_are_told_on_their_sheet() -> None:
     """The sheet of a line's several figures held to one limit says how many of which must meet it ("where at least 2 of
     Math > 80, English > 80 and Science > 80"), and that of periods named one by one gives each its own test ("where
@@ -8278,6 +8322,7 @@ TESTS = [
          test_a_line_picked_by_its_label_is_a_filtered_sheet_the_total_reads,
          test_the_returned_workbook_still_matches_the_execution,
          test_a_retried_answer_shows_the_rows_its_own_query_returns,
+         test_the_figures_of_a_list_the_retry_worked_out_are_rounded_as_one_alone_is,
     test_a_replys_query_defines_every_step_it_reads,
     test_each_condition_a_reading_states_is_a_filtered_sheet_or_kept_whole,
          test_the_sheet_contract_rejects_a_trail_broken_each_way,
