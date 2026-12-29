@@ -784,6 +784,39 @@ SIGNED = ("€100.00", "€50.00", "¥2,000", "¥3,000", "€10.00")
 CODE_OF = {"€": "EUR", "¥": "JPY", "£": "GBP", "$": "USD"}
 
 
+def test_a_currency_only_the_number_format_shows_is_told_by_the_cells() -> None:
+    """Salaries typed as 52000 and shown as "$52,000.00" by their format alone reached the engine as bare numbers, and nothing
+    said what "the total salary in euros" is to be converted from (10 of 83 real workbooks show their currency so, 2026-12-29). The
+    upload's record carries what the format shows (engine/request_validation.py _import_beside), so the sheet tells a
+    currency, the currency call reads the cells as the sheet shows them, and that nothing says the currency is no answer there.
+    Every other call of the loading is the one of the plain numbers. Contrast: a format that shows a unit of weight tells none."""
+    from engine import server
+    from engine.currency_intent import CURRENCY_UNSAID
+    from engine.program.closed import currency_record
+    from engine.program.index import index_of
+    from engine.program.language import Col
+
+    record = {"sourceSheet": "Staff", "columnBindings": [{"name": name, "column": letter} for name, letter in (("Employee", "A"), ("Salary", "B"), ("Weight", "C"))],
+              "titles": [[2, [["A", "Staff"]]]]}
+    data = "Employee,Salary,Weight\nAnn,52000,61.5\nBo,47000,80\nCy,39000.5,72"
+
+    def loaded(*beside):
+        _use_fake_reader()
+        transport = FakeTransport(lambda *_: {})
+        table = server.sheet_table({"name": "staff", "data": data, "import": {**record, **({"besideNumbers": list(beside)} if beside else {})}})
+        catalog = _with_transport(transport, lambda: prepared_workbook(normalize_tables([table])))[1].catalog
+        (sheet,), questions, _of, options, _days = (lambda state, *rest: (state["tables"], *rest))(*currency_record(catalog, [Col("t0", 1), Col("t0", 2)], ("EUR", "USD")))
+        cells = {column["header"]: column["cells"] for column in sheet["columns"]}
+        return index_of(catalog.table("t0")).tells_a_currency, cells, [CURRENCY_UNSAID in question["criteria"] for question in questions.values()], sorted(body["input"] for body in transport.bodies)
+    told, cells, unsaid, bodies = loaded(["B", "$", "", [[0, 3]]], ["C", "", " kg", [[0, 3]]])
+    assert (told, cells["Salary"], cells["Weight"], unsaid) == (True, ["$52000", "$47000", "$39000.5"], ["61.5 kg", "80 kg", "72 kg"], [False, True]), (told, cells, unsaid)
+    bare = loaded()
+    assert bare[:3] == (False, {"Employee": ["Ann", "Bo", "Cy"], "Salary": ["52000", "47000", "39000.5"], "Weight": ["61.5", "80", "72"]}, [True, True]), bare[:3]
+    assert bodies == bare[3], "what else is asked at the loading is asked of the numbers"
+    assert not loaded(["C", "", " kg", [[0, 3]]])[0]
+    print("  PASS  a currency only the number format shows is told by the cells")
+
+
 def test_what_the_marks_of_a_workbooks_amounts_stand_for_is_read_once_at_its_loading() -> None:
     """"$" is the dollar of one of many countries, so what each mark stands for is asked of the workbook as its person wrote it
     (engine/program/closed.py money_records), beside three lines that write it, over the ISO 4217 codes and none: where the
@@ -891,6 +924,7 @@ def test_a_sheet_says_of_each_amount_the_currency_its_own_cell_writes() -> None:
     sheet that says the euros are dollars is refused, though the other tab writes a 100 of them (an outside review, 2026-12-29). So
     is a line in the header's currency whose cell writes another, a currency said of an amount that states none, and one sign
     read as two currencies. Each right sheet holds, a price's that a key reaches among them."""
+    from engine import server
     from engine.program import names as N
     from engine.program.language import Col, Rank
     from engine.sheet.currencies import UNSAID
@@ -938,6 +972,10 @@ def test_a_sheet_says_of_each_amount_the_currency_its_own_cell_writes() -> None:
     reached = answered(tab("sold", ["Sale", "Product", "Units"], ["s1", "Lamp", "3"], ["s2", "Desk", "2"], ["s3", "Lamp", "1"], ["s4", "Pen", "5"]),
                        tab("products", ["Product", "Kind", "Price"], ["Lamp", "a", "€100"], ["Desk", "b", "¥100"], ["Pen", "a", "€10"]), keys=(KeyLink("sold", "Product", 1, "products", "Product", 0),))
     assert not refused(reached) and refused(reached, {2: "JPY"}) and refused(reached, {1: "EUR"})
+    by_format = answered(server.sheet_table({"name": "orders", "data": "Customer,Amount\nAnn,100\n\nBob,100\nCy,20", "import": {
+        "sourceSheet": "orders", "columnBindings": [{"name": "Customer", "column": "A"}, {"name": "Amount", "column": "B"}], "titles": [[2, [["A", "Orders"]]]],
+        "besideNumbers": [["B", "€", "", [[0, 1], [3, 1]]], ["B", "$", "", [[2, 1]]]]}}))
+    assert not refused(by_format) and refused(by_format, {0: "USD"}) and refused(by_format, {1: "EUR"}) and refused(by_format, {1: UNSAID}), "what its number format alone shows"
     print("  PASS  a sheet says of each amount the currency its own cell writes")
 
 
@@ -8267,7 +8305,7 @@ TESTS = [
     test_what_an_answers_amounts_are_in_is_read_from_its_program,
     test_how_likely_a_currency_is_wanted_weighs_between_the_amounts_in_it_and_the_lines_in_it,
     test_a_sheet_laid_out_anew_is_in_the_currency_of_the_columns_it_was_laid_out_from,
-    test_a_sheet_is_asked_which_currency_each_column_of_numbers_is_in, test_what_the_marks_of_a_workbooks_amounts_stand_for_is_read_once_at_its_loading, test_amounts_written_in_several_currencies_are_read_each_at_its_own_rate,
+    test_a_sheet_is_asked_which_currency_each_column_of_numbers_is_in, test_a_currency_only_the_number_format_shows_is_told_by_the_cells, test_what_the_marks_of_a_workbooks_amounts_stand_for_is_read_once_at_its_loading, test_amounts_written_in_several_currencies_are_read_each_at_its_own_rate,
     test_a_sheet_says_of_each_amount_the_currency_its_own_cell_writes,
     test_a_currency_is_asked_after_where_the_question_or_the_sheet_shows_one,
     test_a_table_tells_a_currency_by_its_codes_and_signs_whatever_its_headers_say,

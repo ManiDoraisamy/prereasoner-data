@@ -626,12 +626,13 @@ class TableIndex:
     @cached_property
     def tells_a_currency(self) -> bool:
         """Whether the sheet writes a currency of this table's amounts, by a sign or a code (engine/enrichment/value_types.py
-        writes_a_currency): in a line over it, in the header, the unit or a cell of a column of numbers."""
+        writes_a_currency): in a line over it, in the header, the unit or a cell of a column of numbers, in its text or
+        by its number format."""
         table = self.table
         own = [position for position in self.number_columns if position not in table.knowledgebase]
         said = [text for _address, text in table.table.context.titles] + [text for position in own for text in (table.columns[position].name, table.columns[position].unit)]
         return (any(self.states_currency(position) for position in own) or writes_a_currency("\n".join(said))
-                or writes_a_currency("\n".join(cell.raw for line in table.lines for position in own if (cell := line.cells.get(position)) is not None and isinstance(cell.raw, str))))
+                or writes_a_currency("\n".join(cell.wrote for line in table.lines for position in own if (cell := line.cells.get(position)) is not None and (cell.beside or isinstance(cell.raw, str)))))
 
     @cached_property
     def rate_columns(self) -> frozenset[int]:

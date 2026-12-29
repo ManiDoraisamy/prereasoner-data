@@ -112,7 +112,7 @@ from engine.sheet.compiler import blank_lines, key_values, last_labels, lone_lab
 from engine.sheet.lists import LINE, NUMBERS, numbers_apart, split_items, unsettled_mark
 from engine.sheet.currencies import written_in_several
 from engine.sheet.full_names import name_parts, paired
-from engine.sheet.model import Column, Line, Table
+from engine.sheet.model import Cell, Column, Line, Table
 from engine.sheet.values import unsettled_suffixes
 from engine.sheet.patterns import far_above, label_patterns
 from engine.sheet.peers import peer_candidates, says_something
@@ -3320,13 +3320,22 @@ def _numbers_between(table: Table, column: Column, read_by: str | None) -> tuple
     return _both_ends(column.name, GROUP_HEADER_CHARS), tuple(others[:PARTED_OTHERS]), tuple(text.strip()[:LISTING_CHARS] for text in several[:LISTING_CELLS]), mark, told
 
 
+def _cell_written(cell: Cell | None) -> str:
+    """A cell as the sheet writes it, not as the engine reads it: its text, or its number between what its format shows
+    beside it ("$85" of 85 shown as "$85.00"); empty where it holds nothing."""
+    if cell is None or isinstance(cell.raw, str):
+        return "" if cell is None else " ".join(cell.raw.split())
+    before, after = cell.beside or ("", "")
+    text = cell_text(cell)
+    return f"{before}{text}{after}" if text else ""
+
+
 def _cells_written(table: Table, position: int, most: int = CELLS_BESIDE) -> list[str]:
-    """A column's first different cells, at most ``most``, as the sheet writes them, not as the engine reads them: how another
-    column writes its figures says how this one does, and "$1,240.00" says its currency."""
+    """A column's first different cells, at most ``most``, as the sheet writes them (_cell_written): how another column
+    writes its figures says how this one does, and "$1,240.00" says its currency."""
     held: dict[str, None] = {}
     for line in table.lines:
-        cell = line.cells.get(position)
-        text = None if cell is None else " ".join(cell.raw.split()) if isinstance(cell.raw, str) else cell_text(cell)
+        text = _cell_written(line.cells.get(position))
         if text:
             held.setdefault(text[:CELL_CHARS])
         if len(held) == most:
@@ -3818,7 +3827,7 @@ def money_records(catalog: Catalog) -> list[tuple[dict, dict, dict[str, str]]]:
         for mark, (table, position, lines) in every[first:first + MONEY_MARKS_MOST]:
             columns = table.columns[:UNIT_HEADERS_MOST]
             shown = tables.setdefault(table.id, {"table": f"T{len(tables) + 1}", **_titled(table), "headers": [_both_ends(column.name, GROUP_HEADER_CHARS) for column in columns], "lines by mark": {}})
-            shown["lines by mark"][mark] = [[" ".join(str(cell.raw).split())[:CELL_CHARS] if (cell := line.cells.get(column.position)) is not None else "" for column in columns] for line in lines]
+            shown["lines by mark"][mark] = [[_cell_written(line.cells.get(column.position))[:CELL_CHARS] for column in columns] for line in lines]
             key = f"m{len(questions):02d}"
             keys[key] = mark
             questions[key] = {"instructions": MONEY_QUESTION.format(header=table.columns[position].name, table=shown["table"], mark=mark),

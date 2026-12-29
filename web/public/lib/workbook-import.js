@@ -47,9 +47,21 @@
     const fixed=value.toFixed(MAX_FRACTION).replace(/0+$/,'').replace(/\.$/,'');
     return fixed==='-0'?'0':fixed;
   }
+  // What a number format shows before and after its number, which the number does not hold: ["$",""] of "$"#,##0.00,
+  // [""," kr"] of #,##0 "kr"; null where it shows no letter and no currency sign. Read off the number 1 as the reader writes
+  // it under the format: a section that names a locale alone ([$-409]) shows nothing, and a sign may stand unquoted (£#,##0).
+  // A format that shows 1 as another number (thousands, millions) says nothing after it of the number the file holds.
+  function besideNumber(format,XLSX,most){
+    const plain=format.replace(/\[\$-[^\]]*\]/g,'').replace(/"[^"]*"|\\.|\[[^\]]*\]|[^\x00-\x7f]+/g,part=>part.charCodeAt(0)>127?'"'+part+'"':part);
+    let shown;
+    try{shown=XLSX.SSF.format(plain,1);}catch(_){return null;}
+    const [,before='',digits='',after='']=/^(\D*)([\d.,]+)(\D*)$/.exec(shown)||[];
+    const said=[before.trimStart(),Number(digits)===1?after.trimEnd():''].map(part=>part.length<=most&&/[\p{L}\p{Sc}]/u.test(part)?part:'');
+    return said[0]||said[1]?said:null;
+  }
   function normalize(sheet,XLSX,options){
     if(!sheet['!ref'])return null;
-    const date1904=Boolean(options&&options.date1904);
+    const date1904=Boolean(options&&options.date1904),plainText=Boolean(options&&options.plainText);
     const bounds=XLSX.utils.decode_range(sheet['!ref']);
     const cellAt=(r,c)=>sheet['!data']?sheet['!data'][r+bounds.s.r]?.[c+bounds.s.c]
       :sheet[XLSX.utils.encode_cell({r:r+bounds.s.r,c:c+bounds.s.c})];
@@ -75,11 +87,6 @@
         // turned into a date string it threw, and the whole upload failed with "Invalid time value" (five of the
         // real government workbooks asked on 2026-11-30).
         row[c]=typeof cell?.v==='string'?cell.v:cell?.w??null;
-      }else if(cell&&cell.t==='n'&&!cell.z&&typeof cell.w==='string'&&cell.w.includes(',')){
-        // A workbook whose bytes are CSV text: SheetJS drops every comma of a number it reads there, so
-        // "1,50" came through as 150 and "1.234,56" as 1.23456 (release review, 2026-10-07). Keep the text;
-        // the engine's one parser (engine/numeric.py) reads a comma only where it groups digits.
-        row[c]=cell.w;
       }
     }));
     raw.forEach((r,i)=>r.forEach((v,c)=>{
@@ -94,22 +101,24 @@
     const letter=c=>XLSX.utils.encode_col(c+bounds.s.c);
     const merges=sheet['!merges']||[];
     // Prefer a text header row. Blank or repeated labels retain their positions;
-    // when no header is identifiable, neutral column letters preserve all rows.
+    // when no header is identifiable, neutral column letters preserve all rows. Every cell of a web page is a text, its
+    // figures too: one that holds a digit and no letter ("$1,250.75", "03/04/2026", "0012") is no word of a header.
+    const figure=v=>typeof v==='number'||plainText&&text(v)&&/\d/.test(v)&&!/\p{L}/u.test(v),word=v=>text(v)&&!figure(v);
     const warnings=[];
     if(formulaWarnings.size)warnings.push('Formula results are unavailable in columns '+[...formulaWarnings].join(', ')+'. Error markers were kept; these cells are not numbers.');
     // A header may name its columns by years across ("Field", 1978, 1983, ... over each field's counts): beside a
     // word, three or more whole numbers that read as years, rising or falling along the line, and nothing else.
     // Read as a line of figures, the table had no header at all and every column a letter for a name (the NSF's
     // doctorates by field, 2026-11-28). A line of other figures is still no header.
-    const year=v=>typeof v==='number'&&Number.isInteger(v)&&v>=1000&&v<=2999;
+    const year=v=>figure(v)&&Number.isInteger(Number(v))&&v>=1000&&v<=2999;
     const yearsAcross=r=>{
-      const years=r.filter(year);
-      return years.length>=3&&r.some(text)&&r.every(v=>!filled(v)||text(v)||year(v))
+      const years=r.filter(year).map(Number);
+      return years.length>=3&&r.some(word)&&r.every(v=>!filled(v)||word(v)||year(v))
         &&(years.every((v,i)=>!i||v>years[i-1])||years.every((v,i)=>!i||v<years[i-1]));
     };
     const named=v=>text(v)?v.trim():year(v)?String(v):'';
-    let start=rows.findIndex((r,i)=>i<64&&r.every(text));
-    if(start<0)start=rows.findIndex((r,i)=>i<64&&count(r)>=2&&count(r)*3>=width*2&&r.every(v=>!filled(v)||text(v)));
+    let start=rows.findIndex((r,i)=>i<64&&r.every(word));
+    if(start<0)start=rows.findIndex((r,i)=>i<64&&count(r)>=2&&count(r)*3>=width*2&&r.every(v=>!filled(v)||word(v)));
     // A year merged over its group of columns ("2006" over its rates, total and four quarters) names each of them:
     // counted as one cell, a line of years by group fell short of two thirds of the width and the sheet had no header
     // (the IRS's excise taxes by fiscal year, 2026-12-02).
@@ -137,7 +146,7 @@
     // Suspected header shifts must not bind amount to currency or customer to ID.
     // Keep the data with neutral positional names and a visible warning.
     const last=width-1, share=(c,test)=>below(c).filter(test).length/Math.max(1,below(c).length);
-    const shifted=unnamedPopulated.length===1&&unnamedPopulated[0]===last&&unnamed.length===1&&share(last,v=>typeof v==='number')>=0.8
+    const shifted=unnamedPopulated.length===1&&unnamedPopulated[0]===last&&unnamed.length===1&&share(last,figure)>=0.8
        &&share(last-1,v=>typeof v==='string'&&!/^-?[\d.,]+$/.test(v.trim()))>=0.8;
     if(shifted)warnings.push('Headers may be shifted relative to the cells. All columns were kept with column-letter names; refer to their letters when asking a question.');
     if(start>0&&rows.slice(0,start).some(r=>count(r)===width)){
@@ -170,7 +179,7 @@
         const at=rows[r].map((v,c)=>filled(v)?c:-1).filter(c=>c>=0);
         if(!at.length){if(r<top)break;continue;}
         const across=at.some(c=>mergedAcross(r,c));
-        const names=rows[r].every(v=>!filled(v)||year(v)||(text(v)&&v.trim().length<=60));
+        const names=rows[r].every(v=>!filled(v)||year(v)||(word(v)&&v.trim().length<=60));
         const title=at.length===1?at[0]===0||!across:at.every((c,i)=>c===i)&&!across;
         if(!names||title)break;
         upper.push(r);
@@ -345,8 +354,34 @@
     // such a block's label as the section of the lines under it, while every reader of the rows themselves skips a
     // blank line (engine/tables.py parse_rows, lib/shared.js parseCSV). Dropped here, the Census housing table's
     // years were 65 more data lines and no question could ask for a year's figures (2026-11-28).
-    const lines=[];
+    const lines=[],lineRows=[];
     const dataSourceRows=[],summarySourceRows=[];
+    // What the number formats show beside a column's numbers ("$85.00" of a cell that holds 85), which the CSV's digits
+    // leave out: a sheet of rents under "$" formats said nowhere what they are in, and "what is the total in euros?" could
+    // not be answered (10 of 83 real workbooks show their currency so alone, 2026-12-29). One entry [column letter, before,
+    // after, [[line, lines], ...]] for each two texts a column shows, its runs over the lines the CSV gives under its
+    // header line, as the cell indents' above: a blank line ends a run, a line of the column that holds no number does not.
+    // `of`: the row each line is, undefined for a blank one.
+    const formats=new Map();
+    const beside=of=>{
+      const shown=[];
+      for(const c of keep){
+        const texts=new Map();let run=null,last=null;
+        of.forEach((i,line)=>{
+          if(i===undefined){last=null;return;}
+          if(typeof rows[i][c]!=='number')return;
+          const format=cellAt(i,c)?.z;
+          if(!formats.has(format))formats.set(format,format?besideNumber(format,XLSX,options&&options.besideChars):null);
+          const said=formats.get(format),key=said&&said.join('\n');
+          if(said&&key===last){run[1]=line+1-run[0];return;}
+          last=key;
+          if(!said)return;
+          if(!texts.has(key))shown.push(texts.set(key,[letter(c),...said,[]]).get(key));
+          texts.get(key)[3].push(run=[line,1]);
+        });
+      }
+      return shown;
+    };
     // Compact positional lineage: [output row index, original 1-based sheet row,
     // run length]. Gaps and separated totals start a new run; repeated data rows
     // remain different source observations. No source values are inferred here.
@@ -363,7 +398,7 @@
         m.s.c<width+bounds.s.c&&m.e.c>=bounds.s.c))
       warnings.push('Merged data cells were kept as stored: blank cells were not filled with invented values.');
     for(let i=start+1;i<end;i++){
-      if(!count(rows[i])){skipped.push(i+bounds.s.r+1);lines.push(null);continue;}
+      if(!count(rows[i])){skipped.push(i+bounds.s.r+1);lines.push(null);lineRows.push(undefined);continue;}
       const row=rows[i];
       const values=row.filter(filled);
       // A row led by a total label sums rows above it, whatever else it carries ("Total, FR, 3" is
@@ -377,7 +412,7 @@
       const normalizedRow=keep.map(c=>row[c]).map(v=>typeof v==='number'?numberText(v):v instanceof Date?dateText(v):v);
       if(summary){summaryRows.push(normalizedRow);summarySourceRows.push(i+bounds.s.r+1);}
       else{
-        data.push(normalizedRow);dataSourceRows.push(i+bounds.s.r+1);lines.push(normalizedRow);
+        data.push(normalizedRow);dataSourceRows.push(i+bounds.s.r+1);lines.push(normalizedRow);lineRows.push(i);
         const first=indent?keep.find(c=>filled(row[c])):undefined;
         const level=first===undefined?0:indent(i+bounds.s.r,first+bounds.s.c);
         const last=indentLevels[indentLevels.length-1];
@@ -390,10 +425,11 @@
     while(lines.length&&!lines[lines.length-1])lines.pop();
     const blank=Array(columns.length).fill(null);
     const normalized=XLSX.utils.aoa_to_sheet([header,...lines.map(line=>line||blank)]);
+    const besideNumbers=beside(lineRows),summaryBesideNumbers=beside(summarySourceRows.map(row=>row-bounds.s.r-1));
     return {csv:XLSX.utils.sheet_to_csv(normalized,{blankrows:true}),
       summaryCsv:summaryRows.length?XLSX.utils.sheet_to_csv(XLSX.utils.aoa_to_sheet([header,...summaryRows]),{blankrows:false}):null,import:{
       version:2,method:'deterministic-layout',headerRow:start<0?null:start+bounds.s.r+1,...(titles.length?{titles}:{}),
-      ...(indentLevels.length?{indentLevels}:{}),
+      ...(indentLevels.length?{indentLevels}:{}),...(besideNumbers.length?{besideNumbers}:{}),...(summaryBesideNumbers.length?{summaryBesideNumbers}:{}),
       dataRows:data.length,columns:keep.length,leftOutColumns:[],skippedBlankRows:skipped,warnings,
       columnBindings:keep.map((c,i)=>({name:bound[i],column:letter(c),originalHeader:start>=0?headers[c]:null})),
       sourceRange:sheet['!ref'],sourceRows:sourceRows(dataSourceRows),summarySourceRows:sourceRows(summarySourceRows),
@@ -446,23 +482,28 @@
     }
     return {sheet,date1904,indent:gridIndent(grid)};
   }
+  // raw: a cell of a web page, which many programs write under the name .xls, is the text the page shows, as a .csv file's
+  // is, and the engine reads each beside its column's others (engine/sheet/). Left to SheetJS, each was guessed by itself:
+  // "0012" was 12, "20%" 0.2, 03/04/2026 the 4th of March in a column of days written day first, "1,50" 150 and "1.234,56"
+  // 1.23456, and nothing said so (2026-12-29). A workbook's own cells are read the same with it.
   function openWorkbook(bytes,XLSX,bookFiles=false){
     const workbook=XLSX.read(new Uint8Array(bytes),{
-      type:'array',dense:true,
+      type:'array',dense:true,raw:true,
       cellFormula:true,cellDates:true,cellHTML:false,cellNF:true,cellStyles:false,bookVBA:false,bookFiles,
     });
     // Number formats are kept (cellNF) so an elapsed duration can be told from a date.
-    return {workbook,date1904:Boolean(workbook.Workbook&&workbook.Workbook.WBProps&&workbook.Workbook.WBProps.date1904)};
+    return {workbook,date1904:Boolean(workbook.Workbook&&workbook.Workbook.WBProps&&workbook.Workbook.WBProps.date1904),
+      plainText:workbook.bookType==='html'};
   }
   // The worksheets of an upload in their order, each with the name its person gave it: [{name, open()}], open giving
-  // {sheet, date1904, indent}. A file's cells hold an indent its values do not (cellIndents); a live host sends the
+  // {sheet, date1904, plainText, indent}. A file's cells hold an indent its values do not (cellIndents); a live host sends the
   // indent of its label cells beside their values (gridIndent).
   function worksheets(data,XLSX){
     if(Array.isArray(data.grids))return data.grids.map((grid,index)=>({
       name:String(grid.name||'Sheet'+(index+1)),open:()=>openGrid(grid,XLSX)}));
-    const {workbook,date1904}=openWorkbook(data.buffer,XLSX,true),indents=cellIndents(workbook,XLSX);
+    const {workbook,date1904,plainText}=openWorkbook(data.buffer,XLSX,true),indents=cellIndents(workbook,XLSX);
     return workbook.SheetNames.map(name=>({
-      name,open:()=>({sheet:workbook.Sheets[name],date1904,indent:indents&&indents(name)})}));
+      name,open:()=>({sheet:workbook.Sheets[name],date1904,plainText,indent:indents&&indents(name)})}));
   }
   // The cells a worksheet holds: from its first cell to the last row and the last column with a value or a
   // formula, or null when it holds none. A sheet formatted down a whole column declares all 1,048,576 rows though it
@@ -587,7 +628,7 @@
         // A worksheet's own problem names it: a workbook (or a whole spreadsheet) can have several.
         let normalized,cells=0;
         try{
-          const {sheet,date1904,indent}=open();
+          const {sheet,date1904,plainText,indent}=open();
           if(read>=limits.sheets){
             if(filledRange(sheet,XLSX))leftOut.push({name,reason:'a question reads '+limits.sheets+' worksheets'});
             continue;
@@ -603,7 +644,7 @@
           cells=range?(range.e.r-range.s.r)*(range.e.c-range.s.c+1):0;
           if(cells>limits.cells)throw new Error(pastCells(sheet,range,limits.cells,XLSX));
           if(range)sheet['!ref']=XLSX.utils.encode_range(range);
-          normalized=range?normalize(sheet,XLSX,{date1904,titles:limits.titles,indent}):null;
+          normalized=range?normalize(sheet,XLSX,{date1904,plainText,titles:limits.titles,besideChars:limits.besideChars,indent}):null;
         }catch(error){leaving(name,(error&&error.message)||String(error));continue;}
         if(!normalized)continue;
         if(cellTotal+cells>limits.cells){
@@ -621,8 +662,8 @@
           total+=normalized.summaryCsv.length;
           const base=name+' summaries';let summaryName=base;
           while(opened.some(other=>other.name===summaryName)||sheets.some(s=>s.name===summaryName))summaryName+=' summary';
-          const {indentLevels:_ofTheDataLines,...record}=normalized.import;
-          sheets.push({name:summaryName,csv:normalized.summaryCsv,import:{...record,section:'summaries',warnings:[],
+          const {indentLevels:_ofTheDataLines,besideNumbers:_ofTheirs,summaryBesideNumbers:besideNumbers,...record}=normalized.import;
+          sheets.push({name:summaryName,csv:normalized.summaryCsv,import:{...record,...(besideNumbers?{besideNumbers}:{}),section:'summaries',warnings:[],
             sourceRows:normalized.import.summarySourceRows,summarySourceRows:{encoding:'ranges',count:0,ranges:[]},
             dataRows:normalized.import.summarySourceRows.count}});
         }

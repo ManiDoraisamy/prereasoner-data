@@ -507,6 +507,47 @@ assert.equal(normalize([['id','amount'],[1,2209131137.42],[2,0.5],['Total',22091
   const [junk]=normalizeGrids([{name:'data',rows,indents:[[3,0,0],[-1,0,2],['4',0,2],[4,0,'x'],null]}]);
   assert.equal(junk.import.indentLevels,undefined);
 }
+// A cell that holds 85 and shows "$85.00" is "85" in the CSV, and nothing said what the rents were in: 10 of 83 real
+// workbooks show their currency by the number format alone (2026-12-29). The record carries what a format shows on either
+// side of its number, one entry for each two texts of a column, its runs of lines; the CSV is the one of plain numbers.
+{
+  const rows=[['Unit','Monthly','Berlin','Weight','Share','Mixed','Plain','Booked'],['A1',85,90.5,12.5,0.2,10,7,1200],['A2',155,80.25,3,0.35,20,8,-90],[],
+    ['B1','free',40,7,0.075,30,9,40],['B2',1210,41,8,0.5,40,10,0]];
+  const down={B:'"$"#,##0.00',C:'[$€-407] #,##0.00',D:'0.0" kg"',E:'0.0%',F:['"$"0','[$£-809]0','"$"0','"$"0'],G:'General',
+    H:'_("$"* #,##0.00_);_("$"* \\(#,##0.00\\);_("$"* "-"??_);_(@_)'};
+  const lines=[2,3,5,6],formats={};
+  for(const [column,format] of Object.entries(down))lines.forEach((line,i)=>{if(column+line!=='B5')formats[column+line]=Array.isArray(format)?format[i]:format;});
+  const written=(cells,shown)=>{
+    const sheet=XLSX.utils.aoa_to_sheet(cells),book=XLSX.utils.book_new();
+    for(const [address,format] of Object.entries(shown))sheet[address].z=format;
+    XLSX.utils.book_append_sheet(book,sheet,'Rents');
+    const read=WORKBOOK_IMPORT.convert({buffer:XLSX.write(book,{type:'buffer',bookType:'xlsx'})},XLSX,UPLOAD_LIMITS);
+    assert.equal(read.ok,true,read.error);
+    return read.sheets;
+  };
+  const beside=sheet=>JSON.parse(JSON.stringify(sheet.import.besideNumbers||null));
+  const [read]=written(rows,formats),shares=Object.fromEntries(lines.map(line=>['E'+line,'0.0%']));
+  assert.deepEqual(beside(read),[['B','$','',[[0,2],[4,1]]],['C','€ ','',[[0,2],[3,2]]],['D','',' kg',[[0,2],[3,2]]],
+    ['F','$','',[[0,1],[3,2]]],['F','£','',[[1,1]]],['H','$','',[[0,2],[3,2]]]]);
+  const [bare]=written(rows,shares);
+  assert.equal(bare.csv,read.csv);
+  assert.equal(read.csv.split('\n')[1],'A1,85,90.5,12.5,20%,10,7,1200');
+  assert.equal(bare.import.besideNumbers,undefined);
+  // What a format that counts in thousands shows after a number is no word of the number the cell holds; a code of digits,
+  // a day, a fraction or a scientific number shows none.
+  const said=format=>beside(written([['Item','Value'],['a',85],['b',90]],{B2:format,B3:format})[0]);
+  assert.deepEqual(['"$"#,##0.0,"K"','0" kr"','"R$ "#,##0.00','[$USD] #,##0.00','[Red]"€"0;[Blue]"€"0'].map(said),
+    [['$',''],['',' kr'],['R$ ',''],['USD ',''],['€','']].map(two=>[['B',...two,[[0,2]]]]));
+  assert.deepEqual(['General','00000','# ?/?','0.00E+00','#,##0','@','0.0','"'+'x'.repeat(33)+'"0'].map(said),Array(8).fill(null));
+  // The lines set apart as totals are a sheet of their own, and so are their texts.
+  const [data,totals]=written([['Unit','Monthly'],['A1',85],['A2',155],['Total',240]],{B2:'"$"0',B3:'"$"0',B4:'"US$"0'});
+  assert.equal(totals.import.section,'summaries');
+  assert.deepEqual([beside(data),beside(totals)],[[['B','$','',[[0,2]]]],[['B','US$','',[[0,1]]]]]);
+  assert.equal('summaryBesideNumbers' in totals.import,false);
+  // A live host sends each column's commonest format and the cells that differ (Code.js, office/excel/host.js).
+  const [live]=normalizeGrids([{name:'Rents',rows:[['Unit','Monthly'],['A1',85],['A2',155],['B1',1210]],columnFormats:[{f:'General'},{f:'"$"#,##0.00',x:[[2,'[$€-2]0']]}],errorCells:[],merges:[]}]);
+  assert.deepEqual(beside(live),[['B','$','',[[0,1],[2,1]]],['B','€','',[[1,1]]]]);
+}
 // A tab's name is its person's, not the interim .xlsx format's (2026-12-25): one Google Sheets tab called "Q1/Q2" failed
 // the read of the whole spreadsheet ("Sheet name cannot contain : \\ / ? * [ ]"), as did two tabs alike in their first 31
 // letters, and a longer name was cut there, so the tab in view was never found by it. Each tab is read alone, named whole.

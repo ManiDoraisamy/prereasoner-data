@@ -1,5 +1,6 @@
 """The currency of each line's amounts, where the cells of one column write several: "£840.00" on one line, "€910.00" on
-the next, or a tab in pounds beside one alike in euros, which are read as one table too (families.py).
+the next, or a tab in pounds beside one alike in euros, which are read as one table too (families.py). A cell writes one
+in its text, or shows one beside its number by its format alone (model.Cell.wrote).
 
 Added up and ranked as bare numbers they came to figures of no currency: five quotes, three in pounds and two in euros,
 "add up to 4,625", and the lowest was the pound quote of 765 though the euro one of 910 is the lower at the day's rate, each
@@ -34,7 +35,7 @@ def _marks(table: Table, column: Column) -> dict[int, tuple[Cell, str]]:
     """{a line's place among the table's, its printed lines last: (its cell in a column of numbers, the mark of the currency
     that writes, or its header states; empty where nothing does)}; nothing where all its lines but the printed write one."""
     held = {at: cell for at, line in enumerate((*table.lines, *table.printed)) if (cell := line.cells.get(column.position)) is not None and cell.kind == V_NUMBER}
-    marks = dict(zip(held, money_marks([cell.raw if isinstance(cell.raw, str) else "" for cell in held.values()])))
+    marks = dict(zip(held, money_marks([cell.wrote for cell in held.values()])))
     every = {mark for at, mark in marks.items() if at < len(table.lines)}
     if every <= {""}:
         return {}
@@ -108,7 +109,7 @@ def _add(table: Table, codes: Mapping[str, str]) -> None:
 
 def _in_one(table: Table, column: Column, codes: Mapping[str, str]) -> str:
     """The ISO 4217 code of the one currency every amount of a column is written in, or its header states; empty where there is no one such."""
-    marks = set(money_marks([cell.raw if isinstance(cell.raw, str) else "" for line in table.lines if (cell := line.cells.get(column.position)) is not None and cell.kind == V_NUMBER]))
+    marks = set(money_marks([cell.wrote for line in table.lines if (cell := line.cells.get(column.position)) is not None and cell.kind == V_NUMBER]))
     said = {codes.get(mark, mark) for mark in ((mark or _stated(table, column)) for mark in marks)}
     return said.pop() if len(said) == 1 and next(iter(said)).casefold() in CURRENCY_CODES else ""
 

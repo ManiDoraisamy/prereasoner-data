@@ -127,6 +127,12 @@ def test_table_from_rows_unquotes_cells_like_a_csv_upload():
     csv = csv_table('"""city"""\n"""Paris"""\nLyon\n', "cities")
     assert built["columns"] == csv["columns"] == ["city"], (built["columns"], csv["columns"])
     assert built["rows"] == csv["rows"] == [["Paris"], ["Lyon"]], (built["rows"], csv["rows"])
+    # A program writes a code that a spreadsheet is not to read as a number as a formula of one text, ="0012" (2026-12-29):
+    # the code is what it gives. A formula of more than one text, and a cell that only ends in a quote, stand as written.
+    cells = ['="0012"', '="A ""1"" b"', '=""', '="a"&B1', '="a"&"b"', '5"']
+    built = table_from_rows("codes", ["code"], [[cell] for cell in cells])
+    csv = csv_table("code\n" + "\n".join('"' + cell.replace('"', '""') + '"' for cell in cells), "codes")
+    assert built["rows"] == csv["rows"] == [["0012"], ['A "1" b'], [""], ['="a"&B1'], ['="a"&"b"'], ['5"']], (built["rows"], csv["rows"])
 
 
 def test_selects_a_reference_whose_stored_values_carry_wrapping_quotes():

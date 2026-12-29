@@ -19,6 +19,8 @@ Tab JSON, every row and column index 0-based and relative to the sheet's A1 unle
   styleRead        bool     false: the host read no style for this tab, whatever rowStyles holds. Omitted: rowStyles being present says it was read.
   rowIndents       array    [[row, indent], ...] sparse, only rows whose first filled cell is indented: how far, in characters: the spaces its text begins with, and INDENT_LEVEL for each level
                             of the host's cell indent (Excel's alignment indent). A label indented under another stands under it. Absent: no indent was read, which is no indent.
+  besideNumbers    array    [[col, before, after, [[row, rows], ...]], ...] sparse, one entry for each two texts a column's number formats show: what the host shows before and after the
+                            numbers of those rows, which `rows` do not hold ("$" and "" of 85 shown as "$85.00"). Absent: none was read, which is none.
   frozenRows       int      rows frozen from the top; 0 if none
   frozenColumns    int      columns frozen from the left; 0 if none
   autofilter       object   {"s":{"r","c"}, "e":{"r","c"}} or null
@@ -45,7 +47,8 @@ What each host must add to what it reads today (nothing here changes an add-on y
     rowIndents      getCellProperties({format:{indentLevel}}), ExcelApi 1.9: the pane reads each cell's indent in a tab's first INDENT_COLUMNS columns and sends them as the
                     grid's indents (web/public/office/excel/host.js indentOf; none on a right-aligned cell).
   A client that sends a sheet as CSV text (every client today): engine/tables.py table_grid counts the spaces a line's first cell begins with and adds the cell indent an uploaded
-    file's import record carries (indentLevels, web/public/lib/workbook-import.js cellIndents: an .xlsx cell's alignment indent).
+    file's import record carries (indentLevels, web/public/lib/workbook-import.js cellIndents: an .xlsx cell's alignment indent), and gives the record's besideNumbers, which the
+    importer reads off the number formats of a file's cells and of a live host's alike (besideNumber).
 Absent optional fields mean "not read", which the compiler treats as no signal, never as an error. Only name and rows are required (a chart tab needs only name and sheetType).
 
 An unchanged sheet must keep its model, and style moves header and band decisions (read without style, 11 of 25 reviewed tabs compile differently). So a host never stops reading style when a clock runs out: the rule is the tab's size, not time. At most STYLE_CELL_LIMIT filled cells, a host reads a tab's style whole, retrying across calls if it must, and sends no model until it has; above it, the compiler ignores style whatever is sent, so every host gets the same model. A host that truly read nothing says styleRead: false; TabModel.style_read and tab_hash carry that, so a model built without style is known and replaced, not silently kept.
@@ -88,6 +91,7 @@ class TabPayload:
     formulas: dict[tuple[int, int], str] = field(default_factory=dict)
     row_styles: dict[int, tuple[int, int, int, int]] = field(default_factory=dict)   # row -> (filled, bold, fill, underline)
     row_indents: dict[int, int] = field(default_factory=dict)         # row -> how far its first filled cell is indented, in characters; rows not indented are absent
+    beside: list[tuple[int, tuple[str, str], int, int]] = field(default_factory=list)   # what the host shows beside a column's numbers: (column, (before, after), first row, last row)
     frozen_rows: int = 0
     frozen_columns: int = 0
     autofilter: tuple[int, int, int, int] | None = None
@@ -143,6 +147,7 @@ def tab_from_json(raw: dict) -> TabPayload:
         row_styles={int(row[0]) + r0 + 1: (int(row[1]), int(row[2]), int(row[3]), int(row[4])) for row in raw.get("rowStyles") or ()} if style_read else {},
         style_read=style_read,
         row_indents={int(row) + r0 + 1: int(indent) for row, indent in raw.get("rowIndents") or () if int(indent) > 0},
+        beside=[(int(c) + c0 + 1, (str(before), str(after)), int(row) + r0 + 1, int(row) + int(rows) + r0) for c, before, after, runs in raw.get("besideNumbers") or () for row, rows in runs],
         frozen_rows=int(raw.get("frozenRows") or 0),
         frozen_columns=int(raw.get("frozenColumns") or 0),
         autofilter=_area(raw["autofilter"], r0, c0) if raw.get("autofilter") else None,
@@ -166,6 +171,8 @@ def tab_hash(tab: TabPayload) -> str:
                     units=sorted(tab.units.items()))
     if tab.row_indents:     # named only where a tab holds any, so a tab without indent keeps the identity it had
         identity["row_indents"] = sorted(tab.row_indents.items())
+    if tab.beside:          # and so without texts beside its numbers
+        identity["beside"] = sorted(tab.beside)
     return hashlib.sha256(json.dumps(identity, separators=(",", ":"), default=str).encode("utf-8")).hexdigest()
 
 

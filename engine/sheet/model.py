@@ -11,7 +11,8 @@ from engine.sheet.values import Period
 
 @dataclass(slots=True)
 class Cell:
-    """One filled cell, traced to its address. value: a float for a number, an ISO day for a date (None when the text gives no year), the cell's cleaned text otherwise; raw is what the host sent."""
+    """One filled cell, traced to its address. value: a float for a number, an ISO day for a date (None when the text gives no year), the cell's cleaned text otherwise; raw is what the host sent;
+    beside: what the host shows before and after a number, by its format alone ("$" and "" of 85 shown as "$85.00")."""
     row: int
     col: int
     raw: object
@@ -22,10 +23,16 @@ class Cell:
     formula: str | None = None
     shape: str | None = None
     stray: str | None = None
+    beside: tuple[str, str] | None = None
 
     @property
     def address(self) -> str:
         return f"{column_letter(self.col)}{self.row}"
+
+    @property
+    def wrote(self) -> str:
+        """What the sheet writes in the cell beside its digits or in their place: its text, or what is shown beside its number; empty of a number alone."""
+        return self.raw if isinstance(self.raw, str) else "".join(self.beside or ())
 
 
 @dataclass(slots=True)

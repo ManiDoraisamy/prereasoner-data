@@ -12,7 +12,7 @@
   function readWorkbook(file){
     if(!file||typeof file.arrayBuffer!=='function')return Promise.reject(new Error('invalid spreadsheet file'));
     if(file.size>MAX_XLSX_BYTES)return Promise.reject(new Error('spreadsheet files must be '+MAX_XLSX_BYTES/1048576+' MB or smaller'));
-    return file.arrayBuffer().then(buffer=>new Promise((resolve,reject)=>{
+    return file.arrayBuffer().then(bytes=>webPage(new Uint8Array(bytes))||bytes).then(buffer=>new Promise((resolve,reject)=>{
       const worker=new Worker('/lib/xlsx-worker.js');
       let settled=false;
       const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);worker.terminate();fn(value);};
@@ -45,19 +45,49 @@
   const CODE_PAGES={'windows-1250':'cs hr hu pl ro sk sl','windows-1251':'be bg kk mk ru sr uk','windows-1253':'el',
     'windows-1254':'az tr','windows-1255':'he','windows-1256':'ar fa ur','windows-1257':'et lt lv','windows-1258':'vi',
     'windows-874':'th','shift_jis':'ja','euc-kr':'ko','gb18030':'zh','big5':'zh-tw zh-hk'};
+  const CONTROL=/[\x00-\x08\x0E-\x19\x1C-\x1F]/;      // what no text holds
   function codePage(){
     const spoken=String((root.navigator&&root.navigator.language)||'').toLowerCase();
     const of=language=>Object.keys(CODE_PAGES).find(page=>CODE_PAGES[page].split(' ').includes(language));
     return of(spoken)||of(spoken.split('-')[0])||'windows-1252';
   }
-  function decode(bytes){
+  // `named`: the one a web page names for itself.
+  function decode(bytes,named){
     if(bytes[0]===0xFF&&bytes[1]===0xFE)return new TextDecoder('utf-16le').decode(bytes);
     if(bytes[0]===0xFE&&bytes[1]===0xFF)return new TextDecoder('utf-16be').decode(bytes);
     try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch(_){}
+    if(named&&!/^utf-?8$/i.test(named))try{return new TextDecoder(named).decode(bytes);}catch(_){}
     const text=new TextDecoder('utf-8').decode(bytes), count=mark=>(text.match(mark)||[]).length;
     if(count(/[^\x00-\x7F\uFFFD]/g)>count(/\uFFFD/g))return text;
     try{return new TextDecoder(codePage(),{fatal:true}).decode(bytes);}
     catch(_){return new TextDecoder('windows-1252').decode(bytes);}
+  }
+
+  // Many programs export a table as text under the name .xls: a web page, or lines with a mark between their cells. Lines are
+  // read as any text file is (readText). Read as a workbook, their accents and signs were lost ("Â£85" for £85), every cell was
+  // guessed by itself (0012 as 12, 03/04/2026 as the 4th of March beside days written day first), and one page in Excel's
+  // Western code page came with its cells run together (2026-12-29). The text formats that are a spreadsheet's own (SYLK, DIF,
+  // RTF, XML, a page saved whole) stay the workbook reader's.
+  const HEAD_BYTES=4096, SPREADSHEET_TEXT=/^\s*(?:<|ID;P|TABLE\r?\n|\{\\rtf|socialcalc:|mime-version:)/i;
+  const headOf=bytes=>decode(bytes.subarray(0,HEAD_BYTES)).replace(/^\uFEFF/,'');
+  const holdsLines=head=>!CONTROL.test(head)&&!SPREADSHEET_TEXT.test(head);
+  // A web page as the workbook reader takes one: in UTF-8, with the characters the page writes by name or number
+  // ("M&uuml;ller", "&#8364;5") as they are, but for the marks of the page's own grammar and the names the reader knows.
+  // null for any other file.
+  const PAGE=/<(?:html|head|meta|body|table|style|script|div)\b/i, SHEET_XML=/<(?:\w+:)?(?:workbook|document)\b/i;
+  function webPage(bytes){
+    const head=headOf(bytes);
+    if(!/^\s*</.test(head)||CONTROL.test(head)||!PAGE.test(head)||SHEET_XML.test(head))return null;
+    const [,named]=/<meta[^>]+charset\s*=\s*["']?([\w-]+)/i.exec(head)||[], read=new Map(), reader=root.document.createElement('textarea');
+    const character=written=>{
+      if(!read.has(written)){
+        reader.innerHTML=written;
+        read.set(written,{'<':'&lt;','>':'&gt;','&':'&amp;'}[reader.value]||reader.value);
+      }
+      return read.get(written);
+    };
+    const text=decode(bytes,named).replace(/^\s*<\?xml[^>]*>/i,'').replace(/&(?!(?:lt|gt|amp|quot|apos|nbsp|middot);)#?\w+;/gi,character);
+    return new TextEncoder().encode(text).buffer;
   }
 
   // What stands between a text file's cells: what its own first line names (Excel's "sep=;"), or the mark that gives
@@ -117,7 +147,7 @@
     if(file.size>MAX_TEXT_BYTES)throw new Error('CSV and text files must be '+MAX_TEXT_BYTES/1048576+' MB or smaller');
     let text=decode(new Uint8Array(await file.arrayBuffer()));
     // A PDF or a picture under a text file's name: bytes no text holds.
-    if((text.match(/[\x00-\x08\x0E-\x19\x1C-\x1F]/g)||[]).length>text.length/100)throw new Error(NOT_A_SHEET);
+    if((text.match(new RegExp(CONTROL,'g'))||[]).length>text.length/100)throw new Error(NOT_A_SHEET);
     const named=/^sep=(.)\r?\n/i.exec(text);
     if(named)text=text.slice(named[0].length);
     const mark=named?named[1]:separator(text);
@@ -141,14 +171,15 @@
   // refuses past it (engine/request_validation.py). A longer one was attached and no question about it ran (2026-12-25).
   const plainName=name=>[...(name||'').replace(WORKBOOK,'').replace(TEXT,'')].slice(0,LIMITS.nameChars).join('');
   async function readFile(file){
-    if(WORKBOOK.test(file.name)){
+    const named=WORKBOOK.test(file.name), lines=named&&file.size<=MAX_XLSX_BYTES&&holdsLines(headOf(new Uint8Array(await file.arrayBuffer())));
+    if(named&&!lines){
       const sheets=await readWorkbook(file), left=sheets.leftOut||[];
       if(!sheets.length)throw new Error(left.length?'sheet “'+left[0].name+'”: '+left[0].reason:'no sheet has a header and a row of data');
       const note=leftOutNote(left);
       return sheets.map((sheet,at)=>({name:sheets.length>1?sheet.name:plainName(file.name),data:sheet.csv,filename:file.name,import:sheet.import,
         source:{kind:'excel',warnings:[...(at===0&&note?[note]:[]),...((sheet.import&&sheet.import.warnings)||[])].map(warning=>warning.slice(0,4096))}}));
     }
-    if(!TEXT.test(file.name))throw new Error(NOT_A_SHEET);
+    if(!named&&!TEXT.test(file.name))throw new Error(NOT_A_SHEET);
     const data=await readText(file), read=root.parseCSV(data), sheet={name:plainName(file.name),data,filename:file.name,source:{kind:'csv'}};
     if(!read.rows.length)throw new Error('it has no rows under its header');
     SIZES.set(sheet,sizeIn(read));

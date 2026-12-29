@@ -494,7 +494,11 @@ Only the retry (step 8 below) runs a query a model wrote.
    label the next line is indented under as a band over those lines, and a band indented under another as standing
    under it (`line_roles._over_indented`); under one band a line stands under the nearest line above it that begins
    two characters or more to its left, which names the lines under it as a subtotal names the lines it adds, and is
-   their subtotal, printed and never added with them, where its figures are their sums (`compiler._levels_by_indent`). A currency a conversation states is
+   their subtotal, printed and never added with them, where its figures are their sums (`compiler._levels_by_indent`). What a
+   number format shows beside a number that the number does not hold ("$" of a cell of 85 shown as "$85.00") goes with the grid too
+   (`besideNumbers`, from the import record's, which the importer reads off the format of a file's cell or of a live
+   host's): the cell holds it (`sheet/model.py` `Cell.beside`), and what reads a currency the cells write, and that
+   alone, reads it there. A currency a conversation states is
    the grid's unit for its column (`dataset_semantics.apply`; the compiler gives the column that unit), never a column
    the grid gains. The workbook is one tab per table, named as the
    table is, in the request's order.

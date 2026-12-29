@@ -201,7 +201,9 @@ records source header/row counts and warnings. Merged parent headings are flatte
 cells retain stored values and blanks. Duplicate and blank headers get stable positional names.
 Explicit numeric summary rows are retained in a separate summaries table. Cached formula values are
 read without execution; unavailable/error values remain text, blocking arithmetic on the affected
-column without blocking counts or unrelated fields. Unreliable headers use neutral column letters.
+column without blocking counts or unrelated fields. Unreliable headers use neutral column letters. What a number format
+shows beside its number ("$85.00") stands in the import record, not in the value. A file of text under a workbook's
+name is told by its bytes and read as text (`web/tests/file_reader.test.js`).
 Neither Gemini nor the engine invents missing cell values or repairs arbitrary layouts.
 The original .xls/.xlsx files remain unchanged in evaluation-only directories with publisher attribution.
 

@@ -960,12 +960,13 @@ let editKeepTimer=null, editKeepOwed=null, editWrite=Promise.resolve();
 // An input sheet as the page draws it: its rows, the line of the sheet's text each is (`lines`), and the sheet they came
 // `from`. editedSheet writes the rows back as {data, import}, and what the engine reads a table by goes with the edit
 // (engine/tables.py table_grid): the blank lines that set its blocks apart, how far a label is indented, the lines over
-// its header, and which row of the file each row is. Written from the rows alone, the blank lines were gone at the first
+// its header, what its number formats show beside its numbers, and which row of the file each row is. Written from the rows alone, the blank lines were gone at the first
 // cell typed, and with a row added or deleted the record no longer fitted: every question after it was refused ("table
 // import row map does not match its CSV rows", 2026-12-24).
 function inputOf(sheet){ const {cols,rows,lines}=parseCSV(sheet.data); return {cols,rows,lines,from:{lines:lines.slice(),import:sheet.import}}; }
 function editedSheet(s){
   const {lines:were,import:record}=s.from, map=(record&&record.sourceRows&&record.sourceRows.ranges)||[], levels=(record&&record.indentLevels)||[];
+  const shown=((record&&record.besideNumbers)||[]).map(([column,before,after,runs])=>({runs,at:0,kept:[column,before,after,[]]}));
   const blank=s.cols.map(()=>'').join(','), out=[s.cols.map(csvCell).join(',')], ranges=[], indentLevels=[];
   let line=0, row=0, run=0, level=0, count=0, typed=false;
   s.rows.forEach((cells,i)=>{
@@ -982,15 +983,22 @@ function editedSheet(s){
       while(level<levels.length&&levels[level][0]+levels[level][2]<=at)level++;
       if(level<levels.length&&levels[level][0]<=at){ const by=levels[level][1], last=indentLevels[indentLevels.length-1];
         if(last&&last[1]===by&&last[0]+last[2]===place)last[2]++; else indentLevels.push([place,by,1]); }
+      for(const one of shown){
+        while(one.at<one.runs.length&&one.runs[one.at][0]+one.runs[one.at][1]<=at)one.at++;
+        if(one.at===one.runs.length||one.runs[one.at][0]>at)continue;
+        const runs=one.kept[3], last=runs[runs.length-1];
+        if(last&&last[0]+last[1]===place)last[1]++; else runs.push([place,1]);
+      }
     }
     typed=typed||!known; count++;
   });
   while(out.length>1&&out[out.length-1]===blank)out.pop();
   const data=out.join('\n'); if(!record)return {data,import:record};
-  const {sourceRows,sourceRange,indentLevels:_were,...kept}=record;
+  const {sourceRows,sourceRange,indentLevels:_were,besideNumbers:_of,...kept}=record;
+  const besideNumbers=shown.map(one=>one.kept).filter(([,,,runs])=>runs.length);
   // The place of its rows on the file's sheet: none is named once a row or a column stands here that the file has not.
   const placed=sourceRows&&!typed&&s.cols.length===record.columnBindings.length?{sourceRange,sourceRows:{encoding:'ranges',count,ranges}}:{};
-  return {data,import:{...kept,...placed,...(indentLevels.length?{indentLevels}:{}),dataRows:count}};
+  return {data,import:{...kept,...placed,...(indentLevels.length?{indentLevels}:{}),...(besideNumbers.length?{besideNumbers}:{}),dataRows:count}};
 }
 function editOwner(){ const of=editsOf(convId()); return of?{of,dropped:INPUT_EDITS_DROPPED}:null; }
 function keepInputEdits(){ clearTimeout(editKeepTimer); editKeepOwed=editKeepOwed||editOwner();

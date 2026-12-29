@@ -55,9 +55,10 @@ MAX_TABLE_TOTAL_CHARS = UPLOAD_LIMITS["totalChars"]
 # The title lines an import record carries from over a sheet's header (web/public/lib/workbook-import.js): the nearest
 # lines, the cells a line holds, the characters a cell keeps.
 MAX_IMPORT_TITLE_LINES = UPLOAD_LIMITS["titles"]["lines"]
-MAX_IMPORT_INDENT_LINE = 1_048_576     # a sheet holds no line past this one
+MAX_IMPORT_LINE = 1_048_576     # a sheet holds no line past this one
 MAX_IMPORT_TITLE_CELLS = UPLOAD_LIMITS["titles"]["cells"]
 MAX_IMPORT_TITLE_CHARS = UPLOAD_LIMITS["titles"]["chars"]
+MAX_IMPORT_BESIDE_CHARS = UPLOAD_LIMITS["besideChars"]     # what a number format shows on either side of a number
 _SOURCE_HASH_RE = re.compile(r"[0-9a-f]{64}")
 
 # PostgreSQL identifiers are limited to 63 bytes. Runtime bridge tables append
@@ -106,8 +107,9 @@ def validate_import_metadata(value, *, row_count=None, column_names=None):
     Legacy display-only import records have no row map and retain their old
     behavior. Physical addresses require a complete original-sheet row/column map.
     A sheet the person added a row or a column to in the app has no such map, and
-    keeps the title lines and cell indents it is read by (web/public/lib/workbook.js
-    editedSheet); its column map names the columns the file had, the first ones.
+    keeps the title lines, the cell indents and the texts beside its numbers it is
+    read by (web/public/lib/workbook.js editedSheet); its column map names the
+    columns the file had, the first ones.
     Optional observed shape is supplied after the canonical CSV parser runs.
     """
     if value is None:
@@ -115,7 +117,7 @@ def validate_import_metadata(value, *, row_count=None, column_names=None):
     if not isinstance(value, dict):
         raise RequestValidationError("table import metadata must be an object")
     placed = "sourceRows" in value
-    if not placed and "titles" not in value and "indentLevels" not in value:
+    if not placed and not value.keys() & {"titles", "indentLevels", "besideNumbers"}:
         return None
     mapping = value["sourceRows"] if placed else {"encoding": "ranges", "count": 0, "ranges": []}
     if (not isinstance(mapping, dict) or set(mapping) != {"encoding", "count", "ranges"}
@@ -181,7 +183,30 @@ def validate_import_metadata(value, *, row_count=None, column_names=None):
         out["titles"] = _import_titles(value["titles"], {b["column"] for b in bindings})
     if "indentLevels" in value:
         out["indentLevels"] = _import_indent_levels(value["indentLevels"])
+    if "besideNumbers" in value:
+        out["besideNumbers"] = _import_beside(value["besideNumbers"], {b["column"] for b in bindings})
     return out
+
+
+def _import_beside(entries, columns):
+    """What the number formats of a sheet show beside its numbers, which the CSV's digits leave out, as an import record
+    carries it (engine/tables.py table_grid gives it to the sheet compiler): [[column letter, the text before the number,
+    the text after it, [[line, lines], ...]], ...], each column one of the record's own, one of the two texts or both,
+    within MAX_IMPORT_BESIDE_CHARS each, its runs of lines in order, counted as the indent levels' are."""
+    if not isinstance(entries, list) or not entries:
+        raise RequestValidationError("table import number texts are invalid")
+    for entry in entries:
+        if (not isinstance(entry, list) or len(entry) != 4 or not isinstance(entry[0], str) or entry[0] not in columns
+                or any(not isinstance(text, str) or len(text) > MAX_IMPORT_BESIDE_CHARS for text in entry[1:3]) or not (entry[1] or entry[2])
+                or not isinstance(entry[3], list) or not entry[3]):
+            raise RequestValidationError("table import number texts are invalid")
+        end = 0
+        for run in entry[3]:
+            if (not isinstance(run, list) or len(run) != 2 or any(type(i) is not int for i in run)
+                    or run[0] < end or not 1 <= run[1] <= MAX_IMPORT_LINE - run[0]):
+                raise RequestValidationError("table import number texts are invalid")
+            end = run[0] + run[1]
+    return [[column, before, after, [[line, lines] for line, lines in runs]] for column, before, after, runs in entries]
 
 
 def _import_indent_levels(levels):
@@ -189,12 +214,12 @@ def _import_indent_levels(levels):
     compiler): runs [[line, level, lines], ...] in order, none over another; a line is counted from 0 at the first
     line under the CSV's header line, its blank lines counted, and the level is the host's cell indent of each
     line's first filled cell (Excel's, 1 to 250)."""
-    if not isinstance(levels, list) or not 1 <= len(levels) <= MAX_IMPORT_INDENT_LINE:
+    if not isinstance(levels, list) or not 1 <= len(levels) <= MAX_IMPORT_LINE:
         raise RequestValidationError("table import indent levels are invalid")
     end = 0
     for entry in levels:
         if (not isinstance(entry, list) or len(entry) != 3 or any(type(i) is not int for i in entry)
-                or entry[0] < end or not 1 <= entry[1] <= 250 or not 1 <= entry[2] <= MAX_IMPORT_INDENT_LINE - entry[0]):
+                or entry[0] < end or not 1 <= entry[1] <= 250 or not 1 <= entry[2] <= MAX_IMPORT_LINE - entry[0]):
             raise RequestValidationError("table import indent levels are invalid")
         end = entry[0] + entry[2]
     return [[entry[0], entry[1], entry[2]] for entry in levels]

@@ -463,6 +463,11 @@ class Grid:
                 if line is None:
                     line = self.rows[r] = {}
                 line[c] = cell
+        for c, said, first, last in tab.beside:
+            for r in range(first, min(last, len(tab.rows)) + 1):
+                cell = self.rows.get(r, {}).get(c)
+                if cell is not None and cell.kind == V_NUMBER and not isinstance(cell.raw, str):
+                    cell.beside = said
         self._read_times()
         self._drop_leaders(typed)
         said = marks or {}

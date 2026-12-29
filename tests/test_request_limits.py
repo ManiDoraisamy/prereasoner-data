@@ -1985,6 +1985,51 @@ def test_a_labels_indent_reaches_the_sheet_the_compiler_reads():
         raise AssertionError(f"import indent levels accepted: {wrong!r:.120}")
 
 
+def test_what_a_number_format_shows_reaches_the_sheet_the_compiler_reads():
+    """A rent typed as 85 and shown as "$85.00" reached the engine as 85, for a CSV holds a cell's digits: 10 of 83 real
+    workbooks show their currency by the number format alone, and "what is the total in euros?" found nothing that said what
+    the rents were in (2026-12-29). The import record carries what a format shows on either side of the numbers of a run of
+    lines, the grid gives it to the compiler, and each cell of a number holds it. The table's rows, its kinds and its
+    figures are the same with it or without; it is bounded, stored with the snapshot, and kept of a sheet edited in the app,
+    whose record holds no row map."""
+    from engine import server
+    from engine.conversations import _store_tables
+    from engine.request_validation import MAX_IMPORT_BESIDE_CHARS, RequestValidationError, validate_import_metadata, validate_tables
+    from engine.sheet import compile_workbook, workbook_from_json
+    from engine.sheet.payload import tab_from_json, tab_hash
+
+    shown = [["B", "$", "", [[0, 2], [3, 9]]], ["B", "", " kr", [[2, 1]]]]
+    record = {**_physical_import_metadata(), "titles": [[2, [["A", "Rents"]]]], "besideNumbers": shown}
+    record |= {"sourceRange": "A1:B6", "sourceRows": {"encoding": "ranges", "count": 5, "ranges": [[0, 2, 5]]}}
+    sheet = {"name": "Data", "data": "id,amount\nA1,85\nA2,155\nA3,700\nA4,free\nA5,90", "import": record}
+    bare = {**sheet, "import": {key: value for key, value in record.items() if key != "besideNumbers"}}
+    table, plain = server.sheet_table(sheet), server.sheet_table(bare)
+    assert (table["columns"], table["rows"]) == (plain["columns"], plain["rows"])
+    assert table["grid"]["besideNumbers"] == [[1, "$", "", [[3, 2], [6, 9]]], [1, "", " kr", [[5, 1]]]], table["grid"]
+    assert {key: value for key, value in table["grid"].items() if key != "besideNumbers"} == plain["grid"]
+    read, without = (compile_workbook(workbook_from_json({"name": "", "tabs": [one["grid"]]})).tabs[0].tables[0] for one in (table, plain))
+    cells = [line.cells[1] for line in read.lines]
+    assert [(cell.value, cell.beside, cell.wrote) for cell in cells] == [
+        (85.0, ("$", ""), "$"), (155.0, ("$", ""), "$"), (700.0, ("", " kr"), " kr"), ("free", None, "free"), (90.0, ("$", ""), "$")], cells
+    assert [(cell.value, cell.kind) for cell in cells] == [(line.cells[1].value, line.cells[1].kind) for line in without.lines]
+    assert [(column.name, column.kind, column.unit) for column in read.columns] == [(column.name, column.kind, column.unit) for column in without.columns]
+    assert [line.cells[1].wrote for line in without.lines] == ["", "", "", "free", ""]
+    tabs = [tab_from_json(one["grid"]) for one in (table, plain)]
+    assert tab_hash(tabs[0]) != tab_hash(tabs[1]) and not tabs[1].beside
+    assert _store_tables(validate_tables([sheet]))[0]["import"]["besideNumbers"] == shown
+    unplaced = {key: value for key, value in record.items() if key not in ("sourceRows", "sourceRange", "titles")}
+    edited = server.sheet_table({**sheet, "data": sheet["data"] + "\nA6,45", "import": unplaced})
+    assert edited["grid"]["besideNumbers"][1] == [1, "", " kr", [[3, 1]]] and "sourceRows" not in edited["import"], edited["grid"]
+    for wrong in ([], "$", [["C", "$", "", [[0, 1]]]], [["B", "", "", [[0, 1]]]], [["B", "$", "", []]], [["B", "$", [[0, 1]]]], [["B", 1, "", [[0, 1]]]],
+                  [["B", "x" * (MAX_IMPORT_BESIDE_CHARS + 1), "", [[0, 1]]]], [["B", "$", "", [[1, 1], [0, 1]]]], [["B", "$", "", [[0, 2], [1, 1]]]],
+                  [["B", "$", "", [[0, 0]]]], [["B", "$", "", [[-1, 1]]]], [["B", "$", "", [[0, True]]]], [["B", "$", "", [[0, 1_048_577]]]], [[["B"], "$", "", [[0, 1]]]]):
+        try:
+            validate_import_metadata({**record, "besideNumbers": wrong})
+        except RequestValidationError:
+            continue
+        raise AssertionError(f"import number texts accepted: {wrong!r:.120}")
+
+
 def test_a_sheet_with_a_row_or_a_column_typed_in_the_app_keeps_what_it_is_read_by():
     """A person adds a row or a column to an uploaded sheet on the chat page: its record can name no place in the file
     for it, and the row map of the file refused every question after it (2026-12-24). The page sends the record
@@ -2533,7 +2578,7 @@ TESTS = [
     test_a_describe_says_what_the_sheets_hold_and_answers_nothing,
     test_a_prefetch_is_answered_at_once_and_read_in_the_background,
     test_an_answer_leaves_nothing_to_settle,
-    test_a_labels_indent_reaches_the_sheet_the_compiler_reads,
+    test_a_labels_indent_reaches_the_sheet_the_compiler_reads, test_what_a_number_format_shows_reaches_the_sheet_the_compiler_reads,
     test_a_sheet_with_a_row_or_a_column_typed_in_the_app_keeps_what_it_is_read_by,
     test_a_worksheet_as_wide_as_the_column_limit_is_read_and_one_column_more_is_refused,
     test_physical_columns_obey_excel_bounds_even_without_a_declared_range,

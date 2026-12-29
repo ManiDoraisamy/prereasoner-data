@@ -2310,6 +2310,21 @@ def _currency_said(text, heads=False) -> tuple[str, ...]:
     return codes or (tuple(_SIGNS[sign.group()].split()) if sign else ())
 
 
+def _as_shown(table):
+    """An upload with each number as its cell's format shows it, which its digits leave out ("$85" of an 85 shown as "$85.00";
+    engine/tables.py table_grid "besideNumbers"); itself where the formats show nothing beside a number."""
+    grid = table.get("grid") or {}
+    if not grid.get("besideNumbers"):
+        return table
+    filled = [at for at, row in enumerate(grid["rows"]) if any(str(cell).strip() for cell in row if cell is not None)]
+    line_of = {at: line for line, at in enumerate(filled[-len(table["rows"]):])}     # {a row of the grid, its blank ones counted: the table's line}
+    rows = [list(row) for row in table["rows"]]
+    for column, before, after, runs in grid["besideNumbers"]:
+        for row in (rows[line_of[at]] for first, run in runs for at in range(first, first + run) if at in line_of):
+            row[column] = f"{before}{row[column]}{after}"
+    return {**table, "rows": rows}
+
+
 def _as_uploaded(view, sheet, at, uploads) -> list[list]:
     """What the uploads (``uploads``, each as a sheet of its own) write in the column at a place of a sheet: for each of its lines,
     the cells there of the lines of its own upload that say what it says in every column of that upload the sheet shows, one cell but
@@ -3655,7 +3670,7 @@ def sheet_contract(response, tables, truth=None, *, evidence=None, headless=0) -
             places[name] = _places(sheet[1], beside=[at for at, (_chip, head) in enumerate(sheet[0]) if re.fullmatch(r"Heading \d+", head)]) if op == "arrange" else places[read[0]]
         broken += _looked_up(view, sheet, held, truth)
         if op == "convert":
-            broken += _read_out(view, sheet, said, {upload: drawn[upload] for upload in whole})
+            broken += _read_out(view, sheet, said, {upload: _upload(shown, headless) if (shown := _as_shown(table)) is not table else drawn[upload] for upload, table in whole.items()})
         if op in ("sort", "topn") and (view.get("inputs") or [None])[0] in drawn:
             ordered = view["inputs"][0]
             grouping = views_by.get(ordered)

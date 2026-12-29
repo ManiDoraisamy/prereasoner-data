@@ -7,9 +7,23 @@ const path = require('path');
 const vm = require('vm');
 
 const lib = process.env.FILE_READER_LIB || path.join(__dirname, '..', 'public', 'lib');
+const XLSX = require('../public/vendor/xlsx-0.20.3.full.min.js');
+for (const name of ['upload-limits.js', 'number-format.js', 'workbook-import.js']) require(path.join(lib, name));
+// The workbook reader (lib/xlsx-worker.js), which the page hands a file's bytes: `read` holds what it was handed.
+const read = [];
+class Worker {
+  postMessage(data) { read.push(Buffer.from(data.buffer)); const answer = WORKBOOK_IMPORT.convert(data, XLSX, UPLOAD_LIMITS); queueMicrotask(() => this.onmessage({data: answer})); }
+  terminate() {}
+}
+// What the browser reads of a page's character written by its name or its number.
+const document = {createElement: () => ({set innerHTML(written) {
+  const [, number, hex] = /^&#(?:(\d+)|x([\da-f]+));$/i.exec(written) || [];
+  this.value = number || hex ? String.fromCodePoint(number ? Number(number) : parseInt(hex, 16)) : {'&uuml;': 'ü', '&euro;': '€', '&pound;': '£'}[written] || written;
+}})};
 // The page's scripts in the order it loads them, over a window of their own.
 function page(language = 'en-US') {
-  const window = {navigator: {language}, location: {hostname: 'chat.prereasoner.com', search: ''}, URLSearchParams, TextDecoder, Uint8Array, console};
+  const window = {navigator: {language}, location: {hostname: 'chat.prereasoner.com', search: ''}, URLSearchParams, TextDecoder, TextEncoder, Uint8Array, console,
+    Worker, document, setTimeout, clearTimeout};
   window.window = window;
   vm.createContext(window);
   for (const name of ['shared.js', 'upload-limits.js', 'xlsx-reader.js']) vm.runInContext(fs.readFileSync(path.join(lib, name), 'utf8'), window, {filename: name});
@@ -96,6 +110,50 @@ const latin = text => Buffer.from(text, 'latin1');
   await refuses('a header alone', 'empty.csv', 'name,city\n', 'it has no rows under its header');
   const [sheet] = await reader().readFile(file('Sales 2024.tsv', 'city\tamount\nParis\t5'));
   checks++; assert.deepStrictEqual(JSON.parse(JSON.stringify(sheet)), {name: 'Sales 2024', data: 'city,amount\nParis,5', filename: 'Sales 2024.tsv', source: {kind: 'csv'}});
+
+  // ---- text that a program wrote under a workbook's name (2026-12-29): lines are read as the same lines named .csv are
+  const same = value => JSON.parse(JSON.stringify(value)), sheets = async (name, bytes, language) => same(await reader(language).readFile(file(name, bytes)));
+  const rents = 'Unit,Tenant,Rent,Share,Due,Code\nA1,Müller,£85.00,20%,03/04/2026,0012\nA2,René,"£1,210.50",7.5%,15/04/2026,0013';
+  const marked = mark => rents.split('\n').map(line => line.replace(/"([^"]*)"|,/g, (_, held) => held === undefined ? mark : held)).join('\n');
+  for (const [what, bytes, language] of [
+    ['commas, in UTF-8', rents], ['commas, in the code page of Western Europe', latin(rents)],
+    ['tabs, as "Unicode Text"', Buffer.concat([Buffer.from([0xFF, 0xFE]), Buffer.from(marked('\t'), 'utf16le')])],
+    ['semicolons', marked(';')], ['semicolons and decimal commas', latin('Name;Betrag\nMüller;1,50\nKöhler;1.202,75'), 'de-DE'],
+    ['no line of names', '0012,85\n0013,155'],
+  ]) {
+    read.length = 0;
+    const [named] = await sheets('rents.xls', bytes, language), [text] = await sheets('rents.csv', bytes, language);
+    checks++; assert.deepStrictEqual({...named, filename: 'rents.csv'}, text, what); assert.deepStrictEqual([named.source, read], [{kind: 'csv'}, []], what);
+  }
+  checks++; assert.strictEqual((await sheets('rents.xls', rents))[0].data, rents, 'every cell as the file writes it');
+  // A web page's cells are the texts it shows, in whatever code page and by whatever name its letters are written.
+  const cells = tag => line => '<tr>' + line.map(cell => `<${tag}>${cell}</${tag}>`).join('') + '</tr>', [names, ...lines] = marked('\t').split('\n').map(line => line.split('\t'));
+  const web = (body = lines, head = '', title = '') => `<html><head>${head}</head><body>${title}<table>${cells('th')(names)}${body.map(cells('td')).join('')}</table></body></html>`;
+  const written = [lines[0].map(cell => cell.replace('ü', '&uuml;').replace('£', '&pound;')), lines[1].map(cell => cell.replace('é', '&#233;').replace('£', '&#xA3;'))];
+  for (const [what, bytes] of [
+    ['a page in UTF-8', web()], ['a page that says its code page', latin(web(lines, '<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">'))],
+    ['a page in the code page of Western Europe', latin(web())], ['letters by their names and numbers', web(written)],
+    ['a page under an XML declaration', '<?xml version="1.0" encoding="utf-8"?>\n' + web()], ['a page under its title', web(lines, '<title>Rents</title>', '<h1>Rents of April</h1>')],
+  ]) {
+    const [sheet] = await sheets('rents.xls', bytes);
+    checks++; assert.deepStrictEqual([sheet.data, sheet.source.kind, sheet.import.headerRow], [rents, 'excel', 1], what);
+  }
+  const markup = await sheets('t.xls', '<table><tr><td>Name</td><td>Note</td></tr><tr><td>AT&amp;T</td><td>a &#60; b &amp;euro;</td></tr></table>');
+  checks++; assert.strictEqual(markup[0].data, 'Name,Note\nAT&T,a < b &euro;', "the marks of the page's own grammar stay its reader's");
+  // Figures name no column, though a page's are texts: the first line of one without names is a line of data.
+  const bare = lines.map(line => line.slice(2)), [unnamed] = await sheets('t.xls', `<table>${bare.map(cells('td')).join('')}</table>`);
+  checks++; assert.deepStrictEqual([unnamed.data.split('\n').slice(0, 2), unnamed.import.headerRow], [['Column A,Column B,Column C,Column D', '£85.00,20%,03/04/2026,0012'], null]);
+  const [years] = await sheets('t.xls', `<table>${[['Field', '1978', '1983', '1988'], ['Physics', '10', '12', '1,204'], ['Chemistry', '7', '9', '15']].map(cells('td')).join('')}</table>`);
+  checks++; assert.strictEqual(years.data, 'Field,1978,1983,1988\nPhysics,10,12,"1,204"\nChemistry,7,9,15');
+  // A workbook, and a spreadsheet's own text format, go to the workbook reader as they are.
+  const book = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet([['Unit', 'Rent'], ['A1', 85], ['<table>', 90]]), 'Rents');
+  for (const bookType of ['xlsx', 'biff8', 'biff5', 'biff2', 'xlml', 'sylk', 'fods']) {
+    const bytes = Buffer.from(XLSX.write(book, {type: 'buffer', bookType}));
+    read.length = 0;
+    const [sheet] = await sheets('rents.xls', bytes);
+    checks++; assert(read.length === 1 && read[0].equals(bytes) && sheet.data === 'Unit,Rent\nA1,85\n<table>,90', bookType + ' ' + sheet.data);
+  }
 
   // a name past what the services take is cut: the file was attached, and no question about it ran (2026-12-25)
   for (const name of ['r'.repeat(200) + '.csv', '\u{1F600}'.repeat(150) + '.csv', '売上'.repeat(80) + '.CSV']) {

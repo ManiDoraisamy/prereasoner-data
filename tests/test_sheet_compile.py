@@ -6604,6 +6604,26 @@ def test_the_currency_of_amounts_written_in_several_is_a_column_of_its_own():
     assert [column.name for column in named.columns if column.currencies] == ["Quote currency"], "a header of the sheet's own keeps its name"
 
 
+def test_a_currency_the_number_format_shows_is_read_as_one_the_cell_writes():
+    """A cell of 840 shown as "£840.00" by its number format alone says the currency the text "£840.00" says (model.Cell.wrote,
+    2026-12-29): a column whose formats show two is of several currencies. Contrasts: a format of one down the column, one
+    beside plain formats, two units that are no currency, and none; and the figures are the numbers in every case."""
+    figures = [float(quote[1:].replace(",", "")) for _name, _region, quote in QUOTES[1:]]
+    plain = [QUOTES[0], *[[name, region, figure] for (name, region, _quote), figure in zip(QUOTES[1:], figures)]]
+
+    def read(rows, *beside):
+        return compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows, "besideNumbers": list(beside)}]}), money=CODES).tabs[0].tables[0]
+    pounds, euros = [2, "£", "", [[1, 1], [3, 1], [5, 1]]], [2, "€", "", [[2, 1], [4, 1]]]
+    table = read(plain, pounds, euros)
+    assert _said(table, "Currency") == ["GBP", "EUR", "GBP", "EUR", "GBP"] and _said(table, "Quote") == figures
+    one_written = [plain[0], plain[1], ["Bryn", "South", "€910.00"], *plain[3:]]
+    assert _said(read(one_written, [2, "£", "", [[1, 5]]]), "Currency") == ["GBP", "EUR", "GBP", "GBP", "GBP"], "a cell's own text goes before a format"
+    for beside, why in (([[2, "£", "", [[1, 5]]]], "one currency"), ([pounds], "one beside plain numbers"), ([[2, "", " kg", [[1, 2]]], [2, "", " lb", [[3, 3]]]], "units of weight"),
+                        ([[2, "£", "", [[9, 4]]], [2, "€", "", [[12, 1]]]], "lines the sheet does not hold"), ([], "none")):
+        table = read(plain, *beside)
+        assert not any(column.currencies for column in table.columns) and _said(table, "Quote") == figures, why
+
+
 def test_tabs_alike_in_two_currencies_say_which_each_is_in():
     """A tab in pounds beside one alike in euros are read as one table too: its lines each have their currency, and each tab's own
     amounts, all in one, state it as their unit. Compiling again with what was read, over the compile before it, merges the
@@ -6690,6 +6710,7 @@ TESTS = [
     test_the_lines_of_a_sheet_laid_out_by_its_items_are_not_read_again,
     test_the_mark_a_text_writes_a_currency_by,
     test_the_currency_of_amounts_written_in_several_is_a_column_of_its_own,
+    test_a_currency_the_number_format_shows_is_read_as_one_the_cell_writes,
     test_tabs_alike_in_two_currencies_say_which_each_is_in,
     test_a_sheet_in_several_currencies_is_laid_out_no_other_way,
 ]

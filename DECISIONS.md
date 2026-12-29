@@ -5,6 +5,53 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## What a cell shows beside its number, and what a text file says, reach the engine as they stand (2026-12-29)
+
+A rent typed as 85 and shown as "$85.00" is "85" in the CSV the browser's importer sends, so nothing the engine saw said
+the sheet is in dollars, and a sheet that names no currency is answered as it stands (the entry of 2026-12-28 on what
+currency an amount is in). "What is the total monthly rent in euros?" was 893, the dollars, very likely correct. Of nine
+made-up questions over four .xlsx files written by another program (a total in euros, in pounds asked in Spanish, in
+dollars asked in German, a bound in euros, quotes of which three are shown in pounds and two in euros), the engine live on
+2026-12-29 answers none right and warns of none. 14 of fresh dev's 83 workbook files show a currency by a number format,
+ten of them nowhere else, and the Sheets sidebar and the Excel pane send their cells through the same importer.
+
+The same importer read a file of text under the name .xls, as many programs export a table, by the spreadsheet library's
+guesses at each cell: 20% as 0.2, the code 0012 as 12, 1/2 as a day of 2001, 03/04/2026 as the 4th of March beside days
+written day first. Without a byte-order mark "£85" and "Müller" lost their letters, and a web page in Excel's Western code
+page came with its cells run together. The same lines named .csv arrive as written.
+
+**Decision.**
+
+- **The import record carries what a number format shows on either side of a number** (`web/public/lib/workbook-import.js`
+  `besideNumber`; `besideNumbers`: a column, the two texts, the lines they stand on), read off the number 1 as the
+  spreadsheet library writes it under the format, so that no list of formats or signs is kept. The CSV is the one it was.
+  A percent, a date, a fraction, a code of digits and a power of ten show none, and what a format that counts in thousands
+  shows after a number is no word of the number the cell holds. A sheet edited in the app keeps it for the lines it still
+  has (`web/public/lib/workbook.js` `editedSheet`).
+- **The grid gives it to the cell** (`engine/sheet/model.py` `Cell.beside`), and what reads a currency the cells write
+  reads it there (`Cell.wrote`): whether the sheet tells a currency, the column of currencies of amounts in several, and
+  the currency calls, which show a cell as the sheet does ("$85"). Every other call is the one of the numbers alone.
+- **What a file holds says how it is read, not its name** (`web/public/lib/xlsx-reader.js`): lines of text under a
+  workbook's name are read as a .csv file's are, and a web page's cells as the text the page shows, in the letters its
+  bytes or the page itself name.
+- **A cell written as a formula of one text, ="0012", is that text** (`engine/tables.py` `_unquote`), in any CSV and in a
+  stored reference: programs write a code so that a spreadsheet makes no number of it.
+
+The nine are right on the engine with this and the two entries below it, at the first asking, and so are three that name
+no currency.
+
+**What it costs.** A question over a sheet whose format shows a currency is asked first whether it wants another one (0.2
+s), as over a sheet whose cells write "$". Of the 52 questions asked of those ten files it reads 41 to want none and 11 to
+want the sheet's own dollars ("over 100 million dollars"), into which nothing is converted. No other call of the 14 files'
+loading changes.
+
+**Rejected.** The text as shown in the CSV ("$85.00"): a number would arrive as the sheet rounds it, and every call over such a
+sheet would change. The sign as the column's unit, told to every call: 605 of the 5,789 columns of numbers of fresh dev would
+be read anew, which asks for a measurement of its own.
+
+**Not covered.** An answer's amounts are written without the sheet's sign, as before. A unit that is no currency ("12.5 kg" by
+its format) is carried and read by nothing yet.
+
 ## Beside a column of currency codes only money is given for each currency (2026-12-29)
 
 A sheet of shipments charged in pounds, euros and dollars names each line's currency in a column of its own, and every number
@@ -418,8 +465,7 @@ that name one. Putting the question into the reading's call: every recorded read
 of the currencies' names in every language (CLDR has one): a word list.
 
 **Not covered.** A currency no rate leads into (nine have one): its question is told so. Amounts whose currency stands in
-another table are served as they stand where their own sheet names none. A number format that writes the
-currency in an uploaded file ("$"#,##0.00) does not reach the engine: the browser's importer sends the number alone.
+another table are served as they stand where their own sheet names none.
 
 ## One figure for each group and one over the groups are two questions (2026-12-29)
 

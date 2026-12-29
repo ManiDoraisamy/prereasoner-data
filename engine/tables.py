@@ -188,7 +188,11 @@ def table_name(name, index=0):
 
 
 def _unquote(s):
+    """A CSV's cell without the quotes that hold its text: what a formula that is one text gives with them (="0012", as a
+    program writes a code that Excel is not to read as a number)."""
     s = (s or "").strip() if isinstance(s, str) else s
+    if isinstance(s, str) and len(s) >= 3 and s[:2] == '="' and s[-1] == '"' and '"' not in s[2:-1].replace('""', ""):
+        return s[2:-1].replace('""', '"').strip()
     if isinstance(s, str) and len(s) >= 2 and s[0] == s[-1] and s[0] in ("'", '"'):
         s = s[1:-1].strip()
     return s
@@ -345,8 +349,9 @@ def table_grid(name, csv_text=None, header=None, rows=None, imported=None, cells
     cell, the trailing all-blank columns trimmed as parse_rows trims them; over its header line, the title lines its import record carries (``imported``, validated:
     engine/request_validation.py validate_import_metadata), each as far over it as on the sheet and each cell in its
     column's place, so the compiler reads the table's name, period and unit as it reads them on the whole sheet
-    ("Fiscal Years 2020 to 2024 ($000)", web/public/lib/workbook-import.js), and how far each line's first cell is
-    indented (_line_indents), by which the compiler reads which line stands under which. A table built from rows (``header`` and
+    ("Fiscal Years 2020 to 2024 ($000)", web/public/lib/workbook-import.js), how far each line's first cell is
+    indented (_line_indents), by which the compiler reads which line stands under which, and what its number formats show
+    beside its numbers ("besideNumbers": "$" of a cell that holds 85 and shows "$85.00"). A table built from rows (``header`` and
     ``rows``: a saved reference, an enrichment table, a Spider database table, a host's rows): its header as written and
     its rows, each text cell as ``sheet_cell`` gives it: what ``normalize_tables`` gives a table that carries no grid. A
     unit the conversation states for a column (dataset semantics) rides on the grid as its "units"
@@ -360,9 +365,9 @@ def table_grid(name, csv_text=None, header=None, rows=None, imported=None, cells
     grid = [[sheet_cell(_unquote(value)) for value in row[:width]] for row in itertools.islice(cells, lines)]
     indents = {at: indent for at, indent in _line_indents(csv_text or "", cells, imported).items() if at < lines}
     titles = (imported or {}).get("titles") or []
+    place = {binding["column"]: at for at, binding in enumerate((imported or {}).get("columnBindings") or ())}
     over = 0
     if titles:
-        place = {binding["column"]: at for at, binding in enumerate(imported["columnBindings"])}
         heads = [[] for _ in range(titles[-1][0])]
         for above, line in titles:
             row = heads[len(heads) - above]
@@ -370,10 +375,10 @@ def table_grid(name, csv_text=None, header=None, rows=None, imported=None, cells
                 row.extend([""] * (place[column] + 1 - len(row)))
                 row[place[column]] = sheet_cell(text)
         grid, over = [*heads, *grid], len(heads)
-    if not indents:
-        return Grid({"name": str(name), "rows": grid})
-    return Grid({"name": str(name), "rows": grid,
-                 "rowIndents": [[at + over, indent] for at, indent in sorted(indents.items())]})
+    beside = [[place[column], before, after, [[over + 1 + line, run] for line, run in runs]]      # the record counts the lines under the header line
+              for column, before, after, runs in (imported or {}).get("besideNumbers") or ()]
+    return Grid({"name": str(name), "rows": grid, **({"rowIndents": [[at + over, indent] for at, indent in sorted(indents.items())]} if indents else {}),
+                 **({"besideNumbers": beside} if beside else {})})
 
 
 def csv_table(csv_text, name, cells=None, imported=None):
