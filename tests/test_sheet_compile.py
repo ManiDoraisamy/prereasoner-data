@@ -5914,6 +5914,36 @@ def test_an_amount_with_letters_before_it_is_a_number_where_the_loading_says_wha
     assert all(unsettled_suffixes([*(f"{number} tons" for number in ("1,370", "45", "310", "12")[:apart]), "90"]) for apart in (3, 4)), "one cell in four without them, one in five"
 
 
+def test_an_amount_closed_as_rupees_and_shillings_are_is_the_number_it_writes():
+    """India closes an amount of whole rupees with "/-", East Africa one of whole shillings with "/=": a rent roll of "Rs.
+    1,25,000/-" was a column of text, and "What do the deposits come to?" gave its cells back (made-up sheets of number
+    styles, 2026-12-29). Inside a text a figure grouped in pairs was read to its first comma: "Rs. 12,40,000 paid" held a
+    12, and the season's prize money of "Rs. 3,62,000" a 3 (WikiTableQuestions, one of 357,083 cells). Contrastive: a
+    column of codes, one with a letter where the number would stand, and one of two figures with a slash between them stay
+    text. Negative: the marks alone are no number, and what is not grouped as India or the others group it is not one."""
+    from engine.sheet.values import led_number, led_quantity, number_alone, quantity_of, unit_way, unsettled_suffixes
+    for text, value in (("12,500/-", 12500.0), ("1,25,000/-", 125000.0), ("₹1,25,000/-", 125000.0), ("₹ 500/-", 500.0), ("12,500.50/-", 12500.5), ("12,500/=", 12500.0), ("800/–", 800.0), ("(12,500/-)", -12500.0), ("-12,500/-", -12500.0)):
+        assert (read := parse_number(text)) is not None and read.value == value and number_alone(text) == (read, "1,234.5"), (text, read, number_alone(text))
+    for text, unit, value in (("Rs. 1,25,000/-", "Rs", 125000.0), ("Rs 500/-", "Rs", 500.0), ("Rs.12,500/-", "Rs", 12500.0), ("KSh 12,500/=", "KSh", 12500.0), ("KSh 800/=", "KSh", 800.0), ("TSh. 1,250,000/=", "TSh", 1250000.0)):
+        assert led_quantity(text) == (value, unit, True) and unit_way(text) == "1,234.5", (text, led_quantity(text), unit_way(text))
+    assert led_number("Rs. 1,25,000/-") == (125000.0, "Rs.", False) and quantity_of("25,000/- per month") == (25000.0, "per month"), "the letters before one and the words after one stand beside it as beside any"
+    assert unsettled_suffixes(["Rs. 850/-", "90", "Rs. 1,20,000/-", "Rs. 400/-"]) == {"Rs.": ["Rs. 850/-", "Rs. 1,20,000/-", "Rs. 400/-"]}, "a column that leaves them out of a cell is told by the loading's reading"
+    for text in ("/-", "/=", "3/4", "12/-5", "12/5", "1,25,00/-", "12,34/-", "A/-", "12/", "12-/", "12,500/-/-"):
+        assert parse_number(text) is None and led_quantity(text) is None and parse_number(text, ",") is None, (text, parse_number(text))
+    for cells, unit, numbers in ((["Rs. 1,25,000/-", "Rs. 90,000/-", "Rs. 12,40,000/-", "Rs. 45,500/-"], "Rs", [125000.0, 90000.0, 1240000.0, 45500.0]), (["Rs 500/-", "Rs 750/-", "Rs 60/-", "Rs 1200/-"], "Rs", [500.0, 750.0, 60.0, 1200.0]),
+                                 (["12,500/-", "8,000/-", "15,750/-", "900/-"], "", [12500.0, 8000.0, 15750.0, 900.0]), (["KSh 12,500/=", "KSh 800/=", "KSh 1,450/=", "KSh 90/="], "KSh", [12500.0, 800.0, 1450.0, 90.0]),
+                                 (["KSh 800/=", "KSh 450/=", "KSh 90/="], "KSh", [800.0, 450.0, 90.0]), (["25,000/- per month", "18,500/- per month", "9,000/- per month"], "per month", [25000.0, 18500.0, 9000.0])):
+        tab, column = _uploaded(cells)
+        assert column.kind == V_NUMBER and _numbers(tab) == numbers and column.unit == unit and not tab.open, (cells, column.kind, column.unit, _numbers(tab), tab.open)
+    for cells in (["120/80", "135/85", "118/76", "142/90"], ["A12/-", "B7/-", "C31/-", "D4/-"], ["K/-12", "K/-14", "K/-3", "K/-8"]):
+        tab, column = _uploaded(cells)
+        assert column.kind == V_TEXT and not any(_numbers(tab)), (cells, column.kind, _numbers(tab))
+    figures = lambda text: tuple(value for value, _start, _end in figures_of(text))     # noqa: E731
+    assert figures("Advance of Rs. 12,40,000 on 3 May") == (1240000.0, 3.0) and figures("10,00,000.50 due") == (1000000.5,) and figures("Paid 12,500/- in cash") == (12500.0,)
+    assert figures("sizes 38,40,42") == (38.0,) and figures("1,250 of 1,234,567") == (1250.0, 1234567.0) and figures("1,2,3") == (1.0,), "no other grouping reads otherwise than it did"
+    assert [text[start:end] for text in ("Rs. 12,40,000 paid",) for _value, start, end in figures_of(text)] == ["12,40,000"]
+
+
 def test_a_magnitude_is_read_by_the_mark_its_column_writes_whichever_cell_stands_first():
     """"Wer ist mehr als 1,5 Mio. wert?" is asked of a sheet of "1,2 Mio." and "850 Tsd." (a test writer's finding,
     2026-12-26): read with a comma before their decimals, and their letters as the powers of ten the loading reads them to
@@ -6711,6 +6741,7 @@ TESTS = [
     test_the_mark_a_text_writes_a_currency_by,
     test_the_currency_of_amounts_written_in_several_is_a_column_of_its_own,
     test_a_currency_the_number_format_shows_is_read_as_one_the_cell_writes,
+    test_an_amount_closed_as_rupees_and_shillings_are_is_the_number_it_writes,
     test_tabs_alike_in_two_currencies_say_which_each_is_in,
     test_a_sheet_in_several_currencies_is_laid_out_no_other_way,
 ]

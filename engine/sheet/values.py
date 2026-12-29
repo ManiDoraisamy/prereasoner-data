@@ -113,8 +113,10 @@ def _plainly(text: str) -> str:
 # their money ("50¢").
 _SIGN_OF_MONEY = "[" + "".join(re.escape(chr(code)) for code in range(0x10000) if unicodedata.category(chr(code)) == "Sc" and chr(code) not in "¢￠") + "]"
 _MONEY = rf"(?:(?:[A-Z]{{1,3}}\s|{_LETTER}{{0,3}}){_SIGN_OF_MONEY})"
+# How an amount is closed in rupees and in shillings, with its decimals or without: "12,500/-", "12,500.00/-", "12,500/=".
+_CLOSED = "(?:/[-–—=])?"
 # What stands where a number is: its whole part, then its decimals, or the dash a price without any is closed with ("12,-").
-_BODY = {POINT: rf"(?:{_WHOLE[POINT]})(?:\.[-–—]{{1,2}}|\.\d*)?|\.\d+", COMMA: rf"(?:{_WHOLE[COMMA]})(?:,[-–—]{{1,2}}|,\d+)?"}
+_BODY = {POINT: rf"(?:(?:{_WHOLE[POINT]})(?:\.[-–—]{{1,2}}|\.\d*)?|\.\d+){_CLOSED}", COMMA: rf"(?:{_WHOLE[COMMA]})(?:,[-–—]{{1,2}}|,\d+)?"}
 _NUMBER = {mark: re.compile(rf"(?P<open>\(?)\s*(?P<lead>[-+−–]?)\s*(?P<ahead>%?)\s*(?P<money>(?:{_MONEY})?)\s*(?P<sign>[-+−–]?)\s*(?P<body>{body})(?:[eE](?P<exp>[-+]?\d+))?\s*"
                             rf"(?P<pct>%?)\s*(?P<trail>-?)\s*(?P<after>(?:{_MONEY})?)\s*(?P<close>\)?)") for mark, body in _BODY.items()}
 
@@ -287,7 +289,7 @@ def is_marker(text: str) -> bool:
 
 
 # A number inside a text: its sign, its currency mark, and its digits with the marks among them.
-_AMOUNT = rf"\(?[-+−–]?\s*(?:{_MONEY})?\s*[-+−–]?\s*\d(?:[\d.,{SPACES}{APOSTROPHES}]*\d)?\)?"
+_AMOUNT = rf"\(?[-+−–]?\s*(?:{_MONEY})?\s*[-+−–]?\s*\d(?:[\d.,{SPACES}{APOSTROPHES}]*\d)?{_CLOSED}\)?"
 _WITH_WORD = re.compile(rf"(?P<number>{_AMOUNT}%?)\s+\(?{_LETTER}[\w /.-]*\)?")
 _ASIDE = re.compile(rf"(?P<number>{_AMOUNT}\s?%?)\s*\((?P<aside>[^()]+)\)?")
 _UNIT_ASIDE = re.compile(r"(?P<before>[^()]*\S)\s*\([^()]*\d[^()]*\)")     # what stands before a bracket holding a figure
@@ -347,7 +349,7 @@ sle sos srd ssp stn svc syp szl thb tjs tmt tnd top try ttd twd tzs uah ugx usd 
 zmw zwl""".split())
 # A currency's name cut short or its code before a number ("kr 1 913,20", "Rp1.731.000", "Rs. 500", "CHF 1'234.50"), and a unit
 # that a script without capitals sets against its number ("1,234円").
-_LED = re.compile(rf"(?P<unit>{_LETTER}[^\W\d_]{{0,3}}(?:/\.|[./])?)\s*(?P<number>[-+−–]?\s?\d(?:[\d.,{SPACES}{APOSTROPHES}]*\d)?(?:[.,][-–—]{{1,2}})?)")
+_LED = re.compile(rf"(?P<unit>{_LETTER}[^\W\d_]{{0,3}}(?:/\.|[./])?)\s*(?P<number>[-+−–]?\s?\d(?:[\d.,{SPACES}{APOSTROPHES}]*\d)?(?:[.,][-–—]{{1,2}})?{_CLOSED})")
 _AGAINST = re.compile(rf"(?P<number>{_AMOUNT})(?P<unit>{_LETTER}[^\W\d_]{{0,3}})")
 
 
@@ -414,7 +416,7 @@ def unit_way(text: str) -> str | None:
         number = _beside_aside(text)
         return None if number is None else number_alone(number)[1]
     way = number_alone(m["number"])[1]
-    if way != BY_POINT or COMMA in m["number"] or any(mark in m["number"] for mark in SPACES + APOSTROPHES) or m["number"][-1] in "-–—":
+    if way != BY_POINT or COMMA in m["number"] or any(mark in m["number"] for mark in SPACES + APOSTROPHES) or m["number"][-1] in "-–—=":
         return way
     return LED_POINT if len(m["number"].rpartition(POINT)[2]) == 2 else SEVERAL_BY_POINT
 
@@ -557,7 +559,7 @@ def suffixed_number(text: str, mark: str = POINT) -> tuple[float, str, bool] | N
     return None if reading is None else (reading.value, m.group("suffix"), not m.group("apart"))
 
 
-_PREFIXED = re.compile(rf"(?P<open>\(?)(?P<lead>[-+−–]?) ?(?P<unit>{_LETTER}{{1,12}}(?:/\.|[./])?)(?P<apart> ?)(?P<number>[-+−–]?\d(?:[\d.,{SPACES}{APOSTROPHES}]*\d)?(?:[.,][-–—]{{1,2}})?)(?P<close>\)?)")
+_PREFIXED = re.compile(rf"(?P<open>\(?)(?P<lead>[-+−–]?) ?(?P<unit>{_LETTER}{{1,12}}(?:/\.|[./])?)(?P<apart> ?)(?P<number>[-+−–]?\d(?:[\d.,{SPACES}{APOSTROPHES}]*\d)?(?:[.,][-–—]{{1,2}})?{_CLOSED})(?P<close>\)?)")
 
 
 def led_number(text: str, mark: str = POINT) -> tuple[float, str, bool] | None:
@@ -977,7 +979,7 @@ def without_day_zero(text: str) -> str | None:
 
 
 # ------------------------------------------------------------------------------------------------- figures in a text
-_FIGURE = {POINT: re.compile(r"(?<![\d.,])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![\d])"),
+_FIGURE = {POINT: re.compile(rf"(?<![\d.,])((?:\d{{1,3}}(?:,\d{{3}})+|{GROUPED_DIGITS})(?:\.\d+)?|\d+(?:\.\d+)?)(?![\d])"),
            COMMA: re.compile(r"(?<![\d.,])(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+,\d+(?!\d|,\d)|\d+)(?![\d])"),
            "": re.compile(r"(\d+)")}
 _SPAN_MARK = frozenset("-–—/")     # what joins a span written short ("1996–97", "2010/11")

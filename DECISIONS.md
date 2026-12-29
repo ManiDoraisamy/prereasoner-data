@@ -862,7 +862,9 @@ these forms.
 
 ## Each number and each name is read as the sheet and the question write it (2026-12-27)
 
-**Decision.** *Numbers.* A column's own cells show how its country writes numbers (1.234,56; 1 234,5; 12,34,567), what a
+**Decision.** *Numbers.* A column's own cells show how its country writes numbers (1.234,56; 1 234,5; 12,34,567; from
+2026-12-29 the marks that close whole rupees and shillings too, "Rs. 1,25,000/-" and "KSh 900/=", and a figure grouped in
+pairs inside a text, "Paid 12,40,000 on 3 May"), what a
 letter or a word after them says ("1.2 t", "$110.5M", "45 kW"), and that a word stands in place of one ("n/a", "tbd":
 `closed.none_record`); a percent written as one is not divided by a hundred again; codes and long numbers keep their
 digits and their zeros. The question's numbers are read by its own language, once, and every later call and reading goes
@@ -876,6 +878,8 @@ and a name that is a code beside its words, an item of a list or a part of a tex
 **Why.** Tracking numbers of 18 digits were rounded and a postcode 07030 lost its zero, with no warning; "Who placed the
 most orders" was "Maria", 43 orders of three Marias; the amounts of German, French, Swiss and Indian sheets were misread:
 of 116 questions over sheets and in words of eight countries' writing, none of them built on, 68 were right before and 115 are now.
+A rent roll's "Rs. 1,25,000/-" was text, and a receipt's "Paid 12,40,000 on 3 May" held a 12: of eight questions over five such
+sheets four were right, two of these with a warning, and eight are with the marks read (2026-12-29).
 
 **Consequences.** More closed questions at a workbook's loading, each only of a workbook that gives a reason for it.
 
