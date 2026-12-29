@@ -6930,7 +6930,7 @@ def test_a_yes_two_layouts_agree_on_is_served_in_the_decided_ones_words() -> Non
 
     def served(own, other):
         ways = {"": own, "by column": other}
-        real, path._answered = path._answered, lambda question, prepared, tables, active_sheet=None, asked=None, told=None: ways[prepared.way]
+        real, path._answered = path._answered, lambda question, prepared, tables, active_sheet=None, asked=None, told=None, currency=None: ways[prepared.way]
         try:
             laid = path.Prepared(catalog, None, (), way="by column")
             return _with_transport(FakeTransport(lambda *a: {}), lambda: path.answer("did it", path.Prepared(catalog, None, (), arranged={laid.way: laid}), RequestTables(catalog)))
@@ -7018,7 +7018,7 @@ def test_a_finished_answer_outlives_a_failed_later_call() -> None:
     # one layout's call down and another's not: the other is weighed as it would be
     laid = killed.arranged["by column"]
 
-    def given(question, prepared, tables, active_sheet=None, asked=None, told=None):
+    def given(question, prepared, tables, active_sheet=None, asked=None, told=None, currency=None):
         """Each layout's answer as it was, but that the layout by headings is down."""
         if prepared.way == "by heading":
             raise llm.LLMUnavailable("down")
@@ -9493,7 +9493,7 @@ def test_a_settled_answer_is_not_replaced_by_the_sheet_of_its_items() -> None:
                            probabilities={}, tokens=1, listed_programs=(program,), pick=0, mark=mark, items=items)
 
     def served(way, own, other):
-        real, path._answered = path._answered, lambda question, prepared, tables, active_sheet=None, asked=None, told=None: {"": own, way: other}[prepared.way]
+        real, path._answered = path._answered, lambda question, prepared, tables, active_sheet=None, asked=None, told=None, currency=None: {"": own, way: other}[prepared.way]
         try:
             return _with_transport(FakeTransport(lambda *a: {}), lambda: path.answer("did it", path.Prepared(catalog, None, (), arranged={way: path.Prepared(catalog, None, (), way=way)}), RequestTables(catalog)))
         finally:
@@ -9627,7 +9627,7 @@ def test_nobody_is_weighed_among_the_answers_of_a_sheets_layouts() -> None:
 
     def served(own, *others):
         ways = {"": own, **dict(zip(WAYS, others, strict=False))}
-        real, path._answered = path._answered, lambda question, prepared, tables, active_sheet=None, asked=None, told=None: ways[prepared.way]
+        real, path._answered = path._answered, lambda question, prepared, tables, active_sheet=None, asked=None, told=None, currency=None: ways[prepared.way]
         try:
             laid = {way: path.Prepared(catalog, None, (), way=way) for way in ways if way}
             said = path.answer("who is", path.Prepared(catalog, None, (), arranged=laid), RequestTables(catalog))
@@ -11898,7 +11898,7 @@ def test_another_layouts_answer_names_the_kind_of_thing_asked_for() -> None:
 
     def served(own, other):
         ways = {"": own, "by column": other}
-        real, path._answered = path._answered, lambda question, prepared, tables, active_sheet=None, asked=None, told=None: ways[prepared.way]
+        real, path._answered = path._answered, lambda question, prepared, tables, active_sheet=None, asked=None, told=None, currency=None: ways[prepared.way]
         try:
             laid = path.Prepared(catalog, None, (), way="by column")
             return path.answer("which region is best", path.Prepared(catalog, None, (), arranged={laid.way: laid}), RequestTables(catalog)).read_as

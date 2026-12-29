@@ -478,6 +478,21 @@ def main():
         beside = rows_of(served(sub, wr.serve, [edited(), ordered], question, sub))
         ok(f"saved reference: {question!r} is the same total beside it",
            bool(alone) and alone == beside, f"alone={alone} beside={beside}")
+    # A currency that names which orders count, beside two saved references: the browser test of 2026-12-29 read 1,889.31,
+    # every European order put into pounds, "very likely correct", where the five in pounds come to 810. How likely the
+    # currency is the unit wanted weighs in the choice since (engine/program/closed.py settled_by_currency; the odds of
+    # that fault are held in tests/test_connected.py). Contrast: where it is the unit, every order of Europe counts.
+    grades = sorted({row[rows[0].index("tier")] for row in rows[1:]})
+    tier = table_from_rows("tier", ["tier", "rank", "minimum order", "discount percent", "benefits"],
+                           [[grade, index + 1, 2000 * index, 4 * (index + 1), "Free delivery"] for index, grade in enumerate(grades)])
+    for label, tables in (("alone", []), ("beside two saved references", [ordered, tier])):
+        response = served(sub, wr.serve, [edited(name="orders"), *tables], gbp, sub)
+        ok(f"currency {label}: the GBP orders are those placed in pounds, 810",
+           rows_of(response) and float(first(response)) == 810 and (response.get("check") or {}).get("level") in ("likely_correct", "very_likely_correct"),
+           f"rows={rows_of(response)} check={response.get('check')} read_as={response.get('read_as')}")
+        response = served(sub, wr.serve, [edited(name="orders"), *tables], "total amount in Europe in GBP", sub)
+        ok(f"currency {label}: Europe's total in pounds counts its euros too",
+           rows_of(response) and 1600 < float(first(response)) < 2300, f"rows={rows_of(response)} read_as={response.get('read_as')}")
     count = first(served(sub, wr.serve, [bad, ordered], "how many orders in GBP", sub))
     ok("text amount beside a saved reference: a count of the GBP orders is still 5", str(count) == "5", f"count={count}")
 

@@ -5,6 +5,39 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## How sure the engine is that a currency is wanted weighs in the choice (2026-12-29)
+
+"Total amount of GBP orders in Europe" is 810: five orders are in pounds. On the live site, asked in an account whose two saved references
+join the demo's orders, it was answered 1,889.31, very likely correct: all the European orders, each put into pounds. The browser test of the
+release of 2026-12-29 found it; the change of 2026-12-28 to questions that name a currency (below) had brought it in.
+
+One closed question asks which currency the question wants amounts of money in. It held GBP at 0.06 over the orders alone, at 0.08 and 0.07
+beside either reference, and at 0.18 beside both. From 0.1 on, each amount is also offered as it stands in that currency, so that the choice can take
+either reading; but the choice was not told the 0.18. It gave 0.57 to the orders of Europe put into pounds and 0.31 and 0.06 to those placed in
+pounds.
+
+**Decision.** A currency a question names is spent once, as the unit its answer is in or as the lines it keeps, and how likely it is the unit weighs
+between the two (`engine/program/closed.py` `settled_by_currency`). Two readings of a list are ways of one where they differ in nothing but this: the
+amounts put into the currency on one side; on the other the amounts as they stand, of the same lines or of those among them in that currency. What the
+choice gives the two sides together stays, and is parted between them by its own odds times those of the closed question. Two readings of other lines
+or of other figures keep what they have, and so does a list that holds one side alone.
+
+**Measured.** The question beside both references: 1,889.31 -> 810, very likely correct. Over 141 made-up questions that name a currency the closed
+question held it at 0.76 or more where the answer was wanted in it (once at 0.47) and at 0.14 at most where it only named the lines; none of the 105 of
+them kept with the change of 2026-12-28 is answered otherwise. Two that can be read both ways ("who spent the most in euros?" over sales in two
+currencies), held at 0.31 and 0.33, keep the reading the choice leans to.
+
+**Tested.** `tests/test_connected.py` `test_how_likely_a_currency_is_wanted_weighs_between_the_amounts_in_it_and_the_lines_in_it` holds the odds of the
+fault through the whole path, beside a customers' tab and beside two references with amounts of their own: 142.5 before, 100 now. Sixteen pairs of made-up references did not bring the fault out by themselves: the engine then live
+answered 810 beside each. `tests/test_world.py` asks the question of the live reference data alone and beside two made-up references.
+
+**With it.** Keys between tabs that list the same things can run in a ring, and following one to its end then never ended where a tab holds
+thousands (`engine/program/connected.py` `_root`): one column of a ring stands for all of them now. No real question is known to have met it on the
+engine then live; workbooks of such tabs asked at random did.
+
+**Rejected.** Offering the amounts in the currency from a higher share on: whoever wants an answer in it, and is held to at 0.3, then has none to choose.
+A further question for each such pair: the closed question has said it already.
+
 ## What is read beside an answer warns of it and does not send it to its retry (2026-12-29)
 
 An answer under the mark's lowest cut is retried at once, and the retry's answer takes its place unasked. Since 63a825df

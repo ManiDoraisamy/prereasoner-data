@@ -504,7 +504,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                                         role="measure" if column.kind == V_NUMBER else "label", kind=column.kind, filled=filled, distinct=len(seen),
                                         unit=link.unit(), sure=table.columns[link.position].sure if isinstance(link, Conversion) else 1.0))
     _name_reached_keys(plain, parents, through, restating, holds, known)
-    identities = {column: _root(holds, column) for column in holds}
+    identities = {column: root for column in holds if (root := _root(holds, column)) != column}     # the one a ring's others hold holds none
     # a column the other table's side holds already (a key, or a column a key reaches, read from the side of the table
     # at its chain's end: lowering.py trail) is that table's there: another of its columns restating it stands for
     # nothing on that side. Customers' Level equal to the Tier their key reaches took Tier's place and its folded
@@ -795,11 +795,16 @@ def _place(held: CatalogTable, position: int, cells: dict[int, Cell]) -> tuple[i
 
 def _root(holds: dict[tuple[str, int], tuple[str, int]], column: tuple[str, int]) -> tuple[str, int]:
     """The column at the end of ``column``'s chain of held values ("order_id → customer_id → customer_name" on
-    order_items holds orders' "customer_id → customer_name", which holds customers' customer_name)."""
-    seen = {column}
-    while column in holds and holds[column] not in seen:
+    order_items holds orders' "customer_id → customer_name", which holds customers' customer_name). Keys can run in a
+    ring, the products of a price list a key into those of the stock, these into those of the forecast, and these into the
+    price list's: such a chain has no end, and one column of the ring stands for them all, itself among them. Each was held
+    to be another's, no two of them were one, and following one to its end never stopped (2026-12-29)."""
+    seen = [column]
+    while column in holds:
         column = holds[column]
-        seen.add(column)
+        if column in seen:
+            return min(seen[seen.index(column):])
+        seen.append(column)
     return column
 
 

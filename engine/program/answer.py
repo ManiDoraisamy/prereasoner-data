@@ -47,9 +47,9 @@ from engine.named.chooser import PRIOR, score_candidates
 from engine.named.names import NONE
 from engine.named.units import Target
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog, as_stored
-from engine.program.closed import (ANSWERED, CURRENCY_ASKED_MOST, ERRED, KINDS_CLOCK, WARNED, AnswerChoice, AskedOn, asked_on, asked_on_record, answer_key, asked_rows, choice_record, clock_fields, clock_record, column_asked, choice_told, choose_answer, column_marks, column_records, CONVERT_OFFER, convert_record, cells_record, cells_way, figures_fields, figures_record, group_line_records, group_records, group_values, items_way, listing_marks, listing_records, own_lines, peer_records, peers_read,
+from engine.program.closed import (ANSWERED, CONVERT_SURE, CURRENCY_ASKED_MOST, ERRED, KINDS_CLOCK, WARNED, AnswerChoice, AskedOn, asked_on, asked_on_record, answer_key, asked_rows, choice_record, clock_fields, clock_record, column_asked, choice_told, choose_answer, column_marks, column_records, CONVERT_OFFER, convert_record, cells_record, cells_way, figures_fields, figures_record, group_line_records, group_records, group_values, items_way, listing_marks, listing_records, own_lines, peer_records, peers_read,
                                    side_record, sided_fields, with_further_options, fused_reading, absence_record, amount_record, currencies_said, currency_days, currency_record, asked_part_record, asked_size_record, shared_record, shared_told, held_record, held_sheet, holds_record, unheld, kinds_record, lists_record, marked_beside, marked_fields, marked_kind, marks_record, names_read, names_record, none_record, other_scale_questions, note_line, note_record, says_note, stated_record, none_texts, order_record, reading_record, said_record, scale_record, suffix_powers, suffix_records, table_scales, column_units, unit_record, step_records, steps_read, time_records, times_said, tie_record, weekday_record, part_record, compared_record, COMPARED,
-                                   left_record, left_text_record, left_texts, leftover_record, limited_record, changes_told, takes_several_columns, two_figures_stand, worked_record, formula_record, other_formulas_record, stands_record, each_column, several_record, heading_record, headings_read, lines_of_the_list, lines_that_add_up, says_denied, settled_as_asked, settled_by_table, signed_record, sorted_record, tables_record, tied_record, together_record, twins_record, whole_record, yes_record, yes_said, line_step_read, lines_record, numbers_record, numbers_said, written_record, value_set_question, units_record, held_units_record, api_scores, line_cells_record, among_record, without_other_years)
+                                   left_record, left_text_record, left_texts, leftover_record, limited_record, changes_told, takes_several_columns, two_figures_stand, worked_record, formula_record, other_formulas_record, stands_record, each_column, several_record, heading_record, headings_read, lines_of_the_list, lines_that_add_up, says_denied, settled_as_asked, settled_by_currency, settled_by_table, signed_record, sorted_record, tables_record, tied_record, together_record, twins_record, whole_record, yes_record, yes_said, line_step_read, lines_record, numbers_record, numbers_said, written_record, value_set_question, units_record, held_units_record, api_scores, line_cells_record, among_record, without_other_years)
 from engine.program.dates import typed_dates
 from engine.program.decoder import NOTHING_MOST, Decoded, Decoder, unstated
 from engine.program.index import index_of, stated_probability, words_of
@@ -705,14 +705,18 @@ def convert_target(said: Mapping[str, float]) -> str | None:
 
 @dataclass(frozen=True)
 class Currencies:
-    """The currency a question wants its answer in (``asked``, a code: convert_target; ``sure`` where that is likely, and
-    not only offered: closed.CONVERT_SURE) and what the sheet says of its own amounts (``currencies_of``): of each number
-    column of the workbook, the code of the currency its figures are in, or what closed.currencies_said says of a column
+    """The currency a question wants its answer in (``asked``, a code: convert_target), how likely it does (``share``:
+    convert_said; ``sure`` where that is likely, and not only offered: closed.CONVERT_SURE) and what the sheet says of its
+    own amounts (``currencies_of``): of each number column of the workbook, the code of the currency its figures are in, or what closed.currencies_said says of a column
     in no one of them; and of each table the column of days its amounts are of, None where they are of no day."""
     asked: str
-    sure: bool
+    share: float
     said: Mapping[Col, str]
     days: Mapping[str, int | None]
+
+    @property
+    def sure(self) -> bool:
+        return self.share >= CONVERT_SURE
 
 
 def currencies_of(catalog: Catalog, columns: Iterable[Col], codes: Sequence[str]) -> tuple[dict[Col, str], dict[str, int | None]]:
@@ -840,7 +844,7 @@ def _asked_on(question: str, prepared: Prepared, reader) -> tuple[AskedOn | None
     return asked_on(mapping, decision.fields), decision.tokens
 
 
-def answer(question: str, prepared: Prepared, tables: RequestTables, active_sheet: str | None = None) -> Answer:
+def answer(question: str, prepared: Prepared, tables: RequestTables, active_sheet: str | None = None, currency: float | None = None) -> Answer:
     """One question over a prepared workbook: the answer its own layout gives (_answered), and where that is not decided,
     the likeliest of what its tables laid out other ways give (Prepared.arranged) and what it gave itself (_likeliest),
     each read as a workbook of its own on tables of its own, all at once. "In how many of the years did rifles kill more
@@ -850,7 +854,9 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
     2026-12-25).
 
     Whether the sheet holds what is asked at all is read beside, of the question and the sheet alone (_as_held). The day a
-    question says it is asked on is read before it, once for every layout (_asked_on).
+    question says it is asked on is read before it, once for every layout (_asked_on). ``currency``: how likely the
+    question wants its amounts of money in the currency the workbook reads them in beside their own (Currencies.share);
+    None where it reads them in none.
 
     A question about the steps from one line to the next ("did employment go up every single year?") is asked of the
     tables laid out by change too, and no other question is: no program reads a line against the one before it, and the
@@ -862,11 +868,11 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
     asked, spent = _asked_on(question, prepared, stock_reader())
     state, questions = held_record(question, prepared.holds)
     if not questions:
-        said = _in_any_layout(question, prepared, tables, active_sheet, asked)
+        said = _in_any_layout(question, prepared, tables, active_sheet, asked, currency)
         return replace(said, tokens=said.tokens + spent) if spent else said
     with ThreadPoolExecutor(max_workers=1) as aside:
         held_call = aside.submit(contextvars.copy_context().run, decide, state, questions)
-        said = _in_any_layout(question, prepared, tables, active_sheet, asked)
+        said = _in_any_layout(question, prepared, tables, active_sheet, asked, currency)
         held = _heard(held_call.result)
     if held is None:
         return replace(said, tokens=said.tokens + spent) if spent else said
@@ -902,7 +908,7 @@ def _of_a_note(program: Program | None, catalog: Catalog) -> bool:
     return program is not None and (says_note(program, catalog) or any(catalog.table(column.table).holds_notes(column.position) for column in columns_of(program)))
 
 
-def _in_any_layout(question: str, prepared: Prepared, tables: RequestTables, active_sheet: str | None, asked: AskedOn | None) -> Answer:
+def _in_any_layout(question: str, prepared: Prepared, tables: RequestTables, active_sheet: str | None, asked: AskedOn | None, currency: float | None = None) -> Answer:
     """The sheet's own layout's answer, or where it is not decided the likeliest of every layout's (answer). Of a question
     about the items its cells list, or about what stands under several of its headings, the likeliest of what the sheet's
     own layout and the one by its items, or by its cells and by the items of those, decide, since the own one counts lines
@@ -912,8 +918,8 @@ def _in_any_layout(question: str, prepared: Prepared, tables: RequestTables, act
     one of his lines has no other name on it, at 0.74), and a reading it lists and passes over for another is not brought
     back: "which producers produced the majority of songs" chose the cell "I.N.F.O. & NOVA" over its two names
     (2026-12-25). Of the sheet laid out by its cells the own layout lists no reading, and an answer alike there is
-    another question's: those who work every day are just the three names of the Wednesday."""
-    own = _answered(question, prepared, tables, active_sheet, asked)
+    another question's: those who work every day are just the three names of the Wednesday. ``currency``: as answer's."""
+    own = _answered(question, prepared, tables, active_sheet, asked, currency=currency)
     decided = own.kind == ANSWERED
     read = [way for way in ORDER if own.items == way or own.items == BY_CELL and way == BY_ITEM or not decided and way not in LIST_WAYS and (own.steps or not way.endswith(BY_CHANGE))]
     ways = [laid for way in read if (laid := _heard(partial(prepared.arranged.get, way))) is not None and (way not in LIST_WAYS or own.items == way or any(table.first for table in laid.catalog.tables))]
@@ -922,7 +928,7 @@ def _in_any_layout(question: str, prepared: Prepared, tables: RequestTables, act
     for way in ways:
         prepared.catalog.hold(way.catalog)
     with span("program_arranged_read"), ThreadPoolExecutor(max_workers=len(ways)) as beside:
-        calls = [beside.submit(contextvars.copy_context().run, _answered, question, way, RequestTables(way.catalog), active_sheet, asked, changes_told(own.steps) if way.way.endswith(BY_CHANGE) else None)
+        calls = [beside.submit(contextvars.copy_context().run, _answered, question, way, RequestTables(way.catalog), active_sheet, asked, changes_told(own.steps) if way.way.endswith(BY_CHANGE) else None, currency)
                  for way in ways]
         heard = [(way, replace(other, stood=Stood(other.mark, laid=way.way))) for way, call in zip(ways, calls) if (other := _heard(call.result)) is not None]
     count("arranged_reads", len(ways))
@@ -1165,12 +1171,15 @@ def _one_answer(rows: tuple[tuple, ...], others: tuple[tuple, ...]) -> bool:
     return len(rows) == len(others) and (mine <= theirs or theirs <= mine)
 
 
-def _answered(question: str, prepared: Prepared, tables: RequestTables, active_sheet: str | None = None, asked: AskedOn | None = None, told: Mapping[str, str] | None = None) -> Answer:
+def _answered(question: str, prepared: Prepared, tables: RequestTables, active_sheet: str | None = None, asked: AskedOn | None = None, told: Mapping[str, str] | None = None,
+              currency: float | None = None) -> Answer:
     """One question over a prepared workbook as its tables lie, its programs run on tables (the request's, over prepared.catalog).
     active_sheet: the tab the client has in view when the question is asked; on a workbook of several tabs both records
     name it. The answer comes back with its mark, from the reading's and the choice's own probabilities
     (closed.choose_answer, engine/program/mark.py): no other model is asked about it. told: what the sheet as it lies read
-    of the question, that every call shown this layout of it is told (closed.changes_told). Raises LLMUnavailable.
+    of the question, that every call shown this layout of it is told (closed.changes_told). ``currency``: how likely it
+    wants its amounts in the currency the workbook reads them in beside their own, which the choice between the two is
+    weighed by (closed.settled_by_currency); None where it reads them in none. Raises LLMUnavailable.
 
     A question that says what day it is asked on ("Today is Saturday, 2026-12-26.", ``asked``: _asked_on) is read without
     that day, which is no date of its rows, and with the periods it counts from it ("last month", the 7 days up to it),
@@ -1511,6 +1520,9 @@ def _answered(question: str, prepared: Prepared, tables: RequestTables, active_s
                 whose = tables_call.result()
                 tokens += whose.tokens
                 probabilities, late_probabilities, kinds_probabilities = (settled_by_table(held, listing.programs, readings, whose.fields["whose_lines"])
+                                                                          for held, listing in ((probabilities, stock), (late_probabilities, late), (kinds_probabilities, kinded)))
+            if currency is not None:
+                probabilities, late_probabilities, kinds_probabilities = (settled_by_currency(held, listing.programs, catalog, currency)
                                                                           for held, listing in ((probabilities, stock), (late_probabilities, late), (kinds_probabilities, kinded)))
         if ask_late:
             count("decisions_late_choices", 1)

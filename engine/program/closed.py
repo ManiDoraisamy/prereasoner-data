@@ -58,7 +58,7 @@ from engine.program.catalog import KIND_FAMILY, KIND_SAID, KIND_TABLE, SAID, SAI
 from engine.program.decoder import NAMED_LISTED_MOST, NAMED_VALUES_MOST, in_versions_read, table_reach, versions_read
 from engine.program.execute import answer_order
 from engine.program.index import WORD, TableIndex, bitmask, index_of, question_words, words_of
-from engine.program.language import PERIOD_FIRST, PERIOD_LAST, SECTION, Col, PeriodSpan, Program, columns_of, day_from, of_any_table, over_lines, peers_name, period_from_name, tables_of, times_of
+from engine.program.language import PERIOD_FIRST, PERIOD_LAST, SECTION, Col, PeriodSpan, Program, columns_of, conditions_of, day_from, of_any_table, over_lines, peers_name, period_from_name, tables_of, times_of
 from engine.program.names import (SLOT_STATES, STATES_ABOVE, STATES_BELOW, STATES_COUNT, STATES_LEAST, STATES_MOST, STATES_OTHER, STATES_RANGE, STATES_TIME, STATES_VALUE, SLOT_WORDED, SLOT_VALUE, LE, GE, SLOT_SETTLED, SLOT_BOUNDS, EACH_BOUND, BELOW_ZERO, OVER, ANYWHERE, STARTS, ENDS, SLOT_CONTAINS, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
                                   SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, contains_parts, coordinate, SLOT_TIE, TIE_DOWN, TIE_UP)
 from engine.program.names import EQ, MINUS, PLUS, TIMES
@@ -9043,6 +9043,42 @@ def settled_by_table(probabilities: Mapping[str, float] | None, programs: Sequen
         out.update({option: either * probabilities.get(option, 0.0) + own * whole for option, own in said.items()})
         out[NONE] = out.get(NONE, 0.0) + (1.0 - either - sum(said.values())) * whole
     return out
+
+
+def settled_by_currency(probabilities: Mapping[str, float] | None, programs: Sequence[Program], catalog: Catalog,
+                        wanted: float) -> Mapping[str, float] | None:
+    """The choice's probabilities over one list, what one reading holds on amounts of money put in the currency a question
+    names (Catalog.conversions) and on those amounts as they stand, on every line or on the lines in that currency, split
+    between the two by the choice's odds and by those the convert question gave wanting them in it (``wanted``:
+    answer.Currencies.share). It is asked before the reading and has the amounts offered put in the currency from
+    CONVERT_OFFER on, and the choice was not told how likely it held that: "total amount of GBP orders in Europe" was the
+    total of all the orders in Europe, each put in pounds, at 0.57 beside that of the orders in pounds at 0.37, very likely
+    correct, where the convert question gave pounds 0.18 (chat.prereasoner.com, 2026-12-29). The two are taken together, and
+    neither alone: it gave the euros of "split the total of the orders in euros between 4 partners" 0.47, and the choice
+    left no doubt of them. A reading listed one way alone keeps what the choice gave it."""
+    if not probabilities or not catalog.conversions:
+        return probabilities
+    read: dict[object, tuple[list[str], list[str]]] = {}
+    for at, program in enumerate(programs[:CHOOSE_K]):
+        form, put = _in_whatever_currency(program, catalog)
+        read.setdefault(form, ([], []))[put].append(f"r{at:02d}")
+    out = dict(probabilities)
+    for ways in read.values():
+        stand, put = (sum(probabilities.get(option, 0.0) for option in options) for options in ways)
+        if stand and put:
+            whole = (stand + put) / (stand * (1.0 - wanted) + put * wanted)
+            out.update({option: probabilities.get(option, 0.0) * whole * odds for options, odds in zip(ways, (1.0 - wanted, wanted)) for option in options})
+    return out
+
+
+def _in_whatever_currency(program: Program, catalog: Catalog) -> tuple[object, bool]:
+    """(A program with each amount it reads put in the currency a question names told as the amount it was put in it from, and
+    without the conditions that keep the lines in that currency; whether it puts amounts in it that stand in others.)"""
+    held = {(table_id, start[2]): rates.target for (table_id, position), rates in catalog.conversions.items() if (start := catalog.starts.get((table_id, position))) is not None}
+    in_it = lambda condition: isinstance(condition, Equals) and fold(str(condition.value)) == fold(held.get((condition.column.table, condition.column.position), ""))     # noqa: E731
+    told = lambda column: (column.table, catalog.conversions[at].amount if (at := (column.table, column.position)) in catalog.conversions else column.position)     # noqa: E731
+    return (of_any_table(program, "", told, in_it),
+            any((column.table, column.position) in catalog.conversions for column in columns_of(program)) and not any(map(in_it, conditions_of(program))))
 
 
 def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[str], lines: Sequence[str] = (),

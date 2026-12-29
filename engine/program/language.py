@@ -3178,15 +3178,15 @@ def columns_of(program: Program, *, by_value: bool = False) -> frozenset[Col]:
     return frozenset(found)
 
 
-def of_any_table(node: object, table_id: str, header: Callable[[Col], object]) -> object:
+def of_any_table(node: object, table_id: str, header: Callable[[Col], object], left_out: Callable[[object], bool] = lambda held: False) -> object:
     """A program over the one table ``table_id`` with no table named in it: each column by what ``header`` says of it, its
-    conditions in one order. Two programs alike so read one thing on the lines of two tables."""
+    conditions in one order, without those ``left_out`` says. Two programs alike so read one thing on the lines of two tables."""
     if isinstance(node, Col):
         return ("column", header(node))
     if is_dataclass(node) and not isinstance(node, type):
-        return (type(node).__name__, *((field.name, of_any_table(getattr(node, field.name), table_id, header)) for field in fields(node)))
+        return (type(node).__name__, *((field.name, of_any_table(getattr(node, field.name), table_id, header, left_out)) for field in fields(node)))
     if isinstance(node, tuple):
-        return tuple(sorted((of_any_table(held, table_id, header) for held in node), key=repr))
+        return tuple(sorted((of_any_table(held, table_id, header, left_out) for held in node if not left_out(held)), key=repr))
     return None if node == table_id else node
 
 

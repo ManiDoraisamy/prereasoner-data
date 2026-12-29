@@ -607,6 +607,85 @@ def test_what_an_answers_amounts_are_in_is_read_from_its_program() -> None:
     print("  PASS  what an answer's amounts are in is read from its program")
 
 
+def test_how_likely_a_currency_is_wanted_weighs_between_the_amounts_in_it_and_the_lines_in_it() -> None:
+    """"Total amount of GBP orders in Europe" names pounds for which orders count. The convert question held wanting its
+    amounts in them at 0.18, from CONVERT_OFFER on they are offered put in pounds, and the choice, told nothing of the 0.18,
+    gave the total of all the orders in Europe, each put in pounds, 0.57 beside 0.37 for those in pounds: 1,889.31 for 810,
+    very likely correct (chat.prereasoner.com beside two saved reference sheets, 2026-12-29). Contrast: where wanting them
+    in it is likely the same choice gives every order put in pounds; and where the choice leaves no doubt of the amounts put
+    in it, an even convert question takes nothing from them. Negative: a reading listed one way alone keeps what the choice
+    gave it, one of other lines or another figure is no other way of it, and nothing is weighed on a workbook that reads its
+    amounts in no other currency."""
+    from engine.currency_intent import CURRENCY_OWN
+    from engine.program.closed import settled_by_currency
+    from engine.program.language import Agg, Breakdown, Calc, Col, Equals, Rank, Show
+    from engine.program.names import AVG, COUNT, HIGHEST, MINUS, SUM
+
+    orders = {**ORDERS, "rows": [["Ann", "Paris", "100", "GBP"], ["Bob", "Lyon", "50", "EUR"], ["Cy", "Tokyo", "2000", "JPY"], ["Di", "Osaka", "3000", "GBP"], ["Ed", "Atlantis", "10", "EUR"]]}
+    _key, plain, _connected_key, connected = _connected("GBP", orders=orders)
+    catalog = connected.catalog; names = _names(catalog)
+    amount, coded, place, customer = (Col("t0", names.index(name)) for name in ("Amount", "Currency", f"City{ARROW}country{ARROW}continent", "Customer"))
+    put, europe, pounds = Col("t0", names.index(f"Amount{ARROW}GBP")), Equals(place, "europe"), Equals(coded, "gbp")
+    total = lambda column, *where: Agg(SUM, column, "t0", where)     # noqa: E731
+    every, those, both, other = total(put, europe), total(amount, europe, pounds), total(put, pounds, europe), total(put)
+    at = lambda *shares: {f"r{i:02d}": share for i, share in enumerate(shares)}     # noqa: E731
+    near = lambda held, *shares: all(abs(held[f"r{i:02d}"] - share) < 5e-4 for i, share in enumerate(shares))     # noqa: E731
+    said = settled_by_currency({**at(0.574, 0.306, 0.064), NONE: 0.02}, [every, those, both], catalog, 0.182)
+    assert near(said, 0.2421, 0.5804, 0.1214) and said[NONE] == 0.02 and abs(sum(said.values()) - 0.964) < 1e-9, said
+    assert near(settled_by_currency(at(0.574, 0.306, 0.064), [every, those, both], catalog, 0.97), 0.9259, 0.0149, 0.0031)
+    assert near(settled_by_currency(at(0.98, 0.01), [every, those], catalog, 0.47), 0.9786, 0.0113), "a choice that leaves no doubt stands beside an even convert question"
+    # the amounts as they stand on all lines are another way of it too; other lines or another figure are not
+    assert near(settled_by_currency(at(0.6, 0.3, 0.1), [every, total(amount, europe), other], catalog, 0.2), 0.3, 0.6, 0.1)
+    for beside in (other, total(amount, Equals(place, "asia"), pounds), Agg(AVG, amount, "t0", (europe, pounds)), Agg(COUNT, None, "t0", (europe, pounds)), total(amount, europe, Equals(coded, "eur"))):
+        assert near(settled_by_currency(at(0.7, 0.2), [every, beside], catalog, 0.1), 0.7, 0.2), beside
+    # in any form: a ranking, groups, a difference, a yes or a no
+    for asked in (lambda column, *where: Rank("group", "t0", HIGHEST, where, column, key=customer, function=SUM), lambda column, *where: Breakdown(SUM, column, "t0", (customer,), where),
+                  lambda column, *where: Calc(total(column, *where), MINUS, Agg(AVG, column, "t0", where)), lambda column, *where: Show("t0", (column,), where)):
+        assert near(settled_by_currency(at(0.6, 0.4), [asked(put), asked(amount, pounds)], catalog, 0.2), 0.6 * 0.2 / 0.44, 0.4 * 0.8 / 0.44), asked(put)
+    assert settled_by_currency(None, [every], catalog, 0.2) is None and settled_by_currency(at(0.5, 0.5), [total(amount), total(amount, pounds)], plain.catalog, 0.2) == at(0.5, 0.5)
+
+    # two saved references that join the orders, each with amounts of its own, as the account of the fault had
+    tiers = {"name": "tiers", "columns": ["Customer", "Tier", "Minimum order"], "rows": [["Ann", "Gold", 40], ["Bob", "Silver", 25], ["Cy", "Gold", 40], ["Di", "Bronze", 10], ["Ed", "Gold", 40]]}
+    planned = {"name": "planned", "columns": ["City", "Estimated amount"], "rows": [["Paris", 120], ["Lyon", 60], ["Tokyo", 2500], ["Osaka", 2800], ["Atlantis", 15]]}
+    references = RequestLinks({one["name"]: tuple(one["columns"]) for one in (ORDERS, tiers, planned)}, (PLACE,), (),
+                              (KeyLink("orders", "Customer", 0, "tiers", "Customer", 0), KeyLink("orders", "City", 1, "planned", "City", 0)), (MONEY,))
+
+    def served(wanted, beside=(CUSTOMERS,), links=None):
+        """(the rows, the read-as line and the level) the whole path serves where the convert question holds pounds at ``wanted``
+        and the choice leans to all the orders in Europe, each put in them."""
+        from engine.deterministic.context import analysis_execution_context
+        from tests.test_sql_ast import _hermetic_planner
+        reads = {"form": [("agg", 0.9)], "aggregate": [("sum", 0.9)], "answer_type": [("number", 0.9)], "measure": [(f"Amount{ARROW}GBP", 0.45), ("column t0.2: Amount", 0.5)],
+                 "value": [("Currency = 'GBP'", 0.45), ("= 'Europe'", 0.5)], "value_set": [("= 'Europe' and Currency = 'GBP'", 0.5), ("= 'Europe'", 0.45)], "m00": [("own", 0.9)]}
+
+        def rule(name, question, _state):
+            if name == "convert":
+                return {_option(question, "GBP"): wanted, NONE: 1.0 - wanted}
+            if name == "m00":
+                return {CURRENCY_OWN: 0.9}
+            if name == "reading":
+                way = lambda start, end: next(option for option, text in question["criteria"].items() if text.startswith(start) and text.split(" -> ")[0].endswith(end))     # noqa: E731
+                return {way(f'the total of Amount{ARROW}GBP on "orders"', 'is "Europe"'): 0.574, way('the total of Amount on "orders"', 'is "Europe" and Currency is "GBP"'): 0.37}
+            return {_option(question, needle): weight for needle, weight in reads.get(name, ()) if _option(question, needle)} or ({NONE: 0.9} if NONE in question["criteria"] else {})
+        _use_fake_reader()
+        with scratch_database() as database, analysis_execution_context({"slug": "answer", "revision": 1}, "c_" + "0" * 32, execution_mode="verify"):
+            _knowledgebase(database)
+            database.connection.execute('INSERT INTO knowledgebase."exchange_rate" VALUES (?, ?, ?, ?, ?)', ("GBP", AS_OF, 1.3, 1.0, AS_OF))
+            database.connection.commit()
+            database.link_with(lambda _tables: links or _links())
+            planner = _hermetic_planner()
+            response = _with_transport(FakeTransport(rule), lambda: planner.serve([dict(orders), *map(dict, beside)], "total amount of GBP orders in Europe"))
+        assert response["error"] is None, response["error"]
+        return response["result"]["rows"], response["read_as"], response["check"]["level"]
+    europe, pound = 'where City → country → continent is "Europe"', 'and Currency is "GBP"'
+    assert served(0.18) == ([[100]], f'the total of Amount on "orders" {europe} {pound}', "likely_correct"), served(0.18)
+    assert served(0.95) == ([[142.5]], f'the total of Amount{ARROW}GBP on "orders" {europe}', "likely_correct"), served(0.95)
+    for wanted, level in ((0.12, "likely_correct"), (0.18, "likely_correct"), (0.33, "likely_wrong")):     # nearly even by then: served as it was, and warned
+        said = served(wanted, (tiers, planned), references)
+        assert said == ([[100]], f'the total of Amount on "orders" {europe} {pound}', level), (wanted, said)
+    print("  PASS  how likely a currency is wanted weighs between the amounts in it and the lines in it")
+
+
 def test_a_sheet_laid_out_anew_is_in_the_currency_of_the_columns_it_was_laid_out_from() -> None:
     """A budget with a month a column, turned so that each month is a line, holds the rent of every month in a column the
     sheet has not: its amounts are in what the sheet says of the months' columns."""
@@ -6648,7 +6727,7 @@ def _served_given(upload, asked, readings, undecided, loading=None):
     from engine.provenance import ProvenanceContext
     from tests.test_sql_ast import _hermetic_planner
 
-    real, path._answered = path._answered, lambda question, prepared, tables, active_sheet=None, asked=None, told=None: readings.get(prepared.way, undecided)
+    real, path._answered = path._answered, lambda question, prepared, tables, active_sheet=None, asked=None, told=None, currency=None: readings.get(prepared.way, undecided)
     try:
         with analysis_execution_context({"slug": "answer", "revision": 1}, "c_" + "0" * 32, execution_mode="verify"):
             response = _with_transport(FakeTransport(loading or (lambda *a: {})), lambda: _hermetic_planner().serve([dict(upload)], asked))
@@ -6964,6 +7043,49 @@ def test_a_table_is_not_counted_by_the_name_each_of_its_own_lines_has() -> None:
     assert not search.stands(kept) and search.stands(dataclasses.replace(kept, grain=GRAIN_WEEKDAY)) and search.stands(dataclasses.replace(count(tier)[0], grain=GRAIN_WEEKDAY)) and search.stands(dataclasses.replace(count(tier)[1], grain=GRAIN_WEEKDAY))
     alone = _Search(Decoder(plain.catalog), Reading({}), DEFAULT_WEIGHTS, True, True)
     assert not alone.decoder.once_each and all(alone.stands(program) for program in count(owned))
+
+
+def test_keys_that_run_in_a_ring_have_one_column_that_stands_for_them_all() -> None:
+    """A price list, the stock and a forecast in thousands each list a shop's products, and the keys between them run in a
+    ring: the prices' products into the stock's, the stock's into the forecast's, the forecast's into the prices'. Each was
+    held to be the next one's copy and no two to be one, and the unit of what such a key reaches was looked for round and
+    round: every question over the workbook ended in an error (2026-12-29). One of the three stands for them all, so what
+    the forecast says keeps its thousands on every tab, a word read as one tab's product is read as each tab's, and no tab's
+    lines are counted by the product each is of. Contrastive: two keys that end at the forecast, whose products stand for the
+    others'; the stock's, which the prices refer to and which refer on, still name one line each. Negative: with no key each
+    column is its own."""
+    from engine.program.answer import prepare_catalog
+    from engine.program.closed import copies_alike
+    from engine.program.decoder import Decoder
+    from engine.program.execute import run, run_dual
+    from engine.program.language import Agg, Col, Compare
+    from engine.program.names import GT, SUM
+    from engine.program.output import read_as
+    from tests.test_program import _same
+    prices = ("Prices", ["Product", "Price"], [["Mug", 5], ["Cap", 12], ["Pen", 2], ["Bag", 20]])
+    stock = ("Stock", ["Product", "On hand"], [["Cap", 40], ["Mug", 130], ["Bag", 8], ["Pen", 500]])
+    forecast = ("Forecast", ["Product", "Sales"], [["Pen", 3.5], ["Bag", 1.25], ["Mug", 7], ["Cap", 2]])
+    keys = [("Prices", "Product", "Stock", "Product"), ("Stock", "Product", "Forecast", "Product"), ("Forecast", "Product", "Prices", "Product")]
+    products = [Col(table, 0) for table in ("t0", "t1", "t2")]
+    for held, roots in ((keys, {("t1", 0): ("t0", 0), ("t2", 0): ("t0", 0)}), (keys[1:] + keys[:1], {("t1", 0): ("t0", 0), ("t2", 0): ("t0", 0)}), (keys[:2], {("t0", 0): ("t2", 0), ("t1", 0): ("t2", 0)}), ([], {})):
+        _plain, linked = _people_linked([prices, stock, forecast], held, {})
+        catalog = prepare_catalog(linked.catalog, scales={"t2": 3}).catalog
+        assert {key: root for key, root in catalog.identities.items() if key[1] == 0} == roots and all(root not in catalog.identities for root in catalog.identities.values()), (held, catalog.identities)
+        assert Decoder(catalog).once_each >= frozenset(products[1:] if len(held) == 2 else products if held else ()), (held, Decoder(catalog).once_each)
+        read = copies_alike({"key:t1.0": 5.0}, catalog)
+        assert {name for name, score in read.items() if score == 5.0} == {f"key:{column.name}" for column in (products if held else products[1:2])}, (held, read)
+        summed = 0
+        for table in catalog.tables:
+            columns = {column.name.split(ARROW)[-1]: column.position for column in table.columns}
+            assert all(table.scale_of(position) == (3 if name == "Sales" else 0) for name, position in columns.items() if name != "Product"), (held, table.tab, columns, table.units)
+            if {"Price", "Sales"} <= columns.keys():
+                figure, tables = Agg(SUM, table.col(columns["Sales"]), table.id, (Compare(table.col(columns["Price"]), GT, 4.0),)), RequestTables(catalog)
+                rows = [tuple(row) for row in run(figure, tables).rows]
+                both = [tuple(row) for row in run_dual(figure, tables).rows]
+                assert _same(rows, both) and _same(rows, [(10.25,)]), (held, read_as(figure, catalog), rows, both)
+                summed += 1
+        assert summed >= (2 if len(held) == 3 else 1 if held else 0), (held, "what the forecast says of the products over 4")
+    print("  PASS  keys that run in a ring have one column that stands for them all")
 
 
 def test_what_a_sheets_notes_state_stays_with_the_connected_workbook() -> None:
@@ -7686,7 +7808,7 @@ TESTS = [
     test_a_text_in_a_sheets_label_is_written_as_the_sheet_writes_it,
     test_the_sheets_of_a_place_several_share_show_all_who_stand_there,
     test_a_limit_over_several_columns_and_several_periods_are_told_on_their_sheet,
-    test_a_table_is_not_counted_by_the_name_each_of_its_own_lines_has, test_a_thing_given_by_its_key_is_given_with_the_name_another_tab_holds_for_it, test_a_key_into_its_own_tab_and_one_a_key_reaches_say_their_names, test_what_a_sheets_notes_state_stays_with_the_connected_workbook, test_a_trail_writes_a_time_and_a_day_without_a_year_as_the_sheet_does,
+    test_a_table_is_not_counted_by_the_name_each_of_its_own_lines_has, test_keys_that_run_in_a_ring_have_one_column_that_stands_for_them_all, test_a_thing_given_by_its_key_is_given_with_the_name_another_tab_holds_for_it, test_a_key_into_its_own_tab_and_one_a_key_reaches_say_their_names, test_what_a_sheets_notes_state_stays_with_the_connected_workbook, test_a_trail_writes_a_time_and_a_day_without_a_year_as_the_sheet_does,
     test_the_sheets_are_told_as_the_engine_reads_them,
     test_an_answer_calls_each_sheet_by_the_name_on_its_tab,
     test_months_tabs_read_as_one_answer_with_the_names_on_the_tabs,
@@ -7762,6 +7884,7 @@ TESTS = [
     test_a_currency_the_conversation_states_reads_in_the_target_currency,
     test_an_amount_is_read_in_the_target_by_what_the_sheet_says_of_it,
     test_what_an_answers_amounts_are_in_is_read_from_its_program,
+    test_how_likely_a_currency_is_wanted_weighs_between_the_amounts_in_it_and_the_lines_in_it,
     test_a_sheet_laid_out_anew_is_in_the_currency_of_the_columns_it_was_laid_out_from,
     test_a_sheet_is_asked_which_currency_each_column_of_numbers_is_in,
     test_a_currency_is_asked_after_where_the_question_or_the_sheet_shows_one,

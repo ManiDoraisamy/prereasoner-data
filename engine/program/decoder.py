@@ -710,11 +710,13 @@ class Decoder:
     @cached_property
     def once_each(self) -> frozenset[Col]:
         """The columns each of whose values is on one line alone of its own table, and which another table's lines refer to
-        by a key (Catalog.identities): the suppliers' names beside the products that name a supplier. So does the column
+        by a key (Catalog.identities): the suppliers' names beside the products that name a supplier, and still where they
+        are a key into one more table (Catalog.parents), a list of the same suppliers. So does the column
         that names the table's lines (CatalogTable.named_by), two customers of one name on it or none. A count of that
         table's lines by such a column is one of each (_Search.counts_ones)."""
-        out = set()
-        for (other, _at), (owner, position) in self.catalog.identities.items():
+        out, identities = set(), self.catalog.identities
+        passed_on = [(other, (into, key)) for (other, _at), (into, key, _lines) in self.catalog.parents.items() if (into, key) in identities]
+        for other, (owner, position) in [*((other, owner) for (other, _at), owner in identities.items()), *passed_on]:
             if owner == other or position < 0 or owner not in self.indexes:
                 continue
             table = self.indexes[owner].table

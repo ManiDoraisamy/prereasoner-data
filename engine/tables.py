@@ -492,7 +492,7 @@ class TableQuery:
             key, prepared, wanted = self.workbook(question, tables, database)
             hold_sheet_vectors(tables, database)
             store = database.program_tables(key, prepared.catalog)
-            said = database.answered(key, question, lambda: answer(question, prepared, store, database.active_sheet))
+            said = database.answered(key, question, lambda: answer(question, prepared, store, database.active_sheet, wanted.share if wanted is not None else None))
         mass, _first = answer_masses(said.probabilities, said.listed_answers)
         scores = [mass.get(answer_id, 0.0) for answer_id in said.listed_answers]
         catalog = prepared.catalog.titled(tab_names(tables))
@@ -543,7 +543,6 @@ class TableQuery:
         that wants a currency; the exchange rates of its days are read then, not when its tables are prepared."""
         from engine.currency_intent import currency_intent, names_a_currency
         from engine.program.answer import Currencies, convert_said, convert_target, currencies_of
-        from engine.program.closed import CONVERT_SURE
         from engine.program.connected import RATE_PREFIX, conversion_targets
         from engine.program.index import index_of
         from engine.program.language import Col
@@ -568,7 +567,7 @@ class TableQuery:
         if rate in rates and today:
             database.load_rates([rate], sorted({today, *(min(day, today) for table_id, position in days.items() if position is not None
                                                          for day in own.table(table_id).days[position] if day)}))
-        return Currencies(asked, said[asked] >= CONVERT_SURE, held, days)
+        return Currencies(asked, said[asked], held, days)
 
     def _serve_ast(self, question, norm, tablemap):
         """Select the own-data query (``select_query``) and run it. In an analysis, as every served request is, the
