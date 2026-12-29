@@ -204,7 +204,19 @@ def _wtq_canon(tagged: str) -> dict[str, str]:
 def wtq_grader(target: str, canon: str = ""):
     """The release's own evaluator (regress/wtq_evaluator.py) over the gold strings and their CoreNLP canonical forms;
     the answer is every row's answer cell (regress/answers.py: the first column of numbers for a gold of numbers, of
-    text for a gold of text), a number as the number the cell is: the evaluator reads "£7.50" and "30%" as text."""
+    text for a gold of text), a number as the number the cell is: the evaluator reads "£7.50" and "30%" as text.
+
+    The evaluator also takes an answer written as its key is, by a rule of its own (Value.match on its normalize: a
+    citation mark and a closing parenthesis dropped), and reads a key by its canonical form, which may be of another
+    kind than the key's own text: "4th" is the number 4 to it and text in its table, "£750" text to it and a number
+    in its table. So the result's cells are handed to it as the result writes them too. The column of the kind the
+    sheet reads the key's own text as (answer_readings' key): "4th" answers the key "4th" before the year it was
+    placed in, "£750" the key "£750" after the item's name. For a number key, where the result holds no column of
+    numbers, its first column of figures under a mark or written as a place: "4th" after the runner's name, "129*"
+    after the driver's. And each row's first cell, the answer the release's evaluator is itself given: the grader
+    takes every answer that evaluator takes alone ("129*" for the key 129, "1997 (Jan)" for 1997), as it did until
+    2026-12-25, when a number key's answer was first read from a column of numbers alone. The evaluator decides each:
+    "4th" does not answer the key 4."""
     from regress import wtq_evaluator as evaluator
 
     strings = evaluator.tsv_unescape_list(target)
@@ -215,7 +227,9 @@ def wtq_grader(target: str, canon: str = ""):
             else answers.TEXT if all(isinstance(value, evaluator.StringValue) for value in gold) else answers.FIRST)
 
     def grade(rows) -> bool:
-        for reading in answers.answer_readings(rows, kind):
+        readings = answers.answer_readings(rows, kind, key=strings)
+        readings += [first for first in answers.answer_readings(rows, answers.FIRST) if first not in readings]
+        for reading in readings:
             predicted = [str(int(value) if isinstance(value, float) and value.is_integer() else value) for value in reading]
             if evaluator.check_denotation(gold, evaluator.to_value_list(predicted)):
                 return True
@@ -359,7 +373,10 @@ def hitab_grader(answer: list):
     """HiTab's answer list against the result's answer cells (regress/answers.py: every row's, or one row's first cells
     of the gold's kind where it gives the gold's several values in one row; a number as the number the cell is, a
     percent as its fraction or its figure), as a multiset: a number is right when rounded to the gold's decimals it is
-    the gold (HiTab rounds its computed answers), a text when it is the gold ignoring case and outer space."""
+    the gold (HiTab rounds its computed answers), a text when it is the gold ignoring case and outer space. A gold's
+    kind is HiTab's own reading of it (_hitab_number); where the sheet reads the gold's text as another kind
+    ("1.115 (0.521" is text to HiTab and a number to the sheet), that kind's column answers too, as the result writes
+    it (answer_readings' key)."""
     gold = list(answer)
     kind = answers.kind_of(gold, _hitab_number)
 
@@ -383,7 +400,7 @@ def hitab_grader(answer: list):
         return True
 
     def grade(rows) -> bool:
-        return any(matches(reading) for reading in answers.answer_readings(rows, kind, items=len(gold)))
+        return any(matches(reading) for reading in answers.answer_readings(rows, kind, items=len(gold), key=gold))
     return grade
 
 

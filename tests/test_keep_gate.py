@@ -1040,6 +1040,85 @@ def test_a_published_grader_stays_the_measure():
     assert not default_compare("2010-05-01", "2010-12", "category") and default_compare("Yes", "True", "boolean")
 
 
+def test_a_key_its_set_reads_otherwise_than_the_sheet_is_answered_as_it_is_written():
+    """The max review's report of 2026-12-29. WikiTableQuestions' evaluator reads a key by its CoreNLP canonical form:
+    "4th" is the number 4. The one reader (bf5aed31, 2026-12-25) then took the answer from the first column of
+    numbers, and "4th" is text to the sheet, so the answer "4th" was graded wrong for the key "4th" (training nt-1023,
+    "what was the highest that german silva placed in an international race after 1995?"; nt-8628, "2nd"; nt-8720,
+    "4th"; nt-13825, "2 p.m."). The published evaluator takes it, an answer written as the key is being right to it
+    (wtq_evaluator Value.match), and so did the grader until that day, when it read each row's first cell. Of the
+    training split's 14,152 keys, the key's own text was graded wrong for 72 given alone ("3rd", "#10", "29g") and
+    for 332 with a number after it ("74 years" beside a year: the year was read). The mirror: a key the evaluator
+    reads as text and the sheet as a number ("£750", "40(2)": 8 of those keys), where the name after it was read; and
+    HiTab's own number, to which "1.115 (0.521" is text and to the sheet a number. So a key is looked for in the
+    column its set's reading of it names and, where the sheet reads the key's own text as another kind, in that kind's
+    column too, as the result writes it. The published evaluator also drops a citation mark and a closing parenthesis
+    from what it is given, so "129*" answers the key 129 (nt-5538, "how many laps did tony stewart race in 2012?")
+    and "1997 (Jan)" the key 1997 (nt-6217, "what was the last year that ind had a winner?"), each text to the sheet
+    in a result with no column of numbers: WikiTableQuestions' grader hands the evaluator each row's first cell as
+    well, and so takes every answer the evaluator takes alone. And a figure under a note's mark or written as the
+    place it names is a number to the sheet in a column of its like (engine/sheet/values.py marked_number), so where a
+    result holds no column of numbers, its first column of such figures answers a number key too, as the result
+    writes it: nt-510, "what was the ranking in each november game?", key "#2", answered with each game's day and
+    then "#2", was counted wrong. Contrast: no number is cut out of an answer ("4th" does not answer the key 4, alone
+    or after a name), such a figure beside the result's own column of numbers is not read, a key answered by another
+    figure stays wrong, and a date keeps the first column."""
+    from regress import wtq_evaluator
+    from regress.answers import FIRST, NUMBER, TEXT, answer_readings, written_kind
+    from regress.eval_sets import hitab_grader, wtq_grader
+
+    # the reader: the kind of the key's own text to the sheet, where its set's reading names another column
+    assert written_kind(["4th"], NUMBER) == TEXT and written_kind(["£750"], TEXT) == NUMBER and written_kind(["4th", "5"], NUMBER) == FIRST
+    assert written_kind(["4"], NUMBER) is None and written_kind(["Ann"], TEXT) is None and written_kind(["4th"], FIRST) is None
+    assert answer_readings([["4th"]], NUMBER) == [] and answer_readings([["4th"]], NUMBER, key=["4th"]) == [["4th"]]
+    assert answer_readings([["4th", 2008.0]], NUMBER) == [[2008.0]] and answer_readings([["4th", 2008.0]], NUMBER, key=["4th"]) == [[2008.0], ["4th"]]
+    assert answer_readings([["£750", "Widget"]], TEXT, key=["£750"]) == [["Widget"], ["£750"]]
+    # a key both read alike is answered as before, and one reading is never given twice
+    assert answer_readings([["Widget", "£750"]], TEXT, key=["Widget"]) == [["Widget"]] and answer_readings([[4.0]], NUMBER, key=["4"]) == [[4.0]]
+    assert answer_readings([[4.0]], NUMBER, key=["4th"]) == [[4.0]] and answer_readings([[1.0, "4th"]], FIRST, key=["4th"]) == [[1.0]]
+    # a number key's figure under a mark or written as a place: its column, where the result holds no column of numbers
+    assert answer_readings([["Silva", "4th"]], NUMBER) == [] and answer_readings([["Silva", "4th"]], NUMBER, key=["4th"]) == [["Silva"], ["4th"]]
+    assert answer_readings([["Stewart", "129*"]], NUMBER, key=["129"]) == [["129*"]] and answer_readings([["Silva", "4th", 2008.0]], NUMBER, key=["4"]) == [[2008.0]]
+    assert answer_readings([["Stewart", "129*"]], TEXT, key=["Stewart"]) == [["Stewart"]] and answer_readings([["Silva", "Kenya"]], NUMBER, key=["4"]) == []
+
+    def published(cells, key, canon):     # WikiTableQuestions' evaluator alone, on the answer's cells as they are written
+        gold = wtq_evaluator.to_value_list(key.split("|"), canon.split("|"))
+        return wtq_evaluator.check_denotation(gold, wtq_evaluator.to_value_list(cells))
+
+    cases = [("4th", "4.0", [["4th"]], True), ("2nd", "2.0", [["2nd"]], True), ("2 p.m.", "2.0", [["2 p.m."]], True),
+             ("4th", "4.0", [["4th", 2008.0]], True), ("74 years", "74.0", [["74 years", 1998.0]], True),
+             ("4th", "4.0", [[4.0]], True), ("4th", "4.0", [["Silva", 4.0]], True),     # by the number it is, as before
+             ("4th", "4.0", [["5th"]], False), ("4", "4.0", [["4th"]], False),
+             ("£750", "£750", [["£750", "Widget"]], True), ("£750", "£750", [["Widget", "£750"]], True),
+             ("£750", "£750", [["£700", "Widget"]], False), ("£750", "£750", [[750.0]], False),
+             ("September 11, 2005", "2005-09-11", [["2005-09-11"]], True),
+             ("September 11, 2005", "2005-09-11", [[1.0, "2005-09-11", "Indianapolis Colts"]], False),
+             # the evaluator's own reading of what is written: each row's first cell, a note after the figure dropped
+             ("129", "129.0", [["129*"]], True), ("1997", "1997.0", [["1997 (Jan)", "13th"]], True), ("1997", "1997.0", [["1997 (Jan)", 13.0]], True),
+             ("129", "129.0", [["130*"]], False),
+             # a figure under a mark or written as a place after its line's name, in a result with no column of numbers
+             ("4th", "4.0", [["Silva", "4th"]], True), ("129", "129.0", [["Stewart", "129*"]], True),
+             ("#2", "2.0", [["November 6", "#2"], ["November 13", "#2"], ["November 25", "#2"]], True),
+             ("4", "4.0", [["Silva", "4th"]], False), ("4th", "4.0", [["Silva", "5th"]], False), ("129", "129.0", [["Stewart", "130*"]], False),
+             ("4th", "4.0", [["Silva", "4th", 2008.0]], False), ("5", "5.0", [[12.0, "5*"]], False), ("5", "5.0", [[12.0, "5 (tie)"]], False)]
+    for key, canon, rows, right in cases:
+        assert bool(wtq_grader(key, canon)(rows)) == right, (key, rows)
+        cells = [str(int(row[0]) if isinstance(row[0], float) and row[0].is_integer() else row[0]) for row in rows]
+        alone = bool(published(cells, key, canon))     # the published evaluator alone, on each row's first cell
+        assert right or not alone, (key, rows)         # whatever it takes alone, the grader takes
+        if all(len(row) == 1 for row in rows):         # and of one column the two say the same
+            assert alone == right, (key, rows)
+    # a key's own text answers it: alone, before a name, before a number (keys of the training split, each kind)
+    for key, canon in (("3rd", "3.0"), ("#10", "10.0"), ("29g", "29.0"), ("20.44 m", "20.44"), ("1,450 tonnes", "1450.0"), ("2 doz.", "2.0"),
+                       ("£6,000,000", "£6,000,000"), ("40(2)", "40(2)"), ("24,000,000", "24,000,000"), ("Brazil", "Brazil"), ("7", "7.0")):
+        for rows in ([[key]], [[key, "beside"]], [[key, 2008.0]]):
+            assert wtq_grader(key, canon)(rows), (key, rows)
+    # HiTab reads its keys by a number of its own: one that is text to it and a number to the sheet, before a name
+    cut = hitab_grader(["1.115 (0.521"])
+    assert cut([["1.115 (0.521"]]) and cut([["1.115 (0.521", "experienced"]]) and not cut([["1.091 (0.340", "experienced"]])
+    assert hitab_grader([12.3])([["canada", 12.3]]) and not hitab_grader([12.3])([["canada", 12.4]])
+
+
 def test_a_command_a_review_gives_finds_the_repository():
     """A review's README says how to count it again: ``python regress/sets/reviews/<date>/scripts/<name>.py``. Python
     puts the script's folder on the path and not the repository, so a script run that way names the repository's root
@@ -1106,6 +1185,7 @@ TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_two_pro
          test_a_runs_stamp_is_kept_with_its_records, test_one_reader_says_which_cells_of_a_result_are_its_answer,
          test_the_graders_read_the_answer_through_the_one_reader, test_a_number_is_what_the_sheets_reader_reads,
          test_tied_lines_share_a_figure, test_a_published_grader_stays_the_measure,
+         test_a_key_its_set_reads_otherwise_than_the_sheet_is_answered_as_it_is_written,
          test_a_command_a_review_gives_finds_the_repository, test_a_review_script_puts_no_other_checkout_on_its_path]
 
 

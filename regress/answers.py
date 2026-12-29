@@ -39,6 +39,21 @@ were each a listing beside one constant number (every year beside one total), no
 among DataBench's listed answers is counted in spider/results/RESULTS.md. A key of several values is answered by
 every row's answer cell, or, given in one row, by that row's cells of the key's kind.
 
+A key's kind is its set's reading of it; a result's cells are read as the sheet reads them. Where the two read the
+key's own text as different kinds, the cell that writes the key stands in a column of the other kind.
+WikiTableQuestions' evaluator reads a key by its canonical form: "4th" is the number 4 to it and text in its table,
+"£750" text to it and a number in its table; HiTab's own number reads "1.115 (0.521" as text. A grader of such a set
+gives the key's own values (answer_readings' key), and the column of the kind the sheet reads them as answers too, as
+the result writes it: the set's own comparison then takes the key as it is written, or leaves it. A date or a mixed
+key keeps the first column. A number written with a note's mark, or as the place it names ("129*", "#2", "4th":
+engine/sheet/values.py marked_number), is text where it stands alone and a number to the sheet in a column of its
+like. So where a result holds no column of numbers, its first column of such figures answers a number key of such a
+set too, as the result writes it: "4th" after the runner's name, as 4 would be read after it. From 2026-12-25 to
+2026-12-29 a number key was answered from a column of numbers alone, so "4th" was wrong for the key "4th"
+(WikiTableQuestions nt-1023, nt-8628, nt-8720): of the training split's 14,152 keys, the key's own text was wrong for
+72 given alone and for 332 before a number ("74 years" before a year). What the rows cannot tell: such a figure
+beside a column of numbers ("Silva", "4th", 2008), where the column of numbers is read.
+
 Until 2026-12-25 each grader read the answer by a rule of its own (DataBench the first cell, its numbers by every
 digit of the cell; the fresh sets the first cell, or for a number the row's last number; HiTab the first cell; messy the
 one row's last number), so one answer was right on one set and wrong on another, and a grade moved with the grader's
@@ -60,7 +75,7 @@ from pathlib import Path
 
 from engine.sheet.grid import read_cell
 from engine.sheet.names import F_PERCENT, V_NUMBER
-from engine.sheet.values import quantity_of
+from engine.sheet.values import marked_number, quantity_of
 
 NUMBER, TEXT, FIRST = "number", "text", "first"
 _COMMON = Path(__file__).resolve().parent / "sets" / "fresh_dev" / "scripts" / "common.py"
@@ -159,13 +174,18 @@ def _of_one_unit(cells) -> bool:
     return len(units) == 1
 
 
+def _columns(rows: list[list]) -> list[list]:
+    """Each column's filled cells, in the rows' order."""
+    return [[row[at] for row in rows if at < len(row) and not _empty(row[at])] for at in range(max(len(row) for row in rows))]
+
+
 def _column(rows: list[list], kind: str) -> int | None:
     """The answer's column. FIRST: the first one. TEXT: the first whose filled cells are all text, else the first one
     (a key that is text to its set may be written as the sheet writes a number: a score "41(11)"). NUMBER: the first
     whose filled cells are all numbers; where there is none, the first whose cells are figures of one unit; else none."""
     if kind == FIRST:
         return 0
-    columns = [[row[at] for row in rows if at < len(row) and not _empty(row[at])] for at in range(max(len(row) for row in rows))]
+    columns = _columns(rows)
     if kind == TEXT:
         return next((at for at, cells in enumerate(columns) if cells and all(number_of(cell) is None for cell in cells)), 0)
     plain = next((at for at, cells in enumerate(columns) if cells and all(number_of(cell) is not None for cell in cells)), None)
@@ -207,16 +227,62 @@ def _cells(rows, kind: str, items: int | None = None) -> list:
     return [row[at] for row in held if at < len(row) and not _empty(row[at])]
 
 
-def answer_readings(rows, kind: str, items: int | None = None) -> list[list]:
+def _marked(cell) -> bool:
+    """Whether a cell is a figure under a note's mark or written as the place it names ("129*", "#2", "2008†", "4th":
+    engine/sheet/values.py marked_number): text where it stands alone, a number to the sheet in a column of its like."""
+    return isinstance(cell, str) and number_of(cell) is None and marked_number(cell) is not None
+
+
+def _marked_cells(rows, items: int | None = None) -> list:
+    """Where a result holds no column of numbers, the cells of its first column of such figures, as the result writes
+    them; of one row where the key holds several values, that row's such cells, as many as the key holds. None where
+    the result holds a column of numbers, which is its figure, or no such column."""
+    held = _held(rows)
+    if not held:
+        return []
+    if items is not None and items > 1 and len(held) == 1:
+        filled = [cell for cell in held[0] if not _empty(cell)]
+        return [] if any(number_of(cell) is not None for cell in filled) else [cell for cell in filled if _marked(cell)][:items]
+    columns = _columns(held)
+    if any(cells and all(number_of(cell) is not None for cell in cells) for cells in columns):
+        return []
+    return next((cells for cells in columns if cells and all(_marked(cell) for cell in cells)), [])
+
+
+def written_kind(key, kind: str) -> str | None:
+    """The kind of a key's own text to the sheet, where that is another than its set reads it as (kind) and its set's
+    reading names a column: "4th" is the number 4 to WikiTableQuestions' evaluator and text in its table, "£750" text
+    to that evaluator and a number in its table. None where the two readings agree, and for a key whose set's reading
+    names no column (FIRST: a date, a mixed list), which the first column answers."""
+    if kind == FIRST:
+        return None
+    written = kind_of(key)
+    return None if written == kind else written
+
+
+def answer_readings(rows, kind: str, items: int | None = None, key=None) -> list[list]:
     """Every way a result answers a key of several values (items: how many it holds): its answer cells in the rows'
     order, for a number key as the numbers they are. One reading, or none where the result holds no answer; two where
-    a number key's cells hold a percent: the fractions the sheet holds, then the figures it writes."""
+    a number key's cells hold a percent: the fractions the sheet holds, then the figures it writes. key: the key's own
+    values, given by a grader whose set reads a key and compares a written answer by rules of its own. Then two
+    readings more, each as the result writes it, for that comparison to take or leave: where the sheet reads the
+    key's values as another kind (written_kind), the cells of that kind's column; and for a number key, where the
+    result holds no column of numbers, the cells of its first column of figures under a mark or written as a place
+    (_marked_cells: "129*" for the key 129 and "4th" for the key "4th", each after its line's name)."""
     stated = [_stated(cell, kind) for cell in _cells(rows, kind, items)]
-    if not stated:
-        return []
-    readings = [[forms[0] for forms in stated]]
-    if any(len(forms) > 1 for forms in stated):
-        readings.append([forms[-1] for forms in stated])
+    readings = []
+    if stated:
+        readings.append([forms[0] for forms in stated])
+        if any(len(forms) > 1 for forms in stated):
+            readings.append([forms[-1] for forms in stated])
+    if key is not None:
+        written = written_kind(key, kind)
+        as_written = [_cells(rows, written, items)] if written is not None else []
+        if kind == NUMBER:
+            as_written.append(_marked_cells(rows, items))
+        for cells in as_written:
+            if cells and cells not in readings:
+                readings.append(cells)
     return readings
 
 
@@ -244,4 +310,4 @@ def answer_choices(rows, kind: str, tied: bool = False) -> list:
     return [value for cell in cells for value in _stated(cell, kind)]
 
 
-__all__ = ["FIRST", "NUMBER", "TEXT", "answer_choices", "answer_readings", "common", "kind_of", "number_of", "numbers_of", "row_numbers"]
+__all__ = ["FIRST", "NUMBER", "TEXT", "answer_choices", "answer_readings", "common", "kind_of", "number_of", "numbers_of", "row_numbers", "written_kind"]

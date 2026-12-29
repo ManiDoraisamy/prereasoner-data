@@ -1237,7 +1237,16 @@ sends its tables whole.
   writes; a figure with its unit after it ("5 acts") is a number to a number key where the result holds no column of
   numbers. A key is read by its own set's rule. A key of one value is answered by one value; by the tied lines of a
   rank only on a set whose keys name one of a tie's lines (DataBench; a fresh set's question has one right answer by
-  the set's own rule, a messy key holds every label it accepts), and only where the lines share a number.
+  the set's own rule, a messy key holds every label it accepts), and only where the lines share a number. Where a
+  set's rule and the sheet read a key's own text as different kinds ("4th" is the number 4 to WikiTableQuestions'
+  evaluator and text in its table; "£750" text to it and a number in its table; HiTab's number reads "1.115 (0.521"
+  as text), the column of the kind the sheet reads the key as answers too, as the result writes it. A number key of
+  such a set is also looked for, where the result holds no column of numbers, in its first column of figures under a
+  note's mark or written as a place ("129*", "#2", "4th": the sheet reads a column of them as numbers,
+  `engine/sheet/values.py` `marked_number`), as the result writes them. And WikiTableQuestions' grader hands its
+  evaluator each row's first cell as written, so it takes every answer the published evaluator takes alone. The set's
+  own comparison decides each: "4th" does not answer the key 4 (2026-12-29; from 2026-12-25 until then "4th" was
+  wrong for the key "4th", and "129*" for the key 129).
 - **The graders' reading of a number is the engine's, and a gate says whether its two sides share it.** A stamp names
   the reader's files by their hash (`run_public.py` `NUMBER_READING`, `numbers read`), and a gate's record says
   whether the base and the candidate read numbers alike. It is a statement and not a refusal: the files are the

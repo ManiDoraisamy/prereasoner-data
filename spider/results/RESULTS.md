@@ -9,6 +9,133 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## WikiTableQuestions' grader takes an answer written as its key is: "4th" for the key "4th" was counted wrong from 2026-12-25; seventeen training questions move, all from wrong to right; the find sample 533 -> 537 of 600, its wrong with no warning 38 -> 34; no served answer changes (2026-12-29)
+
+The max review reported it on 2026-12-29 (training nt-1023, nt-8628, nt-8720). It is the measurement and not the engine:
+no engine file changes, and no answer, pick or mark moves.
+
+**What was wrong.** Since the graders took one answer reader (bf5aed31, 2026-12-25), a number key's answer was read from the
+result's first column of numbers and nowhere else. WikiTableQuestions' evaluator reads a key by its CoreNLP canonical form,
+so the key "4th" is the number 4 to it, and "4th" is text to the sheet. For "what was the highest that german silva placed
+in an international race after 1995?" (nt-1023, key "4th") the answer `4th` never reached the evaluator and was counted
+wrong. The published evaluator takes it: an answer written as its key is, is right (`regress/wtq_evaluator.py`
+`Value.match`). Until 2026-12-25 the grader handed the evaluator each row's first cell as written; the reader's tests gave
+their keys without canonical forms and did not see the loss.
+
+**The class**: a key whose own text is of another kind to the sheet than to its set's reading of it. On the training
+split's 14,152 keys (the test split was not opened):
+
+| The key to the evaluator / as its table writes it | Keys | |
+|---|---:|---|
+| text / text | 6,955 | |
+| number / number | 6,539 | |
+| number / text | 332 | "4th", "3rd", "#10", "29g", "2 p.m.", "74 years", "20.44 m", "1,450 tonnes" |
+| date or mixed / text | 313 | "September 11, 2005", "April" |
+| text / number | 8 | "£6,000,000", "£750", "40(2)", "24,000,000" |
+| date or mixed / date or mixed | 5 | |
+
+HiTab's own number reads two of its dev sample's 300 keys as text that the sheet reads as numbers ("1.115 (0.521"). The fresh
+sets' keys and DataBench's are read alike both ways (fresh dev's 654 keys and DataBench dev's 320, each given as its own
+answer: none is counted wrong but `db/057_Spain/12`, a list holding the item "[]", which fails in every shape and under the
+published comparison too), and their graders are not changed.
+
+**What changed** (`regress/answers.py` `answer_readings`' `key`, `written_kind`, `_marked_cells`; `regress/eval_sets.py`
+`wtq_grader`, `hitab_grader`). A grader whose set reads keys and compares written answers by rules of its own gives the
+reader its key, and is handed the result's cells as the result writes them as well, for its own comparison to take or leave:
+
+1. the column of the kind the sheet reads the key's own text as: "4th" before the year it was placed in, "£750" after the
+   item's name;
+2. for a number key, where the result holds no column of numbers, its first column of figures under a note's mark or
+   written as a place ("129*", "#2", "4th": `engine/sheet/values.py` `marked_number`, by which the sheet reads a column of
+   them as numbers): "4th" after the runner's name, as 4 is read after it;
+3. WikiTableQuestions alone: each row's first cell, which is what the published evaluator is itself given and what the grader
+   read until 2026-12-25. The evaluator drops a citation mark and a closing parenthesis, so "129*" answers the key 129 and
+   "1997 (Jan)" the key 1997.
+
+Every reading the graders had is kept, so a grade can move only from wrong to right. The evaluator still decides: "4th"
+does not answer the key 4, and "Yes" does not answer the key "true" (nt-1512, as the published evaluator alone says).
+
+**Measured**, on sets that may be read, by grading kept answers again; nothing was asked again and nothing spent.
+
+| | Before | After |
+|---|---:|---:|
+| A training key's own text counted wrong, given alone (of 14,152 keys) | 72 | 0 |
+| ... given before a text cell | 80 | 0 |
+| ... given before a number ("74 years", then a year: the year was read) | 332 | 0 |
+| ... a number key that is text as written, given after a text cell (61 are figures under a mark or written as a place) | 72 | 11 |
+| Recorded answers of the 66 kept training runs (22,297) that the published evaluator alone takes, given each row's first cell, and the grader does not | 55 | 0 |
+| ... that the grader takes and the published evaluator alone does not (a label, then its figure) | 44 | 50 |
+| The find sample on the engine of 2026-12-28 (`x40mfind`), first answers right of 600 | 533 | 537 |
+| ... wrong with no warning, of its 531 answers given with none | 38 | 34 |
+| HiTab dev sample, the seven kept runs' answers (`x40mfind`: right of 300) | 248 | 248 |
+
+The find sample's four are nt-1023, nt-8628, nt-8720 and nt-6217: each was served as "likely correct", recorded wrong, and
+its kept answer is the whole answer. The mark formula in place was fitted beside the find run `x39find`, which holds the same
+four as wrong answers of that level (4 of the 2,582 answers it was fitted on); a fit reads a find run's recorded grades, so
+the next one needs its find run graded with this grader.
+
+Seventeen questions hold a recorded answer whose grade moves, each wrong before and right now, none the other way (a
+record keeps three rows of an answer; sixteen of the seventeen hold a moved answer under that, which is the whole answer):
+
+| Question | Key | The answer that was counted wrong |
+|---|---|---|
+| nt-1023, "what was the highest that german silva placed in an international race after 1995?" | 4th | `4th` |
+| nt-8628, "before 2010 what was their best position?" | 2nd | `2nd` |
+| nt-8720, "what was the world rank of paris?" | 4th | `4th` |
+| nt-12953, "what was the finishing place after the 2002-2003 season?" | 11th | `11th` |
+| nt-218, "the team placed 1st in 1992/93. how did they place the previous year?" | 18th | `18th` |
+| nt-3407, "what position did this racer finish at his only world race walking cup competition?" | 12th | `12th` |
+| nt-8610, "where did they place the last season?" | 2nd | `2nd` |
+| nt-1785, "in the 2009 asian championships, china took 3rd. what place did china take in the previous asian championships?" | 1st | `1st` |
+| nt-7208, "which awards ceremony had the same number of viewers as the 18th?" | 21st | `21st` |
+| nt-10534, "what is the number of the rank of the team on october 7?" | #10 | `#10` |
+| nt-12508, "which position is listed the most on this chart?" | 1st | `1st`, then its count 9 (the count was read) |
+| nt-8418, "which position was held the most number of times?" | 4th | `4th`, then its count 3 |
+| nt-13825, "what was the earliest time this game played during the season?" | 2 p.m. | `2 p.m.` |
+| nt-6217, "what was the last year that ind had a winner?" | 1997 | `1997 (Jan)`, alone or before its place |
+| nt-8646, "which year was the first site on this list, completed?" | 1920 | `1920 (completed)` |
+| nt-5538, "how many laps did tony stewart race in 2012?" | 129 | `129*` |
+| nt-510, "what was the ranking in each november game?" | #2 | each game's day or opponent, then `#2` (the three rows a record keeps) |
+
+**What is left**, which the rows cannot tell: 25 of the 22,297 recorded answers hold their key, as written, in a later column
+and are counted wrong. Sixteen are a text key after another text cell and five a date key after another cell (the first
+column is the answer: `Line 1`, then `Higashiyama Line`); four are a figure after a label that is itself a number (`2002`,
+then `3`, for "the most marathons that pavel loskutov ran in any year": the year is read, by the published evaluator alone
+too). None is of this class.
+
+**Dev**, replayed from recorded calls with no key in the environment, on the tree as committed: WikiTableQuestions' 300 dev
+questions, messy's 120, fresh dev's 622, DataBench dev's 300, the tabs set's 134 and the dated set's 343, no miss. Every
+answer, pick, mark and served grade is the kept reference's (first answers right 258 of 300, 113 of 120, 605 of 622, 279
+of 300, 133 of 134 and 339 of 343). One record differs: nt-8837, "how many credits do you have to spend to get at least
+2000 in payout if you had four aces?", key "5 credits", the number 5 to the evaluator. Its served answer was right and
+is. Six of its 49 listed answers, which no one is shown, move from wrong to right: `5 credits` before 2000, 1 before
+`5 credits`, and `5 credits` before 1. No decision the mark is fitted on changes: its `decided` rows are the reference's.
+
+**The comparison's WikiTableQuestions row**, counted by a program that prints totals and nothing of a question (the test
+questions and their records were not opened). From each record's kept answer, which holds three rows at the most, so each
+figure is a floor: a right stays right, and a wrong whose kept answer the grader now takes is counted right.
+
+| WikiTableQuestions test sample, its first 489 | Engine alone | Very likely wrong retried (production) | Likely wrong retried too | Gemini 4 Neon | Claude Opus 5.5 |
+|---|---:|---:|---:|---:|---:|
+| As the current results count it | 390 | 397 | 407 | 414 | 414 |
+| With this grader, at least | 393 | 400 | 410 | 418 | 417 |
+
+The engine's columns are `fix-d081964f`'s records; Neon's and Opus's answers are `2026-11-22-benchmark`'s, their grades by
+main's grader `launch-12367052`'s `*-regraded`. On HiTab's test sample the engine's three columns do not move (426, 421, 396);
+Neon's and Opus's HiTab answers were not graded again. These are not the current results' figures: a record keeps the grade
+it was given, and `--summary` counts those. They move when the runs are graded again.
+
+**Kept references and the gate.** The graders' files are in a run's stamp (`regress/run_public.py` `MEASURED`), so the dev
+references and every gate base on main were read with the grader before this one. A reference is kept again only with a
+gate record whose two sides were both read with these files; none was read here, and no never-read set was run. The
+never-read WikiTableQuestions set is a sample of the same test split, so its counts are expected to rise for a base and
+its candidate alike.
+
+Counted by `python regress/sets/reviews/2026-12-29/scripts/wtq_key_as_written.py` (the training split alone) and the same
+with `--test` (totals alone); its README says what each prints. Tests: `tests/test_keep_gate.py`
+`test_a_key_its_set_reads_otherwise_than_the_sheet_is_answered_as_it_is_written`, which failed first on the key "4th"
+answered `4th`.
+
 ## The live engine (v0.4.1) on the public tests, counted from the launch run's paid answers: as served 1,205 -> 1,216 of 1,439, HiTab 410 -> 421; Neon 1,189, Opus 1,210 (2026-12-29)
 
 The engine live since 2026-12-29 07:44 UTC (engine code d081964f, engine hash 53907e5c, `prereasoner-api-00655-pol`; on main as
