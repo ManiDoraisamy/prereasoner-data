@@ -64,6 +64,21 @@ assert.match(shown, /SELECT SUM\(&quot;Amount&quot;\) FROM &quot;orders&quot;/);
 assert.match(shown, /checkretry/, 'a retried answer can be retried again');
 assert.ok(!R.owesRetry(revised.check));
 
+// A first answer of several rows is kept with all of them and drawn as the thread draws it: cut to its first line, the
+// two best products read "First answer: - Product: Lamp; total Revenue: 700" (the check inside Google Sheets,
+// 2026-12-29). The notes under an answer stay out of it, and one long line is cut as before.
+const rows = '- Product: Lamp; total Revenue: 700\n- Product: Coat; total Revenue: 510';
+const listed = R.revisedTurn({reply: rows + '\n\nThe first 2 of 5 rows.', check: erred}, {reply: '68.95', check: retriedCheck});
+assert.strictEqual(listed.check.first.reply, rows);
+const listedHtml = R.renderCheck(listed.check, 'data-retry="0"');
+assert.match(listedHtml, /<p>First answer: <\/p><div class="answer-table"><table>.*Lamp.*700.*Coat.*510.*<\/table><\/div><p>This answer is/);
+assert.ok(!listedHtml.includes('- Product'), 'no raw list line is drawn');
+const names = R.revisedTurn({reply: '- Coat\n- Lamp', check: erred}, {reply: 'Lamp', check: retriedCheck});
+assert.match(R.renderCheck(names.check, null), /<p>First answer: <\/p><ul class="answer-list"><li>Coat<\/li><li>Lamp<\/li><\/ul>/);
+assert.strictEqual(R.revisedTurn({reply: '- 5', check: erred}, {reply: '4', check: retriedCheck}).check.first.reply, '- 5');
+assert.strictEqual(R.revisedTurn({reply: 'a'.repeat(200), check: erred}, {reply: '4', check: retriedCheck}).check.first.reply,
+  'a'.repeat(157) + '...');
+
 // The retry's word that the sheet cannot answer the question takes the turn's place, with no mark: its check says the
 // retry ran and found the question unanswerable.
 const cannot = {state: 'retried', level: null, answerable: false, reason: 'The sheet has no column of costs.'};

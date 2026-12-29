@@ -535,8 +535,13 @@
     return list;
   }
 
-  function firstLine(text) {
-    var line = String(text || '').split('\n').filter(function (part) { return part.trim(); })[0] || '';
+  // An answer without the notes under it (engine/answer_presentation.py terminal_reply): a value or a row, one line cut
+  // where it runs long, or a list, whole (it holds ten lines at most). Cut to its first line, the two best products
+  // read "- Product: Lamp; total Revenue: 700" (2026-12-29).
+  function answerAlone(text) {
+    var answer = String(text || '').trim().split(/\n\s*\n/)[0];
+    if (/^- .+\n- /.test(answer)) return answer;
+    var line = answer.split('\n')[0];
     return line.length > 160 ? line.slice(0, 157) + '...' : line;
   }
 
@@ -585,7 +590,7 @@
   // A turn after its retry came back. ``turn``: {reply, check, analysis} as shown (``analysis``: the workbook its answer
   // opened, where it opened one). ``retried``: the chat's answer to the same question asked with retry:true ({reply,
   // check}), or null when it did not come back. Only a reply whose check says the retry ran (state retried) takes the
-  // turn's place: its answer, keeping what the engine's first answer was (``check.first``: its first line, its reason,
+  // turn's place: its answer, keeping what the engine's first answer was (``check.first``: the answer alone, its reason,
   // and the original workbook revision), or a reply that the sheet cannot answer the question (``answerable`` false), with no mark:
   // that reply withdraws the first reading (``withdrawn``), whose steps and result are then no answer's, and a client
   // that shows a workbook takes them out of it (a filter step that kept one row and a result of 1 stood beside
@@ -597,7 +602,7 @@
     var was = (turn && turn.check) || {}, now = retried && retried.check;
     if (retried && retried.reply && now && now.state === 'retried') {
       if (now.answerable === false) return {replaced: true, withdrawn: true, reply: retried.reply, check: null};
-      var first = was.first || {reply: firstLine(turn.reply), reason: String(was.reason || '')};
+      var first = was.first || {reply: answerAlone(turn.reply), reason: String(was.reason || '')};
       if (!was.first && turn.analysis) first.analysis = turn.analysis;
       return {replaced: true, reply: retried.reply, check: Object.assign({}, now, {first: first})};
     }
