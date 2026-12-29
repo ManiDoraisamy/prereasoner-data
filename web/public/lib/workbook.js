@@ -573,7 +573,7 @@ function failureAction(){
 }
 function askAgain(){
   if(!(FAILMSG||SLOW)||!question)return;
-  const key=TURN_KEY; resetRun(); TURN_KEY=key; paint(); toEnd(); startRun();
+  const key=TURN_KEY; resetRun(); TURN_KEY=key; AGAIN=true; paint(); toEnd(); startRun();
 }
 // Why a turn's workbook did not open, where its name was pressed: it stood under the last answer, out of sight.
 function unopenedNote(key){ return ANALYSIS_ERROR&&ANALYSIS_ERROR.key===key?'<div class=turn-note role=alert>'+esc(ANALYSIS_ERROR.words)+'</div>':''; }
@@ -1521,7 +1521,9 @@ function heard(){ HEARD=Date.now(); if(SLOW){ SLOW=false; renderRail(); } }
 // its request is no longer open, the turns the server keeps are read every LOOK_MS, for an end the trace never showed. The
 // page stopped listening after three minutes, and spun without end once anything at all had arrived (2026-12-24).
 // A page with no live trace (lib/embedded.js) reads them every few seconds: the kept turn is all it learns the end from.
+// So is its failure, unless the turn kept is the one asked again under its key.
 const followsTrace=()=>!!(window.__uid&&window.subscribeTurn);
+let AGAIN=false;
 const QUIET_MS=180000, LOOK_MS=60000, LONGEST_MS=3600000, WATCH_MS=5000;
 function watchTurn(run){
   const began=Date.now(), every=followsTrace()?LOOK_MS:WATCH_MS; let looked=began; HEARD=began; SLOW=false;
@@ -1529,7 +1531,8 @@ function watchTurn(run){
     const now=Date.now(), quiet=now-HEARD;
     if(now-began>=LONGEST_MS){ fail('the assistant is taking too long — please try again in a moment'); return; }
     if(quiet>=QUIET_MS&&!SLOW){ SLOW=true; renderRail(); }
-    if(!(ATTEMPT&&ATTEMPT.pending)&&quiet>=every&&now-looked>=every){ looked=now; takeKept(run); }
+    if(!(ATTEMPT&&ATTEMPT.pending)&&quiet>=every&&now-looked>=every){ looked=now; takeKept(run).then(kept=>{
+      if(!followsTrace()&&!AGAIN&&RUN===run&&!SETTLED&&!FAILMSG&&kept&&kept.status==='failed'&&kept.reply) fail(kept.reply); }); }
     setTimeout(look,WATCH_MS); };
   setTimeout(look,WATCH_MS);
 }
@@ -1666,7 +1669,8 @@ async function startTurn(){
   const unanswered=error=>{ const a=ATTEMPT;
     if(error) fail(error);
     else if(a&&a.done) endFromServer(myRun);
-    else if(!streaming){ if(!(a&&a.cut)) fail(NO_RESPONSE); }   // watchTurn takes the answer the server keeps
+    else if(!streaming){                                      // watchTurn takes the answer the server keeps
+      if(!(a&&a.cut)) setTimeout(()=>{ if(live()&&!FAILMSG) fail(NO_RESPONSE); },1000); }   // a page being left cuts its request, and is gone by then
     else if(!(a&&a.began)) setTimeout(()=>{ if(live()&&!FAILMSG&&!(ATTEMPT&&ATTEMPT.began)) fail(NO_RESPONSE); }, shared.TRACE_START_MS); };
   // The request's own body ({reply, traces, history}): the authoritative history, and the end of a turn with no trace.
   asked().catch(()=>null).then(j=>{ if(RUN!==myRun||REVISED||j===ENDED)return;   // a body later than the retry's answer has nothing to add
@@ -1958,7 +1962,7 @@ function resetRun(){
   CALLS=[]; SEEN_CALL=new Set(); REPLY=null; HTTPHIST=false; CHECK=null;  // orchestrated turn state (HISTORY persists across turns)
   RETRYING=false; REVISED=false; OWED=false; TURN_KEY=newTurnKey();   // a new live turn: a retry still out belongs to the archived one
   TURN_ANALYSIS=null; ANALYSIS_ERROR=null; SHEETS_NOTE=null; FAILWAY=''; STEPS_OPEN=null;
-  SLOW=false; OPENING=''; UNSAVED='';
+  SLOW=false; OPENING=''; UNSAVED=''; AGAIN=false;
   callSubs.forEach(u=>{try{u();}catch(_){}}); callSubs=[];
   SEEN=new Set(); SEEN_R=new Set(); AUTO=true;
   STATUS='Understanding your question…'; if(!BOOK.some(s=>s.id===ACTIVE)) ACTIVE=BOOK.length?BOOK[0].id:null;

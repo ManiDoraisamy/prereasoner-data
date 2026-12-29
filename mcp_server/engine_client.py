@@ -200,6 +200,10 @@ def _headers(token: str | None, request_id: str | None,
     tok = token if token is not None else _bearer_token()
     if tok:
         headers["Authorization"] = f"Bearer {tok}"
+        from engine import page_token
+        word = page_token.service_word(tok) if page_token.is_page_token(tok) and tok.isascii() else None
+        if word:
+            headers[page_token.HEADER] = word      # an embedded page asks the engine through this service alone
     if request_id:
         headers["X-Request-Id"] = request_id       # correlate this call with the chat turn that issued it
     if dataset_attestation:

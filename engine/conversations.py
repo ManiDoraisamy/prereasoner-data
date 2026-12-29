@@ -491,7 +491,8 @@ def _renamed_analysis(cur, conversation_id, analysis_id, stored, requested):
 def _retired_analysis(cur, conversation_id) -> bool:
     """Delete the analysis asked longest ago of an API key's chat that holds the most it may, and say whether one went:
     not one still being answered. The chat is one session for as long as its caller keeps it (a form's, everyone's who
-    asks of it), it cannot be begun again, and no client of a key opens an earlier analysis (2026-12-26)."""
+    asks of it) and it cannot be begun again (2026-12-26). A page of it (engine/page_token.py) opens the analyses it
+    holds, and shows an earlier answer without steps to open (_without_retired)."""
     cur.execute('DELETE FROM "chat"."analysis" WHERE analysis_id = ('
                 'SELECT ar.analysis_id FROM "chat"."analysis_revision" ar '
                 'JOIN "chat"."analysis" a ON a.analysis_id = ar.analysis_id WHERE a.conversation_id = %s '
@@ -1131,6 +1132,16 @@ def _turn_rows(cur, conversation_id) -> list[dict]:
             for row in reversed(cur.fetchall())]
 
 
+def _without_retired(cur, conversation_id, turns) -> None:
+    """Take the analyses an API key's chat no longer holds (_retired_analysis) from its kept ``turns``: the answer stands,
+    and named steps that would not open."""
+    cur.execute('SELECT analysis_id FROM "chat"."analysis" WHERE conversation_id = %s', (conversation_id,))
+    held = {row[0] for row in cur.fetchall()}
+    for part in (part for turn in turns for part in (turn, turn["retry"]) if part and part.get("analysis")):
+        if part["analysis"].get("analysis_id") not in held:
+            part["analysis"] = None
+
+
 _RETRIED = "retried"     # a kept retry's check state when it answered (engine/tables.py retried_check)
 
 
@@ -1483,6 +1494,8 @@ class TurnStore:
             if cur.fetchone() is None:
                 raise NotOwned("conversation not found")
             turns = _turn_rows(cur, conversation_id)
+            if is_api_principal(user_id):
+                _without_retired(cur, conversation_id, turns)
             cur.execute('SELECT c.source_hash, c.dataset_version FROM "chat"."conversation" c '
                         'WHERE c.conversation_id = %s', (conversation_id,))
             source = cur.fetchone()

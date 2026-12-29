@@ -26,18 +26,22 @@ function openEmbedded(){
 }
 // A person types while the page still opens: what they typed is kept over the reload that opens the sheets, and a
 // question sent by then is asked once they are there. It stays in the box until it is.
-const EARLY='pr_early';
+const EARLY='pr_early';                                       // {cid, text, send}: this chat's alone, in a tab that opens several
 let early=null;                                               // {send}, until the page has opened
 function holdEarly(){
   const box=$('chatq'); early={send:/\S\n$/.test(box.value)}; box.value=box.value.trimEnd();   // Enter, before this could hear it
   try{ const was=JSON.parse(sessionStorage.getItem(EARLY)||'null'); sessionStorage.removeItem(EARLY);
-    if(was){ box.value=was.text; early.send=was.send; } }catch(_){}
+    if(was&&was.cid===urlConvId()){ box.value=was.text; early.send=was.send; } }catch(_){}
+  box.addEventListener('input',()=>{ if(early) early.send=false; });         // words changed since are not what was sent
   box.addEventListener('keydown',e=>{ if(!early||canFollowUp()||!shared.sendsQuestion(e))return;
     e.preventDefault(); e.stopImmediatePropagation(); early.send=!!box.value.trim(); });
   window.addEventListener('pagehide',()=>{ if(!early||!box.value.trim())return;
-    try{ sessionStorage.setItem(EARLY,JSON.stringify({text:box.value,send:early.send})); }catch(_){} });
+    try{ sessionStorage.setItem(EARLY,JSON.stringify({cid:urlConvId(),text:box.value,send:early.send})); }catch(_){} });
 }
-function askEarly(){ if(!SETTLED||FAILMSG)return; const send=early&&early.send; early=null; if(send)sendChat(); }
+function askEarly(){
+  if(FAILMSG||(!SETTLED&&!RUN))return;                        // not open: what was typed waits for the page that is
+  const send=early.send; early=null; if(send)sendChat();      // sendChat leaves it in the box while an earlier question runs
+}
 // The site sends its sheets as they change, and gives the frame a new address when it has: the page shows them.
 // A question being asked is asked over the store's (startTurn), and the page is left as it is until its answer.
 let LATER=0;

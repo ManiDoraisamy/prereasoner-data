@@ -315,7 +315,7 @@ class H(BaseHTTPRequestHandler):
             try:
                 self._send(200, json_dumps(res))
             finally:                                         # answered and kept, whether or not the gateway still waited
-                if page and not retry:
+                if page and not (retry and (kept or {}).get("outcome") in (engine_client.TURN_KEPT, engine_client.TURN_CONFLICT)):
                     _count_page_question(res, token, uid, page)
         except RequestValidationError as exc:
             # The turn names an analysis its conversation does not hold: nothing was asked, and nothing is kept.
@@ -628,7 +628,8 @@ def _person(uid, page):
 
 def _count_page_question(res, token, uid, page) -> None:
     """Count an embedded page's question for its API key, as _api_turn counts one: once, when the question's own turn is
-    answered (its retry is the same question's). The reply has gone by then: nothing here fails it."""
+    answered. Its retry is the same question's, and a retry of a turn the chat does not keep is a question of its own. The
+    reply has gone by then: nothing here fails it."""
     try:
         asyncio.run_coroutine_threadsafe(_count_question(openai_api.terminal_result(res), token, uid, page), _LOOP).result(
             timeout=2 * engine_client.QUESTION_COUNT_TIMEOUT)

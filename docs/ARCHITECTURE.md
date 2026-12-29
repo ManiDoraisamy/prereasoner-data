@@ -101,8 +101,9 @@ and the chat, not a copy of them drawn from replies. Its server asks for the lin
 `/embed/<conversation id>#<page token>` on the web app's address, the one page of the app any site may frame
 (`web/firebase.json`). The token (`engine/page_token.py`) is signed by the engine under the secret both services share,
 names the key's principal, that one conversation and the second it ends (12 hours), and verifies only on a request that
-names the same conversation: a handler takes a page by passing the conversation to `engine/auth.py`, and every other
-route refuses it. The page (`web/public/lib/embedded.js`) loads no sign-in, shows the sheets read-only, since the site
+names the same conversation while the key that asked for it stands: a handler takes a page by passing the conversation to
+`engine/auth.py`, and every other route refuses it. A page reads its chat from the engine and asks through the chat
+service alone, whose word the engine wants beside the token (`X-Prereasoner-Page`), so every question is counted. The page (`web/public/lib/embedded.js`) loads no sign-in, shows the sheets read-only, since the site
 sends them, and starts at three questions to ask. A new address with a new token renews it in place, and the page then
 shows the sheets sent since. It has no live trace, so an answer that outlasts its request is read from the turns the
 server keeps. Each question answered on it counts once for the key.

@@ -8,8 +8,12 @@ the key.
 A token names the key's principal, ONE conversation and the second it ends, signed under the secret the engine and the
 chat service share (DATASET_ATTESTATION_KEY, a key of its own derived from it). It opens nothing by itself: a handler
 that serves a page says which conversation its request names (engine/auth.py ``verified_identity``), and a token of
-another conversation, an expired one, one whose API key the deployment has dropped, or one brought to any other route
-verifies as nobody.
+another conversation, an expired one, one whose API key the deployment has dropped or replaced, or one brought to any
+other route verifies as nobody.
+
+A page reads its chat from the engine itself, and asks through the chat service alone, which counts what it answers for
+the key (engine/api_usage.py): the engine takes a page's question, its kept turn and its count only with the chat
+service's word beside the token (``HEADER``), which no browser is given.
 """
 from __future__ import annotations
 
@@ -24,27 +28,51 @@ from engine import config, dataset_attestation
 
 PREFIX = "pg_"                  # beside an API key's "pr_"; a Firebase ID token is a JWT and starts with neither
 SECONDS = 12 * 3600             # a working day; the page's host asks for another when its person comes back to it
+HEADER = "X-Prereasoner-Page"
 
 
 def is_page_token(token) -> bool:
     return isinstance(token, str) and token.startswith(PREFIX)
 
 
-def _signature(payload: str) -> str | None:
+def _signed(purpose: bytes, words: str) -> str | None:
     secret = dataset_attestation.shared_key()
     if secret is None:
         return None
-    own = hmac.new(secret, b"prereasoner page token", hashlib.sha256).digest()
-    return hmac.new(own, payload.encode("ascii"), hashlib.sha256).hexdigest()
+    return hmac.new(hmac.new(secret, purpose, hashlib.sha256).digest(), words.encode("ascii"), hashlib.sha256).hexdigest()
 
 
-def mint(principal: str, conversation_id: str, *, now: float | None = None) -> tuple[str, int] | None:
-    """(the token that opens ``conversation_id`` as ``principal``, the second it ends), or None where this runtime holds
-    no secret to sign with. The caller has checked that the conversation is the principal's."""
+def _signature(payload: str, key_hash: str) -> str | None:
+    """Over the hash of the API key that asked for the page too: a key replaced under its name ends the pages of the old
+    one."""
+    return _signed(b"prereasoner page token", f"{payload}.{key_hash}")
+
+
+def service_word(token: str) -> str | None:
+    """The chat service's word that it asks for the page of ``token`` (``HEADER``)."""
+    return _signed(b"prereasoner page asked", token)
+
+
+def asked_by_service(token, word) -> bool:
+    """Whether a request the engine answers a page only through the chat service came from it; true of any other token."""
+    if not is_page_token(token):
+        return True
+    expected = service_word(token) if token.isascii() else None
+    return bool(expected and isinstance(word, str) and word.isascii() and hmac.compare_digest(expected, word))
+
+
+def mint(key: str, conversation_id: str, *, now: float | None = None) -> tuple[str, int] | None:
+    """(the token that opens ``conversation_id`` as the principal of the API ``key``, the second it ends), or None where
+    this runtime holds no secret to sign with or does not accept the key. The caller has checked that the conversation is
+    the principal's."""
+    from engine.auth import api_key_principal
+    principal = api_key_principal(key)
+    if principal is None:
+        return None
     expires = int(now if now is not None else time.time()) + SECONDS
     claims = json.dumps([principal, conversation_id, expires], ensure_ascii=True, separators=(",", ":"))
     payload = base64.urlsafe_b64encode(claims.encode("ascii")).decode("ascii").rstrip("=")
-    signature = _signature(payload)
+    signature = _signature(payload, hashlib.sha256(key.encode("utf-8")).hexdigest())
     return (f"{PREFIX}{payload}.{signature}", expires) if signature else None
 
 
@@ -55,8 +83,13 @@ def _claims(token, now: float | None = None) -> tuple[str, str] | None:
     payload, _, signature = token[len(PREFIX):].partition(".")
     if not payload.isascii() or not signature.isascii():
         return None
-    expected = _signature(payload)
-    if not expected or not hmac.compare_digest(expected, signature):
+    from engine.auth import API_PRINCIPAL_PREFIX
+    signed = set()
+    for key_hash, name in config.api_key_hashes().items():
+        expected = _signature(payload, key_hash)
+        if expected and hmac.compare_digest(expected, signature):
+            signed.add(API_PRINCIPAL_PREFIX + name)
+    if not signed:
         return None
     try:
         principal, conversation_id, expires = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
@@ -64,10 +97,7 @@ def _claims(token, now: float | None = None) -> tuple[str, str] | None:
         return None
     if (now if now is not None else time.time()) >= expires:
         return None
-    from engine.auth import API_PRINCIPAL_PREFIX
-    if principal not in {API_PRINCIPAL_PREFIX + name for name in config.api_key_hashes().values()}:
-        return None
-    return principal, conversation_id
+    return (principal, conversation_id) if principal in signed else None
 
 
 def principal_for(token, conversation_id) -> str | None:

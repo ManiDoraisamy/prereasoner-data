@@ -36,10 +36,11 @@ def _served(handler):
     httpd = ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
 
-    def ask(method, path, body=None, token=KEY):
+    def ask(method, path, body=None, token=KEY, word=None):
         connection = http.client.HTTPConnection("127.0.0.1", httpd.server_port, timeout=30)
         connection.request(method, path, body=None if body is None else json.dumps(body),
-                           headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"})
+                           headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}",
+                                    **({page_token.HEADER: word} if word else {})})
         response = connection.getresponse()
         return response.status, json.loads(response.read().decode("utf-8") or "null")
 
@@ -51,7 +52,7 @@ def _served(handler):
 
 def test_a_token_opens_its_own_conversation_for_as_long_as_it_lasts():
     with _environment():
-        token, expires = page_token.mint(PRINCIPAL, OWN)
+        token, expires = page_token.mint(KEY, OWN)
         assert abs(expires - time.time() - page_token.SECONDS) < 5 and KEY not in token
         assert auth.verified_identity(token, OWN) == (PRINCIPAL, None)
         assert page_token.conversation_of(token) == OWN
@@ -59,21 +60,31 @@ def test_a_token_opens_its_own_conversation_for_as_long_as_it_lasts():
             assert auth.verified_identity(token, conversation) == (None, None), conversation
         assert auth.verified_identity(token) == (None, None), "a handler that names no conversation takes no page"
         body, _, signature = token[len(page_token.PREFIX):].partition(".")
-        other = page_token.mint(PRINCIPAL, OTHER)[0][len(page_token.PREFIX):].partition(".")[0]
+        other = page_token.mint(KEY, OTHER)[0][len(page_token.PREFIX):].partition(".")[0]
         for forged in (f"pg_{other}.{signature}", f"pg_{body}.{'0' * 64}", f"pg_{body}", "pg_", "pg_.", f"pg_{body}.é",
                        f"pg_é.{signature}"):
             assert page_token.conversation_of(forged) is None, forged
-        old = page_token.mint(PRINCIPAL, OWN, now=time.time() - page_token.SECONDS)[0]
+        old = page_token.mint(KEY, OWN, now=time.time() - page_token.SECONDS)[0]
         assert auth.verified_identity(old, OWN) == (None, None), "ended"
     with _environment(DATASET_ATTESTATION_KEY="another-secret"):
         assert auth.verified_identity(token, OWN) == (None, None), "another deployment's"
     with _environment(PREREASONER_API_KEYS=""):
         assert auth.verified_identity(token, OWN) == (None, None), "its key was taken away"
+        assert page_token.mint(KEY, OWN) is None
+    another = hashlib.sha256(b"pr_another-key").hexdigest()
+    with _environment(PREREASONER_API_KEYS=f"forms:{another}"):
+        assert auth.verified_identity(token, OWN) == (None, None), "its key was replaced under the same name"
+    with _environment(PREREASONER_API_KEYS=f"forms:{another},forms:{hashlib.sha256(KEY.encode()).hexdigest()}"):
+        assert auth.verified_identity(token, OWN) == (PRINCIPAL, None), "both keys stand while the site changes over"
     with _environment(DATASET_ATTESTATION_KEY="", APP_ENV="production"):
-        assert page_token.mint(PRINCIPAL, OWN) is None and page_token.conversation_of(token) is None
+        assert page_token.mint(KEY, OWN) is None and page_token.conversation_of(token) is None
+        assert page_token.conversation_of(f"pg_{body}.") is None, "no secret signs nothing"
+        assert not page_token.asked_by_service(token, "") and not page_token.asked_by_service(token, None)
 
 
-# Every route of the engine that reads who is asking: what a page may do is in PAGE_ROUTES, and nothing else.
+# Every route of the engine that reads who is asking: what a page may do is in PAGE_ROUTES, and nothing else. Those of
+# SERVICE_ROUTES answer it through the chat service alone, which counts its questions.
+SERVICE_ROUTES = {"/api/conversation/turn", "/api/usage/question", "/api/reason", "/api/knowledge"}
 PAGE_ROUTES = {
     ("GET", "/api/conversation?id={id}"), ("GET", "/api/conversation/turns?id={id}"),
     ("GET", "/api/analyses?conversation_id={id}"),
@@ -121,11 +132,17 @@ def test_the_engine_serves_a_page_its_own_conversation_and_refuses_it_everything
             patch.object(engine_server.TURNS, "turns", answer("turns", {"turns": []})), \
             patch.object(engine_server.TURNS, "record", answer("turn", {"outcome": "kept"})), \
             patch("engine.api_usage.count_question", lambda principal: asked.append(("count", principal, None)) or 1):
-        token, _ = page_token.mint(PRINCIPAL, OWN)
+        token, _ = page_token.mint(KEY, OWN)
         for method, path in sorted(PAGE_ROUTES):
             for conversation, taken in ((OWN, True), (OTHER, False)):
+                body = _named(conversation) if method == "POST" else None
+                if path in SERVICE_ROUTES and taken:
+                    for word in (None, "0" * 64, "é", page_token.service_word(page_token.mint(KEY, OTHER)[0])):
+                        asked.clear()
+                        status, reply = ask(method, path, body, token, word and word.encode("utf-8"))
+                        assert status == 403 and not asked, (method, path, status, reply, asked)
                 asked.clear()
-                status, reply = ask(method, path.format(id=conversation), _named(conversation) if method == "POST" else None, token)
+                status, reply = ask(method, path.format(id=conversation), body, token, page_token.service_word(token))
                 if taken:
                     assert status in (200, 404) and asked and asked[0][1] == PRINCIPAL, (method, path, status, reply, asked)
                     assert asked[0][2] in (OWN, None), asked
@@ -137,7 +154,8 @@ def test_the_engine_serves_a_page_its_own_conversation_and_refuses_it_everything
             assert status == 401 and not asked, (method, path, status, reply)
         # The tables of its chat are the API key's to send: a page asks over them and never brings its own.
         status, reply = ask("POST", "/api/reason", {"conversation_id": OWN, "question": "how many",
-                                                    "tables": [{"name": "mine", "data": "a\n1\n"}]}, token)
+                                                    "tables": [{"name": "mine", "data": "a\n1\n"}]}, token,
+                            page_token.service_word(token))
         assert status == 400 and "page" in reply["error"] and not asked, (status, reply)
     source = Path(engine_server.__file__).read_text(encoding="utf-8")
     named = {path.split("?")[0] for _, path in PAGE_ROUTES | CLOSED_ROUTES}
@@ -185,7 +203,7 @@ def test_an_api_key_is_given_its_sessions_link_and_no_one_else_is():
         assert ask("POST", "/v1/pages", {"session_id": "busy"})[0] == 503
         assert ask("POST", "/v1/pages", {})[0] == 400
         made.clear()
-        for token in ("pr_wrong", page_token.mint(PRINCIPAL, OWN)[0], "firebase-token"):
+        for token in ("pr_wrong", page_token.mint(KEY, OWN)[0], "firebase-token"):
             with patch.object(auth, "_FB_AUTH", None), patch.dict("sys.modules", {"firebase_admin": None}):
                 assert ask("POST", "/v1/pages", {"session_id": "form-1"}, token)[0] in (401, 500), token
         assert not made
@@ -202,7 +220,7 @@ def test_a_page_asks_in_its_own_chat_and_each_answered_question_counts_once_for_
 
     async def record(conversation_id, key, **kw):
         kept.append((conversation_id, key, bool(kw.get("retry")), kw["token"]))
-        return {"outcome": "kept"}
+        return {"outcome": "not kept" if key == "turn-key-unknown" else "kept"}
 
     async def count(**kw):
         counted.append((kw["conversation_id"], kw["token"]))
@@ -221,7 +239,7 @@ def test_a_page_asks_in_its_own_chat_and_each_answered_question_counts_once_for_
             patch.object(chat_server.engine_client, "call_question_count", count), \
             patch.object(chat_server, "CHAT_GATE", chat_server.RequestGate(requests=3, window_seconds=60, in_flight=8)), \
             patch("engine.trace.emitter", side_effect=AssertionError("a page follows no live trace")):
-        token, other = page_token.mint(PRINCIPAL, OWN)[0], page_token.mint(PRINCIPAL, OTHER)[0]
+        token, other = page_token.mint(KEY, OWN)[0], page_token.mint(KEY, OTHER)[0]
 
         def question(message, token=token, conversation=OWN, **more):
             return ask("POST", "/chat", {"message": message, "conversation_id": conversation, "source_hash": HASH,
@@ -235,6 +253,9 @@ def test_a_page_asks_in_its_own_chat_and_each_answered_question_counts_once_for_
         assert question("unanswerable")[0] == 200
         time.sleep(0.1)
         assert len(counted) == 1, "neither a retry nor a question without an answer counts"
+        assert question("a question sent as the retry of none", other, OTHER, retry=True, turnKey="turn-key-unknown")[0] == 200
+        assert settled(2) == 2, "a retry of a turn the chat does not keep is a question"
+        assert question("a retry that names no turn", other, OTHER, retry=True, turnKey=None)[0] == 200 and settled(3) == 3
         assert question("one too many")[0] == 429
         assert question("total amount", other, OTHER)[0] == 200, "each chat has its own bound: one key stands behind them all"
         asked = len(turns)
@@ -245,12 +266,40 @@ def test_a_page_asks_in_its_own_chat_and_each_answered_question_counts_once_for_
         assert len(turns) == asked
 
 
+def test_the_chat_service_gives_its_word_for_a_page_and_for_no_one_else():
+    from mcp_server import engine_client
+
+    with _environment():
+        token = page_token.mint(KEY, OWN)[0]
+        assert page_token.asked_by_service(token, engine_client._headers(token, None)[page_token.HEADER])
+        for other in (KEY, "firebase-token", ""):
+            assert page_token.HEADER not in engine_client._headers(other, None), other
+            assert page_token.asked_by_service(other, None), "only a page needs it"
+
+
+def test_an_answer_whose_steps_the_chat_no_longer_holds_is_read_without_them():
+    turns = [{"key": key, "analysis": analysis and {"analysis_id": analysis, "revision": 1}, "retry": retry}
+             for key, analysis, retry in (("1", "a_gone", None), ("2", "a_held", {"analysis": {"analysis_id": "a_gone"}}),
+                                          ("3", None, {"analysis": None}), ("4", "a_gone", {"analysis": {"analysis_id": "a_held"}}))]
+
+    class Cursor:
+        def execute(self, sql, args):
+            assert args == (OWN,)
+
+        def fetchall(self):
+            return [("a_held",)]
+
+    conversations._without_retired(Cursor(), OWN, turns)
+    assert [(turn["analysis"] or {}).get("analysis_id") for turn in turns] == [None, "a_held", None, None]
+    assert [((turn["retry"] or {}).get("analysis") or {}).get("analysis_id") for turn in turns] == [None, None, None, "a_held"]
+
+
 def test_a_page_is_offered_its_starter_questions():
     schema = {"sheets": [{"name": "responses", "columns": ["city", "amount"]}], "active_sheet": "responses", "scope": ["responses"]}
     offered = {"source": "gemini", "questions": ["a", "b", "c"]}
     with _environment(), _served(chat_server.H) as ask, patch("orchestrator.suggestions.starter_questions", lambda _schema: offered):
-        assert ask("POST", "/chat/suggestions", schema, page_token.mint(PRINCIPAL, OWN)[0]) == (200, offered)
-        old = page_token.mint(PRINCIPAL, OWN, now=time.time() - page_token.SECONDS)[0]
+        assert ask("POST", "/chat/suggestions", schema, page_token.mint(KEY, OWN)[0]) == (200, offered)
+        old = page_token.mint(KEY, OWN, now=time.time() - page_token.SECONDS)[0]
         assert ask("POST", "/chat/suggestions", schema, old)[0] == 401
 
 
@@ -272,6 +321,8 @@ TESTS = [
     test_the_engine_makes_a_page_for_an_api_keys_session_that_holds_a_table,
     test_an_api_key_is_given_its_sessions_link_and_no_one_else_is,
     test_a_page_asks_in_its_own_chat_and_each_answered_question_counts_once_for_its_key,
+    test_the_chat_service_gives_its_word_for_a_page_and_for_no_one_else,
+    test_an_answer_whose_steps_the_chat_no_longer_holds_is_read_without_them,
     test_a_page_is_offered_its_starter_questions,
     test_any_site_may_frame_the_embedded_page_and_no_other_page_of_the_app,
 ]

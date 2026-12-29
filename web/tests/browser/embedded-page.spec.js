@@ -91,6 +91,41 @@ test('what is typed while the page opens is kept, and a question sent by then is
   expect(seen.chat.asked).toHaveLength(1);
 });
 
+test('a question typed for a chat that did not open is not asked of the next chat in the tab, nor are words changed since', async ({page}) => {
+  const seen = await openPage(page, {store: {status: 503}});
+  await expect(failure(page)).toBeVisible();
+  await follow(page, 'total amount');
+  await page.locator('#chatq').fill('total am');
+  seen.store.status = 200;
+  await page.reload();
+  await expect(page.locator('.starter-question')).toHaveCount(3);
+  await expect(page.locator('#chatq')).toHaveValue('total am');
+  seen.store.status = 503;
+  await page.evaluate(() => sessionStorage.setItem('pr_early', JSON.stringify({cid: 'c_' + '1'.repeat(32), text: 'of another form', send: true})));
+  await page.reload();
+  seen.store.status = 200;
+  await expect(page.locator('#sheetcard')).toContainText('Paris');
+  await expect(page.locator('#chatq')).toHaveValue('');
+  expect(seen.chat.asked).toEqual([]);
+});
+
+test('a question sent while the one before a reload still runs stays in the box and is not sent by a later reload', async ({page}) => {
+  const seen = await openPage(page);
+  await follow(page, 'total amount');
+  const asked = await sent(seen.chat);
+  await page.reload();
+  await expect(turn(page)).toContainText('total amount');
+  await follow(page, 'and in Lyon?');
+  await expect(page.locator('#chatq')).toHaveValue('and in Lyon?');
+  seen.chat.turns = [keptTurn(asked.body.turnKey, 'total amount', 'The total is 180.')];
+  await expect(turn(page)).toContainText('The total is 180.', {timeout: 15000});
+  await page.locator('#chatq').fill('half ty');
+  await page.reload();
+  await answers(page, 'The total is 180.');
+  await page.waitForTimeout(500);
+  expect(seen.chat.asked).toHaveLength(1);
+});
+
 test('words typed while the page opens and not sent stay in the box', async ({page}) => {
   let open; const opening = new Promise(resolve => { open = resolve; });
   const seen = await openPage(page, {opening});
@@ -109,6 +144,27 @@ test('an answer that outlasts its request is taken from the turns the server kee
   await page.clock.runFor(60000);
   await asked.gateway();
   await page.clock.runFor(2000);
+  await expect(failure(page)).toHaveCount(0);
+  seen.chat.turns = [keptTurn(asked.body.turnKey, 'total amount', 'The total is 180.')];
+  await later(page, options => expect(turn(page)).toContainText('The total is 180.', options));
+});
+
+test('a question that failed after its request was cut says so, and one asked again under its key waits for its own end', async ({page}) => {
+  await page.clock.install();
+  const seen = await openPage(page);
+  await follow(page, 'total amount');
+  const asked = await sent(seen.chat);
+  await page.clock.runFor(60000);
+  await asked.gateway();
+  await page.clock.runFor(2000);
+  seen.chat.turns = [keptTurn(asked.body.turnKey, 'total amount', 'Prereasoner is busy. Try again shortly.', {status: 'failed'})];
+  await later(page, options => expect(failure(page)).toContainText('busy', options));
+  await page.getByRole('button', {name: /again/i}).first().click();
+  const again = await sent(seen.chat, 2);
+  expect(again.body.turnKey).toBe(asked.body.turnKey);
+  await page.clock.runFor(60000);
+  await again.gateway();
+  await page.clock.runFor(20000);
   await expect(failure(page)).toHaveCount(0);
   seen.chat.turns = [keptTurn(asked.body.turnKey, 'total amount', 'The total is 180.')];
   await later(page, options => expect(turn(page)).toContainText('The total is 180.', options));

@@ -553,6 +553,8 @@ class H(BaseHTTPRequestHandler):
             sub, _uid = _verify_principal(_bearer(self.headers, req), req.get("id"))
             if not sub:
                 self._send(401, json_dumps({"error": "sign in required"})); return
+            if self._page_alone(_bearer(self.headers, req)):
+                return
             try:
                 conversation_id, key, turn, retry = validate_turn_record(req)
                 if retry is not None:
@@ -664,11 +666,21 @@ class H(BaseHTTPRequestHandler):
                 self._send(401, json_dumps({"error": "sign in required"})); return
             if not is_api_principal(sub):
                 self._send(403, json_dumps({"error": "only an API key's questions are counted"})); return
+            if self._page_alone(_bearer(self.headers, req)):
+                return
             from engine.api_usage import count_question
             self._send(200, json_dumps({"questions": count_question(sub)}))
         except Exception as exc:  # noqa: BLE001
             print(f"api question count failed: {type(exc).__name__}", flush=True)
             self._send(500, json_dumps({"error": "internal server error"}))
+
+    def _page_alone(self, token) -> bool:
+        """Refuse a page that asks here by itself: its questions go through the chat service, which counts them
+        (engine/page_token.py). Returns whether it was."""
+        if page_token.asked_by_service(token, self.headers.get(page_token.HEADER)):
+            return False
+        self._send(403, json_dumps({"error": "a page asks through the chat service"}))
+        return True
 
     def _post_conv_page(self):
         """POST /api/conversation/page {conversation_key} -> {conversation_id, token, expires_at}: the page token
@@ -690,7 +702,7 @@ class H(BaseHTTPRequestHandler):
             if not keyed_source(sub, req["conversation_key"])[0]:
                 self._send(404, json_dumps({"error": "this session holds no table: send its tables first",
                                             "code": "session_not_found"})); return
-            minted = page_token.mint(sub, conversation_id)
+            minted = page_token.mint(_bearer(self.headers, req), conversation_id)
             if minted is None:
                 self._send(503, json_dumps({"error": "pages are unavailable on this deployment"})); return
             token, expires_at = minted
@@ -964,6 +976,8 @@ class H(BaseHTTPRequestHandler):
             sub, uid = _verify_principal(token, req.get("conversation_id"))   # sub = VERIFIED user id (auth); uid = RTDB /runs key
             if not sub:
                 self._send(401, json_dumps({"error": "sign in required (no valid Google token)"}))
+                return
+            if self._page_alone(token):
                 return
             snapshot = req.get("source_hash")
             if not snapshot and page_token.is_page_token(token):
