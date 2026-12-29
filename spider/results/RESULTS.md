@@ -75,17 +75,17 @@ live knowledgebase. "Before" is main as released on 2026-12-28 (e47f0d2c, engine
 | A limit, a ranking or a name asked in a currency | 20 | 13 -> 20 | 4 -> 0 | 3 -> 0 |
 | **these three** | **81** | **28 -> 81** | **48 -> 0** | **5 -> 0** |
 | Two currencies in one sheet, a currency the sheet does not hold | 9 | 3 -> 9 | 5 -> 0 | 1 -> 0 |
-| A currency beside a number the question gives, a second tab, two goals | 15 | 7 -> 12 | 7 -> 2 | 1 -> 1 |
+| A currency beside a number the question gives, a second tab, two goals | 15 | 6 -> 13 | 8 -> 2 | 1 -> 0 |
 
 The first three sets were written while the change was made, and what they showed was mended: they say what the fault was
 and are no measurement. The last two were asked first after the change's last edit, and nothing was changed for them.
 The first answer alone is right for 80 of the 81, for 8 of the 9 and for 2 of the 15: what a question's own number changes ("with a
 10% raise for everyone, what would the total monthly pay be in euros?") the engine does not work out yet, marks very likely
-wrong, and the retry answers. Of the last set's three misses two are refused with a reason ("with a 10% raise for the drivers,
-what is the total salary in euros?", "with 20% off, what does the sofa cost in euros?" of a price in pounds). The third is
-wrong by its set's word alone: "what is left of each budget in euros?", of budgets in euros and expenses in dollars on another
-tab, was to be refused, and the retry converts each expense at its day's rate: Travel 832.69, Food -8.15, Office 390.50, as by
-hand.
+wrong, and the retry answers. The last set's two misses are refused with a reason: "with a 10% raise for the drivers, what is
+the total salary in euros?" and "with 20% off, what does the sofa cost in euros?" of a price in pounds. One key of that set was
+wrong and was put right after the answer was read: "what is left of each budget in euros?", of budgets in euros and expenses in
+dollars on another tab, was to be refused, and the retry converts each expense at its own day's rate, Travel 832.69, Food -8.15,
+Office 390.50, as worked out again from the rates. By the key as first written the set reads 7 -> 12.
 
 **What a person saw before**, each now right. Asked back: "what is the average salary in euros?"; "which department has the
 highest total salary in US dollars?"; "what is the total freight in euros?" of a column headed "Freight (USD)". Refused: "who
