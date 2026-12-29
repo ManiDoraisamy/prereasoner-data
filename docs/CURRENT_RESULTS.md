@@ -18,6 +18,11 @@ The engine released on 2026-12-29 at 03:33 UTC, and in the open-source release
 clean checkout of [12367052](https://github.com/ManiDoraisamy/prereasoner-data/commit/12367052), whose `engine/` is the
 same, and its records are under `regress/sets/public/records/launch-12367052/`.
 
+Production has run [9d0f9362](https://github.com/ManiDoraisamy/prereasoner-data/commit/9d0f9362) since 04:33 UTC the
+same day (engine `prereasoner-api-00652-tis`, chat `prereasoner-chat-00362-fib`). Its `engine/` adds the embedded page to
+a268e99a's: five files that sign in, serve and store a page, none of which answers a question. v0.4.0 holds a268e99a's
+`engine/` without the embedded page.
+
 | Set | Questions | First answer | Served | Retry clicked |
 |---|---:|---:|---:|---:|
 | DataBench test, files within the upload limit | 450 | 386 (85.8%) | 395 (87.8%) | 403 (89.6%) |
