@@ -23,7 +23,6 @@ CHAT_IMAGE=""
 BUILD_SERVICE_ACCOUNT=""
 FIREBASE_ADMIN_GRANTED=0
 HOSTING_SITE=""
-RELEASE_SUCCEEDED=0
 
 usage() {
   cat <<'EOF'
@@ -204,24 +203,28 @@ cleanup_bootstrap_identity() {
   fi
 }
 
-cleanup_firebase_release() {
-  # Firebase Hosting is intentionally outside Terraform because it is a CDN release. Remove only
-  # this deployment's site; never touch the project's default site or a shared Web app.
-  if [[ -n "$HOSTING_SITE" ]]; then
-    token="$(gcloud auth print-access-token 2>/dev/null || true)"
-    if [[ -n "$token" ]]; then
-      curl --fail --silent --show-error --request DELETE \
-        --header "Authorization: Bearer ${token}" \
-        "https://firebasehosting.googleapis.com/v1beta1/projects/${PROJECT_ID}/sites/${HOSTING_SITE}" \
-        >/dev/null 2>&1 || true
-    fi
+# Firebase Hosting is intentionally outside Terraform because it is a CDN release, so the uninstall removes this
+# deployment's site itself; never the project's default site or a shared Web app. A user's gcloud token reaches the
+# Hosting API only with the project named as its quota project: without the header the API answered 403 "requires a
+# quota project", which `|| true` hid, and every uninstall left the site serving (found 2026-12-29).
+remove_hosting_site() {
+  local token status=""
+  token="$(gcloud auth print-access-token 2>/dev/null || true)"
+  if [[ -n "$token" ]]; then
+    status="$(curl --silent --output /dev/null --write-out '%{http_code}' --request DELETE \
+      --header "Authorization: Bearer ${token}" \
+      --header "x-goog-user-project: ${PROJECT_ID}" \
+      "https://firebasehosting.googleapis.com/v1beta1/projects/${PROJECT_ID}/sites/${HOSTING_SITE_ID}" || true)"
+  fi
+  if [[ "$status" != "200" && "$status" != "404" ]]; then
+    printf 'WARNING: the Firebase Hosting site %s was not removed (HTTP %s); delete it in the Firebase console.\n' \
+      "$HOSTING_SITE_ID" "${status:-000}" >&2
   fi
 }
 
+# A failed run leaves the Hosting site as it is: the same run is an upgrade of a working deployment as often as a first
+# install, and removing the site there would take a working app down for a failed release.
 cleanup_release() {
-  if [[ "$RELEASE_SUCCEEDED" != 1 ]]; then
-    cleanup_firebase_release
-  fi
   cleanup_bootstrap_identity
   for context in "$BUILD_CONTEXT" "$CHAT_BUILD_CONTEXT" "$HOSTING_BUILD_CONTEXT"; do
     case "$context" in
@@ -315,8 +318,7 @@ destroy_deployment() {
   fi
   terraform -chdir="$ROOT/infra" apply -auto-approve -input=false "${unprotect[@]}"
   terraform -chdir="$ROOT/infra" destroy -auto-approve -input=false "${variables[@]}"
-  HOSTING_SITE="$HOSTING_SITE_ID"
-  cleanup_firebase_release
+  remove_hosting_site
   printf '\nDeployment destroyed. State retained at gs://%s/%s\n' "$STATE_BUCKET" "$STATE_PREFIX"
 }
 
@@ -525,7 +527,6 @@ for _ in {1..60}; do
     printf '\nPrereasoner Community Edition is ready.\nWeb:    https://%s.web.app/\nChat API: /chat\nEngine: %s\nState:  gs://%s/%s\n' \
       "$HOSTING_SITE" "$service_url" "$STATE_BUCKET" "$STATE_PREFIX"
     printf 'Firebase Hosting serves the static UI; /chat and /api/** are rewritten to the two Cloud Run services.\n'
-    RELEASE_SUCCEEDED=1
     exit 0
   fi
   sleep 10
