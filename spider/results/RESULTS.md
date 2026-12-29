@@ -9,6 +9,82 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Amounts in several currencies, and a currency only the cells' format shows: 34 of 64 questions right on the engine live that morning, 59 with the change; wrong with no warning 18, now 0 (2026-12-29)
+
+What decides it: `DECISIONS.md`, "Amounts written in several currencies are in the currency each cell writes", "Beside a
+column of currency codes only money is given for each currency" and "What a cell shows beside its number, and what a text
+file says, reach the engine as they stand".
+
+Invented sheets, each expected answer worked out from the cells and the ECB's rates before any engine was asked. "Live" is
+main's a268e99a (engine e2b87384), live from 03:33 to 07:42 UTC; "first asking" is the change as it stood when the set was
+written, on a build of that day that is not released and worked out more beside it; "now" is the change on f5e39000, asked
+again that evening. The first and the last set were asked through the served entry, the other two are the engine's first
+answers. What the first asking missed was mended from it.
+
+| Set | Questions | Right: live, first asking, now | Wrong with no warning: live, first asking, now |
+|---|---:|---:|---:|
+| Amounts each written in its own currency, £ in one cell and € in the next | 18 | 3, 17, 17 | 9, 1, 0 |
+| Sheets with a column of currency codes | 27 | 21, 24, 23 | 0, 2, 0 |
+| One amount set against another on such sheets | 10 | 10, 10, 10 | 0, 0, 0 |
+| A currency only a number format shows ("$85.00" over the number 85) | 9 | 0, 9, 9 | 9, 0, 0 |
+| **all** | **64** | **34, 60, 59** | **18, 3, 0** |
+
+The five not right now are each very likely wrong. Four ask what another tab's lines leave of an amount ("How much does Arlo
+still owe us?", "How many mugs are left in stock after the orders?"), as on the engine before; the unreleased build worked
+that out. The fifth sets dollars against euros ("how much more did Boston spend than Madrid?") and goes to its retry, which
+on the unreleased build, told the currencies, said that they cannot be compared; it was not asked again. Three more questions
+over the last set's sheets name no currency: 3 of 3 right.
+
+The nine of the last set were also asked of the engine live before a268e99a (e47f0d2c): none right, 7 wrong with no warning,
+2 asked back. So the change that reads a sheet's currency once a question wants one ("Questions that name a currency: 28 of
+81 answered before, 81 now", below) turned two of the nine from a question back into a wrong answer.
+
+**What a person saw live -> sees with it.** "What did the repairs cost in all?" of £312.00, €455.00 and five more: 2,347 ->
+£980.50 and €1,366.50. "Which supplier has the lowest quote in euros?": the one of £765, which is €916 -> the one of €910.
+"What is the total monthly rent in euros?" of rents shown in dollars: 893 -> 837.55. "How much did we pay out in October in
+British pounds, base and bonus together?" of pay shown in dollars: 15,010 -> 11,743.19. Beside a column of codes, units were
+split by currency ("How many units of each product were ordered?": mugs 14 and 6 -> 20).
+
+**What does not move.** One readable development workbook has a column of codes: each of its 22 messy questions is asked
+otherwise and answered as before, at the level it had. A sheet whose cells write one currency, or none, sends the calls it
+sent.
+
+**Cost.** A workbook that writes two signs in one column of numbers is asked once, as it loads, which currency each stands
+for (0.2-0.4 s, beside the other loading calls); one with a column of codes, once which of its numbers are money. A question
+over a sheet whose format shows a currency is asked first whether it wants another (0.2 s), as over a sheet whose cells write
+"$".
+
+The questions, sheets, rates and answers: `regress/sets/asked/2026-12-29-several-currencies.jsonl`.
+
+## Days, times and amounts as other programs and countries write them: 29 of 34 questions right before, 33 now, none wrong with no warning on either (2026-12-29)
+
+What decides it: `DECISIONS.md`, "Each number and each name is read as the sheet and the question write it".
+
+18 invented sheets, each with one way in which another program, language or country writes a day (3-Apr-26; Apr 3, 2026;
+2026/04/03; 3. April 2026; 3 avril 2026; 2026年4月3日; 3 Apr), a month (Apr-26), a quarter (Q1 2026), a time (9:30 AM), a span
+(1h 20m) or an amount. The expected answers are computed from the days and figures the cells were written from. "Before" is
+f5e39000 with the two currency changes of the day and without this one. The last set was written with the change, of the same
+marks elsewhere. Every figure is the engine's own first answer.
+
+| Set | Questions | Right: before, now |
+|---|---:|---:|
+| Days, months, quarters, times and spans, eleven ways | 22 | 21, 21 |
+| Amounts with letters or marks beside them: 1.5k; 1,200.00 Cr; 12,500/-; Rs. 1,25,000/- | 8 | 7, 8 |
+| Amounts grouped in pairs inside a text or as a range, and closed as shillings (KSh 900/=) | 4 | 1, 4 |
+| **all** | **34** | **29, 33** |
+
+"What do the deposits come to?" of "Rs. 1,25,000/-" and seven more: the eight cells, very likely wrong -> 2,824,400. "How
+much was paid in all?" of "Paid 12,40,000 on 3 May" and four more: 90,090, very likely wrong -> 2,585,000. The one not right,
+"How long did all the jobs take?" over spans such as "1h 20m", adds the hours and the minutes up as numbers of one kind and
+is very likely wrong.
+
+**What does not move.** Every cell of the readable tables was read by the engine before and after, on the build the change
+was written on (cells of at most 400 characters): one of WikiTableQuestions' 357,083 reads otherwise ("total prize money of
+Rs. 3,62,000" held a 3), none of the 422,914 of HiTab's training tables, of the 6,552,690 of fresh dev's 123 files as the
+page uploads them, or of the 720,141 different texts in the columns of DataBench 001-065. No call to a model is added.
+
+The questions, sheets and answers: `regress/sets/asked/2026-12-29-number-styles.jsonl`.
+
 ## WikiTableQuestions' grader takes an answer written as its key is: "4th" for the key "4th" was counted wrong from 2026-12-25; seventeen training questions move, all from wrong to right; the find sample 533 -> 537 of 600, its wrong with no warning 38 -> 34; no served answer changes (2026-12-29)
 
 The max review reported it on 2026-12-29 (training nt-1023, nt-8628, nt-8720). It is the measurement and not the engine:

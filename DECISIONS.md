@@ -75,12 +75,13 @@ share of each, no three highest together, whether of pounds or of kilos.
   numbers that are no money, of a column that states its currency (an amount converted into the one asked too), and where the
   lines the question keeps name one, or those of each group do. An average over groups of amounts in several is offered no more.
 
-Of 27 questions over five made-up sheets with such a column, written with their answers before any engine was asked them,
-the engine live on 2026-12-29 answers 21 right and six wrong, each marked so; the entry below alone answered 24 right and the
-weights and the hours above wrong with no warning; all 27 are right with this decision. Of ten more that set amounts against
-each other the five within one currency are right, as they were, and the five across two are very likely wrong, as they were.
-The 22 questions the messy set asks of a sheet of subscriptions with such a column come out as before, 18 right, five of
-them now very likely correct.
+Of 27 questions over five made-up sheets with such a column, written with their answers before any engine was asked them, the
+engine live on 2026-12-29 answers 21 right and six wrong, each marked so; the entry below alone gave the weights and the
+hours above wrong with no warning. With this decision 23 are right. The other four ask what another tab's lines leave of an
+amount ("How much does Arlo still owe us?"), which no form here works out: each is very likely wrong, as before. Of ten more
+that set amounts against each other the five within one currency are right, as they were, and the five across two are each
+marked wrong, as they were. The 22 questions the messy set asks of a sheet of subscriptions with such a column are asked
+otherwise and answered as before, each at the level it had (`spider/results/RESULTS.md`).
 
 **What it costs.** A workbook with such a column is asked one question more at its loading, its "does the sheet hold it" call is
 told that a total of amounts in several currencies is one for each, and so is the choice where the likeliest answer is given
@@ -91,7 +92,7 @@ rankings back, and let "which order is the largest?" over orders in euros, pound
 Reading money off the header's words or the size of its numbers: a word list, and a rent and a weight are written alike.
 
 **Not covered.** Beside a column of codes a ranking still goes by the numbers as they stand, and so does one figure set against
-another in another currency; the five such comparisons tried were each marked very likely wrong.
+another in another currency; the five such comparisons tried were each marked wrong.
 
 ## Amounts written in several currencies are in the currency each cell writes (2026-12-29)
 
@@ -126,8 +127,9 @@ was refused another way: "€900.00" was one of its "2 values that aren't number
   in 12 of 15 ways of writing an amount ("(350)", "€1,240.00", "1.234,56", "US$ 500", "98*") it named numbers as "values that
   aren't numbers", and so stopped the bare sums above by accident.
 
-On the engine with all of it the 18 are right, none wrong with no warning (17 at the first asking; the 18th was the retry's,
-which is why it is told the currencies now).
+On the engine with all of it 17 of the 18 are right at the first answer and none is wrong with no warning. The 18th, what
+Boston spent in dollars less what Madrid spent in euros, goes to its retry, which is why the retry is told the currencies: it
+took the one from the other until it was, and then said that they cannot be compared (`spider/results/RESULTS.md`).
 
 **Rejected.** A table of signs and their currencies in the code: "$" is not one, and it would be a word list. Showing the call
 that asks a column's one currency the first cell it writes in each (tried the same day): the answer could then only be held
