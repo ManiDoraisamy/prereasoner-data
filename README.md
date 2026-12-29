@@ -129,7 +129,7 @@ to trust that it knows.
 
 ### 2. Interpretable query on CPU
 
-**84.8% right**
+**84.2% right** as served, 85.2% for the first answer (v0.4.1, 2026-12-29)
 
 Prereasoner turns your question into a SQL query you can read. The Decisions API reads your question and your
 columns, then picks from the options Prereasoner lists, such as SUM of amount, France and US dollars. Rules
@@ -140,7 +140,7 @@ supplies the text embeddings, so the engine runs no model of its own and needs n
 
 ### 3. Interpretable datatype on GPU
 
-**84.6% right**
+**84.6% right** as served, 83.2% for the first answer (9c7ad641, 2026-12-21)
 
 The Decisions API still decides what each column holds, so it decides which cities are in France. Our named
 dimension model takes that over. It types your city column as a place and looks up each city's country in
