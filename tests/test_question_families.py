@@ -28,6 +28,11 @@ import sys
 from pathlib import Path
 
 DATASET_DIR = Path(__file__).resolve().parents[1] / "web" / "public" / "dataset"
+# The day every question is asked on, whose rates a sheet without dates is converted at. The choice is shown each listed
+# answer, so the day's rates are part of what it is asked, and one engine answers a question on one day and misses it on
+# the next: "total amount for all European countries in GBP" was each country's total, likely wrong, on the rates of
+# 2026-12-29 alone. What this suite says of an engine must not be the day's doing.
+ASKED_ON = "2026-12-28"
 PLACES = {  # city -> (country, continent); country -> continent for sheets keyed by country
     "London": ("United Kingdom", "Europe"), "Brussels": ("Belgium", "Europe"), "Paris": ("France", "Europe"),
     "Burbank": ("United States", "North America"), "Toledo": ("United States", "North America"),
@@ -157,7 +162,7 @@ def main() -> int:
             tables.setdefault(dataset, _tables(DATASET_DIR / dataset))
             token = request_timing.begin("families")
             try:
-                response = served(schema, reasoner.serve, tables[dataset], question, schema)
+                response = served(schema, reasoner.serve, tables[dataset], question, schema, as_of=ASKED_ON)
             finally:
                 request_timing.end(token)
             rows = ((response.get("result") or {}).get("rows")) or []
