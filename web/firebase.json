@@ -21,6 +21,7 @@
         "run": { "serviceId": "prereasoner-api", "region": "us-central1" }
       },
       { "source": "/reason/**", "destination": "/reason.html" },
+      { "source": "/embed/**", "destination": "/reason.html" },
       { "source": "/sheets", "destination": "/index.html" },
       { "source": "/excel", "destination": "/index.html" },
       { "source": "/csv", "destination": "/index.html" }
@@ -59,6 +60,13 @@
           { "key": "Content-Security-Policy", "value": "frame-ancestors 'self' https://excel.cloud.microsoft https://*.office.com https://*.office365.com https://*.officeapps.live.com https://*.microsoft365.com https://*.sharepoint.com" },
           { "key": "X-Content-Type-Options", "value": "nosniff" },
           { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        ]
+      },
+      {
+        "comment": "A chat opened in a frame on another site (engine/page_token.py). It opens on the token its link carries and never on a person's sign-in, so a site that frames it without one shows nothing. After the rule for every page: the later one is sent.",
+        "source": "/embed/**",
+        "headers": [
+          { "key": "Content-Security-Policy", "value": "frame-ancestors *" }
         ]
       },
       {

@@ -180,6 +180,8 @@ function parseCSV(t,mark=','){
     else cur+=ch;}
   end();
   return {cols:(rows[0]||[]).map(s=>s.trim()),rows:rows.slice(1),lines:lines.slice(1).map(at=>at-lines[0]-1)};}
+// Whether this is the workbook page in a frame on another site (lib/embedded.js), whose chat a page token opens.
+function embedded(){ return /^\/embed\//.test(location.pathname||''); }
 // One cell as a CSV writes it.
 function csvCell(v){ v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
 

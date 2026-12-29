@@ -95,6 +95,18 @@ the query it carries is never read as a table. The session goes on as long as it
 keeps it: past the most analyses or revisions a conversation holds it gives up the ones asked longest ago, where a
 person's chat is refused (`engine/conversations.py` `begin_analysis`).
 
+A key's caller can also show a session in its own site, as the web app shows a chat: its sheets, the steps of each answer
+and the chat, not a copy of them drawn from replies. Its server asks for the link with its key (`POST /v1/pages
+{session_id}` → `{path, expires_at}`; 404 `session_not_found` until the session holds a table) and puts it in a frame:
+`/embed/<conversation id>#<page token>` on the web app's address, the one page of the app any site may frame
+(`web/firebase.json`). The token (`engine/page_token.py`) is signed by the engine under the secret both services share,
+names the key's principal, that one conversation and the second it ends (12 hours), and verifies only on a request that
+names the same conversation: a handler takes a page by passing the conversation to `engine/auth.py`, and every other
+route refuses it. The page (`web/public/lib/embedded.js`) loads no sign-in, shows the sheets read-only, since the site
+sends them, and starts at three questions to ask. A new address with a new token renews it in place, and the page then
+shows the sheets sent since. It has no live trace, so an answer that outlasts its request is read from the turns the
+server keeps. Each question answered on it counts once for the key.
+
 Each question a key is answered counts once for it (the reply that stands once its retry has run is an answer), by
 month, in `chat.api_usage` (`engine/api_usage.py`, through the engine's `POST /api/usage/question`, since the chat
 service has no database): the count the API is billed by, each key's first 100 questions free, kept when its

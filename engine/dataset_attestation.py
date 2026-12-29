@@ -20,7 +20,8 @@ HEADER = "X-Prereasoner-Dataset-Attestation"
 _VERSION = "v1"
 
 
-def _key() -> bytes | None:
+def shared_key() -> bytes | None:
+    """The secret the engine and the chat service share, for these signatures and the page tokens (engine/page_token.py)."""
     value = os.environ.get("DATASET_ATTESTATION_KEY", "")
     if value:
         return value.encode("utf-8")
@@ -40,12 +41,12 @@ def _payload(principal: str, ops) -> bytes:
 
 def configured() -> bool:
     """Whether this runtime can sign or verify claims under its environment policy."""
-    return _key() is not None
+    return shared_key() is not None
 
 
 def sign(principal: str | None, ops) -> str | None:
     """Return a versioned signature, or ``None`` when signing is unavailable."""
-    key = _key()
+    key = shared_key()
     if key is None or not principal or not isinstance(ops, list) or not ops:
         return None
     digest = hmac.new(key, _payload(principal, ops), hashlib.sha256).hexdigest()

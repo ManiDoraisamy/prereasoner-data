@@ -665,7 +665,7 @@ def test_the_sync_endpoint_answers_409_with_the_stored_hash_when_the_base_moved(
 
     try:
         with (
-            patch.object(server, "_verify_principal", lambda token: (token, token)),
+            patch.object(server, "_verify_principal", lambda token, conversation=None: (token, token)),
             patch.object(server, "MODEL", None),
             patch.object(conversations, "_pg", lambda: _Connection(_StaleStore(1, source_hash=stored))),
             patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000),
@@ -725,7 +725,7 @@ def test_a_body_of_the_wrong_shape_is_refused_and_touches_no_chat():
     first = SimpleNamespace(claim=lambda _key, _fingerprint: (True, None), finish=lambda *_: None, release=lambda *_: None)
     try:
         with contextlib.redirect_stdout(said), \
-                patch.object(server, "_verify_principal", lambda token: (token, token)), \
+                patch.object(server, "_verify_principal", lambda token, conversation=None: (token, token)), \
                 patch.object(server.admin, "verify_admin", lambda token: token), \
                 patch.object(server.admin, "_pg", unreached), patch("engine.sheet_sessions._pg", unreached), \
                 patch.object(server, "MODEL", None), patch.object(server, "WORLD_REPLAY", first), \
@@ -813,7 +813,7 @@ def test_a_gzip_sheets_upload_is_stored_as_its_plain_twin_and_one_past_its_bound
                                                        {"name": "Orders", "data": "id\n1\n"}]}
     try:
         with (
-            patch.object(server, "_verify_principal", lambda token: (token, token)),
+            patch.object(server, "_verify_principal", lambda token, conversation=None: (token, token)),
             patch.object(server, "MODEL", None),
             patch.object(conversations, "_pg", store),
             patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000),
@@ -1261,7 +1261,7 @@ def test_changed_rows_are_stored_over_the_tables_they_were_applied_to_and_no_oth
 
     edit = ("responses", header + "r3,Chen,now,31\n", "Response ID")
     try:
-        with patch.object(server, "_verify_principal", lambda token: (token, token)), \
+        with patch.object(server, "_verify_principal", lambda token, conversation=None: (token, token)), \
                 patch.object(server, "MODEL", SimpleNamespace(qw=None)), \
                 patch("engine.prepared.prepare_sheets_in_background",
                       lambda _resolver, tables, _conversation: prepared.append([len(table["rows"]) for table in tables])), \

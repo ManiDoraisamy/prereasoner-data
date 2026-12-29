@@ -320,7 +320,7 @@ def test_a_malformed_converse_body_is_a_client_error_not_a_500():
             return exc.code, json.loads(exc.read())
 
     try:
-        with patch.object(server, "_verify_principal", lambda _token: ("sub-1", "uid-1")):
+        with patch.object(server, "_verify_principal", lambda _token, conversation=None: ("sub-1", "uid-1")):
             for body in ({"clarify": True}, {"answer": "42"}, {"answer": {"rows": [5]}},
                          {"answer": {"columns": "n", "rows": [[5]]}}, {"error": ["boom"]},
                          {"answer": {"rows": [[5]]}, "calculations": "currency"}, {"answer": None, "unit": 3},
@@ -368,7 +368,7 @@ def test_an_instruction_that_is_no_text_is_a_client_error_not_an_unavailable_mod
 
     filled = (200, {"columns": ["city", "tax"], "rows": [["Paris", "20"]]})
     try:
-        with patch.object(server, "_verify_principal", lambda _token: ("sub-1", "uid-1")), \
+        with patch.object(server, "_verify_principal", lambda _token, conversation=None: ("sub-1", "uid-1")), \
                 patch.object(server.llm, "available", lambda: True), patch.object(llm, "stream_text", stream_text), \
                 patch.object(server.H, "_acquire_paid_budget", lambda *_: contextlib.nullcontext()):
             for wrong in (5, 1.5, True, ["add tax"], {"add": "tax"}):

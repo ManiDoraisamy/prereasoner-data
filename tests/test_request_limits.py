@@ -367,7 +367,7 @@ def test_a_chat_turn_that_names_an_analysis_its_chat_does_not_hold_is_refused():
             return exc.code, json.loads(exc.read())
 
     try:
-        with patch.object(auth, "verified_identity", lambda _token: ("uid", "sub")), \
+        with patch.object(auth, "verified_identity", lambda _token, conversation=None: ("uid", "sub")), \
                 patch.object(server.llm, "available", lambda: True), \
                 patch.object(orchestrator, "AsyncGeminiClient", client), \
                 patch.object(server.engine_client, "call_analysis_catalog", catalog), \
@@ -416,8 +416,8 @@ def test_a_refusal_made_before_the_body_is_read_reaches_its_caller():
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
         connection = http.client.HTTPConnection("127.0.0.1", httpd.server_port, timeout=30)
         try:
-            with patch.object(engine_server, "_verify_principal", lambda _token: principal), \
-                    patch.object(auth, "verified_identity", lambda _token: principal), \
+            with patch.object(engine_server, "_verify_principal", lambda _token, conversation=None: principal), \
+                    patch.object(auth, "verified_identity", lambda _token, conversation=None: principal), \
                     patch.object(auth, "auth_test_sub", lambda: None):
                 connection.request("POST", path, body=body, headers={
                     "Content-Type": "application/json", "Authorization": "Bearer run-out",
@@ -1298,7 +1298,7 @@ def test_a_lost_reason_response_is_sent_again_and_the_question_runs_once():
     principal = {"value": ("sub-1", "uid-1")}
     try:
         with (
-            patch.object(server, "_verify_principal", lambda _token: principal["value"]),
+            patch.object(server, "_verify_principal", lambda _token, conversation=None: principal["value"]),
             patch.object(server, "resolve_conversation", lambda *_args: "c_" + "0" * 32),
             patch.object(server.master, "relevant_tables", lambda *_args: {"tables": [], "warnings": []}),
             patch.object(server, "emitter", lambda *_args: (lambda *_a, **_k: None)),
@@ -1403,7 +1403,7 @@ def test_an_answer_still_goes_out_when_its_replay_record_cannot_be_kept():
                        "question": "total amount", "jobId": "turn_1"}).encode()
     try:
         with (
-            patch.object(server, "_verify_principal", lambda _token: ("sub-1", "uid-1")),
+            patch.object(server, "_verify_principal", lambda _token, conversation=None: ("sub-1", "uid-1")),
             patch.object(server, "resolve_conversation", lambda *_args: "c_" + "0" * 32),
             patch.object(server.master, "relevant_tables", lambda *_args: {"tables": [], "warnings": []}),
             patch.object(server, "emitter", lambda *_args: (lambda *_a, **_k: None)),
@@ -1476,7 +1476,7 @@ def test_a_question_names_its_stored_sheets_and_a_changed_sheet_is_uploaded_agai
 
     try:
         with (
-            patch.object(server, "_verify_principal", lambda _token: principal["value"]),
+            patch.object(server, "_verify_principal", lambda _token, conversation=None: principal["value"]),
             patch.object(server, "stored_source", stored_source),
             patch.object(server, "load_dataset_ops", lambda _conversation: []),
             patch.object(server, "csv_table", csv_table),
@@ -1567,7 +1567,7 @@ def test_every_answer_carries_the_version_of_the_sheets_it_read():
 
     try:
         with (
-            patch.object(server, "_verify_principal", lambda _token: ("sub-1", "uid-1")),
+            patch.object(server, "_verify_principal", lambda _token, conversation=None: ("sub-1", "uid-1")),
             patch.object(server, "stored_source", lambda *_args, tables=True: stored if tables else None),
             patch.object(server, "load_dataset_ops", lambda _conversation: []),
             patch.object(server, "resolve_conversation", lambda *_args: cid),
@@ -1635,7 +1635,7 @@ def test_the_catalog_read_refuses_a_replaced_snapshot_it_is_named():
 
     try:
         with (
-            patch.object(server, "_verify_principal", lambda _token: ("sub-1", "uid-1")),
+            patch.object(server, "_verify_principal", lambda _token, conversation=None: ("sub-1", "uid-1")),
             patch.object(server, "stored_source", stored_source),
             patch.object(server, "list_analyses", lambda user_id, conversation_id: [{"analysis_id": "a_1"}]),
         ):
@@ -2416,7 +2416,7 @@ def test_a_describe_says_what_the_sheets_hold_and_answers_nothing():
     reference = {"name": "tiers", "columns": ["Tier"], "rows": [["Gold"]]}
     try:
         with (
-            patch.object(server, "_verify_principal", lambda _token: ("sub-1", "uid-1")),
+            patch.object(server, "_verify_principal", lambda _token, conversation=None: ("sub-1", "uid-1")),
             patch.object(server, "resolve_conversation", lambda *_args: cid),
             patch.object(server.master, "relevant_tables", lambda *_args: {"tables": [reference], "warnings": []}),
             patch.object(server, "ENRICHMENT", None),

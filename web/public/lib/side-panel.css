@@ -23,13 +23,6 @@ body{display:flex;flex-direction:column;box-sizing:border-box;margin:0;overflow:
 .panel-scroll::-webkit-scrollbar-thumb{border:solid transparent;border-width:0 0 0 6px;border-radius:9px 3px 3px 9px/3px;background:color-mix(in srgb,currentcolor 25%,transparent) padding-box}
 .composer{flex:none}
 
-/* The starter questions of an empty chat. The reading status stands under them, so none moves away from a click when the
-   reading ends. */
-.starter-questions{display:flex;flex-direction:column;gap:8px}
-.starter-questions:not([hidden])+.thread:not(:empty){margin-top:16px}
-.starter-question{display:block;box-sizing:border-box;width:100%;min-width:0;height:auto;max-height:none;margin:0;padding:10px 12px;border:1px solid var(--pr-line);border-radius:12px;background:var(--pr-surface);color:var(--pr-ink);font:inherit;font-size:13px;line-height:1.5;text-align:left;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
-.starter-question:hover{border-color:var(--pr-accent)}
-
 /* Saved chats, each a link to its page: the Sheets add-on's "Previous conversations" window and the Excel pane's */
 .history-item{display:block;padding:10px 0;border-bottom:1px solid var(--pr-line);color:var(--pr-ink);text-decoration:none}
 .history-item:last-of-type{border-bottom:0}

@@ -290,7 +290,7 @@ const server=http.createServer(async(req,res)=>{
   if(!relative)relative='index.html';
   if(['sheets','excel','csv'].includes(relative))relative='index.html';
   if(relative==='picker')relative='picker.html';
-  if(relative==='reason'||relative.startsWith('reason/'))relative='reason.html';
+  if(relative==='reason'||/^(reason|embed)\//.test(relative))relative='reason.html';
   const target=path.resolve(root,relative);
   if(!target.startsWith(root+path.sep)||!fs.existsSync(target)||!fs.statSync(target).isFile())return send(res,404,'not found','text/plain');
   const data=fs.readFileSync(target);res.writeHead(200,{'content-type':types[path.extname(target)]||'application/octet-stream','content-length':data.length});res.end(data);

@@ -66,6 +66,7 @@ async function referencesRead(){
 // sheet (its saved data if any, else its distinct values) for the user to enrich.
 let REFCANDS=[];                                              // A1: reference-data CANDIDATES, offered as one collapsed suggestion (not N tabs)
 function surfaceUnresolved(){
+  if(embedded())return;                                       // no one is signed in there to keep a reference
   try{
     const seen=[];                                            // normalized value-sets already surfaced or offered (dedup)
     (RESOLVES||[]).forEach(r=>{

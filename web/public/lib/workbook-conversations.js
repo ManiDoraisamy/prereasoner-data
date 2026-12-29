@@ -2,7 +2,7 @@
 // Classic script loaded before workbook.js; functions resolve workbook state from the shared global environment.
 
 function convId(){ try{ return sessionStorage.getItem('pr_conversation_id')||null; }catch(_){ return null; } }
-function urlConvId(){ const m=(location.pathname||'').match(/\/reason\/(c_[0-9a-f]{32})/i); return m?m[1]:null; }
+function urlConvId(){ const m=(location.pathname||'').match(/\/(?:reason|embed)\/(c_[0-9a-f]{32})/i); return m?m[1]:null; }
 // The address names a conversation this session does not hold: its link is being opened, or could not be. Such a page
 // holds no conversation, so nothing is asked on it (a deleted conversation's link kept the session's previous
 // conversation, and the follow-ups typed there went into it, 2026-12-14).
@@ -106,6 +106,7 @@ async function uploadedSource(token,question,force){
     if(typeof acceptedInputs==='function')acceptedInputs(cid);
     return {conversation_id:cid,source_hash:last.sourceHash};
   }
+  if(embedded())return storeSource(token);                    // the site it is embedded in sends the sheets, never the page
   let source;
   try{ source=await syncSheets(token,cid,question,fingerprint); }
   catch(e){
@@ -235,7 +236,7 @@ async function loadConversation(id){
     // mergedTurns): Home loaded no renderer and marked it done, so the reason page skipped its own read and a chat
     // opened from Home's history lacked a turn asked in another tab (the outside review of 238f100d, 2026-12-16).
     const merged=Array.isArray(j.turns)&&!!(window.PrereasonerTurnRenderer&&window.PrereasonerTurnRenderer.mergedTurns);
-    const fields={...conversationSourceFields(j),[SS.OWNER]:window.__uid||null,[SS.Q]:j.question||'',
+    const fields={...conversationSourceFields(j),[SS.OWNER]:window.__uid||(embedded()?'embedded':null),[SS.Q]:j.question||'',
       pr_conv_state:st?JSON.stringify(st):null,pr_orch_history:null,pr_conversation_id:id,pr_turns_read:merged?id:null};
     const stored=await SHEET_HANDOFF.put(SS.TABLES,ownSheets(j.tables),{current,fields});
     return stored&&current()?200:null;

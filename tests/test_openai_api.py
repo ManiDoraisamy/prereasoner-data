@@ -882,7 +882,7 @@ def test_the_engine_counts_an_api_keys_question_and_only_an_api_keys():
     httpd = Server(("127.0.0.1", 0), engine_server.H)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     try:
-        with patch.object(engine_server, "_verify_principal", lambda token: identities.get(token, (None, None))), \
+        with patch.object(engine_server, "_verify_principal", lambda token, conversation=None: identities.get(token, (None, None))), \
                 patch.object(api_usage.count_question, "__defaults__", (connect,)):
             assert post(KEY) == (200, {"questions": 1})
             assert post(KEY) == (200, {"questions": 2})

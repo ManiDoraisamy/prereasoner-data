@@ -266,7 +266,7 @@ function renderGrid(m){
   const cols=m.cols||[],rows=(m.rows||[]);
   const numeric=cols.map((_,ci)=>rows.length>0&&rows.every(r=>r[ci]===''||r[ci]==null||isNum(r[ci])));
   const shown=rows.slice(0,MAX_RENDER_ROWS);
-  const edit=(m.cls==='input'||m.cls==='master');            // input + master are EDITABLE; derived/reference are read-only but STILL navigable
+  const edit=editable(m);                                    // input + master are EDITABLE; derived/reference are read-only but STILL navigable
   // Provenance comes from the server's computation trace. Column names are never used
   // to guess origin: identical names can legitimately occur in uploads and references.
   const showProv=(m.cls==='deriv'||m.cls==='ref');
@@ -842,7 +842,7 @@ function renderRail(){
   if(box){
     THREAD=THREAD||shared.createThread(box,$('rail'));
     const parts=CHAT.map((t,index)=>({key:keyOf(t),html:shared.renderTurn({question:t.q,assistantHtml:archivedTurnHtml(t,index)})}));
-    parts.push({key:TURN_KEY,html:question?shared.renderTurn({question,assistantHtml:turnHtml()})
+    if(!awaitsQuestion()) parts.push({key:TURN_KEY,html:question?shared.renderTurn({question,assistantHtml:turnHtml()})
       :'<div class=turn-pair><div class="turn ai">'+turnHtml()+'</div></div>'});   // a page holding no conversation asks nothing
     if(SAVE_ERROR) parts.push({key:'save',html:shared.renderFailure(SAVE_ERROR,{label:'Save again',attrs:'onclick="saveAgain()"'})});
     THREAD.draw(parts); markOpened();
@@ -917,7 +917,8 @@ function adoptStoredInputs(){
 function cellEl(sid,r,c){ const body=document.querySelector('#sheetcard table.wb tbody'), row=body&&body.rows[r], el=row&&row.cells[c+1];
   return el&&el.dataset.sid===sid?el:null; }
 const onGrid=()=>{ const a=document.activeElement; return !!(a&&a.classList&&a.classList.contains('wbc')); };   // the keyboard and the clipboard are the grid's
-function sheetEditable(sid){ const sh=BOOK.find(s=>s.id===sid); return !!(sh&&(sh.cls==='input'||sh.cls==='master')); }   // read-only sheets navigate + copy, but never edit
+function editable(sh){ return !!sh&&(sh.cls==='input'||sh.cls==='master')&&!embedded(); }
+function sheetEditable(sid){ return editable(BOOK.find(s=>s.id===sid)); }   // read-only sheets navigate + copy, but never edit
 function markDirtySheet(sh){ if(!sh)return; if(sh.cls==='input'){ sh._edited=null; if(!EDITED){ EDITED=true; renderSourceStatus(); } keepInputEdits(); } else if(sh.cls==='master'){
   sh.dirty=true; const b=document.querySelector('.msave'); if(b)b.classList.add('dirty'); saveConvState(); } }
 function lastDataRow(sh){ return Math.max(0,(sh.rows||[]).length-1); }   // ranges/fills stop here; the trailing "new record" row is never multi-selected
@@ -1519,14 +1520,16 @@ function heard(){ HEARD=Date.now(); if(SLOW){ SLOW=false; renderRail(); } }
 // limit, LONGEST_MS). One nothing is heard of for QUIET_MS says it is taking longer, with a way to ask it again; and once
 // its request is no longer open, the turns the server keeps are read every LOOK_MS, for an end the trace never showed. The
 // page stopped listening after three minutes, and spun without end once anything at all had arrived (2026-12-24).
+// A page with no live trace (lib/embedded.js) reads them every few seconds: the kept turn is all it learns the end from.
+const followsTrace=()=>!!(window.__uid&&window.subscribeTurn);
 const QUIET_MS=180000, LOOK_MS=60000, LONGEST_MS=3600000, WATCH_MS=5000;
 function watchTurn(run){
-  const began=Date.now(); let looked=began; HEARD=began; SLOW=false;
+  const began=Date.now(), every=followsTrace()?LOOK_MS:WATCH_MS; let looked=began; HEARD=began; SLOW=false;
   const look=()=>{ if(RUN!==run||SETTLED||FAILMSG)return;
     const now=Date.now(), quiet=now-HEARD;
     if(now-began>=LONGEST_MS){ fail('the assistant is taking too long — please try again in a moment'); return; }
     if(quiet>=QUIET_MS&&!SLOW){ SLOW=true; renderRail(); }
-    if(!(ATTEMPT&&ATTEMPT.pending)&&quiet>=LOOK_MS&&now-looked>=LOOK_MS){ looked=now; takeKept(run); }
+    if(!(ATTEMPT&&ATTEMPT.pending)&&quiet>=every&&now-looked>=every){ looked=now; takeKept(run); }
     setTimeout(look,WATCH_MS); };
   setTimeout(look,WATCH_MS);
 }
@@ -1584,6 +1587,7 @@ function followAttempt(a,uid,run){
 // keeps the earlier answers it shows; their saved workbooks went with the chat. It failed every later question
 // (2026-12-24).
 function leaveDeletedChat(){
+  if(embedded()) throw Object.assign(new Error(CHAT_GONE),{way:'reload'});   // the site it is embedded in opens it again
   ['pr_conversation_id','pr_conv_state',SS.UPLOADED,SS.SOURCE_INFO,SS.RUNNING].forEach(k=>{ try{ sessionStorage.removeItem(k); }catch(_){} });
   try{ history.replaceState({},'','/reason'+executionQuery()); }catch(_){}
   CHAT.forEach(t=>{ t.analysis=null; });
@@ -1600,7 +1604,7 @@ async function startTurn(){
   try{ token=await window.ensureToken(); }
   catch(e){ if(RUN===myRun) fail(e&&e.message||e,{way:'reload'}); return; }
   const uid=window.__uid;
-  const streaming=!!(uid&&window.subscribeTurn);
+  const streaming=followsTrace();
   const newId=()=>(crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2));
   const parseBody=async r=>{ const t=await r.text(), j=t.trim().charAt(0)==='{'?JSON.parse(t):null;
     if(r.ok)return j;
@@ -1611,7 +1615,7 @@ async function startTurn(){
   // The sheets the question is asked on. A chat deleted meanwhile takes no sheets: they start a new one.
   const sheetsOf=async read=>{ try{ return await read(); }
     catch(e){ if(!e||!e.missing||RUN!==myRun)throw e; leaveDeletedChat(); return uploadedSource(token,question,true); } };
-  const unsent=(e,what)=>{ if(RUN===myRun) fail((e&&e.message)||what,{way:e&&e.held?'recalc':''}); };
+  const unsent=(e,what)=>{ if(RUN===myRun) fail((e&&e.message)||what,{way:e&&e.held?'recalc':(e&&e.way)||''}); };
   let source;
   try{ source=await sheetsOf(()=>uploadedSource(token,question)); }
   catch(e){ unsent(e,'the sheets could not be uploaded'); return; }
@@ -1622,7 +1626,7 @@ async function startTurn(){
   // request at 60 s while the turn runs on, and its answer then lands on the trace alone. The question names the
   // conversation's stored sheets. A 409 means they were replaced since (another tab, device or the sidebar synced newer
   // ones), a 404 that the chat was deleted: neither request ran, and what its trace says is not the turn's.
-  const send=async()=>{ const a=ATTEMPT={id:newId(),pending:true,began:false,erred:null,done:false};
+  const send=async()=>{ const a=ATTEMPT={id:newId(),pending:true,began:false,erred:null,done:false}, sentAt=Date.now();
     if(streaming) followAttempt(a,uid,myRun);
     keepRunning(a.id); heard();
     let r=null,j=null;
@@ -1635,6 +1639,7 @@ async function startTurn(){
     if(moved||gone){ retire(a); keepRunning(null); }
     else if(r&&r.ok) sentEditBase();                          // the question was taken on the sheets the turn sent
     a.pending=false;
+    a.cut=r?r.status===504:Date.now()-sentAt>shared.TRACE_START_MS;   // the gateway or the network ended it, and the turn runs on
     return {a,j,moved,gone}; };
   // Refused for its sheets, the question is asked once more: a turn carrying the person's own edit uploads the page's
   // sheets, any other asks on the store's, which the page then shows (storeSource); it uploaded its own older copy over the
@@ -1643,8 +1648,8 @@ async function startTurn(){
   const ENDED={};                                             // the turn already ended with its own word
   const asked=async()=>{ let sent=await send();
     if(RUN===myRun&&(sent.moved||sent.gone)){
-      if(sent.gone) leaveDeletedChat();
-      try{ source=await sheetsOf(()=>sent.gone||ownEdit?uploadedSource(token,question,true):storeSource(token)); }
+      try{ if(sent.gone) leaveDeletedChat();
+        source=await sheetsOf(()=>sent.gone||ownEdit?uploadedSource(token,question,true):storeSource(token)); }
       catch(e){ unsent(e,'the sheets could not be read'); return ENDED; }
       if(RUN!==myRun)return ENDED;
       STATUS='Understanding your question…'; renderRail();
@@ -1661,7 +1666,7 @@ async function startTurn(){
   const unanswered=error=>{ const a=ATTEMPT;
     if(error) fail(error);
     else if(a&&a.done) endFromServer(myRun);
-    else if(!streaming) fail(NO_RESPONSE);
+    else if(!streaming){ if(!(a&&a.cut)) fail(NO_RESPONSE); }   // watchTurn takes the answer the server keeps
     else if(!(a&&a.began)) setTimeout(()=>{ if(live()&&!FAILMSG&&!(ATTEMPT&&ATTEMPT.began)) fail(NO_RESPONSE); }, shared.TRACE_START_MS); };
   // The request's own body ({reply, traces, history}): the authoritative history, and the end of a turn with no trace.
   asked().catch(()=>null).then(j=>{ if(RUN!==myRun||REVISED||j===ENDED)return;   // a body later than the retry's answer has nothing to add
@@ -1708,7 +1713,7 @@ function resumeTurn(kept,restored){
   if(kept.failed||!kept.id){ startRun(); return; }
   const run=++RUN, uid=window.__uid;
   ATTEMPT={id:kept.id,pending:false,began:false,erred:null,done:false,resumed:true};
-  if(!(uid&&window.subscribeTurn)){ endFromServer(run,NO_RESPONSE); return; }
+  if(!followsTrace()){ watchTurn(run); return; }
   UNSUB=()=>retire(ATTEMPT);
   followAttempt(ATTEMPT,uid,run);
   setTimeout(()=>{ if(RUN===run&&!SETTLED&&!FAILMSG&&!(ATTEMPT&&ATTEMPT.began)) endFromServer(run,NO_RESPONSE); }, shared.TRACE_START_MS);
@@ -1962,7 +1967,8 @@ function sendChat(){
   const box=$('chatq'); const q=(box&&box.value||'').trim();
   if(!q||!canFollowUp())return;                               // one run at a time, into this page's own conversation (the send button's gate)
   ONESHOT_USE=null;                                           // an ordinary question returns to the deployment default
-  archiveTurn();
+  if(!awaitsQuestion()) archiveTurn();
+  firstQuestionAsked();
   box.value='';
   question=q; try{ sessionStorage.setItem(SS.Q,q); }catch(_){}
   resetRun(); paint(); toEnd();
@@ -2038,7 +2044,8 @@ async function run(){
     // Not opened: this page shows nothing of the session's previous conversation (its question, its sheets) and asks
     // nothing (canFollowUp), so a follow-up typed here cannot go into it.
     question=''; SHEETS.length=0; bindConversationList();
-    if(status===404){
+    if(embedded()) fail(status===404?CHAT_GONE:status===401?PAGE_ENDED:'This chat could not be loaded. Check your connection, then try again.',{way:'reload'});
+    else if(status===404){
       // Deleted, or never this account's (the server answers both alike): the session forgets the conversation it held.
       ['pr_conversation_id','pr_conv_state','pr_orch_history'].forEach(k=>{ try{ sessionStorage.removeItem(k); }catch(_){} });
       fail('This chat was not found. It may have been deleted, or belong to another account.',{way:'home'});
@@ -2063,7 +2070,7 @@ async function run(){
   // restore ORCH context ONLY when resuming an existing conversation (same guard the snapshot restore uses
   // below) — a fresh conversation must never inherit another conversation's transcript.
   try{ if(convId()){ const h=sessionStorage.getItem('pr_orch_history'); if(h){ const a=JSON.parse(h); if(Array.isArray(a)) HISTORY=a; } } }catch(_){}
-  wireChat(); wireGrid(); setHeaderTitle(question); seedInputs(); MASTER_READY=loadMaster();
+  wireChat(); wireGrid(); setHeaderTitle(question); seedInputs(); if(!embedded()) MASTER_READY=loadMaster();
   window.addEventListener('beforeunload', e=>{ if(BOOK.some(s=>s.cls==='master'&&s.dirty)){ e.preventDefault(); e.returnValue=''; } });  // guard unsaved master edits
   // RESTORE the saved snapshot (turns + derived sheets + result) instead of re-running the model. Only when it
   // belongs to THIS conversation; otherwise fall through to a fresh run (a brand-new conversation, or no snapshot yet).
@@ -2107,8 +2114,10 @@ async function run(){
     dropRunning();                                            // answered while the page was away: its answer is on the screen
   }
   if(!restored){
-    if(urlConvId())await recoverStoredAnalysis();
+    if(embedded()) awaitQuestion();
+    else if(urlConvId())await recoverStoredAnalysis();
     else startRun();  // A fresh Home submission can already have a pre-synced id in sessionStorage.
   }
+  if(embedded()) takeNewerSheets();
 }
 try{ fetch(ENDPOINT,{method:'GET',cache:'no-store'}).catch(()=>{}); }catch(_){}   // pre-warm the scale-to-zero backend

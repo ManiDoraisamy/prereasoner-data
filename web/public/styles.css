@@ -251,6 +251,8 @@ table.wb{border-collapse:separate;border-spacing:0;font-size:13px}
 .railscroll{flex:1;min-height:0;overflow-y:auto;padding:20px 16px 24px}
 .railscroll::-webkit-scrollbar{width:8px}.railscroll::-webkit-scrollbar-thumb{background:#d9d5e3;border-radius:6px}
 .askbar{flex:0 0 auto;padding:0 16px 16px}
+/* In a frame on another site (lib/embedded.js): the sheets and the chat alone, under the site's own header. */
+.embedded :is(.hdr,.drawer,.drawer-backdrop){display:none}
 /* what the page says of a turn, above its answer: cells taken from another copy of the sheets, a workbook that would not open */
 .turn-note{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--pr-quiet);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .turn-note.after{margin:12px 0 0}

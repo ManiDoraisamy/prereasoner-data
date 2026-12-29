@@ -80,7 +80,7 @@ def test_two_questions_run_at_once_each_on_its_own_stream():
 
     try:
         with (
-            patch.object(server, "_verify_principal", lambda token: (token, token)),
+            patch.object(server, "_verify_principal", lambda token, conversation=None: (token, token)),
             patch.object(server, "resolve_conversation", lambda *_args: "c_" + "0" * 32),
             patch.object(server.master, "relevant_tables", lambda *_args: {"tables": [], "warnings": []}),
             patch.object(server, "emitter", emitter),
@@ -405,7 +405,7 @@ def test_a_question_reads_the_tab_in_view_and_a_failed_decisions_call_is_retryab
 
     try:
         with (
-            patch.object(server, "_verify_principal", lambda token: (token, token)),
+            patch.object(server, "_verify_principal", lambda token, conversation=None: (token, token)),
             patch.object(server, "resolve_conversation", lambda *_args: "c_" + "0" * 32),
             patch.object(server.master, "relevant_tables", lambda *_args: {"tables": [], "warnings": []}),
             patch.object(server, "emitter", lambda *_args: (lambda *a, **k: None)),

@@ -11,6 +11,7 @@ const referenceSource = fs.readFileSync(
 // The upload limits load before the page's conversation code (reason.html), whose sync sends through their syncBody.
 const conversationSource = fs.readFileSync(path.join(__dirname, '..', 'public', 'lib', 'upload-limits.js'), 'utf8') + '\n'
   + fs.readFileSync(path.join(__dirname, '..', 'public', 'lib', 'workbook-conversations.js'), 'utf8');
+const embeddedSource = fs.readFileSync(path.join(__dirname, '..', 'public', 'lib', 'embedded.js'), 'utf8');
 const workbookSource = fs.readFileSync(
   path.join(__dirname, '..', 'public', 'lib', 'workbook.js'), 'utf8');
 const turnRendererSource = fs.readFileSync(
@@ -49,7 +50,7 @@ const context = {
   // lib/shared.js's handoff, with nothing waiting in IndexedDB (the browser specs cover the large path).
   SHEET_HANDOFF: {waiting: () => false, get: async () => null, put: async () => {}, clear: async () => {}},
   forgetInputEdits: async () => { storage.delete('edits_of'); },
-  API_BASE: '',
+  API_BASE: '', embedded: () => false,
   parseCSV: () => ({cols: [], rows: [], lines: []}),
   confirm: () => true,
   __finish: finish,
@@ -747,7 +748,7 @@ async function linkedPage(answer, extra = {}, scenario = {}) {
         for(const [k,v] of Object.entries(fields))if(v==null)storage.delete(k);else storage.set(k,v);
         return true;
       }},
-    API_BASE: '', parseCSV: () => ({cols: [], rows: [], lines: []}),
+    API_BASE: '', embedded: () => false, parseCSV: () => ({cols: [], rows: [], lines: []}),
     confirm: () => true, addEventListener() {}, requestAnimationFrame: fn => fn(), ResizeObserver: class { observe() {} },
     fetch: async (url, init) => {
       requests.push({url, body: init && init.body ? String(init.body) : ''});
@@ -776,6 +777,7 @@ async function linkedPage(answer, extra = {}, scenario = {}) {
   vm.runInContext(turnRendererSource, page, {filename: 'turn-renderer.js'});
   vm.runInContext(referenceSource, page, {filename: 'workbook-reference.js'});
   vm.runInContext(conversationSource, page, {filename: 'workbook-conversations.js'});
+  vm.runInContext(embeddedSource, page, {filename: 'embedded.js'});
   vm.runInContext(workbookSource, page, {filename: 'workbook.js'});
   const start = page.startRun;
   let launched;

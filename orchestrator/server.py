@@ -4,6 +4,7 @@ Routes:
   POST /chat        {message, tables, history} + optional Bearer  -> {reply, traces, history}
   POST /v1/chat/completions   OpenAI-compatible chat completions for an API key (orchestrator/openai_api.py)
   GET  /v1/models             the model those serve, as a router's provider feed reads it
+  POST /v1/pages              the link that opens an API key's session in the web app's page, for a frame in its site
   GET  /healthz     liveness
   ANY  /api/**      proxied to the engine (ENGINE_BASE_URL) — pre-warm pings, direct engine calls
   GET  /...         static files from web/public (the chat UI); / -> index.html
@@ -29,7 +30,7 @@ from pathlib import Path
 
 import httpx
 
-from engine import config, dataset_attestation, llm
+from engine import config, dataset_attestation, llm, page_token
 from engine.numeric import json_dumps
 from engine.request_limits import (
     JSONBodyError, RequestBody, RequestGate, body_encoding, cors_headers, parse_content_length, read_json_object,
@@ -179,6 +180,8 @@ class H(BaseHTTPRequestHandler):
             self._chat()
         elif path.rstrip("/") == "/v1/chat/completions":
             self._completions()
+        elif path.rstrip("/") == "/v1/pages":
+            self._page()
         elif path.startswith("/api/"):
             self._proxy_api("POST")
         else:
@@ -190,8 +193,10 @@ class H(BaseHTTPRequestHandler):
         from orchestrator.suggestions import validate_schema, starter_questions
         lease = None
         try:
+            token = self._bearer()
+            page = page_token.conversation_of(token)         # the names of columns belong to no conversation
             try:
-                uid, _ = verified_identity(self._bearer())
+                uid, _ = verified_identity(token, page)
             except Exception:  # noqa: BLE001 - same verification boundary as chat
                 uid = None
             if not uid:
@@ -209,7 +214,7 @@ class H(BaseHTTPRequestHandler):
                 cached = _SUGGESTIONS.get(key)
             if cached and cached[0] > time.monotonic():
                 self._send(200, json_dumps(cached[1])); return
-            lease, retry_after, reason = SUGGESTION_GATE.acquire(uid)
+            lease, retry_after, reason = SUGGESTION_GATE.acquire(_person(uid, page))
             if lease is None:
                 self._send(429, json_dumps({"error": "suggestion request budget exceeded", "reason": reason}),
                            retry_after=retry_after); return
@@ -253,6 +258,7 @@ class H(BaseHTTPRequestHandler):
             except RequestValidationError as exc:
                 self._send(exc.status_code, json_dumps({"error": str(exc)})); return
             token = self._bearer()
+            page = conversation_id if page_token.is_page_token(token) else None
             # AUTH GATE (required): run_chat drives Gemini inference billed to the operator, so demand a verified
             # identity BEFORE any work — otherwise an anonymous caller is denial-of-wallet. In local dev the engine's
             # AUTH_TEST_SUB makes verified_identity accept without a token, so this is a no-op there; in prod it
@@ -262,7 +268,7 @@ class H(BaseHTTPRequestHandler):
             # and the dataset attestation.
             try:
                 from engine.auth import verified_identity
-                uid, _google_sub = verified_identity(token)
+                uid, _google_sub = verified_identity(token, conversation_id)
             except Exception as e:                           # noqa: BLE001
                 print(f"orchestrator auth verify failed: {type(e).__name__}", flush=True)
                 uid = None
@@ -272,14 +278,15 @@ class H(BaseHTTPRequestHandler):
                 self._send(503, json_dumps({
                     "error": "assistant processing is unavailable for this request"
                 })); return
-            lease, retry_after, reason = CHAT_GATE.acquire(uid)
+            lease, retry_after, reason = CHAT_GATE.acquire(_person(uid, page))
             if lease is None:
                 self._send(429, json_dumps({"error": "chat request budget exceeded", "reason": reason}),
                            retry_after=retry_after)
                 return
             # LIVE TRACE: stream this turn under /runs/{uid}/{turnId} — the SAME verified uid the browser subscribes
             # to (never client-supplied). Each engine call is announced there. Best-effort; a no-op if RTDB is absent.
-            if turn_id and uid:
+            # An embedded page holds no Firebase sign-in to read it with.
+            if turn_id and uid and not page:
                 try:
                     from engine.trace import emitter
                     emit = emitter(uid, turn_id)
@@ -305,7 +312,11 @@ class H(BaseHTTPRequestHandler):
                                   turn=settled_turn(message, res))
             if kept is not None:
                 res = {**res, "kept": kept}
-            self._send(200, json_dumps(res))
+            try:
+                self._send(200, json_dumps(res))
+            finally:                                         # answered and kept, whether or not the gateway still waited
+                if page and not retry:
+                    _count_page_question(res, token, uid, page)
         except RequestValidationError as exc:
             # The turn names an analysis its conversation does not hold: nothing was asked, and nothing is kept.
             if emit:
@@ -353,6 +364,33 @@ class H(BaseHTTPRequestHandler):
     # ---------- /v1/chat/completions ----------
     def _api_error(self, status, message, kind="invalid_request_error", code=None, retry_after=None):
         self._send(status, json_dumps(openai_api.error_body(status, message, kind, code)), retry_after=retry_after)
+
+    def _page(self):
+        """POST /v1/pages {session_id}: the link that opens the calling API key's session in the web app's own page, its
+        sheets, steps and chat, for a frame in the caller's site: ``path`` on the web app's address, its token after the
+        ``#``, which no server is sent (engine/page_token.py), and ``expires_at``. An API key's alone: a page token makes
+        no other. 404 (``session_not_found``) until the session holds a table."""
+        from engine.auth import is_api_principal, verified_identity
+        try:
+            token = self._bearer()
+            uid, _ = verified_identity(token)
+            if not is_api_principal(uid):
+                self._api_error(401, "a valid API key is required", "authentication_error", "invalid_api_key"); return
+            body = self._read_json()
+            if body is None:
+                return
+            key = openai_api.session_key(body, self.headers)
+            if key is None:
+                self._api_error(400, "session_id is required: it names the chat that holds the tables"); return
+            page = asyncio.run_coroutine_threadsafe(engine_client.call_page(
+                key, base_url=config.ENGINE_BASE_URL, token=token,
+            ), _LOOP).result(timeout=CHAT_TIMEOUT_SECONDS)
+            self._send(200, json_dumps({"object": "page", "path": f"/embed/{page['conversation_id']}#{page['token']}",
+                                        "expires_at": page["expires_at"]}))
+        except Exception as exc:                             # noqa: BLE001
+            status, kind, message, code = _api_failure(exc)
+            print(f"orchestrator page failed: {type(exc).__name__}", flush=True)
+            self._api_error(status, message, kind, code, retry_after=5 if status == 503 else None)
 
     def _completions(self):
         """OpenAI-compatible chat completions for an API key: the web chat's own turn over the tables the request
@@ -582,14 +620,30 @@ async def _api_turn(message, files, history, key, whole, token, uid, deliver):
         deliver(("done", None))
 
 
-async def _count_question(result, token, uid) -> None:
+def _person(uid, page):
+    """Whom a request gate counts for: the signed-in user, or, on an embedded page, its chat (``page``, the conversation
+    its token opens), since one API key stands behind every page of its caller's site."""
+    return f"{uid} {page}" if page else uid
+
+
+def _count_page_question(res, token, uid, page) -> None:
+    """Count an embedded page's question for its API key, as _api_turn counts one: once, when the question's own turn is
+    answered (its retry is the same question's). The reply has gone by then: nothing here fails it."""
+    try:
+        asyncio.run_coroutine_threadsafe(_count_question(openai_api.terminal_result(res), token, uid, page), _LOOP).result(
+            timeout=2 * engine_client.QUESTION_COUNT_TIMEOUT)
+    except Exception as exc:                                 # noqa: BLE001 - the answer is delivered
+        print(f"orchestrator page question not counted: {type(exc).__name__}", flush=True)
+
+
+async def _count_question(result, token, uid, page=None) -> None:
     """Count the turn's question for the API key when ``result``, the reply that stands at its end, is an answer. The
     reply has been delivered by then, so a count the engine refuses is logged and never fails the turn."""
     from engine.auth import is_api_principal
     if result is None or result.get("status") != "answered" or not is_api_principal(uid):
         return
     try:
-        await engine_client.call_question_count(base_url=config.ENGINE_BASE_URL, token=token)
+        await engine_client.call_question_count(conversation_id=page, base_url=config.ENGINE_BASE_URL, token=token)
     except engine_client.EngineStatusError as exc:
         print(f"orchestrator api question count failed: HTTP {exc.status}", flush=True)
 

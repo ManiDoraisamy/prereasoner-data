@@ -47,6 +47,7 @@ from engine import (
     dataset_attestation,
     dataset_semantics,
     master,
+    page_token,
     request_timing,
 )
 from engine.analysis import (
@@ -76,6 +77,7 @@ from engine.conversations import (
     get_analysis_revision,
     get_analysis_turn,
     get_conversation,
+    keyed_conversation_id,
     keyed_source,
     list_analyses,
     load_dataset_ops,
@@ -402,7 +404,8 @@ class H(BaseHTTPRequestHandler):
     # ---------------- conversation list / re-open (auth required; ownership-scoped) ----------------
     def _get_conversations(self, path, qs):
         try:
-            sub, _uid = _verify_principal(_bearer(self.headers, None))
+            cid = (qs.get("id") or [""])[0] if path in ("/api/conversation", "/api/conversation/turns") else None
+            sub, _uid = _verify_principal(_bearer(self.headers, None), cid)
             if not sub:
                 self._send(401, json_dumps({"error": "sign in required"})); return
             if path == '/api/conversation/quota':
@@ -419,7 +422,6 @@ class H(BaseHTTPRequestHandler):
                 except ValueError as exc:
                     self._send(400, json_dumps({"error": str(exc)})); return
                 self._send(200, json_dumps(page)); return
-            cid = (qs.get("id") or [""])[0]
             try:
                 if path == "/api/conversation/turns":
                     self._send(200, json_dumps({"conversation_id": cid, **TURNS.turns(sub, cid)})); return
@@ -433,10 +435,10 @@ class H(BaseHTTPRequestHandler):
     def _get_analyses(self, path, qs):
         """List named workbooks or load one exact, ownership-scoped revision."""
         try:
-            sub, _uid = _verify_principal(_bearer(self.headers, None))
+            conversation_id = (qs.get("conversation_id") or [""])[0]
+            sub, _uid = _verify_principal(_bearer(self.headers, None), conversation_id)
             if not sub:
                 self._send(401, json_dumps({"error": "sign in required"})); return
-            conversation_id = (qs.get("conversation_id") or [""])[0]
             if path == "/api/analyses":
                 named = (qs.get("source_hash") or [""])[0]
                 if named:
@@ -525,7 +527,7 @@ class H(BaseHTTPRequestHandler):
             req = self._read_json()
             if req is None:
                 return
-            sub, uid = _verify_principal(_bearer(self.headers, req))
+            sub, uid = _verify_principal(_bearer(self.headers, req), req.get("id"))
             if not sub:
                 self._send(401, json_dumps({"error": "sign in required"})); return
             try:
@@ -548,7 +550,7 @@ class H(BaseHTTPRequestHandler):
             req = self._read_json()
             if req is None:
                 return
-            sub, _uid = _verify_principal(_bearer(self.headers, req))
+            sub, _uid = _verify_principal(_bearer(self.headers, req), req.get("id"))
             if not sub:
                 self._send(401, json_dumps({"error": "sign in required"})); return
             try:
@@ -650,13 +652,14 @@ class H(BaseHTTPRequestHandler):
             self._send(500, json_dumps({"error": "internal server error"}))
 
     def _post_api_question(self):
-        """POST /api/usage/question counts one answered question for the calling API key (engine/api_usage.py): the
-        chat service's chat completions call it once a turn delivers an answer, having no database of their own."""
+        """POST /api/usage/question counts one answered question for the calling API key (engine/api_usage.py), or for the
+        key of the embedded page whose ``conversation_id`` it names: the chat service calls it once a turn delivers an
+        answer, having no database of its own."""
         try:
             req = self._read_json()
             if req is None:
                 return
-            sub, _uid = _verify_principal(_bearer(self.headers, req))
+            sub, _uid = _verify_principal(_bearer(self.headers, req), req.get("conversation_id"))
             if not sub:
                 self._send(401, json_dumps({"error": "sign in required"})); return
             if not is_api_principal(sub):
@@ -665,6 +668,35 @@ class H(BaseHTTPRequestHandler):
             self._send(200, json_dumps({"questions": count_question(sub)}))
         except Exception as exc:  # noqa: BLE001
             print(f"api question count failed: {type(exc).__name__}", flush=True)
+            self._send(500, json_dumps({"error": "internal server error"}))
+
+    def _post_conv_page(self):
+        """POST /api/conversation/page {conversation_key} -> {conversation_id, token, expires_at}: the page token
+        (engine/page_token.py) that opens the calling API key's chat of that key in the web app's page. 404 where the
+        chat holds no table: there is nothing to open yet."""
+        try:
+            req = self._read_json()
+            if req is None:
+                return
+            sub, _uid = _verify_principal(_bearer(self.headers, req))
+            if not sub:
+                self._send(401, json_dumps({"error": "sign in required"})); return
+            if not is_api_principal(sub):
+                self._send(403, json_dumps({"error": "a page is made for an API key's chat"})); return
+            try:
+                conversation_id = keyed_conversation_id(sub, req.get("conversation_key"))
+            except ValueError as exc:
+                self._send(400, json_dumps({"error": str(exc)})); return
+            if not keyed_source(sub, req["conversation_key"])[0]:
+                self._send(404, json_dumps({"error": "this session holds no table: send its tables first",
+                                            "code": "session_not_found"})); return
+            minted = page_token.mint(sub, conversation_id)
+            if minted is None:
+                self._send(503, json_dumps({"error": "pages are unavailable on this deployment"})); return
+            token, expires_at = minted
+            self._send(200, json_dumps({"conversation_id": conversation_id, "token": token, "expires_at": expires_at}))
+        except Exception as exc:  # noqa: BLE001
+            print(f"conversation page failed: {type(exc).__name__}", flush=True)
             self._send(500, json_dumps({"error": "internal server error"}))
 
     def _post_sheet_session(self, path):
@@ -750,6 +782,8 @@ class H(BaseHTTPRequestHandler):
             self._post_conv_turn()
         elif path == "/api/conversation/sync":
             self._post_conv_sync()
+        elif path == "/api/conversation/page":
+            self._post_conv_page()
         elif path == "/api/usage/question":
             self._post_api_question()
         elif path in (
@@ -926,11 +960,15 @@ class H(BaseHTTPRequestHandler):
                 self._send(exc.status_code, json_dumps({"error": str(exc)})); return
             if not self.headers.get("X-Request-Id"):
                 request_timing.set_request_id(req.get("jobId"))   # jobId already ties a call to its chat turn
-            sub, uid = _verify_principal(_bearer(self.headers, req))   # sub = VERIFIED user id (auth); uid = RTDB /runs key
+            token = _bearer(self.headers, req)
+            sub, uid = _verify_principal(token, req.get("conversation_id"))   # sub = VERIFIED user id (auth); uid = RTDB /runs key
             if not sub:
                 self._send(401, json_dumps({"error": "sign in required (no valid Google token)"}))
                 return
             snapshot = req.get("source_hash")
+            if not snapshot and page_token.is_page_token(token):
+                # The tables of an embedded page's chat are its API key's to send: a page only asks over them.
+                self._send(400, json_dumps({"error": "a page asks over the sheets its chat holds"})); return
             if snapshot:
                 # A question that names stored sheets (upload once) is checked before it claims its jobId:
                 # a replaced snapshot answers 409, and the client's one re-send, with the new hash under the

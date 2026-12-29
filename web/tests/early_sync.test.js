@@ -133,7 +133,7 @@ function page({ signedIn = true, sample = false } = {}) {
   async function opened(withRenderer, turns, tables = []) {
     const handed = [];
     const context = vm.createContext({ JSON, Object, Array, Map, String, Number, location: { pathname: '/', search: '' },
-      API_BASE: 'https://engine.test', SS: { TABLES: 'pr_tables', Q: 'pr_q' }, conversationSourceFields: () => ({}),
+      API_BASE: 'https://engine.test', embedded: () => false, SS: { TABLES: 'pr_tables', Q: 'pr_q' }, conversationSourceFields: () => ({}),
       SHEET_HANDOFF: { put: async (_key, sheets, { fields }) => { handed.push(fields); handed.push(sheets); return true; } },
       window: { ensureToken: async () => 'token' },
       fetch: async () => ({ ok: true, json: async () => ({ conversation_id: 'c_1', question: 'q', tables,

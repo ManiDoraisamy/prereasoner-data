@@ -5,6 +5,27 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A site shows a session in the app's own page, opened by a token, not in a copy of it (2026-12-29)
+
+The first site to use the API's sessions drew its own chat from the replies: a list of messages, the mark's reason and the
+query as text. The owner refused it on sight ("this stupid replicated chat which does nothing useful for reasoning"): the
+sheets and the steps are the product, and no reply carries them. He asked for the app's own chat and sheets, embedded, opened
+with a generated token.
+
+**Decision.**
+
+- **The page is `reason.html`**, served at `/embed/` as well, with what only a signed-in person has left out (the account,
+  the list of chats, saved references, editing). No second page and no kit to build one with.
+- **The token opens one conversation and nothing else** (`engine/page_token.py`). The identity check takes the
+  conversation a request names, and a handler that does not pass one refuses every page token, so a route written later is
+  closed to pages until it says otherwise (`tests/test_embedded_page.py` names each route as one or the other). The key
+  itself never reaches a browser, dropping the key ends its pages, and nothing is stored.
+- **It carries no Firebase sign-in**, so it has no live trace: signing one in for a frame needs an account per page and a
+  signing permission on the service, for the seconds between a step and the answer. The kept turn ends a request the
+  gateway cut.
+- **Any site may frame `/embed/`** and only the Office hosts the other pages: without its token the page shows nothing, and
+  a list of sites would be a setting to keep for each caller.
+
 ## The mark is read on a sample no rule was written from, which is held to no reference (2026-12-28)
 
 The mark formula is fitted on answers the builders read (dev's, and from 43e861ce the find sets'), and the rules are

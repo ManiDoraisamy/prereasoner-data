@@ -186,7 +186,7 @@ def test_dimension_requests_run_side_by_side():
 
     originals = (server._verify_principal, server.DIM_RATE, server.DIM_MODEL)
     try:
-        server._verify_principal = lambda _token: ("tester", "uid")
+        server._verify_principal = lambda _token, conversation=None: ("tester", "uid")
         server.DIM_RATE = SimpleNamespace(allow=lambda _key: (True, 0))
         server.DIM_MODEL = SimpleNamespace(analyze=analyze)
         workers = [threading.Thread(target=handler()._post_dimension) for _ in range(2)]

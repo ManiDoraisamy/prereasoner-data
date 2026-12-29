@@ -277,14 +277,37 @@ async def call_conversation_sync(tables: list[dict], *, conversation_key: str, q
     return r.json()
 
 
-async def call_question_count(*, base_url: str | None = None, token: str | None = None,
-                              timeout: float | None = None, client: httpx.AsyncClient | None = None) -> int:
-    """Count one answered question for the API key ``token`` (engine/api_usage.py); returns the key's questions.
-    Raises EngineStatusError when the engine does not count it."""
+async def call_page(conversation_key: str, *, base_url: str | None = None, token: str | None = None,
+                    timeout: float | None = None, client: httpx.AsyncClient | None = None) -> dict[str, Any]:
+    """The page token of the API key ``token``'s chat ``conversation_key`` (engine/page_token.py): {conversation_id, token,
+    expires_at}. Raises StoredSourceError where the chat holds no table (404) or its key is refused (400),
+    EngineStatusError on another refusal."""
     base = (base_url or _engine_base_url()).rstrip("/")
     try:
         async with _http(client, timeout) as http:
-            r = await _send(http, "POST", f"{base}/api/usage/question", json={},
+            r = await _send(http, "POST", f"{base}/api/conversation/page", json={"conversation_key": conversation_key},
+                            headers=_headers(token, None), timeout=timeout or DEFAULT_TIMEOUT)
+    except httpx.HTTPError as e:
+        raise EngineStatusError(503, f"could not reach the Prereasoner engine at {base}: {e}") from e
+    if r.status_code in (400, 404):
+        refusal = r.json()
+        raise StoredSourceError(r.status_code, str(refusal.get("error") or ""), code=str(refusal.get("code") or ""))
+    if r.status_code != 200:
+        raise EngineStatusError(r.status_code)
+    return r.json()
+
+
+async def call_question_count(*, conversation_id: str | None = None, base_url: str | None = None,
+                              token: str | None = None, timeout: float | None = None,
+                              client: httpx.AsyncClient | None = None) -> int:
+    """Count one answered question for the API key ``token`` (engine/api_usage.py), or for the key of the page token
+    ``token`` opens ``conversation_id`` with; returns the key's questions. Raises EngineStatusError when the engine does
+    not count it."""
+    base = (base_url or _engine_base_url()).rstrip("/")
+    try:
+        async with _http(client, timeout) as http:
+            r = await _send(http, "POST", f"{base}/api/usage/question",
+                            json={"conversation_id": conversation_id} if conversation_id else {},
                             headers=_headers(token, None), timeout=timeout or QUESTION_COUNT_TIMEOUT)
     except httpx.HTTPError as e:
         raise EngineStatusError(503, f"could not reach the Prereasoner engine at {base}: {e}") from e

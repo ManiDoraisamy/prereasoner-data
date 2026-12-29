@@ -10,6 +10,10 @@ An API key (API_KEY_PREFIX, the OpenAI-compatible chat completions: orchestrator
 hashes the deployment configures (engine.config.api_key_hashes) as the principal API_PRINCIPAL_PREFIX + its name, in
 both services alike: the chat service checks it, then passes it to the engine as a browser passes its token.
 
+A page token (engine/page_token.py) verifies as the principal of the API key it was made for, on the one conversation it
+names alone: a handler that serves an embedded page passes the ``conversation`` its request names, and everywhere else the
+token is nobody's.
+
 Non-prod bypass: AUTH_TEST_SUB -> fixed sub, skips token verification (test-only).
 """
 from __future__ import annotations
@@ -17,6 +21,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 
+from engine import page_token
 from engine.config import api_key_hashes, auth_test_sub
 
 _FB_AUTH = None
@@ -41,9 +46,10 @@ def is_api_principal(user_id) -> bool:
     return isinstance(user_id, str) and user_id.startswith(API_PRINCIPAL_PREFIX)
 
 
-def verified_identity(token):
-    """Verify a Firebase ID token or an API key; return (firebase_uid, google_sub) or (None, None). No database. An
-    API key's identity is its principal, with no Google subject."""
+def verified_identity(token, conversation=None):
+    """Verify a Firebase ID token, an API key or, on the ``conversation`` the request names, a page token; return
+    (firebase_uid, google_sub) or (None, None). No database. An API key's identity is its principal, with no Google
+    subject, and a page's is its key's."""
     test = auth_test_sub()
     if test:
         return test, test
@@ -51,6 +57,9 @@ def verified_identity(token):
         return None, None
     if isinstance(token, str) and token.startswith(API_KEY_PREFIX):
         principal = api_key_principal(token)
+        return (principal, None) if principal else (None, None)
+    if page_token.is_page_token(token):
+        principal = page_token.principal_for(token, conversation)
         return (principal, None) if principal else (None, None)
     global _FB_AUTH
     if _FB_AUTH is None:
@@ -74,15 +83,15 @@ def verified_identity(token):
     return str(uid), (str(g[0]) if g else None)
 
 
-def _verify_principal(token):
-    """Verify a Firebase ID token; return (storage_principal, firebase_uid) or (None, None).
+def _verify_principal(token, conversation=None):
+    """Verify a request's token (verified_identity); return (storage_principal, firebase_uid) or (None, None).
     Existing Google users retain their Google subject as the storage principal; users without a Google
     identity use a server-recorded Firebase UID mapping. RTDB remains keyed by the verified Firebase UID.
     Engine only: the mapping lives in Postgres."""
     test = auth_test_sub()
     if test:
         return test, test
-    uid, google_sub = verified_identity(token)
+    uid, google_sub = verified_identity(token, conversation)
     if not uid:
         return None, None
     return _storage_principal(uid, google_sub), uid

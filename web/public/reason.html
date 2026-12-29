@@ -5,8 +5,10 @@
 <!-- The fonts are loaded beside the page: it stayed blank, its scripts waiting, for as long as Google's list of them was slow (2026-12-24). -->
 <link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-<link rel=stylesheet href="/styles.css?v=18">
-<link rel=stylesheet href="/lib/conversation.css?v=8">
+<link rel=stylesheet href="/styles.css?v=19">
+<link rel=stylesheet href="/lib/conversation.css?v=9">
+<!-- In a frame on another site (lib/embedded.js) the page is the sheets and the chat alone. -->
+<script>document.documentElement.classList.toggle('embedded',location.pathname.startsWith('/embed/'))</script>
 </head><body class=app>
 <!-- The read-only WORKBOOK (shared logic: lib/workbook.js; shared styles: styles.css).
      Green sheets = the user's tables (the AI never writes here). Blue sheets = one per
@@ -39,7 +41,7 @@
     </div>
     <div class=rail>
       <div class=railhead id=railhead role=status hidden><span id=syncnote></span><button class=turn-action id=syncstate type=button hidden>Recalculate</button></div>
-      <div class=railscroll id=rail><div class=thread id=thread></div></div>
+      <div class=railscroll id=rail><div id=starters hidden></div><div class=thread id=thread></div></div>
       <div class=askbar><div class=composer>
         <textarea id=chatq rows=1 placeholder="Ask a follow-up" aria-label="Ask a follow-up"></textarea>
         <button class=composer-send id=chatsend type=button aria-label=Send disabled><svg viewBox="0 0 24 24" aria-hidden=true><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
@@ -47,7 +49,7 @@
     </div>
   </div>
 </div>
-<script src="/lib/shared.js?v=4"></script>
+<script src="/lib/shared.js?v=5"></script>
 <script src="/lib/result-wire.js"></script>
 <script src="/lib/turn-renderer.js?v=14"></script>
 <script>
@@ -56,15 +58,15 @@ window.WB_CONFIG = { endpoint: '/api/reason' };   // reason: composition over th
 <script src="/lib/workbook-reference.js"></script>
 <script src="/lib/upload-limits.js"></script>
 <script src="/lib/xlsx-reader.js"></script>
-<script src="/lib/workbook-conversations.js?v=15"></script>
-<script src="/lib/workbook.js?v=20"></script>
-<script>signInCode().catch(()=>fail(signInFailure(),{way:'reload'}));</script>
-<script type=module onerror="signInBlocked()">
-// ensureSignedIn resolves the uid, resolves null when redirecting to Google, and THROWS when a
-// redirect came back without a session (the loop-breaker) — show that instead of looping.
-import { ensureSignedIn } from "/lib/firebase-init.js";
-import { showAccount } from "/lib/account.js";
-signInReady();
-try { if (await ensureSignedIn()){ showAccount(); run(); } }
-catch (error) { fail(signInFailure(error),{way:'reload'}); }
+<script src="/lib/workbook-conversations.js?v=16"></script>
+<script src="/lib/sidebar-suggestions.js"></script>
+<script src="/lib/embedded.js"></script>
+<script src="/lib/workbook.js?v=21"></script>
+<script>
+// An embedded page opens on its token (lib/embedded.js); every other loads the sign-in, and opens once someone is signed in.
+if(embedded())openEmbedded();
+else{
+  signInCode().catch(()=>fail(signInFailure(),{way:'reload'}));
+  document.body.append(Object.assign(document.createElement('script'),{type:'module',src:'/lib/reason-sign-in.js',onerror:signInBlocked}));
+}
 </script></body></html>

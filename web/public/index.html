@@ -13,8 +13,8 @@
 <!-- The fonts are loaded beside the page: it stayed blank, its scripts waiting, for as long as Google's list of them was slow (2026-12-24). -->
 <link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-<link rel=stylesheet href="styles.css?v=18">
-<link rel=stylesheet href="lib/conversation.css?v=8">
+<link rel=stylesheet href="styles.css?v=19">
+<link rel=stylesheet href="lib/conversation.css?v=9">
 <style>
 /* The home page's own: one question, what is attached to it, and what the page has to say about it, on one margin. */
 .hero{flex:1;display:flex;justify-content:center;padding:clamp(40px,17vh,176px) 24px 48px}
@@ -115,9 +115,9 @@
 <input type=file id=file accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls,text/csv,text/plain,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple style="display:none">
 <dialog class=dialog id=preview closedby=any aria-labelledby=phname><div class=dialoghd><div id=ph><h1 id=phname></h1><p id=phabout></p></div><form method=dialog><button class=px aria-label=Close>&times;</button></form></div><div class=sheetscroll id=ptabwrap></div></dialog>
 <dialog class=dialog id=examples closedby=any aria-labelledby=exhd><div class=dialoghd><div><h1 id=exhd>Example questions</h1></div><form method=dialog><button class=px aria-label=Close>&times;</button></form></div><div class=exlist id=exlist></div></dialog>
-<script src="lib/shared.js?v=4"></script>
+<script src="lib/shared.js?v=5"></script>
 <script src="lib/turn-renderer.js?v=14"></script>
-<script src="lib/workbook-conversations.js?v=15"></script>
+<script src="lib/workbook-conversations.js?v=16"></script>
 <script src="lib/upload-limits.js"></script>
 <script src="lib/xlsx-reader.js"></script>
 <script>

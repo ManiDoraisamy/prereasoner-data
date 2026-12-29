@@ -259,6 +259,12 @@ def _named(tables: list[tuple[str, str, str | None]]) -> list[dict]:
     return [file for files in by_name.values() for file in files]
 
 
+def session_key(body: dict, headers: Any = None) -> str | None:
+    """The key of the chat a request's session names (``session_id``, or the ``x-session-id`` header), or None."""
+    session = body.get("session_id") or (headers.get("x-session-id") if headers is not None else None)
+    return "session:" + str(session)[:400] if session else None
+
+
 def parse_request(body: Any, headers: Any = None) -> ChatCall:
     """The chat completions request ``body`` (with its ``headers``, for x-session-id) read as the turn's inputs."""
     if not isinstance(body, dict):
@@ -283,14 +289,14 @@ def parse_request(body: Any, headers: Any = None) -> ChatCall:
     if role != "user" or not (question.strip() or _attaches(messages[-1])):
         raise ApiRequestError(400, "the last message must be the user's question")
     all_tables = [table for _, _, tables in read for table in tables]
-    session = body.get("session_id") or (headers.get("x-session-id") if headers is not None else None)
+    session = session_key(body, headers)
     if not all_tables and not session:
         raise ApiRequestError(400, "no table is attached: a request carries the tables its question reads, or names the "
                               "session_id of a chat that holds them. " + ATTACH_AS_CSV, code="table_required")
     history = [{"role": said, "content": text} for said, text, _ in read[:-1] if said in ("user", "assistant") and text]
     first = next(((text, tables) for said, text, tables in read if said == "user"), ("", []))
     if session:
-        key = "session:" + str(session)[:400]
+        key = session
     else:
         digest = hashlib.sha256(json.dumps({"user": str(body.get("user") or ""), "first": first[0],
                                             "tables": [[name, hashlib.sha256(data.encode("utf-8")).hexdigest()]
