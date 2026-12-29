@@ -22,3 +22,6 @@
 6b0f1fc71ac8b5c5e050966fb3edaf341b0f0a59:regress/sets/fresh_dev/work/render/fhwa_vehicle_miles_by_functional_system_2023.txt:generic-api-key:9
 6b0f1fc71ac8b5c5e050966fb3edaf341b0f0a59:regress/sets/fresh_frozen/scripts/build_outputs.py:generic-api-key:293
 6b0f1fc71ac8b5c5e050966fb3edaf341b0f0a59:regress/sets/fresh_frozen/verify.html:generic-api-key:7014
+# The made-up API key of tests/test_embedded_page.py ("pr_test-key-...", as tests/test_openai_api.py uses), which no
+# deployment accepts, checked by hand 2026-12-29.
+d973f1467d4daf828c90302541147e00e45c7a1c:tests/test_embedded_page.py:generic-api-key:21
