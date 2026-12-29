@@ -469,7 +469,7 @@ Only the retry (step 8 below) runs a query a model wrote.
 | `engine/tables.py` | The request table's grid (`table_grid`, given to every table by `normalize_tables`), the one selection (`select_query`), its run (`_serve_ast`), the response (`serve`), the SQL guard and the one executor (`execute`, `_execute_deterministic`, on the request's database) |
 | `engine/prepared.py` | The workbook's preparation, once per content (`prepared_workbook`), and once per what a request's links reach (`connected_workbook`); the request's links (`RequestLinks`, built by the linker the world layer registers, `RequestDatabase.link_with` and `links`); the request database's program tables (`RequestDatabase.program_tables`), the request's answer to a question, once (`RequestDatabase.answered`) and the tab in view (`RequestDatabase.active_sheet`) |
 | `engine/program/connected.py` | The connected catalog: the request's links placed on the workbook (`links_on`), what each reaches on the request's database (`reach`) and the columns it adds (`connect`) |
-| `engine/knowledge_bridges.py` | The request's links (`request_links`: routes and their mappings, entity columns, keys and their mappings, money columns and their rates) and their registration per served request (`link_request`) |
+| `engine/knowledge_bridges.py` | The request's links (`request_links`: routes and their mappings, entity columns, keys and their mappings, each table's columns of numbers with its lines' currency codes, days and rate columns) and their registration per served request (`link_request`) |
 | `engine/sheet/` | The sheet compiler: tabs to tables (lists set side by side that end apart, each read as a tab of its own: `beside.py`; a list broken into blocks side by side, read as one: `wrapped.py`; the lines set apart as totals on little arithmetic: `tied.py`; which columns list several things in a cell: `lists.py`, hold one kind of thing under several headings: `peers.py`, or a first and a last name: `full_names.py`; how a column's labels are written: `patterns.py`; what a column's cells and the workbook's other columns show of how it writes its numbers: `grid.py`; a small table laid out the other ways a person reads it, its changes along the steps its lines or headings name: `arranged.py`; headers, the importer's line of column letters, "Column A | Column B", standing for one only over a list that shows none (`Grid.letters`), sections, printed lines, a label indented under another as the level it stands under, families of copies, a text column's figures as number columns of their own: `Score #1`, `Score #2`; what the notes around a table say of its cells as text columns, read by `footnotes.py`: `Country note` where the cells carry the signs of notes, `Gender in words` where a legend spells out their codes), the wire form a host sends (`payload.py`: a tab's rows, and how far each line's first cell is indented, `rowIndents`) |
 | `engine/program/answer.py` | `prepare` and `answer`: the stock reading, the closed-question calls, the decoder, the verifier, the choice and the per-answer decision, over three lists: the stock list; the late list (the late forms and their evidence); and the kinds list (the late list's programs with the forms the kinds call and the calls beside it read among them, at most `KIND_PLACES` of the places, first of them the title or note that the note call names, where one says what the question asks or is said of the one row or column it asks for). Of the lists whose choice decided the likeliest answer is served, an earlier list's among equals (`serving`); before the marks two facts are read of each (`standing`): an answer that keeps lines by a period the question alone does not state stands aside (`Decided.unstated`), and one gives way (`Decided.over`) to its own figure in the unit, the size or the order the question asks for, and to the kinds list's where that list's choice had it beside its own and passed it over for what the kinds list alone reads. Where no choice decided the stock list's is served with its warning, unless a later one is likelier and not very likely wrong itself. Where the lists choose two answers, the decided one served is marked by its probability among them, as it is among the answers of the sheet laid out other ways (`_likeliest`), and carries a warning where that falls below the cut |
 | `engine/program/closed.py` | The sheet's description, the closed questions per slot and the added ones, the fused reading, the choice record and the per-answer decision (`choose_answer`: the likeliest answer and its mark's level) |
@@ -528,17 +528,23 @@ Only the retry (step 8 below) runs a query a model wrote.
    request's links once (`request_links`): each routed place column's mapping (production's own pairing), each column
    of named entities its preparation types (on a table with no place column) with the mapping of its cells' matches,
    the keys between the request's tables with theirs (each cell's parent cell), of one column or, between tables no one
-   column relates, of two (`engine.relations.paired_keys`: a customer standing once a region it buys in), and the money columns in
-   their rows' currencies with the rates of their days and of the as-of day. Each place or entity column whose mapping holds at least three of its
+   column relates, of two (`engine.relations.paired_keys`: a customer standing once a region it buys in), and each table's columns
+   of numbers with the column of its lines' currency codes (any column whose cells are ISO 4217 codes, whatever its header), its
+   first column of days and the rate columns an amount can be read through. Each place or entity column whose mapping holds at least three of its
    distinct cells (a place column only where most of its cells route) gains the knowledgebase columns it reaches, read
    as joins on the request's database ("city → country", "city → country → continent", "city → population", "state →
    population", "element → mass", "bank → country"); each key whose values are unique in the other table gains that
    table's columns ("customer → tier", "customer → city → country"). A reached column is not added where the table
    already states it (its own Country, `_restates`) or, a number from the knowledgebase by a link or through a key,
-   measures it in a number column of its own (its own population, `_measures`). When the money columns can be read in other currencies, one closed question asks
-   which currency the question wants its answer in (`convert_target`, offered from 0.1); its converted columns join
-   ("amount → USD", the rate of the row's currency on the row's day, the as-of day without a date column), stating the
-   currency as their unit. The connected workbook is prepared once per what its links reach (`connected_workbook`),
+   measures it in a number column of its own (its own population, `_measures`). Where a currency may be meant (the
+   question names one, the lines give theirs, or the sheet's amounts are written in one: `TableQuery.currencies`), one closed
+   question asks which currency the question wants amounts of money in: the amount it asks for, those it ranks, or a limit it
+   sets (`convert_said`; the likeliest is offered from 0.1, `convert_target`). A question that wants one asks the sheet, once a
+   workbook, which currency each of its columns of numbers is in and which of its days its amounts are of (`currencies_of`):
+   one currency for the whole column ("Price (EUR)", "$1,240.00"), each line's own, another, none the sheet names, or no
+   money at all. The rates of those days are read then, and the converted columns join
+   ("amount → USD", the rate of the line's currency on the line's day, today's where its amounts are of no day or of one still to
+   come), stating the currency as their unit. The connected workbook is prepared once per what its links reach (`connected_workbook`),
    and a value a key and its column both hold is read as one value in the value sets. A database with no linker (an
    evaluator's scratch database) reads its workbook unconnected. In the served chain the reader answers every
    question on the connected workbook; a place filter, a world column and a stated currency are columns of it.
@@ -888,9 +894,10 @@ typed arithmetic intent, calculation plans, and the proof that a selected query 
 specifications currently cover currency filter/conversion, ratios including per-capita measures, and flat tax,
 commission, and explicit annual one-year simple-interest amounts. Typed columns, unit rules, complete join keys,
 and all-branch evidence determine admissibility. A planner route without typed computation evidence fails closed;
-a Decisions-path answer's reading certifies its own calculation, except a currency the question wants that no
-money column of the request can be read in (`engine/tables.py:_serve_ast`). `engine/currency_intent.py`
-remains the currency specification's ISO syntax and `rate_to_<code>` convention, not a second verifier.
+a Decisions-path answer's reading certifies its own calculation, and the currency a question wants is held against what
+the sheet says of the amounts the answer read (`engine/program/connected.py:amounts_read`, `assess_currency`).
+`engine/currency_intent.py` remains the currency specification's ISO syntax and `rate_to_<code>` convention, not a second
+verifier.
 Ordinary own-data grouping does not activate enrichment.
 `engine/enrichment/adapters.py` returns typed match, absence, ambiguity, policy-denial, and ineligibility
 outcomes while retaining snapshot and license provenance. Temporal capabilities still abstain

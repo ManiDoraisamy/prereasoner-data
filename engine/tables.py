@@ -466,7 +466,7 @@ class TableQuery:
         its tables (engine/prepared.py hold_sheet_vectors). In a served request the world layer's links connect it
         (engine/program/connected.py, engine/prepared.py connected_workbook): each place or entity column gains the
         knowledgebase columns it reaches, each key the other table's columns, and, when the convert question names the
-        currency the question wants (engine/program/answer.py convert_target), each money column its amount in that
+        currency the question wants (engine/program/answer.py convert_target), each amount of money its amount in that
         currency. The Decisions path answers the question on the request's
         database (engine/program/answer.py), once per request (RequestDatabase.answered), naming the tab the client has
         in view (RequestDatabase.active_sheet): the stock reading and one closed-question call read the question, the
@@ -489,7 +489,7 @@ class TableQuery:
         from engine.sql_rank import PoolSelection
 
         with scratch_database() as database:
-            key, prepared, targets = self.workbook(question, tables, database)
+            key, prepared, wanted = self.workbook(question, tables, database)
             hold_sheet_vectors(tables, database)
             store = database.program_tables(key, prepared.catalog)
             said = database.answered(key, question, lambda: answer(question, prepared, store, database.active_sheet))
@@ -505,36 +505,70 @@ class TableQuery:
         erred = said.kind == ERRED
         return PoolSelection(tuple(pool), ranking, None if erred else said.pick, said.mark,
                              said.pick if erred else None, said.kind == WARNED, said.uncertain, said.runner_up,
-                             said.probabilities, said.listed_programs, said.listed_rows, catalog, store, _path_converts(question, targets),
+                             said.probabilities, said.listed_programs, said.listed_rows, catalog, store, wanted,
                              said.alike, said.sure, said.unheld, said.thing, said.listing, said.decided)
 
     @staticmethod
     def workbook(question, tables, database):
-        """(key, preparation, conversion targets) of the workbook ``question`` reads of the request's ``tables`` on the
-        request's ``database``: compiled once per content (engine/prepared.py prepared_workbook); in a served request
-        connected by its links (what its place and entity columns reach in the knowledgebase, the keys between its
-        tables: connected_workbook), and, when the path's convert question names the currency the question wants its
-        answer in (engine/program/answer.py convert_target), each money column read in that currency. The Decisions
-        path (``select_query``) and the retry (``serve``, ``retry_answer``) read this one workbook."""
+        """(key, preparation, the currency its answer is wanted in: ``currencies``) of the workbook ``question`` reads of the
+        request's ``tables`` on the request's ``database``: compiled once per content (engine/prepared.py
+        prepared_workbook); in a served request connected by its links (what its place and entity columns reach in the
+        knowledgebase, the keys between its tables: connected_workbook), and, where the question wants its answer in a
+        currency, each amount of money read in it. The Decisions path (``select_query``) and the retry (``serve``,
+        ``retry_answer``) read this one workbook."""
         from engine.prepared import connected_workbook, prepared_workbook
-        from engine.program.answer import convert_target
-        from engine.program.connected import conversion_targets
 
         key, prepared = prepared_workbook(tables)
         links = database.links(key, tables)
-        targets = ()
+        wanted = None
         if links is not None:
             own_key, own = key, prepared
             key, prepared = database.connected(own_key, None, lambda: connected_workbook(own_key, own, links, database.connection))
-            targets = conversion_targets(links)
-            if targets:
-                catalog = prepared.catalog
-                target = database.answered(("convert", key), question,
-                                           lambda: convert_target(question, catalog, targets, database.active_sheet))
-                if target is not None:
-                    key, prepared = database.connected(own_key, target,
-                                                       lambda: connected_workbook(own_key, own, links, database.connection, target))
-        return key, prepared, targets
+            wanted = TableQuery.currencies(question, key, prepared.catalog, own_key, own.catalog, links, database)
+            if wanted is not None:
+                key, prepared = database.connected(own_key, wanted.asked, lambda: connected_workbook(
+                    own_key, own, links, database.connection, wanted.asked, wanted.said, wanted.days))
+        return key, prepared, wanted
+
+    @staticmethod
+    def currencies(question, key, catalog, own_key, own, links, database):
+        """The currency ``question`` wants its answer in and what the sheet says of its own amounts (engine/program/answer.py
+        Currencies), None where it wants none; ``own``, the workbook ``own_key`` as uploaded, and ``catalog``, connected.
+
+        The path's convert question is asked where a currency may be meant: the sheet's lines give theirs, the question
+        names one, or the sheet's amounts are written in some, so that a currency named in words no pattern holds ("en
+        euros") is not answered with dollars. It offers each currency the amounts can be read in and the one the question's
+        words name, for which there may be no rate: nothing is then converted, and the answer's record says what its amounts
+        are in (engine/calculations). What the sheet says of its amounts is asked once a workbook, and only of a question
+        that wants a currency; the exchange rates of its days are read then, not when its tables are prepared."""
+        from engine.currency_intent import currency_intent, names_a_currency
+        from engine.program.answer import Currencies, convert_said, convert_target, currencies_of
+        from engine.program.closed import CONVERT_SURE
+        from engine.program.connected import RATE_PREFIX, conversion_targets
+        from engine.program.index import index_of
+        from engine.program.language import Col
+
+        named = currency_intent(question)
+        offered = sorted({*conversion_targets(links), *((named.target,) if named is not None else ())})
+        if not offered or not (any(money.currency is not None or money.code for money in links.money) or names_a_currency(question)
+                               or any(index_of(table).tells_a_currency for table in own.tables)):
+            return None
+        said = database.answered(("convert", key), question, lambda: convert_said(question, catalog, offered, database.active_sheet))
+        asked = convert_target(said)
+        if asked is None:
+            return None
+        rates = [name for name, _type in database.catalog("exchange_rate") if name.startswith(RATE_PREFIX)]
+        rate, today = f"{RATE_PREFIX}{asked.lower()}", next((money.as_of for money in links.money), None)
+        if rates and today:
+            database.load_rates([rate if rate in rates else rates[0]], [today])     # the currencies a rate converts from
+        codes = tuple(sorted({asked, *database.rate_codes(), *(money.code for money in links.money if money.code),
+                              *(code for money in links.money for _target, stated in money.sheet_rates for code, _rate in stated)}))
+        columns = [Col(table.id, position) for table in own.tables for position in index_of(table).number_columns]
+        held, days = database.answered(("currencies", own_key, codes), "", lambda: currencies_of(own, columns, codes))
+        if rate in rates and today:
+            database.load_rates([rate], sorted({today, *(min(day, today) for table_id, position in days.items() if position is not None
+                                                         for day in own.table(table_id).days[position] if day)}))
+        return Currencies(asked, said[asked] >= CONVERT_SURE, held, days)
 
     def _serve_ast(self, question, norm, tablemap):
         """Select the own-data query (``select_query``) and run it. In an analysis, as every served request is, the
@@ -596,7 +630,7 @@ class TableQuery:
 
         norm, _fks = self.ingest(tables, explicit_fks=explicit_fks)
         with scratch_database() as database:
-            _key, prepared, _targets = self.workbook(question, norm, database)
+            _key, prepared, _wanted = self.workbook(question, norm, database)
             names = tab_names(norm)
             retried = retry(question, workbook_tables(prepared.catalog.titled(names)), self.guard,
                             names.get(database.active_sheet, database.active_sheet))
@@ -752,10 +786,8 @@ class TableQuery:
         request's database, as the response the web UI, the world layer's delegate and the evaluators read."""
         from engine.llm import LLMUnavailable
         from engine.prepared import scratch_database
-        from engine.sql_schema import SchemaGraph
         norm, fks = self.ingest(tables, explicit_fks=explicit_fks)
         sch, colidx, tablemap = self.schema(norm, fks)
-        graph = SchemaGraph.from_planner(sch, fks)
         declined = check = None
         from engine.decomposition import revises_decomposition
 
@@ -850,28 +882,15 @@ class TableQuery:
                     reply_unit(selection.programs[index], selection.catalog, selection.thing) if index is not None and selection.programs else None)
             if unit is not None:
                 response["unit"] = unit
-            # The Decisions path's reading is its own certificate for the calculation it chose: the registry
-            # (engine/calculations) reads the request's schema and the path's programs read its store tables, so the
-            # registry can never find a ratio, a rate or a currency filter in this query, and its gate would ask back
-            # every answer it detects one in. What the reading cannot certify is a conversion the path had no way to
-            # make: a currency the question wants its answer in when no money column of the request can be read in
-            # another (``converts``); the registry's currency assessment keeps that answer from being served unconverted.
-            # The registry reads the query's columns as the request names them (request_named). A currency the
-            # program keeps rows by ("how many orders in EUR") is recorded when the program realizes it; it is
-            # evidence, never a reason to ask back.
-            from engine.calculations import assess_calculations
-            from engine.calculations.registry import attach_calculation_evidence, unserved
-            # A conversion the path made (``converts``: the request's links read a money column in the currency the
-            # question wants) is certified by the program itself when it reads an amount in that currency
-            # (``converted``), and is recorded so: the answer states its currency (engine/answer_presentation.py
-            # output_currency) and its trail shows the rate's source (StoreNames.provenance).
-            assessed = assess_calculations(question, norm, graph, computation)
-            if selection.converts:
-                assessed = tuple(converted(row, candidate.query, selection.catalog, missed) for row in assessed)
-            attach_calculation_evidence(response, tuple(
-                row for row in assessed if row.get("specification") == "currency"
-                and ((row.get("operation") == "convert" and (not selection.converts or not unserved(row)))
-                     or (row.get("operation") == "filter" and row.get("status") == "satisfied"))))
+            # What the answer made of a currency its question names: its amounts are read in it, are in it as they stand, or
+            # are in another and stay unserved (engine/calculations/registry.py assess_currency).
+            from dataclasses import replace
+
+            from engine.calculations.registry import assess_currency, attach_calculation_evidence
+            from engine.program.connected import amounts_read
+            if index is not None and selection.programs:
+                attach_calculation_evidence(response, assess_currency(question, replace(
+                    computation, amounts=amounts_read(selection.catalog, selection.programs[index], selection.converts, missed))))
         from engine.deterministic.context import current_execution_record
         deterministic = current_execution_record()
         if deterministic is not None:
@@ -886,63 +905,10 @@ class TableQuery:
         return response
 
 
-def _column_refs(node):
-    """Every ColumnRef a typed query holds."""
-    from dataclasses import fields, is_dataclass
-
-    from engine.sql_ast import ColumnRef
-
-    if isinstance(node, ColumnRef):
-        yield node
-    elif isinstance(node, (tuple, list, frozenset)):
-        for item in node:
-            yield from _column_refs(item)
-    elif is_dataclass(node) and not isinstance(node, type):
-        for field in fields(node):
-            yield from _column_refs(getattr(node, field.name))
-
-
-def read_units(query, catalog) -> frozenset[str]:
-    """The units of the store columns ``query`` reads: the currency of an amount the request's links convert
-    (engine/program/connected.py Conversion), carried through a key as well."""
-    from engine.program.store import position_of, table_id_of
-
-    units = set()
-    for ref in _column_refs(query):
-        held = catalog.by_id.get(table_id_of(ref.table)) if str(ref.table).startswith("_") else None
-        position = position_of(ref.name) if held is not None else None
-        if position is not None and position < len(held.table.columns) and held.table.columns[position].unit:
-            units.add(held.table.columns[position].unit)
-    return frozenset(units)
-
-
-def converted(row, query, catalog, missed=None):
-    """A currency calculation's record ``row`` as the Decisions path realized it: a conversion into a currency the
-    chosen ``query`` reads its amounts in is satisfied, converted; any other row as the registry assessed it. ``missed``:
-    the lines the answer leaves out (engine/program/connected.py unmatched); where an exchange rate reached none of some
-    line the answer reads, the conversion is partial (engine/calculations/registry.py SERVED: served with those lines
-    named, never asked back), and its record says how many were left out. It reads the conversion's own columns of
-    ``missed["columns"]``, whatever else left a line out and wherever it stands (the 2026-12-15 review, W3)."""
-    target = str(row.get("target") or "").upper()
-    if (row.get("specification") != "currency" or row.get("operation") != "convert" or not target
-            or target not in read_units(query, catalog)):
-        return row
-    kept = {key: value for key, value in row.items()
-            if key not in ("proposal", "available_targets", "unrealized_grouping", "planner_fallback")}
-    from engine.program.connected import CONVERTED
-    lost = [column for column in (missed or {}).get("columns", ()) if column["entity"] == CONVERTED]
-    if lost:
-        left = "; ".join(f"{column['rows']} of {column['of']}" for column in lost)
-        return {**kept, "status": "partial", "realization": "converted",
-                "reason": f"each amount is read in {target} at its exchange rate; {left} had no rate and are left out"}
-    return {**kept, "status": "satisfied", "realization": "converted", "reason": f"each amount is read in {target} at its exchange rate"}
-
-
 def request_named(evidence, catalog):
     """``evidence`` (engine/calculations describe_computation of a Decisions-path query, which reads the request's store
-    tables) with each store column named as the request names it (engine/program/store.py request_name): the
-    calculation registry reads the request's own schema, so it reads the measure and the currency column it finds
-    beside it as the request's columns, not as c1_n on _t0."""
+    tables) with each store column named as the request names it (engine/program/store.py request_name), as the answer's
+    records and its result's badges name it, not as c1_n on _t0."""
     from dataclasses import fields, is_dataclass, replace
 
     from engine.calculations.core import PredicateFact
@@ -1655,19 +1621,6 @@ def owes_retry(response) -> bool:
     check = response.get("check") if isinstance(response, dict) else None
     return isinstance(check, dict) and check.get("level") == VERY_LIKELY_WRONG and check.get("state") == "erred" \
         and "retry" not in check
-
-
-def _path_converts(question, targets) -> bool:
-    """Whether the Decisions path's own convert question could read the currency the question wants its answer in
-    (PoolSelection.converts): the request's money columns can be read in another currency (``targets``), and the one
-    the question states, where it states one (engine/currency_intent.py currency_conversion_target, the registry's own
-    rule), is among them. A stated currency the path cannot offer is read "no conversion" by its convert question, and
-    the answer was served unconverted: "total order amount in KWD" over euros and pounds answered 715, their plain sum
-    (tests/test_geo.py, 2026-12-03). For those the registry's currency assessment decides, as it does for a request
-    with no money link."""
-    from engine.currency_intent import currency_conversion_target
-    stated = currency_conversion_target(question or "")
-    return bool(targets) and (stated is None or stated in set(targets))
 
 
 def erred_reason(read_as, confidence, unheld=""):

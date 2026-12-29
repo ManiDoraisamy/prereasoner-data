@@ -226,7 +226,7 @@ def terminal_reply(shaped: dict[str, Any]) -> str:
             return ("Not recorded" if rows else "None: no row matches.") + suffix
         return clarify_reply({"reason": unsure_reason(shaped.get("read_as"))}) + suffix
     if len(rows) == 1 and len(rows[0]) == 1:
-        currency = output_currency(shaped)
+        currency = figure_currency(shaped)
         value = _data_text(readable_value(shaped, rows[0][0]))
         return (f"{value} {currency}" if currency else value) + suffix
     columns = answer.get('columns') or []
@@ -249,8 +249,9 @@ def terminal_reply(shaped: dict[str, Any]) -> str:
 def _listed(columns: list, rows: list, provenance: Any, currency: str, unit: str | list | None = None) -> str:
     """Rows as reply lines: one row is one line, several are a list, and a one-column answer lists
     its values without repeating the column's name. A quantity the engine computed (provenance
-    `measure`) is written as a one-number answer writes it, to the cent in a column named for the
-    verified currency; a value taken from the data (a year, an ID) is written as it is. "which
+    `measure`) is written as a one-number answer writes it, and an amount in a column named for the
+    verified currency to the cent, one line's own among them ("Total \u2192 USD: 608.415294186114182622" of the largest
+    order in dollars, 2026-12-28); a value taken from the data (a year, an ID) is written as it is. "which
     country has the most deposits?" was answered "- country: Switzerland; sum: 1550" one line under
     Switzerland's total as "1,550", and "total_usd: 3495" named neither a reader's words nor cents
     (Chrome gate, 2026-10-04). ``unit``: how each column's figures are written (engine/program/output.py reply_unit), one for
@@ -259,14 +260,15 @@ def _listed(columns: list, rows: list, provenance: Any, currency: str, unit: str
     measures = _measures(columns, provenance)
     units = unit if isinstance(unit, list) and len(unit) == len(columns) else [unit if isinstance(unit, str) else None] * len(columns)
     labels = [_label(name, currency) for name in columns]
+    money = [bool(currency) and currency in label.split() for label in labels]
 
     def cell(index, value):
         if blank_cell(value):
             return 'Not recorded'
         if units[index] == "percent":     # a cell that writes its own sign stands as it is
             value = readable_percent(value)
-        elif index in measures and units[index] != "as written":
-            value = readable_scalar(value, bool(currency) and currency in labels[index].split())
+        elif (index in measures or money[index]) and units[index] != "as written":
+            value = readable_scalar(value, money[index])
         return _data_text(value)
 
     if len(columns) == 1:
@@ -319,10 +321,10 @@ def readable_value(shaped: dict[str, Any], value: Any) -> str:
         return readable_percent(value)
     if unit == "in percent":
         return f"{str(value).strip()}%"
-    if unit in ("as written", "rounded") and not output_currency(shaped):
+    if unit in ("as written", "rounded") and not figure_currency(shaped):
         text = str(value).strip()
         return f"{Decimal(text):,}" if unit == "rounded" and re.fullmatch(r"[-+]?\d+(?:\.\d+)?", text) else text
-    return readable_scalar(value, bool(output_currency(shaped)))
+    return readable_scalar(value, bool(figure_currency(shaped)))
 
 
 def readable_percent(value: Any) -> str:
@@ -363,13 +365,25 @@ def output_currency(shaped: dict[str, Any]) -> str:
     converted the rows into it or found them already in it, or a partial one that converted those a
     rate reached. A bare "70401" for a converted total named no currency at all (Chrome pass,
     2026-09-30)."""
+    return _verified_currency(shaped)[0]
+
+
+def figure_currency(shaped: dict[str, Any]) -> str:
+    """The same of an answer of one number, where that number is an amount of money in full, as the engine reads its
+    program (the record's ``figure``): "how many orders are above 100 USD" is 3 and not "3.00 USD", and 245.75 of a
+    column in millions names no currency beside it."""
+    code, figure = _verified_currency(shaped)
+    return code if figure else ""
+
+
+def _verified_currency(shaped: dict[str, Any]) -> tuple[str, bool]:
     for calculation in shaped.get("calculations") or ():
         if (isinstance(calculation, dict) and calculation.get("specification") == "currency"
                 and calculation.get("status") in SERVED
                 and calculation.get("realization") in ("converted", "identity")):
             target = str(calculation.get("target") or "").strip().upper()
             if re.fullmatch(r"[A-Z]{3}", target):
-                return target
-    return ""
+                return target, calculation.get("figure") is not False
+    return "", False
 
 

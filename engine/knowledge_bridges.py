@@ -13,19 +13,16 @@ from datetime import date
 from engine.prepared import MAPPING_KNOWLEDGEBASE
 from engine.tables import qident
 
-def dated_column(catalog, tab: str, columns) -> tuple[int | None, set[str]]:
-    """(position, days) of the request table ``tab``'s first column (its ``columns``, in order) the compiled workbook
-    ``catalog`` reads as days, and the ISO day it reads each of its cells as (CatalogTable.days: engine/program/semantics.py
-    cell_day), which a conversion joins its line's rate on (engine/program/connected.py Conversion); (None, no day) when
-    it reads none. A column the request's schema calls a date only when every cell is ISO missed the days a sheet writes
-    "02/07/2022", and a column of ISO days with one "TBD": every line then converted at the as-of day's rate (C1/C2,
-    2026-12-14). Matched as ISO text, a date-time named no day (messy21, 2026-12-13: "how much did we make in rupees"
-    summed 124,219 where its rupee lines alone hold 4.3 million)."""
+def dated_column(catalog, tab: str, columns) -> int | None:
+    """The position of the request table ``tab``'s first column (its ``columns``, in order) the compiled workbook
+    ``catalog`` reads as days, whose ISO days a conversion joins its line's rate on (engine/program/connected.py
+    Conversion); None when it reads none. A column the request's schema calls a date only when every cell is ISO missed the
+    days a sheet writes "02/07/2022", and a column of ISO days with one "TBD": every line then converted at the as-of day's
+    rate (C1/C2, 2026-12-14). Matched as ISO text, a date-time named no day (messy21, 2026-12-13: "how much did we make in
+    rupees" summed 124,219 where its rupee lines alone hold 4.3 million)."""
     from engine.program.connected import compiled_columns
-    for position, (table, at) in enumerate(compiled_columns(catalog, tab, columns)):
-        if table is not None and table.is_date_column(at) and not table.columns[at].no_year:
-            return position, {day for day in table.days[at] if day}
-    return None, set()
+    return next((position for position, (table, at) in enumerate(compiled_columns(catalog, tab, columns))
+                 if table is not None and table.is_date_column(at) and not table.columns[at].no_year), None)
 
 
 class KnowledgeBridgeMixin:
@@ -147,13 +144,15 @@ class KnowledgeBridgeMixin:
         pairing (``_city_bridge_sql``, ``_cell_bridge_sql``); every column of named entities its preparation types,
         not routed as a place, with the mapping of its cells' matches, exact and nearest (``_nongeo_matches``); the
         single-column keys between the tables with theirs (engine/prepared.py table_links over ``ingest``'s
-        relationships and the keys that join only through their mapping); and each table's money columns in its rows' currencies
-        (engine/currency_intent.py), with the rates of every day its date column names and of ``as_of`` loaded on the
-        request's database. Reads the knowledgebase."""
-        from engine.currency_intent import is_currency_measure_column, is_currency_source_column
+        relationships and the keys that join only through their mapping); and each table's columns of numbers with the
+        column of its lines' currency codes, its days and the rate columns they can be read through. Which of them are
+        money, and in what currency, the sheet is asked once a question wants its answer in one (engine/program/answer.py
+        currencies_of), and the rates are read then (engine/tables.py TableQuery.currencies). Reads the knowledgebase."""
         from engine.dataset_semantics import is_synthetic_currency_column, synthetic_currency_column
         from engine.entities import WORLD_TABLE_TYPE
         from engine.prepared import EntityLink, MoneyLink, PlaceLink, RequestLinks, prepared_workbook, table_links
+        from engine.program.connected import compiled_columns
+        from engine.program.index import index_of
 
         database = self._database()
         norm, fks = self.ingest(tables, explicit_fks=explicit_fks)
@@ -189,39 +188,29 @@ class KnowledgeBridgeMixin:
                 entities.append(EntityLink(tab[table["name"]], column, table["columns"].index(column), str(held.get("label") or ""),
                                            entity_table, self._mapping(table["name"], column) or "", placed, bridged, matched, has_country))
         own = table_links(norm, fks, database)
-        sch, _colidx, _tablemap = self.schema(norm, fks)
         rate_columns = tuple(sorted(column for column in self.words.get("exchange_rate", {}).get("columns", [])
                                     if column.startswith("rate_to_")))
         money = []
-        compiled = None
+        # the columns as the own-data path reads them: the compiled workbook's, kept from its preparation
+        compiled = prepared_workbook(tables)[1].catalog
         for table in norm:
-            mine = [column for column in sch if column["table"] == table["name"]]
-            currency = next((column["name"] for column in mine
-                             if is_currency_source_column(column["name"]) and not is_synthetic_currency_column(column["name"])), None)
-            measures = [column["name"] for column in mine
-                        if column.get("affinity") in ("INTEGER", "REAL") and is_currency_measure_column(column["name"])]
-            sheet = sheet_rates(norm, tab, own.keys, tab[table["name"]], table["columns"].index(currency)) if currency else ()
+            placed = [(held, at) for held, at in compiled_columns(compiled, tab[table["name"]], table["columns"])]
+            numbers = [position for position, (held, at) in enumerate(placed) if held is not None and at in index_of(held).number_columns]
+            currency = next((position for position, (held, at) in enumerate(placed) if held is not None and at == index_of(held).codes_column), None)
+            sheet = sheet_rates(norm, tab, own.keys, tab[table["name"]], currency) if currency is not None else ()
             rates = tuple(sorted(set(rate_columns) | {"rate_to_" + target.lower() for target, _pairs in sheet}))
+            if not numbers or not rates:
+                continue
+            date_index = dated_column(compiled, tab[table["name"]], table["columns"])
             # a measure whose currency the conversation states (engine/dataset_semantics.py): the column it adds holds
             # the code on every line, and the measure is read in that currency
-            stated = [(name, code) for name in table["columns"] if not is_synthetic_currency_column(name)
-                      for code in [_stated_code(table, synthetic_currency_column(name))] if code]
-            linked = bool(currency and measures and rates)
-            if not (linked or (stated and rate_columns)):
-                continue
-            # the line's day as the own-data path reads it: the compiled workbook's, kept from its preparation
-            if compiled is None:
-                compiled = prepared_workbook(tables)[1].catalog
-            date_index, days = dated_column(compiled, tab[table["name"]], table["columns"])
-            days = days | {as_of}
-            if rate_columns:
-                database.load_rates(list(rate_columns), sorted(days))
-            if linked:
-                money.append(MoneyLink(tab[table["name"]], table["columns"].index(currency), date_index,
-                                       tuple(table["columns"].index(name) for name in measures), rates, as_of, sheet))
-            elif rate_columns:
-                money.extend(MoneyLink(tab[table["name"]], None, date_index, (table["columns"].index(name),), rate_columns, as_of,
-                                       code=code) for name, code in stated)
+            stated = {table["columns"].index(name): code for name in table["columns"] if not is_synthetic_currency_column(name)
+                      for code in [_stated_code(table, synthetic_currency_column(name))] if code}
+            rest = tuple(position for position in numbers if position not in stated)
+            if rest:
+                money.append(MoneyLink(tab[table["name"]], currency, date_index, rest, rates, as_of, sheet))
+            money.extend(MoneyLink(tab[table["name"]], None, date_index, (position,), rate_columns, as_of, code=code)
+                         for position, code in sorted(stated.items()) if rate_columns)
         return RequestLinks(own.columns, tuple(places), tuple(entities), own.keys, tuple(money))
 
 def _stated_code(table, column: str) -> str:

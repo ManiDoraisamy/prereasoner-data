@@ -86,8 +86,8 @@ def test_a_sheet_that_cannot_answer_says_why_and_asks_nothing():
     spreadsheet does not include a country column to identify which customers are from the US. Which interpretation
     should I use?", with no interpretation to choose. The retry's word that the sheet does not hold what the question
     asks (its check's answerable false, engine/tables.py retry_answer) is the whole reply, one sentence. So is every
-    other reason the engine gives for no answer (the review of 2026-12-25), and one with something to choose asks for
-    the choice itself (engine/calculations/registry.py)."""
+    other reason the engine gives for no answer (the review of 2026-12-25), and one that only the person can settle, the
+    currency a sheet names nowhere, asks for it (engine/calculations/registry.py)."""
     from engine.calculations.registry import calculation_clarify
     from engine.answer_presentation import terminal_reply
     reason = "The spreadsheet does not include a country column to identify which customers are from the US."
@@ -102,8 +102,8 @@ def test_a_sheet_that_cannot_answer_says_why_and_asks_nothing():
         return terminal_reply({'status': 'clarify', 'clarify': {'reason': clarified['reason'], 'proposed': clarified['proposed']}})
 
     assert told() == "I couldn't confirm this amount in USD."
-    assert told(status='ambiguous') == ('USD can mean converting every amount into USD or keeping only the rows already in USD. '
-                                        'Which do you mean?')
+    assert told(source_currency={'state': 'absent', 'values': []}) == ("Your data doesn't say which currency the amounts are in, so I can't convert "
+                                                                       'them into USD. Which currency are they in?')
 
 
 def test_reply_presents_the_computed_answer_without_external_processing():
@@ -246,6 +246,14 @@ def test_a_listed_answer_reads_as_a_one_number_answer_does():
             'answer': {'columns': ['city', 'total_usd'], 'rows': [['Cleveland', 3495]],
                        'column_provenance': [{'kind': 'input', 'source': 'upload'}, total]}}
     assert terminal_reply(city) == 'city: Cleveland; total USD: 3,495.00'
+    # one line's converted amount, shown beside its name, is the engine's figure too: it was written "608.415294186114182622"
+    # (2026-12-28). Contrast: an amount as the sheet holds it stands as it is written there.
+    uploaded = {'kind': 'input', 'source': 'upload'}
+    largest = {'status': 'answered', 'calculations': [{**usd, 'figure': False}],
+               'answer': {'columns': ['Order', 'Total \u2192 USD', 'Year'], 'rows': [['S-2', '608.415294186114182622', 2026]],
+                          'column_provenance': [uploaded, uploaded, uploaded]}}
+    assert terminal_reply(largest) == 'Order: S-2; Total \u2192 USD: 608.42; Year: 2026'
+    assert terminal_reply({**largest, 'calculations': []}) == 'Order: S-2; Total \u2192 USD: 608.415294186114182622; Year: 2026'
     year = {'kind': 'derived', 'source': 'Prereasoner', 'operation': 'DatePart'}
     count = {'kind': 'derived', 'source': 'Prereasoner', 'operation': 'COUNT', 'measure': True}
     average = {'kind': 'derived', 'source': 'Prereasoner', 'operation': 'AVG', 'measure': True}

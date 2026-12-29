@@ -6,6 +6,7 @@ enrichment (the registry predicate + companions/context decide — see select.py
 from __future__ import annotations
 
 import re
+import unicodedata
 from datetime import date, datetime
 
 from engine.enrichment.registry import CURRENCY_CODE, EMAIL, DATE, GTIN, ISO_COUNTRY, LEI
@@ -62,6 +63,7 @@ _ISO3166_A2 = frozenset((
 _EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", re.ASCII)
 _LEI = re.compile(r"^[A-Z0-9]{20}$", re.ASCII)
 _DIGITS = re.compile(r"^\d+$", re.ASCII)
+_CAPITALS = re.compile(r"(?<![^\W\d_])[A-Z]{3}(?![^\W\d_])")      # three capitals with no letter of any script against them
 
 
 def _nonempty(values) -> list[str]:
@@ -109,6 +111,23 @@ def _valid_lei(value: str) -> bool:
     return int(expanded) % 97 == 1
 
 
+def holds_currency_codes(values, threshold: float = 0.9) -> bool:
+    """Whether a column's filled cells are ISO 4217 codes, ``threshold`` of them: it says which currency its line's amounts
+    are in, whatever its header is called ("Currency", "Devise", "Währung")."""
+    return _frac(lambda value: value.upper() in _ISO4217_CODES, _nonempty(values)) >= threshold
+
+
+def writes_a_currency_sign(text) -> bool:
+    """Whether a text holds a currency sign ("$1,240.00", "Preis (€)"), which means nothing else in any language."""
+    return any(unicodedata.category(character) == "Sc" for character in set(str(text or "")))
+
+
+def writes_a_currency(text) -> bool:
+    """Whether a text writes a currency in the marks every language shares: a sign, or an ISO 4217 code in capitals ("Price
+    (EUR)"). A code can be a word of another meaning ("ALL"): what it means is for a question to read."""
+    return writes_a_currency_sign(text) or not _ISO4217_CODES.isdisjoint(_CAPITALS.findall(str(text or "")))
+
+
 def detect_column(values, threshold: float = 0.9) -> frozenset[str]:
     """Evidence tags for a column, requiring `threshold` of the non-empty cells to match.
     Deterministic and conservative — ambiguous columns yield no tag (abstain-friendly)."""
@@ -118,7 +137,7 @@ def detect_column(values, threshold: float = 0.9) -> frozenset[str]:
     if len(vals) < 1:
         return frozenset()
     tags: set[str] = set()
-    if _frac(lambda v: v.upper() in _ISO4217_CODES, vals) >= threshold:
+    if holds_currency_codes(vals, threshold):
         tags.add(CURRENCY_CODE)
     if _frac(lambda v: bool(_EMAIL.match(v)), vals) >= threshold:
         tags.add(EMAIL)

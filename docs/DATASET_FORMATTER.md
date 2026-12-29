@@ -50,8 +50,10 @@ chat service has no database, so it cannot resolve the storage principal). The e
 HMAC and persists its own
 `attested: true` marker. A model field or direct browser request cannot create that marker.
 
-Everything else abstains. In particular: a REAL currency column in the upload beats conversation
-metadata (SRC data outranks conversation claims); a metadata op naming a missing table/column is
+Everything else abstains. In particular: a REAL currency column in the upload (one whose cells are ISO 4217 codes,
+whatever its header is called) beats conversation
+metadata (SRC data outranks conversation claims); the measure is any column of numbers, since that it holds money is
+what the person says of it; a metadata op naming a missing table/column is
 rejected with a clarify; no op ever changes a cell.
 
 ## Where it runs

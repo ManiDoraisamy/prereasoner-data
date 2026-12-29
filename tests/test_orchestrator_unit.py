@@ -1079,6 +1079,12 @@ def test_fallback_names_the_verified_output_currency():
     assert orchestrator._terminal_fallback(shaped(realization="currency_filter")) == "70,401"
     assert orchestrator._terminal_fallback(shaped(status="ambiguous")) == "70,401"
     assert orchestrator._terminal_fallback(shaped(target="dollars")) == "70,401"
+    # a count of the amounts above a limit in dollars was converted, and is no amount ("3.00 USD" orders)
+    counted = {**shaped(), "answer": {"columns": ["count"], "rows": [[3]]}}
+    counted["calculations"] = [{**counted["calculations"][0], "figure": False}]
+    assert orchestrator._terminal_fallback(counted) == "3"
+    counted["calculations"] = [{**counted["calculations"][0], "figure": True}]
+    assert orchestrator._terminal_fallback(counted) == "3.00 USD"
     assert orchestrator._terminal_fallback({"status": "answered", "answer": {"rows": [[70401]]}}) == "70,401"
     assert orchestrator._grounded_presentation(shaped(), "It comes to about seventy thousand dollars.") == "70,401.00 USD"
     assert orchestrator._grounded_presentation(shaped(), "Converted, it comes to $70,401.") == "70,401.00 USD"

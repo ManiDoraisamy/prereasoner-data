@@ -62,7 +62,7 @@ from engine.program.language import GroupCalc, Measure, order_name, each_coordin
 from engine.program.names import EACH_GRAINS, GROUP_CALC, SLOT_EACH, SLOT_ORDERED, SLOT_SEVERAL_KEPT, SLOT_SPLIT
 from engine.program.language import CompareDays, DaysBetween, InUnit, Quantity, among_condition, on_side, which_is_above, whole_coordinates, worked_figures, YearsBetween
 from engine.program.language import TURNED, turned
-from engine.program.language import CompareEach, CompareFigure, addresses_labels, compares_with
+from engine.program.language import CompareEach, CompareFigure, addresses_labels, compares_with, counted_again
 from engine.program.names import LIMIT_ANY, LIMIT_EVERY, LIMIT_FEWER, LIMIT_HALF, LIMIT_JUST, LIMIT_LEAST, LIMIT_MORE, LIMIT_MOST, LIMIT_NONE, LIMITS, SLOT_LIMIT, SLOT_LIMITED
 from engine.program.names import MEDIAN, SEVERAL_EACH, SEVERAL_ENDS, SEVERAL_FIGURES, SLOT_OF_SEVERAL, SLOT_SEVERAL
 from engine.program.language import end_of_days, one_by_one, periods_apart
@@ -211,6 +211,7 @@ _ANY_COLUMN = Col("", 0)     # in place of a condition's own column, where only 
 _CALC_READINGS = (*((op, False) for op in CALC_OPS), (MINUS, True))
 _ROUND = 9                     # scores compare at this many places, so a float's last bits, which follow the order terms were added in, never break a tie
 _CLOSE = 1e-8
+_AT_ONCE = 32                  # the conditions of a slot held against one of a set at a time (_Conditions._first)
 NAMED_VALUES_MOST = 6          # as many values as a question names together, and the reading's set question offers (closed.value_set_question):
                                # "coal, petroleum liquids, petroleum coke, natural gas, and other fossil gas" beside a facility type (FD-0209)
 NAMED_LISTED_MOST = 200        # and as many as it lists one after the other, typed or pasted, the longer lists offered whole ("the sales of Ann, Bo, Cy, Di, Ed, Fay and Gil")
@@ -342,6 +343,7 @@ class _Conditions(_Found):
         self.scores = [option.score for option in atoms]
         self.facts: list[tuple | None] = [None] * len(atoms)
         self.twice: dict[tuple[int, int], bool] = {}
+        self.apart: dict[int, tuple[int, int]] = {}     # a condition -> how many places were looked at, and which of the conditions there stand in no set beside it, as bits (_ruled_out)
         self.total: int | None = None
         self.count = count
         self.index = index
@@ -380,7 +382,7 @@ class _Conditions(_Found):
 
     def _fits(self, node: _Node, at: int) -> bool:
         group, stated, periods, mask, lent = self._facts(at)
-        if group in node.groups or (node.full and periods and not node.full.isdisjoint(periods)):
+        if node.mask is not None and not node.mask & mask or group in node.groups or (node.full and periods and not node.full.isdisjoint(periods)):
             return False
         if any(self._twice(other, at) for other in node.chosen):
             return False
@@ -393,7 +395,42 @@ class _Conditions(_Found):
                     held = {self.atoms[other].payload.group for other in node.chosen if self._facts(other)[1] & one}
                     if not _asked_of_each(frozenset(one), held | {group}, self.asked, self.late):
                         return False
-        return node.mask is None or bool(node.mask & mask)
+        return True
+
+    def _first(self, node: _Node, at: int, limit: int) -> int:
+        """The first condition from place ``at`` on that fits a node, or ``limit``. Those that stand in no set beside one of
+        the node's are passed over together (_ruled_out)."""
+        while at < limit:
+            until = min(limit, at - at % _AT_ONCE + _AT_ONCE)
+            ruled = 0
+            for held in node.chosen:
+                ruled |= self._ruled_out(held, until)
+            open_ = ((1 << until) - 1 & ~ruled) >> at
+            while open_:
+                place = at + (open_ & -open_).bit_length() - 1
+                if self._fits(node, place):
+                    return place
+                open_ &= open_ - 1
+            at = until
+        return limit
+
+    def _ruled_out(self, first: int, until: int) -> int:
+        """The conditions after ``first``, up to place ``until``, that stand in no set beside it, as bits by their place: of
+        its column, on none of its lines, saying what it says twice, or spending a thing the question states and does not
+        ask of both. What _fits refuses of the two alone it refuses of every set that holds them; asked of each set anew,
+        1.07 million conditions were looked at for one question of 122, 680,000 of them for a stated thing two spend
+        (fresh dev FD-0151, 2026-12-28)."""
+        looked, ruled = self.apart.get(first, (first + 1, 0))
+        if looked < until:
+            group, stated, _periods_of, lines, _lent_by = self._facts(first)
+            for at in range(looked, until):
+                other, spent, _periods_of, kept, lent = self._facts(at)
+                shared = stated & spent
+                if (group == other or not lines & kept or self._twice(first, at)
+                        or shared and not shared <= lent and any(not name.startswith(_COMPARISON) and not _asked_of_each(frozenset({name}), {group, other}, self.asked, self.late) for name in shared)):
+                    ruled |= 1 << at
+            self.apart[first] = until, ruled
+        return ruled
 
     def _twice(self, first: int, second: int) -> bool:
         held = self.twice.get((first, second))
@@ -415,8 +452,7 @@ class _Conditions(_Found):
                 return True
             limit = len(self.atoms)
             start = at
-            while at < limit and not self._fits(node, at):
-                at += 1
+            at = self._first(node, at, limit)
             self.checks.left -= at - start
             if at >= limit:
                 continue
@@ -464,6 +500,41 @@ class _Conditions(_Found):
             for k in range(self.count, 0, -1):
                 totals[k] += totals[k - 1] * size
         return totals[self.count]
+
+
+class _Taken(_Found):
+    """The options of a slot a form takes, in the order the slot finds them: the same search, whose finds the frames of the
+    slot share, and the others passed over before anything is built of them (_Search.ranked). A set that scores above the
+    sum of its conditions (a named group of values, or a part the reading holds unlikely that two of them say) is found
+    after sets it stands above; no longer waiting behind those a ranking refuses, it may come up sooner. Of 1,910
+    development questions one had other programs so, in two places of two of its lists that stand 390 below the first,
+    and the same answer (nt-8390, 2026-12-28)."""
+
+    def __init__(self, slot: _Found, takes: Callable[[object], bool]):
+        self.slot, self.takes = slot, takes
+        self.found: list[_Option] = []
+        self.read = 0     # the slot's options looked at
+
+    def _next(self, least: float = -math.inf) -> bool | None:
+        while held := self.slot.has(self.read, least):
+            option = self.slot.found[self.read]
+            self.read += 1
+            if self.takes(option.payload):
+                self.found.append(option)
+                return True
+        return held
+
+    def bound(self) -> float | None:
+        """The next one taken, where the slot has found it for another frame; else the best the slot may still find."""
+        while self.read < len(self.slot.found):
+            option = self.slot.found[self.read]
+            if self.takes(option.payload):
+                return option.score
+            self.read += 1
+        return self.slot.bound()
+
+    def size(self) -> int:
+        return self.slot.size()
 
 
 class _Sides(_Found):
@@ -1540,6 +1611,7 @@ class _Search:
                               kinds and any(score > 0 and (cells := _CELLS_NAME.fullmatch(name)) is not None and cells[3] not in (EQ, NE) for name, score in reading.scores.items())
                               and any(score > 0 and name.startswith(f"{SLOT_BOUNDS}:") and "=" in name for name, score in reading.scores.items()))
         self.slots: dict[tuple, object] = {}
+        self.taken: dict[tuple[int, int, int], tuple] = {}     # a slot, and those of its sets a ranking may keep (ranked)
         self.asked_of: dict[str, _Asked] = {}
         self.numbers = frozenset(float(name.split(":", 1)[1]) for name in reading.scores if name.startswith(_NUMBER) and reading.scores[name] > 0)
         self.written_as = _sizes_of(self.numbers, reading.plain, [tuple(map(float, name.split(":", 1)[1].split("="))) for name in reading.scores if name.startswith(f"{SLOT_SIZED}:")] if late else None)     # a number read at another size than the question writes -> the one it writes
@@ -4445,12 +4517,30 @@ class _Search:
         self.slots[key] = slot
         return slot
 
+    def ranked(self, slot, table: CatalogTable, index: TableIndex, least: int, counted: int):
+        """The sets of conditions a ranking of ``counted`` lines or groups may keep: ``least`` lines, two where among one
+        line there is nothing to rank (_several, _line_rank), and no condition that reads the number it ranks for again
+        where the question states it once (is_sound). Left to the forms to refuse, each such set was tried with every
+        column shown and every figure: "which three census divisions had the highest average electricity prices" on 66
+        lines built 115,072 rankings for a list of 50, 102,000 of them of such a set, and took 13 seconds (fresh dev
+        FD-0151, 2026-12-28)."""
+        again = counted > 1 and not self.stated_twice(counted)
+        if least == 1 and not again:
+            return slot
+        key = (id(slot), least, counted if again else 1)
+        held = self.taken.get(key)
+        if held is None:
+            takes = lambda atoms: (least == 1 or _kept_lines(index, table, tuple(atom.condition for atom in atoms)) >= least) and not (again and any(counted_again(atom.condition, counted) for atom in atoms))     # noqa: E731
+            held = self.taken[key] = (slot, _Taken(slot, takes) if isinstance(slot, _Found) else [option for option in slot if takes(option.payload)])
+        return held[1]
+
     def condition_frames(self, base: float, slots: tuple, build, table: CatalogTable, index: TableIndex, atoms: list[_Option], *, min_conditions: int = 0, max_policy: int = 3, rank: bool = False, any_line: bool = False, choices: bool = False,
-                         stated: int = 0) -> list[_Frame]:
+                         stated: int = 0, least: int = 1, counted: int = 1) -> list[_Frame]:
         """One frame per number of conditions, fewest first. Past max_policy, only conditions the reading scores strongly.
         stated: the conditions the program states beside those it keeps lines by (language.stated_conditions): the number
         its groups are kept against. Scored without it, "the 2 states with the most tornadoes of those averaging above 3
-        injuries" stood behind the rankings that keep lines by a condition as well, and off the list (2026-12-25)."""
+        injuries" stood behind the rankings that keep lines by a condition as well, and off the list (2026-12-25).
+        least, counted: the lines a ranking's conditions keep at least, and how many lines or groups it ranks for (ranked)."""
         frames = []
         for count in range(min_conditions, 7):
             total = base + self.s(coordinate(SLOT_CONDITIONS, table.id, count + stated))
@@ -4463,6 +4553,7 @@ class _Search:
                 slot = self.condition_slot(table, index, atoms, count, rank, any_line, choices)
             if isinstance(slot, _Conditions) and slot.groups < count:
                 continue
+            slot = self.ranked(slot, table, index, least, counted)
             frames.append(_Frame(total, slots + (slot,), lambda options, b=build: b(options[:-1], tuple(atom.condition for atom in options[-1]))))
         return frames
 
@@ -4982,10 +5073,10 @@ class _Search:
                 for function in (SUM, AVG, MIN, MAX):
                     figured_place = turn + s(coordinate(SLOT_ENTITY, ENTITY_GROUP)) + s(coordinate(SLOT_AGGREGATE, function)) + asked
                     frames += self.condition_frames(figured_place, (place_keys, plain), lambda options, where, d=direction, f=function: _group_place(table, index, d, where, options[1], options[0], f), table, index, atoms, min_conditions=1, rank=True, max_policy=2)
-            frames += self.condition_frames(line, (shown, rank_measures), lambda options, where, d=direction: _line_rank(table, index, d, where, options[1], options[0]), table, index, atoms, rank=True, choices=True)
+            frames += self.condition_frames(line, (shown, rank_measures), lambda options, where, d=direction: _line_rank(table, index, d, where, options[1], options[0]), table, index, atoms, rank=True, choices=True, least=2)
             # "between Florida and Ohio, which spent more": among one choice of named values the line is named by the
             # column the choice is in, whatever the reading's shown slot says (the answer is Florida or Ohio)
-            frames += self.condition_frames(line, (rank_measures,), lambda options, where, d=direction: _choice_rank(table, index, d, where, options[0]), table, index, atoms, min_conditions=1, rank=True, choices=True)
+            frames += self.condition_frames(line, (rank_measures,), lambda options, where, d=direction: _choice_rank(table, index, d, where, options[0]), table, index, atoms, min_conditions=1, rank=True, choices=True, least=2)
             group = turn + s(coordinate(SLOT_ENTITY, ENTITY_GROUP))
             for function in (SUM, AVG, MIN, MAX):
                 base = group + s(coordinate(SLOT_AGGREGATE, function))
@@ -4994,7 +5085,7 @@ class _Search:
                 figured = group + s(coordinate(SLOT_AGGREGATE, function))
                 for n, many in ((1, 0.0), *counts):
                     frames += self.condition_frames(figured + many, (group_keys, spans), lambda options, where, d=direction, f=function, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=f, count=n)),
-                                                    table, index, atoms, rank=True, max_policy=2)
+                                                    table, index, atoms, rank=True, max_policy=2, least=2, counted=n)
             # the group of the top median or standard deviation ("which branch has the highest median unit price"), on
             # the kinds list, only where the order call's figure question reads one
             for function in SERIES_AGGREGATES if self.kinds else ():
@@ -5007,7 +5098,7 @@ class _Search:
                 own_day = self.kind(SLOT_OWN_DAY, end)
                 for n, many in ((1, 0.0), *counts) if own_day > 0 else ():
                     frames += self.condition_frames(group + own_day + s(coordinate(SLOT_AGGREGATE, function)) + many, (group_keys, self.own_days(table, index)),
-                                                    lambda options, where, d=direction, f=function, n=n: _by_own_day(table, index, options, where, d, f, count=n), table, index, atoms, rank=True, max_policy=2, choices=True)
+                                                    lambda options, where, d=direction, f=function, n=n: _by_own_day(table, index, options, where, d, f, count=n), table, index, atoms, rank=True, max_policy=2, choices=True, least=2, counted=n)
             sized = group + s(coordinate(SLOT_AGGREGATE, SUM)) + s(coordinate(SLOT_SIZE, BY_SIZE))
             frames += self.condition_frames(sized, (group_keys, self.signed(index, plain)), lambda options, where, d=direction: Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=SUM, by_size=True), table, index, atoms, rank=True, max_policy=2)
             counted = group + s(coordinate(SLOT_AGGREGATE, COUNT))
@@ -5032,7 +5123,7 @@ class _Search:
                 band_keys = [_Option(option.score, (option.payload, grain)) for option, grain in on_scale if grain is not None][:BAND_KEYS_MOST]
                 frames += self.condition_frames(banded, (band_keys,), lambda options, where, d=direction: Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0][0], function=COUNT, grain=options[0][1]), table, index, atoms, rank=True, max_policy=2, choices=True)
                 for n, many in self.several_counts(apart=ends):
-                    frames += self.condition_frames(banded + many, (band_keys,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0][0], function=COUNT, count=n, grain=options[0][1])), table, index, atoms, rank=True, max_policy=2)
+                    frames += self.condition_frames(banded + many, (band_keys,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0][0], function=COUNT, count=n, grain=options[0][1])), table, index, atoms, rank=True, max_policy=2, least=2, counted=n)
             if self.type_score(A_NUMBER) > 0:
                 totalled = group + s(coordinate(SLOT_AGGREGATE, SUM)) + self.type_score(A_NUMBER)
                 frames += self.condition_frames(totalled, (figure_keys, measures), lambda options, where, d=direction: Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=SUM, figure=True), table, index, atoms, rank=True, max_policy=2)
@@ -5080,32 +5171,32 @@ class _Search:
                 # a choice of named values keeps those lines or groups for several as it does for one ("among codes 48, 49,
                 # 50 and 51, which two", "the 3 largest orders from Leeds and York"), on the late lists
                 among = self.late
-                frames += self.condition_frames(line + many, (shown, rank_measures), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_LINE, table.id, d, where, options[1], options[0], count=n)), table, index, atoms, rank=True, choices=among)
+                frames += self.condition_frames(line + many, (shown, rank_measures), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_LINE, table.id, d, where, options[1], options[0], count=n)), table, index, atoms, rank=True, choices=among, least=2, counted=n)
                 worded = [option for option in rank_measures if isinstance(option.payload, Words)]
                 if worded:     # "the word counts of the 3 longest posts": the figures themselves, which no column shows
-                    frames += self.condition_frames(line + many + self.type_score(A_NUMBER), (worded,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_LINE, table.id, d, where, options[0], (), count=n)), table, index, atoms, rank=True)
-                frames += self.condition_frames(counted + many, (group_keys,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, count=n)), table, index, atoms, rank=True, max_policy=2, choices=among)
+                    frames += self.condition_frames(line + many + self.type_score(A_NUMBER), (worded,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_LINE, table.id, d, where, options[0], (), count=n)), table, index, atoms, rank=True, least=2, counted=n)
+                frames += self.condition_frames(counted + many, (group_keys,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, count=n)), table, index, atoms, rank=True, max_policy=2, choices=among, least=2, counted=n)
                 if pair_keys:     # "the 3 most common combinations of education and marital status"
-                    frames += self.condition_frames(counted + many, (pair_keys,), lambda options, where, d=direction, n=n: _pair_rank(table.id, d, where, None, options[0], COUNT, count=n), table, index, atoms, rank=True, max_policy=2)
+                    frames += self.condition_frames(counted + many, (pair_keys,), lambda options, where, d=direction, n=n: _pair_rank(table.id, d, where, None, options[0], COUNT, count=n), table, index, atoms, rank=True, max_policy=2, counted=n)
                 if listed_keys:     # the top items of a list column
-                    frames += self.condition_frames(counted + many, (listed_keys,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, count=n, items=True)), table, index, atoms, rank=True, max_policy=2)
+                    frames += self.condition_frames(counted + many, (listed_keys,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, count=n, items=True)), table, index, atoms, rank=True, max_policy=2, least=2, counted=n)
                 summed = group + s(coordinate(SLOT_AGGREGATE, SUM)) + many
-                frames += self.condition_frames(summed, (group_keys, measures), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=SUM, count=n)), table, index, atoms, rank=True, max_policy=2, choices=among)
+                frames += self.condition_frames(summed, (group_keys, measures), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=SUM, count=n)), table, index, atoms, rank=True, max_policy=2, choices=among, least=2, counted=n)
                 # a date key's years, its months of any year, its days of the week and a time's hours, as the one at the top
                 # is above: "which 3 years had the highest average fuel oil price" was the 3 days with the highest, and
                 # "the two cheapest months for propane in 2022" two days of it (the generated sweep, 2026-12-26)
                 for stretches, grain, read in self.grained(table, index, group_keys, weekday, hour) if self.kinds else ():
                     frames += self.condition_frames(counted + many + read, (stretches,), lambda options, where, d=direction, n=n, g=grain: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, count=n, grain=g)),
-                                                    table, index, atoms, rank=True, max_policy=2)
+                                                    table, index, atoms, rank=True, max_policy=2, least=2, counted=n)
                     for function in (SUM, AVG, MIN, MAX):
                         asks = s(coordinate(SLOT_AGGREGATE, function))
                         if function == SUM or asks > 0:
                             frames += self.condition_frames(group + asks + many + read, (stretches, measures if function == SUM else plain),
                                                             lambda options, where, d=direction, n=n, g=grain, f=function: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=f, count=n, grain=g)),
-                                                            table, index, atoms, rank=True, max_policy=2)
+                                                            table, index, atoms, rank=True, max_policy=2, least=2, counted=n)
                 for function in (AVG, MIN, MAX):     # "the bottom 2 branches by average rating"
                     figured = group + s(coordinate(SLOT_AGGREGATE, function)) + many
-                    frames += self.condition_frames(figured, (group_keys, valued), lambda options, where, d=direction, n=n, f=function: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=f, count=n)), table, index, atoms, rank=True, max_policy=2, choices=among)
+                    frames += self.condition_frames(figured, (group_keys, valued), lambda options, where, d=direction, n=n, f=function: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=f, count=n)), table, index, atoms, rank=True, max_policy=2, choices=among, least=2, counted=n)
             peer_sets = self.peer_options(table, index)
             end = FIRST if direction == LOWEST else LAST
             if s(coordinate(SLOT_ORDER, end)) > 0:     # the first or last lines as listed: only where the order question reads it
@@ -5117,7 +5208,7 @@ class _Search:
                 place = [_Option(0.0, LineOrder(table.id))]
                 frames += self.condition_frames(max(ranked, form) + placed_at, (shown, place), lambda options, where, d=direction: Rank(ENTITY_LINE, table.id, d, where, options[1], options[0]), table, index, atoms, rank=True, max_policy=2)
                 for n, many in counts:
-                    frames += self.condition_frames(max(ranked, listed) + placed_at + many, (shown, place), lambda options, where, d=direction, n=n: Rank(ENTITY_LINE, table.id, d, where, options[1], options[0], count=n), table, index, atoms, rank=True, max_policy=2)
+                    frames += self.condition_frames(max(ranked, listed) + placed_at + many, (shown, place), lambda options, where, d=direction, n=n: Rank(ENTITY_LINE, table.id, d, where, options[1], options[0], count=n), table, index, atoms, rank=True, max_policy=2, counted=n)
             peer = turn + s(coordinate(SLOT_ENTITY, ENTITY_PEER))
             if peer_sets:     # each set at its own answer type: columns called by a period answer with a date (Catalog.peers_kind)
                 typed_sets = [_Option(option.score + self.type_score(self.decoder.catalog.peers_kind(table.id, option.payload)), option.payload) for option in peer_sets]
@@ -5126,7 +5217,7 @@ class _Search:
                 for n, many in counts:     # "which three states", the states a column each: exactly that many of more peers
                     wider = [option for option in typed_sets if len(option.payload) > n]
                     if wider:
-                        frames += self.condition_frames(peer + many, (wider,), lambda options, where, d=direction, n=n: Rank(ENTITY_PEER, table.id, d, where, peers=options[0], count=n), table, index, atoms, rank=True, max_policy=1)
+                        frames += self.condition_frames(peer + many, (wider,), lambda options, where, d=direction, n=n: Rank(ENTITY_PEER, table.id, d, where, peers=options[0], count=n), table, index, atoms, rank=True, max_policy=1, counted=n)
             if index.peer_marks:
                 marks = [_Option(s(coordinate(SLOT_VALUE, table.id, mark)) + s(coordinate(SLOT_PEERS, table.id, peers_name(index.mark_columns(mark)))), mark) for mark in index.peer_marks]
                 marks = sorted(marks, key=lambda option: round(-option.score, _ROUND))
@@ -5371,13 +5462,13 @@ class _Search:
                 own_day = self.kind(SLOT_OWN_DAY, end)
                 if own_day > 0:
                     frames += self.condition_frames(group + own_day + s(coordinate(SLOT_AGGREGATE, function)), (keys, self.own_days(table, index)),
-                                                    lambda options, where, d=direction, f=function, w=whole: _by_own_day(table, index, options, where, d, f, **w), table, index, atoms, rank=True, max_policy=2, choices=True)
+                                                    lambda options, where, d=direction, f=function, w=whole: _by_own_day(table, index, options, where, d, f, **w), table, index, atoms, rank=True, max_policy=2, choices=True, least=2)
             different = self.read(coordinate(SLOT_AGGREGATE, COUNT_DISTINCT))
             if different is not None:       # by how many different values of another column each holds
                 others = self.column_options(table, every_position, SLOT_MEASURE)
                 frames += self.condition_frames(group + different, (keys, others),
                                                 lambda options, where, d=direction, w=whole: None if options[0] == options[1] or addresses_printed(where) else _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=COUNT_DISTINCT, **w)),
-                                                table, index, atoms, rank=True, max_policy=2, choices=True)
+                                                table, index, atoms, rank=True, max_policy=2, choices=True, least=2)
                 if parts:
                     frames += self.condition_frames(group + different, (parts, others), lambda options, where, d=direction, w=whole: None if addresses_printed(where) else _rank_of_groups(table, index, d, where, options[1], options[0], COUNT_DISTINCT, **w),
                                                     table, index, atoms, rank=True, max_policy=2, choices=True)
@@ -5538,10 +5629,10 @@ class _Search:
         for direction in DIRECTIONS if ranked else ():
             top = s(coordinate(SLOT_FORM, RANK)) + on + s(coordinate(SLOT_DIRECTION, direction)) + s(coordinate(SLOT_ENTITY, ENTITY_GROUP))
             for n, many in [(1, 0.0), *self.several_counts()]:
-                frames += self.condition_frames(top + many + aggregated(COUNT), (ranked,), lambda options, where, d=direction, n=n: _pair_rank(table.id, d, where, None, options[0], COUNT, count=n), table, index, atoms, rank=True, max_policy=2)
+                frames += self.condition_frames(top + many + aggregated(COUNT), (ranked,), lambda options, where, d=direction, n=n: _pair_rank(table.id, d, where, None, options[0], COUNT, count=n), table, index, atoms, rank=True, max_policy=2, counted=n)
                 for function in NUMBER_AGGREGATES:
                     frames += self.condition_frames(top + many + aggregated(function), (ranked, measures if function == SUM else figures),
-                                                    lambda options, where, d=direction, f=function, n=n: _pair_rank(table.id, d, where, options[1], options[0], f, count=n), table, index, atoms, rank=True, max_policy=2)
+                                                    lambda options, where, d=direction, f=function, n=n: _pair_rank(table.id, d, where, options[1], options[0], f, count=n), table, index, atoms, rank=True, max_policy=2, counted=n)
         return frames
 
     def each_read(self, table: CatalogTable) -> list[tuple[Col, str | None, float]]:

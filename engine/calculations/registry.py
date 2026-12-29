@@ -1,13 +1,9 @@
 """Single registry and serving policy for deterministic calculations."""
 from __future__ import annotations
 
-from itertools import product
 from typing import Any
 
-from engine.calculations.core import (
-    ComputationEvidence,
-    compose_row_plans,
-)
+from engine.calculations.core import ComputationEvidence
 from engine.calculation_status import SERVED
 from engine.calculations.specifications import SPECIFICATIONS
 from engine.sql_schema import SchemaGraph
@@ -23,13 +19,6 @@ def unserved(assessment: dict) -> bool:
 if len(_BY_NAME) != len(SPECIFICATIONS):
     raise RuntimeError("calculation specification names must be unique")
 
-CALCULATION_INTENT_PROTOTYPES = {
-    "currency": "convert a monetary amount into a requested output currency",
-    "ratio": "divide one numeric measure by another numeric measure",
-    "rate_application": "apply a tax commission or interest rate to a monetary amount",
-}
-
-
 def specifications():
     return SPECIFICATIONS
 
@@ -39,27 +28,6 @@ def detect_calculations(question: str):
     return tuple(
         intent for specification in SPECIFICATIONS
         if (intent := specification.detect(question)) is not None
-    )
-
-
-def composed_plans_for(question: str, graph: SchemaGraph):
-    """Return plans that realize every detected intent in one typed expression.
-
-    One intent retains its registered plans. Multiple intents are admissible only when their
-    row-level factors share one measure and can be composed without parsing or rewriting SQL.
-    """
-    intents = detect_calculations(question)
-    if not intents:
-        return ()
-    groups = tuple(_BY_NAME[intent.specification].plans(intent, graph) for intent in intents)
-    if any(not group for group in groups):
-        return ()
-    if len(groups) == 1:
-        return groups[0]
-    return tuple(
-        plan
-        for combination in product(*groups)
-        if (plan := compose_row_plans(tuple(combination))) is not None
     )
 
 
@@ -133,6 +101,8 @@ def assess_calculations(
     rows = []
     for intent in intents:
         row = _BY_NAME[intent.specification].assess(intent, evidence, tables, graph)
+        if row is None:
+            continue
         if missing_grain and row.get("status") == "satisfied":
             ungrouped = any(not branch.grouping for branch in evidence.branches)
             row = {**row, "status": "unmet", "realization": None,
@@ -147,19 +117,20 @@ def assess_calculations(
                    "unrealized_grouping": [{"table": c.table, "column": c.name}
                                            for c in missing_grain]}
         rows.append(row)
-    if len(intents) > 1 and rows and all(row.get("status") == "satisfied" for row in rows):
-        allowed = {plan.expression for plan in composed_plans_for(question, graph)}
-        jointly_realized = bool(allowed) and bool(evidence.branches) and all(any(
-            output.expression in allowed for output in branch.outputs
-        ) for branch in evidence.branches)
-        if not jointly_realized:
-            rows = [{
-                **row,
-                "status": "unmet",
-                "realization": None,
-                "reason": "the selected query does not exactly compose every requested calculation",
-            } for row in rows]
+    if len(rows) > 1 and all(row.get("status") == "satisfied" for row in rows):     # no plan realizes two of them in one expression
+        rows = [{**row, "status": "unmet", "realization": None,
+                 "reason": "the selected query does not exactly compose every requested calculation"} for row in rows]
     return tuple(rows)
+
+
+def assess_currency(question: str, evidence: ComputationEvidence) -> tuple[dict[str, Any], ...]:
+    """The currency record of an answer of the Decisions path, one or none (CurrencySpecification.realized). Its reading is
+    its own certificate for every other calculation it chose: this registry reads the request's schema by the names of its
+    columns, the path's programs read its store, and a ratio, a rate or a filter it detects in a question's words would ask
+    back every answer that holds one."""
+    currency = _BY_NAME["currency"]
+    row = currency.realized(currency.detect(question), evidence)
+    return () if row is None else (row,)
 
 
 def attach_calculation_evidence(response: dict, assessments) -> dict:
@@ -188,17 +159,17 @@ def _plain_reason(assessment: dict) -> str:
                 for item in assessment.get("unrealized_grouping") or () if isinstance(item, dict)]
     if grouping:
         return f"I couldn't calculate this for each {' or '.join(grouping)}."
-    unreadable = assessment.get("unreadable_measure")
-    if unreadable:
-        from engine.answer_presentation import unreadable_measure_reason
-        return unreadable_measure_reason(unreadable["column"], unreadable["cells"], unreadable.get("function", "SUM"))
     if specification == "currency" and target:
-        if assessment.get("status") == "ambiguous":
-            return (f"{target} can mean converting every amount into {target} or keeping only the rows "
-                    f"already in {target}. Which do you mean?")
-        if (assessment.get("source_currency") or {}).get("state") == "absent":
+        source = assessment.get("source_currency") or {}
+        if source.get("state") == "absent":
             return (f"Your data doesn't say which currency the amounts are in, so I can't convert them "
                     f"into {target}. Which currency are they in?")
+        told = {"several": "several currencies", "other": "another currency"}.get(source.get("state"))
+        if source.get("values"):
+            *others, last = source["values"]
+            told = f"{', '.join(others)} and {last}" if others else last
+        if told:
+            return f"Your data gives these amounts in {told}, and I couldn't convert them into {target}."
         return f"I couldn't confirm this amount in {target}."
     if specification == "rate_application" and target:
         if "direction" in str((assessment.get("attributes") or {}).get("unsupported") or ""):

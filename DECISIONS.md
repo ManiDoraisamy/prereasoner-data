@@ -26,6 +26,79 @@ with a generated token.
 - **Any site may frame `/embed/`** and only the Office hosts the other pages: without its token the page shows nothing, and
   a list of sites would be a setting to keep for each caller.
 
+## The chat service keeps one warm instance (2026-12-29)
+
+The chat service scaled to zero, so the first question after a quiet spell waited about 30 s for two instance starts of
+16 to 18 s; the questions after it took 2.4 to 8.6 s (measured in the installed Sheets add-on, 2026-12-28 23:14 to
+2026-12-29 00:10 UTC). The owner was told of the wait and that a warm instance costs money every hour; his next order was
+to "deploy everything into production and make it launch ready", and the launch's review session took this one under it.
+
+**Decision.** `infra/orchestrator.tf` gives the chat service one warm instance wherever the engine keeps any
+(`min_instances` above 0). It is a service-level minimum, as the engine's is: a tagged revision at 0% keeps none, and
+a release still leaves one revision. It is 1 vCPU and 1 GiB with CPU always allocated, about $53 a month at list
+prices. The Community install sets `min_instances=0` and keeps none of either.
+
+**Undo.** `gcloud run services update prereasoner-chat --min=0`, and this block of `infra/orchestrator.tf` with it.
+
+## What currency an amount is in is read from the sheet, once a question wants one (2026-12-28)
+
+"What is the average salary in euros?" of a sheet with a Salary column was asked back: "Your data doesn't say which
+currency the amounts are in". The engine had the answer. Which columns hold money went by 21 English words of their
+headers (amount, price, cost, revenue, ...; not salary, rent or bonus, and no word of another language), which
+column gives the lines' currency by the header "currency", and what an answer was in by the names of its query's
+columns. So on the engine live on 2026-12-28, of 81 made-up questions that name a currency
+(`regress/sets/asked/2026-12-28-currency.jsonl`), 28 were answered right, 48 were asked back or refused, and 5 were
+answered wrong with no warning ("which units cost more than 150 euros a month" compared dollars with 150).
+
+**Decision.**
+
+- **The question is asked which currency it wants amounts of money in**, in one wording for every sheet: the amount it asks
+  for, those it ranks or compares, or a limit it sets (`engine/program/closed.py` `CONVERT_INSTRUCTIONS`). It was asked
+  which currency the answer is expressed in, and "which supplier has the lowest quote in euros", whose answer is a name,
+  wanted none.
+- **The sheet is asked which currency its amounts are in**, once a workbook and only when a question wants one
+  (`currency_record`): of each column of numbers, one currency, each line's own, another, none the sheet names, or no
+  money at all; and of each table, which of its columns of days its amounts are of. A column that writes a currency sign
+  is not offered "nothing says in which".
+- **The call is made where a currency may be meant** (`engine/tables.py` `TableQuery.currencies`): the question names one,
+  the lines give theirs, or the sheet's amounts are written in one. The last is for a question that names a currency in
+  words no pattern holds: "le montant total en euros" of a sheet in dollars was answered in dollars.
+- **What an answer's amounts are in is read from its program** (`engine/program/connected.py` `amounts_read`): whether each
+  is a converted column, what the sheet says of it, and the codes on the lines the program keeps. An answer whose amounts
+  are in another currency than the one asked for is not served as it: the reply names the currencies they are in. An
+  answer over amounts the sheet names no currency of is served, and the question states their unit.
+- **A column of codes is one whose cells are ISO 4217 codes**, whatever its header; the day an amount is exchanged on is the
+  one the sheet is asked for, today's where its amounts are of no day (a yearly salary) or of one still to come.
+- **Rates are read when a question wants them**, for the days its amounts are of, and no longer with every request's links.
+- **What a person says of a column stands**: "these are in dollars" is accepted of any column of numbers.
+
+**Removed.** The two lists of English header words and the header "currency"
+(`engine/currency_intent.py` `is_currency_measure_column`, `is_currency_source_column`); the currency plans over the AST,
+which no route rendered since the world route went (2026-12-13), and their verification against column names; the state
+"ambiguous", which asked the person whether to convert or to keep the rows already in a currency.
+
+**Rejected.** Reading a sheet's currency at loading, or beside every question: a call on every sheet for the few questions
+that name one. Putting the question into the reading's call: every recorded reading would have to be asked again. A list
+of the currencies' names in every language (CLDR has one): a word list.
+
+**Not covered.** A currency no rate leads into (nine have one): its question is told so. Cells of one column that each
+carry another currency's sign, and amounts over several tabs, are not converted: a total of them asked in a currency is
+held back, and the reply says that the amounts are in several currencies. Amounts whose currency stands in another table
+are served as they stand where their own sheet names none. A number format that writes the currency in an uploaded file
+("$"#,##0.00) does not reach the engine: the browser's importer sends the number alone.
+
+## One figure for each group and one over the groups are two questions (2026-12-29)
+
+**Decision.** Where the call about the question's figures reads that it asks each item's own, the one average over the groups
+is not read (`engine/program/closed.py` `one_over_groups`).
+
+**Why.** "Average minutes per doctor", of Ray's 20 and 15 and Sue's 35, was answered 35, likely correct, for Ray's 17.5 and
+Sue's 35. One call read each doctor's own figure (0.94) and another an average over the doctors' totals (0.92), and the two
+were answered at once. Of 30 made-up questions the first call holds each group's own figure at 0.82 or more where that is
+asked, and at 0.05 or less where one figure over them is.
+
+**Consequences.** "The average total spend per customer" reads no item's own and is one figure, as before.
+
 ## The mark is read on a sample no rule was written from, which is held to no reference (2026-12-28)
 
 The mark formula is fitted on answers the builders read (dev's, and from 43e861ce the find sets'), and the rules are

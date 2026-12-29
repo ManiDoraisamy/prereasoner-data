@@ -253,7 +253,8 @@ variable "min_instances" {
     other requests until another instance is up; a second warm instance takes them at once. With
     0, the first question after an idle period waits for a start. The engine runs with CPU always
     allocated (instance-based billing), so each warm 4-CPU/16Gi instance costs about $275 a month at
-    list prices. Use 0 for disposable dev environments. The service grows to at most four instances
+    list prices. The chat service keeps one warm instance of 1 CPU/1Gi where this is above 0, about
+    $53 a month (orchestrator.tf). Use 0 for disposable dev environments. The service grows to at most four instances
     (see main.tf).
   EOT
   type        = number

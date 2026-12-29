@@ -395,6 +395,21 @@ def test_source_registry_models_measured_data_shapes_without_enabling_them():
     assert REGISTRY["geonames_place"].storage.relation.table_name == "place"
 
 
+def test_a_currency_is_read_in_the_marks_every_language_shares():
+    """A sheet's currency was known by the English words of its headers ("currency", "amount", "price"), so "Devise" and
+    "Gehalt" were none (2026-12-28). A sign and an ISO 4217 code are the same in every language. Contrasts: a word in
+    capitals that is no code, a code inside a word, and a column where more than one cell in ten is another entry."""
+    from engine.enrichment.value_types import holds_currency_codes, writes_a_currency, writes_a_currency_sign
+    for text in ("$1,240.00", "Preis (\u20ac)", "\u00a512,400", "\u20b9 500", "1.240,00 \u20ac"):
+        assert writes_a_currency_sign(text) and writes_a_currency(text), text
+    for text in ("Price (EUR)", "USD 40", "Betrag in CHF", "\u91d1\u984d(JPY)", "Prize money USD", "amount_USD"):
+        assert writes_a_currency(text) and not writes_a_currency_sign(text), text
+    for text in ("", None, "Price", "price (eur)", "EUROPE", "TOTAL", "ABC", "USDA grade", "1240", "50%"):
+        assert not writes_a_currency(text), text
+    assert holds_currency_codes(["EUR", "usd", "", None, " GBP "]) and holds_currency_codes(["EUR"] * 9 + ["n/a"])
+    assert not holds_currency_codes(["EUR", "n/a"]) and not holds_currency_codes(["USA", "FRA"]) and not holds_currency_codes([None, ""])
+
+
 def test_composite_explicit_edges_are_typed_for_the_planner():
     edge = ExplicitKeyEdge(
         "orders", ("country", "postal"), "geonames_postal",
@@ -907,6 +922,7 @@ TESTS = [
     test_snapshot_and_registry_ids_are_content_complete,
     test_eligibility_required_optional_disqualifying,
     test_value_typing_is_conservative,
+    test_a_currency_is_read_in_the_marks_every_language_shares,
     test_value_typing_uses_complete_synced_country_and_currency_code_sets,
     test_integration_spike_enters_discover_fks_path,
     test_a_renamed_column_edge_is_found_by_discover_fks,

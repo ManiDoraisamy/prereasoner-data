@@ -2780,13 +2780,33 @@ def test_the_decisions_paths_reading_certifies_its_calculation_but_a_conversion_
     """The calculation registry reads the request's schema and the Decisions path's programs read its store tables, so
     the registry never found a commission, a ratio or a currency filter in the path's query: every answer it detected
     one in was asked back ("how many orders in GBP", demo gate dry run 2026-11-20). The path's reading certifies its
-    calculation; a currency the question wants its answer in, with no money column the path could read in another
-    currency, is still assessed by the registry (by the request's own names, engine/tables.py request_named), so an
-    amount that names its currencies is never served unconverted, and a sheet that names none states its amounts in
-    the currency the question names (production's unit annotation, tests/test_geo.py)."""
+    calculation; a currency the question wants its answer in is held against what the sheet says of the amounts the
+    answer read (engine/program/connected.py amounts_read), so amounts the sheet gives in others are never served
+    unconverted, and a sheet that names none states its amounts in the currency the question names (production's unit
+    annotation, tests/test_geo.py): 13 of 17 such questions were asked back until 2026-12-28, because the headers "Salary"
+    and "Rent" were no English word for money."""
+    from engine.currency_intent import CURRENCY_OWN, CURRENCY_UNSAID
     from engine.knowledge import KnowledgeReasoner
+    from engine.prepared import MoneyLink, RequestLinks, scratch_database
+    from tests.test_answer import _option
 
     planner = _hermetic_planner()
+
+    def linked(request, question, told, codes=None):
+        """``question`` served over ``request`` with the money links production registers and a table of rates that holds none;
+        the sheet's amounts are held to be in ``told``."""
+        base = _choice(0.9)
+
+        def rule(name, asked, state):
+            if name == "convert":
+                return {_option(asked, "EUR"): 0.97}
+            return {told: 0.9} if re.fullmatch(r"m\d\d", name) else base(name, asked, state)
+        amounts = (request[0]["columns"].index("Amount"),)
+        links = RequestLinks({"orders": tuple(request[0]["columns"])}, money=(MoneyLink("orders", codes, None, amounts, ("rate_to_eur", "rate_to_usd"), "2026-12-28"),))
+        with scratch_database() as database:
+            database.connection.execute('CREATE TABLE knowledgebase."exchange_rate" ("currency_code" TEXT, "date" TEXT, "rate_to_eur" REAL, "rate_to_usd" REAL, "updated_at" TEXT)')
+            database.link_with(lambda _tables: links)
+            return _decided(rule, lambda: planner.serve(request, question))[0]
     gate = KnowledgeReasoner.__new__(KnowledgeReasoner)
     for question in ("what is the total commission amount for East", "how many orders for East in GBP",
                      "total amount for East per capita"):
@@ -2800,14 +2820,18 @@ def test_the_decisions_paths_reading_certifies_its_calculation_but_a_conversion_
     codes = ["GBP", "USD"] * len(ROWS)
     priced = [ROWS[0] + ["Currency"]] + [row + [codes[at]] for at, row in enumerate(ROWS[1:])]
     request = [csv_table(_orders_csv(priced), "orders")]
-    served, _ = _decided(_choice(0.9), lambda: planner.serve(request, question))
+    served = linked(request, question, CURRENCY_OWN, request[0]["columns"].index("Currency"))
     assert [row["specification"] for row in served["calculations"]] == ["currency"], served.get("calculations")
     asked = gate._verify_calculations(served, request, question, ())
     assert asked["clarify"] is True and asked["result"] is None, asked
+    assert asked["reason"] == "Your data gives these amounts in GBP and USD, and I couldn't convert them into EUR.", asked["reason"]
     # contrastive: a sheet that names no currency states its amounts in the one the question names
-    served, _ = _decided(_choice(0.9), lambda: planner.serve(_orders_request(), question))
+    served = linked(_orders_request(), question, CURRENCY_UNSAID)
     kept = gate._verify_calculations(served, _orders_request(), question, ())
     assert not kept.get("clarify") and kept["result"]["rows"] and kept["currency"]["realization"] == "unit_annotation", kept
+    # and one whose column of numbers is no money keeps its number, whatever the question names
+    served = linked(_orders_request(), question, "none")
+    assert served["result"]["rows"] == kept["result"]["rows"] and not served.get("calculations"), served.get("calculations")
 
 
 def test_the_store_shares_the_request_database_with_a_table_named_like_its_own():

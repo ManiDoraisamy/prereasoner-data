@@ -316,9 +316,8 @@ class PoolSelection:
     ..., and none). ``programs``, ``rows`` and ``catalog`` hold each candidate's program, the rows it returned as the
     choice read them (a verdict as True or False, a cell by its stored value; ``answer`` gives them as served) and the
     workbook it reads; ``tables`` the request's tables the programs
-    run on (engine/program/store.py, on the request's database). ``converts``: the request's money columns could be
-    read in another currency, so the path's own convert question read whether the question wants its answer in one
-    (engine/program/answer.py convert_target). ``unheld``: what the sheet seems not to hold of what the question asks
+    run on (engine/program/store.py, on the request's database). ``converts``: the currency the question wants its
+    answer in and what the sheet says of its own amounts, None where it wants none (engine/program/answer.py Currencies). ``unheld``: what the sheet seems not to hold of what the question asks
     for, where that alone lowered the answer's level (engine/program/answer.py _as_held): "thing", "whose" or "when".
     ``thing``: the type of thing the question asks for ("percent", "code"; Answer.thing). ``sure``: the decided answer is very likely correct (its mark from the
     formula's cut ``sure`` up). ``listing`` names the list the pool is, the one the answer was chosen from
@@ -339,7 +338,7 @@ class PoolSelection:
     rows: tuple = ()
     catalog: object = None
     tables: object = None
-    converts: bool = False
+    converts: object = None
     alike: bool = False
     sure: bool = False
     unheld: str = ""

@@ -72,6 +72,13 @@ resource "google_cloud_run_v2_service" "chat" {
   ingress             = "INGRESS_TRAFFIC_ALL"
   deletion_protection = var.deletion_protection
 
+  # One warm instance wherever the engine keeps any (var.min_instances): with none, the first question after a quiet
+  # spell waited about 30 s for two starts of 16 to 18 s (2026-12-29). It belongs to the service, as the engine's do
+  # (main.tf): a release's tagged revision at 0% keeps none warm.
+  scaling {
+    min_instance_count = var.min_instances > 0 ? 1 : 0
+  }
+
   template {
     service_account = google_service_account.chat_run[0].email
 

@@ -585,10 +585,11 @@ class KeyLink:
 
 @dataclass(frozen=True)
 class MoneyLink:
-    """A request table's money columns in its rows' own currencies: its currency-code column, its date column (None
-    without one), the money columns, the rate columns it can be read through (rate_to_usd, ...) and the as-of day a row
-    with no date is converted on. The request's database holds the knowledgebase's rates of every day the date column
-    names and of the as-of day. ``sheet_rates``: the request's own rates, per target currency a request table names
+    """A request table's columns of numbers as amounts of money may be read of them: the column of its rows' currency
+    codes (None without one), its first date column (None without one), the columns, the rate columns they can be read
+    through (rate_to_usd, ...) and the as-of day a row with no date is converted on. Which of the columns are money, and
+    in what currency, the sheet says once a question wants its answer in one (engine/program/connected.py links_on).
+    ``sheet_rates``: the request's own rates, per target currency a request table names
     (a key from the currency column into a table with a rate_to_<code> column), each currency code with its rate as
     canonical decimal text; for that target the sheet's rates are read in place of the knowledgebase's. ``code``: the
     currency the conversation states the measures are in (engine/dataset_semantics.py), for a table with no
@@ -958,6 +959,12 @@ class RequestDatabase:
                     ([stored_value(value) for value in row[2:]] + [stored_value(row[0]), stored_value(row[1])] for row in rows))
         self._rates = (held_days | set(new_days), held_columns | wanted)
         self.connection.commit()
+
+    def rate_codes(self):
+        """The currencies the exchange rates held here (``load_rates``) convert from."""
+        if not self.has_table("exchange_rate", "knowledgebase"):
+            return ()
+        return tuple(code for (code,) in self.connection.execute('SELECT DISTINCT "currency_code" FROM knowledgebase."exchange_rate" ORDER BY 1'))
 
     # ---- mappings ----
     def replace_mapping(self, source_table, source_column, target_table, target_column, kind, rows):
@@ -1540,15 +1547,16 @@ def _let_go(used, room=0):
         held -= _WORKBOOKS.pop(forms.pop(0))[1]
 
 
-def connected_workbook(key, prepared, links, connection, target=None):
+def connected_workbook(key, prepared, links, connection, target=None, said=None, days=None):
     """(identity, preparation) of the workbook ``key`` with what the request's ``links`` connect
-    (engine/program/connected.py), its money columns read in ``target`` when one is given: the reached columns are
+    (engine/program/connected.py), its amounts read in ``target`` when one is given, by what the sheet says each is in
+    (``said``) and the days they are of (``days``: engine/program/answer.py Currencies): the reached columns are
     read on the request's ``connection``, and the preparation is kept by the workbook and what they hold, so requests
     reaching the same knowledgebase rows share it, and kept with its workbook (_keep_workbook). The workbook's own
     (key, preparation) when nothing links."""
     from engine.program.answer import prepare_catalog
     from engine.program.connected import connect, linked_columns, links_on, reach
-    placed = links_on(prepared.catalog, links, target)
+    placed = links_on(prepared.catalog, links, target, said, days)
     if not placed:
         return key, prepared
     reached = reach(prepared.catalog, placed, connection)
