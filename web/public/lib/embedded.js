@@ -21,8 +21,23 @@ function openEmbedded(){
   try{ if(!urlConvId())throw new Error(CHAT_GONE); pageToken(); }
   catch(error){ fail(error.message,{way:'reload'}); window.addEventListener('hashchange',()=>location.reload()); return; }
   window.addEventListener('hashchange',takeNewerSheets);
-  run();
+  holdEarly();
+  run().then(askEarly);
 }
+// A person types while the page still opens: what they typed is kept over the reload that opens the sheets, and a
+// question sent by then is asked once they are there. It stays in the box until it is.
+const EARLY='pr_early';
+let early=null;                                               // {send}, until the page has opened
+function holdEarly(){
+  const box=$('chatq'); early={send:/\S\n$/.test(box.value)}; box.value=box.value.trimEnd();   // Enter, before this could hear it
+  try{ const was=JSON.parse(sessionStorage.getItem(EARLY)||'null'); sessionStorage.removeItem(EARLY);
+    if(was){ box.value=was.text; early.send=was.send; } }catch(_){}
+  box.addEventListener('keydown',e=>{ if(!early||canFollowUp()||!shared.sendsQuestion(e))return;
+    e.preventDefault(); e.stopImmediatePropagation(); early.send=!!box.value.trim(); });
+  window.addEventListener('pagehide',()=>{ if(!early||!box.value.trim())return;
+    try{ sessionStorage.setItem(EARLY,JSON.stringify({text:box.value,send:early.send})); }catch(_){} });
+}
+function askEarly(){ if(!SETTLED||FAILMSG)return; const send=early&&early.send; early=null; if(send)sendChat(); }
 // The site sends its sheets as they change, and gives the frame a new address when it has: the page shows them.
 // A question being asked is asked over the store's (startTurn), and the page is left as it is until its answer.
 let LATER=0;

@@ -7,12 +7,13 @@ const token = (until = Date.now() / 1000 + 3600, mark = 'one') => 'pg_' + Buffer
 const starters = ['How many orders are there?', 'What is the total amount?', 'Which city ordered most?'];
 const cells = page => page.locator('#sheetcard td.cell, #sheetcard td:not(.rn)');
 
-// Opens the page as a site's frame holds it. `store`: what the engine keeps of the chat, {hash, tables, status}.
-async function openPage(page, {hash = token(), turns = [], store = {}, framed = false} = {}) {
+// Opens the page as a site's frame holds it. `store`: what the engine keeps of the chat, {hash, tables, status};
+// `opening`: what its read waits for.
+async function openPage(page, {hash = token(), turns = [], store = {}, framed = false, opening = null} = {}) {
   const seen = {signIn: 0, bearers: new Set(), refused: [], store: {hash: 'a'.repeat(64), tables: orders, status: 200, ...store}};
   const bearer = route => { seen.bearers.add((route.request().headers().authorization || '').replace('Bearer ', '')); };
   const kept = () => ({conversation_id: conversation, question: '', tables: seen.store.tables, state: null, source_hash: seen.store.hash, turns: seen.chat.turns, stale: false});
-  await page.route('**/api/conversation?id=*', route => { bearer(route);
+  await page.route('**/api/conversation?id=*', async route => { bearer(route); await opening;
     return route.fulfill(seen.store.status === 200 ? {json: kept()} : {status: seen.store.status, json: {error: 'conversation not found'}}); });
   await page.route('**/api/conversation/state', route => { bearer(route); return route.fulfill({json: {saved: conversation, stale: false}}); });
   await page.route('**/chat/suggestions', route => { bearer(route); seen.schema = route.request().postDataJSON();
@@ -28,6 +29,7 @@ async function openPage(page, {hash = token(), turns = [], store = {}, framed = 
   await page.unroute('**/api/conversation/turns?id=*');
   await page.route('**/api/conversation/turns?id=*', route => { bearer(route);
     return route.fulfill({json: {conversation_id: conversation, turns: chat.turns, source_hash: seen.store.hash, stale: false}}); });
+  if (!opening && !framed) await expect(page.locator('#sheetcard')).toContainText(/Paris|chat/);     // open, or told why not
   return seen;
 }
 
@@ -68,6 +70,35 @@ test('a question is asked over the chat’s stored sheets, and its answer and st
   expect(seen.refused).toEqual([]);
   expect(seen.signIn).toBe(0);
   await expect(page).toHaveURL(new RegExp(`/embed/${conversation}#pg_`));
+});
+
+test('what is typed while the page opens is kept, and a question sent by then is asked once the sheets are there', async ({page}) => {
+  let open; const opening = new Promise(resolve => { open = resolve; });
+  await page.addInitScript(() => { window.__opens = Number(sessionStorage.getItem('__opens') || 0) + 1; sessionStorage.setItem('__opens', window.__opens); });
+  const seen = await openPage(page, {opening});
+  await follow(page, 'total amount');
+  await expect(page.locator('#chatq')).toHaveValue('total amount');
+  expect(seen.chat.asked).toEqual([]);
+  open();
+  const asked = await sent(seen.chat);
+  expect(asked.body).toMatchObject({message: 'total amount', source_hash: seen.store.hash});
+  expect(await page.evaluate(() => window.__opens)).toBe(2);           // the sheets are opened by a reload
+  await expect(page.locator('#chatq')).toHaveValue('');
+  await asked.answer(reply('The total is 180.'));
+  await answers(page, 'The total is 180.');
+  await page.reload();
+  await answers(page, 'The total is 180.');
+  expect(seen.chat.asked).toHaveLength(1);
+});
+
+test('words typed while the page opens and not sent stay in the box', async ({page}) => {
+  let open; const opening = new Promise(resolve => { open = resolve; });
+  const seen = await openPage(page, {opening});
+  await page.locator('#chatq').fill('total am');
+  open();
+  await expect(page.locator('.starter-question')).toHaveCount(3);
+  await expect(page.locator('#chatq')).toHaveValue('total am');
+  expect(seen.chat.asked).toEqual([]);
 });
 
 test('an answer that outlasts its request is taken from the turns the server keeps', async ({page}) => {
