@@ -9,7 +9,7 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
-## The live engine (v0.4.1) on the public tests, counted from the launch run's paid answers: as served 1,204 -> 1,215 of 1,439, HiTab 410 -> 421; Neon 1,189, Opus 1,210; one DataBench question still ends in an error (2026-12-29)
+## The live engine (v0.4.1) on the public tests, counted from the launch run's paid answers: as served 1,205 -> 1,216 of 1,439, HiTab 410 -> 421; Neon 1,189, Opus 1,210 (2026-12-29)
 
 The engine live since 2026-12-29 07:44 UTC (engine code d081964f, engine hash 53907e5c, `prereasoner-api-00655-pol`; on main as
 7fe0179f). Not a second paid run: the engine was run again on every question from the calls the launch run paid for
@@ -19,28 +19,30 @@ $0.00 spent. Every column on the same questions under the same graders:
 
 | Set | Questions | Engine alone | Very likely wrong retried (production) | Likely wrong retried too | Gemini 4 Neon | Claude Opus 5.5 |
 |---|---:|---:|---:|---:|---:|---:|
-| DataBench test, files within the upload limit | 450 | 387 (86.0%) | 397 (88.2%) | 404 (89.8%) | 400 (88.9%) | 406 (90.2%) |
+| DataBench test, files within the upload limit | 450 | 388 (86.2%) | 398 (88.4%) | 405 (90.0%) | 400 (88.9%) | 406 (90.2%) |
 | WikiTableQuestions test sample, **its first 489 of 1,000** | 489 | 390 (79.8%) | 397 (81.2%) | 407 (83.2%) | 414 (84.7%) | 414 (84.7%) |
 | HiTab test sample | 500 | 426 (85.2%) | 421 (84.2%) | 396 (79.2%) | 375 (75.0%) | 390 (78.0%) |
-| **The three** | **1,439** | **1,203 (83.6%)** | **1,215 (84.4%)** | **1,207 (83.9%)** | **1,189 (82.6%)** | **1,210 (84.1%)** |
+| **The three** | **1,439** | **1,204 (83.7%)** | **1,216 (84.5%)** | **1,208 (83.9%)** | **1,189 (82.6%)** | **1,210 (84.1%)** |
 | Fresh dev round three, judge half (totals only) | 296 | 262 (88.5%) | 266 (89.9%) | 264 (89.2%) | not read | not read |
 
 What the retry did to the answers production sends to it, launch engine -> this one:
 
 | Set | Retried at once | Right at first among them | Wrong made right | Right made wrong | Right as served |
 |---|---|---|---|---|---|
-| DataBench test | 40 -> 37 | 12 -> 10 | 16 -> 16 | 7 -> 6 | 395 -> 397 |
+| DataBench test | 40 -> 37 | 12 -> 10 | 16 -> 16 | 7 -> 6 | 396 -> 398 |
 | WikiTableQuestions, first 489 | 25 -> 16 | 8 -> 2 | 11 -> 8 | 2 -> 1 | 399 -> 397 |
 | HiTab test | 32 -> 9 | 21 -> 6 | 0 -> 0 | 16 -> 5 | 410 -> 421 |
-| **The three** | **97 -> 62** | **41 -> 18** | **27 -> 24** | **25 -> 12** | **1,204 -> 1,215** |
+| **The three** | **97 -> 62** | **41 -> 18** | **27 -> 24** | **25 -> 12** | **1,205 -> 1,216** |
 
 - **WikiTableQuestions loses two as served**: three wrong answers the retry had put right are now warned of, with the Retry on a
   click, against one right answer no longer lost.
 - **HiTab as served (421) is still under its first answers (426)**: five right answers are lost to the retry and none is won.
 - **First answers**: one moved. `db/070_OpenFoodFacts/10`, an error on the launch engine (257 options), is answered and right,
   marked likely wrong; it has no kept retry, so the "likely wrong retried too" column counts its first answer.
-- **`db/070_OpenFoodFacts/13` still ends in an error** ("date not yet supported on Timestamps which are outside the range of
-  Python's standard library") and counts as wrong.
+- **Corrected the same day, one more right on DataBench in every engine column, here and in the launch entry**: `db/070_OpenFoodFacts/13` was
+  first counted as an engine error. The engine answers it, very likely correct, and the published comparison grades that answer right;
+  the comparison then stopped on the 44th listed answer, which no one is shown ("0000..." read as a date in the year 0), and the
+  whole row was lost. Replayed on both engines from the same calls; the row's `regraded` says so.
 - **WikiTableQuestions is its first 489 questions** in the sample's order, where the launch run's spend cap stopped it: not the
   test's score. DataBench leaves out the 72 questions on two files past the upload limit.
 - Neon and Opus are the launch entry's columns. The judge half is `regress/sets/frozen_reads/2026-12-29-m41-candj.json`.
@@ -228,7 +230,7 @@ test_dev_runner 26 passed, none failed. The replay's records and the fit's outpu
 (`regress/results/`, `training/marks/data/experiments/stood-2026-12-29/`) and are not committed.
 
 
-## The launch engine on the public tests, Neon and Opus on the same questions: as served 1,204 of 1,439, Neon 1,189, Opus 1,210; HiTab's served answers fall below its first answers, 426 -> 410; WikiTableQuestions stopped at 489 of 1,000 by the spend cap (2026-12-29)
+## The launch engine on the public tests, Neon and Opus on the same questions: as served 1,205 of 1,439, Neon 1,189, Opus 1,210; HiTab's served answers fall below its first answers, 426 -> 410; WikiTableQuestions stopped at 489 of 1,000 by the spend cap (2026-12-29)
 
 The engine released on 2026-12-29 at 03:33 UTC (commit a268e99a, engine e2b87384, revisions `prereasoner-api-00649-rik` and
 `prereasoner-chat-00358-tuc`), Option 1 (`VECTORS=gemini-embedding-2`, `DECISIONS_MODEL=gemini-decision-2`, the retry by
@@ -240,17 +242,17 @@ Right answers, every column on the same questions under this commit's graders:
 
 | Set | Questions | Engine alone | Very likely wrong retried (production) | Likely wrong retried too | Gemini 4 Neon | Claude Opus 5.5 |
 |---|---:|---:|---:|---:|---:|---:|
-| DataBench test, files within the upload limit | 450 | 386 (85.8%) | 395 (87.8%) | 403 (89.6%) | 400 (88.9%) | 406 (90.2%) |
+| DataBench test, files within the upload limit | 450 | 387 (86.0%) | 396 (88.0%) | 404 (89.8%) | 400 (88.9%) | 406 (90.2%) |
 | WikiTableQuestions test sample, **489 of its 1,000** | 489 | 390 (79.8%) | 399 (81.6%) | 407 (83.2%) | 414 (84.7%) | 414 (84.7%) |
 | HiTab test sample | 500 | 426 (85.2%) | 410 (82.0%) | 396 (79.2%) | 375 (75.0%) | 390 (78.0%) |
-| **The three, 1,439 questions** | **1,439** | **1,202 (83.5%)** | **1,204 (83.7%)** | **1,206 (83.8%)** | **1,189 (82.6%)** | **1,210 (84.1%)** |
+| **The three, 1,439 questions** | **1,439** | **1,203 (83.6%)** | **1,205 (83.7%)** | **1,207 (83.9%)** | **1,189 (82.6%)** | **1,210 (84.1%)** |
 | Fresh dev round three, judge half (totals only) | 296 | 262 (88.5%) | 265 (89.5%) | 264 (89.2%) | not read | not read |
 
 - **WikiTableQuestions is not finished.** The run's API cap, $11.50, stopped it after 489 questions, in the sample's own
   order; its row is those 489 for every column and is not the test's score. On all 1,000 Neon is right on 858 and Opus on 849.
 - **DataBench test** has 522 questions; 72 are on two files past the product's upload limit and are left out of every column.
-  Two of the 450 ended in an engine error and count as wrong: `db/070_OpenFoodFacts/10` (a closed question with 257 options)
-  and `db/070_OpenFoodFacts/13` (a date outside Python's range).
+  One of the 450 ended in an engine error and counts as wrong: `db/070_OpenFoodFacts/10` (a closed question with 257 options).
+  (`db/070_OpenFoodFacts/13`, first counted so too, is right: the entry above.)
 - **Neon and Opus** each write one SQL query, asked on 2026-11-22 (DataBench, WikiTableQuestions) and 2026-12-08 (HiTab). Their
   recorded queries were run again and graded here, with no new call (`<system>-regraded.jsonl.gz`).
 - **The judge half** is the keep gate's read of the same engine, `regress/sets/frozen_reads/2026-12-29-f40-judge.json`.
@@ -259,11 +261,11 @@ Right answers, every column on the same questions under this commit's graders:
 
 | Set | Engine alone | Production | Likely wrong retried too | Very likely wrong, right at first | The retry won / lost |
 |---|---|---|---|---|---|
-| DataBench test (450) | 374 -> 386 | 391 -> 395 | 398 -> 403 | 3 of 34 -> 12 of 40 | 18 / 1 -> 16 / 7 |
+| DataBench test (450) | 374 -> 387 | 391 -> 396 | 398 -> 404 | 3 of 34 -> 12 of 40 | 18 / 1 -> 16 / 7 |
 | WikiTableQuestions (489) | 378 -> 390 | 397 -> 399 | 408 -> 407 | 6 of 35 -> 8 of 25 | 22 / 3 -> 11 / 2 |
 | HiTab test (500) | 420 -> 426 | 423 -> 410 | 412 -> 396 | 5 of 20 -> 21 of 32 | 6 / 3 -> 0 / 16 |
 
-First answers rose on all three, 1,172 -> 1,202, and production fell, 1,211 -> 1,204: what the engine gained the marks gave back.
+First answers rose on all three, 1,172 -> 1,203, and production fell, 1,211 -> 1,205: what the engine gained the marks gave back.
 9a6eb2db's DataBench counts are its record's (373, 390, 397) and one more in each, `db/074_Lift/25`, which its reader then graded
 wrong. The mark's formula file is the same at e47f0d2c, the release before, which this run did not read: which change
 did it is not shown here.
