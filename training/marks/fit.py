@@ -17,10 +17,22 @@ read at 0.45 above one whose filter was firm. The bounds cost little on question
 with no warning of 2,286 for the free fit's 140, a log loss of 0.2756 for 0.2730. It is scored out of fold, ten folds by
 workbook, so no answer is marked by a formula that saw its own workbook. What is served is then read through the engine's
 own rules: an answer's kind under trial cuts (engine/program/closed.py marked_kind) and the list that serves
-(engine/program/answer.py serving), so a later list's answer is weighed exactly where serving would give it. The three
+(engine/program/answer.py serving), so a later list's answer is weighed exactly where serving would give it, and then
+the step the engine takes once the lists have decided (engine/program/answer.py mark_stood): the answer set against
+what the sheet's other layouts answer and what its own lists chose instead, and marked by whether the sheet holds what
+is asked. A record keeps how its answer stood there (regress/run_dev_decisions.py stood_row) and every count below is of
+the answers as served. Until 2026-12-29 the fit stopped at the lists: of the 2,582 answers it was fitted on, 124 were
+served at another level or from another list than it read, it counted 16 right answers retried at once where 35 were,
+and the counts a promotion is held to were not of what a person is given. Under the formula that marked the records the
+fit gives every answer its record's own mark, level and list, or it does not fit (unlike). Under another formula, what
+stood beside an answer stands at the marks its record keeps: the other layouts' lists are not kept, an answer another
+layout gave is read as it was served, and so is one whose mark its list did not give alone (another list's that gives
+the same answer, what Yes says). The three
 cuts hold the strictness of the formula in place: out of fold, the share of the answers it was itself fitted to give each
 mark (held_counts, its provenance's marks_held), so a refit moves which answers carry each mark, not how many, and moving
-how many stays the owner's choice. The marks the records carry are no such count: the formula in place was fitted on them,
+how many stays the owner's choice. They are held of the lists' marks (listed), as they were when the counts in place were
+taken: held of the answers as served, the same counts would loosen every list's cut by as many answers as the step after
+the lists warns of. The marks the records carry are no such count: the formula in place was fitted on them,
 and it warns of fewer answers it has seen than of new ones, so a refit that counted them would be the looser each time.
 The first refit of the merged build did (2026-12-28: 230 warned or retried of 2,582 where the formula in place held 296),
 and on the never-read questions it served 157 wrong answers with no warning for 145. Fewer answers are retried where the
@@ -74,7 +86,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import GroupKFold
 
 from engine import config
-from engine.program.answer import STOCK, Decided, serving
+from engine.program.answer import STOCK, Decided, mark_stood, serving
 from engine.program.closed import ANSWERED, ERRED, AnswerChoice, marked_kind
 from engine.program.mark import FEATURES, MARK, READING_SLOTS, MarkFormula
 from regress.eval_sets import databench, fresh_dev, wtq_dev_sample
@@ -111,8 +123,9 @@ def records(reference: Path, name: str) -> list[dict]:
 
 def questions(reference: Path = REFERENCE) -> list[dict]:
     """Every answered question of ``reference`` with the decisions its record keeps: its id, set, workbook, the mark it
-    carries (level), the list that served it and whether that answer is right, and ``decisions``, each list asked in
-    order. A record that keeps no decision was made before 2026-12-25: it is replayed before it is fitted on."""
+    carries (level, mark), the list that served it, its form and whether that answer is right, ``decisions``, each list
+    asked in order, and ``stood``, how the answer stood once they had decided (stood_of). A record that keeps no
+    decision was made before 2026-12-25: it is replayed before it is fitted on."""
     books, out = workbooks(), []
     for name in SETS:
         for row in records(reference, name):
@@ -121,9 +134,28 @@ def questions(reference: Path = REFERENCE) -> list[dict]:
             if not row.get("decided"):
                 raise SystemExit(f"{row['id']}: its record keeps no decision (made before 2026-12-25): replay the set "
                                  "(python -m regress.run_dev_decisions) and fit on that replay's records (--reference)")
-            out.append({"id": row["id"], "set": name, "book": f"{name}:{books.get(row['id'], row['id'])}", "level": row["level"],
-                        "list": row["list"], "right": pick_right(row), "decisions": row["decided"]})
+            out.append({"id": row["id"], "set": name, "book": f"{name}:{books.get(row['id'], row['id'])}", "level": row["level"], "mark": row["mark"],
+                        "list": row["list"], "form": form_served(row), "right": pick_right(row), "decisions": row["decided"], "stood": stood_of(row)})
     return out
+
+
+NOTHING_STOOD = {"alone": None, "against": [], "instead": [], "missing": {}, "laid": "", "alike": False}
+
+
+def stood_of(row: dict) -> dict:
+    """How a record's answer stood once its lists had decided (regress/run_dev_decisions.py stood_row): its mark alone,
+    the marks of the answers set against it, what the holding call said the sheet does not hold, the layout it was
+    given in. An answer with no mark keeps none. A record that does not say was made before 2026-12-29, when an
+    answer's level was read from its lists alone: it is replayed before it is fitted on."""
+    if "stood" not in row:
+        raise SystemExit(f"{row['id']}: its record keeps not how its answer stood once its lists had decided (made before 2026-12-29): "
+                         "read the set again on this engine and fit on those records (--reference, --find)")
+    return row["stood"] or NOTHING_STOOD
+
+
+def form_served(row: dict) -> str | None:
+    """The form of the answer a record served: its own where the record keeps it, else its list's decision's."""
+    return row.get("form") or next((held["form"] for held in row["decided"] if held["list"] == row["list"]), None)
 
 
 def found(run: str) -> dict[str, list[dict]]:
@@ -142,8 +174,8 @@ def found(run: str) -> dict[str, list[dict]]:
 
 def found_questions(sets: dict[str, list[dict]]) -> list[dict]:
     """The find sets' answers as ``questions`` gives dev's."""
-    return [{"id": row["id"], "set": name, "book": f"{name}:{row['book']}", "level": row["level"], "list": row["list"],
-             "right": bool(row["engine"]), "decisions": row["decided"]} for name, rows in sets.items() for row in rows]
+    return [{"id": row["id"], "set": name, "book": f"{name}:{row['book']}", "level": row["level"], "mark": row["confidence"], "list": row["list"],
+             "form": form_served(row), "right": bool(row["engine"]), "decisions": row["decided"], "stood": stood_of(row)} for name, rows in sets.items() for row in rows]
 
 
 def held_counts(formula: dict, answers: int) -> Counter:
@@ -164,11 +196,11 @@ def features_of(decision: dict, names=FEATURES) -> list[float]:
                          "engine/program/mark.py FEATURES; replay them on this engine first") from None
 
 
-def served(asked: list[dict], marks: dict, cuts) -> list[tuple]:
-    """What each question is served under ``marks`` ({(question, decision): probability}) and ``cuts`` (erred, flag,
-    sure): (its mark's place in LEVELS, whether the answer is right, the list that serves, its form), each decision's
-    kind by closed.marked_kind and the list by answer.serving, the engine's own rules. A list that picked nothing has
-    no mark and decides nothing."""
+def listed(asked: list[dict], marks: dict, cuts) -> list[tuple]:
+    """The list that serves each question under ``marks`` ({(question, decision): probability}) and ``cuts`` (erred,
+    flag, sure): (its place among the question's decisions, its mark, its kind), each decision's kind by
+    closed.marked_kind and the list by answer.serving, the engine's own rules. A list that picked nothing has no mark
+    and decides nothing."""
     out = []
     for at, question in enumerate(asked):
         decided = []
@@ -178,23 +210,60 @@ def served(asked: list[dict], marks: dict, cuts) -> list[tuple]:
             decided.append(Decided(held["list"], AnswerChoice(kind, None if mark is None else 0, None, None, 0.0, mark=mark),
                                    (), (), (), (), None, held["differs"], held["unstated"], tuple(held["over"])))
         chosen = serving(decided)
-        mark, kind, held = decided[chosen].choice.mark, decided[chosen].choice.kind, question["decisions"][chosen]
-        level = 0 if kind == ERRED else 1 if kind != ANSWERED else 3 if mark >= cuts.sure else 2
-        out.append((level, bool(held["right"]), held["list"], held["form"]))
+        out.append((chosen, decided[chosen].choice.mark, decided[chosen].choice.kind))
     return out
 
 
+def level_of(kind: str, mark: float | None, cuts) -> int:
+    """The place in LEVELS of an answer of ``kind`` at ``mark``."""
+    return 0 if kind == ERRED else 1 if kind != ANSWERED else 3 if mark >= cuts.sure else 2
+
+
+def served(asked: list[dict], marks: dict, cuts) -> list[tuple]:
+    """What each question is served under ``marks`` and ``cuts``: (its mark's place in LEVELS, whether the answer is
+    right, the list that serves, its form, its mark). The list by the lists' own rule (listed), then the step the engine
+    takes once they have decided, from how the record's answer stood (stood_of) and by the engine's own rule
+    (answer.mark_stood). An answer another layout of the sheet gave is the one its record served, at the mark it had
+    there; so is the mark of an answer whose list did not give it alone; and where another list serves than the
+    record's, what the record's lists chose instead is not known of it and counts for nothing."""
+    out = []
+    for question, (chosen, mark, kind) in zip(asked, listed(asked, marks, cuts)):
+        held, stood = question["decisions"][chosen], question["stood"]
+        right, name, form, alike, instead = bool(held["right"]), held["list"], held["form"], held["alike"], stood["instead"]
+        if stood["laid"]:
+            right, name, form, alike, mark = question["right"], question["list"], question["form"], stood["alike"], stood["alone"]
+        elif name != question["list"]:
+            instead = ()
+        elif stood["alone"] != held.get("mark"):
+            mark = stood["alone"]
+        if mark is not None:
+            mark = mark_stood(cuts, mark, alike, stood["against"], instead, stood["missing"])
+            kind = marked_kind(cuts, mark, alike)
+        out.append((level_of(kind, mark, cuts), right, name, form, mark))
+    return out
+
+
+def unlike(asked: list[dict], cuts) -> list[str]:
+    """The questions whose record is not what ``served`` gives under the marks its own decisions keep and ``cuts``, those
+    of the formula that marked them: another mark, another level or another list. None, where the fit reads the step
+    after the lists as the engine took it; any, and the engine marks an answer by something the fit does not read, so
+    what it counts is not what is served."""
+    marks = {(at, place): held["mark"] for at, question in enumerate(asked) for place, held in enumerate(question["decisions"]) if held.get("mark") is not None}
+    return [question["id"] for question, answer in zip(asked, served(asked, marks, cuts))
+            if (LEVELS[answer[0]], answer[2], answer[4]) != (question["level"], question["list"], question["mark"])]
+
+
 def cuts_holding(asked: list[dict], marks: dict, counts: Counter) -> SimpleNamespace:
-    """The cuts under which as many answers are served with each mark as ``counts`` gives (by the mark's place in
-    LEVELS). ``flag`` first: the answers served warned or retried grow as it rises, each trial read through the serving
-    rule, since the cut decides which list serves; then ``erred`` among the answers not answered at that flag, at most
-    EVEN, and ``sure`` among those answered."""
+    """The cuts under which as many answers have each mark of their serving list as ``counts`` gives (by the mark's place
+    in LEVELS). ``flag`` first: the answers warned of or retried grow as it rises, each trial read through the lists'
+    rule (listed), since the cut decides which list serves; then ``erred`` among the answers not answered at that flag,
+    at most EVEN, and ``sure`` among those answered."""
     values = sorted(set(marks.values()))
     trials = [(a + b) / 2 for a, b in zip(values, values[1:])]
     want = counts[0] + counts[1]
 
     def unanswered(flag: float) -> int:
-        return sum(level <= 1 for level, *_rest in served(asked, marks, SimpleNamespace(erred=0.0, flag=flag, sure=2.0)))
+        return sum(kind != ANSWERED for _chosen, _mark, kind in listed(asked, marks, SimpleNamespace(erred=0.0, flag=flag, sure=2.0)))
 
     low, high, best = 0, len(trials) - 1, None
     while low <= high:
@@ -207,15 +276,8 @@ def cuts_holding(asked: list[dict], marks: dict, counts: Counter) -> SimpleNames
         else:
             high = middle - 1
     flag = best[0]
-    at_flag = SimpleNamespace(erred=0.0, flag=flag, sure=2.0)
-    given: list[tuple[float, bool]] = []     # each served answer's mark, and whether it is answered at this flag
-    for at, question in enumerate(asked):
-        decided = [Decided(held["list"], AnswerChoice(ERRED if (at, place) not in marks else marked_kind(at_flag, marks[(at, place)], held["alike"]),
-                                                      0 if (at, place) in marks else None, None, None, 0.0, mark=marks.get((at, place))),
-                           (), (), (), (), None, held["differs"], held["unstated"], tuple(held["over"])) for place, held in enumerate(question["decisions"])]
-        choice = decided[serving(decided)].choice
-        if choice.mark is not None:
-            given.append((choice.mark, choice.kind == ANSWERED))
+    # each serving list's mark, and whether it is answered at this flag
+    given = [(mark, kind == ANSWERED) for _chosen, mark, kind in listed(asked, marks, SimpleNamespace(erred=0.0, flag=flag, sure=2.0)) if mark is not None]
     held_back = sorted(mark for mark, answered in given if not answered)
     answered = sorted(mark for mark, answered in given if answered)
     # every answer held back is retried where the count asks as many (the cut is the flag itself), none where it asks none
@@ -336,15 +398,23 @@ def main() -> None:
     promoted = json.loads(MARK.read_text(encoding="utf-8"))     # the formula in place: what a refit holds, and is held to
     beside = found(args.find) if args.find else {}
     asked = [*questions(args.reference), *found_questions(beside)]
+    other = unlike(asked, SimpleNamespace(**promoted["cuts"]))
+    if other:
+        raise SystemExit(f"{len(other)} answers' records are not what the engine's rule gives from what they keep ({', '.join(other[:8])}): they were marked "
+                         "under another formula than the one in place, or the engine marks an answer by something the fit does not read "
+                         "(engine/program/answer.py mark_stood): what it counted would not be what is served")
     counts = held_counts(promoted, len(asked))
     marks, X, y, fitted_on, keys = out_of_fold(asked, FEATURES)
     cuts = cuts_holding(asked, marks, counts)
     print(f"{len(asked)} answers, {sum(question['right'] for question in asked)} right; {len(y)} decisions, {int(fitted_on.sum())} fitted on; "
           f"cuts {cuts.erred:.6f} {cuts.flag:.6f} {cuts.sure:.6f}")
-    as_served = [(LEVELS.index(question["level"]), question["right"], question["list"],
-                  next((held["form"] for held in question["decisions"] if held["list"] == question["list"]), None)) for question in asked]
+    as_served = [(LEVELS.index(question["level"]), question["right"], question["list"], question["form"]) for question in asked]
     formula = served(asked, marks, cuts)
+    # the same formula with each answer at its serving list's mark, as every fit read it until 2026-12-29: what the
+    # step after the lists moves
+    alone = [(level_of(kind, mark, cuts), bool(question["decisions"][chosen]["right"])) for question, (chosen, mark, kind) in zip(asked, listed(asked, marks, cuts))]
     held = {"served": tally("the references' marks", as_served), "formula": tally("formula, out of fold", formula),
+            "lists alone": tally("formula, out of fold, each answer at its list's mark", alone),
             "lists": by(formula, 2), "forms": by(formula, 3), "served_lists": by(as_served, 2)}
     show("the references' marks, by the list that served", held["served_lists"])
     show("formula, out of fold, by the list that serves", held["lists"])

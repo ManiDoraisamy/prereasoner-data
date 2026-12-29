@@ -11992,6 +11992,70 @@ def test_the_decisions_kept_are_the_sheets_own_whichever_layout_serves() -> None
     assert strict.program not in own.listed_programs and strict.listed_programs[strict.pick] == strict.program, "what is shown of the answer is the layout's that serves"
 
 
+def test_an_answer_keeps_how_it_stood_once_its_lists_had_decided() -> None:
+    """An answer's level is of the mark it has once its lists have decided: set against what its own lists chose instead
+    and what the sheet's other layouts answer, and marked by whether the sheet holds what is asked (_likeliest, _as_held).
+    Its record kept the lists' marks alone, so the mark's fit read 124 of its 2,582 answers at another level or from
+    another list than they were served, and counted 16 right answers retried at once where 35 were (2026-12-29). The
+    answer keeps what its mark read there (Answer.stood) and one rule gives its mark from that (mark_stood), which the
+    fit reads every record through. Contrast: an answer nothing stood beside has its mark alone; an answer that is not
+    decided keeps its mark beside what its lists chose; a thing the holding call does not hold missing is kept and
+    moves nothing; and an answer read from a note is not weighed by the call at all."""
+    from types import SimpleNamespace
+
+    from engine.program import mark
+    from engine.program.answer import mark_stood
+
+    def as_kept(said, cuts=None):
+        stood = said.stood
+        return mark_stood(cuts or mark.mark_formula(), stood.alone, said.alike, [one.mark for one in stood.against], [one.mark for one in stood.instead], dict(stood.missing))
+    both, above = "where Age is above 60 and Score is above 240", "where Score is above 240"
+    alone = _two_lists((above, 0.95), (None, 0.9), evidence=False)
+    assert alone.stood.alone == alone.mark == as_kept(alone) and not alone.stood.against and not alone.stood.instead and not alone.stood.laid
+    against = _two_lists((above, 0.95), (both, 0.95))
+    assert against.stood.alone == alone.mark > against.mark and [one.rows for one in against.stood.instead] == [((2,),)] and not against.stood.against
+    assert as_kept(against) == against.mark and against.kind == WARNED
+    three = _three_lists((above, 0.95), (both, 0.95), (both, 0.95))
+    assert as_kept(three) == three.mark == against.mark
+    twice = _three_lists((above, 0.95), (above, 0.99), (both, 0.97))     # marked by the better of two lists that chose it, then set against the third's
+    assert twice.stood.alone > twice.mark and [round(one.mark, 2) for one in twice.stood.instead] == [0.97] and as_kept(twice) == twice.mark
+    # not decided: what the other list chose is kept, and its mark alone is its mark
+    kept = _two_lists((above, 0.55), (both, 0.45))
+    assert kept.kind == WARNED and [round(one.mark, 2) for one in kept.stood.instead] == [0.45] and kept.stood.alone == kept.mark == as_kept(kept)
+    # whether the sheet holds what is asked: what the call said is kept, heard or not
+    asked = "How many enrolled in Birch Plan?"
+    reads = dict(pick='Enrolled on "Payments" where Organization is "Birch Plan"', form="listed values", shown="Enrolled", filter="Organization", value="Birch Plan")
+    held, _bodies = _asked_of_notes(asked, PAYMENTS, held={}, **reads)
+    missing, _bodies = _asked_of_notes(asked, PAYMENTS, held={"held_whose": {"missing": 0.9, "held": 0.1}}, **reads)
+    unheard, _bodies = _asked_of_notes(asked, PAYMENTS, held={"held_whose": {"missing": 0.3, "held": 0.7}}, **reads)
+    assert held.kind == ANSWERED and dict(held.stood.missing) == {"thing": 0.0, "whose": 0.0, "when": 0.0} and as_kept(held) == held.mark == held.stood.alone
+    assert missing.unheld == "whose" and dict(missing.stood.missing)["whose"] == 0.9 and missing.stood.alone == held.mark and as_kept(missing) == missing.mark < held.mark
+    assert unheard.kind == ANSWERED and dict(unheard.stood.missing)["whose"] == 0.3 and as_kept(unheard) == unheard.mark == held.mark
+    noted, _bodies = _asked_of_notes("Up to what date were enrollments accepted?", PAYMENTS, note="enrollments accepted", stated="[September 4, 2026]", held={"held_whose": {"missing": 0.9, "held": 0.1}}, form="listed values")
+    assert noted.kind == ANSWERED and not noted.stood.missing and as_kept(noted) == noted.mark
+    # another layout of the sheet: its answer is kept as the layout's, with the sheet's own answer against it
+    _use_fake_reader()
+    killed = _with_transport(FakeTransport(lambda *a: {}), lambda: prepare(_workbook(KILLED, name="Killed")))
+    counts = _counting_rule({"form": "agg", "aggregate": "count", "comparison": ">", "answer_type": "count", "filter": "Rifles"}, _compared({"400": OVER}))
+
+    def chooses(name, asked, state):
+        if name != "reading":
+            return counts(name, asked, state)
+        years = _option(asked, "where Rifles is above 400")
+        return {years: 0.9, NONE: 0.05} if years else {next(option for option in asked["criteria"] if option != NONE): 0.3, NONE: 0.6}
+
+    def laid(flag):
+        mark._FORMULA = mark.MarkFormula(tuple(1.0 if name == "mass" else 0.0 for name in mark.FEATURES), 0.0, 0.0, flag, 0.99)
+        try:
+            return _with_transport(FakeTransport(chooses), lambda: answer("in how many of the years did rifles kill more than 400 people", killed, RequestTables(killed.catalog)))
+        finally:
+            _marks_on_mass()
+    strict, loose = laid(0.7), laid(0.3)
+    assert "Killed by column" in strict.read_as and strict.stood.laid and [one.program for one in strict.stood.against] and strict.stood.alone > strict.mark, (strict.stood, strict.mark)
+    assert as_kept(strict, SimpleNamespace(erred=0.0, flag=0.7, sure=0.99)) == strict.mark
+    assert "Killed by column" not in loose.read_as and not loose.stood.laid and as_kept(loose, SimpleNamespace(erred=0.0, flag=0.3, sure=0.99)) == loose.mark
+
+
 TESTS = [
     test_a_line_that_adds_up_others_is_asked_by_its_name_at_the_loading, test_a_line_kept_in_its_list_leaves_others_to_be_asked_of, test_a_line_the_sheet_holds_a_record_is_one_where_the_loading_lays_it_out_anew, test_a_label_alone_on_its_line_is_asked_at_the_loading_whether_it_heads_the_lines_under_it,
     test_a_figure_for_each_heading_is_of_its_lines_and_not_of_their_total,
@@ -12138,7 +12202,7 @@ TESTS = [
     test_another_layouts_answer_names_the_kind_of_thing_asked_for,
     test_the_loading_asks_what_a_column_of_numbers_with_a_mark_between_them_writes,
     test_a_sheet_that_writes_its_decimals_after_a_comma_is_asked_of_its_rooms_and_scores_too, test_the_mark_may_read_how_an_answer_stands_beside_the_other_lists,
-    test_the_decisions_kept_are_the_sheets_own_whichever_layout_serves,
+    test_the_decisions_kept_are_the_sheets_own_whichever_layout_serves, test_an_answer_keeps_how_it_stood_once_its_lists_had_decided,
 ]
 
 if __name__ == "__main__":

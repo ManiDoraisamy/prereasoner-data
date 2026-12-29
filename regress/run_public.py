@@ -785,7 +785,7 @@ def run_engine(system: str, items, limits, sql, sink, done, ledger: Ledger, batc
                                read_as=selection.pool[shown].evidence[0] if shown is not None else "")
                     row.update(_stage_fields(selection, shown, row["listed_right"]))
                     if decisions:
-                        row.update(pick=shown, list=selection.listing, decided=dev.decided_rows(item, selection))
+                        row.update(pick=shown, list=selection.listing, decided=dev.decided_rows(item, selection), stood=dev.stood_row(selection))
                     if deep and not right and not any(row["listed_right"]):
                         catalog = observed.tables.catalog if observed.tables is not None else selection.catalog
                         row["deep"] = dev.deep_search(observed, lambda one, item=item, catalog=catalog: bool(dev.graded(item, dev.presented(one, catalog))))
@@ -1020,7 +1020,7 @@ def compare(run_a: str, run_b: str, name: str, system: str) -> dict:
         out[label] = {"right": sum(verdict(held[i], system) for i in ids), "built": sum(any(held[i].get("listed_right") or []) for i in ids),
                       "unmarked right": marks[("answered", True)], "unmarked wrong": marks[("answered", False)],
                       "warned right": marks[("warned", True)], "warned wrong": marks[("warned", False)],
-                      "erred": marks[("erred", True)] + marks[("erred", False)], "refused": marks[("refused", False)],
+                      "erred": marks[("erred", True)] + marks[("erred", False)], "erred right": marks[("erred", True)], "refused": marks[("refused", False)],
                       "errors": marks[("error", False)], "answered": len(ids) - marks[("refused", False)] - marks[("error", False)],
                       "the engine's answers by level": {level: {"answers": levels[(level, True)] + levels[(level, False)], "right": levels[(level, True)]}
                                                         for level in sorted({level for level, _right in levels})}}
@@ -1208,10 +1208,10 @@ ENGINE_KINDS = frozenset({"answered", "warned", "erred", "refused", "error"})
 
 def judge_counts(base: Path, candidate: Path, expected: set[str]) -> dict:
     """Round three's judge half read twice through the served entry (regress/run_frozen.py --set judge --upload): the
-    engine's first answers right in each, wins and losses of the candidate, and the first answers given unmarked (a
-    correct mark) and wrong. Counts alone, from each read's progress file: the ids are matched, never printed. Each read
+    engine's first answers right in each, wins and losses of the candidate, the first answers given unmarked (a
+    correct mark) and wrong, and the right ones warned of or retried at once. Counts alone, from each read's progress file: the ids are matched, never printed. Each read
     must hold every question of the half (``expected``) once, and no other, each with a served outcome."""
-    from engine.tables import LIKELY_CORRECT, VERY_LIKELY_CORRECT
+    from engine.tables import LIKELY_CORRECT, LIKELY_WRONG, VERY_LIKELY_CORRECT, VERY_LIKELY_WRONG
     import regress.run_dev_decisions as dev
 
     def rows(path: Path) -> dict:
@@ -1241,16 +1241,24 @@ def judge_counts(base: Path, candidate: Path, expected: set[str]) -> dict:
     def unmarked(row: dict) -> bool:
         return row.get("first") == "answer" and row.get("level") in (LIKELY_CORRECT, VERY_LIKELY_CORRECT)
 
+    def right_at(row: dict, level: str) -> bool:
+        return row.get("first") == "answer" and row.get("level") == level and bool(row.get("first_right"))
+
     added = [i for i in ids if unmarked(b[i]) and not unmarked(a[i])]     # given unmarked by the candidate alone (compare's ``added``)
     return {"questions": len(ids), "read": [len(a), len(b)], "right": [sum(bool(a[i]["first_right"]) for i in ids), sum(bool(b[i]["first_right"]) for i in ids)],
             "unmarked": [sum(unmarked(a[i]) for i in ids), sum(unmarked(b[i]) for i in ids)],
             "added": [len(added), sum(not b[i]["first_right"] for i in added)],
+            "right warned": [sum(right_at(read[i], LIKELY_WRONG) for i in ids) for read in (a, b)],
+            "right retried": [sum(right_at(read[i], VERY_LIKELY_WRONG) for i in ids) for read in (a, b)],
             "served right": [sum(bool(a[i]["final_right"]) for i in ids), sum(bool(b[i]["final_right"]) for i in ids)],
             "wins": sum(bool(b[i]["first_right"]) and not a[i]["first_right"] for i in ids),
             "losses": sum(bool(a[i]["first_right"]) and not b[i]["first_right"] for i in ids),
             "unmarked wrong": [sum(unmarked_wrong(a[i]) for i in ids), sum(unmarked_wrong(b[i]) for i in ids)],
             "answered": [sum(a[i].get("first") == "answer" for i in ids), sum(b[i].get("first") == "answer" for i in ids)],
             "errors": [0, 0]}
+
+
+BESIDE = ("right warned", "right retried")     # each gate set's right first answers warned of, and retried at once: [base, candidate]
 
 
 def gate_verdict(sets: dict) -> dict:
@@ -1263,7 +1271,11 @@ def gate_verdict(sets: dict) -> dict:
     losses weigh. An accuracy gain when, kept, it wins more than it loses at
     p < GATE_P. A change that moves answers both ways and wins no more than it loses is churn and is not kept (review of
     2026-12-06: a rule that won 2 and lost 2 had been kept). What production serves after the owed retry is reported
-    beside it (``served right``, the sets that hold it), never decided on: the retry is not repeatable."""
+    beside it (``served right``, the sets that hold it), never decided on: the retry is not repeatable. So are the four
+    counts of the first answers on each side (``four counts``: right and wrong with no warning, right but warned of,
+    right but retried at once): the rule counts the wrong answers given with no warning, and a change to the mark can
+    lower that count by warning of right answers or sending them to their retry, which takes their place unasked
+    (2026-12-28: kept, with the right answers retried at once on the never-read questions gone from 19 to 46)."""
     def count(value) -> bool:
         return type(value) is int and value >= 0
 
@@ -1283,9 +1295,11 @@ def gate_verdict(sets: dict) -> dict:
         if held["expected"] == 0 or held["questions"] > held["expected"] or held["wins"] + held["losses"] > held["questions"] \
                 or any(answered > held["questions"] or wrong > answered for answered, wrong in zip(held["answered"], held["unmarked wrong"])):
             raise SystemExit(f"the gate set {name}'s counts do not add up: {held}")
-        for key in ("unmarked", "added"):     # a record from before 2026-12-25 holds neither
+        for key in ("unmarked", "added", *BESIDE):     # a record from before 2026-12-25 holds none of them
             if key in held and not (isinstance(held[key], list) and len(held[key]) == 2 and all(map(count, held[key]))):
                 raise SystemExit(f"the gate set {name} holds a count that is no whole number of none or more")
+        if all(key in held for key in ("unmarked", *BESIDE)) and any(sum(held[key][side] for key in ("unmarked", *BESIDE)) > held["answered"][side] for side in (0, 1)):
+            raise SystemExit(f"the gate set {name}'s counts do not add up: {held}")
         if "added" in held and (held["added"][1] > held["added"][0] or held["added"][0] > held["answered"][1]
                                 or held["added"][1] > held["unmarked wrong"][1]):
             raise SystemExit(f"the gate set {name}'s counts do not add up: {held}")
@@ -1304,6 +1318,9 @@ def gate_verdict(sets: dict) -> dict:
     out = {"wins": wins, "losses": losses, "sign_test_p": round(p, 4), "unmarked wrong": [before, after], "answered": answered,
            "unmarked wrong share": [round(before / answered[0], 4) if answered[0] else 0.0, round(after / answered[1], 4) if answered[1] else 0.0],
            "served right": [sum(pair[0] for pair in served), sum(pair[1] for pair in served)], "every set whole": whole, "verdict": verdict}
+    if all(key in held for held in sets.values() for key in ("unmarked", *BESIDE)):
+        given, (warned, retried) = [sum(held["unmarked"][side] for held in sets.values()) for side in (0, 1)], ([sum(held[key][side] for held in sets.values()) for side in (0, 1)] for key in BESIDE)
+        out["four counts"] = {"right unwarned": [given[0] - before, given[1] - after], "wrong unwarned": [before, after], "right warned": warned, "right retried": retried}
     if all("added" in held and "unmarked" in held for held in sets.values()):
         # beside the total, never decided on: the answers the candidate gives unmarked that the base did not, how many of
         # them are wrong, and the same of the unmarked answers both give. A change that adds answers wrong one time in
@@ -1347,6 +1364,8 @@ def gate_sets(base: str, candidate: str, judge) -> dict:
                       "unmarked wrong": [held[base]["unmarked wrong"], held[candidate]["unmarked wrong"]],
                       "unmarked": [held[run]["unmarked right"] + held[run]["unmarked wrong"] for run in (base, candidate)],
                       "added": held["added"],
+                      "right warned": [held[base]["warned right"], held[candidate]["warned right"]],
+                      "right retried": [held[base]["erred right"], held[candidate]["erred right"]],
                       "answered": [held[base]["answered"], held[candidate]["answered"]], "errors": [held[base]["errors"], held[candidate]["errors"]]}
     judged = {item.id for item in eval_sets.fresh_judge()}
     sets["judge half"] = {**judge_counts(*judge_reads(judge), judged), "expected": len(judged)}

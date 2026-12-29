@@ -716,6 +716,31 @@ def test_the_gate_reports_the_answers_a_change_adds():
         assert record["unmarked wrong"] == [3, 6] and record["verdict"] == "not kept", record
 
 
+def test_the_gate_reports_the_right_answers_a_change_warns_of_or_retries():
+    """The keep rule counts the wrong answers given with no warning. The mark's last step (an answer set against the
+    sheet's other layouts and its own lists' other choices, and marked by whether the sheet holds what is asked,
+    2026-12-28) lowered that count and was kept, while on the never-read questions the right answers retried at once
+    went from 19 to 46 and the right ones warned of from 72 to 100: a retry takes a right answer's place unasked, and
+    the record said nothing of either (2026-12-29). Beside the verdict, and never decided on, the record holds the four
+    counts of the engine's first answers on each side: right with no warning, wrong with no warning, right but warned
+    of, right but retried at once."""
+    with tempfile.TemporaryDirectory() as folder, Gated(folder) as gated:
+        marked = lambda at: {"kind": "erred", "level": "very_likely_wrong"} if at < 3 else {"kind": "warned", "level": "likely_wrong"} if at in (3, 9) else {"kind": "answered", "level": "likely_correct"}     # noqa: E731
+        gated.read("base")     # ten answers given with no warning, the last one wrong
+        gated.read("candidate", rows=[{"id": str(at), "engine": at != 9, **marked(at)} for at in range(10)],
+                   judge=[{"id": "j", "first": "answer", "final": "answer", "first_right": True, "final_right": False, "level": "very_likely_wrong"}])
+        record, _path = gated.gate()
+        name, sets = public.GATE[0], len(public.GATE)
+        assert record["sets"][name]["right warned"] == [0, 1] and record["sets"][name]["right retried"] == [0, 3], record["sets"][name]
+        assert record["sets"]["judge half"]["right warned"] == [0, 0] and record["sets"]["judge half"]["right retried"] == [0, 1], record["sets"]["judge half"]
+        assert record["four counts"] == {"right unwarned": [9 * sets + 1, 5 * sets], "wrong unwarned": [sets, 0], "right warned": [0, sets],
+                                         "right retried": [0, 3 * sets + 1]}, record["four counts"]
+        assert record["verdict"] == "kept, no accuracy gain claimed", "the rule is as it was: the counts stand beside it"
+        # a record whose counts do not add up is refused
+        broken = {**record["sets"], name: {**record["sets"][name], "right retried": [0, 30]}}
+        assert "do not add up" in _refused(lambda: public.gate_verdict(broken))
+
+
 def test_each_engine_judged_against_a_base_is_a_look():
     """F6: on the night of 2026-12-23 the never-read sets were read four times while one batch was reshaped, and the
     last read's verdict was written as if it were the first. The record counts the engines judged against its base,
@@ -1076,7 +1101,8 @@ TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_two_pro
          test_a_stamp_names_every_part_a_grade_depends_on, test_the_gate_refuses_two_sides_measured_otherwise,
          test_a_gate_says_whether_its_sides_read_numbers_alike,
          test_a_gate_record_is_counted_again_from_its_runs, test_a_change_to_a_grader_alone_is_kept_only_by_a_gate,
-         test_the_gate_reports_the_answers_a_change_adds, test_each_engine_judged_against_a_base_is_a_look,
+         test_the_gate_reports_the_answers_a_change_adds, test_the_gate_reports_the_right_answers_a_change_warns_of_or_retries,
+         test_each_engine_judged_against_a_base_is_a_look,
          test_a_runs_stamp_is_kept_with_its_records, test_one_reader_says_which_cells_of_a_result_are_its_answer,
          test_the_graders_read_the_answer_through_the_one_reader, test_a_number_is_what_the_sheets_reader_reads,
          test_tied_lines_share_a_figure, test_a_published_grader_stays_the_measure,

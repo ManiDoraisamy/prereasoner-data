@@ -324,7 +324,9 @@ class PoolSelection:
     (engine/program/answer.py STOCK, LATE or KINDS), and ``decided`` holds every list the choice was asked on with its
     decision (engine/program/answer.py Decided), the stock list first: what the evaluators' records keep of an answer
     beside its grade (``decided_answer``), so a mark's reliability is read per list and the mark is fitted on what
-    serving read."""
+    serving read. ``stood``: how the answer stood once its lists had decided (engine/program/answer.py Stood: its mark
+    alone, the answers set against it, what the holding call said), which the evaluators' records keep for the same
+    fit; None for a question that listed nothing."""
     pool: tuple[ScoredQuery, ...]
     ranking: tuple[int, ...]
     selected: int | None
@@ -345,6 +347,7 @@ class PoolSelection:
     thing: str = ""
     listing: str = "stock"
     decided: tuple = ()
+    stood: object = None
 
     @property
     def candidate(self) -> ScoredQuery | None:

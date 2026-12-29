@@ -166,9 +166,21 @@ def test_the_engine_loads_the_formula_before_its_models() -> None:
     assert phase < source.index('startup_phase("reasoner"'), "the formula is checked before the models load"
 
 
-def _record(key: str, level: str, decisions: list[dict], pick_right: bool = True) -> dict:
-    """A reference's record of one answered question, as the dev replay keeps it (regress/run_dev_decisions.py)."""
-    return {"id": key, "level": level, "pick": 0, "listed_right": [pick_right], "list": "stock", "decided": decisions}
+def _record(key: str, level: str, decisions: list[dict], pick_right: bool = True, mark: float | None = None, stood: dict | None = None) -> dict:
+    """A reference's record of one answered question, as the dev replay keeps it (regress/run_dev_decisions.py): its
+    mark, and how its answer stood once its lists had decided (``stood``; nothing beside it where none is given)."""
+    return {"id": key, "level": level, "pick": 0, "listed_right": [pick_right], "list": "stock", "form": "agg", "mark": mark, "decided": decisions,
+            "stood": stood if stood is not None else _stood(mark)}
+
+
+def _stood(alone: float | None, against=(), instead=(), missing=None, laid: str = "", alike: bool = False) -> dict:
+    """How an answer stood once its lists had decided, as a record keeps it (regress/run_dev_decisions.py stood_row)."""
+    return {"alone": alone, "against": list(against), "instead": list(instead), "missing": dict(missing or {}), "laid": laid, "alike": alike}
+
+
+def _asked(*decisions: dict) -> dict:
+    """A question as the fit holds it, with nothing beside its answer once its lists had decided."""
+    return {"decisions": list(decisions), "list": decisions[0]["list"], "stood": _stood(None)}
 
 
 def _decision(listing: str, mass: float, right: bool, **stands) -> dict:
@@ -239,7 +251,7 @@ def test_an_answer_likelier_right_than_wrong_is_warned_and_never_retried() -> No
 
     from training.marks.fit import EVEN, cuts_holding, served
 
-    asked = [{"decisions": [_decision("stock", 0.0, True)]} for _ in range(10)]
+    asked = [_asked(_decision("stock", 0.0, True)) for _ in range(10)]
     marks = {(at, 0): 0.05 + 0.1 * at for at in range(10)}
     for retried, given in ((3, [3, 4, 2, 1]), (5, [5, 2, 2, 1]), (7, [5, 2, 2, 1])):
         cuts = cuts_holding(asked, marks, Counter({0: retried, 1: 7 - retried, 2: 2, 3: 1}))
@@ -278,11 +290,11 @@ def test_the_fit_reads_what_serving_read_through_the_serving_rule() -> None:
         # reads), and never where it keeps lines by a period the question does not state
         stands = [_decision("stock", 2.0, True)]
         for more, mark, serves in (({}, 0.95, "late"), ({}, 0.9, "stock"), ({}, 0.8, "stock"), ({"over": ["stock"]}, 0.8, "late"), ({"over": ["kinds"]}, 0.8, "stock"), ({"unstated": True}, 0.95, "stock")):
-            both = [{"decisions": [*stands, _decision("late", 2.0, True, differs=True, **more)]}]
+            both = [_asked(*stands, _decision("late", 2.0, True, differs=True, **more))]
             assert fit.served(both, {(0, 0): 0.9, (0, 1): mark}, cuts)[0][2] == serves, (more, mark)
         # the last list's word first: the late answer that gives way to the kinds list's makes nothing give way itself
         for of_late, of_kinds, serves in (([], [], "late"), ([], ["stock", "late"], "kinds"), (["stock"], ["late"], "stock"), (["stock"], [], "late")):
-            three = [{"decisions": [_decision("stock", 2.0, True), _decision("late", 2.0, True, differs=True, over=of_late), _decision("kinds", 2.0, True, differs=True, over=of_kinds)]}]
+            three = [_asked(_decision("stock", 2.0, True), _decision("late", 2.0, True, differs=True, over=of_late), _decision("kinds", 2.0, True, differs=True, over=of_kinds))]
             assert fit.served(three, {(0, 0): 0.9, (0, 1): 0.95, (0, 2): 0.8}, cuts)[0][2] == serves, (of_late, of_kinds)
         assert fit.tally("as served", given)["unwarned_wrong"] == 1
         _references(Path(folder) / "old", [{"id": "a", "level": "likely_correct", "pick": 0, "listed_right": [True]}])
@@ -294,21 +306,81 @@ def test_the_fit_reads_what_serving_read_through_the_serving_rule() -> None:
             raise AssertionError("a record that keeps no decision was fitted on")
 
 
+def test_the_fit_reads_each_answer_as_it_was_served_once_its_lists_had_decided() -> None:
+    """A list's mark is not yet the answer's. Once the lists have decided the engine sets the answer against what the
+    sheet's other layouts answer and what its own lists chose instead, and takes the holding call's word for what the
+    sheet does not hold (engine/program/answer.py _likeliest, _as_held; 2026-12-25 to 28). The fit read every answer at
+    its list's mark: of the 2,582 answers it was fitted on, 124 were served at another level or from another list than
+    it read, the counts a promotion is held to described the lists and not what is served, and fd/FD-0345, read right
+    at 0.97 by all three lists, was served at 0.28 and retried at once (2026-12-29). A record keeps how its answer
+    stood (stood_row) and the fit reads its level from that by the engine's own rule (answer.mark_stood): under the
+    cuts that marked the records every answer comes out at its record's own mark, level and list. Contrast: an answer
+    nothing stood beside, a rival of an answer that is not decided, and a thing the holding call is not heard on move
+    nothing. Negative: a record whose level its facts do not give is named, and one that keeps not how its answer
+    stood is refused."""
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    from training.marks import fit
+    from training.marks.fit import LEVELS
+
+    cuts = SimpleNamespace(erred=0.5, flag=0.8, sure=0.97)
+    odds = lambda p: p / (1.0 - p)     # noqa: E731
+    rivalled, laid_out, lifted = odds(0.9) / (1.0 + sum((odds(0.9), odds(0.85)))), odds(0.7) / (1.0 + sum((odds(0.7), odds(0.6)))), odds(0.95) / (1.0 + sum((odds(0.95), odds(0.6))))
+    listed = lambda mark, right=True: [{**_decision("stock", 0.0, right), "mark": mark}]     # noqa: E731
+    kept = [_record("alone", "likely_correct", listed(0.9), mark=0.9, stood=_stood(0.9)),
+            _record("another list chose another answer", "likely_wrong", listed(0.9), mark=rivalled, stood=_stood(0.9, instead=[0.85])),
+            _record("not decided alone", "likely_wrong", listed(0.7), mark=0.7, stood=_stood(0.7, instead=[0.85])),
+            _record("another layout answers otherwise", "very_likely_wrong", listed(0.7), mark=laid_out, stood=_stood(0.7, against=[0.6])),
+            _record("the sheet seems not to hold it", "very_likely_wrong", listed(0.9), mark=0.9 * (1.0 - 0.7), stood=_stood(0.9, missing={"thing": 0.7, "whose": 0.2, "when": 0.0})),
+            _record("the call is not heard", "likely_correct", listed(0.9), mark=0.9, stood=_stood(0.9, missing={"thing": 0.4})),
+            _record("another layout's answer", "very_likely_correct", listed(0.6, right=False), mark=0.98, stood=_stood(0.98, laid="by item")),
+            _record("marked by a better list", "likely_correct", listed(0.85), mark=lifted, stood=_stood(0.95, instead=[0.6])),
+            _record("reads like another", "likely_wrong", [{**_decision("stock", 0.0, True, alike=True), "mark": 0.9}], mark=0.9, stood=_stood(0.9, instead=[0.85], alike=True))]
+    with tempfile.TemporaryDirectory() as folder, patch.object(fit, "workbooks", lambda: {}):
+        _references(Path(folder) / "kept", kept)
+        asked = fit.questions(Path(folder) / "kept")
+        marks = {(at, 0): question["decisions"][0]["mark"] for at, question in enumerate(asked)}     # each list's mark, as its record keeps it
+        given = fit.served(asked, marks, cuts)
+        assert [(LEVELS[answer[0]], answer[1]) for answer in given] == [(record["level"], True) for record in kept], \
+            [(record["id"], LEVELS[answer[0]], record["level"]) for record, answer in zip(kept, given) if LEVELS[answer[0]] != record["level"]]
+        assert [answer[4] for answer in given] == [record["mark"] for record in kept], "each answer at its record's own mark"
+        assert fit.unlike(asked, cuts) == []
+        # the lists' marks alone, as every fit read them until 2026-12-29: four of the nine at another level than served
+        alone = [LEVELS[fit.level_of(kind, mark, cuts)] for _chosen, mark, kind in fit.listed(asked, marks, cuts)]
+        assert [record["id"] for level, record in zip(alone, kept) if level != record["level"]] == [
+            "another list chose another answer", "another layout answers otherwise", "the sheet seems not to hold it", "another layout's answer"], alone
+        # under other marks an answer its list marked moves with them, and one another layout gave stands as it was served
+        lower = fit.served(asked, {key: 0.55 for key in marks}, cuts)
+        assert LEVELS[lower[0][0]] == "likely_wrong" and (LEVELS[lower[6][0]], lower[6][1], lower[6][4]) == ("very_likely_correct", True, 0.98)
+        # negative: a record whose level its own facts do not give, and one that keeps not how its answer stood
+        assert fit.unlike([{**asked[1], "level": "likely_correct"}, asked[0]], cuts) == ["another list chose another answer"]
+        bare = [{name: value for name, value in record.items() if name != "stood"} for record in kept[:1]]
+        _references(Path(folder) / "bare", bare)
+        try:
+            fit.questions(Path(folder) / "bare")
+        except SystemExit as refused:
+            assert "how its answer stood" in str(refused), refused
+        else:
+            raise AssertionError("a record that keeps not how its answer stood was fitted on")
+
+
 def test_the_fit_reads_a_run_of_the_find_sets_beside_dev() -> None:
     """The engine's rules were written from dev, so a formula fitted there alone is surer than the engine is on a sheet it
     has not seen: of its answers with no warning 1 in 27 was wrong on dev and 1 in 10 on the find sets (2026-12-28). A
     run of the find sets keeps each question's decisions, and the fit reads them beside dev's, each workbook a fold of
-    its own set. Contrastive: a refused sheet has no answer to fit on, and a run that keeps no decision, or holds an
-    error, is refused."""
+    its own set. Contrastive: a refused sheet has no answer to fit on, and a run that keeps no decision, keeps not how
+    its answers stood once their lists had decided, or holds an error, is refused."""
     from unittest.mock import patch
 
     import regress.run_public as public
     from training.marks import fit
 
-    def run(folder: Path, name: str, level: str, **more) -> None:
+    def run(folder: Path, name: str, level: str, without=(), **more) -> None:
         for at, held in enumerate(public.FIND):
-            rows = [{"id": f"{held}/{n}", "book": f"book{n % 2}", "kind": "answered", "level": level, "engine": n != 1, "list": "stock", "pick": 0,
-                     "decided": [_decision("stock", 1.0 + n, n != 1)], **more} for n in range(3)]
+            rows = [{"id": f"{held}/{n}", "book": f"book{n % 2}", "kind": "answered", "level": level, "confidence": 0.9, "engine": n != 1, "list": "stock", "pick": 0,
+                     "decided": [_decision("stock", 1.0 + n, n != 1)], "stood": _stood(0.9), **more} for n in range(3)]
+            rows = [{name: value for name, value in row.items() if name not in without} for row in rows]
             rows.append({"id": f"{held}/large", "book": "large", "kind": "refused", "engine": False})
             (folder / name / held).mkdir(parents=True)
             (folder / name / held / "engine.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
@@ -319,6 +391,14 @@ def test_the_fit_reads_a_run_of_the_find_sets_beside_dev() -> None:
         asked = fit.found_questions(fit.found("now"))
         assert len(asked) == 3 * len(public.FIND) and sum(question["right"] for question in asked) == 2 * len(public.FIND)
         assert {question["book"] for question in asked} == {f"{name}:book{at}" for name in public.FIND for at in (0, 1)}
+        assert all(question["mark"] == 0.9 and question["stood"]["alone"] == 0.9 for question in asked)
+        run(Path(folder), "before", "likely_correct", without=("stood",))
+        try:
+            fit.found_questions(fit.found("before"))
+        except SystemExit as refused:
+            assert "how its answer stood" in str(refused), refused
+        else:
+            raise AssertionError("a run that keeps not how its answers stood was fitted on")
         run(Path(folder), "bare", "likely_correct", decided=None)
         run(Path(folder), "failed", "likely_correct", kind="error")
         for name, said in (("bare", "keeps no decisions"), ("failed", "holds errors")):
@@ -390,6 +470,7 @@ TESTS = [
     test_the_committed_formula_is_pinned_and_passed_its_gate,
     test_a_refit_is_held_to_the_promoted_formulas_out_of_fold_marks,
     test_the_fit_reads_what_serving_read_through_the_serving_rule,
+    test_the_fit_reads_each_answer_as_it_was_served_once_its_lists_had_decided,
     test_the_fit_reads_a_run_of_the_find_sets_beside_dev,
 ]
 

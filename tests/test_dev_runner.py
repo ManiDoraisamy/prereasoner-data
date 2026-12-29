@@ -209,9 +209,10 @@ def _selection(probabilities, weights, answers=("right", "wrong")):
 
 
 def _listed(count: int) -> dict:
-    """What a selection holds beside its rows: each listed candidate's program, the list it is, and the lists asked."""
+    """What a selection holds beside its rows: each listed candidate's program, the list it is, the lists asked, and how
+    the answer stood once they had decided (nothing kept of it here)."""
     from engine.program.language import Col, Show
-    return {"programs": tuple(Show("t0", (Col("t0", at),)) for at in range(count)), "listing": "stock", "decided": ()}
+    return {"programs": tuple(Show("t0", (Col("t0", at),)) for at in range(count)), "listing": "stock", "decided": (), "stood": None, "alike": False}
 
 
 def _as_read(selection, at):
@@ -683,7 +684,7 @@ def test_the_pick_is_graded_as_a_served_request_gives_it() -> None:
     assert dev.served_answer(selection, 1)[1] in ("same", "close") and dev.served_answer(selection, 2) == (((6,),), "same")
     item = SimpleNamespace(id="q", grade=lambda result: [tuple(map(str, row)) for row in result] == [("2",)], alternate=None)
     shown = SimpleNamespace(selected=0, erred=None, warned=False, sure=False, confidence=0.9, probabilities={"r00": 0.9, "none": 0.1}, rows=listed,
-                            pool=[SimpleNamespace(evidence=(f"reading {at}",)) for at in range(3)], listing="stock", decided=(), **vars(selection))
+                            pool=[SimpleNamespace(evidence=(f"reading {at}",)) for at in range(3)], listing="stock", decided=(), stood=None, alike=False, **vars(selection))
     row = {"id": "q", "miss": None, "error": None, **dev.selection_row(item, shown)}
     assert row["as_served"] == dev.DIFFERS and row["listed_right"][0] is False and row["served_right"] is True and row["label"] == "right" and dev.pick_right(row), row
     dev.compare(row, {"q": dict(row)}, "messy")
@@ -759,6 +760,28 @@ def test_a_run_that_adds_unmarked_answers_is_kept_only_under_a_formula_fitted_on
     assert dev.decisions_hash([record("a", "likely_correct", right=False), added[1]]) != dev.decisions_hash(added)
     counts = dev.gate(added, held)
     assert counts["added"] == [1, 1] and counts["unwarned_wrong"] == 0, counts     # label "wrong" is what the tally counts; the pair counts the added answer
+
+
+def test_a_record_keeps_how_its_answer_stood_once_its_lists_had_decided() -> None:
+    """An answer's level is of its mark once its lists have decided (engine/program/answer.py Stood): set against the
+    other layouts' answers and its own lists' other choices, and marked by whether the sheet holds what is asked. The
+    record kept the lists' decisions alone, so the mark's fit could not tell what was served: of the 2,582 answers it
+    was fitted on, 124 were served at another level or from another list than their lists gave (2026-12-29). The record
+    keeps what the mark read there as marks and probabilities alone (stood_row). Contrast: an answer that kept nothing
+    of it has none, and the hash that names the decisions a formula was fitted on does not move with it."""
+    from engine.program.answer import Instead, Stood
+    from regress import run_dev_decisions as dev
+
+    selection, _decision = _selection({"r00": 0.9, "r01": 0.1}, (1.0, 1.0))
+    rival = lambda mark: Instead(mark, None, "another reading", ((7,),), "7")     # noqa: E731
+    stood = Stood(0.93, (rival(0.6),), (rival(0.8), rival(0.4)), (("thing", 0.7), ("whose", 0.0), ("when", 0.1)), "by item")
+    with patch.object(dev, "served_answer", _as_read):
+        row = dev.selection_row(_item(), SimpleNamespace(**{**vars(selection), "stood": stood, "alike": True}))
+        bare = dev.selection_row(_item(), selection)
+    assert row["stood"] == {"alone": 0.93, "against": [0.6], "instead": [0.8, 0.4], "missing": {"thing": 0.7, "whose": 0.0, "when": 0.1},
+                            "laid": "by item", "alike": True}, row["stood"]
+    assert json.loads(json.dumps(row["stood"])) == row["stood"] and bare["stood"] is None and "stood" in dev.KEPT
+    assert dev.decisions_hash([{**row, "id": "q"}]) == dev.decisions_hash([{**bare, "id": "q"}]), "the hash moved with how the answer stood"
 
 
 def test_a_set_the_mark_formula_is_not_fitted_on_owes_no_refit() -> None:
@@ -903,6 +926,7 @@ TESTS = [
     test_the_marks_sample_is_held_to_no_reference_and_its_run_names_no_question,
     test_the_pick_is_graded_as_a_served_request_gives_it, test_a_demo_pick_is_run_as_served_on_its_open_request_database,
     test_a_run_that_adds_unmarked_answers_is_kept_only_under_a_formula_fitted_on_it,
+    test_a_record_keeps_how_its_answer_stood_once_its_lists_had_decided,
     test_a_set_the_mark_formula_is_not_fitted_on_owes_no_refit,
     test_keep_refuses_a_selection_of_the_set,
     test_a_set_of_no_question_is_no_reference,

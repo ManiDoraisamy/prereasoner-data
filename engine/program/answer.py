@@ -48,7 +48,7 @@ from engine.named.names import NONE
 from engine.named.units import Target
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog, as_stored
 from engine.program.closed import (ANSWERED, CURRENCY_ASKED_MOST, ERRED, KINDS_CLOCK, WARNED, AnswerChoice, AskedOn, asked_on, asked_on_record, answer_key, asked_rows, choice_record, clock_fields, clock_record, column_asked, choice_told, choose_answer, column_marks, column_records, CONVERT_OFFER, convert_record, cells_record, cells_way, figures_fields, figures_record, group_line_records, group_records, group_values, items_way, listing_marks, listing_records, own_lines, peer_records, peers_read,
-                                   side_record, sided_fields, with_further_options, fused_reading, absence_record, amount_record, currencies_said, currency_days, currency_record, asked_part_record, asked_size_record, shared_record, shared_told, held_record, held_sheet, holds_record, unheld, kinds_record, lists_record, marked_beside, marked_fields, marks_record, names_read, names_record, none_record, other_scale_questions, note_line, note_record, says_note, stated_record, none_texts, order_record, reading_record, said_record, scale_record, suffix_powers, suffix_records, table_scales, column_units, unit_record, step_records, steps_read, time_records, times_said, tie_record, weekday_record, part_record, compared_record, COMPARED,
+                                   side_record, sided_fields, with_further_options, fused_reading, absence_record, amount_record, currencies_said, currency_days, currency_record, asked_part_record, asked_size_record, shared_record, shared_told, held_record, held_sheet, holds_record, unheld, kinds_record, lists_record, marked_beside, marked_fields, marked_kind, marks_record, names_read, names_record, none_record, other_scale_questions, note_line, note_record, says_note, stated_record, none_texts, order_record, reading_record, said_record, scale_record, suffix_powers, suffix_records, table_scales, column_units, unit_record, step_records, steps_read, time_records, times_said, tie_record, weekday_record, part_record, compared_record, COMPARED,
                                    left_record, left_text_record, left_texts, leftover_record, limited_record, changes_told, takes_several_columns, two_figures_stand, worked_record, formula_record, other_formulas_record, stands_record, each_column, several_record, heading_record, headings_read, lines_of_the_list, lines_that_add_up, says_denied, settled_as_asked, settled_by_table, signed_record, sorted_record, tables_record, tied_record, together_record, twins_record, whole_record, yes_record, yes_said, line_step_read, lines_record, numbers_record, numbers_said, written_record, value_set_question, units_record, held_units_record, api_scores, line_cells_record, among_record, without_other_years)
 from engine.program.dates import typed_dates
 from engine.program.decoder import NOTHING_MOST, Decoded, Decoder, unstated
@@ -131,6 +131,22 @@ class Instead:
 
 
 @dataclass(frozen=True)
+class Stood:
+    """How an answer stood once its lists had decided, as its mark read it (_likeliest, _as_held), kept as serving read
+    it: an answer's level is of the mark these give (mark_stood), not of its list's, and the mark's fit reads it here and
+    rebuilds none of it (training/marks/fit.py). alone: the mark before any of it, the best a list or a layout gave this
+    answer; against: the answers other layouts of the sheet give that differ from it, each at its mark; instead: those its
+    own lists chose instead, which stand against it where it is decided alone (set_against); missing: what the holding
+    call was asked, each with the probability that the sheet does not hold it (heard_missing); laid: the way the tables
+    were laid out for this answer, where it is not the sheet's own layout's. Every answer that has a mark keeps it."""
+    alone: float | None
+    against: tuple[Instead, ...] = ()
+    instead: tuple[Instead, ...] = ()
+    missing: tuple[tuple[str, float], ...] = ()
+    laid: str = ""
+
+
+@dataclass(frozen=True)
 class Answer:
     """What the path says back. kind: answered (sure when the mark is from its formula's cut ``sure`` up: very likely
     correct; else likely correct), warned (likely wrong: given, with the coordinates the runner-up answer reads differently
@@ -172,6 +188,7 @@ class Answer:
     items: str | None = None                             # the way its tables are laid out by the items their cells list that the question is about (closed.items_way)
     instead: tuple[Instead, ...] = ()                    # the other answers its lists chose, the likeliest first (_likeliest)
     unheld: str = ""                                     # what the sheet seems not to hold, where that alone warns: "thing", "whose" or "when" (_as_held)
+    stood: Stood | None = None                           # how it stood once its lists had decided: what its mark read then (_likeliest, _as_held)
     column: str = ""                                     # the column whose values its reading holds the question to ask for (closed.column_asked)
     thing: str = ""                                      # the type of thing the question asks for, as its reading has it
                                                          # (names.ANSWER_TYPES: "percent", "code"); "" where it has none
@@ -907,7 +924,7 @@ def _in_any_layout(question: str, prepared: Prepared, tables: RequestTables, act
     with span("program_arranged_read"), ThreadPoolExecutor(max_workers=len(ways)) as beside:
         calls = [beside.submit(contextvars.copy_context().run, _answered, question, way, RequestTables(way.catalog), active_sheet, asked, changes_told(own.steps) if way.way.endswith(BY_CHANGE) else None)
                  for way in ways]
-        heard = [(way, other) for way, call in zip(ways, calls) if (other := _heard(call.result)) is not None]
+        heard = [(way, replace(other, stood=Stood(other.mark, laid=way.way))) for way, call in zip(ways, calls) if (other := _heard(call.result)) is not None]
     count("arranged_reads", len(ways))
     if not heard:
         return _likeliest(own, [])
@@ -957,20 +974,55 @@ MISSING_HEARD = 0.5  # a probability of missing below it says nothing: at 0.1 it
 def _marked(said: Answer, mark: float) -> Answer:
     """The answer at another mark, and at the level the mark formula's cuts give it."""
     formula = mark_formula()
-    kind = ERRED if mark < formula.erred else WARNED if mark < formula.flag or said.alike else ANSWERED
+    kind = marked_kind(formula, mark, said.alike)
     return replace(said, mark=mark, kind=kind, sure=kind == ANSWERED and mark >= formula.sure)
+
+
+def set_against(formula, alone: float, alike: bool, against: Sequence, instead: Sequence) -> tuple:
+    """What stands against an answer whose mark alone is ``alone`` (Stood): what the sheet's other layouts answer, and
+    where it is decided at that mark what its own lists chose instead; an answer that is not decided keeps its own mark
+    beside those, so none is retried for them (_likeliest)."""
+    return (*against, *instead) if marked_kind(formula, alone, alike) == ANSWERED else tuple(against)
+
+
+def heard_missing(missing: Mapping[str, float]) -> dict[str, float]:
+    """What the holding call is heard on of what it was asked: each thing it holds missing at MISSING_HEARD or over."""
+    return {name: p for name, p in missing.items() if p >= MISSING_HEARD}
+
+
+def _odds_against(mark: float, others: Sequence[float]) -> float:
+    """An answer's probability once ``others`` stand against it, each at its mark: its odds over 1 and the sum of its own
+    and all of theirs."""
+    odds = [p / (1.0 - p) for p in (min(max(one, EDGE), 1.0 - EDGE) for one in (mark, *others))]
+    return odds[0] / (1.0 + sum(odds))
+
+
+def mark_stood(formula, alone: float, alike: bool, against: Sequence[float], instead: Sequence[float], missing: Mapping[str, float]) -> float:
+    """The mark of an answer from how it stood (Stood, as a record keeps it: marks and probabilities alone), under the
+    cuts of ``formula``: its mark alone against what stands against it (set_against, _odds_against), times the probability
+    that the sheet holds each thing the holding call is heard on (heard_missing). What _likeliest and then _as_held give
+    an answer, by these very rules: the mark's fit reads every kept answer's level through it (training/marks/fit.py
+    served), so what it counts is what is served."""
+    beside = set_against(formula, alone, alike, against, instead)
+    mark = _odds_against(alone, beside) if beside else alone
+    heard = heard_missing(missing)
+    return mark * math.prod(1.0 - p for p in heard.values()) if heard else mark
 
 
 def _as_held(said: Answer, missing: dict[str, float]) -> Answer:
     """The answer marked by whether the sheet holds what is asked (closed.held_record): an answer to a question whose
     thing, whose one or whose time the sheet does not hold is not right, however well it was read, so its probability is
     the mark times the probability that each is held. ``unheld`` names the likeliest missing where that alone warns.
-    What every sheet is given is left out: counted, it took the highest level off 81 of 82 right answers that had it."""
-    missing = {name: p for name, p in missing.items() if p >= MISSING_HEARD}
-    if said.mark is None or not missing:
+    What every sheet is given is left out: counted, it took the highest level off 81 of 82 right answers that had it.
+    What the call said is kept with the answer (Answer.stood), heard or not."""
+    if said.mark is None:
         return said
-    marked = _marked(said, said.mark * math.prod(1.0 - p for p in missing.values()))
-    return replace(marked, unheld=max(missing, key=lambda name: (missing[name], name)) if marked.kind != said.kind else "")
+    said = replace(said, stood=replace(said.stood or Stood(said.mark), missing=tuple(missing.items())))
+    heard = heard_missing(missing)
+    if not heard:
+        return said
+    marked = _marked(said, said.mark * math.prod(1.0 - p for p in heard.values()))
+    return replace(marked, unheld=max(heard, key=lambda name: (heard[name], name)) if marked.kind != said.kind else "")
 
 
 def _likeliest(own: Answer, others: list[Answer]) -> Answer:
@@ -989,7 +1041,10 @@ def _likeliest(own: Answer, others: list[Answer]) -> Answer:
     what share followed the "over three-quarters of all unincorporated businesses", the stock list chose 19.4 at 0.951
     and the late one 0.1 at 0.959, which was served as likely correct. Counted on 3,148 readable questions, 11 of 143
     wrong answers given with no warning get one so, and 21 of 2,555 right ones (2026-12-27). An answer that is not
-    decided keeps its own mark, so none is retried for it."""
+    decided keeps its own mark, so none is retried for it.
+
+    What the mark read here is kept with the answer (Answer.stood): its mark alone, the other layouts' answers and what
+    its own lists chose instead."""
     held: list[tuple[float, Answer]] = []
     for said in (own, *others):
         if said.mark is None or said.program is None:
@@ -1003,23 +1058,22 @@ def _likeliest(own: Answer, others: list[Answer]) -> Answer:
             shown = said if _says_more(said.rows, one.rows) or likelier and (one is not own or isinstance(own.program, Check)) and not _says_more(one.rows, said.rows) else one
             held[same] = (max(best, said.mark), shown)
     if not held:
-        return own
+        return own if own.mark is None else replace(own, stood=Stood(own.mark))
     held.sort(key=lambda one: -one[0])     # stable: of equal marks the earlier layout's, the sheet's own first
     mark, said = held[0]
-    against = [Instead(other_mark, other.program, other.read_as, other.rows, other.listed_answers[other.pick]) for other_mark, other in held[1:]]
-    if _marked(said, mark).kind == ANSWERED:
-        against += [one for one in said.instead if all(_differ(one.rows, other.rows) for other in against)]
-    if against:
-        odds = [p / (1.0 - p) for p in (min(max(one, EDGE), 1.0 - EDGE) for one in (mark, *(other.mark for other in against)))]
-        mark = odds[0] / (1.0 + sum(odds))
+    against = tuple(Instead(other_mark, other.program, other.read_as, other.rows, other.listed_answers[other.pick]) for other_mark, other in held[1:])
+    stood = Stood(mark, against, tuple(one for one in said.instead if all(_differ(one.rows, other.rows) for other in against)), laid=said.stood.laid if said.stood else "")
+    beside = set_against(mark_formula(), mark, said.alike, against, stood.instead)
+    if beside:
+        mark = _odds_against(mark, tuple(other.mark for other in beside))
     elif not others:
-        return own
-    said = _marked(said, mark)
+        return replace(own, stood=stood)
+    said = replace(_marked(said, mark), stood=stood)
     if said.kind == ANSWERED:
         return replace(said, uncertain=())
-    if not against or said.alike:
+    if not beside or said.alike:
         return said
-    other = max(against, key=lambda one: one.mark)
+    other = max(beside, key=lambda one: one.mark)
     return replace(said, runner_up=len(said.listed_answers), listed_programs=(*said.listed_programs, other.program), listed_read_as=(*said.listed_read_as, other.read_as),
                    listed_rows=(*said.listed_rows, other.rows), listed_answers=(*said.listed_answers, other.answer))
 
@@ -1654,4 +1708,4 @@ def _decision(listing: _Listing, probabilities, reading_fields, catalog: Catalog
     return choose_answer(probabilities, listing.answers, worded, reading_fields, rests_on)
 
 
-__all__ = ["ANSWERED", "DECODE_K", "ERRED", "KINDS", "LATE", "STOCK", "WARNED", "Answer", "Decided", "Prepared", "answer", "convert_target", "prepare", "prepare_catalog", "serving"]
+__all__ = ["ANSWERED", "DECODE_K", "ERRED", "KINDS", "LATE", "STOCK", "WARNED", "Answer", "Decided", "Prepared", "Stood", "answer", "convert_target", "mark_stood", "prepare", "prepare_catalog", "serving"]

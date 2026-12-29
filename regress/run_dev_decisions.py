@@ -137,7 +137,7 @@ SETS = ("messy", "wtq", "databench", "freshdev", "tabs", "dated", "demo")
 WALLED = ("freshmark",)
 # The fields of a record that the reference keeps (its timing and comparison are the run's own)
 KEPT = ("id", "set", "kind", "label", "mark", "listed", "listed_answer", "listed_right", "choose_p", "pick", "read_as", "error", "miss", "convert_to", "calls", "level",
-        "list", "form", "shape", "decided", "as_served", "served_right")
+        "list", "form", "shape", "decided", "stood", "as_served", "served_right")
 UNMARKED = ("likely_correct", "very_likely_correct")     # the marks an answer is given under with no warning (engine/tables.py level_of)
 # The fields of a served record that are kept (--served --keep)
 SERVED_KEPT = ("id", "set", "route", "level", "confidence", "first", "first_right", "first_by_key", "final", "final_right", "final_by_key", "final_route", "retried",
@@ -421,7 +421,8 @@ def selection_row(item, selection) -> dict:
                listed_right=[graded(item, selection.answer(at)) for at in range(len(selection.rows))],
                choose_p=selection.probabilities, pick=shown, read_as=selection.pool[shown].evidence[0] if shown is not None else "",
                list=selection.listing, form=form_of(program) if program is not None else None,
-               shape=list(shape_of(program)) if program is not None else None, decided=decided_rows(item, selection), as_served=stands)
+               shape=list(shape_of(program)) if program is not None else None, decided=decided_rows(item, selection), stood=stood_row(selection),
+               as_served=stands)
     if stands == DIFFERS:     # what the person gets is graded, not what the choice read
         row["served_right"] = graded(item, rows)
     return row
@@ -491,6 +492,20 @@ def decided_rows(item, selection) -> list[dict]:
                     "differs": held.differs, "unstated": held.unstated, "over": list(held.over), "alike": choice.alike is not None,
                     "facts": dict(choice.facts) if choice.facts is not None else None})
     return out
+
+
+def stood_row(selection) -> dict | None:
+    """How the answer stood once its lists had decided (engine/program/answer.py Stood), as a record keeps it: its mark
+    alone, the marks of the answers the sheet's other layouts give (against) and of those its own lists chose (instead),
+    what the holding call said the sheet does not hold, each with its probability, the way the tables were laid out for
+    it where it is not the sheet's own layout's answer, and whether another reading reads word for word like it (alike:
+    it is warned of at any mark). None for a question that listed nothing. The mark's fit reads the answer's level from
+    these beside the lists' decisions (training/marks/fit.py served): what serving read, rebuilt nowhere."""
+    stood = selection.stood
+    if stood is None:
+        return None
+    return {"alone": stood.alone, "against": [one.mark for one in stood.against], "instead": [one.mark for one in stood.instead],
+            "missing": dict(stood.missing), "laid": stood.laid, "alike": selection.alike}
 
 
 def items_of(name, limit):

@@ -26,6 +26,77 @@ with a generated token.
 - **Any site may frame `/embed/`** and only the Office hosts the other pages: without its token the page shows nothing, and
   a list of sites would be a setting to keep for each caller.
 
+## An answer's mark is counted as it is served, by its fit and by the keep gate (2026-12-29)
+
+An answer's level is of the mark it has once its lists have decided. Since 63a825df (2026-12-28) the engine sets the
+answer against what the sheet's other layouts answer and what its own lists chose instead (its odds over 1 and the sum
+of all their odds), and multiplies its mark by the probability that the sheet holds what is asked
+(`engine/program/answer.py` `_likeliest`, `_as_held`). The mark's fit stopped at the lists, and the keep gate's rule
+counts one kind of answer.
+
+**Decision.**
+
+- **An answer keeps what its mark read once its lists had decided** (`answer.Stood`, `Answer.stood`): its mark alone,
+  the marks of the answers the sheet's other layouts give against it and of those its own lists chose instead, what
+  the holding call said the sheet does not hold, and the layout it was given in. One rule gives the served mark from
+  these (`answer.mark_stood`), the rule `_likeliest` and `_as_held` mark it by. The selection carries it
+  (`PoolSelection.stood`), and the dev replay's and the public runs' records keep it as marks and probabilities alone
+  (`regress/run_dev_decisions.py` `stood_row`).
+- **The fit reads every answer through that rule** (`training/marks/fit.py` `served`): the list that serves, then the
+  step after the lists. Its out-of-fold counts, the bar a candidate is promoted against and its report are of the
+  answers as served. It refuses a record that keeps not how its answer stood, and it does not fit unless, under the
+  cuts in place, it gives every answer its record's own mark, level and list (`unlike`): where the engine comes to
+  mark an answer by something the fit does not read, the fit stops and says so.
+- **The cuts hold the strictness of the lists' marks, as before** (`fit.listed`, `cuts_holding`). Held of the answers
+  as served, the same counts would loosen every list's cut by as many answers as the step after the lists warns of,
+  and how many answers are warned of is the owner's to move.
+- **The keep gate's record holds four counts beside its verdict** (`regress/run_public.py` `gate_verdict`,
+  `four counts`): the first answers right and wrong with no warning, right but warned of, right but retried at once,
+  on each side, from two counts each gate set now keeps (`right warned`, `right retried`). The rule that keeps a
+  change is as it was.
+- **Nothing in the step after the lists is refitted, and no formula is promoted.** Served answers and marks do not
+  move with this change.
+
+**Why.** Of the 2,582 dev and find answers the formula in place was fitted on, 124 were served at another level or
+from another list than the fit read. It counted 16 right answers retried at once where the records hold 35, and the
+out-of-fold counts a promotion is held to (`training/marks/promote.py`) described the lists and not what a person is
+given: fresh dev's FD-0345, read right at 0.97 by all three lists, was served at 0.28 and retried at once. The keep
+gate counts the wrong answers given with no warning; on its 1,960 never-read questions those went from 168 to 137
+between the engine before that step and the released one, the change was kept, and the right answers retried at once
+went from 19 to 46 and the right ones warned of from 72 to 100, which the record did not show. A retry takes the
+answer's place unasked.
+
+**Measured before deciding** (the 255 dev and find answers whose mark the step moves, read again from recorded calls;
+`spider/results/RESULTS.md`, this date).
+
+- *The answers set against one.* 161 answers had another layout's answer or their own lists' other choice against
+  them. As served they are marked 0.58 on average and 0.60 of them are right: of those retried at once 14 are right
+  and 34 wrong, of those warned of 61 and 29, of those given with no warning 21 and 2. A share of the others' word
+  fitted by maximum likelihood is worse out of fold than the rule as it stands (log loss 0.5828 with one share, 0.5962
+  with one for the layouts and one for the lists, against 0.5800; ten folds by workbook). The rule is left as it is,
+  and the formula gains no share.
+- *The holding call.* It is heard on 30 of the 2,582 answers, and every one of them is retried at once, since a
+  probability of one half or more that the sheet does not hold what is asked puts any mark below one half. 21 of the
+  30 are right; where nothing else stood against the answer, 17 of 21, at lists' marks of 0.67 on average. But every
+  question of dev and of the find sets has its answer in its sheet, so on them the call can only be wrong. A fit on
+  these sets takes its word at nothing (measured: a share of 0.00, and at most 0.04 in a fold), which would unlearn it for the
+  questions a sheet does not answer, the ones it is asked for. It is not fitted.
+
+**Rejected.** The step's inputs as facts of the logistic formula: for the answers set against one the odds rule is
+already what the answers bear out, and for the holding call a weight fitted on answerable questions is the selection
+of the sets, not the call's worth. A fitted share for either (above). A second reading of the level in the fit beside
+the engine's: the fit imports the engine's rule.
+
+**Not covered.** What the holding call is worth. No set here holds a question its sheet does not answer; a set of
+them (each question of a development set asked of a workbook that does not hold it) would say how often the call is
+right when it speaks, and what it should count for. Under a formula other than the one that marked a record, what
+stood beside its answer is read at the marks the record keeps: the other layouts' lists are not kept, so an answer
+another layout gave is read as it was served, and so is one whose mark its list did not give alone.
+
+**Consequences.** A record made before this keeps not how its answer stood: the references and the find run are read
+again on this engine, from their recorded calls, before the next fit. `regress/run_dev_decisions.py` and
+`regress/run_public.py` are in the keep gate's measure, so the next keep reads its base side again with these files.
+
 ## The chat service keeps one warm instance (2026-12-29)
 
 The chat service scaled to zero, so the first question after a quiet spell waited about 30 s for two instance starts of

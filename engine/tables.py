@@ -506,7 +506,7 @@ class TableQuery:
         return PoolSelection(tuple(pool), ranking, None if erred else said.pick, said.mark,
                              said.pick if erred else None, said.kind == WARNED, said.uncertain, said.runner_up,
                              said.probabilities, said.listed_programs, said.listed_rows, catalog, store, wanted,
-                             said.alike, said.sure, said.unheld, said.thing, said.listing, said.decided)
+                             said.alike, said.sure, said.unheld, said.thing, said.listing, said.decided, said.stood)
 
     @staticmethod
     def workbook(question, tables, database):

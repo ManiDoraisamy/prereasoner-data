@@ -642,8 +642,11 @@ Only the retry (step 8 below) runs a query a model wrote.
    answer's summed probability and the next answer's), and over whether the answer is a later list's and another list's choice gives another. Its three cuts give very likely correct from `sure`, likely
    correct from `flag`, likely wrong below it (or when another answer's reading reads word for word like it), and very
    likely wrong (`ERRED`) below `erred`; a refit's hold, out of its folds, the share of answers the formula before it was
-   fitted to give each mark, so it moves which answers carry a mark, not how many, and no answer likelier right than wrong
-   is retried. It is never asked back for (owner, 2026-11-21). No other model is asked about the answer: the mark is known the moment the answer
+   fitted to give each mark, so it moves which answers carry a mark, not how many, and no answer its list holds likelier
+   right than wrong is retried for that mark. The answer's level is of its mark once its lists have decided: set against
+   what the sheet's other layouts answer and what its own lists chose instead, times the probability that the sheet
+   holds what is asked (`answer.mark_stood`). The answer keeps what that step read (`Answer.stood`), its records keep it,
+   and the fit and the keep gate count every answer as it is served. It is never asked back for (owner, 2026-11-21). No other model is asked about the answer: the mark is known the moment the answer
    is. From 2026-11-26 to 2026-11-27 a second judge (Gemini 4 Neon) also set the mark, after the answer, and the
    question box waited for it (a median 4.8 s, up to 15 s, at release b47c950e's gate); the owner removed it
    ("never ever wait for neon to show engine's answer"). How often each level is right is in
