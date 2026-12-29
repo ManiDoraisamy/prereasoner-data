@@ -794,13 +794,13 @@ def run_engine(system: str, items, limits, sql, sink, done, ledger: Ledger, batc
                     if system == "prereasoner" and kind == ERRED:
                         retried = dev.retry_row(planner, item, selection)
                         row["retry"] = retried
-                        row["served"] = retried["outcome"] == "right" or (retried["outcome"] == "failed" and right)
+                        row["served"] = dev.retried_right(right, retried["outcome"])
                         row["infra"] = row.get("infra", False) or _infra(retried.get("error"))
                     elif system == "prereasoner" and row["level"] == LIKELY_WRONG:
                         # the Retry a likely-wrong answer offers, clicked: what the person holds after it
                         clicked = dev.retry_row(planner, item, selection)
                         row["click"] = clicked
-                        row["clicked"] = clicked["outcome"] == "right" or (clicked["outcome"] == "failed" and right)
+                        row["clicked"] = dev.retried_right(right, clicked["outcome"])
                         row["infra"] = row.get("infra", False) or _infra(clicked.get("error"))
                 except BudgetStop:
                     break
@@ -830,8 +830,7 @@ def run_frontier(system: str, items, sink, done, ledger: Ledger, batch: str, thr
     def one(item, tables):
         clock = time.perf_counter()
         retried = retry(item.question, tables, guard)
-        outcome = ("right" if dev.graded(item, retried.rows) else "wrong") if retried.answered else (
-            "unanswerable" if not retried.answerable else "failed")
+        outcome = dev.retry_outcome(item, retried)
         return {"id": item.id, "book": item.book, "question": item.question, "outcome": outcome, "right": outcome == "right",
                 "sql": retried.sql, "reason": retried.reason, "error": retried.error, "answer": _first(retried.rows),
                 "infra": _infra(retried.error), "seconds": round(time.perf_counter() - clock, 2)}

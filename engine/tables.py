@@ -625,7 +625,7 @@ class TableQuery:
         the sheet cannot answer the question (the one question back), or the error its query met."""
         from engine.prepared import scratch_database
         from engine.query_contract import Coverage
-        from engine.retry import retry, workbook_tables
+        from engine.retry import STANDS_IN, WITHDRAWS, retry, workbook_tables
 
         norm, _fks = self.ingest(tables, explicit_fks=explicit_fks)
         with scratch_database() as database:
@@ -637,9 +637,9 @@ class TableQuery:
                     "result": None, "read_as": retried.reason or None, "model": retried_model(),
                     "tables": [{"name": table["name"], "columns": table["columns"], "n_rows": len(table["rows"])}
                                for table in norm]}
-        if retried.answered and not retried.empty:
+        if retried.becomes == STANDS_IN:
             response.update(result=retried_result(retried), check=retried_check(retried), coverage=Coverage(True).record())
-        elif not retried.answerable:
+        elif retried.becomes == WITHDRAWS:
             # The one question back. Its check says the retry ran and what it found, so a client that shows the
             # answer the retry was owed for can tell this from a retry that did not come back (no mark is drawn).
             why = retried.reason or UNANSWERABLE

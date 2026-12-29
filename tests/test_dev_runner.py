@@ -581,6 +581,36 @@ def test_a_retry_is_counted_owed_and_offered_apart() -> None:
     print("  PASS  a retry is counted owed and offered apart")
 
 
+def test_a_retry_does_to_an_answer_in_an_evaluator_what_it_does_in_serving() -> None:
+    """One rule says what a retry does to the answer it was asked for (engine/retry.py Retried.becomes): its rows take the
+    answer's place, its word that the sheet cannot answer does, and a query that found no value or did not run leaves it.
+    The replay and the public runner graded the rows of a retry that found no value: a right first answer was counted
+    replaced by a wrong one, where serving keeps it on the screen. Each kind of retry through serving, then through both
+    runners' one grading, beside a first answer that is right and one that is wrong."""
+    from engine import retry as module
+    from engine.retry import LEAVES, STANDS_IN, WITHDRAWS, Retried
+    from regress import run_dev_decisions as dev
+    from tests.test_sql_ast import _choice, _decided, _hermetic_planner, _orders_request
+
+    item = SimpleNamespace(id="q", question="total amount for East", grade=lambda rows: [list(row) for row in rows] == [[240.5]], alternate=None)
+    column, planner = ("total amount",), _hermetic_planner()
+    kinds = ((Retried(True, "SELECT 1", "Adds the East rows.", column, ((240.5,),)), STANDS_IN, "right", (True, True)),
+             (Retried(True, "SELECT 1", "Adds every row.", column, ((671.0,),)), STANDS_IN, "wrong", (False, False)),
+             (Retried(False, "", "The sheet has no column of costs."), WITHDRAWS, "unanswerable", (False, False)),
+             (Retried(True, "SELECT 1", "Adds the Eest rows.", column, ((None,),)), LEAVES, "failed", (True, False)),
+             (Retried(True, "SELECT 1", "Lists the Eest rows.", column, ()), LEAVES, "failed", (True, False)),
+             (Retried(True, "SELECT x", "Adds x.", error="no such column: x"), LEAVES, "failed", (True, False)))
+    first = {"result": {"columns": ["total amount"], "rows": [[671.0]]}, "check": {"state": "erred", "level": "very_likely_wrong"}}
+    for retried, becomes, outcome, held in kinds:
+        with patch.object(module, "retry", lambda *_args, said=retried, **_named: said):
+            (served, kept), _calls = _decided(_choice(0.9), lambda: (planner.retry_answer(_orders_request(), item.question), planner.settled(first, _orders_request(), item.question)))
+        assert retried.becomes == becomes and dev.retry_outcome(item, retried) == outcome, (retried, retried.becomes, dev.retry_outcome(item, retried))
+        assert (kept is first) == (becomes == LEAVES), (retried, kept)
+        assert (served["result"] is not None) == (becomes == STANDS_IN) and (served.get("clarify") is True) == (becomes == WITHDRAWS), served
+        assert tuple(dev.retried_right(right, outcome) for right in (True, False)) == held, (retried, outcome)
+    print("  PASS  a retry does to an answer in an evaluator what it does in serving")
+
+
 def test_a_replay_refuses_a_sqlite_that_sums_otherwise_than_production() -> None:
     """SQLite before 3.43 adds SUM, TOTAL and AVG left to right: a checkout on Python 3.11.0's SQLite 3.38.4 missed 188
     of 206 messy, WTQ and fresh dev questions on 2026-12-21, the counts saying nothing of why. The replay refuses such a
@@ -944,6 +974,7 @@ TESTS = [
     test_an_edit_pair_tells_two_lines_of_one_column_apart,
     test_the_emitted_formula_is_recalculated_and_read_back,
     test_a_retry_is_counted_owed_and_offered_apart,
+    test_a_retry_does_to_an_answer_in_an_evaluator_what_it_does_in_serving,
     test_a_replay_refuses_a_sqlite_that_sums_otherwise_than_production,
     test_a_databench_list_cell_is_written_from_its_plain_values,
     test_a_databench_missing_date_is_a_blank_cell,

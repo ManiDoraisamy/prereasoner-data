@@ -209,16 +209,24 @@ class QueryReplay:
         return held
 
 
+def retry_outcome(item, retried) -> str:
+    """What a retry came to, by what it does to the answer in serving (engine/retry.py Retried.becomes): right or wrong where
+    its rows take the answer's place, unanswerable where its word that the sheet cannot answer does, failed where the
+    answer stays (it found no value, or no query ran)."""
+    from engine.retry import STANDS_IN, WITHDRAWS
+
+    if retried.becomes == STANDS_IN:
+        return "right" if graded(item, retried.rows) else "wrong"
+    return "unanswerable" if retried.becomes == WITHDRAWS else "failed"
+
+
 def retry_row(planner, item, selection, in_view=None) -> dict:
     """Serving's retry of an erred question (engine/retry.py over the workbook its selection read and the tab in view, as
-    TableQuery.retry_answer asks it), graded: right, wrong, unanswerable (the model says the sheet cannot answer it) or
-    failed (no query ran)."""
+    TableQuery.retry_answer asks it), graded (retry_outcome)."""
     from engine.retry import retry, workbook_tables
 
     retried = retry(item.question, workbook_tables(selection.catalog), planner.guard, in_view)
-    outcome = ("right" if graded(item, retried.rows) else "wrong") if retried.answered else (
-        "unanswerable" if not retried.answerable else "failed")
-    return {"outcome": outcome, "sql": retried.sql, "reason": retried.reason, "error": retried.error,
+    return {"outcome": retry_outcome(item, retried), "sql": retried.sql, "reason": retried.reason, "error": retried.error,
             "rows": [list(row) for row in retried.rows[:5]]}
 
 
@@ -685,8 +693,8 @@ def transitions(pairs) -> dict:
 
 
 def retried_right(first_right: bool, outcome: str) -> bool:
-    """What the person holds after a retry (retry_row's outcome): its answer where it answered, the first answer where
-    no query ran; the sheet said not to answer it is not right."""
+    """What the person holds after a retry (retry_outcome): its answer where that took the first one's place, the first
+    answer where it stays; the sheet said not to answer it is not right."""
     return outcome == "right" or (outcome == "failed" and first_right)
 
 

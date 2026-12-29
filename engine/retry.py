@@ -61,6 +61,9 @@ SYSTEM = (
 )
 
 
+STANDS_IN, WITHDRAWS, LEAVES = "stands in", "withdraws", "leaves"     # what a retry does to the answer it was asked for (Retried.becomes)
+
+
 @dataclass(frozen=True)
 class Retried:
     """A retry's outcome: the model's query and reason; the rows it returned (columns, rows) when it ran; answerable
@@ -82,6 +85,16 @@ class Retried:
         """The query ran and found no value: no row, or rows whose every cell is blank (a total over no line). That is
         not an answer: served as one, its reply was a question back under the mark of a likely-correct answer."""
         return self.answered and not any(value is not None and str(value).strip() for row in self.rows for value in row)
+
+    @property
+    def becomes(self) -> str:
+        """What the retry does to the answer it was asked for: its rows take the answer's place (STANDS_IN); its word that the
+        tables cannot answer the question does (WITHDRAWS); or it holds no value, or no query of it ran, and the answer
+        stays with its mark (LEAVES). The one rule of it, for serving (TableQuery.retry_answer) and for every evaluator:
+        the evaluators graded an empty answer as one that had taken the answer's place, where serving kept the answer."""
+        if not self.answerable:
+            return WITHDRAWS
+        return STANDS_IN if self.answered and not self.empty else LEAVES
 
     def record(self) -> dict:
         return {"model": config.QUERY_MODEL, "sql": self.sql or None, "reason": self.reason,
@@ -370,4 +383,4 @@ def _value(value):
     return value
 
 
-__all__ = ["ANSWER_FIRST", "Retried", "retry", "SYSTEM", "workbook_tables"]
+__all__ = ["ANSWER_FIRST", "LEAVES", "Retried", "retry", "STANDS_IN", "SYSTEM", "WITHDRAWS", "workbook_tables"]
