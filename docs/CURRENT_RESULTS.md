@@ -25,7 +25,7 @@ Retry button, instead of starting a retry at once. No first answer moved on the 
 |---|---:|---:|---:|---:|
 | DataBench test, files within the upload limit | 450 | 388 (86.2%) | 398 (88.4%) | 405 (90.0%) |
 | WikiTableQuestions test sample, its first 489 | 489 | 390 (79.8%) | 397 (81.2%) | 407 (83.2%) |
-| HiTab test sample | 500 | 426 (85.2%) | 421 (84.2%) | 396 (79.2%) |
+| HiTab test sample | 500 | 426 (85.2%) | 421 (84.2%) | 398 (79.6%) |
 | Fresh judge half, totals only | 296 | 262 (88.5%) | 266 (89.9%) | 264 (89.2%) |
 
 - **How it was counted:** the engine was run again on the paid answers that v0.4.0's run kept
@@ -37,7 +37,7 @@ Retry button, instead of starting a retry at once. No first answer moved on the 
 - **WikiTableQuestions** stopped after 489 of the sample's 1,000 questions, in the sample's own order, when v0.4.0's run
   reached its API spend cap. The row is not the test's score.
 - **HiTab** still serves five fewer right answers than it first gives: the engine retried 9 answers at once, 6 of
-  them right, and the retries lost 5 and won none. Clicking Retry on every answer marked likely wrong loses 25 more.
+  them right, and the retries lost 5 and won none. Clicking Retry on every answer marked likely wrong loses 23 more.
 - **The judge half** is the keep gate's own read of this engine, asked live:
   `regress/sets/frozen_reads/2026-12-29-m41-candj.json`.
 
@@ -90,7 +90,7 @@ are under `regress/sets/public/records/launch-12367052/` (`--summary launch-1236
 |---|---:|---:|---:|---:|
 | DataBench test, files within the upload limit | 450 | 387 (86.0%) | 396 (88.0%) | 404 (89.8%) |
 | WikiTableQuestions test sample, its first 489 | 489 | 390 (79.8%) | 399 (81.6%) | 407 (83.2%) |
-| HiTab test sample | 500 | 426 (85.2%) | 410 (82.0%) | 396 (79.2%) |
+| HiTab test sample | 500 | 426 (85.2%) | 410 (82.0%) | 398 (79.6%) |
 | Fresh judge half, totals only | 296 | 262 (88.5%) | 265 (89.5%) | 264 (89.2%) |
 
 On HiTab it marked 32 answers very likely wrong, 21 of them right, and their retries lost 16 and won none. The judge

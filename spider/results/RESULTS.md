@@ -21,8 +21,8 @@ $0.00 spent. Every column on the same questions under the same graders:
 |---|---:|---:|---:|---:|---:|---:|
 | DataBench test, files within the upload limit | 450 | 388 (86.2%) | 398 (88.4%) | 405 (90.0%) | 400 (88.9%) | 406 (90.2%) |
 | WikiTableQuestions test sample, **its first 489 of 1,000** | 489 | 390 (79.8%) | 397 (81.2%) | 407 (83.2%) | 414 (84.7%) | 414 (84.7%) |
-| HiTab test sample | 500 | 426 (85.2%) | 421 (84.2%) | 396 (79.2%) | 375 (75.0%) | 390 (78.0%) |
-| **The three** | **1,439** | **1,204 (83.7%)** | **1,216 (84.5%)** | **1,208 (83.9%)** | **1,189 (82.6%)** | **1,210 (84.1%)** |
+| HiTab test sample | 500 | 426 (85.2%) | 421 (84.2%) | 398 (79.6%) | 375 (75.0%) | 390 (78.0%) |
+| **The three** | **1,439** | **1,204 (83.7%)** | **1,216 (84.5%)** | **1,210 (84.1%)** | **1,189 (82.6%)** | **1,210 (84.1%)** |
 | Fresh dev round three, judge half (totals only) | 296 | 262 (88.5%) | 266 (89.9%) | 264 (89.2%) | not read | not read |
 
 What the retry did to the answers production sends to it, launch engine -> this one:
@@ -46,6 +46,10 @@ What the retry did to the answers production sends to it, launch engine -> this 
   The served answer's grade is the committed grader's, unmodified (`regress/eval_sets.py` as of d081964f and 0e51cbd8); only the 44th answer's
   grade, which the crash left out, was set to wrong by hand. `--summary` counts the corrected record from a clone; running the
   question again gives an error row until `eval_sets.databench_grader` holds a comparison that cannot be made as not the same.
+- **Corrected the same day, two more right on HiTab in "likely wrong retried too", here and in the launch entry (396 -> 398)**: a clicked Retry
+  whose query runs and finds no value leaves the first answer (`engine/retry.py` `Retried.empty`), and the count had it as wrong. Of HiTab's 77
+  clicked retries here 5 found none, and 2 of those stood behind a right first answer; WikiTableQuestions' 74 and DataBench's 47 have none. The rows'
+  `regraded` says so. No other column counts a clicked Retry.
 - **Neon's and Opus's columns were checked for the same crash**: their recorded queries run and graded again with every exception
   counted, 0 grader crashes and 0 failed runs for each on DataBench's 450, WikiTableQuestions' 1,000 and HiTab's 500. The
   engine's rows held that one.
@@ -250,8 +254,8 @@ Right answers, every column on the same questions under this commit's graders:
 |---|---:|---:|---:|---:|---:|---:|
 | DataBench test, files within the upload limit | 450 | 387 (86.0%) | 396 (88.0%) | 404 (89.8%) | 400 (88.9%) | 406 (90.2%) |
 | WikiTableQuestions test sample, **489 of its 1,000** | 489 | 390 (79.8%) | 399 (81.6%) | 407 (83.2%) | 414 (84.7%) | 414 (84.7%) |
-| HiTab test sample | 500 | 426 (85.2%) | 410 (82.0%) | 396 (79.2%) | 375 (75.0%) | 390 (78.0%) |
-| **The three, 1,439 questions** | **1,439** | **1,203 (83.6%)** | **1,205 (83.7%)** | **1,207 (83.9%)** | **1,189 (82.6%)** | **1,210 (84.1%)** |
+| HiTab test sample | 500 | 426 (85.2%) | 410 (82.0%) | 398 (79.6%) | 375 (75.0%) | 390 (78.0%) |
+| **The three, 1,439 questions** | **1,439** | **1,203 (83.6%)** | **1,205 (83.7%)** | **1,209 (84.0%)** | **1,189 (82.6%)** | **1,210 (84.1%)** |
 | Fresh dev round three, judge half (totals only) | 296 | 262 (88.5%) | 265 (89.5%) | 264 (89.2%) | not read | not read |
 
 - **WikiTableQuestions is not finished.** The run's API cap, $11.50, stopped it after 489 questions, in the sample's own
@@ -269,11 +273,11 @@ Right answers, every column on the same questions under this commit's graders:
 |---|---|---|---|---|---|
 | DataBench test (450) | 374 -> 387 | 391 -> 396 | 398 -> 404 | 3 of 34 -> 12 of 40 | 18 / 1 -> 16 / 7 |
 | WikiTableQuestions (489) | 378 -> 390 | 397 -> 399 | 408 -> 407 | 6 of 35 -> 8 of 25 | 22 / 3 -> 11 / 2 |
-| HiTab test (500) | 420 -> 426 | 423 -> 410 | 412 -> 396 | 5 of 20 -> 21 of 32 | 6 / 3 -> 0 / 16 |
+| HiTab test (500) | 420 -> 426 | 423 -> 410 | 412 -> 398 | 5 of 20 -> 21 of 32 | 6 / 3 -> 0 / 16 |
 
 First answers rose on all three, 1,172 -> 1,203, and production fell, 1,211 -> 1,205: what the engine gained the marks gave back.
 9a6eb2db's DataBench counts are its record's (373, 390, 397) and one more in each, `db/074_Lift/25`, which its reader then graded
-wrong. The mark's formula file is the same at e47f0d2c, the release before, which this run did not read: which change
+wrong; its "likely wrong retried too" is as counted then, a Retry that found no value as wrong. The mark's formula file is the same at e47f0d2c, the release before, which this run did not read: which change
 did it is not shown here.
 
 **Spend**: $11.50 of API calls at list prices: 35,890 Decisions calls ($7.84) and 260 retry calls ($3.66); HiTab $5.06, DataBench
