@@ -1484,6 +1484,7 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
         elif hops:
             parts.setdefault(catalog.owner(table_id, position)[0], []).append(position)
     shown = {part: list(positions) for part, positions in parts.items()}      # a side -> the positions it shows
+    passed: dict[str, set[int]] = {}      # a side -> the keys of this table's by which its own key stands there (Catalog.passes_on)
 
     def read_through(position: int, other: str) -> bool:
         """Whether a column stands on ``other``'s side by a chain of keys the reading reads: as ``other``'s key, its own
@@ -1508,7 +1509,10 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
         # a customers table's Currency beside the orders' own was left off the combined sheet (F4 of the Accuracy
         # review of U1a.1, on production's link builder)
         restated = [position for (held_id, position, part) in sorted(catalog.restated) if held_id == table_id and part == other]
-        shown[other] = sorted(set(shown.get(other, ())) | set(held[:TRAIL_SHOWN_MOST]) | set(restated))
+        holds = set(shown.get(other, ())) | set(held[:TRAIL_SHOWN_MOST]) | set(restated)
+        passed[other] = {position for position in range(len(table.columns)) if position not in holds
+                         and catalog.passes_on(table_id, position, other) in paths}
+        shown[other] = sorted(holds | passed[other])
         parts.setdefault(other, [])
     amounts = [catalog.conversions[(table_id, position)].amount for position in converted]
     tables.ensure(table_id, sorted(set(own) | set(amounts)))
@@ -1548,6 +1552,10 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
             if part == RATES:
                 add(side_columns, rate_column(position), SQLType.REAL, side_used)
                 add(side_columns, rate_day_column(position), SQLType.TEXT, side_used)
+                continue
+            if position in passed.get(part, ()):     # the side's own key, reached on through another table's
+                add(side_columns, key_column(position), SQLType.TEXT, side_used)
+                keyed_again.append((side, key_column(position)))
                 continue
             if catalog.keys_again(table_id, position, part):
                 if (*catalog.hops(table_id, position), catalog.owner(table_id, position)) in paths:     # and the key it is into the same table, read through
@@ -1650,7 +1658,7 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
         # the lines a filter on another line's value or an absence reads hold every column this sheet shows, not only
         # those the question reads: the anchored reading's sheets dropped the upload's City and Currency (2026-12-16)
         shown_columns = [*((store, text_column(position)) for position in own), *((store, moment_column(position)) for position in own if position in timed),
-                         *((trail_table(table_id, part), text_column(position)) for part, positions in shown.items() for position in positions), *keyed_again,
+                         *((trail_table(table_id, part), text_column(position)) for part, positions in shown.items() for position in positions if position not in passed.get(part, ())), *keyed_again,
                          *((trail_table(table_id, GROUPED), name) for name in sorted(grouped)),
                          *((trail_table(table_id, RATES), name) for position in converted for name in (rate_column(position), rate_day_column(position)))]
         views = [_holding(view, shown_columns, [f"{store}__{number_column(position)}" for position in converted])

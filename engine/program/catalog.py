@@ -1614,6 +1614,32 @@ class Catalog:
         parent = self.parent(table_id, position)
         return parent is not None and parent[0] == part and bool(self.hops(table_id, position)) and self.owner(table_id, position)[0] == part
 
+    def passes_on(self, table_id: str, position: int, part: str) -> tuple[tuple[str, int], ...] | None:
+        """The chain of keys by which the key at ``position`` reaches request table ``part`` through further keys no column
+        of this table stands for: the sales' Product is a key into the stock's Product, and that very column a key into
+        the prices'. The sales hold the prices' columns (``hops``) and no copy of the stock's Product (connected.connect),
+        it being the sales' own cell again; so no column of theirs is a key into the prices (``parent``), and the combined
+        sheet showed the prices without their Product (2026-12-29). On the prices' side it stands by the sales' key
+        (store.py key_column). None for any other column, one that is itself a key into ``part`` among them."""
+        own = (*self.hops(table_id, position), self.owner(table_id, position))
+        chain, seen = own, {table_id}
+        while chain[-1] in self.parents:
+            into, key, _lines = self.parents[chain[-1]]
+            if into == part:
+                return chain if len(chain) > len(own) else None
+            if into in seen:     # keys that run in a ring
+                return None
+            seen.add(into)
+            chain = (*chain, (into, key))
+        return None
+
+    def lines_through(self, chain: tuple[tuple[str, int], ...]) -> tuple:
+        """Each line's line of the table a chain of keys ends at, or None."""
+        lines = self.parents[chain[0]][2]
+        for hop in chain[1:]:
+            lines = tuple(None if line is None else self.parents[hop][2][line] for line in lines)
+        return lines
+
     @cached_property
     def names(self) -> dict[tuple[str, int], int]:
         """{(table id, the position of a column that holds a table's key) -> the position of the same table's column that

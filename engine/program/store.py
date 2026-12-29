@@ -79,7 +79,8 @@ def position_of(column: str) -> int | None:
 
 def key_column(position: int) -> str:
     """On the side of a table (trail_table), the key of the line that a column of the table's own reaches in the same
-    table (Catalog.keys_again): the number of the one a rep reports to, beside the rep's own "reports to"."""
+    table (Catalog.keys_again): the number of the one a rep reports to, beside the rep's own "reports to". And the key of
+    a table reached on through another's, for which no column stands (Catalog.passes_on)."""
     return f"c{position}_k"
 
 
@@ -586,7 +587,7 @@ class RequestTables:
         positions, so the trail shows the very values both programs read; and for the ``converted`` positions a table
         of each line's rate and the rate's day (Catalog.conversions), the rate as the decimal text the conversion
         multiplied by. A side of a key's table is a table of its own, its key column the other table's own key cell
-        of each line (Catalog.parents), so a combined sheet shows both tables' keys, and an own column of the other
+        of each line (Catalog.parents, Catalog.passes_on), so a combined sheet shows both tables' keys, and an own column of the other
         table that restates one of this table's its own cell of each line (Catalog.restates). A side holds every position a
         plan on this database asked of it (a decomposition's leaves each enter the table, and their fused plan reads
         them all)."""
@@ -606,10 +607,14 @@ class RequestTables:
             # an own column of the other table that restates one of this table's (Catalog.restates): its cells, on
             # that table's side only
             restated = [position for position in positions if position not in keys and self.catalog.restates(table_id, position, part)]
-            layout = position_layout(table, [position for position in positions if position not in keys and position not in restated], self._measured.get(table_id, ()))
+            # the key of a table reached on through another's (Catalog.passes_on), by the key of this table's it is reached from
+            passed = {position: self.catalog.passes_on(table_id, position, part) for position in positions
+                      if part in self.catalog.by_id and position not in (*again, *keys, *restated) and self.catalog.owner(table_id, position)[0] != part}
+            own = [position for position in positions if position not in keys and position not in restated and position not in passed]
+            layout = position_layout(table, own, self._measured.get(table_id, ()))
             for held, column, kind in ((self._timed, hour_column, INTEGER), (self._moments, moment_column, DATE), (self._spaced, spaced_column, TEXT)):     # the hours, the moments and the words a query read of them
-                layout += [(column(position), kind) for position in positions if position not in keys and position not in restated and position in held.get(table_id, ())]
-            layout += [(group_column(position, grain), TEXT) for position, grain in sorted(self._groups.get(table_id, ())) if position in positions and position not in keys and position not in restated]
+                layout += [(column(position), kind) for position in own if position in held.get(table_id, ())]
+            layout += [(group_column(position, grain), TEXT) for position, grain in sorted(self._groups.get(table_id, ())) if position in own]
             columns = ", ".join(f'"{column}"' for column, _kind in layout)
             if part not in self.catalog.by_id:
                 self.connection.execute(f'DROP VIEW IF EXISTS "{name}"')
@@ -622,7 +627,8 @@ class RequestTables:
                 key, at = self.catalog.restates(table_id, position, part)
                 other, _key, lines = self.catalog.parents[(table_id, key)]
                 written.append((self.catalog.table(other).written[at], lines))
-            layout += [(name, TEXT) for name in (*map(text_column, keys), *map(key_column, again), *map(text_column, restated))]
+            written += [(self.catalog.table(part).written[self.catalog.parents[chain[-1]][1]], self.catalog.lines_through(chain)) for chain in passed.values()]
+            layout += [(name, TEXT) for name in (*map(text_column, keys), *map(key_column, again), *map(text_column, restated), *map(key_column, passed))]
             definition = ", ".join(f'"{column}" {_STORAGE[kind]}' for column, kind in layout)
             self.connection.execute(f'DROP TABLE IF EXISTS "{name}"')
             self.connection.execute(f'CREATE TABLE "{name}" ("{LINE}" INTEGER PRIMARY KEY, {definition})')

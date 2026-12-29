@@ -7088,6 +7088,65 @@ def test_keys_that_run_in_a_ring_have_one_column_that_stands_for_them_all() -> N
     print("  PASS  keys that run in a ring have one column that stands for them all")
 
 
+def _uploads_of(*sheets):
+    return [{"name": name, "columns": list(header), "rows": [[str(cell) for cell in row] for row in rows]} for name, header, rows in sheets]
+
+
+def _asked_of_two_tabs(questions, reads, more, sheets, keys, silent=""):
+    """(the responses of the served entry to ``questions`` over ``sheets`` linked by ``keys``, the questions asked, {name:
+    words}); ``silent``: the calls of questions named so go unanswered (tests/test_answer.py)."""
+    from engine.deterministic.context import analysis_execution_context
+    from engine.provenance import ProvenanceContext
+    from tests.test_answer import _Silent, _counting_rule
+    from tests.test_sql_ast import _hermetic_planner
+
+    uploads = _uploads_of(*sheets)
+    links = RequestLinks({upload["name"]: tuple(upload["columns"]) for upload in uploads}, (), (), tuple(keys), ())
+    _use_fake_reader()
+    rule = _counting_rule(reads, more)
+    transport = _Silent(rule, silent) if silent else FakeTransport(rule)
+    with scratch_database() as database, analysis_execution_context({"slug": "answer", "revision": 1}, "c_" + "0" * 32, execution_mode="verify"):
+        database.link_with(lambda _tables: links)
+        planner = _hermetic_planner()
+        served = [_with_transport(transport, lambda: planner.serve([dict(upload) for upload in uploads], question)) for question in questions]     # noqa: B023
+    asked = [(name, one["instructions"]) for body in transport.bodies for name, one in body["questions"].items()]
+    return [ProvenanceContext(uploads, uploaded_count=len(uploads)).decorate_response(response) for response in served], asked
+
+
+def test_the_key_of_a_tab_two_keys_away_over_one_column_stands_on_the_combined_sheet() -> None:
+    """A line of what was spent names a category, the stock lists the categories, and that very column of the stock is a key
+    into the prices': the spent lines reach the prices through a key they hold no copy of, it being their own cell again
+    (Catalog.passes_on). The combined sheet shows each tab with its key, the prices' told as reached by the stock's and
+    before the prices' other columns; it showed the prices without one ("What is the stock we hold worth?" over tabs that
+    list the same things, 2026-12-29). A fourth tab on the same column stands after the third, reached by the third's
+    key. Contrast: a tab one key away, or reached by the sheet's own key beside another, shows its key as before.
+    Negative: a category the prices do not hold (Misc) has no key there."""
+    from tests.test_datasets import sheet_contract
+    spent = ("Spent", ["Day", "Category", "Units"], [["2026-01-05", "Travel", 3], ["2026-01-06", "Food", 1], ["2026-02-07", "Travel", 6], ["2026-02-09", "Misc", 2]])
+    stock = ("Stock", ["Category", "On hand"], [["Food", 40], ["Travel", 130], ["Print", 8], ["Misc", 5]])
+    prices = ("Prices", ["Category", "Price"], [["Travel", 5], ["Print", 20], ["Food", 12]])
+    rates = ("Rates", ["Category", "Rate"], [["Print", 3], ["Travel", 7], ["Food", 9]])
+    sheets = (spent, stock, prices, rates)
+    into = lambda one, two: KeyLink(one[0], "Category", one[1].index("Category"), two[0], "Category", two[1].index("Category"))     # noqa: E731
+    own, last = [["Spent", "Day", None], ["Spent", "Category", None]], [["Spent", "Units", None]]
+    of_stock = [["Stock", "Category", ["Spent", "Category"]], ["Stock", "On hand", None]]
+    of_prices = [["Prices", "Category", ["Stock", "Category"]], ["Prices", "Price", None]]
+    of_rates = [["Rates", "Category", ["Prices", "Category"]], ["Rates", "Rate", None]]
+    for tabs, keys, measure, most, shown in (
+            (3, (into(spent, stock), into(stock, prices)), "Category → Category → Price", 12, of_stock + of_prices),
+            (4, (into(spent, stock), into(stock, prices), into(prices, rates)), "Category → Category → Category → Rate", 9, of_stock + of_prices + of_rates),
+            (2, (into(spent, stock),), "Category → On hand", 130, of_stock),
+            (3, (into(spent, stock), into(spent, prices)), "Category → Price", 12, [["Prices", "Category", ["Spent", "Category"]], ["Prices", "Price", None]])):
+        [response], _asked = _asked_of_two_tabs(["What is the highest figure?"], {"form": "agg", "aggregate": "max", "measure": measure}, {}, sheets=sheets[:tabs], keys=keys)
+        assert response["error"] is None and response["result"]["rows"] == [[most]], (measure, response["error"], response["result"], response["read_as"])
+        combined = next(view for view in response["views"] if view["op"] == "join")
+        assert [[badge["table"], badge["column"], badge.get("reached_by")] for badge in combined["column_provenance"]] == own + shown + last, (measure, combined["column_provenance"])
+        assert sheet_contract(response, _uploads_of(*sheets[:tabs])) == [], sheet_contract(response, _uploads_of(*sheets[:tabs]))
+        if measure == "Category → Category → Price":
+            keyed = [badge["table"] for badge in combined["column_provenance"]].index("Prices")
+            assert [row[keyed] for row in combined["rows"]] == ["Travel", "Food", "Travel", None], combined["rows"]
+
+
 def test_what_a_sheets_notes_state_stays_with_the_connected_workbook() -> None:
     """A served question is read on the connected workbook: the statements of the titles and notes (Catalog.said) and the
     column of the lines' notes are its own as they are the plain one's, and the links' columns stand after them."""
@@ -7808,7 +7867,8 @@ TESTS = [
     test_a_text_in_a_sheets_label_is_written_as_the_sheet_writes_it,
     test_the_sheets_of_a_place_several_share_show_all_who_stand_there,
     test_a_limit_over_several_columns_and_several_periods_are_told_on_their_sheet,
-    test_a_table_is_not_counted_by_the_name_each_of_its_own_lines_has, test_keys_that_run_in_a_ring_have_one_column_that_stands_for_them_all, test_a_thing_given_by_its_key_is_given_with_the_name_another_tab_holds_for_it, test_a_key_into_its_own_tab_and_one_a_key_reaches_say_their_names, test_what_a_sheets_notes_state_stays_with_the_connected_workbook, test_a_trail_writes_a_time_and_a_day_without_a_year_as_the_sheet_does,
+    test_a_table_is_not_counted_by_the_name_each_of_its_own_lines_has, test_keys_that_run_in_a_ring_have_one_column_that_stands_for_them_all,
+         test_the_key_of_a_tab_two_keys_away_over_one_column_stands_on_the_combined_sheet, test_a_thing_given_by_its_key_is_given_with_the_name_another_tab_holds_for_it, test_a_key_into_its_own_tab_and_one_a_key_reaches_say_their_names, test_what_a_sheets_notes_state_stays_with_the_connected_workbook, test_a_trail_writes_a_time_and_a_day_without_a_year_as_the_sheet_does,
     test_the_sheets_are_told_as_the_engine_reads_them,
     test_an_answer_calls_each_sheet_by_the_name_on_its_tab,
     test_months_tabs_read_as_one_answer_with_the_names_on_the_tabs,

@@ -1010,7 +1010,7 @@ class StoreNames:
         for name, table_id, part, chains in sides:
             held = self.catalog.table(table_id)
             keys = {self._chain(table_id, key, part, True): key for key in range(len(held.table.columns))
-                    if (parent := self.catalog.parent(table_id, key)) is not None and parent[0] == part}
+                    if (parent := self.catalog.parent(table_id, key)) is not None and parent[0] == part or self.catalog.passes_on(table_id, key, part) is not None}
             for column, chain in chains.items():
                 passed = {self.catalog.parents[hop][0] for hop in chain[:-1] if hop in self.catalog.parents}
                 if ((table_id, part) in doubled or any((table_id, other) in doubled for other in passed)) and chain in keys:
@@ -1027,6 +1027,11 @@ class StoreNames:
 
         side = trail_of(table)
         parent = self.catalog.parent(held.id, position)
+        if side is not None and key and (chain := self.catalog.passes_on(held.id, position, side[1])) is not None:     # the key of the table before it, as that table's side heads it
+            owner = chain[-1][0]
+            beside = self.catalog.passes_on(held.id, position, owner) is not None or self.catalog.keys_again(held.id, position, owner)
+            words, (tab, name) = self._through.get((trail_table(held.id, owner), position, beside)), self._named(held, position, owner, None, True)
+            return [tab, f"{name} ({words})" if words else name]
         if side is None or side[1] not in self.catalog.by_id or parent is None or parent[0] != side[1] or self.catalog.keys_again(held.id, position, side[1]) and not key:
             return None
         owner_id, at = self.catalog.owner(held.id, position)
@@ -1042,6 +1047,8 @@ class StoreNames:
         its hops (Catalog.hops), one of its own that keys it again among them, but for the ``key`` it is there
         (store.py key_column)."""
         parent = self.catalog.parent(table_id, position)
+        if key and (chain := self.catalog.passes_on(table_id, position, part)) is not None:
+            return chain
         if parent is None or parent[0] != part or not key and self.catalog.keys_again(table_id, position, part):
             restated = self.catalog.restates(table_id, position, part)
             if restated is None:
@@ -1125,6 +1132,9 @@ class StoreNames:
         if parent is not None and parent[0] == side and (key or not self.catalog.keys_again(held.id, position, side)):
             other = self.catalog.table(parent[0])
             return other.sheet_name, other.column_name(parent[1])
+        if key and side is not None and (chain := self.catalog.passes_on(held.id, position, side)) is not None:
+            other = self.catalog.table(side)
+            return other.sheet_name, other.column_name(self.catalog.parents[chain[-1]][1])
         if held.table.columns[position].col == -1:
             owner_id, owner = self.catalog.owner(held.id, position)
             owner_table = self.catalog.table(owner_id)
@@ -1230,6 +1240,11 @@ class StoreNames:
                     "operation": "line" if column in self._LINE else "cells"}
         from engine.sheet.names import TAB_NAME
 
+        if column == key_column(position) and self._side(table) is not None and self.catalog.passes_on(held.id, position, self._side(table)) is not None:
+            # the key of a table reached on through another's: that table's own cell, whatever this table's key is
+            (tab, name), through = self._named(held, position, self._side(table), None, True), self._through.get((table, position, True))
+            return {"kind": "input", "source": "upload", "table": tab, "column": f"{name} ({through})" if through else name, **({"through": through} if through else {}),
+                    "reached_by": self._reaching(table, held, position, True)}
         if held.merges_tabs and held.table.columns[position].role == TAB_NAME:     # the tab each line came from: no column of any of them
             return {"kind": "derived", "source": "Prereasoner", "column": held.column_name(position), "operation": "tab", "inputs": list(held.sheets)}
         if position in held.stepped:     # a change: computed from two cells of the upload, and no cell of it
@@ -1517,6 +1532,10 @@ class StoreNames:
                 order[column] = (tables.index(held.id), key, 1, len(held.table.columns) + at, 0, 0)
                 continue
             side = self._side(table)
+            chain = self.catalog.passes_on(held.id, position, side) if key and side is not None else None
+            if chain is not None:     # the key of a table reached on through another's, before that table's columns
+                order[column] = (tables.index(held.id), chain[0][1], 1, len(chain) * len(held.table.columns) + position, -1, 0)
+                continue
             parent = self.catalog.parent(held.id, position) if side is not None and (held.id, position) not in self.catalog.parents else None
             # a key a column a key holds is into (the tiers' Tier, the customers' own on their side): on the tiers'
             # side, after the customers' columns, as each of the tiers' columns
@@ -1554,9 +1573,11 @@ class StoreNames:
         return (len(held.table.columns) + position, 0, 0, 0, 0)
 
     def _chain_key(self, held, chain: tuple, default: int) -> int:
-        """The position of ``held``'s key whose chain of keys (its hops and itself) is ``chain``, else ``default``."""
+        """The position of ``held``'s key whose chain of keys (its hops and itself, and those it passes on through:
+        Catalog.passes_on) is ``chain``, else ``default``."""
+        into = self.catalog.parents[chain[-1]][0] if chain[-1] in self.catalog.parents else None
         for key in range(len(held.table.columns)):
-            if self.catalog.parent(held.id, key) is not None and (*self.catalog.hops(held.id, key), self.catalog.owner(held.id, key)) == chain:
+            if self.catalog.owner(held.id, key) in self.catalog.parents and (*self.catalog.hops(held.id, key), self.catalog.owner(held.id, key)) == chain or into is not None and self.catalog.passes_on(held.id, key, into) == chain:
                 return key
         return default
 

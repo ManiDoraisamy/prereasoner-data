@@ -272,8 +272,12 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   column the other table's side holds already (its key, or a column its key reaches) is restated by none of that
   table's columns: customers' Level equal to the Tier their key reaches took Tier's place there and "where Tier =
   Gold" served no answer, and reps' Grade or Client restating the customers' Tier or key took them off the customers'
-  side (the Accuracy review of 40f606bb, finding 1). Such a twin is on no sheet yet (U1b).
+  side (the Accuracy review of 40f606bb, finding 1). Such a twin is on no sheet yet (U1b). A table reached on through
+  another's key, where that key is the very column the other is reached by (the sales' Product, the stock's, the
+  prices'), shows its key too, told as reached by the other's: no column of the sheet's own table stands for it, and the
+  prices stood there without their Product (2026-12-29).
   `tests/test_connected.py` `test_an_amount_a_key_reaches_is_converted_on_the_sheets_and_its_table_shown_whole`,
+  `test_the_key_of_a_tab_two_keys_away_over_one_column_stands_on_the_combined_sheet`,
   `test_a_keyed_tables_own_column_that_restates_a_converted_amount_leaves_the_amounts_product_on_the_sheet`,
   `test_a_column_a_keyed_table_holds_twice_or_another_keyed_table_restates_stands_only_on_its_own_tables_side`,
   `sheet_contract`'s upload-columns and owed-sheet rules.
