@@ -1910,6 +1910,17 @@ def test_the_gpu_lock_is_the_cpu_lock_with_torch_s_cuda_build():
     assert "min_instance_count = min(var.min_instances, local.engine_max_instances)" in main
 
 
+def test_the_chat_keeps_one_warm_instance_where_the_engine_keeps_any():
+    """The chat service scaled to zero, so the first question after a quiet spell waited about 30 s for its starts
+    (2026-12-29). It keeps one warm instance where the engine keeps any, and none in the Community install, whose
+    min_instances is 0. The minimum is the service's: a revision's own stays with every tagged revision and is 0."""
+    chat = _text("infra/orchestrator.tf").split('resource "google_cloud_run_v2_service" "chat"', 1)[1]
+    service, template = chat.split("\n  template {", 1)
+    assert "min_instance_count = var.min_instances > 0 ? 1 : 0" in service, "the chat service keeps no warm instance"
+    assert re.search(r"scaling \{\s*min_instance_count = 0\s", template), "a chat revision keeps a warm instance of its own"
+    assert '"-var=min_instances=0"' in _text("deploy/gcp/deploy.sh")
+
+
 def test_the_gpu_image_carries_the_c_compiler_triton_builds_with():
     """Triton, which torch's CUDA build brings, compiles a helper for its CUDA driver with a C compiler the first time
     a kernel runs, and torch sends the schema encoder's rotary-position product to a Triton kernel on CUDA: on a private
@@ -2078,6 +2089,7 @@ TESTS = [
     test_world_regression_reports_empty_result_instead_of_raising,
     test_release_installs_only_hash_locked_dependencies,
     test_the_gpu_lock_is_the_cpu_lock_with_torch_s_cuda_build,
+    test_the_chat_keeps_one_warm_instance_where_the_engine_keeps_any,
     test_the_gpu_image_carries_the_c_compiler_triton_builds_with,
     test_a_gpu_deployment_without_a_gpu_refuses_to_serve,
     test_world_evaluation_records_release_provenance,

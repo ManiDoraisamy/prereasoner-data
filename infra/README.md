@@ -262,11 +262,9 @@ Community deployment explicitly enables the reviewed `iana_country` dataset.
 > Schedule it away from the 16:30 UTC trigger, and re-check the job afterwards — a failed create
 > leaves the deployment with no rates refresh at all.
 >
-> Known benign diff: after any `gcloud run services update-traffic` (tags, pins), the Cloud Run
-> API re-materializes an all-zero service-level `scaling {}` block and every plan shows
-> `- scaling { manual_instance_count = 0 -> null ... }` for the chat service (the engine's
-> service-level block is managed: it holds the warm instances). Applying it is a
-> no-op that creates no revision; the block returns on the next gcloud service mutation.
+> Both services' service-level `scaling {}` blocks are managed: they hold the warm instances. After any
+> `gcloud run services update-traffic` (tags, pins) the Cloud Run API writes the block back on a service; applying a
+> plan that shows only it creates no revision.
 >
 > Releases deploy revisions with gcloud: the hosted deployment releases an image with
 > `gcloud run deploy --no-traffic --tag <tag>`, checks the tagged URL, moves traffic with
@@ -279,9 +277,9 @@ Community deployment explicitly enables the reviewed `iana_country` dataset.
 > Each service runs exactly one deployed revision. `infra/shift_traffic.sh` is the only way traffic
 > moves, for a release and for a rollback: it routes 100% to the named revision and removes every tag
 > on an older revision in the same command, then fails if any other revision is still routed or an
-> older one tagged. A newer tagged revision is a release candidate at its gate and keeps its tag. Never move traffic with a bare `update-traffic`. The engine's two warm instances are a
-> service-level minimum (`gcloud run services update --min`), divided among the revisions taking
-> traffic; every revision's own minimum is 0. Never deploy with `--min-instances`: a revision-level
+> older one tagged. A newer tagged revision is a release candidate at its gate and keeps its tag. Never move traffic with a bare `update-traffic`. The engine's two warm instances and
+> the chat's one are a service-level minimum (`gcloud run services update --min`), divided among the revisions
+> taking traffic; every revision's own minimum is 0. Never deploy with `--min-instances`: a revision-level
 > minimum stays with a tagged revision whether or not it takes traffic, two 8 vCPU / 16 GiB engines
 > with CPU always allocated. Until 2026-12-02 the minimum was per revision. Fifteen release tags left in place from 2026-11-21 to 2026-11-27 kept up
 > to 26 idle engine instances running (about 2,000 instance-hours) and filled the database's 50
@@ -393,6 +391,7 @@ Notes:
 | Cloud SQL | `db-g1-small` (Enterprise, shared core), regional HA, 20 GB SSD | Dominant fixed cost; regional HA is roughly twice the equivalent zonal instance. Verify current pricing before apply |
 | Cloud SQL (Community install) | `db-custom-2-7680` (Enterprise, 2 vCPU / 7.5 GB), zonal | Pinned by `deploy/gcp/deploy.sh`, not by the default above. Bought for the seed restore: the HNSW rebuild over ~957 MB of vectors takes 31 min on a shared core and 3.5 min with a 2 GB in-memory build |
 | Cloud Run | 16 Gi / 8 vCPU (second generation), up to 4 instances; min 0 in Community (scale to zero) | Usage based; verify the current regional price before apply |
+| Cloud Run (chat) | 1 Gi / 1 vCPU, up to 3 instances; one kept warm where the engine keeps any, none in Community | About $53 for the warm one, CPU always allocated |
 | Artifact Registry | ~3–4 GB image | ~$0.40 |
 | Secret Manager | 1 secret, few accesses | < $0.10 |
 | Cloud Build | E2_HIGHCPU_8, ~20 min/build | ~$0.30 per build |

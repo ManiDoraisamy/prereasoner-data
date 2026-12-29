@@ -5,6 +5,20 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The chat service keeps one warm instance (2026-12-29)
+
+The chat service scaled to zero, so the first question after a quiet spell waited about 30 s for two instance starts of
+16 to 18 s; the questions after it took 2.4 to 8.6 s (measured in the installed Sheets add-on, 2026-12-28 23:14 to
+2026-12-29 00:10 UTC). The owner was told of the wait and that a warm instance costs money every hour; his next order was
+to "deploy everything into production and make it launch ready", and the launch's review session took this one under it.
+
+**Decision.** `infra/orchestrator.tf` gives the chat service one warm instance wherever the engine keeps any
+(`min_instances` above 0). It is a service-level minimum, as the engine's is: a tagged revision at 0% keeps none, and
+a release still leaves one revision. It is 1 vCPU and 1 GiB with CPU always allocated, about $53 a month at list
+prices. The Community install sets `min_instances=0` and keeps none of either.
+
+**Undo.** `gcloud run services update prereasoner-chat --min=0`, and this block of `infra/orchestrator.tf` with it.
+
 ## What currency an amount is in is read from the sheet, once a question wants one (2026-12-28)
 
 "What is the average salary in euros?" of a sheet with a Salary column was asked back: "Your data doesn't say which
