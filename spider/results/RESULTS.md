@@ -65,7 +65,9 @@ marks, as before.
 **Not measured: what is served after the retry.** A retry's answer is recorded by the body it is sent. Of the 45
 development answers retried at once on this engine, 2 have a recorded answer (a right first answer that the retry
 called unanswerable, a wrong one that it put right). The rest cost retry calls, which were not made. On the public
-tests of 2026-12-21 a retry at once lost 6 of 18 right first answers and put right 60 of 102 wrong ones.
+tests of 2026-12-21 a retry at once lost 6 of 18 right first answers and put right 60 of 102 wrong ones. The served
+records kept of three development sets (`regress/sets/dev_decisions/served`: 596 questions, the engine of 2026-11-28)
+hold 45 answers retried at once: 4 of 11 right first answers came back wrong and 26 of 34 wrong ones were put right.
 
 **Not measured: what the holding call is worth.** Every question of these sets has its answer in its sheet, so here
 the call can only be wrong when it speaks. No set holds questions a sheet does not answer.
