@@ -127,6 +127,7 @@ onward run last, after the orchestrator suites, unless `RUN_ENGINE_TESTS=0`:
 | `tests.test_program` | The Decisions path's program language: each fixed semantic, the decoder's k-best, the verifier's evidence; no model, network or Postgres |
 | `tests.test_answer` | The Decisions path end to end (`engine/program/answer.py`, `closed.py`, `stock.py`, `dates.py`) with a fake Decisions transport and a fake backbone |
 | `tests.test_connected` | The connected catalog (`engine/program/connected.py`) and the request's links that feed it, on a scratch request database; the retry reads what the links reach |
+| `tests.test_random_readings` | No question ends in an engine error, whatever its closed questions are answered: a made-up reader that answers at random over invented workbooks (tabs linked in chains and rings, sheets that can be laid out another way, lists in cells, several currencies). `--draws N` for the hunt before a keep gate |
 | `tests.test_sql_ast` | Typed planning, ranking, recursion, constraints, extrema, evaluation contract; the one selection's plumbing, an answer's mark (four levels) and the retry of an answer very likely wrong (`engine/retry.py`) |
 | `tests.test_llm` | The one Gemini client (`engine/llm.py`): the configuration gate (there is no switch), the Decisions call's one sorted body and per-question probabilities, the retry query's one body (`write_query`), deterministic JSON requests against the real SDK types, failures only as `LLMUnavailable`, one client per process, and the chat facade's thought-signature replay and forced/disabled tool calls; no network |
 | `tests.test_calculations` | Typed arithmetic, operand eligibility, complete joins, all-branch proof, abstention, and clarify transport |
@@ -432,6 +433,17 @@ python -m regress.run_dev_decisions --sets freshmark --tag mark_sample
 The run prints counts alone (right, each mark's answers and how many of them are right) and no line for a question.
 Its questions and the run's records are read by programs only, never opened. A build whose Decisions bodies are not
 the recorded ones answers it with `--record`; `--keep`, `--ids`, `--stages` and `--served` are refused.
+
+Before a keep gate is started, run on the very commit it will read:
+
+1. every hermetic suite (`python -m tests.run_all`);
+2. the practice sets and the find sets, without an error row;
+3. the hunt: `python -m tests.test_random_readings --draws 12`, without an engine error. It needs no key, and measures no
+   accuracy.
+
+A gate is judged only where the engine answered every question, and no question of its sets is looked at. A crash it meets
+costs the whole reading, and mending it makes another engine, which has to be read again: this happened to two builds of
+2026-12-29, for one crash each that no suite had shown.
 
 `--stages` (with `--taught RUN`, the taught readings that class an unbuilt question) takes each question at the first
 stage that loses it, its first answer and the answer it holds by default (`regress/run_dev_decisions.py` `STAGES`:
