@@ -348,8 +348,8 @@ def test_a_column_only_another_tab_has_is_asked_of_that_tab() -> None:
     """The kept measurement of regress/tab_cases.py's questions (regress/run_dev_decisions.py --sets tabs) answers every
     question that writes another tab's column or value from that tab, and every one several tabs could answer alike from
     the open tab: an answer's read-as line names the tab it was read from. Before 2026-12-25, 9 of these 75 were
-    answered from the open tab's column of like meaning. All are right but for one at most, which is read from its own
-    tab: since 2026-12-28 the average minutes per doctor are the average of the doctors' totals (RESULTS.md)."""
+    answered from the open tab's column of like meaning. All are right: the average minutes per doctor, for a day the
+    average of the doctors' totals (2026-12-28), are each doctor's own again (RESULTS.md)."""
     from regress.run_dev_decisions import pick_right, reference
     from regress.tab_cases import cases
 
@@ -360,7 +360,7 @@ def test_a_column_only_another_tab_has_is_asked_of_that_tab() -> None:
     elsewhere = [(case.view, case.question, row["read_as"]) for case, row in told if (f'"{case.view}"' in row["read_as"]) != (case.family == "alike")]
     assert not elsewhere, elsewhere
     wrong = {(case.view, case.question) for case, row in told if not pick_right(row)}
-    assert wrong <= {("Surgeries", "average minutes per doctor")}, wrong
+    assert not wrong, wrong
 
 
 def test_a_question_that_says_its_day_is_answered_from_the_dates_it_counts_from_it() -> None:
