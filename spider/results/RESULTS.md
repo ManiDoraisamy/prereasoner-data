@@ -9,6 +9,45 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The live engine (v0.4.1) on the public tests, counted from the launch run's paid answers: as served 1,204 -> 1,215 of 1,439, HiTab 410 -> 421; Neon 1,189, Opus 1,210; one DataBench question still ends in an error (2026-12-29)
+
+The engine live since 2026-12-29 07:44 UTC (engine code d081964f, engine hash 53907e5c, `prereasoner-api-00655-pol`; on main as
+7fe0179f). Not a second paid run: the engine was run again on every question from the calls the launch run paid for
+(80651d97), with no API key in its environment, and an answer it marks for a retry takes that question's kept retry
+answer. The retry's request is the same for both engines; a live retry can answer differently from one time to the next.
+$0.00 spent. Every column on the same questions under the same graders:
+
+| Set | Questions | Engine alone | Very likely wrong retried (production) | Likely wrong retried too | Gemini 4 Neon | Claude Opus 5.5 |
+|---|---:|---:|---:|---:|---:|---:|
+| DataBench test, files within the upload limit | 450 | 387 (86.0%) | 397 (88.2%) | 404 (89.8%) | 400 (88.9%) | 406 (90.2%) |
+| WikiTableQuestions test sample, **its first 489 of 1,000** | 489 | 390 (79.8%) | 397 (81.2%) | 407 (83.2%) | 414 (84.7%) | 414 (84.7%) |
+| HiTab test sample | 500 | 426 (85.2%) | 421 (84.2%) | 396 (79.2%) | 375 (75.0%) | 390 (78.0%) |
+| **The three** | **1,439** | **1,203 (83.6%)** | **1,215 (84.4%)** | **1,207 (83.9%)** | **1,189 (82.6%)** | **1,210 (84.1%)** |
+| Fresh dev round three, judge half (totals only) | 296 | 262 (88.5%) | 266 (89.9%) | 264 (89.2%) | not read | not read |
+
+What the retry did to the answers production sends to it, launch engine -> this one:
+
+| Set | Retried at once | Right at first among them | Wrong made right | Right made wrong | Right as served |
+|---|---|---|---|---|---|
+| DataBench test | 40 -> 37 | 12 -> 10 | 16 -> 16 | 7 -> 6 | 395 -> 397 |
+| WikiTableQuestions, first 489 | 25 -> 16 | 8 -> 2 | 11 -> 8 | 2 -> 1 | 399 -> 397 |
+| HiTab test | 32 -> 9 | 21 -> 6 | 0 -> 0 | 16 -> 5 | 410 -> 421 |
+| **The three** | **97 -> 62** | **41 -> 18** | **27 -> 24** | **25 -> 12** | **1,204 -> 1,215** |
+
+- **WikiTableQuestions loses two as served**: three wrong answers the retry had put right are now warned of, with the Retry on a
+  click, against one right answer no longer lost.
+- **HiTab as served (421) is still under its first answers (426)**: five right answers are lost to the retry and none is won.
+- **First answers**: one moved. `db/070_OpenFoodFacts/10`, an error on the launch engine (257 options), is answered and right,
+  marked likely wrong; it has no kept retry, so the "likely wrong retried too" column counts its first answer.
+- **`db/070_OpenFoodFacts/13` still ends in an error** ("date not yet supported on Timestamps which are outside the range of
+  Python's standard library") and counts as wrong.
+- **WikiTableQuestions is its first 489 questions** in the sample's order, where the launch run's spend cap stopped it: not the
+  test's score. DataBench leaves out the 72 questions on two files past the upload limit.
+- Neon and Opus are the launch entry's columns. The judge half is `regress/sets/frozen_reads/2026-12-29-m41-candj.json`.
+
+Records: `regress/sets/public/records/fix-d081964f/` (`engine`, the replay; `prereasoner`, the same rows with the kept retry
+answers), clean tree. Counted by `python -m regress.run_public --summary fix-d081964f`.
+
 ## A right answer is no longer replaced by its own retry, and no question ends in an error over what its sheet holds: `d081964f` (2026-12-29)
 
 Two changes on the engine as launched on 2026-12-29 (a268e99a, engine e2b87384); `DECISIONS.md` holds both, "What is read beside
