@@ -5,6 +5,42 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A line that names a thing several tabs list is joined to one of the lists (2026-12-29)
+
+"What did we take in sales altogether?" over a workbook of products, their prices, what is in stock and the sales was answered 37, the units, for
+1,396.50. Each of the first three tabs lists the products once and every sale names one, yet no tab was tied to another. Where the bundle holds no key
+head the Decisions API decides each key, and for the sales' product it gave 0.50 to the products' tab, 0.25 to the prices', 0.23 to the stock's and 0.01 to
+none: all but sure that it is a key, and each of the three under the floor of 0.65. A saved reference that lists what a tab of the request lists
+already does the same: beside one of the payment instruments, each with an estimated amount, "total commission amount for card payments" was 0.5655, 2.9%
+of the reference's amount for cards and of no payment, for 9.28, likely correct.
+
+**Decision.** The floor is held against the likeliest parent together with the candidates that list the same things, and the child is keyed to the
+likeliest (`engine/relations.py` `_chosen_parent`). Two columns list the same things where the API reads one as a key into the other: that column against
+none alone, its other candidates left aside, reaches the floor of 0.65, asked of either, and holds 0.1 of the answer itself (`SAME_FLOOR`), so that a few
+hundredths beside a none less likely still tie nothing. A child the API was sure of is keyed as it was, so keys are only added. The numbers of two tables
+that both count from 1 name nothing of each other: a child split between them stays without a key.
+
+**Measured.** 23 questions on three invented workbooks (goods, staff, vans), written before the change: 17 right -> 23, as served. Of the 209 practice
+workbooks 96 hold several tables, and in 11 of these such a column was left without a key. Ten invented workbooks, each in three orders of its tabs, that
+must be tied (the same products on three tabs, months on three tabs, a product twice in one list, a list that holds some of the products) or must not
+(customers and suppliers coded alike, two tables numbered alike, a quantity or a rating among ids): keys missing 11 -> 1, wrong ones 1 -> 1, a list of
+shelves keyed to one of bins that the API held at 0.70 by itself, before and after. Over 392 kept workbooks the least share that tied two lists was 0.35.
+
+**Not covered.** A column holds one key, so a list is reached through the one it is keyed to: from the sales the columns of the products and of the
+prices, not those of the stock. Of eight more questions that set two such lists against each other six are right.
+
+**Rejected.** A lower floor: a number split between two tables' ids at 0.50 and 0.45 names neither's rows for sure.
+
+## What a retry does to the answer it was asked for is one rule (2026-12-29)
+
+What a written query's outcome does to the first answer was decided in several places: the served entry kept the first answer where the query found no
+value, while the replay of the development sets and the public runs graded that same outcome as a wrong answer that had taken its place. On HiTab's
+test sample two right first answers behind a clicked Retry were counted as lost by it (396, is 398 of 500).
+
+**Decision.** `engine/retry.py` holds the outcome (`Retried.becomes`): rows that say something stand in for the first answer (`STANDS_IN`), the word that
+the sheet cannot answer withdraws it (`WITHDRAWS`), and everything else, an empty result among it, leaves it as it was (`LEAVES`). The served entry
+and every runner that counts an answer as served ask it. What a person is served is not changed by this.
+
 ## How sure the engine is that a currency is wanted weighs in the choice (2026-12-29)
 
 "Total amount of GBP orders in Europe" is 810: five orders are in pounds. On the live site, asked in an account whose two saved references
@@ -4379,7 +4415,8 @@ tables as for the knowledgebase (the knowledgebase half: the entry below).
   the parent's table names it ahead of every other table, and how many other parents hold its values. A child takes its
   most probable parent at 0.95 or more. For a child left without one, its candidates at 0.05 or more whose parent holds
   90% of its values are one closed Decisions question (and none), a call per child table whose state is that table and
-  its candidates' tables (8 rows each), its answer kept in the process by its body, taken at 0.65.
+  its candidates' tables (8 rows each), its answer kept in the process by its body, taken at 0.65 (by its likeliest
+  candidate together with those that list the same things since 2026-12-29).
 - **Mapped keys.** A key fewer than 90% of whose values equal the parent's as the join compares them is `mapped`: the
   equi-joins (planning's `relate`, compose's flattened view, saved references) do not take it; the request's links do,
   through its mapping (`key_mapping`: each child cell's parent cell, equal, else by format, else by meaning), held in

@@ -250,6 +250,7 @@ _DIGIT = re.compile(r"\d")
 ASK_FLOOR = 0.05          # a child with no key at the threshold: its candidates this probable the Decisions API is asked about
 VALUE_FLOOR = 0.9         # ... when the parent holds this share of the child's values, by format or meaning
 DECIDE_FLOOR = 0.65       # the probability the API's choice must reach (training/keys/measure.py: 0.8 found fewer right keys and no fewer wrong)
+SAME_FLOOR = 0.1          # ... and the one two columns that list the same things must have as a key one into the other (_chosen_parent)
 ASK_BATCH = 30            # child columns one Decisions call asks about
 STATE_ROWS = 8            # rows of each table the call's state shows
 MEMO_DECISIONS = 4096     # Decisions answers about keys the process keeps, by body
@@ -867,8 +868,8 @@ def decide_keys(tables, asks: dict) -> dict:
     each answer is kept in the process by its body and the transport that answered it, the transport itself (MEMO_DECISIONS:
     its id alone named another transport once the first was gone and the second took its address, and the second was
     given the first one's answers), the calls at once. {(child table, child column):
-    (parent table, parent column, probability)} for each child whose chosen parent reaches DECIDE_FLOOR. A call that
-    cannot be answered leaves its children out."""
+    (parent table, parent column, probability)} for each child whose chosen parent reaches DECIDE_FLOOR, alone or with
+    those that list the same things (``_chosen_parent``). A call that cannot be answered leaves its children out."""
     if not asks:
         return {}
     from concurrent.futures import ThreadPoolExecutor
@@ -927,20 +928,44 @@ def decide_keys(tables, asks: dict) -> dict:
         fields = _decided(state, questions)
         if fields is None:
             return {}
-        out = {}
-        for n, slot in enumerate(batch):
-            probabilities = fields[f"k{n}"]
-            option = max(sorted(probabilities), key=lambda name: probabilities[name])
-            if option != "none" and probabilities[option] >= DECIDE_FLOOR:
-                out[slot] = (*asks[slot][int(option[1:]) - 1], probabilities[option])
-        return out
+        return {slot: ({parent: fields[f"k{n}"].get(f"p{i + 1}", 0.0) for i, parent in enumerate(asks[slot])}, fields[f"k{n}"].get("none", 0.0))
+                for n, slot in enumerate(batch)}
 
     from engine import request_timing
-    found = {}
+    said = {}
     with request_timing.span("key_decisions"), ThreadPoolExecutor(max_workers=min(8, len(calls))) as pool:
         for part in pool.map(ask, calls):
-            found.update(part)
-    return found
+            said.update(part)
+    chosen = {slot: _chosen_parent(slot, said) for slot in sorted(said)}
+    return {slot: parent for slot, parent in chosen.items() if parent is not None}
+
+
+def _chosen_parent(slot, said: dict) -> tuple | None:
+    """(parent table, parent column, probability) of a child column, from what the Decisions API held of each child asked
+    about (``said``: {child: ({candidate parent: probability}, probability of none)}): its likeliest candidate, where that
+    and the candidates that list the same things reach DECIDE_FLOOR together; None where they do not. A workbook lists
+    its products on one tab, their prices on a second and what is in stock on a third, and each names the products a
+    line of the sales is of: the answer was 0.50, 0.25 and 0.23 with none at 0.01, no key was found between any two of
+    the four tabs, and "what did we take in sales altogether?" was the units added up (2026-12-29); and beside a saved
+    reference that lists the payment instruments again, the commission on card payments was worked out from the
+    reference's amount and from no payment. Two columns list the same things where the API reads one as a key into the
+    other: that column against none alone (its other candidates left aside) reaches the floor, asked of either, and holds
+    SAME_FLOOR of the answer itself, so that a share of a few hundredths beside a smaller none ties nothing (over 392
+    workbooks the least such share was 0.35; a workbook of eight tabs that all list the same things leaves each an eighth). Two
+    tables' ids that both count 1, 2, 3 name nothing of each other, and a child's answer split between them stays
+    undecided."""
+    held, _none = said[slot]
+
+    def same(one, other) -> bool:
+        for child, parent in ((one, other), (other, one)):
+            theirs, none = said.get(child, ({}, 0.0))
+            if theirs.get(parent, 0.0) >= max(SAME_FLOOR, DECIDE_FLOOR * (theirs.get(parent, 0.0) + none)):
+                return True
+        return False
+
+    best = max(sorted(held), key=lambda parent: held[parent])
+    whole = sum(p for parent, p in held.items() if parent == best or same(best, parent))
+    return (*best, whole) if whole >= DECIDE_FLOOR else None
 
 
 def _decided(state, questions) -> dict | None:

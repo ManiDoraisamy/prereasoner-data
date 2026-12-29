@@ -533,6 +533,65 @@ def test_the_key_question_shows_the_parent_rows_that_hold_the_childs_values():
         relations._DECIDED.clear()
 
 
+def test_a_thing_several_tabs_list_is_keyed_to_one_of_the_lists():
+    """A workbook's products, their prices and what is in stock, each product once on each tab, and sales that name them
+    (made up, 2026-12-29): the Decisions API split every child's answer between the lists of the products, no share reached
+    DECIDE_FLOOR, no tab was tied to another, and "what did we take in sales altogether?" was answered 37, the units, for
+    1,396.50. The shares here are the ones it gave. A child is keyed to its likeliest parent where that one and the
+    candidates that list the same things reach the floor together. Contrastive: a child whose parent reached it alone is
+    keyed as it was, beside a list that takes the rest. Negative: orders whose numbers stand among two tables' ids, which name
+    nothing of each other, stay undecided, also where the API holds one of the two a key into the other at a few hundredths and
+    none less likely still (SAME_FLOOR), and so does a child that most likely names none of them. The order the tabs stand in
+    changes no such answer."""
+    import re
+
+    from engine import llm
+    if relations.key_head() is not None:
+        raise Skipped("the key head decides these keys itself")
+
+    def keys(tables, answers):
+        """What discover_fks takes where the API answers each child table's one question by ``answers`` ({child: {parent: share}})"""
+        def decide(state, questions):
+            fields = {}
+            for name, question in questions.items():
+                said = answers[re.search(r'column "[^"]*" of table "([^"]*)"', question["instructions"]).group(1)]
+                share = {option: next((p for parent, p in said.items() if told.endswith(f'of table "{parent}"')), 0.0) for option, told in question["criteria"].items() if option != "none"}
+                fields[name] = {**share, "none": 1.0 - sum(share.values())}
+            return types.SimpleNamespace(fields=fields)
+        held, llm.decide = llm.decide, decide
+        relations._DECIDED.clear()
+        try:
+            return {(key["from_table"], key["from_col"], key["to_table"], key["to_col"]) for key in relations.discover_fks(tables)}
+        finally:
+            llm.decide = held
+            relations._DECIDED.clear()
+    names = ["Lantern", "Kettle", "Tent", "Ladle", "Rope"]
+    products = {"name": "Products", "columns": ["Product", "Category"], "rows": [[name, kind] for name, kind in zip(names, ("Camping", "Kitchen", "Camping", "Kitchen", "Climbing"))]}
+    prices = {"name": "Prices", "columns": ["Product", "Unit price"], "rows": [[name, price] for name, price in zip(names[::-1], (48.5, 6.25, 129.5, 34.5, 21.75))]}
+    stock = {"name": "Stock", "columns": ["Product", "On hand"], "rows": [[name, held] for name, held in zip(names[2:] + names[:2], (3.5, 75.5, 14.5, 40.5, 22.5))]}
+    sales = {"name": "Sales", "columns": ["Product", "Units"], "rows": [[name, units] for name, units in zip([*names, *names], (4.5, 1.5, 3.5, 6.5, 12.5, 2.5, 5.5, 7.5, 1.25, 9.5))]}
+    said = {"Sales": {"Products": 0.501, "Prices": 0.252, "Stock": 0.234}, "Stock": {"Products": 0.531, "Prices": 0.455},
+            "Prices": {"Products": 0.631, "Stock": 0.357}, "Products": {"Prices": 0.591, "Stock": 0.398}}
+    wanted = {("Sales", "Product", "Products", "Product"), ("Stock", "Product", "Products", "Product"), ("Prices", "Product", "Products", "Product"), ("Products", "Product", "Prices", "Product")}
+    assert keys([products, prices, stock, sales], said) == wanted, keys([products, prices, stock, sales], said)
+    alone = {**said, "Sales": {"Products": 0.7, "Prices": 0.2, "Stock": 0.09}}
+    assert keys([products, prices, stock, sales], alone) == wanted, "a parent the API was sure of is taken as it was"
+    customers = {"name": "customers", "columns": ["id", "name"], "rows": [[n, f"Person {n}"] for n in range(1, 6)]}
+    regions = {"name": "regions", "columns": ["id", "region"], "rows": [[n, f"Region {n}"] for n in range(1, 6)]}
+    orders = {"name": "orders", "columns": ["ref", "weight"], "rows": [[n, n + 0.5] for n in (1, 2, 3, 4, 5, 1, 2, 3)]}
+    ids = {"orders": {"customers": 0.5, "regions": 0.45}, "customers": {"regions": 0.04}, "regions": {"customers": 0.03}}
+    assert keys([orders, customers, regions], ids) == set(), "two tables numbered alike list no same things"
+    assert keys([orders, customers, regions], {**ids, "orders": {"customers": 0.9}}) == {("orders", "ref", "customers", "id")}
+    depots = {"name": "depots", "columns": ["id", "depot"], "rows": [[n, f"Depot {n}"] for n in range(1, 6)]}
+    unlikely = {**ids, "customers": {"regions": 0.06, "depots": 0.92}, "depots": {"customers": 0.02}}
+    for tabs in ([orders, customers, regions, depots], [depots, regions, customers, orders]):
+        assert keys(tabs, unlikely) == {("customers", "id", "depots", "id")}, "one in sixteen beside none at one in fifty says nothing of two lists"
+    for tabs in ([sales, stock, prices, products], [stock, sales, products, prices]):
+        tied = {(child, parent) for child, _of, parent, _into in keys(tabs, said)}
+        assert ("Sales", "Products") in tied and {frozenset(pair) for pair in tied} == {frozenset(pair) for pair in (("Sales", "Products"), ("Stock", "Products"), ("Prices", "Products"))}, tied
+    assert keys([products, prices, stock, sales], {**said, "Sales": {"Products": 0.3, "Prices": 0.2, "Stock": 0.1}}) == wanted - {("Sales", "Product", "Products", "Product")}
+
+
 def test_a_kept_key_answer_is_another_transports_never():
     """An answer about a key is kept by its body and the transport that answered it. It was kept by the transport's id: in
     the release image (build c7526be6, Python 3.11) a test's second transport took the address of its first, gone, and was
@@ -737,6 +796,7 @@ TESTS = [
     test_a_key_the_api_left_unanswered_is_asked_again_by_the_next_request,
     test_a_figure_two_tabs_repeat_is_no_key_between_them,
     test_the_key_question_shows_the_parent_rows_that_hold_the_childs_values,
+    test_a_thing_several_tabs_list_is_keyed_to_one_of_the_lists,
 ]
 
 
