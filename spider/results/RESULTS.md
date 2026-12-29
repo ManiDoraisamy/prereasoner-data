@@ -9,6 +9,164 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Questions that name a currency are answered, and an average told of groups is each group's own: none of 1,960 never-read first answers moved, right 1,609 -> 1,609, wrong with no warning 137 -> 137: kept, no accuracy gain claimed (2026-12-29)
+
+Three changes on the engine as released on 2026-12-28 (main's 6fd307a6, engine 1d0fd107):
+
+- **A question that names a currency.** "What is the average salary in euros?" was asked back; it is answered. The entry below
+  holds its questions and what each engine said.
+- **An average told of groups.** "Average minutes per doctor", of Ray's 20 and 15 and Sue's 35, was 35 for all, marked likely
+  correct; it is Ray 17.5 and Sue 35 (`DECISIONS.md`, "One figure for each group and one over the groups are two questions").
+- **The search for a ranking passes over the sets of conditions it refuses before it builds them.** No answer changes: of 1,910
+  development questions one holds other programs, in the last places of two of its lists. Ten slow development questions take
+  33.2 s of processor time where they took 84.7, thirty drawn at random 29.3 where they took 33.9 (one run each on the
+  development machine, in the build that carries this change with others).
+
+**The keep gate** (`python -m regress.run_public --gate c1228h f40 --judge c1228hj f40-judge`; record
+`regress/sets/gates/2026-12-29-f40.json`, reports `regress/sets/frozen_reads/2026-12-28-c1228hj.json` and
+`2026-12-29-f40-judge.json`, both runs kept under `regress/sets/public/records`). Base: main's 6fd307a6. Candidate: this
+change (engine e2b87384). First answers, totals only:
+
+| Set | Questions (answered) | Right, base -> candidate | Won | Lost | Wrong with no warning |
+|---|---|---|---|---|---|
+| WikiTableQuestions (`wtq-fresh3`) | 1,000 (1,000) | 848 -> 848 | 0 | 0 | 63 -> 63 |
+| DataBench (`databench-unread`) | 368 (308) | 258 -> 258 | 0 | 0 | 31 -> 31 |
+| HiTab's judge half (`hitab-judge`) | 296 (296) | 241 -> 241 | 0 | 0 | 24 -> 24 |
+| Fresh dev round three, judge half | 296 (295) | 262 -> 262 | 0 | 0 | 19 -> 19 |
+| **all** | **1,960 (1,899)** | **1,609 -> 1,609** | **0** | **0** | **137 -> 137** |
+
+Verdict by the rule: kept, no accuracy gain claimed: no first answer moved, and 137 of 1,899 answered questions wrong with no
+warning before, 137 of 1,899 now. No answer's level moved on the judge half either. As served, after the retry an answer very
+likely wrong owes, it stands at 265 -> 265; after a clicked Retry at 264 -> 264. Sixty of DataBench's 368 ask of files past
+the product's upload limit, which both sides refuse. So these sets show that the change disturbs nothing; what it is
+for they do not measure. Two readings of a larger change against the same engine came before this one and were not kept (the
+entry below the currency questions'); this change is a part of it.
+
+**The mark.** Its formula is as it was. By its four counts on dev's 1,342 readable answers, main's kept records against this
+engine's: right with no warning 1,178 -> 1,178, wrong with no warning 39 -> 39, right but warned 58 -> 58, right but retried
+by itself 19 -> 19.
+
+**The references are kept on these files** (`python -m regress.run_dev_decisions --sets ... --keep --gate
+regress/sets/gates/2026-12-29-f40.json`, the demo set with `--demo-maps`): all seven sets, each whole, no miss, no error. Of
+dev's 1,342 first answers 1,255 -> 1,255 right (0 won, 0 lost); the tabs set 132 -> 133 of 134 (1 won, 0 lost); the dated set
+339 -> 339 of 343 (0 won, 0 lost); the demo set 87 -> 87 of 91 (0 won, 0 lost). The one won is "average minutes per doctor",
+which `tests/test_answer.py` had let stand as its one exception since 2026-12-28; the exception is gone.
+
+**Checks on this commit's code**: the 50 hermetic suites of `tests/run_all.py`, each in a process of its own, and
+`tests.test_answer` again on the new references; ruff, bandit as CI runs it, a compile under Python 3.11 and `git diff
+--check`; `terraform validate` for the chat's one warm instance (`DECISIONS.md`), which lands beside this change; the 105
+currency questions below. The offline regression and the live-database suites run inside the image's own build. **Not run
+here**: the browser suite.
+
+## Questions that name a currency: 28 of 81 answered before, 81 now (2026-12-29)
+
+A fault that was live: "what is the average salary in euros?" of a sheet with a Salary column was asked back, "Your data
+doesn't say which currency the amounts are in", though the engine had the answer. What decides it now:
+`DECISIONS.md`, "What currency an amount is in is read from the sheet, once a question wants one".
+
+Invented sheets, each expected answer computed from the cells and the ECB's rates, asked through the served entry on the
+live knowledgebase. "Before" is main as released on 2026-12-28 (e47f0d2c, engine 1d0fd107); "now" is this change as it landed
+(engine e2b87384). Both as served: an answer very likely wrong is retried at once, and the retry's answer is the one counted.
+
+| Set | Questions | Right: before -> now | Asked back or refused | Wrong with no warning |
+|---|---:|---:|---:|---:|
+| A currency named | 17 | 4 -> 17 | 13 -> 0 | 0 -> 0 |
+| Other sheets, headers and languages | 44 | 11 -> 44 | 31 -> 0 | 2 -> 0 |
+| A limit, a ranking or a name asked in a currency | 20 | 13 -> 20 | 4 -> 0 | 3 -> 0 |
+| **these three** | **81** | **28 -> 81** | **48 -> 0** | **5 -> 0** |
+| Two currencies in one sheet, a currency the sheet does not hold | 9 | 3 -> 9 | 5 -> 0 | 1 -> 0 |
+| A currency beside a number the question gives, a second tab, two goals | 15 | 7 -> 12 | 7 -> 2 | 1 -> 1 |
+
+The first three sets were written while the change was made, and what they showed was mended: they say what the fault was
+and are no measurement. The last two were asked first after the change's last edit, and nothing was changed for them.
+The first answer alone is right for 80 of the 81, for 8 of the 9 and for 2 of the 15: what a question's own number changes ("with a
+10% raise for everyone, what would the total monthly pay be in euros?") the engine does not work out yet, marks very likely
+wrong, and the retry answers. Of the last set's three misses two are refused with a reason ("with a 10% raise for the drivers,
+what is the total salary in euros?", "with 20% off, what does the sofa cost in euros?" of a price in pounds). The third is
+wrong by its set's word alone: "what is left of each budget in euros?", of budgets in euros and expenses in dollars on another
+tab, was to be refused, and the retry converts each expense at its day's rate: Travel 832.69, Food -8.15, Office 390.50, as by
+hand.
+
+**What a person saw before**, each now right. Asked back: "what is the average salary in euros?"; "which department has the
+highest total salary in US dollars?"; "what is the total freight in euros?" of a column headed "Freight (USD)". Refused: "who
+gave the most in british pounds?" of gifts in US and Canadian dollars. With no warning: "which units cost more than 150 euros a
+month?" set dollars against 150; "total gifts in canadian dollars" added up the Canadian ones alone, 1,450 for 2,492.17; "how many
+lamps can i buy for 500 euros?" divided 500 by a price in pounds, 13 for 11.
+
+**Amounts of unlike currencies are not added up as one**, asked of this engine on 2026-12-29. A column that holds "€1,000" and
+"$1,000", "total in USD?": refused, "Your data gives these amounts in several currencies, and I couldn't convert them into USD."
+Orders of 1,000 and 1,000 whose customers' tab gives EUR for one and USD for the other, "Total revenue in USD?": the first answer
+is the dollar customer's 1,000, marked very likely wrong, and its retry takes its place in view: "The workbook has orders in
+both EUR and USD, but it does not include an exchange rate". With a Currency column on the orders' own tab the same question is
+2,067.70, the rate and its day on the sheet.
+
+**What does not move.** An answer to a question that wants no currency reads as before: the entry above.
+
+**Cost.** A question that names a currency, or whose sheet shows one, makes one closed call more before its reading (0.18 s, the
+median of 13 made anew; the question's phrases are read into vectors beside it), and once a workbook, where the question
+wants a currency, one that asks the sheet for its own (0.3 s). Rates are no longer read with every request's links.
+
+**Not covered.** Cells of one column that each carry another currency's sign, amounts whose currency stands in another tab and
+amounts over several tabs are not converted; nine currencies can be converted into; what another tab's rows come to for each
+row is not converted, and such an answer is marked very likely wrong and retried.
+
+The questions, their sheets, the rates each expected answer takes and what each engine said:
+`regress/sets/asked/2026-12-28-currency.jsonl`.
+
+## Questions that count from today, that give a number, name several ranges, set one tab against another or ask for several columns: 340 -> 371 right of 432 generated questions at the first asking; level on the never-read sets, and not kept (2026-12-29)
+
+The owner's order (2026-12-24), carried on: generate every kind of question a person may ask of a sheet's columns and cells,
+try them, and fix each class of failure where it arises. This is the measurement of a change that is built and tested and is not
+on main: the keep rule read it twice and did not keep it. "Before" is main's 6fd307a6 (engine 1d0fd107).
+
+**The fifth round of generated questions.** 36 tables no question had been asked of, 12 questions each, written from the
+columns and cells with the answers computed from the rows, before any engine was asked; asked once of a frozen build of the
+change and of the engine live. The writers of the 28 drawn tables were told to ask at least 6 of 12 from kinds asked too
+little before; five of these tables are fresh dev files the engine had been developed on with other questions (their 60
+questions 47 -> 52); the themes of the eight invented workbooks (a cafe, a club, a shop's orders, a household) were chosen near
+the classes worked on, and most of the gain is theirs.
+
+| First asking | Tables | Questions | Right, before -> the change | Won | Lost | Wrong with no warning |
+|---|---:|---:|---:|---:|---:|---:|
+| Drawn: HiTab and WikiTableQuestions training tables, public workbooks, databases | 28 | 336 | 283 -> 293 | 11 | 1 | 8 -> 8 |
+| Invented small-office workbooks | 8 | 96 | 57 -> 78 | 21 | 0 | 7 -> 4 |
+| **all** | **36** | **432** | **340 -> 371** | **32** | **1** | **15 -> 12** |
+
+The questions, their expected answers and what each engine said: `regress/sets/asked/2026-12-28-fifth-round.jsonl`.
+
+**The keep gate, twice.** The same base both times (engine 1d0fd107); first answers, totals only:
+
+| Reading | Record | Right of 1,960 | Won | Lost | Wrong with no warning |
+|---|---|---|---:|---:|---|
+| 2026-12-28, the mark refitted on the change's own answers | `regress/sets/gates/2026-12-29-s39-refit.json` | 1,609 -> 1,608 | 7 | 8 | 137 -> 144 of 1,899 |
+| 2026-12-29, main's formula; date ranges with a side at each end, an average told of groups, the currency change merged | `regress/sets/gates/2026-12-29-s40-cand.json` | 1,609 -> 1,610 | 6 | 5 | 137 -> 138 of 1,899 |
+
+The rule keeps a change whose answers wrong with no warning are no larger a share of what it answers. The second reading has
+one more, 138 for 137 of 1,899, beside one more right. By set, first answers right and wrong with no warning: WikiTableQuestions
+848 -> 847 and 63 -> 66, DataBench 258 -> 258 and 31 -> 31, HiTab's judge half 241 -> 242 and 24 -> 23, fresh dev's never-read half
+262 -> 263 and 19 -> 18 (as served after its retries 265 -> 266 of 296). Eleven of the 1,960 first answers
+changed between right and wrong: on these sets the change is level. It was taken as final before it was made:
+no third reading of this change was asked.
+
+Before the first of them the three public sets had been read once under main's formula: 1,347 -> 1,347 of 1,664, 118 -> 120 of
+1,604 wrong with no warning. Under the refit the repository's rule then asked for they read 126. So the counts said where the
+first reading's extra ones came from; what settled it is a rule on readable answers alone, written down before the second
+reading (the mark, below). Nothing else was changed for what a reading held: they are counts, and no question, answer or id of
+them was looked at.
+
+**What it would change for a person**, on made-up sheets, the first answer of the engine live beside the right one; the rules were
+tried on these. "What percentage of the marketing budget have we used?" 30.6 with no warning -> 91.9; "What is the average mark in class 7B?"
+274 with no warning -> 68.5; "How old is Fay Quinn?" a date of birth -> 52; "With 3 points for a win and 1 for a draw, how many
+points does each team have?" the games played -> the points; "Who came top in each subject?" the top of one subject -> of each;
+"Which invoices are overdue?" every unpaid one -> the three past their day; "How much have we taken so far this month?" over a tab
+a month, November's 15,815.20 -> December's 13,524.35.
+
+**The mark, by its four counts**, on the 2,582 readable answers (dev's 1,342 and the find sets' 1,240 answered), main's kept
+records against the change's: right with no warning 2,170 -> 2,176, wrong with no warning 127 -> 125, right but warned 133 -> 122,
+right but retried by itself 35 -> 45. The rule set before the second reading: a refit takes the place of the formula in use only
+where, out of its folds by workbook, it leaves fewer wrong answers unmarked than that formula, read the same way. It left 135 for
+133, so main's formula stood.
+
 ## The README's HiTab figures now have their records in the repository: Option 2 at 9c7ad641 423 of 500 served, Claude Fable 5.2 409 of 500; no new run (2026-12-29)
 
 The README's roadmap shows three HiTab test figures. Two of them rested on records outside the repository. Both are
