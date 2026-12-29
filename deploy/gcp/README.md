@@ -62,7 +62,7 @@ Terraform 1.15.8 from releases.hashicorp.com, checked against its published SHA-
 
 ```bash
 gcloud auth login --update-adc
-git clone --branch v0.4.0 --depth 1 https://github.com/ManiDoraisamy/prereasoner-data.git
+git clone --branch v0.4.1 --depth 1 https://github.com/ManiDoraisamy/prereasoner-data.git
 cd prereasoner-data
 bash deploy/gcp/deploy.sh --project <PROJECT_ID>
 ```
