@@ -54,6 +54,7 @@ class Column:
     times: what the times it writes say ("4:08", "8:15 AM"; names.TIMES_SAY), empty where it writes none or nothing tells.
     no_year: whether its days are written without a year ("February 21"), and stand in one of no meaning (compiler._days_without_year).
     sent: the name an importer gave it by its letter ("Column F", Grid.letters), which the request's table has for it whatever the sheet's own header says; empty where the importer found the header.
+    currencies: whether it says which currency each line's amounts are in, those of the columns it is read from (of), whose cells write several (engine/sheet/currencies.py).
     sure: the probability that its numbers are the ones its cells write, where nothing on the workbook showed it and the loading asked (TabModel.sure); 1.0 for every other column."""
     position: int
     col: int
@@ -76,6 +77,7 @@ class Column:
     times: str = ""
     no_year: bool = False
     of: tuple[int, ...] = ()
+    currencies: bool = False
     sure: float = 1.0
 
     @property

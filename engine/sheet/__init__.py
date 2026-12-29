@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections.abc import Collection, Mapping, Sequence
 
 from engine.sheet.compiler import add_lengths, compile_tab
+from engine.sheet.currencies import add_currencies
 from engine.sheet.families import find_families
 from engine.sheet.full_names import add_full_names
 from engine.sheet.grid import Grid, as_read, read_alike, reads_typed
@@ -25,7 +26,7 @@ def compile_workbook(workbook: WorkbookPayload, typed: Mapping[str, str] | None 
                      people: Mapping[str, Sequence[tuple[int, int]]] | None = None, kept: Mapping[str, Collection[tuple[int, int]]] | None = None,
                      headings: Mapping[str, Collection[tuple[int, int]]] | None = None, marks: Mapping[str, Mapping[int, tuple[str, float]]] | None = None,
                      summed: Mapping[str, Mapping[tuple[int, int], tuple[int, int]]] | None = None,
-                     totals: Mapping[str, Mapping[int, Sequence[int]]] | None = None) -> SheetModel:
+                     totals: Mapping[str, Mapping[int, Sequence[int]]] | None = None, money: Mapping[str, str] | None = None) -> SheetModel:
     """Every tab's model, in workbook order, and the families across them. typed: text cells the workbook's loading read
     as days or months, cell text -> ISO day or month (engine/program/dates.py); a cell of that text in any tab is read as
     that period and keeps its own text. tab_hash does not hold it: a model compiled with it is not cached by tab.
@@ -68,7 +69,10 @@ def compile_workbook(workbook: WorkbookPayload, typed: Mapping[str, str] | None 
     summed: {tab: {(row, column) of a cell whose line stands for the lines beside it together: their first and last row}}
     (tied.py), whose tabs have their lines read again as kept's are.
     totals: {tab: {a sheet column that is a total: the sheet columns it adds up}} of sheets the engine laid out with a
-    table's lines across (compile_tab)."""
+    table's lines across (compile_tab).
+    money: {a mark by which cells write a currency: the ISO 4217 code this reading says it stands for}
+    (engine/program/closed.py money_codes), by which each table, and each family of tables, whose amounts are written in
+    several currencies names each line's (currencies.py); no tab is compiled again for them."""
     groups, lists, suffixes, times, kept, headings, marks, summed, totals = groups or {}, lists or {}, suffixes or {}, times or {}, kept or {}, headings or {}, marks or {}, summed or {}, totals or {}
     if release and before is not None:
         before.families = []
@@ -104,7 +108,10 @@ def compile_workbook(workbook: WorkbookPayload, typed: Mapping[str, str] | None 
     for tab in tabs if people else ():
         for table in tab.tables if tab.name in people else ():
             add_full_names(table, people[tab.name])
-    return SheetModel(workbook.name, tabs, find_families(tabs))
+    model = SheetModel(workbook.name, tabs, find_families(tabs))
+    if money:
+        add_currencies([table for tab in tabs for table in tab.tables], model.families, money)
+    return model
 
 
 def _rests_on(tab: TabModel, sure: dict[int, float]) -> TabModel:

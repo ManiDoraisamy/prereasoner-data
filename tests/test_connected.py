@@ -766,6 +766,181 @@ def test_a_sheet_is_asked_which_currency_each_column_of_numbers_is_in() -> None:
     print("  PASS  a sheet is asked which currency each column of numbers is in")
 
 
+def _marks_read(codes):
+    """A loading that reads each mark a workbook's amounts are written with (engine/program/closed.py money_records) as ``codes`` gives it, any other to stand for none."""
+    def rule(_name, question, state):
+        marks = [mark for table in state.get("tables", ()) if isinstance(table, dict) for mark in table.get("lines by mark", ())]
+        mark = next((mark for mark in marks if f'written with "{mark}"' in question["instructions"]), None)
+        return {} if mark is None else {codes.get(mark, NONE): 0.99}
+    return rule
+
+
+def _written(cells, header="Amount", tab="orders"):
+    """ORDERS' lines with their amounts written so, in no column of codes, as a tab."""
+    return {"name": tab, "columns": ["Customer", "City", header], "rows": [[*row[:2], cell] for row, cell in zip(ORDERS["rows"], cells)]}
+
+
+SIGNED = ("€100.00", "€50.00", "¥2,000", "¥3,000", "€10.00")
+CODE_OF = {"€": "EUR", "¥": "JPY", "£": "GBP", "$": "USD"}
+
+
+def test_what_the_marks_of_a_workbooks_amounts_stand_for_is_read_once_at_its_loading() -> None:
+    """"$" is the dollar of one of many countries, so what each mark stands for is asked of the workbook as its person wrote it
+    (engine/program/closed.py money_records), beside three lines that write it, over the ISO 4217 codes and none: where the
+    cells of one column of numbers write two marks or more, once for each different one. Contrasts: a workbook that writes one
+    mark, or none, is asked nothing and has no such column, whatever the marks of its columns; and a mark read to stand for
+    none keeps its own words."""
+    from engine.program.closed import MONEY_LINES, money_codes, money_records
+
+    def loaded(*tabs, codes=CODE_OF):
+        _use_fake_reader()
+        transport = FakeTransport(_marks_read(codes))
+        prepared = _with_transport(transport, lambda: prepared_workbook(normalize_tables(list(tabs))))[1]
+        asked = [body for body in transport.bodies if "lines by mark" in body["input"]]
+        return prepared.catalog, asked
+    catalog, [body] = loaded(_written(SIGNED))
+    assert _names(catalog) == ["Customer", "City", "Amount", "Currency"] and _column(catalog, "Currency")[0] == ["EUR", "EUR", "JPY", "JPY", "EUR"]
+    assert [question["instructions"].split('"')[-2] for question in body["questions"].values()] == ["€", "¥"], body["questions"]
+    assert all(NONE in question["criteria"] and {"EUR", "JPY", "CNY"} <= set(question["criteria"]) for question in body["questions"].values())
+    shown = json.loads(body["input"][len("STATE:\n"):])["tables"][0]
+    assert shown["headers"] == ["Customer", "City", "Amount"] and shown["lines by mark"]["€"] == [["Ann", "Paris", "€100.00"], ["Bob", "Lyon", "€50.00"], ["Ed", "Atlantis", "€10.00"]][:MONEY_LINES], shown
+    assert _column(loaded(_written(SIGNED, tab="another"), codes={"€": "EUR"})[0], "Currency")[0] == ["EUR", "EUR", "¥", "¥", "EUR"], "a mark read to stand for none"
+    for cells in (("€100.00", "€50.00", "2,000", "3,000", "€10.00"), ("100", "50", "2000", "3000", "10")):
+        catalog, asked = loaded(_written(cells))
+        assert not asked and _names(catalog) == ["Customer", "City", "Amount"], cells
+    apart = {"name": "bills", "columns": ["Bill", "Fee ($)", "Tax (€)"], "rows": [["b1", "$5", "€1"], ["b2", "$7", "€2"], ["b3", "$9", "€3"]]}
+    assert loaded(apart)[1] == [], "each column in one currency"
+
+    # two tabs alike, one in each: asked once, of the table that merges them
+    first, second = (_written(cells, tab=tab) for cells, tab in ((("€100.00", "€50.00", "€20", "€30", "€10.00"), "paris"), (("¥2,000", "¥700", "¥900", "¥3,000", "¥40"), "osaka")))
+    catalog, [body] = loaded(first, second)
+    assert len(body["questions"]) == 2 and _column(catalog, "Currency", "f0")[0] == ["EUR"] * 5 + ["JPY"] * 5
+    assert [catalog.table(tab).columns[2].unit for tab in ("t0", "t1")] == ["EUR", "JPY"]
+
+    # more marks than one call holds: a second one, and the likeliest of each is its currency
+    signs = [chr(code) for code in range(0x20A0, 0x20B0)]
+    many, _asked = loaded({"name": "many", "columns": ["Item", "Price"], "rows": [[f"i{at}", f"{sign}{at + 5}"] for at, sign in enumerate(signs)]}, codes={})
+    records = money_records(many)
+    assert [len(questions) for _state, questions, _keys in records] == [12, 4] and [mark for _state, _questions, keys in records for mark in keys.values()] == signs
+    assert money_codes({"m00": {"EUR": 0.6, NONE: 0.4}, "m01": {"JPY": 0.3, NONE: 0.7}}, {"m00": "€", "m01": "¥", "m02": "£"}) == {"€": "EUR"}
+    print("  PASS  what the marks of a workbook's amounts stand for is read once at its loading")
+
+
+def test_amounts_written_in_several_currencies_are_read_each_at_its_own_rate() -> None:
+    """Eight invoices in dollars and three in euros were read as dollars all, and their total in US dollars was a sum at one rate
+    (made-up sheets, 2026-12-29). Where the cells say each amount's currency, each is read at the rate of its own (engine/program/
+    connected.py links_on): of one tab, of two tabs alike read as one table, and of a price a key reaches. The answer's record
+    says so, and what is left out: an amount no mark says the currency of is in none. Contrasts: a tab whose own amounts are in
+    one currency is read from that one, and an amount of the currency asked for stays as it is."""
+    from engine.currency_intent import CURRENCY_OWN, CURRENCY_UNSAID
+    from engine.program.connected import CONVERTED, unmatched
+    from engine.program.index import index_of
+    from engine.program.language import Agg, Col
+    from engine.program.names import SUM
+    from engine.sheet.currencies import UNSAID
+
+    def read(target, *tabs, keys=(), said=None):
+        """The catalog of ``tabs`` connected with their amounts of money (each tab's third column) in ``target``."""
+        _use_fake_reader()
+        tables = normalize_tables(list(tabs))
+        links = RequestLinks({tab["name"]: tuple(tab["columns"]) for tab in tabs}, (), (), tuple(keys),
+                             tuple(MoneyLink(tab["name"], None, None, (2,), ("rate_to_gbp", "rate_to_usd"), AS_OF) for tab in tabs))
+        with scratch_database() as database:
+            _knowledgebase(database)
+            key, plain = _with_transport(FakeTransport(_marks_read(CODE_OF)), lambda: prepared_workbook(tables))
+            return connected_workbook(key, plain, links, database.connection, target, said)[1].catalog
+
+    usd = f"Amount{ARROW}USD"
+    catalog = read("USD", _written(SIGNED), said={Col("t0", 2): "EUR"})     # what the sheet's call says of the column says it of none of its lines
+    assert _column(catalog, usd)[1] == [110.0, 55.0, 13.4, 20.1, 11.0] and _names(catalog) == ["Customer", "City", "Amount", "Currency", usd], _names(catalog)
+    total = Agg(SUM, Col("t0", _names(catalog).index(usd)), "t0")
+    record = _currency_record("total in US dollars", catalog, total, "USD", {Col("t0", 2): CURRENCY_OWN})
+    assert record["realization"] == "converted" and record["status"] == "satisfied", record
+    plain = _currency_record("total in KWD", catalog, Agg(SUM, Col("t0", 2), "t0"), "KWD", {Col("t0", 2): "USD"})
+    assert plain["status"] == "unmet" and plain["source_currency"]["values"] == ["EUR", "JPY"], ("the bare numbers are in what their cells say", plain)
+
+    # one amount says no currency beside two that do: left out, and told
+    unsaid = read("USD", _written(("€100.00", "50.00", "¥2,000", "¥3,000", "€10.00")))
+    assert _column(unsaid, "Currency")[0] == ["EUR", UNSAID, "JPY", "JPY", "EUR"] and _column(unsaid, usd)[1] == [110.0, None, 13.4, 20.1, 11.0]
+    total = Agg(SUM, Col("t0", _names(unsaid).index(usd)), "t0")
+    missed = unmatched(unsaid, total)
+    assert [(held["entity"], held["rows"], held["of"]) for held in missed["columns"]] == [(CONVERTED, 1, 5)], missed
+    bare = _currency_record("total in KWD", unsaid, Agg(SUM, Col("t0", 2), "t0"), "KWD", {Col("t0", 2): CURRENCY_OWN})
+    assert bare["status"] == "unmet" and CURRENCY_UNSAID not in bare["source_currency"]["values"], bare
+
+    # two tabs alike: as one table each line at its own rate, and each tab from its one currency
+    first, second = (_written(cells, tab=tab) for cells, tab in ((("€100", "€50", "€20", "€30", "€10"), "paris"), (("¥2,000", "¥1,000", "¥900", "¥3,000", "¥100"), "osaka")))
+    both = read("USD", first, second, said={Col("t0", 2): "EUR", Col("t1", 2): "JPY"})
+    assert _column(both, usd, "f0")[1] == [110.0, 55.0, 22.0, 33.0, 11.0, 13.4, 6.7, 6.03, 20.1, 0.67] and _column(both, usd, "t0")[1] == [110.0, 55.0, 22.0, 33.0, 11.0]
+    assert _column(both, usd, "t1")[1] == [13.4, 6.7, 6.03, 20.1, 0.67]
+
+    # a price a key reaches brings its currency with it
+    prices = {"name": "products", "columns": ["Product", "Kind", "Price"], "rows": [["Lamp", "a", "€100"], ["Desk", "b", "¥2,000"], ["Pen", "a", "€10"]]}
+    sold = {"name": "sold", "columns": ["Sale", "Product", "Units"], "rows": [["s1", "Lamp", "3"], ["s2", "Desk", "2"], ["s3", "Lamp", "1"], ["s4", "Pen", "5"]]}
+    reached = read("USD", sold, prices, keys=(KeyLink("sold", "Product", 1, "products", "Product", 0),))
+    names = _names(reached)
+    assert _column(reached, f"Product{ARROW}Currency")[0] == ["EUR", "JPY", "EUR", "EUR"] and _column(reached, f"Product{ARROW}Price{ARROW}USD")[1] == [110.0, 13.4, 110.0, 11.0], names
+    assert index_of(reached.table("t0")).money_apart[names.index(f"Product{ARROW}Price")] == names.index(f"Product{ARROW}Currency"), "given for each currency as at its own tab"
+    print("  PASS  amounts written in several currencies are read each at its own rate")
+
+
+def test_a_sheet_says_of_each_amount_the_currency_its_own_cell_writes() -> None:
+    """A sheet that says each amount's currency shows the amount itself as the figure it is: "€100" is 100 beside EUR, and what
+    the cell writes stands in the upload alone. The sheets' contract holds each line to its own cell there, of its tab, its line and
+    its column (tests/test_datasets.py _in_their_currencies): of two tabs that each hold Ann's 100, one in euros and one in dollars, a
+    sheet that says the euros are dollars is refused, though the other tab writes a 100 of them (an outside review, 2026-12-29). So
+    is a line in the header's currency whose cell writes another, a currency said of an amount that states none, and one sign
+    read as two currencies. Each right sheet holds, a price's that a key reaches among them."""
+    from engine.program import names as N
+    from engine.program.language import Col, Rank
+    from engine.sheet.currencies import UNSAID
+    from tests.test_datasets import sheet_contract
+
+    def tab(name, header, *rows):
+        return {"name": name, "columns": header, "rows": [list(row) for row in rows]}
+
+    def answered(*tabs, codes=CODE_OF, keys=()):
+        """(the answer that shows the highest amount in each currency, the request's tables): over the first table that says one."""
+        _use_fake_reader()
+        tables = normalize_tables(list(tabs))
+        links = RequestLinks({held["name"]: tuple(held["columns"]) for held in tabs}, (), (), tuple(keys), ())
+        with scratch_database() as database:
+            key, plain = _with_transport(FakeTransport(_marks_read(codes)), lambda: prepared_workbook(tables))
+            catalog = connected_workbook(key, plain, links, database.connection, None, None)[1].catalog
+        table, code = next((one.id, column) for one in catalog.tables for column in one.columns if column.name.endswith("Currency"))
+        amount = next(column for column in catalog.table(table).columns if column.name.endswith(("Amount", "Fee ($)", "Price")))
+        program = Rank(N.ENTITY_LINE, table, N.HIGHEST, (), Col(table, amount.position), (Col(table, 1),), each=Col(table, code.position), apart=True)
+        return _response(catalog, program, _served_record(catalog, program)), tables
+
+    def refused(answer, said=None):
+        """What the contract says of the answer's currencies, those of the lines ``said`` ({a line's place: a currency}) written instead."""
+        response, tables = copy.deepcopy(answer)
+        sheet = next(view for view in response["views"] if view["op"] == "convert")
+        at = next(at for at, badge in enumerate(sheet["column_provenance"]) if badge.get("operation", "").startswith("read from "))
+        for line, code in (said or {}).items():
+            assert sheet["rows"][line][at] != code, (line, code)
+            sheet["rows"][line][at] = code
+        broken = sheet_contract(response, tables)
+        assert said or not broken, broken
+        return [one for one in broken if "'Currency' reads " in one]
+
+    two = answered(*(tab(name, ["Customer", "Amount"], ["Ann", f"{sign}100"], ["Bob", f"{sign}50"], ["Cy", f"{sign}20"]) for name, sign in (("paris", "€"), ("boston", "$"))))
+    assert not refused(two)
+    assert refused(two, {0: "USD"}) and refused(two, {3: "EUR"}), "Ann's 100 of the one tab is the other's"
+    assert refused(two, {line: code for line, code in enumerate(["USD"] * 3 + ["EUR"] * 3)}) and refused(two, {0: ""}) and refused(two, {0: UNSAID})
+
+    of_header = answered(tab("fees", ["No", "Client", "Fee ($)"], ["1", "Halden", "1200.00"], ["2", "Ibsen", "€900.00"], ["3", "Jarvis", "760.00"], ["4", "Koch", "€1,450.00"]))
+    assert not refused(of_header) and refused(of_header, {1: "USD"}) and refused(of_header, {0: "EUR"}) and refused(of_header, {0: UNSAID})
+    unsaid = answered(_written(("€100.00", "50.00", "¥2,000", "¥3,000", "€10.00")))
+    assert not refused(unsaid) and refused(unsaid, {1: "EUR"}) and refused(unsaid, {0: UNSAID})
+    alike = answered(_written(("$100", "£100", "$100", "£70", "$10")), codes={"$": "CAD", "£": "GBP"})
+    assert not refused(alike) and refused(alike, {2: "USD"}) and refused(alike, {1: "CAD"}), "one sign is one currency on every line"
+    reached = answered(tab("sold", ["Sale", "Product", "Units"], ["s1", "Lamp", "3"], ["s2", "Desk", "2"], ["s3", "Lamp", "1"], ["s4", "Pen", "5"]),
+                       tab("products", ["Product", "Kind", "Price"], ["Lamp", "a", "€100"], ["Desk", "b", "¥100"], ["Pen", "a", "€10"]), keys=(KeyLink("sold", "Product", 1, "products", "Product", 0),))
+    assert not refused(reached) and refused(reached, {2: "JPY"}) and refused(reached, {1: "EUR"})
+    print("  PASS  a sheet says of each amount the currency its own cell writes")
+
+
 def test_a_currency_is_asked_after_where_the_question_or_the_sheet_shows_one() -> None:
     """The convert question costs a call before the reading, so it is asked where a currency may be meant: the question names
     one, the lines give theirs, or the sheet's amounts are written in some (engine/tables.py TableQuery.currencies). Contrast:
@@ -1615,6 +1790,22 @@ def test_the_retry_reads_what_the_links_reach() -> None:
     assert retried.answered and retried.rows == ((150,),), retried
     assert f'"City{ARROW}country{ARROW}continent" TEXT values: \'Europe\', \'Asia\'' in prompts[0], prompts[0]
     print("  PASS  the retry reads what the request's links reach")
+
+
+def test_the_retry_is_told_the_currency_a_columns_amounts_state() -> None:
+    """Of two tabs, one in dollars and one in euros, "how much more did Boston spend than Madrid?" was the dollars less the euros,
+    likely correct: the retry's query was written over two columns named "Spent" that said nothing of their currencies (made-up
+    sheets, 2026-12-29). A column whose amounts state one says it in its name (engine/retry.py workbook_tables). Contrasts: a header
+    that names its currency already, and columns no one states one of, go by their names alone."""
+    from engine.retry import workbook_tables
+    boston, madrid = ({"name": name, "columns": ["Category", "Spent"], "rows": [[what, f"{sign}{amount}"] for what, amount in (("Travel", 1840), ("Rent", 5200), ("Meals", 615))]} for name, sign in (("Boston", "$"), ("Madrid", "€")))
+
+    def names(*tabs):
+        _use_fake_reader()
+        return [table["columns"] for table in workbook_tables(_with_transport(FakeTransport(_marks_read(CODE_OF)), lambda: prepared_workbook(normalize_tables(list(tabs))))[1].catalog)]
+    assert names(boston, madrid) == [["Category", "Spent (USD)"], ["Category", "Spent (EUR)"]]
+    assert names(boston, {**boston, "name": "Austin"}) == [["Category", "Spent"], ["Category", "Spent"]], "both in dollars: nothing to tell apart"
+    assert names({"name": "bills", "columns": ["Bill", "Fee (USD)", "Tax"], "rows": [["b1", "5", "1"], ["b2", "7", "2"], ["b3", "9", "3"]]}) == [["Bill", "Fee (USD)", "Tax"]]
 
 
 def test_a_decided_readings_trail_names_and_badges_what_it_reads() -> None:
@@ -3552,7 +3743,10 @@ def _census():
               ("heading with the highest dollar total", Rank(N.ENTITY_GROUP, "t1", N.HIGHEST, dollars, amount, key=heading, function=N.SUM)),
               ("top dollar desk under each heading", Rank(N.ENTITY_LINE, "t1", N.HIGHEST, dollars, amount, (D["Desk"],), each=heading)),
               ("top currency under each heading", Rank(N.ENTITY_GROUP, "t1", N.HIGHEST, (), amount, key=D["Currency"], function=N.SUM, each=heading)),
-              ("dollar desks with their heading", Show("t1", (heading, D["Desk"]), dollars, listing=True))]
+              ("dollar desks with their heading", Show("t1", (heading, D["Desk"]), dollars, listing=True)),
+              # amounts in several currencies are ranked inside each, and all of them so (Rank.apart, 2026-12-29)
+              ("top desk of each currency", Rank(N.ENTITY_LINE, "t1", N.HIGHEST, (), amount, (D["Desk"],), each=D["Currency"], apart=True)),
+              ("every desk by its amount, in each currency", Rank(N.ENTITY_LINE, "t1", N.HIGHEST, (), amount, (D["Desk"],), each=D["Currency"], apart=True, every=True))]
     from engine.program.language import CompareDays, DaysBetween
     T = {name: Col("t2", _names(catalog, "t2").index(name)) for name in tickets["columns"]}
     apart = DaysBetween(T["Opened"], T["Closed"])
@@ -6865,14 +7059,14 @@ def _served_given(upload, asked, readings, undecided, loading=None):
 
 def _people_linked(uploads, keys, answers):
     """(the plain preparation, the connected one) of ``uploads`` (name, header, rows), tabs linked by ``keys`` ((tab, column, other tab, other
-    column)), whose loading call about names is answered by ``answers`` ({question: {option: p}}), and every other call by nothing."""
+    column)), whose loading call about names is answered by ``answers`` ({question: {option: p}}, or a FakeTransport's rule), and every other call by nothing."""
     _use_fake_reader()
     tables = normalize_tables([{"name": name, "columns": header, "rows": [[str(cell) for cell in row] for row in rows]} for name, header, rows in uploads])
     held = {name: header for name, header, _rows in uploads}
     links = RequestLinks({name: tuple(header) for name, header in held.items()}, (), (),
                          tuple(KeyLink(tab, column, held[tab].index(column), other, to, held[other].index(to)) for tab, column, other, to in keys), ())
     with scratch_database() as database:
-        key, plain = _with_transport(FakeTransport(lambda name, question, state: answers.get(name, {})), lambda: prepared_workbook(tables))
+        key, plain = _with_transport(FakeTransport(answers if callable(answers) else lambda name, question, state: answers.get(name, {})), lambda: prepared_workbook(tables))
         return plain, connected_workbook(key, plain, links, database.connection, None)[1]
 
 
@@ -8054,6 +8248,7 @@ TESTS = [
     test_every_column_an_answer_leaves_lines_out_of_is_counted_whatever_its_order,
     test_an_answer_says_which_lines_its_link_matched_nothing_on,
     test_a_decided_readings_trail_names_and_badges_what_it_reads,
+    test_the_retry_is_told_the_currency_a_columns_amounts_state,
     test_the_retry_reads_what_the_links_reach,
     test_a_key_matched_by_its_format_joins_through_its_mapping,
     test_a_key_and_what_it_reaches_hold_the_other_tables_values,
@@ -8072,7 +8267,8 @@ TESTS = [
     test_what_an_answers_amounts_are_in_is_read_from_its_program,
     test_how_likely_a_currency_is_wanted_weighs_between_the_amounts_in_it_and_the_lines_in_it,
     test_a_sheet_laid_out_anew_is_in_the_currency_of_the_columns_it_was_laid_out_from,
-    test_a_sheet_is_asked_which_currency_each_column_of_numbers_is_in,
+    test_a_sheet_is_asked_which_currency_each_column_of_numbers_is_in, test_what_the_marks_of_a_workbooks_amounts_stand_for_is_read_once_at_its_loading, test_amounts_written_in_several_currencies_are_read_each_at_its_own_rate,
+    test_a_sheet_says_of_each_amount_the_currency_its_own_cell_writes,
     test_a_currency_is_asked_after_where_the_question_or_the_sheet_shows_one,
     test_a_table_tells_a_currency_by_its_codes_and_signs_whatever_its_headers_say,
     test_a_requests_money_is_its_columns_of_numbers,

@@ -2103,6 +2103,9 @@ class Rank:
            cell before each of its rows, and the groups stand in the order of their cells. A line blank in it is in none.
     each_grain  the groups of that column, as ``grain`` is of a key's ("the top seller of each month"); never ranges of a
            number, whose texts do not stand in the order of their numbers.
+    apart  ``each`` is the column that names the currency the ranked amounts are in, as a breakdown's unit is: amounts in
+           different currencies have no order among them, so the ranking, a whole one (``every``) too, is inside each.
+           The currency is the sheet's, not the question's: it fills no coordinate and makes no list of an answer.
     timed  a line's shown date columns read with the time of day each cell writes, as Show.timed ("what time was the
            longest call made").
     parts  the part of its day each of a line's shown columns is said as, as Show.parts ("what year did the best-selling
@@ -2148,6 +2151,7 @@ class Rank:
     second: str | None = None
     each: Col | None = None
     each_grain: str | None = None
+    apart: bool = False
     timed: tuple[Col, ...] = ()
     ends: bool = False
     power: int = 0
@@ -2194,7 +2198,7 @@ class Rank:
                                       or self.tie is not None or self.figure or self.by_size or addresses_labels(self.where)):
             raise ValueError("a second key ranks the pairs two columns of the table make on its lines, by a count or a figure, and nothing else")
         if self.every and (self.count != 1 or self.nth != 1 or self.place is not None or self.figure or self.blanks or self.mark is not None or isinstance(self.measure, LineOrder)
-                           or (self.entity == ENTITY_LINE and not self.shown) or self.each is not None):
+                           or (self.entity == ENTITY_LINE and not self.shown) or self.each is not None and not self.apart):
             raise ValueError("a whole ranking is every line, group or peer column in the order of a figure, and no place or number of it")
         if self.ends and (self.direction != HIGHEST or self.count != 1 or self.nth != 1 or self.every or self.place is not None or self.figure or self.blanks or self.mark is not None or self.tie is not None
                           or self.items or self.also is not None or self.kept is not None or self.by_size or self.each is not None or isinstance(self.measure, LineOrder) or (self.entity == ENTITY_LINE and not self.shown)):
@@ -2205,6 +2209,8 @@ class Rank:
             raise ValueError("the groups ranked are those of the ranking's own key and lines a figure of theirs keeps, by a count or a figure of one other column")
         if self.each is None and self.each_grain is not None:
             raise ValueError("a grain of the groups a ranking is asked inside is of a column that makes them")
+        if self.apart and (self.each is None or self.each_grain is not None):
+            raise ValueError("amounts in different currencies are ranked inside each value of the column that names theirs")
         if self.each is not None and (self.entity not in (ENTITY_LINE, ENTITY_GROUP) or self.each.table != self.table or (self.each.position == SECTION and self.each_grain is not None)
                                       or self.also is not None or self.place is not None or self.figure or self.items or addresses_printed(self.where)
                                       or not (self.each_grain is None or self.each_grain in (*BREAKDOWN_GRAINS, GRAIN_WEEKDAY, GRAIN_HOUR) or groups_held(self.each_grain))
@@ -3199,6 +3205,11 @@ def _grain_column(node) -> Col | None:
     return node.column if isinstance(node, CompareOwn) else node.key if isinstance(node, (Rank, Groups)) else node.groups[0] if isinstance(node, Breakdown) else node.measure
 
 
+def keeps_currencies_apart(program: Program) -> bool:
+    """Whether a program gives its figures, or its order, for each currency its lines are in (Breakdown.unit, Rank.apart)."""
+    return isinstance(program, Breakdown) and program.unit is not None or isinstance(program, Rank) and program.apart
+
+
 def times_of(program: Program) -> frozenset[Col]:
     """The columns a program may read the time of day of: a part of the day keeps their lines, their hours are its groups
     (a grain, a pair's second one, the one a ranking is asked inside), a figure, a rank or a shown cell of theirs is a
@@ -3879,7 +3890,7 @@ def _body_coordinates(program: Program, read=condition_coordinates, measured=mea
             names.append(coordinate(SLOT_VALUE, program.table, fold(program.mark)))
         if program.count > 1:
             names.append(coordinate(SLOT_NUMBER, number_text(program.count)))
-            if program.each is None:      # inside each group a list already (answer_type_of)
+            if program.each is None or program.apart:      # inside each group a list already (answer_type_of)
                 names.append(coordinate(SLOT_SEVERAL_KEPT, A_LIST))
         if program.nth > 1:
             names.append(coordinate(SLOT_NTH, str(program.nth)))
@@ -3889,7 +3900,7 @@ def _body_coordinates(program: Program, read=condition_coordinates, measured=mea
             names.extend(_kept_coordinates(program.kept, measured))
         if program.blanks:     # the sheet's own columns by their blank cells: no peer set the question names, the kind the kinds call reads
             names.append(coordinate(SLOT_SHEET, SHEET_BLANKS))
-        if program.each is not None:
+        if program.each is not None and not program.apart:     # the currency's column is the sheet's to part by, no question's
             names.append(each_coordinate(program.each, program.each_grain))
             if program.each_grain is None:
                 names.append(coordinate(SLOT_SPLIT, program.each.name))
@@ -4025,7 +4036,7 @@ def answer_type_of(program: Program, column_kind) -> str:
         return A_NUMBER
     if program.every or program.ends:       # each of them, in order, or what stands at each end
         return A_LIST
-    if program.each is not None:            # a row for each group, whatever its cells
+    if program.each is not None and not program.apart:     # a row for each group, whatever its cells
         return A_LIST
     if program.blanks:                      # a column of the sheet, by its name
         return A_NAME

@@ -175,15 +175,14 @@ def test_a_sheets_title_is_no_column_for_the_unreadable_measure_refusal():
     titled = normalize_tables([{"name": "TFam", "columns": ["TANF: Total Number of Families", "", "", ""], "rows": [
         ["Fiscal Year 2023", "", "", ""], ["State", "Oct-22", "Nov-22", "Average FY 2023"], ["U.S. Totals", 300, 320, 310],
         ["Alabama", 100, 110, 105], ["Alaska", 90, 95, 92.5], ["Arizona", 110, 115, 112.5]]}])
-    assert not KnowledgeQuery._compiled_column(titled, "TANF: Total Number of Families")
-    assert KnowledgeQuery._compiled_column(titled, "State") and KnowledgeQuery._compiled_column(titled, "average fy 2023")
+    assert KnowledgeQuery._compiled(titled, "TANF: Total Number of Families") == []
+    assert KnowledgeQuery._compiled(titled, "State") and KnowledgeQuery._compiled(titled, "average fy 2023")
     plain = normalize_tables([{"name": "orders", "columns": ["city", "amount"], "rows": [["Paris", "12 EUR"], ["Lyon", 5], ["Nice", 7]]}])
-    assert KnowledgeQuery._compiled_column(plain, "amount"), "a text amount under its own header is still refused by name"
+    assert KnowledgeQuery._compiled(plain, "amount"), "a text amount under its own header is still refused by name"
     # a sheet sent under its columns' letters: "the total of column D" names the column the sheet heads "Average FY 2023"
     lettered = normalize_tables([{"name": "TFam", "columns": [f"Column {letter}" for letter in "ABCD"], "rows": [
         ["TANF: Total Number of Families", "", "", ""], *titled[0]["rows"]]}])
-    assert KnowledgeQuery._compiled_column(lettered, "Column D") and KnowledgeQuery._compiled_numbers(lettered, "Column D")
-    assert KnowledgeQuery._compiled_column(lettered, "average fy 2023") and not KnowledgeQuery._compiled_numbers(lettered, "Column A")
+    assert [column.kind for name in ("Column D", "average fy 2023", "Column A") for _table, column in KnowledgeQuery._compiled(lettered, name)] == ["number", "number", "text"]
 
 
 def test_a_total_over_withheld_cells_is_answered_not_refused():
@@ -284,24 +283,34 @@ def test_a_negated_comparative_is_a_bound_and_not_an_exclusion():
 
 
 
-def test_a_cell_holding_no_digit_holds_no_figure_and_every_column_of_the_name_is_read():
-    """A total over a column of numbers that leaves out a withheld cell ("(D)", "Suppressed") leaves no amount out; one
-    that leaves out "118 (accounting says 11800)" does (query_contract.figured_cells). Every column of the name counts:
-    unreadable_operand reports the first such column's cells, and a second tab's figured cell must still be found."""
-    from engine.query_contract import figured_cells
-    from engine.tables import csv_table
+def test_a_total_is_refused_only_for_the_cells_the_sheets_own_reading_leaves_out():
+    """"What is the total fee?" was refused with "The Fee column has 2 values that aren't numbers ('(350)', '(1,125)')" in
+    12 of 12 ways of writing an amount that the sheet compiler reads as one: the request's planner, whose cells the refusal
+    judged by, knows a dollar sign, a percent sign and a comma between thousands (2026-12-29). A total of the compiled
+    column leaves none of them out. What it does leave out is named, and that alone: a cell with a figure in it that is no
+    number, on whichever tab a column of the name stands, not one that says a value is withheld or an error."""
+    from engine.knowledge_query import KnowledgeQuery
+    from engine.tables import normalize_tables
 
-    def tab(name, cell):
-        return csv_table("\n".join(["state,establishments", "Alabama,1204", "Alaska,(D)", f"Arizona,{cell}",
-                                    "Arkansas,Suppressed"]), name)
+    def refusal(*sheets, question="What is the total fee?"):
+        norm = normalize_tables([{"name": f"fees {at}", "columns": ["Client", "Fee"], "rows": [[f"Client {chr(65 + n)}", cell] for n, cell in enumerate(cells)]}
+                                 for at, cells in enumerate(sheets)])
+        return KnowledgeQuery._measure_refusal(norm, question, SchemaGraph.from_tables(norm, ()))
 
-    assert figured_cells(SchemaGraph.from_tables([tab("a", "2310")], ()), "establishments") == []
-    assert figured_cells(SchemaGraph.from_tables([tab("a", "N/A")], ()), "establishments") == []
-    figured = "118 (accounting says 11800)"
-    assert figured_cells(SchemaGraph.from_tables([tab("a", f'"{figured}"')], ()), "establishments") == [figured]
-    assert figured_cells(SchemaGraph.from_tables([tab("a", "2310"), tab("b", f'"{figured}"')], ()), "establishments") == [figured]
-    # Negative: another column's figure is not this one's.
-    assert figured_cells(SchemaGraph.from_tables([tab("a", "2310")], ()), "state") == []
+    ways = {"in brackets": ["1200", "(350)", "480", "(1,125)", "90"], "dollars in brackets": ["$1,200.00", "($350.00)", "$480.00", "$90.00"],
+            "a minus before the sign": ["$1,200.00", "-$350.00", "$480.00", "$90.00"], "euros": ["€1,240.00", "315.50", "€980.00", "2210", "€145.75"],
+            "pounds": ["£40.00", "£265.00", "0", "£118.00"], "whose dollars": ["US$ 500", "US$ 720", "300", "US$ 95"], "a mark": ["120", "98*", "143", "77", "210"],
+            "spaced thousands": ["1 234", "15 600", "980", "75", "2 010"]}
+    for way, cells in ways.items():
+        assert refusal(cells) is None, way
+        assert refusal(cells, question="What is the average fee?") is None, way
+    note = "118 (accounting says 11800)"
+    assert refusal(["1200", "(350)", note, "480", "90"]) == f"The Fee column has a value that isn't a number ({note!r}), so it can't be totaled."
+    assert refusal(["1200", "(350)", "n/a", "480", "#DIV/0!", "90"]) is None
+    assert note in refusal(["1200", "(350)", "480", "90"], ["75", note, "60", "15"])
+    # A column that is no column of numbers has no total: the planner's own cells are named.
+    assert "unknown" in refusal(["12", "unknown", "late", "see Ann", "to be told"], question="What is the total fee?")
+
 
 TESTS =[value for name, value in globals().copy().items() if name.startswith('test_') and callable(value)]
 

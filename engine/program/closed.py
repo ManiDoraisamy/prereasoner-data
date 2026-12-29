@@ -58,7 +58,7 @@ from engine.program.catalog import KIND_FAMILY, KIND_SAID, KIND_TABLE, SAID, SAI
 from engine.program.decoder import NAMED_LISTED_MOST, NAMED_VALUES_MOST, in_versions_read, table_reach, versions_read
 from engine.program.execute import answer_order
 from engine.program.index import WORD, TableIndex, bitmask, index_of, question_words, words_of
-from engine.program.language import PERIOD_FIRST, PERIOD_LAST, SECTION, Col, PeriodSpan, Program, columns_of, conditions_of, day_from, of_any_table, over_lines, peers_name, period_from_name, tables_of, times_of
+from engine.program.language import PERIOD_FIRST, PERIOD_LAST, SECTION, Col, PeriodSpan, Program, columns_of, conditions_of, day_from, keeps_currencies_apart, of_any_table, over_lines, peers_name, period_from_name, tables_of, times_of
 from engine.program.names import (SLOT_STATES, STATES_ABOVE, STATES_BELOW, STATES_COUNT, STATES_LEAST, STATES_MOST, STATES_OTHER, STATES_RANGE, STATES_TIME, STATES_VALUE, SLOT_WORDED, SLOT_VALUE, LE, GE, SLOT_SETTLED, SLOT_BOUNDS, EACH_BOUND, BELOW_ZERO, OVER, ANYWHERE, STARTS, ENDS, SLOT_CONTAINS, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
                                   SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, contains_parts, coordinate, SLOT_TIE, TIE_DOWN, TIE_UP)
 from engine.program.names import EQ, MINUS, PLUS, TIMES
@@ -110,8 +110,9 @@ from engine.program.names import GRAIN_CALENDAR_MONTH, SLOT_DAY_PART
 from engine.sheet.arranged import BY_CELL, BY_COLUMN, BY_GROUP, BY_HEADINGS, BY_ITEM, BY_LINES, BY_PAIR, EARLIEST, LATEST, Steps, may_step
 from engine.sheet.compiler import blank_lines, key_values, last_labels, lone_labels, stamps_in, times_in
 from engine.sheet.lists import LINE, NUMBERS, numbers_apart, split_items, unsettled_mark
+from engine.sheet.currencies import written_in_several
 from engine.sheet.full_names import name_parts, paired
-from engine.sheet.model import Column, Table
+from engine.sheet.model import Column, Line, Table
 from engine.sheet.values import unsettled_suffixes
 from engine.sheet.patterns import far_above, label_patterns
 from engine.sheet.peers import peer_candidates, says_something
@@ -122,7 +123,7 @@ from engine.sheet.names import F_PERCENT, IN_HOURS, IN_MINUTES, OF_DAY
 from engine.sheet.families import one_schema
 from engine.sheet.names import AXIS_PERIOD, AXIS_SEQUENCE, MIXED, P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_WEEKDAY, P_YEAR, RECORD, ROW_TOTAL, TAB_NAME, V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT
 from engine.sheet.model import SheetModel
-from engine.sheet.values import COMMA, COMMA_PAIR, LED_POINT, POINT, POINT_THREE, POINTED, SPACED, decimal_mark, written_digits
+from engine.sheet.values import COMMA, COMMA_PAIR, CURRENCY_CODES, LED_POINT, POINT, POINT_THREE, POINTED, SPACED, decimal_mark, written_digits
 from engine.sql_ast import MONTH_NAMES
 
 W = 2.0                    # an API probability's weight on the decoder's reading
@@ -2884,6 +2885,60 @@ def scale_record(catalog: Catalog) -> tuple[dict, dict, dict[str, str]]:
     return {"tables": tables}, questions, keys
 
 
+# A line that names its currency in a column of codes ("Currency": usd, inr, eur) holds amounts that do not add to another
+# line's, so a figure there is given for each currency (decoder._per_unit). Nothing in the cells tells those amounts from the
+# numbers of other things beside them, and every column's were: "What is the total weight of all shipments?" was the kilos
+# charged in pounds, in euros and in dollars, and the hours worked were three figures too, each likely correct (made-up
+# sheets, 2026-12-29). So what each column holds is asked; one that is held to be no money is one figure.
+TALLY_QUESTION = 'Each row of table {key} names a currency in its column "{codes}". What are the numbers of its column "{header}" ({figures}, ...)?'
+TALLY_OPTIONS = {"money": "money in the currency its row names: a price, a pay, a cost, a fee, a tax, a balance; or what one currency is worth in another",
+                 "other": "no money: how many, how heavy, how long or how far something is, a time, an age, a share, a score, or a number that names something",
+                 NONE: "cannot tell"}
+TALLY_FLOOR = 0.5
+TALLY_FIGURES = 3         # the first figures its question names; its cells beside the others' stand in STATE
+
+
+def tally_records(catalog: Catalog) -> list[tuple[dict, dict, dict[str, tuple[tuple[str, ...], str]]]]:
+    """[(STATE, questions, question key -> (the ids of the tables its answer is told of, the column's folded header))] of the
+    calls that ask whether the numbers beside a column of currency codes (TableIndex.currency_column) are money: a question a
+    header of each schema, whose other tables' columns so headed are told the same (tabs alike and the table they are read
+    as), CURRENCY_ASKED_MOST a call. Not of a column that states its currency. None for a workbook with no such column."""
+    schemas: dict[tuple[str, ...], tuple[CatalogTable, list[str], list[int]]] = {}
+    for table in catalog.tables:
+        index = index_of(table)
+        if table.kind not in (KIND_TABLE, KIND_FAMILY) or index.currency_column is None:
+            continue
+        asked = [position for position in index.number_columns if table.columns[position].name and position not in table.knowledgebase and not index.states_currency(position)]
+        if asked:
+            schemas.setdefault(tuple(table.columns[position].name for position in (index.currency_column, *asked)), (table, [], asked))[1].append(table.id)
+    columns = [(f"s{at:02d}", table, tuple(ids), position) for at, (table, ids, asked) in enumerate(schemas.values()) for position in asked]
+    records = []
+    for part in (columns[at:at + CURRENCY_ASKED_MOST] for at in range(0, len(columns), CURRENCY_ASKED_MOST)):
+        tables, questions, told = {}, {}, {}
+        for key, table, ids, position in part:
+            if key not in tables:
+                beside = {index_of(table).currency_column, *(at for of, _table, _ids, at in part if of == key)}
+                shown = [column for column in table.columns if column.position in beside or column.position < UNIT_HEADERS_MOST and column.position not in table.knowledgebase]
+                tables[key] = {**_titled(table), "columns": [{"header": column.name[:OPTION_CHARS], "cells": _cells_written(table.table, column.position, CURRENCY_CELLS)} for column in shown]}
+            option = f"k{len(questions):02d}"
+            header = table.columns[position].name
+            told[option] = (ids, fold(header))
+            questions[option] = {"instructions": TALLY_QUESTION.format(key=key, codes=table.columns[index_of(table).currency_column].name[:OPTION_CHARS], header=header[:OPTION_CHARS],
+                                                                       figures=", ".join(_cells_written(table.table, position, TALLY_FIGURES))), "criteria": dict(TALLY_OPTIONS)}
+        records.append(({"tables": tables}, questions, told))
+    return records
+
+
+def tallies_told(fields: Mapping[str, Mapping[str, float]], told: Mapping[str, tuple[tuple[str, ...], str]]) -> dict[str, set[str]]:
+    """{table id: the folded headers of its columns whose numbers are no money} of an answered call of tally_records."""
+    out: dict[str, set[str]] = {}
+    for option, (ids, header) in told.items():
+        if (fields.get(option) or {}).get("other", 0.0) >= TALLY_FLOOR:
+            for table_id in ids:
+                out.setdefault(table_id, set()).add(header)
+    return out
+
+
 def _titled(table: CatalogTable) -> dict:
     """What a sheet says over a table: its tab, its title and the other lines over its header."""
     title = table.table.name
@@ -3733,6 +3788,50 @@ def suffix_powers(fields: Mapping[str, Mapping[str, float]], keys: Mapping[str, 
         if read.get(best, 0.0) >= SUFFIX_FLOOR:
             out += [(tab, col, suffix, SUFFIX_POWERS[best]) for tab, col in columns]
     return out
+
+
+# What each mark by which a workbook's cells write a currency stands for, read once at its loading, of a workbook that holds
+# a column whose cells write several ("£840.00", "€910.00"; engine/sheet/currencies.py). "$" is the dollar of one of many
+# countries and "kr" the crown of three: the sheet's titles, its headers and the names on its lines say whose.
+MONEY_MARKS_MOST = 12      # marks asked of in one call
+MONEY_LINES = 3            # the first lines whose amounts write a mark, shown whole: a town or a firm may say whose sign it is
+MONEY_QUESTION = 'Some amounts of column "{header}" of table {table} are written with "{mark}". In which currency is an amount written so in this workbook?'
+MONEY_NONE = "none of these: it stands for no currency, or for one not listed"
+
+
+def money_records(catalog: Catalog) -> list[tuple[dict, dict, dict[str, str]]]:
+    """The calls of a workbook's loading about the currencies its amounts are written in: (STATE, questions, question key ->
+    the mark it is of), MONEY_MARKS_MOST marks a call; none where no column's cells, of one tab or of tabs alike, write two
+    (engine/sheet/currencies.py written_in_several). A mark is asked of once a workbook, of the first column that holds it."""
+    asked: dict[str, tuple[CatalogTable, int, list[Line]]] = {}
+    for table in catalog.tables:
+        if table.kind in (KIND_TABLE, KIND_FAMILY):
+            for position, marks in written_in_several(table.table, MONEY_LINES).items():
+                for mark, lines in marks.items():
+                    if mark:
+                        asked.setdefault(mark, (table, position, lines))
+    out: list[tuple[dict, dict, dict[str, str]]] = []
+    every = list(asked.items())
+    for first in range(0, len(every), MONEY_MARKS_MOST):
+        tables: dict[str, dict] = {}
+        questions, keys = {}, {}
+        for mark, (table, position, lines) in every[first:first + MONEY_MARKS_MOST]:
+            columns = table.columns[:UNIT_HEADERS_MOST]
+            shown = tables.setdefault(table.id, {"table": f"T{len(tables) + 1}", **_titled(table), "headers": [_both_ends(column.name, GROUP_HEADER_CHARS) for column in columns], "lines by mark": {}})
+            shown["lines by mark"][mark] = [[" ".join(str(cell.raw).split())[:CELL_CHARS] if (cell := line.cells.get(column.position)) is not None else "" for column in columns] for line in lines]
+            key = f"m{len(questions):02d}"
+            keys[key] = mark
+            questions[key] = {"instructions": MONEY_QUESTION.format(header=table.columns[position].name, table=shown["table"], mark=mark),
+                              "criteria": {**{code.upper(): code.upper() for code in sorted(CURRENCY_CODES)}, NONE: MONEY_NONE}}
+        out.append(({"tables": list(tables.values())}, questions, keys))
+    return out
+
+
+def money_codes(fields: Mapping[str, Mapping[str, float]], keys: Mapping[str, str]) -> dict[str, str]:
+    """{mark: the ISO 4217 code it stands for}, the likeliest the money call holds of each; without those it holds to stand
+    for none."""
+    likeliest = {mark: max(sorted(fields[key]), key=fields[key].__getitem__) for key, mark in keys.items() if fields.get(key)}
+    return {mark: code for mark, code in likeliest.items() if code != NONE}
 
 
 # Whose name a column holds, read once at a workbook's loading. A person's first and last name stand in two columns of most
@@ -7426,6 +7525,18 @@ TABS_QUESTION = (
 TABS_TOLD = "which sheets it asks about"     # the rule's name in the STATE of the choice over such readings (choice_told)
 TABS_RULE = ("A question for each of what the sheets are (each class, where every class has a sheet of its own; per month, where every month has) names no one sheet: it asks for an answer for every one of them, "
              "and not for the one in view.")
+# Amounts in several currencies: a column of codes says each line's ("Currency": EUR, GBP, INR), or their cells do ("£840.00",
+# "€910.00"; engine/sheet/currencies.py). The total of each currency stood first on the list of "what do the quotes add up
+# to?" and the choice held it at 0.43 and none of the readings at 0.55, the supplier of each currency's lowest quote at 0.03;
+# to the holding call the sheet gave no such total (0.73). Told so, over seven such questions the right answer's share is 0.94
+# or more (0.03 to 0.72 before), and it is missing at 0.18 at most; of eleven questions of things those sheets do not hold,
+# nine keep a share of 0.18 at most, and a sheet of quotes stays the answer to what shipping cost and one of invoices to what
+# is overdue, as in one currency (made-up sheets, 2026-12-29). Beside a column of codes the lines are ranked by their numbers
+# as they stand, so there the holding call is told of figures alone.
+CURRENCIES_TOLD = "amounts in several currencies"     # the rule's name in STATE, in the choice over such readings (choice_told) and in the holding call (held_sheet)
+CURRENCIES_RULE = "{asked} of amounts in several currencies is given for each currency"
+CURRENCIES_FIGURES, CURRENCIES_ENDS = "A total or an average", "A total, an average, the highest or the lowest"
+CURRENCIES_HELD = ", and that answers a question that asks for one"
 EACH_PARTS = {None: "each day", GRAIN_WEEK: "each week", GRAIN_MONTH: "each month", GRAIN_QUARTER: "each quarter", GRAIN_YEAR: "each year", GRAIN_WEEKDAY: "each day of the week", GRAIN_HOUR: "each hour of the day"}
 LINE_CELLS_FIELDS = ("line_cells", "says", "each", "ordered", "tabs", "side")
 CELL_PAIRS_MOST = 8            # the likeliest pairs of columns offered as two cells against each other
@@ -8528,9 +8639,11 @@ def preview(rows: Sequence[Sequence]) -> str:
     return text[:PREVIEW_CHARS]
 
 
-def choice_told(filled: Collection[str], scores: Mapping[str, float], catalog: Catalog) -> dict[str, str]:
+def choice_told(filled: Collection[str], scores: Mapping[str, float], catalog: Catalog, likeliest: Program | None = None) -> dict[str, str]:
     """What the choice over a list is told of how the list's readings read the question, each rule by its name in STATE.
-    filled: the coordinates its programs fill; scores: the reading they were built from. Where one keeps rows by values
+    filled: the coordinates its programs fill; scores: the reading they were built from; likeliest: the program that leads the
+    list. Where that one gives its figure or its order for each currency, that amounts in several are answered so
+    (CURRENCIES_RULE): of a list a ranking of plain numbers leads, the choice is told nothing of them. Where one keeps rows by values
     the question describes in words, what the among call was told of such words: the choice held "how many kids were
     admitted" to be none of the readings at 0.79 beside "Age is at most 17", and at 0.24 told so. Where one groups by
     ranges whose width the question does not state, that a width is the reading's to take: "the total of Umsatz for each
@@ -8545,7 +8658,7 @@ def choice_told(filled: Collection[str], scores: Mapping[str, float], catalog: C
     sheets = any(coordinate(SLOT_SPLIT, column) in filled for column in catalog.tab_columns)
     read = {slot_of(name) for name in filled}
     return {**({AMONG_TOLD: AMONG_RULE} if SLOT_AMONG in read else {}), **({RANGES_TOLD: RANGES_RULE} if ranges else {}), **({ORDERED_TOLD: ORDERED_RULE} if SLOT_ORDERED in read else {}),
-            **({TABS_TOLD: TABS_RULE} if sheets else {})}
+            **({TABS_TOLD: TABS_RULE} if sheets else {}), **({CURRENCIES_TOLD: CURRENCIES_RULE.format(asked=CURRENCIES_ENDS) + "."} if likeliest is not None and keeps_currencies_apart(likeliest) else {})}
 
 
 def choice_record(catalog: Catalog, question: str, listed: Sequence[tuple[str, Sequence[Sequence]]], active_sheet: str | None = None,
@@ -8709,7 +8822,8 @@ def held_sheet(catalog: Catalog) -> list[dict]:
     columns it writes: a cell shows its parts. Fifty states with two senators each, "Ann Lee (A) 2013", were shown as
     lists of values once the names, parties and years were columns too, and the votes of a state that held no election,
     "(X)", were no longer missing (2026-12-25). A column of stamps is shown with its times: by its days alone the sheet
-    held no hour, and right answers to "how many responses came in before 9 am" were marked very likely wrong (2026-12-25)."""
+    held no hour, and right answers to "how many responses came in before 9 am" were marked very likely wrong (2026-12-25).
+    A table whose amounts are in several currencies says what a figure of them is (CURRENCIES_RULE)."""
     times = frozenset(Col(table.id, position) for table in catalog.tables for position in table.time_columns if table.is_date_column(position))
     whole = whole_tables(catalog, times=times) or whole_tables(catalog, parts=False, times=times)
     families = [table for table in catalog.tables if table.kind == KIND_FAMILY and table.lines]
@@ -8725,6 +8839,8 @@ def held_sheet(catalog: Catalog) -> list[dict]:
         titles = list(dict.fromkeys(text[:TITLE_CHARS] for _address, text in context.titles))[:HELD_TITLES_MOST] if context is not None else []
         if titles:
             entry["titles"] = titles
+        if index_of(table).money_apart or index_of(table).currency_column is not None:
+            entry[CURRENCIES_TOLD] = CURRENCIES_RULE.format(asked=CURRENCIES_ENDS if index_of(table).money_apart else CURRENCIES_FIGURES) + CURRENCIES_HELD + "."
         for position, column in enumerate(table.columns):
             shown = {"header": column.name[:OPTION_CHARS], "kind": column.kind}
             held = [value for value in (_with_times(table, position, times, table.days[position]) if column.kind in (V_DATE, V_PERIOD) else table.numbers[position]) if value is not None]

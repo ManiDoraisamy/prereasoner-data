@@ -21,7 +21,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from engine.calculations.core import AmountsEvidence
-from engine.currency_intent import CURRENCY_OWN
+from engine.currency_intent import CURRENCY_OWN, CURRENCY_UNSAID
 from engine.enrichment.value_types import ISO4217_CODES, holds_currency_codes
 from engine.kb_columns import CELL_SHARE
 from engine.named.names import NONE
@@ -31,6 +31,7 @@ from engine.program.closed import CURRENCY_ANSWERS
 from engine.program.language import Col
 from engine.program.semantics import cell_fold, cell_number, cell_text, fold
 from engine.program.store import LINE, day_column, number_column, sql_table, text_column, write_table
+from engine.sheet.currencies import UNSAID
 from engine.sheet.model import Cell, Column, Line, Table
 from engine.sheet.names import RECORD, V_NUMBER, V_TEXT
 from engine.sql_schema import name_words
@@ -271,7 +272,9 @@ def links_on(catalog: Catalog, links: RequestLinks, target: str | None = None, s
     A column of numbers is read in ``target`` by what the sheet says of it (``said``: engine/program/answer.py
     currencies_of): from the one currency its figures are in, unless that is ``target``, or from each line's own where the
     table has a column of them; not where it holds no money or nothing says in what currency. A currency the conversation
-    states goes before what is read of the sheet. Where nothing is said of a column (an evaluator's recorded links hold
+    states goes before what is read of the sheet, and amounts whose cells write several currencies are read each from its
+    own (TableIndex.money_apart), those of tabs alike that are read as one table too: the rates and the day are those of
+    the first of them. Where nothing is said of a column (an evaluator's recorded links hold
     money columns alone) its lines give it. ``days``: the column of days each table's amounts are of, None where they are of
     none and today's rate is theirs; the link's own for a table it does not hold."""
     compiled = {tab: compiled_columns(catalog, tab, names) for tab, names in links.columns.items()}
@@ -294,7 +297,9 @@ def links_on(catalog: Catalog, links: RequestLinks, target: str | None = None, s
                 and table.id not in placed):
             out.append(Link(table.id, position, entity.column, entity.label, entity.mapping, entity.entity_table))
     if target is not None:
-        rate = RATE_PREFIX + target.lower()
+        from engine.program.index import index_of
+
+        rate, rated = RATE_PREFIX + target.lower(), {}
         for money in links.money:
             coded, currency = at(money.tab, money.currency)
             dated, day = at(money.tab, money.date)
@@ -303,13 +308,21 @@ def links_on(catalog: Catalog, links: RequestLinks, target: str | None = None, s
                 table, position = at(money.tab, measure)
                 if table is None:
                     continue
-                told = money.code or (said or {}).get(Col(table.id, position), CURRENCY_OWN)
-                by_line = told == CURRENCY_OWN and table is coded
+                rated.setdefault(table.id, money)
+                apart = index_of(table).money_apart.get(position)
+                told = money.code or (CURRENCY_OWN if apart is not None else (said or {}).get(Col(table.id, position), CURRENCY_OWN))
+                by_line = told == CURRENCY_OWN and (apart is not None or table is coded)
                 if not by_line and (told in CURRENCY_ANSWERS or told == target):
                     continue
                 own = days[table.id] if days is not None and table.id in days else day if table is dated else None
                 date = own if own is not None and table.is_date_column(own) else None
-                out.append(Conversion(table.id, position, currency if by_line else None, date, rate, target, money.as_of, sheet if by_line else (), "" if by_line else told))
+                out.append(Conversion(table.id, position, (currency if apart is None else apart) if by_line else None, date, rate, target, money.as_of,
+                                      sheet if by_line else (), "" if by_line else told))
+        for merged in catalog.tables:
+            money = next((rated[member] for member in merged.members if member in rated), None)
+            for position, apart in index_of(merged).money_apart.items() if money is not None else ():
+                own = (days or {}).get(merged.id, next(iter(sorted(index_of(merged).date_columns)), None))
+                out.append(Conversion(merged.id, position, apart, own if own is not None and merged.is_date_column(own) else None, rate, target, money.as_of))
     for key in links.keys:
         (table, position), (other, parent) = at(key.tab, key.position), at(key.other_tab, key.other_position)
         beside = [(at(key.tab, own), at(key.other_tab, theirs)) for own, theirs in key.beside]
@@ -441,7 +454,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
             placed: dict[int, int] = {}       # a column of the other table -> the column it is here
             same: dict[int, int] = {}         # an own column of the other table -> the column of this table it restates
             for q, column in enumerate(list(other.table.columns)):
-                if q == link.key:
+                if q == link.key or column.currencies and not any(amount in placed for amount in column.of):
                     continue
                 position = len(table.columns)
                 cells = {}
@@ -449,7 +462,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                     cell = other.lines[parent].cells.get(q) if parent is not None else None
                     if cell is not None:
                         cells[j] = cell
-                restated = further[q] if q in further else _restates(held, cells, (column.path or (column.name,))[-1]) if cells else None
+                restated = further[q] if q in further else _restates(held, cells, (column.path or (column.name,))[-1]) if cells and not column.currencies else None
                 if restated is not None and column.col != -1 and restated != link.position:
                     same[q] = restated
                     restating.setdefault((link.table_id, restated, link.other), (link.position, q))
@@ -464,7 +477,8 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                 placed[q] = position
                 path = (name, *(column.path if column.path and column.col == -1 else (column.name,)))
                 table.columns.append(Column(position, -1, "", ARROW.join(path), path=path, role=column.role, kind=column.kind, format_kind=column.format_kind,
-                                            unit=column.unit, filled=filled, distinct=len(seen), items=column.items, marks=column.marks, times=column.times, no_year=column.no_year, sure=column.sure))
+                                            unit=column.unit, filled=filled, distinct=len(seen), items=column.items, marks=column.marks, times=column.times, no_year=column.no_year, sure=column.sure,
+                                            of=tuple(placed[amount] for amount in column.of if amount in placed) if column.currencies else (), currencies=column.currencies))
             # a converted amount of the other table is read through the key at its line's rate: each line shows the
             # amount, its currency, the rate, the rate's day and the product, as for an amount of its own (the Accuracy
             # review of U1a.1, F4: "customer → credit amount → USD" was a lookup, with no rate and no product)
@@ -643,8 +657,9 @@ def amounts_read(catalog: Catalog, program, wanted=None, missed: Mapping | None 
     Currencies), None where it wants none; ``missed``, the lines the answer leaves out (``unmatched``).
 
     An amount is in the currency its conversion reads it in; in the one the sheet says of its column; or, where each line
-    gives its own, in those of the lines the program reads. A column a key reaches is what the sheet says of the column
-    it holds, and one of a table laid out anew what it says of the columns of numbers it was laid out from. The answer is
+    gives its own, in a column beside it or in the amount's own cell, in those of the lines the program reads. A column a
+    key reaches is what the sheet says of the column it holds, and one of a table laid out anew what it says of the
+    columns of numbers it was laid out from. The answer is
     in the currency of the amounts its figure, its order or its names come of: those a condition alone reads are limits,
     and stand for it only where it reads no other."""
     from engine.program.index import index_of
@@ -668,21 +683,22 @@ def amounts_read(catalog: Catalog, program, wanted=None, missed: Mapping | None 
 
     def said_of(column: Col) -> set[str]:
         """What the sheet says a column of numbers is in, nothing where it holds no money: of a table laid out anew, of those it lays out."""
-        layout = catalog.table(column.table).layout
+        layout, held = catalog.table(column.table).layout, held_at(column)
         if layout is None:
-            return {wanted.said.get(held_at(column), NONE)} - {NONE}
+            return {CURRENCY_OWN if held.position in index_of(catalog.table(held.table)).money_apart else wanted.said.get(held, NONE)} - {NONE}
         laid = next((table.id for table in catalog.tables if table.layout is None and (table.tab, table.table.index) == (layout.tab, layout.index)), None)
         return {code for held, code in wanted.said.items() if held.table == laid} - {NONE}
 
     def codes_read(column: Col) -> set[str]:
         """The currencies of the lines the program reads an amount of ``column`` on, each line giving its own."""
         table, held = catalog.table(column.table), held_at(column)
-        own = index_of(catalog.table(held.table)).codes_column
+        index = index_of(catalog.table(held.table))
+        own = index.money_apart.get(held.position, index.codes_column)
         at = next((position for position in range(len(table.columns)) if held_at(Col(table.id, position)) == Col(held.table, own)), None) if own is not None else None
         if at is None:
             return {CURRENCY_OWN}
         read = _read_mask(program, table.id, table, set()) or table.data_mask
-        return {text.strip().upper() for i, text in enumerate(table.texts[at]) if read >> i & 1 and text and table.numbers[column.position][i] is not None}
+        return {CURRENCY_UNSAID if text == UNSAID else text.strip().upper() for i, text in enumerate(table.texts[at]) if read >> i & 1 and text and table.numbers[column.position][i] is not None}
 
     units: dict[Col, set[str]] = {}     # each amount it reads: the currencies it is in
     converted = set()

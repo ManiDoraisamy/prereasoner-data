@@ -6537,6 +6537,93 @@ def test_the_lines_of_a_sheet_laid_out_by_its_items_are_not_read_again():
         compiler._roles_of = read
 
 
+def _priced(rows, codes, **more):
+    """The first table of a sheet compiled with what the marks of its amounts were read to stand for, and of tabs where ``rows`` is a dict."""
+    tabs = rows if isinstance(rows, dict) else {"Sheet1": rows}
+    return compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": name, "rows": held} for name, held in tabs.items()]}), money=codes, **more)
+
+
+def _said(table, name):
+    """What each line of a table holds in the column of that name, None where it holds nothing."""
+    column = next(column for column in table.columns if column.name == name)
+    return [line.cells[column.position].value if column.position in line.cells else None for line in table.lines]
+
+
+QUOTES = [["Supplier", "Region", "Quote"], ["Adda", "North", "£840.00"], ["Bryn", "South", "€910.00"], ["Cato", "North", "£765.00"], ["Dina", "South", "€1,120.00"], ["Evo", "North", "£990.00"]]
+CODES = {"£": "GBP", "€": "EUR", "$": "USD", "US$": "USD"}
+
+
+def test_the_mark_a_text_writes_a_currency_by():
+    """A sign with the letters that say whose it is, or an ISO 4217 code in capitals; and of a column's cells read together what each says alone."""
+    from engine.sheet.values import money_marks, money_written
+    written = {"£840.00": "£", "1.234,56 €": "€", "US$ 5": "US$", "US $5": "US$", "GBP 300": "GBP", "300 GBP": "GBP", "$300 CAD": "CAD", "(€350)": "€", "-$20": "$", "€ 1 234": "€",
+               "": "", "315.50": "", "12 kg": "", "98*": "", "118 (accounting says 11800)": "", "THE 300": "", "gbp 300": "", "45¢": ""}
+    assert {text: money_written(text) for text in written} == written
+    cells = [*written, "£1", "£2,000", "€3.50", "CHF 1'200", "£840.00\nper day"]
+    assert money_marks(cells) == [money_written(cell) for cell in cells], "cells read together say what each says alone"
+    assert money_marks([]) == []
+
+
+def test_the_currency_of_amounts_written_in_several_is_a_column_of_its_own():
+    """Five quotes, three in pounds and two in euros, "add up to 4,625" as bare numbers, and the lowest was the pound quote of 765
+    (made-up sheets, 2026-12-29). Where the cells of one column write several currencies, the currency of each line stands in a
+    column beside the sheet's (engine/sheet/currencies.py), by what each mark was read to stand for. Contrasts: a sheet that
+    writes one, or whose marks all stand for one, a sheet with a column of codes of its own, and one compiled before any mark
+    was read, has no such column."""
+    from engine.sheet.currencies import UNSAID, written_in_several
+    from engine.sheet.names import LABEL, V_TEXT
+    table = _priced(QUOTES, CODES).tabs[0].tables[0]
+    added = table.columns[-1]
+    assert (added.name, added.col, added.role, added.kind, added.of, added.currencies, added.filled, added.distinct) == ("Currency", -1, LABEL, V_TEXT, (2,), True, 5, 2), added
+    assert _said(table, "Currency") == ["GBP", "EUR", "GBP", "EUR", "GBP"] and _said(table, "Quote") == [840.0, 910.0, 765.0, 1120.0, 990.0]
+    cell = table.lines[1].cells[added.position]
+    assert (cell.row, cell.col) == (3, 3), "a line's currency is read off its amount's cell"
+    plain = _priced(QUOTES, None).tabs[0].tables[0]
+    assert [column.name for column in plain.columns] == QUOTES[0] and {mark: len(lines) for mark, lines in written_in_several(plain, 2)[2].items()} == {"£": 2, "€": 2}
+
+    # none where one currency is written, or all marks stand for one, or the sheet has a column of codes
+    swap = lambda **told: [QUOTES[0], *[[name, region, told.get(name, quote)] for name, region, quote in QUOTES[1:]]]     # noqa: E731
+    for rows, why in ((swap(Bryn="£910.00", Dina="£1,120.00"), "one currency"), (swap(Bryn="910.00", Dina="1120"), "plain numbers beside one mark"),
+                      ([QUOTES[0], *[[name, region, quote.replace("£", "$").replace("€", "US$")] for name, region, quote in QUOTES[1:]]], "two marks of one currency"),
+                      ([[*QUOTES[0], "Money"], *[[*line, "gbp" if "£" in line[2] else "eur"] for line in QUOTES[1:]]], "a column of codes of its own")):
+        assert not any(column.currencies for column in _priced(rows, CODES).tabs[0].tables[0].columns), why
+
+    # a plain cell beside two marks is in the currency its header states, else in none that is said; a mark no code was read for stands as written
+    assert _said(_priced(swap(Cato="765.00"), CODES).tabs[0].tables[0], "Currency") == ["GBP", "EUR", UNSAID, "EUR", "GBP"]
+    headed = [["Supplier", "Region", "Quote ($)"], *[[name, region, quote.replace("£", "")] for name, region, quote in QUOTES[1:]]]
+    stated = _priced(headed, CODES).tabs[0].tables[0]
+    assert _said(stated, "Currency") == ["USD", "EUR", "USD", "EUR", "USD"] and not next(column for column in stated.columns if column.name == "Quote ($)").unit, "the dollars its header names are some lines' only"
+    assert _said(_priced(QUOTES, {"£": "GBP"}).tabs[0].tables[0], "Currency") == ["GBP", "€", "GBP", "€", "GBP"]
+
+    # amounts that say the same on every line share one column; those that do not have each their own, by their names
+    fees = [[*QUOTES[0], "Deposit", "Bond"], *[[*line, line[2][0] + "50", ("$90", "$80", "€70", "€60", "€50")[at]] for at, line in enumerate(QUOTES[1:])]]
+    table = _priced(fees, CODES).tabs[0].tables[0]
+    assert [(column.name, column.of) for column in table.columns if column.currencies] == [("Currency", (2, 3)), ("Bond currency", (4,))]
+    assert _said(table, "Bond currency") == ["USD", "USD", "EUR", "EUR", "EUR"]
+    named = _priced([["Supplier", "Currency", "Quote"], *[[name, region, quote] for name, region, quote in QUOTES[1:]]], CODES).tabs[0].tables[0]
+    assert [column.name for column in named.columns if column.currencies] == ["Quote currency"], "a header of the sheet's own keeps its name"
+
+
+def test_tabs_alike_in_two_currencies_say_which_each_is_in():
+    """A tab in pounds beside one alike in euros are read as one table too: its lines each have their currency, and each tab's own
+    amounts, all in one, state it as their unit. Compiling again with what was read, over the compile before it, merges the
+    tabs as that one did."""
+    leeds, vienna = [["Item", "Cost"], ["Desk", "£280.00"], ["Chair", "£95.00"], ["Lamp", "£48.00"]], [["Item", "Cost"], ["Desk", "€310.00"], ["Chair", "€822.00"], ["Lamp", "€120.00"]]
+    before = _priced({"Leeds": leeds, "Vienna": vienna}, None)
+    for model in (_priced({"Leeds": leeds, "Vienna": vienna}, CODES), _priced({"Leeds": leeds, "Vienna": vienna}, CODES, before=before)):
+        family, = model.families
+        assert _said(family.table, "Currency") == ["GBP"] * 3 + ["EUR"] * 3, family.table.columns
+        assert [[(column.name, column.unit) for column in tab.tables[0].columns] for tab in model.tabs] == [[("Item", ""), ("Cost", "GBP")], [("Item", ""), ("Cost", "EUR")]]
+    alike, = _priced({"Leeds": leeds, "York": leeds}, CODES).families
+    assert not any(column.currencies for column in alike.table.columns), "both tabs in pounds"
+
+
+def test_a_sheet_in_several_currencies_is_laid_out_no_other_way():
+    """Laid out by its columns or its groups, its amounts would be added up again, each with no line that says its currency."""
+    from engine.sheet.arranged import tables_shown
+    assert [len(tables_shown(_priced(rows, CODES))) for rows in (QUOTES, [[cell.replace("€", "£") for cell in line] for line in QUOTES])] == [0, 1]
+
+
 TESTS = [
     test_of_two_blocks_that_add_up_the_same_a_total_is_of_the_one_on_its_sheets_side,
     test_a_small_total_of_a_list_in_blocks_side_by_side_is_told_of_its_own_blocks_lines,
@@ -6601,6 +6688,10 @@ TESTS = [
     test_whole_numbers_with_a_mark_between_them_show_what_they_write_or_leave_it_open,
     test_a_column_of_numbers_is_read_as_the_loading_says_its_cells_write,
     test_the_lines_of_a_sheet_laid_out_by_its_items_are_not_read_again,
+    test_the_mark_a_text_writes_a_currency_by,
+    test_the_currency_of_amounts_written_in_several_is_a_column_of_its_own,
+    test_tabs_alike_in_two_currencies_say_which_each_is_in,
+    test_a_sheet_in_several_currencies_is_laid_out_no_other_way,
 ]
 
 if __name__ == "__main__":

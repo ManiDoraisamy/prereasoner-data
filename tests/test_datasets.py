@@ -2295,13 +2295,78 @@ def _time_between(starts, ends, whole) -> list:
     return out
 
 
-def _read_out(view, sheet, said) -> list[str]:
+# the signs money is written by, and the ISO 4217 codes each may stand for: one, or that of one of several countries
+_SIGNS = {"€": "EUR", "£": "GBP", "₹": "INR", "₩": "KRW", "₺": "TRY", "₽": "RUB", "₴": "UAH", "₪": "ILS", "₫": "VND", "฿": "THB", "₱": "PHP", "₦": "NGN", "zł": "PLN", "R$": "BRL",
+          "¥": "JPY CNY", "kr": "SEK NOK DKK ISK", "$": "USD CAD AUD NZD SGD HKD TWD MXN"}
+_SIGN = re.compile(r"R\$|(?<![^\W\d_])(?:zł|kr)(?![^\W\d_])|[$€£₹₩₺₽₴₪₫฿₱₦¥]")
+
+
+def _currency_said(text, heads=False) -> tuple[str, ...]:
+    """The currencies a cell, or a header (``heads``), may say its amount is in, by the ISO 4217 code or the sign it writes ("€1,200",
+    "950 kr", "Fee (USD)"); none where it writes neither. A header's code is in capitals: "All sales" is in no Albanian lek."""
+    from engine.sheet.values import CURRENCY_CODES
+    codes = tuple(word.upper() for word in re.findall(r"[^\W\d_]+", str(text)) if word.casefold() in CURRENCY_CODES and (word.isupper() or not heads))
+    sign = _SIGN.search(str(text))
+    return codes or (tuple(_SIGNS[sign.group()].split()) if sign else ())
+
+
+def _as_uploaded(view, sheet, at, uploads) -> list[list]:
+    """What the uploads (``uploads``, each as a sheet of its own) write in the column at a place of a sheet: for each of its lines,
+    the cells there of the lines of its own upload that say what it says in every column of that upload the sheet shows, one cell but
+    where lines are alike. A line of several sheets read together is the line of the one it names (_stack)."""
+    (headers, rows, _lines), (tab, _together) = sheet, _stack(view)
+    chip, by_upload, out = headers[at][0], defaultdict(list), [[] for _row in rows]
+    for line, row in enumerate(rows):
+        by_upload[chip if chip in uploads or tab is None else str(row[tab])].append(line)
+    for upload, lines in by_upload.items():
+        own_headers, own_rows, _held = uploads.get(upload) or ([], [], 0)
+        there = {_masked(head): place for place, (_chip, head) in reversed(list(enumerate(own_headers)))}
+        there |= {_folded(head): place for place, (_chip, head) in reversed(list(enumerate(own_headers)))}
+        pairs = [(place, there.get(_folded(head), there.get(_masked(head)))) for place, (of, head) in enumerate(headers) if of == chip and _masked(head) in there]
+        if at not in dict(pairs):
+            continue
+        shown, written = _both([rows[line] for line in lines], own_rows, pairs)
+        cells = defaultdict(list)
+        for read, row in zip(written, own_rows):
+            cells[read].append(row[dict(pairs)[at]])
+        for line, read in zip(lines, shown):
+            out[line] = cells.get(read, [])
+    return out
+
+
+def _in_their_currencies(view, sheet, at, amount, uploads) -> list[str]:
+    """What a sheet breaks of a column that says which currency each line's amount is in (engine/sheet/currencies.py): the one the
+    amount's own cell writes in its upload (_as_uploaded), or, of a number alone, its header, and "not stated" where neither writes one;
+    and one sign stands for one currency on every line. Of two tabs, one in euros and one in dollars, each with an amount of 100,
+    the euro line does not show dollars because the other tab holds a 100 of them."""
+    from engine.sheet.currencies import UNSAID
+    (headers, rows, _lines), stands = sheet, {}
+    for row, cells in zip(rows, _as_uploaded(view, sheet, amount, uploads)):
+        shown = str("" if row[at] is None else row[at]).strip()
+        if _cell(row[amount]) is None:
+            continue
+        for cell in cells:
+            text = cell if _currency_said(cell) else headers[amount][1]
+            said, sign = _currency_said(text, heads=text is not cell), _SIGN.search(str(text))
+            if shown == UNSAID if not said else shown in said and (sign is None or stands.setdefault(sign.group(), shown) == shown):
+                break
+            if not said and shown and shown in str(cell):     # a mark read to stand for no currency, which keeps its own words
+                break
+        else:
+            return [f"{view.get('name')}: {headers[at][1]!r} reads {row[at]!r} where {headers[amount][1]} reads {row[amount]!r}, written {', '.join(map(repr, cells)) or 'on no line of its upload'}"]
+    return []
+
+
+def _read_out(view, sheet, said, uploads) -> list[str]:
     """What a sheet breaks of the columns it reads out of others' cells: the figure "60" of "45 kW (60 hp)", a person's first
     and last name as one, what a footnote says of a cell, the time from one to another ("Ended − Started", _time_between). The cells
     each is read from stand on the sheet, and each of its own is a figure or the words its line's cells there write, both names
-    of a person whole, or, of a noted cell, words the uploads say (``said``: every text of them). Until 2026-12-25 the hp of an
-    engine was "looked up" in the European Central Bank's rates by its sheet, and until the day after each right length was
+    of a person whole, or, of a noted cell, words the uploads say (``said``: every text of them). An amount's currency is what its
+    own cell writes in the upload (``uploads``, _in_their_currencies), which the sheet shows as the figure alone. Until 2026-12-25 the
+    hp of an engine was "looked up" in the European Central Bank's rates by its sheet, and until the day after each right length was
     refused, as no words of the two moments it lies between."""
+    from engine.sheet.currencies import UNSAID
+    from engine.sheet.values import CURRENCY_CODES
     name, (headers, rows, lines) = view.get("name"), sheet
     broken = []
     for at, badge in enumerate(view.get("column_provenance") or []):
@@ -2314,6 +2379,9 @@ def _read_out(view, sheet, said) -> list[str]:
             continue
         noted = str(badge["operation"]).endswith(" and the sheet's notes")
         CHECKED["cells read out of others"] += 1
+        if any(str(row[at]) == UNSAID or str(row[at]).isupper() and str(row[at]).casefold() in CURRENCY_CODES for row in rows):
+            broken += [one for place in places for one in _in_their_currencies(view, sheet, at, place, uploads)]
+            continue
         if len(sources) == 2 and head == " − ".join(sources):
             for row, length in zip(rows, _time_between([row[places[1]] for row in rows], [row[places[0]] for row in rows], lines <= len(rows))):
                 text = str(row[at] or "").strip()
@@ -3587,7 +3655,7 @@ def sheet_contract(response, tables, truth=None, *, evidence=None, headless=0) -
             places[name] = _places(sheet[1], beside=[at for at, (_chip, head) in enumerate(sheet[0]) if re.fullmatch(r"Heading \d+", head)]) if op == "arrange" else places[read[0]]
         broken += _looked_up(view, sheet, held, truth)
         if op == "convert":
-            broken += _read_out(view, sheet, said)
+            broken += _read_out(view, sheet, said, {upload: drawn[upload] for upload in whole})
         if op in ("sort", "topn") and (view.get("inputs") or [None])[0] in drawn:
             ordered = view["inputs"][0]
             grouping = views_by.get(ordered)

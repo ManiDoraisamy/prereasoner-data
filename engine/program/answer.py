@@ -50,6 +50,7 @@ from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog, as_stored
 from engine.program.closed import (ANSWERED, CONVERT_SURE, CURRENCY_ASKED_MOST, ERRED, KINDS_CLOCK, WARNED, AnswerChoice, AskedOn, asked_on, asked_on_record, answer_key, asked_rows, choice_record, clock_fields, clock_record, column_asked, choice_told, choose_answer, column_marks, column_records, CONVERT_OFFER, convert_record, cells_record, cells_way, figures_fields, figures_record, group_line_records, group_records, group_values, items_way, listing_marks, listing_records, own_lines, peer_records, peers_read,
                                    side_record, sided_fields, with_further_options, fused_reading, absence_record, amount_record, currencies_said, currency_days, currency_record, asked_part_record, asked_size_record, shared_record, shared_told, held_record, held_sheet, holds_record, unheld, kinds_record, lists_record, marked_beside, marked_fields, marked_kind, marks_record, names_read, names_record, none_record, other_scale_questions, note_line, note_record, says_note, stated_record, none_texts, order_record, reading_record, said_record, scale_record, suffix_powers, suffix_records, table_scales, column_units, unit_record, step_records, steps_read, time_records, times_said, tie_record, weekday_record, part_record, compared_record, COMPARED,
                                    left_record, left_text_record, left_texts, leftover_record, limited_record, changes_told, takes_several_columns, two_figures_stand, worked_record, formula_record, other_formulas_record, stands_record, each_column, several_record, heading_record, headings_read, lines_of_the_list, lines_that_add_up, says_denied, settled_as_asked, settled_by_currency, settled_by_table, signed_record, sorted_record, tables_record, tied_record, together_record, twins_record, whole_record, yes_record, yes_said, line_step_read, lines_record, numbers_record, numbers_said, written_record, value_set_question, units_record, held_units_record, api_scores, line_cells_record, among_record, without_other_years)
+from engine.program.closed import money_codes, money_records, tallies_told, tally_records
 from engine.program.dates import typed_dates
 from engine.program.decoder import NOTHING_MOST, Decoded, Decoder, unstated
 from engine.program.index import index_of, stated_probability, words_of
@@ -107,6 +108,7 @@ class Prepared:
     # reads it (_in_any_layout); the tables of those it reads are then held in ``catalog`` by their ids
     arranged: Mapping[str, "Prepared"] = field(default_factory=dict)
     way: str = ""        # the way these tables are laid out anew (one of ``arranged``); none for a workbook as it lies
+    tallies: dict[str, frozenset[str]] = field(default_factory=dict)     # {table id: the folded headers of its columns whose numbers are no money, where its lines name their currency} (tallies_of)
 
     @cached_property
     def powers(self) -> frozenset[int]:
@@ -239,7 +241,9 @@ def prepare(workbook: WorkbookPayload) -> Prepared:
     columns it makes numbers. Typing dates moves nothing the calls beside it read, each a function of its own that says
     what it asks: the names the lines go by (names_of), the units of the figures (scales_of), the texts that say there is
     none and those for what is left over (nones_of, leftovers_of), the values that stand for several others (groups_of),
-    the cells that list several things (listings_of), the letters after numbers (suffixes_of), the headings that hold one
+    the cells that list several things (listings_of), the letters after numbers (suffixes_of), the
+    currencies a column's amounts are written in where they are several (money_of), which
+    numbers are no money where the lines name their currency (tallies_of), the headings that hold one
     sort of thing (peers_of), the times (times_of), and the lines that may be totals or headings (lines_of). A sheet that
     holds nothing of the kind asks nothing. Once all have answered, only the tabs of which something was read that the
     compile takes are compiled again (compile_workbook's before), once, and a tab compiled again for its columns alone
@@ -264,6 +268,8 @@ def prepare(workbook: WorkbookPayload) -> Prepared:
         grouped = beside.submit(contextvars.copy_context().run, groups_of, catalog, asked)
         listed = beside.submit(contextvars.copy_context().run, listings_of, catalog)
         suffixed = beside.submit(contextvars.copy_context().run, suffixes_of, catalog)
+        paid = beside.submit(contextvars.copy_context().run, money_of, catalog)
+        tallied = beside.submit(contextvars.copy_context().run, tallies_of, catalog)
         headed = beside.submit(contextvars.copy_context().run, peers_of, model)
         timed = beside.submit(contextvars.copy_context().run, times_of, catalog)
         doubtful = beside.submit(contextvars.copy_context().run, lines_of, workbook, model)
@@ -273,7 +279,8 @@ def prepare(workbook: WorkbookPayload) -> Prepared:
                                                                     left_over.result(), headed.result(), timed.result())
         people, named = whose.result()
         kept, summed, headings = doubtful.result()
-    if typed or groups or lists or suffixes or people or times or kept or summed or headings:
+        money, tallies = paid.result(), tallied.result()
+    if typed or groups or lists or suffixes or people or times or kept or summed or headings or money:
         # its own span, apart from the first compile's: the [timing] line tells the first compile from the one again,
         # and counts the tabs compiled again and what made them (the texts typed as dates, the key columns grouped, the
         # columns read as lists, those whose numbers have letters after them, those of times). The first catalog is read
@@ -281,7 +288,7 @@ def prepare(workbook: WorkbookPayload) -> Prepared:
         # model goes before its second is built.
         catalog = None
         with span("program_compile_again"):
-            again = compile_workbook(workbook, typed, before=model, groups=groups, roles=roles, release=True, lists=lists, suffixes=suffixes, people=people, times=times, kept=kept, headings=headings, summed=summed)
+            again = compile_workbook(workbook, typed, before=model, groups=groups, roles=roles, release=True, lists=lists, suffixes=suffixes, people=people, times=times, kept=kept, headings=headings, summed=summed, money=money)
             catalog = Catalog.from_model(again)
         count("program_compile_again_tabs", sum(1 for first in model.tabs if first is None))
         count("dates_typed", len(typed))
@@ -293,13 +300,14 @@ def prepare(workbook: WorkbookPayload) -> Prepared:
         count("kept_line_tabs", len(kept))
         count("summed_line_tabs", len(summed))
         count("heading_tabs", len(headings))
+        count("money_marks", len(money))
         model = again
     if clocks:
         catalog.lay_clocks(clocks)
-    ways = ArrangedWays(workbook, model, catalog, typed, scales, asked, nones, leftovers, peers, units, clocks)
+    ways = ArrangedWays(workbook, model, catalog, typed, scales, asked, nones, leftovers, peers, units, clocks, tallies)
     if peers:
         ways.get(BY_CELL)
-    return prepare_catalog(catalog, typed, scales=scales, groups=groups, nones=nones, leftovers=leftovers, lines_named=named, units=units, arranged=ways)
+    return prepare_catalog(catalog, typed, scales=scales, groups=groups, nones=nones, leftovers=leftovers, lines_named=named, units=units, arranged=ways, tallies=tallies)
 
 
 class ArrangedWays(Mapping):
@@ -322,9 +330,10 @@ class ArrangedWays(Mapping):
     where a call of its own fails; the next question that reads it asks again."""
 
     def __init__(self, workbook: WorkbookPayload, model, catalog: Catalog, typed: dict[str, str], scales: dict[str, int], asked: dict[str, dict],
-                 nones: dict[str, tuple[str, ...]], leftovers: dict[str, tuple[str, ...]], peers: dict[tuple[str, int], frozenset[int]], units: dict[str, dict[str, int]], clocks: Mapping[str, int]):
+                 nones: dict[str, tuple[str, ...]], leftovers: dict[str, tuple[str, ...]], peers: dict[tuple[str, int], frozenset[int]], units: dict[str, dict[str, int]], clocks: Mapping[str, int],
+                 tallies: dict[str, frozenset[str]]):
         self._shown, self._formats, self._name = tables_shown(model), formats_of(workbook), workbook.name
-        self._typed, self._scales, self._asked, self._nones, self._leftovers, self._peers, self._units, self._clocks = typed, scales, asked, nones, leftovers, peers, units, clocks
+        self._typed, self._scales, self._asked, self._nones, self._leftovers, self._peers, self._units, self._clocks, self._tallies = typed, scales, asked, nones, leftovers, peers, units, clocks, tallies
         self._sure = {(table.tab, table.index): min((column.sure for column in table.columns), default=1.0) for table in self._shown}
         self._ids = {(table.table.tab, table.table.index): table.id for table in catalog.tables if table.kind == KIND_TABLE}
         self._made: dict[str, Prepared] = {}
@@ -381,7 +390,8 @@ class ArrangedWays(Mapping):
         cells = {fold(table.columns[table.cell_column].name): unsaid for table in catalog.tables if unsaid and table.cell_column is not None}
         of_table = {table.id: self._ids[(table.layout.tab, table.layout.index)] for table in catalog.tables}
         return replace(prepare_catalog(catalog, self._typed, scales={at: self._scales.get(held, 0) for at, held in of_table.items()}, groups=groups, nones={**self._nones, **cells},
-                                       leftovers=self._leftovers, units={at: self._units[held] for at, held in of_table.items() if held in self._units}), way=way)
+                                       leftovers=self._leftovers, units={at: self._units[held] for at, held in of_table.items() if held in self._units},
+                                       tallies={at: self._tallies[held] for at, held in of_table.items() if held in self._tallies}), way=way)
 
 
 def marks_of(model: SheetModel) -> dict[str, dict[int, tuple[str, float]]]:
@@ -413,6 +423,19 @@ def scales_of(catalog: Catalog) -> tuple[dict[str, int], dict[str, dict[str, int
         figures, apart, asked = unit_record(catalog, fields, keys)
         units = column_units(decide(figures, apart).fields, asked) if apart else {}
         return table_scales({**fields, **others.result().fields}, keys), units
+
+
+def tallies_of(catalog: Catalog) -> dict[str, frozenset[str]]:
+    """{table id: the folded headers of its columns whose numbers are no money} of the tables whose lines name their currency
+    in a column of codes (closed.tally_records): one Decisions call of up to CURRENCY_ASKED_MOST columns, LOADING_CALLS at a
+    time, none for a workbook with no such table. Raises LLMUnavailable."""
+    records = tally_records(catalog)
+    if not records:
+        return {}
+    with span("decisions_tallies"), ThreadPoolExecutor(max_workers=min(LOADING_CALLS, len(records))) as pool:
+        calls = [pool.submit(contextvars.copy_context().run, decide, state, questions) for state, questions, _told in records]
+        read = [tallies_told(call.result().fields, told) for call, (_state, _questions, told) in zip(calls, records)]
+    return {table_id: frozenset().union(*(one.get(table_id, ()) for one in read)) for table_id in dict.fromkeys(table_id for one in read for table_id in one)}
 
 
 def nones_of(catalog: Catalog) -> dict[str, tuple[str, ...]]:
@@ -586,6 +609,12 @@ def suffixes_of(catalog: Catalog) -> dict[str, dict[int, dict[str, int]]]:
     return out
 
 
+def money_of(catalog: Catalog) -> dict[str, str]:
+    """{a mark by which cells write a currency: the ISO 4217 code it stands for}, of a workbook a column of whose amounts is
+    written in several (closed.money_records, money_codes); any other asks nothing. Raises LLMUnavailable."""
+    return {mark: code for fields, keys in _columns_read(money_records(catalog), "currency_mark") for mark, code in money_codes(fields, keys).items()}
+
+
 def peers_of(model) -> dict[tuple[str, int], frozenset[int]]:
     """{(tab, a table's place in it): the sheet columns that hold one sort of thing each, under headings that say whose or
     when it is} of the workbook's tables (closed.peer_records, peers_read); a workbook with no two columns of words in a
@@ -647,14 +676,15 @@ def prepare_catalog(catalog: Catalog, typed: dict[str, str] | None = None, linke
                     scales: dict[str, int] | None = None, groups: dict[str, dict[int, dict[str, float]]] | None = None,
                     arranged: Mapping[str, Prepared] | None = None, nones: dict[str, tuple[str, ...]] | None = None,
                     leftovers: dict[str, tuple[str, ...]] | None = None, lines_named: dict[str, int] | None = None,
-                    units: dict[str, dict[str, int]] | None = None) -> Prepared:
+                    units: dict[str, dict[str, int]] | None = None, tallies: dict[str, frozenset[str]] | None = None) -> Prepared:
     """A compiled workbook's catalog ready for questions: the decoder warmed and each table's targets listed. typed: the
     text dates its compile read; linked: the column pairs its keys link (engine/program/connected.py), to which the
     pairs a family table shares with the tabs it merges are added (family_columns); scales: each table's unit of
     magnitude, and units each number column's own where they differ (scales_of); groups: the values its compile set apart as standing for several of their column's others
     (groups_of); arranged: the ways its tables are laid out anew (ArrangedWays), the same of every request's form of it;
     nones and leftovers: the texts that say there is none and those of what is left over, by their column's header
-    (nones_of, leftovers_of), told of every column so headed; lines_named: the column that names each table's lines (names_of)."""
+    (nones_of, leftovers_of), told of every column so headed; lines_named: the column that names each table's lines (names_of);
+    tallies: the columns whose numbers are no money (tallies_of), which a column a key copies is as its own is."""
     for table in catalog.tables:
         table.scale = (scales or {}).get(table.id, table.scale)
         if own := (units or {}).get(table.id):
@@ -676,11 +706,14 @@ def prepare_catalog(catalog: Catalog, typed: dict[str, str] | None = None, linke
     for table_id, position in (*catalog.conversions, *catalog.identities) if any(table.scale or table.units for table in catalog.tables) else ():
         if table_id in catalog.by_id and (power := written_in(table_id, position)) != catalog.table(table_id).scale_of(position):
             catalog.table(table_id).units[position] = power
+    for table in catalog.tables if tallies else ():
+        roots = [catalog.identities.get((table.id, position), (table.id, position)) for position in range(len(table.columns))]
+        table.tallies = frozenset(position for position, (root, at) in enumerate(roots) if root in catalog.by_id and fold(catalog.table(root).columns[at].name) in tallies.get(root, ()))
     with span("program_prepare"):
         decoder = Decoder(catalog)
         decoder.warm()
         targets = workbook_targets(catalog)
-    return Prepared(catalog, decoder, targets, dict(typed or {}), linked | family_columns(catalog), dict(scales or {}), dict(units or {}), dict(groups or {}), dict(nones or {}), dict(leftovers or {}), dict(lines_named or {}), {} if arranged is None else arranged)
+    return Prepared(catalog, decoder, targets, dict(typed or {}), linked | family_columns(catalog), dict(scales or {}), dict(units or {}), dict(groups or {}), dict(nones or {}), dict(leftovers or {}), dict(lines_named or {}), {} if arranged is None else arranged, tallies=dict(tallies or {}))
 
 
 def convert_said(question: str, catalog: Catalog, targets: Sequence[str], active_sheet: str | None = None) -> dict[str, float]:
@@ -805,7 +838,7 @@ def _listing(question: str, prepared: Prepared, tables: RequestTables, fused, in
     if listed:
         filled = {term.coordinate for candidate in listed for term in candidate.verified.scored.contributions}
         state, questions = choice_record(catalog, question, list(zip(lines, asked)), in_view,
-                                         [candidate.verified.scored.program for candidate in listed], {**choice_told(filled, fused.reading.scores, catalog), **(told or {})})
+                                         [candidate.verified.scored.program for candidate in listed], {**choice_told(filled, fused.reading.scores, catalog, listed[0].verified.scored.program), **(told or {})})
     return _Listing(listed, lines, answers, state, questions, decoded)
 
 

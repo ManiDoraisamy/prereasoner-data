@@ -12176,8 +12176,91 @@ def test_what_stands_beside_an_answer_warns_of_it_and_sends_none_to_its_retry() 
     assert (warned.kind, warned.unheld) == (WARNED, "whose") and (erred.kind, erred.unheld) == (ERRED, ""), (warned.kind, warned.unheld, erred.kind, erred.unheld)
 
 
+def test_a_sheet_in_several_currencies_says_that_a_figure_of_them_is_one_for_each() -> None:
+    """The total of each currency stood first on the list of "what do the quotes add up to?", and the choice held it at 0.43 and none of
+    the readings at 0.55, while the holding call held the sheet to give no such total at 0.73, so the retry added pounds and
+    euros up (made-up sheets, 2026-12-29). The choice is told so where the reading that leads its list gives its figure, or its
+    order, for each currency (engine/program/closed.py choice_told), and the holding call of a table whose amounts are in several,
+    by a column of codes or in the cells (held_sheet); beside a column of codes the lines are ranked as they stand, and it is told of totals and
+    averages alone. Contrasts: a list that a reading of plain numbers leads is told nothing, on the same sheet, nor is anything
+    of a sheet in one currency."""
+    from engine.program.closed import CURRENCIES_ENDS, CURRENCIES_FIGURES, CURRENCIES_HELD, CURRENCIES_RULE, CURRENCIES_TOLD
+    quotes = [["Supplier", "Region", "Quote", "Days"], ["Adda", "North", "£840.00", 4.0], ["Bryn", "South", "€910.00", 9.0], ["Cato", "North", "£765.00", 6.0], ["Dina", "South", "€1,120.00", 5.0], ["Evo", "North", "£990.00", 12.0]]
+    alone = [[str(cell).replace("€", "£") if isinstance(cell, str) else cell for cell in row] for row in quotes]
+    coded = [[*quotes[0], "Money"], *[[*row[:2], float(row[2][1:].replace(",", "")), row[3], "EUR" if "€" in row[2] else "GBP"] for row in quotes[1:]]]
+    _use_fake_reader()
+
+    def codes(_name, question, state):
+        """What the loading reads each mark to stand for."""
+        marks = [mark for table in state.get("tables", ()) if isinstance(table, dict) for mark in table.get("lines by mark", ())]
+        return next(({{"£": "GBP", "€": "EUR"}[mark]: 0.99} for mark in marks if f'written with "{mark}"' in question["instructions"]), {})
+
+    def told(rows, name, question, wanted):
+        """(the answer, what each choice was told of currencies, what the holding call was)"""
+        prepared = _as_it_lies(_with_transport(FakeTransport(codes), lambda: prepare(_workbook(rows, name=name))))
+        transport = FakeTransport(_counting_rule(wanted))
+        said = _with_transport(transport, lambda: answer(question, prepared, RequestTables(prepared.catalog)))
+        choices = [json.loads(body["input"][len("STATE:\n"):]).get(CURRENCIES_TOLD) for body in transport.bodies if "reading" in body["questions"]]
+        return said, choices, [table.get(CURRENCIES_TOLD) for table in prepared.holds]
+    total = {"form": "agg", "aggregate": "sum", "measure": "Quote", "answer_type": "number"}
+    lowest = {"form": "rank", "measure": "Quote", "direction": "lowest", "entity": "line", "answer_type": "name", "shown": "Supplier"}
+    rule = CURRENCIES_RULE.format(asked=CURRENCIES_ENDS) + "."
+    for question, wanted, read_as, rows in (("what do the quotes add up to?", total, 'the total of Quote for each Currency on "Quotes"', (("GBP", 2595.0), ("EUR", 2030.0))),
+                                            ("which supplier has the lowest quote?", lowest, 'for each Currency on "Quotes", Supplier of the line with the lowest Quote', (("EUR", "Bryn", 910.0), ("GBP", "Cato", 765.0)))):
+        said, choices, held = told(quotes, "Quotes", question, wanted)
+        assert said.read_as == read_as and said.rows == rows and choices and set(choices) == {rule}, (said.read_as, said.rows, choices)
+        assert held == [CURRENCIES_RULE.format(asked=CURRENCIES_ENDS) + CURRENCIES_HELD + "."], held
+        said, choices, held = told(alone, "Pounds", question, wanted)
+        assert set(choices) == {None} == set(held) and "Currency" not in said.read_as, (said.read_as, choices, held)
+    said, choices, held = told(quotes, "Quotes", "how many days do they take in all?", {**total, "measure": "Days"})
+    assert said.rows == ((36.0,),) and set(choices) == {None} and held != [None], (said.read_as, choices, held)
+    # beside a column of codes a total is given for each currency, and the lines are ranked as they stand
+    said, choices, held = told(coded, "Coded", "what do the quotes add up to?", total)
+    assert said.rows == (("GBP", 2595.0), ("EUR", 2030.0)) and set(choices) == {rule} and held == [CURRENCIES_RULE.format(asked=CURRENCIES_FIGURES) + CURRENCIES_HELD + "."], (said.read_as, choices, held)
+    said, choices, _held = told(coded, "Coded", "which supplier has the lowest quote?", lowest)
+    assert said.rows == (("Cato", 765.0),) and set(choices) == {None}, (said.read_as, said.rows, choices)
+
+
+SENT = [["Shipment", "To", "Weight (kg)", "Boxes", "Charge", "Duty (USD)", "Currency"], ["S-1", "Leith", 14.5, 2, 61, 5, "GBP"], ["S-2", "Porto", 8, 1, 44, 3.5, "EUR"], ["S-3", "Boston", 5, 1, 88, 7, "USD"], ["S-4", "Leith", 31, 5, 120, 12, "GBP"]]
+
+
+def test_numbers_beside_a_column_of_codes_are_told_from_money_once_at_the_loading() -> None:
+    """No cell tells kilos from pounds where a column of codes names each line's currency, and both were given for each
+    currency (made-up shipments, 2026-12-29). What each column's numbers are is asked once when the workbook is prepared:
+    a question a header of each schema, beside its first figures and the table's cells, and a column that states its
+    currency is not asked of. What is held to be no money (closed.TALLY_FLOOR) is so in every table that heads it so, in
+    the sheet's other layouts and in the table that reads tabs alike as one. Contrastive: money, and a column the call is
+    unsure of or leaves unanswered, stay in the currency of their line. Negative: a sheet whose lines name one currency, or
+    none, is asked nothing."""
+    from engine.program.closed import tallies_told, tally_records
+    from engine.program.index import index_of
+    from engine.sheet.names import V_NUMBER
+    catalog = _catalog(SENT, name="Jan", more=[{"name": "Feb", "rows": SENT}])
+    [(state, questions, told)] = tally_records(catalog)
+    ids = tuple(table.id for table in catalog.tables)
+    assert list(told.values()) == [(ids, "weight (kg)"), (ids, "boxes"), (ids, "charge")], told
+    assert questions["k00"]["instructions"] == 'Each row of table s00 names a currency in its column "Currency". What are the numbers of its column "Weight (kg)" (14.5, 8, 5, ...)?', questions
+    assert list(questions["k00"]["criteria"]) == ["money", "other", NONE] and state["tables"]["s00"]["columns"][-1] == {"header": "Currency", "cells": ["GBP", "EUR", "USD"]}, state
+    assert tallies_told({"k00": {"other": 0.97}, "k01": {"other": 0.5, "money": 0.4}, "k02": {"money": 0.98, "other": 0.01}}, told) == {at: {"weight (kg)", "boxes"} for at in ids}
+    assert tallies_told({"k00": {"other": 0.49, NONE: 0.5}}, told) == {} == tallies_told({}, told), "unsure, or unanswered"
+    for others in ([[*row[:6], "GBP" if at else "Currency"] for at, row in enumerate(SENT)], [row[:6] for row in SENT]):
+        assert tally_records(_catalog(others, name="Jan")) == [], others[1]
+
+    said = lambda name, question, state: {"other": 0.97} if name[:1] == "k" and any(f'column "{header}"' in question["instructions"] for header in ("Weight (kg)", "Boxes")) else {}     # noqa: E731
+    transport = FakeTransport(said)
+    prepared = _with_transport(transport, lambda: prepare(_workbook(SENT, name="Jan", more=[{"name": "Feb", "rows": SENT}])))
+    assert sum('names a currency in its column' in question["instructions"] for body in transport.bodies for question in body["questions"].values()) == 3, "once a header, at the loading"
+    assert len(prepared.catalog.tables) == 3 and all(table.tallies == {at for at, column in enumerate(table.columns) if column.name in ("Weight (kg)", "Boxes")} and len(table.tallies) == 2 for table in prepared.catalog.tables), [(table.id, table.tallies) for table in prepared.catalog.tables]
+    under = [["To", "Boxes", "Charge", "Currency"], ["March", None, None, None], ["Leith", 2, 61, "GBP"], ["Porto", 1, 44, "EUR"], ["April", None, None, None], ["Leith", 1, 88, "USD"], ["Porto", 5, 120, "GBP"]]
+    alone = _with_transport(FakeTransport(said), lambda: prepare(_workbook(under, name="Jan")))
+    [laid] = _with_transport(FakeTransport(said), lambda: [table for table in alone.arranged["with headings"].catalog.tables if index_of(table).currency_column is not None])
+    boxes, charge = (Col(laid.id, next(at for at, column in enumerate(laid.columns) if column.name == header)) for header in ("Boxes", "Charge"))
+    assert laid.columns[boxes.position].kind == V_NUMBER and [index_of(laid).stated_currency(held) for held in (boxes, charge)] == ["", None], laid.tallies
+
+
 TESTS = [
     test_what_stands_beside_an_answer_warns_of_it_and_sends_none_to_its_retry,
+    test_a_sheet_in_several_currencies_says_that_a_figure_of_them_is_one_for_each, test_numbers_beside_a_column_of_codes_are_told_from_money_once_at_the_loading,
     test_a_line_that_adds_up_others_is_asked_by_its_name_at_the_loading, test_a_line_kept_in_its_list_leaves_others_to_be_asked_of, test_a_line_the_sheet_holds_a_record_is_one_where_the_loading_lays_it_out_anew, test_a_label_alone_on_its_line_is_asked_at_the_loading_whether_it_heads_the_lines_under_it,
     test_a_figure_for_each_heading_is_of_its_lines_and_not_of_their_total,
     test_a_figure_asked_of_the_top_group_stands_first_in_its_answer, test_a_label_holding_a_digit_is_no_number,

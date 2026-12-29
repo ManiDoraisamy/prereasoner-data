@@ -513,7 +513,11 @@ Only the retry (step 8 below) runs a query a model wrote.
    (`suffix_records`) or hold one kind of thing under several headings (`peer_records`); which column names a table's lines
    and which two hold a person's name (`names_record`); which lines are totals on little arithmetic, which lone labels
    are headings and which lines of marks beside a number are lines of the list (`tied_record`, then `heading_record`); which texts say that there is none (`none_record`), and which lines
-   are for what is left over beside the things a column names (`left_record`, `left_text_record`). The tabs an answer
+   are for what is left over beside the things a column names (`left_record`, `left_text_record`); and, where the cells of
+   one column of numbers write several currencies, what each mark stands for (`money_records`: each line's currency is then a
+   column more beside its amounts, `engine/sheet/currencies.py`, and a figure of them is one for each); and, where a column
+   of currency codes names each line's, which columns beside it hold no money (`tally_records`: one figure whatever
+   currency the lines name). The tabs an answer
    touches are compiled again, once, but one told only in which column the times another column ends at began: the lengths
    between the two are a column more (`compiler.add_lengths`). Each small table is laid out the other ways a person reads it as well
    (`engine/sheet/arranged.py`, a preparation a way: `Prepared.arranged`), a way when a question first reads it
@@ -544,7 +548,7 @@ Only the retry (step 8 below) runs a query a model wrote.
    sets (`convert_said`; the likeliest is offered from 0.1, `convert_target`). A question that wants one asks the sheet, once a
    workbook, which currency each of its columns of numbers is in and which of its days its amounts are of (`currencies_of`):
    one currency for the whole column ("Price (EUR)", "$1,240.00"), each line's own, another, none the sheet names, or no
-   money at all. The rates of those days are read then, and the converted columns join
+   money at all. Amounts whose own cells write several ("£840.00", "€910.00") are each in what their cell writes. The rates of those days are read then, and the converted columns join
    ("amount → USD", the rate of the line's currency on the line's day, today's where its amounts are of no day or of one still to
    come), stating the currency as their unit. The connected workbook is prepared once per what its links reach (`connected_workbook`),
    and a value a key and its column both hold is read as one value in the value sets. A database with no linker (an
@@ -702,9 +706,9 @@ The served response carries `read_as`, the chosen program's plain reading, which
 `likely_wrong`, `very_likely_wrong`; a retried answer is `likely_correct`), the choice's `confidence`, and the reason
 its icon opens on. Each level has its own icon (`web/public/lib/turn-renderer.js` `renderCheck`, in the web rail, the
 Sheets sidebar and the Excel pane); a likely-wrong, very-likely-wrong or retried answer offers the Retry; the reply
-is the answer alone. A total or average of a named column whose cells are not all
-numbers is refused naming them (`engine/query_contract.unreadable_operand`) before the reader reads it
-(`KnowledgeQuery.serve`). That nobody or nothing is so, and that a cell is blank, are answers like any other: a reading no line meets
+is the answer alone. A total or average of a named column some of whose cells hold a figure the sheet compiler reads as no
+number ("118 (accounting says 11800)") is refused naming those cells before the reader reads it (`KnowledgeQuery._measure_refusal`;
+`engine/query_contract.unreadable_operand` finds the column a question names). That nobody or nothing is so, and that a cell is blank, are answers like any other: a reading no line meets
 returns no row and one whose cells are blank a row of blanks (`engine/program/execute.py` `_displayed`, `blank_cell_shown`), the late
 lists hold the three likeliest of them, worded so for the choice (`engine/program/closed.py` `NOTHING_SO`, `CELL_BLANK`), and the reply
 says "None: no row matches." or "Not recorded" (`engine/answer_presentation.py` `terminal_reply`). The lines an answer leaves out because the cell its link reads matched nothing are named in its reply

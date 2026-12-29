@@ -357,6 +357,31 @@ def _unit_against(text: str) -> re.Match | None:
     return m if m is not None and (m.re is _LED or uncased(m["unit"][0])) else None
 
 
+_MONEY_MARK = re.compile(rf"(?:(?<!{_LETTER})(?:[A-Z]{{1,3}}\s|{_LETTER}{{0,3}}))?{_SIGN_OF_MONEY}")
+_THREE_CAPITALS = re.compile(rf"(?<!{_LETTER})[A-Z]{{3}}(?!{_LETTER})")
+_BESIDE_DIGITS = {at: None for at in range(0x2100) if unicodedata.category(chr(at)) in ("Nd", "Pd", "Pe", "Po", "Ps", "Sm") and chr(at) != "/"}
+
+
+def money_written(text: str) -> str:
+    """The mark a text writes a currency by: a sign with the letters that say whose, no space between them ("€" of "1.234,56
+    €", "US$" of "US $5"), or an ISO 4217 code in capitals where it writes no sign, or no other letters beside one ("GBP"
+    of "GBP 300", "CAD" of "$300 CAD"); empty where it writes neither."""
+    text = _plainly(text)
+    sign = _MONEY_MARK.search(text)
+    code = next((code for code in _THREE_CAPITALS.findall(text) if code.casefold() in CURRENCY_CODES), "")
+    return code if sign is None or code and sum(map(str.isalpha, text)) == len(code) else "".join(sign[0].split())
+
+
+def money_marks(cells: Sequence[str]) -> list[str]:
+    """The mark each of a column's cells writes its currency by (money_written). The cells are read together, once for each
+    way they write something beside their digits: nearly every one of a column writes the same, or nothing."""
+    text = "\n".join(cells)
+    if text.count("\n") >= len(cells):
+        text = "\n".join(" ".join(cell.split()) for cell in cells)
+    read: dict[str, str] = {}
+    return [read[beside] if beside in read else read.setdefault(beside, money_written(beside)) for beside in text.translate(_BESIDE_DIGITS).split("\n")] if cells else []
+
+
 def led_quantity(text: str, mark: str = POINT) -> tuple[float, str, bool] | None:
     """A number with a few letters before it or against it: (the number, the letters as written, whether its writing says it
     is an amount), or None. What stands so names a thing as often as a unit ("T 12", "Wk 4", "10月", "Sec. 4.12"), so a

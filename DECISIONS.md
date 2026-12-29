@@ -5,6 +5,94 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## Beside a column of currency codes only money is given for each currency (2026-12-29)
+
+A sheet of shipments charged in pounds, euros and dollars names each line's currency in a column of its own, and every number
+beside it was given for each currency: units of each product were split so, and, once the choice was told that a total of
+amounts in several currencies is one for each (the entry below), "What is the total weight of all shipments?" was three
+weights and "How many hours were worked in all?" three figures too, each likely correct. The forms that give no figure for each currency
+were offered of no number there: no average over groups but a bare one of all currencies, no gap between two groups, no
+share of each, no three highest together, whether of pounds or of kilos.
+
+**Decision.**
+
+- **What the numbers beside a column of codes are is asked once, at a workbook's loading** (`engine/program/closed.py`
+  `tally_records`, `answer.tallies_of`): of each column of numbers, money in the currency its line names or something else, beside
+  the table's headers and cells. Of 40 columns of 12 made-up sheets in five languages, marked before the call was asked,
+  all 40 were read right. One call more for a workbook with such a column, beside the loading's others, and none for any other.
+- **A number that is no money is one figure whatever currency its line names** (`CatalogTable.tallies`,
+  `TableIndex.stated_currency`), in every form, in the sheet's other layouts and through a key. A figure over another in its
+  own currency is in none, and an amount over boxes is in the amount's.
+- **A form that gives no figure for each currency is offered where it adds no two up** (`engine/program/decoder.py`
+  `_in_one_currency`: a share, the gap between two groups, an average of groups' totals, the three highest together): of
+  numbers that are no money, of a column that states its currency (an amount converted into the one asked too), and where the
+  lines the question keeps name one, or those of each group do. An average over groups of amounts in several is offered no more.
+
+Of 27 questions over five made-up sheets with such a column, written with their answers before any engine was asked them,
+the engine live on 2026-12-29 answers 21 right and six wrong, each marked so; the entry below alone answered 24 right and the
+weights and the hours above wrong with no warning; all 27 are right with this decision. Of ten more that set amounts against
+each other the five within one currency are right, as they were, and the five across two are very likely wrong, as they were.
+The 22 questions the messy set asks of a sheet of subscriptions with such a column come out as before, 18 right, five of
+them now very likely correct.
+
+**What it costs.** A workbook with such a column is asked one question more at its loading, its "does the sheet hold it" call is
+told that a total of amounts in several currencies is one for each, and so is the choice where the likeliest answer is given
+so: such a sheet's calls are others than before. Those of a sheet that names no currency on its lines are the same.
+
+**Rejected.** Telling the holding call that the most and the least go by the amounts as they stand: it brought the two
+rankings back, and let "which order is the largest?" over orders in euros, pounds and rupees through as 52,000 with no warning.
+Reading money off the header's words or the size of its numbers: a word list, and a rent and a weight are written alike.
+
+**Not covered.** Beside a column of codes a ranking still goes by the numbers as they stand, and so does one figure set against
+another in another currency; the five such comparisons tried were each marked very likely wrong.
+
+## Amounts written in several currencies are in the currency each cell writes (2026-12-29)
+
+Three quotes in pounds and two in euros "add up to 4,625", the van with the dearest repair was the one of €610 beside one of
+£540, and what Boston spent in dollars less what Madrid spent in euros was 3,145, each likely or very likely correct. The engine gave
+amounts for each currency only where a column of codes names each line's. Of 18 made-up questions over five workbooks of
+such amounts, written before any engine was asked them, the engine live on 2026-12-29 answered 3 right and 9 wrong with no
+warning; five more, a total wanted in euros among them, were held back, and one was wrong and marked so. A total over dollars and euros
+was refused another way: "€900.00" was one of its "2 values that aren't numbers".
+
+**Decision.**
+
+- **What a mark stands for is read once, at a workbook's loading** (`engine/program/closed.py` `money_records`): "$" is the dollar of
+  one of many countries, so each mark is asked of, over the ISO 4217 codes, beside three lines that write it. Only where the
+  cells of one column of numbers write two marks or more: 1 of the 60 columns of signed amounts in WikiTableQuestions' 2,108 tables.
+- **Each line's currency is a column of the compiled table** (`engine/sheet/currencies.py`), beside the sheet's own as the parts
+  the compiler cuts out of cells are, each of its cells traced to its amount; of tabs alike read as one table too, whose own amounts
+  each state their tab's. A plain number among such cells is in the currency its header states, or in none that is stated.
+- **What adds up, averages or ranks such amounts does so inside each currency** (`engine/program/decoder.py` `_in_its_currency`,
+  `language.Rank.apart`), in place of the bare figure and as high on the list. What sets one amount against another, a
+  difference, a share, a yes or no, a line held against another's, stands only where the two are in one currency. No other
+  layout of such a sheet is made.
+- **Each amount is read in the currency a question asks for at the rate of its own** (`engine/program/connected.py` `links_on`), over
+  tabs read as one table and through a key too.
+- **The choice and the holding call are told that a figure of such amounts is one for each currency** (`closed.CURRENCIES_RULE`), one
+  sentence in STATE. Without it the right total stood first and the choice held it at 0.43 and none of the readings at 0.55, and
+  the holding call held such a total to be missing at 0.73: the retry then added pounds and euros up. A sheet with a column
+  of codes of its own is told so too, of totals and averages alone, since its lines are ranked as they stand.
+- **The retry is told what currency a column states** where its header does not say it (`engine/retry.py` `workbook_tables`: "Spent (USD)").
+- **A total is refused only for cells the sheet's own reading leaves out** (`engine/knowledge_query.py` `_measure_refusal`). It was
+  refused by the cells the request's planner reads, which knows a dollar sign, a percent sign and a comma between thousands:
+  in 12 of 15 ways of writing an amount ("(350)", "€1,240.00", "1.234,56", "US$ 500", "98*") it named numbers as "values that
+  aren't numbers", and so stopped the bare sums above by accident.
+
+On the engine with all of it the 18 are right, none wrong with no warning (17 at the first asking; the 18th was the retry's,
+which is why it is told the currencies now).
+
+**Rejected.** A table of signs and their currencies in the code: "$" is not one, and it would be a word list. Showing the call
+that asks a column's one currency the first cell it writes in each (tried the same day): the answer could then only be held
+back. A ranking at the day's rate where the question names no currency: an answer that moves from day to day with nothing in
+the question or the sheet that says so. Leaving such answers to the retry: it writes one bare sum.
+
+**Not covered.** Beside a column of codes the lines are ranked by their numbers as they stand, as before. Two tables that are not
+alike, one of amounts in dollars and one in euros, are still set against each other as numbers. A mark stands for one currency
+in a workbook: "$" on a tab of Canadian shops and "$" on one of American ones are not told apart. One mark beside plain numbers, with
+nothing that says another, is one currency. A column that writes codes before some amounts and other codes before others ("USD 1,240.00",
+"GBP 300") is a column of words. The workbook's own rates (`rate_to_<code>`) read the amounts a column of codes names, not those with a sign.
+
 ## A line that names a thing several tabs list is joined to one of the lists (2026-12-29)
 
 "What did we take in sales altogether?" over a workbook of products, their prices, what is in stock and the sales was answered 37, the units, for
@@ -329,11 +417,9 @@ which no route rendered since the world route went (2026-12-13), and their verif
 that name one. Putting the question into the reading's call: every recorded reading would have to be asked again. A list
 of the currencies' names in every language (CLDR has one): a word list.
 
-**Not covered.** A currency no rate leads into (nine have one): its question is told so. Cells of one column that each
-carry another currency's sign, and amounts over several tabs, are not converted: a total of them asked in a currency is
-held back, and the reply says that the amounts are in several currencies. Amounts whose currency stands in another table
-are served as they stand where their own sheet names none. A number format that writes the currency in an uploaded file
-("$"#,##0.00) does not reach the engine: the browser's importer sends the number alone.
+**Not covered.** A currency no rate leads into (nine have one): its question is told so. Amounts whose currency stands in
+another table are served as they stand where their own sheet names none. A number format that writes the
+currency in an uploaded file ("$"#,##0.00) does not reach the engine: the browser's importer sends the number alone.
 
 ## One figure for each group and one over the groups are two questions (2026-12-29)
 
@@ -2922,10 +3008,10 @@ the owner's rule since 2026-11-21 is to ask back only when the question is wrong
 
 - **The exception** (`engine/knowledge_query.py` `KnowledgeQuery._measure_refusal`): the refusal is not made where the
   reader decided the question (`reader_only`, `engine.routing.reader_decides`: no world route reads the measure), every
-  column of the request's compiled workbook of that name is a column of numbers (`_compiled_numbers`), and no cell of
-  any of the request's columns of that name that is no number holds a digit (`engine/query_contract.py`
-  `figured_cells`: every column of the name, not only the one `unreadable_operand` reports). A digit is the test, not
-  the cell's words.
+  column of the request's compiled workbook of that name is a column of numbers, and no cell of any of the columns of that
+  name that is no number holds a digit. A digit is the test, not the cell's words. Which cells are no numbers was read
+  from the request's planner until 2026-12-29, and from the compiled columns since (the entry of that day on amounts in
+  several currencies).
 - **What stands**: a cell holding a figure refuses on every route, on its own tab or another tab's column of the same
   name ("118 (accounting says 11800)"). A withheld cell still refuses where the reader left the question undecided (the
   world routes read the planner's text column: `read_op_all` counted the rows) and in compose (`engine/compose.py`).
@@ -5128,7 +5214,7 @@ Three findings of the audit of 2026-11-28 (`spider/results/RESULTS.md`), fixed t
   sheet's own cells hold is the reader's to read); a world route's answer of no rows at all is one of the
   failures the upload's marked answer replaces (`_upload_stands`); and the refusal of a total over a column
   holding a cell that is no number stands only where the sheet compiler names a column so (a sheet's title, which
-  the request's first line holds over its real header, is no column: `KnowledgeQuery._compiled_column`).
+  the request's first line holds over its real header, is no column: `KnowledgeQuery._compiled`).
 
 ## The reader says whether a question needs the world; the search stands in for no undecided answer (2026-11-28)
 

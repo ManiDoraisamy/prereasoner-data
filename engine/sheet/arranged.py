@@ -1022,8 +1022,9 @@ def lines_known(of: Mapping[str, Layout]) -> dict[str, dict]:
 
 
 def tables_shown(model: SheetModel) -> list[Table]:
-    """The tables of a workbook that may be laid out anew: those of its shown tabs."""
-    return [table for tab in model.tabs if not tab.hidden for table in tab.tables]
+    """The tables of a workbook that may be laid out anew: those of its shown tabs, but one whose amounts are written in
+    several currencies (currencies.py), which a sheet laid out by its columns or its groups would add up again."""
+    return [table for tab in model.tabs if not tab.hidden for table in tab.tables if not any(column.currencies for column in table.columns)]
 
 
 class Arranged(Mapping):

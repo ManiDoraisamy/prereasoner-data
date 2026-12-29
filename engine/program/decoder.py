@@ -15,7 +15,8 @@ import math
 import re
 from collections import Counter
 from dataclasses import dataclass, field, fields, replace
-from functools import cached_property
+from functools import cached_property, reduce
+from operator import and_
 from datetime import date
 from itertools import combinations, permutations, product
 from typing import Callable, Collection, Hashable, Iterable, Mapping, Sequence
@@ -794,6 +795,9 @@ class Decoder:
         for table in search.linked_tables():
             frames.extend(search.table_frames(table))
         frames.extend(search.cross_table_frames())
+        # amounts written in several currencies in one column: each program that reads them gives, or ranks inside, each currency
+        if any(index.money_apart for index in self.indexes.values()):
+            frames = [_Frame(frame.base, frame.slots, lambda options, b=frame.build: _in_its_currency(b(options), self.indexes)) for frame in frames]
         # a figure the question asks stated in a unit, rounded or as a rate per so many: each frame again, its one-number
         # programs stated so and a list's figures in the size asked, scored by the coordinates that ask it; only where the
         # order call's questions, the asked-size call's, the written call's for a rate or the clock call's for a unit of
@@ -1367,6 +1371,115 @@ def _per_unit(program: Agg | Breakdown, unit: Col | None, index: TableIndex) -> 
     if isinstance(program, Agg):     # of cells in several currencies, each line's own average, which is in one
         return Breakdown(program.function, AverageAcross(program.measure.columns) if program.cells else program.measure, program.table, (), program.where, unit=unit)
     return replace(program, unit=unit)
+
+
+def _in_one_currency(program: "Agg | Breakdown | Rank | Calc | None", unit: Col | None, index: TableIndex) -> "Agg | Breakdown | Rank | Calc | None":
+    """A program of a form that gives no figure for each currency (of lines taken by place or of several cells of a line,
+    one column weighted by another, an average over groups, the gap between two, a calculation for each), over a table
+    whose lines name theirs (``unit``): as it is where it adds no two currencies up, since its numbers are no money or state
+    the one they are in (TableIndex.stated_currency), or since the lines its conditions keep all name one, or those of each
+    group whose own two figures it sets against each other. None otherwise. No such form was offered of any number there:
+    the hours of each person had no average, and the three heaviest shipments no total."""
+    if program is None or unit is None:
+        return program
+    if isinstance(program, Calc):
+        return program if all(_in_one_currency(side, unit, index) is not None for side in (program.left, program.right)) else None
+    if program.function in (COUNT, COUNT_DISTINCT) or index.stated_currency(program.measure) is not None:
+        return program
+    keys = ()
+    if isinstance(program.measure, GroupCalc) and not program.measure.whole and program.grain is None:
+        keys = tuple(key.position for key in ((program.key,) if isinstance(program, Rank) else program.keys))
+    kept = reduce(and_, map(index.mask, program.where), index.table.lines_read(program.where))
+    return program if index.names_one_currency(kept) or keys and min(keys) >= 0 and index.names_one_currency(kept, keys) else None
+
+
+def _in_its_currency(program: Program | None, indexes: Mapping[str, TableIndex]) -> Program | None:
+    """The program with no two currencies' amounts put together, of a workbook that writes several in one column
+    (TableIndex.money_apart): a total, an average, a lowest or a highest of them is given for each currency (_per_unit), a
+    ranking by them is asked inside each (Rank.apart), and what sets one such amount against another stands only where the
+    two are in one currency: a calculation, a yes or no, groups kept by a figure of theirs, a line held against another
+    line or against its column's own figure. None where it does not. "What do the quotes add up to?" of three quotes in
+    pounds and two in euros was 4,625, and "which supplier has the lowest quote?" the one of the lowest number, each very
+    likely correct (made-up sheets, 2026-12-29)."""
+    if isinstance(program, (Calc, Check)):
+        sides = [side for side in (program.left, program.right) if side is not None]
+        if any(_held_across_currencies(side, indexes) for side in sides):
+            return None
+        if isinstance(program, Check) and program.quantifier in (ANY, NO, EVERY):     # whether there is any amount at all is told whatever each is in
+            return program if all(isinstance(side, Agg) or _in_its_currency(side, indexes) == side for side in sides) else None
+        read = [_currencies_read(side, indexes) for side in sides]
+        together = read if isinstance(program, Check) and program.quantifier == SAME else [frozenset().union(*read)]     # the tops of two rankings, each by its own amounts
+        return program if all(len(held) <= 1 for held in together) else None
+    if program is None or _held_across_currencies(program, indexes):
+        return None
+    index = indexes[program.table]
+    amounts = [position for position in _put_together(program) if position in index.money_apart]
+    if isinstance(program, Show) or not amounts:
+        return program
+    one, unit = len(_currencies_read(program, indexes)) <= 1, Col(program.table, index.money_apart[amounts[0]])
+    if isinstance(program, Rank):
+        try:     # the currency's cell leads the row
+            return program if one else None if program.each is not None else replace(program, each=unit, apart=True, shown=tuple(column for column in program.shown if column != unit))
+        except ValueError:
+            return None
+    keys = (program.key,) if isinstance(program, Groups) else getattr(program, "keys", ())
+    if unit in keys:
+        return program
+    # each client's own figure is in one currency where the client pays in one, though a figure of all of them is in none
+    apart = one or bool(keys) and all(key.position >= 0 for key in keys) and not (program.grain or getattr(program, "second", None)) and all(
+        index.one_currency_each(position, tuple(key.position for key in keys)) for position in amounts)
+    if isinstance(program, Groups):
+        return program if one or apart and program.kept in (SUM, AVG) and not program.share else None
+    if isinstance(program, Agg) and program != Agg(program.function, program.measure, program.table, program.where, cells=program.cells):     # of lines taken by place, a percent of the way up, a size
+        return program if one else None
+    try:
+        return _per_unit(program, unit, index)
+    except ValueError:
+        return program if apart and (one or not (program.function == GROUP_CALC and program.measure.whole)) else None
+
+
+def _put_together(program: "Agg | Breakdown | Rank | Groups | Show") -> tuple[int, ...]:
+    """The columns whose numbers a program of one table adds up, averages, ranks by or shows; none of a program that counts."""
+    if isinstance(program, Show):
+        return tuple(column.position for column in program.shown)
+    if isinstance(program, Rank) and program.peers:
+        return program.peers if program.mark is None else ()
+    counts = (COUNT, COUNT_DISTINCT, KEPT_REPEATED, KEPT_SINGLE, KEPT_STANDS)
+    figures = program.figures if isinstance(program, Breakdown) else ((program.kept if isinstance(program, Groups) else program.function, program.measure),)
+    read = [column.position for function, measure in figures if measure is not None and function not in counts for column in measure_columns(measure)]
+    return (*read, *((program.also.position,) if isinstance(program, Agg) and program.function == CORRELATION else ()))
+
+
+def _currencies_read(program: Program, indexes: Mapping[str, TableIndex]) -> frozenset[str]:
+    """The currencies of the amounts a program puts together on the lines its conditions keep, of a calculation those of its
+    two sides; none where the sheet says none."""
+    if isinstance(program, Calc):
+        return _currencies_read(program.left, indexes) | _currencies_read(program.right, indexes)
+    index = indexes[program.table]
+    return index.in_currencies(_put_together(program), reduce(and_, map(index.mask, program.where), index.table.lines_read(program.where)))
+
+
+def _held_across_currencies(program: "Program", indexes: Mapping[str, TableIndex]) -> bool:
+    """Whether a program puts two amounts of one line together that are in two currencies, or keeps lines by an amount held
+    against one that may be in another: another line's, its column's own average or end, another column's beside it."""
+    if isinstance(program, Calc):
+        return _held_across_currencies(program.left, indexes) or _held_across_currencies(program.right, indexes)
+    index = indexes[program.table]
+    whole = index.table.lines_read(program.where)
+    if not isinstance(program, Show) and not index.one_currency_a_line(_put_together(program), reduce(and_, map(index.mask, program.where), whole)):
+        return True
+    for condition in program.where:
+        lines = reduce(and_, (index.mask(other) for other in program.where if other is not condition), whole)     # those it is asked of
+        if isinstance(condition, CompareOwn) and any(column.position in index.money_apart for column in measure_columns(condition.measure)):
+            return True
+        if isinstance(condition, CompareLine) and isinstance(condition.column, Col) and condition.column.position in index.money_apart:
+            named = reduce(and_, map(index.mask, condition.within), index.mask(Equals(condition.key, condition.value, stated=condition.stated)))
+            if len(index.in_currencies((condition.column.position,), lines | named)) > 1:
+                return True
+        beside = (condition.column, condition.other) if isinstance(condition, CompareColumns) and condition.of is None else measure_columns(condition.measure) if isinstance(condition, CompareFigure) else ()
+        if not index.one_currency_a_line([column.position for column in beside], lines):
+            return True
+    return False
 
 
 def _bound(frame: _Frame, indices: tuple[int, ...]) -> float | None:
@@ -4671,10 +4784,11 @@ class _Search:
         forms.append((agg + s(coordinate(SLOT_AGGREGATE, COUNT)) + self.type_score(A_COUNT), (lines,), lambda options, where, absent: Agg(COUNT, None, table.id, where, absent=absent)))
         forms.append((agg + s(coordinate(SLOT_AGGREGATE, COUNT_DISTINCT)) + self.type_score(A_COUNT), (values,),
                       lambda options, where, absent: Agg(COUNT_DISTINCT, options[0].key, table.id, where, absent=absent)))
-        for function in NUMBER_AGGREGATES if index.currency_column is None else ():
+        unit = Col(table.id, index.currency_column) if index.currency_column is not None else None
+        for function in NUMBER_AGGREGATES:
             if s(coordinate(SLOT_AGGREGATE, function)) > 0:
                 forms.append((agg + s(coordinate(SLOT_AGGREGATE, function)) + self.type_score(A_NUMBER), (lines, plain),
-                              lambda options, where, absent, f=function: Agg(f, options[1], table.id, where, absent=absent)))
+                              lambda options, where, absent, f=function: _in_one_currency(Agg(f, options[1], table.id, where, absent=absent), unit, index)))
         if coordinate(SLOT_FORM, CHECK) in self.reading.scores:
             checked = s(coordinate(SLOT_FORM, CHECK)) + self.type_score(A_YES_NO) + s(coordinate(SLOT_AGGREGATE, COUNT))
             for quantifier in quantifiers:
@@ -4824,6 +4938,7 @@ class _Search:
         measures = self.measure_options(table, index)
         answers = self.answering(table, measures)
         unit = Col(table.id, index.currency_column) if index.currency_column is not None else None
+        one = lambda program: _in_one_currency(program, unit, index)     # noqa: E731
         # a total or an average over a choice of named values is one figure over all of them ("the US and Jamaica
         # combined"; "the average annual percent change across beef and veal, pork and other meats", fresh dev FD-0552,
         # which only a total listed: 28.2 for 9.4); a lowest or a highest of a choice stays a rank's question
@@ -4848,13 +4963,12 @@ class _Search:
                 continue
             frames += self.condition_frames(agg + s(coordinate(SLOT_AGGREGATE, function)) + self.type_score(A_DATE), (dated,), lambda options, where, f=function: Agg(f, options[0], table.id, where), table, index, placed)
         # an average, a lowest or a highest of peer columns cell by cell ("the average across the ten years" of one line,
-        # a tenth of their sum; Agg.cells): only where the reading holds that figure, over each peer set it offers, and
-        # not where the lines name their currency, whose figures are given per currency
-        cell_sets = [_Option(option.score, Across(tuple(Col(table.id, position) for position in option.payload))) for option in self.across_options(table, index)] if unit is None else []
+        # a tenth of their sum; Agg.cells): only where the reading holds that figure, over each peer set it offers
+        cell_sets = [_Option(option.score, Across(tuple(Col(table.id, position) for position in option.payload))) for option in self.across_options(table, index)]
         for function in CELL_AGGREGATES if cell_sets else ():
             read = s(coordinate(SLOT_AGGREGATE, function))
             if read > 0:
-                frames += self.condition_frames(agg + read + self.type_score(A_NUMBER), (cell_sets,), lambda options, where, f=function: Agg(f, options[0], table.id, where, cells=True), table, index, placed)
+                frames += self.condition_frames(agg + read + self.type_score(A_NUMBER), (cell_sets,), lambda options, where, f=function: one(Agg(f, options[0], table.id, where, cells=True)), table, index, placed)
         magnitude = agg + s(coordinate(SLOT_AGGREGATE, SUM)) + self.type_score(A_NUMBER) + s(coordinate(SLOT_SIZE, STATED_BY_SIZE))
         plain = self.column_options(table, index.number_columns, SLOT_MEASURE)
         valued = self.valued_options(table, plain)     # the figures worked out of two columns among them, where the cells call reads one
@@ -4899,11 +5013,11 @@ class _Search:
         # where the kinds call reads one (product:weighted above zero): "what is the average age weighted by resting bp"
         # was answered 'the average of Age' (the generated sweep, 2026-12-23: none of 7 right). The figure is the column
         # the reading's measure names the more firmly, the other the weight; where it names the two alike, both orders,
-        # for the choice to decide (_weighed). Not where the lines name their currency: a figure per currency is no calc.
+        # for the choice to decide (_weighed).
         weighed = [_Option(option.score, sides) for option in self.pair_options(table, plain, SLOT_MEASURE, PRODUCT_WEIGHTED, read_by=SLOT_PRODUCT)
-                   for sides in _weighed(option.payload, self.s)] if unit is None else []
+                   for sides in _weighed(option.payload, self.s)]
         if weighed:     # an average, one number over the kept lines (language.form_of)
-            frames += self.condition_frames(agg + self.type_score(A_NUMBER) + s(coordinate(SLOT_AGGREGATE, AVG)), (weighed,), lambda options, where: _weighted_average(table.id, options[0], where, index), table, index, placed, max_policy=2)
+            frames += self.condition_frames(agg + self.type_score(A_NUMBER) + s(coordinate(SLOT_AGGREGATE, AVG)), (weighed,), lambda options, where: one(_weighted_average(table.id, options[0], where, index)), table, index, placed, max_policy=2)
         # the average, the highest, the lowest or the total of each line's days between two of its date columns ("the
         # average number of days between recorded date and published date"): only where the kinds call reads a figure
         # of those days (apart:figure above zero), of the date columns the reading likeliest measures, in each order;
@@ -4918,8 +5032,8 @@ class _Search:
         # a figure of lines taken by place ("the average age of the first three on the list", "how many of the first ten
         # games were wins"): only where the order call reads the first or the last lines, the question states how
         # many, and the reading holds a figure, and that figure, likelier than not (a list of the first lines' cells is
-        # a rank's, below); not where the lines name their currency, whose figures are given per currency
-        for end in ORDER_ENDS if unit is None and s(coordinate(SLOT_FORM, AGG)) > 0 else ():
+        # a rank's, below)
+        for end in ORDER_ENDS if s(coordinate(SLOT_FORM, AGG)) > 0 else ():
             placed_at = s(coordinate(SLOT_ORDER, end))
             for n, stated in self.rank_counts() if placed_at > 0 else ():
                 taken = Taken(end, n)
@@ -4927,7 +5041,7 @@ class _Search:
                     read = s(coordinate(SLOT_AGGREGATE, function))
                     if read > 0:
                         base = agg + read + self.type_score(A_NUMBER) + placed_at + s(stated)
-                        frames += self.condition_frames(base, (measures,), lambda options, where, f=function, t=taken: _taken(f, options[0], table.id, where, t), table, index, atoms, max_policy=2)
+                        frames += self.condition_frames(base, (measures,), lambda options, where, f=function, t=taken: one(_taken(f, options[0], table.id, where, t)), table, index, atoms, max_policy=2)
                 if s(coordinate(SLOT_AGGREGATE, COUNT)) > 0:
                     frames += self.condition_frames(count + placed_at + s(stated), (), lambda options, where, t=taken: _taken(COUNT, None, table.id, where, t), table, index, atoms, min_conditions=1, max_policy=2)
         # a total or an average of the few highest or lowest numbers of a column ("what is the total of the three highest
@@ -4935,14 +5049,14 @@ class _Search:
         # average of the ages above 5: the generated sweep, 2026-12-23, none of 10 right): the lines holding the
         # measure's own highest or lowest numbers, as many as the question states (Taken by a direction), of the number
         # columns the reading names, only where the kinds call reads that end (taken:highest, taken:lowest above zero)
-        # and the reading holds that figure; not where the lines name their currency, whose figures are given per currency
-        for end in DIRECTIONS if unit is None else ():
+        # and the reading holds that figure
+        for end in DIRECTIONS:
             read_end = self.kind(SLOT_TAKEN, end)
             for n, stated in self.rank_counts() if read_end > 0 else ():
                 for function in (SUM, AVG):
                     read = s(coordinate(SLOT_AGGREGATE, function))
                     if read > 0:
-                        frames += self.condition_frames(agg + read + self.type_score(A_NUMBER) + read_end + s(stated), (plain,), lambda options, where, f=function, t=Taken(end, n): _taken(f, options[0], table.id, where, t), table, index, atoms, max_policy=2)
+                        frames += self.condition_frames(agg + read + self.type_score(A_NUMBER) + read_end + s(stated), (plain,), lambda options, where, f=function, t=Taken(end, n): one(_taken(f, options[0], table.id, where, t)), table, index, atoms, max_policy=2)
         # a total, an average, a lowest or a highest of a column over the few lines holding another column's highest or
         # lowest values, a date column's latest or earliest ("what is the average tmin of the 10 days with the latest
         # fecha" was answered with the average of tmin where fecha holds "10", "what is the average views of the 10 talks
@@ -4950,15 +5064,15 @@ class _Search:
         # tables, 2026-12-23, none of 10 right): of the number columns the reading names as the measure, each taken by
         # a date or a number column it names (Taken.by, never the figure's own column), as many as the question states,
         # only where the kinds call reads that end (taken_by:highest, taken_by:lowest above zero) and the reading holds
-        # that figure; not where the lines name their currency, whose figures are given per currency
-        for end in DIRECTIONS if unit is None else ():
+        # that figure
+        for end in DIRECTIONS:
             read_end = self.kind(SLOT_TAKEN_BY, end)
             ordered = self.ordered_pairs(table, index, plain) if read_end > 0 else []
             for n, stated in self.rank_counts() if ordered else ():
                 for function in NUMBER_AGGREGATES:
                     read = s(coordinate(SLOT_AGGREGATE, function))
                     if read > 0:
-                        frames += self.condition_frames(agg + read + self.type_score(A_NUMBER) + read_end + s(stated), (ordered,), lambda options, where, f=function, e=end, c=n: _taken(f, options[0][0], table.id, where, Taken(e, c, options[0][1])), table, index, atoms, max_policy=2)
+                        frames += self.condition_frames(agg + read + self.type_score(A_NUMBER) + read_end + s(stated), (ordered,), lambda options, where, f=function, e=end, c=n: one(_taken(f, options[0][0], table.id, where, Taken(e, c, options[0][1]))), table, index, atoms, max_policy=2)
         # "the US and Jamaica combined", "members from Lawton and Oklahoma City": a total or a count over a choice of named
         # values is one figure over both; an average, a lowest or a highest of a choice is a rank's question
         frames += self.condition_frames(count, (), lambda options, where: Agg(COUNT, None, table.id, where), table, index, placed, choices=True)
@@ -5004,7 +5118,7 @@ class _Search:
                                             lambda options, where: _group_average(table.id, COUNT, None, options[0], where), table, index, placed, max_policy=2)
         if per_keys and self.kind(SLOT_PER, SUM) > 0:
             frames += self.condition_frames(averaged + self.kind(SLOT_PER, SUM) + s(coordinate(SLOT_AGGREGATE, SUM)), (per_keys, plain),
-                                            lambda options, where: _group_average(table.id, SUM, options[1], options[0], where), table, index, placed, max_policy=2)
+                                            lambda options, where: one(_group_average(table.id, SUM, options[1], options[0], where)), table, index, placed, max_policy=2)
         # and of the different values each holds ("on average, how many different categories does a customer buy from")
         different = self.read(coordinate(SLOT_AGGREGATE, COUNT_DISTINCT))
         if per_keys and self.kind(SLOT_PER, COUNT) > 0 and different is not None:
@@ -5020,15 +5134,14 @@ class _Search:
                                                 table, index, placed, max_policy=2)
             if dated_per and self.kind(SLOT_PER, SUM) > 0:
                 frames += self.condition_frames(averaged + self.kind(SLOT_PER, SUM) + s(coordinate(SLOT_AGGREGATE, SUM)), (dated_per, plain),
-                                                lambda options, where, g=grain: _group_average(table.id, SUM, options[1], options[0], where, g, table.own_days(options[0].position)),
+                                                lambda options, where, g=grain: one(_group_average(table.id, SUM, options[1], options[0], where, g, table.own_days(options[0].position))),
                                                 table, index, placed, max_policy=2)
         # the highest group's figure less the lowest's, or over it ("what is the difference between the highest and the
         # lowest average unit price across branch values" was answered with the column's own highest less its lowest, and
         # "how far apart are the highest and lowest average tmin among the season values" with each season's average: the
         # generated sweep, 2026-12-23, none of 13 right): one ranking of a key's groups by their lines counted or a number
         # column added or averaged, its two ends (language.group_gap), only where the kinds call reads it (gap:difference,
-        # gap:ratio above zero), each figure ordered by the reading's aggregate. A count needs no number column; a total or
-        # an average is not built where the lines name their currency, whose figures are given per currency.
+        # gap:ratio above zero), each figure ordered by the reading's aggregate. A count needs no number column.
         gap_keys = self.column_options(table, all_positions, SLOT_KEY) if self.kinds and self.positive(SLOT_GAP) else []
         for value, op in GAP_OPS.items() if gap_keys else ():
             read = self.kind(SLOT_GAP, value)
@@ -5037,9 +5150,9 @@ class _Search:
             ends = averaged + read + s(coordinate(SLOT_CALC_OP, op))
             frames += self.condition_frames(ends + s(coordinate(SLOT_AGGREGATE, COUNT)), (gap_keys,),
                                             lambda options, where, o=op: _group_gap(table.id, o, COUNT, None, options[0], where), table, index, placed, max_policy=2)
-            for function in (SUM, AVG) if unit is None and plain else ():
+            for function in (SUM, AVG) if plain else ():
                 frames += self.condition_frames(ends + s(coordinate(SLOT_AGGREGATE, function)), (gap_keys, plain),
-                                                lambda options, where, o=op, f=function: _group_gap(table.id, o, f, options[1], options[0], where), table, index, placed, max_policy=2)
+                                                lambda options, where, o=op, f=function: one(_group_gap(table.id, o, f, options[1], options[0], where)), table, index, placed, max_policy=2)
         # rank
         rank = s(coordinate(SLOT_FORM, RANK)) + table_score
         rank_measures = self.measure_options(table, index, dates=True)
@@ -5531,11 +5644,11 @@ class _Search:
         for function in (COUNT, SUM):
             if self.kind(SLOT_PER, function) > 0:
                 base = worked + self.kind(SLOT_PER, function) + aggregated(function)
-                frames += self.condition_frames(base, (keys, *((measures,) if function == SUM else ())), lambda options, where, f=function: _average_of_groups(table, f, options[1] if f == SUM else None, options[0], where), table, index, placed, max_policy=2)
-        for value, op in GAP_OPS.items() if unit is None else ():
+                frames += self.condition_frames(base, (keys, *((measures,) if function == SUM else ())), lambda options, where, f=function: _in_one_currency(_average_of_groups(table, f, options[1] if f == SUM else None, options[0], where), unit, index), table, index, placed, max_policy=2)
+        for value, op in GAP_OPS.items():
             for function in (COUNT, SUM, AVG) if self.kind(SLOT_GAP, value) > 0 else ():
                 base = worked + self.kind(SLOT_GAP, value) + s(coordinate(SLOT_CALC_OP, op)) + aggregated(function)
-                frames += self.condition_frames(base, (keys, *((_own_columns(figures),) if function != COUNT else ())), lambda options, where, o=op, f=function: _group_gap(table.id, o, f, options[1] if f != COUNT else None, options[0][0], where, options[0][1]), table, index, placed, max_policy=2)
+                frames += self.condition_frames(base, (keys, *((_own_columns(figures),) if function != COUNT else ())), lambda options, where, o=op, f=function: _in_one_currency(_group_gap(table.id, o, f, options[1] if f != COUNT else None, options[0][0], where, options[0][1]), unit, index), table, index, placed, max_policy=2)
         return frames
 
     def breakdown_frames(self, table: CatalogTable, index: TableIndex, atoms: list[_Option], measures: list[_Option], plain: list[_Option], keys: list[_Option], unit: Col | None) -> list[_Frame]:
@@ -5752,7 +5865,7 @@ class _Search:
         of = lambda function, measure, where: Agg(function, measure, table.id, where)     # noqa: E731
         # what is worked out: (its score, whether it is a share, its slots, the calculation of them and the conditions, whether the second figure is of every group's lines, the fewest conditions)
         shapes = []
-        totals = ((COUNT, ()),) if unit is not None else ((COUNT, ()), (SUM, (measures,)))     # amounts in several currencies are not added
+        totals = ((COUNT, ()), (SUM, (measures,)))
         measured = lambda options: options[0] if options else None     # noqa: E731
         for function, slots in totals if OVER in held else ():
             shapes.append((reads[OVER] + aggregated(function), True, slots, lambda options, where, f=function: Calc(of(f, measured(options), where), OVER, of(f, measured(options), where)), True, 0))
@@ -5766,12 +5879,12 @@ class _Search:
         typed = lambda figure, share: self.type_score(A_PERCENT if share else A_NUMBER) if figure else 0.0     # noqa: E731
         for head, figure, group_keys, holder in holders:
             for score, share, slots, calc, whole, fewest in shapes:
-                frames += self.condition_frames(head + score + typed(figure, share), (group_keys, *slots), lambda options, where, h=holder, c=calc, w=whole: _for_each_group(h, options[0], c(options[1:], where), w), table, index, atoms, min_conditions=fewest, max_policy=2, rank=not figure)
+                frames += self.condition_frames(head + score + typed(figure, share), (group_keys, *slots), lambda options, where, h=holder, c=calc, w=whole: _in_one_currency(_for_each_group(h, options[0], c(options[1:], where), w), unit, index), table, index, atoms, min_conditions=fewest, max_policy=2, rank=not figure)
         # some of a group's lines against others, two conditions of one column the reading names (contrasts)
         for contrast in self.contrasts(table, index, atoms):
             if not contrast.named.size():
                 continue
-            for function in (COUNT, AVG) if unit is not None else (COUNT, SUM, AVG):
+            for function in (COUNT, SUM, AVG):
                 slots = () if function == COUNT else (measures if function == SUM else figures,)
                 apart = lambda options, op, f=function: _contrast_agg(table, options[0] if f != COUNT else None, options[-1], op, False, f)     # noqa: E731
                 worked = [(reads[op], op == OVER, lambda options, o=op, a=apart: a(options, o)) for op in (OVER, MINUS) if op in held]
@@ -5781,22 +5894,24 @@ class _Search:
                     for head, figure, group_keys, holder in holders:
                         base = head + score + aggregated(function) + typed(figure, share)
                         for count, sides in ((2, contrast.named), (3, contrast.named_beside)):
-                            frames.append(_Frame(base + s(coordinate(SLOT_CONDITIONS, table.id, count)), (group_keys, *slots, sides), lambda options, h=holder, c=calc: _for_each_group(h, options[0], c(options[1:]))))
+                            frames.append(_Frame(base + s(coordinate(SLOT_CONDITIONS, table.id, count)), (group_keys, *slots, sides), lambda options, h=holder, c=calc: _in_one_currency(_for_each_group(h, options[0], c(options[1:])), unit, index)))
         return frames
 
     def group_ratio_frames(self, table: CatalogTable, index: TableIndex, atoms: list[_Option], measures: list[_Option], keys: list[_Option], unit: Col | None) -> list[_Frame]:
         """One total over another for each group of a key (names.RATIO), on the kinds list: "the margin by region", "the
         cost per lead of each campaign", "which month had the lowest cost per order". For each group; the group it is
         highest or lowest for, or the first few; or that figure itself (group_holders). Of the figures over another the
-        worked calls read (ratio_options), given per currency where the lines name theirs (_per_unit); and, where they name
-        none, of any two measures the reading holds a calculation of the one over the other of (read), which are the same
-        figures read another way: a column, or two under an operator, over another column, and a margin or a change.
+        worked calls read (ratio_options), given per currency where the lines name theirs (_per_unit); and of any two
+        measures the reading holds a calculation of the one over the other of (read), which are the same figures read another
+        way: a column, or two under an operator, over another column, and a margin or a change. Where the lines name their
+        currencies, only of measures that are in one, or no money (TableIndex.stated_currency).
         Each at the score its programs are judged by, and none that no figure is: a ratio over a ratio, read likelier than
         any two columns, filled the list's places with margins, and "what percentage of clicks turned into signups for each
         channel" stood on none (made-up campaigns, 2026-12-26)."""
         if not self.kinds:
             return []
-        read = self.read(coordinate(SLOT_CALC_OP, OVER)) if unit is None else None
+        measures = [option for option in measures if unit is None or index.stated_currency(option.payload) is not None]
+        read = self.read(coordinate(SLOT_CALC_OP, OVER))
         named = {answered: self.ratio_options(table, answered, measures if read is not None else ()) for answered in (True, False)}
         columns = [option for option in measures if isinstance(option.payload, Col)] if read is not None else []
         above = []

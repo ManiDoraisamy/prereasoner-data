@@ -4707,6 +4707,178 @@ def test_a_column_stating_its_currency_is_not_split_by_currency():
     assert not any(p == mixed_net for p in Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(mixed_net, catalog.column_kind)}), k=50)[0])
 
 
+def _written_in(rows, codes, **more):
+    """The catalog of a sheet, or of tabs by their names, whose amounts carry the currency they are in, read by ``codes`` as a workbook's loading reads their marks (engine/sheet/currencies.py)."""
+    tabs = rows if isinstance(rows, dict) else {"Sheet1": rows}
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": name, "rows": held} for name, held in tabs.items()]}), money=codes, **more))
+    return catalog, RequestTables(catalog)
+
+
+SIGNS = {"£": "GBP", "€": "EUR", "$": "USD"}
+QUOTED = [["Supplier", "Region", "Quote", "Days", "Deposit"], ["Adda", "North", "£840.00", 4.0, "£84.00"], ["Bryn", "South", "€910.00", 9.0, "€91.00"], ["Cato", "North", "£765.00", 6.0, "£40.00"],
+          ["Dina", "South", "€1,120.00", 5.0, "€112.00"], ["Evo", "North", "£990.00", 12.0, "£99.00"]]
+
+
+def test_amounts_written_in_several_currencies_are_given_and_ranked_inside_each():
+    """Three quotes in pounds and two in euros "add up to 4,625", and the lowest was the one of 765, each very likely correct
+    (made-up sheets, 2026-12-29). Where the cells write each amount's currency, what a reading adds up, averages or ranks as bare
+    numbers is offered for each currency in its place (engine/program/decoder.py _in_its_currency): a total, an average, a
+    lowest and a highest, a breakdown, a ranking and a whole ranking. Contrasts: a count, a figure of a column of plain numbers and
+    one line's amount stay as they are, and so do all of them on the same sheet in one currency."""
+    from engine.program.language import Rank as Ranking
+    from engine.program.names import ENTITY_LINE as LINE
+    catalog, tables = _written_in(QUOTED, SIGNS)
+    alone, _tables = _written_in([[str(cell).replace("€", "£") if isinstance(cell, str) else cell for cell in row] for row in QUOTED], SIGNS)
+    table = catalog.tables[0]
+    supplier, region, quote, days, deposit, currency = (Col(table.id, position) for position in range(6))
+    assert table.columns[5].name == "Currency" and TableIndex(table).money_apart == {2: 5, 4: 5} and TableIndex(table).currency_column is None and TableIndex(table).codes_column is None
+
+    def listed(program, held=catalog):
+        return Decoder(held).enumerate(Reading({name: 1.0 for name in coordinates(program, held.column_kind)}), k=50)[0]
+    rank = lambda direction, **more: Ranking(LINE, table.id, direction, measure=quote, shown=(supplier,), **more)     # noqa: E731
+    north = (Equals(region, "north"),)
+    for plain, each, rows, words in (
+            (Agg(SUM, quote, table.id), Breakdown(SUM, quote, table.id, (), unit=currency), (("GBP", 2595.0), ("EUR", 2030.0)), 'the total of Quote for each Currency on "Sheet1"'),
+            (Agg(AVG, quote, table.id), Breakdown(AVG, quote, table.id, (), unit=currency), (("GBP", 865.0), ("EUR", 1015.0)), 'the average of Quote for each Currency on "Sheet1"'),
+            (Agg(MAX, quote, table.id), Breakdown(MAX, quote, table.id, (), unit=currency), (("GBP", 990.0), ("EUR", 1120.0)), 'the highest of Quote for each Currency on "Sheet1"'),
+            (Agg(SUM, quote, table.id, north), Breakdown(SUM, quote, table.id, (), north, unit=currency), (("GBP", 2595.0),), 'the total of Quote for each Currency on "Sheet1" where Region is "North"'),
+            (Breakdown(SUM, quote, table.id, (region,)), Breakdown(SUM, quote, table.id, (region,), unit=currency), (("North", "GBP", 2595.0), ("South", "EUR", 2030.0)), 'the total of Quote for each Region and Currency on "Sheet1"'),
+            (rank(LOWEST), rank(LOWEST, each=currency, apart=True), (("EUR", "Bryn", 910.0), ("GBP", "Cato", 765.0)), 'for each Currency on "Sheet1", Supplier of the line with the lowest Quote'),
+            (rank(HIGHEST, count=2), rank(HIGHEST, count=2, each=currency, apart=True), (("EUR", "Dina", 1120.0), ("EUR", "Bryn", 910.0), ("GBP", "Evo", 990.0), ("GBP", "Adda", 840.0)), None)):
+        programs = listed(plain)
+        assert plain not in programs and each in programs, (read_as(plain, catalog), [read_as(program, catalog) for program in programs[:6]])
+        assert _answer(each, tables) == rows, _answer(each, tables)
+        assert words is None or read_as(each, catalog) == words, read_as(each, catalog)
+        assert not isinstance(plain, (Agg, Ranking)) or programs.index(each) <= listed(plain, alone).index(plain), "as high on the list as in one currency"
+        assert plain in listed(plain, alone) and each not in listed(plain, alone), "one currency: the plain figure"
+
+    # a whole ranking parts its lines by their currency
+    every = rank(HIGHEST, every=True, each=currency, apart=True)
+    assert _answer(every, tables) == (("EUR", "Dina", 1120.0), ("EUR", "Bryn", 910.0), ("GBP", "Evo", 990.0), ("GBP", "Adda", 840.0), ("GBP", "Cato", 765.0)), _answer(every, tables)
+
+    # what adds no amounts of two currencies stays as it is
+    for plain in (Agg(COUNT, None, table.id), Agg(SUM, days, table.id), Show(table.id, (quote,), (Equals(supplier, "bryn"),)), Agg(COUNT, None, table.id, (Compare(quote, GT, 800.0),)),
+                  Ranking(LINE, table.id, LOWEST, measure=days, shown=(supplier,))):
+        assert plain in listed(plain), read_as(plain, catalog)
+
+
+def test_no_amount_is_set_against_one_in_another_currency():
+    """What sets one amount against another, a difference, a share, a yes or no, a line held against another's or against its
+    column's average, stands only where the two are in one currency (engine/program/decoder.py _in_its_currency), on a sheet
+    that writes each amount's currency and across two tabs alike, one in each. Contrast: amounts of one currency are set against
+    each other as on any sheet, two of one line among them."""
+    from engine.program.decoder import _in_its_currency
+    from engine.program.language import CompareLine, CompareOwn
+    catalog, tables = _written_in(QUOTED, SIGNS)
+    table = catalog.tables[0]
+    supplier, region, quote, _days, deposit, _currency = (Col(table.id, position) for position in range(6))
+    indexes = {held.id: TableIndex(held) for held in catalog.tables}
+    kept = lambda program, held=indexes: _in_its_currency(program, held)     # noqa: E731
+    one = lambda name: Show(table.id, (quote,), (Equals(supplier, name),))     # noqa: E731
+    of = lambda name: Agg(SUM, quote, table.id, (Equals(region, name),))     # noqa: E731
+    for mixed, same in ((Calc(one("adda"), MINUS, one("bryn")), Calc(one("adda"), MINUS, one("cato"))),
+                        (Calc(of("north"), OVER, Agg(SUM, quote, table.id)), Calc(Agg(SUM, quote, table.id, (Equals(supplier, "adda"),)), OVER, of("north"))),
+                        (Check(VERSUS, one("adda"), op=GT, right=one("bryn")), Check(VERSUS, one("adda"), op=GT, right=one("cato"))),
+                        (Agg(COUNT, None, table.id, (CompareLine(quote, GT, supplier, "cato"),)), Agg(COUNT, None, table.id, (CompareLine(quote, GT, supplier, "cato"), Equals(region, "north")))),
+                        (Agg(COUNT, None, table.id, (CompareOwn(quote, GT, AVG),)), None)):
+        assert kept(mixed) is None, read_as(mixed, catalog)
+        assert same is None or kept(same) == same, read_as(same, catalog)
+    left = Agg(SUM, RowArithmetic(quote, MINUS, deposit), table.id)
+    assert _answer(kept(left), tables) == (("GBP", 2595.0 - 223.0), ("EUR", 2030.0 - 203.0)), "a line's own two amounts are in one currency"
+
+    # two columns that state two currencies: no line of theirs comes to a figure
+    beside, _tables = _setup([["Item", "Price (USD)", "Freight (USD)", "Duty (EUR)"], ["a", 5.0, 1.0, 2.0], ["b", 7.0, 2.0, 3.0]])[1:]
+    price, freight, duty = (Col(beside.id, position) for position in (1, 2, 3))
+    held = {beside.id: TableIndex(beside)}
+    assert kept(Agg(SUM, RowArithmetic(price, PLUS, duty), beside.id), held) is None and kept(Agg(SUM, RowArithmetic(price, PLUS, freight), beside.id), held) is not None
+
+    # two tabs alike, one in pounds and one in euros
+    leeds, vienna = ([["Item", "Cost"], ["Desk", f"{sign}280.00"], ["Chair", f"{sign}95.00"], ["Lamp", f"{sign}48.00"]] for sign in "£€")
+    for codes, wanted in ((SIGNS, None), (None, True)):
+        both, _both = _written_in({"Leeds": leeds, "Vienna": vienna}, codes)
+        totals = [Agg(SUM, Col(tab, 1), tab) for tab in ("t0", "t1")]
+        more = Calc(totals[0], MINUS, totals[1])
+        assert (kept(more, {held.id: TableIndex(held) for held in both.tables}) == more) is (wanted is True), codes
+        assert [table.columns[1].unit for table in both.tables if table.id in ("t0", "t1")] == (["GBP", "EUR"] if codes else ["", ""]), "what a tab all in one currency states"
+
+
+SENT_IN = [["Order", "Customer", "Product", "Units", "Boxes", "Charge", "Currency"], ["O-1", "Arlo", "Mugs", 4, 2, 48, "EUR"], ["O-2", "Bexa", "Pots", 1, 3, 95, "USD"], ["O-3", "Arlo", "Pots", 2, 1, 190, "EUR"],
+           ["O-4", "Corin", "Mugs", 10, 4, 115, "GBP"], ["O-5", "Bexa", "Mugs", 6, 2, 72, "USD"], ["O-6", "Dunn", "Trays", 3, 5, 66, "EUR"], ["O-7", "Corin", "Pots", 5, 2, 401, "GBP"], ["O-8", "Dunn", "Mugs", 7, 6, 84, "EUR"]]
+
+
+def _with_no_money(rows, *no_money):
+    """A sheet whose loading read that the numbers of some of its columns are no money (engine/program/answer.py tallies_of)."""
+    catalog, table, tables = _setup(rows)
+    table.tallies = frozenset(no_money)
+    table.__dict__.pop("index", None)
+    return catalog, table, tables
+
+
+def _whole_figures(table, measure, other):
+    """{a form that gives no figure for each currency, or gives one of each where its amounts are in several: such a program of a measure}."""
+    from engine.program.decoder import _for_each_group, _group_average, _group_gap, _weighted_average
+    from engine.program.language import Taken
+    from engine.program.names import GROUP_CALC, ORDER_ENDS, RATIO
+    t, who = table.id, Col(table.id, 1)
+    total = Agg(SUM, measure, t)
+    return {"a total": total, "each customer's": Breakdown(SUM, measure, t, (who,)), "the cells of two columns": Agg(AVG, Across(tuple(sorted((measure, other)))), t, cells=True), "two columns together": Agg(SUM, Across(tuple(sorted((measure, other)))), t),
+            "one weighted by the other": _weighted_average(t, (measure, other), (), TableIndex(table)), "one times the other": Agg(SUM, RowArithmetic(*sorted((measure, other))[:1], TIMES, sorted((measure, other))[1]), t),
+            "of the first three lines": Agg(SUM, measure, t, taken=Taken(ORDER_ENDS[0], 3)), "of the three highest": Agg(AVG, measure, t, taken=Taken(HIGHEST, 3)), "an average customer's": _group_average(t, SUM, measure, who, ()),
+            "the gap between two customers": _group_gap(t, MINUS, SUM, measure, who, ()), "each customer's share": _for_each_group(lambda _key, figure, where: Breakdown(GROUP_CALC, figure, t, (who,), where), (who, None), Calc(total, OVER, total), True),
+            "each customer's of one over the other": Breakdown(RATIO, RowArithmetic(measure, OVER, other), t, (who,))}
+
+
+def test_numbers_that_are_no_money_are_one_figure_whatever_currency_their_lines_name():
+    """A line that names its currency holds amounts that do not add to another line's, and its kilos, boxes and hours do.
+    Every number beside such a column was given for each currency: "What is the total weight of all shipments?" was three
+    figures, likely correct, and the forms that give no figure a currency (an average over groups, the gap between two,
+    each one's share, the three highest together) were offered of none (made-up sheets, 2026-12-29). What the loading read
+    to be no money is offered in each form as on a sheet that names no currency. Contrastive: the charge beside it, and a
+    figure of the charge a box, are in the line's currency still, and no form that would add two together is offered."""
+    from engine.program.names import RATIO
+    plain = _setup([[*line[:6], {"EUR": "East", "USD": "West", "GBP": "North"}.get(line[6], "Region")] for line in SENT_IN])
+    told = _with_no_money(SENT_IN, 3, 4)
+    for catalog, table, tables in (plain, told):
+        units, boxes = Col(table.id, 3), Col(table.id, 4)
+        for name, program in _whole_figures(table, units, boxes).items():
+            reading = Reading({one: 1.0 for one in coordinates(program, catalog.column_kind)})
+            listed = Decoder(catalog).enumerate(reading, k=60, kinds=True)[0]
+            assert program in listed and not any(getattr(other, "unit", None) is not None and getattr(other, "measure", None) == getattr(program, "measure", 0) for other in listed), (name, table is told[1])
+            assert "together" not in read_as(program, catalog), read_as(program, catalog)
+        assert _one(_answer(Agg(SUM, units, table.id), tables)) == 38
+    catalog, table, _tables = told
+    index, units, boxes, charge, currency = TableIndex(table), *(Col(table.id, at) for at in (3, 4, 5, 6))
+    assert index.currency_column == 6 and [index.stated_currency(held) for held in (units, charge, RowArithmetic(units, OVER, boxes), RowArithmetic(charge, OVER, boxes), Across((units, boxes)), Across((boxes, charge)))] == ["", None, "", None, "", None]
+    for name, program in _whole_figures(table, charge, boxes).items():
+        reading = Reading({one: 1.0 for one in coordinates(program, catalog.column_kind)})
+        assert program not in Decoder(catalog).enumerate(reading, k=60, kinds=True)[0], f"{name}: pounds and euros in one figure"
+    assert read_as(Agg(SUM, charge, table.id), catalog).endswith("(all Currency together)")
+    for program in (Breakdown(SUM, charge, table.id, (), unit=currency), Breakdown(RATIO, RowArithmetic(charge, OVER, boxes), table.id, (), unit=currency)):
+        assert program in Decoder(catalog).enumerate(Reading({one: 1.0 for one in coordinates(program, catalog.column_kind)}), k=60, kinds=True)[0], program
+
+
+def test_an_amount_of_lines_that_name_one_currency_is_given_in_every_form():
+    """A form that gives no figure for each currency is offered of an amount where nothing is added over two: where a
+    condition keeps the lines of one currency, or a customer's, who pays in one, and where the column states its own
+    ("Charge (USD)", an amount converted into the one the question names). Contrastive: a product's lines are in three, and
+    so are all of them. A figure of each customer's own lines against another of them needs each to pay in one alone; of
+    each product's it is not offered."""
+    from engine.program.decoder import _for_each_group, _group_average
+    from engine.program.language import Taken
+    from engine.program.names import GROUP_CALC
+    rows = [[*SENT_IN[0], "Charge (USD)"]] + [[*line, round(line[5] * {"EUR": 1.07, "USD": 1.0, "GBP": 1.28}[line[6]], 2)] for line in SENT_IN[1:]]
+    catalog, table, tables = _setup(rows)
+    t, who, what, charge, currency, stated = table.id, *(Col(table.id, at) for at in (1, 2, 5, 6, 7))
+    highest = lambda measure, *where: Agg(SUM, measure, t, where, taken=Taken(HIGHEST, 2))     # noqa: E731
+    within = lambda key, *where: _for_each_group(lambda _key, figure, kept: Breakdown(GROUP_CALC, figure, t, (key,), kept), (key, None), Calc(Agg(SUM, charge, t, where), OVER, Agg(SUM, charge, t)))     # noqa: E731
+    offered = lambda program: program in Decoder(catalog).enumerate(Reading({one: 1.0 for one in coordinates(program, catalog.column_kind)}), k=60, kinds=True)[0]     # noqa: E731
+    assert offered(highest(charge, Equals(currency, "eur"))) and _one(_answer(highest(charge, Equals(currency, "eur")), tables)) == 274
+    assert offered(highest(charge, Equals(who, "corin"))) and offered(highest(stated)) and offered(_group_average(t, SUM, stated, who, ()))
+    assert not offered(highest(charge, Equals(what, "mugs"))) and not offered(highest(charge)) and not offered(_group_average(t, SUM, charge, who, ()))
+    assert offered(_group_average(t, SUM, charge, who, (Equals(currency, "eur"),))), "an average customer who pays in euros"
+    assert offered(within(who, Equals(what, "mugs"))) and not offered(within(what, Equals(who, "arlo"))), "each customer pays in one currency, a product is paid in several"
+
+
 def test_a_text_column_of_figures_reads_each_figure_as_a_number():
     """A score ("3–2", "W 1-0") and a season written short ("1996–97") are text cells the compiler kept whole, so no
     program could add, rank or compare their figures: on WikiTableQuestions' training tables every score column and most
@@ -14254,7 +14426,7 @@ def test_a_question_reads_a_calculation_for_each_group():
     """A reading that holds a breakdown, or a rank of groups, and a calculation, lists the calculation for each group
     (decoder.group_calc_frames; test_a_calculation_is_worked_out_for_each_group), on the kinds list alone: the stock
     and the late list stay as they were. Contrast: a reading of no calculation lists none, and a table whose lines name
-    their currency has no share of amounts in several, its counts and averages as before."""
+    their currency has no share of amounts in several, only of a group's that are all in one; its counts as before."""
     from engine.program.language import GroupCalc
     from engine.program.names import GROUP_CALC, SLOT_CALC_OP, SLOT_CHANGE
     catalog, table, _tables = _setup(RETURNS, name="Orders")
@@ -14275,13 +14447,14 @@ def test_a_question_reads_a_calculation_for_each_group():
     for program in (Rank(ENTITY_GROUP, t, HIGHEST, (), rate, key=region, function=GROUP_CALC, count=3), Breakdown(GROUP_CALC, rate, t, (region,), (march,))):
         listed = _listed(catalog, program) if program.where else Decoder(catalog).enumerate(Reading({**{name: 1.0 for name in coordinates(program, catalog.column_kind)}, "number:3": 1.0}), k=50, late=True, kinds=True)[0]
         assert program in listed, read_as(program, catalog)
-    # amounts in several currencies are in no share of a total; the lines are counted and averages taken as before
+    # a share of a total is offered of no group whose amounts are in several currencies: not for each region, for each order
+    # (one line, one currency) and for each currency; the lines are counted as before
     money = [["Order", "Region", "Status", "Amount", "Currency"], ["a", "North", "Returned", 10.0, "USD"], ["b", "North", "Open", 20.0, "EUR"], ["c", "South", "Open", 30.0, "USD"], ["d", "South", "Returned", 40.0, "EUR"]]
     catalog, table, _tables = _setup(money, name="Orders")
-    t, region, status, amount = table.id, *(Col(table.id, at) for at in range(1, 4))
+    t, order, region, status, amount, code = table.id, *(Col(table.id, at) for at in range(5))
     back = Equals(status, "returned")
     added, counted = (GroupCalc(Calc(Agg(function, measure, t, (back,)), OVER, Agg(function, measure, t))) for function, measure in ((SUM, amount), (COUNT, None)))
-    assert not any(program.measure.figures[0].function == SUM for program in held(_listed(catalog, Breakdown(GROUP_CALC, added, t, (region,)))))
+    assert {program.keys for program in held(_listed(catalog, Breakdown(GROUP_CALC, added, t, (region,)))) if program.measure.figures[0].function == SUM} == {(order,), (code,)}
     assert Breakdown(GROUP_CALC, counted, t, (region,)) in _listed(catalog, Breakdown(GROUP_CALC, counted, t, (region,)))
 
 
@@ -19520,6 +19693,8 @@ def test_a_rate_only_the_worked_call_reads_is_listed_and_once():
 
 
 TESTS = [
+    test_amounts_written_in_several_currencies_are_given_and_ranked_inside_each, test_no_amount_is_set_against_one_in_another_currency,
+    test_numbers_that_are_no_money_are_one_figure_whatever_currency_their_lines_name, test_an_amount_of_lines_that_name_one_currency_is_given_in_every_form,
     test_a_rate_is_given_for_each_group_where_the_reading_divides_two_totals,
     test_a_code_beside_the_number_it_says_is_another_value, test_a_code_is_shown_grouped_and_found_as_its_digits_are_written,
     test_a_search_finds_its_own_percent_underscore_and_backslash,

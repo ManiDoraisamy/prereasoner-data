@@ -105,8 +105,12 @@ def workbook_tables(catalog) -> list[dict]:
     """The retry's tables of a workbook's catalog (engine/program/catalog.py; connected, engine/program/connected.py, in a
     served request): one per compiled table of a tab, named by its tab (a tab's second table "<tab> (2)"), its columns by
     the catalog's names (the sheet's headers, a repeated one by its letter, a link's column by its path), its record
-    lines (no title, header or printed total) with each cell as a number, an ISO day or the text the sheet wrote."""
+    lines (no title, header or printed total) with each cell as a number, an ISO day or the text the sheet wrote. A column
+    whose amounts state one currency says it where its header does not: of two tabs, one in dollars and one in euros, "how
+    much more did Boston spend than Madrid?" was the dollars less the euros, likely correct (2026-12-29)."""
     from engine.program.catalog import KIND_TABLE
+    from engine.program.index import index_of
+    from engine.program.semantics import fold
     from engine.sheet.names import V_DATE, V_NUMBER, V_TEXT
 
     out, seen_tabs = [], {}
@@ -116,10 +120,13 @@ def workbook_tables(catalog) -> list[dict]:
         count = seen_tabs.get(table.tab, 0) + 1
         seen_tabs[table.tab] = count
         columns, names = [], set()
-        for position in range(len(table.table.columns)):
-            name, at = str(table.column_name(position)), 2
+        for position, column in enumerate(table.table.columns):
+            header = str(table.column_name(position))
+            if index_of(table).states_currency(position) and fold(column.unit) not in fold(header):
+                header += f" ({column.unit})"
+            name, at = header, 2
             while name in names:
-                name, at = f"{table.column_name(position)} ({at})", at + 1
+                name, at = f"{header} ({at})", at + 1
             names.add(name)
             columns.append(name)
         kinds = [V_TEXT if column.no_year else column.kind for column in table.table.columns]     # a day with no year as the sheet writes it

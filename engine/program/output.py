@@ -953,7 +953,7 @@ def read_as(program: Program, catalog: Catalog) -> str:
     where = _where_words(catalog, program.where)
     tail = f" where {where}" if where else ""
     if program.each is not None:     # the ranking of each group: "for each Department on "Staff", Employee of the line with the highest Salary, among the lines where ..."
-        ranking = read_as(replace(program, each=None, each_grain=None, where=()), catalog).replace(f" {place}", "", 1)
+        ranking = read_as(replace(program, each=None, each_grain=None, apart=False, where=()), catalog).replace(f" {place}", "", 1)
         return f"for each {_keyed(catalog, program.each, program.each_grain)} {place}, {ranking}" + (f", among the lines where {where}" if where else "")
     if program.entity == ENTITY_LINE and not program.shown:
         return f"the {program.count} {way} of {_measure_words(catalog, program.measure)} {place}{tail}"

@@ -14,6 +14,7 @@ from collections.abc import Iterable
 from decimal import Decimal
 from dataclasses import dataclass, replace
 from functools import cached_property, reduce
+from itertools import combinations
 
 import numpy as np
 
@@ -22,8 +23,8 @@ from engine.program.catalog import WORKED_PLACES, Catalog, CatalogTable, as_stor
 from engine.program.language import SECTION, SUMMED_IN, Agg, Between, Calc, Check, Col, Compare, CompareLength, CompareLine, CompareOwn, Condition, LineOrder, Contains, Either, Equals, InPeriod, InPeriods, InYears, InSection, IsBlank, IsNumber, OnLine, OneOf, PercentOf, RowArithmetic, Size, Stated, addresses_printed, condition_coordinates
 from engine.program.language import Both, DaysBetween, FigureBetween, InUnit, Measure, YearsBetween
 from engine.program.language import PeriodSpan, in_year
-from engine.program.language import Across, AverageAcross, CompareEach, CompareFigure, LineAmount, held_by, measure_columns, needed_sides, part_of_itself
-from engine.program.names import AMOUNT_PLUS, AMOUNT_SHARE, ENDS, EQ, GE, GT, LE, LT, MINUS, NE, OVER, PLUS, STARTS
+from engine.program.language import Across, AverageAcross, CompareEach, CompareFigure, GroupCalc, LineAmount, held_by, measure_columns, needed_sides, part_of_itself
+from engine.program.names import AMOUNT_PLUS, AMOUNT_SHARE, ENDS, EQ, GE, GT, LE, LT, MINUS, NE, OVER, PLUS, STARTS, TIMES
 from engine.program.language import CompareColumns, columns_of
 from engine.program.names import CELL_DAYS, CELL_TEXTS, ITEMS, WORDS_AT
 from engine.program.semantics import fold, holds_words, item_mark, items_listed, lists_item, part_sought, spaced
@@ -551,6 +552,53 @@ class TableIndex:
         return frozenset(out)
 
     @cached_property
+    def money_apart(self) -> dict[int, int]:
+        """{a column whose cells write amounts in several currencies: the column that names each line's}, both by position
+        (engine/sheet/currencies.py). Unlike a payments export's "Currency" (currency_column), that column is of these
+        amounts alone, and the sheet's figures beside them are read as on any other (decoder._in_its_currency)."""
+        return {position: column.position for column in self.table.columns if column.currencies for position in column.of}
+
+    def currency_lines(self, position: int) -> dict[str, int]:
+        """{a currency the amounts of a column are in: the lines that hold one in it, as a mask}: of the column that names
+        each line's (money_apart), or the one the column states for all (states_currency); empty where nothing says."""
+        held = self._currency_lines.get(position)
+        if held is None:
+            beside = self.money_apart.get(position)
+            read = {fold(self.table.columns[position].unit): self.table.all_mask} if beside is None and position >= 0 and self.states_currency(position) else {}
+            read = read if beside is None else {said: bitmask(lines, len(self.table.lines)) for said, lines in self.value_lines[beside].items()}
+            held = self._currency_lines[position] = {said: lines & self.filled_mask(position) for said, lines in read.items()}
+        return held
+
+    def in_currencies(self, positions: Iterable[int], lines: int) -> frozenset[str]:
+        """The currencies some columns' amounts are in on some lines (a mask)."""
+        return frozenset(said for position in positions for said, held in self.currency_lines(position).items() if held & lines)
+
+    def one_currency_a_line(self, positions: Iterable[int], lines: int) -> bool:
+        """Whether, on every one of some lines, the amounts several columns hold there are in one currency."""
+        held = [read for position in dict.fromkeys(positions) if (read := self.currency_lines(position))]
+        return all(not one & other & lines for first, second in combinations(held, 2) for said, one in first.items() for told, other in second.items() if said != told)
+
+    def one_currency_each(self, position: int, keys: tuple[int, ...]) -> bool:
+        """Whether the data lines that share a value of each of some columns hold a column's amounts in one currency: each
+        client paid in its own."""
+        if (position, keys) not in self._one_currency_each:
+            read: dict[tuple, set[str]] = {}
+            for said, lines in self.currency_lines(position).items():
+                for line in range(len(self.table.lines)):
+                    if (lines & self.table.data_mask) >> line & 1:
+                        read.setdefault(tuple(self.table.folds[key][line] for key in keys), set()).add(said)
+            self._one_currency_each[position, keys] = all(len(held) == 1 for held in read.values())
+        return self._one_currency_each[position, keys]
+
+    @cached_property
+    def _currency_lines(self) -> dict[int, dict[str, int]]:
+        return {}
+
+    @cached_property
+    def _one_currency_each(self) -> dict[tuple[int, tuple[int, ...]], bool]:
+        return {}
+
+    @cached_property
     def currency_column(self) -> int | None:
         """The first text column whose every filled cell is an ISO 4217 code, holding at least two (a payments export's
         "Currency": usd, inr, eur): it names the currency of its line's amounts, and a figure over lines in different
@@ -559,7 +607,7 @@ class TableIndex:
         → currency") is that country's, not its line's. Read as the line's, it gave a roster's average salary and an order
         export's average total per currency where the sheets hold one (messy, served at 66348847: 109 -> 105 right)."""
         for position in self.text_columns:
-            if position in self.table.knowledgebase:
+            if position in self.table.knowledgebase or self.table.columns[position].currencies:
                 continue
             codes = set(self.value_lines.get(position, {}))
             if len(codes) >= 2 and codes <= CURRENCY_CODES:
@@ -572,7 +620,8 @@ class TableIndex:
         (engine/enrichment/value_types.py holds_currency_codes): it says which currency its line's amounts are in, whatever
         its header is called. None the knowledgebase added, as ``currency_column``, which asks for two codes and no other
         cell because figures are parted by it."""
-        return next((position for position in self.text_columns if position not in self.table.knowledgebase and holds_currency_codes(self.table.texts[position])), None)
+        return next((position for position in self.text_columns if position not in self.table.knowledgebase and not self.table.columns[position].currencies
+                     and holds_currency_codes(self.table.texts[position])), None)
 
     @cached_property
     def tells_a_currency(self) -> bool:
@@ -781,23 +830,54 @@ class TableIndex:
         return fold(self.table.columns[position].unit or "") in CURRENCY_CODES
 
     def stated_currency(self, measure) -> str | None:
-        """The one currency a measure's figures are in, when its columns state it (states_currency): a column's own; a
+        """The one currency a measure's figures are in, when its columns state it (states_currency): a column's own, "" for one
+        whose numbers are no money (CatalogTable.tallies: boxes, hours), which add up whatever currency their lines name; a
         share of an amount (PercentOf) or its size is in the amount's; a sum or difference of two figures in one
-        currency stays in it, and so does what a line's units come to at a price (LineAmount), less a cost in it. None
-        otherwise, a product or a ratio included."""
+        currency stays in it, and so does what a line's units come to at a price (LineAmount), less a cost in it; one figure
+        over another in its currency is in none, and an amount times or over a number that is no money stays in its own.
+        None where a figure it reads says nothing, or two say different ones."""
         if isinstance(measure, Col):
-            return fold(self.table.columns[measure.position].unit) if self.states_currency(measure.position) else None
-        if isinstance(measure, (DaysBetween, InUnit)):
+            return "" if measure.position in self.table.tallies else fold(self.table.columns[measure.position].unit) if self.states_currency(measure.position) else None
+        if isinstance(measure, (DaysBetween, InUnit, YearsBetween)):
             return ""
         if isinstance(measure, (PercentOf, Size)):
             return self.stated_currency(measure.measure)
         if isinstance(measure, LineAmount):
             price = self.stated_currency(measure.price)
             return price if measure.cost is None or price == self.stated_currency(measure.cost) else None
-        if isinstance(measure, RowArithmetic) and measure.op in (PLUS, MINUS):
-            left = self.stated_currency(measure.left)
-            return left if left is not None and left == self.stated_currency(measure.right) else None
+        if isinstance(measure, (Across, AverageAcross)):
+            held = {self.stated_currency(column) for column in measure.columns}
+            return held.pop() if len(held) == 1 else None
+        if isinstance(measure, GroupCalc):     # lines counted are in none
+            held = {"" if figure.measure is None else self.stated_currency(figure.measure) for figure in measure.figures}
+            return None if None in held or len(held - {""}) > 1 else ""
+        if isinstance(measure, RowArithmetic):
+            left, right = self.stated_currency(measure.left), self.stated_currency(measure.right)
+            if left is None or right is None or left != right and (measure.op in (PLUS, MINUS) or left and right):
+                return None
+            return "" if left == right and measure.op == OVER else left or right if measure.op != TIMES or not (left and right) else None
         return None
+
+    def names_one_currency(self, lines: int, keys: tuple[int, ...] = ()) -> bool:
+        """Whether some lines (a mask) all name one currency in the table's column of codes (currency_column), or, of columns
+        that group them, those of each group do: each client pays in one."""
+        if not keys:
+            return any(not lines & ~held for held in self._code_lines)
+        if keys not in self._codes_each:
+            read: dict[tuple, set[str | None]] = {}
+            for line, code in enumerate(self.table.folds[self.currency_column]):
+                if self.table.data_mask >> line & 1:
+                    read.setdefault(tuple(self.table.folds[key][line] for key in keys), set()).add(code)
+            self._codes_each[keys] = all(len(held) == 1 for held in read.values())
+        return self._codes_each[keys]
+
+    @cached_property
+    def _code_lines(self) -> tuple[int, ...]:
+        return tuple(bitmask(lines, len(self.table.lines)) for lines in self.value_lines[self.currency_column].values())
+
+    @cached_property
+    def _codes_each(self) -> dict[tuple[int, ...], bool]:
+        return {}
 
     @cached_property
     def text_columns(self) -> tuple[int, ...]:

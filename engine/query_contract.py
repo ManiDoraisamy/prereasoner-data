@@ -11,7 +11,6 @@ from dataclasses import dataclass
 import re
 import weakref
 
-from engine.answer_presentation import unreadable_measure_reason
 from engine.numeric import NUMBER_WORD
 
 
@@ -38,20 +37,6 @@ def unreadable_cells(values):
         except (TypeError, ValueError):
             bad.append(text)
     return bad or None
-
-
-def figured_cells(graph, name):
-    """The cells of every column of ``graph`` named ``name`` that are no number and hold a figure, in the graph's and
-    the rows' order: an amount a total over the columns' numbers would leave out ("118 (accounting says 11800)",
-    "12 1/"). A cell that holds no digit at all ("(D)", "Suppressed", "N/A", "-") states that the value is withheld or
-    missing and holds no amount to leave out; a digit is the test, not the cell's words. Every column of the name is
-    read, not only the one ``unreadable_operand`` reports: a total reads them all."""
-    found = []
-    for column in graph.columns:
-        if column.ref.name == name:
-            filled = [value for value in column.values if value is not None and str(value).strip()]
-            found.extend(cell for cell in unreadable_cells(filled) or () if re.search(r"\d", cell))
-    return found
 
 
 _UNREADABLE_OPERANDS = weakref.WeakKeyDictionary()
@@ -94,17 +79,10 @@ def unreadable_operand(question, graph):
     return found
 
 
-def unreadable_measure_violation(question, graph):
-    """The refusal for ``unreadable_operand``, or None. A sheet whose only amounts are text has no query to total them
-    at all, and the reply said "no valid AST candidate" (planted-text test, 2026-10-08)."""
-    found = unreadable_operand(question, graph)
-    return unreadable_measure_reason(*found) if found else None
-
-
 # The model label of a reply refusing ``unreadable_operand``. It says what the sheet holds (a total never skips a cell
 # that holds a figure and is no number, nor falls to another column), and it stands. Where the sheet compiler reads the
-# column as numbers and no such cell holds a digit (``figured_cells``: "(D)", "Suppressed", "N/A"), it is not made at
-# all (engine/knowledge_query.py _measure_refusal).
+# column as numbers and leaves out no cell that holds a figure, it is not made at all (engine/knowledge_query.py
+# _measure_refusal).
 UNREADABLE_MEASURE_MODEL = "engine - clarify (the named measure is not numeric)"
 
 

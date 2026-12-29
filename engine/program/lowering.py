@@ -768,14 +768,15 @@ def _each_column_query(program: Breakdown, catalog: Catalog) -> SelectQuery:
 
 def _rank_query(program: Rank, catalog: Catalog) -> SelectQuery:
     """A ranking, its top, its first few or the one at a place. One asked inside each group (``each``) orders the rows by
-    the group's cell first, shows it first, and its limit, ties and offset hold inside each (SelectQuery.within)."""
+    the group's cell first, shows it first, and its limit, ties and offset hold inside each (SelectQuery.within); a whole
+    one has none to hold."""
     table = program.table
     printed = addresses_printed(program.where) or (program.measure is not None and _reads_printed(program.measure, catalog.table(table)))
     order = _order(program.direction)
     if program.blanks:     # the sheet's own columns by their blank cells
         return _blanks_query(program)
     each = None if program.each is None else _key(program.each, program.each_grain)
-    held, inside, within = ((), (), 0) if each is None else ((SelectItem(each, EACH),), (OrderTerm(each),), 1)
+    held, inside, within = ((), (), 0) if each is None else ((SelectItem(each, EACH),), (OrderTerm(each),), int(not program.every))
     grouped_line = None if each is None else _is_null(each, negated=True)     # a line in no group
     if program.entity == ENTITY_LINE:
         value = _measure(program.measure)

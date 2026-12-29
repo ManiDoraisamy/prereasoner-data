@@ -27,9 +27,10 @@ from engine.tables import TableQuery, qident
 from engine.knowledge_bridges import KnowledgeBridgeMixin
 from engine.knowledge_typing import KnowledgeTypingMixin
 from engine.knowledge_tables import KnowledgeTableQuery, load_word_tables
+from engine.answer_presentation import unreadable_measure_reason
 from engine.calculations import calculation_clarify, unserved
 from engine.sql_schema import SchemaGraph
-from engine.query_contract import UNREADABLE_MEASURE_MODEL, figured_cells, unreadable_measure_violation, unreadable_operand
+from engine.query_contract import UNREADABLE_MEASURE_MODEL, unreadable_operand
 from engine import request_timing
 
 _QID = re.compile(r"Q[0-9]+")          # a knowledgebase entity's key, as its item-valued columns store it
@@ -537,57 +538,50 @@ class KnowledgeQuery(TableQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, Ent
         return dict(found["matches"])
 
     @staticmethod
-    def _compiled_column(norm, name):
-        """Whether the sheet compiler names a column of the request's workbook ``name`` (engine/prepared.py
-        prepared_workbook: compiled once per content). True where the workbook cannot be compiled: the planner's own
-        names are then all there is."""
+    def _compiled(norm, name):
+        """The columns the sheet compiler names ``name`` in the request's workbook (engine/prepared.py prepared_workbook:
+        compiled once per content), each beside its table; None where the workbook cannot be compiled."""
         from engine.prepared import prepared_workbook
         from engine.program.semantics import fold
         try:
             _key, prepared = prepared_workbook(norm)
-        except Exception as error:                       # noqa: BLE001 - the planner's names stand
-            print(f"workbook not compiled for a column's name: {type(error).__name__}", flush=True)
-            return True
-        return any(fold(held) == fold(name) for table in prepared.catalog.tables for column in table.columns for held in column.called)
-
-    @staticmethod
-    def _compiled_numbers(norm, name):
-        """Whether every column of the request's workbook the sheet compiler names ``name`` is a column of numbers, its
-        cells that are no number set apart by kind (engine/sheet/compiler.py _type_column). False where it names none,
-        or the workbook cannot be compiled."""
-        from engine.prepared import prepared_workbook
-        from engine.program.semantics import fold
-        from engine.sheet.names import V_NUMBER
-        try:
-            _key, prepared = prepared_workbook(norm)
-        except Exception as error:                       # noqa: BLE001 - the refusal stands
-            print(f"workbook not compiled for a column's type: {type(error).__name__}", flush=True)
-            return False
-        kinds = [column.kind for table in prepared.catalog.tables for column in table.columns if any(fold(held) == fold(name) for held in column.called)]
-        return bool(kinds) and all(kind == V_NUMBER for kind in kinds)
+        except Exception as error:                       # noqa: BLE001 - the planner's names and cells are then all there is
+            print(f"workbook not compiled for a column's cells: {type(error).__name__}", flush=True)
+            return None
+        return [(table, column) for table in prepared.catalog.tables for column in table.columns
+                if any(fold(held) == fold(name) for held in column.called)]
 
     @classmethod
     def _measure_refusal(cls, norm, question, graph):
         """The refusal of a total or average whose named column holds cells that are no number
-        (query_contract.unreadable_measure_violation), or None where it is not made."""
-        unreadable = unreadable_measure_violation(question, graph)
-        if not unreadable:
+        (query_contract.unreadable_operand), or None where it is not made. What a cell holds is the sheet compiler's to
+        say, whose column the reader totals: the planner's reads "(350)", "-$350.00", "€1,240.00", "1.234,56", "1 234",
+        "12 kg" and "98*" as text, and a total of a column with some of them was refused naming amounts the compiler had
+        read (12 ways of writing one, 2026-12-29)."""
+        from engine.sheet.names import V_BLANK, V_ERROR, V_MARKER, V_NUMBER
+        found = unreadable_operand(question, graph)
+        if found is None:
             return None
-        operand = unreadable_operand(question, graph)[0]
-        if not cls._compiled_column(norm, operand):
+        operand, cells, function = found
+        compiled = cls._compiled(norm, operand)
+        if compiled == []:
             # The name is the sheet's title, which the request's first line holds over its real header: no column,
             # and the cells under it are the sheet's labels. "Which state had the highest monthly average number of
             # total TANF recipient families" was refused naming the 59 states under "TANF: Total Number of Families"
             # as values that are no numbers (fresh dev as served, 2026-11-28).
             return None
-        if not figured_cells(graph, operand) and cls._compiled_numbers(norm, operand):
-            # The reader reads the sheet compiler's column, a column of numbers whose cells that say a value is withheld
-            # or missing ("(D)", "Suppressed", "N/A", "-": no digit) stand apart from its numbers: a total of the numbers
-            # leaves no amount out. A cell that holds a figure ("118 (accounting says 11800)") still refuses. Government sheets hold such cells by the
-            # thousand (fresh dev's 172 workbooks: 37,047 in their columns of numbers), and the never-read set's read
-            # of 2026-12-10 asked 23 of 1,774 questions back with this refusal (which cells, its wall does not say).
-            return None
-        return unreadable
+        if compiled and all(column.kind == V_NUMBER for _table, column in compiled):
+            # A column of numbers: a total of it leaves out the cells the compiler set apart. One without a digit says that a
+            # value is withheld or missing ("(D)", "Suppressed", "N/A", "-"), as an error does ("#DIV/0!"), and leaves no
+            # amount out; one that holds a figure ("118 (accounting says 11800)") does, and refuses. Government sheets hold
+            # the first kind by the thousand (fresh dev's 172 workbooks: 37,047 in their columns of numbers), and the
+            # never-read set's read of 2026-12-10 asked 23 of 1,774 questions back with this refusal (which cells, its wall
+            # does not say).
+            apart = {(line.tab, cell.row, cell.col): str(cell.raw).strip() for table, column in compiled for line in table.lines
+                     if (cell := line.cells.get(column.position)) is not None and cell.row == line.row
+                     and cell.kind not in (V_NUMBER, V_BLANK, V_MARKER, V_ERROR)}
+            cells = [text for text in apart.values() if any(map(str.isdigit, text))]
+        return unreadable_measure_reason(operand, cells, function) if cells else None
 
     def serve(self, tables, question, as_of=None, explicit_fks=(), dataset_semantics=()):
         """The answer to ``question`` over the request's ``tables``: the own-data path's (engine/tables.py
