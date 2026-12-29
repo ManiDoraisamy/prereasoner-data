@@ -62,6 +62,33 @@ engine shows first stays the engine's.
 **Consequences.** A record kept before this does not reproduce its answer's level under the rule, so the references and
 the find run are read again on this engine, from their recorded calls, and the mark's fit reads those.
 
+## No question ends in an error over what its sheet holds (2026-12-29)
+
+The launch engine's run on the public tests ended in an error, no answer at all, on two DataBench questions: one closed
+question had 257 options where the Decisions endpoint takes 255, and one date column held a day the calendar has no next day
+for. Neither test question was read; the classes were traced in the code and on made-up sheets. A made-up answerer that
+chooses at random over 96 made-up sheets, which costs nothing, then found six more of the same sort: a value one part of the
+engine takes as given and another part's sheet does not have. Eight small sheets with 36 ordinary questions, written to reach
+them and read by the real endpoint: 20 of the 36 ended in an error on the launch engine, none after. "How many contracts end
+in the year 9999?" (9999-12-31 for a contract with no end), "In how many hours of the day did we get more than 2 calls?", "Of
+the customers with at least 2 orders in Leeds or York, who spent the most there?", and every question over a sheet with five
+columns of lists or a column of months that holds "9999-12".
+
+**Decision.**
+
+- **What one question has too many options for is asked in several questions of the same call and read as one**
+  (`engine/llm.py` `in_parts`, `as_one`): each part 254 options and "none of these", joined by what each holds against
+  none. Nothing is cut and nothing refused; a question of up to 255 options is sent as it was, byte for byte.
+- **One step from a day to another** (`engine/program/language.py` `day_from`), and none past the calendar's first and last
+  day. A side of a date with no day in it is not offered; a month of the year 9999 is a month, one of the year 0 stays the
+  text it is.
+- **A ranking's lines and its kept groups' change in one place** (`language.over_lines`).
+- **A group's hours are its key's** (`language._grain_column`), a run of lines in a row is a count (`units._unit_of`), and
+  the first and the last day side by side are days, not a part of them (`decoder._end_in_its_part`).
+
+**Consequences.** A column of dates that holds the year 0001 or 9999 also makes "above 1500" read as a year; that is no
+error and is not changed here.
+
 ## A site shows a session in the app's own page, opened by a token, not in a copy of it (2026-12-29)
 
 The first site to use the API's sessions drew its own chat from the replies: a list of messages, the mark's reason and the

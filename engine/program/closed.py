@@ -50,6 +50,7 @@ from itertools import combinations, islice, permutations, product
 
 from engine.currency_intent import CURRENCY_OTHER, CURRENCY_OWN, CURRENCY_UNSAID
 from engine.enrichment.value_types import writes_a_currency_sign
+from engine.llm import P_FLOOR, as_one
 from engine.numeric import hundredth
 from engine.named.names import CLOSED_HEADS, NONE
 from engine.named.reader import NamedReading
@@ -57,7 +58,7 @@ from engine.program.catalog import KIND_FAMILY, KIND_SAID, KIND_TABLE, SAID, SAI
 from engine.program.decoder import NAMED_LISTED_MOST, NAMED_VALUES_MOST, in_versions_read, table_reach, versions_read
 from engine.program.execute import answer_order
 from engine.program.index import WORD, TableIndex, bitmask, index_of, question_words, words_of
-from engine.program.language import PERIOD_FIRST, PERIOD_LAST, SECTION, Col, PeriodSpan, Program, columns_of, of_any_table, peers_name, period_from_name, tables_of, times_of
+from engine.program.language import PERIOD_FIRST, PERIOD_LAST, SECTION, Col, PeriodSpan, Program, columns_of, day_from, of_any_table, over_lines, peers_name, period_from_name, tables_of, times_of
 from engine.program.names import (SLOT_STATES, STATES_ABOVE, STATES_BELOW, STATES_COUNT, STATES_LEAST, STATES_MOST, STATES_OTHER, STATES_RANGE, STATES_TIME, STATES_VALUE, SLOT_WORDED, SLOT_VALUE, LE, GE, SLOT_SETTLED, SLOT_BOUNDS, EACH_BOUND, BELOW_ZERO, OVER, ANYWHERE, STARTS, ENDS, SLOT_CONTAINS, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
                                   SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, contains_parts, coordinate, SLOT_TIE, TIE_DOWN, TIE_UP)
 from engine.program.names import EQ, MINUS, PLUS, TIMES
@@ -126,7 +127,6 @@ from engine.sql_ast import MONTH_NAMES
 
 W = 2.0                    # an API probability's weight on the decoder's reading
 CHOOSE_K = 50              # candidates the choice offers
-P_FLOOR = 1e-4             # a probability is read no smaller than this
 SCORE_DIGITS = 4
 ANSWERED, WARNED, ERRED = "answered", "warned", "erred"
 
@@ -488,15 +488,14 @@ def with_further_options(record: ReadingRecord, fields: Mapping[str, Mapping[str
         held = fields.get(slot) or {}
         if NONE not in held:
             continue
-        none = max(held[NONE], P_FLOOR)
-        odds = [(one, option, none * answers.get(option, 0.0) / max(answers.get(NONE, 0.0), P_FLOOR))
-                for one in record.further if one.slot == slot and (answers := further.get(one.name)) for option in one.names]
-        whole = sum(held.values()) + sum(odd for _one, _option, odd in odds)
-        names, criteria, shares = dict(options[slot]), dict(questions[slot]["criteria"]), {option: p / whole for option, p in held.items()}
-        for one, option, odd in odds:
-            for name in one.names[option]:
-                place = f"o{len(names):02d}"
-                names[place], criteria[place], shares[place] = name, one.asked["criteria"][option], odd / whole
+        asked = [(one, {option: answers.get(option, 0.0) for option in (*one.names, NONE)}) for one in record.further if one.slot == slot and (answers := further.get(one.name))]
+        shares, others = as_one(held, [answers for _one, answers in asked])
+        names, criteria = dict(options[slot]), dict(questions[slot]["criteria"])
+        for (one, _answers), shared in zip(asked, others):
+            for option, share in shared.items():
+                for name in one.names[option]:
+                    place = f"o{len(names):02d}"
+                    names[place], criteria[place], shares[place] = name, one.asked["criteria"][option], share
         questions[slot], options[slot], said[slot] = {**questions[slot], "criteria": criteria}, names, shares
     return replace(record, questions=questions, options=options, further=()), said
 
@@ -702,8 +701,9 @@ def stated_period_question(questions: dict, scores: Mapping[str, float], catalog
     decades = {match.group(1) for match in YEARS_FROM.finditer(question.lower())}
     options: list[tuple[str, str]] = []
 
-    def ranged(first: str, last: str, words: str) -> None:
-        options.append((PeriodSpan(P_RANGE, first, last).name, words))
+    def ranged(first: str | None, last: str | None, words: str) -> None:
+        if first is not None and last is not None:     # no day stands before the calendar's first, or after its last
+            options.append((PeriodSpan(P_RANGE, first, last).name, words))
 
     near = asked.months() if asked is not None and not years and not days else []
     if years or near:
@@ -715,10 +715,10 @@ def stated_period_question(questions: dict, scores: Mapping[str, float], catalog
         y = int(year)
         options += [(f"{year}-{month:02d}", f"{year}-{month:02d}") for month in range(1, 13)]
         options += [(f"{year}-q{quarter}", f"{year}-Q{quarter}") for quarter in range(1, 5)]
-        ranged(PERIOD_FIRST, f"{y - 1:04d}-12-31", f"before {year}, {year} not included")
+        ranged(PERIOD_FIRST, day_from(f"{year}-01-01", -1), f"before {year}, {year} not included")
         ranged(PERIOD_FIRST, f"{year}-12-31", f"up to {year}, {year} included")
         ranged(f"{year}-01-01", PERIOD_LAST, f"from {year} on, {year} included")
-        ranged(f"{y + 1:04d}-01-01", PERIOD_LAST, f"after {year}, {year} not included")
+        ranged(day_from(f"{year}-12-31", 1), PERIOD_LAST, f"after {year}, {year} not included")
         if year in decades:     # "the 1970s" names the ten years 1970 begins; "the 1800s" maybe the hundred 1800 begins
             ranged(f"{year}-01-01", f"{y + 9:04d}-12-31", f"the ten years {year} to {y + 9}, both included")
             if y % 100 == 0:
@@ -726,11 +726,10 @@ def stated_period_question(questions: dict, scores: Mapping[str, float], catalog
     if len(years) == 2:
         ranged(f"{years[0]}-01-01", f"{years[1]}-12-31", f"{years[0]} to {years[1]}, both included")
     for day in days:
-        d = dt.date.fromisoformat(day)
-        ranged(PERIOD_FIRST, (d - dt.timedelta(days=1)).isoformat(), f"before {day}, that day not included")
+        ranged(PERIOD_FIRST, day_from(day, -1), f"before {day}, that day not included")
         ranged(PERIOD_FIRST, day, f"up to {day}, that day included")
         ranged(day, PERIOD_LAST, f"from {day} on, that day included")
-        ranged((d + dt.timedelta(days=1)).isoformat(), PERIOD_LAST, f"after {day}, that day not included")
+        ranged(day_from(day, 1), PERIOD_LAST, f"after {day}, that day not included")
     if len(days) == 2:
         ranged(days[0], days[1], f"{days[0]} to {days[1]}, both included")
     options += near
@@ -946,14 +945,13 @@ def _days(first: dt.date | str, last: dt.date | str) -> PeriodSpan:
     return PeriodSpan(P_DAY, first, first) if first == last else PeriodSpan(P_RANGE, first, last)
 
 
-def _beside(span: PeriodSpan, relation: str) -> PeriodSpan:
+def _beside(span: PeriodSpan, relation: str) -> PeriodSpan | None:
     """Every day before a named period, up to its end, from its first day on or after it (a relation of DATE_RELATIONS):
-    the range between that side of it and the calendar's own end."""
-    start, end = dt.date.fromisoformat(span.start), dt.date.fromisoformat(span.end or span.start)
-    one = dt.timedelta(days=1)
-    first, last = {"before": (PERIOD_FIRST, start - one), "until": (PERIOD_FIRST, end),
-                   "from": (start, PERIOD_LAST), "after": (end + one, PERIOD_LAST)}[relation]
-    return PeriodSpan(P_RANGE, str(first), str(last))
+    the range between that side of it and the calendar's own end. None where no day stands there."""
+    end = span.end or span.start
+    first, last = {"before": (PERIOD_FIRST, day_from(span.start, -1)), "until": (PERIOD_FIRST, end),
+                   "from": (span.start, PERIOD_LAST), "after": (day_from(end, 1), PERIOD_LAST)}[relation]
+    return None if first is None or last is None else PeriodSpan(P_RANGE, first, last)
 
 
 def counted_period(day: str, option: str, many: int = 1, weekday: int | None = None) -> PeriodSpan | None:
@@ -1003,11 +1001,8 @@ def _side_of(span: PeriodSpan, side: str, day: str) -> PeriodSpan | None:
     (_beside), or its own on one side of that day; None where it has none there."""
     if side == "on":
         return span
-    try:
-        if side not in (SO_FAR, REMAINING):
-            return _beside(span, side)
-    except OverflowError:
-        return None
+    if side not in (SO_FAR, REMAINING):
+        return _beside(span, side)
     first, last = (span.start, min(span.end or span.start, day)) if side == SO_FAR else (max(span.start, day), span.end or span.start)
     return _days(first, last) if first <= last else None
 
@@ -2133,7 +2128,7 @@ def run_of_periods_scores(scores: Mapping[str, float]) -> dict[str, float]:
     out = dict(scores)
     for kind in (P_YEAR, P_QUARTER, P_MONTH):
         spans = sorted((span for span in _stated_periods(scores, kind) if span.start), key=lambda span: span.start)
-        if len(spans) >= 3 and all(dt.date.fromisoformat(one.end) + dt.timedelta(days=1) == dt.date.fromisoformat(after.start) for one, after in zip(spans, spans[1:])):
+        if len(spans) >= 3 and all(day_from(one.end, 1) == after.start for one, after in zip(spans, spans[1:])):
             out.setdefault(coordinate(SLOT_PERIOD, PeriodSpan(P_RANGE, spans[0].start, spans[-1].end).name), sum(scores[coordinate(SLOT_PERIOD, span.name)] for span in spans))
     return out
 
@@ -2221,7 +2216,8 @@ def composed_period_scores(scores: Mapping[str, float], record: ReadingRecord, f
             first, last = sorted(named[:2], key=lambda item: item[1].start)
             added[PeriodSpan(P_RANGE, first[1].start, last[1].end or last[1].start).name] = min(held, first[0], last[0])
     for t, span in () if held <= 0 or relation in ("on", "between") else named[:1] if named[0][1].kind == P_DAY else named:
-        added[_beside(span, relation).name] = min(held, t)
+        if (beside := _beside(span, relation)) is not None:
+            added[beside.name] = min(held, t)
     out = dict(scores)
     for name, t in added.items():
         if t > 0 and coordinate(SLOT_PERIOD, name) not in scores:
@@ -2260,17 +2256,18 @@ def likelier_side(held: Mapping[str, float], pairs: Iterable[tuple[str, str]]) -
 def _side_pairs(periods: Mapping[str, str]) -> list[tuple[str, str, str, PeriodSpan]]:
     """Of the period question's options, each two that keep one side of a day or a year the question writes in digits,
     with it and without it: (the option that keeps it, the one that leaves it out, the side, the named one).
-    stated_period_question lists the two one after the other."""
-    spans = [(option, period_from_name(name.split(":", 1)[1])) for option, name in periods.items()]
-    one_day, out = dt.timedelta(days=1), []
+    stated_period_question lists the two one after the other, and one alone at the calendar's own ends."""
+    spans, out = [(option, period_from_name(name.split(":", 1)[1])) for option, name in periods.items()], []
     for (first, one), (second, other) in zip(spans, spans[1:]):
         if not one.kind == other.kind == P_RANGE:
             continue
         if one.start == other.start == PERIOD_FIRST:
-            kept, left, side, begins, ends = second, first, "before", str(dt.date.fromisoformat(one.end) + one_day), other.end
+            kept, left, side, begins, ends = second, first, "before", day_from(one.end, 1), other.end
         elif one.end == other.end == PERIOD_LAST:
-            kept, left, side, begins, ends = first, second, "after", one.start, str(dt.date.fromisoformat(other.start) - one_day)
+            kept, left, side, begins, ends = first, second, "after", one.start, day_from(other.start, -1)
         else:
+            continue
+        if begins is None or ends is None or begins[:4] != ends[:4]:     # "up to 9999" beside "from 9999 on": no two sides of one day or year
             continue
         out.append((kept, left, side, PeriodSpan(P_DAY if begins == ends else P_YEAR, begins, ends)))
     return out
@@ -2279,7 +2276,7 @@ def _side_pairs(periods: Mapping[str, str]) -> list[tuple[str, str, str, PeriodS
 def _next_to(periods: Mapping[str, str], named: PeriodSpan, side: str) -> tuple[str, ...]:
     """The period question's options that begin right after the named period, or end right before it."""
     spans, left = {option: period_from_name(name.split(":", 1)[1]) for option, name in periods.items()}, _beside(named, side)
-    return tuple(option for option, span in spans.items() if span.start and (span.start == left.start if side == "after" else (span.end or span.start) == left.end))
+    return tuple(option for option, span in spans.items() if left is not None and span.start and (span.start == left.start if side == "after" else (span.end or span.start) == left.end))
 
 
 def side_record(question: str, record: ReadingRecord, fields: Mapping[str, Mapping[str, float]]) -> tuple[dict, dict, dict[str, tuple[str, str, str, str, tuple[str, ...]]]]:
@@ -8984,7 +8981,7 @@ def _on_two_dates(program: Program) -> tuple[tuple[Col, Col] | None, Program | N
         for after in range(at + 1, len(where)):
             second = where[after]
             if isinstance(first, InPeriod) and isinstance(second, InPeriod) and first.span == second.span and first.column != second.column:
-                without = lambda left_out: replace(program, where=(*where[:left_out], *where[left_out + 1:]))     # noqa: E731
+                without = lambda left_out: over_lines(program, (*where[:left_out], *where[left_out + 1:]))     # noqa: E731
                 return (first.column, second.column), without(after), without(at)
     return None, None, None
 
@@ -9008,7 +9005,7 @@ def _of_both(program: Program) -> Program | None:
     """A program over the lines that hold either of two conditions of two columns, over those that hold both; None of any other."""
     where = getattr(program, "where", ())
     at = next((at for at, held in enumerate(where) if isinstance(held, Either) and held.first.column != held.second.column), None)
-    return None if at is None else replace(program, where=(*where[:at], where[at].first, where[at].second, *where[at + 1:]))
+    return None if at is None else over_lines(program, (*where[:at], where[at].first, where[at].second, *where[at + 1:]))
 
 
 def settled_as_asked(probabilities: Mapping[str, float] | None, programs: Sequence[Program], pairs: Sequence[tuple[Program | None, ...]],

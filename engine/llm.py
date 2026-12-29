@@ -45,7 +45,7 @@ import http.client
 import ssl
 import urllib.parse
 import uuid
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -87,6 +87,8 @@ def available() -> bool:
 DECISIONS_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/decisions"
 DECISIONS_MAX_OPTIONS = 255              # the endpoint's limit on one question's options
 DECISIONS_MAX_QUESTIONS = 1000           # and on one call's questions: a body of 1,800 was refused (400) and its workbook had no answers
+NONE = "none"                            # the option of a question that says none of its others does
+P_FLOOR = 1e-4                           # a probability is read no smaller than this
 # A call answered in 0.4 s at the median and 2.2 s at p90 over 2,655 calls (decisions-probe-20261118), and the served
 # reading call in 0.41 s at the median and 0.53 s at p90 (production [timing], 2026-12-01 to 12-07); a stalled call is
 # sent again rather than waited out: at 20 s a stall held a question 21 s. 429 and 5xx are sent again on the same budget,
@@ -488,18 +490,61 @@ def _tokens(value) -> int:
     return value
 
 
+def in_parts(questions: dict) -> dict:
+    """``questions`` as the endpoint takes them: one of more options than one question may hold as several, side by side
+    under names of their own, each of as many of its options as one holds, in their order, and its NONE. Every other
+    question, and one of too many options with no NONE to read its parts against, stays as it is."""
+    out = {}
+    for name, question in questions.items():
+        criteria = question["criteria"]
+        if len(criteria) <= DECISIONS_MAX_OPTIONS or NONE not in criteria:
+            out[name] = question
+            continue
+        options = [option for option in criteria if option != NONE]
+        for at in range(0, len(options), DECISIONS_MAX_OPTIONS - 1):
+            held = options[at:at + DECISIONS_MAX_OPTIONS - 1]
+            out[f"{name}__{at}" if at else name] = {**question, "criteria": {**{option: criteria[option] for option in held}, NONE: criteria[NONE]}}
+    return out
+
+
+def as_one(first: Mapping[str, float], others: Sequence[Mapping[str, float]]) -> tuple[dict[str, float], list[dict[str, float]]]:
+    """The answers of the questions one question was asked in (``first``, and ``others``, each with a NONE) as one question
+    over all their options would say: each option as likely against none as its own question holds it, none as likely as
+    the first holds it. Returns the first's, none among them, and each other's without its none."""
+    none = max(first[NONE], P_FLOOR)
+    odds = [{option: none * p / max(part[NONE], P_FLOOR) for option, p in part.items() if option != NONE} for part in others]
+    whole = sum(first.values()) + sum(odd for part in odds for odd in part.values())
+    return {option: p / whole for option, p in first.items()}, [{option: odd / whole for option, odd in part.items()} for part in odds]
+
+
 def decide(state: dict, questions: dict) -> Decision:
     """One closed-choice call: ``questions`` maps a name to {"instructions", "criteria": {option: description}}.
     Returns each question's probabilities over exactly its options. Raises LLMUnavailable and nothing else, and counts
     each call it leaves unanswered (``unanswered``): an answer whose envelope is no object where one is expected (a
     list raised AttributeError) is one. More questions than one call may hold are asked in several, each with the whole
-    STATE: a sheet of any number of columns is read."""
+    STATE: a sheet of any number of columns is read. More options than one question may hold are asked in several
+    questions (in_parts) and read as one (as_one): over a sheet whose columns list hundreds of items one question offered
+    257, no body was made of it, and the person had an error for an answer (a public test table, 2026-12-29). A question
+    the endpoint takes in no form leaves its call unanswered too."""
+    asked = in_parts(questions)
+    if len(asked) > len(questions):
+        said, fields = decide(state, asked), {}
+        for name, question in questions.items():
+            parts = [said.fields[part] for part in in_parts({name: question})]
+            if len(parts) > 1:
+                first, others = as_one(parts[0], parts[1:])
+                parts = [first, *others]
+            fields[name] = {option: p for part in parts for option, p in part.items()}
+        return Decision(fields, said.tokens)
     if len(questions) > DECISIONS_MAX_QUESTIONS:
         names = list(questions)
         parts = [decide(state, {name: questions[name] for name in names[at:at + DECISIONS_MAX_QUESTIONS]}) for at in range(0, len(names), DECISIONS_MAX_QUESTIONS)]
         return Decision({name: held for part in parts for name, held in part.fields.items()}, sum(part.tokens for part in parts))
     try:
-        payload = decisions_payload(state, questions)
+        try:
+            payload = decisions_payload(state, questions)
+        except ValueError as exc:
+            raise LLMUnavailable(f"Decisions call not asked: {exc}") from None
         answer = DECISIONS_TRANSPORT(payload)
         answers = answer.get("answers") if isinstance(answer, dict) else None
         if not isinstance(answers, dict):

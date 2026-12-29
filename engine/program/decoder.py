@@ -16,7 +16,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field, fields, replace
 from functools import cached_property
-from datetime import date, timedelta
+from datetime import date
 from itertools import combinations, permutations, product
 from typing import Callable, Collection, Hashable, Iterable, Mapping, Sequence
 
@@ -45,7 +45,7 @@ from engine.program.semantics import clock_times, digits_stated, holds_words, is
 from engine.sql_dates import MONTHS, QUARTERS
 from engine.program.names import ITEMS, SLOT_AS_WORDS, AS_WORD, WORDS_AT
 from engine.program.language import Either, Groups, Named, moments_listed, with_times
-from engine.program.language import PeriodSpan, rest_of
+from engine.program.language import PeriodSpan, day_from, over_lines, rest_of
 from engine.program.language import InHours
 from engine.program.names import SLOT_SIZED, SLOT_TIME_UNIT, SLOT_TIMED, TIMED_AM, TIMED_NONE, TIMED_PM, TIME_UNITS
 from engine.program.semantics import times_written, written_whole
@@ -1012,11 +1012,7 @@ def _from_its_start(program: Program | None, periods: Mapping[str, int], named: 
                 return replace(condition, span=replace(condition.span, start=f"{year + 1:04d}-01-01"))
         return condition
     where = tuple(started(condition) for condition in program.where)
-    if where == program.where:
-        return program
-    if isinstance(program, Rank) and program.kept is not None:     # the groups it keeps are those of its own lines
-        return replace(program, where=where, kept=replace(program.kept, where=where))
-    return replace(program, where=where)
+    return program if where == program.where else over_lines(program, where)
 
 
 def _names_of(program: Program) -> tuple[Col, ...]:
@@ -1086,8 +1082,8 @@ def _without_wholes(program: Program) -> Program:
     """The program with no line it is held against said to be one of a column's total (one_line_within)."""
     if not any(isinstance(condition, CompareLine) and condition.within for condition in program.where):
         return program
-    return replace(program, where=tuple(replace(condition, within=tuple(held for held in condition.within if not (isinstance(held, Equals) and held.whole)))
-                                        if isinstance(condition, CompareLine) and condition.within else condition for condition in program.where))
+    return over_lines(program, tuple(replace(condition, within=tuple(held for held in condition.within if not (isinstance(held, Equals) and held.whole)))
+                                     if isinstance(condition, CompareLine) and condition.within else condition for condition in program.where))
 
 
 def _reads_a_whole(program: Program) -> bool:
@@ -1113,7 +1109,7 @@ def _as_named(program: Program) -> Program:
         if isinstance(condition, Equals) and condition.whole:
             return replace(condition, whole=False)
         return replace(condition, within=tuple(map(named, condition.within))) if isinstance(condition, CompareLine) and condition.within else condition
-    return replace(program, where=tuple(map(named, program.where)))
+    return over_lines(program, tuple(map(named, program.where)))
 
 
 def _of_named(program: Program, indexes: Mapping[str, TableIndex]) -> Program | None:
@@ -7513,13 +7509,14 @@ def _group_named(index, condition, column: Col, grain: str | None) -> str | None
         return None
     kind, _, spelled = grain.partition(":")
 
-    def group(day: date) -> str | None:
-        if kind in DAY_GROUPS:
-            return day_group(day.isoformat(), kind)
-        return str(day.year) if kind == GRAIN_YEAR else width_band(float(day.year), float(spelled), True) if kind == GRAIN_YEARS else None
-    first, last = date.fromisoformat(condition.span.start), date.fromisoformat(condition.span.end or condition.span.start)
+    def group(day: str | None) -> str | None:
+        if day is None or kind in DAY_GROUPS:
+            return day_group(day, kind)
+        year = int(day[:4])
+        return str(year) if kind == GRAIN_YEAR else width_band(float(year), float(spelled), True) if kind == GRAIN_YEARS else None
+    first, last = condition.span.start, condition.span.end or condition.span.start
     name = group(first)
-    return name if name == group(last) and name not in (group(first - timedelta(days=1)), group(last + timedelta(days=1))) else None
+    return name if name == group(last) and name not in (group(day_from(first, -1)), group(day_from(last, 1))) else None
 
 
 def _group_place(table, index, direction, where, measure, key: "Col | tuple[Col, str]", function: str) -> Rank | None:
@@ -7794,10 +7791,12 @@ def _in_its_part(program, part: str, catalog: Catalog):
 
 def _end_in_its_part(program: Agg | Breakdown, part: str, catalog: Catalog) -> Rank | None:
     """The first or the last day of a date column, or of each group of one key, said as a part of it: that of the line that
-    holds the day (language.end_of_days turns it back). None for any other figure."""
+    holds the day (language.end_of_days turns it back). None for any other figure, and for the first and the last day side
+    by side, a breakdown of no groups ("in which years did the first and the last contract end" ended in an error, no
+    answer, 2026-12-29)."""
     if not isinstance(program.measure, DateOf) or not catalog.table(program.table).says_part(program.measure.column.position, part):
         return None
-    inside = {"each": program.groups[0], "each_grain": program.grain} if isinstance(program, Breakdown) else {}
+    inside = {"each": program.groups[0], "each_grain": program.grain} if isinstance(program, Breakdown) and program.groups else {}
     try:
         ranked = Rank(ENTITY_LINE, program.table, LOWEST if program.function == MIN else HIGHEST, program.where, replace(program.measure, timed=False), shown=(program.measure.column,), parts=(part,), **inside)
     except ValueError:

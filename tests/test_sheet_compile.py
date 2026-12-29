@@ -5339,6 +5339,20 @@ def test_a_december_among_months_is_a_month_and_among_seasons_a_season():
     assert [line.cells[0].period for line in seasons.lines] == [None] * 4
 
 
+def test_a_month_of_the_calendars_last_year_is_a_month_and_one_of_no_year_a_text():
+    """"9999-12" stands in a column of months for no end, and beside "2020-12", which may be a season too, no question over its
+    sheet was answered: its loading made a month of it and found none, for the calendar was read to the year 9998 (made-up
+    sheets, 2026-12-29). A month of the last year is one, and one of the year 0, which the calendar lacks, stays the text it is.
+    So with a day counted from 1904: past the calendar's last day it is no date, where it ended the loading in an error."""
+    from engine.sheet.values import serial_to_date
+    plans = [["Plan", "Review", "Seats"], ["Basic", "2021-03", 40.0], ["Team", "2022-07", 25.0], ["Forever", "9999-12", 10.0], ["Trial", "2020-12", 60.0], ["Partner", "2022-11", 15.0], ["Old", "0001-01", 5.0]]
+    spans = lambda rows: [line.cells[1].period and (line.cells[1].period.start, line.cells[1].period.end) for line in _table(rows).lines]     # noqa: E731
+    assert spans(plans) == [("2021-03-01", "2021-03-31"), ("2022-07-01", "2022-07-31"), ("9999-12-01", "9999-12-31"), ("2020-12-01", "2020-12-31"), ("2022-11-01", "2022-11-30"), ("0001-01-01", "0001-01-31")]
+    assert spans([*plans[:3], ["Never", "0000-01", 10.0], *plans[4:6]]) == [("2021-03-01", "2021-03-31"), ("2022-07-01", "2022-07-31"), None, ("2020-12-01", "2020-12-31"), ("2022-11-01", "2022-11-30")]
+    assert [str(serial_to_date(serial, epoch)) for serial, epoch in ((2958465, False), (2958466, False), (2957003, True), (2957004, True), (45000, False), (43538, True), (-1, True))] == [
+        "9999-12-31", "None", "9999-12-31", "None", "2023-03-15", "2023-03-15", "None"]
+
+
 def test_a_total_over_its_one_part_is_a_total_where_others_have_two():
     """"Alaska" over its one kind of mine, "Surface", is that kind's total as "Alabama" is over two, and was a record beside
     it, its tons twice in every sum: a line no arithmetic of its own tells from its neighbour. The parts are the labels
@@ -6564,7 +6578,7 @@ TESTS = [
     test_origin_shifts_addresses, test_compile_is_deterministic, test_every_fact_traces_to_a_cell, test_header_decision_is_a_sum_over_named_features, test_xlsx_reader_builds_the_wire_payload,
     test_a_doubled_mark_is_no_value, test_a_numbered_line_of_marks_is_a_record_where_its_number_is_all_that_names_it, test_a_typeset_dash_alone_in_a_cell_is_no_value, test_a_year_of_dashes_is_a_line_of_its_list, test_a_line_that_repeats_one_word_across_the_figures_is_a_record,
     test_header_lines_one_merged_cell_joins_are_one_header, test_figures_add_left_to_right_under_every_interpreter,
-    test_a_december_among_months_is_a_month_and_among_seasons_a_season, test_a_total_over_its_one_part_is_a_total_where_others_have_two,
+    test_a_december_among_months_is_a_month_and_among_seasons_a_season, test_a_month_of_the_calendars_last_year_is_a_month_and_one_of_no_year_a_text, test_a_total_over_its_one_part_is_a_total_where_others_have_two,
     test_a_county_over_its_two_parts_names_them_and_the_towns_of_one, test_a_total_whose_code_says_its_name_again_is_beside_the_lines_of_every_code,
     test_a_line_at_the_end_that_adds_up_every_record_of_one_kind_is_a_total, test_a_time_on_the_day_a_program_counts_from_is_that_time, test_what_a_columns_times_say_is_its_clocks_mark_its_format_or_the_loadings_reading, test_the_time_between_two_moments_of_a_line_is_a_column_of_lengths, test_the_time_between_a_start_and_an_end_is_a_column_of_lengths, test_a_line_whose_times_are_those_over_it_added_up_is_a_total,
     test_a_time_with_a_word_or_a_sign_behind_it_is_that_time_where_its_column_shows_it, test_seconds_alone_are_times_beside_minutes_and_seconds, test_a_long_list_of_times_is_read_line_by_line,

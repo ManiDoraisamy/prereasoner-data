@@ -538,6 +538,51 @@ def test_developer_api_calls_reuse_a_kept_connection():
     llm._KEPT.clear()
 
 
+def test_more_options_than_one_question_holds_are_asked_in_several_questions():
+    """A sheet whose columns list hundreds of items offered 257 of them in one question ("which item does it name?"); the
+    endpoint takes 2 to 255, so no body was made of it and the person had an error for an answer (2026-12-29, a public
+    test table). Its options go over several questions of the same call, each with the question's none, and are read as
+    one: each as likely against none as its own question holds it. Contrastive: 255 are one question, the one it always
+    was, beside a long one too, so a recorded answer replays. Negative: a long question with no none to read its parts
+    against, and one of a single option, leave their call unanswered."""
+    asked = []
+
+    def transport(payload):
+        body = json.loads(payload)
+        asked.append(body)
+        said = lambda options: {option: 0.9 if option == "o600" else 0.05 if option == "none" else 0.05 / max(1, len(options) - 2) if "o600" in options else 0.0 for option in options}     # noqa: E731
+        none = lambda options: {option: float(option == "none") for option in options}     # noqa: E731
+        return {"answers": {name: {"probabilities": said(q["criteria"]) if "o600" in q["criteria"] else none(q["criteria"]) if "none" in q["criteria"] else {"yes": 0.75, "no": 0.25}}
+                            for name, q in body["questions"].items()}, "tokens": 7}
+
+    def question(count, none=True):
+        return {"instructions": "which?", "criteria": {**{f"o{at}": f"item {at}" for at in range(count)}, **({"none": "none of these"} if none else {})}}
+
+    short = {"instructions": "is it?", "criteria": {"yes": "y", "no": "n"}}
+    with patch.object(llm, "DECISIONS_TRANSPORT", transport):
+        held = llm.decide({"question": "q"}, {"item": question(700), "listed": short})
+        [body] = asked
+        assert {name: len(q["criteria"]) for name, q in body["questions"].items()} == {"item": 255, "item__254": 255, "item__508": 193, "listed": 2}
+        parts = [q for name, q in body["questions"].items() if name != "listed"]
+        assert all(q["instructions"] == "which?" and q["criteria"]["none"] == "none of these" for q in parts)
+        assert sorted(option for q in parts for option in q["criteria"] if option != "none") == sorted(question(700, none=False)["criteria"])
+        said = held.fields["item"]
+        assert set(said) == set(question(700)["criteria"]) and held.fields["listed"] == {"yes": 0.75, "no": 0.25} and held.tokens == 7
+        assert abs(sum(said.values()) - 1.0) < 1e-9 and abs(said["o600"] / said["none"] - 18.0) < 1e-9 and max(said, key=said.get) == "o600", (said["o600"], said["none"])
+        asked.clear()
+        llm.decide({"question": "q"}, {"item": question(254)})
+        assert asked == [json.loads(llm.decisions_payload({"question": "q"}, {"item": question(254)}))]
+        asked.clear()
+        for refused in (question(256, none=False), question(1, none=False)):
+            before = llm.unanswered()
+            try:
+                llm.decide({"question": "q"}, {"item": refused})
+            except llm.LLMUnavailable:
+                assert not asked and llm.unanswered() == before + 1
+            else:
+                raise AssertionError("a question the endpoint takes in no form was read as answered")
+
+
 def test_more_questions_than_one_decisions_call_holds_are_asked_in_several():
     """A sheet of 35,000 lines whose customers' names were written 1,800 ways asked 1,800 questions in one body: the
     endpoint takes 1 to 1,000 ("questions: must have between 1 and 1000 questions"), refused it with a 400, and the
@@ -597,6 +642,7 @@ TESTS = [
     test_chat_facade_passes_the_thinking_level,
     test_chat_rounds_are_bounded_and_sent_once_more,
     test_a_retry_after_that_is_no_decimal_number_waits_the_clients_own_pause,
+    test_more_options_than_one_question_holds_are_asked_in_several_questions,
     test_more_questions_than_one_decisions_call_holds_are_asked_in_several,
 ]
 

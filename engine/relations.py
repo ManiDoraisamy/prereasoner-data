@@ -947,8 +947,8 @@ def _decided(state, questions) -> dict | None:
     """A Decisions call about keys, its answers kept in the process by its body and the transport that answered it
     (MEMO_DECISIONS); None where it cannot be answered."""
     import engine.llm as llm
-    from engine.llm import LLMUnavailable, decide, decision_hash, decisions_payload
-    digest = (llm.DECISIONS_TRANSPORT, decision_hash(decisions_payload(state, questions)))
+    from engine.llm import LLMUnavailable, decide, decision_hash, decisions_payload, in_parts
+    digest = (llm.DECISIONS_TRANSPORT, decision_hash(decisions_payload(state, in_parts(questions))))
     with _DECIDED_LOCK:
         fields = _DECIDED.get(digest)
     if fields is None:

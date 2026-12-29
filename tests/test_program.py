@@ -3176,6 +3176,7 @@ def test_a_part_of_a_day_is_listed_beside_the_day_on_the_kinds_list_alone():
     itself, which stands there too, so the choice has both, and never on the stock or the late list, whose reading does not
     ask it. Negative: a count, a column of names and a column whose cells write years alone have no part to say."""
     from dataclasses import replace
+    from engine.program.decoder import _in_its_part
     from engine.program.names import DAY_SAID
     catalog, table, _tables = _setup(ALBUMS)
     t, day, album, label, copies = table.id, _at(table, "Released"), _at(table, "Album"), _at(table, "Label"), _at(table, "Copies")
@@ -3188,6 +3189,10 @@ def test_a_part_of_a_day_is_listed_beside_the_day_on_the_kinds_list_alone():
         assert program in listed and program not in _listed(catalog, program, kinds=False) and program not in _listed(catalog, program, kinds=False, late=False), program
         whole = replace(program, parts=()) if not program.parts or program.shown != (day,) or not isinstance(getattr(program, "measure", None), DateOf) else None
         assert whole is None or whole in listed, f"beside the day itself: {program}"
+    # the first and the last day side by side, a breakdown of no groups: "in which years were the first and the last order placed"
+    # could end in an error, no answer (2026-12-29). Its days are listed, and no year of them
+    ends = Breakdown("min", DateOf(day), t, (), also=(("max", DateOf(day)),))
+    assert _in_its_part(ends, "year", catalog) is None and _in_its_part(Agg("min", DateOf(day), t), "year", catalog) is not None and _in_its_part(Breakdown("min", DateOf(day), t, (label,)), "year", catalog) is not None
     asked = [program for program in _listed(catalog, Agg(COUNT, None, t, blue)) + _listed(catalog, Show(t, (album,), boats)) if getattr(program, "parts", ())]
     assert asked == [], "nothing read as a part, nothing said as one"
     years, held, _of = _setup([["Film", "Year"], ["a", "1998"], ["b", "2004"], ["c", "2011"]])
@@ -3243,7 +3248,7 @@ def test_a_size_is_told_from_the_unit_a_figure_stands_in():
     table.units = {1: 5, 2: 5, 3: 0, 4: 7, 5: 0, 6: 3}
     per_state = Calc(Agg(SUM, before, t, (IsBlank(state, True),)), OVER, Agg(COUNT_DISTINCT, state, t))
     ratio, takings = Calc(total, OVER, Agg(SUM, staff, t)), Agg(SUM, RowArithmetic(packs, TIMES, price), t)
-    figures = [(total, 7, 5, 399.2), (Show(t, (now,), asaria), 7, 5, 96.15), (per_state, 7, 5, 86.2), (Agg(SUM, staff, t), 3, 0, 5.25), (Agg(COUNT, None, t), 2, 0, 0.04), (total, 5, 5, 39920.0),
+    figures = [(Agg(LONGEST_RUN, None, t, (Compare(now, GT, 9000.0),)), 3, 0, 0.002), (total, 7, 5, 399.2), (Show(t, (now,), asaria), 7, 5, 96.15), (per_state, 7, 5, 86.2), (Agg(SUM, staff, t), 3, 0, 5.25), (Agg(COUNT, None, t), 2, 0, 0.04), (total, 5, 5, 39920.0),
                (Calc(Show(t, (now,), asaria), MINUS, Show(t, (before,), asaria)), 7, 5, 14.95), (ratio, 3, 0, 39920 * 1e5 / 5250 / 1000), (takings, 5, 0, 862000 / 1e5),
                (Calc(total, MINUS, Agg(SUM, fuel, t)), 9, 0, (39920 * 1e5 - 62 * 1e7) / 1e9),
                (Calc(Agg(SUM, RowArithmetic(now, TIMES, staff), t), OVER, Agg(SUM, staff, t, (IsNumber(now),))), 7, 5, (9615 * 1210 + 5005 * 640 + 12600 * 1900 + 12700 * 1500) / 5250 / 100),
@@ -9616,6 +9621,53 @@ def test_groups_kept_by_a_figure_of_their_own_are_counted_and_listed():
     for program in (repeated, by_total, Groups(t, state, KEPT_REPEATED, listing=True), Groups(t, state, COUNT, (), None, GE, 3)):
         assert program in _listed(catalog, program), read_as(program, catalog)
         assert not any(isinstance(listed, Groups) for listed in _listed(catalog, program, without=SLOT_GROUPS)), read_as(program, catalog)
+
+
+def test_a_change_of_a_rankings_lines_is_one_of_its_kept_groups_too():
+    """"Which customer with more than one order from or shipped to York spent the most?" ended in an error, no answer (made-up
+    sheets, 2026-12-29): the call that asks whether two conditions hold together or either way read the ranking over the lines that
+    hold both, while the groups it keeps were still those of the lines that hold either, and a ranking reads one set of lines. A
+    program's lines are changed in one place, and its kept groups' with them (language.over_lines). Contrastive: a ranking of every
+    group, a count and a list change their lines as before."""
+    from dataclasses import replace
+    from engine.program.closed import _of_both, _on_two_dates
+    from engine.program.decoder import _as_named, _without_wholes
+    from engine.program.language import over_lines
+    rows = [["Order", "Placed", "Sent", "Customer", "City", "Ship city", "Amount"], ["o1", "2024-01-10", "2024-01-12", "Ann", "York", "York", 120.0], ["o2", "2024-01-11", "2024-02-02", "Bo", "York", "Hull", 340.0],
+            ["o3", "2024-02-20", "2024-02-21", "Ann", "York", "York", 80.0], ["o4", "2024-01-15", "2024-01-15", "Bo", "Leeds", "York", 510.0], ["o5", "2024-01-31", "2024-01-31", "Cy", "York", "York", 700.0],
+            ["o6", "2024-01-20", "2024-01-25", "Bo", "York", "York", 10.0]]
+    catalog, table, tables = _setup(rows)
+    t, placed, sent, customer, city, ship, amount = table.id, *(_at(table, name) for name in ("Placed", "Sent", "Customer", "City", "Ship city", "Amount"))
+    here, there, january = Equals(city, "york"), Equals(ship, "york"), period_from_name("2024-01")
+
+    def most(*where):
+        return Rank(ENTITY_GROUP, t, HIGHEST, where, amount, key=customer, function=SUM, kept=Groups(t, customer, COUNT, where, None, GT, 1))
+    either, both = most(Either(here, there)), most(here, there)
+    assert _answer(either, tables) == (("Bo", 860.0),) and _of_both(either) == both and _answer(both, tables) == (("Ann", 200.0),), "Bo's one order from York to York is no two"
+    columns, first, second = _on_two_dates(most(InPeriod(placed, january), InPeriod(sent, january)))
+    assert (columns, first, second) == ((placed, sent), most(InPeriod(placed, january)), most(InPeriod(sent, january))) and _answer(first, tables) == (("Bo", 860.0),)
+    whole = Equals(city, "york", whole=True)
+    assert _as_named(most(whole)) == most(here)
+    above = CompareLine(amount, GT, _at(table, "Order"), "o1", within=(whole,))
+    assert _without_wholes(most(whole, above)) == most(whole, replace(above, within=())) and _without_wholes(either) == either
+    lines = Agg(COUNT, None, t, (Either(here, there),))
+    for program in (lines, Rank(ENTITY_GROUP, t, HIGHEST, lines.where, amount, key=customer, function=SUM), Show(t, (customer,), lines.where, listing=True)):
+        assert _of_both(program) == replace(program, where=(here, there)) == over_lines(program, (here, there)), program
+
+
+def test_the_hours_kept_groups_make_are_those_of_their_key():
+    """"In how many hours of the day did we get more than 2 calls?" over a log that writes its times ended in an error, no answer
+    (made-up sheets, 2026-12-29): the column a group's hours are of was read from its figure, and a count has none. It is the key's,
+    as a ranking's is and a breakdown's; so are the days its months are of. Contrastive: groups of a key's own values read no day."""
+    from engine.program.language import days_of, times_of
+    from engine.program.names import GRAIN_HOUR
+    rows = [["Call", "Started", "Minutes"], ["a", "2026-03-02 09:05", 4.0], ["b", "2026-03-02 09:40", 12.0], ["c", "2026-03-02 11:15", 7.0], ["d", "2026-03-03 09:20", 3.0], ["e", "2026-04-03 14:05", 22.0]]
+    catalog, table, tables = _setup(rows)
+    t, call, started, minutes = table.id, *(_at(table, name) for name in ("Call", "Started", "Minutes"))
+    hours = Groups(t, started, COUNT, (), None, GT, 2, grain=GRAIN_HOUR)
+    assert times_of(hours) == {started} == times_of(Groups(t, started, SUM, (), minutes, GT, 15, listing=True, grain=GRAIN_HOUR)) and _answer(hours, tables) == ((1,),)
+    assert days_of(Groups(t, started, SUM, (), minutes, GT, 15, grain=GRAIN_MONTH)) == {started} and times_of(Groups(t, started, COUNT, (), None, GT, 2, grain=GRAIN_MONTH)) == frozenset()
+    assert days_of(Groups(t, call, COUNT, (), None, GT, 2)) == frozenset() == times_of(Groups(t, call, SUM, (), minutes, GT, 2)) and times_of(Breakdown(COUNT, None, t, (started,), grain=GRAIN_HOUR)) == {started}
 
 
 def test_the_groups_a_figure_of_their_own_keeps_are_ranked():
@@ -19525,7 +19577,8 @@ TESTS = [
          test_the_earliest_and_latest_day_of_a_date_column_are_figures, test_the_days_between_a_date_columns_ends, test_a_date_columns_different_years_and_months_are_counted, test_a_date_columns_lines_in_its_latest_year_or_month, test_the_pairs_two_columns_make_are_counted_ranked_and_broken_down, test_a_percentile_of_a_number_column, test_the_correlation_of_two_number_columns, test_no_form_of_the_kinds_list_stands_on_an_earlier_list, test_a_share_of_lines_counts_both_sides, test_a_date_key_breaks_down_by_its_month, test_a_period_of_whole_years_tests_a_column_of_year_numbers, test_every_line_is_held_against_a_printed_line_or_one_of_several, test_a_number_compares_with_the_line_a_value_names, test_lines_listed_before_or_after_the_line_a_value_names, test_a_rank_of_two_conditions_takes_no_line_before_or_after, test_the_decoder_breaks_down_only_when_the_reading_names_a_breakdown, test_times_read_as_numbers_in_the_sheet_and_the_question, test_a_number_compared_with_times_is_offered_in_their_seconds, test_an_ordinal_is_not_a_stated_number, test_zeros_alone_in_a_question_state_no_amount, test_words_alone_read_a_question, test_verifier_shape_and_type_evidence, test_printed_total_ties_only_under_its_exact_conditions, test_verifier_runs_the_top_programs_and_never_raises, test_a_code_python_reads_as_infinite_is_text_to_the_verifier, test_read_as_in_the_sheets_own_words, test_one_of_a_tabs_tables_is_told_from_the_others, test_a_day_rows_are_kept_from_names_no_line,
     test_cells_are_the_exact_addresses_used, test_formula_a_user_can_check, test_explain_carries_the_named_contributions,
     test_a_conditions_number_is_one_exact_decimal_and_a_percent_as_the_sheet_writes_it,
-    test_groups_kept_by_a_figure_of_their_own_are_counted_and_listed, test_the_groups_a_figure_of_their_own_keeps_are_ranked, test_whether_any_or_no_group_is_kept_by_a_figure_of_its_own,
+    test_groups_kept_by_a_figure_of_their_own_are_counted_and_listed, test_the_groups_a_figure_of_their_own_keeps_are_ranked,
+    test_a_change_of_a_rankings_lines_is_one_of_its_kept_groups_too, test_the_hours_kept_groups_make_are_those_of_their_key, test_whether_any_or_no_group_is_kept_by_a_figure_of_its_own,
     test_the_place_a_named_line_or_group_holds_in_a_ranking, test_a_text_that_does_not_hold_a_part, test_a_text_is_measured_by_its_length, test_a_short_texts_words_are_counted, test_a_share_of_the_lines_is_checked_against_a_stated_share, test_groups_are_kept_by_their_average_against_the_overall_average, test_groups_kept_by_a_figure_are_counted_by_their_key, test_a_column_is_compared_with_a_figure_of_its_own, test_a_figure_worked_out_on_a_line_is_held_against_the_same_of_every_line, test_two_figures_of_a_line_are_held_against_each_other_where_one_is_worked_out, test_a_change_is_stated_as_a_share_of_where_it_started, test_two_years_of_a_long_year_column_are_the_sides_of_a_contrast, test_a_texts_characters_are_counted_as_the_sheet_wrote_the_cell, test_a_groups_own_figure_is_averaged_over_the_groups, test_a_date_keys_months_or_years_are_the_groups_of_an_average, test_a_median_or_a_deviation_is_given_for_each_group,
     test_a_date_key_groups_by_its_day_of_the_week, test_either_of_two_conditions_keeps_a_line,
     test_a_figure_of_the_few_highest_or_lowest_numbers_of_a_column,

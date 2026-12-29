@@ -67,6 +67,7 @@ import numpy as np
 
 from engine.config import DATA_DIR
 from engine.embeddings import normalize_surface, same_name
+from engine.llm import NONE
 from engine.sheet.names import P_DAY, P_MONTH
 from engine.sheet.values import _TIME_MARK, COMMA, parse_number, parse_period
 from engine.type_order import LIKELY, fires_at, most_specific
@@ -96,7 +97,6 @@ TYPE_BATCH = 30            # columns one Decisions call asks the type of
 SCORED_TEXTS = 4_096       # column texts whose sigmoids a process keeps (``scores``)
 SQL_TYPES = ("INTEGER", "NUMERIC", "DATE", "TIMESTAMP", "BOOLEAN", "TEXT")
 SQL_FAMILIES = (("INTEGER", "NUMERIC"), ("DATE", "TIMESTAMP"), ("BOOLEAN",), ("TEXT",))   # each family narrowest first
-NONE = "none"
 HEAD = DATA_DIR / "kb_table_head.npz"
 HEAD_META = DATA_DIR / "kb_table_head.json"
 WORDS = DATA_DIR / "kb_words"

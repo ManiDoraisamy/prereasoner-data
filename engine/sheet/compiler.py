@@ -1012,11 +1012,11 @@ def _months_beside(cells: list[Cell]) -> bool:
     written "2011-01" to "2011-12" read its December as a line with a key of another kind, a total left out of every
     sum, and each year from 2001 to 2011 lost one month so; a column of seasons ("2010-11", "2011-12") holds no such
     month and stays texts (2026-12-25). Whether a cell was retyped."""
-    either = [cell for cell in cells if cell.kind == V_TEXT and month_or_season(str(cell.value))]
+    either = [(cell, period) for cell in cells if cell.kind == V_TEXT and month_or_season(str(cell.value)) and (period := typed_period(str(cell.value))) is not None]     # the calendar has no year 0
     if not either or sum(cell.kind == V_PERIOD and cell.period is not None and cell.period.kind == P_MONTH and iso_month(str(cell.value)) for cell in cells) < len(either):
         return False
-    for cell in either:
-        cell.kind, cell.period = V_PERIOD, typed_period(str(cell.value))
+    for cell, period in either:
+        cell.kind, cell.period = V_PERIOD, period
     return True
 
 

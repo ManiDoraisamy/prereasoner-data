@@ -711,6 +711,48 @@ def test_a_day_held_both_kept_and_left_out_is_asked_about() -> None:
     assert "2024-03" in read, read
 
 
+OPEN_ENDED = [["Contract", "Ends", "Area"], ["a", "2024-03-31", "East"], ["b", "9999-12-31", "West"], ["c", "2025-06-30", "East"],
+              ["d", "9999-12-31", "North"], ["e", "2024-11-30", "West"], ["f", "0001-01-01", "West"]]
+
+
+def test_no_day_is_looked_for_past_the_calendars_own_ends() -> None:
+    """"How many contracts end in the year 9999?" over contracts that write 9999-12-31 for no end at all ended in an error, no
+    answer, and so did "Who ruled from 0001-01-01?" (a public test table, then made-up sheets, 2026-12-29): the period question
+    offered the days after the year 9999 and those before the first day, and the calendar holds none. A side with no day in it is
+    not offered, and no two options are read as the two sides of one day for want of it. Contrastive: a year and a day inside the
+    calendar keep their four sides, two and two. Through the whole answer each end is counted."""
+    from engine.program.closed import _side_of, _side_pairs
+    from engine.program.language import day_from, period_from_name
+    assert [day_from(day, away) for day, away in (("9999-12-31", 1), ("0001-01-01", -1), ("2024-02-29", 1), ("2024-01-01", -1))] == [None, None, "2024-03-01", "2023-12-31"]
+    catalog = _catalog(OPEN_ENDED)
+
+    def offered(named):
+        """(the sides of a named period the question offers, each side read with it beside the same without it)."""
+        questions = {}
+        periods = stated_period_question(questions, {coordinate(SLOT_PERIOD, named): 1.0}, catalog)
+        words = {option: text.split(",")[0] for option, text in questions["stated_period"]["criteria"].items()}
+        return [words[option] for option in periods if words[option].split(" ")[0] in ("before", "up", "from", "after")], [(words[kept], words[left], side, span.name) for kept, left, side, span in _side_pairs(periods)]
+    for named in ("2024", "2024-11-30"):
+        assert offered(named) == ([f"before {named}", f"up to {named}", f"from {named} on", f"after {named}"],
+                                  [(f"up to {named}", f"before {named}", "before", named), (f"from {named} on", f"after {named}", "after", named)]), offered(named)
+    for named in ("9999", "9999-12-31"):
+        assert offered(named) == ([f"before {named}", f"up to {named}", f"from {named} on"], [(f"up to {named}", f"before {named}", "before", named)]), offered(named)
+    for named in ("0001", "0001-01-01"):
+        assert offered(named) == ([f"up to {named}", f"from {named} on", f"after {named}"], [(f"from {named} on", f"after {named}", "after", named)]), offered(named)
+    assert _side_of(period_from_name("9999"), "after", "2026-12-29") is None is _side_of(period_from_name("0001-01-01"), "before", "2026-12-29")
+    assert _side_of(period_from_name("9999"), "before", "2026-12-29").name == "0001-01-01..9998-12-31"
+    # the relation asked of a day named in words: nothing is after the last one
+    record = ReadingRecord({}, {}, {}, {}, {}, {"d000": "9999-12-31"}, {}, False, ())
+    fields = {"written_day": {"d000": 0.95, NONE: 0.05}, "date_relation": {"after": 0.9, NONE: 0.05}}
+    assert composed_period_scores({}, record, fields) == {} != composed_period_scores({}, record, {**fields, "date_relation": {"before": 0.9, NONE: 0.05}})
+    for question, words, reading, count in (("How many contracts end after 9999-12-31?", "from 9999-12-31", "Ends is from 9999-12-31 on", 2), ("How many contracts end before 9999-12-31?", "before 9999-12-31", "Ends is up to 9999-12-30", 4),
+                                            ("How many contracts end before 0001-01-01?", "up to 0001-01-01", "Ends is up to 0001-01-01", 1)):
+        said, _bodies = _dated(question, rows=OPEN_ENDED, day=0.0, stated_period=words)
+        assert ((count,),) in [rows for line, rows in zip(said.listed_read_as, said.listed_rows) if line.endswith(f"where {reading}")], (question, said.listed_read_as)
+    said, _bodies = _dated("How many contracts end in the year 9999?", rows=OPEN_ENDED, day=0.0)
+    assert any(line.endswith("where Ends is from 9999-01-01 on") and rows == ((2,),) for line, rows in zip(said.listed_read_as, said.listed_rows)), said.listed_read_as
+
+
 def test_the_side_calls_answer_shares_out_what_the_two_options_held() -> None:
     from engine.program.closed import SETTLED, side_record, sided_fields
     pairs = {"side_0": ("date_relation", "from", "after", "2024-03-12", ("o01",))}
@@ -4424,6 +4466,31 @@ def test_a_part_of_a_text_is_a_condition_the_question_states() -> None:
 
 ACTS = [["Tour", "Acts", "Year"], ["t1", "Queen, Abba and Kiss", 1979.0], ["t2", "Abba, Kiss and Queen", 1980.0], ["t3", "Kiss, Queen and Abba", 1981.0], ["t4", "Hall and Oates, Queen and Abba", 1983.0],
         ["t5", "Queen, Kiss and Hall and Oates", 1984.0], ["t6", "Abba and Queen", 1980.0], ["t7", "Hall and Oates", 1985.0]]
+
+
+def test_hundreds_of_listed_things_are_asked_of_in_parts() -> None:
+    """Over a sheet of six columns that each list sixty things the one question which of them is named had 361 options, where the
+    endpoint takes 255: every question over such a sheet, "how many fairs are on the list" too, ended in an error, no answer (a
+    public test table, then a made-up sheet, 2026-12-29). The options are asked in several questions of the same call and read as one
+    (engine.llm.decide), so that an item of the last column is a condition as one of the first is. Contrastive: a question that names
+    none is counted over every line."""
+    kinds = ("Bands", "Towns", "Makers", "Crews", "Sponsors", "Judges")
+    things = {kind: [f"{kind[:-1]} {letter}{number}" for letter in "ABCDEFGHIJKL" for number in range(5)] for kind in kinds}
+    rows = [["Fair", *kinds], *[[f"Fair {at + 1}", *(", ".join(things[kind][(at + step * (7 + side)) % 60] for step in range(2 + (at + side) % 2)) for side, kind in enumerate(kinds))] for at in range(60)]]
+    _use_fake_reader()
+    prepared = _as_it_lies(_with_transport(FakeTransport(lambda *a: {}), lambda: prepare(_workbook(rows, name="Fairs"))))
+    assert prepared.catalog.tables[0].list_columns == (1, 2, 3, 4, 5, 6)
+    for named, header, count in (("Judge L4", "Judges", 2), ("Band A0", "Bands", 2), (None, "Fair", 60)):
+        def of(asked):
+            option = next((option for option, text in asked["criteria"].items() if named and text == f'{header} lists "{named}"'), None)
+            return {NONE: 0.95} if option is None else {option: 0.9, NONE: 0.05}
+        transport = FakeTransport(_counting_rule({"form": "agg", "aggregate": "count", "filter": header, "answer_type": "count"}, {"item": of, "item__254": of}))
+        said = _with_transport(transport, lambda: answer(f"how many fairs had {named or 'a prize'}", prepared, RequestTables(prepared.catalog)))
+        asked = [{name: len(question["criteria"]) for name, question in body["questions"].items() if name.partition("__")[0] == "item"} for body in transport.bodies]
+        assert [held for held in asked if held] == [{"item": 255, "item__254": 107}], asked
+        counts = {line: rows[0][0] for line, rows in (*zip(said.listed_read_as, said.listed_rows), *zip(said.late_read_as, said.late_rows), *zip(said.kinds_read_as, said.kinds_rows)) if line.startswith("the number of lines on")}
+        assert counts.get('the number of lines on "Fairs"' + (f' where {header} holds "{named.lower()}"' if named else "")) == count, (named, counts)
+        assert named or not any(" holds " in line or " lists " in line for line in counts), counts
 
 
 def test_an_item_a_question_names_is_an_option_by_its_own_name() -> None:
@@ -12141,7 +12208,7 @@ TESTS = [
     test_a_number_that_looks_like_a_year_is_an_amount_where_the_question_compares_with_it,
     test_a_number_with_an_s_glued_on_is_the_ten_numbers_it_begins, test_a_number_with_a_minus_sign_is_read_below_zero,
          test_a_time_by_the_twelve_hour_clock_is_the_time_a_cell_writes, test_days_of_the_week_are_a_period_of_any_week,
-         test_a_part_of_a_text_is_a_condition_the_question_states, test_an_item_a_question_names_is_an_option_by_its_own_name, test_a_part_named_by_a_word_for_a_sign_or_written_in_a_numbers_digits_is_a_condition, test_the_formula_answer_reads_the_four_row_operators, test_the_kinds_call_reads_the_kinds_of_question_the_language_had_no_form_for,
+         test_a_part_of_a_text_is_a_condition_the_question_states, test_an_item_a_question_names_is_an_option_by_its_own_name, test_hundreds_of_listed_things_are_asked_of_in_parts, test_a_part_named_by_a_word_for_a_sign_or_written_in_a_numbers_digits_is_a_condition, test_the_formula_answer_reads_the_four_row_operators, test_the_kinds_call_reads_the_kinds_of_question_the_language_had_no_form_for,
          test_the_kinds_call_reads_the_time_of_day,
          test_the_kinds_call_reads_a_bound_that_is_a_multiple_or_standard_deviations_of_a_figure,
          test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
@@ -12237,7 +12304,7 @@ TESTS = [
     test_a_day_without_a_year_is_no_cell_of_another_year,
     test_a_question_that_writes_no_day_is_asked_as_before, test_the_day_a_question_is_asked_on_is_asked_once_for_every_layout,
     test_a_day_held_both_kept_and_left_out_is_asked_about,
-    test_the_side_calls_answer_shares_out_what_the_two_options_held,
+    test_no_day_is_looked_for_past_the_calendars_own_ends, test_the_side_calls_answer_shares_out_what_the_two_options_held,
     test_a_period_counted_from_a_day_is_the_calendars,
     test_a_question_that_says_its_day_is_answered_from_the_dates_it_counts_from_it,
     test_the_dated_set_holds_an_answer_to_the_period_asked,

@@ -543,6 +543,16 @@ class Contains:
 PERIOD_FIRST, PERIOD_LAST = "0001-01-01", "9999-12-31"     # the calendar's own ends: where a period "up to July 10" begins, and one "from July 10 on" ends
 
 
+def day_from(day: str, days: int) -> str | None:
+    """The day so many days after an ISO day, or before it, below zero. None past the calendar's own ends, where there is no
+    day: "9999-12-31" stands in many a sheet for no end at all, and a question that named that year ended in an error, no
+    answer, as the day after it was looked for (2026-12-29)."""
+    try:
+        return (date.fromisoformat(day) + timedelta(days=days)).isoformat()
+    except OverflowError:
+        return None
+
+
 @dataclass(frozen=True, slots=True, order=True)
 class PeriodSpan:
     """A stretch of time: start and end are ISO days; a month of any year has only month, and the days of the week of
@@ -690,9 +700,8 @@ def rest_of(span: PeriodSpan, end: str) -> PeriodSpan | None:
     if span.start is None:
         return None
     if end == OWN_FIRST:
-        return None if span.start == PERIOD_FIRST else PeriodSpan(P_RANGE, PERIOD_FIRST, (date.fromisoformat(span.start) - timedelta(days=1)).isoformat())
-    last = span.end or span.start
-    return None if last == PERIOD_LAST else PeriodSpan(P_RANGE, (date.fromisoformat(last) + timedelta(days=1)).isoformat(), PERIOD_LAST)
+        return PeriodSpan(P_RANGE, PERIOD_FIRST, before) if (before := day_from(span.start, -1)) is not None else None
+    return PeriodSpan(P_RANGE, after, PERIOD_LAST) if (after := day_from(span.end or span.start, 1)) is not None else None
 
 
 @dataclass(frozen=True, slots=True)
@@ -3182,10 +3191,12 @@ def of_any_table(node: object, table_id: str, header: Callable[[Col], object]) -
 
 
 def _grain_column(node) -> Col | None:
-    """The column whose years, months, days of the week or hours are a part's groups (its grain), or None."""
+    """The column whose years, months, days of the week or hours are a part's groups (its grain), or None. Kept groups are
+    their key's, as a ranking's are, and no more their figure's: a count has none, and "in how many hours of the day did
+    more than 2 calls come in" ended in an error, no answer (2026-12-29)."""
     if getattr(node, "grain", None) is None:
         return None
-    return node.column if isinstance(node, CompareOwn) else node.key if isinstance(node, Rank) else node.groups[0] if isinstance(node, Breakdown) else node.measure
+    return node.column if isinstance(node, CompareOwn) else node.key if isinstance(node, (Rank, Groups)) else node.groups[0] if isinstance(node, Breakdown) else node.measure
 
 
 def times_of(program: Program) -> frozenset[Col]:
@@ -3650,6 +3661,13 @@ def _kept_coordinates(groups: "Groups", measured=measure_coordinates) -> list[st
     return names
 
 
+def over_lines(program: Program, where: tuple) -> Program:
+    """The program over the lines these conditions keep; a ranking of the groups a figure of their own keeps (Rank.kept)
+    keeps them by that figure of those lines too."""
+    kept = getattr(program, "kept", None)
+    return replace(program, where=where, kept=replace(kept, where=where)) if isinstance(kept, Groups) else replace(program, where=where)
+
+
 def own_day(program: Show | Agg) -> tuple[str, InPeriod] | None:
     """Which of the days its own lines hold a program keeps a thing by, its first or its last, and the period that day falls
     in: the lines of the period whose key stands on no line of an earlier day ("the customers who first ordered in 2025")
@@ -3661,10 +3679,10 @@ def own_day(program: Show | Agg) -> tuple[str, InPeriod] | None:
     if days.span.start is None or (days.span.start == PERIOD_FIRST) == (days.span.end == PERIOD_LAST):     # the days of one side of a period
         return None
     end = OWN_FIRST if days.span.start == PERIOD_FIRST else OWN_LAST
-    beside = date.fromisoformat(days.span.end) + timedelta(days=1) if end == OWN_FIRST else date.fromisoformat(days.span.start) - timedelta(days=1)     # the period's first day, or its last
+    beside = int((day_from(days.span.end, 1) if end == OWN_FIRST else day_from(days.span.start, -1))[:4])     # the year of the period's first day, or of its last
     for held in program.where:
         if isinstance(held, InPeriod) and held.column == days.column:
-            dated = [span for year in (beside.year, beside.year - 1) if (span := in_year(held.span, year)) is not None]     # a run over the new year ends in the year after its first month's
+            dated = [span for year in (beside, beside - 1) if (span := in_year(held.span, year)) is not None]     # a run over the new year ends in the year after its first month's
             if any(rest_of(span, end) == days.span for span in dated):
                 return end, held
     return None

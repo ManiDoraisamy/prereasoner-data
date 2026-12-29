@@ -14,6 +14,7 @@ import datetime as dt
 import math
 import re
 import unicodedata
+from calendar import monthrange
 from collections import Counter
 from collections.abc import Callable, Collection, Iterable, Sequence
 from dataclasses import dataclass, replace
@@ -625,14 +626,10 @@ def full_year(text: str) -> int:
     return 2000 + year if year < 30 else 1900 + year
 
 
-def _last_day(year: int, month: int) -> int:
-    return (dt.date(year + (month == 12), month % 12 + 1, 1) - dt.timedelta(days=1)).day
-
-
 def _span(kind: str, year: int, first_month: int, last_month: int, **named) -> Period | None:
-    if not 1 <= year <= 9998:
+    if not 1 <= year <= 9999:
         return None
-    return Period(kind, f"{year:04d}-{first_month:02d}-01", f"{year:04d}-{last_month:02d}-{_last_day(year, last_month):02d}", **named)
+    return Period(kind, f"{year:04d}-{first_month:02d}-01", f"{year:04d}-{last_month:02d}-{monthrange(year, last_month)[1]:02d}", **named)
 
 
 def _day(year: int, month: int, day: int) -> Period | None:
@@ -1232,10 +1229,10 @@ def format_kind(number_format: str | None) -> str:
 
 def serial_to_date(serial: float, date1904: bool = False) -> dt.date | None:
     """A serial day as a date, in the workbook's epoch; Excel's phantom 1900-02-29 reads as the day after it."""
-    if not math.isfinite(serial) or serial < 0 or serial > 2958465:
-        return None
     base = dt.date(1904, 1, 1) if date1904 else dt.date(1899, 12, 30)
-    return base + dt.timedelta(days=int(math.floor(serial)))
+    if not math.isfinite(serial) or not 0 <= math.floor(serial) <= (dt.date.max - base).days:
+        return None
+    return base + dt.timedelta(days=math.floor(serial))
 
 
 def period_of_serial(serial: float, number_format: str | None, date1904: bool = False) -> Period | None:

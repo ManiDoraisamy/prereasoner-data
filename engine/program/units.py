@@ -239,8 +239,8 @@ def _measured_in(measure, catalog: Catalog) -> int | None:
 
 
 def _unit_of(function: str | None, measure, catalog: Catalog) -> int | None:
-    """The same of an aggregate of a measure: a count is in full."""
-    if function in (COUNT, COUNT_DISTINCT):
+    """The same of an aggregate of a measure: a count is in full, one of lines in a row too."""
+    if function in (COUNT, COUNT_DISTINCT, LONGEST_RUN):
         return 0
     if function == GROUP_CALC:
         return 0 if any(measure.calc.powers) else _one_unit(_unit_of(figure.function, figure.measure, catalog) for figure in measure.figures)
