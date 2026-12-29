@@ -43,6 +43,12 @@ What the retry did to the answers production sends to it, launch engine -> this 
   first counted as an engine error. The engine answers it, very likely correct, and the published comparison grades that answer right;
   the comparison then stopped on the 44th listed answer, which no one is shown ("0000..." read as a date in the year 0), and the
   whole row was lost. Replayed on both engines from the same calls; the row's `regraded` says so.
+  The served answer's grade is the committed grader's, unmodified (`regress/eval_sets.py` as of d081964f and 0e51cbd8); only the 44th answer's
+  grade, which the crash left out, was set to wrong by hand. `--summary` counts the corrected record from a clone; running the
+  question again gives an error row until `eval_sets.databench_grader` holds a comparison that cannot be made as not the same.
+- **Neon's and Opus's columns were checked for the same crash**: their recorded queries run and graded again with every exception
+  counted, 0 grader crashes and 0 failed runs for each on DataBench's 450, WikiTableQuestions' 1,000 and HiTab's 500. The
+  engine's rows held that one.
 - **WikiTableQuestions is its first 489 questions** in the sample's order, where the launch run's spend cap stopped it: not the
   test's score. DataBench leaves out the 72 questions on two files past the upload limit.
 - Neon and Opus are the launch entry's columns. The judge half is `regress/sets/frozen_reads/2026-12-29-m41-candj.json`.
