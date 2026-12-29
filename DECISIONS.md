@@ -70,9 +70,10 @@ for. Neither test question was read; the classes were traced in the code and on 
 chooses at random over 96 made-up sheets, which costs nothing, then found six more of the same sort: a value one part of the
 engine takes as given and another part's sheet does not have. Eight small sheets with 36 ordinary questions, written to reach
 them and read by the real endpoint: 20 of the 36 ended in an error on the launch engine, none after. "How many contracts end
-in the year 9999?" (9999-12-31 for a contract with no end), "In how many hours of the day did we get more than 2 calls?", "Of
-the customers with at least 2 orders in Leeds or York, who spent the most there?", and every question over a sheet with five
-columns of lists or a column of months that holds "9999-12".
+in the year 9999?" (9999-12-31 for a contract with no end), "In how many hours of the day did we get more than 2 calls?",
+"Which customer with more than one order from or shipped to York spent the most?", and every question over a sheet with five
+columns of lists or a column of months that holds "9999-12". The sheets, the questions and both engines' answers:
+`regress/sets/asked/2026-12-29-no-answer.jsonl`.
 
 **Decision.**
 
