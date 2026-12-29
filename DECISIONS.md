@@ -153,18 +153,19 @@ answer's place unasked.
 **Measured before deciding** (the dev and find answers read again from recorded calls on this engine;
 `spider/results/RESULTS.md`, this date).
 
-- *The answers set against one.* 161 answers had another layout's answer or their own lists' other choice against
-  them. As served they are marked 0.58 on average and 0.60 of them are right: of those retried at once 14 are right
-  and 34 wrong, of those warned of 61 and 29, of those given with no warning 21 and 2. A share of the others' word
-  fitted by maximum likelihood is worse out of fold than the rule as it stands (log loss 0.5828 with one share, 0.5962
-  with one for the layouts and one for the lists, against 0.5800; ten folds by workbook). The rule is left as it is,
-  and the formula gains no share.
-- *The holding call.* It is heard on 30 of the 2,582 answers, and every one of them is retried at once, since a
+- *The answers set against one.* 160 of the 2,576 answers had another layout's answer or their own lists' other
+  choice against them. As served they are marked 0.58 on average and 0.59 of them are right: of those retried at once
+  14 are right and 34 wrong, of those warned of 61 and 29, of those given with no warning 20 and 2. A share of the
+  others' word fitted by maximum likelihood is worse out of fold than the rule as it stands (log loss 0.5864 with one
+  share, 0.6013 with one for the layouts and one for the lists, against 0.5828; ten folds by workbook). The rule is
+  left as it is, and the formula gains no share.
+- *The holding call.* It is heard on 30 of the 2,576 answers, and every one of them is retried at once, since a
   probability of one half or more that the sheet does not hold what is asked puts any mark below one half. 21 of the
-  30 are right. Of the 17 answers that it alone sends to their retry, 16 are right. But every
-  question of dev and of the find sets has its answer in its sheet, so on them the call can only be wrong. A fit on
-  these sets takes its word at nothing (measured: a share of 0.00, and at most 0.04 in a fold), which would unlearn it for the
-  questions a sheet does not answer, the ones it is asked for. It is not fitted.
+  30 are right. Of the 19 answers that it alone sends to their retry, 16 are right, and 2 of the 3 wrong ones would
+  have been given with no warning. But every question of dev and of the find sets has its answer in its sheet, so on
+  them the call can only be wrong. A fit on these sets takes its word at nothing (measured: a share of 0.00, and at
+  most 0.04 in a fold), which would unlearn it for the questions a sheet does not answer, the ones it is asked for. It
+  is not fitted.
 
 **Rejected.** The step's inputs as facts of the logistic formula: for the answers set against one the odds rule is
 already what the answers bear out, and for the holding call a weight fitted on answerable questions is the selection
@@ -173,9 +174,11 @@ the engine's: the fit imports the engine's rule.
 
 **Not covered.** What the holding call is worth. No set here holds a question its sheet does not answer; a set of
 them (each question of a development set asked of a workbook that does not hold it) would say how often the call is
-right when it speaks, and what it should count for. Under a formula other than the one that marked a record, what
-stood beside its answer is read at the marks the record keeps: the other layouts' lists are not kept, so an answer
-another layout gave is read as it was served, and so is one whose mark its list did not give alone.
+right when it speaks, and what it should count for (read since on 206 generated questions: the entry of this date,
+"What is read beside an answer warns of it and does not send it to its retry"). Under a formula other than the one
+that marked a record, what stood beside its answer is read at the marks the record keeps: the other layouts' lists
+are not kept, so an answer another layout gave is read as it was served, and so is one whose mark its list did not
+give alone.
 
 **Consequences.** A record made before this keeps not how its answer stood: the references and the find run are read
 again on this engine, from their recorded calls, before the next fit. `regress/run_dev_decisions.py` and

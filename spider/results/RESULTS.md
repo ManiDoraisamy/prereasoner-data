@@ -18,7 +18,9 @@ date: what was built and why).
 **Nothing served moves.** `python -m regress.run_dev_decisions` on the seven reference sets is at parity on 1,910 of
 1,910 questions (demo 91, databench 300, dated 343, wtq 300, messy 120, freshdev 622, tabs 134): no listed answer,
 choice probability, pick, mark, grade, label or list differs, and no question is a miss or an error. Every record now
-keeps how its answer stood once its lists had decided. The three find sets (1,300 questions, `regress/run_public.py
+keeps how its answer stood once its lists had decided. The same replay on 0bca94f6, this commit merged with main
+93be8297 (seven commits, none of which changes a file of the Decisions path, the replay, the fit or the gate), is at
+parity on the same 1,910. The three find sets (1,300 questions, `regress/run_public.py
 --system engine`) were read against run x40mfind, the find sets under the formula in place: 1,294 records are the
 same; 5 answers differ and 1 is an error, all in the two sets where this store lacks recorded calls (8 bodies; the
 set that lacks none is the same throughout). Those 6 are left out below.
@@ -55,26 +57,69 @@ marks, as before.
 
 - It serves another layout's answer where that is likelier: 33 answers wrong by their lists are right as served, 9
   right by their lists are wrong: 24 more first answers right.
-- Of the 94 answers retried at once, 61 are retried by their lists' own mark (13 right), 16 by the answers set against
-  them (6 right, 10 wrong), and 17 by the holding call alone (16 right, 1 wrong). The holding call is heard on 30
-  answers, 21 of them right; the other 13 would be retried without it.
-- The answers set against one are marked as they turn out: 161 answers, marked 0.58 on average as served, 0.60 of them
-  right; a share of the others' word fitted by maximum likelihood is worse out of fold (log loss 0.5828 with one
-  share, 0.5962 with two, against 0.5800 as it stands).
+- Of the 94 answers retried at once, in the order the engine takes the step: 52 have a mark of their own under one
+  half (7 right), 23 are put under it by the answers set against them (12 right, 11 wrong), and 19 by the holding call
+  alone (16 right, 3 wrong). Without the call those 19 would be given 9 with no warning (7 right, 2 wrong) and 10
+  warned of (9 right, 1 wrong). The call is heard on 30 answers, 21 of them right; the other 11 would be retried
+  without it. Development alone, of its 45: 25 (4 right), 7 (4 right) and 13 (11 right, 2 wrong).
+- The answers set against one are marked as they turn out: 160 answers, marked 0.73 on average alone and 0.58 as
+  served, 0.59 of them right; a share of the others' word fitted by maximum likelihood is worse out of fold (log loss
+  0.5864 with one share, 0.6013 with two, against 0.5828 as it stands).
 
-**Not measured: what is served after the retry.** A retry's answer is recorded by the body it is sent. Of the 45
-development answers retried at once on this engine, 2 have a recorded answer (a right first answer that the retry
-called unanswerable, a wrong one that it put right). The rest cost retry calls, which were not made. On the public
+Restated the same day: this entry first gave the split as 61, 16 and 17 (16 right and 1 wrong by the holding call
+alone). That counted first the 61 answers the lists of the sheet as it lies would retry by themselves (13 right), and
+nine of those are answers another layout gave, or one its lists' agreement raised, at a mark over one half: the
+answers set against them or the holding call send them to their retry. It also gave the figures of the answers set
+against one from an earlier replay of the 255 answers the step moves (161 answers; 0.5828, 0.5962 and 0.5800).
+
+**The shift the public tests show is on these answers too, and this is where it comes from.** The entry below (the
+launch engine on the public tests) finds 41 of the 97 answers retried at once right at first, where the engine of
+2026-12-25 had 14 of 89, and the retries then lose 25 right answers where they lost 7: "which change did it is not
+shown here". On the readable answers, at the lists' marks alone 16 of the 91 answers retried at once are right; as
+served 35 of 94 are, and 28 of those 35 stood at one half or over by their own mark: the answers set against them
+(12) or the holding call (16) sent them to their retry. Right answers retried at once by their own mark, by the
+answers set against them and by the holding call alone, set by set: fresh dev 0, 3, 2; messy 1, 0, 3; DataBench dev
+0, 0, 2; WikiTableQuestions dev 3, 1, 4; HiTab dev 0, 6, 0; DataBench train 2, 0, 1; WikiTableQuestions train 1, 2, 4.
+
+**Recounted before it was built: the step may warn of an answer, and only the answer's own mark sends it to its
+retry.** From what each record keeps of how its answer stood, by the engine's own rule as it then was
+(`answer.mark_stood`, `closed.marked_kind`), with nothing run. "May warn, not retry": where the mark before that part
+is at one half or over, the mark after it is no lower than one half. The rule is built since (`DECISIONS.md`, this
+date, "What is read beside an answer warns of it and does not send it to its retry"), the holding call still sending
+an answer to its retry where it holds one thing missing at 0.9 or more: the fourth row, whose six counts are those
+that entry gives from its own replay of the engine.
+
+| The 2,576 answers | Right, no warning | Wrong, no warning | Right, warned of | Right, retried at once | Wrong, warned of | Wrong, retried at once |
+|---|---|---|---|---|---|---|
+| As served by the launch engine | 2,168 | 127 | 130 | 35 | 57 | 59 |
+| The holding call may warn, not retry | 2,168 | 127 | 146 | 19 | 60 | 56 |
+| The answers set against one and the holding call may warn, not retry | 2,168 | 127 | 158 | 7 | 71 | 45 |
+| The same, the holding call still retrying where it holds one thing missing at 0.9 or more (as built) | 2,168 | 127 | 157 | 8 | 71 | 45 |
+| The holding call left out | 2,175 | 129 | 139 | 19 | 58 | 56 |
+| The answer's own mark alone (the step's answer, nothing set against it, no holding call) | 2,203 | 139 | 123 | 7 | 59 | 45 |
+
+The second, third and fourth rows move no answer given with no warning. The third has the retries of the answers' own
+marks (7 right, 45 wrong) and keeps the step's 12 fewer wrong answers with no warning; on HiTab dev its 6 right
+answers retried at once become none and its 13 wrong ones 7, and the fourth row's are the same there. What a row
+serves after its retries is not in these records: it turns on how often a retry is right on the answers left to it,
+and the decision's entry asked the retry of all 94.
+
+**Not in these records: what is served after the retry.** A retry's answer is recorded by the body it is sent. Of the
+45 development answers retried at once on this engine, 2 have a recorded answer (a right first answer that the retry
+called unanswerable, a wrong one that it put right), and none of the find sets' 49 has. The rest cost retry calls,
+which this replay did not make; the decision named above made them. On the public
 tests of 2026-12-21 a retry at once lost 6 of 18 right first answers and put right 60 of 102 wrong ones. The served
 records kept of three development sets (`regress/sets/dev_decisions/served`: 596 questions, the engine of 2026-11-28)
 hold 45 answers retried at once: 4 of 11 right first answers came back wrong and 26 of 34 wrong ones were put right.
 
-**Not measured: what the holding call is worth.** Every question of these sets has its answer in its sheet, so here
-the call can only be wrong when it speaks. No set holds questions a sheet does not answer.
+**Not in these records: what the holding call is worth.** Every question of these sets has its answer in its sheet,
+so here the call can only be wrong when it speaks. None of them holds a question a sheet does not answer; the decision
+named above read 206 generated ones.
 
 Tests on this commit, hermetic: test_answer 325, test_program 526, test_sql_ast 109, test_mark 14, test_keep_gate 38,
 test_dev_runner 26 passed, none failed. The replay's records and the fit's output are scratch
 (`regress/results/`, `training/marks/data/experiments/stood-2026-12-29/`) and are not committed.
+
 
 ## The launch engine on the public tests, Neon and Opus on the same questions: as served 1,204 of 1,439, Neon 1,189, Opus 1,210; HiTab's served answers fall below its first answers, 426 -> 410; WikiTableQuestions stopped at 489 of 1,000 by the spend cap (2026-12-29)
 
