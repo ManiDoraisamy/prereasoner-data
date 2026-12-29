@@ -8,10 +8,11 @@ rules read the program alone, after its list is made and before it runs, as nami
 place changes by them."""
 from __future__ import annotations
 
+from collections.abc import Collection
 from dataclasses import fields, is_dataclass, replace
 
 from engine.program.catalog import Catalog
-from engine.program.language import DateOf, DaysBetween, LineOrder, Words, YearsBetween, change_sides, day_spread, group_average, group_gap, is_a_share, one_over_another, total_share
+from engine.program.language import DateOf, DaysBetween, LineAmount, LineOrder, Words, YearsBetween, change_sides, day_spread, group_average, group_gap, is_a_share, one_over_another, total_share
 from engine.program.language import (held_by, AVG, COUNT, MAX, MEDIAN, MIN, MINUS, OVER, PLUS, SUM, TIMES, Across, Agg, AverageAcross, Breakdown, Calc, Check, Col, CompareColumns, CompareEach, CompareFigure, PercentOf,
                                      Program, Rank, RowArithmetic, Show, Size, Stated, answer_type_of, measure_columns, part_of_itself, weighted_average)
 from engine.program.index import index_of
@@ -276,7 +277,43 @@ def _listed_in(program: "Rank | Breakdown", catalog: Catalog) -> int | None:
     return _one_unit(_unit_of(function, held, catalog) for one, (function, measure) in zip(said, program.figures) if one for held in (columns or (measure,)))
 
 
-__all__ = ["holds_two_units", "in_full", "power_of", "sized_figures"]
+__all__ = ["holds_two_units", "in_full", "is_an_amount", "power_of", "sized_figures"]
+
+
+def is_an_amount(program: Program, catalog: Catalog, amounts: Collection[Col]) -> bool:
+    """Whether a program answers with one amount of money in full, its currency then written beside it: ``amounts`` are the
+    columns that hold some. A total, an average, what is left of a budget, the second highest rent; no count, no share, no
+    name, no amount for each of a thousand people, and none told in millions or of a column that is."""
+    figure = program.figure if isinstance(program, Stated) else program
+    if isinstance(program, Stated) and (program.power or program.per is not None or program.time is not None) or _amounts_in(figure, amounts) != 1:
+        return False
+    return (power_of(figure.measure, catalog) if isinstance(figure, Rank) else _stands_in(figure, catalog)) == 0
+
+
+def _amounts_in(figure, amounts: Collection[Col]) -> int | None:
+    """How many times over the one number of a program, or a measure of its lines, is an amount of money: once of an amount,
+    of its total or its average, of a price times a number; not at all of a count, a share, a time, an amount over an amount,
+    a name or a list; None where two that differ are added."""
+    if isinstance(figure, Col):
+        return int(figure in amounts)
+    if held_by(figure) is not None:
+        return _amounts_in(held_by(figure), amounts)
+    if isinstance(figure, (Size, PercentOf)):
+        return _amounts_in(figure.measure, amounts)
+    if isinstance(figure, LineAmount):
+        return _amounts_in(figure.price, amounts)
+    if isinstance(figure, (Across, AverageAcross)):
+        return _one_unit(_amounts_in(column, amounts) for column in figure.columns)
+    if isinstance(figure, (Calc, RowArithmetic)):
+        left, right = _amounts_in(figure.left, amounts), _amounts_in(figure.right, amounts)
+        if left is None or right is None:
+            return None
+        return left + right if figure.op == TIMES else left - right if figure.op == OVER else left if left == right else None
+    if isinstance(figure, Show):
+        return _amounts_in(figure.shown[0], amounts) if len(figure.shown) == 1 and not figure.listing else 0
+    if isinstance(figure, Agg):
+        return 0 if figure.function in (COUNT, COUNT_DISTINCT, CORRELATION, LONGEST_RUN, COLUMN_COUNT) else _amounts_in(figure.measure, amounts)
+    return _amounts_in(figure.measure, amounts) if isinstance(figure, Rank) and figure.values and not figure.power else 0     # the column's own number at a place
 
 
 def read_in_percent(program: Program, catalog: Catalog, asked: bool) -> bool:

@@ -15,6 +15,7 @@ from engine.calculations import (
     assess_calculations,
     calculation_clarify,
     describe_computation,
+    unserved,
 )
 from engine.sql_ast import (
     Aggregate, BinaryExpr, ColumnRef, Join, Literal, SQLType,
@@ -297,10 +298,16 @@ def test_a_calculation_clarification_is_a_sentence_for_the_user():
     usd = {"specification": "currency", "target": "USD", "status": "unmet", "reason": technical}
     cases = {
         "I couldn't confirm this amount in USD.": usd,
-        "USD can mean converting every amount into USD or keeping only the rows already in USD. Which do you mean?":
-            {**usd, "status": "ambiguous"},
         "Your data doesn't say which currency the amounts are in, so I can't convert them into USD. "
-        "Which currency are they in?": {**usd, "source_currency": {"state": "absent"}},
+        "Which currency are they in?": {**usd, "source_currency": {"state": "absent", "values": []}},
+        "Your data gives these amounts in EUR, and I couldn't convert them into USD.":
+            {**usd, "source_currency": {"state": "observed", "values": ["EUR"]}},
+        "Your data gives these amounts in CHF, EUR and GBP, and I couldn't convert them into USD.":
+            {**usd, "source_currency": {"state": "observed", "values": ["CHF", "EUR", "GBP"]}},
+        "Your data gives these amounts in several currencies, and I couldn't convert them into USD.":
+            {**usd, "source_currency": {"state": "several", "values": []}},
+        "Your data gives these amounts in another currency, and I couldn't convert them into USD.":
+            {**usd, "source_currency": {"state": "other", "values": []}},
         "I couldn't calculate this for each country.":
             {**usd, "unrealized_grouping": [{"table": "orders", "column": "country"}]},
         "I couldn't tell whether to add or subtract the commission.": {
@@ -377,24 +384,74 @@ def test_training_database_adapter_preserves_postgres_decimal():
        "training database imports must not replace PostgreSQL's exact NUMERIC caster")
 
 
-def test_a_stated_currency_the_path_cannot_offer_is_the_registrys_to_decide():
-    """"Total order amount in KWD" over orders in euros and pounds was served 715, their plain sum, marked very likely
-    wrong (tests/test_geo.py, 2026-12-03): the request's money columns could be read in some other currency, so the
-    own-data path trusted its convert question, which offers only the currencies it can convert to and read KWD as "no
-    conversion"; the registry's currency assessment, which declines, was skipped. The path certifies a conversion
-    only into a currency it could offer. Contrastive: a stated currency among its targets is its own to read.
-    Negative: a question that states no output currency (none, or a currency it keeps rows by) reads as before, and a
-    request with no money link never converts."""
-    from engine.tables import _path_converts
-    targets = ["AUD", "CAD", "CHF", "CNY", "EUR", "GBP", "INR", "JPY", "USD"]
-    assert not _path_converts("total order amount in KWD", targets)
-    assert _path_converts("total order amount in US dollars", targets) and _path_converts("total order amount in EUR", targets)
-    assert _path_converts("total order amount", targets) and _path_converts("how many orders in EUR", targets)
-    assert not _path_converts("total order amount in US dollars", ()) and not _path_converts("total order amount", [])
+def _currency_record(question, **amounts):
+    """The currency record of an own-data answer whose amounts are read as ``amounts`` says (core.AmountsEvidence)."""
+    from engine.calculations import assess_currency
+    from engine.calculations.core import AmountsEvidence
+    held = {key: frozenset(value) if key in ("held", "kept", "excluded") else value for key, value in amounts.items()}
+    rows = assess_currency(question, ComputationEvidence((), amounts=AmountsEvidence(**held)))
+    assert len(rows) <= 1, rows
+    return rows[0] if rows else None
+
+
+def test_an_amount_is_kept_from_a_person_only_where_the_sheet_says_it_is_in_another_currency():
+    """"What is the average salary in euros?" of a sheet that names no currency was asked back, "Your data doesn't say which
+    currency the amounts are in", as every column not headed by one of 21 English words was (13 of 17 made-up questions, 31 of
+    44 of a second set on the engine live on 2026-12-28), and the same total of a column headed "Amount" had its number. What
+    an answer's amounts are in is what the sheet says of them: read in the currency asked for, in it as they stand, in none
+    the sheet names, or in another, which alone is kept from the person, and that only where the question is sure to want the
+    currency, nothing could read the amounts in it and the answer is an amount. A conversion asked for by name of a sheet that
+    names no currency still asks which it is."""
+    asked, sure = "what is the average salary in euros?", {"asked": "EUR", "sure": True}
+    row = _currency_record(asked, **sure, held=("unsaid",), figure=True)
+    ok(row["status"] == "satisfied" and row["realization"] == "unit_annotation" and not unserved(row),
+       "amounts of no named currency are the number asked for")
+    ok(_currency_record("wie hoch ist das Gehalt im Schnitt", **sure, held=("unsaid",), figure=True)["realization"] == "unit_annotation",
+       "whether a currency is wanted is the convert question's to say, in any language")
+    row = _currency_record("convert the total salary to euros", **sure, held=("unsaid",), figure=True)
+    ok(unserved(row) and row["source_currency"]["state"] == "absent", "a conversion ordered by name needs a currency to convert from")
+    row = _currency_record("convert the total salary to euros", asked="EUR", sure=False, held=("unsaid",), figure=True)
+    ok(not unserved(row), "a question not sure to want one is not asked back for it")
+
+    row = _currency_record(asked, **sure, converted=True, held=(), figure=True)
+    ok((row["status"], row["realization"], row["target"], row["figure"]) == ("satisfied", "converted", "EUR", True), "amounts read at their rates")
+    row = _currency_record(asked, **sure, converted=True, left_out="2 of 5", figure=True)
+    ok(row["status"] == "partial" and not unserved(row) and row["reason"].endswith("2 of 5 had no rate and are left out"),
+       "amounts no rate reached are told and the rest served")
+    row = _currency_record(asked, **sure, held=("EUR",), figure=True)
+    ok((row["status"], row["realization"]) == ("satisfied", "identity"), "amounts in the currency asked for are in it as they stand")
+
+    row = _currency_record("total order amount in KWD", asked="KWD", sure=True, held=("EUR", "GBP"), figure=True)
+    ok(unserved(row) and row["source_currency"] == {"state": "observed", "values": ["EUR", "GBP"]},
+       "euros and pounds no rate reads in dinars are never served as dinars")
+    for held, state in ((("own",), "several"), (("other",), "other"), (("USD", "unsaid"), "observed")):
+        row = _currency_record(asked, **sure, held=held, figure=True)
+        ok(unserved(row) and row["source_currency"]["state"] == state, f"amounts told in others are kept back: {held}")
+    ok(_currency_record(asked, **sure, held=("USD",), names=True) is None, "one currency picks the same name in every other")
+    ok(unserved(_currency_record(asked, **sure, held=("USD", "GBP"), names=True)), "two of them do not: 100 USD is no more than 90 GBP")
+    ok(unserved(_currency_record(asked, **sure, held=("own",), names=True)), "nor does a column whose lines each have their own")
+    ok(_currency_record(asked, asked="EUR", sure=False, held=("USD",), figure=True) is None, "a question not sure to want euros has its dollars")
+    ok(_currency_record(asked, **sure, held=("USD",), offered=True, figure=True) is None, "the choice was offered the converted amounts and took these")
+    ok(_currency_record("how many patients in ALL wards", asked="ALL", sure=True, held=()) is None, "an answer that reads no money names no currency")
+
+    ok(_currency_record("how many orders in EUR", kept=("EUR",))["realization"] == "currency_filter", "lines kept by a code are a filter")
+    ok(_currency_record("orders not in USD", excluded=("USD",))["realization"] == "currency_exclusion", "lines left out by one an exclusion")
+    ok(_currency_record("how many orders in EUR", kept=("USD",)) is None and _currency_record("how many orders") is None, "no other lines are")
+
+
+def test_a_question_that_may_name_a_currency_is_asked_which_one():
+    """The convert question is asked only where a question or its sheet shows a currency (engine/currency_intent.py
+    names_a_currency): by a phrase the pattern holds, a sign, or an ISO code in capitals, in any language."""
+    from engine.currency_intent import names_a_currency
+    for question in ("average salary in euros", "Gesamtsumme in EUR", "¿cuál es el total en USD?", "合計は€でいくら", "what is it in £?", "average dose in ALL patients"):
+        ok(names_a_currency(question), f"may name one: {question!r}")
+    for question in ("how many orders are there", "total salary", "show orders in top category", "Durchschnitt der Miete", "try the all items list"):
+        ok(not names_a_currency(question), f"names none: {question!r}")
 
 
 TESTS = [
-    test_a_stated_currency_the_path_cannot_offer_is_the_registrys_to_decide,
+    test_an_amount_is_kept_from_a_person_only_where_the_sheet_says_it_is_in_another_currency,
+    test_a_question_that_may_name_a_currency_is_asked_which_one,
     test_intent_is_not_a_bare_currency_phrase,
     test_missing_typed_evidence_fails_closed,
     test_a_calculation_at_the_wrong_grain_is_not_satisfied,

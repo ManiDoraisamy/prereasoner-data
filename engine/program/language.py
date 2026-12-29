@@ -2861,6 +2861,12 @@ def _is_code(condition: Condition, number: float) -> bool:
     return number_text(number) in (condition.values if isinstance(condition, (OneOf, NotEquals)) else (condition.value,) if isinstance(condition, Equals) else ())
 
 
+def counted_again(condition: Condition, count: int) -> bool:
+    """Does the condition hold a column against the number of lines or groups a ranking keeps, as a number or a code:
+    "which three states had the most stations" states its three once (is_sound)."""
+    return compares_with(condition, count) or _is_code(condition, count)
+
+
 _SEVERAL = (Compare, Between, CompareLength, CompareOwn, CompareColumns, CompareLine, OneOf)
 _SEVERAL += (InHours,)
 _SEVERAL += (CompareDays, CompareFigure, FigureBetween, CompareEach)
@@ -3015,7 +3021,7 @@ def is_sound(program: Program, *, in_check: bool = False, own_length: bool = Fal
     # how many lines or groups a ranking keeps is no bound of a column too: "which three states had the most stations" kept
     # "the 3 lines with the highest Electric where Total is other than 3", a condition nobody asked, in 22 answers of the
     # benchmark's 1,342, 6 of them wrong by it ("which two states ...": the state numbered 2; 2026-12-25)
-    if program.count > 1 and not twice(program.count) and (any(compares_with(condition, program.count) or _is_code(condition, program.count) for condition in program.where)
+    if program.count > 1 and not twice(program.count) and (any(counted_again(condition, program.count) for condition in program.where)
                                                            or (program.kept is not None and program.kept.kept in KEPT_STATED and program.kept.written == program.count)):
         return False
     if program.each is not None and (program.each in fixed or (program.each_grain is None and program.each in held)):

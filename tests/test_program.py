@@ -12729,6 +12729,85 @@ def test_the_sides_of_a_contrast_are_looked_at_once() -> None:
         assert share or looked < frames, f"{looked} tuples looked at in {frames} frames"
 
 
+def test_two_conditions_that_stand_in_no_set_are_looked_at_once() -> None:
+    """Every set of conditions asked anew whether the next one stands beside each it holds: 1.07 million times for one
+    question of 122 conditions, 680,000 of them for a stated thing two of them spend (fresh dev FD-0151, 2026-12-28). What two
+    rule out of each other is kept (_Conditions._ruled_out). Against the search that asks every time, over values, numbers,
+    parts of a text and blanks, in columns a question asks of or not: the same sets in the same order, at the same count of
+    checks, whole and cut short, of fewer than half the looks."""
+    import random
+    from engine.program.decoder import _Asked
+    rng, looks, held = random.Random(9), {True: 0, False: 0}, (_Conditions._ruled_out, _Conditions._fits)
+    found = 0
+
+    def counted(self, node, at):
+        looks[_Conditions._ruled_out is held[0]] += 1
+        return held[1](self, node, at)
+
+    _Conditions._fits = counted
+    try:
+        for _ in range(24):
+            rows = [[rng.choice(("red oak", "red elm", "ash", "")), rng.choice(("red oak", "blue", "ash tree")), rng.choice(("red", "", "blue elm")), *(float(rng.randint(1, 6)) for _at in range(3))] for _line in range(rng.randint(6, 20))]
+            catalog, table, _tables = _setup([["A", "B", "C", "D", "E", "F"], *rows])
+            index, t = Decoder(catalog).indexes[table.id], table.id
+            conditions = [*(Equals(Col(t, at), value) for at in range(3) for value in sorted({row[at] for row in rows if row[at]})), *(Contains(Col(t, at), text) for at in range(3) for text in ("red", "ash", "elm")),
+                          *(IsBlank(Col(t, at)) for at in (0, 2)), *(Compare(Col(t, at), op, number) for at in (3, 4, 5) for op in (GT, "<=") for number in (2.0, 3.0, 4.0))]
+            atoms = sorted((_Option(rng.choice((0.25, 0.5, 1.0, 1.5, 3.0)), index.atom_of(condition, condition.column.position)) for condition in conditions), key=lambda option: -option.score)
+            scores, asked = {option.payload: option.score for option in atoms}, _Asked(frozenset(rng.sample(range(6), 4)), frozenset(rng.sample(range(6), 2)), rng.choice(("red and red over 3", "above 3 and above 3 with ash", "elm")), {}, "over 3 and 3")
+            for count in (2, 3, 4):
+                late, lend, budget = rng.random() < 0.7, rng.random() < 0.5, rng.choice((40, 400, 10 ** 9))
+                kept = []
+                for way in (held[0], lambda self, first, until: 0):
+                    _Conditions._ruled_out = way
+                    checks = _Checks(budget, lend=lend)
+                    slot = _Conditions(atoms, count, index, table, lambda chosen: sum(scores[atom] for atom in chosen), checks, asked=asked, late=late)
+                    slot.has(300)
+                    kept.append(([(option.payload, option.score) for option in slot.found], checks.left, slot.bound()))
+                assert kept[0] == kept[1]
+                found += len(kept[0][0])
+    finally:
+        _Conditions._ruled_out, _Conditions._fits = held
+    assert found > 2000 and 2 * looks[True] < looks[False], (found, looks)
+
+
+def test_a_ranking_is_built_of_the_sets_it_may_rank() -> None:
+    """A ranking among one line is none (_several, _line_rank), and none reads the number of lines it keeps in a condition
+    as well (is_sound). Both were refused one ranking at a time, once for every column shown and every figure: "which
+    three census divisions had the highest average electricity prices" on 66 lines built 115,072 of them for a list of
+    50 and took 13 seconds (fresh dev FD-0151, 2026-12-28). A ranking's frame passes such a set over (_Search.ranked), the
+    search for sets as it was, its finds shared: left out of the search itself, a set stood before others of its score
+    that it had stood behind. The three highest of 40 lines, each kept alone by its name: the list is the one it was, of
+    284 rankings built where 2,709 were."""
+    from engine.program import decoder
+    from engine.program.language import counted_again
+    rows = [["Site", "Region", "Class", "Price", "Size"], *[[f"site {at}", f"region {at % 5}", 1.0 + at % 4, 50.0 + 7 * (at * 11 % 40), 3.0 + at * 13 % 40] for at in range(40)]]
+    catalog, table, _tables = _setup(rows)
+    t = table.id
+    reading = Reading({"form:rank": 6.0, "entity:line": 3.0, "direction:highest": 3.0, "number:3": 2.0, "answer_type:list": 1.0, f"table:{t}": 1.0, f"conditions:{t}=1": 3.0, f"conditions:{t}=2": 2.0,
+                       **{f"shown:{t}.{at}": 1.0 for at in range(5)}, f"measure:{t}.3": 2.0, f"measure:{t}.4": 1.0, f"filter:{t}.0": 1.0, f"filter:{t}.2": 1.0,
+                       **{f"value:{t}.0=site {at}": 3.0 for at in range(40)}, f"value:{t}.2=3": 3.0, "op:=": 1.0}, question="which three sites have the highest price")
+
+    def listed(asked: Reading, whole: bool):
+        built, held = [], (decoder._built, _Search.ranked)
+        decoder._built = lambda frame, options: built.append(1) or held[0](frame, options)
+        if whole:     # every set given to the forms, which refuse them one at a time
+            _Search.ranked = lambda self, slot, *more: slot
+        try:
+            return Decoder(catalog).enumerate(asked, k=50, late=True, kinds=True)[0], len(built)
+        finally:
+            decoder._built, _Search.ranked = held
+
+    programs, built = listed(reading, False)
+    before, once = listed(reading, True)
+    three = [program for program in programs if isinstance(program, Rank) and program.count == 3]
+    assert programs == before and three and 8 * built < once, (len(programs), len(three), built, once)
+    assert not any(counted_again(condition, 3) for program in three for condition in program.where)
+    assert any(isinstance(condition, Equals) and condition.value == 3 for program in programs if program not in three for condition in conditions_of(program)), "a ranking of one line, or none, may be of Class 3"
+    # stated twice, the number is a condition's too: "which three sites of class 3"
+    twice = Reading({**reading.scores, "worded:3": 1.0}, question="which three sites of class 3 have the highest price")
+    assert any(counted_again(condition, 3) for program in listed(twice, False)[0] if isinstance(program, Rank) and program.count == 3 for condition in program.where)
+
+
 def test_no_frame_offers_what_the_language_refuses() -> None:
     """A candidate the language refuses ended the whole question in an error, since the search builds thousands of them
     and one raised: a gap between two groups' averages of a figure in another unit, and the quarter of the highest
@@ -19572,6 +19651,8 @@ TESTS = [
     test_one_name_of_two_columns_is_set_against_itself,
     test_a_search_for_conditions_waits_its_turn,
     test_the_sides_of_a_contrast_are_looked_at_once,
+    test_two_conditions_that_stand_in_no_set_are_looked_at_once,
+    test_a_ranking_is_built_of_the_sets_it_may_rank,
     test_a_range_with_a_hyphen_and_a_list_without_spaces_state_each_of_their_numbers,
     test_one_figure_over_another_is_the_ratio_of_their_totals,
     test_a_lines_average_over_several_columns_is_a_figure, test_a_lines_average_stands_wherever_a_question_can_ask_for_it,

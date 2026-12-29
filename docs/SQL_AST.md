@@ -252,14 +252,14 @@ certified) describes the selected AST and requires the
 expected expression plus a complete registered-key path between its bound operands on every `UNION`,
 `INTERSECT`, or `EXCEPT` branch before a number can be released.
 
-Registered forms are `SUM(amount * rate_to_<target>)` for direct currency conversion (`AVG` when
-the base query averages the amount),
+Registered forms are
 `SUM(numerator) / SUM(denominator)` for ratios and per-capita measures, and
 `SUM(amount * rate)` for flat tax/commission or explicit annual one-year simple interest. Percent
 columns are divided by 100; fraction/decimal columns are not. A temporal rate table is eligible only
 when the typed foreign key includes its temporal coordinate. Piecewise tax schedules, unspecified
 interest periods, and latest-prior/as-of joins are not silently approximated; they clarify. Currency
-also retains its filter, identity, and stated-unit realizations. ISO parsing and the canonical
+is read of the program and not of the AST: whether each amount it reads is converted, stands in the target
+currency as the sheet says it, or is in another (`engine/program/connected.py` `amounts_read`). ISO parsing and the canonical
 `rate_to_<code>` convention live in `engine/currency_intent.py`.
 
 ## Validation and safety

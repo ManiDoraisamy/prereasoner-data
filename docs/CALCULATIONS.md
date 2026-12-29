@@ -2,32 +2,30 @@
 
 Prereasoner treats arithmetic as part of the query, not as a number added after the query runs.
 Typed AST nodes represent the operands and operation. No model decides whether a result is correct.
-On the world and composition routes a numeric result is released only when a registered
-specification proves that the selected query matches the request; an own-data answer's calculation
-is certified by the Decisions path's reading (step 5).
+An answer's calculation is certified by the Decisions path's reading; the currency it is in is checked against what
+the sheet says of its amounts (step 3).
 
 ## Serving flow
 
-1. `registry.detect_calculations()` extracts an explicit calculation request.
-2. Each specification binds only type- and domain-eligible columns and returns `CalculationPlan`
-   objects containing AST expressions, units, rules, and named bindings
-   (`registry.composed_plans_for`), with joins from `SchemaGraph`, including complete composite keys.
-3. The world route renders the plan whose base measure is the aggregate it selected
-   (`engine/knowledge_tables.py`). The own-data Decisions path builds its own programs (a calculation
-   of two aggregates is one of its forms); no candidate pool is expanded with calculation plans.
-4. `describe_computation()` records each selected expression, complete join predicate, guaranteed
+1. The Decisions path builds its own programs: a calculation of two aggregates, a line's price times its number and an
+   amount read in another currency are forms and columns of it. No candidate pool is expanded with calculation plans.
+2. `describe_computation()` records each selected expression, complete join predicate, guaranteed
    filter, and set-operation branch.
-5. `assess_calculations()` checks the selected query against every detected calculation. When one is
-   unmet, serving removes the numeric result and returns structured evidence explaining what is missing
-   (`KnowledgeReasoner._verify_calculations`). A Decisions-path answer is not assessed this way, except a
-   currency the question wants when no money column of the request can be read in another, so an
-   amount is never served unconverted (`engine/tables.py:_serve_ast`).
+3. A question that wants its answer in a currency is told what the answer's amounts are in
+   (`engine/program/connected.py:amounts_read`, `registry.assess_currency`). The amounts are read in it at their rates
+   (`converted`); in it as they stand on the lines the answer keeps (`identity`); or in none the sheet names, and the
+   question then states their unit (`unit_annotation`: "what is the average salary in euros" of a sheet that names no
+   currency is its average). Amounts the sheet says are in another currency are never served as the one asked for: the
+   answer is held back and the reply says which currencies they are in. A person is asked which currency the amounts are
+   in only where the question asks for a conversion in so many words and the sheet names none.
+4. `registry.detect_calculations()` extracts an explicit calculation request; a route that supplies no typed evidence
+   for one fails closed (`KnowledgeReasoner._verify_calculations`).
 
 ## Registered specifications
 
 | Specification | Accepted shape | Required evidence |
 |---|---|---|
-| Currency | filter, identity/unit annotation, or `SUM(amount * rate_to_target)` (`total_<ccy>`), or `AVG(amount * rate_to_target)` (`average_<ccy>`) when the base query averages the amount | ISO target, monetary measure, exact typed rate edge in the selected AST, complete branch coverage |
+| Currency | filter, identity, unit annotation, or amounts read at their rates (`amount → USD`), in a total, an average, a ranking or a limit | ISO target; of each amount the answer's program reads, whether it is a converted column, what the sheet says of its currency, and the codes on the lines the program keeps |
 | Ratio | `SUM(numerator) / SUM(denominator)` | two eligible numeric roles, selected complete registered-key path, same operands on every branch |
 | Rate application | rate amount, `SUM(amount * rate)`; inclusive total, `SUM(amount * (1 + rate))`; deducted total, `SUM(amount * (1 - rate))` | monetary measure, dimensionless flat rate, unambiguous direction, selected complete registered-key path, temporal coordinate when the rate is dated |
 
@@ -49,21 +47,10 @@ composition of every detected specification; proving either factor alone is insu
 that merely asks for a tax, commission, or discount *rate* is an ordinary projection, not a request to
 apply that rate.
 
-Scalar world-filter queries consume the registered calculation plan; own-data selection (the Decisions
-path) does not.
-The world adapter owns its request-local entity bridge, but it renders the registry's typed scalar
-expression and returns that same expression as verification evidence; it does not maintain a separate
-currency-only formula. A total grouped or ranked by a world attribute or an uploaded column ("total
-amount by continent in US dollars", "which city has the highest total amount in US dollars") does
-not use the registered plan, which computes one figure over every row. The world adapter renders the
-converted `SUM` or `AVG` per group itself (`KnowledgeTableQuery._aggregated`), records that
-expression with the grain it is computed per, and the same registered checks assess it
-(`KnowledgeTableQuery._record_computation`).
-
 ECB conversion does not weaken that rule. Its offline projection expands the active source release
 to exact calendar-date rows and preserves both the true source business date and release ID. Serving
-therefore performs a normal composite equality join and verifies the same typed currency expression;
-it does not synthesize a latest-prior predicate inside the generic planner.
+therefore performs a normal composite equality join on the line's currency and day; it does not synthesize a
+latest-prior predicate.
 
 ## Extension contract
 

@@ -17,6 +17,7 @@ from functools import cached_property, reduce
 
 import numpy as np
 
+from engine.enrichment.value_types import holds_currency_codes, writes_a_currency
 from engine.program.catalog import WORKED_PLACES, Catalog, CatalogTable, as_stored
 from engine.program.language import SECTION, SUMMED_IN, Agg, Between, Calc, Check, Col, Compare, CompareLength, CompareLine, CompareOwn, Condition, LineOrder, Contains, Either, Equals, InPeriod, InPeriods, InYears, InSection, IsBlank, IsNumber, OnLine, OneOf, PercentOf, RowArithmetic, Size, Stated, addresses_printed, condition_coordinates
 from engine.program.language import Both, DaysBetween, FigureBetween, InUnit, Measure, YearsBetween
@@ -564,6 +565,24 @@ class TableIndex:
             if len(codes) >= 2 and codes <= CURRENCY_CODES:
                 return position
         return None
+
+    @cached_property
+    def codes_column(self) -> int | None:
+        """The first text column whose filled cells are currency codes, one code or several, one in ten another entry
+        (engine/enrichment/value_types.py holds_currency_codes): it says which currency its line's amounts are in, whatever
+        its header is called. None the knowledgebase added, as ``currency_column``, which asks for two codes and no other
+        cell because figures are parted by it."""
+        return next((position for position in self.text_columns if position not in self.table.knowledgebase and holds_currency_codes(self.table.texts[position])), None)
+
+    @cached_property
+    def tells_a_currency(self) -> bool:
+        """Whether the sheet writes a currency of this table's amounts, by a sign or a code (engine/enrichment/value_types.py
+        writes_a_currency): in a line over it, in the header, the unit or a cell of a column of numbers."""
+        table = self.table
+        own = [position for position in self.number_columns if position not in table.knowledgebase]
+        said = [text for _address, text in table.table.context.titles] + [text for position in own for text in (table.columns[position].name, table.columns[position].unit)]
+        return (any(self.states_currency(position) for position in own) or writes_a_currency("\n".join(said))
+                or writes_a_currency("\n".join(cell.raw for line in table.lines for position in own if (cell := line.cells.get(position)) is not None and isinstance(cell.raw, str))))
 
     @cached_property
     def rate_columns(self) -> frozenset[int]:

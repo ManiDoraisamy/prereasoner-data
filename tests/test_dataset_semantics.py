@@ -172,11 +172,29 @@ def test_unsupported_currency_and_non_monetary_measure_are_rejected():
     except DatasetOpError:
         pass
     try:
-        validate_ops([_set(column="employees")], [{"name": "responses",
-                     "columns": ["employees"], "rows": [[10]]}], attested=True)
-        raise AssertionError("non-monetary column must be rejected")
+        validate_ops([_set(column="country")], [{"name": "responses",
+                     "columns": ["country"], "rows": [["France"]]}], attested=True)
+        raise AssertionError("a column of words must be rejected")
     except DatasetOpError:
         pass
+
+
+def test_what_a_person_says_of_a_column_of_numbers_holds_whatever_its_header():
+    """"These are in dollars" was refused of a column headed "Salary", "Rent" or "Gehalt": which columns hold money went by
+    21 English header words. The person's statement says it. A sheet that gives each line's currency already keeps it: a
+    column of codes is found by its cells, whatever it is headed, and one the conversation added before is no other."""
+    for header in ("Salary", "Rent", "Gehalt", "Employees"):
+        tables = [{"name": "responses", "columns": ["Name", header], "rows": [["Ann", 100], ["Bob", 80]]}]
+        records = apply(tables, _validated(_set("USD", column=header), tables=tables))
+        assert [(record["column"], record["currency"]) for record in records] == [(header, "USD")], records
+        assert tables[0]["grid"]["units"] == {header: "USD"} and [row[-1] for row in tables[0]["rows"]] == ["USD", "USD"], tables[0]
+    for codes in ("Currency", "Devise", "Cur."):
+        tables = [{"name": "responses", "columns": ["Name", "Salary", codes], "rows": [["Ann", 100, "EUR"], ["Bob", 80, "GBP"]]}]
+        try:
+            _validated(_set(column="Salary"), tables=tables)
+            raise AssertionError(f"a sheet whose {codes!r} column gives each line's currency needs no statement of one")
+        except DatasetOpError:
+            pass
 
 
 def test_direct_request_and_missing_basis_are_rejected():
@@ -314,6 +332,7 @@ TESTS = [
     test_date_column_binding_survives_to_record,
     test_multiple_measures_get_distinct_private_columns,
     test_unsupported_currency_and_non_monetary_measure_are_rejected,
+    test_what_a_person_says_of_a_column_of_numbers_holds_whatever_its_header,
     test_direct_request_and_missing_basis_are_rejected,
     test_a_claim_the_sheet_no_longer_bears_out_says_nothing,
     test_a_stated_currency_stays_on_the_tab_it_was_said_of,

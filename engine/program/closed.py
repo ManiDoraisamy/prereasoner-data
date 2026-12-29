@@ -48,6 +48,8 @@ from decimal import Decimal
 from fractions import Fraction
 from itertools import combinations, islice, permutations, product
 
+from engine.currency_intent import CURRENCY_OTHER, CURRENCY_OWN, CURRENCY_UNSAID
+from engine.enrichment.value_types import writes_a_currency_sign
 from engine.numeric import hundredth
 from engine.named.names import CLOSED_HEADS, NONE
 from engine.named.reader import NamedReading
@@ -2592,7 +2594,7 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
             scores, order_fields = time_in_words(*length_in_parts(scores, order_fields, named.reading.plain))
             scores = compared_scores(scores, order_fields, named.reading.plain)
             scores = clock_scores(scores, order_fields)
-            scores = kinds_scores(scores, order_fields)
+            scores = kinds_scores(scores, order_fields if lines is None else one_over_groups(order_fields, lines[1]))
             scores = marked_scores(scores, order_fields)
         else:
             scores = states_scores(scores, order_fields, named.reading.plain)
@@ -3266,16 +3268,16 @@ def _numbers_between(table: Table, column: Column, read_by: str | None) -> tuple
     return _both_ends(column.name, GROUP_HEADER_CHARS), tuple(others[:PARTED_OTHERS]), tuple(text.strip()[:LISTING_CHARS] for text in several[:LISTING_CELLS]), mark, told
 
 
-def _cells_written(table: Table, position: int) -> list[str]:
-    """A column's first different cells as the sheet writes them, not as the engine reads them: how another column writes its
-    figures says how this one does."""
+def _cells_written(table: Table, position: int, most: int = CELLS_BESIDE) -> list[str]:
+    """A column's first different cells, at most ``most``, as the sheet writes them, not as the engine reads them: how another
+    column writes its figures says how this one does, and "$1,240.00" says its currency."""
     held: dict[str, None] = {}
     for line in table.lines:
         cell = line.cells.get(position)
         text = None if cell is None else " ".join(cell.raw.split()) if isinstance(cell.raw, str) else cell_text(cell)
         if text:
             held.setdefault(text[:CELL_CHARS])
-        if len(held) == CELLS_BESIDE:
+        if len(held) == most:
             break
     return list(held)
 
@@ -5763,6 +5765,21 @@ def kinds_record(question: str, catalog: Catalog, by_cell: bool = False) -> tupl
     if by_cell:
         questions["stands_with"] = {"instructions": STANDS_QUESTION, "criteria": {**STANDS_OPTIONS, NONE: "neither"}}
     return {"question": question}, questions
+
+
+def one_over_groups(fields: Mapping[str, Mapping[str, float]], lines: Mapping[str, Mapping[str, float]]) -> Mapping[str, Mapping[str, float]]:
+    """The kinds call's answers without the one average over the groups (PER_QUESTION) where the lines call reads that the
+    question asks a figure of each item (EACH_ITEM_QUESTION): it is asked for the average within each group, over all of
+    them, or over the groups' own totals, and one question asks for one of the three. "Average minutes per doctor", of Ray's
+    20 and 15 and Sue's 35, asks 17.5 and 35: it was answered 35, the average of the two doctors' totals, likely correct
+    (2026-12-28), where the lines call held each doctor's own figure at 0.94 and the kinds call one over their totals at
+    0.92. Of 30 made-up questions the lines call holds each group's own at 0.82 or more where that is asked, and at 0.05 or
+    less where one figure over them is ("the average total spend per customer", "how many visits does a doctor have on
+    average")."""
+    items = lines.get("each_item") or {}
+    if "group_average" not in fields or items.get("ea", 0.0) <= items.get(NONE, 0.0):
+        return fields
+    return {field: held for field, held in fields.items() if field != "group_average"}
 
 
 def kinds_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
@@ -8360,27 +8377,100 @@ def order_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, 
 
 
 # ------------------------------------------------------------------------------------------------ the convert record
-CONVERT_INSTRUCTIONS = ("STATE describes the person's spreadsheet and their question. The sheet holds amounts of money, each row in its own currency. "
-                        "Does the question ask for its answer expressed in one currency, whatever currencies the rows are in? Choose that currency. "
-                        "Choose none when the question names a currency only to pick rows, or names no currency.")
+# Asked which currency the answer is to be expressed in, "which supplier has the lowest quote in euros" wanted none, its answer
+# being a name, nor did "orders above 500 euros": the amounts were ranked, and held to the limit, in the currency they stand in.
+CONVERT_INSTRUCTIONS = (
+    "STATE describes the person's spreadsheet and their question. Which currency does the question want amounts of money in: the amount it asks for, the amounts it "
+    "ranks or compares, or a limit it sets (\"more than 500 euros\")? Choose that currency, whatever currency the sheet's amounts are in. Choose none when the "
+    "question names no currency, when it names one only to pick the rows that are in it (\"how many orders in euros\"), or when what it names is something else (a "
+    "programming language, a word written in capitals).")
 CONVERT_NONE = "no conversion"
-# The question's likeliest currency is offered from this probability: its converted columns join the catalog, and the
-# reading and the choice decide between an amount as held and the amount converted.
-CONVERT_OFFER = 0.1
+# The question's likeliest currency is offered from the first probability: its converted columns join the catalog, and the
+# reading and the choice decide between an amount as held and the amount converted. From the second on the question is held
+# to want it, and an answer whose amounts are in another is not served for one (engine/calculations/specifications.py).
+CONVERT_OFFER, CONVERT_SURE = 0.1, 0.5
 
 
 def convert_record(catalog: Catalog, question: str, targets: Sequence[str], active_sheet: str | None = None) -> tuple[dict, dict, dict[str, str]]:
-    """The convert question: which of ``targets`` (currency codes, options o00, o01, ...) the question wants its answer
-    in, or none. Returns (STATE, questions, criteria)."""
+    """The convert question: which of ``targets`` (currency codes, options o00, o01, ...) the question wants amounts of
+    money in, or none. Returns (STATE, questions, criteria)."""
     criteria = {f"o{at:02d}": code for at, code in enumerate(targets)}
     criteria[NONE] = CONVERT_NONE
     return sheet_state(catalog, question, active_sheet), {"convert": {"instructions": CONVERT_INSTRUCTIONS, "criteria": criteria}}, criteria
 
 
-def convert_choice(probabilities: Mapping[str, float], criteria: Mapping[str, str]) -> str | None:
-    """The likeliest currency (the first option among equals) when its probability reaches CONVERT_OFFER, else None."""
-    best = max(sorted(key for key in probabilities if key != NONE), key=probabilities.__getitem__)
-    return criteria[best] if probabilities[best] >= CONVERT_OFFER else None
+# --------------------------------------------------------------------------------- the currency a column's figures are in
+# Which columns hold money, and in what currency, went by English words of a header and a column headed "currency": "Salary"
+# was no amount, so "what is the average salary in euros" of a sheet that names no currency was asked back; cells such as
+# "$1,240.00" said no currency, so their total asked in euros was served in dollars with no word of it; and a column of codes
+# headed "Devise" was none, so "le montant total en euros" added the euro lines alone (48 of 81 made-up questions that name a
+# currency were asked back or refused by the engine live on 2026-12-28, 5 more answered wrong with no warning).
+CURRENCY_QUESTION = (
+    'In which currency are the figures of the column headed "{header}" in the table "{table}"? What tells is what the sheet says: that header or its unit, how '
+    "the column's cells are written, the table's title or the lines over it, the header of another column that counts the same kind of thing, or a column "
+    "beside it that gives each line's currency.")
+CURRENCY_ANSWERS = {CURRENCY_OWN: "not one currency: it differs from line to line, as another column or the cells themselves give it",
+                    CURRENCY_OTHER: "another currency than these, which the sheet names",
+                    CURRENCY_UNSAID: "they are amounts of money, and nothing says in which currency",
+                    NONE: "they are no amounts of money (a count, a length of time, a share, a score, a year, an exchange rate, a number that names something)"}
+# The day an amount is exchanged on. The table's first column of days was taken for it: a hire date, a birth date or a deadline
+# as readily as the day of the order.
+CURRENCY_DAY = ('The amounts of money of the table "{table}" are to be exchanged, each at the exchange rate of its own day. Which of its columns says the day '
+                "a line's amounts are of: the day they were paid, charged, earned, submitted, counted or written down?")
+CURRENCY_DAY_NONE = ("none of these: their days are of something else (a birth, the start of a job, a deadline, an end), or the amounts are of no one day (a "
+                     "yearly salary, a list price)")
+CURRENCY_CELLS = 6             # the different cells shown of each column of a table asked about
+CURRENCY_ASKED_MOST = 24       # the columns one call asks about; a wide workbook's in several calls side by side
+
+
+def currency_record(catalog: Catalog, columns: Iterable[Col], codes: Sequence[str]) -> tuple[dict, dict, dict[str, Col], dict[str, str], dict[str, tuple[str, dict[str, int]]]]:
+    """The currency call: of each of ``columns``, number columns of the workbook, which currency its figures are in as the
+    sheet says it: one of ``codes`` (options c00, c01, ...), each line's own, another, none it names, or no money at all;
+    and of each of their tables that has columns of days, which of them says the day its amounts are of (options d00, d01,
+    ...), or none. Returns (STATE, questions, question -> column, option -> code, question -> (table, option -> position)).
+    A table is shown by what stands over it and by its own columns, each with some of its cells as written and its unit
+    where its header does not say it (a currency the person stated in the conversation, engine/dataset_semantics.py); not by
+    those the knowledgebase added, which are facts of what a cell names (a city's country's currency) and no word of the
+    sheet's about its amounts. Where a sign stands in the column or over its table, that nothing says its currency is no
+    answer: "$1,240.00" can be the dollars of several countries, and was read so as often as in US dollars (2026-12-28)."""
+    asked = sorted(columns)
+    options = {f"c{at:02d}": code for at, code in enumerate(codes)}
+    tables, questions, of, days = [], {}, {}, {}
+    for table_id in dict.fromkeys(column.table for column in asked):
+        table = catalog.table(table_id)
+        dated = [position for position in index_of(table).date_columns if position not in table.knowledgebase and not table.columns[position].no_year]
+        shown = [column for column in table.columns[:UNIT_HEADERS_MOST] if column.position not in table.knowledgebase]
+        shown += [table.columns[position] for position in sorted({*dated, *(column.position for column in asked if column.table == table_id)}) if position >= UNIT_HEADERS_MOST]
+        tables.append({"table": f"T{len(tables) + 1}", **_titled(table),
+                       "columns": [{"header": column.name, **({"unit": column.unit} if fold(column.unit) not in fold(column.name) else {}),
+                                    "cells": _cells_written(table.table, column.position, CURRENCY_CELLS)} for column in shown]})
+        over = [tables[-1].get("title", ""), *tables[-1].get("lines over it", ())]
+        for column in asked:
+            if column.table == table_id:
+                key = f"m{len(questions):02d}"
+                of[key] = column
+                head = table.columns[column.position]
+                signed = writes_a_currency_sign("\n".join((*over, head.name, head.unit, *_cells_written(table.table, column.position, CURRENCY_CELLS))))
+                questions[key] = {"instructions": CURRENCY_QUESTION.format(header=head.name, table=tables[-1]["table"]),
+                                  "criteria": {**options, **{answer: text for answer, text in CURRENCY_ANSWERS.items() if not (signed and answer == CURRENCY_UNSAID)}}}
+        if dated:
+            key = f"d{len(days):02d}"
+            days[key] = (table_id, {f"d{at:02d}": position for at, position in enumerate(dated)})
+            questions[key] = {"instructions": CURRENCY_DAY.format(table=tables[-1]["table"]),
+                              "criteria": {**{option: table.columns[position].name for option, position in days[key][1].items()}, NONE: CURRENCY_DAY_NONE}}
+    return {"tables": tables}, questions, of, options, days
+
+
+def currencies_said(fields: Mapping[str, Mapping[str, float]], of: Mapping[str, Col], options: Mapping[str, str]) -> dict[Col, str]:
+    """What the currency call reads of each column: a code, CURRENCY_OWN, CURRENCY_OTHER, CURRENCY_UNSAID or NONE, the likeliest."""
+    likeliest = {key: max(sorted(probabilities), key=probabilities.__getitem__) for key, probabilities in fields.items() if key in of}
+    return {of[key]: options.get(answer, answer) for key, answer in likeliest.items()}
+
+
+def currency_days(fields: Mapping[str, Mapping[str, float]], days: Mapping[str, tuple[str, Mapping[str, int]]]) -> dict[str, int | None]:
+    """The column of days the currency call reads each table's amounts to be of, the likeliest; None for a table whose
+    days are of something else."""
+    return {table_id: positions.get(max(sorted(fields[key]), key=fields[key].__getitem__)) for key, (table_id, positions) in days.items() if key in fields}
 
 
 # -------------------------------------------------------------------------------------------------- the choice record
@@ -9021,6 +9111,6 @@ def marked_kind(formula, mark: float, alike: bool) -> str:
 
 __all__ = ["AskedOn", "asked_on", "asked_on_record", "counted_period", "without_other_years", "ORDER_QUESTION", "order_record", "order_scores", "tie_record", "kinds_record", "kinds_scores", "absence_record", "asked_part_record", "asked_part_scores", "asked_size_record", "asked_size_scores", "whole_record", "signed_record", "compared_record", "COMPARED", "weekday_record", "part_record", "ANSWERED", "CHOOSE_K", "ERRED", "W", "WARNED",
            "AnswerChoice", "ReadingRecord", "answer_key", "answer_masses", "marked_beside", "marked_kind",
-           "choice_record", "choose_answer", "convert_choice", "convert_record", "fused_reading", "reading_record", "said_record", "sheet_state", "side_record", "sided_fields",
+           "choice_record", "choose_answer", "convert_record", "fused_reading", "reading_record", "said_record", "sheet_state", "side_record", "sided_fields",
            "value_set_question", "value_set_scores", "note_record", "stated_record", "note_line", "says_note", "asked_rows", "none_record", "none_texts", "left_record", "left_text_record", "left_texts", "leftover_record", "scale_record", "other_scale_questions", "table_scales", "group_records", "group_values", "group_line_records", "own_lines", "listing_marks", "listing_records",
            "cells_record", "cells_way", "peer_records", "peers_read", "StepsAsked", "step_records", "steps_read"]

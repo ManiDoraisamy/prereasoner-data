@@ -5992,6 +5992,29 @@ def test_what_is_read_of_one_of_the_sheets_alike_is_read_of_all_where_each_is_as
     assert said[0.04].kinds_read_as[0] == 'the number of lines on "7A" where Science is above Maths', said[0.04].kinds_read_as[:5]
 
 
+def test_a_figure_asked_of_each_group_is_no_one_average_over_the_groups() -> None:
+    """"Average minutes per doctor", of Ray's 20 and 15 and Sue's 35, asks 17.5 and 35. It was answered 35, the average of the
+    two doctors' totals, likely correct (2026-12-28): the kinds call reads the one average over groups wherever a question
+    says "average" and "per", and only the kinds list offers it. The lines call reads whether each item's own figure is
+    asked, and one question asks for one of the two. Here Acme's three visits average 13/3, Bolt's two 3, and the average
+    of the four shops' totals is 8. Contrasts: where one figure is asked over the shops it still stands first, and where
+    the lines call is not read both are offered."""
+    from engine.program.closed import one_over_groups
+    wanted = {"form": "breakdown", "aggregate": "avg", "measure": "Spend", "answer_type": "list", "key": "Shop"}
+    over = {"group_average": lambda asked: {"a01": 0.9, NONE: 0.05}}
+    each = {"each_item": lambda asked: {"ea": 0.94, NONE: 0.05}, "each_by": lambda asked: {_option(asked, "Shop"): 0.95, NONE: 0.02}}
+    one, own = 'the average total of Spend per different Shop on "Visits"', 'the average of Spend for each Shop on "Visits"'
+    said, listed, _transport = _all_listed("average spend per shop", VISITS, _counting_rule(wanted, {**over, **each}))
+    held = {name: figure for name, figure in listed.get(own) or ()}
+    assert one not in listed and {name: round(figure, 4) for name, figure in held.items()} == {"Acme": 4.3333, "Bolt": 3.0, "Crux": 9.0, "Dune": 4.0}, (listed.get(one), held)
+    asked_once = {"form": "breakdown", "aggregate": "sum", "measure": "Spend", "answer_type": "number", "key": "Shop"}
+    said, listed, _transport = _all_listed("average total spend per shop", VISITS, _counting_rule(asked_once, {**over, "each_item": lambda asked: {"ea": 0.03, NONE: 0.95}}))
+    assert listed.get(one) == ((8.0,),) and _late_lines(said)[0] == one, _late_lines(said)[:3]
+    fields = {"group_average": {"a01": 0.9, NONE: 0.05}, "kept_groups": {"g00": 0.9, NONE: 0.05}}
+    assert one_over_groups(fields, {"each_item": {"ea": 0.94, NONE: 0.05}}) == {"kept_groups": fields["kept_groups"]}
+    assert all(one_over_groups(fields, lines) == fields for lines in ({}, {"each_item": {}}, {"each_item": {"ea": 0.05, NONE: 0.9}}, {"each_item": {"ea": 0.4, NONE: 0.4}}))
+
+
 def test_a_figure_for_each_of_the_items_is_an_answer_for_each_group() -> None:
     """"Wann hat sich jeder Benutzer zuletzt angemeldet" (when did each user last log in) was read for what it is, the
     latest day of each user, and the lines call read each item with its own figure, the items the users: on a list that
@@ -12033,6 +12056,7 @@ TESTS = [
     test_the_cells_call_reads_how_the_cells_of_a_line_stand, test_the_cells_call_reads_which_groups_a_question_asks_the_best_of, test_the_cells_call_reads_which_dates_order_what_a_question_takes, test_a_column_of_sheets_alike_is_offered_once_and_read_of_each, test_lines_taken_from_an_end_of_time_are_read_by_their_dates,
     test_the_best_of_each_group_is_answered_through_the_kinds_list, test_the_best_on_each_tab_and_under_each_heading_is_answered,
     test_an_answer_for_each_of_the_sheets_alike_is_asked_and_served, test_what_is_read_of_one_of_the_sheets_alike_is_read_of_all_where_each_is_asked,
+         test_a_figure_asked_of_each_group_is_no_one_average_over_the_groups,
          test_a_figure_for_each_of_the_items_is_an_answer_for_each_group, test_which_side_of_zero_a_question_takes_is_asked_with_rows_of_each, test_a_period_the_question_alone_does_not_state_keeps_no_lines, test_the_words_that_name_a_sheet_state_no_period, test_a_best_the_kinds_choice_named_is_served_before_its_figure_alone,
     test_a_set_of_columns_the_question_does_not_measure_takes_no_place,
     test_a_question_of_a_lines_own_cells_is_answered_through_the_kinds_list,

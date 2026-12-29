@@ -64,9 +64,8 @@ class CalculationPlan:
     bindings: tuple[tuple[str, ColumnRef], ...]
     root_table: str
     score: float = 0.0
-    # Row-level multiplicative calculations expose their base measure and factor so independent
-    # specifications can compose without parsing SQL or duplicating the measure. Examples:
-    # currency => amount * fx_rate; net discount => amount * (1 - discount_rate).
+    # Row-level multiplicative calculations expose their base measure and factor, so the verifier finds them in a query's
+    # expression without parsing SQL: net discount => amount * (1 - discount_rate).
     measure: ColumnRef | None = None
     factor: ScalarExpr | None = None
 
@@ -166,12 +165,31 @@ class BranchEvidence:
 
 
 @dataclass(frozen=True)
+class AmountsEvidence:
+    """What the amounts of money an own-data answer reads are in, by its program and by what the sheet says of its own
+    amounts (engine/program/connected.py amounts_read)."""
+
+    asked: str = ""                             # the currency the question wants its answer in, "" for none
+    sure: bool = False                          # it is likely to want it, and not only offered the conversion
+    converted: bool = False                     # an amount is read in it at an exchange rate
+    left_out: str = ""                          # the lines no rate reached, of those it reads ("1 of 12")
+    held: frozenset[str] = frozenset()          # of its other amounts: their currencies, or CURRENCY_UNSAID, CURRENCY_OTHER, CURRENCY_OWN
+    offered: bool = False                       # each of those in another currency could be read in the one asked for
+    names: bool = False                         # the answer is a name or a day that no limit on an amount picks: amounts of one currency pick it alike in any
+    figure: bool = False                        # the answer is one amount of money in the currency asked for, in full
+    kept: frozenset[str] = frozenset()          # the currencies whose lines alone its conditions keep
+    excluded: frozenset[str] = frozenset()      # ... or leave out
+
+
+@dataclass(frozen=True)
 class ComputationEvidence:
-    """Planner-independent computation evidence, preserving every set-operation branch."""
+    """Planner-independent computation evidence, preserving every set-operation branch. ``amounts``: what an own-data
+    answer's amounts of money are in, which its currency record is made from; ``record`` leaves it to that."""
 
     branches: tuple[BranchEvidence, ...]
     verified: bool = True
     source: str = "typed_ast"
+    amounts: AmountsEvidence | None = None
 
     @classmethod
     def unverified(cls, source: str = "planner_without_typed_evidence") -> "ComputationEvidence":
@@ -295,12 +313,6 @@ def branch_realizes_plan(
     """Prove both the planned output and a complete registered-key path to its operands."""
     if not any(_output_realizes_plan(output.expression, plan) for output in branch.outputs):
         return False
-    joined_columns = {
-        column for fact in branch.joins for pair in fact.column_pairs for column in pair
-    }
-    if any(column not in joined_columns for role, column in plan.bindings
-           if role == "source_currency"):
-        return False
     required = {column.table for column in plan.required_columns}
     if not required or required == {plan.root_table}:
         return True
@@ -338,7 +350,7 @@ def _output_realizes_plan(expression: ScalarExpr, plan: CalculationPlan) -> bool
     """Match one registered row factor inside an exactly typed aggregate expression.
 
     A row factor applies to each row before the rows are combined, so it is realized under a SUM of
-    the rows and under their AVG alike: the average amount in US dollars converts every amount."""
+    the rows and under their AVG alike: the average amount after a discount takes it off every amount."""
     if expression == plan.expression:
         return True
     if (
@@ -356,51 +368,6 @@ def _output_realizes_plan(expression: ScalarExpr, plan: CalculationPlan) -> bool
         except ValueError:
             return False
     return True
-
-
-def _composed_alias(plans: tuple[CalculationPlan, ...]) -> str:
-    """One measure name for composed row factors: the adjusted measure, then the currency it is
-    converted to ("net_amount_usd"). Joining the aliases read "total_usd_and_net_amount" as the
-    result header (orders-tiers, Chrome gate 2026-10-02)."""
-    currencies = [plan.output_unit.lower() for plan in plans if plan.specification == "currency"]
-    adjusted = [plan.alias for plan in plans if plan.specification != "currency"]
-    if adjusted and currencies:
-        return "_".join(adjusted + currencies)
-    return "_and_".join(plan.alias for plan in plans)
-
-
-def compose_row_plans(plans: tuple[CalculationPlan, ...]) -> CalculationPlan | None:
-    """Compose compatible row factors into one exact ``SUM(measure * factors...)`` plan."""
-    if not plans:
-        return None
-    if len(plans) == 1:
-        return plans[0]
-    measure = plans[0].measure
-    if (
-        measure is None
-        or any(plan.measure != measure or plan.factor is None for plan in plans)
-        or len({plan.root_table for plan in plans}) != 1
-    ):
-        return None
-    operand: ScalarExpr = measure
-    combined_factor: ScalarExpr | None = None
-    for plan in plans:
-        operand = BinaryExpr(operand, "*", plan.factor)  # type: ignore[arg-type]
-        combined_factor = (plan.factor if combined_factor is None else
-                           BinaryExpr(combined_factor, "*", plan.factor))  # type: ignore[arg-type]
-    bindings = tuple(dict.fromkeys(binding for plan in plans for binding in plan.bindings))
-    return CalculationPlan(
-        "+".join(plan.specification for plan in plans),
-        Aggregate("SUM", operand),
-        _composed_alias(plans),
-        plans[-1].output_unit,
-        "+".join(plan.rule for plan in plans),
-        bindings,
-        plans[0].root_table,
-        sum(plan.score for plan in plans),
-        measure,
-        combined_factor,
-    )
 
 
 def describe_computation(query: Query, order: tuple[int, ...] | None = None) -> ComputationEvidence:

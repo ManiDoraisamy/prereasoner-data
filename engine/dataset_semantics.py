@@ -23,8 +23,7 @@ import hashlib
 import datetime
 import re
 
-from engine.currency_intent import is_currency_measure_column, is_currency_source_column
-from engine.enrichment.value_types import ISO4217_CODES
+from engine.enrichment.value_types import ISO4217_CODES, holds_currency_codes
 from engine.numeric import parse_decimal
 
 _OPS = ("set_measure_metadata", "clear_measure_metadata")
@@ -48,9 +47,7 @@ def is_synthetic_currency_column(column):
 
 
 def _numeric_measure(table, column):
-    """Require the claimed measure to be numeric and planner-recognized as monetary."""
-    if not is_currency_measure_column(column):
-        return False
+    """Require the claimed measure to be a column of numbers; that they are money is what the person said of it."""
     index = table["columns"].index(column)
     values = [row[index] for row in table.get("rows", []) if index < len(row)
               and row[index] not in (None, "")]
@@ -129,7 +126,7 @@ def validate_ops(ops, tables, *, attested=False):
             if not _ISO_CODE.match(currency) or currency not in ISO4217_CODES:
                 raise DatasetOpError(f"currency must be a supported ISO 4217 code, got {metadata.get('currency')!r}")
             if not _numeric_measure(table, column):
-                raise DatasetOpError(f"{shown!r}.{column!r} must be a numeric monetary measure")
+                raise DatasetOpError(f"{shown!r}.{column!r} must be a column of numbers")
             clean = {"currency": currency}
             date_column = metadata.get("date_column")
             if date_column is not None:
@@ -141,8 +138,8 @@ def validate_ops(ops, tables, *, attested=False):
                         f"metadata date_column {date_column!r} must contain an ISO date for every "
                         f"populated {column!r} value")
                 clean["date_column"] = date_column
-            existing = next((c for c in table["columns"]
-                             if is_currency_source_column(c) and not is_synthetic_currency_column(c)), None)
+            existing = next((name for index, name in enumerate(table["columns"]) if not is_synthetic_currency_column(name)
+                             and holds_currency_codes([row[index] for row in table.get("rows", []) if index < len(row)])), None)
             if existing is not None:
                 raise DatasetOpError(
                     f"{shown!r} already has a currency column ({existing!r}) — the uploaded data "

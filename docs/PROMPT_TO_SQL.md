@@ -105,12 +105,10 @@ question.
 In a served request the workbook is first connected
 ([`engine/program/connected.py`](../engine/program/connected.py)): the world layer's links for the request
 (each routed place column's bridge, each column of named entities, the keys between the request's tables,
-the money columns and their rates; [`engine/knowledge_bridges.py:request_links`](../engine/knowledge_bridges.py))
+each table's columns of numbers with its currency codes and days; [`engine/knowledge_bridges.py:request_links`](../engine/knowledge_bridges.py))
 add to each table the columns they reach, `city → country`, `city → country → continent`, `customer → tier`,
-and, when one closed question finds the currency the question wants its answer in, `amount → USD`. The
-decoder lists them as any column. In the served chain a question the world path claims (a place it filters on,
-a world column it projects, a conversion it binds: `engine/knowledge_tables.py`) is answered there first; the
-connected columns serve the questions it passes on and the compose probe's reading.
+and, when a closed question finds the currency the question wants amounts of money in and the sheet says which
+currency its own are in, `amount → USD` (`engine/tables.py:TableQuery.currencies`). The decoder lists them as any column.
 
 What the path does not do: the program language reads one table at a time, so two tables no key with unique
 values links (and a Spider schema's foreign keys, which its evaluator does not link) are answered from one

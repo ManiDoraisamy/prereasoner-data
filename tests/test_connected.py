@@ -75,15 +75,26 @@ def _tables(customers=CUSTOMERS, orders=ORDERS, others=()):
     return normalize_tables([orders, customers, *others])
 
 
-def _connected(target=None, customers=CUSTOMERS, links=None, tokyo=13_960_000, orders=ORDERS, others=()):
+def _connected(target=None, customers=CUSTOMERS, links=None, tokyo=13_960_000, orders=ORDERS, others=(), said=None, days=None):
     """(plain key, plain preparation, connected key, connected preparation) on a fresh scratch database."""
     _use_fake_reader()
     tables = _tables(customers, orders, others)
     with scratch_database() as database:
         _knowledgebase(database, tokyo)
         key, plain = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(tables))
-        connected_key, connected = connected_workbook(key, plain, links or _links(), database.connection, target)
+        connected_key, connected = connected_workbook(key, plain, links or _links(), database.connection, target, said, days)
         return key, plain, connected_key, connected
+
+
+def _currency_record(question, catalog, program, asked, said=None, missed=None, sure=True):
+    """The record an answer carries of its currency, None where it carries none (engine/tables.py serve): ``asked``, the
+    currency the question wants its answer in, ``said``, what the sheet says of its columns of numbers."""
+    from engine.calculations import ComputationEvidence, assess_currency
+    from engine.program.answer import Currencies
+    from engine.program.connected import amounts_read
+    wanted = Currencies(asked, sure, said or {}, {}) if asked else None
+    rows = assess_currency(question, ComputationEvidence((), amounts=amounts_read(catalog, program, wanted, missed)))
+    return rows[0] if rows else None
 
 
 def _names(catalog, table_id="t0"):
@@ -373,7 +384,7 @@ def test_the_sheets_are_told_as_the_engine_reads_them() -> None:
 
 def test_a_date_columns_rates_are_loaded_for_the_days_its_cells_are_read_as() -> None:
     """A conversion joins each line's rate on the day the compiled workbook reads its date cell as, so the request's
-    links take the date column and its days from the compiled table (engine/knowledge_bridges.py dated_column), not from
+    links take the date column from the compiled table (engine/knowledge_bridges.py dated_column), not from
     the request schema's ISO test: a column written "11/17/2026", or ISO days with one "TBD", was no date there, and every
     line converted at the as-of day's rate (C2, 2026-12-14). A date-time's day is its day (messy21, 2026-12-13: matched
     whole, "2022-07-02 23:02:00" named no day and its lines fell out of every conversion). Each line then converts at
@@ -391,19 +402,18 @@ def test_a_date_columns_rates_are_loaded_for_the_days_its_cells_are_read_as() ->
     us = ["11/17/2026", "11/18/2026", "11/17/2026", "11/18/2026", "11/17/2026"]
     for dates, read in ((us, ["2026-11-17", "2026-11-18", "2026-11-17", "2026-11-18", "2026-11-17"]),
                         (["2026-11-17", "2026-11-18", "TBD", "2026-11-18", "2026-11-17"], ["2026-11-17", "2026-11-18", None, "2026-11-18", "2026-11-17"]),
-                        (["2026-11-17 23:02:00", "2026-11-18T09:30:00Z", "2026-11-17", "2026-11-18", "2026-11-17"], None)):
+                        (["2026-11-17 23:02:00", "2026-11-18T09:30:00Z", "2026-11-17", "2026-11-18", "2026-11-17"],
+                         ["2026-11-17", "2026-11-18", "2026-11-17", "2026-11-18", "2026-11-17"])):
         tables = normalize_tables([orders(dates), CUSTOMERS])
         _key, prepared = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(tables))
-        position, days = dated_column(prepared.catalog, "orders", orders(dates)["columns"])
-        assert (position, days) == (1, {"2026-11-17", "2026-11-18"}), (dates, position, days)
-        if read is not None:
-            assert prepared.catalog.table("t0").days[1] == read, prepared.catalog.table("t0").days[1]
+        assert dated_column(prepared.catalog, "orders", orders(dates)["columns"]) == 1, dates
+        assert prepared.catalog.table("t0").days[1] == read, prepared.catalog.table("t0").days[1]
         schema, _colidx, _tables = TableQuery.schema(TableQuery.__new__(TableQuery), tables, [])
         if dates is us:     # the observed reason: the schema calls no column of these a date
             assert not any(column["is_date"] for column in schema if column["table"] == "orders"), schema
     tables = normalize_tables([orders(us), CUSTOMERS])
     assert dated_column(_with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(normalize_tables([ORDERS, CUSTOMERS])))[1].catalog,
-                        "orders", ORDERS["columns"]) == (None, set()), "a table with no date column converts at the as-of day"
+                        "orders", ORDERS["columns"]) is None, "a table with no date column converts at the as-of day"
     dated = MoneyLink("orders", 3, 1, (2,), ("rate_to_gbp", "rate_to_usd"), AS_OF)
     links = RequestLinks({"orders": tuple(orders(us)["columns"]), "customers": tuple(CUSTOMERS["columns"])}, (), (), (), (dated,))
     with scratch_database() as database:
@@ -442,24 +452,17 @@ def test_a_sheet_that_states_its_rates_is_read_at_its_own_rates() -> None:
     from engine.program.connected import CONVERTED, unmatched
     from engine.program.language import Agg, Col
     from engine.program.names import SUM
-    from engine.tables import converted
     names = _names(cad.catalog)
     total = Agg(SUM, Col("t0", names.index(f"Amount{ARROW}CAD")), "t0", ())
     missed = unmatched(cad.catalog, total)
     assert missed is not None and missed["entity"] == CONVERTED and (missed["rows"], missed["of"]) == (2, 5), missed
     assert missed["column"] == "Amount" and missed["names"] == ["JPY"], "a line no rate reached is named by its currency code"
     assert unmatched(cad.catalog, Agg(SUM, Col("t0", names.index("Amount")), "t0", ())) is None, "the amounts as written leave none out"
-    row = {"specification": "currency", "operation": "convert", "target": "CAD"}
-    import engine.tables as tables_module
-    held = tables_module.read_units
-    tables_module.read_units = lambda query, catalog: frozenset({"CAD"})
-    try:
-        partly = converted(row, None, cad.catalog, missed)
-        assert partly["reason"].endswith("2 of 5 had no rate and are left out")
-        whole = converted(row, None, cad.catalog)
-        assert whole["reason"] == "each amount is read in CAD at its exchange rate"
-    finally:
-        tables_module.read_units = held
+    question = "total amount in CAD"
+    partly = _currency_record(question, cad.catalog, total, "CAD", {Col("t0", 2): "own"}, missed)
+    assert partly["reason"].endswith("2 of 5 had no rate and are left out")
+    whole = _currency_record(question, cad.catalog, total, "CAD", {Col("t0", 2): "own"})
+    assert whole["reason"] == "each amount is read in CAD at its exchange rate"
     # V6 (the 2026-12-15 review): a conversion that left amounts out is partial, not satisfied, and is still served with
     # its currency and the lines it left out named, never asked back; one that left none out is satisfied
     from engine.answer_presentation import output_currency
@@ -491,6 +494,323 @@ def test_a_currency_the_conversation_states_reads_in_the_target_currency() -> No
     assert usd.catalog.table("t0").columns[_names(usd.catalog).index(f"Amount{ARROW}USD")].unit == "USD"
     assert conversion_targets(_links(money=(stated,))) == ["GBP", "USD"]
     print("  PASS  a currency the conversation states reads in the target currency")
+
+
+PRICED = {"name": "orders", "columns": ["Order", "Price (EUR)", "Cost", "Hours", "Placed", "Due"],
+          "rows": [["O-1", "100", "40", "3", "2026-11-17", "2026-12-24"], ["O-2", "50", "20", "2", "2026-11-18", "2026-12-24"], ["O-3", "10", "5", "8", "2026-11-17", "2026-12-24"]]}
+
+
+def test_an_amount_is_read_in_the_target_by_what_the_sheet_says_of_it() -> None:
+    """A column of numbers is read in the currency asked for from the one the sheet says it is in ("Price (EUR)", cells such as
+    "$1,240.00", a title), from each line's own where a column of codes gives it, whatever that is headed, and not at all
+    where the sheet names none or the numbers are no money: the 21 English words of a header that were a money column, and
+    the header "currency" that was its codes', read none of it ("Price (EUR)" asked in dollars, and "Montant" beside
+    "Devise" in euros, were refused or answered with the euro lines alone on the engine live on 2026-12-28). It is exchanged on
+    the day the sheet says it is of, today where it is of none or of a day still to come. Contrast: a currency the
+    conversation states goes before what is read of the sheet; the amounts of the target's own currency are no conversion."""
+    from engine.currency_intent import CURRENCY_OTHER, CURRENCY_OWN, CURRENCY_UNSAID
+    from engine.program.language import Col
+
+    price, cost, hours = (Col("t0", position) for position in (1, 2, 3))
+    said = {price: "EUR", cost: CURRENCY_UNSAID, hours: NONE}
+    money = MoneyLink("orders", None, 4, (1, 2, 3), ("rate_to_gbp", "rate_to_usd"), AS_OF)
+    links = RequestLinks({"orders": tuple(PRICED["columns"]), "customers": tuple(CUSTOMERS["columns"])}, (), (), (), (money,))
+
+    def read(said, days, target="USD", links=links, orders=PRICED):
+        catalog = _connected(target, links=links, orders=orders, said=said, days=days)[3].catalog
+        return {name: _column(catalog, name)[1] for name in _names(catalog)[len(orders["columns"]):]}
+    placed = {f"Price (EUR){ARROW}USD": [100.0, 55.0, 10.0]}     # 1.0 dollar a euro on the 17th, 1.1 on the 18th
+    today = {f"Price (EUR){ARROW}USD": [110.0, 55.0, 11.0]}
+    assert read(said, {"t0": 4}) == placed and read(said, {}) == placed, "each line at the rate of the day it was placed; the link's own day where none is said"
+    assert read(said, {"t0": None}) == today, "a yearly salary or a list price is of no one day: today's rate"
+    assert read(said, {"t0": 5}) == today, "a day still to come has no rate yet"
+    assert read({**said, cost: "EUR"}, {"t0": 4}) == {**placed, f"Cost{ARROW}USD": [40.0, 22.0, 5.0]}
+    for told in (CURRENCY_UNSAID, CURRENCY_OTHER, NONE, CURRENCY_OWN, "USD"):
+        assert read({price: told}, {"t0": 4}) == {}, f"no column of codes stands beside it, and it is told {told}"
+    stated = dataclasses.replace(links, money=(MoneyLink("orders", None, 4, (2,), ("rate_to_gbp", "rate_to_usd"), AS_OF, code="EUR"),))
+    assert read({cost: CURRENCY_UNSAID}, {"t0": 4}, links=stated) == {f"Cost{ARROW}USD": [40.0, 22.0, 5.0]}, "what the person said of it holds"
+
+    lines = {**ORDERS, "columns": ["Customer", "City", "Montant", "Devise"]}
+    coded = RequestLinks({"orders": tuple(lines["columns"]), "customers": tuple(CUSTOMERS["columns"])}, (), (), (), (MONEY,))
+    amount = Col("t0", 2)
+    assert read({amount: CURRENCY_OWN}, {}, links=coded, orders=lines) == {f"Montant{ARROW}USD": [110.0, 55.0, 13.4, 20.1, 11.0]}
+    assert read({amount: "EUR"}, {}, links=coded, orders=lines) == {f"Montant{ARROW}USD": [110.0, 55.0, 2200.0, 3300.0, 11.0]}, "in euros on every line, whatever codes stand beside it"
+    assert read({amount: CURRENCY_UNSAID}, {}, links=coded, orders=lines) == {}
+    print("  PASS  an amount is read in the target by what the sheet says of it")
+
+
+def test_what_an_answers_amounts_are_in_is_read_from_its_program() -> None:
+    """An answer in a currency is told by the amounts its program reads (engine/program/connected.py amounts_read): read in it
+    at their rates, in it as they stand on the lines it keeps, in another, or in none the sheet names. Until 2026-12-28 the
+    names of the query's columns told it, and an amount no English word of its header named was none. Contrasts: a count, a
+    share and a limit are no amounts of the answer; the name with the largest of amounts all in one currency is the same in
+    every other, that of amounts in several is not; and an amount one key away is what its own sheet says of it."""
+    from engine.currency_intent import CURRENCY_OWN, CURRENCY_UNSAID
+    from engine.program.language import Agg, Calc, Col, Compare, Equals, NotEquals, OneOf, Rank, Stated
+    from engine.program.names import AVG, COUNT, ENTITY_GROUP, ENTITY_LINE, GT, HIGHEST, OVER, SUM
+
+    asked, amount, code = "total amount in US dollars", Col("t0", 2), Col("t0", 3)
+    usd = _connected("USD", said={amount: CURRENCY_OWN}, days={})[3].catalog
+    read = Col("t0", _names(usd).index(f"Amount{ARROW}USD"))
+
+    def told(program, wanted="USD", said=None, catalog=usd, question=asked, **more):
+        record = _currency_record(question, catalog, program, wanted, {amount: CURRENCY_OWN} if said is None else said, **more)
+        return None if record is None else (record["status"], record["realization"], record["figure"] if "figure" in record else None)
+    total = Agg(SUM, amount, "t0")
+    assert told(Agg(SUM, read, "t0")) == ("satisfied", "converted", True)
+    assert told(total) is None, "the choice was offered the amount in dollars beside this one and took it as it stands"
+    assert told(total, "KWD")[:2] == ("unmet", None)
+    euros = Agg(SUM, amount, "t0", (Equals(code, "EUR"),))
+    assert told(euros, "EUR") == ("satisfied", "identity", True), "the lines it keeps are in euros"
+    assert told(Agg(SUM, amount, "t0", (NotEquals(code, "JPY"),)), "EUR") == ("satisfied", "identity", True)
+    assert told(Agg(SUM, amount, "t0", (OneOf(code, ("EUR", "JPY")),)), "EUR")[:2] == ("unmet", None)
+    assert told(Agg(SUM, amount, "t0", (Equals(Col("t0", 0), "Ann"),)), "EUR") == ("satisfied", "identity", True), "Ann's line is in euros"
+    record = _currency_record(asked, usd, total, "KWD", {amount: CURRENCY_OWN})
+    assert record["source_currency"] == {"state": "observed", "values": ["EUR", "JPY"]}, record
+
+    # no amount of the answer: a count, a share, a limit a count keeps by
+    assert told(Agg(COUNT, None, "t0")) is None and told(Agg(COUNT, None, "t0"), said={amount: CURRENCY_UNSAID}) is None
+    above = Agg(COUNT, None, "t0", (Compare(read, GT, 20.0),))
+    assert told(above) == ("satisfied", "converted", False), "a count of the amounts above 20 dollars names no currency beside it"
+    share = Calc(Agg(SUM, read, "t0", (Equals(code, "EUR"),)), OVER, Agg(SUM, read, "t0"))
+    assert told(share) == ("satisfied", "converted", False)
+    assert told(Stated(Agg(SUM, read, "t0"), power=3)) == ("satisfied", "converted", False), "209.5 thousandths of a million are no dollars in full"
+    assert told(Agg(AVG, read, "t0")) == ("satisfied", "converted", True)
+
+    # an answer that is a name
+    def top(measure):
+        return Rank(ENTITY_LINE, "t0", HIGHEST, (), measure, (Col("t0", 0),))
+    assert told(top(read)) == ("satisfied", "converted", False)
+    assert told(top(amount), "KWD")[:2] == ("unmet", None), "3,000 yen are no more than 100 euros"
+    assert told(top(amount), "KWD", {amount: "EUR"}) is None, "all in euros: the same name in dinars"
+    grouped = Rank(ENTITY_GROUP, "t0", measure=amount, key=Col("t0", 1), function=SUM)
+    assert told(grouped, "KWD")[:2] == ("unmet", None) and told(grouped, "KWD", {amount: "EUR"}) is None
+
+    # a sheet that names no currency has its number; a column that is no money at all none
+    assert told(total, "EUR", {amount: CURRENCY_UNSAID}) == ("satisfied", "unit_annotation", False)
+    assert told(total, "EUR", {amount: NONE}) is None and told(total, None) is None
+
+    # an amount reached by a key is what its own sheet says of it
+    credited = {"name": "customers", "columns": ["Customer", "Tier", "Credit"],
+                "rows": [["Ann", "Gold", "500"], ["Bob", "Silver", "200"], ["Cy", "Gold", "900"], ["Di", "Bronze", "100"], ["Ed", "Gold", "50"]]}
+    links = RequestLinks({"orders": tuple(ORDERS["columns"]), "customers": tuple(credited["columns"])}, (), (), (KEY,), ())
+    keyed = _connected(customers=credited, links=links)[3].catalog
+    credit = Col("t0", _names(keyed).index(f"Customer{ARROW}Credit"))
+    of = lambda says: told(Agg(SUM, credit, "t0"), "GBP", {Col("t1", 2): says}, keyed)     # noqa: E731
+    assert of("GBP") == ("satisfied", "identity", True) and of("USD")[:2] == ("unmet", None) and of(CURRENCY_UNSAID) == ("satisfied", "unit_annotation", False)
+
+    # the lines a question keeps by a code are a filter, whether or not it wants a currency
+    kept = Agg(COUNT, None, "t0", (Equals(code, "EUR"),))
+    assert told(kept, None, question="how many orders in EUR") == ("satisfied", "currency_filter", None)
+    assert told(Agg(COUNT, None, "t0", (NotEquals(code, "EUR"),)), None, question="orders not in EUR") == ("satisfied", "currency_exclusion", None)
+    assert told(Agg(COUNT, None, "t0", (Equals(Col("t0", 1), "EUR"),)), None, question="how many orders in EUR") is None, "no column of codes holds it"
+    print("  PASS  what an answer's amounts are in is read from its program")
+
+
+def test_a_sheet_laid_out_anew_is_in_the_currency_of_the_columns_it_was_laid_out_from() -> None:
+    """A budget with a month a column, turned so that each month is a line, holds the rent of every month in a column the
+    sheet has not: its amounts are in what the sheet says of the months' columns."""
+    from engine.program.catalog import Catalog
+    from engine.program.language import Agg, Col
+    from engine.program.names import SUM
+    from engine.sheet import compile_workbook, workbook_from_json
+    from engine.sheet.arranged import BY_COLUMN
+    from tests.test_program import _laid_out
+    rows = [["Item", "January", "February", "March"], ["Rent", 900, 900, 950], ["Food", 300, 280, 310], ["Travel", 40, 120, 60]]
+    laid, table, _tables = _laid_out(rows, BY_COLUMN)
+    own = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows}]})))
+    own.hold(laid)
+    months = {Col(own.tables[0].id, position): "USD" for position in (1, 2, 3)}
+    total = Agg(SUM, Col(table.id, next(column.position for column in table.columns if column.name == "Rent")), table.id)
+    assert _currency_record("total in USD", own, total, "USD", months)["realization"] == "identity"
+    held = _currency_record("total in KWD", own, total, "KWD", months)
+    assert held["status"] == "unmet" and held["source_currency"]["values"] == ["USD"], held
+    print("  PASS  a sheet laid out anew is in the currency of the columns it was laid out from")
+
+
+PRICES = "Prices in Swiss francs,,,\n\nItem,Price,Fee,Ordered\nLamp,40,$2.50,2026-11-17\nDesk,210,$9.00,2026-11-18\nShelf,95,$4.25,2026-11-18\n"
+
+
+def test_a_sheet_is_asked_which_currency_each_column_of_numbers_is_in() -> None:
+    """The currency call shows a table as the sheet has it, the lines over it, each header with its unit and some cells as
+    written, and asks of each column of numbers which currency it is in and of the table which of its days are its amounts'
+    (engine/program/closed.py currency_record). Contrasts: a column a sign is written in is not offered "nothing says in which
+    currency" ("$1,240.00" was held to say none as often as US dollars, and its total asked in euros was served as it stood,
+    2026-12-28); what the knowledgebase added is no word of the sheet's and is not shown; a table with no days is asked for
+    none; a wide workbook is asked in several calls."""
+    from engine.currency_intent import CURRENCY_OTHER, CURRENCY_OWN, CURRENCY_UNSAID
+    from engine.program.answer import currencies_of
+    from engine.program.closed import CURRENCY_ASKED_MOST, currencies_said, currency_days, currency_record
+    from engine.program.index import index_of
+    from engine.program.language import Col
+    from engine.tables import csv_table
+
+    _use_fake_reader()
+    priced = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook([csv_table(PRICES, "prices")]))[1].catalog
+    table = priced.tables[0]
+    price, fee = (Col(table.id, position) for position in (1, 2))
+    state, questions, of, options, days = currency_record(priced, [fee, price], ["CHF", "USD"])
+    shown = state["tables"][0]
+    assert "Swiss francs" in shown["title"] + " ".join(shown.get("lines over it", ())), shown
+    assert [(column["header"], column["cells"][0]) for column in shown["columns"]] == [("Item", "Lamp"), ("Price", "40"), ("Fee", "$2.50"), ("Ordered", "2026-11-17")], shown
+    assert of == {"m00": price, "m01": fee} and options == {"c00": "CHF", "c01": "USD"} and days == {"d00": (table.id, {"d00": 3})}, (of, options, days)
+    assert list(questions) == ["m00", "m01", "d00"] and '"Price"' in questions["m00"]["instructions"] and '"Fee"' in questions["m01"]["instructions"]
+    assert set(questions["m00"]["criteria"]) == {"c00", "c01", CURRENCY_OWN, CURRENCY_OTHER, CURRENCY_UNSAID, NONE}
+    assert set(questions["m01"]["criteria"]) == {"c00", "c01", CURRENCY_OWN, CURRENCY_OTHER, NONE}, "a sign says a currency"
+    assert questions["d00"]["criteria"]["d00"] == "Ordered" and NONE in questions["d00"]["criteria"]
+
+    # the likeliest is what is read, the first among equals; a day of something else is none
+    read = {"m00": {"c00": 0.6, "c01": 0.4}, "m01": {"c01": 0.5, CURRENCY_OTHER: 0.5}, "d00": {"d00": 0.4, NONE: 0.6}}
+    assert currencies_said(read, of, options) == {price: "CHF", fee: "USD"} and currency_days(read, days) == {table.id: None}
+    assert currency_days({"d00": {"d00": 0.7, NONE: 0.3}}, days) == {table.id: 3}
+
+    # the country a city lies in, its currency and its population are the knowledgebase's
+    connected = _connected()[3].catalog
+    amount = Col("t0", 2)
+    state, questions, _of, _options, days = currency_record(connected, [amount], ["EUR"])
+    assert [column["header"] for column in state["tables"][0]["columns"]] == [*ORDERS["columns"], f"Customer{ARROW}Tier"] and set(questions) == {"m00"} and not days, state
+
+    # sixty columns of numbers and a column of days: three calls, the table's days asked once a call and one word for it
+    names = [f"Site {at}" for at in range(60)]
+    wide = {"name": "wide", "columns": ["Day", *names], "rows": [[f"2026-11-{day:02d}", *range(day, day + 60)] for day in (3, 4, 5, 6)]}
+    catalog = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(normalize_tables([wide])))[1].catalog
+    held = catalog.tables[0]
+    columns = [Col(held.id, position) for position in index_of(held).number_columns]
+    transport = FakeTransport(lambda name, question, state: {"d00": 0.9} if name.startswith("d") else {"c01": 0.9} if '"Site 7"' in question["instructions"] else {CURRENCY_UNSAID: 0.9})
+    said, dated = _with_transport(transport, lambda: currencies_of(catalog, columns, ("EUR", "USD")))
+    assert len(columns) == 60 and [sum(name.startswith("m") for name in body["questions"]) for body in transport.bodies] != [] and len(transport.bodies) == 3
+    assert max(sum(name.startswith("m") for name in body["questions"]) for body in transport.bodies) == CURRENCY_ASKED_MOST
+    assert {held.columns[column.position].name: code for column, code in said.items() if code != CURRENCY_UNSAID} == {"Site 7": "USD"} and len(said) == 60
+    assert dated == {held.id: 0}
+    empty = FakeTransport(lambda *a: {})
+    assert _with_transport(empty, lambda: currencies_of(catalog, [], ("EUR",))) == ({}, {}) and not empty.bodies
+    print("  PASS  a sheet is asked which currency each column of numbers is in")
+
+
+def test_a_currency_is_asked_after_where_the_question_or_the_sheet_shows_one() -> None:
+    """The convert question costs a call before the reading, so it is asked where a currency may be meant: the question names
+    one, the lines give theirs, or the sheet's amounts are written in some (engine/tables.py TableQuery.currencies). Contrast:
+    neither shows any, and nothing is asked. A currency there is no rate for is offered where the question's words name it: the
+    answer then says what its amounts are in, and nothing is converted into one it did not ask for."""
+    from engine.currency_intent import CURRENCY_OWN, CURRENCY_UNSAID
+    from engine.program.answer import convert_target
+    from engine.program.closed import CONVERT_OFFER, CONVERT_SURE
+    from engine.program.language import Col
+
+    assert convert_target({"EUR": 0.6, "USD": 0.3}) == "EUR" and convert_target({"USD": 0.3, "EUR": 0.3}) == "EUR", "the first among equals"
+    assert convert_target({"EUR": CONVERT_OFFER}) == "EUR" and convert_target({"EUR": 0.09, "USD": 0.01}) is None and convert_target({}) is None
+
+    plain = {"name": "staff", "columns": ["Employee", "Salary"], "rows": [["Ann", "52000"], ["Bo", "47000"], ["Cy", "39000"]]}
+    signed = {**plain, "rows": [[name, f"${salary}"] for name, salary in plain["rows"]]}
+    coded = {"name": "staff", "columns": ["Employee", "Salary", "Devise"], "rows": [["Ann", "52000", "EUR"], ["Bo", "47000", "JPY"], ["Cy", "39000", "EUR"]]}
+
+    def wanted(sheet, question, target="EUR", chance=0.9, told=CURRENCY_UNSAID):
+        """(what the question wants, the calls that asked for it, the names of the columns it is then read in)"""
+        _use_fake_reader()
+        tables = normalize_tables([sheet])
+
+        def rule(name, asked, _state):
+            if name == "convert":
+                option = next((option for option, code in asked["criteria"].items() if code == target), None)
+                return {option: chance, NONE: 1 - chance} if option else {NONE: 1.0}
+            return {told: 0.9} if name.startswith("m") else {NONE: 0.9} if NONE in asked["criteria"] else {}
+        transport = FakeTransport(rule)
+        with scratch_database() as database:
+            _knowledgebase(database)
+            money = MoneyLink("staff", 2 if sheet is coded else None, None, (1,), ("rate_to_gbp", "rate_to_usd"), AS_OF)
+            database.link_with(lambda _tables: RequestLinks({"staff": tuple(sheet["columns"])}, money=(money,)))
+            _key, prepared, held = _with_transport(transport, lambda: TableQuery.workbook(question, tables, database))
+        asked = [name for body in transport.bodies for name in body["questions"] if name in ("convert", "m00")]
+        offered = [set(body["questions"]["convert"]["criteria"].values()) for body in transport.bodies if "convert" in body["questions"]]
+        return held, asked, _names(prepared.catalog, prepared.catalog.tables[0].id), offered
+    for question in ("what is the average salary", "who earns the most", "how many people are there"):
+        assert wanted(plain, question)[:2] == (None, []), question
+    held, asked, names, offered = wanted(plain, "what is the average salary in euros")
+    assert (held.asked, held.sure, dict(held.said)) == ("EUR", True, {Col("t0", 1): CURRENCY_UNSAID}) and asked == ["convert", "m00"], (held, asked)
+    assert names == plain["columns"] and offered[0] >= {"EUR", "GBP", "USD"}, "the euros its words name beside the two there are rates into"
+    assert wanted(signed, "le salaire moyen en euros")[1][:1] == ["convert"], "the cells are in dollars: words no pattern holds may name another currency"
+    assert wanted(coded, "salaire moyen")[1][:1] == ["convert"] and wanted(coded, "salaire moyen", chance=0.0)[:2] == (None, ["convert"])
+    held, _asked, names, _offered = wanted(coded, "total salary in US dollars", "USD", told=CURRENCY_OWN)
+    assert held.asked == "USD" and names == [*coded["columns"], f"Salary{ARROW}USD"], names
+    held, _asked, names, offered = wanted(coded, "total salary in KWD", "KWD", told=CURRENCY_OWN)
+    assert held.asked == "KWD" and "KWD" in offered[0] and names == coded["columns"], "no rate into it: the amounts stay as they are, and the answer's record says so"
+    held = wanted(coded, "salary in US dollars", "USD", (CONVERT_OFFER + CONVERT_SURE) / 2, CURRENCY_OWN)[0]
+    assert held.asked == "USD" and held.sure is False, "offered beside the amounts as they stand, and no answer is refused for it"
+    print("  PASS  a currency is asked after where the question or the sheet shows one")
+
+
+def test_a_table_tells_a_currency_by_its_codes_and_signs_whatever_its_headers_say() -> None:
+    """The column of codes was the one headed "currency", and an amount was known by 21 English words of its header, so a sheet
+    headed "Devise" or "Währung" gave no currency (engine/program/index.py codes_column, tells_a_currency). A column of one code
+    alone says its lines' currency, and one cell in ten may hold another entry. Contrasts: a column of three letters that are no
+    codes, a word in capitals in a column of words, and figures no sign or code stands by."""
+    from engine.program.index import TableIndex
+    from tests.test_program import _setup
+
+    head = ["Artikel", "Betrag", "Währung"]
+    index = lambda rows: TableIndex(_setup(rows)[1])     # noqa: E731
+    assert index([head, ["Lampe", 40.0, "EUR"], ["Tisch", 75.0, "USD"]]).codes_column == 2
+    one = index([head, ["Lampe", 40.0, "eur"], ["Tisch", 75.0, "eur"]])
+    assert one.codes_column == 2 and one.currency_column is None, "one code is a currency, though it parts no figures"
+    assert index([head, *[["Lampe", 40.0, "EUR"]] * 10, ["Tisch", 75.0, "offen"]]).codes_column == 2
+    assert index([head, ["Lampe", 40.0, "EUR"], ["Tisch", 75.0, "offen"]]).codes_column is None
+    assert index([head, ["Lampe", 40.0, "rot"], ["Tisch", 75.0, "neu"]]).codes_column is None
+    for told in ([["Item", "Price (EUR)"], ["Lamp", 40.0], ["Desk", 75.0]], [["Item", "Preis €"], ["Lampe", 40.0], ["Tisch", 75.0]],
+                 [["Item", "Price"], ["Lamp", "$40.00"], ["Desk", "$75.00"]], [["Item", "Price"], ["Lamp", 40.0], ["Desk", "¥7,500"]],
+                 [["Prices in EUR", None], [None, None], ["Item", "Price"], ["Lamp", 40.0], ["Desk", 75.0]]):
+        assert index(told).tells_a_currency, told
+    for silent in ([["Item", "Price"], ["Lamp", 40.0], ["Desk", 75.0]], [["Developer", "Language", "Hours"], ["Ana", "PHP", 12.0], ["Ben", "Go", 20.0]]):
+        assert not index(silent).tells_a_currency, silent
+    print("  PASS  a table tells a currency by its codes and signs, whatever its headers say")
+
+
+def test_a_requests_money_is_its_columns_of_numbers() -> None:
+    """What a served request links as money (engine/knowledge_bridges.py request_links): every column of numbers, whatever its
+    header says, with the column of its lines' codes, its first column of days and the rate columns there are; which of them are
+    amounts the sheet is asked later, and no rate is read here. A measure whose currency the person stated is linked in it, by
+    itself. Contrast: a table with no column of numbers links none."""
+    from types import SimpleNamespace
+
+    from engine.dataset_semantics import apply, synthetic_currency_column, validate_ops
+    from engine.knowledge_bridges import KnowledgeBridgeMixin
+
+    class Linker(KnowledgeBridgeMixin):
+        words = {"exchange_rate": {"columns": ["currency_code", "date", "rate_to_usd", "rate_to_eur"]}}
+
+        def __init__(self, database):
+            self.held = database
+
+        def _database(self):
+            return self.held
+
+        def ingest(self, tables, explicit_fks=()):
+            return TableQuery.__new__(TableQuery).ingest(tables, explicit_fks=explicit_fks)
+
+        def route(self, _table):
+            return {}
+
+        def _prepared(self, _table):
+            return SimpleNamespace(nongeo={})
+
+    def money(*sheets, stated=None):
+        _use_fake_reader()
+        tables = normalize_tables([{**sheet} for sheet in sheets])
+        if stated:
+            apply(tables, validate_ops([{"op": "set_measure_metadata", "table": tables[0]["name"], "column": stated[0], "metadata": {"currency": stated[1]},
+                                         "basis": {"source": "conversation", "text": "The salaries are in dollars."}}], tables, attested=True))
+            assert synthetic_currency_column(stated[0]) in tables[0]["columns"], tables[0]["columns"]
+        with scratch_database() as database:
+            database.load_rates = lambda *a: (_ for _ in ()).throw(AssertionError("no rate is read before a question wants a currency"))
+            return _with_transport(FakeTransport(lambda *a: {}), lambda: Linker(database).request_links(tables, AS_OF)).money
+    rates = ("rate_to_eur", "rate_to_usd")
+    lines = {"name": "ventes", "columns": ["Client", "Montant", "Devise", "Payé le"],
+             "rows": [["Ann", "100", "EUR", "2026-11-17"], ["Bob", "50", "JPY", "2026-11-18"], ["Cy", "75", "EUR", "2026-11-18"]]}
+    names = {"name": "teams", "columns": ["Team", "City"], "rows": [["Reds", "Leeds"], ["Blues", "York"], ["Greens", "Hull"]]}
+    assert money(lines, names) == (MoneyLink("ventes", 2, 3, (1,), rates, AS_OF),)
+    staff = {"name": "staff", "columns": ["Employee", "Salary", "Bonus"], "rows": [["Ann", "52000", "300"], ["Bo", "47000", "150"], ["Cy", "39000", "80"]]}
+    assert money(staff) == (MoneyLink("staff", None, None, (1, 2), rates, AS_OF),)
+    assert money(staff, stated=("Salary", "USD")) == (MoneyLink("staff", None, None, (2,), rates, AS_OF), MoneyLink("staff", None, None, (1,), rates, AS_OF, code="USD"))
+    print("  PASS  a request's money is its columns of numbers")
 
 
 def test_no_figure_takes_a_money_column_and_its_conversion() -> None:
@@ -873,7 +1193,7 @@ def test_a_link_finds_a_column_by_the_name_it_was_sent_under() -> None:
     assert [(link.table_id, link.position) for link in links_on(plain.catalog, links, "USD")] == [(own, 1), (own, 2), (own, 0)]
     assert {f"City{ARROW}country", f"Customer{ARROW}Tier", f"Amount{ARROW}USD"} <= set(_names(connected.catalog, own)), _names(connected.catalog, own)
     assert _names(connected.catalog, under) == ["Status", "Lines"]
-    assert dated_column(plain.catalog, "orders", letters) == (4, set(dates)), "the column of days is found so too"
+    assert dated_column(plain.catalog, "orders", letters) == 4, "the column of days is found so too"
     # negative: a name of another column of the sheet's finds nothing there
     assert links_on(plain.catalog, dataclasses.replace(links, columns={**links.columns, "orders": ("Column B", "Column A", *letters[2:])})) == []
     print("  PASS  a link finds a column by the name it was sent under")
@@ -975,10 +1295,14 @@ def test_select_query_reads_the_connected_workbook_and_asks_the_currency_first()
         states.append((name, state))
         if name == "convert":
             return {_option(question, "USD"): 0.9}
+        if name == "m00":
+            return {CURRENCY_OWN: 0.9}
         if name == "reading":
             return {next(option for option in question["criteria"] if option != NONE): 0.9}
         return {NONE: 0.9} if NONE in question["criteria"] else {}
     transport = FakeTransport(rule)
+    from engine.currency_intent import CURRENCY_OWN
+    from engine.program.language import Col
     import engine.prepared as prepared_module
     built = []
     held = prepared_module.connected_workbook
@@ -1000,9 +1324,10 @@ def test_select_query_reads_the_connected_workbook_and_asks_the_currency_first()
         prepared_module.connected_workbook = held
     assert built == [None, "USD"], f"a request connects its workbook once per currency: {built}"
     assert again.pool == selection.pool
-    assert selection.converts, "the convert question read the currency: the path's reading certifies a conversion"
+    wanted = selection.converts
+    assert (wanted.asked, wanted.sure, dict(wanted.said), dict(wanted.days)) == ("USD", True, {Col("t0", 2): CURRENCY_OWN}, {"t0": None}), wanted
     called = [name for name, _ in states]
-    assert called.count("convert") == 1, "the convert question is asked once per request"
+    assert called.count("convert") == 1 and called.count("m00") == 1, "the convert question and the sheet's currencies are asked once per request"
     assert called[0] == "convert", called
     headers = {column["header"] for name, state in states if name != "convert" for table in state.get("workbook", ())
                for column in table["columns"]}
@@ -5247,15 +5572,15 @@ def test_every_column_an_answer_leaves_lines_out_of_is_counted_whatever_its_orde
     from engine.program.connected import CONVERTED, unmatched
     from engine.program.language import Agg, Breakdown, Calc, Col, Compare, NotEquals
     from engine.program.names import GT, MINUS, SUM
-    from engine.program.execute import prepare
-    from engine.program.store import RequestTables
-    from engine.tables import converted
 
     written = ["Customer", "City", "Amount", "Currency", "Fee"]
     lines = [["Ann", "Paris", "100", "EUR", "1"], ["Bob", "Lyon", "50", "EUR", "2"], ["Cy", "Tokyo", "2000", "JPY", "30"],
              ["Di", "Osaka", "3000", "JPY", "40"], ["Ed", "Atlantis", "10", "EUR", "5"]]
     banks = mapping_name("orders", "Customer", "bank", "qid")
-    spec = {"specification": "currency", "operation": "convert", "target": "CAD"}
+
+    def record_of(program, catalog, missed):
+        amounts = {Col("t0", position): "own" for position, name in enumerate(_names(catalog)) if name in ("Amount", "Fee")}
+        return _currency_record("total amount in CAD", catalog, program, "CAD", amounts, missed)
 
     def connect(order, pair):
         at = {name: order.index(name) for name in order}
@@ -5312,7 +5637,7 @@ def test_every_column_an_answer_leaves_lines_out_of_is_counted_whatever_its_orde
                 label = (pair, order[0], shape)
                 missed = unmatched(catalog, program)
                 assert missed is not None, label
-                record = converted(spec, prepare(program, RequestTables(catalog)), catalog, missed)
+                record = record_of(program, catalog, missed)
                 assert record["status"] == "partial", (label, record["status"], missed)
                 assert record["reason"].endswith("had no rate and are left out"), record["reason"]
                 each = {(column["column"], column["entity"]): (column["rows"], column["of"]) for column in missed["columns"]}
@@ -5330,7 +5655,7 @@ def test_every_column_an_answer_leaves_lines_out_of_is_counted_whatever_its_orde
     france = Agg(SUM, Col("t0", got.index(f"Amount{ARROW}CAD")), "t0", (NotEquals(Col("t0", got.index(f"City{ARROW}country")), "Japan"),))
     missed = unmatched(catalog, france)
     assert [(c["column"], c["entity"]) for c in missed["columns"]] == [("City", "city")], missed
-    assert converted(spec, prepare(france, RequestTables(catalog)), catalog, missed)["status"] == "satisfied"
+    assert record_of(france, catalog, missed)["status"] == "satisfied"
     print("  PASS  every column an answer leaves lines out of is counted, whatever its kind and order")
 
 
@@ -7435,6 +7760,13 @@ TESTS = [
     test_a_date_columns_rates_are_loaded_for_the_days_its_cells_are_read_as,
     test_a_sheet_that_states_its_rates_is_read_at_its_own_rates,
     test_a_currency_the_conversation_states_reads_in_the_target_currency,
+    test_an_amount_is_read_in_the_target_by_what_the_sheet_says_of_it,
+    test_what_an_answers_amounts_are_in_is_read_from_its_program,
+    test_a_sheet_laid_out_anew_is_in_the_currency_of_the_columns_it_was_laid_out_from,
+    test_a_sheet_is_asked_which_currency_each_column_of_numbers_is_in,
+    test_a_currency_is_asked_after_where_the_question_or_the_sheet_shows_one,
+    test_a_table_tells_a_currency_by_its_codes_and_signs_whatever_its_headers_say,
+    test_a_requests_money_is_its_columns_of_numbers,
     test_no_figure_takes_a_money_column_and_its_conversion,
     test_the_calculation_registry_reads_a_program_by_the_requests_names,
     test_the_request_tables_hold_the_reached_columns,

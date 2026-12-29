@@ -16,19 +16,7 @@ from engine.calculations.core import (
     ComputationEvidence,
     branch_realizes_plan,
 )
-from engine.currency_intent import (
-    CurrencyIntentKind,
-    currency_intent,
-    currency_rate_bindings,
-    currency_rate_target,
-    is_currency_measure_column,
-    is_currency_reference_key,
-    is_currency_source_column,
-    substitute_currency_filter,
-    substitute_currency_target,
-)
-from engine.dataset_semantics import is_synthetic_currency_column, synthetic_currency_column
-from engine.enrichment.value_types import ISO4217_CODES
+from engine.currency_intent import CURRENCY_OTHER, CURRENCY_OWN, CURRENCY_UNSAID, CurrencyIntentKind, currency_intent
 from engine.sql_ast import Aggregate, BinaryExpr, ColumnRef, Literal, SQLType
 from engine.sql_schema import SchemaGraph, spaced_name
 
@@ -59,131 +47,12 @@ def _role_score(operand_scores: OperandScores | None, role: str, column: ColumnR
     return float(operand_scores.get(role, {}).get((column.table, column.name), 0.0))
 
 
-def _literal_code(value: Any) -> str | None:
-    text = str(value).strip().upper()
-    return text if text in ISO4217_CODES else None
-
-
-def _table_map(tables) -> dict[str, dict]:
-    return {str(table.get("name") or ""): table for table in (tables or ())}
-
-
-def _source_profile(tables, measure_columns: tuple[tuple[str, str], ...]) -> dict[str, Any]:
-    by_name = _table_map(tables)
-    candidates = []
-    for table_name, measure_name in measure_columns:
-        table = by_name.get(table_name)
-        if table is None:
-            continue
-        columns = [str(column) for column in (table.get("columns") or ())]
-        private_column = synthetic_currency_column(measure_name)
-        source_columns = ([private_column] if private_column in columns else [
-            column for column in columns
-            if is_currency_source_column(column) and not is_synthetic_currency_column(column)
-        ])
-        for column in source_columns:
-            index = columns.index(column)
-            values, unknown, missing = [], [], 0
-            for row in table.get("rows") or ():
-                value = row.get(column) if isinstance(row, dict) else row[index] if index < len(row) else None
-                if value is None or not str(value).strip():
-                    missing += 1
-                    continue
-                code = _literal_code(value)
-                if code and code not in values:
-                    values.append(code)
-                elif code is None and str(value).strip() not in unknown:
-                    unknown.append(str(value).strip())
-            candidates.append((table_name, column, tuple(values), tuple(unknown), missing))
-    if not candidates:
-        return {"state": "absent", "table": None, "column": None, "values": []}
-    populated = [item for item in candidates if item[2] or item[3] or item[4]]
-    if len(populated) != 1:
-        return {
-            "state": "ambiguous",
-            "table": None,
-            "column": None,
-            "values": sorted({value for _, _, values, _, _ in populated for value in values}),
-            "unknown_values": sorted({value for _, _, _, unknown, _ in populated for value in unknown}),
-            "missing_count": sum(missing for _, _, _, _, missing in populated),
-        }
-    table, column, values, unknown, missing = populated[0]
-    return {
-        "state": "observed" if not unknown and missing == 0 else "incomplete",
-        "table": table,
-        "column": column,
-        "values": list(values),
-        "unknown_values": list(unknown),
-        "missing_count": missing,
-    }
-
-
-def _graph_edge_rows(graph: SchemaGraph) -> tuple[tuple[str, str, str, str], ...]:
-    return tuple(
-        (foreign_key.from_column.table, foreign_key.from_column.name,
-         foreign_key.to_column.table, foreign_key.to_column.name)
-        for foreign_key in graph.foreign_keys
-    )
-
-
-def _graph_numeric_rows(graph: SchemaGraph) -> tuple[tuple[str, str], ...]:
-    return tuple(
-        (column.ref.table, column.ref.name)
-        for column in graph.columns if column.ref.type.numeric
-    )
-
-
-def _measure_currency_edges(measure: ColumnRef, edge_rows):
-    """Keep public currency edges plus only this measure's private asserted-currency edge."""
-    private_column = synthetic_currency_column(measure.name)
-    return tuple(
-        edge for edge in edge_rows
-        if not (edge[0] == measure.table and is_synthetic_currency_column(edge[1])
-                and edge[1] != private_column)
-    )
-
-
-def _available_currency_targets(
-    graph: SchemaGraph, measure_columns: tuple[tuple[str, str], ...],
-) -> tuple[str, ...]:
-    edge_rows = _graph_edge_rows(graph)
-    numeric_rows = _graph_numeric_rows(graph)
-    available = set()
-    for table, column in measure_columns:
-        measure = graph.column_map.get((table, column))
-        if measure is None:
-            continue
-        available.update(currency_rate_bindings(
-            table, _measure_currency_edges(measure.ref, edge_rows), numeric_rows,
-        ))
-    return tuple(sorted(available))
-
-
-def _multiplication_terms(expression):
-    if isinstance(expression, BinaryExpr) and expression.operator == "*":
-        return _multiplication_terms(expression.left) + _multiplication_terms(expression.right)
-    return [expression]
-
-
-def _currency_expression(expression) -> tuple[ColumnRef, str] | None:
-    # Each row is converted, then the converted rows are totalled or averaged.
-    if (
-        not isinstance(expression, Aggregate)
-        or expression.function not in ("SUM", "AVG")
-    ):
-        return None
-    columns = [term for term in _multiplication_terms(expression.operand)
-               if isinstance(term, ColumnRef)]
-    rates = [(column, currency_rate_target(column.name)) for column in columns
-             if currency_rate_target(column.name) is not None]
-    measures = [column for column in columns if is_currency_measure_column(column.name)]
-    if len(rates) != 1 or len(measures) != 1:
-        return None
-    return measures[0], rates[0][1]
-
-
 @dataclass(frozen=True)
 class CurrencySpecification:
+    """The currency an answer is wanted in. It plans nothing: an amount in another currency is a column the reading is
+    offered (engine/program/connected.py Conversion). It says what the chosen answer made of the wish, from what the
+    answer's amounts are in (core.AmountsEvidence), as the sheet says it: no name of a column decides what is money."""
+
     name: str = "currency"
 
     def detect(self, question: str) -> CalculationIntent | None:
@@ -210,212 +79,65 @@ class CurrencySpecification:
         graph: SchemaGraph,
         operand_scores: OperandScores | None = None,
     ) -> tuple[CalculationPlan, ...]:
-        if intent.operation != "convert" or not intent.target:
-            return ()
-        edge_rows, numeric_rows = _graph_edge_rows(graph), _graph_numeric_rows(graph)
-        eligible_measures = set(_numeric_candidates(
-            graph,
-            intent.attributes.get("_question", intent.phrase),
-            preferred=_MONEY_WORDS,
-            learned=(operand_scores or {}).get("measure"),
-        ))
-        out = []
-        for column in graph.columns:
-            measure = column.ref
-            if not measure.type.numeric or not is_currency_measure_column(measure.name):
-                continue
-            if eligible_measures and measure not in eligible_measures:
-                continue
-            measure_edges = _measure_currency_edges(measure, edge_rows)
-            binding = currency_rate_bindings(
-                measure.table, measure_edges, numeric_rows,
-            ).get(intent.target)
-            if binding is None or binding not in graph.column_map:
-                continue
-            source_names = {
-                from_column
-                for from_table, from_column, to_table, to_column in measure_edges
-                if from_table == measure.table and to_table == binding[0]
-                and is_currency_source_column(from_column)
-                and is_currency_reference_key(to_column)
-            }
-            if len(source_names) != 1:
-                continue
-            source_key = (measure.table, next(iter(source_names)))
-            if source_key not in graph.column_map:
-                continue
-            source_currency = graph.column_map[source_key].ref
-            rate = graph.column_map[binding].ref
-            out.append(CalculationPlan(
-                self.name,
-                Aggregate("SUM", BinaryExpr(measure, "*", rate)),
-                f"total_{intent.target.lower()}",
-                intent.target,
-                "direct_rate_multiplication",
-                (("measure", measure), ("source_currency", source_currency), ("rate", rate)),
-                measure.table,
-                2.0 + _role_score(operand_scores, "measure", measure),
-                measure,
-                rate,
-            ))
-        return tuple(sorted(
-            out,
-            key=lambda plan: (-plan.score, tuple(_column_label(c) for c in plan.required_columns)),
-        ))
+        return ()
 
     def assess(self, intent: CalculationIntent, evidence: ComputationEvidence, tables,
-               graph: SchemaGraph) -> dict[str, Any]:
-        target = intent.target or ""
-        base = {
-            **intent.record(),
-            "computation": evidence.record(),
-            "status": "unmet",
-            "realization": None,
-        }
-        if not evidence.verified:
-            return {**base, "available_targets": [], "proposal": "",
-                    "reason": "the selected planner supplied no typed calculation evidence"}
+               graph: SchemaGraph) -> dict[str, Any] | None:
+        if evidence.verified:
+            return self.realized(intent, evidence)
+        return {**self._record(intent, evidence), "status": "unmet", "realization": None,
+                "reason": "the selected planner supplied no typed calculation evidence"}
 
-        negated = intent.attributes.get("negated") == "true"
-        filter_satisfied = bool(evidence.branches) and all(any(
-            is_currency_source_column(fact.column)
-            and _literal_code(fact.value) == target
-            and fact.operator in ({"!=", "<>"} if negated else {"="})
-            for fact in branch.predicates
-        ) for branch in evidence.branches)
-        numeric_outputs = [
-            output
-            for branch in evidence.branches
-            for output in branch.outputs
-            if output.numeric
-            and output.aggregate_functions
-            and "COUNT" not in output.aggregate_functions
-        ]
-        # Only the parser's row-selection readings are filters. An output-unit request ("total
-        # order amount in KWD") is realized by a monetary aggregate or not at all: a query that
-        # dropped the requested aggregate and filtered rows instead does not answer it.
-        if intent.operation == "filter":
-            return {
-                **base,
-                "status": "satisfied" if filter_satisfied else "unmet",
-                "realization": ("currency_exclusion" if negated else "currency_filter")
-                               if filter_satisfied else None,
-                "available_targets": [],
-                "proposal": "",
-                "reason": (
-                    f"every query branch {'excludes' if negated else 'filters rows to'} {target}"
-                    if filter_satisfied else
-                    f"the selected query did not realize the requested {target} row predicate"
-                ),
-            }
+    @staticmethod
+    def _record(intent: CalculationIntent, evidence: ComputationEvidence) -> dict[str, Any]:
+        return {**intent.record(), "computation": evidence.record(), "available_targets": [], "proposal": ""}
 
-        converted = [_currency_expression(output.expression) for output in numeric_outputs]
-        converted_measures = {match[0] for match in converted if match is not None}
-        # A composed output can also contain another numeric factor such as discount_percent.
-        # Once the typed FX factor identifies its monetary measure, do not misclassify every
-        # non-FX factor as a second measure.
-        measure_columns = tuple(sorted(
-            {(column.table, column.name) for column in converted_measures}
-            or {
-                (column.table, column.name)
-                for output in numeric_outputs
-                for column in output.columns
-                if currency_rate_target(column.name) is None
-            }
-        ))
-        source = _source_profile(tables, measure_columns)
-        # With no measure to convert, a column the question names whose cells are not all numbers is why: one
-        # "118 (accounting says 11800)" amount was answered "your data doesn't say which currency the amounts are
-        # in" though the currency column was full (planted-text test, 2026-10-08).
-        unreadable = None
-        if not measure_columns:
-            from engine.query_contract import unreadable_operand
-            found = unreadable_operand(intent.attributes.get("_question", intent.phrase), graph)
-            if found:
-                unreadable = dict(zip(("column", "cells", "function"), found))
-        available = _available_currency_targets(graph, measure_columns)
-        proposal_target = next((code for code in available if code != target), "")
-        original_question = intent.attributes.get("_question", intent.phrase)
-        proposal = substitute_currency_target(original_question, proposal_target) if proposal_target else ""
-        common = {
-            **base,
-            "source_currency": source,
-            **({"unreadable_measure": unreadable} if unreadable else {}),
-            "available_targets": list(available),
-            "proposal": proposal or "",
-            "bindings": [
-                {"role": "measure", "table": table, "column": column}
-                for table, column in measure_columns
-            ],
-        }
-        every_branch_numeric = bool(evidence.branches) and all(any(
-            output.numeric and output.aggregate_functions and "COUNT" not in output.aggregate_functions
-            for output in branch.outputs
-        ) for branch in evidence.branches)
-        monetary = bool(measure_columns) and all(
-            is_currency_measure_column(column) for _, column in measure_columns
-        )
-        # An output unit converts every row it totals. A branch that also keeps only the rows already
-        # denominated in the target realizes the one phrase twice: "total amount in Europe in GBP"
-        # summed the five GBP rows and multiplied each by 1 (810), dropping every EUR row in Europe.
-        target_restricted = any(
-            is_currency_source_column(fact.column)
-            and _literal_code(fact.value) == target
-            and fact.operator == "="
-            for branch in evidence.branches
-            for fact in branch.predicates
-        )
-        exact_conversion = (
-            every_branch_numeric
-            and monetary
-            and bool(converted)
-            and not target_restricted
-            and all(match is not None and match[1] == target for match in converted)
-            and any(
-                all(branch_realizes_plan(branch, plan, graph) for branch in evidence.branches)
-                for plan in self.plans(intent, graph)
-            )
-        )
-        if exact_conversion:
-            return {**common, "status": "satisfied", "realization": "converted",
-                    "reason": f"every numeric branch applies a typed direct rate to {target}"}
-        if monetary and every_branch_numeric and not any(converted) and source["state"] == "absent" and not intent.explicit:
-            return {**common, "status": "satisfied", "realization": "unit_annotation",
-                    "reason": f"no source-currency dimension exists; {target} is the stated measure unit"}
-        if (monetary and every_branch_numeric and not any(converted)
-                and source["state"] == "observed" and source["values"] == [target]):
-            return {**common, "status": "satisfied", "realization": "identity",
-                    "reason": f"all observed source values are already {target}"}
-        if filter_satisfied:
-            return {
-                **common,
-                "status": "ambiguous",
-                "realization": "currency_filter",
-                "reason": (
-                    f"{intent.phrase!r} can mean convert the aggregate to {target} or filter {target} rows; "
-                    "the selected query used the filter reading"
-                    + (f" (it converts, but only the rows already in {target})" if any(converted) else "")
-                ),
-                "proposal": substitute_currency_filter(original_question, target) or "",
-            }
-        if target_restricted:
-            return {**common, "reason": (
-                f"{intent.phrase!r} names the output unit, but a query branch keeps only the rows "
-                f"already in {target}"
-            )}
-        if not every_branch_numeric:
-            reason = "not every set-operation branch produces a scalable numeric aggregate"
-        elif measure_columns and not monetary:
-            reason = "the selected measure is not monetary"
-        elif source["state"] == "ambiguous":
-            reason = "the measure tables do not expose one unambiguous source-currency dimension"
-        elif source["state"] == "incomplete":
-            reason = "the source-currency dimension contains missing or non-ISO values"
-        elif source["state"] == "absent":
-            reason = "an explicit conversion needs a source-currency dimension"
-        else:
-            reason = f"the selected computation does not convert {source['values']} to {target}"
-        return {**common, "reason": reason}
+    def realized(self, named: CalculationIntent | None, evidence: ComputationEvidence) -> dict[str, Any] | None:
+        """What an own-data answer made of the currency its question names, None where there is nothing to record.
+        ``named``: the currency phrase the question's words hold (``detect``), which tells a filter ("not in USD") and an
+        order to convert; whether the answer is wanted in a currency, and in which, is the path's own closed question
+        (``amounts.asked``, engine/program/answer.py convert_target), in any language.
+
+        An answer is kept from a person in two cases alone, both of a question that is sure to want a currency: its amounts
+        are in others and nothing could read them in this one, or the sheet names no currency and the question asks for a
+        conversion by name. "What is the average salary in euros?" of a sheet that names none has its number: until
+        2026-12-28 a header that was not one of 21 English words ("Salary", "Rent", "Hours", "Gehalt") was asked back
+        whatever the sheet said."""
+        amounts = evidence.amounts
+        if amounts is None:
+            return None
+        if named is not None and named.operation == "filter":
+            left_out = named.attributes.get("negated") == "true"
+            if named.target in (amounts.excluded if left_out else amounts.kept):
+                return {**self._record(named, evidence), "status": "satisfied", "realization": "currency_exclusion" if left_out else "currency_filter",
+                        "reason": f"every query branch {'excludes' if left_out else 'filters rows to'} {named.target}"}
+        target, held = amounts.asked, amounts.held
+        if not target or not (amounts.converted or held):
+            return None
+        intent = named if named is not None and named.operation == "convert" and named.target == target else CalculationIntent(
+            self.name, "convert", target, target, False, {"intent_rule": "convert_question"}, {"measure": "monetary amount"})
+        record = {**self._record(intent, evidence), "figure": amounts.figure}
+        if amounts.converted:
+            done = f"each amount is read in {target} at its exchange rate"
+            if amounts.left_out:
+                return {**record, "status": "partial", "realization": "converted", "reason": f"{done}; {amounts.left_out} had no rate and are left out"}
+            return {**record, "status": "satisfied", "realization": "converted", "reason": done}
+        if held == {target}:
+            return {**record, "status": "satisfied", "realization": "identity", "source_currency": {"state": "observed", "values": [target]},
+                    "reason": f"every amount it reads is in {target}"}
+        if held <= {target, CURRENCY_UNSAID}:
+            if intent.explicit and amounts.sure:
+                return {**record, "status": "unmet", "realization": None, "source_currency": {"state": "absent", "values": []},
+                        "reason": "an explicit conversion needs a currency to convert from, and the sheet names none"}
+            return {**record, "status": "satisfied", "realization": "unit_annotation", "source_currency": {"state": "absent", "values": []},
+                    "reason": f"the sheet names no currency; {target} is the unit the question states"}
+        # the reading was offered each amount in the target and took it as it stands; or one currency picks the same name in any; or the wish is not sure
+        if amounts.offered or not amounts.sure or amounts.names and len(held) == 1 and CURRENCY_OWN not in held:
+            return None
+        codes = sorted(held - {target, CURRENCY_OWN, CURRENCY_OTHER, CURRENCY_UNSAID})
+        return {**record, "status": "unmet", "realization": None,
+                "source_currency": {"state": "observed" if codes else "several" if CURRENCY_OWN in held else "other", "values": codes},
+                "reason": f"no exchange rate reads its amounts, in {', '.join(codes) or 'a currency it does not tell'}, in {target}"}
 
 
 def _numeric_candidates(

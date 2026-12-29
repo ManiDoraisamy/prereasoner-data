@@ -12,8 +12,8 @@ from engine.calculations.core import (
 )
 from engine.calculations.registry import (
     assess_calculations,
+    assess_currency,
     calculation_clarify,
-    composed_plans_for,
     detect_calculations,
     unserved,
 )
@@ -27,8 +27,8 @@ __all__ = [
     "OutputEvidence",
     "PredicateFact",
     "assess_calculations",
+    "assess_currency",
     "calculation_clarify",
-    "composed_plans_for",
     "describe_computation",
     "detect_calculations",
     "unserved",

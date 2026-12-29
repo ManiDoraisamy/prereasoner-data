@@ -47,14 +47,14 @@ from engine.named.chooser import PRIOR, score_candidates
 from engine.named.names import NONE
 from engine.named.units import Target
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog, as_stored
-from engine.program.closed import (ANSWERED, ERRED, KINDS_CLOCK, WARNED, AnswerChoice, AskedOn, asked_on, asked_on_record, answer_key, asked_rows, choice_record, clock_fields, clock_record, column_asked, choice_told, choose_answer, column_marks, column_records, convert_choice, convert_record, cells_record, cells_way, figures_fields, figures_record, group_line_records, group_records, group_values, items_way, listing_marks, listing_records, own_lines, peer_records, peers_read,
-                                   side_record, sided_fields, with_further_options, fused_reading, absence_record, amount_record, asked_part_record, asked_size_record, shared_record, shared_told, held_record, held_sheet, holds_record, unheld, kinds_record, lists_record, marked_beside, marked_fields, marks_record, names_read, names_record, none_record, other_scale_questions, note_line, note_record, says_note, stated_record, none_texts, order_record, reading_record, said_record, scale_record, suffix_powers, suffix_records, table_scales, column_units, unit_record, step_records, steps_read, time_records, times_said, tie_record, weekday_record, part_record, compared_record, COMPARED,
+from engine.program.closed import (ANSWERED, CURRENCY_ASKED_MOST, ERRED, KINDS_CLOCK, WARNED, AnswerChoice, AskedOn, asked_on, asked_on_record, answer_key, asked_rows, choice_record, clock_fields, clock_record, column_asked, choice_told, choose_answer, column_marks, column_records, CONVERT_OFFER, convert_record, cells_record, cells_way, figures_fields, figures_record, group_line_records, group_records, group_values, items_way, listing_marks, listing_records, own_lines, peer_records, peers_read,
+                                   side_record, sided_fields, with_further_options, fused_reading, absence_record, amount_record, currencies_said, currency_days, currency_record, asked_part_record, asked_size_record, shared_record, shared_told, held_record, held_sheet, holds_record, unheld, kinds_record, lists_record, marked_beside, marked_fields, marks_record, names_read, names_record, none_record, other_scale_questions, note_line, note_record, says_note, stated_record, none_texts, order_record, reading_record, said_record, scale_record, suffix_powers, suffix_records, table_scales, column_units, unit_record, step_records, steps_read, time_records, times_said, tie_record, weekday_record, part_record, compared_record, COMPARED,
                                    left_record, left_text_record, left_texts, leftover_record, limited_record, changes_told, takes_several_columns, two_figures_stand, worked_record, formula_record, other_formulas_record, stands_record, each_column, several_record, heading_record, headings_read, lines_of_the_list, lines_that_add_up, says_denied, settled_as_asked, settled_by_table, signed_record, sorted_record, tables_record, tied_record, together_record, twins_record, whole_record, yes_record, yes_said, line_step_read, lines_record, numbers_record, numbers_said, written_record, value_set_question, units_record, held_units_record, api_scores, line_cells_record, among_record, without_other_years)
 from engine.program.dates import typed_dates
 from engine.program.decoder import NOTHING_MOST, Decoded, Decoder, unstated
 from engine.program.index import index_of, stated_probability, words_of
 from engine.program.execute import run
-from engine.program.language import Check, Groups, Program, Stated, by_day, columns_of, coordinates, end_of_days, is_sound, other_ways, turned, with_times
+from engine.program.language import Check, Col, Groups, Program, Stated, by_day, columns_of, coordinates, end_of_days, is_sound, other_ways, turned, with_times
 from engine.program.mark import EDGE, mark_formula
 from engine.program.naming import with_names
 from engine.program.units import holds_two_units, in_full
@@ -666,14 +666,61 @@ def prepare_catalog(catalog: Catalog, typed: dict[str, str] | None = None, linke
     return Prepared(catalog, decoder, targets, dict(typed or {}), linked | family_columns(catalog), dict(scales or {}), dict(units or {}), dict(groups or {}), dict(nones or {}), dict(leftovers or {}), dict(lines_named or {}), {} if arranged is None else arranged)
 
 
-def convert_target(question: str, catalog: Catalog, targets: list[str], active_sheet: str | None = None) -> str | None:
-    """The currency the question wants its answer in, among ``targets``, or None: one closed question, asked before the
-    reading because it decides whether the reading is offered the money columns converted into it
-    (engine/program/connected.py Conversion). Raises LLMUnavailable."""
+def convert_said(question: str, catalog: Catalog, targets: Sequence[str], active_sheet: str | None = None) -> dict[str, float]:
+    """{currency: how likely the question wants amounts of money in it} of ``targets``: one closed question, asked before
+    the reading because it decides whether the reading is offered the money columns converted into one
+    (engine/program/connected.py Conversion). The question's phrases are read into vectors beside it, so the reading waits
+    for one round and not for two. Raises LLMUnavailable."""
     state, questions, criteria = convert_record(catalog, question, targets, active_sheet)
-    with span("decisions_convert"):
-        decision = decide(state, questions)
-    return convert_choice(decision.fields["convert"], criteria)
+    with span("decisions_convert"), ThreadPoolExecutor(max_workers=1) as beside:
+        call = beside.submit(contextvars.copy_context().run, decide, state, questions)
+        stock_reader().encode(sorted(set(question_phrases(question))))
+        said = call.result().fields["convert"]
+    return {code: said.get(option, 0.0) for option, code in criteria.items() if option != NONE}
+
+
+def convert_target(said: Mapping[str, float]) -> str | None:
+    """The currency the question wants its answer in, of what the convert question says (convert_said): the likeliest, the
+    first among equals, or None where even that is less likely than closed.CONVERT_OFFER."""
+    likeliest = max(sorted(said), key=said.__getitem__, default=None)
+    return likeliest if likeliest is not None and said[likeliest] >= CONVERT_OFFER else None
+
+
+@dataclass(frozen=True)
+class Currencies:
+    """The currency a question wants its answer in (``asked``, a code: convert_target; ``sure`` where that is likely, and
+    not only offered: closed.CONVERT_SURE) and what the sheet says of its own amounts (``currencies_of``): of each number
+    column of the workbook, the code of the currency its figures are in, or what closed.currencies_said says of a column
+    in no one of them; and of each table the column of days its amounts are of, None where they are of no day."""
+    asked: str
+    sure: bool
+    said: Mapping[Col, str]
+    days: Mapping[str, int | None]
+
+
+def currencies_of(catalog: Catalog, columns: Iterable[Col], codes: Sequence[str]) -> tuple[dict[Col, str], dict[str, int | None]]:
+    """(which currency the figures of each of ``columns`` are in as the sheet says it, one of ``codes`` or what
+    closed.currencies_said says of a column in no one of them; which column of days each of their tables' amounts are of,
+    closed.currency_days, None of a table without one). One Decisions call of up to CURRENCY_ASKED_MOST columns, a wide workbook's calls side by side;
+    none where no column is asked of. Asked only of a question that wants its answer in a currency. Raises
+    LLMUnavailable."""
+    asked = sorted(columns)
+    parts = [asked[at:at + CURRENCY_ASKED_MOST] for at in range(0, len(asked), CURRENCY_ASKED_MOST)]
+    if not parts:
+        return {}, {}
+
+    def ask(part: list[Col]) -> tuple[dict[Col, str], dict[str, int | None]]:
+        state, questions, of, options, days = currency_record(catalog, part, codes)
+        fields = decide(state, questions).fields
+        return currencies_said(fields, of, options), currency_days(fields, days)
+
+    with span("decisions_currencies"), ThreadPoolExecutor(max_workers=min(READ_CALLS, len(parts))) as pool:
+        running = [pool.submit(contextvars.copy_context().run, ask, part) for part in parts]
+        read = [part.result() for part in running]
+    days = {column.table: None for column in asked}
+    for _said, told in reversed(read):     # of a table parted between two calls, the first one's word
+        days.update(told)
+    return {column: code for said, _days in read for column, code in said.items()}, days
 
 
 @dataclass(frozen=True)
