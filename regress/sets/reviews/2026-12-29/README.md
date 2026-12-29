@@ -22,3 +22,24 @@ Each takes under a minute and needs the public datasets (`python -m regress.eval
 the reader without the key, which is the reading the graders took until this change; "after" is the checkout's graders.
 The first command opens no test question. The second reads the test samples' kept records and prints counts and nothing
 of a question, a key or an answer.
+
+# Whose fault the wrong answers on readable training questions are (2026-12-29)
+
+`training_wrong.jsonl` lists the 171 of 1,502 training questions whose answer v0.4.1's engine (`d081964f`) gives and the
+key counts wrong: WikiTableQuestions' training split 5600 to 6801 (1,202) and 300 of HiTab's. Each line holds the
+question's id in its dataset, the level of the answer (`likely_correct` and `very_likely_correct` carry no warning),
+whether a reading the key counts right stood on the engine's lists (`listed`), and what two readers hold of it beside its
+table:
+
+| Class | What it says |
+|---|---|
+| `engine` | the engine's answer does not follow from the table, or not from the question |
+| `key` | the key does not follow from the table |
+| `grader` | the answer holds the key's in a form the grader does not take |
+| `two ways` | the question can be read as the engine reads it too |
+| `untold` | the key rests on words neither the question nor the sheet holds |
+
+`first` is the reading of the thread that builds the engine, of the questions whose right reading was listed. `second` is
+another session's, of the 90 answers given with no warning, made from the question, the table, the key and the answer
+alone, without the first reader's classes: 10 the engine's, 26 the key's, 27 the grader's, 23 readable two ways, 4 untold.
+Both read 58 of these and give 42 the same class. Six of the grader's are counted right since the change above.

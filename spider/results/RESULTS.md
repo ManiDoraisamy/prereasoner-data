@@ -9,6 +9,29 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Of 90 training answers counted wrong with no warning, a second reader holds 10 the engine's (2026-12-29)
+
+v0.4.1's engine (`d081964f`) was asked 1,502 training questions nobody had read (WikiTableQuestions 1,202, HiTab 300): 1,331
+answers the key counts right, 171 wrong, 90 of these with no warning. Another session read the 90 beside their tables,
+without what the thread that builds the engine held of them:
+
+| Whose fault | WikiTableQuestions | HiTab | All |
+|---|---:|---:|---:|
+| the engine's | 8 | 2 | 10 |
+| the key's: it does not follow from the table | 17 | 9 | 26 |
+| the grader's: the answer holds the key's in another form | 24 | 3 | 27 |
+| readable two ways | 16 | 7 | 23 |
+| the table does not settle it | 4 | 0 | 4 |
+| **all** | **69** | **21** | **90** |
+
+Of the 58 both read, 42 have the same class. So on these two datasets most of what counts as "wrong with no warning" says
+nothing of the engine, and a change that moves this count by two or three says little by itself. The ten: lines counted
+where things are asked for (nt-7749, nt-13823), the first two lines of data taken for headings (nt-10184), a cell of four
+entries counted as one (nt-4432), "1956 / 2nd: 1964" not read as a year (nt-12942), the longest run of such lines where all are
+asked for (nt-3750), "public" matched to a blank (nt-717), a building picked by its note (nt-12555), and two of HiTab's
+(ht/720f601b, ht/1479a907). Six of the 27 are counted right since the grader's change of the same day (below). The ids, the
+levels and both classes: `regress/sets/reviews/2026-12-29/training_wrong.jsonl`.
+
 ## Amounts in several currencies, and a currency only the cells' format shows: 34 of 64 questions right on the engine live that morning, 59 with the change; wrong with no warning 18, now 0 (2026-12-29)
 
 What decides it: `DECISIONS.md`, "Amounts written in several currencies are in the currency each cell writes", "Beside a
