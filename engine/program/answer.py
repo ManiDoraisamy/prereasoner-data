@@ -969,6 +969,9 @@ def _names_asked(question: str, rows: tuple, catalog: Catalog) -> bool:
 
 MISSING_HEARD = 0.5  # a probability of missing below it says nothing: at 0.1 it spoke against 44 of 1,171 generated questions
 #                      their sheets answer, at one half against 8, and of 67 they do not it named 62 and 60 (2026-12-25)
+MISSING_SURE = 0.9   # from here up its word alone sends an answer to its retry; under it, it warns (_warned_at_most): of 21
+#                      right answers it was heard against on 2,576 dev and find questions it held one missing so surely, and of
+#                      206 generated questions their sheets do not answer 187 are still retried at once, 197 before (2026-12-29)
 
 
 def _marked(said: Answer, mark: float) -> Answer:
@@ -990,6 +993,17 @@ def heard_missing(missing: Mapping[str, float]) -> dict[str, float]:
     return {name: p for name, p in missing.items() if p >= MISSING_HEARD}
 
 
+def _warned_at_most(formula, mark: float, lowered: float) -> float:
+    """What an answer's mark is lowered to by what is read beside it once its lists have decided: the other answers set
+    against it, and the holding call's word under MISSING_SURE. An answer its lists hold likelier right than wrong
+    (``mark`` at the formula's ``erred`` or over) is warned of at most: its retry is offered, not run, since a retry's
+    answer takes its place unasked. Measured on all 94 answers of the 2,576 dev and find questions that were retried at
+    once, each of them asked of the retry (2026-12-29): of the 52 their own lists hold likelier wrong 7 were right and 26
+    are after the retry; of the 23 only other answers stood against 12 were right and 11 are; and of the 19 only the
+    holding call spoke against 16 were right and 7 are."""
+    return max(lowered, formula.erred) if mark >= formula.erred else lowered
+
+
 def _odds_against(mark: float, others: Sequence[float]) -> float:
     """An answer's probability once ``others`` stand against it, each at its mark: its odds over 1 and the sum of its own
     and all of theirs."""
@@ -1004,15 +1018,24 @@ def mark_stood(formula, alone: float, alike: bool, against: Sequence[float], ins
     an answer, by these very rules: the mark's fit reads every kept answer's level through it (training/marks/fit.py
     served), so what it counts is what is served."""
     beside = set_against(formula, alone, alike, against, instead)
-    mark = _odds_against(alone, beside) if beside else alone
+    mark = _warned_at_most(formula, alone, _odds_against(alone, beside)) if beside else alone
     heard = heard_missing(missing)
-    return mark * math.prod(1.0 - p for p in heard.values()) if heard else mark
+    return _less_missing(formula, mark, heard) if heard else mark
+
+
+def _less_missing(formula, mark: float, heard: Mapping[str, float]) -> float:
+    """An answer's mark times the probability that the sheet holds each thing the holding call is heard on; warned of at
+    most (_warned_at_most) where the call is not sure of one of them (MISSING_SURE)."""
+    lowered = mark * math.prod(1.0 - p for p in heard.values())
+    return lowered if max(heard.values()) >= MISSING_SURE else _warned_at_most(formula, mark, lowered)
 
 
 def _as_held(said: Answer, missing: dict[str, float]) -> Answer:
     """The answer marked by whether the sheet holds what is asked (closed.held_record): an answer to a question whose
     thing, whose one or whose time the sheet does not hold is not right, however well it was read, so its probability is
-    the mark times the probability that each is held. ``unheld`` names the likeliest missing where that alone warns.
+    the mark times the probability that each is held, warned of at most where the call is not sure (_less_missing).
+    ``unheld`` names the likeliest missing, the reason the mark then gives, unless the answer's lists alone hold it very
+    likely wrong.
     What every sheet is given is left out: counted, it took the highest level off 81 of 82 right answers that had it.
     What the call said is kept with the answer (Answer.stood), heard or not."""
     if said.mark is None:
@@ -1021,8 +1044,8 @@ def _as_held(said: Answer, missing: dict[str, float]) -> Answer:
     heard = heard_missing(missing)
     if not heard:
         return said
-    marked = _marked(said, said.mark * math.prod(1.0 - p for p in heard.values()))
-    return replace(marked, unheld=max(heard, key=lambda name: (heard[name], name)) if marked.kind != said.kind else "")
+    marked = _marked(said, _less_missing(mark_formula(), said.mark, heard))
+    return replace(marked, unheld=max(heard, key=lambda name: (heard[name], name)) if said.kind != ERRED else "")
 
 
 def _likeliest(own: Answer, others: list[Answer]) -> Answer:
@@ -1041,7 +1064,8 @@ def _likeliest(own: Answer, others: list[Answer]) -> Answer:
     what share followed the "over three-quarters of all unincorporated businesses", the stock list chose 19.4 at 0.951
     and the late one 0.1 at 0.959, which was served as likely correct. Counted on 3,148 readable questions, 11 of 143
     wrong answers given with no warning get one so, and 21 of 2,555 right ones (2026-12-27). An answer that is not
-    decided keeps its own mark, so none is retried for it.
+    decided keeps its own mark beside those. What stands against an answer warns of it and sends none to its retry
+    (_warned_at_most).
 
     What the mark read here is kept with the answer (Answer.stood): its mark alone, the other layouts' answers and what
     its own lists chose instead."""
@@ -1065,7 +1089,7 @@ def _likeliest(own: Answer, others: list[Answer]) -> Answer:
     stood = Stood(mark, against, tuple(one for one in said.instead if all(_differ(one.rows, other.rows) for other in against)), laid=said.stood.laid if said.stood else "")
     beside = set_against(mark_formula(), mark, said.alike, against, stood.instead)
     if beside:
-        mark = _odds_against(mark, tuple(other.mark for other in beside))
+        mark = _warned_at_most(mark_formula(), mark, _odds_against(mark, tuple(other.mark for other in beside)))
     elif not others:
         return replace(own, stood=stood)
     said = replace(_marked(said, mark), stood=stood)

@@ -314,10 +314,11 @@ def test_the_fit_reads_each_answer_as_it_was_served_once_its_lists_had_decided()
     it read, the counts a promotion is held to described the lists and not what is served, and fd/FD-0345, read right
     at 0.97 by all three lists, was served at 0.28 and retried at once (2026-12-29). A record keeps how its answer
     stood (stood_row) and the fit reads its level from that by the engine's own rule (answer.mark_stood): under the
-    cuts that marked the records every answer comes out at its record's own mark, level and list. Contrast: an answer
-    nothing stood beside, a rival of an answer that is not decided, and a thing the holding call is not heard on move
-    nothing. Negative: a record whose level its facts do not give is named, and one that keeps not how its answer
-    stood is refused."""
+    cuts that marked the records every answer comes out at its record's own mark, level and list. What stands against an
+    answer warns of it and sends none to its retry, but where the holding call is sure or the answer's own mark is under
+    the cut. Contrast: an answer nothing stood beside, a rival of an answer that is not decided, and a thing the holding
+    call is not heard on move nothing. Negative: a record whose level its facts do not give is named, and one that keeps
+    not how its answer stood is refused."""
     from types import SimpleNamespace
     from unittest.mock import patch
 
@@ -326,13 +327,15 @@ def test_the_fit_reads_each_answer_as_it_was_served_once_its_lists_had_decided()
 
     cuts = SimpleNamespace(erred=0.5, flag=0.8, sure=0.97)
     odds = lambda p: p / (1.0 - p)     # noqa: E731
-    rivalled, laid_out, lifted = odds(0.9) / (1.0 + sum((odds(0.9), odds(0.85)))), odds(0.7) / (1.0 + sum((odds(0.7), odds(0.6)))), odds(0.95) / (1.0 + sum((odds(0.95), odds(0.6))))
+    rivalled, doubted, lifted = odds(0.9) / (1.0 + sum((odds(0.9), odds(0.85)))), odds(0.4) / (1.0 + sum((odds(0.4), odds(0.3)))), odds(0.95) / (1.0 + sum((odds(0.95), odds(0.6))))
     listed = lambda mark, right=True: [{**_decision("stock", 0.0, right), "mark": mark}]     # noqa: E731
     kept = [_record("alone", "likely_correct", listed(0.9), mark=0.9, stood=_stood(0.9)),
             _record("another list chose another answer", "likely_wrong", listed(0.9), mark=rivalled, stood=_stood(0.9, instead=[0.85])),
             _record("not decided alone", "likely_wrong", listed(0.7), mark=0.7, stood=_stood(0.7, instead=[0.85])),
-            _record("another layout answers otherwise", "very_likely_wrong", listed(0.7), mark=laid_out, stood=_stood(0.7, against=[0.6])),
-            _record("the sheet seems not to hold it", "very_likely_wrong", listed(0.9), mark=0.9 * (1.0 - 0.7), stood=_stood(0.9, missing={"thing": 0.7, "whose": 0.2, "when": 0.0})),
+            _record("another layout answers otherwise", "likely_wrong", listed(0.9), mark=0.5, stood=_stood(0.9, against=[0.6, 0.9])),
+            _record("the sheet seems not to hold it", "likely_wrong", listed(0.9), mark=0.5, stood=_stood(0.9, missing={"thing": 0.7, "whose": 0.2, "when": 0.0})),
+            _record("the sheet does not hold it", "very_likely_wrong", listed(0.9), mark=0.9 * (1.0 - 0.95), stood=_stood(0.9, missing={"thing": 0.95, "whose": 0.2, "when": 0.0})),
+            _record("likelier wrong by its own list", "very_likely_wrong", listed(0.4), mark=doubted, stood=_stood(0.4, against=[0.3])),
             _record("the call is not heard", "likely_correct", listed(0.9), mark=0.9, stood=_stood(0.9, missing={"thing": 0.4})),
             _record("another layout's answer", "very_likely_correct", listed(0.6, right=False), mark=0.98, stood=_stood(0.98, laid="by item")),
             _record("marked by a better list", "likely_correct", listed(0.85), mark=lifted, stood=_stood(0.95, instead=[0.6])),
@@ -346,13 +349,13 @@ def test_the_fit_reads_each_answer_as_it_was_served_once_its_lists_had_decided()
             [(record["id"], LEVELS[answer[0]], record["level"]) for record, answer in zip(kept, given) if LEVELS[answer[0]] != record["level"]]
         assert [answer[4] for answer in given] == [record["mark"] for record in kept], "each answer at its record's own mark"
         assert fit.unlike(asked, cuts) == []
-        # the lists' marks alone, as every fit read them until 2026-12-29: four of the nine at another level than served
+        # the lists' marks alone, as every fit read them until 2026-12-29: five of the eleven at another level than served
         alone = [LEVELS[fit.level_of(kind, mark, cuts)] for _chosen, mark, kind in fit.listed(asked, marks, cuts)]
         assert [record["id"] for level, record in zip(alone, kept) if level != record["level"]] == [
-            "another list chose another answer", "another layout answers otherwise", "the sheet seems not to hold it", "another layout's answer"], alone
+            "another list chose another answer", "another layout answers otherwise", "the sheet seems not to hold it", "the sheet does not hold it", "another layout's answer"], alone
         # under other marks an answer its list marked moves with them, and one another layout gave stands as it was served
         lower = fit.served(asked, {key: 0.55 for key in marks}, cuts)
-        assert LEVELS[lower[0][0]] == "likely_wrong" and (LEVELS[lower[6][0]], lower[6][1], lower[6][4]) == ("very_likely_correct", True, 0.98)
+        assert LEVELS[lower[0][0]] == "likely_wrong" and (LEVELS[lower[8][0]], lower[8][1], lower[8][4]) == ("very_likely_correct", True, 0.98)
         # negative: a record whose level its own facts do not give, and one that keeps not how its answer stood
         assert fit.unlike([{**asked[1], "level": "likely_correct"}, asked[0]], cuts) == ["another list chose another answer"]
         bare = [{name: value for name, value in record.items() if name != "stood"} for record in kept[:1]]

@@ -645,7 +645,9 @@ Only the retry (step 8 below) runs a query a model wrote.
    fitted to give each mark, so it moves which answers carry a mark, not how many, and no answer its list holds likelier
    right than wrong is retried for that mark. The answer's level is of its mark once its lists have decided: set against
    what the sheet's other layouts answer and what its own lists chose instead, times the probability that the sheet
-   holds what is asked (`answer.mark_stood`). The answer keeps what that step read (`Answer.stood`), its records keep it,
+   holds what is asked (`answer.mark_stood`). What that step reads warns of an answer and sends none its lists hold
+   likelier right to its retry (`_warned_at_most`), but where the holding call is sure, at 0.9, that the sheet lacks
+   what is asked (`MISSING_SURE`). The answer keeps what that step read (`Answer.stood`), its records keep it,
    and the fit and the keep gate count every answer as it is served. It is never asked back for (owner, 2026-11-21). No other model is asked about the answer: the mark is known the moment the answer
    is. From 2026-11-26 to 2026-11-27 a second judge (Gemini 4 Neon) also set the mark, after the answer, and the
    question box waited for it (a median 4.8 s, up to 15 s, at release b47c950e's gate); the owner removed it

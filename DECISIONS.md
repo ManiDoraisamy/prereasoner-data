@@ -5,6 +5,63 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## What is read beside an answer warns of it and does not send it to its retry (2026-12-29)
+
+An answer under the mark's lowest cut is retried at once, and the retry's answer takes its place unasked. Since 63a825df
+(2026-12-28) two things read beside an answer, once its lists had decided, could bring it under that cut however sure its
+lists were: the answers the sheet's other layouts give or its own lists chose instead, and the holding call's word that the
+sheet lacks what is asked, which at one half or more always did. The comparison run on HiTab's test questions showed what
+that cost on the live engine: 32 of 500 answers retried at once, 21 of them right, 16 of these lost to the retry and none
+won.
+
+**Decision.**
+
+- **What is read beside an answer brings it to "likely wrong" at the lowest** (`engine/program/answer.py`
+  `_warned_at_most`, read by `mark_stood`, `_likeliest` and `_as_held` alike): the answer stays, warned of, with its Retry
+  on a click. An answer its own lists hold likelier wrong than right is retried at once as before.
+- **The holding call alone sends an answer to its retry where it is sure**: one thing missing at 0.9 or more
+  (`MISSING_SURE`). Under that it warns, and the mark's reason names what the sheet may not hold.
+- **The formula, its cuts and every first answer stand.** No mark becomes surer by the rule.
+
+**Measured before deciding.** All 94 answers of the 2,576 dev and find questions that were retried at once, each asked of
+the retry (the records' first answers against the retry's, graded alike):
+
+| what sent it to its retry | answers | right first | right after the retry |
+|---|---:|---:|---:|
+| its own mark | 52 | 7 | 26 |
+| only the other answers set against it | 23 | 12 | 11 |
+| only the holding call | 19 | 16 | 7 |
+
+Under the rule 53 of them are still retried at once, 8 of these right first and 26 after. The four counts of the 2,576, each
+answer at the level it is served (`training/marks/fit.py` reads the same rule):
+
+| | right | wrong |
+|---|---:|---:|
+| no warning | 2,168 -> 2,168 | 127 -> 127 |
+| warned of, with a Retry on a click | 130 -> 157 | 57 -> 71 |
+| retried at once | 35 -> 8 | 59 -> 45 |
+
+**Right but warned of rises, and that is what is wanted; the mark is no looser.** Those 27 right answers were replaced
+unasked, and now stay on screen with a Retry button. What a person sees in the end, the retry's answers in place: right 2,342
+-> 2,351 of 2,576; the retry makes a right answer wrong 16 -> 4 times and a wrong one right 25 -> 22 times. HiTab's dev
+sample alone (297), the kind of table that showed the fault: retried at once 19 -> 7, of these right first 6 -> 0 and right
+after 4 -> 1; right as served 246 -> 249.
+
+The dev and find sets hold no question their sheet does not answer, so the bound of the holding call was read on 206
+generated questions that name a thing, a one or a time their sheet lacks: retried at once 197 -> 187, warned of 3 -> 13, with
+no warning 6 -> 6. At a bound of 0.8 it is 192, and two more right answers are retried of the 2,576.
+
+**What it costs.** Three wrong answers the retry put right are now only warned of. Of the 105 questions that name a currency
+(`regress/sets/asked`), "how many orders are above 500 KWD?", over orders in four other currencies, was answered 0, retried,
+and told that the sheet has no rate for KWD; it now stays 0, "likely wrong", with its Retry.
+
+**Rejected.** Fitting the step's share: these sets hold no unanswerable question, so a fit unlearns the call (the entry
+below). Asking the retry and serving its answer only where a layout's answer agrees: a person waits for it, and what the
+engine shows first stays the engine's.
+
+**Consequences.** A record kept before this does not reproduce its answer's level under the rule, so the references and
+the find run are read again on this engine, from their recorded calls, and the mark's fit reads those.
+
 ## A site shows a session in the app's own page, opened by a token, not in a copy of it (2026-12-29)
 
 The first site to use the API's sessions drew its own chat from the replies: a list of messages, the mark's reason and the

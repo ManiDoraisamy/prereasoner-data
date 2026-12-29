@@ -12056,7 +12056,61 @@ def test_an_answer_keeps_how_it_stood_once_its_lists_had_decided() -> None:
     assert "Killed by column" not in loose.read_as and not loose.stood.laid and as_kept(loose, SimpleNamespace(erred=0.0, flag=0.3, sure=0.99)) == loose.mark
 
 
+def test_what_stands_beside_an_answer_warns_of_it_and_sends_none_to_its_retry() -> None:
+    """A very likely wrong answer is retried at once and the retry's takes its place, so a mark under the cut says the
+    written query is likelier right. Of the 94 answers retried at once of 2,576 dev and find questions that held where the
+    answer's own lists doubt it (7 of 52 right, 26 after the retry) and not where only what is read beside it does: one
+    (ht/ff4a04c8eaf1d881f6c6795fb320978a) was read right at 0.83 and served at 0.42 because three other layouts
+    answered otherwise, and "how did the match between Zwick and William Richley last" right at 0.77 and served at 0.18
+    because the holding call found no such match at 0.76 (28 of those 42 right, 18 after the retry; 2026-12-29). So the
+    other layouts' answers and an unsure holding call warn, and name what the sheet may not hold. Contrast: an answer its
+    own lists hold likelier wrong, and one whose thing the sheet surely lacks, are retried as before. Negative: nothing is
+    raised by it, and an answer is no surer for standing beside others."""
+    from types import SimpleNamespace
+
+    import engine.program.answer as path
+    from engine.program.answer import mark_stood
+    from engine.program.closed import marked_kind
+    cuts = SimpleNamespace(erred=0.5, flag=0.815, sure=0.977)     # about the promoted formula's
+    said = lambda alone, against=(), instead=(), missing=None: (lambda mark: (marked_kind(cuts, mark, False), mark))(mark_stood(cuts, alone, False, against, instead, missing or {}))     # noqa: E731
+    for alone, against, instead, missing in ((0.829, (0.74, 0.73, 0.21), (), {}), (0.81, (0.78,), (), {}), (0.9, (0.88,), (0.9, 0.8), {}), (0.77, (), (), {"whose": 0.76}),
+                                             (0.95, (), (), {"thing": 0.2, "whose": 0.61}), (0.55, (), (), {"thing": 0.82, "whose": 0.88}), (0.6, (0.9,), (), {"when": 0.55})):
+        assert said(alone, against, instead, missing) == (WARNED, cuts.erred), (alone, against, instead, missing)
+    # contrast: its own mark is under the cut, or the sheet surely lacks what is asked
+    for alone, against, missing in ((0.49, (), {}), (0.49, (0.3,), {}), (0.3, (), {"thing": 0.6}), (0.95, (), {"when": 0.9}), (0.98, (0.6,), {"thing": 0.77, "when": 0.98})):
+        kind, mark = said(alone, against, (), missing)
+        assert kind == ERRED and mark <= alone, (alone, against, missing, mark)
+    # negative: never surer, and what is not brought under the cut stays where it was brought
+    told = [(kind, round(mark, 6)) for kind, mark in (said(0.9), said(0.8, (0.6,)), said(0.98, (0.5,)))]
+    assert told == [(ANSWERED, 0.9), (WARNED, round(4.0 / 6.5, 6)), (ANSWERED, round(49.0 / 51.0, 6))], told
+    # as served: layouts that answer apart, and the holding call beside a reading
+    catalog = _catalog()
+    _marks_on_mass()
+    cuts = path.mark_formula()
+    t, amount = catalog.tables[0].id, Col(catalog.tables[0].id, 2)
+
+    def of_layouts(own, *others):
+        given = lambda figure, mark: path.Answer(kind=marked_kind(cuts, mark, False), program=Agg(SUM, amount, t), rows=((figure,),), read_as=f"the total {figure}", mass=mark, uncertain=(), listed_read_as=(f"the total {figure}",),     # noqa: E731
+                                                 listed_rows=(((figure,),),), listed_answers=(str(figure),), probabilities={}, tokens=1, listed_programs=(Agg(SUM, amount, t),), pick=0, mark=mark)
+        return path._likeliest(given(*own), [given(*other) for other in others])
+    apart = of_layouts((8.0, 0.74), (6.0, 0.73), (7.0, 0.72))     # 0.27 among the three
+    assert (apart.kind, apart.mark, apart.rows) == (WARNED, cuts.erred, ((8.0,),)) and [one.mark for one in apart.stood.against] == [0.73, 0.72], apart
+    doubted = of_layouts((8.0, 0.4), (6.0, 0.3))
+    assert doubted.kind == ERRED and doubted.rows == ((8.0,),) and doubted.mark < 0.4, doubted
+    asked = "How many enrolled in Birch Plan?"
+    reads = dict(pick='Enrolled on "Payments" where Organization is "Birch Plan"', form="listed values", shown="Enrolled", filter="Organization", value="Birch Plan")
+    unsure, _bodies = _asked_of_notes(asked, PAYMENTS, held={"held_whose": {"missing": 0.8, "held": 0.2}}, **reads)
+    sure, _bodies = _asked_of_notes(asked, PAYMENTS, held={"held_whose": {"missing": 0.93, "held": 0.07}}, **reads)
+    assert (unsure.kind, unsure.mark, unsure.unheld) == (WARNED, cuts.erred, "whose") and unsure.pick is not None, unsure
+    assert (sure.kind, sure.unheld) == (ERRED, "whose") and sure.rows == unsure.rows, sure
+    # a warned answer the call doubts too names what the sheet may not hold; one its lists hold likelier wrong names its reading
+    warned, _bodies = _asked_of_notes(asked, PAYMENTS, mark=0.6, held={"held_whose": {"missing": 0.8, "held": 0.2}}, **reads)
+    erred, _bodies = _asked_of_notes(asked, PAYMENTS, mark=0.3, held={"held_whose": {"missing": 0.8, "held": 0.2}}, **reads)
+    assert (warned.kind, warned.unheld) == (WARNED, "whose") and (erred.kind, erred.unheld) == (ERRED, ""), (warned.kind, warned.unheld, erred.kind, erred.unheld)
+
+
 TESTS = [
+    test_what_stands_beside_an_answer_warns_of_it_and_sends_none_to_its_retry,
     test_a_line_that_adds_up_others_is_asked_by_its_name_at_the_loading, test_a_line_kept_in_its_list_leaves_others_to_be_asked_of, test_a_line_the_sheet_holds_a_record_is_one_where_the_loading_lays_it_out_anew, test_a_label_alone_on_its_line_is_asked_at_the_loading_whether_it_heads_the_lines_under_it,
     test_a_figure_for_each_heading_is_of_its_lines_and_not_of_their_total,
     test_a_figure_asked_of_the_top_group_stands_first_in_its_answer, test_a_label_holding_a_digit_is_no_number,
