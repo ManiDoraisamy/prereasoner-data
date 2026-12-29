@@ -164,6 +164,30 @@ def _tables(ds: Path) -> list[dict]:
     return tables
 
 
+def _saved_references(tables: list[dict]) -> list:
+    """Two references an account might have saved for ``tables``, as engine/master.relevant_tables adds them to a request
+    whose columns they join: of the first table whose lines repeat names, the two columns that hold the most different ones,
+    a line for each name with a kind and an amount of its own, or a rank, a least amount and a percentage. None for a
+    workbook whose lines repeat no names."""
+    from engine.tables import table_from_rows
+
+    heads = (("kind", "estimated amount"), ("rank", "minimum order", "discount percent"))
+    kinds = ("Standard", "Premium", "Seasonal")
+    figures = {"kind": lambda at: kinds[at % 3], "estimated amount": lambda at: 12.5 + 7 * at,
+               "rank": lambda at: at + 1, "minimum order": lambda at: 250 * at, "discount percent": lambda at: 5 * (at % 4)}
+    for table in tables:
+        repeated = []
+        for at, name in enumerate(table["columns"]):
+            cells = [text for row in table["rows"] if at < len(row) and (text := str(row[at] or "").strip())]
+            texts = sorted({text for text in cells if sum(map(str.isalpha, text)) * 2 > len(text)})
+            if 1 < len(texts) <= 60 and len(texts) < len(cells):
+                repeated.append((len(texts), name, texts))
+        if repeated:
+            return [table_from_rows(name, [name, *more], [[text, *(figures[head](at) for head in more)] for at, text in enumerate(texts)])
+                    for (_many, name, texts), more in zip(sorted(repeated, reverse=True), heads)]
+    return []
+
+
 def _scalar(res):
     rows = ((res or {}).get("result") or {}).get(
         "rows"
@@ -3804,7 +3828,7 @@ def main() -> int:
     if unknown_modes:
         raise ValueError(f"unknown EVAL_EXECUTION_MODES: {sorted(unknown_modes)}")
 
-    def serve(tables, question, *, schema, decomposition=None):
+    def serve(tables, question, *, schema, decomposition=None, modes=modes):
         responses = []
         for mode in modes:
             requested_mode = None if mode == "default" else mode
@@ -3929,6 +3953,7 @@ def main() -> int:
             if decomposition_path.exists()
             else None
         )
+        asked = [(prompt, want, kind == "world+fx", decomposition, False)]
         res = serve(
             _tables(ds), prompt, schema=schema, decomposition=decomposition
         )
@@ -3955,6 +3980,7 @@ def main() -> int:
                     f"(requires a separate authenticated browser result; not verified here)"
                 )
                 continue
+            asked.append((question, expected, fx, None, True))
             follow = serve(_tables(ds), question, schema=schema)
             answer = _scalar(follow)
             print(
@@ -3963,6 +3989,17 @@ def main() -> int:
             reason = grade_answer(follow, expected, fx=fx, followup=True)
             if reason:
                 fails.append(f"{name} follow-up {question!r}: {reason}")
+
+        # BESIDE SAVED REFERENCES. An account's references come with every request whose columns they join, and no suite
+        # asked these questions beside any: in the browser test of 2026-12-29 "total amount of GBP orders in Europe" was
+        # 1,889.31 for 810 in an account that has two. What the references say answers none of them, so each answer stands.
+        saved = _saved_references(_tables(ds))
+        for question, expected, fx, plan, followup in asked if saved else ():
+            beside = serve([*_tables(ds), *saved], question, schema=schema, decomposition=plan, modes=modes[-1:])
+            print(f"{name}: beside saved references {question!r} -> {_scalar(beside)} (exp {'~' if fx else ''}{expected})")
+            reason = grade_answer(beside, expected, fx=fx, followup=followup)
+            if reason:
+                fails.append(f"{name} beside saved references {question!r}: {reason}")
 
     if os.environ.get("EVAL_REPORT"):
         Path(os.environ["EVAL_REPORT"]).write_text(
