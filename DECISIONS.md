@@ -146,6 +146,59 @@ is loaded: which one is needed, and of what, is the question's.
 question; one month or one thing alone set tab against tab, which is a figure of two tables (the entry above); a thing two
 tabs write in different words; a total under a condition on the other tab's dates.
 
+## A figure of the things another tab names is asked of each thing once, or again for every line (2026-12-30)
+
+"What is the average age of the members who came to yoga?" over a tab of visits and one of members was 40.25 for 42.33, likely correct. The age stands
+on the members' tab, each visit reaches it through the member's name, and the one who came twice counted twice. "What is the total salary of everyone who
+took a holiday?" was 230,000 for 141,000; there the right answer stood on no list, and the choice said none of these at 0.96. "How much did the visits of
+November bring in?" is the other reading, though the fee stands with the class: each visit brings it in again. The fault is as old as the columns a key
+brings beside a line; every link found between two tabs gives it more room.
+
+**Decision.** A figure that a second line naming the same thing would change (a total, an average, a rate, a median, a percentile, a deviation:
+`language.READ_ONCE`) can read each thing once: `once`, on Agg, Rank, Breakdown and Groups, is the column that names the thing. Where a listed figure is
+worked out of nothing but what another tab holds of the things one key names, and two lines name one thing (`Catalog.thing_key`), the same figure of each
+thing once stands behind it on the list, if its answer is another (`answer._with_things_once`). One question in the call beside the choice asks which of
+the two is meant (`closed.ONCE_QUESTION`, one for each fact read), and its answer divides what the choice gave the two. A workbook with no such pair on a
+list is asked nothing more.
+
+The query is the figure's own, over a derived table with one row for each thing of a group (`lowering._over_things`). Both programs run it: the stages
+behind the lines a query keeps are one function now, for a plain query and for one over groups (`engine/deterministic/lower.py` `_worked_out`). The sheets
+list the things once ("each Name, Salary once"), and the answer's line ends "each Name counted once". No formula is claimed for it.
+
+**Measured.** Twenty-eight questions over four invented workbooks of two linked tabs, written before the change was designed, eight of them for a figure of the
+lines themselves (`regress/sets/asked/2026-12-30-things-another-tab-names.jsonl`), as served: the live engine has 19 right, this change 24; the eight stay right.
+One wrong answer carries no warning before and one after, another one: "the average price of the products that sold more than 5 units" was 26.75 under a warning
+and is 49.5 without, because the limit is held to each sale. "What do the members who spent over 100 minutes with us pay a month altogether?" was right by its
+retry and is wrong under a warning. What a thing's lines come to (the entry above) mends both: with it 26 are right. The one without a warning then is "How much
+stock is left of the products that were ordered more than twice?", told for each product instead of in all. The question's words were chosen on 52 other phrases
+in four languages, of which 51 are read as they are meant. The 876 practice questions of fresh dev, messy and two tabs send the very calls they sent.
+
+**Rejected.** The different values of the fact (AVG(DISTINCT salary)): two people of one salary would count once. Reading every such figure of each thing
+once: a visit's fee, a sale's price are brought in by every line.
+
+## A question is asked alike on every day: an amount at the day's exchange rate is told by what it is, and to the cent (2026-12-30)
+
+"Total amount for all European countries in GBP" over the demo sheet of orders was the one total on 29 of 30 days' rates and a figure for each country, under a
+warning, on those of 29 December 2026, with nothing on the sheet changed. An amount without a day of its own is read at the rate of the day it is asked on, and
+its digits, five and more of them, stood in what the closed questions are asked. By the digits alone the choice held the same two readings at 0.97 against 0.02
+on one day and at 0.36 against 0.61 on another.
+
+**Decision.** Such an amount is told by what it is where a column is told by examples, "180 USD in GBP" (`CatalogTable.told`), and to the cent where its line or
+an answer is shown (`closed._in_cents`, `preview`, `_at_days_rate`; which figures are such amounts says `language.is_an_amount`). The answer served keeps its
+digits. What no day changes stands by its digits as before: an amount in that currency already, one read at its own past day's rate or at the sheet's, a share.
+The digits stood in ten places: a column's examples in the workbook's record, the values a condition is offered, the records of signed amounts, of a unit's
+cells, of a table's sides and of scales, an answer's preview, the sheet as the holding question sees it, and the lines shown beside the reading and the choice.
+Of the knowledgebase only the exchange rates are refreshed by a timer; and today's date stands in no closed question.
+
+**Measured.** The demo question on thirty days' rates: the one total on 29 before, on 30 now. Twenty-eight questions that name a currency on four days, 112
+askings: very likely correct 100 before and 99 now, likely correct 4 and 5, very likely wrong 5 and 5, no answer 3 and 3. The 105 kept currency questions, asked
+the same evening of both: 101 right before and 102 now, none wrong without a warning; the 67 over several currencies: the same answers, no level moved. A
+made-up reader that wants every figure in pounds or dollars was asked 2,225 closed questions over a workbook of four tabs on two days' rates: 234 of them
+differ, all in the digits of amounts and nothing else (`tests/test_random_readings.py` asks a part of them). The live question families are asked on two days:
+34 questions, right on both.
+
+**Rejected.** No digits at all, every such amount told by what it is in the lines and the answers too: of 28 answers 3 were very likely correct, for 25.
+
 ## A line's one amount is one, whichever of several columns the sheet writes it in (2026-12-29)
 
 A bank's list writes what goes out in one column and what comes in in another. So do a ledger's "Debit" and "Credit", a
