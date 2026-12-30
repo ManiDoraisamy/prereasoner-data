@@ -32,7 +32,7 @@ from engine.program.language import InHours, needed_sides, one_by_one, part_of_i
 from engine.program.semantics import cell_time
 from engine.program.semantics import cell_seconds
 from engine.program.semantics import holds_words, lists_item, part_sought, spaced
-from engine.sheet.arranged import ARRANGED_SHEETS, Layout, Step
+from engine.sheet.arranged import ARRANGED_SHEETS, Layout, Step, gathered_name
 from engine.program.semantics import band_of, bands_named, day_group, width_band
 from engine.program.quantities import DAYS, HOURS, MINUTES, SECONDS, span_seconds, steps
 from engine.sheet.compiler import NOTE_MARK, PART_MARK, SECTION_MARK
@@ -124,6 +124,7 @@ class CatalogTable:
         self.tallies: frozenset[int] = frozenset() if read is None else read.tallies     # the positions of the columns whose numbers are no money, where the lines name their currency (engine/program/answer.py tallies_of)
         self.told: dict[int, list[str | None]] = {}      # {position of an amount read at the exchange rate of the day the question is asked on: its cells as every closed question is told them, by what they are and never by that day's figure} (engine/program/connected.py _told)
         self.units: dict[int, int] = {}      # {position: a number column's own power of ten} where the table's columns differ ("GDP (billion USD)" beside "Population (millions)"); scale_of
+        self.unread: dict[int, list[str | None]] = {} if read is None else dict(read.unread)     # {position of a column this form of its workbook reads nothing of: its cells, as its sheets still show them} (engine/program/rolled.py)
         self.first = 0 if layout is None else layout.own      # of a table laid out by its cells, or by the items of those, the sheet column from which on its columns are each cell's own, not its line's (Layout.own); 0 of any other
         if read is not None:
             if len(read.lines) != len(self.lines) or len(read.texts) > len(table.columns):
@@ -191,11 +192,17 @@ class CatalogTable:
         of it (index.index_of), so a program of the one is a program of the other. The tab of a table laid out anew is
         called after the one it lays out, and so is what its step says of that one (Layout.titled)."""
         at = self.tab_position
-        if self.layout is not None and self.layout.tab in names:
+        if self.layout is not None and self.layout.tabs:
+            names = {**names, self.table.tab: gathered_name(self.layout.titled(names).tabs, self.layout.by)}
+        elif self.layout is not None and self.layout.tab in names:
             names = {**names, self.table.tab: names[self.layout.tab] + self.table.tab.removeprefix(self.layout.tab)}
-        if at is None and names.get(self.table.tab, self.table.tab) == self.table.tab:
+        rolled = {column.position: replace(column, **{part: getattr(column, part).replace(said.format(tab), said.format(name), 1) for part, said in (("name", " in {}"), ("rolled", 'rows of "{}"'))})
+                  for tab, name in names.items() if tab != name for column in self.table.columns if f'rows of "{tab}"' in column.rolled}
+        if at is None and names.get(self.table.tab, self.table.tab) == self.table.tab and not rolled:
             return self
         shown = copy.copy(self)
+        if rolled:      # what another tab's rows come to, that tab by its name (engine/program/rolled.py)
+            shown.table = replace(self.table, columns=[rolled.get(column.position, column) for column in self.table.columns])
         shown.of, shown.names = self, names
         shown.layout = None if self.layout is None else self.layout.titled(names)
         for held in ("tabs", "sheets", "spelling", "written_spelling"):     # what a tab's name stands in
@@ -203,7 +210,7 @@ class CatalogTable:
         if at is not None and not self.table.columns[at].name:
             held = {column.name.casefold() for column in self.table.columns}
             header = next((name for name in TAB_HEADERS if name.casefold() not in held), "")
-            shown.table = replace(self.table, columns=[replace(column, name=header) if column.position == at else column for column in self.table.columns])
+            shown.table = replace(shown.table, columns=[replace(column, name=header) if column.position == at else column for column in shown.table.columns])
         return shown
 
     def _tabs_named(self, spelling: dict[int, dict[str, str]]) -> dict[int, dict[str, str]]:
@@ -403,7 +410,10 @@ class CatalogTable:
     @cached_property
     def sheets(self) -> tuple[str, ...]:
         """The request's sheets whose lines this table holds, in their order: its own tab, each of the tabs alike it
-        merges (engine/sheet/families.py), or, of a table laid out anew, the tab of the table it lays out."""
+        merges (engine/sheet/families.py), or, of a table laid out anew, the tab of the table it lays out, and of one
+        gathered from several tabs those."""
+        if self.layout is not None and self.layout.tabs:
+            return self.layout.tabs
         held = self.tabs if self.kind == KIND_FAMILY else ()
         return held or (self.tab if self.layout is None else self.names.get(self.layout.tab, self.layout.tab),)
 
@@ -415,7 +425,7 @@ class CatalogTable:
     @property
     def merges_tabs(self) -> bool:
         """Whether this table merges tabs alike, rather than the blocks of one."""
-        return len(self.sheets) > 1
+        return self.kind == KIND_FAMILY and len(self.sheets) > 1
 
     def holds_notes(self, position: int) -> bool:
         """Whether a column holds the notes that another's cells are signed with (compiler._notes_told)."""
@@ -1900,6 +1910,10 @@ class Catalog:
         holds no moment."""
         table = self.table(column.table)
         return column.position in table.time_columns and table.is_date_column(column.position)
+
+    def amounts_put(self) -> dict[Col, Col]:
+        """{a column of amounts: the column that holds each of them put in the currency a question names (conversions)}."""
+        return {Col(table_id, rates.amount): Col(table_id, position) for (table_id, position), rates in self.conversions.items()}
 
     def reached(self, column: Col) -> bool:
         """Whether ``column`` is one the request's links reach in the knowledgebase ("city → country", "amount →

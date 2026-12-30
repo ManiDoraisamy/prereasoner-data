@@ -9,7 +9,7 @@ import json
 from collections import Counter
 from dataclasses import dataclass, fields, is_dataclass, replace
 from datetime import date, timedelta
-from typing import Callable, Iterable, Sequence, TypeAlias
+from typing import Callable, Iterable, Mapping, Sequence, TypeAlias
 
 from engine.numeric import hundredth
 from engine.program.names import (MIN, MAX, CELL_AGGREGATES, ORDER_ENDS, SUM, A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, BEFORE, BETWEEN, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, GT, LT, EVERY, EVERY_COLUMN, IS, NO, QUANTIFIERS, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_ORDER, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, FIRST, LAST, LOWEST, AGG, AGGREGATES, ANCHORS, ANYWHERE, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, LONGEST_RUN, RUN, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, HIGHEST,
@@ -3225,6 +3225,15 @@ def is_an_amount(figure: object, of: Callable[[Col], bool]) -> bool:
     if figure is None or isinstance(figure, (Check, Groups, Show)):
         return False
     return any(map(of, measure_columns(figure)))
+
+
+def with_columns(node: object, put_in: Mapping[Col, Col]) -> object:
+    """A figure of a line, or any part of a program, with each column ``put_in`` names read as the one it gives."""
+    if isinstance(node, Col):
+        return put_in.get(node, node)
+    if isinstance(node, tuple):
+        return tuple(with_columns(held, put_in) for held in node)
+    return replace(node, **{field.name: with_columns(getattr(node, field.name), put_in) for field in fields(node)}) if is_dataclass(node) else node
 
 
 def of_any_table(node: object, table_id: str, header: Callable[[Col], object], left_out: Callable[[object], bool] = lambda held: False) -> object:

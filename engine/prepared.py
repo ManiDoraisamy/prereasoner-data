@@ -674,6 +674,7 @@ class RequestDatabase:
         self.connection = connect()
         self._base = base
         self.active_sheet = active_sheet
+        self.whole = None                    # the whole question of a compound one, whose parts are read on this database (engine/knowledge.py)
         self._workbook = None                # (workbook identity, its preparation): the request's own (prepared_workbook)
         self._program = None                 # (workbook identity, the own-data path's tables on this database)
         self._answers = {}                   # (workbook identity, question) -> the own-data path's answer
@@ -761,12 +762,16 @@ class RequestDatabase:
     # ---- the own-data path ----
     def program_tables(self, key, catalog):
         """The own-data path's tables of the workbook ``key`` (``prepared_workbook``) on this database, over its
-        ``catalog`` (engine/program/store.py RequestTables), each loaded on first use. A request reads one workbook."""
+        ``catalog`` (engine/program/store.py RequestTables), each loaded on first use. A request reads one workbook, in the
+        one form its question needs (``whole``); an evaluator's questions share a database, and one that reads another form
+        of the workbook (what another tab's rows come to) has its tables on a connection of its own."""
         from engine.program.store import RequestTables
         if self._program is None:
             self._program = (key, RequestTables(catalog, self.connection))
         elif self._program[0] != key:
-            raise ValueError("a request's database holds the program tables of one workbook")
+            if self.served:
+                raise ValueError("a request's database holds the program tables of one workbook")
+            return RequestTables(catalog)
         return self._program[1]
 
     @property
@@ -1572,6 +1577,28 @@ def connected_workbook(key, prepared, links, connection, target=None, said=None,
         connected = prepare_catalog(catalog, prepared.typed, linked_columns(placed), prepared.scales, prepared.groups, prepared.arranged, prepared.nones, prepared.leftovers, prepared.named, prepared.units, prepared.tallies)
     _keep_workbook(identity, connected, sum(len(table.lines) * len(table.columns) for table in catalog.tables), of=key)
     return identity, connected
+
+
+def worked_workbook(key, prepared, totals, of, gathered=None):
+    """(identity, preparation) of the workbook ``key`` (a connected form of ``of``, or itself) with what one tab's rows come
+    to for each row of another, or for each line of the table a question needs ``gathered`` from several tabs (``totals``:
+    engine/program/closed.py Rolled, Gathered; engine/program/rolled.py). Kept with its workbook as its connected forms are
+    (_keep_workbook). The workbook's own (key, preparation) where it gains no column."""
+    from engine.program.answer import prepare_catalog
+    from engine.program.rolled import rolled
+    identity = hashlib.sha256(json.dumps([key, [repr(one) for one in totals], repr(gathered)]).encode("utf-8")).hexdigest()
+    with _WORKBOOKS_LOCK:
+        held = _WORKBOOKS.get(identity)
+        if held is not None:
+            _WORKBOOKS.move_to_end(identity)
+            return identity, held[0]
+    with request_timing.span("prepare_worked"):
+        catalog = rolled(prepared.catalog, totals, gathered)
+        if catalog is prepared.catalog:
+            return key, prepared
+        form = prepare_catalog(catalog, prepared.typed, prepared.linked, prepared.scales, prepared.groups, prepared.arranged, prepared.nones, prepared.leftovers, prepared.named, prepared.units, prepared.tallies)
+    _keep_workbook(identity, form, sum(len(table.lines) * len(table.columns) for table in catalog.tables), of=of)
+    return identity, form
 
 
 # ---------------------------------------------------------------------------------------------------------------

@@ -308,7 +308,7 @@ def _position_cells(table: CatalogTable, positions) -> list[list]:
     for i in range(len(table.lines)):
         row = []
         for position in positions:
-            row.extend((table.written[position][i], table.folds[position][i], table.numbers[position][i], table.days[position][i]))
+            row.extend((table.unread.get(position, table.written[position])[i], table.folds[position][i], table.numbers[position][i], table.days[position][i]))
             if position in words:
                 row.append(words[position][i])
             if position in characters:

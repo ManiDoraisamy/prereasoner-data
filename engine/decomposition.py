@@ -530,6 +530,8 @@ def _leaf_readings(planner, slug, node, tables, *, feeds_cross: bool, question: 
                     # calculation lowers to one, engine/deterministic/lower.py lower_calculation)
                     **{field: names[getattr(view, field)]
                        for field in ("source", "left", "right") if hasattr(view, field)},
+                    # and the stages whose rows a figure of its lines is added up of
+                    **({"beside": tuple(names.get(name, name) for name in view.beside)} if getattr(view, "beside", ()) else {}),
                 )
                 for view in child.views
             ),

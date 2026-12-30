@@ -203,6 +203,7 @@ def test_the_serving_entry_point_carries_the_proposal_to_the_decomposition():
     planner layers directly. Assert the real entry point's contract."""
     import contextlib
     import inspect
+    import types
 
     from engine import knowledge
     from engine.knowledge import KnowledgeReasoner
@@ -225,10 +226,13 @@ def test_the_serving_entry_point_carries_the_proposal_to_the_decomposition():
     reasoner = KnowledgeReasoner.__new__(KnowledgeReasoner)
     reasoner.qw = _Qw()
     proposal = {"subquestions": [], "merges": [], "output": "x", "grain": "one row"}
+    database = types.SimpleNamespace()
     with patch.object(knowledge, "request_database", contextlib.nullcontext), \
+            patch.object(knowledge, "current_database", lambda: database), \
             patch.object(KnowledgeReasoner, "_decomposed", decomposed):
         reasoner.serve([], "top 3 x and top 2 y", "c_" + "0" * 32, decomposition=proposal)
     assert forwarded.get("decomposition") is proposal
+    assert database.whole == "top 3 x and top 2 y", "its parts are read over the one form of the workbook the whole question needs"
 
 
 def test_a_decomposed_answer_heads_each_figure_by_what_it_computes():

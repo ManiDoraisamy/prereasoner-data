@@ -58,6 +58,9 @@ class Column:
     numbers: what the workbook's loading read its whole numbers with a mark between them to be (lists.NUMBERS), empty where they are one number or it was not asked.
     marks: each mark that tells some of its cells from the others, with where in the cell it stands (values.cell_marks).
     of: the positions of the columns whose cells it is read from: one for a figure or a word of that column's cells and for what a note says of them (engine/sheet/compiler.py), two for a person's first and last name as one (engine/sheet/full_names.py), those a line's one amount stands in one of (either); empty for a column of the sheet's own.
+    rolled: of a column worked out for each row from the rows of another tab that name it, what of them it holds, in words (engine/program/rolled.py); empty for every other.
+    adds_up: of such a column, the columns of that tab whose figures it adds up, each as (its table, its position); empty where it counts the rows.
+    rows_of: of such a column, that tab's table.
     times: what the times it writes say ("4:08", "8:15 AM"; names.TIMES_SAY), empty where it writes none or nothing tells.
     no_year: whether its days are written without a year ("February 21"), and stand in one of no meaning (compiler._days_without_year).
     sent: the name an importer gave it by its letter ("Column F", Grid.letters), which the request's table has for it whatever the sheet's own header says; empty where the importer found the header.
@@ -85,6 +88,9 @@ class Column:
     times: str = ""
     no_year: bool = False
     of: tuple[int, ...] = ()
+    rolled: str = ""
+    adds_up: tuple[tuple[str, int], ...] = ()
+    rows_of: str = ""
     currencies: bool = False
     either: bool = False
     sure: float = 1.0

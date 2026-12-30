@@ -415,7 +415,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
     for link in links:
         if link.table_id not in copies:
             own = catalog.table(link.table_id)
-            copies[link.table_id] = CatalogTable(own.id, _own_copy(own.table), own.kind, own.adds_twice, own.knowledgebase, read=own)
+            copies[link.table_id] = CatalogTable(own.id, own_copy(own.table), own.kind, own.adds_twice, own.knowledgebase, read=own)
     known = {table.id: set(table.knowledgebase) for table in catalog.tables}     # CatalogTable.knowledgebase, as columns are added
     plain = Catalog([copies.get(table.id, table) for table in catalog.tables], catalog.name, said=catalog.said)
     order = [r for r, link in enumerate(links) if not isinstance(link, Upload)]
@@ -475,7 +475,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                 if not cells or restated is not None or (q in known[link.other] and column.kind == V_NUMBER and
                                                          _measures(held, (column.path or (column.name,))[-1], cells)):
                     continue
-                filled, seen = _place(held, position, cells)
+                filled, seen = place(held, position, cells)
                 holds[(link.table_id, position)] = (link.other, q)
                 through[(link.table_id, position)] = (link.position, link.other, q)
                 if q in known[link.other]:
@@ -512,7 +512,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
             if not cells or (isinstance(link, Link) and (_restates(held, cells, column.path[-1]) is not None or
                                                          (column.kind == V_NUMBER and _measures(held, column.path[-1], cells)))):
                 continue
-            filled, seen = _place(held, position, cells)
+            filled, seen = place(held, position, cells)
             if isinstance(link, Link):
                 known[link.table_id].add(position)
                 starts[(link.table_id, position)] = (link.position, link.entity_table or link.world_type, link.position)
@@ -573,14 +573,14 @@ def _name_reached_keys(plain: Catalog, parents: dict, through: dict, restating: 
             if restated is not None:
                 added = restating.setdefault((table_id, restated, other), (key, named)) == (key, named) or added
                 continue
-            place = len(held.table.columns)
-            filled, seen = _place(held, place, cells)
-            holds[(table_id, place)] = (other, named)
-            through[(table_id, place)] = (key, other, named)
+            added_at = len(held.table.columns)
+            filled, seen = place(held, added_at, cells)
+            holds[(table_id, added_at)] = (other, named)
+            through[(table_id, added_at)] = (key, other, named)
             if named in known[other]:
-                known[table_id].add(place)
+                known[table_id].add(added_at)
             path = (held.table.columns[key].name, *(column.path if column.path and column.col == -1 else (column.name,)))
-            held.table.columns.append(Column(place, -1, "", ARROW.join(path), path=path, role=column.role, kind=column.kind, format_kind=column.format_kind,
+            held.table.columns.append(Column(added_at, -1, "", ARROW.join(path), path=path, role=column.role, kind=column.kind, format_kind=column.format_kind,
                                              unit=column.unit, filled=filled, distinct=len(seen), items=column.items, marks=column.marks))
             added = True
         if not added:
@@ -680,8 +680,8 @@ def amounts_read(catalog: Catalog, program, wanted=None, missed: Mapping | None 
     An amount is in the currency its conversion reads it in; in the one the sheet says of its column; or, where each line
     gives its own, in a column beside it or in the amount's own cell, in those of the lines the program reads. A column a
     key reaches is what the sheet says of the column it holds, one of a table laid out anew what it says of the columns of
-    numbers it was laid out from, and one the engine reads from one of several columns (Column.either) is in the currencies
-    of those. The answer is in the currency of the amounts its figure, its order or its names come of: those a condition
+    numbers it was laid out from, one the engine reads from one of several columns (Column.either) is in the currencies
+    of those, and what another tab's rows come to (Column.rolled) in those of the amounts it adds up. The answer is in the currency of the amounts its figure, its order or its names come of: those a condition
     alone reads are limits, and stand for it only where it reads no other."""
     from engine.program.index import index_of
     from engine.program.language import Condition, Equals, NotEquals, OneOf, Rank, answer_type_of, columns_of, conditions_of
@@ -707,6 +707,8 @@ def amounts_read(catalog: Catalog, program, wanted=None, missed: Mapping | None 
         layout, held = catalog.table(column.table).layout, held_at(column)
         if layout is None:
             return {CURRENCY_OWN if held.position in index_of(catalog.table(held.table)).money_apart else wanted.said.get(held, NONE)} - {NONE}
+        if layout.tabs:     # gathered from several tabs: what names its lines, and beside it what their rows come to
+            return set()
         laid = next((table.id for table in catalog.tables if table.layout is None and (table.tab, table.table.index) == (layout.tab, layout.index)), None)
         return {code for held, code in wanted.said.items() if held.table == laid} - {NONE}
 
@@ -721,25 +723,26 @@ def amounts_read(catalog: Catalog, program, wanted=None, missed: Mapping | None 
         read = _read_mask(program, table.id, table, set()) or table.data_mask
         return {CURRENCY_UNSAID if text == UNSAID else text.strip().upper() for i, text in enumerate(table.texts[at]) if read >> i & 1 and text and table.numbers[column.position][i] is not None}
 
-    def codes_of(column: Col) -> set[str]:
-        """The currencies the amounts of a column of numbers are in, nothing where it holds no money: of a line's one amount, those of the columns it stands in one of."""
+    def worked_of(column: Col) -> list[Col]:
+        """The columns a figure the engine worked out for each line comes of, those of the tab whose rows it adds up or of the
+        line it is read from (Column.rolled, either); the column itself where it is none."""
         made = catalog.table(column.table).columns[column.position]
-        if made.either:
-            return {code for position in made.of for code in codes_of(Col(column.table, position))}
+        of = [Col(*held) for held in made.adds_up] if made.rolled else [Col(column.table, position) for position in made.of] if made.either else None
+        return [column] if of is None else [held for one in of for held in worked_of(one)]
+
+    def codes_of(column: Col) -> set[str]:
+        """The currencies the amounts of one of the sheet's own columns, or of one read in another currency, are in; nothing where it holds no money."""
+        rates = catalog.conversions.get((column.table, column.position))
+        if rates is not None:
+            return {rates.target}
+        if catalog.column_kind(column) != V_NUMBER or column.position in catalog.table(column.table).knowledgebase:
+            return set()
         return {code for told in said_of(column) for code in (codes_read(column) if told == CURRENCY_OWN and catalog.table(column.table).layout is None else (told,))}
 
-    units: dict[Col, set[str]] = {}     # each amount it reads: the currencies it is in
-    converted = set()
     peers = {Col(rank.table, position) for rank in _parts(program, Rank) for position in rank.peers}
-    for column in columns_of(program, by_value=True) | peers:
-        rates = catalog.conversions.get((column.table, column.position)) if column.position >= 0 else None
-        if rates is not None:
-            units[column] = {rates.target}
-            converted.add(column)
-        elif column.position >= 0 and catalog.column_kind(column) == V_NUMBER and column.position not in catalog.table(column.table).knowledgebase:
-            codes = codes_of(column)
-            if codes:
-                units[column] = codes
+    comes_of = {column: [held for held in worked_of(column) if codes_of(held)] for column in columns_of(program, by_value=True) | peers if column.position >= 0}
+    units = {column: set().union(*map(codes_of, of)) for column, of in comes_of.items() if of}     # each amount it reads: the currencies it is in
+    converted = {column for column in units if any((held.table, held.position) in catalog.conversions for held in comes_of[column])}
     limits = {column for condition in _parts(program, Condition) for column in _parts(condition, Col)} & units.keys()
     answering = (peers | set(_parts(program, Col, Condition))) & units.keys() or units.keys()
     others = {column for column in answering if units[column] != {wanted.asked}}
@@ -764,9 +767,9 @@ def _parts(node, kind, apart: type | None = None) -> list:
     return [part for held in node for part in _parts(held, kind, apart)] if isinstance(node, (tuple, list, frozenset)) else []
 
 
-def _own_copy(table: Table) -> Table:
-    """``table`` as connect may add columns to it without changing it: its own list of columns and its own lines, each
-    line's cells its own dict. The columns, the cells and every other part are the table's own, which connect never
+def own_copy(table: Table) -> Table:
+    """``table`` as connect and rolled.rolled may add columns to it without changing it: its own list of columns and its own lines, each
+    line's cells its own dict. The columns, the cells and every other part are the table's own, which neither
     changes; a line the table holds twice is copied once. A deep copy of the 2 MB childcare sheet took 6 of connect's
     13 s (fresh dev FD-0335, 2026-12-12)."""
     copied: dict[int, Line] = {}
@@ -830,7 +833,7 @@ def _measures(held: CatalogTable, name: str, cells: dict[int, Cell]) -> bool:
     return False
 
 
-def _place(held: CatalogTable, position: int, cells: dict[int, Cell]) -> tuple[int, set]:
+def place(held: CatalogTable, position: int, cells: dict[int, Cell]) -> tuple[int, set]:
     """Writes a reached column's cells at ``position``; its filled count and its distinct values."""
     for j, cell in cells.items():
         held.lines[j].cells[position] = cell
@@ -852,4 +855,4 @@ def _root(holds: dict[tuple[str, int], tuple[str, int]], column: tuple[str, int]
     return column
 
 
-__all__ = ["ARROW", "Conversion", "LINK_MIN_CELLS", "Link", "Upload", "connect", "conversion_targets", "linked_columns", "links_on", "reach"]
+__all__ = ["ARROW", "Conversion", "LINK_MIN_CELLS", "Link", "Upload", "connect", "conversion_targets", "linked_columns", "links_on", "own_copy", "place", "reach"]

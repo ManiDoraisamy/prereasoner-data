@@ -6,6 +6,7 @@ not a group. In + and - a blank side counts 0, and a line blank on both sides is
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import fields, is_dataclass, replace
 from functools import wraps
 
@@ -1364,6 +1365,12 @@ def trail(program: Program, catalog: Catalog, tables, slug: str = "program") -> 
     questions read, never a second lookup. The release of 2026-12-15 showed one filtered sheet of `_t0___role`, a fold
     and a row id for "total amount in France in US dollars", no lookup and no rate (owner, 2026-12-15).
 
+    What another tab's rows come to for a line (engine/program/rolled.py) stands on a ``calculated`` sheet that names that tab
+    among what it reads. Where it is added up of amounts in the currency the question wants, which no cell of that tab
+    holds, the tab's own sheets stand first, its rates and its amounts, and the sheet names those: "how much is left of
+    each budget in euros?" set a total of dollars, each put at its own day's rate, beside a budget in euros, and no sheet
+    showed a rate (2026-12-29).
+
     A table the engine laid out anew before it computed (CatalogTable.layout) is entered as the sheet it was laid out as,
     ``rearranged``, before every other (_rearranged): the uploaded sheet needs none, and "in which fiscal year did
     clinical trials R&D first exceed 3 billion" was derived on sheets of a "Year" column no sheet had shown, the upload
@@ -1371,18 +1378,64 @@ def trail(program: Program, catalog: Catalog, tables, slug: str = "program") -> 
     from engine.deterministic.plan import CombinedView
 
     plan = to_plan(program, catalog, slug)
-    laid = [table_id for table_id in tables_of(program) if catalog.table(table_id).layout is not None]
+    rows, worked = _added_up_of(program, catalog)
+    laid = [table_id for table_id in dict.fromkeys((*tables_of(program), *worked)) if catalog.table(table_id).layout is not None]
     stores: list[str] = [sql_table(table_id) for table_id in laid]
-    for store in stores:
+    for store in [*stores, *map(sql_table, worked)]:
         plan = _with_lines(plan, store, catalog)
+    taken = {view.name for view in plan.views}
+    free = (name for at in range(1, 2 + len(plan.views) + len(worked)) if (name := f"{slug}_combined" + (f"_{at}" if at > 1 else "")) not in taken)
+    entries = dict(zip(worked, free))
+    plan = replace(plan, views=(*(CombinedView(name, (sql_table(table_id),)) for table_id, name in entries.items()), *plan.views))
     for view in plan.views:
         if isinstance(view, CombinedView):
             stores.extend(name for name in view.tables if name not in stores and name.startswith("_") and table_id_of(name) in catalog.by_id)
     for store in stores:
-        plan = _entered(plan, store, catalog, tables)
+        plan = _entered(plan, store, catalog, tables, worked.get(table_id_of(store), ()))
+    plan = _with_their_rows(plan, rows, entries)
     for at, table_id in enumerate(laid):
         plan = _rearranged(plan, table_id, catalog, tables, at)
     return plan
+
+
+def _entry_of(name: str) -> str:
+    """What a sheet that enters tables is named for: "margins_combined" and "margins_combined_2" are both of "margins"."""
+    own, _mark, nth = name.rpartition("_combined")
+    return own if own and (not nth or nth[0] == "_" and nth[1:].isdigit()) else name
+
+
+def _added_up_of(program: Program, catalog: Catalog) -> tuple[dict[str, list[str]], dict[str, list[int]]]:
+    """({a table: the tables whose rows a column of its lines that the program reads, or works a figure out of, counts or
+    adds up (Column.rows_of)}, {one of those: the columns so added up that no cell of an upload holds (Column.adds_up)})."""
+    read = sorted((column for column in columns_of(program) if column.table in catalog.by_id and 0 <= column.position < len(catalog.table(column.table).columns)),
+                  key=lambda column: (column.table, column.position))
+    rows: dict[str, list[str]] = {}
+    worked: dict[str, list[int]] = {}
+    for column in read:
+        made = catalog.table(column.table).columns[column.position]
+        read += [of for of in (Col(column.table, position) for position in made.of) if of not in read]
+        if made.rows_of and made.rows_of not in rows.setdefault(column.table, []):
+            rows[column.table].append(made.rows_of)
+        for table_id, position in made.adds_up:
+            if catalog.table(table_id).columns[position].col == -1 and position not in worked.get(table_id, ()):
+                worked.setdefault(table_id, []).append(position)
+    return {table_id: held for table_id, held in rows.items() if held}, worked
+
+
+def _with_their_rows(plan: AnalysisPlan, rows: Mapping[str, Sequence[str]], entries: Mapping[str, str]) -> AnalysisPlan:
+    """``plan``, its tables entered, each sheet that shows what another table's rows come to naming that table (``rows``), or,
+    where the plan enters it to show what is added up (``entries``: a table -> its entry), the last of its sheets."""
+    from engine.deterministic.plan import EnrichedView
+
+    read_by = {view.source: view.name for view in plan.views if getattr(view, "source", None) is not None}
+    lasts = {}
+    for table_id, last in entries.items():
+        while last in read_by:
+            last = read_by[last]
+        lasts[table_id] = last
+    of = {trail_table(table_id, READ): tuple(lasts.get(other) or sql_table(other) for other in others) for table_id, others in rows.items()}
+    return replace(plan, views=tuple(replace(view, beside=of[target]) if isinstance(view, EnrichedView) and view.computed and (target := view.enrichments[0].target_table) in of else view
+                                     for view in plan.views))
 
 
 def owed(program: Program, catalog: Catalog) -> dict:
@@ -1427,8 +1480,12 @@ def owed(program: Program, catalog: Catalog) -> dict:
             stages.add("calculated")
     if any(map(worked_group, grains_of(program))):
         stages.add("calculated")                        # the group each line's value is in, beside the value
-    arranged = [layout.said for layout in (catalog.table(table_id).layout for table_id in tables_of(program)) if layout is not None]
-    stacked = [list(table.sheets) for table in map(catalog.table, tables_of(program)) if table.merges_tabs]
+    worked = _added_up_of(program, catalog)[1]
+    if any((table_id, position) in catalog.conversions for table_id, positions in worked.items() for position in positions):
+        stages.update(("rates", "calculated"))          # the amounts another tab's total is added up of, as they were converted
+    entered = tuple(dict.fromkeys((*tables_of(program), *worked)))
+    arranged = [layout.said for layout in (catalog.table(table_id).layout for table_id in entered) if layout is not None]
+    stacked = [list(table.sheets) for table in map(catalog.table, entered) if table.merges_tabs]
     return {"stages": [stage for stage in ("lookup", "rates", "calculated") if stage in stages], "combined": sorted(combined),
             **({"stacked": stacked} if stacked else {}), "arranged": arranged, "filters": _selections(program)}
 
@@ -1507,15 +1564,16 @@ def _attribute(name: str, used: set[str]) -> str:
     return attribute
 
 
-def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> AnalysisPlan:
+def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables, worked: Iterable[int] = ()) -> AnalysisPlan:
     """``plan`` with store table ``store`` entered as trail describes, every stage that read a column the request's links
-    reach reading it from its side, and a converted amount from the calculated sheet."""
+    reach reading it from its side, and a converted amount from the calculated sheet. ``worked``: the positions of the
+    columns its sheets show though no stage reads them, what another table's sheet adds up (_added_up_of)."""
     from engine.deterministic.plan import (BinaryValue, CalculatedView, ColumnSpec, ColumnValue, CombinedView, EnrichedView, Enrichment, FilteredView,
                                            PredicateValue, ProjectedView, RelationshipSpec, SelectedValue, TableSpec, ViewValue)
 
     table_id = table_id_of(store)
     table = catalog.table(table_id)
-    read: dict[int, set[str]] = {}
+    read: dict[int, set[str]] = {position: set() for position in worked}
     grouped: dict[str, tuple[int, str]] = {}      # the group columns read (store.group_column), which stand on a side of their own -> the position and the grain each is of
     for value in _column_values(plan.views):
         position = position_of(value.column) if value.table == store else None
@@ -1693,7 +1751,7 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
         views = shared_entries([replace(view, tables=(*view.tables, *held_parts), stacked=table.merges_tabs)
                                 if isinstance(view, CombinedView) and store in view.tables else view for view in views])
     for entry in [view for view in views if isinstance(view, CombinedView) and store in view.tables]:
-        base = entry.name.removesuffix("_combined")
+        base = _entry_of(entry.name)
         stages, last = [], entry.name
         if READ in parts:
             stages.append(EnrichedView(named(base, CALCULATED), last, (Enrichment(trail_table(table_id, READ), store, ("trail_read",)),), computed=True))
@@ -1775,7 +1833,7 @@ def _rearranged(plan: AnalysisPlan, table_id: str, catalog: Catalog, tables, at:
             ColumnSpec(LINE, "line", SQLType.INTEGER, primary_key=True, nullable=False), *(ColumnSpec(column, column, SQLType.TEXT) for column in beside)))
     name = f"{plan.slug}_{REARRANGED}" + (f"_{at + 1}" if at else "")
     entries = {view.name for view in plan.views if isinstance(view, CombinedView) and view.tables == (spec.name,)}
-    rows = {rows_view(entry.removesuffix("_combined")) for entry in entries}
+    rows = {rows_view(_entry_of(entry)) for entry in entries}
     views = []
     for view in plan.views:
         if view.name in entries:
@@ -1816,6 +1874,8 @@ def _in_tab_order(views: list, stems: set[str]) -> list:
     def moved(view):
         changed = {name: renamed[getattr(view, name)] for name in ("name", "source", "left", "right")
                    if isinstance(getattr(view, name, None), str) and getattr(view, name) in renamed}
+        if set(getattr(view, "beside", ())) & set(renamed):
+            changed["beside"] = tuple(renamed.get(name, name) for name in view.beside)
         return replace(view, **changed) if changed else view
 
     return [moved(view) for view in views]

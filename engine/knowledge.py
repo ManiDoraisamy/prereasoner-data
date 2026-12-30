@@ -24,7 +24,7 @@ from engine.calculations import (
 )
 from engine.calculations.registry import attach_calculation_evidence
 from engine.knowledge_query import KnowledgeQuery
-from engine.prepared import request_database
+from engine.prepared import current_database, request_database
 from engine.relations import request_memo
 from engine.request_state import request_scope
 from engine.sql_schema import SchemaGraph
@@ -97,6 +97,7 @@ class KnowledgeReasoner:
                decomposition=None):
         self._begin(tables, as_of, explicit_fks)
         if decomposition:
+            current_database().whole = question                             # its parts read the one form of the workbook it needs
             return self._decomposed(tables, question, decomposition, as_of=as_of, explicit_fks=explicit_fks,
                                     dataset_semantics=dataset_semantics)
         self.qw.begin_typing()                                              # capture the per-column typing evidence

@@ -2372,14 +2372,15 @@ def _in_their_currencies(view, sheet, at, amount, uploads) -> list[str]:
     return []
 
 
-def _read_out(view, sheet, said, uploads) -> list[str]:
+def _read_out(view, sheet, said, uploads, carried=()) -> list[str]:
     """What a sheet breaks of the columns it reads out of others' cells: the figure "60" of "45 kW (60 hp)", a person's first
     and last name as one, what a footnote says of a cell, the time from one to another ("Ended − Started", _time_between), the one
     amount of a line that stands in one of several columns ("read from Debit or Credit"). The cells
     each is read from stand on the sheet, and each of its own is a figure or the words its line's cells there write, both names
     of a person whole, the one of a line's cells that is more or less than 0, or, of a noted cell, words the uploads say
     (``said``: every text of them). An amount's currency is what its
-    own cell writes in the upload (``uploads``, _in_their_currencies), which the sheet shows as the figure alone. Until 2026-12-25 the
+    own cell writes in the upload (``uploads``, _in_their_currencies), which the sheet shows as the figure alone. A column of
+    ``carried``, the headers of the sheet it reads, was read out there. Until 2026-12-25 the
     hp of an engine was "looked up" in the European Central Bank's rates by its sheet, and until the day after each right length was
     refused, as no words of the two moments it lies between."""
     from engine.sheet.currencies import UNSAID
@@ -2387,7 +2388,7 @@ def _read_out(view, sheet, said, uploads) -> list[str]:
     name, (headers, rows, lines) = view.get("name"), sheet
     broken = []
     for at, badge in enumerate(view.get("column_provenance") or []):
-        if at >= len(headers) or not _reads_out(badge):
+        if at >= len(headers) or not _reads_out(badge) or headers[at] in carried:
             continue
         head, sources = headers[at][1], list(badge.get("inputs") or ())
         places = [next((i for i, (_chip, other) in enumerate(headers) if other == source and i != at), None) for source in sources]
@@ -2432,6 +2433,109 @@ def _read_out(view, sheet, said, uploads) -> list[str]:
                 right = shown in cells
             if not right:
                 broken.append(f"{name}: {head!r} reads {row[at]!r} where {' and '.join(sources)} reads {cells!r}")
+                break
+    return broken
+
+
+def _written_day(cell) -> date | int | None:
+    """The day a cell writes, or the year alone (a number); None where it writes neither."""
+    text = str("" if cell is None else cell).strip()
+    try:
+        return date.fromisoformat(text[:10]) if re.match(r"\d{4}-\d\d-\d\d", text) else int(re.sub(r"\.0$", "", text)) if re.fullmatch(r"\d{4}(?:\.0)?", text) else None
+    except ValueError:
+        return None
+
+
+_ROLLED = re.compile(r'the (?:number of|total of (?P<figure>.+?) over) the rows of "(?P<tab>.+?)" whose (?P<key>.+?) (?:is its own|(?P<falls>falls in it))(?:, of those where (?P<where>.+))?')
+_KEPT = re.compile(r'(?P<column>.+?) is (?P<other>other than )?"(?P<value>[^"]*)"')
+
+
+_PERIOD_OF = {"day": lambda day: day.isoformat(), "week": lambda day: (day - timedelta(days=day.weekday())).isoformat(), "month": lambda day: day.isoformat()[:7],
+              "quarter": lambda day: f"{day.year}-q{(day.month + 2) // 3}", "year": lambda day: str(day.year)}
+
+
+def _in_periods(cells, header) -> list[str | None]:
+    """The period, of the kind ``header`` names, the day each cell of an upload's column falls in, as a sheet's own column
+    of them writes it; None of a cell with no day. A day is written as 2026-03-20, or in figures with its year last: the
+    month first, unless a cell of the column can only be read with the day first."""
+    figures = [re.match(r"(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})(?!\d)", str("" if cell is None else cell).strip()) for cell in cells]
+    day_first = any(held and int(held[1]) > 12 for held in figures)
+    written = [cell if held is None else f"{held[3]}-{int(held[2 if day_first else 1]):02d}-{int(held[1 if day_first else 2]):02d}" for cell, held in zip(cells, figures)]
+    return [_PERIOD_OF[_spoken(header)](day) if isinstance(day, date) and _spoken(header) in _PERIOD_OF else None for day in map(_written_day, written)]
+
+
+def _gathered_out(view, sheet, tables) -> list[str]:
+    """What a sheet breaks that gathers several tabs, a line for each thing they name or for each month or other period the
+    days of their rows fall in (engine/program/rolled.py gathered): its one column is headed by what its label says each line
+    is and badged as gathered from those tabs; no line stands twice; each is of a row of one of them; and in each tab some
+    column's every row stands on one, in the first the column so headed where the lines are things."""
+    name, (headers, rows, lines) = view.get("name"), sheet
+    said = re.fullmatch(f"each (?P<by>.+) in {re.escape(' and '.join(table['name'] for table in tables))} a line", view.get("label") or "")
+    heads, badges = [head for _chip, head in headers], view.get("column_provenance") or []
+    if said is None or len(heads) != 1 or _spoken(heads[0]) != _spoken(said["by"]):
+        return [f"{name}: {view.get('label')!r} is no way of gathering {[table['name'] for table in tables]}, or its one column is not of it: {heads}"]
+    if [(badge.get("kind"), badge.get("operation"), list(badge.get("inputs") or [])) for badge in badges] != [("derived", "gathered", [table["name"] for table in tables])]:
+        return [f"{name}: {heads[0]!r} is not badged as gathered from {[table['name'] for table in tables]}"]
+    CHECKED["sheets gathered from several tabs against their rows"] += 1
+    shown, whole = [_spoken(row[0]) for row in rows], lines <= len(rows)
+    broken = [f"{name}: {text!r} stands on two lines" for text, times in Counter(shown).items() if times > 1 or not text]
+    periods, reached = _spoken(heads[0]) in _PERIOD_OF and all(_spoken(heads[0]) != _spoken(column) for column in tables[0]["columns"]), set()
+    for at, table in enumerate(tables):
+        columns = [_in_periods(cells, heads[0]) if periods else [_spoken(cell) for cell in cells] for cells in zip(*table["rows"])]
+        held = [{text for text in cells if text} for column, cells in zip(table["columns"], columns) if periods or at or _spoken(column) == _spoken(heads[0])]
+        stand = [texts for texts in held if texts and (texts <= set(shown) or not whole and texts & set(shown))]
+        if not stand:
+            broken.append(f"{name}: leaves out what the rows of {table['name']!r} are of")
+        reached |= set().union(*stand)
+    return broken + [f"{name}: no row of {[table['name'] for table in tables]} is of {text!r}" for text in shown if text not in reached][:1]
+
+
+def _rolled_out(view, sheet, uploads, beside, carried=()) -> list[str]:
+    """What a sheet breaks of the columns it works out for each of its lines from the rows of another tab that name it, or
+    whose days fall in the month or other period it is, as their badges say them: how many they are, or what a figure of
+    theirs, one column or one times another, adds up to, of all of them or of those a column's one value keeps. Each is
+    added up anew off the upload that holds those rows, or, where no cell of it holds the figure (an amount in the currency
+    the question wants), off the sheet that shows it beside every one of them. The sheet names the one or the other after
+    the sheet whose lines it shows: ``beside``, {each it so names: (the uploads whose lines stand there, its sheet)}. A line
+    none of them names has 0. A condition of another sort is counted, not worked out. A column of ``carried``, the headers
+    of the sheet it reads, was worked out there, and is held to its lines with every other."""
+    name, (headers, rows, _lines) = view.get("name"), sheet
+    broken = []
+    for at, badge in enumerate(view.get("column_provenance") or []):
+        said = _ROLLED.fullmatch(str(badge.get("operation") or "")) if at < len(headers) and isinstance(badge, dict) and badge.get("kind") == "derived" else None
+        if said is None or headers[at] in carried:
+            continue
+        head, source, kept = headers[at][1], uploads.get(said["tab"]), _KEPT.fullmatch(said["where"] or "")
+        named = next((i for i, (_chip, other) in enumerate(headers) if [other] == list(badge.get("inputs") or [])), None)
+        figures = (said["figure"] or "").split(" times ") if said["figure"] else []
+        read = [said["key"], *figures, *([kept["column"]] if kept else [])]
+        of = [(one, there) for one, (stand, there) in beside.items() if said["tab"] in stand]
+        if source is not None and not of:
+            broken.append(f"{name}: {head!r} is of the rows of {said['tab']!r}, and the sheet names neither them nor a sheet of them: {view.get('inputs')}")
+            continue
+        if source is not None and of[0][0] != said["tab"] and of[0][1][2] == len(of[0][1][1]) == len(source["rows"]):     # every line of it, each beside what is added up
+            source = {"columns": [other for _chip, other in of[0][1][0]], "rows": of[0][1][1]}
+        if source is None or named is None or any(column not in source["columns"] for column in read):
+            broken.append(f"{name}: {head!r} is added up from {[said['tab'], *read]}, which nobody sent, or the sheet shows no {badge.get('inputs')}")
+            continue
+        if said["where"] and kept is None:
+            CHECKED["totals of another tab under other conditions, not worked out"] += 1
+            continue
+        CHECKED["totals of another tab worked out from its rows"] += 1
+        text = lambda cell: " ".join(str(cell if cell is not None else "").split()).casefold()     # noqa: E731
+        place = [source["columns"].index(column) for column in read]
+        totals: dict[str, Decimal] = {}
+        keys = [row[place[0]] for row in source["rows"]]
+        for own, row in zip(_in_periods(keys, headers[named][1]) if said["falls"] else map(text, keys), source["rows"]):
+            if kept and (text(row[place[-1]]) == text(kept["value"])) == bool(kept["other"]):
+                continue
+            held = [_number(str(row[position]).lstrip("$€£")) for position in place[1:1 + len(figures)]]
+            if None not in held:
+                totals[own] = totals.get(own, Decimal(0)) + math.prod(held, start=Decimal(1))
+        for row in rows:
+            right, figure = totals.get(text(row[named]), Decimal(0)), _number(row[at])
+            if row[named] not in (None, "") and (figure is None or abs(figure - right) > Decimal("0.000001")):
+                broken.append(f"{name}: {head!r} of {row[named]!r} is {row[at]!r}, and its rows of {said['tab']!r} come to {right}")
                 break
     return broken
 
@@ -3657,7 +3761,11 @@ def sheet_contract(response, tables, truth=None, *, evidence=None, headless=0) -
         for upload, columns in (item for one in read for item in stands.get(one, {}).items()):
             stands[name][upload] = list(dict.fromkeys([*stands[name].get(upload, ()), *columns]))
         if op == "arrange":
-            if len(read) == 1 and read[0] in whole:
+            if len(read) > 1 and all(one in whole for one in read):
+                broken += _gathered_out(view, sheet, [whole[one] for one in read])
+                stands[name] = {read[0]: sheet[0]}
+                names_own += [str(head).lower() for _chip, head in sheet[0]]
+            elif len(read) == 1 and read[0] in whole:
                 broken += _rearranged(view, sheet, whole[read[0]])
                 stands[name] = {read[0]: sheet[0]}
                 names_own += [str(head).lower() for _chip, head in sheet[0]]
@@ -3681,7 +3789,9 @@ def sheet_contract(response, tables, truth=None, *, evidence=None, headless=0) -
             places[name] = _places(sheet[1], beside=[at for at, (_chip, head) in enumerate(sheet[0]) if re.fullmatch(r"Heading \d+", head)]) if op == "arrange" else places[read[0]]
         broken += _looked_up(view, sheet, held, truth)
         if op == "convert":
-            broken += _read_out(view, sheet, said, {upload: _upload(shown, headless) if (shown := _as_shown(table)) is not table else drawn[upload] for upload, table in whole.items()})
+            carried = [head for one in read if one in drawn for head in drawn[one][0]]
+            broken += _read_out(view, sheet, said, {upload: _upload(shown, headless) if (shown := _as_shown(table)) is not table else drawn[upload] for upload, table in whole.items()}, carried)
+            broken += _rolled_out(view, sheet, whole, {one: (stands.get(one, {}), drawn[one]) for one in read[1:] if one in drawn}, carried)
         if op in ("sort", "topn") and (view.get("inputs") or [None])[0] in drawn:
             ordered = view["inputs"][0]
             grouping = views_by.get(ordered)

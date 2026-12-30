@@ -425,6 +425,16 @@ def _where_words(catalog: Catalog, where: tuple[Condition, ...]) -> str:
     return " and ".join(words + _other_totals_words(catalog, where))
 
 
+def rolled_words(catalog: Catalog, table_id: str, key: int, measure: Measure | None, where: tuple[Condition, ...], falls: bool = False) -> tuple[str, str]:
+    """A column that holds what a tab's rows come to for each row of another they name under ``key``
+    (engine/program/rolled.py): its name, "total of Amount in Expenses where Status is "Approved"", and what it is, as
+    its sheet says it (Column.rolled). ``falls``: the other's rows are periods, in which the days of ``key`` fall."""
+    child, kept = catalog.table(table_id), _where_words(catalog, where) if where else ""
+    figure = "number" if measure is None else f"total of {_measure_words(catalog, measure)}"
+    return (f"{'number of rows' if measure is None else figure} in {child.tab}" + (f" where {kept}" if kept else ""),
+            f'the {figure} {"of" if measure is None else "over"} the rows of "{child.tab}" whose {child.column_name(key)} {"falls in it" if falls else "is its own"}' + (f", of those where {kept}" if kept else ""))
+
+
 def _other_totals_words(catalog: Catalog, where: tuple[Condition, ...]) -> list[str]:
     """Under conditions that name one key column's total, the totals of the others that the lines leave out
     (CatalogTable.other_totals), as a condition says it, where such a line passes every condition named: "Organ is "All"
@@ -527,7 +537,10 @@ IN_FULL = " with both written out in full"
 def _own_figure(catalog: Catalog, program: Agg | Breakdown | Rank) -> str:
     """A figure in words, each group's own or one of several of the same lines, after its "the": the lines counted, the
     different values of a column they hold, an aggregate of a measure, or one total over another (names.RATIO): "total of
-    (Revenue minus Costs) over the total of Revenue"."""
+    (Revenue minus Costs) over the total of Revenue". On a table gathered from several tabs a thing or a month is one line,
+    and its figure is that line's, no total of it."""
+    if isinstance(program, (Breakdown, Rank)) and program.function in _OF_ONE_LINE and _groups_are_lines(catalog, program):
+        return _measure_words(catalog, program.measure)
     if program.function == COUNT:
         return _count_words(program, catalog.table(program.table))
     if program.function == COUNT_DISTINCT:
@@ -541,6 +554,16 @@ def _own_figure(catalog: Catalog, program: Agg | Breakdown | Rank) -> str:
     if isinstance(program.measure, AverageAcross) and program.function in CELL_AGGREGATES:     # "the highest average across Jan to Dec", and of a group's lines "the average across Jan to Dec"
         return f"{'' if program.function == AVG else f'{_AGG_WORDS[program.function]} '}{_measure_head(catalog, program.measure)}"
     return f"{_function_words(program)} of {_measure_words(catalog, program.measure)}"
+
+
+_OF_ONE_LINE = frozenset({SUM, AVG, MIN, MAX, MEDIAN})     # what is the figure itself where it is of one line alone
+
+
+def _groups_are_lines(catalog: Catalog, program: Breakdown | Rank) -> bool:
+    """Whether each group a figure is of is one line of a table gathered from several tabs (Layout.tabs), what names the line."""
+    layout = catalog.table(program.table).layout
+    keys = program.groups if isinstance(program, Breakdown) else (program.key,) if program.entity == ENTITY_GROUP else ()
+    return layout is not None and bool(layout.tabs) and [key.position for key in keys] == [0]
 
 
 def _function_words(program: Agg | Breakdown | Rank) -> str:
@@ -637,7 +660,7 @@ def _in_tab(table: CatalogTable, catalog: Catalog, program: Program) -> str:
     """Where a program reads. A family merging several tabs reads all of them, and says so: named by its first tab
     alone it read as that one tab ("SI" for SI and FF together)."""
     tabs = table.sheets
-    if len(tabs) < 2:
+    if not table.merges_tabs:
         return f'on "{table.tab}"{_apart(table, catalog, program)}'
     if len(tabs) <= FAMILY_TABS_NAMED:
         return "on " + " and ".join(f'"{tab}"' for tab in tabs) + " together"

@@ -5,6 +5,70 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## What another tab's rows come to, and a line for each thing or month several tabs name, are columns a question is read over (2026-12-30)
+
+"Which categories are over budget?" sets what a tab of expenses adds up to for each category against the budget a second
+tab holds for it. The key brings the budget to every expense, where it was added once for each of them, and no form of the
+program language holds a total of one tab against a cell of another. "What was our profit each month?" over a tab of sales
+and a tab of costs names no tab that lists the months, so no line holds both figures and no key leads from the one to the
+other.
+
+**Decision.** Such a figure is worked out for every line and stands in a column more of the catalog the question is read
+over (`engine/program/rolled.py`), so that every condition, order, difference, share and group there is of a column there
+is of it. No program form is new, and the workbook's own catalog never changes.
+
+- **What a tab's rows come to for each line of the tab they name under a key**: how many they are, or what a figure of
+  theirs adds up to, of all of them or of those that count; 0 for a line none names. One closed question a key, asked
+  before the reading, says which figure is needed (`engine/program/closed.py` `rolled_record`), and then which rows count,
+  value by value of the columns of few values (`rolled_only_record`). On that form of the workbook no reading uses one of
+  the named tab's own figures on the rows that are added up, where the key brings it and it would be added again; the
+  combined sheet still shows it, as its person wrote it (`CatalogTable.unread`). A question that keeps the
+  lines by such a figure needs it as well: "the average price of the products that sold more than 5 units" is the average
+  over the products, of those whose orders come to more than 5, and over the orders it was that of the orders of more than
+  5 units each. Whether a line has any row at all is no such figure: the key says that.
+- **A line for each thing several tabs name, or for each month, quarter, year, week or day their days fall in**, is the
+  small table a person would build first, with what either tab's rows come to beside it (`gathered_record`,
+  `rolled.gathered`). It is asked at once with the questions about the keys' rows, only of a workbook two of whose tabs name
+  the same things or hold days, and it is made only where the question needs a figure of two of them: where it holds one
+  tab's alone over none, the likeliest figure of another it holds nearly as likely as none is the second. The things are
+  found by what the tabs hold, half of the shorter list or more alike, whatever their columns are headed; a tab that lists
+  them once already is that table, and the others' figures stand on it by their keys.
+- **Amounts are added up in the currency the question surely wants** (held at 0.5 or more), each at its own rate, a
+  quantity times a price too (`Catalog.amounts_put`). Without such a question the figures are the sheet's own, and neither
+  amounts written in several currencies nor rows of one thing that name two are offered to be added up
+  (`rolled.adds_currencies`).
+- **A request holds the program tables of one form of its workbook.** Every part of a compound question therefore reads the
+  form its whole question needs (`RequestDatabase.whole`): asked part by part, two forms on one database ended in an error.
+- **The sheets show it** (docs/SHEETS_AS_REASONING.md SR22, SR23): the months or the things first, badged as gathered from
+  those tabs; then each total beside them, badged with the tab, the rows and the condition it is of; and before it, where
+  amounts were converted, the other tab's rates and its amounts in the currency. The sheet contract makes both anew from the
+  tabs' own rows.
+
+A workbook whose tabs neither name each other nor the same things, nor hold two columns of days on two tabs, is asked
+nothing more and is read as it was.
+
+**Measured.** 94 questions of what one tab's rows come to beside another's figure, or of a line for each thing or month, on 20
+invented workbooks, each set written before the engine was asked it (`regress/sets/asked/2026-12-29-two-tabs.jsonl`,
+`2026-12-29-more-two-tabs.jsonl`). Without it 34 were right: 29 of 76 in the larger build it was made in, which was not
+released, and 5 of 18 on the engine of 2026-12-29. With it 88 were right at the first asking, and what the others showed was
+mended. Asked again on the engine of 2026-12-30, 93 are right at the first answer and the last by its retry. Of 1,608
+practice questions read again by their recorded answers 1,245 are asked as before and 360 one short call more; two are read on
+such a form of their workbook, both right, one of them marked likely correct where it was very likely; and one has a call that
+no recording answers. No answer that was right is wrong, or the other way round.
+
+**What it costs.** Over a workbook of two tabs or more that name each other, hold the same things or hold days, one short call
+more a question, asked at once with the reading of its phrases: about 590 tokens on 20,000. Only where it finds a figure
+needed is there a second one, and the question is then read on the form that has the column.
+
+**Rejected.** A program form that sets two tabs against each other line by line: every condition, order and group over it
+would have needed a form of its own. Stacking the tabs one under the other with a sign for each: which tab counts against
+which is the question's, and its sheet shows neither total. Laying the column on the workbook, or making the table, when it
+is loaded: which one is needed, and of what, is the question's.
+
+**Not covered.** Tabs of one layout, which are read as one table with a Tab column; two tables of one tab, told alike in the
+question; two tabs' totals set against each other all together or in one month alone; a thing two tabs write in different
+words; a total under a condition on the other tab's dates.
+
 ## A line's one amount is one, whichever of several columns the sheet writes it in (2026-12-29)
 
 A bank's list writes what goes out in one column and what comes in in another. So do a ledger's "Debit" and "Credit", a

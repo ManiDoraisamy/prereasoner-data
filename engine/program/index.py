@@ -391,10 +391,10 @@ class TableIndex:
     def year_columns(self) -> tuple[int, ...]:
         """Number columns of plain year numbers: at least two figures, every one a whole number 1000 to 2999. They hold
         no day a period could test, so a period of whole years tests their numbers (InYears). A time is no year, though
-        "33:20" is 2,000 seconds."""
+        "33:20" is 2,000 seconds, nor is what the rows of another tab come to (Column.rolled)."""
         out = []
         for position in self.number_columns:
-            if position in self.date_columns or position in self.table.durations:
+            if position in self.date_columns or position in self.table.durations or self.table.columns[position].rolled:
                 continue
             figures = [number for number in self.table.numbers[position] if number is not None]
             if len(figures) >= 2 and all(float(number).is_integer() and 1000 <= number <= 2999 for number in figures):
@@ -1368,7 +1368,8 @@ class TableIndex:
         columns = self.table.columns
         axes = [tuple(axis.positions) for axis in self.table.table.axes if axis.kind not in (AXIS_FLAG, AXIS_TOTALLED)]
         out: list[tuple[int, ...]] = []
-        rest = tuple(position for position in self.written_numbers if columns[position].role != ROW_TOTAL)
+        own = [position for position in self.written_numbers if not columns[position].rolled]     # what another tab's rows come to is no peer of the sheet's own figures
+        rest = tuple(position for position in own if columns[position].role != ROW_TOTAL)
         if len(rest) >= 2:
             out.append(rest)
         peers = tuple(column.position for column in columns if column.role == PEER)
@@ -1376,14 +1377,14 @@ class TableIndex:
             out.append(peers)
         run: list[int] = []
         for position in range(len(columns) + 1):
-            if position < len(columns) and position in self.written_numbers and columns[position].role != ROW_TOTAL:
+            if position < len(columns) and position in own and columns[position].role != ROW_TOTAL:
                 run.append(position)
                 continue
             if len(run) >= 3:
                 out.append(tuple(run))
             run = []
         sharing: dict[str, list[int]] = {}
-        for position in self.written_numbers:
+        for position in own:
             for word in self.name_words[position]:
                 sharing.setdefault(word, []).append(position)
         for word in sorted(sharing):        # "North: Hull", "North: York" and "North: Total" are two towns and what they come to

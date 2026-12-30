@@ -1121,6 +1121,30 @@ def test_multihop_enrichment_projects_only_the_declared_object():
     assert "city__qid" not in plan.view_columns()["total_amount_enriched"]
 
 
+def test_a_computed_column_names_where_the_rows_it_adds_up_stand():
+    """What another tab's rows come to for each line is a computed column, and its sheet names where those rows stand, the
+    stage of the plan that shows them or their table, after the sheet whose lines it shows (``EnrichedView.beside``,
+    docs/SHEETS_AS_REASONING.md SR23): it is read for the sheets alone, and either program is what it is without it. Refused:
+    a stage that comes after the view, a view that looks its columns up in a reference, and what is no name."""
+    plan = _plan()
+
+    def named(beside, computed=True):
+        views = list(plan.views)
+        views[1] = replace(views[1], computed=computed, beside=beside)
+        return AnalysisPlan(plan.slug, plan.tables, tuple(views))
+    alone, one, two = named(()), named(("customers",)), named(["customers", "total_amount_combined"])
+    inputs = [one_plan.stage_manifest()["view_inputs"]["total_amount_enriched"] for one_plan in (alone, one, two)]
+    assert inputs == [["total_amount_combined"], ["total_amount_combined", "customers"], ["total_amount_combined", "customers", "total_amount_combined"]], inputs
+    assert [SQLEmitter().emit(one_plan).statements for one_plan in (one, two)] == [SQLEmitter().emit(alone).statements] * 2
+    for refused, said in ((lambda: named(("total_amount_filtered",)), "must precede the view"), (lambda: named(("customers",), computed=False), "only what a view computes"), (lambda: named(("no name",)), "view name")):
+        try:
+            refused()
+        except ValueError as error:
+            assert said in str(error), error
+        else:
+            raise AssertionError(said)
+
+
 def test_enrichment_reroots_through_an_object_already_loaded_by_combined():
     original = _plan()
     customers = replace(

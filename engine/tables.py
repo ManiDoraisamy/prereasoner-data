@@ -494,10 +494,10 @@ class TableQuery:
         from engine.sql_rank import PoolSelection
 
         with scratch_database() as database:
-            key, prepared, wanted = self.workbook(question, tables, database)
+            key, prepared, wanted, spent = self.workbook(question, tables, database)
             hold_sheet_vectors(tables, database)
             store = database.program_tables(key, prepared.catalog)
-            said = database.answered(key, question, lambda: answer(question, prepared, store, database.active_sheet, wanted.share if wanted is not None else None))
+            said = database.answered(key, question, lambda: answer(question, prepared, store, database.active_sheet, wanted.share if wanted is not None else None, spent))
         mass, _first = answer_masses(said.probabilities, said.listed_answers)
         scores = [mass.get(answer_id, 0.0) for answer_id in said.listed_answers]
         catalog = prepared.catalog.titled(tab_names(tables))
@@ -515,25 +515,36 @@ class TableQuery:
 
     @staticmethod
     def workbook(question, tables, database):
-        """(key, preparation, the currency its answer is wanted in: ``currencies``) of the workbook ``question`` reads of the
+        """(key, preparation, the currency its answer is wanted in: ``currencies``, the tokens of the calls that read which form
+        of it the question needs) of the workbook ``question`` reads of the
         request's ``tables`` on the request's ``database``: compiled once per content (engine/prepared.py
         prepared_workbook); in a served request connected by its links (what its place and entity columns reach in the
         knowledgebase, the keys between its tables: connected_workbook), and, where the question wants its answer in a
-        currency, each amount of money read in it. The Decisions path (``select_query``) and the retry (``serve``,
-        ``retry_answer``) read this one workbook."""
-        from engine.prepared import connected_workbook, prepared_workbook
+        currency, each amount of money read in it; and, when it sets what one tab's rows come to against a figure of the tab
+        they name ("over budget", "places left"), with that figure as a column of that tab, and when it sets several tabs
+        against each other thing by thing or month by month ("our profit each month"), with a table of those
+        (engine/program/answer.py totals_asked; worked_workbook). A part of a compound question reads the form its whole
+        question needs (RequestDatabase.whole), one plan reading them all. The Decisions path (``select_query``) and the
+        retry (``serve``, ``retry_answer``) read this one workbook."""
+        from engine.prepared import connected_workbook, prepared_workbook, worked_workbook
+        from engine.program.answer import totals_asked
 
         key, prepared = prepared_workbook(tables)
+        own_key, own = key, prepared
         links = database.links(key, tables)
         wanted = None
         if links is not None:
-            own_key, own = key, prepared
             key, prepared = database.connected(own_key, None, lambda: connected_workbook(own_key, own, links, database.connection))
             wanted = TableQuery.currencies(question, key, prepared.catalog, own_key, own.catalog, links, database)
             if wanted is not None:
                 key, prepared = database.connected(own_key, wanted.asked, lambda: connected_workbook(
                     own_key, own, links, database.connection, wanted.asked, wanted.said, wanted.days))
-        return key, prepared, wanted
+        plain_key, plain, whole = key, prepared, database.whole or question
+        put_in = plain.catalog.amounts_put() if wanted is not None and wanted.sure else {}
+        gathered, rolled, spent = database.answered(("totals", plain_key), whole, lambda: totals_asked(whole, plain, put_in))
+        if rolled:
+            key, prepared = database.connected(plain_key, (rolled, gathered), lambda: worked_workbook(plain_key, plain, rolled, own_key, gathered))
+        return key, prepared, wanted, spent
 
     @staticmethod
     def currencies(question, key, catalog, own_key, own, links, database):
@@ -634,7 +645,7 @@ class TableQuery:
 
         norm, _fks = self.ingest(tables, explicit_fks=explicit_fks)
         with scratch_database() as database:
-            _key, prepared, _wanted = self.workbook(question, norm, database)
+            _key, prepared, _wanted, _spent = self.workbook(question, norm, database)
             names = tab_names(norm)
             read = workbook_tables(prepared.catalog.titled(names))
             retried = retry(question, read, self.guard, names.get(database.active_sheet, database.active_sheet))
@@ -1255,6 +1266,8 @@ class StoreNames:
                     "reached_by": self._reaching(table, held, position, True)}
         if held.merges_tabs and held.table.columns[position].role == TAB_NAME:     # the tab each line came from: no column of any of them
             return {"kind": "derived", "source": "Prereasoner", "column": held.column_name(position), "operation": "tab", "inputs": list(held.sheets)}
+        if held.layout is not None and held.layout.tabs and held.table.columns[position].col >= 0:     # what a line of a table gathered from several tabs is of: a name that stands in any of them, or the month their days fall in
+            return {"kind": "derived", "source": "Prereasoner", "column": held.column_name(position), "operation": "gathered", "inputs": list(held.layout.tabs)}
         if position in held.stepped:     # a change: computed from two cells of the upload, and no cell of it
             return {"kind": "derived", "source": "Prereasoner", "column": held.column_name(position), "operation": "change"}
         if held.layout is not None and held.layout.tallied and held.table.columns[position].col == held.layout.beside:
@@ -1278,6 +1291,8 @@ class StoreNames:
         if read is not None:     # read out of the upload's cells, beside which it stands, not one of them
             owner = self.catalog.table(read[0])
             cells = [owner.column_name(at) + (f" ({through})" if through else "") for at in owner.columns[read[1]].of]
+            if owner.columns[read[1]].rolled:     # what the rows of another tab that name this one come to
+                return {"kind": "derived", "source": "Prereasoner", "column": name, "inputs": cells, **({"through": through} if through else {}), "operation": owner.columns[read[1]].rolled}
             return {"kind": "derived", "source": "Prereasoner", "column": name, "inputs": cells, **({"through": through} if through else {}),
                     "operation": "read from " + (" or " if owner.columns[read[1]].either else " and ").join(cells) + (" and the sheet's notes" if not owner.columns[read[1]].path else "")}
         if not self.catalog.reached(Col(held.id, position)) or restated is not None:

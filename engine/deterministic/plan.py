@@ -357,14 +357,22 @@ class Enrichment:
 
 @dataclass(frozen=True)
 class EnrichedView:
-    """``computed``: what it puts beside each line is read out of the line's own cells, not looked up in a reference."""
+    """``computed``: what it puts beside each line is read out of the line's own cells, not looked up in a reference.
+    ``beside``: the stages, or the tables no stage of the plan enters, whose rows what it computes is added up of: its sheet
+    names them after the one whose lines it shows, and neither program joins them."""
     name: str
     source: str
     enrichments: tuple[Enrichment, ...]
     computed: bool = False
+    beside: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "enrichments", tuple(self.enrichments))
+        object.__setattr__(self, "beside", tuple(self.beside))
+        if self.beside and not self.computed:
+            raise ValueError("only what a view computes is added up of another's rows")
+        for name in self.beside:
+            _require_identifier(name, "view name")
         _require_identifier(self.name, "view name")
         _require_identifier(self.source, "source view name")
         if not self.enrichments:
@@ -781,6 +789,8 @@ class AnalysisPlan:
                     stage_values = set(values_by_view[view.source])
                     stage_text = set(text_by_view[view.source])
                 if isinstance(view, EnrichedView):
+                    if any(name not in emitted for name in {later.name for later in self.views} & set(view.beside)):
+                        raise ValueError("what a view is added up of must precede the view")
                     targets = [
                         enrichment.target_table for enrichment in view.enrichments
                     ]
@@ -1211,7 +1221,7 @@ class AnalysisPlan:
             # own table names from its SQL where a join named none (the outside review of U1, 2026-12-15)
             "view_inputs": {
                 view.name: list(view.tables) if isinstance(view, CombinedView)
-                else [table for name in self.inputs(view) for table in entries.get(name, (name,))]
+                else [table for name in (*self.inputs(view), *getattr(view, "beside", ())) for table in entries.get(name, (name,))]
                 for view in stages
             },
             "view_sections": {view.name: sections.get(view.name) for view in stages},

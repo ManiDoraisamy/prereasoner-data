@@ -58,6 +58,7 @@ BY_CHANGE = "by change"
 BY_ITEM = "by item"
 BY_PAIR = "by pair"
 BY_CELL = "by cell"
+BY_THING = "by thing"     # a table gathered from several tabs for the question asked (engine/program/rolled.py), no sheet of this file's
 ARRANGED_COLUMNS = 80     # the most columns a sheet laid out anew may have
 ARRANGED_LINES = 200      # the most lines of a table laid out by column, by heading or with its headings
 PERIOD_LINES = 20_000     # and by period, by change or of its main lines, whose lines are no more than the table's own; by item or by pair and by cell, of the lines laid out
@@ -80,7 +81,7 @@ REPEATED = 0.6            # headings hold the same lines where this share of eac
 # what each way does to a table, in the words its reasoning sheet's step is labelled by (Layout.said): one wording a way
 SAID = {BY_COLUMN: "each column of {} a line", BY_GROUP: "each group of columns of {} a line", BY_HEADING: "each heading of {} a line", WITH_HEADINGS: "the headings of {} beside their lines",
         MAIN_LINES: "only the main lines of {}", BY_PERIOD: "each period of {} a column", BY_CHANGE: "each figure of {} less the one before it",
-        BY_ITEM: "each item of {} a line", BY_PAIR: "each pair of items of {} a line", BY_CELL: "each cell of {} a line"}
+        BY_ITEM: "each item of {} a line", BY_PAIR: "each pair of items of {} a line", BY_CELL: "each cell of {} a line", BY_THING: "each {} a line"}
 
 
 @dataclass(frozen=True, slots=True)
@@ -130,7 +131,8 @@ class Layout:
     the lines it stands for (compile_tab's summed). ``marks``: what the whole numbers with a mark between them that its
     columns write were read to be in the table, and how surely (compile_workbook's marks; Column.numbers, Column.sure).
     ``totals``: each of its columns that is a line, or of lines, the table sets apart as a total, by its place on the
-    sheet, with the places of the columns of the lines it stands for (compile_tab's totals)."""
+    sheet, with the places of the columns of the lines it stands for (compile_tab's totals). ``tabs`` and ``by``: of a table
+    gathered from several tabs, those tabs and what its lines are, "Material" or "month"."""
     tab: str
     index: int
     table: str
@@ -146,6 +148,8 @@ class Layout:
     summed: Mapping[tuple[int, int], tuple[int, int]] = field(default_factory=dict)
     marks: Mapping[int, tuple[str, float]] = field(default_factory=dict)
     totals: Mapping[int, tuple[int, ...]] = field(default_factory=dict)
+    tabs: tuple[str, ...] = ()
+    by: str = ""
 
     @property
     def said(self) -> str:
@@ -154,7 +158,15 @@ class Layout:
     def titled(self, names: Mapping[str, str]) -> Layout:
         """This layout with its tab by the name its person gave it (``names``: a tab -> its name), which what the step's
         label calls the table ends with: "the main lines of Sales (US)" for the request's sales_us."""
+        if self.tabs:
+            tabs = tuple(names.get(tab, tab) for tab in self.tabs)
+            return replace(self, tabs=tabs, table=f"{self.by} in {' and '.join(tabs)}")
         return replace(self, table=self.table.removesuffix(self.tab) + names.get(self.tab, self.tab))
+
+
+def gathered_name(tabs: Collection[str], by: str) -> str:
+    """What a table gathered from several tabs is called: "Sales and Expenses by month"."""
+    return f"{' and '.join(tabs)} by {by}"
 
 
 def _clean(text) -> str:
@@ -1155,5 +1167,5 @@ def arranged(model: SheetModel, workbook: WorkbookPayload, compiled: Callable[..
     return Arranged(tables_shown(model), formats_of(workbook), compiled, peers, units, workbook.name, steps)
 
 
-__all__ = ["Arranged", "ARRANGED_COLUMNS", "ARRANGED_LINES", "ARRANGED_SHEETS", "ARRANGED_TABLES", "ASKED_WAYS", "BY_CELL", "BY_CHANGE", "BY_COLUMN", "BY_GROUP", "BY_HEADING", "BY_HEADINGS", "BY_ITEM", "BY_LINES", "BY_PAIR", "BY_PERIOD", "CHANGES_MOST",
-           "EARLIEST", "LATEST", "LIST_WAYS", "Layout", "MAIN_LINES", "MayStep", "ORDER", "Step", "Steps", "WITH_HEADINGS", "arranged", "formats_of", "lines_known", "may_step", "tables_shown"]
+__all__ = ["Arranged", "ARRANGED_COLUMNS", "ARRANGED_LINES", "ARRANGED_SHEETS", "ARRANGED_TABLES", "ASKED_WAYS", "BY_CELL", "BY_CHANGE", "BY_COLUMN", "BY_GROUP", "BY_HEADING", "BY_HEADINGS", "BY_ITEM", "BY_LINES", "BY_PAIR", "BY_PERIOD", "BY_THING", "CHANGES_MOST",
+           "EARLIEST", "LATEST", "LIST_WAYS", "Layout", "MAIN_LINES", "MayStep", "ORDER", "Step", "Steps", "WITH_HEADINGS", "arranged", "formats_of", "gathered_name", "lines_known", "may_step", "tables_shown"]

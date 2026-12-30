@@ -47,6 +47,7 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from fractions import Fraction
 from itertools import combinations, islice, permutations, product
+from types import MappingProxyType
 
 from engine.currency_intent import CURRENCY_OTHER, CURRENCY_OWN, CURRENCY_UNSAID
 from engine.enrichment.value_types import writes_a_currency_sign
@@ -6681,13 +6682,11 @@ def amount_record(question: str, catalog: Catalog) -> tuple[dict, dict, dict[str
     return state, questions, options
 
 
-def amount_scores(scores: Mapping[str, float], columns: Mapping[str, tuple[str, int]], fields: Mapping[str, Mapping[str, float]], catalog: Catalog) -> dict[str, float]:
-    """The reading with each amount the call holds likelier than none, on each table whose lines hold its columns, at
-    W * (log p - log p(none)) less what its columns fall short of the likeliest of their parts (language.amount_name),
-    for the kinds list alone. A part's columns are those at least as likely as none; the units may be none, where the
-    price is the line's own. The amounts two columns make under one operator are the reading's own, but for the
-    product, which joins on the two columns multiplied."""
-    out = dict(scores)
+def amounts_read(columns: Mapping[str, tuple[str, int]], fields: Mapping[str, Mapping[str, float]], catalog: Catalog) -> list[tuple[float, RowArithmetic | LineAmount]]:
+    """Each amount the call holds likelier than none, on each table whose lines hold its columns, at
+    W * (log p - log p(none)) less what its columns fall short of the likeliest of their parts. A part's columns are
+    those at least as likely as none; the units may be none, where the price is the line's own."""
+    out = []
     amounts = fields.get("line_amount") or {}
 
     def likeliest(role: str) -> list[tuple[tuple[str, int] | None, float]]:
@@ -6705,9 +6704,18 @@ def amount_scores(scores: Mapping[str, float], columns: Mapping[str, tuple[str, 
             term = round(read + sum(short for _column, short in held), SCORE_DIGITS)
             if term <= 0:
                 continue
-            for measure in _line_amounts(amount, dict(zip(("amount_units", "amount_price", *parts), (column for column, _short in held))), catalog):
-                name = amount_name(measure)
-                out[name] = max(out.get(name, term), term)
+            out += [(term, measure) for measure in _line_amounts(amount, dict(zip(("amount_units", "amount_price", *parts), (column for column, _short in held))), catalog)]
+    return out
+
+
+def amount_scores(scores: Mapping[str, float], columns: Mapping[str, tuple[str, int]], fields: Mapping[str, Mapping[str, float]], catalog: Catalog) -> dict[str, float]:
+    """The reading with each amount the call holds (amounts_read; language.amount_name), for the kinds list alone. The
+    amounts two columns make under one operator are the reading's own, but for the product, which joins on the two
+    columns multiplied."""
+    out = dict(scores)
+    for term, measure in amounts_read(columns, fields, catalog):
+        name = amount_name(measure)
+        out[name] = max(out.get(name, term), term)
     return out
 
 
@@ -6737,6 +6745,315 @@ def _line_amounts(amount: str, parts: Mapping[str, tuple[str, int] | None], cata
             continue
         out.append(LineAmount(amount, price, units, share, whole == 100, cost))
     return out
+
+
+# ------------------------------------------------------------------------------------------------- the rolled call
+# What the rows of one tab come to for each row of another that they name, held against a figure that row has itself: a
+# budget, a target, a goal, a number of places. A key brings the budget to each expense, so "What percentage of the
+# marketing budget have we used?" divided the expenses by the budget added once for each of them, 30.6% for 91.9%, and
+# "How much of the travel budget is left?" was 1,534 where it is 66 over (made-up workbooks, 2026-12-28: 11 of 34 such
+# questions right). With the totals typed beside the budgets the same questions ask of one tab alone, and 30 of the 34
+# were. So the API says of each key which figure of its rows a question needs, and the engine works it out as a column
+# of the tab that is named (engine/program/rolled.py). A question that keeps the named rows by it needs it too: "the
+# average price of the products that sold more than 5 units" was the average over the orders of more than 5 units, 49.50
+# for 46.33 (the linked questions of 2026-12-29). Whether a row has any of its own the key says already (language.Absent).
+ROLLED_QUESTION = (
+    "Each row of '{parent}' is one {name}, and the rows of '{child}' that name it under '{key}' are its own. Someone answering from the sheet may need, in '{parent}', a column more "
+    "that says for each row what its own rows of '{child}' come to: how many they are, or what a column of theirs adds up to. Does this question need one, and which? It does if it sets "
+    "what they come to against a figure the row of '{parent}' itself holds, a target, a budget, a goal, a limit, a number of places, for one of them, for each or for all together (who "
+    "reached it, how much is left, how far off, what share of it), or asks for the two side by side, or if it asks for another figure of those rows of '{parent}' alone whose own rows of "
+    "'{child}' come to more, or to less, than a number (what those pay who came over ten times). none if it asks for nothing of '{parent}' beside what the rows of '{child}' come to, or for "
+    "nothing the rows of '{child}' come to, only whether there is any: then the one tab says it, or the other.")
+ROLLED_ROWS, ROLLED_WORTH = "n", "w"
+ROLLED_NEAR = 0.2      # of the likeliest figure's share: one less likely is no other reading of the question, only what the options leave it
+ROLLED_ONLY_QUESTION = (
+    "For each {name} of '{parent}' a figure is worked out of its own rows of '{child}': {what}. Read by the question, is a row of '{child}' whose \"{header}\" is {value} left out of that "
+    "figure? left out = the question counts rows of another \"{header}\" alone, or says that these do not count. none if they count with the others, or if the question says nothing of the "
+    "\"{header}\".")
+ROLLED_VALUES_MOST = 12     # a column of more different texts says what a row is, not whether it counts
+ROLLED_ASKED_MOST = 60
+
+
+@dataclass(frozen=True)
+class Rolled:
+    """What the rows of ``table`` that name a row of ``other`` under the column ``key`` come to, as a column of that other:
+    how many they are (``measure`` None), or what a figure of theirs adds up to; of those alone that meet ``where``."""
+    table: str
+    key: int
+    other: str
+    measure: Measure | None = None
+    where: tuple[Condition, ...] = ()
+
+
+def rolled_record(question: str, catalog: Catalog, put_in: Mapping[Col, Col] = MappingProxyType({})) -> tuple[dict, dict, dict[str, tuple[tuple[str, int], dict[str, Col | None]]]]:
+    """The rolled call: of each key by which one tab's rows name another's, whether the question needs what a row's own come
+    to beside that row's own figures, or to keep the rows by, and which figure: (STATE, questions, {question: (the key, {option: the column added
+    up, None where the rows are counted})}). Asked of the request's own tables, where the tab that is named holds a figure
+    beside its key and some row of it is named by two others: what one other row alone holds, the key brings already.
+    ``put_in``: the column that holds each amount in the currency the question wants, which is what is then added up of it
+    (Catalog.amounts_put); empty where it wants none. Amounts written in several currencies (TableIndex.money_apart) add up
+    to none otherwise, and are not offered."""
+    questions, keys = {}, {}
+    tabs: dict[str, CatalogTable] = {}
+    for (child_id, key), (parent_id, named, lines) in catalog.parents.items():
+        child, parent = catalog.table(child_id), catalog.table(parent_id)
+        figures = [position for position in index_of(parent).number_columns if position != named and position not in index_of(parent).year_columns]
+        if child is parent or not figures or max(Counter(line for line in lines if line is not None).values(), default=0) < 2:
+            continue
+        index = index_of(child)
+        apart = {position for position in index.money_apart if child.col(position) not in put_in}
+        added = [position for position in index.number_columns if position not in index.year_columns and position not in apart and (child.id, position) not in catalog.parents
+                 and (child.id, position) not in catalog.held and not catalog.reached(child.col(position))][:OPTIONS_MOST]
+        named_so = {f"c{at:02d}": position for at, position in enumerate(added)}
+        options: dict[str, Col | None] = {ROLLED_ROWS: None, **{option: put_in.get(child.col(position), child.col(position)) for option, position in named_so.items()}}
+        criteria = {ROLLED_ROWS: f"how many rows of '{child.tab}' it has", **{option: f"what '{child.column_name(position)[:OPTION_CHARS]}' of its rows of '{child.tab}' adds up to" for option, position in named_so.items()}}
+        if len(added) > 1 and not apart:
+            criteria[ROLLED_WORTH] = f"what its rows of '{child.tab}' are worth in all, each worked out of two columns or more: a quantity times a price"
+        field = f"rolled_{len(questions):02d}"
+        questions[field] = {"instructions": ROLLED_QUESTION.format(parent=parent.tab, name=parent.column_name(named), child=child.tab, key=child.column_name(key)),
+                            "criteria": {**criteria, NONE: "neither: the question needs no such column"}}
+        keys[field] = ((child_id, key), options)
+        tabs.update({child.tab: child, parent.tab: parent})
+    if not questions:
+        return {}, {}, {}
+    return {"question": question, "tabs": {tab: [table.column_name(column.position)[:OPTION_CHARS] for column in table.columns if column.col >= 0] for tab, table in tabs.items()}}, questions, keys
+
+
+def rolled_called(keys: Mapping[str, tuple[tuple[str, int], Mapping[str, Col | None]]], fields: Mapping[str, Mapping[str, float]]) -> list[tuple[tuple[str, int], str, Col | None]]:
+    """The figures the rolled call holds likelier than none, of each key the likeliest and those nearly as likely: (the
+    key, its option, the column added up)."""
+    out = []
+    for field, (key, options) in keys.items():
+        p = {option: share for option, share in (fields.get(field) or {}).items() if option != NONE and _over_none(fields[field], option) > 0}
+        out += [(key, option, options.get(option)) for option, share in p.items() if share >= ROLLED_NEAR * max(p.values())]
+    return out
+
+
+def rolled_only_record(question: str, catalog: Catalog, called: Sequence[tuple[tuple[str, int], str, Col | None]]) -> tuple[dict, dict, dict[str, tuple[tuple[str, int], str, Col, str | None]]]:
+    """The questions of which of a row's own rows count ("counting only the money we have received"): of each value of the
+    columns of few texts of the tab they stand on, and of a cell with nothing in it, whether the question leaves its rows
+    out: (STATE, questions, {question: (the key, the figure's option, the column, the value, folded, None for a blank)})."""
+    questions, asked = {}, {}
+    for (child_id, key), option, column in called:
+        child, (parent_id, named, _lines) = catalog.table(child_id), catalog.parents[(child_id, key)]
+        parent, index = catalog.table(parent_id), index_of(child)
+        what = ("how many they are" if option == ROLLED_ROWS else "what they are worth in all, each worked out of two columns or more" if column is None
+                else f"what '{child.column_name(column.position)[:OPTION_CHARS]}' of them adds up to")
+        for position in index.text_columns:
+            values = list(dict.fromkeys(held for j, held in enumerate(child.folds[position]) if child.data_mask >> j & 1))
+            if position == key or child.columns[position].col < 0 or not 1 < len(values) <= ROLLED_VALUES_MOST or index.groups_of_one(position, child.data_mask):
+                continue
+            for value in values:
+                if len(questions) == ROLLED_ASKED_MOST:
+                    break
+                shown = "blank" if value is None else f'"{str(child.written[position][child.folds[position].index(value)])[:OPTION_CHARS]}"'
+                field = f"only_{len(questions):02d}"
+                questions[field] = {"instructions": ROLLED_ONLY_QUESTION.format(name=parent.column_name(named), parent=parent.tab, child=child.tab, what=what, header=child.column_name(position)[:OPTION_CHARS], value=shown),
+                                    "criteria": {"y": "left out", NONE: "no: it counts, or the question says nothing of it"}}
+                asked[field] = ((child_id, key), option, child.col(position), value)
+    return {"question": question} if questions else {}, questions, asked
+
+
+def rolled_only(asked: Mapping[str, tuple[tuple[str, int], str, Col, str | None]], fields: Mapping[str, Mapping[str, float]]) -> dict[tuple[tuple[str, int], str], list[Condition]]:
+    """The conditions those questions keep a figure's rows by, the surest column's first: of each column of which a value is
+    left out, the values that count. Where every value of a column is, the one least so counts."""
+    read: dict[tuple[tuple[str, int], str, Col], dict[str | None, float]] = {}
+    for field, (key, option, column, value) in asked.items():
+        read.setdefault((key, option, column), {})[value] = _over_none(fields.get(field) or {}, "y")
+    out: dict[tuple[tuple[str, int], str], list[tuple[float, Condition]]] = {}
+    for (key, option, column), terms in read.items():
+        if max(terms.values()) <= 0:
+            continue
+        kept = [value for value, term in terms.items() if term <= 0] or [min(terms, key=lambda value: (terms[value], str(value)))]     # noqa: B023
+        left, told = sorted(value for value in terms if value not in kept and value is not None), sorted(value for value in kept if value is not None)
+        named = Equals(column, told[0]) if len(told) == 1 else OneOf(column, tuple(told)) if told and len(told) <= len(left) else NotEquals(column, left[0], tuple(left[1:])) if left else None
+        condition = named if None not in kept else IsBlank(column) if not told else Either(IsBlank(column), named) if named is not None else None
+        if condition is None:      # the blank cells alone left out: every value counts
+            condition = OneOf(column, tuple(told)) if len(told) > 1 else Equals(column, told[0])
+        out.setdefault((key, option), []).append((max(terms.values()), condition))
+    return {of: [condition for _term, condition in sorted(held, key=lambda pair: -pair[0])] for of, held in out.items()}
+
+
+def rolled_columns(called: Sequence[tuple[tuple[str, int], str, Col | None]], only: Mapping[tuple[tuple[str, int], str], Sequence[Condition]], worth: Sequence[tuple[float, Measure]],
+                   catalog: Catalog) -> tuple[Rolled, ...]:
+    """The columns a question needs: each figure called, of all of a row's own rows, and where the question leaves some of
+    them out, of those that count: by the surest column that says so, and by all that do. A worth is the likeliest amount
+    the amount call reads on that tab (``worth``: amounts_read); none where it reads none."""
+    out = []
+    for key, option, column in called:
+        if option == ROLLED_WORTH:
+            held = [(term, measure) for term, measure in worth if measure_columns(measure)[0].table == key[0]]
+            if not held:
+                continue
+            column = max(held, key=lambda pair: pair[0])[1]
+        conditions = tuple(only.get((key, option), ()))
+        out += [Rolled(key[0], key[1], catalog.parents[key][0], column, where) for where in dict.fromkeys(((), conditions[:1], conditions))]
+    return tuple(out)
+
+
+# ------------------------------------------------------------------------------------------------- the gathered call
+# What several tabs each say of one thing, or of one month, side by side: sales less costs month by month, what came in of
+# each part against what went out, who was billed more than they paid. Where one tab lists the things once, what the other's
+# rows come to is a column of it (the rolled call). Where none does, no line holds both figures and no form of the language
+# sets two tabs' totals against each other key by key. A person builds a small table for it, a line for each month or part.
+# So the API says whether a question needs one, a line for each what, and what it needs of each tab's rows; the engine works
+# the table out (engine/program/rolled.py gathered), and the question is read over a workbook that has it.
+GATHERED_QUESTION = (
+    "Someone answering this question from the workbook may first need a small table that is no tab of it: a row for each thing that several of its tabs name, or for each month or year that their dates fall in, and "
+    "beside it what its own rows of one tab come to and what its own rows of another tab come to. A question needs one where it sets the rows of two tabs against each other one by one: how much is left of each, "
+    "who still owes money, which month earned more than it cost, in how many that was so, or what is left of one of them. A row for each what does this question need? none if the rows of one tab say it alone, or if it sets "
+    "all the rows of one tab against all the rows of another and asks for nothing of each.")
+GATHERED_FIGURE_QUESTION = (
+    "In that small table a column says what each one's own rows of '{tab}' come to: how many they are, or what a column of theirs adds up to. Which one does this question need of '{tab}'? What the question counts, picks "
+    "or lists in the end is a matter of the small table's lines, not of this column. none if it needs nothing of the rows of '{tab}', or no such table at all.")
+GATHERED_DAY_QUESTION = "The rows of '{tab}' hold several dates. By which of them does a row count in its month or year here?"
+GATHERED_PERIODS = {"m": (GRAIN_MONTH, "month"), "q": (GRAIN_QUARTER, "quarter"), "y": (GRAIN_YEAR, "year"), "w": (GRAIN_WEEK, "week"), "d": ("", "day")}
+GATHERED_THINGS_MOST = 12     # the most columns of things offered, those most tabs name first
+GATHERED_TABS_MOST = 8        # and the most tabs asked about
+GATHERED_ALIKE = 0.5          # two columns name the same things where the one of fewer has at least this share of its own in the other
+GATHERED_SECOND_WITHIN = 4.0  # how far below none a tab's likeliest figure may stand and still be the second one of a table the question needs: about one chance in eight
+
+
+@dataclass(frozen=True)
+class Gathered:
+    """A table worked out of several tabs, a line for each thing ``sides`` name, each a tab's column, (its table, its position),
+    or for each period (``grain``: names.GRAIN_MONTH and the like, "" for each day) that the days of those columns fall in;
+    None where they name things. ``lists``: the tab's column that lists the things once already, (its table, its position):
+    then no table is made, and what the others' rows come to stands beside it."""
+    sides: tuple[tuple[str, int], ...]
+    grain: str | None = None
+    lists: tuple[str, int] | None = None
+
+
+def _tables_of_tabs(catalog: Catalog) -> list[CatalogTable]:
+    """The tables that are their tab's one: two of a tab would be told alike, by its name."""
+    tables = [table for table in catalog.tables if table.kind == KIND_TABLE and table.lines]
+    held = Counter(table.tab for table in tables)
+    return [table for table in tables if held[table.tab] == 1]
+
+
+def _things_named(catalog: Catalog) -> list[Gathered]:
+    """The things that several tabs of a workbook name, those of most tabs first: a tab's own column that lists each once and
+    that two others name by a key, and the columns of texts, of years or of periods in which two tabs or more hold the
+    same ones (GATHERED_ALIKE). Not of a tab and the one whose rows it names: the rolled call asks of these."""
+    tables = _tables_of_tabs(catalog)
+    listed: dict[tuple[str, int], list[tuple[str, int]]] = {}
+    for (child, key), (parent, named, _lines) in catalog.parents.items():
+        if child != parent and all(child != table for table, _position in listed.get((parent, named), ())):
+            listed.setdefault((parent, named), []).append((child, key))
+    out = [Gathered(tuple(sides), None, lists) for lists, sides in listed.items() if len(sides) > 1]
+    linked = {frozenset((child, parent)) for (child, _key), (parent, _named, _lines) in catalog.parents.items()} | {frozenset((a, b)) for one in out for (a, _at), (b, _by) in combinations(one.sides, 2)}
+    held = []
+    for table in tables:
+        index = index_of(table)
+        for position in (*index.text_columns, *index.year_columns):
+            if table.columns[position].col >= 0:
+                things = {fold for fold, data in zip(table.folds[position], table.is_data) if fold and data}
+                if len(things) > 1:
+                    held.append(((table.id, position), things))
+    spent: set[tuple[str, int]] = set()
+    for at, (first, things) in enumerate(held):
+        sides, seen = [first], set(things)
+        for other, theirs in held[at + 1:]:
+            if first in spent or other in spent or any(other[0] == table for table, _position in sides) or frozenset((first[0], other[0])) in linked:
+                continue
+            common = len(seen & theirs)
+            if common > 1 and common >= GATHERED_ALIKE * min(len(seen), len(theirs)):
+                sides.append(other)
+                seen |= theirs
+        if len(sides) > 1:
+            spent.update(sides)
+            out.append(Gathered(tuple(sides)))
+    return sorted(out, key=lambda one: -len(one.sides))[:GATHERED_THINGS_MOST]     # stable: of as many tabs the first of the workbook
+
+
+def gathered_record(question: str, catalog: Catalog, put_in: Mapping[Col, Col] = MappingProxyType({})) -> tuple[dict, dict, dict[str, dict]]:
+    """The gathered call: (STATE, questions, {question: {option: what it stands for}}): of ``gathered_each`` the table each
+    option makes (Gathered), of ``gathered_<at>`` the figure of a tab's rows, (its table, the column added up, None where they
+    are counted, its option), and of ``when_<at>`` which of a tab's columns of dates counts. Asked where two tabs or more
+    name the same things, or hold dates, and none of these lists them beside a figure of the others'. ``put_in``, and amounts
+    written in several currencies: as in the rolled call."""
+    things = _things_named(catalog)
+    tables = _tables_of_tabs(catalog)
+    families = [set(family.members) for family in catalog.tables if family.kind == KIND_FAMILY and len(family.members) > 2]
+    dated = [table for table in tables if (index := index_of(table)).date_columns and any(table.columns[position].col >= 0 for position in index.date_columns) and not any(table.id in family for family in families)]
+    things = [one for one in things if not any({table for table, _position in one.sides} <= family for family in families)]
+    if not things and len(dated) < 2:
+        return {}, {}, {}
+    named = dict.fromkeys((*(table for one in things for table, _position in one.sides), *(table.id for table in dated if len(dated) > 1)))
+    asked = [catalog.table(table_id) for table_id in named][:GATHERED_TABS_MOST]
+    each, criteria = {}, {}
+    for at, one in enumerate(things):
+        first = catalog.table((one.lists or one.sides[0])[0])
+        position = (one.lists or one.sides[0])[1]
+        some: dict[str, str] = {}     # a few of them, one written two ways told once
+        for thing, text, data in zip(first.folds[position], first.written[position], first.is_data):
+            if thing and data:
+                some.setdefault(thing, str(text))
+            if len(some) == 3:
+                break
+        option = f"t{at:02d}"
+        each[option] = one
+        criteria[option] = f"each {first.column_name(position)[:OPTION_CHARS]} ({', '.join(text[:OPTION_CHARS] for text in some.values())}, ...), which " + " and ".join(f"'{catalog.table(table).tab}'" for table, _position in one.sides) + " name"
+    if len(dated) > 1:
+        for option, (grain, words) in GATHERED_PERIODS.items():
+            each[option] = Gathered(tuple((table.id, next(position for position in index_of(table).date_columns if table.columns[position].col >= 0)) for table in dated), grain)
+            criteria[option] = f"each {words}"
+    questions = {"gathered_each": {"instructions": GATHERED_QUESTION, "criteria": {**criteria, NONE: "none: the question needs no such table"}}}
+    keys: dict[str, dict] = {"gathered_each": each}
+    for at, table in enumerate(asked):
+        index = index_of(table)
+        apart = {position for position in index.money_apart if table.col(position) not in put_in}
+        added = [position for position in index.number_columns if position not in index.year_columns and position not in apart and table.columns[position].col >= 0 and (table.id, position) not in catalog.parents][:OPTIONS_MOST]
+        named_so = {f"c{place:02d}": position for place, position in enumerate(added)}
+        options: dict[str, Col | None] = {ROLLED_ROWS: None, **{option: put_in.get(table.col(position), table.col(position)) for option, position in named_so.items()}}
+        words = {ROLLED_ROWS: f"of each, how many rows of '{table.tab}' it has", **{option: f"what '{table.column_name(position)[:OPTION_CHARS]}' of its rows of '{table.tab}' adds up to" for option, position in named_so.items()}}
+        if len(added) > 1 and not apart:
+            words[ROLLED_WORTH] = f"what its rows of '{table.tab}' are worth in all, each worked out of two columns or more: a quantity times a price"
+        questions[f"gathered_{at:02d}"] = {"instructions": GATHERED_FIGURE_QUESTION.format(tab=table.tab), "criteria": {**words, NONE: f"none: nothing of '{table.tab}'"}}
+        keys[f"gathered_{at:02d}"] = {option: (table.id, options.get(option), option) for option in words}
+        days = [position for position in index.date_columns if table.columns[position].col >= 0]
+        if len(days) > 1 and table in dated and len(dated) > 1:
+            questions[f"when_{at:02d}"] = {"instructions": GATHERED_DAY_QUESTION.format(tab=table.tab), "criteria": {f"d{place:02d}": table.column_name(position)[:OPTION_CHARS] for place, position in enumerate(days)}}
+            keys[f"when_{at:02d}"] = {f"d{place:02d}": (table.id, position) for place, position in enumerate(days)}
+    tabs = {table.tab: [table.column_name(column.position)[:OPTION_CHARS] for column in table.columns if column.col >= 0] for table in asked}
+    return {"question": question, "tabs": tabs}, questions, keys
+
+
+def gathered_called(keys: Mapping[str, dict], fields: Mapping[str, Mapping[str, float]]) -> tuple[Gathered, list[tuple[tuple[str, int], str, Col | None]]] | None:
+    """The table the gathered call holds likelier than none that the question needs, of the tabs of which it needs a figure,
+    and those figures as the rolled call's are told (rolled_called): (the tab's column that names each line, the option, the
+    column added up). None where it needs none, or a figure of one tab alone. A table it needs takes the figures of two
+    tabs: where the call holds one tab's alone over none, the likeliest of another's that it holds within
+    GATHERED_SECOND_WITHIN of none is the second. "How many classes have more than 10 places left?" held a line for each
+    class at 0.97, how many people booked, and of the tab of the places none at 0.50 beside the places at 0.47
+    (made-up tabs, 2026-12-29)."""
+    said = fields.get("gathered_each") or {}
+    each = max(sorted(keys.get("gathered_each", {})), key=lambda option: said.get(option, 0.0), default=None)
+    if each is None or _over_none(said, each) <= 0:
+        return None
+    table: Gathered = keys["gathered_each"][each]
+    days = {options[max(sorted(options), key=lambda option: (fields.get(field) or {}).get(option, 0.0))] for field, options in keys.items() if field.startswith("when_")} if table.grain is not None else set()     # noqa: B023
+    sides = dict(days) | {held: position for held, position in table.sides if held not in dict(days)}
+    told: dict[str, tuple[float, list[str]]] = {}     # of each tab's question the likeliest figure over none, and those held about as likely
+    for field, options in keys.items():
+        if field == "gathered_each" or field.startswith("when_"):
+            continue
+        shares = fields.get(field) or {}
+        over = {option: _over_none(shares, option) for option in shares if option != NONE and options[option][0] in sides}
+        if over:
+            likeliest = max(sorted(over), key=lambda option: over[option])     # noqa: B023
+            told[field] = over[likeliest], [option for option, score in over.items() if score > 0 and shares[option] >= ROLLED_NEAR * shares[likeliest]] or [likeliest]
+    named = [field for field, (score, _options) in told.items() if score > 0]
+    second = max((field for field in told if field not in named), key=lambda field: told[field][0], default=None)
+    if len(named) == 1 and second is not None and told[second][0] > -GATHERED_SECOND_WITHIN:
+        named.append(second)
+    called = []
+    for field, options in keys.items():
+        for held, column, name in (options[option] for option in (told[field][1] if field in named else ())):
+            called.append(((held, sides[held]), name, column))
+    needed = list(dict.fromkeys(key for key, _option, _column in called))
+    return (replace(table, sides=tuple(needed)), called) if len(needed) > 1 else None
 
 
 # --------------------------------------------------------------------------------------------------- the lists call
@@ -8118,6 +8435,8 @@ def among_record(question: str, scores: Mapping[str, float], record: ReadingReco
     headers: dict[str, list[tuple[float, int, int]]] = {}
     for at, table in enumerate(catalog.tables):
         for position, held in enumerate(table.columns):
+            if held.rolled:     # what another tab's rows come to is held against the number asked, not kept value by value
+                continue
             headers.setdefault(" ".join(held.name.split()).casefold(), []).append((-filtered.get(coordinate(SLOT_FILTER, Col(table.id, position).name), 0.0), at, position))
     ranked = sorted((sum(share for share, _at, _position in held), min(held, key=lambda item: item[1:])[1:], sorted(held)) for held in headers.values())
     read = {name: (fields.get(SLOT_VALUE) or {}).get(option, 0.0) for option, name in (record.options.get(SLOT_VALUE) or {}).items()}

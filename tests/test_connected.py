@@ -740,6 +740,34 @@ def test_what_an_answers_amounts_are_in_is_read_from_its_program() -> None:
     print("  PASS  what an answer's amounts are in is read from its program")
 
 
+def test_a_figure_worked_out_for_each_line_is_in_the_currency_of_what_it_comes_of() -> None:
+    """An amount added up for each row of another tab is a column no sheet says a currency of (Column.rolled): it is in that of
+    the amounts it is worked out of, so that "what do the orders come to in dinars" is not served in euros and yen.
+    Contrasts: what is worked out of an amount read in the currency asked for is in it, and a number of rows is no amount."""
+    from engine.currency_intent import CURRENCY_OWN
+    from engine.program.closed import Rolled
+    from engine.program.language import Agg, Col
+    from engine.program.names import SUM
+    from engine.program.rolled import rolled
+
+    amount = Col("t0", 2)
+    usd = _connected("USD", said={amount: CURRENCY_OWN}, days={})[3].catalog
+    read = Col("t0", _names(usd).index(f"Amount{ARROW}USD"))
+
+    def told(catalog, program, wanted, said=CURRENCY_OWN):
+        record = _currency_record("what do they come to", catalog, program, wanted, {amount: said})
+        return None if record is None else (record["status"], record["realization"], record["figure"])
+
+    def added_up(measure):
+        catalog = rolled(usd, (Rolled("t0", 0, "t1", measure),))
+        return catalog, Agg(SUM, Col("t1", len(catalog.table("t1").columns) - 1), "t1")
+    assert told(*added_up(read), "USD") == ("satisfied", "converted", True) and told(*added_up(amount), "KWD")[:2] == ("unmet", None)
+    assert told(*added_up(amount), "EUR", "EUR") == ("satisfied", "identity", True)
+    assert told(*added_up(amount), "USD")[:2] == ("unmet", None), "no figure worked out of the dollars was offered beside it"
+    assert told(*added_up(None), "KWD") is None, "how many rows there are is no amount"
+    print("  PASS  a figure worked out for each line is in the currency of what it comes of")
+
+
 def test_how_likely_a_currency_is_wanted_weighs_between_the_amounts_in_it_and_the_lines_in_it() -> None:
     """"Total amount of GBP orders in Europe" names pounds for which orders count. The convert question held wanting its
     amounts in them at 0.18, from CONVERT_OFFER on they are offered put in pounds, and the choice, told nothing of the 0.18,
@@ -1050,6 +1078,23 @@ def test_amounts_written_in_several_currencies_are_read_each_at_its_own_rate() -
     print("  PASS  amounts written in several currencies are read each at its own rate")
 
 
+def test_no_total_is_offered_of_a_tabs_amounts_in_several_currencies() -> None:
+    """What each budget's expenses come to beside the budget (closed.rolled_record), and what several tabs come to a month
+    (closed.gathered_record), are one figure a line: amounts of several currencies are not offered to be added up so, while the rows
+    are still counted. Contrast: the same tabs in one currency."""
+    from engine.program.closed import gathered_record, rolled_record
+    signs = lambda sheet, position, written: (*sheet[:2], [[*row[:position], f"{written[at % len(written)]}{row[position]}", *row[position + 1:]] for at, row in enumerate(sheet[2])])     # noqa: E731
+    for written, offered in (("€", True), ("€¥", False)):
+        read = lambda sheets, keys: _people_linked(sheets, keys, _marks_read(CODE_OF))     # noqa: E731
+        catalog = read([signs(SPENT, 2, written), ALLOWED], [("Expenses", "Category", "Budget", "Category")])[1].catalog
+        _state, questions, _keys = rolled_record("Which categories are over budget?", catalog)
+        assert any("'Amount' of its rows" in words for words in questions["rolled_00"]["criteria"].values()) is offered, (written, questions["rolled_00"]["criteria"])
+        catalog = read([TAKINGS, signs(COSTS, 2, written)], [])[0].catalog
+        _state, questions, _keys = gathered_record("What was our profit each month?", catalog)
+        assert any("'Cost' of its rows" in words for words in questions["gathered_01"]["criteria"].values()) is offered, (written, questions["gathered_01"]["criteria"])
+        assert any("how many rows" in words for words in questions["gathered_01"]["criteria"].values())
+
+
 def test_a_sheet_says_of_each_amount_the_currency_its_own_cell_writes() -> None:
     """A sheet that says each amount's currency shows the amount itself as the figure it is: "€100" is 100 beside EUR, and what
     the cell writes stands in the upload alone. The sheets' contract holds each line to its own cell there, of its tab, its line and
@@ -1144,7 +1189,7 @@ def test_a_currency_is_asked_after_where_the_question_or_the_sheet_shows_one() -
             _knowledgebase(database)
             money = MoneyLink("staff", 2 if sheet is coded else None, None, (1,), ("rate_to_gbp", "rate_to_usd"), AS_OF)
             database.link_with(lambda _tables: RequestLinks({"staff": tuple(sheet["columns"])}, money=(money,)))
-            _key, prepared, held = _with_transport(transport, lambda: TableQuery.workbook(question, tables, database))
+            _key, prepared, held, _spent = _with_transport(transport, lambda: TableQuery.workbook(question, tables, database))
         asked = [name for body in transport.bodies for name in body["questions"] if name in ("convert", "m00")]
         offered = [set(body["questions"]["convert"]["criteria"].values()) for body in transport.bodies if "convert" in body["questions"]]
         return held, asked, _names(prepared.catalog, prepared.catalog.tables[0].id), offered
@@ -6433,11 +6478,11 @@ def test_a_sheet_laid_out_another_way_is_the_trails_first_sheet() -> None:
     emitters run it as a stage of its own (_trail_run raises where a stage's rows differ), the reading declares it (owed), and
     the dataset suite's contract holds it to the upload, on the run's record and on the served one."""
     from engine.deterministic import ExecutionMode
-    from engine.sheet.arranged import SAID
+    from engine.sheet.arranged import BY_THING, SAID
     from tests.test_datasets import _rearranged
     from tests.test_datasets import _sheet as _shown
 
-    assert {case["way"].split("main lines ")[-1] for case in _ways()} == set(SAID), "a way of laying a sheet out has no trail here"
+    assert {case["way"].split("main lines ")[-1] for case in _ways()} == set(SAID) - {BY_THING}, "a way of laying a sheet out has no trail here"     # several tabs' is test_several_tabs_are_gathered...'s
     for case in _ways():
         prepared, laid = _laid_out(case["upload"], peers=case.get("peers", ()))
         catalog, tab = prepared.catalog, case["upload"]["name"]
@@ -6850,7 +6895,7 @@ def test_the_sheet_contract_rejects_a_rearranged_sheet_broken_each_way() -> None
             "another table's label": (labelled("each column of Table 21 a line"), "is no way of laying out 'Table 20'"),
             "a label that says no way": (labelled("rearranged"), "is no way of laying out 'Table 20'"),
             "an uploaded column badged as computed": (badged("Public", kind="derived", source="Prereasoner", operation="change"), "'Public' is not badged the upload"),
-            "a sheet of two uploads": (lambda response: laid_sheet(response).update(inputs=["Table 20", "Table 21"]), "not one upload"),
+            "a sheet of two uploads": (lambda response: laid_sheet(response).update(inputs=["Table 20", "Table 21"]), "is no way of gathering ['Table 20', 'Table 21']"),
             "the only one numbered 2": (lambda response: laid_sheet(response).update(logical_name="rearranged_2"), "numbered against the order of their tabs"),
         },
         "which office had the most Applied in 2019": {
@@ -7155,6 +7200,57 @@ def test_a_compound_questions_part_keeps_its_rearranged_sheet() -> None:
     assert [row[:2] for row in record["views"][-1]["rows"]] == [["2019", 210], ["2017", 150]], record["views"][-1]
     assert sheet_contract({"views": record["views"], "deterministic": record, "decomposition": proposal}, [KINDS]) == []
     print("  PASS  a compound question's part keeps its rearranged sheet")
+
+
+def test_a_compound_questions_part_keeps_the_other_tabs_sheets() -> None:
+    """A part of a compound question that reads what another tab's rows come to in the currency it wants brings that tab's
+    sheets with it, its rates and its amounts, and the sheet that shows the totals names the last of them by the name it has in
+    the fused analysis (engine/decomposition.py renames each stage of a part, and what a view is added up of with it)."""
+    from unittest.mock import Mock
+
+    from sqlalchemy import create_engine
+    from sqlalchemy.pool import StaticPool
+
+    from engine.currency_intent import CURRENCY_OWN
+    from engine.decomposition import build_decomposed_plan
+    from engine.deterministic import DeterministicAnalysis, ExecutionMode
+    from engine.prepared import SharedConnection
+    from engine.program import names as N
+    from engine.program.closed import Rolled
+    from engine.program.language import Col, Rank
+    from engine.program.lowering import to_query
+    from engine.program.rolled import rolled
+    from engine.sql_ast import render_query
+    from engine.sql_candidate import ScoredQuery
+    from engine.sql_rank import PoolSelection
+    from engine.tables import StoreNames
+    from tests.test_datasets import sheet_contract
+
+    customers = {"name": "customers", "columns": ["Customer", "Limit"], "rows": [["Ann", "90"], ["Bob", "400"], ["Cy", "25"]]}
+    links = RequestLinks({"orders": tuple(ORDERS["columns"]), "customers": tuple(customers["columns"])}, (PLACE,), (), (KEY,), (MONEY,))
+    dollars = _connected("USD", orders=ORDERS, customers=customers, links=links, said={Col("t0", 2): CURRENCY_OWN}, days={})[3].catalog
+    catalog = rolled(dollars, (Rolled("t0", 0, "t1", Col("t0", _names(dollars).index(f"Amount{ARROW}USD")), ()),))
+    tables, ordered = RequestTables(catalog), Col("t1", len(catalog.table("t1").columns) - 1)
+    parts = {"top 2 customers by orders": Rank(N.ENTITY_GROUP, "t1", N.HIGHEST, (), key=Col("t1", 0), function=N.SUM, measure=ordered, count=2),
+             "top 2 cities by Amount": Rank(N.ENTITY_GROUP, "t0", N.HIGHEST, (), key=Col("t0", 1), function=N.MAX, measure=Col("t0", 2), count=2)}
+
+    def select(part, _tables):
+        query = to_query(parts[part], catalog)
+        return PoolSelection((ScoredQuery(query, render_query(query), 1.0, ("a reading",)),), (0,), 0, programs=(parts[part],), rows=(((1,),),), catalog=catalog, tables=tables)
+
+    planner, catalogs = Mock(), []
+    planner.select_query.side_effect, planner.guard.return_value = select, (True, None)
+    proposal = {"subquestions": [{"id": "orders", "question": "top 2 customers by orders"}, {"id": "cities", "question": "top 2 cities by Amount"}],
+                "merges": [{"id": "pairs", "op": "cross", "inputs": ["orders", "cities"]}], "output": "pairs", "grain": "one pair"}
+    plan = build_decomposed_plan(planner, "answer", [], (), proposal, question="the top 2 customers by orders and the top 2 cities by Amount", catalogs=catalogs)
+    shared = SharedConnection(tables.connection)
+    record = DeterministicAnalysis(plan, conversation_schema="main", dataset_version="sheet", names=StoreNames(catalogs[0])).run(
+        create_engine("sqlite+pysqlite://", creator=lambda: shared, poolclass=StaticPool), mode=ExecutionMode.VERIFY, estimated_rows=5).record()
+    views = {view["name"]: view for view in record["views"]}
+    totals = next(view for view in record["views"] if any(head == f"total of Amount{ARROW}USD in orders" for _table, head in _sheet(view)[0]))
+    assert totals["inputs"][0] == "customers" and set(totals["inputs"][1:]) <= set(views) and len(totals["inputs"]) == 2, (totals["inputs"], list(views))
+    assert sheet_contract({"views": record["views"], "deterministic": record, "decomposition": proposal}, [ORDERS, customers]) == []
+    print("  PASS  a compound question's part keeps the other tab's sheets")
 
 
 def test_a_percent_reads_alike_from_the_rearranged_sheet_to_the_answer() -> None:
@@ -7588,15 +7684,16 @@ def _uploads_of(*sheets):
     return [{"name": name, "columns": list(header), "rows": [[str(cell) for cell in row] for row in rows]} for name, header, rows in sheets]
 
 
-def _asked_of_two_tabs(questions, reads, more, sheets, keys, silent=""):
-    """(the responses of the served entry to ``questions`` over ``sheets`` linked by ``keys``, the questions asked, {name:
-    words}); ``silent``: the calls of questions named so go unanswered (tests/test_answer.py)."""
+def _asked_of_two_tabs(questions, reads, more, sheets=None, keys=(KeyLink("Expenses", "Category", 1, "Budget", "Category", 0),), silent=""):
+    """(the responses of the served entry to ``questions`` over ``sheets`` linked by ``keys``, or over the expenses and the
+    budgets, linked by their category, the questions asked, {name: words}); ``silent``: the calls of questions named so go
+    unanswered (tests/test_answer.py)."""
     from engine.deterministic.context import analysis_execution_context
     from engine.provenance import ProvenanceContext
     from tests.test_answer import _Silent, _counting_rule
     from tests.test_sql_ast import _hermetic_planner
 
-    uploads = _uploads_of(*sheets)
+    uploads = _uploads_of(*(sheets or (SPENT, ALLOWED)))
     links = RequestLinks({upload["name"]: tuple(upload["columns"]) for upload in uploads}, (), (), tuple(keys), ())
     _use_fake_reader()
     rule = _counting_rule(reads, more)
@@ -7607,6 +7704,642 @@ def _asked_of_two_tabs(questions, reads, more, sheets, keys, silent=""):
         served = [_with_transport(transport, lambda: planner.serve([dict(upload) for upload in uploads], question)) for question in questions]     # noqa: B023
     asked = [(name, one["instructions"]) for body in transport.bodies for name, one in body["questions"].items()]
     return [ProvenanceContext(uploads, uploaded_count=len(uploads)).decorate_response(response) for response in served], asked
+
+
+SPENT = ("Expenses", ["Day", "Category", "Amount", "Status", "Units"],
+         [["2026-04-01", "Travel", 40, "Paid", 2], ["2026-04-02", "Travel", "35.10", "Pending", 1], ["2026-04-03", "Food", "0.10", "Paid", 3], ["2026-04-05", "Food", "0.20", "Paid", 1],
+          ["2026-04-06", "Rent", 100, "Paid", 1], ["2026-04-07", "Misc", 3, "", 4]])
+ALLOWED = ("Budget", ["Category", "Budget", "Owner"], [["Travel", 60, "Ann"], ["Food", 30, "Bo"], ["Rent", 100, "Cy"], ["Print", 20, "Di"]])
+TOTAL = "total of Amount in Expenses"
+
+
+def test_what_a_tabs_rows_come_to_stands_beside_the_figure_another_tab_holds() -> None:
+    """"Which categories are over budget?" sets the total of one tab's rows against a cell of another: no form of the
+    language holds that, and the budget the key brings to each expense was added once for every one of them (made-up
+    workbooks, 2026-12-28: 11 of 34 such questions right). Read as a column of the tab of budgets the total is one figure
+    of a line beside another: which lines, by how much, what share and in what order are the forms there are. Rows of a
+    category with no budget count nowhere, a category nothing was spent on holds 0, cents add up to cents, and of rows a
+    condition keeps the column says which. Its sheet shows it as worked out of the other tab's rows, which the contract
+    adds up anew. On that form the key brings no budget to the expenses. Contrast: a total the person keeps on the sheet
+    already is no column more, and the workbook's own catalog stays as it was."""
+    from engine.program.closed import Rolled
+    from engine.program.language import Agg, Breakdown, Col, CompareColumns, Equals, IsBlank, RowArithmetic, Show
+    from engine.program.names import GT, MAX, MINUS, OVER, SUM
+    from engine.program.output import read_as
+    from engine.program.rolled import rolled
+    from engine.program.store import RequestTables
+    from tests.test_program import _answer
+
+    _plain, linked = _people_linked([SPENT, ALLOWED], [("Expenses", "Category", "Budget", "Category")], {})
+    before = [_names(linked.catalog, table.id) for table in linked.catalog.tables]
+    of = lambda measure, *where: Rolled("t0", 1, "t1", measure, where)     # noqa: E731
+    amount, paid = Col("t0", 2), Equals(Col("t0", 3), "paid")
+    grown = rolled(linked.catalog, (of(amount), of(None), of(amount, paid), of(None, IsBlank(Col("t0", 3)))))
+    assert _names(grown, "t1") == ["Category", "Budget", "Owner", TOTAL, "number of rows in Expenses", f'{TOTAL} where Status is "Paid"', "number of rows in Expenses where Status is blank"], _names(grown, "t1")
+    assert [_column(grown, name, "t1")[1] for name in _names(grown, "t1")[3:]] == [[75.1, 0.3, 100.0, 0.0], [2.0, 2.0, 1.0, 0.0], [40.0, 0.3, 100.0, 0.0], [0.0, 0.0, 0.0, 0.0]]
+    assert _column(linked.catalog, f"Category{ARROW}Budget")[1] == [60.0, 60.0, 30.0, 30.0, 100.0, None] and _column(grown, f"Category{ARROW}Budget")[1] == [None] * 6
+    assert _column(grown, f"Category{ARROW}Owner")[0] == ["Ann", "Ann", "Bo", "Bo", "Cy", None], "a name the key brings stands on every row, added up by nothing"
+    assert [_names(linked.catalog, table.id) for table in linked.catalog.tables] == before
+    category, budget, spent = Col("t1", 0), Col("t1", 1), Col("t1", 3)
+    over, uploads = CompareColumns(spent, GT, budget), [{"name": name, "columns": list(header), "rows": [[str(cell) for cell in row] for row in rows]} for name, header, rows in (SPENT, ALLOWED)]
+    tables = RequestTables(grown)
+    for program, rows in ((Show("t1", (category,), (over,)), (("Travel",),)), (Agg(MAX, spent, "t1"), ((100.0,),)), (Agg(MAX, Col("t1", 5), "t1"), ((100.0,),)),
+                          (Breakdown(SUM, RowArithmetic(budget, MINUS, spent), "t1", (category,)), (("Travel", -15.1), ("Food", 29.7), ("Rent", 0.0), ("Print", 20.0))),
+                          (Agg(SUM, RowArithmetic(spent, OVER, budget), "t1", (Equals(category, "rent"),)), ((1.0,),))):
+        said = _answer(program, tables)
+        assert sorted(tuple(round(cell, 6) if isinstance(cell, float) else cell for cell in row) for row in said) == sorted(rows), (program, said)
+        record = _trail_record(grown, program)
+        broken = _census_breaks(record["views"], record | {"deterministic": _owed_of(program, grown, record)}, uploads)
+        assert "in Expenses" in read_as(program, grown) and not broken, (read_as(program, grown), broken)
+    kept = (ALLOWED[0], [*ALLOWED[1], "Spent"], [[*row, spent] for row, spent in zip(ALLOWED[2], ("75.10", "0.30", 100, 0))])
+    _plain, known = _people_linked([SPENT, kept], [("Expenses", "Category", "Budget", "Category")], {})
+    assert rolled(known.catalog, (of(amount),)) is known.catalog, "her own total is that column"
+
+
+def test_a_form_with_a_tabs_total_still_shows_what_the_key_brings_and_reads_none_of_it() -> None:
+    """On the form of a workbook that shows a budget's expenses added up beside it, no reading of the expenses may use the
+    budget the key brings each of them, or it is added once for every one. Its cells were taken off altogether: the combined
+    sheet of what each budget's owner spent stood with an empty Budget column beside every expense, no line of the tab it
+    shows, and "where Category → Budget is blank" kept them all (random answers of the reading model, 2026-12-30). The sheet
+    shows the budgets as their tab writes them and holds to the contract; no program listed names the column. Contrast: the
+    same readings of the workbook's own form are listed."""
+    from engine.program.closed import Rolled
+    from engine.program.decoder import Decoder
+    from engine.program.language import Agg, Breakdown, Col, IsBlank, columns_of, coordinates
+    from engine.program.names import COUNT, SUM
+    from engine.program.rolled import rolled
+    from engine.program.scoring import Reading
+
+    _plain, linked = _people_linked([SPENT, ALLOWED], [("Expenses", "Category", "Budget", "Category")], {})
+    grown = rolled(linked.catalog, (Rolled("t0", 1, "t1", Col("t0", 2)),))
+    budget, owner = (Col("t0", _names(grown, "t0").index(f"Category{ARROW}{name}")) for name in ("Budget", "Owner"))
+    assert set(grown.table("t0").unread) == {budget.position} and not grown.table("t1").unread and not linked.catalog.table("t0").unread
+
+    program, uploads = Breakdown(SUM, Col("t0", 2), "t0", (owner,)), _uploads_of(SPENT, ALLOWED)
+    record = _trail_record(grown, program)
+    headers, rows = _sheet(record["views"][0])
+    assert record["views"][0]["label"] == "combined" and [row[headers.index(("Budget", "Budget"))] for row in rows] == ["60", "60", "30", "30", "100", None], (headers, rows)
+    broken = _census_breaks(record["views"], record | {"deterministic": _owed_of(program, grown, record)}, uploads)
+    assert not broken, broken
+
+    def listed(catalog, wanted):
+        reading = Reading({name: 1.0 for name in coordinates(wanted, catalog.column_kind)})
+        return [program for late in (False, True) for program in Decoder(catalog).enumerate(reading, k=200, late=late)[0]]
+    for wanted in (Agg(COUNT, None, "t0", (IsBlank(budget),)), Agg(COUNT, None, "t0", (IsBlank(budget, filled=True),)), Breakdown(SUM, Col("t0", 2), "t0", (budget,))):
+        assert wanted in listed(linked.catalog, wanted), wanted
+        held = listed(grown, wanted)
+        assert held and not any(budget in columns_of(program) for program in held), (wanted, held)
+
+
+def test_what_another_tabs_rows_come_to_is_no_year_and_no_peer_of_the_sheets_figures() -> None:
+    """What another tab's rows come to is a figure its question alone put on the sheet. Totals that all happen to be whole and
+    between 1,000 and 2,999 are no years, or "more than 2,000" would keep days by them (TableIndex.year_columns); and a line's
+    highest figure, or what its figures come to, is of the sheet's own, whose sets stay as they were (TableIndex.peer_sets).
+    Contrasts: the sheet's own column of years is one still, and two figures of its own are a set."""
+    from engine.program.closed import Rolled
+    from engine.program.index import index_of
+    from engine.program.language import Col
+    from engine.program.rolled import rolled
+
+    orders = ("Orders", ["Shop", "Amount", "Tips"], [["Elm", 1200, 10], ["Elm", 819, 5], ["Oak", 2021, 20], ["Ash", 900, 1], ["Ash", 600, 2]])
+    shops = ("Shops", ["Shop", "Opened", "Rent", "Wages"], [["Elm", 2004, 300, 410], ["Oak", 2011, 280, 520], ["Ash", 2019, 350, 390]])
+    _plain, linked = _people_linked([orders, shops], [("Orders", "Shop", "Shops", "Shop")], {})
+    grown = rolled(linked.catalog, tuple(Rolled("t0", 0, "t1", Col("t0", at), ()) for at in (1, 2)))
+    assert _names(grown, "t1")[4:] == ["total of Amount in Orders", "total of Tips in Orders"] and _column(grown, "total of Amount in Orders", "t1")[1] == [2019.0, 2021.0, 1500.0], _names(grown, "t1")
+    before, after = index_of(linked.catalog.table("t1")), index_of(grown.table("t1"))
+    assert before.year_columns == after.year_columns == (1,), (before.year_columns, after.year_columns)
+    assert before.peer_sets == after.peer_sets and any({2, 3} <= set(peers) for peers in after.peer_sets), (before.peer_sets, after.peer_sets)
+    assert {4, 5} <= set(after.number_columns), "and they are figures of the sheet to every other question"
+
+
+def test_the_contract_adds_a_tabs_rows_up_anew() -> None:
+    """A sheet whose column says it is the total of another tab's rows, or how many they are, is held to those rows: a
+    figure that is another's, or of rows its condition leaves out, breaks it (tests/test_datasets.py _rolled_out). It names
+    the tab, or a sheet of its lines, among what it reads: an amount no cell of the upload holds is added up from that sheet,
+    where every line stands on it. A column the sheet it reads holds already was worked out there."""
+    from tests.test_datasets import _rolled_out
+    uploads = {name: {"name": name, "columns": list(header), "rows": [[str(cell) for cell in row] for row in rows]} for name, header, rows in (SPENT, ALLOWED)}
+
+    def breaks(operation, *figures, beside=None, carried=()):
+        headers, view = [("Budget", "Category"), ("Budget", "Budget"), ("", "worked out")], {"name": "calculated"}
+        view["column_provenance"] = [{}, {}, {"kind": "derived", "column": "worked out", "inputs": ["Category"], "operation": operation}]
+        return _rolled_out(view, (headers, [[row[0], str(row[1]), figure] for row, figure in zip(ALLOWED[2], figures)], 4), uploads,
+                           {"Expenses": ({"Expenses": []}, ([], [], 0))} if beside is None else beside, carried)
+    total, rows, whose = 'the total of Amount over the rows of "Expenses"', 'the number of the rows of "Expenses"', "whose Category is its own"
+    assert breaks(f"{total} {whose}", "75.1", "0.3", "100", "0") == [] and breaks(f"{rows} {whose}", "2", "2", "1", "0") == []
+    assert breaks(f'{total} {whose}, of those where Status is "Paid"', "40", "0.3", "100", "0") == breaks(f'{rows} {whose}, of those where Status is other than "Paid"', "1", "0", "0", "0") == []
+    assert breaks(f'the total of Units times Amount over the rows of "Expenses" {whose}', "115.1", "0.5", "100", "0") == []
+    assert breaks(f"{total} {whose}", "60", "0.3", "100", "0") and breaks(f"{total} {whose}", "75.1", "0.3", "100", None) and breaks(f'{total} {whose}, of those where Status is "Paid"', "75.1", "0.3", "100", "0")
+    assert breaks(f'the total of Amount over the rows of "Orders" {whose}', "75.1", "0.3", "100", "0") and breaks(f"the total of Cost {total[19:]} {whose}", "1", "2", "3", "4")
+    assert breaks(f"{total} {whose}", "75.1", "0.3", "100", "0", beside={}) and breaks(f"{total} {whose}", "60", "0.3", "100", "0", carried=[("", "worked out")]) == []
+    doubled = [[row[1], str(round(2 * float(row[2]), 2))] for row in SPENT[2]]
+    of_lines = lambda lines: {"calculated": ({"Expenses": []}, ([("Expenses", "Category"), ("", "Amount → USD")], lines, len(lines)))}     # noqa: E731
+    dollars, figures = f'the total of Amount → USD over the rows of "Expenses" {whose}', ("150.2", "0.6", "200", "0")
+    assert breaks(dollars, *figures, beside=of_lines(doubled)) == [] and breaks(dollars, "75.1", "0.3", "100", "0", beside=of_lines(doubled))
+    assert breaks(dollars, *figures, beside=of_lines(doubled[:-1])) and breaks(dollars, *figures), "a sheet a line short, or none, is no source of it"
+
+
+TAKINGS = ("Sales", ["Date", "Customer", "Amount"], [["2026-07-03", "Adair", "200.10"], ["2026-07-18", "Bento", "145.20"], ["2026-08-02", "Adair", 700], ["2026-10-09", "Crane", 90], ["", "Dorn", 55]])
+COSTS = ("Costs", ["Paid on", "What", "Cost", "Status"], [["2026-07-01", "Rent", 250, "Paid"], ["2026-08-01", "Rent", 250, "Paid"], ["2026-08-14", "Van", 510, "Open"], ["2026-09-01", "Rent", 250, "Paid"]])
+CAME = ("Deliveries", ["Day", "Material", "Bags"], [["2026-05-04", "Cement", 60], ["2026-05-06", "Sand", 40], ["2026-05-11", "CEMENT", 40], ["2026-05-12", "Lime", 12]])
+WENT = ("Used", ["Site", "Item", "Bags"], [["Elm", "Cement", 75], ["Oak", "Sand", 30], ["Elm", "sand", 10], ["Oak", "Tile glue", 3]])
+
+
+def _tabs_of(*sheets):
+    """The catalog of a workbook of these sheets, no key between them."""
+    return _people_linked(sheets, [], {})[0].catalog
+
+
+def test_several_tabs_are_gathered_into_a_line_for_each_thing_or_month_they_name() -> None:
+    """"What was our profit each month?" over a tab of sales and a tab of costs, "which materials have run out?" over what
+    came in and what went out: no tab lists the months or the materials once, no line holds both figures and no form of the
+    language sets one tab's total against another's key by key. The engine builds the small table a person would: a line for
+    each month the days of either tab fall in, in time, or for each thing either names, however it writes it, and beside
+    it what its rows of each tab come to, 0 where a tab has none. Every form there is then reads the two figures as two
+    columns of one line. A row with no day, or that names nothing, counts nowhere. Its sheets show the lines first, then
+    the figures worked out of the tabs' rows, and the contract makes both anew. The workbook's own catalog, and what its
+    keys name, stay as they were."""
+    from engine.program.closed import Gathered, Rolled
+    from engine.program.language import Agg, Breakdown, Col, CompareColumns, Equals, Rank, RowArithmetic, Show
+    from engine.program.names import AVG, COUNT, ENTITY_GROUP, GRAIN_MONTH, GRAIN_QUARTER, GRAIN_WEEK, GRAIN_YEAR, GT, HIGHEST, MINUS, SUM
+    from engine.program.output import read_as
+    from engine.program.rolled import GATHERED, rolled
+    from engine.program.store import RequestTables
+    from tests.test_program import _answer
+
+    def holds(catalog, sides, grain, *measures):
+        made = rolled(catalog, tuple(Rolled(table, key, GATHERED, measure) for table, key, measure in measures), Gathered(sides, grain))
+        table = made.table(GATHERED)
+        return made, [column.name for column in table.columns], [tuple(table.written[position][j] for position in range(len(table.columns))) for j in range(len(table.lines))]
+
+    def answers(catalog, program, rows, sheets, words):
+        said = _answer(program, RequestTables(catalog))
+        assert [tuple(round(cell, 6) if isinstance(cell, float) else cell for cell in row) for row in said] == rows, (program, said)
+        record = _trail_record(catalog, program)
+        broken = _census_breaks(record["views"], record | {"deterministic": _owed_of(program, catalog, record)}, _uploads_of(*sheets))
+        assert read_as(program, catalog) == words and not broken, (read_as(program, catalog), broken)
+        return record["views"]
+
+    money = _tabs_of(TAKINGS, COSTS)
+    before, parents = [table.id for table in money.tables], dict(money.parents)
+    days, sold, spent = (("t0", 0), ("t1", 0)), ("t0", 0, Col("t0", 2)), ("t1", 0, Col("t1", 2))
+    grown, names, lines = holds(money, days, GRAIN_MONTH, sold, spent)
+    assert names == ["Month", "total of Amount in Sales", "total of Cost in Costs"], names
+    assert lines == [("2026-07", "345.3", "250"), ("2026-08", "700", "760"), ("2026-09", "0", "250"), ("2026-10", "90", "0")], lines
+    assert [holds(money, days, grain, sold, spent)[2] for grain in (GRAIN_QUARTER, GRAIN_YEAR)] == [[("2026-Q3", "1045.3", "1260"), ("2026-Q4", "90", "0")], [("2026", "1135.3", "1260")]]
+    assert holds(money, days, GRAIN_WEEK, sold, spent)[2][:3] == [("2026-06-29", "200.1", "250"), ("2026-07-13", "145.2", "0"), ("2026-07-27", "700", "250")]
+    assert holds(money, days, "", sold, ("t1", 0, None))[2][:2] == [("2026-07-01", "0", "1"), ("2026-07-03", "200.1", "0")], "each day, and how many rows it has"
+    assert [table.id for table in money.tables] == before and money.parents == parents == grown.parents, "nothing of the workbook's own changed, and no row of a tab reads the table by a key"
+    month, came_in, went_out = Col(GATHERED, 0), Col(GATHERED, 1), Col(GATHERED, 2)
+    profit, on = RowArithmetic(came_in, MINUS, went_out), 'on "Sales and Costs by month"'
+    first, second, *_later = answers(grown, Breakdown(SUM, profit, GATHERED, (month,)), [("2026-07", 95.3), ("2026-08", -60.0), ("2026-09", -250.0), ("2026-10", 90.0)], (TAKINGS, COSTS), f"the total of Amount in Sales minus total of Cost in Costs for each Month {on}")
+    assert first["label"] == "each month in Sales and Costs a line" and first["inputs"] == ["Sales", "Costs"] and [row[0] for row in first["rows"]] == ["2026-07", "2026-08", "2026-09", "2026-10"], first
+    assert second["label"] == "calculated" and second["column_provenance"][2]["operation"] == 'the total of Cost over the rows of "Costs" whose Paid on falls in it', second
+    answers(grown, Rank(entity=ENTITY_GROUP, key=month, function=SUM, measure=profit, direction=HIGHEST, table=GATHERED, count=1), [("2026-07", 95.3)], (TAKINGS, COSTS), f"the Month with the highest total of Amount in Sales minus total of Cost in Costs {on}")
+    answers(grown, Agg(AVG, profit, GATHERED), [(-31.175,)], (TAKINGS, COSTS), f"the average of total of Amount in Sales minus total of Cost in Costs {on}")
+    answers(grown, Agg(COUNT, None, GATHERED, (CompareColumns(went_out, GT, came_in),)), [(2,)], (TAKINGS, COSTS), f"the number of lines {on} where total of Cost in Costs is above total of Amount in Sales")
+
+    stock = _tabs_of(CAME, WENT)
+    grown, names, lines = holds(stock, (("t0", 1), ("t1", 1)), None, ("t0", 1, Col("t0", 2)), ("t1", 1, Col("t1", 2)))
+    assert names == ["Material", "total of Bags in Deliveries", "total of Bags in Used"] and lines == [("Cement", "100", "75"), ("Sand", "40", "40"), ("Lime", "12", "0"), ("Tile glue", "0", "3")], (names, lines)
+    thing, brought, used = Col(GATHERED, 0), Col(GATHERED, 1), Col(GATHERED, 2)
+    left, on = RowArithmetic(brought, MINUS, used), 'on "Deliveries and Used by Material"'
+    answers(grown, Agg(SUM, left, GATHERED, (Equals(thing, "cement"),)), [(25.0,)], (CAME, WENT), f'the total of total of Bags in Deliveries minus total of Bags in Used {on} where Material is "Cement"')
+    answers(grown, Show(GATHERED, (thing,), (CompareColumns(used, GT, brought),)), [("Tile glue",)], (CAME, WENT), f"Material {on} where total of Bags in Used is above total of Bags in Deliveries")
+    shown = grown.titled({"Deliveries": "Deliveries (May)", "Used": "Used up"})
+    assert read_as(Agg(SUM, brought, GATHERED), shown) == 'the total of total of Bags in Deliveries (May) on "Deliveries (May) and Used up by Material"', read_as(Agg(SUM, brought, GATHERED), shown)
+    assert shown.table(GATHERED).layout.said == "each Material in Deliveries (May) and Used up a line" and shown.table(GATHERED).sheets == ("Deliveries (May)", "Used up")
+    # sales written in thousands, costs in full: each total stands in its own rows' unit, and the profit brings both to one
+    from engine.program.answer import prepare_catalog
+    from engine.program.units import in_full
+    grown, _names_of, _lines = holds(money, days, GRAIN_MONTH, sold, spent)
+    form = prepare_catalog(grown, scales={"t0": 3}).catalog
+    assert [form.table(GATHERED).scale_of(position) for position in (1, 2)] == [3, 0], [form.table(GATHERED).scale_of(position) for position in (1, 2)]
+    said = _answer(in_full(Breakdown(SUM, profit, GATHERED, (month,)), form), RequestTables(form))
+    assert [round(figure, 2) for _month, figure in said] == [345050.0, 699240.0, -250.0, 90000.0], said
+    dearer = Show(GATHERED, (month,), (CompareColumns(went_out, GT, came_in),))
+    assert (_answer(dearer, RequestTables(form)), _answer(in_full(dearer, form), RequestTables(form))) == ((("2026-08",),), (("2026-09",),)), "760 costs more than 700 thousand only as the tabs write them"
+    # contrastive: tabs that name nothing alike make no table, and one with no figure asked of it none either
+    assert rolled(stock, (), Gathered((("t0", 1), ("t1", 1)))) is stock
+
+
+def test_the_contract_makes_a_table_gathered_from_several_tabs_anew() -> None:
+    """The sheet of a table gathered from several tabs is held to their rows (tests/test_datasets.py _gathered_out): a month
+    no row falls in, a material no row names, one left out or standing twice, a column headed or badged another way, each
+    breaks it, and so does a month's figure that is another month's (_rolled_out)."""
+    from tests.test_datasets import _gathered_out, _rolled_out
+
+    def breaks(sheets, by, head, lines, operation="gathered", label=None):
+        tables = _uploads_of(*sheets)
+        names = [table["name"] for table in tables]
+        view = {"name": "rearranged", "label": label or f"each {by} in {' and '.join(names)} a line", "column_provenance": [{"kind": "derived", "column": head, "operation": operation, "inputs": names}]}
+        return _gathered_out(view, ([("", head)], [[line] for line in lines], len(lines)), tables)
+    months, things = ("2026-07", "2026-08", "2026-09", "2026-10"), ("Cement", "Sand", "Lime", "Tile glue")
+    assert breaks((TAKINGS, COSTS), "month", "Month", months) == [] == breaks((CAME, WENT), "Material", "Material", things)
+    assert breaks((TAKINGS, COSTS), "quarter", "Quarter", ("2026-Q3", "2026-Q4")) == [] == breaks((TAKINGS, COSTS), "year", "Year", ("2026",)) == breaks((TAKINGS, COSTS), "week", "Week", ("2026-06-29", "2026-07-13", "2026-07-27", "2026-08-10", "2026-08-31", "2026-10-05"))
+    for lines in (months[:3], (*months, "2026-11"), (*months, "2026-07"), ("2026-07", "2026-08", "2026-09", "2026-12")):
+        assert breaks((TAKINGS, COSTS), "month", "Month", lines), lines
+    for lines in (things[:3], (*things, "Gravel"), (*things, "cement"), ("Cement", "Sand", "Tile glue")):
+        assert breaks((CAME, WENT), "Material", "Material", lines), lines
+    assert breaks((TAKINGS, COSTS), "month", "Month", months, operation="tab") and breaks((TAKINGS, COSTS), "month", "When", months) and breaks((TAKINGS, COSTS), "month", "Month", months, label="each month in Sales a line")
+    uploads = {table["name"]: table for table in _uploads_of(TAKINGS, COSTS)}
+
+    def added(*figures):
+        view = {"name": "calculated", "column_provenance": [{}, {"kind": "derived", "column": "worked out", "inputs": ["Month"], "operation": 'the total of Cost over the rows of "Costs" whose Paid on falls in it, of those where Status is "Paid"'}]}
+        return _rolled_out(view, ([("", "Month"), ("", "worked out")], [[month, figure] for month, figure in zip(months, figures)], 4), uploads, {"Costs": ({"Costs": []}, ([], [], 0))})
+    assert added("250", "250", "250", "0") == [] and added("250", "760", "250", "0") and added("250", "250", "0", "250")
+    # an upload whose days are written in figures with the year last, the month first or the day first as its own cells show
+    for turned in (False, True):
+        def figures(day: str) -> str:
+            year, month, own = day.split("-")
+            return f"{int(own)}/{int(month)}/{year}" if turned else f"{int(month)}/{int(own)}/{year}"
+        sheets = [(name, header, [[figures(cell) if re.fullmatch(r"\d{4}-\d\d-\d\d", str(cell)) else cell for cell in row] for row in rows]) for name, header, rows in (TAKINGS, COSTS)]
+        assert breaks(sheets, "month", "Month", months) == [] and breaks(sheets, "month", "Month", months[:3]), (turned, breaks(sheets, "month", "Month", months))
+
+
+def test_the_gathered_call_offers_what_several_tabs_name() -> None:
+    """Asked of a workbook two of whose tabs hold days, or the same things, whether its question needs a line for each and
+    what of each tab beside it (closed.gathered_record): the things by a few of their names, the months and other periods
+    where two tabs hold days, and of each tab how many rows or what a column adds up to. The likeliest beside none makes
+    the table where the question needs a figure of two tabs, of the date that counts where a tab holds several. A tab that
+    lists the things once is the table itself: the others' figures stand on it by their keys. Contrast: tabs that name
+    nothing alike and hold no two columns of days are asked nothing, nor is the one tab, and a tab of budgets and the
+    expenses that name it are the rolled call's."""
+    from engine.program.closed import Gathered, gathered_called, gathered_record
+
+    state, questions, keys = gathered_record("What was our profit each month?", _tabs_of(TAKINGS, COSTS))
+    assert list(state["tabs"]) == ["Sales", "Costs"] and list(questions) == ["gathered_each", "gathered_00", "gathered_01"], (state, list(questions))
+    assert [option for option in questions["gathered_each"]["criteria"]] == ["m", "q", "y", "w", "d", NONE] and questions["gathered_each"]["criteria"]["m"] == "each month", questions["gathered_each"]["criteria"]
+    assert list(questions["gathered_01"]["criteria"].values())[:2] == ["of each, how many rows of 'Costs' it has", "what 'Cost' of its rows of 'Costs' adds up to"], questions["gathered_01"]
+    figures = {"gathered_00": {"c00": 0.95, NONE: 0.03}, "gathered_01": {"c00": 0.9, "n": 0.02, NONE: 0.06}}
+    needed, called = gathered_called(keys, {"gathered_each": {"m": 0.97, NONE: 0.01}, **figures})
+    assert (needed.sides, needed.grain) == ((("t0", 0), ("t1", 0)), "year_month") and [(key, column.position) for key, _option, column in called] == [(("t0", 0), 2), (("t1", 0), 2)], (needed, called)
+    assert gathered_called(keys, {"gathered_each": {"m": 0.3, NONE: 0.6}, **figures}) is None and gathered_called(keys, {}) is None
+    assert gathered_called(keys, {"gathered_each": {"m": 0.97, NONE: 0.01}, **figures, "gathered_01": {NONE: 0.98}}) is None, "one tab says it alone"
+    for at, near in (("gathered_00", 0.47), ("gathered_01", 0.2)):
+        needed, called = gathered_called(keys, {"gathered_each": {"m": 0.97, NONE: 0.01}, **figures, at: {"c00": near, "n": 0.03, NONE: 0.5}})
+        assert needed.sides == (("t0", 0), ("t1", 0)) and [(key, column.position) for key, _option, column in called] == [(("t0", 0), 2), (("t1", 0), 2)], (at, "a table the question needs takes two tabs' figures", needed, called)
+    assert gathered_called(keys, {"gathered_each": {"m": 0.97, NONE: 0.01}, **{at: {"c00": 0.4, NONE: 0.5} for at in figures}}) is None, "and no figure of either tab held over none asks for none"
+
+    _state, questions, keys = gathered_record("How much is left of each?", _tabs_of(CAME, WENT))
+    assert questions["gathered_each"]["criteria"]["t00"] == "each Material (Cement, Sand, Lime, ...), which 'Deliveries' and 'Used' name" and list(questions["gathered_each"]["criteria"]) == ["t00", NONE], questions["gathered_each"]
+    needed, called = gathered_called(keys, {"gathered_each": {"t00": 0.9, NONE: 0.05}, **figures})
+    assert needed == Gathered((("t0", 1), ("t1", 1))) and [key for key, _option, _column in called] == [("t0", 1), ("t1", 1)], (needed, called)
+
+    twice = ("Costs", ["Ordered", "Paid on", "Cost"], [["2026-06-28", "2026-07-01", 250], ["2026-07-30", "2026-08-01", 250]])
+    _state, questions, keys = gathered_record("What was our profit each month?", _tabs_of(TAKINGS, twice))
+    assert questions["when_01"]["criteria"] == {"d00": "Ordered", "d01": "Paid on"}, questions.get("when_01")
+    needed, _called = gathered_called(keys, {"gathered_each": {"m": 0.97, NONE: 0.01}, **figures, "when_01": {"d00": 0.1, "d01": 0.88}})
+    assert needed.sides == (("t0", 0), ("t1", 1)), needed
+
+    people, orders, paid = ("Clients", ["Client", "Town"], [["Adair", "Bath"], ["Bento", "York"], ["Crane", "Hull"]]), ("Orders", ["Client", "Total"], [["Adair", 10], ["Adair", 20], ["Bento", 5]]), ("Payments", ["Client", "Paid"], [["Adair", 10], ["Bento", 1], ["Bento", 4]])
+    _plain, linked = _people_linked([people, orders, paid], [("Orders", "Client", "Clients", "Client"), ("Payments", "Client", "Clients", "Client")], {})
+    _state, questions, keys = gathered_record("Who still owes us money?", linked.catalog)
+    needed, called = gathered_called(keys, {"gathered_each": {"t00": 0.9, NONE: 0.05}, **figures})
+    assert needed.lists == ("t0", 0) and [key for key, _option, _column in called] == [("t1", 0), ("t2", 0)], (needed, called)
+
+    beside = ("Fair", ["Date", "Taken"], [["2026-07-03", 20], ["2026-08-02", 30], ["", ""], ["", ""], ["Date", "Spent"], ["2026-07-01", 5], ["2026-08-01", 7]])
+    assert len(_tabs_of(beside).tables) == 2, "two tables of one tab, told alike by its name"
+    for sheets, links in (((TAKINGS, ("Staff", ["Name", "Role"], [["Eva", "Cook"], ["Finn", "Host"]])), []), ((TAKINGS,), []), ((beside,), []), ((SPENT, ALLOWED), [("Expenses", "Category", "Budget", "Category")])):
+        assert gathered_record("What was our profit each month?", _people_linked(list(sheets), links, {})[1 if links else 0].catalog) == ({}, {}, {}), [sheet[0] for sheet in sheets]
+
+
+def test_a_question_of_each_month_of_two_tabs_is_answered_off_the_table_it_needs() -> None:
+    """The whole path: whether a question needs a line for each month of both tabs is asked before it is read, with what of
+    each tab, and which rows count; it is read over the table so made, and its sheets show the months, each tab's total
+    worked out of its rows, and the answer. Contrast: where the call holds it needs none, or goes unanswered, the
+    workbook is read as it is."""
+    from tests.test_answer import _option as option_of
+    figure = lambda column: lambda asked: {option_of(asked, f"what '{column}' of its rows"): 0.95, NONE: 0.02}     # noqa: E731
+    added = {"gathered_each": lambda asked: {"m": 0.96, NONE: 0.02}, "gathered_00": figure("Amount"), "gathered_01": figure("Cost")}
+    reads = {"form": "agg", "aggregate": "max", "measure": "total of Cost in Costs"}
+    question = "What is the most any month cost us, beside what it brought in?"
+    [response], asked = _asked_of_two_tabs([question], reads, added, sheets=(TAKINGS, COSTS), keys=())
+    assert response["error"] is None and response["result"]["rows"] == [[760]] and response["read_as"] == 'the highest of total of Cost in Costs on "Sales and Costs by month"', (response["error"], response["result"], response["read_as"])
+    labels = [view["label"] for view in response["views"]]
+    assert labels[:2] == ["each month in Sales and Costs a line", "calculated"], labels
+    assert [row[:2] for row in response["views"][1]["rows"]] == [["2026-07", "250"], ["2026-08", "760"], ["2026-09", "250"], ["2026-10", "0"]], response["views"][1]["rows"]     # the column the answer reads
+    assert any("Costs" in words and "Open" in words for name, words in asked if name.startswith("only_")), [words for name, words in asked if name.startswith("only_")]
+    plain = {"form": "agg", "aggregate": "max", "measure": "Cost"}
+    [own], asked = _asked_of_two_tabs(["What is the highest cost?"], plain, {}, sheets=(TAKINGS, COSTS), keys=())
+    assert own["result"]["rows"] == [[510]] and not any(view["op"] == "arrange" for view in own["views"]) and not any(name.startswith("only_") for name, _words in asked), own["read_as"]
+    [without], _asked = _asked_of_two_tabs(["What is the highest cost?"], plain, {}, silent="gathered_", sheets=(TAKINGS, COSTS), keys=())
+    assert without["error"] is None and without["result"]["rows"] == [[510]]
+
+
+def test_a_question_that_needs_a_tabs_total_is_answered_off_a_sheet_that_shows_it() -> None:
+    """The whole path: which figure of the expenses a question needs for each budget is asked before it is read, and where
+    one is, which of the expenses count; the answer's sheet shows the total beside the budget, worked out of the other
+    tab's rows. A question both calls answer so for one status alone is read with that one column more. Contrast: a
+    question that needs no such total reads the workbook as it is, asked nothing further, and where the API leaves the
+    call unanswered the question is answered without."""
+    from tests.test_answer import _option as option_of
+    added = {"rolled_00": lambda asked: {option_of(asked, "what 'Amount' of its rows"): 0.95, NONE: 0.02}}
+    reads = {"form": "agg", "aggregate": "max", "measure": f"{TOTAL}, a number"}
+    question = "What is the most we have spent against any one budget?"
+    [response], asked = _asked_of_two_tabs([question], {**reads, "measure": TOTAL}, added)
+    assert response["error"] is None and response["result"]["rows"] == [[100]], (response["error"], response["result"], response["read_as"])
+    assert response["read_as"] == f'the highest of {TOTAL} on "Budget"', response["read_as"]
+    worked = next(view for view in response["views"] if view["label"] == "calculated")
+    assert [row[-1] for row in worked["rows"]] == ["75.1", "0.3", "100", "0"] and worked["column_provenance"][-1]["inputs"] == ["Category"], worked
+    assert worked["column_provenance"][-1]["operation"] == 'the total of Amount over the rows of "Expenses" whose Category is its own'
+    only = [words for name, words in asked if name.startswith("only_")]
+    assert len(only) == 3 and any("Pending" in words for words in only) and any("blank" in words for words in only), only
+    # one status left out: the column says so
+    left = {**added, **{f"only_{at:02d}": lambda asked: {"y": 0.95, NONE: 0.02} if "Pending" in asked["instructions"] or "blank" in asked["instructions"] else {NONE: 0.97} for at in range(3)}}
+    [kept], _asked = _asked_of_two_tabs(["What is the most we have paid against any one budget?"], {**reads, "measure": f'{TOTAL} where Status is "Paid"'}, left)
+    assert kept["read_as"] == f'the highest of {TOTAL} where Status is "Paid" on "Budget"' and kept["result"]["rows"] == [[100]], (kept["read_as"], kept["result"])
+    # contrastive: nothing of the kind needed, and no answer to the question
+    plain = {"form": "agg", "aggregate": "max", "measure": "Budget"}
+    [own], asked = _asked_of_two_tabs(["What is the highest budget?"], plain, {})
+    assert own["result"]["rows"] == [[100]] and "calculated" not in [view["label"] for view in own["views"]] and not any(name.startswith("only_") for name, _words in asked)
+    assert sum(name.startswith("rolled_") for name, _words in asked) == 1, "one question a key"
+    [without], _asked = _asked_of_two_tabs(["What is the highest budget?"], plain, {}, silent="rolled_")
+    assert without["error"] is None and without["result"]["rows"] == own["result"]["rows"]
+
+
+def test_what_another_tabs_rows_come_to_is_added_up_in_the_currency_a_question_wants() -> None:
+    """"What is left of each budget in euros?" over budgets in euros and expenses in dollars took 2,430 dollars from 3,000
+    euros and was refused; where the expenses' lines name several currencies no total of them was offered at all, for they do
+    not add (made-up currency questions, 2026-12-29). Where the question surely wants a currency, what another tab's rows come
+    to is added up of the amounts as they are read in it, each at its own rate, a quantity times a price too, and so on a
+    table gathered from several tabs. The other tab's sheets stand first, its rates and its amounts, and the sheet that shows
+    the total names the last of them among what it reads; the contract adds the total up from it, and refuses the sheets where
+    it is named nowhere, where a total is not its rows', and where the rates are left out. Contrast: where the question only
+    may want the currency, and where it names none, the figures are the sheet's own, and lines of two currencies are not added;
+    a total of a tab's own column names that tab and shows no other sheet. Negative: how many rows there are is a number
+    whatever they are in."""
+    from copy import deepcopy
+
+    from engine.currency_intent import CURRENCY_OWN
+    from engine.deterministic.context import analysis_execution_context
+    from engine.program.closed import Gathered, Rolled, gathered_record, rolled_record
+    from engine.program.language import Agg, Breakdown, Col, Equals, RowArithmetic, with_columns
+    from engine.program.lowering import owed
+    from engine.program.names import GRAIN_MONTH, MAX, MINUS, SUM, TIMES
+    from engine.program.rolled import GATHERED, adds_currencies, rolled
+    from tests.test_answer import _counting_rule
+    from tests.test_datasets import CHECKED, sheet_contract
+    from tests.test_sql_ast import _hermetic_planner
+    orders = {**ORDERS, "columns": [*ORDERS["columns"], "Units"], "rows": [["Ann", "Paris", "100", "EUR", "1"], ["Ann", "Tokyo", "2000", "JPY", "2"], ["Bob", "Lyon", "50", "EUR", "1"], ["Bob", "Lyon", "30", "EUR", "3"], ["Cy", "Osaka", "3000", "JPY", "1"]]}
+    customers = {"name": "customers", "columns": ["Customer", "Limit"], "rows": [["Ann", "90"], ["Bob", "400"], ["Cy", "25"]]}
+    links = RequestLinks({"orders": tuple(orders["columns"]), "customers": tuple(customers["columns"])}, (PLACE,), (), (KEY,), (MONEY,))
+    plain, put = (_connected(target, orders=orders, customers=customers, links=links, said={Col("t0", 2): CURRENCY_OWN} if target else None, days={} if target else None)[3].catalog for target in (None, "USD"))
+    amounts, own = put.amounts_put(), Col("t0", 2)
+    dollars = Col("t0", _names(put).index(f"Amount{ARROW}USD"))
+    assert amounts == {own: dollars} and plain.amounts_put() == {}, amounts
+    worth = RowArithmetic(Col("t0", 4), TIMES, own)
+    assert with_columns(worth, amounts) == RowArithmetic(Col("t0", 4), TIMES, dollars) and with_columns(worth, {}) == worth and with_columns(None, amounts) is None
+
+    # what is offered: the figure by the name its sheet gives it, of the amounts in the currency where the question surely wants one
+    for wants in ({}, amounts):
+        _state, questions, keys = rolled_record("What has each customer ordered?", put, wants)
+        told = {option: words for name, one in questions.items() if name.startswith("rolled_") for option, words in one["criteria"].items()}
+        assert len(questions) == 1 and not any(ARROW in words for words in told.values()), questions
+        held = {words: keys["rolled_00"][1].get(option) for option, words in told.items() if option != NONE}
+        assert [column for words, column in held.items() if "'Amount'" in words] == [dollars if wants else own], held
+        assert [column for words, column in held.items() if "how many rows" in words] == [None], held
+
+    assert adds_currencies(put, (("t0", 0), "c00", own)) and not adds_currencies(put, (("t0", 0), "c00", dollars)), "Ann's euros and yen add up to a total in dollars alone"
+
+    def contract(catalog, program, tables, views=None):
+        """(the sheets of ``program``, what the contract says of them, or of ``views``)"""
+        views = _trail_record(catalog, program)["views"] if views is None else views
+        CHECKED.clear()
+        return views, sheet_contract({"views": views, "result": {"rows": deepcopy(views[-1]["rows"])}, "deterministic": {"owed": owed(program, catalog)}}, tables)
+
+    # each customer's orders in dollars, beside the customer; at their quantities; and those in euros alone, off the sheet as it is
+    asked = lambda measure, *where: rolled(put, (Rolled("t0", 0, "t1", measure, where),))     # noqa: E731
+    for catalog, head, figures in ((asked(dollars), f"total of Amount{ARROW}USD in orders", ["123.4", "88", "20.1"]), (asked(with_columns(worth, amounts)), f"total of Units times Amount{ARROW}USD in orders", ["136.8", "154", "20.1"])):
+        program = Agg(MAX, Col("t1", 2), "t1")
+        assert _names(catalog, "t1")[-1] == head and catalog.table("t1").columns[-1].rows_of == "t0", _names(catalog, "t1")
+        views, broken = contract(catalog, program, [orders, customers])
+        assert [view["label"] for view in views[:3]] == ["look up the exchange rate to USD on Currency", "calculated", "calculated 2"] and not broken, (views, broken)
+        rates, converted, totals = views[:3]
+        assert rates["inputs"] == ["orders"] and converted["inputs"] == [rates["name"]] and totals["inputs"] == ["customers", converted["name"]], [view["inputs"] for view in views]
+        assert [row[-1] for row in totals["rows"]] == figures and CHECKED["totals of another tab worked out from its rows"] == 1, totals["rows"]
+        assert {"rates", "calculated"} <= set(owed(program, catalog)["stages"]), "the reading owes the rates"
+        for damage in ("not named", "another's figure", "no rates"):
+            shown = deepcopy(views)
+            if damage == "not named":
+                shown[2]["inputs"] = ["customers"]
+            elif damage == "another's figure":
+                shown[2]["rows"][1][-1] = "90"
+            else:
+                shown = shown[2:]
+                shown[0]["inputs"] = ["customers", "orders"]
+            assert contract(catalog, program, [orders, customers], shown)[1], damage
+    for catalog, figures in ((asked(own, Equals(Col("t0", 3), "eur")), ["100", "80", "0"]), (asked(None), ["2", "2", "1"])):
+        views, broken = contract(catalog, Agg(MAX, Col("t1", 2), "t1"), [orders, customers])
+        assert [view["label"] for view in views[:-1]] == ["calculated"] and views[0]["inputs"] == ["customers", "orders"] and not broken, (views, broken)
+        assert [row[-1] for row in views[0]["rows"]] == figures, views[0]["rows"]
+
+    # a line for each month of two tabs, one in euros and one in yen, and what is left of the one after the other in dollars
+    sales = {"name": "sales", "columns": ["Sold on", "Amount"], "rows": [["2026-08-03", "100"], ["2026-08-20", "50"], ["2026-09-01", "30"]]}
+    costs = {"name": "costs", "columns": ["Paid on", "Cost"], "rows": [["2026-08-04", "2000"], ["2026-09-02", "6000"]]}
+    apart = RequestLinks({"sales": tuple(sales["columns"]), "costs": tuple(costs["columns"])}, (), (), (), tuple(MoneyLink(name, None, 0, (1,), ("rate_to_gbp", "rate_to_usd"), AS_OF) for name in ("sales", "costs")))
+    both = _connected("USD", orders=sales, customers=costs, links=apart, said={Col("t0", 1): "EUR", Col("t1", 1): "JPY"}, days={"t0": None, "t1": None})[3].catalog
+    in_dollars = both.amounts_put()
+    assert {column.table for column in in_dollars.values()} == {"t0", "t1"}, in_dollars
+    for wants in ({}, in_dollars):
+        _state, asked_of, options = gathered_record("What was left each month, in dollars?", both, wants)
+        added = {table: column for name, held in options.items() if name.startswith("gathered_0") for table, column, _option in held.values() if column is not None}
+        assert added == {table: wants.get(Col(table, 1), Col(table, 1)) for table in ("t0", "t1")} and not any(ARROW in words for one in asked_of.values() for words in one["criteria"].values()), (added, asked_of)
+    needed = Gathered((("t0", 0), ("t1", 0)), GRAIN_MONTH)
+    months = rolled(both, tuple(Rolled(table, 0, GATHERED, in_dollars[Col(table, 1)]) for table in ("t0", "t1")), needed)
+    program = Breakdown(SUM, RowArithmetic(Col(GATHERED, 1), MINUS, Col(GATHERED, 2)), GATHERED, (Col(GATHERED, 0),))
+    views, broken = contract(months, program, [sales, costs])
+    assert not broken and [(view["label"], view["inputs"]) for view in views[:7]] == [
+        ("each month in sales and costs a line", ["sales", "costs"]), ("look up the exchange rate to USD on Amount", ["sales"]), ("calculated", ["t_rates"]), ("look up the exchange rate to USD on Cost", ["costs"]),
+        ("calculated 2", ["t_rates_2"]), ("calculated 3", ["t_rearranged", "t_calculated", "t_calculated_2"]), ("calculated 4", ["t_calculated_3"])], (broken, [(view["label"], view["inputs"]) for view in views])
+    assert views[5]["rows"] == [["2026-08", "165", "13.4"], ["2026-09", "33", "40.2"]] and views[-1]["rows"] == [["2026-08", "151.6"], ["2026-09", "-7.2"]], (views[5]["rows"], views[-1]["rows"])
+
+    def served(question, reads, wanted, figure="what 'Amount' of its rows"):
+        rule = _counting_rule(reads, {"convert": lambda asked: {_option(asked, "USD"): wanted, NONE: 1.0 - wanted}, "m00": lambda _asked: {CURRENCY_OWN: 0.9},
+                                      "rolled_00": lambda asked: {_option(asked, figure): 0.95, NONE: 0.02} if _option(asked, figure) else {NONE: 0.97}})
+        _use_fake_reader()
+        with scratch_database() as database, analysis_execution_context({"slug": "answer", "revision": 1}, "c_" + "0" * 32, execution_mode="verify"):
+            _knowledgebase(database)
+            database.link_with(lambda _tables: links)
+            planner = _hermetic_planner()
+            return _with_transport(FakeTransport(rule), lambda: planner.serve([dict(orders), dict(customers)], question))
+    total = f"total of Amount{ARROW}USD in orders"
+    question, reads = "What is the most any customer has ordered, in US dollars?", {"form": "agg", "aggregate": "max", "answer_type": "number", "measure": total}
+    response = served(question, reads, 0.95)
+    assert response["error"] is None and response["result"]["rows"] == [["123.4"]] and response["read_as"] == f'the highest of {total} on "customers"', (response["error"], response["result"], response["read_as"])
+    assert sheet_contract(response, [orders, customers]) == [] and [view["label"] for view in response["views"]] == ["look up the exchange rate to USD on Currency", "calculated", "calculated 2", "highest"], response["views"]
+    unsure = served(question, reads, 0.3)
+    assert "in orders" not in unsure["read_as"] and not any("in orders" in str(badge) for view in unsure["views"] for badge in view.get("column_provenance") or ()), unsure["read_as"]
+    print("  PASS  what another tab's rows come to is added up in the currency a question wants")
+
+
+def test_no_figure_of_a_tabs_rows_adds_two_currencies_up() -> None:
+    """What a tab's rows come to for each client, or for each product several tabs name, stood beside the question as a bare
+    sum over dollars, rupees and euros, and the sheet was then read to hold less than it does: "which product brings in
+    the most money", right and very likely correct until then, was very likely wrong (a workbook of subscriptions,
+    2026-12-29). No such figure is offered where the rows of one thing name two currencies (rolled.adds_currencies), and no
+    table is gathered for one. Contrastive: clients who each pay in one currency, how many rows there are, and a figure that
+    is no money or states its currency are offered as ever."""
+    from engine.program.closed import ROLLED_ROWS, gathered_called, gathered_record
+    from engine.program.language import Col
+    from engine.program.rolled import adds_currencies, gathered
+    from tests.test_answer import _option as option_of
+    billed = lambda last: ("Invoices", ["Invoice", "Client", "Amount", "Hours", "Currency", "Amount (USD)"],     # noqa: E731
+                           [["I-1", "Arlo", 1240, 10, "EUR", 1326], ["I-2", "Bexa", 980, 8, "USD", 980], ["I-3", "Arlo", 310, 3, "EUR", 331], ["I-4", "Dunn", 275, 2, "GBP", 351], ["I-5", "Bexa", 420, 4, last, 420]])
+    clients = ("Clients", ["Client", "City", "Credit"], [["Arlo", "Porto", 900], ["Bexa", "Boston", 700], ["Dunn", "Leith", 400], ["Edda", "Oslo", 100]])
+    key = KeyLink("Invoices", "Client", 1, "Clients", "Client", 0)
+    for last, adds in (("EUR", True), ("USD", False)):
+        catalog = _people_linked([billed(last), clients], [("Invoices", "Client", "Clients", "Client")], {})[1].catalog
+        table = catalog.tables[0]
+        column = lambda header: Col(table.id, next(at for at, held in enumerate(table.columns) if held.name == header))     # noqa: B023, E731
+        of = (table.id, column("Client").position)
+        assert adds_currencies(catalog, (of, "c00", column("Amount"))) is adds and not adds_currencies(catalog, (of, ROLLED_ROWS, None)) and not adds_currencies(catalog, (of, "c02", column("Amount (USD)"))), last
+        assert adds_currencies(catalog, (of, "c01", column("Hours"))) is adds
+        table.tallies = frozenset({column("Hours").position})
+        table.__dict__.pop("index", None)
+        assert not adds_currencies(catalog, (of, "c01", column("Hours"))), "hours are hours"
+        figure = {"rolled_00": lambda asked: {option_of(asked, "what 'Amount' of its rows"): 0.95, NONE: 0.02}}
+        reads = {"form": "agg", "aggregate": "max", "measure": "total of Amount in Invoices"}
+        [response], _asked = _asked_of_two_tabs(["What is the most any one client was billed?"], reads, figure, sheets=(billed(last), clients), keys=(key,))
+        assert ("total of Amount in Invoices" in str(response["read_as"])) is not adds, (last, response["read_as"])
+        assert adds or response["result"]["rows"] == [[1550]], response["result"]
+    # a line for each product two tabs name
+    online = ("Online", ["Product", "Took", "Currency"], [["Mug", 40, "EUR"], ["Pot", 90, "USD"], ["Mug", 55, "USD"], ["Tray", 30, "EUR"]])
+    shop = ("Shop", ["Item", "Sold for"], [["Mug", 12], ["Pot", 18], ["Pot", 20], ["Tray", 9]])
+    for sheet, adds in ((online, True), (("Online", online[1], [[*row[:2], "USD" if row[0] == "Mug" else row[2]] for row in online[2]]), False)):
+        catalog = _tabs_of(sheet, shop)
+        _state, questions, keys = gathered_record("What did each product bring in?", catalog)
+        assert "Product" in questions["gathered_each"]["criteria"]["t00"], questions["gathered_each"]
+        needed, called = gathered_called(keys, {"gathered_each": {"t00": 0.95, NONE: 0.02}, "gathered_00": {"c00": 0.95, NONE: 0.02}, "gathered_01": {"c00": 0.95, NONE: 0.02}})
+        assert [adds_currencies(gathered(catalog, needed), figure) for figure in called] == [adds, False], (sheet[2], called)
+
+
+def test_a_figure_of_the_things_whose_rows_come_to_more_than_a_number_is_read_off_their_own_tab() -> None:
+    """"What is the average fee of the courses that sold more than 5 places?" keeps the courses by what their bookings come
+    to in all and asks for a figure the course itself holds: over the bookings it was the average of the fees of the
+    bookings of more than 5 places, 140 where it is 115 (made-up sheets, 2026-12-29). The total is a column of the courses,
+    which the question keeps its lines by as by any of theirs, and so is the number of a course's bookings; the call says
+    that such a question needs it, and that one asking only whether there is any booking does not. Each course is one line
+    of its own tab, so whether it is read once or again for every booking is not asked."""
+    from tests.test_answer import OVER, _compared
+    from tests.test_answer import _option as option_of
+    from tests.test_datasets import sheet_contract
+    courses = ("Courses", ["Course", "Fee", "Seats"], [["Pottery", 90, 8], ["Fencing", 140, 12], ["Latin", 60, 20], ["Chess", 30, 16]])
+    bookings = ("Bookings", ["Booked on", "Course", "Places"], [["2026-02-01", "Pottery", 4], ["2026-02-03", "Latin", 2], ["2026-02-03", "Fencing", 6], ["2026-02-07", "Pottery", 3], ["2026-02-09", "Latin", 1]])
+    keys = (KeyLink("Bookings", "Course", 1, "Courses", "Course", 0),)
+    for question, needs, column, figure in (("What is the average fee of the courses that sold more than 5 places?", "what 'Places' of its rows", "total of Places in Bookings", 115),
+                                            ("What is the average fee of the courses with more than 1 booking?", "how many rows", "number of rows in Bookings", 75)):
+        number = "5" if "5" in question else "1"
+        reads = {"form": "agg", "aggregate": "avg", "measure": "t0.1: Fee", "filter": column, "comparison": ">"}
+        added = {"rolled_00": lambda asked, needs=needs: {option_of(asked, needs): 0.95, NONE: 0.02}, **_compared({number: OVER})}
+        [response], asked = _asked_of_two_tabs([question], reads, added, sheets=(courses, bookings), keys=keys)
+        assert response["error"] is None and [float(cell) for row in response["result"]["rows"] for cell in row] == [figure], (response["error"], response["result"], response["read_as"])
+        assert response["read_as"] == f'the average of Fee on "Courses" where {column} is above {number}', response["read_as"]
+        assert sheet_contract(response, _uploads_of(courses, bookings)) == [], response["views"]
+        said = next(words for name, words in asked if name == "rolled_00")
+        assert "come to more, or to less, than a number" in said and "only whether there is any" in said, said
+        assert not [name for name, _words in asked if name.startswith("once_")], asked
+    print("  PASS  a figure of the things whose rows come to more than a number is read off their own tab")
+
+
+def test_which_rows_of_a_tab_count_is_read_value_by_value() -> None:
+    """"Counting only the money we have actually received" leaves out what is pledged, whatever the column calls it: of each
+    value of the few-valued columns the question is asked whether it is left out (closed.rolled_only). The values that
+    count, or those left out where these are fewer, are the condition; a blank cell is one more; the surest column's stands
+    first, and where every value is left out the one least surely so counts. No such question is asked of a key whose rows
+    each name another row, nor of a tab that holds no figure of its own."""
+    from engine.program.closed import Rolled, rolled_called, rolled_columns, rolled_only, rolled_only_record, rolled_record
+    from engine.program.language import Col, Either, Equals, IsBlank, NotEquals, OneOf
+
+    _plain, linked = _people_linked([SPENT, ALLOWED], [("Expenses", "Category", "Budget", "Category")], {})
+    catalog = linked.catalog
+    state, questions, keys = rolled_record("Which categories are over budget?", catalog)
+    assert list(questions) == ["rolled_00"] and set(state["tabs"]) == {"Expenses", "Budget"} and keys["rolled_00"][0] == ("t0", 1), (state, keys)
+    assert [words.split(" of ")[0] for words in questions["rolled_00"]["criteria"].values()][0] == "how many rows"
+    amount = next(option for option, column in keys["rolled_00"][1].items() if column == Col("t0", 2))
+    called = rolled_called(keys, {"rolled_00": {amount: 0.8, "n": 0.05, NONE: 0.1}})
+    assert called == [(("t0", 1), amount, Col("t0", 2))], "one a fifth as likely as the likeliest is made too, none less so"
+    assert len(rolled_called(keys, {"rolled_00": {amount: 0.5, "n": 0.3, NONE: 0.1}})) == 2 and rolled_called(keys, {"rolled_00": {amount: 0.4, NONE: 0.55}}) == [] == rolled_called(keys, {})
+    _state, _questions, asked = rolled_only_record("Which categories are over budget?", catalog, called)
+    status = Col("t0", 3)
+    of = {value: field for field, (_key, _option, column, value) in asked.items() if column == status}
+    assert set(of) == {"paid", "pending", None}
+
+    def kept(**left):
+        fields = {field: ({"y": left[str(value)], NONE: 1 - left[str(value)]} if str(value) in left else {NONE: 0.99}) for value, field in of.items()}
+        return rolled_only(asked, fields).get((("t0", 1), amount))
+    assert kept() is None and kept(pending=0.9) == [Either(IsBlank(status), Equals(status, "paid"))] and kept(pending=0.9, None_=0.9) == kept(pending=0.9)
+    assert kept(**{"pending": 0.9, "None": 0.8}) == [Equals(status, "paid")] and kept(**{"None": 0.9}) == [OneOf(status, ("paid", "pending"))]
+    assert kept(**{"paid": 0.9, "pending": 0.95}) == [IsBlank(status)] and kept(**{"paid": 0.9, "pending": 0.95, "None": 0.8}) == [IsBlank(status)]
+    condition = Equals(status, "paid")
+    assert rolled_columns(called, {(("t0", 1), amount): [condition]}, (), catalog) == (Rolled("t0", 1, "t1", Col("t0", 2), ()), Rolled("t0", 1, "t1", Col("t0", 2), (condition,)))
+    assert NotEquals is not None
+    once = (SPENT[0], SPENT[1], [SPENT[2][0], SPENT[2][2], SPENT[2][4]])
+    _plain, single = _people_linked([once, ALLOWED], [("Expenses", "Category", "Budget", "Category")], {})
+    assert rolled_record("Which categories are over budget?", single.catalog) == ({}, {}, {}), "each budget's one expense stands beside it already"
+    bare = (ALLOWED[0], ["Category", "Owner"], [[row[0], row[2]] for row in ALLOWED[2]])
+    _plain, named = _people_linked([SPENT, bare], [("Expenses", "Category", "Budget", "Category")], {})
+    assert rolled_record("Which categories are over budget?", named.catalog) == ({}, {}, {})
+
+
+def test_the_parts_of_a_compound_question_read_the_one_form_it_needs() -> None:
+    """A compound question is answered by its parts, each read by itself on the request's one database, which holds the program
+    tables of one form of its workbook (engine/prepared.py RequestDatabase.program_tables). Whether a tab's rows are to be
+    added up beside another's figure is therefore asked once, of the whole question (RequestDatabase.whole, set by
+    engine/knowledge.py), and every part reads that form, the part that needs no such total too. Contrast: the same parts
+    asked as two questions, a database each, read a form each; and on one database without the whole question the second
+    part's other form is refused, which is what the whole question is there for. An evaluator's questions share a database that
+    serves no one, where a second form has tables of its own."""
+    from engine import prepared
+    from engine.deterministic.context import analysis_execution_context
+    from tests.test_answer import _counting_rule
+    from tests.test_answer import _option as option_of
+    from tests.test_sql_ast import _hermetic_planner
+
+    class AsServed(prepared.RequestDatabase):
+        served = True
+    whole = "What is the most any budget has had spent against it, and what is the highest budget there is?"
+    parts = {"What is the most any budget has had spent against it?": TOTAL, "What is the highest budget there is?": "Budget"}
+    rules = {part: _counting_rule({"form": "agg", "aggregate": "max", "measure": measure}) for part, measure in parts.items()}
+    uploads = _uploads_of(SPENT, ALLOWED)
+    links = RequestLinks({upload["name"]: tuple(upload["columns"]) for upload in uploads}, (), (), (KeyLink("Expenses", "Category", 1, "Budget", "Category", 0),), ())
+    first, second = parts
+
+    def rule(name, one, state):
+        if name.startswith("rolled_"):
+            return {option_of(one, "what 'Amount' of its rows"): 0.95, NONE: 0.02} if state["question"] in (whole, first) else {NONE: 0.97}
+        return rules.get(state.get("question"), rules[second])(name, one, state)
+
+    def asked(questions, of=None):
+        """([the served entry's response to each question], [the form each reads], the questions of the rolled call), all on one
+        database, whose questions are parts of ``of``"""
+        _use_fake_reader()
+        transport, database = FakeTransport(rule), AsServed(None)
+        database.whole, token = of, prepared._DATABASE.set(database)
+        database.link_with(lambda _tables: links)
+        try:
+            with analysis_execution_context({"slug": "answer", "revision": 1}, "", execution_mode="verify"):     # no conversation: nothing kept is read
+                planner, tables = _hermetic_planner(), normalize_tables([dict(upload) for upload in uploads])
+                served = [_with_transport(transport, lambda: planner.serve([dict(upload) for upload in uploads], question)) for question in questions]     # noqa: B023
+                forms = [_with_transport(transport, lambda: planner.workbook(question, tables, database)[0]) for question in questions]     # noqa: B023
+        finally:
+            prepared._DATABASE.reset(token)
+            database.close()
+        return served, forms, [json.loads(body["input"][len("STATE:\n"):])["question"] for body in transport.bodies if any(name.startswith("rolled_") for name in body["questions"])]
+    (most, highest), forms, of = asked(parts, whole)
+    assert most["error"] is None is highest["error"] and most["result"]["rows"] == [[100]] == highest["result"]["rows"], (most["error"], highest["error"], most["result"], highest["result"])
+    assert most["read_as"] == f'the highest of {TOTAL} on "Budget"' and highest["read_as"] == 'the highest of Budget on "Budget"', (most["read_as"], highest["read_as"])
+    assert len(set(forms)) == 1 and of == [whole], ("one form, asked for once", forms, of)
+    apart = [asked([part]) for part in parts]
+    assert [served[0]["result"]["rows"] for served, _forms, _of in apart] == [[[100]], [[100]]] and [of for _served, _forms, of in apart] == [[part] for part in parts], [of for _served, _forms, of in apart]
+    assert [read[0] == forms[0] for _served, read, _of in apart] == [True, False], "the second needs no total, and reads the workbook as it is"
+    (_one, other), forms, _of = asked(parts)
+    assert len(set(forms)) == 2 and "holds the program tables of one workbook" in str(other["error"]), (forms, other["error"])
+    transport, planner, tables = FakeTransport(rule), _hermetic_planner(), normalize_tables([dict(upload) for upload in uploads])
+    with prepared.scratch_database() as database:
+        database.link_with(lambda _tables: links)
+        chosen = [_with_transport(transport, lambda: planner.select_query(question, tables)) for question in parts]     # noqa: B023
+    assert [tuple(map(tuple, one.rows[one.selected])) for one in chosen] == [((100.0,),)] * 2 and chosen[0].tables is not chosen[1].tables, "an evaluator's two questions, a form each"
 
 
 def test_the_key_of_a_tab_two_keys_away_over_one_column_stands_on_the_combined_sheet() -> None:
@@ -7981,7 +8714,7 @@ def _served_as_sent(sheets, programs, kind="answered", links=None):
     sent = validate_tables([{"name": name, "data": "\n".join(",".join(str(cell) for cell in row) for row in rows)} for name, rows in sheets])
     tables, held, seen = _parsed_tables(sent), path.answer, {}
 
-    def stood_in(question, prepared, store, active_sheet=None, currency=None):
+    def stood_in(question, prepared, store, active_sheet=None, currency=None, spent=0):
         for way in prepared.arranged.values():
             prepared.catalog.hold(way.catalog)      # as a question that reads each layout does
         listed = tuple(programs(prepared.catalog))
@@ -8607,6 +9340,7 @@ TESTS = [
     test_a_reading_of_the_sheet_as_it_lies_shows_no_rearranged_sheet,
     test_each_table_laid_out_anew_stands_on_a_sheet_of_its_own,
     test_a_compound_questions_part_keeps_its_rearranged_sheet,
+    test_a_compound_questions_part_keeps_the_other_tabs_sheets,
     test_a_percent_reads_alike_from_the_rearranged_sheet_to_the_answer,
     test_a_workbook_kept_for_its_conversation_keeps_how_its_tables_are_laid_out,
     test_the_top_groups_figure_stands_before_it_on_the_result_alone,
@@ -8644,9 +9378,11 @@ TESTS = [
     test_a_currency_the_conversation_states_reads_in_the_target_currency,
     test_an_amount_is_read_in_the_target_by_what_the_sheet_says_of_it,
     test_what_an_answers_amounts_are_in_is_read_from_its_program,
+    test_a_figure_worked_out_for_each_line_is_in_the_currency_of_what_it_comes_of,
     test_how_likely_a_currency_is_wanted_weighs_between_the_amounts_in_it_and_the_lines_in_it,
     test_a_sheet_laid_out_anew_is_in_the_currency_of_the_columns_it_was_laid_out_from,
     test_a_sheet_is_asked_which_currency_each_column_of_numbers_is_in, test_a_currency_only_the_number_format_shows_is_told_by_the_cells, test_what_the_marks_of_a_workbooks_amounts_stand_for_is_read_once_at_its_loading, test_amounts_written_in_several_currencies_are_read_each_at_its_own_rate,
+    test_no_total_is_offered_of_a_tabs_amounts_in_several_currencies,
     test_a_sheet_says_of_each_amount_the_currency_its_own_cell_writes,
     test_a_currency_is_asked_after_where_the_question_or_the_sheet_shows_one,
     test_a_table_tells_a_currency_by_its_codes_and_signs_whatever_its_headers_say,
@@ -8689,6 +9425,20 @@ TESTS = [
     test_a_reply_writes_percents_codes_and_places_as_a_person_does, test_amounts_written_in_millions_are_added_in_full_and_told_as_the_sheet_writes_them,
     test_an_answer_held_against_other_lines_comes_with_its_sheets,
     test_every_form_can_be_laid_out_beside_every_condition,
+    test_what_a_tabs_rows_come_to_stands_beside_the_figure_another_tab_holds,
+    test_a_form_with_a_tabs_total_still_shows_what_the_key_brings_and_reads_none_of_it,
+    test_what_another_tabs_rows_come_to_is_no_year_and_no_peer_of_the_sheets_figures,
+    test_the_contract_adds_a_tabs_rows_up_anew,
+    test_several_tabs_are_gathered_into_a_line_for_each_thing_or_month_they_name,
+    test_the_contract_makes_a_table_gathered_from_several_tabs_anew,
+    test_the_gathered_call_offers_what_several_tabs_name,
+    test_a_question_of_each_month_of_two_tabs_is_answered_off_the_table_it_needs,
+    test_a_question_that_needs_a_tabs_total_is_answered_off_a_sheet_that_shows_it,
+    test_what_another_tabs_rows_come_to_is_added_up_in_the_currency_a_question_wants,
+    test_no_figure_of_a_tabs_rows_adds_two_currencies_up,
+    test_a_figure_of_the_things_whose_rows_come_to_more_than_a_number_is_read_off_their_own_tab,
+    test_which_rows_of_a_tab_count_is_read_value_by_value,
+    test_the_parts_of_a_compound_question_read_the_one_form_it_needs,
 ]
 
 

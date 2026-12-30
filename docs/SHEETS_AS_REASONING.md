@@ -25,11 +25,11 @@ pretend that unrelated branches form one linear pipeline.
 | # | op | sheet name (UI label) | appears when | must show |
 |---|----|----|----|----|
 | 1 | (upload) | the user's sheet names | always | the uploaded rows, untouched (green: the AI never writes here) |
-| 1a | `arrange` | `rearranged` | the program reads an uploaded table the engine laid out another way (its columns as lines, its headings beside their lines, each change from one step to the next, be they years, days, quarters, seasons or the grades of a ladder, each item a cell lists a line of its own, each cell under headings of one kind a line: `engine/sheet/arranged.py`) | that table whole: every line and column, each cell the upload's, a computed change beside the two figures it is the difference of; the step label says what was done ("each column of Table 20 a line") |
+| 1a | `arrange` | `rearranged` | the program reads an uploaded table the engine laid out another way (its columns as lines, its headings beside their lines, each change from one step to the next, be they years, days, quarters, seasons or the grades of a ladder, each item a cell lists a line of its own, each cell under headings of one kind a line: `engine/sheet/arranged.py`), or a table it gathers from several tabs, a line for each thing they name or for each month or other period their days fall in (`engine/program/rolled.py` `gathered`) | that table whole: every line and column, each cell the upload's, a computed change beside the two figures it is the difference of; the step label says what was done ("each column of Table 20 a line") |
 | 2 | `join` | `combined` | **two or more uploaded sheets are actually joined**, or one to itself by a key into its own lines ("Reports to"), or sheets of one layout are read as one, or the items of a list column are counted apart | the joined row set with the columns of every participating sheet, a sheet reached twice headed by the key each side is reached through; of sheets alike, every line of each, one sheet under another, the tab it came from before its cells ("join Aston + Bexley"); of a list, each item its cells write on a line of its own beside the line it is of ("item of Languages"), the step's label "each item of Languages a line" |
 | 3 | `world_join` | `knowledgebase_lookup` (renders as "enriched") | a knowledgebase reference table is joined | the base rows **plus every reference column any later step uses** (e.g. `country`), badged with the reference source |
 | 4 | `filter` / `world_filter` / `time_filter` / `having` | `filtered` | rows are dropped | the kept rows; the step label names the human-readable condition |
-| 5 | `convert` | `calculated` | per-row arithmetic (e.g. currency), or a column the engine reads out of the upload's own cells (the 60 of "45 kW (60 hp)", a person's first and last name as one, a line's one amount out of the columns it stands in one of, what a footnote says of a cell: `engine/sheet/model.py` `Column.of`), which stands before any lookup; or lines are grouped by what no column lists: ranges the question states ("under 18, 18-30 or over 30"), a quarter, half year, week or decade of a date | each input value beside the exact factor used (rate + its publication date) and the derived column, so the Result is visibly that column aggregated; a column read out of cells beside those cells, badged as read from them, never as looked up; the range each line's number is in beside that number ("range of Age", blank where it is in none), the ranges in the step's label |
+| 5 | `convert` | `calculated` | per-row arithmetic (e.g. currency), or a column the engine reads out of the upload's own cells (the 60 of "45 kW (60 hp)", a person's first and last name as one, a line's one amount out of the columns it stands in one of, what a footnote says of a cell: `engine/sheet/model.py` `Column.of`), which stands before any lookup; or what another tab's rows come to for each line, or for the month it is (SR23); or lines are grouped by what no column lists: ranges the question states ("under 18, 18-30 or over 30"), a quarter, half year, week or decade of a date | each input value beside the exact factor used (rate + its publication date) and the derived column, so the Result is visibly that column aggregated; a column read out of cells beside those cells, badged as read from them, never as looked up; the range each line's number is in beside that number ("range of Age", blank where it is in none), the ranges in the step's label |
 | 6 | `select` / `group_agg` / `topn` / `sort` / `yoy` / `running` / `divide` / `share` / `run` | `selected columns` / `total` / `top_results` / `run` / … | the final shaping | the aggregate the Result overlays, or the kept columns of each row; a top 1 keeps every row tied with the first; a run counts the most rows in a row its condition keeps |
 | 7 | `cross` | `candidate_pairs` | two independently bounded result sets form every candidate combination | both input rows flattened into one row; each input keeps a cutoff the question states, and their product is at most 10,000 |
 | 8 | `anti_join` | `not_yet_purchased` / … | candidates already present in an evidence branch must be removed | left rows with no SQL-equal key pair in the right branch, implemented as `NOT EXISTS` / `anti_join` |
@@ -378,7 +378,13 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   year between two others by change, an item, a pair or a line that lists one by item and by pair (`_items_as_lines`:
   any word a cell holds past the items shown, but the one that joins the last to the others). Which lines, headings and
   periods the other ways keep the upload does not say, so one missing there is counted as a check not made, and a blank
-  in a heading's column passes. `tests/test_connected.py` `test_a_sheet_laid_out_another_way_is_the_trails_first_sheet`
+  in a heading's column passes. A table gathered from several tabs ("What was our profit each month?" over sales and
+  expenses, "How many bags of each material are left?" over what came in and what went out) is such a sheet too, "each month
+  in Sales and Expenses a line": it reads each of those tabs, holds the one column that says what each line is, a period in
+  time and a thing where the tabs first name it, badged as gathered (operation `gathered`) from them, and what a line's rows
+  of each tab come to follows on the calculated sheet (SR23). The contract makes it anew from the tabs' own rows
+  (`_gathered_out`): no line twice, none of nothing a row holds, none left out.
+  `tests/test_connected.py` `test_a_sheet_laid_out_another_way_is_the_trails_first_sheet`
   (each way, its lines written by hand), `test_the_sheet_contract_rejects_a_rearranged_sheet_broken_each_way` (59
   damaged sheets, each refused for its damage),
   `test_the_sheet_contract_reads_the_items_of_a_cell_however_it_writes_them` (12 sheets, 26 damaged),
@@ -393,6 +399,17 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   `test_a_workbook_kept_for_its_conversation_keeps_how_its_tables_are_laid_out` and
   `test_an_answer_over_a_table_laid_out_anew_is_served_with_its_sheet`; `tests/test_provenance.py`
   `test_a_sheet_over_a_rearranged_one_keeps_what_its_columns_are_of`; `web/tests/workbook_reference.test.js`.
+- SR23. What another tab's rows come to for each line of a sheet, which a question needs and no cell holds, is a column of the
+  calculated sheet, badged with how it is worked out: "total of Amount in Expenses" says which tab, over which rows (those
+  whose Category is the line's own, or whose Date falls in the month it is), and under what condition. The sheet names that
+  tab after the sheet whose lines it shows, or, where the column adds up no cell of the upload but an amount in the currency
+  its question wants, the other tab's own calculated sheet, which shows each amount beside its rate and stands before it
+  (`engine/deterministic/plan.py` `EnrichedView.beside`). A line no row names has 0, and the sheet's own total line none.
+  `sheet_contract` adds each up anew off the upload that holds the rows or the sheet that shows them (`_rolled_out`), and
+  refuses a sheet that names neither. `tests/test_connected.py` `test_the_contract_adds_a_tabs_rows_up_anew`,
+  `test_the_contract_makes_a_table_gathered_from_several_tabs_anew`,
+  `test_what_another_tabs_rows_come_to_is_added_up_in_the_currency_a_question_wants`,
+  `test_what_a_tabs_rows_come_to_stands_beside_the_figure_another_tab_holds`.
 
 Registered in `CLAUDE.md`'s ownership map. Demo datasets under `web/public/dataset/` are the
 standing fixtures for this checklist.

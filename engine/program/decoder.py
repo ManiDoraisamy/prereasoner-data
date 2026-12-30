@@ -850,6 +850,11 @@ class Decoder:
         # called on the last day (language.with_times)
         if kinds and any(table.time_columns for table in self.catalog.tables):
             frames = [_Frame(frame.base, frame.slots, lambda options, b=frame.build: None if (program := b(options)) is None else with_times(program, self.catalog.writes_times)) for frame in frames]
+        # what this form of the workbook shows and reads nothing of (CatalogTable.unread): its cells are blank to a program, and
+        # "where Name → Salary is blank" kept every line (random answers of the reading model, 2026-12-30)
+        unread = {Col(table.id, position) for table in self.catalog.tables for position in table.unread}
+        if unread:
+            frames = [_Frame(frame.base, frame.slots, lambda options, b=frame.build: None if (program := b(options)) is None or unread & columns_of(program) else program) for frame in frames]
         return _best(frames, k, self.policy, lambda program: _as_named(_without_held_places(program, self.indexes, _said_places(search.said) if late else None)), kinds, search.stated_twice,
                      search.stands, search.once, lambda program: _beside(program, self.indexes, doubtful, unsure),
                      (lambda program: _what_it_reads(program, self.indexes)) if late else None, self.reads_no_line if late else None)
