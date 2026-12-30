@@ -11,8 +11,8 @@ repository, so a clone can count it again. Every earlier measurement, Spider inc
 
 ## v0.4.1, 2026-12-29
 
-The engine in production since 2026-12-29 at 07:44 UTC (engine `prereasoner-api-00655-pol`, chat
-`prereasoner-chat-00365-yur`), and in the open-source release
+The engine in production from 2026-12-29 at 07:44 UTC to 2026-12-30 at 00:20 UTC (engine `prereasoner-api-00655-pol`,
+chat `prereasoner-chat-00365-yur`), and in the open-source release
 [v0.4.1](https://github.com/ManiDoraisamy/prereasoner-data/tree/v0.4.1):
 [d081964f](https://github.com/ManiDoraisamy/prereasoner-data/commit/d081964f) (engine hash `53907e5c9bc6`), with
 Option 1 settings (`VECTORS=gemini-embedding-2`, `DECISIONS_MODEL=gemini-decision-2`, the retry by `gemini-4-neon`).
@@ -20,6 +20,12 @@ Its records are under `regress/sets/public/records/fix-d081964f/`.
 
 It repairs v0.4.0's mark. What the engine reads beside an answer can now lower its mark only to likely wrong, with a
 Retry button, instead of starting a retry at once. No first answer moved on the 1,960 questions of the keep gate.
+
+Production has run [9be6badf](https://github.com/ManiDoraisamy/prereasoner-data/commit/9be6badf) (engine hash
+`d6e3e0927368`) since 2026-12-30 at 00:20 UTC (engine `prereasoner-api-00658-nix`, the chat unchanged). It mends one kind
+of question: a currency that says which lines count, as in "total amount of GBP orders in Europe". It was not run on the
+sets below. On the 1,960 questions of the keep gate it won none and lost none against v0.4.1, with as many wrong answers
+that carry no warning (`regress/sets/gates/2026-12-29-g41-cand.json`).
 
 | Set | Questions | First answer | Served | Retry clicked |
 |---|---:|---:|---:|---:|

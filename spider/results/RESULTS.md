@@ -9,6 +9,50 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## "Total amount of GBP orders in Europe" is 810 again beside an account's saved references, and no never-read answer moves: `680e3713`, released at `9be6badf` (2026-12-29)
+
+One change on v0.4.1's engine (d081964f, engine 53907e5c); `DECISIONS.md` holds it, "How sure the engine is that a currency is wanted weighs in the
+choice". On the live site, asked in an account whose two saved references join the demo's orders, the question was answered 1,889.31, very likely
+correct: every European order put into pounds, for the five placed in pounds. The browser test of v0.4.1 found it. The same commit takes in the mend
+of a crash over tabs whose links run in a ring.
+
+- **The question**, beside no reference, either one and both: 810 each time, very likely correct. It was 810 without references before too.
+- **The 105 questions that name a currency** (`regress/sets/asked/2026-12-28-currency.jsonl`), asked of both engines on the same day: every first answer
+  and every mark's level are the same. 101 are right as served, 3 are refused and 1 is wrong with a warning; none is wrong with no warning. The kept
+  record's one more ("if the desk cost 300 euros, what would one of each item come to in euros?") turned on the day's exchange rate, on both engines.
+- **Calls and tokens a question**: none added. No closed question is asked anew, and every kept question replays from the calls recorded for v0.4.1.
+
+**The keep gate** (`python -m regress.run_public --gate m41-cand g41-cand --judge m41-candj g41-candj`; record
+`regress/sets/gates/2026-12-29-g41-cand.json`, report `regress/sets/frozen_reads/2026-12-29-g41-candj.json`, the run kept under
+`regress/sets/public/records/g41-cand`). Base: v0.4.1's engine (53907e5c). Candidate: this change (engine d6e3e092). One look. First answers, totals only:
+
+| Set | Questions (answered) | Right, base -> candidate | Won | Lost | Wrong with no warning |
+|---|---|---|---|---|---|
+| WikiTableQuestions (`wtq-fresh3`) | 1,000 (1,000) | 848 -> 848 | 0 | 0 | 63 -> 63 |
+| DataBench (`databench-unread`) | 368 (308) | 258 -> 258 | 0 | 0 | 31 -> 31 |
+| HiTab's judge half (`hitab-judge`) | 296 (296) | 241 -> 241 | 0 | 0 | 24 -> 24 |
+| Fresh dev round three, judge half | 296 (295) | 262 -> 262 | 0 | 0 | 19 -> 19 |
+| **all** | **1,960 (1,899)** | **1,609 -> 1,609** | **0** | **0** | **137 -> 137** |
+
+Verdict by the rule: kept, no accuracy gain claimed. Right but warned of 120 -> 120, right but sent to its own retry at once 26 -> 26; as served, the
+judge half stands at 266 -> 266. No question of the sets is won or lost, so the gate shows that nothing else is harmed, not that the repair helps.
+
+**The references are kept on these files** (`python -m regress.run_dev_decisions --sets ... --keep --gate
+regress/sets/gates/2026-12-29-g41-cand.json`, the demo set with `--demo-maps`): all seven sets, each whole, no miss, no error. Right as before: fresh dev 605 of 622, DataBench 279 of 300, WikiTableQuestions 258 of 300, messy 113 of 120, tabs 133 of 134, dated 339 of 343, demo 87 of 91.
+Seven of the demo set's 91 records move by the parting itself, their probabilities by less than a thousandth, no answer and no level.
+
+**Checks on this engine**: 50 of the 52 hermetic suites passed in one run on `680e3713`. Four tests of `tests.test_connected` failed over a stand-in that
+did not take the new argument, which also failed the first image in its own test step; `f5e39000` mends that word in the test, no engine file with it.
+`tests.test_stream_buffer` failed on a time limit of a loaded machine and passes alone. Ruff and bandit are clean; twelve draws a workbook of random
+readings, 611 questions, ended in no engine error.
+
+**The day's exchange rates turned a question of a live suite**, and the second image was refused for it. On the rates of 29 December "total amount for all
+European countries in GBP" is answered by country, likely wrong; on those of the other 29 business days from 17 November it is the one total. v0.4.1
+does the same on 28 and 29 December, so the fault is not this change's, and this change does not mend it: the digits of the day's rates stand in what
+the engine's closed questions are asked. `tests.test_question_families` names the day it asks on since `9be6badf`, no engine file with it. The third image passed
+every suite of its own test step, the live ones among them. **Not run here**: the browser suite.
+**Live** since 2026-12-30 00:20 UTC, prereasoner-api-00658-nix. The chat, the web app and the add-on are v0.4.1's.
+
 ## The live engine (v0.4.1) on the public tests, counted from the launch run's paid answers: as served 1,205 -> 1,216 of 1,439, HiTab 410 -> 421; Neon 1,189, Opus 1,210 (2026-12-29)
 
 The engine live since 2026-12-29 07:44 UTC (engine code d081964f, engine hash 53907e5c, `prereasoner-api-00655-pol`; on main as
