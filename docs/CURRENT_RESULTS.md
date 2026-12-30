@@ -14,13 +14,11 @@ repository, so a clone can count it again. Every earlier measurement, Spider inc
 [5a54077b](https://github.com/ManiDoraisamy/prereasoner-data/commit/5a54077b) (engine hash `3c67a4e68203`), live since
 2026-12-30 at 11:03 UTC (engine `prereasoner-api-00669-foq`, chat `prereasoner-chat-00377-wef`), with Option 1 settings
 (`VECTORS=gemini-embedding-2`, `DECISIONS_MODEL=gemini-decision-2`, the retry by `gemini-4-neon`). It reads several linked
-tabs better (`spider/results/RESULTS.md`, its two newest entries on the engine). It has no complete run of
-the public sets below: on HiTab it gives 424 right first answers and serves 419, two fewer of each than the table, and six
-questions of the two other sets are not answered yet (`regress/sets/public/records/live-5a54077b/`). On
-the 1,960 questions of the keep gate it won none and lost none, with as many wrong answers that carry no warning, against
-[2ff4b673](https://github.com/ManiDoraisamy/prereasoner-data/commit/2ff4b673) (engine hash `afc98b8e4298`), the engine live
-before it, which the table is of (`regress/sets/gates/2026-12-30-q53-cand.json`, `regress/sets/gates/2026-12-30-q54-cand.json`).
-The table's records are under `regress/sets/public/records/live-2ff4b673/`.
+tabs better (`spider/results/RESULTS.md`, its two newest entries on the engine). Its records are
+under `regress/sets/public/records/live-5a54077b/`. On the 1,960 questions of the keep gate it won none and lost none, with as
+many wrong answers that carry no warning, against the engine live before it,
+[2ff4b673](https://github.com/ManiDoraisamy/prereasoner-data/commit/2ff4b673) (`regress/sets/gates/2026-12-30-q53-cand.json`,
+`regress/sets/gates/2026-12-30-q54-cand.json`).
 
 Since v0.4.1 production reads a currency that says which lines count, as in "total amount of GBP orders in Europe", answers
 amounts written in several currencies, ties tabs that list the same things, and shows the sheets of every worked-out answer.
@@ -35,19 +33,20 @@ taken back because it misread a rate held on another tab; it was not run on the 
 | HiTab test sample | 500 | 426 (85.2%) | 421 (84.2%) | 398 (79.6%) |
 | Fresh judge half, totals only | 296 | 263 (88.9%) | 267 (90.2%) | 265 (89.5%) |
 
-- **On the three public sets no first answer and no mark differs from v0.4.1's.** WikiTableQuestions is three higher because its
-  grader was repaired on 2026-12-30 ([9b4072b1](https://github.com/ManiDoraisamy/prereasoner-data/commit/9b4072b1)): the answer
-  "4th" now counts right for the key "4th".
-- **How it was counted:** the engine was run again on the paid answers that v0.4.0's run kept, its retries too, so the count
-  cost nothing. One Retry it offers had no kept answer; its first answer was right and counts as right under Retry clicked.
-- **The judge half** is the keep gate's own read of this engine: `regress/sets/frozen_reads/2026-12-30-q52-candj.json`.
+- **On the three public sets every first answer is v0.4.1's**, and one mark differs: a wrong DataBench answer is now marked likely
+  wrong. WikiTableQuestions is three higher because its grader was repaired on 2026-12-30
+  ([9b4072b1](https://github.com/ManiDoraisamy/prereasoner-data/commit/9b4072b1)): the answer "4th" now counts right for the key "4th".
+- **How it was counted:** the engine was asked every question again. Answers that v0.4.0's run had paid for were read from its
+  records, and the few calls it had not made were bought ($0.17).
+- **The judge half** is the keep gate's own read of this engine: `regress/sets/frozen_reads/2026-12-30-q54-candj.json`.
 - The left-out DataBench questions, the 489 of WikiTableQuestions and HiTab's lost retries are as described under v0.4.1. In the
-  marks there, WikiTableQuestions' likely correct is now 280 of 326, and the judge half's very likely correct 126 of 128.
+  marks there, WikiTableQuestions' likely correct is now 280 of 326, the judge half's very likely correct 126 of 128, and
+  DataBench's likely correct 189 of 201 and likely wrong 30 of 49.
 
 Count it again, with no model call:
 
 ```powershell
-python -m regress.run_public --summary live-2ff4b673
+python -m regress.run_public --summary live-5a54077b
 ```
 
 ## Previous: v0.4.1, 2026-12-29
