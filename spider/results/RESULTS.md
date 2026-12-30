@@ -95,6 +95,91 @@ API and 78,345 tokens a question, where the engine live before both had 27.97 an
 engine error among them. The suite of the demos now sends each as the page does, and each question once more with each other tab first and in view: twelve
 orders more over seven demos.
 
+## The mark is not too sure where the choice is split, and a list sure of none contests an answer fairly: no fact of the formula changes (2026-12-30)
+
+No engine file, formula or grader changes here, no served answer or mark moves, and no accuracy gain is claimed. Four
+things were noticed of marks on training questions while the engine of 2026-12-30 was built: a choice of 0.57 to 0.37
+marked very likely correct; five of 713 very likely correct answers on a choice under 0.8; a list whose own choice holds
+"none of these" at 0.9 counting as contesting another list's answer; and two builds level in log loss whose wrong
+answers given with no warning differed by the answers next to the cut. The records were asked whether the first three
+are marks too sure.
+
+Records: the dev references as `452bb308` keeps them (engine `afc98b8e4298`, the engine in production, `2ff4b673`; the
+four sets the mark is fitted on hold 1,342 answers, all seven 1,910) and the decisions of the find run `x40mfind` (read
+at `b88458af`: 1,240 answers), together 2,582 answers and 3,431 decisions the fit reads. "Out of fold" is the formula's
+own facts refitted without each decision's workbook, ten folds (`training/marks/fit.py`'s regression), log loss 0.2699.
+The script asks no model and prints counts alone. It reads a commit's references taken out of git:
+`git archive 452bb308 regress/sets/dev_decisions/reference | tar -x -C DIR`, then
+`python -X utf8 regress/sets/reviews/2026-12-30/scripts/mark_split_choice.py x40mfind DIR/regress/sets/dev_decisions/reference`.
+With no folder named it reads the checkout's own references: at `0b4abb12` those of the build for several tabs (engine
+`6384b3598f21`, in production from 06:38 to 07:04 UTC that day and then taken back). On those the five rows of the first
+table are 897 and 896, 166 and 165, 8 and 8, 204 and 203, 545 and 536: 36 of the 1,910 marks differ between the two, and
+nothing below reads otherwise.
+
+**A split choice.** Of the choice call the formula in place reads the answer's mass (weight 0.28) and none (-0.20); its
+likeliest reading, the next one, their spread and the next answer's mass carry a weight of 0. Several readings that
+return one answer split the choice and leave the mass whole, so a choice of 0.57 to 0.37 can be a mass of 0.94.
+
+| Marked very likely correct | Answers | Right |
+|---|---:|---:|
+| as served, the seven dev references | 900 | 899 |
+| of them on a likeliest reading under 0.8 | 167 | 166 |
+| of them on an answer's mass under 0.8 | 8 | 8 |
+| out of fold, dev and the find sets, on a likeliest reading under 0.8 | 196 | 196 |
+| out of fold, on a likeliest reading at 0.8 or over | 539 | 531 |
+
+Where the next answer holds 0.2 or over, 65 decisions are given with no warning out of fold and 57 are right (0.877) at
+a mean mark of 0.885. The mark runs over what the keys count right at the other end, and on the find sets alone: on a
+likeliest reading at 0.9 or over, 387 of their decisions are given with no warning and 357 are right (0.922) at a mean
+mark of 0.970, where dev's are 533 of 547 (0.974) at 0.969. Of the seven training answers marked very likely correct
+that the keys count wrong (the entry of 2026-12-29 below), neither reader holds one the engine's.
+
+**A contest by a list sure of none.** The decisions the mark reads as contested, another list's choice giving another
+answer, by what the other lists asked hold of none:
+
+| Decisions the fit reads | n | Right | Out of fold: mean mark | Given with no warning (wrong) | Fitted on every row: given with no warning (wrong) | The contest left out: mean mark | Given with no warning (wrong) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| not contested | 2,948 | 2,712 (0.920) | 0.914 | 2,632 (131) | | | |
+| contested, no other list holds none at 0.9 | 288 | 161 (0.559) | 0.599 | 81 (17) | 79 (14) | 0.729 | 156 (40) |
+| contested, one other list holds none at 0.9 or over, one does not | 103 | 42 (0.408) | 0.475 | 24 (2) | 24 (2) | 0.591 | 33 (6) |
+| contested, every other list holds none at 0.9 or over | 92 | 41 (0.446) | 0.463 | 18 (3) | 17 (3) | 0.579 | 37 (10) |
+
+An answer that only lists sure of none contest is right 45 times in 100 and is marked 0.46. Were such a list not to
+count, the formula fitted on every row would give 20 more of the 92 with no warning, 7 of the 20 wrong.
+
+Three facts that would tell such a contest apart, each fitted beside the facts in place and held to lower a mark:
+contested and another list holds none likeliest (0 or 1); the same as a log odds; the surest none among the other lists,
+contested or not. Out of fold, first as the fit deals the workbooks to its folds, then over ten other deals of them to
+ten folds, each against the facts in place on the same deal:
+
+| Facts | Log loss at 10, 5 and 20 folds | Lower in, of 10 deals | Mean difference (95%, the workbooks drawn again) | Wrong among as many given with no warning, three deals |
+|---|---|---:|---|---|
+| in place | 0.2699, 0.2733, 0.2692 | | | 154, 155, 155 of some 2,751 |
+| and contested, another list holding none likeliest | 0.2701, 0.2734, 0.2695 | 0 | +0.00032 (-0.00003 to +0.00068) | 154, 154, 155 |
+| and the same as a log odds | 0.2696, 0.2720, 0.2688 | 10 | -0.00048 (-0.00276 to +0.00186) | 155, 153, 150 |
+| and the surest none among the other lists | 0.2692, 0.2731, 0.2682 | 10 | -0.00071 (-0.00260 to +0.00125) | 151, 152, 152 |
+
+The last two lower the log loss on every deal of the same workbooks. With the workbooks drawn again neither interval
+excludes no difference, on dev's sets or on the find sets apart, and at the cut they move between one wrong answer more
+and five fewer of some 155. None is built.
+
+**The answers next to the cut.** The keep rule compares the share of wrong answers given with no warning exactly, and
+is as it was. Of the 22 gates read from 2026-12-26 on (`regress/sets/gates/`), seven were not kept, four of them on a
+rise of one answer: 170 to 171 of 1,896 three times on 2026-12-27, with no first answer moved, and 137 to 138 of 1,899
+on 2026-12-29, with six first answers won and five lost. Of 90 such answers on readable training questions a reader held
+10 the engine's (the entry of 2026-12-29 below).
+
+**The fit reads the references of both of today's builds.** `python -m training.marks.fit` on the references of
+`452bb308` gives every one of their 1,342 answers its record's mark, level and list before it fits (1,255 right; as served
+39 wrong with no warning, 72 right ones warned of, 5 right ones among the 26 retried at once), as it does on those of
+`0b4abb12`, of the build taken back (the same counts, with 25 retried at once). No kept find run says how its answers
+stood once their lists had decided, so a fit beside the find sets waits for one read, and kept, on the engine of its
+references.
+
+Not covered: the two halves of the records are of two builds (`x40mfind` is the engine released on 2026-12-28, and its
+grades are that run's own: four of its WikiTableQuestions answers are counted right since `9b4072b1`); the 713 answers
+the second observation counts were not read here; and no set a change is judged on was read.
+
 ## What another tab's rows come to, two tables set against each other, each thing counted once, and one question asked alike on every day: 100 -> 156 of 165 questions over several tabs right at the first answer; none of 1,960 never-read first answers moves, 1,612 -> 1,612, wrong with no warning 136 -> 136: `8db73fcd` (2026-12-30)
 
 Nine commits on the engine live since 03:21 UTC (2ff4b673, engine hash afc98b8e4298), `331b1e6b` to `8db73fcd` (engine hash 6384b3598f21). Each change has its
