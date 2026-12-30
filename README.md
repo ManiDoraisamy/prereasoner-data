@@ -236,7 +236,7 @@ order:
 One click deploys Prereasoner into your own Google Cloud project: the engine and chat services on Cloud Run, the
 web app on Firebase Hosting and the world database from a versioned seed.
 
-[![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2FManiDoraisamy%2Fprereasoner-data&cloudshell_git_branch=v0.4.1&cloudshell_tutorial=deploy%2Fgcp%2Fcloudshell-tutorial.md&cloudshell_workspace=.&show=terminal)
+[![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2FManiDoraisamy%2Fprereasoner-data&cloudshell_git_branch=v0.4.2&cloudshell_tutorial=deploy%2Fgcp%2Fcloudshell-tutorial.md&cloudshell_workspace=.&show=terminal)
 
 You need a Google login, a project and a billing account. There is nothing to configure afterwards. Sign-in is set
 up for you. Chat uses Gemini on Vertex AI through the service account. The deployment creates the engine's Gemini
@@ -244,7 +244,7 @@ API key itself and keeps it in Secret Manager.
 
 It takes about 30 minutes. It costs about **$90 a month** while it runs, almost all of it for Cloud SQL.
 
-The button installs `v0.4.1`, the release this README describes. It installs with the same scripts as
+The button installs `v0.4.2`, the release this README describes. It installs with the same scripts as
 `v0.4.0`, which passed the [install test](docs/COMMUNITY_LAUNCH_TEST.md) in a new Google Cloud project on 2026-12-29.
 
 To remove it:
