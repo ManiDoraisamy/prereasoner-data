@@ -9,6 +9,92 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A figure every single row is worked out with stays on its rows, and an order's amount after its discount is set against a further figure: 88 -> 98 of 99 questions right at the first answer; none of 1,960 never-read first answers moves, 1,612 -> 1,612, wrong with no warning 136 -> 136: `5a54077b` (2026-12-30)
+
+One commit on the engine of the entry below (`8db73fcd`, engine hash 6384b3598f21); its engine hash is 3c67a4e68203. That engine was live from 06:38 to 07:04 UTC
+on 2026-12-30 and taken back: the browser test of its release asked the home page's sheet of payments and commission rates for the "total commission amount
+for card payments" and was told 9.20 for 9.28, marked likely wrong. The engine before it (`2ff4b673`) has answered since. Decisions: "What another tab's rows
+come to ..." and "A demo is asked as the page and a sidebar send it ...".
+
+**What went wrong.** Where a question may need what a tab's rows add up to for each thing, that engine took every figure the key brings off the rows, so that a
+target is not added once a row. A question that works out each row by such a figure then lost it: the commission was made of the payments' own numbers. The
+gate, the 1,819 practice questions and the 269 kept questions over linked tabs held none with the rows' tab first, and the live suite of the demos sent that
+demo with the rates first. Now one short question more, asked only where a figure of another tab is called for, says which of its figures every single row
+needs, and that one stays.
+
+**A second fault, found while looking for more of the first.** What an order comes to with its discount, less a further figure, ended in an engine error, on
+`2ff4b673` and on a sheet of one tab too. Of 254 formulas offered over a sheet of orders 6 ended in it. Now none of the 1,248 offered over six
+sheets does, each asked from its question to its answer and its sheets.
+
+**What a person was told -> is told now**, first answers with the rows' tab first, on invented sheets
+(`regress/sets/asked/2026-12-30-a-figure-each-row-needs.jsonl`):
+
+| Question | The sheet | `2ff4b673` | `8db73fcd`, taken back | Now |
+|---|---|---|---|---|
+| "How much did we give away below the list price in all?" | sales, and the products' list prices | 27 | 329.50, very likely wrong | 27 |
+| "How much do we pay out on all the claims after the excess?" | claims, and each policy's excess | 4,365 | 4,765, likely correct | 4,365 |
+| "Wie viele Überstunden hat Ole insgesamt gemacht?" | hours a week, and each person's agreed hours | 15.5 | 135.5, very likely wrong | 15.5 |
+| "Which campaigns have reached their goal?" | gifts, and the campaigns' goals | all four, very likely wrong | Library, Garden | Library, Garden |
+| "How many lamps are left after the orders?" | orders, and the stock | 21, very likely wrong | 9 | 9 |
+| "What is left of each order after the discount and the shipping?" | orders with a discount, and their deliveries | an engine error | an engine error | each order's own, K-1 84 to K-6 143.50 |
+| "How much do we keep in all after discounts and shipping?" | the same | an engine error | an engine error | 666.60 |
+
+| Right at the first answer (wrong with no warning) | Asked | `2ff4b673` | `8db73fcd` | Now |
+|---|---:|---:|---:|---:|
+| A figure every single row needs, the rows' tab first | 93 | 87 (0) | 82 (3) | 92 (0) |
+| The same, the rows' tab last | 93 | 86 (1) | 87 (0) | 92 (0) |
+| An order's amount after its discount against a further figure, in either order of the tabs | 6 and 6 | 1 and 1 (0) | 1 and 1 (0) | 6 and 6 (0) |
+| Everyday questions over two linked tabs, both orders (`2026-12-30-everyday-over-two-tabs.jsonl`) | 74 | 70 (0) | not asked | 72 (0) |
+| Older questions over 16 invented workbooks of two or three tabs, as they stand | 208 | 141 (7) | not asked | 146 (7) |
+| The same, the last tab first and in view | 208 | 143 (9) | not asked | 148 (9) |
+
+The first two rows were written about this fault: 29 of the 93 after it was seen and before the mend, 28 by another reader before any engine was asked, 36 by
+the same reader to judge the mend's wording. They measure how far the fault reached, not accuracy. The six were written to show the second fault. The everyday
+ones were written before any engine was asked, to see whether other kinds move. The 208 are of earlier sweeps.
+
+The 300 kept questions over linked tabs, as served: 296 right as their tabs stand. One of the four others was lost by its retry's own chance. With the last tab
+first and in view 288 by their keys, which take a question that names no tab to ask about the tab in view.
+
+**What is still wrong.** "À combien se montent les remises en tout ?" adds the discount percentages up, 23 for 321.20, likely wrong. "Which readers have
+borrowed both a crime novel and a cookbook?" lists all who borrowed either, with a warning. "What is the average pay of the people who took more than 5 days of
+leave?" is 45,600 as the tabs stand; with the Leave tab in view it is 46,500, likely wrong.
+
+**The keep gate** (`python -m regress.run_public --gate q53-cand q54-cand --judge q53-candj q54-candj`; record `regress/sets/gates/2026-12-30-q54-cand.json`,
+the judge half's report `regress/sets/frozen_reads/2026-12-30-q54-candj.json`, the candidate's run under `regress/sets/public/records/q54-cand`). One look.
+Its base is the engine of the entry below, whose totals are those of `2ff4b673`. First answers, totals only:
+
+| Set | Questions (answered) | Right, base -> candidate | Won | Lost | Wrong with no warning |
+|---|---|---|---|---|---|
+| WikiTableQuestions (`wtq-fresh3`) | 1,000 (1,000) | 850 -> 850 | 0 | 0 | 62 -> 62 |
+| DataBench (`databench-unread`) | 368 (308) | 258 -> 258 | 0 | 0 | 31 -> 31 |
+| HiTab's judge half (`hitab-judge`) | 296 (296) | 241 -> 241 | 0 | 0 | 24 -> 24 |
+| Fresh dev round three, judge half | 296 (296) | 263 -> 263 | 0 | 0 | 19 -> 19 |
+| **all** | **1,960 (1,900)** | **1,612 -> 1,612** | **0** | **0** | **136 -> 136** |
+
+Verdict by the rule: kept, no accuracy gain claimed. Right but warned of 121 -> 121, right but sent to its own retry at once 26 -> 26; as served, the judge
+half stands at 267 -> 267. The gate had passed the fault too: these sets hold next to no question over linked tabs, so what was wrong and what is mended show
+in the kept question sets above alone.
+
+**The references are kept on these files** (`python -m regress.run_dev_decisions --sets ... --keep --gate regress/sets/gates/2026-12-30-q54-cand.json`, the
+demo set with `--demo-maps`): all seven sets, each whole, no miss, no error. Right as before: fresh dev 605 of 622, DataBench 279 of 300, WikiTableQuestions 258
+of 300, messy 113 of 120, tabs 133 of 134, dated 339 of 343, demo 87 of 91. On the six practice sets no answer, mark or call moves. The demo set is asked in
+the page's order of tabs now: of its 91 questions six are asked otherwise, no answer moves, and two of the payments demo, right before and after, are very
+likely correct for likely correct.
+
+**A correction of the entry below.** It says one level moved on its references. Four did: FD-0425 as told there; tabs55, right before and after, from very
+likely to likely correct; and two answers of the demo of payments, right before and after, likewise.
+
+**The mark formula stays.** Another reading of the find sets, made on `2ff4b673` (engine hash afc98b8e4298) from recorded calls alone,
+is not kept as a run: eight of its calls had no recorded answer and one question ended without one. Of the 2,297 answers it gives with no warning, dev's among
+them, 123 are wrong (39 of 1,217 on dev, 84 of 1,080 on the find sets); a formula fitted anew leaves 127 to 130 over ten deals of the folds, never fewer.
+
+**Cost.** Over the 1,819 questions of the six practice sets no question is asked otherwise than by the engine of the entry below: 28.18 calls to the Decisions
+API and 78,345 tokens a question, where the engine live before both had 27.97 and 77,781. Where the new question is asked it takes some 340 tokens.
+
+**Checks on this engine**: the 53 hermetic suites of `tests/run_all.py`, ruff, bandit, the nine live suites, and twelve draws a workbook of random readings, no
+engine error among them. The suite of the demos now sends each as the page does, and each question once more with each other tab first and in view: twelve
+orders more over seven demos.
+
 ## What another tab's rows come to, two tables set against each other, each thing counted once, and one question asked alike on every day: 100 -> 156 of 165 questions over several tabs right at the first answer; none of 1,960 never-read first answers moves, 1,612 -> 1,612, wrong with no warning 136 -> 136: `8db73fcd` (2026-12-30)
 
 Nine commits on the engine live since 03:21 UTC (2ff4b673, engine hash afc98b8e4298), `331b1e6b` to `8db73fcd` (engine hash 6384b3598f21). Each change has its
