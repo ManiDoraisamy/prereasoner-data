@@ -9,7 +9,39 @@ repository, so a clone can count it again. Every earlier measurement, Spider inc
   very likely wrong.
 - **Retry clicked** is served with Retry also clicked on every answer marked likely wrong.
 
-## v0.4.1, 2026-12-29
+## In production, 2026-12-30
+
+[2ff4b673](https://github.com/ManiDoraisamy/prereasoner-data/commit/2ff4b673) (engine hash `afc98b8e4298`), live since
+2026-12-30 at 03:21 UTC (engine `prereasoner-api-00661-nav`, chat `prereasoner-chat-00368-joj`), with Option 1 settings
+(`VECTORS=gemini-embedding-2`, `DECISIONS_MODEL=gemini-decision-2`, the retry by `gemini-4-neon`). Its records are under
+`regress/sets/public/records/live-2ff4b673/`.
+
+Since v0.4.1 it reads a currency that says which lines count, as in "total amount of GBP orders in Europe", answers amounts
+written in several currencies, ties tabs that list the same things, and shows the sheets of every worked-out answer.
+
+| Set | Questions | First answer | Served | Retry clicked |
+|---|---:|---:|---:|---:|
+| DataBench test, files within the upload limit | 450 | 388 (86.2%) | 398 (88.4%) | 405 (90.0%) |
+| WikiTableQuestions test sample, its first 489 | 489 | 393 (80.4%) | 400 (81.8%) | 410 (83.8%) |
+| HiTab test sample | 500 | 426 (85.2%) | 421 (84.2%) | 398 (79.6%) |
+| Fresh judge half, totals only | 296 | 263 (88.9%) | 267 (90.2%) | 265 (89.5%) |
+
+- **On the three public sets no first answer and no mark differs from v0.4.1's.** WikiTableQuestions is three higher because its
+  grader was repaired on 2026-12-30 ([9b4072b1](https://github.com/ManiDoraisamy/prereasoner-data/commit/9b4072b1)): the answer
+  "4th" now counts right for the key "4th".
+- **How it was counted:** the engine was run again on the paid answers that v0.4.0's run kept, its retries too, so the count
+  cost nothing. One Retry it offers had no kept answer; its first answer was right and counts as right under Retry clicked.
+- **The judge half** is the keep gate's own read of this engine: `regress/sets/frozen_reads/2026-12-30-q52-candj.json`.
+- The left-out DataBench questions, the 489 of WikiTableQuestions and HiTab's lost retries are as described under v0.4.1. In the
+  marks there, WikiTableQuestions' likely correct is now 280 of 326, and the judge half's very likely correct 126 of 128.
+
+Count it again, with no model call:
+
+```powershell
+python -m regress.run_public --summary live-2ff4b673
+```
+
+## Previous: v0.4.1, 2026-12-29
 
 The engine in production from 2026-12-29 at 07:44 UTC to 2026-12-30 at 00:20 UTC (engine `prereasoner-api-00655-pol`,
 chat `prereasoner-chat-00365-yur`), and in the open-source release
@@ -21,17 +53,8 @@ Its records are under `regress/sets/public/records/fix-d081964f/`.
 It repairs v0.4.0's mark. What the engine reads beside an answer can now lower its mark only to likely wrong, with a
 Retry button, instead of starting a retry at once. No first answer moved on the 1,960 questions of the keep gate.
 
-Production has run [2ff4b673](https://github.com/ManiDoraisamy/prereasoner-data/commit/2ff4b673) (engine hash
-`afc98b8e4298`) since 2026-12-30 at 03:21 UTC (engine `prereasoner-api-00661-nav`, chat `prereasoner-chat-00368-joj`).
-Since v0.4.1 it reads a currency that says which lines count, as in "total amount of GBP orders in Europe", answers amounts
-written in several currencies, ties tabs that list the same things, and shows the sheets of every worked-out answer. It was
-not run on the sets below. On the 1,960 questions of the keep gate it won one and lost none in the two steps since v0.4.1,
-with as many wrong answers that carry no warning (`regress/sets/gates/2026-12-29-g41-cand.json`,
-`regress/sets/gates/2026-12-30-q52-cand.json`).
-
-The table was graded before the repair of the WikiTableQuestions grader on 2026-12-30
-([9b4072b1](https://github.com/ManiDoraisamy/prereasoner-data/commit/9b4072b1)), which counts the answer "4th" right for the
-key "4th". A grade moves only from wrong to right, so the WikiTableQuestions figures are the least they can be.
+The table was graded before the repair of the WikiTableQuestions grader. This engine gives the same first answers and marks as
+the one in production, so under the repaired grader its WikiTableQuestions row is the one above: 393, 400 and 410.
 
 | Set | Questions | First answer | Served | Retry clicked |
 |---|---:|---:|---:|---:|
