@@ -444,9 +444,9 @@ def test_a_question_that_may_name_a_currency_is_asked_which_one():
     names_a_currency): by a phrase the pattern holds, a sign, or an ISO code in capitals, in any language."""
     from engine.currency_intent import names_a_currency
     for question in ("average salary in euros", "Gesamtsumme in EUR", "¿cuál es el total en USD?", "合計は€でいくら", "what is it in £?", "average dose in ALL patients"):
-        ok(names_a_currency(question), f"may name one: {question!r}")
+        ok(names_a_currency(question), f"may name one: {question!a}")
     for question in ("how many orders are there", "total salary", "show orders in top category", "Durchschnitt der Miete", "try the all items list"):
-        ok(not names_a_currency(question), f"names none: {question!r}")
+        ok(not names_a_currency(question), f"names none: {question!a}")
 
 
 TESTS = [

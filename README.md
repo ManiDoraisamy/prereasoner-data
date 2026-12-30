@@ -329,6 +329,8 @@ Requirements:
 **Tests only.** For work on the planner, enrichment, source sync or migrations, the CI dependencies are enough:
 
 ```powershell
+git clone https://github.com/ManiDoraisamy/prereasoner-data.git
+cd prereasoner-data
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
