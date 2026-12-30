@@ -3184,6 +3184,25 @@ def columns_of(program: Program, *, by_value: bool = False) -> frozenset[Col]:
     return frozenset(found)
 
 
+def is_an_amount(figure: object, of: Callable[[Col], bool]) -> bool:
+    """Whether the figure a program gives, or the one a measure reads on a line, is an amount of the columns ``of`` names:
+    their figures added up, averaged, less one another, over a number of something else or multiplied by one. Not a count,
+    a place, a verdict or a list, nor one such amount over another, which is a share or a rate."""
+    if isinstance(figure, Stated):
+        return is_an_amount(figure.figure, of)
+    if isinstance(figure, GroupCalc):
+        return is_an_amount(figure.calc, of)
+    if isinstance(figure, (Calc, RowArithmetic)):
+        left, right = is_an_amount(figure.left, of), is_an_amount(figure.right, of)
+        return left and not right if figure.op == OVER else left or right
+    if isinstance(figure, (Agg, Breakdown, Rank)):
+        counted = figure.function in (COUNT, COUNT_DISTINCT, CORRELATION) or isinstance(figure, Rank) and (figure.place is not None or figure.blanks or figure.mark is not None)
+        return not counted and any(is_an_amount(read, of) for read in (figure.measure, *(figure.peers if isinstance(figure, Rank) else ())))
+    if figure is None or isinstance(figure, (Check, Groups, Show)):
+        return False
+    return any(map(of, measure_columns(figure)))
+
+
 def of_any_table(node: object, table_id: str, header: Callable[[Col], object], left_out: Callable[[object], bool] = lambda held: False) -> object:
     """A program over the one table ``table_id`` with no table named in it: each column by what ``header`` says of it, its
     conditions in one order, without those ``left_out`` says. Two programs alike so read one thing on the lines of two tables."""

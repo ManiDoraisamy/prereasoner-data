@@ -382,6 +382,116 @@ def test_the_sheets_are_told_as_the_engine_reads_them() -> None:
         assert sheet == {"sheet": "To do", "tables": [{"title": None, "rows": rows, "totals": 0, "columns": None, "lines": lines}]}, sheet
 
 
+def test_a_question_is_asked_alike_on_every_day() -> None:
+    """"Total amount for all European countries in GBP" was the one total on 29 of 30 days and a figure for each country on
+    29 December 2026, with nothing on the sheet changed: an amount with no day of its own is read at the rate of the day it
+    is asked on, and its digits stood in what the closed questions were asked, so each day the choice was asked another
+    text (the demo sheet customer-orders on production; its odds between the two readings swung from 0.97 against 0.02 to
+    0.36 against 0.61 over thirty days). A question is told such an amount by what it is, as an example of its column, and
+    to the cent in the lines and the answers; nothing else a day changes stands in a call, and the figures served are the
+    day's own. Contrast: what no day changes stands by its digits, an amount in the target already, one read at its own past
+    day's rate or at the sheet's, a count, a name, a share and an amount as it stands. Negative: a line whose day is still
+    to come, or a column a key brings from another tab, is at the day's rate as well."""
+    from engine.currency_intent import CURRENCY_OWN
+    from engine.deterministic.context import analysis_execution_context
+    from engine.program.closed import choice_record, preview, sheet_state
+    from engine.program.language import Agg, Breakdown, Calc, Col, Equals, Rank, RowArithmetic, Show, Stated, is_an_amount
+    from engine.program.names import AVG, COUNT, HIGHEST, MINUS, OVER, SUM
+    from tests.test_sql_ast import _hermetic_planner
+
+    other_day = "2026-11-17"
+    put = f"Amount{ARROW}GBP"
+    pounds = {**ORDERS, "rows": [*ORDERS["rows"], ["Ann", "Paris", "70", "GBP"]]}
+
+    def asked(question, leads, day):
+        """(the rows served, every call's body) of a question on a day, its choice answered with the reading that starts so."""
+        reads = {"form": [("agg", 0.9)], "aggregate": [("sum", 0.9)], "answer_type": [("number", 0.9)], "measure": [(put, 0.9)], "key": [("column t0.0: Customer", 0.9)],
+                 "breakdown_key": [("Customer", 0.9)]}
+
+        def rule(name, question, _state):
+            if name == "convert":
+                return {_option(question, "GBP"): 0.97}
+            if name == "m00":
+                return {CURRENCY_OWN: 0.9}
+            if name == "reading":
+                first = next((option for option, text in question["criteria"].items() if text.startswith(leads)), None)
+                return {first: 0.9} if first else {}
+            return {_option(question, needle): weight for needle, weight in reads.get(name, ()) if _option(question, needle)} or ({NONE: 0.9} if NONE in question["criteria"] else {})
+        _use_fake_reader()
+        transport = FakeTransport(rule)
+        money = MoneyLink("orders", 3, None, (2,), ("rate_to_gbp", "rate_to_usd"), day)
+        with scratch_database() as database, analysis_execution_context({"slug": "answer", "revision": 1}, "c_" + "0" * 32, execution_mode="verify"):
+            _knowledgebase(database)
+            database.connection.executemany('INSERT INTO knowledgebase."exchange_rate" VALUES (?, ?, ?, ?, ?)',
+                                            [("JPY", other_day, 0.0071, 0.0049, other_day), ("GBP", other_day, 1.25, 1.0, other_day), ("GBP", AS_OF, 1.3, 1.0, AS_OF)])
+            database.connection.commit()
+            database.link_with(lambda _tables: _links(money=(money,)))
+            planner = _hermetic_planner()
+            response = _with_transport(transport, lambda: planner.serve([dict(pounds), dict(CUSTOMERS)], question))
+        assert response["error"] is None, response["error"]
+        return response["result"]["rows"], [told for body in transport.bodies if question in (told := json.dumps(body, sort_keys=True))]     # the loading's calls, asked once a workbook, name no question
+
+    for question, leads, rows in (("total amount in GBP", f"the total of {put}", {AS_OF: [[232.0]], other_day: [[222.5]]}),
+                                  ("total amount in GBP by customer", f"the total of {put}", None),
+                                  ("who has the highest total amount in GBP", "", None)):
+        (one, first), (two, second) = asked(question, leads, AS_OF), asked(question, leads, other_day)
+        assert rows is None or (one, two) == (rows[AS_OF], rows[other_day]), (question, one, two)
+        assert rows is not None or one != two or "highest" in question, (question, one)
+        apart = sorted(re.sub(r"\d+\.\d\d(?!\d)", "#", body) for body in first), sorted(re.sub(r"\d+\.\d\d(?!\d)", "#", body) for body in second)     # but for the cents
+        assert first and apart[0] == apart[1], (question, [body[:300] for body in set(apart[0]) ^ set(apart[1])][:2])
+        assert not any(re.search(r"(?<![\d.])(85\.0|42\.5|15\.6|10\.4|80\.0|14\.2|9\.8)(?!\d)", body) for body in (*first, *second)), question     # 85.00, and never 85.0
+        assert any("85.00" in body for body in first) and any("80.00" in body for body in second) and all("EUR in GBP" in body for body in first if "examples" in body and put in body), question
+        assert rows is None or any("-> answer: 232.00" in body for body in first) and any("-> answer: 222.50" in body for body in second), question
+
+    # what each cell is told as: the amount and both currencies where the rate is the day's, else the figure
+    _key, _plain, _connected_key, connected = _connected("GBP", orders=pounds)
+    catalog = connected.catalog
+    names = _names(catalog)
+    table, at = catalog.table("t0"), names.index(put)
+    assert table.told == {at: ["100 EUR in GBP", "50 EUR in GBP", "2000 JPY in GBP", "3000 JPY in GBP", "10 EUR in GBP", None]}, table.told     # GBP has no rate row in this knowledgebase
+    [shown] = [column for column in sheet_state(catalog, "total amount in GBP")["workbook"][0]["columns"] if column["header"] == put]
+    assert shown["examples"] == ["100 EUR in GBP", "50 EUR in GBP", "2000 JPY in GBP"], shown
+    amount, converted, customer = Col("t0", names.index("Amount")), Col("t0", at), Col("t0", names.index("Customer"))
+    total = lambda column, *where: Agg(SUM, column, "t0", where)     # noqa: E731
+    told = lambda program, *rows: choice_record(catalog, "q", [("so read", rows)], programs=(program,))[1]["reading"]["criteria"]["r00"].split("answer: ")[1]     # noqa: E731
+    paris = Equals(Col("t0", names.index("City")), "paris")
+    share = Calc(total(converted, paris), OVER, total(converted))
+    for program, row, said in ((total(converted), (162.123456,), "162.12"), (share, (0.523456,), "0.523456"), (Calc(total(converted), OVER, Agg(COUNT, None, "t0", ())), (32.4242,), "32.42"),
+                               (Breakdown(AVG, converted, "t0", (customer,)), ("Ann", 85.0), "Ann, 85.00"),
+                               (Breakdown(SUM, converted, "t0", (customer,), also=((COUNT, None),)), ("Ann", 85.0, 2), "Ann, 85.00, 2"),
+                               (Rank("group", "t0", HIGHEST, (), converted, key=customer, function=SUM, figure=True), (85.0, "Ann"), "85.00, Ann"),
+                               (Show("t0", (customer, amount, converted), ()), ("Ann", 100.0, 85.0), "Ann, 100.0, 85.00"),
+                               (total(amount), (5160.0,), "5160.0"), (Agg(COUNT, None, "t0", (Equals(customer, "ann"),)), (2,), "2"), (Calc(total(amount), MINUS, total(amount, paris)), (5060.0,), "5060.0")):
+        assert told(program, row) == said, (program, told(program, row))
+    of = lambda column: column == converted     # noqa: E731
+    each = RowArithmetic(converted, OVER, amount)
+    assert is_an_amount(Stated(total(converted), places=0), of) and is_an_amount(Agg(AVG, each, "t0", ()), of) and is_an_amount(Calc(total(amount), MINUS, total(converted)), of)
+    assert not any(is_an_amount(program, of) for program in (None, Agg(COUNT, None, "t0", ()), share, Stated(share, per=100), total(amount), Agg(AVG, RowArithmetic(amount, OVER, converted), "t0", ())))
+    assert preview([("Ann", 85.0)]) == "Ann, 85.0" and preview([("Ann", None)], {1}) == "Ann, None" and preview([("Ann", 0.00423), ("Bob", 0)], {0, 1}) == "Ann, 0.0042 | Bob, 0.00"
+    lines = choice_record(catalog, "q", [("so read", [(1,)])], programs=(total(converted),))[0]["lines"]["t0"]
+    assert [line[at] for line in lines] == ["85.00", "42.50", "10.40", "15.60", "8.50", ""], lines
+    [held] = [column for sheet in connected.holds if sheet["tab"] == "orders" for column in sheet["columns"] if column["header"] == put]
+    assert held == {"header": put, "kind": "number", "amounts in": "GBP"}, held
+
+    # a past day's rate is that day's for good, one still to come is today's; a sheet's own rates have no day
+    dated = {"name": "orders", "columns": ["Customer", "Date", "Amount", "Currency"], "rows": [["Ann", "2026-11-17", "100", "EUR"], ["Bob", "2026-12-24", "50", "EUR"], ["Ed", "2026-11-18", "10", "EUR"]]}
+    links = RequestLinks({"orders": tuple(dated["columns"]), "customers": tuple(CUSTOMERS["columns"])}, (), (), (), (MoneyLink("orders", 3, 1, (2,), ("rate_to_gbp",), AS_OF),))
+    _key, _plain, _connected_key, late = _connected("GBP", orders=dated, links=links)
+    assert list(late.catalog.table("t0").told.values()) == [["80", "50 EUR in GBP", "8.5"]], late.catalog.table("t0").told
+    stated = MoneyLink("orders", 3, None, (2,), ("rate_to_usd",), AS_OF, (("USD", (("EUR", "1.08"), ("JPY", "0.0065"))),))
+    _key, _plain, _connected_key, own = _connected("USD", links=_links(money=(stated,)))
+    assert own.catalog.table("t0").told == {}, own.catalog.table("t0").told
+
+    # a column a key brings is told as on its own tab
+    visits = {"name": "visits", "columns": ["Visit", "Customer"], "rows": [["v1", "Ann"], ["v2", "Cy"], ["v3", "Ann"]]}
+    keyed = RequestLinks({"orders": tuple(ORDERS["columns"]), "customers": tuple(CUSTOMERS["columns"]), "visits": tuple(visits["columns"])}, (), (),
+                         (KeyLink("visits", "Customer", 1, "orders", "Customer", 0),), (MONEY,))
+    _key, _plain, _connected_key, reached = _connected("GBP", links=keyed, others=(visits,))
+    [held] = [table for table in reached.catalog.tables if table.table.tab == "visits"]
+    assert list(held.told.values()) == [["100 EUR in GBP", "2000 JPY in GBP", "100 EUR in GBP"]], held.told
+    print("  PASS  a question is asked alike on every day")
+
+
 def test_a_date_columns_rates_are_loaded_for_the_days_its_cells_are_read_as() -> None:
     """A conversion joins each line's rate on the day the compiled workbook reads its date cell as, so the request's
     links take the date column from the compiled table (engine/knowledge_bridges.py dated_column), not from
@@ -8343,6 +8453,7 @@ TESTS = [
     test_a_converted_amount_stands_in_the_unit_its_amount_is_written_in,
     test_a_key_reaches_the_other_tables_columns,
     test_a_money_column_reads_in_the_target_currency_on_the_as_of_day,
+    test_a_question_is_asked_alike_on_every_day,
     test_a_date_columns_rates_are_loaded_for_the_days_its_cells_are_read_as,
     test_a_sheet_that_states_its_rates_is_read_at_its_own_rates,
     test_a_currency_the_conversation_states_reads_in_the_target_currency,

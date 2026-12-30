@@ -56,7 +56,7 @@ from engine.named.names import CLOSED_HEADS, NONE
 from engine.named.reader import NamedReading
 from engine.program.catalog import KIND_FAMILY, KIND_SAID, KIND_TABLE, SAID, SAID_OF, STATES, Catalog, CatalogTable, tabs_named
 from engine.program.decoder import NAMED_LISTED_MOST, NAMED_VALUES_MOST, in_versions_read, table_reach, versions_read
-from engine.program.execute import answer_order
+from engine.program.execute import answer_order, sheet_columns
 from engine.program.index import WORD, TableIndex, bitmask, index_of, question_words, words_of
 from engine.program.language import PERIOD_FIRST, PERIOD_LAST, SECTION, Col, PeriodSpan, Program, columns_of, conditions_of, day_from, keeps_currencies_apart, of_any_table, over_lines, peers_name, period_from_name, tables_of, times_of
 from engine.program.names import (SLOT_STATES, STATES_ABOVE, STATES_BELOW, STATES_COUNT, STATES_LEAST, STATES_MOST, STATES_OTHER, STATES_RANGE, STATES_TIME, STATES_VALUE, SLOT_WORDED, SLOT_VALUE, LE, GE, SLOT_SETTLED, SLOT_BOUNDS, EACH_BOUND, BELOW_ZERO, OVER, ANYWHERE, STARTS, ENDS, SLOT_CONTAINS, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
@@ -94,7 +94,7 @@ from engine.program.names import SLOT_STANDS, STANDS_EVERY, STANDS_NAMED
 from engine.program.names import MARK_WITH, MARK_WITHOUT, SLOT_MARKED
 from engine.program.names import ACROSS_OP, COMPARE_OPS, FIGURES_APART, FIGURES_LINES, FIGURES_ONE, FIGURES_PART, SLOT_FIGURES
 from engine.program.names import NE, SLOT_CALC_LEFT, SLOT_CELLS, SLOT_FILTER, SLOT_KEY
-from engine.program.language import TOGETHER
+from engine.program.language import TOGETHER, is_an_amount, one_by_one
 from engine.program.names import CELL_TEXTS, SLOT_ASKED_UNIT, SLOT_HELD_UNIT, SLOT_IN_UNIT
 from engine.program.output import ordinal
 from engine.program.scoring import Reading
@@ -117,7 +117,7 @@ from engine.sheet.values import unsettled_suffixes
 from engine.sheet.patterns import far_above, label_patterns
 from engine.sheet.peers import peer_candidates, says_something
 from engine.sheet.tied import first_figure, names_of_line, tied_lines
-from engine.sheet.values import DAY_SECONDS, HOUR_SECONDS, clock_seconds, time_written, without_marks
+from engine.sheet.values import DAY_SECONDS, HOUR_SECONDS, clock_seconds, parse_number, time_written, without_marks
 from engine.sheet.model import TimesRead
 from engine.sheet.names import F_PERCENT, IN_HOURS, IN_MINUTES, OF_DAY
 from engine.sheet.families import one_schema
@@ -145,9 +145,24 @@ TAB_IN_VIEW_CONVENTION = ("A question asks about the tab it names, or the only t
                           "on several tabs could answer alike asks about the tab in view.")
 
 
-def _with_times(table, position: int, times: frozenset[Col], cells: Sequence[str | None]) -> Sequence[str | None]:
+def _in_cents(amount: float) -> str:
+    """An amount of money as money is written, to the cent; one below a cent by its first two figures."""
+    return f"{amount:.2f}" if abs(amount) >= 0.01 or not amount else f"{amount:.2g}"
+
+
+def _as_told(table, position: int, times: frozenset[Col], cells: Sequence[str | None], in_cents: bool = False) -> Sequence[str | None]:
     """The cells of a table's column as a record shows them: ``cells``, or, in a column of ``times``, each day with the
-    time of day the cell writes after it (CatalogTable.timed); a cell that holds no day ("n/a") as it stands in ``cells``."""
+    time of day the cell writes after it (CatalogTable.timed); a cell that holds no day ("n/a") as it stands in ``cells``.
+    An amount read at the exchange rate of the day the question is asked on is told as an example of its column by what it
+    is ("180 USD in GBP", CatalogTable.told), which no day changes, and where the lines are shown one by one to the cent
+    (``in_cents``), as the choice shows the answers' figures it weighs against them (preview). "total amount for all
+    European countries in GBP" was the one total on 29 of 30 days and a figure for each country on 29 December 2026, by
+    nothing but the further digits of that day's rates; to the cent it is the one total on all thirty. Of 28 questions over
+    sheets with such amounts asked on four days, 99 of 112 answers were very likely correct so, 100 with every digit shown,
+    84 with the lines told by what they are where the question is read and to the cent for the choice alone, and 3 of 28 a
+    day told so throughout: the figures are what a reading is checked against (2026-12-30)."""
+    if position in table.told:
+        return [None if amount is None else _in_cents(amount) for amount in table.numbers[position]] if in_cents else table.told[position]
     if Col(table.id, position) not in times:
         return cells
     return [cell if moment is None else moment for moment, cell in zip(table.timed(position), cells)]
@@ -159,7 +174,7 @@ def sheet_state(catalog: Catalog, question: str, active_sheet: str | None = None
     tables sit on two tabs or more also names the tab in view (the client's active sheet when it is one of them, else the
     tab of the first data table) and which tab a question asks about (TAB_IN_VIEW_CONVENTION); a workbook on one tab
     is described without them. The request carries the tab in view (engine/prepared.py RequestDatabase.active_sheet).
-    times: the columns of days whose examples show their times (_with_times). Of a table laid out anew a column that is a
+    times: the columns of days whose examples show their times (_as_told). Of a table laid out anew a column that is a
     total of others says which (Layout.totals): beside "Lee" and "Moe" a column "Kim" was one more unit, and "the total
     headcount" Kim, Lee and Moe together, 40 for 20, held 0.87 likely (the review of 2026-12-28)."""
     tables = []
@@ -169,7 +184,7 @@ def sheet_state(catalog: Catalog, question: str, active_sheet: str | None = None
         header_at = {column.col: column.name for column in table.columns} if totals else {}
         for position, column in enumerate(table.columns[:MAX_COLUMNS]):
             seen: list[str] = []
-            for text in _with_times(table, position, times, table.texts[position]):
+            for text in _as_told(table, position, times, table.texts[position]):
                 if text and text not in seen:
                     seen.append(text[:CELL_CHARS])
                 if len(seen) >= EXAMPLES:
@@ -335,6 +350,8 @@ def _offered_values(catalog: Catalog) -> list[tuple[str, int]]:
     out = []
     for table in catalog.tables:
         for position in range(len(table.columns)):
+            if position in table.told:     # an amount at the day's exchange rate: no question names one by its figure
+                continue
             texts, blank = [], False
             for text in table.texts[position]:
                 if not text:
@@ -1439,7 +1456,7 @@ def signed_record(question: str, scores: Mapping[str, float], catalog: Catalog) 
     """The signed call, beside the reading call: whether an amount the question states is one the sheet holds with a minus
     sign, over the columns that hold figures on both sides of zero (TableIndex.signed_columns), each with some of its
     lines: (STATE, questions), both empty where no column does."""
-    held = [(table, position) for table in catalog.tables for position in sorted(index_of(table).signed_columns)]
+    held = [(table, position) for table in catalog.tables for position in sorted(index_of(table).signed_columns) if position not in table.told]     # the amounts it converts stand beside it, with their signs
     named = lambda table, position: max(scores.get(coordinate(slot, Col(table.id, position).name), 0.0) for slot in (SLOT_MEASURE, SLOT_FILTER))     # noqa: E731
     held = sorted(held, key=lambda one: -named(*one))[:SIGNED_COLUMNS_MOST]
     columns, seen = {}, set()
@@ -7267,6 +7284,9 @@ def _unit_cells(table, position: int) -> list:
     held = [i for i, number in enumerate(table.numbers[position]) if number is not None and table.is_data[i]]
     shown = []
     for i in held[::max(1, len(held) // UNIT_CELLS)][:UNIT_CELLS]:
+        if position in table.told:
+            shown.append(table.told[position][i][:CELL_CHARS])
+            continue
         number, text = table.numbers[position][i], table.texts[position][i]
         shown.append(float(f"{number:.6g}") if text is None or text == number_text(number) else text[:CELL_CHARS])
     return shown
@@ -7679,9 +7699,10 @@ def _side_rows(condition: Compare, table) -> str:
     figure, texts before numbers (SIDE_CELLS), in the sheet's order, every cell under its header."""
     own, texts = condition.column.position, [position for position, column in enumerate(table.columns) if column.kind == V_TEXT]
     first, *later = index_of(table).side_lines(condition, SIDE_LINES)
+    cell = lambda position, line: _as_told(table, position, frozenset(), table.texts[position])[line]     # noqa: E731
     repeats = lambda line: sum(table.texts[position][line] == table.texts[position][first] for position in texts)     # noqa: E731
     beside = sorted((position for position, column in enumerate(table.columns) if column.name and position != own), key=lambda position: (position not in texts, abs(position - own), position))
-    row = lambda line: ", ".join(f"{table.columns[position].name}: {table.texts[position][line][:CELL_CHARS]}"     # noqa: E731
+    row = lambda line: ", ".join(f"{table.columns[position].name}: {cell(position, line)[:CELL_CHARS]}"     # noqa: E731
                                  for position in sorted([own, *[position for position in beside if table.texts[position][line]][:SIDE_CELLS - 1]]))
     return "; ".join(map(row, [first, *sorted(later, key=lambda line: (repeats(line), line))[:SIDE_ROWS - 1]]))
 
@@ -7988,6 +8009,8 @@ def _among_scales(table, position: int, months: bool, years: bool) -> list[tuple
         return ([(A_MONTH, tuple(range(1, 13)))] if months and len({day[5:7] for day in days}) > 1 else []) + ([(A_YEAR, held)] if years and len(held) > 2 else []) + (
             [(A_CLOCK, tuple(range(24)))] if position in table.time_columns else [])
     if position in index.number_columns:
+        if position in table.told:     # amounts at the day's exchange rate are no scale of whole numbers, on a day they happen to be whole either
+            return []
         figures = sorted({number for number in own(table.numbers[position]) if number is not None})
         if len(figures) < 2 or not all(float(number).is_integer() for number in figures):
             return []
@@ -8636,13 +8659,31 @@ NOTHING_SO = "nothing and nobody: no line of the sheet is so"
 CELL_BLANK = "nothing is written there: blank"
 
 
-def preview(rows: Sequence[Sequence]) -> str:
+def _at_days_rate(program: Program, catalog: Catalog, width: int) -> frozenset[int]:
+    """The places of an answer's rows, ``width`` cells each as the question asks for them (asked_rows), that hold an amount
+    of money read at the exchange rate of the day the question is asked on (CatalogTable.told), or worked out from such."""
+    told = lambda column: column.position in catalog.table(column.table).told     # noqa: E731
+    cells, parts = sheet_columns(program), one_by_one(program) or (program,)
+    ahead = max(len(cells), 1 if len(parts) > 1 else 0)     # of several figures the columns' names stand before them
+    held = {at for at, column in enumerate(cells) if column is not None and told(column)}
+    held.update(at for at in range(ahead, width) if any(is_an_amount(part, told) for part in (parts if len(parts) == 1 else parts[at - ahead::width - ahead])))
+    order = answer_order(program)
+    return frozenset(held if order is None else (place for place, at in enumerate(order) if at in held))
+
+
+def preview(rows: Sequence[Sequence], amounts: Collection[int] = ()) -> str:
     """An answer as the choice shows it: its first rows' cells, clipped, and how many rows follow; that no line is so, or
-    that the cell is blank, in words."""
+    that the cell is blank, in words. A number at one of the places ``amounts`` (_at_days_rate) stands to the cent."""
     rows = list(rows)
     if all(cell is None for row in rows for cell in row):
         return CELL_BLANK if rows else NOTHING_SO
-    text = " | ".join(", ".join(str(cell)[:PREVIEW_CELL] for cell in row) for row in rows[:PREVIEW_ROWS])
+
+    def told(at: int, cell) -> str:
+        """A cell as the choice shows it; of a ranking of columns the column's name stands at a place of figures too."""
+        amount = parse_number(str(cell)) if at in amounts and isinstance(cell, (int, float, str)) else None
+        return str(cell)[:PREVIEW_CELL] if amount is None else _in_cents(amount.value)
+
+    text = " | ".join(", ".join(told(at, cell) for at, cell in enumerate(row)) for row in rows[:PREVIEW_ROWS])
     if len(rows) > PREVIEW_ROWS:
         text += f" (and {len(rows) - PREVIEW_ROWS} more rows)"
     return text[:PREVIEW_CHARS]
@@ -8681,7 +8722,9 @@ def choice_record(catalog: Catalog, question: str, listed: Sequence[tuple[str, S
     and none of them 0.91, and "how many calls came after 5 pm" none at 0.92 where the right one stood first on the list
     (2026-12-25). told: what STATE says besides of how the list's readings read the question (choice_told)."""
     shown = told_apart([read_as for read_as, _rows in listed[:CHOOSE_K]])
-    criteria = {f"r{at:02d}": f"{read_as} -> answer: {preview(rows)}" for at, (read_as, (_read_as, rows)) in enumerate(zip(shown, listed))}
+    days = any(table.told for table in catalog.tables)
+    rated = lambda at, rows: _at_days_rate(programs[at], catalog, max(map(len, rows), default=0)) if days and at < len(programs) else ()     # noqa: E731
+    criteria = {f"r{at:02d}": f"{read_as} -> answer: {preview(rows, rated(at, rows))}" for at, (read_as, (_read_as, rows)) in enumerate(zip(shown, listed))}
     criteria[NONE] = CHOICE_NONE
     times = frozenset(column for program in programs[:CHOOSE_K] for column in times_of(program) if catalog.writes_times(column))
     state = {**sheet_state(catalog, question, active_sheet, times), **(told or {})}
@@ -8852,12 +8895,16 @@ def held_sheet(catalog: Catalog) -> list[dict]:
             entry[CURRENCIES_TOLD] = CURRENCIES_RULE.format(asked=CURRENCIES_ENDS if index_of(table).money_apart else CURRENCIES_FIGURES) + CURRENCIES_HELD + "."
         for position, column in enumerate(table.columns):
             shown = {"header": column.name[:OPTION_CHARS], "kind": column.kind}
-            held = [value for value in (_with_times(table, position, times, table.days[position]) if column.kind in (V_DATE, V_PERIOD) else table.numbers[position]) if value is not None]
+            if position in table.told:
+                shown["amounts in"] = catalog.conversions[(table.id, position)].target
+                entry["columns"].append(shown)
+                continue
+            held = [value for value in (_as_told(table, position, times, table.days[position]) if column.kind in (V_DATE, V_PERIOD) else table.numbers[position]) if value is not None]
             if held and column.kind != V_TEXT and not column.no_year:
                 least, most = (str(end)[:CELL_CHARS] if column.kind != V_NUMBER else number_text(end) for end in (min(held), max(held)))
                 shown.update({"from": least, "to": most})
             else:
-                values = list(dict.fromkeys(text[:WHOLE_CELL_CHARS] for text in table.texts[position] if text))
+                values = list(dict.fromkeys(text[:WHOLE_CELL_CHARS] for text in _as_told(table, position, times, table.texts[position]) if text))
                 shown["examples"] = values[:EXAMPLES]
                 if len(values) > EXAMPLES:
                     shown["different values"] = len(values)
@@ -8902,9 +8949,9 @@ def unheld(fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
 
 def _table_lines(table, positions: Sequence[int], times: frozenset[Col]) -> list:
     """A table line by line in the columns at positions, each cell as the sheet wrote it (to WHOLE_CELL_CHARS), those of
-    ``times`` with their time of day (_with_times); where its lines stand under headings, each line as its headings,
-    outermost first, and its cells, since a reading names them ("under ...")."""
-    written = [_with_times(table, position, times, table.written[position]) for position in positions]
+    ``times`` with their time of day and an amount at the day's exchange rate to the cent (_as_told); where its lines stand
+    under headings, each line as its headings, outermost first, and its cells, since a reading names them ("under ...")."""
+    written = [_as_told(table, position, times, table.written[position], in_cents=True) for position in positions]
     cells = [[(column[at] or "")[:WHOLE_CELL_CHARS] for column in written] for at in range(len(table.lines))]
     if any(line.section for line in table.lines):
         return [{"under": [" ".join(band.split())[:WHOLE_CELL_CHARS] for band in line.section], "cells": row} for line, row in zip(table.lines, cells)]
@@ -9095,7 +9142,7 @@ def _table_shown(table: CatalogTable) -> dict:
     return {"tab": tabs[0] if len(tabs) == 1 else f'the {len(tabs)} tabs {", ".join(tabs[:FAMILY_TABS_LISTED])}{" ..." if len(tabs) > FAMILY_TABS_LISTED else ""} together',
             **({"title": title[:TITLE_CHARS]} if title and title != table.tab else {}), "lines": sum(table.is_data),
             "columns": [column.name[:TITLE_CHARS] for column in table.columns[:TWIN_COLUMNS]],
-            "first lines": [" | ".join((cells[i] or "")[:TWIN_CHARS] for cells in table.written[:TWIN_COLUMNS]) for i in first]}
+            "first lines": [" | ".join((_as_told(table, at, frozenset(), cells)[i] or "")[:TWIN_CHARS] for at, cells in enumerate(table.written[:TWIN_COLUMNS])) for i in first]}
 
 
 def _on_two_dates(program: Program) -> tuple[tuple[Col, Col] | None, Program | None, Program | None]:

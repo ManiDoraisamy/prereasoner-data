@@ -122,6 +122,7 @@ class CatalogTable:
         self.lines_named: int | None = None if read is None else read.lines_named      # the position of the column that names its lines, as the loading reads it (engine/program/answer.py names_of); named_by
         self.scale = 0      # the power of ten its figures are written in, 6 of a table in millions (engine/program/answer.py scales_of; 0 in full, or nothing says)
         self.tallies: frozenset[int] = frozenset() if read is None else read.tallies     # the positions of the columns whose numbers are no money, where the lines name their currency (engine/program/answer.py tallies_of)
+        self.told: dict[int, list[str | None]] = {}      # {position of an amount read at the exchange rate of the day the question is asked on: its cells as every closed question is told them, by what they are and never by that day's figure} (engine/program/connected.py _told)
         self.units: dict[int, int] = {}      # {position: a number column's own power of ten} where the table's columns differ ("GDP (billion USD)" beside "Population (millions)"); scale_of
         self.first = 0 if layout is None else layout.own      # of a table laid out by its cells, or by the items of those, the sheet column from which on its columns are each cell's own, not its line's (Layout.own); 0 of any other
         if read is not None:

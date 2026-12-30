@@ -207,12 +207,15 @@ class Conversion:
         """The positions of the table its joins read: the amount, the currency code (where a column holds it) and the day."""
         return (self.position,) + tuple(position for position in (self.currency, self.date) if position is not None)
 
-    def factors(self, r: int) -> tuple[str, str]:
-        """The rate each line's amount is read at and the day the European Central Bank published it, from the join
-        ``joins`` reads: the trail's exchange-rate sheet shows them beside each line (``Rates``). The line's own day names
-        which rate it reads; a rate carried to that day from an earlier publication shows the earlier day, as the sheets'
-        contract asks (the rate and its publication date). A rate the sheet states has no day."""
-        return f"x{r}.rate", "NULL" if self.sheet else f"x{r}.published"
+    def factors(self, r: int) -> tuple[str, str, str]:
+        """The rate each line's amount is read at, the day the European Central Bank published it, and whether it is the
+        rate of the day the question is asked on, from the join ``joins`` reads: the trail's exchange-rate sheet shows the
+        first two beside each line (``Rates``). The line's own day names which rate it reads; a rate carried to that day
+        from an earlier publication shows the earlier day, as the sheets' contract asks (the rate and its publication
+        date). A line with no day of its own, or one still to come, is read at the rate of the day asked, another one
+        tomorrow. A rate the sheet states has no day, and is the same on every one."""
+        of_the_day = "0" if self.sheet else "1" if self.date is None else f"u.{qident(day_column(self.date))} > {qlit(self.as_of)}"
+        return f"x{r}.rate", "NULL" if self.sheet else f"x{r}.published", of_the_day
 
     def header(self, name: str) -> str:
         return name
@@ -228,12 +231,15 @@ class Rates:
     and each line's rate, as the decimal text the conversion multiplied by (the knowledgebase holds a rate as canonical
     decimal text), and the day the rate was published (ISO), None where no rate reached the line or the line is no record. The converted
     column is the amount times this rate; the trail shows both (docs/SHEETS_AS_REASONING.md step 5: each input value
-    beside the exact factor used, the rate and its publication date)."""
+    beside the exact factor used, the rate and its publication date). ``of_the_day``: the lines read at the rate of the
+    day the question is asked on (Conversion.factors), whose figure is another one tomorrow; none of a line in the target
+    currency already, whose rate is 1 on every day."""
     amount: int
     target: str
     sheet: bool
     rates: tuple[str | None, ...]
     days: tuple[str | None, ...]
+    of_the_day: tuple[bool, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -489,7 +495,8 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                 _amount, _kind, named = starts.get((link.other, q), (read.amount, CONVERTED, read.amount))
                 conversions[(link.table_id, position)] = Rates(placed[read.amount], read.target, read.sheet,
                                                                tuple(None if parent is None else read.rates[parent] for parent in lines),
-                                                               tuple(None if parent is None else read.days[parent] for parent in lines))
+                                                               tuple(None if parent is None else read.days[parent] for parent in lines),
+                                                               tuple(parent is not None and read.of_the_day[parent] for parent in lines))
                 starts[(link.table_id, position)] = (placed[read.amount], CONVERTED, placed.get(named, same.get(named, placed[read.amount])))
             continue
         name = link.header(table.columns[link.position].name)
@@ -509,11 +516,11 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                 starts[(link.table_id, position)] = (link.position, link.entity_table or link.world_type, link.position)
             elif isinstance(link, Conversion):     # an amount no rate reaches is left out of the sum, named by its code
                 starts[(link.table_id, position)] = (link.position, CONVERTED, link.position if link.currency is None else link.currency)
-                factors = [(row[-2], row[-1]) if line.role == RECORD and row[-2] is not None else (None, None)
-                           for line, row in zip(held.lines, reached[r])]
+                factors = [row[-3:] if line.role == RECORD and row[-3] is not None else (None, None, 0) for line, row in zip(held.lines, reached[r])]
                 conversions[(link.table_id, position)] = Rates(link.position, link.target, bool(link.sheet),
-                                                               tuple(None if rate is None else str(rate) for rate, _day in factors),
-                                                               tuple(None if day is None else str(day) for _rate, day in factors))
+                                                               tuple(None if rate is None else str(rate) for rate, _day, _asked in factors),
+                                                               tuple(None if day is None else str(day) for _rate, day, _asked in factors),
+                                                               tuple(bool(asked) and float(rate) != 1 for rate, _day, asked in factors))
             table.columns.append(Column(position, -1, "", ARROW.join((name, *column.path)), path=(name, *column.path),
                                         role="measure" if column.kind == V_NUMBER else "label", kind=column.kind, filled=filled, distinct=len(seen),
                                         unit=link.unit(), sure=table.columns[link.position].sure if isinstance(link, Conversion) else 1.0))
@@ -525,9 +532,21 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
     # column there, and "where Tier = Gold" failed (the Accuracy review of 40f606bb, finding 1)
     restating = {(table_id, position, part): restated for (table_id, position, part), restated in restating.items()
                  if identities.get((table_id, position), (None,))[0] != part}
-    return Catalog([CatalogTable(table.id, table.table, table.kind, table.adds_twice, frozenset(known[table.id]), read=table)
-                    if table.id in copies else table for table in plain.tables],
-                   catalog.name, identities, starts, conversions, parents, restating, through, catalog.said)
+    connected = Catalog([CatalogTable(table.id, table.table, table.kind, table.adds_twice, frozenset(known[table.id]), read=table)
+                         if table.id in copies else table for table in plain.tables],
+                        catalog.name, identities, starts, conversions, parents, restating, through, catalog.said)
+    for (table_id, position), read in conversions.items():
+        if any(read.of_the_day):
+            connected.table(table_id).told[position] = _told(connected.table(table_id), position, read, starts[(table_id, position)][2])
+    return connected
+
+
+def _told(table: CatalogTable, position: int, read: Rates, code: int) -> list[str | None]:
+    """The cells of an amount converted at the rate of the day the question is asked on, as a question is told them
+    (CatalogTable.told): the amount, its currency (the cell at ``code``, where a column of its own names it) and the one it
+    is read in, "180 USD in GBP". A line in that currency already, or read at the rate of its own past day, holds its figure."""
+    return [" ".join(part for part in (table.texts[read.amount][i], table.texts[code][i] if code != read.amount else None, "in", read.target) if part) if asked and text is not None else text
+            for i, (text, asked) in enumerate(zip(table.texts[position], read.of_the_day))]
 
 
 def _name_reached_keys(plain: Catalog, parents: dict, through: dict, restating: dict, holds: dict, known: dict) -> None:
