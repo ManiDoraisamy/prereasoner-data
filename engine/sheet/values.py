@@ -283,6 +283,12 @@ def is_error(text: str) -> bool:
     return bool(_ERROR.match(text.strip()))
 
 
+def failed(text: str) -> bool:
+    """Whether an error cell stands for an amount whose formula failed: the file format ends such a code with a mark of its own
+    ("#DIV/0!", "#REF!", "#NAME?"). "#N/A" and "#GETTING_DATA" say that there is no value, or none yet, as "N/A" does."""
+    return is_error(text) and text.strip()[-1] in "!?"
+
+
 def is_marker(text: str) -> bool:
     """A filled cell that says there is no value: a mark such as "-" or "?"."""
     return bool(_MARKER.match(text.strip()))

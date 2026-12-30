@@ -288,7 +288,7 @@ def test_a_total_is_refused_only_for_the_cells_the_sheets_own_reading_leaves_out
     12 of 12 ways of writing an amount that the sheet compiler reads as one: the request's planner, whose cells the refusal
     judged by, knows a dollar sign, a percent sign and a comma between thousands (2026-12-29). A total of the compiled
     column leaves none of them out. What it does leave out is named, and that alone: a cell with a figure in it that is no
-    number, on whichever tab a column of the name stands, not one that says a value is withheld or an error."""
+    number, on whichever tab a column of the name stands, and one whose formula failed, not one that says a value is withheld."""
     from engine.knowledge_query import KnowledgeQuery
     from engine.tables import normalize_tables
 
@@ -306,7 +306,9 @@ def test_a_total_is_refused_only_for_the_cells_the_sheets_own_reading_leaves_out
         assert refusal(cells, question="What is the average fee?") is None, way
     note = "118 (accounting says 11800)"
     assert refusal(["1200", "(350)", note, "480", "90"]) == f"The Fee column has a value that isn't a number ({note!r}), so it can't be totaled."
-    assert refusal(["1200", "(350)", "n/a", "480", "#DIV/0!", "90"]) is None
+    assert refusal(["1200", "(350)", "n/a", "480", "#N/A", "90"]) is None
+    for code in ("#DIV/0!", "#REF!", "#VALUE!", "#NAME?"):     # tests/test_scale.py asks the first of a live engine: 10 for a total of 10 and an amount that failed
+        assert refusal(["1200", "(350)", "n/a", "480", code, "90"]) == f"The Fee column has a value that isn't a number ({code!r}), so it can't be totaled."
     assert note in refusal(["1200", "(350)", "480", "90"], ["75", note, "60", "15"])
     # A column that is no column of numbers has no total: the planner's own cells are named.
     assert "unknown" in refusal(["12", "unknown", "late", "see Ann", "to be told"], question="What is the total fee?")

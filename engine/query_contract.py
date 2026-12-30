@@ -80,8 +80,8 @@ def unreadable_operand(question, graph):
 
 
 # The model label of a reply refusing ``unreadable_operand``. It says what the sheet holds (a total never skips a cell
-# that holds a figure and is no number, nor falls to another column), and it stands. Where the sheet compiler reads the
-# column as numbers and leaves out no cell that holds a figure, it is not made at all (engine/knowledge_query.py
+# that holds a figure and is no number or whose formula failed, nor falls to another column), and it stands. Where the sheet
+# compiler reads the column as numbers and leaves out no such cell, it is not made at all (engine/knowledge_query.py
 # _measure_refusal).
 UNREADABLE_MEASURE_MODEL = "engine - clarify (the named measure is not numeric)"
 

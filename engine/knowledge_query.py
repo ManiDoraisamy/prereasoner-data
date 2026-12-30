@@ -559,6 +559,7 @@ class KnowledgeQuery(TableQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, Ent
         "12 kg" and "98*" as text, and a total of a column with some of them was refused naming amounts the compiler had
         read (12 ways of writing one, 2026-12-29)."""
         from engine.sheet.names import V_BLANK, V_ERROR, V_MARKER, V_NUMBER
+        from engine.sheet.values import failed
         found = unreadable_operand(question, graph)
         if found is None:
             return None
@@ -572,15 +573,14 @@ class KnowledgeQuery(TableQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, Ent
             return None
         if compiled and all(column.kind == V_NUMBER for _table, column in compiled):
             # A column of numbers: a total of it leaves out the cells the compiler set apart. One without a digit says that a
-            # value is withheld or missing ("(D)", "Suppressed", "N/A", "-"), as an error does ("#DIV/0!"), and leaves no
-            # amount out; one that holds a figure ("118 (accounting says 11800)") does, and refuses. Government sheets hold
-            # the first kind by the thousand (fresh dev's 172 workbooks: 37,047 in their columns of numbers), and the
-            # never-read set's read of 2026-12-10 asked 23 of 1,774 questions back with this refusal (which cells, its wall
-            # does not say).
-            apart = {(line.tab, cell.row, cell.col): str(cell.raw).strip() for table, column in compiled for line in table.lines
-                     if (cell := line.cells.get(column.position)) is not None and cell.row == line.row
-                     and cell.kind not in (V_NUMBER, V_BLANK, V_MARKER, V_ERROR)}
-            cells = [text for text in apart.values() if any(map(str.isdigit, text))]
+            # value is withheld or missing ("(D)", "Suppressed", "N/A", "-") and leaves no amount out; one that holds a figure
+            # ("118 (accounting says 11800)") does, and refuses, and so does one whose formula failed ("#DIV/0!", values.failed).
+            # Government sheets hold the first kind by the thousand (fresh dev's 172 workbooks: 37,047 in their columns of
+            # numbers), and the never-read set's read of 2026-12-10 asked 23 of 1,774 questions back with this refusal (which
+            # cells, its wall does not say).
+            apart = {(line.tab, cell.row, cell.col): (cell.kind, str(cell.raw).strip()) for table, column in compiled for line in table.lines
+                     if (cell := line.cells.get(column.position)) is not None and cell.row == line.row and cell.kind not in (V_NUMBER, V_BLANK, V_MARKER)}
+            cells = [text for kind, text in apart.values() if (failed(text) if kind == V_ERROR else any(map(str.isdigit, text)))]
         return unreadable_measure_reason(operand, cells, function) if cells else None
 
     def serve(self, tables, question, as_of=None, explicit_fks=(), dataset_semantics=()):
