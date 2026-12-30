@@ -267,6 +267,10 @@ table.wb{border-collapse:separate;border-spacing:0;font-size:13px}
 /* in the steps' header the name of the workbook on screen is the header's own text: a press on it did nothing, and half of
    the header seemed dead (CI, 2026-12-24) */
 .reasoning-header .analysislink.on{pointer-events:none}
+/* that header is one line, and a name too long for it ends in "…"; as a button in a line of text it was hidden whole */
+.reasoning-header .reasoning-title{display:flex;gap:.3em}
+.reasoning-header .analysisprefix{flex:none}
+.reasoning-header :is(.analysislink,.analysisname){min-width:0;overflow:hidden;text-overflow:ellipsis}
 /* the direct path's result (?chat=0), which has no written answer */
 .resultline{margin-top:12px}
 .resultline .rk{color:var(--pr-soft);font-size:12px}

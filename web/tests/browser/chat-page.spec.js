@@ -527,6 +527,18 @@ test('a press anywhere on the header of the steps opens and closes them', async 
   expect(reads).toEqual([]);
 });
 
+test('the header of the steps shows as much of a long name as it has room for', async ({page}) => {
+  // The name is a button, and one that did not fit whole was hidden whole: "Reasoning steps for ..." (2026-12-30).
+  const chat = await openChat(page);
+  (await sent(chat)).answer(reply('Your total is 180.', {analysis: book(1, 'amount stats by customer and method and month of payment')}));
+  await answers(page, 'Your total is 180.');
+  const box = async part => turn(page).locator('.reasoning-header ' + part).boundingBox();
+  const title = await box('.reasoning-title'), name = await box('.analysislink'), words = await box('.analysisprefix');
+  expect(name.x + name.width).toBeLessThanOrEqual(title.x + title.width);
+  expect(name.width).toBeGreaterThan(150);
+  expect(name.y).toBe(words.y);
+});
+
 test('a chat whose last question failed opens on the failure, and Try again asks it under its key', async ({page}) => {
   // It opened with the failure drawn as the answer.
   const failed = keptTurn('t_1', 'total amount', NOT_NOW, {status: 'failed'});
