@@ -39,9 +39,10 @@ The first two sets have their own entries below, with the engine each was held a
 asked of v0.4.1 and of this build as served.
 
 **What it makes worse, and is mended next.** "What is the average pay of the people who took more than 5 days of leave?" was 45,600, right, and is 46,500 with
-no warning: the leave tab is now tied to the pay, and a person with two leaves is counted once for each. An average or a total over another tab's figures
-counts a thing once for every line that names it, on the engine live before too ("total salary of everyone who took a holiday this year?"); more links
-between tabs make more such answers.
+no warning: the leave tab is now tied to the pay, and the limit is held to each leave, so that someone with leaves of 5 and of 3 days is left out. Another
+fault stands beside it, on the engine live before too: an average or a total over another tab's figures counts a thing once for every line that names it
+("total salary of everyone who took a holiday this year?"). More links between tabs make more answers of both kinds. (Corrected on 2026-12-30: this entry
+first gave the second fault as the cause of the first answer.)
 
 **The keep gate** (`python -m regress.run_public --gate q51-base q52-cand --judge q51-basej q52-candj`; record
 `regress/sets/gates/2026-12-30-q52-cand.json`, the judge half's reports `regress/sets/frozen_reads/2026-12-30-q51-basej.json` and `...-q52-candj.json`, the
@@ -76,7 +77,13 @@ question sends the very calls it sent. A workbook with a column of currency code
 
 **Checks on this engine**: the 53 hermetic suites of `tests/run_all.py`, ruff, bandit, the live suites of the demo datasets (each question asked once more
 beside two saved references, new with this build) and of the question families. Twelve draws a workbook of random readings ended in no engine error; that hunt
-is now a suite of its own (`tests/test_random_readings.py`). Its images are built from `2ff4b673`, every live suite within them passed; not live at this commit.
+is now a suite of its own (`tests/test_random_readings.py`). Its images are built from `2ff4b673`, every live suite within them passed. **Live since 03:21 UTC on 2026-12-30** (engine
+`prereasoner-api-00661-nav`, chat `prereasoner-chat-00368-joj`, the web files of the same commit; no add-on file changed).
+Asked in Chrome on the site right after: all 24 demo datasets in their existing chats and in fresh ones, 188 questions, none
+failed, 182 answered as the night before, five in other words and one better, no mark moved; answer times 3.2 and 2.9 s in the
+middle, nine in ten under 8.5 and 6.5 s. Two invented workbooks beside them: "What is the total monthly rent in euros?" over
+cells that show dollars by their format alone is 837.55, and "What did we take in sales altogether?" over products,
+prices, stock and sales, each on a tab of its own, is 1,396.50.
 
 ## "Total amount of GBP orders in Europe" is 810 again beside an account's saved references, and no never-read answer moves: `680e3713`, released at `9be6badf` (2026-12-29)
 

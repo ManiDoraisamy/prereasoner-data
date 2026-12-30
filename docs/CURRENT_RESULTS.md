@@ -21,11 +21,17 @@ Its records are under `regress/sets/public/records/fix-d081964f/`.
 It repairs v0.4.0's mark. What the engine reads beside an answer can now lower its mark only to likely wrong, with a
 Retry button, instead of starting a retry at once. No first answer moved on the 1,960 questions of the keep gate.
 
-Production has run [9be6badf](https://github.com/ManiDoraisamy/prereasoner-data/commit/9be6badf) (engine hash
-`d6e3e0927368`) since 2026-12-30 at 00:20 UTC (engine `prereasoner-api-00658-nix`, the chat unchanged). It mends one kind
-of question: a currency that says which lines count, as in "total amount of GBP orders in Europe". It was not run on the
-sets below. On the 1,960 questions of the keep gate it won none and lost none against v0.4.1, with as many wrong answers
-that carry no warning (`regress/sets/gates/2026-12-29-g41-cand.json`).
+Production has run [2ff4b673](https://github.com/ManiDoraisamy/prereasoner-data/commit/2ff4b673) (engine hash
+`afc98b8e4298`) since 2026-12-30 at 03:21 UTC (engine `prereasoner-api-00661-nav`, chat `prereasoner-chat-00368-joj`).
+Since v0.4.1 it reads a currency that says which lines count, as in "total amount of GBP orders in Europe", answers amounts
+written in several currencies, ties tabs that list the same things, and shows the sheets of every worked-out answer. It was
+not run on the sets below. On the 1,960 questions of the keep gate it won one and lost none in the two steps since v0.4.1,
+with as many wrong answers that carry no warning (`regress/sets/gates/2026-12-29-g41-cand.json`,
+`regress/sets/gates/2026-12-30-q52-cand.json`).
+
+The table was graded before the repair of the WikiTableQuestions grader on 2026-12-30
+([9b4072b1](https://github.com/ManiDoraisamy/prereasoner-data/commit/9b4072b1)), which counts the answer "4th" right for the
+key "4th". A grade moves only from wrong to right, so the WikiTableQuestions figures are the least they can be.
 
 | Set | Questions | First answer | Served | Retry clicked |
 |---|---:|---:|---:|---:|
