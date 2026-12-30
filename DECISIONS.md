@@ -5,6 +5,20 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A number that no line holds is asked about all the same (2026-12-30)
+
+"Is there any wine with a quality rating of 10?", of qualities 3 to 8, was answered yes: by whether any line is other than 10. A
+column of thirty different numbers or fewer offers each of them as what a line may hold, and the number the question states was
+not one, while a column of more held it as the number no line is equal to. On the late lists it is that on both, where the
+reading holds a condition on that column and says that the number is what a cell holds (`decoder.asks_of_none`): it keeps no
+line, and the answer is no, none or 0. The stock list is as it was, and nothing more is asked.
+
+**Measured.** 32 questions of a number, a name or a month that no line holds, on six invented sheets, written before the engine
+was asked them (`regress/sets/asked/2026-12-29-more-two-tabs.jsonl`): 18 right without this, 11 wrong with a warning and 3 with
+none. Asked again on the engine of 2026-12-30 all 32 are right, two of them by the retry their mark owed. Of 1,608 practice
+questions read again by their recorded answers four are asked otherwise, by a call of the choice or two: three keep their
+answer and their mark, and no recording answers the fourth.
+
 ## Two tables are set against each other by what the reading holds of each (2026-12-30)
 
 "How much was left after expenses?" over a fair's income and the expenses below it was answered with the income, "What was our

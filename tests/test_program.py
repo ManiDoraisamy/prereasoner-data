@@ -12888,6 +12888,39 @@ def test_the_named_line_stands_beside_the_others_on_no_reading_where_they_alone_
     assert any(conditions_of(scored.program) == (Equals(player, "ed sneed"),) for scored in found), "what he holds"
 
 
+def test_a_number_a_small_sheet_does_not_hold_is_asked_about_as_on_a_large_one() -> None:
+    """"Is there any wine with a quality rating of 10?" was answered yes, likely correct, of qualities 3 to 8 (a training
+    question, 2026-12-29), and "how many wines have a quality of 9" had no 0 on its list: a column of thirty different
+    numbers or fewer states its values one by one, and a number beyond them was no value and no comparison, while a column
+    of more held it as the one no line is equal to. It is that on both, first of a count (0) and of a check whether any line
+    or none is so, alone and beside another condition, where the compared call holds the number for what a cell holds
+    (states:100=value). Contrast: a number the column holds is its value, once; and where the reading keeps the lines by
+    another column, or the number is a bound or how many are asked for, or nothing says what it is, nothing is added, nor on the
+    stock list."""
+    few, many = ([["Wine", "Region", "Quality"]] + [[f"w{at}", "Tuscany" if at % 3 else "Veneto", held(at)] for at in range(60)] for held in (lambda at: 3.0 + at % 6, lambda at: 3.0 + at * 0.5))
+    for rows in (few, many):
+        catalog, table, tables = _setup(rows)
+        t, region, quality = table.id, Col(table.id, 1), Col(table.id, 2)
+        none = Compare(quality, "=", 100.0)
+        read = {f"filter:{quality.name}": 4.0, "comparison:!=": -6.0, "states:100=value": 4.0, "number:100": 4.0, f"conditions:{t}=1": 3.0, f"table:{t}": 3.0, "aggregate:count": 3.0}
+        listed = lambda scores, late=True: Decoder(catalog).enumerate(Reading(scores), k=50, late=late)[0]     # noqa: E731,B023
+        first = listed({**read, "form:agg": 3.0})[0]
+        assert first == Agg(COUNT, None, t, (none,)) and _one(_answer(first, tables)) == 0, read_as(first, catalog)
+        for quantifier, said in (("any", "False"), ("no", "True")):
+            first = listed({**read, "form:check": 3.0, f"quantifier:{quantifier}": 3.0})[0]
+            assert isinstance(first, Check) and first.left.where == (none,) and str(_answer(first, tables)[0][0]) == said, read_as(first, catalog)
+        beside = listed({**read, "form:agg": 3.0, f"conditions:{t}=2": 5.0, f"filter:{region.name}": 3.0, f"value:{region.name}=veneto": 3.0})
+        assert any(set(program.where) == {Equals(region, "veneto"), none} for program in beside if isinstance(program, Agg)), [read_as(program, catalog) for program in beside[:3]]
+        for other in ({f"filter:{quality.name}": -4.0, f"filter:{region.name}": 4.0}, {"states:100=value": -4.0, "states:100=above": 4.0, "comparison:>": 4.0}, {"states:100=value": -4.0, "states:100=count": 4.0}):
+            assert rows is many or not any(none in conditions_of(program) for program in listed({**read, **other, "form:agg": 3.0})), other
+        assert rows is many or not any(none in conditions_of(program) for program in listed({**read, "form:agg": 3.0}, late=False)), "the stock list as it was"
+        unsaid = {name: score for name, score in read.items() if name != "states:100=value"} | {"form:agg": 3.0, "comparison:=": 4.0}
+        assert rows is many or not any(none in conditions_of(program) for program in listed(unsaid)), "nor where the compared call says nothing of the number"
+    catalog, table, tables = _setup(few)
+    held = Decoder(catalog).enumerate(Reading({**read, "number:100": -4.0, "states:100=value": -4.0, "states:5=value": 4.0, "number:5": 4.0, f"value:{Col(table.id, 2).name}=5": 4.0, "form:agg": 3.0}), k=50, late=True)[0]
+    assert held[0].where == (Equals(Col(table.id, 2), 5.0),) and not any(Compare(Col(table.id, 2), "=", 5.0) in conditions_of(program) for program in held), read_as(held[0], catalog)
+
+
 def test_a_value_no_cell_holds_keeps_no_line() -> None:
     """"Is there a respondent from Peru" was answered yes, likely correct, of the lines whose Country is "Other", "how
     many orders did Lakeside Gym place" with every order, and "how many shipped orders were in extra large" with the
@@ -20012,7 +20045,7 @@ TESTS = [
     test_a_date_key_groups_by_its_day_of_the_week, test_either_of_two_conditions_keeps_a_line,
     test_a_figure_of_the_few_highest_or_lowest_numbers_of_a_column,
     test_a_figure_of_the_few_lines_with_another_columns_highest_or_latest_values,
-    test_a_figure_of_two_number_columns_multiplied_line_by_line, test_what_a_line_comes_to_is_worked_out_from_three_of_its_columns, test_one_tables_figure_is_held_against_another_tables, test_two_tables_the_reading_splits_its_answer_over_are_set_against_each_other, test_each_of_two_tables_gives_the_figure_held_likeliest_of_its_own, test_two_tabs_alike_are_set_against_each_other_where_the_question_names_neither, test_one_lines_cell_on_each_of_two_tabs_alike_is_set_against_the_other, test_a_cell_set_against_another_tabs_is_not_the_first_of_several, test_one_thing_a_question_states_keeps_the_lines_of_two_tables_no_key_joins, test_one_columns_average_weighted_by_another,
+    test_a_figure_of_two_number_columns_multiplied_line_by_line, test_what_a_line_comes_to_is_worked_out_from_three_of_its_columns, test_one_tables_figure_is_held_against_another_tables, test_a_number_a_small_sheet_does_not_hold_is_asked_about_as_on_a_large_one, test_two_tables_the_reading_splits_its_answer_over_are_set_against_each_other, test_each_of_two_tables_gives_the_figure_held_likeliest_of_its_own, test_two_tabs_alike_are_set_against_each_other_where_the_question_names_neither, test_one_lines_cell_on_each_of_two_tabs_alike_is_set_against_the_other, test_a_cell_set_against_another_tabs_is_not_the_first_of_several, test_one_thing_a_question_states_keeps_the_lines_of_two_tables_no_key_joins, test_one_columns_average_weighted_by_another,
     test_a_column_of_days_writes_its_time_of_day, test_a_line_is_ranked_and_shown_by_its_moment, test_the_time_between_a_columns_two_ends_is_told_in_the_unit_asked, test_the_lines_of_two_ranges_and_those_outside_one_are_kept, test_a_number_written_twice_is_spent_over_the_columns_it_is_written_for, test_a_figure_a_question_names_is_held_below_an_amount_and_between_two, test_late_by_less_than_so_many_days_is_no_order_that_came_early, test_a_figure_of_two_columns_the_question_half_names_is_held_against_a_number, test_a_figure_lines_are_kept_by_says_as_much_as_one_added_up, test_two_ends_of_a_range_written_two_ways_are_each_at_its_full_amount, test_a_number_is_told_in_the_unit_its_figure_stands_in, test_a_plain_number_is_held_against_cells_written_in_percent, test_an_amount_in_full_stands_at_a_tables_unit_outside_its_figures_too, test_a_worked_out_figure_is_held_against_an_amount_at_its_columns_unit, test_a_place_is_counted_from_either_end_of_the_lines, test_moments_places_and_spans_stand_on_the_kinds_list_alone, test_the_dates_that_order_lines_are_named_once_and_several_lines_are_a_list, test_what_the_kinds_list_alone_reads_of_an_answer_is_bounded_as_it_is_scored, test_rows_are_kept_by_the_time_of_day, test_a_column_of_times_groups_by_the_hour_of_the_day,
     test_a_part_of_the_day_and_the_days_apart_stand_beside_each_other,
     test_a_date_column_is_grouped_by_the_stretches_its_cells_tell,

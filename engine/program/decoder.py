@@ -1925,6 +1925,14 @@ class _Search:
         named = {STATES_VALUE, STATES_OTHER}
         return [op for op in self.comparisons() if op not in (EQ, NE)] if says & named and all(held <= {*named, STATES_COUNT} for held in self.says.values()) else []
 
+    def asks_of_none(self, index: TableIndex, position: int, number: float) -> bool:
+        """Whether a stated number is one no line holds of a column whose few numbers are its values: on the later lists, where the
+        reading keeps the lines by that column and the compared call holds the number for what a cell holds. "Is there any
+        wine with a quality rating of 10", of qualities 3 to 8, was answered yes, of a check that every line is other than 10 (a
+        training question, 2026-12-29): a column of many numbers held the 10 as the number no line is equal to, this one not."""
+        says = self.says.get(self.written_as.get(number, number), frozenset())
+        return self.late and number not in index.few_numbers[position] and self.s(coordinate(SLOT_FILTER, Col(index.table.id, position).name)) > 0 and bool(says & {STATES_VALUE, STATES_OTHER})
+
     def stated_twice(self, number: float) -> bool:
         """Whether the question states a number more than once: in digits, or once in digits and once as a word."""
         return times_stated(self.reading.plain, number) + (self.s(coordinate(SLOT_WORDED, number_text(number))) > 0) > 1
@@ -3219,7 +3227,7 @@ class _Search:
                 for number in (*held, *_in_seconds([number for number in unread if number not in in_time], table, position)):
                     if not self.on_scale(index.share_scale(position), number):
                         continue
-                    under = [op for op in self.ops_of(number, [op for op in asked if op in COMPARE_OPS]) if not (op == EQ and stated_as_values)]
+                    under = [op for op in self.ops_of(number, [op for op in asked if op in COMPARE_OPS]) if not (op == EQ and stated_as_values and not self.asks_of_none(index, position, number))]
                     # a time the question states ("week 12", "after day 05") is a number of a column that numbers its
                     # weeks, days or hours: a bound under the comparison the reading names, else what a cell holds
                     if not under and self.says_time(number) and self.numbers_times(table, position):
