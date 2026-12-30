@@ -3221,7 +3221,7 @@ def is_an_amount(figure: object, of: Callable[[Col], bool]) -> bool:
         return left and not right if figure.op == OVER else left or right
     if isinstance(figure, (Agg, Breakdown, Rank)):
         counted = figure.function in (COUNT, COUNT_DISTINCT, CORRELATION) or isinstance(figure, Rank) and (figure.place is not None or figure.blanks or figure.mark is not None)
-        return not counted and any(is_an_amount(read, of) for read in (figure.measure, *(figure.peers if isinstance(figure, Rank) else ())))
+        return not counted and any(is_an_amount(read, of) for read in (figure.measure, *(Col(figure.table, position) for position in (figure.peers if isinstance(figure, Rank) else ()))))
     if figure is None or isinstance(figure, (Check, Groups, Show)):
         return False
     return any(map(of, measure_columns(figure)))

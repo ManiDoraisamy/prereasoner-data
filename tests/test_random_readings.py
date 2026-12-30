@@ -15,11 +15,13 @@ from __future__ import annotations
 
 import argparse
 import collections
+import json
 import random
 import re
 import sys
 import time
 import traceback
+from dataclasses import replace
 
 from engine.deterministic.context import analysis_execution_context
 from engine.llm import LLMUnavailable
@@ -80,6 +82,8 @@ BOOKS = {
 SAID = (0.03, 0.06, 0.1, 0.15)               # how often a closed question is given an answer at all, draw by draw: a question says few things, and the search is long where more are said
 FOLLOWED = 0.8                               # and one asked only because another was given an answer: which column a change is of, on the number it gives
 LONG = 20.0                                  # seconds a question takes to be told of
+DAY = "2026-11-20"                           # a day after every day the sheets name: its exchange rates alone change with it
+RATES = {"EUR": (1.1231, 0.8517), "JPY": (0.006712, 0.005213), "GBP": (1.3187, 1.0), "USD": (1.0, 0.7583)}     # {code: what one is worth in dollars, in pounds} on DAY
 
 
 def kind_of(name: str) -> str:
@@ -108,6 +112,25 @@ class Drawn:
             one, two = chance.sample(options, 2)
             return {one: 0.5, two: 0.4}
         return {chance.choice(options): 0.9}
+
+
+class Wanting(Drawn):
+    """A drawn reader that wants every figure in one currency, and answers a closed question alike whatever the amounts in it are."""
+
+    def __init__(self, target: str, *args):
+        super().__init__(*args)
+        self.target = target
+
+    def __call__(self, name: str, question: dict, state) -> dict[str, float]:
+        if name == "convert":
+            return {next(option for option, words in question["criteria"].items() if self.target in f"{option} {words}"): 0.97}
+        return super().__call__(name, {**question, "instructions": without_amounts(str(question.get("instructions"))),
+                                       "criteria": {option: without_amounts(str(words)) for option, words in question["criteria"].items()}}, state)
+
+
+def without_amounts(text: str) -> str:
+    """A text without the digits of the numbers it writes with decimals."""
+    return re.sub(r"-?\d[\d,]*\.\d+(?:e-?\d+)?", "#", text)
 
 
 class Silent:
@@ -169,15 +192,16 @@ class Findings:
             print(f"  sheets, {len(of)}: {words}  first {of[0]}")
 
 
-def ask(book: str, draw: int, reader: "Drawn | Silent", found: Findings) -> None:
-    """One draw of a workbook: its questions, one after another, over one reading of it."""
+def ask(book: str, draw: int, reader: "Drawn | Silent", found: Findings, rates: "dict[str, tuple[float, float]] | None" = None) -> list[dict]:
+    """One draw of a workbook: its questions, one after another, over one reading of it; every call's body. ``rates``: the
+    exchange rates of DAY, on which the questions are asked."""
     tabs, columns, questions = BOOKS[book]
     chance = random.Random(f"{book}|{draw}")
     uploads = _uploads_of(*tabs)
     money = ()
     if book == "shops":
-        from dataclasses import replace
-        money = (replace(MONEY, tab="Takings", currency=2, date=3, measures=(1,)), replace(MONEY, tab="Costs", currency=2, date=None, measures=(1,)))
+        asked_on = replace(MONEY, as_of=DAY) if rates else MONEY
+        money = (replace(asked_on, tab="Takings", currency=2, date=3, measures=(1,)), replace(asked_on, tab="Costs", currency=2, date=None, measures=(1,)))
     links = RequestLinks({upload["name"]: tuple(upload["columns"]) for upload in uploads}, (), (), keys_of(chance, tabs, columns, draw), money)
     transport = FakeTransport(reader)
     _use_fake_reader()
@@ -197,6 +221,8 @@ def ask(book: str, draw: int, reader: "Drawn | Silent", found: Findings) -> None
     try:
         with scratch_database() as database, analysis_execution_context({"slug": "answer", "revision": 1}, "c_" + "0" * 32, execution_mode="verify"):
             _knowledgebase(database)
+            database.connection.executemany('INSERT INTO knowledgebase."exchange_rate" VALUES (?, ?, ?, ?, ?)', [(code, DAY, *worth, DAY) for code, worth in (rates or {}).items()])
+            database.connection.commit()
             database.link_with(lambda _tables: links)
             planner = _hermetic_planner()
             for question in questions:
@@ -219,6 +245,7 @@ def ask(book: str, draw: int, reader: "Drawn | Silent", found: Findings) -> None
                     found.broken[re.sub(r"[0-9.]+|\"[^\"]*\"", "#", line)[:160]].append(now[0])
     finally:
         TableQuery._serve_ast = inner
+    return transport.bodies
 
 
 def test_no_random_reading_ends_a_question_in_an_error(draws: int = 1, books: "list[str] | None" = None) -> Findings:
@@ -246,7 +273,29 @@ def test_one_draw_answers_a_question_alike_in_any_order() -> None:
     assert any(dict(one).get(NONE, 0) > 0.5 for one in said) and any(max(dict(one).values()) == 0.8 for one in said), "undecided choices are drawn beside decided ones"
 
 
-TESTS = [test_one_draw_answers_a_question_alike_in_any_order, test_no_random_reading_ends_a_question_in_an_error]
+def test_a_day_changes_nothing_a_question_is_asked_but_its_cents(draws: int = 2) -> None:
+    """The amounts of a sheet without days are read at the exchange rate of the day a question is asked on, and their full
+    digits stood in ten places of what the closed questions are asked, so one question was answered otherwise from one day to
+    the next (tests/test_connected.py test_a_question_is_asked_alike_on_every_day). Whatever is read of the workbook of shops
+    in pounds or in dollars, two days' rates ask the same closed questions but for the digits of amounts, and none ends in an
+    error: a ranking of converted columns did, in the first version of that repair (2026-12-30)."""
+    silent, moved = Silent(), 0
+    ask("shops", 0, silent, Findings())
+    for draw in range(draws):
+        found, asked = Findings(), []
+        for day in (1.0, 1.0043):
+            reader = Wanting(("GBP", "USD")[draw % 2], f"shops|{draw}", SAID[draw % len(SAID)], frozenset(silent.asked))
+            bodies = ask("shops", draw, reader, found, {code: (dollars * day, pounds * (2 - day)) for code, (dollars, pounds) in RATES.items()})
+            asked.append(collections.Counter(json.dumps(body, ensure_ascii=False, sort_keys=True) for body in bodies))
+        found.report()
+        assert not found.errors, dict(found.errors)
+        one, other = (collections.Counter(without_amounts(body) for body in calls.elements()) for calls in asked)
+        assert one and one == other, [body[:600] for body in other - one][:2]
+        moved += (asked[1] - asked[0]).total()
+    assert moved, "the day's rates stand in no call: nothing is tested"
+
+
+TESTS = [test_one_draw_answers_a_question_alike_in_any_order, test_no_random_reading_ends_a_question_in_an_error, test_a_day_changes_nothing_a_question_is_asked_but_its_cents]
 
 
 def main(argv: "list[str] | None" = None) -> int:

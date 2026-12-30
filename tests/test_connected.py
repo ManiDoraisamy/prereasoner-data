@@ -394,7 +394,7 @@ def test_a_question_is_asked_alike_on_every_day() -> None:
     to come, or a column a key brings from another tab, is at the day's rate as well."""
     from engine.currency_intent import CURRENCY_OWN
     from engine.deterministic.context import analysis_execution_context
-    from engine.program.closed import choice_record, preview, sheet_state
+    from engine.program.closed import _at_days_rate, choice_record, preview, sheet_state
     from engine.program.language import Agg, Breakdown, Calc, Col, Equals, Rank, RowArithmetic, Show, Stated, is_an_amount
     from engine.program.names import AVG, COUNT, HIGHEST, MINUS, OVER, SUM
     from tests.test_sql_ast import _hermetic_planner
@@ -467,6 +467,10 @@ def test_a_question_is_asked_alike_on_every_day() -> None:
     each = RowArithmetic(converted, OVER, amount)
     assert is_an_amount(Stated(total(converted), places=0), of) and is_an_amount(Agg(AVG, each, "t0", ()), of) and is_an_amount(Calc(total(amount), MINUS, total(converted)), of)
     assert not any(is_an_amount(program, of) for program in (None, Agg(COUNT, None, "t0", ()), share, Stated(share, per=100), total(amount), Agg(AVG, RowArithmetic(amount, OVER, converted), "t0", ())))
+    # a ranking of columns holds them by their positions alone: "which is the higher, ..." over a converted column ended in an error
+    assert is_an_amount(Rank("peer", "t0", HIGHEST, peers=(amount.position, at)), of) and not is_an_amount(Rank("peer", "t0", HIGHEST, peers=(amount.position, amount.position - 1)), of)
+    forms, _uploads, programs = _census()
+    assert len(programs) > 100 and all(isinstance(_at_days_rate(program, forms, 3), frozenset) for _title, program in programs)     # of every form there is
     assert preview([("Ann", 85.0)]) == "Ann, 85.0" and preview([("Ann", None)], {1}) == "Ann, None" and preview([("Ann", 0.00423), ("Bob", 0)], {0, 1}) == "Ann, 0.0042 | Bob, 0.00"
     lines = choice_record(catalog, "q", [("so read", [(1,)])], programs=(total(converted),))[0]["lines"]["t0"]
     assert [line[at] for line in lines] == ["85.00", "42.50", "10.40", "15.60", "8.50", ""], lines

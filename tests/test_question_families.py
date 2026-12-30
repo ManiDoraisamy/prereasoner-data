@@ -28,11 +28,11 @@ import sys
 from pathlib import Path
 
 DATASET_DIR = Path(__file__).resolve().parents[1] / "web" / "public" / "dataset"
-# The day every question is asked on, whose rates a sheet without dates is converted at. The choice is shown each listed
-# answer, so the day's rates are part of what it is asked, and one engine answers a question on one day and misses it on
-# the next: "total amount for all European countries in GBP" was each country's total, likely wrong, on the rates of
-# 2026-12-29 alone. What this suite says of an engine must not be the day's doing.
-ASKED_ON = "2026-12-28"
+# The days every question is asked on, whose rates a sheet without dates is converted at. The choice is shown each listed
+# answer, so the day's rates are part of what it is asked: "total amount for all European countries in GBP" was each
+# country's total, likely wrong, on the rates of the second of them alone, until an amount at the day's rate was told to
+# the cent (2026-12-30). A question must be right on both, and with a warning on both or on neither.
+DAYS = ("2026-12-28", "2026-12-29")
 PLACES = {  # city -> (country, continent); country -> continent for sheets keyed by country
     "London": ("United Kingdom", "Europe"), "Brussels": ("Belgium", "Europe"), "Paris": ("France", "Europe"),
     "Burbank": ("United States", "North America"), "Toledo": ("United States", "North America"),
@@ -160,28 +160,32 @@ def main() -> int:
     try:
         for dataset, family, question, expected in plan:
             tables.setdefault(dataset, _tables(DATASET_DIR / dataset))
-            token = request_timing.begin("families")
-            try:
-                response = served(schema, reasoner.serve, tables[dataset], question, schema, as_of=ASKED_ON)
-            finally:
-                request_timing.end(token)
-            rows = ((response.get("result") or {}).get("rows")) or []
-            try:
-                want, tolerance = expected_value(expected, response, connection)
-                got = float(str(rows[0][0]).replace(",", "")) if len(rows) == 1 and len(rows[0]) == 1 else None
-            except (LookupError, ValueError) as exc:
-                want, tolerance, got = None, 0, None
-                response = {**response, "error": response.get("error") or str(exc)}
-            passed = got is not None and want is not None and abs(got - want) <= tolerance
-            reason = (response.get("error") or ("clarify: " + str(response.get("reason") or response.get("model")))
-                      if response.get("clarify") or response.get("error") else f"expected {want}, got {rows[:3]}")
-            print(f"  {'ok  ' if passed else 'FAIL'} [{family}] {dataset}: {question!r}"
-                  + ("" if passed else f" -> {reason}"), flush=True)
-            if not passed:
-                failures.append((dataset, question))
+            warned = []
+            for day in DAYS:
+                token = request_timing.begin("families")
+                try:
+                    response = served(schema, reasoner.serve, tables[dataset], question, schema, as_of=day)
+                finally:
+                    request_timing.end(token)
+                rows = ((response.get("result") or {}).get("rows")) or []
+                try:
+                    want, tolerance = expected_value(expected, response, connection)
+                    got = float(str(rows[0][0]).replace(",", "")) if len(rows) == 1 and len(rows[0]) == 1 else None
+                except (LookupError, ValueError) as exc:
+                    want, tolerance, got = None, 0, None
+                    response = {**response, "error": response.get("error") or str(exc)}
+                warned.append((response.get("check") or {}).get("level") not in ("likely_correct", "very_likely_correct"))
+                right = got is not None and want is not None and abs(got - want) <= tolerance
+                passed = right and len(set(warned)) == 1
+                reason = (response.get("error") or ("clarify: " + str(response.get("reason") or response.get("model")))
+                          if response.get("clarify") or response.get("error") else f"expected {want}, got {rows[:3]}" if not right else f"a warning on one day alone: {warned}")
+                print(f"  {'ok  ' if passed else 'FAIL'} [{family}] {dataset}, {day}: {question!r}"
+                      + ("" if passed else f" -> {reason}"), flush=True)
+                if not passed:
+                    failures.append((dataset, question, day))
     finally:
         connection.close()
-    print(f"\nquestion families: {len(plan) - len(failures)} passed, {len(failures)} failed")
+    print(f"\nquestion families: {len(plan) * len(DAYS) - len(failures)} passed, {len(failures)} failed")
     return 1 if failures else 0
 
 
