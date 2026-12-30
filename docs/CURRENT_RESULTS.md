@@ -11,13 +11,17 @@ repository, so a clone can count it again. Every earlier measurement, Spider inc
 
 ## In production, 2026-12-30
 
-[2ff4b673](https://github.com/ManiDoraisamy/prereasoner-data/commit/2ff4b673) (engine hash `afc98b8e4298`), live since
-2026-12-30 at 03:21 UTC (engine `prereasoner-api-00661-nav`, chat `prereasoner-chat-00368-joj`), with Option 1 settings
-(`VECTORS=gemini-embedding-2`, `DECISIONS_MODEL=gemini-decision-2`, the retry by `gemini-4-neon`). Its records are under
-`regress/sets/public/records/live-2ff4b673/`.
+[5a54077b](https://github.com/ManiDoraisamy/prereasoner-data/commit/5a54077b) (engine hash `3c67a4e68203`), live since
+2026-12-30 at 11:03 UTC (engine `prereasoner-api-00669-foq`, chat `prereasoner-chat-00377-wef`), with Option 1 settings
+(`VECTORS=gemini-embedding-2`, `DECISIONS_MODEL=gemini-decision-2`, the retry by `gemini-4-neon`). It reads several linked
+tabs better (`spider/results/RESULTS.md`, its two newest entries on the engine). It was not run on the public sets below. On
+the 1,960 questions of the keep gate it won none and lost none, with as many wrong answers that carry no warning, against
+[2ff4b673](https://github.com/ManiDoraisamy/prereasoner-data/commit/2ff4b673) (engine hash `afc98b8e4298`), the engine live
+before it, which the table is of (`regress/sets/gates/2026-12-30-q53-cand.json`, `regress/sets/gates/2026-12-30-q54-cand.json`).
+The table's records are under `regress/sets/public/records/live-2ff4b673/`.
 
-Since v0.4.1 it reads a currency that says which lines count, as in "total amount of GBP orders in Europe", answers amounts
-written in several currencies, ties tabs that list the same things, and shows the sheets of every worked-out answer.
+Since v0.4.1 production reads a currency that says which lines count, as in "total amount of GBP orders in Europe", answers
+amounts written in several currencies, ties tabs that list the same things, and shows the sheets of every worked-out answer.
 
 From 06:38 to 07:04 UTC that day production ran [8db73fcd](https://github.com/ManiDoraisamy/prereasoner-data/commit/8db73fcd),
 taken back because it misread a rate held on another tab; it was not run on the sets below.

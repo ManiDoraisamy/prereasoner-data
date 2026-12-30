@@ -267,12 +267,19 @@ Community deployment explicitly enables the reviewed `iana_country` dataset.
 > plan that shows only it creates no revision.
 >
 > Releases deploy revisions with gcloud: the hosted deployment releases an image with
-> `gcloud run deploy --no-traffic --tag <tag>`, checks the tagged URL, moves traffic with
+> `gcloud run deploy --no-traffic --tag <tag>`, checks the tagged URL, asks it in the browser (below), moves traffic with
 > `infra/shift_traffic.sh <service> <revision>`, and moves the jobs with `gcloud run jobs update
 > --image`. gcloud names each revision, stamps the `client` it was made with, and adds tags; the
 > services and jobs ignore those fields (`lifecycle.ignore_changes`), and the engine ignores its
 > traffic, so a plan neither renames a revision nor drops a release's tag. Pass the
 > released digests as `image` and `chat_image`, and the plan shows the services and jobs unchanged.
+>
+> A candidate engine is asked in the browser over the saved demo chats before its traffic moves. A trial chat revision is
+> deployed with no traffic, its `ENGINE_BASE_URL` the candidate's tagged URL and its `CORS_ORIGINS` the site's own address, and
+> the site's page, signed in, sends its `/chat` calls to that revision's tagged URL. The trial never takes traffic: the chat
+> image is deployed once more with its own settings (`ENGINE_BASE_URL` the engine service's URL, no `CORS_ORIGINS`), and
+> that revision and the engine's move together. On 2026-12-30 a fault the keep gate cannot see was found only after the shift,
+> 17 minutes into serving it.
 >
 > Each service runs exactly one deployed revision. `infra/shift_traffic.sh` is the only way traffic
 > moves, for a release and for a rollback: it routes 100% to the named revision and removes every tag

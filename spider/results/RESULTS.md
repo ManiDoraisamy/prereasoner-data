@@ -95,6 +95,15 @@ API and 78,345 tokens a question, where the engine live before both had 27.97 an
 engine error among them. The suite of the demos now sends each as the page does, and each question once more with each other tab first and in view: twelve
 orders more over seven demos.
 
+**Live since 11:03 UTC on 2026-12-30** (engine `prereasoner-api-00669-foq`, chat `prereasoner-chat-00377-wef`; no web and no add-on file changed). For the first
+time the browser test over the existing chats ran before the traffic moved: the site's own page, its chat calls sent to a trial chat on this engine. All 24
+demo datasets, 82 questions, none failed: 79 answered as by `2ff4b673`, two in other words, one better ("how about customers from Lyon?" names the four
+products no customer from Lyon bought, where it named a customer), and the commission on card payments 9.28. The same demos in fresh chats on the
+site right after the shift: 106 questions, none failed, 102 answered as by `2ff4b673` and four in other words, no mark moved. Answer times 3.4 and 3.1 s in the
+middle, nine in ten under 8.8 and 7.1 s. Three invented workbooks beside them, each very likely correct: "What do the card fees come to in all?" over payments and
+a tab of fees 16.80, "How much do we keep in all after discounts and shipping?" 666.60, and "How many bolts are still in stock?" over what came in and what
+went out 270.
+
 ## The mark is not too sure where the choice is split, and a list sure of none contests an answer fairly: no fact of the formula changes (2026-12-30)
 
 No engine file, formula or grader changes here, no served answer or mark moves, and no accuracy gain is claimed. Four
